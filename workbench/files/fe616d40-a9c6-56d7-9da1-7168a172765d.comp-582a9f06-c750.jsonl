@@ -109,3 +109,4 @@
 {"id": "7155ce73-6536", "file": "/tmp/claude-0/s/942566632896/scratchpad/batch45/checkins.txt", "how": "read", "part": "last 14, filtered"}
 {"id": "7155ce73-6536", "file": "/tmp/claude-0/s/942566632896/scratchpad/batch45/notes.md", "how": "searched", "part": "2-2 4-4 6-6 20-22", "words": "waits\\|Rung P\\|take-probe\\|run 2"}
 {"id": "5c4bca69-d4cc", "file": "explorations/coordinator/process-engineering/workbench/reading-blocks/PILOT.md", "tree": "fortress-index-scripts", "how": "searched", "part": "24-24 112-112 150-150 197-197", "words": "nineteen\\|19 quer\\|joined form\\|the same answers\\|checks pass\\|known pair\\|84 of 100"}
+{"id": "be39c4d5-149d", "file": "/tmp/claude-0/s/942566632896/scratchpad/newest-third/run.log", "how": "searched", "part": "22-22", "words": "part [0-9]+ of|part-[0-9]+, (read|cut|extras|claims|again|topics)"}
