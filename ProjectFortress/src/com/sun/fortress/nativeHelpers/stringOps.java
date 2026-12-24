@@ -14,6 +14,7 @@ package com.sun.fortress.nativeHelpers;
 import java.util.List;
 
 import com.sun.fortress.compiler.runtimeValues.FValue;
+import com.sun.fortress.repository.ProjectProperties;
 import com.sun.fortress.runtimeSystem.Naming;
 import com.sun.fortress.runtimeSystem.RTHelpers;
 import com.sun.fortress.useful.Useful;
@@ -100,14 +101,18 @@ public class stringOps {
 
     /* The one library's objects that hold the values of a trait of the language, by the name of
        their class, each named by that trait, as walk names them in its ilk and type text
-       (interpreter/evaluator/types/LanguageTypes.java): a string's objects String, a Ratio QQ. */
+       (interpreter/evaluator/types/LanguageTypes.java): a string's objects String, a Ratio QQ.
+       Entered only where the one library is the library in use, since a program's component may
+       have the name of one of its components. */
     private static final java.util.Map<String, String> LANGUAGE_TRAITS = new java.util.HashMap<String, String>();
     static {
-        LANGUAGE_TRAITS.put("FlatString$FlatString", "String");
-        LANGUAGE_TRAITS.put("String$CatString", "String");
-        LANGUAGE_TRAITS.put("String$EmptyString", "String");
-        LANGUAGE_TRAITS.put("String$SubString", "String");
-        LANGUAGE_TRAITS.put("fortress/FortressLibrary$Ratio", "QQ");
+        if (ProjectProperties.compiledPathUsesOneLibrary) {
+            LANGUAGE_TRAITS.put("FlatString$FlatString", "String");
+            LANGUAGE_TRAITS.put("String$CatString", "String");
+            LANGUAGE_TRAITS.put("String$EmptyString", "String");
+            LANGUAGE_TRAITS.put("String$SubString", "String");
+            LANGUAGE_TRAITS.put("fortress/FortressLibrary$Ratio", "QQ");
+        }
     }
 
     private static String fortressTypeName(String s) {

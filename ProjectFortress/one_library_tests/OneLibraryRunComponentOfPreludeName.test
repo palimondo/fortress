@@ -1,0 +1,4 @@
+# Against the one library, a program whose component is named CompilerBuiltin, as a component of the prelude is, holds its own object JavaString at a type parameter.  Its link is OneLibraryRunComponentOfPreludeNameLink.test.
+tests=CompilerBuiltin
+run
+run_out_contains=PASS
