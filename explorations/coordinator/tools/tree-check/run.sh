@@ -36,7 +36,7 @@ for d in sys.argv[1:]:
         text = re.sub(r"\\\n", " ", open(t, encoding="utf-8").read())
         for line in re.findall(r"(?m)^tests=(.*)$", text):
             for name in line.split():
-                f = os.path.normpath(os.path.join(d, name + ".fss"))
+                f = os.path.normpath(os.path.join(d, name if name.endswith(".fss") else name + ".fss"))
                 if f not in seen and os.path.exists(f):
                     seen.add(f)
                     print(f)
