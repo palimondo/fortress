@@ -44,7 +44,7 @@ import traceback
 import uuid
 
 import blocks as B
-sys.path.insert(0, B.HERE + '/../reading')
+sys.path.insert(1, B.STUDIES + '/reading')
 from sessions import Job, Sessions, spent      # noqa: E402
 
 KINDS = ('question', 'request', 'proposal', 'decision', 'correction', 'criterion', 'promise', 'report', 'statement')

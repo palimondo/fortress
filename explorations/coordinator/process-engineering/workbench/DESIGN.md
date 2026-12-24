@@ -17,6 +17,7 @@ Each stage reads only what the stages before it wrote, and changes nothing there
       .gitignore                      the list of the permanent lenses
       conversation/GUID.PART.jsonl    stage 1
       files/ commits/ runs/ workers/  stage 2, the lenses of a script, each GUID.PART.jsonl
+      annotations/ glosses/           stage 2, two lenses of readers, for the parts that were read
       <lens>/GUID.PART.jsonl          stage 2, what a study adds
 
 One thing is neither a filter nor a view of the conversation, and is stored all the same: the lens **workers**, whose sums come from 9 GB of transcripts of their own. The pages for a phone (15.5 MB) were stored at first. They are an output, and `--page` makes one when it is asked for.
@@ -100,6 +101,13 @@ One thing is neither a filter nor a view of the conversation, and is stored all 
 - **`commits`:** each hash that a message or a call's description names, with the full one, if git knows it as a commit (19). Of 1,838 hashes, git knows 1,572; 266 it does not, and none is ambiguous (m).
 - **`runs`:** which Workflow run was which climb batch. The batch's name stands in the script as it was launched. For the runs until 23 December, a study's table settles it, since the first scripts did not hold it.
 - **`workers`:** the sums of each worker, with the call that launched it (20). A headless session's call is not known. The line is written when the worker ends: by its report, by a last answer, when you stop it, or by three hours without a word. A worker that ended can be sent on. Then a second line says what it spent since the first, so no line ever changes, and `--workers` and `--sum` add the lines of one worker up. 5,866 workers have 7,002 lines (m).
+
+**Two that readers made,** permanent by the curator's word of 24 December (22:01 UTC):
+
+- **`annotations`:** a line for each message of the curator's and the coordinator's, with its points: the stretches of it, what the speaker does with each, what it goes back to, its subject and topic. `topics.json` beside the parts has the wide topics, each with its narrow ones.
+- **`glosses`:** a line for each message, with a reader's sentence on each of its points.
+
+`reading-blocks/SCHEME.md` says what each value means and how a line is built. The programs lie in `annotate/` beside `workbench.py`: `annotate.py` has readers mark the talk part after part and stores each part once it is read, `annotations.py` joins and checks, `marks.py` asks. The pass after each backup leaves both lenses alone and only pushes them. New talk is not marked by itself.
 
 **A study's lens, from its making to its end:**
 

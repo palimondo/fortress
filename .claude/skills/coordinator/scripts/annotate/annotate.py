@@ -1,24 +1,27 @@
 #!/usr/bin/env python3
-"""newest.py: marks the newest third of the conversation, December first and then back to mid-November, by the readers that the pilot
-chose. It works in parts that each finish: all steps over one part, then a proof by script on the days whose right answer is known,
+"""annotate.py: has readers mark the conversation, the newest talk first, and stores what they leave as the lenses "annotations" and
+"glosses" of the workbench (annotations.py). It works in parts that each finish: all steps over one part, then a proof by script on the days whose right answer is known,
 then the next part. A stop costs only the sessions that were running: the same command goes on.
 
-  newest.py ARGS.json --with small=NAME middle=NAME large=NAME      which models these are; once, it is kept in OUT, not here
-  newest.py ARGS.json --plan           the parts, with length, price and time as they are expected. No session is started
-  newest.py ARGS.json                  the reading. Start it in the background with a log. It ends by itself where a proof fails or a step
+  annotate.py ARGS.json --with small=NAME middle=NAME large=NAME      which models these are; once, it is kept in OUT, not here
+  annotate.py ARGS.json --plan           the parts, with length, price and time as they are expected. No session is started
+  annotate.py ARGS.json                  the reading. Start it in the background with a log. It ends by itself where a proof fails or a step
                                        costs more than twice what it should; --go-on goes past a failed proof, once somebody has read why
-  newest.py ARGS.json --context ID     one context alone, through all steps and the proof. Its marks are those of the whole reading, so
+  annotate.py ARGS.json --context ID     one context alone, through all steps and the proof. Its marks are those of the whole reading, so
                                        the reading leaves it out later
-  newest.py ARGS.json --state          what is done, what it cost, how long it took
-  newest.py ARGS.json --proof          the proof again over all that is read
+  annotate.py ARGS.json --state          what is done, what it cost, how long it took
+  annotate.py ARGS.json --proof          the proof again over all that is read
+  annotate.py ARGS.json --store          joins and stores all parts that are read, as the reading does after each of its parts; a second
+                                       time it changes nothing. --follow does so every two minutes, until the plan is read
 
 The steps, for each context: "read", the talk, in pieces of about "size" characters; then over the points alone "cut", "extras", "claims",
-"again" and "topics" (instruction.py has their questions, marker.py asks them). After a part annotations.py joins what the steps left. None of them closes anything: that takes a commit, or a word
-of the curator's that a reader has read in the talk. A step is done anew if its question has changed since, and with it all that follow.
+"again" and "topics" (instruction.py has their questions, marker.py asks them). None of them closes
+anything: that takes a commit, or a word of the curator's that a reader has read in the talk. A step is done anew if its question has changed since, and with it all that follow.
 
-ARGS: "out": the run's folder; "name": the lenses are marks-NAMEtalk and so on; "from": the oldest day; "part": characters of a part;
+ARGS: "out": the run's folder; "base": where the steps leave their files (else READING_BASE in the environment, else the workbench, where
+      git ignores them); "name": for a trial, which then stores annotations-NAME; "from": the oldest day; "part": characters of a part;
       "lanes": sessions at once, sixteen at most; "steps": [[step, reader, effort], ...]; "dollars": what a million characters cost in
-      each step, "minutes": how long all steps take for them; "known": the file of the known days;
+      each step, "minutes": how long all steps take for them; "known": the file of the known days, by its path from ARGS.json;
       "says": the sentence of a point, "always", "needed" or "never" (marker.py)
 """
 import collections
@@ -36,7 +39,6 @@ import blocks as B
 import instruction as I
 import marker as K
 import marks as Q
-import pilot as P
 import reader as R
 
 W = B.W
@@ -167,9 +169,24 @@ class Newest:
                 if cost > 2 * plan + 0.25:
                     sys.exit('%s, %s cost $%.2f, more than twice the $%.2f that it should: something has gone wrong, so I stop here' % (name, go, cost, plan))
 
-    def join(self):
-        """The steps' files of all contexts into the stored form, which marks.py and the proof read."""
-        say('%d contexts joined, %d of them new or changed' % A.join(self.lens, self.tag))
+    def store(self, follow=False):
+        """What the steps have left of all contexts that are read, into the lenses that marks.py and the proof read."""
+        while True:
+            plan = self.load('plan.json', None) or []
+            self.state = self.load('state.json', self.state)
+            ids = {c['id'] for c in self.is_read(plan)}
+            try:
+                n, changed = A.join(self.lens, self.a['name'], {p.name for p in W.everything()[0] if W.rows(p) and W.rows(p)[0]['id'] in ids})
+                if changed or not follow:
+                    say('%d parts of the conversation are stored, %d files new or changed' % (n, changed))
+            except SystemExit as wrong:
+                if not follow:
+                    raise
+                say(wrong)
+            if not follow or len(ids) == sum(map(len, plan)):
+                return
+            time.sleep(120)
+            W.everything.cache_clear()
 
     # ---- the proof ----
 
@@ -177,11 +194,11 @@ class Newest:
         """(whether it holds, the text): the known lines, what is closed, the reading's own faults, and the pilot's key where it was read."""
         ids = {c['id'] for c in contexts}
         read = [p for p in W.everything()[0] if W.rows(p) and W.rows(p)[0]['id'] in ids]
-        M = Q.Marks(A.lens(self.tag), read)
+        M = Q.Marks(A.lens(self.a['name']), read)
         mine = {B.bare(r['id']) for p in read for r in W.rows(p)}
         owed = {i: (s, by) for s, by, p, again in M.owed() for i in (p['id'], *again)}
         waiting, out, bad, look = {p['id'] for p in M.for_curator()}, [], [], M.unheld() + M.loose()
-        with open(B.HERE + '/' + self.a['known']) as f:
+        with open(self.a['known']) as f:
             known = [k for k in json.load(f)['known'] if k['id'] in mine]
         found = 0
         for k in known:
@@ -219,7 +236,7 @@ class Newest:
         if T and T.points:
             on = {B.bare(i) for i in T.points}
             mine_, key = ([p for i, p in Z.points.items() if B.bare(i) in on and not p.get('made') and Z.who(i) == 'curator'] for Z in (M, T))
-            got = len(P.one_to_one(mine_, key))
+            got = len(K.one_to_one(mine_, key))
             out.append('The pilot\'s key, where it was read: %d of %d of the curator\'s points have a line of their own' % (got, len(key)))
             bad += ['only %d of %d of the key\'s points have a line of their own' % (got, len(key))] * (got < BARS['own'] * len(key))
         return not bad, '\n'.join(['THE PROOF HOLDS' if not bad else 'THE PROOF FAILS: ' + '; '.join(bad)] + out)
@@ -253,31 +270,35 @@ class Newest:
         """The lens of the quotes, which the readers are told from: made before a reading and not while one runs."""
         if self.todo(contexts, 0):
             say('the quotes first, by script')
-            subprocess.run([sys.executable, B.HERE + '/quotes.py', '--write'], check=True)
+            subprocess.run([sys.executable, B.HERE + '/quotes.py', '--write'], check=True, env=dict(os.environ, READING_BASE=B.TRIAL))
 
     def is_read(self, plan):
-        return [c for part in plan for c in part if all(self.state['contexts'].get(c['id'], {}).get(go) for go, _, _ in self.steps)]
+        return [c for part in plan for c in part if not any(self.todo([c], k) for k in range(len(self.steps)))]
 
     def run(self, go_on=False):
         plan = self.parts()
         self.lock()
+        there = {W.rows(p)[0]['id'] for p in W.everything()[0] if W.rows(p) and B.stored('marks-' + self.tag, p) is not None}
+        for c in self.is_read(plan):
+            if c['id'] not in there:
+                sys.exit('%s is read, but its files are not in %s: set READING_BASE, or "base" in ARGS. Else all would be read again' % (c['id'], B.TRIAL))
         self.quotes([c for part in plan for c in part])
         for n, part in enumerate(plan, 1):
             left = any(self.todo(part, k) for k in range(len(self.steps)))
             if left:
                 say('part %d of %d: %s back to %s, %d characters' % (n, len(plan), part[0]['start'], part[-1]['start'], sum(c['size'] for c in part)))
                 self.part('part-%d' % n, part)
-                self.join()
+                self.store()
             if left or not self.held('part-%d' % n):
                 self.prove('part-%d' % n, [c for part in plan[:n] for c in part], go_on)
-        say('all parts are read, for $%.2f. Ask them: marks.py %s --owed' % (self.spent(self.out), A.lens(self.tag)))
+        say('all parts are read, for $%.2f. Ask them: marks.py %s --owed' % (self.spent(self.out), A.lens(self.a['name'])))
 
     def one(self, what, go_on):
         c = next((c for part in self.parts() for c in part if c['id'].startswith(what)), None) or sys.exit('no ended context since %s has the ID %s' % (self.a['from'], what))
         self.lock()
         self.quotes([c])
         self.part('context-' + c['id'][:8], [c])
-        self.join()
+        self.store()
         self.prove('context-' + c['id'][:8], [c], go_on)
 
     def show_plan(self):
@@ -305,6 +326,8 @@ class Newest:
 def main(file, *what):
     with open(file) as f:
         a = json.load(f)
+    a['known'] = os.path.join(os.path.dirname(os.path.abspath(file)), a['known'])
+    B.TRIAL = a.get('base') or B.TRIAL
     if what[:1] == ('--with',):
         return K.names(a, what[1:]) and None
     N = Newest(a)
@@ -314,8 +337,10 @@ def main(file, *what):
         return N.show_plan()
     if what[:1] == ('--state',):
         return N.show_state()
+    if what[:1] == ('--store',):
+        return N.store('--follow' in what)
     if what[:1] == ('--proof',):
-        N.join()
+        N.store()
         return print(N.proof(N.is_read(N.parts()))[1])
     K.names(a)
     if what[:1] == ('--context',):

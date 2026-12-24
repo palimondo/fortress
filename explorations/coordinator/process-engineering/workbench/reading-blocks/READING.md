@@ -215,13 +215,13 @@ Why 93 single quotes have no source: 44 stand in a file of the repository of tha
 
 ## How the whole is read
 
-`whole.json` holds the 247 parts that have ended and hold a word of the curator's, in eight shares of equal length, the newest talk first. Ten parts have none.
+`whole.json` holds the 247 parts that have ended and hold a word of the curator's, in eight shares of equal length, the newest talk first. Ten parts have none. `$A` is `.claude/skills/coordinator/scripts/annotate`.
 
-    python3 quotes.py --write                       first, and not again while a reading runs
-    python3 reader.py whole.json --lot 1            a share; the same command goes on where it was stopped
-    python3 reader.py whole.json --lot 1 --state    how far it is, what it cost, which parts are doubtful
-    python3 reader.py whole.json --join             after all shares
-    python3 reader.py whole.json --cut 9 3          other shares: nine, of which each three cover the same time
+    python3 $A/quotes.py --write                       first, and not again while a reading runs
+    python3 $A/reader.py whole.json --lot 1            a share; the same command goes on where it was stopped
+    python3 $A/reader.py whole.json --lot 1 --state    how far it is, what it cost, which parts are doubtful
+    python3 $A/reader.py whole.json --join             after all shares
+    python3 $A/reader.py whole.json --cut 9 3          other shares: nine, of which each three cover the same time
 
 - **Each answer is checked,** and the lenses of a part are written as soon as it is read. What was wrong stands in `faults.jsonl`, what a checker should look at in `state.jsonl`, each call in `log.tsv`.
 - **A part of more than 100,000 characters is read in pieces,** cut before a message of the curator's. Each piece shows the end of the one before.
@@ -240,24 +240,28 @@ These are for whoever takes the lenses over; nothing of it is changed here.
 
 ## The files here
 
-**The marks of SCHEME.md take the place of the nine kinds and the six ties.** The pilot has shown that most of them hold, and that its proof on three queries has not passed. What was mended since stands in PILOT.md too; four unseen days were tried after it. Both forms stand here side by side. The new one:
+**The marks of SCHEME.md take the place of the nine kinds and the six ties.** The pilot has shown that most of them hold, and that its proof on three queries has not passed. What was mended since stands in PILOT.md too; four unseen days were tried after it. The programs that make, join and ask the marks lie with the other scripts of the workbench, in `.claude/skills/coordinator/scripts/annotate/`:
 
 - `instruction.py`: what a reader is told, for the first go over the talk and the later goes over the points.
 - `marker.py`: asks the readers, checks their answers and writes the lenses `marks`, `names`, `episodes`, `extras`, `claims`, `again`, `topics`. It uses the ground, the check of quotes and the sessions of `reader.py`.
 - `annotations.py`: joins what the steps of a reading have left into the form that is kept, one line for a message, and checks its numbers and pointers. The glosses, a reader's sentence on each point, go into a file beside it.
 - `marks.py`: the queries: what is owed, what a yes covered, what became of each offer, what a worker needs of the talk, the way back, figures. Only a commit or the curator's own word closes a line. What is owed comes by matters, and what is only said to be done is counted.
-- `newest.py`, `newest.json`: reads the newest third, part after part, with a proof by script after each. `known.json`: what is known to have been owed on 19 and 24 December, for that proof.
+- `annotate.py`: has readers mark the talk part after part, with a proof by script after each, and stores what is read.
+- `blocks.py`: the texts, the ranges, the files of the lenses. `quotes.py`: the lens of quotes.
+- `reader.py`: the text for a reader, its prompt, the sessions, the check, and the lenses of the first form of the marks. Its head says how to start it.
+
+Here:
+
+- `newest.json`: the settings for the newest third. `known.json`: what is known to have been owed on 19 and 24 December, for the proof.
+- `check_forms.py`: whether two forms of the marks say the same. `proof-keys.json`: what was owed on five more days, written down by somebody who had read the talk.
 - `pilot.py`, `pilot.json`: the pilot, step by step. `mended.json`: the readings after the mending.
 - `test_marks.py`: all of these on an invented conversation, without a model.
 
-The form of the trial:
+Of the first form of the marks, the trial's:
 
-- `blocks.py`: the texts, the ranges, the files of the lenses.
-- `quotes.py`: the lens of quotes.
-- `reader.py`: the text for a reader, its prompt, the sessions, the check, the three lenses, the shares. Its head says how to start it.
 - `points.py`: takes things out of the marks: by kind, by words, what is owed, the way back.
 - `score.py`: holds a reading against marks that exist.
 - `trial.json`, `whole.json`: the settings of the trial and of the whole.
 - `test_reading.py`: the scripts on an invented conversation, without a model. Run it after each change.
 
-The lenses lie on trial in `/tmp/claude-0/s/942566632896/scratchpad/reading-trial/` until the coordinator takes them over.
+The marks are the lenses `annotations` and `glosses` of the workbench. The files of the steps, and the lenses of the trial and the pilot, lie in `/tmp/claude-0/s/942566632896/scratchpad/reading-trial/`: programs that read them need `READING_BASE` set to it.

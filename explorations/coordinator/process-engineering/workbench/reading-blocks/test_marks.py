@@ -1,4 +1,5 @@
-"""test_marks.py: instruction.py, marker.py and marks.py on an invented conversation, without a model. Run it after each change of one."""
+"""test_marks.py: the programs of .claude/skills/coordinator/scripts/annotate/ on an invented conversation, without a model. Run it after each change of one."""
+import functools
 import json
 import os
 import re
@@ -415,28 +416,28 @@ def lists():
     keep = lambda some: K.keep('marks-hand', some, 'by hand', 'conversation', [ident(k) for k in range(1, 41)])
     without = [p for p in L if p['id'] != i(14, 6)]
     keep(without)
-    assert A.write('hand', 'hand', part) == (True, []) and line(14)['gone'] == [6] and A.check('hand') == [], line(14)
+    assert stores(A, 'hand', 'hand') is True and line(14)['gone'] == [6] and A.check('hand') == [], line(14)
     keep(L)
-    assert A.write('hand', 'hand', part) == (False, [i(14, 6) + ' had fallen away and is given again'])
+    assert stores(A, 'hand', 'hand') == i(14, 6) + ' had fallen away and is given again'
     keep([dict(p, at=[30, 40]) if p['id'] == i(39, 1) else p for p in without])
-    assert A.write('hand', 'hand', part) == (False, [i(39, 1) + ' stands now for other words'])
+    assert stores(A, 'hand', 'hand') == i(39, 1) + ' stands now for other words'
     keep(without + [dict(without[0], at=[1, 5])])
-    assert A.write('hand', 'hand', part) == (False, [without[0]['id'] + ' stands twice'])
+    assert stores(A, 'hand', 'hand') == without[0]['id'] + ' stands twice'
     keep([p for p in without if p['id'] != i(9, 4)])
-    assert A.write('hand', 'hand', part)[0] and A.check('hand') == []
+    assert stores(A, 'hand', 'hand') is True and A.check('hand') == []
     keep([p for p in without if p['id'] not in (i(9, 4), i(22, 1))])
-    assert A.write('hand', 'hand', part)[0] and A.check('hand') == ['%s -> %s leads to no point' % (i(23, 1), i(22, 1))], A.check('hand')
+    assert stores(A, 'hand', 'hand') == '%s -> %s leads to no point' % (i(23, 1), i(22, 1)) and A.check('hand') == []                # and nothing is written
     print('the lists are well')
 
 
 def newest(K, Q, R):
     """The program that reads part after part: all steps, the proof, a stop where a known line is closed, and nothing twice."""
-    import newest as N
+    import annotate as N
     folder, asked = os.environ['READING_TEST'] + '/newest', []
     os.makedirs(folder)
     with open(folder + '/known.json', 'w') as f:
         json.dump(dict(known=[dict(id=ident(9), words='a hook that counts my calls', what='the hook', gaps='')]), f)
-    a = dict(out=folder, name='n', **{'from': '2026-01-01'}, part=1000, size=100000, lanes=2, known=os.path.relpath(folder + '/known.json', HERE), dollars=dict.fromkeys(('read', 'cut', 'extras', 'claims', 'again', 'topics'), 1), minutes=1,
+    a = dict(out=folder, name='n', **{'from': '2026-01-01'}, part=1000, size=100000, lanes=2, known=folder + '/known.json', dollars=dict.fromkeys(('read', 'cut', 'extras', 'claims', 'again', 'topics'), 1), minutes=1,
              steps=[['read', 'middle', 'low'], ['cut', 'small', 'low'], ['extras', 'small', 'low'], ['claims', 'small', 'low'], ['again', 'middle', 'low'], ['topics', 'large', 'low']])
     K.names(a, ['small=x', 'middle=y', 'large=z'])
     # an ended context of the invented talk
@@ -458,7 +459,7 @@ def newest(K, Q, R):
     was, R.Reading.turn, K.Sessions.call, N.Newest.quotes, yes = (R.Reading.turn, K.Sessions.call), turn, call, lambda self, contexts: None, ['question']
     run = N.Newest(a)
     run.run()
-    assert [x.split(':')[0] for x in asked] == ['read', 'cut', 'extras', 'again', 'topics'] and run.proof(run.is_read(run.parts()))[0] and len(Q.Marks('annotations-ntalk').points) == len(Q.Marks('ntalk').points) > 3, asked
+    assert [x.split(':')[0] for x in asked] == ['read', 'cut', 'extras', 'again', 'topics'] and run.proof(run.is_read(run.parts()))[0] and len(Q.Marks('annotations-n').points) == len(Q.Marks('ntalk').points) > 3, asked
     run.locked.close()
     again = N.Newest(a)
     again.run()                                     # nothing is left to do
@@ -480,6 +481,14 @@ def newest(K, Q, R):
     R.Reading.turn, K.Sessions.call = was
 
 
+def stores(A, tag, name):
+    """Whether the join has written something, or what it finds wrong."""
+    try:
+        return A.join(tag, name)[1] > 0
+    except SystemExit as wrong:
+        return re.sub('^nothing stored, 1 faults: ', '', str(wrong))
+
+
 def joined(Q, tag, name, *asks):
     """The steps' files and the stored form that is made of them give the same answers, and the stored form is the smaller one."""
     import annotations as A
@@ -488,10 +497,10 @@ def joined(Q, tag, name, *asks):
     for x in asks:
         one, two = shown(Q, tag, *x), shown(Q, A.lens(name), *x)
         assert one == two and one, (x, [y for y in zip(one.split('\n'), two.split('\n')) if y[0] != y[1]][:3])
-    assert '"says"' not in open(A.W.lenses.lens_file(A.B.TRIAL, A.lens(name), part.name)).read() and set(A.glosses(name, part)) == {i for i, p in A.steps(tag, part)[0].items() if p.get('says')} != set()
+    assert '"says"' not in open(A.W.lenses.lens_file(A.home(), A.lens(name), part.name)).read() and set(A.glosses(name, part)) == {i for i, p in A.steps(tag, part)[0].items() if p.get('says')} != set()
     assert [x[0] for x in (A.steps(tag, part), A.load(name, part))][0].keys() == A.load(name, part)[0].keys()
-    assert A.write(tag, name, part) == (False, []) and A.check(name) == []                 # a second time it changes nothing
-    size = lambda x: os.path.getsize(A.W.lenses.lens_file(A.B.TRIAL, x, part.name))
+    assert stores(A, tag, name) is False and A.check(name) == []                 # a second time it changes nothing
+    size = lambda x: os.path.getsize(A.W.lenses.lens_file(A.home(), x, part.name))
     assert size(A.lens(name)) < sum(size(x) for x in ['marks-' + tag.split('+')[0], *tag.split('+')[1:]]), size(A.lens(name))
     A.main('--join', tag, name + '-short', '--drop', 'glosses')
     bare = lambda x: re.sub(r' \(gloss: [^)]*\)', '', x)
@@ -675,9 +684,10 @@ def talk_of(d, talk):
 
 if __name__ == '__main__':
     if sys.argv[1:] in (['inside'], ['lists']):
-        sys.path.insert(0, HERE)
+        sys.path.insert(0, HERE + '/../../../../../.claude/skills/coordinator/scripts/annotate')
         import blocks
-        blocks.W.BACKUP, blocks.W.LIVE = os.environ['READING_TEST'], os.environ['READING_TEST'] + '/none'
+        blocks.W.BACKUP, blocks.W.LIVE, whole = os.environ['READING_TEST'], os.environ['READING_TEST'] + '/none', blocks.W.everything
+        blocks.W.everything = functools.lru_cache(None)(lambda base=None: ([p._replace(open=False) for p in whole(base)[0]], whole(base)[1]))      # a part that goes on is not stored
         inside() if sys.argv[1] == 'inside' else lists()
     else:
         for name, talk in (('lists', LISTS), ('inside', TALK)):

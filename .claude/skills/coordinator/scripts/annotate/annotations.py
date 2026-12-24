@@ -1,15 +1,19 @@
 #!/usr/bin/env python3
-"""annotations.py: the stored form of the marks. The steps of a reading each write a file of their own while they run (marks-, extras-,
-claims-, again-, topics-, episodes-, names-); at the end of a context this joins them into one lens, annotations-NAME, which marks.py reads.
-The reader's sentence on each point, its gloss, goes into a second one, glosses-NAME. SCHEME.md, section 2, describes both for whoever reads them.
+"""annotations.py: two lenses of the workbench that readers made: "annotations", what the curator and the coordinator did with each stretch of
+their words, and "glosses", a reader's sentence on each stretch. The steps of a reading (annotate.py) each write a file of their own while
+they run (marks-, extras-, claims-, again-, topics-, episodes-, names-); this joins them for each part that is read, and stores them beside
+conversation/, from where the backup takes them. marks.py asks them. What each value means: SCHEME.md (blocks.py names its folder).
 
-  annotations.py --join STEPS NAME            joins what the steps have left, a file for each context; STEPS is the tag of the steps, as
-                                              marks.py takes it: talk+extras-talk.small+topics-talk.large
+  annotate.py ARGS.json --store               does all of it for a reading, by the command that made it
+  annotations.py --join STEPS [NAME]          joins and stores what the steps have left for all parts; STEPS is their tag, as marks.py takes
+                                              it: talk+extras-talk.small+topics-talk.large. A second time it changes nothing.
+                                              NAME stands behind the names of the lenses, for a trial: annotations-NAME.
                                               --drop glosses leaves these out, --drop subject,topic,opens a field of the points;
-                                              --out DIR writes to another base
-  annotations.py --check NAME                 whether every number stands once in its message, and every pointer leads to a point
-  annotations.py --size NAME                  how large it is beside the talk that it is about, field by field
-  annotations.py --gloss NAME ID...           the gloss of a point, or those of a message
+                                              --out DIR writes to another base than the backup's workbench/
+  annotations.py --check [NAME]               whether every number stands once in its message, every pointer leads to a point, and every
+                                              word that is not the reader's own stands in the talk
+  annotations.py --size [NAME]                how large they are beside the talk that they are about, field by field
+  annotations.py --gloss ID...                the gloss of a point, or those of a message
 
 The first line of a file says what it is, as in every lens; then comes a line for each message or text that holds marks:
 
@@ -22,7 +26,7 @@ field beside the ID holds for every point that hasn't its own; null says that th
 "ID[a:b]" words that no point holds, "ID" a message or work, "?words" words from before that a script has to look for, "page" the passage of
 a page. topics.json in the same folder has the wide topics, each with its narrow ones.
 
-A line of glosses-NAME, by the same numbers: {"id":"c2622ea3-8415","glosses":{"1":"The curator wants the hook switched on at once."}}
+A line of glosses, by the same numbers: {"id":"c2622ea3-8415","glosses":{"1":"The curator wants the hook switched on at once."}}
 A script fetches a gloss where the words of a point say too little by themselves, or are cut, and looks for a word in it too.
 """
 import collections
@@ -41,17 +45,31 @@ PLACE = re.compile(r'(\w{8}-\w{4}(?:\.\d+)?)(?:\[(\d+):(\d+)\])?$')
 number = lambda i: int(i.partition('.')[2] or 0)
 
 
-def lens(name):
-    return 'annotations-' + name
+def lens(name=''):
+    return 'annotations' + ('-' + name if name else '')
 
 
-def beside(name):
-    return 'glosses-' + name
+def beside(name=''):
+    return 'glosses' + ('-' + name if name else '')
 
 
-def table(name, base=B.TRIAL):
+def name_of(tag):
+    """The name behind the lens that a tag of marks.py means, or None if it means the files of the steps."""
+    return tag[len(lens()) + 1:] if re.fullmatch(r'annotations(-[\w-]+)?', tag) else None
+
+
+def home():
+    """The workbench that the backup keeps. ANNOTATIONS_BASE in the environment names another folder, for a trial."""
+    return os.environ.get('ANNOTATIONS_BASE') or W.BACKUP + '/workbench'
+
+
+def stored(what, part, base=None):
+    return B.stored(what, part, base or home())
+
+
+def table(name='', base=None):
     """{narrow topic: its wide one}"""
-    path = '%s/%s/topics.json' % (base, lens(name))
+    path = '%s/%s/topics.json' % (base or home(), lens(name))
     if not os.path.exists(path):
         return {}
     with open(path) as f:
@@ -136,9 +154,9 @@ def explained(lines, points):
             yield dict(id=line['id'], glosses=said)
 
 
-def glosses(name, part, base=B.TRIAL):
+def glosses(name, part, base=None):
     """{point: its gloss}, as far as they are kept."""
-    return {'%s.%s' % (x['id'], n): text for x in B.stored(beside(name), part, base) or () for n, text in x['glosses'].items()}
+    return {'%s.%s' % (x['id'], n): text for x in stored(beside(name), part, base) or () for n, text in x['glosses'].items()}
 
 
 def unpack(lines, wide):
@@ -160,9 +178,9 @@ def unpack(lines, wide):
     return points, episodes, names, read
 
 
-def load(name, part, base=B.TRIAL):
+def load(name, part, base=None):
     """What steps() gives, from the stored form; four empty ones without a file."""
-    lines = B.stored(lens(name), part, base)
+    lines = stored(lens(name), part, base)
     return unpack(lines, table(name, base)) if lines is not None else ({}, {}, [], {})
 
 
@@ -174,19 +192,21 @@ def save(path, text):
 
 
 def topics(name, base, found):
-    """Takes new narrow topics into the table. found: {narrow: wide}"""
+    """Takes new narrow topics into the table. found: {narrow: wide}. Whether it is another one now."""
     wide = table(name, base)
     for n in found:
         if wide.get(n, found[n]) != found[n]:
             print('the topic "%s" stands under "%s" and now under "%s": the first one stays' % (n, wide[n], found[n]), file=sys.stderr)
-    if set(found) - set(wide):
-        out = collections.defaultdict(list)
-        for n, w in sorted({**found, **wide}.items(), key=lambda x: x[::-1]):
-            out[w].append(n)
-        save('%s/%s/topics.json' % (base, lens(name)), json.dumps(out, ensure_ascii=False, indent=0) + '\n')
+    if not set(found) - set(wide):
+        return False
+    out = collections.defaultdict(list)
+    for n, w in sorted({**found, **wide}.items(), key=lambda x: x[::-1]):
+        out[w].append(n)
+    save('%s/%s/topics.json' % (base, lens(name)), json.dumps(out, ensure_ascii=False, indent=0) + '\n')
+    return True
 
 
-def fallen(tag, name, part, points, base=B.TRIAL):
+def fallen(tag, name, part, points, base):
     """({message: the numbers that have fallen away}, [what is wrong]): a number stands for one point for good. What the steps call "gone"
     has fallen away, and what stood in the stored form and isn't there any more."""
     gone, wrong, there = collections.defaultdict(set), [], set()
@@ -196,7 +216,7 @@ def fallen(tag, name, part, points, base=B.TRIAL):
         elif x['act'] not in ('none', 'unread'):
             wrong += [x['id'] + ' stands twice'] * (x['id'] in there)
             there.add(x['id'])
-    for line in B.stored(lens(name), part, base) or ():
+    for line in stored(lens(name), part, base) or ():
         i = line['id']
         gone[i] |= {*line.get('gone', ())} | {x['n'] for x in line['points'] if '%s.%d' % (i, x['n']) not in points}
         wrong += ['%s.%d stands now for other words' % (i, x['n']) for x in line['points'] if '%s.%d' % (i, x['n']) in points and not B.over(x['at'], points['%s.%d' % (i, x['n'])]['at'])]
@@ -204,52 +224,66 @@ def fallen(tag, name, part, points, base=B.TRIAL):
     return gone, wrong
 
 
-def write(tag, name, part, drop=(), base=B.TRIAL):
-    """Joins the steps of a part. (True if it says something else than what stood there, [what is wrong]); then nothing is written."""
+def made_of(tag, name, part, drop, base):
+    """What the steps of a part come to: (the files' first line, {lens: lines}, {narrow topic: wide}, [what is wrong]); None without a reading."""
     points, episodes, names, read = steps(tag, part)
     if not read:
-        return False, []
+        return None
     gone, wrong = fallen(tag, name, part, points, base)
-    if wrong:
-        return False, wrong
-    topics(name, base, {p['topic'][1]: p['topic'][0] for p in points.values() if p.get('topic')})
     on = lambda x: W.lenses.lens_file(B.TRIAL, x, part.name)
     heads = {x: W.lenses.lines(on(x))[0] for x in ['marks-' + tag.split('+')[0], *tag.split('+')[1:]] if os.path.exists(on(x))}
-    head = dict(of=part.of, part=part.part, on=dict(conversation=W.lenses.hash_of(on('conversation'))), by={x: h['by'] for x, h in heads.items()}, made=max(h['made'] for h in heads.values()))
-    lines, new = pack(points, episodes, names, read, gone, drop), []
-    for x, L in (lens(name), lines), (beside(name), list(explained(lines, points)) if 'glosses' not in drop else []):
-        if L:
-            text = ''.join(json.dumps(y, ensure_ascii=False, separators=(',', ':')) + '\n' for y in [dict(lens=x, **head), *L])
-            new.append(W.lenses.conversation.save(W.lenses.lens_file(base, x, part.name), text.encode('utf-8', 'replace'), part.start, part.end))
-    return any(new), []
+    ground, now = heads['marks-' + tag.split('+')[0]]['on'].get('conversation'), W.lenses.hash_of(W.lenses.lens_file(W.BACKUP + '/workbench', 'conversation', part.name))
+    if part.open or ground != now:
+        wrong.append('%s: its conversation %s' % (part.name, 'has not ended' if part.open else 'has changed since it was read, so its ranges may not fit'))
+    head = dict(of=part.of, part=part.part, on=dict(conversation=ground), by='; '.join('%s: %s' % (x.partition('-')[0], h['by']) for x, h in heads.items()), made=max(h['made'] for h in heads.values()))
+    lines = pack(points, episodes, names, read, gone, drop)
+    return head, {lens(name): lines, beside(name): [] if 'glosses' in drop else list(explained(lines, points))}, {p['topic'][1]: p['topic'][0] for p in points.values() if p.get('topic')}, wrong
 
 
-def join(tag, name, drop=(), base=B.TRIAL):
-    """Joins all that the steps have left: (contexts, how many of them are new or changed). All at once, since the pointers of one context
-    lead into others. It ends with a message if a number or a pointer is wrong."""
-    done = [write(tag, name, p, drop, base) for p in W.everything()[0] if B.stored('marks-' + tag.split('+')[0], p)]
-    wrong = [x for _, L in done for x in L] + check(name, base)
+def join(tag, name='', only=None, drop=(), base=None):
+    """Joins what the steps have left for all parts, or for those of these names, and stores it: (parts, how many files are new or changed).
+    All at once, since the pointers of one part lead into others: if anything is wrong, nothing is written, and it ends with a message."""
+    base = base or home()
+    parts = [p for p in W.everything()[0] if only is None or p.name in only]
+    new = {p: x for p in parts for x in [made_of(tag, name, p, drop, base)] if x}
+    wrong = [x for *_, L in new.values() for x in L] or faults([x[1][lens(name)] if p in new else stored(lens(name), p, base) or () for p in W.everything()[0] for x in [new.get(p)]])
     if wrong:
-        sys.exit('%d faults: %s' % (len(wrong), '; '.join(wrong[:8])))
-    return len(done), sum(new for new, _ in done)
+        sys.exit('nothing stored, %d faults: %s' % (len(wrong), '; '.join(wrong[:8])))
+    changed = 0
+    with W.Lock(base):
+        changed += topics(name, base, {n: w for _, _, found, _ in new.values() for n, w in found.items()})
+        for p, (head, files, _, _) in new.items():
+            for x, lines in files.items():
+                if lines:
+                    text = ''.join(json.dumps(y, ensure_ascii=False, separators=(',', ':')) + '\n' for y in [dict(lens=x, **head), *lines])
+                    changed += bool(W.lenses.conversation.save(W.lenses.lens_file(base, x, p.name), text.encode('utf-8', 'replace'), p.start, p.end))
+    return len(new), changed
 
 
-def check(name, base=B.TRIAL):
-    """What is wrong in the stored form: a number that stands twice in its message, and a pointer that leads to no point."""
-    parts, there, wrong = [B.stored(lens(name), p, base) or () for p in W.everything()[0]], set(), []
-    for line in (x for lines in parts for x in lines):
+def faults(files):
+    """What is wrong in the lines of all parts: a number that stands twice in its message or has fallen away, a pointer that leads to no
+    point, and in a name or in words to search for a word that the talk doesn't have. The other words are the reader's own."""
+    there, wrong, said = set(), [], {w for t in B.texts() for w, _, _ in B.words_of(t.text)}
+    for line in (x for lines in files for x in lines):
         for x in line['points']:
             i = '%s.%d' % (line['id'], x['n'])
             wrong += [i + ' stands twice'] * (i in there) + [i + ' has fallen away'] * (x['n'] in line.get('gone', ()))
             there.add(i)
-    for points in (load(name, p, base)[0] for p in W.everything()[0]):
-        for p in points.values():
+        for text in [name for name, _, _ in line.get('names', ())] + [t[1:] for x in line['points'] for k in I.LINKS for t in x.get(k, ()) if t[:1] == '?']:
+            wrong += ['%s: the talk has no word "%s"' % (line['id'], w) for w, _, _ in B.words_of(text) if w not in said]
+    for lines in files:
+        for i, p in unpack(lines, {})[0].items():
             to = [t['id'] for k in I.LINKS for t in p.get(k, ()) if '.' in t.get('id', '')] + ([p['episode']] if p.get('episode') else [])
-            wrong += ['%s -> %s leads to no point' % (p['id'], i) for i in to if i not in there]
+            wrong += ['%s -> %s leads to no point' % (i, x) for x in to if x not in there]
     return wrong
 
 
-def size(name, base=B.TRIAL):
+def check(name='', base=None):
+    return faults([stored(lens(name), p, base) or () for p in W.everything()[0]])
+
+
+def size(name='', base=None):
+    base = base or home()
     talk, n, marks, extra, fields = 0, 0, 0, 0, collections.Counter()
     for part in W.everything()[0]:
         path = W.lenses.lens_file(base, lens(name), part.name)
@@ -258,10 +292,10 @@ def size(name, base=B.TRIAL):
             talk += sum(len(r['text']) for r in W.rows(part) if r['kind'] in ('curator', 'coordinator'))
             with open(path) as f:
                 marks += len(f.read())
-            if B.stored(beside(name), part, base):
+            if stored(beside(name), part, base):
                 with open(W.lenses.lens_file(base, beside(name), part.name)) as f:
                     extra += len(f.read())
-            for line in B.stored(lens(name), part, base):
+            for line in stored(lens(name), part, base):
                 for p in [{k: v for k, v in line.items() if k != 'points'}, *line['points']]:
                     fields.update({k: len(json.dumps(v, ensure_ascii=False)) + len(k) + 4 for k, v in p.items()})
                 fields['number of points'] += len(line['points'])
@@ -271,7 +305,7 @@ def size(name, base=B.TRIAL):
 
 
 def main(*what):
-    drop, base, rest = [], B.TRIAL, list(what)
+    drop, base, rest = [], None, list(what)
     if '--drop' in rest:
         k = rest.index('--drop')
         drop = rest[k + 1].split(',')
@@ -282,20 +316,20 @@ def main(*what):
         del rest[k:k + 2]
     if set(drop) - set(OPTIONAL):
         sys.exit('only these can be left out: ' + ', '.join(OPTIONAL))
-    if rest[0] == '--join':
-        print('%d contexts joined, %d of them new or changed' % join(rest[1], rest[2], drop, base))
+    if rest[0] == '--join' and len(rest) > 1:
+        print('%d parts joined, %d files new or changed' % join(*rest[1:3], drop=drop, base=base))
     elif rest[0] == '--check':
-        print('\n'.join(check(rest[1], base)) or 'every number stands once, and every pointer leads to a point')
+        print('\n'.join(check(*rest[1:2], base=base)) or 'every number stands once, every pointer leads to a point, every word that is not the reader\'s own stands in the talk')
     elif rest[0] == '--gloss':
         for part in W.everything()[0]:
-            for i, text in glosses(rest[1], part, base).items():
-                if any(i == x or B.bare(i).startswith(x) for x in rest[2:]):
+            for i, text in glosses('', part, base).items():
+                if any(i == x or B.bare(i).startswith(x) for x in rest[1:]):
                     print(i, text)
     elif rest[0] == '--size':
-        size(rest[1], base)
+        size(*rest[1:2], base=base)
     else:
         sys.exit(__doc__)
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:]) if len(sys.argv) > 2 else print(__doc__)
+    main(*sys.argv[1:]) if len(sys.argv) > 1 else print(__doc__)

@@ -27,11 +27,13 @@ closes nothing. Whether work that nobody spoke of again was done, no tie can tel
 """
 import collections
 import json
+import os
 import re
 import signal
 import sys
 
-import blocks as B
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)) + '/../../../../../.claude/skills/coordinator/scripts/annotate')
+import blocks as B                                          # noqa: E402
 
 HIS = {'question', 'request', 'proposal', 'decision', 'correction', 'criterion', 'promise'}
 MINE = {'question', 'proposal', 'promise'}
@@ -149,18 +151,6 @@ class Marks:
         return out
 
 
-def parts_of(where):
-    """The parts of a stretch, and a test whether a record lies in it."""
-    if not where:
-        return None, lambda t: True
-    if B.W.is_id(where[0].partition('..')[0]):
-        c, rows = B.W.stretch(where[0])
-        ids = {B.bare(r['id']) for r in rows}
-        return [B.W.part_named(c)[0]], lambda t: t.id in ids
-    a, b = B.W.span(*where[:2])
-    return None, lambda t: a <= t.ts <= b
-
-
 def main(*what):
     o, name = collections.defaultdict(list), None
     for x in what:
@@ -169,7 +159,7 @@ def main(*what):
             o[name]
         else:
             o[name].append(x)
-    parts, inside = parts_of(o.get('in'))
+    parts, inside = B.parts_of(o.get('in'))
     M = Marks((o.get('tag') or [''])[0], parts)
     here = {i for i in M.points if inside(M.text[B.bare(i)])}
     fits = lambda p: p['id'] in here and (not o.get('who') or M.who(p['id']) == o['who'][0]) and (not o.get('about') or re.search(o['about'][0], p['says'] + ' ' + p['subject'], re.I)) and (

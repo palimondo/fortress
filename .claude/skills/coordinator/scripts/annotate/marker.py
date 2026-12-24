@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""marker.py: marks the conversation by SCHEME.md. The first go reads the talk: points with their act and what each goes back to,
+"""marker.py: marks the conversation by SCHEME.md (blocks.py names its folder). The first go reads the talk: points with their act and what each goes back to,
 finished work, explained names, episodes. The later goes read the points alone, never the talk: how a point is meant and whether it
 got across, what a claim rests on, what says an earlier point again, topics. None of them closes anything: that takes a commit or a
 word of the curator's (marks.py). The text for the readers is in instruction.py; the ground
@@ -400,6 +400,26 @@ def wrapped(S, most, system):
     with open(S.claude, 'w') as f:
         f.write(WRAP % (most, S.out + '/system.txt'))
     os.chmod(S.claude, 0o755)
+
+
+def one_to_one(P, O):
+    """The points of O that get a point of P for themselves, by the largest matching: two of them that lie in one point of P get one between
+    them. pairs() asks for ranges that are nearly the same, which counts a finer cut as a loss."""
+    by, took = collections.defaultdict(list), {}
+    for n, p in enumerate(P):
+        by[B.bare(p['id'])].append(n)
+    size = lambda x: x['at'][1] - x['at'][0]
+    fit = [[n for n in by[B.bare(o['id'])] if B.over(P[n]['at'], o['at']) >= 0.5 * min(size(P[n]), size(o))] for o in O]
+
+    def go(k, seen):
+        for n in fit[k]:
+            if n not in seen:
+                seen.add(n)
+                if n not in took or go(took[n], seen):
+                    took[n] = k
+                    return True
+        return False
+    return [o for k, o in enumerate(O) if go(k, set())]
 
 
 def names(a, given=()):

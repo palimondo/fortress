@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""marks.py: asks the annotations of the conversation, the marks that marker.py left, by script alone. SCHEME.md, section 7, says what the states mean.
+"""marks.py: asks the annotations of the conversation by script alone: what the coordinator owes the curator, what a yes covered, what a
+worker has to know. The lens is in the workbench; blocks.py names the folder of SCHEME.md, whose section 7 says what the states mean.
 
 One rule holds for what is owed, in the curator's words: "A line stays open until a commit or your own word closes it." So what the
 coordinator says of a line, that it is done or answered, stands beside it with its words, and the line stays on the list.
@@ -30,7 +31,7 @@ coordinator says of a line, that it is done or answered, stands beside it with i
   themselves ("Can you cost it?") or are cut.
   Where: --in ID..ID or FROM [TO]; --who curator; --json gives a line for each point, with its words; --all shows the bare
          explanations too that a reader had marked against its instruction; --gloss the reader's sentences in place of the words
-  TAG: annotations-NAME, the stored form that annotations.py makes of a reading; annotations-talk if none is given. While the steps of a
+  TAG: none for the lens of the workbench; annotations-NAME for one on trial. While the steps of a
        reading still run, their own files: talk+extras-talk.READER+again-talk.READER+topics-talk.READER
 """
 import collections
@@ -130,7 +131,7 @@ class Marks:
         self.text, self.points, self.episodes, self.names, self.read, self.parts = {t.id: t for t in B.texts()}, {}, {}, [], {}, parts or W.everything()[0]
         self.tag, self.said = tag, {}
         for part in self.parts:
-            points, episodes, names, read = A.load(tag[len(A.lens('')):], part) if tag.startswith(A.lens('')) else A.steps(tag, part)
+            points, episodes, names, read = A.steps(tag, part) if A.name_of(tag) is None else A.load(A.name_of(tag), part)
             self.points.update(points)
             self.episodes.update(episodes)
             self.names += names
@@ -192,7 +193,7 @@ class Marks:
             return p['says']
         part = self.text[B.bare(p['id'])].part
         if part not in self.said:
-            self.said[part] = A.glosses(self.tag[len(A.lens('')):], W.everything()[0][part]) if self.tag.startswith(A.lens('')) else {}
+            self.said[part] = {} if A.name_of(self.tag) is None else A.glosses(A.name_of(self.tag), W.everything()[0][part])
         return self.said[part].get(p['id'], '')
 
     def meant(self, p, n=10 ** 6):
@@ -1096,15 +1097,14 @@ def main(*what):
             tag = x
     inside = lambda t: True
     if o.get('in'):
-        import points
-        _, inside = points.parts_of(o['in'])
+        _, inside = B.parts_of(o['in'])
     if 'figures' in o:
         for t in B.texts():
             for m in re.finditer(r'[^.?!\n]*(?:[.?!](?=\S)[^.?!\n]*)*', t.text):
                 if inside(t) and re.search(o['figures'][0], m[0], re.I) and FIGURE.search(m[0]):
                     print('%s %s %s [%s] %s' % (t.id, t.ts[5:16].replace('T', ' '), t.who, '; '.join(x[0].strip() for x in FIGURE.finditer(m[0])), ' '.join(m[0].split())[:240]))
         return
-    tag = tag or A.lens('talk')
+    tag = tag or A.lens()
     M = Marks(tag)
     if not M.points:
         sys.exit('no marks by the name ' + tag)

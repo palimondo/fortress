@@ -267,7 +267,7 @@ def main():
         check('the check finds each fault', (len(faults), [any(x in f for f in faults) for x in ('do not stand', 'no record has the ID ' + uid(99)[:13], '.3', 'is no stretch', 'about names', 'no line with an ID')]), (7, [True] * 6))
         check('one fault, and nothing is written', (len(lenses.put(base, 'failures', good + bad[:1], by)[0]), tree(base) == before), (1, True))
         check('a script\'s lens, an odd name, an open part and an unknown ground are refused', [len(lenses.put(base, *x)[0]) for x in (
-            ('files', good, by), ('My lens', good, by), ('failures', [dict(id=uid(31)[:13])], by), ('failures', good, by, ('kinds',)))], [1, 1, 1, 1])
+            ('files', good, by), ('annotations', good, by), ('My lens', good, by), ('failures', [dict(id=uid(31)[:13])], by), ('failures', good, by, ('kinds',)))], [1, 1, 1, 1, 1])
         check('a lens is put under the names of its parts, also of one that gave nothing', lenses.put(base, 'failures', good[:2], by, read=[uid(20)[:13]]), ([], [name, second]))
         head = lenses.lines('%s/failures/%s.jsonl' % (base, name))[0]
         check('its first line says what it is', {x: head[x] for x in ('lens', 'of', 'part', 'on', 'by')}, dict(lens='failures', of=CLOUD, part='start', on=dict(conversation=lenses.hash_of('%s/conversation/%s.jsonl' % (base, name))), by=by))

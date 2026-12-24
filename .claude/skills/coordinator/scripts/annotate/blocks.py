@@ -1,5 +1,6 @@
 """blocks.py: what the scripts of this folder share: the texts of the conversation, the way from quoted words to a range of
-characters, and the files of the lenses. READING.md beside it says what the lenses are.
+characters, and the files of the lenses. The study that they come from, with what each mark means (SCHEME.md) and the tests, is
+explorations/coordinator/process-engineering/workbench/reading-blocks/.
 
 A range [a, b] counts characters in the text of one record, from 0, b not included. The text of a record is what its line of the
 conversation says, without the white space at both ends: message.content of a message, its text blocks; attachment.prompt of a
@@ -15,13 +16,14 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(HERE + '/../../../../..')
-sys.path.insert(0, ROOT + '/.claude/skills/coordinator/scripts')
+STUDIES = ROOT + '/explorations/coordinator/process-engineering/workbench'
+sys.path.insert(1, HERE + '/..')
 sys.dont_write_bytecode = True
 import lenses                                       # noqa: E402
 import workbench as W                               # noqa: E402
 from conversation import text_of                    # noqa: E402
 
-TRIAL = os.environ.get('READING_BASE', '/tmp/claude-0/s/942566632896/scratchpad/reading-trial')       # where the lenses lie on trial
+TRIAL = os.environ.get('READING_BASE') or W.BACKUP + '/workbench'      # where the steps of a reading leave their lenses: git ignores them there, but one of a run's own is better
 WORD = re.compile(r'[^\W_]+')
 LINK = re.compile(r'\]\((?:[^()\s]|\([^()\s]*\))*\)')         # the address of a link, which a copy from the phone lacks
 bare = lambda x: x.partition('.')[0]
@@ -104,6 +106,18 @@ def place(text, quote):
     return [a, b]
 
 
+def parts_of(where):
+    """The parts of a stretch, and a test whether a record lies in it."""
+    if not where:
+        return None, lambda t: True
+    if W.is_id(where[0].partition('..')[0]):
+        c, rows = W.stretch(where[0])
+        ids = {bare(r['id']) for r in rows}
+        return [W.part_named(c)[0]], lambda t: t.id in ids
+    a, b = W.span(*where[:2])
+    return None, lambda t: a <= t.ts <= b
+
+
 MARKED = re.compile(r'^[ \t]*>.*$', re.M)
 
 
@@ -122,14 +136,14 @@ def over(a, b):
     return max(0, min(a[1], b[1]) - max(a[0], b[0]))
 
 
-def store(lens, part, lines, by, on, base=TRIAL):
+def store(lens, part, lines, by, on, base=None):
     """A lens's file for a part, as lenses.py writes it."""
-    return lenses.write_lens(base, lens, part, lines, by, on)
+    return lenses.write_lens(base or TRIAL, lens, part, lines, by, on)
 
 
-def stored(lens, part, base=TRIAL):
+def stored(lens, part, base=None):
     """The lines of a lens for a part, without the first, which says what the lens is; None without a file."""
-    path = lenses.lens_file(base, lens, part.name)
+    path = lenses.lens_file(base or TRIAL, lens, part.name)
     return lenses.lines(path)[1:] if os.path.exists(path) else None
 
 

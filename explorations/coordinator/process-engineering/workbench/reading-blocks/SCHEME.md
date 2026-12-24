@@ -52,7 +52,7 @@ What no mark answers, on purpose: whether a text carries a requirement (3), what
 
 ### What is stored
 
-One file for each context, and in it one line for each message or text that holds marks. The scripts read this form. `annotations.py` makes it at the end of a context, from the files that the steps of the reading leave.
+Two lenses of the workbench, `annotations/` and `glosses/`, beside `conversation/` in its folder. They have a file for each part of the conversation, from one compaction to the next, and in it a line for each message or text that holds marks. The scripts read this form. `annotations.py` makes it once a part is read, from the files that the steps of the reading leave.
 
     {"id":"8f9fb423-d47b", "episode":"e0c763f4-552b.1", "subject":"checks after repair", "topic":"the time that the gate takes",
      "points":[{"n":2, "at":[352,704], "act":"answer", "to":["5603c546-d1d8.2"], "subject":"gate duration"},
@@ -65,13 +65,13 @@ One file for each context, and in it one line for each message or text that hold
 - **A topic is its name in words,** the narrow one. `topics.json` in the same folder has each wide topic once, with its narrow ones.
 - **`opens`** stands on the first point of an episode, with its `subject`, `wanted` and `came`. **`names`** beside the ID: the name that is explained, from where, to where. **`gone`**: the numbers that have fallen away. **`unread`**: no reader gave a line for the message.
 
-**The gloss** of a point is the reader's one sentence on it. The glosses lie in a file of their own beside this one, a line for a message, each sentence by its point's number:
+**The gloss** of a point is the reader's one sentence on it. The lens `glosses` has a line for a message, each sentence by its point's number:
 
     {"id":"8f9fb423-d47b", "glosses":{"2":"The design landed: one JVM compiles everything and a script runs programs two at a time.", "3":"…"}}
 
 A query fetches a gloss where the words of a point say too little by themselves, or are cut, and sets it behind them: "Can you cost it?" (gloss: The curator asks what the voice exchange cost.) It also looks for a word there, since the dictation has garbled some. Without the glosses all queries work, and find a little less.
 
-**The join checks itself,** and `annotations.py --check NAME` checks it again: a number stands once in its message, one that fell away is not given again, a number keeps its words, and every pointer leads to a point that is there. If one of these fails, the join stops with a message, and a context with a wrong number isn't written.
+**The join checks itself,** and `annotations.py --check` checks it again: a number stands once in its message, one that fell away is not given again, a number keeps its words, every pointer leads to a point that is there, and every word that is not the reader's own stands in the talk. The conversation still has to be the one that was read, since ranges count its characters. If one of these fails, nothing is written, and a message says why. `check_forms.py` beside this page holds two forms against each other, by the queries, by keys of seven days and by the scripts of studies: run it after a change of the form.
 
 **Its size,** on 58 contexts with 18,177 points: 0.77 characters for one of the talk, and 0.46 more for the glosses. The files of the steps have 2.5. All queries give the same answers from both forms (PILOT.md, "The queries, mended").
 
@@ -92,7 +92,7 @@ Each step has a file of its own while a reading runs. The fields mean the same a
 - `to`: the point, the words or the work that it goes back to: the standard's functional and feedback dependence. **An answer, a yes, a no and finished work lead to the very thing:** both passages name the same, and the one settles the whole of the other. That something was said right after it, or as a reply to it, is no tie. Every other point leads to what set it off. Empty if nothing did. A place that lies before the text that the reader got has `seek`, words to search for.
 - `retracts`: a further place in the same form, only where it applies (section 5). `restates` and `replaces` are the same, from a later go.
 - `says`: one plain sentence, at most 20 words. It mends the dictation, and the later steps read it instead of the talk. No query gives it back in place of the words. In the stored form it is the gloss.
-  - It can be left out: `"says": "never"` in the arguments of marker.py or newest.py, or `"needed"`, only where the words can't be understood alone. The later steps then read the subject and the words. Without the setting it is `"always"`.
+  - It can be left out: `"says": "never"` in the arguments of marker.py or annotate.py, or `"needed"`, only where the words can't be understood alone. The later steps then read the subject and the words. Without the setting it is `"always"`.
   - Tried on the evening of 24 December 2026, each form three times on the two known stretches and the one of October, the step `cut` made. "Always" has the older readings of these stretches too. In brackets the lowest and the highest reading:
 
     | | always | never | needed |

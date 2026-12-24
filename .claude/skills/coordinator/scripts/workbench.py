@@ -41,7 +41,10 @@ post-mortem or one question. It joins the conversation and the lenses, and store
   For a study, stage by stage:
   workbench.py --share 12bcb268              a context, or a stretch ID..ID, for a reader who is not to know its date,
                                              model, effort or size; it warns of words that tell them
-  workbench.py --take conversation,files 12bcb268        lenses joined, in order of time; also of ID..ID or FROM TO
+  workbench.py --take conversation,files 12bcb268        lenses joined, in order of time; also of ID..ID or FROM TO. With
+                                             annotations,glosses: what each stretch of a message does, on what topic, and a
+                                             reader's sentence on it. What is owed, what a yes covered, what a worker has to know:
+                                             annotate/marks.py asks these two
   workbench.py --check lines.jsonl           the faults of what a reader found: an ID, or words, that do not stand there
   workbench.py --put NAME lines.jsonl [PART...] --by 'Sonnet at medium, PROMPT@COMMIT' [--on conversation,files] [--again]
                                              the same check, then stores the lines as the lens NAME, in the files of their
@@ -533,7 +536,7 @@ def take(names, found, wanted, base=None):
         part, mine = part_named(c, base)[0], [r for r in wanted if r['context'] == c[0]['id']]
         if not mine:
             continue
-        order, last = {r['id']: r for r in c}, ''
+        order, last = {x: r for r in reversed(c) for x in (r['id'].partition('.')[0], r['id'])}, ''        # a lens can name a record that holds several messages
         lines = [(r['ts'], 0, view([c], [r]).strip('\n')) for r in mine] if 'conversation' in names else []
         a, b = mine[0]['ts'], max(r['ts'] for r in c) if mine[-1] is [r for r in c if r['kind'] not in ROWS][-1] else mine[-1]['ts']
         whole = mine[0]['kind'] == 'context'

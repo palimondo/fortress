@@ -28,7 +28,8 @@ import os
 import re
 import sys
 
-import blocks as B
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)) + '/../../../../../.claude/skills/coordinator/scripts/annotate')
+import blocks as B                                          # noqa: E402
 import instruction as I
 import marker as K
 import marks as Q
@@ -381,26 +382,6 @@ def later(a, go, x, y, key='key'):
     return '\n'.join(out)
 
 
-def one_to_one(P, O):
-    """The points of O that get a point of P for themselves, by the largest matching: two of them that lie in one point of P get one between
-    them. pairs() asks for ranges that are nearly the same, which counts a finer cut as a loss."""
-    by, took = collections.defaultdict(list), {}
-    for n, p in enumerate(P):
-        by[B.bare(p['id'])].append(n)
-    size = lambda x: x['at'][1] - x['at'][0]
-    fit = [[n for n in by[B.bare(o['id'])] if B.over(P[n]['at'], o['at']) >= 0.5 * min(size(P[n]), size(o))] for o in O]
-
-    def go(k, seen):
-        for n in fit[k]:
-            if n not in seen:
-                seen.add(n)
-                if n not in took or go(took[n], seen):
-                    took[n] = k
-                    return True
-        return False
-    return [o for k, o in enumerate(O) if go(k, set())]
-
-
 def score(a, n, on=None):
     """A reading held against the key, on the stretches that it has read; what was read after the mending, against the mended key."""
     key = 'keym' if n not in ('1', '2') and there(a, 'keym') else 'key'
@@ -425,7 +406,7 @@ def score(a, n, on=None):
     lost = [o for o in O if o['id'] in state and not found(o)]
     own = {o['id'] for o in to_key.values()}
     lines = ['%s: %s of the curator\'s points found, %s of the coordinator\'s; as a point of its own %s and %s, one to one %s and %s; %d points that the key has not' % (n, *[share(sum(map(found, mine(w))), len(mine(w))) for w in ('curator', 'coordinator')], *[share(sum(o['id'] in own for o in mine(w)), len(mine(w))) for w in ('curator', 'coordinator')],
-                 *[share(len(one_to_one([p for p in P if X.who(p['id']) == w], mine(w))), len(mine(w))) for w in ('curator', 'coordinator')], len(spare)),
+                 *[share(len(K.one_to_one([p for p in P if X.who(p['id']) == w], mine(w))), len(mine(w))) for w in ('curator', 'coordinator')], len(spare)),
              '   act right %s; leads to the right text %s' % (share(sum(act(p) == act(o) for p, o in both), len(both)), share(sum(bool(same(p, o)) for p, o in places), len(places))),
              '   of %d things that wait: %d not found, %d without a point of their own, ' % (len(state), len(lost), sum(i not in own for i in state)) + ('%d shown as done or answered that are not (%.1f in 100)%s' % (len(wrong), 100 * len(wrong) / max(1, len(waits)), ': ' + ', '.join(p['id'] for p in wrong[:8]) if wrong else '') if places else 'nothing says what closes them')]
     for v in (*I.ACTS, I.DONE):

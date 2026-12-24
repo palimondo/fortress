@@ -196,12 +196,7 @@ The proof on the morning of 8 December, by somebody who had mended nothing, pass
 
 **The stored form.** On 58 contexts with 18,177 points and 3.47 million characters of talk, the steps' files have 8.65 million characters, 2.5 to 1. Joined, one line for a message, the marks have 2.67, 0.77 to 1. The glosses, a reader's sentence on each point, lie in a file of their own with 1.61, 0.46 to 1. All nineteen queries that I held against each other, over the 58 contexts, give the same answers from the steps' files and from the stored form. SCHEME.md, section 2, describes the form.
 
-**How the marks can be kept.** They lie only in the scratchpad so far. A line holds IDs, numbers, ranges and values, and words of two kinds:
-
-- **Words of the reader's:** `subject` and the topic, one to eleven words each; the `subject`, `wanted` and `came` of an episode; and in the other file the glosses.
-- **Words of the talk:** a few after "?" where a place lay before the text, and the explained names.
-
-So a form without words of the conversation leaves out the file of the glosses, `wanted`, `came` and the names, and puts the place that a script finds in place of the words after "?". The topics and subjects stay: they are labels in words, and somebody has to look over them once, since a label too can give something away. The words themselves come from the conversation, by ID and range.
+**Where the marks are kept:** as the lenses `annotations` and `glosses` of the workbench, on the branch of the backup, by the curator's word of 24 December, 22:01 UTC. The branch is public, and they hold words: the reader's subjects, topics, glosses and what an episode wanted and came to, and from the talk the explained names and a few words after "?". The join checks that each of these last words stands in the conversation, which is public on the same branch.
 
 Keys, outputs and the session: `/tmp/claude-0/s/942566632896/scratchpad/annotations-proof/`.
 
@@ -238,7 +233,7 @@ Keys, outputs and the session: `/tmp/claude-0/s/942566632896/scratchpad/annotati
 1. **The curator sees the queries and the names of the values.** Both were promised to them.
 2. **A proof of query 1 on a morning that nobody here has looked at,** by somebody who has mended nothing.
 3. **One stretch each of August, October and November,** read by the middle and the large reader and judged by somebody else. Until that holds, nothing older than mid-November is read. Done the same evening: both bars hold in all three, October with the least to spare (`OLD-TALK.md`).
-4. Then the newest third, by `newest.py`: December first, and a proof by script after each part.
+4. Then the newest third, by `annotate.py`: December first, and a proof by script after each part.
 
 ## Where it lies
 
@@ -249,5 +244,5 @@ Answers, logs and the full report: `/tmp/claude-0/s/942566632896/scratchpad/sche
 
 The mending: `scheme-pilot/mended/`, by `mended.json`. The readings that count are 1p and 4p; 1n to 4o were made by earlier forms of the text. The newest third: `newest-third/`, by `newest.json`.
 
-    python3 newest.py newest.json --plan
-    python3 marks.py annotations-talk --owed
+    python3 annotate.py newest.json --plan
+    python3 marks.py --owed

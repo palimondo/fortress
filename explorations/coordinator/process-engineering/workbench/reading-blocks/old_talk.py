@@ -12,9 +12,11 @@ have a line; "may" is one that a reader can take into its neighbour or give a li
 """
 import collections
 import json
+import os
 import sys
 
-import blocks as B
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)) + '/../../../../../.claude/skills/coordinator/scripts/annotate')
+import blocks as B                                          # noqa: E402
 import marks as Q
 import pilot as P
 import reader as R

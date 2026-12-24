@@ -18,7 +18,8 @@ import os
 import re
 import sys
 
-import blocks as B
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)) + '/../../../../../.claude/skills/coordinator/scripts/annotate')
+import blocks as B                                          # noqa: E402
 import reader as R
 
 PE = B.ROOT + '/explorations/coordinator/process-engineering/'

@@ -116,7 +116,7 @@ def inside():
 
 if __name__ == '__main__':
     if sys.argv[1:] == ['inside']:
-        sys.path.insert(0, HERE)
+        sys.path.insert(0, HERE + '/../../../../../.claude/skills/coordinator/scripts/annotate')
         import blocks
         blocks.W.BACKUP, blocks.W.LIVE = os.environ['READING_TEST'], os.environ['READING_TEST'] + '/none'
         inside()

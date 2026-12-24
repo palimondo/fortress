@@ -38,6 +38,12 @@ lens has its lines in the order in which they could first be known, and what is 
            coordinator), description, workflowPhase; model and effort of its last answer; usage, the four numbers of all its
            answers together; start, end, answers, calls; first and last (the size of the context at its first and last
            answer), spent_first and spent_most (new input of the first answer and of the largest), output_last
+
+Two that readers made are permanent as well. annotate/ makes, joins and asks them; a pass here leaves them alone:
+
+  annotations  a line for each message of the two, with its points: the stretches of it, what the speaker does with each, what it
+           goes back to, its subject and topic. Beside its files, topics.json holds the wide topics
+  glosses  a line for each message: a reader's sentence on each of its points
 """
 import bisect
 import collections
@@ -67,12 +73,13 @@ STAMP = re.compile(rb'"timestamp":"(\d{4}-\d\d-\d\dT[\d:.]+Z)"')
 RECORD = dict(F='explorations/coordinator/FACTS.md', P='explorations/coordinator/POSITIONS.md', R='explorations/fortress-gap-ledger.md',
               Q='explorations/coordinator/review-queue.md')
 SCRIPTS = ('conversation', 'files', 'commits', 'runs', 'workers')
+READERS = ('annotations', 'glosses')        # stored by annotate/annotations.py
 PROGRAM = re.compile(r'python[\d.]*|node|perl|jq|pdftotext|bash|sh|syntax')
 NO_TEXT = re.compile(r'[\w.-]*(?:test|gate|junit|harness|build|wait|backup|fortress|seed-worktree|setup|install|chrom|pip)[\w.-]*', re.I)      # these load no file's text
 OPEN = 'open'       # stands for the hash of a file that still grows
 SPACED = (', ', ': ')       # the form of a lens's line
 IMAGE = 3900        # characters that an image counts for: about its tokens
-PERMANENT = '# Beside the transcripts, only the lenses named here are kept. Any other is on trial, on this machine only.\n/*\n!/.gitignore\n' + ''.join('!/%s/\n' % x for x in SCRIPTS)
+PERMANENT = '# Beside the transcripts, only the lenses named here are kept. Any other is on trial, on this machine only.\n/*\n!/.gitignore\n' + ''.join('!/%s/\n' % x for x in SCRIPTS + READERS)
 
 
 def git(*args):
@@ -389,6 +396,8 @@ def put(base, lens, found, by, on=('conversation',), read=(), again=False):
         return ['the name of a lens is one word or several with "-", not ' + lens], []
     if lens in SCRIPTS:
         return ['a script makes the lens %s; take another name' % lens], []
+    if lens in READERS:
+        return ['annotate/annotations.py stores the lens %s; take another name' % lens], []
     faults, out = check(base, found)
     faults += ['there is no lens %s to build on' % x for x in on if not os.path.isdir('%s/%s' % (base, x))]
     for x in read:
