@@ -18,7 +18,7 @@
 
 ## What runs
 
-1. **The reading,** run `wf_a0de8ab4-4d7`, task `wt16rbtnz`. Its first form was four workers one after another; he rightly asked why nothing ran in parallel. When its first agent has returned (a waiting command wakes the session), stop the task and resume it in the parallel form, WITHOUT `whole`: `Workflow({scriptPath: '/tmp/claude-0/s/942566632896/scratchpad/one-reading-parallel.js', resumeFromRunId: 'wf_a0de8ab4-4d7'})`. That runs three critics and the trial side by side, then the mending, and stops. After the talk with him, the same call with `args: {whole: true}` reads all.
+1. **The reading,** run `wf_a0de8ab4-4d7`, resumed at 15:3x UTC in the parallel form, without `whole`, by `Workflow({scriptPath: '/tmp/claude-0/s/942566632896/scratchpad/one-reading-parallel.js', resumeFromRunId: 'wf_a0de8ab4-4d7'})`. It runs three critics and the trial side by side, then the mending, and stops. After the talk with him, the same call with `args: {whole: true}` reads all.
 2. **The planner of climb batch 45,** Opus worker `ac2d1b546fa1e3c59`, branch `wip/plan-45`. Then: the Fable review of the record, the launch by `references/batch.md`.
 3. **The gate after a repair,** clone `aecc10950350b88ec`: the judge names what the repair can change, and only that runs; the demos already run two at a time, so nothing to do there. It lands before batch 45 starts. His word: "make the judge use common sense and run only what changed after such repair in a gate."
 4. **The specification without the ledger,** worker `ae22f501565e33b6b`, lands on `main`; `ledger.py landing-check` (305 findings) must be green before batch 45's gate.
