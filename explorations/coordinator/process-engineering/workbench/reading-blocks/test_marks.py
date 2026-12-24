@@ -433,6 +433,7 @@ def lists():
 def newest(K, Q, R):
     """The program that reads part after part: all steps, the proof, a stop where a known line is closed, and nothing twice."""
     import annotate as N
+    import annotations as A
     folder, asked = os.environ['READING_TEST'] + '/newest', []
     os.makedirs(folder)
     with open(folder + '/known.json', 'w') as f:
@@ -465,6 +466,8 @@ def newest(K, Q, R):
     again.run()                                     # nothing is left to do
     assert len(asked) == 5, asked
     again.locked.close()
+    fresh = N.Newest(dict(a, out=folder + '-lost'))                 # the run's folder is gone: what is stored is not read again, and its topics are known
+    assert fresh.parts() == [] and A.subjects('n')['hook'] == ['the work', 'all'] and run.parts(), A.subjects('n')
     yes[0] = 'accept'                               # now the curator says that the hook will do, and the list of known lines says that it won't
     a['size'] = 90000                               # the steps are done anew
     for x in os.listdir(folder + '/part-1/talk/sessions'):          # else the answer to the same question would do

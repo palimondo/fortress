@@ -63,7 +63,7 @@ Two lenses of the workbench, `annotations/` and `glosses/`, beside `conversation
 - **`act` holds the extras too,** joined with "+".
 - **A place is one string:** `5603c546-d1d8.2` a point, `56a5e8c7-fa69[8:11]` words that no point holds, `9dfdfe34` work or a whole message, `?only what changed` words from before that a script has to look for, `page` the passage of a page.
 - **A topic is its name in words,** the narrow one. `topics.json` in the same folder has each wide topic once, with its narrow ones.
-- **`opens`** stands on the first point of an episode, with its `subject`, `wanted` and `came`. **`names`** beside the ID: the name that is explained, from where, to where. **`gone`**: the numbers that have fallen away. **`unread`**: no reader gave a line for the message.
+- **`opens`** stands on the first point of an episode, with its `subject`, `wanted` and `came`; what is empty is left out. **`names`** beside the ID: the name that is explained, from where, to where. **`gone`**: the numbers that have fallen away. **`unread`**: no reader gave a line for the message.
 
 **The gloss** of a point is the reader's one sentence on it. The lens `glosses` has a line for a message, each sentence by its point's number:
 

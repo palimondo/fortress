@@ -107,8 +107,8 @@ One thing is neither a filter nor a view of the conversation, and is stored all 
     {"id": "1c75d639-78b9", "at": [1026, 1033], "entry": "R-64", "form": "row"}
 
 - `at` counts characters in the text of the message that `id` names, as `rows.py` gives it. `entry` has today's form. `form` stands only where the message has another: row, gap, item, loose ("P86"), title, short ("7b"), range (an entry between two ends).
-- The rows of the older talk are read by `citations.py`, and doubted by the rules of `rewrite-row-citations.py`, the scripts that turned the repository's "row 307" into R-307 on 2026-12-02. Two doubts are the talk's own. Until 2026-09-15 the runs and the APL side quest numbered gaps in lists of their own, and got new numbers in the ledger. And two tables of up to 48 rows were discussed by row number, in September and on 30 November. A low number is unsure unless the ledger is named with it.
-- A bare "item 35" is sure if the message, or one of the thirty before it, names its list, or if only the review queue had reached that number. `unsure` says why the words do not tell, `or` what else it can be. What nothing tells is left out: a rung's letter without its batch, an "item 3" without a list.
+- The rows of the older talk are read by `citations.py`, and doubted by the rules of `rewrite-row-citations.py`, the scripts that turned the repository's "row 307" into R-307 on 2026-12-02. Two doubts are the talk's own. Until 2026-09-15 the runs and the APL side quest numbered gaps in lists of their own, and got new numbers in the ledger. And two tables of up to 48 rows were discussed by row number, in September and on 30 November. So a number up to 48 is unsure, unless the text names the ledger with it or the entry was named shortly before.
+- A bare "item 35" is sure if the message, or one of the thirty before it, names its list, or if only the review queue had reached that number. The field `unsure` says why the words do not tell, the field `or` what else it can be. What nothing tells is left out: a rung's letter without its batch, an "item 3" without a list.
 - No line says where an entry went, since that changes later. `workbench.py --named` reads it from the history files when it is asked.
 
 **Two that readers made,** permanent by the curator's word of 24 December (22:01 UTC):
@@ -129,7 +129,7 @@ A trial with three readers makes three lenses, such as `reading-sonnet-medium`. 
 
 **To add a script's lens:**
 
-1. Write into `lenses.py` what it finds, and add its name to `SCRIPTS`.
+1. Write into `lenses.py` what it finds, and add its name to `SCRIPTS`. A long one has a file of its own, as `entries.py`, which `lenses.py` calls.
 2. Give `Sources` in `grow.py` a method of that name. It gives the lines from a record's ID on, in the order in which they could first be known, and no later record may change one.
 3. Add a test to `test_workbench.py`.
 4. Make its folder in `workbench/`, and run `workbench.py --write` by hand under the backup's lock. That fills it for all parts. It is on trial, and the pass after each backup appends to it from then on. A line in `.gitignore` makes it permanent.

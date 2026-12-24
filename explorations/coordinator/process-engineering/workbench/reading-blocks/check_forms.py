@@ -12,7 +12,7 @@ It asks both forms three things, and ends with 1 if an answer differs:
                 For each thing: on the list, only counted, closed, or in no mark
   the studies   scripts that build a text for a reader from the marks. Each SCRIPT writes context.md beside itself, or on the standard
                 output; it runs in a copy, with either form behind its own marks.py. A context.md that lies beside SCRIPT is compared too:
-                it can differ because more of the talk is marked since
+                it can differ because more of the talk is marked since. Those of the first three studies are in studies/
 """
 import collections
 import contextlib
@@ -87,11 +87,12 @@ def keys(Q, tag):
 
 def through(script, tag):
     """What a study's script writes, with one form of the marks behind it."""
+    import annotations as A
     with tempfile.TemporaryDirectory() as d:
         for x in os.listdir(os.path.dirname(os.path.abspath(script))):
             if os.path.isfile(os.path.join(os.path.dirname(os.path.abspath(script)), x)) and x != 'context.md':
                 shutil.copy(os.path.join(os.path.dirname(os.path.abspath(script)), x), d)
-        done = subprocess.run([sys.executable, os.path.abspath(__file__), '--behind', tag, d + '/' + os.path.basename(script)], capture_output=True, text=True)
+        done = subprocess.run([sys.executable, os.path.abspath(__file__), '--behind', tag, d + '/' + os.path.basename(script)], capture_output=True, text=True, env=dict(os.environ, PYTHONHASHSEED='0', ANNOTATE=A.B.HERE))       # a script may go through a set
         if done.returncode:
             sys.exit('%s with %s: %s' % (script, tag, done.stderr[-1500:]))
         path = d + '/context.md'

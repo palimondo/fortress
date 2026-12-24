@@ -12,7 +12,7 @@ then the next part. A stop costs only the sessions that were running: the same c
   annotate.py ARGS.json --state          what is done, what it cost, how long it took
   annotate.py ARGS.json --proof          the proof again over all that is read
   annotate.py ARGS.json --store          joins and stores all parts that are read, as the reading does after each of its parts; a second
-                                       time it changes nothing. --follow does so every two minutes, until the plan is read
+                                       time it changes nothing. --follow does so while another process reads, until its plan is read
 
 The steps, for each context: "read", the talk, in pieces of about "size" characters; then over the points alone "cut", "extras", "claims",
 "again" and "topics" (instruction.py has their questions, marker.py asks them). None of them closes
@@ -75,12 +75,12 @@ class Newest:
 
     def parts(self):
         """[[context, ...], ...], the newest first. Once made it stays, so that a stopped run goes on with the same parts; what has ended
-        since comes as a part of its own at the end."""
+        since comes as a part of its own at the end. What is stored already, by a run whose folder is gone, is left out."""
         plan = self.load('plan.json', None) or []
         have, new = {c['id'] for part in plan for c in part}, []
         for p in reversed(W.everything()[0]):
             rows = W.rows(p) if p.start[:10] >= self.a['from'] and not p.open else ()
-            if rows and rows[0]['id'] not in have and any(r['kind'] == 'curator' and r['text'] not in ('.', '') for r in rows):
+            if rows and rows[0]['id'] not in have and A.stored(A.lens(self.a['name']), p) is None and any(r['kind'] == 'curator' and r['text'] not in ('.', '') for r in rows):
                 new.append(dict(id=rows[0]['id'], start=p.start[:16], size=len(R.Share(rows[0]['id']).text)))
         for n, c in enumerate(new):
             if not n or sum(x['size'] for x in plan[-1]) + c['size'] / 2 > self.a['part']:
@@ -151,6 +151,8 @@ class Newest:
         os.makedirs(folder, exist_ok=True)
         with open(self.out + '/readers.json') as f, open(folder + '/readers.json', 'w') as g:
             g.write(f.read())
+        if not os.path.exists(self.out + '/topics.json'):
+            self.save('topics.json', A.subjects(self.a['name']))
         for k, (go, reader, _) in enumerate(self.steps):
             for again in range(3):
                 left = self.todo(contexts, k)
@@ -169,24 +171,23 @@ class Newest:
                 if cost > 2 * plan + 0.25:
                     sys.exit('%s, %s cost $%.2f, more than twice the $%.2f that it should: something has gone wrong, so I stop here' % (name, go, cost, plan))
 
-    def store(self, follow=False):
+    def store(self):
         """What the steps have left of all contexts that are read, into the lenses that marks.py and the proof read."""
+        ids = {c['id'] for c in self.is_read(self.load('plan.json', None) or [])}
+        n, changed = A.join(self.lens, self.a['name'], {p.name for p in W.everything()[0] if W.rows(p) and W.rows(p)[0]['id'] in ids})
+        say('%d parts of the conversation are stored, %d files new or changed' % (n, changed))
+
+    def follow(self, file):
+        """Stores what another process reads, whenever it has read more, until its plan is read."""
+        stored = set()
         while True:
-            plan = self.load('plan.json', None) or []
-            self.state = self.load('state.json', self.state)
-            ids = {c['id'] for c in self.is_read(plan)}
-            try:
-                n, changed = A.join(self.lens, self.a['name'], {p.name for p in W.everything()[0] if W.rows(p) and W.rows(p)[0]['id'] in ids})
-                if changed or not follow:
-                    say('%d parts of the conversation are stored, %d files new or changed' % (n, changed))
-            except SystemExit as wrong:
-                if not follow:
-                    raise
-                say(wrong)
-            if not follow or len(ids) == sum(map(len, plan)):
-                return
+            plan, self.state = self.load('plan.json', None) or [], self.load('state.json', self.state)
+            read = {c['id'] for c in self.is_read(plan)}
+            if read != stored and not subprocess.run([sys.executable, os.path.abspath(__file__), file, '--store']).returncode:
+                stored = read
+            if plan and len(stored) == sum(map(len, plan)):
+                return say('the whole plan is stored')
             time.sleep(120)
-            W.everything.cache_clear()
 
     # ---- the proof ----
 
@@ -338,7 +339,7 @@ def main(file, *what):
     if what[:1] == ('--state',):
         return N.show_state()
     if what[:1] == ('--store',):
-        return N.store('--follow' in what)
+        return N.follow(file) if '--follow' in what else N.store()
     if what[:1] == ('--proof',):
         N.store()
         return print(N.proof(N.is_read(N.parts()))[1])

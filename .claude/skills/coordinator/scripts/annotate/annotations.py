@@ -146,6 +146,11 @@ def pack(points, episodes, names, read, gone=None, drop=()):
     return out
 
 
+def subjects(name=''):
+    """{subject: [wide topic, narrow topic]} of all that is stored: a later reading takes these topics up."""
+    return {p['subject'].strip().lower(): p['topic'] for part in W.everything()[0] for p in load(name, part)[0].values() if p.get('topic') and p.get('subject')}
+
+
 def explained(lines, points):
     """The glosses of a context, a line for each message of its stored form."""
     for line in lines:
@@ -173,7 +178,7 @@ def unpack(lines, wide):
                 p['topic'] = [wide.get(p['topic'], ''), p['topic']]
             points[i] = {k: v for k, v in p.items() if v is not None}
             if 'opens' in x:
-                episodes[i] = dict(id=i, **x['opens'])
+                episodes[i] = {'id': i, 'subject': '', 'wanted': '', 'came': '', **x['opens']}
         names += [dict(id=line['id'], name=name, at=[a, b]) for name, a, b in line.get('names', ())]
     return points, episodes, names, read
 
