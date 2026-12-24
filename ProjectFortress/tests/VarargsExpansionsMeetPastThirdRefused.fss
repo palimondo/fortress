@@ -1,0 +1,16 @@
+component VarargsExpansionsMeetPastThirdRefused
+export Executable
+
+(* Two varargs functions that overlap at every number of arguments from two are refused where the others of their name cover the overlap at two and at three arguments alone: at four, no declaration lies below both (basic/overloading.tex, section "Applicability for Functionals with Varargs and Keyword Parameters"; advanced/overloading.tex, section "Meet Rule"). *)
+
+k(a: ZZ32, b: Any, xs: Any...): String = "ZZ32, Any, Any..."
+k(a: Any, b: ZZ32, xs: ZZ32...): String = "Any, ZZ32, ZZ32..."
+k(a: ZZ32, b: ZZ32): String = "ZZ32, ZZ32"
+k(a: ZZ32, b: ZZ32, c: ZZ32): String = "ZZ32, ZZ32, ZZ32"
+
+run(): () = do
+    n: ZZ32 = 3
+    println(k(n, n, n, n))
+  end
+
+end

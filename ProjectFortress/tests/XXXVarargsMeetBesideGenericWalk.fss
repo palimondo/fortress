@@ -1,0 +1,19 @@
+component XXXVarargsMeetBesideGenericWalk
+export Executable
+
+(* f(xs: Sh...) at two arguments declares the meet of a generic f of two parameters and a plain one, so the set is valid and f(Ci, Ci) runs it (basic/overloading.tex, section "Applicability for Functionals with Varargs and Keyword Parameters"; advanced/overloading.tex, sections "Declarations with Static Parameters" and "Meet Rule"). *)
+
+trait Sh end
+object Ci extends Sh end
+
+f[\T extends Sh\](a: T, b: Any): String = "T, Any"
+f(a: Any, b: Sh): String = "Any, Sh"
+f(xs: Sh...): String = "Sh..."
+
+run(): () = do
+    assert(f(Ci, Ci), "Sh...", "f(Ci, Ci)")
+    assert(f(Ci, "s"), "T, Any", "f(Ci, s)")
+    assert(f("s", Ci), "Any, Sh", "f(s, Ci)")
+  end
+
+end
