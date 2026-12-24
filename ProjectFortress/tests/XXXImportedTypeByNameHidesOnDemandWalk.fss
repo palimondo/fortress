@@ -1,0 +1,12 @@
+(* A type that an import statement names is imported on demand from no other api (components/source-code.tex, section "Import Statements"). *)
+component XXXImportedTypeByNameHidesOnDemandWalk
+import FortressLibrary.{...} except { Maybe }
+import LibraryNamesOwnApi.{ Maybe }
+import LibraryNamesOtherApi.{...}
+export Executable
+
+object Yes extends Maybe end
+
+run(): () = assert(Yes.sure(), "sure", "the Maybe of the api that the import names")
+
+end

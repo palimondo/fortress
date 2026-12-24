@@ -1,0 +1,21 @@
+(* The alias that an import statement gives a type, or an object, stands for it, beside an operator that the statement names (components/source-code.tex, section "Import Statements"). *)
+component ImportAliasTypeWalk
+import FortressLibrary.{...} except { Maybe }
+import LibraryNamesOwnApi.{ Lone => Single, opr +, Maybe => Certain }
+export Executable
+
+object Yes extends Certain
+    twice(): String = sure() || sure()
+end
+
+told(c: Certain): String = c.sure()
+kind(s: Single): String = "single"
+
+run(): () = do
+    assert(Single + Single, 7, "an object by its alias")
+    assert(kind(Single), "single", "the object's type by its alias")
+    assert(told(Yes), "sure", "a trait by its alias, as a parameter's type")
+    assert(Yes.twice(), "suresure", "a method inherited from a trait that the alias names")
+end
+
+end

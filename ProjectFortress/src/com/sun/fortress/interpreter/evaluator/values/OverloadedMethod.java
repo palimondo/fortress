@@ -74,6 +74,12 @@ public class OverloadedMethod extends OverloadedFunction implements Method {
         return applyMethod(self, Useful.list(a, b, c));
     }
 
+    /** All overloads have the self parameter in one position, which their name holds (NodeUtil.nameAsMethod). */
+    @Override
+    protected List<FValue> conditionallyUnwrapTupledArgs(List<FValue> args) {
+        return overloads.isEmpty() ? args : overloads.get(0).getFn().conditionallyUnwrapTupledArgs(args);
+    }
+
     public void bless() {
         overloads = pendingOverloads;
         pendingOverloads = new ArrayList<Overload>();

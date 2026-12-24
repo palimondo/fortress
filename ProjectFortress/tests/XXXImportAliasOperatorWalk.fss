@@ -1,0 +1,8 @@
+(* The alias that an import statement gives an operator is applied as the operator that it stands for (components/source-code.tex, section "Import Statements"). *)
+component XXXImportAliasOperatorWalk
+import LibraryNamesOwnApi.{ Lone, opr + => BOXPLUS }
+export Executable
+
+run(): () = assert(Lone BOXPLUS Lone, 7, "an operator by its alias")
+
+end

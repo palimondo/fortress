@@ -1,0 +1,12 @@
+(* An operator that an import statement names overloads the library's of its name (components/source-code.tex, section "Import Statements"). *)
+component ImportedOperatorNamedAsLibrarysWalk
+import LibraryNamesOwnApi.{ Lone, opr + }
+export Executable
+
+run(): () = do
+    n: ZZ32 = 3
+    assert(Lone + Lone, 7, "the + that the import names")
+    assert(n + 1, 4, "the library's +")
+end
+
+end
