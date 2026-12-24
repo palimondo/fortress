@@ -93,7 +93,7 @@ The model's reasoning stands nowhere.
 
 **Smaller checks (m):** 46 copies in the span of the copy study; 683 records on Haiku in October, which are 325 answers.
 
-**Keep these numbers as the base's test** (W-4), and run it at each change of the script. The harness changes its form without a word: one changed order of fields made an older reader skip 466 of 499 messages.
+**Keep these numbers as the base's test** (W-4), run at each change of the script. The harness changes its form without a word: a new order of fields made an older reader skip 466 of 499 messages.
 
 ## 5. How near a piece of knowledge was (W-33)
 
@@ -115,7 +115,7 @@ Did it know, or could it have known? Most of the answer goes through the shell. 
 | In the context, since when, whole or cut | The rows since the context opened |
 | Gone with a compaction | The same rows of the contexts before, and the summary |
 
-Its limits: it can't see uncommitted edits, or that a text was read and not used. If the words differed, a reader must find the place, and that is a mark. None of this was tried yet.
+It can't see uncommitted edits, or that a text was read and not used. If the words differed, a reader must find the place, and that is a mark. None of this was tried yet.
 
 ## 6. The form of a mark
 
