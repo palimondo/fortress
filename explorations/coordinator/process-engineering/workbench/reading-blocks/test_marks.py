@@ -54,7 +54,7 @@ OWED = [('user', 'One use for the register is my letters. Can it find a name? Bu
         ('assistant', 'A hook is on the shelf.'),
         ('user', 'Not that hook, thank you.')]
 TALK += OWED
-# a third talk, by itself, for what the lists put first, fold and leave out: 1 to 29. "between" is a text between two calls
+# a third talk, by itself, for what the lists put first, fold and leave out: 1 to 36. "between" is a text between two calls
 LISTS = [('user', 'Order the seeds for spring. Is the shed dry? Mend the gate. Put the paint on the shopping list. Always lock the shed.'),
          ('assistant', "The gate is on the list for Saturday. The paint is on the list. I've recorded the rule about the shed."),
          ('user', 'I said it before: order the seeds. And is the shed dry or not?'),
@@ -83,7 +83,14 @@ LISTS = [('user', 'Order the seeds for spring. Is the shed dry? Mend the gate. P
          ('assistant', 'Shall I paint the roof in spring, or now?'),
          ('user', 'Now. Should we air the beds and the attic?'),
          ('assistant', 'The beds: yes, tomorrow. The attic: no, it is full. The well waits until the frost is over.'),
-         ('assistant', 'As I said, the well has to wait for the frost.')]
+         ('assistant', 'As I said, the well has to wait for the frost.'),
+         ('assistant', 'The gate has two colours to choose from:\n1. **Green,** as before\n2. **Blue,** like the door'),
+         ('assistant', 'Shall I sell the cart?'),
+         ('user', 'Sell the cart, but not to Tom.'),
+         ('assistant', 'The pump gets two pipes. I could stop the pump at noon. Do you want me to stop it then?'),
+         ('user', 'No. Paint the stairs white. And the rail as well.'),
+         ('assistant', 'The pump now runs on four pipes. The rail is painted after the stairs.'),
+         ('assistant', 'Two brushes are worn out. They get replaced on Monday.\n\nThe stairs need two coats. The second one comes on Tuesday.')]
 said = lambda *L: '\n'.join(json.dumps(x) for x in L)
 
 
@@ -287,6 +294,20 @@ def lists():
     point(28, 'reject', 'The attic: no, it is full.', i(27, 2), subject='attic')
     point(28, 'promise', 'The well waits until the frost is over.', more=['deferred'], subject='well')
     point(29, 'inform', 'As I said, the well has to wait for the frost.', more=['deferred'], restates=[dict(id=i(28, 3))], subject='well')
+    point(30, 'suggest', '1. **Green,** as before', subject='gate colour')
+    point(30, 'suggest', '2. **Blue,** like the door', subject='gate colour')
+    point(31, 'offer', 'Shall I sell the cart?', subject='cart')
+    point(32, 'request', 'Sell the cart, but not to Tom.', i(31, 1), subject='cart')
+    point(33, 'decide', 'The pump gets two pipes.', subject='pump')
+    point(33, 'offer', 'I could stop the pump at noon.', subject='pump stop')
+    point(33, 'inform', 'Do you want me to stop it then?', made='script', subject='pump stop')
+    point(34, 'reject', 'No.', i(33, 3), subject='pump stop')
+    point(34, 'request', 'Paint the stairs white.', subject='stairs', episode=i(34, 2))
+    point(34, 'request', 'And the rail as well.', subject='rail', episode=i(34, 2))
+    point(35, 'inform', 'The pump now runs on four pipes.', more=done, replaces=[dict(id=i(33, 1))], subject='pump')
+    point(35, 'promise', 'The rail is painted after the stairs.', i(34, 3), subject='rail', episode=i(34, 2))
+    point(36, 'promise', 'They get replaced on Monday.', subject='brush')
+    point(36, 'promise', 'The second one comes on Tuesday.', i(34, 2), subject='stairs', episode=i(34, 2))
     K.keep('marks-hand', L, 'by hand', 'conversation')
     M = Q.Marks('hand')
     of = {i_: (s, by) for s, by, p, again in M.owed() for i_ in (p['id'], *again)}
@@ -322,7 +343,18 @@ def lists():
     out = shown(Q, 'hand', '--yes', ident(23))
     assert 'since then, said to be done by %s' % i(24, 2) in out and 'since then, put off by %s' % i(24, 4) in out, out
     out = shown(Q, 'hand', '--context', 'oven')
-    assert '.3 says: "It took 3 hours."' in out and '.2 offers' not in out and '.2 says it is done: "The oven is clean."' in out, out
+    assert 'The oven is clean. It took 3 hours.' in out and '; .3 says' in out and '.2 offers' not in out and '.2 says it is done' in out, out
+    # ways that nobody has chosen from wait for the curator as one choice; an order that takes up an offer is a yes to it; a no to an ask that a script had to mark is a no
+    assert waits[i(30, 1)][0] == 'a choice, 2 ways' and i(30, 2) in waits[i(30, 1)][1] and '%s 01-01 10:30 the coordinator, a choice, 2 ways: "1. **Green,** as before" / "2. **Blue,** like the door"' % i(30, 1) in shown(Q, 'hand', '--owed'), waits
+    assert M.fate(M.points[i(31, 1)]) == ('covered, by an order', i(32, 1)) and i(31, 1) not in waits and '=== %s 01-01 10:32, the curator, whole:' % ident(32) in shown(Q, 'hand', '--yes', ident(32))
+    assert i(34, 1) not in of and i(33, 2) not in waits and M.fate(M.points[i(33, 2)])[0] == 'refused', (of, waits)
+    # the matter: what stands beside it in the same message on the same episode, and what no longer holds
+    out = shown(Q, 'hand', '--context', 'stairs')
+    assert '"Paint the stairs white. And the rail as well."' in out and '"The pump now runs on four pipes. The rail is painted after the stairs." .2 promises' in out, out
+    assert '"The stairs need two coats. The second one comes on Tuesday." .2 promises (nobody says that it is done)' in out, out          # a line of the text whole, where it is short enough
+    assert '"[Two brushes are worn out.] They get replaced on Monday."' in shown(Q, 'hand', '--owed'), shown(Q, 'hand', '--owed')          # what "they" are
+    out = shown(Q, 'hand', '--context', 'pump')
+    assert '"The pump now runs on four pipes. The rail is painted after the stairs." .1 says it is done' in out and '.1 settled it alone (no word of the curator\'s on it; perhaps no longer so, %s)' % i(35, 1) in out, out
     # offers: a yes to other words of the text, and an ask that was put again
     assert M.fate(M.points[i(7, 3)]) == ('perhaps covered, the yes leads to other words of this text', i(10, 1)), M.fate(M.points[i(7, 3)])
     waits = {p['id']: (kind, again) for kind, p, again in M.asks()}
@@ -340,7 +372,7 @@ def lists():
     assert {x['group'] for x in J if x['id'] == i(9, 3)} == {'promised'} and [x['under'] for x in J if x['id'] == i(9, 3)] == [i(8, 1)]
     # a worker's context: both sides, each named, and what waits for the curator and holds the matter up
     out = shown(Q, 'hand', '--context', 'hedge')
-    assert '.1 accept names this way, %s: "2. **Cut one side,**' % ident(7) in out and ".2 settled it alone: " in out and "(no word of the curator's on it)" in out and '.4 put off: "The roots wait for item 12."' in out and '%s 01-01 10:09, the coordinator, its own words and not the curator\'s' % ident(9) in out, out
+    assert '.1 accept names this way, %s: "2. **Cut one side,**' % ident(7) in out and ".2 settled it alone (no word of the curator's on it)" in out and '.4 put off (nobody says that it is done)' in out and 'The roots wait for item 12.' in out and '%s 01-01 10:09, the coordinator, its own words and not the curator\'s' % ident(9) in out, out
     assert '"It sounds reasonable to go with 2. But I want to see the neighbours first, are they back at all?"' in out, out           # the doubt beside the yes
     assert 'It waits for the curator' in out and out.index('It waits for the curator') < out.index('"Shall I open the hedge batch?"') and 'Burn them' not in out, out
     assert len(shown(Q, 'hand', '--context', 'hedge', '--length', '900')) < 1100
