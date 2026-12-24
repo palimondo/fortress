@@ -96,6 +96,7 @@ tests/DottedMethodScopeInheritance.fss	one
 tests/DottedMethodShadowsRefused.fss	one
 tests/DottedVarargsMethodDispatch.fss	one
 tests/DoubleStruckNumberAliases.fss	one
+tests/DrandomAtomicRetry.fss	one
 tests/DrandomTabulateSplits.fss	one
 tests/ExclusionArrayScalarLibraryShapeWalk.fss	one
 tests/ExclusionSelfTypeScalarRightWalk.fss	one

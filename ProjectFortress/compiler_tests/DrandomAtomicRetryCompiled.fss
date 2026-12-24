@@ -1,0 +1,99 @@
+(* An evaluation of an atomic block that is abandoned, by abort() or by a conflict, leaves its task's place in the sequence of drandomZZ32's draws as it was: the draws of the block, of the code after it and of the tasks that the block makes are those of a block that runs once. atomic.tex, section "Atomic Expressions"; transactions.tex, section "Abortable Atomicity". *)
+component DrandomAtomicRetryCompiled
+export Executable
+
+object Boom extends UncheckedException end
+
+abortC(): () = builtinPrimitive("com.sun.fortress.nativeHelpers.runtime.abort")
+nano(): ZZ64 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleLongArith.longNanoTime")
+
+draw(): ZZ32 = drandomZZ32(1000000)
+
+(* Until this time a block aborts, so that it runs again at every schedule. *)
+soon(): ZZ64 = nano() + 50000000
+
+run(): () = do
+  first = draw()
+  assert(first, 691653, "a draw outside a block")
+
+  var a: ZZ32 := 0
+  aEnd: ZZ64 = soon()
+  atomic do
+    a := draw()
+    if nano() < aEnd then abortC() end
+  end
+  assert(a, 656937, "the draw of a block that aborts and runs again")
+  afterA = draw()
+  assert(afterA, 917958, "the draw after it")
+
+  var b: ZZ32 := 0
+  var c: ZZ32 := 0
+  cEnd: ZZ64 = soon()
+  atomic do
+    atomic do b := draw() end
+    c := draw()
+    if nano() < cEnd then abortC() end
+  end
+  assert(b, 8609, "the draw of a nested block that commits, where the block that holds it aborts and runs again")
+  assert(c, 519418, "the draw of that block after its nested block")
+  afterC = draw()
+  assert(afterC, 570037, "the draw after both")
+
+  var d: ZZ32 := 0
+  var e: ZZ32 := 0
+  eEnd: ZZ64 = soon()
+  atomic do
+    d := draw()
+    atomic do
+      e := draw()
+      if nano() < eEnd then abortC() end
+    end
+  end
+  assert(d, 891368, "the draw of a block before its nested block, which alone aborts and runs again")
+  assert(e, 141345, "the draw of that nested block")
+
+  try
+    atomic do
+      a := draw()
+      throw Boom
+    end
+  catch ex
+    Boom => ()
+  end
+  afterThrow = draw()
+  assert(afterThrow, 84651, "the draw after a block that an exception left, whose evaluation was not abandoned")
+
+  var p: ZZ32 := 0
+  var q: ZZ32 := 0
+  var r: ZZ32 := 0
+  var s: ZZ32 := 0
+  qEnd: ZZ64 = soon()
+  atomic do
+    do p := draw() also do q := draw() end
+    if nano() < qEnd then abortC() end
+  end
+  do r := draw() also do s := draw() end
+
+  var total: ZZ32 := 0
+  var later: ZZ32 := 0
+  for i <- 0#2000 do
+    atomic do
+      x: ZZ32 = drandomZZ32(1000)
+      seen: ZZ32 = total
+      var t: ZZ32 := 0
+      while t < 20 do t := t + 1 end
+      atomic do total := seen + x + drandomZZ32(1000) end
+    end
+    y: ZZ32 = drandomZZ32(1000)
+    atomic do later := later + y end
+  end
+  assert(p, 33015, "the draw of a task's own arm in a block that aborts and runs again")
+  assert(q, 56118, "the draw of the task that the block made")
+  assert(r, 911704, "the draw of the task's own arm after the block")
+  assert(s, 785082, "the draw of the next task made")
+  assert(total, 2008837, "the sum of the draws in the blocks of a parallel loop, which conflict, and in the blocks nested in them")
+  assert(later, 987795, "the sum of the draws after those blocks")
+  println("PASS")
+end
+
+end

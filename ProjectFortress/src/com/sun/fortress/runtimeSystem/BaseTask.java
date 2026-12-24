@@ -110,6 +110,26 @@ public abstract class BaseTask extends FortressExecutable {
         return dotProduct;
     }
 
+    /* Keeps in a transaction that begins the place that this task has now: the
+     * gamma that it last gave a child, and the dot product that it last gave a
+     * draw. */
+    private void keepPlace(Transaction begun) {
+        begun.gammaAtStart = this.gamma;
+        begun.dotProductAtStart = this.dotProduct;
+    }
+
+    /* Puts this task back in the place that it had when the abandoned
+     * transaction began, so that the evaluation that starts again draws, and
+     * numbers the tasks that it makes, as an evaluation that runs once does,
+     * and so does the code after it.  Every effect of an abandoned evaluation
+     * is discarded (Specification/basic/expressions/atomic.tex, section "Atomic
+     * Expressions"), and a draw depends on its place, not on how often a
+     * conflict made its block start again. */
+    private void returnToPlace(Transaction abandoned) {
+        this.gamma = abandoned.gammaAtStart;
+        this.dotProduct = abandoned.dotProductAtStart;
+    }
+
     /* What the task does: for a generated task, the code of its arm; for a
      * program, its run(). */
     protected abstract void body();
@@ -297,6 +317,7 @@ public abstract class BaseTask extends FortressExecutable {
 
         Transaction transaction = Transaction.TXBegin(currentTask.transaction());
         if (debug) debug("Start transaction ftr = " + ftr + " current action = " + currentTask + " trans = " + transaction);
+        currentTask.keepPlace(transaction);
         currentTask.setTransaction(transaction);
     }
 
@@ -374,7 +395,9 @@ public abstract class BaseTask extends FortressExecutable {
      * LabelExit, keeps the block's writes (Specification/basic/expressions/atomic.tex, section
      * "Atomic Expressions"): the transaction commits, as at a normal end, and a commit that fails
      * is such an abort.  Any other exception discards them; a nested transaction first hands the
-     * reads on which that exception was thrown to its parent (Transaction.TXLeave).
+     * reads on which that exception was thrown to its parent (Transaction.TXLeave).  An abort of any
+     * of these kinds abandons the block's evaluation, and the task goes back to its place in the
+     * pedigree; an exit and an exception complete it, and keep what it drew.
      */
     public static void leaveTransaction(Throwable t) {
         FortressTaskRunner ftr = (FortressTaskRunner) Thread.currentThread();
@@ -399,6 +422,7 @@ public abstract class BaseTask extends FortressExecutable {
             }
         }
         if (t instanceof TransactionAbortException) {
+            currentTask.returnToPlace(transaction);
             Transaction named = ((TransactionAbortException) t).transaction();
             if (named == null || named == transaction || transaction.getParent() == null)
                 return;
