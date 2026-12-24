@@ -95,3 +95,11 @@
 {"id": "fb9907bd-ea05", "file": "explorations/coordinator/process-engineering/workbench/reading-blocks/reader.py", "tree": "fortress-reading", "how": "searched", "part": "21-21 53-53 64-91 98-99 104-104 150-150 185-185 190-191 197-198 217-218 225-225 248-248 280-280 325-325 327-328 332-332 405-405 425-425 451-451 458-458", "words": "before"}
 {"id": "fb9907bd-ea05", "file": "/tmp/claude-0/s/942566632896/scratchpad/newest-third/run.log", "how": "read", "part": "last 2, filtered"}
 {"id": "e131337e-3d31", "file": ".gitignore", "tree": "fortress-transcripts-blinded", "how": "read", "part": "part"}
+{"id": "25862a7f-e8f5", "file": ".claude/skills/coordinator/scripts/lenses.py", "version": "04a1529626cd", "how": "searched", "part": "476-476 508-508", "words": "--grep=R-[0-9]|prefix|row numbers|R-number|renumber"}
+{"id": "25862a7f-e8f5", "file": ".claude/skills/coordinator/scripts/test_workbench.py", "version": "5ca51e535e5f", "how": "searched", "part": "340-340 564-564, filtered", "words": "--grep=R-[0-9]|prefix|row numbers|R-number|renumber"}
+{"id": "25862a7f-e8f5", "file": ".claude/skills/coordinator/scripts/touched.py", "version": "20927d748be8", "how": "searched", "part": "6-6 52-52 254-255", "words": "--grep=R-[0-9]|prefix|row numbers|R-number|renumber"}
+{"id": "25862a7f-e8f5", "file": ".claude/skills/coordinator/scripts/workbench.py", "version": "2dbe6cb3ebe4", "how": "searched", "part": "26-26", "words": "--grep=R-[0-9]|prefix|row numbers|R-number|renumber"}
+{"id": "25862a7f-e8f5", "file": ".claude/skills/coordinator/scripts/lenses.py", "version": "04a1529626cd", "how": "searched", "part": "476-476 508-508", "words": "P-\\[|R-\\[|F-\\[|Q-|\\[FPR\\]"}
+{"id": "25862a7f-e8f5", "file": ".claude/skills/coordinator/scripts/test_workbench.py", "version": "5ca51e535e5f", "how": "searched", "part": "340-340 564-564, filtered", "words": "P-\\[|R-\\[|F-\\[|Q-|\\[FPR\\]"}
+{"id": "25862a7f-e8f5", "file": ".claude/skills/coordinator/scripts/touched.py", "version": "20927d748be8", "how": "searched", "part": "6-6 52-52 254-255", "words": "P-\\[|R-\\[|F-\\[|Q-|\\[FPR\\]"}
+{"id": "25862a7f-e8f5", "file": ".claude/skills/coordinator/scripts/workbench.py", "version": "2dbe6cb3ebe4", "how": "searched", "part": "26-26", "words": "P-\\[|R-\\[|F-\\[|Q-|\\[FPR\\]"}
