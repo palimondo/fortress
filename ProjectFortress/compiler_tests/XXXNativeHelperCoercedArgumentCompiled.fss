@@ -1,0 +1,9 @@
+(* On the compiled path, a declaration over ZZ32 bound to a helper over a Java long is refused: a binding converts no value, though ZZ64 declares a coercion from ZZ32. *)
+component XXXNativeHelperCoercedArgumentCompiled
+export Executable
+
+negated(a: ZZ32): ZZ64 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleLongArith.longNeg")
+
+run():() = println(negated(1))
+
+end

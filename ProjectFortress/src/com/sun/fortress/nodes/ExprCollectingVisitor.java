@@ -230,6 +230,10 @@ public abstract class ExprCollectingVisitor<RetType> extends ExprDepthFirstVisit
         return combine(that, function_result, argument_result);
     }
 
+    public RetType forNativeOperationOnly(NativeOperation that, List<RetType> args_result) {
+        return combine(that, combine(args_result));
+    }
+
     public RetType forOpExprOnly(OpExpr that, RetType op_result, List<RetType> args_result) {
         return combine(that, op_result, combine(args_result));
     }
@@ -484,6 +488,10 @@ public abstract class ExprCollectingVisitor<RetType> extends ExprDepthFirstVisit
 
     public RetType for_SyntaxTransformation_RewriteFnAppOnly(_SyntaxTransformation_RewriteFnApp that, RetType function_result, RetType argument_result) {
         return combine(that, function_result, argument_result);
+    }
+
+    public RetType for_SyntaxTransformationNativeOperationOnly(_SyntaxTransformationNativeOperation that, List<RetType> args_result) {
+        return combine(that, combine(args_result));
     }
 
     public RetType for_SyntaxTransformationOpExprOnly(_SyntaxTransformationOpExpr that, RetType op_result, List<RetType> args_result) {
