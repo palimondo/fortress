@@ -55,3 +55,12 @@
 {"id": "3e1e54f2-6e0d", "file": ".claude/hooks/clone-at-arrival.py", "version": "aebfc1d4a596", "how": "searched", "part": "37-37", "words": "clone-at-arrival"}
 {"id": "3e1e54f2-6e0d", "file": ".claude/hooks/test-clone-at-arrival.sh", "version": "0c1f35d642f1", "how": "searched", "part": "2-2 7-7 10-10 18-18", "words": "clone-at-arrival"}
 {"id": "f3053f05-3fa4", "file": ".claude/hooks/clone-at-arrival.py", "version": "aebfc1d4a596", "how": "read", "part": "36-46"}
+{"id": "644589b8-0d03", "file": "explorations/coordinator/tools/record-landing/README.md", "version": "8b5e2c32f8f7", "how": "read", "part": "part, filtered"}
+{"id": "d378b3fe-ef01", "file": ".claude/skills/coordinator/references/skill-rewrite.md", "version": "31a9821b191f", "how": "loaded"}
+{"id": "d378b3fe-ef01", "file": "/tmp/claude-0/s/942566632896/scratchpad/skill-principles/rewrite/lost-rules.md", "how": "searched", "part": "1-1 7-7 9-16 18-18 20-25 27-27", "words": "^#\\|^[0-9]*\\. \\|^- \\*\\*"}
+{"id": "904ee2e3-a1aa", "file": "explorations/coordinator/tools/skill-writer.sh", "version": "46aa0dfc697f", "how": "read", "part": "1-60"}
+{"id": "904ee2e3-a1aa", "file": "explorations/compile-ladder/climb-batch-45/record-landing/owed.md", "version": "6f505b013957", "how": "searched", "part": "270-286, filtered", "words": "C20[6-9]\\|C21[0-9]\\|C22[0-2]"}
+{"id": "143a4a55-5f2e", "file": "/tmp/claude-0/s/942566632896/scratchpad/skill-1225/task.md", "how": "searched", "part": "25-25", "words": "stops.md"}
+{"id": "143a4a55-5f2e", "file": ".claude/skills/coordinator/references/sources.md", "version": "63924eca7b26", "how": "read", "part": "part"}
+{"id": "fe1dc603-47f3", "file": "/tmp/claude-0/s/942566632896/scratchpad/skill-1225/writer.out", "how": "read", "part": "last 6000 bytes"}
+{"id": "0d6590fc-55f2", "file": "explorations/coordinator/process-engineering/record-landing-2026-12-25/REPORT.md", "version": "ab321c7102a8", "how": "searched", "part": "3-3 5-5 14-14 46-46 73-73 98-98 121-121 131-131 150-150 161-161 169-169", "words": "^#"}
