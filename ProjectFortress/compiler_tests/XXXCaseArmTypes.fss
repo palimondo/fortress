@@ -1,0 +1,19 @@
+(* A case expression whose arms are of a type parameter and of another type, in a generic function, is of the union of the two types. *)
+component XXXCaseArmTypes
+export Executable
+
+choose[\T extends Any\](x: T, i: ZZ32): Any = case i of
+    1 => x
+    else => "else"
+  end
+
+name(x: String): String = "String"
+name(x: Any): String = "Any"
+
+run(): () = do
+    assert(name(choose[\ZZ32\](5, 1)), "Any", "the type parameter's arm")
+    assert(name(choose[\ZZ32\](5, 2)), "String", "the other arm")
+    println("PASS")
+  end
+
+end

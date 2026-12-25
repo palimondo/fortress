@@ -1,0 +1,18 @@
+(* An object of a generic type at the union of a type parameter and another type is of the generic type at one type, where the two types are one: the union of a set of types equals the type that they have in common (types-vals-vars.tex, section "Intersection and Union Types"). *)
+component XXXUnionStaticArgument
+export Executable
+
+object Cell[\T extends Any\](x: T) end
+
+cellOf[\T extends Any\](x: T, b: Boolean): Any = Cell(if b then x else "none" end)
+
+kind(c: Cell[\String\]): String = "a cell of String"
+kind(c: Any): String = "Any"
+
+run(): () = do
+    println("REACHED")
+    assert(kind(cellOf[\String\]("a", true)), "a cell of String", "a cell of String or String")
+    println("PASS")
+  end
+
+end
