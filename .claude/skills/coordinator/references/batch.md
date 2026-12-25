@@ -35,7 +35,7 @@ A batch changes the tree. It is planned as a list of changes, the rungs, and goe
 
 **Changes that meet are brought together before the run.** All rungs of a run start from the same commit and see nothing of each other. The merge comes late, and the agent there may not guess. So ask of each pair whether their edits collide, whether one has to be built on the other, and whether they pull one behaviour in two directions. Those that do go into different runs. Finished patches that may touch each other are tried on one tree first, by one worker, with a test where they meet.
 
-**No agent has learned Fortress, and the habits of Java and Scala mislead it.** Each worker sees only its own piece, so the planner chooses what it needs, and for that has the whole record in front of it. Name `explorations/coordinator/batch-roles/planner.md` in the planner's brief. By it the planner first reads all decisions, and all facts at least by their openings. That costs about 140K tokens for each planner. Then it gathers for each rung what that rung has to know from the record, the specification and the library: its briefing. The briefing helps the worker, who need not prove that it was read. Its words are neutral: "the decisions on record", not the curator's name.
+**No agent has learned Fortress, and the habits of Java and Scala mislead it.** Each worker sees only its own piece. The planner sees the whole, and gathers for each rung what that rung has to know from the record, the specification and the library: its briefing. So the planner's brief names `explorations/coordinator/batch-roles/planner.md`. That file has the planner first read all decisions, and all facts at least by their openings, for about 140K tokens. The briefing helps the worker, who need not prove that it was read. Its words are neutral: "the decisions on record", not the curator's name.
 
 ## The go
 
@@ -59,8 +59,6 @@ A run goes through these stages: the rungs side by side, each with its worker, i
 
 **A lesson goes into the script, the manual or a role's file,** or the fault comes back in the next batch. In the script, one changed word of a message makes the agents of an open run work again, and between two batches it costs nothing. A role's file can be corrected at any time, since a message holds only its name (the manual, "A resume"). It says what this role is for, what it gets and gives back, and who builds, checks, commits and pushes. How a worker works stands in `fortress-repo`. If both say it, they drift apart, and a worker with a detailed file stops looking at the skill. So before a rule leaves a role's file, see that the skill has it.
 
-**A remedy is a guess until somebody has seen it work.** Leaner briefings once were to save tokens. They lost the facts as well, and for eleven weeks nobody noticed. Whenever a commit is to put a fault of our own process right, in a skill too, its message gets a line `Remedy-test:`. The line says what will show whether it worked, and when that is looked at. The post-batch review goes through these lines.
-
 ### The roles
 
 Every agent runs on Opus, but for a judge's second ruling on the same rung or the same merged tree, which runs on Fable. The script chooses (`judgeTier`). What each role does stands in `explorations/coordinator/batch-roles/`.
@@ -71,7 +69,7 @@ Both count errors of the compiled checker on the interpreter's library, and F-53
 
 ## Before the launch
 
-1. The review of the code, the probes, then the planner, whose brief names `explorations/coordinator/batch-roles/planner.md`.
+1. The review of the code, the probes, then the planner, by `batch-roles/planner.md`.
 2. Fable reviews the batch record in place of the curator's reading. It gets his own words on the target and says first whether this is the right batch (`references/delegating.md`, "Before you send somebody"). Then it edits the record, with a reason for each change. Read the diff. Its questions count as the batch record's own. Its review goes into `explorations/coordinator/evidence/`, with no line in INDEX.
 3. The go.
 4. The steps of the manual's "Before the launch": the base build, the briefings checked, the rungs' fields and the `description` put into the script, `workflow-scenarios.js`, the launch commit, the disk.
@@ -100,7 +98,7 @@ On `main` stands only what was tested, goes against no decision of his, and can 
 1. `explorations/coordinator/tools/sweep-tasks.py --delete` removes the agents' to-dos from the list that every agent of the session is shown. While another workflow runs, add `--running`.
 2. Tell him that the batch has landed, or that its push is held and why. Name each decision in it in one line, so that he can stop one that he does not want.
 3. Send one Opus reviewer for the post-batch review (below). It changes nothing.
-4. After the push, run the clarity workflow on the facts that somebody wrote or reworded. These are the batch's own, and those that came in beside the batches, from probes, reviews and your own work. It puts them into the right form. So the record landing, and the update of `fortress-repo` inside it, read corrected text. It can run beside the reviewer. `python3 -I explorations/coordinator/tools/record-clarity/unpassed.py` lists these facts, with how much of each is new. The whole list can cost as much as a batch, so weigh first how much of it is worth that. The launch is one of those in `SKILL.md`, "The curator's role and decisions". The `README.md` beside the script has the call, the steps after the run, and what one entry costs.
+4. After the push, run the clarity workflow on the facts that somebody wrote or reworded, the batch's own and those from beside the batches. Then the record landing, and the update of `fortress-repo` inside it, read corrected text. The workflow can run beside the reviewer. `python3 -I explorations/coordinator/tools/record-clarity/unpassed.py` lists these facts, with how much of each is new. The whole list can cost as much as a batch, so weigh first how much of it is worth that. Tell him the estimate at the launch. The `README.md` beside the script has the call, the steps after the run, and what one entry costs.
 5. When the review is committed and the clarity workflow's entries stand on `main`, start the record landing: `Workflow({scriptPath: '/home/user/fortress/explorations/coordinator/tools/record-landing/record-landing.js', args: {batch: '<N>', base: '<BASE>', landing: '<LANDING>'}})`, with the commit from which the batch started and its landing commit.
 6. After it, see that the last rows of `explorations/coordinator/process-engineering/record-growth/rungs.csv` name the rungs that landed. The curator's widget on the phone reads this file. If they are missing, add one for each rung that `RECORD.md` says was applied, with the manifest's `phase` and title and the batch's last commit and its time. `rungs-classification.md` beside it explains the columns.
 
@@ -118,7 +116,7 @@ The rungs were judged one by one, by agents in a hurry to land. One fresh reader
 - the sentences of the skills that the landing made false;
 - what both checks of microGPT show, compiled and under walk;
 - how many of the agents that had a briefing opened it;
-- each remedy to our own process since the batch before, and each that the last review left open: what its test showed, or that nobody has looked. `git log --grep '^Remedy-test:' <landing commit of the batch before>..` lists them;
+- whether the remedies to our own process worked. The reviewer looks at each test whose time has come, and says what it shows. It names those that stay open, for the next review. `git log --grep '^Remedy-test:' <landing commit of the batch before>..` lists the new ones, and the last review names the open ones;
 - the cost, in three spans, because the curator wants to see what comes before and after a run as well: the landing work of the batch before, from its last commit to the end of its record landing; the preparation, from then to this launch; the run, from the launch to its last commit. Give the reviewer the times. `spend.py` counts from a time on, so a span is its sum from the start less its sum from the end, over the same folders, and a transcript counts where it last changed. `python3 explorations/coordinator/tools/batch-measures.py FOLDER...`, over this batch's runs and earlier ones to compare, explains the run by its roles, and does not replace the three sums.
 
 ### What the record landing leaves to you
