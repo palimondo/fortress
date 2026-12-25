@@ -86,11 +86,11 @@ The check's work: one walk over the result type of the declaration that a call c
 1. **The patch is applied unchanged, and the mend is a commit of its own.** Not taken: to leave the fault to rung J. J alone cannot repair it, since its rule says rightly that a call's type is reduced; what the code generator needs beside it is this rung's subject. Not taken either: a ledger row alone, since the repair was at hand (P-180).
 2. **The JVM's name of the method follows the declaration, and not the reduced type.** Not taken: stamping reduces the union in the name. It would need to know which type lies below another, so it would read the class files of a hierarchy to name a method.
 3. **The rule `NORMAL` got an exception with its reason, and `OPEN` no new line.** A line of `OPEN` stands for a defect of a phase, and would have let every raw union pass.
-4. **`return_type_structures` stays**, though nothing reads it (P-210): it is the team's, of their last month. It is left empty for a type of which `makeTypeStructure` makes none.
+4. **`return_type_structures` stays**, though nothing reads it (P-210): it is the team's (`5a68404fdf`). It is left empty for a type of which `makeTypeStructure` makes none.
 
 ## 6. Defects
 
-Closed: R-365, R-1421, R-1562. New rows, each with an expected failure in `compiler_tests/`; walk runs all four programs:
+Closed: R-365, R-1421, R-1562. New rows, each with an expected failure in `compiler_tests/`. What the base does was run by `old-fortress.sh` with the same tests; walk runs all four programs:
 
 | Row | What | Test |
 |---|---|---|
