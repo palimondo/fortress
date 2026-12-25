@@ -96,30 +96,29 @@ public class ProgramPartsJUTest extends TestCaseWrapper {
         prints("compiled for the part's interface as it is", "started 2", dir, "FitUse");
     }
 
-    /* The code of a join of two of the part's objects is made with the headers of their classes. */
+    /* The code of a numeral at the part's type is made for the body of its coercion. */
     public void testWhatTheCodeOfAPartWasKnownFor() throws Throwable {
         File dir = folder("facts");
-        write(dir, "FitShapes.fsi", "api FitShapes", "trait Shape", "  abstract area(): ZZ32", "end",
-              "object Square(side: ZZ32) extends Shape", "  area(): ZZ32", "end",
-              "object Strip(length: ZZ32) extends Shape", "  area(): ZZ32", "end", "end");
-        String[] component = { "component FitShapes", "export FitShapes", "trait Shape", "  area(): ZZ32", "end",
-                               "object Square(side: ZZ32) extends Shape", "  area(): ZZ32 = side side", "end",
-                               "object Strip(length: ZZ32) extends Shape", "  area(): ZZ32 = length", "end", "end" };
-        File shapes = write(dir, "FitShapes.fss", component);
-        File use = write(dir, "FitPicks.fss", "component FitPicks", "import FitShapes.{...}", "export Executable",
-                         "pick(b: Boolean): Shape = if b then Square(3) else Strip(4) end",
-                         "run(): () = do", "  println(\"started\")", "  println(pick(true).area())", "end", "end");
-        compiles("of the part", shapes);
+        write(dir, "FitCells.fsi", "api FitCells", "object Cell(v: ZZ32)", "  coerce[\\nat n, nat r, nat v\\](x: NaturalNumeral[\\n, r, v\\])", "  get(): ZZ32", "end", "end");
+        String[] component = { "component FitCells", "export FitCells", "object Cell(v: ZZ32)",
+                               "  coerce[\\nat n, nat r, nat v\\](x: NaturalNumeral[\\n, r, v\\]) = Cell(v)", "  get(): ZZ32 = v", "end", "end" };
+        File cells = write(dir, "FitCells.fss", component);
+        File use = write(dir, "FitNumeral.fss", "component FitNumeral", "import FitCells.{...}", "export Executable", "three: Cell = 3",
+                         "run(): () = do", "  println(\"started\")", "  println(three.get())", "end", "end");
+        compiles("of the part", cells);
         compiles("of the program", use);
-        prints("compiled", "started 9", dir, "FitPicks");
-        component[6] = "  area(): ZZ32 = side side + 1";
-        write(dir, "FitShapes.fss", component);
-        compiles("of the part with another body", shapes);
-        prints("after another body in the part", "started 10", dir, "FitPicks");
-        // As if the part's code said another thing of its class.
-        edited(beside("FitShapes", ".asked"), "(?m)^class Square .*$", "class Square another", () ->
-            refused("after another class in the part", dir, "FitPicks",
-                    new String[] { "do not fit", "FitPicks was compiled for another Square than FitShapes has", LINK + "FitPicks.fss" }));
+        prints("compiled", "started 3", dir, "FitNumeral");
+        component[4] = "  get(): ZZ32 = v + 1";
+        write(dir, "FitCells.fss", component);
+        compiles("of the part with another body of a method that the program calls", cells);
+        prints("after another body of a method", "started 4", dir, "FitNumeral");
+        component[3] = component[3].replace("Cell(v)", "Cell(r)");
+        write(dir, "FitCells.fss", component);
+        compiles("of the part with another coercion", cells);
+        refused("compiled for the coercion before", dir, "FitNumeral",
+                new String[] { "do not fit", "FitNumeral was compiled for another coercion to Cell than FitCells has", LINK + "FitNumeral.fss" });
+        assertEquals("the exit code of the link", 0, fortress("link", use));
+        prints("linked", "started 11", dir, "FitNumeral");
     }
 
     private interface Step {

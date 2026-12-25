@@ -246,10 +246,15 @@ public final class ProgramParts {
                 Part other = parts.get(p.component(f.substring(0, from)));
                 String key = f.substring(from + 1, to), has = other == null ? null : other.published(key);
                 if (has != null && !has.equals(f.substring(to + 1)))
-                    misfits.add(p.name + " was compiled for another " + key.substring(key.indexOf(' ') + 1).replace(' ', '.') + " than " + other.name + " has.");
+                    misfits.add(p.name + " was compiled for another " + declared(key) + " than " + other.name + " has.");
             }
         }
         return misfits.isEmpty() ? null : message();
+    }
+
+    /** The declaration that a fact's key names (compiler/FactsPublisher), as a message says it. */
+    private static String declared(String key) {
+        return key.substring(key.indexOf(' ') + 1).replace(' ', '.').replace("coerce" + Naming.GENERATED, "coercion to ");
     }
 
     /** Whether another build made one of the parts. */

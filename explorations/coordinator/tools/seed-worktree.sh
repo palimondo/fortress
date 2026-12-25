@@ -16,7 +16,7 @@
 # What it does, in order: adds the worktree; copies ProjectFortress/build, ProjectFortress/.dependencies
 # and default_repository/caches from the base, and ProjectFortress/build-one and default_repository/caches-one
 # where the base has them, since the implementation's stamp covers build-one, and a build that finds it
-# missing rebuilds the Scala and empties both caches (FACTS.md, F-404); and makes the new worktree the base's
+# missing rebuilds the Scala and makes every entry of both caches anew (FACTS.md, F-404); and makes the new worktree the base's
 # replica in its file dates too. The caches need no change: an entry is named by the content of what it was made
 # from, and a tree names a file of its checkout by its place in it (repository/Fingerprint.java,
 # nodes_util/Unprinter.java). The copies keep the base's dates (cp -a), every
@@ -27,8 +27,8 @@
 # files. And javac recompiles a source newer than its class (build-cache-exploration.md, section 6). So a
 # worktree whose ProjectFortress/src
 # differs from B is seeded with a warning: the copied build is B's, so the worker runs ant compileAll, which
-# recompiles the differing sources (and deletes the caches, build.xml:715 and :356), and the library-order
-# recompile before its first compiled run. The base's own dates must be a build's: a base built in place by
+# recompiles the differing sources, and the library-order recompile, since no entry of another build is used,
+# before its first compiled run. The base's own dates must be a build's: a base built in place by
 # ant, or seeded by this script.
 #
 # A worktree that already has ProjectFortress/build is left alone (a relaunch keeps the worker's own build);
