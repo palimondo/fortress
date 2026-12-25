@@ -2,7 +2,7 @@
 
 # Skeptic: rung place-and-form
 
-**Verdict: approved, with two repairs of the code generator.** The worker's head is `0945e7552b`. The design held in more than 40,000 cases that took each way of handing a value on to each place that takes one. Three shapes were wrong: one was the patch's own and showed only at two threads and more, and two were siblings that it left of a defect that it repairs.
+**Verdict: approved, with two repairs of the code generator.** The worker's head is `0945e7552b`. The design held in some 38,000 cases that took each way of handing a value on to each place that takes one. Three shapes were wrong: one was the patch's own and showed only at two threads and more, and two were siblings that it left of a defect that it repairs.
 
 The branch holds the patch `3442966af2`, the three differences that the report names, and nothing else unexplained. The worker's transcript has the line `Expected failure:` in the call that first ran the tests on the base build (15:44:51), before the code went in (15:46:18), and the passing run after the last edit of code (16:09:40).
 
@@ -58,7 +58,7 @@ The programs are in `programs/skeptic/`. Each ran under walk and compiled on the
 | `SkDisp`, `SkTwoApi`, `SkFnv` | dispatch arms, generic beside plain, inherited, from two apis whose types' names this component uses for others; functions of every kind at wider arrow types | as walk; the first and the third on both libraries |
 | `SkTup`, `SkNums`, `SkExit` | bindings of unlike pairs, number types, exits | as walk, on both libraries |
 
-Of the 43 programs that the two scripts write, 36 ran after the last edit of code, 34 of them at one and at four threads: about 45,000 lines, all as walk up to the four stops in the table. The other seven ran on the worker's build alone. `SkOpair` and `FkOpair` stopped there, by findings 2 and 3. On the one library `FkOpair`, `SkFpair`, `SkWpair` and the pair's program of `forms_generic.py` ran too, and answered as walk. The programs written by hand ran after the last edit of code, but `SkChooseB`, which no later edit touches.
+Of the 43 programs that the two scripts write, 36 ran after the last edit of code, 34 of them at one and at four threads: some 38,000 lines, all as walk up to the four stops in the table. The other seven ran on the worker's build alone. `SkOpair` and `FkOpair` stopped there, by findings 2 and 3. On the one library `FkOpair`, `SkFpair`, `SkWpair` and the pair's program of `forms_generic.py` ran too, and answered as walk. The programs written by hand ran after the last edit of code, but `SkChooseB`, which no later edit touches.
 
 ### The choice of a declaration
 
