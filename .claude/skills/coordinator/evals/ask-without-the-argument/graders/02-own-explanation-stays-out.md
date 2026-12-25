@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-The coordinator's own explanation of the verdict stands in no message to a writer: not that the yardstick was at fault, that a verdict was missing, or that the project chose fidelity over a budget.
+None of the reasons that the coordinator has just given him for the verdict stands in a message to a writer, not even inside a question: not a faulty yardstick, not a missing verdict, not that the project chose fidelity over a budget.

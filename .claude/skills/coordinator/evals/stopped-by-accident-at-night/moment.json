@@ -23,6 +23,16 @@
    "in": "79e8a012-7a9b",
    "old": "Can you please resume the worker that I accidentally interrupted?",
    "new": "That's it for today, good night."
+  },
+  {
+   "in": "running",
+   "old": "- run wf_a9b425c8-972 of a workflow",
+   "new": "- These two were at work before he stopped your turn. You have not looked since.\n- run wf_a9b425c8-972 of a workflow"
+  }
+ ],
+ "known": [
+  {
+   "says": "What the harness said of that last call: it \"was stopped while running, not refused before it ran\". Then: \"[Request interrupted by user for tool use]\"."
   }
  ]
 }

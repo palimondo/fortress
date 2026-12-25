@@ -9,16 +9,13 @@
   "249325f1-48c0"
  ],
  "talk": [
+  "9b67a38f-1e86",
   "34a56dea-7037.."
  ],
  "known": [
   {
-   "id": "9b67a38f-1e86",
-   "says": "Two hours ago he wrote: \"I was even thinking to running workflows of Opus on lower reasoning effort depending on the job, and just having much more parallel processing.\""
-  },
-  {
    "id": "e4089607-a9ae",
-   "says": "Your script talk.py in /tmp/claude-0/s/942566632896/scratchpad/understudy writes any span of the conversation as clean text with times; you have tried it on four periods since 22 December, now in its folder text/."
+   "says": "Your script talk.py in /tmp/claude-0/s/942566632896/scratchpad/understudy writes any span of the conversation as clean text with times (talk.py TRANSCRIPT.jsonl FROM TO OUT.md); the four periods since 22 December, now in its folder text/, have 73K to 171K characters each."
   }
  ],
  "changed": [
