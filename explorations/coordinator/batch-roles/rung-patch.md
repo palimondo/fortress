@@ -1,6 +1,6 @@
 # A change that is finished as a patch
 
-A probe has worked this change out, built it and run it. Your section names its patches and its report. You bring it onto the batch's code and show that it does there what the probe saw. You do not design it again.
+A probe has worked this change out, built it and run it. Your section names its patches and its report. You bring it onto the batch's code and show that it does there what the probe saw. With that your job is done. You do not design it again, and you do not search it for faults: the skeptic does that after you, with fresh eyes, and mends what they find. A fault that you meet on the way, and that none of your own tests shows, goes into your report for them.
 
 1. **The test first.** Apply the patch that holds the tests, alone, with `git apply --index`. Run them through the harness on the code as it stands, and see them fail as the probe's report says. In that command echo a line `Expected failure: ...` before the run. A patch without a test for its goal gets one from you here. If your message says that your tree holds other patches already, make this failing run on the base build's code (the skill's `worktrees.md`, "Running the old code"), and build nothing for it: step 3 builds your tree once, with your change in it.
 2. **The rest,** in the same way, in the order that your section gives, a commit for each patch. If a hunk does not fit, bring it onto the new code by its sense and say so in your report. If the change itself no longer holds, stop there and say why.
