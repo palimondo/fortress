@@ -108,3 +108,6 @@
 {"id": "0302bc1c-dd4f", "file": "/tmp/claude-0/s/942566632896/scratchpad/consolidation/premises.md", "how": "read", "part": "part, filtered"}
 {"id": "8d8547b1-2ba5", "file": "/tmp/claude-0/s/942566632896/scratchpad/consolidation/readers.md", "how": "read", "part": "part, filtered"}
 {"id": "8d8547b1-2ba5", "file": "explorations/coordinator/FACTS.md", "version": "8b5946b07ece", "how": "read", "part": "part", "entries_cut": ["F-283"]}
+{"id": "c18ef153-3966", "file": "/tmp/claude-0/s/942566632896/scratchpad/consolidation/review.md", "how": "read"}
+{"id": "d2bf11bf-6850", "file": "/tmp/claude-0/s/942566632896/scratchpad/batch46/rehearsal.md", "how": "read", "part": "part"}
+{"id": "e5cac268-8265", "timestamp": "2026-12-25T12:25:25.268Z", "file": "/tmp/claude-0/s/942566632896/scratchpad/batch46/read-c.md", "how": "given"}
