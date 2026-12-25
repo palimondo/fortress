@@ -160,6 +160,7 @@ def known_episodes(moves, held):
 def run(R):
     texts, index = R.cut('cut', 'way-of-working/way.py')
     got = R.ask('read', [(str(k), 'low', ask_text(FOLDER + '/read.md', text=texts[k]), reader(R, k, texts[k], index[k]['matters'])) for k in texts])
+    missing, index, texts = [index[k] for k in index if str(k) not in got], {k: index[k] for k in index if str(k) in got}, {k: texts[k] for k in texts if str(k) in got}
     ts = {i: R.order[0][n].ts for i, n in R.order[1].items()}
     matters = sorted((dict(v, share=int(k)) for k, L in got.items() for v in L if 'stake' in v), key=lambda m: m['matter'])
     kind = {m['matter']: m['kind'] for m in matters}
@@ -219,7 +220,7 @@ def run(R):
                  found=v.get('found'), self=v['self'], next=v['next'], stood=v.get('stood'), **{x: v.get(x) for x in ('minutes', 'calls', 'launches', 'commits', 'full')}, **{'yield': v['yield']}) for v in moves]
     R.lens(lens)
     R.write('lens-to-read-first.jsonl', ''.join(json.dumps(v, ensure_ascii=False) + '\n' for v in forward.private(lens)))
-    numbers = R.made(index, 'the matters of design and of troubleshooting, each with all that the curator said in it') + counts(R, S, moves, matters, len(held), again)
+    numbers = R.made(index, 'the matters of design and of troubleshooting, each with all that the curator said in it', missing) + counts(R, S, moves, matters, len(held), again)
 
     # ---- how good the lines are ----
     drawn = spread(moves, 40)

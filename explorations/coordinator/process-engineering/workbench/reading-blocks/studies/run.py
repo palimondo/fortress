@@ -17,6 +17,7 @@ once more; after that a line that is still wrong falls away and is counted in OU
 
 OUT/cut         the shares that were asked about; made once, so that a run doesn't change under way
 OUT/sessions    each answer as it came; OUT/log.tsv has a line for each call
+OUT/left-out.txt    questions that a safety classifier stopped: they are not asked again, in this form or another, and the counts name them
 OUT/lens.jsonl  what the workbench takes as a lens, with --put
 OUT/counts.md   what a script counted; OUT/report.md: the report
 """
@@ -52,6 +53,9 @@ def ask_text(path, **parts):
     return re.sub(r'\{\{(\w+)\}\}', lambda m: str(parts[m[1]]), text)
 
 
+STOPPED = re.compile(r'safety (classifier|system|filter)', re.I)
+
+
 class Guarded(Sessions):
     """Sessions that start no new one when what was paid and what is under way would pass the limit."""
     def __init__(self, out, lanes, limit):
@@ -66,6 +70,8 @@ class Guarded(Sessions):
     def one(self, job):
         path = '%s/sessions/%s.json' % (self.out, re.sub(r'[^\w.+-]', '_', job.label))
         cost = len(job.prompt) / CHARS * IN + 12000 * OUT
+        if job.label in self.left_out():
+            return None
         with self.gate:
             there = os.path.exists(path) and json.load(open(path))['state'] == 'done'
             if not there and self.spent() + sum(self.going.values()) + cost > self.limit:
@@ -73,9 +79,20 @@ class Guarded(Sessions):
                 return None
             self.going[job.label] = cost
         try:
-            return super().one(job)
+            value = super().one(job)
+            if value is None and os.path.exists(path):
+                with open(path) as f:
+                    text = json.load(f)['text']
+                if len(text) < 2000 and STOPPED.search(text):
+                    with self.gate, open(self.out + '/left-out.txt', 'a') as f:
+                        f.write(job.label + '\n')
+            return value
         finally:
             del self.going[job.label]
+
+    def left_out(self):
+        path = self.out + '/left-out.txt'
+        return set(open(path).read().split()) if os.path.exists(path) else set()
 
 
 class Run:
@@ -129,7 +146,10 @@ class Run:
         out = {j[0]: v for j, v in zip(jobs, got) if v is not None}
         now = self.S.spent()
         print('%s: %d of %d answers are there; this step $%.2f, the study so far %s' % (step, len(out), len(jobs), now - before, points(now)), flush=True)
-        if len(out) < len(jobs):
+        stopped = [j[0] for j in jobs if j[0] not in out and '%s:%s' % (step, j[0]) in self.S.left_out()]
+        if stopped:
+            self.note('%s: a safety classifier stopped the answer to %s, and it was not asked again' % (step, ', '.join(stopped)))
+        if len(out) + len(stopped) < len(jobs) or len(out) < 0.8 * len(jobs):
             why = 'the limit of $%.0f holds %d back; --limit raises it' % (self.S.limit, self.S.held) if self.S.held else 'an answer failed its check twice, or never came'
             if not (self.o['without'] and len(out) >= 0.8 * len(jobs)) or self.S.held:
                 sys.exit('stopped in the step "%s": %s. What is there is kept, and the same command goes on from here%s' % (step, why, '' if self.S.held else '; with --without it goes on without them'))
@@ -195,15 +215,15 @@ class Run:
             return v, faults
         return check
 
-    def made(self, index, what):
+    def made(self, index, what, missing=()):
         """How the study was made, for the thinking steps and the report: they know nothing else of it."""
         spans, day = [s['of'] for s in index.values()], lambda t: '%d %s' % (int(t[8:10]), ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][int(t[5:7]) - 1])
         a, z = min(x[0] for x in spans), max(x[1] for x in spans)
         his = [t for t in self.T.M.text.values() if t.who == 'curator' and any(x[0] <= t.ts <= x[1] for x in spans)]
         return ('# How the study was made\n\nIt covers the talk of the curator and the coordinator from %s to %s 2026, %d messages of the curator\'s%s. The coordinator was a language model all that time, and changed from one model to another. '
                 'Models had first marked each point of the talk: what it does and what it goes back to. By these marks a script cut out %s, in %d shares. Each share was read by a session of a large language model that saw nothing else, and it wrote the lines on which all numbers rest. '
-                'Other sessions of the same model held a sample of the lines against the talk, thought over the whole, and looked for what was wrong in that. No person has checked any of it yet.\n\n') % (
-                day(a), day(z), len(his), ' (a trial on %s of the shares alone: the months outside it were not read, and their zeros mean nothing)' % ('one' if len(index) == 1 else len(index)) if self.only else '', what, len(index))
+                'Other sessions of the same model held a sample of the lines against the talk, thought over the whole, and looked for what was wrong in that. No person has checked any of it yet.%s\n\n') % (
+                day(a), day(z), len(his), ' (a trial on %s of the shares alone: the months outside it were not read, and their zeros mean nothing)' % ('one' if len(index) == 1 else len(index)) if self.only else '', what, len(index), ''.join(' One share more, with the talk from %s to %s, is missing: a safety classifier stopped its reader, and it was not asked again. So these days are thinner in every count.' % (day(m['of'][0]), day(m['of'][1])) for m in missing))
 
     # ---- the talk around a message ----
 
