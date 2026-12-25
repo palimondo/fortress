@@ -4685,12 +4685,12 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         }
 
         if (rhss == null) {
-            TupleType rhs_type = (TupleType) rhs.getInfo().getExprType().unwrap();
+            TupleType rhs_type = takenApart(rhs, lhs_types);
             String rhs_type_desc = NamingCzar.makeTupleDescriptor(rhs_type, thisApi(), false);
             String[] rhs_element_type_descs = NamingCzar.makeTupleElementDescriptors(rhs_type, thisApi());
             // Assignment of tuple, to multiple left hand side varibles.
             // Serially pick the pieces out of the tuple.
-            compile(rhs, Wanted.ANY);
+            compile(rhs, Wanted.at(rhs_type));
             // Tuple is TOS
             for (int i = 0; i < n; i++) {
                 // dup tuple (always, ensure swap will work).
@@ -5041,10 +5041,12 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                    numDecls != 1 && wholeInit != null &&
                    !(wholeInit instanceof TupleExpr && ((TupleExpr) wholeInit).getExprs().size() == numDecls)
                    ? new ArrayList<VarCodeGen>() : null;
+               List<Type> fieldTypes = new ArrayList<Type>();
                for(int i = 0; i < numDecls; i++) {
          		   LValue l = vd.getLhs().get(i);
          		   String fieldName = l.getName().getText();
          		   Type fieldType = (Type)l.getIdType().unwrap();
+         		   fieldTypes.add(fieldType);
          		   Id id = NodeFactory.makeId(NodeUtil.getSpan(l.getName()), fieldName);
          		   boolean inCell = l.isMutable();
          		   String typeDesc = inCell ? NamingCzar.descFortressMutableFValueInternal
@@ -5083,7 +5085,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 }
                if (tupleFields != null)
                    initCodeGen.instanceFields.put(
-                       initCodeGen.new TupleBindingFields(tupleFields, (TupleType) wholeInit.getInfo().getExprType().unwrap()),
+                       initCodeGen.new TupleBindingFields(tupleFields, takenApart(wholeInit, fieldTypes)),
                        wholeInit);
             }
          }
@@ -6761,14 +6763,16 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         List<LValue> lhs = v.getLhs();
         Expr exp = v.getInit().unwrap();
         Option<Type> oty = exp.getInfo().getExprType();
-        if (!oty.isSome() || !(oty.unwrap() instanceof TupleType) ||
+        // A right side of another type, as the union of two branches' tuple types, is of the tuple
+        // type of the names' declared types.
+        if (!oty.isSome() || oty.unwrap() instanceof TupleType &&
                 ((TupleType) oty.unwrap()).getElements().size() != lhs.size()) {
             throw sayWhat(v, "VarDecl "+v+" binds "+lhs.size()+
                           " names to a right side that is no tuple of as many elements.");
         }
         List<Type> declared = new ArrayList<Type>();
-        for (int i = 0; i < lhs.size(); i++)
-            declared.add((Type) lhs.get(i).getIdType().unwrap(((TupleType) oty.unwrap()).getElements().get(i)));
+        for (LValue lv : lhs)
+            declared.add((Type) lv.getIdType().unwrap());
         TupleType tupleTy = NodeFactory.makeTupleType(NodeUtil.getSpan(v), declared);
         final String holderClass = tupleVarDeclHolderClass(v);
         if (holderClass == null) {
@@ -7746,7 +7750,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         } else if (args.size() == at.types.size()) {
             evalBeside(args, at.types, pa.worthParallelizing(beside), STAYS);
         } else if (args.size() == 1) {
-            evalApart(args.get(0), (TupleType) at.domain, at.types);
+            evalApart(args.get(0), at.types);
         } else if (at.types.size() == 1) {
             evalTogether(beside, args, at.types.get(0));
         } else
@@ -7754,14 +7758,17 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         return at;
     }
 
-    /*
-     * One argument, of a tuple type, for parameters that take its elements, each at its type
-     * in taken.  Of an argument of another type, as the union of two branches' tuple types, the
-     * elements are read at the tuple type tuple.
-     */
-    private void evalApart(Expr arg, TupleType tuple, List<Type> taken) {
-        Type own = exprType(arg);
-        TupleType held = NamingCzar.spreadsTuple(own, Flatten.Role.PARAMETERS) ? (TupleType) own : tuple;
+    /* The tuple type at which e's value is taken apart into elements that the types taken take: e's
+       own, or, where that is another type, as the union of two branches' tuple types, their tuple. */
+    private TupleType takenApart(Expr e, List<Type> taken) {
+        Type own = exprType(e);
+        return NamingCzar.spreadsTuple(own, Flatten.Role.PARAMETERS) ? (TupleType) own
+            : NodeFactory.makeTupleType(NodeUtil.getSpan(e), taken);
+    }
+
+    /* One argument, of a tuple type, for parameters that take its elements, each at its type in taken. */
+    private void evalApart(Expr arg, List<Type> taken) {
+        TupleType held = takenApart(arg, taken);
         compile(arg, Wanted.at(held));
         String owner = NamingCzar.jvmTypeDesc(held, thisApi(), Flatten.Role.CLASS);
         int l = held.getElements().size();
@@ -7825,7 +7832,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         List<Type> ts = new ArrayList<Type>(vt.getElements());
         while (ts.size() < n) ts.add(elem);
         if (tupleArg != null)
-            evalApart(args.get(0), tupleArg, ts);
+            evalApart(args.get(0), ts);
         else
             evalBeside(args, ts, pa.worthParallelizing(beside), STAYS);
         if (varargsCallDispatches(x, n)) {
