@@ -81,14 +81,17 @@ public class BuildSweepJUTest extends TestCaseWrapper {
         sweepLeaves("a/Other");
     }
 
-    public void testTheClassesOfAnEditedSourceAreMadeAgain() throws Exception {
+    /* Neither compiler sees that a Java source uses a class of the edited Scala source, which may be gone from it. */
+    public void testAnEditedSourceAndWhatUsesItsClassesAreCompiledAgain() throws Exception {
         source("a/Edited.scala");
         source("a/User.java");
+        source("a/Other.java");
         made("a/Edited", "Edited.scala");
         made("a/Dropped", "Edited.scala");
-        made("a/User", "User.java", "a/Edited");
+        made("a/User", "User.java", "a/Dropped");
+        made("a/Other", "Other.java", "a/User");
         Files.setLastModifiedTime(sources.resolve("a/Edited.scala"), FileTime.fromMillis(System.currentTimeMillis() + 2000));
-        sweepLeaves("a/User");
+        sweepLeaves("a/Other");
     }
 
     public void testNothingGoesWhereEverySourceIsThere() throws Exception {

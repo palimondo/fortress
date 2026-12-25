@@ -21,7 +21,8 @@ import org.objectweb.asm.Opcodes;
  * Takes out of a build folder, before the build compiles into it, the classes that a build from nothing would not make:
  * those whose source is gone, and those that an edited source may no longer declare.  Neither javac nor scalac removes a
  * class, so that a test that reads every class of the build would judge it, and a source that still uses it would compile.
- * A source that uses a class whose source is gone loses its classes too, so that it is compiled again, and refused.
+ * A source that uses one of these classes loses its own too, so that it is compiled again, and refused where what it uses
+ * is gone.
  */
 public final class BuildSweep {
 
@@ -34,7 +35,7 @@ public final class BuildSweep {
     public static void main(String[] folders) throws IOException {
         for (int i = 0; i + 1 < folders.length; i += 2) {
             List<String> removed = sweep(Path.of(folders[i]), Path.of(folders[i + 1]));
-            if (!removed.isEmpty()) System.out.println(removed.size() + " classes removed whose sources are gone or edited, or use a class whose source is gone");
+            if (!removed.isEmpty()) System.out.println(removed.size() + " classes removed: their sources are gone or edited, or use a class of such a source");
         }
     }
 
@@ -42,15 +43,14 @@ public final class BuildSweep {
     static List<String> sweep(Path build, Path sources) throws IOException {
         List<Made> made = files(build, ".class").parallelStream().map(BuildSweep::read).filter(m -> m.source != null).toList();
         Map<String, List<Path>> named = files(sources, "").stream().collect(Collectors.groupingBy(f -> f.getFileName().toString()));
-        List<String> gone = new ArrayList<String>();
-        Set<String> swept = new HashSet<String>();      // the sources whose classes go
+        Set<String> changed = new HashSet<String>();    // the classes whose source is gone or edited
         for (Made m : made) {
             Path source = find(m.source, sources, named);
-            if (source == null) gone.add(m.name);
-            else if (Files.getLastModifiedTime(m.file).compareTo(Files.getLastModifiedTime(source)) < 0) swept.add(m.source);
+            if (source == null || Files.getLastModifiedTime(m.file).compareTo(Files.getLastModifiedTime(source)) < 0) changed.add(m.name);
         }
-        for (Made m : made)
-            if (gone.stream().anyMatch(m.bytes::contains)) swept.add(m.source);       // a class names itself, too
+        Set<String> swept = made.parallelStream()       // the sources whose classes go
+            .filter(m -> changed.contains(m.name) || changed.stream().anyMatch(m.bytes::contains))
+            .map(Made::source).collect(Collectors.toSet());
         List<String> removed = new ArrayList<String>();
         for (Made m : made)
             if (swept.contains(m.source)) {
