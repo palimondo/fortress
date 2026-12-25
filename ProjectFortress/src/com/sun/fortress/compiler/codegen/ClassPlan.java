@@ -343,9 +343,9 @@ public final class ClassPlan {
             return generic() ? methodName() + Naming.GENERIC_METHOD_FINDER_SUFFIX_IN_TRAIT : methodName();
         }
 
-        /** The static field that caches its closures. */
+        /** The static field that caches its closures, under the name that its declaration gives. */
         String table() {
-            return "table " + codeClass() + "." + Naming.cacheTableName(methodName());
+            return "table " + codeClass() + "." + Naming.cacheTableName(NamingCzar.genericMethodName(new FnNameInfo(functional, api), self, api));
         }
 
         String slot() {
