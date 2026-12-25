@@ -1,0 +1,19 @@
+(* One compile reports the errors of every stage of the check: a bound that a type argument does not meet, a body of a wrong type, a pair of declarations that no third one covers, a type parameter used against its variance, twice, and an exported declaration that is missing. *)
+component ErrorsOfEveryStage
+export Executable
+
+trait Shown end
+object Frame[\T extends Shown\]() end
+frame(f: Frame[\String\]): ZZ32 = 1
+
+number(): ZZ32 = "text"
+
+pick(x: String, y: Object): ZZ32 = 1
+pick(x: Object, y: String): ZZ32 = 2
+
+trait Source[\covariant T\]
+    push(x: T): ()
+    poke(x: T, y: T): ()
+end
+
+end
