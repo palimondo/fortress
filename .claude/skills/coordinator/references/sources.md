@@ -147,7 +147,7 @@ The lost rules were found by a comparison of the text of `8ba00e9c91`, here "old
 
 ### The additions taken back or sharpened, 2026-12-25, afternoon
 
-The curator read the new words in the chat and took them, 2026-12-25, about 15:11 UTC: "I like those. Also what you wrote down." For half an hour before, at a word of his that he had written without having read them, the rules stood as in the night (`88f6025187`).
+The curator read the new words in the chat and took them, 2026-12-25, about 15:11 UTC: "I like those. Also what you wrote down." For some minutes before, at a word of his that he had written before he read them, the rules stood as in the night (`88f6025187`).
 
 The curator's worry that the additions above were exemptions in place of sharper principles, as the writer's task quotes it. Which goes and which stays: the skill writer. The lines on the review queue and the hook stand, as facts. The others above are superseded by these:
 
