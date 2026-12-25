@@ -125,7 +125,7 @@ Two things close a line of `--owed`: the curator's own word, or a commit on `ori
 `R` is `explorations/coordinator/process-engineering/workbench/reading-blocks`.
 
 1. **Any change of a program:** `python3 $R/test_marks.py` and `python3 $R/test_reading.py`. They use an invented talk and no model. Only the last line, "all well", counts.
-2. **A change of the form:** store the new form under a name on trial (`annotations.py --join STEPS NAME`). Then `python3 $R/check_forms.py annotations annotations-NAME SCRIPT...` asks both forms nineteen queries, holds both against what was owed on seven days (`proof-keys.json`, `known.json`), and runs the scripts of studies on both. Nothing may differ. The scripts of the first three studies are in `$R/studies/`.
+2. **A change of the form:** store the new form under a name on trial (`annotations.py --join STEPS NAME`). Then `python3 $R/check_forms.py annotations annotations-NAME SCRIPT...` asks both forms nineteen queries, holds both against what was owed on seven days (`proof-keys.json`, `known.json`), and runs the scripts of studies on both. Nothing may differ. The scripts that cut the ground of three studies are in `$R/studies/`: `mistakes/mistakes.py`, `agreements/agreements.py`, `way-of-working/way.py`.
 3. **A new value, or a change of an instruction:** change `instruction.py`, where the lists of the values stand at the head, and `SCHEME.md`. Then read a few stretches whose points are known, with the old and the new text. `pilot.py` and `score.py` do that. Two readings of one text differ by some points in 100, so one reading each proves little. `test_marks.py` compares the names of the values in both files.
 
 ## What is weak
@@ -144,5 +144,6 @@ All in `reading-blocks/`:
 
 - `SCHEME.md`: the values and the rules of the queries.
 - `PILOT.md`: how the readers, the passes and the prices were chosen; the proofs of the queries on days that nobody had looked at.
+- `studies/STUDY-CUTS.md`: how a study gets its ground out of the marks, proved on known cases, and the plans of three studies.
 - `OLD-TALK.md`: whether the talk of August to November can be read by the same instruction.
 - `READING.md`, `TRIAL.md`: the first form of the marks, which this one replaced. Only `reader.py` and `quotes.py` still go back to them.
