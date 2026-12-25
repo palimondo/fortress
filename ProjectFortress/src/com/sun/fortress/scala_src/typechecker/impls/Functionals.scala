@@ -1498,10 +1498,11 @@ trait Functionals { self: STypeChecker with Common =>
    * The one type that the results have once their numerals take their
    * defaults, where numerals stand in tuples: the numerals at one position
    * take together the narrowest default that holds them all, the results'
-   * tuples of one size position by position. None where the results then have
-   * no one type, or one that holds an intersection, as the name of a typecase
-   * clause beside the selector's type has: the run time has no class for a
-   * tuple of it. A result of type Bottom, an exit or a throw, gives no value.
+   * tuples of one size position by position. None where the type of none of
+   * the results then holds them all, or where it holds an intersection, as the
+   * name of a typecase clause beside the selector's type has: the run time has
+   * no class for a tuple of it. A result of type Bottom, an exit or a throw,
+   * gives no value.
    */
   private def meetingByPosition(results: List[Expr]): Option[Type] = {
     // a conditional of typed values has its own type, their union
@@ -1532,8 +1533,8 @@ trait Functionals { self: STypeChecker with Common =>
 
   private def ofBottom(e: Expr): Boolean = getType(e).exists(_.isInstanceOf[BottomType])
 
-  /** The one type that all the types are; None where two differ, or of no type. */
-  private def oneType(types: List[Type]): Option[Type] = types.headOption.filter(t => types.forall(sameType(_, t)))
+  /** The one of the types that holds them all; None where none does, or of no type. */
+  private def oneType(types: List[Type]): Option[Type] = types.find(t => types.forall(isSubtype(_, t)))
 
   private def sameType(s: Type, t: Type): Boolean = isSubtype(s, t) && isSubtype(t, s)
 

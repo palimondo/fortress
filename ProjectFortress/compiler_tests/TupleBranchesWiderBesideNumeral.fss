@@ -1,0 +1,65 @@
+(* An if whose branches are pairs of an object and a numeral, and of its trait and a numeral, is a pair of the trait and of the numerals' default, and its elements can be bound to two names, as with a ZZ32 in each numeral's place (if.tex, section "If Expressions"; literals.tex, section "Literals"). So are such pairs where a type parameter takes them, one in another, and where one numeral stands in both. *)
+component TupleBranchesWiderBesideNumeral
+export Executable
+
+trait Shape
+  nm(): String
+end
+object Disc extends Shape
+  nm(): String = "disc"
+end
+object Sq extends Shape
+  nm(): String = "sq"
+end
+
+kind(n: ZZ32): String = "ZZ32 " || n
+kind(n: ZZ64): String = "ZZ64 " || n
+
+pick(k: ZZ32, s: Shape): String = do
+    (a, n) = if k = 1 then (Disc, 1) else (s, 2) end
+    a.nm()
+  end
+unlike(k: ZZ32, s: Shape): String = do
+    (a, n) = if k = 1 then (Disc, 1) else (s, 3000000000) end
+    a.nm() || " " || kind(n)
+  end
+oneNumeral(k: ZZ32, s: Shape): String = do
+    p = if k = 1 then (Disc, 7) else (s, 7) end
+    (a, n) = p
+    a.nm() || " " || kind(n)
+  end
+nested(k: ZZ32, s: Shape): String = do
+    (p, m) = if k = 1 then ((Disc, 1), 2) else ((s, 3), 4) end
+    (a, n) = p
+    a.nm() || " " || kind(n) || " " || kind(m)
+  end
+beside(k: ZZ32, x: Any): String = do
+    (a, n) = if k = 1 then (5, 7) else (x, 8) end
+    (typecase a of i: ZZ32 => kind(i); t: String => t; else => "other" end) || " " || kind(n)
+  end
+
+firstOf[\S, T\](p: (S, T)): S = do (a, b) = p; a end
+second[\T\](x: T, y: T): T = y
+declared(p: (Shape, ZZ64)): String = do (a, n) = p; a.nm() || " " || kind(n) end
+
+run(): () = do
+    assert(pick(2, Sq), "sq", "the pair of the wider element type")
+    assert(pick(1, Sq), "disc", "the pair of the narrower element type")
+    assert(unlike(1, Sq), "disc ZZ64 1", "numerals of unlike defaults, the first pair")
+    assert(unlike(2, Sq), "sq ZZ64 3000000000", "numerals of unlike defaults, the second pair")
+    assert(oneNumeral(1, Sq), "disc ZZ32 7", "one numeral in both pairs, held by a name, the first")
+    assert(oneNumeral(2, Sq), "sq ZZ32 7", "one numeral in both pairs, held by a name, the second")
+    assert(nested(1, Sq), "disc ZZ32 1 ZZ32 2", "a pair in a pair, the first")
+    assert(nested(2, Sq), "sq ZZ32 3 ZZ32 4", "a pair in a pair, the second")
+    assert(beside(1, "x"), "ZZ32 5 ZZ32 7", "a numeral beside a value of type Any, the numeral")
+    assert(beside(2, "x"), "x ZZ32 8", "a numeral beside a value of type Any, the value")
+    k: ZZ32 = 1
+    s: Shape = Sq
+    assert(firstOf(if k = 1 then (Disc, 1) else (s, 2) end).nm(), "disc", "at two type parameters")
+    (a, n) = second((Disc, 1), (s, 2))
+    assert(a.nm() || " " || kind(n), "sq ZZ32 2", "two pairs at one type parameter")
+    assert(declared(if k = 1 then (Disc, 7) else (s, 7) end), "disc ZZ64 7", "at a declared pair, whose type decides")
+    println("PASS")
+end
+
+end

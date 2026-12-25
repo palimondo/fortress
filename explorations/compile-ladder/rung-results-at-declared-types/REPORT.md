@@ -168,7 +168,8 @@ that stands for it.
 - **An `if` of `(Disc, 1)` beside `(s, 2)` cannot be bound to two names:** NEW-U-2, `XXXTupleBranchesWiderBesideNumeral`. The row of
   R-1715 held it in its notes, and that row closes. With one numeral in both, `(Disc, 1)` beside `(s, 1)`, the program compiles,
   and dies where the pair is taken apart or a local holds it (`programs/PairSameNumeralHeld.fss`). Rung T's checker leaves
-  the refusal and the local. One line of it, on the merged tree, ends both: `SKEPTIC.md`, "For the gather".
+  the refusal and the local. One line of it, on the merged tree, ends both: `SKEPTIC.md`, "For the gather". The gather of climb batch 45
+  has made that edit, so the test is `TupleBranchesWiderBesideNumeral` now, and passes.
 - **Walk refuses a valid pair of generic declarations whose results are function types that name the type parameter:**
   NEW-U-3, `tests/XXXReturnRuleArrowOfParameterWalk`. The skeptic met it; walk's code is as on the base.
 - **For the patches of J, which write that type as the join:** then `CodeGen.forTypecase` has to call `castResult` after each
