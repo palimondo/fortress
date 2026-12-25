@@ -1,7 +1,8 @@
 # Puts mends into the pieces that they belong to, and makes the pieces above them again.
 #   python3 -B restack46.py M=<commit>[,<commit>...] [C=<commit>...] [M@<commit>] [--write]
 # A mend is a commit that was made on the tree of all ten pieces, origin/probe/together-45b's 58288664f0, or on another
-# such mend. The script works on git's objects alone. It starts from stack46.tsv, joins each mend with the commit of its
+# such mend. All mends are named in each call: the script starts from the probe session's commits in stack46.tsv, works on
+# git's objects alone, joins each mend with the commit of its
 # piece, and keeps one commit for a piece. Where git stops at a file that no piece above changes, the file's text is that of
 # all ten with the mends. Otherwise the mend needs a hand: M@<commit> names a commit on M's own one of stack46.tsv, which has
 # the mends of M= in the form that they have there.
@@ -76,7 +77,7 @@ for r in rows:
         tree, stops = join(want, m)
         bad += ['%s and %s, both on the whole: git stops at %s' % (r[0], m, ', '.join(stops))] if stops else []
         want = commit(tree, want, 'x')
-for rid, name, piece, built in rows:
+for rid, name, piece, last, built in rows:
     piece = git('rev-parse', piece)[1].strip()
     here = mends.get(rid, [])
     if not moved and not here:
@@ -107,7 +108,7 @@ if '--write' in argv and not bad and new:
     out = []
     for l in text.split('\n'):
         f = l.split('\t')
-        out.append('\t'.join([f[0], f[1], new[f[0]][:10], 'no']) if len(f) == 4 and f[0] in new else l)
+        out.append('\t'.join(f[:3] + [new.get(f[0], git('rev-parse', f[2])[1].strip())[:10], 'no' if f[0] in new and f[3] != new[f[0]][:10] else f[4]]) if len(f) == 5 and f[0] != 'rung' else l)
     open(TSV, 'w', encoding='utf-8').write('\n'.join(out))
     git('push', '-f', 'origin', at + ':refs/heads/wip/together-46')
     print('written into stack46.tsv, and pushed as wip/together-46')

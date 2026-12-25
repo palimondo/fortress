@@ -32,7 +32,7 @@ One whole gate, by one agent, in `/home/user/fortress-ten`, 10:38 to 12:33 UTC, 
 | names with types bound to an `if` of two unlike pairs stop the compile | the landed code | C, `fefdc0022d`, `TypedTupleBindingUnlikeBranches` |
 | a call whose argument is a join of pairs of numerals runs another declaration than on the landed code; a written pair, a `try` and a `typecase` of a value and a numeral run a declaration that only a coercion of the value reaches | C, and the landed code | C, `acab577157`, `JoinConvertedBesideWiderDeclaration` |
 
-**The reader of M,** on `wip/46-read-m`:
+**The reader of M,** on `wip/46-read-m`, by reading, by programs by hand, and by two generators of random hierarchies that write the right answer into the program, 224 of whose programs answer right on the last build and one dies by a listed cause; 643 tests of `compiler_tests`, 255 of `one_library_tests`, and the comparison of plans over the libraries and the rows, nothing new:
 
 | found | since | mended in |
 |---|---|---|
@@ -42,14 +42,23 @@ One whole gate, by one agent, in `/home/user/fortress-ten`, 10:38 to 12:33 UTC, 
 | `m[\X\](x: X)` beside `m[\E\](x: Box[\E\])`: the first runs for a box, in silence | M | M, `ef323b6b6d`, `GenericMethodInsideAnother` |
 | two generic methods whose bounds alone differ, beside an inherited third: a wider one runs, in silence | the landed code | M, `d1c782cc72`, `GenericMethodBoundsBesideInherited` |
 | a functional method inherited at an instance of its trait overflows the stack beside the object's own | the landed code | M, `f07173e953`, `FunctionalMethodAtSwappedInstance` |
-| three more, not mended: expected failures | the landed code, but for the first, a `ClassFormatError` there | M, `4996ce3825` |
+| four more, not mended: expected failures | the landed code; functional methods that meet at an instance died there with a `ClassFormatError` | M, `4996ce3825`, `1290266441` |
 
 
-@@The agents' transcripts, for the review.@@
+The agents' transcripts, in the coordinating session's `subagents/`, for the review: the gate `agent-a8ace0586427174aa`, the reader of M `agent-a09194ecc8f50d56e`, the reader of C `agent-a1d0aa845b6298036`, and the planner, who built the four trees and made the stack again, `agent-a1cc610c1396e73d1`. The three were launched after the rewritten `fortress-repo` skill was on `main`, and the planner loaded it again then.
 
 ## The four trees that nobody had built
 
-@@After the pieces 1, 2, 4 and 7, with the mends of the pieces in them: what each build and the piece's own tests showed.@@
+One after another in `/home/user/fortress-four`, each over the build of the one before, by the planner, 12:33 to 13:09 UTC, on the commits with the mends. `ant compileAll` and both libraries built each time, the class check of both libraries has nothing new, and nothing had to be mended:
+
+| after | commit | the piece's own tests |
+|---|---|---|
+| 1, E | `0ac013841c` | 31 and 1 tests of the two compiled folders, two unit test classes, all pass |
+| 2, J | `6441f77c27` | 21 tests, the four programs of climb batch 45 among them, and `TreeCheckJUTest`, all pass |
+| 4, M | `b819047fb4` | 81 and 6 tests, walk's one, all pass |
+| 7, R | `433a84c5e6` | 13 and 2 tests, six unit test classes, all pass |
+
+M and R were built without their last mend's three test files (`1290266441`), which came after.
 
 ## The stack as it was launched
 

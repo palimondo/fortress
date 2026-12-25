@@ -31,7 +31,7 @@ Most of the work is inside. The compiler now decides in one place each: which me
 
 **It lands from the bottom up, or not at all.** The pieces stand one on another. If one is refused, those above it stay out too. If that is one of the first two, nothing lands, after a whole night. I think that unlikely: all ten run together before the start. And if more than half would stay out, the run stops and waits for a repair by hand, and does not pay for the big test.
 
-**The cost.** Three to four hours of preparation, then ten to thirteen hours of run. In tokens about as much as last night's run, 5.5 % of a week.
+**The cost.** Ten to thirteen hours from the start to the landing. In tokens 12 to 13 million, a little less than last night's run, not quite 5 % of a week. The preparation took this day until the early afternoon.
 
 ## 2. How it is run
 
@@ -119,11 +119,11 @@ All nine are finished patches. The minutes only order the start. No rung writes 
 
 ### The stack
 
-The ten change the same files, `CodeGen.java` nearly all of them. The probe session merged them one on another on `main` as it stands, each as one commit, `origin/probe/together-45b`. `stack46.py` puts them on the batch's base in the same way. It was tried on `main`'s `4313910295` with `wip/process-46` and this branch: all nine go on, and what a build reads is after each of them, file by file, the probe session's tree. Git stops at two files outside the build, and the tool settles both by rule: `known.tsv` loses the lines of the rows that M closes, and `gather.md` keeps the base's words.
+The ten change the same files, `CodeGen.java` nearly all of them. The probe session merged them one on another on `main` as it stands, each as one commit, `origin/probe/together-45b`. With the mends made since they are `wip/together-46`. `stack46.py` puts them on the batch's base in the same way. It was tried on `main`'s `4313910295` with `wip/process-46` and this branch: all nine go on, and what a build reads is after each of them, file by file, the tree of that commit. Git stops at two files outside the build, and the tool settles both by rule: `known.tsv` loses the lines of the rows that M closes, and `gather.md` keeps the base's words.
 
 - **A rung's branch starts at the commit before its own.** The script's field is `stackedOn`. `$BASE` is that commit in the messages of its worker and its skeptic, so their diff shows the one piece.
 - **Only the first pieces can land, or all of them.** Git does not take a piece out of the middle: without M six files stop, without A `CodeGen.java` at 32 places. So each rung lands only with the one beneath it (`landsOnlyWith`), and if one is refused, those beneath it land. F is the exception. C stands on S alone and lands without F; its own session tested it so.
-- **If the rehearsal finds a fault,** the piece that has it is found by halves on the trees after 3, 5 and 8. The mend is a commit on the tree of all ten. `python3 -B restack46.py M=<commit> [C=<commit>]` puts it into its piece, makes those above again on it, and checks that the last tree is the one of all ten with the mends; with `--write` it changes `stack46.tsv` and pushes the pieces as `wip/together-46`. No second rehearsal: the batch's own gate comes.
+- **How a mend gets into its piece.** The mend is a commit on the tree of all ten. `python3 -B restack46.py M=<commit> [C=<commit>]` puts it into its piece, makes those above again on it, and checks that the last tree is the one of all ten with the mends; with `--write` it changes `stack46.tsv` and pushes the pieces as `wip/together-46`. The pieces of the probe session were `58288664f0` and the commits under it; those with the mends are the column "commit" of `stack46.tsv`.
 - **A drop near the bottom takes the run along.** The judge of a rung is told how many rungs its drop holds back. If more than half are withheld, the run ends before the gather. Then the rung is mended on its branch, and the run goes on with `args.mended` (the manual, "A dropped rung that takes others along").
 
 **Piece 6, the class check in the gate, is no rung.** It changes no file that a build reads, and its report says that it can land between two batches. On the base, the check works for this very batch, whose pieces change more class files than any before. As a rung it would come into the tree only with the gather. The rehearsal is a better trial of it than a skeptic. It costs one rung less, about 1M tokens. If the coordinator wants it as the tenth rung all the same, it needs a section of its own and one line in `lists46.py`.
@@ -150,7 +150,7 @@ Four commits on `main`'s `4313910295`, with `workflow-scenarios.js` at 0 problem
 
 This run is climb batch 46, of the record CLIMB-BATCH-46.md: nine finished pieces of the clean-up of the compiled path. A probe has designed, built and tried each, and all have run together. Nobody designs one again.
 
-**The stack.** The pieces edit the same methods, so they were merged one on another: explorations/perf-probes/together/REPORT.md, section 8. They stand on the batch's base as commits, in this order: {stack}. A rung's branch starts at the commit before its own. Its tree holds the pieces beneath, and its change is its own piece. On the tree of all of them a whole gate has run: explorations/compile-ladder/plan-46/before-the-launch.md says what it found and what was mended.
+**The stack.** The pieces edit the same methods, so they were merged one on another: explorations/perf-probes/together/REPORT.md, section 8. They stand on the batch's base as commits, in this order: {stack}. A rung's branch starts at the commit before its own. Its tree holds the pieces beneath, and its change is its own piece. On the tree of all of them a whole gate has run, before the last mends: explorations/compile-ladder/plan-46/before-the-launch.md says what it found, what was mended, and what ran on the tree with the mends.
 
 **Your patch** is one commit, which your section names. This writes it as two files, in your tree:
 
@@ -164,7 +164,7 @@ After both, git diff <commit> -- ProjectFortress Library default_repository/conf
 
 **Files under explorations/coordinator/.** Some patches change tools there, M a list, J, S and F scripts, S also deletes some. These are the rungs' own, though rung.md keeps the folder from a rung.
 
-**Where to look.** A section names under these words what the merges have shown to be delicate. It is not the list of what can be wrong.
+**Where to look.** A section names under these words what the merges have shown to be delicate. It is not the list of what can be wrong. Two readings before the launch, of M and of C, found both sound in their design, and wrong at rare shapes that no program of the tree has, without an error. No test, no comparison of class files and no gate had seen one of them. The programs that found them took a construct at every shape that the language allows: generic beside plain, at a bound, at an instance, inherited, in another component, one nested in the other.
 
 **What stands.** What the sections of the reports on their runs list has run, on the tree of all pieces or on a neighbour of it. The search that rung-patch.md asks for, the gated programs that hold a construct which the patch changes, is made too: the gate before the launch ran every gated program on the tree of all pieces. So a worker runs the tests of the patch and what "Checks left" names. A skeptic runs programs of their own. The checker's time has been looked at before the launch: nobody times.
 
@@ -186,23 +186,20 @@ After both, git diff <commit> -- ProjectFortress Library default_repository/conf
 
 ### Before the launch
 
-Under way since 10:40 UTC, side by side:
+**Done,** on 25 December; `explorations/compile-ladder/plan-46/before-the-launch.md` has the results:
 
-1. **The rehearsal,** by one agent, in `/home/user/fortress-ten`: a worktree at `58288664f0`. The gate's steps by that tree's own `batch-roles/gate.md`, with `demos`, base `8832543ed7`, and microGPT under walk. It compares with last night's gate, which that tree holds. It writes nothing into any branch.
-2. **The two readers,** M and C, on `wip/46-read-m` and `wip/46-read-c`. The first also mends the chain of three (section 4, M).
+1. The rehearsal, 10:38 to 12:33 UTC, on `58288664f0`: six red lines, three causes, all three settled.
+2. The two readers of M and C, and their mends. The Fable review of this record, whose changes stand here.
+3. The pieces made again with every mend in the piece that it belongs to: `wip/together-46`, by `restack46.py`. `stack46.tsv` has the commits.
+4. The trees after the pieces 1, 2, 4 and 7, built one after another in `/home/user/fortress-four`, with each piece's own tests.
+5. On the last tree of the new stack, what stands in for a second whole gate: every test that a piece or a mend brings, all of `one_library_tests`, every expected failure, the comparison of plans over the libraries, the rows and the suites, the checker's count and the distance, since three mends edit the checker, the three programs of step 7 that were red, and the class check of the model programs. @@What it showed.@@
 
-The Fable review of this record is done: launch, with the changes that stand here now.
+**Open, for the coordinator, in this order:**
 
-Then, in this order:
-
-3. **The four trees that nobody has built,** after the pieces 1, 2, 4 and 7, one after another in `/home/user/fortress-four`, with each piece's own tests. After the rehearsal and not beside it, since a loaded machine lets a gate meet its limits of time.
-4. **The mends.** What 1, 2 and 3 found goes into its piece, the pieces above are made again on it, and `stack46.tsv` gets the commits. On that new stack: `explorations/perf-probes/class-plan/compare.sh` over both libraries and the rows, and the near tests of the one library, since a mend in `ClassPlan.atInstance` or `Instantiater` reaches every generic class that a program makes. The whole gate has not seen this tree. The batch's own will.
-5. `explorations/compile-ladder/plan-46/before-the-launch.md` filled: each finding with who found it, by what, and where the mend is, and the agents' transcripts. The rungs' sections do not say what the readers found, but for M's chain ("The six questions", section 3).
-6. A line `NEW` of the class check that `main`'s own code has too gets its row and its line in `known.tsv` now, and not at night.
-7. `wip/process-46` and this branch, merged into `main`. The record landing of climb batch 45 has ended by then.
-8. The disk. The script asks for 1.5 GB for each of nine rungs and 4 GB, 17.5 GB, and F's and C's caches grow. So 25 GB free: `/home/user/fortress-ten`, `/home/user/fortress-four`, the readers' two trees and `/home/user/fortress-base45` go, and what else the coordinator's look finds.
-9. The base is `main`'s head now. Its build is `/home/user/fortress-base46`.
-10. The four commands, the first with `--push`, the last with `--write`; the scenarios; the launch commit: the manual, "Before the launch".
+6. `wip/process-46` and this branch, merged into `main`. The first changes the script, its manual, roles' files and `gate-functions.sh`.
+7. The disk. The script asks for 1.5 GB for each of nine rungs and 4 GB, 17.5 GB, and F's and C's caches grow. So 25 GB free: `/home/user/fortress-ten`, `/home/user/fortress-four`, the readers' three trees and `/home/user/fortress-base45` go, and what else a look finds.
+8. The base is `main`'s head then. Its build is `/home/user/fortress-base46`.
+9. The four commands of "The manifest" on that base, `stack46.py` with `--push` and `check46.js` with `--write`; the scenarios; the launch commit: the manual, "Before the launch". If `stack46.py` finds a difference, `main` has got other code since.
 
 **If the launch comes after 18:00 UTC,** the landing falls between 04:00 and 07:00. Nothing speaks against it, since no step waits for a person.
 
@@ -236,15 +233,14 @@ By the measures of climb batch 45's run, whose finished patch, N, took 77 minute
 
 | | hours | tokens written |
 |---|---|---|
-| the rehearsal, two readers, four builds, mends | 3 to 4 | 1.7M |
-| the Fable review of the plan, the launch | 1 | 0.4M |
+| the launch: the merge, the base build, the block | 0.5 | 0.2M |
 | nine rungs with their skeptics, four at a time, 143 to 174 minutes of a lane each by the measures; these patches are longer than N's, so up to 240 | 6 to 9 | 9.0M |
 | gather, first gate, record and review beside it | 2 | 2.3M |
 | a judge, a repair, the steps that it asks for | 0.5 to 1.5 | 1.1M |
 | the landing | 0.2 | 0.3M |
-| **together** | **run 10 to 13** | **14 to 15M**, about 5.5 % of a week |
+| **together, from the launch commit on** | **10 to 13** | **12 to 13M**, not quite 5 % of a week |
 
-The known part is the rungs' price in tokens. The guesses are their time and the mends before the launch, 0.4M for one fault. What would lower the price: a worker for a finished patch wrote 491K last night, and half of it was not the patch. With the search made and the trees built, 0.35M is enough for the workers of P, A, S, F and C. I do not count on it.
+The preparation of 25 December stands beside this: the gate, two readers, the planner and the review. The known part is the rungs' price in tokens. The guess is their time. What would lower the price: a worker for a finished patch wrote 491K last night, and half of it was not the patch. With the search made and the trees built, 0.35M is enough for the workers of P, A, S, F and C. I do not count on it.
 
 **A cheaper way that I do not take.** One agent could put on all nine patches, build the four trees and run the tests, in place of nine workers: about 3.5M tokens and two hours less. The curator's word is a worker and a skeptic for each piece ("creates the test, sees it fail, applies the patch, sees it pass, and then if the skeptic finds issues with it and fixes it, that's its role").
 
@@ -257,7 +253,7 @@ The first batch on the rewritten worker skill. Would the way it is cut leave one
 | 1, asks the record first | can be counted for skeptics, who find defects. The workers have little occasion: their sections name the rows |
 | 2, runs more than needed | **nearly none left.** `every-role.md`, `rung-patch.md` and `skeptic.md` ask for the same as the skill, so by the file's own rule it is dropped. The text for every agent repeats no rule of the skill's any more, as climb batch 45's did, so that it does not take the rest |
 | 3, names its choices | **in part.** `every-role.md` and the returned field `decisions` ask for it too. And the choices of the ten pieces were made by the probe's workers on the old text: they do not count |
-| 4, finds what no list names | can be counted, with two cares. A find under a section's "Where to look" is named by a list. And the rehearsal and the readers take faults away before the skeptics come. So the number of finds will be lower than in climb batch 45 whatever the text does. Compare the share instead: of all faults that were in the tree at the launch, how many did the skeptics find, and how many the review after them |
+| 4, finds what no list names | can be counted, with two cares. A find under a section's "Where to look" is named by a list. And the rehearsal and the readers have taken eleven faults away before the skeptics come; the sections name the mends, since they stand in the patches. So the number of finds will be lower than in climb batch 45 whatever the text does. Compare the share instead: of all faults that were in the tree at the launch, how many did the skeptics find, and how many the review after them |
 | 5, what got past all | can be counted. The code is of the old text, the looking of the new one |
 | 6, where the text misled | can be counted. It needs the transcripts of the three agents before the launch too, which the run's folder does not hold: `before-the-launch.md` names them |
 
@@ -351,19 +347,19 @@ The pieces' own reports hold the design, the runs and the drafts for the record.
 - `GenericMethodBoundsBesideInherited`. Two generic methods whose bounds alone differ, beside an inherited third: a call ran a wider one. The landed code does the same. One dispatch template answers the finders of both sets now (`OverloadSet`).
 - `FunctionalMethodAtSwappedInstance`. A functional method inherited at an instance of its trait overflowed the stack beside the object's own. The landed code dies in the same way. The repair is in the checker, `STypesUtil.makeSpecialArrowFromFunctionalMethod`.
 
-Four expected failures came with them, each with its cause in the test: `XXXFunctionalMethodChainMeetsAtInstance`, `XXXUnexportedMethodBesideSupertrait`, `XXXOverrideBesideOwnNarrower` and `XXXUnexportedMethodBesideExported`.
+Five expected failures came with them, each with its cause in the test: `XXXFunctionalMethodChainMeetsAtInstance`, `XXXFunctionalMethodMeetsNarrowerResult`, `XXXUnexportedMethodBesideSupertrait`, `XXXOverrideBesideOwnNarrower` and `XXXUnexportedMethodBesideExported`.
 
 @@What the comparison of plans and the near tests of the one library showed on the stack with the mends.@@
 
-**Checks left.** None: the rung applies the patch and runs its tests on its own build. The search is made: `class-plan/compare.sh suites` has asked the plan of every program of the suites, 25,880 slots, and the gate before the launch ran them all. @@What the build of this tree before the launch showed.@@
+**Checks left.** None: the rung applies the patch and runs its tests on its own build. The search is made: `class-plan/compare.sh suites` has asked the plan of every program of the suites, 25,880 slots, and the gate before the launch ran them all. This tree has been built before the launch with the mends in it, both libraries with it: the class check has nothing new, and the patch's tests and the mends' pass, 81 of `compiler_tests/`, 6 of the one library, and walk's.
 
-**Where to look.** A type with two parameters that inherits one of two methods that meet, or two of three. Conditional supertraits. Fields and getters among the slots. A trait of one component, a subtrait in another, an object in a third.
+**Where to look.** Random hierarchies found six of the mended faults: explorations/compile-ladder/plan-46/hierarchies/many.sh makes them, with the answer to each call in the program. They have no size, boolean or operator parameters, no self-typed traits, no fields or getters and no varargs. By hand: a type with two parameters that inherits one of two methods that meet, or two of three. Conditional supertraits. Fields and getters among the slots. A trait of one component, a subtrait in another, an object in a third.
 
 **Must not touch.** The names of methods and finders (R-1389, R-1212). `STypesUtil.reachedOverloadings`. `functionalForwardingMethod`, `forwardToMember` and `forwardToPrincipal`. The arms with another number of parameters (R-1310).
 
 **Points to report.** A method that a class lost or gained and that is in no group of the report's table. A program that is refused anew. Each of the team's methods that goes, with the place where its idea lives on: the report's section "How far the switch is" has the list.
 
-**Rows.** Closes 1464, 1623, 1675, 1687, 1688, 1697, 724, 1106, 1230, 1244, 1354, 1729, 1740 and 1741. R-1695 stays open for one shape: a method that the api does not declare, beside one of its name that the api does, has no body in another component's object. `XXXUnexportedMethodBesideExported` holds it, and a narrower line of `known.tsv`; the other shapes of the row are repaired. R-1696 is E's. R-1086 loses the half where no arguments fit both; R-1724 is a refusal with a message now; R-1792 stays open with a new claim, refused at the compile with that message. Notes on 1257, 1264 and 1389. New rows: the report's drafts 2 and 3, and walk's refusal by decision 7. Nine entries of FACTS name a pass that is gone: F-338, F-378, F-400, F-436, F-455, F-490, F-561, F-563 and F-584. The lines of R-1623, R-1696 and R-1697 leave `known.tsv` with this patch, and R-1695's gets narrower. New rows for the defects that the landed code has too: closed at once, with `FunctionalMethodAtSwappedInstance` and with `GenericMethodBoundsBesideInherited`; open, with three of the expected failures above: functional methods in a chain that meet at an instance overflow the stack (siblings R-1244, R-1389); of two methods that no api declares, a trait's and its subtrait's, an object of another component runs the wider (R-1695, R-1264); the checker refuses as ambiguous a call that an overridden method and the object's own narrower one take (R-1760, R-694). A note on R-1389: where the object repeats a generic method with a narrower `where` bound, the wrong body runs in silence.
+**Rows.** Closes 1464, 1623, 1675, 1687, 1688, 1697, 724, 1106, 1230, 1244, 1354, 1729, 1740 and 1741. R-1695 stays open for one shape: a method that the api does not declare, beside one of its name that the api does, has no body in another component's object. `XXXUnexportedMethodBesideExported` holds it, and a narrower line of `known.tsv`; the other shapes of the row are repaired. R-1696 is E's. R-1086 loses the half where no arguments fit both; R-1724 is a refusal with a message now; R-1792 stays open with a new claim, refused at the compile with that message. Notes on 1257, 1264 and 1389. New rows: the report's drafts 2 and 3, and walk's refusal by decision 7. Nine entries of FACTS name a pass that is gone: F-338, F-378, F-400, F-436, F-455, F-490, F-561, F-563 and F-584. The lines of R-1623, R-1696 and R-1697 leave `known.tsv` with this patch, and R-1695's gets narrower. New rows for the defects that the landed code has too: closed at once, with `FunctionalMethodAtSwappedInstance` and with `GenericMethodBoundsBesideInherited`; open, with four of the expected failures above: functional methods in a chain that meet at an instance overflow the stack (siblings R-1244, R-1389); a call of two functional methods that meet and answer different types dies, `NoSuchMethodError` (R-1244); of two methods that no api declares, a trait's and its subtrait's, an object of another component runs the wider (R-1695, R-1264); the checker refuses as ambiguous a call that an overridden method and the object's own narrower one take (R-1760, R-694). A note on R-1389: where the object repeats a generic method with a narrower `where` bound, the wrong body runs in silence.
 
 ### A. One evaluator of a call's arguments in place of five methods
 
@@ -397,7 +393,7 @@ Four expected failures came with them, each with its cause in the test: `XXXFunc
 
 **The patch.** The commit {commit R}, as `tmp/$SLUG/1-tests.patch` and `tmp/$SLUG/2-code.patch`. The report: explorations/perf-probes/runtime-alone/REPORT.md. `ManglingClassWriter`, `ManglingMethodVisitor` and `SignatureParser` move to `runtimeSystem/`. The last is the team's: the move keeps its history, `git log --follow` shows it. `FValueHandle.java` and `TransactionRecord.java` stay (P-210).
 
-**Checks left.** None beyond the patch's own tests on your build, with `python3 -B explorations/coordinator/tools/link-check/test_link_check.py`, whose reader this patch changes for the gate's class check. @@What the build of this tree before the launch showed.@@
+**Checks left.** None beyond the patch's own tests on your build, with `python3 -B explorations/coordinator/tools/link-check/test_link_check.py`, whose reader this patch changes for the gate's class check. This tree has been built before the launch, both libraries with it: the class check has nothing new, and the patch's tests pass, 13 of `compiler_tests/`, that of the one library, and `RunTimeAloneJUTest`, `StampingJUTest`, `CompiledNameJUTest` and three more unit test classes.
 
 **Where to look.** A union that names a static parameter, in a method of a generic type, in a closure in it, and as a parameter's type and not a result's. A `typecase` on such a value.
 
@@ -501,7 +497,7 @@ By the curator's word all of this moves behind the ten. The order is mine: first
 11. When a numeral's conversion runs, after the curator's answer.
 12. The dead code: eight pieces may go, six are worth finishing (`origin/probe/dead-code`), with a dozen methods that the ten leave without a caller.
 13. R-1683, R-1685, R-1689, R-1693, R-1694 and R-1698.
-14. What the whole gate and the readers found and did not mend. `opr[_:TrivialOpenRange]` in the api of `ZeroIndexed`, one line of `Library/FortressLibrary.fsi`, which repairs the library's case of R-1695; a user's own such trait waits for R-1264. An arm with a `try` that doubles its code at each nesting. A function beside an imported constructor of its name, which stops the compiler. The elements of a returned tuple, which walk leaves as they are. A `case` in a clause of a `case`, refused, whose cause is that of C's mended typecase, in `CaseExprDesugarer`. The three new rows of M's expected failures; for the first the mend is known, `BAlongTree.Instance` keeps the template's name too, on the hot path of each generic dispatch. Functional methods that meet at an instance and answer different types, `NoSuchMethodError`, seen in one program and not reduced. Each without a row gets one at the batch's record.
+14. What the whole gate and the readers found and did not mend. `opr[_:TrivialOpenRange]` in the api of `ZeroIndexed`, one line of `Library/FortressLibrary.fsi`, which repairs the library's case of R-1695; a user's own such trait waits for R-1264. An arm with a `try` that doubles its code at each nesting. A function beside an imported constructor of its name, which stops the compiler. The elements of a returned tuple, which walk leaves as they are. A `case` in a clause of a `case`, refused, whose cause is that of C's mended typecase, in `CaseExprDesugarer`. The four new rows of M's expected failures, each with its mend in the reader's words in the test. For the first, `BAlongTree.Instance` keeps the template's name too, on the hot path of each generic dispatch. For the unexported method beside a supertrait it is the third case of decision 8, so it goes with number 3 above. Each without a row gets one at the batch's record.
 
 **Then the unboxing** (`explorations/representation-design/00-rungs.md`), for which the ten are made.
 
@@ -526,7 +522,7 @@ Each is mine, on the evidence named. Those that the curator may want to turn rou
 As it stands after the Fable review, the least sure first.
 
 1. **The time and the price of a rung.** They rest on one finished patch, N, whose code was some hundred lines. S, M and P are four to ten times as long to read. So the run is told as 10 to 13 hours.
-2. **The mends after the rehearsal.** The tree that is launched is not the tree that the whole gate saw, once M is mended. The comparison of plans and the near tests stand in for it, and then the batch's own gate.
+2. **The mends after the rehearsal.** The tree that is launched is not the tree that the whole gate saw: eleven commits came after it, three of them in the checker. What ran on it stands under "Before the launch", point 5. The batch's own gate is the first whole one.
 3. **Everything falls with E or J.** I hold a refusal for unlikely, since a skeptic mends and seldom refuses, and the rehearsal has run. The stop before the gather saves the price of a gate, not the night.
 4. **Whether nine workers earn their price.** They repeat what the merge has shown, but for the failing runs. I follow the curator's word.
 5. **How the two settled files behave** if `main` gets another edit of `gather.md` or `known.tsv` before the launch. `stack46.py` settles by two rules, and says which files it settled. Read its output.

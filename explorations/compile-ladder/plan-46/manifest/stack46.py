@@ -95,7 +95,7 @@ if git('cat-file', '-e', base + ':explorations/coordinator/tools/class-check.py'
     bad.append('the base does not hold piece 6, the class check in the gate')
 out = {'base': base, 'rungs': {}}
 at, beneath = base, []
-for i, (rid, name, piece, built) in enumerate(rows):
+for i, (rid, name, probe, piece, built) in enumerate(rows):
     if rid not in IDS:
         continue
     piece = git('rev-parse', piece)[1].strip()

@@ -1,16 +1,17 @@
 # The ten finished pieces of the probe session, in the order in which it merged them one on another on
 # origin/probe/together-45b (explorations/perf-probes/together/REPORT.md, section 8). Each is one plain commit on the one
 # before it, and every repair that names a piece is inside its commit. stack46.py reads this file. If a piece is mended
-# before the launch, restack46.py makes its commit and those above it again, and writes them here.
+# before the launch, restack46.py makes its commit and those above it again out of the
+# column "probe", and writes them into the column "commit", which stack46.py takes.
 # built: whether the probe session built and tested the tree that ends with this piece.
-rung	branch	commit	built
-E	probe/entry	0ac013841c	no
-J	probe/tree-check	6441f77c27	no
-P	probe/native-node	aa91651385	no
-M	probe/class-plan-switch	8d0c6d33c3	no
-A	probe/one-evaluator	21875c2074	no
-G	probe/class-check-gate	95bb364f2a	no
-R	probe/runtime-alone	a5a1c88793	no
-S	probe/all-errors	d1eef4d69a	no
-F	probe/facts-fields	985a172ba7	no
-C	probe/place-and-form	2eeeb7089c	no
+rung	branch	probe	commit	built
+E	probe/entry	0ac013841c	0ac013841c	no
+J	probe/tree-check	3995575f95	6441f77c27	no
+P	probe/native-node	efa1d03e36	aa91651385	no
+M	probe/class-plan-switch	f186e6da3a	b819047fb4	no
+A	probe/one-evaluator	25f4d5a53c	7f7226897b	no
+G	probe/class-check-gate	7951b29f66	e9bd8779d4	no
+R	probe/runtime-alone	1cc16c26d2	433a84c5e6	no
+S	probe/all-errors	fc96368f8e	bc0e2321a1	no
+F	probe/facts-fields	6bd702aab7	e7e3bb61e0	no
+C	probe/place-and-form	58288664f0	8f49b59287	no
