@@ -12,7 +12,8 @@ was not kept, or finishes it.
   across.py ARGS.json --read READING [MATTER...]  reads these matters, by the reading's settings; a number takes so many from the top of the
                                                   plan, "all" takes all. The ties go to OUT/ties-READING.json
   across.py ARGS.json --rules READING             after the matters: the complaints and admissions that no matter has tied to what they
-                                                  break, held against all rules of the curator's, whatever matter they were given in
+                                                  break, held against all rules of the curator's, whatever matter they were given in. Once:
+                                                  its ties stay when more matters are read, and a second time costs the whole price again
   across.py ARGS.json --prompt READING MATTER     a question as the reader gets it, without a session
   across.py ARGS.json --store READING DIR         the ties as the lens "across" in DIR, a folder like the workbench's, which holds the marks
   across.py ARGS.json --state                     what each reading has cost
@@ -34,10 +35,11 @@ ARGS: {"out": the run's folder, outside the repository, "tag": the marks that ar
 An answer's line: [number, "restates" or "replaces" or "unkept" or "done", [earlier numbers]]; ["S", [numbers]], what holds at the end; ["O",
 [numbers]], what was agreed and never came to be; ["Z"].
 
-The lens across has a line for each message with a tie, in the form of the marks: {"id", "points": [{"n", "to": [points], "restates":
-[points], "replaces": [points]}]}. "to" holds two of the four, and the act of the point tells which (finds_fault), so there is no new field: a
-complaint or an admission leads to what was settled in an earlier part and was not kept, any other point to the wish or the promise that it
-finishes. The lens stands apart from the marks, since marks.py takes a "to" for more than this pass can prove: there a complaint that leads to
+The lens across has a line for each message with a tie, in the form of the marks: {"id", "points": [{"n", "to": [ties], "restates": [ties],
+"replaces": [ties]}]}, and a tie is {"id": the earlier point, "judged": "right" or "half" or "wrong", "by": "rules"}. "judged" stands there once
+the ties were judged (OUT/verdicts.json, by across_judge.py), and "by" only where --rules made the tie and no matter. "to" holds two of the
+four, and the act of the point tells which (finds_fault): a complaint or an admission leads to what was settled in an earlier part and was not
+kept, any other point to the wish or the promise that it finishes. The lens stands apart from the marks, since marks.py takes a "to" for more than this pass can prove: there a complaint that leads to
 a promise refuses it. across/matters.json has each matter with its topics, what holds, what never came by the talk ("unchecked"), and the last point that was read.
 """
 import collections
@@ -402,6 +404,15 @@ def rules(a, M, name, only=None):
 
 # ---- what comes out ----
 
+def verdicts(a):
+    """{(point, kind, earlier point): "right", "half" or "wrong"}, as far as across_judge.py has judged the ties."""
+    path = a['out'] + '/verdicts.json'
+    if not os.path.exists(path):
+        return {}
+    with open(path) as f:
+        return {tuple(k.split()): v for k, v in json.load(f).items()}
+
+
 class Matter:
     """The ties of a matter, ready to be asked. A thing that was said again is one thing with all its times."""
 
@@ -409,7 +420,8 @@ class Matter:
         with open('%s/ties-%s.json' % (a['out'], name)) as f:
             x = json.load(f)[m]
         self.M, self.name, self.P, self.stands, self.open = M, m, points_of(M, matters(a, M)[m], a['readings'][name].get('all')), *([i for i in x.get(k, ()) if i in M.points] for k in ('stands', 'open'))
-        self.ties, up = [(p, t, q) for p, t, q in x['ties'] if p in M.points and q in M.points], {}
+        V, up = verdicts(a), {}
+        self.ties = [(p, t, q) for p, t, q in x['ties'] if p in M.points and q in M.points and V.get((p, t, q)) != 'wrong']
 
         def top(i):
             while up.setdefault(i, i) != i:
@@ -564,20 +576,20 @@ def show(a, M, name, m, how=''):
 
 def store(a, M, name, base):
     """The ties of a reading as a lens beside the marks, a line for each message as they have it, and the matters with what holds and what never
-    came. A tie that was found in two matters stands once. One whose kind the act of its point doesn't show falls away, since a script would
+    came. A tie that was found in two matters stands once, and as the matter's where --rules found it too. One whose kind the act of its point doesn't show falls away, since a script would
     take it for the other: 27 of 558 in the trial."""
     with open('%s/ties-%s.json' % (a['out'], name)) as f:
         R = json.load(f)
-    lost, by = 0, collections.defaultdict(lambda: collections.defaultdict(lambda: collections.defaultdict(set)))
-    for x in R.values():
+    lost, V, by = 0, verdicts(a), collections.defaultdict(lambda: collections.defaultdict(lambda: collections.defaultdict(dict)))
+    for m, x in sorted(R.items(), key=lambda x: x[0] == 'rules'):
         for p, t, q in x['ties']:
             if t in ('unkept', 'done') and finds_fault(M, M.points[p]) != (t == 'unkept'):
                 lost += 1
                 continue
-            by[B.bare(p)][int(p.partition('.')[2])][{'unkept': 'to', 'done': 'to'}.get(t, t)].add(q)
+            by[B.bare(p)][int(p.partition('.')[2])][{'unkept': 'to', 'done': 'to'}.get(t, t)].setdefault(q, dict(id=q, **{'judged': V[p, t, q]} if (p, t, q) in V else {}, **{'by': 'rules'} if m == 'rules' else {}))
     parts, r = collections.defaultdict(list), a['readings'][name]
     for i in sorted(by, key=lambda i: M.text[i].ts):
-        parts[M.text[i].part].append({'id': i, 'points': [dict(n=n, **{t: sorted(by[i][n][t], key=lambda q: M.ts(M.points[q])) for t in ('to', 'restates', 'replaces') if t in by[i][n]}) for n in sorted(by[i])]})
+        parts[M.text[i].part].append({'id': i, 'points': [dict(n=n, **{t: sorted(by[i][n][t].values(), key=lambda x: M.ts(M.points[x['id']])) for t in ('to', 'restates', 'replaces') if t in by[i][n]}) for n in sorted(by[i])]})
     for x in os.listdir(base + '/across') if os.path.exists(base + '/across') else ():        # the lens is made whole each time
         if x.endswith('.jsonl') and x[:-6] not in {W.everything()[0][k].name for k in parts}:
             os.remove(base + '/across/' + x)

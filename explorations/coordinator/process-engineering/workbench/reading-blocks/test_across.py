@@ -79,18 +79,32 @@ with tempfile.TemporaryDirectory() as folder:
     assert X.finds_fault(M, M.points['bbbbbbbb-0001.1']) and X.finds_fault(M, M.points['bbbbbbbb-0002.1']) and not X.finds_fault(M, M.points['cccccccc-0002.1'])
     kept, X.B.store = X.B.store, lambda lens, part, L, *more: out.extend(L)
     out = []
+    with open(folder + '/ties-r.json') as f:
+        kinds = json.load(f)
+    kinds['rules'] = {'ties': [['bbbbbbbb-0002.1', 'unkept', 'aaaaaaaa-0001.1'], ['bbbbbbbb-0002.1', 'unkept', 'aaaaaaaa-0002.1']]}
+    with open(folder + '/ties-r.json', 'w') as f:
+        json.dump(kinds, f)
+    with open(folder + '/verdicts.json', 'w') as f:
+        json.dump({'bbbbbbbb-0001.1 restates aaaaaaaa-0001.1': 'right', 'bbbbbbbb-0001.1 unkept aaaaaaaa-0002.1': 'half', 'cccccccc-0002.1 done aaaaaaaa-0002.3': 'wrong'}, f)
+    assert ('cccccccc-0002.1', 'done', 'aaaaaaaa-0002.3') not in X.Matter(a, M, 'r', 'the shed').ties, 'what was judged wrong is left out'
     os.makedirs(folder + '/across')
     X.store(a, M, 'r', folder)
     X.B.store = kept
-    assert {x['id']: x['points'] for x in out}['bbbbbbbb-0001'] == [{'n': 1, 'to': ['aaaaaaaa-0002.1'], 'restates': ['aaaaaaaa-0001.1']}], out
+    lens = {x['id']: x['points'] for x in out}
+    assert lens['bbbbbbbb-0001'] == [{'n': 1, 'to': [{'id': 'aaaaaaaa-0002.1', 'judged': 'half'}], 'restates': [{'id': 'aaaaaaaa-0001.1', 'judged': 'right'}]}], out
+    assert lens['bbbbbbbb-0002'] == [{'n': 1, 'to': [{'id': 'aaaaaaaa-0002.1'}, {'id': 'aaaaaaaa-0001.1', 'by': 'rules'}]}], 'only what no matter had found is by --rules'
+    assert lens['cccccccc-0002'] == [{'n': 1, 'to': [{'id': 'aaaaaaaa-0002.3', 'judged': 'wrong'}]}], 'a wrong tie stands there, with the verdict'
     with open(folder + '/across/matters.json') as f:
         assert json.load(f)['the shed'] == {'topics': ['shed'], 'holds': ['cccccccc-0001.1'], 'unchecked': [], 'until': 'cccccccc-0002.1'}
 # what became of a thing: marks.py asks it of the stored ties
 import marks as Q       # noqa: E402
 ties = Q.tied(out)
-course = lambda i: [(word, q['id']) for word, q in Q.became(M, M.points[i], ties)]
+course = lambda i: [(word, q['id']) for word, q, _ in Q.became(M, M.points[i], ties)]
+sure = lambda i: {q['id'] for _, q, ok in Q.became(M, M.points[i], ties) if ok}
 assert course('aaaaaaaa-0001.1') == [('this point', 'aaaaaaaa-0001.1'), ('taken on', 'aaaaaaaa-0002.1'), ('said again', 'bbbbbbbb-0001.1'), ('admitted', 'bbbbbbbb-0002.1'), ('took its place', 'cccccccc-0001.1')], course('aaaaaaaa-0001.1')
-assert course('aaaaaaaa-0002.3')[1:] == [('says that it is finished', 'cccccccc-0002.1')] and ('shows that it was not kept', 'bbbbbbbb-0001.1') in course('aaaaaaaa-0002.1')
+assert course('aaaaaaaa-0002.3')[1:] == [], 'a tie that was judged wrong counts for nothing'
+assert 'bbbbbbbb-0001.1' not in sure('aaaaaaaa-0002.1') and 'bbbbbbbb-0002.1' in sure('aaaaaaaa-0002.1'), 'half right is not sure'
+assert ('shows that it was not kept', 'bbbbbbbb-0001.1') in course('aaaaaaaa-0002.1')
 assert course('cccccccc-0001.1')[0] == ('held before, and this took its place', 'aaaaaaaa-0001.1') and len(course('cccccccc-0003.1')) == 1
 
 # no new session over the limit, and what was answered before it is kept

@@ -139,7 +139,7 @@ For whoever reviews the run. Nothing of it has been started but the grouping int
 | the small run | 80 | 80, and 31 for `--rules` | 21.60 and 9: **31** | 10 | some 5,300, and up to 3,500 from `--rules` |
 | all | 261 | 261, and 31 | 57.40 and 9: **66** | 30 | some 14,000, and up to 3,500 from `--rules` |
 
-`--rules` takes the complaints that no matter has tied, so it comes at the end. If all are read after the small run, its 9 dollars are paid again.
+`--rules` takes the complaints that no matter has tied, so it comes after the matters of a run. It is asked once: its ties stay when more matters are read later, and those only add to them.
 
 **The commands,** with A for `.claude/skills/coordinator/scripts/annotate` and R for this folder. `across.json` keeps the run to what was said before 25 December, 00:00 UTC, so that new talk doesn't change a question while it runs. Its limit of 36 dollars covers the small run. For all set it to 76.
 

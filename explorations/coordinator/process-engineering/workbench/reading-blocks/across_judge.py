@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """across_judge.py ARGS.json READING... [--matters NAME...]: how many of the ties of across.py are right. The large reader gets each tie that any of the readings made, once, with
 the words of both points and no word on who made it, in an order that says nothing, and calls it right, half right or wrong. Prints the share for each reading
-and each kind. The answers stay in OUT/judge/, the verdicts in OUT/verdicts.json; a second call asks only about new ties."""
+and each kind. The answers stay in OUT/judge/, the verdicts in OUT/verdicts.json; a second call asks only about new ties. After --matters stand
+the matters that alone are judged; "rules" is the one for the ties of --rules. No new question is asked over the limit of ARGS."""
 import collections
 import json
 import os
@@ -56,12 +57,12 @@ def main(file, *more):
     groups = [new[k:k + 40] for k in range(0, len(new), 40)]
     S = X.sessions(a, 'judge')
     label = lambda g: 'judge:' + __import__('hashlib').sha1(json.dumps(g).encode()).hexdigest()[:10]
-    for g, x in zip(groups, S.ask([Job(label(g), (names(a)['large'], 'medium'), ASK % '\n'.join(show(n, t) for n, t in enumerate(g, 1)), checker(g)) for g in groups])):
-        for n, t in enumerate(g, 1):
-            if x:
-                V[' '.join(t)] = x[n]
-    with open(path, 'w') as f:
-        json.dump(V, f, indent=0)
+    jobs = [Job(label(g), (names(a)['large'], 'medium'), ASK % '\n'.join(show(n, t) for n, t in enumerate(g, 1)), checker(g)) for g in groups]
+    for k, got in X.in_turns(a, S, jobs):
+        V.update({' '.join(t): x[n] for g, x in zip(groups[k:], got) if x for n, t in enumerate(g, 1)})
+        with open(path + '.tmp', 'w') as f:
+            json.dump(V, f, indent=0)
+        os.replace(path + '.tmp', path)
     for name in more:
         C = collections.defaultdict(collections.Counter)
         for t, who in by.items():

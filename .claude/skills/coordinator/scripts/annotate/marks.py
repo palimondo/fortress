@@ -138,42 +138,55 @@ def finds_fault(M, p):
 
 
 def tied(lines):
-    """{point: {"to" or "restates" or "replaces": [points of earlier parts]}}, out of the lines of the lens "across"."""
-    return {'%s.%d' % (x['id'], y['n']): {k: v for k, v in y.items() if k != 'n'} for x in lines for y in x['points']}
+    """{point: {"to" or "restates" or "replaces": [ties to points of earlier parts]}}, out of the lines of the lens "across". A tie is {"id",
+    "judged", "by"}, as across.py says. Those that were judged wrong are left out."""
+    return {'%s.%d' % (x['id'], y['n']): {k: [t for t in v if t.get('judged') != 'wrong'] for k, v in y.items() if k != 'n'} for x in lines for y in x['points']}
 
 
 def became(M, p, ties):
-    """[(the word for it, the other point)] in order of time: all that a tie joins to a point, or to one that says the same, within its part and
-    over the parts. The words are about the thing itself, not about the one point, since it may have been said a dozen times."""
-    led, came = lambda q, link: [t for t in ties.get(q['id'], {}).get(link, ()) if t in M.points], collections.defaultdict(list)
+    """[(the word for it, the other point, whether it is sure)] in order of time: all that a tie joins to a point, or to one that says the same,
+    within its part and over the parts. The words are about the thing itself, not about the one point, since it may have been said a dozen times.
+    Not sure is what only a tie leads to that was judged half right, or one of --rules that nobody has judged, and what hangs on such a thing."""
+    sure = lambda t: t.get('judged') == 'right' or 'judged' not in t and 'by' not in t
+    led, came = lambda q, link: [(M.points[t['id']], sure(t)) for t in ties.get(q['id'], {}).get(link, ()) if t['id'] in M.points], collections.defaultdict(list)
     for i, x in ties.items():
         for link, L in x.items():
             for t in L if i in M.points else ():
-                came[t].append((link, M.points[i]))
-    same, todo = {}, [p]
-    while todo:
-        q = todo.pop()
-        if q['id'] not in same:
-            same[q['id']] = q
-            todo += [x for x in M.leads(q, 'restates') + [M.points[t] for t in led(q, 'restates')] + [x for link, x in M.came[q['id']] + came[q['id']] if link == 'restates'] if M.who(x['id']) == M.who(p['id'])]
-    out = {}
-    say = lambda word, q: q['id'] in same or out.setdefault(q['id'], (word, q))
+                came[t['id']].append((link, M.points[i], sure(t)))
+
+    def said(most):
+        """All that say the same as p; without `most`, those that only sure ties lead to."""
+        out, todo = {}, [p]
+        while todo:
+            q = todo.pop()
+            if q['id'] not in out:
+                out[q['id']] = q
+                near = M.leads(q, 'restates') + [x for link, x in M.came[q['id']] if link == 'restates']
+                near += [x for x, ok in led(q, 'restates') if ok or most] + [x for link, x, ok in came[q['id']] if link == 'restates' and (ok or most)]
+                todo += [x for x in near if M.who(x['id']) == M.who(p['id'])]
+        return out
+    firm, same, out = said(False), said(True), {}
+
+    def say(word, q, ok):
+        if q['id'] not in same and (q['id'] not in out or ok and not out[q['id']][2]):
+            out[q['id']] = (word, q, ok)
     for q in same.values():
-        for x in M.leads(q, 'replaces') + [M.points[t] for t in led(q, 'replaces')]:
-            say('held before, and this took its place', x)
-        for link, x in came[q['id']] + [(link, x) for link, x in M.came[q['id']] if link == 'replaces']:
+        here = q['id'] in firm
+        for x, ok in [(x, True) for x in M.leads(q, 'replaces')] + led(q, 'replaces'):
+            say('held before, and this took its place', x, here and ok)
+        for link, x, ok in came[q['id']] + [(link, x, True) for link, x in M.came[q['id']] if link == 'replaces']:
             if link == 'replaces':
-                say('took its place', x)
+                say('took its place', x, here and ok)
             elif link == 'to':
-                say('shows that it was not kept' if finds_fault(M, x) else 'says that it is finished', x)
-        for t in led(q, 'to'):
-            say('had been agreed, and was not kept' if finds_fault(M, q) else 'the wish or promise that this finishes', M.points[t])
+                say('shows that it was not kept' if finds_fault(M, x) else 'says that it is finished', x, here and ok)
+        for t, ok in led(q, 'to'):
+            say('had been agreed, and was not kept' if finds_fault(M, q) else 'the wish or promise that this finishes', t, here and ok)
         for link, x in M.came[q['id']]:                     # what the other said to it at once
             if link == 'to' and M.who(x['id']) != M.who(q['id']):
                 word = 'said to be done' if I.DONE in x['more'] else {'promise': 'taken on', 'accept': 'agreed to', 'decide': 'settled by the coordinator', 'retract': 'admitted', 'reject': 'refused'}.get(x['act'])
                 if word and not (word == 'settled by the coordinator' and M.who(x['id']) == 'curator'):
-                    say(word, x)
-    out.update({i: ('this point' if i == p['id'] else 'the same, said before' if M.ts(q) < M.ts(p) else 'said again', q) for i, q in same.items()})
+                    say(word, x, here)
+    out.update({i: ('this point' if i == p['id'] else 'the same, said before' if M.ts(q) < M.ts(p) else 'said again', q, i in firm) for i, q in same.items()})
     return sorted(out.values(), key=lambda x: (M.ts(x[1]), x[1].get('at') or [0]))
 
 
@@ -1162,18 +1175,18 @@ def show_became(M, S, which, fits):
         if len(L) < 2:
             bare += 1
             continue
-        seen |= {q['id'] for word, q in L if word in ('this point', 'said again', 'the same, said before')}
+        seen |= {q['id'] for word, q, _ in L if word in ('this point', 'said again', 'the same, said before')}
         print('\n%s' % S.line(p))
-        for word, q in L:
-            print('  %s %s, %s: %s, %s' % (S.stamp(q), q['id'], word.upper() if q is p else word, M.who(q['id']), S.words(q, 160) if q is not p else 'above'))
+        for word, q, ok in L:
+            print('  %s %s, %s%s: %s, %s' % (S.stamp(q), q['id'], word.upper() if q is p else word, '' if ok else ' (not sure)', M.who(q['id']), S.words(q, 160) if q is not p else 'above'))
         for m, x in read.items():
-            if {q['id'] for word, q in L} & set(x['holds']):
-                print('  what holds on "%s", by its reading up to %s: %s' % (m, x['until'], ', '.join(sorted({q['id'] for word, q in L} & set(x['holds'])))))
-        over += len({M.text[B.bare(q['id'])].part for _, q in L}) > 1
+            if {x[1]['id'] for x in L} & set(x['holds']):
+                print('  what holds on "%s", by its reading up to %s: %s' % (m, x['until'], ', '.join(sorted({x[1]['id'] for x in L} & set(x['holds'])))))
+        over += len({M.text[B.bare(q['id'])].part for _, q, _ in L}) > 1
     if bare:
         print('\n%d more point%s without a tie to anything said later or before' % (bare, 's' * (bare > 1)))
     if over:
-        print('\nA reader made the ties over the parts from one sentence on each point. Of 100, 5 are wrong and 29 half right: read the words of both sides before you rest on one')
+        print('\nA reader made the ties over the parts from one sentence on each point, and another judged them by the words. What it called wrong is left out, and "(not sure)" is what it called half right. Read the words of both sides before you rest on one')
     if alone:
         print('\nTies within one part alone, since no matter with this topic was read over all parts%s: %s. across.py reads one, for some 36 cents' % ('' if read else ' (the lens "across" is not there)', ', '.join(alone[:6]) + ' and others' * (len(alone) > 6)))
 
