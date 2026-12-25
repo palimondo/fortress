@@ -277,3 +277,15 @@
 {"id": "e19247f7-7ec8", "file": "/tmp/claude-0/s/942566632896/scratchpad/newest-third/run.log", "how": "searched", "part": "20-23", "words": "part [0-9]+ of 17"}
 {"id": "e19247f7-7ec8", "file": "/tmp/claude-0/s/942566632896/scratchpad/batch45/checkins.txt", "how": "read", "part": "last 25, filtered"}
 {"id": "38da063e-8c11", "timestamp": "2026-12-25T00:09:58.748Z", "file": "explorations/coordinator/BOOT.md", "version": "bf03a41751e5", "how": "given", "part": "part"}
+{"id": "2ad84e23-e708", "file": "/tmp/claude-0/s/942566632896/scratchpad/docs-compact/CHANGELOG.md", "how": "searched", "part": "24-24 83-83 172-172 200-200 222-223 275-275 334-334 349-349 374-374 382-382 412-412 457-457 467-467 547-547 556-557 657-657 674-674 678-678 693-693 701-701 728-728 761-761 781-781 850-850 936-936 941-941 955-955 962-962 990-990 1141-1141 1253-1253 1264-1264 1283-1283 1300-1300 1321-1321 1340-1340 1379-1379 1400-1400 1421-1421 1433-1433 1451-1451 1479-1479 1507-1507 1605-1605 1618-1618 1624-1624 1657-1657 1676-1676 1685-1685 1698-1698 1701-1701 1706-1706 1734-1734 1737-1737 1748-1748 1812-1812 1835-1835 1983-1983", "words": "compact|400k|context window"}
+{"id": "ced2d383-4261", "file": "/tmp/claude-0/s/942566632896/scratchpad/docs-compact/model-config.md", "how": "read", "part": "part, filtered"}
+{"id": "ced2d383-4261", "file": "/tmp/claude-0/s/942566632896/scratchpad/docs-compact/CHANGELOG.md", "how": "searched", "part": "3-3 7-7 11-11 15-15 467-467 1368-1368 1433-1433 1553-1553 1618-1618 1657-1657 1681-1681 1812-1812 1967-1967 2238-2238", "words": "^## 2\\.1\\.(33[2-6]|355|356|357|358)"}
+{"id": "ced2d383-4261", "file": "/tmp/claude-0/s/942566632896/scratchpad/docs-compact/CHANGELOG.md", "how": "read", "part": "20-26, filtered"}
+{"id": "ced2d383-4261", "file": "/tmp/claude-0/s/942566632896/scratchpad/docs-compact/CHANGELOG.md", "how": "searched", "part": "3-3 7-7 11-11 15-15 467-467 1368-1368 1433-1433 1553-1553 1618-1618 1657-1657 1681-1681 1812-1812 1967-1967 2238-2238", "words": "one-time auto-compact|auto-compact prompt|400K"}
+{"id": "ced2d383-4261", "file": "/tmp/claude-0/s/942566632896/scratchpad/docs-compact/#", "how": "read", "part": "1-14"}
+{"id": "ced2d383-4261", "file": "/tmp/claude-0/s/942566632896/scratchpad/docs-compact/no-clone:", "how": "read", "part": "1-14"}
+{"id": "ced2d383-4261", "file": "/tmp/claude-0/s/942566632896/scratchpad/docs-compact/he", "how": "read", "part": "1-14"}
+{"id": "ced2d383-4261", "file": "/tmp/claude-0/s/942566632896/scratchpad/docs-compact/asks", "how": "read", "part": "1-14"}
+{"id": "ced2d383-4261", "file": "/tmp/claude-0/s/942566632896/scratchpad/docs-compact/for", "how": "read", "part": "1-14"}
+{"id": "ced2d383-4261", "file": "/tmp/claude-0/s/942566632896/scratchpad/docs-compact/the", "how": "read", "part": "1-14"}
+{"id": "ced2d383-4261", "file": "/tmp/claude-0/s/942566632896/scratchpad/docs-compact/reasons", "how": "read", "part": "1-14"}
