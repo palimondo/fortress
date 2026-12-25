@@ -85,7 +85,7 @@ class Newest:
     def parts(self):
         """[[context, ...], ...], the newest first. Once made it stays, so that a stopped run goes on with the same parts; what has ended
         since comes as a part of its own at the end. What is stored already, by a run whose folder is gone, is left out."""
-        plan = self.load('plan.json', None) or []
+        plan = self.mine(self.load('plan.json', None) or [])
         have, new = {c['id'] for part in plan for c in part}, []
         for p in reversed(W.everything()[0]):
             rows = W.rows(p) if p.start[:10] >= self.a['from'] and not p.open else ()
@@ -98,6 +98,15 @@ class Newest:
         if new:
             self.save('plan.json', plan)
         return plan
+
+    def mine(self, plan):
+        """The plan without what somebody else has read and stored since it was made, as new_talk.py does with a part that has ended. Two
+        readings give one number to different words, so the second could never be stored. What this run has begun stays."""
+        held = {W.rows(p)[0]['id'] for p in W.everything()[0] if W.rows(p) and W.rows(p)[0]['id'] not in self.state['contexts'] and A.stored(A.lens(self.a['name']), p) is not None}
+        left = [part for part in ([c for c in part if c['id'] not in held] for part in plan) if part]
+        if left != plan:
+            self.save('plan.json', left)
+        return left
 
     def rules(self, k):
         """What a step rests on: its own question and those of the steps before it."""
@@ -317,7 +326,9 @@ class Newest:
         there = {W.rows(p)[0]['id'] for p in W.everything()[0] if W.rows(p) and B.stored('marks-' + self.tag, p) is not None}
         self.restore([c for c in self.is_read(plan) if c['id'] not in there])
         self.quotes([c for part in plan for c in part])
-        for n, part in enumerate(plan, 1):
+        n = 0
+        while n < len(plan):
+            n, part = n + 1, plan[n]
             left = any(self.todo(part, k) for k in range(len(self.steps)))
             if left:
                 say('part %d of %d: %s back to %s, %d characters' % (n, len(plan), part[0]['start'], part[-1]['start'], sum(c['size'] for c in part)))
@@ -325,6 +336,7 @@ class Newest:
                 self.store()
             if left or not self.held('part-%d' % n):
                 self.prove('part-%d' % n, [c for part in plan[:n] for c in part], go_on)
+            plan = self.mine(plan)
         say('all parts are read, for $%.2f. Ask them: marks.py %s --owed' % (self.spent(self.out), A.lens(self.a['name'])))
 
     def one(self, what, go_on):
