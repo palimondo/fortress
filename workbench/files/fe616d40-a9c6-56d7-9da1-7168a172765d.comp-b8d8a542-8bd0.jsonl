@@ -124,3 +124,13 @@
 {"id": "77db7e0d-128e", "file": "/tmp/claude-0/s/942566632896/scratchpad/batch46/read-m.md", "how": "read", "part": "part"}
 {"id": "f0ce1292-842a", "file": ".claude/skills/fortress-repo/references/records.md", "version": "c6747568b642", "how": "searched", "part": "80-81 85-85 94-94", "words": "WORDS OF A TITLE\\|title queries do not see\\|matches a whole word"}
 {"id": "5ad2b808-b88f", "file": "/tmp/claude-0/s/942566632896/scratchpad/batch45/checkins.txt", "how": "read", "part": "last 1"}
+{"id": "b8a90c84-73d6", "file": ".claude/skills/coordinator/references/workbench.md", "version": "2611562932d8", "how": "read", "part": "part"}
+{"id": "5d697534-35b6", "file": ".claude/skills/coordinator/scripts/annotate/README.md", "version": "d0e0cb98b572", "how": "read", "part": "1-70, filtered"}
+{"id": "5d697534-35b6", "file": ".claude/skills/coordinator/references/analysis.md", "version": "e5c5c031d370", "how": "searched", "part": "13-13 22-22 55-55 64-65 67-68, filtered", "words": "^## \\|became\\|--owed\\|--back"}
+{"id": "f45a0df9-d874", "file": "/tmp/claude-0/s/942566632896/scratchpad/context/WAY.md", "how": "read", "part": "1-25, filtered"}
+{"id": "f45a0df9-d874", "file": "workbench/moves/README*", "tree": "fortress-transcripts-blinded", "how": "read", "part": "part"}
+{"id": "f45a0df9-d874", "file": "workbench/questions/README*", "tree": "fortress-transcripts-blinded", "how": "read", "part": "part"}
+{"id": "f45a0df9-d874", "file": "workbench/failures/README*", "tree": "fortress-transcripts-blinded", "how": "read", "part": "part"}
+{"id": "f45a0df9-d874", "file": "workbench/failure-kinds/README*", "tree": "fortress-transcripts-blinded", "how": "read", "part": "part"}
+{"id": "f45a0df9-d874", "file": "workbench/across/README*", "tree": "fortress-transcripts-blinded", "how": "read", "part": "part"}
+{"id": "440d79b2-99e8", "file": "/tmp/claude-0/s/942566632896/scratchpad/batch45/checkins.txt", "how": "read", "part": "last 1, filtered"}
