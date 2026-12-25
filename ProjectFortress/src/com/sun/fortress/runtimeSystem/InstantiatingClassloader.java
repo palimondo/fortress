@@ -2437,6 +2437,8 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
     public static void generalizedCastTo(MethodVisitor mv, String cast_to, boolean from_object) {
         if (cast_to.startsWith(Naming.UNION_OX) || cast_to.startsWith(Naming.INTERSECTION_OX)) {
             // do nothing, it will be erased!
+        } else if (Naming.isNumeralType(cast_to)) {
+            // No value has a class of this name: the numeral stands as it is.
         } else if (cast_to.startsWith(Naming.TUPLE_OX)) {
             List<String> cast_to_parameters = RTHelpers.extractStringParameters(cast_to);
             String any_tuple_n = ANY_TUPLE + Naming.LEFT_OXFORD + cast_to_parameters.size() + Naming.RIGHT_OXFORD;
