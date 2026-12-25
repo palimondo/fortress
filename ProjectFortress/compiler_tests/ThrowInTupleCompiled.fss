@@ -17,6 +17,9 @@ work(k: ZZ32): ZZ32 = do
   s
 end
 
+pairFirst(p: (ZZ32, ZZ32), n: ZZ32): ZZ32 = n
+opr <| x: Any |>: ZZ32 = 5
+
 run(): () = do
   k: ZZ32 = 2
   s: Any = try (throw Stop, k) catch e Stop => "caught" end
@@ -27,6 +30,17 @@ run(): () = do
   assert(isString(u), "the throws as both elements of a tuple are caught")
   v: Any = try (work(k), work(k), throw Stop) catch e Stop => "caught" end
   assert(isString(v), "the throw as an element of a tuple whose elements run as tasks is caught")
+  w: Any = try (k, (k, throw Stop)) catch e Stop => "caught" end
+  assert(isString(w), "the throw in a tuple in a tuple is caught")
+  n: ZZ32 = try
+      p: (ZZ32, (ZZ32, ZZ32)) = (k, (throw Stop, k))
+      1
+    catch e Stop => 0 end
+  assert(n, 0, "the throw in a declared variable's value is caught")
+  a: ZZ32 = try pairFirst(do (); ((throw Stop, k), k) end) catch e Stop => 0 end
+  assert(a, 0, "the throw in an argument that the call takes apart is caught")
+  o: ZZ32 = try <| throw Stop, k |> catch e Stop => 0 end
+  assert(o, 0, "the throw in an operand is caught")
   println("PASS")
 end
 
