@@ -1,0 +1,5 @@
+# An object holds the most specific of the methods that two traits each narrow of a third's.
+tests=MethodsOfTwoSupertraits
+link
+run
+run_out_contains=PASS

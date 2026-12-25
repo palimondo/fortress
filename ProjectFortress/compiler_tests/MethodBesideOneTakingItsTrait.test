@@ -1,0 +1,5 @@
+# A trait's class holds the code of m() where the slot of m(x) for a value of the trait would stand, so the types below it hold that slot.
+tests=MethodBesideOneTakingItsTrait
+link
+run
+run_out_contains=PASS

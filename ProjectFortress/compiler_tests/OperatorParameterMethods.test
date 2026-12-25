@@ -1,0 +1,5 @@
+# A class holds and dispatches the methods that it inherits through an operator parameter, under the operator of the instance.
+tests=OperatorParameterMethods
+link
+run
+run_out_contains=PASS

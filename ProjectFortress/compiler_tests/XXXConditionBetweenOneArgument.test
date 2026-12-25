@@ -1,0 +1,4 @@
+# The checker reads the condition as a bound of the static parameter by itself, and overflows the stack.
+tests=XXXConditionBetweenOneArgument
+compile
+compile_exception_contains=StackOverflowError

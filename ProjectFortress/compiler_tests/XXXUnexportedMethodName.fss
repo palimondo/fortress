@@ -1,0 +1,16 @@
+(* A trait's method that its api does not declare and an object's own method of the same name in another component do not interact: the trait's component calls the trait's. *)
+component XXXUnexportedMethodName
+import UnexportedTraitMethodsLib.{...}
+export Executable
+
+object Mine extends Shape
+    secret(x: Object): String = "mine"
+end
+
+run(): () = do
+    println("REACHED")
+    assert(Mine.secret(1), "mine", "the object's own method")
+    assert(describe(Mine, 1), "any, veiled, times", "the trait's method, called by its component")
+end
+
+end

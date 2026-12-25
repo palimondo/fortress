@@ -1,0 +1,48 @@
+(* A type that inherits two overloaded generic methods, and declares a third: a call runs the most specific one that takes its arguments, an inherited one where the type's own does not take them, whichever of its supertraits declares them (basic/overloading.tex, section "Overloading Resolution"; basic/traits.tex, section "Method Declarations"). *)
+component InheritedOverloadedGenericMethods
+export Executable
+
+trait T
+  g[\X extends Any\](x: X, y: Any): String = "any"
+  g[\X extends Any\](x: X, y: String): String = "string"
+end
+trait S end
+
+object O extends T end
+object P extends T
+  g[\X extends Any\](x: X, y: ZZ32): String = "number"
+end
+object Q extends { S, T }
+  g[\X extends Any\](x: X, y: ZZ32): String = "number"
+end
+
+trait G[\E extends String\]
+  h[\X extends Any\](x: X, y: Any): String = "any"
+  h[\X extends Any\](x: X, y: E): String = "element"
+end
+object R extends G[\String\]
+  h[\X extends Any\](x: X, y: ZZ32): String = "number"
+end
+
+show(t: T, s: Any, n: Any, b: Any, number: String): () = do
+    x: ZZ32 = 3
+    assert(t.g(x, b), "any", "any")
+    assert(t.g(x, s), "string", "string")
+    assert(t.g(x, n), number, "number")
+  end
+
+run(): () = do
+    show(P, "s", 3, true, "number")
+    show(O, "s", 3, true, "any")
+    show(Q, "s", 3, true, "number")
+    g: G[\String\] = R
+    s: Any = "s"
+    n: Any = 3
+    b: Any = true
+    assert(g.h("x", b), "any", "a generic trait's: any")
+    assert(g.h("x", s), "element", "a generic trait's: element")
+    assert(g.h("x", n), "number", "a generic trait's: number")
+    println("PASS")
+  end
+
+end

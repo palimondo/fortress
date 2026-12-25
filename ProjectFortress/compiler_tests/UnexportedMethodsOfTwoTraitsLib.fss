@@ -1,0 +1,18 @@
+component UnexportedMethodsOfTwoTraitsLib
+export UnexportedMethodsOfTwoTraitsLib
+
+trait Top
+    secret(x: Object): String = "Top"
+end
+trait Texts extends Top
+    secret(x: String): String = "Texts"
+end
+trait Numbers extends Top
+    secret(x: ZZ32): String = "Numbers"
+end
+object Inside extends { Texts, Numbers } end
+
+ask(x: Top, y: Object): String = x.secret(y)
+inside(): Top = Inside
+
+end

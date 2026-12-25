@@ -1,0 +1,61 @@
+(* Three methods in a chain, find(x: Object), find(x: T) and find(x: S), of which an instance makes two alike: the more specific one of the two runs, in whatever order they are written. *)
+component MethodChainMeetsAtInstance
+export Executable
+
+trait Fruit end
+object Apple extends Fruit end
+
+object WideFirst[\S extends T, T extends Object\]()
+    find(x: Object): String = "Object"
+    find(x: T): String = "T"
+    find(x: S): String = "S"
+end
+object NarrowFirst[\S extends T, T extends Object\]()
+    find(x: S): String = "S"
+    find(x: T): String = "T"
+    find(x: Object): String = "Object"
+end
+
+trait WideFirstTrait[\S extends T, T extends Object\]
+    seek(x: Object): String = "Object"
+    seek(x: T): String = "T"
+    seek(x: S): String = "S"
+end
+object BelowWide[\S extends T, T extends Object\]() extends WideFirstTrait[\S, T\] end
+trait NarrowFirstTrait[\S extends T, T extends Object\]
+    seek(x: S): String = "S"
+    seek(x: T): String = "T"
+    seek(x: Object): String = "Object"
+end
+object BelowNarrow[\S extends T, T extends Object\]() extends NarrowFirstTrait[\S, T\] end
+
+(* No chain: neither of the two in the middle is more specific than the other. *)
+object Square[\S extends Object, T extends Object\]()
+    pair(x: Object, y: Object): String = "Object, Object"
+    pair(x: S, y: Object): String = "S, Object"
+    pair(x: Object, y: T): String = "Object, T"
+    pair(x: S, y: T): String = "S, T"
+end
+
+run(): () = do
+    s: Object = "s"
+    a: Object = Apple
+    assert(WideFirst[\Apple, Fruit\]().find(s), "Object", "wide first, no two alike, a string")
+    assert(WideFirst[\Apple, Object\]().find(s), "T", "wide first, a string")
+    assert(WideFirst[\Apple, Object\]().find(a), "S", "wide first, an apple")
+    assert(WideFirst[\Object, Object\]().find(s), "S", "wide first, all alike")
+    assert(NarrowFirst[\Apple, Object\]().find(s), "T", "narrow first, a string")
+    assert(NarrowFirst[\Apple, Object\]().find(a), "S", "narrow first, an apple")
+    assert(BelowWide[\Apple, Object\]().seek(s), "T", "the trait's, wide first, a string")
+    assert(BelowWide[\Apple, Object\]().seek(a), "S", "the trait's, wide first, an apple")
+    w: WideFirstTrait[\Apple, Object\] = BelowWide[\Apple, Object\]()
+    assert(w.seek(s), "T", "through the trait, wide first, a string")
+    assert(BelowNarrow[\Apple, Object\]().seek(s), "T", "the trait's, narrow first, a string")
+    assert(BelowNarrow[\Apple, Object\]().seek(a), "S", "the trait's, narrow first, an apple")
+    assert(Square[\Object, Fruit\]().pair(s, s), "S, Object", "the first parameters alike")
+    assert(Square[\Fruit, Object\]().pair(s, s), "Object, T", "the second parameters alike")
+    assert(Square[\Object, Object\]().pair(s, s), "S, T", "all parameters alike")
+    println("PASS")
+end
+
+end

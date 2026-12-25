@@ -20,6 +20,7 @@ import org.objectweb.asm.ClassVisitor;
 import org.objectweb.asm.FieldVisitor;
 import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.Opcodes;
+import org.objectweb.asm.tree.MethodNode;
 
 import com.sun.fortress.useful.Useful;
 
@@ -73,16 +74,46 @@ public class Instantiater extends ClassVisitor {
         super.visitAttribute(attr);
     }
 
+    /**
+     * What this loader does with a template's method at an instance that gives another method its
+     * name and descriptor, by flags that the JVM does not read: it leaves out one with GIVES_WAY
+     * where one without it has them, and one with PASSES_ON, whose code calls a slot of its own
+     * name, where any other has them, since that may be the slot that it calls.
+     */
+    public static final int GIVES_WAY = Opcodes.ACC_SYNTHETIC;
+    public static final int PASSES_ON = Opcodes.ACC_BRIDGE;
+
+    /* The template's methods that give way, as the template has them. */
+    private final List<MethodNode> givingWay = new ArrayList<MethodNode>();
+
+    /*
+     * Each method that gives way, where this instance
+     * gives its name and descriptor to no method before it: first those whose code stands
+     * without another method of their name, then those that pass a call on to one.
+     */
+    private void methodsThatGiveWay() {
+        for (int passesOn = 0; passesOn < 2; passesOn++)
+            for (MethodNode m : givingWay)
+                if (((m.access & PASSES_ON) != 0) == (passesOn == 1) &&
+                    written.add(oprs.getMethodName(m.name) + types.getMethodDesc(m.desc)))
+                    m.accept(instantiated(m.access, m.name, m.desc, m.signature, null));
+        givingWay.clear();
+    }
+
     @Override
     public void visitEnd() {
+        methodsThatGiveWay();
         /* An interface instantiated at a tuple declares, abstract, each method at the tuple's
            elements that the classes instantiated beside it write (visitMethod), so that a call
            at the elements through the interface resolves; one that the interface already
-           declares at those types is not written again. */
+           declares at those types is not written again.  Beside a method with code in the
+           interface, which such a class need not know, the one at the elements has code too. */
         for (ElementMethod m : interfaceElementMethods) {
             if (written.add(m.name + m.desc)) {
                 MethodVisitor mv = cv.visitMethod(m.access, m.name, m.desc, null, m.exceptions);
-                if (mv != null) mv.visitEnd();
+                if ((m.access & Opcodes.ACC_ABSTRACT) == 0)
+                    callAtTuple(mv, m.name, m.tuple, m.tupleDesc, Opcodes.INVOKEINTERFACE);
+                else if (mv != null) mv.visitEnd();
             }
         }
         super.visitEnd();
@@ -94,12 +125,32 @@ public class Instantiater extends ClassVisitor {
         final String name;
         final String desc;
         final String[] exceptions;
-        ElementMethod(int access, String name, String desc, String[] exceptions) {
+        /** The tuple, and the descriptor of the method that takes it. */
+        final String tuple, tupleDesc;
+        ElementMethod(int access, String name, String desc, String[] exceptions, String tuple, String tupleDesc) {
             this.access = access;
             this.name = name;
             this.desc = desc;
             this.exceptions = exceptions;
+            this.tuple = tuple;
+            this.tupleDesc = tupleDesc;
         }
+    }
+
+    /* The code of a method at a tuple's elements: makes the tuple and calls this instance's method name at it. */
+    private void callAtTuple(MethodVisitor mv, String name, String tuple, String tupleDesc, int opcode) {
+        List<String> paramList = Flatten.tupleElements(tuple);
+        String tuple_params = InstantiatingClassloader.stringListToTuple(paramList);
+        String make_sig = InstantiatingClassloader.toJvmSig(paramList, Naming.javaDescForTaggedFortressType(tuple_params));
+        mv.visitVarInsn(Opcodes.ALOAD, 0); //load this
+        for (int i = 1; i <= paramList.size(); i++)     //load the parameters
+            mv.visitVarInsn(Opcodes.ALOAD, i);
+        mv.visitMethodInsn(Opcodes.INVOKESTATIC, InstantiatingClassloader.CONCRETE_ + tuple_params, "make", make_sig);  //create a tuple from the parameters
+        boolean init = name.equals("<init>");
+        mv.visitMethodInsn(init ? Opcodes.INVOKESPECIAL : opcode, this.instanceName, name, tupleDesc);     //call original method
+        mv.visitInsn(init ? Opcodes.RETURN : Opcodes.ARETURN); //return
+        mv.visitMaxs(Naming.ignoredMaxsParameter, Naming.ignoredMaxsParameter);
+        mv.visitEnd();
     }
 
     /* The name and descriptor of each method written, and the interface's methods at a
@@ -127,6 +178,16 @@ public class Instantiater extends ClassVisitor {
     @Override
     public MethodVisitor visitMethod(int access, String name, String desc,
             String signature, String[] exceptions) {
+        if ((access & (GIVES_WAY | PASSES_ON)) != 0) {
+            MethodNode m = new MethodNode(Opcodes.ASM9, access, name, desc, signature, exceptions);
+            givingWay.add(m);
+            return m;
+        }
+        return instantiated(access, name, desc, signature, exceptions);
+    }
+
+    private MethodVisitor instantiated(int access, String name, String desc,
+            String signature, String[] exceptions) {
     	// necessary?
         name = oprs.getMethodName(name);
         //System.out.println("old desc=" + desc);
@@ -138,40 +199,18 @@ public class Instantiater extends ClassVisitor {
         
         /* Where stamping makes the template's one parameter a tuple, and not a parameter
            already a tuple, whose elements a method beside it takes, the method at the tuple's
-           elements (Flatten): declared abstract at the end of an interface, a bridge that makes
-           the tuple and calls this method in a class. */
+           elements (Flatten): declared at the end of an interface, a bridge that makes the
+           tuple and calls this method in a class. */
         String tuple = Flatten.tupleParameter(newDesc);
         if (!desc.equals(newDesc) && tuple != null &&
             Flatten.tupleParameter(Naming.demangleFortressDescriptor(desc)) == null) {
         		final String altDesc = Flatten.spreadParameter(newDesc);
         		if ( (this.access_flags & Opcodes.ACC_INTERFACE) != 0 &&  //in an interface
-        			 (access & Opcodes.ACC_STATIC) == 0) {  //and not a static method: declared, abstract, at the end
-        		    interfaceElementMethods.add(new ElementMethod(access, name, altDesc, exceptions));
+        			 (access & Opcodes.ACC_STATIC) == 0) {  //and not a static method: declared at the end
+        		    interfaceElementMethods.add(new ElementMethod(access, name, altDesc, exceptions, tuple, newDesc));
         		} else if ( (this.access_flags & Opcodes.ACC_INTERFACE) == 0 &&  //not in an interface
         			 (access & Opcodes.ACC_STATIC) == 0) {  //and not a static method, so generate a body  
-        			List<String> paramList = Flatten.tupleElements(tuple);
-        		    String tuple_params = InstantiatingClassloader.stringListToTuple(paramList);
-        		    String make_sig = InstantiatingClassloader.toJvmSig(paramList, Naming.javaDescForTaggedFortressType(tuple_params));
-        		    
-        		    MethodVisitor altMv = cv.visitMethod(access, name, altDesc, signature, exceptions);
-        		    
-        		    altMv.visitVarInsn(Opcodes.ALOAD, 0); //load this
-        		    
-        			final int n = paramList.size();     //load the parameters
-        		    for (int i = 1; i <= n; i++) {
-        		    	altMv.visitVarInsn(Opcodes.ALOAD, i);
-        		    }
-        		    altMv.visitMethodInsn(Opcodes.INVOKESTATIC, InstantiatingClassloader.CONCRETE_ + tuple_params, "make", make_sig);  //create a tuple from the parameters
-        		    
-        		    if (name.equals("<init>")) {
-                        altMv.visitMethodInsn(Opcodes.INVOKESPECIAL, this.instanceName, name, newDesc);     //call original method
-                        altMv.visitInsn(Opcodes.RETURN); //return
-        		    } else {
-                        altMv.visitMethodInsn(Opcodes.INVOKEVIRTUAL, this.instanceName, name, newDesc);     //call original method
-                        altMv.visitInsn(Opcodes.ARETURN); //return
-        		    }
-                    altMv.visitMaxs(Naming.ignoredMaxsParameter, Naming.ignoredMaxsParameter);
-        		    altMv.visitEnd();   
+        			callAtTuple(cv.visitMethod(access, name, altDesc, signature, exceptions), name, tuple, newDesc, Opcodes.INVOKEVIRTUAL);
         		}
         }
         return new MethodInstantiater(mv, types, oprs, icl);

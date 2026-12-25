@@ -85,8 +85,8 @@ public class MethodInstantiater extends MethodVisitor {
     }
 
     /**
-     * Pushes the descriptor of the type, or of the size, that owner names, or of the type whose
-     * descriptor's class it names.
+     * Pushes the descriptor of the type, or of the size or the operator, that owner names, or
+     * of the type whose descriptor's class it names.
      */
     public void rttiReference(String owner) {
         rttiReference(CompiledName.read(owner));
@@ -98,6 +98,7 @@ public class MethodInstantiater extends MethodVisitor {
         switch (owner.kind()) {
         case SIZE:
         case OPEN_SIZE:
+        case WORD:
             sizeReference(mv, stem);
             return;
         case VOID:

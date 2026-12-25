@@ -1,0 +1,22 @@
+(* An object overrides an inherited method at a wider parameter type and declares a narrower one of its own beside it: a call on the object that all three take runs the object's narrower one, since the inherited one is overridden. *)
+component XXXOverrideBesideOwnNarrower
+export Executable
+
+trait Fruit end
+trait Citrus extends Fruit end
+object Lemon extends Citrus end
+
+trait Wide
+    kind(x: Citrus): String = "inherited"
+end
+object Narrow extends Wide
+    override kind(x: Object): String = "override"
+    kind(x: Fruit): String = "narrower"
+end
+
+run(): () = do
+    assert(Narrow.kind(Lemon), "narrower", "a lemon")
+    println("PASS")
+end
+
+end

@@ -1,0 +1,73 @@
+(* An object whose first supertrait brings an overloaded method: a call runs the most specific declaration that the object provides, also where the object replaces or adds one and the number of declarations to choose from stays the same. *)
+component DispatchOfFirstSupertrait
+export Executable
+
+trait Fruit end
+trait Citrus extends Fruit end
+object Lemon extends Citrus end
+object Apple extends Fruit end
+object Pear extends Fruit end
+
+(* The object replaces the generic one of the two. *)
+trait Plain
+    kind(x: Object): String = "any"
+    kind[\X extends Fruit\](x: X): String = "a fruit"
+end
+object Replaced extends Plain
+    kind[\X extends Fruit\](x: X): String = "the object's fruit"
+end
+
+(* The generic method of the middle trait replaces the plain one above, and the object replaces it or adds a narrower one. *)
+trait Wide
+    sort(x: Fruit): String = "Wide"
+end
+trait Middle extends Wide
+    sort[\X extends Fruit\](x: X): String = "Middle"
+end
+trait Narrow[\T extends Fruit\] extends Middle
+    sort(x: T): String = "Narrow"
+end
+object Below extends Narrow[\Citrus\]
+    sort(x: Citrus): String = "Below"
+end
+object Again extends Narrow[\Fruit\]
+    sort[\X extends Fruit\](x: X): String = "Again"
+end
+
+(* Two of the supertrait's three are alike at the instance that the object extends, and the object has three. *)
+trait Base
+    pick(x: Object): String = "Base Object"
+    pick(x: Fruit): String = "Base Fruit"
+end
+trait Instance[\U extends T, T extends Fruit\] extends Base
+    pick(x: T): String = "Instance T"
+    pick(x: U): String = "Instance U"
+end
+object Three extends Instance[\Citrus, Fruit\]
+    pick(x: Fruit): String = "Fruit"
+    pick(x: Citrus): String = "Citrus"
+    pick(x: Apple): String = "Apple"
+end
+
+run(): () = do
+    s: Object = "s"
+    a: Object = Apple
+    f: Fruit = Apple
+    p: Plain = Replaced
+    assert(p.kind(s), "any", "a string")
+    assert(p.kind(a), "the object's fruit", "a fruit, through the trait")
+    assert(Replaced.kind(a), "the object's fruit", "a fruit, on the object")
+    b: Wide = Below
+    assert(b.sort(Lemon), "Below", "a citrus fruit, the object's plain one")
+    assert(b.sort(f), "Middle", "an apple, the trait's generic one")
+    g: Wide = Again
+    assert(g.sort(f), "Again", "an apple, the object's generic one")
+    t: Base = Three
+    assert(t.pick(s), "Base Object", "of three, a string")
+    assert(t.pick(Pear), "Fruit", "of three, a pear")
+    assert(t.pick(Lemon), "Citrus", "of three, a lemon")
+    assert(t.pick(Apple), "Apple", "of three, an apple")
+    println("PASS")
+end
+
+end

@@ -1,0 +1,5 @@
+# A generic dotted method that a subtrait declares again at a narrower parameter type, called at the trait's type, runs the subtrait's declaration.
+tests=GenericMethodNarrowedBySubtrait
+link
+run
+run_out_contains=PASS

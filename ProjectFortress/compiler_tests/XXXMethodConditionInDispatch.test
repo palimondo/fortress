@@ -1,0 +1,5 @@
+# A type's dispatch tests the types of the arguments, and no condition of a method's where clause on the type's own static parameters.
+tests=XXXMethodConditionInDispatch
+run
+run_out_contains=REACHED
+run_err_contains=shape =/= any

@@ -140,6 +140,8 @@ public class NamingCzar {
     public static final String SINGLETON_FIELD_NAME = "ONLY";
 
     public static final String springBoard = "$DefaultTraitMethods";
+    /** Of a trait's class name, the interface with the methods that the trait's api does not declare (ClassPlan.interfaceEntries). */
+    public static final String unexportedMethods = "$UnexportedMethods";
     public static final String make = "make";
 
     public static final String cache = ProjectProperties.BYTECODE_CACHE_DIR + "/";
@@ -812,8 +814,13 @@ public class NamingCzar {
      */
     // many call sites
     static public String genericMethodName(FnNameInfo x, int selfIndex, APIName ifNone) {
+        return genericMethodName(x.getName(), x, selfIndex, ifNone);
+    }
+
+    /** The same of x where a type inherits it under another name, as an operator parameter's at an instance. */
+    static public String genericMethodName(IdOrOp name, FnNameInfo x, int selfIndex, APIName ifNone) {
         ArrowType at = x.methodArrowType(selfIndex); // This looks wrong, too.
-        String possiblyDottedName = Naming.fmDottedName(idOrOpToString(x.getName()), selfIndex);
+        String possiblyDottedName = Naming.fmDottedName(idOrOpToString(name), selfIndex);
 
         String generic_arrow_type = NamingCzar.jvmTypeDesc(at, ifNone, Flatten.Role.CLASS);
         return genericMethodName(possiblyDottedName, generic_arrow_type);

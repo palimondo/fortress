@@ -1,0 +1,15 @@
+(* Two traits of one component each narrow a method that no api declares, at types that exclude each other: an object of another component that has both runs the one that takes the argument. *)
+component XXXUnexportedMethodsOfTwoTraits
+import UnexportedMethodsOfTwoTraitsLib.{...}
+export Executable
+
+object Both extends { Texts, Numbers } end
+
+run(): () = do
+    assert(ask(inside(), "s") || " " || ask(inside(), 1), "Texts Numbers", "an object of the traits' component")
+    println("REACHED")
+    assert(ask(Both, "s") || " " || ask(Both, 1), "Texts Numbers", "an object of another component")
+    println("PASS")
+end
+
+end

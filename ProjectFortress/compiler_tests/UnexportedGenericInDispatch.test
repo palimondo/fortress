@@ -1,0 +1,5 @@
+# The interface with a trait's unexported methods holds a dispatch that has a generic arm, and no finder of a generic method.
+tests=UnexportedGenericInDispatch
+link
+run
+run_out_contains=PASS

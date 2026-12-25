@@ -1,0 +1,26 @@
+(* A trait's method whose where clause does not hold at the instance is not among those that a call of its name can run (trait-parameters.tex, section "Where Clauses"). *)
+component XXXMethodConditionInDispatch
+export Executable
+
+trait Shape end
+object Sq extends Shape end
+trait Other end
+trait Holder[\T extends Object\]
+    kind(x: Object): String = "any"
+    kind(x: T): String where { T extends Shape } = "shape"
+end
+object First[\T extends Object\]() extends Holder[\T\] end
+object Later[\T extends Object\]() extends { Other, Holder[\T\] } end
+
+run(): () = do
+    sq: Object = Sq
+    s: Object = "s"
+    assert(First[\Sq\]().kind(sq), "shape", "the trait first, the condition holds")
+    assert(Later[\Sq\]().kind(sq), "shape", "the trait later, the condition holds")
+    println("REACHED")
+    assert(First[\String\]().kind(s), "any", "the trait first, the condition does not hold")
+    assert(Later[\String\]().kind(s), "any", "the trait later, the condition does not hold")
+    println("PASS")
+end
+
+end
