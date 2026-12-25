@@ -1,8 +1,8 @@
-<!-- The boot note: what is in flight, for the coordinating session after a compaction, a clear, a stop or a lost container; what waits on the curator; and what the session is to do next. Written by the coordinator between 13:48 and 14:54 UTC on 2026-12-25, for the /clear that the curator decided on at 14:50. -->
+<!-- The boot note: what is in flight, for the coordinating session after a compaction, a clear, a stop or a lost container; what waits on the curator; and what the session is to do next. Written by the coordinator between 13:48 and 15:05 UTC on 2026-12-25, for the /clear that the curator decided on at 14:50. -->
 
 # Boot note
 
-**State at 14:54 UTC on 2026-12-25** (one hour later his time). `<scratchpad>` is `/tmp/claude-0/s/942566632896/scratchpad`. The log, line by line: `<scratchpad>/batch45/checkins.txt`, its last forty lines.
+**State at 15:05 UTC on 2026-12-25** (one hour later his time). `<scratchpad>` is `/tmp/claude-0/s/942566632896/scratchpad`. The log, line by line: `<scratchpad>/batch45/checkins.txt`, its last forty lines.
 
 ## The order after the /clear, in his words
 
@@ -42,7 +42,7 @@ The worker of step 2 above brings the talk back. If its text falls short, a mess
 
 ## With him, one at a time, not pressed
 
-- **Today's edits of the skills (`e3ddbf0aab`, `928babf178`) added clauses where a principle should have been sharpened.** His worry, 14:53: "again adding spaghetti code exemption style things, instead of sharpening the principles that has failed to be applied." It's right, by my reading of the diff: the worst are in `fortress-repo` the three exemptions on P-210, the conditions on known defects (P-180) and the clean build; in the coordinator skill the "unless" at the leftover, the stop button, the lost report file and the token spend. The cause was my task to the writer ("mostly as a clause or a sentence there"), written within a minute after I had opened `skill-rewrite.md`, whose "What a skill holds" says the opposite. So this is one case for the question of section 2: I had it in front of me and did not use it. My plan, not his word: for each clause a fresh worker names the principle that failed, and sharpens it or strikes the clause; the coordinator skill while batch 46 runs, before its gather; `fortress-repo` after the landing.
+- **Both skills are mended before the /clear, at his word of 14:58 ("How do we fix this mess before /clear?").** The clauses and exemptions that came in on 25 December are struck, or a principle beside them is put more sharply (`b4a64dc1b4`, `de7cd60b99`); the facts stay. Fable compared it with the text of the night, and it stands. He was shown the new sentences and what was struck, `<scratchpad>/skill-1225/principles.md`. **If `git log origin/main..main` still shows these two commits, he had not answered before the /clear: ask him in one line whether they stand, then push.** The cause was my task to the writer ("mostly as a clause or a sentence there"), written about a minute after I had opened `skill-rewrite.md`, whose "What a skill holds" says the opposite. So this is one case for the question of section 2: I had it in front of me and did not use it.
 - The four texts in `<scratchpad>/skill-1225/for-his-yes.md` have the same fault and don't go to him as they stand. What he said himself binds me already: **no account of my context names the boot; he hears of a launch once, in the last text; I say whom I sent, and why, if it is no clone.**
 - The first hook to build, promised at 10:28: a small reader at each compaction that lists what stands only in the talk (`<scratchpad>/studies/hooks/REPORT.md`). It touches the matter of section 2, so it comes after that.
 - What parallel work costs, and why four threads run slower than one, promised at 10:32: `<scratchpad>/studies/agreements/checked.md`, 1.1.
