@@ -1,0 +1,10 @@
+component UnexportedShape
+export UnexportedShape
+
+trait Shape
+    secret(): String = "a shape"
+end
+
+describeShape(s: Shape): String = s.secret()
+
+end

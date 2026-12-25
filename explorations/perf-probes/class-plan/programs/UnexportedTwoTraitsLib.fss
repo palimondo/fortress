@@ -1,0 +1,14 @@
+component UnexportedTwoTraitsLib
+export UnexportedTwoTraitsLib
+
+trait A
+    tag(): String = "A"
+end
+trait B
+    tag(): String = "B"
+end
+
+nameA(x: A): String = x.tag()
+nameB(x: B): String = x.tag()
+
+end

@@ -1,0 +1,14 @@
+(* Dies compiled, on the base too: an overloaded function's name in a tuple at the end of a block. Walk prints 1. *)
+component NameInBlockTuple
+export Executable
+h(x: ZZ32): ZZ32 = 1
+h(x: Any): ZZ32 = 2
+fns(a: ZZ32): (ZZ32 -> ZZ32, ZZ32) = do
+    b = a + 1
+    (h, b)
+  end
+run(): () = do
+    (f, e) = fns(1)
+    println(f(e))
+end
+end

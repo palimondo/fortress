@@ -1,0 +1,21 @@
+component RefusedMembers
+export Executable
+object Box[\T extends Object\](v: T)
+  first(): ZZ32 = tryatomic do 1 + 2 end
+  second(): T = v
+  third(): ZZ32 = tryatomic do 7 end
+end
+gen[\T extends Object\](x: T): ZZ32 = do
+  y = 12345678901
+  tryatomic do 3 end
+end
+good(n: ZZ64): ZZ64 = n + 12345678901
+trait U
+  a(self): ZZ32 = tryatomic do 3 end
+  b(self): ZZ32 = 4
+end
+object V extends U end
+c: ZZ32 = 7 + a(V)
+d: ZZ64 = good(5)
+run(): () = do println(Box[\String\]("s").first()); println(gen[\String\]("s")); println(b(V)); println(c); println(d) end
+end

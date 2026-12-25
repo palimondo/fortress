@@ -1,0 +1,61 @@
+(* An overloaded function's name at each place that has a declared arrow type. *)
+component OverloadedNames
+export Executable
+g(x: ZZ32): ZZ32 = x + 1
+g(x: ZZ32, y: ZZ32): ZZ32 = x + y
+hh(x: ZZ32): ZZ32 = 1
+hh(x: Any): ZZ32 = 2
+work(n: ZZ32): ZZ32 = do
+    s: ZZ32 := 0
+    for i <- seq(0#n) do s := s + i end
+    s
+  end
+wide(k: ZZ32, f: ZZ32 -> Any, l: ZZ32): Any = f(k + l)
+wide1(f: ZZ32 -> Any): Any = f(1)
+wideT(k: ZZ32, p: (ZZ32 -> Any, Any), l: ZZ32): Any = do (f, x) = p; f(k + l) end
+wideT1(p: (ZZ32 -> Any, Any)): Any = do (f, x) = p; f(4) end
+nest(p: ((ZZ32, ZZ32) -> ZZ32, (ZZ32 -> Any, ZZ32 -> ZZ32))): ZZ32 = do
+    (f, q) = p
+    (h, i) = q
+    f(1, 2) + i(3)
+  end
+num(a: Any): ZZ32 = typecase a of
+    x: ZZ32 => x
+    else => 99
+  end
+object Cell(var f: ZZ32 -> ZZ32)
+  set(h: ZZ32 -> ZZ32): () = do f := h end
+  get(k: ZZ32): ZZ32 = f(k)
+end
+var top: ZZ32 -> ZZ32 = g
+topg: (ZZ32, ZZ32) -> ZZ32 = g
+retf(b: Boolean): ZZ32 -> ZZ32 = fn (x: ZZ32): ZZ32 => g(x)
+retp(): (ZZ32 -> ZZ32, ZZ32) = (fn (x: ZZ32): ZZ32 => g(x), 5)
+run(): () = do
+    n: ZZ32 = 3
+    assert(num(wide(work(3), g, work(4))), 10, "forked beside")
+    assert(num(wide1(g)), 2, "one")
+    assert(num(wide1(hh)), 1, "one, same arity")
+    assert(num(wideT(work(3), (g, n), work(4))), 10, "tuple beside forked")
+    assert(num(wideT(work(3), (hh, work(2)), work(4))), 1, "tuple beside forked, same arity")
+    assert(num(wideT1((g, n))), 5, "tuple alone")
+    assert(num(wideT1(g, n)), 5, "tuple alone, no parens")
+    assert(nest(g, (g, g)), 7, "nested")
+    c = Cell(g)
+    assert(c.get(2), 3, "constructor argument")
+    c.set(hh)
+    assert(c.get(2), 1, "method argument, same arity")
+    c.set(g)
+    assert(c.get(2), 3, "method argument")
+    assert(retf(true)(5), 6, "result")
+    (h, m) = retp()
+    assert(h(m), 6, "result in a tuple")
+    assert(top(5), 6, "top-level variable")
+    assert(topg(5, 6), 11, "top-level value")
+    top := hh
+    assert(top(5), 1, "assigned top-level")
+    w: ZZ32 -> ZZ32 = if n > 2 then retf(true) else hh end
+    assert(w(5), 6, "through an if")
+    println("PASS")
+end
+end
