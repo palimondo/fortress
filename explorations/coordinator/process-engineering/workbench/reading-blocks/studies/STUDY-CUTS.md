@@ -219,7 +219,7 @@ Each study ran whole, from the reading to the mended report, on one share, for 1
 | Lines refused by the script | none | 30 of 41 in one answer, since it gave the numbers of departures in place of IDs; mended by the second answer, and now the script takes both | none |
 | Known from earlier studies, by script | 53 of 55 messages of two episodes have a line | 7 of 8 broken agreements | 23 of 27 mistakes |
 | The judge | the situation right in 37 of 40, half in 3; what the words ask right in 40; the yield right in 34, half in 4 | agreed and broken: right in 13 of 25, half in 5, wrong in 1, not to tell in 6 | a mistake: right in 39 of 50, half in 10; the kind right in 44 |
-| The attack | 1 of 8 claims falls, the others hold in part; the common root holds in part | took back shares that rest on one episode | took back the common root |
+| The attack | of 7 situations 6 hold in part and 1 falls; of 8 claims across them 4 fall; the common root holds in part | the common root and 2 of 6 findings fall, 4 hold in part | the common root falls, 4 findings hold in part |
 | Dollars | 5.9 | 4.2 | 4.1 |
 
 I read the answers myself. The lines of the way of working are what the study needs: "A known irregularity was to be excluded from the check instead of repaired" stands before "Why work around a known defect instead of fixing it?", with the message that shows what it found. The situations are recognizable without the words of the project. After the proof I mended five things: how a study was made now stands before the thinking steps, since one report had said that it didn't know it; quotes are held against the talk without a fault in the pairing of the marks; the cases of the agreements hang on the plainest agreement alone, for by all of them they had grown into one; the judge of the agreements gets what a line rests on; and long questions are kept within what a session holds.
@@ -227,6 +227,7 @@ I read the answers myself. The lines of the way of working are what the study ne
 ### What a reviewer should doubt
 
 - **The yield of a move is a judgement,** and the whole study of the way of working leans on it. The readers are generous: in the proof 28 of 100 moves "turned the matter", and only 3 of 124 "led nowhere". The judge called 34 of 40 yields right and 4 half right, but it is the same model. So the study compares situations with each other, and no yield is to be read by itself.
+- **The thinking step claims too much.** The attack left hardly a claim of the three proofs whole. The report follows it, so what is lost there is mostly the wide words. Whoever reads `claims.json` alone reads the wrong text.
 - **"The coordinator could have asked itself"** is said after the event. The question warns of that, and still 56 of 100 are a yes.
 - **The step at which an agreement was lost** rests on passages of the briefs, not on whole briefs. Of the cases of the proof the judge could tell nothing on 6 of 25, since my program had cut what the judge got. That is mended, and the mended form hasn't been tried with a session.
 - **Nearly every occasion is called a mistake:** 135 mistakes at 140 occasions. The occasions are chosen by the marks of a fault, so many of them are. The judge calls 39 of 50 plain mistakes and 10 half.
