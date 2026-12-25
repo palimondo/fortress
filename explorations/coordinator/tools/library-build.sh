@@ -62,12 +62,14 @@ one () {
 }
 # others <caches folder>: a build of the compiler empties no folder, so a name of bytecode_cache/ can still lead to code that
 # another build made, and the wrapper of a Java class can be another build's. No run takes either. Here they go, so that who
-# reads the folder next, as the gate's class check does, finds this build's alone. The code stays in analyzed_cache/.
+# reads the folder next, as the gate's class check does, finds this build's alone. With a linked program's name go the names
+# of its parts, NAME.parts, which no run finds without it, and for which the store would keep the parts' code, a library's
+# among it, as long as they stand. The code stays in analyzed_cache/ until the store drops it.
 others () {
     local stamp f n=0
     stamp=$(cat build/implementation.stamp 2>/dev/null) || return 0
     for f in "$1"/bytecode_cache/*.jar ; do
-        [ ! -L "$f" ] || grep -qsxF "compiler $stamp" "$(readlink -f "$f").fingerprint" || { rm "$f" ; n=$((n+1)) ; }
+        [ ! -L "$f" ] || grep -qsxF "compiler $stamp" "$(readlink -f "$f").fingerprint" || { rm -rf "$f" "${f%.jar}.parts" ; n=$((n+1)) ; }
     done
     while IFS= read -r -d '' f ; do
         grep -qsxF "compiler $stamp" "$f.fingerprint" || { rm -f "$f" "$f.fingerprint" ; n=$((n+1)) ; }

@@ -170,7 +170,7 @@ public class ProgramPartsJUTest extends TestCaseWrapper {
     }
 
     /* A caches folder has one wrapper for an imported Java class, which each compile of an importer writes. */
-    /** A compile finds the program made while its Java class's wrapper is as its compile made it, and a run refuses it with another. */
+    /** A compile finds the program made while its Java class's wrapper is as its compile made it, and a run refuses it with another or none. */
     private static void wrapped(String program, String... text) throws Throwable {
         File dir = folder(program), use = write(dir, program + ".fss", text);
         String java = "com.sun.fortress.nativeHelpers.simplePrintResult";
@@ -189,6 +189,12 @@ public class ProgramPartsJUTest extends TestCaseWrapper {
         compiles("of " + program + " again", use);
         assertEquals("the wrapper's note", noted, new String(Files.readAllBytes(note.toPath()), StandardCharsets.UTF_8));
         assertEquals("what the program prints", printed, runs(dir, program)[1]);
+        // As if the wrapper had gone and its note had stayed.
+        assertTrue("the wrapper of " + java, new File(note.getPath().replace(".fingerprint", "")).delete());
+        refused("without the wrapper", dir, program,
+                new String[] { "do not fit", program + " was compiled with a wrapper of the Java class " + java, LINK + program + ".fss" });
+        compiles("of " + program + " without the wrapper", use);
+        assertEquals("what the program prints with its wrapper made again", printed, runs(dir, program)[1]);
     }
 
     public void testAWrapperOfAnotherVersionOfTheClass() throws Throwable {
