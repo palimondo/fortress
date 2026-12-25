@@ -133,7 +133,7 @@ if [ -n "$CHANGED_LIB" ]; then
     echo "library sources that differ from the base's, so the caches hold no code of theirs (compile them, or link your program):"
     echo "$CHANGED_LIB" | sed 's/^/    /'
 fi
-CHANGED_SRC=$(git -C "$NEW" diff --name-only "$B" -- ProjectFortress/src ProjectFortress/astgen build.xml | head -5)
+CHANGED_SRC=$(git -C "$NEW" diff --name-only "$B" -- ProjectFortress/src ProjectFortress/astgen build.xml | sed -n 1,5p)
 if [ -n "$CHANGED_SRC" ]; then
     echo "WARNING: the branch changes the compiler's sources since the base; the copied build is the base's."
     echo "         Run ant compileAll (it recompiles the changed sources, stamped newer than the build),"
