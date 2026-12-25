@@ -189,7 +189,7 @@ public class OverloadRewriteVisitor extends NodeUpdateVisitor {
      * declaration that OverloadRewriter writes, and the reference names it (setName); a set
      * of one member is named by that member, with its schema.  The template class at which a
      * set with a generic principal member is written, and named, is the code generator's
-     * reading of the set (CodeGen.genericTemplate, OverloadSet.templateSchema), so the
+     * reading of the set (CodeGen.genericTemplate, OverloadSet.entry), so the
      * reference keeps the type and schema that the checker gave it.
      */
     private NamedSet nameSet(FunctionalRef that, IdOrOp originalName,
@@ -246,7 +246,7 @@ public class OverloadRewriteVisitor extends NodeUpdateVisitor {
     /*
      * Whether a member of a call's overload set has static parameters in its schema: where
      * the set's principal member, less specific than each other member, is such a one, the
-     * set's template is written at its schema (OverloadSet.templateSchema).
+     * set's template is written at its schema (OverloadSet.entry).
      */
     private static boolean hasGenericMember(List<Overloading> set) {
         for (Overloading o : set) {

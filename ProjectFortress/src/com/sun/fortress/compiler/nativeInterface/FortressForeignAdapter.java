@@ -71,7 +71,7 @@ public class FortressForeignAdapter extends ClassVisitor {
                     // exposed naming conventions, ugh.
                     oname = oname.substring(oname.lastIndexOf(".") + 1);
                     if (oname.equals(name)) {
-                        o.generateAnOverloadDefinition(oname, cw);
+                        o.generateAnOverloadDefinition(cw);
                     }
                 }
             }

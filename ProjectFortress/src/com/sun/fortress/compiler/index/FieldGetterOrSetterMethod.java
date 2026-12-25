@@ -32,6 +32,7 @@ abstract public class FieldGetterOrSetterMethod extends Method {
     
     protected final Binding _ast;
     protected final Id _declaringTrait;
+    private final Option<APIName> _declaringApi;
     protected final Option<SelfType> _selfType;
     protected final List<StaticParam> _traitParams;
     protected final Option<FnDecl> _fnDecl;
@@ -39,8 +40,9 @@ abstract public class FieldGetterOrSetterMethod extends Method {
     private final boolean _declarerIsObject;
 
     /** Create an implicit getter/setter from a variable binding. */
-    public FieldGetterOrSetterMethod(Binding b, TraitObjectDecl traitDecl) {
+    public FieldGetterOrSetterMethod(Binding b, TraitObjectDecl traitDecl, Option<APIName> declaringApi) {
         _ast = b;
+        _declaringApi = declaringApi;
         _declaringTrait = NodeUtil.getName(traitDecl);
         _selfType = traitDecl.getSelfType();
         _traitParams = CollectUtil.makeList(IterUtil.map(NodeUtil.getStaticParams(traitDecl), liftStaticParam));
@@ -50,8 +52,9 @@ abstract public class FieldGetterOrSetterMethod extends Method {
     }
 
     /** Create an explicit getter/setter from a function. */
-    public FieldGetterOrSetterMethod(FnDecl f, Binding b, TraitObjectDecl traitDecl) {
+    public FieldGetterOrSetterMethod(FnDecl f, Binding b, TraitObjectDecl traitDecl, Option<APIName> declaringApi) {
         _ast = b;
+        _declaringApi = declaringApi;
         _declaringTrait = NodeUtil.getName(traitDecl);
         _selfType = traitDecl.getSelfType();
         _traitParams = CollectUtil.makeList(IterUtil.map(NodeUtil.getStaticParams(traitDecl), liftStaticParam));
@@ -66,6 +69,7 @@ abstract public class FieldGetterOrSetterMethod extends Method {
     protected FieldGetterOrSetterMethod(FieldGetterOrSetterMethod that, List<StaticParam> params, StaticTypeReplacer visitor) {
         _ast = (Binding) that._ast.accept(visitor);
         _declaringTrait = that._declaringTrait;
+        _declaringApi = that._declaringApi;
         _selfType = visitor.recurOnOptionOfSelfType(that._selfType);
         // Static instantiation clears params
         _traitParams = params;
@@ -135,9 +139,22 @@ abstract public class FieldGetterOrSetterMethod extends Method {
         return ast().getName();
     }
 
-    public IdOrOp unambiguousName() {
-        return name();
+    @Override
+    public Option<APIName> declaringApi() {
+        return _declaringApi;
     }
+
+    /**
+     * That of the declaration, or of the one that the desugaring makes from the field
+     * (DesugaringVisitor), so that the two indices, before and after it, give one name.
+     */
+    @Override
+    public IdOrOp unambiguousName() {
+        return _fnDecl.isSome() ? _fnDecl.unwrap().getUnambiguousName() : implicitUnambiguousName();
+    }
+
+    /** The unambiguous name of this getter or setter where a field declares it. */
+    protected abstract Id implicitUnambiguousName();
     
     @Override
     public List<StaticParam> traitStaticParameters() {

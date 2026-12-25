@@ -1693,7 +1693,7 @@ public class FortressAstToConcrete extends NodeDepthFirstVisitor<String> {
 
     @Override
     public String forFieldRefOnly(FieldRef that, String info, String obj_result, String field_result,
-                                  Option<String> overloadingType_result) {
+                                  Option<String> overloading_result) {
         StringBuilder s = new StringBuilder();
 
         s.append(obj_result).append(".").append(field_result);
@@ -1980,8 +1980,7 @@ public class FortressAstToConcrete extends NodeDepthFirstVisitor<String> {
                                           String method_result,
                                           List<String> staticArgs_result,
                                           String arg_result,
-                                          Option<String> overloading_result,
-                                          Option<String> schema_result) {
+                                          Option<String> overloading_result) {
         StringBuilder s = new StringBuilder();
 
         s.append(obj_result).append(".").append(method_result);
