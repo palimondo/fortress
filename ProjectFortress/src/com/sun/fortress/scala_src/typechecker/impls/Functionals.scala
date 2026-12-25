@@ -1560,6 +1560,7 @@ trait Functionals { self: STypeChecker with Common =>
     case n => NumeralConversion.isNumeral(n) || coercions.isNumber(n)
   }
 
+
   /**
    * A typed value among the results of a join, at the join's type d, a type
    * above its own: itself, or, where d is a tuple type and not its own, a type
