@@ -15,3 +15,6 @@
 {"type":"last-prompt","lastPrompt":"You think over the whole of a study. The curator directs a large project, the revival of an unfinished programming language. The coordinator, an AI session, does the work, launches workers and speaks…","leafUuid":"d0893f70-0991-4c63-b87e-e59796c58be0","sessionId":"c28a6f83-f8bd-493a-b434-867c4f701840"}
 {"type":"atis-latch","atis":"","sessionId":"c28a6f83-f8bd-493a-b434-867c4f701840"}
 {"type":"api-request-route","provider":"anthropic","credential":"login","sessionId":"c28a6f83-f8bd-493a-b434-867c4f701840"}
+{"type":"data-flow-records","v":1,"sessionId":"c28a6f83-f8bd-493a-b434-867c4f701840","records":[{"response_id":"msg_011CiMbaAs4ersTU5aXFuj4G"}]}
+{"type":"api-request-route","provider":"anthropic","credential":"login","sessionId":"c28a6f83-f8bd-493a-b434-867c4f701840"}
+{"type":"cost-state","sessionId":"c28a6f83-f8bd-493a-b434-867c4f701840","totalCostUSD":0,"totalAPIDuration":0,"totalAPIDurationWithoutRetries":0,"totalToolDuration":0,"totalLinesAdded":0,"totalLinesRemoved":0,"totalDuration":24322,"startTime":1798163042648,"modelUsage":{},"hasUnknownModelCost":false}
