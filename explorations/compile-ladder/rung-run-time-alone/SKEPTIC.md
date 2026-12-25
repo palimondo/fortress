@@ -12,11 +12,11 @@ Judged: `59982a9824`. Verdict: **approved**, with the repairs below. No judge is
 
 ## What I attacked
 
-43 programs of my own, on the rung's build, on the base build (`old-fortress.sh`), and under walk; most of them against both libraries, at one thread and at four. Each asks for a union or an intersection that names a static parameter, at an instance that keeps it and at one that makes it smaller:
+Some 60 programs of my own, on the rung's build, on the base build (`old-fortress.sh`), and under walk; most of them against both libraries, at one thread and at four. Each asks for a union or an intersection that names a static parameter, at an instance that keeps it and at one that makes it smaller:
 
-- as the result of a function, a method, a method inherited by two ways or narrowed by an override, a getter, a subscript, an operator, a functional method, an overloaded declaration, a function expression, a local variable, a field that is a union, a mutable cell;
+- as the result of a function, a method, a method inherited by two ways or narrowed by an override, a getter, a subscript, an operator, a functional method, an overloaded declaration, a function expression, a local variable, a field;
 - from an `if` of two and of three arms, a `case`, a `typecase`, a `try` with a `catch`, a `label` with an `exit`, an `atomic` block, `self` in a self-typed trait and in one with a `comprises` clause;
-- as a parameter's type: a generic function and a generic object at a union, with inherited, functional and overridden methods, a pair, an arrow and a composition of arrows;
+- as a parameter's type: a generic function and a generic object at a union, with inherited, functional and overridden methods, a mutable variable and field with `atomic`, a pair, an arrow and a composition of arrows;
 - where the static parameter is a tuple, `()`, an arrow, an operator, a size;
 - in a closure in such a method, and in a `typecase` on such a value, also at a clause of the static parameter itself;
 - against the one library in a list comprehension, a `SUM`, a varargs call and ranges.
