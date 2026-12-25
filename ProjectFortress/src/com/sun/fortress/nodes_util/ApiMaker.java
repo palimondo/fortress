@@ -14,13 +14,16 @@ import java.io.BufferedWriter;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import com.sun.fortress.compiler.GlobalEnvironment;
 import com.sun.fortress.compiler.Parser;
+import com.sun.fortress.compiler.index.ApiIndex;
 import com.sun.fortress.compiler.typechecker.StaticTypeReplacer;
 import com.sun.fortress.nodes.*;
 import com.sun.fortress.repository.ProjectProperties;
@@ -201,7 +204,15 @@ public final class ApiMaker extends NodeDepthFirstVisitor<Option<Node>> {
             }
             typed.add(p);
         }
-        return ExportChecker.equalTypes(domain, NodeUtil.getParamType(typed, span));
+        return sameType(domain, NodeUtil.getParamType(typed, span));
+    }
+
+    /* The export check's comparison of two types.  The tool only parses, so
+       a type's name holds no api but one that is written, and the check has
+       no api to look a declaration up in. */
+    private static boolean sameType(Type inApi, Type inComponent) {
+        return ExportChecker.equalTypes(inApi, inComponent,
+                                        new GlobalEnvironment.FromMap(Collections.<APIName, ApiIndex>emptyMap()));
     }
 
     private static boolean sameParams(List<Param> inApi, List<Param> inComponent) {
@@ -211,7 +222,7 @@ public final class ApiMaker extends NodeDepthFirstVisitor<Option<Node>> {
             Option<Type> a = typeOf(inApi.get(i)), c = typeOf(p);
             // A parameter without a type takes that of the exported declaration.
             if ( c.isNone() ? p.getIdType().isSome() || NodeUtil.isVarargsParam(inApi.get(i))
-                            : a.isNone() || ! ExportChecker.equalTypes(a.unwrap(), c.unwrap()) ) return false;
+                            : a.isNone() || ! sameType(a.unwrap(), c.unwrap()) ) return false;
         }
         return true;
     }
