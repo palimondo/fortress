@@ -104,7 +104,7 @@ Both count errors of the compiled checker on the interpreter's library, and F-53
 
 ### What the post-batch review is asked
 
-The rungs were judged one by one, by agents in a hurry to land. One fresh reader looks at all of it together, and its list is what the next planner starts from. The review is `explorations/reviews/batch-<N>-review.md`, with a section "For the curator". Until a file has its brief, ask for:
+The rungs were judged one by one, by agents in a hurry to land. One fresh reader looks at all of it together, and its list is what the next planner starts from. The review is `explorations/reviews/batch-<N>-review.md`, with a section "For the curator". As long as no file holds its brief, ask for:
 
 - the landed changes against the decisions on record and the library's own way;
 - what the agents missed, by kind, and what was measured twice;

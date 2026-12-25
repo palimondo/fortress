@@ -85,11 +85,11 @@ The body does not repeat the opening. It has these parts, in this order, and onl
 
 ## Reading and writing
 
-`T` stands for `explorations/coordinator/tools`.
+A script without a path lies in `explorations/coordinator/tools/`.
 
-- `T/facts-extract.sh QUERY ...` prints from the record, in parts of at most 28,000 bytes (`--part N`). `'F-87'`, `'P-48'` and `'R-307'` print one whole. `'F-87+'` adds what it cites and every line that cites it. `'history:F-87'` prints its history. `'index:WORDS'` prints the lines of INDEX that hold every word, the newest ten. `fortress-repo`'s `references/records.md` has the other queries.
+- `facts-extract.sh QUERY ...` prints from the record, in parts of at most 28,000 bytes (`--part N`). `'F-87'`, `'P-48'` and `'R-307'` print one whole. `'F-87+'` adds what it cites and every line that cites it. `'history:F-87'` prints its history. `'index:WORDS'` prints the lines of INDEX that hold every word, the newest ten. `fortress-repo`'s `references/records.md` has the other queries.
 - To say that a rule is in no skill, search the `SKILL.md` and the parts of every skill. For past runs and messages, use `workbench.py`, which reads both backup branches and the live transcript (`references/analysis.md`).
-- `T/record.py` is the only way to write FACTS and POSITIONS: `add`, `set`, `merge`, `split`, `remove`, `apply`, and `note`, which adds to the history alone. Each takes the source, `--from PATH#HEADING` or `--note WHY`. The tool commits nothing. Its header gives the usage.
+- `record.py` is the only way to write FACTS and POSITIONS: `add`, `set`, `merge`, `split`, `remove`, `apply`, and `note`, which adds to the history alone. Each takes the source, `--from PATH#HEADING` or `--note WHY`. The tool commits nothing. Its header gives the usage.
 - Before each commit, `record.py check --base COMMIT`, with the commit before your edits, shows that nothing was lost. Its list of entries over 600 characters is a measure and asks for nothing. The file and its history go into one commit.
 - Where a decision comes from: `python3 -I explorations/coordinator/positions-audit/tools/leads.py 190` prints each text that P-190 had, with its commit and reason, the curator's messages around each, and each line that names it. It is long, so a Sonnet scout reads it. `python3 -I explorations/coordinator/positions-audit/tools/quote.py "WORDS" 2026-12-22T12:23` says whether a message of his in that minute holds the words.
 - After a write to POSITIONS, the held list or the boot note, a hook asks you to read his messages on the subject again before the line stands (`.claude/hooks/curator-words-reminder.sh`).
@@ -97,8 +97,8 @@ The body does not repeat the opening. It has these parts, in this order, and onl
 
 ## INDEX and the gap ledger
 
-**INDEX stays something that one can search.** A report is found by its line. The line says what the note answers and what it found, in the words that somebody would search for: ``- `PATH`: `` and the note's header comment. A study has one line, for its result. The worker that writes the results moves the files that they were made from into an `evidence/` folder beside them, with `git mv`. `check-index.sh` skips such folders. If it complains about working files, move them, and leave its list of folders as it is.
+**INDEX stays something that one can search.** A report is found by its line. The line says what the note answers and what it found, in the words that somebody would search for: ``- `PATH`: `` and the note's header comment. A study has one line, for its result. The worker that writes the results moves the files that they were made from into an `evidence/` folder beside them, with `git mv`. `explorations/coordinator/check-index.sh` skips such folders. If it complains about working files, move them, and leave its list of folders as it is.
 
-**The ledger** has one gap to a row. It is written only with `T/ledger.py` (`fortress-repo`, `references/records.md`).
+**The ledger** has one gap to a row. It is written only with `ledger.py` (`fortress-repo`, `references/records.md`).
 
 To rewrite, trace or sort many entries or rows: `references/consolidation.md`.

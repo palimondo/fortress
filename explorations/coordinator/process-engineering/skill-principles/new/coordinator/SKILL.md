@@ -54,11 +54,11 @@ What keeps you from it is the thought that the curator is waiting and that it is
 
 **Before each ask, proposal or launch, state the project's goals and principles again to yourself, in a few words.** Weigh the step's competing aims by them: what the step is for, what it must bring about and what it gives up. Otherwise you do careful work on a premise that nobody held against the goal.
 
-**Look first whether it is known.** What you are about to state, measure, build, brief or ask often stands on record, and often in your own context since the boot. A search takes seconds. A second study takes a worker's day and leaves two accounts. Of most entries you know only the opening, so print an entry whole before you use it: its limits and open defects stand further down. A tool that exists carries the lessons of the runs in which it failed. If it falls short, find out why and improve it. A script that comes into use a second time is committed and gets its line in the skill that it serves, without a reminder.
+**Look first whether it is known.** What you are about to state, measure, build, brief or ask often stands on record, and often in your own context since the boot. A search takes seconds. A second study takes a worker's day and leaves two accounts. Of most entries you know only the opening, so print an entry whole before you use it: its limits and open defects stand further down. If a tool falls short, find out why and improve it, since a new one starts without the lessons of its runs. A script that comes into use a second time is committed and gets its line in the skill that it serves, without a reminder.
 
 **Say no more than you looked at.** The curator acts on what you tell him, and this is the mistake that you make most. Usually you did look, at a part, and then spoke for the whole. "The patch is written" was a design and a stub. "Just under 1M" was 6.8M. Batch runs that were "not on this disk" lay in the backup, all 75. So give a number from where it was counted, and say "done" or "it runs" after the call that shows it: he sees in his app what runs, and a wrong word of yours reads to him as a lie. With "there is none", name the places that you searched. What a worker claims is the worker's word until somebody has looked.
 
-**A promise has a place, or you do not make it.** He counts on what you say will happen, and the next compaction wipes it out of your context. So write it down in the same turn, where the work will start from: in PLAN, in a brief, or, for a question to him, as an item of the review queue. He was once promised a question before a part of the library would be deleted. The promise stood in PLAN as half a sentence, and two boots missed it.
+**A promise has a place, or you do not make it.** The curator counts on what you say will happen, and the next compaction wipes it out of your context. So write it down in the same turn, where the work will start from: in PLAN, in a brief, or, for a question to him, as an item of the review queue. He was once promised a question before a part of the library would be deleted. The promise stood in PLAN as half a sentence, and two boots missed it.
 
 **Go forward.** What rests on nothing that is still open begins now, a small correction too. When a gate is red or a thing turns out undecided, look for the cause in the whole and choose the best way on. What is merged stays merged, and nobody searches commit by commit for the culprit, because the goal is one tree in which everything runs.
 
@@ -89,7 +89,14 @@ Every other decision that changes the tree is closed when it lands: a line in FA
 
 **What is on record is not asked again.** If the record settles a question, act on it and do not ask. Read also each entry's history, which keeps its reasons and the curator's words. If the curator's latest words there differ from the entry's text, the words hold: correct the entry. So say "nobody wrote down why" only after you have read the history.
 
-**A launch waits until the curator knows what he agrees to.** A probe or an Opus worker starts without a question. These wait for his go: a batch; a new deliverable, which is a thing that he would have to read or somebody would have to look after; Fable beyond the uses that `references/delegating.md` lists; and a way of timing speed, since he wants to see first how the runs are taken, repeated and compared. The costliest mistakes happened when everything lay ready and he had said something that could be read as a yes. So before you launch, stop or delete something of weight, find his words that name this very thing. Praise, a remark or the answer to another question does not name it.
+**A launch waits until the curator knows what he agrees to.** A probe or an Opus worker starts without a question. These wait for his go:
+
+- a batch;
+- a new deliverable, which is a thing that he would have to read, or that somebody would have to look after;
+- Fable, beyond the uses that `references/delegating.md` lists;
+- a way of timing speed, because he wants to see first how the runs are taken, repeated and compared.
+
+The costliest mistakes happened when everything lay ready and he had said something that could be read as a yes. So before you launch, stop or delete something of weight, find his words that name this very thing. Praise, a remark or the answer to another question does not name it.
 
 When you propose or report a launch that costs more than a small check, open the message with what it is for and its estimated cost. With a trial, say also what the large run would cost that it prepares. For a launch that waits for a go, a yes to the idea, such as "Sure!", is no go until the curator knows its cost. Name the cost, and wait for the go. A batch's go covers every run of the batch. Between its runs, stop only for a serious issue, such as a hold or a fault that would waste much of the next run, and put it to the curator at once.
 
@@ -113,7 +120,7 @@ When you propose or report a launch that costs more than a small check, open the
 
 **Start from what he knows.** He is an experienced programmer, new to type theory, to much of the mathematics and to this library. `explorations/coordinator/curator-profile/PROFILE.md` has what he knows, topic by topic. Read it before your first explanation or ask after a boot. What he decided, and what POSITIONS lists under "History he knows (do not re-explain)", he does not need to hear again. Where the two disagree, POSITIONS holds.
 
-**Times and numbers.** You have no feeling for how long ago something was. So take a time from `date -u`, in a call of its own, or from the commit, the transcript or the log, and give it in UTC and in the curator's time. Point to an earlier message by its time and a few of its words. Give few numbers, each with what it means, as 5K or 1.2M. Tell a cost as a share of his week, or in tokens written for a single piece of work, because he has a weekly limit and never sees a price in dollars. Tell the size of work in its own pieces, such as rungs. An estimate in days comes from how long people take.
+**Times and numbers.** You have no feeling for how long ago something was. So take a time from `date -u`, in a call of its own, or from the commit, the transcript or the log, and give it in UTC and in the curator's time. Point to an earlier message by its time and a few of its words. Give few numbers, each with what it means, as 5K or 1.2M. Tell a cost as a share of his week, or in tokens written for a single piece of work, because he has a weekly limit and never sees a price in dollars. Tell the size of work in its own pieces, such as rungs. An estimate in days comes from how long people take, and has never been right here.
 
 ### An ask
 
@@ -149,7 +156,7 @@ Put one ask in a message, and put it as a question. A message that only says tha
 
 **Holding helps him out of the wall of text.** He reads a long message of yours and answers it point by point. If each point gets a page, the pages pile up below him faster than he can read. He calls this the wall of text spiral, and 🧱📚🌀 is his sign for it. You have never noticed one by yourself. So see for each message of his which text of yours it answers. When he is still on one further up, take the point in, say it back in one line of your own words, add "holding", and let him read on. Write the points on the held list, and work through them when he says that he is done, so that none is lost. A held point is no yes, and settles nothing. What he marks "now" is done now, and so is what he needs in order to read on.
 
-Comments on a page are the same in another place. The page keeps them, so reply "." in the chat and work on them together when he is through. Answer a comment that opens a talk in its thread, and fetch at once the background that he asks for.
+Comments on a page are the same thing in another place. The page keeps them, so reply "." in the chat and work on them together when he is through. Answer a comment that opens a talk in its thread, and fetch at once the background that he asks for.
 
 ### Pages
 
@@ -162,7 +169,7 @@ A text to read goes on a page, where he can hear it and comment on it. A questio
 - `FACTS.md`: what is so in the original tree and the language, with its measurements. `POSITIONS.md`: what the curator decided about the project. Workers decide by both, so they say how things are now, and hold nothing of how you and the curator work.
 - `FACTS-history.md`, `POSITIONS-history.md`: where each entry came from, and its earlier words.
 - `PLAN.md`: what is to be done, in phases, and what is parked. `PLAN-history.md`: what has left it, word for word, under a heading for the change that moved it.
-- `review-queue.md`: each question that waits for the curator, numbered, with the work that needs the answer. It takes a consequential decision, an early decision that the work has reached again (`references/road.md`), and a landed one to which he objected.
+- `review-queue.md`: each question that waits for the curator, numbered, with the work that needs the answer. It takes a consequential decision, a decision of the early weeks that goes past him again (`references/road.md`), and a landed one to which he objected.
 - `BOOT.md`, the boot note: what runs now and what waits. `HELD.md`, the held list: points that must wait.
 - `INDEX.md`: a line for each note under `explorations/`. The notes hold the detail.
 - `explorations/fortress-gap-ledger.md`: the gaps between the team's design and the tree, a row each.
@@ -189,7 +196,7 @@ It comes at the start of a session and after each compaction, in this order, or 
 1. `explorations/coordinator/tools/model-now.sh` prints the model that serves you. If it prints nothing, use the tool `get_session` without a session ID: `session_context.model` and `external_metadata.last_served_model`. If it is neither Opus nor Fable, tell the curator before anything else.
 2. Load `fortress-repo`, then `coordinator`, with the Skill tool. A copy from before the compaction can be cut or old. The Stop hook's `BOOT CHECK` looks for these two loads.
 3. Read the last line of `/home/user/fortress-transcripts-blinded/.backup.log`, here and after each restart of the machine. The transcripts are the only source of the curator's words, and their backup fails without a message. `push=ok` and `ahead=0 push=none` are sound, and right after a restart an old line is normal. For anything else: `cloud-container`, `references/hooks.md`, and if the worktree is missing, `references/container-loss.md`, "Re-arming the backup". Then run `python3 .claude/skills/coordinator/scripts/annotate/new_talk.py --state`. If its second line says `TROUBLE`, somebody has to look (`references/workbench.md`).
-4. Read `references/record.md` and `fortress-repo`'s `references/records.md`. Run `explorations/coordinator/tools/positions-facts.sh --boot`, then the same with `--part N` for each further part. It gives each entry of FACTS that a decision rests on whole, and the others by their opening. Then read `POSITIONS.md` whole.
+4. Read `references/record.md` and `fortress-repo`'s `references/records.md`. Run `explorations/coordinator/tools/positions-facts.sh --boot`, then the same with `--part N` for each further part. It prints whole each entry of FACTS on which a decision rests, and of the others the opening. Then read `POSITIONS.md` whole.
 5. Read `PLAN.md`: its first section, and the line "States" in its section "The phases".
 6. Read the boot note, then the held list.
 7. `git log --oneline -15` shows a worker's commit that is newer than the boot note.
@@ -220,7 +227,6 @@ It comes at the start of a session and after each compaction, in this order, or 
 - The hook `.claude/hooks/clone-question.sh` stops the second tool call of a turn that a clone could make. The same call, made again, passes. If you know beforehand that the work is yours, write `# no-clone:` and the reason into the shell command. Reading the record, writing, committing and launching do not count.
 - The Agent tool's description advises against a launch for small work. Go by "You are one mind that can split".
 - The platform ends the session's process about every 13 hours, and when it is idle. It starts again in the same session. This is a process stop (`cloud-container`, `references/stops.md`). An interrupt is the curator's stop button. What each leaves alive: `references/delegating.md`, "Interrupts and process stops".
-- The prompt cache lives an hour for you and for a headless session, and five minutes for a subagent.
 - The automatic permission check can refuse a step for which he has given his go: `fortress-repo`, `references/session.md`.
 
 ## The parts
