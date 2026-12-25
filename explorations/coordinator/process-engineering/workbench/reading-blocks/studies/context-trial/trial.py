@@ -6,10 +6,13 @@ the curator did? README.md beside this file explains the trial.
   trial.py bring OUT SET                     the pieces for each text of a set, made once (pieces.py)
   trial.py ask OUT SET ARM[,ARM] [--effort low] [--limit 25] [--part 1/2]      the reading sessions; a stopped run goes on with the same command
   trial.py judge OUT SET ARM[,ARM...] ROUND  another session holds the questions of all arms against the curator's; it knows of no arm
+  trial.py ground OUT SET ROUND              did the pieces hold what the curator's question was about?
+  trial.py sound OUT SET ARM[,ARM...] ROUND  is a question that rests on a piece right by the piece and the text?
+  trial.py later OUT SET ARM[,ARM...] ROUND  did the curator come to raise it by themselves in the weeks after?
   trial.py count OUT SET ARM[,ARM...]        the numbers
 
 SET is test, dev or fresh. The arms: base, the text and the last five texts of the talk; past, with the pieces; other, with the pieces that
-belong to another text; talk, with more of the talk before; past-KIND+KIND, with some kinds of pieces alone; only, where the reader may speak
+belong to another text; talk, with more of the talk before (not run yet); past-KIND+KIND, with some kinds of pieces alone; only, where the reader may speak
 only from a piece; only-other, the same with the pieces of another text. OUT is outside the repository.
 STUDY names the folder of the study "way of working", whose moves are the keys."""
 import collections
@@ -110,7 +113,7 @@ class Trial:
         out['dev'] = dict(drawn={t: drew[t] for t in [t for t in d if month(t) > '2026-08'][:14]}, quiet=[t for t in q if month(t) > '2026-08'][:14])
         used |= set(out['dev']['drawn']) | set(out['dev']['quiet'])
         late = lambda S: [t for t in S if t not in used and M.text[t].ts >= after]
-        out['fresh'] = dict(drawn={t: drew[t] for t in late(d)[:fresh[0]]}, quiet=late(q + rest[max(0, tests - len(some)):])[:fresh[1]] if False else late(q)[:fresh[1]])
+        out['fresh'] = dict(drawn={t: drew[t] for t in late(d)[:fresh[0]]}, quiet=late(q)[:fresh[1]])
         out['natural'] = [sum(good(v[0].get('stood')) for v in by.values()), len(quiet)]
         save(self.out + '/sets.json', out)
         for k in ('test', 'dev', 'fresh'):
@@ -175,9 +178,7 @@ class Trial:
         if arm.startswith(('past', 'other', 'only')):
             have, donor = load('%s/pieces-%s.json' % (self.out, which)), t
             if 'other' in arm:
-                drawn, quiet = self.texts(which)
-                L = sorted([*drawn, *quiet], key=self.past.place.get)
-                donor = next((x for x in reversed(L[:L.index(t)]) if P.W.seconds(m.ts) - P.W.seconds(self.past.M.text[x].ts) > 2 * 86400), L[0])
+                donor = self.donor(which, t)
             found = have[donor]
             if '-' in arm and 'other' not in arm:
                 found = {k: v for k, v in found.items() if k in arm.split('-')[1].split('+')}
@@ -287,6 +288,110 @@ class Trial:
         save('%s/judged-%s-%s.json' % (self.out, which, turn), out)
         print('%d sessions, %d lost, $%.2f' % (len(jobs), lost, self.spent()))
 
+    def lines(self, names):
+        """A check of an answer that has a JSON list on each line, one for each of the names."""
+        def check(text):
+            got = {}
+            for x in text.split('\n'):
+                try:
+                    v = json.loads(x.strip().rstrip(','))
+                except ValueError:
+                    continue
+                if isinstance(v, list) and len(v) > 1:
+                    for k in (tuple(v[:2]), v[0]):
+                        if k in names:
+                            got[k] = v[1:] if k == v[0] else v[2:]
+                            break
+            missing = [n for n in names if n not in got]
+            return {names[k]: v for k, v in got.items()}, ['%s has no line' % (n,) for n in missing]
+        return check
+
+    def ground(self, which, turn='1', effort='medium', limit=40, size=8):
+        """Did the pieces hold what the curator's question was about? Each text stands there with its own pieces, and each second one once
+        more with those of another text; the judge isn't told."""
+        S = self.sessions(float(limit))
+        by, have = {v['no']: v for v in moves()}, load('%s/pieces-%s.json' % (self.out, which))
+        drawn, _ = self.texts(which)
+        rnd = random.Random(200 + int(turn))
+        L = [(t, True) for t in drawn] + [(t, False) for t in list(drawn)[::2]]
+        rnd.shuffle(L)
+        jobs = []
+        for k in range(0, len(L), int(size)):
+            some, names = [], {}
+            for n, (t, own) in enumerate(L[k:k + int(size)], 1):
+                shown, key = P.shown(have[t if own else self.donor(which, t)])
+                for a, kind in key.items():
+                    names['T%d' % n, a] = (t, own, kind)
+                some.append('## Text T%d\n\nThe coordinator\'s text, shortened: "%s"\n\nThe curator then:\n%s\n\nThe pieces:\n\n%s' % (n, self.names(P.cut(P.clean(self.past.M.text[t].text), 1200)), '\n'.join('- "%s" (%s; what they had seen: %s)' % (by[x]['words'], by[x]['asks'], by[x]['saw']) for x in drawn[t]), shown))
+            jobs.append(Job('ground%s:%s:%d' % (turn, which, k // int(size)), (MODEL, effort), ask_text('ground.md', text='\n\n'.join(some)), self.lines(names)))
+        out = [[t, own, kind, *v] for got in S.ask(jobs) for (t, own, kind), v in (got or {}).items()]
+        save('%s/ground-%s-%s.json' % (self.out, which, turn), out)
+        print('%d sessions, $%.2f' % (len(jobs), self.spent()))
+
+    def sound(self, which, arms, turn='1', effort='medium', limit=40):
+        """Is a question that rests on a piece right by what the piece and the text say? The judge knows neither the arm nor the curator's answer."""
+        S = self.sessions(float(limit))
+        have = load('%s/pieces-%s.json' % (self.out, which))
+        by = collections.defaultdict(list)
+        for arm in arms.split(','):
+            for t, v in self.said(which, *arm.split('@')).items():
+                for n, q in enumerate(v['questions']):
+                    if q['on'] in P.Moment.KINDS:
+                        by[t, 'other' in arm].append((arm, n, q))
+        L, rnd = sorted(by.items(), key=lambda x: x[0]), random.Random(300 + int(turn))
+        rnd.shuffle(L)
+        jobs, number = [], 0
+        for k in range(0, len(L), 8):
+            some, names = [], {}
+            for (t, other), Q in L[k:k + 8]:
+                lines, found = [], have[self.donor(which, t) if other else t]
+                for arm, n, q in Q:
+                    number += 1
+                    names['q%d' % number] = (arm, t, n)
+                    lines.append('- q%d: %s (at the words "%s"; it rests on: %s)' % (number, q['question'], q.get('sign') or '', P.Moment.HEAD[q['on']]))
+                some.append('## A text\n\nWhat had been said before:\n%s\n\nThe text: "%s"\n\nThe pieces that the questions rest on:\n\n%s\n\nThe questions:\n%s' % (
+                    self.before(self.past.at(t)), self.names(P.cut(P.clean(self.past.M.text[t].text), 5000)), '\n\n'.join('%s\n%s' % (P.Moment.HEAD[k], self.names('\n'.join(v))) for k, v in found.items() if k in {q['on'] for _, _, q in Q}), '\n'.join(lines)))
+            jobs.append(Job('sound%s:%s:%d' % (turn, which, k // 8), (MODEL, effort), ask_text('sound.md', text='\n\n'.join(some)), self.lines(names)))
+        out = [[arm, t, n, *v] for got in S.ask(jobs) for (arm, t, n), v in (got or {}).items()]
+        save('%s/sound-%s-%s.json' % (self.out, which, turn), out)
+        print('%d questions, %d sessions, $%.2f' % (number, len(jobs), self.spent()))
+
+    def later(self, which, arms, turn='1', effort='medium', limit=40, days=21, size=14):
+        """Did the curator come to raise the question by themselves within some weeks? A script looks for their words that match it."""
+        S, T, M = self.sessions(float(limit)), self.past, self.past.M
+        entries = []
+        for arm in arms.split(','):
+            for t, v in self.said(which, *arm.split('@')).items():
+                m = T.at(t)
+                end = m.k + next((n for n, x in enumerate(T.L[m.k:]) if P.W.seconds(x.ts) - P.W.seconds(m.ts) > int(days) * 86400), len(T.L) - m.k)
+                for n, q in enumerate(v['questions']):
+                    words = ' '.join(str(q.get(x) or '') for x in ('question', 'shows', 'sign'))
+                    query = {w: m.idf(w) for w in P.bag(words) if m.idf(w) > 2}
+                    found = []
+                    for i in {i for w in query for i in T.holding.get(w, ())}:
+                        k = T.place[bare(i)]
+                        if m.k < k < end and M.who(i) == 'curator':
+                            found.append((m.score([query], T.said(i)[2]), k, T.said(i)[0]))
+                    first = [(k, P.cut(P.clean(T.L[k].text), 500)) for k in range(m.k + 1, min(end, m.k + 8)) if T.L[k].who == 'curator'][:2]
+                    best = sorted((k, P.cut(w, 260)) for s, k, w in sorted(found, reverse=True)[:9] if s > 5 and k not in {x[0] for x in first})
+                    lines = ['- %s: "%s"' % (P.ago(m.ts, T.L[k].ts).replace('before', 'after'), self.names(w)) for k, w in first + best]
+                    entries.append(((arm, t, n), 'The question: %s (at the words "%s")\nThe curator\'s words after it:\n%s' % (q['question'], q.get('sign') or '', '\n'.join(lines))))
+        random.Random(400 + int(turn)).shuffle(entries)
+        jobs = []
+        for k in range(0, len(entries), int(size)):
+            names = {'q%d' % (k + n): x[0] for n, x in enumerate(entries[k:k + int(size)], 1)}
+            jobs.append(Job('later%s:%s:%s:%d' % (turn, which, arms.replace(',', '+'), k // int(size)), (MODEL, effort), ask_text('later.md', text='\n\n'.join('## q%d\n\n%s' % (k + n, x[1]) for n, x in enumerate(entries[k:k + int(size)], 1))), self.lines(names)))
+        out = [[arm, t, n, *v] for got in S.ask(jobs) for (arm, t, n), v in (got or {}).items()]
+        save('%s/later-%s-%s.json' % (self.out, which, turn), out)
+        print('%d questions, %d sessions, $%.2f' % (len(entries), len(jobs), self.spent()))
+
+    def donor(self, which, t):
+        """The text whose pieces another one gets in the arms "other": the last of the set that lies two days or more before it, so that nothing later comes in."""
+        drawn, quiet = self.texts(which)
+        L = sorted([*drawn, *quiet], key=self.past.place.get)
+        ts = lambda x: self.past.M.text[x].ts
+        return next((x for x in reversed(L[:L.index(t)]) if P.W.seconds(ts(t)) - P.W.seconds(ts(x)) > 2 * 86400), L[0])
+
     # ---- the numbers ----
 
     def table(self, which, arms, turns=('1', '2')):
@@ -324,7 +429,7 @@ def count(T, which, arms):
 
 
 def main(step='', out='', *more):
-    if step not in ('sets', 'bring', 'ask', 'judge', 'count'):
+    if step not in ('sets', 'bring', 'ask', 'judge', 'ground', 'sound', 'later', 'count'):
         sys.exit(__doc__)
     o = {more[k][2:]: more[k + 1] for k in range(len(more)) if more[k].startswith('--')}
     plain = [x for k, x in enumerate(more) if not x.startswith('--') and not (k and more[k - 1].startswith('--'))]
