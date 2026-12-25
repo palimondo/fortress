@@ -74,3 +74,4 @@
 {"id": "dffd9905-7dd7", "file": "explorations/coordinator/batch-roles/rung-patch.md", "version": "851d6f10db99", "how": "read"}
 {"id": "9a696f7c-45be", "file": "explorations/coordinator/tools/positions-facts.sh", "version": "5a7d4eb712d2", "how": "searched", "part": "4-5", "words": "positions-facts.sh"}
 {"id": "c8123fc6-980b", "file": ".claude/skills/fortress-repo/references/revival-changes.md", "at": "$c", "how": "read", "part": "part"}
+{"id": "f04a9c28-71b1", "file": "explorations/coordinator/tools/record-clarity/record-clarity.js", "version": "0a53bffb7da4", "how": "read", "part": "1-20, filtered"}
