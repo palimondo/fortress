@@ -18,16 +18,16 @@ Four steps, each a commit of its own on `wip/rung-owed-tests-and-api-tool`, base
 **What changed.** `ProjectFortress/src/com/sun/fortress/nodes_util/ApiMaker.java`:
 
 - The constructor reads the component's other exported apis, and those that they comprise, from the path that a compile of the file has (`readElsewhere`; `Shell.java`, one line, gives it the path). The tool only parses, as before.
-- A trait, an object, a type alias or a variable that one of them declares by name is left out. A function is left out where one of them has its name, its static parameters and its parameter types (`isElsewhere`). The types are compared by `ExportChecker.equalTypes`, the public function that the export check itself uses; the export check is not touched. An overload that no other api declares stays.
-- A type that is left out can still be named by a declaration that stays. The written api then imports it, `import AmPart.{ Held, Pin }`, or it would name an undefined type (`importsFromElsewhere`).
+- A trait, an object, a type alias or a variable that one of them declares by name is left out. A function is left out where one of them has its name, its static parameters and its parameter types (`isElsewhere`). The types are compared by `ExportChecker.equalTypes`, the public function that the export check itself uses, after each alias of the component has given way to its type and each name that an import gives to a type's own (`OneName`); the export check is not touched. A parameter without a type takes the exported declaration's, a function's or an arrow variable's. An overload that no other api declares stays.
+- What is left out can still be named by a declaration that stays: a type anywhere, a variable, a function or an operator in a contract. The written api then imports it, `import AmPart.{ Held, Pin }`, or it would hold an undefined name (`importsFromElsewhere`). `FortressAstToConcrete.forImportNamesOnly` writes an import without a line break before its dot, and a lone operator in braces, since the parser refuses the other forms.
 - An exported api that has no source is an error, and the message names it: the tool cannot tell what it declares.
 - A type alias at top level, at which the tool died before, is written, or left out where another exported api declares it (`forTypeAlias`).
 
 **What programs see beyond `run`.** A definition that is left out needs no written type any more, so `run() = do ... end` no longer stops the tool with 'The return type of run is required'.
 
-**The specification.** `Specification/preliminaries/overview.tex`, "Automatic Generation of APIs", has the Working Draft's sentence again, word for word. Appendix I, `revival-environment` (`Specification/appendices/changes.tex`), loses the sentence among "The changed sentences", counts 67 sentences that stand and 24 that are changed, no longer says that the api "also declares the definitions that another exported API declares", and says that the api imports a type that it names from there. `decision-record.md` beside this file has the two texts. `./ant genSource && ./ant tex` in `Specification/fortress`: both `BUILD SUCCESSFUL`, and the count of wrong references in the log is 0. `spec2html.py --try overview`: `unknown 0`. The published pages under `docs/` are not made again.
+**The specification.** `Specification/preliminaries/overview.tex`, "Automatic Generation of APIs", has the Working Draft's sentence again, word for word. Appendix I, `revival-environment` (`Specification/appendices/changes.tex`), loses the sentence among "The changed sentences", counts 67 sentences that stand and 24 that are changed, no longer says that the api "also declares the definitions that another exported API declares", and says that the api imports a type, a variable or a function that it names from there. `decision-record.md` beside this file has the two texts. `./ant genSource && ./ant tex` in `Specification/fortress`: both `BUILD SUCCESSFUL`, and the count of wrong references in the log is 0. `spec2html.py --try overview`: `unknown 0`. The published pages under `docs/` are not made again.
 
-**The test:** `nodes_util/ApiMakerJUTest.java`, three methods. No Fortress program can observe the tool, so it is a JUnit class of the misc track. It writes a component, runs the tool, compares the whole written api, and has `fortress typecheck` take the component with it.
+**The test:** `nodes_util/ApiMakerJUTest.java`, five methods, two of them and four functions of a third from the skeptic's repairs (`SKEPTIC.md`, whose runs are of the last code; those below are of `cfa802dd4a`). No Fortress program can observe the tool, so it is a JUnit class of the misc track. It writes a component, runs the tool, compares the whole written api, and has `fortress typecheck` take the component with it.
 
 - Failing run, before the change, `FORTRESS_THREADS=4 ant testOnly -DtestPattern=ApiMakerJUTest`. The line echoed before it: "Expected failure: ApiMakerJUTest, 3 tests: testRunOfExecutable's written api also holds 'run(): ()'; testDeclarationsOfOtherApis dies in the tool, 'does not support visiting values', at the type alias; testAnExportedApiThatIsMissing gets exit code 0".
 
@@ -87,7 +87,7 @@ They stand in the list in its order.
 ## Decisions
 
 - **What "declared in other APIs" compares.** Taken: what the export check compares, on parsed trees. Not taken: names alone, which would drop an overload that nobody else declares, as `half(x: String)` beside an exported `half(x: ZZ32)`; and the checker's own phases, which refuse a component whose own api does not exist yet, the very case of the tool. What decided it: the export rule, and the tool's use.
-- **The import.** Taken: the written api imports a type that it names and that another exported api declares. Not taken: to leave the name undefined. The Working Draft says nothing of it, and without it the change would have written apis that no longer stand alone. It imports only what is named, since an import of an api that a component of another name implements cannot be linked (R-320).
+- **The import.** Taken: the written api imports what it names and another exported api declares. Not taken: to leave the name undefined. The Working Draft says nothing of it, and without it the change would have written apis that no longer stand alone. It imports only what is named, since an import of an api that a component of another name implements cannot be linked (R-320).
 - **A missing api is an error.** Not taken: to go on without it, which writes an api that the compiler can then refuse, with no word why.
 - **An untyped parameter** of the component matches any type of the exported declaration at its place, since the component takes its type from there (R-405).
 - **The second test of step 2 states today's refusal** and no rule, since the record leaves the way open.
@@ -100,12 +100,14 @@ The two of step 1, both corrected (above). I know of no other: `grep -rn 'apitoo
 
 ## Defects found
 
-Of the 2,439 written apis, `fortress parse` refuses 79. The old tool wrote the same declarations, so none is new. Rows in `record.md`:
+Of the 2,439 written apis, `fortress parse` refuses 79, and 78 since the skeptic's repair of the printer. The old tool wrote the same declarations, so none is new. Rows in `record.md`:
 
 - NEW-F-1: the tool dies at a dimension, unit, property or test declaration.
 - NEW-F-2: the printer has no case for a type alias in a where clause and for a boolean literal in a contract.
 - NEW-F-3: the printer writes enclosing, subscripting and postfix operators, and an operator in an import's except list, in forms that the parser refuses.
 - NEW-F-4: the tool copies `var` on an object's value parameter.
+- NEW-F-5 to NEW-F-8, found by the skeptic: the written api loses a variable's mutability, a static parameter's variance, an import's `java` and a tuple's parentheses.
+- NEW-F-9 and NEW-F-10, found by the skeptic, each with an expected failure: the checker stops at an api's contract that applies a function, and a generic method beside a varargs one of its name dies compiled.
 
 The type alias at top level is repaired and asserted in `ApiMakerJUTest`.
 
