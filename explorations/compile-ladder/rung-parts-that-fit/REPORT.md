@@ -108,10 +108,11 @@ The probe's are in `facts-fields/REPORT.md`, section 4. Two of them the curator 
    - a program of the other library (`testAnotherBuildAndAnotherLibrary`).
 
    And one that is not refused, but ends before its first statement. Where a numeral stands in an imported component at a type whose coercion raises, the exception comes before `run`. A `try` around the call printed "started", "raises", "caught" on the base build and does under walk. It now prints "raises", and the program ends with the exception (observed). In the program's own component this is decided and tested (P-176; `NumeralCoercionRaisesCompiled`), and for an imported component it was so until climb batch 44.
-2. **A step that counted on empty caches.** Three, and all are mended:
+2. **A step that counted on empty caches.** Four, and all are mended, the last by the skeptic:
    - `ComponentStoreJUTest.testACheckWithASwitchTurnedDoesItsWork` counted the trees in the folder; the patch makes it forget them first.
    - The gate's class check reads every jar that `bytecode_cache/` names; `library-build.sh` takes the names of older code away before it.
    - The store's sweep counted on it that no linked program outlives its build: mend 2 above.
+   - `seed-worktree.sh` took a base build for whole where its library jars were there. After an `ant compileAll` that changed the compiler they are there and another build's. It looks now by whose build they were made.
 
    I read the other scripts for it. `suite-compiled/run.sh`, `checker-count/run.sh`, `mg-compiled.sh`, `expected-failures.sh`, `count-run.sh`, `tree-check/run.sh`, `atomic-runs.sh`, `distance/run.sh`, `byte-oracle/oracle.sh` and `old-fortress.sh` ask the compiler, or start from a folder of their own.
 3. **How much the two folders hold,** in MB:
