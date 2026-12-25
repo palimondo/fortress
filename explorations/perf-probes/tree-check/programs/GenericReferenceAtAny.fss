@@ -1,0 +1,10 @@
+(* A reference to a generic function where no arrow type is expected. *)
+component GenericReferenceAtAny
+export Executable
+
+trait Box[\T\] end
+p(x: Any): () = println("p")
+count[\F extends Object\](b: Box[\F\]): ZZ32 = 3
+run(): () = p(count)
+
+end
