@@ -1,4 +1,4 @@
-{"lens": "files", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-2e1954d8-e96b", "on": {"conversation": "open"}, "by": "lenses.py@db5110c7c5", "made": "2026-12-25T00:27Z"}
+{"lens": "files", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-2e1954d8-e96b", "on": {"conversation": "aba74656faa1"}, "by": "lenses.py@b21dec990c", "made": "2026-12-25T09:30Z"}
 {"id": "b9ab2d32-d16a", "timestamp": "2026-12-25T00:23:32.084Z", "file": ".claude/skills/coordinator/SKILL.md", "version": "6da7c2c66c5e", "how": "given"}
 {"id": "b9ab2d32-d16a", "timestamp": "2026-12-25T00:23:32.084Z", "file": ".claude/skills/fortress-repo/SKILL.md", "version": "5300dfc46bf7", "how": "given"}
 {"id": "b9ab2d32-d16a", "timestamp": "2026-12-25T00:23:32.084Z", "file": ".claude/skills/anthropic-skills:skill-creator/SKILL.md", "how": "given"}
@@ -221,3 +221,4 @@
 {"id": "2b2aba39-8532", "file": "/tmp/claude-0/s/942566632896/scratchpad/studies/mistakes.log", "how": "read", "part": "last 1"}
 {"id": "d9005a61-00ee", "file": "/tmp/claude-0/s/942566632896/scratchpad/studies/agreements.log", "how": "read", "part": "last 1"}
 {"id": "d9005a61-00ee", "file": "/tmp/claude-0/s/942566632896/scratchpad/studies/mistakes.log", "how": "read", "part": "last 1"}
+{"id": "a7ee9041-eddf", "file": "/tmp/claude-0/s/942566632896/scratchpad/studies/mistakes.log", "how": "read", "part": "last 2, filtered"}
