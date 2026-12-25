@@ -1,0 +1,5 @@
+# The library's functions whose if with a generator answers one of two object types run compiled under the one library's selection: the place of a pair in a grid, and the order of two extents.
+tests=OneLibraryUnionResult
+link
+run
+run_out_contains=PASS
