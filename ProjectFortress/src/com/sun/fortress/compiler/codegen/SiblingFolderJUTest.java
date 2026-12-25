@@ -20,6 +20,9 @@ public class SiblingFolderJUTest extends TestCaseWrapper {
 
     private static final String COMPONENT = "SiblingFolder";
 
+    /** The start of a folder's name, with the signs that part the names in a name made of several (Naming.withoutFolders). */
+    private static final String OWN = "SiblingFolderJUTest,{}-";
+
     private static final String SOURCE =
         "component " + COMPONENT + "\n" +
         "export Executable\n" +
@@ -59,7 +62,7 @@ public class SiblingFolderJUTest extends TestCaseWrapper {
     public void testAFolderBesideTheTreeWithItsNameAtTheStart() throws Throwable {
         com.sun.fortress.Shell.useCompilerLibraries();
         String tree = new File(ProjectProperties.FORTRESS_AUTOHOME).getCanonicalPath();
-        String own = "SiblingFolderJUTest-" + System.nanoTime();
+        String own = OWN + System.nanoTime();
         Map<String, String> inside = compiledIn(new File(tree + "/ProjectFortress/" + own));
         Map<String, String> beside = compiledIn(new File(tree + "-" + own));
         assertEquals("the files of the jar", inside.keySet().toString(), beside.keySet().toString());
@@ -101,8 +104,8 @@ public class SiblingFolderJUTest extends TestCaseWrapper {
             assertEquals("the trees of the program", 1, trees.length);
             String tree = Files.readString(trees[0].toPath());
             assertTrue("the place " + place + " in the tree", tree.contains("@\"" + place));
-            // A declaration's own name holds the place, with another sign between its folders.
-            return tree.replace(place, "FOLDER/").replace(place.replace("$TREE", "_").replace('/', '|'), "FOLDER|");
+            // A declaration's own name holds the place, as NodeFactory.uaName writes it.
+            return tree.replace(place, "FOLDER/").replace(place.replace("$TREE", "_").replaceAll("[/,{}]", "|"), "FOLDER|");
         } finally {
             for (File f : cache.listFiles((d, name) -> name.startsWith(WALKED + "-"))) f.delete();
             src.delete();
@@ -112,7 +115,7 @@ public class SiblingFolderJUTest extends TestCaseWrapper {
 
     public void testTheNamesThatWalkGivesHoldNoFolder() throws Throwable {
         String tree = new File(ProjectProperties.FORTRESS_AUTOHOME).getCanonicalPath();
-        String own = "SiblingFolderJUTest-" + System.nanoTime();
+        String own = OWN + System.nanoTime();
         String inside = walkedIn(new File(tree + "/ProjectFortress/" + own), "$TREE/ProjectFortress/" + own + "/");
         String beside = walkedIn(new File(tree + "-" + own), tree + "-" + own + "/");
         for (String kind : new String[] { "*tuple_", "*underscore_", "*objectexpr_" })

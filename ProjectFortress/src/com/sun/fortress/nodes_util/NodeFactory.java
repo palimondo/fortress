@@ -439,10 +439,10 @@ public class NodeFactory {
                           body);
     }
 
+    /* A folder's end is a bar, and so is a sign in its name that parts the names in a name made of several
+     * (Naming.withoutFolders). */
     private static String uaName(String tag, Span span ) {
-        String s = terseSpan(span);
-        s = s.replace("/", "|");
-        return s;
+        return terseSpan(span).replaceAll("[/,{}]", "|");
     }
 
     /**

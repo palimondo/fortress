@@ -17,7 +17,6 @@ import java.util.LinkedList;
 import com.sun.fortress.nodes.Id;
 import com.sun.fortress.nodes.ObjectExpr;
 import com.sun.fortress.nodes.VarDecl;
-import com.sun.fortress.runtimeSystem.Naming;
 import com.sun.fortress.useful.HasAt;
 
 public class WellKnownNames {
@@ -41,7 +40,7 @@ public class WellKnownNames {
     
     private static String _compilerLibrary = "CompilerLibrary";
     private static String _compilerAlgebra = "CompilerAlgebra";
-    private static String _compilerBuiltin = Naming.COMPILER_BUILTIN;
+    private static String _compilerBuiltin = com.sun.fortress.runtimeSystem.Naming.COMPILER_BUILTIN;
     private static String _fortressLibrary = "FortressLibrary";
     private static String _fortressBuiltin = "FortressBuiltin";
     private static String _anyTypeLibrary = "AnyType";
@@ -170,7 +169,8 @@ public class WellKnownNames {
 
     /** Where a node stands, for a name: its file without the folder, the line and the column. */
     private static String place(HasAt x) {
-        return Naming.withoutFolders(x.at().replace('/', '|'));
+        String at = x.at();
+        return at.substring(at.lastIndexOf('/') + 1);
     }
 
 }
