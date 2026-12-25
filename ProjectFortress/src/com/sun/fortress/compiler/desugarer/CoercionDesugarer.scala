@@ -198,18 +198,20 @@ class CoercionDesugarer extends Walker {
   protected def desugarUnionCoercion(coercion: UnionCoercionInvocation, e: Expr): Expr = {
     val SUnionCoercionInvocation(SExprInfo(span, _, _), toType, _, fromTypes, fromCoercions) = coercion
 
+    val parts = constituents(fromTypes, fromCoercions)
+
     def holdsNumeralType(t: Type): Boolean = t match {
       case STupleType(_, es, _, _) => es.exists(holdsNumeralType)
       case _ => Types.isNumeralType(t)
     }
-    if (fromTypes.exists(holdsNumeralType))
+    if (parts.exists(p => holdsNumeralType(p._1)))
       throw new CompilerError(span, "Can't convert a value of one of several numerals' own types yet: " + getType(e).get)
 
     // A fresh Id for the bound name of the typecase.
     val boundVarName = naming.makeId
 
     // Create the clauses, one for each constituent type of the union.
-    val clauses = (fromTypes, fromCoercions).zipped.map {
+    val clauses = parts.map {
 
       // Subtype, so no coercion.
       case (t, None) =>
@@ -227,5 +229,19 @@ class CoercionDesugarer extends Walker {
               clauses,
               None)
   }
+
+  /**
+   * The constituents of a union with their coercions, those of a union among
+   * them in its place, but Bottom, the type of a throw and an exit, which give
+   * no value.
+   */
+  private def constituents(types: List[Type], coercions: List[Option[CoercionInvocation]])
+                           : List[(Type, Option[CoercionInvocation])] =
+    types.zip(coercions).flatMap {
+      case (_: BottomType, _) => Nil
+      case (_, Some(SUnionCoercionInvocation(_, _, _, ts, cs))) => constituents(ts, cs)
+      case (SUnionType(_, ts), None) => constituents(ts, ts.map(_ => None))
+      case part => List(part)
+    }
 
 }
