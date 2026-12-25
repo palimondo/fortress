@@ -1,0 +1,12 @@
+component HelperStringRope
+export Executable
+
+length(s: String): ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleConcatenate.nativeStrlen")
+
+run(): () = do
+    s: String = "aaaaaaaaaa"
+    println(length(s))
+    println(length(s || s || s || s))
+  end
+
+end
