@@ -1,0 +1,9 @@
+(* Under walk, a declaration bound to a helper can declare a result of a wider type than the helper gives, as on the compiled path. *)
+component XXXNativeHelperWiderResultWalk
+export Executable
+
+neg(x: ZZ32): Number = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intNeg")
+
+run(): () = assert(neg(5), -5, "neg(5)")
+
+end
