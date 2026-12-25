@@ -151,7 +151,7 @@ The curator's worry that the additions above were exemptions in place of sharper
 
 - `SKILL.md`, "Before you build around a thing": the condition on a consequential removal is struck. "What matters reaches the curator before it lands" holds for a removal too, and a thing that a decision of his keeps has a reason. In "An ask", the cut stays, since the sentence repeated this passage.
 - `references/delegating.md`, "Stopped work goes on": what his stop button hit is told, as a clause of the resuming. What he stops in words stays stopped by `SKILL.md`, "When he reads back".
-- `references/delegating.md`, "Which tier runs what": the lowered effort of a run is part of what he agrees to, which ties it to `SKILL.md`, "A launch waits". The step in `references/batch.md` is struck.
+- `references/delegating.md`, "Which tier runs what": he hears of a lowered effort before he gives his go, which ties it to `SKILL.md`, "A launch waits". Worded so after a reader's flag, the same day: "part of what he agrees to" could mean that he had agreed already. The step in `references/batch.md` is struck.
 - `references/delegating.md`: the update of a document is struck ("The brief keeps the job" says it), the token spend ("An estimate tells you when to look"), and the report that was not written ("look at the commit and not only at the message").
 - `references/record.md`, "The pass", step 2: a replaced decision is struck. `SKILL.md`, "A premise that he corrects", has it.
 
