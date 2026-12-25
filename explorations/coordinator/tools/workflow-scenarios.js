@@ -160,9 +160,11 @@ const REPAIR_RECORD = 'explorations/compile-ladder/climb-batch-x/REPAIR-review.m
 const TESTS_ONLY = [STUB_TEST, 'ProjectFortress/compiler_tests/XXXStub.fss', REPAIR_RECORD]
 const CODE = TESTS_ONLY.concat(['ProjectFortress/src/com/sun/fortress/scala_src/typechecker/Stub.scala'])
 const isTest = (p) => /^ProjectFortress\/([A-Za-z_]+_tests|tests|test_library)\//.test(p)
-// A repair on the merged tree: what tests-reached.py says of its paths is made from its runs, unless a scenario gives it.
+// A repair on the merged tree: what tests-reached.py says of its paths is made from its runs, unless a scenario gives it. As the
+// tool does, it names each path that is no test file as well, once a test file has changed.
 const repairStub = (paths, runs, answered, extra) => () => Object.assign({ slug: 'm', landed: true, stopped: false, filesChanged: [], recordedFailure: 'r', decisions: [], summary: 'stub', pointsReached: [], forCurator: [], curatorItems: [], headBefore: 'a', headAfter: 'b', pathsChanged: paths, testRuns: runs, answered: answered || [], countChanges: [], rowsOwed: [], holdsSettled: [],
-  reached: paths.filter(isTest).map(p => 'FILE\t' + p + '\tchanged\t1').concat(runs.filter(r => /^(walk|compiled|step7)$/.test(r.how)).map(r => r.how + '\t' + r.test + '\tchanged')) }, extra || {})
+  reached: paths.filter(isTest).map(p => 'FILE\t' + p + '\tchanged\t1').concat(runs.filter(r => /^(walk|compiled|step7)$/.test(r.how)).map(r => r.how + '\t' + r.test + '\tchanged'))
+    .concat(paths.some(isTest) ? paths.filter(p => !isTest(p) && !p.startsWith('explorations/')).map(p => 'NOT-A-TEST\t' + p + '\tno test file') : []) }, extra || {})
 const review = (x) => () => Object.assign({ approved: true, blockingCode: [], routed: [], fixed: [], fixesChecked: [], respelled: [], pathsOutsideExplorations: [], pointsReached: [], forCurator: [], curatorItems: [], summary: 's' }, x)
 const codeFinding = { review: review({ approved: false, blockingCode: ['stub code finding'] }), 'judge:review': () => ({ decision: 'repair', forCurator: [], instructions: ['1. fix'], ruling: 'r', kind: 'review', summary: 's' }) }
 const red = (lines) => () => gateStub({ green: false, failing: lines || ['XXXStub.test: stub'] })()
@@ -183,6 +185,7 @@ const ONE_TEST_RUNS = [{ how: 'walk', test: ONE_TEST, verdict: 'pass', lines: 'O
 // A ruling that lets the named steps stand, and says of the others that they run again.
 const STEPS = ['testFast', 'testSystem', 'testSpecData', 'atomic', 'suite-compiled', 'distance', 'from-nothing', 'count-run', 'microgpt-compiled', 'demos']
 const ruled = (stand, x) => judge('repair', Object.assign({ gateAgain: STEPS.map(step => stand.includes(step) ? { step, again: false, why: 'walk runs no code generator' } : { step, again: true, why: 'it runs the changed class' }) }, x || {}))
+const LONELY = 'ProjectFortress/test_library/Lonely.fss'
 const ON_WALK = ['testSystem', 'testSpecData', 'demos']
 const CODEGEN = ['ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java', 'explorations/compile-ladder/climb-batch-x/REPAIR-gate.md']
 const WALK_CODE = ['ProjectFortress/src/com/sun/fortress/interpreter/evaluator/Evaluator.java']
@@ -213,7 +216,7 @@ const SCEN = [
     promptHas: { gate: ['never two at once', 'gate-beside.sh', 'Last, that nobody changed the code under you', 'export BATCH=0 BASE=BASE BASE_BUILD=' + BASE_BUILD + ' GATE=gate LEAVING=tests/FixtureLeaves.fss'],
       review: ['## What the record\'s writer returned', 'List each such line in `respelled`', 'landing-check $BASE', 'You are the first to read the changes together'],
       commit: ['return each program in `candidatesRouted`', 'has to run with nothing beside it', ' TESTED=abc9999',  'git push --atomic origin main main:claude/worker-brief-fable-vnnuv8 main:blinded-fable', 'The push is not held.'],
-      gather: ['ant compileAll', 'that row gets its number now'],
+      gather: ['ant compileAll', 'that row gets its number now', 'tools/expected-failures.sh'],
       record: ['goes in twice', 'ledger.py close N --commit', 'under "Left for the coordinator"', 'grep -n -w -E "R-($N)" explorations/coordinator/PLAN.md explorations/coordinator/review-queue.md', 'A value that walk prints.', '**The gate runs beside you on this same tree,**', '## What the gather returned'],
       ['skeptic:' + R(0)]: ['You attack rung', 'run `fortress typecheck` on it once', 'What the worker returned'],
       ['rung:' + R(0)]: ['Expected failure:', 'Why the first.', 'If it warns that the build is the base\'s'] } },
@@ -397,6 +400,12 @@ const SCEN = [
     after: 'gather, gate, record, review, judge:gate, repair:gate, gate2, commit', landed: true, logHas: 'the whole gate runs again: no passing run answers two', promptLacks: { gate2: ['# stands\t'] } },
   { name: 'J10 as J1, the first gate could not run beside the review\'s repair: the whole gate', over: Object.assign({}, codeFinding, { gate: () => gateStub({ green: false, stopped: true })(), 'judge:review': ruled(ON_WALK), 'repair:review': repairStub(CODEGEN, []) }),
     after: 'gather, gate, record, review, judge:review, repair:review, gate:after-review, commit', landed: true, promptLacks: { 'gate:after-review': ['# stands\t'] } },
+  { name: 'J11 as J1, the repair adds a test file that no test reaches: the suites that read test files run again beside the rest, and what else runs under walk stands', over: { gate: red(), 'judge:gate': ruled(ON_WALK), 'repair:gate': repairStub(CODEGEN.concat([LONELY]), [], [], { reached: ['FILE\t' + LONELY + '\tchanged\t0', 'NOT-A-TEST\t' + CODEGEN[0] + '\tno test file', 'NO-RUN\t' + LONELY + '\tno test reaches it'] }) },
+    after: 'gather, gate, record, review, judge:gate, repair:gate, gate2, commit', landed: true, logHas: 'no answer of tests-reached.py on ' + LONELY, promptHas: { gate2: [stands('testSpecData', 'gate'), stands('demos', 'gate')] }, promptLacks: { gate2: [stands('testSystem', 'gate')] } },
+  { name: 'J12 a repair of a test and of the specification, which no step of the gate reads: nothing else runs', over: { gate: red(), 'judge:gate': gateRepair, 'repair:gate': repairStub([ONE_TEST].concat(SPEC_ONLY), ONE_TEST_RUNS, [{ line: 1, test: ONE_TEST }]) },
+    after: 'gather, gate, record, review, judge:gate, repair:gate, commit', landed: true, step1a: true },
+  { name: 'J13 as J12, tests-reached.py names a source that the repair left out of its paths: a gate runs', over: { gate: red(), 'judge:gate': ruled(ON_WALK), 'repair:gate': repairStub([ONE_TEST], ONE_TEST_RUNS, [{ line: 1, test: ONE_TEST }], { reached: ['FILE\t' + ONE_TEST + '\tchanged\t2', 'NOT-A-TEST\t' + CODEGEN[0] + '\tno test file'] }) },
+    after: 'gather, gate, record, review, judge:gate, repair:gate, gate2, commit', landed: true, step1a: true, logHas: 'it changed what the gate reads and is no test file: ' + CODEGEN[0], promptHas: { gate2: [stands('testSystem', 'gate')] } },
   { name: 'A11 the review repair returns nothing three times: lands, its finding listed', over: Object.assign({}, codeFinding, { 'repair:review': nul }),
     after: 'gather, gate, record, review, judge:review, repair:review, repair:review:attempt2, repair:review:attempt3, gate:after-review, commit', landed: true, items: ['review-unrepaired.1'] },
   { name: 'A13 the review returns nothing three times: lands on its gate, listed', over: { review: nul },

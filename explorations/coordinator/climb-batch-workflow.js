@@ -1173,8 +1173,9 @@ const OUTSIDE = LIST('every path that git diff --name-only <headBefore> <headAft
 const GATHER_SCHEMA = OF({
   headBefore: TEXT('the hash that tmp/gather/head-before-batch-' + BATCH + ' holds'), head: TEXT('HEAD when you finish'),
   commits: LIST_OF('', { rung: TEXT(), hash: TEXT(), files: LIST('') }, ['rung', 'hash']), applyOrder: TEXT('the order of the rungs, and what decided it'),
-  conflicts: LIST('each hunk that did not apply cleanly, and how it was resolved'), unresolved: FLAG('a conflict was left, and the tree is clean again'),
+  conflicts: LIST('each hunk that did not apply cleanly, and how it was resolved; each mend of what the merge broke, and the commit that holds it'), unresolved: FLAG('a conflict was left, and the tree is clean again'),
   built: FLAG('the merged code builds, and the library with it'), rowsNumbered: LIST('each row that you had to number for a test: its number and its placeholder; empty if none'),
+  repairedUnseen: LIST('each expected failure that was red on the merged code: which rung repaired it, its ledger row, and the test as it is now; or that it stays red, and why; empty if none'),
   programsRun: LIST('each program that a skeptic left for the merged code, with what it printed; empty if none'), filesMissing: LIST('<rung>: <file>, for each report file that a branch lacks; empty if none'),
   foreignCommits: LIST('each commit after headBefore that is not yours; empty if none'), forCurator: FOR_CURATOR, summary: TEXT() }, ['headBefore', 'head', 'commits', 'conflicts', 'unresolved', 'built', 'summary'])
 const RECORD_SCHEMA = OF({
@@ -1279,7 +1280,9 @@ function runsAgain(repair, others, red, decision) {
   const whole = (why) => ({ whole: true, why })
   if (!repair) return whole('the repair returned nothing')
   if (!Array.isArray(repair.pathsChanged)) return whole('the repair did not say which paths it changed')
-  const changed = strings(repair.pathsChanged).concat(strings(others)).map(repoPath).filter((p, i, a) => a.indexOf(p) === i)
+  const reached = strings(repair.reached).map(l => l.split('\t').map(x => x.trim()))
+  const named = (word) => reached.filter(l => l[0] === word).map(l => l[1])     // tests-reached.py: FILE, NOT-A-TEST and NO-RUN name a changed path, each other word a run
+  const changed = strings(repair.pathsChanged).concat(named('NOT-A-TEST'), strings(others)).map(repoPath).filter((p, i, a) => a.indexOf(p) === i)
   const of = (kind) => changed.filter(p => kindOf(p) === kind)
   const whys = [], asked = new Set()      // why a gate has to run, and the steps that a run missing or failed here asks for
   const because = (why, steps) => { whys.push(why); (steps || []).forEach(k => asked.add(k)) }
@@ -1287,10 +1290,9 @@ function runsAgain(repair, others, red, decision) {
   const failed = (Array.isArray(repair.testRuns) ? repair.testRuns : []).filter(r => !r || r.verdict !== 'pass')
   if (failed.length) because('a run of the repair did not pass: ' + failed.map(r => r && r.test).join(', '), failed.map(stepOfRun))
   const passed = (how, test) => passingRuns(repair).some(r => r.how === how && repoPath(String(r.test)) === test)
-  const reached = strings(repair.reached).map(l => l.split('\t').map(x => x.trim()))
-  const unseen = of('test').filter(p => !reached.some(l => l[0] === 'FILE' && l[1] === p))
+  const unseen = of('test').filter(p => !named('FILE').includes(p)).concat(named('NO-RUN'))
   if (unseen.length) because('no answer of tests-reached.py on ' + unseen.join(', '), ['testFast', 'testSystem', 'suite-compiled'])
-  const owed = reached.filter(l => l[0] !== 'FILE' && !passed(l[0], l[1])).concat(of('demo').filter(p => !passed('demo', p)).map(p => ['demo', p]))
+  const owed = reached.filter(l => !['FILE', 'NOT-A-TEST', 'NO-RUN'].includes(l[0]) && !passed(l[0], l[1])).concat(of('demo').filter(p => !passed('demo', p)).map(p => ['demo', p]))
   if (owed.length) because('no passing run for ' + owed.map(l => l.join(' ')).join('; '), owed.map(l => RUN_STEP[l[0]]))
   const stages = Object.keys(STAGE_TOOLS).filter(k => of(k).length), stale = stages.filter(k => !passed('stage', k))
   if (stale.length) because('it changed the tools of ' + stale.join(' and ') + ' and returned no passing run of ' + (stale.length > 1 ? 'them' : 'it'), stale.map(k => STAGE_STEP[k]))

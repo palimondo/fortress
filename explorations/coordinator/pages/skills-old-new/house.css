@@ -1,0 +1,88 @@
+/* House style: the CSS of the plan's page and of the two pages of skill changes. */
+:root {
+  --bg: #f6f7f6; --surface: #ffffff; --fg: #1d2421; --muted: #5b6661; --rule: #d8dedb;
+  --accent: #1f6f5c; --code-bg: #eef1ef; --note-bg: #fbf4e4; --note-rule: #d9b45c;
+  --cut-bg: #f6e0da; --cut-rule: #a8453a; --add-bg: #dcefe5; --add-rule: #1f6f5c; --same: #7b8681;
+  --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #141917; --surface: #1b211f; --fg: #e3e8e5; --muted: #9aa6a0; --rule: #2d3632;
+  --accent: #6cc4a8; --code-bg: #222a27; --note-bg: #2a2518; --note-rule: #8a7333;
+  --cut-bg: #3b2621; --cut-rule: #e08a7d; --add-bg: #1d3a2f; --add-rule: #6cc4a8; --same: #7f8b85; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #141917; --surface: #1b211f; --fg: #e3e8e5; --muted: #9aa6a0; --rule: #2d3632;
+  --accent: #6cc4a8; --code-bg: #222a27; --note-bg: #2a2518; --note-rule: #8a7333;
+  --cut-bg: #3b2621; --cut-rule: #e08a7d; --add-bg: #1d3a2f; --add-rule: #6cc4a8; --same: #7f8b85; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.55; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 64px; }
+.page { max-width: 46rem; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+h1 { font-size: 1.9rem; line-height: 1.2; margin: 0; text-wrap: balance; }
+h2 { font-size: 1.35rem; margin: 0 0 .6rem; text-wrap: balance; }
+h3 { font-size: 1.15rem; margin: 0 0 .5rem; text-wrap: balance; }
+p { margin: 0 0 .8rem; }
+p, li, dd { max-width: 65ch; }
+ol, ul { margin: 0 0 .9rem; padding-left: 1.3rem; }
+li { margin-bottom: .45rem; }
+a { color: var(--accent); overflow-wrap: anywhere; }
+a:focus-visible, summary:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+code { font-family: var(--mono); font-size: .86em; background: var(--code-bg); padding: .08em .3em; border-radius: 3px; overflow-wrap: anywhere; }
+strong { font-weight: 700; }
+
+header.masthead { display: flex; flex-direction: column; gap: .4rem; }
+.eyebrow { font-family: var(--mono); font-size: .78rem; color: var(--muted); letter-spacing: .02em; margin: 0; }
+.intro { background: var(--note-bg); border: 1px solid var(--note-rule); border-radius: 8px; padding: 14px 18px 6px; }
+.first li { margin-bottom: .8rem; }
+
+nav.parts { border-top: 1px solid var(--rule); padding-top: 14px; }
+nav.parts h2 { font-size: 1rem; margin: 0 0 .3rem; }
+nav.parts > ol { margin: 0; list-style: none; padding-left: 0; }
+nav.parts > ol > li { margin-bottom: .8rem; }
+nav.parts ul { list-style: none; margin: 0; padding-left: 0; }
+nav.parts ul li { margin: 0; }
+nav.parts a { display: inline-block; padding-block: .3rem; }
+nav.parts a.p { font-weight: 700; }
+.tag { font-family: var(--mono); font-size: .7rem; color: var(--muted); border: 1px solid var(--rule); border-radius: 4px; padding: .05em .4em; margin-left: .15rem; white-space: nowrap; }
+.tag.L { color: var(--cut-rule); border-color: var(--cut-rule); font-weight: 600; }
+.tag.S { color: var(--fg); border-color: var(--note-rule); }
+
+section.part { min-width: 0; }
+.page > section.part:not(.intro) { border-top: 1px solid var(--rule); padding-top: 18px; }
+section.part.item { border-top: 1px dashed var(--rule); margin-top: 24px; padding-top: 18px; }
+h3 .num { display: block; font-family: var(--mono); font-size: .78rem; font-weight: 400; color: var(--muted); letter-spacing: .02em; }
+.label { font-weight: 700; margin: .7rem 0 .15rem; }
+.label.L { color: var(--cut-rule); }
+.label.G, .label.K { color: var(--muted); }
+.label.A { color: var(--accent); }
+.say > p { margin-bottom: .5rem; }
+.say ul { margin-bottom: .5rem; }
+q { quotes: "\201C" "\201D"; border-radius: 3px; padding: .05em .15em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+q.was { background: var(--cut-bg); }
+q.now { background: var(--add-bg); }
+
+/* Both texts, whole, each in a fold. What a closed fold shows is generated content, so the reading voice leaves it out. */
+details.text { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; margin-top: .5rem; min-width: 0; }
+details.text > summary { cursor: pointer; padding: .7rem .8rem; font-size: .92rem; font-weight: 700; color: var(--accent); }
+details.text > summary::after { content: attr(data-name); }
+details.text[open] > summary { border-bottom: 1px solid var(--rule); }
+.words { padding: .7rem .8rem .2rem; }
+.words p, .words li { font-size: .95rem; max-width: none; }
+.words p { margin-bottom: .55rem; }
+.words .head { font-weight: 700; margin-top: .8rem; }
+.words .from { font-family: var(--mono); font-size: .76rem; color: var(--muted); margin: .2rem 0 .3rem; }
+.words .same { color: var(--same); }
+.words pre { font-family: var(--mono); font-size: .78rem; line-height: 1.5; background: var(--code-bg); border-radius: 4px; padding: .45rem .6rem; margin: 0 0 .6rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.none { color: var(--muted); font-size: .92rem; margin: .5rem 0 0; }
+.none::after { content: attr(data-text); }
+
+dl.gloss { margin: 0; }
+dl.gloss dt { font-weight: 700; margin-top: .5em; }
+dl.gloss dd { margin: .1em 0 0 1.2em; }
+.refs { font-size: .85rem; color: var(--muted); border-top: 1px dashed var(--rule); padding-top: .6rem; margin-top: 1.4rem; }
+.refs-title { font-weight: 700; margin: 0 0 .3rem; }
+.refs ul { margin: 0 0 .5rem; padding-left: 0; list-style: none; }
+.refs li { margin-bottom: .3rem; max-width: none; overflow-wrap: anywhere; }
+.refs code { background: none; padding: 0; }
+button.sel { font-family: var(--mono); font-size: .76rem; font-weight: 600; color: var(--accent); background: var(--surface); border: 1px solid var(--rule); border-radius: 5px; padding: .45em .8em; margin-left: .5rem; vertical-align: .12em; cursor: pointer; -webkit-user-select: none; user-select: none; }
+button.sel::before { content: "Select"; }
+.words > button.sel { margin: 0 0 .6rem; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
