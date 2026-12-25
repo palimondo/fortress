@@ -1,4 +1,4 @@
-<!-- The boot note: what is in flight, for the coordinating session after a compaction, a clear, a stop or a lost container; what waits on the curator; and what the session is to do next. Written by the coordinator between 13:48 and 15:50 UTC on 2026-12-25, at last after the launch of climb batch 46. -->
+<!-- The boot note: what is in flight, for the coordinating session after a compaction, a clear, a stop or a lost container; what waits on the curator; and what the session is to do next. Written by the coordinator between 13:48 and 15:50 UTC on 2026-12-25, at 15:50 after the launch of climb batch 46, and section 2 at 19:30. -->
 
 # Boot note
 
@@ -14,14 +14,19 @@ The order that he gave for after the /clear is carried out: the worker brought t
 - **Until the landing** nobody edits the `fortress-repo` skill, and nothing else that changes code goes on `main`. From the gather on, nothing is written in the main tree: what comes up goes into the check-in file (`references/batch.md`, "While it runs"). A fault in one piece holds up those above it; only F (published facts) and C (what is wanted of an expression) can drop out alone. If more than half would stay out, the run stops before the gather.
 - **After the landing:** `references/batch.md`, "The landing"; `CLIMB-BATCH-46.md`, "After the landing". The post-batch review also answers the six questions on the rewritten worker skill: `process-engineering/skill-principles/MEASURES.md`.
 
-## 2. The talk to go on with: what questions decide about the project's memory
+## 2. The talk to go on with: the project's memory, asked in his way
 
-**The talk, word for word, without the other subjects:** `<scratchpad>/the-talk-on-the-memory.md`, 51K characters, with each report's question and finding at its end. Read it whole before going on with him.
-
-- It began with his "🤯 is another record consolidation due?!" (`767c4f86-a7a9`). My first answer had false premises, my second proposal answered another question, my third repeated a worker's report. **He now wants no proposal.** He looks at the process of asking: "I'm now more interested in checking the process of asking the questions … Don't jump to proposals." And on my list of open questions: "you are applying no filter. Is this question relevant in this context?"
-- What I had answered last: the lack of a filter was mine. He asks the one question that the situation calls for, and its answer decides the next. The one that decides here, by my reading: **when I forgot something, was it missing from what I had in front of me, or did I have it and not use it?** He has not answered to that yet. Nothing has been started on it. `workbench.py --hand ID THING` tells for a past moment whether a thing stood in the context, in the files or only in the talk.
-- What lies ready, private, never for the repository: `<scratchpad>/record-by-marks/what-he-wants.md` (what he wants from the memory, by the annotations, with IDs) and `the-proposal-questioned.md`; `<scratchpad>/consolidation/` (`premises.md`, `readers.md`, `contents.md`, `review.md`); how he questions: `<scratchpad>/studies/way/report.md` and `<scratchpad>/context/WAY.md`. Read them when the talk needs them, `what-he-wants.md` first.
-- Review-queue item 724. The record landing stays as it is: "You're not taking anything out of the lending yet." The analysis of its time and cost: `process-engineering/record-landing-2026-12-25/REPORT.md`.
+- **How it goes:** by the Socratic method, at his word. One claim, one question, only what that question needs is looked up, by a clone ("You are a clone. Finish the ask and inform the main coordinator."), and the answer gives the next question. He steps in. No proposals that he has not asked for. Before a verdict: what would I need to know to judge the answer?
+- **The ask that waits for him, put at about 17:35 UTC on 12-25:** may the clarity workflow (`tools/record-clarity/`) start on the 46 facts from outside the batches, with the plan of what merges, splits or goes, and four facts, old beside new, about half a million tokens? The whole run: 5 to 6M by estimate. That these facts go through the process, he has decided (review-queue item 724).
+- **What the questions have shown,** each with its private report under `<scratchpad>`:
+  - the landing was built to bring the record in line, not to consolidate, and no entrance cuts what the workers wrote (`what-grows/`);
+  - about a third of the new facts shaped later work, by one sorting of 35 (`facts-used/`);
+  - my start grew by 55K tokens since 5 December, half of it the facts read whole under his decisions (`openings/`);
+  - the bold sentences are there for the coordinator, who picks facts for the workers' briefings; the planner never gets them, and the batch manual's list of a briefing leaves facts out (`what-a-fact-is-for/`);
+  - each rung is asked for "the FACTS entry that the change earns", whether or not a model would get it wrong (`why-record-built/`). **My next question, not answered by him:** once something works the way anybody would expect, what does its fact still tell the planner that the test doesn't?
+  - how the clarity workflow came about, and what a run needs (`record-tool-history/`); how he came to this way of working, and which premises hold (`why-this-way/`).
+- The talk before the /clear, word for word: `<scratchpad>/the-talk-on-the-memory.md`. The record landing stays as it is: "You're not taking anything out of the lending yet."
+- **Tried and works:** a clone can arm the check-ins, and what comes back is one line of IDs.
 
 ## With him, one at a time, not pressed
 
