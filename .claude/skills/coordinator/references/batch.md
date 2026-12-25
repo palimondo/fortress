@@ -35,7 +35,7 @@ A batch changes the tree. It is planned as a list of changes, the rungs, and goe
 
 **Changes that meet are brought together before the run.** All rungs of a run start from the same commit and see nothing of each other. The merge comes late, and the agent there may not guess. So ask of each pair whether their edits collide, whether one has to be built on the other, and whether they pull one behaviour in two directions. Those that do go into different runs. Finished patches that may touch each other are tried on one tree first, by one worker, with a test where they meet.
 
-**No agent has learned Fortress, and the habits of Java and Scala mislead it.** The planner knows the whole field. So have it gather for each rung what that rung has to know from the record, the specification and the library: its briefing. The briefing helps the worker, who need not prove that it was read. Its words are neutral: "the decisions on record", not the curator's name.
+**No agent has learned Fortress, and the habits of Java and Scala mislead it.** Each worker sees only its own piece, so the planner chooses what it needs, and for that has the whole record in front of it. Name `explorations/coordinator/batch-roles/planner.md` in the planner's brief. By it the planner first reads all decisions, and all facts at least by their openings. That costs about 140K tokens for each planner. Then it gathers for each rung what that rung has to know from the record, the specification and the library: its briefing. The briefing helps the worker, who need not prove that it was read. Its words are neutral: "the decisions on record", not the curator's name.
 
 ## The go
 
@@ -69,7 +69,7 @@ Both count errors of the compiled checker on the interpreter's library, and F-53
 
 ## Before the launch
 
-1. The review of the code, the probes, then the planner.
+1. The review of the code, the probes, then the planner, whose brief names `explorations/coordinator/batch-roles/planner.md`.
 2. Fable reviews the batch record in place of the curator's reading. It gets his own words on the target and says first whether this is the right batch (`references/delegating.md`, "Before you send somebody"). Then it edits the record, with a reason for each change. Read the diff. Its questions count as the batch record's own. Its review goes into `explorations/coordinator/evidence/`, with no line in INDEX.
 3. The go.
 4. The steps of the manual's "Before the launch": the base build, the briefings checked, the rungs' fields and the `description` put into the script, `workflow-scenarios.js`, the launch commit, the disk.
