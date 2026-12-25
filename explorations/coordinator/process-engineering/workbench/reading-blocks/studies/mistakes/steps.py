@@ -15,6 +15,7 @@ import json
 import re
 
 import cuts as C
+import hand
 from run import CHARS, IN, OUT, ask_text, ids_in, norm, spread, table
 
 FOLDER = 'mistakes'
@@ -91,10 +92,12 @@ def run(R):
             before = next((t.id for t in reversed(R.order[0][max(0, at - 6):at + 1]) if t.who == 'coordinator'), None)
             v['full'], v['model'] = state(before) if before else (None, '?')
         v['again'] = every.get(v.get('again'))
+        v['hand'] = hand.state(T, R.order, v)
+    written = hand.record.Record(T)
     R.write('mistakes.jsonl', ''.join(json.dumps(v, ensure_ascii=False) + '\n' for v in L))
     print('%d mistakes; occasions without one: %s' % (len(L), dict(none)))
-    R.lens([dict(id=v['id'], about=[x for x in (v.get('of'), v.get('against'), v['again']) if x and x in T.M.text], kind=KINDS[v['kind']][0], what=v['what'], sure=v['sure'], full=v['full']) for v in L])
-    numbers = R.write('counts.md', R.made(index, 'the places where something went wrong, by the curator\'s words or by the coordinator\'s admission', missing) + counts(T, L, none, len(every), model, letter) + '\n')
+    R.lens([dict(id=v['id'], about=[x for x in (v.get('of'), v.get('against'), v['again']) if x and x in T.M.text], kind=KINDS[v['kind']][0], what=v['what'], sure=v['sure'], full=v['full'], made=v['hand']['at'], against=v['hand']['against'], calls=v['hand']['calls']) for v in L])
+    numbers = R.write('counts.md', R.made(index, 'the places where something went wrong, by the curator\'s words or by the coordinator\'s admission', missing) + counts(T, L, none, len(every), model, letter) + '\n\n' + '\n\n'.join([hand.moved(T, L, [index[k]['of'] for k in index], KINDS, GROUPS), hand.beside(T, written, L, model, letter), hand.in_hand(L, KINDS, GROUPS, hand.every_text(T, R.order))]) + '\n')
     old = R.known('mistakes', [{k: v.get(k) for k in ('id', 'of', 'against')} for v in L], set(every.values()))
 
     R.pause('join')
@@ -123,8 +126,8 @@ def run(R):
         def deep(v, here=here):
             return ['no message has the ID %s' % i for i in ids_in(v) if i not in ids] + ['habit "%s" names a mistake that is not in the list' % h['name'] for h in v['habits'] if not set(h['numbers']) <= here] + ([] if v['habits'] and v['causes'] and v['reminded'] and v['time'] else ['a field is empty'])
         shown = spread(some, 600)
-        jobs.append((k, 'medium', ask_text(FOLDER + '/kind.md', kind='**%s.** %s' % (name, told), counts='%d mistakes of this kind%s.\n\n%s' % (len(some), '' if len(shown) == len(some) else '; %d of them stand below, evenly drawn' % len(shown), by_month(T, L, {k: name})),
-                     text='\n'.join(map(row, shown)), cases='\n\n'.join(R.around(v['id'], before=700, after=600, own=900) for v in spread([v for v in some if v['sure'] == 3] or some, 14))), R.whole('kind ' + k, deep)))
+        jobs.append((k, 'medium', ask_text(FOLDER + '/kind.md', kind='**%s.** %s' % (name, told), counts='%d mistakes of this kind%s.\n\n%s' % (len(some), '' if len(shown) == len(some) else '; %d of them stand below, evenly drawn' % len(shown), by_month(T, L, {k: name}) + '\n\n' + hand.in_hand(some, {k: (name, told)}, ())),
+                     text='\n'.join(map(row, shown)), cases='\n\n'.join('### %d\n\n%s\n%s' % (v['no'], R.around(v['id'], before=700, after=500, own=900), hand.shown(T, written, v)) for v in spread([v for v in some if v['sure'] == 3] or some, 14))), R.whole('kind ' + k, deep)))
     if not jobs:
         jobs = [('all', 'medium', ask_text(FOLDER + '/kind.md', kind='**All kinds together,** since none has ten mistakes here.', counts=by_month(T, L, {k: a for k, (a, _) in KINDS.items()}), text='\n'.join(map(row, L)), cases=R.cases([v['id'] for v in spread(L, 14)], before=700, after=600, own=900)), R.whole('kind', lambda v: ['no message has the ID %s' % i for i in ids_in(v) if i not in ids]))]
     deeper = R.ask('kind', jobs)
@@ -132,7 +135,7 @@ def run(R):
     fine = lambda v: ['no message has the ID %s' % i for i in ids_in(v) if i not in ids] + ([] if 3 <= len(v['findings']) <= 7 and v['best'] and v['time'] else ['three to seven findings, what changed over the months and the best cases are asked for'])
     sure = [v for v in L if v['sure'] == 3]
     R.end(numbers, judge, ask_text(FOLDER + '/think.md', counts=numbers, judge=judge, kinds=single, text='\n'.join('%s | %s' % (row(v), KINDS[v['kind']][0]) for v in spread(sure, 220))), fine,
-          lambda used: '\n'.join('%s | %s' % (row(v), KINDS[v['kind']][0]) for v in spread([v for v in L if v['id'] not in used], 200)), 2600, legend='\nThe models: ' + ', '.join('%s is %s' % (a, n) for n, a in sorted(T.names.items(), key=lambda x: x[1])))
+          lambda used: '\n'.join('%s | %s' % (row(v), KINDS[v['kind']][0]) for v in spread([v for v in L if v['id'] not in used], 200)), 3200, legend='\nThe models: ' + ', '.join('%s is %s' % (a, n) for n, a in sorted(T.names.items(), key=lambda x: x[1])))
 
 
 def compared(here, V):
