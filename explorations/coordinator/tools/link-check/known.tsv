@@ -7,4 +7,5 @@ an-XXX-test	\bXXX[A-Z]
 covered	^NO BODY: g☞0♙ of AbstractMethodCoveredPairs
 R-339	^NO BODY: (getDefault of Condition|indexOf of Indexed)
 R-1507	^NO METHOD: a of overloadTest6
+R-1695	^NO BODY: _\[_\] of ZeroIndexed
 R-1698	^VERIFIER: the_function of Boolean☝(cond|cross|generate|map|mapReduce)
