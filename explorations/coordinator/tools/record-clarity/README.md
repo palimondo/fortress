@@ -23,6 +23,8 @@
 
 `from: 'judge'` runs only the judge, on chunks written before the judge existed.
 
+**Which entries of FACTS.** A record landing takes only what its batch changed. What came in beside the batches, from probes, reviews and the coordinator, is listed by `python3 -I explorations/coordinator/tools/record-clarity/unpassed.py`, with `--numbers` as the `entries` want them. A `plan.md` for each chunk names what is likely to merge, split or go ("The re-sort of FACTS", below). An entry leaves that list once its history has a block of this workflow, so apply the result with `--by 'the clarity workflow, chunk NAME'`. An entry cost about 110K to 130K tokens written, tests included (22 October and 4 December 2026).
+
 To correct what a review found, put `findings.md` in each chunk's folder before the run: one block per entry, each finding with the sentence at issue, the right reading and its ground.
 
 Each chunk's files land in `out` + its name: `proposals.md`, `clean.txt`, `proposals.apply`, `concepts.md`, `cold-read.md`, `check.md`, `cold-read-2.md`, `judgement.md`, `final.apply`, `queue.md`, the writer's logs, and for FACTS `assessment.md`. Resume a killed run with the same script path, `resumeFromRunId` and the same args, byte for byte.
