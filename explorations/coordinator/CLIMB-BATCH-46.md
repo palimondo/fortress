@@ -4,11 +4,11 @@
 
 ## 1. For the curator
 
-**Ten finished pieces go in, and nothing else.** The probe session built them, tried them and put them one on another. The batch looks at each once more, tests all together, and lands them.
+**Ten finished pieces go in, and nothing else.** The probe session built them, tried them and put them one on another. A first whole test of all ten has run before the start, and two readers have looked for what no test asks. They found nine faults in the pieces, which are mended. The batch looks at each piece once more, tests all together, and lands them.
 
 **What a program sees**
 
-- **Both faults of last night's review are repaired.** A compiled program no longer stops for good when a number is turned into a type of your own in another file. And a call with an `if` of two pairs no longer runs the wrong function.
+- **Both faults of last night's review are repaired.** A compiled program no longer stops for good when a number is turned into a type of your own in another file. And a call with an `if` of two pairs no longer runs the wrong function, nor with a `try` or a `typecase` of a value and a number.
 - **Some thirty valid programs that died when compiled now run.** Examples: a `try` or an `atomic` block as an argument, a function whose result is one of two types, a generic method that a trait hands down, an overloaded function used as a value. A few ran a wrong method without a word, and now run the right one.
 - **A compile shows all errors at once,** and leaves out those that only follow from another.
 - **`fortress run` refuses a program whose parts were not made for each other,** and says which parts, and how to mend it.
@@ -27,9 +27,7 @@ Most of the work is inside. The compiler now decides in one place each: which me
 5. A start on the big library takes 130 to 180 ms of processor time more. That is the repair of the first fault: imported parts are made ready before the program begins.
 6. Each worktree in which somebody builds takes about 360 MB more. A small repair for that is on the list for the batch after.
 
-**One thing gets worse.** `g(if c then (1, 2) else (3, 4) end)`, with one `g` for a pair of large integers and one for anything, runs the first today, and that is right. After the batch it runs the second, as `g((1, 2))` does and as the interpreter does. All three are wrong by your rule on numbers. They are repaired together, first thing in the batch after.
-
-**The interpreter stays behind at one place, until the batch after.** The compiled program runs `Shelf[\Object\]`, and the interpreter still refuses it. Its half is the second item of the batch after.
+**The interpreter stays behind at one place, until the batch after.** The compiled program runs `Shelf[\Object\]`, and the interpreter still refuses it. Its half is on the list for the batch after.
 
 **It lands from the bottom up, or not at all.** The pieces stand one on another. If one is refused, those above it stay out too. If that is one of the first two, nothing lands, after a whole night. I think that unlikely: all ten run together before the start. And if more than half would stay out, the run stops and waits for a repair by hand, and does not pay for the big test.
 
@@ -64,7 +62,7 @@ It ran some 830 tests of `compiler_tests`, 460 of `one_library_tests`, 390 progr
 | a wrong answer that no test asserts | the two readers for M and C, then nine skeptics |
 | two builds back and forth in one tree, with programs of both | F's skeptic |
 
-**The rehearsal is the main one,** and it comes before the rungs, not after them. A gate costs 0.17M tokens. A red line after the gather costs a judge, a repair and a second gate, 1.1M and an hour and a half in the last run, and in the middle of the night. Before the launch it costs a look. In the last three batches the first gate after the gather was red each time. And each rung may then take the tree beneath it as sound.
+**The rehearsal is the main one,** and it came before the rungs, not after them. It ran from 10:38 to 12:33 UTC on 25 December: six red lines of three causes, everything else green (`compile-ladder/plan-46/before-the-launch.md`). A gate costs 0.17M tokens. A red line after the gather costs a judge, a repair and a second gate, 1.1M and an hour and a half in the last run, and in the middle of the night. Before the launch it costs a look. In the last three batches the first gate after the gather was red each time. And each rung may then take the tree beneath it as sound.
 
 What the rehearsal does not replace is the gate after the gather, since the skeptics' repairs change the tree.
 
@@ -117,7 +115,7 @@ The checker's time matters only if it is several times the old one (P-148). The 
 | F | `rung-parts-that-fit` | What a component publishes of its classes, and a run that refuses parts that do not fit | 6 | 80 |
 | C | `rung-place-and-form` | Whoever compiles an expression says what is wanted, and is told what was left | 6 | 90 |
 
-All nine are finished patches. The minutes only order the start. No rung writes state, brings a step into the gate, or declares a checker count or a crash. No program is known to leave the list of the gate's step 7.
+All nine are finished patches. The minutes only order the start. No rung writes state, brings a step into the gate, or declares a checker count or a crash. P and C declare unit tests that they take away. No program is known to leave the list of the gate's step 7.
 
 ### The stack
 
@@ -132,11 +130,12 @@ The ten change the same files, `CodeGen.java` nearly all of them. The probe sess
 
 ### What `wip/process-46` changes
 
-Three commits on `main`'s `4313910295`, with `workflow-scenarios.js` at 0 problems. **They change the script, its manual and roles' files, so they wait for the coordinator's yes.**
+Four commits on `main`'s `4313910295`, with `workflow-scenarios.js` at 0 problems. **They change the script, its manual and roles' files, so they wait for the coordinator's yes.**
 
 1. Piece 6 whole, `7951b29f66`. `known.tsv` keeps the lines of R-1623, R-1695, R-1696 and R-1697, which `main`'s code still needs; M takes them out. The check ran on the main tree's two libraries: nothing new.
 2. `stackedOn` (from `wip/plan-45b`), with four scenarios. New since then: a stacked rung that lands only with another is no longer told that its tree lacks that change. Two rules of climb batch 44b's review for `gather.md` and `rung-patch.md`. The sentences on `stages-fit.sh` go, since piece 8 deletes it.
 3. The judge is told what a drop takes along, and the run ends before the gather if more than half is withheld. `args.mended` and `args.gatherAnyway` go on from there. Five scenarios.
+4. A rung declares the unit tests that it takes away on purpose (`expectedCounts`). The gate writes them into its summary, and its comparison says `COUNT DECLARED`, which is not red. Three scenarios.
 
 ### What this batch refuses from now on
 
@@ -215,7 +214,9 @@ Against last night's (`compile-ladder/climb-batch-45/gate/`), or better, against
 - `testFast` gains the unit tests `EntryJUTest`, `ChosenDeclarationJUTest`, `NativeTypesJUTest`, `TreeCheckJUTest`, `RunTimeAloneJUTest`, `StampingJUTest`, `ProgramPartsJUTest`, `SlotsJUTest`, and some ninety `.test` files. Expected failures fall by the promoted ones, and `...Link.test` files go with them.
 - A compile that stops with "A defect of the compiler" names a phase that wrote a node wrongly.
 - A program that is refused at its start, "do not fit together", in step 7 or in the atomic runs: a folder of the gate holds code of two builds. That is a fault of F or of the gate's copies, not of the program.
-- The class check: known are R-339, R-1507 and R-1698. A line for R-1623, R-1695, R-1696 or R-1697 says that M misses a case.
+- The class check: known are R-339, R-1507, R-1695 at `ZeroIndexed`, and R-1698. A line NEW that names a member of R-1623, R-1695, R-1696 or R-1697 says that M misses a case.
+- `COUNT DECLARED`, twice and not red: `ArmInLineJUTest` has 2 tests for 3 (C), `NamingCzarJUTest` 1 for 3 (P). `lists46.py` has the reasons.
+- Step 7 gains `NativeHelperMisspeltWalk` and `NativeHelperOwnJavaStringWalk`.
 - Many class files differ from last night's, by M, A, R and C.
 
 ### After the landing
@@ -331,7 +332,7 @@ The pieces' own reports hold the design, the runs and the drafts for the record.
 
 **Wrong today.** Seven passes of `CodeGen.java` decide one after another which methods the class of a trait or an object holds. Each was added where a program had met a gap of the others. The shapes that no pass thought of are the rows.
 - A wrong body runs in silence: a generic method that a subtrait narrows (R-1464), or at a narrower or wider bound (R-1688); one at the type's own static parameter (R-1675); an override at `Any` beside a narrower method (R-1729); a method of the first supertrait's conditional parent (R-1740); an overload at a where clause's type (R-1741).
-- The call dies: a result narrowed to a static parameter (R-1623); a finder at a wider bound (R-1687); a method that the trait's api does not declare (R-1695); an imported functional method with a narrower result (R-1697); a generic method that a generic trait hands down (R-1354).
+- The call dies: a result narrowed to a static parameter (R-1623); a finder at a wider bound (R-1687); a method that the trait's api does not declare (most of R-1695); an imported functional method with a narrower result (R-1697); a generic method that a generic trait hands down (R-1354).
 - The class does not load where two methods become one at an instance (R-1244).
 - The compiler stops: a generic functional method beside a plain one (R-724), `override` over a static parameter (R-1106) or of a generic method (R-1230), a varargs method beside another (half of R-1086).
 
@@ -362,7 +363,7 @@ Three expected failures came with them, each with its cause in the test: `XXXFun
 
 **Points to report.** A method that a class lost or gained and that is in no group of the report's table. A program that is refused anew. Each of the team's methods that goes, with the place where its idea lives on: the report's section "How far the switch is" has the list.
 
-**Rows.** Closes 1464, 1623, 1675, 1687, 1688, 1695, 1697, 724, 1106, 1230, 1244, 1354, 1729, 1740 and 1741. R-1696 is E's. R-1086 loses the half where no arguments fit both; R-1724 is a refusal with a message now; R-1792 stays open with a new claim, refused at the compile with that message. Notes on 1257, 1264 and 1389. New rows: the report's drafts 2 and 3, and walk's refusal by decision 7. Nine entries of FACTS name a pass that is gone: F-338, F-378, F-400, F-436, F-455, F-490, F-561, F-563 and F-584. The lines of R-1623, R-1695, R-1696 and R-1697 leave `known.tsv` with this patch.
+**Rows.** Closes 1464, 1623, 1675, 1687, 1688, 1697, 724, 1106, 1230, 1244, 1354, 1729, 1740 and 1741. R-1695 stays open for one shape: a method that the api does not declare, beside one of its name that the api does, has no body in another component's object. `XXXUnexportedMethodBesideExported` holds it, and a narrower line of `known.tsv`; the other shapes of the row are repaired. R-1696 is E's. R-1086 loses the half where no arguments fit both; R-1724 is a refusal with a message now; R-1792 stays open with a new claim, refused at the compile with that message. Notes on 1257, 1264 and 1389. New rows: the report's drafts 2 and 3, and walk's refusal by decision 7. Nine entries of FACTS name a pass that is gone: F-338, F-378, F-400, F-436, F-455, F-490, F-561, F-563 and F-584. The lines of R-1623, R-1696 and R-1697 leave `known.tsv` with this patch, and R-1695's gets narrower. New rows for the defects that the landed code has too: closed at once, with `FunctionalMethodAtSwappedInstance` and with `GenericMethodBoundsBesideInherited`; open, with the three expected failures above.
 
 ### A. One evaluator of a call's arguments in place of five methods
 
@@ -428,7 +429,7 @@ Three expected failures came with them, each with its cause in the test: `XXXFun
 
 ### F. What a component publishes of its classes, and a run that refuses parts that do not fit
 
-**Wrong today.** A compiled program can stop for good: a component's class is not initialized before the program's `run`, so a numeral's place in it is filled at its first use, while others wait for the class (explorations/reviews/batch-45-review.md, section 1.2). A class file depends on which jars happen to lie in the cache (R-1610). `fortress run` starts parts that were not made for each other, and they die later with a `NoSuchMethodError`. For fear of all this a build empties the caches.
+**Wrong today.** A compiled program can stop for good: a component's class is not initialized before the program's `run`, so a numeral's place in it is filled at its first use, while others wait for the class (R-1797). A class file depends on which jars happen to lie in the cache (R-1610). `fortress run` starts parts that were not made for each other, and they die later with a `NoSuchMethodError`. For fear of all this a build empties the caches.
 
 **Right after.** A component publishes the headers of its types' classes, and other components' code asks for them and opens no jar. A run compares its parts before the first statement, and refuses those that do not fit, by name. The imported components are initialized before `run` again. A build empties no cache.
 
@@ -444,11 +445,11 @@ Three expected failures came with them, each with its cause in the test: `XXXFun
 
 **Points to report.** A program that is refused at its start and that ran before. A step of a script or of the gate that counted on empty caches. How much a worktree's two caches folders hold after your builds.
 
-**Rows.** Closes 1610, with the test `ComponentFactsJUTest.testAClassFileIsTheSameWhateverJarsAreThere`. A new row, closed at once: the program that stops for good, with `NumeralPlaceFilledBeforeRun`. The post-batch review has a draft of the same fault: one row for both. The corrections of F-100, F-589, F-630, F-521, F-537, F-348, F-354 and F-404: the report's section 8.
+**Rows.** Closes 1610, with the test `ComponentFactsJUTest.testAClassFileIsTheSameWhateverJarsAreThere`. Closes 1797 too, the program that stops for good, with `NumeralPlaceFilledBeforeRun`: the report's draft row is the same one. The corrections of F-100, F-589, F-630, F-521, F-537, F-348, F-354 and F-404: the report's section 8.
 
 ### C. Whoever compiles an expression says what is wanted, and is told what was left
 
-**Wrong today.** Each method of the code generator leaves a value on the JVM's stack, and whoever asked casts it, by eight functions with a rule each. A call with an `if` of two pairs, one element of which needs a conversion, runs the wrong function in silence: `g(if k = 1 then (k, 2) else (3, k) end)` runs `g(p: (ZZ64, ZZ64))` in place of `g(x: Any)` (explorations/reviews/batch-45-review.md, section 1.1). A `try` or an `atomic` block as an argument or an operand does not compile (R-322, R-526). A call of a closure that never returns, as a function's value, does not load. An assignment to a variable that an api exports is dropped where nothing reads it before.
+**Wrong today.** Each method of the code generator leaves a value on the JVM's stack, and whoever asked casts it, by eight functions with a rule each. A call with an `if` of two pairs, one element of which needs a conversion, runs the wrong function in silence: `g(if k = 1 then (k, 2) else (3, k) end)` runs `g(p: (ZZ64, ZZ64))` in place of `g(x: Any)` (R-1796). A `try` or an `atomic` block as an argument or an operand does not compile (R-322, R-526). A call of a closure that never returns, as a function's value, does not load. An assignment to a variable that an api exports is dropped where nothing reads it before.
 
 **Right after.** `compile(e, wanted)` answers what is left, and `Conversion.convert` makes of it what is wanted: the one place that converts and casts. Each of the 28 kinds of expression is one method. A block that has a handler starts with an empty stack. `runtimeSystem/Slots.java` says in which local a parameter lies. The programs above run.
 
@@ -456,14 +457,15 @@ Three expected failures came with them, each with its cause in the test: `XXXFun
 
 **The patch.** The commit {commit C}, as `tmp/$SLUG/1-tests.patch` and `tmp/$SLUG/2-code.patch`. The report: explorations/perf-probes/place-and-form/REPORT.md, and for the form on this tree explorations/perf-probes/together/REPORT.md, sections 8.10 to 8.12. It takes the place of climb batch 45's `castResult`, `needsCastTo` and `heldAt`, and of A's `castFor`.
 
-**Three mends stand in the patch that the report does not have.** They were made before this run, each with a test that is red without it.
+**Four mends stand in the patch that the report does not have.** They were made before this run, each with a test that is red without it.
 - `OneLibraryForbidClause`. A `try` with a `forbid` clause did not compile against the one library any more, 'Not in the trait table: ForbiddenException'.
 - `TypecaseInClauseNoMatch`. A typecase without an `else` that stands in another's clause ran its last clause on a value that none matches, in silence. It throws `MatchFailure`. On the base build its compile stops.
-- `TypedTupleBindingUnlikeBranches`. Names with types, bound to an `if` of two unlike pairs, stopped the compile. That is so on the base build too.
+- `TypedTupleBindingUnlikeBranches`. Names with types, bound to an `if` of two unlike pairs, stopped the compile, as fields and at the top level too. That is so on the base build.
+- `JoinConvertedBesideWiderDeclaration`. The rule by which an argument with numerals chooses among declarations. The probe's piece let every join of pairs rank as a coercion, and so spoiled calls that are right on the landed code: `g(if k = 1 then (1, 2) else (3, 4) end)` ran `g(x: Any)`. Now it asks whether a typed value in the argument needs a declared coercion, whatever the argument's form: an `if`, a `try`, a `typecase` or a written pair (`Functionals.coercesTyped`). `XXXNumeralJoinAtOverloadedFunction` has climb batch 45's message again.
 
 **Known to pass on the base build:** `DispatchArmNarrowerResultCompiled`, `GenericMethodAtTwoNumerals`, `NumeralPairAtWiderType`, `ThrowTraitValueCompiled` and `TypecaseInTypecaseCoercedCompiled`, by climb batch 45 or a piece beneath. Five tests of the patch show it alone: `ClosureNeverReturnsCompiled`, `AssignImportedUnreadCompiled`, `OverloadedFnValueInBranch`, `BranchesCoercedAtArgument`, `AtomicBlockLaterArgument`.
 
-**What it makes worse, and what stays.** `g(if k = 1 then (1, 2) else (3, 4) end)`, numerals alone, runs `g(x: Any)` after this patch, as `g((1, 2))` does and as walk does. By P-173 all three should run the pair's. Today the first does. It is R-1705, for the first rung after this batch: do not repair it here. The note on R-1705 says it.
+**What stays.** `g((1, 2))`, a pair of numerals written as the one argument, runs `g(x: Any)` beside `g(p: (ZZ64, ZZ64))`, on both paths, where P-173 asks for the pair's (R-1705, R-1558). It is for the first rung after this batch.
 
 **Checks left.** None beyond the patch's own tests on your build. This tree was built and tested by the merge (its section 8.12). The search is made: this patch changes every kind of expression, so it would be every program. The merge ran 1,058 files of `compiler_tests/` and 458 tests of the one library on it, every expected failure among them, and the gate before the launch all. Choose no more.
 
@@ -471,9 +473,9 @@ Three expected failures came with them, each with its cause in the test: `XXXFun
 
 **Must not touch.** The loads of the dispatch methods (the report's section 7). `Functionals.preDefault`.
 
-**Points to report.** A cast that a class file lost and that a verifier or a caller needs. Another declaration that a call runs, beside `BranchesCoercedAtArgument`. Each of the team's methods that goes, with the place where its idea lives on.
+**Points to report.** A cast that a class file lost and that a verifier or a caller needs. A call that runs another declaration than on the base build, beside those of `BranchesCoercedAtArgument` and `JoinConvertedBesideWiderDeclaration`. Each of the team's methods that goes, with the place where its idea lives on.
 
-**Rows.** Closes 322 and 526. New rows, closed at once: the four drafts of explorations/perf-probes/together/REPORT.md, section 8.11; the last of them is the post-batch review's first fault, so one row for both. Two more, closed at once, for the last two mends above, whose defects the landed code has. R-1769 stays open with its new message. The corrections of R-559, R-1669 and R-1472. What the report says of rows that climb batch 45 or R closes is done: once is enough.
+**Rows.** Closes 322, 526 and 1796, the last with `BranchesCoercedAtArgument` and `JoinConvertedBesideWiderDeclaration`. New rows, closed at once: the first three drafts of explorations/perf-probes/together/REPORT.md, section 8.11, since the fourth is R-1796; and two for `TypecaseInClauseNoMatch` and `TypedTupleBindingUnlikeBranches`, whose defects the landed code has. R-1769 stays open as it is. The corrections of R-559, R-1669 and R-1472. What the report says of rows that climb batch 45 or R closes is done: once is enough.
 
 ## 5. What it leaves out, in order for the batch after
 
@@ -481,7 +483,7 @@ By the curator's word all of this moves behind the ten. The order is mine: first
 
 **Ready, a rung each**
 
-1. **Numerals in a pair choose as numerals alone do** (R-1705, with walk's R-1558, and R-1769), written or out of a branch, on both paths, with one walk over an argument's tuples (the review's 8 and 9). First, since a wrong function runs in silence, and this batch makes one case more of it.
+1. **A written pair of numerals chooses as numerals alone do** (R-1705, with walk's R-1558, and R-1769), on both paths, with one walk over an argument's tuples (the review's 8 and 9). First, since a wrong function runs in silence. Under walk that is so for a branch of numerals too, which the compiled path has right.
 2. **Walk's half of 720:** the more specific one as written runs, at the instance too, with the sentence in the specification.
 3. **A library's hidden method and a program's method of the same name** (item 721), on both paths. The team's text settles it (`compile-ladder/plan-46/ask-720.md`, its last section).
 4. **The descriptors of an intersection and of a union of three** (R-559, R-1472, and the generic half of R-339): two classes of the run time and one method, small.
@@ -499,6 +501,7 @@ By the curator's word all of this moves behind the ten. The order is mine: first
 11. When a numeral's conversion runs, after the curator's answer.
 12. The dead code: eight pieces may go, six are worth finishing (`origin/probe/dead-code`), with a dozen methods that the ten leave without a caller.
 13. R-1683, R-1685, R-1689, R-1693, R-1694 and R-1698.
+14. What the whole gate and the readers found and did not mend. `opr[_:TrivialOpenRange]` in the api of `ZeroIndexed`, one line of `Library/FortressLibrary.fsi`, which repairs the library's case of R-1695; a user's own such trait waits for R-1264. An arm with a `try` that doubles its code at each nesting. A function beside an imported constructor of its name, which stops the compiler. The elements of a returned tuple, which walk leaves as they are. A `case` in a clause of a `case`, refused, whose cause is that of C's mended typecase, in `CaseExprDesugarer`. The three expected failures of M. Each without a row gets one at the batch's record.
 
 **Then the unboxing** (`explorations/representation-design/00-rungs.md`), for which the ten are made.
 
