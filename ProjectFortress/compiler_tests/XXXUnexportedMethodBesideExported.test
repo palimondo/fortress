@@ -1,0 +1,5 @@
+# R-1695: the object's class has no body for the trait's second method, whose name the api has with another parameter type.
+tests=XXXUnexportedMethodBesideExported
+run
+run_out_contains=REACHED
+run_err_contains=AbstractMethodError

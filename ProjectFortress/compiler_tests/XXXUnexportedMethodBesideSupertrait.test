@@ -1,0 +1,5 @@
+# An object of another component runs the wider of two methods that no api declares, where the class of its first supertrait inherits it: the JVM takes a class's method before an interface's more specific default one.
+tests=XXXUnexportedMethodBesideSupertrait
+run
+run_out_contains=REACHED
+run_err_contains=Top =/= Middle

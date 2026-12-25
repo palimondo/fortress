@@ -2,6 +2,7 @@ package com.sun.fortress.compiler.codegen;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.IdentityHashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -445,7 +446,24 @@ public final class ClassPlan {
          */
         boolean takesAll(Member b, Member a) {
             if (a.places.size() == b.places.size()) return inside(a).lteq(a.domain, b.domain);
+            return instancesTakeAll(b, a);
+        }
+
+        /** Whether for each argument list that a takes, at its bounds, some instance of b within b's bounds takes it. */
+        private boolean instancesTakeAll(Member b, Member a) {
             return a.schema != null && b.schema != null && schemas.subtypeED(a.schema, b.schema);
+        }
+
+        /**
+         * Whether b takes each argument list that a takes, and a not each that b takes.  The arm
+         * of a dispatch finds the static arguments of its declaration from the arguments, so two
+         * generic declarations are compared by their instances too: m[\X\](x: X) takes more than
+         * m[\E\](x: Box[\E\]), which place by place does not lie below it, and
+         * m[\X extends Object\](x: X) more than m[\X extends Fruit\](x: X).
+         */
+        boolean takesMore(Member b, Member a) {
+            return takesAll(b, a) && !takesAll(a, b) ||
+                a.generic() && b.generic() && instancesTakeAll(b, a) && !instancesTakeAll(a, b);
         }
 
         /** Whether each static argument list that a's bounds take, b's take, where the two have as many. */
@@ -585,7 +603,7 @@ public final class ClassPlan {
             Member top = providedFor(m, v);
             List<Member> group = byName.get(top.overloadName);
             for (Member o : group)
-                if (o != top && providedFor(o, v) == o && v.takesAll(o, m) && v.boundsWithin(m, o) && v.takesAll(top, o) && !v.takesAll(o, top)) top = o;
+                if (o != top && providedFor(o, v) == o && v.takesAll(o, m) && v.boundsWithin(m, o) && v.takesMore(top, o)) top = o;
             List<Member> below = new ArrayList<Member>();
             for (Member o : group)
                 if (o != top && providedFor(o, v) == o && o.functional.parameters().size() == m.functional.parameters().size() && moreSpecific(o, top, v)) below.add(o);
@@ -596,12 +614,13 @@ public final class ClassPlan {
     }
 
     /**
-     * Whether a call that top takes can run o in top's place.  At equal parameter types, only a
-     * declaration below top whose bounds leave out some of top's static arguments: one that
-     * takes them all replaces top.
+     * Whether a call that top takes can run o in top's place.  At parameter types that are
+     * equal place by place, a declaration below top does so too whose bounds leave out some of
+     * top's static arguments: one that takes them all replaces top.
      */
     private boolean moreSpecific(Member o, Member top, View v) {
-        return v.takesAll(top, o) && (!v.takesAll(o, top) || (declaredBelow(o, top) && !v.boundsWithin(top, o)));
+        return v.takesMore(top, o) ||
+            v.takesAll(top, o) && v.takesAll(o, top) && declaredBelow(o, top) && !v.boundsWithin(top, o);
     }
 
     /* The plan. */
@@ -753,13 +772,22 @@ public final class ClassPlan {
         return !answer(m).below.isEmpty() && !(isTrait && m.generic() && !withBodies(answer(m)));
     }
 
+    /**
+     * Whether m's slot, where a answers, only calls the slot of the declaration that answers,
+     * one of m's own kind: that slot chooses among those more specific than it that have as
+     * many parameters.
+     */
+    private static boolean passesOn(Member m, Answer a) {
+        return !a.top.slot().equals(m.slot()) && m.generic() == a.top.generic() &&
+            (a.below.isEmpty() || m.functional.parameters().size() == a.top.functional.parameters().size());
+    }
+
     private void slots(Member m, ClassPlan first, Map<String, Entry> out) {
         Answer a = answer(m);
         Member top = a.top;
         Entry e = null;
-        /* The slot of the declaration that answers chooses among those more specific than it that have as many parameters. */
         boolean apart = m.generic() != top.generic();
-        if (!top.slot().equals(m.slot()) && !apart && (a.below.isEmpty() || m.functional.parameters().size() == top.functional.parameters().size()))
+        if (passesOn(m, a))
             e = joined(new Entry(m.methodName(), m.desc(), Kind.BRIDGE, null, top.methodName(), top.desc(), null, a, m), top);
         else if (apart || !a.below.isEmpty()) {
             List<String> arms = new ArrayList<String>();
@@ -819,9 +847,13 @@ public final class ClassPlan {
      * instance of the type gives two one name and descriptor (Instantiater).
      * Of two declarations that meet so, the more specific one here takes each call there, at
      * whichever of the two slots it comes, so its code and what calls that alone stay.
+     * Where a third, more specific than both, meets neither there, both of them give way, and
+     * the class loader keeps the first of the two in the class file.  So the flags are in the
+     * order in which the class has to hold the methods: each before those of less specific
+     * declarations, which have it and all those more specific than it among the more specific.
      */
     Map<String, Integer> atInstance(Map<String, Entry> entries) {
-        Map<String, Integer> flags = new java.util.HashMap<String, Integer>();
+        Map<String, Integer> flags = new LinkedHashMap<String, Integer>();
         if (type.getArgs().isEmpty()) return flags;
         Map<String, Integer> alike = new java.util.HashMap<String, Integer>();
         for (Entry e : entries.values()) {
@@ -829,7 +861,9 @@ public final class ClassPlan {
             Integer n = alike.get(shape);
             alike.put(shape, n == null ? 1 : n + 1);
         }
-        for (Entry e : entries.values()) {
+        List<Entry> mostSpecificFirst = new ArrayList<Entry>(entries.values());
+        mostSpecificFirst.sort(Comparator.comparingInt(e -> answer(e.asked).below.size()));
+        for (Entry e : mostSpecificFirst) {
             if (e.inherited || alike.get(e.name + " " + Flatten.parameterCount(e.desc)) == 1) continue;
             if (e.kind == Kind.BRIDGE && e.name.equals(e.toName)) flags.put(e.key(), Instantiater.PASSES_ON);
             else if (e.kind == Kind.DISPATCH || e.kind == Kind.ABSTRACT || !answer(e.asked).below.isEmpty()) flags.put(e.key(), Instantiater.GIVES_WAY);
@@ -906,23 +940,30 @@ public final class ClassPlan {
         Member there = first == null ? null : first.member(m.functional);
         if (there == null) return false;
         Answer its = first.answer(there);
-        if (!its.top.slot().equals(there.slot())) {
+        if (passesOn(there, its)) {
             Member called = member(its.top.functional);
             return !called.slot().equals(m.slot()) && answer(called).same(a);
         }
-        if (its.below.isEmpty() || its.top.generic()) return (its.top.hasBody || !its.below.isEmpty()) && its.same(a);
-        if (its.below.size() != a.below.size()) return false;
-        if (!reachedAtSlotOf(its.top, a.top)) return false;
-        for (Member o : its.below) {
+        if (there.generic() && !withBodies(its)) return false;
+        if (its.below.isEmpty() || its.top.generic() || !its.top.slot().equals(there.slot()))
+            return (its.top.hasBody || !its.below.isEmpty()) && its.same(a);
+        /* Its dispatch: as many arms, and one that runs each declaration of a. */
+        if (its.below.size() != a.below.size() || !reachedByArm(its.top, a.top)) return false;
+        for (Member b : a.below) {
             boolean reached = false;
-            for (Member b : a.below) reached |= reachedAtSlotOf(o, b);
+            for (Member o : its.below) reached |= reachedByArm(o, b);
             if (!reached) return false;
         }
         return true;
     }
 
-    /** Whether the slot of o, a declaration as the first supertrait has it, runs b in this type. */
-    private boolean reachedAtSlotOf(Member o, Member b) {
+    /**
+     * Whether the arm that a dispatch of the first supertrait's class has for its declaration
+     * o runs b on a value of this type: the arm of a generic one asks the table of o itself,
+     * and that of any other calls a slot of the value.
+     */
+    private boolean reachedByArm(Member o, Member b) {
+        if (o.generic()) return o.functional == b.functional;
         Member here = member(o.functional);
         return answer(here).top == b && here.slot().equals(b.slot());
     }

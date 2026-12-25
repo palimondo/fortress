@@ -560,9 +560,17 @@ members.get(0) + "\n" +
        instance, which its dispatch method or class takes. */
     private void takeItsName() {
         String taken = entry(null).nameAtInstance();
-        overloadSubsets.put(taken, this);
+        OverloadSet narrower = overloadSubsets.put(taken, this);
+        if (narrower != null && lessSpecificThanSoFar.contains(narrower.principalMember)) {
+            dispatchedToo.addAll(narrower.dispatchedToo);
+            dispatchedToo.add(narrower.principalMember);
+        }
         overloadNames.take(taken);
     }
+
+    /* The principal members of the sets below this one whose name this one took.  The members of
+       each are among this one's, so this one's dispatch chooses for a call of them too. */
+    protected final List<TaggedFunctionName> dispatchedToo = new ArrayList<TaggedFunctionName>();
 
     private void splitInternal(List<TopSortItemImpl<TaggedFunctionName>> funsInSpecificOrder) {
         if (splitDone)
@@ -2492,11 +2500,16 @@ members.get(0) + "\n" +
                     }
                 };
                 boolean in_a_trait = call == Entry.Call.INTERFACE;
-                Entry finder = entry(principalMember.tagF, Entry.Place.METHOD);
-                overloadNames.take(finder.nameAtInstance());
-                cg.generateGenericMethodClosureFinder(finder.name, Naming.cacheTableName(finder.name),
-                        cg.generateGenericFunctionClass(entry(null), gmbm, cg.traitOrObjectName),
-                        in_a_trait ? cg.traitOrObjectName + NamingCzar.springBoard : cg.traitOrObjectName, in_a_trait);
+                String template = cg.generateGenericFunctionClass(entry(null), gmbm, cg.traitOrObjectName);
+                /* Two whose bounds alone differ have one template's name, and each a finder of its own. */
+                List<TaggedFunctionName> found = new ArrayList<TaggedFunctionName>(dispatchedToo);
+                found.add(principalMember);
+                for (TaggedFunctionName f : found) {
+                    Entry finder = entry(f.tagF, Entry.Place.METHOD);
+                    overloadNames.take(finder.nameAtInstance());
+                    cg.generateGenericMethodClosureFinder(finder.name, Naming.cacheTableName(finder.name), template,
+                            in_a_trait ? cg.traitOrObjectName + NamingCzar.springBoard : cg.traitOrObjectName, in_a_trait);
+                }
             } else if (cg.dispatchesAt(NodeUtil.nameSuffixString(name), getSignature(selfIndex))) {
                 /* Not a subset whose declarations no slot has together, nor one whose method the superclass has. */
                 MethodVisitor mv = cv.visitMethod(Opcodes.ACC_PUBLIC, // access,

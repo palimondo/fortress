@@ -1,0 +1,5 @@
+# Two generic methods of one type that differ in a bound: the one with the narrower bound runs where the argument is inside it.
+tests=GenericMethodBoundsInOneType
+link
+run
+run_out_contains=PASS

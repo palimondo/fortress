@@ -1,0 +1,42 @@
+(* An object's two generic methods differ in a bound and stand beside a third, inherited one whose bound is wider and whose result is that of the first: a call at the first one's bound runs the narrower one where the argument is inside it. *)
+component GenericMethodBoundsBesideInherited
+export Executable
+
+trait Fruit end
+trait Citrus extends Fruit end
+object Lemon extends Citrus end
+object Apple extends Fruit end
+
+trait Wide
+    kind[\X extends Object\](x: X): Object = "any"
+end
+object Listed extends Wide
+    kind[\X extends Fruit\](x: X): Object = "fruit"
+    kind[\X extends Citrus\](x: X): String = "citrus"
+end
+trait Narrow extends Wide
+    kind[\X extends Citrus\](x: X): String = "citrus"
+    kind[\X extends Fruit\](x: X): Object = "fruit"
+end
+object Below[\T extends Object\]() extends Narrow end
+
+is(got: Object, want: String, msg: String): () = assert("" || got, want, msg)
+
+run(): () = do
+    s: Object = "s"
+    f: Fruit = Lemon
+    a: Fruit = Apple
+    w: Wide = Listed
+    n: Narrow = Below[\Object\]()
+    is(Listed.kind(f), "citrus", "a lemon typed as a fruit")
+    is(Listed.kind(a), "fruit", "an apple")
+    is(Listed.kind(s), "any", "a string")
+    is(w.kind(f), "citrus", "a lemon through the trait above")
+    is(n.kind(f), "citrus", "a lemon through the trait of the two")
+    is(n.kind(a), "fruit", "an apple through the trait of the two")
+    is(Below[\Object\]().kind(f), "citrus", "a lemon on an object below that trait")
+    is(n.kind(s), "any", "a string through the trait of the two")
+    println("PASS")
+end
+
+end
