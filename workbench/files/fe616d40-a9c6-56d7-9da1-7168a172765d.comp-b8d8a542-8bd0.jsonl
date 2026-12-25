@@ -64,3 +64,6 @@
 {"id": "143a4a55-5f2e", "file": ".claude/skills/coordinator/references/sources.md", "version": "63924eca7b26", "how": "read", "part": "part"}
 {"id": "fe1dc603-47f3", "file": "/tmp/claude-0/s/942566632896/scratchpad/skill-1225/writer.out", "how": "read", "part": "last 6000 bytes"}
 {"id": "0d6590fc-55f2", "file": "explorations/coordinator/process-engineering/record-landing-2026-12-25/REPORT.md", "version": "ab321c7102a8", "how": "searched", "part": "3-3 5-5 14-14 46-46 73-73 98-98 121-121 131-131 150-150 161-161 169-169", "words": "^#"}
+{"id": "ea617078-d7c9", "timestamp": "2026-12-25T11:39:41.302Z", "file": ".claude/skills/coordinator/references/delegating.md", "version": "96d667187492", "how": "given", "part": "part"}
+{"id": "5a890a24-542b", "file": "/tmp/claude-0/s/942566632896/scratchpad/skill-1225/writer.out", "how": "read"}
+{"id": "5a890a24-542b", "file": "/tmp/claude-0/s/942566632896/scratchpad/skill-1225/for-his-yes.md", "how": "read"}
