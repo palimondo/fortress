@@ -446,7 +446,24 @@ public final class ClassPlan {
          */
         boolean takesAll(Member b, Member a) {
             if (a.places.size() == b.places.size()) return inside(a).lteq(a.domain, b.domain);
+            return instancesTakeAll(b, a);
+        }
+
+        /** Whether for each argument list that a takes, at its bounds, some instance of b within b's bounds takes it. */
+        private boolean instancesTakeAll(Member b, Member a) {
             return a.schema != null && b.schema != null && schemas.subtypeED(a.schema, b.schema);
+        }
+
+        /**
+         * Whether b takes each argument list that a takes, and a not each that b takes.  The arm
+         * of a dispatch finds the static arguments of its declaration from the arguments, so two
+         * generic declarations are compared by their instances too: m[\X\](x: X) takes more than
+         * m[\E\](x: Box[\E\]), which place by place does not lie below it, and
+         * m[\X extends Object\](x: X) more than m[\X extends Fruit\](x: X).
+         */
+        boolean takesMore(Member b, Member a) {
+            return takesAll(b, a) && !takesAll(a, b) ||
+                a.generic() && b.generic() && instancesTakeAll(b, a) && !instancesTakeAll(a, b);
         }
 
         /** Whether each static argument list that a's bounds take, b's take, where the two have as many. */
@@ -586,7 +603,7 @@ public final class ClassPlan {
             Member top = providedFor(m, v);
             List<Member> group = byName.get(top.overloadName);
             for (Member o : group)
-                if (o != top && providedFor(o, v) == o && v.takesAll(o, m) && v.boundsWithin(m, o) && v.takesAll(top, o) && !v.takesAll(o, top)) top = o;
+                if (o != top && providedFor(o, v) == o && v.takesAll(o, m) && v.boundsWithin(m, o) && v.takesMore(top, o)) top = o;
             List<Member> below = new ArrayList<Member>();
             for (Member o : group)
                 if (o != top && providedFor(o, v) == o && o.functional.parameters().size() == m.functional.parameters().size() && moreSpecific(o, top, v)) below.add(o);
@@ -597,13 +614,13 @@ public final class ClassPlan {
     }
 
     /**
-     * Whether a call that top takes can run o in top's place.  At equal parameter types, only a
-     * declaration whose bounds leave out some of top's static arguments, and which is declared
-     * below top, where one that takes them all replaces top, or has bounds within top's, as
-     * another of the same type.
+     * Whether a call that top takes can run o in top's place.  At parameter types that are
+     * equal place by place, a declaration below top does so too whose bounds leave out some of
+     * top's static arguments: one that takes them all replaces top.
      */
     private boolean moreSpecific(Member o, Member top, View v) {
-        return v.takesAll(top, o) && (!v.takesAll(o, top) || ((declaredBelow(o, top) || v.boundsWithin(o, top)) && !v.boundsWithin(top, o)));
+        return v.takesMore(top, o) ||
+            v.takesAll(top, o) && v.takesAll(o, top) && declaredBelow(o, top) && !v.boundsWithin(top, o);
     }
 
     /* The plan. */
