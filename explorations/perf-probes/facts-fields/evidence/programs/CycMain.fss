@@ -1,0 +1,6 @@
+component CycMain
+import CycA.{...}
+import CycB.{fb}
+export Executable
+run(): () = println(fa(5))
+end
