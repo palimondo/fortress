@@ -123,3 +123,23 @@
 {"id": "c0e26fc1-dbdf", "file": "explorations/coordinator/process-engineering/workbench/reading-blocks/studies/STUDY-CUTS.md", "tree": "fortress-study-scripts", "how": "searched", "part": "1-1 22-22 42-42 51-51 137-137 188-188", "words": "question"}
 {"id": "7332a3a0-5962", "file": "/tmp/claude-0/s/942566632896/scratchpad/across-review/review.md", "how": "read"}
 {"id": "7332a3a0-5962", "file": "/tmp/claude-0/s/942566632896/scratchpad/across-review/err.txt", "how": "read", "part": "1-400 bytes"}
+{"id": "0f589c9e-f9bd", "file": "#", "how": "read", "part": "1-40"}
+{"id": "0f589c9e-f9bd", "file": "no-clone:", "how": "read", "part": "1-40"}
+{"id": "0f589c9e-f9bd", "file": "disk", "how": "read", "part": "1-40"}
+{"id": "0f589c9e-f9bd", "file": "before", "how": "read", "part": "1-40"}
+{"id": "0f589c9e-f9bd", "file": "the", "how": "read", "part": "1-40"}
+{"id": "0f589c9e-f9bd", "file": "gate", "how": "read", "part": "1-40"}
+{"id": "b107abaa-b2b5", "file": "explorations/coordinator/climb-batch-workflow.js", "version": "11094620a069", "how": "searched", "part": "947-947 1199-1199, filtered", "words": "gate-batch-42\\b\\|gate-batch-42b\\|trimmed\\|tmp/gate"}
+{"id": "b107abaa-b2b5", "file": "explorations/coordinator/batch-roles/gate.md", "version": "72557b11bcb9", "how": "searched", "part": "9-9", "words": "gate-batch-42\\b\\|gate-batch-42b\\|trimmed\\|tmp/gate"}
+{"id": "b107abaa-b2b5", "file": "explorations/coordinator/batch-roles/judge-tree.md", "version": "f612decab3c7", "how": "searched", "part": "20-20, filtered", "words": "gate-batch-42\\b\\|gate-batch-42b\\|trimmed\\|tmp/gate"}
+{"id": "b107abaa-b2b5", "file": "explorations/coordinator/batch-roles/landing.md", "version": "8010dfdbe185", "how": "searched", "part": "9-9", "words": "gate-batch-42\\b\\|gate-batch-42b\\|trimmed\\|tmp/gate"}
+{"id": "b107abaa-b2b5", "file": "explorations/coordinator/batch-roles/main-tree.md", "version": "f6ff92e58314", "how": "searched", "part": "16-16, filtered", "words": "gate-batch-42\\b\\|gate-batch-42b\\|trimmed\\|tmp/gate"}
+{"id": "b107abaa-b2b5", "file": "explorations/coordinator/batch-roles/repair.md", "version": "aad26dd12774", "how": "searched", "part": "16-16, filtered", "words": "gate-batch-42\\b\\|gate-batch-42b\\|trimmed\\|tmp/gate"}
+{"id": "b107abaa-b2b5", "file": "explorations/coordinator/batch-roles/reviewer.md", "version": "ae225caa36be", "how": "searched", "part": "5-5", "words": "gate-batch-42\\b\\|gate-batch-42b\\|trimmed\\|tmp/gate"}
+{"id": "b107abaa-b2b5", "file": "explorations/coordinator/climb-batch-workflow.js", "version": "11094620a069", "how": "searched", "part": "947-947 1199-1199, filtered", "words": "gate-batch"}
+{"id": "b107abaa-b2b5", "file": "explorations/coordinator/batch-roles/gate.md", "version": "72557b11bcb9", "how": "searched", "part": "9-9", "words": "gate-batch"}
+{"id": "b107abaa-b2b5", "file": "explorations/coordinator/batch-roles/judge-tree.md", "version": "f612decab3c7", "how": "searched", "part": "20-20, filtered", "words": "gate-batch"}
+{"id": "b107abaa-b2b5", "file": "explorations/coordinator/batch-roles/landing.md", "version": "8010dfdbe185", "how": "searched", "part": "9-9", "words": "gate-batch"}
+{"id": "b107abaa-b2b5", "file": "explorations/coordinator/batch-roles/main-tree.md", "version": "f6ff92e58314", "how": "searched", "part": "16-16, filtered", "words": "gate-batch"}
+{"id": "b107abaa-b2b5", "file": "explorations/coordinator/batch-roles/repair.md", "version": "aad26dd12774", "how": "searched", "part": "16-16, filtered", "words": "gate-batch"}
+{"id": "b107abaa-b2b5", "file": "explorations/coordinator/batch-roles/reviewer.md", "version": "ae225caa36be", "how": "searched", "part": "5-5", "words": "gate-batch"}
