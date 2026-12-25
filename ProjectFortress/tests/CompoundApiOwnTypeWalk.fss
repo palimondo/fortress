@@ -1,0 +1,18 @@
+(* A client of an api that comprises another runs the component, whose text names the types that both apis hold (components/intro.tex, "Proposal: Compound APIs"). *)
+component CompoundApiOwnTypeWalk
+import CompoundOwnType.{...}
+export Executable
+
+object Mine extends Held
+    num(): ZZ32 = 20
+end
+
+numOf(h: Held): ZZ32 = h.num()
+
+run(): () = do
+    assert(numOf(held(3)), 3, "numOf(held(3))")
+    assert(numOf(Hold(4)), 4, "numOf(Hold(4))")
+    assert(numOf(Mine), 20, "numOf(Mine)")
+end
+
+end

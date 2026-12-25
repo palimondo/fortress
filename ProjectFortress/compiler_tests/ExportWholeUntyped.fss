@@ -1,0 +1,33 @@
+(* A component that exports an api that comprises another leaves out types that the comprised api's declarations give, and names the same types where it writes them (components/type-inference.tex, section "Type Inference for Components"; components/intro.tex, "Proposal: Compound APIs"). *)
+component ExportWholeUntyped
+export { ExportWholeUntyped, Executable }
+
+trait Held end
+object Hold(n: ZZ32) extends Held end
+held() = Hold(1)
+hold() = Hold(2)
+num(h): ZZ32 = h.n
+box(x) = Box[\Hold\](Hold(x))
+start = Hold(6)
+object Box[\T extends Held\](t: T)
+    k = Hold(7)
+    same(h) = h
+end
+object One(t) end
+
+takesHeld(h: Held): ZZ32 = 8
+takesHold(h: Hold): ZZ32 = h.n
+
+run(): () = do
+    assert(takesHeld(held()), 8, "held()")
+    assert(takesHold(hold()), 2, "hold()")
+    assert(num(Hold(3)), 3, "num(Hold(3))")
+    assert(takesHold(box(4).t), 4, "box(4).t")
+    assert(takesHold(box(4).k), 7, "box(4).k")
+    assert(takesHold(box(4).same(Hold(5))), 5, "box(4).same(Hold(5))")
+    assert(takesHold(start), 6, "start")
+    assert(takesHold(One(start).t), 6, "One(start).t")
+    println("PASS")
+  end
+
+end

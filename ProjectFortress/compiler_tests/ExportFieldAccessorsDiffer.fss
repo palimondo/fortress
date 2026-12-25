@@ -1,0 +1,37 @@
+(* An api's field is satisfied by a getter and a setter as it is declared hidden and settable (source-code.tex, subsection "Export Statements"): an object does not match its api's where its field lacks the setter or the getter that the api's field declares, declares settable a field that the api does not, leaves out the api's hidden, is private, or has another type. *)
+component ExportFieldAccessorsDiffer
+export ExportFieldAccessorsDiffer
+
+object NoSetter
+    x: ZZ32 = 1
+end
+
+object NoGetter
+    hidden var x: ZZ32 = 1
+end
+
+object HiddenNoSetter
+    hidden x: ZZ32 = 1
+end
+
+object MoreSetter
+    settable x: ZZ32 = 1
+end
+
+object MoreGetter
+    var x: ZZ32 = 1
+end
+
+object NotPublic
+    private x: ZZ32 = 1
+end
+
+object OtherType
+    var x: ZZ64 = 1
+end
+
+object Match
+    var x: ZZ32 = 1
+end
+
+end

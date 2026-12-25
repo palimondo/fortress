@@ -32,6 +32,7 @@ import com.sun.fortress.compiler.index.{FunctionalMethod => JavaFunctionalMethod
 import com.sun.fortress.compiler.index.{ParamVariable => JavaParamVariable}
 import com.sun.fortress.compiler.index.{SingletonVariable => JavaSingletonVariable}
 import com.sun.fortress.compiler.index.{TypeAliasIndex => JavaTypeAliasIndex}
+import com.sun.fortress.compiler.index.TypeConsIndex
 import com.sun.fortress.compiler.index.{Unit => JavaUnit}
 import com.sun.fortress.exceptions.InterpreterBug
 import com.sun.fortress.exceptions.StaticError
@@ -93,8 +94,8 @@ import com.sun.fortress.useful.HasAt
 object ExportChecker {
 
   /* Called by com.sun.fortress.compiler.StaticChecker.checkComponent */
-  def checkExports(component: ComponentIndex,
-                   globalEnv: GlobalEnvironment): JavaList[StaticError] = {
+  def checkExports(component: ComponentIndex)
+                  (implicit globalEnv: GlobalEnvironment): JavaList[StaticError] = {
     val overloadingChecker = new OverloadingChecker(component, globalEnv)
     val errors = new ArrayList[StaticError]()
     val componentName = component.ast.getName
@@ -319,8 +320,8 @@ object ExportChecker {
             if (!declInAPI.isInstanceOf[TraitDecl]) {
               cause = addMessage(cause, "non-trait in api, but trait in component")
             } else {
-              if (! equalListTypes(toListFromImmutable(NodeUtil.getExcludesClause(declInAPI)),
-                                   toListFromImmutable(NodeUtil.getExcludesClause(declInComp)))) {
+              if (! equalClauseTypes(toListFromImmutable(NodeUtil.getExcludesClause(declInAPI)),
+                                     toListFromImmutable(NodeUtil.getExcludesClause(declInComp)))) {
                 cause = addMessage(cause, "different excludes clauses for traits")
               }
               if (! equalComprises(declInAPI, declInComp)) {
@@ -437,13 +438,13 @@ object ExportChecker {
   }
   
   /* The function of set that satisfies the function g of an API, if any. */
-  private def matching(g: FnDecl, set: Set[FnDecl]): Option[FnDecl] =
+  private def matching(g: FnDecl, set: Set[FnDecl])(implicit env: GlobalEnvironment): Option[FnDecl] =
     set.find(f => equalFnHeaders(g.getHeader, f.getHeader, false))
 
   /* The function of set that satisfies the variable g of an API, if any.
    * Invariant: The first argument g has an arrow type.
    */
-  private def matching(g: LValue, set: Set[FnDecl]): Option[FnDecl] = {
+  private def matching(g: LValue, set: Set[FnDecl])(implicit env: GlobalEnvironment): Option[FnDecl] = {
     val arrow = g.getIdType.unwrap.asInstanceOf[ArrowType]
     set.find(f => equalTypes(arrow.getDomain, NodeUtil.getParamType(f)) &&
                   equalTypes(arrow.getRange, f.getHeader.getReturnType.unwrap))
@@ -630,7 +631,7 @@ object ExportChecker {
    *     LabelType        : not in APIs
    *     TraitType with non-type static arguments : not supported yet
    */
-  def equalTypes(left: Type, right: Type): Boolean =
+  def equalTypes(left: Type, right: Type)(implicit env: GlobalEnvironment): Boolean =
     (left, right) match {
       case (SAnyType(_), SAnyType(_)) => true
       case (SBottomType(_), SBottomType(_)) => true
@@ -674,14 +675,14 @@ object ExportChecker {
 
   /* Returns true if two lists of an array's or a matrix's extents are same. */
   private def equalListExtentRanges(left: List[ExtentRange],
-                                    right: List[ExtentRange]): Boolean =
+                                    right: List[ExtentRange])(implicit env: GlobalEnvironment): Boolean =
     left.length == right.length &&
     (left, right).zipped.forall((l, r) => equalExtentRanges(l, r))
 
   /* Returns true if two extents are same: their bases, their sizes and their
    * operators, as in 2#3 or 3:5.
    */
-  private def equalExtentRanges(left: ExtentRange, right: ExtentRange): Boolean =
+  private def equalExtentRanges(left: ExtentRange, right: ExtentRange)(implicit env: GlobalEnvironment): Boolean =
     (left, right) match {
       case (SExtentRange(_, baseL, sizeL, opL), SExtentRange(_, baseR, sizeR, opR)) =>
         equalOptStaticArgs(baseL, baseR) && equalOptStaticArgs(sizeL, sizeR) &&
@@ -693,7 +694,7 @@ object ExportChecker {
     }
 
   /* Returns true if two optional static arguments are same. */
-  private def equalOptStaticArgs(left: Option[StaticArg], right: Option[StaticArg]): Boolean =
+  private def equalOptStaticArgs(left: Option[StaticArg], right: Option[StaticArg])(implicit env: GlobalEnvironment): Boolean =
     (left, right) match {
       case (None, None) => true
       case (Some(l), Some(r)) => equalStaticArgs(l, r)
@@ -701,7 +702,7 @@ object ExportChecker {
     }
 
   /* Returns true if two optional types are same. */
-  private def equalOptTypes(left: Option[Type], right: Option[Type]): Boolean =
+  private def equalOptTypes(left: Option[Type], right: Option[Type])(implicit env: GlobalEnvironment): Boolean =
     (left, right) match {
       case (None, None) => true
       case (Some(tyL), Some(tyR)) => equalTypes(tyL, tyR)
@@ -709,13 +710,33 @@ object ExportChecker {
     }
 
   /* Returns true if two lists of types are same. */
-  private def equalListTypes(left: List[Type], right: List[Type]): Boolean =
+  private def equalListTypes(left: List[Type], right: List[Type])(implicit env: GlobalEnvironment): Boolean =
     left.length == right.length &&
     (left, right).zipped.forall((l,r) => equalTypes(l,r))
 
+  /* Returns true if two lists have the same entries, in any order: each entry of
+   * the one is the same as an entry of the other, each used once.
+   */
+  private def equalInAnyOrder[T](left: List[T], right: List[T])(same: (T, T) => Boolean): Boolean =
+    left match {
+      case Nil => right.isEmpty
+      case l :: ls => right.indexWhere(same(l, _)) match {
+        case -1 => false
+        case i => equalInAnyOrder(ls, right.patch(i, Nil, 1))(same)
+      }
+    }
+
+  /* Returns true if two extends, excludes or comprises clauses list the same
+   * types, or two static parameters or where-clause variables have the same
+   * bounds.  From the spec (source-code.tex, "Export Statements"): "The order of
+   * ... the types in the extends, excludes and comprises clauses may differ."
+   */
+  private def equalClauseTypes(left: List[Type], right: List[Type])(implicit env: GlobalEnvironment): Boolean =
+    equalInAnyOrder(left, right)((l, r) => equalTypes(l, r))
+
   /* Returns true if two optional lists of types are same. */
   private def equalOptListTypes(left: Option[List[Type]],
-                                right: Option[List[Type]]): Boolean =
+                                right: Option[List[Type]])(implicit env: GlobalEnvironment): Boolean =
     (left, right) match {
       case (None, None) => true
       case (Some(tyL), Some(tyR)) => equalListTypes(tyL, tyR)
@@ -724,19 +745,19 @@ object ExportChecker {
 
   /* Returns true if two lists of keyword types are same. */
   private def equalListKeywordTypes(left: List[KeywordType],
-                                    right: List[KeywordType]): Boolean =
+                                    right: List[KeywordType])(implicit env: GlobalEnvironment): Boolean =
     left.length == right.length &&
     (left, right).zipped.forall((l,r) => equalKeywordTypes(l,r))
 
   /* Returns true if two keyword types are same. */
-  private def equalKeywordTypes(left: KeywordType, right: KeywordType): Boolean =
+  private def equalKeywordTypes(left: KeywordType, right: KeywordType)(implicit env: GlobalEnvironment): Boolean =
     (left, right) match {
       case (SKeywordType(_, nameL, typeL), SKeywordType(_, nameR, typeR)) =>
         equalIds(nameL, nameR) && equalTypes(typeL, typeR)
     }
 
   /* Returns true if two effects are same. */
-  private def equalEffects(left: Effect, right: Effect): Boolean =
+  private def equalEffects(left: Effect, right: Effect)(implicit env: GlobalEnvironment): Boolean =
     (left, right) match {
       case (SEffect(_, throwsL, ioL), SEffect(_, throwsR, ioR)) =>
         equalOptListTypes(throwsL, throwsR) &&
@@ -744,7 +765,7 @@ object ExportChecker {
     }
 
   /* Returns true if two IdOrOps denote the same type. */
-  private def equalIdOrOps(left: IdOrOp, right: IdOrOp): Boolean =
+  private def equalIdOrOps(left: IdOrOp, right: IdOrOp)(implicit env: GlobalEnvironment): Boolean =
     (left, right) match {
       case (idl@SId(_,_,_), idr@SId(_,_,_)) => equalIds(idl, idr)
       case (SOp(_, apiL, textL, fixityL, enclosingL),
@@ -754,16 +775,38 @@ object ExportChecker {
       case _ => false
     }
 
-  /* Returns true if two Ids denote the same type. */
-  private def equalIds(left: Id, right: Id): Boolean =
+  /* Returns true if two Ids denote the same type: one name in one API, or in
+   * two that hold one declaration of it (oneDeclaration).
+   */
+  def equalIds(left: Id, right: Id)(implicit env: GlobalEnvironment): Boolean =
     (left, right) match {
       case (SId(_, apiL, textL), SId(_, apiR, textR)) =>
-        equalOptAPINames(apiL, apiR) && textL == textR
+        textL == textR && (equalOptAPINames(apiL, apiR) || oneDeclaration(left, right))
     }
+
+  /* Returns true if the APIs of two names of one text both hold the one
+   * declaration of it, as an API that comprises others holds theirs
+   * (ApiLinker).  A component that exports both names its own type by one of
+   * the two (TopLevelEnv.apiQualifyIfComponentExports).  A declaration is known
+   * by its place.
+   */
+  private def oneDeclaration(left: Id, right: Id)(implicit env: GlobalEnvironment): Boolean = {
+    def holder(name: Id) = toOption(name.getApiName).filter(env.definesApi(_)).map(env.api(_))
+    def place(t: TypeConsIndex) = NodeUtil.getSpan(t.ast.asInstanceOf[ASTNode])
+    (holder(left), holder(right)) match {
+      case (Some(l), Some(r)) if ! (l.comprises.isEmpty && r.comprises.isEmpty) =>
+        val name = SId(left.getInfo, None, left.getText)
+        (l.typeConses.get(name), r.typeConses.get(name)) match {
+          case (null, _) | (_, null) => false
+          case (dl, dr) => place(dl) == place(dr)
+        }
+      case _ => false
+    }
+  }
 
   /* Returns true if two optional method infos are the same. */
   private def equalOptMethodInfos(left: Option[MethodInfo],
-                                  right: Option[MethodInfo]): Boolean =
+                                  right: Option[MethodInfo])(implicit env: GlobalEnvironment): Boolean =
     (left, right) match {
       case (None, None) => true
       case (Some(SMethodInfo(typL, posL)), Some(SMethodInfo(typR, posR))) =>
@@ -773,11 +816,11 @@ object ExportChecker {
 
   /* Returns true if two optional APINames are same. */
   private def equalOptAPINames(left: Option[APIName],
-                               right: Option[APIName]): Boolean =
+                               right: Option[APIName])(implicit env: GlobalEnvironment): Boolean =
     (left, right) match {
       case (None, None) => true
       case (Some(SAPIName(_, idsL, _)), Some(SAPIName(_, idsR, _))) =>
-        (idsL, idsR).zipped.forall((l,r) => equalIds(l,r))
+        idsL.length == idsR.length && (idsL, idsR).zipped.forall((l,r) => equalIds(l,r))
       case _ => false
     }
 
@@ -811,7 +854,7 @@ object ExportChecker {
    * it is not permitted to export some of them and not others."
    */
   private def satisfyingFunctions(checker: OverloadingChecker, fns: Set[JavaFunction],
-                                  exported: List[FnDecl]): Set[FnDecl] = {
+                                  exported: List[FnDecl])(implicit env: GlobalEnvironment): Set[FnDecl] = {
     val unexported = fns.filter {
       case SDeclaredFunction(fd) => ! exported.exists(g => equalFnHeaders(g.getHeader, fd.getHeader, false))
       case _ => true
@@ -903,7 +946,7 @@ object ExportChecker {
 
   /* Returns true if two names of declarations are same. */
   private def equalNames(left: IdOrOpOrAnonymousName,
-                         right: IdOrOpOrAnonymousName): Boolean =
+                         right: IdOrOpOrAnonymousName)(implicit env: GlobalEnvironment): Boolean =
     (left, right) match {
       case (l: IdOrOp, r: IdOrOp) => equalIdOrOps(l, r)
       case _ => false
@@ -916,7 +959,7 @@ object ExportChecker {
    * types, which the constraints limit alike in any order.
    */
   private def equalFnHeaders(left: FnHeader, right: FnHeader,
-                             ignoreAbstract: Boolean): Boolean = (left, right) match {
+                             ignoreAbstract: Boolean)(implicit env: GlobalEnvironment): Boolean = (left, right) match {
       case (SFnHeader(sparamsL, modsL, nameL, whereL, throwsL, contractL,
                       paramsL, retTyL),
             SFnHeader(sparamsR, modsR, nameR, whereR, throwsR, contractR,
@@ -933,29 +976,29 @@ object ExportChecker {
 
   /* Returns true if two lists of static parameters are same. */
   private def equalListStaticParams(left: List[StaticParam],
-                                    right: List[StaticParam]): Boolean =
+                                    right: List[StaticParam])(implicit env: GlobalEnvironment): Boolean =
     left.length == right.length &&
     (left, right).zipped.forall((l,r) => equalStaticParams(l,r))
 
   /* Returns true if two static parameters are same. */
-  private def equalStaticParams(left: StaticParam, right: StaticParam): Boolean =
+  private def equalStaticParams(left: StaticParam, right: StaticParam)(implicit env: GlobalEnvironment): Boolean =
     (left, right) match {
       case (SStaticParam(_, varianceL, nameL, extendsL, dominatesL, dimL, absorbsL, kindL, _),
             SStaticParam(_, varianceR, nameR, extendsR, dominatesR, dimR, absorbsR, kindR, _)) =>
-        equalIdOrOps(nameL, nameR) && varianceL == varianceR && equalListTypes(extendsL, extendsR) &&
-        equalListTypes(dominatesL, dominatesR) &&
+        equalIdOrOps(nameL, nameR) && varianceL == varianceR && equalClauseTypes(extendsL, extendsR) &&
+        equalClauseTypes(dominatesL, dominatesR) &&
         equalOptTypes(dimL, dimR) && 
         absorbsL == absorbsR && kindL == kindR
     }
 
   /* Returns true if two lists of static arguments are same. */
   private def equalListStaticArgs(left: List[StaticArg],
-                                  right: List[StaticArg]): Boolean =
+                                  right: List[StaticArg])(implicit env: GlobalEnvironment): Boolean =
     left.length == right.length &&
     (left, right).zipped.forall((l,r) => equalStaticArgs(l,r))
 
   /* Returns true if two static arguments are same. */
-  private def equalStaticArgs(left: StaticArg, right: StaticArg): Boolean =
+  private def equalStaticArgs(left: StaticArg, right: StaticArg)(implicit env: GlobalEnvironment): Boolean =
     (left, right) match {
       case (STypeArg(_, liftedL, typeL), STypeArg(_, liftedR, typeR)) =>
         equalTypes(typeL, typeR) && liftedL == liftedR
@@ -972,7 +1015,7 @@ object ExportChecker {
   /* Returns true if two BoolExprs are same: two values, two names, or two
    * operations on the same.
    */
-  private def equalBoolExprs(left: BoolExpr, right: BoolExpr): Boolean =
+  private def equalBoolExprs(left: BoolExpr, right: BoolExpr)(implicit env: GlobalEnvironment): Boolean =
     (left, right) match {
       case (SBoolBase(_, _, valL), SBoolBase(_, _, valR)) => valL == valR
       case (SBoolRef(_, _, nameL, _), SBoolRef(_, _, nameR, _)) => equalIds(nameL, nameR)
@@ -987,13 +1030,13 @@ object ExportChecker {
   private def equalIntExprs(left: IntExpr, right: IntExpr): Boolean = Formula.nEq(left, right)
 
   /* Returns true if two parameters are same.
-   * The var modifier is not compared, as equalLValue does not compare it on
-   * a field: an object's value parameter is one of its fields, and an API
+   * The var modifier is not compared, as fieldFor does not compare it on a
+   * field: an object's value parameter is one of its fields, and an API
    * cannot write var on it, since the modifiers of a field in an API are
    * ApiFldMods (objects.tex, "Field Declarations"). A function's parameter
    * has no modifiers.
    */
-  private def equalParams(left: Param, right: Param): Boolean =
+  private def equalParams(left: Param, right: Param)(implicit env: GlobalEnvironment): Boolean =
     (left, right) match {
       case (SParam(_, nameL, modsL, typeL, initL, varargsL),
             SParam(_, nameR, modsR, typeR, initR, varargsR)) =>
@@ -1008,7 +1051,7 @@ object ExportChecker {
     }
 
   /* Returns true if two lists of parameters are same. */
-  private def equalListParams(left: List[Param], right: List[Param]): Boolean =
+  private def equalListParams(left: List[Param], right: List[Param])(implicit env: GlobalEnvironment): Boolean =
     left.length == right.length &&
     (left, right).zipped.forall((l,r) => equalParams(l,r))
 
@@ -1017,7 +1060,7 @@ object ExportChecker {
    * order; a function's parameter names do not (equalListParams).
    */
   private def equalOptListParams(left: Option[List[Param]],
-                                 right: Option[List[Param]]): Boolean =
+                                 right: Option[List[Param]])(implicit env: GlobalEnvironment): Boolean =
     (left, right) match {
       case (None, None) => true
       case (Some(paramL), Some(paramR)) =>
@@ -1028,7 +1071,7 @@ object ExportChecker {
 
   /* Returns true if two TraitTypeHeaders are same. */
   private def equalTraitTypeHeaders(inAPI:  TraitTypeHeader,
-                                    inComp: TraitTypeHeader): (Boolean, String) =
+                                    inComp: TraitTypeHeader)(implicit env: GlobalEnvironment): (Boolean, String) =
     (inAPI, inComp) match {
       case (STraitTypeHeader(sparamsL, modsL, _, whereL, throwsL, contractL,
                              extendsL, paramsL, declsL),
@@ -1063,7 +1106,7 @@ object ExportChecker {
    */
   private def equalOptWhereClauses(left: Option[WhereClause],
                                    right: Option[WhereClause],
-                                   ordered: Boolean): Boolean =
+                                   ordered: Boolean)(implicit env: GlobalEnvironment): Boolean =
     (left, right) match {
       case (None, None) => true
       case (Some(SWhereClause(_, bindingsL, constraintsL)),
@@ -1081,18 +1124,18 @@ object ExportChecker {
   /* Returns true if two where-clause variables are same: their names, their
    * bounds and their kinds.
    */
-  private def equalWhereBindings(left: WhereBinding, right: WhereBinding): Boolean =
+  private def equalWhereBindings(left: WhereBinding, right: WhereBinding)(implicit env: GlobalEnvironment): Boolean =
     (left, right) match {
       case (SWhereBinding(_, nameL, supersL, kindL), SWhereBinding(_, nameR, supersR, kindR)) =>
-        equalIds(nameL, nameR) && equalListTypes(supersL, supersR) &&
+        equalIds(nameL, nameR) && equalClauseTypes(supersL, supersR) &&
         kindL.getClass == kindR.getClass
     }
 
   /* Returns true if two constraints of a where clause are same. */
-  private def equalWhereConstraints(left: WhereConstraint, right: WhereConstraint): Boolean =
+  private def equalWhereConstraints(left: WhereConstraint, right: WhereConstraint)(implicit env: GlobalEnvironment): Boolean =
     (left, right) match {
       case (SWhereExtends(_, nameL, supersL), SWhereExtends(_, nameR, supersR)) =>
-        equalIds(nameL, nameR) && equalListTypes(supersL, supersR)
+        equalIds(nameL, nameR) && equalClauseTypes(supersL, supersR)
       case (SWhereTypeAlias(_, aliasL), SWhereTypeAlias(_, aliasR)) =>
         equalTypeAliases(aliasL, aliasR)
       case (SWhereCoerces(_, fromL, toL, coercesL, widensL), SWhereCoerces(_, fromR, toR, coercesR, widensR)) =>
@@ -1108,15 +1151,14 @@ object ExportChecker {
       case _ => false
     }
 
-   /* Returns true if two lists of TraitTypeWheres are same. */
+   /* Returns true if two extends clauses have the same entries, in any order. */
   private def equalListTraitTypeWheres(inAPI:  List[TraitTypeWhere],
-                                       inComp: List[TraitTypeWhere]): Boolean =
-    inAPI.length == inComp.length &&
-    (inAPI, inComp).zipped.forall((l,r) => equalTraitTypeWheres(l,r))
+                                       inComp: List[TraitTypeWhere])(implicit env: GlobalEnvironment): Boolean =
+    equalInAnyOrder(inAPI, inComp)((l, r) => equalTraitTypeWheres(l, r))
 
   /* Returns true if two TraitTypeWheres are same. */
   private def equalTraitTypeWheres(inAPI:  TraitTypeWhere,
-                                   inComp: TraitTypeWhere): Boolean =
+                                   inComp: TraitTypeWhere)(implicit env: GlobalEnvironment): Boolean =
     (inAPI, inComp) match {
       case (STraitTypeWhere(_, typeL, whereL),
             STraitTypeWhere(_, typeR, whereR)) =>
@@ -1125,19 +1167,21 @@ object ExportChecker {
 
   /* Returns true if two comprises clauses are "same" in the presence of "..." */
   private def equalComprises(declInAPI:  TraitObjectDecl,
-                             declInComp: TraitObjectDecl): Boolean = {
+                             declInComp: TraitObjectDecl)(implicit env: GlobalEnvironment): Boolean = {
     val comprisesInAPI  = toOptList(NodeUtil.getComprisesClause(declInAPI))
     val comprisesInComp = toOptList(NodeUtil.getComprisesClause(declInComp))
     if ( NodeUtil.isComprisesEllipses(declInAPI) )
       (comprisesInAPI, comprisesInComp) match {
         case (Some(tysInAPI), Some(tysInComp)) =>
-          for ( t <- tysInAPI )
-            if ( ! tysInComp.contains(t) ) return false
-          true
+          tysInAPI.forall(t => tysInComp.exists(equalTypes(t, _)))
         case (Some(tysInAPI), None) => false
         case _ => true
       }
-    else equalOptListTypes(comprisesInAPI, comprisesInComp)
+    else (comprisesInAPI, comprisesInComp) match {
+      case (None, None) => true
+      case (Some(tysInAPI), Some(tysInComp)) => equalClauseTypes(tysInAPI, tysInComp)
+      case _ => false
+    }
   }
 
   /* Returns true if declInAPI has simply {...} as a comprises clause. */
@@ -1150,7 +1194,7 @@ object ExportChecker {
    * (a private member is not among them: no private declaration takes part in satisfying an api)
    */
     
-  private def allAbstractsMadePublic(inAPI: List[Decl], inComp: List[Decl], original: String): (Boolean, String) = {
+  private def allAbstractsMadePublic(inAPI: List[Decl], inComp: List[Decl], original: String)(implicit env: GlobalEnvironment): (Boolean, String) = {
     var cause = original
     (inComp.forall( 
     	d => d match {
@@ -1189,15 +1233,17 @@ object ExportChecker {
    * is matched by a member of the same header with a body or without one.
    */
   private def equalListMembers(inAPI: List[Decl], inComp: List[Decl],
-                               original: String): (Boolean, String) =
-    if ( inAPI.length > inComp.length )
+                               original: String)(implicit env: GlobalEnvironment): (Boolean, String) = {
+    // One field declaration of several names declares as many members.
+    def members(ds: List[Decl]) = ds.map { case SVarDecl(_, lhs, _) => lhs.length ; case _ => 1 }.sum
+    if ( members(inAPI) > members(inComp) )
       (false, "missing members of the trait/object in the component")
     else {
       var cause = original
       def handleOne(l: Decl) = {
         val eq = inComp.exists(r => equalMember(l, r) ||
                                     (isAbstractMember(l) && equalAbstractMember(l, r))) ||
-                 fieldByAccessors(l, inComp)
+                 satisfiedField(l, inComp)
         if ( ! eq )
           l match {
             case SVarDecl(_,lhs,_) =>
@@ -1215,6 +1261,7 @@ object ExportChecker {
       }
       (inAPI.forall(handleOne), cause)
     }
+  }
 
   /* Returns true if a member declared abstract in the API has the header of a
    * member of the component, the abstract modifier aside.  An abstract getter
@@ -1224,7 +1271,7 @@ object ExportChecker {
    * "Traits may also include abstract field declarations that are implicit
    *  declarations of abstract getter methods."
    */
-  private def equalAbstractMember(inAPI: Decl, inComp: Decl): Boolean =
+  private def equalAbstractMember(inAPI: Decl, inComp: Decl)(implicit env: GlobalEnvironment): Boolean =
     (inAPI, inComp) match {
       case (SFnDecl(_,headerL,_,_,_), SFnDecl(_,headerR,_,_,_)) =>
         equalFnHeaders(headerL, headerR, true)
@@ -1238,40 +1285,64 @@ object ExportChecker {
       case _ => false
     }
 
-  /* Returns true if each name of a field of the API that is not hidden has a
-   * getter in the component, and also a setter where the field is settable or
-   * var: from the spec (source-code.tex, "Export Statements"), "A field
-   * declaration is satisfied by a (possibly implicit) getter and/or setter
-   * declaration, depending on whether the field is declared to be hidden
-   * and/or settable by the exported declaration."
+  /* Returns true if the component's members satisfy a field of the API: each of
+   * its names has the getter and the setter there that the API's field declares
+   * (NodeUtil.declaresGetter, declaresSetter), an explicit one or a field's own.
+   * From the spec (source-code.tex, "Export Statements"), "A field declaration is
+   * satisfied by a (possibly implicit) getter and/or setter declaration, depending
+   * on whether the field is declared to be hidden and/or settable by the exported
+   * declaration."  A hidden field of an object, which declares neither, is
+   * satisfied by a field.
    */
-  private def fieldByAccessors(inAPI: Decl, inComp: List[Decl]): Boolean =
+  private def satisfiedField(inAPI: Decl, inComp: List[Decl])(implicit env: GlobalEnvironment): Boolean =
     inAPI match {
       case SVarDecl(_, lhs, _) =>
-        lhs.nonEmpty && lhs.forall(lv => ! lv.getMods.isHidden &&
-          inComp.exists(isGetterFor(lv, _)) &&
-          ( ! needsSetter(lv) || inComp.exists(isSetterFor(lv, _)) ))
+        lhs.nonEmpty && lhs.forall(lv => (NodeUtil.declaresGetter(lv), NodeUtil.declaresSetter(lv)) match {
+          case (false, false) => inComp.exists(fieldFor(lv, _).isDefined)
+          case (getter, setter) => (! getter || inComp.exists(isGetterFor(lv, _))) &&
+                                   (! setter || inComp.exists(isSetterFor(lv, _)))
+        })
       case _ => false
     }
 
   /* Returns true if a member of the component is a getter or a setter that
    * stands for a field of the API.
    */
-  private def standsForField(inAPI: Decl, inComp: Decl): Boolean =
+  private def standsForField(inAPI: Decl, inComp: Decl)(implicit env: GlobalEnvironment): Boolean =
     inAPI match {
       case SVarDecl(_, lhs, _) =>
-        lhs.exists(lv => ! lv.getMods.isHidden &&
-          (isGetterFor(lv, inComp) || (needsSetter(lv) && isSetterFor(lv, inComp))))
+        lhs.exists(lv => (NodeUtil.declaresGetter(lv) && isGetterFor(lv, inComp)) ||
+                         (NodeUtil.declaresSetter(lv) && isSetterFor(lv, inComp)))
       case _ => false
     }
 
-  private def needsSetter(lv: LValue): Boolean =
-    lv.getMods.isSettable || lv.getMods.isVar
+  /* The field of the component's member, if any, that can stand for the API's:
+   * it has its name and its type, is not private, and declares no getter, and by
+   * the modifier settable no setter, that the API's field does not.  A setter by
+   * var or := alone need not be in the API: from the spec (traits.tex, "Abstract
+   * Field Declarations"), "for an API, the var modifier without settable only
+   * affects implementations".
+   */
+  private def fieldFor(lv: LValue, inComp: Decl)(implicit env: GlobalEnvironment): Option[LValue] = {
+    def standsFor(r: LValue) =
+      equalIds(lv.getName, r.getName) && ! r.getMods.isPrivate &&
+      (NodeUtil.declaresGetter(lv) || ! NodeUtil.declaresGetter(r)) &&
+      (NodeUtil.declaresSetter(lv) || ! r.getMods.isSettable) &&
+      ((toOption(lv.getIdType), toOption(r.getIdType)) match {
+        case (Some(tl@SType(_)), Some(tr@SType(_))) => equalTypes(tl, tr)
+        case _ => false
+      })
+    inComp match {
+      case SVarDecl(_, lhs, _) => lhs.find(standsFor)
+      case _ => None
+    }
+  }
 
   /* Returns true if a member is a getter of the field's name and type, with
-   * no static or value parameters and no where clause.
+   * no static or value parameters and no where clause, or a field that
+   * declares one.
    */
-  private def isGetterFor(lv: LValue, inComp: Decl): Boolean =
+  private def isGetterFor(lv: LValue, inComp: Decl)(implicit env: GlobalEnvironment): Boolean =
     (lv, inComp) match {
       case (SLValue(_, nameL, _, Some(tyL@SType(_)), _),
             SFnDecl(_, SFnHeader(sparamsR, modsR, nameR, None, throwsR, _,
@@ -1279,13 +1350,14 @@ object ExportChecker {
         modsR.remove(Modifiers.Abstract).equals(Modifiers.Getter) &&
         sparamsR.isEmpty && paramsR.isEmpty && throwsR.forall(_.isEmpty) &&
         equalNames(nameL, nameR) && equalTypes(tyL, retTyR)
-      case _ => false
+      case _ => fieldFor(lv, inComp).exists(NodeUtil.declaresGetter(_))
     }
 
   /* Returns true if a member is a setter of the field's name, with no static
-   * parameters, no where clause and one value parameter of the field's type.
+   * parameters, no where clause and one value parameter of the field's type, or
+   * a field that declares one.
    */
-  private def isSetterFor(lv: LValue, inComp: Decl): Boolean =
+  private def isSetterFor(lv: LValue, inComp: Decl)(implicit env: GlobalEnvironment): Boolean =
     (lv, inComp) match {
       case (SLValue(_, nameL, _, Some(tyL@SType(_)), _),
             SFnDecl(_, SFnHeader(sparamsR, modsR, nameR, None, throwsR, _,
@@ -1299,14 +1371,12 @@ object ExportChecker {
            case _ => false
          }) &&
         equalNames(nameL, nameR) && equalTypes(tyL, tyR)
-      case _ => false
+      case _ => fieldFor(lv, inComp).exists(NodeUtil.declaresSetter(_))
     }
 
-  /* Returns true if two members in traits and objects are same. */
-  private def equalMember(inAPI: Decl, inComp: Decl): Boolean =
+  /* Returns true if two methods in traits and objects are same. */
+  private def equalMember(inAPI: Decl, inComp: Decl)(implicit env: GlobalEnvironment): Boolean =
     (inAPI, inComp) match {
-      case (SVarDecl(_, lhsL, _), SVarDecl(_, lhsR, _)) =>
-        equalListLValues(lhsL, lhsR)
       case (SFnDecl(_,headerL,_,_,_), SFnDecl(_,headerR,_,e,_)) =>
 /*        if (e.isEmpty) { 
         	val mods = headerR.getMods().combine(Modifiers.Abstract) 
@@ -1317,28 +1387,6 @@ object ExportChecker {
         else */ equalFnHeaders(headerL, headerR, false)
       case _ => false
     }
-
-  /* Returns true if two lists of LValues are same. */
-  private def equalListLValues(left: List[LValue], right: List[LValue]): Boolean =
-    left.length == right.length &&
-    (left, right).zipped.forall((l,r) => equalLValue(l,r))
-
-  /* Returns true if two LValues are same.
-   * The var modifier is not compared: from the spec (traits.tex,
-   * "Abstract Field Declarations"), "the var modifier without settable
-   * only affects implementations".
-   */
-  private def equalLValue(left: LValue, right: LValue): Boolean =
-    (left, right) match {
-      case (SLValue(_, nameL, modsL, typeL, _),
-            SLValue(_, nameR, modsR, typeR, _)) =>
-        equalIds(nameL, nameR) &&
-        modsL.remove(Modifiers.Var).equals(modsR.remove(Modifiers.Var)) &&
-        ((typeL, typeR) match {
-          case (Some(tl@SType(_)), Some(tr@SType(_))) => equalTypes(tl, tr)
-          case _ => false
-        })
-  }
 
   private def toOptList[T](ol: JavaOption[JavaList[T]]): Option[List[T]] =
     if (ol.isNone) None else Some(toListFromImmutable(ol.unwrap))

@@ -1,0 +1,3 @@
+tests=XXXExportAccessorsByField
+compile
+compile_err_contains=different method x
