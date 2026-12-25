@@ -59,10 +59,10 @@ case class Unfixed(reasons: List[OverloadingError]) extends Choice
 
 /**
  * Declarations that take the call, of which no rule orders one before every
- * other: tied among coercions, or as they are, each `ofUnit` declared in the
- * unit being checked.
+ * other, tied among coercions or as they are, and the places of those tied as
+ * they are.
  */
-case class Tied(declarations: List[ArrowType], byCoercion: Boolean, ofUnit: Boolean) extends Choice
+case class Tied(declarations: List[ArrowType], byCoercion: Boolean, places: List[Span]) extends Choice
 
 /**
  * What the choice asks of the checker: about one declaration and about one
@@ -116,9 +116,8 @@ trait CallRules {
  *
  * @param ties The log of the coercion oracle: a tie that the oracle meets on
  *             the way to an answer is there, for whoever asks to report.
- * @param unitFile The file of the unit being checked.
  */
-class DeclarationChoice(rules: CallRules, traits: TraitTable, ties: ErrorLog, unitFile: String)
+class DeclarationChoice(rules: CallRules, traits: TraitTable, ties: ErrorLog)
                        (implicit analyzer: TypeAnalyzer, coercions: CoercionOracle) {
 
   // The question with the numerals at the types of the values given.
@@ -747,8 +746,6 @@ class DeclarationChoice(rules: CallRules, traits: TraitTable, ties: ErrorLog, un
       val top = order.minimal
       val distinct = distinctOf(top)
       val decided: Option[Ranked] = decide(distinct)
-      // A candidate declared in the unit being checked.
-      def ofThisUnit(c: Ranked) = c.span.exists(_.getFileName == unitFile)
 
       val head: Option[Ranked] =
         if (top.size == 1) top.headOption
@@ -757,7 +754,7 @@ class DeclarationChoice(rules: CallRules, traits: TraitTable, ties: ErrorLog, un
         // types, is the numeral's or an ambiguity.
         else if (top.nonEmpty && top.exists(counted) &&
                  !top.forall(c => sameTypes(paramTypes(c), paramTypes(top.head))))
-          decideByNumerals(candidates, top).orElse(return Tied(top.map(_.shown), true, false))
+          decideByNumerals(candidates, top).orElse(return Tied(top.map(_.shown), true, Nil))
         // P-60's tie, typed by the intersection of its candidates' return
         // types, keeps the first in the order of place; so does a tie among
         // arrows that no declaration gives, as an intersection type's, and one
@@ -767,11 +764,9 @@ class DeclarationChoice(rules: CallRules, traits: TraitTable, ties: ErrorLog, un
           sorted.headOption
         // A tie that an override decides; any other tie that the rules leave
         // is a static error, among the unit's own declarations as among
-        // imported ones (P-181). Among the unit's own declarations, its error
-        // is held: it waits for the overloading check, whose refusal of the
-        // set, where it refuses one, is reported in its place (fork K1).
+        // imported ones (P-181).
         else decideByOverride(distinct).orElse(
-          return Tied(distinct.map(_.declared), top.exists(counted), top.forall(ofThisUnit)))
+          return Tied(distinct.map(_.declared), top.exists(counted), distinct.flatMap(_.span)))
       Chosen(head.toList.map(_.candidate) ++ sorted.filterNot(c => head.exists(_ eq c)).map(_.candidate),
              (if (decided.isDefined) None else tieType(top)).getOrElse(head.getOrElse(sorted.head).candidate.arrow.getRange))
     }

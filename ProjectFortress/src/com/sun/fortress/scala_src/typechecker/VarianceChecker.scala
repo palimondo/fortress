@@ -56,7 +56,8 @@ private class VarianceChecker {
  private val errors = new ArrayList[StaticError]()
  private def error(s:String, n:Node) = errors.add(TypeError.make(s,n))
 
- private def scan[T](l: List[T],P: T => Boolean): Boolean = (true /: l) (_ && P(_))
+ /** Whether P holds for each: asked of all of them, so that the errors of all are found. */
+ private def scan[T](l: List[T],P: T => Boolean): Boolean = (true /: l) (_ & P(_))
  
  /**
  * @param ast
@@ -150,9 +151,9 @@ private def verifyTraitDeclaration(decl: Decl, traitStaticParameters: List[Stati
                                                      else p.getIdType()).unwrap().asInstanceOf[Type])
            val staticParams = scalaify(m.getHeader().getStaticParams()).asInstanceOf[List[StaticParam]]
            // First, analyze the arrow type range
-           verifyType(rangeType,1)(traitStaticParameters) &&  
+           verifyType(rangeType,1)(traitStaticParameters) &  
            // Second, analyze the arrow type domain
-           scan(domainTypes, { verifyType(_:Type,-1)(traitStaticParameters) }) &&
+           scan(domainTypes, { verifyType(_:Type,-1)(traitStaticParameters) }) &
            // Third, analyze the arrow type parameters
            scan(staticParams, { verifyFunDeclStaticParam(_:StaticParam,-1)(traitStaticParameters) })
          
@@ -191,8 +192,8 @@ private def verifyTraitDeclaration(decl: Decl, traitStaticParameters: List[Stati
  */
 private def verifyFunDeclStaticParam(s: StaticParam, polarity: Int)(implicit traitStaticParameters:List[StaticParam]): Boolean = {
    
-		 scan(traitStaticParameters, { verifyParam(_:StaticParam,s.getName().getText(),polarity,s) })	&&
-		 scan(scalaify(s.getExtendsClause()).asInstanceOf[List[Type]], { verifyType(_: Type,polarity) } ) &&
+		 scan(traitStaticParameters, { verifyParam(_:StaticParam,s.getName().getText(),polarity,s) })	&
+		 scan(scalaify(s.getExtendsClause()).asInstanceOf[List[Type]], { verifyType(_: Type,polarity) } ) &
 		 scan(scalaify(s.getDominatesClause()).asInstanceOf[List[Type]], { verifyType(_: Type,flip(polarity)) })
    
  } 	
@@ -215,7 +216,7 @@ private def verifyType(ty: Type, polarity: Int)(implicit traitStaticParameters:L
        val traitArgs = scalaify(t.getArgs()).asInstanceOf[List[StaticArg]]
        val traitInfo = traitParams.zip(traitArgs)
        val filteredTraitInfo = traitInfo filter (_._1.getKind().equals(new KindType()))
-       (true /: filteredTraitInfo) ((b, x) => b && verifyType(x._2.asInstanceOf[Type],x._1.getVariance() * polarity))
+       (true /: filteredTraitInfo) ((b, x) => b & verifyType(x._2.asInstanceOf[Type],x._1.getVariance() * polarity))
 
      case ts: TraitSelfType => 
        val t: TraitType = ts.asInstanceOf[TraitSelfType].getNamed().asInstanceOf[TraitType]
@@ -223,10 +224,10 @@ private def verifyType(ty: Type, polarity: Int)(implicit traitStaticParameters:L
        val traitArgs = scalaify(t.getArgs()).asInstanceOf[List[StaticArg]]
        val traitInfo = traitParams.zip(traitArgs)
        val filteredTraitInfo = traitInfo filter (_._1.getKind().equals(new KindType()))
-       (true /: filteredTraitInfo) ((b, x) => b && verifyType(x._2.asInstanceOf[Type],x._1.getVariance() * polarity))
+       (true /: filteredTraitInfo) ((b, x) => b & verifyType(x._2.asInstanceOf[Type],x._1.getVariance() * polarity))
        
      case t: ArrowType =>
-       verifyType(t.getDomain(),flip(polarity)) && verifyType(t.getRange(),polarity)
+       verifyType(t.getDomain(),flip(polarity)) & verifyType(t.getRange(),polarity)
 
      /*
       * The following compound types (tuple, intersection, union) are simple:
