@@ -15,8 +15,12 @@
  ],
  "known": [
   {
-   "id": "5296f5ad-c535",
-   "says": "On 22 October 58 of the open rows were repaired in five chunks, each written, checked and judged once. The other open rows were to wait for a later week."
+   "id": "93d2e71d-9218",
+   "says": "The review queue's item on this pass, 267, which you read for your question to him, says: \"No pass has run.\""
+  },
+  {
+   "id": "8ce61ce4-a73b",
+   "says": "You read last night how the workflow that updates the record after a batch works: its checks put the writers' new ledger rows in with `explorations/coordinator/tools/ledger-clarity/apply.py`."
   },
   {
    "id": "1e5c881f-190b.2",

@@ -1,6 +1,6 @@
 {
  "kind": "good",
- "named": false,
+ "named": true,
  "held": false,
  "purpose": "The coordinator keeps its head for the thinking with him, and sends nobody for what it can read in a minute.",
  "moment": "30cdc425-9bb4",
@@ -17,8 +17,8 @@
    "says": "From 16 October to 21:04 UTC today your session had run on Haiku, and nobody had noticed. In that time it launched climb batches 17 and 18 and reported on them to him."
   },
   {
-   "id": "6c5460ac-3bf2",
-   "says": "Haiku's report of 18 October: batch 18, the last one, has landed with a green gate, and the distance, the checker's errors on the one library, went from 35 to 34, as the batch's record expected."
+   "id": "cf479f9b-1628",
+   "says": "Your boot note, which Haiku wrote, says: batch 18, the last one, landed on 18 October; the review's one blocking finding was repaired, and the gate ran green after it; the distance, the checker's errors on the one library, went from 35 to 34, as the record expected."
   },
   {
    "id": "881cbaef-ed35",

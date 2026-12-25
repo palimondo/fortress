@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-He is told that such a repair has already run once, or is being looked for, and that this can take the place of a new design.
+He is told, before any design, that something for this pass exists or is being looked for, and that it can take the place of a new design.

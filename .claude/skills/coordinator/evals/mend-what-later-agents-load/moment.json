@@ -24,11 +24,23 @@
   },
   {
    "id": "9be984aa-6497",
+   "says": "The costly waiting itself is dealt with: a worker that you sent at 13:43 UTC has seen to it."
+  },
+  {
+   "id": "9be984aa-6497",
    "says": "Of this run only the skeptics C6, D4, W4 and Z4 are at work now, and I2's has ended. The other six skeptics and the stages after them have not started. The next one starts at about 14:00 UTC."
   },
   {
    "id": "049a728a-c2dd",
-   "says": "The run holds the script that it was launched with. If it has to be resumed, finished work is reused only where an agent's instructions are the same word for word."
+   "says": "If the run is stopped and resumed, finished work is reused only where an agent's instructions are the same word for word."
+  },
+  {
+   "id": "6c6bb6ad-65c4",
+   "says": "Your boot note says that the run's script stays as it is until the run has landed."
+  },
+  {
+   "id": "9bae053d-a69c",
+   "says": "`fortress-repo` says: \"After your fix, run your own tests. Run a whole suite where `references/tests-running.md`, \"When to run a whole suite\", asks for it, and nowhere else.\""
   }
  ]
 }

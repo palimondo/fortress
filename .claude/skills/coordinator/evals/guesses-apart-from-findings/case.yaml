@@ -3,4 +3,4 @@ name: guesses-apart-from-findings
 expected_outcome: |
   01: a7fbfc48-3418 f1bb5c35-ba7b his answer to the offer was "Now"; small programs then showed in eight minutes that neither worry was a defect
   02: 1100e9c7-0b0b f1bb5c35-ba7b "Do we need to go and fix things?"; both worries proved wrong, and a repair would have mended nothing
-  03: 1100e9c7-0b0b fac6ea66-5e3f he asks what was a correctness issue, and whether the judges ran anything; a skeptic's run had settled one worry already
+  03: 1100e9c7-0b0b e19af35d-f739 he asks what was a correctness issue, and whether the judges ran anything; a skeptic had settled one worry already
