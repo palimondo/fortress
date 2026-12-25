@@ -1,0 +1,14 @@
+component SkWn1
+export Executable
+object Boom extends UncheckedException end
+nest(p: ((ZZ64, ZZ32), String)): ZZ64 = do (a, b) = p; (c, d) = a; c end
+nestg[\S\](p: ((S, ZZ64), String)): S = do (a, b) = p; (c, d) = a; c end
+nests[\S\](p: ((S, ZZ32), String)): S = do (a, b) = p; (c, d) = a; c end
+flat[\S\](p: (S, ZZ64)): S = do (a, b) = p; a end
+run(): () = do
+    println("1 " || nest(((1, 2), "a")))
+    println("2 " || nests(((1, 2), "a")))
+    println("3 " || flat((1, 2)))
+    println("4 " || nestg(((1, 2), "a")))
+end
+end

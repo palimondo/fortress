@@ -35,13 +35,15 @@ Closed:
 - 1735, commit 594289af8d, test `ProjectFortress/one_library_tests/OneLibraryPairWithNumeralInstance.test`.
 - 1718, commit 4a124759ff, test `ProjectFortress/compiler_tests/TypecaseTupleNameOverUnion.test`.
 
-Three new rows. In section "12. The compiled path: constructs, crashes and the switch-over":
+Four new rows. In section "12. The compiled path: constructs, crashes and the switch-over":
 
 | NEW-T-1 | the compiled checker refuses to take apart a `typecase` clause's name bound at a tuple type where an element has two traits, the clause's and one beside it: `(s, n) = q` in `q: (Solid, ZZ32) =>` over `(a, 3)` for `a: Named`, 'Right-hand side has type AND((Solid, ZZ32),(Named, ZZ32))' | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/expressions/typecase.tex`, "Typecase Expressions" | `ProjectFortress/compiler_tests/XXXTypecaseTupleNameTwoTraits.test` | climb batch 45 rung T | siblings: R-1718, R-559, R-1067, R-1713. So over a conditional of two objects that share a second trait. The element's type is the intersection, for which the run time has no class in a tuple (R-559). So also where the clause's type lies above the one trait that the objects share, as `(Object, ZZ32)`: with that trait the checker accepts, and the program dies, 'IncompatibleClassChangeError', since `CodeGen.clauseNameType` holds the name at the clause's type. `Misc.met` keeps the intersection of the two tuple types, at which a call at either trait runs. Walk runs the test. Workaround: name the elements, `(s: Solid, n: ZZ32) =>`. |
 
 In section "7. Numerals, floats and comparisons":
 
 | NEW-T-2 | the compiled checker refuses a call of an overloaded function whose argument is an `if` of numerals, or of tuples of them: `one(if k = 1 then 1 else 3 end)` for `one(x: ZZ32)` beside `one(x: RR64)`, 'Ambiguous call to function one'; walk runs the `ZZ32` one, as for `one(1)` | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/inference.tex`, "A Numeral Whose Conversions Tie" | `ProjectFortress/compiler_tests/XXXNumeralJoinAtOverloadedFunction.test` | climb batch 45 rung T's skeptic | siblings: R-1705, R-1714. Where the conversions of a numeral tie, it reads as its default; `DeclarationChoice` settles such a tie for an argument that is a numeral, not for one whose results are. So on 4b11603bae. A typed binding, a type parameter and one declaration alone take the same `if`. Workaround: bind the argument first. |
+
+| NEW-T-4 | under walk, pairs of numerals at one type parameter do not meet position by position where no one pair holds the widest numeral of each: `former((3000000000, 1), (2, 3000000000))` for `former[\T\](x: T, y: T): T` answers a `ZZ64` and the `ZZ32` 1; compiled, a `ZZ64` 1 | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/inference.tex`, "A Numeral Whose Conversions Tie" | `ProjectFortress/tests/XXXNumeralPairsAtTypeParameterWalk.fss` | climb batch 45 rung T's skeptic | siblings: R-1317, R-1714. `Numerals.meet` (`interpreter/evaluator/values/Numerals.java`) reads a pair as a value of its type at its own defaults, and takes the narrowest of the pairs' types that holds every pair, which here is none; `former((1, 2), (3000000000, 4))` meets. So on 4b11603bae. Workaround: written static arguments. |
 
 In section "2. Types: generics, static parameters, inference and coercion":
 
@@ -73,7 +75,7 @@ Walk's half of 1701 has no row: it is mended (commit 24c9e55177, `tests/NumeralJ
 ## For the gather
 
 - `explorations/compile-ladder/gate/suite-compiled.tsv` does not change.
-- `NEW-T-1`, `NEW-T-2` and `NEW-T-3` are named in this file, in REPORT.md and in SKEPTIC.md alone; no test names them.
+- `NEW-T-1` to `NEW-T-4` are named in this file, in REPORT.md and in SKEPTIC.md alone; no test names them.
 - Test files that are gone: `compiler_tests/XXXNumeralTupleUnlikeDefaults`, `XXXNumeralTupleJoinAtTypeParameter`, `XXXTypecaseTupleNameOverUnion` and `one_library_tests/XXXOneLibraryPairWithNumeralInstance`, each now without its `XXX`, and `one_library_tests/OneLibraryPairWithNumeralInstanceLink.test`, whose link `OneLibraryPairWithNumeralInstance.test` holds.
 
 ## Revival change

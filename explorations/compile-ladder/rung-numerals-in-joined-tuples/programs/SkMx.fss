@@ -1,0 +1,14 @@
+component SkMx
+export Executable
+show(x: Any): String = typecase x of
+    s: String => "String " || s
+    n: ZZ32 => "ZZ32 " || n
+    n: ZZ64 => "ZZ64 " || n
+    else => "else"
+  end
+run(): () = do
+    k: ZZ32 = 1
+    (a, b) = if k = 1 then (if k = 2 then "x" else 1 end, 2) else (if k = 3 then "y" else 3 end, 4) end
+    println(show(a) || " " || show(b))
+end
+end

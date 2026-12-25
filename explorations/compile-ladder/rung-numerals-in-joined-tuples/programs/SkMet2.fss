@@ -1,0 +1,56 @@
+component SkMet2
+export Executable
+trait Shape
+  nm(): String
+end
+trait Round extends Shape end
+object Sq extends Shape
+  nm(): String = "sq"
+end
+object Ci extends Round
+  nm(): String = "ci"
+end
+object El extends Round
+  nm(): String = "el"
+end
+object Bx[\T extends Any\](v: T) extends Shape
+  nm(): String = "bx"
+end
+three(k: ZZ32): String = typecase (if k = 1 then Sq else Ci end, k) of
+    q: (Shape, ZZ32) => do (s, n) = q; s.nm() || n end
+    else => "else"
+  end
+part(k: ZZ32): String = typecase (if k = 1 then Sq else Ci end, k) of
+    q: (Sq, ZZ32) => do (s, n) = q; s.nm() || n end
+    else => "else"
+  end
+round(k: ZZ32): String = typecase (if k = 1 then El else Ci end, k) of
+    q: (Round, ZZ32) => do (s, n) = q; s.nm() || n end
+    else => "else"
+  end
+both(k: ZZ32): String = typecase (if k = 1 then El else Ci end, if k = 1 then Sq else Ci end) of
+    q: (Round, Shape) => do (s, t) = q; s.nm() || t.nm() end
+    else => "else"
+  end
+generic[\T extends Shape\](a: T, k: ZZ32): String = typecase (a, if k = 1 then Sq else Ci end) of
+    q: (Shape, Shape) => do (s, t) = q; s.nm() || t.nm() end
+    else => "else"
+  end
+boxes(k: ZZ32): String = typecase (if k = 1 then Bx[\ZZ32\](1) else Sq end, k) of
+    q: (Shape, ZZ32) => do (s, n) = q; s.nm() || n end
+    else => "else"
+  end
+scalar(k: ZZ32): String = typecase (if k = 1 then Sq else Ci end) of
+    m: Shape => m.nm()
+    else => "else"
+  end
+run(): () = do
+    println(three(1) || three(2) || "-")
+    println(part(1) || part(2))
+    println(round(1) || round(2))
+    println(both(1) || both(2))
+    println(generic[\Ci\](Ci, 1) || generic[\Shape\](Sq, 2))
+    println(boxes(1) || boxes(2))
+    println(scalar(1) || scalar(2))
+end
+end

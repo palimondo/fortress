@@ -1,0 +1,17 @@
+(* The numerals at one position of the pairs that one type parameter takes stand at the narrowest default that holds them all, each position by itself, also where no one pair holds the widest numeral of every position (inference.tex, section "A Numeral Whose Conversions Tie"). *)
+component XXXNumeralPairsAtTypeParameterWalk
+export Executable
+
+tn(x: ZZ32): String = "ZZ32 " x
+tn(x: ZZ64): String = "ZZ64 " x
+former[\T\](x: T, y: T): T = x
+
+run(): () = do
+    (a, b) = former((1, 2), (3000000000, 4))
+    assert(tn(a) " " tn(b), "ZZ64 1 ZZ32 2", "the widest numerals in one pair")
+    println("REACHED")
+    (c, d) = former((3000000000, 1), (2, 3000000000))
+    assert(tn(c) " " tn(d), "ZZ64 3000000000 ZZ64 1", "the widest numeral of each position in another pair")
+end
+
+end

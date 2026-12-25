@@ -1,0 +1,26 @@
+component SkExp
+export Executable
+show(x: Any): String = typecase x of
+    s: String => "String"
+    n: ZZ32 => "ZZ32"
+    n: ZZ64 => "ZZ64"
+    n: RR64 => "RR64"
+    else => "else"
+  end
+f(p: (Any, ZZ64)): String = do (a, b) = p; show(a) || " " || show(b) end
+g(p: (Object, ZZ64)): String = do (a, b) = p; show(a) || " " || show(b) end
+run(): () = do
+    k: ZZ32 = 1
+    println("1 " || f(if k = 1 then (1, 2) else (3, 4) end))
+    println("2 " || f((1, 2)))
+    p: (Any, ZZ64) = if k = 1 then (1, 2) else (3, 4) end
+    (a, b) = p
+    println("3 " || show(a) || " " || show(b))
+    (c: Any, d: ZZ64) = if k = 1 then (1, 2) else (3000000000, 4) end
+    println("4 " || show(c) || " " || show(d))
+    println("5 " || g(if k = 1 then (1, 2) else (3, 4) end))
+    q: (Any, ZZ64) = (1, 2)
+    (e, h) = q
+    println("6 " || show(e) || " " || show(h))
+end
+end
