@@ -144,6 +144,8 @@ def result(M, S, said, drawn, quiet, natural):
     out.append('By situation, with the list. A situation that is named at quiet texts as often as at its own tells a program nothing.\n\n' + table(['no', 'situation', 'texts at which the curator stepped in for it', 'the session named it there', 'and asked the same as the curator', 'named at texts that drew another one', 'named at quiet texts', 'of these strong'], rows))
     size = lambda L: '%d' % statistics.median(len(M.text[t].text) for t, _, _ in L)
     out.append('The texts are equally long as far as that could be had: half of those that drew a move have more than %s characters, half of the quiet ones more than %s. A question at a quiet text isn\'t for that a bad one: the curator may have let it pass, or not have read so far.' % (size(drawn), size(quiet)))
+    some = ['- `%s` %s. The curator: %s. The session: %s.' % (t, C.stamp(M.text[t].ts), '; '.join('"%s" (%s)' % (v['words'], v['asks']) for v in L[:3]), '; '.join('%s (%s)' % (q['question'], q.get('same') or '-') for q in said['list', t]) or 'nothing') for t, _, L in spread(drawn, 24) if ('list', t) in said]
+    out.append('### Both side by side, at texts drawn evenly\n\nThe ID is the coordinator\'s text. In brackets behind the session\'s question: how it stands to what the curator asked.\n\n' + '\n'.join(some))
     return '\n\n'.join(out)
 
 
