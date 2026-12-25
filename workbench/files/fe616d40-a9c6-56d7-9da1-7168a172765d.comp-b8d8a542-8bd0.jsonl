@@ -67,3 +67,11 @@
 {"id": "ea617078-d7c9", "timestamp": "2026-12-25T11:39:41.302Z", "file": ".claude/skills/coordinator/references/delegating.md", "version": "96d667187492", "how": "given", "part": "part"}
 {"id": "5a890a24-542b", "file": "/tmp/claude-0/s/942566632896/scratchpad/skill-1225/writer.out", "how": "read"}
 {"id": "5a890a24-542b", "file": "/tmp/claude-0/s/942566632896/scratchpad/skill-1225/for-his-yes.md", "how": "read"}
+{"id": "edd66342-2789", "file": "explorations/perf-probes/dead-code/REPORT.md", "version": "121ae9523611", "how": "searched", "part": "3-3 5-5 21-21 33-33 35-35 37-44 46-46 48-48 50-62 64-64 66-72 74-74 83-83 92-92 104-104 112-112 116-116 159-159 223-223 237-237 247-247 260-260 275-275 311-311 320-320 332-332 349-349", "words": "^#"}
+{"id": "edd66342-2789", "file": "explorations/perf-probes/dead-code/REPORT.md", "version": "121ae9523611", "how": "read", "part": "part, filtered"}
+{"id": "edd66342-2789", "file": "explorations/coordinator/PLAN.md", "version": "9bb8d11bb53f", "how": "searched", "part": "73-73", "words": "dead-code"}
+{"id": "ba63dbfb-6571", "file": "explorations/coordinator/tools/record.py", "version": "9118f4b2d589", "how": "read", "part": "1-45, filtered"}
+{"id": "7ad296ad-a7f2", "file": "explorations/perf-probes/dead-code/REPORT.md", "version": "121ae9523611", "how": "searched", "part": "177-177 228-228 330-330, filtered", "words": "HygienicRenamer\\|JavaDBRepository"}
+{"id": "d6fcce6d-bc98", "file": "/tmp/claude-0/s/942566632896/scratchpad/skill-1225/writer2.out", "how": "read", "part": "last 5000 bytes"}
+{"id": "c78f44f8-9564", "file": "/tmp/claude-0/s/942566632896/scratchpad/skill-1225/writer2.out", "how": "read", "part": "part"}
+{"id": "c78f44f8-9564", "file": "/tmp/claude-0/s/942566632896/scratchpad/skill-1225/for-his-yes.md", "how": "read"}
