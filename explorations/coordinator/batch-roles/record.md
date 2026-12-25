@@ -27,6 +27,8 @@ A rung that did not land leaves no code here. Take its `REPORT.md` and `SKEPTIC.
 
 A rung's lines are drafts. You own the wording of each entry, since the next batch acts on it without opening the report.
 
+Ask of each draft first whether a later worker or planner would do something wrong without it. If a repair has only made Fortress do what anybody expects, its test and the closed row hold that, and the draft does not go in. The same question goes to an entry whose row this batch closes: if nothing in it is needed any more, move it into its history with `record.py remove`, and say why. `RECORD.md` names in a line each draft that stayed out and each entry that left.
+
 1. **Write** each new fact as an entry, or rewrite in place the entry that it changes, through `python3 explorations/coordinator/tools/record.py`, the only way into the file. One `apply` file for all is best: sent twice, it writes nothing twice. Each change gets its provenance: `--from` the report's section, `--commit`, `--by`, and why in `--note`.
 2. **What an entry is.** It reads on its own. Its title is one sentence, the main claim, in the words that a search would use. Then only what it needs: limits, how it works, an open defect by its row, the kind of its evidence (observed in a run or a test, read in the code, read in the history, inferred), and the report's section with the detail. It holds one claim that can be kept up to date by itself, and states the present: no plan, no status, no batch, no date.
 3. **Check it against its source.**
