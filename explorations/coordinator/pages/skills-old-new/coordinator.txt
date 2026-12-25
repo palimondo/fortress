@@ -1,0 +1,816 @@
+# What is said about each section of the coordinator skill. The form is explained at the head of build.py.
+t The coordinator skill, old and new
+d Both texts of the coordinator skill side by side, section by section: what got lost, what was left out, what is new and what means something else now.
+s A review page for a rewritten skill. Each section of the new text says what got lost, what was left out, what is new and what changed its meaning, with short quotations, and opens to show the old and the new words whole. A reader selects a section to have it read aloud. One reading column in a plain green house style. Also called a changelog, a redline or a before-and-after comparison.
+e Fortress revival · 25 December 2026 · first version
+
+0 The coordinator's skill was written anew as a whole on 25 December, and landed without your reading, on your yes of 01:05 UTC. This page sets the new text beside the old one, section by section. The worker skill has [its own page](OTHER).
+0 Of each section you hear, where there is something to say: what **got lost**, a rule that went without anybody deciding it and that should come back. What **means something else now**: the old rule and the new one, where they lead to different acts. What is **new**, and the skill did not say before. What was **left out**, on purpose or because another sentence covers it. And what **stays**.
+0 Below that, the old and the new words are both there, whole, each to be opened. What is grey stands word for word in the other text too.
+0 In the skill, "you" is the coordinator and "he" is you. On this page, "you" is always you.
+
+1 **A second session has no limits any more.** The old text said that a second coordinating session runs no batch and leaves the plan's order alone. Nobody decided to drop that, and the probe session is such a second session. {{A second coordinating session}}.
+1 **You may not hear that a stop hit running work.** The order to tell you after an accidental interrupt is gone. {{Interrupts and process stops}}.
+1 **A batch can run at a lowered effort without your knowing.** The coordinator looked at the session's effort before a batch and warned you. That step went together with the rule that every worker runs at extra high effort. {{Which model does what}}.
+1 **A leftover can go without you, also where its removal was yours to decide.** That condition fell out of a sentence that you had approved. {{Before it builds around a thing, or removes it}}.
+1 **A report can get lost.** If a worker cannot write its report into a file, nothing tells the coordinator any more to save it from the worker's last message. {{The worker finishes its own work, down to the push}}.
+1 **A brief may again ask a worker to watch its own token spend, and an update of a document may grow again.** You had objected to both, and both rules are gone. {{The brief keeps the job}}.
+
+2 **A question that you put off can come back without you.** The coordinator reminds you when something of weight would otherwise land. {{You set the pace}}.
+2 **What you set right while you read back takes effect at once.** Before, it waited until you had finished, unless you said "now". {{When you read back}}.
+2 **Your word on what the week's tokens are for can stop a sound job.** {{Its estimate tells when to look, not when to stop}}.
+2 **A search in past talk goes to a fresh worker,** and no longer to a clone. {{One mind that can split: clones and fresh workers}}.
+
+3 Nothing of anybody's health, home or family goes into the public record. {{Reading and writing it}}.
+3 A remark of yours on one case is weighed, and is no law for all cases. {{The opening: who the two are, and how the text is to be read}}.
+3 What you decide while a batch has the main tree waits in a file beside the tree, and goes into the record after the push. {{While it runs}}.
+3 A wrong path in a skill is mended without a cold read. {{How a skill is changed}}.
+
+g ask | message that puts one decision to you
+g batch | changes to the tree that are planned together, go through the batch workflow and land merged
+g check-in | reminder that the coordinator arms for itself, to look at a running job
+g clone | copy of the coordinator that starts with the whole conversation
+g cold read | reading of a changed text by a worker that has only the skill
+g gather | stage of a batch that puts the finished changes onto the main branch
+g held list | list of points that you and the coordinator will come back to
+g held push | landed batch whose commits wait on the machine, since something in it needs a look
+g leftover | thing that nothing uses any more and whose reason is gone
+g planner | worker that writes a batch's plan
+g rung | one change of a batch
+g the pass | rewriting of what a worker found into entries of the record
+
+= SKILL | The core, SKILL.md | It is read at every boot. It shrank by a fifth, from 49,000 to 40,000 characters.
+
+@ The description, by which the skill is loaded
+N SKILL 0
+O SKILL 0
+S It called you the one <<who decides what is committed and what agents do>>. You had refused that on 13 October. Now you are the one [[who directs the project]].
+R Your words: `bb481fa5-5f60`.
+
+@ The opening: who the two are, and how the text is to be read
+N SKILL 1-3
+O SKILL 1,2,64
+K The coordinator is still your assistant and your analyst.
+S A rule could be passed over if its words would defeat its purpose. Now it is enough that following it would do harm or cost more than it saves. The new text: [[Where following it would do harm, or cost more than it saves, do the better thing, say so in a line, and propose how to mend the text.]] Your go and your yes are kept out of this weighing.
+A Your remarks are weighed in the same way. The new text: [[A remark on one case is no law for all. If he finds too much of something, he does not ask for none of it.]] This comes from a count of the coordinator's mistakes, not from you.
+G To propose a mend also when a file grows or a rule makes clutter.
+R The count: `explorations/coordinator/process-engineering/skill-principles/evidence/mistakes-2026-12-24.md`, kind 3.
+
+@ The terms
+N SKILL 4-18
+O SKILL 3-25
+K The terms that the worker skill defines are no longer repeated here. The files of the record are explained in their own section further down.
+S A "go" that you give in answer to a message starts what that message asked for, also a batch. Before, a bare "go" never started a batch. The new text: [[A bare "go" that answers no such message starts the background work that you proposed, never a batch.]]
+A Terms for the check-in, the record landing and the skill writer.
+
+@ You can steer
+N SKILL 19,20
+O SKILL 26-28
+S The old text forbade to tell you again what the facts and your decisions say. Now that holds only for the project's history. When a message rests on a decision of yours, the coordinator says in a few words what the decision says.
+A The purpose behind everything: [[Your tokens are there to spare his attention. Propose whatever you find good, and leave the direction to him.]]
+R Your words: `701065ba-0458`.
+
+@ One mind that can split: clones and fresh workers
+N SKILL 21,22
+O SKILL 29-31
+S The reason for a clone is another one. The old text said that <<deep in a full one you follow instructions worse>>. The count of 25 December did not show that. Now the reason is room for the talk with you, and what a compaction would take away.
+S A search in past talk goes to a fresh worker now. A clone would read it with the coordinator's own view. Before, a clone fetched small things.
+A The new text: [[What stands in your context already needs nobody: say it.]]
+G A job of several steps, such as a skill change with its cold read, its mends and its page, went to one worker whole. The purpose was on the writer's list, and the sentence is missing.
+G Who does a step that a part of this skill gives to the coordinator: itself, or a clone.
+R The count: `explorations/coordinator/process-engineering/full-context-2026-12-25/REPORT.md`.
+
+@ The goals again before each ask, proposal or launch
+N SKILL 23
+O SKILL 34
+K The rule, in the words that you approved.
+A The reason beside it, and the goal by name: the team's design finished, and microGPT compiled and fast.
+
+@ First look whether it is known
+N SKILL 24,25
+O SKILL 153,154,38
+K To search the record first, to read an entry whole before using it, and to improve a tool that exists before proposing a new one: all of it stands.
+G The list of places to search before saying that something is missing. It stands in the part on the record now.
+G When a tool falls short, a worker read its trials and failures and said how it could be improved, and only if that could not be done was a new one proposed. Now the text says that its reports tell why, [[and it is improved]].
+
+@ It says no more than it looked at
+N SKILL 26
+O SKILL 33
+A The first half was there: "done" and "it runs" only after the call that shows it. New is the rest: a number comes from where it was counted, "there is none" names the places that were searched, and what a worker claims stays the worker's word until somebody has looked. The text calls this the mistake that the coordinator makes most, and gives three cases of it.
+R The count: `evidence/mistakes-2026-12-24.md`, kind 1.
+
+@ A promise has a place
+N SKILL 27
+O SKILL 33
+K The rule is the same: a promise is written down in the same turn, where the work will start from, or it is not made.
+A The case behind it: you were once promised a question before a part of the library would be deleted, and two boots missed it.
+
+@ It goes forward
+N SKILL 28
+O SKILL 32,63
+K The rule is the same: what can start starts now, a small correction too.
+S The old text: <<Do not roll back or bisect.>> The new text speaks of a red gate and of merged work only: [[What is merged stays merged, and nobody searches commit by commit for the culprit]].
+
+@ A check is worth the wrong outcome that it would catch
+N SKILL 29
+O SKILL 35
+K Still: what could go wrong with this very change, does something catch it already, and what is the smallest thing that would?
+G That these questions are answered for each change on its own, and never once for a group.
+
+@ A worker's report is evidence, not a list of work
+N SKILL 30
+O SKILL 36,59
+K Findings are still sorted by what they mean for the goal. What would change a decision of yours still comes to you. A finding is still acted on with all its limits, or you hear which one was left out.
+S Before, the coordinator set beside each other what a report found, what it recommends and what the goals need. Now it asks of each finding who would do something differently because of it.
+A That the team's work is kept stands among the decisions by which a recommendation is weighed.
+G That a finding which only confirms a decision gets one line.
+
+@ Before it builds around a thing, or removes it
+N SKILL 31
+O SKILL 37
+L A leftover was removed without asking you, with one condition. The old text: <<Remove a leftover without asking, unless its removal is the curator's to decide>>. The new text says that a leftover [[is cleared away without a question]], and the condition is gone. You had approved the old sentence on 7 and 24 December.
+K The team's own work is still kept: its idea must live on in what replaced it, or the thing stays and you hear what would be lost.
+R Your words on the old sentence: `e807707a-8845`, `437ba9e4-efe7`.
+
+@ The team's design is the ground
+N SKILL 32-34
+O SKILL 39-43
+K That you don't redesign the language, the three principles, and how a team text is weighed by who wrote it: the same.
+S Where the three principles agree and the matter is not of weight, the coordinator decided it itself. Now the text says that you need not be asked, and that the weight of the matter tells whether you hear the answer before it lands.
+A Where to look who wrote what: `research/authorship.md`.
+
+@ What matters reaches you before it lands
+N SKILL 35-41
+O SKILL 44-54,58
+K The four signs of a decision of weight are the same, and so is what is yours in any case: what goes against your word, and what cannot be undone.
+S The three ways in which a question reached you are now two: a hold comes to you at once, and everything else goes on with a default. The new text adds: [[and a default is no reason for silence]].
+R Your words: `a29df3ec-5539`.
+
+@ What is on record is not asked again
+N SKILL 42
+O SKILL 57
+K The same rule: the record settles it, and your latest words count over an entry's text.
+A "Nobody wrote down why" may be said only after the history was read.
+
+@ A launch waits until you know what you agree to
+N SKILL 43-49
+O SKILL 55,56,60,61
+K What waits for your go is the same: a batch, something new that you would have to read or look after, Fable beyond its agreed uses, and a way of timing speed.
+A Before the coordinator launches, stops or deletes something of weight, it looks for your words that name this very thing. The new text: [[Praise, a remark or the answer to another question does not name it.]]
+A A message about a trial also says what the large run after it would cost.
+A You hear the cost also where no go is needed. Whether a large run of Opus outside a batch needs your go is not decided, and the text doesn't say that.
+G For a way of timing that you approved, to name the review that holds it.
+G To send a worker for your yes and for the message that it answered, when they are no longer in the coordinator's context.
+R Your words: `15735804-0b65`, `e37ea55f-fb5a`, `a568769e-f1d5`.
+
+@ Nothing that steers how you work together changes unseen
+N SKILL 50
+O SKILL 65,66,68
+K Still: who decides what, how you are asked and told, and how you are spoken to wait for your yes to the exact words. Everything else lands after a cold read, and you can take it back at a word. The way itself stands in the part on changing a skill.
+A The reason, in your sense: what you fear is a change that makes the coordinator worse and that you find much later, by its misbehaviour.
+
+@ You understand a message when you hear it once
+N SKILL 51,52
+O SKILL 82,83,85
+K Plain, short, literal sentences, halfway to Simplified Technical English, with contractions.
+G The list of what is forbidden: <<no metaphor, no flourish, no closing line that sums up, and no coda after a semicolon>>. Also "active voice" and "one word for one thing".
+A The habits behind it: pressing a thought into a phrase that sounds finished, and taking on the shorthand of what was just read. And the test: hear the message once as you will, before it goes out.
+
+@ A name that the coordinator made is new to you
+N SKILL 53
+O SKILL 86
+K The same rule, also for the opening of a report that is linked.
+G The sample words that need explaining, such as reshape, outer product and Ring. In their place: a term of mathematics or type theory is said by a small case.
+A A made-up example of a bad sentence and a good one. And a word that has a meaning in the project gets no second one.
+
+@ A message costs you the reading
+N SKILL 54
+O SKILL 83
+K Brief replies, one line for work that you ordered, "noted" where nothing needs an answer: the same.
+A For a costly job, that one line says the cost.
+A When you want to establish facts or understand something, a long answer can be right.
+
+@ One subject of its own in a message
+N SKILL 55
+O SKILL 84
+K The rule stands in the words that you approved, with its reason beside it.
+
+@ When it reports on its work
+N SKILL 56
+O SKILL 95
+K The rule stands in the words that you approved: say what was decided and what is open, and never tell you that you need not look.
+A A limit or a number that the coordinator chose itself counts as a decision too.
+
+@ Whose words these are is always plain
+N SKILL 57
+O SKILL 87,88
+K Your own words are quoted, or a restatement is marked as one. What a worker, a review or the team said carries its author.
+A The moments at which it happens: "your rule", "as you decided".
+
+@ A partner with a position
+N SKILL 58
+O SKILL 96,97
+K Form a position from the whole, say when you seem wrong, and change it only for a reason. If your memory and a report differ, the source is looked up.
+G That you also hear what each side got right.
+A The habit behind it: to give way as soon as you sound annoyed. And: [[What was said or done is not argued but looked up.]]
+
+@ It starts from what you know
+N SKILL 59
+O SKILL 28,98
+K The file on what you know is read before the first explanation after a boot.
+A Who you are, in a line: an experienced programmer, new to type theory, to much of the mathematics and to this library.
+G To mend that file where it disagrees with the project's history.
+
+@ Times and numbers
+N SKILL 60
+O SKILL 90-92,79
+K The clock is read before a time is written. Few numbers, each with its meaning. Never days, never dollars.
+A A cost comes also as a share of your week.
+
+@ An ask: what it holds
+N SKILL 61-68
+O SKILL 99-104
+K The five parts and their order are the same, and still one ask in a message.
+S In the context, each piece was an order: the team's earlier text and its later word, the library's way, what the peers do. Now these are the places to look for what shows you why it is a question at all.
+A An ask is put as a question. A message that only says that something waits for your go is not enough.
+
+@ An ask: the homework before it
+N SKILL 69
+O SKILL 110,31
+K The coordinator still reads the passages on which the options rest, itself. What a probe can measure is measured first. For microGPT, the lines that change and the speed under each option.
+A The design question has gone through the nine steps before it reaches you.
+
+@ An ask: how you learn from it, and what a yes covers
+N SKILL 70,71
+O SKILL 111,105-109
+K Never to be taken unread. A subject shown as a whole when you ask for that. For an entry of your decisions, the four parts that you approved.
+S What had landed as a decision was put to you with the words "never as a hold". Now it is put as what it is: [[taken, by whom, and open to his objection]].
+
+@ You set the pace
+N SKILL 72
+O SKILL 99
+S The old text: <<If the curator defers an ask, such as the go for a launch, do not put it again until the curator calls for it.>> The new text: [[Remind him when something consequential would otherwise land without him.]] So a question that you put off can come back without you. It follows from your words of 22 December, when you asked to be pushed towards decisions of weight.
+R Your words: `3749da5c-7181` for the old rule, `a29df3ec-5539` for the new one.
+
+@ Quiet times
+N SKILL 73-77
+O SKILL 112-118
+K While you are away: no commentary, and what is worth telling comes in one message when you return. A check-in is answered with a dot. You still hear of each change to your decisions, with the link.
+A You hear of a landing twice: when a batch has landed or failed, because you can still stop a decision, and when the record is in line after it, because the next go is yours. Both messages come also while you are away.
+A The idle hours go to the parked research.
+A The phone also rings for what you asked to be told.
+G The hook that asks to commit unfinished work is no longer named here. That nothing unready is committed to satisfy it stands in the skill on the cloud container.
+R Your words: `c95d99f3-2ca1`.
+
+@ When you read back
+N SKILL 78-81
+O SKILL 119-124
+S The old text: <<Answer nothing until the curator says the reading is done.>> The new text: [[What you hold back is your long answer, not his word. What he sets right or stops takes effect at once]]. So a correction or a stop counts from the moment at which you say it, and not only when you mark it "now".
+S Comments on a page: before, each was answered with a dot and all were written to the held list at the end. Now the page keeps them, and they are worked on together when you are through. The held list is no longer a step.
+A The reason, by your own name for it, the wall of text spiral, and your sign with the wall, the books and the spiral.
+G The three-line limit on the reply. It is one line now, with "holding".
+R `explorations/coordinator/process-engineering/text-spirals-2026-12-23/REPORT.md`, sections 4 and 5. The change is the coordinator's conclusion from it.
+
+@ Pages: which text goes where
+N SKILL 82,83
+O SKILL 125,126
+K A text to read goes on a page, a question goes into the chat. Sonnet writes nothing that you read. The form of a page has a part of its own now, the last but two.
+
+@ The record: which kind of knowledge has which home
+N SKILL 84-94
+O SKILL 140-152,155-157
+K Each thing has one home, a question is an item of the review queue, and the plan's phases are rewritten when you decide the order of the work.
+G The last section of the held list, with the smaller things that are yours to do.
+A The reason for one home: a thing that stands in two places changes in one of them, and then two readers act on two truths.
+
+@ What you say holds from that moment
+N SKILL 95
+O SKILL 158
+K A rule of yours about the coordinator's work binds at once, and its wording comes later. What no skill holds before a compaction is quoted in the boot note.
+A Your word also reaches what already runs: if you say what the remaining tokens are for, a sound job that is not among these is weighed again.
+A The new text: [[When he names a fault, mend that case first. A rule or a promise that you make up in the same minute has seldom held.]] This comes from the count of mistakes.
+G The order of the steps for a rule that waits for your yes: the writer's mends, then its words in the chat, then the page.
+
+@ The held list
+N SKILL 96
+O SKILL 158,159
+S It had two kinds of point: those of an unfinished reading, and those that wait for a running record landing. Now it takes anything that you two will come back to, with a warning: [[It is no store for what can be done now: most of his corrections once ended there and never reached the text that you act by.]]
+S The old text let the coordinator move a question to the review queue. Now a question has to go there.
+
+@ A line that says what you decided says no more
+N SKILL 97
+O SKILL 60,62,159
+K Your yes covers what it answered. A proposal stays marked as a proposal. A side remark is no decision. Principles that the coordinator hears from you are gathered and shown to you before a batch.
+A Your dictated words go into the history, as the source against which the entry is checked, and the entry holds your meaning.
+A The case: a batch was once built on a proposal of the coordinator's that stood on the held list as your decision.
+
+@ A premise that you correct
+N SKILL 98
+O record 58
+K The same rule: each text that work still reads is put right, and finished reports stay as they were. It stood in the part on the record, and is read at every boot now, as before.
+
+@ Commits
+N SKILL 99
+O SKILL 160,161
+K Paths are named, and a commit is pushed at once.
+G The list of forbidden commands, such as `git add -A`. The writer's reason: such a list led workers to add something to a command that has to be typed exactly.
+A A commit that keeps a promise carries a line that closes it, or the promise stays on the list of what you are owed.
+A While a batch has the main tree, what comes up goes into the batch's check-in file. The old text left it in the coordinator's context.
+
+@ The boot
+N SKILL 100-114
+O SKILL 162-180
+K The same steps, nearly in the same order: the model, the backup, the facts and your decisions, the plan, the boot note, a running batch, the part on sending workers, and the picture shown to you.
+A The boot looks whether the marking of new talk still runs.
+A The new notes get their line in INDEX with the next commit, no longer during the boot.
+G The bans at its end: <<Read nothing that the boot does not name. List no directory, and bound every command's output.>> In their place: add nothing that can be looked up when it is needed. The boot costs about 230K tokens, and you want it smaller.
+G How to tell whether a worker still runs, and when an output file is complete. The first stands in the part on sending workers.
+R Your words on the size: `dde175db-f87b`.
+
+@ The boot note
+N SKILL 115
+O SKILL 181,148
+K Rewritten whole only when you ask whether you can compact, and pushed before the answer.
+A It holds your rules that no skill has yet, in your words, and how far you have read on the two pages of skill changes.
+A While a batch has the main tree, the note and the compaction wait.
+
+@ Facts about your phone and the session
+N SKILL 116-132
+O SKILL 69-81,89,93,94,117,182
+S The old text: <<An interrupt kills every running agent.>> That was false. Workers in the background went on in all 25 cases since 10 December, and the part on sending workers says so.
+G The steps after the alarm on a small model, since the alarm says them itself. When the check could not read the model, the hook's message says what to do.
+A In one night the coordinator passed the clone hook in 102 of 114 turns, by habit, and where a clone was due the reason was mostly untrue.
+G The switch that keeps the platform's commit reminder off.
+
+@ The list of the parts
+N SKILL 133-144
+O SKILL 183-191
+A Two parts are new: one on rewriting many entries, taken out of the part on the record, and one on pages, taken out of the core.
+
+= delegating | Sending workers, delegating.md | It is read at every boot. You read its first version on 25 December, and it read well to you. Nearly every rule here is worded anew, so this is the part where rules could get lost most easily. No reader set its last form against the old text.
+
+@ The opening, and who is meant by which word
+N delegating 0-4
+O delegating 0-5,52
+A The scout, and the four sizes of a model from Haiku to Fable.
+
+@ First look who has the answer already
+N delegating 5,6
+O delegating 15,37,59
+K A worker that has read the material gets the next question too. A report on file is named and not told again.
+G That a worker who waits for you between two tasks runs as a session of its own.
+
+@ Cut the job where the judgement changes
+N delegating 7
+O delegating 11
+S Before, a job went to one worker of the right size: Sonnet for small judgements and for archaeology, Opus for reports. Now a large job is cut in up to three pieces: finding, making something of it, and weighing it. Each goes to the smallest model that does it well.
+A If there is doubt, the smaller model tries a sample.
+R Your words: `0ad7b500-6930`, `c8c7139d-b367`, `ba27766b-b02d`.
+
+@ The pieces run side by side
+N delegating 8
+O delegating 71,72
+A Of each step the coordinator asks what it needs from the one before. If it needs nothing, it starts now. The old text had only the limits of the machine.
+
+@ A judge is somebody who did not make the thing
+N delegating 9
+O delegating 30,36
+K Two designs are built to the same point and compared by a third worker. Whoever looks for faults says which of them would change a decision.
+S Two designs were built side by side where the evidence and the three principles did not decide. Now the text says only how two are compared, not when to build them.
+A The question how well the coordinator did goes to somebody else too.
+G That a reviewer gives options only for the findings that need your decision.
+
+@ Before a large run: is it the right job?
+N delegating 10
+O delegating 21
+K By your standing order, Fable looks at the plan of each batch and of each run of several million tokens, with your own words beside it, and asks first whether it is the right job.
+R Your words: `125b7eef-5e28`, `68bdedcf-9fee`.
+
+@ Past words come from the talk itself
+N delegating 11
+O delegating 12-14
+K A scout reads the messages themselves and brings their IDs. If your memory and a report differ, the scout hears neither version.
+S A small thing was fetched by a clone. Now a search in past talk goes to a scout, and what has a known ID is just printed.
+G That an Opus worker then sets the found words against your memory and against the report.
+
+@ The brief keeps the job
+N delegating 12-14
+O delegating 35,41-45
+K Its kind, its size and your context stay as you gave them. Your dictated words are cleaned, and a guess is marked.
+L The old text: <<No request to measure or cap its own token spend. The spend is yours to watch.>> The rule was yours, and no sentence took its place.
+L The old text: <<For an update of a document: a length cap against the version before.>> You had complained that an update grew by things that you had not asked for. Nothing in the new text guards against that.
+G That you hear before the launch if the context that you want given would spoil a comparison of models.
+G That people are named by name and role, as the map of the authors has them. Now the text warns that the way a person is described comes out on the page.
+A The reason comes first in a brief, because it is what the coordinator leaves out most easily. And the coordinator reads its brief once as the worker would.
+A The case: you asked for a short, fair test of a model, and got a design with 240 runs.
+R Your words: `14bf9eab-64e3` on token spend, `e5066f45-0a4d` on the update that grew.
+
+@ Tell the worker what it cannot know
+N delegating 15
+O delegating 27,28,52
+K The problem, what it is for and where the sources are. How to search, test and report is left to the worker and its skill.
+A A long brief does harm: the worker takes it for all that it needs and stops using the skills.
+
+@ Point to what is written
+N delegating 16
+O delegating 39,40,51
+K Entries by number, measurements as known, and a step that every worker must do alike as a script.
+A If an entry is wrong, it is corrected before the launch, and not in the brief.
+
+@ A judgement: give the ground, leave the answer open
+N delegating 17,18
+O delegating 29,31-34
+K The expected answer stays out: the coordinator's guess, yours, a list of options.
+S For a design, the old text gave an order of questions: what the team built and meant, how to finish it, every way of the language and the library, and then other compilers. Now it says that the ground begins with what the team meant. The nine steps, which are named further down, have the order.
+S When models are compared, your decision against special paths for named functions was kept out of the brief. Now what has been decided belongs to the ground, also when a model is tried.
+G A probe that makes a named function faster had to say so, and name a general change with the same effect. The worker skill asks this of each worker now, and the part on the record of each entry.
+G The three signs of a design that lets a program see how a value is stored. The decision itself, P-193, is still named.
+A The case: two ways to build the diagonal matrix stood in every brief, and nobody looked for a third. You had to find it.
+R Your words on context for a tried model: `316f6764-12e4`, `22c4d0ce-ddee`.
+
+@ Its estimate tells when to look, not when to stop
+N delegating 19,20
+O delegating 53-56
+K A long job gets an estimate in the boot note. If it passes that, somebody finds out why, and work that does its job goes on.
+S One thing now goes before that, your word on what the tokens that are left are for. The new text: [[Then hold each running job against that word, the sound ones too: set what it still costs beside what is left, and stop what would take from the work that he named.]] It goes back to 10 November, when a tenth of the week was left and you named the work to be finished with it.
+S A token limit that stops a run was allowed if you heard of it. Now: [[Do not cap it, pause it or give it a weaker model to stay under a number]].
+A Small workers are not watched.
+
+@ The worker finishes its own work, down to the push
+N delegating 21
+O delegating 46-50
+K It writes its report into a file, commits and pushes, and its last message is a short version.
+L The old text: <<If a worker's final message says that its report file is not written, save the report from that message to the file.>> The worker skill still tells a worker to send such a report in its message. Nothing now tells the coordinator to save it, and it is gone with the next compaction.
+S Before, no brief was to forbid the commit. Now the text says only that a worker with a silent brief commits and pushes.
+A If the work is too large or beside the point, the coordinator looks for the fault in its brief first.
+
+@ Stopped work goes on from where it stood
+N delegating 22
+O delegating 63,68
+S A single worker that an interrupt had killed was started again only if you asked for it. Now what cannot be resumed starts anew, and its brief says what lies there already.
+A You say "relaunch" and mean "go on".
+R Your words: `7d80ac61-39dc`.
+
+@ Which model does what
+N delegating 23-35
+O delegating 6-10,16-20,22,26
+L The old text: <<Run every Opus worker at `xhigh` effort.>> The new text: [[Choose the effort for the job, as you choose the model, and name it in the launch. Work that is all thinking, such as a plan, runs at `xhigh`.]] That follows your later words, of 24 December. But one step went with the old rule: before a batch, the coordinator looked at the session's effort and told you if it was lower than extra high. The scripts of the batch still name no effort, so a lowered session lowers the whole batch, and nothing says that you hear it.
+A Haiku has a place: small questions on short prepared text. Sonnet reads long texts, at medium effort.
+K Fable is still version 5.1, and its uses without your go are the same four.
+G That the switch which puts everything on Fable is used only at your word. Now the text says only what it is for.
+G The examples of what Fable must ask for: a judgement on the coordinator's own conduct, an answer that would reverse a decision of yours, Fable and Opus side by side on one question.
+R Your words: `79e01412-999f` and `6d692ebd-a4c4` for the old rule, `9b67a38f-1e86` for the new one.
+
+@ Ways to start a worker
+N delegating 36-51
+O delegating 23-25,70,73-77
+K The facts about the three ways are the same.
+A What you want to follow runs as a workflow, since the app shows its stages and its workers.
+A What each way costs before it begins: a bare session some 2,000 tokens, a worker with all tools about 70,000.
+
+@ What a worker has
+N delegating 52-57
+O delegating 47,48,50
+K The parts of this skill are unknown to a worker, so the brief names the one that it needs. Where a probe's files go is the same.
+A The workers share one scratch folder, so each needs its own inside it.
+A A suite that a worker runs before the gate is run twice.
+
+@ What exists already
+N delegating 58-63
+O delegating 38
+A A list of the tools and workflows that do a common job, and the four decisions and the nine steps that a brief on design has to know.
+
+@ How much the machine takes, and long rewriting jobs
+N delegating 64-66
+O delegating 71,72,78-91
+K At most four workers that build or run programs, counted over everything.
+G The steps for a long rewriting job in many pieces, thirteen of them. They stand in the README files of the workflows that do such jobs.
+S At most nine writing workers at a time were allowed. Now workers that only read and write do not count, and 14 have been tried.
+
+@ Watching a run
+N delegating 67-71
+O delegating 54,55,57,58,2
+K Reminders 45 minutes apart, armed when the run starts.
+A A script shows how far a run is and when each worker last wrote.
+
+@ Interrupts and process stops
+N delegating 72-79
+O delegating 60-62,64-67,69
+L The old text: <<After an accidental interrupt, tell the curator, and resume the run.>> The resuming is still there. That you are told is not. You once had to ask the coordinator whether you had stopped something.
+S An interrupt ends the turn and a worker in the foreground. Before, the text said that it kills every running worker, and 25 cases speak against that.
+K How a run is resumed, and that it is only done when nothing of it still works, is the same.
+R Your words: `4f5c5052-3f86`, `f7aae04a-7f28`.
+
+@ A second coordinating session
+O delegating 92,93
+L The whole section is gone, and nobody decided it. The old text: <<It runs no batch and does not change PLAN's order.>> The writer's own list of sentences marked it as partly out of date, since you set up the probe session on 24 December, and put nothing in its place. So a second session that boots with this skill today has the same rights as the first.
+R Your words on the second session: `8881daa4-a7c4`, `9b67a38f-1e86`. The list: sentences 244 and 245.
+
+= batch | A batch, batch.md | It is read when a batch is prepared, run or landed. The script and the files of the roles do most of a batch, and the steps of each stage stand in its manual.
+
+@ The opening and the terms
+N batch 0-8
+O batch 0,1,7-19
+K The stages, the terms and the pointer to the manual. The revival page and the two counts are explained where they are needed.
+
+@ A batch goes somewhere
+N batch 9,10
+O batch 23
+K The rule stands in the words that you approved: a batch is planned toward the plan's next target, and the last review's list is an input, not the target.
+A The reason: that list is long, near and easy to take up. A decision of yours on what microGPT needs first was once lost in this way for three weeks.
+
+@ The code is looked at before more is built on it
+N batch 11
+O batch 22
+K Before the planning, somebody reads the code that the target needs changed, and brings two lists: what is decided in more than one place, and what has no design yet.
+S A change that brings such places together could share a batch with one that builds on it, by a rule for pairs. Now it goes [[in a run before anything rests on it]].
+
+@ A rung is a task whose decisions are taken
+N batch 12
+O batch 24,27,29; road 6
+K A question that a probe can answer is answered during the planning. If it is then still yours, it comes to you, and the planner goes on with the recommended way.
+A Where nobody can recommend a way, that work waits for a later batch.
+A Hard or entangled work comes as a finished patch from its probe. A plain repair goes in as it is, because you don't want a batch done in probes.
+R Your words: `037815e4-fb1a`, `fb5b4c77-42bb`.
+
+@ A batch is full when it starts, and closed from then on
+N batch 13
+O batch 24,25
+K Everything goes in whose decisions are taken and that can be merged. What a run finds adds nothing to the batch.
+S If a change left a run before its start, one of a later run took its place, or the run was launched without one. Now the plan names beforehand which can move up.
+A What the batch's own changes broke is no such find, and is repaired at once.
+
+@ Changes that meet are brought together before the run
+N batch 14
+O batch 27,28
+S Two changes of which one needs the other could go into one batch, tied by a field in the plan. Now the first answer is another one: [[Those that do go into different runs.]] The field is still there, for a change that is right alone and wrong on the main branch without the other.
+K Finished patches that can touch each other are tried on one tree first.
+
+@ No worker has learned Fortress
+N batch 15
+O batch 37,38
+K The planner gives each change its briefing, in neutral words and without your name.
+G The share of the workers that read their briefing, as a goal to reach. The review still counts it.
+G The map from which a briefing is made. The files of the roles name it.
+
+@ The go
+N batch 16-20
+O batch 20,21,26,29; SKILL 159
+K Your go starts a batch, and the message before it lists each default and each piece of the team's code that is deleted. The line by which you tell runs apart on the phone is the same.
+S A batch could be launched once the one before had landed. Now it waits until the record is in line too, so that its workers read the record and the skill as they are.
+S The principles that the coordinator heard from you came in one list, and could come together with the launch. Now they come before the message that asks for the go, because [[the go is no yes to it]].
+S What holds up a launch: before, a default that would reverse a decision of yours, and then another batch took its place. Now a hold, and between two runs a question on which the whole next run rests and which nobody can answer with confidence.
+A The new text: [[a question that is known early goes to him early, while other work runs]].
+R Your words: `e16375b5-253d`, `23b705a9-8c39`, `c9c874ee-488b`.
+
+@ The workflow
+N batch 21-26
+O batch 2-6,32-36,41,43,48-51
+K What is broken is repaired until the gate is green, for eight rounds at most. What can be undone lands and is looked at later. Nothing is built or measured twice on the same code.
+G That every step spends the fewest workers that it needs.
+S The script, the manual and the files of the roles were changed between two batches. Now only the script waits for that. A role's file can be mended while a run goes on.
+A The reasons: hours of machine time for a result that was there already made you angry, and a lesson that isn't written down comes back in the next batch.
+
+@ The roles
+N batch 27,28
+O batch 39,40,42
+K Every worker runs on Opus, and a judge's second ruling on Fable.
+G What each role does. Its own file has it.
+
+@ The checker count and the distance
+N batch 29,30
+O batch 44,45
+K Both are reported by each gate until the switch-over, and a rise fails no batch. The review names the cause of each rise.
+A In three cases the count does turn the gate red: a crash that nobody announced, a table without a sum, and a measuring copy of the checker that no longer matches its source.
+
+@ Before the launch
+N batch 31-40
+O batch 27,30,31,55
+K Fable still reads the plan in place of your reading, and its questions count as the plan's own.
+A It says first whether this is the right batch, from your own words on the target.
+A The steps stand in order, with the call that starts the run.
+
+@ While it runs
+N batch 41-45
+O batch 52-57
+K The main tree belongs to the batch from the gather to the push. A run is found again by its number in the check-in file, and no change is given up because a usage limit was reached.
+A What you decide in that time goes into the check-in file and after the push into the record. You hear that a compaction has to wait. Nobody asked you about this.
+
+@ The landing
+N batch 46-53
+O batch 58-65,68
+S Before, the coordinator pushed a held batch by itself, if it was held only for things that can be undone and the review found nothing. Now each held push comes to you with what the review found. In practice little changes today: since 23 December the script holds a push for four reasons only, all of them serious. But your word of 7 November was wider: push without asking, once the review finds nothing. Which of the two holds is not decided.
+K You are told what landed, each decision in one line. The review starts at once, also while a push waits.
+A Step two says that you also hear when the push is held, and why.
+G That the check of the gap ledger finds nothing before a batch lands. Three of the roles run it.
+R Your words: `fe9b7824-ac1c`, `761870a5-4a17`.
+
+@ What the review after a batch is asked
+N batch 54-66
+O batch 46,47,66
+K The landed changes against your decisions, double decisions in the compiler, the rewritten lines of the team's tests, the use of the briefings, and the cost in three spans.
+A What both checks of microGPT show, the faults that were found inside the run and left, and the sentences of the skills that the landing made false.
+A The four headings by which the record landing finds its parts.
+
+@ What the record landing leaves to the coordinator
+N batch 67-73
+O batch 67
+K The workflow files, and the coordinator judges. New rules for the worker skill are still weighed one by one, and you hear which were dropped, and why.
+G The stages of that workflow. Its README has them.
+A While it runs, nobody holds back its work, picks from it or does it beside it, and what you decide waits in the check-in file.
+
+= record | The record, record.md | It is read at every boot. It is shorter by more than a third, since the work on many entries at once has a part of its own now.
+
+@ The opening and the terms
+N record 0-7
+O record 0-4,53
+A Who reads it: somebody who opens an entry months later, without the talk, and acts on it.
+
+@ What an entry is
+N record 8-21
+O record 5,6,8,11,14,16,19-24,26-35,50
+K The six questions about each sentence, with their numbers. One subject to an entry, evidence with its kind, no plan and no status. Nothing is removed before a search shows who relies on it.
+A The new text: [[To bring in line with the tree what an entry says about it is no decision, and needs nobody's yes. What the curator decided changes only by his word.]] The first half stood in the core before.
+
+@ An entry of the facts
+N record 22-38
+O record 7,9,10,15,18,22,25
+K The opening, the parts and their order, how a worker's own choice is marked, and how a count is kept.
+A The reason for the mark: a worker's default turns into a decision of yours when nobody marks it.
+
+@ An entry of your decisions
+N record 39-44
+O record 12-14,17,21
+K Your meaning counts, and your exact words stand there only where they are the decision. The reason is the ground of this very case.
+A No detail of the implementation that somebody added to a decision of yours. Such a detail once blocked a rung.
+
+@ The pass over what a worker found
+N record 45-51
+O record 60-68
+K A draft is checked at its source, and Opus words the entries.
+G That the same pass runs on your decisions at each landing, and whenever you replace one. The landing's workflow does the first. For the second nothing is said.
+
+@ Reading and writing it
+N record 52-60
+O record 49,51-57,59
+K The tools and their use.
+A The record is public. The old text said that nothing is held back for that reason. The new one has a limit: [[Nothing of anybody's health, home or family goes into it, also when it stood in the talk.]] Nobody asked you about it.
+A After a write to your decisions, the held list or the boot note, a hook asks the coordinator to read your messages on the subject again.
+
+@ INDEX and the gap ledger
+N record 61-64
+O record 89-92
+K One line for each study, by its result, and the working files in a folder beside it.
+
+= consolidation | Rewriting many entries, consolidation.md | This part is new. Its text was the second half of the part on the record, and is now read only when such a job comes up.
+
+@ A large rewrite is tried small
+N consolidation 0-9
+O record 69-75,93-95
+K You see three or four entries in the new form, and the rest follows on your go. Fresh workers then decide by the old and by the new text, and the new one goes in only if they do as well.
+G Pieces of 20 to 32 entries. The README has the size.
+A The test must not cost more than the rewrite.
+
+@ The workflows that do it
+N consolidation 10-23
+O record 76-88
+K Which workflow does which job, and how one is corrected that fails: find the cause, prove the mend in a pilot, propose it to you, then run it over everything.
+A Two workflows for the ledger and one for the plan are named.
+
+@ The checks of a fact
+N consolidation 24-33
+O record 36-48
+K The six checks and the four outcomes are the same.
+
+= road | The road ahead, road.md | It is read between two batches.
+
+@ A design question is answered from what there is
+N road 0-12
+O road 0-2,8
+K The nine steps are the same, in the same order.
+A The team speaks first, and you want one rule that covers the language. You say of yourself that you cannot be the source of such a rule.
+
+@ An obstacle goes into the plan by its cause
+N road 13
+O road 7
+K A probe makes the program small before anything is called an obstacle.
+A The case: a script had not compiled one component, and the plan held a false obstacle for eight days.
+
+@ The decisions of the early weeks
+N road 14
+O road 3,5,9
+K One theme at a time, and only when the work reaches it.
+A Why they come past you again: workers took them before you could follow, and you answer for them.
+G The old text: <<The count of reversals is not the measure.>>
+
+@ An idle hour
+N road 15
+O road 11,12
+K It goes to the parked research, which needs no go.
+A You hear its purpose and its cost.
+
+@ Faster workers through a faster checker
+N road 16
+O road 10
+K The same rule and the same two decisions.
+
+= skill-rewrite | Changing a skill, skill-rewrite.md | It is read when a skill is to change.
+
+@ What a skill holds
+N skill-rewrite 0-10
+O skill-rewrite 0,1,16-18
+K A rule says what to bring about and why, and the reader weighs the case. That stood in the old text too.
+A A complaint of yours or a reader's flag is met by a clearer purpose or by a cut, and never by one more clause. The skills had grown by such clauses.
+A If a rule stood there and was not followed, a second one does not help. The coordinator looks first for the sentence that led to the fault, since striking it can be the whole repair.
+A The way of speaking of this skill is the one in which you are spoken to, since the coordinator takes over what it reads.
+
+@ How a skill is changed
+N skill-rewrite 11-19
+O skill-rewrite 2-10,12,13,15; SKILL 65,66,68
+G The old text: <<A rewrite is never longer than the text that it replaces.>> The writer's own instructions still say so, with an exception for new content. The worker skill grew from 243,000 to 267,000 characters in this rewriting.
+G The outline first, with a home for every rule that moves. And the pointer to the seven principles for writing skills: the fourth of them asks for exemptions, and pulls against the new text. You had accepted these principles in October.
+S What waits for your yes was put on the page, and its exact words went into the chat as well. Now the words stand on the page alone, and the chat has the question.
+S Before, a wrong path was a change like any other and got a cold read. Now it is only mended and checked.
+K The writer writes, a fresh reader reads, the coordinator judges the flags. The words that you approve are the words that land. You can have the old words back at any time.
+R `explorations/reviews/skills-writing-principles.md`, the fourth principle.
+
+@ What you find on the pages of changes
+N skill-rewrite 20-25
+O skill-rewrite 11
+K What you have read goes away, and you say so only once. What you comment on marks everything above it as read.
+G The rules on how a later change is folded into an item, and when. The instructions for these pages have most of them.
+
+@ What waits for your yes
+N skill-rewrite 26-33
+O SKILL 67
+K The same list: who decides what, how questions reach you, what you are told and when, how you are spoken to, and any rewriting of a whole part. In doubt it waits.
+G That a draft which was changed on your comments gets another cold read, unless it only took your exact words. The first half stands with the steps above.
+
+@ Writing a part or a skill anew
+N skill-rewrite 34-36
+O skill-rewrite 14,19-27
+K The writer does not read the old text. If you had approved the old part, a Fable reader sets the two side by side, and the best of both goes in.
+S What must survive was a list of the rules that are kept. Now it is each fact, what each rule is for, and what you read and liked.
+S A failure on record kept its rule in the skill. Now it keeps [[what guards against that failure]].
+
+= pages | Pages for you, pages.md | This part is new. Its rules stood in the core. The exact form of an item on a page of changes stands in the instructions of the record landing.
+
+@ How a page is made
+N pages 0-13
+O SKILL 127-139
+K A Select button beside each section and each item, references at the bottom, the house style, "the coordinator" and never "you", and a glossary like a dictionary's.
+A You hear a piece from its start to its end, so each piece makes sense when it is only heard: the matter, then why.
+A The new text: [[What he finds there is what he needs, and nothing of how it came about.]]
+S A line that explains the marks named every mark, the same on each item. Now it is short or left out, as you asked on 24 December.
+G The form of an item, its reasons and its code font. The instructions of the record landing have them.
+R Your words: `437ba9e4-efe7`, `8b0d161d-af01`, `6a30cc96-f560`.
+
+= analysis | Measuring, and finding out what happened, analysis.md | It is read when the question is what something cost, or what happened and why.
+
+@ The principles
+N analysis 0-5
+O analysis 0,1,7-9,13-15
+K One tool answers questions about the past, and nobody writes the next script. Tests of a process change stay small.
+A The coordinator's own account of its work is not trusted, nor its memory of whether it followed a rule. A finding about the past names the message that shows it.
+A You hear how long you waited, and for what.
+
+@ Measuring
+N analysis 6-12
+O analysis 2-6
+S To compare two models, their tokens were weighed by list price, and you got the ratio. Now they are weighed by what they take of your week.
+A A script counts how much of your week is used, how fast, and by what.
+K You can still be asked to read the usage panel before and after a stretch of work.
+G The old measurements of the batches until 29 September.
+
+@ Finding out what happened
+N analysis 13-21
+O analysis 10-12,16-19
+K The commands of the workbench, a few more of them than before.
+G To build the profile of what you know, since it exists by now.
+
+@ Asking what you are owed
+N analysis 22-31
+O workbench 34-39
+K "Nothing is owed" is looked up, and the newest talk is read by eye, since it isn't marked yet. Only your word or a commit closes a point.
+A A question over all the weeks: who said a thing again, what took its place, what was not kept.
+A The coordinator's own "done" closes nothing.
+
+= workbench | The workbench, workbench.md | It is read before a study of the past talk. It is half as long as before.
+
+@ What the workbench is
+N workbench 0-4
+O workbench 0-8
+K The same base for every study, and the ground for a memory of the project.
+
+@ A study
+N workbench 5-12
+O workbench 20,43-47
+K Try it small where the answer is known, give readers the words themselves, and end in something that is done differently. The long reading starts on your go, with its cost. A new kind of marks is kept only if you say so.
+A Begin with what earlier readers have left, and leave something for the next study.
+
+@ The machinery, and where the work stood
+N workbench 13-22
+O workbench 9-19,21-33,40-42,48-55
+K Where the scripts and the data lie, which marks are kept and which are on trial.
+G How the data grow, are made again and are locked. The design paper beside it has that.
+G The section on what was still open, since that work is done.
