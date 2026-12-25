@@ -19,6 +19,7 @@ import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -30,6 +31,7 @@ import org.objectweb.asm.util.*;
 
 import com.sun.fortress.repository.ProjectProperties;
 import com.sun.fortress.runtimeSystem.ByteCodeWriter;
+import com.sun.fortress.runtimeSystem.Instantiater;
 import com.sun.fortress.runtimeSystem.ManglingClassWriter;
 import com.sun.fortress.runtimeSystem.ManglingMethodVisitor;
 import com.sun.fortress.runtimeSystem.Naming;
@@ -44,13 +46,18 @@ public class CodeGenClassWriter extends ManglingClassWriter {
     /* The flags of the class's methods at an instance, by name and descriptor (ClassPlan.atInstance): Instantiater.GIVES_WAY and PASSES_ON. */
     private Map<String, Integer> atInstance = Collections.<String, Integer>emptyMap();
 
+    /*
+     * The class's methods that give way at an instance, by name and descriptor, each null until
+     * it is written.  Of two that an instance makes alike the class loader keeps the first of
+     * the class file, so each is held until the class ends, and they are written there in the
+     * order of the flags, the more specific one first.
+     */
+    private final Map<String, MethodNode> givingWay = new LinkedHashMap<String, MethodNode>();
+
     public void atInstance(Map<String, Integer> flags) {
         atInstance = flags;
-    }
-
-    private int flags(int access, String name, String desc) {
-        Integer more = atInstance.get(name + desc);
-        return more == null ? access : access | more;
+        for (Map.Entry<String, Integer> e : flags.entrySet())
+            if (e.getValue() == Instantiater.GIVES_WAY) givingWay.put(e.getKey(), null);
     }
 
     /*
@@ -136,14 +143,16 @@ public class CodeGenClassWriter extends ManglingClassWriter {
     }
 
     public CodeGenMethodVisitor visitCGMethod(int access, String name, String desc, String signature, String[] exceptions) {
-        access = flags(access, name, desc);
+        String key = name + desc;
+        if (atInstance.containsKey(key)) access |= atInstance.get(key);
         StringBuilder erased = new StringBuilder();
         signature = Naming.mangleFortressIdentifier(signature);
         desc = Naming.mangleMethodSignature(desc, erased, erases());
         name = Naming.mangleMemberName(Naming.pointyDelimitedInitMethod(name) ? name : name + erased);
 
         return new CodeGenMethodVisitor(access, name, desc, signature, exceptions,
-                                        visitNoMangleMethod(access, name, desc, signature, exceptions));
+                                        givingWay.containsKey(key) ? visitGivingWay(key, access, name, desc, signature, exceptions)
+                                                                   : visitNoMangleMethod(access, name, desc, signature, exceptions));
     }
 
     /* The methods written from here to endBridges are bridges (above). */
@@ -159,19 +168,33 @@ public class CodeGenClassWriter extends ManglingClassWriter {
         if (bridging > 0) {
             MethodNode bridge = new MethodNode(Opcodes.ASM9, access, name, desc, signature, exceptions);
             bridges.add(bridge);
-            return new ManglingMethodVisitor(TRACE_METHODS ? new TraceMethodVisitor(bridge, new Textifier()) : bridge,
-                                             access, name, desc, erases());
+            return held(bridge);
         }
         written.add(name + desc);
         return super.visitNoMangleMethod(access, name, desc, signature, exceptions);
     }
 
-    /* The bridges, each where the class has no method of its name and descriptor yet. */
+    private ManglingMethodVisitor held(MethodNode m) {
+        return new ManglingMethodVisitor(TRACE_METHODS ? new TraceMethodVisitor(m, new Textifier()) : m,
+                                         m.access, m.name, m.desc, erases());
+    }
+
+    /* A method that gives way, held as a bridge is: the class's own stands over a bridge, and the first bridge over a later one. */
+    private ManglingMethodVisitor visitGivingWay(String key, int access, String name, String desc, String signature, String[] exceptions) {
+        MethodNode m = new MethodNode(Opcodes.ASM9, access, name, desc, signature, exceptions);
+        if (bridging > 0 ? givingWay.get(key) == null : written.add(name + desc)) givingWay.put(key, m);
+        return held(m);
+    }
+
+    /* The bridges, each where the class has no method of its name and descriptor yet, and the methods that give way. */
     public void visitEnd() {
         for (MethodNode bridge : bridges)
             if (written.add(bridge.name + bridge.desc))
                 bridge.accept(cv);
         bridges.clear();
+        for (MethodNode m : givingWay.values())
+            if (m != null) m.accept(cv);
+        givingWay.clear();
         super.visitEnd();
     }
 

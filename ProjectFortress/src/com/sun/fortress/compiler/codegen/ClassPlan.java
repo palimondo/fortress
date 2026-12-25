@@ -2,6 +2,7 @@ package com.sun.fortress.compiler.codegen;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.IdentityHashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -819,9 +820,13 @@ public final class ClassPlan {
      * instance of the type gives two one name and descriptor (Instantiater).
      * Of two declarations that meet so, the more specific one here takes each call there, at
      * whichever of the two slots it comes, so its code and what calls that alone stay.
+     * Where a third, more specific than both, meets neither there, both of them give way, and
+     * the class loader keeps the first of the two in the class file.  So the flags are in the
+     * order in which the class has to hold the methods: each before those of less specific
+     * declarations, which have it and all those more specific than it among the more specific.
      */
     Map<String, Integer> atInstance(Map<String, Entry> entries) {
-        Map<String, Integer> flags = new java.util.HashMap<String, Integer>();
+        Map<String, Integer> flags = new LinkedHashMap<String, Integer>();
         if (type.getArgs().isEmpty()) return flags;
         Map<String, Integer> alike = new java.util.HashMap<String, Integer>();
         for (Entry e : entries.values()) {
@@ -829,7 +834,9 @@ public final class ClassPlan {
             Integer n = alike.get(shape);
             alike.put(shape, n == null ? 1 : n + 1);
         }
-        for (Entry e : entries.values()) {
+        List<Entry> mostSpecificFirst = new ArrayList<Entry>(entries.values());
+        mostSpecificFirst.sort(Comparator.comparingInt(e -> answer(e.asked).below.size()));
+        for (Entry e : mostSpecificFirst) {
             if (e.inherited || alike.get(e.name + " " + Flatten.parameterCount(e.desc)) == 1) continue;
             if (e.kind == Kind.BRIDGE && e.name.equals(e.toName)) flags.put(e.key(), Instantiater.PASSES_ON);
             else if (e.kind == Kind.DISPATCH || e.kind == Kind.ABSTRACT || !answer(e.asked).below.isEmpty()) flags.put(e.key(), Instantiater.GIVES_WAY);
