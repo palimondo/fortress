@@ -1,0 +1,72 @@
+(* An atomic block, a try with a catch or a finally clause and a label block stand after a value that waits for them: a call's earlier argument, a method's receiver, a called function value, an earlier element of a tuple or operand. Specification/basic/expressions/atomic.tex, section "Atomic Expressions"; Specification/basic/expressions/try.tex, section "Try Expressions"; Specification/basic/expressions/label.tex, section "Label and Exit". *)
+component AtomicBlockLaterArgument
+export Executable
+
+object Boom(code: ZZ32) extends CheckedException end
+
+var hit: ZZ32 = 0
+
+boomVal(k: ZZ32): ZZ32 = if k > 0 then throw Boom(k) else k end
+
+two(a: ZZ32, b: ZZ32): ZZ32 = a + b
+three(a: ZZ32, b: ZZ32, c: ZZ32): ZZ32 = 100 a + 10 b + c
+
+object Adder(n: ZZ32)
+    add(b: ZZ32): ZZ32 = 10 n + b
+    addAny[\T\](b: ZZ32, t: T): ZZ32 = 10 n + b
+  end
+
+bump(k: ZZ32): ZZ32 = two(k, atomic do
+    hit := hit + k
+    hit
+  end)
+
+caught(k: ZZ32): ZZ32 = two(k, try boomVal(k) catch e Boom => e.code end)
+
+left(k: ZZ32): ZZ32 = two(k, label out
+    if k > 0 then exit out with k end
+    k + 100
+  end out)
+
+ended(k: ZZ32): ZZ32 = two(k, try boomVal(k - k) finally hit := hit + 1 end)
+
+middle(k: ZZ32): ZZ32 = three(k, try boomVal(k) catch e Boom => e.code + 1 end, k + 2)
+nested(k: ZZ32): ZZ32 = three(k, 2, two(k, try two(k, try boomVal(k) catch e Boom => e.code end) catch e Boom => 0 end))
+inBranch(k: ZZ32): ZZ32 = two(k, if k > 1 then try boomVal(k) catch e Boom => e.code end else atomic do 7 end end)
+inTypecase(k: ZZ32, x: Any): ZZ32 = two(k, typecase x of
+    s: String => label out exit out with 3 end out
+    else => try boomVal(k) catch e Boom => e.code end
+  end)
+
+method(k: ZZ32): ZZ32 = Adder(k).add(try boomVal(k) catch e Boom => e.code end)
+generic(k: ZZ32): ZZ32 = Adder(k).addAny[\String\](try boomVal(k) catch e Boom => e.code end, "t")
+called(k: ZZ32): ZZ32 = do
+    g = fn (a: ZZ32, b: ZZ32): ZZ32 => 10 k + a + b
+    g(k, try boomVal(k) catch e Boom => e.code end)
+  end
+pair(k: ZZ32): ZZ32 = do
+    (a, b) = (k, try boomVal(k) catch e Boom => e.code + 1 end)
+    10 a + b
+  end
+
+run(): () = do
+  println("REACHED")
+  assert(bump(3), 6, "an atomic block as a call's second argument")
+  assert(caught(4), 8, "a try as a call's second argument")
+  assert(left(5), 10, "a label block as a call's second argument")
+  assert(ended(6), 6, "a try with a finally clause as a call's second argument")
+  assert(hit, 4, "the finally clause ran once")
+  assert(middle(1), 123, "a try as the second of three arguments")
+  assert(nested(1), 123, "a try in a try")
+  assert(inBranch(2), 4, "a try in a branch of an argument")
+  assert(inBranch(1), 8, "an atomic block in a branch of an argument")
+  assert(inTypecase(1, "s"), 4, "a label block in a clause of an argument")
+  assert(inTypecase(1, 2), 2, "a try in a clause of an argument")
+  assert(method(2), 22, "a try as a method's argument")
+  assert(generic(2), 22, "a try as an argument of a method with a static parameter")
+  assert(called(2), 24, "a try as an argument of a function value")
+  assert(pair(1), 12, "a try as an element of a tuple")
+  println("PASS")
+end
+
+end

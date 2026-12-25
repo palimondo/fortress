@@ -28,6 +28,7 @@ import com.sun.fortress.nodes_util.NodeFactory;
 import com.sun.fortress.nodes_util.NodeUtil;
 import com.sun.fortress.runtimeSystem.Flatten;
 import com.sun.fortress.runtimeSystem.Naming;
+import com.sun.fortress.runtimeSystem.Slots;
 
 /**
  * The JVM method in which a declaration's code stands, at an instance of its static parameters:
@@ -316,6 +317,11 @@ public final class Entry {
         return signature;
     }
 
+    /** Where the method's code finds its parameters, the receiver first where the method has one. */
+    public Slots slots() {
+        return call == Call.STATIC ? Slots.ofStatic(signature) : Slots.ofInstance(signature);
+    }
+
     /**
      * The signature of apply in the closure class that is made from the template: the method's
      * own, but that a generic method's closure takes self at the type that the call gives it,
@@ -395,6 +401,11 @@ public final class Entry {
     public void pushClosure(MethodVisitor mv) {
         mv.visitFieldInsn(Opcodes.GETSTATIC, template != null ? owner : owner + "$" + name + Naming.ENVELOPE + "$" + arrow,
                           Naming.CLOSURE_FIELD_NAME, Naming.internalToDesc(arrow));
+    }
+
+    /** Whether the closure is a function at the arrow type of the class arrow. */
+    public boolean isClosureOf(String arrow) {
+        return arrow.equals(this.arrow);
     }
 
     /** Writes the call, with the arguments on the stack. */

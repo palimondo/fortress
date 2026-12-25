@@ -1,0 +1,37 @@
+(* The value of a typecase, a label block or a try that has two number types, at each kind of place that takes a ZZ64. *)
+component UnionConversions
+export Executable
+trait Sh comprises { Sq, Dot } area(): ZZ32 end
+object Sq(n: ZZ32) extends Sh area(): ZZ32 = n n end
+object Dot extends Sh area(): ZZ32 = 0 end
+object Box[\T extends Any\](v: T) end
+object Cell(var w: ZZ64) end
+dbl(x: ZZ64): ZZ64 = x + x
+gen[\T extends Any\](t: T, k: ZZ32, w: ZZ64): ZZ64 = typecase t of n: Boolean => k; b: Box[\T\] => k; else => w end
+nest(x: Any, k: ZZ32, i: ZZ64, w: ZZ64): ZZ64 =
+  typecase x of s: String => (do r: ZZ64 = (typecase x of z: ZZ32 => i; else => k end); r end); b: Boolean => (do r: ZZ64 = (label l do if b then exit l with k end; w end end l); r end); else => 3 end
+viaTry(b: Boolean, k: ZZ32): ZZ64 = dbl(try if b then throw FailCalled("x") else k end catch e Exception => widen(k) finally println("fin") end)
+pair(b: Boolean, k: ZZ32, w: ZZ64): (ZZ64, Any) = typecase k of z: ZZ32 => (if b then (w, "s") else (k, 1) end); else => (w, w) end
+arg(x: Any, k: ZZ32, w: ZZ64): ZZ64 = dbl(typecase x of s: String => k; else => w end) + dbl(typecase x of s: String => w; else => k end)
+sumup(x: Any, k: ZZ32, w: ZZ64): ZZ64 = do
+  var s: ZZ64 := 0
+  for i <- 0#8 do atomic do s := s + dbl(typecase x of q: String => k; else => w end) end end
+  s
+end
+run(): () = do
+  println("REACHED")
+  w: ZZ64 = 3000000000
+  sm: ZZ64 = 4
+  println(gen[\Boolean\](true, 5, w)); println(gen[\String\]("a", 5, w))
+  println(nest("a", 5, sm, w)); println(nest(true, 5, sm, w)); println(nest(false, 5, sm, w)); println(nest(1, 5, sm, w))
+  println(viaTry(true, 6)); println(viaTry(false, 7))
+  (p, q) = pair(true, 5, w); println(p); (p2, q2) = pair(false, 5, w); println(p2)
+  println(arg("s", 5, w)); println(arg(1, 5, w))
+  println(sumup("s", 5, w)); println(sumup(1, 5, w))
+  c = Cell(1); c.w := (typecase (do a: Any = w; a end) of z: ZZ32 => 5; z: ZZ64 => z; else => sm end); println(c.w)
+  f: ZZ32 -> ZZ64 = fn (k: ZZ32): ZZ64 => (typecase (do a: Any = sm; a end) of z: String => w; else => k end); println(f(9))
+  (a1, a2): (ZZ64, ZZ64) = (typecase (do a: Any = w; a end) of z: ZZ32 => 5; else => sm end, typecase (do a: Any = w; a end) of z: ZZ64 => z; else => sm end); println(a1 + a2)
+  var m: ZZ64 := 0; m := (typecase (do a: Any = sm; a end) of z: ZZ32 => w; z: ZZ64 => z; else => 1 end); println(m)
+  println("PASS")
+end
+end

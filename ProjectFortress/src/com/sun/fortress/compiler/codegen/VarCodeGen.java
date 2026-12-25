@@ -27,17 +27,16 @@ import com.sun.fortress.nodes.APIName;
 import com.sun.fortress.nodes.AbstractNode;
 import com.sun.fortress.nodes.IdOrOp;
 import com.sun.fortress.nodes.StaticArg;
-import com.sun.fortress.nodes.TupleType;
 import com.sun.fortress.nodes.Type;
 import com.sun.fortress.nodes_util.NodeFactory;
 // import com.sun.fortress.nodes_util.NodeUtil;
 import com.sun.fortress.nodes_util.Span;
-import com.sun.fortress.runtimeSystem.InstantiatingClassloader;
 import com.sun.fortress.runtimeSystem.InstantiationMap;
 import com.sun.fortress.runtimeSystem.Naming;
 import com.sun.fortress.useful.Debug;
 import com.sun.fortress.useful.Useful;
 import com.sun.fortress.compiler.NamingCzar;
+import com.sun.fortress.compiler.Types;
 
 import static com.sun.fortress.exceptions.ProgramError.errorMsg;
 
@@ -48,14 +47,11 @@ import static com.sun.fortress.exceptions.ProgramError.errorMsg;
 public abstract class VarCodeGen {
     protected final String name;
     public final Type fortressType;
-    public final int sizeOnStack;
 
     public VarCodeGen(String name, Type fortressType) {
         super();
         this.name = name;
         this.fortressType = fortressType;
-        // TODO: compute sizeOnStack correctly for non-pointer types.
-        this.sizeOnStack = 1;
     }
 
     public static String varCGName(IdOrOp nm, List<StaticArg> lsargs) {
@@ -91,13 +87,14 @@ public abstract class VarCodeGen {
         if (this instanceof MutableStaticBinding) return true; else return false;
     }
 
-    /** Generate code to push the value of this variable onto the Java stack.
+    /** Generate code to push the value of this variable onto the Java stack, and answer the
+     *  type at which it stands there.
      */
-    public abstract void pushValue(CodeGenMethodVisitor mv);
+    public abstract Left pushValue(CodeGenMethodVisitor mv);
 
-    public void pushValue(CodeGenMethodVisitor mv, String static_args) {
+    public Left pushValue(CodeGenMethodVisitor mv, String static_args) {
         if (static_args.length() == 0)
-            pushValue(mv);
+            return pushValue(mv);
         else
             throw new CompilerError(errorMsg("Unexpected static args supplied to " + name +", statics = " + static_args));
     }
@@ -133,8 +130,9 @@ public abstract class VarCodeGen {
             this.offset = cg.mv.createCompilerLocal(name.getText(), tyDesc);
         }
 
-        public void pushValue(CodeGenMethodVisitor mv) {
+        public Left pushValue(CodeGenMethodVisitor mv) {
             mv.visitVarInsn(Opcodes.ALOAD, offset);
+            return Left.at(fortressType);
         }
 
         public void assignValue(CodeGenMethodVisitor mv) {
@@ -178,9 +176,10 @@ public abstract class VarCodeGen {
             super(id, fortressType, owner, name, desc);
         }
 
-        public void pushValue(CodeGenMethodVisitor mv) {
+        public Left pushValue(CodeGenMethodVisitor mv) {
             mv.visitVarInsn(Opcodes.ALOAD, 0);
             mv.visitFieldInsn(Opcodes.GETFIELD, packageAndClassName, objectFieldName, classDesc);
+            return Left.at(fortressType);
         }
 
         public void assignValue(CodeGenMethodVisitor mv) {
@@ -209,9 +208,8 @@ public abstract class VarCodeGen {
     public static class MutableFieldVar extends MutableStaticBinding {
         private final IdOrOp id;
 
-        public MutableFieldVar(IdOrOp id, Type fortressType, String owner, String name,
-                               APIName ifNone) {
-            super(id, fortressType, owner, name, ifNone);
+        public MutableFieldVar(IdOrOp id, Type fortressType, String owner, String name) {
+            super(id, fortressType, owner, name);
             this.id = id;
         }
 
@@ -259,11 +257,12 @@ public abstract class VarCodeGen {
             this.sparams = Collections.emptyList();
         }
 
-        public void pushValue(CodeGenMethodVisitor mv) {
+        public Left pushValue(CodeGenMethodVisitor mv) {
             mv.visitFieldInsn(Opcodes.GETSTATIC, packageAndClassName, objectFieldName, classDesc);
+            return Left.at(fortressType);
         }
 
-        public void pushValue(CodeGenMethodVisitor mv, String static_args) {
+        public Left pushValue(CodeGenMethodVisitor mv, String static_args) {
             String cd = classDesc;
 
             if (static_args.length() > 0) {
@@ -284,6 +283,7 @@ public abstract class VarCodeGen {
 
             // TODO work in progress.
             mv.visitFieldInsn(Opcodes.GETSTATIC, packageAndClassName+static_args, objectFieldName, cd);
+            return Left.at(fortressType);
         }
 
         public void assignValue(CodeGenMethodVisitor mv) {
@@ -314,21 +314,16 @@ public abstract class VarCodeGen {
      */
     public static class MutableStaticBinding extends NeedsType {
 
-        private final APIName ifNone;
-
-        public MutableStaticBinding(IdOrOp id, Type fortressType, String owner, String name,
-                                    APIName ifNone) {
+        public MutableStaticBinding(IdOrOp id, Type fortressType, String owner, String name) {
             super(id, fortressType, owner, name, NamingCzar.descFortressMutableFValueInternal);
-            this.ifNone = ifNone;
         }
 
         protected void pushCell(CodeGenMethodVisitor mv) {
             mv.visitFieldInsn(Opcodes.GETSTATIC, packageAndClassName, objectFieldName, classDesc);
         }
 
-        public void pushValue(CodeGenMethodVisitor mv) {
-            emitCellAccess(mv, CellAccess.READ, this::pushCell, CellRoute.ASK);
-            castCellValue(mv, fortressType, ifNone);
+        public Left pushValue(CodeGenMethodVisitor mv) {
+            return readCell(mv, this::pushCell, CellRoute.ASK);
         }
 
         public void assignValue(CodeGenMethodVisitor mv) {
@@ -369,8 +364,7 @@ public abstract class VarCodeGen {
         public void assignValue(CodeGenMethodVisitor mv) {
             throw new CompilerError(errorMsg("Invalid assignment to ",name,
                                              ": ", fortressType,
-                                             " param ",offset,
-                                             " size ", sizeOnStack));
+                                             " param ",offset));
         }
 
         public String toString() {
@@ -396,16 +390,6 @@ public abstract class VarCodeGen {
             return "VarCodeGen[localVar] " + name + ":" + fortressType;
         }
 
-    }
-
-    /* A cell holds its value as Any, and what writes it has cast the value to the variable's
-       type (CodeGen.conditionallyCastParameter), a function among them to the type's own
-       interface: cast it to that type, a tuple to its boxed class, as CodeGen casts a tuple. */
-    static void castCellValue(MethodVisitor mv, Type fortressType, APIName ifNone) {
-        if (fortressType instanceof TupleType)
-            InstantiatingClassloader.generalizedCastTo(mv, NamingCzar.jvmTypeDesc(fortressType, ifNone, Flatten.Role.CAST_TARGET));
-        else
-            mv.visitTypeInsn(Opcodes.CHECKCAST, NamingCzar.jvmTypeDesc(fortressType, ifNone, Flatten.Role.CAST_TARGET));
     }
 
     /** How a mutable variable's code pushes its cell: from a static field (MutableStaticBinding),
@@ -482,12 +466,18 @@ public abstract class VarCodeGen {
         if (route == CellRoute.ASK) mv.visitLabel(end);
     }
 
+    /** The read of a cell, which holds its value as Any.  What writes it has made the value one
+     *  of the variable's type, a function or a tuple one that implements that type's interface. */
+    static Left readCell(CodeGenMethodVisitor mv, CellReach cell, CellRoute route) {
+        emitCellAccess(mv, CellAccess.READ, cell, route);
+        return Left.at(Types.ANY);
+    }
+
     public static class LocalMutableVar extends VarCodeGen {
         // LocalMutableVar's must be MutableFValues
         int offset;
         public final String name;
         public final Type fortressType;
-        private final APIName ifNone;
 
         /* Whether a closure, a local function or a task of the scope names the local: then every
            access asks whether it runs in a transaction, as another thread or a later call may. */
@@ -499,13 +489,12 @@ public abstract class VarCodeGen {
         /* The atomic blocks of the method that enclose the declaration. */
         private final int declarationDepth;
 
-        public LocalMutableVar(IdOrOp id, Type fortressType, CodeGen cg, APIName ifNone,
+        public LocalMutableVar(IdOrOp id, Type fortressType, CodeGen cg,
                                boolean captured, boolean namedInABlock) {
             super(id.getText(), fortressType);
             this.name = id.getText();
             this.fortressType = fortressType;
             this.offset = cg.mv.createCompilerLocal(name, NamingCzar.descFortressMutableFValueInternal);
-            this.ifNone = ifNone;
             this.captured = captured;
             this.namedInABlock = namedInABlock;
             this.declarationDepth = cg.mv.atomicDepth;
@@ -542,9 +531,8 @@ public abstract class VarCodeGen {
             mv.visitVarInsn(Opcodes.ALOAD, offset);
         }
 
-        public void pushValue(CodeGenMethodVisitor mv) {
-            emitCellAccess(mv, CellAccess.READ, this::pushHandle, route(mv));
-            castCellValue(mv, fortressType, ifNone);
+        public Left pushValue(CodeGenMethodVisitor mv) {
+            return readCell(mv, this::pushHandle, route(mv));
         }
 
         public String toString() {
@@ -581,12 +569,12 @@ public abstract class VarCodeGen {
                           null, null);
         }
 
-        public void pushValue(CodeGenMethodVisitor mv) {
+        public Left pushValue(CodeGenMethodVisitor mv) {
             mv.visitVarInsn(Opcodes.ALOAD, mv.getThis());
             mv.visitFieldInsn(Opcodes.GETFIELD, taskClass,
                               getName(),
                               NamingCzar.jvmTypeDesc(fortressType, ifNone, Flatten.Role.FIELD)) ;
-
+            return Left.at(fortressType);
         }
 
         public void assignValue(CodeGenMethodVisitor mv) {
@@ -608,34 +596,30 @@ public abstract class VarCodeGen {
 
     public static class MutableTaskVarCodeGen extends VarCodeGen {
         final String taskClass;
-        private final APIName ifNone;
 
-        public MutableTaskVarCodeGen(LocalMutableVar lmv, String taskClass, APIName ifNone, 
+        public MutableTaskVarCodeGen(LocalMutableVar lmv, String taskClass,
                                      ClassVisitor cw, CodeGenMethodVisitor mv) {
             super(lmv.name, lmv.fortressType);
             this.taskClass = taskClass;
-            this.ifNone = ifNone;
 
             cw.visitField(Opcodes.ACC_PUBLIC + Opcodes.ACC_FINAL, lmv.name,
                           NamingCzar.descFortressMutableFValueInternal,
                           null, null);
         }
 
-        public MutableTaskVarCodeGen(MutableStaticBinding msb, String taskClass, APIName ifNone,
+        public MutableTaskVarCodeGen(MutableStaticBinding msb, String taskClass,
                                      ClassVisitor cw, CodeGenMethodVisitor mv) {
             super(msb.getName(), msb.fortressType);
             this.taskClass = taskClass;
-            this.ifNone = ifNone;
             cw.visitField(Opcodes.ACC_PUBLIC + Opcodes.ACC_FINAL, msb.getName(),
                           NamingCzar.descFortressMutableFValueInternal,
                           null, null);
         }
 
-        public MutableTaskVarCodeGen(MutableTaskVarCodeGen mtvcg, String taskClass, APIName ifNone,
+        public MutableTaskVarCodeGen(MutableTaskVarCodeGen mtvcg, String taskClass,
                                      ClassVisitor cw, CodeGenMethodVisitor mv) {
             super(mtvcg.name, mtvcg.fortressType);
             this.taskClass = taskClass;
-            this.ifNone = ifNone;
             cw.visitField(Opcodes.ACC_PUBLIC + Opcodes.ACC_FINAL, mtvcg.name,
                           NamingCzar.descFortressMutableFValueInternal,
                           null, null);
@@ -659,9 +643,8 @@ public abstract class VarCodeGen {
                               NamingCzar.descFortressMutableFValueInternal);
         }
 
-        public void pushValue(CodeGenMethodVisitor mv) {
-            emitCellAccess(mv, CellAccess.READ, this::pushHandle, CellRoute.ASK);
-            castCellValue(mv, fortressType, ifNone);
+        public Left pushValue(CodeGenMethodVisitor mv) {
+            return readCell(mv, this::pushHandle, CellRoute.ASK);
         }
 
         public String toString() {
@@ -681,10 +664,11 @@ public abstract class VarCodeGen {
                   cg);
         }
 
-         public void pushValue(CodeGenMethodVisitor mv) {
+         public Left pushValue(CodeGenMethodVisitor mv) {
              mv.visitMethodInsn(Opcodes.INVOKESTATIC, NamingCzar.fortressBaseTask, 
                           "getCurrentTask",
                           "()" + NamingCzar.descFortressBaseTask);
+             return Left.at(fortressType);
          }
     }
 

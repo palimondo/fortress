@@ -1,0 +1,15 @@
+(* An object whose one value parameter has the type () is constructed with the void value, compiled (objects.tex, section "Object Declarations"; types-vals-vars.tex, section "Special Types"). *)
+component ObjectVoidValueParameterCompiled
+export Executable
+
+object Holder(v: ())
+  name(): String = "a holder"
+end
+
+run(): () = do
+  println("REACHED")
+  assert(Holder(()).name(), "a holder", "a method of an object made of the void value")
+  println("PASS")
+end
+
+end

@@ -31,8 +31,11 @@ import com.sun.fortress.compiler.codegen.ClassNameBundle;
 import com.sun.fortress.compiler.codegen.ClassPlan;
 import com.sun.fortress.compiler.codegen.CodeGen;
 import com.sun.fortress.compiler.codegen.CodeGenClassWriter;
+import com.sun.fortress.compiler.codegen.Conversion;
 import com.sun.fortress.compiler.codegen.Entry;
 import com.sun.fortress.compiler.codegen.FnNameInfo;
+import com.sun.fortress.compiler.codegen.Left;
+import com.sun.fortress.compiler.codegen.Wanted;
 import com.sun.fortress.compiler.index.Constructor;
 import com.sun.fortress.compiler.index.DeclaredFunction;
 import com.sun.fortress.compiler.index.DeclaredMethod;
@@ -1782,16 +1785,7 @@ members.get(0) + "\n" +
                 String applySig = InstantiatingClassloader.jvmSignatureForNTypes(numParams, NamingCzar.internalObject, Naming.internalToDesc(NamingCzar.internalObject));
                 mv.visitMethodInsn(Opcodes.INVOKEINTERFACE, objectArrow, Naming.APPLY_METHOD, applySig);
                 
-                //cast to correct return type
-                Type f_return = f.getReturnType();
-                if (f_return instanceof BottomType) {
-                    CodeGen.castToBottom(mv);
-                } else if (!armResultIsCastToRange(f)) {
-                    // otherwise the cast to this dispatcher's range, below, serves: the
-                    // arm's declared return type names the arm's own static parameters
-                    String returnType = NamingCzar.makeBoxedTypeName(f_return,f.tagA);
-                    InstantiatingClassloader.generalizedCastTo(mv, returnType);
-                }
+                armAnswers(mv, f, null);
             } else {
             
                 //no inferences needed
@@ -1816,14 +1810,8 @@ members.get(0) + "\n" +
                     entry(f, STypesUtil.staticParamsToArgs(templateStaticParams())).call(mv);
                 else
                     invokeParticularMethod(mv, f);
-                Type f_return = f.getReturnType();
-                if (f_return instanceof BottomType) {
-                    CodeGen.castToBottom(mv);
-                }
+                armAnswers(mv, f, armResult(f, atT));
             }
-            
-            castArmResultToRange(mv, f);
-            mv.visitInsn(Opcodes.ARETURN);
 
             if (lookahead != null)
                 mv.visitLabel(lookahead);
@@ -1959,8 +1947,7 @@ members.get(0) + "\n" +
             armCallsVarargsDeclaration(mv, f, firstArgIndex);
         else
             invokeParticularMethod(mv, f);
-        castArmResultToRange(mv, f);
-        mv.visitInsn(Opcodes.ARETURN);
+        armAnswers(mv, f, armResult(f, null));
     }
 
     /*
@@ -1979,30 +1966,30 @@ members.get(0) + "\n" +
         invokeParticularMethod(mv, new TaggedFunctionName(f.tagA, ve.declared()));
     }
 
-    /**
-     * Where this dispatcher's declared range is one of its static parameters and the
-     * arm f declares another return type, or where f's declared return type names f's
-     * own static parameters or, for a functional method, those of its trait, which no
-     * class of this dispatcher names, casts the arm's
-     * result to the range.  The Return Type Rule makes the result a value of the range
-     * at every instance at which the arm is reached; the JVM's verifier, which reads
-     * the arm's declared return type, is told so.
+    /*
+     * The end of the arm f, whose call has left its value on the stack at the type held, null
+     * where nothing is known of it: this dispatch method answers it at its own range.  The
+     * Return Type Rule makes it a value of the range at every instance at which the arm is
+     * reached.
      */
-    private void castArmResultToRange(MethodVisitor mv, TaggedFunctionName f) {
-        if (armResultIsCastToRange(f))
-            InstantiatingClassloader.generalizedCastTo(mv,
-                    NamingCzar.jvmTypeDesc(principalMember.getReturnType(), principalMember.tagA, Flatten.Role.CAST_TARGET));
+    private void armAnswers(MethodVisitor mv, TaggedFunctionName f, Type held) {
+        if (f.getReturnType() instanceof BottomType)
+            CodeGen.castToBottom(mv);
+        else
+            Conversion.convert(mv, ta, principalMember == null ? ifNone : principalMember.tagA, Left.at(held),
+                               Wanted.at(principalMember == null ? getRange() : principalMember.getReturnType()));
+        mv.visitInsn(Opcodes.ARETURN);
     }
 
-    private boolean armResultIsCastToRange(TaggedFunctionName f) {
-        if (principalMember == null || f == principalMember) return false;
-        Type range = principalMember.getReturnType();
-        Type f_return = f.getReturnType();
-        if (f_return instanceof BottomType) return false;
-        if (!(range instanceof VarType))
-            return namesStaticParameter(f_return, armStaticParameters(f.getF()));
-        return !(f_return instanceof VarType
-                 && ((VarType) f_return).getName().getText().equals(((VarType) range).getName().getText()));
+    /*
+     * The type at which the method that the arm f calls answers, the template's static parameters
+     * in the place of f's own where atT is not null.  Null where the type names static parameters
+     * of f, which no class of this dispatch method names.
+     */
+    private Type armResult(TaggedFunctionName f, StaticTypeReplacer atT) {
+        Type declared = f.getReturnType();
+        if (atT != null) return atT.replaceIn(declared);
+        return f != principalMember && namesStaticParameter(declared, armStaticParameters(f.getF())) ? null : declared;
     }
 
     /* The static parameters that the arm's declared return type can name: its own and,

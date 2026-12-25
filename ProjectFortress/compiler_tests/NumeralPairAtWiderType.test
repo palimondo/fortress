@@ -1,0 +1,4 @@
+tests=NumeralPairAtWiderType
+link
+run
+run_out_contains=PASS
