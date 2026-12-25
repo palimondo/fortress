@@ -37,6 +37,7 @@ Two steps, two commits on `4b11603bae`: `be86a00a4e` (step 1) and `41725f0ba0` (
 - Compiled: `startTransaction` keeps the task's `gamma` and dot product in the transaction that it begins (`BaseTask.keepPlace`, two fields of `Transaction`), and `leaveTransaction` puts them back where the block ends by a `TransactionAbortException` (`BaseTask.returnToPlace`): a conflict, `abort()`, a commit that failed, also on an exit, or an abort that names an ancestor. No generated code changes.
 - Walk: `FortressTaskRunner.doItOnce` lets the block go on from a copy of the task's `Pedigree`, and puts the kept one back where an `AbortedException` or an `OrphanedException` leaves the block. `atomic` and `tryatomic` both run through it, so a `tryatomic` that fails gives its draws back too.
 - A block that commits, a nested block that commits into its parent, a block that an exit leaves and a block that an exception leaves keep what they drew.
+- One case is left, on the compiled path alone: a top-level variable that a block reads first is initialised there, in the task's place, and never again ("Defects", below).
 
 **The tests, failing first.** `tests/DrandomAtomicRetry.fss` (both paths), `tests/DrandomTryAtomicWalk.fss` (walk; the compiled path cannot compile `tryatomic`), `compiler_tests/DrandomAtomicRetryCompiled` (compiled, four threads). The first and the third make a block run again at every schedule by `abort()` until a time 50 ms ahead, alone, round a nested block that committed, as a nested block, and round a group that makes a task; then a parallel loop of 2,000 blocks, each with a nested block, whose reads and writes of one variable conflict at four threads.
 
@@ -112,7 +113,9 @@ None. `grep -rn "drandom" Specification` finds one list of names in Appendix I, 
 
 ## Defects
 
-No new row. Read in the code, no run shows it: under walk each task still sets the current task in its own `compute` (`TupleTask`, `EvaluatorTask`, `SpawnTask`), and `Evaluator.java:289` and `:380` put it back after `invokeAll`, not in a `finally`; `TupleTask.compute` lets a `NullPointerException` and an `Error` through, and after one of those the thread's current task is wrong. Both end the program today.
+One new row, in `record.md`: compiled, a top-level variable that an atomic block reads first is initialised inside that block's transaction, on the base as here. `compiler_tests/XXXInitialiserInAtomicThatThrows` holds it by a write that is lost. The draws of such an initialiser meet step 2: where the block itself draws nothing, the base's next draw was the same whether or not the block ran again; the change puts the task's place back, so after a block that ran again the next draw repeats the initialiser's (`SKEPTIC.md`, "Finding 1").
+
+Read in the code, no run shows it: under walk each task still sets the current task in its own `compute` (`TupleTask`, `EvaluatorTask`, `SpawnTask`), and `Evaluator.java:289` and `:380` put it back after `invokeAll`, not in a `finally`; `TupleTask.compute` lets a `NullPointerException` and an `Error` through, and after one of those the thread's current task is wrong. Both end the program today.
 
 ## Scratch left behind
 

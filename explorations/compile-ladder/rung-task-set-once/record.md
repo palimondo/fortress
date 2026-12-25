@@ -12,7 +12,11 @@
 
 - "A draw inside an `atomic` or `tryatomic` block whose evaluation is abandoned, by a conflict or by `abort()`, is drawn again in its own place, on both paths: the task's `gamma` and dot product are kept where the transaction begins and put back where it is abandoned (`BaseTask.keepPlace`, `returnToPlace`; walk's `FortressTaskRunner.doItOnce`), so the block's draws, the later draws of its task and those of the tasks that it makes are those of a block that runs once. A block that commits, that an exit leaves or that an exception leaves keeps what it drew. So a block whose own draw decides that it aborts draws the same value again and never ends. The draws' limits:"
 
-Its tests gain `tests/DrandomAtomicRetry`, `tests/DrandomTryAtomicWalk` and `compiler_tests/DrandomAtomicRetryCompiled`; its citation of `runtimeSystem/BaseTask.java:63-111` still holds. Its last pointer, "the draw in a retried `atomic` block, `compile-ladder/rung-library-prelude-designs/SKEPTIC.md`", gives way to `compile-ladder/rung-task-set-once/REPORT.md`, "Step 2".
+Its tests gain `tests/DrandomAtomicRetry`, `tests/DrandomTryAtomicWalk` and `compiler_tests/DrandomAtomicRetryCompiled`; its citation of `runtimeSystem/BaseTask.java:63-111` still holds, and its `interpreter/evaluator/tasks/BaseTask.java:77` is now `:84`. Its last pointer, "the draw in a retried `atomic` block, `compile-ladder/rung-library-prelude-designs/SKEPTIC.md`", gives way to `compile-ladder/rung-task-set-once/REPORT.md`, "Step 2".
+
+**F-505, a second sentence that changes.** "a top-level variable's initialiser draws in the place of the task that first reads it, read in the code and shown by no run;" becomes:
+
+- "compiled, a top-level variable's initialiser draws in the place of the task that first reads it (the new row below); where that read is inside a block whose evaluation is abandoned, the task's place is put back though the initialiser never runs again, so the task's next draw repeats the initialiser's: `lucky: ZZ32 = drandomZZ32(1000000)`, first read in a block that `abort()` starts again, and the next draw are both 691653, where a block that runs once leaves 656937 for the next draw;"
 
 ## Ledger
 
@@ -20,7 +24,11 @@ R-1471 closes: `ledger.py close 1471 --commit 41725f0ba0 --test ProjectFortress/
 
 | 1471 | a draw of `drandom` or `drandomZZ32` inside an `atomic` block that a conflict makes run again draws again, so its value, and on the compiled path every later draw of its task, depends on the schedule, on both paths | FIXED | implementation gap (runtime) | `basic/expressions/atomic.tex`, "Atomic Expressions" | `ProjectFortress/compiler_tests/DrandomAtomicRetryCompiled.test` | climb batch 41 rung P | fixed 41725f0ba0; walk: `tests/DrandomAtomicRetry.fss`, `tests/DrandomTryAtomicWalk.fss`; full text: history, R-1471 |
 
-No new row. No note on 876, 971 or 979: their lines name no method that is gone.
+One new row, in "11. Parallelism, exceptions and control flow":
+
+| ? | on the compiled path a top-level variable that an `atomic` block reads first is initialised inside that block's transaction: where the block throws, or starts again, what the initialiser wrote to other variables is discarded, though the initialiser never runs again | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/components/initialization.tex`, "Initialization Order for Components" | `ProjectFortress/compiler_tests/XXXInitialiserInAtomicThatThrows.test` | climb batch 45 rung B | siblings: R-1011, R-313, R-1344. The initialiser is the `<clinit>` of the variable's own class (`CodeGen.generateVarDeclInnerClass`, at 41725f0ba0), which the JVM runs once, at the first read, in the reader's task. `count` reads 0 for 1, on both libraries; walk 1. It also draws in that task's place: with `lucky: ZZ32 = drandomZZ32(1000000)` first read in a block that `abort()` starts again, `lucky` and the task's next draw are both 691653, where a block that runs once leaves 656937 for the next draw. The section has the variable initialised before `run`, as walk does. Workaround: read the variable before the block. |
+
+No note on 876, 971 or 979: their lines name no method that is gone.
 
 ## The gate's step 7
 
