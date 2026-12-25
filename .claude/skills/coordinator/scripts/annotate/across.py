@@ -18,7 +18,7 @@ was not kept, or finishes it.
   across.py ARGS.json --state                     what each reading has cost
   across.py ARGS.json --show READING MATTER       what a matter came to: what holds; what was agreed and never came; each thing that the
                                                   curator said again, with every time and what had been agreed before it; what was not kept
-  across.py ARGS.json --show READING MATTER steps      the way of the matter in order of time
+  across.py ARGS.json --show READING MATTER steps      the way of the matter in order of time, each group of things that ties join by itself
 
 ARGS: {"out": the run's folder, outside the repository, "tag": the marks that are read, none for the lens of the workbench, "lanes": 6,
        "from": "2026-10-21T23:00", where nothing older is to be read, "to": where nothing newer is,
@@ -477,6 +477,28 @@ class Matter:
                 out.append((p, '; '.join(says)))
         return out
 
+    def threads(self):
+        """The steps in groups that no tie joins, the largest first; those that stand alone come last, together. A matter mostly holds two or
+        three things that have little to do with each other."""
+        up = {}
+
+        def top(i):
+            while up.setdefault(i, i) != i:
+                i = up[i]
+            return i
+        L = self.steps()
+        for p, _ in L:
+            up[top(p['id'])] = top(self.top(p['id']))
+            for t in ('unkept', 'replaces', 'done'):
+                for q in self.of[p['id'], t]:
+                    up[top(p['id'])] = top(q['id'])
+        by = collections.defaultdict(list)
+        for x in L:
+            by[top(x[0]['id'])].append(x)
+        some = sorted((G for G in by.values() if len(G) > 2), key=lambda G: -len(G))
+        few = sorted((x for G in by.values() if len(G) < 3 for x in G), key=lambda x: self.M.ts(x[0]))
+        return some, few
+
 
 def show(a, M, name, m, how=''):
     """how: "" for the answers to the three questions, "steps" for the way of the matter in order of time."""
@@ -484,13 +506,11 @@ def show(a, M, name, m, how=''):
     P, out = X.P, []
     out += ['## %s' % m, '', '%d points of %d parts, from %s to %s.' % (len(P), len({part(M, p) for p in P}), X.stamp(P[0]), X.stamp(P[-1]))]
     if how == 'steps':
-        day = ''
-        for p, says in X.steps():
-            d = X.stamp(p)
-            if d.rsplit(' ', 2)[0] != day:
-                day = d.rsplit(' ', 2)[0]
-                out += ['', '**%s**' % day, '']
-            out.append('- %s, %s: %s *(%s)*' % (d.split(' ', 2)[2], M.who(p['id']), M.gloss(p) or cut(M.words(p), 160), says))
+        some, few = X.threads()
+        for G in some + [few] * bool(few):
+            out += ['', '### ' + ('What stands by itself' if G is few else '%d steps: %s' % (len(G), M.gloss(G[0][0]).rstrip('.'))), '']
+            for p, says in G:
+                out.append('- %s, %s: %s *(%s)*' % (X.stamp(p), M.who(p['id']), M.gloss(p) or cut(M.words(p), 160), says))
         return print('\n'.join(out))
     out += ['', '### What holds', '']
     for i in sorted(X.stands, key=lambda i: M.ts(M.points[i])):

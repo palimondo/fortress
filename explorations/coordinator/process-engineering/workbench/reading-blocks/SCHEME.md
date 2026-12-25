@@ -375,6 +375,7 @@ Silence closes nothing. What can still go wrong: a yes of the curator's, or fini
 - `again`: which points say an earlier one again or take its place, over the sentences of a part's points in order
 - what a claim rests on, of which only `quotative` holds
 - topics
+- on trial, `across.py`: which points of a matter say one of another part again, take its place, show that it was not kept, or finish it, over the sentences of the matter's points in all parts. It uses `restates`, `replaces` and `to`, in a lens of its own (ACROSS.md)
 
 **Why not all at once.** A critic asked for everything in one question, message by message, and got `deferred` on 1 of 8 clear cases and `alloPositive` on 1 of 6. In a try over 44 points, three readers of different size, asked later and point by point, each found `deferred` four to six times, and all of them the same `conditional`, `autoPositive` and nearly the same `uncertain`. Asked in the first question, the extras came out well there too, for less than half the price of a later go by the same reader. On the next exchanges, though, that way found `deferred` once and the later go four times. The smallest reader's later go cost a tenth of that. The pilot then compared the three (PILOT.md): in one question for everything, `standing` came to 0.42, `deferred` to 0.53 and `conditional` to 0.40 against the key, and the small reader's later go to 0.91, 0.78 and 0.94, for a tenth of the middle one's price.
 

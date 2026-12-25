@@ -120,11 +120,25 @@ Two things close a line of `--owed`: the curator's own word, or a commit on `ori
 
 `--in FROM TO` keeps to a stretch of time. `workbench.py --take conversation,annotations,glosses ID` shows a message with its marks.
 
+## One matter over all parts (on trial)
+
+The marks tie a point to an earlier one only within a part. `across.py` reads all points of one matter in the order in which they were said, and says which one says an earlier one again, takes its place, shows that it was not kept, or finishes it. `ACROSS.md` in `reading-blocks/` has the trial, the price and two matters as they come out. No run over all matters has been made: it needs the curator's go.
+
+    X=explorations/coordinator/process-engineering/workbench/reading-blocks/across.json       copy it, and give "out" a folder of its own
+    python3 $A/across.py $X --with small=haiku middle=sonnet large=opus
+    python3 $A/across.py $X --matters                          which topics are one matter. Copy across-matters.json to OUT/matters.json first: then only the new topics are asked about
+    python3 $A/across.py $X --plan                             the matters, the most telling first, with the price up to each
+    python3 $A/across.py $X --read across 'NAME OF A MATTER'   one matter: a minute or two, some 36 cents. A number takes so many from the top of the plan
+    python3 $A/across.py $X --rules across                     after that: complaints and admissions that nothing was tied to, against all rules of the curator's
+    python3 $A/across.py $X --show across 'NAME OF A MATTER'   what holds, what never came, what was said again and what had been agreed before it, what was not kept
+    python3 $A/across.py $X --show across 'NAME OF A MATTER' steps       its way in order of time
+    python3 $A/across.py $X --store across DIR                 the ties as a lens of their own, "across"
+
 ## How to test a change
 
 `R` is `explorations/coordinator/process-engineering/workbench/reading-blocks`.
 
-1. **Any change of a program:** `python3 $R/test_marks.py` and `python3 $R/test_reading.py`. They use an invented talk and no model. Only the last line, "all well", counts.
+1. **Any change of a program:** `python3 $R/test_marks.py`, `python3 $R/test_reading.py` and `python3 $R/test_across.py`. They use an invented talk and no model. Only the last line, "all well", counts.
 2. **A change of the form:** store the new form under a name on trial (`annotations.py --join STEPS NAME`). Then `python3 $R/check_forms.py annotations annotations-NAME SCRIPT...` asks both forms nineteen queries, holds both against what was owed on seven days (`proof-keys.json`, `known.json`), and runs the scripts of studies on both. Nothing may differ. The scripts of the first three studies are in `$R/studies/`.
 3. **A new value, or a change of an instruction:** change `instruction.py`, where the lists of the values stand at the head, and `SCHEME.md`. Then read a few stretches whose points are known, with the old and the new text. `pilot.py` and `score.py` do that. Two readings of one text differ by some points in 100, so one reading each proves little. `test_marks.py` compares the names of the values in both files.
 
@@ -144,5 +158,6 @@ All in `reading-blocks/`:
 
 - `SCHEME.md`: the values and the rules of the queries.
 - `PILOT.md`: how the readers, the passes and the prices were chosen; the proofs of the queries on days that nobody had looked at.
+- `ACROSS.md`: the pass over one matter through all parts, on trial.
 - `OLD-TALK.md`: whether the talk of August to November can be read by the same instruction.
 - `READING.md`, `TRIAL.md`: the first form of the marks, which this one replaced. Only `reader.py` and `quotes.py` still go back to them.
