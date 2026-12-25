@@ -1,0 +1,25 @@
+The byte oracle, oracle.sh <base build of edd573470> <this branch at 821b054d02>, 2026-12-25
+base run-CC64Mandelbrot PASS lines: 1
+base run-CC64MandelbrotStored PASS lines: 1
+base qc-MicroGptFlatQuick ALL PASS lines: 1
+base qc-MicroGptAplQuick ALL PASS lines: 1
+base qc-MicroGptQuick ALL PASS lines: 1
+base atomic runs PASS without FAIL: 24 of 24
+head run-CC64Mandelbrot PASS lines: 1
+head run-CC64MandelbrotStored PASS lines: 1
+head qc-MicroGptFlatQuick ALL PASS lines: 1
+head qc-MicroGptAplQuick ALL PASS lines: 1
+head qc-MicroGptQuick ALL PASS lines: 1
+head atomic runs PASS without FAIL: 24 of 24
+DIFFER exp/AlsoArmThrowsJoinsCompiled/expanded.jar: 17 entries (17 classes), 0 differ, 1 in one only
+   in one only: fortress/CompilerAlgebra$\=Equality⟦fortress\|CompilerLibrary\%GeneratorZZ32⟧.class
+DIFFER exp/AtomicThrowRevertsCompiled/expanded.jar: 16 entries (16 classes), 0 differ, 1 in one only
+   in one only: fortress/CompilerAlgebra$\=Equality⟦fortress\|CompilerLibrary\%GeneratorZZ32⟧.class
+DIFFER exp/AtomicTopLevelObjectVar/expanded.jar: 16 entries (16 classes), 0 differ, 1 in one only
+   in one only: fortress/CompilerAlgebra$\=Equality⟦fortress\|CompilerLibrary\%GeneratorZZ32⟧.class
+DIFFER exp/atomic0/expanded.jar: 16 entries (16 classes), 0 differ, 1 in one only
+   in one only: fortress/CompilerAlgebra$\=Equality⟦fortress\|CompilerLibrary\%GeneratorZZ32⟧.class
+DIFFER exp/atomic1/expanded.jar: 16 entries (16 classes), 0 differ, 1 in one only
+   in one only: fortress/CompilerAlgebra$\=Equality⟦fortress\|CompilerLibrary\%GeneratorZZ32⟧.class
+TOTAL jars 339, entries 33994, classes 26367, jars differing 5
+FLIPS 52, caught 52

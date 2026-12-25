@@ -13,15 +13,12 @@ package com.sun.fortress.runtimeSystem;
 // This class allows us to wrap ClassWriters.
 // It gives us the ability to turn bytecode debugging on and off.
 
-import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.jar.JarEntry;
-import java.util.jar.JarFile;
 
 import org.objectweb.asm.*;
 import org.objectweb.asm.util.*;
@@ -47,21 +44,24 @@ public class ManglingClassWriter extends ClassVisitor {
      *   - the class under construction, as its visit gives it;
      *   - every class that a writer has begun, the class loader's since the JVM started, the code
      *     generator's since the jar that it writes started, as its visit gave it (WRITTEN);
-     *   - the class's file: in the jar being written (PENDING), in the bytecode cache's jar of
-     *     its component, or on the class path;
-     *   - for a name that the class loader stamps from a template, the template's header put
-     *     through the loader's Instantiater, as the loader stamps it, without defining it.
-     * A join with a name that none of these holds answers java/lang/Object.  The code
-     * generator's classes are held until their jar closes, and their frames are then computed
+     *   - the class's file in the jar being written (PENDING);
+     *   - for a class of another component, while a component's code is made, what that component
+     *     publishes (Others): whether and where its jar lies says nothing;
+     *   - the class's file on the class path, where the components' jars lie when a program runs.
+     * A join with a name that none of these holds answers java/lang/Object.  So does one with a
+     * name that the class loader stamps from a template, unless a writer has begun that class: a
+     * program uses what two such classes have in common through interfaces, for which the
+     * verifier takes java/lang/Object, and an exact answer would have it load both classes.  The
+     * code generator's classes are held until their jar closes, and their frames are then computed
      * again (recomputeFrames), when every class of the component is known.
      */
 
     /** What a join needs of a class. */
-    private static final class Header {
-        final int access;
-        final String superName;
-        final String[] interfaces;
-        Header(int access, String superName, String[] interfaces) {
+    public static final class Header {
+        public final int access;
+        public final String superName;
+        public final String[] interfaces;
+        public Header(int access, String superName, String[] interfaces) {
             this.access = access;
             this.superName = superName;
             this.interfaces = interfaces == null ? new String[0] : interfaces;
@@ -69,6 +69,20 @@ public class ManglingClassWriter extends ClassVisitor {
         boolean isInterface() {
             return (access & Opcodes.ACC_INTERFACE) != 0;
         }
+        /** The same with its names as they stand in a class file. */
+        public Header mangled() {
+            String[] ifs = new String[interfaces.length];
+            for (int i = 0; i < ifs.length; i++) ifs[i] = Naming.mangleFortressIdentifier(interfaces[i]);
+            return new Header(access, Naming.mangleFortressIdentifier(superName), ifs);
+        }
+    }
+
+    /** The headers of components' classes, for the code of a component that is being made. */
+    public interface Others {
+        /** Whether the class of this file is a component's, which the class path has at most in another version. */
+        boolean hold(String file);
+        /** The header of the class of this file, its names as a writer's visit takes them; null where no other component publishes one. */
+        Header header(String file);
     }
 
     /** A name whose header the registry does not hold. */
@@ -81,72 +95,37 @@ public class ManglingClassWriter extends ClassVisitor {
     private static final Map<String, Header> WRITTEN = new ConcurrentHashMap<String, Header>();
     private static final Map<String, byte[]> PENDING = new ConcurrentHashMap<String, byte[]>();
     private static final Map<String, Header> READ = new ConcurrentHashMap<String, Header>();
-    private static final Map<String, OpenJar> JARS = new ConcurrentHashMap<String, OpenJar>();
 
-    /** The component whose code is being made, or null: its name still means its earlier code, which is not read. */
-    private static volatile String inTheMaking = null;
+    /** Null where no component's code is being made. */
+    private static volatile Others others = null;
 
-    public static void startComponent(String name) {
-        inTheMaking = name;
+    public static void readOthers(Others from) {
+        others = from;
         READ.clear();
     }
 
-    /** A jar of the bytecode cache, open while its file is unchanged. */
-    private static final class OpenJar {
-        final JarFile jar;
-        final long modified;
-        final long length;
-        OpenJar(File f) throws IOException {
-            this.modified = f.lastModified();
-            this.length = f.length();
-            this.jar = new JarFile(f);
-        }
-    }
-
-    /** The bytecode cache's jar of the named class's component, or null. */
-    private static JarFile componentJar(String name) {
-        String top = InstantiatingClassloader.topLevelName(name);
-        if (top == null || top.equals(inTheMaking)) return null;
-        File f = new File(ProjectProperties.fileName(ProjectProperties.BYTECODE_CACHE_DIR, top, "jar"));
-        OpenJar o = JARS.get(f.getPath());
-        if (o != null && o.modified == f.lastModified() && o.length == f.length()) return o.jar;
-        if (o != null) {
-            JARS.remove(f.getPath());
-            READ.clear();
-            try {
-                o.jar.close();
-            } catch (IOException e) {
-                // the old file is not read again
-            }
-        }
-        if (!f.isFile()) return null;
-        try {
-            o = new OpenJar(f);
-        } catch (IOException e) {
-            return null;   // a jar still being written has no central directory yet
-        }
-        JARS.put(f.getPath(), o);
-        return o.jar;
-    }
-
-    /** A class's file ("class") or a template's translation ("xlation"), as its jar or the class path holds it, or null. */
-    public static byte[] classFile(String name, String suffix) {
-        String file = name + "." + suffix;
+    /** A class's file, as the jar being written or the class path holds it, or null. */
+    public static byte[] file(String file) {
         byte[] b = PENDING.get(file);
         if (b != null) return b;
-        try {
-            JarFile jar = componentJar(name);
-            JarEntry e = jar == null ? null : jar.getJarEntry(file);
-            InputStream in = e != null ? jar.getInputStream(e) : ClassLoader.getSystemResourceAsStream(file);
-            if (in == null) return null;
-            try {
-                return in.readAllBytes();
-            } finally {
-                in.close();
-            }
+        try (InputStream in = ClassLoader.getSystemResourceAsStream(file)) {
+            return in == null ? null : in.readAllBytes();
         } catch (IOException e) {
             return null;
         }
+    }
+
+    /** The header of the class of this file, or null. */
+    private static Header ofFile(String name) {
+        Others o = others;
+        if (o != null && !PENDING.containsKey(name + ".class") && o.hold(name)) {
+            Header h = o.header(name);
+            return h == null ? null : h.mangled();
+        }
+        byte[] b = file(name + ".class");
+        if (b == null) return null;
+        ClassReader cr = new ClassReader(b);
+        return new Header(cr.getAccess(), cr.getSuperName(), cr.getInterfaces());
     }
 
     /** The header of a class that the class under construction is not, or null. */
@@ -154,51 +133,9 @@ public class ManglingClassWriter extends ClassVisitor {
         Header h = WRITTEN.get(name);
         if (h == null) h = READ.get(name);
         if (h != null) return h;
-        byte[] b = classFile(name, "class");
-        if (b != null) {
-            ClassReader cr = new ClassReader(b);
-            h = new Header(cr.getAccess(), cr.getSuperName(), cr.getInterfaces());
-        } else {
-            h = stampedHeader(name);
-        }
+        h = ofFile(name);
         if (h != null) READ.put(name, h);
         return h;
-    }
-
-    /**
-     * The header that the class loader gives a name that it stamps from a template, worked out
-     * without defining it: the template's header put through the loader's Instantiater.  Null for
-     * a closure, a generic function's instance, a class that the loader makes from no template
-     * (an arrow, a tuple, a union), and a name of no class.
-     */
-    private static Header stampedHeader(String name) {
-        CompiledName instance = CompiledName.ofClass(name);
-        if (instance.kind() != CompiledName.Kind.INSTANCE || instance.atOperators())
-            return null;
-        String dename = instance.text();
-        List<String> sargs = instance.argumentTexts();
-        String template = InstantiatingClassloader.templateName(instance);
-        byte[] xb = classFile(template, "xlation");
-        byte[] tb = xb == null ? null : classFile(template, "class");
-        if (tb == null) return null;
-        final Header[] got = new Header[1];
-        try {
-            Naming.XlationData xl = Naming.XlationData.fromBytes(xb);
-            ClassVisitor recorder = new ClassVisitor(Opcodes.ASM9) {
-                public void visit(int version, int access, String n, String sig, String sup, String[] ifs) {
-                    String[] mangled = new String[ifs == null ? 0 : ifs.length];
-                    for (int i = 0; i < mangled.length; i++) mangled[i] = Naming.mangleFortressIdentifier(ifs[i]);
-                    got[0] = new Header(access, Naming.mangleFortressIdentifier(sup), mangled);
-                }
-            };
-            new ClassReader(tb).accept(new Instantiater(recorder, Useful.map(xl.staticParameterNames(), sargs),
-                                                        Useful.map(xl.staticParameterNames(), sargs, xl.isOprKind()),
-                                                        dename, null),
-                                       ClassReader.SKIP_CODE | ClassReader.SKIP_DEBUG | ClassReader.SKIP_FRAMES);
-        } catch (Exception e) {
-            return null;   // a template that does not fit the name gives no header
-        }
-        return got[0];
     }
 
     /** The class file with its frames computed again, now that the registry knows every class of its jar. */
