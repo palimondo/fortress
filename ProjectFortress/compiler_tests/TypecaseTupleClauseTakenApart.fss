@@ -1,5 +1,5 @@
 (* A typecase whose clauses are pairs of which one element type lies below the other's is a pair of the wider type, and its elements can be bound to two names, as an if's can (typecase.tex, section "Typecase Expressions": its type is the union of the types of its clauses). *)
-component XXXTypecaseTupleClauseTakenApart
+component TypecaseTupleClauseTakenApart
 export Executable
 
 trait Shape
