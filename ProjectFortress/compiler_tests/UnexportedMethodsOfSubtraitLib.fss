@@ -1,0 +1,23 @@
+component UnexportedMethodsOfSubtraitLib
+export UnexportedMethodsOfSubtraitLib
+
+trait Wide
+    pick(x: Object): String = "wide"
+    kept[\T extends Object\](x: T): String = "wide"
+    opr OPLUS(self, x: Object): String = "wide"
+    name(): Object = "wide"
+    sum(x: (ZZ32, ZZ32)): String = "a pair"
+end
+trait Narrow extends Wide
+    pick(x: String): String = "narrow"
+    kept[\T extends String\](x: T): String = "narrow"
+    opr OPLUS(self, x: String): String = "narrow"
+    name(): String = "narrow"
+end
+trait All extends { Wide, Narrow } end
+
+choose(x: Wide, y: Object): String = x.pick(y) || ", " || x.kept(y) || ", " || (x OPLUS y)
+result(x: Wide): Object = x.name()
+pair(x: Wide): String = x.sum(1, 2) || ", " || x.sum((3, 4))
+
+end

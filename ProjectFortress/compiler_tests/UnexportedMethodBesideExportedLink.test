@@ -1,0 +1,3 @@
+# The link half of XXXUnexportedMethodBesideExported.
+tests=XXXUnexportedMethodBesideExported
+link

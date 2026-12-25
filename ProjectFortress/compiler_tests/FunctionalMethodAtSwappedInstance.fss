@@ -1,0 +1,26 @@
+(* An object with static parameters inherits a functional method from a trait whose second static parameter it gives its own first: a call runs the object's narrower one where the argument is inside it, and the trait's elsewhere. *)
+component FunctionalMethodAtSwappedInstance
+export Executable
+
+trait Fruit end
+object Apple extends Fruit end
+
+trait Named[\T extends Fruit, S extends T\]
+    name(self, x: Object): String = "Named"
+end
+object Kind[\T extends Fruit, S extends T\]() extends Named[\Fruit, T\]
+    name(self, x: T): String = "Kind"
+end
+
+run(): () = do
+    s: Object = "s"
+    a: Object = Apple
+    n: Named[\Fruit, Fruit\] = Kind[\Fruit, Apple\]()
+    assert(name(Kind[\Fruit, Apple\](), s), "Named", "a string")
+    assert(name(Kind[\Fruit, Apple\](), a), "Kind", "an apple")
+    assert(name(n, s), "Named", "a string, through the trait")
+    assert(name(n, a), "Kind", "an apple, through the trait")
+    println("PASS")
+end
+
+end

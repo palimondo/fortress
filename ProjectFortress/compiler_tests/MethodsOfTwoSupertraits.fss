@@ -1,0 +1,65 @@
+(* An object of two traits that each narrow some methods of a third: a call through the third runs the most specific body, whichever trait is listed first. *)
+component MethodsOfTwoSupertraits
+export Executable
+
+trait Shape end
+object Sq extends Shape end
+
+trait Wide[\T\]
+    getter tag(): Object = "Wide.tag"
+    plain(x: Object): Object = "Wide.plain"
+    generic[\U extends Object\](x: U): Object = "Wide.generic"
+    opr ODOT(self, x: T): Object = "Wide.odot"
+    atOwn(x: T): Object = "Wide.atOwn"
+end
+trait Left[\T\] extends Wide[\T\]
+    plain(x: String): String = "Left.plain"
+    generic[\U extends Shape\](x: U): String = "Left.generic"
+    opr ODOT(self, x: T): String = "Left.odot"
+end
+trait Right[\T\] extends Wide[\T\]
+    getter tag(): String = "Right.tag"
+    plain(x: ZZ32): String = "Right.plain"
+    atOwn(x: T): String = "Right.atOwn"
+end
+object LeftFirst[\T\] extends { Left[\T\], Right[\T\] } end
+object RightFirst[\T\] extends { Right[\T\], Left[\T\] }
+    plain(x: Sq): String = "RightFirst.plain"
+end
+object AtPair extends { Right[\(ZZ32, ZZ32)\], Left[\(ZZ32, ZZ32)\] }
+    atOwn(x: ZZ32, y: ZZ32): String = "AtPair.atOwn"
+end
+
+text(o: Object): String = typecase o of
+        s: String => s
+        else => "no string"
+    end
+
+check[\T\](w: Wide[\T\], x: T, atSq: String, atOwn: String, which: String): () = do
+    word: Object = "word"
+    aSq: Object = Sq
+    seven: Object = 7
+    shape: Shape = Sq
+    assert(text(w.tag), "Right.tag", which || ", a getter")
+    assert(text(w.plain(w)), "Wide.plain", which || ", plain, neither's argument")
+    assert(text(w.plain(word)), "Left.plain", which || ", plain, the left one's argument")
+    assert(text(w.plain(seven)), "Right.plain", which || ", plain, the right one's argument")
+    assert(text(w.plain(aSq)), atSq, which || ", plain, the object's own argument")
+    assert(text(w.generic(word)), "Wide.generic", which || ", generic, outside the narrower bound")
+    assert(text(w.generic(aSq)), "Left.generic", which || ", generic, inside the narrower bound at run time")
+    assert(text(w.generic[\Shape\](shape)), "Left.generic", which || ", generic, inside the narrower bound")
+    assert(text(w ODOT x), "Left.odot", which || ", an operator")
+    assert(text(w.atOwn(x)), atOwn, which || ", at the trait's own static parameter")
+end
+
+run(): () = do
+    println("REACHED")
+    check[\ZZ32\](LeftFirst[\ZZ32\], 1, "Wide.plain", "Right.atOwn", "left first")
+    check[\ZZ32\](RightFirst[\ZZ32\], 1, "RightFirst.plain", "Right.atOwn", "right first")
+    check[\Object\](RightFirst[\Object\], "x", "RightFirst.plain", "Right.atOwn", "right first at Object")
+    check[\(ZZ32, ZZ32)\](LeftFirst[\(ZZ32, ZZ32)\], (1, 2), "Wide.plain", "Right.atOwn", "left first at a pair")
+    check[\(ZZ32, ZZ32)\](AtPair, (1, 2), "Wide.plain", "AtPair.atOwn", "an object at a pair")
+    println("PASS")
+end
+
+end
