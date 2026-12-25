@@ -63,6 +63,9 @@ import com.sun.fortress.scala_src.useful.SNodeUtil.alphaRename
 import com.sun.fortress.scala_src.useful.Sets._
 import com.sun.fortress.scala_src.nodes._
 
+/** Declarations refused for what one of them returns. */
+class ReturnTypeError(description: String, location: Span) extends TypeError(description, location)
+
 /* Check the set of overloadings in this compilation unit:
  *
  * For every trait and object, check dotted methods and functional methods, taking inheritance into account
@@ -568,7 +571,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
      */
     private def checkSetters(ti: TraitIndex): Unit =
             for ( f <- toSet(ti.setters.keySet) ; if ! setterFitsGetter(ti, f) )
-                error(ti.getters.get(f).getSpan,
+                returnTypeError(ti.getters.get(f).getSpan,
                       "The parameter type of a setter must be " +
                       "the same as\n    the return type of a getter " +
                       "with the same name, if any.")
@@ -604,7 +607,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                   "The type of the field " + name + ", " + fieldType + ", must be " + what + " with the same name, "
                 for ( getter <- Option(ti.getters.get(name)) ; if getter.fnDecl.isSome ;
                       returnType <- toOption(getter.getReturnType) ; if ! analyzer.lteq(fieldType, returnType) )
-                    error(getter.getSpan,
+                    returnTypeError(getter.getSpan,
                           mustBe("a subtype of\n    the return type of a getter") + returnType + ".")
                 for ( setter <- Option(ti.setters.get(name)) ; if setter.fnDecl.isSome && setterFitsGetter(ti, name) ;
                       paramType <- setterParameterType(ti, name) ; if ! analyzer.lteq(paramType, fieldType) )
@@ -1410,7 +1413,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
               else oracle.sa.subtypeUA(withoutSelf(oa._1, at), withoutSelf(pa._1, at)) &&
                    oracle.satisfiesPositionalRule(oa._1, pa._1)
             if (!holds)
-              error(mergeSpan(oa._1, pa._1),
+              returnTypeError(mergeSpan(oa._1, pa._1),
                     "For " + name + ",\nthe return type of the overriding declaration " + typeAndSpanToString(oa._1) +
                     " should be a subtype of the\n    return type of the declaration it overrides " + typeAndSpanToString(pa._1))
           }
@@ -1462,11 +1465,11 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
 //          println("Satisfies return type rule?\n   " + typeAndSpanToString(fa) + "\n   " + typeAndSpanToString(ga))
       if (!oa.satisfiesReturnTypeRule(fa, ga)) {
 //        println("For " + name + ",\nthe return type of " + typeAndSpanToString(fa) + " should be a subtype of the\n    return type of " + typeAndSpanToString(ga))
-        error(mergeSpan(fa, ga),
+        returnTypeError(mergeSpan(fa, ga),
 	      "For " + name + ",\nthe return type of " + typeAndSpanToString(fa) + " should be a subtype of the\n    return type of " + typeAndSpanToString(ga))
       }
       else if (oa.lteq(fa, ga) && !oa.satisfiesPositionalRule(fa, ga))
-        error(mergeSpan(fa, ga),
+        returnTypeError(mergeSpan(fa, ga),
               "For " + name + ",\nthe static parameters of " + typeAndSpanToString(fa) + " should correspond position by position\n    to those of " + typeAndSpanToString(ga) +
               ":\n    of the same kinds, with a return type that is a subtype of the other's under that correspondence.")
     }
@@ -1561,6 +1564,9 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
 
     private def error(loc: Span, msg: String) =
         errors = errors ::: List(TypeError.make(msg, loc))
+
+    private def returnTypeError(loc: Span, msg: String) =
+        errors = errors ::: List(new ReturnTypeError(msg, loc))
 
 
     // The following is used by the ExportChecker.

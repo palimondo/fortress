@@ -1,0 +1,57 @@
+# The errors of the refused declarations, and those that rest on none of them. The type of side is not judged against that of the getter, nor the type of twice or of Big's area against the other.
+tests=ErrorsBesideRefused
+STATIC_TESTS_DIR=${FORTRESS_AUTOHOME}/ProjectFortress/compiler_tests
+compile
+compile_err_equals=\
+${STATIC_TESTS_DIR}/ErrorsBesideRefused.fss:14:1-51:\n\
+\    The inherited abstract method area():ZZ32 from the trait Shape\n\
+\    has no concrete implementation in the object Disk in component ErrorsBesideRefused.\n\
+${STATIC_TESTS_DIR}/ErrorsBesideRefused.fss:14:19-31:\n\
+\    Ill-formed type: Frame[\\String\\]\n\
+\    The static argument String does not satisfy the corresponding bound Shown.\n\
+${STATIC_TESTS_DIR}/ErrorsBesideRefused.fss:17:1-45:\n\
+${STATIC_TESTS_DIR}/ErrorsBesideRefused.fss:18:1-20:70:\n\
+\    For draw,\n\
+the return type of Disk->String @ ${STATIC_TESTS_DIR}/ErrorsBesideRefused.fss:18:1-20:70 should be a subtype of the\n\
+\    return type of Shape->ZZ32 @ ${STATIC_TESTS_DIR}/ErrorsBesideRefused.fss:17:1-45\n\
+${STATIC_TESTS_DIR}/ErrorsBesideRefused.fss:17:33-37:\n\
+\    A requires clause has type String, but it must have Boolean type.\n\
+${STATIC_TESTS_DIR}/ErrorsBesideRefused.fss:21:1-28:\n\
+${STATIC_TESTS_DIR}/ErrorsBesideRefused.fss:22:1-24:\n\
+\    There are multiple declarations of twice with the same parameter type: ZZ32\n\
+${STATIC_TESTS_DIR}/ErrorsBesideRefused.fss:21:18-25:\n\
+\    Could not check call to function size\n\
+\    - ZZ32->ZZ32 is not applicable to an argument of type String.\n\
+${STATIC_TESTS_DIR}/ErrorsBesideRefused.fss:23:1-42:\n\
+${STATIC_TESTS_DIR}/ErrorsBesideRefused.fss:24:1-37:\n\
+\    Invalid overloading of pick in component ErrorsBesideRefused:\n\
+\     (Object, String)->ZZ32 @ ${STATIC_TESTS_DIR}/ErrorsBesideRefused.fss:24:1-37\n\
+\ and (String, Object)->BottomType @ ${STATIC_TESTS_DIR}/ErrorsBesideRefused.fss:23:1-42\n\
+${STATIC_TESTS_DIR}/ErrorsBesideRefused.fss:23:30-39:\n\
+\    Could not check call to function size\n\
+\    - ZZ32->ZZ32 is not applicable to an argument of type String.\n\
+${STATIC_TESTS_DIR}/ErrorsBesideRefused.fss:27:27-39:\n\
+\    Ill-formed type: Frame[\\String\\]\n\
+\    The static argument String does not satisfy the corresponding bound Shown.\n\
+${STATIC_TESTS_DIR}/ErrorsBesideRefused.fss:34:13-25:\n\
+\    Ill-formed type: Frame[\\String\\]\n\
+\    The static argument String does not satisfy the corresponding bound Shown.\n\
+${STATIC_TESTS_DIR}/ErrorsBesideRefused.fss:38:1-34:\n\
+${STATIC_TESTS_DIR}/ErrorsBesideRefused.fss:39:1-38:\n\
+\    For next,\n\
+the return type of (ZZ32, Bag)->String @ ${STATIC_TESTS_DIR}/ErrorsBesideRefused.fss:39:1-38 should be a subtype of the\n\
+\    return type of (Object, Bag)->ZZ32 @ ${STATIC_TESTS_DIR}/ErrorsBesideRefused.fss:38:1-34\n\
+${STATIC_TESTS_DIR}/ErrorsBesideRefused.fss:40:1-37:\n\
+${STATIC_TESTS_DIR}/ErrorsBesideRefused.fss:41:1-43:94:\n\
+\    For count,\n\
+the return type of (ZZ32, Crate)->String @ ${STATIC_TESTS_DIR}/ErrorsBesideRefused.fss:41:1-43:94 should be a subtype of the\n\
+\    return type of (Object, Crate)->ZZ32 @ ${STATIC_TESTS_DIR}/ErrorsBesideRefused.fss:40:1-37\n\
+${STATIC_TESTS_DIR}/ErrorsBesideRefused.fss:44:28-41:\n\
+\    Ill-formed type: Framed[\\String\\]\n\
+\    The static argument String does not satisfy the corresponding bound Shown.\n\
+${STATIC_TESTS_DIR}/ErrorsBesideRefused.fss:45:5-39:\n\
+${STATIC_TESTS_DIR}/ErrorsBesideRefused.fss:46:5-39:\n\
+\    Invalid overloading of put in trait Big:\n\
+\     (Big, Object, String)->ZZ32 @ ${STATIC_TESTS_DIR}/ErrorsBesideRefused.fss:46:5-39\n\
+\ and (Big, String, Object)->ZZ32 @ ${STATIC_TESTS_DIR}/ErrorsBesideRefused.fss:45:5-39\n\
+File ErrorsBesideRefused.fss has 14 errors.\n

@@ -1,0 +1,38 @@
+(* An error of a component is reported beside those of an api where it only shares a word with what they refuse. *)
+component ErrorsBesideRefusedApi
+import RefusedApi.{...}
+import RefusedApiUser.{...}
+export Executable
+
+object Crate(n: ZZ32)
+    size(): ZZ32 = self.n
+    opr ODOT(self, m: ZZ32): Crate = self
+    opr OTIMES(self, m: ZZ32): Crate = self
+end
+
+(* the block's value, not the call of check before it; Crate's size, not Vec's *)
+block(f: Vec): ZZ32 = do
+    println("block")
+    if check(3) = 1 then println("one") end
+    "text"
+end
+number(c: Crate): String = c.size()
+
+(* of the declarations of each operator, that of Vec or Way takes no Crate in any case *)
+plus(c: Crate): Crate = c ODOT "one"
+times(c: Crate): Crate = c OTIMES "one"
+
+(* 3 is no Way, whatever that extends *)
+way(): ZZ32 = take(3)
+
+(* these follow from the api's errors *)
+sum(v: Vec): Vec = v ODOT v
+called(): ZZ32 = check(3)
+sized(v: Vec): ZZ32 = v.size(3)
+taken(w: Way): ZZ32 = negated(w)
+
+negated(n: ZZ32): ZZ32 = -n
+
+run(): () = println("no")
+
+end

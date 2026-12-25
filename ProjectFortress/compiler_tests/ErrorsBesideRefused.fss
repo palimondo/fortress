@@ -1,0 +1,54 @@
+(* An error is reported beside a refused declaration that it does not rest on: a contract's error, the type of an object's parameter, an error in the body that gives a function its type, a method of the same name in another type, and the header of the type around two methods. *)
+component ErrorsBesideRefused
+export Executable
+
+trait Shown end
+object Frame[\T extends Shown\]() end
+trait Framed[\T extends Shown\] end
+
+trait Shape
+    getter side(): ZZ32
+    area(): ZZ32
+end
+(* the field cannot be judged against Shape's getter, but area has no body *)
+object Disk(side: Frame[\String\]) extends Shape end
+
+(* no contract says what a function returns *)
+draw(s: Shape): ZZ32 requires { "round" } = 1
+draw(d: Disk): String = "disk"
+
+(* neither pair rests on the type that the wrong call of size gives *)
+twice(n: ZZ32) = size("two")
+twice(n: ZZ32): ZZ32 = 2
+pick(x: String, y: Object) = size("three")
+pick(x: Object, y: String): ZZ32 = 3
+
+object Crate(n: ZZ32)
+    opr ODOT(self, other: Frame[\String\]): Crate = self
+    size(): ZZ32 = self.n
+end
+object Bag()
+    opr ODOT(self, n: ZZ32): ZZ32 = n
+end
+object Bin()
+    size(b: Frame[\String\]): ZZ32 = 1
+end
+
+(* Crate's operator has no part in the type of Bag's, nor Bin's size in that of Crate's *)
+next(n: Object, b: Bag) = b ODOT 1
+next(n: ZZ32, b: Bag): String = "next"
+count(n: Object, c: Crate) = c.size()
+count(n: ZZ32, c: Crate): String = "count"
+
+(* the header's error has no part in how two members of Big meet, but in what they override *)
+trait Big extends { Shape, Framed[\String\] }
+    put(x: String, y: Object): ZZ32 = 1
+    put(x: Object, y: String): ZZ32 = 2
+    area(): String = "area"
+end
+
+size(n: ZZ32): ZZ32 = n
+
+run(): () = println("no")
+
+end
