@@ -138,6 +138,11 @@ object FollowUps {
  * One is refused as a whole where an error lies in its header. It is refused in
  * its type alone where this is not written and an error lies in the body that
  * gives it. An error in a contract refuses none.
+ *
+ * An api writes the api of each name that it takes from another, and a
+ * component does once its names are bound; before that a component's name can
+ * be any api's. So a declaration of an api is kept by its name with the api,
+ * and in the check of a component by its name alone too.
  */
 private class Refused(unit: CompilationUnit, env: GlobalEnvironment) {
 
@@ -153,10 +158,8 @@ private class Refused(unit: CompilationUnit, env: GlobalEnvironment) {
   private var functions = Set[String]()
   private var members = Map[String, Set[String]]()
 
-  /* The types that are refused, or whose header names one that is; and those of them that apis declare: an api names no
-   * type of a component. */
+  /* The types that are refused, or whose header names one that is. */
   private var types = Set[String]()
-  private var typesOfApis = Set[String]()
 
   /* The types that declare a refused member. */
   private var owners = Set[String]()
@@ -180,19 +183,22 @@ private class Refused(unit: CompilationUnit, env: GlobalEnvironment) {
   private def refuse(d: Declared, inType: Boolean): scala.Unit =
     if (!refused(d.place) && !(inType && untyped(d.place))) {
       if (inType) untyped += d.place else refused += d.place
-      if (d.isType) addType(d)
-      else if (d.outer.isEmpty) { if (isSeen(d)) functions ++= d.names }
+      if (d.isType) types ++= keys(d)
+      else if (d.outer.isEmpty) { if (isSeen(d)) functions ++= keys(d) }
       else for (o <- d.owner) {
         owners ++= o.names
-        for (n <- d.names) members += n -> (members.getOrElse(n, Set[String]()) ++ o.names.flatMap(heirs(_)))
-        if (d.isParameter) functions ++= o.names
+        for (n <- d.names) members += n -> (members.getOrElse(n, Set[String]()) ++ heirs(o).flatMap(keys(_)))
+        if (d.isParameter) functions ++= keys(o)
       }
       for (o <- d.outer if o.typeIsFound && o.inBody(d.span)) refuse(o, true)
       spread()
     }
 
+  private def keys(d: Declared): List[String] =
+    d.names.map(d.home + _) ++ (if (unit.isInstanceOf[Component]) d.names else Nil)
+
   /* Whether the unit can name d: it is its own, or of an api that it imports or exports. */
-  private def isSeen(d: Declared): Boolean = isOf(unit, d.span) || apis.exists(a => isOf(a, d.span) && named(a.getName.getText))
+  private def isSeen(d: Declared): Boolean = isOf(unit, d.span) || named(d.home)
   private lazy val named: Set[String] =
     (toListFromImmutable(unit.getImports).flatMap {
        case i: ImportedNames => List(i.getApiName)
@@ -200,26 +206,27 @@ private class Refused(unit: CompilationUnit, env: GlobalEnvironment) {
      } ::: (unit match {
        case c: Component => toListFromImmutable(c.getExports)
        case _ => Nil
-     })).map(_.getText).toSet
+     })).map(_.getText + ".").toSet
 
   private lazy val allTypes: List[Declared] =
     declarations.filter(_.isType) :::
     apis.flatMap(Declared.in(_)).filter(_.isType)
 
   /* The type and those below it. */
-  private def heirs(name: String): Set[String] = {
-    def below(found: Set[String]): Set[String] = {
-      val more = found ++ allTypes.filter(_.parents.exists(found)).flatMap(_.names)
-      if (more == found) found else below(more)
+  private def heirs(t: Declared): List[Declared] = {
+    def below(found: List[Declared]): List[Declared] = {
+      val names = found.flatMap(keys(_)).toSet
+      val more = allTypes.filter(h => h.parents.exists(names) && !found.exists(_.place == h.place))
+      if (more.isEmpty) found else below(found ::: more)
     }
-    below(Set(name))
+    below(List(t))
   }
 
   /* What names a refused type in its header is as uncertain as the type, and so is the type of a declaration that is found
    * in a body whose value uses a refused declaration. */
   private def spread(): scala.Unit = {
-    val more = allTypes.filter(t => !t.names.exists(typesFor(t)) && t.namedInHeader.exists(typesFor(t)))
-    if (more.nonEmpty) { more.foreach(addType(_)); spread() }
+    val more = allTypes.filter(t => !t.names.exists(n => types(t.home + n)) && t.namedInHeader.exists(types))
+    if (more.nonEmpty) { types ++= more.flatMap(keys(_)); spread() }
     else declarations.filter(d => d.typeIsFound && !refused(d.place) && !untyped(d.place) && uses(d.namedInValue, d.around)).
            foreach(refuse(_, true))
   }
@@ -229,24 +236,16 @@ private class Refused(unit: CompilationUnit, env: GlobalEnvironment) {
   private def uses(code: Set[String], around: Set[String]): Boolean =
     code.exists(n => functions(n) || types(n) || members.getOrElse(n, Set[String]()).exists(around))
 
-  private def addType(d: Declared): scala.Unit = {
-    types ++= d.names
-    if (!isOf(unit, d.span)) typesOfApis ++= d.names
-  }
-
-  private def typesFor(d: Declared): Set[String] =
-    if (unit.isInstanceOf[Component] && !isOf(unit, d.span)) typesOfApis else types
-
   private def reads(d: Declared): Boolean =
-    refused(d.place) || (d.namedInHeader ++ d.names).exists(typesFor(d))
+    refused(d.place) || (d.namedInHeader ++ d.names.map(d.home + _)).exists(types)
 
   /** What is left of an error that compares declarations without those that are refused. */
   def remaining(e: StaticError): Option[StaticError] = e match {
     case e: ExportError =>
       // An exported declaration, against the unit's of its name.
-      e.without(d => { val api = new Declared(d, None)
-                       api.names.exists(n => functions(n) || owners(n)) ||
-                       (api.names ++ api.namedInHeader ++ api.namedInParameters).exists(types) })
+      e.without(d => { val exported = new Declared(d, None, "")
+                       exported.names.exists(n => functions(n) || owners(n)) ||
+                       (exported.names ++ exported.namedInHeader ++ exported.namedInParameters).exists(types) })
     case _ =>
       val found = FollowUps.places(e).flatMap(declarationAt(_))
       // The members of one type meet whatever its header says, those of two types by what these extend.
@@ -262,17 +261,19 @@ private class Refused(unit: CompilationUnit, env: GlobalEnvironment) {
    */
   def usedBy(e: StaticError): Boolean = {
     val ps = FollowUps.places(e)
+    val found = ps.flatMap(declarationAt(_))
+    val staticParameters = found.flatMap(_.staticParameters)
     val code = ps.flatMap(p => declarations.find(d => d.isType && d.isAt(p)) match {
       case Some(t) => t.namedInHeader
       case None => Declared.namedAt(unit, p)
-    }).toSet
-    def words(text: String) = text.trim.split("\\W+").drop(1).toSet
+    }).toSet -- staticParameters
     val (applied, text) = e match {
       case e: ApplicationError => (e.applied.toSet, e.aboutCall)
       case _ => (Set[String](), e.description)
     }
-    words(text).exists(types) || uses(applied, words(text)) ||
-      uses(code -- applied ++ Refused.HEADER.findAllIn(text), words(text) ++ code ++ ps.flatMap(declarationAt(_)).flatMap(_.around))
+    val words = text.trim.split("\\W+").drop(1).toSet -- staticParameters
+    words.exists(types) || uses(applied, words) ||
+      uses(code -- applied ++ Refused.HEADER.findAllIn(text), words ++ code ++ found.flatMap(_.around))
   }
 }
 
@@ -281,8 +282,11 @@ private object Refused {
   private val HEADER = "[^\\s(\\[]+(?=\\(|\\[\\\\)".r
 }
 
-/** A declaration with those around it, as other declarations read it: a function, a variable, a type, an object's parameter. */
-private class Declared(node: ASTNode, val outer: Option[Declared]) {
+/**
+ * A declaration with those around it, as other declarations read it: a function, a variable, a type, an object's parameter.
+ * Its home is the api that declares it, with a dot, or "" for a component.
+ */
+private class Declared(node: ASTNode, val outer: Option[Declared], val home: String) {
   val span: Span = NU.getSpan(node)
   val place: String = span.toString
 
@@ -328,51 +332,63 @@ private class Declared(node: ASTNode, val outer: Option[Declared]) {
   def inBody(p: Span): Boolean = body.exists(b => Declared.within(p, NU.getSpan(b)))
   def inContract(p: Span): Boolean = contract.exists(c => Declared.within(p, NU.getSpan(c)))
 
+  /** The static parameters in its scope: what bears such a name here is no declared type. */
+  lazy val staticParameters: Set[String] = outer.map(_.staticParameters).getOrElse(Set[String]()) ++ (node match {
+    case g: Generic => toListFromImmutable(NU.getStaticParams(g)).map(_.getName).collect { case n: IdOrOp => n.getText }
+    case _ => Nil
+  })
+
+  private def named(parts: Any*): Set[String] = Declared.namedIn(home, parts: _*) -- staticParameters.map(home + _)
+
   /** The names in the header, without the contract, and without an object's parameters, which are declarations. */
   lazy val namedInHeader: Set[String] = node match {
     case f: FnDecl =>
       val h = f.getHeader
-      Declared.namedIn(h.getStaticParams, h.getWhereClause, h.getParams, h.getReturnType)
+      named(h.getStaticParams, h.getWhereClause, h.getParams, h.getReturnType)
     case t: TraitObjectDecl =>
       val h = t.getHeader
-      Declared.namedIn(h.getStaticParams, h.getWhereClause, h.getExtendsClause) ++ (t match {
-        case t: TraitDecl => Declared.namedIn(t.getExcludesClause, t.getComprisesClause)
+      named(h.getStaticParams, h.getWhereClause, h.getExtendsClause) ++ (t match {
+        case t: TraitDecl => named(t.getExcludesClause, t.getComprisesClause)
         case _ => Set()
       })
-    case v: VarDecl => Declared.namedIn(v.getLhs)
-    case b: Binding => Declared.namedIn(b)
+    case v: VarDecl => named(v.getLhs)
+    case b: Binding => named(b)
     case _ => Set()
   }
 
   lazy val namedInParameters: Set[String] = node match {
-    case t: TraitObjectDecl => Declared.namedIn(t.getHeader.getParams)
+    case t: TraitObjectDecl => named(t.getHeader.getParams)
     case _ => Set()
   }
 
   /** The names of the types that a trait or an object extends. */
   lazy val parents: Set[String] = node match {
-    case t: TraitObjectDecl => Declared.namedIn(t.getHeader.getExtendsClause)
+    case t: TraitObjectDecl => named(t.getHeader.getExtendsClause)
     case _ => Set()
   }
 
   /** The names in what can be the value of the body. */
-  lazy val namedInValue: Set[String] = body.toSet.flatMap(Declared.namedInValue(_))
+  lazy val namedInValue: Set[String] = body.map(b => named(SExprUtil.resultLeaves(b): _*)).getOrElse(Set[String]())
 
   /** The names in the declaration and that of the type that it is a member of. */
-  lazy val around: Set[String] = Declared.namesIn(node) ++ owner.toList.flatMap(_.names)
+  lazy val around: Set[String] = named(node) ++ owner.toList.flatMap(_.names)
 }
 
 private object Declared {
 
   /** The declarations of the unit, each after those around it. */
   def in(unit: CompilationUnit): List[Declared] = {
+    val home = unit match {
+      case a: Api => a.getName.getText + "."
+      case _ => ""
+    }
     var found = List[Declared]()
     object finder extends Walker {
       var outer: Option[Declared] = None
       override def walk(node: Any): Any = node match {
         case d @ (_: FnDecl | _: TraitObjectDecl | _: VarDecl | _: Param) if !d.isInstanceOf[Param] || outer.exists(_.isType) =>
           val around = outer
-          val here = new Declared(d.asInstanceOf[ASTNode], around)
+          val here = new Declared(d.asInstanceOf[ASTNode], around, home)
           found = here :: found
           outer = Some(here)
           super.walk(node)
@@ -385,13 +401,10 @@ private object Declared {
     found.reverse
   }
 
-  /** The names in the parts of a tree. */
-  def namedIn(parts: Any*): Set[String] = parts.map(p => namesIn(scalaify(p))).fold(Set[String]())(_ ++ _)
+  /** The names in the parts of a tree that an api or a component writes, each with its api where that is written, or else with home. */
+  def namedIn(home: String, parts: Any*): Set[String] = named(home, parts, _ => true)
 
-  /** The names in what can be the value of the expression. */
-  def namedInValue(e: Expr): Set[String] = namedIn(SExprUtil.resultLeaves(e): _*)
-
-  /** The names at the place: in the value of the expression there, else in the code. */
+  /** The names of a component's code at the place: in the value of the expression there, else in all of it. */
   def namedAt(tree: Any, place: Span): Set[String] = {
     var there: Option[Expr] = None
     object finder extends Walker {
@@ -402,26 +415,23 @@ private object Declared {
     }
     finder(tree)
     there match {
-      case Some(e) => namedInValue(e)
-      case None => named(tree, n => within(NU.getSpan(n), place))
+      case Some(e) => namedIn("", SExprUtil.resultLeaves(e): _*)
+      case None => named("", List(tree), n => within(NU.getSpan(n), place))
     }
   }
 
-  /** The names in the tree. */
-  def namesIn(tree: Any): Set[String] = named(tree, _ => true)
-
-  private def named(tree: Any, at: ASTNode => Boolean): Set[String] = {
+  private def named(home: String, parts: Seq[Any], at: ASTNode => Boolean): Set[String] = {
     var found = Set[String]()
     object finder extends Walker {
       override def walk(node: Any): Any = {
         node match {
-          case n: IdOrOp if at(n) => found += n.getText
+          case n: IdOrOp if at(n) => found += toOption(n.getApiName).map(_.getText + ".").getOrElse(home) + n.getText
           case _ =>
         }
         super.walk(node)
       }
     }
-    finder(tree)
+    for (p <- parts) finder(scalaify(p))
     found
   }
 

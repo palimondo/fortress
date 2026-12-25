@@ -1,4 +1,4 @@
-# The api's four errors and the component's five of its own, without those of sum, called, sized and taken.
+# The api's five errors and the component's five of its own, without those of sum, called, sized and taken.
 tests=ErrorsBesideRefusedApi
 STATIC_TESTS_DIR=${FORTRESS_AUTOHOME}/ProjectFortress/compiler_tests
 compile
@@ -30,4 +30,7 @@ ${STATIC_TESTS_DIR}/RefusedApi.fsi:11:13-25:\n\
 ${STATIC_TESTS_DIR}/RefusedApi.fsi:13:19-32:\n\
 \    Ill-formed type: RefusedApi.Framed[\\String\\]\n\
 \    The static argument String does not satisfy the corresponding bound RefusedApi.Shown.\n\
-File ErrorsBesideRefusedApi.fss has 9 errors.\n
+${STATIC_TESTS_DIR}/RefusedApi.fsi:17:17-30:\n\
+\    Ill-formed type: RefusedApi.Framed[\\String\\]\n\
+\    The static argument String does not satisfy the corresponding bound RefusedApi.Shown.\n\
+File ErrorsBesideRefusedApi.fss has 10 errors.\n
