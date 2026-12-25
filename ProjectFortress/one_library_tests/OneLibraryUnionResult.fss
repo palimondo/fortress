@@ -15,6 +15,7 @@ run(): () = do
   deep: ZZ32 = if (i, j, k) <- box.indexOf(r) then 100 i + 10 j + k else -1 end
   assert(deep, 123, "the place of a triple in a box")
   assert((#3) CMP (#4), LessThan, "a shorter extent against a longer")
+  assert((#4) CMP (#3), GreaterThan, "a longer extent against a shorter")
   assert((#4) CMP (#4), EqualTo, "an extent against itself")
   println("PASS")
 end

@@ -4,8 +4,11 @@ export Executable
 
 hh(x: ZZ32): ZZ32 = 1
 hh(x: Any): ZZ32 = 2
+gg(x: ZZ32): ZZ32 = 1
+gg(x: ZZ32, y: ZZ32): ZZ32 = 2
 
 topH = hh
+topG = gg
 
 run(): () = do
     z: ZZ32 = 5
@@ -19,6 +22,10 @@ run(): () = do
     assert(local(z), 1, "a local function that captures f")
     assert(topH(z), 1, "a top-level variable, applied to a ZZ32")
     assert(topH("s"), 2, "a top-level variable, applied to a String")
+    g = gg
+    e = fn (y: ZZ32): ZZ32 => g(y) + 10 g(y, y)
+    assert(e(z), 21, "a closure that captures a name with declarations of one and of two parameters")
+    assert(topG(z) + 10 topG(z, z), 21, "a top-level variable of declarations of one and of two parameters")
     println("PASS")
   end
 
