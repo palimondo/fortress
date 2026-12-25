@@ -313,8 +313,13 @@ public class FortressAstToConcrete extends NodeDepthFirstVisitor<String> {
         s.append("import ").append(api_result);
         if (aliasedNames_result.isEmpty()) {
             return bug(that, "Import statement should have at least one name.");
+        }
+        // No whitespace stands before the dot, and an operator's name stands in braces (Compilation.rats, ImportedNames).
+        s.append(".");
+        if (aliasedNames_result.size() == 1 && that.getAliasedNames().get(0).getName() instanceof Id) {
+            s.append(aliasedNames_result.get(0));
         } else {
-            s = optCurlyBraces(s, ".", aliasedNames_result, "");
+            s = inCurlyBraces(s, "", aliasedNames_result);
         }
         return s.toString();
     }

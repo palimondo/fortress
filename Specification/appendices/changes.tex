@@ -5187,7 +5187,7 @@ in Fortress).
 A sentence that is true of the implementation in the revival's repository
 stands word for word; a sentence that is not true of it is cut, or changed
 only in the words that were not true.
-Of the 123 sentences of the three sections, 66 stand, 25 are changed and 32
+Of the 123 sentences of the three sections, 67 stand, 24 are changed and 32
 are cut.
 
 The changed sentences.
@@ -5209,9 +5209,7 @@ The component that implements the API \TYP{Zeepf} is named \TYP{Zeepf},
 where the Working Draft named it \TYP{Ralph}, in its file name, in the
 commands and in the sentences after them.
 The command that generates an API is \txt{fortress api -out Zeepf.fsi
-Zeepf.fss}; the generated API declares all definitions without the modifier
-\KWD{private}, without the words ``that are not declared in other APIs
-exported by $C$''; and where a file of the API's name exists, ``no error is
+Zeepf.fss}; and where a file of the API's name exists, ``no error is
 signaled, and the file is replaced''.
 The last sentence of \secref{apitool} ends without the words ``except as
 constituents of compound components''.
@@ -5323,9 +5321,11 @@ The command \txt{fortress api} is described as the implementation has it, not as
 the Working Draft's \secref{apitool} has it: it writes a file only with the
 option \txt{-out} and
 prints the API without it, it replaces an existing file without an error,
-it also declares the definitions that another exported API declares, as
-\VAR{run}, and it requires a declared return type of every
-function.
+and it requires a declared return type of every function that the API
+declares.
+The generated API imports a type, a variable or a function that another
+exported API declares, where one of its declarations or their contracts names
+it.
 \item[Original text] In the chapter's first draft note,
 \nolinkurl{Specification-1.0-frozen/preliminaries/overview.tex}, line 23:
 \begin{quote}
