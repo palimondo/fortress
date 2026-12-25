@@ -2476,7 +2476,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 mv.visitInsn(POP);
                 c.getBody().accept(this);
             }
-            castToTypeBelow(c.getBody(), joined);
+            castResult(c.getBody(), joined);
             mv.visitJumpInsn(GOTO, done);
             mv.visitLabel(end);
          }
@@ -2484,7 +2484,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         if (x.getElseClause().isSome()) {
             mv.visitInsn(POP);
         	x.getElseClause().unwrap().accept(this);
-            castToTypeBelow(x.getElseClause().unwrap(), joined);
+            castResult(x.getElseClause().unwrap(), joined);
             mv.visitJumpInsn(GOTO, done);
         }
 
@@ -8051,12 +8051,34 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         }
     }
 
+    /* Casts the value of the body of a function or a label, or of an arm of a conditional or a
+       try, on the stack at the type of e, to the type declared for it, or of the whole expression. */
+    private void castResult(Expr e, Type declared) {
+        castToTypeBelow(e, declared);
+        Option<Type> t = e.getInfo().getExprType();
+        if (t.isSome()) castTupleElement(t.unwrap(), declared);
+    }
+
     /* Casts an element of a tuple, on the stack at the type from, to the type of the name of a
-       tuple binding or the parameter that takes it, where that is another arrow or tuple type:
-       a function and a tuple implement the interface of their own type alone. */
+       tuple binding or the parameter that takes it, where that is another arrow or tuple type. */
     private void castTupleElement(Type from, Type to) {
-        if ((to instanceof ArrowType || to instanceof TupleType) && 0 != NodeComparator.compare(from, to))
+        if (needsCastTo(to, thisApi(), from, thisApi()))
             conditionallyCastParameter(Wrapper.make(from), to);
+    }
+
+    /*
+     * Whether a value of the type from has to be cast to stand where the type to is declared,
+     * since that is an arrow or a tuple type of another class: a function and a tuple implement
+     * the interface of their own type alone.  No value is of the class of a type that names a
+     * numeral's own type.  Each type is read in its own component or api.
+     */
+    public static boolean needsCastTo(Type to, APIName toApi, Type from, APIName fromApi) {
+        if (!(to instanceof ArrowType || to instanceof TupleType) || NodeUtil.isVoidType(to) ||
+            from instanceof BottomType || mentionsNumeralType(to))
+            return false;
+        return !(from instanceof ArrowType || from instanceof TupleType) ||
+            !NamingCzar.jvmTypeDesc(to, toApi, Flatten.Role.CAST_TARGET).equals(
+                 NamingCzar.jvmTypeDesc(from, fromApi, Flatten.Role.CAST_TARGET));
     }
 
     private void generateHigherOrderCall(Type t) {
@@ -8318,6 +8340,18 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         final boolean[] found = { false };
         t.accept(new com.sun.fortress.nodes.NodeDepthFirstVisitor_void() {
             @Override public void forVarType(VarType v) { found[0] = true; }
+        });
+        return found[0];
+    }
+
+    /** Whether the type names a numeral's own type anywhere, NaturalNumeral or RadixPointNumeral. */
+    private static boolean mentionsNumeralType(Type t) {
+        final boolean[] found = { false };
+        t.accept(new com.sun.fortress.nodes.NodeDepthFirstVisitor_void() {
+            @Override public void forTraitType(TraitType v) {
+                if (com.sun.fortress.compiler.Types.isNumeralType(v)) found[0] = true;
+                else super.forTraitType(v);
+            }
         });
         return found[0];
     }
