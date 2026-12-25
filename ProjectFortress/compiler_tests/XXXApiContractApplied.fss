@@ -1,0 +1,8 @@
+(* An api's declaration has a contract that applies a function (functions.tex, section "Function Contracts"); a component exports the api. *)
+component XXXApiContractApplied
+export XXXApiContractApplied
+
+isPositive(x: ZZ32): Boolean = x > 0
+half(x: ZZ32): ZZ32 requires { isPositive(x) } = x DIV 2
+
+end
