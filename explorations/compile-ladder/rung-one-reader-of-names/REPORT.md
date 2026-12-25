@@ -14,12 +14,13 @@ The name of a compiled class holds its static arguments as text, `C$Maybe⟦T⟧
 | `cfda1b526a` | patch 4: `tools/link-check/LinkCheck.java` reads names through `CompiledName` |
 | `6d5963a1da` | three expected failures, for the rows `NEW-N-1` to `NEW-N-3` |
 | `0ab40040f1` | the additions to the patches, below |
+| `c65e790d0d`, `362ea7939a`, `e7165045bc` and the commit after them | the skeptic's repairs: section 9 |
 
 **The three defects that patch 3 repairs:**
 
 - **R-1630.** The class loader put the static argument in the place of any method's name that equals a static parameter's name. `MethodInstantiater` now rewrites a called method's name through the opr parameters alone, as `Instantiater.visitMethod` does for a declared one. This covers a getter, a setter and a method alike.
 - **R-1636.** `Naming.genericFunctionPkgClass` escapes a slash in the name of a generic operator, which parted a package from the rest of the class's name. So a call of the library's own `BIG //` with a written static argument runs too: `BIG //[\ZZ32\](seq(0#2))`, compiled against the one library, died on the base with 'Illegal class name "fortress/FortressLibrary⚙$BIG //...' and prints its two lines here.
-- **D-3.** The type descriptor of an object with opr parameters only holds a class constant, which the loader copied without the operator. `MethodInstantiater.visitLdcInsn` puts it in.
+- **D-3.** The type descriptor of an object with opr parameters only holds a class constant, which the loader copied without the operator. `MethodInstantiater.visitLdcInsn` puts it in. The descriptor of an object that has a type or a size beside the operator asked for its class by a string constant, with the same fault, which the skeptic repaired (section 9).
 
 **What differs from the patches.** All four applied as they stand, no hunk by hand. Added in `0ab40040f1`:
 
@@ -122,6 +123,18 @@ Both tools need `-Dfortress.autohome=<tree>`, which the probe's report does not 
 | `MethodInstantiater.FACTORY_SUFFIX`, `FACTORY_SUFFIX_LENGTH` | the end of the name of an instance's descriptor class | `MethodInstantiater.isInstanceDescriptor` |
 | `Naming.mangleOrNotFortressFileName`, and the private forms of `mangleFortressIdentifier`, `demangleFortressIdentifier`, `mangleOrNotFortressIdentifier` that began at an index | one walker for an identifier, a file's name and the classes in a descriptor | `Naming.mangleOrNotFortressIdentifier(s, mangleOrNot, specials)`, and `DescriptorTranslation` for the descriptors |
 
+**The lines of the team's unit test that change.** `InstantiationMapJUTest` (2009, the team's) called two of the methods that go, and now asks `getTypeName` and `getMethodDesc` for the same names. Each value that it checked is there still; the index at which a walker stopped, which it checked too, went with the walkers.
+
+| Before | After |
+|---|---|
+| `maybeVarInOxfords("A⟧")` stops at 2 with `ant⟧` | `getTypeName("X⟦A⟧")` is `X⟦ant⟧` |
+| `maybeVarInOxfords("BB⟧")` stops at 3 with `BB⟧` | `getTypeName("X⟦BB⟧")` is `X⟦BB⟧` |
+| `maybeVarInOxfords("C,D⟧")` stops at 4 with `cat,dog⟧` | `getTypeName("X⟦C,D⟧")` is `X⟦cat,dog⟧` |
+| `testMaybeVarInLSemi`, empty, a TODO | `getMethodDesc("(LA;LX⟦B,D/D⟧;)LCC;")` is `(Lant;LX⟦bat,D/D⟧;)LCC;` |
+| `maybeBareVar("A")` stops at 1 with `ant` | `getTypeName("A")` is `ant` |
+| `maybeBareVar("B;")` stops at 1 with `bat` | `getMethodDesc("()LB;")` is `()Lbat;` |
+| `maybeBareVar("CC;")` stops at 2 with `CC` | `getTypeName("CC")` is `CC` |
+
 The bodies of `Naming.mangleMethodSignature`, `demangleMethodSignature`, `NamingCzar.parseArgs`, `parseResult` and `SignatureParser`'s constructor were four more walkers of a descriptor; the methods stay, over the one walker. In `generalizedCastTo`, the lines go that computed the arrow at `Object`s and used it only in a comment; the team's comment on the "boring signature" stays. `Naming.TUPLE_OX` and `ARROW_OX` have no reader now; they are the team's, and stay.
 
 Of the revival's own, `MethodInstantiater.isSizeLiteral`, `LinkCheck.arguments` and the loops of `Flatten` go.
@@ -129,15 +142,23 @@ Of the revival's own, `MethodInstantiater.isSizeLiteral`, `LinkCheck.arguments` 
 ## 7. Decisions
 
 - *The method case and the header.* Section 1. The way not taken: the patches to the letter.
-- *The three new defects are recorded, not repaired.* The section asks for three programs, and `NEW-N-3`'s repair would change the spelling of `Op❮/❯`, which the section forbids. Each has an expected failure.
+- *Two of the three new defects are recorded, not repaired.* The section asks for a row for `NEW-N-1`, and `NEW-N-3`'s repair would change the spelling of `Op❮/❯`, which the section forbids. Each has an expected failure. The worker recorded `NEW-N-2` too, which the section does not ask to repair; it is R-1630's fault at the class of a static member, so the skeptic repaired it (section 9).
 - *The three counters of `CodeGen` stay* (`coveredApiCallTarget`, `forwardToMember`, `forwardToPrincipal`), as the section says.
 - *No measurement of time.* The probe has one, with no difference; `CompiledName` reads in the loader and the code generator, not in a hot loop.
 
 ## 8. Defects found
 
 - `NEW-N-1`, the probe's D-4: `compiler_tests/XXXOprBoundInSet`.
-- `NEW-N-2`: a call in a generic function whose static parameter has its component's name, `compiler_tests/XXXComponentNamedAsStaticParameter`. It is R-1630's twin for the class of a call, and on the base too (`old-fortress.sh`, 'NoClassDefFoundError: 3').
+- `NEW-N-2`: a call in a generic function whose static parameter has its component's name. It is R-1630's twin for the class of a call, and on the base too (`old-fortress.sh`, 'NoClassDefFoundError: 3'). Repaired in `362ea7939a`, so it needs no row: `compiler_tests/ComponentNamedAsStaticParameter`, which was `XXXComponentNamedAsStaticParameter`; the plain test holds the link too.
 - `NEW-N-3`: an object at an operator argument with two slashes together, `compiler_tests/XXXSlashesInOprArgument`. It is R-1636's twin for an argument, and on the base too.
 - The probe's D-1 is a second route of R-365; it still dies here, 'VerifyError: Bad return type'. The probe's D-2 and D-5, a Java `Signature` escaped as a Fortress name and a local variable's name escaped twice, are as they were; no Fortress program shows them.
 
-The three expected failures through the harness: `OK (5 tests)`, 'Saw expected failure' for the two runs, 'OK Saw expected exception' for the compile. The first of them, `XXXComponentNamedAsStaticParameter`, with its static parameter renamed `k` for one run, was red: 'Did not see expected failure'. Walk runs all three.
+The three expected failures through the harness, before the skeptic's repairs: `OK (5 tests)`, 'Saw expected failure' for the two runs, 'OK Saw expected exception' for the compile. The first of them, `XXXComponentNamedAsStaticParameter`, with its static parameter renamed `k` for one run, was red: 'Did not see expected failure'. Walk runs all three.
+
+## 9. The skeptic's repairs
+
+Each was there on the base too, but the lost comma. `SKEPTIC.md` has the runs.
+
+- **`c65e790d0d`, D-3 beside a type or a size.** For `object OpSize[\opr ODOT, nat n\]() end`, `pick(b, x)` died as D-3 did: 'Box⟦OpSize⟦+,3⟧⟧ cannot be cast to Box⟦OpSize⟦ODOT,3⟧⟧'. The factory of such an object's descriptor (`InstantiatingClassloader.emitDictionaryAndFactoryForGenericRTTIclass`) asked `RTHelpers.getRTTIclass` for the class by the string `OpSize❮ODOT❯`, which the loader does not translate. Where the descriptor's class is a template it now writes the string as the loader's symbolic constant, the team's `RTHelpers.symbolicLdc`, which stood there behind `if (true ||`. Test: two objects more in `OprInstancesApart`. No class of either library changes by it: `Respell -Dslash=true` over the base's and this tree's caches, 'TOTAL 5 jars, 583 entries, 0 differ, 0 in one only' and 'TOTAL 14 jars, 3497 entries, 0 differ, 0 in one only'. The class file of a program that has such a type does change: its `C$X❮❯$RTTIc`.
+- **`362ea7939a`, NEW-N-2.** In component `T`, `f[\T extends Object\](x: T): ZZ32 = helper()` died, and so did an overloaded call whose generic declaration keeps its instances in a table of the component's class ('NoSuchFieldError: Class ...$String does not have member field ... table'). `InstantiationMap.getStaticOwner` leaves a word alone as the class of a static member: a component's class is the only one with such a name, since a type parameter has no static member. In the 1,352 templates of both libraries and of these programs, no other static call or static field is on a static parameter.
+- **`e7165045bc`, a type at the operator `/`.** `Op[\/\]` printed as `Op[\\]`, since the name of an argument was cut at its last slash, and `Ops[\/,+\]`, which the base printed as `Ops[\,+\]`, as `Ops[\+\]` since patch 1. Both now print as walk prints them. Test: two assertions in `OprParamOnlyObjectCompiled`.
