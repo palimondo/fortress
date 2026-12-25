@@ -63,3 +63,7 @@
 {"id": "f87a009c-1086", "file": "explorations/coordinator/BOOT.md", "version": "82f64ba54182", "how": "read", "part": "part"}
 {"id": "f87a009c-1086", "file": ".claude/hooks/after-compaction.sh", "version": "d9b7f538bd46", "how": "read", "part": "part"}
 {"id": "a216bb48-118f", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 1"}
+{"id": "005aa005-d414", "file": "/tmp/claude-0/s/942566632896/scratchpad/skill-1225/task.md", "how": "read"}
+{"id": "005aa005-d414", "file": "/tmp/claude-0/s/942566632896/scratchpad/skill-1225/task2.md", "how": "read"}
+{"id": "005aa005-d414", "file": "/tmp/claude-0/s/942566632896/scratchpad/skill-1225/for-his-yes.md", "how": "read"}
+{"id": "005aa005-d414", "file": ".claude/skills/coordinator/references/skill-rewrite.md", "version": "31a9821b191f", "how": "read", "part": "part, filtered"}
