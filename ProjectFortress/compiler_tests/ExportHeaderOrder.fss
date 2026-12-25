@@ -30,6 +30,11 @@ object Leaf(x: ZZ32) extends { B, A }
     b(): ZZ32 = 10 x
 end
 
+trait Adds[\T extends { B, A }\]
+    add[\U extends { B, A }\](x: T, y: U): ZZ32 = x.b() + y.a()
+end
+object Add extends Adds[\Leaf\] end
+
 sum[\T extends { B, A }\](x: T): ZZ32 = x.a() + x.b()
 
 both[\T, U\](x: T, y: U): ZZ32 where { T extends { B, A }, U extends { B, A } } = 7

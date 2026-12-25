@@ -31,6 +31,9 @@ run(): () = do
     assert(addB(Mine), 4, "addB(Mine)")
     assert(Hold(Leaf(5)).held().b(), 50, "Hold(Leaf(5)).held().b()")
     assert(both(Leaf(1), Mine), 7, "both(Leaf(1), Mine)")
+    assert(Add.add[\Below\](Leaf(6), Mine), 63, "Add.add(Leaf(6), Mine)")
+    adds: Adds[\Leaf\] = Add
+    assert(adds.add(Leaf(7), Leaf(8)), 78, "adds.add(Leaf(7), Leaf(8))")
     assert(isP(whole(true)), "whole(true) is a P")
     assert(NOT isP(whole(false)), "whole(false) is a Q")
     println("PASS")

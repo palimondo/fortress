@@ -12,6 +12,7 @@ package com.sun.fortress.compiler.codegen;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 
 import com.sun.fortress.compiler.NamingCzar;
@@ -177,7 +178,12 @@ public class FnNameInfo {
         } else if (tl.size() == 1) {
             return NodeFactory.makeTypeArg(tl.get(0));
         } else {
-            return NodeFactory.makeTypeArg(NodeFactory.makeIntersectionType(tl));
+            // The bounds stand in the method's name, which a client reads in the API and
+            // the component in its own text, where their order may differ (ExportChecker.
+            // equalClauseTypes): so in the order of their text, not in the written one.
+            List<BaseType> sorted = new ArrayList<BaseType>(tl);
+            Collections.sort(sorted, Comparator.comparing(BaseType::toString));
+            return NodeFactory.makeTypeArg(NodeFactory.makeIntersectionType(sorted));
         }
     }
     

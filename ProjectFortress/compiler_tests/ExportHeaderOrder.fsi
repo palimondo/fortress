@@ -31,6 +31,12 @@ object Leaf(x: ZZ32) extends { A, B }
     b(): ZZ32
 end
 
+(* a method with static parameters of its own, in a trait with a bounded one *)
+trait Adds[\T extends { A, B }\]
+    add[\U extends { A, B }\](x: T, y: U): ZZ32
+end
+object Add extends Adds[\Leaf\] end
+
 sum[\T extends { A, B }\](x: T): ZZ32
 
 both[\T, U\](x: T, y: U): ZZ32 where { T extends { A, B }, U extends { A, B } }
