@@ -67,6 +67,7 @@ put(T + 'link-check/link-check.sh', '''#!/bin/bash
 echo "$(basename "$PWD") $*" >> %s
 table=$2 ; shift 2 ; run= ; [ "$1" != -run ] || { run=$2 ; shift 2 ; }
 [ ! -e "$1/nativewrapper_cache/dies" ] || { echo "link-check: it stopped" >&2 ; exit 2 ; }
+[ ! -e "$1/nativewrapper_cache/killed" ] || exit 137
 [ ! -e "$1/nativewrapper_cache/empty" ] || { echo "NOTHING READ: no class file in what is to be checked." ; exit 0 ; }
 [ -z "$run" ] || echo "run of $run: exit $(cat "$1/run" 2>/dev/null || echo 0), last line: total 5 s"
 echo "1,234 classes read, objects can be made of 5; 6 calls" ; cp "$1/nativewrapper_cache/answer" "$table"
@@ -107,6 +108,8 @@ put(C + 'fast-onelibrary/nativewrapper_cache/empty', '')
 rc, out = step('suites')
 check(rc == 1 and out.count('NOT CHECKED\t') == 4 and out.count('testFast left no program in') == 2 and 'fast-compiler\tlink-check: it stopped' in out and 'fast-onelibrary\tNOTHING READ' in out,
       'red too: a track that is missing, one that holds the library alone, a check that fails, and one that reads nothing', rc, out)
+put(L + 'onelib-jars/nativewrapper_cache/killed', '')
+check('NOT CHECKED\tone-library\tthe system stopped it\n' in step('suites')[1], 'and a reading that the system killed for memory, which it says')
 shutil.rmtree(at(L + 'onelib-jars'))
 check('NOT CHECKED\tone-library\tno fortress.FortressLibrary.jar in' in step('suites')[1], 'and a library that is not there')
 
@@ -126,6 +129,8 @@ check(rc == 0 and 'NOT RUN\tMicroGptQuick' in out and '-run MicroGptQuick ' not 
 put(MG + 'run-MicroGptAplQuick-Ab1c/caches/run', '1')
 rc, out = step('models')
 check(rc == 1 and 'NOT CHECKED\tMicroGptAplQuick\tthe run that makes the classes failed: exit 1' in out, 'one that ran there and fails here is red', rc, out)
+put(MG + 'run-MicroGptAplQuick-Ab1c/caches/run', '137')
+check('NOT CHECKED\tMicroGptAplQuick\tthe system stopped it\n' in step('models')[1], 'and one that the system killed for memory, which it says')
 shutil.rmtree(at(MG))
 rc, out = step('models')
 check(rc == 1 and out.count('NOT CHECKED\t') == 3, 'and so are programs that are not there', rc, out)

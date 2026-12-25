@@ -206,7 +206,7 @@ const SPEC_ONLY = ['Specification/appendices/changes.tex', 'explorations/compile
 const SCEN = [
   { name: 'R1 every agent approves; no skill text, no cold read', over: {}, after: 'gather, gate, record, review, commit', landed: true, states: { R0: 'approved', R1: 'approved' }, itemsLack: ['microgpt-walk.1', 'microgpt-compiled.1', 'skill-touched.1'],
     // What each role has to have before it, whatever else changes in its text.
-    promptHas: { gate: ['never two at once', 'gate-beside.sh', '$T/class-check.py $L suites', 'Last, that nobody changed the code under you', 'export BATCH=0 BASE=BASE BASE_BUILD=' + BASE_BUILD + ' GATE=gate LEAVING=tests/FixtureLeaves.fss'],
+    promptHas: { gate: ['never two at once', 'gate-beside.sh', '$T/class-check.py $L suites', 'SUITE_KEEP=1 $T/suite-compiled/run.sh', '$T/class-check.py $L step7', 'Last, that nobody changed the code under you', 'export BATCH=0 BASE=BASE BASE_BUILD=' + BASE_BUILD + ' GATE=gate LEAVING=tests/FixtureLeaves.fss'],
       review: ['## What the record\'s writer returned', 'List each such line in `respelled`', 'landing-check $BASE', 'You are the first to read the changes together'],
       commit: ['return each program in `candidatesRouted`', 'has to run with nothing beside it', ' TESTED=abc9999',  'git push --atomic origin main main:claude/worker-brief-fable-vnnuv8 main:blinded-fable', 'The push is not held.'],
       gather: ['ant compileAll', 'that row gets its number now'],
