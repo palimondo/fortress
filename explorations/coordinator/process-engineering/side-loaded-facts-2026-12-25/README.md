@@ -28,7 +28,11 @@ By the curator's word of about 21:20 UTC, each chunk lands on `main` as soon as 
 | jvm | yes, 10 entries became 5 |
 | step | no |
 | checker | no |
-| runtime | no |
+| runtime | yes but F-584, 9 of 10 entries rewritten |
+
+**F-584, after climb batch 46's push:** its lines stand in `evidence/runtime/final.apply`. Before they go in, a space after "at several places:", and `tupleElementsMethods` and `genericNarrowingFinder` struck, since the batch takes both out of the code (`evidence/runtime/judgement.md`, "For the coordinator").
+
+**Runs that the judge of the chunk runtime names, not made:** F-524's two methods called in a program on both paths; F-597's 76 things on today's build; F-622's `=` beside a program's type with no coercion from the number's; F-585's share of methods that only open a size.
 
 ## What is here
 
