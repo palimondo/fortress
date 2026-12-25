@@ -121,6 +121,7 @@ tests/FoldedQuotientAtRR64Walk.fss	one
 tests/ForbidClauseWalk.fss	one
 tests/FunctionalMethodMeetObjectExpressionWalk.fss	one
 tests/FunctionalMethodMeetProvided.fss	one
+tests/FunctionalMethodStaticArgsWalk.fss	one
 tests/FunctionalPairBesideTwoParamsWalk.fss	one
 tests/GS0.fss	one
 tests/GS1.fss	one
@@ -136,7 +137,9 @@ tests/GenericBesidePlainTupleReturnWalk.fss	one
 tests/GenericBesidePlainTwoBounds.fss	one
 tests/GenericBesideTraitMethodInsideWalk.fss	one
 tests/GenericFunctionAssignedWalk.fss	one
+tests/GenericFunctionalMethodBesidePlainWalk.fss	one
 tests/GenericFunctionalMethodWalk.fss	one
+tests/GenericFunctionalMethodsExcludingWalk.fss	one
 tests/GenericMethodBesideAbstract1.fss	one
 tests/GenericMethodBesideAbstract2.fss	one
 tests/GenericMethodBesideAbstract3.fss	one
@@ -183,6 +186,7 @@ tests/InferUnfixedBoundWalk.fss	one
 tests/InferVarargs.fss	one
 tests/InferredIntegerBindingWalk.fss	one
 tests/InferredStringStaticArgWalk.fss	one
+tests/InheritedGenericFunctionalMethodBesidePlain.fss	one
 tests/InheritedMethodUnimportedApiWalk.fss	one
 tests/InheritedOverload2.fss	one
 tests/InitOrderWithMutable.fss	one
@@ -194,6 +198,7 @@ tests/IntegerPowerContractWalk.fss	one
 tests/LabelEvaluationIdentityWalk.fss	one
 tests/LateExitDiscardsAtomicWalk.fss	one
 tests/LexicoUnorderedWalk.fss	one
+tests/LibraryOverloadFamilies.fss	one
 tests/LineTerminatingComments.fss	one
 tests/LocalFunctionCallWalk.fss	one
 tests/LocalFunctionCaptureWalk.fss	one
@@ -214,6 +219,7 @@ tests/MethodStaticArgCases.fss	one
 tests/MethodStaticArgDeclaredDomain.fss	one
 tests/MethodStaticArgInference.fss	one
 tests/MethodStaticArgInheritedGeneric.fss	one
+tests/MethodStaticArgOverloadedReceiver.fss	one
 tests/MethodTypesFromImplementedWalk.fss	one
 tests/NakedTraitFieldRefusedWalk.fss	one
 tests/NatOpenWalk.fss	one
@@ -294,7 +300,10 @@ tests/OverloadWithSuperExcludes.fss	one
 tests/OverloadZZ32BesideUserTraitWalk.fss	one
 tests/OverloadedGenericValueBoundWalk.fss	one
 tests/OverrideAfterWhereBoundWalk.fss	one
+tests/OverrideConditionalExtensionWalk.fss	one
+tests/OverrideGenericInstanceEqualTypesWalk.fss	one
 tests/OverrideInTraitWalk.fss	one
+tests/OverrideKeepsOtherOverloadsWalk.fss	one
 tests/OverrideReturnTypeGenericRefused.fss	one
 tests/OverrideReturnTypeRefused.fss	one
 tests/OverrideSetterBesideGetter.fss	one
@@ -422,6 +431,7 @@ tests/XXXExpectedTypeThroughIfWalk.fss	one
 tests/XXXExpectedTypeTupleElementWalk.fss	one
 tests/XXXFieldAssignedVoidWalk.fss	one
 tests/XXXFoldedNegativeConstantAtRR32Walk.fss	one
+tests/XXXGenericFunctionalMethodsNestedWalk.fss	one
 tests/XXXGenericMethodBesidePlainAtTraitWalk.fss	one
 tests/XXXGenericMethodBoundUnimportedApiWalk.fss	one
 tests/XXXGenericMethodReceiverEqualDomainWalk.fss	one
@@ -452,6 +462,7 @@ tests/XXXReturnRuleArrowOfParameterWalk.fss	one
 tests/XXXSizeConditionWhereVariableWalk.fss	one
 tests/XXXTopLevelVarForwardRead.fss	one
 tests/XXXTraitBoundGenericMethod.fss	one
+tests/XXXTraitGenericOverrideWalk.fss	one
 tests/XXXTraitMethodTypesFromImplementedWalk.fss	one
 tests/XXXTupleAssignNumeralsWalk.fss	one
 tests/XXXUnwrittenEmptyFloatSumUntypedWalk.fss	one
@@ -479,6 +490,7 @@ tests/conditionalGenerator.fss	one
 tests/controlZ.fss	one
 tests/deepHierarchy.fss	one
 tests/disp0.fss	one
+tests/disp1.fss	one
 tests/disp2.fss	one
 tests/doubleSelf.fss	one
 tests/doubledOverloading.fss	one
