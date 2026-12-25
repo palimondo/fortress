@@ -295,7 +295,7 @@ The pieces' own reports hold the design, the runs and the drafts for the record.
 
 **What settles it.** P-204; P-191, since a wrong type would give a wrong number once numbers are unboxed. For the typecase `Specification/basic/expressions/typecase.tex`, "Typecase Expressions".
 
-**The patch.** The commit {commit J}, as `tmp/$SLUG/1-tests.patch` and `tmp/$SLUG/2-code.patch`. The report: explorations/perf-probes/tree-check/REPORT.md. It holds three repairs that climb batch 45's rungs U and T made necessary: explorations/perf-probes/together/REPORT.md, section 8.2, points 1 to 3. Each has its test.
+**The patch.** The commit {commit J}, as `tmp/$SLUG/1-tests.patch` and `tmp/$SLUG/2-code.patch`. The report: explorations/perf-probes/tree-check/REPORT.md. It holds three repairs that climb batch 45's rungs U and T made necessary: explorations/perf-probes/together/REPORT.md, section 8.2, points 1 to 3. Each has its test. And one mend made before this run, in `scala_src/types/TypeAnalyzer.scala`: an intersection is a subtype of a union that lists it. Without it the walk stopped valid programs with a clause's name of two types; its test is `TypecaseNameOfTwoTypesInUnion`.
 
 **Checks left.** None beyond the patch's own tests on your build. @@What the build of this tree before the launch showed, with the four programs of climb batch 45 that rest on the three repairs: ResultAtSubtypeArrowReturned, TypecaseClauseCoercedCompiled, TupleBranchesWiderBesideNumeral, TupleBranchesWiderElement.@@
 
@@ -343,7 +343,16 @@ The pieces' own reports hold the design, the runs and the drafts for the record.
 
 **Two of the probe's decisions stay as the patch has them.** Decision 7: where two methods of a generic type become one at an instance, the more specific one as written runs. That is the answer to review-queue item 720, decided on 25 December 2026 by the coordinator, and the curator has been told. It rests on the team's paper of 2012, by which the choice between two declarations is made on them as written (`Papers/Welterweight/inference.tick`, lines 9 to 17), and on their type checker, which judges a type once, with its parameters open. It is settled for this run. Walk refuses such a program, so the difference gets a row (P-209), with `compiler_tests/MethodsMeetAtInstance`. Decision 8, its third case: a program's own method that has by chance the name of a library's hidden one still replaces it, on both paths. `tests/XXXUnexportedMethodName` and the report's draft 2 hold it, and the rung for it is on the list after this batch (item 721).
 
-**The chain of three, mended before the launch and in the patch.** Three methods, written `find(x: Object)`, `find(x: T)`, `find(x: S)` in this order in `object Shelf[\S extends T, T extends Object\]`: at `Shelf[\Apple, Object\]` the two wider ones meet. The probe's piece ran the one written first there, `find(x: Object)`, where `find(x: T)` is the more specific one. @@What the reader's mend does and where, or that such a chain is refused at the compile, with the test that holds it; and what the comparison of plans and the near tests of the one library showed on the stack with it.@@
+**Six mends stand in the patch that the report does not have.** They were made before this run, each with a test that is red without it.
+- `MethodChainMeetsAtInstance`. Three methods of one type in a chain, written `find(x: Object)`, `find(x: T)`, `find(x: S)` in `object Shelf[\S extends T, T extends Object\]`: at `Shelf[\Apple, Object\]` the first two become one, and the one written first ran, where `find(x: T)` is the more specific one. `ClassPlan.atInstance` gives its flags in the order of the declarations now, and `CodeGenClassWriter` holds the methods that give way until the class ends and writes them in that order.
+- `GenericMethodBoundsInOneType`, two generic methods of one type that differ in a bound, and `GenericMethodInsideAnother`, `m[\X\](x: X)` beside `m[\E\](x: Box[\E\])`: a call ran the wider one. The choice compares the instances now, and not the static parameters place by place alone (`ClassPlan`, `View.takesMore`; P-45).
+- `DispatchOfFirstSupertrait`. A class wrote no dispatch where the class of its first supertrait has one that runs another declaration (`ClassPlan.answeredBy`).
+- `FunctionalMethodAtSwappedInstance`. A functional method inherited at an instance of its trait overflowed the stack beside the object's own. The repair is in the checker's `STypesUtil.makeSpecialArrowFromFunctionalMethod`. The landed code dies in the same way.
+- `GenericMethodBoundsBesideInherited`. Two generic methods whose bounds alone differ, beside an inherited third: a call ran a wider one (`OverloadSet`). The landed code does the same.
+
+Three expected failures came with them, each with its cause in the test: `XXXFunctionalMethodChainMeetsAtInstance`, `XXXUnexportedMethodBesideSupertrait`, `XXXOverrideBesideOwnNarrower`.
+
+@@What the comparison of plans and the near tests of the one library showed on the stack with the mends.@@
 
 **Checks left.** None: the rung applies the patch and runs its tests on its own build. The search is made: `class-plan/compare.sh suites` has asked the plan of every program of the suites, 25,880 slots, and the gate before the launch ran them all. @@What the build of this tree before the launch showed.@@
 
@@ -447,6 +456,11 @@ The pieces' own reports hold the design, the runs and the drafts for the record.
 
 **The patch.** The commit {commit C}, as `tmp/$SLUG/1-tests.patch` and `tmp/$SLUG/2-code.patch`. The report: explorations/perf-probes/place-and-form/REPORT.md, and for the form on this tree explorations/perf-probes/together/REPORT.md, sections 8.10 to 8.12. It takes the place of climb batch 45's `castResult`, `needsCastTo` and `heldAt`, and of A's `castFor`.
 
+**Three mends stand in the patch that the report does not have.** They were made before this run, each with a test that is red without it.
+- `OneLibraryForbidClause`. A `try` with a `forbid` clause did not compile against the one library any more, 'Not in the trait table: ForbiddenException'.
+- `TypecaseInClauseNoMatch`. A typecase without an `else` that stands in another's clause ran its last clause on a value that none matches, in silence. It throws `MatchFailure`. On the base build its compile stops.
+- `TypedTupleBindingUnlikeBranches`. Names with types, bound to an `if` of two unlike pairs, stopped the compile. That is so on the base build too.
+
 **Known to pass on the base build:** `DispatchArmNarrowerResultCompiled`, `GenericMethodAtTwoNumerals`, `NumeralPairAtWiderType`, `ThrowTraitValueCompiled` and `TypecaseInTypecaseCoercedCompiled`, by climb batch 45 or a piece beneath. Five tests of the patch show it alone: `ClosureNeverReturnsCompiled`, `AssignImportedUnreadCompiled`, `OverloadedFnValueInBranch`, `BranchesCoercedAtArgument`, `AtomicBlockLaterArgument`.
 
 **What it makes worse, and what stays.** `g(if k = 1 then (1, 2) else (3, 4) end)`, numerals alone, runs `g(x: Any)` after this patch, as `g((1, 2))` does and as walk does. By P-173 all three should run the pair's. Today the first does. It is R-1705, for the first rung after this batch: do not repair it here. The note on R-1705 says it.
@@ -459,7 +473,7 @@ The pieces' own reports hold the design, the runs and the drafts for the record.
 
 **Points to report.** A cast that a class file lost and that a verifier or a caller needs. Another declaration that a call runs, beside `BranchesCoercedAtArgument`. Each of the team's methods that goes, with the place where its idea lives on.
 
-**Rows.** Closes 322 and 526. New rows, closed at once: the four drafts of explorations/perf-probes/together/REPORT.md, section 8.11; the last of them is the post-batch review's first fault, so one row for both. R-1769 stays open with its new message. The corrections of R-559, R-1669 and R-1472. What the report says of rows that climb batch 45 or R closes is done: once is enough.
+**Rows.** Closes 322 and 526. New rows, closed at once: the four drafts of explorations/perf-probes/together/REPORT.md, section 8.11; the last of them is the post-batch review's first fault, so one row for both. Two more, closed at once, for the last two mends above, whose defects the landed code has. R-1769 stays open with its new message. The corrections of R-559, R-1669 and R-1472. What the report says of rows that climb batch 45 or R closes is done: once is enough.
 
 ## 5. What it leaves out, in order for the batch after
 

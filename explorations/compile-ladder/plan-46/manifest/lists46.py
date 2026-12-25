@@ -1,5 +1,6 @@
 # The manifest fields of climb batch 46's rungs that the record, explorations/coordinator/CLIMB-BATCH-46.md, does not hold:
-# each rung's one line for the batch's table (blurb), its briefing, and the rungs that it lands only with (lands_only_with).
+# each rung's one line for the batch's table (blurb), its briefing, the rungs that it lands only with (lands_only_with), and
+# the unit tests that it takes away on purpose (counts), which the gate's comparison then tells and does not turn red over.
 # The record's section 2 holds the rest (slug, title, phase, minutes), its section 4 each rung's section and points to
 # report. gen46.py writes the block of climb-batch-workflow.js from both, and check46.js checks it.
 # A briefing entry is a key of explorations/coordinator/tools/facts-extract.sh, one line on why it is there, and CHECK where
@@ -27,8 +28,9 @@ EIGHT = (TOGETHER + '8.7 The runs of the three', 'What need not run again.', CHE
 R = {}
 
 
-def rung(rid, title, blurb, briefing, only=()):
-    R[rid] = dict(title=title, blurb=blurb, briefing=briefing, finished=True, **({'lands_only_with': list(only)} if only else {}))
+def rung(rid, title, blurb, briefing, only=(), counts=()):
+    R[rid] = dict(title=title, blurb=blurb, briefing=briefing, finished=True, **({'lands_only_with': list(only)} if only else {}),
+                  **({'counts': [dict(zip(('suite', 'by', 'why'), c)) for c in counts]} if counts else {}))
 
 
 R_E, R_J, R_N, R_P, R_A, R_R, R_S, R_F, R_C = [PROBE + d + '/REPORT.md#' for d in ('entry', 'tree-check', 'native-node', 'class-plan', 'one-evaluator', 'runtime-alone', 'all-errors', 'facts-fields', 'place-and-form')]
@@ -65,7 +67,8 @@ rung('P', 'A native operation is a node of its own, and one table says which typ
   (R_N + '2. How a rung takes it', 'Each file with the methods that change.', CHECK),
   (R_N + '3. The rows', 'Each row with its test and its failure on the old code.', CHECK),
   (R_N + '4. Decisions of piece 7', 'The rule, and what the probe decided.', CHECK),
-  (R_N + '8. For the record', 'The corrections and the facts for your record.md.')], ['J'])
+  (R_N + '8. For the record', 'The corrections and the facts for your record.md.')], ['J'],
+  [('fast-misc/NamingCzarJUTest', -2, 'testForeign and testForeignOneLibrary go with the tables that they read; their assertions stand in NativeTypesJUTest')])
 rung('M', "One plan of a class's methods in place of seven passes",
   "seven passes decide one after another which methods the class of a trait or an object holds, each with a gap that the next one fills, and some programs run a wrong body in silence (R-1688, R-1740): one plan decides it from the checker's index.", [
   ONE, KEPT, BOTH, MERGED, UNSEEN, FIVE,
@@ -73,6 +76,7 @@ rung('M', "One plan of a class's methods in place of seven passes",
   ('ledger:1688', 'A wrong body in silence, which closes.', CHECK),
   ('ledger:1244', 'Two methods that meet at an instance, which closes with a program at last.', CHECK),
   ('ledger:1264', 'The hidden method beside an exported one, which stays.', CHECK),
+  ('ledger:1695', 'The method that an api does not declare, which closes but for one shape.', CHECK),
   ('doc:explorations/compile-ladder/plan-46/ask-720.md#What the piece does', 'The chain of three methods at which the order of the lines decides, which is step 1 here.', CHECK),
   (SPEC + 'basic/traits.tex#Method Declarations', 'What a type inherits and what overrides.', CHECK),
   (SPEC + 'advanced/overloading.tex#Declarations with Static Parameters', 'Declarations are compared as they are written, over all their instances.', CHECK),
@@ -129,6 +133,7 @@ rung('F', 'What a component publishes of its classes, and a run that refuses par
   ('F-589', 'What the name of a kept result covers, and what a run judges.', CHECK),
   ('F-348', 'The start that initializes the imported components, which holds again.', CHECK),
   ('ledger:1610', 'The class file that depends on the order of two compiles, which closes.', CHECK),
+  ('ledger:1797', 'The program that stops for good, which closes.', CHECK),
   (TOGETHER + '8.8', 'Where this piece met the eight, and six things that git does not show.', CHECK),
   (TOGETHER + '8.9', 'What need not run again.', CHECK),
   ('doc:explorations/reviews/batch-45-review.md#1.2', 'The program that stops for good on the landed code.', CHECK),
@@ -146,7 +151,8 @@ rung('C', 'Whoever compiles an expression says what is wanted, and is told what 
   ('F-640', 'What casts a stored function or tuple.', CHECK),
   ('ledger:322', 'The atomic block as an argument, which closes.', CHECK),
   ('ledger:526', 'The try as an operand, which closes.', CHECK),
-  ('ledger:1705', 'The pair of numerals whose choice stays wrong.', CHECK),
+  ('ledger:1796', 'The wrong declaration for a branch of pairs, which closes.', CHECK),
+  ('ledger:1705', 'The written pair of numerals whose choice stays wrong.', CHECK),
   (TOGETHER + '8.10', 'Where this piece met the nine, and what of run 1 it takes the place of.', CHECK),
   (TOGETHER + '8.11', 'The rows.', CHECK),
   (TOGETHER + '8.12', 'What need not run again.', CHECK),
@@ -157,7 +163,8 @@ rung('C', 'Whoever compiles an expression says what is wanted, and is told what 
   (R_C + '4. The function that converts', 'When a cast comes.', CHECK),
   (R_C + '5. The proof', 'What need not run again.', CHECK),
   (R_C + '6. The rows', 'Each test with its failure on the old code, and the drafts for your record.md.', CHECK),
-  (R_C + '11. What is open', 'What stays open, and for whom.')], ['S'])
+  (R_C + '11. What is open', 'What stays open, and for whom.')], ['S'],
+  [('fast-misc/ArmInLineJUTest', -1, 'testAnArmWithATryKeepsItsTask goes, since an arm with a try runs in line now, which the two other tests ask of it')])
 
 
 def chosen(argv):

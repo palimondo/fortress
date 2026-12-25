@@ -10,6 +10,8 @@
 # commit as wip/together-46, so that they stay.
 import os, re, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from known46 import KNOWN, by_rows
 ROOT = os.environ.get('FORTRESS_HOME') or os.path.abspath(os.path.join(HERE, '../../../..'))
 TSV = os.path.join(HERE, 'stack46.tsv')
 argv = sys.argv[1:]
@@ -24,10 +26,23 @@ def git(*args, ok=(0,)):
     return r.returncode, r.stdout
 
 
+def put(tree, path, text=None, blob=None):
+    """The tree with that text, or that blob, at the path."""
+    env = dict(os.environ, GIT_INDEX_FILE=os.path.join(tempfile.mkdtemp(), 'index'))
+    run = lambda *a, **k: subprocess.run(['git', '-C', ROOT] + list(a), env=env, capture_output=True, text=True, check=True, **k).stdout.strip()
+    run('read-tree', tree)
+    run('update-index', '--cacheinfo', '100644,%s,%s' % (blob or run('hash-object', '-w', '--stdin', input=text), path))
+    return run('write-tree')
+
+
 def join(onto, c):
     rc, out = git('merge-tree', '--write-tree', '--name-only', '--no-messages', '--merge-base=' + c + '^', onto, c, ok=(0, 1))
     lines = [l for l in out.split('\n') if l]
-    return lines[0], sorted(set(lines[1:])) if rc else []
+    tree, stops = lines[0], sorted(set(lines[1:])) if rc else []
+    if KNOWN in stops:
+        tree = put(tree, KNOWN, by_rows(*[git('show', x + ':' + KNOWN)[1] for x in (onto, c + '^', c)]))
+        stops.remove(KNOWN)
+    return tree, stops
 
 
 def settle(tree, stops, rid):
@@ -38,11 +53,7 @@ def settle(tree, stops, rid):
         if git('diff', '--quiet', OLD[rid], rows[-1][2], '--', f, ok=(0, 1))[0]:
             left.append(f)
             continue
-        env = dict(os.environ, GIT_INDEX_FILE=os.path.join(tempfile.mkdtemp(), 'index'))
-        run = lambda *a: subprocess.run(['git', '-C', ROOT] + list(a), env=env, capture_output=True, text=True, check=True).stdout.strip()
-        run('read-tree', tree)
-        run('update-index', '--cacheinfo', '100644,%s,%s' % (git('rev-parse', want + ':' + f)[1].strip(), f))
-        tree = run('write-tree')
+        tree = put(tree, f, blob=git('rev-parse', want + ':' + f)[1].strip())
         print('%s  %s: the text of all ten with the mends' % (rid, os.path.basename(f)))
     return tree, left
 
@@ -56,6 +67,8 @@ rows = [l.split('\t') for l in text.split('\n') if l and not l.startswith(('#', 
 if any(m not in [r[0] for r in rows] for m in mends):
     sys.exit('no such piece: %s' % list(mends))
 OLD = {r[0]: r[2] for r in rows}
+# One date for all that this makes, so that the same mends give the same commits.
+os.environ['GIT_AUTHOR_DATE'] = os.environ['GIT_COMMITTER_DATE'] = git('log', '-1', '--format=%cI', rows[-1][2])[1].strip()
 at, bad, moved, new = git('rev-parse', rows[0][2] + '^')[1].strip(), [], False, {}
 want = git('rev-parse', rows[-1][2])[1].strip()
 for r in rows:

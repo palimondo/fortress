@@ -108,6 +108,7 @@ for r in IDS:
           '    writesState: false, testIsStage: false, gateJoins: [], expectedMoves: [],'
           + (' finishedPatch: true,' if f.get('finished') else '')
           + (' landsOnlyWith: %s,' % js(f['lands_only_with']) if f.get('lands_only_with') else ''),
+          *(['    expectedCounts: %s,' % js(f['counts'])] if f.get('counts') else []),
           *(['    stackedOn: { start: %s, rungs: %s },' % (js(stack['rungs'][r]['start']), js(stack['rungs'][r]['beneath']))] if stack['rungs'].get(r, {}).get('beneath') else []),
           '    title: ' + js(t['title']) + ',', '    blurb: ' + js(f['blurb']) + ',', '    section: %s_SECTION,' % r,
           '    pointsToReport: ['] + ['      ' + js(p) + ',' for p in points[r]] + ['    ],',

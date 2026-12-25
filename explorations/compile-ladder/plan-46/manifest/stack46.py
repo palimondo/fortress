@@ -12,13 +12,13 @@ import json, os, re, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from lists46 import R, chosen
+from known46 import KNOWN, by_rows
 ROOT = os.environ.get('FORTRESS_HOME') or os.path.abspath(os.path.join(HERE, '../../../..'))
 BRANCH = 'wip/climb-batch-46-stack'
 FOOT = '\n\nCo-Authored-By: Claude <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01AmiXNpJxQ6TBwec4vJZHDB'
 # What a rung does not bring: the reports of the probes, which the base holds, and that session's own papers.
 LEFT = ('explorations/perf-probes/', 'explorations/coordinator/PROBE-')
 BUILT = ['ProjectFortress', 'Library', 'SpecData', 'bin', 'build.xml', 'default_repository/configuration']
-KNOWN = 'explorations/coordinator/tools/link-check/known.tsv'
 ROLES = 'explorations/coordinator/batch-roles/'
 argv = sys.argv[1:]
 bad = []
@@ -62,11 +62,10 @@ def text(c, path):
 
 def settled(path, onto, before, after):
     """The text of a file at which git stops and one answer is known, else None.
-    known.tsv: a piece takes out the lines of the rows that it closes; the base's other lines stay as the class check wrote them.
+    known.tsv: a piece takes out or narrows the lines of the rows that it closes; the base's other lines stay.
     A role's file: the base has the words of the last mend, and no sentence on stages-fit.sh, which piece 8 deletes."""
     if path == KNOWN:
-        gone = {l.split('\t')[0] for l in text(before, path).split('\n') if l.startswith('R-')} - {l.split('\t')[0] for l in text(after, path).split('\n')}
-        return '\n'.join(l for l in text(onto, path).split('\n') if l.split('\t')[0] not in gone)
+        return by_rows(text(onto, path), text(before, path), text(after, path))
     if path.startswith(ROLES) and 'stages-fit' not in text(onto, path):
         return text(onto, path)
     return None
