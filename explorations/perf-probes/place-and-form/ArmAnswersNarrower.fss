@@ -1,0 +1,59 @@
+(* Declarations of one name whose results are tuples and functions of narrower types, as functions, methods, getters and at a generic trait. *)
+component ArmAnswersNarrower
+export Executable
+trait Shape end
+object Sq extends Shape end
+object Ci extends Shape end
+f(x: ZZ32): (ZZ32, ZZ32) = (x, x + 1)
+f(x: Any): (Any, Any) = ("a", "b")
+g(x: Sq): Sq -> Sq = fn (s: Sq): Sq => s
+g(x: Shape): Sq -> Shape = fn (s: Sq): Shape => Ci
+trait Base
+  getter pair(): (Any, Any)
+  mk(x: Any): (Any, Any) = (x, "base")
+end
+object Leaf extends Base
+  getter pair(): (ZZ32, String) = (1, "leaf")
+  mk(x: Any): (Any, Any) = (x, "leaf")
+  mk(x: ZZ32): (ZZ32, String) = (x, "leafz")
+end
+object Leaf2 extends Base
+  getter pair(): (Any, Any) = (1, "leaf2")
+end
+trait Gen[\T\]
+  give(): T
+end
+object GivesT extends Gen[\(ZZ32, String)\]
+  give(): (ZZ32, String) = (7, "gt")
+end
+object GivesF extends Gen[\ZZ32 -> ZZ32\]
+  give(): ZZ32 -> ZZ32 = fn (x: ZZ32): ZZ32 => x + 1
+end
+ask[\T\](q: Gen[\T\]): T = q.give()
+sec(p: (Any, Any)): Any = do (a, b) = p; b end
+shw(x: Any): () = typecase x of
+    a: ZZ32 => println(a)
+    b: String => println(b)
+    else => println("neither")
+  end
+nm(x: Shape): String = typecase x of Sq => "sq"; else => "other" end
+run(): () = do
+  println("REACHED")
+  x: Any = 1
+  (a, b) = f(x); shw(a); shw(b)
+  y: Any = "q"
+  (a2, b2) = f(y); shw(a2); shw(b2)
+  shw(sec(f(x)))
+  s: Shape = Sq
+  shw(nm((g(s))(Sq)))
+  t: Shape = Ci
+  shw(nm((g(t))(Sq)))
+  l: Base = Leaf
+  shw(sec(l.pair)); shw(sec(l.mk(x))); shw(sec(l.mk(y)))
+  l2: Base = Leaf2
+  shw(sec(l2.pair)); shw(sec(l2.mk(x)))
+  (i, j) = ask[\(ZZ32, String)\](GivesT); shw(i); shw(j)
+  shw((ask[\ZZ32 -> ZZ32\](GivesF))(4))
+  println("PASS")
+end
+end

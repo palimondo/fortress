@@ -1,0 +1,5 @@
+component BoxedImport
+import java boxed.{Boxed.twice => jTwice}
+export Executable
+run(): () = println(jTwice(21))
+end

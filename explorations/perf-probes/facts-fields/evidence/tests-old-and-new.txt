@@ -1,0 +1,84 @@
+ProgramPartsJUTest over the base build of edd573470 (prelude, then the one library), and ComponentFactsJUTest's test of the class file
+.F  testAnotherInterface(com.sun.fortress.repository.ProgramPartsJUTest) FAIL
+.F  testWhatTheCodeOfAPartWasKnownFor(com.sun.fortress.repository.ProgramPartsJUTest) FAIL
+.F  testAMissingPart(com.sun.fortress.repository.ProgramPartsJUTest) FAIL
+.F  testAnotherBuildAndAnotherLibrary(com.sun.fortress.repository.ProgramPartsJUTest) FAIL
+.E  testAWrapperOfAnotherVersionOfTheClass(com.sun.fortress.repository.ProgramPartsJUTest) FAIL
+
+Time: 10.501
+There was 1 error:
+1) testAWrapperOfAnotherVersionOfTheClass(com.sun.fortress.repository.ProgramPartsJUTest)java.nio.file.NoSuchFileException: /home/user/fortress-facts-fields/tmp/old/caches-prelude/nativewrapper_cache/native/com/sun/fortress/native
+There were 4 failures:
+1) testAnotherInterface(com.sun.fortress.repository.ProgramPartsJUTest)junit.framework.AssertionFailedError: FitUse compiled for the interface before starts: started
+java.lang.NoSuchMethodError
+Caused by: java.lang.NoSuchMethodError: 'com.sun.fortress.compiler.runtimeValues.FZZ32 FitPart.answer(com.sun.fortress.compiler.runtimeValues.FZZ32)'
+2) testWhatTheCodeOfAPartWasKnownFor(com.sun.fortress.repository.ProgramPartsJUTest)junit.framework.AssertionFailedError: FitNumeral compiled for the coercion before exits 0: started
+11
+3) testAMissingPart(com.sun.fortress.repository.ProgramPartsJUTest)junit.framework.AssertionFailedError: FitNeeds without its part starts: started
+java.lang.NoClassDefFoundError
+Caused by: java.lang.NoClassDefFoundError: FitAbsent
+4) testAnotherBuildAndAnotherLibrary(com.sun.fortress.repository.ProgramPartsJUTest)junit.framework.AssertionFailedError: "do not fit" in what a run says with the other library: java.lang.Error: java.lang.Error: No class FlatStrin
+Caused by: java.lang.Error: No class FlatString$FlatString for the type FlatString
+
+FAILURES!!!
+Tests run: 5,  Failures: 4,  Errors: 1
+
+.F  testAnotherInterface(com.sun.fortress.repository.ProgramPartsJUTest) FAIL
+.F  testWhatTheCodeOfAPartWasKnownFor(com.sun.fortress.repository.ProgramPartsJUTest) FAIL
+.F  testAMissingPart(com.sun.fortress.repository.ProgramPartsJUTest) FAIL
+.F  testAnotherBuildAndAnotherLibrary(com.sun.fortress.repository.ProgramPartsJUTest) FAIL
+.E  testAWrapperOfAnotherVersionOfTheClass(com.sun.fortress.repository.ProgramPartsJUTest) FAIL
+
+Time: 25.296
+There was 1 error:
+1) testAWrapperOfAnotherVersionOfTheClass(com.sun.fortress.repository.ProgramPartsJUTest)java.nio.file.NoSuchFileException: /home/user/fortress-facts-fields/tmp/old/caches-one/nativewrapper_cache/native/com/sun/fortress/nativeHelp
+There were 4 failures:
+1) testAnotherInterface(com.sun.fortress.repository.ProgramPartsJUTest)junit.framework.AssertionFailedError: FitUse compiled for the interface before starts: started
+java.lang.NoSuchMethodError
+Caused by: java.lang.NoSuchMethodError: 'com.sun.fortress.compiler.runtimeValues.FZZ32 FitPart.answer(com.sun.fortress.compiler.runtimeValues.FZZ32)'
+2) testWhatTheCodeOfAPartWasKnownFor(com.sun.fortress.repository.ProgramPartsJUTest)junit.framework.AssertionFailedError: FitNumeral compiled for the coercion before exits 0: started
+11
+3) testAMissingPart(com.sun.fortress.repository.ProgramPartsJUTest)junit.framework.AssertionFailedError: FitNeeds without its part starts: started
+java.lang.NoClassDefFoundError
+Caused by: java.lang.NoClassDefFoundError: FitAbsent
+4) testAnotherBuildAndAnotherLibrary(com.sun.fortress.repository.ProgramPartsJUTest)junit.framework.AssertionFailedError: "do not fit" in what a run says with the other library: java.lang.Error: java.lang.Error: No class fortress.
+Caused by: java.lang.Error: No class fortress.CompilerBuiltin$ZZ for the type ZZ
+
+FAILURES!!!
+Tests run: 5,  Failures: 4,  Errors: 1
+
+.F  testAClassFileIsTheSameWhateverJarsAreThere(com.sun.fortress.compiler.codegen.ComponentFactsJUTest) FAIL
+1) testAClassFileIsTheSameWhateverJarsAreThere(com.sun.fortress.compiler.codegen.ComponentFactsJUTest)junit.framework.AssertionFailedError: the program's code with the other component's jar there and without expected:<{FactsPicks.
+
+The same on this branch
+### prelude com.sun.fortress.repository.ProgramPartsJUTest
+.  testAnotherInterface(com.sun.fortress.repository.ProgramPartsJUTest) OK
+.  testWhatTheCodeOfAPartWasKnownFor(com.sun.fortress.repository.ProgramPartsJUTest) OK
+.  testAMissingPart(com.sun.fortress.repository.ProgramPartsJUTest) OK
+.  testAnotherBuildAndAnotherLibrary(com.sun.fortress.repository.ProgramPartsJUTest) OK
+.  testAWrapperOfAnotherVersionOfTheClass(com.sun.fortress.repository.ProgramPartsJUTest) OK
+
+Time: 40.348
+
+OK (5 tests)
+### one com.sun.fortress.repository.ProgramPartsJUTest
+.  testAnotherInterface(com.sun.fortress.repository.ProgramPartsJUTest) OK
+.  testWhatTheCodeOfAPartWasKnownFor(com.sun.fortress.repository.ProgramPartsJUTest) OK
+.  testAMissingPart(com.sun.fortress.repository.ProgramPartsJUTest) OK
+.  testAnotherBuildAndAnotherLibrary(com.sun.fortress.repository.ProgramPartsJUTest) OK
+.  testAWrapperOfAnotherVersionOfTheClass(com.sun.fortress.repository.ProgramPartsJUTest) OK
+
+Time: 29.381
+
+OK (5 tests)
+### prelude com.sun.fortress.compiler.codegen.ComponentFactsJUTest
+.  testANumeralIsTheConstantOfTheSourcesAsTheyStand(com.sun.fortress.compiler.codegen.ComponentFactsJUTest) OK
+.  testTheCheckOfAnAskedComponentServesItsCompileAndChangesNoOther(com.sun.fortress.compiler.codegen.ComponentFactsJUTest) OK
+.  testAFailureOfTheCheckerOnAnotherComponentIsNotTheReaders(com.sun.fortress.compiler.codegen.ComponentFactsJUTest) OK
+.  testAClassFileIsTheSameWhateverJarsAreThere(com.sun.fortress.compiler.codegen.ComponentFactsJUTest) OK
+.  testWhatIsPublishedOfATypeIsWhatItsClassesAre(com.sun.fortress.compiler.codegen.ComponentFactsJUTest) OK
+.  testAFactsFileIsReadAsItWasWritten(com.sun.fortress.compiler.codegen.ComponentFactsJUTest) OK
+
+Time: 43.705
+
+OK (6 tests)
