@@ -1,5 +1,5 @@
 (* A trait imported from the program's own api, with the library's type of its name left out of the import, is the one that an object extends (components/source-code.tex, section "Import Statements"). *)
-component XXXImportedTypeNamedAsLibrarysWalk
+component ImportedTypeNamedAsLibrarysWalk
 import FortressBuiltin.{...} except { Boolean }
 import OwnBooleanApi.{...}
 export Executable

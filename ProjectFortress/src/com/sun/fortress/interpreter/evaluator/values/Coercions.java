@@ -589,6 +589,11 @@ public final class Coercions {
         }
 
         @Override
+        public List<FType> getNormalizedDomain() {
+            return target.getNormalizedDomain();
+        }
+
+        @Override
         public FType getRange() {
             return target.getRange();
         }

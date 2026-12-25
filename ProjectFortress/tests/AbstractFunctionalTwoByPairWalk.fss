@@ -1,0 +1,15 @@
+(* An object whose functional method takes a pair beside self does not define the inherited abstract one of two parameters beside self, whose parameter type holds three elements (overloading.tex, section "Applicability to Named Functional Calls"; traits.tex, section "Method Declarations"). *)
+component AbstractFunctionalTwoByPairWalk
+export Executable
+
+trait T
+  m(self, a: ZZ32, b: ZZ32): String
+end
+
+object O extends T
+  m(self, p: (ZZ32, ZZ32)): String = "O pair"
+end
+
+run(): () = println("loaded")
+
+end

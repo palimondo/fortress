@@ -1,0 +1,55 @@
+component FunctionalPairBesideTwoParamsWalk
+export Executable
+
+(* A functional method's parameter type holds the self parameter in its place, so O's m(self, p: (ZZ32, ZZ32)), of two elements, and the inherited m(self, a: ZZ32, b: ZZ32), of three, are two declarations, and m(O, n, n) runs the inherited one (basic/overloading.tex, section "Applicability to Named Functional Calls"; basic/traits.tex, section "Method Declarations"). *)
+
+trait T
+  m(self, a: ZZ32, b: ZZ32): String = "T two"
+  j(a: ZZ32, self, b: ZZ32): String = "T around"
+  k(self, x: Any): String = "T any"
+end
+
+object O extends T
+  m(self, p: (ZZ32, ZZ32)): String = "O pair"
+  j(p: (ZZ32, ZZ32), self): String = "O before"
+  k(self, a: ZZ32, b: ZZ32): String = "O two"
+end
+
+trait G[\E\]
+  h(self, x: E): String = "G one"
+end
+
+object P extends G[\(ZZ32, ZZ32)\]
+  h(self, a: ZZ32, b: ZZ32): String = "P two"
+end
+
+object Q extends G[\(ZZ32, ZZ32)\]
+  h(self, x: (ZZ32, ZZ32)): String = "Q pair"
+end
+
+object V extends G[\()\]
+  h(self): String = "V none"
+end
+
+run(): () = do
+    n: ZZ32 = 3
+    s: ZZ8 = 3
+    p = (n, n)
+    t = (O, n, n)
+    assert(m(O, p), "O pair", "a pair beside self")
+    assert(m(O, n, n), "T two", "two arguments beside self")
+    assert(m(O, s, s), "T two", "two arguments beside self that convert")
+    assert(m(O, (s, s)), "O pair", "a pair beside self whose elements convert")
+    assert(m(t), "T two", "self and two arguments as one tuple")
+    assert(j(p, O), "O before", "a pair before self")
+    assert(j(n, O, n), "T around", "an argument on each side of self")
+    assert(k(O, p), "T any", "a pair beside self, to a parameter of type Any")
+    assert(k(O, n, n), "O two", "two arguments beside self, and one parameter of type Any")
+    assert(h(P, p), "G one", "a pair to a trait's type parameter")
+    assert(h(P, n, n), "P two", "two arguments beside that parameter")
+    assert(h(Q, p), "Q pair", "a pair to the method that overrides it")
+    assert(h(V, ()), "G one", "() beside self")
+    assert(h(V), "V none", "self alone")
+  end
+
+end

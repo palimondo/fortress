@@ -30,6 +30,7 @@ import com.sun.fortress.interpreter.evaluator.types.FType;
 import com.sun.fortress.interpreter.evaluator.values.FValue;
 import com.sun.fortress.interpreter.evaluator.values.FunctionClosure;
 import com.sun.fortress.interpreter.glue.prim.StringPrim;
+import com.sun.fortress.interpreter.rewrite.InterpreterNameRewriter;
 import com.sun.fortress.nodes.*;
 import com.sun.fortress.nodes_util.NodeFactory;
 import com.sun.fortress.nodes_util.NodeUtil;
@@ -191,6 +192,14 @@ public class Driver {
         for (NonApiWrapper cw : foreigns) {
             cw.preloadTopLevel();
         }
+        Map<String, Map<String, InterpreterNameRewriter>> apiRewrites =
+                new HashMap<String, Map<String, InterpreterNameRewriter>>();
+        for (CUWrapper cw : components) {
+            cw.addExportedRewrites(apiRewrites);
+        }
+        for (CUWrapper cw : components) {
+            cw.setApiRewrites(apiRewrites);
+        }
 
         // Iterate to a fixed point, pushing trait info as far as necessary.
         // This is not the same as pushing information into environments, which
@@ -317,12 +326,12 @@ public class Driver {
                                                                                 new HashSet<String>());
 
                     for (String s : api_cw.getTopLevelRewriteNames()) {
-                        if (!except_names.contains(s) && !cw.isOwnName(s) && !cw.excludedImportNames.contains(s)) {
+                        if (!except_names.contains(s) && !cw.isOwnName(s)) {
                             change |= cw.injectAtTopLevel(s, s, api_cw, cw.excludedImportNames);
                         }
                     }
                     for (String s : api_cw.getFunctionals()) {
-                        if (!except_names.contains(s) && !cw.excludedImportNames.contains(s)) {
+                        if (!except_names.contains(s)) {
                             change |= cw.injectAtTopLevel(s, s, api_cw, cw.excludedImportNames);
                         }
                     }

@@ -1,0 +1,16 @@
+(* A reference to an overloaded generic function that writes the static argument is a function value, which chooses among the instances at each call (expressions/var-ref.tex, section "Identifier References"). *)
+component XXXGenericOverloadedValueAtWritten
+export Executable
+
+mk[\T\](): String = "none"
+mk[\T\](x: T): String = "one"
+
+run(): () = do
+  println("REACHED")
+  k = mk[\ZZ32\]
+  assert(k(), "none", "the instance without a parameter")
+  assert(k(3), "one", "the instance of one parameter")
+  println("PASS")
+end
+
+end

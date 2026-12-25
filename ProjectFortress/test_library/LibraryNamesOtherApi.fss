@@ -1,0 +1,15 @@
+(* The component of LibraryNamesOtherApi. *)
+component LibraryNamesOtherApi
+import FortressLibrary.{...} except { Maybe }
+import LibraryNamesOwnApi.{ Ringed }
+export LibraryNamesOtherApi
+
+trait Maybe
+    unsure(): String = "unsure"
+end
+
+trait Round extends Ringed end
+
+opr CIRCLEDAST(a: Any, b: Any): String = "function"
+
+end

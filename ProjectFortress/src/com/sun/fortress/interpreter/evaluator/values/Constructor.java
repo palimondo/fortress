@@ -952,12 +952,12 @@ public class Constructor extends NonPrimitive {
     /**
      * The parameter types of m and o, the self parameter's not counted, are
      * equal at each number of arguments that m takes: each is a subtype of
-     * the other's (parameterTypes, expandedTo).
+     * the other's (MethodClosure.getNormalizedDomain, expandedTo).
      */
     private static boolean sameParameterTypes(MethodClosure m, MethodClosure o) {
         try {
-            List<FType> dm = parameterTypes(m);
-            List<FType> dov = parameterTypes(o);
+            List<FType> dm = m.getNormalizedDomain();
+            List<FType> dov = o.getNormalizedDomain();
             for (int n = fewest(dm); n <= dm.size(); n++) {
                 List<FType> at = OverloadedFunction.expandedTo(dov, n);
                 if (at == null || !sameTypes(OverloadedFunction.expandedTo(dm, n), at)) return false;
@@ -967,17 +967,6 @@ public class Constructor extends NonPrimitive {
         catch (FortressException ex) {
             return false;
         }
-    }
-
-    /**
-     * The parameter types of m, the self parameter's not counted, as a call
-     * of it passes them: a dotted call passes its arguments as one tuple, so
-     * a dotted method's one tuple parameter is read as its elements
-     * (Specification/basic/overloading.tex, section "Applicability to Dotted
-     * Method Calls").
-     */
-    private static List<FType> parameterTypes(MethodClosure m) {
-        return Overload.MethodOverload.dotted(m) ? m.getNormalizedDomain() : m.getDomain();
     }
 
     /**
@@ -996,8 +985,8 @@ public class Constructor extends NonPrimitive {
      * the type of o's one parameter, as (ZZ32, ZZ32) lies below Any.
      */
     private static boolean parameterTypesBelow(MethodClosure m, MethodClosure o) {
-        List<FType> dm = parameterTypes(m);
-        List<FType> dov = parameterTypes(o);
+        List<FType> dm = m.getNormalizedDomain();
+        List<FType> dov = o.getNormalizedDomain();
         for (int n = fewest(dm); n <= dm.size(); n++) {
             List<FType> below = OverloadedFunction.expandedTo(dm, n);
             List<FType> at = OverloadedFunction.expandedTo(dov, n);

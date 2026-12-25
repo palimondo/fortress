@@ -1,0 +1,49 @@
+(* A field that an object declares in its body, and a value parameter, is applied in the object's methods where it holds a function, whatever type is written, and multiplies where it holds a number (function-calls.tex, section "Function Calls"; juxtameaning.tex, section "Juxtaposition"). *)
+component BodyFieldOfArrowTypeAppliedWalk
+export Executable
+
+half[\T extends Number\](x: T): T = x
+
+object Holder(f: ZZ32 -> ZZ32, k: ZZ32)
+  g: ZZ32 -> ZZ32 = fn (x: ZZ32): ZZ32 => x + 1
+  u = fn (x: ZZ32): ZZ32 => x + 2
+  z: () -> ZZ32 = fn (): ZZ32 => 7
+  p: (ZZ32, ZZ32) -> ZZ32 = fn (x: ZZ32, y: ZZ32): ZZ32 => x + y
+  i: ZZ32 -> ZZ32 = half
+  var v: ZZ32 -> ZZ32 = fn (x: ZZ32): ZZ32 => x + 3
+  n: ZZ32 = 4
+  first(): ZZ32 = f(3)
+  second(): ZZ32 = g(3)
+  unwritten(): ZZ32 = u(3)
+  none(): ZZ32 = z()
+  two(): ZZ32 = p(3, 4)
+  pair(): ZZ32 = do
+    t = (3, 5)
+    p(t)
+  end
+  generic(): ZZ32 = i(3)
+  assigned(): ZZ32 = do
+    v := f
+    v(3)
+  end
+  nested(): ZZ32 = g(g(3)) + 2 g(1)
+  number(): ZZ32 = n(3)
+  parameter(): ZZ32 = k(3)
+end
+
+run(): () = do
+  h = Holder(fn (x: ZZ32): ZZ32 => x + 2, 5)
+  assert(h.first(), 5, "f(3), f a value parameter")
+  assert(h.second(), 4, "g(3), g a field of the body")
+  assert(h.unwritten(), 5, "a field without a written type")
+  assert(h.none(), 7, "a function of no parameters")
+  assert(h.two(), 7, "a function of two parameters")
+  assert(h.pair(), 8, "a function of two parameters, at a pair")
+  assert(h.generic(), 3, "a generic function's instance")
+  assert(h.assigned(), 5, "a mutable field, assigned")
+  assert(h.nested(), 9, "applied to its own result, and multiplied")
+  assert(h.number(), 12, "a field that holds a number")
+  assert(h.parameter(), 15, "a value parameter that holds a number")
+end
+
+end

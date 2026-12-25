@@ -58,6 +58,32 @@ public class MethodClosure extends FunctionClosure implements Method {
         return selfParameterIndex == -1 || params2.isEmpty() ? params2 : Useful.removeIndex(selfParameterIndex, params2);
     }
 
+    /**
+     * The parameter types as a call passes them: a dotted call passes its
+     * arguments as one tuple, so a dotted method's one tuple parameter is read
+     * as its elements (Specification/basic/overloading.tex, section
+     * "Applicability to Dotted Method Calls"); a functional method's parameter
+     * type holds self in its place, so the tuple is one element beside self
+     * (section "Applicability to Named Functional Calls").
+     */
+    @Override
+    public List<FType> getNormalizedDomain() {
+        return Overload.MethodOverload.dotted(this) ? super.getNormalizedDomain() : getDomain();
+    }
+
+    /** The arguments beside a functional method's self stand as the call passes them. */
+    @Override
+    protected List<FValue> conditionallyUnwrapTupledArgs(List<FValue> args) {
+        return Overload.MethodOverload.dotted(this) ? super.conditionallyUnwrapTupledArgs(args) : args;
+    }
+
+    /** Beside a functional method's self, no argument count but its own fits, as conditionallyUnwrapTupledArgs reads it. */
+    @Override
+    public List<FValue> fixupArgCount(List<FValue> args) {
+        List<FValue> fixed = super.fixupArgCount(args);
+        return fixed == args || Overload.MethodOverload.dotted(this) ? fixed : null;
+    }
+
     // The choice of evaluation environment is the only difference between applying
     // a MethodClosure and applying its subclass, a PartiallyDefinedMethod (which
     // appears to actually represent some piece of a functional method in practice).

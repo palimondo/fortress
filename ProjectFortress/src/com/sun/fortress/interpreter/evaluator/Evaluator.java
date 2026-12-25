@@ -743,6 +743,11 @@ public class Evaluator extends EvaluatorBase<FValue> {
     }
 
     public FValue forJuxtCommon(Juxt x) {
+        return juxtapose(x, null);
+    }
+
+    /** The juxtaposition x, whose first item has the value first already, or none yet where first is null. */
+    private FValue juxtapose(Juxt x, FValue first) {
         // This is correct except for one minor detail:
         // We should treat names from another scope as if they were functions.
         // Right now we evaluate them and make the function/non-function
@@ -758,7 +763,9 @@ public class Evaluator extends EvaluatorBase<FValue> {
         catch (FortressException fe) {
             throw fe.setContext(x, e);
         }
-        List<FValue> evaled = evalExprListParallel(exprs);
+        List<FValue> evaled = new ArrayList<FValue>(exprs.size());
+        if (first != null) evaled.add(first);
+        evaled.addAll(evalExprListParallel(exprs.subList(evaled.size(), exprs.size())));
         Boolean inFunction = true;
         Stack<FValue> stack = new Stack<FValue>();
         for (FValue val : evaled) {
@@ -1555,6 +1562,8 @@ public class Evaluator extends EvaluatorBase<FValue> {
             Expr obj = fld_sel.getObj();
             Id fld = fld_sel.getField();
             FValue fobj = receiver(obj);
+            FValue held = heldNoFunction(fobj, fld);
+            if (held != null) return juxtapose(x, held);
             return juxtMemberSelection(x, fobj, fld, exprs);
 
         } else if (fcnExpr instanceof _RewriteFnRef) {
@@ -1596,8 +1605,15 @@ public class Evaluator extends EvaluatorBase<FValue> {
             // fake it as a loose juxtaposition.  It's clearly a hack.
             // Please fix it if you know how to do it.  -- Sukyoung
             // Less of a hack now.  -- David
-            return forJuxtCommon(x);
+            return juxtapose(x, fnVal);
         }
+    }
+
+    /** The value of the field fld of fobj, where that is no function; null otherwise. */
+    private static FValue heldNoFunction(FValue fobj, Id fld) {
+        if (!(fobj instanceof FObject)) return null;
+        FValue held = ((FObject) fobj).getSelfEnv().getLeafValueNull(NodeUtil.nameString(fld));
+        return held instanceof Fcn ? null : held;
     }
 
     /**
