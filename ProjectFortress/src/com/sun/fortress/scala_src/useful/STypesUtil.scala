@@ -648,9 +648,10 @@ object STypesUtil {
 
   /**
    * Determine if the given type is an arrow or intersection of arrow types.
+   * Any, which has no conjunct, is neither.
    */
   def isArrows(ty: Type): Boolean = {
-    var valid = true
+    var valid = !conjuncts(ty).isEmpty
     object checkArrows extends Walker {
       override def walk(node: Any): Any = node match {
         case n: ArrowType => true
@@ -672,8 +673,8 @@ object STypesUtil {
 
   /**
    * Determine if the given type could possibly be an arrow or multiple arrows.
-   * It could possibly be an arrow if it is a type variable whose bound is Any.
-   * Otherwise, it is multiple arrows if it is the intersection of arrows.
+   * It could possibly be an arrow if it is Any, or a type variable whose bound
+   * is Any. Otherwise, it is multiple arrows if it is the intersection of arrows.
    */
   def possiblyArrows(ty: Type, sparams: List[StaticParam]): Boolean =
     ty match {
@@ -682,7 +683,7 @@ object STypesUtil {
           case SStaticParam(_, _, sp, List(_: AnyType), _, _, _, _, _) => typ == sp
           case _ => false
         }
-      case _ => isArrows(ty)
+      case _ => conjuncts(ty).isEmpty || isArrows(ty)
     }
 
   /**

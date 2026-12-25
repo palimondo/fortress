@@ -1,0 +1,4 @@
+# Both juxtapositions are refused, each with its place.
+tests=AnyValueApplied
+compile
+compile_err_matches=(?s).*AnyValueApplied\\.fss:5:25-27:\\s+Could not check call to operator juxtaposition\\s.*AnyValueApplied\\.fss:8:27-29:\\s+Could not check call to operator juxtaposition\\s.*File AnyValueApplied\\.fss has 2 errors\\.\\s*
