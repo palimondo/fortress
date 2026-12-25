@@ -165,3 +165,8 @@ From `cold-read-2.md` (the coordinator's scratchpad, `skill-outline/checks/`), w
 
 - `container-loss.md`, "Re-provisioning", the last bullet: the backup keeps the full transcript itself, so the reader copies nothing. `ff6f255a41` on the branch `transcripts-blinded`, `scripts/backup_transcripts.py`.
 - The same bullet, after the cold read of the same day, settled by the coordinator: shorter, with the action, to read both transcripts.
+
+## The two other skills as principles, 2026-12-25
+
+- `stops.md`, what an interrupt does to the agents: the count over the transcripts since 10 December, `explorations/coordinator/process-engineering/skill-principles/evidence/facts/coordinator/delegating.md`; `a1c50789-62ef`. The old line said that an interrupt kills them.
+- `machine.md`, where the parser's folders lie: `fortress-repo`, `references/build-and-caches.md`. The two pointers to the `coordinator` skill name its new headings and its new part `pages.md`.
