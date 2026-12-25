@@ -35,7 +35,7 @@ def tree():
         if f.endswith('.java'):
             shutil.copy(os.path.join(HERE, f), os.path.join(root, 'explorations/coordinator/tools/suite-compiled', f))
     put('bin/fortress', FORTRESS, True)
-    put('explorations/compile-ladder/repair-r1-atomic-static/run-subset.sh', 'OUT=x\n: $((n % 10))\n', True)
+    put('explorations/compile-ladder/repair-r1-atomic-static/run-subset.sh', 'OUT=x\n', True)
     put('ProjectFortress/build/implementation.stamp', 'build 1\n')
     put('ProjectFortress/one_library_tests/OneLibraryComponents.test', '# x\ntests=../LibraryBuiltin/AnyType ../../Library/FortressLibrary\ncompile\n')
     put('list.tsv', '# none\n')

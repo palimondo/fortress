@@ -1039,6 +1039,32 @@ testOtherCompiler, testCruiseControl
             destdir="${build}"
             closure="yes"
             cache="${PF}/.dependencies"/>
+    <!-- Then the classes go that a build from nothing would not make: those
+         whose source is gone or edited, and those of the sources that use one
+         (useful/BuildSweep.java).  Neither compiler removes a class, and
+         depend knows no Scala source.  After depend, not before it: depend
+         would take out also all that rests on a class that is no longer
+         there, most of the Java classes.  Where the sources and the build are
+         as the last build left them, there is nothing to sweep. -->
+    <javac encoding="UTF-8" unless:set="sources.unchanged"
+        srcdir="${src}"
+        destdir="${build}"
+        source="${javaSourceVersion}"
+        target="${javaSourceVersion}"
+        debug="true"
+        includeantruntime="false"
+        fork="true">
+      <classpath refid="compile.classpath"/>
+      <include name="${blahblahblah}/useful/BuildSweep.java"/>
+    </javac>
+    <java classname="com.sun.fortress.useful.BuildSweep" failonerror="true"
+          unless:set="sources.unchanged">
+      <classpath refid="compile.classpath"/>
+      <arg file="${build}"/>
+      <arg file="${src}"/>
+      <arg file="${buildOne}"/>
+      <arg file="${srcOne}"/>
+    </java>
     <javac encoding="UTF-8" 
         srcdir="${src}"
         destdir="${build}"

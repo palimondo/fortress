@@ -21,7 +21,7 @@ The list grows in two ways. The gate tries the batch's new and changed programs 
 Until 2026-12-23 each program was compiled in a JVM of its own, by `fortress compile`, and run, before the next one was compiled: 48 minutes for the 501 programs of climb batch 43's second gate. Most of a small program's compile was the JVM's start, the reading of the library and cold code. So `run.sh` now compiles all programs of a library first, one after another in one JVM, and then runs them, two at a time, each in a JVM of its own as before. On a quiet machine the 501 programs then took 4 minutes to compile and 8 to run, so the step takes about 15 with the one library's build. The compiling JVM needs up to 1.8 GB, and the prelude's few programs beside it 0.4. The measurements are in `../../../reviews/workflow-redesign-2026-12-23/evidence/09-queues/one-jvm/`.
 
 - **A program's result does not depend on the programs before it.** Nothing is cleared in the JVM between two programs, and no program is compiled twice. What the compiler keeps from one compile to the next was looked through, and what a later compile could see of an earlier one was repaired in the compiler. `NeighbourCompilesJUTest` tests the repairs. A program that still passes here and fails alone, or the other way round, shows a defect of the compiler.
-- **The files are another matter.** After each program its new files are moved out of the caches folder, as the driver deleted them before, since they can decide the next program's verdict (ledger R-1130). They go to the program's own folder, from where its run takes them.
+- **Nor on the files that they leave.** All programs of a library are compiled into one caches folder, a copy of the library's, and run out of it, as a user's programs lie together in one. Nothing is taken out between two programs. So two programs of one name, from two folders, cannot stand on one library's list: a name means the code that was compiled last. Until climb batch 45 each program's new files were moved away before the next one compiled, since what one program left was once able to change the next one's verdict (ledger R-1130, "The first run" below). That was a fault of the caches, and no longer holds: the name of an entry holds the hash of all that it was made from (`repository/Fingerprint.java`), so a compile finds an entry only where it would make the same. A verdict that does change with what lies in the folder shows a defect of the compiler or of the caches, and the step is there to show it (POSITIONS.md, P-211).
 - **The limit stays 120 s for a program.** A JVM cannot stop one of its threads, so at the limit the program gets exit code 124, the JVM ends, and a new one goes on with the rest. The same happens after an overflow of the stack, a full heap, and any other death of the JVM: the program that was compiling fails, and a `JVM-ENDED` line names it. If the system killed the JVM for memory, the program gets no verdict but `MISSING`, as a run that it kills does.
 - **A program past half the limit** gets a `SLOW` line. The seconds are now the compiler's own, without the JVM's start.
 - **A link still has a JVM of its own.** A program whose run fails for want of a component is linked and run again, as before (`run.sh`'s header). That took about a fifth of the run stage's work, for twelve programs.
@@ -36,7 +36,7 @@ The step's log begins with these lines, then the judge's:
 
 The first three are not red by themselves: the judge's `FAIL` or `MISSING` line follows for the program where it is listed. After either of the last two the programs without a result are `MISSING`, which is red.
 
-`SUITE_JAVA_FLAGS` adds options to the compiling JVM, as `-Dsuite.limit=10` for a limit of 10 s, and `SUITE_KEEP=1` keeps each program's jar and trees in `<work-dir>/<library>/compiled/files/`.
+`SUITE_JAVA_FLAGS` adds options to the compiling JVM, as `-Dsuite.limit=10` for a limit of 10 s, and `SUITE_KEEP=1` keeps the folder with the programs' jars and trees, `<work-dir>/<library>/root/ladder-caches/`.
 
 ## The microGPT compile
 
@@ -53,8 +53,6 @@ The ladder regression took about 235 s: 200 s for its 85 programs and 35 s for m
 - Every program of the suite tried at every gate, so that the list grows by itself: the count of 2026-11-24 took 31 and 21 minutes for its two libraries (`compile-ladder/suite-compiled-2026-11-24/REPORT.md`), about 45 minutes more.
 - The one library's jars copied from `testFast`'s onelibrary track before `testSystem` deletes them, which saves the 167 s: the copy must come between the two suites, and that folder also holds the track's own programs. Not taken.
 - No tried programs, the list grown by rungs alone: about 1 minute less, at batch 35b's size of 15 tried programs, and a new test that passes would wait for a rung to add it.
-
-Each program is compiled from the pristine caches, its files taken out after it, and not after every tenth, as the ladder's driver does.
 
 ## The first run
 
@@ -73,7 +71,7 @@ The first run, on the list of 198 that the count gave, printed one failure, the 
     JOINS	one	tests/XXXNumeralTypeReturnTypeWalk.fss
     JOINS	one	tests/XXXUndeclaredChainOperatorWalk.fss
 
-The program fails in 8 of 8 compiles from the caches that the library order leaves, and passes once any other program's compile has written the api `Executable`'s analyzed entry there; the count had compiled it after `tests/OverloadConstructor1.fss`, the driver pruning only every tenth file (ledger R-1130). So the step now prunes after every file, and the list leaves the program out. The second run, on the list of 197, printed what was expected, with `EXIT=0`, in 8 min 19 s:
+The program fails in 8 of 8 compiles from the caches that the library order leaves, and passes once any other program's compile has written the api `Executable`'s analyzed entry there; the count had compiled it after `tests/OverloadConstructor1.fss`, the driver pruning only every tenth file (ledger R-1130). So the step then pruned after every file, and the list left the program out. The second run, on the list of 197, printed what was expected, with `EXIT=0`, in 8 min 19 s:
 
     LISTED	197	PASS 197	FAIL 0	LEAVES 0	GONE 0
     CANDIDATES	15	JOINS 3
