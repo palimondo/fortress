@@ -1,0 +1,24 @@
+(* Several variables take the elements of a tuple that an if gives, where its branches are pairs of unlike types, each element of its variable's type (expressions/assignment.tex). *)
+component XXXTupleAssignedUnlikeBranches
+export Executable
+
+trait Shape
+  name(): String
+end
+object Square extends Shape
+  name(): String = "square"
+end
+object Circle extends Shape
+  name(): String = "circle"
+end
+
+run(): () = do
+    k: ZZ32 = 1
+    var s: Shape = Circle
+    var n: Any = 0
+    (s, n) := if k = 1 then (Square, k) else (Circle, "two") end
+    assert(s.name(), "square", "the first pair's element")
+    println("PASS")
+  end
+
+end

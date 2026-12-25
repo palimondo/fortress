@@ -1,0 +1,72 @@
+(* An exit's value at the type that is wanted of its label block: an overloaded name in a pair, from a loop, a function expression, a local function and a task, also in a function with a static parameter. The compiled path prints what walk prints. *)
+component SkExit
+export Executable
+object Boom(code: ZZ32) extends CheckedException end
+h(x: ZZ32): ZZ32 = x + 1
+h(x: Any): ZZ32 = 0
+applied(p: (ZZ32 -> ZZ32, ZZ32)): ZZ32 = do (f, n) = p; f(n) end
+plain(a: ZZ32): (ZZ32 -> ZZ32, ZZ32) = label out
+    if a > 1 then exit out with (h, a) end
+    (h, 9)
+  end out
+fromLoop(a: ZZ32): (ZZ32 -> ZZ32, ZZ32) = label out
+    for i <- seq(0#10) do if i = a then exit out with (h, i) end end
+    (h, 99)
+  end out
+fromClosure(a: ZZ32): (ZZ32 -> ZZ32, ZZ32) = label out
+    g = fn (i: ZZ32): ZZ32 => if i = a then exit out with (h, 10 i) else i end
+    n = g(a)
+    (h, n)
+  end out
+fromTask(a: ZZ32): (ZZ32 -> ZZ32, ZZ32) = label out
+    do z = a also do if a > 0 then exit out with (h, 20 a) end end
+    (h, 7)
+  end out
+fromLocal[\T\](a: ZZ32, t: T): (T -> Any, T) = label out
+    g(i: ZZ32): ZZ32 = if i = a then exit out with (fn (y: Any): ZZ32 => i, t) else i end
+    n = g(a)
+    (fn (y: T): Any => n, t)
+  end out
+fromClosureT[\T\](a: ZZ32, mk: () -> (Any -> ZZ32)): T -> Any = label out
+    g = fn (i: ZZ32): ZZ32 => if i = a then exit out with mk() else i end
+    n = g(a)
+    fn (y: T): Any => y
+  end out
+fromLoopT[\T\](a: ZZ32, mk: () -> (Any -> ZZ32)): T -> Any = label out
+    for i <- 0#40 do if i = a then exit out with mk() end end
+    fn (y: T): Any => y
+  end out
+fromTaskT[\T\](a: ZZ32, mk: () -> (Any -> ZZ32)): T -> Any = label out
+    do z = a also do if a > 0 then exit out with mk() end end
+    fn (y: T): Any => y
+  end out
+nested(a: ZZ32): (ZZ32 -> ZZ32, Any) = label a1
+    (f: ZZ32 -> ZZ32, n: Any) = label b1
+        if a = 1 then exit b1 with (h, "in") end
+        if a = 2 then exit a1 with (h, "out") end
+        (fn (x: ZZ32): ZZ32 => 0, 5)
+      end b1
+    (f, n)
+  end a1
+alone(a: ZZ32): ZZ32 -> ZZ32 = label out if a > 1 then exit out with h end; fn (x: ZZ32): ZZ32 => 5 end out
+wide(a: ZZ32, w: ZZ64): (ZZ64, Any) = label out if a > 1 then exit out with (a, 2) end; (w, "w") end out
+show(x: Any): String = typecase x of
+    n: ZZ32 => "" || n
+    m: ZZ64 => "L" || m
+    s: String => s
+    else => "?"
+  end
+run(): () = do
+    println("" || applied(plain(3)) || "," || applied(plain(1)))
+    println("" || applied(fromLoop(4)) || "," || applied(fromLoop(40)))
+    println("" || applied(fromClosure(4)) || "," || applied(fromTask(4)) || "," || applied(fromTask(0)))
+    (f, t) = fromLocal[\String\](3, "s"); println(show(f(t)))
+    println(show(fromClosureT[\String\](3, fn () => (fn (x: Any): ZZ32 => 33))("s")))
+    println(show(fromLoopT[\String\](3, fn () => (fn (x: Any): ZZ32 => 34))("s")))
+    println(show(fromTaskT[\String\](3, fn () => (fn (x: Any): ZZ32 => 35))("s")))
+    (g, n) = nested(1); println(show(n) || g(3)); (g2, n2) = nested(2); println(show(n2) || g2(3)); (g3, n3) = nested(3); println(show(n3) || g3(3))
+    println("" || alone(2)(3) || alone(1)(3))
+    (p, q) = wide(2, 5); (p2, q2) = wide(1, 5); println(show(p) || show(q) || show(p2) || show(q2))
+    println("PASS")
+  end
+end

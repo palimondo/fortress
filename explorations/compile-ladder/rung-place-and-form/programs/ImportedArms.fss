@@ -1,0 +1,41 @@
+(* Dispatch methods whose arms come from two components answer at the types of either: imported declarations beside declarations of this component. Prints: mine1dotdotdot, dotdot, mine4, 5, dotp!, mine5dot, boom7, PASS. *)
+component ImportedArms
+import ArmTypes.{...}
+export Executable
+
+object Mine(n: ZZ32) extends Shape
+  name(): String = "mine" || n
+end
+object Boom(n: ZZ32) extends UncheckedException end
+
+over(x: String): Mine = Mine(1)
+over(x: Boolean): Dot = Dot
+sole(x: String): Dot = Dot
+pairOf(x: ZZ32): (Mine, ZZ32) = (Mine(x), x + 1)
+pairOf(x: String): (Dot, String) = (Dot, x || "!")
+mapper(x: ZZ32): Any -> Mine = fn (y: Any): Mine => Mine(x)
+nope(x: String): Shape = throw Boom(7)
+
+any(x: Any): Any = x
+
+run(): () = do
+    println(over(any("s")).name() || over(any(1)).name() || over(any(true)).name() || over(any('c')).name())
+    d: Dot = sole("a")
+    println(d.name() || sole(3).name())
+    (a, b) = pairOf(any(4))
+    println(a.name())
+    println(typecase b of
+        n: ZZ32 => "" n
+        else => "?"
+      end)
+    (c, e) = pairOf(any("p"))
+    println(c.name() || (typecase e of
+        n: String => n
+        else => "?"
+      end))
+    f = mapper(any(5))
+    println(f(any("q")).name() || mapper(any("z"))(1).name())
+    println(try nope(any("x")).name() catch q Boom => "boom" || q.n end)
+    println("PASS")
+  end
+end

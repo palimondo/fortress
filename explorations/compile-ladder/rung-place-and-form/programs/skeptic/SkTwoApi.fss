@@ -1,0 +1,35 @@
+(* Overloaded functions whose declarations come from two apis, beside types of this component with the names of the apis' types. The compiled path prints what walk prints. *)
+component SkTwoApi
+import SkApA.{f, sh, pr, ob, ar}
+import SkApB.{f, sh, pr, ob, ar}
+export Executable
+
+(* Types of this component with the names of the apis' types, and of the other kind. *)
+trait Dot
+  nm(): String
+end
+object Shape extends Dot
+  nm(): String = "own"
+end
+trait Mark end
+
+show(x: Any): String = typecase x of
+    n: ZZ32 => "" || n
+    s: String => s
+    d: Dot => d.nm()
+    else => "?"
+  end
+any(x: Any): Any = x
+run(): () = do
+    println(f(any(3)).name() || f(any("s")).name() || f(4).name())
+    println(sh(any(3)).name() || sh(any("s")).name() || sh(any(Shape)).name())
+    (a, b) = pr(any(3)); (c, d) = pr(any("t")); (e, g) = pr(any(Shape))
+    println(a.name() || show(b) || c.name() || show(d) || e.name() || show(g))
+    (a1, b1) = ob(any(3)); (c1, d1) = ob(any("t"))
+    println(a1.name() || show(b1) || c1.name() || show(d1))
+    println(ar(any(3))(1).name() || ar(any("s"))(2).name() || ar(any(Shape))(3).name())
+    h = sh
+    println(h(any(5)).name())
+    println("PASS")
+  end
+end

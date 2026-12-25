@@ -809,14 +809,7 @@ public final class TreeCheck extends NodeDepthFirstVisitor_void {
     @Override
     public void forAsIfExprOnly(AsIfExpr that) {
         same("AsIfExpr", that, typeOf(that), usable(that.getAnnType()));
-        if (!lastOfUnion(that)) below("AsIfExpr.value", that, typeOf(that.getExpr()), usable(that.getAnnType()));
-    }
-
-    /* The coercion of a value of a union type reads the value at the union's last type where it is of no other
-     * (CoercionDesugarer.desugarUnionCoercion). Every ascription of the program is asked after the type check. */
-    private boolean lastOfUnion(AsIfExpr that) {
-        Type t = typeOf(that.getExpr());
-        return stage == Stage.DESUGARED && t instanceof UnionType && ((UnionType) t).getElements().contains(that.getAnnType());
+        below("AsIfExpr.value", that, typeOf(that.getExpr()), usable(that.getAnnType()));
     }
 
     @Override public void forAtomicExprOnly(AtomicExpr that) { passed("AtomicExpr", that, typeOf(that.getExpr())); }
@@ -826,8 +819,9 @@ public final class TreeCheck extends NodeDepthFirstVisitor_void {
     @Override
     public void forBooleanLiteralExprOnly(BooleanLiteralExpr that) { same("BooleanLiteralExpr", that, typeOf(that), Types.BOOLEAN); }
 
-    /* A tuple is made at its own type, and each part is cast to the element that takes it (CodeGen.forTupleExpr). So a
-     * written tuple among the results of a join has the join's type, which may lie above its parts' (Functionals.joinInto). */
+    /* A tuple is made at a type above its parts', and each part is converted into the element that takes it
+     * (CodeGen.pushTuple). So a written tuple can have the type of the join that it is a result of (Functionals.joinInto),
+     * and a tuple whose elements were coerced one by one the type coerced to (CoercionDesugarer.desugarTupleCoercion). */
     @Override
     public void forTupleExprOnly(TupleExpr that) {
         if (that.getVarargs().isSome() || !that.getKeywords().isEmpty()) return;

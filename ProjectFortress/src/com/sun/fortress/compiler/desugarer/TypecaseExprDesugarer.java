@@ -11,21 +11,17 @@
 
 package com.sun.fortress.compiler.desugarer;
 
-import java.util.ArrayList;
 import java.util.List;
 
-import com.sun.fortress.Shell;
 import com.sun.fortress.nodes.Block;
 import com.sun.fortress.nodes.TypecaseClause;
 import com.sun.fortress.nodes.Typecase;
 import com.sun.fortress.nodes.Expr;
-import com.sun.fortress.nodes.Throw;
+import com.sun.fortress.nodes.ExprInfo;
 import com.sun.fortress.nodes.Node;
 import com.sun.fortress.nodes.NodeUpdateVisitor;
 import com.sun.fortress.nodes_util.ExprFactory;
 import com.sun.fortress.nodes_util.NodeFactory;
-import com.sun.fortress.scala_src.typechecker.STypeChecker;
-import com.sun.fortress.compiler.WellKnownNames;
 
 import edu.rice.cs.plt.tuple.Option;
 
@@ -37,17 +33,13 @@ public class TypecaseExprDesugarer extends NodeUpdateVisitor {
     public TypecaseExprDesugarer() {}
     
 
+    /* A typecase without an else clause gets one that throws, also where the typecase stands in another. */
     @Override
-    public Node forTypecase(Typecase x) {
-    	    	
-    	if (x.getElseClause().isSome()) {return x;}
-    	else {
-    		Expr e = ExprFactory.makeThrow(NodeFactory.desugarerSpan, "MatchFailure");
-    		Block b = ExprFactory.makeBlock(e);
-    		Option<Block> o = Option.some(b);
-    		return new Typecase(x.getInfo(),x.getBindExpr(),x.getClauses(),o);    		
-    	}
-	
-}
-	
+    public Node forTypecaseOnly(Typecase x, ExprInfo info, Expr bindExpr, List<TypecaseClause> clauses,
+                                Option<Block> elseClause) {
+        if (elseClause.isNone())
+            elseClause = Option.some(ExprFactory.makeBlock(ExprFactory.makeThrow(NodeFactory.desugarerSpan, "MatchFailure")));
+        return super.forTypecaseOnly(x, info, bindExpr, clauses, elseClause);
+    }
+
 }

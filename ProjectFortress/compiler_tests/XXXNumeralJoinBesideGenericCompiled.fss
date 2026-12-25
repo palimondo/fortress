@@ -1,0 +1,23 @@
+(* An if of numerals chooses the generic declaration that takes it, as one numeral does (conversions-coercions.tex, section "Coercion Resolution": a declaration with static parameters is applicable when some instance of it is). *)
+component XXXNumeralJoinBesideGenericCompiled
+export Executable
+
+object Holder[\T\](v: T) end
+
+bounded[\T extends ZZ64\](x: T): String = "generic"
+bounded(x: Any): String = "any"
+held[\T\](h: Holder[\T\], x: T): String = "generic"
+held(h: Any, x: Any): String = "any"
+
+run(): () = do
+    println("REACHED")
+    k: ZZ32 = 1
+    w: ZZ64 = 2
+    assert(bounded(1), "generic", "a numeral at a bounded static parameter")
+    assert(held(Holder[\ZZ64\](w), 1), "generic", "a numeral at a static parameter that another argument fixes")
+    assert(bounded(if k = 1 then 1 else 2 end), "generic", "an if of numerals at a bounded static parameter")
+    assert(held(Holder[\ZZ64\](w), if k = 1 then 1 else 2 end), "generic", "the same where another argument fixes the static parameter")
+    println("PASS")
+  end
+
+end

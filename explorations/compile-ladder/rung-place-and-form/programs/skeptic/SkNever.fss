@@ -1,0 +1,91 @@
+(* A call that never returns, at every place that takes a value. One line names the argument that throws first, which the language leaves open. The compiled path prints what walk prints. *)
+component SkNever
+export Executable
+
+object Boom(n: ZZ32) extends UncheckedException end
+die(n: ZZ32) = throw Boom(n)
+trait T0
+  dead(n: ZZ32) = throw Boom(n)
+  live(n: ZZ32): ZZ32
+end
+object O0(var f: ZZ32) extends T0
+  live(n: ZZ32): ZZ32 = n
+  gdie[\S\](s: S, n: ZZ32) = throw Boom(n)
+end
+object Gob[\T\](v: T)
+  dead(n: ZZ32) = throw Boom(n)
+  m(x: T, n: ZZ32): T = self.dead(n)
+end
+gd[\T\](x: T, n: ZZ32) = throw Boom(n)
+ov(x: ZZ32): ZZ32 = x
+ov(x: String) = throw Boom(8)
+ov(x: Any): Any = x
+two(a: ZZ32, b: ZZ32): ZZ32 = a + b
+sh(p: (ZZ32, String)): String = "p"
+catchIt(f: () -> Any): String = try
+    v = f()
+    typecase v of
+      n: ZZ32 => "n" || n
+      s: String => s
+      else => "val"
+    end
+  catch e Boom => "b" || e.n end
+unitv(): () = ()
+tst(f: () -> Any): () = println(catchIt(f))
+
+run(): () = do
+    o = O0(5)
+    g = Gob[\String\]("s")
+    tst(fn (): Any => o.dead(1))
+    tst(fn (): Any => two(1, o.dead(2)))
+    tst(fn (): Any => two(o.dead(3), 1))
+    tst(fn (): Any => o.gdie[\String\]("a", 4))
+    tst(fn (): Any => o.live(o.gdie[\String\]("a", 5)))
+    tst(fn (): Any => g.m("x", 6))
+    tst(fn (): Any => if die(7) then 1 else 2 end)
+    tst(fn (): Any => ov("x"))
+    tst(fn (): Any => ov(3))
+    tst(fn (): Any => two(1, ov("y")))
+    tst(fn (): Any => sh(o.dead(9)))
+    tst(fn (): Any => sh((o.dead(10), "a")))
+    tst(fn (): Any => typecase o.dead(11) of
+      n: ZZ32 => 1
+      else => 2
+    end)
+    tst(fn (): Any => do o.f := o.dead(12); 1 end)
+    tst(fn (): Any => do var x: ZZ32 = 3; x := die(13); x end)
+    tst(fn (): Any => do x: ZZ32 = die(14); x end)
+    tst(fn (): Any => do (x: ZZ32, y: String) = die(15); y end)
+    tst(fn (): Any => do (x: ZZ32, y: String) = (3, die(16)); y end)
+    tst(fn (): Any => throw die(17))
+    tst(fn (): Any => label q exit q with die(18) end q)
+    tst(fn (): Any => label q die(19) end q)
+    tst(fn (): Any => try die(20) finally o.f := 6 end)
+    tst(fn (): Any => try 1 finally die(21) end)
+    tst(fn (): Any => two(1, try die(22) finally o.f := 6 end))
+    tst(fn (): Any => try die(23) catch e Boom => die(e.n + 1) end)
+    tst(fn (): Any => two(3, try die(24) catch e Boom => die(e.n + 1) finally o.f := 6 end))
+    tst(fn (): Any => atomic do die(26) end)
+    tst(fn (): Any => two(1, atomic do die(27) end))
+    tst(fn (): Any => do while die(28) do unitv() end; 1 end)
+    tst(fn (): Any => do while true do die(29) end; 1 end)
+    tst(fn (): Any => do die(30) also do unitv() end)
+    tst(fn (): Any => do unitv() also do die(31) end)
+    tst(fn (): Any => die(32) || "a")
+    tst(fn (): Any => gd[\ZZ32\](1, 34))
+    tst(fn (): Any => two(gd[\ZZ32\](1, 35), 4))
+    tst(fn (): Any => (if o.f = 6 then die(36) else 3 end) + 4)
+    tst(fn (): Any => if o.f = 6 then die(37) else die(38) end)
+    tst(fn (): Any => two(1, if o.f = 6 then die(39) else die(40) end))
+    tst(fn (): Any => two(1, typecase ov(o) of
+      n: ZZ32 => die(41)
+      else => die(42)
+    end))
+    tst(fn (): Any => die(43) asif ZZ32)
+    tst(fn (): Any => two(1, die(44) asif ZZ32))
+    tst(fn (): Any => do h(x: ZZ32) = die(x); two(h(45), h(46)) end)
+    tst(fn (): Any => O0(die(47)))
+    tst(fn (): Any => O0(o.dead(48)).live(1))
+    println("PASS")
+  end
+end

@@ -1,0 +1,13 @@
+(* A type assumption at a type that the expression's type does not lie below, but converts into, is a static error (type-annotation.tex, section "Type Assumption"): the type of the subexpression must be a subtype of the given type. *)
+component XXXAssumptionConvertsNumber
+export Executable
+
+kind(x: ZZ32): String = "ZZ32"
+kind(x: ZZ64): String = "ZZ64"
+
+run(): () = do
+    k: ZZ32 = 3
+    println(kind(k asif ZZ64))
+  end
+
+end

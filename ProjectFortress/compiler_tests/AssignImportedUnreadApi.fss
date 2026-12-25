@@ -1,0 +1,5 @@
+component AssignImportedUnreadApi
+export AssignImportedUnreadApi
+var tally: ZZ32 = 1
+readTally(): ZZ32 = tally
+end

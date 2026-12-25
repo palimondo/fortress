@@ -1,0 +1,110 @@
+(* A try, a label or an atomic block beside a value that waits, in every place that evaluates two things. Three lines hold values that the order of the arguments decides, which the language leaves open. The compiled path prints what walk prints. *)
+component SkWait
+export Executable
+
+object Boom(code: ZZ32) extends CheckedException end
+boomVal(k: ZZ32): ZZ32 = if k > 0 then throw Boom(k) else k end
+c(k: ZZ32): ZZ32 = try boomVal(k) catch e Boom => e.code end
+two(a: ZZ32, b: ZZ32): ZZ32 = 10 a + b
+three(a: ZZ32, b: ZZ32, d: ZZ32): ZZ32 = 100 a + 10 b + d
+six(a: ZZ32, b: ZZ32, d: ZZ32, e: ZZ32, f: ZZ32, g: ZZ32): String = "" || a || b || d || e || f || g
+
+trait Named
+  name(): String
+  dm(b: ZZ32): String = "dm" || b
+  fm(self, b: ZZ32): String = self.name() || b
+  fr(b: ZZ32, self): String = "" || b || self.name()
+end
+object Nm(n: ZZ32, m: ZZ32) extends Named
+  name(): String = "nm" || n || m
+end
+object GenBox[\T\](v: T)
+  put(b: ZZ32, w: T): T = if b > 5 then w else v end
+  pick[\S\](s: S, b: ZZ32, w: T): T = if b > 5 then w else v end
+  opr[i: ZZ32]: T = v
+end
+object Cnt(var n: ZZ32)
+  add(k: ZZ32): () = do n := n + (try boomVal(k) catch e Boom => e.code end) end
+  twice(k: ZZ32): ZZ32 = do self.add(k); two(self.n, try boomVal(k) catch e Boom => e.code finally self.add(k) end) end
+end
+var log: ZZ32 = 0
+mark(k: ZZ32): ZZ32 = do log := 10 log + k; k end
+
+viaBound[\T extends Named\](t: T, k: ZZ32): String = fm(t, try boomVal(k) catch e Boom => e.code end) || fr(try boomVal(k) catch e Boom => e.code end, t)
+gen2[\T\](a: T, f: (T, ZZ32) -> T, k: ZZ32): T = f(a, label l exit l with k end l)
+
+exitOuter(k: ZZ32): ZZ32 = three(1, label out
+    two(2, if k > 0 then exit out with 5 else 3 end)
+  end out, 4)
+exitThroughFinally(k: ZZ32): ZZ32 = two(mark(1), label out
+    two(mark(2), try if k > 0 then exit out with mark(3) else mark(4) end finally z = mark(5) end)
+  end out)
+deep(k: ZZ32): ZZ32 = three(k, label a
+    three(k, try label b
+        three(k, atomic do if k > 1 then exit a with 7 end; if k > 0 then exit b with 8 end; 9 end, 1)
+      end b catch e Boom => 0 end, 2)
+  end a, 3)
+arms(k: ZZ32): ZZ32 = three(k, do
+    var a: ZZ32 = 0
+    var b: ZZ32 = 0
+    do a := try boomVal(k) catch e Boom => e.code + 1 end also do b := atomic do k + 2 end also do z = two(k, c(k)) end
+    two(a, b)
+  end, try boomVal(k) catch e Boom => e.code end)
+whiles(k: ZZ32): ZZ32 = two(k, do
+    var i: ZZ32 = 0
+    while (try boomVal(i - 3) + 1 catch e Boom => 9 end) < 1 do i := two(0, i + (try boomVal(1) catch e Boom => e.code end)) end
+    i
+  end)
+letfn(k: ZZ32): ZZ32 = three(k, do
+    g(x: ZZ32): ZZ32 = if x > 3 then x else g(x + (try boomVal(1) catch e Boom => e.code end)) end
+    g(try boomVal(k) catch e Boom => e.code end)
+  end, try boomVal(k) catch e Boom => e.code end)
+thrown(k: ZZ32): ZZ32 = two(k, try throw Boom(two(k, try boomVal(k + 1) catch e Boom => e.code end)) catch e Boom => e.code finally throw Boom(two(1, c(1))) end)
+inFinally(k: ZZ32): ZZ32 = two(k, try k finally z = two(k, try boomVal(k) catch e Boom => mark(e.code) end) end)
+caseIn(k: ZZ32, x: Any): String = "x" || (typecase x of
+    (a: ZZ32, b: String) => b || "" || (try boomVal(a) catch e Boom => e.code end)
+    n: ZZ32 => "" || (try boomVal(n) catch e Boom => e.code end)
+    else => (label l exit l with "none" end l)
+  end) || (try "" || boomVal(k) catch e Boom => "c" || e.code end)
+selector(k: ZZ32): String = "s" || (typecase (try (boomVal(k), "a") catch e Boom => ("b", e.code) end) of
+    (a: ZZ32, b: String) => "one"
+    (a: String, b: ZZ32) => a || (try boomVal(b) catch e Boom => e.code + 1 end)
+    else => "other"
+  end)
+asifs(x: Nm, k: ZZ32): String = "z" || (x asif Named).dm(try boomVal(k) catch e Boom => e.code end)
+
+run(): () = do
+    k: ZZ32 = 1
+    println(six(c(1), try boomVal(2) catch e Boom => e.code end, c(3), atomic do 4 end, label q exit q with 5 end q, try 6 finally log := 0 end))
+    nm = Nm(try boomVal(k) catch e Boom => e.code end, try boomVal(2) catch e Boom => e.code end)
+    println(nm.name())
+    println(viaBound[\Nm\](nm, 3))
+    bx = GenBox[\(ZZ32, String)\]((1, "one"))
+    (a, b) = bx.put(try boomVal(7) catch e Boom => e.code end, (2, try "two" finally log := 0 end))
+    println(b || a)
+    (a1, b1) = bx.pick[\String\]("s", try boomVal(7) catch e Boom => e.code end, (2, try "three" finally log := 0 end))
+    println(b1 || a1)
+    (a2, b2) = bx[try boomVal(7) catch e Boom => e.code end]
+    println(b2 || a2)
+    println(gen2[\String\]("g", fn (s: String, n: ZZ32): String => s || n, 4))
+    (g1, g2) = gen2[\(ZZ32, ZZ32)\]((1, 2), fn (s: (ZZ32, ZZ32), n: ZZ32): (ZZ32, ZZ32) => (n, n), 4)
+    println(two(g1, g2))
+    ct = Cnt(1)
+    println(ct.twice(3))
+    println(ct.n)
+    println(exitOuter(1)); println(exitOuter(0))
+    log := 0
+    println(exitThroughFinally(1)); println(log); log := 0
+    println(exitThroughFinally(0)); println(log); log := 0
+    println(deep(0)); println(deep(1)); println(deep(2))
+    println(arms(1)); println(arms(0))
+    println(whiles(2))
+    println(letfn(1))
+    println(try thrown(1) catch e Boom => 0 - e.code end)
+    println(inFinally(3)); println(log)
+    println(caseIn(1, (3, "b")) || caseIn(0, 4) || caseIn(2, true))
+    println(selector(1) || selector(0))
+    println(asifs(nm, 2))
+    println("PASS")
+  end
+end

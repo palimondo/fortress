@@ -1,0 +1,84 @@
+(* Names with types bound to tuples of unlike branches, at the top level, as fields of a generic object and in a generic function; the patterns of a typecase. The compiled path prints what walk prints. *)
+component SkTup
+export Executable
+
+trait Shape
+  name(): String
+end
+object Square(n: ZZ32) extends Shape
+  name(): String = "sq" || n
+end
+object Circle extends Shape
+  name(): String = "circle"
+end
+object Boom(code: ZZ32) extends CheckedException end
+cond(k: ZZ32): Boolean = k > 0
+show(x: Any): String = typecase x of
+    n: ZZ32 => "" || n
+    m: ZZ64 => "L" || m
+    s: String => s
+    c: Shape => c.name()
+    b: Boolean => "" || b
+    (p: Any, q: Any) => "(" || show(p) || "," || show(q) || ")"
+    f: (ZZ32 -> Any) => "f" || show(f(3))
+    else => "?"
+  end
+over(x: ZZ32): ZZ32 = x + 40
+over(x: String): String = x || "?"
+over(x: Any): Any = "other"
+
+(t1, w1) = (1, "wild")
+(t2: Shape, w2: Any) = if cond(1) then (Square(2), 1) else (Circle, "x") end
+(t3: ZZ32 -> Any, t4: (Any, Shape)) = if cond(0) then ((fn (x: ZZ32): Any => "no"), ("a", Circle)) else ((fn (x: Any): ZZ32 => 9), (1, Square(3))) end
+(t5: ZZ64, t6: Any) = if cond(1) then (5, 6) else (7, "b") end
+(t7: ZZ32 -> ZZ32, t8: Any) = (over, 5)
+(t9: Any, t10: Any, t11: Shape) = try (if cond(1) then throw Boom(3) else (1, 2, Circle) end) catch e Boom => ("a", e.code, Square(e.code)) end
+
+object Fld[\T\](k: ZZ32, v: T)
+  (f1: Shape, f2: Any) = if k > 1 then (Square(k), v) else (Circle, (v, k)) end
+  (f3: T, f4: Any) = label out do if k > 1 then exit out with (v, "e") end
+     (v, k) end end out
+  (f5: ZZ32 -> Any, f6: ZZ32 -> ZZ32) = (fn (x: Any): T => v, over)
+  (f7, w7) = (k, k + 1)
+  all(): String = show(self.f1) || show(self.f2) || show(self.f3) || show(self.f4) || show(self.f5) || show(self.f6) || show(self.f7)
+end
+
+gen[\T\](k: ZZ32, v: T, w: T): String = do
+    (a: T, b: Any) = if k > 1 then (v, k) else (w, "w") end
+    (c: Any, d: T) = try (if k > 1 then throw Boom(k) else (k, w) end) catch e Boom => ("caught", v) end
+    (e: (T, Any), wx: Any) = typecase (c, d) of
+        (n: ZZ32, t: T) => ((t, n), 1)
+        else => ((v, "else"), "2")
+      end
+    var g: Any = 0
+    var h: T = v
+    (g, h) := (k, w)
+    show(a) || show(b) || show(c) || show(d) || show(e) || show(g) || show(h)
+  end
+
+pats(x: Any): String = typecase x of
+    (a: Shape, bc: (Any, Any), d: ZZ32) => "3" || a.name() || show(bc) || d
+    (ab: (Any, String), c: Shape) => "1" || show(ab) || c.name()
+    (a: Any, c: Any) => "2" || show(a) || show(c)
+    else => "none"
+  end
+numb(k: ZZ32, w: ZZ64): String = do
+    (a: ZZ64, b: Any) = if k > 1 then (k, 1) else (w, "s") end
+    (c: ZZ64, d: ZZ64) = if k > 1 then (k, 1) else (3, w) end
+    (e, f) = if k > 1 then (1, "x") else (2, "y") end
+    show(a) || show(b) || show(c) || show(d) || show(e) || f
+  end
+
+run(): () = do
+    println(show(t1) || t2.name() || show(t3) || show(t4) || show(t5) || show(t6) || show(t7) || show(t8))
+    println(show(t9) || show(t10) || show(t11))
+    println(Fld[\ZZ32\](1, 7).all()); println(Fld[\ZZ32\](2, 7).all())
+    println(Fld[\(ZZ32, String)\](1, (7, "p")).all()); println(Fld[\Shape\](2, Circle).all())
+    println(gen[\ZZ32\](1, 3, 4) || gen[\ZZ32\](2, 3, 4))
+    println(gen[\(ZZ32, String)\](1, (3, "x"), (4, "y")) || gen[\Shape\](2, Circle, Square(8)))
+    println(gen[\ZZ32 -> ZZ32\](1, fn (x: ZZ32): ZZ32 => x, fn (x: ZZ32): ZZ32 => 5 x) || gen[\ZZ32 -> ZZ32\](2, fn (x: ZZ32): ZZ32 => x, fn (x: ZZ32): ZZ32 => 5 x))
+    println(pats(((1, "b"), Square(1))) || pats((2, 3)) || pats((Circle, (1, "z"), 5)) || pats(5))
+    println(numb(1, 9) || numb(2, 9))
+    println("PASS")
+  end
+end

@@ -97,8 +97,14 @@ public final class Flatten {
         return Naming.makeMethodDesc(spread(name), Naming.descriptorTypes(desc).get(1));
     }
 
+    /** The descriptors of the JVM parameters of the method descriptor desc, mangled or not, in order. */
+    public static List<String> parameters(String desc) {
+        List<String> types = Naming.descriptorTypes(desc);
+        return types.subList(0, types.size() - 1);
+    }
+
     /** The number of JVM parameters of the method descriptor desc, mangled or not. */
     public static int parameterCount(String desc) {
-        return Naming.descriptorTypes(desc).size() - 1;
+        return parameters(desc).size();
     }
 }

@@ -1,0 +1,55 @@
+(* Arguments and elements that run in tasks, in the methods of a generic trait and of a self-typed one. The compiled path prints what walk prints. *)
+component SkFork4
+export Executable
+wk(): () = do var i: ZZ32 = 0; while i < 2 do i := i + 1 end end
+trait Shape
+  name(): String
+end
+object Square(n: ZZ32) extends Shape
+  name(): String = "sq" || n
+end
+show(x: Any): String = typecase x of
+    n: ZZ32 => "" || n
+    s: String => s
+    c: Shape => c.name()
+    (p: Any, q: Any) => "(" || show(p) || "," || show(q) || ")"
+    f: (ZZ32 -> Any) => "f" || show(f(3))
+    else => "?"
+  end
+cat(a: Any, b: Any): String = show(a) || show(b)
+snd[\T\](a: T, b: T): T = b
+trait Src[\T\]
+  get(): T
+  twice(): String = cat(do wk(); self.get() end, do wk(); self.get() end)
+  pair(k: ZZ32): (Src[\T\], T -> Any) = (do wk(); self end, do wk(); fn (x: T): Any => k end)
+  selfs(): Src[\T\] = snd[\Src[\T\]\](do wk(); self end, do wk(); self end)
+  tri(x: T): (T, (Any, T)) = (do wk(); x end, do wk(); (1, self.get()) end)
+end
+object Bx[\T\](v: T) extends Src[\T\]
+  get(): T = v
+  mine(): Src[\T\] = snd[\Src[\T\]\](do wk(); self end, do wk(); self end)
+  both(f: T -> Any): String = cat(do wk(); f(v) end, do wk(); f(self.get()) end)
+end
+trait Cmp[\T extends Cmp[\T\]\]
+  val(): ZZ32
+  opr MX(self, other: T): T = snd[\T\](do wk(); other end, do wk(); self end)
+  pick(o: T): (T, T) = (do wk(); o end, do wk(); if o.val() > 100 then o else self end end)
+end
+object Num(n: ZZ32) extends Cmp[\Num\]
+  val(): ZZ32 = n
+end
+use[\T\](s: Src[\T\], x: T): String = do
+    (o, f) = s.pair(4)
+    (a, b) = s.tri(x)
+    s.twice() || show(o.get()) || show(f(x)) || show(s.selfs().get()) || show(a) || show(b)
+  end
+run(): () = do
+    println(use[\ZZ32\](Bx[\ZZ32\](5), 6) || Bx[\ZZ32\](5).both(fn (x: ZZ32): ZZ32 => 10 x) || show(Bx[\ZZ32\](5).mine().get()))
+    println(use[\(ZZ32, String)\](Bx[\(ZZ32, String)\]((5, "a")), (6, "b")))
+    println(use[\Shape\](Bx[\Shape\](Square(5)), Square(6)))
+    println("" || (Num(1) MX Num(2)).val())
+    (a, b) = Num(3).pick(Num(4))
+    println("" || a.val() || b.val())
+    println("PASS")
+  end
+end
