@@ -3496,6 +3496,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     public void forTypecase(Typecase x) {
         Expr expr = x.getBindExpr();
         Type selector = exprType(expr);
+        // The expression's type, at which each arm leaves its value (forIf).
+        Type joined = x.getInfo().getExprType().unwrap(null);
         expr.accept(this);
         
         Label done = new Label();
@@ -3517,6 +3519,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 mv.visitInsn(POP);
                 c.getBody().accept(this);
             }
+            castResult(c.getBody(), joined);
             mv.visitJumpInsn(GOTO, done);
             mv.visitLabel(end);
          }
@@ -3524,6 +3527,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         if (x.getElseClause().isSome()) {
             mv.visitInsn(POP);
         	x.getElseClause().unwrap().accept(this);
+            castResult(x.getElseClause().unwrap(), joined);
             mv.visitJumpInsn(GOTO, done);
         }
 
@@ -9149,16 +9153,11 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * type that the JVM's verifier does not take at declared: self, where declared is a strict
      * subtype of self's trait; an intersection that holds self so, or of which no type lies
      * below the others, where declared is no interface, at which alone the verifier takes any
-     * value; and a union, a typecase's, which has its arms' types, where one of them is so.
+     * value.
      * A trait that lists a type at a where-clause variable gets no cast: there the checker's
      * type names a variable of its own, which no class has.
      */
     private boolean heldAboveDeclared(Type t, Type declared) {
-        if (t instanceof com.sun.fortress.nodes.UnionType) {
-            for (Type e : ((com.sun.fortress.nodes.UnionType) t).getElements())
-                if (heldAboveDeclared(e, declared)) return true;
-            return false;
-        }
         if (t instanceof IntersectionType) {
             for (Type e : ((IntersectionType) t).getElements())
                 if (e instanceof TraitSelfType && heldAboveDeclared(e, declared)) return true;

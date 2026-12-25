@@ -8,7 +8,8 @@ Three shadows, each one edit:
 
   DesugarPhase         tolerate a missing type-checker map, so DESUGAR can run
                        with TYPECHECK left out of the phase order (Desugarer
-                       passes the map on only to CaseExprDesugarer).
+                       passes the map on only to CaseExprDesugarer), and leave the
+                       tree check out in tolerant mode.
   CodeGenerationPhase  wrap the whole per-component body in try/catch, and print
                        the stack trace of whatever ends it.
   CodeGen              wrap the per-declaration loop of forComponent in
@@ -42,6 +43,10 @@ patch("compiler/phases/DesugarPhase.java", [(
             System.out.println("@@PROBE DesugarPhase: no type-checker map (TYPECHECK omitted); using an empty one");
         }
         Desugarer.ComponentResult componentDSR = Desugarer.desugarComponents(previous.components(), apiEnv, __tcs);"""
+), (
+"        if (!Shell.getTypeChecking()) return;",
+"        // PROBE: a tree of which the checker refused a part breaks TreeCheck's rules there.\n"
+"        if (!Shell.getTypeChecking() || Boolean.getBoolean(\"probe.tolerant\")) return;"
 )], "com/sun/fortress/compiler/phases/DesugarPhase.java")
 
 # ------------------------------------------------------------- TypeCheckPhase
