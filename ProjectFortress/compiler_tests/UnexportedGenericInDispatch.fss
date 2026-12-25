@@ -1,0 +1,18 @@
+(* A trait narrows a method that no api declares by a generic one and by a plain one more specific than that: an object of another component runs each by the argument. *)
+component UnexportedGenericInDispatch
+import UnexportedGenericInDispatchLib.{...}
+export Executable
+
+trait Other end
+object First extends Narrow end
+object Later extends { Other, Narrow } end
+
+all(x: Wide): String = ask(x, "s") || " " || ask(x, Apple) || " " || ask(x, Lemon)
+
+run(): () = do
+    assert(all(First), "plain generic narrowest", "the trait first")
+    assert(all(Later), "plain generic narrowest", "the trait later")
+    println("PASS")
+end
+
+end

@@ -2515,6 +2515,11 @@ members.get(0) + "\n" +
                 /* Two whose bounds alone differ have one template's name, and each a finder of its own. */
                 List<TaggedFunctionName> found = new ArrayList<TaggedFunctionName>(dispatchedToo);
                 found.add(principalMember);
+                /* The class beside a trait's interface holds the finders, and the interface none. */
+                boolean planned = !in_a_trait;
+                for (TaggedFunctionName f : found)
+                    planned |= cg.dispatchesAt(slot(f) + Naming.GENERIC_METHOD_FINDER_SUFFIX_IN_TRAIT, Entry.FINDER_SIGNATURE);
+                if (!planned) return;
                 String template = cg.generateGenericFunctionClass(entry(null), gmbm, cg.traitOrObjectName);
                 for (TaggedFunctionName f : found) {
                     overloadNames.take(entry(f.tagF, Entry.Place.METHOD).nameAtInstance());
