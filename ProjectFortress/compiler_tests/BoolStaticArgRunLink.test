@@ -1,2 +1,2 @@
-tests=XXXBoolStaticArgRun
+tests=BoolStaticArgRun
 link

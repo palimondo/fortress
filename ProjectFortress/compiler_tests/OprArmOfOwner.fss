@@ -1,5 +1,5 @@
 (* A call of an overloaded dotted method runs a generic declaration whose parameter type names the operator that is the static parameter of the object (trait-parameters.tex, section "Operator Parameters"). *)
-component XXXOprArmOfOwner
+component OprArmOfOwner
 export Executable
 
 trait Shape

@@ -1,4 +1,5 @@
-# The code generator makes the numeral's value in the component's static initializer, where the size b has no value; the expected failure turns red when the program runs.
+# The code generator makes the numeral's value in the component's static initializer, where the size b has no value, and five's instance at 3 looks for one of its own; the expected failure turns red when the program runs.
 tests=XXXNumeralAtSizeParameter
 run
-run_out_does_not_contain=REACHED
+run_out_contains=REACHED
+run_err_contains=java.lang.NoSuchFieldError

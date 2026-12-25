@@ -1,0 +1,19 @@
+(* A call dispatched over a declaration whose parameter type has a bool static argument runs it for a value of that type alone; overloading.tex, section "Overloading Resolution". *)
+component XXXBoolStaticArgDispatch
+export Executable
+
+trait Lamp end
+object Flag[\bool b\]() extends Lamp end
+
+pick(x: Lamp): ZZ32 = 0
+pick(x: Flag[\true\]): ZZ32 = 1
+
+lamp(x: Lamp): Lamp = x
+
+run(): () = do
+    assert(pick(lamp(Flag[\true\]())), 1, "at true")
+    assert(pick(lamp(Flag[\false\]())), 0, "at false")
+    println("PASS")
+  end
+
+end
