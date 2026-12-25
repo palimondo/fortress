@@ -1,0 +1,18 @@
+(* A case expression of a generic function whose clauses give values of two of its type parameters, one below the other (case.tex, section "Case Expressions"). *)
+component XXXCaseOfTypeParameters
+export Executable
+
+object Num(k: ZZ32) end
+
+pick[\T extends Object, U extends T\](n: ZZ32, t: T, u: U): T = case n of
+    3 => u
+    else => t
+  end
+
+run(): () = do
+    assert(pick[\Num, Num\](3, Num(1), Num(2)).k, 2, "the clause")
+    assert(pick[\Num, Num\](4, Num(1), Num(2)).k, 1, "the else clause")
+    println("PASS")
+  end
+
+end

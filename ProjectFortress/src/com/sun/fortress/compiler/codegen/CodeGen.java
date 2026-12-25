@@ -112,6 +112,7 @@ import com.sun.fortress.nodes.IntersectionType;
 import com.sun.fortress.nodes.KindOp;
 import com.sun.fortress.nodes.Lhs;
 import com.sun.fortress.nodes.LValue;
+import com.sun.fortress.nodes.LetExpr;
 import com.sun.fortress.nodes.LetFn;
 import com.sun.fortress.nodes.Link;
 import com.sun.fortress.nodes.LocalVarDecl;
@@ -3496,6 +3497,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     public void forTypecase(Typecase x) {
         Expr expr = x.getBindExpr();
         Type selector = exprType(expr);
+        // The expression's type, at which each arm leaves its value (forIf).
+        Type joined = x.getInfo().getExprType().unwrap(null);
         expr.accept(this);
         
         Label done = new Label();
@@ -3517,6 +3520,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 mv.visitInsn(POP);
                 c.getBody().accept(this);
             }
+            castResult(c.getBody(), joined);
             mv.visitJumpInsn(GOTO, done);
             mv.visitLabel(end);
          }
@@ -3524,6 +3528,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         if (x.getElseClause().isSome()) {
             mv.visitInsn(POP);
         	x.getElseClause().unwrap().accept(this);
+            castResult(x.getElseClause().unwrap(), joined);
             mv.visitJumpInsn(GOTO, done);
         }
 
@@ -9150,21 +9155,22 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * type that the JVM's verifier does not take at declared: self, where declared is a strict
      * subtype of self's trait; an intersection that holds self so, or of which no type lies
      * below the others, where declared is no interface, at which alone the verifier takes any
-     * value; and a union, a typecase's, which has its arms' types, where one of them is so.
+     * value.
      * A trait that lists a type at a where-clause variable gets no cast: there the checker's
      * type names a variable of its own, which no class has.
      */
     private boolean heldAboveDeclared(Type t, Type declared) {
-        if (t instanceof com.sun.fortress.nodes.UnionType) {
-            for (Type e : ((com.sun.fortress.nodes.UnionType) t).getElements())
-                if (heldAboveDeclared(e, declared)) return true;
-            return false;
-        }
         if (t instanceof IntersectionType) {
             for (Type e : ((IntersectionType) t).getElements())
                 if (e instanceof TraitSelfType && heldAboveDeclared(e, declared)) return true;
             return sanitizePossibleStupidIntersectionType(t) instanceof IntersectionType &&
                 !namesOpenedSize(declared) && !isInterface(declared);
+        }
+        // A conditional's, which has its arms' types: a value of any of them.
+        if (t instanceof com.sun.fortress.nodes.UnionType) {
+            for (Type e : ((com.sun.fortress.nodes.UnionType) t).getElements())
+                if (heldAboveDeclared(e, declared)) return true;
+            return false;
         }
         if (!(t instanceof TraitSelfType)) return false;
         TraitSelfType self_t = (TraitSelfType) t;
@@ -9219,9 +9225,35 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     /* Casts the value of the body of a function or a label, or of an arm of a conditional or a
        try, on the stack at the type of e, to the type declared for it, or of the whole expression. */
     private void castResult(Expr e, Type declared) {
-        castToTypeBelow(e, declared);
-        Option<Type> t = e.getInfo().getExprType();
+        Expr value = passedOn(e);
+        castToTypeBelow(value, declared);
+        Option<Type> t = leftAt(value);
         if (t.isSome()) castTupleElement(t.unwrap(), declared);
+    }
+
+    /* The type at which the code of e leaves its value.  A call leaves it at its function's range, which
+       lies below the call's own type where the function was ascribed a wider arrow type. */
+    private Option<Type> leftAt(Expr e) {
+        Option<Type> t = e.getInfo().getExprType();
+        if (t.isNone() || !(e instanceof _RewriteFnApp)) return t;
+        Type function = ((_RewriteFnApp) e).getFunction().getInfo().getExprType().unwrap(null);
+        if (!(function instanceof ArrowType) || !function.getInfo().getStaticParams().isEmpty()) return t;
+        Type range = ((ArrowType) function).getRange();
+        return typeAnalyzer.lteq(range, t.unwrap()) ? Option.some(range) : t;
+    }
+
+    /* The expression whose value e passes on, at whose type that value is on the stack.  The type of e can
+       lie above it, as where the value was ascribed one (TypeAscriptionDesugarer). */
+    private static Expr passedOn(Expr e) {
+        List<? extends Expr> parts = Collections.<Expr>emptyList();
+        if (e instanceof Block) parts = ((Block) e).getExprs();
+        else if (e instanceof Do && ((Do) e).getFronts().size() == 1) parts = ((Do) e).getFronts();
+        else if (e instanceof LetExpr) parts = Collections.singletonList(((LetExpr) e).getBody());
+        else if (e instanceof com.sun.fortress.nodes.AtomicExpr)
+            parts = Collections.singletonList(((com.sun.fortress.nodes.AtomicExpr) e).getExpr());
+        if (parts.isEmpty()) return e;
+        Expr value = passedOn(parts.get(parts.size() - 1));
+        return value.getInfo().getExprType().isSome() ? value : e;
     }
 
     /* Casts an element of a tuple, on the stack at the type from, to the type of the name of a

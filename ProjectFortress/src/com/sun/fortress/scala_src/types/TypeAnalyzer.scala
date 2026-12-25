@@ -153,8 +153,15 @@ class TypeAnalyzer(val traits: TraitTable, scope: KindEnv) extends BoundedLattic
 //                   t)
 //       pOr(pOr(pOr(ss.map(pSub(_, t))), specialTerm),
 //           pOr(Pairs.distinctPairsFrom(ss).map(tt => pExc(tt._1, tt._2)))) // The second constraint is the only time exclusion is called during subtype checking
-      pOr(pOr(ss.map(pSub(_, t))),
+      val parts = pOr(pOr(ss.map(pSub(_, t))),
           pOr(Pairs.distinctPairsFrom(ss).map(tt => pExc(tt._1, tt._2)))) // The second constraint is the only time exclusion is called during subtype checking
+      // An intersection is below a union also where it is below an intersection among the
+      // union's members, though no conjunct of it is.
+      t match {
+        case SUnionType(_, ts) if ts.exists(_.isInstanceOf[IntersectionType]) =>
+          pOr(parts, pOr(ts.filter(_.isInstanceOf[IntersectionType]).map(pSub(x, _))))
+        case _ => parts
+      }
     }
     // Union types
     case (SUnionType(_,ss), t) =>

@@ -1,0 +1,15 @@
+(* An ascribed expression can be ascribed a supertype of its type (type-annotation.tex, section "Type Ascription"). *)
+component XXXAscriptionInAscription
+export Executable
+
+run(): () = do
+    x: ZZ32 = 3
+    y: Object = (x typed ZZ32) typed Object
+    assert(typecase y of
+        n: ZZ32 => n
+        else => 0
+      end, 3, "the value of both ascriptions")
+    println("PASS")
+  end
+
+end

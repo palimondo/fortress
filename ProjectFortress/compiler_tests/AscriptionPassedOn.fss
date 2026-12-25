@@ -1,0 +1,41 @@
+(* An atomic expression has the type that its expression is ascribed or that the results of a join have together, above that of the value, and a function that is ascribed a wider arrow type is called at it (type-annotation.tex, section "Type Ascription": the static type of the expression is the ascribed type). *)
+component AscriptionPassedOn
+export Executable
+
+trait Shape
+    name(): String
+end
+object Disc extends Shape
+    name(): String = "disc"
+end
+
+one(x: Any): ZZ32 = 1
+shape(d: Disc): Shape = atomic (d typed Shape)
+
+text(o: Any): String = typecase o of
+    n: ZZ32 => n.asString
+    s: String => s
+    else => "?"
+  end
+
+joined(n: ZZ32, x: Any, way: ZZ32): Any = do
+    y = if way = 1 then atomic n else (if way = 2 then x else 1 end) end
+    y
+  end
+
+run(): () = do
+    n: ZZ32 = 3
+    a = atomic (n typed Any)
+    assert(text(a), "3", "an atomic expression of an ascribed number")
+    assert(shape(Disc).name(), "disc", "an atomic expression of an ascribed object")
+    assert(text((one typed (ZZ32 -> Any))(n)), "1", "a call of an ascribed function")
+    v: Any -> ZZ32 = one
+    assert(text((v typed (ZZ32 -> Any))(n)), "1", "a call of an ascribed variable")
+    assert(text(((fn (x: Any): ZZ32 => 5) typed (ZZ32 -> Any))(n)), "5", "a call of an ascribed function expression")
+    assert(text(joined(n, "x", 1)), "3", "an atomic expression in a join with a numeral")
+    assert(text(joined(n, "x", 2)), "x", "the wider value of the join")
+    assert(text(joined(n, "x", 3)), "1", "the numeral of the join")
+    println("PASS")
+  end
+
+end

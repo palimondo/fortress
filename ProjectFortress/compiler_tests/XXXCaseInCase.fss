@@ -1,0 +1,28 @@
+(* A case expression can be a clause, the else clause or the condition of another (case.tex, section "Case Expressions"). *)
+component XXXCaseInCase
+export Executable
+
+inner(x: ZZ32): ZZ32 = case x of
+    1 => case x + 1 of
+        2 => 10
+        else => 11
+      end
+    2 => 2
+    else => case (case x of
+          3 => 4
+          else => 5
+        end) of
+        4 => 12
+        else => 13
+      end
+  end
+
+run(): () = do
+    assert(inner(1), 10, "a case in a clause")
+    assert(inner(2), 2, "the clause beside it")
+    assert(inner(3), 12, "a case as the condition of one in the else clause")
+    assert(inner(4), 13, "the else clause of both")
+    println("PASS")
+  end
+
+end
