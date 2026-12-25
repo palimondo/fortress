@@ -3,8 +3,9 @@ package com.sun.fortress.compiler.runtimeValues;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * The run-time descriptor of a nat or int static argument.  One exists per
- * number, made by {@link #of} from the number's text; the name begins with
+ * The run-time descriptor of a static argument that is no type: a nat or an int, or
+ * an operator that a dispatch hands on to a generic method.  One exists per
+ * number or operator, made by {@link #of} from its text; the name begins with
  * "RTTI" so that the instantiating class loader leaves it to the system loader.
  */
 public final class RTTIsize extends RTTI {

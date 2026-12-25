@@ -61,6 +61,7 @@ import com.sun.fortress.nodes.IntRef;
 import com.sun.fortress.nodes.IntersectionType;
 import com.sun.fortress.nodes.KindType;
 import com.sun.fortress.nodes.KindInt;
+import com.sun.fortress.nodes.KindOp;
 import com.sun.fortress.nodes.KindNat;
 import com.sun.fortress.nodes.NamedType;
 import com.sun.fortress.nodes.Op;
@@ -1184,7 +1185,7 @@ members.get(0) + "\n" +
                 // has to be a declared method
                 Method dm = (Method) eff;
                 if (dm.traitStaticParameters().size() > 0) {
-                    TraitType tt = NodeFactory.makeTraitTypeFromParams(declaringTrait(dm), dm.traitStaticParameters());
+                    TraitType tt = atItsOperators(dm, NodeFactory.makeTraitTypeFromParams(declaringTrait(dm), dm.traitStaticParameters()));
                     x = makeTypeStructure(tt, spmap,
                                           variance, storeAtIndex,
                                           staticParams,
@@ -1278,7 +1279,7 @@ members.get(0) + "\n" +
      * principal member; else null.  An arm takes it where none of its parameters' types names
      * sp, so that no argument tells it.
      */
-    private StaticArg calledWith(TaggedFunctionName f, StaticParam sp) {
+    protected StaticArg calledWith(TaggedFunctionName f, StaticParam sp) {
         List<StaticParam> called = templateStaticParams();
         int own = ownStaticParams(f), place = f.tagF.staticParameters().indexOf(sp) - firstOwnStaticParam();
         return called != null && called.size() == own && 0 <= place && place < own && sp.getKind().equals(called.get(place).getKind())
@@ -1296,6 +1297,11 @@ members.get(0) + "\n" +
     /* The name of the type that declares the generic method whose closure f is, as this component names it. */
     protected Id declaringTrait(Method f) {
         return NodeFactory.makeId(f.declaringApi(), f.declaringTrait());
+    }
+
+    /* The type tt, which declares the generic method whose closure f is, with its operator arguments as this component's type has them. */
+    protected TraitType atItsOperators(Method f, TraitType tt) {
+        return tt;
     }
 
     public boolean hasPrincipalMember() {
@@ -2385,8 +2391,8 @@ members.get(0) + "\n" +
         final Entry.Call call;
         final ClassNameBundle cnb;
         final CodeGen cg;
-        /* The declaring traits of the inherited methods that generateCall calls as closures (getFunctionToCall). */
-        private final Map<Functional, Id> declaringTraits = new java.util.IdentityHashMap<Functional, Id>();
+        /* The inherited methods that generateCall calls as closures (getFunctionToCall). */
+        private final Map<Functional, ClassPlan.Member> inheritedClosures = new java.util.IdentityHashMap<Functional, ClassPlan.Member>();
         
         ForTraitOrObject(
                 final APIName apiname, IdOrOpOrAnonymousName name,
@@ -2488,6 +2494,12 @@ members.get(0) + "\n" +
                            cnb.stemClassName + Naming.UP_INDEX + NodeUtil.nameSuffixString(name));
         }
 
+        /** The name of the finder of the generic method f in this trait or object. */
+        private String slot(TaggedFunctionName f) {
+            ClassPlan.Member inherited = cg.inheritedMember(f.tagF);
+            return inherited == null ? entry(f.tagF, Entry.Place.METHOD).name : inherited.methodName();
+        }
+
         /** A dispatch method for a set without a principal member too, at the join of its members' signatures. */
         @Override
         protected void generateAnOverloadDefinitionInner(CodeGenClassWriter cv) {
@@ -2500,14 +2512,13 @@ members.get(0) + "\n" +
                     }
                 };
                 boolean in_a_trait = call == Entry.Call.INTERFACE;
-                String template = cg.generateGenericFunctionClass(entry(null), gmbm, cg.traitOrObjectName);
                 /* Two whose bounds alone differ have one template's name, and each a finder of its own. */
                 List<TaggedFunctionName> found = new ArrayList<TaggedFunctionName>(dispatchedToo);
                 found.add(principalMember);
+                String template = cg.generateGenericFunctionClass(entry(null), gmbm, cg.traitOrObjectName);
                 for (TaggedFunctionName f : found) {
-                    Entry finder = entry(f.tagF, Entry.Place.METHOD);
-                    overloadNames.take(finder.nameAtInstance());
-                    cg.generateGenericMethodClosureFinder(finder.name, Naming.cacheTableName(finder.name), template,
+                    overloadNames.take(entry(f.tagF, Entry.Place.METHOD).nameAtInstance());
+                    cg.generateGenericMethodClosureFinder(slot(f), Naming.cacheTableName(slot(f)), template,
                             in_a_trait ? cg.traitOrObjectName + NamingCzar.springBoard : cg.traitOrObjectName, in_a_trait);
                 }
             } else if (cg.dispatchesAt(NodeUtil.nameSuffixString(name), getSignature(selfIndex))) {
@@ -2575,7 +2586,34 @@ members.get(0) + "\n" +
 
         @Override
         protected Id declaringTrait(Method f) {
-            return declaringTraits.containsKey(f) ? declaringTraits.get(f) : super.declaringTrait(f);
+            return inheritedClosures.containsKey(f) ? inheritedClosures.get(f).declaringTrait() : super.declaringTrait(f);
+        }
+
+        /*
+         * The operator that the declaring type's parameter sp is in this trait or object, else
+         * null.  No run-time descriptor of the receiver holds it, but the class knows it.
+         */
+        private StaticArg operator(Functional closure, StaticParam sp) {
+            int place = ((HasTraitStaticParameters) closure).traitStaticParameters().indexOf(sp);
+            if (place < 0 || !(sp.getKind() instanceof KindOp)) return null;
+            ClassPlan.Member inherited = inheritedClosures.get(closure);
+            return inherited == null ? STypesUtil.staticParamToArg(sp) : inherited.declaringArgs().get(place);
+        }
+
+        @Override
+        protected StaticArg calledWith(TaggedFunctionName f, StaticParam sp) {
+            StaticArg operator = operator(f.tagF, sp);
+            return operator != null ? operator : super.calledWith(f, sp);
+        }
+
+        @Override
+        protected TraitType atItsOperators(Method f, TraitType tt) {
+            List<StaticArg> args = new ArrayList<StaticArg>();
+            for (StaticParam sp : f.traitStaticParameters()) {
+                StaticArg operator = operator(f, sp);
+                args.add(operator != null ? operator : tt.getArgs().get(args.size()));
+            }
+            return NodeFactory.makeTraitType(tt.getName(), args);
         }
 
         /**
@@ -2600,7 +2638,7 @@ members.get(0) + "\n" +
                 Functional closure = declared instanceof FunctionalMethod ? new DeclaredMethod(d, (FunctionalMethod) declared)
                                                                           : new DeclaredMethod(d, (DeclaredMethod) declared);
                 if (inherited == null) return new TaggedFunctionName(f.tagA, closure);
-                declaringTraits.put(closure, inherited.declaringTrait());
+                inheritedClosures.put(closure, inherited);
                 return new TaggedFunctionName(inherited.declaringApi(), closure);
             } else
                 return f;

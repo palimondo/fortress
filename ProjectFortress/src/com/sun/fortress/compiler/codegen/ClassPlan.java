@@ -252,11 +252,13 @@ public final class ClassPlan {
          * place at which the plan asks that. */
 
         private String methodName;
-        /** The name of the method by which a caller reaches it. */
+        /** The name of the method by which a caller reaches it: one that an operator parameter names has the operator's at the instance. */
         public String methodName() {
-            if (methodName == null)
-                methodName = generic() ? NamingCzar.genericMethodName(new FnNameInfo(functional, api), self, api)
-                                       : Naming.fmDottedName(NamingCzar.idOrOpToString((IdOrOp) functional.name()), self);
+            if (methodName == null) {
+                IdOrOp name = (IdOrOp) instance.replaceIn(functional.name());
+                methodName = generic() ? NamingCzar.genericMethodName(name, new FnNameInfo(functional, api), self, api)
+                                       : Naming.fmDottedName(NamingCzar.idOrOpToString(name), self);
+            }
             return methodName;
         }
 
@@ -320,6 +322,11 @@ public final class ClassPlan {
         /** The type that declares it, with its api where another component declares it. */
         public Id declaringTrait() {
             return owner.getName();
+        }
+
+        /** The static arguments at which the type has the type that declares it. */
+        public List<StaticArg> declaringArgs() {
+            return owner.getArgs();
         }
 
         /** The api, or this component, whose class holds its code. */
