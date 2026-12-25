@@ -2,9 +2,9 @@
 
 ## When each item is needed
 
-The consequential items that stay after the triages of 2026-11-23 and 2026-12-08, grouped by the work on PLAN's road that needs his word, in PLAN's order; each line gives the question and its default, and the item's own text in (b) gives the other way, the cost, the home and its "Needed by" line. A landing files only its consequential items here, each with its "Needed by" line, and brings this section and its counts in line; its other defaults go to FACTS or the gap ledger (`coordinator/tools/record-landing/routing.md`). PLAN's order since his decision of 2026-12-22 (P-207; PLAN, "Where we stand", "Next."), climb batch 42, the house-cleaning, having closed: climb batch 45, the clean-up of the compiler, in two runs; the benchmark system's design with him; the optimization work, which starts with the representation program, after the clean-up and the consolidation (P-33). Work that an item below places on that list belongs to no batch.
+The consequential items that stay after the triages of 2026-11-23 and 2026-12-08, grouped by the work on PLAN's road that needs his word, in PLAN's order; each line gives the question and its default, and the item's own text in (b) gives the other way, the cost, the home and its "Needed by" line. A landing files only its consequential items here, each with its "Needed by" line, and brings this section and its counts in line; its other defaults go to FACTS or the gap ledger (`coordinator/tools/record-landing/routing.md`). PLAN's order since his decision of 2026-12-22 (P-207; PLAN, "Where we stand", "Next."), climb batch 42, the house-cleaning, having closed, and run 1 of climb batch 45, the clean-up of the compiler, having landed on 2026-12-25: the improvements of our process; climb batch 45b, the probe session's finished pieces; the benchmark system's design with him; the optimization work, which starts with the representation program, after the clean-up and the consolidation (P-33). Work that an item below places on that list belongs to no batch.
 
-**Counts**, 58 open items, all consequential:
+**Counts**, 62 open items, all consequential:
 - Before the benchmark suite's design: 1.
 - Before the algebraic layer's design, on the list for the next planning: 1.
 - Before the rungs that open the core and the library to a program's own types: 2.
@@ -12,12 +12,15 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
 - Before the rung that changes `mul`'s leaf or measures the knob's value on the landed tree: 1.
 - Before the checker rung that takes R-1348 and R-834: 1.
 - Before the checker rung that takes R-1432: 1.
+- Before climb batch 45b lands the plan of a class's methods: 1.
+- Before a rung on the names of a library's hidden methods: 1.
+- Before the compact names' table of codes: 1.
 - Before the repair of R-1700: 1.
 - Before the repair of R-1713: 1.
 - Before the rung that takes R-1469's repair or P-186's dynamic grain: 1.
 - Before the names rung: 3.
 - Before the prelude's deletion rung: 3.
-- Q-walk, after the switch-over: 1.
+- Q-walk, after the switch-over: 2.
 - Before microGPT compiles: 6.
 - Before rung S1 lands: 1.
 - Before rung C7a: 1.
@@ -55,11 +58,14 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
 **Before the checker rung that takes R-1432** (PLAN, "Off the path, parked", "Climb batch 40, listed for his review", review.1; a rung on the list for the next planning).
 - **656.** A call that leaves unfixed a type parameter whose bound names itself, as `emptyOf()` at `T extends SelfBound[\T\]`: invalid, so that the call writes its static argument, or valid at an open instance that the checker owes. No default on record; as landed, walk runs the call and the checker refuses it.
 
-**Before climb batch 45's run 2 lands the plan of a class's methods** (`wip/plan-45b`, `coordinator/CLIMB-BATCH-45.md`, rung M; promised to him at 23:42 UTC on 2026-12-24 as a question before that piece lands).
+**Before climb batch 45b lands the plan of a class's methods** (PLAN, phase 6, climb batch 45b, piece 4, `probe/class-plan-switch`; promised to him at 23:42 UTC on 2026-12-24 as a question before that piece lands).
 - **720.** Two methods of a generic type that become one at an instance, as `find(x: T)` and `find(x: Object)` at `Shelf[\Object\]`: the one that is more specific as written runs, or both paths refuse, or the type itself is refused. Default: the more specific one runs, on both paths.
 
 **Before a rung on the names of a library's hidden methods** (for the planning after climb batch 45; that batch changes nothing here).
 - **721.** A program's method that has by chance the name of a method that a library keeps to itself: the two do not interact, or the program's replaces the library's, or the program is refused. Default: they do not interact.
+
+**Before the compact names' table of codes** (PLAN, "Climb batch 42's content", "The consolidation rungs, before the representation program", the line NC).
+- **723.** The compact names of the compiled classes: a fixed table of short codes alone, or the table and references that repeat a part of the same name (P-194). Default, the probe's: the table alone.
 
 **Before the repair of R-1700** (PLAN, phase 4, "Beside the steps", "The checker").
 - **717.** A call that passes an overloaded function beside a value of its result's type, `give(hh, true)`: refused, or run at the declaration whose result type takes the value. Default: refused.
@@ -82,6 +88,7 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
 
 **Q-walk** (PLAN, phase 4, the Q-walk line: the batch whose step gives walk the checker's static types, after the switch-over).
 - **232.** After the switch-over, the checker an option of a walk run, or walk refusing every program that the checker refuses (P-12). Default: as P-12 reads.
+- **722.** When a number written at a program's own type is turned into that type: before the program starts, or when the program first comes to the place; both paths alike (P-209). Default, the review's of climb batch 45: before the start.
 
 **Before microGPT compiles** (PLAN, phase 5: the model's static types, the array design, the dispatcher that receives the call's static return type, and the code generator's gaps; phase 5 is reached, and its lines that stay wait on these).
 - **6.** The Meet Rule's closed-trait case for declarations with static parameters: kept in the text, or scoped out until proved. Default: the text as written.
@@ -204,10 +211,10 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
    - Needed by: no planned work; no rung takes R-1342's open half (set by the landing workflow).
 
 720. **What runs where two methods of a generic type become one at an instance (the class plan's decision 7; R-1244)?** `object Shelf[\T extends Object\]()` declares `find(x: T): String` and `find(x: Object): String`. At `Shelf[\Object\]` both take any object. Walk refuses the instance as it is made ("their parameter lists have the same types"); the compiled path accepts the program, which dies there with `ClassFormatError: Duplicate method name`; both observed. The specification compares two declarations as they are written, over everything that the parameter can stand for, and says nothing of an instance at which they become one; for operator parameters it looks at each instance.
-   - Default, the planner's recommendation and the coordinator's: the one that is more specific as written runs, on both paths, so that the program means the same at every type. The compiled half is part of rung M of climb batch 45's run 2. Walk's half is not sized; until it is built, the two paths differ there, a row under P-209.
+   - Default, the planner's recommendation and the coordinator's: the one that is more specific as written runs, on both paths, so that the program means the same at every type. The compiled half is part of piece 4 of climb batch 45b, `probe/class-plan-switch` (PLAN, phase 6). Walk's half is not sized; until it is built, the two paths differ there, a row under P-209.
    - The other ways: both paths refuse, as the program runs, since a generic function can make such an instance from its own parameter; or the type itself is refused, as Java does, which forbids pairs that never meet, and nobody has counted how many the library holds.
    - Home: `coordinator/CLIMB-BATCH-45.md`, section 1, "Two questions for you", question 1, with both runs (on `wip/plan-45b` until it lands); `perf-probes/class-plan/REPORT.md`, decision 7; POSITIONS P-209, P-45
-   - Needed by: rung M of climb batch 45's run 2, which waits for his answer, or goes in with the default where he says so.
+   - Needed by: piece 4 of climb batch 45b, the plan of a class's methods, which waits for his answer, or goes in with the default where he says so. The question goes to him with that batch's plan.
 
 721. **What does a program's method do to a library's own method of the same name that the api doesn't show (the class plan's decision 8)?** A library's trait `Greeter` has `word()`, its api shows no such method, and `greet(g)` calls `g.word()`. A program's `object Parrot extends Greeter` declares a `word()` of its own, with no way to know of the other. Today `greet(Parrot)` runs the program's `word`, on both paths, observed.
    - Default, the planner's recommendation and the coordinator's: the two do not interact, and `greet` runs the library's. The specification says that a declaration that the api doesn't show is "not visible from outside the component" ("Export Statements"), and the team's paper on dispatch that the two methods "should not interact" (`Papers/Dispatch/body.tex`, "Conclusions and Future Work"). It takes a rung on both paths.
@@ -224,7 +231,7 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
    - Home: POSITIONS P-12; `coordinator/positions-audit/clarity/evidence/pilot/proposals.md`, "P-12", its question; `coordinator/positions-audit/clarity/evidence/pilot/check.md`, "P-12"; PLAN, phase 4, Q-walk, walk's half of the numeral switch
    - Needed by: Q-walk, the batch that gives walk the checker's static types (PLAN, phase 4, the Q-walk line).
 
-### Numbers and numerals (10)
+### Numbers and numerals (11)
 
 219. **Why did he choose the flat number tower, route A (P-43)?** Route A keeps the exclusion rule, that no type extends two instantiations of one generic trait, and makes the number types siblings under `Number`. Route C, the other way, is a nested number tower under the patents' forest rule, which lets a self-typed generic trait stand at several instantiations along a chain (F-45); F-46 prices a return to it, and P-95 keeps it open. P-43 gives route A's reason: "the flattened prelude is the team's last record of the Fortress way, and its route leads to the POPL 2019 paper, which keeps the rule." His words "the team's last record" were about the other side. On 2026-09-24 at 01:02 UTC, in a message that began "I'm not deciding yet", he weighed the patents' forest rule above the team's implemented flattening, "because that was the teams last record", which pointed to route C. The coordinator then corrected the fact under it: the POPL 2019 paper did not continue the forest route. He chose route A at 14:41 UTC ("Agreed. Route A it is.") and gave no reason. On 2026-09-29 at 12:17 UTC he recalled that the flattening was taken from the compiler's library for performance. Is that why he chose route A? He held P-43 for his answer, so the entry is unchanged.
    - Landed: The entry's reason as it reads. Default: as it reads, until he answers.
@@ -297,6 +304,13 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
    - Its cost: under the default, about half a rung beside item 13 of `reviews/architecture-debt-2026-12-22/RANKED.md`, which gives a constant one node and one conversion in 3 rungs; judged. One point has no default on record: the sign. P-174 gives a numeral none, so a program's type cannot write its own least value, where `ZZ64` can; a coercion whose `v` is an `int` would allow it. A constant that is no whole number, as `1/3`, reaches a program's type through its coercion from `QQ` either way. The second question's ways, judged: (a) half a rung more in C1, which C1's size already counts; (b) half a rung for the ranges, with a change to the tests that pin 'is out of range for' (the review's section 4, row 5), and the sign within the half rung of the default (row 6). No report gives either way's effect on the checker's time.
    - Home: `reviews/library-special-cases-2026-12-22.md`, section 2 (places 21 to 25), sections 3, 4 (rows 4 to 7) and 5, question 2; `coordinator/evidence/anyintegral-closed-context-2026-12-22.md`, sections 4 and 5; `reviews/architecture-debt-2026-12-22/evidence/checker.md`, finding 8, and `RANKED.md`, items 12 and 13; `representation-design/00-rungs.md`, the C1 row; `perf-probes/user-zz128/`; POSITIONS P-173, P-174, P-204; F-519, F-597; R-1624, R-1627
    - Needed by: rung C1, the table of representations, and before it the rungs that open the checker's rules for numerals, on the list for the next planning.
+
+722. **When is a number turned into a program's own type: before the program starts, or when the program first comes to the place?** A program can declare a type of its own that a written number converts into, and then write `x: Cell = 3`. Both paths make the conversion once for each such place (P-176). The compiled path makes it before `run` starts, and the interpreter when the program first comes to the place. `compiler_tests/NumeralCoercionOnceCompiled` shows it: compiled it prints coerce, coerce, start, and under walk start, coerce, coerce. A program sees the difference only where the conversion prints, counts, raises an error or writes to a variable. P-176 gives each path its own time. P-209, his later rule, asks the same answer of both, and the one exception that it accepts is another. No word of his on this case is on record. Opened 2026-12-25 from the review of climb batch 45.
+   - Landed: each path at its own time, as P-176 has it. In a component that the program imports, the compiled path converts at the component's first use instead, a defect whose repair is piece 9 of climb batch 45b (PLAN, phase 6). Default, the review's, not the curator's word: before the start, on both paths, since the conversion happens once and so belongs to the start. Walk follows when it runs the checker (P-12), and P-176 and the specification's box on walk are brought in line.
+   - The other way: when the program first comes to the place, on both paths. The compiled path then gives up its constant for every conversion that prints, counts, raises or writes. The defect of the imported component needs its repair all the same.
+   - Its cost: no size on record for either way.
+   - Home: `reviews/batch-45-review.md`, "For the curator", section 3 and its list, item 13; `Specification/basic/expressions/literals.tex`, "Literals", the revision box; POSITIONS P-176, P-209, P-12; F-348
+   - Needed by: Q-walk, the batch that gives walk the checker's static types (PLAN, phase 4, the Q-walk line) (set by the landing workflow).
 
 ### Sizes and arrays (10)
 
@@ -421,7 +435,7 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
    - Home: F-294; R-1348 and R-834; `compile-ladder/rung-spec-triage-export/REPORT.md`, section 3; `compile-ladder/climb-batch-39d/RECORD.md`, "Items for the curator, and where each is in `PLAN.md`"; `reviews/batch-39d-review.md`, section 3; PLAN, "Climb batch 39d, listed for his review", fork A1
    - Needed by: the checker rung that takes R-1348 and R-834 (PLAN, phase 4, "Beside the steps", "The checker") (set by the landing workflow).
 
-### Code generation and the run time (7)
+### Code generation and the run time (8)
 
 660. **Do walk's random draws equal the compiled path's, and may a program's draws depend on the grain knob's value (fork R1 of climb batch 41)?** A draw of `drandom` or `drandomZZ32` mixes the current task's pedigree, its place in the tree of forked tasks (P-187). The two paths fork differently: compiled, a group's first arm runs in its parent and the later arms are children, and a call's arguments fork only where `ParallelismAnalyzer` marks them; walk makes every block of a `do ... also do` a task, and forks a tuple's elements and a call's arguments where `TupleTask.worthSpawning` judges it worth it (F-350). So the two trees differ, and a program's draws can differ between the paths. Climb batch 41's review adds a second question (Part 1, finding 3): a program's draws depend on the grain knob's value. Compiled under the prelude, the team's `other_compiler_tests/deterministicRandomTest` printed 521.77 and 21 at the old knob of 1, and prints 463.25 and 15 at the new default of 16, at one thread and at four (G.reserved.3); the one library's ranges split at the same knob, so the same holds there, by reading. P-187's "not on the schedule" holds, since the knob is no schedule, but P-186's second half, a dynamic grain at each point of use, would tie the draws to whatever that choice reads. Its ways: (a) record that a program's draws are a function of the program and the knob's value, as in the team's prelude, and that a dynamic grain chooses only from the program's own values, never from the load or the threads; (b) free the draws of the grain, each element of a parallel range a child place in the pedigree; (c) leave it until P-186's second half is taken up. The review recommends (a). Parked at the curator's word of 2026-12-13 ("a side quest that is distracting just now, so let's park it for later"): no ask goes to him until he calls for it or a rung needs the answer; the landed state stands meanwhile. His use case of 2026-12-14, in his words: initializing a training's parameter arrays from a splittable PRNG, "we would split the large parameter space between workers ... we let Fortress to divide it using the fork join", `tabulate` from the pedigree draws, "the vision of the language: you work on a multi-core system and you do not have to think too much about it". The same day he asked to pick it up as a test case: a program that initializes an array from the pedigree draws, the grain knob forcing the split, its values asserted, walk against the compiled path; the cross-path half is this item's fork R1 in executable form, so the ask comes with that test's design. The ask's technical half is `reviews/splittable-prng-2026-12-14.md`: the pedigree-against-split-at-fork trade (the tree's pedigree draw is O(1) and schedule-free by task position; split-at-fork is constant too but its sequence depends on where the forks happen; the only grain-free form in either shape keys draws by the element's own index, this item's option (b), cheap in the pedigree shape since the dot product is linear); the slot-in upgrade, the pedigree sum with a modern finalizer at SplitMix64 cost, Julia's task RNG the same shape since 2023; and the generator's untested status and depth-1024 coefficient wrap (F-505).
    - Landed: (a), by climb batch 41's rung P (`7bb4fe9fc9`): the team's `DrandomScheduleFreeCompiled` sums to 4114035 compiled and 4093851 under walk, filed as R-1469 (`CONTESTED`). For the second question, no default on record; as landed, the draws depend on the knob's value. Default: (a), each path schedule-free on its own tree: a draw depends on the task's place in that path's fork tree and on nothing else, so that a program's draws are the same at one thread and at four on each path, and may differ between the paths; P-187's own words, "a draw ... depends on that place and not on the schedule".
@@ -471,6 +485,13 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
    - Its cost: Under the default, the residual's probe after the representation batches. Under the other way, a design of call sites that the representation's rungs would meet.
    - Home: `reviews/verifier-class-version-dossier-2026-12-14.md`, section 4 and question 2; POSITIONS P-199; `perf-probes/frames-probe/raise-69/REPORT.md`; PLAN, phase 6, "The step's other costs"
    - Needed by: the probe of the residual, after the representation batches (PLAN, phase 6).
+
+723. **Do the compact names of the compiled classes repeat a part by a reference, or is the table of short codes enough (P-194)?** A compiled class's name spells its whole generic type. P-194, his decision, gives the names "a fixed code table for the common types and back-references within one name". A back-reference is a short mark that stands for a type spelled earlier in the same name. The probe of the names built both and measured them. The table alone takes the one library's class files to 72.3 % of their bytes, and the classes made at run time to 56.7 %. With back-references it is 71.7 % and 56.3 %, since the same type repeats mostly in different names, which a reference inside one name does not reach. Opened 2026-12-25 from the probe's one question for him; the record of climb batch 45 left it with him.
+   - Landed: nothing of the new spelling; the names keep the team's. Default, the probe's, not the curator's word: the table alone, so that a type is spelled the same everywhere. It changes the half of P-194 that names the back-references.
+   - The other way: the table and back-references, as P-194 says. A type's spelling then depends on what stands before it in the name.
+   - Its cost: both are built in the probe (`tools/variants/CompactSpelling.java`), and the table alone can take the references later. Each change makes the jars again. Under the default, 0.6 and 0.4 points of the bytes are not saved.
+   - Home: `perf-probes/names/REPORT.md`, sections 4.4, 5.3 and 6; `coordinator/CLIMB-BATCH-45.md`, section 1, "Decided without you", 1; POSITIONS P-194; F-538, F-646
+   - Needed by: the second half of rung NC, the table of codes (PLAN, "Climb batch 42's content", the line NC) (set by the landing workflow).
 
 ### How batches run (4)
 

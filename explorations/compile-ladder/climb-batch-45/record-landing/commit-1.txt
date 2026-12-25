@@ -1,0 +1,13 @@
+Climb batch 45's record-landing: FACTS, POSITIONS and three new rows brought in line with the thirteen rungs landed at 7d41dbca5d and with their review
+
+FACTS: F-348 says that only the class of the program's own component is initialized before run, and that of an imported component at its first use; F-340, F-347 and F-558 follow it.
+FACTS: F-366 gains the call whose argument is a branch of pairs with a numeral beside a typed value, which runs the wrong declaration when compiled.
+FACTS: two claims get entries of their own: the one order of declarations by their places, out of F-354, is F-661, and two value parameters of one name, out of F-611, are F-662; the entries that meant them point there.
+FACTS: false sentences corrected in F-137 (pairs of numerals at one type parameter), F-282 (which members of an api a component's field meets), F-536 (whose count 894 is) and F-592 (name binding refuses a variance on an object's parameter).
+FACTS: limits added from the rows that the batch opened: F-27, F-128, F-173, F-256, F-275, F-347, F-390, F-408 and F-473.
+FACTS: F-97 gives step 7's time and counts at climb batch 45's gate; F-547 says that P-151 puts off the overloading check's reading of size conditions.
+FACTS: the other entries that the batch wrote are said more clearly, with no change of meaning; handles of a plan and the name of a skill leave them.
+FACTS: held, F-380's, F-429's and F-659's new texts and a new entry on what an import's alias binds; the three keep their earlier lines, and the run's diff.md says why.
+POSITIONS: P-194 loses a handle of a plan; the decision is unchanged.
+Gap ledger: three new rows, R-1796 (compiled, a branch of pairs runs a declaration that only a value's coercion reaches), R-1797 (compiled, a program can stop for good, since an imported component is initialized inside run) and R-1798 (under walk, what a numeral's conversion writes is lost in an atomic block that throws).
+The checks of the run (mech-final.md) pass: record.py check, ledger.py check and landing-check, check-index.sh, plan-moves.py, queue-check.py.

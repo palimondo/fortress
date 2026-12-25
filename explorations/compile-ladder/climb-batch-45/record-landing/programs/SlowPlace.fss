@@ -1,0 +1,10 @@
+(* Compiled at two or more threads, it prints 'started' and never ends: from the review of climb batch 45, section 1.2.
+   bin/fortress link SlowPlace.fss, then FORTRESS_THREADS=4 timeout 30 bin/fortress run SlowPlace *)
+component SlowPlace
+import SlowApi.{...}
+export Executable
+run(): () = do
+  println("started")
+  println("" || made().s)
+end
+end

@@ -1,0 +1,9 @@
+(* SlowPlace's imported component, whose numeral coercion forks: from the review of climb batch 45, section 1.2. *)
+component SlowApi
+export SlowApi
+object Cell(s: ZZ32)
+  coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) = Cell(fib(27) + fib(28))
+end
+fib(n: ZZ32): ZZ32 = if n < 2 then n else fib(n - 1) + fib(n - 2) end
+made(): Cell = 3
+end
