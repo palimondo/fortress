@@ -197,3 +197,4 @@
 {"id": "c1e05d94-2335", "file": "explorations/coordinator/tools/seed-worktree.sh", "version": "defc27199c2d", "how": "read", "part": "57-57 135-135 144-144"}
 {"id": "c1e05d94-2335", "file": "explorations/coordinator/tools/seed-worktree.sh", "version": "defc27199c2d", "how": "searched", "part": "57-58 144-145", "words": "head -\\|sed -n 1,5p"}
 {"id": "8e311082-0d0c", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 1, filtered"}
+{"id": "7de12e61-b9d2", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 1, filtered"}
