@@ -1,0 +1,26 @@
+(* A function that a clause of a typecase or an exit from a label answers is coerced to the expected arrow type of the whole, beside one that has the type, as a branch of an if is (inference.tex, section "The Static Arguments of a Call"; conversions-coercions.tex, section "Coercions for Tuple and Arrow Types"). *)
+component XXXArrowResultsCoerced
+export Executable
+
+same(x: ZZ32): ZZ32 = x
+
+ofIf(b: Boolean): ZZ32 -> ZZ64 = if b then same else (fn (x: ZZ32): ZZ64 => x + 5) end
+
+ofLabel(b: Boolean): ZZ32 -> ZZ64 = label out
+    if b then exit out with same end
+    fn (x: ZZ32): ZZ64 => x + 5
+  end out
+
+ofTypecase(o: Any): ZZ32 -> ZZ64 = typecase o of
+    String => same
+    else => fn (x: ZZ32): ZZ64 => x + 5
+  end
+
+run(): () = do
+    assert(((ofIf(true))(1) = 1) AND ((ofIf(false))(1) = 6), "of an if")
+    assert(((ofLabel(true))(1) = 1) AND ((ofLabel(false))(1) = 6), "of a label")
+    assert(((ofTypecase("a"))(1) = 1) AND ((ofTypecase(1))(1) = 6), "of a typecase")
+    println("PASS")
+  end
+
+end
