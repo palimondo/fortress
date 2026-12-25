@@ -1,17 +1,20 @@
 # Puts mends into the pieces that they belong to, and makes the pieces above them again.
-#   python3 -B restack46.py M=<commit>[,<commit>...] [C=<commit>...] [--write]
+#   python3 -B restack46.py M=<commit>[,<commit>...] [C=<commit>...] [M@<commit>] [--write]
 # A mend is a commit that was made on the tree of all ten pieces, origin/probe/together-45b's 58288664f0, or on another
 # such mend. The script works on git's objects alone. It starts from stack46.tsv, joins each mend with the commit of its
-# piece, keeps one commit for a piece, and names a file at which git stops: then that mend needs a hand.
+# piece, and keeps one commit for a piece. Where git stops at a file that no piece above changes, the file's text is that of
+# all ten with the mends. Otherwise the mend needs a hand: M@<commit> names a commit on M's own one of stack46.tsv, which has
+# the mends of M= in the form that they have there.
 # It checks that the last tree is the one of all ten with all mends, file by file: a mend moved down changes nothing above.
 # --write puts the new commits into stack46.tsv, with "no" under "built" from the first mended piece on, and pushes the last
 # commit as wip/together-46, so that they stay.
-import os, re, subprocess, sys
+import os, re, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.environ.get('FORTRESS_HOME') or os.path.abspath(os.path.join(HERE, '../../../..'))
 TSV = os.path.join(HERE, 'stack46.tsv')
 argv = sys.argv[1:]
 mends = {a.split('=')[0]: a.split('=')[1].split(',') for a in argv if '=' in a}
+hand = dict(a.split('@') for a in argv if '@' in a)
 
 
 def git(*args, ok=(0,)):
@@ -27,6 +30,23 @@ def join(onto, c):
     return lines[0], sorted(set(lines[1:])) if rc else []
 
 
+def settle(tree, stops, rid):
+    """The tree with the text of all ten with the mends, at each stop that no piece above changes, and the other stops."""
+    ids = [r[0] for r in rows]
+    left = []
+    for f in stops:
+        if git('diff', '--quiet', OLD[rid], rows[-1][2], '--', f, ok=(0, 1))[0]:
+            left.append(f)
+            continue
+        env = dict(os.environ, GIT_INDEX_FILE=os.path.join(tempfile.mkdtemp(), 'index'))
+        run = lambda *a: subprocess.run(['git', '-C', ROOT] + list(a), env=env, capture_output=True, text=True, check=True).stdout.strip()
+        run('read-tree', tree)
+        run('update-index', '--cacheinfo', '100644,%s,%s' % (git('rev-parse', want + ':' + f)[1].strip(), f))
+        tree = run('write-tree')
+        print('%s  %s: the text of all ten with the mends' % (rid, os.path.basename(f)))
+    return tree, left
+
+
 def commit(tree, parent, message):
     return git('commit-tree', tree, '-p', parent, '-m', message)[1].strip()
 
@@ -35,6 +55,7 @@ text = open(TSV, encoding='utf-8').read()
 rows = [l.split('\t') for l in text.split('\n') if l and not l.startswith(('#', 'rung\t'))]
 if any(m not in [r[0] for r in rows] for m in mends):
     sys.exit('no such piece: %s' % list(mends))
+OLD = {r[0]: r[2] for r in rows}
 at, bad, moved, new = git('rev-parse', rows[0][2] + '^')[1].strip(), [], False, {}
 want = git('rev-parse', rows[-1][2])[1].strip()
 for r in rows:
@@ -50,10 +71,11 @@ for rid, name, piece, built in rows:
         continue
     moved = True
     tree, stops = join(at, piece)
+    tree, stops = settle(tree, stops, rid)
     bad += ['%s stops on the pieces beneath it, at %s' % (rid, ', '.join(stops))] if stops else []
     words = git('log', '-1', '--format=%B', piece)[1].rstrip('\n')
     top = commit(tree, at, 'x')
-    for m in here:
+    for m in [hand[rid]] if rid in hand else here:
         tree, stops = join(top, m)
         bad += ['the mend %s stops in %s, at %s' % (m, rid, ', '.join(stops))] if stops else []
         top = commit(tree, at, 'x')
