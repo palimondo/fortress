@@ -143,7 +143,7 @@ So a message that proposes or reports a launch of more than a small check opens 
 
 Put one ask in a message, since he cannot decide on several together, and put it as a question. A message that only says that something waits for his go leaves him to find out what is asked. The argument stands in a pushed review under `explorations/reviews/`, and the ask links it.
 
-**The homework comes before the question.** Here a worker's answer is not enough, since you have to help him think. A worker finds the places, and you read the passages on which the options rest. A design question has gone through the nine steps (`references/road.md`). What a probe can measure is measured. Why the thing exists has been looked up, and a leftover makes no question. Then say whether the path to PLAN's next target needs the answer. For microGPT, say which of its lines change and how fast it runs under each option.
+**The homework comes before the question.** Here a worker's answer is not enough, since you have to help him think. A worker finds the places, and you read the passages on which the options rest. A design question has gone through the nine steps (`references/road.md`). What a probe can measure is measured. Why the thing exists has been looked up. Then say whether the path to PLAN's next target needs the answer. For microGPT, say which of its lines change and how fast it runs under each option.
 
 **Each ask is also how he learns what changes in the tree.** Each default that he takes unread widens the gap between the tree and what he knows of it. So never tell him to take one unread. Put a decision that has landed as what it is: taken, by whom, and open to his objection.
 

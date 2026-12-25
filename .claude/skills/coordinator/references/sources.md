@@ -147,6 +147,8 @@ The lost rules were found by a comparison of the text of `8ba00e9c91`, here "old
 
 ### The additions taken back or sharpened, 2026-12-25, afternoon
 
+The curator read the new words in the chat and took them, 2026-12-25, about 15:11 UTC: "I like those. Also what you wrote down." For half an hour before, at a word of his that he had written without having read them, the rules stood as in the night (`88f6025187`).
+
 The curator's worry that the additions above were exemptions in place of sharper principles, as the writer's task quotes it. Which goes and which stays: the skill writer. The lines on the review queue and the hook stand, as facts. The others above are superseded by these:
 
 - `SKILL.md`, "Before you build around a thing": the condition on a consequential removal is struck. "What matters reaches the curator before it lands" holds for a removal too, and a thing that a decision of his keeps has a reason. In "An ask", the cut stays, since the sentence repeated this passage.
@@ -154,10 +156,6 @@ The curator's worry that the additions above were exemptions in place of sharper
 - `references/delegating.md`, "Which tier runs what": he hears of a lowered effort before he gives his go, which ties it to `SKILL.md`, "A launch waits". Worded so after a reader's flag, the same day: "part of what he agrees to" could mean that he had agreed already. The step in `references/batch.md` is struck.
 - `references/delegating.md`: the update of a document is struck ("The brief keeps the job" says it), the token spend ("An estimate tells you when to look"), and the report that was not written ("look at the commit and not only at the message").
 - `references/record.md`, "The pass", step 2: a replaced decision is struck. `SKILL.md`, "A premise that he corrects", has it.
-
-### The rules go back to the night's words, 2026-12-25, 15:08 UTC
-
-At the curator's word of that hour, "I'd prefer more of a revert to after the principled rewrite state.", each rule reads again as at `b41e46a780`, and the lines of the two sections above on "Stopped work goes on", the effort and "An ask" are history. The facts stay as corrected: the review queue's two files and the hook `clone-at-arrival.py`. Put back from git, word for word, by the coordinator.
 
 # The text up to `8ba00e9c91`
 
