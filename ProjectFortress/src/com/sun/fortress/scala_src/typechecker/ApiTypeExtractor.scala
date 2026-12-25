@@ -13,9 +13,11 @@ package com.sun.fortress.scala_src.typechecker
 
 import _root_.java.util.ArrayList
 import com.sun.fortress.compiler.GlobalEnvironment
+import com.sun.fortress.compiler.Types
 import com.sun.fortress.compiler.disambiguator.TopLevelEnv
 import com.sun.fortress.compiler.index.ApiIndex
 import com.sun.fortress.compiler.index.ComponentIndex
+import com.sun.fortress.compiler.index.FieldGetterOrSetterMethod
 import com.sun.fortress.compiler.index.ObjectTraitIndex
 import com.sun.fortress.compiler.index.TraitIndex
 import com.sun.fortress.compiler.typechecker.StaticTypeReplacer
@@ -92,10 +94,16 @@ class ApiTypeExtractor(component: ComponentIndex,
     def reportFnDecl(api: APIName, fd: FnDecl) = {
       Some((api, inOwnNames(NodeUtil.getParamType(fd)), inOwnNames(NodeUtil.getReturnType(fd).unwrap)))
     }
-    def reportLValue(api: APIName, lvalue: LValue) = {
-      val typeInAPI = inOwnNames(lvalue.getIdType.unwrap.asInstanceOf[ArrowType])
-      Some((api, typeInAPI.getDomain, typeInAPI.getRange))
+    /* A variable or a field of an arrow type, which f can stand for. */
+    def reportLValue(api: APIName, lvalue: LValue) = lvalue.getIdType.unwrap match {
+      case t: ArrowType =>
+        val typeInAPI = inOwnNames(t)
+        Some((api, typeInAPI.getDomain, typeInAPI.getRange))
+      case _ => None
     }
+    /* The type that the api's getter or setter reads or takes, an explicit one or a field's own. */
+    def typeOf(accessor: FieldGetterOrSetterMethod) =
+      inOwnNames(accessor.ast.getIdType.unwrap.asInstanceOf[Type])
     val name = NodeUtil.getName(f)
     // the api's declaration of the name that f satisfies: the one of f's own parameter
     // types, where exactly one has them
@@ -111,12 +119,11 @@ class ApiTypeExtractor(component: ComponentIndex,
         if ( typeConses.keySet.contains(owner) &&
              NodeUtil.isTraitOrObject(typeConses.get(owner)) ) {
           val tindex = typeConses.get(owner).asInstanceOf[TraitIndex]
-          if ( tindex.getters.keySet.contains(name) ) {
-            return reportFnDecl(api, tindex.getters.get(name).fnDecl.get)
-          }
-          if ( tindex.setters.keySet.contains(name) ) {
-            return reportFnDecl(api, tindex.setters.get(name).fnDecl.get)
-          }
+          val mods = NodeUtil.getMods(f)
+          if ( mods.isGetter && tindex.getters.keySet.contains(name) )
+            return Some((api, Types.VOID, typeOf(tindex.getters.get(name))))
+          if ( mods.isSetter && tindex.setters.keySet.contains(name) )
+            return Some((api, typeOf(tindex.setters.get(name)), Types.VOID))
           if ( tindex.dottedMethods.firstSet.contains(name) )
             satisfied(toSet(tindex.dottedMethods.matchFirst(name)).collect {
                         case SDeclaredMethod(fd,_) => fd }) match {
