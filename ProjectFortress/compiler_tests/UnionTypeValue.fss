@@ -1,4 +1,4 @@
-(* A value whose static type is a union of two types keeps its own type for dispatch, wherever the union comes from an if without a declared type: in a variable that a closure captures, in a tuple, and as the result of a closure, a method, an operator, an overloaded function, a generic function and a generic object's method. *)
+(* A value whose static type is a union of two types keeps its own type for dispatch, wherever the union comes from an if without a declared type: in a variable that a closure captures, in a tuple, and as the result of a closure, a local function, a method, an operator, an overloaded function, a generic function and a generic object's method. *)
 component UnionTypeValue
 export Executable
 
@@ -48,6 +48,8 @@ run(): () = do
     assert(local(1), "Box", "captured by a local function")
     f = fn (b: Boolean) => if b then Box(1) else Pt(2) end
     assert(name(f(false)), "Pt", "a closure's result")
+    h(b: Boolean) = if b then Box(1) else Pt(2) end
+    assert(name(h(false)), "Pt", "a local function's result")
     (p, q) = both(false)
     assert(name(p), "Pt", "a tuple's element")
     assert(Plain.made(true), "Box", "a method at true")

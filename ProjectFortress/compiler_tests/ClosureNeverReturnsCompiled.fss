@@ -1,0 +1,43 @@
+(* A call of a function expression or of a local function that only throws has the type BottomType, and stands wherever a value of another type is wanted, compiled (types-vals-vars.tex, section "Special Types"). *)
+component ClosureNeverReturnsCompiled
+export Executable
+
+object Boom(n: ZZ32) extends UncheckedException end
+
+two(a: ZZ32, b: ZZ32): ZZ32 = a + b
+die(n: ZZ32) = throw Boom(n)
+
+inArgument(k: ZZ32): ZZ32 = do
+    h = fn (x: ZZ32) => die(x)
+    try two(k, h(k)) catch e Boom => e.n + 10 end
+  end
+
+inBranch(k: ZZ32): ZZ32 = do
+    h(x: ZZ32) = throw Boom(x)
+    try (if k > 0 then h(k) else 4 end) catch e Boom => e.n + 20 end
+  end
+
+inTuple(k: ZZ32): ZZ32 = do
+    h(x: ZZ32) = throw Boom(x)
+    try
+      (a, b) = (k, h(k))
+      a
+    catch e Boom => e.n + 30 end
+  end
+
+asResult(k: ZZ32): String = do
+    h(x: ZZ32) = throw Boom(x)
+    h(k)
+  end
+
+run(): () = do
+    assert(inArgument(1), 11, "the value of an argument")
+    assert(inBranch(1), 21, "a branch of an if")
+    assert(inBranch(0), 4, "the other branch")
+    assert(inTuple(1), 31, "an element of a tuple")
+    s: String = try asResult(5) catch e Boom => "caught" end
+    assert(s, "caught", "a function's result")
+    println("PASS")
+  end
+
+end
