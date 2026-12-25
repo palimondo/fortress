@@ -20,13 +20,16 @@
 | `e8e6e4c87e` | A defect found on the way: an assignment to an api's variable that the component had not read before was dropped, with no message. |
 | `738ce5d618` | Piece 15. `runtimeSystem/Slots.java` says in which local each JVM parameter lies. A local variable of a `long` takes two locals. |
 | `8e89036ce1`, `02d0e62050` | R-1711. A value of a union type whose types convert into the declared one is converted: the `typecase` that the conversion becomes has no `else`, and its last clause takes what comes to it. |
+| `f60c742212`, `6067ca7342` | A cast to a pair type leaves an element at a numeral's own type as it is, since no value has a class of that name. Closes R-1546. |
+| `20cec825e7` | The checker's and the desugarer's converted pair has the type of its elements, as `probe/tree-check` asks. |
+| `f775e9533d` | R-1711 again: a union in a union and a union in a tuple convert. The text and two tests are rung U's of climb batch 45, so that the two merge. |
 
 **How a rung takes it.** Merge the branch after `probe/entry` and `probe/one-evaluator`, or merge it alone, which brings both. Then build, and run the suites. The rung must not repeat:
 - the reading of the kinds of expression (section 2), nor the order of the steps, since they are done;
 - the failures of the tests on the old code (section 6), which are quoted there;
 - the reading of the class files' differences (section 5).
 
-**What the merge meets.** `probe/class-plan-switch` (piece 10) was built beside this branch and changes the same three files. Section 8 lists the conflicts and their answers.
+**What the merge meets.** Section 8 says what whoever puts this branch on top of `probe/together` must know: the answer to each conflict, one place that git does not show, and what then falls away.
 
 **What is left open** is in section 11.
 
@@ -143,6 +146,7 @@ Each step was compared with the one before it, class file by class file, over th
 | 4, `93cbb6fd55` | 13 | 60 | the casts of a cell's read and of a dispatch arm's answer, where the type held is the type wanted |
 | `e8e6e4c87e`, `738ce5d618` | 1 | 14 | one method each: the pedigree's value is one `long` local |
 | `8e89036ce1`, `02d0e62050` | 0 | 1 | `strToFloat`, below |
+| `f60c742212` to `f775e9533d` | 0 | 0 | nothing |
 | All steps, against `ca17721b5d` | 40 | 500 | 79 and 747 methods |
 
 - **`strToFloat`** of the one library has an `if` whose arms are a pair of a `String` and a `ZZ32`, and a pair of a `String` and the numeral `0`. The checker made the second pair at the numeral's own type, `ConcreteTuple⟦String, NaturalNumeral⟦1,10,0⟧⟧`, with a `ZZ32` box in it, then took it apart and made the pair again. The numeral converts where it stands now, and the pair is made once.
@@ -167,7 +171,8 @@ Each step was compared with the one before it, class file by class file, over th
 | R-365 | `5ad1490852` | `UnionReturnRungS` (promoted) | `VerifyError: Bad return type` |
 | R-1562 | `5ad1490852` | `ExtentRangeCompareCompiled` (new, in `one_library_tests/`) | `VerifyError: Bad return type` in `RangeInternals` |
 | R-1421 | `5ad1490852` | `OverloadedFnValueCaptured` (promoted) | "Unable to read serialized data for Intersection" |
-| R-1711 | `8e89036ce1`, `02d0e62050` | `TypecaseClauseCoercedCompiled` (promoted and widened: `typecase`, `label`, `try`, and pairs with and without numerals out of an `if`) | The compile stops: "Error trying to close method scope" |
+| R-1711 | `8e89036ce1`, `02d0e62050`, `f775e9533d` | `TypecaseClauseCoercedCompiled` (promoted; the text is rung U's, letter for letter) and `BranchesCoercedAtArgument` (new: pairs with and without numerals out of an `if` or a `typecase`, as an argument) | The compile stops: "Error trying to close method scope" |
+| R-1546 | `f60c742212` | `GenericMethodAtTwoNumerals` (new) | `ClassCastException`, a `ZZ32` cast to `NaturalNumeral⟦1,10,1⟧` |
 
 **The review's list** (R-322, R-365, R-526, R-1070, R-1459, R-1055, R-1542, R-1562) was made by reading. Six of the eight close here. R-1070 and R-1459 were fixed before the probe (`211f87a30`, `ff6e63686`), and their tests, `ComprisesValueAtTypecaseArmRun` and `VoidArgumentAtAnyCompiled`, still pass. R-1422, R-1719 and R-1707 close by `probe/one-evaluator`, which this branch holds.
 
@@ -178,7 +183,9 @@ Each step was compared with the one before it, class file by class file, over th
 - Compiled, an assignment to a variable that an api exports is dropped, with no message, where nothing of the component reads the variable before it: `shared := 10`, then a call that answers `shared`, gives the old value. Test: `AssignImportedUnreadCompiled` ("1 =/= 10"). Fixed `e8e6e4c87e`.
 - The open draft 4 of `probe/one-evaluator`'s report closes here: an overloaded function's name in a tuple at the end of a block, a branch, a clause or a `try` dies, "Unable to read serialized data for Intersection". What is wanted reaches the last expression now, so the name is made at the declared arrow type. Test: `OverloadedFnValueInBranch`. Fixed `09ad67ac59`.
 
-**A new open row, draft:**
+- Compiled, a pair with a numeral that a function without a declared result answers dies where it stands at a wider pair type, 'ClassCastException', a `ZZ32` cast to `NaturalNumeral[\1,10,1\]`, or 'IncompatibleClassChangeError' where it is taken apart: `pick(k: ZZ32) = if k = 1 then (Disc, 1) else (square, 1) end`, and a second function without a declared result that gives `pick(k)` in one branch and `(anything, 1)` in the other. So does such a pair that an `exit` gives. Test: `NumeralPairAtWiderType`. Fixed `f60c742212`.
+
+**A new open row, draft. It closes when `probe/tree-check` comes beside this branch** (section 8):
 - The compiled checker refuses a `typecase` whose clause gives the value of another `typecase` (or of an `if` of unlike pairs) where some of the types convert into the declared type: "Function body has type OR(ZZ64,OR(ZZ64,ZZ32)), but declared return type is ZZ64". Without the inner one, the same types convert (R-1711). Walk runs it. Test: `XXXTypecaseInTypecaseCoercedCompiled`. The cause: the checker gives a `typecase` the union of its clauses' types as it stands (`impls/Misc.scala`, `NF.makeUnionType(toJavaSet(allTypes))`), where an `if` normalizes it. `CoercionOracle.checkCoercionUnion` then meets a union as a member of a union, or one type twice, and asks that all exclude each other. Workaround: name the inner value, `r: ZZ64 = typecase …`.
 
 **A choice left as it is.** The checker converts the numerals of a pair where they stand also when the pair is a result of an `if`, a `try` and the like (`Functionals.numeralResult`). That does not change which declaration a call runs: for a join of pairs, the conversion ranks as a coercion that the call needs, as before (`02d0e62050`). So `over(if k = 1 then (1, 2) else (3, 4) end)` runs `over(p: Any)` beside `over(p: (ZZ64, ZZ64))`, as `over((1, 2))` does. By the curator's rule for numerals both would run the second. That is R-1705, for a written pair and for a join of them.
@@ -187,6 +194,8 @@ Each step was compared with the one before it, class file by class file, over th
 - R-559 stays open. Its tests `XXXCoverageReturnInferred` and `XXXTypecaseNameTupleIntersection` load their classes now and print REACHED, and die when the intersection's descriptor is read at run time, 'Unable to read serialized data for Intersection'. The two `.test` files say so. The cause: `MethodInstantiater.rttiReference` has a branch for `Union` and none for `Intersection`, and the run time has no class for an intersection's descriptor.
 - R-1472 stays open, and has its cause beside R-559's: `Union.RTTIc.factory` takes two descriptors, and the call hands three.
 - R-1714 stays open, with another message and a better cause. `first(if k = 1 then (1, 2) else (3, 4) end)` for `first[\S, T\](p: (S, T)): S` gives `S` the union of the numerals' own types. A numeral's value holds its default type (a `ZZ32` box), so no test at run time can tell `1` from `3` in such a union, and each clause of the conversion is a constant. With R-1711 repaired alone, the call answered 1 where walk answers 3. So the conversion of such a union is refused now, "Can't convert a value of one of several numerals' own types yet", and the test `XXXNumeralTupleJoinAtTypeParameter` expects these words. The repair is the checker's: `Functionals.preDefault` gives a type parameter that numerals alone fix their narrowest default at a numeral, a join of numerals and a written tuple. It must read a join of tuples too, element by element over all its tuples, also where the call has an expected type.
+- R-1669 stays open, with another message. A call of a varargs function at one numeral, `va(7)` for `va[\T\](xs: T...)`, runs where the function does not read the value. Where it does, as `println(<|7|>)` does, the library's `cast` refuses it, 'CastError'. The cause is the checker's, as the row says: `T` is fixed at the numeral's own type.
+- R-1482: its program already runs at `ca17721b5d`, on both libraries, so `probe/entry` or `probe/one-evaluator` closed it. No test of this branch holds it.
 - R-339 stays open: a generic declaration at the static argument `()`. `b10aad0202` repairs the parameter of type `()`, not an instance whose type variable is `()`.
 
 ## 7. Piece 15: in which local a parameter lies
@@ -213,13 +222,68 @@ The comments "DRC back this out" at these lines are then answered, and go.
 
 - **`probe/entry`.** The branch is built on it. `Entry.slots()` is the one addition.
 - **`probe/one-evaluator`.** Merged whole. Its evaluator (`evalBeside`, `evalArguments`) calls `compile(e, Wanted.at(taken))` and hands each value on with what it left. Its `castFor` and `makesTupleOf` are gone: `Left` says what `makesTupleOf` looked for.
-- **`probe/class-plan-switch`.** Tried at `c14f82e231`. A trial merge (`git merge-tree`) meets 17 conflicts. 13 of them are between `probe/entry` and the class plan. That probe's report answers them ("With `probe/entry`"), and its `with-entry.patch` was built and tested. This branch adds four, whose answers were not built:
-  1. `CodeGen.generateForwardingFor`: the plan's `writePlanned` replaces it. Take the plan's, and leave out the count of parameters in its three calls of `forwardingMethod` (`3`, `Flatten.parameterCount(e.toDesc)`, `Flatten.parameterCount(e.desc) + 1`). The signature gives the count now.
-  2. The passes from `dumpOverloadedMethodChaining` to the bridges of later supertraits: the plan deletes them. Take the plan's. Its `finderBridge` has the three loads of `genericNarrowingFinder`: `Slots.ofInstance(e.desc).loadFrom(mv, 0)`.
-  3. `generateGenericMethodClosureFinder`: the plan moved the table's field into `closureTable`. Take the plan's, with this branch's `Slots in` for the loads.
-  4. `CodeGenClassWriter.visitCGMethod`: keep both. `visitMethod` calls `visitCGMethod`, which first asks the plan's `flags(access, name, desc)` at the descriptor as it was given, then erases.
+- **`probe/tree-check`.** Built and tested with this branch, in a scratch worktree that is not pushed: 1,033 tests of `compiler_tests`, among them every expected failure, with three failures of two programs, both explained below.
+- **`probe/class-plan-switch`, `probe/native-node`, rung U of climb batch 45.** Read against this branch, not built with it.
 
-  `OverloadSet.armAnswers` merges without a conflict. The plan's new arms, for an inherited method, end in the same place, so they convert by the same rule.
+**For whoever puts this branch on top of `probe/together`** (tried with `git merge-tree` at `0dddd369ea`: 12 places in `CodeGen.java`, one in `CodeGenClassWriter.java`, none in `OverloadSet.java`).
+
+*The rule.* Every method of a kind of expression, and every cast of an expression's value, is this branch's. So where `probe/together` has `accept(this)`, `evalFor`, `pushFor`, `castFor`, `castResult`, `castToTypeBelow`, `castTupleElement`, `needsCastTo`, `mentionsNumeralType` or `heldAboveDeclared`, take this branch's side. None of these names is left here.
+
+| Place in `CodeGen.java` | What to take |
+|---|---|
+| the imports; `overloading_schema` in the call of a generic method (indentation alone) | either |
+| the fields of evaluation after `STAYS` (`handOver`, against `evalFor`) | this branch's |
+| `forTypecase`, two places | this branch's. The two calls of `castResult` fall away |
+| a named function's closure, `entry.pushClosure` | this branch's |
+| before `emitFnApp`: the block of cast functions | this branch's side, which is empty |
+| `emitFnApp`'s head, against `forNativeOperation` | both: this branch's `emitFnApp`, and `forNativeOperation` turned, as below |
+| `generateForwardingFor` | the plan's: `writePlanned` replaces it. Leave out the count of parameters in its three calls of `forwardingMethod` (`3`, `Flatten.parameterCount(e.toDesc)`, `Flatten.parameterCount(e.desc) + 1`). The signature gives the count now |
+| the passes from `dumpOverloadedMethodChaining` to the bridges of later supertraits; `dumpTraitMethodSigs` | the plan's, which deletes them. Its `finderBridge` has the three loads of `genericNarrowingFinder`: `Slots.ofInstance(e.desc).loadFrom(mv, 0)` |
+| `generateGenericMethodClosureFinder` | the plan's `closureTable(…)`, with this branch's `Slots in` and the lines after it for the loads |
+| `CodeGenClassWriter.visitCGMethod` | both: `visitMethod` calls `visitCGMethod`, which first asks the plan's `flags(access, name, desc)` at the descriptor as it was given, then erases |
+
+*What git does not show.* **`probe/native-node` adds a kind of expression, `NativeOperation`. Without a line for it, `leave` refuses every function with a `builtinPrimitive` body as it meets the first one, so no library compiles.** The line and the method, not built:
+
+```java
+case NativeOperation x -> forNativeOperation(x);
+
+private Left forNativeOperation(NativeOperation x) {
+    debug("forNativeOperation ", x);
+    if (x.getHelper().isNone()) throw sayWhat(x, "No helper for " + x.getText());
+    NativeHelper helper = x.getHelper().unwrap();
+    List<Expr> args = x.getArgs();   // the declaration's parameters: none of them clears the stack
+    for (int i = 0; i < args.size(); i++) {
+        NativeHelper transfer = NativeTypes.argumentTransfer(helper, i);
+        compile(args.get(i), Wanted.at(transfer == null ? NativeTypes.wrapperDomain(helper, i) : transfer.getDomain().get(0)));
+        if (transfer != null) callNativeWrapper(x, transfer);
+    }
+    callNativeWrapper(x, helper);
+    NativeHelper transfer = NativeTypes.resultTransfer(helper);
+    if (transfer != null) callNativeWrapper(x, transfer);
+    return Left.at(transfer == null ? NativeTypes.wrapperRange(helper) : transfer.getRange());
+}
+```
+
+Its last three lines, which cast where the wrapper gives a wider type, fall away if `convert` casts from `Any` to a type variable and from `String` to a `FlatString`. By its rule it does. The byte oracle over the libraries shows it.
+
+*The two repairs of `probe/together`.*
+- `0dddd369ea`, a pair of a numeral that is cast: its change of `castFor` is needless here, and there is no `castFor`. Its test `NumeralPairWidened` is on this branch, letter for letter, and passes. The branch did have the fault, in shapes that the test does not hold: a pair that comes from a call or from an `exit`. Leaving out the cast, as `0dddd369ea` does, moves the failure of these shapes to where the pair is taken apart. So the cast stays, and makes the pair at the wider type, without a cast of the numeral (`InstantiatingClassloader.generalizedCastTo`). `NumeralPairAtWiderType` holds them.
+- `d6866dea77`, the arms of a `typecase`: needless here. `forTypecase` asks each arm for its value at the type wanted of the `typecase`, or at its own type where any is wanted. With `probe/tree-check` in the tree, `TypecaseArmsLeftAtJoin` prints PASS with the one library, and `TypecaseWhereItStands.fss`, beside this report, prints what walk prints with either library: arms of different function and pair types, called, taken apart, passed on, in a `try`, in a `label`, in a generic function.
+- **`TypecaseArmsLeftAtJoin` fails through the harness as it stands**, "disc 3 =/= disc3": the prelude's juxtaposition of a `String` and a `ZZ32` puts a space between them. Write `a.name() || n` in its line `a.name() n`. With that it passes with the prelude too.
+
+*What `probe/tree-check` changes for this branch.*
+- It found that a pair whose elements convert one by one had the wanted type on its node, not its elements' types: "TupleExpr has a type that does not fit its parts". The base has both places, and R-1711's repair reaches them more often. Repaired in `20cec825e7`.
+- `XXXTypecaseInTypecaseCoercedCompiled` compiles, and its run prints PASS, since the checker joins a `typecase`'s types: promote it, and its draft row (section 6) closes.
+- `ThrowInTupleCompiled`, a test of `probe/one-evaluator`, is refused by the tree check at its line 26: "Do holds a type that is not in normal form: ((BottomType, ZZ32), ZZ32) is BottomType". A pair whose element throws has the type of a pair, and the `do` around it repeats it. This branch does not touch that: the place holds no numeral and no conversion. So `probe/together` should show it without this branch. It is not repaired here.
+- `TreeCheck.java` must be `probe/together`'s, which reads `getOverloading()`.
+
+*Rung U of climb batch 45* (`39d81994d5`) repairs R-1711, R-1715, R-1542, R-1719 and R-1422 on `main`'s code generator, which this branch replaces.
+- Its six tests of repaired programs pass on this branch, and with `probe/tree-check` too. `TypecaseClauseCoercedCompiled` and `TupleBranchesWiderElement` are the same here, letter for letter.
+- `CodeGen.java`: this branch's side. `castResult` and `needsCastTo` fall away.
+- `CoercionDesugarer.scala`: this branch's `desugarUnionCoercion`. It writes no `asif`, so the exception for an `asif` in `TreeCheck`, which the report of `probe/together` proposes (its section 8.2, item 2), is not needed. `constituents` and `SExprUtil.copyCoercion` are the same text in both.
+- `XXXTypecaseTupleClauseTakenApart` prints PASS when run, with `probe/tree-check`: promote it. `XXXTupleBranchesWiderBesideNumeral` stays an expected failure.
+
+*Rung N* (P-204, one reader of compiled names) comes with `main`. `Naming.isNumeralType` reads such a name with a pattern of its own; it should then ask N's `CompiledName`.
 
 ## 9. A `double` through a call, a `typecase` and an `if`
 
@@ -298,14 +362,20 @@ A `typecase`'s `DUP` and `POP`, and the `DUP` and `SWAP` of a tuple that a decla
 
 ## 10. Checks
 
-On the branch's last code, built whole, with both libraries, unless a line says otherwise. Three checks are unfinished; `NEXT.md` beside this report says what is left.
+All on `f775e9533d`, the branch's last code, built whole with both libraries, unless a line says otherwise.
 
-- **Tests of the compiled path**, through the harness: `compiler_tests`, OK (1187 tests), and OK (3 tests) for the two that came last. After `02d0e62050`, which changes one line of the checker, the tests of numerals, tuples, joins, conversions, inference and overloading, and this branch's own, ran again: OK (509 tests). They are this branch's own, those that use a mechanism that it changed (calls, tuples, arrows, `if`, `typecase`, `try`, `label`, `atomic`, loops, mutable variables, dispatch, closures), those of numerals, conversions and inference, since one line of the checker changed, and every expected failure of the folder. `one_library_tests` with `FORTRESS_LIBRARY=one`: OK (367 tests), with every expected failure of that folder. No whole suite and no gate ran.
-- **JUnit**: the 23 `JUTest` classes of `compiler`, `compiler/codegen` and `runtimeSystem`, and `MethodSizeJUTest`: OK on the build of `738ce5d618`. **Not run again** since `8e89036ce1`.
-- **The byte oracle**, against `ca17721b5d`: **unfinished.** The base side is whole, every step with exit 0, 24 of 24 atomic programs PASS. The side of `02d0e62050` was stopped in its atomic programs; until there every step had exit 0, and the two Mandelbrot programs and the three quick checks print PASS. The comparison of the jars and its negative control did not run. The libraries' class files alone were compared with `library-same.py` (section 5).
-- **The class check** (`link-check.sh`), on the caches of the oracle's two sides: **not run yet.**
-- **Programs that tried to break it**, beside this report, each with what it tries in its first line. Compiled, at one thread and at four, and with `FORTRESS_LIBRARY=one`, each prints what walk prints. `DispatchAndGenerics` compiles with the one library alone. On the prelude, the juxtaposition of a number and a string puts a space between them, which walk and the one library do not.
-- **What the programs found**, each repaired: the dropped assignment (`e8e6e4c87e`); the answer of a dispatch arm at a narrower tuple type (`93cbb6fd55`); the `typecase` without an `else` clause, on which the compile stopped (R-1711); and two defects of that repair's first form, a wrong answer at a union of numerals' own types, which is refused now (R-1714), and a call that ran another declaration than before (`02d0e62050`).
+- **Tests of the compiled path**, through the harness. `compiler_tests`: OK (1031 tests) in one JVM. They are every expected failure of the folder, this branch's own tests, and those of numerals, tuples, joins, conversions, inference and overloading. The tests of the other mechanisms that the branch changed (calls, arrows, `if`, `typecase`, `try`, `label`, `atomic`, loops, mutable variables, dispatch, closures) ran at `1a6ecaa777`, with the rest: OK (1187 tests). `one_library_tests` with `FORTRESS_LIBRARY=one`: OK (253 tests) in one JVM, every expected failure among them; at `1a6ecaa777`, OK (367 tests). No whole suite and no gate ran.
+- **JUnit**, the `JUTest` classes of `compiler`, `compiler/codegen`, `runtimeSystem` and `scala_src`, and `MethodSizeJUTest`: 37 classes, 144 tests, OK.
+- **The byte oracle**, against `ca17721b5d`: every one of the 67 steps of each side has exit 0. The two Mandelbrot programs, the three quick checks and 24 of 24 atomic programs print PASS, and there is no `VerifyError`. The negative control caught 52 of 52 flips. 129 of 339 jars differ, as they should, since the branch changes the code:
+  - the library's jars and each program's own classes, by the kinds of section 5;
+  - the instances that the class loader makes, which are copies of the library's templates;
+  - the tuple classes, in the method `castTo` alone, which answers a tuple of the type itself (`f5fce9771a`, of `probe/one-evaluator`);
+  - two classes `…#2` more, each the second copy of a function expression that holds an `atomic` block, in an arm of a `do … also do …`: such an arm has a copy that runs in line now (step 3);
+  - in the runs, 299 small interfaces `Arrow⟦…⟧` more over all programs. Where a cast is gone, the JVM's verifier loads the arrow type to see that it is an interface. With the verifier switched off, the four of `AtomicExprCompiled` are not loaded;
+  - in five runs, `NaturalNumeral⟦1,10,0⟧` is no longer loaded, since `strToFloat` no longer names it.
+- **The class check** (`link-check.sh`), on the caches of the oracle's side of this branch: "new: none" for both libraries.
+- **Programs that tried to break it**, beside this report, each with what it tries in its first line. Compiled, at one thread and at four, and with `FORTRESS_LIBRARY=one`, each prints what walk prints. `DispatchAndGenerics` compiles with the one library alone, and `TypecaseWhereItStands` only with `probe/tree-check` in the tree, where it ran so too. On the prelude, the juxtaposition of a number and a string puts a space between them, which walk and the one library do not.
+- **What the programs found**, each repaired: the dropped assignment (`e8e6e4c87e`); the answer of a dispatch arm at a narrower tuple type (`93cbb6fd55`); the `typecase` without an `else` clause, on which the compile stopped (R-1711); the pair of a numeral that a call or an `exit` gives (`f60c742212`); and three defects of R-1711's repair in its first form: a wrong answer at a union of numerals' own types, which is refused now (R-1714), a call that ran another declaration than before (`02d0e62050`), and a union in a union or in a tuple, on which the compile stopped (`f775e9533d`, found by rung U's test).
 
 **A test that is gone.** `ArmInLineJUTest.testAnArmWithATryKeepsItsTask` held that an arm with a `try` never runs in line, since its handler would clear the waiting values. Since step 3 it can, so the test and the code that refused such an arm are gone. `AtomicBlockLaterArgument` holds the values now.
 
@@ -314,6 +384,7 @@ On the branch's last code, built whole, with both libraries, unless a line says 
 - **The dispatch methods' loads** (section 7), after piece 10.
 - **The descriptor of an intersection at run time** (R-559, R-1472, and the generic case of R-339): `MethodInstantiater.rttiReference` and a class beside `Union`.
 - **An arm of a parallel group is compiled twice,** once for its task and once in line. This was so before the probe. Since an arm with a `try` now also runs in line, more arms have both copies: in the two libraries, the arms of eight classes. All in all the libraries' class files shrink (section 5).
+- **A type parameter that numerals alone fix** (R-1669, R-1714, and the refusal "Can't convert a value of one of several numerals' own types yet"): the checker gives it the numerals' own type, or a union of them, which no value's class can tell apart. The repair is the checker's (`Functionals.preDefault`, section 6).
 - **`SubscriptExpr`** keeps its method, which throws at its first line. It is the team's, and its idea, a direct call of a vector's subscript, lives in the method calls that the desugarer makes. `printExprAndClassInfo` is a debugging help of the team's without a caller. Both are left.
 
 **Rules that the skill `fortress-repo` should learn** (`references/compiler.md`):
