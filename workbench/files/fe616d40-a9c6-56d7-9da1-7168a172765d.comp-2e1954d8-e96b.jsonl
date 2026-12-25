@@ -106,3 +106,17 @@
 {"id": "3e64ec3e-02bd", "file": "explorations/coordinator/PROBE-SESSION.md", "version": "448ee14b53a7", "at": "origin/probe/session", "how": "read", "part": "part"}
 {"id": "69ff774f-c361", "file": "/tmp/claude-0/s/942566632896/scratchpad/batch45/checkins.txt", "how": "read", "part": "last 8, filtered"}
 {"id": "9ae0bdd1-8db0", "file": "/tmp/claude-0/s/942566632896/scratchpad/skill-principles/rewrite-workflow.js", "how": "searched", "part": "1-1 3-3 100-100 129-129 166-167 172-172 189-189", "words": "page"}
+{"id": "c4d0ee48-9cd9", "file": ".claude/skills/coordinator/references/workbench.md", "tree": "fortress-week-spend", "how": "searched", "part": "1-1 72-72 96-96 105-105", "words": "dollar\\|per point\\|points"}
+{"id": "c4d0ee48-9cd9", "file": "#", "how": "read", "part": "1-1"}
+{"id": "c4d0ee48-9cd9", "file": "no-clone:", "how": "read", "part": "1-1"}
+{"id": "c4d0ee48-9cd9", "file": "he", "how": "read", "part": "1-1"}
+{"id": "c4d0ee48-9cd9", "file": "waits,", "how": "read", "part": "1-1"}
+{"id": "c4d0ee48-9cd9", "file": "one", "how": "read", "part": "1-1"}
+{"id": "c4d0ee48-9cd9", "file": "look", "how": "read", "part": "1-1"}
+{"id": "c4d0ee48-9cd9", "file": "at", "how": "read", "part": "1-1"}
+{"id": "c4d0ee48-9cd9", "file": "the", "how": "read", "part": "1-1"}
+{"id": "c4d0ee48-9cd9", "file": "numbers", "how": "read", "part": "1-1"}
+{"id": "bf434a00-3d47", "file": ".claude/skills/coordinator/scripts/annotate/annotate.py", "version": "192253eb2bf9", "how": "searched", "part": "25-25", "words": "dollars\\? \\(a\\|per\\) point\\|for one point\\|DOLLARS\\b\\|usd_per\\|per_point"}
+{"id": "bf434a00-3d47", "file": "/tmp/claude-0/s/942566632896/scratchpad/skill-principles/run/one/subjects/*/log.tsv", "how": "read", "part": "part"}
+{"id": "4c4a6855-462d", "file": "/proc/sys/kernel/random/uuid", "how": "read"}
+{"id": "8e7e0c21-5e6f", "file": "/tmp/claude-0/s/942566632896/scratchpad/skill-principles/round-1.md", "how": "read", "part": "last 600 bytes"}
