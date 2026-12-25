@@ -1,0 +1,9 @@
+{"type":"launched","inputSha256":"6f9263c5cf917278f830117b71ca4a0977c78f00c40d4bc844336862c651778e"}
+{"type":"started","key":"v2:103581cf157053dc3a5f2ff2b464b98e2d11165c93acc0a209d066e48863072b","agentId":"a2244a03e28504ce1","label":"coordinator, read: core-1","phase":"Read: coordinator"}
+{"type":"started","key":"v2:99a6ee3aa2321593ed512aad82338eea54c6b1fbef53eb416753816a0e8f74ad","agentId":"a8594f2b25c80f66d","label":"coordinator, read: core-2","phase":"Read: coordinator"}
+{"type":"started","key":"v2:37231ef9e070832a84e513cf3363bce0d46e921be1bf18dabe399f5f6fb31aa7","agentId":"acba7571f1bad76e0","label":"coordinator, read: core-3","phase":"Read: coordinator"}
+{"type":"started","key":"v2:adbcd4a5b52603c6e4469bc82ed5999325ba1f09193d40ad48a0ac70acc50820","agentId":"ad1e21d3a31c07383","label":"coordinator, read: batch","phase":"Read: coordinator"}
+{"type":"started","key":"v2:92941604167a711eae031505460f7b0350928d85bf65a10728c227087d42e365","agentId":"a49d7ba4df1518457","label":"coordinator, read: skills","phase":"Read: coordinator"}
+{"type":"started","key":"v2:f265b6e41dc1b1eaf34978ee416f1333eea5a3ea8687dabd65176ad75dda1b21","agentId":"aaa90809603d7bb01","label":"fortress-repo, read: core","phase":"Read: fortress-repo"}
+{"type":"started","key":"v2:a8e59e15bd011f58b7670ea39cca4de6c30933bb500e11c8d9046dc6e03242bd","agentId":"a8355e23e68b4bea5","label":"fortress-repo, read: record","phase":"Read: fortress-repo"}
+{"type":"started","key":"v2:328cfe12492419fdf505f367f9b147d216a5d707c7e66fa59d06947102396d7d","agentId":"ad228bf8e7083b33e","label":"fortress-repo, read: compiler","phase":"Read: fortress-repo"}
