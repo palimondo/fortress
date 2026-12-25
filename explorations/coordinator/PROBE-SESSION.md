@@ -38,7 +38,7 @@ The list and its reasons: `explorations/reviews/cleanup-batch-candidates-2026-12
 - `probe/all-errors`: piece 1, a finished patch.
 - `probe/class-check-gate`: the class check as a step of the gate ("Before the batch"), a finished patch.
 - `probe/facts-fields`: piece 18, a finished patch; the wording of its refusal is a decision to report.
-- `probe/dead-code`: piece 8, a finished patch, with the idea of each piece of the team's code that goes or stays (P-210).
+- `probe/dead-code`: piece 8, by the coordinating session's new order of 2026-12-25, 01:00 UTC, which replaces "a finished patch". Nothing that the team wrote is deleted, moved or commented out (P-210). A report says for each piece of the team's code what it was meant to do and how, who wrote it, where its idea lives on, and what would finish it; the curator decides on it piece by piece. A patch only for leftovers of the revival's own, each with the commit that wrote it, and for the work done for nothing (the call stack's text for each instruction, the check that runs twice at each error), with the team's code left in place.
 
 **Not yours:** probe 3 is done (`probe/names`). Probe 7 and piece 12 wait for the curator's answer to review-queue item 711.
 
