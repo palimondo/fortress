@@ -164,11 +164,19 @@ object STypesUtil {
   }
 
   // The "special" arrow includes the declaring trait/object so one can decide
-  // which is more specific, taking inheritance into account.
-  def makeSpecialArrowFromFunctionalMethod(f: FunctionalMethod): Option[ArrowType] =
+  // which is more specific, taking inheritance into account.  A type inherits a
+  // method at an instance of the declaring trait: the self type has its static
+  // arguments, and the method's trait static parameters are the inheriting type's.
+  def makeSpecialArrowFromFunctionalMethod(f: FunctionalMethod): Option[ArrowType] = {
+    val args = toOption(f.selfType) match {
+      case Some(s: TraitSelfType) => s.getNamed match {
+        case t: TraitType if t.getName.getText == f.declaringTrait.getText => t.getArgs
+        case _ => staticParamsToArgs(f.traitStaticParameters) }
+      case _ => staticParamsToArgs(f.traitStaticParameters)
+    }
     makeArrowFromFunctional(f, true, false,
-                            Some(NF.makeTraitType(nameBySelfType(f.declaringTrait, toOption(f.selfType)),
-                                                  staticParamsToArgs(f.traitStaticParameters))))
+                            Some(NF.makeTraitType(nameBySelfType(f.declaringTrait, toOption(f.selfType)), args)))
+  }
 
   /**
    * The name of a trait or object, given by its declaration's header, with the api that the
