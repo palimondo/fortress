@@ -8602,7 +8602,7 @@ public class TemplateNodeDepthFirstVisitor_void extends NodeVisitorRunnable1 {
         recur(that.getInfo());
         recur(that.getObj());
         recur(that.getField());
-        recurOnOptionOfType(that.getOverloadingType());
+        recurOnOptionOfOverloading(that.getOverloading());
         forFieldRefOnly(that);
     }
 
@@ -8735,8 +8735,7 @@ public class TemplateNodeDepthFirstVisitor_void extends NodeVisitorRunnable1 {
         recur(that.getMethod());
         recurOnListOfStaticArg(that.getStaticArgs());
         recur(that.getArg());
-        recurOnOptionOfType(that.getOverloadingType());
-        recurOnOptionOfType(that.getOverloadingSchema());
+        recurOnOptionOfOverloading(that.getOverloading());
         forMethodInvocationOnly(that);
     }
 
@@ -10378,7 +10377,7 @@ public class TemplateNodeDepthFirstVisitor_void extends NodeVisitorRunnable1 {
         for_SyntaxTransformationFieldRefDoFirst(that);
         recur(that.getObj());
         recur(that.getField());
-        recurOnOptionOfType(that.getOverloadingType());
+        recurOnOptionOfOverloading(that.getOverloading());
         recur(that.getInfo());
         for_SyntaxTransformationFieldRefOnly(that);
     }
@@ -10532,8 +10531,7 @@ public class TemplateNodeDepthFirstVisitor_void extends NodeVisitorRunnable1 {
         recur(that.getMethod());
         recurOnListOfStaticArg(that.getStaticArgs());
         recur(that.getArg());
-        recurOnOptionOfType(that.getOverloadingType());
-        recurOnOptionOfType(that.getOverloadingSchema());
+        recurOnOptionOfOverloading(that.getOverloading());
         recur(that.getInfo());
         for_SyntaxTransformationMethodInvocationOnly(that);
     }
@@ -14980,6 +14978,10 @@ public class TemplateNodeDepthFirstVisitor_void extends NodeVisitorRunnable1 {
     }
 
     public void recurOnOptionOfOp(Option<Op> that) {
+        if (!that.isNone()) recur(that.unwrap());
+    }
+
+    public void recurOnOptionOfOverloading(Option<Overloading> that) {
         if (!that.isNone()) recur(that.unwrap());
     }
 

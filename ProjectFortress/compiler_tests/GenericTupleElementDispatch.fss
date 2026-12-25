@@ -1,0 +1,31 @@
+(* A call that a generic declaration at a tuple can take runs the most specific declaration at the run-time types of the tuple's elements, not at the types at which the tuple was made (functions.tex, section "Function Applications"). *)
+component GenericTupleElementDispatch
+export Executable
+
+one(x: Any): String = "Any"
+one[\T extends Any\](x: (T, ZZ32)): String = "ZZ32"
+
+object Obj
+    two[\T extends Any\](x: (T, Object)): String = "Object"
+    two[\T extends Any\](x: (T, ZZ32)): String = "ZZ32"
+    beside[\T extends Any\](k: ZZ32, x: (T, Object)): String = "Object"
+    beside[\T extends Any\](k: ZZ32, x: (T, ZZ32)): String = "ZZ32"
+    any[\T extends Any\](k: ZZ32, x: (T, Any)): String = "Any"
+    any[\T extends Any\](k: ZZ32, x: (T, ZZ32)): String = "ZZ32"
+end
+
+run(): () = do
+    number: (ZZ32, Object) = (1, 3)
+    text: (ZZ32, Object) = (1, "s")
+    assert(one(number), "ZZ32", "a function beside one of Any")
+    assert(one(text), "Any", "the function of Any")
+    assert(Obj.two[\ZZ32\](number), "ZZ32", "a tuple alone")
+    assert(Obj.two[\ZZ32\](text), "Object", "a tuple alone, of a String")
+    assert(Obj.beside[\ZZ32\](0, number), "ZZ32", "a tuple beside another argument")
+    assert(Obj.beside[\ZZ32\](0, text), "Object", "a tuple of a String beside another argument")
+    assert(Obj.any[\ZZ32\](0, number), "ZZ32", "beside a declaration at Any")
+    assert(Obj.any[\ZZ32\](0, text), "Any", "the declaration at Any")
+    println("PASS")
+  end
+
+end

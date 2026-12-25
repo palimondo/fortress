@@ -416,7 +416,8 @@ trait Misc { self: STypeChecker with Common with Functionals =>
       val (checkedObj, best, callType) =
         checkDottedCall(expr, obj, field, Nil, EF.makeVoidLiteralExpr(span), expected,
                         DottedKind.Getter).getOrElse(return expr)
-      SFieldRef(SExprInfo(span, parens, Some(callType)), checkedObj, field, Some(best.arrow))
+      SFieldRef(SExprInfo(span, parens, Some(callType)), checkedObj, field,
+                Some(chosenMethod(best.fnl.get.asInstanceOf[Method], field, best.arrow, None)))
     }
 
     //ToDo: Why isn't this a Decl?

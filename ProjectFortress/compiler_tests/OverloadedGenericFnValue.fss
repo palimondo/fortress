@@ -1,0 +1,46 @@
+(* A name of several generic declarations with written static arguments, bound to a variable that no arrow type receives, is the overloaded function of the declarations that take those arguments: a call runs the most specific one at its arguments, and the value has each one's arrow type (functions.tex, section "Function Applications"). *)
+component OverloadedGenericFnValue
+export Executable
+
+gg[\T extends Object\](x: T): T = x
+gg[\T extends Object\](x: T, y: T): T = y
+
+hh[\T extends Object\](x: T): String = "one"
+hh[\T extends Object\](x: T, y: Any): String = "T, Any"
+hh[\T extends Object\](x: T, y: ZZ32): String = "T, ZZ32"
+hh(x: ZZ32, y: String): String = "plain"
+
+app(g: ZZ32 -> ZZ32, x: ZZ32): ZZ32 = g(x)
+app2(g: (ZZ32, ZZ32) -> ZZ32, x: ZZ32): ZZ32 = g(x, x + 1)
+
+kind(g: ZZ32 -> ZZ32): String = "one"
+kind(x: Any): String = "no function of one"
+kind2(g: (ZZ32, ZZ32) -> ZZ32): String = "two"
+kind2(x: Any): String = "no function of two"
+
+inside[\T extends Object\](a: T, b: T): T = do
+    g = gg[\T\]
+    g(g(a), b)
+  end
+
+run(): () = do
+    f = gg[\ZZ32\]
+    assert(f(3), 3, "one argument")
+    assert(f(3, 4), 4, "two arguments")
+    assert(app(f, 5), 5, "the variable passed at an arrow type of one argument")
+    assert(app2(f, 5), 6, "the variable passed at an arrow type of two arguments")
+    k: (ZZ32, ZZ32) -> ZZ32 = f
+    assert(k(7, 8), 8, "the variable bound at a declared arrow type")
+    a: Any = f
+    assert(kind(a), "one", "the value dispatched on as a function of one argument")
+    assert(kind2(a), "two", "the value dispatched on as a function of two arguments")
+    assert(inside[\String\]("a", "b"), "b", "at a static parameter of the enclosing function")
+    h = hh[\String\]
+    assert(h("a"), "one", "the only declaration of one parameter")
+    x: Any = 1
+    assert(h("a", x), "T, ZZ32", "the most specific of two at the arguments' run-time types")
+    assert(h("a", "b"), "T, Any", "the less specific of two")
+    println("PASS")
+  end
+
+end

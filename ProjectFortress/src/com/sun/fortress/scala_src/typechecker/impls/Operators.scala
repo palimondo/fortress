@@ -12,6 +12,7 @@
 package com.sun.fortress.scala_src.typechecker.impls
 
 import com.sun.fortress.compiler.Types
+import com.sun.fortress.compiler.index.Method
 import com.sun.fortress.exceptions.InterpreterBug.bug
 import com.sun.fortress.exceptions.StaticError.errorMsg
 import com.sun.fortress.nodes._
@@ -501,8 +502,9 @@ trait Operators { self: STypeChecker with Common with Functionals =>
         case SFieldRef(SExprInfo(span, paren, _), obj, field, _) =>
           val (checkedObj, best, _) =
             checkDottedCall(expr, obj, field, Nil, rhs, None, DottedKind.Setter).getOrElse(return expr)
-          val AppCandidate(arrow, _, List(checkedRhs), _, _) = best
-          (SFieldRef(SExprInfo(span, paren, Some(arrow.getDomain)), checkedObj, field, Some(arrow)), checkedRhs)
+          val AppCandidate(arrow, _, List(checkedRhs), _, setter) = best
+          (SFieldRef(SExprInfo(span, paren, Some(arrow.getDomain)), checkedObj, field,
+                     Some(chosenMethod(setter.get.asInstanceOf[Method], field, arrow, None))), checkedRhs)
 
         case SSubscriptExpr(info @ SExprInfo(span, paren, _), obj, subs, Some(op), sargs) =>
           // Check obj and subs ahead of time to make sure they all get typed.

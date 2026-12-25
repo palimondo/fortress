@@ -1,0 +1,28 @@
+(* Two generic methods of one name that each take one tuple: a dotted call passes its tuple as one value, and runs the most specific declaration that takes it (functions.tex, section "Function Applications"). *)
+component OverloadedGenericMethodTuple
+export Executable
+
+object Obj
+    one[\T extends Any\](x: (T, ZZ32)): String = "one"
+    two[\T extends Any\](x: (T, Object)): String = "two Object"
+    two[\T extends Any\](x: (T, ZZ32)): String = "two ZZ32"
+end
+
+trait Tr
+    tw[\T extends Any\](x: (T, Object)): T = do (a, b) = x; a end
+    tw[\T extends Any\](x: (T, ZZ32)): T = do (a, b) = x; println(b); a end
+end
+
+object Ob extends Tr end
+
+run(): () = do
+    assert(Obj.one[\ZZ32\]((1, 2)), "one", "the only generic method of its name")
+    assert(Obj.two[\ZZ32\]((1, 2)), "two ZZ32", "the more specific of two")
+    assert(Obj.two[\ZZ32\]((1, "s")), "two Object", "the less specific of two")
+    t: Tr = Ob
+    assert(t.tw[\ZZ32\]((3, 2)), 3, "a trait's, the more specific, whose body reads the tuple")
+    assert(t.tw[\String\](("a", "s")), "a", "a trait's, the less specific")
+    println("PASS")
+  end
+
+end

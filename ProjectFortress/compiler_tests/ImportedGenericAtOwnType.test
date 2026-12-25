@@ -1,0 +1,6 @@
+# A generic declaration of another component runs at a type that the program declares.
+tests=ImportedGenericAtOwnType
+compile
+link
+run
+run_out_contains=PASS

@@ -469,12 +469,12 @@ class TypeWellFormedChecker(compilation_unit: CompilationUnitIndex,
         // so checking them here either reports them unbound or fails the kind-env
         // lookup outright.  Each declaration is checked where it is declared.
         walk(args)
-      case SMethodInvocation(_, getObj, getMethod, getStaticArgs, getArg, getOverloadingType, getOverloadingSchema) =>
+      case SMethodInvocation(_, getObj, getMethod, getStaticArgs, getArg, getOverloading) =>
         walk(getObj)
         walk(getMethod)
-        walkStaticArgs(getStaticArgs, kindsAt(getOverloadingSchema.toList, getStaticArgs.size))
+        walkStaticArgs(getStaticArgs, kindsAt(getOverloading.flatMap(o => toOption(o.getSchema)).toList, getStaticArgs.size))
         walk(getArg)
-        walk(getOverloadingType)
+        walk(getOverloading)
       case SOverloading(_, _, _, t, _) => walk(t)
       // A variable's right-hand side before the body that uses it, so that a type it gives
       // the variable is met first where it is made.

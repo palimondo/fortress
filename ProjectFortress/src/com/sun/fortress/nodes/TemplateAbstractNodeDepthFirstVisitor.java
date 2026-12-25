@@ -342,7 +342,7 @@ public abstract class TemplateAbstractNodeDepthFirstVisitor<RetType> extends Abs
         return forPrimaryOnly(that);
     }
 
-    public RetType forFieldRefOnly(FieldRef that, RetType obj_result, RetType field_result, Option<RetType> overloadingType_result) {
+    public RetType forFieldRefOnly(FieldRef that, RetType obj_result, RetType field_result, Option<RetType> overloading_result) {
         return forPrimaryOnly(that);
     }
 
@@ -406,7 +406,7 @@ public abstract class TemplateAbstractNodeDepthFirstVisitor<RetType> extends Abs
         return forCoercionInvocationOnly(that, toType_result, arg_result);
     }
 
-    public RetType forMethodInvocationOnly(MethodInvocation that, RetType obj_result, RetType method_result, List<RetType> staticArgs_result, RetType arg_result, Option<RetType> overloadingType_result, Option<RetType> overloadingSchema_result) {
+    public RetType forMethodInvocationOnly(MethodInvocation that, RetType obj_result, RetType method_result, List<RetType> staticArgs_result, RetType arg_result, Option<RetType> overloading_result) {
         return forPrimaryOnly(that);
     }
 
@@ -1306,8 +1306,8 @@ public abstract class TemplateAbstractNodeDepthFirstVisitor<RetType> extends Abs
         return forVarRefOnly(that, varId_result, staticArgs_result);
     }
 
-    public RetType for_SyntaxTransformationFieldRefOnly(_SyntaxTransformationFieldRef that, RetType obj_result, RetType field_result, Option<RetType> overloadingType_result) {
-        return forFieldRefOnly(that, obj_result, field_result, overloadingType_result);
+    public RetType for_SyntaxTransformationFieldRefOnly(_SyntaxTransformationFieldRef that, RetType obj_result, RetType field_result, Option<RetType> overloading_result) {
+        return forFieldRefOnly(that, obj_result, field_result, overloading_result);
     }
 
     public RetType for_SyntaxTransformationFunctionalRefOnly(_SyntaxTransformationFunctionalRef that, List<RetType> staticArgs_result, RetType originalName_result, List<RetType> names_result, List<RetType> interpOverloadings_result, List<RetType> newOverloadings_result, Option<RetType> overloadingType_result, Option<RetType> overloadingSchema_result) {
@@ -1370,8 +1370,8 @@ public abstract class TemplateAbstractNodeDepthFirstVisitor<RetType> extends Abs
         return forUnionCoercionInvocationOnly(that, toType_result, arg_result, fromTypes_result, fromCoercions_result);
     }
 
-    public RetType for_SyntaxTransformationMethodInvocationOnly(_SyntaxTransformationMethodInvocation that, RetType obj_result, RetType method_result, List<RetType> staticArgs_result, RetType arg_result, Option<RetType> overloadingType_result, Option<RetType> overloadingSchema_result) {
-        return forMethodInvocationOnly(that, obj_result, method_result, staticArgs_result, arg_result, overloadingType_result, overloadingSchema_result);
+    public RetType for_SyntaxTransformationMethodInvocationOnly(_SyntaxTransformationMethodInvocation that, RetType obj_result, RetType method_result, List<RetType> staticArgs_result, RetType arg_result, Option<RetType> overloading_result) {
+        return forMethodInvocationOnly(that, obj_result, method_result, staticArgs_result, arg_result, overloading_result);
     }
 
     public RetType for_SyntaxTransformationMathPrimaryOnly(_SyntaxTransformationMathPrimary that, RetType multiJuxt_result, RetType infixJuxt_result, RetType front_result, List<RetType> rest_result) {
@@ -4246,8 +4246,8 @@ public abstract class TemplateAbstractNodeDepthFirstVisitor<RetType> extends Abs
     public RetType forFieldRef(FieldRef that) {
         RetType obj_result = recur(that.getObj());
         RetType field_result = recur(that.getField());
-        Option<RetType> overloadingType_result = recurOnOptionOfType(that.getOverloadingType());
-        return forFieldRefOnly(that, obj_result, field_result, overloadingType_result);
+        Option<RetType> overloading_result = recurOnOptionOfOverloading(that.getOverloading());
+        return forFieldRefOnly(that, obj_result, field_result, overloading_result);
     }
 
     public RetType forFnRef(FnRef that) {
@@ -4351,9 +4351,8 @@ public abstract class TemplateAbstractNodeDepthFirstVisitor<RetType> extends Abs
         RetType method_result = recur(that.getMethod());
         List<RetType> staticArgs_result = recurOnListOfStaticArg(that.getStaticArgs());
         RetType arg_result = recur(that.getArg());
-        Option<RetType> overloadingType_result = recurOnOptionOfType(that.getOverloadingType());
-        Option<RetType> overloadingSchema_result = recurOnOptionOfType(that.getOverloadingSchema());
-        return forMethodInvocationOnly(that, obj_result, method_result, staticArgs_result, arg_result, overloadingType_result, overloadingSchema_result);
+        Option<RetType> overloading_result = recurOnOptionOfOverloading(that.getOverloading());
+        return forMethodInvocationOnly(that, obj_result, method_result, staticArgs_result, arg_result, overloading_result);
     }
 
     public RetType forMathPrimary(MathPrimary that) {
@@ -5447,8 +5446,8 @@ public abstract class TemplateAbstractNodeDepthFirstVisitor<RetType> extends Abs
     public RetType for_SyntaxTransformationFieldRef(_SyntaxTransformationFieldRef that) {
         RetType obj_result = recur(that.getObj());
         RetType field_result = recur(that.getField());
-        Option<RetType> overloadingType_result = recurOnOptionOfType(that.getOverloadingType());
-        return for_SyntaxTransformationFieldRefOnly(that, obj_result, field_result, overloadingType_result);
+        Option<RetType> overloading_result = recurOnOptionOfOverloading(that.getOverloading());
+        return for_SyntaxTransformationFieldRefOnly(that, obj_result, field_result, overloading_result);
     }
 
     public RetType for_SyntaxTransformationFunctionalRef(_SyntaxTransformationFunctionalRef that) {
@@ -5569,9 +5568,8 @@ public abstract class TemplateAbstractNodeDepthFirstVisitor<RetType> extends Abs
         RetType method_result = recur(that.getMethod());
         List<RetType> staticArgs_result = recurOnListOfStaticArg(that.getStaticArgs());
         RetType arg_result = recur(that.getArg());
-        Option<RetType> overloadingType_result = recurOnOptionOfType(that.getOverloadingType());
-        Option<RetType> overloadingSchema_result = recurOnOptionOfType(that.getOverloadingSchema());
-        return for_SyntaxTransformationMethodInvocationOnly(that, obj_result, method_result, staticArgs_result, arg_result, overloadingType_result, overloadingSchema_result);
+        Option<RetType> overloading_result = recurOnOptionOfOverloading(that.getOverloading());
+        return for_SyntaxTransformationMethodInvocationOnly(that, obj_result, method_result, staticArgs_result, arg_result, overloading_result);
     }
 
     public RetType for_SyntaxTransformationMathPrimary(_SyntaxTransformationMathPrimary that) {
@@ -9056,6 +9054,11 @@ public abstract class TemplateAbstractNodeDepthFirstVisitor<RetType> extends Abs
     }
 
     public Option<RetType> recurOnOptionOfOp(Option<Op> that) {
+        if (that.isNone()) return Option.<RetType>none();
+        else return Option.<RetType>some(recur(that.unwrap()));
+    }
+
+    public Option<RetType> recurOnOptionOfOverloading(Option<Overloading> that) {
         if (that.isNone()) return Option.<RetType>none();
         else return Option.<RetType>some(recur(that.unwrap()));
     }

@@ -1,0 +1,62 @@
+--- a/ProjectFortress/src/com/sun/fortress/runtimeSystem/Naming.java
++++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/Naming.java
+@@ -909,7 +909,7 @@
+             String s, int start, int i, boolean mangleOrNot, StringBuilder erasedContent, boolean erase_UI) {
+         if (i - start > 0) {
+             s = s.substring(start, i);
+-            if (erase_UI && s.startsWith(UNION_OX)) {
++            if (erase_UI && (s.startsWith(UNION_OX) || s.startsWith(INTERSECTION_OX))) {
+                     erasedContent.append(s);
+                     s = ERASED_UNION_TYPE;
+                     sb.append(s);
+--- a/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiatingClassloader.java
++++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiatingClassloader.java
+@@ -2458,7 +2458,7 @@
+         generalizedCastTo(mv, cast_to, true);
+     }
+     public static void generalizedCastTo(MethodVisitor mv, String cast_to, boolean from_object) {
+-        if (cast_to.startsWith(Naming.UNION_OX)) {
++        if (cast_to.startsWith(Naming.UNION_OX) || cast_to.startsWith(Naming.INTERSECTION_OX)) {
+             // do nothing, it will be erased!
+         } else if (cast_to.startsWith(Naming.TUPLE_OX)) {
+             List<String> cast_to_parameters = RTHelpers.extractStringParameters(cast_to);
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGenClassWriter.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGenClassWriter.java
+@@ -110,18 +110,22 @@
+     }
+ 
+     public MethodVisitor visitMethod(int access, String name, String desc, String signature, String[] exceptions) {
+-        name = Naming.mangleMemberName(name);
++        /* A union's or an intersection's descriptor is Object's, and the method's name keeps the type, as a call names it (ManglingMethodVisitor). */
++        StringBuilder erased = new StringBuilder();
+         signature = Naming.mangleFortressIdentifier(signature);
+-        desc = Naming.mangleMethodSignature(desc);
++        desc = Naming.mangleMethodSignature(desc, erased, true);
++        name = Naming.mangleMemberName(Naming.pointyDelimitedInitMethod(name) ? name : name + erased);
+ 
+         return new CodeGenMethodVisitor(access, name, desc, signature, exceptions,
+                                         visitNoMangleMethod(access, name, desc, signature, exceptions));
+     }
+ 
+     public CodeGenMethodVisitor visitCGMethod(int access, String name, String desc, String signature, String[] exceptions) {
+-        name = Naming.mangleMemberName(name);
++        /* A union's or an intersection's descriptor is Object's, and the method's name keeps the type, as a call names it (ManglingMethodVisitor). */
++        StringBuilder erased = new StringBuilder();
+         signature = Naming.mangleFortressIdentifier(signature);
+-        desc = Naming.mangleMethodSignature(desc);
++        desc = Naming.mangleMethodSignature(desc, erased, true);
++        name = Naming.mangleMemberName(Naming.pointyDelimitedInitMethod(name) ? name : name + erased);
+ 
+         return new CodeGenMethodVisitor(access, name, desc, signature, exceptions,
+                                         visitNoMangleMethod(access, name, desc, signature, exceptions));
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/ManglingMethodVisitor.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/ManglingMethodVisitor.java
+@@ -124,7 +124,7 @@
+         
+         if (opcode == Opcodes.INSTANCEOF && type.startsWith(Naming.UNION_OX)) {
+             InstantiatingClassloader.generalizedInstanceOf(this, type);
+-        } else if (opcode == Opcodes.CHECKCAST && type.startsWith(Naming.UNION_OX)) {
++        } else if (opcode == Opcodes.CHECKCAST && (type.startsWith(Naming.UNION_OX) || type.startsWith(Naming.INTERSECTION_OX))) {
+             InstantiatingClassloader.generalizedCastTo(this, type);
+         } else {
+             type = Naming.mangleFortressIdentifier(type);
