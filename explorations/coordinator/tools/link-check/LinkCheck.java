@@ -22,7 +22,8 @@ import com.sun.fortress.runtimeSystem.Naming;
  * LinkCheck [-o FILE] [-known FILE] TO-CHECK... -- MAY-CALL...
  *
  * An argument is a jar or a folder. The classes before the -- are checked, against all of them, those after the -- and
- * the JDK's. Where two places hold one name, the first counts, as on a class path. -o writes every case to FILE.
+ * the JDK's. Where two places hold one name, the first counts, as on a class path. -o writes every case to FILE, one on a
+ * line: "new" or the row of the -known file that holds it, the finding, the case in words, and the case in the JVM's names.
  */
 public class LinkCheck implements Opcodes {
 
@@ -183,11 +184,14 @@ public class LinkCheck implements Opcodes {
 
     // ---- The findings -----------------------------------------------------------------------------------------
 
-    /** One kind of finding at one member: its first case in Fortress's words, and every case in the JVM's. */
+    /** One place where a finding was met, in Fortress's words and in the JVM's. */
+    record Case(String text, String raw) { }
+
+    /** One kind of finding at one member, and its cases. */
     static final class Finding {
-        final String key, first;
-        final List<String> cases = new ArrayList<>();
-        Finding(String key, String first) { this.key = key; this.first = first; }
+        final String key;
+        final List<Case> cases = new ArrayList<>();
+        Finding(String key) { this.key = key; }
     }
     static final Map<String, Finding> findings = new TreeMap<>();
     /** What is right as it is, by its rule, and how often it was met. */
@@ -197,7 +201,7 @@ public class LinkCheck implements Opcodes {
 
     static void found(String kind, String what, String text, String raw) {
         String key = kind + ": " + what;
-        findings.computeIfAbsent(key, k -> new Finding(k, text)).cases.add(raw);
+        findings.computeIfAbsent(key, Finding::new).cases.add(new Case(text, raw));
     }
 
     static final String LIBRARIES = "fortress/(FortressLibrary|FortressBuiltin|CompilerLibrary|CompilerBuiltin|AnyType)\\$";
@@ -765,18 +769,18 @@ public class LinkCheck implements Opcodes {
             if (by.isEmpty()) asItIs.merge("classes of a numeral's coercion that read a number of the numeral as an object, and that nothing read names", 1, Integer::sum);
             for (Named n : by) found("NO CLASS", "a number of the numeral in " + outline(t), plain(n.name) + in(n.c, n.method), n.name + at(n.c, n.method, n.desc));
         }
-        if (all != null) try (PrintStream f = new PrintStream(new FileOutputStream(all), false, "UTF-8")) {
-            for (Finding x : findings.values()) for (String d : x.cases) f.println(x.key + "\t" + d);
+        Map<String, Integer> met = new TreeMap<>();
+        Map<Finding, List<Case>> fresh = new LinkedHashMap<>();
+        try (PrintStream f = all == null ? null : new PrintStream(new FileOutputStream(all), false, "UTF-8")) {
+            for (Finding x : findings.values()) for (Case d : x.cases) {
+                String row = known.stream().filter(y -> y.line.matcher(x.key + "\n" + d.text).find()).map(Known::row).findFirst().orElse(null);
+                if (row == null) fresh.computeIfAbsent(x, k -> new ArrayList<>()).add(d); else met.merge(row, 1, Integer::sum);
+                if (f != null) f.println(String.join("\t", row == null ? "new" : row, x.key, d.text.replaceAll("\\s", " "), d.raw.replaceAll("\\s", " ")));
+            }
         }
         out.printf("%,d classes read, objects can be made of %,d; %,d calls and field accesses, %,d methods by the verifier's rules; %.1f s%n", toCheck.size(), canBeMade, calls, verified, (System.nanoTime() - t0) / 1e9);
-        Map<String, Integer> met = new TreeMap<>();
-        List<Finding> fresh = new ArrayList<>();
-        for (Finding x : findings.values()) {
-            Known k = known.stream().filter(y -> y.line.matcher(x.key + "\n" + x.first).find()).findFirst().orElse(null);
-            if (k == null) fresh.add(x); else met.merge(k.row, x.cases.size(), Integer::sum);
-        }
         out.println("new: " + (fresh.isEmpty() ? "none" : fresh.size()));
-        for (Finding x : fresh) out.println("  " + x.key + ", " + times(x.cases.size()) + "\n      " + x.first);
+        fresh.forEach((x, cases) -> out.println("  " + x.key + ", " + times(cases.size()) + "\n      " + cases.get(0).text));
         if (!met.isEmpty()) { StringJoiner j = new StringJoiner(", "); met.forEach((r, n) -> j.add(r + " " + times(n))); out.println("known: " + j); }
         asItIs.forEach((r, n) -> out.printf("right as it is: %,d %s%n", n, r));
         if (notMade > 0) out.printf("not checked: %,d uses of classes that the class loader makes when a program runs, and that are not among those read%n", notMade);

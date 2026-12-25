@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests of gate-beside.sh with stand-ins for its five jobs: python3 -B test_gate_beside.py"""
+"""Tests of gate-beside.sh with stand-ins for its six jobs: python3 -B test_gate_beside.py"""
 import os
 import shutil
 import subprocess
@@ -37,6 +37,7 @@ os.makedirs(at(T))
 shutil.copy(os.path.join(HERE, 'gate-beside.sh'), at(T))
 for f, name in (('distance/run.sh', 'distance'), ('library-build.sh', 'nothing'), ('checker-count/run.sh', 'count'), ('mg-compiled.sh', 'mg')):
     put(T + f, '#!/bin/bash\necho %s >> ran\necho "$0 $*" >> args\n[ ! -e fail-%s ] || exit $(cat fail-%s)\n' % (name, name, name))
+put(T + 'class-check.py', "import sys\nopen('ran', 'a').write('classes\\n')\nopen('args', 'a').write(' '.join(sys.argv) + '\\n')\n")
 put('explorations/compile-ladder/rung-team-demos/run-demos.sh', '''#!/bin/bash
 echo demos$# >> ran ; mkdir -p "$1"
 if [ $# -eq 1 ] ; then printf 'a\\tEND\\nGenerator2Demo\\tLIMIT\\nb\\tEND\\nc\\tLIMIT\\n' > "$1/summary.tsv" ; echo "demos: 4 run, 2 reached their end"
@@ -46,10 +47,11 @@ put('tmp/g/started-gate', '')
 time.sleep(1.1)
 rc, out, ran = run()
 logs = lambda n: open(at('tmp/g', n + '.txt')).read()
-check(ran == ['distance', 'nothing', 'count', 'mg'] and all(logs(n).endswith('EXIT=0\n') for n in ('distance', 'from-nothing', 'count-run', 'microgpt-compiled')), 'the four jobs, one after another, each with its log', out, ran)
-check(out.count('beside\t') == 4 and 'load' in out, 'and each with its seconds and the load', out)
+check(ran == ['distance', 'nothing', 'count', 'mg', 'classes'] and all(logs(n).endswith('EXIT=0\n') for n in ('distance', 'from-nothing', 'count-run', 'microgpt-compiled', 'class-check-models')), 'the five jobs, one after another, each with its log', out, ran)
+check(open(at('args')).read().endswith('class-check.py tmp/g models\n'), 'the classes of the model programs are read last, once these are compiled', open(at('args')).read())
+check(out.count('beside\t') == 5 and 'load' in out, 'and each with its seconds and the load', out)
 rc, out, ran = run('demos')
-check(ran == ['demos1', 'demos3'] and out.count('stands\t') == 4, 'started again after a stop: what has ended stands, and the rest goes on', out, ran)
+check(ran == ['demos1', 'demos3'] and out.count('stands\t') == 5, 'started again after a stop: what has ended stands, and the rest goes on', out, ran)
 check('run again: Generator2Demo c' in logs('demos') and '2 run, 2 reached their end' in logs('demos'), 'the demos that met their limit run once more', logs('demos'))
 put('fail-count', '137')
 os.remove(at('tmp/g/count-run.txt'))
@@ -65,7 +67,7 @@ check(ran == ['nothing'] and logs('from-nothing').endswith('EXIT=1\n'), 'a diffe
 time.sleep(1.1)
 put('tmp/g/started-gate', '')
 rc, out, ran = run()
-check(len(ran) == 4, 'a second gate runs all of them again', out, ran)
+check(len(ran) == 5, 'a second gate runs all of them again', out, ran)
 time.sleep(1.1)
 put('tmp/g/started-gate', '')
 before = logs('distance'), open(at('tmp/g/distance.beside')).read()
@@ -74,6 +76,10 @@ check(ran == ['count', 'demos1', 'demos3'] and (logs('distance'), open(at('tmp/g
 check(open(at('tmp/g/count-run.beside')).read() in out and before[1].startswith('beside\tdistance\texit 0'), 'and the line of each job is kept beside its log', before[1])
 rc, out, ran = run('only', 'count')
 check(rc == 2 and not ran and 'no such job: count' in out, 'a job that there is not is refused', rc, out, ran)
+rc, out, ran = run('only', 'microgpt-compiled')
+check(ran == ['mg', 'classes'], 'the classes of the model programs are read whenever these run', out, ran)
+time.sleep(1.1)
+put('tmp/g/started-gate', '')
 put('explorations/coordinator/tools/mg-compiled.sh', '#!/bin/bash\necho mg >> ran\nsleep 3\n')
 os.remove(at('tmp/g/microgpt-compiled.txt'))
 first = subprocess.Popen(['bash', at(T + 'gate-beside.sh'), 'tmp/g', 'tmp/g/out', '7'], cwd=root, stdout=subprocess.DEVNULL, env=dict(os.environ, GATE='gate'))

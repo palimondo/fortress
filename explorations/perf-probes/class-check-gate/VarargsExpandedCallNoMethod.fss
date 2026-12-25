@@ -1,0 +1,13 @@
+component VarargsExpandedCallNoMethod
+export Executable
+
+a(x: ZZ32, y: ZZ32, z: ZZ32...): ZZ32 = 2
+a(x: ZZ32, f: ZZ32 -> ZZ32): ZZ32 = 3
+
+run(): () = do
+    println(a(2, fn (i: ZZ32) => i))
+    println(a(2, 1, 5))
+    println(a(2, 1))
+end
+
+end

@@ -23,6 +23,7 @@ So ask of each red line, by its number in your message: is anything wrong with t
 - A demo that stopped because its text breaks a rule that a rung changed on purpose is no fault of the code, and still not cleared: this batch respells it, or gives it a ledger row if nobody knows how, and only that demo runs again (P-79).
 - If you cannot explain a failure, it is a fault. "It comes and goes" explains nothing.
 - A class file that differs between the incremental build and the one from nothing is a fault of the one or of the compiler, also when every test passes. The gate names both sets: find which is wrong, and in what. A folder emptied, or a second build from nothing, mends neither.
+- A line NEW of the class check is a fault, also when every test passes: a program that comes to that place dies. `tools/link-check/README.md`, "A new finding", says how to find the class and what made it. If a rung made it, have it mended. If the code before the batch writes the same, and a new test only brought it to light, it may wait: it gets a row of the gap ledger with a program that dies, and a line of `tools/link-check/known.tsv`, and only the class check runs again. Cleared alone it would make the next gate red.
 
 Then decide:
 
@@ -50,6 +51,8 @@ With `repair`, return in `gateAgain` one entry for each step of the gate below. 
 - `from-nothing`: both libraries compiled from nothing and compared with the incremental build, so everything from the parser to the code generator.
 - `microgpt-compiled`: microGPT's programs, compiled and run on the interpreter's library.
 - `demos`: the team's 52 demos, under walk.
+
+The class check has no entry of its own. Each of its parts goes with the step whose classes it reads, `testFast`, `microgpt-compiled` or `suite-compiled`.
 
 Under walk run the parser, the phases that both paths share, the interpreter, its library, and the classes of `nativeHelpers/` that this library names. The static checker, the code generator and the runtime of compiled programs do not, except for the few of their classes that code under `interpreter/` or a shared phase imports.
 

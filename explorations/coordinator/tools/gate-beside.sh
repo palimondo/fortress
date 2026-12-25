@@ -10,6 +10,8 @@
 #                       incremental build, on which everything else in the gate runs (library-build.sh)   LOGS/from-nothing/
 #   count-run           the checker count (checker-count/run.sh)                          OUT/checker-count.txt, LOGS/checker-count/
 #   microgpt-compiled   the three quick programs of microGPT, compiled and run (mg-compiled.sh)     LOGS/microgpt-compiled/
+#   class-check-models  whether the classes of those three fit together, each run once more for the classes that a run
+#                       makes; its other parts stand between testFast and testSystem and after step 7 (class-check.py)   LOGS/class-check/
 #   demos               the team's 52 demos under walk, if the last argument asks for them (run-demos.sh)       LOGS/demos/
 # The log of each is LOGS/<name>.txt, and ends in EXIT=<status>. With "only" and names, it runs the jobs named and no other,
 # as a gate after a repair asks: the logs of the others stay as the gate before left them.
@@ -41,7 +43,8 @@ case "${1:-}" in
   only) shift ; JOBS=" $* " ;;
   *) JOBS=" distance from-nothing count-run microgpt-compiled $* " ;;
 esac
-for j in $JOBS ; do case $j in distance|from-nothing|count-run|microgpt-compiled|demos) ;; *) echo "no such job: $j" ; exit 2 ;; esac ; done
+case "$JOBS" in *" microgpt-compiled "*) JOBS="$JOBS class-check-models " ;; esac       # it reads the classes that these programs have now
+for j in $JOBS ; do case $j in distance|from-nothing|count-run|microgpt-compiled|class-check-models|demos) ;; *) echo "no such job: $j" ; exit 2 ;; esac ; done
 mkdir -p "$L" "$O"
 if [ -s "$L/beside.pid" ] && ps -o args= -p "$(cat "$L/beside.pid")" 2>/dev/null | grep -q gate-beside ; then
     echo "it runs already, as process $(cat "$L/beside.pid")" ; exit 1
@@ -75,5 +78,6 @@ job distance "$T/distance/run.sh" "$O/distance.txt" "$L/distance"
 job from-nothing "$T/library-build.sh" --from-nothing "$L/from-nothing"
 job count-run "$T/checker-count/run.sh" "$O/checker-count.txt" "$L/checker-count"
 job microgpt-compiled "$T/mg-compiled.sh" "$L/microgpt-compiled" "batch-$BATCH"
+job class-check-models python3 -B "$T/class-check.py" "$L" models
 job demos demos
 rm -f "$L/beside.pid"
