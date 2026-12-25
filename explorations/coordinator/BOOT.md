@@ -1,4 +1,4 @@
-<!-- The boot note: what is in flight, for the coordinating session after a compaction, a clear, a stop or a lost container; what waits on the curator; and what the session is to do next. Written by the coordinator between 13:48 and 15:50 UTC on 2026-12-25, at 15:50 after the launch of climb batch 46, and section 2 at 19:30. -->
+<!-- The boot note: what is in flight, for the coordinating session after a compaction, a clear, a stop or a lost container; what waits on the curator; and what the session is to do next. Written by the coordinator between 13:48 and 15:50 UTC on 2026-12-25, at 15:50 after the launch of climb batch 46, and section 2 at 21:20. -->
 
 # Boot note
 
@@ -17,13 +17,15 @@ The order that he gave for after the /clear is carried out: the worker brought t
 ## 2. The talk to go on with: the project's memory, asked in his way
 
 - **How it goes:** by the Socratic method, at his word. One claim, one question, only what that question needs is looked up, by a clone ("You are a clone. Finish the ask and inform the main coordinator."), and the answer gives the next question. He steps in. No proposals that he has not asked for. Before a verdict: what would I need to know to judge the answer?
-- **The ask that waits for him, put at about 17:35 UTC on 12-25:** may the clarity workflow (`tools/record-clarity/`) start on the 46 facts from outside the batches, with the plan of what merges, splits or goes, and four facts, old beside new, about half a million tokens? The whole run: 5 to 6M by estimate. That these facts go through the process, he has decided (review-queue item 724).
+- **The clarity workflow runs on the 46 facts from outside the batches,** at his word of 21:11 and 21:13 UTC on 12-25 ("If it's the same process, just run it. […] I'm not gonna review that."), launched at 21:18: `wf_d260f4fc-2bc` (chunk step), `wf_15a9f2c4-faf` (bench, jvm), `wf_d3e8fc30-70b` (checker, runtime). The script `tools/record-clarity/record-clarity.js`, the args in `<scratchpad>/batch46/checkins.txt`, the plans on `wip/side-loaded-facts`, whose `README.md` has the steps for when they end. They write under the main tree's `tmp/side-loaded-facts/`. Estimate 5 to 6M tokens. **Nothing of it goes on `main` before climb batch 46 and its record landing are through;** then look first at what those two changed, F-584 above all. Review-queue item 724.
+- **The walkthrough of all questions and answers is on file:** `process-engineering/question-walkthrough-2026-12-25/WALKTHROUGH.md`, with the clones' reports as evidence. Two questions stand open in it, both his: who judges that a fact has done its work, and whether facts about the JVM alone belong in FACTS.
+- **Mended at 21:03 UTC (`4cf165b7bc`):** the batch manual's list of a briefing names the facts again; a worker with a finished patch leaves the search for faults to the skeptic.
 - **What the questions have shown,** each with its private report under `<scratchpad>`:
   - the landing was built to bring the record in line, not to consolidate, and no entrance cuts what the workers wrote (`what-grows/`);
   - about a third of the new facts shaped later work, by one sorting of 35 (`facts-used/`);
   - my start grew by 55K tokens since 5 December, half of it the facts read whole under his decisions (`openings/`);
   - the bold sentences are there for the coordinator, who picks facts for the workers' briefings; the planner never gets them, and the batch manual's list of a briefing leaves facts out (`what-a-fact-is-for/`);
-  - each rung is asked for "the FACTS entry that the change earns", whether or not a model would get it wrong (`why-record-built/`). **My next question, not answered by him:** once something works the way anybody would expect, what does its fact still tell the planner that the test doesn't?
+  - each rung is asked for "the FACTS entry that the change earns", whether or not a model would get it wrong (`why-record-built/`).
   - how the clarity workflow came about, and what a run needs (`record-tool-history/`); how he came to this way of working, and which premises hold (`why-this-way/`).
 - The talk before the /clear, word for word: `<scratchpad>/the-talk-on-the-memory.md`. The record landing stays as it is: "You're not taking anything out of the lending yet."
 - **Tried and works:** a clone can arm the check-ins, and what comes back is one line of IDs.
