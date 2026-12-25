@@ -18,7 +18,7 @@ Most of the work is inside. The compiler now decides in one place each: which me
 
 **What I need from you before it starts**
 
-1. **Two methods that become one.** `find(x: T)` and `find(x: Object)` in one `Shelf[\T\]`: what runs at `Shelf[\Object\]`? The pieces build one answer. (The coordinator brings it, with the passages.)
+1. **Two methods that become one.** `find(x: T)` and `find(x: Object)` in one `Shelf[\T\]`: what runs at `Shelf[\Object\]`? The pieces build one answer. Nothing starts before yours. (The coordinator brought it at 10:41 UTC, with the passages.)
 2. **Five ways of the Sun team's that ours replace.** One page, each with a few lines of theirs and of ours (`compile-ladder/plan-46/five-pairs.md`).
 3. **How I measure microGPT's speed.** The big test no longer times it. I would let the old and the new program run at the same moment, three times, and compare their fastest steps. Ten minutes ("Is microGPT slower?", below).
 
@@ -32,16 +32,21 @@ Most of the work is inside. The compiler now decides in one place each: which me
 
 **One thing gets worse.** `g(if c then (1, 2) else (3, 4) end)`, with one `g` for a pair of large integers and one for anything, runs the first today, and that is right. After the batch it runs the second, as `g((1, 2))` does and as the interpreter does. All three are wrong by your rule on numbers. They are repaired together, first thing in the batch after.
 
-**The cost.** About three hours of preparation, part of which runs beside your answers, then nine to ten hours of run. In tokens about as much as last night's run, 5.5 % of a week.
+**The interpreter stays behind at one place, until the batch after.** With the answer that the pieces build to your question 1, the compiled program runs `Shelf[\Object\]`, and the interpreter still refuses it. Its half is the second item of the batch after.
+
+**It lands from the bottom up, or not at all.** The pieces stand one on another. If one is refused, those above it stay out too. If that is one of the first two, nothing lands, after a whole night. I think that unlikely: all ten run together before the start. And if more than half would stay out, the run stops and waits for a repair by hand, and does not pay for the big test.
+
+**The cost.** Three to four hours of preparation, most of it beside your answers, then ten to thirteen hours of run. In tokens about as much as last night's run, 5.5 % of a week.
 
 ## 2. How it is run
 
 ### The shape
 
-    the rehearsal: one whole gate on all ten, before any rung    1 h 15   beside it: two readers, your answers, the plan's review
+    the rehearsal: one whole gate on all ten, before any rung    1.5 h    beside it: two readers, your answers
+    four builds, the mends, the stack made again and tried        1.5 to 2 h
     the launch
-    nine rungs, one on another, four at a time                    5.5 to 6.5 h
-    gather, gate, record, review, repair, second part of a gate   3 to 3.5 h
+    nine rungs, one on another, four at a time                    6 to 9 h
+    gather, gate, record, review, repair, second part of a gate   3 to 4 h
     one landing, one push
 
 **Nothing is built here for the first time.** So the usual question of a rung, does the design hold, is mostly answered. The open question is what ten good pieces do together, and what each of them does that no test asks.
@@ -58,7 +63,7 @@ It ran some 830 tests of `compiler_tests`, 460 of `one_library_tests`, 390 progr
 | the class check on the suites' and the models' real classes: on this tree, two of its three parts have read only classes made by hand | the rehearsal |
 | microGPT's three programs, compiled and under walk, and the 52 demos | the rehearsal |
 | whether microGPT's compiled step gets slower | the pair of runs, below |
-| the trees after the pieces 1, 2, 4 and 7, which were never built | the rungs of these pieces: each builds its own tree |
+| the trees after the pieces 1, 2, 4 and 7, which were never built | a build of each after the rehearsal, with its piece's own tests |
 | a wrong answer that no test asserts | the two readers for M and C, then nine skeptics |
 | two builds back and forth in one tree, with programs of both | F's skeptic |
 
@@ -70,23 +75,23 @@ What the rehearsal does not replace is the gate after the gather, since the skep
 
 | rung | why |
 |---|---|
-| **M**, which methods a class holds | a mistake there is silent: another method runs. Decision 7 is the curator's question, and this plan has found a wrong answer in it (section 4, M, step 1) |
+| **M**, which methods a class holds | a mistake there is silent: another method runs. Decision 7 is the curator's question, and this plan has found a wrong answer in it |
 | **C**, every cast and conversion | 541 lines in and 763 out of the code generator; it takes the place of four repairs of last night; its own report found three wrong forms on the way |
 
 Each of the two gets a **reader before the launch**, beside its skeptic in the run. The script has one skeptic for a rung, and a reader beforehand costs the same as a second one, and the mend is in before others build on it. The reader takes the diff and the report of that one piece, reads the source around it, and writes programs that the report does not have, on the build of all ten.
 
-F, what a run refuses, gets one skeptic with an attack that is named. The other six get one. That is enough: E, J, P and R change class files hardly or not at all, and the byte comparison says so; S was compared over 1,675 programs; A differs by casts and stack frames alone.
+The other seven get one skeptic. Two of them have more to do than the rest, and their sections name it: F's, since F changes the build and the caches on which every other worktree runs, and S's, since an error that is hidden wrongly shows in no comparison so far. E's, J's, P's and R's have less: these pieces change class files hardly or not at all, and the byte comparison says so. A's differ by casts and stack frames alone.
 
 ### What a finished piece still needs, and what would only cost
 
 | needed | why |
 |---|---|
 | the new tests seen to fail on the landed code | the reports quote failures on the code before last night's run, which has repaired some of the same rows |
-| one build of its own tree, and its own tests on it | four of the nine trees were never built. A later fault is then found by halves |
+| one build of its own tree, and its own tests on it | the tests have to be seen to pass on the code that lands |
 | `record.md`, out of the report | the rows, the facts and the corrections are drafted there |
 | a skeptic who reads the source and writes programs | nobody but the maker has read the code |
 
-**Only a cost:** a search for another design; the comparison of all class files; the count and the distance; a timing; every expected failure in each rung, since the gather runs them all in three minutes; the runs that the report lists; a long report. `batch-roles/rung-patch.md` forbids most of them. The sections name what is left, one to three checks each.
+**Only a cost:** a search for another design; the comparison of all class files; the count and the distance; a timing; every expected failure in each rung, since the gather runs them all in three minutes; the runs that the report lists; a long report. `batch-roles/rung-patch.md` forbids most of them. It asks for one that is made already: the search for the gated programs that hold a changed construct. The gate on all ten runs every gated program there is. So the text for every agent says that this search is made, and the sections of M, A, S and C name it once more, since theirs would be the widest.
 
 ### Is microGPT slower?
 
@@ -133,16 +138,18 @@ The ten change the same files, `CodeGen.java` nearly all of them. The probe sess
 
 - **A rung's branch starts at the commit before its own.** The script's field is `stackedOn`. `$BASE` is that commit in the messages of its worker and its skeptic, so their diff shows the one piece.
 - **Only the first pieces can land, or all of them.** Git does not take a piece out of the middle: without M six files stop, without A `CodeGen.java` at 32 places. So each rung lands only with the one beneath it (`landsOnlyWith`), and if one is refused, those beneath it land. F is the exception. C stands on S alone and lands without F; its own session tested it so.
-- **If the rehearsal finds a fault,** the piece that has it is found by halves on the trees after 3, 5 and 8. The mend goes into that piece's commit, those above it are made again on it, and `stack46.tsv` gets the new hashes. No second rehearsal: the batch's own gate comes.
+- **If the rehearsal finds a fault,** the piece that has it is found by halves on the trees after 3, 5 and 8. The mend is a commit on the tree of all ten. `python3 -B restack46.py M=<commit> [C=<commit>]` puts it into its piece, makes those above again on it, and checks that the last tree is the one of all ten with the mends; with `--write` it changes `stack46.tsv` and pushes the pieces as `wip/together-46`. No second rehearsal: the batch's own gate comes.
+- **A drop near the bottom takes the run along.** The judge of a rung is told how many rungs its drop holds back. If more than half are withheld, the run ends before the gather. Then the rung is mended on its branch, and the run goes on with `args.mended` (the manual, "A dropped rung that takes others along").
 
 **Piece 6, the class check in the gate, is no rung.** It changes no file that a build reads, and its report says that it can land between two batches. On the base, the check works for this very batch, whose pieces change more class files than any before. As a rung it would come into the tree only with the gather. The rehearsal is a better trial of it than a skeptic. It costs one rung less, about 1M tokens. If the coordinator wants it as the tenth rung all the same, it needs a section of its own and one line in `lists46.py`.
 
 ### What `wip/process-46` changes
 
-Two commits on `main`'s `4313910295`, with `workflow-scenarios.js` at 0 problems. **They change the script, its manual and roles' files, so they wait for the coordinator's yes.**
+Three commits on `main`'s `4313910295`, with `workflow-scenarios.js` at 0 problems. **They change the script, its manual and roles' files, so they wait for the coordinator's yes.**
 
 1. Piece 6 whole, `7951b29f66`. `known.tsv` keeps the lines of R-1623, R-1695, R-1696 and R-1697, which `main`'s code still needs; M takes them out. The check ran on the main tree's two libraries: nothing new.
 2. `stackedOn` (from `wip/plan-45b`), with four scenarios. New since then: a stacked rung that lands only with another is no longer told that its tree lacks that change. Two rules of climb batch 44b's review for `gather.md` and `rung-patch.md`. The sentences on `stages-fit.sh` go, since piece 8 deletes it.
+3. The judge is told what a drop takes along, and the run ends before the gather if more than half is withheld. `args.mended` and `args.gatherAnyway` go on from there. Five scenarios.
 
 ### What this batch refuses from now on
 
@@ -173,7 +180,7 @@ After both, git diff <commit> -- ProjectFortress Library default_repository/conf
 
 **Where to look.** A section names under these words what the merges have shown to be delicate. It is not the list of what can be wrong.
 
-**What stands.** What the sections of the reports on their runs list has run, on the tree of all pieces or on a neighbour of it. microGPT's speed and the checker's time have been looked at before the launch: nobody times.
+**What stands.** What the sections of the reports on their runs list has run, on the tree of all pieces or on a neighbour of it. The search that rung-patch.md asks for, the gated programs that hold a construct which the patch changes, is made too: the gate before the launch ran every gated program on the tree of all pieces. So a worker runs the tests of the patch and what "Checks left" names. A skeptic runs programs of their own. microGPT's speed and the checker's time have been looked at before the launch: nobody times.
 
 **For the gather.** The order is the stack's. With every piece approved, git diff {last} -- ProjectFortress Library shows the skeptics' repairs and nothing else. Two patches then meet only where a skeptic changed a line that a later piece changes too: there both intentions hold, and the later piece's form of the line is the frame. S deletes tools/after-repair/stages-fit.sh and the patched copies that it asked about. If S is not in the run's tree, run that script after the last patch, and refresh what it calls stale. Leave the branch wip/climb-batch-46-stack alone.
 
@@ -193,24 +200,28 @@ After both, git diff <commit> -- ProjectFortress Library default_repository/conf
 
 ### Before the launch
 
-What can begin now, in any order:
+Under way since 10:40 UTC, side by side:
 
-1. **The rehearsal,** by one agent, in `/home/user/fortress-ten`: a worktree at `58288664f0`, built with both libraries at 10:17 UTC. The gate's steps by that tree's own `batch-roles/gate.md`, with `demos`, base `8832543ed7`, and microGPT under walk. It compares with last night's gate, which that tree holds. It writes nothing into any branch. 75 to 90 minutes, about 0.2M tokens.
-2. **The two readers,** M and C. They run programs on that tree's build with caches folders of their own, copied before the gate starts. 60 to 80 minutes, about 0.5M each.
-3. **The curator:** item 720, the five pairs, the method for microGPT.
-4. **The Fable review** of this record.
+1. **The rehearsal,** by one agent, in `/home/user/fortress-ten`: a worktree at `58288664f0`. The gate's steps by that tree's own `batch-roles/gate.md`, with `demos`, base `8832543ed7`, and microGPT under walk. It compares with last night's gate, which that tree holds. It writes nothing into any branch.
+2. **The two readers,** M and C, on `wip/46-read-m` and `wip/46-read-c`. The first also mends the chain of three (section 4, M).
+3. **The curator:** item 720 since 10:41 UTC, the five pairs, the method for microGPT.
 
-Then:
+The Fable review of this record is done: launch, with the changes that stand here now.
 
-5. The pair of microGPT runs, once he has said yes to the method.
-6. What 1, 2 and 5 found, mended in its piece ("The stack"), and written into `explorations/compile-ladder/plan-46/before-the-launch.md`: each finding with who found it, by what, and where the mend is, and the transcripts of the three agents. The rungs' sections do not say what the readers found ("The six questions", section 3).
-7. His answer to 720 in `ClassPlan.atInstance`, if it is not the default: about an hour, with `compiler_tests/MethodsMeetAtInstance`.
-8. `wip/process-46` and this branch, merged into `main`. The record landing of climb batch 45 has ended by then.
-9. The base is `main`'s head now. Its build is `/home/user/fortress-base46`. `/home/user/fortress-ten` and `/home/user/fortress-base45` go.
-10. The disk: the script asks for 1.5 GB for each of nine rungs and 4 GB, 17.5 GB. 22 GB were free at 10:19 UTC.
-11. The four commands, the first with `--push`, the last with `--write`; the scenarios; the launch commit: the manual, "Before the launch".
+Then, in this order:
 
-**If the launch comes after 18:00 UTC,** the gate falls after 01:00 and the landing after 03:00. Nothing speaks against it, since no step waits for a person.
+4. **The four trees that nobody has built,** after the pieces 1, 2, 4 and 7, one after another in `/home/user/fortress-four`, with each piece's own tests. After the rehearsal and not beside it, since a loaded machine lets a gate meet its limits of time.
+5. **The mends.** What 1, 2 and 4 found goes into its piece, the pieces above are made again on it, and `stack46.tsv` gets the commits. On that new stack: `explorations/perf-probes/class-plan/compare.sh` over both libraries and the rows, and the near tests of the one library, since a mend in `ClassPlan.atInstance` or `Instantiater` reaches every generic class that a program makes. The whole gate has not seen this tree. The batch's own will.
+6. The pair of microGPT runs, once he has said yes to the method.
+7. `explorations/compile-ladder/plan-46/before-the-launch.md` filled: each finding with who found it, by what, and where the mend is, and the agents' transcripts. The rungs' sections do not say what the readers found, but for M's chain ("The six questions", section 3).
+8. **His answer to 720.** Without it, or his word that the default stands, nothing starts: M's skeptic could refuse on this point, and the judge would stop the run at night. If the answer is not the default, `ClassPlan.atInstance` changes and step 5 is done again.
+9. A line `NEW` of the class check that `main`'s own code has too gets its row and its line in `known.tsv` now, and not at night.
+10. `wip/process-46` and this branch, merged into `main`. The record landing of climb batch 45 has ended by then.
+11. The disk. The script asks for 1.5 GB for each of nine rungs and 4 GB, 17.5 GB, and F's and C's caches grow. So 25 GB free: `/home/user/fortress-ten`, `/home/user/fortress-four`, the readers' two trees and `/home/user/fortress-base45` go, and what else the coordinator's look finds.
+12. The base is `main`'s head now. Its build is `/home/user/fortress-base46`.
+13. The four commands, the first with `--push`, the last with `--write`; the scenarios; the launch commit: the manual, "Before the launch".
+
+**If the launch comes after 18:00 UTC,** the landing falls between 04:00 and 07:00. Nothing speaks against it, since no step waits for a person.
 
 ### The gate, and what it should show
 
@@ -241,15 +252,15 @@ By the measures of climb batch 45's run, whose finished patch, N, took 77 minute
 
 | | hours | tokens written |
 |---|---|---|
-| the rehearsal, two readers, the pair of runs, mends | 2 to 3, beside his answers | 1.6M |
+| the rehearsal, two readers, four builds, the pair of runs, mends | 3 to 4, beside his answers | 1.8M |
 | the Fable review of the plan, the launch | 1 | 0.4M |
-| nine rungs with their skeptics, four at a time, 143 to 174 minutes of a lane each | 5.5 to 6.5 | 9.0M |
+| nine rungs with their skeptics, four at a time, 143 to 174 minutes of a lane each by the measures; these patches are longer than N's, so up to 240 | 6 to 9 | 9.0M |
 | gather, first gate, record and review beside it | 2 | 2.3M |
-| a judge, a repair, the steps that it asks for | 0.5 to 1 | 1.1M |
+| a judge, a repair, the steps that it asks for | 0.5 to 1.5 | 1.1M |
 | the landing | 0.2 | 0.3M |
-| **together** | **run 8.5 to 10** | **14 to 15M**, about 5.5 % of a week |
+| **together** | **run 10 to 13** | **14 to 15M**, about 5.5 % of a week |
 
-The known part is the rungs' price. The guess is the mends before the launch, 0.4M for one fault. What would lower the price: a worker for a finished patch wrote 491K last night, and half of it was not the patch. The shorter sections may bring it to 0.35M; I do not count on it.
+The known part is the rungs' price in tokens. The guesses are their time and the mends before the launch, 0.4M for one fault. What would lower the price: a worker for a finished patch wrote 491K last night, and half of it was not the patch. With the search made and the trees built, 0.35M is enough for the workers of P, A, S, F and C. I do not count on it.
 
 **A cheaper way that I do not take.** One agent could put on all nine patches, build the four trees and run the tests, in place of nine workers: about 3.5M tokens and two hours less. The curator's word is a worker and a skeptic for each piece ("creates the test, sees it fail, applies the patch, sees it pass, and then if the skeptic finds issues with it and fixes it, that's its role").
 
@@ -283,7 +294,7 @@ The pieces' own reports hold the design, the runs and the drafts for the record.
 
 **The patch.** The commit {commit E}, as `tmp/$SLUG/1-tests.patch` and `tmp/$SLUG/2-code.patch`. The report: explorations/perf-probes/entry/REPORT.md.
 
-**Checks left.** One: this tree was never built alone. Build it, both libraries with it, and run the patch's own tests. The gated programs that hold the construct ran on the tree of all five and of all nine pieces.
+**Checks left.** None beyond the patch's own tests on your build. @@What the build of this tree before the launch showed.@@
 
 **Where to look.** A call on a value whose type is a type parameter with a where clause: there the gate of climb batch 44b turned red, and this patch moves that code (`WhereVariableBoundReceiverCompiled`). A method that two imported traits hand down.
 
@@ -303,7 +314,7 @@ The pieces' own reports hold the design, the runs and the drafts for the record.
 
 **The patch.** The commit {commit J}, as `tmp/$SLUG/1-tests.patch` and `tmp/$SLUG/2-code.patch`. The report: explorations/perf-probes/tree-check/REPORT.md. It holds three repairs that climb batch 45's rungs U and T made necessary: explorations/perf-probes/together/REPORT.md, section 8.2, points 1 to 3. Each has its test.
 
-**Checks left.** One: this tree was never built alone. Build it, both libraries with it, and run the patch's own tests, `TreeCheckJUTest`, and the programs of climb batch 45 with a typecase or a coerced union: `ResultAtSubtypeArrowReturned`, `TypecaseClauseCoercedCompiled`, `TupleBranchesWiderBesideNumeral`, `TupleBranchesWiderElement`. On this tree they rest on the three repairs alone: A and C, above it, hide the first.
+**Checks left.** None beyond the patch's own tests on your build. @@What the build of this tree before the launch showed, with the four programs of climb batch 45 that rest on the three repairs: ResultAtSubtypeArrowReturned, TypecaseClauseCoercedCompiled, TupleBranchesWiderBesideNumeral, TupleBranchesWiderElement.@@
 
 **Where to look.** A good program that the walk stops, with the words 'A defect of the compiler'. Nodes that a desugaring writes: comprehensions, big operators, setters, coercions in a tuple in a function.
 
@@ -347,13 +358,13 @@ The pieces' own reports hold the design, the runs and the drafts for the record.
 
 **The patch.** The commit {commit M}, as `tmp/$SLUG/1-tests.patch` and `tmp/$SLUG/2-code.patch`. The report: explorations/perf-probes/class-plan/REPORT.md.
 
-**Two of the probe's decisions stay as the patch has them.** Decision 7: where two methods of a generic type become one at an instance, the more specific one as written runs. The curator has seen the question (review-queue item 720) before this run. Walk refuses such a program, so the difference gets a row (P-209), with `compiler_tests/MethodsMeetAtInstance`. Decision 8, its third case: a program's own method that has by chance the name of a library's hidden one still replaces it, on both paths. `tests/XXXUnexportedMethodName` and the report's draft 2 hold it, and the rung for it is on the list after this batch (item 721).
+**Two of the probe's decisions stay as the patch has them.** Decision 7: where two methods of a generic type become one at an instance, the more specific one as written runs. @@The curator's answer to review-queue item 720, with its date.@@ Walk refuses such a program, so the difference gets a row (P-209), with `compiler_tests/MethodsMeetAtInstance`. Decision 8, its third case: a program's own method that has by chance the name of a library's hidden one still replaces it, on both paths. `tests/XXXUnexportedMethodName` and the report's draft 2 hold it, and the rung for it is on the list after this batch (item 721).
 
-**Checks left.** Two.
-1. **A wrong answer in decision 7 that this plan found, to be repaired here.** Three methods in a chain, written `find(x: Object)`, `find(x: T)`, `find(x: S)` in this order in `object Shelf[\S extends T, T extends Object\]`. At `Shelf[\Apple, Object\]` the two wider ones meet, and `find(s)` for `s: Object = "s"` runs the one written first, `find(x: Object)`, where `find(x: T)` is the more specific one. In the other order it is right. The report names this limit; explorations/compile-ladder/plan-46/ask-720.md, "What the piece does", has the run. `ClassPlan.atInstance` knows which of the two is more specific, and the class file does not carry it: `Instantiater.methodsThatGiveWay` goes by the order in the file. First the test, in both orders of writing, for an object and for a trait. Then a few lines that carry the order, or have the methods written in it. If that is more than a few lines, refuse such a chain at the compile, with a message, as the varargs pair is refused, and say so: a quiet wrong answer must not take the place of the ClassFormatError of today.
-2. This tree was never built alone. Build it, both libraries with it, and run the patch's own tests. The comparison of plans over the libraries and the rows ran on the tree of all pieces.
+**The chain of three, mended before the launch and in the patch.** Three methods, written `find(x: Object)`, `find(x: T)`, `find(x: S)` in this order in `object Shelf[\S extends T, T extends Object\]`: at `Shelf[\Apple, Object\]` the two wider ones meet. The probe's piece ran the one written first there, `find(x: Object)`, where `find(x: T)` is the more specific one. @@What the reader's mend does and where, or that such a chain is refused at the compile, with the test that holds it; and what the comparison of plans and the near tests of the one library showed on the stack with it.@@
 
-**Where to look.** Beside your repair: a type with two parameters that inherits one of two methods that meet. Conditional supertraits. Fields and getters among the slots. A trait of one component, a subtrait in another, an object in a third.
+**Checks left.** None: the rung applies the patch and runs its tests on its own build. The search is made: `class-plan/compare.sh suites` has asked the plan of every program of the suites, 25,880 slots, and the gate before the launch ran them all. @@What the build of this tree before the launch showed.@@
+
+**Where to look.** A type with two parameters that inherits one of two methods that meet, or two of three. Conditional supertraits. Fields and getters among the slots. A trait of one component, a subtrait in another, an object in a third.
 
 **Must not touch.** The names of methods and finders (R-1389, R-1212). `STypesUtil.reachedOverloadings`. `functionalForwardingMethod`, `forwardToMember` and `forwardToPrincipal`. The arms with another number of parameters (R-1310).
 
@@ -373,7 +384,7 @@ The pieces' own reports hold the design, the runs and the drafts for the record.
 
 **Known to pass on the base build in part:** `ThrowInTupleCompiled`, `ResultAtSubtypeArrowReturned` and `OverloadedFnValueReturned`. Climb batch 45 brought them, and this patch adds cases. The cases of this patch fail there.
 
-**Checks left.** None beyond the patch's own tests on your build. This tree was built and tested by the merge (its section 8.4).
+**Checks left.** None beyond the patch's own tests on your build. This tree was built and tested by the merge (its section 8.4). The search is made: the programs with a varargs operator, a bracketing operator such as `<| |>`, or an overloaded function's name where a value stands. The merge ran those of `compiler_tests/` and `one_library_tests/`, and the gate before the launch all.
 
 **Where to look.** Effects in operands that ran in order until now, at four threads: `<|f(), g()|>`, a varargs operator, a tuple of a varargs call. A spread argument.
 
@@ -393,7 +404,7 @@ The pieces' own reports hold the design, the runs and the drafts for the record.
 
 **The patch.** The commit {commit R}, as `tmp/$SLUG/1-tests.patch` and `tmp/$SLUG/2-code.patch`. The report: explorations/perf-probes/runtime-alone/REPORT.md. `ManglingClassWriter`, `ManglingMethodVisitor` and `SignatureParser` move to `runtimeSystem/`. The last is the team's: the move keeps its history, `git log --follow` shows it. `FValueHandle.java` and `TransactionRecord.java` stay (P-210).
 
-**Checks left.** One: this tree was never built. Build it, both libraries with it, and run the patch's own tests, the two unit tests `RunTimeAloneJUTest` and `StampingJUTest`, and `python3 -B explorations/coordinator/tools/link-check/test_link_check.py`, whose reader this patch changes for the gate's class check.
+**Checks left.** None beyond the patch's own tests on your build, with `python3 -B explorations/coordinator/tools/link-check/test_link_check.py`, whose reader this patch changes for the gate's class check. @@What the build of this tree before the launch showed.@@
 
 **Where to look.** A union that names a static parameter, in a method of a generic type, in a closure in it, and as a parameter's type and not a result's. A `typecase` on such a value.
 
@@ -413,9 +424,9 @@ The pieces' own reports hold the design, the runs and the drafts for the record.
 
 **The patch.** The commit {commit S}, as `tmp/$SLUG/1-tests.patch` and `tmp/$SLUG/2-code.patch`. The report: explorations/perf-probes/all-errors/REPORT.md. Four tests expect more errors than before, and its section 4 has the reason for each. It deletes files under `explorations/coordinator/tools/distance/`, `checker-count/` and `after-repair/`, all the revival's.
 
-**Checks left.** None beyond the patch's own tests on your build and the tools' own two, `checker-count/test_run.py` and `distance/test_classify.py`. This tree was built and tested by the merge (its section 8.7), and the report compared 1,675 programs.
+**Checks left.** None beyond the patch's own tests on your build and the tools' own two, `checker-count/test_run.py` and `distance/test_classify.py`. This tree was built and tested by the merge (its section 8.7). The search is made: every program that is refused. The merge ran every expected failure of both compiled folders and walk's 388 refusals, and the report compared the texts that the old and the new compiler print for 1,675 programs.
 
-**Where to look.** An error that is not shown and that is no follow-up: a program with two errors, of which the second only looks as if it came from the first. An error in an api that a second component imports. A program that was refused and now compiles.
+**Where to look.** An error that is hidden as a follow-up and is none. No comparison so far can show it: the old compiler stopped before it, so neither prints it, and a count looks right. So take it by its text. Read the rules in `scala_src/typechecker/FollowUps.scala`, and for each write a program with one error that the rule hides rightly and one that only looks like it. Then take some twenty of the suites' refused programs with more than one error, or two put together. Mend the first error in a copy, compile again, and set the texts side by side: each error that is new in the second was hidden in the first, and has to follow from the one that you mended. Beside that: an error in an api that a second component imports, and a program that was refused and now compiles.
 
 **Must not touch.** The refusals of the code generator that come as an exception with a Java trace: the report's section 1, "What is left open".
 
@@ -433,7 +444,7 @@ The pieces' own reports hold the design, the runs and the drafts for the record.
 
 **The patch.** The commit {commit F}, as `tmp/$SLUG/1-tests.patch` and `tmp/$SLUG/2-code.patch`. The report: explorations/perf-probes/facts-fields/REPORT.md, and for the form on this tree explorations/perf-probes/together/REPORT.md, sections 8.8 and 8.9. Two of its decisions the curator has heard of: the words of the message, and that the common class of two stamped classes stays `java/lang/Object`, an exception to P-200.
 
-**Checks left.** One, by the skeptic: two builds back and forth in one tree, with nothing emptied. Build, compile and link three programs, one with a native helper and one on the one library. Change one line of the code generator, build, run the old program without a new link, compile a part of it alone, link, run. Take the line back, build, and do the same. Each run either works or names what does not fit, and no class of the other build runs. Then the same with an edit of an api. And the program `SlowPlace` of the review, section "The programs", once at four threads under a limit of 60 seconds.
+**Checks left.** For the worker none beyond the patch's own tests on your build: the merge built and tested this tree. For the skeptic one, and it is worth more time than in the other rungs: this patch changes the build and the caches on which each later worktree runs, and no test of the suites builds twice. Two builds back and forth in one tree, with nothing emptied. Build, compile and link three programs, one with a native helper and one on the one library. Change one line of the code generator, build, run the old program without a new link, compile a part of it alone, link, run. Take the line back, build, and do the same. Each run either works or names what does not fit, and no class of the other build runs. Then the same with an edit of an api. Then what a rung does to a tree: seed a worktree from the base build by `seed-worktree.sh`, apply a change of the compiler, build, and run a program of the gate's step 7 and a test through `junit.sh`, first without `library-build.sh` and then with it. Look at what `library-build.sh` takes away while a second program is being linked. And the program `SlowPlace` of the review, section "The programs", once at four threads under a limit of 60 seconds.
 
 **Where to look.** The order in which imported components are initialized, where two import each other. A run while a compile writes into the same folder. `library-build.sh`, which takes the names of another build's code away.
 
@@ -457,7 +468,7 @@ The pieces' own reports hold the design, the runs and the drafts for the record.
 
 **What it makes worse, and what stays.** `g(if k = 1 then (1, 2) else (3, 4) end)`, numerals alone, runs `g(x: Any)` after this patch, as `g((1, 2))` does and as walk does. By P-173 all three should run the pair's. Today the first does. It is R-1705, for the first rung after this batch: do not repair it here. The note on R-1705 says it.
 
-**Checks left.** None beyond the patch's own tests on your build. This tree was built and tested by the merge (its section 8.12).
+**Checks left.** None beyond the patch's own tests on your build. This tree was built and tested by the merge (its section 8.12). The search is made: this patch changes every kind of expression, so it would be every program. The merge ran 1,058 files of `compiler_tests/` and 458 tests of the one library on it, every expected failure among them, and the gate before the launch all. Choose no more.
 
 **Where to look.** A value that waits on the stack while a `try`, a `label` or an `atomic` block is compiled, in every place that evaluates two things: a comparison chain, a string's parts, a field's assignment, a generator's bounds. A value held at a type above the one wanted, where `Conversion.holds` says that no cast is needed.
 
@@ -507,22 +518,20 @@ Each is mine, on the evidence named. Those that the curator may want to turn rou
 5. **Each rung lands only with those beneath it.** Climb batch 45's plan let the others go on without E, by a prepared tree. With ten pieces nobody has built such trees.
 6. **The failing runs are made on the base build,** which holds none of the pieces, since a build of each tree without its own piece would show the same.
 7. **One pair of timings, not four** ("Is microGPT slower?").
-8. **The chain of three methods is M's to repair,** though the probe took it for a limit: it turns a loud failure into a quiet wrong answer.
+8. **The chain of three methods is repaired before the launch,** though the probe took it for a limit: it turns a loud failure into a quiet wrong answer. So M's rung applies its patch and does nothing else.
 9. **The readers' finds stay out of the rungs' sections,** for the six questions.
 
 ## 7. What I am least sure of
 
-For the review of this plan, the least sure first.
+As it stands after the Fable review, the least sure first.
 
-1. **The time and the price of a rung.** They rest on one finished patch, N, whose code was some hundred lines. S, M and P are four to ten times as long to read. If the skeptics take as long as for a new change, the run is two hours longer.
-2. **Whether nine workers earn their price.** They repeat what the merge has shown, but for four builds and the failing runs. I follow the curator's word.
-3. **Whether everything should fall with E or J.** By decision 5 a refused E means that nothing lands, after a whole night. I hold it for unlikely, since a skeptic mends and seldom refuses, and the rehearsal has run.
-4. **M's repair of the chain.** I have read the two places and tried nothing. If the order cannot be carried in a few lines, the way out is a refusal, and that is a further point for the curator.
-5. **Piece 6 on `main` before M.** The check has run there on the two libraries and not on the suites. Between the merge and the gather nobody runs a gate, so a line too much would show in this batch's gate alone, where M is in.
-6. **How the two settled files behave** if `main` gets another edit of `gather.md` or `known.tsv` before the launch. `stack46.py` settles by two rules, and says which files it settled. Read its output.
-7. **The method for microGPT:** two programs side by side share the memory's bandwidth and the processors' cache. It hits both alike, I think. If the three pairs scatter by more than a tenth, the method has failed and says nothing.
-8. **The disk.** 17.5 GB of 22 is what the script asks. F's and C's trees build with caches that grow. The old base and the rehearsal's tree have to go first.
-9. **The passages for 720.** Two of the three stand in the revival's words, not the team's. The strongest text is the paper of 2012, and it says of itself that nothing in it is proved rigorously.
+1. **The time and the price of a rung.** They rest on one finished patch, N, whose code was some hundred lines. S, M and P are four to ten times as long to read. So the run is told as 10 to 13 hours.
+2. **The mends after the rehearsal.** The tree that is launched is not the tree that the whole gate saw, once M is mended. The comparison of plans and the near tests stand in for it, and then the batch's own gate.
+3. **Everything falls with E or J.** I hold a refusal for unlikely, since a skeptic mends and seldom refuses, and the rehearsal has run. The stop before the gather saves the price of a gate, not the night.
+4. **Whether nine workers earn their price.** They repeat what the merge has shown, but for the failing runs. I follow the curator's word.
+5. **How the two settled files behave** if `main` gets another edit of `gather.md` or `known.tsv` before the launch. `stack46.py` settles by two rules, and says which files it settled. Read its output.
+6. **The method for microGPT.** Two programs side by side share the memory's bandwidth and the processors' cache, and parallel loops of both meet on four processors. If the three pairs scatter by more than a tenth, the answer is a bound and no number.
+7. **The disk,** until it shows 25 GB free.
 
 ## What this rests on
 

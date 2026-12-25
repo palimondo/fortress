@@ -1,0 +1,79 @@
+# Puts mends into the pieces that they belong to, and makes the pieces above them again.
+#   python3 -B restack46.py M=<commit>[,<commit>...] [C=<commit>...] [--write]
+# A mend is a commit that was made on the tree of all ten pieces, origin/probe/together-45b's 58288664f0, or on another
+# such mend. The script works on git's objects alone. It starts from stack46.tsv, joins each mend with the commit of its
+# piece, keeps one commit for a piece, and names a file at which git stops: then that mend needs a hand.
+# It checks that the last tree is the one of all ten with all mends, file by file: a mend moved down changes nothing above.
+# --write puts the new commits into stack46.tsv, with "no" under "built" from the first mended piece on, and pushes the last
+# commit as wip/together-46, so that they stay.
+import os, re, subprocess, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.environ.get('FORTRESS_HOME') or os.path.abspath(os.path.join(HERE, '../../../..'))
+TSV = os.path.join(HERE, 'stack46.tsv')
+argv = sys.argv[1:]
+mends = {a.split('=')[0]: a.split('=')[1].split(',') for a in argv if '=' in a}
+
+
+def git(*args, ok=(0,)):
+    r = subprocess.run(['git', '-C', ROOT] + list(args), capture_output=True, text=True, errors='surrogateescape')
+    if r.returncode not in ok:
+        sys.exit('git %s: %s' % (' '.join(args[:3]), r.stderr.strip()[-400:]))
+    return r.returncode, r.stdout
+
+
+def join(onto, c):
+    rc, out = git('merge-tree', '--write-tree', '--name-only', '--no-messages', '--merge-base=' + c + '^', onto, c, ok=(0, 1))
+    lines = [l for l in out.split('\n') if l]
+    return lines[0], sorted(set(lines[1:])) if rc else []
+
+
+def commit(tree, parent, message):
+    return git('commit-tree', tree, '-p', parent, '-m', message)[1].strip()
+
+
+text = open(TSV, encoding='utf-8').read()
+rows = [l.split('\t') for l in text.split('\n') if l and not l.startswith(('#', 'rung\t'))]
+if any(m not in [r[0] for r in rows] for m in mends):
+    sys.exit('no such piece: %s' % list(mends))
+at, bad, moved, new = git('rev-parse', rows[0][2] + '^')[1].strip(), [], False, {}
+want = git('rev-parse', rows[-1][2])[1].strip()
+for r in rows:
+    for m in mends.get(r[0], []):
+        tree, stops = join(want, m)
+        bad += ['%s and %s, both on the whole: git stops at %s' % (r[0], m, ', '.join(stops))] if stops else []
+        want = commit(tree, want, 'x')
+for rid, name, piece, built in rows:
+    piece = git('rev-parse', piece)[1].strip()
+    here = mends.get(rid, [])
+    if not moved and not here:
+        at = piece
+        continue
+    moved = True
+    tree, stops = join(at, piece)
+    bad += ['%s stops on the pieces beneath it, at %s' % (rid, ', '.join(stops))] if stops else []
+    words = git('log', '-1', '--format=%B', piece)[1].rstrip('\n')
+    top = commit(tree, at, 'x')
+    for m in here:
+        tree, stops = join(top, m)
+        bad += ['the mend %s stops in %s, at %s' % (m, rid, ', '.join(stops))] if stops else []
+        top = commit(tree, at, 'x')
+    if here:
+        body, foot = re.split(r'\n\n(?=Co-Authored-By: )', words + '\n\n', maxsplit=1) if 'Co-Authored-By: ' in words else (words, '')
+        words = body.rstrip('\n') + '\n\nWith the mends made before climb batch 46:\n' + '\n'.join('- ' + git('log', '-1', '--format=%s (%h)', m)[1].strip() for m in here) + ('\n\n' + foot.strip('\n') if foot else '')
+    at = commit(tree, at, words)
+    new[rid] = at
+    print('%s  %s -> %s%s' % (rid, piece[:12], at[:12], ', with ' + ', '.join(m[:12] for m in here) if here else ''))
+d = git('diff', '--name-only', at, want, '--', ':(top)', ':(top,exclude)explorations/perf-probes')[1].split('\n')[:-1]
+bad += ['the last tree is not that of all ten with the mends: ' + ', '.join(d[:8])] if d else []
+for b in bad:
+    print('BAD ', b)
+print('the last commit %s, problems %d' % (at[:12], len(bad)))
+if '--write' in argv and not bad and new:
+    out = []
+    for l in text.split('\n'):
+        f = l.split('\t')
+        out.append('\t'.join([f[0], f[1], new[f[0]][:10], 'no']) if len(f) == 4 and f[0] in new else l)
+    open(TSV, 'w', encoding='utf-8').write('\n'.join(out))
+    git('push', '-f', 'origin', at + ':refs/heads/wip/together-46')
+    print('written into stack46.tsv, and pushed as wip/together-46')
+sys.exit(1 if bad else 0)

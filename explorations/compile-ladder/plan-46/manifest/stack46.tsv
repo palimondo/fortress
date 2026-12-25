@@ -1,7 +1,7 @@
 # The ten finished pieces of the probe session, in the order in which it merged them one on another on
 # origin/probe/together-45b (explorations/perf-probes/together/REPORT.md, section 8). Each is one plain commit on the one
-# before it, and every repair that names a piece is inside its commit. stack46.py reads this file. If a piece is mended after
-# the rehearsal, its commit and those above it are made again and take the place of these.
+# before it, and every repair that names a piece is inside its commit. stack46.py reads this file. If a piece is mended
+# before the launch, restack46.py makes its commit and those above it again, and writes them here.
 # built: whether the probe session built and tested the tree that ends with this piece.
 rung	branch	commit	built
 E	probe/entry	0ac013841c	no
