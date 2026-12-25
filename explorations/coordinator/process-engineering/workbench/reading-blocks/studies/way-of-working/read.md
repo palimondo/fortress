@@ -34,6 +34,8 @@ The line for a move:
   - 1: it was answered or obeyed, and nothing changed in the matter by it. That the coordinator agreed, apologized, said it again more plainly, or did as it was told belongs here.
   - 0: it led nowhere: the thing asked for was there already, it rested on a misunderstanding, the answer refuted it, the curator took it back or left it, or the work that it set off came to nothing.
   - null: the talk here doesn't show it.
+
+  Agreement in the coordinator's direct reply is a 1, and a 2 or a 3 needs in `shown` the ID of a message later than that reply.
 - `found`: what it brought to light or changed, in at most 25 words; for 1, 0 and null, in at most 10 words why nothing came of it. `shown`: the ID of the message that shows it, or null.
 - `self`: could the coordinator have put this question to itself before it spoke? "yes": what it needed stood in its own words or in what it had just read, and a careful look would have stumbled over it. "part": it would have had to look something up that it could reach, or to think of an earlier word of the curator's. "no": it needed an aim, a taste or a knowledge that was only the curator's. Hindsight makes every question look easy: judge by what stood there before.
 - `next`: what the curator did after the answer. "pressed": stayed on the same point, since the answer didn't satisfy them. "went on": took the answer and put the next question or task. "turned": changed the frame of the matter, or went to something wider, because of the answer. "decided": settled the matter with it. "let go": left the point, though it was open. "back": left it and came back to it later. "none": the talk doesn't show it.
