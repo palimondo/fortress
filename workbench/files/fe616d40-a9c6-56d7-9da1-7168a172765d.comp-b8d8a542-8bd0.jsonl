@@ -78,3 +78,12 @@
 {"id": "3e796266-ea30", "file": "/tmp/claude-0/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d/tasks/bgu73eh7l.output", "how": "read"}
 {"id": "92eef063-03a9", "file": "explorations/coordinator/process-engineering/record-landing-2026-12-25/REPORT.md", "version": "ab321c7102a8", "how": "read", "part": "98-168"}
 {"id": "92eef063-03a9", "file": "explorations/coordinator/FACTS.md", "version": "8b5946b07ece", "how": "read", "part": "part", "entries_cut": ["F-358"]}
+{"id": "06c8fe93-7d06", "file": "explorations/coordinator/review-queue.md", "version": "d6737b6adbd2", "how": "searched", "part": "1-1 3-3 5-5 7-13 15-27 29-30 74-75 77-79 81-84 124-124 126-126 170-170 198-198 207-207 281-281 288-288 364-364 395-395 411-411 462-462 492-492 537-537, filtered", "words": "^72[0-9]\\.\\|^\\- \\*\\*72[0-9]", "entries_cut": ["Q-232", "Q-667", "Q-676", "Q-692", "Q-722"]}
+{"id": "06c8fe93-7d06", "file": "explorations/coordinator/review-queue.md", "version": "d6737b6adbd2", "how": "read", "part": "1-30, filtered"}
+{"id": "06c8fe93-7d06", "file": "explorations/coordinator/review-queue.md", "version": "d6737b6adbd2", "how": "read", "part": "74-84, filtered"}
+{"id": "06c8fe93-7d06", "file": "explorations/coordinator/review-queue.md", "version": "d6737b6adbd2", "how": "searched", "part": "1-1 3-3 5-5 7-13 15-27 29-30 74-75 77-79 81-84 124-124 126-126 170-170 198-198 207-207 281-281 288-288 364-364 395-395 411-411 462-462 492-492 537-537, filtered", "words": "^#"}
+{"id": "16bc9303-4cf8", "file": "explorations/coordinator/review-queue.md", "version": "d6737b6adbd2", "how": "read", "part": "116-123, filtered", "entries": ["Q-625", "Q-627", "Q-674", "Q-692", "Q-696", "Q-697", "Q-723"], "entries_cut": ["Q-236", "Q-663", "Q-695", "Q-703", "Q-705"]}
+{"id": "16bc9303-4cf8", "file": "explorations/coordinator/review-queue.md", "version": "d6737b6adbd2", "how": "read", "part": "490-536, filtered"}
+{"id": "16bc9303-4cf8", "file": "explorations/coordinator/review-queue.md", "version": "d6737b6adbd2", "how": "read", "part": "537-545, filtered"}
+{"id": "16bc9303-4cf8", "file": "explorations/coordinator/review-queue.md", "version": "d6737b6adbd2", "how": "searched", "part": "1-1 116-118 120-122 216-216 483-483 490-490 492-492 494-499 501-502 505-506 509-511 513-513 516-520 523-527 530-534 537-537 539-539, filtered", "words": "723\\|724"}
+{"id": "16bc9303-4cf8", "file": "explorations/coordinator/review-queue-history.md", "version": "527bcf6c2616", "how": "searched", "part": "23-25, filtered", "words": "723\\|724"}
