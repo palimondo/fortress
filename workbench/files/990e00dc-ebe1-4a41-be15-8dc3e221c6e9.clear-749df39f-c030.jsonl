@@ -50,3 +50,10 @@
 {"id": "9eeaf696-5288", "file": "explorations/coordinator/FACTS.md", "version": "8b5946b07ece", "how": "read", "part": "part", "entries_cut": ["F-283"]}
 {"id": "dc1ede4f-043a", "file": "/tmp/claude-0/s/942566632896/scratchpad/consolidation/readers.md", "how": "read", "part": "57-95, filtered"}
 {"id": "dc1ede4f-043a", "file": "/tmp/claude-0/s/942566632896/scratchpad/consolidation/../context/WAY.md", "how": "searched", "part": "15-15 54-54 56-56 153-153 157-157 180-181", "words": "WAY\\|when to stop\\|stop"}
+{"id": "7c871058-55b2", "file": "explorations/coordinator/process-engineering/record-landing-2026-12-25/REPORT.md", "version": "ab321c7102a8", "how": "searched", "part": "10-11 77-77 85-85 91-91 108-108 113-114 128-128 143-143 148-148 150-150 166-166 171-171", "words": "small\\|never worked\\|grew\\|growth\\|955\\|277\\|remov"}
+{"id": "4410c3c7-3d8e", "file": "explorations/coordinator/process-engineering/record-landing-2026-12-25/REPORT.md", "version": "ab321c7102a8", "how": "read", "part": "55-150"}
+{"id": "4410c3c7-3d8e", "file": "explorations/coordinator/FACTS.md", "version": "8b5946b07ece", "how": "read", "part": "part", "entries_cut": ["F-358"]}
+{"id": "976e381e-1a1b", "file": "explorations/coordinator/postmortem-2026-11-24-record-regrowth/HIS-WORDS.md", "version": "8f948dc7c1b3", "how": "read", "part": "part"}
+{"id": "6b3939b4-dc39", "file": "HIS-WORDS.md", "how": "searched", "part": "5-5 24-24 40-40 42-42 79-79 188-188 254-254 369-369 406-406 453-453 537-537 601-601 641-641", "words": "^## \\|^### "}
+{"id": "6b3939b4-dc39", "file": "HIS-WORDS.md", "how": "read", "part": "part, filtered"}
+{"id": "93539929-48a7", "file": "REPORT.md", "how": "read"}
