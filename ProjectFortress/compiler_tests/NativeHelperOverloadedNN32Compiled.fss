@@ -1,0 +1,19 @@
+(* On the compiled path, a declaration over NN32 or Character bound to simpleOverload.baz, a helper with two methods of one arity, takes the method whose Java type carries its type, as the same declaration over ZZ32 does. *)
+component NativeHelperOverloadedNN32Compiled
+export Executable
+
+bazN(n: NN32): JavaString = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleOverload.baz")
+bazC(c: Character): JavaString = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleOverload.baz")
+bazZ(z: ZZ32): JavaString = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleOverload.baz")
+bazS(s: JavaString): JavaString = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleOverload.baz")
+
+run():() = do
+  m: NN32 = 7
+  assert(bazN(m) = "baz 7", "bazN of the NN32 7")
+  assert(bazC('a') = "baz 97", "bazC of the Character a")
+  assert(bazZ(-3) = "baz -3", "bazZ of the ZZ32 -3")
+  assert(bazS(bazZ(1)) = "baz baz 1", "bazS of a JavaString")
+  println("PASS")
+end
+
+end
