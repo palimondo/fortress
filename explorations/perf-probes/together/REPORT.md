@@ -1,8 +1,8 @@
 # The finished branches of the probe session, together
 
-`probe/together` merges the five finished branches into one tree, to build it and to test them together. It is cut from `main`'s `edd573470`, which each of the five holds.
+`probe/together` merges the finished branches of the probe session into one tree, to build it and to test them together. It is cut from `main`'s `edd573470`, which each of them holds.
 
-**Where it stands: merged, not built.** No build of the merged tree has been made and no Fortress program has run on it. Section 6 says what was compared by git and by text alone. Section 8 says how it meets run 1 of climb batch 45.
+**Where it stands** (25 December, 03:50 UTC): five branches are merged, built and tested together, and `probe/class-check-gate` stands on top. The trial holds, after four small repairs, two for `probe/tree-check` and two for `probe/one-evaluator`. Section 7 has the runs, section 8 the way in beside run 1 of climb batch 45.
 
 ## 1. What the branch holds, and how a rung takes it
 
@@ -16,6 +16,9 @@ One merge commit for each branch, in this order. Each holds what it needs to com
 | 4 | `1f082f0c48` | `probe/class-plan-switch`, `c14f82e23` | 144, +4555 −1547 | 13 places, by that branch's patch |
 | 5 | `dd97fa6001` | `probe/one-evaluator`, `f5fce9771` | 48, +1728 −776 | 7 places, by that branch's table, and `forNativeOperation` |
 | | `dd103490b7` | an edit of its own | 2 | the tree check asks a native operation for its Java method (section 3) |
+| | `d6866dea77`, `9bdb32c7f6` | for `probe/tree-check` | 3, 5 | a typecase's arms are cast; a type is excused by its cause (section 7.1) |
+| | `0dddd369ea`, `413f1be708`, `bd06c68971` | for `probe/one-evaluator` | 3, 3, 2 | no cast to a numeral's own type; an expected failure; the distance stage (section 7.1) |
+| 6 | `7407208ee1` | `probe/class-check-gate`, `4f967eed5` | 23, +768 −59 | one conflict, `link-check/known.tsv`: both branches' deletions hold |
 
 **Why this order.** `probe/entry` is in every conflict, so it goes first, and each later merge resolves its own conflicts with it once. The next two change few class files by their own reports (6 jars of 339, and none), the last two change many on purpose (107 and 143). So a run that stops early has the least to explain. One order is not free: the switch's patch fits a tree that holds `probe/entry` and not yet `probe/one-evaluator`.
 
@@ -30,6 +33,8 @@ One merge commit for each branch, in this order. Each holds what it needs to com
     python3 -I explorations/perf-probes/together/evaluator-onto-entry.py .
 
 **The build after it.** `probe/native-node` deletes a Java source, `compiler/BuiltinPrimitiveRewriter.java`, and `ant compileAll` keeps the class files of a deleted source (R-1680). So it is `ant clean` once, `ant compileAll`, then `explorations/coordinator/tools/library-build.sh` for both libraries.
+
+**A repair goes with its piece.** A run that takes the pieces one by one puts each repair of the table into the commit of the piece that it names.
 
 ## 2. The conflicts
 
@@ -88,20 +93,81 @@ No `.test` file is changed by two branches. Together they add or change 106: 93 
 - **`evaluator-onto-entry.py`** on the tree of merge 4 gives the tree of `dd97fa6001`, spaces aside. On `entry` and the switch alone it resolves all, and with merges 2 and 3 on top only `forNativeOperation` differs.
 - **Names.** Each method, field and class that a branch deletes from a Java or Scala source (the generated `nodes/` aside) was searched for in the lines that the four others add, and each find looked up in the merged tree. Beside the places of section 2 there is one: `evalArg` and `paramCount` in `forNativeOperation`. This finds a use of a name that is gone. It does not find a signature or a meaning that changed under a name that stays; only the build and the tests can.
 
-## 7. What a build has to show
+## 7. What the runs showed
 
-Not done; each is waiting for a build of the merged tree:
+Every run is on this machine beside other workers' builds; nothing was timed.
 
-- The build after each merge commit, and that the generator changes no generated file.
-- The tests of section 4 and those near each change, on both libraries; the unit tests `EntryJUTest`, `ChosenDeclarationJUTest`, `NativeTypesJUTest` and `TreeCheckJUTest`.
-- Every expected failure of the two folders, for promotions that only the merged tree allows.
-- The byte oracle against `edd573470`'s build, each difference given to a branch's declared change; `class-plan/compare.sh` with `NEW: 0`; `link-check.sh` with `new: none`.
+### 7.1 Four faults, all repaired
 
-**The switch's last code** (`196cf56a8`; no source of the compiler or the library changed after it) was run widely once already, with `probe/entry` at `de8742fc4` beside it: `class-plan/REPORT.md`, "With `probe/entry`", has `NEW: 0` over the libraries, the rows and the suites, and no jar of 339 that differs between the switch and that merge. What no run has shown yet is that code against the base build, and beside the other three branches.
+Each was seen red first, through the harness or, for the fourth, in the scenarios.
+
+| Fault | Piece | On the base | Repair | Test |
+|---|---|---|---|---|
+| A typecase whose arms are functions or pairs of different types, called or taken apart where it stands, compiles and dies: `IncompatibleClassChangeError` | `tree-check`. The join of the arms' types is often the type outside, and then no cast comes | refused by the checker | `d6866dea77`: each arm is cast to the typecase's type, by rung U's rule | `TypecaseArmsLeftAtJoin` |
+| **A good program is refused**, "A defect of the compiler, found in the tree that the type check left: Do holds a type that is not in normal form". A typecase clause's name over a conditional, `x: Shape` over `if b then Sq else Ci end`, may be named, yet not passed out of a block, an `atomic` or an `if`, nor bound to another name | `tree-check`. Its list `OPEN` excused two known raw types by the nodes that held them in the count, and any node can hold them | runs | `9bdb32c7f6`: the list names the two kinds of type. A raw union is refused as before | `TypecaseClauseNamePassedOn`, and `TreeCheckJUTest` |
+| A function without a declared result whose body is `if k = 1 then (Disc, 1) else (s, 1) end` dies when it returns: `ClassCastException` | `one-evaluator`. It casts to the pair's type, which names the numeral's own type, and no value has that class | runs | `0dddd369ea`: no cast to such a type, as in rung U | `NumeralPairWidened` |
+| The distance stage cannot count: its edit of `NodeComparator` is stale | `one-evaluator`, which changed the line | counts | `bd06c68971`: the edit is gone, since the tree does the same now | `workflow-scenarios.js`, "problems: 0"; the stage gives a total of 0 |
+
+The second fault also stopped `probe/one-evaluator`'s own `ThrowInTupleCompiled`, which is how it was found. No test of the tree and none of the pieces had shown it on programs that the base runs. **A run that takes `tree-check` needs both repairs.**
+
+**Rung V of climb batch 45 makes the fourth fault too:** it changes the same line of `NodeComparator`, and at `62a854d0f7` leaves the distance stage alone.
+
+### 7.2 The runs
+
+**The third merge** (`97424a59ac`: `entry`, `tree-check`, `native-node`), in a worktree of its own:
+
+| What | Result |
+|---|---|
+| `ant compileAll`, both libraries | built; no generated file changed |
+| `compiler_tests`: the tests near the changes, 272 files | `OK (560 tests)` |
+| `compiler_tests`: every expected failure with its link half, 659 files | `OK (660 tests)` |
+| `one_library_tests`: near tests and every expected failure | `OK (382 tests)` |
+| byte oracle against the base | 12 jars of 339 differ, `FLIPS 52, caught 52`, every program passes |
+| the same tree with the first repair | builds; every test named after a typecase, with the two new ones: `OK (54 tests)`; `EntryJUTest` 9, `NativeTypesJUTest` 6, `TreeCheckJUTest` 16, all pass |
+
+It has not run with the second repair, `9bdb32c7f6`. The third tree of `probe/together-45b` will show it.
+
+**The whole.** The tests of `compiler_tests`, `one_library_tests` and walk, `TreeCheckJUTest`, and the class check of the libraries ran at the code of `9bdb32c7f6`, the last change of the compiler; the distance stage at `bd06c68971`; the plan of the libraries and of the prelude's suites at both; the rest at `0dddd369ea`. Between the first and the last only `TreeCheck.java` and tests changed, and it writes no class file.
+
+| What | Result |
+|---|---|
+| `ant clean`, `ant compileAll`, both libraries | built; no generated file changed |
+| `compiler_tests`: near tests, 318 files | `OK (643 tests)` |
+| `compiler_tests`: every expected failure with its link half, 641 files | `OK (642 tests)`: nothing to promote |
+| `one_library_tests`: near tests and every expected failure | `OK (388 tests)` |
+| `library_tests` and `other_compiler_tests`: those with a native, an `import java` or a typecase | `OK (29 tests)`, `OK (21 tests)` |
+| walk: the programs with natives | `OK (52 tests)` |
+| unit tests | `TreeCheckJUTest` 18, `NumeralCoercionFoldJUTest` 10, `EntryJUTest` 9, `NativeTypesJUTest` 6, `NeighbourCompilesJUTest` 14, `ChosenDeclarationJUTest`, `NamingCzarJUTest`, `StackMapJoinJUTest`, `ArmInLineJUTest`, `ComponentStoreJUTest`, `MethodSizeJUTest` and the six of the orders: no failure |
+| byte oracle against the base | 149 jars of 339 differ, `FLIPS 52, caught 52`; the 24 atomic programs, the three quick checks and the two Mandelbrot programs pass on both sides |
+| `class-plan/compare.sh` | `NEW: 0` for the libraries (395 types), the rows (148) and the suites (2,493) |
+| `link-check.sh` | `new: none` in both libraries and in the one library's suite. In the prelude's, one case, the `CONST` of `Compiled7.PatternMatching.d`, which is R-498: the suite does not compile that program, so the gate does not meet it (`class-check-gate/REPORT.md`, section 4) |
+| the checker's count, and the distance | total 0 |
+| a listed form of R-724, two generic functional methods in one type | runs and answers right |
+
+No whole suite and no gate ran.
+
+### 7.3 The class files, explained
+
+- **The third merge: 12 jars.** Six are `RangeInternals`, `tree-check`'s one change, and six are the three quick checks' vocabularies with the classes stamped in their runs, `entry`'s one change. Both are in the pieces' own reports. `native-node` changes none.
+- **The whole, in the two libraries:** `CastDiff.java` compared them with the libraries of `probe/class-plan-switch`'s own build. Of 2,846 classes, 2,268 are the same, 566 differ by casts and stack frames alone, which is `one-evaluator`'s change, and 12 differ otherwise: the 12 classes of `RangeInternals`. So nothing in the libraries comes from the pieces' being together.
+- **The whole, in the programs:** the classes stamped in a run are instances of those, and were not compared one by one. That the programs pass is what is known of them.
+
+### 7.4 Found on the way
+
+- **A function expression whose result is a pair with a throw**, `fn (n: ZZ32) => (n, throw Stop)`, dies when it is called: `NoClassDefFoundError: java/lang/Object$RTTIc`. The base stopped the compile (R-1707). Expected failure `XXXThrowInFunctionResultTuple`; a row is due when `one-evaluator` lands.
+- **A typecase or an `if` whose arms are pairs with different numerals** cannot be taken apart: `(v, w) = if c then ("s", 1) else (z, 4) end` is refused, "Right-hand side has type OR(…)". The base does the same: R-1713, whose programs have no numerals in this place.
+- **A typecase clause's name returned from a function expression** dies as on the base: that is R-559.
+- **After a run of `ComponentStoreJUTest` or `NeighbourCompilesJUTest` through `ant testOnly`, the class check of the tree's own caches shows two cases** that are those tests' own classes. Run the class check first, or build the libraries again.
+
+### 7.5 `probe/class-check-gate`
+
+Its tests on the merged tree: `test_class_check.py` "problems: 0", `test_link_check.py` 3 tests `OK`, `test_gate_beside.py` "problems: 0", `workflow-scenarios.js` "problems: 0" after `bd06c68971`. In `known.tsv` stand `an-XXX-test`, `covered`, `R-339`, `R-1507` and `R-1698`, as that branch's report asks. Its report's head of the file is the one taken.
 
 ## 8. With run 1 of climb batch 45
 
 Run 1 stands before run 2 on `main`, so its thirteen rungs were merged with this branch in a scratch worktree, on 24 December, 23:47 to midnight UTC. **Nothing of it is in `probe/together`, and nothing was built or run.** The rungs went onto `main`'s `a67d6e4a2a` in the manifest's order (`explorations/coordinator/CLIMB-BATCH-45.md`), then the result into this branch at `7d71c63aa4`.
+
+**Since then** (25 December): items 1 and 3 of section 8.2 are repaired in this branch, by rung U's own text, so `run1-silent.patch` no longer applies as it stands: its two hunks on the typecase's arms and on `castFor` are in the tree. The rest of the two patches stays right. The real merge makes them again.
 
 **In short.** Git reports nine files, and all nine are mechanical. Four more places merge without a conflict and are wrong; two of these are hard, and both lie between rung U and `probe/tree-check`. Two patches beside this report hold all of it:
 
