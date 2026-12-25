@@ -40,6 +40,9 @@ measure(p: (ZZ64, Shape)): ZZ64 = do
     a + widen(s.area())
   end
 
+chosen(p: (ZZ64, ZZ64)): String = "a pair of ZZ64s"
+chosen(p: Any): String = "any"
+
 run(): () = do
     println("REACHED")
     w: ZZ64 = 3000000000
@@ -64,6 +67,7 @@ run(): () = do
                        d: Dot => (1, d)
                        else => (k, s)
                      end) = widen(12), "a ZZ32 in a pair beside a numeral in one")
+    assert(chosen(if k = 8 then (k, 2) else (3, k) end), "any", "a declaration that takes the pairs as they are")
     println("PASS")
 end
 

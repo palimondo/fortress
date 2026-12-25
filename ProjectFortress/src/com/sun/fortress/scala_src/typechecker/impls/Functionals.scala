@@ -1532,8 +1532,17 @@ trait Functionals { self: STypeChecker with Common =>
     found
   }
 
+  /**
+   * The expression with the numerals in its result positions converted into t
+   * where they stand. A join of tuples ranks as a coercion that a call needs,
+   * as the conversion of its value does, so a declaration that takes the join
+   * as it is runs first.
+   */
   def numeralJoinInto(e: Expr, t: Type): Option[Expr] =
-    if (NumeralConversion.isNumeral(e) || !numeralResult(e)) None else joinInto(e, t)
+    if (NumeralConversion.isNumeral(e) || !numeralResult(e)) None
+    else if (!e.isInstanceOf[TupleExpr] && resultLeaves(e).exists(_.isInstanceOf[TupleExpr]))
+      joinInto(e, t).map(NumeralConversion.countsAsCoercion)
+    else joinInto(e, t)
 
   /**
    * Whether some result position of the join is a numeral, or one of a
