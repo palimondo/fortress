@@ -720,7 +720,7 @@ wq = lm.next[\nEmbd,nEmbd\](); wk = wq.next[\nEmbd,nEmbd\](); ...</code></pre>
 </figure>
 <ul>
 <li>C5’s weights are program’s views of the same kind: its <code>Window</code>, over its parameter vector θ.</li>
-<li>No library matrix product of either program’s step has two plain library matrices as operands. Each has a transposed matrix or a program’s view. In C4, 39 % of the reads inside the product go through a program’s view: 194K of 497K a step. In C5, 28 %: 123K of 438K (F-499).</li>
+<li>No library matrix product of either program’s step has two plain library matrices as operands. Each has a transposed matrix or a program’s view. In C4, 39 % of the reads inside the product go through a program’s view: 194K of 497K a step. In C5, 28 %: 123K of 438K (F-499; <code>perf-probes/unboxing-sliceH/REPORT.md</code>, section 6).</li>
 <li>No library text can name a program’s view. So the design reads every matrix, a program’s view included, by a rule that names no class (sections 17 and 19).</li>
 <li>Whether C4 keeps one parameter vector with program’s views, or nine sized matrices, is still yours (section 21).</li>
 </ul>
@@ -1417,7 +1417,7 @@ u = [0#3][ 1.5 1.5 1.5 ]</code></pre>
 
 <h3>The bounds checks</h3>
 <ul>
-<li>Every call of the library’s bounds check in the step comes from a subscript in the programs’ vocabularies: 114K a step in C5 and 40K in C4. The library’s product reads by <code>get</code> and makes none (F-512).</li>
+<li>Every call of the library’s bounds check in the step comes from a subscript in the programs’ vocabularies: 114K a step in C5 and 40K in C4. The library’s product reads by <code>get</code> and makes none (F-513; the counts: <code>perf-probes/sized-bounds/REPORT.md</code>).</li>
 <li>The static sizes prove 55 % of C5’s calls and 77 % of C4’s in range, by two rules that the tree does not build: an index bound by a range written with the array’s size, and the parameter of a function given to a tabulator of that size. A tabulator makes an array by calling a function once for each index. Reading those sites by <code>get</code>, by hand, took 1.12 ms (19 %) off C5’s step with the Java product in, and nothing measurable off C4’s; on F1 both moved within the spread (F-516).</li>
 <li>The rank-2 check costs by the size and depth that it brings into C2’s compile, not by its own instructions (F-513).</li>
 <li>C2 removes the JVM’s range checks from a product’s inner loop only where the loop’s strides are constants. On a Fortress leaf it removes none until the leaf’s counters are JVM <code>int</code>s and the store’s access is plain. Then plain access took 1.2 to 1.9 ms off, and the <code>int</code> counters 0.5 to 0.7 ms, every round (F-517).</li>
@@ -1507,7 +1507,7 @@ u = [0#3][ 1.5 1.5 1.5 ]</code></pre>
 <li>Where F1’s step goes: slice 3’s report, section 7.</li>
 <li>The store alone: FACTS F-497; its semantics’ price: F-498.</li>
 <li>The arithmetic rules and the Java product: FACTS F-500, F-501 and F-499; your answer: review-queue item 661.</li>
-<li>The bounds checks: FACTS F-512, F-513, F-516 and F-517.</li>
+<li>The bounds checks: FACTS F-513, F-516 and F-517.</li>
 <li>The steps side by side: slice 3’s report, section 1; slice H’s report, sections 1 and 11.</li>
 </ol>
 </div>
@@ -1842,7 +1842,7 @@ u = [0#3][ 1.5 1.5 1.5 ]</code></pre>
 <h3>8l: a bounds check that C2 can inline</h3>
 <ul>
 <li>The library’s three <code>offset</code>s are written so that C2 copies them into their callers: at rank 2 no tuple is made, and the comparisons take fewer bytes. The check and its error stay at every subscript of every program.</li>
-<li>The sized-bounds probe’s upper bound, <code>offset</code> with its test removed and its call and tuple kept, took 0.98 ms (17 %) off C5’s step in one boot and 0.58 ms (10 %) in another, with the Java product in, every round (F-513). On F1 it was within the spread for C5, and C4’s step was 0.31 ms slower in each of three rounds. The probe infers that the cost is the call, not the test. Rung F8l, in batch B5, measures that.</li>
+<li>The sized-bounds probe’s upper bound, <code>offset</code> with its test removed and its call and tuple kept, took 0.98 ms (17 %) off C5’s step in one boot and 0.58 ms (10 %) in another, with the Java product in, every round (F-513; <code>perf-probes/sized-bounds/REPORT.md</code> and <code>perf-probes/offset-cost/REPORT.md</code>). On F1 it was within the spread for C5, and C4’s step was 0.31 ms slower in each of three rounds. The probe infers that the cost is the call, not the test. Rung F8l, in batch B5, measures that.</li>
 </ul>
 
 <h3>8i: a typed index</h3>
@@ -1866,7 +1866,7 @@ u = [0#3][ 1.5 1.5 1.5 ]</code></pre>
 <div class="sources"><span class="label">References</span>
 <ol type="1">
 <li>The views protocol: <a href="https://github.com/palimondo/fortress/blob/main/explorations/representation-design/02-loader-pass.md">02-loader-pass.md</a>, section 3.6; 00-rungs.md, row V7.</li>
-<li>The bounds checks: 02-loader-pass.md, section 9; <a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/array-design-decisions-2026-12-12.md">the array review</a>, section 9; FACTS F-512, F-513, F-516 and F-517.</li>
+<li>The bounds checks: 02-loader-pass.md, section 9; <a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/array-design-decisions-2026-12-12.md">the array review</a>, section 9; FACTS F-513, F-516 and F-517.</li>
 <li>The determinations: review-queue item 661.</li>
 </ol>
 </div>
@@ -2092,7 +2092,7 @@ u = [0#3][ 1.5 1.5 1.5 ]</code></pre>
 <h3>The record</h3>
 <ul>
 <li>POSITIONS: P-84 and P-85, the arrays’ store and the open array questions; P-87, decision D, 10 December 2026; P-190, 12 December, rewritten 13 December; P-191, 13 December; P-192, 13 December; P-193, 14 December.</li>
-<li>FACTS: F-333, the stores; F-497, F-498, F-500 and F-501, the probes on the store, its semantics, the arithmetic and the boxes; F-508, the landed tree’s step; F-511, the <code>CC64</code> stress programs; F-519, the eleven places; F-536 and F-537, the frames; with F-58, F-487, F-491, F-499, F-502, F-512, F-513, F-516 and F-517.</li>
+<li>FACTS: F-333, the stores; F-497, F-498, F-500 and F-501, the probes on the store, its semantics, the arithmetic and the boxes; F-508, the landed tree’s step; F-511, the <code>CC64</code> stress programs; F-519, the eleven places; F-536 and F-537, the frames; with F-58, F-487, F-491, F-499, F-502, F-513, F-516 and F-517.</li>
 <li>Review-queue items 320, 634 and 661, closed 13 December 2026; items 30, 37, 545 and 626, open.</li>
 <li>Gap ledger rows R-1245, R-1369, R-1161, R-1478, R-466, R-1477 and R-1434.</li>
 </ul>

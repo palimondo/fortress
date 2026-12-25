@@ -26,13 +26,21 @@ By the curator's word of about 21:20 UTC, each chunk lands on `main` as soon as 
 |---|---|
 | bench | yes, 7 entries became 5 |
 | jvm | yes, 10 entries became 5 |
-| step | no |
-| checker | no |
+| step | yes, 11 entries became 8 |
+| checker | yes, 8 entries rewritten |
 | runtime | yes but F-584, 9 of 10 entries rewritten |
 
 **F-584, after climb batch 46's push:** its lines stand in `evidence/runtime/final.apply`. Before they go in, a space after "at several places:", and `tupleElementsMethods` and `genericNarrowingFinder` struck, since the batch takes both out of the code (`evidence/runtime/judgement.md`, "For the coordinator").
 
 **Runs that the judge of the chunk runtime names, not made:** F-524's two methods called in a program on both paths; F-597's 76 things on today's build; F-622's `=` beside a program's type with no coercion from the number's; F-585's share of methods that only open a size.
+
+**For the coordinator, from the judges of the chunks step and checker, not done yet:**
+
+- F-516 went in with the three phrases that the judge gave for it. Its item in `evidence/step/queue.md` is settled by that, and none is filed.
+- F-444's sentence that warns of `OverloadingOracle.lteq` between plain declarations is at odds with F-621, by which only a pair with a generic declaration costs. F-586 says that two generic declarations are compared each time, and their own answer is kept. `PLAN.md`, the line on document 2 that "still repeats the inference that F-513 refutes", is out of date.
+- F-619, after climb batch 46's push: two passages on native operations (`evidence/checker/judgement.md`, "For the coordinator").
+- The Arrays page's source has the new numbers. The published page does not have them yet. Two of its lines say what F-513 and F-499 have since corrected (`evidence/step/judgement.md`, "For the coordinator").
+- For the skill writer, once `fortress-repo` may be edited: `build-and-caches.md`, `environment_cache/` is no cache of walk's, since nothing fills or reads it (F-591); `compiler.md`, the list of the phases lacks PUBLISH (F-619).
 
 ## What is here
 
