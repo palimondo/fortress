@@ -1,1 +1,1 @@
-load_exception_contains=names no static method of com.sun.fortress.nativeHelpers.simpleIntArith
+load_exception_contains=builtinPrimitive names no static helper: com.sun.fortress.nativeHelpers.simpleIntArith.intOverflowingAddd

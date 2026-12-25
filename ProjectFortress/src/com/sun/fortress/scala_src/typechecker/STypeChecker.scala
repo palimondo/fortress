@@ -132,7 +132,7 @@ class STypeCheckerImpl(current: CompilationUnitIndex,
     extends STypeChecker(current, traits, env, labelExitTypes, errors)
     with Dispatch with Common
     with Decls with Functionals with Operators
-    with Misc {
+    with Natives with Misc {
 
   override def constructor(current: CompilationUnitIndex,
                            traits: TraitTable,

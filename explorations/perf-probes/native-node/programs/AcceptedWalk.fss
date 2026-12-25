@@ -1,0 +1,28 @@
+component AcceptedWalk
+export Executable
+
+type I = ZZ32
+alias(x: I): I = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intNeg")
+under(_: ZZ32): ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intNeg")
+over(x: ZZ32): ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intNeg")
+over(x: ZZ64): ZZ64 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleLongArith.longNeg")
+negW(x: ZZ32): ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intNeg")
+baz(x: ZZ32): String = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleOverload.baz")
+
+object Box(x: ZZ32)
+  neg(w: ZZ32): ZZ32 = negW(w)
+  sum(): ZZ32 = x + neg(x) + 1
+end
+
+run(): () = do
+  g(x: ZZ32): ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intNeg")
+  println(alias(3))
+  println(under(4))
+  println(over(7))
+  y: ZZ64 = 8
+  println(over(y))
+  println(baz(2))
+  println(g(5))
+  println(Box(1).sum())
+end
+end

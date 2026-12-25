@@ -59,14 +59,14 @@ public class simpleChar {
 
     // There is deep magic associated with making the compiler
     // believe that the argument type of this method is really
-    // the Fortress Character type.  See the method
-    // NamingCzar.fortressTypeForForeignJavaType  for details.
+    // the Fortress Character type.  See the table's row of the
+    // character, NativeTypes.character, for details.
     public static int charCodePointWithSpecialCompilerHackForCharacterArgumentType(int x) { return x; }
 
     // There is deep magic associated with making the compiler
     // believe that the return type of this method is really
-    // the Fortress Character type.  See the method
-    // NamingCzar.fortressTypeForForeignJavaType  for details.
+    // the Fortress Character type.  See the table's row of the
+    // character, NativeTypes.character, for details.
     // A code point outside 0 to 1114111 (U+10FFFF) raises IntegerOverflow.
     public static int charMakeCharacterWithSpecialCompilerHackForCharacterResultType(int x) {
         if (x < 0 || x > Character.MAX_CODE_POINT) throw Utility.makeFortressException("IntegerOverflow");

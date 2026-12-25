@@ -398,6 +398,10 @@ public class NodeDepthFirstVisitor_void extends NodeVisitorRunnable1 {
         forPrimaryDoFirst(that);
     }
 
+    public void forNativeOperationDoFirst(NativeOperation that) {
+        forPrimaryDoFirst(that);
+    }
+
     public void forOpExprDoFirst(OpExpr that) {
         forPrimaryDoFirst(that);
     }
@@ -859,6 +863,10 @@ public class NodeDepthFirstVisitor_void extends NodeVisitorRunnable1 {
     }
 
     public void forOverloadingDoFirst(Overloading that) {
+        forAbstractNodeDoFirst(that);
+    }
+
+    public void forNativeHelperDoFirst(NativeHelper that) {
         forAbstractNodeDoFirst(that);
     }
 
@@ -1530,6 +1538,10 @@ public class NodeDepthFirstVisitor_void extends NodeVisitorRunnable1 {
         for_RewriteFnAppDoFirst(that);
     }
 
+    public void for_SyntaxTransformationNativeOperationDoFirst(_SyntaxTransformationNativeOperation that) {
+        forNativeOperationDoFirst(that);
+    }
+
     public void for_SyntaxTransformationOpExprDoFirst(_SyntaxTransformationOpExpr that) {
         forOpExprDoFirst(that);
     }
@@ -1992,6 +2004,10 @@ public class NodeDepthFirstVisitor_void extends NodeVisitorRunnable1 {
 
     public void for_SyntaxTransformationOverloadingDoFirst(_SyntaxTransformationOverloading that) {
         forOverloadingDoFirst(that);
+    }
+
+    public void for_SyntaxTransformationNativeHelperDoFirst(_SyntaxTransformationNativeHelper that) {
+        forNativeHelperDoFirst(that);
     }
 
     public void for_SyntaxTransformationNonterminalHeaderDoFirst(_SyntaxTransformationNonterminalHeader that) {
@@ -2494,6 +2510,10 @@ public class NodeDepthFirstVisitor_void extends NodeVisitorRunnable1 {
         for_RewriteFnAppDoFirst(that);
     }
 
+    public void for_EllipsesNativeOperationDoFirst(_EllipsesNativeOperation that) {
+        forNativeOperationDoFirst(that);
+    }
+
     public void for_EllipsesOpExprDoFirst(_EllipsesOpExpr that) {
         forOpExprDoFirst(that);
     }
@@ -2956,6 +2976,10 @@ public class NodeDepthFirstVisitor_void extends NodeVisitorRunnable1 {
 
     public void for_EllipsesOverloadingDoFirst(_EllipsesOverloading that) {
         forOverloadingDoFirst(that);
+    }
+
+    public void for_EllipsesNativeHelperDoFirst(_EllipsesNativeHelper that) {
+        forNativeHelperDoFirst(that);
     }
 
     public void for_EllipsesNonterminalHeaderDoFirst(_EllipsesNonterminalHeader that) {
@@ -3475,6 +3499,10 @@ public class NodeDepthFirstVisitor_void extends NodeVisitorRunnable1 {
         forPrimaryOnly(that);
     }
 
+    public void forNativeOperationOnly(NativeOperation that) {
+        forPrimaryOnly(that);
+    }
+
     public void forOpExprOnly(OpExpr that) {
         forPrimaryOnly(that);
     }
@@ -3936,6 +3964,10 @@ public class NodeDepthFirstVisitor_void extends NodeVisitorRunnable1 {
     }
 
     public void forOverloadingOnly(Overloading that) {
+        forAbstractNodeOnly(that);
+    }
+
+    public void forNativeHelperOnly(NativeHelper that) {
         forAbstractNodeOnly(that);
     }
 
@@ -4607,6 +4639,10 @@ public class NodeDepthFirstVisitor_void extends NodeVisitorRunnable1 {
         for_RewriteFnAppOnly(that);
     }
 
+    public void for_SyntaxTransformationNativeOperationOnly(_SyntaxTransformationNativeOperation that) {
+        forNativeOperationOnly(that);
+    }
+
     public void for_SyntaxTransformationOpExprOnly(_SyntaxTransformationOpExpr that) {
         forOpExprOnly(that);
     }
@@ -5069,6 +5105,10 @@ public class NodeDepthFirstVisitor_void extends NodeVisitorRunnable1 {
 
     public void for_SyntaxTransformationOverloadingOnly(_SyntaxTransformationOverloading that) {
         forOverloadingOnly(that);
+    }
+
+    public void for_SyntaxTransformationNativeHelperOnly(_SyntaxTransformationNativeHelper that) {
+        forNativeHelperOnly(that);
     }
 
     public void for_SyntaxTransformationNonterminalHeaderOnly(_SyntaxTransformationNonterminalHeader that) {
@@ -5571,6 +5611,10 @@ public class NodeDepthFirstVisitor_void extends NodeVisitorRunnable1 {
         for_RewriteFnAppOnly(that);
     }
 
+    public void for_EllipsesNativeOperationOnly(_EllipsesNativeOperation that) {
+        forNativeOperationOnly(that);
+    }
+
     public void for_EllipsesOpExprOnly(_EllipsesOpExpr that) {
         forOpExprOnly(that);
     }
@@ -6033,6 +6077,10 @@ public class NodeDepthFirstVisitor_void extends NodeVisitorRunnable1 {
 
     public void for_EllipsesOverloadingOnly(_EllipsesOverloading that) {
         forOverloadingOnly(that);
+    }
+
+    public void for_EllipsesNativeHelperOnly(_EllipsesNativeHelper that) {
+        forNativeHelperOnly(that);
     }
 
     public void for_EllipsesNonterminalHeaderOnly(_EllipsesNonterminalHeader that) {
@@ -6738,6 +6786,14 @@ public class NodeDepthFirstVisitor_void extends NodeVisitorRunnable1 {
         recur(that.getFunction());
         recur(that.getArgument());
         for_RewriteFnAppOnly(that);
+    }
+
+    public void forNativeOperation(NativeOperation that) {
+        forNativeOperationDoFirst(that);
+        recur(that.getInfo());
+        recurOnListOfExpr(that.getArgs());
+        recurOnOptionOfNativeHelper(that.getHelper());
+        forNativeOperationOnly(that);
     }
 
     public void forOpExpr(OpExpr that) {
@@ -7464,6 +7520,14 @@ public class NodeDepthFirstVisitor_void extends NodeVisitorRunnable1 {
         recurOnOptionOfArrowType(that.getType());
         recurOnOptionOfArrowType(that.getSchema());
         forOverloadingOnly(that);
+    }
+
+    public void forNativeHelper(NativeHelper that) {
+        forNativeHelperDoFirst(that);
+        recur(that.getInfo());
+        recurOnListOfType(that.getDomain());
+        recur(that.getRange());
+        forNativeHelperOnly(that);
     }
 
     public void forNonterminalHeader(NonterminalHeader that) {
@@ -8529,6 +8593,14 @@ public class NodeDepthFirstVisitor_void extends NodeVisitorRunnable1 {
         for_SyntaxTransformation_RewriteFnAppOnly(that);
     }
 
+    public void for_SyntaxTransformationNativeOperation(_SyntaxTransformationNativeOperation that) {
+        for_SyntaxTransformationNativeOperationDoFirst(that);
+        recurOnListOfExpr(that.getArgs());
+        recurOnOptionOfNativeHelper(that.getHelper());
+        recur(that.getInfo());
+        for_SyntaxTransformationNativeOperationOnly(that);
+    }
+
     public void for_SyntaxTransformationOpExpr(_SyntaxTransformationOpExpr that) {
         for_SyntaxTransformationOpExprDoFirst(that);
         recur(that.getOp());
@@ -9419,6 +9491,14 @@ public class NodeDepthFirstVisitor_void extends NodeVisitorRunnable1 {
         for_SyntaxTransformationOverloadingOnly(that);
     }
 
+    public void for_SyntaxTransformationNativeHelper(_SyntaxTransformationNativeHelper that) {
+        for_SyntaxTransformationNativeHelperDoFirst(that);
+        recurOnListOfType(that.getDomain());
+        recur(that.getRange());
+        recur(that.getInfo());
+        for_SyntaxTransformationNativeHelperOnly(that);
+    }
+
     public void for_SyntaxTransformationNonterminalHeader(_SyntaxTransformationNonterminalHeader that) {
         for_SyntaxTransformationNonterminalHeaderDoFirst(that);
         recur(that.getName());
@@ -10118,6 +10198,11 @@ public class NodeDepthFirstVisitor_void extends NodeVisitorRunnable1 {
         for_Ellipses_RewriteFnAppOnly(that);
     }
 
+    public void for_EllipsesNativeOperation(_EllipsesNativeOperation that) {
+        for_EllipsesNativeOperationDoFirst(that);
+        for_EllipsesNativeOperationOnly(that);
+    }
+
     public void for_EllipsesOpExpr(_EllipsesOpExpr that) {
         for_EllipsesOpExprDoFirst(that);
         for_EllipsesOpExprOnly(that);
@@ -10698,6 +10783,11 @@ public class NodeDepthFirstVisitor_void extends NodeVisitorRunnable1 {
         for_EllipsesOverloadingOnly(that);
     }
 
+    public void for_EllipsesNativeHelper(_EllipsesNativeHelper that) {
+        for_EllipsesNativeHelperDoFirst(that);
+        for_EllipsesNativeHelperOnly(that);
+    }
+
     public void for_EllipsesNonterminalHeader(_EllipsesNonterminalHeader that) {
         for_EllipsesNonterminalHeaderDoFirst(that);
         for_EllipsesNonterminalHeaderOnly(that);
@@ -11238,6 +11328,10 @@ public class NodeDepthFirstVisitor_void extends NodeVisitorRunnable1 {
         defaultTemplateGap(that);
     }
 
+    public void forTemplateGapNativeOperation(TemplateGapNativeOperation that) {
+        defaultTemplateGap(that);
+    }
+
     public void forTemplateGapOpExpr(TemplateGapOpExpr that) {
         defaultTemplateGap(that);
     }
@@ -11702,6 +11796,10 @@ public class NodeDepthFirstVisitor_void extends NodeVisitorRunnable1 {
         defaultTemplateGap(that);
     }
 
+    public void forTemplateGapNativeHelper(TemplateGapNativeHelper that) {
+        defaultTemplateGap(that);
+    }
+
     public void forTemplateGapNonterminalHeader(TemplateGapNonterminalHeader that) {
         defaultTemplateGap(that);
     }
@@ -12101,6 +12199,10 @@ public class NodeDepthFirstVisitor_void extends NodeVisitorRunnable1 {
         for (Overloading elt : that) {
             recur(elt);
         }
+    }
+
+    public void recurOnOptionOfNativeHelper(Option<NativeHelper> that) {
+        if (!that.isNone()) recur(that.unwrap());
     }
 
     public void recurOnListOfLink(List<Link> that) {
