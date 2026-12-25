@@ -87,3 +87,5 @@
 {"id": "16bc9303-4cf8", "file": "explorations/coordinator/review-queue.md", "version": "d6737b6adbd2", "how": "read", "part": "537-545, filtered"}
 {"id": "16bc9303-4cf8", "file": "explorations/coordinator/review-queue.md", "version": "d6737b6adbd2", "how": "searched", "part": "1-1 116-118 120-122 216-216 483-483 490-490 492-492 494-499 501-502 505-506 509-511 513-513 516-520 523-527 530-534 537-537 539-539, filtered", "words": "723\\|724"}
 {"id": "16bc9303-4cf8", "file": "explorations/coordinator/review-queue-history.md", "version": "527bcf6c2616", "how": "searched", "part": "23-25, filtered", "words": "723\\|724"}
+{"id": "50a32c67-b1e8", "file": "/tmp/claude-0/s/942566632896/scratchpad/studies/way/report.md", "how": "read", "part": "1-14500 bytes"}
+{"id": "82bb3c2e-5152", "timestamp": "2026-12-25T12:06:38.547Z", "file": "explorations/coordinator/HELD.md", "version": "974360ceea6e", "how": "given", "part": "part"}
