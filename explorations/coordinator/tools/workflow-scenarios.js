@@ -87,13 +87,6 @@ const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor
 }
 const body = orig.replace(/^export const meta/m, 'const meta')
 
-// The tool that says whether the gate's two counting stages still fit the tree's sources (their copy of StaticChecker.java
-// and the distance's text edits), which the gather and a repair run before their commit.
-{
-  const r = cp.spawnSync('bash', [path.join(ROOT, 'explorations/coordinator/tools/after-repair/stages-fit.sh'), ROOT], { encoding: 'utf8' })
-  say(r.status === 0 && /checker count: FITS\ndistance: FITS/.test(r.stdout), 'the two counting stages fit this tree: ' + r.stdout.trim().replace(/\n/g, '; '))
-}
-
 // Every section that the script cites by name, of a fortress-repo part ("the skill's tests-writing.md, "The
 // order"") or of the batch workflow's manual or the redesign's synthesis, is a heading of that file, its
 // backticks and any section number dropped, equal to the name or opening with it. The parts are read from
@@ -172,9 +165,9 @@ const HEAD_BEFORE = 'abc0123'   // the gather's headBefore, the first commit bef
 const gatherStub = (x) => () => Object.assign({ unresolved: false, built: true, summary: 'stub', headBefore: HEAD_BEFORE, head: 'abc9999', commits: [], conflicts: [] }, x || {})
 const recordStub = (x) => () => Object.assign({ summary: 'stub', headBefore: 'abc9999', headAfter: 'def9999', pathsOutsideExplorations: [], pointsFiled: [], curatorItems: [], curatorUnrouted: [] }, x || {})
 const gateRepair = () => ({ decision: 'repair', forCurator: [], instructions: ['1. fix'], ruling: 'r', kind: 'gate', summary: 's' })
-// The count stage red on its stale copy, and a repair of its tools alone (climb batch 38's gate repair).
-const COUNT_STALE = 'checker count (step 8): SHADOW STALE   the instrumented StaticChecker copy no longer matches the tracked one'
-const COUNT_TOOLS = ['explorations/coordinator/tools/checker-count/shadow-src/com/sun/fortress/compiler/StaticChecker.java', 'explorations/coordinator/tools/checker-count/run.sh', 'explorations/compile-ladder/climb-batch-x/REPAIR-gate.md']
+// The count stage red on a fault of its tool, and a repair of its tools alone (climb batch 38's gate repair).
+const COUNT_RED = 'checker count (step 8): NO TOTAL   the table has no #total row'
+const COUNT_TOOLS = ['explorations/coordinator/tools/checker-count/run.sh', 'explorations/compile-ladder/climb-batch-x/REPAIR-gate.md']
 // The class check red on a defect that the base has too: the repair gives it a row and a line of known.tsv.
 const CLASS_NEW = 'class check: NEW NO METHOD: help of T$Helper, fast-compiler 1'
 const CLASS_KNOWN = ['explorations/coordinator/tools/link-check/known.tsv', 'explorations/fortress-gap-ledger.md', 'explorations/compile-ladder/climb-batch-x/REPAIR-gate.md']
@@ -330,7 +323,7 @@ const SCEN = [
   { name: 'R2 the review routes a tests-only finding, no judge', over: { review: review({ routed: ['XXXFoo owed'] }) }, after: 'gather, gate, record, review, commit', landed: true, items: ['review-routed.1'] },
   // climb batch 38's review, process finding 1: a judge's repair lists every respelled test line, not only the worker's
   { name: 'R5 a code finding, its repair changes a checker source: the gate runs again', over: Object.assign({}, codeFinding, { 'repair:review': repairStub(CODE, [RUN_OK]) }), after: 'gather, gate, record, review, judge:review, repair:review, gate:after-review, commit', landed: true,
-    promptHas: { 'judge:review': ['name every such line of the batch', 'the review\'s `respelled`', 'tools/after-repair/stages-fit.sh'], 'repair:review': ['## What runs again after you'] } },
+    promptHas: { 'judge:review': ['name every such line of the batch', 'the review\'s `respelled`'], 'repair:review': ['## What runs again after you'] } },
   { name: 'A5 a red gate the judge cannot answer (stop)', over: { gate: red(), 'judge:gate': () => ({ decision: 'stop', forCurator: ['fork'], instructions: [], ruling: 'r', kind: 'gate', summary: 's' }) },
     after: 'gather, gate, record, review, judge:gate', landed: false, items: ['judge-gate.1'] },
   { name: 'A6 a red gate whose judge returns nothing three times: the run stops', over: { gate: red(), 'judge:gate': nul },
@@ -364,7 +357,7 @@ const SCEN = [
   { name: 'T1 a repair of one test: its own runs answer the red line, and nothing else runs', over: { gate: red(['system-2/SystemJUTest: StubWalk']), 'judge:gate': gateRepair, 'repair:gate': repairStub([ONE_TEST], ONE_TEST_RUNS, [{ line: 1, test: ONE_TEST }], { countChanges: [{ suite: 'system-2/SystemJUTest', by: 1, why: 'StubWalk is new' }] }) },
     after: 'gather, gate, record, review, judge:gate, repair:gate, commit', landed: true, step1a: true, promptHas: { 'repair:gate': ['1. system-2/SystemJUTest: StubWalk', 'tools/after-repair/tests-reached.py'], commit: ['# after-gate', '# tests-after-gate', 'StubWalk is new'] } },
   { name: 'T2 a repair of the compiler: the whole gate runs again', over: { gate: red(['system-2/SystemJUTest: StubWalk']), 'judge:gate': gateRepair, 'repair:gate': repairStub(['ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java', ONE_TEST], ONE_TEST_RUNS, [{ line: 1, test: ONE_TEST }]) },
-    after: 'gather, gate, record, review, judge:gate, repair:gate, gate2, commit', landed: true, logHas: 'it changed what the gate reads and is no test file: ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java', promptHas: { 'repair:gate': ['tools/after-repair/stages-fit.sh'] } },
+    after: 'gather, gate, record, review, judge:gate, repair:gate, gate2, commit', landed: true, logHas: 'it changed what the gate reads and is no test file: ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java' },
   { name: 'T3 as T1, a test that imports the changed one was not run: the whole gate', over: { gate: red(), 'judge:gate': gateRepair, 'repair:gate': repairStub([ONE_TEST], ONE_TEST_RUNS, [{ line: 1, test: ONE_TEST }], { reached: ['FILE\t' + ONE_TEST + '\tchanged\t3', 'walk\t' + ONE_TEST + '\tchanged', 'step7\t' + ONE_TEST + '\tchanged', 'walk\tProjectFortress/tests/Importer.fss\tuses StubWalk'] }) },
     after: 'gather, gate, record, review, judge:gate, repair:gate, gate2, commit', landed: true, logHas: 'no passing run for walk ProjectFortress/tests/Importer.fss' },
   { name: 'T4 as T1, its compiled run fails: the whole gate, and that one red: the batch stops', over: { gate: red(), 'judge:gate': gateRepair, 'repair:gate': repairStub([ONE_TEST], [ONE_TEST_RUNS[0], Object.assign({}, ONE_TEST_RUNS[1], { verdict: 'fail' })], [{ line: 1, test: ONE_TEST }]), gate2: red(['still']) },
@@ -449,9 +442,9 @@ const SCEN = [
     promptLacks: { commit: ['## Rows that a repair fixed', 'close 1285'] } },
   // A repair of one stage's own tools runs that stage, and nothing else runs (climb batch 38's gate repair changed only such
   // tools, and the whole gate ran again, 54 minutes).
-  { name: 'G3 the gate red on the count\'s stale copy, the repair refreshes it and runs the stage: nothing else runs', over: { gate: red([COUNT_STALE]), 'judge:gate': gateRepair, 'repair:gate': repairStub(COUNT_TOOLS, [COUNT_RUN_OK], [{ line: 1, test: 'checker count' }]) },
-    after: 'gather, gate, record, review, judge:gate, repair:gate, commit', landed: true, step1a: true, promptHas: { 'judge:gate': ['tools/after-repair/stages-fit.sh'] } },
-  { name: 'G4 as G3, the repair returns no run of the stage: the whole gate', over: { gate: red([COUNT_STALE]), 'judge:gate': gateRepair, 'repair:gate': repairStub(COUNT_TOOLS, []) },
+  { name: 'G3 the gate red on a fault of the count\'s tool, the repair mends it and runs the stage: nothing else runs', over: { gate: red([COUNT_RED]), 'judge:gate': gateRepair, 'repair:gate': repairStub(COUNT_TOOLS, [COUNT_RUN_OK], [{ line: 1, test: 'checker count' }]) },
+    after: 'gather, gate, record, review, judge:gate, repair:gate, commit', landed: true, step1a: true },
+  { name: 'G4 as G3, the repair returns no run of the stage: the whole gate', over: { gate: red([COUNT_RED]), 'judge:gate': gateRepair, 'repair:gate': repairStub(COUNT_TOOLS, []) },
     after: 'gather, gate, record, review, judge:gate, repair:gate, gate2, commit', landed: true, logHas: 'it changed the tools of checker count and returned no passing run of it' },
   { name: 'G5 the gate red on a finding of the class check that the base has too, the repair gives it its row and its line, and runs the stage: nothing else runs', over: { gate: red([CLASS_NEW]), 'judge:gate': gateRepair, 'repair:gate': repairStub(CLASS_KNOWN, [CLASS_RUN_OK], [{ line: 1, test: 'class check' }]) },
     after: 'gather, gate, record, review, judge:gate, repair:gate, commit', landed: true, step1a: true, promptHas: { 'judge:gate': ['A line NEW of the class check'], 'repair:gate': ['three parts, `suites`, `models` and `step7`'] } },
@@ -739,6 +732,36 @@ function check(sc, out) {
     const o = await run({ name: 'Q3', over: {} }, null, null, body.replace('**Checks left.** The count.', ''))
     const probs = o.threw && /section does not name a paragraph "\*\*Checks left\.\*\*"/.test(o.threw.message) && !o.calls.length ? [] : ['not refused: ' + (o.threw && o.threw.message)]
     say(!probs.length, 'Q3 a finished patch whose section lacks "Checks left": the script refuses to start' + (probs.length ? '\n     ' + probs.join('\n     ') : ''))
+  }
+  // ST1 to ST3: finished patches that were merged one on another before the launch (stackedOn): FD stands on FC. Each works
+  // from its own start, and the gather learns the stack, also what of it stays out.
+  {
+    const START = 'a'.repeat(40)
+    const stacked = body.replace("section: '**Wrong today.** FC writes a field.'", "finishedPatch: true, section: 'The patch 1-code.patch of explorations/fixture/REPORT.md. **Checks left.** None.'")
+      .replace('landsOnlyWith: ["FA"], finishedPatch: true,', "finishedPatch: true, stackedOn: { start: '" + START + "', rungs: ['FC'] },")
+    const raw = (o, l) => (o.calls.find(c => c.label === l) || { raw: '' }).raw
+    const k1 = await run({ name: 'ST1', over: {} }, null, null, stacked)
+    const probs = []
+    for (const l of ['rung:FD', 'skeptic:FD']) if (raw(k1, l).indexOf('BASE=' + START + ' ') < 0 || raw(k1, l).indexOf('## What your tree holds already') < 0) probs.push(l + ' does not start at its own commit')
+    for (const l of ['rung:FC', 'skeptic:FC', 'gather', 'record', 'gate']) if (raw(k1, l).indexOf('BASE=BASE ') < 0) probs.push(l + ' does not have the batch\'s base')
+    if (raw(k1, 'gather').indexOf('- FC, wip/rung-fixture-state, starts at BASE\n- FD, wip/rung-fixture-tied, starts at ' + START + '\n') < 0) probs.push('the gather is not told the stack')
+    if (!k1.result || !k1.result.landed) probs.push('did not land')
+    say(!probs.length, 'ST1 a stack of finished patches: each rung works from its own start, and the gather is told the stack' + (probs.length ? '\n     ' + probs.join('\n     ') : ''))
+    const k2 = await run({ name: 'ST2', over: { 'skeptic:FC': skeptic({ verdict: 'refused', refusalReason: 'stub' }), 'judge:FC': judge('drop') } }, null, null, stacked)
+    const st = Object.fromEntries((k2.result && k2.result.rungs || []).map(r => [r.rung, r.state]))
+    say(st.FC === 'dropped' && st.FD === 'approved' && raw(k2, 'gather').indexOf('- FC, wip/rung-fixture-state, starts at BASE: NOT APPROVED, it stays out') >= 0 && k2.result.landed,
+      'ST2 a piece of the stack is dropped: the one above it lands without it, and the gather is told: ' + JSON.stringify(st))
+    const tied = stacked.replace("rungs: ['FC'] },", "rungs: ['FC'] }, landsOnlyWith: ['FC'],")
+    const k3 = await run({ name: 'ST4', over: { 'skeptic:FC': skeptic({ verdict: 'refused', refusalReason: 'stub' }), 'judge:FC': judge('drop') } }, null, null, tied)
+    const s3 = Object.fromEntries((k3.result && k3.result.rungs || []).map(r => [r.rung, r.state]))
+    say(tied !== stacked && raw(k3, 'rung:FD').indexOf('are in your tree already') >= 0 && raw(k3, 'rung:FD').indexOf('the base lacks that change') < 0 && s3.FC === 'dropped' && s3.FD !== 'approved' && k3.result.landed,
+      'ST4 as ST2, and the one above lands only with it: it stays out too, and its worker is not told that its tree lacks the change: ' + JSON.stringify(s3))
+    const refused = []
+    for (const [why, text] of [['a rung that stands after it', stacked.replace("rungs: ['FC']", "rungs: ['FD']")], ['no full hash', stacked.replace(START, 'abc1234')], ['a rung without a finished patch', stacked.replace("rungs: ['FC']", "rungs: ['FA']")]]) {
+      const o = await run({ name: 'ST3', over: {} }, null, null, text)
+      if (!o.threw || !/rung FD: stackedOn is for a finished patch/.test(o.threw.message) || o.calls.length) refused.push(why)
+    }
+    say(!refused.length, 'ST3 a stack that names a later rung, no full hash or a rung without a patch: the script refuses to start' + (refused.length ? '; not refused: ' + refused.join('; ') : ''))
   }
   // A18: the run stopped in the commit stage and resumed from its journal.
   {
