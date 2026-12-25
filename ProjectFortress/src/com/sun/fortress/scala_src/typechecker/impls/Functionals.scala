@@ -1549,14 +1549,23 @@ trait Functionals { self: STypeChecker with Common =>
 
   /**
    * The expression with the numerals in its result positions converted into t
-   * where they stand. A join of tuples ranks as a coercion that a call needs,
-   * as the conversion of its value does, so a declaration that takes the join
-   * as it is runs first.
+   * where they stand. Where a typed value beside them needs a declared
+   * coercion, the whole ranks as the coercion that a call needs, so a
+   * declaration that takes the expression as it is runs first.
    */
   def numeralJoinInto(e: Expr, t: Type): Option[Expr] =
     if (NumeralConversion.isNumeral(e) || !numeralResult(e)) None
-    else if (!e.isInstanceOf[TupleExpr] && givesTuple(e)) joinInto(e, t).map(NumeralConversion.countsAsCoercion)
-    else joinInto(e, t)
+    else joinInto(e, t).map(x => if (coercesTyped(e, t)) NumeralConversion.countsAsCoercion(x) else x)
+
+  /** Whether a typed value among the results of the join, or in a tuple there, is of no type below t's at its place. */
+  private def coercesTyped(e: Expr, t: Type): Boolean = valuesOf(e).exists {
+    case STupleExpr(_, es, None, Nil, _) => t match {
+      case STupleType(_, ts, None, Nil) if ts.size == es.size => es.zip(ts).exists { case (x, xt) => coercesTyped(x, xt) }
+      case _ => false
+    }
+    case c: CoercionInvocation => coercesTyped(c.getArg, t)
+    case x => !NumeralConversion.isNumeral(x) && !coercions.isNumber(x) && !getType(x).exists(isSubtype(_, t))
+  }
 
   /**
    * Whether some result position of the join, or some element of a tuple
