@@ -2,7 +2,7 @@
 
 # Rung P, `rung-native-operation-node`: a native operation is a node of its own, and one table says which types cross
 
-*Corrected by the skeptic, whose commits `233db886af` to `39709aff40` came after this report: SKEPTIC.md gives them.*
+*Corrected by the skeptic, whose commits `233db886af` to `05b3e5b1a6` came after this report: SKEPTIC.md gives them.*
 
 The change is the finished patch of the probe `perf-probes/native-node/REPORT.md` (below: the probe's report), as the commit `58f899385c` has it, and five repairs of mine. For the design read the probe's report, sections 2 and 4. Paths without a folder are under `ProjectFortress/src/com/sun/fortress/`. Lines are those of this rung's tree.
 
