@@ -1,6 +1,6 @@
 # Rung C: what names a kept result, the classes of a deleted source, and the last step out of one folder
 
-Climb batch 45, run 1. Four steps, each a commit: `198298898c` (1), `dfb302d60c` with `21de304a44`, which moves its test's walk into a JVM of its own (2), `c115c4fed8` (3), `0c0ed6322a` (4). Source of all four: P-211, an incremental build is right by design, and the store's own rule, that the name of a kept result covers all that it was made from (`explorations/reviews/component-store-design-2026-12-23/NOTES.md`, section 5). The specification has one passage near them: a compiled program becomes "a component, which is stored in a hidden persistent cache maintained by the implementation, called a fortress. Typically, a single fortress holds all the components of a user" (`Specification/preliminaries/overview.tex:90-93`). Step 4 now runs the suite so. On what the cache's entries are named by it says nothing. `grep -rn 'cache' Specification/basic Specification/preliminaries Specification/appendices` finds only that text, its entry in `appendices/changes.tex`, and matrix unpasting.
+Climb batch 45, run 1. Four steps, each a commit: `198298898c` (1), `dfb302d60c` with `21de304a44`, which moves its test's walk into a JVM of its own (2), `c115c4fed8` (3), `0c0ed6322a` (4). The skeptic's repairs are `f6d8db61dc` (2) and `8e8f9cb446` (3). Source of all four: P-211, an incremental build is right by design, and the store's own rule, that the name of a kept result covers all that it was made from (`explorations/reviews/component-store-design-2026-12-23/NOTES.md`, section 5). The specification has one passage near them: a compiled program becomes "a component, which is stored in a hidden persistent cache maintained by the implementation, called a fortress. Typically, a single fortress holds all the components of a user" (`Specification/preliminaries/overview.tex:90-93`). Step 4 now runs the suite so. On what the cache's entries are named by it says nothing. `grep -rn 'cache' Specification/basic Specification/preliminaries Specification/appendices` finds only that text, its entry in `appendices/changes.tex`, and matrix unpasting.
 
 ## 1. The switches in the name of a kept result
 
@@ -42,11 +42,11 @@ The switches of the checker's memories change no answer by design (`explorations
 
 **What was wrong.** `compiler/WellKnownNames.java` gave three names that hold the whole path of the source: a binding written `_` (`*underscore_/home/user/.../X.fss:6:3`), a tuple of names (`*tuple_...`), and, beyond the two of the record, an object expression (`*objectexpr_ObjectExpr at /home/.../X.fss:7.7`). A tree in the caches names the files of its checkout by their place in it, so an entry of `Library/RangeInternals.fss` differed from checkout to checkout by these names alone.
 
-**What stands there now.** The three go through one function, `place`: the file's name, the line and the column, as `*underscore_X.fss:6:3`. It uses `Naming.withoutFolders`, the way that F-354 names for a name made from a declaration's place. `NodeFactory.terseSpan`, which the record names, takes off the checkout's folder alone: a program outside the checkout keeps its path, and one inside keeps `_/ProjectFortress/tests/`.
+**What stands there now.** The three go through one function, `place`: the file's name, the line and the column, as `*underscore_X.fss:6:3`, which is what follows the last slash of the node's place. `NodeFactory.terseSpan`, which the record names, takes off the checkout's folder alone: a program outside the checkout keeps its path, and one inside keeps `_/ProjectFortress/tests/`. The first form went through `Naming.withoutFolders`, and in a folder whose name holds a comma or a brace the names kept the whole path (`SKEPTIC.md`, finding 1). A name that the compiled path makes from a place had the same fault, and `NodeFactory.uaName` no longer writes these signs (finding 2 there).
 
 **Can two of them be the same in one component?** No more than before. A component's nodes come from its own file, where line and column part them, or from a grammar's `.fsi`, which another ending parts from the component's `.fss`. Two grammars of one file name in two folders cannot both be imported, since the source path finds the first. Nothing reads such a name back: `grep -rn '\*objectexpr\|\*tuple_\|\*underscore' ProjectFortress/src` finds `WellKnownNames` and the test alone.
 
-**The test,** `SiblingFolderJUTest.testTheNamesThatWalkGivesHoldNoFolder`: walk runs one source, with the three constructs, in a folder of the checkout and in one beside it, and the two kept trees are the same line for line once each has its own place replaced.
+**The test,** `SiblingFolderJUTest.testTheNamesThatWalkGivesHoldNoFolder`: walk runs one source, with the three constructs, in a folder of the checkout and in one beside it, both with a comma and braces in their names, and the two kept trees are the same line for line once each has its own place replaced.
 
     Expected failure: SiblingFolderJUTest.testTheNamesThatWalkGivesHoldNoFolder, a line of the program's tree with a name that holds the folder in the tree's folder and another beside it
     line 45 of the program's tree in the tree's folder and beside it expected:<.../home/user/fortress-what-names-a-kept-result/ProjectFortress/SiblingFolderJUTest-100572660772124...> but was:<...FOLDER...>
@@ -62,23 +62,25 @@ The switches of the checker's memories change no answer by design (`explorations
 |---|---|---|
 | `SweepProbeGone.java` deleted, then `ant compileAll` | `BUILD SUCCESSFUL`, its two classes stay, and `SweepProbeUser.java`, which still uses the deleted class, passes | its two classes and the user's go, and the build stops: `SweepProbeUser.java:3: error: cannot find symbol` |
 | the second object taken out of `SweepProbeS.scala` | its two classes stay | they go; `SweepProbeS`'s two stay |
+| a function taken out of a Scala object, which a Java source still calls | not run; under the worker's commit `BUILD SUCCESSFUL`, and the caller dies: `NoSuchMethodError` | the build stops: `ProbeUserA.java:4: error: cannot find symbol` |
 | all three sources deleted | not run | `BUILD SUCCESSFUL`, no class of theirs is left |
 
 **What stands there now.** `useful/BuildSweep.java`, a program of one function, which `build.xml` runs in the target `compileCommon`. It reads the `SourceFile` attribute of every class of `build` and `build-one` and removes
 
 - each class whose source is gone: no file of that name in the folder of the class's package, and none elsewhere that says it is in that package (one Scala source lies so, `unit_tests/EmptyCompilerInvocationJUTest.scala`);
 - each class older than its source, which that source may no longer declare. The compilers make the others of the source again;
-- each class made from a source that uses a class of the first kind, so that the source is compiled again, and refused.
+- each class made from a source that uses a class of these two kinds, so that the source is compiled again, and refused where what it uses is gone. The worker's commit did so for the first kind alone: a Java source that used what an edited Scala source no longer declares was not compiled again, and the build passed (`SKEPTIC.md`, finding 3).
 
-**Three choices that the record leaves, or that I took otherwise than it says:**
+**Four choices that the record leaves, or that I took otherwise than it says:**
 
 - *Before the compiles, not after them.* After them, a source that still uses the deleted class has already compiled against it, and the build says that all is well: that is the second half of what R-1680 says and F-623 had only read. The program itself is compiled first and alone; that costs a javac once, after an edit of it.
-- *The second kind.* The record speaks of deleted sources. The probe's `SweepProbeDropped` showed the same fault for an edited one, and one condition mends it. Ant's `depend` already removes most such classes for Java, and none for Scala.
+- *The second kind.* The record speaks of deleted sources. The probe's `SweepProbeDropped` showed the same fault for an edited one, and one condition mends it. Ant's `depend` already removes most such classes for Java, and the classes that use them, and none for Scala.
+- *After `depend`, not before it.* `depend` takes a source without a class for an edited one, and removes all that rests on it, at any depth. Before it, the sweep of an edited `STypesUtil.scala` had 1,687 Java sources compiled again; after it, the 7 that use its classes.
 - *Only where the sources or the build differ from the last successful build's* (`sources.unchanged`, which the build knows already). Where they do not, nothing can be gone.
 
-**Its cost:** 1.0 s in ant's own JVM at a load of 15 on 4 CPUs, by ant's `ProfileLogger` (`java: finished ... (1037)`), in a build that took 118 s there. A build with nothing changed does not run it.
+**Its cost:** 1.3 s in ant's own JVM at a load of 22 on 4 CPUs, by ant's `ProfileLogger` (`java: finished ... (1315)`), in a build that took 6 minutes there. By itself, over a copy of the build, it takes 0.8 s of processor time where nothing goes and 1.9 s where 2,880 of the 4,255 classes go, the JVM's start in both. A build with nothing changed does not run it.
 
-**The test,** `BuildSweepJUTest`, over the one function, on class files that it writes: `OK (6 tests)`. It asserts the record's two cases, a source moved to another package, a Scala source outside its package's folder, the user of a class that is gone, and an edited source. No Fortress program can observe the goal; the table shows the build itself.
+**The test,** `BuildSweepJUTest`, over the one function, on class files that it writes: `OK (6 tests)`. It asserts the record's two cases, a source moved to another package, a Scala source outside its package's folder, the user of a class that is gone, and an edited Scala source with a Java user. No Fortress program can observe the goal; the table shows the build itself.
 
 ## 4. The gate's last step out of one folder
 
@@ -125,7 +127,7 @@ None.
 ## Defects
 
 - R-1680 closes (step 3).
-- **Found and mended here:** the classes that an edited Scala source no longer declares stayed in the build (the table of step 3); the object expression's name with its folder (step 2).
+- **Found and mended here:** the classes that an edited Scala source no longer declares stayed in the build (the table of step 3), and the Java classes that used them; the object expression's name with its folder (step 2); on the compiled path, the names made from a place in a folder with a comma or a brace in its name.
 - **Found and not mended:** a compiled run costs more with each program in the caches folder (above): `bin/run_classpath`. It is a cost, not a wrong result, so it has no row; `record.md` hands it over as a fact.
 - **R-851:** its notes name the pair that would settle it. I ran it on the base: `which(f: Shape -> ZZ32)`, `which(f: Circle -> ZZ32)` and `which(f: Any)`, called with a value typed `Any` that holds a `Shape -> ZZ32` and then a `Circle -> ZZ32`. Both paths print `Shape -> ZZ32` and `Circle -> ZZ32`, and a `Shape -> ZZ32` alone fits `which(f: Circle -> ZZ32)` on both. So the dispatch counts contravariance where the arrow type holds no static parameter. Where it holds one, it does not: `which[\T extends Shape\](f: T -> ZZ32, b: Box[\T\])` beside `which(f: Any, b: Any)`, called with a `Shape -> ZZ32` and a `Box[\Circle\]`, runs the first under walk and the second compiled. `Specification/basic/types-vals-vars.tex`, "Arrow Types", settles it. So it has an expected failure now, `compiler_tests/XXXArrowDomainInferenceCompiled` with `ArrowDomainInferenceCompiledLink`, and `record.md` has the row's new line. Its two runs through the harness: as it is, `REACHED`, `FAIL:  2 =/= 1; a Shape -> ZZ32 beside a Box[\Circle\]`, `Saw expected failure (Exit code != 0)`, `OK (2 tests)`; with today's answer asserted, `Did not see expected failure`, `Failures: 1`.
 
@@ -134,8 +136,8 @@ None.
 1. The lists in `ProjectProperties`, asked by `getBoolean`; not an `enum` that every reader names. Decided by the files that rung D edits in this run, and by the record's "by one list that the readers of the switches use too".
 2. A switch is in the name where it is set, whatever its value; the default is not in the list. Decided by one place for each default: the reader.
 3. The forms of the written trees are in the list, though the record names the checker and the code generator alone. Decided by the store's rule.
-4. `Naming.withoutFolders`, not `NodeFactory.terseSpan`, and the object expression's name with the two others. Decided by "the file's name and no folder" and F-354.
-5. The sweep before the compiles, with the edited sources, where the sources changed. The reasons are in section 3. No decision of the curator covers them beyond P-211.
+4. What follows the last slash of the place, not `NodeFactory.terseSpan`, and the object expression's name with the two others. Decided by "the file's name and no folder".
+5. The sweep before the compiles, with the edited sources and what uses them, where the sources changed. The reasons are in section 3. No decision of the curator covers them beyond P-211.
 6. The walk of `SiblingFolderJUTest` runs in a JVM of its own, since a walk before a compile against the prelude breaks that compile in one JVM (F-632).
 
 ## Rules for the skills
