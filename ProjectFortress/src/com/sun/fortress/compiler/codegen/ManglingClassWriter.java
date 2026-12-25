@@ -24,8 +24,6 @@ import org.objectweb.asm.*;
 import org.objectweb.asm.util.*;
 
 import com.sun.fortress.repository.ProjectProperties;
-import com.sun.fortress.runtimeSystem.InstantiatingClassloader;
-import com.sun.fortress.runtimeSystem.Instantiater;
 import com.sun.fortress.runtimeSystem.Naming;
 import com.sun.fortress.useful.Useful;
 
@@ -50,25 +48,24 @@ public class ManglingClassWriter extends ClassVisitor {
      *   - the class's file in the jar being written (PENDING);
      *   - for a class of another component, while a component's code is made, what that component
      *     publishes (Others): whether and where its jar lies says nothing;
-     *   - the class's file on the class path, where the components' jars lie when a program runs;
-     *   - for a name that the class loader stamps from a template, the template's header put
-     *     through the loader's Instantiater, as the loader stamps it, without defining it.
-     * A join with a name that none of these holds answers java/lang/Object.  The code
-     * generator's classes are held until their jar closes, and their frames are then computed
+     *   - the class's file on the class path, where the components' jars lie when a program runs.
+     * A join with a name that none of these holds answers java/lang/Object.  So does one with a
+     * name that the class loader stamps from a template, unless a writer has begun that class: a
+     * program uses what two such classes have in common through interfaces, for which the
+     * verifier takes java/lang/Object, and an exact answer would have it load both classes.  The
+     * code generator's classes are held until their jar closes, and their frames are then computed
      * again (recomputeFrames), when every class of the component is known.
      */
 
-    /** What a join needs of a class, and of a template also the static parameters that the class loader puts arguments for. */
+    /** What a join needs of a class. */
     public static final class Header {
         public final int access;
         public final String superName;
         public final String[] interfaces;
-        final Naming.XlationData parameters;
-        public Header(int access, String superName, String[] interfaces, Naming.XlationData parameters) {
+        public Header(int access, String superName, String[] interfaces) {
             this.access = access;
             this.superName = superName;
             this.interfaces = interfaces == null ? new String[0] : interfaces;
-            this.parameters = parameters;
         }
         boolean isInterface() {
             return (access & Opcodes.ACC_INTERFACE) != 0;
@@ -77,7 +74,7 @@ public class ManglingClassWriter extends ClassVisitor {
         public Header mangled() {
             String[] ifs = new String[interfaces.length];
             for (int i = 0; i < ifs.length; i++) ifs[i] = Naming.mangleFortressIdentifier(interfaces[i]);
-            return new Header(access, Naming.mangleFortressIdentifier(superName), ifs, parameters);
+            return new Header(access, Naming.mangleFortressIdentifier(superName), ifs);
         }
     }
 
@@ -85,7 +82,7 @@ public class ManglingClassWriter extends ClassVisitor {
     public interface Others {
         /** Whether the class of this file is a component's, which the class path has at most in another version. */
         boolean hold(String file);
-        /** The header of the class or the template of this file, its names as a writer's visit takes them; null where no other component publishes one. */
+        /** The header of the class of this file, its names as a writer's visit takes them; null where no other component publishes one. */
         Header header(String file);
     }
 
@@ -108,9 +105,8 @@ public class ManglingClassWriter extends ClassVisitor {
         READ.clear();
     }
 
-    /** A class's file ("class") or a template's translation ("xlation"), as the jar being written or the class path holds it, or null. */
-    private static byte[] file(String name, String suffix) {
-        String file = name + "." + suffix;
+    /** A class's file, as the jar being written or the class path holds it, or null. */
+    private static byte[] file(String file) {
         byte[] b = PENDING.get(file);
         if (b != null) return b;
         try (InputStream in = ClassLoader.getSystemResourceAsStream(file)) {
@@ -120,22 +116,17 @@ public class ManglingClassWriter extends ClassVisitor {
         }
     }
 
-    /** The header of the class or the template of this file, or null. */
+    /** The header of the class of this file, or null. */
     private static Header ofFile(String name) {
         Others o = others;
         if (o != null && !PENDING.containsKey(name + ".class") && o.hold(name)) {
             Header h = o.header(name);
             return h == null ? null : h.mangled();
         }
-        byte[] b = file(name, "class");
-        byte[] x = b == null || name.indexOf(Naming.LEFT_OXFORD_CHAR) < 0 ? null : file(name, "xlation");
+        byte[] b = file(name + ".class");
         if (b == null) return null;
         ClassReader cr = new ClassReader(b);
-        try {
-            return new Header(cr.getAccess(), cr.getSuperName(), cr.getInterfaces(), x == null ? null : Naming.XlationData.fromBytes(x));
-        } catch (Exception e) {
-            return null;   // a translation of another version
-        }
+        return new Header(cr.getAccess(), cr.getSuperName(), cr.getInterfaces());
     }
 
     /** The header of a class that the class under construction is not, or null. */
@@ -144,39 +135,8 @@ public class ManglingClassWriter extends ClassVisitor {
         if (h == null) h = READ.get(name);
         if (h != null) return h;
         h = ofFile(name);
-        if (h == null) h = stampedHeader(name);
         if (h != null) READ.put(name, h);
         return h;
-    }
-
-    /**
-     * The header that the class loader gives a name that it stamps from a template, worked out
-     * without defining it: the template's header put through the loader's Instantiater.  Null for
-     * a closure, a generic function's instance, a class that the loader makes from no template
-     * (an arrow, a tuple, a union), and a name of no class.
-     */
-    private static Header stampedHeader(String name) {
-        if (name.indexOf(Naming.LEFT_OXFORD_CHAR) < 0 || name.contains(Naming.ENVELOPE) || name.contains(Naming.GEAR))
-            return null;
-        String dename = Naming.demangleFortressIdentifier(name);
-        ArrayList<String> sargs = new ArrayList<String>();
-        String template = InstantiatingClassloader.genericTemplateName(dename, Naming.LEFT_OXFORD_CHAR, Naming.RIGHT_OXFORD_CHAR, sargs);
-        Header t = ofFile(template);
-        if (t == null || t.parameters == null) return null;
-        final Header[] got = new Header[1];
-        try {
-            List<String> names = t.parameters.staticParameterNames();
-            ClassVisitor recorder = new ClassVisitor(Opcodes.ASM9) {
-                public void visit(int version, int access, String n, String sig, String sup, String[] ifs) {
-                    got[0] = new Header(access, sup, ifs, null).mangled();
-                }
-            };
-            new Instantiater(recorder, Useful.map(names, sargs), Useful.map(names, sargs, t.parameters.isOprKind()), dename, null)
-                .visit(0, t.access, template, null, t.superName, t.interfaces);
-        } catch (Exception e) {
-            return null;   // a template that does not fit the name gives no header
-        }
-        return got[0];
     }
 
     /** The class file with its frames computed again, now that the registry knows every class of its jar. */
@@ -216,7 +176,7 @@ public class ManglingClassWriter extends ClassVisitor {
 
         void noteThis(int access, String name, String superName, String[] interfaces) {
             thisName = name;
-            thisHeader = new Header(access, superName, interfaces, null);
+            thisHeader = new Header(access, superName, interfaces);
             WRITTEN.put(name, thisHeader);
         }
 

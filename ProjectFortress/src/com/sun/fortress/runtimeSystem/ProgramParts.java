@@ -1,12 +1,18 @@
 package com.sun.fortress.runtimeSystem;
 
+import com.sun.fortress.repository.ProjectProperties;
+
+import java.io.BufferedReader;
 import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
 import java.nio.file.Files;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.Deque;
+import java.util.Enumeration;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -14,30 +20,38 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.jar.JarEntry;
+import java.util.jar.JarFile;
 
-import com.sun.fortress.repository.ProjectProperties;
+import org.objectweb.asm.ClassReader;
 
 /**
- * Whether the parts of a compiled program fit together.  The parts are the program's code, that of each component whose
- * classes the parts' classes name, and that of the library's roots.  They fit where this build made them, for this library,
- * for one text of each api and one version of each imported Java class, and for what the other parts publish.
+ * The parts of a compiled program: its code, that of each component whose classes the parts' classes name, and that of the
+ * library's roots.  They fit together where this build made them, for this library, for one text of each api and one version
+ * of each imported Java class, and for what the other parts publish.
  *
- * Beside each part's code in the store lies what it was made from (repository/Fingerprint) and the digests of what it
- * publishes (repository/ComponentFacts).  A run compares these with each other, never with sources.  Code with nothing
- * beside it, made by hand, is not judged.
+ * Beside each part's code in the store lies what it was made from (repository/Fingerprint) and, as what a run asks of it
+ * (asked), the classes that it names and the digests of what it publishes (repository/ComponentFacts).  A run compares these
+ * with each other, never with sources, and opens no jar.  Code with nothing beside it, made by hand, is not judged.
  */
-final class ProgramParts {
+public final class ProgramParts {
 
     /** One line says one thing that does not fit. */
     private final Set<String> misfits = new LinkedHashSet<String>();
     private final Map<String, Part> parts = new LinkedHashMap<String, Part>();
-    private final Map<String, File> jars;
+    private final Map<String, File> jars = new HashMap<String, File>();
+    /** The classes of the program's components, and the names of all classes outside any other that the parts' classes name. */
+    private final List<String> classes = new ArrayList<String>();
+    private final Set<String> named = new HashSet<String>();
     private final String program;
 
     private static final int SAID = 6;
 
     /** What the classes of the library's root components have before their names. */
     private static final String LIBRARY = "fortress.";
+
+    /** The start of the first line beside a part's code. */
+    private static final String NAMES = "names ";
 
     private static final class Part {
         final String name;
@@ -75,9 +89,8 @@ final class ProgramParts {
         String published(String key) throws IOException {
             if (published == null) {
                 published = new HashMap<String, String>();
-                File f = new File(code.getPath() + ".published");
-                if (f.isFile())
-                    for (String line : Files.readAllLines(f.toPath())) {
+                if (beside(code).isFile())
+                    for (String line : digests(code).lines().toList()) {
                         int last = line.lastIndexOf(' ');
                         published.put(line.substring(0, last), line.substring(last + 1));
                     }
@@ -86,18 +99,87 @@ final class ProgramParts {
         }
     }
 
-    private ProgramParts(String program, Map<String, File> jars) {
-        this.program = program;
-        this.jars = jars;
+    /**
+     * The parts of the program with that class.  The jars are the class path's, by their names there: a component's jar has the
+     * name of the component's class, whatever the name of the file that it leads to (repository/ComponentCode).
+     */
+    ProgramParts(String programClass) {
+        program = programClass.startsWith(LIBRARY) ? programClass.substring(LIBRARY.length()) : programClass;
+        for (String entry : System.getProperty("java.class.path").split(File.pathSeparator)) {
+            File f = new File(entry);
+            if (f.getName().endsWith(".jar")) jars.putIfAbsent(f.getName().substring(0, f.getName().length() - 4), f);
+        }
+        named.add(programClass);
+        classes.add(programClass);
+        for (int i = 0; i < classes.size(); i++) {
+            File jar = jars.get(classes.get(i));
+            if (jar == null) continue;
+            try {
+                for (String name : names(jar.toPath().toRealPath().toFile()))
+                    if (named.add(name) && jars.containsKey(name)) classes.add(name);
+            } catch (IOException e) {
+                // a jar that cannot be read names no component
+            }
+        }
     }
 
     /**
-     * What a run says instead of starting the program, or null where its parts fit.  The jars are the class path's
-     * (InstantiatingClassloader.namedJars), and named are the classes outside any other that the parts' classes name.
+     * The program's class, then the class of each component that it imports, at any depth, in the order in which the classes
+     * of its jar name them: these name the class of each component whose members they use.
      */
-    static String misfit(String program, Map<String, File> jars, Set<String> named) {
+    List<String> classes() {
+        return classes;
+    }
+
+    /** What lies beside a component's code for its runs: the classes that the code names, and these digests of what the component publishes, a line each. */
+    public static String asked(File jar, String digests) throws IOException {
+        return NAMES + String.join(" ", namesIn(jar)) + "\n" + digests;
+    }
+
+    public static File beside(File code) {
+        return new File(code.getPath() + ".asked");
+    }
+
+    /** The digests that lie beside the code, a line each. */
+    public static String digests(File code) throws IOException {
+        String asked = Files.readString(beside(code).toPath());
+        return asked.substring(asked.indexOf('\n') + 1);
+    }
+
+    private static Collection<String> names(File code) throws IOException {
+        if (!beside(code).isFile()) return namesIn(code);
+        try (BufferedReader r = Files.newBufferedReader(beside(code).toPath())) {
+            return Arrays.asList(r.readLine().substring(NAMES.length()).split(" "));
+        }
+    }
+
+    /** The classes outside any other that the classes of the jar name, in their order. */
+    private static Collection<String> namesIn(File jar) throws IOException {
+        Set<String> names = new LinkedHashSet<String>();
+        try (JarFile jf = new JarFile(jar)) {
+            for (Enumeration<JarEntry> es = jf.entries(); es.hasMoreElements();) {
+                JarEntry e = es.nextElement();
+                if (!e.getName().endsWith(".class")) continue;
+                ClassReader cr;
+                try (InputStream in = jf.getInputStream(e)) {
+                    cr = new ClassReader(in);
+                }
+                char[] buf = new char[cr.getMaxStringLength()];
+                for (int k = 1; k < cr.getItemCount(); k++) {
+                    int at = cr.getItem(k);
+                    if (at == 0 || cr.readByte(at - 1) != 7) continue;   // a CONSTANT_Class entry
+                    String name = InstantiatingClassloader.topLevelName(cr.readUTF8(at, buf));
+                    if (name != null) names.add(name);
+                }
+            }
+        }
+        return names;
+    }
+
+    /** What a run says instead of starting the program, or null where its parts fit. */
+    String misfit() {
         try {
-            return new ProgramParts(program.startsWith(LIBRARY) ? program.substring(LIBRARY.length()) : program, jars).judged(named);
+            return judged();
         } catch (IOException e) {
             return null;   // what lies beside a part's code goes away while it is read: another command makes it anew
         }
@@ -117,7 +199,7 @@ final class ProgramParts {
         return f == null || !f.isFile() ? null : f.toPath().toRealPath().toFile();
     }
 
-    private String judged(Set<String> named) throws IOException {
+    private String judged() throws IOException {
         Part first = part(program);
         if (first == null) return null;
         List<String> roots = Arrays.asList(first.library.split(" "));

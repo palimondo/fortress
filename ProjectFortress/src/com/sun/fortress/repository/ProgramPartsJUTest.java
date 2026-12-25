@@ -117,7 +117,7 @@ public class ProgramPartsJUTest extends TestCaseWrapper {
         compiles("of the part with another body", shapes);
         prints("after another body in the part", "started 10", dir, "FitPicks");
         // As if the part's code said another thing of its class.
-        edited(beside("FitShapes", ".published"), "(?m)^class Square .*$", "class Square another", () ->
+        edited(beside("FitShapes", ".asked"), "(?m)^class Square .*$", "class Square another", () ->
             refused("after another class in the part", dir, "FitPicks",
                     new String[] { "do not fit", "FitPicks was compiled for another Square than FitShapes has", LINK + "FitPicks.fss" }));
     }
