@@ -1,0 +1,74 @@
+<!-- The question walkthrough of 25 December 2026: why FACTS keeps growing although it is cleaned up again and again, asked one question at a time, each picked by the answer before it. It holds the questions in their order with the answers, the questions that were wrong and why, the numbers that were corrected on the way, what the curator decided, and what is open: where new facts come in (batches 57 %, work beside them 35 %, the landing 7 %), who shortens them (nobody), which ones changed later work (about a third), what a fact is for (the coordinator picks by the bold sentences, the worker gets the body by number in the briefing), and the process that takes facts by number (record-clarity). The reports are in evidence/. -->
+
+# The question walkthrough: why does FACTS keep growing?
+
+Asked on 25 December 2026, from 15:50 UTC on, between the curator and the coordinator. Times are UTC. A fact's **opening** is its bold title, and its **body** is the rest. The **landing** is the workflow that brings the record in line after a batch. A **clone** is a copy of the coordinating session that finds one answer and brings it back.
+
+**How it went.** One claim or question is on the table. Only what it needs is looked up, by a clone. The answer picks the next question. The curator steps in where they would have asked something else. Before a verdict comes the question: what would I need to know to judge the answer?
+
+**Status of the numbers.** The counts come from git and the transcripts. Each sorting by content is one reader's, and nobody has checked it. The reports say how sure each point is.
+
+## The trigger
+
+The coordinator had written in a report on the landing: "The second half never worked: the facts file grew from 277K characters in early November to 955K today." The curator quoted it and asked: "is another record consolidation due?!"
+
+Three answers missed the trigger, because they took the number for it. The trigger was "never worked", and "another": we clean up, it grows back, and the step that should prevent it runs after every batch.
+
+## The questions, in order
+
+**1. Was the landing ever built to keep the record small?** Not at first. The curator had ordered it for that. Its design of 2 November left consolidation to another tool, and the question that the curator approved did not say so. A removal rule came on 4 December. At its first test, on 7 December, the file grew, and the coordinator did not tell the curator. [`evidence/01-never-worked.md`](evidence/01-never-worked.md)
+
+**2. What would I need to know to judge this?** The curator's questions, all at once: what generates the facts, at what rate and size, what is the cause, what purpose do they serve, which remedies were tried, what was expected, did they work? [`evidence/02-what-makes-facts-grow.md`](evidence/02-what-makes-facts-grow.md)
+
+- About twice as much work lands per day as in autumn, and the file grows four times as fast.
+- Facts hardly ever leave. 422 rows of the gap ledger were closed since 4 December, and three of the older facts went.
+- Of six remedies, five worked on wording or after the fact was in. The one of 2 October, a few hundred bytes for a rung's fact, worked where facts come in. It fell out of the batch script six days later.
+- So a consolidation alone would grow back, as October's did.
+
+**3. Which of the new facts have changed what a later worker did?** About a third, by a sample of 35 from early December. The true share could lie between a fifth and a half. [`evidence/03-which-facts-changed-work.md`](evidence/03-which-facts-changed-work.md)
+
+**4. What adds facts that do not go through the landing, and did anybody shorten those?** Probes and reviews outside the batches: 85 of 231 new facts, 35 % of the growth. The landing's list takes only what changed on `main` during a batch. Nobody shortened them. By the skill it was the coordinator's job. The landing does not compress the batches' facts either. [`evidence/04-facts-beside-the-landing.md`](evidence/04-facts-beside-the-landing.md)
+
+**5. Is it the openings that fill the coordinator's context, or the facts read whole?** Mostly the facts read whole, those on which a decision rests: from 27K to 54K tokens since 5 December. The openings went from 15K to 27K. Only a fifth of the file's growth reaches the coordinator's start. [`evidence/05-openings-against-whole-facts.md`](evidence/05-openings-against-whole-facts.md)
+
+**6. What is wrong with the facts that came in beside the landing?** 46 of them were never rewritten by any landing. They are not too many, and none stands there twice. But several answer one question, and they carry dates, machine data and measured values that grow old. The landing would refuse them, and where it ran, facts got longer. [`evidence/06-what-is-wrong-with-them.md`](evidence/06-what-is-wrong-with-them.md), with their numbers
+
+**7. What is a fact for, between the coordinator and a worker?** The openings are for the coordinator, to know what exists and when to read a fact whole. The body is for the worker, who gets it by number in the briefing. A fact that a briefing gives is read whole, and 77 % of these are named later in the work, against 33 % of those met in another way. [`evidence/07-what-a-fact-is-for.md`](evidence/07-what-a-fact-is-for.md)
+
+The chain is broken in the middle: an Opus planner writes the briefings, never gets the openings, and works by a manual whose list of what a briefing holds does not name facts.
+
+**8. Why do we write down how something works once we have built it?** The curator's reason: "If we change something, you need to learn it in context." But since the first batch the instruction asks each rung for "the FACTS entry that the change earns", whether or not a model would get it wrong. [`evidence/08-why-we-record-what-we-built.md`](evidence/08-why-we-record-what-we-built.md)
+
+**9. How did the process come about that can be called outside a landing, and why did nobody call it?** It exists: `explorations/coordinator/tools/record-clarity/`, since 22 October, for facts by number. On 4 December it took the line numbers of code from 123 of 348 facts down to 2. Today they are in 108 of 533. Nobody has the job of calling it, and "evergreen" stands in no skill as a rule. [`evidence/09-the-reusable-process.md`](evidence/09-the-reusable-process.md)
+
+## The questions that were wrong
+
+- **"When I forgot something, was it missing from my context, or did I not use it?"** The question at hand was the facts file, and what the coordinator forgets is hardly ever a fact.
+- **"How would I notice if the size hurt us?"** It starts from the size, past the trigger.
+- **"Did the removal rule let facts through that it should have stopped?"** The curator set it aside: nobody could judge its answer without knowing what a fact is for, what brings facts in and how much growth is normal.
+- **"What purpose does the file serve?"** No question at all. Both skills say it, and both stood in the coordinator's context.
+
+## Numbers corrected on the way
+
+- **43 % from outside the batches** was wrong. It held the batch's own record writer. It is 35 %.
+- **"New facts stay as long as first written"** was wrong. They grew by another fifth.
+- **"One kind of fact stands out as unused"** does not hold. Facts on how something works shaped later work about as often as the others.
+- **The step from opening to body, taken in 15 % of the cases,** measures nothing. No worker is meant to browse the openings.
+
+## Decided by the curator
+
+- The facts that came in beside the landing go through the process (17:24 UTC): "we definitely need to run that process through them so that they don't contain what they do not need to contain. They point to reports where they need to, etc. They mustn't contain things that go easily out of date. They must be evergreen."
+- The landing stays as it is for now.
+
+Both are in review-queue item 724.
+
+## Open
+
+- **The start of that run,** with four facts first, old beside new. It waits for the curator's word on its cost, 5 to 6M tokens by estimate.
+- **When and why did the briefings lose the facts?** They held almost three each in climb batches 39 and 40, 0.3 in climb batch 44's second run, 1.7 in climb batch 46. The curator asked for the cause at 20:50.
+- **Once something works the way anybody would expect, what does its fact still tell the planner that the test does not?**
+- **Do facts about the JVM alone belong in FACTS?** 11 of the 46 are such.
+
+## The scripts
+
+`evidence/scripts/` holds them as they ran, for whoever wants to count again. Some read files that a run before them made, and paths of this machine. `grow.py` made `evidence/openings-by-day.txt`, `form.py` the counts of question 6, `entrances.py` those of question 4, and the others those of questions 3 and 7.
