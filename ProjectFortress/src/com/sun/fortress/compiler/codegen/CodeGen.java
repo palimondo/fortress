@@ -7837,15 +7837,11 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         int elements = 0;
         if (args.size() == 1 && beside == x) {
             Expr arg = args.get(0);
-            if (p > 0 || !(arg instanceof VoidLiteralExpr || NodeUtil.isVoidType(exprType(arg)))) {
-                elements = tupleSize(exprType(arg));
-            } else {
+            if (p == 0 && (arg instanceof VoidLiteralExpr || NodeUtil.isVoidType(exprType(arg)))) {
+                evalArguments(x, args, Taken.at(NodeFactory.makeVoidType(NodeUtil.getSpan(vt))));
                 args = Collections.<Expr>emptyList();
-                if (!(arg instanceof VoidLiteralExpr)) {
-                    arg.accept(this);
-                    mv.visitInsn(POP);
-                }
-            }
+            } else
+                elements = tupleSize(exprType(arg));
         }
         int n = elements == 0 ? args.size() : elements;
         List<Type> ts = new ArrayList<Type>(vt.getElements());
