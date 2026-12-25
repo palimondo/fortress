@@ -277,6 +277,15 @@ explorations/coordinator/review-queue.md:283:not do it before the start either. 
 
 **Terms that a reader of these entries needs:** *slot*, the name and the descriptor of a JVM method that a class has to answer; *plan* of a class, which slots it has and what stands in each; *wanted* and *left*, the type at which whoever compiles an expression needs its value, and the type at which its code left it; *part* of a program, a component's code as one compile made it; *follow-up*, an error that only follows from another one; *open kind*, a kind of node that is known to break a rule of the tree's check; *hand-written class*, a Java class of the run time that carries a Fortress type's values.
 
+## The review of the merged change
+
+What the review read: each change after the workers' commits, the places of `CodeGen.java` where the pieces meet, the check of the tree and the steps of the checker, the entries of FACTS and the rows that this record changed, and the specification's changes. Beside the gate, on the code of `c2b0374e03` in private caches folders, it ran 99 generated programs at new seeds, 90 hierarchies of rung M's skeptic (`cond`, `hid` and three components among them) and nine of rung E's sets of function values and tuples. The checker refused nine, by R-1817, by R-1825 or for an override or an overloading that it calls invalid; the other 90 answer right. Ten programs by hand join the pieces: results that are unions in inherited and narrowed methods, unexported methods with a `label` and a `try` in them, native bindings as values and in branches, varargs operands that are a `try`, a `label` or an `atomic` block, and components with eight errors and with five refusals of the code generator. Compiled and under walk they give one answer, but for the find here and the known R-1257 and R-1807.
+
+- **R-1849,** opened: the checker refuses the one argument of a varargs parameter where it is an `if` of pairs in which a numeral has to convert. At `ad3f58c981` too. Its program is `record/programs/VarargsAtBranchesWithNumerals.fss`.
+- **Mended:** the front matter's words on `override` left out the third form of R-1725, two varargs methods whose parameters have different types.
+- **Routed, review-routed.1:** the gated expected failures that R-1690, R-1810, R-1846, R-1847, R-1848 and R-1849 lack, on `PLAN.md`'s line of the checker.
+- **The gate's class check** calls `NO CLASS: CONST` new, in `ofMethod` of `OpenTypeCallsCompiled`, a test of rung J's skeptic. It is R-1689 at a dotted method, and no fault of the merge: the test holds such calls and makes none, and a program that makes one dies, 'NoClassDefFoundError: CONST' (run once). The row says so now. Its line of `tools/link-check/known.tsv` is owed by whoever rules on the gate.
+
 ## Left for the coordinator
 
 From `coordinator/CLIMB-BATCH-46.md`, "After the landing", what no stage of this run does:

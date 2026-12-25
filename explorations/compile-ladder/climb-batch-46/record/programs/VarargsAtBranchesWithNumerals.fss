@@ -1,0 +1,12 @@
+(* The one argument of a varargs parameter is an if whose branches are pairs that hold a numeral beside a ZZ64.  Walk prints 2 twice; the compiled checker, against the one library, refuses the calls of vf and accepts the one of pf. *)
+component VarargsAtBranchesWithNumerals
+export Executable
+vf(xs: ZZ64...): ZZ32 = |xs|
+pf(p: (ZZ64, ZZ64)): ZZ32 = 2
+run(): () = do
+    a: ZZ64 = 5
+    c = 1 < 2
+    println(pf((if c then (a, 2) else (3, a) end)))
+    println(vf((if c then (a, 2) else (3, a) end)))
+  end
+end
