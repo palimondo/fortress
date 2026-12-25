@@ -20,6 +20,6 @@ The order is one of search, not of weight. Steps 3, 5 and 7 give the team's word
 
 **The decisions of the early weeks go past the curator again, so that they are his.** Workers took them before he could follow, and he answers for them. He wants to go through each, with a refresher of the matter and what makes sense in a fast language. They are parked in PLAN, "Off the path, parked", one theme at a time, and rest until the work reaches one. Then it gets a review-queue item, and the form of any ask. Before you bring an old question, look whether the three principles settle it by now.
 
-**An idle hour goes to the parked research in PLAN.** The curator wants the machine and the week's tokens used on valuable work, and this research needs no go. A new thing that somebody would have to read or look after is talked over first. What only the curator's own computer can show waits for him, since a stand-in in the cloud shows the stand-in.
+**An idle hour goes to the parked research in PLAN.** The curator wants the machine and the week's tokens used on valuable work, and this research needs no go. He hears its purpose and its cost, as with any launch. A new thing that somebody would have to read or look after is talked over first. What only the curator's own computer can show waits for him, since a stand-in in the cloud shows the stand-in.
 
 **To make the workers faster, make the type checker faster** (P-148). Their waiting time goes into it, and not into the start of Java (F-234). So no Java process is kept in the background to serve their commands (P-150).

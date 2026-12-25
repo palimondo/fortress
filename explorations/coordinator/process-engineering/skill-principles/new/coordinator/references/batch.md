@@ -1,6 +1,6 @@
 # A batch
 
-A batch changes the tree. It is planned as a list of changes, the rungs, and goes through the batch workflow in one or more runs. The script and the files of the roles do most of it. What is left to you is the planning, the go, the launch, a look at the run, the main tree, and the steps after the landing. The way of each stage stands in the manual, `explorations/coordinator/climb-batch-workflow.md`. It is long: `explorations/coordinator/tools/facts-extract.sh 'doc:explorations/coordinator/climb-batch-workflow.md#Before the launch'` prints one section.
+A batch changes the tree. It is planned as a list of changes, the rungs, and goes through the batch workflow in one or more runs. The script and the files of the roles do most of it. What is left to you is the planning, the go, the launch, a look at the run, the main tree, and the steps after the landing. The way of each stage stands in the manual, `explorations/coordinator/climb-batch-workflow.md`. It is long: `facts-extract.sh 'doc:explorations/coordinator/climb-batch-workflow.md#Before the launch'` prints one section. A script without a path lies in `explorations/coordinator/tools/`.
 
 **planner**
 : Opus worker that writes the batch record before the launch.
@@ -39,11 +39,11 @@ A batch changes the tree. It is planned as a list of changes, the rungs, and goe
 
 ## The go
 
-Launch the batches in PLAN's order, each on the curator's go, once the batch before it has landed and its own batch record has no open question, apart from one taken at its default (below). In the message that asks for the go, list each default that the batch lands and each piece of the team's code that it deletes. He answers for the tree, and he can answer only for what he has seen: 19 files of the team's were once deleted in a batch, and he learned of it afterwards and had them brought back.
+Launch the batches in PLAN's order, each on the curator's go, once its own batch record has no open question, apart from one taken at its default (below). Wait until the record landing of the batch before has ended, so that the workers read the record and the skill as they are now. In the message that asks for the go, list each default that the batch lands and each piece of the team's code that it deletes. He answers for the tree, and he can answer only for what he has seen: 19 files of the team's were once deleted in a batch, and he learned of it afterwards and had them brought back.
 
-**A question of his does not hold up a launch, unless its answer cannot be taken back.** A choice that can be undone lands as the planner recommends. Its item stays in the review queue until he answers, and he may turn it round. That is no licence to be silent: a question that is known early goes to him early, while other work runs. A hold keeps the batch back. So does a question on which the next run rests and which nobody can answer with confidence. Other work goes on meanwhile.
+**A question of his does not hold up a launch, unless its answer cannot be taken back.** A choice that can be undone lands as the planner recommends. Its item stays in the review queue until he answers, and he may turn it round. That is no licence to be silent: a question that is known early goes to him early, while other work runs. What does hold up a launch is a hold, and between two runs a question on which the whole next run rests and which nobody can answer with confidence. Other work goes on meanwhile.
 
-**The principles that you heard from him are looked at now.** The workers read POSITIONS, not the held list. So the message that asks for the go also lists the candidates that you gathered there. What he takes goes into POSITIONS before the launch, and a yes or a no takes the line off the list.
+**The principles that you heard from him are looked at now.** The workers read POSITIONS, not the held list. So before you ask for the go, show him the candidates that you gathered there. Each is a decision of its own, and the go is no yes to it. What he takes goes into POSITIONS before the launch, and a yes or a no takes the line off the list.
 
 **He sees on his phone which batch runs.** His app shows the script's file name for every run. The one thing that tells them apart is the line `description` in the script's `meta`, new for each run, in words that he can read: "Climb batch <N>, run 2 of 3: ten repairs of pairs, sizes and fields".
 
@@ -70,7 +70,7 @@ Both count errors of the compiled checker on the interpreter's library, and F-53
 ## Before the launch
 
 1. The review of the code, the probes, then the planner.
-2. Fable reviews the batch record in place of the curator's reading, and edits it with a reason for each change. Read the diff. Its questions count as the batch record's own. Its review goes into `explorations/coordinator/evidence/`, with no line in INDEX.
+2. Fable reviews the batch record in place of the curator's reading. It gets his own words on the target and says first whether this is the right batch (`references/delegating.md`, "Before you send somebody"). Then it edits the record, with a reason for each change. Read the diff. Its questions count as the batch record's own. Its review goes into `explorations/coordinator/evidence/`, with no line in INDEX.
 3. The go.
 4. The steps of the manual's "Before the launch": the base build, the briefings checked, the rungs' fields and the `description` put into the script, `workflow-scenarios.js`, the launch commit, the disk.
 5. The boot note names the check-in file, `<scratchpad>/batch<N>/checkins.txt`, since the note cannot be changed from the gather on.
@@ -96,7 +96,7 @@ Both count errors of the compiled checker on the interpreter's library, and F-53
 On `main` stands only what was tested, goes against no decision of his, and can still be taken back. Each of these reasons says that something of this is missing. So put it to him, with what the review found, and push after his go. Where nothing of it is missing and the review names nothing, push without asking.
 
 1. `explorations/coordinator/tools/sweep-tasks.py --delete` removes the agents' to-dos from the list that every agent of the session is shown. While another workflow runs, add `--running`.
-2. Tell him that the batch has landed, and name each decision that landed in one line, so that he can stop one that he does not want.
+2. Tell him that the batch has landed, or that its push is held and why. Name each decision in it in one line, so that he can stop one that he does not want.
 3. Send one Opus reviewer for the post-batch review (below). It changes nothing.
 4. When its review is committed, start the record landing: `Workflow({scriptPath: '/home/user/fortress/explorations/coordinator/tools/record-landing/record-landing.js', args: {batch: '<N>', base: '<BASE>', landing: '<LANDING>'}})`, with the commit from which the batch started and its landing commit.
 5. After it, see that the last rows of `explorations/coordinator/process-engineering/record-growth/rungs.csv` name the rungs that landed. The curator's widget on the phone reads this file. If they are missing, add one for each rung that `RECORD.md` says was applied, with the manifest's `phase` and title and the batch's last commit and its time. `rungs-classification.md` beside it explains the columns.
@@ -121,8 +121,8 @@ The rungs were judged one by one, by agents in a hurry to land. One fresh reader
 
 **The workflow does the filing, and you judge the result.** It brings FACTS, POSITIONS, INDEX, PLAN and the review queue in line, then the chapter on how the revived language differs, `fortress-repo`, its page and the revival page, the one that tells where the revival stands. It commits and pushes on its own. Do not hold its work back, pick from it, or do it beside it. While it runs, write none of its files, and start no writer on `fortress-repo`. What he decides meanwhile waits in the check-in file again. Afterwards read what changed in FACTS and POSITIONS, by which you decide, and the landed `explorations/compile-ladder/climb-batch-<N>/record-landing/diff.md`, not the record. Ask: would I have done it otherwise?
 
-- `diff.md` names each change that the workflow's judge held back: run it again, file it in the queue, or leave it. In its "For the curator" stands what the workflow set by itself, such as a "Needed by". It waits for you to confirm it.
+- `diff.md` names each change that the workflow's judge set aside, which it calls held: run it again, file it in the queue, or leave it. In its "For the curator" stands what the workflow set by itself, such as a "Needed by". It waits for you to confirm it.
 - `line`, one line with the commits and links, goes to the curator with the changes of POSITIONS (`SKILL.md`, "Quiet times"). If it names a page that could not be published, publish that by its URL.
 - The writer brings the sentences of `fortress-repo` in line that the landing made false. A new rule, or a change of a rule's meaning, it only lists, in `writer-1.md` and `writer-2.md` in `explorations/compile-ladder/climb-batch-<N>/skills/`. Judge each such rule on its merits: what it protects against what it costs, its ground, and whether the skill already covers it. Then take it or drop it. What you take goes to your own skill writer, and lands after its cold read and the writer's fixes (`references/skill-rewrite.md`). What you drop, you name with the reason, in one line of the message that carries `line`.
-- Held sections of the chapter lie in `explorations/compile-ladder/climb-batch-<N>/orientation/queue.md`. Decide each as any decision: only one that is the curator's goes in the review queue.
+- The sections of the chapter that were set aside in the same way lie in `explorations/compile-ladder/climb-batch-<N>/orientation/queue.md`. Decide each as any decision.
 - `stopped` says where and why it stopped. The workflow's `README.md` says what to do then. A run that stopped after the record's push goes on with `late: true`.

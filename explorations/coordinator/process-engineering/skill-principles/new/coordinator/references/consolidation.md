@@ -50,4 +50,4 @@ The clarity workflow uses these words. Only a check that fails or cannot be sett
 
 Each entry then gets one of four words. **keep**: every check passes. **reword**: the meaning holds, and the wording or the stated scope fails. **reorganize**: detail moves out, or the entry is merged or split. **investigate**: the support or the consistency is not settled, and that question comes first. An entry that fails scope, evidence or consistency does not stay as it is.
 
-Five worked examples, about 9,000 tokens, to read before the first entries: `explorations/coordinator/tools/facts-extract.sh 'doc:explorations/coordinator/process-engineering/record-rule-draft.md#Worked examples'`.
+Five worked examples, about 9,000 tokens, to read before the first entries: `facts-extract.sh 'doc:explorations/coordinator/process-engineering/record-rule-draft.md#Worked examples'`.
