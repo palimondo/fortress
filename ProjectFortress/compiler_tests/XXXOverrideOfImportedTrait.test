@@ -1,0 +1,4 @@
+# A call that an override and the method of an imported trait that it overrides both take names the override; refused today as ambiguous.
+tests=XXXOverrideOfImportedTrait
+compile
+compile_err_contains=Ambiguous method invocation

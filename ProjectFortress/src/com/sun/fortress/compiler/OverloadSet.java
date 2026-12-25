@@ -400,10 +400,10 @@ abstract public class OverloadSet implements Comparable<OverloadSet> {
      * order: TaggedFunctionName.compareTo, which reads the name, the api and the parameter
      * types as they print; where it finds two arms alike, as two generic declarations that
      * differ only in their static parameters' bounds, their static parameters with their
-     * bounds, their return types, then their declarations' line and column, and the name of
-     * the declaring file without its folder.  It reads no identity hash and no absolute path.
-     * It must tell every two arms apart, since TopSort.prioritized keeps the waiting arms in
-     * a set ordered by it, which holds one of two items that compare alike.
+     * bounds, their return types, then their declarations' places (Span.comparePlaces).  It
+     * reads no identity hash and no absolute path.  It must tell every two arms apart, since
+     * TopSort.prioritized keeps the waiting arms in a set ordered by it, which holds one of
+     * two items that compare alike.
      */
     private static final Comparator<TopSortItemImpl<TaggedFunctionName>> ARM_ORDER =
         new Comparator<TopSortItemImpl<TaggedFunctionName>>() {
@@ -417,13 +417,7 @@ abstract public class OverloadSet implements Comparable<OverloadSet> {
                 if (c != 0) return c;
                 c = String.valueOf(a.tagF.getReturnType()).compareTo(String.valueOf(b.tagF.getReturnType()));
                 if (c != 0) return c;
-                Span sa = a.tagF.getSpan();
-                Span sb = b.tagF.getSpan();
-                c = Integer.compare(sa.getBegin().getLine(), sb.getBegin().getLine());
-                if (c != 0) return c;
-                c = Integer.compare(sa.getBegin().column(), sb.getBegin().column());
-                if (c != 0) return c;
-                c = new java.io.File(sa.getFileName()).getName().compareTo(new java.io.File(sb.getFileName()).getName());
+                c = Span.comparePlaces(a.tagF.getSpan(), b.tagF.getSpan());
                 if (c != 0) return c;
                 throw new CompilerError("Two arms of a dispatch method that their order cannot tell apart: " + a + " and " + b);
             }
@@ -2634,18 +2628,13 @@ members.get(0) + "\n" +
 
         /*
          * The order by which make takes the member that names the set and places self: by the
-         * declaration's place, the name of its file without the folder, then its line and
-         * column, then by the declaration as it prints at its instance, then by the api.  It
-         * reads no identity hash and no absolute path, and, unlike ARM_ORDER, no parameter's
-         * type, so that it stops at no member.
+         * declaration's place (Span.comparePlaces), then by the declaration as it prints at its
+         * instance, then by the api.  It reads no identity hash and no absolute path, and,
+         * unlike ARM_ORDER, no parameter's type, so that it stops at no member.
          */
         private static final Comparator<TaggedFunctionName> MEMBER_ORDER = new Comparator<TaggedFunctionName>() {
             public int compare(TaggedFunctionName a, TaggedFunctionName b) {
-                Span sa = a.tagF.getSpan();
-                Span sb = b.tagF.getSpan();
-                int c = new java.io.File(sa.getFileName()).getName().compareTo(new java.io.File(sb.getFileName()).getName());
-                if (c == 0) c = Integer.compare(sa.getBegin().getLine(), sb.getBegin().getLine());
-                if (c == 0) c = Integer.compare(sa.getBegin().column(), sb.getBegin().column());
+                int c = Span.comparePlaces(a.tagF.getSpan(), b.tagF.getSpan());
                 if (c == 0) c = a.tagF.toString().compareTo(b.tagF.toString());
                 if (c == 0) c = a.tagA.toString().compareTo(b.tagA.toString());
                 return c;

@@ -1,0 +1,19 @@
+(* A component that has the name of a component of a library that the compile does not read: its own object of
+   that name as a static argument, and its printed name.  It lies in a folder of its own, where no other
+   program's import finds it. *)
+component FlatString
+export Executable
+
+object FlatString
+    word(): String = "PASS"
+end
+object Box[\T extends Object\](x: T) end
+
+held[\T extends Object\](b: Box[\T\]): T = b.x
+
+run(): () = do
+    s: FlatString = held[\FlatString\](Box[\FlatString\](FlatString))
+    println(s)
+    println(s.word())
+  end
+end

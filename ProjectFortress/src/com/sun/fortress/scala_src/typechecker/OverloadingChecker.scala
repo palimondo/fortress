@@ -821,7 +821,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
       def key(f: JavaFunctional) = f.name.getText + " " + f.getSpan
       def lifted(p: StaticParam) = p match {
         case SStaticParam(i, v, x, e, d, dim, abs, k, _) => SStaticParam(i, v, x, e, d, dim, abs, k, true) }
-      for (m <- oprMethods.sortBy(key) ;
+      for (m <- oprMethods.sortWith(declaredBefore) ;
            owner <- toOption(typeAnalyzer.traits.typeCons(m.declaringTrait)).toList.collect { case ti: TraitIndex => ti }) {
         val param = toListFromImmutable(m.traitStaticParameters).find(p =>
                       p.getKind.isInstanceOf[KindOp] && p.getName.getText == m.name.getText).get
@@ -1092,7 +1092,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
     private def duplicateError(name: IdOrOpOrAnonymousName, at: ArrowType, sp: Option[Int],
                                at2: ArrowType, sp2: Option[Int], isMethod: Boolean): Unit = {
       // the domain of the pair's declaration written first, whatever the order of the set
-      val (shown, shownSp) = if (writtenBefore(at2, at)) (at2, sp2) else (at, sp)
+      val (shown, shownSp) = if (Span.comparePlaces(NU.getSpan(at2), NU.getSpan(at)) < 0) (at2, sp2) else (at, sp)
       error(mergeSpan(at, at2),
             "There are multiple declarations of " +
             name + " with the same parameter type: " + (shownSp match {
@@ -1531,15 +1531,6 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
     private def mergeSpan(first: ArrowType, second: ArrowType): Span = mergeSpan(NU.getSpan(first), NU.getSpan(second))
 
     private def mergeSpan(first: Span, second: Span): Span = new MultiSpan(first, second)
-
-    // whether a's declaration is written before b's: by file, then line, then column
-    private def writtenBefore(a: ArrowType, b: ArrowType): Boolean = {
-      val (x, y) = (NU.getSpan(a).getBegin(), NU.getSpan(b).getBegin())
-      val (fx, fy) = (String.valueOf(x.getFileName()), String.valueOf(y.getFileName()))
-      if (fx != fy) fx < fy
-      else if (x.getLine() != y.getLine()) x.getLine() < y.getLine()
-      else x.column() < y.column()
-    }
 
     /* Returns the type of the given list of parameters. */
     private def paramsToType(params: JavaList[Param], span: Span): Type =

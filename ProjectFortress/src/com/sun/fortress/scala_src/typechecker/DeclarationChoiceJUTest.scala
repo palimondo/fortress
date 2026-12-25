@@ -86,6 +86,30 @@ class DeclarationChoiceJUTest extends TestCase {
       case c => fail("chosen: " + c)
     }
 
+  /* The declarations as the files first and second hold them, each at its line 3, offered in either order. */
+  def headOfTwoFiles(first: String, second: String): List[Type] = {
+    val traits = "{trait Aa, trait Bb, trait Cc}"
+    def in(file: String, str: String) = {
+      val sp = NF.makeSpan(file, 3, 1, 9)
+      val a = TypeParser.parse(TypeParser.arrowTypeSchema, str).get
+      PreAppCandidate(a, Some(NF.makeOverloading(NF.makeSpanInfo(sp), NF.makeId(sp, "g in " + file), NF.makeId(sp, "g"),
+                                                 toJavaOption(Some(a)), toJavaOption(Some(a)))), None)
+    }
+    val (g, h) = (in(first, "Aa -> Bb"), in(second, "Aa -> Cc"))
+    List(List(g, h), List(h, g)).map(chosen(traits, _, "Aa") match {
+      case Chosen(c :: _, _) => c.arrow.getRange
+      case c => throw new AssertionFailedError("no declaration is chosen: " + c)
+    })
+  }
+
+  def testTheFirstOfDeclarationsInTwoFilesWhateverTheirFolders() = {
+    val bb = List(typ("Bb"), typ("Bb"))
+    assertEquals("Aa.fsi's before Bb.fsi's", bb, headOfTwoFiles("/x/Aa.fsi", "/y/Bb.fsi"))
+    assertEquals("Aa.fsi's before Bb.fsi's, with their folders the other way round", bb, headOfTwoFiles("/y/Aa.fsi", "/x/Bb.fsi"))
+    assertEquals("one of two files of one name, however they are offered", bb, headOfTwoFiles("/x/Aa.fsi", "/y/Aa.fsi"))
+    assertEquals("the same with their folders the other way round", bb, headOfTwoFiles("/y/Aa.fsi", "/x/Aa.fsi"))
+  }
+
   def testDeclarationsThatNoRuleOrdersAreATie() =
     chosen("{trait Aa, trait Bb, trait Cc extends {Aa, Bb}}", declared("[T extends {Aa}] Aa -> Aa", "Bb -> Bb"), "Cc") match {
       case Tied(declarations, byCoercion, ofUnit) =>

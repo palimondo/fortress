@@ -1982,19 +1982,12 @@ trait Functionals { self: STypeChecker with Common =>
 
   /**
    * Whether the overloading o is declared before p: by the place of its
-   * unambiguous name, the name of its file without the folder, then its line
-   * and column, then by its printed arrow.  It reads no identity hash and no
-   * folder.
+   * unambiguous name (Span.comparePlaces), then by its printed arrow.  It
+   * reads no identity hash.
    */
   private def declaredBefore(o: Overloading, p: Overloading): Boolean = {
-    val a = NU.getSpan(o.getUnambiguousName)
-    val b = NU.getSpan(p.getUnambiguousName)
-    var c = if (a.getFileName == b.getFileName) 0
-            else new java.io.File(a.getFileName).getName.compareTo(new java.io.File(b.getFileName).getName)
-    if (c == 0) c = Integer.compare(a.getBegin.getLine, b.getBegin.getLine)
-    if (c == 0) c = Integer.compare(a.getBegin.column, b.getBegin.column)
-    if (c == 0) c = o.getType.unwrap.toString.compareTo(p.getType.unwrap.toString)
-    c < 0
+    val c = Span.comparePlaces(NU.getSpan(o.getUnambiguousName), NU.getSpan(p.getUnambiguousName))
+    c < 0 || (c == 0 && o.getType.unwrap.toString.compareTo(p.getType.unwrap.toString) < 0)
   }
 
   // ---------------------------------------------------------------------------

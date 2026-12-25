@@ -1155,10 +1155,11 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     /*
      * The methods that dumpMethodChaining considers, in the order in which it writes their
      * forwarders: by name, then by the declaration as it prints (its static parameters, its
-     * parameters and its return type), then by the type that declares it, then by its line and
-     * column.  The relation iterates in the order of its tuples' hashes, which add each
-     * Functional's identity hash, so that two compiles of one source wrote a class's methods
-     * in two orders (R-996).  The sort is stable, and reads no identity hash and no absolute path.
+     * parameters and its return type), then by the type that declares it, then by its place
+     * (Span.comparePlaces).  The relation iterates in the order of its tuples' hashes, which
+     * add each Functional's identity hash, so that two compiles of one source wrote a class's
+     * methods in two orders (R-996).  The sort is stable, and reads no identity hash and no
+     * absolute path.
      */
     private static List<edu.rice.cs.plt.tuple.Pair<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>>
         inWrittenOrder(Relation<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> methods) {
@@ -1172,8 +1173,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 int c = NodeUtil.nameString(a.first()).compareTo(NodeUtil.nameString(b.first()));
                 if (c == 0) c = a.second()._1().toString().compareTo(b.second()._1().toString());
                 if (c == 0) c = a.second()._3().toString().compareTo(b.second()._3().toString());
-                if (c == 0) c = Integer.compare(a.second()._1().getSpan().getBegin().getLine(), b.second()._1().getSpan().getBegin().getLine());
-                if (c == 0) c = Integer.compare(a.second()._1().getSpan().getBegin().column(), b.second()._1().getSpan().getBegin().column());
+                if (c == 0) c = Span.comparePlaces(a.second()._1().getSpan(), b.second()._1().getSpan());
                 return c;
             }
         });
@@ -1412,10 +1412,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * The declarations of the component's overloaded names whose instances a closure table
      * caches, a generic one or a functional method of a generic trait, in the order in which
      * the component class declares the tables and its static initializer makes them: by name,
-     * then by the declaration's line and column.  topLevelOverloads holds each name's
-     * declarations in sets that iterate in the order of the Functionals' identity hashes, so
-     * that two compiles of one source wrote the fields in two orders (R-996).  The sort is
-     * stable, and reads no identity hash and no absolute path.
+     * then by the declaration's place (Span.comparePlaces).  topLevelOverloads holds each
+     * name's declarations in sets that iterate in the order of the Functionals' identity
+     * hashes, so that two compiles of one source wrote the fields in two orders (R-996).  The
+     * sort is stable, and reads no identity hash and no absolute path.
      */
     private static List<Functional> tabledInWrittenOrder(Map<IdOrOpOrAnonymousName, MultiMap<Integer, Functional>> overloads) {
         final List<edu.rice.cs.plt.tuple.Pair<String, Functional>> out =
@@ -1432,8 +1432,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             public int compare(edu.rice.cs.plt.tuple.Pair<String, Functional> a,
                                edu.rice.cs.plt.tuple.Pair<String, Functional> b) {
                 int c = a.first().compareTo(b.first());
-                if (c == 0) c = Integer.compare(a.second().getSpan().getBegin().getLine(), b.second().getSpan().getBegin().getLine());
-                if (c == 0) c = Integer.compare(a.second().getSpan().getBegin().column(), b.second().getSpan().getBegin().column());
+                if (c == 0) c = Span.comparePlaces(a.second().getSpan(), b.second().getSpan());
                 return c;
             }
         });
@@ -1443,10 +1442,11 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     }
 
     /*
-     * The declarations of a bridge's candidates in the order of their places, file then line
-     * then column, and then of the types that provide them, as the checker takes a tie's
-     * candidates: so that where two candidates tie, the bridge that a compile writes follows
-     * the source, and no identity hash of the JVM, which orders the set that holds them.
+     * The declarations of a bridge's candidates in the order of their places
+     * (Span.comparePlaces), and then of the types that provide them, as the checker takes a
+     * tie's candidates: so that where two candidates tie, the bridge that a compile writes
+     * follows the source, and no identity hash of the JVM, which orders the set that holds
+     * them.
      */
     private static List<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> byPlace(Iterable<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> decls) {
         List<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> out = new ArrayList<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>();
@@ -1457,11 +1457,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
     private static final Comparator<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> PLACE_ORDER = new Comparator<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>() {
         public int compare(scala.Tuple3<Functional, StaticTypeReplacer, TraitType> a, scala.Tuple3<Functional, StaticTypeReplacer, TraitType> b) {
-            Span sa = a._1().getSpan();
-            Span sb = b._1().getSpan();
-            int c = sa.getFileName().compareTo(sb.getFileName());
-            if (c == 0) c = Integer.compare(sa.getBegin().getLine(), sb.getBegin().getLine());
-            if (c == 0) c = Integer.compare(sa.getBegin().column(), sb.getBegin().column());
+            int c = Span.comparePlaces(a._1().getSpan(), b._1().getSpan());
             if (c == 0) c = a._3().toString().compareTo(b._3().toString());
             return c;
         }
@@ -6211,17 +6207,16 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * @param for_class_id
      */
     private void emitOrphanedFunctionalMethods(Id for_class_id) {
-        /* In the order of their names, then of the declarations' lines and columns, then as
-         * they print: the set iterates in the order of the identity hashes, so that two
-         * compiles wrote the component class's methods for an object's two orphans in two
+        /* In the order of their names, then of the declarations' places (Span.comparePlaces),
+         * then as they print: the set iterates in the order of the identity hashes, so that
+         * two compiles wrote the component class's methods for an object's two orphans in two
          * orders. */
         List<FunctionalMethod> orphans =
             new ArrayList<FunctionalMethod>(orphanedFunctionalMethods.getEmptyIfMissing(for_class_id));
         Collections.sort(orphans, new Comparator<FunctionalMethod>() {
             public int compare(FunctionalMethod a, FunctionalMethod b) {
                 int c = a.name().getText().compareTo(b.name().getText());
-                if (c == 0) c = Integer.compare(a.getSpan().getBegin().getLine(), b.getSpan().getBegin().getLine());
-                if (c == 0) c = Integer.compare(a.getSpan().getBegin().column(), b.getSpan().getBegin().column());
+                if (c == 0) c = Span.comparePlaces(a.getSpan(), b.getSpan());
                 if (c == 0) c = a.toString().compareTo(b.toString());
                 return c;
             }
