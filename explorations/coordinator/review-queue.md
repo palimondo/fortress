@@ -120,7 +120,7 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
 **To be put to him, once each; no planned work waits on them** (the questions of two reports of 2026-12-19, never asked; `HELD.md`, 09:5x on 2026-12-19).
 - **703.** What review a text that is not a skill gets, and so where the batch roles' rules that no skill holds live; for the batch script his words of 10:34 UTC on 2026-12-19 answer it. No default on record for the other texts; for the roles' rules, the two reports' recommendation, not his: the general ones into `fortress-repo`, the pipeline's left in the script.
 - **705.** Whether work meant to keep every program's behaviour adds a guard test where no gated test holds a case that it touches. Default: a guard only where a brief asks for one, as now.
-- **724.** Whether and when the record is consolidated again, and which part of it. Put to him on 2026-12-25; no default, it waits for his go.
+- **724.** Whether and how the record is consolidated again. The first proposal, of 2026-12-25, fell; a new one is being prepared, at his word a focus beside climb batch 46. No default.
 
 ## (b) Consequential, by theme
 
@@ -536,8 +536,7 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
    - Needed by: no planned work.
 
 724. **Is the record consolidated again now, and which part of it?** He asked for it himself: "the skill rewrite or a record consolidation would be my pick" (06:50 UTC on 2026-12-24, `9b67a38f-1e86`) and "we really need to find a way to consolidate the record further" (00:21 on 2026-12-25, `dde175db-f87b`). FACTS holds 533 entries in 958K characters, and has more than doubled since 8 December. About two thirds of that growth is new entries at the length at which they were first written. A study of 2026-12-23 had the answer and was never put to him; the coordinator told it at about 11:51 UTC on 2026-12-25.
-   - The coordinator's proposal, not his: first, a new entry is short when it is first written, and a probe's facts pass the same check as a batch's; second, the 69 entries that POSITIONS cites are written anew, three or four shown to him first, old beside new; third, each of the entries that nothing cites is judged once, whether it stays. Not the whole file.
-   - Its cost: the second step 8M to 16M tokens written, by the study's estimate; the whole file would take 65M to 120M.
+   - The coordinator's first proposal, of about 11:51 UTC on 2026-12-25, fell: "There are many false premises in your reasoning there and I would not sign most of your recommendations." It wanted new entries short, the 69 entries that POSITIONS cites written anew, and a judgement on those that nothing cites. A better one is being prepared by his way of questioning, on evidence.
    - Home: `process-engineering/record-consolidations-2026-12-23/REPORT.md`; the cause in the landing, `process-engineering/record-landing-2026-12-25/REPORT.md`, sections 5 and 6
    - Needed by: no planned work; the coordinator's boot reads the 69 entries whole.
 
