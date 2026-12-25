@@ -24,7 +24,8 @@
 // starts, the number of lanes or anything else that a resume could change, and what a resume has to do anew is a step of the
 // coordinator's before it, or of an agent that starts after what is to be kept. args.lanes and args.holdSkeptics stand in no
 // message and change the order only between rungs, so they may differ at a resume (trials/trial-lanes.js there: 3 lanes,
-// then 1). args.base and args.baseBuild may not. This file may differ from the launch's where it changes no message of an agent that is to be kept: tools/workflow-replay.js RUN_ID says so before the resume. The files of batch-roles/ may be corrected, since only their names are in a message.
+// then 1). args.mended and args.gatherAnyway act after the last rung, and args.mended changes the gather's message and those
+// after it, of agents that had not started. args.base and args.baseBuild may not. This file may differ from the launch's where it changes no message of an agent that is to be kept: tools/workflow-replay.js RUN_ID says so before the resume. The files of batch-roles/ may be corrected, since only their names are in a message.
 
 export const meta = {
   name: 'climb-batch-45',
@@ -942,6 +943,11 @@ const BATCH_INTRO = "This run is climb batch 45, run 1 of 2, of the record CLIMB
 // =========================== END MANIFEST ==================================
 // The lanes: one for each CPU (args.lanes, else this machine's 4); how they run is at the scatter, below.
 const LANES = (args && Number.isInteger(args.lanes) && args.lanes > 0) ? args.lanes : 4
+// For a resume after the stop before the gather (below). args.mended: ids of rungs that were dropped or stopped and that the
+// coordinator has had mended on their branches since: they count as approved. args.gatherAnyway: the approved rungs go on alone.
+const MENDED = (args && Array.isArray(args.mended)) ? args.mended : []
+const GATHER_ANYWAY = !!(args && args.gatherAnyway)
+MENDED.forEach(id => { if (!RUNGS.some(r => r.id === id)) throw new Error('args.mended names no rung of this run: ' + id) })
 
 const BATCH_DIR = 'explorations/compile-ladder/climb-batch-' + BATCH
 const LOG_DIR = 'tmp/gate-batch-' + BATCH   // the gate's logs, and its results in out/ there; the landing copies them into BATCH_DIR
@@ -1067,8 +1073,12 @@ const JUDGE_CALLS = {
   refusal: ['A refusal: the skeptic says that the rung cannot be mended here.', (worker, verdict) => ({ refusalReason: verdict.refusalReason, findings: verdict.findings, fixes: verdict.fixes })],
   stop: ['A stop: is the step one that cannot be undone, or one against a decision on record?', (worker) => ({ stopReason: worker.stopReason, decisions: worker.decisions, summary: worker.summary })],
 }
+// The rungs that land only with this one, directly or through another: what a drop of it takes along.
+const heldBackBy = (id) => RUNGS.reduce((held) => held.concat(RUNGS.filter(m => !held.includes(m.id) && (m.landsOnlyWith || []).some(o => o === id || held.includes(o))).map(m => m.id)), [])
+const dropPart = (rung) => heldBackBy(rung.id).length > 0 && ['What a drop takes along',
+  heldBackBy(rung.id).length + ' of the ' + RUNGS.length + ' rungs of this run land only with this one, directly or through another: ' + heldBackBy(rung.id).join(', ') + '. If you decide drop or stop, none of them lands in this run. That makes no wrong change right. But if one round by your instructions can mend this rung, or can take out of it the one step that is wrong, decide repair.']
 const judgeRungBrief = (kind, rung, worker, verdict) => brief('judge of rung ' + rung.id, ['judge-rung.md'], rungValues(rung), [
-  ['Your question', JUDGE_CALLS[kind][0] + '\n\n' + json(JUDGE_CALLS[kind][1](worker, verdict))], briefingPart(rung, 'checks'), stackPart(rung), sectionPart(rung)])
+  ['Your question', JUDGE_CALLS[kind][0] + '\n\n' + json(JUDGE_CALLS[kind][1](worker, verdict))], briefingPart(rung, 'checks'), stackPart(rung), dropPart(rung), sectionPart(rung)])
 // kind: 'review'; 'gate' for the first red gate of the batch, and 'gate2', 'gate3' for the one after each repair that such a
 // ruling ordered. red: the gate's red lines that the judge has to rule on, by their numbers. before: the repairs that ran on
 // the merged tree until now, by their labels.
@@ -1080,11 +1090,11 @@ const judgeTreeBrief = (kind, extra, red, before) => brief('judge of the merged 
 const landsAfterText = (approved) => approved.map(r => RUNGS.find(m => m.id === r.rung))
   .filter(m => m && (m.landsOnlyWith || []).length)
   .map(m => m.id + ' after ' + m.landsOnlyWith.join(' and ')).join('; ') || 'none in this batch'
-const approvedPart = (approved) => ['The approved rungs', json(approved.map(r => ({ rung: r.rung, slug: r.slug, branch: r.branch, state: r.state,
+const approvedPart = (approved) => ['The approved rungs', json(approved.map(r => Object.assign({ rung: r.rung, slug: r.slug, branch: r.branch, state: r.state,
     rowsClosed: (r.worker && r.worker.rowsClosed) || [], newRows: (r.worker && r.worker.newRows) || [], pointsToReport: (RUNGS.find(m => m.id === r.rung) || {}).pointsToReport || [],
     skepticFixes: ((r.verdict && r.verdict.fixes) || []).map(f => f && (f.commit + ' ' + f.kind + ': ' + f.finding)),
     rulings: (r.judge && r.judge.rulings) || [], leftForGather: (r.verdict && r.verdict.leftForGather) || [],
-    pointsReached: [].concat((r.worker && r.worker.pointsReached) || [], (r.verdict && r.verdict.pointsReached) || []) })))]
+    pointsReached: [].concat((r.worker && r.worker.pointsReached) || [], (r.verdict && r.verdict.pointsReached) || []) }, r.mendedByHand ? { mendedByHand: r.mendedByHand } : {})))]
 // The stack as the launch had it, with those of its rungs that were not approved, for the gather alone.
 const stackOf = (approved) => RUNGS.filter(m => m.stackedOn || RUNGS.some(o => o.stackedOn && o.stackedOn.rungs.includes(m.id)))
   .map(m => m.id + ', ' + m.branch + ', starts at ' + (m.stackedOn ? m.stackedOn.start : BASE) + (approved.some(r => r.rung === m.id) ? '' : ': NOT APPROVED, it stays out'))
@@ -1668,6 +1678,8 @@ function applyLandsOnlyWith(rungs, manifest) {
   }
 }
 
+for (const id of MENDED) if (byId[id] && !isApproved(byId[id]))
+  byId[id] = Object.assign({}, byId[id], { state: 'approved-after-repair', mendedByHand: 'it was ' + byId[id].state + ' in this run, and was mended on its branch before the run went on' })
 const rungs = applyLandsOnlyWith(RUNGS.map(r => byId[r.id]).filter(Boolean), RUNGS)
 const approved = rungs.filter(isApproved)
 const notLanded = rungs.filter(r => !isApproved(r))
@@ -1719,6 +1731,14 @@ function curatorStatus() {
 }
 const finish = (extra) => Object.assign(report, { forCurator: curatorStatus() }, extra)
 
+// Where rungs stand one on another, one that is dropped near the bottom takes most of the run along. The gate, the record and
+// the landing would then be paid for the few beneath it. So the run ends here, with every branch pushed.
+if (withheld.length * 2 > RUNGS.length && !GATHER_ANYWAY) {
+  const fallen = RUNGS.map(m => rungs.find(r => r.rung === m.id) || { rung: m.id, state: 'did not report' }).filter(r => r.state !== 'withheld' && !isApproved(r))
+  log(withheld.length + ' of ' + RUNGS.length + ' rungs are withheld, by ' + fallen.map(r => r.rung + ' (' + r.state + ')').join(', ') + '. The run stops before the gather. Mend that rung on its branch, then resume with args.mended ' + JSON.stringify(fallen.map(r => r.rung))
+    + ' beside the launch\'s args' + (approved.length ? '; or land ' + approved.map(r => r.rung).join(', ') + ' alone, with args.gatherAnyway' : ''))
+  return finish({ landed: false, reason: 'more than half of the rungs are withheld by ' + fallen.map(r => r.rung).join(', ') })
+}
 if (approved.length === 0) {
   log('No rung approved; nothing to gather. ' + rungs.map(r => r.rung + ': ' + r.state).join(', '))
   return finish({ landed: false, reason: 'no rung approved' })

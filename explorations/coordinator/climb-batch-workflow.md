@@ -116,6 +116,8 @@ The launch:
 
 More args: `lanes: <n>`, and `holdSkeptics: true`, which ends the run once every worker has returned, so that a resume without it goes on with the skeptics. The base build stays until the landing.
 
+**A dropped rung that takes others along.** Where rungs land only with others, the judge of a rung is told how many a drop holds back. If more than half of the run's rungs are withheld, the run ends before the gather, with every branch pushed, and a gate and a landing are not paid for the rest. Read `JUDGE.md` of the rung that fell. Then either have it mended on its branch and resume with `mended: ['<id>']` beside the launch's args: it counts as approved, and those above it go on. Or resume with `gatherAnyway: true`, and the approved ones land alone. Neither changes a message of an agent that has finished.
+
 ### A resume
 
 After a stop, in this order:

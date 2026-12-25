@@ -763,6 +763,27 @@ function check(sc, out) {
     }
     say(!refused.length, 'ST3 a stack that names a later rung, no full hash or a rung without a patch: the script refuses to start' + (refused.length ? '; not refused: ' + refused.join('; ') : ''))
   }
+  // ST5 to ST8: rungs that stand one on another, FC on FB, FD on FC, FE on FD, and FB is dropped. The judge knew what a drop
+  // takes along, the run ends before the gather, and a resume goes on with FB mended by hand, or with FA alone.
+  {
+    const five = body.replace('const RUNGS = [FA_ENTRY, FB_ENTRY, FC_ENTRY, FD_ENTRY]', "const FE_ENTRY = Object.assign({}, FC_ENTRY, { id: 'FE', slug: 'rung-fixture-above', path: '/home/user/fortress-fixture-above', branch: 'wip/rung-fixture-above', landsOnlyWith: ['FD'] })\nFC_ENTRY.landsOnlyWith = ['FB']\nFD_ENTRY.landsOnlyWith = ['FC']\nconst RUNGS = [FA_ENTRY, FB_ENTRY, FC_ENTRY, FD_ENTRY, FE_ENTRY]")
+    const over = { 'skeptic:FB': skeptic({ verdict: 'refused', refusalReason: 'stub' }), 'judge:FB': judge('drop') }
+    const states = (o) => Object.fromEntries((o.result && o.result.rungs || []).map(r => [r.rung, r.state]))
+    const live = (o) => o.calls.filter(c => !c.fromJournal).map(c => c.label)
+    const raw = (o, l) => (o.calls.find(c => c.label === l) || { raw: '' }).raw
+    const args = (x) => Object.assign({ base: 'BASE', baseBuild: BASE_BUILD }, x)
+    const journal = new Map()
+    const o5 = await run({ name: 'ST5', over }, journal, null, five)
+    say(five !== body && o5.result && o5.result.landed === false && /more than half of the rungs are withheld by FB/.test(o5.result.reason) && !o5.calls.some(c => c.label === 'gather') && o5.logs.some(l => l.includes('args.mended ["FB"]') && l.includes('land FA alone')),
+      'ST5 the drop of one rung withholds three of five: the run ends before the gather, and its log says how to go on: ' + JSON.stringify(states(o5)))
+    say(/3 of the 5 rungs of this run land only with this one, directly or through another: FC, FD, FE\./.test(raw(o5, 'judge:FB')) && raw(o5, 'judge:FB').indexOf('## What a drop takes along') >= 0, 'ST6 the judge of a rung is told how many rungs a drop takes along')
+    const o7 = await run({ name: 'ST7', over, args: args({ mended: ['FB'] }) }, null, journal, five)
+    say(o7.result && o7.result.landed && live(o7)[0] === 'gather' && /"mendedByHand":\s*"it was dropped/.test(raw(o7, 'gather')) && states(o7).FE === 'approved', 'ST7 resumed with args.mended: no rung works again, and all five go on: ' + JSON.stringify(states(o7)))
+    const o8 = await run({ name: 'ST8', over, args: args({ gatherAnyway: true }) }, null, journal, five)
+    say(o8.result && o8.result.landed && live(o8)[0] === 'gather' && states(o8).FE === 'withheld', 'ST8 resumed with args.gatherAnyway: the approved rung goes on alone: ' + JSON.stringify(states(o8)))
+    const o9 = await run({ name: 'ST9', over: {}, args: args({ mended: ['FX'] }) }, null, null, five)
+    say(!!o9.threw && /args.mended names no rung/.test(o9.threw.message) && !o9.calls.length, 'ST9 args.mended with a rung that the run does not have: the script refuses to start')
+  }
   // A18: the run stopped in the commit stage and resumed from its journal.
   {
     const sc = { name: 'A18', over: {}, killAt: 'commit' }
