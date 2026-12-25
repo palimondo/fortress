@@ -1,3 +1,0 @@
-# The program links; its run dies where the reference is passed.
-tests=XXXWrittenReferenceOverloadedGeneric
-link

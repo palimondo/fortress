@@ -23,13 +23,13 @@ import edu.rice.cs.plt.tuple.Option;
 public class FieldRef extends Primary implements Lhs {
     private final Expr _obj;
     private final Id _field;
-    private final Option<Type> _overloadingType;
+    private final Option<Overloading> _overloading;
 
     /**
      * Constructs a FieldRef.
      * @throws java.lang.IllegalArgumentException  If any parameter to the constructor is null.
      */
-    public FieldRef(ExprInfo in_info, Expr in_obj, Id in_field, Option<Type> in_overloadingType) {
+    public FieldRef(ExprInfo in_info, Expr in_obj, Id in_field, Option<Overloading> in_overloading) {
         super(in_info);
         if (in_obj == null) {
             throw new java.lang.IllegalArgumentException("Parameter 'obj' to the FieldRef constructor was null");
@@ -39,22 +39,22 @@ public class FieldRef extends Primary implements Lhs {
             throw new java.lang.IllegalArgumentException("Parameter 'field' to the FieldRef constructor was null");
         }
         _field = in_field;
-        if (in_overloadingType == null) {
-            throw new java.lang.IllegalArgumentException("Parameter 'overloadingType' to the FieldRef constructor was null");
+        if (in_overloading == null) {
+            throw new java.lang.IllegalArgumentException("Parameter 'overloading' to the FieldRef constructor was null");
         }
-        _overloadingType = in_overloadingType;
+        _overloading = in_overloading;
     }
 
     /**
      * A constructor with some fields provided by default values.
      */
     public FieldRef(ExprInfo in_info, Expr in_obj, Id in_field) {
-        this(in_info, in_obj, in_field, Option.<Type>none());
+        this(in_info, in_obj, in_field, Option.<Overloading>none());
     }
 
     final public Expr getObj() { return _obj; }
     final public Id getField() { return _field; }
-    final public Option<Type> getOverloadingType() { return _overloadingType; }
+    final public Option<Overloading> getOverloading() { return _overloading; }
 
     public <RetType> RetType accept(ExprVisitor<RetType> visitor) {
         return visitor.forFieldRef(this);
@@ -100,9 +100,9 @@ public class FieldRef extends Primary implements Lhs {
             Id temp_field = getField();
             Id casted_field = casted.getField();
             if (!(temp_field == casted_field || temp_field.equals(casted_field))) return false;
-            Option<Type> temp_overloadingType = getOverloadingType();
-            Option<Type> casted_overloadingType = casted.getOverloadingType();
-            if (!(temp_overloadingType == casted_overloadingType || temp_overloadingType.equals(casted_overloadingType))) return false;
+            Option<Overloading> temp_overloading = getOverloading();
+            Option<Overloading> casted_overloading = casted.getOverloading();
+            if (!(temp_overloading == casted_overloading || temp_overloading.equals(casted_overloading))) return false;
             return true;
         }
     }
@@ -121,8 +121,8 @@ public class FieldRef extends Primary implements Lhs {
         code ^= temp_obj.hashCode();
         Id temp_field = getField();
         code ^= temp_field.hashCode();
-        Option<Type> temp_overloadingType = getOverloadingType();
-        code ^= NodeHash.of(temp_overloadingType);
+        Option<Overloading> temp_overloading = getOverloading();
+        code ^= NodeHash.of(temp_overloading);
         return code;
     }
 
@@ -133,7 +133,7 @@ public class FieldRef extends Primary implements Lhs {
     protected FieldRef() {
         _obj = null;
         _field = null;
-        _overloadingType = null;
+        _overloading = null;
     }
 
     /**
@@ -145,7 +145,7 @@ public class FieldRef extends Primary implements Lhs {
         super(info);
         _obj = null;
         _field = null;
-        _overloadingType = null;
+        _overloading = null;
     }
 
     public void walk(TreeWalker w) {
@@ -165,20 +165,20 @@ public class FieldRef extends Primary implements Lhs {
                 temp_field.walk(w);
                 w.endNodeField("field", temp_field);
             }
-            Option<Type> temp_overloadingType = getOverloadingType();
-            if (w.visitNodeField("overloadingType", temp_overloadingType)) {
-                if (temp_overloadingType.isNone()) {
-                    w.visitEmptyOption(temp_overloadingType);
+            Option<Overloading> temp_overloading = getOverloading();
+            if (w.visitNodeField("overloading", temp_overloading)) {
+                if (temp_overloading.isNone()) {
+                    w.visitEmptyOption(temp_overloading);
                 }
-                else if (w.visitNonEmptyOption(temp_overloadingType)) {
-                    Type elt_temp_overloadingType = temp_overloadingType.unwrap();
-                    if (elt_temp_overloadingType == null) w.visitNull();
+                else if (w.visitNonEmptyOption(temp_overloading)) {
+                    Overloading elt_temp_overloading = temp_overloading.unwrap();
+                    if (elt_temp_overloading == null) w.visitNull();
                     else {
-                        elt_temp_overloadingType.walk(w);
+                        elt_temp_overloading.walk(w);
                     }
-                    w.endNonEmptyOption(temp_overloadingType);
+                    w.endNonEmptyOption(temp_overloading);
                 }
-                w.endNodeField("overloadingType", temp_overloadingType);
+                w.endNodeField("overloading", temp_overloading);
             }
             w.endNode(this, "FieldRef", 4);
         }

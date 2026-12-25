@@ -1,0 +1,21 @@
+(* An object declares a functional method of a name of which its trait has two, one with self first and one with self second. *)
+component FunctionalSelfPlaces
+export Executable
+
+trait Shape
+    mix(self, x: Any): String = "self, Any"
+    mix(x: ZZ32, self): String = "ZZ32, self"
+end
+
+object Dot extends Shape
+    mix(self): String = "self"
+end
+
+run(): () = do
+    assert(mix(Dot, "a"), "self, Any", "self first")
+    assert(mix(1, Dot), "ZZ32, self", "self second")
+    assert(mix(Dot), "self", "the object's own")
+    println("PASS")
+  end
+
+end

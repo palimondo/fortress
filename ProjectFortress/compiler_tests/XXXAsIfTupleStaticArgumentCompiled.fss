@@ -1,0 +1,20 @@
+(* A method called at an assumption of a generic trait whose static argument is a tuple type runs the body that the assumed trait gives it (type-annotation.tex, section "Type Assumption"). *)
+component XXXAsIfTupleStaticArgumentCompiled
+export Executable
+
+trait Tagged[\T extends Any\]
+    stamp(x: T): String = "Tagged"
+end
+
+object Q[\T extends Any\] extends Tagged[\T\]
+    stamp(x: T): String = "Q"
+end
+
+run(): () = do
+    q = Q[\(ZZ32, ZZ32)\]
+    assert(q.stamp((1, 2)), "Q", "the object's own")
+    assert((q asif Tagged[\(ZZ32, ZZ32)\]).stamp((1, 2)), "Tagged", "at the assumption, the trait's")
+    println("PASS")
+  end
+
+end

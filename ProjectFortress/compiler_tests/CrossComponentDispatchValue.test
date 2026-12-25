@@ -1,0 +1,5 @@
+# A name of declarations in two components, passed as a value, runs the more specific one of the other component.
+tests=CrossComponentDispatchValue
+link
+run
+run_out_contains=PASS

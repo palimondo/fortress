@@ -208,23 +208,26 @@ public class DesugaringVisitor extends NodeUpdateVisitor {
                                                          NodeUtil.isParenthesized(rewrite),
                                                          NodeUtil.optTypeOrPatternToType(field.getIdType()));
                 body = (Expr)forFieldRefOnly(rewrite, info,
-                                             obj, rewrite.getField(), rewrite.getOverloadingType());
+                                             obj, rewrite.getField(), rewrite.getOverloading());
             } else {
                 body = ExprFactory.makeVarRef(span, mangleName(name));
             }
         } else
             body = ExprFactory.makeVarRef(span, mangleName(name));
 
-        if ( inTrait )
-            return NodeFactory.makeFnDecl(span, mods, field.getName(),
-                                          Collections.<Param>emptyList(),
-                                          NodeUtil.optTypeOrPatternToType(field.getIdType()),
-                                          Option.<Expr>none());
-        else
-            return NodeFactory.makeFnDecl(span, mods, field.getName(),
-                                          Collections.<Param>emptyList(),
-                                          NodeUtil.optTypeOrPatternToType(field.getIdType()),
-                                          Option.<Expr>some(body));
+        return makeAccessor(span, mods, name, Collections.<Param>emptyList(),
+                            NodeUtil.optTypeOrPatternToType(field.getIdType()),
+                            NodeFactory.getterUnambiguousName(field),
+                            inTrait ? Option.<Expr>none() : Option.some(body));
+    }
+
+    /* The getter or setter of a field, by the unambiguous name at which the field's
+       reads or assignments hold it (compiler.index.FieldGetterOrSetterMethod). */
+    private static FnDecl makeAccessor(Span span, Modifiers mods, Id name, List<Param> params,
+                                       Option<Type> returnType, Id unambiguousName, Option<Expr> body) {
+        return NodeFactory.makeFnDecl(span, mods, name, Collections.<StaticParam>emptyList(), params,
+                                      returnType, Option.<List<Type>>none(), Option.<WhereClause>none(),
+                                      Option.<Contract>none(), unambiguousName, body, Option.<IdOrOp>none());
     }
 
     private static final Modifiers setterNonMods =
@@ -267,13 +270,9 @@ public class DesugaringVisitor extends NodeUpdateVisitor {
             assign = ExprFactory.makeAssignment(span, Option.some(voidType),
                                                 lhs, rhs);
         }
-        if ( inTrait )
-            return NodeFactory.makeFnDecl(span, mods, name, params,
-                                          Option.some(voidType), Option.<Expr>none());
-        else
-            return NodeFactory.makeFnDecl(span, mods, name, params,
-                                          Option.some(voidType),
-                                          Option.<Expr>some(assign));
+        return makeAccessor(span, mods, name, params, Option.some(voidType),
+                            NodeFactory.setterUnambiguousName(field),
+                            inTrait ? Option.<Expr>none() : Option.some(assign));
     }
 
     private LinkedList<Decl> makeGetterSetters(final Id owner,
@@ -379,7 +378,7 @@ public class DesugaringVisitor extends NodeUpdateVisitor {
                         Expr obj = (Expr) lhs_that.getObj().accept(DesugaringVisitor.this);
                         Expr rhs = rhs_result;
                         if ( that.getAssignOp().isSome() ) {
-                            // the read of a compound assignment: the lhs holds the setter's arrow
+                            // the read of a compound assignment: the lhs holds the setter
                             Expr _lhs = ExprFactory.makeMethodInvocation(lhs_that, obj, lhs_that.getField(),
                                             ExprFactory.makeVoidLiteralExpr(NodeUtil.getSpan(lhs_that)));
                             FunctionalRef op;
@@ -401,7 +400,7 @@ public class DesugaringVisitor extends NodeUpdateVisitor {
                                                                 voidType, obj,
                                                                 lhs_that.getField(),
                                                                 Collections.<StaticArg>emptyList(),
-                                                                rhs, lhs_that.getOverloadingType());
+                                                                rhs, lhs_that.getOverloading());
                     }
                 });
     }
@@ -480,12 +479,12 @@ public class DesugaringVisitor extends NodeUpdateVisitor {
 
     @Override
     public Node forFieldRefOnly(FieldRef that, ExprInfo info,
-                                Expr obj_result, Id field_result, Option<Type> overloadingType_result) {
+                                Expr obj_result, Id field_result, Option<Overloading> overloading_result) {
         return ExprFactory.makeMethodInvocation(NodeUtil.getSpan(that), NodeUtil.isParenthesized(that),
                                                 NodeUtil.getExprType(that), obj_result, field_result,
                                                 Collections.<StaticArg>emptyList(),
                                                 ExprFactory.makeVoidLiteralExpr(NodeUtil.getSpan(that)),
-                                                that.getOverloadingType());
+                                                that.getOverloading());
     }
 
     @Override

@@ -1648,9 +1648,9 @@ public class NodeReader {
         Expr read_obj = (Expr) readNode();
         readFieldDelim("field = ");
         Id read_field = (Id) readNode();
-        readFieldDelim("overloadingType = ");
-        Option<Type> read_overloadingType = readOptionOfType();
-        return new FieldRef(read_info, read_obj, read_field, read_overloadingType);
+        readFieldDelim("overloading = ");
+        Option<Overloading> read_overloading = readOptionOfOverloading();
+        return new FieldRef(read_info, read_obj, read_field, read_overloading);
     }
 
     private FnRef readFnRefBody() throws java.io.IOException {
@@ -1840,11 +1840,9 @@ public class NodeReader {
         List<StaticArg> read_staticArgs = readListOfStaticArg();
         readFieldDelim("arg = ");
         Expr read_arg = (Expr) readNode();
-        readFieldDelim("overloadingType = ");
-        Option<Type> read_overloadingType = readOptionOfType();
-        readFieldDelim("overloadingSchema = ");
-        Option<Type> read_overloadingSchema = readOptionOfType();
-        return new MethodInvocation(read_info, read_obj, read_method, read_staticArgs, read_arg, read_overloadingType, read_overloadingSchema);
+        readFieldDelim("overloading = ");
+        Option<Overloading> read_overloading = readOptionOfOverloading();
+        return new MethodInvocation(read_info, read_obj, read_method, read_staticArgs, read_arg, read_overloading);
     }
 
     private MathPrimary readMathPrimaryBody() throws java.io.IOException {
@@ -4474,8 +4472,8 @@ public class NodeReader {
         Expr read_obj = (Expr) readNode();
         readFieldDelim("field = ");
         Id read_field = (Id) readNode();
-        readFieldDelim("overloadingType = ");
-        Option<Type> read_overloadingType = readOptionOfType();
+        readFieldDelim("overloading = ");
+        Option<Overloading> read_overloading = readOptionOfOverloading();
         readFieldDelim("info = ");
         ExprInfo read_info = (ExprInfo) readNode();
         readFieldDelim("variables = ");
@@ -4484,7 +4482,7 @@ public class NodeReader {
         java.util.List<String> read_syntaxParameters = read_java_util_ListOfString();
         readFieldDelim("syntaxTransformer = ");
         String read_syntaxTransformer = readString();
-        return new _SyntaxTransformationFieldRef(read_obj, read_field, read_overloadingType, read_info, read_variables, read_syntaxParameters, read_syntaxTransformer);
+        return new _SyntaxTransformationFieldRef(read_obj, read_field, read_overloading, read_info, read_variables, read_syntaxParameters, read_syntaxTransformer);
     }
 
     private _SyntaxTransformationFunctionalRef read_SyntaxTransformationFunctionalRefBody() throws java.io.IOException {
@@ -4794,10 +4792,8 @@ public class NodeReader {
         List<StaticArg> read_staticArgs = readListOfStaticArg();
         readFieldDelim("arg = ");
         Expr read_arg = (Expr) readNode();
-        readFieldDelim("overloadingType = ");
-        Option<Type> read_overloadingType = readOptionOfType();
-        readFieldDelim("overloadingSchema = ");
-        Option<Type> read_overloadingSchema = readOptionOfType();
+        readFieldDelim("overloading = ");
+        Option<Overloading> read_overloading = readOptionOfOverloading();
         readFieldDelim("info = ");
         ExprInfo read_info = (ExprInfo) readNode();
         readFieldDelim("variables = ");
@@ -4806,7 +4802,7 @@ public class NodeReader {
         java.util.List<String> read_syntaxParameters = read_java_util_ListOfString();
         readFieldDelim("syntaxTransformer = ");
         String read_syntaxTransformer = readString();
-        return new _SyntaxTransformationMethodInvocation(read_obj, read_method, read_staticArgs, read_arg, read_overloadingType, read_overloadingSchema, read_info, read_variables, read_syntaxParameters, read_syntaxTransformer);
+        return new _SyntaxTransformationMethodInvocation(read_obj, read_method, read_staticArgs, read_arg, read_overloading, read_info, read_variables, read_syntaxParameters, read_syntaxTransformer);
     }
 
     private _SyntaxTransformationMathPrimary read_SyntaxTransformationMathPrimaryBody() throws java.io.IOException {
@@ -10864,6 +10860,15 @@ public class NodeReader {
             return Option.<Op>some(elt_result);
         }
         else { return Option.<Op>none(); }
+    }
+
+    private Option<Overloading> readOptionOfOverloading() throws java.io.IOException {
+        if (readOptionHeader()) {
+            Overloading elt_result = (Overloading) readNode();
+            readExpected(")");
+            return Option.<Overloading>some(elt_result);
+        }
+        else { return Option.<Overloading>none(); }
     }
 
     private List<Overloading> readListOfOverloading() throws java.io.IOException {

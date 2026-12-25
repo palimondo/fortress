@@ -181,21 +181,20 @@ public class ExprFactory {
                                                         Expr obj, IdOrOp field,
                                                         List<StaticArg> staticArgs,
                                                         Expr expr) {
-        ExprInfo info = NodeFactory.makeExprInfo(span, parenthesized, ty);
-        return new MethodInvocation(info, obj, field, staticArgs, expr);
+        return makeMethodInvocation(span, parenthesized, ty, obj, field, staticArgs, expr,
+                                    Option.<Overloading>none());
     }
 
-    /** A dotted call with the arrow that the checker chose, as a getter's or setter's call. */
+    /** A dotted call with the declaration that the checker chose, as a getter's or setter's call. */
     public static MethodInvocation makeMethodInvocation(Span span,
                                                         boolean parenthesized,
                                                         Option<Type> ty,
                                                         Expr obj, IdOrOp field,
                                                         List<StaticArg> staticArgs,
                                                         Expr expr,
-                                                        Option<Type> overloadingType) {
+                                                        Option<Overloading> overloading) {
         ExprInfo info = NodeFactory.makeExprInfo(span, parenthesized, ty);
-        return new MethodInvocation(info, obj, field, staticArgs, expr, overloadingType,
-                                    Option.<Type>none());
+        return new MethodInvocation(info, obj, field, staticArgs, expr, overloading);
     }
 
     public static OpExpr makeOpExpr(Span span, Op op) {
@@ -1959,13 +1958,13 @@ public class ExprFactory {
                                  e.getLinks());
         }
         public Expr forFieldRef(FieldRef e) {
-            return makeFieldRef(NodeUtil.getSpan(e), true, NodeUtil.getExprType(e),
-                                e.getObj(), e.getField());
+            return new FieldRef(NodeFactory.makeExprInfo(NodeUtil.getSpan(e), true, NodeUtil.getExprType(e)),
+                                e.getObj(), e.getField(), e.getOverloading());
         }
         public Expr forMethodInvocation(MethodInvocation e) {
             return makeMethodInvocation(NodeUtil.getSpan(e), true, NodeUtil.getExprType(e),
                                         e.getObj(), e.getMethod(),
-                                        e.getStaticArgs(), e.getArg());
+                                        e.getStaticArgs(), e.getArg(), e.getOverloading());
         }
         public Expr forJuxt(Juxt e) {
             return makeJuxt(NodeUtil.getSpan(e), true, NodeUtil.getExprType(e),

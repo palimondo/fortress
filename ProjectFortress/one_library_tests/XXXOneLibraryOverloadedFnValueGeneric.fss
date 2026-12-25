@@ -1,0 +1,14 @@
+(* An overloaded name bound to a variable that no arrow type receives is the overloaded function, also where one of its declarations has static parameters (functions.tex, section "Function Applications"). *)
+component XXXOneLibraryOverloadedFnValueGeneric
+export Executable
+
+sg(x: RR64): String = "number"
+sg[\nat n\](v: Vector[\RR64,n\]): String = "vector"
+
+run(): () = do
+    g = sg
+    assert(g(3.5), "number", "a call at RR64")
+    println("PASS")
+  end
+
+end
