@@ -137,6 +137,20 @@ public final class ApiMaker extends NodeDepthFirstVisitor<Option<Node>> {
             return named(t, t.getName(), t.getArgs());
         }
 
+        /* A bound's alias that stands for no trait type stays: the checker refuses it. */
+        @Override
+        public List<BaseType> recurOnListOfBaseType(List<BaseType> that) {
+            List<BaseType> result = new ArrayList<BaseType>();
+            for ( BaseType t : that ) {
+                Node n = recur(t);
+                result.add(n instanceof BaseType ? (BaseType)n : t);
+            }
+            return result;
+        }
+
+        @Override
+        public Node forContract(Contract that) { return that; }
+
         private Type named(Type that, Id name, List<StaticArg> args) {
             Id own = imported.getOrDefault(name.getText(), name);
             TypeAlias a = aliases.get(own.getText());

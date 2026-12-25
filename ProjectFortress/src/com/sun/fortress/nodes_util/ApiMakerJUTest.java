@@ -97,12 +97,15 @@ public class ApiMakerJUTest extends TestCaseWrapper {
         write("AmHeld.fsi", "api AmHeld\ntrait Held end\nend\n");
         write("AmLib.fsi", "api AmLib\ntrait Far end\nend\n");
         write("AmShape.fsi", "api AmShape\nimport AmHeld.{Held => H}\nimport AmLib.{Far}\ntype Pair = (ZZ32, ZZ32)\ntype Two[\\T\\] = (T, T)\n" +
-            "byName(p: Pair): ZZ32\nbyType(p: (ZZ32, ZZ32)): ZZ32\nbyTwo(p: Two[\\Pair\\]): ZZ32\nbyImport(x: H): ZZ32\nbyFar(x: Far): ZZ32\nend\n");
+            "byName(p: Pair): ZZ32\nbyType(p: (ZZ32, ZZ32)): ZZ32\nbyTwo(p: Two[\\Pair\\]): ZZ32\nbyImport(x: H): ZZ32\nbyFar(x: Far): ZZ32\nbyBound[\\T extends H\\](x: T): ZZ32\nend\n");
         write("AmTypes.fss", "component AmTypes\nimport AmLib.{Far => F}\nexport { AmTypes, AmHeld, AmShape }\n" +
             "trait Held end\ntype Pair = (ZZ32, ZZ32)\ntype Two[\\T\\] = (T, T)\n" +
             "byName(p: (ZZ32, ZZ32)): ZZ32 = 1\nbyType(p: Pair): ZZ32 = 1\nbyTwo(p: ((ZZ32, ZZ32), (ZZ32, ZZ32))): ZZ32 = 1\n" +
-            "byImport(x: Held): ZZ32 = 1\nbyFar(x: F): ZZ32 = 1\nkept(p: Pair): ZZ32 = 1\nend\n");
+            "byImport(x: Held): ZZ32 = 1\nbyFar(x: F): ZZ32 = 1\nbyBound[\\T extends Held\\](x: T): ZZ32 = 1\nkept(p: Pair): ZZ32 = 1\nend\n");
         assertWritten("AmTypes", "api AmTypes import AmLib.Far => F import AmShape.Pair kept(p: Pair): ZZ32 end");
+        String source = write("AmBound.fss", "component AmBound\nexport { AmBound }\ntype Fn = ZZ32 -> ZZ32\nf[\\T extends Fn\\](x: T): ZZ32 = 1\nend\n");
+        String said = command("api", source);
+        assertTrue("the tool, at a bound that is no trait type: " + said, said.startsWith("0:"));
     }
 
     public void testAnExportedApiThatIsMissing() throws Throwable {
