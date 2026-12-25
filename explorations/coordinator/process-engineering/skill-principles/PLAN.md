@@ -104,3 +104,47 @@ A rewrite of a whole part lands only with the curator's yes to its exact words.
 
 - 23:0x UTC: the changes that the review by Fable asked for (sections 2, 4, 5 and 6), all of them but one: no price limit stops the run; the coordinator watches the spend.
 - 23:04 UTC: the curator approved the drafts 247 to 249 of the coordinator skill's `SKILL.md`, and wrote: "The rewrite should get to work on these as well." So every version of the test that has a skill has them in it, and the purposes behind them, among them "a launch is told by its purpose and its cost first", count among the purposes of the part, since the coordinator sends workers by them.
+
+## 8. Both skills, before any more testing
+
+The curator, on 25 December at 00:53 UTC: "I think if the budget gets tight, I would rather have both skill rewritten into the style I saw on the page, rather then have it all tested in scenarios. I'd risk it and judge it in practice. I'd budget allows, test and improve it as this skill working skill teaches." The style that he saw is `delegating.md` of this folder. Of its text he wrote at 00:49: "Rewritten skill text reads well to me."
+
+So the order of section 5 changes: all parts are written anew first, without cases of their own. The test of the pilot goes on beside it, and what it teaches goes to the writers if it comes in time. Cases for the other parts come later, if the budget allows.
+
+**What is written anew**
+
+| Skill | Files | Characters today |
+|---|---|---|
+| `coordinator` | `SKILL.md`, `batch.md`, `record.md`, `road.md`, `skill-rewrite.md`, `analysis.md`, `workbench.md` | 118,600 |
+| `fortress-repo` | `SKILL.md` and all parts but the two below | 243,500 |
+
+Not touched: `delegating.md`, which is there already; both `sources.md`, which get their new lines at the landing; `revival-changes.md`, which the orientation workflow keeps.
+
+**How.** Section 3's way, with a script beside each step (`skills_check.py`):
+
+1. **Readers,** one for each part or for small parts together, take today's text apart: what each rule is for, with the curator's words behind it, and the facts.
+   - For `coordinator`, a rules skill, the writer gets the purposes and the facts, and never opens the old text.
+   - In `fortress-repo`, most of the text is facts: how the system works, commands, paths, symptoms. They stay word for word. The reader makes a copy of the part from which the rules are taken out, with a mark where each stood. The writer never sees the old rules, only their purposes.
+   - Before the writer starts, one more reader holds the purposes of each skill against the old text, since the writer has nothing else.
+2. **One writer for each skill,** so that it has one voice and each thing one home.
+3. **Checkers** set old against new: which reader would now do the wrong thing, which fact is gone. **Cold readers** read the new text alone, as its reader does. No flag brings back a condition only because it was there, and none adds an exemption or a case.
+4. The writer mends. **One fresh reader** then reads the whole new skill for contradictions, doubles and pointers that lead nowhere, and the writer mends once more.
+5. **A page for each skill,** the new text whole, for the curator.
+
+File names stay. A heading that other files cite stays, or the script lists who cites it, for the landing. What only one kind of work needs may move out of `SKILL.md` of the coordinator skill, since that file is read at every boot.
+
+**Nothing lands in this run.** The new texts lie in `new/coordinator/` and `new/fortress-repo/` of this folder. For the landing, the run leaves: what each section rests on (for `sources.md`), the lines elsewhere that cite something that is gone, and the base commit. What changed in the skills on `main` since that commit is carried over by hand then.
+
+**What this can't show.** Nobody tests whether agents do better with the new text. A lost fact is likely to be found, since a script and a checker look for it. A purpose that is put wrongly is found by the curator, or in practice.
+
+**Cost, reckoned:** 41 agents, about 11.5M tokens written. The first half took 5.9M and 1.7 points of the week by the estimate of `workbench.py --week`, so about 3.4 points. With four agents at once about five hours; with eight about three.
+
+**Fable's review** (25 December, 01:02 UTC): "Right job", "start with these changes". Taken:
+
+- In `fortress-repo`, a condition that the tool, the tree or a decision of the curator's sets is a fact, and its loss is a fault of the first rank. The ban on conditions holds for rules of conduct.
+- One more reader over the purposes before each writer.
+- No mark for "a strong model knows this": of Fortress it knows almost nothing.
+- On the page of the coordinator skill, the sections that wait for his yes to their exact words come first in a list.
+- Whoever lands the text learns whether the lessons of the test came in time.
+
+Not taken, since it is so already: the base commit holds the drafts 247 to 249, and the list of cited headings covers the workflows and tools too. Its advice on eight agents at once and on telling the curator what this run, the test and the batch take of the week went to the coordinator.
