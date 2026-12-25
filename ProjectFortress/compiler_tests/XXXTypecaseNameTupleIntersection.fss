@@ -5,6 +5,7 @@ export Executable
 trait Named end
 trait Marked end
 object Both extends {Named, Marked} end
+object Odd extends UncheckedException end
 
 four(a: Named): ZZ32 =
   typecase a of
@@ -12,9 +13,18 @@ four(a: Named): ZZ32 =
     else => 0
   end
 
+beside(a: Named): ZZ32 = do
+  (q, n) = typecase a of
+      m: Marked => (m, 4)
+      else => throw Odd
+    end
+  n
+end
+
 run(): () = do
   println("REACHED")
   assert(four(Both), 4, "a tuple of a clause's variable at a trait beside the selector's")
+  assert(beside(Both), 4, "the same tuple as the clause's value, beside a throw")
   println("PASS")
 end
 
