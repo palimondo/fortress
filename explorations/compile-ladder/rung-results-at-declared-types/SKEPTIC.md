@@ -30,7 +30,7 @@ SkMore1, SkApi and SkSize first ran after the repairs:
 | a throw in a tuple; a clause's name of an intersection type in a tuple | SkBot1; SkInt1 to 4, SkIntArm | dies | the same: R-1707 (rung V's), R-559 |
 
 Where both paths ran, they printed the same lines. Walk stops at four: SkUserCoerce, SkUnionTuple and SkUnionB do not run to their end there, since it does not
-convert a user's type at a declared result (R-387), and it refuses SkOverGeneric at load (NEW-U-3, below).
+convert a user's type at a declared result (R-387), and it refuses SkOverGeneric at load (R-1767, below).
 
 ## The repairs
 
@@ -74,19 +74,19 @@ program holds a `throw`, a `label` or an `exit`: `compiler_tests` `OK (71 tests)
   edit of code, and the seven failures on the old code later; the passing run `u4` is after the last edit.
 - **Do the tests say what the specification says?** Yes. I opened each cited line; they hold what the report quotes.
 - **Is it where it belongs, and complete?** One function decides the cast at every place. The bridges of overridden methods cast
-  already. The clauses of a `typecase` are left, since the section forbids `forTypecase` (NEW-U-1). `(a: Shape, n: ZZ32) = typecase ...`
-  stops as NEW-U-1's row says.
+  already. The clauses of a `typecase` are left, since the section forbids `forTypecase` (R-1765). `(a: Shape, n: ZZ32) = typecase ...`
+  stops as R-1765's row says.
 - **Is it the smallest change, and does it slow anything?** Yes. The one cast in a loop of the library, in
   `RelationalPredicateCondition.cond`, is what correctness asks. The two JVM names are compared when a program is compiled only.
 - **Has a loud failure become a quiet value?** No. The `else` of a union's coercion casts its value, so a value of no
   constituent raises. A union with a numeral's own type, as an `if` of `(Disc, 1)` and `(Sq, 1)` at a parameter `(Shape, ZZ32)`, stopped
   the compile and now dies at its run, until rung T's checker gives those numerals a type.
-- **Is the record true?** With my corrections: the line numbers, the two repairs in F-640 and the new entry, NEW-U-2's second half.
+- **Is the record true?** With my corrections: the line numbers, the two repairs in F-640 and the new entry, R-1766's second half.
 - **Numbers.** The rung changes no checker. The points' tables are those of the worker's last commit of code, `e17ff3ab68`.
 
 ## A defect outside the rung
 
-Walk refuses at load a valid pair of generic declarations whose results are function types that name the type parameter: NEW-U-3,
+Walk refuses at load a valid pair of generic declarations whose results are function types that name the type parameter: R-1767,
 `tests/XXXReturnRuleArrowOfParameterWalk.fss`. `harness-one.sh` says 'OK Saw expected exception'; with `Object` in the results for one run,
 'Missing expected failure', red.
 
@@ -94,7 +94,7 @@ Walk refuses at load a valid pair of generic declarations whose results are func
 
 I compiled rung T's `Functionals.scala` and `Misc.scala`, at `1b96e80a37`, against this branch's classes, and ran programs with the two together.
 
-1. **One line of T's checker ends NEW-U-2.** `Functionals.oneType`, which exists on T's branch alone, asks that all types be one:
+1. **One line of T's checker ends R-1766.** `Functionals.oneType`, which exists on T's branch alone, asks that all types be one:
    `types.headOption.filter(t => types.forall(sameType(_, t)))`. With
 
        /** The one of the types that holds them all; None where none does. */
@@ -103,7 +103,7 @@ I compiled rung T's `Functionals.scala` and `Misc.scala`, at `1b96e80a37`, again
    `XXXTupleBranchesWiderBesideNumeral` prints PASS on both libraries, and so does `programs/PairSameNumeralHeld.fss`; T's three compiled tests
    and its one-library test still print PASS, and so do `TupleBranchesWiderElement` and `TypecaseClauseCoercedCompiled`. Settled by `if.tex`, "If
    Expressions": the union of `(Disc, ZZ32)` and `(Shape, ZZ32)` is the second. It needs this rung's cast of each arm, so neither branch
-   can hold it alone. Then the test becomes plain, and NEW-U-2 closes. Without the line, both stay as the record has them.
+   can hold it alone. Then the test becomes plain, and R-1766 closes. Without the line, both stay as the record has them.
 2. **`programs/PairsOfNumeralsDeclared.fss`** (U, T): here it dies with ClassCastException; with T's checker it prints `disc1`, `sq2`, `1234`,
    `1233000000000`, `PASS`.
 3. **`programs/ThrowInPairOfBranch.fss`** (U, V): here 'subtypeCompareTo(... BottomType ...) is not implemented!', R-1707; with V's `NodeComparator` it

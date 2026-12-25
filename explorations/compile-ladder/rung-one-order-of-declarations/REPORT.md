@@ -1,6 +1,6 @@
 # Rung O: one order of declarations, and the run time's tables by the library in use
 
-Climb batch 45, rung O, on 4b11603bae. Row 1739 closes, two new rows, NEW-O-1 and NEW-O-2, open and close here, and a third, NEW-O-3, opens. No class file of either library changed.
+Climb batch 45, rung O, on 4b11603bae. Row 1739 closes, two new rows, R-1758 and R-1759, open and close here, and a third, R-1760, opens. No class file of either library changed.
 
 ## 1. One order of declarations
 
@@ -67,7 +67,7 @@ Two earlier runs of the first failed another way, since the test did not set the
 - on the prelude, a component `FlatString` with its `object FlatString` as a static argument (R-1739);
 - on the one library, a component `CompilerBuiltin` with an `object JavaString`. No row named this direction.
 
-A second table had the same fault: `LANGUAGE_TRAITS` in `nativeHelpers/stringOps.java`, by which the compiled default `asString` names the one library's string objects `String` and its ratio `QQ`. On the prelude, the program's own `FlatString` printed as `String` (NEW-O-2).
+A second table had the same fault: `LANGUAGE_TRAITS` in `nativeHelpers/stringOps.java`, by which the compiled default `asString` names the one library's string objects `String` and its ratio `QQ`. On the prelude, the program's own `FlatString` printed as `String` (R-1759).
 
 **Changed.** Each table enters the rows of the library that `ProjectProperties.compiledPathUsesOneLibrary` names (`runtimeSystem/Naming.java:344`, `nativeHelpers/stringOps.java:108`). `NamingCzar` and `LibraryNames` read the same flag, by way of `WellKnownNames`, and `bin/fortress_classpath` puts the second set of classes first by the same rule. Of the way that the section names, the class path, the flag is the one that a class of the first set can read.
 
@@ -145,10 +145,10 @@ None reached: no class file of either library changed.
 
 ## Defects
 
-- NEW-O-1 and NEW-O-2, repaired here with their tests.
+- R-1758 and R-1759, repaired here with their tests.
 - `ProjectFortress/test_library/oddJuxtComp.fss:15` declares `trait T excludes { HasRank, String, AnyMultiplicativeRing }`, and its api, `oddJuxtComp.fsi:14`, `excludes {HasRank, String}`. So `fortress link tests/oddJuxt.fss` on the one library is refused, 'due to different excludes clauses for traits', on the base too. The refusal is right. The gate compiles `oddJuxt` and does not link it. Not repaired: the fault is in the test's own files, and they are not this rung's.
 - What prints errors still orders by whole paths, and nothing else does: `StaticError.compareTo`, the errors of a compile; `MultiSpan.toString`, the places of one error; and `ExportChecker`'s `comp` and `bySpan`, the declarations and the aliases of one api that a component leaves out or defines otherwise. Each path stands in the text that it orders, so they stay.
-- NEW-O-3, found by the skeptic: the compiled checker refuses as ambiguous a dotted call that an `override` and the method of an imported trait that it overrides both take. Not repaired: it is what decides which declaration a call names, which this rung must not touch. `compiler_tests/XXXOverrideOfImportedTrait.test` holds it.
+- R-1760, found by the skeptic: the compiled checker refuses as ambiguous a dotted call that an `override` and the method of an imported trait that it overrides both take. Not repaired: it is what decides which declaration a call names, which this rung must not touch. `compiler_tests/XXXOverrideOfImportedTrait.test` holds it.
 
 ## Sentences of the specification made false
 

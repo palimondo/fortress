@@ -12,7 +12,7 @@ The name of a compiled class holds its static arguments as text, `C$Maybe⟦T⟧
 | `7a253923e7` | patch 2: ten places in `CodeGen`, `OverloadSet`, `VarCodeGen` |
 | `9a79ebe08e` | patch 3: R-1630, R-1636, the probe's D-3, with their three tests |
 | `cfda1b526a` | patch 4: `tools/link-check/LinkCheck.java` reads names through `CompiledName` |
-| `6d5963a1da` | three expected failures, for the rows `NEW-N-1` to `NEW-N-3` |
+| `6d5963a1da` | three expected failures, for the rows `R-1749` to `R-1750` |
 | `0ab40040f1` | the additions to the patches, below |
 | `c65e790d0d`, `362ea7939a`, `e7165045bc` and the commit after them | the skeptic's repairs: section 9 |
 
@@ -142,15 +142,15 @@ Of the revival's own, `MethodInstantiater.isSizeLiteral`, `LinkCheck.arguments` 
 ## 7. Decisions
 
 - *The method case and the header.* Section 1. The way not taken: the patches to the letter.
-- *Two of the three new defects are recorded, not repaired.* The section asks for a row for `NEW-N-1`, and `NEW-N-3`'s repair would change the spelling of `Op❮/❯`, which the section forbids. Each has an expected failure. The worker recorded `NEW-N-2` too, which the section does not ask to repair; it is R-1630's fault at the class of a static member, so the skeptic repaired it (section 9).
+- *Two of the three new defects are recorded, not repaired.* The section asks for a row for `R-1749`, and `R-1750`'s repair would change the spelling of `Op❮/❯`, which the section forbids. Each has an expected failure. The worker recorded `NEW-N-2` too, which the section does not ask to repair; it is R-1630's fault at the class of a static member, so the skeptic repaired it (section 9).
 - *The three counters of `CodeGen` stay* (`coveredApiCallTarget`, `forwardToMember`, `forwardToPrincipal`), as the section says.
 - *No measurement of time.* The probe has one, with no difference; `CompiledName` reads in the loader and the code generator, not in a hot loop.
 
 ## 8. Defects found
 
-- `NEW-N-1`, the probe's D-4: `compiler_tests/XXXOprBoundInSet`.
+- `R-1749`, the probe's D-4: `compiler_tests/XXXOprBoundInSet`.
 - `NEW-N-2`: a call in a generic function whose static parameter has its component's name. It is R-1630's twin for the class of a call, and on the base too (`old-fortress.sh`, 'NoClassDefFoundError: 3'). Repaired in `362ea7939a`, so it needs no row: `compiler_tests/ComponentNamedAsStaticParameter`, which was `XXXComponentNamedAsStaticParameter`; the plain test holds the link too.
-- `NEW-N-3`: an object at an operator argument with two slashes together, `compiler_tests/XXXSlashesInOprArgument`. It is R-1636's twin for an argument, and on the base too.
+- `R-1750`: an object at an operator argument with two slashes together, `compiler_tests/XXXSlashesInOprArgument`. It is R-1636's twin for an argument, and on the base too.
 - The probe's D-1 is a second route of R-365; it still dies here, 'VerifyError: Bad return type'. The probe's D-2 and D-5, a Java `Signature` escaped as a Fortress name and a local variable's name escaped twice, are as they were; no Fortress program shows them.
 
 The three expected failures through the harness, before the skeptic's repairs: `OK (5 tests)`, 'Saw expected failure' for the two runs, 'OK Saw expected exception' for the compile. The first of them, `XXXComponentNamedAsStaticParameter`, with its static parameter renamed `k` for one run, was red: 'Did not see expected failure'. Walk runs all three.

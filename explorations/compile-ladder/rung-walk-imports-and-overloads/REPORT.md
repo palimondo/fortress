@@ -102,14 +102,14 @@ Programs of one kind are newly refused under walk: an object that defines an inh
 
 ## 5. Defects found
 
-- NEW-L-1: compiled, a function called by its import's alias dies (`compiler_tests/XXXImportAliasFunction.test`).
-- NEW-L-2: the checker accepts the object that walk now refuses, and a call dies, `AbstractMethodError` (`compiler_tests/XXXAbstractFunctionalTwoByPair.test`).
-- NEW-L-3: both paths refuse a type by its alias where the library has the type's own name (`tests/XXXImportAliasBesideLibrarysTypeWalk.fss`).
-- NEW-L-4: both paths refuse a type imported by name beside another api, imported on demand, that has one of its name (`tests/XXXImportedTypeByNameHidesOnDemandWalk.fss`).
+- R-1775: compiled, a function called by its import's alias dies (`compiler_tests/XXXImportAliasFunction.test`).
+- R-1776: the checker accepts the object that walk now refuses, and a call dies, `AbstractMethodError` (`compiler_tests/XXXAbstractFunctionalTwoByPair.test`).
+- R-1777: both paths refuse a type by its alias where the library has the type's own name (`tests/XXXImportAliasBesideLibrarysTypeWalk.fss`).
+- R-1778: both paths refuse a type imported by name beside another api, imported on demand, that has one of its name (`tests/XXXImportedTypeByNameHidesOnDemandWalk.fss`).
 - R-1181 is narrower than it says: aliases of types and objects bind, those of variables and operators do not (`tests/XXXImportAliasOperatorWalk.fss`).
 - `tests/XXXImportLocalCollision.fss` and `tests/XXXImportImportCollision2.fss`, two of the team's, tested nothing: each named its component without the `XXX`, so it failed with 'Component/API names must match their enclosing file names'. The first has its file's name now (`component ImportLocalCollision` became `component XXXImportLocalCollision`) and fails as R-1659 says, a component's own `U` beside an imported one. The second is as it was: its `import TestImports2.T` is no import of a name.
 
-NEW-L-1 to NEW-L-4 lie in name binding, the checker and the code generator, outside this rung.
+R-1775 to R-1778 lie in name binding, the checker and the code generator, outside this rung.
 
 ## 6. Decisions
 

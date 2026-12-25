@@ -90,7 +90,7 @@ The promoted tests: `NumeralTupleUnlikeDefaults`, `NumeralTupleJoinAtTypeParamet
 - an element over a conditional of two objects that share a second trait: `q: (Solid, ZZ32) =>` over `(if b then Cube else Ball end, 3)`, where both objects extend `Named` too;
 - an element at a type above the one trait that a conditional's objects share: `q: (Object, ZZ32) =>` over `(if b then Sq else Ci end, 3)`, where both extend `Shape`. The element could have the type `Shape`; the code generator holds the name at the clause's type (`CodeGen.clauseNameType`), so the program then compiled and died, 'IncompatibleClassChangeError'.
 
-The section says to take the clause's element in the second. That would refuse a program that runs today: `nameOf(q)` for `nameOf(p: (Named, ZZ32))` (`programs/NameAtSecondTrait.fss` prints 6 on the base). So the clause's type is taken only where each trait that the objects share lies above it, and the rest keeps the intersection. `XXXTypecaseTupleNameTwoTraits` is the expected failure of the three forms, NEW-T-1. `TypecaseTupleNameOverUnion` holds the call that still runs.
+The section says to take the clause's element in the second. That would refuse a program that runs today: `nameOf(q)` for `nameOf(p: (Named, ZZ32))` (`programs/NameAtSecondTrait.fss` prints 6 on the base). So the clause's type is taken only where each trait that the objects share lies above it, and the rest keeps the intersection. `XXXTypecaseTupleNameTwoTraits` is the expected failure of the three forms, R-1768. `TypecaseTupleNameOverUnion` holds the call that still runs.
 
 The intersection of the elements in a tuple was tried first: the test then compiled and died, 'IncompatibleClassChangeError', and so did the program above.
 
@@ -109,10 +109,10 @@ Reading each position by itself is the batch's decision (its record, section 6, 
 
 ## 6. Defects
 
-- NEW-T-1, `compiler_tests/XXXTypecaseTupleNameTwoTraits.test`, above. The harness was shown to work: as it is, "Saw expected failure"; with the elements named in the pattern for one run, red, "Saw wrong failure. compile".
-- NEW-T-2, `compiler_tests/XXXNumeralJoinAtOverloadedFunction.test`: an if of numerals, or of pairs of them, as the argument of an overloaded function whose declarations take it only by coercion, is refused, 'Ambiguous call'. So on the base ('Ambiguous coercion in call' for the pairs).
-- NEW-T-3, `tests/XXXGenericNestedPairConvertsWalk.fss`: under walk, no element of a pair in a pair converts at a generic function's parameter. So on the base.
-- NEW-T-4, `tests/XXXNumeralPairsAtTypeParameterWalk.fss`: under walk, pairs at one type parameter meet only where one of them holds the widest numeral of each position. So on the base.
+- R-1768, `compiler_tests/XXXTypecaseTupleNameTwoTraits.test`, above. The harness was shown to work: as it is, "Saw expected failure"; with the elements named in the pattern for one run, red, "Saw wrong failure. compile".
+- R-1769, `compiler_tests/XXXNumeralJoinAtOverloadedFunction.test`: an if of numerals, or of pairs of them, as the argument of an overloaded function whose declarations take it only by coercion, is refused, 'Ambiguous call'. So on the base ('Ambiguous coercion in call' for the pairs).
+- R-1770, `tests/XXXGenericNestedPairConvertsWalk.fss`: under walk, no element of a pair in a pair converts at a generic function's parameter. So on the base.
+- R-1771, `tests/XXXNumeralPairsAtTypeParameterWalk.fss`: under walk, pairs at one type parameter meet only where one of them holds the widest numeral of each position. So on the base.
 - A pair that holds a conditional of three objects dies when it is made, 'NoSuchMethodError: Union$RTTIc.factory'; so on the base. It is the gap of R-1472, whose row gets a note.
 - A folded quotient at a position of numerals, `(1, 2)` beside `(1/3, 4)` against the one library, is refused where names are bound to it; walk binds the `QQ` 1. The checker takes the quotient for a value of type `QQ`, which is R-1452; a note for the row.
 - R-322 is wider than its claim: a `label` block as the first argument fails verification too where the call is of a generic function, whose closure stands on the stack first (`programs/LabelFirstArgument.fss`, 'Current frame's stack size doesn't match stackmap', on the base). A note for the row.

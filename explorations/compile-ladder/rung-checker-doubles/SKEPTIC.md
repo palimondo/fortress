@@ -44,13 +44,13 @@ The six refused programs of these that ask most, `SkScopeBad`, `SkCondBad`, `SkC
 
 ## 3. Findings, and what I did
 
-1. **The report and NEW-D-2 said that a function under the coercion's clause is accepted. With the coercion's parameter it is refused too.** The worker's own run had shown it: `f[\U\](x: Tag[\U\]) where [\nat n\] { U extends {X[\n\]}, n >= 1 }` at a `Tag[\O\]`, 'is not applicable to an argument of type Tag[\O\]'; the program was then changed to `x: U`, and the report did not say so. So the expected failure held two defects, and would have stayed green after the repair of the one that it names. The test's coercion now takes a `U`, where the function is accepted, and the other defect has its own row and test, NEW-D-4, `XXXSizeFixedThroughBound`. 471808c14d.
-2. **NEW-D-1 had no gated test**, though the specification settles it. A valid program shows it: beside a second type that takes any `Tag`, `take(Tag[\Octet\](5))` is refused, 'Ambiguous coercion in call to function take'; with the constraint written as the parameter's bound it prints PASS. `XXXCoercionWhereBoundCondition`. 471808c14d.
+1. **The report and R-1753 said that a function under the coercion's clause is accepted. With the coercion's parameter it is refused too.** The worker's own run had shown it: `f[\U\](x: Tag[\U\]) where [\nat n\] { U extends {X[\n\]}, n >= 1 }` at a `Tag[\O\]`, 'is not applicable to an argument of type Tag[\O\]'; the program was then changed to `x: U`, and the report did not say so. So the expected failure held two defects, and would have stayed green after the repair of the one that it names. The test's coercion now takes a `U`, where the function is accepted, and the other defect has its own row and test, R-1755, `XXXSizeFixedThroughBound`. 471808c14d.
+2. **R-1752 had no gated test**, though the specification settles it. A valid program shows it: beside a second type that takes any `Tag`, `take(Tag[\Octet\](5))` is refused, 'Ambiguous coercion in call to function take'; with the constraint written as the parameter's bound it prints PASS. `XXXCoercionWhereBoundCondition`. 471808c14d.
 3. **The report said that of two parameters of one name the inner one counts, in both askers.** `new Sizes().bind(n = 3).bind(n = m)` answers `n <= 4` with MET: where the inner size is open, the outer one's numeral decides, as in the old `unmetCondition`. No program reaches it: the front end refuses the second name, also for a variable of a coercion's own `where` clause, 'Type b is already declared.' (`SkShadow`). I corrected the sentence and left the code. 153c864d7b.
 4. **Three more defects met by my programs, each on the base alike**, none of this rung's making. 5fcfeccdc8.
-   - NEW-D-3: a numeral at a number type whose size is a static parameter of the code around dies compiled, 'NoClassDefFoundError: b$RTTIc'. `XXXNumeralAtSizeParameter`.
-   - NEW-D-5: a function whose parameter type names a `where`-clause variable is refused where the clause holds no trait constraint. `XXXWhereVariableInParameterType`.
-   - NEW-D-6: walk runs a call whose size condition names a `where`-clause variable and is false. `tests/XXXSizeConditionWhereVariableWalk`.
+   - R-1754: a numeral at a number type whose size is a static parameter of the code around dies compiled, 'NoClassDefFoundError: b$RTTIc'. `XXXNumeralAtSizeParameter`.
+   - R-1756: a function whose parameter type names a `where`-clause variable is refused where the clause holds no trait constraint. `XXXWhereVariableInParameterType`.
+   - R-1757: walk runs a call whose size condition names a `where`-clause variable and is false. `tests/XXXSizeConditionWhereVariableWalk`.
 
 The tests of findings 1, 2 and 4, on the rung and on the base through `old-fortress.sh`:
 

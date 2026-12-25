@@ -8,7 +8,7 @@ All four steps are in, each a commit of its own. Lines are cited at `941c0e6121`
 | 2, the order of the types in a clause | R-1733 | `8f7eaf8cf0` |
 | 3, a compound api whose declarations name its types | R-1734 | `0cbf314d3f` |
 | 4, an untyped parameter beside an array type | R-1658 | `f7b8f761f7` |
-| a defect found, its expected failure | NEW-X-1 | `941c0e6121` |
+| a defect found, its expected failure | R-1772 | `941c0e6121` |
 
 ## Step 1: a mutable field for the api's settable one
 
@@ -142,7 +142,7 @@ No decision of the curator covers these; each follows the cited passage, or the 
 - R-1702, R-1733, R-1734 and R-1658 are repaired, by the tests above.
 - Repaired with them, without rows of their own: walk's 'Missing api name' at a component of a compound api (`CompoundApiOwnTypeWalk`), and the api names compared up to the shorter (`XXXExportOwnTypeOfTwo`).
 - The skeptic found four more, repaired after this report in `aec0c63cd0`, `7368370f91` and `7eb16bc138`: a client's call of a dotted generic method whose bounds the component lists in another order than its api died, `NoSuchMethodError`; a getter or a setter without its types stopped the compiler, `None.get`, where the api has a field, and a setter took the getter's types where the api has both; a function or a method of the name of an api's variable or field stopped it too; and a trait's `(first, last): (ZZ32, ZZ32)` was refused for the api's two fields. `SKEPTIC.md` has them.
-- NEW-X-1: a component's field does not satisfy an api's explicit `getter x()` and `setter x(v)`, the mirror of step 1. Test: `XXXExportAccessorsByField`.
+- R-1772: a component's field does not satisfy an api's explicit `getter x()` and `setter x(v)`, the mirror of step 1. Test: `XXXExportAccessorsByField`.
 - Not repaired, and known: a component that has not the name of an api that it exports dies at its own run where it names a type of the api, `NoClassDefFoundError: SimpA$Held`, on the base with a simple api, and now with a compound one, which the check refused before (R-320). An object's value parameter `var x` does not satisfy the api's `settable x`: it is part of the header, which must be the same (R-844 is the row on `var` there).
 
 ## Sentences of the specification made false
@@ -151,4 +151,4 @@ None. `grep -rn '1702\|1733\|1734\|1658' Specification --include=*.tex` prints n
 
 ## For FACTS, the ledger, the revival's changes
 
-`record.md`: F-282, F-612 and F-643 as they now stand, one new fact, the four closes, NEW-X-1.
+`record.md`: F-282, F-612 and F-643 as they now stand, one new fact, the four closes, R-1772.

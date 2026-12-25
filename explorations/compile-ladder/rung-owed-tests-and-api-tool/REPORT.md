@@ -102,12 +102,12 @@ The two of step 1, both corrected (above). I know of no other: `grep -rn 'apitoo
 
 Of the 2,439 written apis, `fortress parse` refuses 79, and 78 since the skeptic's repair of the printer. The old tool wrote the same declarations, so none is new. Rows in `record.md`:
 
-- NEW-F-1: the tool dies at a dimension, unit, property or test declaration.
-- NEW-F-2: the printer has no case for a type alias in a where clause and for a boolean literal in a contract.
-- NEW-F-3: the printer writes enclosing, subscripting and postfix operators, and an operator in an import's except list, in forms that the parser refuses.
-- NEW-F-4: the tool copies `var` on an object's value parameter.
-- NEW-F-5 to NEW-F-8, found by the skeptic: the written api loses a variable's mutability, a static parameter's variance, an import's `java` and a tuple's parentheses.
-- NEW-F-9 and NEW-F-10, found by the skeptic, each with an expected failure: the checker stops at an api's contract that applies a function, and a generic method beside a varargs one of its name dies compiled.
+- R-1783: the tool dies at a dimension, unit, property or test declaration.
+- R-1784: the printer has no case for a type alias in a where clause and for a boolean literal in a contract.
+- R-1785: the printer writes enclosing, subscripting and postfix operators, and an operator in an import's except list, in forms that the parser refuses.
+- R-1786: the tool copies `var` on an object's value parameter.
+- R-1787 to R-1790, found by the skeptic: the written api loses a variable's mutability, a static parameter's variance, an import's `java` and a tuple's parentheses.
+- R-1791 and R-1792, found by the skeptic, each with an expected failure: the checker stops at an api's contract that applies a function, and a generic method beside a varargs one of its name dies compiled.
 
 The type alias at top level is repaired and asserted in `ApiMakerJUTest`.
 

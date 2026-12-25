@@ -39,7 +39,7 @@ and on the repaired code `OK (2 tests)`. It passes under walk. The programs abov
 ## 2. The corrections
 
 - `a781e789bc`: three cases that the rung mends and no test held, each dead on the base. A generic method whose own type parameter is `()` (`ClassCastException`), a coercion `coerce(v: ())` that reads `v` (`NoClassDefFoundError`), and a throw in a tuple whose elements run as tasks (the compile stopped).
-- `3cd38b08b3`: a defect that stood before the rung and was on no row. Compiled against the one library, a dotted method with a static parameter of its own and a varargs parameter dies at its call, `ClassCastException`. `one_library_tests/XXXOneLibraryVarargsGenericMethod` records it, NEW-V-3 in `record.md`. The harness reports the expected failure, and red where the method loses its static parameter for one run (`Failed to satisfy run_err_contains`). Its repair lies in the evaluators of arguments, which this batch leaves alone.
+- `3cd38b08b3`: a defect that stood before the rung and was on no row. Compiled against the one library, a dotted method with a static parameter of its own and a varargs parameter dies at its call, `ClassCastException`. `one_library_tests/XXXOneLibraryVarargsGenericMethod` records it, R-1764 in `record.md`. The harness reports the expected failure, and red where the method loses its static parameter for one run (`Failed to satisfy run_err_contains`). Its repair lies in the evaluators of arguments, which this batch leaves alone.
 - `6a8e18b5f9`, and the commit of this file: two line numbers in the report, the changed sentence of F-561, the row, and a note to R-1647.
 
 ## 3. What I attacked and could not break
@@ -64,7 +64,7 @@ The programs with tasks ran at `FORTRESS_THREADS=1` and `=4`, with one answer.
 - **Do the tests say what the specification says?** Yes. Walk and the checker accept each.
 - **Smallest, and no slower?** Yes. The void value costs two instructions in a body that does not read it, as the tuple's variable does.
 - **A loud failure become a quiet value?** One, section 1. Mended.
-- **Is the record true?** Two line numbers were off by a few lines. The decision not to collect an `opr` parameter in a captured type stands: the template writes each parameter's kind as a type (`CodeGen.java:5073`), and NEW-V-2 has its expected failure.
+- **Is the record true?** Two line numbers were off by a few lines. The decision not to collect an `opr` parameter in a captured type stands: the template writes each parameter's kind as a type (`CodeGen.java:5073`), and R-1763 has its expected failure.
 - **The checker's count:** the rung does not edit the checker.
 
 ## 5. Runs after my last edit of code

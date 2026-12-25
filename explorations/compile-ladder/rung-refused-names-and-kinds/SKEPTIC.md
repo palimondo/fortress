@@ -46,7 +46,7 @@ The same for a field, a getter, a setter or a dotted method of the name, whether
 
 ## Defects seen beside the rung
 
-- **NEW-Q-2:** an object with two parameters named `_` is taken by neither path, on the base as on the rung (`record.md`).
+- **R-1774:** an object with two parameters named `_` is taken by neither path, on the base as on the rung (`record.md`).
 - The name of a coercion in the refusal of a modifier is the internal one, 'function or method coerce?F'. The place is right. Left.
 
 ## After the repairs
@@ -54,4 +54,4 @@ The same for a field, a getter, a setter or a dotted method of the name, whether
 - `harness-one.sh` on `MemberNamedAsSizeParameterRefused`, `GetterNamedNakedRefusedWalk`, `NakedTraitFieldRefusedWalk`, `GetterNameInObjectExpressionWalk`, `SizeConditionsWalk` and `whereTest`: "OK (6 tests)". The run before it, whose one red was the new test's own column numbers, holds `GetterNameBesideLocalWalk`, `TraitFieldThroughReceiverWalk`, `TwoParametersOfOneNameRefused`, `SizeParameterAsTypeRefused`, `UnderscoreParametersWalk`, `DottedMethodShadowsField`, `DottedMethodScopeInheritance`, `NatOpenWalk`, `HiddenFieldBesideFunctionalMethod` and `TypeAliasDeclaredTwiceRefused` green on the same code.
 - The five refusals of step 7's list, compiled with `FORTRESS_LIBRARY=one`: each output satisfies its test's key.
 - `ONE_JVM=1 junit.sh s2 ProjectFortress/compiler_tests` on the variance tests, `XXX6x`, `XXX6z`, `ExplicitGetterOfField`, `XXXAccessorTypeNotFieldType`, `AccessorTypeWhereBound`, `AbstractFieldDefined`, `DottedMethodShadowsVariable`, `XXXFieldInitializerShadowedNameRefused`, `BoolStaticArgMethodWrittenLink`, `NatOpenRun` and `ComprisesWhereMemberCompiled`: "OK (19 tests)".
-- `ant testOnly -DtestPattern=MethodSizeJUTest`: "BUILD SUCCESSFUL". `FORTRESS_LIBRARY=one fortress typecheck MicroGptApl.fss`, since the sweep's command stops on it (NEW-Q-1): exit 0.
+- `ant testOnly -DtestPattern=MethodSizeJUTest`: "BUILD SUCCESSFUL". `FORTRESS_LIBRARY=one fortress typecheck MicroGptApl.fss`, since the sweep's command stops on it (R-1773): exit 0.

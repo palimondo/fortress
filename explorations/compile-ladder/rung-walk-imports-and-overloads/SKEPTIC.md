@@ -13,7 +13,7 @@ Each program ran under walk on the rung's build and compiled on the one library 
     walk: 7 7 / 8 8 / 5 5 / true true / 77 77 / 2 2.0 / A A / B B / 3 3 / A hue A hue / meth meth     compiled: the same
     walk: own maybe (three times) / nothing nothing / just 3 just 3 / other other                     compiled: the same
 
-Two programs that call a function by an alias run under walk alone, as NEW-L-1 says, and one that also writes an array literal does not compile.
+Two programs that call a function by an alias run under walk alone, as R-1775 says, and one that also writes an array literal does not compile.
 
 **A field that holds a function.** A value parameter and a field of the body, written, unwritten, mutable and assigned in an `atomic` block, generic, over a pair, and one that holds a constructor; applied under a superscript, twice, three items in a row, by `self.h`, in a loose juxtaposition, in a function expression, a local function, a loop, a `typecase`, a `try` and a reduction; a string, a number, `n()` and `n(1, 2)` where the field holds a number; a field that defines an inherited abstract field or getter; a method of an object expression of the name of a field around it. Walk and the compiled path agree on each, the two refusals included, but for two programs that the compiled path does not take: the one with mutable fields in an `atomic` block, whose field `c = Box` for a generic object `Box` is a static error (R-1021), and the object expression (R-375). Walk's answers there are right by the text. A field and a method of one name, which the new set `arrows` could confuse, is refused by the phase that both paths share ('Getter/setter declarations should not be overloaded with method declarations').
 
@@ -26,7 +26,7 @@ Two programs that call a function by an alias run under walk alone, as NEW-L-1 s
 ## The questions
 
 - **Did the test come first?** Yes. The transcript holds each `Expected failure:` line that the report quotes, the hang with its stack dump at 16:42, before the first edit of the loader at 16:47, and 'OK (287 tests)' at 18:15, after the last build at 17:58.
-- **Does each test say what the specification says?** Yes. NEW-L-4's message I saw on both paths: the worker's own compiled run of it had ended at its time limit.
+- **Does each test say what the specification says?** Yes. R-1778's message I saw on both paths: the worker's own compiled run of it had ended at its time limit.
 - **Is it where it belongs, and complete?** Yes. The reading of a name by its api is what the team's `TODO` asked for. The gaps beside it are below.
 - **The smallest change?** Yes. The large hunk in `DesugarerVisitor.accumulateTraitsAndMethods` is one level of indentation less, after the test `true || !hasApi`.
 - **Does it slow anything?** No: one table of the apis' declarations, made once for a program.
@@ -43,14 +43,14 @@ Two programs that call a function by an alias run under walk alone, as NEW-L-1 s
 
 After it, `harness-one.sh` over the rung's tests, those of `tests/` that juxtapose a value in parentheses or name juxtaposition, and five programs of mine: 'OK (51 tests)'. Compiled, the test runs clean.
 
-**2. An import that gives a function an alias still binds the function's own name**, on both paths, so a unit's own function of that name clashes with it. In name binding, as NEW-L-3 is for types. Row NEW-L-5, `tests/XXXImportAliasBesideOwnFunctionWalk.fss`. The base answered the same.
+**2. An import that gives a function an alias still binds the function's own name**, on both paths, so a unit's own function of that name clashes with it. In name binding, as R-1777 is for types. Row R-1779, `tests/XXXImportAliasBesideOwnFunctionWalk.fss`. The base answered the same.
 
-**3. Walk reads no tuple parameter element by element where it looks for a covering declaration.** Two valid programs that compile and run are refused at load: overloads that a third covers (NEW-L-6, `tests/XXXPairParameterOverlapCoveredWalk.fss`), and bodies that together define an abstract method (NEW-L-7, `tests/XXXAbstractPairCoveredByPartsWalk.fss`). The base refused both.
+**3. Walk reads no tuple parameter element by element where it looks for a covering declaration.** Two valid programs that compile and run are refused at load: overloads that a third covers (R-1780, `tests/XXXPairParameterOverlapCoveredWalk.fss`), and bodies that together define an abstract method (R-1781, `tests/XXXAbstractPairCoveredByPartsWalk.fss`). The base refused both.
 
 **4. `tests/XXXImportLocalCollision.fss`, one of the team's, tested nothing**, as the worker saw: its component lacked the `XXX`. I gave it its file's name. It now fails as it was meant to, 'Type name may refer to', and R-1659, which had no reproducer, can name it.
 
 Findings 2 to 4 are in 939b4e3240, with the row texts in `record.md`.
 
-**5. Compiled, an overloaded generic function as a value at a written static argument dies** where two of its declarations take the argument, 'Unable to read serialized data'. Outside the rung, which changes no compiled path; row NEW-L-8 and `compiler_tests/XXXGenericOverloadedValueAtWritten.test`, whose run on the base's compiler ends 'Saw expected failure (Exit code != 0)', 'OK (2 tests)' with its link.
+**5. Compiled, an overloaded generic function as a value at a written static argument dies** where two of its declarations take the argument, 'Unable to read serialized data'. Outside the rung, which changes no compiled path; row R-1782 and `compiler_tests/XXXGenericOverloadedValueAtWritten.test`, whose run on the base's compiler ends 'Saw expected failure (Exit code != 0)', 'OK (2 tests)' with its link.
 
 Neither the checker count nor the distance was run: no change reaches the compiled path.

@@ -178,7 +178,7 @@ of their own.
 - **A captured type that names an `opr` or a `bool` parameter is not mended.** The section asks for "each static parameter that the
   captured type names". The template's data give each parameter's kind, the class loader puts an `opr` argument in by its kind, and
   the code generator writes every kind as a type there (`CodeGen.java:5073`). So the free parameters would have to carry kinds: a
-  piece of its own. A value whose type has a `bool` argument does not run at all yet (R-763). Recorded as NEW-V-2.
+  piece of its own. A value whose type has a `bool` argument does not run at all yet (R-763). Recorded as R-1763.
 
 ## 6. Defects found
 
@@ -187,11 +187,11 @@ of their own.
 - **The constructor of an object without value parameters died where a field's initialiser binds a local variable,** compiled.
   Mended, `compiler_tests/FieldInitializerLocalCompiled`. The ledger held no row.
 - **An object with a `var` field of type `()` does not load,** on both paths: its getter and its setter have the same parameters.
-  `compiler_tests/XXXVoidVarFieldCompiled`, NEW-V-1. The getters and setters of `DesugaringVisitor` are not this batch's to
+  `compiler_tests/XXXVoidVarFieldCompiled`, R-1762. The getters and setters of `DesugaringVisitor` are not this batch's to
   change. The harness reports the expected failure, and red where the field is immutable for one run
   (`Failed to satisfy run_out_does_not_contain; expected REACHED`).
 - **A closure over a value whose type names an `opr` parameter dies,** compiled: `compiler_tests/XXXOprParameterCapturedCompiled`,
-  NEW-V-2.
+  R-1763.
 - **Under walk, a call of a function generic in an `opr` parameter stops,** 'Unification error: ... param 1 (x:Tagged[\OPA\]) got arg
   Tagged[\+\]', also with the argument written: the cause that R-1367 names, whose claim speaks of a dispatched call only. A note.
 

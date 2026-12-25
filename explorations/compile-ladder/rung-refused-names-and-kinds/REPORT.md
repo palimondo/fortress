@@ -108,7 +108,7 @@ Nobody, but the tests of the rules. `fortress disambiguate`, in one JVM, went ov
 - `Library/Avl.fss`, 25 places, and `not_passing_yet/getterUsedNotApplied.fss`, one: the base refuses both at the same places, 'Variable key is not defined.'; only the words change. No program and no test imports `Avl`. Left alone.
 - `compiler_tests/Compiled6.x.fss` and `Compiled6.z.fss`: section 1.
 
-`MicroGptApl.fss` was checked with `fortress typecheck`, which accepts it, since `disambiguate` stops on it (NEW-Q-1 below). The sweep covers inherited getters from other files, which the planner's text search did not. Its limit: a file that an earlier phase refuses is not read to its end.
+`MicroGptApl.fss` was checked with `fortress typecheck`, which accepts it, since `disambiguate` stops on it (R-1773 below). The sweep covers inherited getters from other files, which the planner's text search did not. Its limit: a file that an earlier phase refuses is not read to its end.
 
 ## The checker's time
 
@@ -131,9 +131,9 @@ None. `Specification/basic/trait-parameters.tex:528-534` and `advanced-lib/numbe
 
 ## Defects
 
-- **NEW-Q-1**, new: `fortress disambiguate` stops on a component that imports a DSL grammar, with a `MacroError`; `fortress grammar` reads the same component. The same on the base's code, for `syntax_abstraction_tests/ForUse.fss`. `one_library_tests/XXXGrammarImportDisambiguate`, seen green as an expected failure, "OK Saw expected exception", and red for one run with the command `grammar` in its place, "Saw wrong failure. grammar"; beside `GrammarParenGapUse.test` in one JVM, "OK (4 tests)".
+- **R-1773**, new: `fortress disambiguate` stops on a component that imports a DSL grammar, with a `MacroError`; `fortress grammar` reads the same component. The same on the base's code, for `syntax_abstraction_tests/ForUse.fss`. `one_library_tests/XXXGrammarImportDisambiguate`, seen green as an expected failure, "OK Saw expected exception", and red for one run with the command `grammar` in its place, "Saw wrong failure. grammar"; beside `GrammarParenGapUse.test` in one JVM, "OK (4 tests)".
 
-- **NEW-Q-2**, new, found by the skeptic: neither path takes an object with two value parameters named `_`, `object Pair(_: ZZ32, _: ZZ32)`. Walk: 'Overloading of _() ... fails because their parameter lists have the same types'; compiled: 'Likely bug in static analysis, apparently malformed overload set not rejected for ...'. The same on the base's code.
+- **R-1774**, new, found by the skeptic: neither path takes an object with two value parameters named `_`, `object Pair(_: ZZ32, _: ZZ32)`. Walk: 'Overloading of _() ... fails because their parameter lists have the same types'; compiled: 'Likely bug in static analysis, apparently malformed overload set not rejected for ...'. The same on the base's code.
 
 ## Points to report
 

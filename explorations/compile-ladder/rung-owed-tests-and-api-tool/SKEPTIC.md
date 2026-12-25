@@ -52,7 +52,7 @@ The worker parsed what the tool writes; nobody had asked the checker. I took eac
     548 taken, 57 not taken, 53 no api written, 494 refused before, 6 with their own name already
 
 - 'Multiple declarations': 0. The rung's goal holds at every one.
-- The 57 are older faults of the tool and its printer: 13 a mutable variable's `var`, 7 a variance, 7 `var` on an object's parameter, 5 an `import java`, 10 a form that the parser refuses, 15 others. The first four kinds were also seen by a small program each. Rows NEW-F-5, NEW-F-6 and NEW-F-7, beside the worker's NEW-F-4; NEW-F-8, a tuple's parentheses, is from my own programs. All four also with the base's tool.
+- The 57 are older faults of the tool and its printer: 13 a mutable variable's `var`, 7 a variance, 7 `var` on an object's parameter, 5 an `import java`, 10 a form that the parser refuses, 15 others. The first four kinds were also seen by a small program each. Rows R-1787, R-1788 and R-1789, beside the worker's R-1786; R-1790, a tuple's parentheses, is from my own programs. All four also with the base's tool.
 - The last code gives the same answer for each of the 1,158 as the worker's.
 
 The tool over the worker's 2,951 components, the worker's code against the last: 2,439 apis written by both. Three differ in the break of an import, and one refused component, `Compiled5.bk`, is asked for fewer types. The parser refuses 78 of the 2,439, where it refused 79. I did not look into nine of the 78, whose cause is neither an operator nor `var`: among them `one_library_tests/Pattern1` to `Pattern3`, `ThrowTest1`, `ThrowTest2a` and `compiler_tests/Compiled5.ao`.
@@ -69,7 +69,7 @@ Also tried, and right: static parameters with bounds, sizes and a `where` clause
 
 `VarargsBesideGenericOneParameter` asserts the probe's five calls and one more. My own calls beside them, compiled, at one thread: `f(a, a, a)`, `f(3)`, `f(3, 4)` and `f(t)` for a pair `t` run the varargs declaration, as they should. `f(x, x)` for two `x: Any` that hold a `ZZ32` runs the generic one, which is wrong by the run-time types. It is no case of varargs: `m(x: Any)` beside `m(x: ZZ32, y: ZZ32)` answers the same, and R-1310 holds it, 'a compiled call never runs a more specific declaration of another number of parameters'. So R-1506 closes on its own claim, whose calls have arguments of type `ZZ32`.
 
-The same pair as an object's methods dies: `O.m("s")` for `m[\T\](x: T)` beside `m(xs: ZZ32...)`, 'VerifyError: Operand stack underflow', on the base too, while walk runs it. Not R-1506's case, whose claim is of functions. Row NEW-F-10 and the pair `one_library_tests/XXXOneLibraryVarargsMethodBesideGeneric`.
+The same pair as an object's methods dies: `O.m("s")` for `m[\T\](x: T)` beside `m(xs: ZZ32...)`, 'VerifyError: Operand stack underflow', on the base too, while walk runs it. Not R-1506's case, whose claim is of functions. Row R-1792 and the pair `one_library_tests/XXXOneLibraryVarargsMethodBesideGeneric`.
 
 ## Step 4
 

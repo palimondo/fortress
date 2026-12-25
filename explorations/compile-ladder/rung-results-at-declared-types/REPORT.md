@@ -163,15 +163,15 @@ that stands for it.
 
 ## Defects
 
-- **A `typecase` whose clauses are pairs of which one type lies below the other cannot be taken apart:** NEW-U-1,
+- **A `typecase` whose clauses are pairs of which one type lies below the other cannot be taken apart:** R-1765,
   `XXXTypecaseTupleClauseTakenApart`. The checker gives a `typecase` the raw union of its clauses' types.
-- **An `if` of `(Disc, 1)` beside `(s, 2)` cannot be bound to two names:** NEW-U-2, `XXXTupleBranchesWiderBesideNumeral`. The row of
+- **An `if` of `(Disc, 1)` beside `(s, 2)` cannot be bound to two names:** R-1766, `XXXTupleBranchesWiderBesideNumeral`. The row of
   R-1715 held it in its notes, and that row closes. With one numeral in both, `(Disc, 1)` beside `(s, 1)`, the program compiles,
   and dies where the pair is taken apart or a local holds it (`programs/PairSameNumeralHeld.fss`). Rung T's checker leaves
   the refusal and the local. One line of it, on the merged tree, ends both: `SKEPTIC.md`, "For the gather". The gather of climb batch 45
   has made that edit, so the test is `TupleBranchesWiderBesideNumeral` now, and passes.
 - **Walk refuses a valid pair of generic declarations whose results are function types that name the type parameter:**
-  NEW-U-3, `tests/XXXReturnRuleArrowOfParameterWalk`. The skeptic met it; walk's code is as on the base.
+  R-1767, `tests/XXXReturnRuleArrowOfParameterWalk`. The skeptic met it; walk's code is as on the base.
 - **For the patches of J, which write that type as the join:** then `CodeGen.forTypecase` has to call `castResult` after each
   clause and the `else`, as `forIf` does. Today a `typecase` as a function's result is cast because its raw union differs
   from the declared type. With the join and no cast, the cases "the value of a typecase's clause" of

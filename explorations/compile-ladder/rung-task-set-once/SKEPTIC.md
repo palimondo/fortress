@@ -37,7 +37,7 @@ Compiled, a top-level variable is initialised by the `<clinit>` of its own class
 
 It is not mended here. A call at the end of the initialiser that moved the kept place would write into every variable's class, and would still miss a variable that a block's child task reads first. The cause is that the initialiser runs in its reader's task. The section of the specification settles the repair, to initialise before `run`, and that is the repair of R-1011, R-1344 and R-1345 too: a rung of its own, since it must also give the initialisers a place in the tree of draws.
 
-Recorded: `compiler_tests/XXXInitialiserInAtomicThatThrows` with `InitialiserInAtomicThatThrowsLink.test`, which leaves the block by an exception, so that no timing enters; a drafted row and F-505's second sentence in `record.md`; a line in `REPORT.md`, "What changed", and its "Defects". `ledger.py add` took the row on a copy of the ledger. The harness, on the test as it is and with a read of `once` before the block:
+Recorded, R-1751: `compiler_tests/XXXInitialiserInAtomicThatThrows` with `InitialiserInAtomicThatThrowsLink.test`, which leaves the block by an exception, so that no timing enters; a drafted row and F-505's second sentence in `record.md`; a line in `REPORT.md`, "What changed", and its "Defects". `ledger.py add` took the row on a copy of the ledger. The harness, on the test as it is and with a read of `once` before the block:
 
     FAIL:  0 =/= 1; what its initialiser wrote
     Saw expected failure (Exit code != 0)          OK (2 tests)

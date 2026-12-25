@@ -113,7 +113,7 @@ None. `grep -rn "drandom" Specification` finds one list of names in Appendix I, 
 
 ## Defects
 
-One new row, in `record.md`: compiled, a top-level variable that an atomic block reads first is initialised inside that block's transaction, on the base as here. `compiler_tests/XXXInitialiserInAtomicThatThrows` holds it by a write that is lost. The draws of such an initialiser meet step 2: where the block itself draws nothing, the base's next draw was the same whether or not the block ran again; the change puts the task's place back, so after a block that ran again the next draw repeats the initialiser's (`SKEPTIC.md`, "Finding 1").
+One new row, R-1751: compiled, a top-level variable that an atomic block reads first is initialised inside that block's transaction, on the base as here. `compiler_tests/XXXInitialiserInAtomicThatThrows` holds it by a write that is lost. The draws of such an initialiser meet step 2: where the block itself draws nothing, the base's next draw was the same whether or not the block ran again; the change puts the task's place back, so after a block that ran again the next draw repeats the initialiser's (`SKEPTIC.md`, "Finding 1").
 
 Read in the code, no run shows it: under walk each task still sets the current task in its own `compute` (`TupleTask`, `EvaluatorTask`, `SpawnTask`), and `Evaluator.java:289` and `:380` put it back after `invokeAll`, not in a `finally`; `TupleTask.compute` lets a `NullPointerException` and an `Error` through, and after one of those the thread's current task is wrong. Both end the program today.
 
