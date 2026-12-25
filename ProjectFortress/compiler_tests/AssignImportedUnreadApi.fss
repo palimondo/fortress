@@ -1,5 +1,5 @@
 component AssignImportedUnreadApi
 export AssignImportedUnreadApi
-var shared: ZZ32 = 1
-readShared(): ZZ32 = shared
+var tally: ZZ32 = 1
+readTally(): ZZ32 = tally
 end

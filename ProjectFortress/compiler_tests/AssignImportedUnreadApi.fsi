@@ -1,4 +1,4 @@
 api AssignImportedUnreadApi
-var shared: ZZ32
-readShared(): ZZ32
+var tally: ZZ32
+readTally(): ZZ32
 end

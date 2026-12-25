@@ -5,10 +5,10 @@ export Executable
 
 run(): () = do
   println("REACHED")
-  shared := 10
-  assert(readShared(), 10, "the exporting component's read after the assignment")
-  shared := shared + 1
-  assert(readShared(), 11, "after a second assignment, from a read")
+  tally := 10
+  assert(readTally(), 10, "the exporting component's read after the assignment")
+  tally := tally + 1
+  assert(readTally(), 11, "after a second assignment, from a read")
   println("PASS")
 end
 
