@@ -1,0 +1,15 @@
+component ArmTypes
+export ArmTypes
+trait Shape
+  name(): String
+end
+object Dot extends Shape
+  name(): String = "dot"
+end
+over(x: Any): Shape = Dot
+over(x: ZZ32): Dot = Dot
+sole(x: ZZ32): Dot = Dot
+pairOf(x: Any): (Shape, Any) = (Dot, x)
+mapper(x: Any): Any -> Shape = fn (y: Any): Shape => Dot
+nope(x: Any): Shape = Dot
+end
