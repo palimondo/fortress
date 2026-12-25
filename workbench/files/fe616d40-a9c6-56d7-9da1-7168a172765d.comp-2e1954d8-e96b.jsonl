@@ -190,3 +190,9 @@
 {"id": "0750bc7c-b72b", "file": "explorations/compile-ladder/climb-batch-45/RECORD.md", "version": "2fafbb33fe2a", "how": "searched", "part": "7-7 36-36 50-50 61-61 114-114 134-134 174-174 178-178 190-190 194-194 227-227 280-280 308-308 326-326 328-328 332-332 336-336 340-340 346-346 350-350 354-354 360-360 366-366 370-370 376-376 388-388 392-392", "words": "^## \\|^### "}
 {"id": "bee85954-b508", "file": "/proc/sys/kernel/random/uuid", "how": "read"}
 {"id": "0010b1ac-917d", "file": "explorations/compile-ladder/climb-batch-45/RECORD.md", "version": "2fafbb33fe2a", "how": "read", "part": "134-192 280-306, filtered"}
+{"id": "d792ceaf-6751", "file": "/tmp/claude-0/s/942566632896/scratchpad/agree-review/review.md", "how": "read"}
+{"id": "a1d7b859-cc40", "file": "explorations/coordinator/PLAN.md", "version": "c65af19c5f89", "how": "read", "part": "171-171, filtered"}
+{"id": "a1d7b859-cc40", "file": "explorations/coordinator/PLAN.md", "version": "c65af19c5f89", "how": "searched", "part": "94-94 171-171, filtered", "words": "The tests' move, its next rungs"}
+{"id": "be61edec-b546", "file": "explorations/coordinator/tools/seed-worktree.sh", "version": "defc27199c2d", "how": "read", "part": "132-138"}
+{"id": "c1e05d94-2335", "file": "explorations/coordinator/tools/seed-worktree.sh", "version": "defc27199c2d", "how": "read", "part": "57-57 135-135 144-144"}
+{"id": "c1e05d94-2335", "file": "explorations/coordinator/tools/seed-worktree.sh", "version": "defc27199c2d", "how": "searched", "part": "57-58 144-145", "words": "head -\\|sed -n 1,5p"}
