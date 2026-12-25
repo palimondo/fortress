@@ -1,0 +1,19 @@
+(* A trait's component calls its methods that its api does not declare, one name with two declarations, a generic one and an operator, on objects of another component that list the trait first and second. *)
+component UnexportedTraitMethods
+import UnexportedTraitMethodsLib.{...}
+export Executable
+
+trait Other end
+object First extends { Shape, Other } end
+object Second extends { Other, Shape } end
+
+run(): () = do
+    assert(describe(First, 1), "any, veiled, times", "listed first, a number")
+    assert(describe(First, "s"), "a string, veiled, times", "listed first, a string")
+    println("REACHED")
+    assert(describe(Second, 1), "any, veiled, times", "listed second, a number")
+    assert(describe(Second, "s"), "a string, veiled, times", "listed second, a string")
+    println("PASS")
+end
+
+end

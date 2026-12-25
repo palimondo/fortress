@@ -1,0 +1,5 @@
+# A call of an overloaded method that an object inherits from its first supertrait and replaces in part runs the most specific declaration that the object provides.
+tests=DispatchOfFirstSupertrait
+link
+run
+run_out_contains=PASS

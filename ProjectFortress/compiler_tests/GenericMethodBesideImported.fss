@@ -1,0 +1,17 @@
+(* An object overloads a generic dotted method that it inherits from a trait of another component: a call at the wider parameter runs the inherited one. *)
+component GenericMethodBesideImported
+import GenericMethodOfImportedLib.{...}
+export Executable
+
+object D extends Base
+    m[\T\](x: Narrow[\T\]): String = "narrow"
+end
+
+run(): () = do
+    assert(D.m[\ZZ32\](N[\ZZ32\]()) = "narrow", "the object's own declaration")
+    println("REACHED")
+    assert(D.m[\ZZ32\](W[\ZZ32\]()) = "wide", "the inherited declaration")
+    println("PASS")
+end
+
+end

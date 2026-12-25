@@ -1,0 +1,5 @@
+# Of two generic methods, one for any argument and one for boxes, a call runs the one for boxes where the argument is a box, also where its static type does not say so.
+tests=GenericMethodInsideAnother
+link
+run
+run_out_contains=PASS

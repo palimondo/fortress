@@ -1,0 +1,5 @@
+# A generic dotted method declared again by a subtrait at a narrower bound runs only at the static arguments that the bound takes.
+tests=MethodBoundNarrowedBySubtrait
+link
+run
+run_out_contains=PASS

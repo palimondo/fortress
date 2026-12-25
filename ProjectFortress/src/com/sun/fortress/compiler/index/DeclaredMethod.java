@@ -61,6 +61,18 @@ public class DeclaredMethod extends Method {
         _declarerIsObject = original._declarerIsObject;
     }
 
+    /** The same of the part of a functional method that a dotted one is. */
+    public DeclaredMethod(FnDecl ast, FunctionalMethod original) {
+        _originalMethod = this;
+        _ast = ast;
+        _declaringTrait = original.declaringTrait();
+        _declaringApi = original.declaringTrait().getApiName();
+        _selfType = original.selfType();
+        _traitParams = original.traitStaticParameters();
+        _thunk = original._thunk;
+        _declarerIsObject = original.declarerIsObject();
+    }
+
     /**
      * Copy another DeclaredMethod, performing a substitution with the visitor.
      */
