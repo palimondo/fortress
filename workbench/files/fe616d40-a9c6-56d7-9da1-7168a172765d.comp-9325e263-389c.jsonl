@@ -82,3 +82,5 @@
 {"id": "41080e89-0877", "file": "explorations/coordinator/POSITIONS.md", "version": "742403797b8e", "how": "read", "part": "history:P-210", "entries_cut": ["P-210"]}
 {"id": "41080e89-0877", "file": ".claude/skills/fortress-repo/SKILL.md", "version": "78e44e1b7fd5", "how": "searched", "part": "116-116", "words": "gives way"}
 {"id": "41080e89-0877", "file": "explorations/coordinator/batch-roles/judge-tree.md", "version": "f612decab3c7", "how": "searched", "part": "36-36", "words": "gives way"}
+{"id": "0eb659f1-08a7", "file": "/tmp/claude-0/s/942566632896/scratchpad/batch45/checkins.txt", "how": "read", "part": "last 700 bytes"}
+{"id": "ac5e5179-c492", "file": ".claude/skills/coordinator/references/batch.md", "version": "2a19ed37001b", "how": "searched", "part": "76-76 85-85, filtered", "words": "compaction\\|boot note"}
