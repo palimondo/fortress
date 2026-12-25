@@ -134,3 +134,7 @@
 {"id": "f45a0df9-d874", "file": "workbench/failure-kinds/README*", "tree": "fortress-transcripts-blinded", "how": "read", "part": "part"}
 {"id": "f45a0df9-d874", "file": "workbench/across/README*", "tree": "fortress-transcripts-blinded", "how": "read", "part": "part"}
 {"id": "440d79b2-99e8", "file": "/tmp/claude-0/s/942566632896/scratchpad/batch45/checkins.txt", "how": "read", "part": "last 1, filtered"}
+{"id": "85af64b2-ed76", "file": "/tmp/claude-0/s/942566632896/scratchpad/record-by-marks/what-he-wants.md", "how": "read", "part": "1-29000 bytes"}
+{"id": "570b6c28-8ded", "file": "/tmp/claude-0/s/942566632896/scratchpad/record-by-marks/what-he-wants.md", "how": "read", "part": "from 29001 bytes, filtered"}
+{"id": "570b6c28-8ded", "file": "/tmp/claude-0/s/942566632896/scratchpad/record-by-marks/the-proposal-questioned.md", "how": "searched", "part": "1-1 9-9 19-19 27-27 48-48 62-62 72-72 80-80 86-86 92-92 112-112 122-122 147-147", "words": "^#"}
+{"id": "570b6c28-8ded", "file": "/tmp/claude-0/s/942566632896/scratchpad/record-by-marks/the-proposal-questioned.md", "how": "read", "part": "part, filtered"}
