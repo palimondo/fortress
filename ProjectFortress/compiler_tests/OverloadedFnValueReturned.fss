@@ -1,14 +1,22 @@
-(* An overloaded function's name returned by a function of a declared arrow type is the overloaded function: a call of the result runs its most specific applicable declaration. *)
+(* An overloaded function's name returned by a function of a declared arrow type is the overloaded function: a call of the result runs its most specific applicable declaration, also among declarations of different numbers of parameters and as a tuple's element (functions.tex, section "Function Applications"). *)
 component OverloadedFnValueReturned
 export Executable
 
 hh(x: ZZ32): ZZ32 = 1
 hh(x: Any): ZZ32 = 2
+g(x: ZZ32): ZZ32 = x + 1
+g(x: ZZ32, y: ZZ32): ZZ32 = x + y
 getH(): ZZ32 -> ZZ32 = hh
+getG(): (ZZ32, ZZ32) -> ZZ32 = g
+getPair(): (ZZ32 -> ZZ32, ZZ32) = (g, 5)
 
 run(): () = do
     z: ZZ32 = 5
+    println("REACHED")
     assert(getH()(z), 1, "the function that getH returns, applied to a ZZ32")
+    assert(getG()(z, z), 10, "one of two numbers of parameters")
+    (f, n) = getPair()
+    assert(f(n), 6, "in a tuple")
     println("PASS")
   end
 

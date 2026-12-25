@@ -1,0 +1,30 @@
+(* A pair of a numeral, from the arms of an if or of a typecase in a function without a declared result, stands where any value can: the numeral's own type is a type of the checker alone, and no value has a class of its name. *)
+component NumeralPairWidened
+export Executable
+
+trait Shape end
+object Disc extends Shape end
+object Square extends Shape end
+
+byIf(s: Shape, k: ZZ32) = if k = 1 then (Disc, 1) else (s, 1) end
+
+byTypecase(s: Shape, o: Any) = typecase o of
+    String => (Disc, 1)
+    else => (s, 1)
+  end
+
+kind(x: Any): String = typecase x of
+    (Disc, ZZ32) => "a disc"
+    (Shape, ZZ32) => "a shape"
+    else => "another"
+  end
+
+run(): () = do
+    assert(kind(byIf(Square, 1)), "a disc", "the first arm of an if")
+    assert(kind(byIf(Square, 2)), "a shape", "the last arm of an if")
+    assert(kind(byTypecase(Square, "a")), "a disc", "the first arm of a typecase")
+    assert(kind(byTypecase(Square, 2)), "a shape", "the last arm of a typecase")
+    println("PASS")
+  end
+
+end
