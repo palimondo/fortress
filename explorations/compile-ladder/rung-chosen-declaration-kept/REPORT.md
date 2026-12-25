@@ -39,7 +39,7 @@ So `one[\T extends Any\](x: (T, ZZ32))` is more specific than `one(x: Any)`, and
 | `d977a71226` | `2-code.patch`, 49 files, 22 of them generated nodes |
 | `00c8bd76b0` | four expected failures of mine (section 5) |
 
-Both patches went on whole. After them, and again after the build, `git diff 66e152e8aa370f5d3a9ae4f2db2f44f10cc04b84 -- ProjectFortress Library default_repository/configuration` printed nothing. No line of the patch is changed.
+Both patches went on whole. After them, and again after the build, `git diff 66e152e8aa370f5d3a9ae4f2db2f44f10cc04b84 -- ProjectFortress Library default_repository/configuration` printed nothing. No line of the patch is changed by me. The skeptic changed one line of `CodeGen.overloadedValue` and one test (`SKEPTIC.md`).
 
 ## 4. The tests
 
@@ -93,7 +93,7 @@ Both patches went on whole. After them, and again after the build, `git diff 66e
 
 The probe's own seven are in its report, section 8.3. Mine:
 
-1. **Four expected failures added**, which the patch does not have. Not taken: rows whose reproducer is `none` or a file of the probe. What decided it: a defect that stays gets a gated test (`tests-writing.md`, "How a defect is recorded"). So `git diff 3442966af2 -- ProjectFortress Library` at the gather shows these eight files beside the skeptics' repairs.
+1. **Four expected failures added**, which the patch does not have. Not taken: rows whose reproducer is `none` or a file of the probe. What decided it: a defect that stays gets a gated test (`tests-writing.md`, "How a defect is recorded"). So `git diff 3442966af2 -- ProjectFortress Library` at the gather shows these eight files beside the skeptics' repairs. The skeptic added two more, `XXXOverloadedFnValueTupleBesideElements` and `tests/XXXManyLocalVariables`.
 2. **The third draft row of the probe is dropped.** Its program, a call of an `if` whose value is an overloaded function, prints `ZZ32` on this tree, on the base and under walk. Climb batch 45 repaired it with R-1422 and R-1719.
 3. **`known.tsv` keeps the line of R-1696**, though this rung repairs the row and `rung.md` asks that the line goes with the repair. Not taken: to delete it here. What decided it: the batch's plan gives the four lines to M (`CLIMB-BATCH-46.md`, "What `wip/process-46` changes", 1), whose patch deletes this line with its neighbours, so a second deletion would only make a conflict. **If M does not land, this line has to go:** its row is closed, and nothing meets it any longer.
 4. **The union that a function expression captures (draft row 1) has no gated test here.** Not taken: an expected failure. What decided it: rung R's patch repairs it and brings the test, `compiler_tests/UnionTypeValue`, so mine would turn red at the merge.
@@ -106,6 +106,8 @@ The probe's own seven are in its report, section 8.3. Mine:
 
 - A name of declarations in two components, passed at a parameter of an arrow type: the value runs the other component's more specific declaration, as a call does. Before, the chosen declaration alone ran, without an error. `compiler_tests/CrossComponentDispatchValue`; on the base "FAIL:  left =/= both".
 - The silent case that the batch's record names, a generic declaration at a tuple beside one of `Any`: `compiler_tests/GenericTupleElementDispatch`.
+- A program that ran and is refused now: `f = pair` for `pair(p: (ZZ32, ZZ32))` beside `pair(x: Any, y: Any)`. On the base `f(1, 2)` ran the second without an error, where walk runs the first (R-1310). `compiler_tests/XXXOverloadedFnValueTupleBesideElements`.
+- Programs that were refused and die at run time now, by a defect that has its row: a name of one and of two parameters passed to `idy[\T\](x: T)` or put in a tuple (R-559), and `h = pr`, `h((1, 2))` for `pr(p: (ZZ32, ZZ32))` beside `pr(x: Any)` (R-1708).
 
 **The team's methods that go, and where the idea of each lives on:**
 
@@ -131,6 +133,9 @@ The probe's own seven are in its report, section 8.3. Mine:
 | A captured variable of a union type dies when the closure is made | `NEW-E-1`; rung R closes it |
 | A call under a type assumption at a static argument that is a tuple type is refused | `NEW-E-2`, `XXXAsIfTupleStaticArgumentCompiled` |
 | An overloaded name as a value, with a generic or a varargs declaration, or with none that is less specific than each other one, is refused | R-1420, R-1574, with the three other new expected failures |
+| An overloaded name of which one declaration takes a tuple and another its elements, as a value, is refused | R-1310, `XXXOverloadedFnValueTupleBesideElements` |
+| A value or a call that writes its static arguments runs a declaration that they leave out | R-1257 |
+| A block of more than about 175 local variables crashes both paths | `NEW-E-3`, `tests/XXXManyLocalVariables` |
 | Of two generic methods of a chain of traits the less specific runs, with no error, in an object that declares neither | R-1464; rung M closes it |
 
 ## 9. For FACTS
