@@ -2720,6 +2720,6 @@ The cold read of these changes, 2026-12-25, its flags settled by the skill write
 - `SKILL.md`, "Keep the team's work": what is ordinary work, and that only a whole design of the team's waits for the curator. P-210, narrowed at the curator's words of 2026-12-25, 10:56 UTC (`history:P-210`). Supersedes, above, each line by which any design of theirs waits.
 - `SKILL.md`, "Repair a fault where it arises": a known defect is still to be repaired. P-180; old `library.md`, "Fix a gap in the library, not by a workaround".
 - `SKILL.md`, "What stays only with you is lost": the pointer to the report's items. Old "The parts" and "Rules for every task".
-- `records.md`, "Timings and citations": file:line. Old, the same part.
+- After the cold read of the same day, judged by the coordinator: the known defects to mend are those of P-180, in the files that the change edits and with no decision needed. What the store of components does: F-627.
 - `interpreter.md`, "The model program": no `step2` in the compiled check's time line. `mg-compiled.sh`, its header; F-488.
 - C220 of `explorations/compile-ladder/climb-batch-45/record-landing/owed.md` is left out: each refusal has a message that says what is wrong, and `tests-writing.md` names what needs a receiver. C221 and C222 stood in the parts already.

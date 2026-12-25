@@ -138,11 +138,12 @@ The lost rules were found by a comparison of the text of `8ba00e9c91`, here "old
 - `SKILL.md`, "The record: what goes where": the queue holds open items alone, and the settled ones have a file of their own. `9563161726`.
 - `SKILL.md`, "Your session": the hook `clone-at-arrival.py`, on trial since `8da0b12a36` in place of `clone-question.sh`; read from its script. The label `# no-clone:` and the finding on the 102 of 114 turns went with the old hook. The study: `explorations/reviews/clone-hook-2026-12-25.md`.
 - `references/delegating.md`, "Stopped work goes on": he hears what his stop hit. `4f5c5052-3f86`, `f7aae04a-7f28`.
-- `references/delegating.md`, "Which tier runs what", and `references/batch.md`, "Before the launch", step 6: the session's effort before a run that inherits it. `79e01412-999f`, `55002e6d-ff02`. That he may have lowered it for the talk alone is the skill writer's reason.
+- `references/delegating.md`, "Which tier runs what", and `references/batch.md`, "Before the launch", step 3: the session's effort, asked with the go. `79e01412-999f`, `55002e6d-ff02`. That it is asked there, and outside a batch not at all: the coordinator, after the cold read.
 - `references/delegating.md`, "The worker finishes its own work": a report that the worker could not write. Old "What a brief holds"; the coordinator.
 - `references/delegating.md`, "Tell the worker what it cannot know": the token spend. `14bf9eab-64e3`.
 - `references/delegating.md`, "The brief keeps the job": the update of a document. `e5066f45-0a4d`. The old length cap was the coordinator's, and stays out.
 - `references/record.md`, "The pass", step 2: a decision that the curator replaces. Old "The pass"; the coordinator.
+- The cold read of these changes, the same day, 17 flags, judged by the coordinator. What counts as a stop that he meant, in "Stopped work goes on": the coordinator. In `SKILL.md`, "An ask", "a leftover makes no question" is cut, since the removal of one can be a question.
 
 # The text up to `8ba00e9c91`
 
