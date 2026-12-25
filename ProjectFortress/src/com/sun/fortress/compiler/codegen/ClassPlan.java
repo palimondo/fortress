@@ -669,7 +669,7 @@ public final class ClassPlan {
             boolean known = known(exported, m);
             if (!known) {
                 if (answered == null) {
-                    answered = classEntries(null);
+                    answered = slots(null);
                     above = ofSupertraits(extendsClause, outside, api);
                 }
                 if (!m.own && answeredByEach(above, m)) continue;
@@ -772,17 +772,29 @@ public final class ClassPlan {
     final Set<String> clashes = new java.util.LinkedHashSet<String>();
 
     /**
-     * The slots of the class of the type: of an object, its class; of a trait, the class
-     * beside its interface.  first is the plan of the first supertrait, whose class this one
-     * extends, or null where it extends no trait's class.
+     * What the class of the type holds: of an object, its class; of a trait, the class beside
+     * its interface, with the code of the trait's own declarations in static methods.  first
+     * is the plan of the first supertrait, whose class this one extends, or null where it
+     * extends no trait's class.
+     *
+     * A trait's class leaves out a slot whose name and descriptor the code of a declaration
+     * has (takenByCode).
      */
     Map<String, Entry> classEntries(ClassPlan first) {
         Map<String, Entry> out = new TreeMap<String, Entry>();
-        for (Member m : members) {
+        for (Member m : members)
             if (m.own && m.hasBody && isTrait)
                 put(out, new Entry(m.generic() && dispatches(m) ? NamingCzar.ownName(m.methodName(), true) + Naming.GENERIC_METHOD_FINDER_SUFFIX_IN_TRAIT
                                    : m.staticName(), m.staticDesc(), Kind.BODY, null, new Answer(m, Collections.<Member>emptyList()), m));
+        for (Entry e : slots(first).values()) {
+            if (!isTrait || !out.containsKey(e.key())) put(out, e);
         }
+        return out;
+    }
+
+    /** Each slot of the type, and what a value of the type answers there. */
+    Map<String, Entry> slots(ClassPlan first) {
+        Map<String, Entry> out = new TreeMap<String, Entry>();
         /* A provided declaration's own slots before those of the ones that it answers for. */
         for (int pass = 0; pass < 2; pass++)
             for (Member m : members)
@@ -841,7 +853,7 @@ public final class ClassPlan {
                 : new Entry(m.methodName(), m.desc(), Kind.BRIDGE, null, NamingCzar.ownName(m.methodName(), true), m.desc(), null, a, m);
         }
         if (e != null) {
-            e.inherited = answeredBy(first, m, a);
+            e.inherited = answeredBy(first, m, a) && !first.takenByCode(first.member(m.functional));
             put(out, e);
         }
         /* A dispatch reaches a generic declaration by the table of its closures, and any other by this name. */
@@ -977,6 +989,17 @@ public final class ClassPlan {
             if (!reached) return false;
         }
         return true;
+    }
+
+    /**
+     * Whether the code of one of the trait's own declarations takes the place of m's slot in
+     * the trait's class: the static method that holds it has the trait's value as its first
+     * parameter, as m() and m(x: Node) of a trait Node have one name and descriptor.
+     */
+    private boolean takenByCode(Member m) {
+        for (Member o : byName.get(m.overloadName))
+            if (o.own && o.hasBody && !o.generic() && (o.staticName() + o.staticDesc()).equals(m.slot())) return true;
+        return false;
     }
 
     /**

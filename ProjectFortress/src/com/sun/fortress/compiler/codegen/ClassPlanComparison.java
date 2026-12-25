@@ -106,11 +106,11 @@ final class ClassPlanComparison {
             against("interface", plan, known, null, cnb.fileName);
             /* What such a method calls can stand in the like interface of a supertrait, compared there. */
             if (!unexported.isEmpty())
-                against("unexported", plan, unexported, plan.classEntries(null), cnb.fileName + NamingCzar.unexportedMethods);
+                against("unexported", plan, unexported, plan.slots(null), cnb.fileName + NamingCzar.unexportedMethods);
         }
         ClassPlan first = payload != null ? null
             : ClassPlan.ofFirstSupertrait(NodeUtil.getExtendsClause(decl), outside, api);
-        against(isTrait ? "class" : "object", plan, plan.classEntries(first), null, isTrait ? cnb.fileName + NamingCzar.springBoard : cnb.fileName);
+        against(isTrait ? "class" : "object", plan, plan.classEntries(first), isTrait ? plan.slots(null) : null, isTrait ? cnb.fileName + NamingCzar.springBoard : cnb.fileName);
         if (isTrait)
             for (Map.Entry<ClassPlan.Member, ClassPlan.Member> h : plan.hiddenBesideKnown(exported).entrySet()) {
                 differences++;
