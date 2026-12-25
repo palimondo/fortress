@@ -1,0 +1,25 @@
+# The errors that stand by themselves, and none of cap's two declarations against each other.
+tests=FollowUpErrorsNotShown
+STATIC_TESTS_DIR=${FORTRESS_AUTOHOME}/ProjectFortress/compiler_tests
+compile
+compile_err_equals=\
+${STATIC_TESTS_DIR}/FollowUpErrorsNotShown.fss:10:5-11:1:\n\
+${STATIC_TESTS_DIR}/FollowUpErrorsNotShown.fss:14:5-20:\n\
+\    For edges,\n\
+the return type of Disk->String @ ${STATIC_TESTS_DIR}/FollowUpErrorsNotShown.fss:14:5-20 should be a subtype of the\n\
+\    return type of Shape->ZZ32 @ ${STATIC_TESTS_DIR}/FollowUpErrorsNotShown.fss:10:5-11:1\n\
+${STATIC_TESTS_DIR}/FollowUpErrorsNotShown.fss:13:14-23:\n\
+\    Could not check call to function size\n\
+\    - ZZ32->ZZ32 is not applicable to an argument of type String.\n\
+${STATIC_TESTS_DIR}/FollowUpErrorsNotShown.fss:17:8-20:\n\
+\    Ill-formed type: Frame[\\String\\]\n\
+\    The static argument String does not satisfy the corresponding bound Shown.\n\
+${STATIC_TESTS_DIR}/FollowUpErrorsNotShown.fss:18:8-20:\n\
+\    Ill-formed type: Frame[\\String\\]\n\
+\    The static argument String does not satisfy the corresponding bound Shown.\n\
+${STATIC_TESTS_DIR}/FollowUpErrorsNotShown.fss:20:1-36:\n\
+${STATIC_TESTS_DIR}/FollowUpErrorsNotShown.fss:21:1-37:\n\
+\    Invalid overloading of pick in component FollowUpErrorsNotShown:\n\
+\     (Object, String)->ZZ32 @ ${STATIC_TESTS_DIR}/FollowUpErrorsNotShown.fss:21:1-37\n\
+\ and (String, Object)->ZZ32 @ ${STATIC_TESTS_DIR}/FollowUpErrorsNotShown.fss:20:1-36\n\
+File FollowUpErrorsNotShown.fss has 5 errors.\n

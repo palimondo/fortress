@@ -1,0 +1,19 @@
+#api	errors
+AnyType	0
+CovariantCollection	0
+FlatString	0
+FortressBuiltin	0
+FortressLibrary	0
+List	3
+NatReflect	0
+NativeArray	0
+RangeInternals	0
+Stream	3
+String	0
+TypeProxy	0
+Writer	0
+com.sun.fortress.nativeHelpers	0
+#total	12
+#locations	13
+#crash	none
+#cache	overloading memo off (-Dfortress.analyzer.overload.cache=false)
