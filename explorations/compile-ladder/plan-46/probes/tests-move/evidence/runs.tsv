@@ -1,0 +1,21 @@
+test	verdict	first line
+compiler_tests/ArrowCoercionThunkLink.test	pass	link XXXArrowCoercionThunk: 
+compiler_tests/ArrowNotationDeclLink.test	pass	link XXXArrowNotationDecl: 
+compiler_tests/AtomicBlockLaterArgumentLink.test	pass	link XXXAtomicBlockLaterArgument: 
+compiler_tests/BoolStaticArgMethodWrittenLink.test	pass	link XXXBoolStaticArgMethodWritten: 
+compiler_tests/BoolStaticArgRunLink.test	pass	link XXXBoolStaticArgRun: 
+compiler_tests/ComprisesWhereDottedOverloadLink.test	pass	link XXXComprisesWhereDottedOverload: 
+compiler_tests/CoverageReturnInferred.test	pass	link CoverageReturnInferred: 
+compiler_tests/CrossComponentDispatchTupleParamLink.test	pass	link XXXCrossComponentDispatchTupleParam: 
+compiler_tests/DispatchGenericArgumentsOfTwoTypesLink.test	pass	link XXXDispatchGenericArgumentsOfTwoTypes: 
+compiler_tests/DottedStaticArgsPlainBesideGenericCompiledLink.test	pass	link XXXDottedStaticArgsPlainBesideGenericCompiled: 
+compiler_tests/FunctionOverAnyAtPairArrowCompiledLink.test	pass	link XXXFunctionOverAnyAtPairArrowCompiled: 
+compiler_tests/FunctionalMethodValueGenericTraitCompiledLink.test	pass	link XXXFunctionalMethodValueGenericTraitCompiled: 
+compiler_tests/GenericBoundsMeetLink.test	pass	link XXXGenericBoundsMeet: 
+compiler_tests/GenericFunctionalMethodSelfSecondLink.test	pass	link XXXGenericFunctionalMethodSelfSecond: 
+compiler_tests/GenericInstanceReturnOnlyLink.test	pass	link XXXGenericInstanceReturnOnly: 
+compiler_tests/XXXArrowCoercionThunk.test	pass	run XXXArrowCoercionThunk: java.lang.NoClassDefFoundError
+compiler_tests/XXXArrowNotationDecl.test	pass	run XXXArrowNotationDecl: java.lang.NoClassDefFoundError
+compiler_tests/XXXAtomicBlockLaterArgument.test	pass	run XXXAtomicBlockLaterArgument: Exception in thread "main" java.lang.VerifyError: Instruction type does not match stack map
+compiler_tests/XXXBoolStaticArgMethodWritten.test	pass	run XXXBoolStaticArgMethodWritten: java.lang.NoClassDefFoundError
+compiler_tests/XXXBoolStaticArgRun.test	pass	run XXXBoolStaticArgRun: java.lang.NoClassDefFoundError

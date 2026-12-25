@@ -1,0 +1,149 @@
+test	class	change
+compiler_tests/AfterDisambiguate.test	a line changes	patternMatching1.fss:14, :20: the program's own `CastError` renamed, since the one library declares one too ('Type name may refer to: CastError, FortressLibrary.CastError')
+compiler_tests/AfterTypeChecking.test	a line changes	four of its programs: Compiled3.x.fss:13 and Compiled5.e.fss:12, `import CompilerSystem...` to `import System...`; Compiled6.u.fss:12, `import CompilerBuiltin.{...} except Boolean` to FortressBuiltin's; Compiled9.ah.fss:16, `GeneratorZZ32` to `Generator[\ZZ32\]`
+compiler_tests/AlsoArmThrowsJoinsCompiled.test	a line changes	`t0: RR64 = nanoTime()` to `t0: ZZ64 = nanoTime()` (one line): the one library's clock is a ZZ64
+compiler_tests/AnyNativesIntrinsicCompiled.test	a line changes	JavaString is the prelude's name for the string that a helper takes: `JavaString` to `String` in the bindings, `.asJavaString` dropped at the calls
+compiler_tests/CallArgumentsForkCompiled.test	a line changes	`t0: RR64 = nanoTime()` to `t0: ZZ64 = nanoTime()` (one line): the one library's clock is a ZZ64
+compiler_tests/CharAsStringSupplementaryCompiled.test	a line changes	`makeCharacter(...)` to `char(...)`
+compiler_tests/CharCodePointOutOfRangeCompiled.test	a line changes	:5, :6, the type `Character` to `Char`
+compiler_tests/Compiled2.test	a line changes	Compiled2.fss:13: `import CompilerSystem...` to `import System...` (one line a program; the pins hold, the line count stays)
+compiler_tests/Compiled4.test	a line changes	Compiled4.fss:13: `import CompilerSystem...` to `import System...` (one line a program; the pins hold, the line count stays)
+compiler_tests/Compiled5.h.test	a line changes	Compiled5.h.fss:12: `import CompilerSystem...` to `import System...` (one line a program; the pins hold, the line count stays)
+compiler_tests/Compiled7.test	a line changes	Compiled7.fss:13, IntegrationStats.fss:13: `import CompilerSystem...` to `import System...` (one line a program; the pins hold, the line count stays)
+compiler_tests/Compiled90.test	a line changes	Compiled260.fss:12: `import CompilerSystem...` to `import System...` (one line a program; the pins hold, the line count stays)
+compiler_tests/CompilerBuiltinAPI.test	tests the prelude	it compiles a file of the prelude
+compiler_tests/CompilerBuiltinComponent.test	tests the prelude	it compiles a file of the prelude
+compiler_tests/CompilerLibraryAPI.test	tests the prelude	it compiles a file of the prelude
+compiler_tests/CompilerLibraryComponent.test	tests the prelude	it compiles a file of the prelude
+compiler_tests/Comprehensions1.test	a line changes	Compiled7.Comprehensions1.fss:14, :17: the prelude's reduction `StringConcatenation` by the one library's reduction for `||`
+compiler_tests/ConcatenateCharSupplementaryCompiled.test	a line changes	`makeCharacter(...)` to `char(...)`
+compiler_tests/DefaultRenderRungS.test	a line changes	three assertions on `None` and `StringVector`, which only the prelude has (:34, :38 to :41), go; the others stay
+compiler_tests/ExportVarRungX.test	gap stands	R-343, held today by `one_library_tests/XXXExportVarRungX.test`: the file moves as that expected failure, with XXXExportVarRungXFrozen and XXXExportVarRungXLinked, and the in-place test goes (PLAN, the line of the test edits)
+compiler_tests/FileOpsRaiseCaughtCompiled.test	a line changes	JavaString is the prelude's name for the string that a helper takes: `JavaString` to `String` in the bindings, `.asJavaString` dropped at the calls
+compiler_tests/FileOpsRaiseCaughtCompiledLink.test	a line changes	JavaString is the prelude's name for the string that a helper takes: `JavaString` to `String` in the bindings, `.asJavaString` dropped at the calls
+compiler_tests/FortToStringRungSLink.test	failure gone	R-321: a plain test, renamed without XXX, `link`, `run`, `run_out_contains=PASS`
+compiler_tests/GroupJoinsOnJvmErrorCompiled.test	a line changes	`t0: RR64 = nanoTime()` to `t0: ZZ64 = nanoTime()` (one line): the one library's clock is a ZZ64
+compiler_tests/Hellos.test	a line changes	Compiled0.fss:16: `.asJavaString` dropped
+compiler_tests/HelperRaiseMessageCompiled.test	a line changes	the name that `opensMissing` takes becomes a `FlatString`, as `one_library_tests/OneLibraryCatchHelperRaises.fss` has it, which already asserts this case
+compiler_tests/InferBigOperatorExpectedType.test	a line changes	:21, `GeneratorZZ32` to `Generator[\ZZ32\]`
+compiler_tests/InferBigOperatorUnwritten.test	a line changes	:21, `GeneratorZZ32` to `Generator[\ZZ32\]`
+compiler_tests/InferPromoteNN32Link.test	failure gone	R-442: a plain test, renamed without XXX, `link`, `run`, `run_out_contains=PASS`
+compiler_tests/IntSemanticsRungB.test	passes	nothing in the file: its `<<<` and its operators are in the one library now (F-610, F-569)
+compiler_tests/IntegerPowerContractCompiledLink.test	failure gone	R-441: a plain test, renamed without XXX, `link`, `run`, `run_out_contains=PASS`
+compiler_tests/JuxtConcatRungSLink.test	failure gone	R-76: a plain test, renamed without XXX, `link`, `run`, `run_out_contains=PASS`
+compiler_tests/LabelExitCompiled.test	a line changes	:102, `NothingObject[\ZZ32\]` to `Nothing[\ZZ32\]`
+compiler_tests/MaxNN32IntoZZ64RungMLink.test	failure gone	R-442: a plain test, renamed without XXX, `link`, `run`, `run_out_contains=PASS`
+compiler_tests/NativeHelperBindingCompiled.test	a line changes	JavaString is the prelude's name for the string that a helper takes: `JavaString` to `String` in the bindings, `.asJavaString` dropped at the calls
+compiler_tests/NativeHelperFamilyAsFloatCompiled.test	a line changes	JavaString is the prelude's name for the string that a helper takes: `JavaString` to `String` in the bindings, `.asJavaString` dropped at the calls
+compiler_tests/NativeHelperFamilyCharCompiled.test	a line changes	JavaString is the prelude's name for the string that a helper takes: `JavaString` to `String` in the bindings, `.asJavaString` dropped at the calls
+compiler_tests/NativeHelperFamilyFloatBitsCompiled.test	a line changes	JavaString is the prelude's name for the string that a helper takes: `JavaString` to `String` in the bindings, `.asJavaString` dropped at the calls
+compiler_tests/NativeHelperFamilyFloatCompiled.test	a line changes	JavaString is the prelude's name for the string that a helper takes: `JavaString` to `String` in the bindings, `.asJavaString` dropped at the calls
+compiler_tests/NativeHelperFamilyFloatMixedCompiled.test	a line changes	JavaString is the prelude's name for the string that a helper takes: `JavaString` to `String` in the bindings, `.asJavaString` dropped at the calls
+compiler_tests/NativeHelperFamilyNN32Compiled.test	a line changes	JavaString is the prelude's name for the string that a helper takes: `JavaString` to `String` in the bindings, `.asJavaString` dropped at the calls
+compiler_tests/NativeHelperFamilyRR32Compiled.test	a line changes	JavaString is the prelude's name for the string that a helper takes: `JavaString` to `String` in the bindings, `.asJavaString` dropped at the calls
+compiler_tests/NativeHelperFamilyReaderCompiled.test	a line changes	JavaString is the prelude's name for the string that a helper takes: `JavaString` to `String` in the bindings, `.asJavaString` dropped at the calls
+compiler_tests/NativeHelperFamilyShiftPowerCompiled.test	a line changes	JavaString is the prelude's name for the string that a helper takes: `JavaString` to `String` in the bindings, `.asJavaString` dropped at the calls
+compiler_tests/NativeHelperFamilySmallCompiled.test	a line changes	JavaString is the prelude's name for the string that a helper takes: `JavaString` to `String` in the bindings, `.asJavaString` dropped at the calls
+compiler_tests/NativeHelperFamilyStringCompiled.test	a line changes	JavaString is the prelude's name for the string that a helper takes: `JavaString` to `String` in the bindings, `.asJavaString` dropped at the calls
+compiler_tests/NativeHelperFamilyUnsignedCompiled.test	a line changes	JavaString is the prelude's name for the string that a helper takes: `JavaString` to `String` in the bindings, `.asJavaString` dropped at the calls
+compiler_tests/NativeHelperFamilyWriterCompiled.test	a line changes	JavaString is the prelude's name for the string that a helper takes: `JavaString` to `String` in the bindings, `.asJavaString` dropped at the calls
+compiler_tests/NativeHelperProgramArgsCompiled.test	a line changes	JavaString is the prelude's name for the string that a helper takes: `JavaString` to `String` in the bindings, `.asJavaString` dropped at the calls
+compiler_tests/NativeHelperProgramArgsPassedCompiled.test	a line changes	JavaString is the prelude's name for the string that a helper takes: `JavaString` to `String` in the bindings, `.asJavaString` dropped at the calls
+compiler_tests/NativeHelperTransferCompiled.test	a line changes	JavaString is the prelude's name for the string that a helper takes: `JavaString` to `String` in the bindings, `.asJavaString` dropped at the calls; `Character` to `Char`
+compiler_tests/NumberObjectsCompiled.test	a line changes	:90, `k.asRR64()` to the getter `k.asRR64`
+compiler_tests/NumeralEqualsRR32CompiledLink.test	failure gone	R-528: a plain test, renamed without XXX, `link`, `run`, `run_out_contains=PASS`
+compiler_tests/NumeralMostSpecificCompiled.test	a line changes	:41, :42: at 1.3 the prelude's power multiplies and the one library's is `Math.pow` (P-162), so `x^three = x (x x)` and `NOT (x^3 = x^three)` do not hold there, on either path
+compiler_tests/NumeralStaticDesignCompiled.test	a line changes	:41, :52, the prelude's `s.substring(a, b)` to a subscript
+compiler_tests/OwnTraitBoolean.test	a line changes	:3, `import CompilerBuiltin.{...} except ...` to FortressBuiltin's
+compiler_tests/OwnTypeCoercionBesideLibrarys.test	a line changes	:3, `import CompilerBuiltin.{...} except ...` to FortressBuiltin's
+compiler_tests/PowNN32CompiledRungELink.test	failure gone	R-524: a plain test, renamed without XXX, `link`, `run`, `run_out_contains=PASS`
+compiler_tests/PowNN64CompiledRungELink.test	failure gone	R-525: a plain test, renamed without XXX, `link`, `run`, `run_out_contains=PASS`
+compiler_tests/PowZZ32CompiledRungELink.test	failure gone	R-523: a plain test, renamed without XXX, `link`, `run`, `run_out_contains=PASS`
+compiler_tests/RangeEqRungJLink.test	failure gone	R-481: a plain test, renamed without XXX, `link`, `run`, `run_out_contains=PASS`
+compiler_tests/RangeInRungJLink.test	failure gone	R-479: a plain test, renamed without XXX, `link`, `run`, `run_out_contains=PASS`
+compiler_tests/SeqHashBoundsRungOLink.test	failure gone	R-1208: a plain test, renamed without XXX, `link`, `run`, `run_out_contains=PASS`
+compiler_tests/SeqMidpointRungOLink.test	failure gone	R-453: a plain test, renamed without XXX, `link`, `run`, `run_out_contains=PASS`
+compiler_tests/TreapAndTest.test	a line changes	the pinned output, 40 lines of maps: no space between the entries (R-76)
+compiler_tests/TypecaseClauseNameAboveSelector.test	a line changes	:79, the type `Character` to `Char` (:113 names it in a message)
+compiler_tests/TypecaseClauseNameAboveSelectorLink.test	a line changes	:79, the type `Character` to `Char` (:113 names it in a message)
+compiler_tests/UnsignedLongToStringHelperCompiled.test	a line changes	JavaString is the prelude's name for the string that a helper takes: `JavaString` to `String` in the bindings, `.asJavaString` dropped at the calls
+compiler_tests/UnsignedLongToStringHelperCompiledLink.test	a line changes	JavaString is the prelude's name for the string that a helper takes: `JavaString` to `String` in the bindings, `.asJavaString` dropped at the calls
+compiler_tests/VecCtorLoadLink.test	tests the prelude	R-408: `ZZ32Vector`, a type that only the prelude has
+compiler_tests/WCIEQ.test	a line changes	Compiled0.fss:16: `.asJavaString` dropped
+compiler_tests/WriterCharSupplementaryCompiled.test	a line changes	JavaString is the prelude's name for the string that a helper takes: `JavaString` to `String` in the bindings, `.asJavaString` dropped at the calls
+compiler_tests/XXX2i.test	a line changes	Compiled2.i.fss:13: `import CompilerSystem...` to `import System...` (one line a program; the pins hold, the line count stays)
+compiler_tests/XXX2j.test	a line changes	Compiled2.j.fss:13: `import CompilerSystem...` to `import System...` (one line a program; the pins hold, the line count stays)
+compiler_tests/XXX2k.test	a line changes	Compiled2.k.fss:13: `import CompilerSystem...` to `import System...` (one line a program; the pins hold, the line count stays)
+compiler_tests/XXX2l.test	a line changes	Compiled2.l.fss:13: `import CompilerSystem...` to `import System...` (one line a program; the pins hold, the line count stays)
+compiler_tests/XXX2m.test	a line changes	Compiled2.m.fss:13: `import CompilerSystem...` to `import System...` (one line a program; the pins hold, the line count stays)
+compiler_tests/XXX2n.test	a line changes	Compiled2.n.fss:13: `import CompilerSystem...` to `import System...` (one line a program; the pins hold, the line count stays)
+compiler_tests/XXX2o.test	a line changes	Compiled2.o.fss:13: `import CompilerSystem...` to `import System...` (one line a program; the pins hold, the line count stays)
+compiler_tests/XXX2p.test	a line changes	Compiled2.p.fss:13: `import CompilerSystem...` to `import System...` (one line a program; the pins hold, the line count stays)
+compiler_tests/XXX3u.test	a line changes	the pinned message lists the operators that do not fit: the one library declares others, and no ZZ32Vector
+compiler_tests/XXX4a.test	a line changes	Compiled4.a.fss:13: `import CompilerSystem...` to `import System...` (one line a program; the pins hold, the line count stays)
+compiler_tests/XXX4b.test	a line changes	Compiled4.b.fss:13: `import CompilerSystem...` to `import System...` (one line a program; the pins hold, the line count stays)
+compiler_tests/XXX4c.test	a line changes	Compiled4.c.fss:13: `import CompilerSystem...` to `import System...` (one line a program; the pins hold, the line count stays)
+compiler_tests/XXX5f.test	a line changes	Compiled5.f.fss:12: `import CompilerSystem...` to `import System...` (one line a program; the pins hold, the line count stays)
+compiler_tests/XXX5j.test	a line changes	Compiled5.j.fss:12: `import CompilerSystem...` to `import System...` (one line a program; the pins hold, the line count stays)
+compiler_tests/XXX5n.test	a line changes	NYI.Compiled5.n.fss:12: `import CompilerSystem...` to `import System...` (one line a program; the pins hold, the line count stays)
+compiler_tests/XXX6at.test	a line changes	the pinned message lists the operators that do not fit: the one library declares others, and no ZZ32Vector
+compiler_tests/XXX6bi.test	a line changes	the pinned message lists the operators that do not fit: the one library declares others, and no ZZ32Vector
+compiler_tests/XXX9ad.test	a line changes	the pinned message names `CompilerBuiltin.Exception`: `FortressLibrary.Exception`, whose `comprises` clause also changes which errors stand beside it
+compiler_tests/XXX9ae.test	a line changes	the pinned message names `CompilerBuiltin.Exception`: `FortressLibrary.Exception`, whose `comprises` clause also changes which errors stand beside it
+compiler_tests/XXX9af.test	a line changes	the pinned message names `CompilerBuiltin.Exception`: `FortressLibrary.Exception`, whose `comprises` clause also changes which errors stand beside it
+compiler_tests/XXX9ag.test	a line changes	the pinned message names `CompilerBuiltin.Exception`: `FortressLibrary.Exception`, whose `comprises` clause also changes which errors stand beside it
+compiler_tests/XXXAsIfPartialDottedArgCompiled.test	gap stands	nothing in the file; the notes of R-818 name it, its reproducer another test
+compiler_tests/XXXAsIfPartialReceiverCompiled.test	gap stands	nothing in the file; the notes of R-818 name it, its reproducer another test
+compiler_tests/XXXAsIfPartialWithFunctionalMethodCompiled.test	gap stands	nothing in the file; the notes of R-818 name it, its reproducer another test
+compiler_tests/XXXCharacterBeforeStringConcatenationCompiled.test	failure gone	R-965: `Character` to `Char`, then a plain test, renamed without XXX, `link`, `run`, `run_out_contains=PASS`
+compiler_tests/XXXDottedStaticArgsPlainBesideGenericCompiled.test	gap stands	nothing in the file; the notes of R-1257 name it, its reproducer another test
+compiler_tests/XXXFortToStringRungS.test	failure gone	R-321: a plain test, renamed without XXX, `link`, `run`, `run_out_contains=PASS`
+compiler_tests/XXXGenericPositionalFixed.test	gap stands	nothing in the file; the notes of R-499 name it, its reproducer another test
+compiler_tests/XXXIfGeneratorClause.test	failure gone	R-463: a plain test, renamed without XXX, `link`, `run`, `run_out_contains=PASS`
+compiler_tests/XXXIllFormedTypeAtDeclarationOnce.test	fails for another reason	the one library reports the ill-formed type three times, where the test says once: read whether the checker or the program's calls into the library make the two others
+compiler_tests/XXXInferBoundMeetsExpectedTrait.test	gap stands	nothing in the file; the notes of R-559 name it, its reproducer another test
+compiler_tests/XXXInferPromoteNN32.test	failure gone	R-442: a plain test, renamed without XXX, `link`, `run`, `run_out_contains=PASS`
+compiler_tests/XXXIntegerPowerContractCompiled.test	failure gone	R-441: a plain test, renamed without XXX, `link`, `run`, `run_out_contains=PASS`
+compiler_tests/XXXIntersectionClosureResult.test	gap stands	nothing in the file; the notes of R-559 name it, its reproducer another test
+compiler_tests/XXXJuxtConcatRungS.test	failure gone	R-76: a plain test, renamed without XXX, `link`, `run`, `run_out_contains=PASS`
+compiler_tests/XXXMaxNN32IntoZZ64RungM.test	failure gone	R-442: a plain test, renamed without XXX, `link`, `run`, `run_out_contains=PASS`
+compiler_tests/XXXNNGcdLcmRungP.test	failure gone	R-442: a plain test, renamed without XXX, `link`, `run`, `run_out_contains=PASS`
+compiler_tests/XXXNNShiftRungP.test	failure gone	R-442: a plain test, renamed without XXX, `link`, `run`, `run_out_contains=PASS`
+compiler_tests/XXXNativeHelperLocalFunctionCompiled.test	fails for another reason	the prelude lacks the name, 'Variable builtinPrimitive is not defined'; the one library declares it, so the program compiles and the failure moves to the run: R-865 stands, the test becomes a run-time expected failure (a link test and an XXX run test)
+compiler_tests/XXXNativeHelperOutsidePackageCompiled.test	fails for another reason	the prelude lacks the name, 'Variable builtinPrimitive is not defined'; the one library declares it, so the program compiles and the failure moves to the run: the refusal of a name outside nativeHelpers comes from no rule of the compiler: a run that fails takes its place, or the compiler refuses it (R-849 asks the same choice)
+compiler_tests/XXXNativeHelperOverloadedNN32Compiled.test	a line changes	JavaString is the prelude's name for the string that a helper takes: `JavaString` to `String` in the bindings, `.asJavaString` dropped at the calls
+compiler_tests/XXXNativeHelperOwnCharCompiled.test	tests the prelude	it pins how the prelude's `Character` takes a program's own `Char`; the one library's own case is 'Type name may refer to: Char, FortressBuiltin.Char'
+compiler_tests/XXXNativeHelperVarargsCompiled.test	fails for another reason	the prelude lacks the name, 'Variable builtinPrimitive is not defined'; the one library declares it, so the program compiles and the failure moves to the run: R-849 stands and says so, the test becomes a run-time expected failure (a link test and an XXX run test)
+compiler_tests/XXXNumeralCoercionNumberInfinityImported.test	gap stands	nothing in the file; the notes of R-1131 name it, its reproducer another test
+compiler_tests/XXXNumeralEqualsRR32Compiled.test	failure gone	R-528: a plain test, renamed without XXX, `link`, `run`, `run_out_contains=PASS`
+compiler_tests/XXXNumeralNotEqualsFloatCompiled.test	failure gone	R-1059: a plain test, renamed without XXX, `link`, `run`, `run_out_contains=PASS`
+compiler_tests/XXXPowNN32CompiledRungE.test	failure gone	R-524: a plain test, renamed without XXX, `link`, `run`, `run_out_contains=PASS`
+compiler_tests/XXXPowNN64CompiledRungE.test	failure gone	R-525: a plain test, renamed without XXX, `link`, `run`, `run_out_contains=PASS`
+compiler_tests/XXXPowZZ32CompiledRungE.test	failure gone	R-523: a plain test, renamed without XXX, `link`, `run`, `run_out_contains=PASS`
+compiler_tests/XXXRangeEqRungJ.test	failure gone	R-481: a plain test, renamed without XXX, `link`, `run`, `run_out_contains=PASS`
+compiler_tests/XXXRangeInRungJ.test	failure gone	R-479: a plain test, renamed without XXX, `link`, `run`, `run_out_contains=PASS`
+compiler_tests/XXXSeqHashBoundsRungO.test	failure gone	R-1208: a plain test, renamed without XXX, `link`, `run`, `run_out_contains=PASS`
+compiler_tests/XXXSeqMidpointRungO.test	failure gone	R-453: a plain test, renamed without XXX, `link`, `run`, `run_out_contains=PASS`
+compiler_tests/XXXShiftDeclRungI.test	failure gone	R-383, P-38: a plain test, renamed without XXX, `link`, `run`, `run_out_contains=PASS`
+compiler_tests/XXXVarargsBodyIterates.test	failure gone	R-604: valid programs, which the prelude refuses for want of `ImmutableArray`: a plain test, its values asserted
+compiler_tests/XXXVarargsCodeGeneration.test	failure gone	R-624, fixed: valid programs, which the prelude refuses for want of `ImmutableArray`: a plain test, its values asserted
+compiler_tests/XXXVarargsFunctionExpressionUse.test	failure gone	R-604: valid programs, which the prelude refuses for want of `ImmutableArray`: a plain test, its values asserted
+compiler_tests/XXXVarargsMethodCodeGeneration.test	failure gone	R-624, fixed: valid programs, which the prelude refuses for want of `ImmutableArray`: a plain test, its values asserted
+compiler_tests/XXXVarargsParamNotItsElement.test	fails for another reason	refused as it should be, 'Function body has type ImmutableArray[\String,ZZ32\], but declared return type is String': the pin takes this text
+compiler_tests/XXXVecCtorLoad.test	tests the prelude	R-408: `ZZ32Vector`, a type that only the prelude has
+compiler_tests/XXXWhileGeneratorClause.test	failure gone	R-463's `while` form; under the one library it stops first at the prelude's `NothingObject`: respelled `Nothing[\ZZ32\]`, then a plain test
+compiler_tests/XXXZZNarrowRungP.test	failure gone	R-349: a plain test, renamed without XXX, `link`, `run`, `run_out_contains=PASS`
+library_tests/AssertRung4.test	a line changes	one line, the type `Character` to `Char`
+library_tests/Comparison.test	a decision first	R-462: ComparisonTest2.fss asserts that every comparison lies below `Unordered` (`L CMP U` is L, `L < U`), the prelude's order; the one library answers Unordered and false
+library_tests/Integer.test	a line changes	split: ShiftTest and ShiftTest2 assert the prelude's `<<` and `>>` and wait for review-queue item 663; Integer1 to Integer4, IntegerChoose1, IntegerChoose2 and AverageTest go without a change
+library_tests/IntegralOpsRungN.test	a line changes	six assertions set `LSHIFT` and `RSHIFT` beside the prelude's `<<` and `>>`: each expected value written out (:189, :191, :193, :195, :228, :231)
+library_tests/LineConcatRung5.test	a line changes	:37, `makeCharacter(10)` to `char(10)`
+library_tests/MaybeGetter.test	a line changes	MaybeTest9.fss: its object `Baz` declares its `=`, which the one library's `Equality` leaves abstract
+library_tests/MaybeRungM.test	a line changes	:6, `NothingObject[\ZZ32\]` to `Nothing[\ZZ32\]`
+library_tests/RR32EqualityRungVLink.test	failure gone	R-528: a plain test, renamed without XXX, `link`, `run`, `run_out_contains=PASS`
+library_tests/XXXRR32EqualityRungV.test	failure gone	R-528: a plain test, renamed without XXX, `link`, `run`, `run_out_contains=PASS`
+other_compiler_tests/Char3.test	a line changes	Char3.fss:146, :147, `javaDigit(c, radix)`, whose declaration the one library keeps in a comment (FortressBuiltin.fsi:500): respelled with its `digit(c, radix)`, a Maybe
+other_compiler_tests/GenMet.test	a line changes	the pinned output: `b cat` to `bcat`, `a 3` to `a3`: the prelude's string juxtaposition puts a space in (R-76)
+other_compiler_tests/GenMet567.test	a line changes	the pinned output: `b cat` to `bcat`, `a 3` to `a3`: the prelude's string juxtaposition puts a space in (R-76)
+other_compiler_tests/MaybeTest.test	a line changes	MaybeTest16.fss:15: `import CompilerAlgebra.{ ... }` goes, and its objects declare their `=` where they lean on the prelude's
+other_compiler_tests/SimpleOverload.test	a line changes	its seven programs: `.asJavaString` dropped (24 lines)
