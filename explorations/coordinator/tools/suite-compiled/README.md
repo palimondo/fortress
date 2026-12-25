@@ -46,7 +46,7 @@ The ladder regression also compiled the eighteen components of microGPT's two pr
 
 These are the numbers of 2026-11-24, when each compile had a JVM of its own; "The compiles in one JVM", above, has today's.
 
-The ladder regression took about 235 s: 200 s for its 85 programs and 35 s for microGPT's eighteen components (the `fortress-repo` skill's `gate.md`, "The ladder regression"). This step took 8 min 19 s in its first whole run below, the two libraries side by side: the prelude's 136 programs in 6 min 28 s, about 2.9 s each; the one library's fourteen components in 167 s, then its 91 programs in 5 min 32 s, about 3.6 s each. So it adds about 4 minutes to the gate. The ways weighed, each against the gate's minutes:
+The ladder regression took about 235 s: 200 s for its 85 programs and 35 s for microGPT's eighteen components. This step took 8 min 19 s in its first whole run below, the two libraries side by side: the prelude's 136 programs in 6 min 28 s, about 2.9 s each; the one library's fourteen components in 167 s, then its 91 programs in 5 min 32 s, about 3.6 s each. So it adds about 4 minutes to the gate. The ways weighed, each against the gate's minutes:
 
 - Each program under both libraries where it passes under both: 63 more runs on the prelude's side, about 3 minutes, and that side becomes the longer: about 1 minute more than this way.
 - The two libraries one after the other: about 15 minutes, 11 more than the ladder.

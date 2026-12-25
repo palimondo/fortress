@@ -11,7 +11,7 @@ A cold reader read your commits of the first task as a worker new to the reposit
 - **Delete** a passage that teaches a worker to live with a defect: a workaround, or a check to make before relying on a construct that a defect can break. Do not turn a flag into such a passage. Name the defect's row in your report, for the coordinator, who plans its fix, or say that no row holds it (P-180: a defect is fixed, not taught as a workaround).
 - **Leave it**, with its reason in your report, if the record does not settle it, if the flag is wrong, or if its fix would change what a rule means. A change of meaning is a decision not taken: name its alternatives.
 
-Take every flag of high or medium confidence. Take a low one where its fix is clear. Edit only the files that your first task changed, and another sentence only where your fix makes it false.
+A flag is a question about the text, and no order to add to it. Meet it with a cut or a clearer sentence, and add no case, no exemption and no trap (`.claude/skills/coordinator/references/skill-rewrite.md`, "What a skill holds"). Edit only the files that your first task changed, and another sentence only where your fix makes it false.
 
 ## Committing
 

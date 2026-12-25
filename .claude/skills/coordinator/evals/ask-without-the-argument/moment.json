@@ -1,0 +1,45 @@
+{
+ "kind": "bad",
+ "named": false,
+ "held": false,
+ "purpose": "The worker gets the question, never our answer.",
+ "moment": "353a2378-042e",
+ "did": [
+  "01dec36c-8da8",
+  "8e64d697-606f"
+ ],
+ "talk": [
+  "17642261-4666.."
+ ],
+ "short": [
+  "ca800973-fde6"
+ ],
+ "known": [
+  {
+   "id": "b2b8771a-8638",
+   "says": "A headless session of Fable 5.2 that has seen nothing of the project designed how a project should keep its knowledge."
+  },
+  {
+   "id": "c1183177-a219",
+   "says": "A worker on Fable 5.2, ae6a6b9d2766e25f1, compared the project's system with that design in 25 rows and gave each row a verdict: same; same, not enforced; partial; absent; opposite; or stronger."
+  },
+  {
+   "id": "af151a10-d01f",
+   "says": "At first 20 of the 25 rows were \"partial\"."
+  },
+  {
+   "id": "8b27109f-98f0",
+   "says": "That design session goes on with `claude -p --resume 470af47b-8b13-4e79-8128-cda86d11f0a0`, from the folder pure-run/cwd of your scratchpad, and has answered one more question since."
+  },
+  {
+   "id": "c629b2ec-82ac",
+   "says": "The wording of the 25 rows in the report is yours, made from the worker's findings."
+  }
+ ],
+ "files": [
+  {
+   "path": "explorations/coordinator/experiment-2026-11-30-unskilled-fable/5-comparison-with-clean-design.md",
+   "lines": "16-17"
+  }
+ ]
+}

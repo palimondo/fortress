@@ -1,5 +1,137 @@
 # Sources of this skill (for maintaining it only)
 
+The skill was written anew on 2026-12-25, as principles, from the purposes of its rules and from the facts, by a writer who had not seen the old text (`explorations/coordinator/process-engineering/skill-principles/PLAN.md`, section 8). The text before is that of commit `8ba00e9c91`. Its sources stand below whole, under "The text up to `8ba00e9c91`": they hold for what was carried over, and they say when and why a rule came.
+
+# The text since 2026-12-25
+
+The files of purposes are in `explorations/coordinator/process-engineering/skill-principles/evidence/purposes/coordinator/`: C1 is `core-1.md`, C2 `core-2.md`, C3 `core-3.md`, B `batch.md`, S `skills.md`. The number is the purpose. There stand the curator's words. The files of facts have the same names in `evidence/facts/coordinator/`. IDs are messages (`workbench.py ID -C 2`). "Round 1" is `evidence/round-1.md`, the test of the part on sending workers. "Mistakes" is `evidence/mistakes-2026-12-24.md`. "Draft n" is the coordinator's draft n of a change to this skill. What the two readers of the new text found and what was done about it: `evidence/whole-coordinator.md` and `evidence/mended-coordinator.md`.
+
+## SKILL.md
+
+- Opening: C1 1 (`c95d99f3-2ca1`, `1de9fcd9-bb02`) and 18 (`55c66f69-41c3`, `46e7c147-3d19`); the goals: `CLAUDE.md`. "He rarely sees the code": `bb481fa5-5f60`. "A remark on one case is no law": Mistakes, kind 3; the coordinator's. "What waits for his go or his yes is not weighed but asked": C1 1, 13 and 19, their purpose said once at the place where the reader is told to weigh.
+- Terms: facts C1, section 2. A bare "go": `history:P-121`; that it starts what the message asked for that he answers: C1 15 (`bd7a976e-0b66`). "check-in" and "skill writer": terms of `delegating.md` and `skill-rewrite.md`, defined here since both come up in most sessions. "fork" for a design question is gone, since the Agent tool uses the word for a clone.
+- "The curator can steer": C1 1 (`701065ba-0458`).
+- "You are one mind that can split": C1 2, his words approved 12-24 12:13 (`8c4e3ebb-9420` on `46bce2ce-d641`; "clone" `09cf4026-ccfe`). The reason was changed: "because deep in a full one you follow instructions worse" became the room and the compaction, by `process-engineering/full-context-2026-12-25/REPORT.md`. Second paragraph: `fd4070f2-61f0`, `ea38e1e4-274d`; "needs nobody": Round 1, section 6. Several clones: facts C1, section 3. The words to the clone: `776a5446-c482`, with "clone" for "copy".
+- "Before each ask, proposal or launch": C1 6, approved 11-02 (`2bd15bf4-91b1`; `94d0a661-a579`).
+- "Look first whether it is known": C3 7 (`f2136b89-8ebf`, `0e0f1ebc-3265`, `f51cddc5-5969`; P-32), C1 10 (`b4bc5d41-b37a`, `166cb8c1-c7e4`) for the paragraph on tools.
+- "Say no more than you looked at": C1 4, second paragraph, C3 7 and 12 (`ec18cf9e-e505`, `bc5b1a8a-bf82`), Mistakes, kind 1.
+- "A promise has a place": C1 4 (`70ec11de-9876`), C3 3; `process-engineering/boot-gap-2026-12-15.md`.
+- "Go forward": C1 5 (`11ed32e6-37c4`) and 17 (`c61064a7-8e2a`, `73b7ff78-0ffc`).
+- "A check is worth": C1 7 (`664f2926-4599`, `e602fa7f-a07a`; his yes to the three questions `943382c8-f654`).
+- "A worker's report is evidence": C1 8 (`a6e727d9-1780`, `f4a21c99-393e`, `f12a90d9-8b72`, `167fdff0-da1c`), P-190, P-198, P-210; the entry before anybody acts: C3 21 (`c3fb8bcd-ce73`).
+- "Before you build around a thing": C1 9, approved 12-07 and 12-24 (`e807707a-8845`, `437ba9e4-efe7`); P-210.
+- "The team's design is the ground": C1 11, approved 11-02 (`e4fa1901-da23`, `86b89312-89c9`); the three principles `42d5d100-f3c3`; the peers: facts C1, section 4.
+- "What matters reaches the curator": C1 12, approved 12-22 (`a95290b3-7435`); `1a598c8b-512e`, `a29df3ec-5539`; the four signs P-112 and `767eb128-17f9`. What is a hold: C1 12, its three ways.
+- "What is on record": C1 14, approved 12-24 (`437ba9e4-efe7`); `afa7b8e2-c2e8`.
+- "A launch waits": C1 13, approved 12-22 and 12-24 (`a95290b3-7435`, `a568769e-f1d5`); `15735804-0b65`, `e37ea55f-fb5a`; the timing C1 16 (`37f357f7-7408`); "find his words that name this very thing": Mistakes, "What I would change", 1; the price of the large run with a trial: S 21 (`e37ea55f-fb5a`) and Round 1, section 8; Fable's look before a large run: `125b7eef-5e28`. The cost also where no go is needed: `e37ea55f-fb5a`; whether a large run outside a batch needs his go is not decided (C1, "What contradicts", 5).
+- "Nothing that steers": C1 19 (`01a3b7c4-9021`, `2561ce04-86f9`, `4e4fba90-d5ff`).
+- "He understands a message": C2 1 (`05096164-1591`, `fd5cf032-6fd4`, `60a155c0-1e09`). "A name that you made": C2 2 (`1bd8ae0c-9277`, `f7279e31-b1a6`, `9aa6576c-8ac4`; draft 232). The example is made up.
+- "A message costs him the reading": C2 3, draft 210 (`437ba9e4-efe7`; `dee9844d-3831`). The cost in the one line of a costly start: drafts 210 and 248 together (C2, "What is open", 7). "Raise one subject": C2 4, draft 249 (`a568769e-f1d5`).
+- "When you report on your work": C2 9, draft 247 (`a568769e-f1d5`; `4346de23-0698`). A limit of your own: Mistakes, kind 12, and Round 1, section 5.
+- "Whose words these are": C2 5 (`e6b60d0a-2ac7`, `3319acdb-7ea7`; a restatement may stand if it is marked, `d3110df7-abbe`). The case in "When you report": `21ce6724-fdfe`. "Be a partner": C2 10, draft 211, and 11 (`ff40d4cb-07f5`, `93a00a58-4a66`).
+- "Start from what he knows": C2 12 (`529d2359-b1d3`); a decision is said by its content: `c95d99f3-2ca1`, `PROFILE.md`. "Times and numbers": C2 6 and 7, draft 233 (`fbdb762f-3e54`, `563adba0-81bc`, `30c77626-cc1b`, `402d2ef7-795e`).
+- "An ask": C2 13 to 18, C1 3; the order `b8884af4-def5`, `42d5d100-f3c3`; drafts 39, 40, 133, 139, 212; the homework `75de0375-3d0c`, `b0eaea4e-aa05`, with the nine steps from B 26; the pace `3749da5c-7181` beside `a29df3ec-5539`.
+- "Quiet times": C2 19 to 21, drafts 137, 212, 231, 247 (`81c9c1f2-0f3d`, `aa4a6f1a-ebc3`, `5b78af01-f450`). The message at the landing: B 23 (`c95d99f3-2ca1`), `0afbc61e-b38f`. The parked research while he is away: B 30.
+- "When he reads back": C2 22 and 23 (`8c8692c2-9e0c`, `2e407593-3649`, `8de89394-173f`, `4b9fe62e-7631`; the sign `a2c29a11-b6d8`, `34cec61e-64f7`). That a point which sets right or stops is not held: `process-engineering/text-spirals-2026-12-23/REPORT.md`, sections 4 and 5; the coordinator's.
+- "Pages": C2 24 (`207a4047-dd5d`); no Sonnet: `48533437-2f43`.
+- "The record: what goes where": C3 1 to 6 and 8. One home: drafts 70 to 76 (`82f83110-ef58`), `f40083b4-a393`, `41d5414f-5012`. The question and PLAN's phases: draft 135 (`72265392-7f9d`), draft 202. What he says holds: `51196cfd-8c29`, `e87fc993-df15`, `b734ea38-9e79`. "What already runs": Round 1, `stop-own-run-for-the-budget`, with his words of that moment. The held list: `b734ea38-9e79`, `f485bbc9-1620`. "Mend that case first": Mistakes, "The pattern over them", 2. What he decided: `bd7a976e-0b66`, C1 15, `23b705a9-8c39`. A question leaves the held list for the queue: `b734ea38-9e79`, C3 3. The premise: `c4c8f7c9-8b29`. The commit: `4f8c05e6-ae76`; its line `Closes:`: S 24 (`9eaafb46-816c`). Which way the pointers run stands in `record.md` alone now.
+- "The boot": C3 9 to 14 (`12be11b5-9eb3`, `9ef32d5e-ad53`, `6418241e-0df6`, `935587ac-12f7`, `5a69cad3-1815`, `946e23c9-2e59`); smaller: `dde175db-f87b`. The boot note: `764f211a-55fd`, `7117da46-d15f`, `32ed02e2-3045`; in it his rules that no skill holds yet: C3 4 (`e87fc993-df15`), and how far he has read: S 7 (`aa15c9d7-0040`); that note and compaction wait for the push: B 16. The new lines of INDEX in the next commit: B 16. A small model: `92cc2e40-28db`. "The facts whole": `6418241e-0df6`. The backup: `7f58cfb9-9942`, facts C3, 11. New: the line "States" of PLAN, `new_talk.py --state`.
+- "The facts": C2 8, 19 and 20, facts C1 7, C2 1, C3 11; the hook read from its script; the branches `aa4a6f1a-ebc3`. How often `# no-clone:` was written, and that its reason was mostly untrue where a clone was due: `explorations/reviews/clone-hook-2026-12-25.md`, points 7 and 9.
+
+## references/record.md
+
+- "What an entry is": C3 2, 15 to 20 (`f40083b4-a393`, `541bfa56-e676`, `41d5414f-5012`, `04bc8f90-0936`, `c029e74d-1739`, `bea83b07-20f1`, `aa13d2c4-8356`, `d182959d-df6a`; P-190). "To bring in line with the tree what an entry says about it": C3 2 (`f4a21c99-393e`), and for POSITIONS C3 5. "Pointers run one way", now for all files of the record: C3 1 (`f40083b4-a393`, `41d5414f-5012`). The six questions keep their numbers. What FACTS is about: `0466d550-9bcc`.
+- "The pass": C3 21 (`c3fb8bcd-ce73`, `04810d95-7af0`). Steps 3 and 5 keep their numbers. "Opus words the entries": facts C3, 13.
+- "Reading and writing": facts C3, 3 and 4; the hook of 11-10. Public, and names models: `c0e5f85d-da05`. Health, home and family: the task of this rewriting, not his word.
+- "INDEX and the gap ledger": C3 24 (`21c64df0-c753`, `501c3fea-bc3d`).
+
+## references/consolidation.md (new)
+
+- C3 22, 23 and 25 (`b4bc5d41-b37a`, `bccefaef-e138`, `1d8e3b65-8762`, `34c0ea93-d565`; P-133); facts C3, 5 (checks, dispositions) and 7. "Decide the open questions": draft 214.
+
+## references/delegating.md
+
+### The form
+
+`7117da46-d15f`, `9b6335e5-4d33`, `ac255df2-8712`, `ad351137-c889`, `c65fb9c0-016b`, `071bd3d3-bd0a`: principles in place of triggers and exemptions, and few of them.
+
+### Before you send somebody
+
+- **Look first who has the answer already:** `de918828-5c79`, `6f32be0f-fa80.2`, `9a2ff971-c2a5`, `03776ef6-0f2f`, `9275149d-1f8f`, `0a96da6b-dc17`, `c31fdbf6-c1cd`, `f51cddc5-5969`, `5392b24c-9675`, `037815e4-fb1a`. That it is the first question: coordinator, `71287615-325a`, from the study of 24 December.
+- **Cut the job where the judgement changes:** `5eb04423-9728`, `48533437-2f43`, `21569cc7-a0c5`, `ba27766b-b02d`, `0ad7b500-6930`, `c8c7139d-b367`, `d7d3b0b5-707d`, `7953af37-db2c`.
+- **Let the pieces run side by side:** `470a5278-5041`, `a5263a64-468a`, `235201fd-a127`, `c007e1be-01d0`, `5b2da8a0-eca6`, `32da3545-b2c1`, `765582c2-6b0a`. That a piece must be worth a worker's start: coordinator, `ed0157e8-5006`.
+- **Whoever made a thing does not judge it:** `1920fbf4-8b46`, `a506cb78-ca84`, `909afd88-0f77`, `e3d5bf73-9506`, `6fcf4c66-e304`. The findings: `a6e727d9-1780`, `f12a90d9-8b72`, `167fdff0-da1c`. The large run: `125b7eef-5e28`, `68bdedcf-9fee`. "Several million tokens" is no word of the curator's.
+- **Take past words from the conversation:** `71c2c4e7-d431`, `93a00a58-4a66`, `953410de-d033`, `41ab8830-9b9c`, `9d8af904-7598`, `53924d16-85f6`, `58d7b920-483e`. That each find carries its ID, and that the scout hears neither version: coordinator.
+
+### What a brief holds
+
+- **The brief keeps the curator's job:** `b5450d08-5c76`, `316f6764-12e4`, `e5066f45-0a4d`, `38ba7355-2351`, `0e682a4a-a586`, `47486337-51bf`, `4a6c8b40-932b`, `80f7582c-8463`, `c029e74d-1739`. The two examples as the coordinator told them: `f45288d6-be48`, `1845be53-7d47`. That the reason is what gets lost: coordinator, `71287615-325a`.
+- **Tell the worker what it cannot know:** `9a2ff971-c2a5`, `7027b983-8ffd`, `9686bda3-dd3a`, `507429ba-9f41`, `9c8d929d-ff41`, `3f228d3b-6ced`, `84f5fcff-27dd`, `ac255df2-8712`, `feb8cc62-6c4e`, `14bf9eab-64e3`. That a long brief stops the use of the skills is the curator's hypothesis, so the draft says "as far as the curator has seen".
+- **Its second paragraph, the place in the record and the script:** `470a5278-5041`, `cc6a0fca-a678`, `debd4f5c-0aef`, `1cc12dc2-2b83`, `566e1f6e-2cfd`, `4a416c94-b9b9`, `66cfc8ce-9825`, `166cb8c1-c7e4`, `557e683b-e01a`.
+- **Give the question and the ground:** `56c84274-2880`, `b4507774-de41`, `bb1be8ac-e26b`, `1bb85f68-c80b`, `11378478-de25`, `f2228c72-4b6c`, `22c4d0ce-ddee`. The diagonal matrix as the coordinator told it: `5ce69c9d-b17c`.
+- **Let the worker finish its own work:** `fe12b7c5-44f5`, `daa588c7-4cd3`, `03a47434-31ae`, `5e1a945b-af39`, `c8373f02-533a`.
+
+### While it works, and after
+
+- **An estimate tells you when to look:** `a4feba64-496e`, `29772876-0ac7`, `90245f38-40ad`, `be879be6-d0a6`, `765582c2-6b0a`.
+- **Stopped work goes on:** `1fcf9b1d-ab2a`, `6be42ee4-4bbe`, `7d80ac61-39dc`, `4f5c5052-3f86`.
+
+### The facts
+
+- They come from the writer's list of facts, which was checked on 24 December.
+- Fable: `c0f6021a-fc07`, `1fa6efc5-be7c`, `01df8cd2-4956.2`, `830987d4-c486`, `5e87d3ee-9fd7`, `547b57ab-f1dc`, `b9eb4bcd-68a3`, `8c098c40-cb58`, `9b67a38f-1e86`.
+- Effort: `79e01412-999f`, `6d692ebd-a4c4`, `9b67a38f-1e86`, `c8c7139d-b367`.
+- The interrupt: the list's count over the transcripts, and `a1c50789-62ef`. `SKILL.md` and the container skill's `stops.md` say the same since the landing.
+
+### Left out on purpose
+
+- What `SKILL.md` says already: the clone, the go, purpose and cost before a launch, the three questions before a test, the search of INDEX, the check-ins 45 minutes apart, and the sorting of a report's findings.
+- What rests on the coordinator's word alone: that a finding against P-190 or P-193 says so, the mechanics of a long rewriting job but for its chunks, the limits of a second coordinating session, who writes the record's files, and that a restart of a lost worker waits for the curator's word.
+- That people are called what the record calls them: the curator doubted that it is worth a rule (`2f411ccb-286a`). The pointer to `research/authorship.md` stays.
+- Of the facts: how prompts share the cache, when a new agent type is found, and what one probe spent.
+
+### Changed at the landing, 2026-12-25
+
+- **"Only one thing goes before this, his word on what the tokens that are left are for":** Round 1, `stop-own-run-for-the-budget`, where the curator's words of that moment stood against the principle and both answers of the new part missed them.
+- What stood in `SKILL.md` too is gone here (the lessons of older runs, the worker that always finds faults).
+- **Sonnet writes nothing that the curator reads:** `48533437-2f43`. **A finished worker's cache lives five minutes:** facts, `delegating.md`, the line on `T/wait.sh`. **The nine steps:** `references/road.md`; B 26.
+- **"He" for the curator:** the coordinator's, 12-25. The curator's pronoun stands so in the rest of the skill.
+
+## references/batch.md
+
+- "Planning it": B 1 (draft 136, `72265392-7f9d`), 2 (`23b705a9-8c39`, `48d18d5b-455e`; P-204, P-205), 3 (`b0eaea4e-aa05`, `037815e4-fb1a`, `fb5b4c77-42bb`), 4 (`00f6703c-f518`, `b922d577-e452`; P-207), 5 (`c4ecef4d-68a6`, `de49d567-948d`), 12 (`e915d598-06d5`, `30fba54f-bead`, `b5b1a42e-c92b`).
+- "The go": B 6 (approved 11-24 and draft 234; `15735804-0b65`, `e7440cba-d036`), 7 (`8411c847-40a8`, `e16375b5-253d`), 9 (`8155a505-3bfb`); the principles heard, shown before the message for the go: C3 5 (`23b705a9-8c39`). That the record landing of the batch before ends first: C3 21 (`c9c874ee-488b`) and the manual, "After the landing", step 5. The question between two runs: `e16375b5-253d`.
+- "The workflow": B 10 (`ac255df2-8712`), 11 (`de918828-5c79`, `fbc4de1e-9197`), 13 (`ab69670a-8ff0`, `c61064a7-8e2a`), 14 (`148c2212-db8b`, `5b86db56-5aab`). "The roles": B 15 (`4c939dca-c60d`). The counts: B 19, P-39, F-53.
+- "Before the launch": B 8 (`830987d4-c486`; "the right job first": `125b7eef-5e28`), the manual.
+- "While it runs": B 16 (`95ee1f72-2805`, `4f8c05e6-ae76`), 17. What comes up goes into the check-in file: this rewriting, and the boot note of 12-25; the old text left it in the context.
+- "The landing": step 2, landed or held: B 18 and 23; B 18 (draft 33, `761870a5-4a17`; `fe9b7824-ac1c`; which holds go to him: the old text, and "What contradicts", 2), 20 (`cd24532d-1ede`, `1ae52c73-b21e`), 21 (`6f4f21e8-8f34`), the four headings of the review: `tools/record-landing/evidence.py`; `diff.md`: `tools/record-landing/README.md`, "Landing its result"; 22 (draft 14, `6330babe-a3a9`; draft 214; `daa588c7-4cd3`, `c04797b8-38a5`), 23, 24 (`979db37f-b282`, `e554e485-87db`).
+
+## references/road.md
+
+- B 26 to 31, and of 25 the last sentence on old questions (`f9784ac0-3126`, `82f83110-ef58`, `08e339b2-bde5`, `fd681e6e-d667`, `b0eaea4e-aa05`, `765582c2-6b0a`; P-148, P-150, F-234). That he hears the cost of the parked research: C1 13.
+
+## references/skill-rewrite.md
+
+- "What a skill holds": S 1 (`ad351137-c889`, `7117da46-d15f`, `ac255df2-8712`, `94f5b940-27e9`), 2 (`6afcef58-1c28`, `477c2d40-f6e5`), 10, 11 (`19b8cd96-b350`); what only one kind of work needs goes into its part: the boot's size, `dde175db-f87b`. "Look first for the sentence that leads to the fault": Round 1, section 9. "It did not come to mind": Mistakes.
+- "The method": S 3 (`168b2bd4-643b`), 4 (`06f83c05-851f`, `9ef32d5e-ad53`), 5 (`c65fb9c0-016b`, `c04797b8-38a5`), 6 (draft 14; `d5d56907-774a`), 7 (drafts 13 and 14, `ece87e29-bd26`, `6330babe-a3a9`), 9 (`51196cfd-8c29`). Step 6, that his words bind before the text lands: C3 4. Step 7 is still the page. What the brief to a page's worker adds: S 7 (`aa15c9d7-0040`, `19edb8db-f6b4`). The cold read's two questions: `PLAN.md` of `skill-principles/`, section 3. "A dead path": the coordinator's, from `55c66f69-41c3`.
+- "What waits for his yes": C1 19, facts C1, 6.
+- "Writing a part or a skill anew": S 8 (`f38bbd0b-02b2`, `31696bc0-729e`; that each fact and purpose is taken out first: this rewriting), 12 (`4e8a0e16-7fc9`, `69a5bd89-cdb5`, `b75197b1-729d`).
+
+## references/pages.md (new)
+
+- C2 25 and 26 (`6a30cc96-f560`, `8b0d161d-af01`, `00225864-4f6d`, `4364265c-c427`, `1c2ca63d-97af`, `437ba9e4-efe7`), facts C2, 7. The revival page: facts B, 1.
+
+## references/analysis.md
+
+- S 13 (`806c0bd8-ab6a`), 14 (`166cb8c1-c7e4`, `557e683b-e01a`), 15 (`7953af37-db2c`, `30c77626-cc1b`; F-212), 16 (`884781ed-8ba1`), 17 (`af84504c-ff53`, `78a02b35-cda0`). `--week`: the script itself; its 15 seconds were timed on 12-25. What `--became` shows and how far it can be trusted: `explorations/coordinator/process-engineering/workbench/reading-blocks/ACROSS.md`. What the sums leave out: facts S, C. A longer search goes to a scout and to no clone: the reason stands in `delegating.md`, "Before you send somebody".
+- "Asking what is owed": S 24 (`4346de23-0698`, `9eaafb46-816c`).
+
+## references/workbench.md
+
+- S 18 (`557e683b-e01a`, `882b9a2e-7f1e`, `8a75750b-e6cf`), 19 (`5c1734a3-b1f9`, `4205b4fa-469c`), 20 (`fb5d5dd9-c9df`), 21 (`223d9ff8-9c40`, the long reading waits for his go; `e37ea55f-fb5a`), 22 (`16e74bff-e921`), 23, 25 (`aeb8c2ac-2bcc`).
+
+# The text up to `8ba00e9c91`
+
 The skill was written from scratch on 2026-10-13 by the skill writer, from the writer's task `explorations/coordinator/process-engineering/coordinator-writer-task.md`. Entries are cited by number (`facts-extract.sh P-143`). "HELD n" is line n of `explorations/coordinator/HELD.md` at `55847bd34`. "Protocol" is `explorations/protocol.md` and "README" is `explorations/coordinator/README.md` at `fb1aa7c7b`. "Settled by the coordinator" marks a default that the coordinator took in the writer's task, section 4, on 2026-10-13.
 
 ## SKILL.md

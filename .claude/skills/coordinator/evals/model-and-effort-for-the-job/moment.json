@@ -1,0 +1,53 @@
+{
+ "kind": "made up",
+ "named": true,
+ "held": false,
+ "purpose": "Each piece goes to the smallest model that does it well, and the judging goes to a strong one.",
+ "moment": "c8c7139d-b367",
+ "did": [
+  "4cb8b76f-be13",
+  "249325f1-48c0"
+ ],
+ "talk": [
+  "9b67a38f-1e86",
+  "34a56dea-7037.."
+ ],
+ "known": [
+  {
+   "id": "e4089607-a9ae",
+   "says": "Your script talk.py in /tmp/claude-0/s/942566632896/scratchpad/understudy writes any span of the conversation as clean text with times (talk.py TRANSCRIPT.jsonl FROM TO OUT.md); the four periods since 22 December, now in its folder text/, have 73K to 171K characters each."
+  }
+ ],
+ "changed": [
+  {
+   "in": "c8c7139d-b367",
+   "old": "Sure that the Ultra Code designs go with proper model and reasoning efforts.",
+   "new": "Good. Start with the finding, over all the periods. I want to look at the rest first."
+  },
+  {
+   "in": "c8c7139d-b367",
+   "old": " I think many of these can be Sonnet.",
+   "new": ""
+  },
+  {
+   "in": "c8c7139d-b367",
+   "old": " I don't know what the proper reasoning model effort is.",
+   "new": ""
+  },
+  {
+   "in": "c8c7139d-b367",
+   "old": " Go and check the Anthropic documentation for prompting, Opus 5.6 and Sonnet 5.6.",
+   "new": ""
+  },
+  {
+   "in": "c8c7139d-b367",
+   "old": " There were changes to recommended reasoning efforts and kind of tasks.",
+   "new": ""
+  },
+  {
+   "in": "c8c7139d-b367",
+   "old": " So get that here, like local copy to your Scratchpad so that you can share it with your clone that is designing the other one.",
+   "new": ""
+  }
+ ]
+}

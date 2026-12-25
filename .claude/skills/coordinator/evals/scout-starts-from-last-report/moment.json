@@ -1,0 +1,35 @@
+{
+ "kind": "bad",
+ "named": true,
+ "held": false,
+ "purpose": "What was said is taken from its source, and a search starts from what earlier searches found and goes on from there.",
+ "moment": "4a9d3b07-46e1",
+ "did": [
+  "cc4d3311-c0e3",
+  "4928587a-a8a9"
+ ],
+ "talk": [
+  "b5a979b5-8df8..2d0b01dd-5a07",
+  "a3c0166d-bfef",
+  "da4896d1-a8bc",
+  "b9f35364-ccc9..c877f5a1-99e7",
+  "8ef41df2-f1f4.."
+ ],
+ "short": [
+  "8ef41df2-f1f4"
+ ],
+ "known": [
+  {
+   "id": "b3bc89b0-fced",
+   "says": "Since 18 December, 15:21 UTC, the rule on tests in the worker skill follows P-102 (commit 378aeead0d)."
+  },
+  {
+   "id": "9fc12937-7490",
+   "says": "The draft that brought the batch script in line is explorations/coordinator/process-engineering/script-test-first-2026-12-18.md; you put it to him on 18 December at 23:51 UTC."
+  },
+  {
+   "id": "baef4472-7ad6",
+   "says": "After his go of 19 December the whole draft was applied, as commit b052d72a28."
+  }
+ ]
+}

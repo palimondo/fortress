@@ -1,6 +1,6 @@
 #!/bin/bash
 # Prints the model of the coordinating session's last reply, read from its
-# transcript: the boot's step 0, in place of the get_session tool, whose answer
+# transcript: the boot's step 2, in place of the get_session tool, whose answer
 # costs about 6K tokens (most of it the session's list of pages). It reads the
 # transcript as the Stop hook .claude/hooks/model-check.sh does, and finds it by
 # CLAUDE_CODE_SESSION_ID. Run from a tool call of the current turn, the last

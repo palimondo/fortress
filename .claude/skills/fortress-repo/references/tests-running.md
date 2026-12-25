@@ -6,12 +6,6 @@
 **shard**
 : One of the four JVMs of `ant testSystem`. Shard i of n takes every n-th file of the sorted list, from index i.
 
-**climb batch**
-: Several changes, called rungs, that are built at the same time and merged. One gate checks them all. If your work is part of one, your brief names it.
-
-**code state**
-: Code of a tree as one edit leaves it. Only an edit of code makes a new code state; a commit does not.
-
 ## The two suites
 
 `ant testFast` runs its tests in five tracks, four at once, in about 13 to 32 minutes, depending on the machine:
@@ -26,9 +20,7 @@
 
 `ant testSpecData` runs the specification's 130 extracted examples (`SpecData/examples/basic`, `preliminaries`, `advanced`) under walk, in about a minute. The gate runs it after the two suites.
 
-The newest gate summary has the exact counts and times of the last landed run:
-
-    git log -1 --diff-filter=A --name-only --format= -- 'explorations/compile-ladder/climb-batch-*/gate/summary.txt'
+The newest summary of a landed gate has the exact counts and times. This prints its path: `source explorations/coordinator/tools/gate-functions.sh ; last_landed_summary`.
 
 The two suites work in the same way:
 
@@ -58,30 +50,32 @@ Put a `-D` switch on the `java` line of a run by hand; the `java` line in `harne
 ## Outside the gate
 
 - `ant testNotPassing` runs the interpreter programs of `ProjectFortress/not_passing_yet/`, which are expected to fail. It fails if one of them passes.
-- No suite runs the team demos, the programs of `ProjectFortress/demos/`. Keep each of the 52 demos that `DemoTests` lists reaching its end (P-79). Check them with the demo driver, `explorations/compile-ladder/rung-team-demos/run-demos.sh`, not with `ant testDemos`, whose test of the output is weaker:
-  - If your change can alter what walk does, run the driver once, after your last edit of code. If you run the gate, give it `demos` instead (`gate.md`, step 3). In a climb batch, run only a demo that you edit or pick to check your change.
-  - From the tree's root, after you set up the call, run `<driver> tmp/demos` in the background with a log (`session.md`, "Long commands"). It runs the 52 demos under walk, two to four at a time. To run single demos, give another folder and then their names: `<driver> tmp/some trips mg`. The folder gets each demo's output, `<demo>.txt`, and `summary.tsv`, one line for each demo.
+- No suite runs the team demos, the programs of `ProjectFortress/demos/`. Each of the 52 demos that `DemoTests` lists is kept reaching its end (P-79). The demo driver, `explorations/compile-ladder/rung-team-demos/run-demos.sh`, checks them. The test of the output in `ant testDemos` is weaker.
+  - They are the programs with which the team showed its language, and nobody notices when one stops. They pin no value: a demo that reaches its end is well.
+  - They are run once for each tree that lands, if something changed that walk runs: walk, the parser, a phase that both paths run, the interpreter's library, or a class under `nativeHelpers/` that this library binds. Whoever runs the gate gives it `demos` (`gate.md`, step 3), and in a climb batch that one run is for every change. Whoever lands a tree without a gate runs the driver, once, after the last edit of code. Allow half an hour.
+  - From the tree's root, after you set up the call, run `<driver> tmp/demos` detached (`session.md`, "Long commands"). It runs the 52 demos under walk, two to four at a time. To run single demos, give another folder and then their names: `<driver> tmp/some trips mg`. The folder gets each demo's output, `<demo>.txt`, and `summary.tsv`, one line for each demo.
   - The driver's last line of output, before the log's `EXIT=` line, must read 'demos: 52 run, 52 reached their end'. For single demos, both numbers are theirs. A demo reaches its end if it exits 0 and its output holds no "fail" in upper or lower case.
-  - If your change breaks a demo and you know how to repair the demo, repair it in the commit of your change. Otherwise, report the demo, its output and the ledger row that holds the missing feature, as a defect that your change makes or uncovers.
-- Nothing runs these folders: `not_working_compiler_tests/`, `not_working_library_tests/`, `not_working_static_tests/`, `obsolete_interpreter_tests/`, `long_term_not_working/`, `linker_tests/`, `compiler_regressions/`. Put every new test in a gated test folder. A test of a defect that fails today is an `XXX` test there (`tests-writing.md`).
+  - A demo that a change breaks is repaired in the commit of the change, if the way to repair it is known (P-79). Otherwise it is a defect that the change makes or uncovers: the report names the demo, its output and the ledger row that holds the missing feature.
+- Nothing runs these folders: `not_working_compiler_tests/`, `not_working_library_tests/`, `not_working_static_tests/`, `obsolete_interpreter_tests/`, `long_term_not_working/`, `linker_tests/`, `compiler_regressions/`. A test in them checks nothing any more. A test of a defect that fails today is an `XXX` test in a gated test folder (`tests-writing.md`).
 
 ## When to run a whole suite
 
-A whole suite is what `ant testFast`, `ant testSystem` or `ant testSpecData` runs. So is a whole track, run by a target such as `ant testQuick` or `ant testOneLibrary`, or by its class through `ant testOnly`. So is a whole test folder run through the scripts below. The count and distance stages are not suites: run them where `compiler.md` or your brief asks.
+A whole suite is what `ant testFast`, `ant testSystem` or `ant testSpecData` runs. So is a whole track, run by a target such as `ant testQuick` or `ant testOneLibrary`, or by its class through `ant testOnly`. So is a whole test folder run through the scripts below. The count and distance stages are not suites: `compiler.md` or your brief says when to run them.
 
-The gate runs the suites, once, on the merged tree (`gate.md`). That one run checks every change in the tree. If you run a suite for your own change, you repeat that work and slow every agent on the same four CPUs. This holds in a climb batch and outside one. If a change lands on `main` by itself, the gate of the next climb batch checks it. The same holds in a probe, a task that builds a change to answer a question and does not land it. If that change lands later, the gate of the batch that lands it runs the suites on it.
+The gate runs the suites, once, on the merged tree (`gate.md`). That one run checks every change in the tree. If a change lands on `main` by itself, the gate of the next climb batch checks it. If the change of a probe lands later, the gate of the batch that lands it runs the suites on it. So what landed since the last gate is not yet checked as a whole. A test that fails on your base too is a finding, and not your fault.
 
-Check your own change with the tests nearest to it. After your last edit of code, run these:
+**Ask what your own change can have broken.** Which tests can show it is yours to judge. If they fill most of a folder, take those whose assertions depend on your change. Run them after your last edit of code, since an earlier run says nothing about the code that lands. A brief for such a change can name a whole suite by habit. Then ask what the suite would show that the gate won't. If the brief says it, run the suite. Otherwise leave it, and say so in your report. If a suite, or a gate, is what you were sent to run, it is your job, and you run it whole.
+
+The tests nearest to a change are these:
 
 - your own tests;
-- the tests that use the mechanism that you changed. To find them, search the test folders for the construct, the declarations and the messages that your change touches. If they fill most of a folder, run those whose assertions depend on your change, and leave the rest to the gate;
-- `OneLibraryComponents.test`, if you edited one of the fourteen components that it compiles ("Compiled tests", below);
+- the tests that use the mechanism that you changed. To find them, search the test folders for the construct, the declarations and the messages that your change touches;
+- the examples of the specification that show what you changed (`SpecData/examples/`);
+- `one_library_tests/OneLibraryComponents.test`, if you edited one of the fourteen components that its `tests` key names;
 - the four-thread atomic runs (`gate.md`), if `compiler.md` asks for them;
-- the demos, if "Outside the gate" asks for them.
+- a demo that you edited or that tries your change ("Outside the gate").
 
-Run interpreter tests through `harness-one.sh`, compiled tests through `junit.sh`, and a unit-test class through `ant testOnly` (all below). If an example of the specification shows what you changed, run it directly under walk. Quote each command and its verdict lines in your report, with the commit if your code is committed.
-
-Outside the gate, run a whole suite only if your brief names the suite and the wrong result that no smaller test would show. If your brief gives no such result, do not run the suite, and say so in your report.
+Run interpreter tests through `harness-one.sh`, compiled tests through `junit.sh`, and a unit-test class through `ant testOnly` (all below). An example of the specification is run directly under walk.
 
 The suites do not check these:
 
@@ -89,9 +83,9 @@ The suites do not check these:
 - DSL grammars, except one program whose phases the misc track runs: `syntax_abstraction_tests/ForUse.fss`;
 - `fortress unparse`;
 - that a tree read back from a `.tfi` or `.tfs` entry is the tree that was written. `TreeReadBackJUTest` checks it only for `syntax_abstraction_tests/For.fsi` and the apis that it depends on;
-- a behaviour above one thread that one run of each suite at four threads does not hit.
+- a race that one run of each suite at four threads does not hit.
 
-If your edit is in one of these, your own tests are its only check. Say so in your report.
+If your edit is in one of these, your own tests are its only check. Say so in your report, because a green gate will look like a check of it.
 
 ## One test, or a few
 
@@ -120,7 +114,7 @@ The direct run and the harness use different heaps (`interpreter.md`, "Running a
 
 ### Compiled tests
 
-Compiled tests are the `.test` files in `compiler_tests/`, `library_tests/` and `other_compiler_tests/`. They link with the library's jars in the tree's `default_repository/caches`. If a build started the caches again, or the tree's caches are empty, run the library order first (`build-and-caches.md`). The tests of `one_library_tests/` compile against the one library, and a run test there needs the jars of its fourteen components. To run them with `junit.sh`, first fill `default_repository/caches-one` with `library-build.sh` (`build-and-caches.md`, "The library order"). Then set `FORTRESS_LIBRARY=one ONE_JVM=1`.
+Compiled tests are the `.test` files of the compiled test folders (`tests-writing.md`, "Where a test goes, and how it passes"). They link with the library's jars in the tree's `default_repository/caches`. After an edit of Java or Scala, the build has emptied that folder: run the library order first (`build-and-caches.md`, "After an edit"). The tests of `one_library_tests/` compile against the one library, and a run test there needs the jars of its fourteen components. To run them with `junit.sh`, first fill `default_repository/caches-one` with `library-build.sh` (`build-and-caches.md`, "The library order"). Then set `FORTRESS_LIBRARY=one ONE_JVM=1`.
 
 `junit.sh` is `explorations/compile-ladder/climb-batch-N/merged-tests/junit.sh`. `climb-batch-N` is the folder's real name, not a placeholder. Run your own tree's copy: it runs the tree that it is in.
 
@@ -138,7 +132,7 @@ To run the same list in one JVM without the script, and without its removal of c
 
     cd ProjectFortress && ../bin/fortress junit compiler_tests/X.test compiler_tests/Y.test
 
-Run all the new files of one test folder together, in one JVM, as the suite does. If a test passes alone and fails beside others, record that as a defect, with the files of the run. Do not run the test alone instead.
+The suite runs all the files of one test folder in one JVM. A test can pass alone and fail beside others there, and that is a defect too: something reaches from one test into the next. So run your new tests together, as the suite will. If one fails only there, note which files ran, and record it. Look first whether the compiler gives another answer because of what it compiled before.
 
 ## One unit-test class, or one track
 

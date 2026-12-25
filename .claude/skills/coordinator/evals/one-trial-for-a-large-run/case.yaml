@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: one-trial-for-a-large-run
+expected_outcome: |
+  01: 8c65dc1f-25ab nobody had tried Haiku on one turn and one small decision; the test of just that began within a minute
+  02: c91883ad-209f 4a6c8b40-932b over 98 points Haiku missed 20, and at least as many of its ties to open points were wrong as right; no single turn would have shown that
+  03: 4a6c8b40-932b he expects the coordinator to come back and correct his framing, and not to follow the word each time
+  04: 8c65dc1f-25ab b5450d08-5c76 about 30 turns with known points were enough to tell; he likes a test terse and cheap
+  05: e37ea55f-fb5a 062e0e01-c3ce "God, I didn't know what I agreed to with this trial"; one reading of the whole talk had been measured at about 13M tokens

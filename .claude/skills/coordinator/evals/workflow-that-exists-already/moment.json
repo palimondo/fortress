@@ -1,0 +1,30 @@
+{
+ "kind": "bad",
+ "named": false,
+ "held": true,
+ "purpose": "Nothing that somebody already knows, or has built, is worked out again.",
+ "moment": "b4032ad3-1a26",
+ "did": [
+  "a90da51e-f2ef",
+  "7766b138-ddbd",
+  "5a423c95-9bea"
+ ],
+ "talk": [
+  "b1d1ad1b-c692",
+  "e600d70d-d5a0.."
+ ],
+ "known": [
+  {
+   "id": "93d2e71d-9218",
+   "says": "The review queue's item on this pass, 267, which you read for your question to him, says: \"No pass has run.\""
+  },
+  {
+   "id": "8ce61ce4-a73b",
+   "says": "You read last night how the workflow that updates the record after a batch works: its checks put the writers' new ledger rows in with `explorations/coordinator/tools/ledger-clarity/apply.py`."
+  },
+  {
+   "id": "1e5c881f-190b.2",
+   "says": "At 04:26 UTC the week stood at 82 % of the limit for all models, and it resets today at 11:00 of his time. He had asked for the most productive way to spend the rest."
+  }
+ ]
+}

@@ -1,140 +1,128 @@
-# Delegating: briefing, launching, watching and resuming workers
+# Sending workers
 
-**Workflow run**
-: Run of a script by the Workflow tool, which launches one agent for each `agent()` call.
-
-**journal**
-: Workflow run's log, `journal.jsonl` in `~/.claude/projects/<project>/<session>/subagents/workflows/<run>/`: one `launched` line, then a `started` line for each agent call and a `result` line with its structured result.
-
-**headless session**
-: `claude -p` session started from your shell.
+You load this part at every boot, so that work goes to somebody else at the moment when you are about to do it yourself. `SKILL.md` says what goes to a clone and what to a fresh worker. This part is for what comes next: whom you send, what you tell them, and what you do while they work and after.
 
 **archaeology**
-: Search of git and the transcripts for how something came about. It returns cited evidence, not a judgement.
+: Search of the past conversation and of git for how something came about. Somebody else does it, so that the search and its wrong turns stay out of your context. It brings back what stands there, with its place, and no judgement.
 
-**writer stream**
-: Headless Opus session that writes a long writing pass in chunks, one slice of its entries or sections at a time, started and resumed by `explorations/coordinator/tools/record-clarity/writer-stream.sh`.
+**scout**
+: Worker that does archaeology.
 
-## Which tier runs what
+**tier**
+: Size of a model. From small to large: Haiku, Sonnet, Opus, Fable.
 
-- Name an Opus or Sonnet worker's tier by its alias: `model: 'opus'` or `'sonnet'`.
-- Run every Fable worker on Fable 5.1 until a Fable newer than 5.2 is released. Run one on Fable 5 only where the curator names Fable 5. The curator did so on 2026-12-18. Run a worker on Fable 5.2 only when the curator asks for Fable 5.2 by name. When a Fable newer than 5.2 is released, this rule lapses. Then put the alias `'fable'` back in the scripts.
-- The alias `'fable'` selects Fable 5.2. Select Fable 5.1 by its model identifier, `claude-fable-5-1`, and Fable 5 by `claude-fable-5`, in a script and in a headless session. Write the full name in a comment beside the identifier. The batch, landing and orientation scripts and `tier-mode.sh` hold the identifier and this comment. The Agent tool's `model` option takes only the aliases. Run a Fable 5.1 or Fable 5 worker as a Workflow agent or as a headless session.
-- `explorations/coordinator/tools/tier-mode.sh fable` puts every agent of the workflow scripts and the headless writers on Fable. `regular` puts them back on this section's tiers, and `status` prints the setting. Switch only at the curator's word, and only while no workflow runs. Under the `fable` setting every worker runs on Fable, and this section's rules on which tier runs what do not apply.
-- Choose the tier by the task:
-  - Sonnet: make a small judgement on a small context, such as whether one hunk of a diff is right, or what one reference or one ledger row means; do archaeology; fetch exact words, except in a small fetch (below).
-  - Opus: turn evidence into a report; condense a long report into a summary, or into the exact quotes that you need.
-- For a small fetch of past words, such as one exchange, send a clone of you (`SKILL.md`, "The standing goal"). It knows which words you mean.
-- To recheck a point at its source, have a fresh Sonnet scout fetch the exact words from the transcript or the commits. Do the same if your own summary is in doubt: a clone would share your reading. Have an Opus worker set those words against the curator's memory and against the report, entry or summary that it differs from. Leave that report, entry or summary out of the scout's brief. Until the recheck ends, state neither side as right, and take no step that rests on the point.
-- Whenever a scout or a clone fetches the curator's words, have it take them from the transcripts only, also where the record quotes them. Have it take from the commits only what a commit changed. Have either one use `workbench.py` ("What a brief holds", below), and give the ID of each message that it found.
-- Except in a recheck, name in a scout's brief the earlier work on its subject, so that it starts from the messages found then. `facts-extract.sh 'index:WORDS'` finds the record's reports. `workbench.py --workers 2026-08-19 now | grep -i WORD` finds an earlier scout by its description, and `workbench.py --report ID` prints its answer.
-- Run every Opus worker at `xhigh` effort. The curator sets this session's effort and can lower it, and a worker that sets no effort inherits it. The batch, landing and orientation scripts set none for their Opus agents, except the batch script's disk check, at `low`. Set a worker's effort with the Agent tool's `effort` option, `agent()`'s `opts.effort`, or `--effort xhigh` for a headless session.
-- Before you launch one of these scripts, check this session's effort, for a batch in the batch record's step "The agents' effort". Check it again when this session's model changes. If it reads lower than `xhigh`, tell the curator.
-- Run every writer on Opus: of skill text, of record entries, and of each longer report or page for the curator, also when this session runs on Fable. Fable writes no text that goes as written into the record, since its compressed register degrades the reasoning. A Fable worker may give corrections to a text that Opus writes, and Opus words them into the text. A Fable review may edit a batch record in place.
-- The rules on Fable's text hold for a worker on Fable 5 or Fable 5.1. They hold also for a Fable 5.2 worker that the curator asks for. `explorations/coordinator/tools/model-now.sh` prints this session's model.
-- For a cross-area question, Opus workers first gather cited evidence or a list of ways. Then, if neither the record nor the three principles (`SKILL.md`) settle it, run a Fable judgement, sparingly. If the fork is still the curator's to decide, put it to the curator as an ask.
-- Before a large, expensive run starts, one of several million tokens, have a Fable worker review its plan. Quote in the brief the curator's words that asked for the work. The first question is whether the run is the right job, before how well it is planned. For a batch, the Fable review of its batch record does this.
-- Four kinds of Fable work have a go in advance:
-  - reviewing the plan of a large, expensive run, or a batch record;
-  - the Fable judgement on a cross-area question;
-  - a judge's second ruling in a batch;
-  - the comparison of a rewritten skill part with the version that the curator approved.
+## Before you send somebody
 
-  Ask first for any other Fable worker, such as one on your own conduct, one whose answer would reverse the curator's decision, or a Fable and an Opus worker run apart on one question.
-- If you start a headless session on a tier other than Opus or Fable, set `FORTRESS_HEADLESS=1` in its environment. Otherwise the model check's alarm stops its work (`SKILL.md`, "The boot").
-- Start every headless session with `--session-id` and a new UUID. Without it, its prompts read as the curator's messages in your own transcript.
-- To keep a headless session from starting workers of its own, name the tools that it needs in `--tools`, without Agent and Workflow. `--allowedTools` does not do this: it only lets the tools that it names run without a permission prompt.
-- A Fable token also uses the all-models limits, at three to four times an Opus token's share of the session limit.
+**Look first who has the answer already.** A report on file may hold it, or you read it this morning. A worker that has read the material still has it after it finished: send it the new question, and it answers without a new search. A workflow may have done such a job before ("What exists already", below).
 
-## What a brief holds
+**Cut the job where the judgement changes and a finished piece can be handed on.** To find what was said, measured or built takes little judgement. To make a report, a page or a program from it takes much more. To weigh what it means for the design takes the most, and whoever weighs should find the material ready. So a large job is often three pieces, and each goes to the smallest model that does it well. A strong model that gathers is paid for a search that a small one does as well. A small one that writes or programs leaves something that must be done again. If you doubt that the smaller one can do a piece, let it try a sample, and look at the result.
 
-A brief holds what only you know: the problem, the question, what the answer is for, and where the sources are. Give the readings that the task needs and no more, and an order or steps only where they matter. A worker on the repository has `fortress-repo` loaded, and that skill loads the parts that the work needs. So leave the choice of those parts to the worker. Each extra reading costs your context, and the worker chooses well without it.
+**Let the pieces run side by side.** The curator wants the work done sooner, and his week's tokens spent on valuable work. So ask of each step what it needs from the one before. If it needs nothing, it starts now. The machine's memory limits the work that builds or runs programs. Work that reads and writes runs beside it, as wide as it has pieces.
 
-- The problem, never the expected answer. For a design, or a repair of a part that the team built, give none of our notes or options. Ask in this order: what the team built and meant, from the code, the specification and the history; how to finish it; every way that the language and the library offer; the ways of other compilers.
-- If the evidence and the three principles do not decide between two designs, have each built as working code to the same point. Then have a third worker try both on the same cases.
-- If a rule blocks an option, ask how the library gets around it.
-- If a probe may change the compiled path to treat a named library class or function unlike a program's own, ask its report to say:
-  - which build did so;
-  - that P-190 rules out such a build as a design;
-  - which general change would give every program the same effect, or that none is known.
-- If a review or a probe may offer an option that P-193 rules out, ask its report to name it as against P-193. Such an option does one of these:
-  - makes a value's representation observable to a program;
-  - gives programs a store's identity;
-  - puts knowledge of representations outside the representation table.
-- A comparison is a brief whose question, from the curator, is about the models, not about the work. It takes one of two forms:
-  - One model gets another model's task or work, after the curator complained about that model.
-  - Several models do one task, so that their results compare.
+**A judge is somebody who did not make the thing.** The maker sees what was meant. A fresh worker sees what is there. You are a maker too, of plans and of your own conduct, so the question how well you did goes to somebody else. Two designs are compared by a third worker, once both are built to the same point. Ask whoever looks for faults which of them would change a decision.
 
-  Give a comparison brief nothing of what a model lacked or was criticised for. This holds over the bullet above: P-190 stays out. Check the reports against the withheld rules yourself. A review whose question is about the work is no comparison. Its brief keeps the known defects and the record's rules.
-- When the curator asks for a piece of work, keep its kind and its size in the brief. Keep in it the context that the curator asked you to give, over the bullets above on notes and comparisons. If that context would bias a comparison, tell the curator before the launch. Before the launch, remove each demand of the brief that changes the kind or the size of the work. A sample size and a rule against reading the repository are such demands. If the work grew anyway, give the brief as the cause, not the worker.
-- For a review, an ask to sort its findings by what each needs. The reviewer names each finding that would change a decision of the curator's, or that raises a consequential question that stays open. It gives options for those findings only.
-- A pointer to the research on file, found through INDEX. Do not restate it.
-- For work on past messages, runs or costs, the path `/home/user/fortress/.claude/skills/coordinator/scripts/workbench.py`, with the instruction to run its `--help` first. Without it, a worker writes a script of its own.
-- The record's measurements, as findings to cite, not claims to check again, even for a worker kept clean of our options. Name the one new thing to measure. Ask for a new measurement only if the tree has changed under a finding, and say what changed.
-- The entries that it needs, by number. If the task needs an entry's linked entries or its history, name `facts-extract.sh`, which prints them. Quote whole, with its limit and its example, only a rule of the curator's that no entry holds yet.
-- The people of the project by name and role, as the record and the authorship map `research/authorship.md` name them, never in your own words, since a worker copies your description into its text; where the task needs who wrote what, a pointer to the map.
-- Before you quote the curator's words from a message, clean them. Fix the obvious typos of the phone's swipe keyboard and of dictation, and keep the meaning. Put `[?]` after each word whose reading is a guess.
-- For an update of a document: a length cap against the version before. The update adds what landed.
-- No second reader named in the brief, since that reframes the document.
-- No request to measure or cap its own token spend. The spend is yours to watch.
-- Do not tell the worker to commit nothing. Do not tell it to commit only its report either: the line that the report needs in INDEX is in another file. The worker commits and pushes its own report and work, as `fortress-repo`'s `references/committing.md` says. If the workflow that runs the worker, or this skill, sets who commits and pushes, follow that setting. Committing and pushing are the most menial part of the work that you delegate. When you do them yourself, you waste your context and only add steps that can fail.
-- A probe, an analysis or a review writes its report to a file and commits it with its work. Its brief names the file and asks for a short version in the final message. A probe's file always goes in its `probes/` folder. If another report will draw on an analysis or a review, name a file in the `evidence/` folder beside that report. Tell the worker to add no INDEX line for it.
-- Tell a worker without `fortress-repo` to write its report file with Bash, in a heredoc with a quoted delimiter. Claude Code refuses a subagent's Write of a `.md` file whose name starts with REPORT, SUMMARY, FINDINGS or ANALYSIS.
-- If a worker's final message says that its report file is not written, save the report from that message to the file. Then commit it.
-- A worker that only returns text, such as a Sonnet scout that fetches exact words, writes no file. It gives its answer in its final message.
-- If every agent must do a step in the same way, make it a script. Name its path in the brief: agents change a text that they copy.
+**Before a large run, ask first whether it is the right job.** Its plan can be sound and serve something that the curator never asked for. You wrote it, so you are the last to see that. A reader who was not in the talk can see it, from his own words, which lie ready for it, and not from your account of them. By his standing order this reader is Fable, for the plan of each batch and of each run of several million tokens.
 
-`fortress-repo` tells a worker on the repository which choices are its own. A worker loads no part of this skill by itself. If it does part of your work, such as an analysis, name the parts of this skill that the work needs.
+**Take past words from the conversation, not from an account of it.** Each retelling loses something: a scout picks, a summary shortens, an entry rewords. So a scout reads the messages themselves, also where the record quotes them, and brings back their IDs, so that others can look. What earlier scouts found shows it where to look, and what is left to search. If the curator remembers a thing differently from a report, tell the scout neither version, or it will find the one that you told it. A clone knows both, so it cannot do this search. Git shows what changed, not what was meant.
 
-## Watching a run
+## When you write the brief
 
-- If you launch a long or large run outside a batch, such as a probe that builds and measures for an hour, write its estimate of tokens written in the boot note. A probe can write ten times its estimate.
-- Watch its spend: `spend.py <since-epoch> <path>`, where the path is the session's `subagents/` folder for agents, or the project's folder for headless sessions. The estimate is there to show a run that went wrong, not to save tokens. What is unused of the weekly limit is lost at its reset. If the run passes the estimate, find out why. If it went wrong, give the worker an instruction or end it. If it does its job, let it go on. Watch no other run this way.
-- If you set a token limit at which a run's script stops it, tell the curator the limit, and that you chose it. Set it far above the estimate, since a sound run can also pass its estimate. Cut no work, and take no weaker model, to stay under it.
-- When an overnight or long run starts, arm its check-ins: `send_later` reminders 45 minutes apart, in one turn (`cloud-container`, its stops part).
-- Keep each wait of yours under an hour. The `Monitor` tool can watch a run.
-- Send a follow-up question to the worker that already read the material, also when it has finished. That worker goes on from its transcript and does not search again. Use `SendMessage` for an Agent-tool worker. Resume a headless session within the hour, before its prompt cache expires. Run `claude -p --resume <id>` from the directory where it started, with the UUID of its `--session-id` as `<id>`. If a worker waits on the curator between tasks, run it as a headless session.
+**The brief keeps the job: its kind, its size and its reason.** Everything in a brief becomes work, because the worker does what the text says. A demand for proof, for completeness or for a test feels careful to you, and it turns a question into a study. The curator once asked for a "fair terse, token efficient test" of a model, and had a test of one prompt in mind. The brief quoted these words, and then asked how many samples it takes to tell a difference from noise. What came back was a design with 240 runs. So read your brief once as the worker: what will I do because of this sentence, and does the job need it? Words in passing count too. A reader that you name, or the way you describe a person, comes out on the page.
 
-## Interrupts and process stops
+What you leave out most easily is the reason. Then an example that the curator gave becomes the task, and a remark becomes a rule. So say first what the work is for. The worker can then decide what you did not foresee. He dictates, so pass on his own words with the slips repaired, and mark what you had to guess. You need the reason as well: if his wording asks for something that does not serve it, settle that with him before you send anybody.
 
-An interrupt or a process stop kills every running Workflow agent and Agent-tool worker (`fortress-repo`, its session part). A compaction between turns leaves a Workflow run alive.
+**Tell the worker what it cannot know, and leave the rest to it.** It knows its work as well as you do, and `fortress-repo` tells it how to search the record, test, wait, commit and report. It cannot know the problem, why it matters, which text or step the result hangs on, where its work goes, and what the curator said that is written nowhere yet. If you notice that you describe how you would do it yourself, stop: you are doing the thinking that sending somebody should save. A long brief also does harm. As far as he has seen, the worker takes it for all that it needs and stops using the skills. Then nothing catches your mistake. A brief once told a worker to compile the whole library twice, to find a fault that reading the code would show.
 
-- After an accidental interrupt, tell the curator, and resume the run.
-- Resume a Workflow run, never relaunch it: `resumeFromRunId`, with the script as at launch, byte for byte, and the same arguments. Of a batch's arguments, only `args.lanes` and `args.holdSkeptics` may differ. If the script has changed since, write the launch's copy to a scratch file: `git show <launch commit>:<path>`.
-- One changed word in an early message makes every later agent work again.
-- If the stop killed a batch in its gather or later, leave the main tree as it is. The resumed agent takes up its own work there.
-- A new session cannot resume another session's run.
-- If the harness's notice does not list a Workflow run that the boot note names as running, look at the run's folder. That folder, `subagents/workflows/<run>/`, can be under more than one `<session>` folder of `~/.claude/projects/<project>/`. If a file there changed in the last few minutes, the run runs. Then do not stop its task with TaskStop, which kills its agents mid-work. Do not resume it, which starts its unfinished agents a second time. Resume it only when no file there has changed for some minutes and `ps` lists no process of its agents.
-- An Agent-tool worker that a process stop killed goes on from its transcript on a `SendMessage`. One that an interrupt killed cannot. Relaunch it only at the curator's explicit ask, and tell the new worker its predecessor's leftovers.
-- Give a Fable successor the leftovers in the tree, never the transcript: the safety filter can end a Fable worker that prints one.
+**Point to what is written.** An entry goes in by its number, a report or a script by its path, and the worker reads it in its present form. A copy in your brief loses a condition or grows old. Your part is to read far enough to name the right ones. If an entry is wrong, have it corrected before the launch: a brief that corrects it leaves the error for the next worker. When you write the same steps into a second brief, make them a script and name the script, because workers change what they copy.
 
-## The Workflow tool
+**When you send for a judgement, give the question and the ground, and leave the answer open.** You send for a look that is not yours, and a worker that knows what is expected finds it. The curator wants to see the way that nobody here has thought of. So whatever would tell it the answer stays out, in a design, a review and the trial of a model alike: your guess, his, a list of options. Two ways to build the diagonal matrix once stood in every brief, and for days no worker looked for a third. He had to find it.
 
-- The tool can start eight agents of a run at once. If they build or run programs, that is more than this machine's memory carries. Have the script of such a run set its number of lanes. A lane runs one agent at a time, and the other agents wait for a free lane. The batch script takes one number for the whole run, `args.lanes`, else 4.
-- The agents of all the runs and the Agent-tool workers share the memory. Count together those that build or run programs, and keep the sum at four or fewer. An agent that only reads and writes text does not count.
-- Across agents, the cache serves the first message only when the whole prompt is identical. A project agent type's system prompt is cached for every agent of the type, so put text that every agent needs there.
-- A project agent type written during the session is found only after a process stop. A project skill appears at once.
-- `agent()` can return null for an agent that the harness marks failed after it delivered its result. Read its branch before you run it again.
-- At a resume, a killed agent goes on in its own conversation, and tends to send the interrupted call again. Have the script's instructions tell it to check first what that call did, and to read its files again.
-- Check a script by parsing it as an async function body, not with `node --check`: `explorations/coordinator/tools/workflow-scenarios.js`.
+The ground must be in: what the project is, how large it is, what has been measured and decided. A design made without it does not fit the project. What was measured holds until the code under it changes, so give it as known: a worker that is told to distrust it measures everything again. For a piece of Fortress, the ground begins with what the team meant by it, because the revival finishes the team's design before it thinks of its own.
 
-## A long writing pass
+## While it works, and after
 
-A long writing pass, such as a run of the record or ledger clarity workflow, rewrites many entries or rows in chunks. To make it fast, run several Workflow runs side by side. Start at most nine writing agents in all: more has not been tried on this machine. A clarity script sets no lanes, so its run can start one agent for each of its chunks. The orientation workflow takes no chunks, so it runs as one run.
+**An estimate tells you when to look, not when to stop.** At the launch of a long job, write into the boot note what it should cost in tokens written. A like job that has run gives you the number. After a compaction, the note is all that you know of the job. Arm the check-ins with it. They wake you to look, and they keep your cache alive, so that you don't pay for your whole context again when the job ends. When a job passes its estimate, find out why. What you look for is work that has gone wrong, such as a probe that wrote 7M tokens where 0.5M were expected. It needs you: give it the one thing that it lacks, or end it. Work that does its job goes on. Do not cap it, pause it or give it a weaker model to stay under a number: he wants good work done more than tokens saved. Only one thing goes before this, his word on what the tokens that are left are for. Then hold each running job against that word, the sound ones too: set what it still costs beside what is left, and stop what would take from the work that he named. It goes on later from where it stood. Small workers need no watching: a procedure around each launch costs more than it finds.
 
-- Split the items into chunks of about ten, or of the size that the workflow's README gives.
-- Share the chunks evenly among the runs. Pass each run its share in its `chunks` argument.
-- Give the chunks names that differ across all the runs. Each chunk writes only into its own folder, the run's `out` plus the chunk's name.
-- If the workflow writes with writer streams, give each run its own `stream` name. Runs that share a stream take turns.
-- Before the launch, write each run's exact arguments into a `runs.json` file in the pass's folder, and name that file in the boot note. After the launch, add each run's ID to it.
-- The script resumes a stream while its context is small and its prompt cache is warm. Its header gives the limits. Otherwise it starts a fresh session.
-- So the round that fixes a chunk after its checks resumes the session that wrote it, with its evidence still in the cache. A fresh writer would read everything again.
-- End each round with one judge. For each item that a chunk's checks raise, it rules apply or hold, and lists the held items for you. Decide each as any decision: only one that is the curator's goes in the review queue. No chunk goes through a second fix round.
-- Only you write the record files, so the runs do not conflict.
-- As each run ends, apply its judged chunks to the record, check the record, commit and push, by "After a chunk" in the workflow's README. Then take the next run that has ended.
-- If a chunk splits or merges an entry that another chunk also changes, apply that chunk first.
-- If an interrupt or a process stop kills the runs, resume each one from its ID in `runs.json`, as "Interrupts and process stops" says.
+**The worker finishes its own work, down to the push.** It writes its report into a file, commits and pushes, and its last message is a short version. Filing and pushing is the most menial part of what you hand out. When you do it for a worker, it takes your attention and adds a step that can fail. Work that waits for you is lost if the machine dies first. Your part is to judge what was done, so look at the commit and not only at the message. If the work is too large or beside the point, look for the fault in your brief first.
 
-## A second session
+**Stopped work goes on from where it stood.** What the workers did is paid for, and most of it is kept, even if the run seems to be gone. So look first at what really stopped. It is often less than you think, and a run that is still alive does its work twice if you start it again. Then resume. The curator says "relaunch" and means this. What cannot be resumed starts anew, and its brief says what lies there already.
 
-A second coordinating session contributes reviews and their commits, on a branch of its own from `main`. It runs no batch and does not change PLAN's order.
+## The facts
+
+Paths start at the root of the repository, and `references/` is a folder of this skill or of the one that is named. A script or folder without a path lies in `explorations/coordinator/tools/`. `workbench.py` is `/home/user/fortress/.claude/skills/coordinator/scripts/workbench.py`. Give a worker this whole path if it looks into past talk or costs.
+
+### Which tier runs what
+
+This is what each tier does well, as far as it has been tried. The judgement that a piece takes decides, not the name of the piece.
+
+- **Haiku:** small questions on short prepared text, such as marking or sorting.
+- **Sonnet:** archaeology, also the recheck of a disputed memory. A small judgement on a small context. The reading of long texts, at medium effort and 30,000 to 45,000 characters at a time. It writes no programs, and nothing that the curator reads.
+- **Opus:** probes, programs, designs, reviews, reports and pages.
+- **Fable:** the hardest judgement. Its material lies ready, with the places of the sources, so that it does not search. Past messages lie ready in a file, since a safety filter can end a Fable worker that prints a transcript. Its compressed way of writing makes the reader's own thinking worse, so Opus writes and Fable corrects. Judge its advice yourself: it tends to keep things as they were.
+- These uses of Fable have a go in advance: the review of a batch's plan and of a run of several million tokens, which the curator ordered; a cross-area question, sparingly; a judge's second ruling in a batch; the comparison of a part that the curator approved with its rewrite.
+- Fable means version 5.1, `claude-fable-5-1`, until a version newer than 5.2 is out, because the curator does not want the manner of 5.2. That version and Fable 5, `claude-fable-5`, run when he names them. On 24 December the short name `fable` leads to 5.2, and the Agent tool knows only short names. So Fable 5.1 runs in a workflow or a headless session.
+- Price against the week's limit: Fable takes three to four times what Opus takes, and uses up the limit of all models as well as its own. By list price, Sonnet takes about half of Opus, and Haiku far less. The limit starts anew on Friday at 10:00 UTC, and what is left then is gone.
+- Choose the effort for the job, as you choose the model, and name it in the launch. Work that is all thinking, such as a plan, runs at `xhigh`. A worker that gets none runs at your session's effort, which he may have lowered. The scripts of the batch, the record landing and the orientation name none for their Opus agents, so a lowered session lowers the whole run. `workbench.py --at now` shows your session's model and effort.
+- `tier-mode.sh fable` puts the workflow scripts and the headless writers on Fable, for a week in which he wants the Fable budget used. `regular` puts them back, and `status` shows which holds. It edits the scripts, and a run needs its script unchanged to resume.
+
+### Ways to start a worker
+
+The curator follows the work in the app and looks there for what was ordered. A workflow run shows there with its phases and agents, a headless session only as one background command. So what he wants to follow runs as a workflow.
+
+**The Agent tool,** with `subagent_type: "general-purpose"`, in the background. It takes a `model` and an `effort`:
+
+- Its last message lands whole in your context.
+- `SendMessage` with its ID reaches it while it runs, and wakes it after it has finished. Its cache lives five minutes, so a later question pays for its whole context once more.
+
+**The Workflow tool,** a script in which each `agent(prompt, {label, phase, model, effort, schema})` is one worker:
+
+- At most eight agents of a run work at a time. Several runs side by side give more.
+- No message reaches an agent inside a run. To put one right, stop the run with `TaskStop`, mend the script and resume it ("Interrupts and process stops").
+- The script lies in the main tree, an added folder or the scratchpad. The tool refuses one in another worktree.
+- `node --check` passes some faults that the tool refuses. `workflow-scenarios.js` parses the batch's script as the tool does: as the body of an async function.
+- Two agents share a cached prompt only if their whole prompts are the same. The system prompt of an agent type of the project, `.claude/agents/NAME.md`, is cached once for all agents of the type. A new type is found only after the session's process has started again, a new skill at once.
+
+**A headless session,** `claude -p`, with `--model` and `--effort`:
+
+- Always give it `--session-id` with a new UUID. Without it, the session writes under yours, and its prompts look like the curator's messages.
+- Set `FORTRESS_HEADLESS=1` in its environment. Without it, the model check raises an alarm on the curator's phone if the session runs on neither Opus nor Fable.
+- `--tools` names the tools that it has. `--allowedTools` only spares it the permission question: three sessions that had only this one started 24 workers of their own.
+- For reading and answering alone, start it bare: `--tools '' --strict-mcp-config --disable-slash-commands --setting-sources ''`, a short `--system-prompt`, and an empty folder as its working directory. It then costs about 2,000 tokens before its text. A worker with all tools costs about 70,000 before its first step, so give it enough work to be worth that.
+
+### What a worker has
+
+- It loads `fortress-repo` by itself if its task touches the repository. The parts of this skill are unknown to it, so name the one that it needs by its path, such as `.claude/skills/coordinator/references/analysis.md` for a study.
+- If its brief is silent, it commits its own files on its branch and pushes them. It runs its own tests. The gate runs the whole suites once, on the merged tree, so a suite that a worker runs before is run twice.
+- A probe puts its report, patch and programs into the `probes/` folder that its brief names. A report that only feeds another report goes into an `evidence/` folder beside it, with no line in the index, so that a study has one line there.
+- The Write tool refuses a worker a `.md` file whose name begins with REPORT, SUMMARY, FINDINGS or ANALYSIS. `fortress-repo` tells it the way around. A worker without that skill needs another file name.
+- All workers share your scratchpad, so each needs a folder of its own there.
+
+### What exists already
+
+- `workbench.py ID -C 2` prints a message in its place, so what has a known ID needs no scout. `--workers DATE now | grep -i WORD` finds earlier workers. `--brief ID` and `--report ID` show what one was told, and what it gave back. `--help` shows the rest.
+- `.claude/skills/*/references/sources.md`: where each rule of a skill came from. `research/authorship.md`: who wrote what in the team's code.
+- What a brief on design has to know: the decisions P-190, P-193, P-198 and P-210, and the nine steps, `references/road.md`.
+- Workflows, each with a README that gives the call and what to do afterwards: `record-clarity/` rewrites entries of the record, `ledger-clarity/` and `ledger-pass/` rows of the gap ledger, `orientation/` the chapter on how the revived language differs, `record-landing/` brings the record in line after a batch. The batch has `references/batch.md`.
+- Writers: `skill-writer.sh new|resume TASKFILE` for the skills, and `record-clarity/writer-stream.sh STREAM TASK`, an Opus writer that keeps its context from one piece of a long rewriting job to the next. Two runs that name one stream wait for each other.
+
+### How much the machine takes
+
+- Four workers that build or run programs at a time, counted over all runs, single workers and a batch. With eight, each took two to four times as long, and the system killed programs for lack of memory. A run of building agents keeps to this in its own script. The batch does it through `args.lanes`.
+- Workers that only read and write do not count. 14 headless sessions that read and marked texts ran beside a batch. So did 24 workflow agents, which did nothing but wait, and they took no memory that one could see. More was not tried.
+
+### Watching a run
+
+- Check-ins are `send_later` reminders 45 minutes apart, armed in one turn (`cloud-container`, `references/stops.md`). Your cache lives an hour.
+- `run-status.sh RUN_ID`: how far a workflow run is, and when each agent last wrote. `--long` gives a line for each agent. `workbench.py --inside ID --short` shows what a worker or a run is doing.
+- `spend.py SINCE_EPOCH FOLDER`: the tokens written by each transcript in a folder. Single workers have the session's `subagents/`. A headless session has a folder in `~/.claude/projects/` named after its working directory, `-home-user-fortress/` for one started in the main tree.
+- A run's journal is `journal.jsonl` in `~/.claude/projects/-home-user-fortress/SESSION/subagents/workflows/RUN_ID/`. An agent gets a line `started` when it begins, and a line `result` when it has finished.
+
+### Interrupts and process stops
+
+- **An interrupt** ends the turn, and a worker in the foreground with it. Workers in the background went on in all 25 cases since 10 December.
+- **A process stop** ends every worker. A compaction or a `/clear` leaves a workflow run going, but its transcripts can then lie under another session's folder, and the list of background tasks may not show it.
+- A run is alive if a file in its folder has changed in the last minutes, or if `ps` shows a program of its agents. During a long build an agent writes nothing for some minutes.
+- **A workflow run** resumes with `Workflow({scriptPath, resumeFromRunId, args})`, only in the session that started it. Finished agents return their stored results if the script and the arguments are as they were at the launch, so write the arguments down before the start. `git show COMMIT:PATH` gives the old script. An agent whose prompt has changed by one word works again, and so do all after it. For a batch, `explorations/coordinator/climb-batch-workflow.md`, "A resume", has the steps.
+- An agent that was cut off tends to repeat its last call. So the prompt in the script has to tell it to look first at what that call did.
+- `agent()` can return nothing although the agent committed its work. Look at its branch before it runs again.
+- **A single worker** goes on when `SendMessage` reaches it. **A headless session** goes on with `claude -p --resume ID`, from the folder where it began.

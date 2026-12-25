@@ -25,7 +25,9 @@ import conversation  # noqa: E402
 import entries  # noqa: E402
 import grow  # noqa: E402
 import lenses  # noqa: E402
+import screens  # noqa: E402
 import touched  # noqa: E402
+import week  # noqa: E402
 import workbench as w  # noqa: E402
 from rows import rows_of  # noqa: E402
 
@@ -306,6 +308,7 @@ def main():
         check('after a checkout the dates come back, and the order', (sorted(parts, key=lambda x: os.stat('%s/files/%s.jsonl' % (base, x)).st_mtime), tree(base) == before), (parts, True))
 
         naming()
+        pasted()
         store('%s/named/projects/%s/%s.jsonl' % (root, lenses.PROJECT, CLOUD), [said(1, at(0), 'Go.'), answer(2, at(0, 5), [text('Going.')], 'm1'), queue(at(1), 'enqueue', 'Is\n row 307 it?'), queue(at(2), 'enqueue', 'P-58 stands.'),
                                                                                said(50, at(2, 30), 'Is\n row 307 it?\nP-58 stands.'), answer(51, at(3), [text('R-307 is fixed.')], 'm2')])
         quiet(grow.write, root + '/named')
@@ -507,6 +510,28 @@ def naming():
     check('entries: an unsure one names what else it can be', (x['or'], x['form'], x['at']), (['PLAN item 35'], 'item', [0, 7]))
 
 
+def pasted():
+    """The screens that a message holds, in the forms since September, and the fit to them."""
+    now = 'Hi\n\nUsage\nC\nWeekly limits\nAll models\n2x usage until Jan 4 • Resets at 11:00\n81% used\nく\nFable only\nResets at 11:00\n7%\nContext window\n347,7K of 1M tokens\n35% used v'
+    for name, text, wanted in (
+        ('of December, two kinds', now, [dict(at=[26, 116], screen='usage', offer=2, offer_until='Jan 4', reset='at 11:00', all=81, fable=7),
+                                         dict(at=[117, 162], screen='context', tokens=347700, of=1000000, percent=35)]),
+        ('of September, numbers first', 'Current session\n5% used\nResets in 4 hr 12 min\nWeekly limits\nAll models\n47% used\nResets Fri 11:59\nFable only\n52% used\nResets Fri 11:59', [
+            dict(at=[0, 116], screen='usage', session=5, session_reset='in 4 hr 12 min', all=47, reset='Fri 11:59', fable=52)]),
+        ('before and after a reset', 'All models\n99% used\nAfter:\nAll models\n0% used', [dict(at=[0, 19], screen='usage', all=99), dict(at=[27, 45], screen='usage', all=0)]),
+        ('credits, whose percent is no limit', 'Monthly spend limit\n€40 >\nCurrent balance\n€7\nPurchase\n30% used', [dict(at=[0, 44], screen='credits', spend_limit=40.0, balance=7.0)]),
+        ('told in words', 'Our quota is 74%. So', [dict(at=[4, 16], screen='words', all=74)]),
+        ('a quote, a plan, Fable, the context', '> Quota at 99% now\nI want to go to 99%. Fable quota is at 5%. Context still at 90%.', [])):
+        check('screens: ' + name, screens.read(text), wanted)
+    # a week in which a percent costs 30 dollars, cached reads count 0.3 of their price, and the limits are doubled
+    made = [week.Point('2026-12-26T%02d:00:00.000Z' % n, round((9 * n + .3 * 14 * n + 5 * n) / 30 / 2 * 4), None, 2, str(n), 36. * n, 56. * n, 20. * n, 0.) for n in range(3, 20, 2)]
+    good, slack = week.fits(week.lately(made))
+    best, low, high = week.told(good, (36. * 40, 56. * 40, 20. * 40), 2)
+    check('week: the fit meets its pages, and says what comes later', (slack, abs(best - 48.5) < 1, low <= 48.5 <= high), (.5, True, True))
+    check('week: it begins on Friday, or at a page that shows less', [week.iso(week.week_of(made + [made[-1]._replace(at=x, percent=n, message=x)], x))[:16] for x, n in (
+        ('2026-12-27T00:00:00.000Z', 50), ('2026-12-27T00:00:00.000Z', 0), ('2027-01-02T00:00:00.000Z', 3))], ['2026-12-25T10:00', '2026-12-27T00:00', '2027-01-01T10:00'])
+
+
 def asked(base, name):
     """The lens "entries" as the pass makes it, the places of an entry, and the points in which they stand."""
     book = entries.book
@@ -628,7 +653,7 @@ def real(base):
         m = re.match(r'  workbench\.py(.*?)(?: {4,}.*)?$', line)
         words = shlex.split(m.group(1).replace(' [PART...]', '').replace('[', '').replace(']', '')) if m else None
         if m and not {'--check', '--put', '--write'} & set(words):
-            more = [] if {'--raw', '--brief', '--inside', '--file-at'} & set(words) else ['--base', base]
+            more = [] if {'--raw', '--brief', '--inside', '--file-at', '--week'} & set(words) else ['--base', base]
             got = subprocess.run([sys.executable, HERE + '/workbench.py'] + words + more, capture_output=True, text=True)
             check('the example "workbench.py%s"' % m.group(1), (got.returncode, bool(got.stdout), 'Traceback' in got.stderr), (0, True, False))
     span = [r for r in w.between(w.load('2026-10-28T05:56', '2026-11-16T13:36', base=base), '2026-10-28T05:56', '2026-11-16T13:36') if r['kind'] == 'curator' and r['via'] != 'page']

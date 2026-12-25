@@ -1,5 +1,167 @@
 # Sources of this skill (for maintaining it only)
 
+Not for a task: an agent doing work never loads this file.
+
+The rules of this skill were written anew on 2026-12-25, as principles, from their purposes, by a writer who had not seen the old rules. The facts were carried over word for word (`explorations/coordinator/process-engineering/skill-principles/PLAN.md`, section 8). `revival-changes.md` was not touched. The text before is that of commit `8ba00e9c91`. Its sources stand below whole, under "The text up to `8ba00e9c91`", and hold for every fact that was carried over.
+
+# The text since 2026-12-25
+
+A purpose is named by its file in `explorations/coordinator/process-engineering/skill-principles/evidence/purposes/fortress-repo/` and its number, such as "core 4". There stand the curator's words with their IDs. The IDs below are the ones that a sentence hangs on. "Facts" means that the section's facts come word for word from the old text, so that their old sources hold. "Added" marks what the old skill did not say, as far as the purposes tell. The two paths `evidence/...` below are in `skill-principles/`.
+
+## SKILL.md
+
+- **The terms:** facts. The paths of the model program and its vocabulary moved to `interpreter.md`, "The model program". The entry **switch-over** took its sentence out of "The phases". The entry **probe** joins the two definitions that stood in `committing.md` and `tests-running.md`. The entry **climb batch** came from `tests-running.md`, since `session.md` and `records.md` use the word too.
+- **The record:** facts. Added: `$T` stands for `facts-extract.sh` in all parts, and what the numbers P-N, F-N and R-N are, since the core uses them before `records.md` is read.
+- **When to explore:** core 1 and 2. `fc804827-0111`, `85534e94-d2d7`, `f7b8e2a5-9afa`, `6bb0f79b-a25a` (the switch of the mode stands here, the way in a part of its own), `bdebe40e-5a6f` (the way back is short). The three signs: facts. Added: evidence against a fact of the record counts too (the fact stood in `records.md`).
+- **Rules for every task, opening:** `949c3c53-bc1b` and `b87c8dd4-7feb` (weigh the case). The old heading stands again, since `explorations/protocol.md` and the orientation's `key.md` cite it. Added: a reviewer holds a change against the same rules.
+- **Ask the record before you search the tree:** core 4, record 6. `85534e94-d2d7`, `71e1948e-7063`, `94389008-f490`. The example: core 4, batch 7. That the parts come before the first query: core 19, `571c3e84-297d`.
+- **Say what will be true after your change:** core 8 and 9, tests 1 and 3. P-102, P-103. `ada22f19-5d31`, `aa30ea50-4c78`, `b5a979b5-8df8`, `850e7deb-f2d7`, `365a7f70-0a65`.
+- **Build for the whole language:** core 13, library 1. P-190, P-198. `b4f6690e-eb06`, `45411327-df03`. The list of the structures: fact. That the model's text stays: interpreter 10, P-87. Its home is `interpreter.md`. It stands here in short, since the check that refuses a line of the model is mostly met by a worker on the checker or the library.
+- **Take a change to every place:** compiler 2, core 14, library 11. `161718e8-09b4`, P-210 (what may go with a consolidation). The passage that states a changed rule: P-95, `259802e5-3263`. The callers: facts. `src-one`: F-396 (its classes are no copies that the switch-over deletes, as the old text said). That the passage changes in the revision form: P-96.
+- **Keep the team's work:** core 15 and 16. P-210 (its condition is a fact). `e7440cba-d036`, `1bb85f68-c80b`, `4afafc84-adb0`, `97bac674-7434`. A list of dead code says where each idea lives: P-210. Added: the curator sees both before a solution of the revival's takes the place of one of the team's (P-210 says it, the old skill did not).
+- **Run what your change can have broken:** core 10 and the second half of core 4, tests 10. `e04ad373-3622`, `7b3fd593-7221`, `65aa661e-3886`, `ed318f36-c5bb`, `de918828-5c79`. That the next gate looks at the starting tree whole: `tests-running.md`, "When to run a whole suite".
+- **Repair a fault where it arises:** core 7, record 24, library 3, tests 11. P-211. `6c56cab5-65fe`, `db1993b9-c261`. That cleaning is right only where the skill gives it: fact. A known limit may be gone round: compiler 3 beside library 3, as `core.md`, "One purpose, several files", sets them side by side.
+- **Write how you know it:** core 5 and 6, record 4. `949c3c53-bc1b`, `94389008-f490`, `fd681e6e-d667` (the eight days), `a640137c-43c5` (a small program first).
+- **What stays only with you is lost:** core 18, record 1, 2 and 14. `f8677d2d-b2a7`, `03a47434-31ae`, `c95d99f3-2ca1`, `5d1b24e8-b2b5`.
+- **Touch only what you made:** record 15. `f8677d2d-b2a7`. The example: 12-23.
+- **What the tools ask of every task:** facts.
+- **How a program runs, Both paths have to give the same answer:** core 11. P-209. `062f0345-fdfe`, `caf57d79-d642` (in both directions). That the compiled run is one on the one library: `revival-changes.md`, its fifth paragraph (the rules hold for the one library), and compiler 1. The one difference that the curator accepts: P-59, P-209, a fact that stood in `interpreter.md` alone. The rest of the section: facts. The state of the one library moved to `compiler.md`. The paragraph on what the compiled code tracks in an `atomic` block went, since `compiler.md`, "The runtime", has it whole.
+- **Fortress as a language:** facts. In "Numbers", the order in which a numeral takes its type went, since `revival-changes.md` has it. How walk types a reduction without static arguments moved to `library.md`.
+- **The parts:** facts, and `94389008-f490` for `revival-changes.md`. Which part comes when: added after a cold reading (principle 7 of `skills-writing-principles.md`).
+
+## references/build-and-caches.md
+
+- **Know which code ran:** record 23. `fbc4de1e-9197`.
+- **A wrong result out of the caches is a finding:** record 24, core 7. P-211. `6c56cab5-65fe`, `fbee70bd-2f80`, `0e873926-501f`. That `fortress run` compares nothing: fact.
+- The line of a batch after the setup lines: record 21, a pointer. The row on a generated source: interpreter 12, a pointer.
+- **After an edit:** facts of three old lists ("Two layers of code", "The library order", "After an edit of the library"), joined into one table. That the program's own folder comes first in the lookup: `Shell.java`, `sourcePath`.
+- **The look at the disk before a very long run:** record 20.
+- The rest: facts.
+
+## references/session.md
+
+- **End each wait before your cache does:** record 19. `fb4dcde9-99e2`, `b3bad176-f6d2`.
+- **Wait inside your turn:** added after a cold reading; a fact of the harness.
+- **The scratchpad:** record 15.
+- **A long command outlives the call:** record 20.
+- **Beside a batch:** record 21. The limit of 30 minutes comes from there. The heading is new, the text stood under "Long commands". That a timed run is a plain run: `39762a49-53ee`.
+- **Stopping processes:** record 15. **Go on from what the disk holds:** record 22. `fbc4de1e-9197`. The term "interrupt" is gone: it said that an interrupt kills the agents in the background, against the 25 cases of `delegating.md`.
+- **A refusal is an answer:** record 16. `c80191bc-5fcd`, `1745dab7-c99e`, `845934da-9392`.
+
+## references/worktrees.md
+
+- **Work in a tree of your own:** library 13. A brief without a tree: fact. **Ask the base build:** library 14.
+- The base commit in the report, and the script that exits 2: library 12, core 18.
+- The rest: facts.
+
+## references/toolchain.md
+
+- The step of the plan before a new version: interpreter 11. Generated files are changed through their input: interpreter 12. The template parser: `modify` in `parser/templateparser/*.rats`, F-424. This replaces interpreter 13 and the audit's A7, which rest on two copies that are not there. That the build keeps an edit of a generated file: `build.xml`, `checkNodesUptodate`, `checkParserUptodate`. **A generated file that changed by itself:** interpreter 14, core 7.
+
+## references/interpreter.md
+
+- "How walk evaluates a program", the departures in "Numbers": facts. That a test asserts the answer of the rules: interpreter 1, tests 4. The answer for a size of 2^31 or more: ledger R-387. Walk's choice of coercions until the switch-over: P-59, P-12.
+- "What walk checks": facts, in a new order: a table of the messages, the checks, what walk loads and refuses against the rules, the rest.
+- **Mend the code that runs:** interpreter 2, core 7. **The key of its cache:** interpreter 3, compiler 7.
+- The order in walk's message on ambiguous overloads: interpreter 4.
+- **Walk's speed decides nothing:** interpreter 7. P-29, P-30. `6620d095-7f3f`, `6a2d0b58-fc9a`, `594a796e-9a80`.
+- **What passes in your shell can die for a user:** interpreter 6. The heap of `bin/fortress run`: `bin/run`, `JAVA_FLAGS="-Xmx1536m"`. Added, since the sentence on `bin/fortress` was false for a compiled run.
+- **The model's text stays:** interpreter 10. P-87, and `14427d30-30fc` (first whether the refusal is right). `9540c681-87a1`, `a9ed8f2a-9398`, `594a796e-9a80`. The names of the two loaders come from P-87.
+- **Whoever lands the work checks the model:** interpreter 8 and 9. P-30, P-103. `367df0ef-ab18`, `d0e6fb45-efe2`. That the checks run detached, and no longer in a call of 300 s: record 19 and 20.
+- Joined with their like elsewhere: walk does not check static types (`SKILL.md`), the search for imports (`build-and-caches.md`), what a `comprises` clause says and an `override` at the same types (`revival-changes.md`).
+
+## references/compiler.md
+
+- The search by message, and the order of the sections: added after a cold reading. The command of the distance stage: the script's header.
+- **Mend what will last:** compiler 1. P-37, P-38. `6311a6f2-dd6e`, `74aafbfb-2529`, `e433947e-e5d3`.
+- **A limit of today's compiled path:** compiler 3.
+- P-200 before the common supertype, the decisions on storage, the two rows on class loading: compiler 4. Added: P-193 (no part of the old skill named it).
+- The role in `Flatten`: compiler 6, F-561.
+- That a feature's places stand in `records.md` now: compiler 5.
+- "The count stage" is a section of its own, out of "The checker's time", since an edit of the library needs it too. Its facts are as they were. The distance is 0: the summary of batch 44b's gate, and F-53.
+- **Choose the run that can show the fault:** compiler 8. **A change that is meant to change nothing:** compiler 9, with both outputs for the checker (`rung-checker-choice-of-declaration/REPORT.md`, 3.1). **An answer that is kept:** compiler 7, now in "Before an edit". Which library a helper's `String` is read for: `NamingCzar.fortressTypeForForeignJavaType`.
+- **Correct first, and then fast:** compiler 11. P-148. `25d6da7e-8db1`, `51b630e7-2c41`, `00fc395b-1c03`. The timing as a smoke test: compiler 12, `39762a49-53ee`, `d31310e8-d782`, `9ae06bfb-b7ae`.
+- What the report gives: compiler 14. The reviewer's own run: compiler 13, `51b630e7-2c41`.
+- The rest: facts.
+
+## references/library.md
+
+- **Look how the library does this kind of thing:** library 2, core 12. P-27, P-26 (its limit), P-88 (the example). The fourteen components: F-53. `c1d3d4ac-e099`, `6c2d6300-c228`, `4c1e5d6b-5ba9`.
+- **Put into the library what the next program will need too:** library 1. P-27. `9657e246-bbdf`, `6411525a-bc70`, `c350722a-a155`.
+- **This library is to serve both paths:** core 11, from the list of the nearest tests (`OneLibraryComponents.test`). **An api is what others read:** the reason behind the three old cases, worded anew.
+- Where the paths fall short: facts that stood among the decisions.
+- What no running program reaches: library 2 and 4.
+- What a native is for: P-190, `1b71bdad-b719`. Added (the old text gave only the other half of P-190).
+- The rest: facts.
+
+## references/specification.md
+
+- **When the language changes:** P-95, `259802e5-3263`.
+- **The text says what the language is:** library 6. `db1993b9-c261`, `9b67a38f-1e86`.
+- **Everybody can see what the revival changed:** library 7. P-95, P-96, P-97. `259802e5-3263`, `74b56693-fc36`, `72779ec0-0730`. The preface and chapters 1 and 2: P-179, `dccd6e82-5c0d`. Added: what each of the four parts is for.
+- **A test runs a program, and not your sentence:** library 8. `dccd6e82-5c0d`, `143808dd-eac4`.
+- The notes before a missing feature is recorded: library 5. What a listing can show: library 4. The published pages when a brief asks: library 10. The two sides: library 9. The published pages run detached: record 20. The citations of a section: library 11.
+
+## references/exploring.md
+
+- The opening: core 1, `bdebe40e-5a6f`. The three sections stand in a new order: first the procedure, then the weighing, then the choices.
+- **The team's intent comes first:** core 3. P-26, which decides where the team made its later word the rule. `232e471e-416e`, `57135116-8254`, `9fa3bf4f-77ac`.
+- **The work does not stop for a question:** core 2, record 2. `fc804827-0111`, `bdebe40e-5a6f`, `3d3e669d-b254`, `5eb04423-9728`, `5d1b24e8-b2b5`. What a worker builds on while a question waits stays unsaid, by `bdebe40e-5a6f`. The four conditions and the form: facts. What the reason behind the first condition says ("nobody who works in another has to follow it") is the purpose of core 2, a choice that binds others.
+
+## references/tests-writing.md
+
+- "Where a test goes": tests 3, `850e7deb-f2d7`, `059f97db-2d07`.
+- **A defect that you have seen:** tests 4. P-180. `bdebe40e-5a6f`, `10c1b14a-8cc2`. The three ways: facts.
+- "The order": tests 1, P-102, `ada22f19-5d31`. **Test the defect itself:** tests 2, `6bb5eee1-d028`. The first run through the harness: tests 1. The runs in the report: tests 12.
+- "How `XXX` works", the table, and that no key names a failure under walk: `FileTests.java`. The key for the run's error output: `compiler_tests/XXXTryOperandRungE.test`.
+- **An `XXX` test fails because of its defect:** tests 5.
+- **A red `XXX` test:** tests 6, `bdebe40e-5a6f`. The refusal that a red test can show: tests 6, in "Promoting". That the test itself tells the two kinds apart, and a missing row doesn't: the tree has tests that wait for a repair and have no row, such as `tests/XXXGenericNestedPairConvertsWalk.fss` and `tests/XXXImportAliasOperatorWalk.fss`. The old sentence and tests 6 took the row for the sign.
+- **A test is read by somebody whose change has just turned it red:** tests 7. `c803c56a-5f9a`, `1ee1fcee-998f`.
+- **A test of the team's:** tests 8. **What runs in parallel:** tests 9, P-125, `291b1375-3111`. Both have a heading of their own now, out of "Names, comments, citations". A new case under walk alone: tests 12, and the gate's step 7.
+
+## references/tests-running.md
+
+- **Ask what your own change can have broken:** tests 10. `e04ad373-3622`, `329c9103-c8f5`, `65aa661e-3886`. The brief that names a suite: tests 10, the coordinator's word.
+- The demos: tests 13 (whoever lands a tree without a gate runs the driver; a worker runs a demo that it edited or that tries its change), P-79, `batch-roles/gate.md` (which changes), `4f8c05e6-ae76`, `6aa66f7d-4ba7`. A test that fails only among others: tests 11. What no suite checks: tests 12. The folders that nothing runs: tests 3.
+
+## references/gate.md
+
+- **A gate says what is true of this tree, whole:** tests 14. Where a note goes: `gate_compare` in `gate-functions.sh`. Under which library a listed program runs: `suite-compiled/README.md`. A program whose compile gives something else in step 7: tests 11. That the folders to delete are those of the tree's own `tmp/`: record 15. The rest: facts.
+
+## references/committing.md
+
+- **Commit what `main` is to keep,** **Look at what you name:** record 13, core 17. The 85 MB: `f62a5bb0-2994` and commit `85a1454d2`. `df0ea447-86ad`, `73c26132-d5a8`, `212a090c-b062`.
+- **The history is public:** record 18 and 7. P-19. `b6ce56f6-9e0b`.
+- The record's gain with its piece: record 14. Footers and old branches: record 17, `aa4a6f1a-ebc3`, `856c865d-461c`, `4c754391-09d4`. The push of `main` and a refused ref: record 15 and 16.
+
+## references/records.md
+
+- **The report is a file in the tree:** record 14, `5e1a945b-af39`, `19d7a7c6-fc6d`. The place under a silent brief, and that the message names the branch and the commit: added, from record 14. How a defect is recorded stands in `tests-writing.md` alone (tests 4).
+- **Write down what you would have wanted to know:** record 1. `c2153d52-dd70`, `838c1e78-504f`. A question that seems too small: record 2, `c95d99f3-2ca1`.
+- **A point to report is no reason to stop:** record 3. `17627a62-fffb`, `8f71dd45-0043`.
+- **A time holds for one machine and one boot:** record 5. `39762a49-53ee`, `37f357f7-7408`. The bound of the one pair is the checker (P-148) and walk (P-30). For the rest P-206, `ec90392a-74dc`. Added: the skill did not name P-206. How a result is quoted: record 4.
+- **An entry says how things are now:** record 7, `71e1948e-7063`. **One entry holds one subject:** record 8, `c3372759-b594`, `bea83b07-20f1`. **Each thing has one home:** record 9, `cfcaecfd-7cb2`, `41d5414f-5012`.
+- "Reading the record", a query for each moment: record 6, `159c1bc4-590e`, `94389008-f490`. The query for what a brief names, and the ledger and INDEX before a claim of absence: record 6, `85534e94-d2d7`. The open rows of a file, in a climb batch: P-180. **See the whole way of a feature:** compiler 5, moved here from `compiler.md`, since a fix of walk or of the library needs it as much.
+- **FACTS holds what is true of Fortress:** record 10, `0466d550-9bcc`. **Say how far a fact reaches:** record 11, `41d5414f-5012`, P-190.
+- The line in INDEX: record 12, `c8373f02-533a`. The reproducer first, and the draft row: record 4, `f2eb1485-bce2`, `a640137c-43c5`, `fd681e6e-d667`.
+- The rest: facts.
+
+## What round 1 of the test changed here
+
+`evidence/round-1.md` was read before the last pass. Taken from it: facts are used more surely than principles, so each fact stays beside the principle that needs it. A principle that is too sure of itself does harm, so those that add work name their bound: one query, a small report for a small task, the run on the other path and no reading of its code, one run for a time. The push command stands without the list of what must not be added to it, since such a sentence led workers to add something (`refused-push-mend-the-source`). Its other findings are about sending workers, and don't reach this skill.
+
+## The last pass, after the reader of the whole
+
+`evidence/whole-fortress-repo.md` has 23 findings. All are met. In three the way is another than the one proposed:
+
+- 4, the model's text: two sentences in `SKILL.md`, and no file of its own, since the file names stay.
+- 9, the choices that are yours: the condition stays, since it is recorded as a decision of the curator's. Its reason stands beside it.
+- 16, the places of a feature: a heading of their own in `records.md`.
+
+In 23, the long lists, nothing was cut: they were broken at their cases, with the example or the message first.
+
+# The text up to `8ba00e9c91`
+
 Not for a task: an agent doing work never loads this file. It says where each fact in the parts came from, so that the skill can be re-checked when the tree changes. FACTS entries are named by their bold title (print one with `explorations/coordinator/tools/facts-extract.sh 'TITLE WORDS'`). "Exploration" is `explorations/coordinator/build-cache-exploration.md`; "the script" is `explorations/coordinator/climb-batch-workflow.js`; "the manual" is `explorations/coordinator/climb-batch-workflow.md`; "brief-machine" is `explorations/coordinator/process-engineering/evidence/batch-10-designs/blind-brief/machine.md`; "the gate summary" is `explorations/compile-ladder/climb-batch-10/gate/summary.txt`; "the old `CLAUDE.md`" is that file before it was cut to what every session needs, `git show 9cd56be21^:CLAUDE.md`, whose facts now live in these parts and nowhere else in the tree; "the pending edit" is `explorations/coordinator/pending-script-edit.md`. "The reader-new entry" is POSITIONS "The skills are written for a reader new to the repository, and checked against what the workers did."; "the structure comment" is the curator's comment of 2026-10-07, relayed by the coordinator, that each part defines its terms first, describes before it instructs, and keeps each topic in one place.
 
 ## SKILL.md

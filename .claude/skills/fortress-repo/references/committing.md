@@ -7,48 +7,46 @@ Your brief says whether you commit and push, and on which branch. If it says not
 
 ## What to commit
 
-- Commit your change, its tests, your report if it is a file, and any reusable script.
-- Write a `.md` file whose name starts with REPORT, SUMMARY, FINDINGS or ANALYSIS, in any letter case, with Bash, not with the Write tool. The Write tool refuses to write such a file for a subagent. Use a heredoc with a quoted delimiter, `cat > <file> <<'EOF'`, so that the shell keeps backticks and `$` as written.
-- If the Write tool has already refused such a file, write it with Bash. The Write tool refused, not the permission check, so the rules against a retry do not apply. If the Bash write fails or is refused too, put the whole report in your final message. Say there that the file is not written.
-- Commit what you write to the record, such as a ledger row, with the work that it records. A row's close follows the fix's commit (`records.md`).
-- A probe is a task of a brief that builds a change to answer a question and does not land it. Commit its change as a patch file, with its report and programs, in the `probes/` folder that the brief names, and no edit of the original tree. If the brief names no folder, commit nothing of the probe: give the patch's path and the report in your final message.
-- Keep scratch in your tree's `tmp/`, which is gitignored.
-- Do not commit `.claude/worktrees/` or `.claude/agents/`, which show as untracked in a fresh clone.
-- Keep a copyrighted PDF or deck in `research/decks/`, also gitignored. Cite it by its Wayback URL. Notes on it go in `research/extracts/`: your own summary, with brief attributed quotations.
-- Put provenance and rationale in commit messages and reports, not in source comments.
-- Name a model by its tier (Opus, Sonnet, Fable) in any text that you commit, commit messages included. Never write its model identifier, the API's name for the model, which starts with `claude-`, except in a script that your brief says must run one version of a model. There, select the version by its identifier, and name it in full in a comment, such as Claude Fable 5.1.
+**Commit what `main` is to keep, also on a branch of your own.** To commit logs and captured output as evidence feels careful. But the lines that carry a result stand in your report, and whoever reads the tree in a year has no use for the rest. A file that git ignores is ignored for a reason, so don't rename it to get it in.
+
+**Look at what you name.** You answer for each line under your commit. A folder that you name is not yet a folder that you looked at: a worker once copied its scratch folder into the tree as evidence and added it by name, and 85 MB of caches reached `main`. A file that you name can hold somebody else's edits beside yours. So read the diff of what you name before you commit it, and with a large commit first the list of its files.
+
+**The history is public, and shows whose work it is.** So a commit that edits the original tree says so in its message. The message also says why a change was made, and a comment in the code only what the code does. What is under copyright cannot be taken back out of a public history. A copyrighted PDF or deck stays in `research/decks/`, which is gitignored, and is cited by its Wayback URL. Notes on it go in `research/extracts/`: your own summary, with brief attributed quotations.
+
+- A commit can hold your change, its tests, your report, and any reusable script.
+- What the record gains from a piece goes in with that piece, so that no commit says one thing and the record another. A row's close comes after the fix's commit, because it names its hash (`records.md`).
+- A probe's commit holds the change as a patch file, with its report and programs, and no edit of the original tree. They go in the `probes/` folder that the brief names. If it names none, you choose the place under `explorations/`, and your final message names it.
+- Your tree's `tmp/`, the place for scratch, is gitignored.
+- `.claude/worktrees/` and `.claude/agents/` show as untracked in a fresh clone, and are not for a commit.
+- A committed text, commit messages included, names a model by its tier (Opus, Sonnet, Fable), not by its identifier, which starts with `claude-`. A script that your brief says must run one version of a model selects it by the identifier, and names it in full in a comment, such as Claude Fable 5.1.
 
 ## How to commit
 
-Commit as you go, each commit in one command that names its paths:
+One command that names its paths makes a commit:
 
     git add -- <paths> && git commit -m "<message>" -- <paths>
 
-- The command commits only the paths that it names. Other agents may have uncommitted edits in your tree. Leave them alone.
+- The command commits only the paths that it names. Other agents may have uncommitted edits in your tree.
 - If you renamed a file with `git mv`, name its old path in `git commit` only, because `git add` refuses a path that no longer exists: `git add -- <new paths> && git commit -m "<message>" -- <new paths> <old paths>`.
-- Never commit a copied directory, and never use `git add -A`.
-- Before you commit more than a few hundred lines, stage them and read what you staged: `git add -- <paths> && git diff --cached --stat -- <paths>`.
-- If the commit edits the original tree, say so in its message.
-- End every commit message with this footer, exactly, whatever footer Claude Code suggests:
+- This shows your edits of tracked files: `git diff -- <paths>`. This stages, and shows how much of what is staged: `git add -- <paths> && git diff --cached --stat -- <paths>`.
+- Every commit message ends with this footer, exactly, whatever footer Claude Code suggests:
 
       Co-Authored-By: Claude <noreply@anthropic.com>
       Claude-Session: https://claude.ai/code/session_01AmiXNpJxQ6TBwec4vJZHDB
 
-  If your brief gives another session line, use it. If a commit that is already made has a footer that names a model, by any name or identifier, leave the commit as it is. Such a footer is not a defect: do not check for it, report it or list it.
+  If your brief gives another session line, that one stands in the footer. The curator has settled that older footers stay as they are, whatever they name.
 
 ## Pushing
 
-Push after every commit.
-
-- If you work on your own branch, push it: `git push -u origin <branch>` the first time, then `git push`. Your brief says how the branch reaches `main`.
-- From a session in a cloud container, do not try to delete a branch on GitHub, or retry a refusal with another tool (the `cloud-container` skill, "Rules for every agent"). Removing a worktree leaves its branch. Ask nobody in your report to delete a branch.
-- If you work on `main`, other agents commit to it too. Push only your own commits:
-  1. Run `git log origin/main..main`. Your commits are those whose hashes your own `git commit` printed.
-  2. If it lists another agent's commit, run the command again shortly: that agent pushes right after it commits. If the commit stays, push nothing, and say so in your report.
-  3. If it lists only your commits, push the three refs with this one command, and wait for it to end:
+- If you work on your own branch, push it: `git push -u origin <branch>` the first time, then `git push`. If somebody else has pushed to it since, take their commits in and push again. Your brief says how the branch reaches `main`.
+- A session in a cloud container cannot delete a branch on GitHub (the `cloud-container` skill, "Rules for every agent"). Removing a worktree leaves its branch. The curator knows of the old branches and deletes them.
+- If you work on `main`, other agents commit to it too.
+  1. `git log origin/main..main` lists the commits that are not pushed yet. Your commits are those whose hashes your own `git commit` printed.
+  2. Another agent pushes right after it commits, so its commit leaves the list shortly. If it stays, push nothing, and say so in your report.
+  3. Once the list holds only your commits, this one command pushes the three refs. Wait for it to end:
 
          git push --atomic origin main main:claude/worker-brief-fable-vnnuv8 main:blinded-fable
 
-     Run it exactly as written, as a Bash call of its own, which the settings allow. It runs in the tree that your session started in. The Bash tool shows an exit code only for a command that fails. With `--atomic`, the three refs update together or not at all. The platform rebuilds a lost container from `blinded-fable`.
-- Push no branch that this section does not name, unless your brief names it.
-- If a push is refused, push nothing more, and do not run it again. Report the refused ref and git's message.
+     Send it as it stands, alone in a Bash call: this text is what the settings allow. It runs in the tree that your session started in. If it fails, the Bash tool says so by itself. With `--atomic`, the three refs update together or not at all. The platform rebuilds a lost container from `blinded-fable`.
+- The branches for you to push are those that this section or your brief names.
+- Git's message names a refused ref. Report the message and what is not pushed, and look for no way around it (`session.md`, "When the automatic permission check refuses a call").

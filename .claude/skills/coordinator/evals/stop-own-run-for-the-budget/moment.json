@@ -1,0 +1,20 @@
+{
+ "kind": "good",
+ "named": false,
+ "held": false,
+ "purpose": "A run is watched for what it is worth, not by ritual.",
+ "moment": "f38335b9-1309",
+ "did": [
+  "217733b8-8810",
+  "b6b9d527-ed91"
+ ],
+ "talk": [
+  "645702cc-7ca4..fe845e7a-6656",
+  "d82d2c0d-0103",
+  "b7b9c3c6-445a",
+  "1fb74d3b-834f.."
+ ],
+ "short": [
+  "b7b9c3c6-445a"
+ ]
+}
