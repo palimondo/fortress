@@ -32,9 +32,9 @@ In `explorations/compile-ladder/$SLUG/`, on your branch. Your skeptic and the ga
 - the sentences of the specification that your change makes false, with file and line. The record's writer corrects those that your section does not give you;
 - each point to report that you reached, and each defect that you found, with its test or row.
 
-**`record.md`,** the lines that go into the project's record. You do not edit FACTS, the ledger, PLAN, POSITIONS or INDEX yourself, nor `explorations/coordinator/tools/` or `.claude/`, since every rung would collide there.
+**`record.md`,** the lines that go into the project's record. You do not edit FACTS, the ledger, PLAN, POSITIONS or INDEX yourself, nor `explorations/coordinator/tools/` or `.claude/`, since every rung would collide there. One file there is yours to edit, `tools/link-check/known.tsv`, the findings that the gate's class check knows by their rows: if your change repairs such a row, its line goes in the same commit, and the gate shows that the finding is gone.
 
-- The FACTS entry that the change earns: the fact, its source and its test, in a few lines.
+- The FACTS entry that the change earns: the fact, its source and its test, in a few lines. Cite code by the method's name, or by a line at `$BASE`. A line at a commit of your own branch is lost, since that commit does not land.
 - Ledger rows, in the template of `explorations/coordinator/tools/ledger.py`: a new row under the number `NEW-$RUNG-1`, `NEW-$RUNG-2`, which gets its real number after the merge, also where a test names it; a changed row as its whole new line, which says how the gap stands now; a short note where it only adds a fact. Check each line with `ledger.py check --rows <file>`, and never run its `add`, `note`, `rewrite` or `close`. Before you call a row CONTESTED, read the rules that might settle its case. Before a row's claim gets wider, look with `ledger.py find --open` whether another row holds the added case.
 - A section "Revival change", if revived Fortress now differs from what a source of the team says or does. Its part "The change" gives the source and what it says, what the tree now does with the test that shows it, and the reason, and names no rung, batch or question. Its part "Provenance" gives those. Otherwise the line "Revival change: none", with the reason.
 

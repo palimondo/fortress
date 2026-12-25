@@ -36,7 +36,8 @@ public class HandMade implements Opcodes {
         File folder = new File(a[0], "bytecode_cache");
         folder.mkdirs();
         new File(a[0], "nativewrapper_cache").mkdirs();
-        String fault = a[1];
+        boolean beside = a[1].equals("BESIDE A KNOWN ONE");                 // T's fault is NO METHOD, and an expected failure has it too
+        String fault = beside ? "NO METHOD" : a[1];
         boolean mended = a.length > 2;
         jar = new ZipOutputStream(new FileOutputStream(new File(folder, "T.jar")));
         final int INSTANCE = ACC_PUBLIC, STATIC = ACC_PUBLIC | ACC_STATIC, ABSTRACT = ACC_PUBLIC | ACC_ABSTRACT;
@@ -63,6 +64,11 @@ public class HandMade implements Opcodes {
         });
         close(b, "T$Box\u27e6\u27e7");
 
+        if (beside) {
+            ClassWriter x = open(ACC_PUBLIC, "XXXT", "java/lang/Object");
+            method(x, STATIC, "run", "()V", m -> { m.visitMethodInsn(INVOKESTATIC, "T$Helper", "help", "()V", false); m.visitInsn(RETURN); });
+            close(x, "XXXT");
+        }
         ClassWriter t = open(ACC_PUBLIC, "T", "java/lang/Object");
         method(t, STATIC, "run", "()V", m -> {
             m.visitMethodInsn(INVOKESTATIC, "T$Helper", "help", "()V", false);

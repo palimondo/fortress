@@ -24,7 +24,8 @@
 // starts, the number of lanes or anything else that a resume could change, and what a resume has to do anew is a step of the
 // coordinator's before it, or of an agent that starts after what is to be kept. args.lanes and args.holdSkeptics stand in no
 // message and change the order only between rungs, so they may differ at a resume (trials/trial-lanes.js there: 3 lanes,
-// then 1). args.base and args.baseBuild may not. This file may differ from the launch's where it changes no message of an agent that is to be kept: tools/workflow-replay.js RUN_ID says so before the resume. The files of batch-roles/ may be corrected, since only their names are in a message.
+// then 1). args.mended and args.gatherAnyway act after the last rung, and args.mended changes the gather's message and those
+// after it, of agents that had not started. args.base and args.baseBuild may not. This file may differ from the launch's where it changes no message of an agent that is to be kept: tools/workflow-replay.js RUN_ID says so before the resume. The files of batch-roles/ may be corrected, since only their names are in a message.
 
 export const meta = {
   name: 'climb-batch-45',
@@ -37,7 +38,7 @@ export const meta = {
     { title: 'Gather', detail: 'each approved rung applied to main in one commit, and the merged code built' },
     { title: 'Record', detail: 'beside the gate, the facts, the ledger, the specification\'s sentences and the plan brought in line with what landed' },
     { title: 'Review', detail: 'after the record, beside the gate: the merged diff, the skeptics\' fixes and the record read as a whole, once' },
-    { title: 'Gate', detail: 'compileAll and both libraries, incrementally; the suites at four threads, the atomic runs, the interpreter\'s suite on the compiled path; beside them, one after another, the distance, the libraries from nothing and compared, the checker count, microGPT compiled, the demos' },
+    { title: 'Gate', detail: 'compileAll and both libraries, incrementally; the suites at four threads, the class check of what they compiled, the atomic runs, the interpreter\'s suite on the compiled path and the class check of it; beside them, one after another, the distance, the libraries from nothing and compared, the checker count, microGPT compiled and its classes checked, the demos' },
     { title: 'Commit', detail: 'the gate\'s tables landed, microGPT checked under walk with nothing beside it, main pushed in one atomic push, the worktrees removed; no push while a step that cannot be undone is unlifted' },
   ],
 }
@@ -942,6 +943,11 @@ const BATCH_INTRO = "This run is climb batch 45, run 1 of 2, of the record CLIMB
 // =========================== END MANIFEST ==================================
 // The lanes: one for each CPU (args.lanes, else this machine's 4); how they run is at the scatter, below.
 const LANES = (args && Number.isInteger(args.lanes) && args.lanes > 0) ? args.lanes : 4
+// For a resume after the stop before the gather (below). args.mended: ids of rungs that were dropped or stopped and that the
+// coordinator has had mended on their branches since: they count as approved. args.gatherAnyway: the approved rungs go on alone.
+const MENDED = (args && Array.isArray(args.mended)) ? args.mended : []
+const GATHER_ANYWAY = !!(args && args.gatherAnyway)
+MENDED.forEach(id => { if (!RUNGS.some(r => r.id === id)) throw new Error('args.mended names no rung of this run: ' + id) })
 
 const BATCH_DIR = 'explorations/compile-ladder/climb-batch-' + BATCH
 const LOG_DIR = 'tmp/gate-batch-' + BATCH   // the gate's logs, and its results in out/ there; the landing copies them into BATCH_DIR
@@ -976,6 +982,14 @@ RUNGS.forEach(r => {
   const lacks = [['the patch files', /\.patch\b/], ['the probe\'s REPORT.md', /REPORT\.md/], ['a paragraph "**Checks left.**", the checks that the probe did not run, or that there are none', /\*\*Checks left\.\*\*/]].filter(([, form]) => !form.test(r.section)).map(([what]) => what)
   if (r.finishedPatch && lacks.length) throw new Error('rung ' + r.id + ': its worker applies a finished patch (batch-roles/rung-patch.md), and its section does not name ' + lacks.join('; nor '))
   if (!Array.isArray(r.reasons) || r.reasons.length !== r.briefing.length) throw new Error('rung ' + r.id + ': reasons holds one line per briefing key, in order')
+  // expectedCounts: the rows of the gate's summary in which this rung takes tests away on purpose, for its comparison (step 5).
+  if (r.expectedCounts !== undefined && !(Array.isArray(r.expectedCounts) && r.expectedCounts.every(c => c && /^[a-z0-9-]+\/[A-Za-z0-9_]+$/.test(c.suite) && Number.isInteger(c.by) && c.by < 0 && typeof c.why === 'string' && c.why && !/[\t\n]/.test(c.why))))
+    throw new Error('rung ' + r.id + ': expectedCounts holds entries { suite: "<track>/<class>", by: a negative number, why: one line }')
+  // stackedOn: { start, rungs }, for finished patches that were merged one on another before the launch. The rung's branch
+  // starts at the commit start, the base with the patches of the rungs named, which stand before it in the manifest.
+  const s = r.stackedOn, at = RUNGS.indexOf(r)
+  if (s !== undefined && !(s && /^[0-9a-f]{40}$/.test(s.start) && r.finishedPatch && Array.isArray(s.rungs) && s.rungs.length && s.rungs.every(id => RUNGS.slice(0, at).some(o => o.id === id && o.finishedPatch))))
+    throw new Error('rung ' + r.id + ': stackedOn is for a finished patch, and holds start, a full hash, and rungs, the finished patches beneath it, each before it in the manifest')
 })
 const keysOf = (r, field) => Array.isArray(r[field]) ? r[field] : []
 const lookupCommand = (keys) => ['    ' + LOOKUP_TOOL + ' \\'].concat(keys.map((q, i) => '        "' + q + '"' + (i < keys.length - 1 ? ' \\' : ''))).join('\n')
@@ -1032,12 +1046,15 @@ RUNGS.length + ' rungs:',
   ].join('\n')
 }
 
-const rungValues = (rung) => ({ RUNG: rung.id, SLUG: rung.slug, WORKTREE: rung.path, BRANCH: rung.branch })
+// A stacked rung's BASE is its own start, so that its tree begins there and its change is what stands after it.
+const rungValues = (rung) => Object.assign({ RUNG: rung.id, SLUG: rung.slug, WORKTREE: rung.path, BRANCH: rung.branch }, rung.stackedOn ? { BASE: rung.stackedOn.start } : {})
 const sectionPart = (rung) => ['The section of the batch\'s record: ' + rung.id + ', ' + (rung.title || rung.slug), rung.section]
 const pointsPart = (rung) => ['The rung\'s points to report', (rung.pointsToReport || []).map(p => '- ' + p).join('\n') || 'None is named.']
 // A rung tied to another: only the landing is.
 const tiedPart = (rung) => (rung.landsOnlyWith || []).length > 0 && ['It lands only with ' + rung.landsOnlyWith.join(' and '),
-  'Only the landing is tied: the base lacks that change, so this rung builds and passes without it. What only both together can show goes into its report, as a program for the merged tree.']
+  rung.stackedOn ? 'If one of these is not approved, this rung does not land either. Those that stand beneath your patch are in your tree already.' : 'Only the landing is tied: the base lacks that change, so this rung builds and passes without it. What only both together can show goes into its report, as a program for the merged tree.']
+const stackPart = (rung) => rung.stackedOn && ['What your tree holds already',
+  'The finished patches of this batch were merged one on another before the launch. Your branch starts at ' + rung.stackedOn.start + ', and $BASE is that commit here: the batch\'s base with the patches of ' + rung.stackedOn.rungs.join(', ') + ' beneath yours. They are other rungs\' work. The build that the seed copies is the base\'s, without them.']
 const briefingPart = (rung, field) => ['Your briefing', 'Run this in ' + rung.path + ' and read all that it prints:\n\n' + lookupCommand(rung[field])
   + (field === 'briefing' ? '\n\nWhy each entry is there:\n\n' + rung.briefing.map((k, i) => '- ' + k + ': ' + rung.reasons[i]).join('\n') : '')]
 
@@ -1049,18 +1066,22 @@ function rungBrief(rung, round) {
   return brief('rung worker for ' + rung.id, ['rung.md', patch ? 'rung-patch.md' : 'rung-new.md'], rungValues(rung), [
     round && ['What you are called for', call + ' The ruling:\n\n' + json(round.decision)],
     rung.testIsStage && ['Its test is a stage', 'This rung\'s test is the checker count or the distance, and no program can show its goal yet: the stage\'s table is the test, the landed one before and yours after.'],
-    briefingPart(rung, round && round.kind !== 'stop' ? 'checks' : 'briefing'), sectionPart(rung), tiedPart(rung), pointsPart(rung)])
+    briefingPart(rung, round && round.kind !== 'stop' ? 'checks' : 'briefing'), stackPart(rung), sectionPart(rung), tiedPart(rung), pointsPart(rung)])
 }
 const skepticBrief = (rung, worker) => brief('skeptic for ' + rung.id, ['skeptic.md'], rungValues(rung), [
-  briefingPart(rung, 'checks'), sectionPart(rung), tiedPart(rung), pointsPart(rung), ['What the worker returned', 'Its own account, a claim and no evidence:\n\n' + json(worker)]])
+  briefingPart(rung, 'checks'), stackPart(rung), sectionPart(rung), tiedPart(rung), pointsPart(rung), ['What the worker returned', 'Its own account, a claim and no evidence:\n\n' + json(worker)]])
 
 const JUDGE_CALLS = {
   contested: ['Contested repairs: rule on each of these.', (worker, verdict) => ({ contested: verdict.contested || [], workerDecisions: (worker && worker.decisions) || [] })],
   refusal: ['A refusal: the skeptic says that the rung cannot be mended here.', (worker, verdict) => ({ refusalReason: verdict.refusalReason, findings: verdict.findings, fixes: verdict.fixes })],
   stop: ['A stop: is the step one that cannot be undone, or one against a decision on record?', (worker) => ({ stopReason: worker.stopReason, decisions: worker.decisions, summary: worker.summary })],
 }
+// The rungs that land only with this one, directly or through another: what a drop of it takes along.
+const heldBackBy = (id) => RUNGS.reduce((held) => held.concat(RUNGS.filter(m => !held.includes(m.id) && (m.landsOnlyWith || []).some(o => o === id || held.includes(o))).map(m => m.id)), [])
+const dropPart = (rung) => heldBackBy(rung.id).length > 0 && ['What a drop takes along',
+  heldBackBy(rung.id).length + ' of the ' + RUNGS.length + ' rungs of this run land only with this one, directly or through another: ' + heldBackBy(rung.id).join(', ') + '. If you decide drop or stop, none of them lands in this run. That makes no wrong change right. But if one round by your instructions can mend this rung, or can take out of it the one step that is wrong, decide repair.']
 const judgeRungBrief = (kind, rung, worker, verdict) => brief('judge of rung ' + rung.id, ['judge-rung.md'], rungValues(rung), [
-  ['Your question', JUDGE_CALLS[kind][0] + '\n\n' + json(JUDGE_CALLS[kind][1](worker, verdict))], briefingPart(rung, 'checks'), sectionPart(rung)])
+  ['Your question', JUDGE_CALLS[kind][0] + '\n\n' + json(JUDGE_CALLS[kind][1](worker, verdict))], briefingPart(rung, 'checks'), stackPart(rung), dropPart(rung), sectionPart(rung)])
 // kind: 'review'; 'gate' for the first red gate of the batch, and 'gate2', 'gate3' for the one after each repair that such a
 // ruling ordered. red: the gate's red lines that the judge has to rule on, by their numbers. before: the repairs that ran on
 // the merged tree until now, by their labels.
@@ -1072,13 +1093,17 @@ const judgeTreeBrief = (kind, extra, red, before) => brief('judge of the merged 
 const landsAfterText = (approved) => approved.map(r => RUNGS.find(m => m.id === r.rung))
   .filter(m => m && (m.landsOnlyWith || []).length)
   .map(m => m.id + ' after ' + m.landsOnlyWith.join(' and ')).join('; ') || 'none in this batch'
-const approvedPart = (approved) => ['The approved rungs', json(approved.map(r => ({ rung: r.rung, slug: r.slug, branch: r.branch, state: r.state,
+const approvedPart = (approved) => ['The approved rungs', json(approved.map(r => Object.assign({ rung: r.rung, slug: r.slug, branch: r.branch, state: r.state,
     rowsClosed: (r.worker && r.worker.rowsClosed) || [], newRows: (r.worker && r.worker.newRows) || [], pointsToReport: (RUNGS.find(m => m.id === r.rung) || {}).pointsToReport || [],
     skepticFixes: ((r.verdict && r.verdict.fixes) || []).map(f => f && (f.commit + ' ' + f.kind + ': ' + f.finding)),
     rulings: (r.judge && r.judge.rulings) || [], leftForGather: (r.verdict && r.verdict.leftForGather) || [],
-    pointsReached: [].concat((r.worker && r.worker.pointsReached) || [], (r.verdict && r.verdict.pointsReached) || []) })))]
+    pointsReached: [].concat((r.worker && r.worker.pointsReached) || [], (r.verdict && r.verdict.pointsReached) || []) }, r.mendedByHand ? { mendedByHand: r.mendedByHand } : {})))]
+// The stack as the launch had it, with those of its rungs that were not approved, for the gather alone.
+const stackOf = (approved) => RUNGS.filter(m => m.stackedOn || RUNGS.some(o => o.stackedOn && o.stackedOn.rungs.includes(m.id)))
+  .map(m => m.id + ', ' + m.branch + ', starts at ' + (m.stackedOn ? m.stackedOn.start : BASE) + (approved.some(r => r.rung === m.id) ? '' : ': NOT APPROVED, it stays out'))
 const gatherBrief = (approved) => brief('gather', ['main-tree.md', 'gather.md'], {}, [
-  ['Rungs that land only with others', landsAfterText(approved) + '.'], approvedPart(approved)])
+  ['Rungs that land only with others', landsAfterText(approved) + '.'],
+  stackOf(approved).length > 0 && ['The stack', stackOf(approved).map(x => '- ' + x).join('\n')], approvedPart(approved)])
 // The record is written while the gate runs, since no step of it reads one of its files (the study, section 8.2). What
 // keeps the two apart: the writer changes nothing that the gate reads, one agent at a time commits beside the gate (the
 // writer, then the review, then its judge), and the review starts from the finished record.
@@ -1095,7 +1120,8 @@ const checkerDeclared = (ec) => '"' + (ec.counts.length ? ec.counts.join(', ') :
 // told.part: what runs again after a repair and what stands (runsAgain), where that is not everything.
 const gateBrief = (name, expectedMoves, expectedChecker, specData, told) => brief('the gate', ['main-tree.md', 'gate.md'],
   { GATE: name, LEAVING: [].concat.apply([], expectedMoves.map(m => m.match(/\btests\/[A-Za-z0-9_.]+\.fss\b/g) || [])).join(' ') }, [
-  ['What this batch adds to the steps', '- Step 4, testSpecData: ' + specData + '.\n- Step 7, declared to leave the list: ' + (expectedMoves.join('; ') || 'none') + '.\n- Step 8, CHECKER_DECLARED: ' + checkerDeclared(expectedChecker)],
+  ['What this batch adds to the steps', '- Step 4, testSpecData: ' + specData + '.\n- Step 7, declared to leave the list: ' + (expectedMoves.join('; ') || 'none') + '.\n- Step 8, CHECKER_DECLARED: ' + checkerDeclared(expectedChecker)
+    + (expectedChecker.tests.length ? '\n- Step 5, test counts that go down on purpose. Their lines for the summary, tab-separated as they are here:\n\n' + expectedChecker.tests.join('\n') : '')],
   told && told.part && ['Only some steps run again', 'A repair changed the tree, and its judge ruled what it can reach. Run again, by gate.md, "When only some steps run again": ' + (told.part.steps.join(', ') || 'none of the steps below the build') + '.\n\nThe others stand as they ran. Each has a line for the summary, tab-separated as it is here:\n\n' + told.part.stand.map(x => ['# stands', x.step, x.gate, x.head, x.why].join('\t')).join('\n')],
   told && told.cleared.length > 0 && ['Red lines of the gate before, which its judge cleared', json(told.cleared)],
   told && told.answered.length > 0 && ['Red lines of the gate before, which a repair\'s own run answers', json(told.answered)]])
@@ -1197,13 +1223,14 @@ const GATE_SCHEMA = OF({
   green: FLAG('every step ran on this code or stands by your message, and nothing is red'), failing: LIST('one entry for each red line, with the first lines of output that show the failure; empty if green'),
   stopped: FLAG('the gate could not run at all'), compileAll: TEXT(), testFast: TEXT('tests, failures, errors'), testSystem: TEXT('tests, failures, errors'), testSpecData: TEXT('the same, or not run'),
   atomicFourThread: TEXT('how many runs passed, and each line that is not PASS'), demos: TEXT('the driver\'s last line, and each demo that stopped; or why they did not run'), suiteCompiled: TEXT('step 7\'s lines'), nearTheLimit: LIST('each line SLOW of step 7: a program whose compile came near its limit; empty if none'), fromNothing: TEXT('how many class files were compared with those of a build from nothing, and each that differs'),
+  classCheck: TEXT('the lines of the three parts of the class check, its CHECKED lines shortened to their numbers'),
   microgptCompiled: TEXT('the lines VERDICT and rc= of the three programs, with each one\'s wall, and the line all 3; or why the check did not end'), testedHead: TEXT('the hash that tmp/gate-batch-' + BATCH + '/started-<your GATE> holds'),
   checkerCount: TEXT('the total, the last landed one, and every line of the comparison'), distance: TEXT('the same'), summary: TEXT() }, ['green', 'failing', 'stopped', 'fromNothing', 'microgptCompiled', 'testedHead', 'summary'])
 
 const MERGED_REPAIR_SCHEMA = OF(Object.assign({}, RUNG_FIELDS, {
   curatorItems: ROUTED, headBefore: TEXT('the hash before your first commit'), headAfter: TEXT('the hash after your last'), pathsChanged: LIST('every path that git diff --name-only <headBefore> <headAfter> prints'),
   reached: LIST('every line that tests-reached.py printed, each with its tabs; empty if you changed no test file'),
-  testRuns: LIST_OF('each run that repair.md, "What runs again after you", asks of you; empty if none', { how: ENUM(['walk', 'compiled', 'step7', 'demo', 'stage']), test: TEXT('as tests-reached.py names it; a demo by its path; a stage as step 7, checker count or distance'), verdict: ENUM(['pass', 'fail']), lines: TEXT('the command and its verdict') }),
+  testRuns: LIST_OF('each run that repair.md, "What runs again after you", asks of you; empty if none', { how: ENUM(['walk', 'compiled', 'step7', 'demo', 'stage']), test: TEXT('as tests-reached.py names it; a demo by its path; a stage as step 7, checker count, distance or class check'), verdict: ENUM(['pass', 'fail']), lines: TEXT('the command and its verdict') }),
   countChanges: LIST_OF('for each row of the gate\'s summary whose number of tests your commits change; empty if none', { suite: TEXT('the row, as system-0/SystemJUTest'), by: { type: 'integer' }, why: TEXT() }),
   answered: LIST_OF('each red line that a passing run of yours answers, that named a test which the ruling had you take away, or that a ledger row on a demo answers; empty if none', { line: { type: 'integer' }, test: TEXT('the test of that run, or the path of the test taken away'), row: { type: 'integer', description: 'only for a demo that nobody knows how to respell: the ledger row that names it' } }, ['line']),
   gateAgain: LIST_OF('each step of the gate that the ruling lets stand and that your commits can reach all the same; empty if none', { step: ENUM(GATE_STEPS), why: TEXT('what of it they reach') }),
@@ -1239,7 +1266,7 @@ const routedIds = (results) => new Set([].concat.apply([], results.filter(Boolea
 // stage. For anything else that the gate reads, a gate builds the tree again and runs the steps that the judge did not let
 // stand (gateAgain), those that the repair names besides, and those that a run missing or failed here asks for. Where the
 // judge named none, or somebody else changed the code too, the whole gate runs.
-const AFTER_REPAIR = TOOLS + '/after-repair'   // tests-reached.py, step7-again.py, stages-fit.sh
+const AFTER_REPAIR = TOOLS + '/after-repair'   // tests-reached.py, step7-again.py
 const repoPath = (p) => p.trim().replace(/^\.\//, '')
 const TEST_FILE = /^ProjectFortress\/([A-Za-z_]+_tests|tests|test_library)\/[^/]+\.(fss|fsi|test)$/
 const RUN_STEP = { walk: 'testSystem', compiled: 'testFast', step7: 'suite-compiled', demo: 'demos' }     // the step whose verdict on a test a repair's own run replaces
@@ -1249,6 +1276,7 @@ const STAGE_TOOLS = {
   'step 7': [TOOLS + '/suite-compiled/', 'explorations/compile-ladder/repair-r1-atomic-static/run-subset.sh', 'explorations/experiment/env.sh'],
   'checker count': [TOOLS + '/checker-count/'],
   distance: [TOOLS + '/distance/'],
+  'class check': [TOOLS + '/link-check/', TOOLS + '/class-check.py'],
 }
 // Everything else that a step of the gate reads: the build, the two suites, the examples of the specification, its functions,
 // step 7's list, and the three programs of microGPT with what they stand on (tools/mg-compiled.sh). A demo is read by no step of it but the one that runs the demos.
@@ -1654,6 +1682,8 @@ function applyLandsOnlyWith(rungs, manifest) {
   }
 }
 
+for (const id of MENDED) if (byId[id] && !isApproved(byId[id]))
+  byId[id] = Object.assign({}, byId[id], { state: 'approved-after-repair', mendedByHand: 'it was ' + byId[id].state + ' in this run, and was mended on its branch before the run went on' })
 const rungs = applyLandsOnlyWith(RUNGS.map(r => byId[r.id]).filter(Boolean), RUNGS)
 const approved = rungs.filter(isApproved)
 const notLanded = rungs.filter(r => !isApproved(r))
@@ -1664,6 +1694,7 @@ const expectedMoves = [].concat.apply([], approvedEntries.map(m => (m.expectedMo
 const expectedChecker = {
   counts: approvedEntries.filter(m => m.expectedCheckerCount !== undefined).map(m => m.id + ': ' + m.expectedCheckerCount),
   crashes: approvedEntries.filter(m => m.expectedCheckerCrash !== undefined).map(m => m.id + ': ' + m.expectedCheckerCrash),
+  tests: [].concat.apply([], approvedEntries.map(m => (m.expectedCounts || []).map(c => ['# count-declared', c.suite, c.by, 'rung ' + m.id + ': ' + c.why].join('\t')))),
 }
 // testSpecData, which an approved rung brings into the gate, or which the last landed summary already carries.
 const bringsSpecData = approvedEntries.filter(m => (m.gateJoins || []).includes('testSpecData')).map(m => m.id)
@@ -1705,6 +1736,14 @@ function curatorStatus() {
 }
 const finish = (extra) => Object.assign(report, { forCurator: curatorStatus() }, extra)
 
+// Where rungs stand one on another, one that is dropped near the bottom takes most of the run along. The gate, the record and
+// the landing would then be paid for the few beneath it. So the run ends here, with every branch pushed.
+if (withheld.length * 2 > RUNGS.length && !GATHER_ANYWAY) {
+  const fallen = RUNGS.map(m => rungs.find(r => r.rung === m.id) || { rung: m.id, state: 'did not report' }).filter(r => r.state !== 'withheld' && !isApproved(r))
+  log(withheld.length + ' of ' + RUNGS.length + ' rungs are withheld, by ' + fallen.map(r => r.rung + ' (' + r.state + ')').join(', ') + '. The run stops before the gather. Mend that rung on its branch, then resume with args.mended ' + JSON.stringify(fallen.map(r => r.rung))
+    + ' beside the launch\'s args' + (approved.length ? '; or land ' + approved.map(r => r.rung).join(', ') + ' alone, with args.gatherAnyway' : ''))
+  return finish({ landed: false, reason: 'more than half of the rungs are withheld by ' + fallen.map(r => r.rung).join(', ') })
+}
 if (approved.length === 0) {
   log('No rung approved; nothing to gather. ' + rungs.map(r => r.rung + ': ' + r.state).join(', '))
   return finish({ landed: false, reason: 'no rung approved' })

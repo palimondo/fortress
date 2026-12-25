@@ -14,7 +14,10 @@
 #                         failures and empty suites still count per row, and where any of the four tracks'
 #                         own counts changed, one line, COUNT SUMMED (not red) or COUNT DOWN, gives the sum
 #                         and each track's count, before -> after; a line "# tests-after-gate<TAB>row<TAB>n<TAB>why" of the
-#                         last landed summary, a test that a repair added or took away after its gate, counts to that row
+#                         last landed summary, a test that a repair added or took away after its gate, counts to that row;
+#                         a line "# count-declared<TAB>row<TAB>-n<TAB>why" of this summary, tests that a change takes away
+#                         on purpose, lowers what that row has to reach: COUNT DECLARED (not red) where the count is down
+#                         by no more than that, and COUNT DOWN where it is down by more
 #   last_landed_summary   prints the path of the newest landed summary.txt
 #   last_landed_checker_count
 #   last_landed_distance  print the path of the newest landed checker-count.txt and distance.txt, the
@@ -76,13 +79,16 @@ gate_compare () {
           return out }
       FNR == NR && $1 == "# tests-after-gate" { k = key($2) ; base[k] += $3 ; if (k == "compiled-tracks") { tb[$2] += $3 ; trk[$2] = 1 } ; next }
       FNR == NR { if ($0 !~ /^#/ && NF == 5) { k = key($1) ; base[k] += $2 ; if (k == "compiled-tracks") { tb[$1] += $2 ; trk[$1] = 1 } } ; next }
+      $1 == "# count-declared" { k = key($2) ; decl[k] += $3 ; why[k] = why[k] (why[k] == "" ? "" : "; ") $4 ; next }
       $0 !~ /^#/ && NF == 5 {
           k = key($1) ; seen[k] = 1 ; cur[k] += $2
           if (k == "compiled-tracks") { tc[$1] += $2 ; trk[$1] = 1 }
           if ($3 + 0 > 0 || $4 + 0 > 0)              { print "RED\t" $1 "\t" $3 " failures, " $4 " errors" ; bad++ }
           if ($2 + 0 == 0)                           { print "EMPTY\t" $1 ; bad++ }
       }
-      END { for (k in cur) if ((k in base) && cur[k] < base[k]) {
+      END { for (k in decl) if (decl[k] < 0 && (k in cur) && (k in base) && cur[k] < base[k] && cur[k] >= base[k] + decl[k]) {
+                print "COUNT DECLARED\t" k "\t" base[k] " -> " cur[k] "\tdeclared " decl[k] ", " why[k] ; base[k] = cur[k] }
+            for (k in cur) if ((k in base) && cur[k] < base[k]) {
                 print "COUNT DOWN\t" k "\t" base[k] " -> " cur[k] (k == "compiled-tracks" ? "\t" tracks() : "") ; bad++ }
             moved = 0 ; for (t in trk) if (!((t in tb) && (t in tc) && tb[t] == tc[t])) moved = 1
             if (moved && ("compiled-tracks" in cur) && ("compiled-tracks" in base) && cur["compiled-tracks"] >= base["compiled-tracks"])
