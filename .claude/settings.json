@@ -53,36 +53,14 @@
             "command": "/home/user/fortress/.claude/hooks/after-compaction.sh"
           }
         ]
-      },
-      {
-        "matcher": "startup|compact|clear",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/home/user/fortress/.claude/hooks/clone-question.sh",
-            "timeout": 10
-          }
-        ]
       }
     ],
-    "PreToolUse": [
-      {
-        "matcher": "Bash|Read|Write|Edit|NotebookEdit|Glob|Grep|WebFetch|WebSearch|Artifact|ArtifactComments|ArtifactData",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/home/user/fortress/.claude/hooks/clone-question.sh",
-            "timeout": 10
-          }
-        ]
-      }
-    ],
-    "PostToolBatch": [
+    "UserPromptSubmit": [
       {
         "hooks": [
           {
             "type": "command",
-            "command": "/home/user/fortress/.claude/hooks/clone-question.sh",
+            "command": "timeout -k 1 5 /home/user/fortress/.claude/hooks/clone-at-arrival.py 2>/dev/null || true",
             "timeout": 10
           }
         ]
