@@ -1,0 +1,3 @@
+# The link half of XXXUnexportedMethodBesideSupertrait.
+tests=XXXUnexportedMethodBesideSupertrait
+link
