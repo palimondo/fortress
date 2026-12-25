@@ -19,7 +19,7 @@ public class Many {
             out.println("=== " + a[0] + " " + a[i] + (why.isEmpty() ? " ok" : " FAILED") + " " + (System.nanoTime() - t) / 1000000000 + " s");
             String[] s = said.toString("UTF-8").split("\n");
             int n = 0;
-            for (String x : s) { if (x.isBlank() || x.startsWith("\tat ") || x.startsWith("Picked up")) continue; if (n++ < 40) out.println(x.length() > 500 ? x.substring(0, 500) : x); }
+            for (String x : s) { if (x.isBlank() || x.startsWith("\tat ") || x.startsWith("Picked up")) continue; if (n++ < 400) out.println(x.length() > 500 ? x.substring(0, 500) : x); }
             if (!why.isEmpty()) out.println(why);
         }
         System.exit(0);

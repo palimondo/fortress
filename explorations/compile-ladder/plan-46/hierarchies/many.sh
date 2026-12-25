@@ -11,8 +11,9 @@
 #
 # It works in the tree that it lies in, which has to be built with that library, under tmp/hierarchies/, with a caches folder of
 # its own. One JVM compiles all the programs, one walks them, and each compiled one then runs in its own. judge.py says at the
-# end which programs answered wrongly, and on which path. Walk refuses an instance at which two methods meet (review-queue item
-# 720), so a `meet` program shows as refused there.
+# end which programs answered wrongly, and on which path. Walk refuses more hierarchies than the compiler does, as two generic
+# methods whose parameters do not exclude each other (F-252), or an instance at which two methods meet (review-queue item 720):
+# those are counted, and only their compiled run is judged.
 set -u
 lib=${1:?the library} g=${2:?gen or gen2} from=${3:?from} to=${4:?to} ; shift 4
 HERE=$(cd "$(dirname "$0")" && pwd) ; export FORTRESS_HOME=$(cd "$HERE/../../../.." && pwd)
@@ -30,7 +31,12 @@ for s in $(seq "$from" $((to - 1))) ; do
     n=H$g$s ; python3 "$HERE/$g.py" "$s" "$W" "$n" "$@" > /dev/null 2>&1 && [ -f "$n.fss" ] && P+=("$n")
 done
 { java $F -cp "$W/classes:$CP" Many compile "${P[@]}"
-  FORTRESS_LIBRARY= java $F -Dfortress.caches="$W/caches-walk" -cp "$W/classes:$CP" Many walk "${P[@]}"
-  for p in "${P[@]}" ; do echo "=== run $p" ; timeout -k 5 120 "$FORTRESS_HOME/bin/fortress" run "$p" 2>&1 | cut -c1-400 | head -30 ; done
+  rest=("${P[@]}")          # a program that walk refuses as it loads ends the JVM, so the next one starts another
+  while [ ${#rest[@]} -gt 0 ] ; do
+      FORTRESS_LIBRARY= java $F -Dfortress.caches="$W/caches-walk" -cp "$W/classes:$CP" Many walk "${rest[@]}" > "$W/walk.txt" 2>&1 ; cat "$W/walk.txt"
+      n=$(grep -c '^=== walk ' "$W/walk.txt") ; [ "$n" -ge ${#rest[@]} ] && break
+      echo "=== walk ${rest[$n]} REFUSED" ; rest=("${rest[@]:$((n + 1))}")
+  done
+  for p in "${P[@]}" ; do echo "=== run $p" ; timeout -k 5 120 "$FORTRESS_HOME/bin/fortress" run "$p" 2>&1 | cut -c1-400 | head -400 ; done
 } > "$W/said.txt" 2>&1
 python3 "$HERE/judge.py" "$W/said.txt"
