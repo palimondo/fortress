@@ -2,7 +2,7 @@
 
 This part is for work on entries of FACTS or POSITIONS, or on rows of the gap ledger. It can be a handful of facts or a whole file. What a good entry is stands in `references/record.md`.
 
-**The record landing and the clarity workflow are one process with two ways in.** The rules of an entry and the checks are the same. The landing takes what a batch changed. The clarity workflow takes any entries by their numbers, such as the facts of one probe. After each landing it runs on the facts that came in beside the batches (`references/batch.md`, "The landing", step 6).
+The record landing rewrites what a batch changed, and the clarity workflow any entries that you name by number. Both hold to the same rules of an entry.
 
 ## A consolidation
 

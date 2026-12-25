@@ -250,7 +250,7 @@ Load a part before the work that it is for. The boot loads the first two.
 - `references/record.md`: before you write or change an entry of the record.
 - `references/batch.md`: a batch, from its preparation to its review. Also the checker count and the distance, which show how far it is to the switch-over.
 - `references/road.md`: a design question, an obstacle that is to go into PLAN, the early decisions, an idle hour.
-- `references/consolidation.md`: entries or rows, a few or all, are to be rewritten, traced or sorted.
+- `references/consolidation.md`: a workflow is to rewrite, trace or sort entries or rows.
 - `references/skill-rewrite.md`: a skill is to change.
 - `references/pages.md`: a page is to be made or updated.
 - `references/analysis.md`: what something cost, what happened and why, what you still owe him or he agreed to.
