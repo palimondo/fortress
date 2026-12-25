@@ -76,3 +76,7 @@
 {"id": "0ed79086-e37f", "file": "/root/.claude/projects/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d/tool-results/bcgscm4sm.txt", "how": "read", "part": "from 1900 bytes, filtered"}
 {"id": "c7a4fa13-0c92", "file": "/root/.claude/projects/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d/tool-results/bcgscm4sm.txt", "how": "read", "part": "from 17400 bytes"}
 {"id": "912b67b3-5632", "file": "/tmp/claude-0/s/942566632896/scratchpad/skill-1225/principles.md", "how": "read", "part": "part, filtered"}
+{"id": "9bf0eddf-dbb0", "file": ".claude/skills/coordinator/references/sources.md", "version": "1239f163793d", "how": "searched", "part": "3-3 5-5 14-14 93-93 133-133 139-139 148-148, filtered", "words": "2026-12-25"}
+{"id": "9bf0eddf-dbb0", "file": ".claude/skills/fortress-repo/references/sources.md", "version": "f149e006c015", "how": "searched", "part": "5-5 7-7 2689-2689 2707-2707 2716-2716 2720-2720 2727-2727, filtered", "words": "2026-12-25"}
+{"id": "69932188-7c36", "file": ".claude/skills/coordinator/references/sources.md", "version": "1239f163793d", "how": "read", "part": "148-160, filtered"}
+{"id": "69932188-7c36", "file": ".claude/skills/fortress-repo/references/sources.md", "version": "f149e006c015", "how": "read", "part": "2727-2738, filtered"}
