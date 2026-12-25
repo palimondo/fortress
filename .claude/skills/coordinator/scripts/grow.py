@@ -508,6 +508,14 @@ def write(root):
             if '/workers/' in path:
                 lenses.write_lens(base, 'workers', twins[p.part], lenses.lines(path)[1:], lenses.by_script(), on=())
             os.remove(path)
+        for lens in lenses.READERS:         # the marks go with their part: nobody reads it a second time
+            path, there = lens_file(base, lens, p.name), lens_file(base, lens, twins[p.part].name)
+            if os.path.exists(path):
+                if not os.path.exists(there):
+                    head, *found = lenses.lines(path)
+                    head.update(of=twins[p.part].of, on={x: y if y == OPEN else lenses.hash_of(lens_file(base, x, twins[p.part].name)) for x, y in head['on'].items()})
+                    conversation.save(there, conversation.encoded([head, *found]), twins[p.part].start, twins[p.part].end)
+                os.remove(path)
     made = [x for x in sorted(SCRIPTS, key='files'.__eq__) if x in vars(Sources) and (is_permanent(base, x) or os.path.isdir('%s/%s' % (base, x)))]
     empty = [x for x in made if not names(x)]       # somebody made or emptied the folder, and it is to be filled
     grew = {guid for guid, files in transcripts(projects).items() if max(map(os.path.getmtime, files)) >= since}

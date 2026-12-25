@@ -14,11 +14,19 @@ conversation/, from where the backup takes them. marks.py asks them. What each v
                                               word that is not the reader's own stands in the talk
   annotations.py --size [NAME]                how large they are beside the talk that they are about, field by field
   annotations.py --gloss ID...                the gloss of a point, or those of a message
+  annotations.py --unread [NAME]              the talk that no reader has marked yet
+  annotations.py --restore STEPS PART...      writes the files of the steps again, from the lenses, into READING_BASE: for a pass that is to
+                                              be made anew. PART is the ID that a part starts with. annotate.py does it by itself
 
 The first line of a file says what it is, as in every lens; then comes a line for each message or text that holds marks:
 
   {"id":"c2622ea3-8415","episode":"68f28ffe-4a81.1","subject":"copy hook","topic":"copies of the coordinator",
    "points":[{"n":1,"at":[0,24],"act":"accept","to":["cd095b97-1d78.3"]},{"n":3,"at":[25,61],"act":"request+standing","to":["?hook size"]}]}
+
+These two lenses are the one home of the marks: the steps' files are made from them where they lack (restore), and a mark that is wrong is
+corrected here. A part that still goes on is stored too, as far as it is read (new_talk.py): its first line says "open" where else the hash of
+its conversation stands, and "until" names the last message or text that a reader has had, and "known" the last record that there was then (left() says what for). When the
+rest is read, the hash comes in.
 
 The points stand in the order of the text. "n" is a point's number in its message, and "c2622ea3-8415.3" points to it: the number, not the
 place in the array. It never changes, and once a point has fallen away its number is not given again; "gone" beside the ID lists these. A
@@ -67,6 +75,44 @@ def stored(what, part, base=None):
     return B.stored(what, part, base or home())
 
 
+def first_line(what, part, base=None):
+    """What a stored file says of itself; {} without a file."""
+    path = W.lenses.lens_file(base or home(), what, part.name)
+    if not os.path.exists(path):
+        return {}
+    with open(path) as f:
+        return json.loads(f.readline())
+
+
+def left(part, head):
+    """What nobody has read of a part, by the first line of its marks: (its messages and texts, IDs of those among them that came late). A
+    comment on a page has the time at which it was written, so it can come to stand before what was read by then: its record is newer than the
+    one that "known" names."""
+    rows = [r for r in W.rows(part) if r['kind'] in ('curator', 'coordinator') and r['text'] not in ('.', '')]
+    ids = [r['id'] for r in rows]
+    if head.get('until') not in ids:
+        return rows, []
+    k, lines = ids.index(head['until']) + 1, W.lines_of(part)
+    at = next((n for n, x in enumerate(lines) if W.short_id(x['uuid']) == head.get('known')), len(lines))
+    new = json.dumps(lines[at + 1:])
+    late = [r for r in rows[:k] if r.get('via') == 'page' and '"%s' % r['id'] in new]
+    return late + rows[k:], [r['id'] for r in late]
+
+
+def unread(name='', base=None, since=''):
+    """The talk that no reader has marked, in the parts that begin at a moment or later: [(part, left() of it, the first line of its marks or
+    {})]. A part without a word of the curator's counts for nothing, and so does the end of one."""
+    out = []
+    for part in W.everything()[0]:
+        head = first_line(lens(name), part, base)
+        if part.start < since and not head or head and not head.get('until'):
+            continue
+        rows, late = left(part, head)
+        if late or any(r['kind'] == 'curator' for r in rows):
+            out.append((part, rows, late, head))
+    return out
+
+
 def table(name='', base=None):
     """{narrow topic: its wide one}"""
     path = '%s/%s/topics.json' % (base or home(), lens(name))
@@ -94,6 +140,37 @@ def steps(tag, part):
                 p.update({k: [{'id': i} for i in x[k]] for k in ('restates', 'replaces') if k in x})
                 p.update({k: x[k] for k in ('ground', 'asked', 'topic') if k in x})
     return points, episodes, list(B.stored('names-' + tag, part) or ()), read
+
+
+def restore(tag, name, part, base=None):
+    """The files of the steps, made again from the stored lenses into the folder of the steps (blocks.TRIAL): the points with their numbers,
+    so that a pass can be made anew, or go on, and the join gives the same lines. What only a step of its own needs is not in the lenses: which
+    points "cut" had asked about, and a claim that was not somebody else's. Gives whether something was stored of the part."""
+    lines = stored(lens(name), part, base)
+    if lines is None:
+        return False
+    head, (points, episodes, names, read), said = first_line(lens(name), part, base), unpack(lines, table(name, base)), glosses(name, part, base)
+    by, out = dict(x.partition(': ')[::2] for x in head['by'].split('; ')), collections.defaultdict(list)
+    for i, act in read.items():
+        mine = [p for j, p in points.items() if B.bare(j) == i]
+        for p in mine:
+            out['marks'].append({k: v for k, v in dict(id=p['id'], at=p['at'], act=p['act'], more=[x for x in p['more'] if x == I.DONE], says=said.get(p['id'], ''), subject=p['subject'], episode=p.get('episode'), to=p['to'], retracts=p.get('retracts'), made=p.get('made')).items() if v not in (None, '', []) or k in ('to', 'at', 'more')})
+            out['extras'].append(dict(id=p['id'], more=[x for x in p['more'] if x != I.DONE]))
+            out['claims'] += [dict(id=p['id'], ground=p.get('ground'))] * ('ground' in p)
+            out['again'].append(dict(id=p['id'], **{k: [t['id'] for t in p.get(k, ())] for k in ('restates', 'replaces')}))
+            out['topics'] += [dict(id=p['id'], topic=p.get('topic'))] * ('topic' in p)
+        if not mine and act != 'read':
+            out['marks'].append(dict(id=i, act=act))
+    out['marks'] += [dict(id='%s.%d' % (line['id'], n), at=[-1, -1], act='gone', says='', subject='') for line in lines for n in line.get('gone', ())]
+    out['names'], out['episodes'] = names, list(episodes.values())
+    first, *more = tag.split('+')
+    for x, file in [(x, '%s-%s' % (x, first)) for x in ('marks', 'names', 'episodes')] + [(x.partition('-')[0], x) for x in more]:
+        path = W.lenses.lens_file(B.TRIAL, file, part.name)
+        if out[x] or x in by:
+            save(path, ''.join(json.dumps(y, ensure_ascii=False) + '\n' for y in [dict(lens=file, of=part.of, part=part.part, on=head['on'], by=by.get(x, by.get('marks', '')), made=head['made']), *out[x]]))
+        elif os.path.exists(path):
+            os.remove(path)
+    return True
 
 
 # ---- the stored form ----
@@ -229,8 +306,9 @@ def fallen(tag, name, part, points, base):
     return gone, wrong
 
 
-def made_of(tag, name, part, drop, base):
-    """What the steps of a part come to: (the files' first line, {lens: lines}, {narrow topic: wide}, [what is wrong]); None without a reading."""
+def made_of(tag, name, part, drop, base, until=None):
+    """What the steps of a part come to: (the files' first line, {lens: lines}, {narrow topic: wide}, [what is wrong]); None without a reading.
+    until: of a part that has more, (the last message or text that was read, the last record that there was then)."""
     points, episodes, names, read = steps(tag, part)
     if not read:
         return None
@@ -238,19 +316,22 @@ def made_of(tag, name, part, drop, base):
     on = lambda x: W.lenses.lens_file(B.TRIAL, x, part.name)
     heads = {x: W.lenses.lines(on(x))[0] for x in ['marks-' + tag.split('+')[0], *tag.split('+')[1:]] if os.path.exists(on(x))}
     ground, now = heads['marks-' + tag.split('+')[0]]['on'].get('conversation'), W.lenses.hash_of(W.lenses.lens_file(W.BACKUP + '/workbench', 'conversation', part.name))
-    if part.open or ground != now:
-        wrong.append('%s: its conversation %s' % (part.name, 'has not ended' if part.open else 'has changed since it was read, so its ranges may not fit'))
-    head = dict(of=part.of, part=part.part, on=dict(conversation=ground), by='; '.join('%s: %s' % (x.partition('-')[0], h['by']) for x, h in heads.items()), made=max(h['made'] for h in heads.values()))
+    if part.open and not until:
+        wrong.append('%s: its conversation has not ended' % part.name)
+    elif not until and ground not in (now, W.lenses.OPEN):
+        wrong.append('%s: its conversation has changed since it was read, so its ranges may not fit' % part.name)
+    head = dict(of=part.of, part=part.part, on=dict(conversation=W.lenses.OPEN if until else now), **(dict(until=until[0], known=until[1]) if until else {}), by='; '.join('%s: %s' % (x.partition('-')[0], h['by']) for x, h in heads.items()), made=max(h['made'] for h in heads.values()))
     lines = pack(points, episodes, names, read, gone, drop)
     return head, {lens(name): lines, beside(name): [] if 'glosses' in drop else list(explained(lines, points))}, {p['topic'][1]: p['topic'][0] for p in points.values() if p.get('topic')}, wrong
 
 
-def join(tag, name='', only=None, drop=(), base=None):
+def join(tag, name='', only=None, drop=(), base=None, until=None):
     """Joins what the steps have left for all parts, or for those of these names, and stores it: (parts, how many files are new or changed).
-    All at once, since the pointers of one part lead into others: if anything is wrong, nothing is written, and it ends with a message."""
+    All at once, since the pointers of one part lead into others: if anything is wrong, nothing is written, and it ends with a message.
+    until: {name of a part that is not read to its end: (the last message or text that was read, the last record that there was)}"""
     base = base or home()
     parts = [p for p in W.everything()[0] if only is None or p.name in only]
-    new = {p: x for p in parts for x in [made_of(tag, name, p, drop, base)] if x}
+    new = {p: x for p in parts for x in [made_of(tag, name, p, drop, base, (until or {}).get(p.name))] if x}
     wrong = [x for *_, L in new.values() for x in L] or faults([x[1][lens(name)] if p in new else stored(lens(name), p, base) or () for p in W.everything()[0] for x in [new.get(p)]])
     if wrong:
         sys.exit('nothing stored, %d faults: %s' % (len(wrong), '; '.join(wrong[:8])))
@@ -259,7 +340,8 @@ def join(tag, name='', only=None, drop=(), base=None):
         changed += topics(name, base, {n: w for _, _, found, _ in new.values() for n, w in found.items()})
         for p, (head, files, _, _) in new.items():
             for x, lines in files.items():
-                if lines:
+                was, facts = first_line(x, p, base), lambda h: {k: v for k, v in h.items() if k not in ('by', 'made')}
+                if lines and not (facts(was) == facts(dict(lens=x, **head)) and stored(x, p, base) == lines):          # by whom and when is no news
                     text = ''.join(json.dumps(y, ensure_ascii=False, separators=(',', ':')) + '\n' for y in [dict(lens=x, **head), *lines])
                     changed += bool(W.lenses.conversation.save(W.lenses.lens_file(base, x, p.name), text.encode('utf-8', 'replace'), p.start, p.end))
     return len(new), changed
@@ -268,11 +350,12 @@ def join(tag, name='', only=None, drop=(), base=None):
 def faults(files):
     """What is wrong in the lines of all parts: a number that stands twice in its message or has fallen away, a pointer that leads to no
     point, and in a name or in words to search for a word that the talk doesn't have. The other words are the reader's own."""
-    there, wrong, said = set(), [], {w for t in B.texts() for w, _, _ in B.words_of(t.text)}
+    there, wrong, said, size = set(), [], {w for t in B.texts() for w, _, _ in B.words_of(t.text)}, {t.id: len(t.text) for t in B.texts()}
     for line in (x for lines in files for x in lines):
         for x in line['points']:
             i = '%s.%d' % (line['id'], x['n'])
             wrong += [i + ' stands twice'] * (i in there) + [i + ' has fallen away'] * (x['n'] in line.get('gone', ()))
+            wrong += [i + ' goes past the end of its text'] * (x['at'][1] > size.get(line['id'], 1 << 30))
             there.add(i)
         for text in [name for name, _, _ in line.get('names', ())] + [t[1:] for x in line['points'] for k in I.LINKS for t in x.get(k, ()) if t[:1] == '?']:
             wrong += ['%s: the talk has no word "%s"' % (line['id'], w) for w, _, _ in B.words_of(text) if w not in said]
@@ -325,6 +408,13 @@ def main(*what):
         print('%d parts joined, %d files new or changed' % join(*rest[1:3], drop=drop, base=base))
     elif rest[0] == '--check':
         print('\n'.join(check(*rest[1:2], base=base)) or 'every number stands once, every pointer leads to a point, every word that is not the reader\'s own stands in the talk')
+    elif rest[0] == '--unread':
+        for part, rows, _, begun in unread(*rest[1:2], base=base):
+            print('%s to %s, %s to %s: %d messages of the curator\'s, %d characters%s' % (rows[0]['id'], rows[-1]['id'], rows[0]['ts'][:16], rows[-1]['ts'][:16], sum(r['kind'] == 'curator' for r in rows), sum(len(r['text']) for r in rows), '; what stands before in this part is read' if begun else ''))
+    elif rest[0] == '--restore' and len(rest) > 2:
+        for part in W.everything()[0]:
+            if any(part.part.partition('-')[2].startswith(x) or part.name == x for x in rest[2:]):
+                print(part.name, 'restored into ' + B.TRIAL if restore(rest[1], '', part, base) else 'is not stored')
     elif rest[0] == '--gloss':
         for part in W.everything()[0]:
             for i, text in glosses('', part, base).items():

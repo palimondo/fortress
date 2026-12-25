@@ -1,0 +1,7 @@
+{
+ "on": true,
+ "from": "2026-12-24T18:30",
+ "size": 38000, "lanes": 6, "most": 48000, "minutes": 40, "dollars a day": 50,
+ "readers": {"small": "haiku", "middle": "sonnet", "large": "opus"},
+ "steps": [["read", "middle", "medium"], ["cut", "small", "medium"], ["extras", "small", "medium"], ["claims", "small", "medium"], ["topics", "large", "low"], ["again", "middle", "medium"]]
+}

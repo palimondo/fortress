@@ -16,3 +16,7 @@ Changed on 2026-12-24: a pass whose session has ended makes its commit and
 leaves the push to the next (`push=left`), `push=failed` is followed by git's
 reason, and each push is followed by a step that brings `workbench/` up to
 date (`../process-engineering/workbench/README.md`).
+
+Changed on the branch `wip/new-talk`, 2026-12-24, and not yet in the copy that
+runs: behind that step the runner starts `annotate/new_talk.py` of the
+`coordinator` skill, which has new talk marked. Its settings hold the switch.

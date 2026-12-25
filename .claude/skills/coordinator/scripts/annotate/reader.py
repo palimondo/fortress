@@ -63,7 +63,8 @@ class Share:
     """A stretch of the conversation for a reader: numbered lines, no ID, no date, no model, no size. first: the number of the
     first line to be marked; the lines before it only show what was said."""
 
-    def __init__(self, what, whole=None, a=0, b=None, lead=0):
+    def __init__(self, what, whole=None, a=0, b=None, lead=0, late=None):
+        """late: (ID of a text, IDs of messages) puts these messages behind that text: they reached the talk after it was read."""
         if whole:
             self.what, self.context, self.part, rows = whole.what, whole.context, whole.part, [dict(r) for r in whole.rows[lead:b]]
         else:
@@ -71,6 +72,11 @@ class Share:
             self.context, rows = W.stretch(what)
             self.part = W.part_named(self.context)[0]
             rows = [dict(r) for r in rows if r['kind'] != 'context' and (r['kind'] == 'work' or r['text'] not in ('.', ''))]
+            if late and late[1]:
+                moved = [r for r in rows if r['kind'] != 'work' and r['id'] in late[1]]
+                rows = [r for r in rows if not any(r is x for x in moved)]
+                k = next(n for n, r in enumerate(rows) if r['kind'] != 'work' and r['id'] == late[0]) + 1
+                rows[k:k] = moved
         self.rows, self.first = rows, a - lead + 1
         self.own = rows[a - lead:]
         everything = len(self.own) == len([r for r in self.context if r['kind'] not in W.ROWS and r['kind'] != 'context' and (r['kind'] == 'work' or r['text'] not in ('.', ''))])

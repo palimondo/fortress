@@ -46,7 +46,7 @@ def answer(Q, tag, ask):
     out = io.StringIO()
     with contextlib.redirect_stdout(out):
         Q.main(tag, *ask)
-    return out.getvalue()
+    return out.getvalue().partition('\n' + Q.UNMARKED)[0]          # which talk is unmarked is no matter of the form
 
 
 # ---- the keys ----
