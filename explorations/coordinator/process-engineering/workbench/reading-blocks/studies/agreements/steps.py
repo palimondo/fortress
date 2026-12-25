@@ -78,12 +78,16 @@ def pairer(R, k, text, L):
     return R.lines('pair %d' % k, judge, lambda got: ['departure %d has no line' % n for n in sorted(set(L) - {v[0] for v in got})])
 
 
-def run(R):
-    texts, index = R.cut('cut', 'agreements/agreements.py')
-    T, stamp = R.T, C.stamp
+def left_out(R):
+    path = R.out + '/left-out.txt'
+    return set(open(path).read().split()) if os.path.exists(path) else set()
+
+
+def find_pairs(R, T, texts):
+    """The first two steps: which departure breaks what, also where that was said in another share. They end in OUT/pairs.jsonl."""
+    stamp = C.stamp
     of = {k: {int(n): i for n, i in re.findall(r'^\*\*(\d+)\*\* \S+ \S+ ([0-9a-f]{8}-[0-9a-f]{4})', text, re.M)} for k, text in texts.items()}
     got = R.ask('pair', [(str(k), 'low', ask_text(FOLDER + '/pair.md', text=texts[k]), pairer(R, k, texts[k], of[k])) for k in texts])
-    missing, index, texts = [index[k] for k in index if str(k) not in got], {k: index[k] for k in index if str(k) in got}, {k: texts[k] for k in texts if str(k) in got}
     said = {of[int(k)][v[0]]: (v[0], v[1], v[2] if len(v) > 2 else '') for k, L in got.items() for v in L}
 
     # ---- what lies in another share ----
@@ -99,11 +103,21 @@ def run(R):
         jobs.append((str(k // 25 + 1), 'low', ask_text(FOLDER + '/elsewhere.md', text='\n\n'.join('# Departure ' + x.lstrip('*').replace('**', '', 1) for x in text)), R.lines('elsewhere', fine, lambda got, held=held: ['departure %d has no line' % n for n in sorted(set(held) - {v[0] for v in got})])))
     found = {v[0]: v[1] for L in (R.ask('elsewhere', jobs) if jobs else {}).values() for v in L if v[1] != 'none'}
     pairs = [dict(id=i, breaks=x if isinstance(x, list) else found.get(n, []), said=x if isinstance(x, str) else 'here', words=w) for i, (n, x, w) in said.items()]
-    lines = R.write('pairs.jsonl', ''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in pairs))
+    R.write('pairs.jsonl', ''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in pairs))
     broken = [r for r in pairs if r['breaks']]
     print('%d departures: %d break something agreed, %d of these said in another share; for %d nobody found the words' % (len(pairs), len(broken), sum(r['said'] == 'elsewhere' for r in broken), sum(r['said'] == 'elsewhere' and not r['breaks'] for r in pairs)))
-    old = R.known('agreements', [dict(id=r['id'], breaks=r['breaks']) for r in broken], set(said))
 
+
+def run(R):
+    texts, index = R.cut('cut', 'agreements/agreements.py')
+    T, stamp = R.T, C.stamp
+    missing = [index[k] for k in index if 'pair:%s' % k in left_out(R)]
+    index, texts = ({k: v for k, v in x.items() if 'pair:%s' % k not in left_out(R)} for x in (index, texts))
+    if not os.path.exists(R.out + '/pairs.jsonl'):          # once settled they stay, though the marks that the search goes by are added to
+        find_pairs(R, T, texts)
+    with open(R.out + '/pairs.jsonl') as f:
+        pairs = [json.loads(x) for x in f]
+    old = R.known('agreements', [dict(id=r['id'], breaks=r['breaks']) for r in pairs if r['breaks']], {r['id'] for r in pairs})
     R.pause('pairs')
 
     # ---- the cases ----

@@ -188,7 +188,7 @@ def cases(T, o):
                 ev.append((ts, y))
         # what the coordinator had written down: half a day after it was agreed, or before the loss showed, and as it stood when it showed
         half = W.lenses.iso(W.seconds(M.text[A[0]].ts) + 43200)
-        for ts in dict.fromkeys([min(half, last)] + [M.text[D[0]].ts] * bool(D and M.text[D[0]].ts > half)):
+        for ts in dict.fromkeys([min(half, last)] + [M.text[i].ts for i in D[:1] if M.text[i].ts > half]):
             ev.append((ts, '- **the record** as it stood on %s, nearest in words:\n%s' % (stamp(ts), written.shown(ts, core))))
         words = {tuple(x[k:k + 6]) for i in A if M.text[i].who == 'curator' for x in [[w.lower() for w in re.findall(r'[^\W_]+', M.text[i].text)]] for k in range(len(x) - 5)}
         ev += work.near(first, last, core, words, [M.text[i].ts for i in A])

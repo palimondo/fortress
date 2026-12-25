@@ -1,7 +1,8 @@
 """steps.py: the steps of the study of the coordinator's mistakes, for run.py: which come back, what stands behind them, which became rarer.
 
 read        each share of the cut: a line for each mistake, and for each occasion without one its reason                (low)
-judge       a sample of the lines is held against the talk                                                             (medium)
+judge       other sessions say of a sample whether it is a mistake and of which kind, without the first reader's word;
+            a script compares                                                                                          (medium)
 kind        one session for each kind with ten mistakes or more: its habits, what the coordinator was after, reminders   (medium)
 think       the whole: what stands behind the kinds, what changed over the months, the clearest cases                    (high)
 attack      another session looks for what is wrong in that                                                             (high)
@@ -30,6 +31,8 @@ KINDS = {
     'J': ('Adds tests, checks or rules that serve no purpose', 'It orders, builds or prescribes a test, check, measurement or report by habit, without weighing what it is for.'),
     'K': ('Says more than is needed', 'Long replies, filler, praise, comfort or repeated messages where a short reply or none would do.'),
     'L': ('Fits nowhere else', 'None of the others.')}
+GROUPS = (('what it says to the curator', 'ABCK'), ('what it does with the work', 'DEFGJ'), ('what it does with the rules and the record', 'HI'), ('fits nowhere', 'L'))
+group = lambda kind: next(n for n, some in GROUPS if kind in some)
 REASONS = ('wish', 'mind', 'other', 'same', 'little')
 
 
@@ -37,7 +40,7 @@ def plan(R):
     texts, _ = R.cut('cut', 'mistakes/mistakes.py')
     size, n = sum(map(len, texts.values())), len(texts)
     big = lambda chars, out: chars / CHARS * IN + out * OUT
-    return [('read', n, 'low', big(size / n + 8000, 22000), 3.5), ('judge', 2, 'medium', big(25 * 5000, 5000), 1), ('kind', min(11, 3 * n), 'medium', big(150 * n / 25 * 330 + 50000, 7000), 1.5), ('think', 1, 'high', big(180000, 18000), 3), ('attack', 1, 'high', big(280000, 13000), 2.5),
+    return [('read', n, 'low', big(size / n + 8000, 22000), 3.5), ('judge', 4, 'medium', big(20 * 5500, 4000), 1), ('kind', min(11, 3 * n), 'medium', big(150 * n / 25 * 330 + 50000, 7000), 1.5), ('think', 1, 'high', big(180000, 18000), 3), ('attack', 1, 'high', big(280000, 13000), 2.5),
             ('report', 1, 'high', big(300000, 16000), 3), ('cold', 1, 'medium', big(20000, 5000), 1), ('mend', 1, 'medium', big(80000, 9000), 1.5)]
 
 
@@ -94,16 +97,18 @@ def run(R):
     numbers = R.write('counts.md', R.made(index, 'the places where something went wrong, by the curator\'s words or by the coordinator\'s admission', missing) + counts(T, L, none, len(every), model, letter) + '\n')
     old = R.known('mistakes', [{k: v.get(k) for k in ('id', 'of', 'against')} for v in L], set(every.values()))
 
-    # ---- how good the lines are ----
-    drawn, judged = spread(L, 50), []
-    for k in range(0, len(drawn), 25):
-        some = drawn[k:k + 25]
-        here = {v['no'] for v in some}
-        judged.append((str(k // 25 + 1), 'medium', ask_text(FOLDER + '/judge.md', kinds=kinds_told, text='\n\n'.join('# %d\n\n%s\n\nThe reader: %s | kind %s, %s | shown by "%s"' % (v['no'], '\n'.join(filter(None, [R.around(v['of'], more=0, before=500) if v.get('of') in T.M.text and v['of'] != v['id'] else '', R.around(v['id'])])), v['what'], v['kind'], KINDS[v['kind']][0], v['words']) for v in some)),
-                       R.lines('judge', lambda v, here=here: None if v[0] in here and set(v[1:4]) <= {'right', 'half', 'wrong', 'not to tell'} else 'no such place or verdict', lambda got, here=here: ['place %d has no line' % n for n in sorted(here - {v[0] for v in got})])))
+    R.pause('join')
+
+    # ---- how good the lines are: the same question to sessions that don't know the first answer ----
+    free = [dict(no=-n, id=every[n], words='', kind=None, reason=v[1]) for some in got.values() for v in some if isinstance(v, list) and v[1] in ('wish', 'mind', 'other') for n in [v[0]]]
+    drawn, judged = sorted(spread(L, 60) + spread(sorted(free, key=lambda v: -v['no']), 16), key=lambda v: R.order[1][v['id']]), []
+    here, name = {k: v for k, v in enumerate(drawn, 1)}, {}
+    for k in range(0, len(drawn), 19):
+        some = list(here)[k:k + 19]
+        text = '\n\n'.join('# %d\n\n%s%s' % (n, 'Meant are the words "%s".\n\n' % here[n]['words'] if here[n]['words'] else '', '\n'.join(filter(None, [R.around(here[n]['of'], more=0, before=500) if here[n].get('of') in T.M.text and here[n]['of'] != here[n]['id'] else '', R.around(here[n]['id'], more=2)]))) for n in some)
+        judged.append((str(k // 19 + 1), 'medium', ask_text(FOLDER + '/judge.md', kinds=kinds_told, text=text), R.lines('judge', lambda v, some=some: None if v[0] in some and v[1] in ('yes', 'partly', 'no', 'open') and (v[2] is None or v[2] in KINDS) else 'no such place, verdict or kind', lambda got, some=some: ['place %d has no line' % n for n in some if n not in {v[0] for v in got}])))
     V = [v for some in R.ask('judge', judged).values() for v in some]
-    share = lambda k: ', '.join('%s %d' % x for x in collections.Counter(v[k] for v in V).most_common())
-    judge = R.write('judge.md', '%d lines, drawn evenly over the time, were held against the talk. A mistake at all: %s. The coordinator\'s: %s. The kind: %s.\nWhat was wrong:\n%s\nOf the mistakes that earlier studies had found by hand, "whole" and "named" are those that this one has too, "missing" those that it does not:\n%s\n' % (len(V), share(1), share(2), share(3), '\n'.join('- line %d: %s' % (v[0], v[4]) for v in V if len(v) > 4 and v[4]) or '- nothing', old))
+    judge = R.write('judge.md', compared(here, V) + '\n\nOf the mistakes that earlier studies had found by hand, "whole" and "named" are those that this one has too, "missing" those that it does not:\n%s\n' % old)
 
     # ---- one session for each kind ----
     ids = set(R.order[1])
@@ -130,6 +135,18 @@ def run(R):
           lambda used: '\n'.join('%s | %s' % (row(v), KINDS[v['kind']][0]) for v in spread([v for v in L if v['id'] not in used], 200)), 2600, legend='\nThe models: ' + ', '.join('%s is %s' % (a, n) for n, a in sorted(T.names.items(), key=lambda x: x[1])))
 
 
+def compared(here, V):
+    """The first readers' lines beside those of sessions that didn't know them."""
+    c = collections.Counter
+    said, free = [(here[v[0]], v) for v in V if here[v[0]]['kind']], [(here[v[0]], v) for v in V if not here[v[0]]['kind']]
+    kinds = [(a, b) for a, b in said if b[1] in ('yes', 'partly') and b[2]]
+    out = ['%d lines that call something a mistake, drawn evenly over the time, were asked about a second time by sessions that saw the talk and not the line. Is it a mistake of the coordinator\'s? %s. Of %d occasions at which the first reader saw none, the second says: %s.' % (
+        len(said), ', '.join('%s %d' % x for x in c(b[1] for _, b in said).most_common()), len(free), ', '.join('%s %d' % x for x in c(b[1] for _, b in free).most_common()) or '-')]
+    out.append('Where both see a mistake (%d lines), the kind is the same in %d, and the group of kinds in %d.' % (len(kinds), sum(a['kind'] == b[2] for a, b in kinds), sum(group(a['kind']) == group(b[2]) for a, b in kinds)))
+    out.append('Where they differ:\n' + '\n'.join('- %s, %s: %s; the second: %s, %s: %s' % (a['id'], KINDS[a['kind']][0], a.get('what'), b[1], KINDS[b[2]][0] if b[2] else 'no kind', b[3] if len(b) > 3 else '') for a, b in said if b[1] in ('no', 'open') or b[2] and group(a['kind']) != group(b[2])))
+    return '\n\n'.join(out)
+
+
 def talk(T):
     """The curator's messages by month, among the parts that were read."""
     return collections.Counter(t.ts[:7] for t in T.M.text.values() if t.who == 'curator' and T.inside(t.ts) and t.part in T.read)
@@ -139,7 +156,7 @@ def by_month(T, L, kinds):
     of = talk(T)
     months = [m for m in sorted(of) if of[m] >= 20]
     cell = lambda some, m: '%d, %.1f' % (len(some), 100 * len(some) / of[m])
-    return 'How many, and for 100 messages of the curator\'s in that month (behind the comma):\n\n' + table(['kind', 'all', *months], [[name, len(some)] + [cell([v for v in some if v['ts'][:7] == m], m) for m in months] for k, name in kinds.items() for some in [[v for v in L if v['kind'] == k]]] + [['all kinds', len(L)] + [cell([v for v in L if v['ts'][:7] == m], m) for m in months], ['messages of the curator\'s', sum(of.values())] + [of[m] for m in months]])
+    return 'How many, and for 100 messages of the curator\'s in that month (behind the comma):\n\n' + table(['kind', 'all', *months], ([['**%s**' % g, len(some)] + [cell([v for v in some if v['ts'][:7] == m], m) for m in months] for g, _ in GROUPS for some in [[v for v in L if group(v['kind']) == g]]] if len(kinds) > 1 else []) + [[name, len(some)] + [cell([v for v in some if v['ts'][:7] == m], m) for m in months] for k, name in kinds.items() for some in [[v for v in L if v['kind'] == k]]] + [['all kinds', len(L)] + [cell([v for v in L if v['ts'][:7] == m], m) for m in months], ['messages of the curator\'s', sum(of.values())] + [of[m] for m in months]])
 
 
 def counts(T, L, none, occasions, model, letter):
@@ -159,6 +176,6 @@ def counts(T, L, none, occasions, model, letter):
             months[a][r['ts'][:7]] += 1
             full[band(f / 1000)] += 1
     A = [a for a in sorted(texts) if texts[a] >= 50]
-    out.append('## By model\n\nHow many, and for 100 texts of the coordinator\'s with that model (behind the comma):\n\n' + table(['kind', *('model ' + a for a in A)], [[name] + ['%d, %.1f' % (n, 100 * n / texts[a]) for a in A for n in [sum(v['kind'] == k and v['model'] == a for v in L)]] for k, (name, _) in KINDS.items()] + [['all kinds'] + ['%d, %.1f' % (n, 100 * n / texts[a]) for a in A for n in [sum(v['model'] == a for v in L)]], ['its texts'] + [texts[a] for a in A], ['its months'] + [', '.join('%s %d' % x for x in sorted(months[a].items())) for a in A]]))
+    out.append('## By model\n\nHow many, and for 100 texts of the coordinator\'s with that model (behind the comma):\n\n' + table(['kind', *('model ' + a for a in A)], [['**%s**' % g] + ['%d, %.1f' % (n, 100 * n / texts[a]) for a in A for n in [sum(group(v['kind']) == g and v['model'] == a for v in L)]] for g, _ in GROUPS] + [[name] + ['%d, %.1f' % (n, 100 * n / texts[a]) for a in A for n in [sum(v['kind'] == k and v['model'] == a for v in L)]] for k, (name, _) in KINDS.items()] + [['all kinds'] + ['%d, %.1f' % (n, 100 * n / texts[a]) for a in A for n in [sum(v['model'] == a for v in L)]], ['its texts'] + [texts[a] for a in A], ['its months'] + [', '.join('%s %d' % x for x in sorted(months[a].items())) for a in A]]))
     out.append('## By how full the context was, in thousands of tokens\n\n' + table(['', *('%d-%dK' % b for b in bands)], [['mistakes'] + [sum(v['full'] is not None and band(v['full']) == '%d-%dK' % b for v in L) for b in bands], ['texts of the coordinator\'s'] + [full['%d-%dK' % b] for b in bands], ['for 100 texts'] + ['%.1f' % (100 * sum(v['full'] is not None and band(v['full']) == '%d-%dK' % b for v in L) / max(1, full['%d-%dK' % b])) for b in bands]]))
     return '\n\n'.join(out)
