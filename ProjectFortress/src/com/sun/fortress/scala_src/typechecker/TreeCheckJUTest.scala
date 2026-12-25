@@ -3,6 +3,7 @@ package com.sun.fortress.scala_src.typechecker
 import _root_.junit.framework._
 import _root_.junit.framework.Assert._
 import com.sun.fortress.compiler.TreeCheck
+import com.sun.fortress.compiler.Types
 import com.sun.fortress.compiler.TreeCheck.Rule
 import com.sun.fortress.compiler.TreeCheck.Stage
 import com.sun.fortress.exceptions.CompilerBug
@@ -98,6 +99,16 @@ class TreeCheckJUTest extends TestCase {
 
   def testATypeThatIsNotInNormalForm() =
     refused(Stage.CHECKED, "Typecase holds a type that is not in normal form", typ("Aa"), typecase(typ("||{Aa, Bb}"), typ("Aa"), typ("Bb")))
+
+  /* The two types that the checker writes otherwise go wherever the value goes, so no kind of node is refused for one. */
+  def testATypeThatTheCheckerIsKnownToWriteOtherwise() = {
+    val name = typ("&&{Aa, ||{Aa, Bb}}")
+    val pair = NF.makeTupleType(place, toJavaList(List(Types.BOTTOM, typ("Aa"))))
+    for ((t, kind) <- List((name, "IntersectionType"), (pair, "TupleType"))) {
+      check(Stage.CHECKED, typ("ANY"), value(t))
+      assertEquals(List("CHECKED NORMAL " + kind), told(Stage.CHECKED, typ("ANY"), value(t)))
+    }
+  }
 
   def testAnOverloadedFunctionAsAValueHasTheTypesOfAllItsDeclarations() = {
     check(Stage.CHECKED, typ("ANY"), value(typ("&&{Aa -> Aa, Bb -> Aa}")))

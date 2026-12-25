@@ -37,7 +37,7 @@ apart(o: Any, s: Shape, k: ZZ32): String = do
         String => (Disc, k)
         else => (s, k)
       end
-    a.name() n
+    a.name() || n.asString
   end
 
 run(): () = do
