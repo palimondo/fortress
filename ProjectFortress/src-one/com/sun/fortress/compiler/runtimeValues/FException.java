@@ -53,8 +53,7 @@ public class FException extends java.lang.Error {
                     new com.sun.fortress.runtimeSystem.FortressTaskRunnerGroup(1);
                 try {
                     pool.invoke(new com.sun.fortress.runtimeSystem.BaseTask() {
-                        public void compute() {
-                            com.sun.fortress.runtimeSystem.BaseTask.setTask(this);
+                        protected void body() {
                             text[0] = errorText();
                         }
                     });

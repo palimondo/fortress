@@ -750,12 +750,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         
         voidEpilogue();
 
-        mv = cw.visitCGMethod(ACC_PUBLIC, "compute",
+        // The program's root task: BaseTask.compute calls its body.
+        mv = cw.visitCGMethod(ACC_PROTECTED, "body",
                              Naming.voidToVoid, null, null);
          mv.visitCode();
-
-         mv.visitVarInsn(ALOAD, mv.getThis());
-         mv.visitMethodInsn(INVOKESTATIC, NamingCzar.fortressBaseTask, "setTask", "(" + NamingCzar.descFortressBaseTask + ")V");
 
          mv.visitVarInsn(ALOAD, mv.getThis());
          // Call through to static run method in this component.
@@ -2706,9 +2704,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * pedigree and transaction that the task would have taken (BaseTask.enterArmInLine), its
      * pedigree's value taken at the group's start (BaseTask.childGamma, in gammaHigh and
      * gammaLow, two int locals), and the name of its task class for the task trace; the
-     * task that was current is current again by any way out of the arm, as joinOrRun restores
-     * it.  The handler's entry is written after the code that it covers, so that a handler
-     * inside the arm comes first.
+     * task that was current is current again by any way out of the arm, as BaseTask.compute
+     * restores it round a task's body.  The handler's entry is written after the code that it
+     * covers, so that a handler inside the arm comes first.
      */
     private void runArmInLine(Expr arm, Type domain, int gammaHigh, int gammaLow, String task) {
         final String baseTaskDesc = NamingCzar.descFortressBaseTask;
@@ -6967,9 +6965,11 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
 
 
-    private void generateTaskCompute(String className, Expr x, String result) {
-        mv = cw.visitCGMethod(ACC_PUBLIC + ACC_FINAL,
-                                  "compute", "()V", null, null);
+    /* The body of a task, which BaseTask.compute calls with the task made current:
+       the arm's value goes into the task's field. */
+    private void generateTaskBody(String className, Expr x, String result) {
+        mv = cw.visitCGMethod(ACC_PROTECTED + ACC_FINAL,
+                                  "body", "()V", null, null);
         mv.visitCode();
 
         // Debugging CHF
@@ -6983,12 +6983,6 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
         // The task itself is in slot 0: a local of the arm takes a later one.
         mv.reserveSlot0();
-
-        mv.visitVarInsn(ALOAD, mv.getThis());
-        mv.visitMethodInsn(INVOKESTATIC, 
-                           NamingCzar.fortressBaseTask,
-                           "setTask", 
-                           "(" + NamingCzar.descFortressBaseTask + ")V");
 
         // Nothing stays on the operand stack across the arm's body: a try or
         // an atomic block in it branches from a handler, which clears the stack.
@@ -7055,7 +7049,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
         cg.generateTaskInit(NamingCzar.fortressBaseTask, init, freeVars);
 
-        cg.generateTaskCompute(className, x, result);
+        cg.generateTaskBody(className, x, result);
         cg.generateTaskTraceName(className);
 
         cg.cw.dumpClass(names.PCNOuter, names.xldata);

@@ -1,0 +1,3 @@
+tests=XXXInitialiserInAtomicThatThrows
+run
+run_out_contains=REACHED

@@ -111,8 +111,7 @@ public abstract class FortressExecutable extends RecursiveAction {
         FortressTaskRunnerGroup pool = new FortressTaskRunnerGroup(1);
         try {
             pool.invoke(new BaseTask() {
-                public void compute() {
-                    BaseTask.setTask(this);
+                protected void body() {
                     try {
                         for (String name : names) {
                             Class<?> c = Class.forName(name, true, loader);
@@ -135,10 +134,10 @@ public abstract class FortressExecutable extends RecursiveAction {
     }
 
     /**
-     * Should simply call through to static run() method in the
-     * implementing class.  run() used to be an abstract method here,
-     * but that requires us to make it non-static and thus totally
-     * unlike every single other top-level function that we codegen.
+     * BaseTask.compute runs the implementing class's body(), which should
+     * simply call through to its static run() method.  run() used to be an
+     * abstract method here, but that requires us to make it non-static and
+     * thus totally unlike every other top-level function that we codegen.
      */
     public abstract void compute();
 

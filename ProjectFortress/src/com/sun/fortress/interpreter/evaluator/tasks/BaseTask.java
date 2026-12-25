@@ -48,6 +48,13 @@ public abstract class BaseTask extends RecursiveAction {
             this.dotProduct = gamma;
         }
 
+        private Pedigree(Pedigree other) {
+            this.depth = other.depth;
+            this.nextMagicNumber = other.nextMagicNumber;
+            this.gamma = other.gamma;
+            this.dotProduct = other.dotProduct;
+        }
+
         static Pedigree primordial() {
             return new Pedigree(0, MagicNumbers.trulyRandomLongNumbers(0));
         }
@@ -130,6 +137,25 @@ public abstract class BaseTask extends RecursiveAction {
 
     public void leaveChildPlace(Pedigree saved) {
         pedigree = saved;
+    }
+
+    /**
+     * Keeps the place that this task has now, and lets it go on from a copy, for
+     * the evaluation of an atomic block.  Where that evaluation is abandoned,
+     * returnToPlace puts back what this returns, so that the evaluation that
+     * starts again draws, and numbers the tasks that it makes, as an evaluation
+     * that runs once does, and so does the code after it.  Every effect of an
+     * abandoned evaluation is discarded (Specification/basic/expressions/atomic.tex,
+     * section "Atomic Expressions").
+     */
+    public Pedigree keepPlace() {
+        Pedigree kept = pedigree;
+        pedigree = new Pedigree(kept);
+        return kept;
+    }
+
+    public void returnToPlace(Pedigree kept) {
+        pedigree = kept;
     }
 
     public BaseTask parent() {

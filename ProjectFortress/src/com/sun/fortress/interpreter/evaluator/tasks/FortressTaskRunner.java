@@ -125,7 +125,24 @@ public class FortressTaskRunner extends ForkJoinWorkerThread implements TaskPedi
         System.out.println(runner.getName() + ":" + runner.task() + ":" + t + "ms " + msg);
     }
 
+    /**
+     * Runs the body of an atomic block once, in a transaction.  Where the evaluation is
+     * abandoned, by a conflict or by abort(), the task goes back to its place in the
+     * pedigree; an exit and an exception complete it, and keep what it drew.
+     */
     public static <T> T doItOnce(Callable<T> xaction) throws AbortedException, Exception {
+        BaseTask task = getTask();
+        BaseTask.Pedigree place = task.keepPlace();
+        try {
+            return evaluateOnce(xaction);
+        }
+        catch (AbortedException | OrphanedException abandoned) {
+            task.returnToPlace(place);
+            throw abandoned;
+        }
+    }
+
+    private static <T> T evaluateOnce(Callable<T> xaction) throws AbortedException, Exception {
         getTask().beginTransaction();
         try {
             T result = xaction.call();
