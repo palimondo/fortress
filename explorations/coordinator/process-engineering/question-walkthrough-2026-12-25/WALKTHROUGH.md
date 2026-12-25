@@ -66,7 +66,7 @@ Both are in review-queue item 724.
 
 - **The start of that run,** with four facts first, old beside new. It waits for the curator's word on its cost, 5 to 6M tokens by estimate.
 - **When and why did the briefings lose the facts?** Answered at 20:55: by the redesign of the batch workflow on 2026-10-08, not by a rewrite of a skill. Climb batches 7 to 10 had 7 to 13 facts in a briefing, climb batch 11 had 1.8. The three of climb batches 39 and 40 were a high point after the loss. [`evidence/10-where-the-briefings-lost-the-facts.md`](evidence/10-where-the-briefings-lost-the-facts.md)
-- **Once something works the way anybody would expect, what does its fact still tell the planner that the test does not?**
+- **Once something works the way anybody would expect, what does its fact still tell the planner that the test does not?** Traced at 21:08, on his question whether a fact lacks an end state that only its history keeps: yes. A gap that is repaired gets closed, and its fact is born at that moment. Nothing asks later whether it is still needed. By the titles, some 33 facts say only that something works now, 5 % of the file. [`evidence/11-no-end-state-for-a-fact.md`](evidence/11-no-end-state-for-a-fact.md)
 - **Do facts about the JVM alone belong in FACTS?** 11 of the 46 are such.
 
 ## The scripts
