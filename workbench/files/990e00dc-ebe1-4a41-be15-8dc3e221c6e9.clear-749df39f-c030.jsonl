@@ -85,3 +85,4 @@
 {"id": "d0f3cded-62cb", "file": ".claude/skills/fortress-repo/references/compiler.md", "version": "28560cda8556", "how": "searched", "part": "345-345, filtered", "words": "earns"}
 {"id": "146a6d81-b92e", "file": "explorations/coordinator/batch-roles/rung.md", "version": "525790228955", "how": "read", "part": "37-37"}
 {"id": "146a6d81-b92e", "file": "explorations/coordinator/batch-roles/record.md", "version": "e36b5a057a03", "how": "searched", "part": "12-12, filtered", "words": "entry goes under its area"}
+{"id": "06dff54b-9425", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 1, filtered"}
