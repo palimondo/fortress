@@ -536,6 +536,7 @@
 "growth of the coordinator's context",
 "hook showing how full the context is",
 "hook that prompts delegation to a copy",
+"how much the coordinator delegates to workers",
 "keeping the prompt cache warm and the cost of cold turns",
 "librarian that summarizes reports for the coordinator",
 "light boot and its definition",
@@ -640,6 +641,7 @@
 "wall-of-text spiral and keeping the curator out of it",
 "what the curator reads and gets as a result page",
 "where the project stands and what comes next",
+"whether the coordinator can see its own reasoning",
 "whether the coordinator understands the curator's aim and concern",
 "which questions reach the curator and how they are explained",
 "which stops are reserved for the curator"
@@ -1420,6 +1422,7 @@
 "whether cited specification text is genuine or generated from the library"
 ],
 "Transactions and parallel execution": [
+"cost of parallel work and the slowness of four threads",
 "cost of transactions in compiled code",
 "defects in compiled atomic blocks and task exits and their repair",
 "dropping the transaction check on uncaptured locals",
@@ -1463,6 +1466,7 @@
 "batched climb design with one gate over the merged rungs",
 "blind workflow design experiment and its briefing",
 "briefing probes for their report, ledger rows and patch",
+"causal chain that led to the probe's tenth piece of work",
 "changing the script of a running workflow",
 "cheap semantic pass or script in the record landing",
 "checker error count stage in the gate and its redesign",
