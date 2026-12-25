@@ -1,0 +1,29 @@
+(* A component compiles, and the rest of it runs, whose functions pass a value of a trait that lists Box[\E\] where [\E\] to a generic function, operator and method, each at the type that the value is opened to (trait-parameters.tex, section "Where Clauses"). *)
+component OpenTypeCallsCompiled
+export Executable
+
+trait AnyBox comprises { Box[\E\] } where [\E\]
+    size(): ZZ32
+end
+trait Box[\E\] extends AnyBox
+    size(): ZZ32 = 1
+end
+object Full[\E\](item: E) extends Box[\E\] end
+
+count[\E\](b: Box[\E\]): ZZ32 = b.size()
+opr SIZE[\E\](b: Box[\E\]): ZZ32 = b.size()
+object Counter
+    count[\E\](b: Box[\E\]): ZZ32 = b.size()
+end
+
+ofFunction(b: AnyBox): ZZ32 = count(b)
+ofOperator(b: AnyBox): ZZ32 = SIZE b
+ofMethod(b: AnyBox): ZZ32 = Counter.count(b)
+
+run(): () = do
+    b: AnyBox = Full[\ZZ32\](3)
+    assert(b.size(), 1, "a value whose type is open")
+    println("PASS")
+  end
+
+end

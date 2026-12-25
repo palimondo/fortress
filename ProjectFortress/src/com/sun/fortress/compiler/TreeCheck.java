@@ -106,8 +106,10 @@ public final class TreeCheck extends NodeDepthFirstVisitor_void {
         // CoercionOracle names a coercion by the trait that declares it, and not by its declaration.
         "CHECKED CHOSEN FnRef.declaration", "DESUGARED CHOSEN FnRef.declaration",
         // The checker reads a type variable of a trait's where clause off a value and gives it to a generic function,
-        // though no value says at run time what it is.
+        // operator or method, though no value says at run time what it is.
         "CHECKED CLOSED FnRef.argument", "DESUGARED CLOSED FnRef.argument",
+        "CHECKED CLOSED OpRef.argument", "DESUGARED CLOSED OpRef.argument",
+        "CHECKED CLOSED MethodInvocation.argument", "DESUGARED CLOSED MethodInvocation.argument",
         // Misc makes the type of a tuple with a part that gives no value, and that of a typecase clause's name. Whatever
         // is bound to such a value or passes it on takes the type over, a block or a function's result as well, so the
         // kind is that of the type (Looked.raw).
