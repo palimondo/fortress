@@ -40,7 +40,7 @@ The curator is here and reads. He compacts now.
 
 - What parallel work costs, and why four threads run slower than one: promised him at 10:32 as a message of its own; the material is in `<scratchpad>/studies/agreements/checked.md`, 1.1.
 - The pages: both skills old against new, https://claude.ai/artifact/RxLsTaXcB4PEvBTHFfbWrR and https://claude.ai/artifact/1aRCwcFuXZhycC4cB2F4GL ; how he asks, https://claude.ai/artifact/ESHYAEYp3Zp9yQmmtHbL4m ; where agreements slip, https://claude.ai/artifact/RvjyKCciX3sGyuEKVt1s7W ; mistakes that come back, https://claude.ai/artifact/Rs555e6VKVQ5cxtWiW9inN . Private, as are the studies: nothing of them goes into the repository.
-- May the lenses `across`, `entries`, `screens` and those of the studies (`situations`, `agreements`, `corrections`) become permanent; does a large Opus run outside a batch wait for his go; who releases a held push; items 703, 705, 721 to 723; the benchmark suite, which is to be designed with him.
+- May the lenses `across`, `entries`, `screens` and those of the studies (`situations`, `agreements`, `corrections`) become permanent; does a large Opus run outside a batch wait for his go; who releases a held push; review-queue items 703, 705 and 722; the benchmark suite, which is to be designed with him.
 
 ## Owed by the coordinator, after batch 46
 
