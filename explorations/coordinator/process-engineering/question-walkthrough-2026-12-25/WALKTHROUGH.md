@@ -65,7 +65,7 @@ Both are in review-queue item 724.
 ## Open
 
 - **The start of that run,** with four facts first, old beside new. It waits for the curator's word on its cost, 5 to 6M tokens by estimate.
-- **When and why did the briefings lose the facts?** They held almost three each in climb batches 39 and 40, 0.3 in climb batch 44's second run, 1.7 in climb batch 46. The curator asked for the cause at 20:50.
+- **When and why did the briefings lose the facts?** Answered at 20:55: by the redesign of the batch workflow on 2026-10-08, not by a rewrite of a skill. Climb batches 7 to 10 had 7 to 13 facts in a briefing, climb batch 11 had 1.8. The three of climb batches 39 and 40 were a high point after the loss. [`evidence/10-where-the-briefings-lost-the-facts.md`](evidence/10-where-the-briefings-lost-the-facts.md)
 - **Once something works the way anybody would expect, what does its fact still tell the planner that the test does not?**
 - **Do facts about the JVM alone belong in FACTS?** 11 of the 46 are such.
 
