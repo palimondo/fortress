@@ -11,7 +11,7 @@ public final class simpleUnsignedByteArith {
 
     private static final int MIN = 0, MAX = 255, BITS = 8;
 
-    /* The transfer helpers, which the checker reads at NN8 (NamingCzar); each returns its argument. */
+    /* The transfer helpers, which the compiler reads at NN8 (NativeTypes); each returns its argument. */
     public static int makeNN8FromZZ32WithSpecialCompilerHackForNN8ResultType(int x) { return x; }
     public static int makeZZ32FromNN8WithSpecialCompilerHackForNN8ArgumentType(int x) { return x; }
 

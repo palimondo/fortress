@@ -15,121 +15,23 @@ import java.util.*;
 
 import org.objectweb.asm.*;
 
-import com.sun.fortress.runtimeSystem.Flatten;
 import com.sun.fortress.compiler.codegen.CodeGen;
 import com.sun.fortress.compiler.codegen.CodeGenClassWriter;
 import com.sun.fortress.compiler.index.Function;
 import com.sun.fortress.compiler.index.Functional;
 import com.sun.fortress.compiler.NamingCzar;
+import com.sun.fortress.compiler.NativeTypes;
 import com.sun.fortress.compiler.OverloadSet;
 import com.sun.fortress.scala_src.types.TypeAnalyzer;
-import com.sun.fortress.nativeHelpers.*;
 import com.sun.fortress.nodes.APIName;
 import com.sun.fortress.nodes.IdOrOpOrAnonymousName;
 import com.sun.fortress.useful.Debug;
 import com.sun.fortress.useful.MultiMap;
-import com.sun.fortress.useful.Useful;
-
-class fortressConverter {
-    final String shortName;
-    final String fortressRuntimeType;
-    final String toJavaTypeMethod;
-    final String toJavaTypeMethodDesc;
-    final String constructor;
-    final String constructorType;
-
-    private final static String prefix = "com/sun/fortress/compiler/runtimeValues/";
-
-    fortressConverter(String _fortressRuntimeType,
-                      String _toJavaTypeMethod,
-                      String _toJavaTypeMethodDesc,
-                      String _constructor,
-                      String _constructorType) {
-
-        shortName = _fortressRuntimeType;
-        fortressRuntimeType = "L" + prefix + _fortressRuntimeType + ";";
-        toJavaTypeMethod = _toJavaTypeMethod;
-        toJavaTypeMethodDesc = _toJavaTypeMethodDesc;
-        constructor = _constructor;
-        constructorType = _constructorType;
-    }
-    
-    int opcode() {
-        return Opcodes.INVOKEVIRTUAL;
-    }
-    
-    String wrapStrippedClass(String strippedClass) {
-        return prefix + strippedClass;
-    }
-    
-    void convertArg(MethodVisitor mv, String classDesc) {
-        mv.visitMethodInsn(opcode(),FortressMethodAdapter.descToType(classDesc),
-                toJavaTypeMethod, toJavaTypeMethodDesc);
-    }
-    
-    void convertResult(MethodVisitor mv, String classDesc) {
-        mv.visitMethodInsn(Opcodes.INVOKESTATIC, FortressMethodAdapter.descToType(classDesc),
-                constructor, constructorType);
-       
-    }
-
-}
-
-/**
- * A helper's Java String at the one library's trait String, which no one class carries (a
- * CatString is a String too): the value is the one library's FlatString, whose class extends
- * FJavaString, so the argument is cast to it and the result made by its make.
- */
-class stringTraitConverter extends fortressConverter {
-    stringTraitConverter() {
-        super("FJavaString", "getValue", "()Ljava/lang/String;",
-              "make", "(Ljava/lang/String;)Lcom/sun/fortress/compiler/runtimeValues/FJavaString;");
-    }
-    void convertArg(MethodVisitor mv, String classDesc) {
-        mv.visitTypeInsn(Opcodes.CHECKCAST, "com/sun/fortress/compiler/runtimeValues/FJavaString");
-        mv.visitMethodInsn(Opcodes.INVOKEVIRTUAL, "com/sun/fortress/compiler/runtimeValues/FJavaString",
-                           toJavaTypeMethod, toJavaTypeMethodDesc);
-    }
-    void convertResult(MethodVisitor mv, String classDesc) {
-        mv.visitMethodInsn(Opcodes.INVOKESTATIC, "com/sun/fortress/compiler/runtimeValues/FJavaString",
-                           constructor, constructorType);
-    }
-}
-
-/** A helper's Java Object at Any: the value itself, cast to Any on the way out. */
-class anyConverter extends fortressConverter {
-    anyConverter() {
-        super(null, null, null, null, null);
-    }
-    void convertArg(MethodVisitor mv, String classDesc) {
-        // do nothing
-    }
-    void convertResult(MethodVisitor mv, String classDesc) {
-        mv.visitTypeInsn(Opcodes.CHECKCAST, "fortress/AnyType$Any");
-    }
-}
-
-class emptyConverter extends fortressConverter {
-    static final emptyConverter ONLY = new emptyConverter();
-    private emptyConverter() {
-        super(null, null, null, null, null);
-    }
-    void convertArg(MethodVisitor mv, String classDesc) {
-        // do nothing
-    }
-    
-    void convertResult(MethodVisitor mv, String classDesc) {
-        // do nothing
-    }
-}
 
 public class FortressMethodAdapter extends ClassVisitor {
 
     String inputClassName;
     String outputClassName;
-    private final static String prefix = "com/sun/fortress/compiler/runtimeValues/";
-    private final static String prefixDotted = "com.sun.fortress.compiler.runtimeValues";
-    private HashMap conversionTable;
 
     private APIName apiName;
     private Map<IdOrOpOrAnonymousName,MultiMap<Integer, Functional>> sizePartitionedOverloads;
@@ -155,71 +57,6 @@ public class FortressMethodAdapter extends ClassVisitor {
     public void visitNestMember(String nestMember) {
     }
 
-    private void initializeEntry(String fortressRuntimeType,
-                                 String toJavaTypeMethod,
-                                 String toJavaTypeMethodDesc,
-                                 String constructor,
-                                 String constructorType) {
-        conversionTable.put(fortressRuntimeType,
-                            new fortressConverter(fortressRuntimeType,
-                                                  toJavaTypeMethod,
-                                                  toJavaTypeMethodDesc,
-                                                  constructor,
-                                                  constructorType));
-    }
-
-    private void initializeTables() {
-        conversionTable = new HashMap();
-	// If you change these, you may also need to change items in file NamingCzar.java
-        initializeEntry("FZZ32",    "getValue", "()I", "make", "(I)L" + prefix + "FZZ32;");
-        initializeEntry("FZZ64",    "getValue", "()J", "make", "(J)L" + prefix + "FZZ64;");
-        initializeEntry("FNN32",    "getValue", "()I", "make", "(I)L" + prefix + "FNN32;");
-        initializeEntry("FNN64",    "getValue", "()J", "make", "(J)L" + prefix + "FNN64;");
-        initializeEntry("FZZ8",     "getValue", "()I", "make", "(I)L" + prefix + "FZZ8;");
-        initializeEntry("FZZ16",    "getValue", "()I", "make", "(I)L" + prefix + "FZZ16;");
-        initializeEntry("FNN8",     "getValue", "()I", "make", "(I)L" + prefix + "FNN8;");
-        initializeEntry("FNN16",    "getValue", "()I", "make", "(I)L" + prefix + "FNN16;");
-        initializeEntry("FRR32",    "getValue", "()F", "make", "(F)L" + prefix + "FRR32;");
-        initializeEntry("FRR64",    "getValue", "()D", "make", "(D)L" + prefix + "FRR64;");
-        initializeEntry("FBoolean", "getValue", "()Z", "make", "(Z)L" + prefix + "FBoolean;");
-        initializeEntry("FVoid",    "getValue", "()",  "make", "()L" + prefix + "FVoid;");
-        initializeEntry("FJavaString",  "getValue", "()Ljava/lang/String;",
-                                    "make", "(Ljava/lang/String;)L" + prefix + "FJavaString;");
-        initializeEntry("FCharacter",    "getValue",	"()I", "make", "(I)L" + prefix + "FCharacter;");
-        initializeEntry("FJavaBufferedReader", "getValue", "()Lcom/sun/fortress/compiler/runtimeValues/FortressBufferedReader;",
-                                    "make", "(Lcom/sun/fortress/compiler/runtimeValues/FortressBufferedReader;)L" + prefix + "FJavaBufferedReader;");
-        initializeEntry("FJavaBufferedWriter", "getValue", "()Lcom/sun/fortress/compiler/runtimeValues/FortressBufferedWriter;",
-                                    "make", "(Lcom/sun/fortress/compiler/runtimeValues/FortressBufferedWriter;)L" + prefix + "FJavaBufferedWriter;");
-        initializeEntry("FZZ", "getValue", "()Ljava/math/BigInteger;",
-                "make", "(Ljava/math/BigInteger;)L" + prefix + "FZZ;");
-        initializeEntry("FVector", "getValue", "()[I" , "make","([I)L"+ prefix + "FVector;");
-        // The one library's: its String and Any at a helper's String and Object, and the
-        // classes of the second set that carry its two array stores.
-        conversionTable.put("FortressLibrary$String", new stringTraitConverter());
-        conversionTable.put("AnyType$Any", new anyConverter());
-        initializeEntry("FJavaArrayStore", "getValue", "()L" + prefix + "FortressArrayStore;",
-                        "make", "(L" + prefix + "FortressArrayStore;)L" + prefix + "FJavaArrayStore;");
-        initializeEntry("FJavaRR64ArrayStore", "getValue", "()L" + prefix + "FortressRR64ArrayStore;",
-                        "make", "(L" + prefix + "FortressRR64ArrayStore;)L" + prefix + "FJavaRR64ArrayStore;");
-    }
-
-    // Strip off the leading L + prefix, and trailing ;"
-
-    static String strip(String s) {
-        // String header = "L" + prefix;
-        String trailer = ";";
-        int end = s.lastIndexOf(";");
-        int start = s.lastIndexOf("/") + 1; // header.length();
-        return s.substring(start,end);
-    }
-
-    static String descToType(String s) {
-        if (! (s.startsWith("L") && s.endsWith(";")))
-            throw new IllegalArgumentException("Input string " + s + " must begin with 'L' and end with ';'");
-        
-        return Useful.substring(s,1,-1);
-    }
-
     public FortressMethodAdapter(CodeGenClassWriter cv,
             String inputClassName,
             String outputClassName,
@@ -233,7 +70,6 @@ public class FortressMethodAdapter extends ClassVisitor {
         this.apiName = api_name;
         this.sizePartitionedOverloads = size_partitioned_overloads;
         this.ta = ta;
-        initializeTables();
     }
 
     public void visit(int version, int access, String name, String signature,
@@ -279,48 +115,20 @@ public class FortressMethodAdapter extends ClassVisitor {
         return new MethodVisitor(Opcodes.ASM9) {};// super.visitMethod(access, name, desc, signature, exceptions);
     }
 
-    static class SignatureAndConverter {
-        final fortressConverter converter;
+    /** The type at which a wrapper takes or gives a value of a foreign Java type, and the row of the table that converts it. */
+    private class Position {
+        final NativeTypes.Row row;
         final String signature;
-        SignatureAndConverter(String signature, fortressConverter converter) {
-            this.converter = converter;
-            this.signature = signature;
+
+        Position(String foreign, String method, boolean isResult) {
+            row = NativeTypes.importRow(foreign, method, isResult);
+            if (row == null)
+                throw new Error("No Fortress type (yet) for foreign Java type descriptor '" + foreign + "' of the method " +
+                        method + " of the class " + inputClassName.replace('/', '.'));
+            signature = row.inWrapper();
         }
     }
-    
-    /**
-     * converts an input, foreign, Java type descriptor into the Java type
-     * descriptor for the implementation of the corresponding Fortress type.
-     * 
-     * The name is an abbreviation for toImplForFortressForForeign.
-     * 
-     * @param arg_desc
-     * @return
-     */
-    private SignatureAndConverter toImplFFFF(String jvmArgType, String method_name, boolean isResultType) {
-        com.sun.fortress.nodes.Type ftype = NamingCzar.fortressTypeForForeignJavaType(jvmArgType, method_name, isResultType);
-        if (ftype == null) {
-            // Perhaps this type is in the Fortress implementation hierarchy.
-            if (NamingCzar.jvmTypeExtendsAny(jvmArgType))
-                return new SignatureAndConverter(jvmArgType, emptyConverter.ONLY);;
-            
-            throw new Error("No Fortress type (yet) for foreign Java type descriptor '" + jvmArgType + "' of the method " +
-                    method_name + " of the class " + inputClassName.replace('/', '.'));
-        }
-        String fortressArgType = NamingCzar.jvmTypeDesc(ftype, null, Flatten.Role.ELEMENT);
-        if (fortressArgType == null)
-            throw new Error("No Java impl type (yet) for Fortress type " + ftype + " for foreign descriptor '" + jvmArgType + "'");
-        String stripped = strip(fortressArgType);
-        fortressConverter converter = (fortressConverter) conversionTable
-                .get(stripped);
-        
-        if (converter == null)
-            throw new RuntimeException("Can't generate header for method "
-                    + method_name + " with jvm desc =" + jvmArgType + " stripped = " + stripped);
-        
-        return new SignatureAndConverter(fortressArgType, converter);
-    }
-    
+
     private MethodVisitor generateNewBody(int access, String desc, String signature,
             String[] exceptions, String name, String newName) {
 
@@ -329,28 +137,16 @@ public class FortressMethodAdapter extends ClassVisitor {
 
         SignatureParser sp = new SignatureParser(desc);
         
-        List<String> desc_args = sp.getJVMArguments();
-        String desc_result = sp.getJVMResult();
-        List<String> fortress_args = new ArrayList<String>();
-        List<fortressConverter> convert_args = new ArrayList<fortressConverter>();
-
-        String fsig = "(";
-        StringBuilder buf = new StringBuilder();
-        buf.append(fsig);
-        for (String s : desc_args) {
-             
-            SignatureAndConverter s_a_c = toImplFFFF(s, name, false);
-            buf.append(s_a_c.signature);
-            fortress_args.add(s_a_c.signature);
-            
-            convert_args.add(s_a_c.converter);
+        List<Position> args = new ArrayList<Position>();
+        StringBuilder buf = new StringBuilder("(");
+        for (String s : sp.getJVMArguments()) {
+            Position arg = new Position(s, name, false);
+            buf.append(arg.signature);
+            args.add(arg);
         }
-        fsig = buf.toString();
-        SignatureAndConverter s_a_c = toImplFFFF(desc_result, name, true);
-        fsig = fsig + ")" + s_a_c.signature;
-        
-        fortressConverter convert_result = s_a_c.converter;
-    
+        Position result = new Position(sp.getJVMResult(), name, true);
+        String fsig = buf.append(")").append(result.signature).toString();
+
         // FORWARDING METHOD, only with type conversions on the way in/out!
         MethodVisitor mv = cv.visitMethod(access, name, fsig, signature,
                 exceptions);
@@ -358,10 +154,9 @@ public class FortressMethodAdapter extends ClassVisitor {
         Label l0 = new Label();
         mv.visitLabel(l0);
         int count = 0;
-        for (String s : fortress_args) {
-            fortressConverter converter = convert_args.get(count);
+        for (Position arg : args) {
             mv.visitVarInsn(Opcodes.ALOAD, count++);
-            converter.convertArg(mv, s);
+            arg.row.toJava(mv, arg.signature);
         }
 
         Debug.debug(Debug.Type.COMPILER, 1, "className = ", inputClassName,
@@ -370,7 +165,7 @@ public class FortressMethodAdapter extends ClassVisitor {
         mv.visitMethodInsn(Opcodes.INVOKESTATIC, inputClassName, name, sp
                 .getSignature());
         
-        convert_result.convertResult(mv, s_a_c.signature);
+        result.row.toFortress(mv);
 
         mv.visitInsn(Opcodes.ARETURN);
         mv.visitMaxs(2, 1);

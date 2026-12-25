@@ -11,7 +11,7 @@ public final class simpleUnsignedShortArith {
 
     private static final int MIN = 0, MAX = 65535, BITS = 16;
 
-    /* The transfer helpers, which the checker reads at NN16 (NamingCzar); each returns its argument. */
+    /* The transfer helpers, which the compiler reads at NN16 (NativeTypes); each returns its argument. */
     public static int makeNN16FromZZ32WithSpecialCompilerHackForNN16ResultType(int x) { return x; }
     public static int makeZZ32FromNN16WithSpecialCompilerHackForNN16ArgumentType(int x) { return x; }
 

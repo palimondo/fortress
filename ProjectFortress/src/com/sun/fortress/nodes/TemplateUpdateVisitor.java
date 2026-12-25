@@ -358,6 +358,11 @@ public abstract class TemplateUpdateVisitor extends NodeVisitorLambda<Node> {
         else return new _RewriteFnApp(info_result, function_result, argument_result);
     }
 
+    public Node forNativeOperationOnly(NativeOperation that, ExprInfo info_result, List<Expr> args_result, Option<NativeHelper> helper_result) {
+        if (that.getInfo() == info_result && that.getArgs() == args_result && that.getHelper() == helper_result) return that;
+        else return new NativeOperation(info_result, that.getText(), args_result, helper_result);
+    }
+
     public Node forOpExprOnly(OpExpr that, ExprInfo info_result, FunctionalRef op_result, List<Expr> args_result) {
         if (that.getInfo() == info_result && that.getOp() == op_result && that.getArgs() == args_result) return that;
         else return new OpExpr(info_result, op_result, args_result);
@@ -811,6 +816,11 @@ public abstract class TemplateUpdateVisitor extends NodeVisitorLambda<Node> {
     public Node forOverloadingOnly(Overloading that, ASTNodeInfo info_result, IdOrOp unambiguousName_result, IdOrOp originalName_result, Option<ArrowType> type_result, Option<ArrowType> schema_result) {
         if (that.getInfo() == info_result && that.getUnambiguousName() == unambiguousName_result && that.getOriginalName() == originalName_result && that.getType() == type_result && that.getSchema() == schema_result) return that;
         else return new Overloading(info_result, unambiguousName_result, originalName_result, type_result, schema_result);
+    }
+
+    public Node forNativeHelperOnly(NativeHelper that, ASTNodeInfo info_result, List<Type> domain_result, Type range_result) {
+        if (that.getInfo() == info_result && that.getDomain() == domain_result && that.getRange() == range_result) return that;
+        else return new NativeHelper(info_result, that.getJavaClass(), that.getMethod(), that.getDescriptor(), domain_result, range_result);
     }
 
     public Node forNonterminalHeaderOnly(NonterminalHeader that, ASTNodeInfo info_result, Id name_result, List<NonterminalParameter> params_result, List<StaticParam> staticParams_result, Option<Type> paramType_result, Option<WhereClause> whereClause_result) {
@@ -1421,6 +1431,10 @@ public abstract class TemplateUpdateVisitor extends NodeVisitorLambda<Node> {
         return defaultTransformationNodeCase(that);
     }
 
+    public Node for_SyntaxTransformationNativeOperationOnly(_SyntaxTransformationNativeOperation that) {
+        return defaultTransformationNodeCase(that);
+    }
+
     public Node for_SyntaxTransformationOpExprOnly(_SyntaxTransformationOpExpr that) {
         return defaultTransformationNodeCase(that);
     }
@@ -1882,6 +1896,10 @@ public abstract class TemplateUpdateVisitor extends NodeVisitorLambda<Node> {
     }
 
     public Node for_SyntaxTransformationOverloadingOnly(_SyntaxTransformationOverloading that) {
+        return defaultTransformationNodeCase(that);
+    }
+
+    public Node for_SyntaxTransformationNativeHelperOnly(_SyntaxTransformationNativeHelper that) {
         return defaultTransformationNodeCase(that);
     }
 
@@ -2385,6 +2403,10 @@ public abstract class TemplateUpdateVisitor extends NodeVisitorLambda<Node> {
         return defaultEllipsesNodeOnly(that);
     }
 
+    public Node for_EllipsesNativeOperationOnly(_EllipsesNativeOperation that) {
+        return defaultEllipsesNodeOnly(that);
+    }
+
     public Node for_EllipsesOpExprOnly(_EllipsesOpExpr that) {
         return defaultEllipsesNodeOnly(that);
     }
@@ -2846,6 +2868,10 @@ public abstract class TemplateUpdateVisitor extends NodeVisitorLambda<Node> {
     }
 
     public Node for_EllipsesOverloadingOnly(_EllipsesOverloading that) {
+        return defaultEllipsesNodeOnly(that);
+    }
+
+    public Node for_EllipsesNativeHelperOnly(_EllipsesNativeHelper that) {
         return defaultEllipsesNodeOnly(that);
     }
 
@@ -3434,6 +3460,11 @@ public abstract class TemplateUpdateVisitor extends NodeVisitorLambda<Node> {
         else return new TemplateGap_RewriteFnApp(info_result, gapId_result, templateParams_result);
     }
 
+    public Node forTemplateGapNativeOperationOnly(TemplateGapNativeOperation that, ExprInfo info_result, Id gapId_result, List<Id> templateParams_result) {
+        if (that.getInfo() == info_result && that.getGapId() == gapId_result && that.getTemplateParams() == templateParams_result) return that;
+        else return new TemplateGapNativeOperation(info_result, gapId_result, templateParams_result);
+    }
+
     public Node forTemplateGapOpExprOnly(TemplateGapOpExpr that, ExprInfo info_result, Id gapId_result, List<Id> templateParams_result) {
         if (that.getInfo() == info_result && that.getGapId() == gapId_result && that.getTemplateParams() == templateParams_result) return that;
         else return new TemplateGapOpExpr(info_result, gapId_result, templateParams_result);
@@ -4012,6 +4043,11 @@ public abstract class TemplateUpdateVisitor extends NodeVisitorLambda<Node> {
     public Node forTemplateGapOverloadingOnly(TemplateGapOverloading that, ASTNodeInfo info_result, Id gapId_result, List<Id> templateParams_result) {
         if (that.getInfo() == info_result && that.getGapId() == gapId_result && that.getTemplateParams() == templateParams_result) return that;
         else return new TemplateGapOverloading(info_result, gapId_result, templateParams_result);
+    }
+
+    public Node forTemplateGapNativeHelperOnly(TemplateGapNativeHelper that, ASTNodeInfo info_result, Id gapId_result, List<Id> templateParams_result) {
+        if (that.getInfo() == info_result && that.getGapId() == gapId_result && that.getTemplateParams() == templateParams_result) return that;
+        else return new TemplateGapNativeHelper(info_result, gapId_result, templateParams_result);
     }
 
     public Node forTemplateGapNonterminalHeaderOnly(TemplateGapNonterminalHeader that, ASTNodeInfo info_result, Id gapId_result, List<Id> templateParams_result) {
@@ -4760,6 +4796,14 @@ public abstract class TemplateUpdateVisitor extends NodeVisitorLambda<Node> {
     }
 
 
+    public Node forNativeOperation(NativeOperation that) {
+        ExprInfo info_result = (ExprInfo) recur(that.getInfo());
+        List<Expr> args_result = recurOnListOfExpr(that.getArgs());
+        Option<NativeHelper> helper_result = recurOnOptionOfNativeHelper(that.getHelper());
+        return forNativeOperationOnly(that, info_result, args_result, helper_result);
+    }
+
+
     public Node forOpExpr(OpExpr that) {
         ExprInfo info_result = (ExprInfo) recur(that.getInfo());
         FunctionalRef op_result = (FunctionalRef) recur(that.getOp());
@@ -5483,6 +5527,14 @@ public abstract class TemplateUpdateVisitor extends NodeVisitorLambda<Node> {
         Option<ArrowType> type_result = recurOnOptionOfArrowType(that.getType());
         Option<ArrowType> schema_result = recurOnOptionOfArrowType(that.getSchema());
         return forOverloadingOnly(that, info_result, unambiguousName_result, originalName_result, type_result, schema_result);
+    }
+
+
+    public Node forNativeHelper(NativeHelper that) {
+        ASTNodeInfo info_result = (ASTNodeInfo) recur(that.getInfo());
+        List<Type> domain_result = recurOnListOfType(that.getDomain());
+        Type range_result = (Type) recur(that.getRange());
+        return forNativeHelperOnly(that, info_result, domain_result, range_result);
     }
 
 
@@ -6549,6 +6601,14 @@ public abstract class TemplateUpdateVisitor extends NodeVisitorLambda<Node> {
     }
 
 
+    public Node for_SyntaxTransformationNativeOperation(_SyntaxTransformationNativeOperation that) {
+        List<Expr> args_result = recurOnListOfExpr(that.getArgs());
+        Option<NativeHelper> helper_result = recurOnOptionOfNativeHelper(that.getHelper());
+        ExprInfo info_result = (ExprInfo) recur(that.getInfo());
+        return for_SyntaxTransformationNativeOperationOnly(that);
+    }
+
+
     public Node for_SyntaxTransformationOpExpr(_SyntaxTransformationOpExpr that) {
         FunctionalRef op_result = (FunctionalRef) recur(that.getOp());
         List<Expr> args_result = recurOnListOfExpr(that.getArgs());
@@ -7439,6 +7499,14 @@ public abstract class TemplateUpdateVisitor extends NodeVisitorLambda<Node> {
     }
 
 
+    public Node for_SyntaxTransformationNativeHelper(_SyntaxTransformationNativeHelper that) {
+        List<Type> domain_result = recurOnListOfType(that.getDomain());
+        Type range_result = (Type) recur(that.getRange());
+        ASTNodeInfo info_result = (ASTNodeInfo) recur(that.getInfo());
+        return for_SyntaxTransformationNativeHelperOnly(that);
+    }
+
+
     public Node for_SyntaxTransformationNonterminalHeader(_SyntaxTransformationNonterminalHeader that) {
         Id name_result = (Id) recur(that.getName());
         List<NonterminalParameter> params_result = recurOnListOfNonterminalParameter(that.getParams());
@@ -8138,6 +8206,11 @@ public abstract class TemplateUpdateVisitor extends NodeVisitorLambda<Node> {
     }
 
 
+    public Node for_EllipsesNativeOperation(_EllipsesNativeOperation that) {
+        return for_EllipsesNativeOperationOnly(that);
+    }
+
+
     public Node for_EllipsesOpExpr(_EllipsesOpExpr that) {
         return for_EllipsesOpExprOnly(that);
     }
@@ -8715,6 +8788,11 @@ public abstract class TemplateUpdateVisitor extends NodeVisitorLambda<Node> {
 
     public Node for_EllipsesOverloading(_EllipsesOverloading that) {
         return for_EllipsesOverloadingOnly(that);
+    }
+
+
+    public Node for_EllipsesNativeHelper(_EllipsesNativeHelper that) {
+        return for_EllipsesNativeHelperOnly(that);
     }
 
 
@@ -9591,6 +9669,14 @@ public abstract class TemplateUpdateVisitor extends NodeVisitorLambda<Node> {
 
 
     public Node forTemplateGap_RewriteFnApp(TemplateGap_RewriteFnApp that) {
+        ExprInfo info_result = (ExprInfo) recur(that.getInfo());
+        Id gapId_result = (Id) recur(that.getGapId());
+        List<Id> templateParams_result = recurOnListOfId(that.getTemplateParams());
+        return forTemplateGapOnly((TemplateGap) that, info_result, gapId_result, templateParams_result);
+    }
+
+
+    public Node forTemplateGapNativeOperation(TemplateGapNativeOperation that) {
         ExprInfo info_result = (ExprInfo) recur(that.getInfo());
         Id gapId_result = (Id) recur(that.getGapId());
         List<Id> templateParams_result = recurOnListOfId(that.getTemplateParams());
@@ -10526,6 +10612,14 @@ public abstract class TemplateUpdateVisitor extends NodeVisitorLambda<Node> {
     }
 
 
+    public Node forTemplateGapNativeHelper(TemplateGapNativeHelper that) {
+        ASTNodeInfo info_result = (ASTNodeInfo) recur(that.getInfo());
+        Id gapId_result = (Id) recur(that.getGapId());
+        List<Id> templateParams_result = recurOnListOfId(that.getTemplateParams());
+        return forTemplateGapOnly((TemplateGap) that, info_result, gapId_result, templateParams_result);
+    }
+
+
     public Node forTemplateGapNonterminalHeader(TemplateGapNonterminalHeader that) {
         ASTNodeInfo info_result = (ASTNodeInfo) recur(that.getInfo());
         Id gapId_result = (Id) recur(that.getGapId());
@@ -11315,6 +11409,15 @@ public abstract class TemplateUpdateVisitor extends NodeVisitorLambda<Node> {
             accum.add(update_elt);
         }
         return unchanged ? that : accum;
+    }
+
+    public Option<NativeHelper> recurOnOptionOfNativeHelper(Option<NativeHelper> that) {
+        if (that.isNone()) { return that; }
+        else {
+            NativeHelper original = that.unwrap();
+            NativeHelper updated = (NativeHelper) recur(original);
+            return (original == updated) ? that : Option.<NativeHelper>some(updated);
+        }
     }
 
     public List<Link> recurOnListOfLink(List<Link> that) {
