@@ -59,6 +59,8 @@ A run goes through these stages: the rungs side by side, each with its worker, i
 
 **A lesson goes into the script, the manual or a role's file,** or the fault comes back in the next batch. In the script, one changed word of a message makes the agents of an open run work again, and between two batches it costs nothing. A role's file can be corrected at any time, since a message holds only its name (the manual, "A resume"). It says what this role is for, what it gets and gives back, and who builds, checks, commits and pushes. How a worker works stands in `fortress-repo`. If both say it, they drift apart, and a worker with a detailed file stops looking at the skill. So before a rule leaves a role's file, see that the skill has it.
 
+**A remedy is a guess until somebody has seen it work.** Leaner briefings once were to save tokens. They lost the facts as well, and for eleven weeks nobody noticed. Whenever a commit is to put a fault of our own process right, in a skill too, its message gets a line `Remedy-test:`. The line says what will show whether it worked, and when that is looked at. The post-batch review goes through these lines.
+
 ### The roles
 
 Every agent runs on Opus, but for a judge's second ruling on the same rung or the same merged tree, which runs on Fable. The script chooses (`judgeTier`). What each role does stands in `explorations/coordinator/batch-roles/`.
@@ -116,6 +118,7 @@ The rungs were judged one by one, by agents in a hurry to land. One fresh reader
 - the sentences of the skills that the landing made false;
 - what both checks of microGPT show, compiled and under walk;
 - how many of the agents that had a briefing opened it;
+- each remedy to our own process since the batch before, and each that the last review left open: what its test showed, or that nobody has looked. `git log --grep '^Remedy-test:' <landing commit of the batch before>..` lists them;
 - the cost, in three spans, because the curator wants to see what comes before and after a run as well: the landing work of the batch before, from its last commit to the end of its record landing; the preparation, from then to this launch; the run, from the launch to its last commit. Give the reviewer the times. `spend.py` counts from a time on, so a span is its sum from the start less its sum from the end, over the same folders, and a transcript counts where it last changed. `python3 explorations/coordinator/tools/batch-measures.py FOLDER...`, over this batch's runs and earlier ones to compare, explains the run by its roles, and does not replace the three sums.
 
 ### What the record landing leaves to you
