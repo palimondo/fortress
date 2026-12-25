@@ -1,0 +1,28 @@
+component PairSameNumeralHeld
+export Executable
+trait Shape
+  nm(): String
+end
+object Disc extends Shape
+  nm(): String = "disc"
+end
+object Sq extends Shape
+  nm(): String = "sq"
+end
+any(x: Any): String = typecase x of
+     (s: Shape, n: ZZ32) => s.nm() || n.asString
+     else => "other"
+  end
+run(): () = do
+  k: ZZ32 = 2
+  s: Shape = Sq
+  println(any(if k = 1 then (Disc, 1) else (s, 1) end))
+  println(any(if k = 2 then (Disc, 1) else (s, 1) end))
+  p = if k = 2 then (Disc, 1) else (s, 1) end
+  println(any(p))
+  q: Any = if k = 2 then (Disc, 1) else (s, 1) end
+  println(any(q))
+  println("PASS")
+end
+
+end

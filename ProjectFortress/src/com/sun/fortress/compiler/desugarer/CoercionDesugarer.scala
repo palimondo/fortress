@@ -16,7 +16,6 @@ import com.sun.fortress.nodes._
 import com.sun.fortress.nodes_util.{ExprFactory => EF}
 import com.sun.fortress.nodes_util.{NodeFactory => NF}
 import com.sun.fortress.nodes_util.{NodeUtil => NU}
-import com.sun.fortress.nodes_util.Modifiers
 import com.sun.fortress.nodes_util.Span
 import com.sun.fortress.runtimeSystem.Naming
 import com.sun.fortress.scala_src.nodes._
@@ -24,7 +23,6 @@ import com.sun.fortress.scala_src.useful.Lists._
 import com.sun.fortress.scala_src.useful.Options._
 import com.sun.fortress.scala_src.useful.SExprUtil._
 import com.sun.fortress.scala_src.useful.STypesUtil._
-import com.sun.fortress.useful.Useful
 
 /**
  * A coercion of a folded constant into a library number type, a negative
@@ -188,36 +186,56 @@ class CoercionDesugarer extends Walker {
    * type of the union, there is a typecase clause that evaluates to either
    * the name (which is bound to the coerced expr) if that type is a subtype of
    * the target, or to a desugared coercion expression if that type coerces to
-   * the target.
+   * the target:
+   *   `T.coerce(e)` where e: OR(A, B, C) is desugared to
+   *   `u = e; typecase u of
+   *      x: A => T.coerce(x)
+   *      x: B => T.coerce(x)
+   *      else => x: C = (u asif C); T.coerce(x)
+   *    end`.
+   * The last constituent is the else, since a value of the union that is of no
+   * other constituent is of that one. It alone has no typecase.
    */
   protected def desugarUnionCoercion(coercion: UnionCoercionInvocation, e: Expr): Expr = {
     val SUnionCoercionInvocation(SExprInfo(span, _, _), toType, _, fromTypes, fromCoercions) = coercion
+    val parts = constituents(fromTypes, fromCoercions)
 
-    // A fresh Id for the bound name of the typecase.
+    // A fresh name for the bound variable.
     val boundVarName = naming.makeId
-    def boundPattern(t: Type) = {
-      val pb = NF.makePlainPattern(span, boundVarName, Modifiers.None, Some(t))
-      NF.makePattern(span, None, NF.makePatternArgs(span, Useful.list(pb)))
+    def boundVar(t: Type) = EF.makeVarRef(span, Some(t), boundVarName)
+
+    // The bound variable at one constituent type: a subtype, so no coercion, or coerced.
+    val converted = parts.map {
+      case (t, None) => boundVar(t)
+      case (t, Some(c)) => desugarCoercion(copyCoercion(c, boundVar(t)))
     }
+    val types = parts.map(_._1)
+    def last(x: Expr) =
+      TempVarDecl(boundVar(types.last), EF.makeAsIfExpr(span, true, Some(types.last), x, types.last)).
+        makeLocalVarDeclDo(span, converted.last)
+    if (parts.size == 1) return last(e)
 
-    // Create the clauses, one for each constituent type of the union.
-    val clauses = (fromTypes, fromCoercions).zipped.map {
-
-      // Subtype, so no coercion.
-      case (t, None) =>
-        val typedBoundVar = EF.makeVarRef(span, Some(t), boundVarName)
-        STypecaseClause(SSpanInfo(span), None, boundPattern(t), EF.makeBlock(typedBoundVar))
-
-      // Coerce the bound variable to this type.
-      case (t, Some(c)) =>
-        val typedBoundVar = EF.makeVarRef(span, Some(t), boundVarName)
-        val coercedVar = desugarCoercion(copyCoercion(c, typedBoundVar))
-        STypecaseClause(SSpanInfo(span), None, boundPattern(t), EF.makeBlock(coercedVar))
+    // Create the clauses, one for each constituent type of the union but the last.
+    val clauses = (types.init, converted.init).zipped.map { (t, x) =>
+      STypecaseClause(SSpanInfo(span), Some(boundVarName), t, EF.makeBlock(x))
     }
-    STypecase(SExprInfo(span, true, Some(toType)),
-              e,
-              clauses,
-              None)
+    val union = EF.makeVarRef(span, Some(NF.makeUnionType(span, false, toJavaList(types))), naming.makeId)
+    TempVarDecl(union, e).makeLocalVarDeclDo(
+      span, STypecase(SExprInfo(span, true, Some(toType)), union, clauses, Some(EF.makeBlock(last(union)))))
   }
+
+  /**
+   * The constituents of a union with their coercions, those of a union among
+   * them in its place, but Bottom, the type of a throw and an exit, which give
+   * no value.
+   */
+  private def constituents(types: List[Type], coercions: List[Option[CoercionInvocation]])
+                           : List[(Type, Option[CoercionInvocation])] =
+    types.zip(coercions).flatMap {
+      case (_: BottomType, _) => Nil
+      case (_, Some(SUnionCoercionInvocation(_, _, _, ts, cs))) => constituents(ts, cs)
+      case (SUnionType(_, ts), None) => constituents(ts, ts.map(_ => None))
+      case part => List(part)
+    }
 
 }
