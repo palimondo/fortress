@@ -79,6 +79,20 @@ check(len(kept('caches')) == 5 and len(kept('caches-one')) == 14 and len(os.list
 os.remove(os.path.join(root, 'default_repository/caches/bytecode_cache/CompilerSystem.jar'))
 rc, out = build('--from-nothing', 'tmp/x')
 check(rc == 1 and 'NO JAR\tprelude\tCompilerSystem' in out, 'a jar that is not there: said', rc, out)
+build()
+C = 'default_repository/caches/'
+put('ProjectFortress/build/implementation.stamp', 'b2 java 25\n')
+for n, stamp in ('Old', 'b1'), ('New', 'b2'):
+    put(C + 'analyzed_cache/%s-1.jar' % n)
+    put(C + 'analyzed_cache/%s-1.jar.fingerprint' % n, 'unit %s.fss\ncompiler %s java 25\n' % (n, stamp))
+    os.symlink('../analyzed_cache/%s-1.jar' % n, os.path.join(root, C, 'bytecode_cache', n + '.jar'))
+    put(C + 'nativewrapper_cache/native/p/%s.class' % n)
+    put(C + 'nativewrapper_cache/native/p/%s.class.fingerprint' % n, 'compiler %s java 25\njava p/%s 1\n' % (stamp, n))
+rc, out = build()
+wrappers = sorted(os.listdir(os.path.join(root, C, 'nativewrapper_cache/native/p')))
+check(rc == 0 and len(kept('caches')) == 6 and 'New.jar' in kept('caches') and wrappers == ['New.class', 'New.class.fingerprint'] and '2 names of another build' in out,
+      'names that lead to another build\'s code go, this build\'s stay', rc, out, kept('caches'), wrappers)
+check(os.path.exists(os.path.join(root, C, 'analyzed_cache/Old-1.jar')), 'and the other build\'s code stays')
 put('broken')
 rc, out = build()
 check(rc == 1 and 'NOT COMPILED: ../Library/CompilerLibrary' in out, 'a component that does not compile: said', rc, out)
