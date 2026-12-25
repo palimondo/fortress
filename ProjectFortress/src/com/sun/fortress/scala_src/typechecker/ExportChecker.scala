@@ -890,15 +890,7 @@ object ExportChecker {
     if (!all.exists(g => d != g && coveredBy(oracle, ta, d, g))) return null
     val above = uncoveredIn(oracle, ta, all).filter(w => coveredBy(oracle, ta, d, w)).toList
     val least = above.filter(w => !above.exists(v => v != w && oracle.lteq(v, w) && !oracle.lteq(w, v)))
-    def place(w: JavaFunction) = {
-      val b = w.getSpan.getBegin
-      (b.getFileName, b.getLine, b.column)
-    }
-    least.sortWith((v, w) => {
-      val (fv, lv, cv) = place(v)
-      val (fw, lw, cw) = place(w)
-      fv < fw || (fv == fw && (lv < lw || (lv == lw && cv < cw)))
-    }).headOption.getOrElse(null)
+    least.sortWith(STypesUtil.declaredBefore).headOption.getOrElse(null)
   }
 
   /* Returns true if two names of declarations are same. */

@@ -826,7 +826,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
       def key(f: JavaFunctional) = f.name.getText + " " + f.getSpan
       def lifted(p: StaticParam) = p match {
         case SStaticParam(i, v, x, e, d, dim, abs, k, _) => SStaticParam(i, v, x, e, d, dim, abs, k, true) }
-      for (m <- oprMethods.sortBy(key) ;
+      for (m <- oprMethods.sortWith(declaredBefore) ;
            owner <- toOption(typeAnalyzer.traits.typeCons(m.declaringTrait)).toList.collect { case ti: TraitIndex => ti }) {
         val param = toListFromImmutable(m.traitStaticParameters).find(p =>
                       p.getKind.isInstanceOf[KindOp] && p.getName.getText == m.name.getText).get
