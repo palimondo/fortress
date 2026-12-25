@@ -1,0 +1,31 @@
+(* The initialiser of a field binds a local variable, compiled, in an object without value parameters and in one with (objects.tex, section "Field Declarations"). *)
+component FieldInitializerLocalCompiled
+export Executable
+
+three(): ZZ32 = 3
+
+object Single
+  f: ZZ32 = do a: ZZ32 = three(); a + 1 end
+  g: ZZ32 = f + 1
+end
+
+object Empty()
+  f: ZZ32 = do a: ZZ32 = three(); var b: ZZ32 = a; b := b + 1; b end
+  (g, h): (ZZ32, ZZ32) = do a: ZZ32 = three(); (a, f) end
+end
+
+object One(n: ZZ32)
+  f: ZZ32 = do a: ZZ32 = three(); a + n end
+end
+
+run(): () = do
+  assert(Single.f, 4, "a field of a singleton")
+  assert(Single.g, 5, "a field of a singleton after it")
+  assert(Empty().f, 4, "a field of an object with an empty parameter list")
+  assert(Empty().g, 3, "a field bound to the first element of a pair")
+  assert(Empty().h, 4, "a field bound to the second element of a pair")
+  assert(One(2).f, 5, "a field of an object with a value parameter")
+  println("PASS")
+end
+
+end

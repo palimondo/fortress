@@ -26,13 +26,15 @@ import edu.rice.cs.plt.tuple.Option;
  */
 public class FreeVarTypes extends NodeCollectingVisitor<BASet<VarType>> {
 
-    private final HashMap<Node, BASet<VarType>> fv;
+    /** By the node itself: two equal expressions can have two types, since the equality of
+     *  nodes leaves out an expression's type (ExprInfo). */
+    private final Map<Node, BASet<VarType>> fv;
 
     /** The nat and int static parameters of the enclosing declarations. */
     private final List<String> sizeParams = new ArrayList<String>();
 
     public FreeVarTypes() {
-        fv = new HashMap<Node, BASet<VarType>>();
+        fv = new IdentityHashMap<Node, BASet<VarType>>();
     }
 
     /************************************************************

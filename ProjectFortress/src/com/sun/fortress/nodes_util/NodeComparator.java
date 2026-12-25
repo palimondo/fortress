@@ -473,7 +473,7 @@ public class NodeComparator {
 	    return compare((VarType) left, (VarType) right);
 	} else if (left instanceof MatrixType) {
 	    return compare((MatrixType) left, (MatrixType) right);
-	} else if (left instanceof AnyType) {
+	} else if (left instanceof AnyType || left instanceof BottomType) {
 	    return 0;
 	} else {
 

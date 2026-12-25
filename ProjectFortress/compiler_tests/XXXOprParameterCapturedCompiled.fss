@@ -1,0 +1,15 @@
+(* A function expression captures a variable whose type names an opr static parameter, compiled (expressions/function.tex, section "Function Expressions"; trait-parameters.tex, section "Operator Parameters"). *)
+component XXXOprParameterCapturedCompiled
+export Executable
+
+object Tagged[\opr OPA\](k: ZZ32) end
+
+later[\opr OPA\](x: Tagged[\OPA\]): () -> ZZ32 = fn () => x.k
+
+run(): () = do
+  println("REACHED")
+  assert((later[\+\](Tagged[\+\](9)))(), 9, "a closure over a value whose type names an operator")
+  println("PASS")
+end
+
+end
