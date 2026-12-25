@@ -1,0 +1,54 @@
+(* A typecase without an else clause throws MatchFailure where no clause matches, also where it stands in a clause of another typecase, or is another's selector (typecase.tex, section "Typecase Expressions"). *)
+component TypecaseInClauseNoMatch
+export Executable
+
+same(y: Any): Any = y
+
+(* Neither typecase names its value, so that a wrong clause would answer with no error. *)
+underElse(x: Any, y: Any): String = typecase x of
+    s: String => typecase same(y) of
+        ZZ32 => "a ZZ32"
+        Boolean => "a Boolean"
+      end
+    else => "outer else"
+  end
+
+inElse(x: Any, y: Any): String = typecase x of
+    s: String => "outer clause"
+    else => typecase same(y) of
+        ZZ32 => "a ZZ32"
+        Boolean => "a Boolean"
+      end
+  end
+
+withoutElse(x: Any, y: Any): String = typecase x of
+    s: String => typecase same(y) of
+        ZZ32 => "a ZZ32"
+        Boolean => "a Boolean"
+      end
+    b: Boolean => "outer clause"
+  end
+
+selector(y: Any): String = typecase (typecase same(y) of
+        ZZ32 => 1
+        Boolean => "b"
+      end) of
+    s: String => s
+    else => "a number"
+  end
+
+tried(f: () -> String): String = try f() catch e MatchFailure => "no match" end
+
+run(): () = do
+    assert(underElse("s", 1), "a ZZ32", "the inner typecase's first clause")
+    assert(underElse("s", true), "a Boolean", "the inner typecase's last clause")
+    assert(underElse(1, 1), "outer else", "the outer typecase's else clause")
+    assert(tried(fn () => underElse("s", "t")), "no match", "in a clause, no inner clause matches")
+    assert(tried(fn () => inElse(1, "t")), "no match", "in an else clause, no inner clause matches")
+    assert(tried(fn () => withoutElse("s", "t")), "no match", "neither typecase has an else clause, and no inner clause matches")
+    assert(tried(fn () => withoutElse(1, "t")), "no match", "no outer clause matches")
+    assert(selector(true) || tried(fn () => selector("t")), "bno match", "a typecase as another's selector")
+    println("PASS")
+  end
+
+end

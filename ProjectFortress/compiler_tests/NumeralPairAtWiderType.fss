@@ -1,0 +1,58 @@
+(* A pair with a numeral that a call or an exit gives stands at a wider pair type, its numeral as it is: the numeral's own type is a type of the checker alone, and no value has a class of its name. *)
+component NumeralPairAtWiderType
+export Executable
+
+trait Shape
+    area(): ZZ32
+end
+object Disc extends Shape
+    area(): ZZ32 = 3
+end
+object Square(n: ZZ32) extends Shape
+    area(): ZZ32 = n n
+end
+
+shapeOf(n: ZZ32): Shape = Square(n)
+anything(k: ZZ32): Any = if k = 3 then "text" else shapeOf(k) end
+
+pick(k: ZZ32) = if k = 1 then (Disc, 1) else (shapeOf(2), 1) end
+wider(k: ZZ32) = if k < 3 then pick(k) else (anything(k), 1) end
+nested(k: ZZ32) = if k < 3 then (pick(k), 2.5) else ((anything(k), 1), 2.5) end
+byExit(k: ZZ32) = label done
+    if k = 1 then exit done with (Disc, 1) end
+    (shapeOf(2), 1)
+  end done
+
+kind(x: Any): String = typecase x of
+    (Disc, ZZ32) => "a disc"
+    (Shape, ZZ32) => "a shape"
+    (Any, ZZ32) => "any value"
+    else => "another"
+  end
+first(x: Any): String = typecase x of
+    (p: Any, r: Any) => kind(p)
+    else => "no pair"
+  end
+sum(p: (Shape, ZZ32)): ZZ32 = do
+    (s, n) = p
+    s.area() + n
+  end
+second(p: (Any, ZZ32)): ZZ32 = do
+    (a, n) = p
+    n + 1
+  end
+
+run(): () = do
+    assert(kind(wider(1)), "a disc", "the disc of a call")
+    assert(kind(wider(2)), "a shape", "the square of a call")
+    assert(kind(wider(3)), "any value", "the other branch")
+    assert(second(wider(1)), 2, "the numeral of a call's pair")
+    assert(second(wider(3)), 2, "the numeral of the other branch")
+    assert(first(nested(1)), "a disc", "the pair in a pair")
+    assert(first(nested(3)), "any value", "the other pair in a pair")
+    assert(sum(byExit(1)), 4, "the pair of an exit")
+    assert(sum(byExit(2)), 5, "the pair of a label's end")
+    println("PASS")
+  end
+
+end

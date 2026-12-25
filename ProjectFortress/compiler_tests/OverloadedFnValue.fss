@@ -30,6 +30,8 @@ run(): () = do
     assert(app(hh, z), 1, "hh passed at ZZ32 -> ZZ32")
     assert(appAny(hh, z), 1, "hh passed at Any -> ZZ32, applied to a ZZ32")
     assert(appAny(hh, "s"), 2, "hh passed at Any -> ZZ32, applied to a string")
+    assert((if z = 5 then hh else kInt end)(z), 1, "a call of an if whose value is hh")
+    assert((if z = 6 then hh else kInt end)(z), 2, "a call of an if with hh in the other branch")
     k: ZZ32 = twice(app(hh, z))
     assert(k, 2, "hh passed at ZZ32 -> ZZ32 in the argument of a call of one argument")
     assert(three(work(3), hh, work(4)), 10, "hh passed at ZZ32 -> ZZ32 beside arguments that fork")
