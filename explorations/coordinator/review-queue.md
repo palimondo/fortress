@@ -55,6 +55,12 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
 **Before the checker rung that takes R-1432** (PLAN, "Off the path, parked", "Climb batch 40, listed for his review", review.1; a rung on the list for the next planning).
 - **656.** A call that leaves unfixed a type parameter whose bound names itself, as `emptyOf()` at `T extends SelfBound[\T\]`: invalid, so that the call writes its static argument, or valid at an open instance that the checker owes. No default on record; as landed, walk runs the call and the checker refuses it.
 
+**Before climb batch 45's run 2 lands the plan of a class's methods** (`wip/plan-45b`, `coordinator/CLIMB-BATCH-45.md`, rung M; promised to him at 23:42 UTC on 2026-12-24 as a question before that piece lands).
+- **720.** Two methods of a generic type that become one at an instance, as `find(x: T)` and `find(x: Object)` at `Shelf[\Object\]`: the one that is more specific as written runs, or both paths refuse, or the type itself is refused. Default: the more specific one runs, on both paths.
+
+**Before a rung on the names of a library's hidden methods** (for the planning after climb batch 45; that batch changes nothing here).
+- **721.** A program's method that has by chance the name of a method that a library keeps to itself: the two do not interact, or the program's replaces the library's, or the program is refused. Default: they do not interact.
+
 **Before the repair of R-1700** (PLAN, phase 4, "Beside the steps", "The checker").
 - **717.** A call that passes an overloaded function beside a value of its result's type, `give(hh, true)`: refused, or run at the declaration whose result type takes the value. Default: refused.
 
@@ -169,7 +175,7 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
    - Home: R-1713, R-1541; `compile-ladder/rung-checker-accepts-what-dies/REPORT.md`, section 3; `compile-ladder/climb-batch-44b/RECORD.md`, "The items for the curator"
    - Needed by: the repair of R-1713.
 
-### Overloading and the Meet Rule (4)
+### Overloading and the Meet Rule (6)
 
 6. **The Meet Rule's closed-trait case for generic families.** Item 26 gave the Meet Rule a case for two closed traits: declarations over the listed types cover their intersection. The text applies it to declarations with static parameters too; the checker refuses it there. The functional-method form, accepted since batch 8, died at run time until climb batch 33b's rung N closed R-566, and it runs now (`compiler_tests/ComprisesMeetGenericTrait.test`); the function form is still refused (R-546).
    - Landed: The text as batch 7b's rung S wrote it; the checker's refusal gated by expected failures; R-546 holds the departure.
@@ -196,6 +202,18 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
    - Its cost: Under (b), R-1342's `MIN` and `MAX` half stays open: at a `Vector` they answer an unsized array, which the compiled checker refuses where a sized `Vector` is declared. Under (a), a library rung that uses conditional extension (P-151), and R-774's repair in walk.
    - Home: R-1342; F-119; `compile-ladder/climb-batch-40/RECORD.md`, "Items for the curator", Y.worker.1 and Y.skeptic.1; `reviews/batch-40-review.md`, section 3; PLAN, "Climb batch 40, listed for his review", Y.1
    - Needed by: no planned work; no rung takes R-1342's open half (set by the landing workflow).
+
+720. **What runs where two methods of a generic type become one at an instance (the class plan's decision 7; R-1244)?** `object Shelf[\T extends Object\]()` declares `find(x: T): String` and `find(x: Object): String`. At `Shelf[\Object\]` both take any object. Walk refuses the instance as it is made ("their parameter lists have the same types"); the compiled path accepts the program, which dies there with `ClassFormatError: Duplicate method name`; both observed. The specification compares two declarations as they are written, over everything that the parameter can stand for, and says nothing of an instance at which they become one; for operator parameters it looks at each instance.
+   - Default, the planner's recommendation and the coordinator's: the one that is more specific as written runs, on both paths, so that the program means the same at every type. The compiled half is part of rung M of climb batch 45's run 2. Walk's half is not sized; until it is built, the two paths differ there, a row under P-209.
+   - The other ways: both paths refuse, as the program runs, since a generic function can make such an instance from its own parameter; or the type itself is refused, as Java does, which forbids pairs that never meet, and nobody has counted how many the library holds.
+   - Home: `coordinator/CLIMB-BATCH-45.md`, section 1, "Two questions for you", question 1, with both runs (on `wip/plan-45b` until it lands); `perf-probes/class-plan/REPORT.md`, decision 7; POSITIONS P-209, P-45
+   - Needed by: rung M of climb batch 45's run 2, which waits for his answer, or goes in with the default where he says so.
+
+721. **What does a program's method do to a library's own method of the same name that the api doesn't show (the class plan's decision 8)?** A library's trait `Greeter` has `word()`, its api shows no such method, and `greet(g)` calls `g.word()`. A program's `object Parrot extends Greeter` declares a `word()` of its own, with no way to know of the other. Today `greet(Parrot)` runs the program's `word`, on both paths, observed.
+   - Default, the planner's recommendation and the coordinator's: the two do not interact, and `greet` runs the library's. The specification says that a declaration that the api doesn't show is "not visible from outside the component" ("Export Statements"), and the team's paper on dispatch that the two methods "should not interact" (`Papers/Dispatch/body.tex`, "Conclusions and Future Work"). It takes a rung on both paths.
+   - The other ways: it stays, so a helper that a library adds for itself can change what a program does; or the program is refused, which the paper speaks against ("should not be prevented from using the name").
+   - Home: `coordinator/CLIMB-BATCH-45.md`, section 1, question 2 (on `wip/plan-45b` until it lands); `perf-probes/class-plan/REPORT.md`, decision 8
+   - Needed by: the rung on the names of hidden methods, for the planning after climb batch 45.
 
 ### Walk's checks at load (1)
 
