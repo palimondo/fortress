@@ -690,7 +690,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             opcode = INVOKEVIRTUAL;
         }
         /* A payload object's methods are its class's, which descriptors do not name:
-           they name its payload class.  The receiver was cast to it (castReceiver). */
+           they name its payload class.  The receiver was cast to it (compileReceiver). */
         String methodClass = NamingCzar.payloadObjectClass(receiverType, thisApi());
         if (methodClass == null)
             methodClass = NamingCzar.jvmTypeDesc(receiverType, thisApi(), Flatten.Role.CLASS);
