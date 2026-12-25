@@ -1,0 +1,45 @@
+(* Under the one library's selection, the one argument of a call of a function, a method or an operator with a varargs parameter gives no value where its type is (), and a tuple's elements where each branch of it makes a tuple (functions.tex, section "Function Applications"). *)
+component OneLibraryVarargsOneArgument
+export Executable
+
+trait Shape
+    name(): String
+end
+object Square extends Shape
+    name(): String = "square"
+end
+object Circle extends Shape
+    name(): String = "circle"
+end
+
+count(xs: Shape...): ZZ32 = |xs|
+countAny(xs: Any...): ZZ32 = |xs|
+last(x: Shape, xs: Shape...): String = xs[|xs| - 1].name()
+opr {/ xs: Shape... /}: ZZ32 = |xs|
+opr {// xs: ZZ32... //}: ZZ32 = |xs|
+object Counter
+    count(xs: Shape...): ZZ32 = |xs|
+end
+
+var ran: ZZ32 = 0
+nothing(): () = ran := ran + 1
+
+run(): () = do
+    b = ran = 0
+    assert(count(if b then (Square, Circle) else (Circle, Square) end), 2, "a function, at two branches")
+    assert(countAny(if b then (Square, Circle) else (Circle, Square) end), 2, "a function over Any, at two branches")
+    assert(Counter.count(if b then (Square, Circle) else (Circle, Square) end), 2, "a method, at two branches")
+    assert({/ if b then (Square, Circle) else (Circle, Square) end /}, 2, "an operator, at two branches")
+    assert(last(if b then (Square, Circle) else (Circle, Square) end), "circle", "a plain parameter before, at two branches")
+    v: () = ()
+    assert(count(v), 0, "a function, at a variable of type ()")
+    assert(countAny(v), 0, "a function over Any, at a variable of type ()")
+    assert(count(nothing()), 0, "a function, at a call of type ()")
+    assert(Counter.count(nothing()), 0, "a method, at a call of type ()")
+    assert({// nothing() //}, 0, "an operator, at a call of type ()")
+    assert({// () //}, 0, "an operator, at ()")
+    assert(ran, 3, "each call of type () ran")
+    println("PASS")
+  end
+
+end

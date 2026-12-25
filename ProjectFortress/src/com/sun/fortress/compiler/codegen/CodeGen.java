@@ -154,6 +154,7 @@ import com.sun.fortress.nodes.TypePattern;
 import com.sun.fortress.nodes.Typecase;
 import com.sun.fortress.nodes.TypecaseClause;
 import com.sun.fortress.nodes.UnitArg;
+import com.sun.fortress.nodes.UnionType;
 import com.sun.fortress.nodes.VarDecl;
 import com.sun.fortress.nodes.VarRef;
 import com.sun.fortress.nodes.VarType;
@@ -7828,25 +7829,29 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * one by one.
      */
     private Taken evalVarargs(ASTNode x, ASTNode beside, List<Expr> args, Taken at) {
-        // f() has the argument (), and no operator has it so.
-        if (args.size() == 1 && args.get(0) instanceof VoidLiteralExpr && !(x instanceof OpExpr))
-            args = Collections.<Expr>emptyList();
         TupleType vt = (TupleType) at.domain;
         Type elem = vt.getVarargs().unwrap();
-        /* One argument whose value is a tuple: its elements are the arguments, as the
-         * checker reads a tuple against a varargs domain and walk passes them. */
-        TupleType tupleArg = null;
-        if (args.size() == 1 && beside == x) {
-            Type t = exprType(args.get(0));
-            if (NamingCzar.spreadsTuple(t, Flatten.Role.PARAMETERS))
-                tupleArg = (TupleType) t;
-        }
-        int n = tupleArg == null ? args.size() : tupleArg.getElements().size();
         int p = vt.getElements().size();
+        /* One argument is read by its type, as the checker reads it against a varargs domain
+         * and walk passes it: one of type () gives no value, and a tuple its elements. */
+        int elements = 0;
+        if (args.size() == 1 && beside == x) {
+            Expr arg = args.get(0);
+            if (p > 0 || !(arg instanceof VoidLiteralExpr || NodeUtil.isVoidType(exprType(arg)))) {
+                elements = tupleSize(exprType(arg));
+            } else {
+                args = Collections.<Expr>emptyList();
+                if (!(arg instanceof VoidLiteralExpr)) {
+                    arg.accept(this);
+                    mv.visitInsn(POP);
+                }
+            }
+        }
+        int n = elements == 0 ? args.size() : elements;
         List<Type> ts = new ArrayList<Type>(vt.getElements());
         while (ts.size() < n) ts.add(elem);
-        if (tupleArg != null)
-            evalApart(args.get(0), tupleArg, ts);
+        if (elements != 0)
+            evalApart(args.get(0), NodeFactory.makeTupleType(NodeUtil.getSpan(vt), ts), ts);
         else
             evalBeside(args, ts, pa.worthParallelizing(beside), STAYS);
         if (varargsCallDispatches(x, n)) {
@@ -7864,6 +7869,20 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         for (int j = 0; j < slots.length; j++)
             mv.disposeCompilerLocal(slots[j]);
         return Taken.at(NamingCzar.varargsDomainAsArray(vt));
+    }
+
+    /* The number of elements of each value of the type t, a tuple type or a union of tuple types
+       of one size, as two branches' values have; 0 at any other type. */
+    private static int tupleSize(Type t) {
+        if (NamingCzar.spreadsTuple(t, Flatten.Role.PARAMETERS)) return ((TupleType) t).getElements().size();
+        if (!(t instanceof UnionType)) return 0;
+        int size = 0;
+        for (Type e : ((UnionType) t).getElements()) {
+            int k = tupleSize(e);
+            if (k == 0 || size != 0 && k != size) return 0;
+            size = k;
+        }
+        return size;
     }
 
     /*
