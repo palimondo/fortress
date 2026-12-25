@@ -3208,6 +3208,15 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         }
     }
 
+    /* The fields' initial values one by one, after their constructor was refused at one, so that each other one that is
+     * refused is noted too. */
+    private void fieldsAlone() {
+        if (instanceFields == null) return;
+        EachDeclaration each = new EachDeclaration();
+        for (Expr init : instanceFields.getFieldInitializers()) each.accepts(init, g -> init.accept(g));
+        each.end();
+    }
+
     public void forComponent(Component x) {
         debug("forComponent ",x.getName(),NodeUtil.getSpan(x));
 
@@ -6680,7 +6689,14 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         }
         debug("End of processing declarations for ", x);
         
-        if (payload == null) each.accepts(x, g -> initCodeGen.instanceInitForObject(abstractSuperclass));
+        if (payload == null) each.accepts(x, g -> {
+            try {
+                initCodeGen.instanceInitForObject(abstractSuperclass);
+            } catch (RuntimeException | Error e) {
+                initCodeGen.fieldsAlone();
+                throw e;
+            }
+        });
         each.end();
         
 	debug("Dump method chaining for ", x);
@@ -6860,7 +6876,6 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
       		Type type = types.size() == 1 ? types.get(0) : NodeFactory.makeTupleType(types);
       		
       		
-      		try {
       		if (pa.worthParallelizing(
       				ExprFactory.makeTupleExpr(
       						NodeFactory.internalSpan,
@@ -6869,13 +6884,6 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             } else {
                 forExprsSerial(initializers, type, vcgs);
             }
-      		} catch (RuntimeException | Error e) {
-      		    // Each field that is refused is told, not the first alone.
-      		    EachDeclaration each = new EachDeclaration();
-      		    for (Expr init : initializers) each.accepts(init, g -> init.accept(g));
-      		    each.end();
-      		    throw e;
-      		}
       		
       	}
       
