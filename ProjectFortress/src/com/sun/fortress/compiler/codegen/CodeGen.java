@@ -1626,13 +1626,14 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * JVM's verifier another class: a function and a tuple implement the interface of their
      * own type alone, and castToTypeBelow names the values that the JVM knows at a type above
      * the one that the checker found.  Any other value is held at its own type, and so at
-     * each type above it.
+     * each type above it.  No value is of the class of a type that names a numeral's own type
+     * (needsCastTo).
      */
     private void castFor(Expr expr, Type taken) {
         if (NodeUtil.isVoidType(taken)) return;
         if (!(taken instanceof ArrowType || taken instanceof TupleType))
             castToTypeBelow(expr, taken);
-        else if (!makesTupleOf(expr, taken))
+        else if (!mentionsNumeralType(taken) && !makesTupleOf(expr, taken))
             conditionallyCastParameter(expr, taken);
     }
 
