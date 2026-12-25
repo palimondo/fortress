@@ -61,11 +61,11 @@ public class ApiMakerJUTest extends TestCaseWrapper {
     public void testDeclarationsOfOtherApis() throws Throwable {
         write("AmPart.fsi", "api AmPart\ntrait Held end\nobject Pin end\nhalf(x: ZZ32): ZZ32\nend\n");
         write("AmWhole.fsi", "api AmWhole comprises { AmPart }\nend\n");
-        write("AmOther.fsi", "api AmOther\nlevel: ZZ32\nover: (ZZ32, ZZ32) -> ZZ32\nlist(xs: ZZ32...): ZZ32\nplain(x: ZZ32): ZZ32\n" +
+        write("AmOther.fsi", "api AmOther\nlevel: ZZ32\nover: (ZZ32, ZZ32) -> ZZ32\nunder: (ZZ32, String) -> ZZ32\nback: String -> String\nlist(xs: ZZ32...): ZZ32\nplain(x: ZZ32): ZZ32\n" +
             "same[\\T\\](x: T): T\ntype Pair = (ZZ32, ZZ32)\nend\n");
         write("AmMany.fss", "component AmMany\nexport { AmMany, AmWhole, AmOther }\n" +
             "trait Held end\nobject Pin end\nhalf(x: ZZ32): ZZ32 = x\nhalf(x: String): String = x\n" +
-            "level: ZZ32 = 1\nheight: ZZ32 = 2\nover(x: ZZ32, y: ZZ32): ZZ32 = x\nlist(xs: ZZ32...): ZZ32 = 1\nlist(x: String): ZZ32 = 2\n" +
+            "level: ZZ32 = 1\nheight: ZZ32 = 2\nover(x: ZZ32, y: ZZ32): ZZ32 = x\nunder(x, y: String) = x\nback(x) = x\nlist(xs: ZZ32...): ZZ32 = 1\nlist(x: String): ZZ32 = 2\n" +
             "plain(x) = x\nsame[\\T\\](x: T): T = x\ntype Pair = (ZZ32, ZZ32)\ntype Three = (ZZ32, ZZ32, ZZ32)\n" +
             "object Kept extends Held end\nuse(x: Pin, y: Pair): Held = Kept\nend\n");
         assertWritten("AmMany", "api AmMany import AmPart.{ Held, Pin } import AmOther.Pair " +

@@ -186,9 +186,22 @@ public final class ApiMaker extends NodeDepthFirstVisitor<Option<Node>> {
         }
         LValue lv = h.getName() instanceof Id ? variablesElsewhere.get(((Id)h.getName()).getText()) : null;
         if ( lv == null || lv.getIdType().isNone() || ! (lv.getIdType().unwrap() instanceof ArrowType) ) return false;
-        for ( Param p : h.getParams() ) if ( typeOf(p).isNone() ) return false;
-        return ExportChecker.equalTypes(((ArrowType)lv.getIdType().unwrap()).getDomain(),
-                                        NodeUtil.getHeaderParamType(h, NodeUtil.getSpan(that)));
+        return isDomain(((ArrowType)lv.getIdType().unwrap()).getDomain(), h.getParams(), NodeUtil.getSpan(that));
+    }
+
+    /* A parameter without a type takes the domain's at its place. */
+    private static boolean isDomain(Type domain, List<Param> params, Span span) {
+        List<Param> typed = new ArrayList<Param>();
+        for ( int i = 0; i < params.size(); i++ ) {
+            Param p = params.get(i);
+            if ( typeOf(p).isNone() ) {
+                List<Type> elements = domain instanceof TupleType ? ((TupleType)domain).getElements() : Useful.list(domain);
+                if ( p.getIdType().isSome() || elements.size() != params.size() ) return false;
+                p = NodeFactory.makeParam(p, elements.get(i));
+            }
+            typed.add(p);
+        }
+        return ExportChecker.equalTypes(domain, NodeUtil.getParamType(typed, span));
     }
 
     private static boolean sameParams(List<Param> inApi, List<Param> inComponent) {
