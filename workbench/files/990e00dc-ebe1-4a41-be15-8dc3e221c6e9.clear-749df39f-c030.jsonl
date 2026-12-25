@@ -71,3 +71,5 @@
 {"id": "d72115d0-722e", "file": "explorations/coordinator/batch-roles/every-role.md", "version": "a34de2bbc3a2", "how": "searched", "part": "24-25 37-37", "words": "disk\\|worktree remove\\|tmp/"}
 {"id": "089bb07d-20c8", "file": "explorations/coordinator/process-engineering/question-walkthrough-2026-12-25/WALKTHROUGH.md", "version": "84777a3de41a", "how": "searched", "part": "1-1 36-36 38-38 68-68, filtered", "words": "briefing\\|20:5"}
 {"id": "089bb07d-20c8", "file": "/tmp/claude-0/s/942566632896/scratchpad/briefings-lost-facts/REPORT.md", "how": "read", "part": "1-3, filtered"}
+{"id": "dffd9905-7dd7", "file": "explorations/coordinator/batch-roles/rung-patch.md", "version": "851d6f10db99", "how": "read"}
+{"id": "9a696f7c-45be", "file": "explorations/coordinator/tools/positions-facts.sh", "version": "5a7d4eb712d2", "how": "searched", "part": "4-5", "words": "positions-facts.sh"}
