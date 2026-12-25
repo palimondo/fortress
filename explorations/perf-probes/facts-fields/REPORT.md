@@ -2,6 +2,8 @@
 
 Branch `probe/facts-fields`, cut from `main`'s `edd573470`. Piece 18 of `explorations/reviews/cleanup-batch-candidates-2026-12-24.md`, by the design of `explorations/reviews/component-store-design-2026-12-23/NOTES.md`, "7".
 
+**On `main` with run 1 of climb batch 45 the piece is one commit of `probe/together-45b`.** `../together/REPORT.md` says what the merge changed and what ran there. The table below, sections 3 and 4 and what they say of the wrappers hold for that commit; the measurements and the runs of sections 3 and 5 are those of the branch.
+
 ## 1. What the branch brings
 
 1. **A component publishes the headers of its types' classes and the fields of its value objects**, beside its other facts. One class decides the headers. The code generator writes the classes by it, and the publisher publishes by it.
@@ -12,26 +14,23 @@ Branch `probe/facts-fields`, cut from `main`'s `edd573470`. Piece 18 of `explora
 
 The class files are those of `main`: of the byte oracle's 339 jars, five differ, each by one class more that the class loader stamps, because of point 5 (section 5).
 
-### How a rung takes it
-
-Take the diff from `edd573470` to this branch's head of `ProjectFortress/`, `build.xml` and `explorations/coordinator/tools/seed-worktree.sh` as one patch. The three commits of code are not steps to keep: the second undoes a part of the first.
+### The files
 
 | File under `ProjectFortress/src/com/sun/fortress/` | What changes |
 |---|---|
 | `compiler/codegen/TypeClasses.java`, new | decides the headers of the classes of a trait or an object; writes them as a fact; reads them back for another component's code |
 | `compiler/FactsPublisher.java` | the groups `class NAME` and `fields NAME` |
-| `compiler/codegen/CodeGen.java` | `forObjectDeclPrePass` and `forTraitDecl`: the three `cw.visit` calls take their header from `TypeClasses` |
-| `compiler/codegen/ManglingClassWriter.java` | `Others` and `readOthers` in place of `startComponent`, `componentJar`, `OpenJar`, `JARS` and `stampedHeader` |
+| `compiler/codegen/CodeGen.java` | `forObjectDeclPrePass` and `forTraitDecl`: the classes' headers come from `TypeClasses` |
+| `runtimeSystem/ManglingClassWriter.java` | `Others` and `readOthers` in place of `startComponent`, `componentJar`, `OpenJar`, `JARS` and `stampedHeader` |
+| `runtimeSystem/CompiledName.java` | `withStems`, a name with each stem in it changed, for the names in a fact |
 | `compiler/phases/CodeGenerationPhase.java` | hands the writer the facts of the other components (the file keeps its CRLF line ends) |
 | `repository/ComponentFacts.java`, `ComponentCode.java`, `Fingerprint.java` | beside a component's code, `X-<hash>.jar.asked`: the classes that the code names, and the digest of each group of facts; a linked jar keeps the lines of the jar that it was made from |
 | `runtimeSystem/ProgramParts.java`, new | finds the parts of a program and judges them |
 | `runtimeSystem/NativeWrappers.java`, new | the note beside the wrapper of an imported Java class |
-| `repository/ForeignJava.java`, `GraphRepository.java` | write that note; make a component again if its wrappers are another build's |
+| `repository/ForeignJava.java`, `ComponentCode.java` | write that note; code whose wrappers are another build's is not found, so the component is made again |
 | `runtimeSystem/MainWrapper.java`, `InstantiatingClassloader.java` | the check before the start; `componentClasses` and `componentJar` leave the class loader |
 
 Tests: `repository/ProgramPartsJUTest` (new; in `testFast`'s misc track for the prelude, and added to `OneLibraryJUTest`), two tests in `compiler/codegen/ComponentFactsJUTest`, and `compiler_tests/NumeralPlaceFilledBeforeRun`.
-
-What the rung must not repeat: the byte oracle, the class check and the run of all `XXX` tests (section 5), if the merge leaves the code generator as it is here.
 
 ## 2. How a reader asks
 
@@ -77,6 +76,7 @@ It goes to standard error, with exit code 1. The other lines:
     AnyType, CompilerAlgebra, CompilerBuiltin and 1 more were compiled by another build of Fortress than this one.
     FitNumeral was compiled for another coercion to Cell than FitCells has.
     FitNeeds needs FitAbsent, which is not compiled.
+    FitWrapped was compiled with a wrapper of the Java class java.lang.Integer that is not there now.
     FitBuilds was compiled for the compiler's library, and this run has the other library: unset FORTRESS_LIBRARY.
 
 At most six lines come, then "And N more like these."
@@ -102,7 +102,7 @@ Each was open in the brief or in the design. No decision of the curator covers i
 2. **A missing part is refused, if the code names it.** No program of the tree runs with such a part missing: of the 1,577 `.test` files of the four compiled folders, none runs a program with a component of its folder that it does not link. An api that is imported and not used is no reason for a refusal.
 3. **What the message says.** Built: the text of section 3. Others: "fortress run: CycMain and CycB were not compiled for each other (CycB.fsi has changed). Run: fortress link CycMain.fss", one line, which says less where the build has changed; or the same text with the question "Link it now?", which a script cannot answer. The wording is the curator's to change, in `ProgramParts.message`.
 4. **An api counts as another one when its text differs**, a comment too. The store names its entries so, and the check compares what the store wrote. A finer comparison belongs in the store.
-5. **The wrappers have a note each.** A caches folder has one wrapper for an imported Java class, and each compile that imports the class writes it anew. If a build goes from A to B and back to A, the store still has A's code beside B's wrappers. This was the one thing that stood in the way of `build.xml`, and it was small: a note says which build and which version of the class the wrapper stands for, a compile makes the component again if the note says another, and a run refuses it.
+5. **The wrappers have a note each.** A caches folder has one wrapper for an imported Java class, and each compile that imports the class writes it anew. If a build goes from A to B and back to A, the store still has A's code beside B's wrappers. This was the one thing that stood in the way of `build.xml`, and it was small: a note says which build and which version of the class the wrapper stands for. Code that names a wrapper is found only if the note beside that wrapper is this build's; if not, the compile makes the component again. A run refuses it, and a wrapper without a note too. Which wrappers code needs is read from the list of its classes in `.asked`, so the Java helpers that a component names in a string, and those that no source names, count as well.
 6. **What a run asks lies in one more file beside the code, `.asked`.** The facts lie beside the tree and not beside the code, and a run would have to parse them.
 7. **The target `checkCaches` is called `readStamps`**, since that is what is left of it. Its property `sources.unchanged` stays.
 
@@ -167,27 +167,9 @@ The store keeps the four newest entries of a kind for each unit (`StoreSweep.KEP
 
 This is much on a disk with a dozen worktrees. What should empty them is `StoreSweep`: of the entries of another build, whose stamp stands in the `compiler` line of the fingerprint, it could keep one and not three. Only a build that comes back byte for byte can use them. That is a change of a few lines, not built.
 
-## 7. Conflicts to expect
+## 7. With the other pieces
 
-Tried with `git merge-tree` against the branches as they were at 04:45 UTC.
-
-- **`probe/runtime-alone` and `probe/together`** move `ManglingClassWriter` to `runtimeSystem/`. Git follows the move. Take this branch's text of the registry; keep their visibility of `recomputeFrames`, `notePending`, `forgetPending` and `startJar`. `ManglingClassWriter.classFile(name, "class")`, which `ClassPlanComparison` calls, is `file(name + ".class")` here: make that one visible. `Others` names nothing of the compiler, and `ProgramParts` and `NativeWrappers` name only what `RunTimeAloneJUTest` allows (read, not run).
-- **`MainWrapper`**: `initializeInRootTask` takes the names from its caller. Drop their line with `InstantiatingClassloader.only().componentClasses`, and in the class loader drop `componentClasses` and `componentJar`, which merge without a conflict if left alone there.
-- **`probe/native-node` and `probe/together`, `GraphRepository.fingerprint`: a trap.** They add the helpers that a component names without a wrapper. Those belong in the fingerprint and not in the question about wrappers, or no compile finds the component made:
-
-      SortedSet<String> java = javaClasses(node);          // stays: the imported classes, which have wrappers
-      for (GraphNode n : restsOn(node)) {
-          read.add(sourceName(n) + " " + sourceHash(sourceName(n)));
-          if (n instanceof ComponentGraphNode && order() != PhaseOrder.interpreterPhaseOrder)
-              for (Map.Entry<org.objectweb.asm.Type, Long> c : foreignJava.helpersNamedIn(sourceFile(sourceName(n))).entrySet())
-                  java.add(c.getKey().getInternalName() + " " + c.getValue());
-      }
-
-  A run accepts a class without a note, so it needs nothing.
-- **`probe/class-plan-switch`, `CodeGen`**: where the class of a trait is begun, take their place for the lines and this branch's header, `classes.ofType()`.
-- **`CodeGenerationPhase`**: imports alone.
-- **`wip/rung-one-reader-of-names`** rewrites `stampedHeader`. Drop the method.
-- **`wip/rung-what-names-a-kept-result`** merges without a conflict, and the merged `build.xml` names `checkCaches` nowhere.
+`../together/REPORT.md` has what the merge met. One branch was not in it: **`wip/rung-one-reader-of-names`** rewrites `stampedHeader`, which this piece deletes. Drop the method.
 
 ## 8. For the record
 
