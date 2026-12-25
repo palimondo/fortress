@@ -1,0 +1,71 @@
+(* Each kind of expression as an argument, an operand, a receiver and an element, at a type that is not its own; with try, label and atomic among them. *)
+component EveryKindAtOtherTypes
+export Executable
+trait Shape area(): ZZ32 end
+object Sq(n: ZZ32) extends Shape area(): ZZ32 = n n end
+object Ci extends Shape area(): ZZ32 = 3 end
+object Oops(why: String) extends UncheckedException end
+say(x: ZZ32): String = "int " x
+say(x: String): String = "str " x
+say(x: Any): String = "any"
+three(a: ZZ32, b: ZZ32, c: ZZ32): ZZ32 = 100 a + 10 b + c
+f1(x: ZZ32): ZZ32 = if x > 0 then x else throw Oops("neg") end
+idt[\T extends Any\](x: T): T = x
+pick[\T extends Any\](b: Boolean, x: T, y: T): T = if b then x else y end
+trycatch(x: ZZ32): ZZ32 = try f1(x) catch e Oops => 7 end
+lab(x: ZZ32): ZZ32 = label out if x > 5 then exit out with 50 end; x end out
+nest(x: ZZ32): ZZ32 = label a label b if x = 1 then exit a with 11 end; if x = 2 then exit b with 22 end; 33 end b end a
+ar(s: Shape): ZZ32 = s.area()
+object Counter(var n: ZZ32)
+  bump(k: ZZ32): ZZ32 = do n := n + k; n end
+  self2(k: ZZ32): Counter = do n := n + k; self end
+end
+pairOf(b: Boolean): (Shape, ZZ32) = if b then (Sq(2), 1) else (Ci, 2) end
+adder(k: ZZ32): ZZ32 -> ZZ32 = if k > 0 then fn (x: ZZ32): ZZ32 => x + k else fn (x: ZZ32): ZZ32 => throw Oops("k") end
+kind(x: Any): String = typecase x of
+  p: (ZZ32, ZZ32) => do (a, b) = p; "pair " a b end
+  s: String => "string " s
+  z: ZZ32 => if z > 3 then "big" else "small" end
+  g: Shape => "shape " g.area()
+  else => "else"
+end
+run(): () = do
+  println("REACHED")
+  println(three(1, try f1(-1) catch e Oops => 2 end, 3))
+  println(three(try f1(1) finally println("fin") end, 2, lab(9)))
+  println(three(label q if true then exit q with 4 end; 5 end q, atomic do 6 end, trycatch(-3)))
+  println(three(1, 2, 3) + (try f1(-4) catch e Oops => 1000 end) + lab(3))
+  println(1 + (try 2 catch e Oops => 3 end) 4)
+  println(nest(1) + nest(2) + nest(3))
+  c = Counter(1)
+  println(c.bump(try f1(5) catch e Oops => 1 end))
+  println(c.self2(try f1(-5) catch e Oops => 1 end).bump(label z exit z with 3 end z))
+  println("a" (try "b" catch e Oops => "c" end) "d" (lab(8)))
+  (s, k) = pairOf(true); println(s.area() + k)
+  (s1, k1) = pairOf(false); println(s1.area() + k1)
+  (s2, k2) = pick[\(Shape, ZZ32)\](true, (Ci, 5), (Sq(3), 6)); println(s2.area() + k2)
+  println((adder(3))(4))
+  println(try (adder(-3))(4) catch e Oops => -1 end)
+  println((pick[\ZZ32 -> ZZ32\](false, adder(1), adder(2)))(10))
+  println(kind((1, 2))); println(kind("x")); println(kind(5)); println(kind(1)); println(kind(Sq(5))); println(kind(1.5))
+  println(say(if c.n > 0 then 1 else 2 end)); println(say(typecase kind(1) of q: String => q; else => "no" end))
+  println(say(try (if c.n > 0 then 1 else 2 end) catch e Oops => 9 end))
+  var i: ZZ32 := 0
+  println(label w while true do i := i + 1; if i > 4 then exit w with i end end; 0 end w)
+  println(three(1, do var t: ZZ32 := 0; t := t + 2; t end, 3))
+  println(three(1, do g(x: ZZ32): ZZ32 = if x = 0 then 0 else g(x - 1) + 1 end; g(4) end, 3))
+  (a, b, d) = (try f1(1) catch e Oops => 0 end, try f1(-2) catch e Oops => 2 end, lab(1)); println(three(a, b, d))
+  v: Any = if c.n > 100 then "s" else (3, 4) end; println(kind(v))
+  u: () = (if c.n > 0 then println("unit") end); println(typecase u of w: () => "void"; else => "?" end)
+  try println(three(1, f1(-1), 3)) catch e Oops => println("caught " e.why) end
+  try do (x1, x2) = (f1(1), f1(-1)); println(x1 + x2) end catch e Oops => println("caught2 " e.why) end
+  println(ar((if c.n > 0 then Sq(6) else Ci end)))
+  println(ar((typecase v of p: (ZZ32, ZZ32) => Sq(7); else => Ci end)))
+  println(ar((try Sq(8) catch e Oops => Ci end)))
+  println(ar((label o exit o with Sq(9) end o)))
+  println(idt(idt(5)) + idt[\ZZ32\](try 1 catch e Oops => 2 end))
+  println(if (try true catch e Oops => false end) AND: (lab(2) = 2) then "yes" else "no" end)
+  println(0 < (try 1 catch e Oops => 5 end) < 2)
+  println("PASS")
+end
+end
