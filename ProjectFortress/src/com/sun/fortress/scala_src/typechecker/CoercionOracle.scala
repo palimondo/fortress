@@ -308,32 +308,19 @@ class CoercionOracle(traits: TraitTable,
   }
 
   /**
-   * Whether the coercion's where clause holds at its own static arguments
-   * and at the static arguments of its type, the target's: each size
-   * condition, as v < 256 or v < 2^(2^b), decided exactly where its sizes
-   * are numerals (SizeConditions), refused where it is still not computed
-   * there; a condition still open holds only where a where clause around
-   * the coercion states it alike (the design's decision 2). Any other
-   * constraint is left to the checks that read it.
+   * Whether each size condition of the coercion's where clause, as v < 256
+   * or v < 2^(2^b), is met at the coercion's own static arguments and at
+   * those of its type, the target's (SizeConditions.Sizes.standing). Any
+   * other constraint is left to the checks that read it.
    */
   def whereHolds(c: Coercion, sargs: List[StaticArg], target: List[StaticArg]): Boolean = {
     val header = c.ast.getHeader
-    val all = toListFromImmutable(header.getStaticParams)
-    val own = all.filter(!_.isLifted)
-    if (own.size != sargs.size) return true
-    val vals = SizeConditions.bindings(toJavaList(own), toJavaList(sargs))
-    SizeConditions.addBindings(vals, toJavaList(all.filter(_.isLifted)), toJavaList(target))
-    if (SizeConditions.firstFalse(header.getWhereClause, vals) != null) return false
-    val exprs = new java.util.HashMap[String, IntExpr]()
-    (all.filter(_.isLifted).zip(target) ++ own.zip(sargs)).foreach {
-      case (p, SIntArg(_, _, e)) => exprs.put(p.getName.getText, e)
-      case _ =>
-    }
-    toOption(header.getWhereClause).toList.flatMap(w => toListFromImmutable(w.getConstraints)).forall { k =>
-      !SizeConditions.isCondition(k) || SizeConditions.decide(k, vals) != null ||
-      { analyzer.traits.readContext() // the conditions are the kind environment's
-        analyzer.env.conditions.exists(h => SizeConditions.alike(h, SizeConditions.substitute(k, exprs))) }
-    }
+    val (lifted, own) = toListFromImmutable(header.getStaticParams).partition(_.isLifted)
+    lazy val sizes = new SizeConditions.Sizes().bind(toJavaList(lifted), toJavaList(target)).
+                                                bind(toJavaList(own), toJavaList(sargs))
+    toOption(header.getWhereClause).toList.flatMap(w => toListFromImmutable(w.getConstraints)).
+      filter(SizeConditions.isCondition).
+      forall(k => sizes.standing(k, () => toJavaList(analyzer.env.conditions)) == SizeConditions.Standing.MET)
   }
 
   /** Determines if T ~~> U and possibly builds a coercion. */

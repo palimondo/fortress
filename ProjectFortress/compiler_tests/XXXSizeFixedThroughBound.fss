@@ -1,0 +1,16 @@
+(* A size that only a type parameter's bound names is fixed where an argument fixes the type parameter: n = 1 for a Tag[\O\], since O extends X[\1\]. *)
+component XXXSizeFixedThroughBound
+export Executable
+
+trait X[\nat n\] end
+object O extends {X[\1\]} end
+object Tag[\T\](v: ZZ32) end
+
+sizeOf[\nat n, U extends X[\n\]\](x: Tag[\U\]): ZZ32 = n
+
+run(): () = do
+  assert(sizeOf(Tag[\O\](5)), 1, "inference.tex, section \"The Static Arguments of a Call\": the instance at n = 1 and U = O is applicable")
+  println("PASS")
+end
+
+end

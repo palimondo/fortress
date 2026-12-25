@@ -4,6 +4,7 @@ import java.math.BigInteger;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Supplier;
 
 import com.sun.fortress.nodes.*;
 import com.sun.fortress.runtimeSystem.Naming;
@@ -144,21 +145,58 @@ public final class SizeConditions {
 
     /** The sizes that the static arguments give the nat and int parameters, by name, where an argument computes to a numeral. */
     public static Map<String, BigInteger> bindings(List<StaticParam> params, List<StaticArg> args) {
-        Map<String, BigInteger> m = new HashMap<String, BigInteger>();
-        addBindings(m, params, args);
-        return m;
+        return new Sizes().bind(params, args).values;
     }
 
-    public static void addBindings(Map<String, BigInteger> m, List<StaticParam> params, List<StaticArg> args) {
-        if (params.size() != args.size()) return;
-        Map<String, BigInteger> none = new HashMap<String, BigInteger>();
-        for (int i = 0; i < params.size(); i++) {
-            StaticParam p = params.get(i);
-            StaticArg a = args.get(i);
-            if ((NodeUtil.isNatParam(p) || NodeUtil.isIntParam(p)) && a instanceof IntArg) {
-                BigInteger v = eval(((IntArg) a).getIntVal(), none);
-                if (v != null) m.put(p.getName().getText(), v);
+    /** How a size condition of a declaration stands at the static arguments of a call or a coercion. */
+    public enum Standing {
+        /** It holds at them, or is open and stated by a where clause around the call or the coercion. */
+        MET,
+        /** It is false at them, or closed and not computed. */
+        FALSE,
+        /** It is open, since it reads a size that is no numeral, and nothing around states it. */
+        UNSTATED
+    }
+
+    /** The sizes that static arguments give the nat and int parameters of a declaration, by the parameters' names. */
+    public static final class Sizes {
+        /** The size of each parameter whose argument computes to a numeral. */
+        public final Map<String, BigInteger> values = new HashMap<String, BigInteger>();
+        private final Map<String, IntExpr> written = new HashMap<String, IntExpr>();
+
+        /** These sizes with those that args give params; none more where the two differ in number. */
+        public Sizes bind(List<StaticParam> params, List<StaticArg> args) {
+            if (params.size() != args.size()) return this;
+            Map<String, BigInteger> none = new HashMap<String, BigInteger>();
+            for (int i = 0; i < params.size(); i++) {
+                StaticParam p = params.get(i);
+                StaticArg a = args.get(i);
+                if ((NodeUtil.isNatParam(p) || NodeUtil.isIntParam(p)) && a instanceof IntArg) {
+                    IntExpr e = ((IntArg) a).getIntVal();
+                    written.put(p.getName().getText(), e);
+                    BigInteger v = eval(e, none);
+                    if (v != null) values.put(p.getName().getText(), v);
+                }
             }
+            return this;
+        }
+
+        /** The condition as it is read at these sizes: each parameter's name replaced by the size written for it. */
+        public WhereConstraint at(WhereConstraint c) {
+            return substitute(c, written);
+        }
+
+        /**
+         * How the size condition c stands at these sizes. Where a name that c reads has no numeral here,
+         * c holds only if one of the conditions stated around is written alike (trait-parameters.tex,
+         * section "Where Clauses"); they are asked for only then.
+         */
+        public Standing standing(WhereConstraint c, Supplier<List<WhereConstraint>> stated) {
+            if (unmet(c, values)) return Standing.FALSE;
+            if (decide(c, values) != null) return Standing.MET;
+            WhereConstraint here = at(c);
+            for (WhereConstraint h : stated.get()) if (alike(h, here)) return Standing.MET;
+            return Standing.UNSTATED;
         }
     }
 
@@ -199,7 +237,7 @@ public final class SizeConditions {
     }
 
     /** The condition with each name that args binds replaced by its size. */
-    public static WhereConstraint substitute(WhereConstraint c, Map<String, IntExpr> args) {
+    private static WhereConstraint substitute(WhereConstraint c, Map<String, IntExpr> args) {
         if (!(c instanceof IntConstraint) || args.isEmpty()) return c;
         IntConstraint ic = (IntConstraint) c;
         return new IntConstraint(ic.getInfo(), substitute(ic.getLeft(), args), substitute(ic.getRight(), args), ic.getOp());

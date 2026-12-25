@@ -1,0 +1,4 @@
+# The compiled checker gives a coercion's where-clause variable no value, so the coercion never applies; the expected failure turns red when it does.
+tests=XXXCoercionWhereVariableCondition
+compile
+compile_err_contains=Right-hand side has type O, but declared type is Word.

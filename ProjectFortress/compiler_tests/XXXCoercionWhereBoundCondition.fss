@@ -1,0 +1,26 @@
+(* A coercion applies only where the trait constraint of its where clause holds: Tag[\Octet\] converts to Name alone, since Octet is no Shape. *)
+component XXXCoercionWhereBoundCondition
+export Executable
+
+trait Shape end
+object Sq extends Shape end
+object Octet end
+object Tag[\T\](n: ZZ32) end
+
+value object Word(bits: ZZ32)
+  coerce[\U\](x: Tag[\U\]) where { U extends Shape } = Word(x.n)
+end
+value object Name(text: ZZ32)
+  coerce[\U\](x: Tag[\U\]) = Name(x.n + 1)
+end
+take(w: Word): ZZ32 = w.bits
+take(v: Name): ZZ32 = v.text
+
+run(): () = do
+  w: Word = Tag[\Sq\](4)
+  assert(w.bits, 4, "trait-parameters.tex, section \"Where Clauses\": Sq is a Shape, so the coercion to Word applies")
+  assert(take(Tag[\Octet\](5)), 6, "trait-parameters.tex, section \"Where Clauses\": Octet is no Shape, so the coercion to Word does not apply")
+  println("PASS")
+end
+
+end

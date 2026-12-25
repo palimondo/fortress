@@ -1,0 +1,20 @@
+(* A numeral converts to a program's number type at a size that the generic function around it takes: Word[\b\] at b = 3. *)
+component XXXNumeralAtSizeParameter
+export Executable
+
+value object Word[\nat b\](bits: ZZ32)
+  coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) = Word[\b\](v)
+end
+
+five[\nat b\](): ZZ32 = do
+  w: Word[\b\] = 5
+  w.bits
+end
+
+run(): () = do
+  println("REACHED")
+  assert(five[\3\](), 5, "expressions/literals.tex, section \"Literals\": the numeral 5 at Word[\\3\\]")
+  println("PASS")
+end
+
+end

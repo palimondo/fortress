@@ -1,0 +1,14 @@
+(* A where-clause variable that a function's parameter type names is fixed by the argument, as a static parameter is. *)
+component XXXWhereVariableInParameterType
+export Executable
+
+object Tag[\nat n\](v: ZZ32) end
+
+valueOf(x: Tag[\n\]): ZZ32 where [\nat n\] { n >= 1 } = x.v
+
+run(): () = do
+  assert(valueOf(Tag[\1\](5)), 5, "trait-parameters.tex, section \"Where Clauses\": n = 1 meets n >= 1")
+  println("PASS")
+end
+
+end
