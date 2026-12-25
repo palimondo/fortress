@@ -1038,9 +1038,9 @@ testOtherCompiler, testCruiseControl
 
   <!-- testOnly once left out compileAll, because compileAll flushed the
        cache, which ruled out pinning down cache corruption bugs.
-       compileAll now keeps the caches unless the implementation changes
-       ("The caches and the implementation"), so testOnly builds first and
-       never runs stale classes. -->
+       compileAll leaves the caches alone now ("The caches and the
+       implementation"), so testOnly builds first and never runs stale
+       classes. -->
   <target name="testOnly" depends="compileAll"
           description="Run specific tests (use -DtestPattern=...).">
     <mkdir dir="${test.results}"/>
@@ -1448,8 +1448,8 @@ testOtherCompiler, testCruiseControl
   </target>
 
   <!-- testSystem once left out compileAll, because compileAll cleaned the
-       cache; compileAll now keeps the caches unless the implementation
-       changes, so testSystem builds first, as testFast does. -->
+       cache; compileAll leaves the caches alone now, so testSystem builds
+       first, as testFast does. -->
 
   <!-- One shard of the parallel testSystem run. The shard spec "i/n" makes
        FileTests.interpreterSuite keep every n-th test (by sorted index,
