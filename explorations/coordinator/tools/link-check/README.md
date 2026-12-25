@@ -42,17 +42,18 @@ The class loader makes the class of an instance, such as `Box[\RR64\]`, when a p
 
 ## The gate's class check
 
-`../class-check.py LOGS suites` and `../class-check.py LOGS models` run the check on what a gate has compiled, in `LOGS`, the folder of its logs. Its header says what each part reads, and where in the gate it stands. It is red on each new finding, and on a folder that it could not read. For a batch, `LOGS` is `tmp/gate-batch-<N>`.
+`../class-check.py LOGS suites`, `models` and `step7` run the check on what a gate has compiled, in `LOGS`, the folder of its logs. Its header says what each part reads, and where in the gate it stands. It is red on each new finding, and on a folder that it could not read. For a batch, `LOGS` is `tmp/gate-batch-<N>`.
 
 To look into a finding later, use what the gate keeps:
 
     C=explorations/coordinator/tools/link-check/link-check.sh
     $C $L/onelib-jars                                          # the one library
     $C $L/suite-compiled/prelude/root/pristine                 # the compiler's prelude
-    $C $L/class-check/fast-compiler                            # the programs of one compiled track of testFast, and the prelude
+    $C $L/class-check/fast-compiler                            # the programs of one compiled track of testFast, and its library
+    $C $L/class-check/step7-one                                # the programs of the interpreter's suite that step 7 compiled, and the one library
     ( cd $L/microgpt-compiled/run-MicroGptQuick-*/c5/w/src && $OLDPWD/$C -run MicroGptQuick ../../../caches )      # a model program
 
-A folder without the library's jars gives them as more arguments: `$C $L/class-check/fast-library default_repository/caches/bytecode_cache/*.jar`. Outside a gate, `ant testCompiler`, `testLibrary` and `testOneLibrary` leave their programs' jars in `ProjectFortress/test-caches/`.
+Outside a gate, `ant testCompiler`, `testLibrary` and `testOneLibrary` leave their programs' jars in `ProjectFortress/test-caches/`. A folder there can lack some of the library's jars, which are then given as more arguments: `$C ProjectFortress/test-caches/<folder> default_repository/caches/bytecode_cache/*.jar`.
 
 ## What it does not see
 

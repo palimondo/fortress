@@ -37,7 +37,7 @@ export const meta = {
     { title: 'Gather', detail: 'each approved rung applied to main in one commit, and the merged code built' },
     { title: 'Record', detail: 'beside the gate, the facts, the ledger, the specification\'s sentences and the plan brought in line with what landed' },
     { title: 'Review', detail: 'after the record, beside the gate: the merged diff, the skeptics\' fixes and the record read as a whole, once' },
-    { title: 'Gate', detail: 'compileAll and both libraries, incrementally; the suites at four threads, the class check of what they compiled, the atomic runs, the interpreter\'s suite on the compiled path; beside them, one after another, the distance, the libraries from nothing and compared, the checker count, microGPT compiled and its classes checked, the demos' },
+    { title: 'Gate', detail: 'compileAll and both libraries, incrementally; the suites at four threads, the class check of what they compiled, the atomic runs, the interpreter\'s suite on the compiled path and the class check of it; beside them, one after another, the distance, the libraries from nothing and compared, the checker count, microGPT compiled and its classes checked, the demos' },
     { title: 'Commit', detail: 'the gate\'s tables landed, microGPT checked under walk with nothing beside it, main pushed in one atomic push, the worktrees removed; no push while a step that cannot be undone is unlifted' },
   ],
 }
@@ -1032,7 +1032,7 @@ const GATE_SCHEMA = OF({
   green: FLAG('every step ran on this code, and nothing is red'), failing: LIST('one entry for each red line, with the first lines of output that show the failure; empty if green'),
   stopped: FLAG('the gate could not run at all'), compileAll: TEXT(), testFast: TEXT('tests, failures, errors'), testSystem: TEXT('tests, failures, errors'), testSpecData: TEXT('the same, or not run'),
   atomicFourThread: TEXT('how many runs passed, and each line that is not PASS'), demos: TEXT('the driver\'s last line, and each demo that stopped; or why they did not run'), suiteCompiled: TEXT('step 7\'s lines'), nearTheLimit: LIST('each line SLOW of step 7: a program whose compile came near its limit; empty if none'), fromNothing: TEXT('how many class files were compared with those of a build from nothing, and each that differs'),
-  classCheck: TEXT('the lines of both parts of the class check, its CHECKED lines shortened to their numbers'),
+  classCheck: TEXT('the lines of the three parts of the class check, its CHECKED lines shortened to their numbers'),
   microgptCompiled: TEXT('the lines VERDICT and rc= of the three programs, with each one\'s wall, and the line all 3; or why the check did not end'), testedHead: TEXT('the hash that tmp/gate-batch-' + BATCH + '/started-<your GATE> holds'),
   checkerCount: TEXT('the total, the last landed one, and every line of the comparison'), distance: TEXT('the same'), summary: TEXT() }, ['green', 'failing', 'stopped', 'fromNothing', 'microgptCompiled', 'testedHead', 'summary'])
 
