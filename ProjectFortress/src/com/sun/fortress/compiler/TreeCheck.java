@@ -60,7 +60,9 @@ public final class TreeCheck extends NodeDepthFirstVisitor_void {
         /**
          * A type is in the normal form of the checker, so that two nodes of one type say so alike. The type of an
          * overloaded function as a value is all its declarations' types, also one that another covers: the code
-         * generator asks each how many arguments it takes.
+         * generator asks each how many arguments it takes. The type of a declaration that a call chose is its own as it is
+         * written, with the static arguments in it, by which the code generator names the JVM's method: a union there,
+         * which names a static parameter, can hold one type twice.
          */
         NORMAL("holds a type that is not in normal form"),
         /** The type of a value has no static parameters of its own: they have been given their arguments. */
@@ -288,10 +290,14 @@ public final class TreeCheck extends NodeDepthFirstVisitor_void {
         return l;
     }
 
-    private void type(Type t) {
+    private void type(Type t) { type(t, false); }
+
+    /* Asks about a type; declared, where it is that of a declaration at the static arguments of a call. */
+    private void type(Type t, boolean declared) {
         if (!written(t) || !bound(t)) return;
         Looked l = look(t);
-        ask(Rule.NORMAL, l.raw == null ? kindOf(owner) + part : l.raw, owner, l.notNormal == null, () -> t + " is " + l.notNormal);
+        boolean normal = l.notNormal == null || declared && notNormal(normalUnions(t)) == null;
+        ask(Rule.NORMAL, l.raw == null ? kindOf(owner) + part : l.raw, owner, normal, () -> t + " is " + l.notNormal);
     }
 
     private boolean written(Type t) {
@@ -364,6 +370,13 @@ public final class TreeCheck extends NodeDepthFirstVisitor_void {
         }.recur(t);
     }
 
+    private Type normalUnions(Type t) {
+        return (Type) new NodeUpdateVisitor() {
+            @Override
+            public Node forUnionType(UnionType that) { return analyzer.normalize(that); }
+        }.recur(t);
+    }
+
     /* The order of a union's or an intersection's types says nothing. The analyzer's memo gives an arrow back without
      * its method's place of self, so where the nodes differ, the text is compared. */
     private static boolean alike(Type a, Type b) {
@@ -433,7 +446,7 @@ public final class TreeCheck extends NodeDepthFirstVisitor_void {
         Expr e = (Expr) owner;
         Option<Type> t = that.getExprType();
         if (!ask(Rule.TYPED, kindOf(e), e, t.isSome(), () -> e)) return;
-        type(t.unwrap());
+        type(t.unwrap(), e instanceof FunctionalRef);
         ask(Rule.INSTANCE, kindOf(e), e, isInstance(t.unwrap()), () -> t.unwrap());
     }
 
@@ -915,7 +928,7 @@ public final class TreeCheck extends NodeDepthFirstVisitor_void {
         part = ".choice";
         if (set) { if (written(type.unwrap())) bound(type.unwrap()); }
         else {
-            type(type.unwrap());
+            type(type.unwrap(), true);
             ask(Rule.INSTANCE, kind + part, call, isInstance(type.unwrap()), () -> type.unwrap());
         }
         part = ".schema";

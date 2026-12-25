@@ -1366,7 +1366,9 @@ members.get(0) + "\n" +
 
             Type rt = oa.getRangeType(eff);
             if (atT != null) rt = atT.replaceIn(rt);
-            return_type_structures[i] = makeTypeStructure(rt,null, 1, 0, staticParams, eff);
+            // Nothing reads a result's structure yet, and a union or an intersection has none.
+            if (!STypesUtil.holdsJoinOrMeet(rt))
+                return_type_structures[i] = makeTypeStructure(rt,null, 1, 0, staticParams, eff);
 
             // skip parameters -- no 'this' for ordinary functions
 

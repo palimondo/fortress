@@ -1,0 +1,13 @@
+(* A reference to a generic function whose undeclared result is a union takes its static argument from the arrow type that receives it. *)
+component XXXUnionResultReference
+export Executable
+
+orNone[\T extends Any\](x: T, b: Boolean) = if b then x else "none" end
+app(f: (String, Boolean) -> String): String = f("a", true)
+
+run(): () = do
+    assert(app(orNone), "a", "passed where an arrow type is declared")
+    println("PASS")
+  end
+
+end

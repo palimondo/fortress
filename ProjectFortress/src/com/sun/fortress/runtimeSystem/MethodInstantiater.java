@@ -31,9 +31,10 @@ public class MethodInstantiater extends MethodVisitor {
     InstantiationMap xlation;
     /* Of the static parameters, only an opr parameter names a method, as Instantiater.visitMethod writes it. */
     InstantiationMap oprs;
-    InstantiatingClassloader icl;
+    /* The class loader, in a run. */
+    Stamping.ClassFiles icl;
 
-    public MethodInstantiater(MethodVisitor mv, InstantiationMap xlation, InstantiationMap oprs, InstantiatingClassloader icl) {
+    public MethodInstantiater(MethodVisitor mv, InstantiationMap xlation, InstantiationMap oprs, Stamping.ClassFiles icl) {
         super(Opcodes.ASM9, mv);
         this.xlation = xlation;
         this.oprs = oprs;
@@ -275,21 +276,8 @@ public class MethodInstantiater extends MethodVisitor {
                     }
 
                 } else {
-                    String new_owner_class_name = Naming.mangleFortressIdentifier(new_owner);
-                    new_owner_class_name = new_owner_class_name.replaceAll("[/]", ".");
-                    Boolean is_interface = interfaceByClassFile(new_owner_class_name);
-                    if (is_interface != null) {
-                        if (!is_interface) opcode = Opcodes.INVOKEVIRTUAL;
-                    } else try {
-                        Class cl = Class.forName(new_owner_class_name, true, icl);
-                        if (cl.isInterface()) {
-                            // Do nothing
-                        } else {
-                            opcode = Opcodes.INVOKEVIRTUAL;
-                        }
-                    } catch (ClassNotFoundException e) {
-                        // Do nothing, not our problem
-                    }
+                    Boolean is_interface = interfaceByClassFile(owner_name.template());
+                    if (is_interface != null && !is_interface) opcode = Opcodes.INVOKEVIRTUAL;
                 }
             }
             name = oprs.getMethodName(name);
@@ -306,15 +294,16 @@ public class MethodInstantiater extends MethodVisitor {
 
     /**
      * Whether the named class is an interface, read from the access flags of
-     * the class file that the loader would define for it, so that no class
-     * is loaded.  The class named can be the one whose superclass this
-     * expansion makes: an object that lists a trait with a self-type
-     * parameter first extends the trait's default methods at itself, and a
-     * load of the object here is circular.  Null where the loader finds no
-     * class file of that name, as for a class that it generates.
+     * its class file, so that no class is loaded.  A descriptor's class is made
+     * for the operators among its type's static arguments, which its name holds
+     * between heavy angles, and the file is then its template's.  The class
+     * named can be the one whose superclass this expansion makes: an object that
+     * lists a trait with a self-type parameter first extends the trait's default
+     * methods at itself, and a load of the object here is circular.  Null where
+     * there is no class file of that name, as for ().
      */
-    private Boolean interfaceByClassFile(String dotted_name) {
-        java.io.InputStream in = icl.getResourceAsStream(Naming.dotToSep(dotted_name) + ".class");
+    private Boolean interfaceByClassFile(CompiledName file) {
+        java.io.InputStream in = icl.getResourceAsStream(Naming.mangleFortressIdentifier(file.text()) + ".class");
         if (in == null) return null;
         try {
             try {

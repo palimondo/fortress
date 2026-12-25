@@ -56,7 +56,6 @@ import com.sun.fortress.compiler.index.Method;
 import com.sun.fortress.compiler.index.TraitIndex;
 import com.sun.fortress.compiler.index.TypeConsIndex;
 import com.sun.fortress.compiler.index.Variable;
-import com.sun.fortress.compiler.nativeInterface.SignatureParser;
 import com.sun.fortress.compiler.typechecker.StaticTypeReplacer;
 import com.sun.fortress.compiler.typechecker.TypeNormalizer;
 import com.sun.fortress.exceptions.CompilerError;
@@ -181,6 +180,7 @@ import com.sun.fortress.runtimeSystem.InstantiatingClassloader;
 import com.sun.fortress.runtimeSystem.MethodInstantiater;
 import com.sun.fortress.runtimeSystem.Naming;
 import com.sun.fortress.runtimeSystem.RTHelpers;
+import com.sun.fortress.runtimeSystem.SignatureParser;
 import com.sun.fortress.scala_src.overloading.OverloadingOracle;
 import com.sun.fortress.scala_src.typechecker.CFormula;
 import com.sun.fortress.scala_src.typechecker.ExportChecker;
@@ -721,8 +721,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         // generation and the result is not reentrant (ie if we call
         // run() recursively we lose).
 
-        mv = cw.visitCGMethod(ACC_PUBLIC + ACC_STATIC, NamingCzar.SPRINGBOARD_NAME,
-                            NamingCzar.SPRINGBOARD_DESC, null, null);
+        mv = cw.visitCGMethod(ACC_PUBLIC + ACC_STATIC, Naming.SPRINGBOARD_NAME,
+                            Naming.SPRINGBOARD_DESC, null, null);
         mv.visitCode();
 
         // new packageAndClassName()
@@ -5605,6 +5605,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         List<Expr> args = x.getArgs();
 
         callNamed(op, args, evalArguments(x, args, takenBy(op)));
+        castAnswer(x, ((ArrowType) exprType(op)).getRange());
     }
 
     /*
@@ -7434,7 +7435,20 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                         NamingCzar.jvmTypeDesc(receiverVariable, thisApi(), Flatten.Role.CLASS),
                         method.getText(), NamingCzar.jvmSignatureFor(left.domain, range_type, thisApi()));
         }
+        castAnswer(x, range_type);
+    }
 
+    /*
+     * Casts a call's value, held at the result of the declaration, to the call's type.  They
+     * differ where the result is a union or an intersection that the static arguments make
+     * smaller: the value of if b then s else t end, for s: S and t: T, is held as an Object,
+     * and is a ZZ32 where S and T are.
+     */
+    private void castAnswer(Expr call, Type range) {
+        if (!STypesUtil.holdsJoinOrMeet(range)) return;
+        Type type = exprType(call);
+        if (0 != NodeComparator.compare(range, type))
+            InstantiatingClassloader.generalizedCastTo(mv, NamingCzar.jvmTypeDesc(type, thisApi(), Flatten.Role.CAST_TARGET));
     }
 
 
@@ -8997,6 +9011,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             generateHigherOrderCall(exprType(fn));
         else
             callNamed((FunctionalRef) fn, callArgList(arg), left);
+        castAnswer(x, ((ArrowType) exprType(fn)).getRange());
     }
 
     public void for_RewriteFnOverloadDecl(_RewriteFnOverloadDecl x) {

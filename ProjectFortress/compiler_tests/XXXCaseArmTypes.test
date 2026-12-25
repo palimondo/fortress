@@ -1,0 +1,3 @@
+tests=XXXCaseArmTypes
+compile
+compile_err_contains=T is not in the kind env

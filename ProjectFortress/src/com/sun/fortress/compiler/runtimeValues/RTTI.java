@@ -26,9 +26,20 @@ public abstract class RTTI {
     private final long serialNumber;
     
     public boolean runtimeSupertypeOf(RTTI other) {
+        RTTI[] members = other.unionMembers();
+        if (members != null) {
+            for (RTTI m : members)
+                if (!runtimeSupertypeOf(m)) return false;
+            return true;
+        }
         boolean result =  this.javaRep.isAssignableFrom( other.javaRep );
         // System.err.println(other.toString() + (result ? " <: " : " not<: ")+ this.toString());
         return result;
+    }
+
+    /** The types of a union, which lies below each type that all of them lie below; null for any other type. */
+    public RTTI[] unionMembers() {
+        return null;
     }
     
     public RTTI(Class javaRep) {

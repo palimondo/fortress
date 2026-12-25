@@ -32,6 +32,8 @@ import org.objectweb.asm.util.*;
 import com.sun.fortress.repository.ProjectProperties;
 import com.sun.fortress.runtimeSystem.ByteCodeWriter;
 import com.sun.fortress.runtimeSystem.Instantiater;
+import com.sun.fortress.runtimeSystem.ManglingClassWriter;
+import com.sun.fortress.runtimeSystem.ManglingMethodVisitor;
 import com.sun.fortress.runtimeSystem.Naming;
 import com.sun.fortress.useful.Debug;
 import com.sun.fortress.useful.Pair;
@@ -130,6 +132,12 @@ public class CodeGenClassWriter extends ManglingClassWriter {
         super.visit(version, access, name, signature, superName, interfaces);
     }
 
+    /* A template keeps the type, which can name a static parameter: stamping erases it, with the static arguments in it. */
+    @Override
+    protected boolean erases() {
+        return className == null || !className.contains(Naming.LEFT_OXFORD);
+    }
+
     public MethodVisitor visitMethod(int access, String name, String desc, String signature, String[] exceptions) {
         return visitCGMethod(access, name, desc, signature, exceptions);
     }
@@ -137,9 +145,10 @@ public class CodeGenClassWriter extends ManglingClassWriter {
     public CodeGenMethodVisitor visitCGMethod(int access, String name, String desc, String signature, String[] exceptions) {
         String key = name + desc;
         if (atInstance.containsKey(key)) access |= atInstance.get(key);
-        name = Naming.mangleMemberName(name);
+        StringBuilder erased = new StringBuilder();
         signature = Naming.mangleFortressIdentifier(signature);
-        desc = Naming.mangleMethodSignature(desc);
+        desc = Naming.mangleMethodSignature(desc, erased, erases());
+        name = Naming.mangleMemberName(Naming.pointyDelimitedInitMethod(name) ? name : name + erased);
 
         return new CodeGenMethodVisitor(access, name, desc, signature, exceptions,
                                         givingWay.containsKey(key) ? visitGivingWay(key, access, name, desc, signature, exceptions)
@@ -167,7 +176,7 @@ public class CodeGenClassWriter extends ManglingClassWriter {
 
     private ManglingMethodVisitor held(MethodNode m) {
         return new ManglingMethodVisitor(TRACE_METHODS ? new TraceMethodVisitor(m, new Textifier()) : m,
-                                         m.access, m.name, m.desc);
+                                         m.access, m.name, m.desc, erases());
     }
 
     /* A method that gives way, held as a bridge is: the class's own stands over a bridge, and the first bridge over a later one. */

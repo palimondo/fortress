@@ -115,6 +115,12 @@ class TreeCheckJUTest extends TestCase {
     refused(Stage.CHECKED, "DummyExpr holds a type that is not in normal form", typ("ANY"), value(typ("&&{Aa -> Aa, Bb -> ||{Aa, Bb}}")))
   }
 
+  def testTheDeclarationOfACallHasItsUnionAsItIsWritten() = {
+    val twice = schema("Aa -> ||{Aa, Aa}")
+    check(Stage.CHECKED, typ("ANY"), g(twice, Some(twice), Some(schema("[T extends {Aa}] T -> ||{T, Aa}")), typeArg(typ("Aa"))))
+    refused(Stage.CHECKED, "DummyExpr holds a type that is not in normal form", typ("ANY"), value(twice))
+  }
+
   def testAValueOfAGenericType() =
     refused(Stage.CHECKED, "DummyExpr has a type whose static arguments are not given", typ("ANY"), value(schema("[T] T -> T")))
 

@@ -1,0 +1,4 @@
+tests=XXXUnionStaticArgument
+run
+run_out_contains=REACHED
+run_err_contains=Any =/= a cell of String

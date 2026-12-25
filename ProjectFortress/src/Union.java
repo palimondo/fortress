@@ -38,8 +38,14 @@ public class Union {
         }
         
         public boolean runtimeSupertypeOf(RTTI other) {
+            if (other.unionMembers() != null) return super.runtimeSupertypeOf(other);
             return a.runtimeSupertypeOf(other) ||
             b.runtimeSupertypeOf(other);
+        }
+
+        @Override
+        public RTTI[] unionMembers() {
+            return new RTTI[] { a, b };
         }
         
         public String toString() {

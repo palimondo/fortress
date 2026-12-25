@@ -773,7 +773,7 @@ class DeclarationChoice(rules: CallRules, traits: TraitTable, ties: ErrorLog, un
         else decideByOverride(distinct).orElse(
           return Tied(distinct.map(_.declared), top.exists(counted), top.forall(ofThisUnit)))
       Chosen(head.toList.map(_.candidate) ++ sorted.filterNot(c => head.exists(_ eq c)).map(_.candidate),
-             (if (decided.isDefined) None else tieType(top)).getOrElse(head.getOrElse(sorted.head).candidate.arrow.getRange))
+             (if (decided.isDefined) None else tieType(top)).getOrElse(reduced(head.getOrElse(sorted.head).candidate.arrow.getRange)))
     }
 
     // The call's args, once they are converted into the type at which it
