@@ -91,7 +91,7 @@ class Reading:
             last = ([l for l in (r.stdout + r.stderr).splitlines() if l.strip()] or ['it printed nothing'])[-1]
             self.wrong = {124: 'it met its limit of %d s' % LIMIT, 137: 'the system stopped it'}.get(r.returncode, last)
         elif self.program and (not ran or ran.group(2) != '0'):
-            self.wrong = 'the run that makes the classes failed: ' + (self.ran or 'no word of it')
+            self.wrong = 'the system stopped it' if ran and ran.group(2) == '137' else 'the run that makes the classes failed: ' + (self.ran or 'no word of it')
         if counts:
             self.counts = counts.group(1)
         if os.path.exists(table):
