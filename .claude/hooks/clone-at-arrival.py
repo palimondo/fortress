@@ -37,9 +37,12 @@ than 0, which could block the message (2) or show him an error (others).
 Test: test-clone-at-arrival.sh, beside this file."""
 import json, os, re, sys
 
+PROMPT = '"You are a clone. Finish the ask and inform the main coordinator."'      # the curator's words
 QUESTION = ("What would you have to open or run for this message? If nothing, just answer. If only the result matters to you, "
-            "launch a clone before your first look, and give him a line meanwhile.")
-SHORT = "Something to open or run for this message? If only the result matters to you, a clone first."
+            "launch a clone before your first look, with this prompt and no more: " + PROMPT + " If several run at once, add "
+            "to each its own question, in a few words. Give him one line, after the launch and not before it too.")
+SHORT = ("Something to open or run for this message? If only the result matters to you, a clone first, with this prompt and "
+         "no more: " + PROMPT)
 COUNT = "Since the boot, the longer looks for him were your own {own}, and a clone's {clones}. "
 CASE = "The last, for his message of {at} UTC, took {n} calls, and {k}K of it stays in your context. "
 MINE = re.compile('What would you have to open or run|Something to open or run')
