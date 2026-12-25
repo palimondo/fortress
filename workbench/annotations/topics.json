@@ -201,7 +201,8 @@
 "what goes into batch 39",
 "what goes into batch 41 and how its plan is reviewed",
 "what goes into batch 42",
-"what goes into batch 43 and when it runs"
+"what goes into batch 43 and when it runs",
+"what goes into batch 46"
 ],
 "Budget, sessions and backup": [
 "backup branches and merging them",
@@ -407,6 +408,7 @@
 "expected types for label bodies and call arguments (Q48)",
 "export rule of item 616 and Steele's export check",
 "exported-variable defect",
+"fault with three methods in a chain",
 "filling well-specified gaps in type inference",
 "finally in compiled code",
 "fix of R-996, the bridge tie and byte orders",
@@ -622,6 +624,7 @@
 "retrospective on the working method, systematic errors and prompting",
 "review queue",
 "rule of leaving the main folder alone",
+"same message sent to the curator twice",
 "size of the project and organizing the work",
 "split of planning work between coordinator and workers",
 "terms explained: compiled-component cache, FFI shim and Guava",
