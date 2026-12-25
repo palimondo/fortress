@@ -76,3 +76,5 @@
 {"id": "e6dfef96-9de9", "file": "Papers/Welterweight/static.tick", "version": "c838424d92f4", "how": "read", "part": "60-100"}
 {"id": "e6dfef96-9de9", "file": "ProjectFortress/src/com/sun/fortress/compiler/codegen/ClassPlan.java", "version": "50e9b7e7c406", "at": "58288664f0", "how": "read", "part": "part"}
 {"id": "e6dfef96-9de9", "file": "explorations/coordinator/review-queue.md", "version": "3b643481648c", "how": "searched", "part": "59-59 206-206", "words": "^.*720\\b", "entries": ["Q-720"]}
+{"id": "c53820aa-d8e1", "file": "/tmp/claude-0/s/942566632896/scratchpad/plan46-review/review.md", "how": "read"}
+{"id": "c53820aa-d8e1", "file": "/tmp/claude-0/s/942566632896/scratchpad/plan46-review/err.txt", "how": "read", "part": "part"}
