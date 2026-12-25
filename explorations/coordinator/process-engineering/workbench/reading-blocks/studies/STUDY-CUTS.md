@@ -1,4 +1,4 @@
-<!-- The scripts that cut the ground for three studies out of the marked conversation (the coordinator's mistakes, what was agreed and what became of it, how the curator works), mended after their first trial on 15 to 24 December 2026. What had kept the known cases out, counted by cause; what was changed; the proof on days that no trial had seen; the size of each cut over the whole conversation and how it is divided; for each study its steps, its price, its command, its proof on one share and what a reviewer should doubt. No full run has started. Written 25 December 2026, for the coordinator and for whoever runs or mends the studies. -->
+<!-- The scripts that cut the ground for three studies out of the marked conversation (the coordinator's mistakes, what was agreed and what became of it, how the curator works), mended after their first trial on 15 to 24 December 2026. What had kept the known cases out, counted by cause; what was changed; the proof on days that no trial had seen; the size of each cut over the whole conversation and how it is divided; for each study its steps, its price, its command, its proof on one share, what a reviewer should doubt, and what the full runs gave in numbers. Written 25 December 2026, for the coordinator and for whoever runs or mends the studies. -->
 
 # The cuts for the three studies
 
@@ -9,7 +9,7 @@
 - **On unseen days it holds.** Of 59 mistakes known word for word, 48 now stand whole with what was wrong, and one is missing; before it was 27 and 22. Of 45 broken agreements, 39 stand in one share with what broke them, and none is missing; before it was 19 and 16. Of 127 messages in twelve episodes, 121 stand whole; before it was 36.
 - **The price is size.** For the nine days of the trial the mistakes take 709,000 characters, where they had 249,000.
 - **What no script can do** is say which agreement a fault breaks. So the agreements get a step in which a reader pairs them, and then a cut of the pairs alone.
-- **All three studies can start, each with one command,** from the cut to the report. Together they come to about 100 dollars at list price. Each has run whole on one share. What a reviewer needs is in "Before the runs". None of the full runs has started.
+- **All three studies have run,** each with one command from the cut to the report, on 25 December, for 123 dollars at list price. What they gave in numbers, what is firm and what is soft stands in sections 7 and 8. The reports lie outside the repository until the coordinator and the curator have read them.
 
 ## 1. What kept the known cases out
 
@@ -189,7 +189,7 @@ Steps 2, 5 and 6 and what step 4 says of the moment came out of a review, after 
 
 ## 6. Before the runs
 
-For whoever reviews them. The way of working has run since (section 7). The agreements and the mistakes have not started.
+For whoever reviews them. All three have run since (sections 7 and 8).
 
 **The order is the curator's,** 25 December, 01:14 UTC: way of working, agreements, mistakes. None needs another one's result, so they can also run side by side.
 
@@ -252,11 +252,28 @@ It ran on 25 December, 01:48 to 02:26 UTC, for 63 dollars at list price, 1.4 to 
 - **What the test doesn't tell:** those sessions had neither the record nor the earlier talk. Whether they'd see more with these at hand is the next question for a hook.
 - **After the run** I put into the report six numbers that its last writer hadn't been given, and gave that step the counts for the next studies. The report as it was written stands beside it.
 
-## 8. What is open
+## 8. The agreements and the mistakes, after their runs
+
+Both ran on 25 December, 09:22 to 10:16 UTC: the agreements for 36 dollars, 0.8 to 1.0 points of the week, the mistakes for 24, 0.5 to 0.7 points. All shares of both were read, and no session was stopped.
+
+**The agreements**
+
+- **Put off and gone:** 227 things out of 180 cases. 118 were done, 17 in part, 20 still wait, 5 were dropped with a word, 24 are forgotten by the reader, and for 43 it can't be told. The word "forgotten" is weak: a second session said so of only 1 in 6 and called 4 of them waiting. Two lines in three that left the held list had been done, by what the reader found. 21 of the 60 things still on it had been done too.
+- **Lost otherwise:** of 590, 246 first in the coordinator's own work or at a cut of the context, 200 before the work, 129 on the way into it. A session that didn't know the first answer calls 57 of 60 broken as well, and names the same group in 43 of 56, the same single step in 40.
+- **Said before:** at least 351 of the 590 stood in two messages of the curator's or more.
+- **The rate by month falls,** from 16.8 to 7.2 for 100 messages, but a later agreement has had less time to break. So it shows nothing.
+
+**The mistakes**
+
+- **2,605 at 2,949 places.** A session that didn't know the answer sees a mistake in 58 of 60, in 7 of them only in part, and none at 12 of 16 places where the reader saw none. The kind is the same in 38 of 58. Of 248 mistakes that earlier studies had found by hand, 236 have a line.
+- **The rate for 100 messages of the curator's stays level,** 52, 49, 53, 55 and 56 from August to December. For 100 texts of the coordinator's it rises from 14 to 24. `hand.py` puts beside it what else changed, and for each kind how far the unevenness between the shares lets its change be a real one. One kind moved by that measure: work badly divided or instructed. It didn't for each worker launched.
+- **What was in hand:** for 731 mistakes an earlier instruction is named, and 54 of 100 of these stood in the same context. For skipped rules and records it is 29.
+- **A count of mine was wrong at first.** By the messages of the lines alone, 114 of the 248 known mistakes seemed missing. A line can show a mistake by another message of the same exchange, so now its occasion counts too.
+
+## 9. What is open
 
 - **`test_way.py` runs the way of working over all shares without a model,** with invented readings and the answers of the proof. The agreements and the mistakes have no such test yet.
 - **The ties of the lens `across`** are there since 25 December. With them the true agreement stands among the script's eight likeliest for 35 of 67 known cases, without them for 32. A tie that the judge called half right, or that came from the rules, counts less, and a wrong one not at all.
-- **The second reading of the agreements** went as far as the judge. I stopped it there on the coordinator's word, since the week's limit was near.
 - **The cuts are large.** The mistakes take 45 of 100 characters of the talk that they cover. The largest part that could go is what had stood before each occasion. I tried to drop the weaker ones that lie more than two days back. It saved some 7 of 100, and in 3 of 17 fresh cases the agreement no longer stood beside its departure. So I took it back.
 - **A fault that nobody named** stands in none of these cuts as a fault.
 - **The test in practice:** whether an agent that has the report asks better questions. The curator's test for it, six real moments, is in `../../evidence/index-2026-12-24/PLAN-OF-THE-INDEX.md`. It isn't part of these runs.

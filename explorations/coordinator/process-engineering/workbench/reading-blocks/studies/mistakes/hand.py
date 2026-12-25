@@ -87,7 +87,7 @@ def moved(T, L, shares, kinds, groups):
         r = rate[1] / rate[0]
         low, high = r * math.exp(-1.96 * wide), r * math.exp(1.96 * wide)
         rows.append([name, '%.1f' % (100 * rate[0]), '%.1f' % (100 * rate[1]), '%.2f' % r, '%.2f to %.2f' % (low, high), 'more' if low > 1 else 'fewer' if high < 1 else 'not to tell'])
-    return ('## Which kinds moved\n\nFor 100 messages of the curator\'s, August to October against November and December. The range takes in how unevenly the mistakes lie over the %d shares, each read by another session. With so many kinds, one may look moved by chance.\n\n' % len(shares)
+    return ('## Which kinds moved\n\nFor 100 messages of the curator\'s, August to October against November and December. The range takes in how unevenly the mistakes lie over the %d shares, each read by another session. It is meant to hold in 95 of 100 such cases. With so many kinds, one may look moved by chance.\n\n' % len(shares)
             + table(['kind', 'August to October', 'November and December', 'the second for each of the first', 'could be', 'so'], rows))
 
 

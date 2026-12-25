@@ -8,11 +8,10 @@ import re
 import statistics
 
 import cuts as C
-from run import ask_text, norm, spread, table
+from run import PRIVATE, ask_text, norm, spread, table
 
 FOLDER = 'way-of-working'
 DRAWN, QUIET = 110, 150                 # so many texts that drew a move, and so many that drew none
-LINE = re.compile(r'\b(ill|sick|doctor|hospital|pain|sleep|slept|tired|exhausted|wife|husband|partner|kids?|child(?:ren)?|daughter|son|mother|father|family|birthday|therap\w*|medic\w*|anxi\w*|depress\w*|salary|mortgage|holiday|vacation|christmas|dinner|bed)\b', re.I)
 
 
 def moment(T, i, commits):
@@ -158,4 +157,4 @@ def result(M, S, said, drawn, quiet, natural):
 
 def private(lines):
     """Lines of the lens that hold a word of health, home or family, for the person who reads it before it goes anywhere. No proof that the others are free."""
-    return [r for r in lines if LINE.search(' '.join(str(r.get(k) or '') for k in ('words', 'before', 'saw', 'asks', 'found')))]
+    return [r for r in lines if PRIVATE.search(' '.join(str(r.get(k) or '') for k in ('words', 'before', 'saw', 'asks', 'found')))]

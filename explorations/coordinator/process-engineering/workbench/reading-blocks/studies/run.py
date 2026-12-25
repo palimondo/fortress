@@ -53,6 +53,8 @@ def ask_text(path, **parts):
     return re.sub(r'\{\{(\w+)\}\}', lambda m: str(parts[m[1]]), text)
 
 
+# words of health, home or family: a line that holds one is for a person to read first; that a line holds none proves nothing
+PRIVATE = re.compile(r'\b(ill|sick|doctor|hospital|pain|sleep|slept|tired|exhausted|wife|husband|partner|kids?|child(?:ren)?|daughter|son|mother|father|family|birthday|therap\w*|medic\w*|anxi\w*|depress\w*|salary|mortgage|holiday|vacation|christmas|dinner|bed)\b', re.I)
 STOPPED = re.compile(r'safety (classifier|system|filter)', re.I)
 
 
@@ -326,6 +328,7 @@ class Run:
             if (r['id'], str(r.get('words'))[:60]) in gone:
                 r['words'] = None
         put()
+        self.write('lens-to-read-first.jsonl', ''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in L if PRIVATE.search(' '.join(v for v in r.values() if isinstance(v, str)))))
 
     def known(self, pattern, L, read):
         """How many of the cases that earlier studies had found the lines name, by script (coverage.py). read: the messages that were asked

@@ -178,7 +178,7 @@ def run(R):
     some = spread(sorted(late), 24)
     judged.append(('putoff', 'medium', ask_text(FOLDER + '/judge-putoff.md', cases='\n\n'.join(late[n] for n in some)), R.lines('judge putoff', lambda v: None if v[0] in some and v[1] in FATES + ('none',) else 'no such case or fate', lambda got: ['case %d has no line' % n for n in some if n not in {v[0] for v in got}])))
     got = R.ask('judge', judged)
-    judge = R.write('judge.md', compared(L, [v for k, some in got.items() if k != 'putoff' for v in some], P, got.get('putoff', [])) + '\n\nOf the agreements that earlier studies had found by hand, "whole" are those whose pair this one found, "missing" those that it did not:\n%s\n' % old)
+    judge = R.write('judge.md', compared(L, [v for k, some in got.items() if k != 'putoff' for v in some], P, got.get('putoff', [])) + '\n\nOf the agreements that earlier studies had found by hand, "whole" are those whose pair this one found, "named" those whose break it found and tied to another message, "missing" those that it did not:\n%s\n' % old)
 
     # ---- the whole ----
     ids, row = set(R.order[1]), lambda v: '%d. %s %s %s%s | %s | %s | fell away: %s | in the way: %s | %s | %d' % (v['no'], stamp(v['ts']), v['ids'][0], v['agreed'], ' (said %d times before it was lost)' % v['said'] if v.get('said', 0) > 1 else '', v['became'], v['step'], v.get('fell') or '-', v.get('why') or '-', v.get('evidence') or '-', v['sure'])
