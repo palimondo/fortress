@@ -18,7 +18,6 @@ import com.sun.fortress.nodes_util.NodeFactory;
 import com.sun.fortress.nodes_util.NodeUtil;
 import com.sun.fortress.runtimeSystem.InstantiatingClassloader;
 import com.sun.fortress.runtimeSystem.Naming;
-import com.sun.fortress.useful.Triple;
 
 /**
  * The headers of the classes that the code generator makes for a trait or an object: the class of the type, and for a trait
@@ -40,14 +39,9 @@ public final class TypeClasses {
     private final String className;
     final String superName;
     final String[] parents;
-    private final Naming.XlationData parameters;
 
     /** The classes of a declaration of the component; className is what the type's class calls itself, static parameters and all. */
     TypeClasses(TraitObjectDecl d, String className, APIName component, String erased) {
-        this(d, className, component, erased, null);
-    }
-
-    private TypeClasses(TraitObjectDecl d, String className, APIName component, String erased, Naming.XlationData parameters) {
         boolean trait = d instanceof TraitDecl, top = className.equals(NamingCzar.fortressAny);
         String[] payload = trait ? null : NamingCzar.payloadFor(NodeUtil.getName(d).getText(), component);
         this.kind = trait ? "trait" : d.getHeader().getMods().isValue() ? "value" : "object";
@@ -55,32 +49,30 @@ public final class TypeClasses {
         this.parents = top ? new String[0] : NamingCzar.extendsClauseToInterfaces(d.getHeader().getExtendsClause(), component, erased);
         this.superName = payload != null ? payload[0] : top ? NamingCzar.FValueType
                        : parents.length > 0 ? parents[0] + NamingCzar.springBoard : NamingCzar.internalObject;
-        this.parameters = parameters;
     }
 
-    private TypeClasses(String kind, String className, String superName, String[] parents, Naming.XlationData parameters) {
+    private TypeClasses(String kind, String className, String superName, String[] parents) {
         this.kind = kind;
         this.className = className;
         this.superName = superName;
         this.parents = parents;
-        this.parameters = parameters;
     }
 
     /** The class of the type. */
     ManglingClassWriter.Header ofType() {
         if (kind.equals("trait"))
-            return new ManglingClassWriter.Header(ACC_PUBLIC | ACC_ABSTRACT | ACC_INTERFACE, NamingCzar.internalObject, parents, parameters);
+            return new ManglingClassWriter.Header(ACC_PUBLIC | ACC_ABSTRACT | ACC_INTERFACE, NamingCzar.internalObject, parents);
         String[] interfaces = parents;
         if (kind.equals("value")) {
             interfaces = Arrays.copyOf(parents, parents.length + 1);
             interfaces[parents.length] = org.objectweb.asm.Type.getInternalName(ValueObjectMark.class);
         }
-        return new ManglingClassWriter.Header(ACC_PUBLIC + ACC_SUPER + ACC_FINAL, superName, interfaces, parameters);
+        return new ManglingClassWriter.Header(ACC_PUBLIC + ACC_SUPER + ACC_FINAL, superName, interfaces);
     }
 
     /** The class with a trait's bodies. */
     ManglingClassWriter.Header ofBodies() {
-        return new ManglingClassWriter.Header(ACC_PUBLIC | ACC_ABSTRACT, superName, new String[] { className }, parameters);
+        return new ManglingClassWriter.Header(ACC_PUBLIC | ACC_ABSTRACT, superName, new String[] { className });
     }
 
     /** What the component publishes of the declaration's classes. */
@@ -89,7 +81,7 @@ public final class TypeClasses {
         String own = NamingCzar.javaPackageClassForApi(component);
         String className = CodeGen.stemFromId(NodeUtil.getName(d), own) +
                            NamingCzar.genericDecoration(d.getHeader().getStaticParams(), parameters, component);
-        TypeClasses c = new TypeClasses(d, className, component, "", parameters);
+        TypeClasses c = new TypeClasses(d, className, component, "");
         StringBuilder b = new StringBuilder("(").append(c.kind).append(' ').append(withoutOwn(c.superName, own)).append(" (");
         String sep = "";
         for (String p : c.parents) {
@@ -106,9 +98,6 @@ public final class TypeClasses {
         return b.append("))").toString();
     }
 
-    /** The end of the name of a template's file. */
-    private static final String TEMPLATE = Naming.LEFT_OXFORD + Naming.RIGHT_OXFORD;
-
     private static final Pattern OWN = Pattern.compile("(?<![^" + Naming.LEFT_OXFORD + ",;(])\\$");
 
     private static String withoutOwn(String name, String own) {
@@ -119,22 +108,14 @@ public final class TypeClasses {
         return OWN.matcher((String) name).replaceAll(Matcher.quoteReplacement(own + "$"));
     }
 
+    /** The classes of the type of that name, which has no static parameters, by what the component published. */
     @SuppressWarnings("unchecked")
     private static TypeClasses read(String term, String own, String type) {
         List<Object> t = (List<Object>) NumeralCoercionFold.parse(term);
         List<Object> parents = (List<Object>) t.get(2);
         String[] interfaces = new String[parents.size()];
         for (int i = 0; i < interfaces.length; i++) interfaces[i] = withOwn(parents.get(i), own);
-        Naming.XlationData parameters = null;
-        StringBuilder decoration = new StringBuilder();
-        for (Object p : (List<Object>) t.get(3)) {
-            String kind = (String) ((List<Object>) p).get(0), name = (String) ((List<Object>) p).get(1);
-            if (parameters == null) parameters = new Naming.XlationData((String) t.get(0));
-            parameters.addKindAndNameToStaticParams(new Triple<String, String, Integer>(kind, name, 0));
-            decoration.append(decoration.length() == 0 ? Naming.LEFT_OXFORD : Naming.GENERIC_SEPARATOR).append(name);
-        }
-        if (parameters != null) decoration.append(Naming.RIGHT_OXFORD);
-        return new TypeClasses((String) t.get(0), own + "$" + type + decoration, withOwn(t.get(1), own), interfaces, parameters);
+        return new TypeClasses((String) t.get(0), own + "$" + type, withOwn(t.get(1), own), interfaces);
     }
 
     /** For the code of the reader: the headers of the classes of the other components whose apis the environment holds, from the facts that they publish. */
@@ -159,8 +140,7 @@ public final class TypeClasses {
                 String own = component.replace('.', '/'), type = Naming.demangleFortressIdentifier(file).substring(own.length() + 1);
                 boolean bodies = type.endsWith(NamingCzar.springBoard);
                 if (bodies) type = type.substring(0, type.length() - NamingCzar.springBoard.length());
-                if (type.endsWith(TEMPLATE)) type = type.substring(0, type.length() - TEMPLATE.length());
-                // Another class than a type's or its template: a closure's, a type descriptor's, one that the class loader stamps.
+                // Another class than a type's: a closure's, a type descriptor's, one that the class loader stamps from a template.
                 if (type.indexOf('$') >= 0 || type.contains(Naming.LEFT_OXFORD)) return null;
                 List<String> f = facts.get(api(component), "class " + FactsPublisher.atom(type));
                 if (f.isEmpty()) return null;

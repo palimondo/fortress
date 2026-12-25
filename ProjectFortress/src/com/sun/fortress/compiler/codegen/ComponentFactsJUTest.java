@@ -255,13 +255,16 @@ public class ComponentFactsJUTest extends TestCaseWrapper {
                      library(repository.facts(api("FactsReader"), api("FactsShapes"), "fields Span")));
         assertEquals("the fields of a generic one", Arrays.asList("(value ((type FactsShapes.Shape) nat) (($one #0) ($two FactsShapes.Span)))"),
                      repository.facts(api("FactsReader"), api("FactsShapes"), "fields Both"));
+        assertEquals("the headers of a generic one",
+                     Arrays.asList("(value $Holder\u27e6T,n\u27e7$DefaultTraitMethods ($Holder\u27e6T,n\u27e7) ((type T) (nat n)))"),
+                     repository.facts(api("FactsReader"), api("FactsShapes"), "class Both"));
         assertEquals("the fields of a reference object", Collections.emptyList(), repository.facts(api("FactsReader"), api("FactsShapes"), "fields Square"));
         ManglingClassWriter.Others others = TypeClasses.published(api("FactsReader"),
             (api, key) -> repository.facts(api("FactsReader"), api(api), key), new com.sun.fortress.compiler.GlobalEnvironment.FromMap(repository.apis()));
         int compared = 0;
         for (Map.Entry<String, List<Byte>> e : files.entrySet()) {
             String file = e.getKey().replace(".class", "");
-            if (!e.getKey().endsWith(".class") || !file.replace("$DefaultTraitMethods", "").matches("FactsShapes\\$[^$]*")) continue;
+            if (!e.getKey().endsWith(".class") || !file.replace("$DefaultTraitMethods", "").matches("FactsShapes\\$[^$\u27e6]*")) continue;
             byte[] bytes = new byte[e.getValue().size()];
             for (int i = 0; i < bytes.length; i++) bytes[i] = e.getValue().get(i);
             ClassReader made = new ClassReader(bytes);
@@ -271,9 +274,8 @@ public class ComponentFactsJUTest extends TestCaseWrapper {
             assertEquals("the interfaces of " + file, Arrays.asList(made.getInterfaces()), Arrays.asList(published.interfaces));
             compared++;
         }
-        assertEquals("the classes compared", 8, compared);
-        assertNull("the header of a class that the class loader stamps, which is its template's at the arguments",
-                   others.header("FactsShapes$Holder\u27e6FactsShapes$Square\u27e7"));
+        assertEquals("the classes compared", 5, compared);
+        assertNull("the header of a class that the class loader stamps", others.header("FactsShapes$Both\u27e6FactsShapes$Square,3\u27e7"));
     }
 
     /** The facts with the library's component that declares the numbers called LIB. */

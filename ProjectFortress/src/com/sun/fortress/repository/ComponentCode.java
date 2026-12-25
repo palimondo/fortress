@@ -3,6 +3,7 @@ package com.sun.fortress.repository;
 import com.sun.fortress.compiler.NamingCzar;
 import com.sun.fortress.compiler.TaggedApiName;
 import com.sun.fortress.nodes.APIName;
+import com.sun.fortress.runtimeSystem.ProgramParts;
 import com.sun.fortress.useful.WholeFile;
 
 import java.io.File;
@@ -48,11 +49,6 @@ public final class ComponentCode {
         return Fingerprint.holds(entry(name));
     }
 
-    /** The digests of what the component of this code publishes, beside the code. */
-    private static File published(File code) {
-        return new File(code.getPath() + ".published");
-    }
-
     /** Puts the code that was made for the component into the store, and lets the component's name mean it. */
     static void keep(APIName component, Fingerprint madeFrom, ComponentFacts facts) throws IOException {
         keep(component, madeFrom, facts.digests());
@@ -61,7 +57,7 @@ public final class ComponentCode {
     private static void keep(APIName component, Fingerprint madeFrom, String digests) throws IOException {
         TaggedApiName name = madeFrom.name(component);
         madeFrom.writeBeside(entry(name), inTheMaking(component));
-        WholeFile.write(published(entry(name)), digests);
+        WholeFile.write(ProgramParts.beside(entry(name)), ProgramParts.asked(inTheMaking(component), digests));
         Files.move(inTheMaking(component).toPath(), entry(name).toPath(), StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
         bind(component, name);
         StoreSweep.sweep(ProjectProperties.ANALYZED_CACHE_DIR, component);
@@ -71,7 +67,7 @@ public final class ComponentCode {
     public static void keepLinked(APIName component, File from, List<String> links) throws IOException {
         Fingerprint madeFrom = Fingerprint.readBeside(from).add("code", from.getName());
         for (String link : links) madeFrom.add("link", link);
-        keep(component, madeFrom, Files.readString(published(from).toPath()));
+        keep(component, madeFrom, ProgramParts.digests(from));
     }
 
     /** From now on the component's name means this code.  Where it meant other code, this one is linked to nothing yet. */

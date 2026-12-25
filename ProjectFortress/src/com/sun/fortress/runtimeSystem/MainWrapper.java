@@ -109,15 +109,13 @@ public class MainWrapper {
             // The program's arguments are set first: a component's
             // top-level variable may read them as its class is initialized.
             cachedArgs = subargs;
-            java.util.Set<String> named = new java.util.HashSet<String>();
-            java.util.Map<String, java.io.File> jars = InstantiatingClassloader.namedJars();
-            java.util.List<String> components = InstantiatingClassloader.componentClasses(whatToRun, jars, named);
-            String misfit = ProgramParts.misfit(whatToRun, jars, named);
+            ProgramParts parts = new ProgramParts(whatToRun);
+            String misfit = parts.misfit();
             if (misfit != null) {
                 System.err.println(misfit);
                 System.exit(1);
             }
-            Class cl = initializeInRootTask(components.toArray(new String[0]));
+            Class cl = initializeInRootTask(parts.classes().toArray(new String[0]));
             java.lang.reflect.Method m = springboard(cl);
             try {
                 m.invoke(null);
