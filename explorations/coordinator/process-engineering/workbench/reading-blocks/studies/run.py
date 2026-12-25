@@ -228,8 +228,10 @@ class Run:
             out.append(line(t, tail(clean(t.text), before)))
         out.append('>> ' + line(L[k], C.cut(clean(L[k].text), own)))
         n = 0
-        for t in L[k + 1:k + 12]:
-            out.append(line(t, C.cut(clean(t.text), after if t.who == 'coordinator' else 500)))
+        first = True
+        for t in L[k + 1:k + 8 + 6 * more]:
+            out.append(line(t, C.cut(clean(t.text), (after if first else after // 2) if t.who == 'coordinator' else 500)))
+            first = first and t.who == 'curator'
             n += t.who == 'curator'
             if n > more:
                 break

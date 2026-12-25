@@ -27,12 +27,14 @@ Take the faults that were found seriously: put a claim as it holds, or leave it 
 The report has these parts, as Markdown:
 
 1. `# ` a title in plain words, then **In short**: what the pattern is, in at most six sentences. Then one or two sentences on how it was made and how sure it is.
-2. **The situations**, five to eight, each under a `## ` heading that names the situation. For each: how one recognizes it; the question or the few questions, and what each is for; two or three cases with date and message ID, what the coordinator had said, what the curator asked and what that brought to light; how often it came and what it yielded, with what the number means; what the coordinator could have asked itself, and when.
-3. **What holds across them**: how the curator goes on after an answer, when they let a thing go, when they change the frame, how they come from the case to the class. Tell one or two whole matters as a story, from the first question to the end.
+2. **The situations**, five to eight, each under a `## ` heading that names the situation. For each: how one recognizes it; the question or the few questions, and what each is for; two or three cases with date and message ID, what the coordinator had said, what the curator asked and what that brought to light; how often it came and what it yielded beside the other situations, with what the number means; what the coordinator could have asked itself, and when. Where a situation was put together out of several, name each of them with what is special to it: somebody recognizes the special, and not the heading.
+3. **What they do with an answer**, and what else holds across the situations: when they press, when they let a thing go, when they change the frame, how they come from the case to the class. Only as far as cases carry it, each with its case. What the counts or the cases don't show stays out; one sentence says what could not be seen. Tell one or two whole matters as a story, from the first question to the end.
 4. **What brings little**, plainly.
-5. **For an agent**: how to look at a matter before one speaks, in one paragraph. No list of rules.
+5. **Can it be seen beforehand?** What the test forwards shows: in which situations a session that doesn't know the curator's question sees the place, how often it asks the same, how often it questions a text at which the curator asked nothing, and whether the list of situations helped. Say what that means for a program that is to warn the coordinator before it speaks: which situations it could watch for, and which not.
 6. **What this would change in how we work**: which need isn't served today, and what each finding would need. Not which rule is missing.
 7. **How sure this is**: the numbers of the check with their meaning, what is the study's inference and not the curator's word, what is not known.
+
+Leave out every sentence that would be as true of any good reviewer: a common root of all questions, advice for an agent. What is said has to be about this curator. If the study has found a root or an advice that passes this test, it may stand in **In short**.
 
 The curator has to recognize themselves in it, so stay with the concrete case, and take their own words where they are short and say it best. Mark in the text what is an inference ("we infer", "it seems"), as against what their words say.
 

@@ -24,7 +24,8 @@ For each situation, each claim across them, and the root, ask:
 - Do the words of its cases show it, or does the claim say more than they do? Did the question really bring that to light?
 - Would the sign stand before many moves, or before none, that aren't counted there? Look among the drawn ones. A sign that is always there explains nothing.
 - Does a plainer explanation do as well?
-- Would the curator say "that isn't me"? Where?
+- Would the curator say "that isn't me"? Where? And would the claim be as true of any good reviewer? Then it says nothing about this one.
+- Two sessions gave the yields without knowing of each other, and others looked at texts before the curator's question was known. Do the claims take their numbers for more than these tests carry?
 
 Answer with one JSON object and nothing around it:
 
