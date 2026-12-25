@@ -62,7 +62,8 @@ import com.sun.fortress.useful.TestCaseWrapper;
  * that the table lacks.
  *
  * The operands are all the values and all the pairs of an 8-bit type.  Of the others they are the limits, zero, the powers of
- * two, each with the values beside it, the pairs whose exact result lies at a limit, and random ones from a fixed seed.
+ * two and the bits 0101...01, each with the values beside it, the pairs whose exact result lies at a limit, and random ones
+ * from a fixed seed.
  */
 public class IntegerHelpersJUTest extends TestCaseWrapper {
 
@@ -480,18 +481,25 @@ public class IntegerHelpersJUTest extends TestCaseWrapper {
                 if (t.holds(y)) vs.add(y);
     }
 
-    /** Zero, and each power of two of t and its negative, each with the values beside it: the limits are among them. */
+    /** Zero, each power of two of t and its negative, and the bits 0101...01, each with the values beside it: the limits are among them. */
     private static Set<BigInteger> edges(Type t) {
         Set<BigInteger> vs = new TreeSet<BigInteger>();
         for (int p = 0; p <= width(t); p++) around(t, ONE.shiftLeft(p), vs);
+        around(t, alternating(t), vs);
         return vs;
     }
 
-    /** The limits of t, zero, one, minus one and the powers of two about half the width, each with the values beside it. */
+    /** The limits of t, zero, one, minus one, the powers of two about half the width and the bits 0101...01, each with the values beside it. */
     private static Set<BigInteger> limits(Type t) {
         Set<BigInteger> vs = new TreeSet<BigInteger>();
         for (int p : new int[] { 0, width(t) / 2 - 1, width(t) / 2, width(t) - 1, width(t) }) around(t, ONE.shiftLeft(p), vs);
+        around(t, alternating(t), vs);
         return vs;
+    }
+
+    /** The bits 0101...01.  Twice it, and its complement less it, set every bit of the mask by which a checked sum or difference finds its overflow. */
+    private static BigInteger alternating(Type t) {
+        return ONE.shiftLeft(width(t)).divide(BigInteger.valueOf(3));
     }
 
     /** For the power: each exponent up to 72 with the greatest base whose power t holds, and with its negative, each with the values beside it. */
@@ -520,10 +528,14 @@ public class IntegerHelpersJUTest extends TestCaseWrapper {
         return t.bits == 0 ? 130 : t.bits;
     }
 
-    /** Adds integers halfway between two doubles, of which one rounds down and two up, at each scale to the end of the double range. */
+    /** Adds integers halfway between two doubles, of which one rounds down and two up, and those up to 3 above, at each scale to the end of the double range. */
     private static void halfway(Type t, Set<BigInteger> vs) {
         for (long v : new long[] { (1L << 53) + 1, (1L << 53) + 3, (1L << 54) - 1 })
-            for (int p = 0; p <= 970; p++) around(t, BigInteger.valueOf(v).shiftLeft(p), vs);
+            for (int p = 0; p <= 970; p++) {
+                BigInteger half = BigInteger.valueOf(v).shiftLeft(p);
+                around(t, half, vs);
+                around(t, half.add(TWO), vs);
+            }
     }
 
     /** A value of t with a random number of bits, so that small values come as often as great ones. */
