@@ -2703,9 +2703,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * pedigree and transaction that the task would have taken (BaseTask.enterArmInLine), its
      * pedigree's value taken at the group's start (BaseTask.childGamma, in gammaHigh and
      * gammaLow, two int locals), and the name of its task class for the task trace; the
-     * task that was current is current again by any way out of the arm, as joinOrRun restores
-     * it.  The handler's entry is written after the code that it covers, so that a handler
-     * inside the arm comes first.
+     * task that was current is current again by any way out of the arm, as BaseTask.compute
+     * restores it round a task's body.  The handler's entry is written after the code that it
+     * covers, so that a handler inside the arm comes first.
      */
     private void runArmInLine(Expr arm, Type domain, int gammaHigh, int gammaLow, String task) {
         final String baseTaskDesc = NamingCzar.descFortressBaseTask;
