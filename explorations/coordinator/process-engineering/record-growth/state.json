@@ -20,7 +20,7 @@
   "tests": {"run": 4952, "failed": 0},
   "step_ms": {"c4": 10.81, "c5": 10.05, "java": 0.113, "facts": ["F-508", "F-355"]},
   "next": "46",
-  "running": null,
+  "running": {"batch": "46", "rungs": 9, "since": "2026-12-25T15:43:20Z"},
   "rungs": [
     {"batch": "ladder climb", "rung": "1", "phase": "0", "label": "Equality in the compiler prelude"},
     {"batch": "ladder climb", "rung": "2", "phase": "0", "label": "HasRank in the compiler prelude"},
