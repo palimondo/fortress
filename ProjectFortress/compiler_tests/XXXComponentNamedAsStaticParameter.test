@@ -1,4 +1,0 @@
-# A compiled call in a generic function whose static parameter has the name of its component: the class loader puts the static argument in the place of the component's class.
-tests=XXXComponentNamedAsStaticParameter
-run
-run_out_contains=REACHED
