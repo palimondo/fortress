@@ -69,3 +69,5 @@
 {"id": "d72115d0-722e", "file": "explorations/coordinator/batch-roles/skeptic.md", "version": "cab9a228e344", "how": "searched", "part": "13-13 19-19, filtered", "words": "disk\\|worktree remove\\|tmp/"}
 {"id": "d72115d0-722e", "file": "explorations/coordinator/batch-roles/gather.md", "version": "6335f478abe3", "how": "searched", "part": "7-7 11-11 23-23 27-27 32-32 36-36, filtered", "words": "disk\\|worktree remove\\|tmp/"}
 {"id": "d72115d0-722e", "file": "explorations/coordinator/batch-roles/every-role.md", "version": "a34de2bbc3a2", "how": "searched", "part": "24-25 37-37", "words": "disk\\|worktree remove\\|tmp/"}
+{"id": "089bb07d-20c8", "file": "explorations/coordinator/process-engineering/question-walkthrough-2026-12-25/WALKTHROUGH.md", "version": "84777a3de41a", "how": "searched", "part": "1-1 36-36 38-38 68-68, filtered", "words": "briefing\\|20:5"}
+{"id": "089bb07d-20c8", "file": "/tmp/claude-0/s/942566632896/scratchpad/briefings-lost-facts/REPORT.md", "how": "read", "part": "1-3, filtered"}
