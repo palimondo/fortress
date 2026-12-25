@@ -9,10 +9,16 @@ import static com.sun.fortress.repository.ComponentStoreJUTest.jar;
 import static com.sun.fortress.repository.ComponentStoreJUTest.write;
 
 import java.io.File;
+import java.io.FileOutputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.nio.file.attribute.FileTime;
 import java.util.Arrays;
+import java.util.jar.Attributes;
+import java.util.jar.JarOutputStream;
+import java.util.jar.Manifest;
 
 import com.sun.fortress.useful.TestCaseWrapper;
 
@@ -191,6 +197,35 @@ public class ProgramPartsJUTest extends TestCaseWrapper {
                           "object Cell(v: ZZ32) extends Shape", cell + " = Cell(v)", area + " = v", "end", "end");
         compiles("of the part", part);
         prints("compiled before its part", "started 9 3", dir, "FitEarly");
+    }
+
+    /** In the JVM of a run, after it has followed the names of the class path's jars and before the program is judged: moves the first of two files to the other's place. */
+    public static final class Meanwhile {
+        public static void premain(String files) throws Exception {
+            String[] f = files.split("=");
+            Files.move(Path.of(f[0]), Path.of(f[1]), StandardCopyOption.ATOMIC_MOVE);
+        }
+    }
+
+    /** A compile of the part ends while the program starts: what is judged is the code that the JVM has, not what the part's name means by now. */
+    public void testAPartThatIsCompiledWhileTheProgramStarts() throws Throwable {
+        File dir = folder("meanwhile");
+        File part = part(dir, "FitMoves", "answer(n: ZZ32): ZZ32", "n + 1"), use = user(dir, "FitWaits", "FitMoves", "answer(41)");
+        compiles("of the part", part);
+        compiles("of the program", use);
+        Path name = jar("FitMoves").toPath(), fits = name.resolveSibling("FitMoves.fits");
+        Files.deleteIfExists(fits);
+        Files.createSymbolicLink(fits, Files.readSymbolicLink(name));
+        part(dir, "FitMoves", "answer(n: ZZ32, m: ZZ32): ZZ32", "n + m");
+        compiles("of the part with another interface", part);
+        File agent = new File(dir, "meanwhile.jar");
+        Manifest m = new Manifest();
+        m.getMainAttributes().put(Attributes.Name.MANIFEST_VERSION, "1.0");
+        m.getMainAttributes().putValue("Premain-Class", Meanwhile.class.getName());
+        new JarOutputStream(new FileOutputStream(agent), m).close();
+        refused("whose part fits only since it started", dir, "FitWaits", new String[] { "FitWaits was compiled for another FitMoves.fsi than FitMoves" },
+                "JAVA_FLAGS=-Xmx2g -Xss64m -javaagent:" + agent + "=" + fits + "=" + name);
+        prints("with the part that fits", "started 42", dir, "FitWaits");
     }
 
     public void testAnotherBuildAndAnotherLibrary() throws Throwable {

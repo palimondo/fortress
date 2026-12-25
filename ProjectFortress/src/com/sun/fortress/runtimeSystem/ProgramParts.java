@@ -6,7 +6,11 @@ import java.io.BufferedReader;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
+import java.net.JarURLConnection;
+import java.net.URISyntaxException;
+import java.net.URL;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -32,14 +36,15 @@ import org.objectweb.asm.ClassReader;
  *
  * Beside each part's code in the store lies what it was made from (repository/Fingerprint) and, as what a run asks of it
  * (asked), the classes that it names and the digests of what it publishes (repository/ComponentFacts).  A run compares these
- * with each other, never with sources, and opens no jar.  Code with nothing beside it, made by hand, is not judged.
+ * with each other, never with sources, and reads no jar.  Code with nothing beside it, made by hand, is not judged.
  */
 public final class ProgramParts {
 
     /** One line says one thing that does not fit. */
     private final Set<String> misfits = new LinkedHashSet<String>();
     private final Map<String, Part> parts = new LinkedHashMap<String, Part>();
-    private final Map<String, File> jars = new HashMap<String, File>();
+    /** The names of the class path's jars. */
+    private final Set<String> jars = new HashSet<String>();
     /** The classes of the program's components, and the names of all classes outside any other that the parts' classes name. */
     private final List<String> classes = new ArrayList<String>();
     private final Set<String> named = new HashSet<String>();
@@ -120,16 +125,16 @@ public final class ProgramParts {
         program = programClass.startsWith(LIBRARY) ? programClass.substring(LIBRARY.length()) : programClass;
         for (String entry : System.getProperty("java.class.path").split(File.pathSeparator)) {
             File f = new File(entry);
-            if (f.getName().endsWith(".jar")) jars.putIfAbsent(f.getName().substring(0, f.getName().length() - 4), f);
+            if (f.getName().endsWith(".jar")) jars.add(f.getName().substring(0, f.getName().length() - 4));
         }
         named.add(programClass);
         classes.add(programClass);
         for (int i = 0; i < classes.size(); i++) {
-            File jar = jars.get(classes.get(i));
-            if (jar == null) continue;
             try {
-                for (String name : names(jar.toPath().toRealPath().toFile()))
-                    if (named.add(name) && jars.containsKey(name)) classes.add(name);
+                File code = code(classes.get(i));
+                if (code == null) continue;
+                for (String name : names(code))
+                    if (named.add(name) && jars.contains(name)) classes.add(name);
             } catch (IOException e) {
                 // a jar that cannot be read names no component
             }
@@ -205,16 +210,30 @@ public final class ProgramParts {
 
     /** The part that the component's name means, which is one of the program's from now on; null where it has no code, or nothing lies beside it. */
     private Part part(String component) throws IOException {
-        File code = code(component);
+        File code = codeOf(component);
         if (code == null || !new File(code.getPath() + ".fingerprint").isFile()) return null;
         Part p = new Part(component, code);
         parts.put(component, p);
         return p;
     }
 
-    private File code(String component) throws IOException {
-        File f = jars.getOrDefault(LIBRARY + component, jars.get(component));
-        return f == null || !f.isFile() ? null : f.toPath().toRealPath().toFile();
+    private File codeOf(String component) throws IOException {
+        return code(jars.contains(LIBRARY + component) ? LIBRARY + component : component);
+    }
+
+    /**
+     * The code of the component with that class, or null: the jar in which the class loader finds the class.  The JVM follows the
+     * jars' names once, as it starts.  A compile that has ended since lets a name mean other code, which this run does not have.
+     */
+    private File code(String componentClass) throws IOException {
+        URL place = jars.contains(componentClass) ? ClassLoader.getSystemResource(Naming.dotToSep(componentClass) + ".class") : null;
+        if (place == null || !(place.openConnection() instanceof JarURLConnection)) return null;
+        URL jar = ((JarURLConnection) place.openConnection()).getJarFileURL();
+        try {
+            return Path.of(jar.toURI()).toRealPath().toFile();
+        } catch (URISyntaxException e) {
+            throw new IOException(e);
+        }
     }
 
     private String judged() throws IOException {
@@ -239,7 +258,7 @@ public final class ProgramParts {
                 if (!needed && !roots.contains(component) || !met.add(component)) continue;
                 Part other = part(component);
                 if (other != null) next.add(other);
-                else if (needed && code(component) == null) misfits.add(program + " needs " + component + ", which is not compiled.");
+                else if (needed && codeOf(component) == null) misfits.add(program + " needs " + component + ", which is not compiled.");
             }
         }
         // An unfinished build has a name that no other has, and says nothing of what another made.
