@@ -78,3 +78,10 @@
 {"id": "2ad81126-b3cf", "timestamp": "2026-12-25T21:24:34.723Z", "file": ".claude/skills/coordinator/references/record.md", "version": "6418226535c2", "how": "given", "part": "part"}
 {"id": "69704542-a7c1", "timestamp": "2026-12-25T21:24:34.723Z", "file": ".claude/skills/coordinator/references/batch.md", "version": "7907f694e2f6", "how": "given", "part": "part"}
 {"id": "ad164197-56a7", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 1, filtered"}
+{"id": "d0f3cded-62cb", "file": "explorations/coordinator/batch-roles/record.md", "version": "e36b5a057a03", "how": "read", "part": "26-31"}
+{"id": "d0f3cded-62cb", "file": "explorations/coordinator/batch-roles/rung.md", "version": "525790228955", "how": "searched", "part": "37-37, filtered", "words": "earns"}
+{"id": "d0f3cded-62cb", "file": ".claude/skills/coordinator/SKILL.md", "version": "93b53ee22fee", "how": "searched", "part": "148-148, filtered", "words": "earns"}
+{"id": "d0f3cded-62cb", "file": ".claude/skills/fortress-repo/SKILL.md", "version": "f260516f5c96", "how": "searched", "part": "90-90 132-132, filtered", "words": "earns"}
+{"id": "d0f3cded-62cb", "file": ".claude/skills/fortress-repo/references/compiler.md", "version": "28560cda8556", "how": "searched", "part": "345-345, filtered", "words": "earns"}
+{"id": "146a6d81-b92e", "file": "explorations/coordinator/batch-roles/rung.md", "version": "525790228955", "how": "read", "part": "37-37"}
+{"id": "146a6d81-b92e", "file": "explorations/coordinator/batch-roles/record.md", "version": "e36b5a057a03", "how": "searched", "part": "12-12, filtered", "words": "entry goes under its area"}
