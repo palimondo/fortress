@@ -1,0 +1,16 @@
+component FoundTypes
+export Executable
+(* g's type comes of a refused body; h uses g; k is good; two h's compared *)
+g() = missing2("a")
+missing2(n: ZZ32): ZZ32 = n
+h(x: Object) = g()
+h(x: String): String = "s"
+trait T
+  m(self) = missing2("b")
+end
+object O extends T
+  m(self): String = "o"
+end
+w: ZZ32 = "w"
+run(): () = do println(h("a")); println(m(O)) end
+end
