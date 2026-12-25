@@ -107,7 +107,7 @@ A rewrite of a whole part lands only with the curator's yes to its exact words.
 
 ## 8. Both skills, before any more testing
 
-The curator, on 25 December at 00:53 UTC: "I think if the budget gets tight, I would rather have both skill rewritten into the style I saw on the page, rather then have it all tested in scenarios. I'd risk it and judge it in practice. I'd budget allows, test and improve it as this skill working skill teaches." The style that he saw is `delegating.md` of this folder. Of its text he wrote at 00:49: "Rewritten skill text reads well to me."
+The curator, on 25 December at 00:53 UTC: "I think if the budget gets tight, I would rather have both skill rewritten into the style I saw on the page, rather then have it all tested in scenarios. I'd risk it and judge it in practice. I'd budget allows, test and improve it as this skill working skill teaches." The style that he saw is the new `delegating.md`, which lay in this folder then. Of its text he wrote at 00:49: "Rewritten skill text reads well to me."
 
 So the order of section 5 changes: all parts are written anew first, without cases of their own. The test of the pilot goes on beside it, and what it teaches goes to the writers if it comes in time. Cases for the other parts come later, if the budget allows.
 
@@ -148,3 +148,18 @@ File names stay. A heading that other files cite stays, or the script lists who 
 - Whoever lands the text learns whether the lessons of the test came in time.
 
 Not taken, since it is so already: the base commit holds the drafts 247 to 249, and the list of cited headings covers the workflows and tools too. Its advice on eight agents at once and on telling the curator what this run, the test and the batch take of the week went to the coordinator.
+
+## 9. Both texts in the skills, and round 1
+
+**Both new texts are in the skills** since the landing of the branch that brought this folder to `main`. At 01:05 UTC on 25 December the coordinator had asked whether they may go in as soon as the two readers have passed them, without his reading them first. He wrote: "Yes." `new/` and `delegating.md` of this folder were moved to `.claude/skills/`, so the text has one home. The old texts are those of commit `8ba00e9c91`. He reads the difference between old and new on a page of its own, later.
+
+- The coordinator skill has two new parts, `pages.md` and `consolidation.md`.
+- What each section rests on stands in `references/sources.md` of each skill. The purposes, the facts and what the readers found are in `evidence/`.
+- `skills_check.py` compares an old and a new text. OLD is a folder with the files of `8ba00e9c91`, and NEW is `.claude/skills/coordinator` or `.claude/skills/fortress-repo`.
+
+**Round 1 of the test** has run, with 16 open cases on sending workers and 96 answers (`evidence/round-1.md`). On the eight unnamed cases the new part met 57 of 64 statements, today's part 51, and no skill 52. The new part means the first version of `delegating.md`. What round 1 taught went into both texts.
+
+**What is open:**
+
+- The case `hung-run-or-slow-run` rests on a misreading: the run was not hung. Its statements have to change, and so does statement 03 of `pilot-before-the-rest`, before the next round.
+- The later rounds, with the cases that were held back, have not run. No agent was tested with the new `SKILL.md` or with any other new part.
