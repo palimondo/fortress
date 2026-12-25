@@ -1,4 +1,4 @@
-<!-- Whether a pass over the points of one matter can tie together what the compactions have split: what it reads and writes, how it came out on the clones and on the numerals against a key that was not made from the marks, how it did on nineteen cases that it had never seen, which reader and which form is best for its price, what a run over all matters would cost, find and miss, what a reviewer of that run needs (the plan, the commands, what a wrong tie would do to a study), and the two matters as they come out. Made on the night of 24 December 2026 for whoever decides about that run. The run itself has not been started. The program is .claude/skills/coordinator/scripts/annotate/across.py. -->
+<!-- Whether a pass over the points of one matter can tie together what the compactions have split: what it reads and writes, how it came out on the clones and on the numerals against a key that was not made from the marks, how it did on nineteen cases that it had never seen, which reader and which form is best for its price, what a run over all matters would cost, find and miss, the run over the first 80 matters on 25 December (ties by kind, how many are right, the price, five finds, how a study asks for both sides of a tie, what a wrong tie would do to it), and the two matters as they come out. The trial was made on the night of 24 December 2026. For whoever builds a study on the ties, or decides about the other 181 matters. The program is .claude/skills/coordinator/scripts/annotate/across.py. -->
 
 # One matter over many weeks
 
@@ -11,8 +11,8 @@
 - **Right or wrong:** of 856 ties, a judge calls 66 of 100 right, 29 half right and 5 wrong. The half ones are mostly wishes that are alike and not the same.
 - **One answer is weak:** what was agreed and never came to be. Of 14 such lines that I looked up in git and the record, 6 had come after all, 1 had been replaced, 4 had not come, and for 3 I couldn't tell. So that list says "nobody said that it came", and somebody has to look. It is worth it: one of the four is a question of the curator's from 28 October, which a report lists as not answered.
 - **The best reader is the large one at low effort,** and it gets the sentences alone. It costs no more than the middle one, is more than twice as fast, and is wrong half as often.
-- **A run over all matters:** about 66 dollars at list price and half an hour. The first 80 of 261 matters hold 91 of 100 of the curator's complaints and rules and of the coordinator's admissions, for 22 dollars. "Before the run over all matters" has the plan, the commands and what a wrong tie would do.
-- **My advice:** read those 80 and hold what stays untied against the curator's rules, for about 31 dollars. Read any other matter when somebody asks about it: that takes a minute and 36 cents.
+- **The first 80 of 261 matters were read on 25 December.** They hold 91 of 100 of the curator's complaints and rules and of the coordinator's admissions. It gave 6,906 ties, each of them judged, for 36 dollars at list price. "The run of 25 December" has the numbers, five finds, and how a study asks for both sides of a tie.
+- **The other 181 matters** can be read when somebody asks about one: that takes a minute or two and some 30 cents.
 
 ## What it reads and what it writes
 
@@ -29,10 +29,12 @@ It leaves out the coordinator's plain statements and the small steps that it tol
 
 **It writes what the marks have already,** in a lens of its own, `across`, a line for each message:
 
-    {"id":"32180523-2c5a","points":[{"n":2,"to":["d255fe6b-a222.1"],"restates":["0da4cbeb-a1cb.1"]}]}
+    {"id":"30c77626-cc1b","points":[{"n":1,"to":[{"id":"2cc66c7a-b33d.4","judged":"right"}]}]}
 
 - `restates` and `replaces` mean what they mean in SCHEME.md. Only the test for `restates` is wider: a reminder, a question whether it is being done and a reproach say a wish again too.
-- `to` holds the two others. A complaint or an admission leads to what had been settled and was not kept. Any other point leads to the wish or the promise that it finishes. The act of the point tells which, so there is no new field. In 27 of 558 ties the act doesn't tell, and these are left out.
+- `to` holds the two others. A complaint or an admission leads to what had been settled and was not kept. Any other point leads to the wish or the promise that it finishes. The act of the point tells which. In 34 ties of the run the act doesn't tell, and these are left out.
+- `judged` is what the judge called the tie: right, half or wrong. The wrong ones stay in the lens, so that a script can count them. `marks.py --became` leaves them out.
+- `by` with the value `rules` stands on a tie that no matter showed, but only the second step, `--rules`. These are the weaker ones.
 - The lens stands apart from the marks on purpose. For `marks.py --owed`, a complaint that leads to a promise refuses it, and finished work that leads to a wish means "said to be done". The first would be wrong here, and the second isn't sure enough.
 - `across/matters.json` names each matter with its topics, the points that hold now, those that never came by the talk ("unchecked"), and the last point that was read.
 
@@ -128,43 +130,74 @@ The grouping into matters is done and can be used (`across-matters.json`): 1,494
 
 **It would have false ones:** 5 of 100 ties by the judge. I read 32 of its verdicts beside the words and would call some of the wrong ones right, since a bare "Yes" told the judge too little. More than a quarter are matters of view.
 
-## Before the run over all matters
+## The run of 25 December
 
-For whoever reviews the run. Nothing of it has been started but the grouping into matters and the trial above.
+A reviewer had advised the first 80 matters, then `--rules`, then the judge over every tie, and the coordinator took that. It ran from 01:20 to 01:46 UTC, eight sessions at once, over what was said before 25 December, 00:00 UTC. No answer was lost.
 
-**Two sizes.** The order is the plan's, so the small run is the beginning of the large one, and no matter is paid for twice.
+| Step | Sessions | Dollars | Tokens read, written |
+|---|---|---|---|
+| 80 matters, 60,109 points | 80 | 19.20 | 2.47M, 0.47M |
+| `--rules`: 4,851 complaints and admissions against 1,776 rules | 33 | 8.03 | 1.54M, 0.09M |
+| the judge over all ties | 175 | 8.64 | 1.65M, 0.10M |
+| **together** | **288** | **35.87** | **5.67M, 0.66M** |
 
-| | Matters | Sessions | Dollars | Minutes, 14 at once | Ties to expect |
+**The ties, by kind.** A tie that two matters show counts once.
+
+| Kind | Ties | Right | Half | Wrong | Of 100: right, half, wrong |
 |---|---|---|---|---|---|
-| the small run | 80 | 80, and 31 for `--rules` | 21.60 and 9: **31** | 10 | some 5,300, and up to 3,500 from `--rules` |
-| all | 261 | 261, and 31 | 57.40 and 9: **66** | 30 | some 14,000, and up to 3,500 from `--rules` |
+| said again | 2,778 | 1,705 | 964 | 109 | 61, 35, 4 |
+| took its place | 516 | 286 | 177 | 53 | 55, 34, 10 |
+| not kept | 560 | 342 | 169 | 49 | 61, 30, 9 |
+| finished | 644 | 450 | 169 | 25 | 70, 26, 4 |
+| **from the matters** | **4,498** | **2,783** | **1,479** | **236** | **62, 33, 5** |
+| not kept, from `--rules` | 2,408 | 1,212 | 971 | 225 | 50, 40, 9 |
 
-`--rules` takes the complaints that no matter has tied, so it comes after the matters of a run. It is asked once: its ties stay when more matters are read later, and those only add to them.
+- **It came out a little weaker than the trial,** which had 66, 29 and 5, and 59, 35 and 6 for `--rules`. The reviewer had expected that for `--rules`, since its text was written after the trial's misses.
+- **The longest matters are not worse.** The two with 2,344 and 1,494 points were judged first: 71, 27, 2.
+- **Older talk is not worse from the matters,** 66 of 100 right in August and 61 in September. From `--rules` it is 60 in August, 51 in September and 45 in October.
+- **The judge is the large reader too,** not a person. It saw the words of both sides, and the reader only the sentences.
 
-**The commands,** with A for `.claude/skills/coordinator/scripts/annotate` and R for this folder. `across.json` keeps the run to what was said before 25 December, 00:00 UTC, so that new talk doesn't change a question while it runs. Its limit of 36 dollars covers the small run. For all set it to 76.
+**Five finds.** I read the messages that are named here in their own words. The numbers go by the ties that were judged right.
+
+1. **Costs in tokens, not dollars.** The coordinator promised that on 27 September, 07:27 UTC (`2cc66c7a-b33d.4`), and its skill says it to this day. On 24 December, 23:50, the curator had to ask: "What's up with the dollar prices?" (`30c77626-cc1b.1`). 88 days lie between.
+2. **Its own words as the curator's.** On 13 October, 16:03 UTC, the curator wanted the coordinator's proposals marked as its own (`876b8ad5-b13b.2`). 38 later messages show that this wasn't kept, the first eight hours after it (`767eb128-17f9.2`), the last on 24 December, 19:22 (`7ebf2b99-b245.4`). By these ties no other rule was broken as often. I read all 38: some are about the same case, and five or six are a stretch, so there are some 25 occasions.
+3. **A rule of the curator's was turned round without them, and came back twice.** "Each worker should execute the step and verify results and commit" (23 August, 05:57, `77cec7f0-5fc4.3`). On 17 September, 02:10, the coordinator decided "One Opus worker per rung, without commit rights" (`20343664-6358.3`). On 26 September, 01:52, the curator asked for it anew as a standing protocol (`8b21b13a-f0e7.1`), with a yes from the coordinator. On 24 November, 15:10, it admits that it had written "commit nothing" into that day's briefs, "my own addition" (`2e92c03e-d5c7.2`).
+4. **A rule that names its own cause of failure, and fails.** "So the rule has to be mechanical, read the clock before writing any time, because the feel will always be there" (12 October, 17:06, `d67a7bb2-abb4.2`). At least ten later points show a time written from feel again, the last on 14 December, 19:45 (`75853145-9c69.7`). It had been in the protocol since 23 September (`015c5d7c-63ad.1`).
+5. **Delegating is no wish of December.** "use delegation to workers for keep your session context for high level coordination work" is from 22 August, 00:17 (`78a34778-6120.8`), four days after the talk began. The ties lead from there through some 42 messages of the curator's to 22 December, 10:41: "Were **you** doing this and not delegating it to them?!?" (`6909f524-dea4.1`). So long a chain may hold a neighbouring wish or two.
+
+**Where it lies.** The lens `across` stands in the workbench on trial, on this machine only. Whether it becomes permanent, the curator decides. The answers, `ties-across.json`, `verdicts.json` and the logs are in `/home/user/fortress-across-run/`. In the ties file the matters stand by name, and what `--rules` found under `rules`.
+
+**Both sides of a tie:** `marks.py --became ID` prints all that is tied to a point, before and after it, with the date, the ID and the words of each. Ties that were judged wrong are left out, and "(not sure)" stands at the half ones and at what hangs on them. In a script:
+
+    M = Marks('annotations'); ties, matters = M.across
+    for word, point, sure in became(M, M.points['2cc66c7a-b33d.4'], ties): ...
+
+**The commands of the run,** with A for `.claude/skills/coordinator/scripts/annotate` and R for this folder. `across.json` has its settings: the folder, eight sessions at once, a limit of 50 dollars over all steps, the judge's too.
 
     python3 $A/across.py $R/across.json --with small=haiku middle=sonnet large=opus
-    cp $R/across-matters.json /tmp/claude-0/s/942566632896/scratchpad/across/matters.json          the grouping that was paid for
+    cp $R/across-matters.json /home/user/fortress-across-run/matters.json          the grouping that was paid for
     python3 $A/across.py $R/across.json --plan                      no session: the matters in order, with the price up to each
-    python3 $A/across.py $R/across.json --read across 80            or: --read across all
-    python3 $A/across.py $R/across.json --rules across              after the last --read
-    python3 $A/across.py $R/across.json --state                     what it has cost
-    python3 $R/across_judge.py $R/across.json across                the judge over all ties: 0.16 cents for each, so some 14 dollars for the small run
+    python3 $A/across.py $R/across.json --read across 1             then --show: one matter to look at
+    python3 $A/across.py $R/across.json --read across 80
     flock /home/user/fortress-transcripts-blinded/.backup.lock python3 $A/across.py $R/across.json --store across /home/user/fortress-transcripts-blinded/workbench
+    python3 $A/across.py $R/across.json --rules across
+    python3 $R/across_judge.py $R/across.json across --matters 'NAME' 'NAME'          the longest ones first
+    python3 $R/across_judge.py $R/across.json across
+    and --store once more, with the verdicts
 
-- **Start `--read` and `--rules` in the background, with a log.** After a stop the same command goes on: every answer is kept. Over the limit no new session starts, and the program says how far it is.
-- **The judge has no limit of its own,** and what it costs counts for the limit of the readings. So it comes after them.
-- **Before the rest, read one matter and look at it:** `--read across 1`, then `--show`. It is part of the 80.
-- **`--store` puts the lens on trial:** git ignores it until its line stands in the workbench's `.gitignore`, and that is the curator's word. It writes the lens whole each time.
+- **To read more matters:** `--read across 'NAME'`, the judge, `--store`. What was read or judged is not asked again. The limit of 50 dollars leaves 14, so for more than some forty matters raise it first. `--rules` was asked once and isn't run again: its ties stay, and more matters only add to them.
+- **After a stop** the same command goes on: every answer is kept.
+- **The settings read the talk up to 25 December, 00:00 UTC,** so that new talk doesn't change a question. For newer talk, change `to`.
+- **`--store` writes the lens whole each time.**
 
-**What a wrong tie would do to a study that builds on it.** The judge's numbers are from the 856 ties of 22 matters.
+**What a wrong tie would do to a study that builds on it.** The shares are in the table above.
 
-| Tie | Of them wrong, half right | What a study would then say |
-|---|---|---|
-| said again | 20 and 146 of 493 | The curator had to say this once more than they did. It spreads: one wrong tie joins two wishes, and both counts become the sum. The half ones are the larger part, a wish that is alike and not the same |
-| took its place | 6 and 42 of 110 | A rule that still holds is gone. This does the most harm, since somebody would leave it out of a brief |
-| not kept | 14 and 40 of 135 | The coordinator broke a promise that it kept, or another one than the study says. From `--rules`: 7 and 39 of 113, mostly a rule so wide that much breaks it |
-| finished | 3 and 19 of 118 | A wish is done that is still open, and nobody looks at it again. So these ties don't enter `--owed` |
+| Tie | What a study would then say |
+|---|---|
+| said again | The curator had to say this once more than they did. It spreads: one wrong tie joins two wishes, and both counts become the sum. The half ones are the larger part, a wish that is alike and not the same |
+| took its place | A rule that still holds is gone. This does the most harm, since somebody would leave it out of a brief |
+| not kept | The coordinator broke a promise that it kept, or another one than the study says. From `--rules` it is mostly a rule so wide that much breaks it |
+| finished | A wish is done that is still open, and nobody looks at it again. So these ties don't enter `--owed` |
 
 And ties are missing: of 19 known breaks the matters showed 15. So from these ties nobody can tell that a thing was said only once, or always kept.
 
@@ -182,7 +215,8 @@ And ties are missing: of 19 known breaks the matters showed 15. So from these ti
 - **The names of the matters** come from one session. Another one would cut them otherwise. I haven't tried how much.
 - **`again` and this pass overlap.** Within a part `again` stays, since this pass leaves such ties out.
 - **New talk.** `--matters` puts new topics to the matters that are there, and `"goes on": true` asks about the new points alone. That costs nearly as much as reading the matter whole, 17 cents where the whole costs 21, since the reader has to look back over all of it. So it pays once a week, or when somebody asks, and not after each compaction.
-- **27 ties in 558 fall away** when they are stored, since the act of their point doesn't tell whether something was finished or not kept. A field of its own would keep them. I left it out, as I was told to use what is there.
+- **34 ties fall away** when they are stored, since the act of their point doesn't tell whether something was finished or not kept. They stand in the ties file.
+- **How sure the judge is,** nobody has measured. A second go over some hundred ties would tell.
 - **Of the queries of `marks.py` only `--became` reads the new lens.** `--owed` could show "said again on …" and "not kept" from it. `--context` could leave out what was replaced, also over the parts.
 - **A point can stand under "what holds" though a tie says that something took its place,** as `fd5cf032-6fd4.12` below. The two come from the same answer, and nobody has them agree.
 - **The grouping of the older topics put the talk about long texts to the clones.** It makes a group of its own there, so it costs a little and disturbs nothing.

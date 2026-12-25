@@ -153,15 +153,16 @@ Only this is not in the lenses: which points `cut` had looked at, and a claim th
     python3 $A/marks.py --offers                  every offer of the coordinator's, and what became of it
     python3 $A/marks.py --unanswered              offers and questions that the curator never reacted to
 
-An example of `--became`, shortened. The curator had approved a wording on 22 December:
+An example of `--became`, shortened:
 
-    python3 $A/marks.py --became 4ff831ca-4d92.1
-    4ff831ca-4d92.1 12-22 12:29 curator, accept: "LGTM." (gloss: The curator approves draft 200 on when the coordinator sends a copy of itself.)
-      12-22 12:29 4ff831ca-4d92.1, THIS POINT: curator, above
-      12-24 12:13 8c4e3ebb-9420.1, took its place: curator, "idea" (gloss: The curator agrees this is the idea and accepts the new skill and hook wording.)
-      what holds on "Sending copies and delegating to protect context", by its reading up to 351de2c7-b911.1: 8c4e3ebb-9420.1
+    python3 $A/marks.py --became 2cc66c7a-b33d.4
+    2cc66c7a-b33d.4 09-27 07:27 coordinator, promise+standing: "From now on I'll give you token counts, not dollars."
+      09-27 07:27 2cc66c7a-b33d.4, THIS POINT: coordinator, above
+      12-24 23:50 30c77626-cc1b.1, shows that it was not kept: curator, "What's up with the dollar prices? You're covering from tokens to make it tangible?"
+      12-24 23:52 402d2ef7-795e.10, took its place: coordinator, "For you, a share of the week is the better number, so I'll give you that."
+      what holds on "Weekly budget, its limits and the reset", by its reading up to 247ea914-cd11.9: 402d2ef7-795e.10
 
-It goes by the marks within a part, and over the parts by the lens `across` (below). As long as that lens isn't there, or no matter with the point's topic was read, the answer has the ties of one part alone, and says so. A reader made the ties over the parts from one sentence on each point, and some are wrong: read both sides before you rest on one.
+It goes by the marks within a part, and over the parts by the lens `across` (below). As long as that lens isn't there, or no matter with the point's topic was read, the answer has the ties of one part alone, and says so. A reader made the ties over the parts from one sentence on each point, and another judged them by the words. The answer leaves out what was judged wrong, and says "(not sure)" at what was judged half right. Read both sides before you rest on one.
 
 The last line of an answer names the talk that no reader has marked yet, with the command that prints it.
 
@@ -171,17 +172,17 @@ Two things close a line of `--owed`: the curator's own word, or a commit on `ori
 
 ## One matter over all parts (on trial)
 
-The marks tie a point to an earlier one only within a part. `across.py` reads all points of one matter in the order in which they were said, and says which one says an earlier one again, takes its place, shows that it was not kept, or finishes it. `ACROSS.md` in `reading-blocks/` has the trial, the price and two matters as they come out. No run over all matters has been made: it needs a review and the curator's go. "Before the run over all matters" in that file has the plan, the commands and what a wrong tie would do.
+The marks tie a point to an earlier one only within a part. `across.py` reads all points of one matter in the order in which they were said, and says which one says an earlier one again, takes its place, shows that it was not kept, or finishes it. The first 80 of 261 matters were read on 25 December 2026, and all their ties judged. The lens `across` holds them, on trial, on this machine only. `ACROSS.md` in `reading-blocks/` has the numbers under "The run of 25 December", with what a wrong tie would do to a study, and the trial before it.
 
-    X=explorations/coordinator/process-engineering/workbench/reading-blocks/across.json       copy it, and give "out" a folder of its own
+    X=explorations/coordinator/process-engineering/workbench/reading-blocks/across.json       the run's settings. For a trial copy it, and give "out" a folder of its own
     python3 $A/across.py $X --with small=haiku middle=sonnet large=opus
     python3 $A/across.py $X --matters                          which topics are one matter. Copy across-matters.json to OUT/matters.json first: then only the new topics are asked about
     python3 $A/across.py $X --plan                             the matters, the most telling first, with the price up to each
-    python3 $A/across.py $X --read across 'NAME OF A MATTER'   one matter: a minute or two, some 36 cents. A number takes so many from the top of the plan
-    python3 $A/across.py $X --rules across                     after that: complaints and admissions that nothing was tied to, against all rules of the curator's
+    python3 $A/across.py $X --read across 'NAME OF A MATTER'   one matter: a minute or two, some 30 cents. A number takes so many from the top of the plan
+    python3 $A/across.py $X --rules across                     after that: complaints and admissions that nothing was tied to, against all rules of the curator's. This was done on 25 December and isn't run again
     python3 $A/across.py $X --show across 'NAME OF A MATTER'   what holds, what was said again and what had been agreed before it, what was not kept, what was replaced
     python3 $A/across.py $X --show across 'NAME OF A MATTER' steps       its way in order of time. "unchecked": what was agreed and never came by the talk. Nobody may be shown that before it has been looked up in git
-    python3 $A/across.py $X --store across DIR                 the ties as a lens of their own, "across", which marks.py --became reads
+    python3 $A/across.py $X --store across DIR                 the ties as a lens of their own, "across", with the verdicts of across_judge.py. marks.py --became reads it
 
 ## How to test a change
 
