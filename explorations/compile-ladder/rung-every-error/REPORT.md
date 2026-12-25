@@ -103,13 +103,14 @@ Programs by hand, on the change: a type of the api whose header is refused still
 
 ## 6. For the skeptic
 
-- **Names are still compared as bare words** in `Refused.spread` and in the code at an error's place. A refused method `get` of an api hides an error whose code calls another type's `get`. The rule has no types to tell them apart. I left it: the error comes at the next compile, as it did before the rung.
+- **Names are still compared as bare words** in `Refused.spread` and in the code at an error's place. A refused method `get` of an api hides an error whose code calls another type's `get`. The rule has no types to tell them apart. I left it: the error comes at the next compile, as it did before the rung. (The skeptic changed this, and what section 1 says of the code at an error's place: `SKEPTIC.md`, "What was wrong, and the repairs".)
 - **What the check dies on is hidden beside any error** (the probe's decision 4). It stays so.
 
 ## 7. Defects found
 
 - `Library/SetClosure.fss` writes `BIG UNION[\T\]` at a `T` without a bound: row NEW-S-1.
-- An error at a string literal gives a place that ends two columns early: row NEW-S-2.
+- An error's place ends before its code does, by two columns at a string literal: row NEW-S-2.
+- An error at an operator application gives the place of one operand: row NEW-S-3.
 
 ## 8. Rule for the skills
 
