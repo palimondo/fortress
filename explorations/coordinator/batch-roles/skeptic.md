@@ -23,7 +23,7 @@ Then run the command under "Your briefing" in your message, read the report, and
 - **Is it the smallest change that does the job, and does it slow anything needlessly?** Such as a search in a loop where one pass would do. A slowdown that correctness needs is no fault.
 - **Has a loud failure become a quiet value?** Name it, and what the specification says of it.
 - **Is the record true?** Open each line that the report cites. The defects found have a home, and a row called CONTESTED is one that no rule settles.
-- **Numbers of the checker count or the distance** that the report gives: from a run after the last edit. If the change edits the compiled checker, run the count once yourself, on the base build and on the rung, by the skill's `compiler.md`, "The checker's time". After a repair of your own run neither again: say in `SKEPTIC.md` that the tables are those of the worker's commit.
+- **Numbers of the checker count or the distance** that the report gives: from a run after the last edit. If the change edits the compiled checker, run the count once yourself, on the base build and on the rung, by the skill's `compiler.md`, "The checker's time". If the worker has timed that pair and the checker has not changed since, its pair stands: time none. After a repair of your own run neither again: say in `SKEPTIC.md` that the tables are those of the worker's commit.
 
 If the rung is a finished patch, see that the branch holds the patch and nothing else unexplained, and spend your time on what its probe did not try. Its own runs stand.
 

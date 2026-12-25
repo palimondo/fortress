@@ -723,6 +723,31 @@ function check(sc, out) {
     const probs = o.threw && /section does not name a paragraph "\*\*Checks left\.\*\*"/.test(o.threw.message) && !o.calls.length ? [] : ['not refused: ' + (o.threw && o.threw.message)]
     say(!probs.length, 'Q3 a finished patch whose section lacks "Checks left": the script refuses to start' + (probs.length ? '\n     ' + probs.join('\n     ') : ''))
   }
+  // ST1 to ST3: finished patches that were merged one on another before the launch (stackedOn): FD stands on FC. Each works
+  // from its own start, and the gather learns the stack, also what of it stays out.
+  {
+    const START = 'a'.repeat(40)
+    const stacked = body.replace("section: '**Wrong today.** FC writes a field.'", "finishedPatch: true, section: 'The patch 1-code.patch of explorations/fixture/REPORT.md. **Checks left.** None.'")
+      .replace('landsOnlyWith: ["FA"], finishedPatch: true,', "finishedPatch: true, stackedOn: { start: '" + START + "', rungs: ['FC'] },")
+    const raw = (o, l) => (o.calls.find(c => c.label === l) || { raw: '' }).raw
+    const k1 = await run({ name: 'ST1', over: {} }, null, null, stacked)
+    const probs = []
+    for (const l of ['rung:FD', 'skeptic:FD']) if (raw(k1, l).indexOf('BASE=' + START + ' ') < 0 || raw(k1, l).indexOf('## What your tree holds already') < 0) probs.push(l + ' does not start at its own commit')
+    for (const l of ['rung:FC', 'skeptic:FC', 'gather', 'record', 'gate']) if (raw(k1, l).indexOf('BASE=BASE ') < 0) probs.push(l + ' does not have the batch\'s base')
+    if (raw(k1, 'gather').indexOf('- FC, wip/rung-fixture-state, starts at BASE\n- FD, wip/rung-fixture-tied, starts at ' + START + '\n') < 0) probs.push('the gather is not told the stack')
+    if (!k1.result || !k1.result.landed) probs.push('did not land')
+    say(!probs.length, 'ST1 a stack of finished patches: each rung works from its own start, and the gather is told the stack' + (probs.length ? '\n     ' + probs.join('\n     ') : ''))
+    const k2 = await run({ name: 'ST2', over: { 'skeptic:FC': skeptic({ verdict: 'refused', refusalReason: 'stub' }), 'judge:FC': judge('drop') } }, null, null, stacked)
+    const st = Object.fromEntries((k2.result && k2.result.rungs || []).map(r => [r.rung, r.state]))
+    say(st.FC === 'dropped' && st.FD === 'approved' && raw(k2, 'gather').indexOf('- FC, wip/rung-fixture-state, starts at BASE: NOT APPROVED, it stays out') >= 0 && k2.result.landed,
+      'ST2 a piece of the stack is dropped: the one above it lands without it, and the gather is told: ' + JSON.stringify(st))
+    const refused = []
+    for (const [why, text] of [['a rung that stands after it', stacked.replace("rungs: ['FC']", "rungs: ['FD']")], ['no full hash', stacked.replace(START, 'abc1234')], ['a rung without a finished patch', stacked.replace("rungs: ['FC']", "rungs: ['FA']")]]) {
+      const o = await run({ name: 'ST3', over: {} }, null, null, text)
+      if (!o.threw || !/rung FD: stackedOn is for a finished patch/.test(o.threw.message) || o.calls.length) refused.push(why)
+    }
+    say(!refused.length, 'ST3 a stack that names a later rung, no full hash or a rung without a patch: the script refuses to start' + (refused.length ? '; not refused: ' + refused.join('; ') : ''))
+  }
   // A18: the run stopped in the commit stage and resumed from its journal.
   {
     const sc = { name: 'A18', over: {}, killAt: 'commit' }

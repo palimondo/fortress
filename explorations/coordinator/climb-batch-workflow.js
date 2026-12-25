@@ -976,6 +976,11 @@ RUNGS.forEach(r => {
   const lacks = [['the patch files', /\.patch\b/], ['the probe\'s REPORT.md', /REPORT\.md/], ['a paragraph "**Checks left.**", the checks that the probe did not run, or that there are none', /\*\*Checks left\.\*\*/]].filter(([, form]) => !form.test(r.section)).map(([what]) => what)
   if (r.finishedPatch && lacks.length) throw new Error('rung ' + r.id + ': its worker applies a finished patch (batch-roles/rung-patch.md), and its section does not name ' + lacks.join('; nor '))
   if (!Array.isArray(r.reasons) || r.reasons.length !== r.briefing.length) throw new Error('rung ' + r.id + ': reasons holds one line per briefing key, in order')
+  // stackedOn: { start, rungs }, for finished patches that were merged one on another before the launch. The rung's branch
+  // starts at the commit start, the base with the patches of the rungs named, which stand before it in the manifest.
+  const s = r.stackedOn, at = RUNGS.indexOf(r)
+  if (s !== undefined && !(s && /^[0-9a-f]{40}$/.test(s.start) && r.finishedPatch && Array.isArray(s.rungs) && s.rungs.length && s.rungs.every(id => RUNGS.slice(0, at).some(o => o.id === id && o.finishedPatch))))
+    throw new Error('rung ' + r.id + ': stackedOn is for a finished patch, and holds start, a full hash, and rungs, the finished patches beneath it, each before it in the manifest')
 })
 const keysOf = (r, field) => Array.isArray(r[field]) ? r[field] : []
 const lookupCommand = (keys) => ['    ' + LOOKUP_TOOL + ' \\'].concat(keys.map((q, i) => '        "' + q + '"' + (i < keys.length - 1 ? ' \\' : ''))).join('\n')
@@ -1032,12 +1037,15 @@ RUNGS.length + ' rungs:',
   ].join('\n')
 }
 
-const rungValues = (rung) => ({ RUNG: rung.id, SLUG: rung.slug, WORKTREE: rung.path, BRANCH: rung.branch })
+// A stacked rung's BASE is its own start, so that its tree begins there and its change is what stands after it.
+const rungValues = (rung) => Object.assign({ RUNG: rung.id, SLUG: rung.slug, WORKTREE: rung.path, BRANCH: rung.branch }, rung.stackedOn ? { BASE: rung.stackedOn.start } : {})
 const sectionPart = (rung) => ['The section of the batch\'s record: ' + rung.id + ', ' + (rung.title || rung.slug), rung.section]
 const pointsPart = (rung) => ['The rung\'s points to report', (rung.pointsToReport || []).map(p => '- ' + p).join('\n') || 'None is named.']
 // A rung tied to another: only the landing is.
 const tiedPart = (rung) => (rung.landsOnlyWith || []).length > 0 && ['It lands only with ' + rung.landsOnlyWith.join(' and '),
   'Only the landing is tied: the base lacks that change, so this rung builds and passes without it. What only both together can show goes into its report, as a program for the merged tree.']
+const stackPart = (rung) => rung.stackedOn && ['What your tree holds already',
+  'The finished patches of this batch were merged one on another before the launch. Your branch starts at ' + rung.stackedOn.start + ', and $BASE is that commit here: the batch\'s base with the patches of ' + rung.stackedOn.rungs.join(', ') + ' beneath yours. They are other rungs\' work. The build that the seed copies is the base\'s, without them.']
 const briefingPart = (rung, field) => ['Your briefing', 'Run this in ' + rung.path + ' and read all that it prints:\n\n' + lookupCommand(rung[field])
   + (field === 'briefing' ? '\n\nWhy each entry is there:\n\n' + rung.briefing.map((k, i) => '- ' + k + ': ' + rung.reasons[i]).join('\n') : '')]
 
@@ -1049,10 +1057,10 @@ function rungBrief(rung, round) {
   return brief('rung worker for ' + rung.id, ['rung.md', patch ? 'rung-patch.md' : 'rung-new.md'], rungValues(rung), [
     round && ['What you are called for', call + ' The ruling:\n\n' + json(round.decision)],
     rung.testIsStage && ['Its test is a stage', 'This rung\'s test is the checker count or the distance, and no program can show its goal yet: the stage\'s table is the test, the landed one before and yours after.'],
-    briefingPart(rung, round && round.kind !== 'stop' ? 'checks' : 'briefing'), sectionPart(rung), tiedPart(rung), pointsPart(rung)])
+    briefingPart(rung, round && round.kind !== 'stop' ? 'checks' : 'briefing'), stackPart(rung), sectionPart(rung), tiedPart(rung), pointsPart(rung)])
 }
 const skepticBrief = (rung, worker) => brief('skeptic for ' + rung.id, ['skeptic.md'], rungValues(rung), [
-  briefingPart(rung, 'checks'), sectionPart(rung), tiedPart(rung), pointsPart(rung), ['What the worker returned', 'Its own account, a claim and no evidence:\n\n' + json(worker)]])
+  briefingPart(rung, 'checks'), stackPart(rung), sectionPart(rung), tiedPart(rung), pointsPart(rung), ['What the worker returned', 'Its own account, a claim and no evidence:\n\n' + json(worker)]])
 
 const JUDGE_CALLS = {
   contested: ['Contested repairs: rule on each of these.', (worker, verdict) => ({ contested: verdict.contested || [], workerDecisions: (worker && worker.decisions) || [] })],
@@ -1060,7 +1068,7 @@ const JUDGE_CALLS = {
   stop: ['A stop: is the step one that cannot be undone, or one against a decision on record?', (worker) => ({ stopReason: worker.stopReason, decisions: worker.decisions, summary: worker.summary })],
 }
 const judgeRungBrief = (kind, rung, worker, verdict) => brief('judge of rung ' + rung.id, ['judge-rung.md'], rungValues(rung), [
-  ['Your question', JUDGE_CALLS[kind][0] + '\n\n' + json(JUDGE_CALLS[kind][1](worker, verdict))], briefingPart(rung, 'checks'), sectionPart(rung)])
+  ['Your question', JUDGE_CALLS[kind][0] + '\n\n' + json(JUDGE_CALLS[kind][1](worker, verdict))], briefingPart(rung, 'checks'), stackPart(rung), sectionPart(rung)])
 // kind: 'review'; 'gate' for the first red gate of the batch, and 'gate2', 'gate3' for the one after each repair that such a
 // ruling ordered. red: the gate's red lines that the judge has to rule on, by their numbers. before: the repairs that ran on
 // the merged tree until now, by their labels.
@@ -1077,8 +1085,12 @@ const approvedPart = (approved) => ['The approved rungs', json(approved.map(r =>
     skepticFixes: ((r.verdict && r.verdict.fixes) || []).map(f => f && (f.commit + ' ' + f.kind + ': ' + f.finding)),
     rulings: (r.judge && r.judge.rulings) || [], leftForGather: (r.verdict && r.verdict.leftForGather) || [],
     pointsReached: [].concat((r.worker && r.worker.pointsReached) || [], (r.verdict && r.verdict.pointsReached) || []) })))]
+// The stack as the launch had it, with those of its rungs that were not approved, for the gather alone.
+const stackOf = (approved) => RUNGS.filter(m => m.stackedOn || RUNGS.some(o => o.stackedOn && o.stackedOn.rungs.includes(m.id)))
+  .map(m => m.id + ', ' + m.branch + ', starts at ' + (m.stackedOn ? m.stackedOn.start : BASE) + (approved.some(r => r.rung === m.id) ? '' : ': NOT APPROVED, it stays out'))
 const gatherBrief = (approved) => brief('gather', ['main-tree.md', 'gather.md'], {}, [
-  ['Rungs that land only with others', landsAfterText(approved) + '.'], approvedPart(approved)])
+  ['Rungs that land only with others', landsAfterText(approved) + '.'],
+  stackOf(approved).length > 0 && ['The stack', stackOf(approved).map(x => '- ' + x).join('\n')], approvedPart(approved)])
 // The record is written while the gate runs, since no step of it reads one of its files (the study, section 8.2). What
 // keeps the two apart: the writer changes nothing that the gate reads, one agent at a time commits beside the gate (the
 // writer, then the review, then its judge), and the review starts from the finished record.
