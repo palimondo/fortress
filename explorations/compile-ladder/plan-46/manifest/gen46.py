@@ -1,24 +1,22 @@
-# Writes the MANIFEST block of climb batch 45 for explorations/coordinator/climb-batch-workflow.js from the record,
-# explorations/coordinator/CLIMB-BATCH-46.md (section 2: the table and the run's intro; section 4: each rung's section,
-# its code spans' backticks dropped), and lists46.py (blurbs, briefings, the fields of a finished patch, and which rungs
-# the flags choose). check46.js checks the block and splices it. Made from plan-44/manifest/gen44.py. This is run 2, whose
-# rungs are the table's "run 2" ones and those that --with adds, less those that --without takes out.
-# Its finished patches are a stack, which stack46.py makes first, by the same flags. From tmp/stack46.json each rung gets its
-# start and the pieces beneath it (stackedOn), and the record's texts the commits that they name in braces: {commit E},
-# {start J}, {last}, {without E}, and {stack} for the list of all.
-#   python3 -B gen46.py [--with K] [--without M,A] [--open]    writes $OUT46/manifest46.js ($OUT46 is tmp/ by default)
-# An open place of the record stands between two @@ signs. One in the run's intro or in a section of the run stops this
-# script, but with --open, which is for a trial of the block: it tells them and goes on, and check46.js splices no such block.
+# Writes the MANIFEST block of climb batch 46 for explorations/coordinator/climb-batch-workflow.js from the record,
+# explorations/coordinator/CLIMB-BATCH-46.md (section 2: the table and the text for every agent; section 4: each rung's
+# section, its code spans' backticks dropped), and lists46.py (blurbs, briefings, and which rungs the flags choose).
+# check46.js checks the block and splices it. Made from plan-45/manifest/gen45.py.
+# All rungs are finished patches that stand one on another, and stack46.py makes the stack first, by the same flags. From
+# tmp/stack46.json each rung gets its start and the pieces beneath it (stackedOn), and the record's texts the commits that
+# they name in braces: {commit E}, {start J}, {last}, and {stack} for the list of all.
+#   python3 -B gen46.py [--only E,J,P] [--without F] [--open]    writes $OUT46/manifest46.js ($OUT46 is tmp/ by default)
+# An open place of the record stands between two @@ signs. One in the text for every agent or in a section of the run stops
+# this script, but with --open, for a trial of the block: it tells them and goes on, and check46.js splices no such block.
 import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from lists46 import R, WHEN, CHECK, chosen
+from lists46 import R, CHECK, chosen
 ROOT = os.environ.get('FORTRESS_HOME') or os.path.abspath(os.path.join(HERE, '../../../..'))
 argv = sys.argv[1:]
 OPEN = '--open' in argv
 IDS = chosen(argv)
-BATCH = '45b'
-RUN = '2'
+BATCH = '46'
 RECORD = 'explorations/coordinator/CLIMB-BATCH-46.md'
 LISTS = 'explorations/compile-ladder/plan-46/manifest/lists46.py'
 rec = open(os.path.join(ROOT, RECORD), encoding='utf-8').read()
@@ -33,14 +31,14 @@ def named(where, m):
     kind, r = m.group(1), m.group(2)
     if kind == 'stack':
         return ', '.join('%s %s' % (x, v['commit']) for x, v in stack['rungs'].items())
-    c = stack['last'] if kind == 'last' else stack['without'].get(r) if kind == 'without' else stack['rungs'].get(r, {}).get(kind)
-    if c is None and kind != 'without':
+    c = stack['last'] if kind == 'last' else stack['rungs'].get(r, {}).get(kind)
+    if c is None:
         wrong.append('%s: %s names no commit of the stack' % (where, m.group(0)))
-    return c or '@@' + m.group(0)[1:-1] + ': stack46.tsv holds no such line yet@@'
+    return c or m.group(0)
 
 
 def plain(where, t):
-    t = re.sub(r'\{(stack|commit|start|last|without)(?: ([A-Z]))?\}', lambda m: named(where, m), t.replace('`', ''))
+    t = re.sub(r'\{(stack|commit|start|last)(?: ([A-Z]))?\}', lambda m: named(where, m), t.replace('`', ''))
     wrong.extend('%s: not ASCII: %r' % (where, t[max(0, i - 30):i + 10]) for i, c in enumerate(t) if ord(c) > 127)
     if t.count('@@') % 2:
         wrong.append('%s: an @@ sign without its second' % where)
@@ -49,10 +47,10 @@ def plain(where, t):
 
 
 table = {}
-for m in re.finditer(r'^\| (run 1|run 2|reserve) \| ([A-Z]) \| `([a-z0-9-]+)` \| (.*?) \| ([0-9]) \| ([0-9]+) \|$', rec, flags=re.M):
-    table[m.group(2)] = dict(when=m.group(1), slug=m.group(3), title=m.group(4).replace('`', ''), phase=m.group(5), minutes=int(m.group(6)))
-if list(table) != list(R) or any(table[r]['when'] != WHEN[r] for r in R):
-    sys.exit('the table of the record and lists46.py name other rungs, or in another order: %s, %s' % (list(table), list(R)))
+for m in re.finditer(r'^\| ([A-Z]) \| `([a-z0-9-]+)` \| (.*?) \| ([0-9]) \| ([0-9]+) \|$', rec, flags=re.M):
+    table[m.group(1)] = dict(slug=m.group(2), title=m.group(3).replace('`', ''), phase=m.group(4), minutes=int(m.group(5)))
+if list(table) != list(R) or any(table[r]['title'] != R[r]['title'] for r in R):
+    sys.exit('the table of the record and lists46.py name other rungs or titles, or in another order: %s, %s' % (list(table), list(R)))
 s3 = rec[rec.index('\n## 4. The rungs\n') + 5:]
 s3 = s3[:s3.index('\n## ')] if '\n## ' in s3 else s3
 heads = list(re.finditer(r'^### ([A-Z])\. (.*)$', s3, flags=re.M))
@@ -79,7 +77,7 @@ for i, h in enumerate(heads):
         wrong.append('%s: a finished patch, and its section lacks the patches, the REPORT.md or **Checks left.**' % r)
     if any(o not in IDS for o in R[r].get('lands_only_with', [])):
         wrong.append('%s: lands only with a rung that is not in this run' % r)
-i = rec.index('\n### What every agent of run %s reads first\n' % RUN)
+i = rec.index('\n### What every agent reads first\n')
 intro = plain('the intro', rec[rec.index('\n', i + 1):rec.index('\n### ', i + 5)].strip())
 print('open places: %d' % len(places))
 for p in places:

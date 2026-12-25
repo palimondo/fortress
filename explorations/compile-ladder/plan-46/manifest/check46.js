@@ -1,20 +1,20 @@
-// Checks the MANIFEST block that gen46.py wrote for climb batch 45's run 2 in a scratch copy of the workflow script, and with
+// Checks the MANIFEST block that gen46.py wrote for climb batch 46 in a scratch copy of the workflow script, and with
 // --write splices it into explorations/coordinator/climb-batch-workflow.js, with the run's name and its line for the
 // curator in the script's meta. The app titles every run's card by the script's file name, so that line, CARD below, is
 // where the curator sees which batch runs. gen46.py asserts the record's form, lists46.py the keys, and this file what
 // only the spliced script shows: every line outside the block, the name and the line for the curator unchanged, the script
 // parsed as the harness parses it, the script's own load checks passed, each rung's fields against lists46.py, the text
 // rules of the briefs, the batch's folder new, and the record, the lists and each path that a section names on disk. Then
-// tools/workflow-scenarios.js runs on the copy. Made from plan-44/manifest/check44.js.
-//   node check46.js [--with K] [--without M,A] [--open] [--write]     the flags that stack46.py and gen46.py had
+// tools/workflow-scenarios.js runs on the copy. Made from plan-45/manifest/check45.js.
+//   node check46.js [--only E,J,P] [--without F] [--open] [--write]     the flags that stack46.py and gen46.py had
 // --open lets an open place (@@) and a path that is not there yet pass, and tells them. It splices nothing.
 const fs = require('fs'), cp = require('child_process'), path = require('path')
 const ROOT = process.env.FORTRESS_HOME || path.resolve(__dirname, '../../../..')
 const OUT = process.env.OUT46 || path.join(ROOT, 'tmp')
 const SRC = path.join(ROOT, 'explorations/coordinator/climb-batch-workflow.js')
 const argv = process.argv.slice(2), OPEN = argv.includes('--open')
-const BATCH = '45b'
-const CARD = 'Climb batch 45, run 2 of 2: the compiler decides in one place what it decided in many, by finished patches'
+const BATCH = '46'
+const CARD = 'Climb batch 46: ten finished pieces, so that the compiler decides each thing in one place, shows all errors at once, and runs some thirty programs more'
 const block = fs.readFileSync(path.join(OUT, 'manifest' + BATCH + '.js'), 'utf8')
 const orig = fs.readFileSync(SRC, 'utf8')
 let bad = 0
@@ -59,6 +59,9 @@ if (r) {
   say(!wrong.length, 'no text holds a character outside ASCII, a backtick, a path of the skills or a name' + wrong.map(([i, t]) => ' | ' + i + ': ' + t.slice(0, 80)).join(''))
   const open = texts.reduce((n, [, t]) => n + (t.match(/@@/g) || []).length / 2, 0)
   say(!open || OPEN, open ? open + ' open places (@@)' : 'no open place')
+  const before = path.join(ROOT, 'explorations/compile-ladder/plan-46/before-the-launch.md')
+  const owed = fs.existsSync(before) ? (fs.readFileSync(before, 'utf8').replace(/<!--[^]*?-->/, '').match(/@@/g) || []).length / 2 : 1
+  say(!owed || OPEN, 'before-the-launch.md: ' + (owed ? owed + ' open places' : 'filled'))
   const files = [...new Set(texts.flatMap(([, t]) => t.match(/explorations\/[A-Za-z0-9_.\/-]*[A-Za-z0-9_\/-]/g) || []))]
   const gone = files.filter(f => !fs.existsSync(path.join(ROOT, f)))
   say(!gone.length || OPEN, files.length + ' paths under explorations/ that the texts name, ' + (gone.length ? 'not on disk: ' + gone.join(', ') : 'all on disk'))
