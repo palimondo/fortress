@@ -163,8 +163,8 @@ One, which the probe's report does not have: `Specification/fortress/preamble.te
 Each has its row or a draft in `record.md`:
 
 - R-1695 (narrower), R-1086, R-1724, R-1792 (each with a new claim), and notes on R-1257, R-1264 and R-1389.
-- New and open: a hidden method replaced by another component's (NEW-M-1), a varargs method with fewer parameters (NEW-M-2), walk's refusal at an instance (NEW-M-3), and three of the four expected failures (NEW-M-6, NEW-M-7, NEW-M-9). The fourth, NEW-M-8, is mended by the skeptic, who found NEW-M-10 to NEW-M-17.
-- New and closed at once: NEW-M-4 and NEW-M-5.
+- New and open: a hidden method replaced by another component's (R-1809), a varargs method with fewer parameters (R-1810), walk's refusal at an instance (R-1811), and three of the four expected failures (R-1814, R-1815, R-1817). The fourth, R-1816, is mended by the skeptic, who found R-1818 to R-1825.
+- New and closed at once: R-1812 and R-1813.
 - `evidence/WhereBoundRepeated.fss`: where an object declares its trait's generic method again with a narrower `where` bound, both paths run the object's for each argument, in silence. R-1389 has it.
 - Draft 1 of the probe's report needs no row: `GenericMethodNarrowedSameParameterName` holds it.
 

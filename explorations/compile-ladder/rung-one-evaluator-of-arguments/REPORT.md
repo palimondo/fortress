@@ -146,12 +146,12 @@ The rest that goes is the revival's: `evalVarargsArgs` (now `evalVarargs`), `pus
 
 | Defect | Where it is recorded |
 |---|---|
-| A function expression without a declared result whose body is a pair with a throw dies where its closure is made; walk runs it | `NEW-A-1`, `compiler_tests/XXXThrowInFunctionResultTuple` |
+| A function expression without a declared result whose body is a pair with a throw dies where its closure is made; walk runs it | `R-1826`, `compiler_tests/XXXThrowInFunctionResultTuple` |
 | An overloaded name in a tuple at the end of a block or a branch dies at run time; walk runs it | rung C closes it (`OverloadedFnValueInBranch`); `NEW-A-2` if C does not land. `explorations/perf-probes/one-evaluator/NameInBlockTuple.fss` dies on this tree |
 | `<\|[\(ZZ32, ZZ32)\] pr \|>`, a list of one pair, is refused by the checker; walk makes a list of one | R-1331 |
 | A spread argument is dropped by the checker, so the evaluator's refusal of one is never reached | R-1085 |
 
-The skeptic's finds are in `record.md`, `NEW-A-3`, `NEW-A-4` and the route for R-559.
+The skeptic's finds are in `record.md`, `R-1827`, `R-1310` and the route for R-559.
 
 No fault of a piece beneath this one came to light.
 

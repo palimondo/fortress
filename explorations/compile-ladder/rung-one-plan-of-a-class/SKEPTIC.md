@@ -16,7 +16,7 @@ Judged: `6722090a33`, the worker's head. The base build is climb batch 45's, `/h
 - a trait, a subtrait and an object in three components; methods, getters, setters, operators and generic methods that no api declares;
 - on the one library, `Equality`, a generator of the program's own and `StandardTotalOrder`.
 
-**By a generator,** `gen.py` of `plan-46/hierarchies` with two more kinds, `evidence/hierarchies.py`: `cond`, where the extends entries have conditions, and `hid`, where the traits stand in a component whose api declares none of the methods, and the objects in another. On the worker's code 21 of the 22 programs of `hid` that compile answered right, and one stopped the compiler (F4, F2). With the repairs every program that compiles answers right: 153 of `cond`, 360 of `hid`, and 44 of the generator's own kind of three components with generic methods. The others are refused by the checker for an ambiguous call or an invalid overloading, or overflow its stack (NEW-M-17).
+**By a generator,** `gen.py` of `plan-46/hierarchies` with two more kinds, `evidence/hierarchies.py`: `cond`, where the extends entries have conditions, and `hid`, where the traits stand in a component whose api declares none of the methods, and the objects in another. On the worker's code 21 of the 22 programs of `hid` that compile answered right, and one stopped the compiler (F4, F2). With the repairs every program that compiles answers right: 153 of `cond`, 360 of `hid`, and 44 of the generator's own kind of three components with generic methods. The others are refused by the checker for an ambiguous call or an invalid overloading, or overflow its stack (R-1825).
 
 **By reading,** the change whole: `ClassPlan`, the new code of `CodeGen`, `OverloadSet`, `Instantiater`, `CodeGenClassWriter`, and the change of `STypesUtil`.
 
@@ -59,17 +59,17 @@ Test: `compiler_tests/MethodBesideOneTakingItsTrait`, red on the worker's code a
 
 ### F4. An object of another component runs the wider of two unexported methods (`873790aa55`)
 
-The report has this as open, NEW-M-8, for an object that lists a trait of its own first. It is wider: an object that lists only the library's own traits, `extends { Top, Middle }` with `Middle` below `Top`, or `{ Side, Middle }`, ran `Top`'s in silence. The generator showed it (`hid`, seed 22). The JVM takes the method of the object's superclass before an interface's more specific default method.
+The report has this as open, R-1816, for an object that lists a trait of its own first. It is wider: an object that lists only the library's own traits, `extends { Top, Middle }` with `Middle` below `Top`, or `{ Side, Middle }`, ran `Top`'s in silence. The generator showed it (`hid`, seed 22). The JVM takes the method of the object's superclass before an interface's more specific default method.
 
 The cause can go: the interface beside a trait's gives each such method to every value, so the trait's class need not hold it (`ClassPlan.classEntries`). An object of the traits' own component writes each itself, since there two interfaces can answer one slot, and its component knows which is right. In both libraries 103 methods leave the traits' classes, 129 join the objects', and no code changes (`SameMethods`).
 
-*What is left is loud.* Two traits that each narrow such a method, both had by an object of another component, end the call: `IncompatibleClassChangeError: Conflicting default methods`, where the worker's code and the base's ran the first trait's choice in silence. `XXXUnexportedMethodsOfTwoTraits` holds it (NEW-M-12).
+*What is left is loud.* Two traits that each narrow such a method, both had by an object of another component, end the call: `IncompatibleClassChangeError: Conflicting default methods`, where the worker's code and the base's ran the first trait's choice in silence. `XXXUnexportedMethodsOfTwoTraits` holds it (R-1820).
 
 Test: `XXXUnexportedMethodBesideSupertrait` is `UnexportedMethodBesideSupertrait` now, with four more objects; red on the worker's code, `FAIL:  Top =/= Middle; listed later, a string`.
 
 ### F5. The record
 
-The lines for F-490, the two new facts of the plan and of unexported methods, NEW-M-8, and the report's two points are corrected to the code as it stands. New rows NEW-M-10 to NEW-M-17.
+The lines for F-490, the two new facts of the plan and of unexported methods, R-1816, and the report's two points are corrected to the code as it stands. New rows R-1818 to R-1825.
 
 ## Older defects, each with a row and an expected failure (`63e251bac6`)
 
@@ -77,13 +77,13 @@ All five are on the base's code too.
 
 | row | what | expected failure |
 |---|---|---|
-| NEW-M-13 | a dispatch does not test a condition of a method's `where` clause on the type's own static parameter | `XXXMethodConditionInDispatch` |
-| NEW-M-14 | a functional method that an operator parameter names, declared again by a subtrait: the call dies | `XXXOperatorParameterMethodRedeclared` |
-| NEW-M-15 | the run-time type of an object below two traits with operator parameters lacks the upper one's static arguments | `XXXRunTimeTypeThroughOperatorTrait` |
-| NEW-M-16 | two generic methods whose bounds name their trait's static parameter stop the compiler | `XXXGenericMethodBoundedByItsTraitParameter` |
-| NEW-M-17 | a condition `S extends T` where both are one argument overflows the checker's stack | `XXXConditionBetweenOneArgument` |
+| R-1821 | a dispatch does not test a condition of a method's `where` clause on the type's own static parameter | `XXXMethodConditionInDispatch` |
+| R-1822 | a functional method that an operator parameter names, declared again by a subtrait: the call dies | `XXXOperatorParameterMethodRedeclared` |
+| R-1823 | the run-time type of an object below two traits with operator parameters lacks the upper one's static arguments | `XXXRunTimeTypeThroughOperatorTrait` |
+| R-1824 | two generic methods whose bounds name their trait's static parameter stop the compiler | `XXXGenericMethodBoundedByItsTraitParameter` |
+| R-1825 | a condition `S extends T` where both are one argument overflows the checker's stack | `XXXConditionBetweenOneArgument` |
 
-NEW-M-13 changes sides with the patch in one case. Where the object lists the trait later, the base had no dispatch: it ran the wide method always, right where the condition fails and wrong where it holds. Now it is as with the trait listed first: right where it holds, wrong where it fails. Walk does the same. A condition in dispatch is a design of its own, Step 4 of `reviews/size-conditions-design-2026-12-18.md`.
+R-1821 changes sides with the patch in one case. Where the object lists the trait later, the base had no dispatch: it ran the wide method always, right where the condition fails and wrong where it holds. Now it is as with the trait listed first: right where it holds, wrong where it fails. Walk does the same. A condition in dispatch is a design of its own, Step 4 of `reviews/size-conditions-design-2026-12-18.md`.
 
 Seen and known: a narrower method with two parameters beside one that takes the pair at an instance (R-1310); a conditional supertrait read as holding at every instance (R-774); a `for` body at `()` (R-339).
 

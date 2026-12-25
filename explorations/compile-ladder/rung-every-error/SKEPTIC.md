@@ -62,7 +62,7 @@ Each test was seen to fail first, on the worker's code, or on the base's for the
 
 **Has a loud failure become a quiet value?** Repair 5.
 
-**Is the record true?** `record.md` is corrected: F-42 has the rules as they are now, R-1298 and R-1671 are closed, the line of `INDEX.md` on the count's tool is false after this rung and has its new text, and NEW-S-2 claimed too little. A place ends early at every name and call, not only at a string literal. NEW-S-3 is new: an operator application gives the place of one operand.
+**Is the record true?** `record.md` is corrected: F-42 has the rules as they are now, R-1298 and R-1671 are closed, the line of `INDEX.md` on the count's tool is false after this rung and has its new text, and R-1833 claimed too little. A place ends early at every name and call, not only at a string literal. R-1834 is new: an operator application gives the place of one operand.
 
 **Numbers of the count and the distance.** None were taken again: those of the probe and of the gate before the launch stand for the worker's commit. My repairs change what they count only where there is an error.
 

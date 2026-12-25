@@ -108,9 +108,9 @@ Programs by hand, on the change: a type of the api whose header is refused still
 
 ## 7. Defects found
 
-- `Library/SetClosure.fss` writes `BIG UNION[\T\]` at a `T` without a bound: row NEW-S-1.
-- An error's place ends before its code does, by two columns at a string literal: row NEW-S-2.
-- An error at an operator application gives the place of one operand: row NEW-S-3.
+- `Library/SetClosure.fss` writes `BIG UNION[\T\]` at a `T` without a bound: row R-1832.
+- An error's place ends before its code does, by two columns at a string literal: row R-1833.
+- An error at an operator application gives the place of one operand: row R-1834.
 
 ## 8. Rule for the skills
 

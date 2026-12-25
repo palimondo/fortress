@@ -54,8 +54,8 @@ No repair is contested: the worker argued for none of the behaviour that changed
 
 Both fail on the base, on this branch and on the stack. Each has an expected failure. The first was also seen red, with both parameters at one arrow type.
 
-- **`NEW-A-3`**, `compiler_tests/XXXVariableBelowVariableAtArrow`: a value of one type parameter where another, its bound, is wanted dies at an arrow or a tuple instance: `ClassCastException` on the base and the stack, `IncompatibleClassChangeError` here. The class loader turns the template's `CHECKCAST` of a variable into one of the instance's interface, not into a `castTo`. Not repaired: it changes each cast to a type variable in both libraries, and the section leaves the rule for the cast to C.
-- **`NEW-A-4`**, `compiler_tests/XXXPairAtAnyTwoParameters`: a call at `Any` whose value is a pair runs `taken(x: Any)` in silence, beside `taken(x: Any, y: Any)`. A varargs parameter reads such a value as one too.
+- **`R-1827`**, `compiler_tests/XXXVariableBelowVariableAtArrow`: a value of one type parameter where another, its bound, is wanted dies at an arrow or a tuple instance: `ClassCastException` on the base and the stack, `IncompatibleClassChangeError` here. The class loader turns the template's `CHECKCAST` of a variable into one of the instance's interface, not into a `castTo`. Not repaired: it changes each cast to a type variable in both libraries, and the section leaves the rule for the cast to C.
+- **`R-1310`**, `compiler_tests/XXXPairAtAnyTwoParameters`: a call at `Any` whose value is a pair runs `taken(x: Any)` in silence, beside `taken(x: Any, y: Any)`. A varargs parameter reads such a value as one too.
 - **R-559, one more route**: a tuple with an overloaded name that no arrow type receives, `keep(ov, 3)` for `keep(x: Any)`, dies in the run. `record.md` has the sentence for the line that rungs R and C give.
 
 Known already: `"a " x` for `x: Any` stops the compile with no message and exit 0 (R-1671); `dis("s")` beside a varargs declaration (R-1507); a `try` as a second operand that does not fork (R-526, closed by C).

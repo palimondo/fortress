@@ -69,7 +69,7 @@ The class check over the caches folder with my programs in it showed what no run
 
 ## 5. Found, on the base too
 
-- **A block of more than about 175 local variables crashes both paths**, `StringIndexOutOfBoundsException` in `Printer.indent`. `NEW-E-3`, `tests/XXXManyLocalVariables`: an expected failure as it is, red with a hundred variables. Not mended: it is the writer of every cached tree, and nothing of this rung.
+- **A block of more than about 175 local variables crashes both paths**, `StringIndexOutOfBoundsException` in `Printer.indent`. `R-1802`, `tests/XXXManyLocalVariables`: an expected failure as it is, red with a hundred variables. Not mended: it is the writer of every cached tree, and nothing of this rung.
 - **An object that declares a functional method of a name of which its trait has two, one with self first and one with self second**, dies when its class loads: `StackOverflowError` on the base, `VerifyError` here. Rung M's tree prints PASS, so it needs a row only if M does not land.
 
 ## 6. For the gather

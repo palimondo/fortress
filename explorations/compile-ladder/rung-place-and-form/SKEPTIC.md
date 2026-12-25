@@ -23,7 +23,7 @@ arrowArm[\T\](x: T): Any = takes[\T\](idd[\T\](x), mk(5))      mk(k: ZZ32): Any 
 
 ### 2. An overloaded function's name in a pair, as the value of an exit
 
-The patch repairs such a name at the end of a block, a branch, a clause and a `try` (NEW-C-3). A `label` block's value can also come from an `exit`, and `forExit` compiled that value at `Wanted.ANY`. So `label out if a > 1 then exit out with (h, a) end; (h, 10) end out` still died, "Unable to read serialized data for Intersection".
+The patch repairs such a name at the end of a block, a branch, a clause and a `try` (R-1837). A `label` block's value can also come from an `exit`, and `forExit` compiled that value at `Wanted.ANY`. So `label out if a > 1 then exit out with (h, a) end; (h, 10) end out` still died, "Unable to read serialized data for Intersection".
 
 **Repair,** `b20b30df7a`: what is wanted of a label block is kept by its name (`CodeGen.labels`), and each exit's value is made so, from a loop's body, a function expression, a local function and a task as well. Such a class gets the static parameters of the type wanted, as in finding 1 (`getFreeVars`).
 
@@ -37,9 +37,9 @@ The patch repairs such a name at the end of a block, a branch, a clause and a `t
 
 Each is on the base build too, has a test and, in `record.md`, a row.
 
-- **NEW-C-9:** an `if` of numerals runs the declaration over `Any` beside a generic one that a numeral alone runs, with no error. `compiler_tests/XXXNumeralJoinBesideGenericCompiled`.
-- **NEW-C-7:** the checker refuses `(s, n) := if … then (Square, k) else (Circle, "two") end`, where the binding of names with types runs since this rung. `compiler_tests/XXXTupleAssignedUnlikeBranches`.
-- **NEW-C-8:** the checker converts a number at a type assumption, `k asif ZZ64`, where the specification asks for a subtype. `compiler_tests/AssumptionConvertsNumber`.
+- **R-1843:** an `if` of numerals runs the declaration over `Any` beside a generic one that a numeral alone runs, with no error. `compiler_tests/XXXNumeralJoinBesideGenericCompiled`.
+- **R-1841:** the checker refuses `(s, n) := if … then (Square, k) else (Circle, "two") end`, where the binding of names with types runs since this rung. `compiler_tests/XXXTupleAssignedUnlikeBranches`.
+- **R-1842:** the checker converts a number at a type assumption, `k asif ZZ64`, where the specification asks for a subtype. `compiler_tests/AssumptionConvertsNumber`.
 - `x: Any = (over, k)` for an overloaded `over` dies: R-559, its route 3, whose new line says so.
 
 Met and known: R-1541 (an `if` of two number types has the wider one), R-1708 (a function over `Any` at `T -> Any`, where `T` is a pair), R-339 (a generic function at `()`), R-1705 and R-1558 (a numeral in a written pair).
@@ -69,7 +69,7 @@ Of the 43 programs that the two scripts write, 36 ran after the last edit of cod
 - `(1, (2, 3))` beside `(4, (k, 6))` at `(ZZ64, (ZZ64, ZZ64))`;
 - `(k, 2)` beside `(3, w)` as a second argument: the base converted both into `(ZZ64, ZZ64)`. Now the call dispatches on the value, and `(k, 2)` runs the declaration over `(ZZ32, ZZ32)`.
 
-No call that the base answers right answers otherwise now. Compiled, some calls answer otherwise than the rule asks, on the base build too: a written pair of numerals as the one argument (R-1705), and an `if` of numerals beside a generic declaration (NEW-C-9). Two more, `one(if c then k else w end)` for a `ZZ32` and a `ZZ64`, with and without a numeral beside them, run the `ZZ64` declaration where walk runs the one over `Any`: the checker gives such an `if` the type `ZZ64`, which is R-1541.
+No call that the base answers right answers otherwise now. Compiled, some calls answer otherwise than the rule asks, on the base build too: a written pair of numerals as the one argument (R-1705), and an `if` of numerals beside a generic declaration (R-1843). Two more, `one(if c then k else w end)` for a `ZZ32` and a `ZZ64`, with and without a numeral beside them, run the `ZZ64` declaration where walk runs the one over `Any`: the checker gives such an `if` the type `ZZ64`, which is R-1541.
 
 ## The questions
 
@@ -79,7 +79,7 @@ No call that the base answers right answers otherwise now. Compiled, some calls 
 - **Is it where it belongs, and complete?** One `switch`, one function that converts. The siblings that I found are repaired.
 - **Is it the smallest change?** I trimmed nothing. `CodeGen.popAll` stays without a caller, the team's (P-210), as the report says.
 - **Has a loud failure become a quiet value?** `TypecaseInClauseNoMatch`'s compile stopped on the base; it throws `MatchFailure` now, as the text asks. The last clause of a union's coercion is not tested: the clauses cover the union.
-- **Is the record true?** I opened each line that the report cites. I corrected three sentences of `REPORT.md`, and in `record.md` the line F-640, the claim of NEW-C-3 and the row of R-559.
+- **Is the record true?** I opened each line that the report cites. I corrected three sentences of `REPORT.md`, and in `record.md` the line F-640, the claim of R-1837 and the row of R-559.
 - **Speed, P-212.** `Functionals.coercesTyped` walks the results of a join once for each declaration of the name, as `joinInto` does just before it, and adds no factor. No time was taken, by the batch's word.
 
 ## Runs after the last edit of code

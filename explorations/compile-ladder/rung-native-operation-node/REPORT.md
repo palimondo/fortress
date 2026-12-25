@@ -133,7 +133,7 @@ Rows of this area that stay open: R-864 (a generic type's binding is refused onl
 | walk, a misspelt helper: `… names no static method of …`, `Native helper class … not found.` | `builtinPrimitive names no static helper: …`, as compiled |
 | walk, a misspelt helper of `arrayOps`: `Native class …ArrayOps$makeStore not found.` | `builtinPrimitive names no static helper: …`, as compiled |
 | the import of a Java method over a type that is no class and has no row, as a `byte`, or an `int[]` under the one library: a `StringIndexOutOfBoundsException`, or `FortressBuiltin.ZZ32Vector is undefined.` | `No Fortress type (yet) for foreign Java type descriptor '[I' of the method …` |
-| walk, the first call of a binding with a contract: the library's `FAIL: Implementation should not invoke builtinPrimitive …` | `Cannot evaluate the node NativeOperation …` (NEW-P-2) |
+| walk, the first call of a binding with a contract: the library's `FAIL: Implementation should not invoke builtinPrimitive …` | `Cannot evaluate the node NativeOperation …` (R-1806) |
 | walk, `has no overload that fits the declaration's types.` | the same, with the declaration's types and the helper's overloads after it |
 | compiled, the place of a misspelt helper | the whole body, where it was the string |
 | compiled against the one library, a helper beside a method of a type that no row holds: `FortressBuiltin.StringVector is undefined.` | a Java stack trace, `No Fortress type (yet) for foreign Java type descriptor …` (the probe's section 7, point 1; R-368's note) |

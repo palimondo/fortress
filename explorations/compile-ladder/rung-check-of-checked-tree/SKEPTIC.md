@@ -18,7 +18,7 @@ Each program checks its values against those that the generator computed. A prog
 |---|---|---|
 | the worker's head, prelude, generator 1 | 600 | 2: findings 2 and 3 |
 | mended, prelude, 1 to 3 | 360, 390 and 200 | none |
-| mended, the one library, 1 to 3 | 160, 120 and 60 | none for 1 and 2. For 3, three functions of finding `NEW-J-3` and one refused clause, not run on the base |
+| mended, the one library, 1 to 3 | 160, 120 and 60 | none for 1 and 2. For 3, three functions of finding `R-1805` and one refused clause, not run on the base |
 | rung C's tree with this rung's head merged in, prelude | 200, 180 and 60 | none that does not fail on this tree too |
 
 **Written programs**, some sixty, each a construct at a rare shape: assignments through a setter, a subscript, a field of a generic object, a tuple; opened types and sizes; bounds of several types; sizes with arithmetic; `throws`; an api with its component and a user of both; overloaded and generic functions as values; coercions of unions, pairs and functions; `self` in traits that list a type, a generic type or a sized type; arrays, lists, big operators and `if x <- m` against the one library. Those that did not run ended alike on the base.

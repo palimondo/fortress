@@ -130,12 +130,12 @@ The probe's own seven are in its report, section 8.3. Mine:
 
 | Defect | Where it is recorded |
 |---|---|
-| A captured variable of a union type dies when the closure is made | `NEW-E-1`; rung R closes it |
-| A call under a type assumption at a static argument that is a tuple type is refused | `NEW-E-2`, `XXXAsIfTupleStaticArgumentCompiled` |
+| A captured variable of a union type dies when the closure is made | `R-1800`; rung R closes it |
+| A call under a type assumption at a static argument that is a tuple type is refused | `R-1801`, `XXXAsIfTupleStaticArgumentCompiled` |
 | An overloaded name as a value, with a generic or a varargs declaration, or with none that is less specific than each other one, is refused | R-1420, R-1574, with the three other new expected failures |
 | An overloaded name of which one declaration takes a tuple and another its elements, as a value, is refused | R-1310, `XXXOverloadedFnValueTupleBesideElements` |
 | A value or a call that writes its static arguments runs a declaration that they leave out | R-1257 |
-| A block of more than about 175 local variables crashes both paths | `NEW-E-3`, `tests/XXXManyLocalVariables` |
+| A block of more than about 175 local variables crashes both paths | `R-1802`, `tests/XXXManyLocalVariables` |
 | Of two generic methods of a chain of traits the less specific runs, with no error, in an object that declares neither | R-1464; rung M closes it |
 
 ## 9. For FACTS
@@ -144,6 +144,6 @@ The probe's own seven are in its report, section 8.3. Mine:
 
 ## 10. For a skill
 
-- `compiler.md`, "What the compiled path cannot compile yet", is false now in two places: a call at an assumption of a generic trait whose method's parameter has the trait's type parameter runs, but where the static argument is a tuple type (`NEW-E-2`, not R-1088); and a generic varargs function beside another declaration of its name is refused with a message, and no longer stops with `OptionUnwrapException` (R-1228).
+- `compiler.md`, "What the compiled path cannot compile yet", is false now in two places: a call at an assumption of a generic trait whose method's parameter has the trait's type parameter runs, but where the static argument is a tuple type (`R-1801`, not R-1088); and a generic varargs function beside another declaration of its name is refused with a message, and no longer stops with `OptionUnwrapException` (R-1228).
 - A capital name of two letters or more is an operator, as `AB`: `object AB` parses, and `AB.m(3)` is a syntax error at the parenthesis. I lost two runs to it, and `tests-writing.md` does not say it.
 - `byte-oracle/jarcmp.py` on two trees' caches folders compares both libraries in a second, where both are built. That is a cheap first look after a change that should leave them alone.
