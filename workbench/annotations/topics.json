@@ -539,6 +539,7 @@
 "hook showing how full the context is",
 "hook that prompts delegation to a copy",
 "how much the coordinator delegates to workers",
+"keeping a clear head together with the whole picture",
 "keeping the prompt cache warm and the cost of cold turns",
 "librarian that summarizes reports for the coordinator",
 "light boot and its definition",
@@ -593,6 +594,7 @@
 "held principles and the pipeline for them",
 "holding replies until the curator says done",
 "hooks against the coordinator's recurring failures",
+"how the app makes its short notes",
 "ideas and rules wrongly attributed to the curator",
 "inventory check of promises and open points",
 "investigation of the coordinator's misstatements",
@@ -699,7 +701,8 @@
 "study of the curator's way of working and asking questions",
 "study readers running without tools",
 "study trial on known cases",
-"testing the decision model by prediction"
+"testing the decision model by prediction",
+"worker that questions itself in the curator's way"
 ],
 "First modernization ladder": [
 "FTypeArrayList stub bug",
@@ -1089,6 +1092,7 @@
 "documentation of the annotation system",
 "home and naming of the workbench work",
 "how points are created and written by the model and scripts",
+"how the questioning worker uses the workbench and its annotations",
 "layer of files and skills read",
 "lens linking the talk to record entries",
 "lens of git commits and where knowledge came from",
@@ -1128,9 +1132,12 @@
 "episode and topic layers",
 "hierarchical and associative memory",
 "one-page memory for a boot",
+"reader and clone that bring up old points when a message arrives, and their trial",
+"sorting of the curator's reminders by what was forgotten",
 "statement of the memory problem",
 "topic map with a controlled vocabulary",
 "what the curator should get first during talk",
+"whether relearning everything each session is good or bad",
 "why written rules do not cure forgetting",
 "work map with dependencies"
 ],
