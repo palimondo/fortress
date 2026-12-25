@@ -37,7 +37,7 @@ from sessions import Job, Sessions, object_in, spent    # noqa: E402  (marker ha
 LARGE = 'claude-opus-5-6'
 ID = re.compile(r'\b[0-9a-f]{8}-[0-9a-f]{4}\b')
 POINT = (36, 45)                                        # dollars at list price for one point of the week's limit, lowest and highest measured
-IN, OUT, CHARS = 4e-6, 20e-6, 4.2                       # dollars for a token in and out, characters for a token
+IN, OUT, CHARS = 4e-6, 20e-6, 2.8                       # dollars for a token in and out, characters for a token (these texts are full of IDs)
 norm = lambda text: ' '.join(re.findall(r'[^\W_]+', text.lower().replace('\u2019', "'")))
 points = lambda d: '$%.2f, %.2f to %.2f points of the week' % (d, d / POINT[1], d / POINT[0])
 
@@ -195,6 +195,16 @@ class Run:
             return v, faults
         return check
 
+    def made(self, index, what):
+        """How the study was made, for the thinking steps and the report: they know nothing else of it."""
+        spans, day = [s['of'] for s in index.values()], lambda t: '%d %s' % (int(t[8:10]), ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][int(t[5:7]) - 1])
+        a, z = min(x[0] for x in spans), max(x[1] for x in spans)
+        his = [t for t in self.T.M.text.values() if t.who == 'curator' and any(x[0] <= t.ts <= x[1] for x in spans)]
+        return ('# How the study was made\n\nIt covers the talk of the curator and the coordinator from %s to %s 2026, %d messages of the curator\'s%s. The coordinator was a language model all that time, and changed from one model to another. '
+                'Models had first marked each point of the talk: what it does and what it goes back to. By these marks a script cut out %s, in %d shares. Each share was read by a session of a large language model that saw nothing else, and it wrote the lines on which all numbers rest. '
+                'Other sessions of the same model held a sample of the lines against the talk, thought over the whole, and looked for what was wrong in that. No person has checked any of it yet.\n\n') % (
+                day(a), day(z), len(his), ' (a trial on %s of the shares alone: the months outside it were not read, and their zeros mean nothing)' % ('one' if len(index) == 1 else len(index)) if self.only else '', what, len(index))
+
     # ---- the talk around a message ----
 
     @property
@@ -225,8 +235,14 @@ class Run:
                 break
         return '\n'.join(out)
 
-    def cases(self, ids, **how):
-        return '\n\n'.join(self.around(i, **how) for i in sorted(dict.fromkeys(i for i in ids if i in self.order[1]), key=lambda i: self.order[1][i]))
+    def cases(self, ids, most=280000, **how):
+        """The talk around some messages; where they are many, each gets less, so that a session can hold them."""
+        L = sorted(dict.fromkeys(i for i in ids if i in self.order[1]), key=lambda i: self.order[1][i])
+        for part in (1, .75, .55, .4, .3):
+            text = '\n\n'.join(self.around(i, **{k: v if k == 'more' else int(v * part) for k, v in how.items()}) for i in L)
+            if len(text) <= most:
+                break
+        return text
 
     # ---- the end, alike for all ----
 
@@ -238,7 +254,7 @@ class Run:
         def judge(text):
             text = re.sub(r'^```(?:markdown)?\n|\n```\s*$', '', text.strip())
             faults = ['no message has the ID %s' % i for i in dict.fromkeys(ID.findall(text)) if i not in self.order[1]]
-            for q in re.findall(r'"([^"\n]{12,})"|\u201c([^\u201d\n]{12,})\u201d', text):
+            for q in re.findall(r'"([^"\n]*)"|\u201c([^\u201d\n]*)\u201d', text):          # the short ones too, or the pairs shift
                 q = q[0] or q[1]
                 for piece in re.split(r'\[?(?:\.\.\.|\u2026)\]?', q):
                     if len(piece.split()) > 2 and norm(piece) not in said:

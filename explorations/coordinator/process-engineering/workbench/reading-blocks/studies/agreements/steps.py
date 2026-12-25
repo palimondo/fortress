@@ -31,7 +31,7 @@ def plan(R):
     big = lambda chars, out: chars / CHARS * IN + out * OUT
     part = n / 34
     return [('pair', n, 'low', big(size / n + 5000, 6000), 1.2), ('elsewhere', max(1, round(12 * part)), 'low', big(25 * 5500, 3000), .7), ('case', max(1, round(min(MOST, 950 * part) / 21)), 'medium', big(230000, 15000), 2.3), ('judge', 2, 'medium', big(15 * 9000, 5000), 1),
-            ('think', 1, 'high', big(min(600, 600 * part + 30) * 450 + 90000, 20000), 3.5), ('attack', 1, 'high', big(150000, 12000), 2.5), ('report', 1, 'high', big(110000, 16000), 3), ('cold', 1, 'medium', big(20000, 5000), 1), ('mend', 1, 'medium', big(80000, 9000), 1.5)]
+            ('think', 1, 'high', big(min(620, 600 * part + 30) * 450 + 90000, 18000), 3.5), ('attack', 1, 'high', big(300000, 13000), 2.5), ('report', 1, 'high', big(300000, 18000), 3), ('cold', 1, 'medium', big(20000, 5000), 1), ('mend', 1, 'medium', big(80000, 9000), 1.5)]
 
 
 estimate = lambda R: sum(n * d for _, n, _, d, _ in plan(R))
@@ -131,7 +131,7 @@ def run(R):
         v['cuts'] = sum(v['ts'] < c[0]['ts'] <= min(shown) for c in T.contexts) if shown else None
     R.write('agreements.jsonl', ''.join(json.dumps(v, ensure_ascii=False) + '\n' for v in L))
     R.lens([dict(id=v['ids'][0], about=[i for i in v['ids'][1:] + v['shown'] if i in T.M.text], **{k: v[k] for k in ('agreed', 'became', 'step', 'evidence', 'fell', 'why', 'sure')}) for v in L if v['became'] != 'wrong' and v['ids'][0] in T.M.text])
-    numbers = R.write('counts.md', counts(T, pairs, L, texts) + '\n')
+    numbers = R.write('counts.md', R.made(index, 'the places where something went wrong, with what had been agreed before') + counts(T, pairs, L, texts) + '\n')
 
     # ---- how good the lines are ----
     drawn, judged = spread([v for v in L if v['became'] in BROKEN], 30), []
@@ -159,7 +159,7 @@ def run(R):
             seen[v['step'], v['ts'][:7]] += 1
             seen[v['step']] += 1
             clear.append(v)
-    shown = real if len(real) <= 900 else sorted([v for v in real if v['became'] in BROKEN][:900], key=lambda v: v['no'])
+    shown = spread(real, 620)
     fine = lambda v: ['no message has the ID %s' % i for i in ids_in(v) if i not in ids] + ([] if 3 <= len(v['findings']) <= 7 and v['best'] else ['three to seven findings and the best cases are asked for'])
     R.end(numbers, judge, ask_text(FOLDER + '/think.md', counts=numbers, judge=judge, text='\n'.join(map(row, shown)), cases='\n\n'.join(whole[v['case']][1] for v in sorted(clear, key=lambda v: v['ts']))), fine, lambda used: '\n'.join(map(row, spread([v for v in real if v['ids'][0] not in used], 200))), 2400)
 

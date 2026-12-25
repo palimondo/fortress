@@ -37,8 +37,8 @@ def plan(R):
     texts, _ = R.cut('cut', 'mistakes/mistakes.py')
     size, n = sum(map(len, texts.values())), len(texts)
     big = lambda chars, out: chars / CHARS * IN + out * OUT
-    return [('read', n, 'low', big(size / n + 8000, 15000), 2.5), ('judge', 2, 'medium', big(25 * 5000, 5000), 1), ('kind', min(11, 3 * n), 'medium', big(150 * n / 25 * 330 + 50000, 7000), 1.5), ('think', 1, 'high', big(180000, 18000), 3), ('attack', 1, 'high', big(150000, 12000), 2.5),
-            ('report', 1, 'high', big(110000, 16000), 3), ('cold', 1, 'medium', big(20000, 5000), 1), ('mend', 1, 'medium', big(80000, 9000), 1.5)]
+    return [('read', n, 'low', big(size / n + 8000, 22000), 3.5), ('judge', 2, 'medium', big(25 * 5000, 5000), 1), ('kind', min(11, 3 * n), 'medium', big(150 * n / 25 * 330 + 50000, 7000), 1.5), ('think', 1, 'high', big(180000, 18000), 3), ('attack', 1, 'high', big(280000, 13000), 2.5),
+            ('report', 1, 'high', big(300000, 16000), 3), ('cold', 1, 'medium', big(20000, 5000), 1), ('mend', 1, 'medium', big(80000, 9000), 1.5)]
 
 
 estimate = lambda R: sum(n * d for _, n, _, d, _ in plan(R))
@@ -90,7 +90,7 @@ def run(R):
     R.write('mistakes.jsonl', ''.join(json.dumps(v, ensure_ascii=False) + '\n' for v in L))
     print('%d mistakes; occasions without one: %s' % (len(L), dict(none)))
     R.lens([dict(id=v['id'], about=[x for x in (v.get('of'), v.get('against'), v['again']) if x and x in T.M.text], kind=KINDS[v['kind']][0], what=v['what'], sure=v['sure'], full=v['full']) for v in L])
-    numbers = R.write('counts.md', counts(T, L, none, len(every), model, letter) + '\n')
+    numbers = R.write('counts.md', R.made(index, 'the places where something went wrong, by the curator\'s words or by the coordinator\'s admission') + counts(T, L, none, len(every), model, letter) + '\n')
     old = R.known('mistakes', [{k: v.get(k) for k in ('id', 'of', 'against')} for v in L], set(every.values()))
 
     # ---- how good the lines are ----

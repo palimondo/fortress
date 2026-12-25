@@ -1,4 +1,4 @@
-<!-- The scripts that cut the ground for three studies out of the marked conversation (the coordinator's mistakes, what was agreed and what became of it, how the curator works), mended after their first trial on 15 to 24 December 2026. What had kept the known cases out, counted by cause; what was changed; the proof on days that no trial had seen; the size of each cut over the whole conversation and how it is divided; for each study the plan of its run over everything with shares, answers, judges and price. No run has started. Written 25 December 2026, for the coordinator and for whoever runs or mends the studies. -->
+<!-- The scripts that cut the ground for three studies out of the marked conversation (the coordinator's mistakes, what was agreed and what became of it, how the curator works), mended after their first trial on 15 to 24 December 2026. What had kept the known cases out, counted by cause; what was changed; the proof on days that no trial had seen; the size of each cut over the whole conversation and how it is divided; for each study its steps, its price, its command, its proof on one share and what a reviewer should doubt. No full run has started. Written 25 December 2026, for the coordinator and for whoever runs or mends the studies. -->
 
 # The cuts for the three studies
 
@@ -9,7 +9,7 @@
 - **On unseen days it holds.** Of 59 mistakes known word for word, 48 now stand whole with what was wrong, and one is missing; before it was 27 and 22. Of 45 broken agreements, 39 stand in one share with what broke them, and none is missing; before it was 19 and 16. Of 127 messages in twelve episodes, 121 stand whole; before it was 36.
 - **The price is size.** For the nine days of the trial the mistakes take 709,000 characters, where they had 249,000.
 - **What no script can do** is say which agreement a fault breaks. So the agreements get a step in which a reader pairs them, and then a cut of the pairs alone.
-- **All three runs over the whole conversation** come to about 110 dollars at list price. None has started.
+- **All three studies can start, each with one command,** from the cut to the report. Together they come to about 100 dollars at list price. Each has run whole on one share. What a reviewer needs is in "Before the runs". None of the full runs has started.
 
 ## 1. What kept the known cases out
 
@@ -121,80 +121,130 @@ The whole conversation that readers had marked by 00:43 UTC on 25 December: 250 
 |---|---|---|---|---|
 | mistakes | 5.16 million | 45 % | 25 | 2,949 occasions, and all other messages of the curator's in a line |
 | pairs of the agreements | 6.07 million | 53 % | 34 | 2,582 departures, and the rest of the talk in 10,689 lines |
-| cases of the agreements | about 3 million | 26 % | about 14 | 8,000 characters for a case. How many there are, the pairs will say; reckoned with 350 and 40 for comparison |
+| cases of the agreements | about 5 million | 44 % | about 20 | 11,000 characters for a case, by one share of the pairs. 420 of some 950 are drawn, and 40 for comparison |
 | way of working | 6.91 million | 60 % | 35 | 162 matters with 4,567 messages of the curator's |
 
-- **One share is one session** without tools, with at most 240,000 characters, about 57,000 tokens. The trial's thinkers held as much, and the shares can be made smaller with one option.
+- **One share is one session** without tools, with at most 240,000 characters, 75,000 to 90,000 tokens. The trial's thinkers held as much, and the shares can be made smaller with one option.
 - **The mistakes and the pairs are divided by time.** Then a rule and its breach a day later mostly lie in one share, and a kind of mistake can be seen to come back. A border goes to the longest pause in the last fifth of a share.
 - **The cases of the agreements are divided by topic,** so that one agent sees all that became of the same wish over the months.
 - **The ways of working are divided by matters,** none of which is split. A matter names those that it is tied to in other shares.
 - **The shares are put together by IDs.** An agent answers with lines, and each line names messages. A script joins them, checks them, and adds what it knows itself: how full the context was, the day, the model. No agent has to remember another's share.
 
-## 5. The plan of each run
+## 5. How each study runs
+
+`run.py` takes a study from the cut to the report with one command. The questions are the `.md` files of `way-of-working/`, `agreements/` and `mistakes/`, and three that all share (`attack.md`, `cold.md`, `mend.md`). The steps stand in the `steps.py` of each study.
 
 What holds for all three:
 
-- **Sessions** through `sessions.py` and `marker.py`: no tools, no settings, an ID of their own. The share goes in with the question. An answer whose form or IDs fail is asked for once more.
-- **A script checks every answer:** the ID stands in the share, the quoted words stand in the message, no numbered occasion is left without a line.
-- **The reader is chosen by a trial, not by its price.** Two shares of each study that hold many keys go to the middle and to the large reader, once in shares of 240,000 characters and once in halves: 36 sessions, about 12 dollars. The one that finds more of the keys reads the whole. The prices below are for the large one; the middle one takes half.
-- **The judge never made the cut and never read the shares.** Its first number comes from `coverage.py` and the keys, by script: how many known cases did the lines name? Its second is precision: it looks up a sample of the lines in the talk.
-- **What a run finds goes into the workbench as a lens on trial,** tied to the marks by their IDs. It repeats no words that stand there.
+- **Every session sees its question alone:** no tools, no settings, no file (`sessions.py`, `marker.py`).
+- **A script checks each answer.** An ID has to stand in the text that was asked about, quoted words have to stand there, and nothing numbered may be left out. At the first faults the session is asked once more. What is wrong after that falls away and is written into `fallen.txt`.
+- **Every answer is saved as it comes.** After a stop the same command goes on from there and pays for nothing twice.
+- **The lines are judged before anybody thinks about them.** A session that didn't write them holds a sample against the talk, and a script counts how many of the cases known from earlier studies they name. The report has to give both numbers.
+- **What the thinking step claims is attacked by another session.** It gets the cases as they stand in the talk, and lines that the claims don't rest on. The report has to put each claim as it holds, or leave it out.
+- **The report is read by a session that knows nothing of the project,** and mended after it. A script holds every ID and every quote of the report against the talk.
+- **What was found becomes a lens,** `lens.jsonl`, a line for each find with the ID of its message. All lines of the three proofs pass the check of `workbench.py`.
 
-### The mistakes
+**The reader is the large one in all steps.** The effort goes by what a step has to do:
 
-1. **Read** (25 sessions). Each gets one share of `mistakes.py`. It answers with a line for each mistake: the ID of the message that shows it, at most twelve of its words, the ID of the words or work that were wrong, the kind, what happened in one sentence, the ID of a rule or word that had stood against it before, the number of an earlier occasion with the same mistake, and how sure it is. Each occasion without a mistake gets a line too: a change of mind, a new wish, no fault of the coordinator's, too little to tell. The kinds are the twelve that the pilot of the failures found (the lens `failure-kinds`). A mistake that fits none says so.
-2. **Join** (script). One lens, `corrections`. The script adds how full the context was, the calls before, the week and the model, and counts each kind by month for each hundred messages. It sets the date of each rule in the skill's history beside the kind that it was made against.
-3. **Kinds** (one session for each kind with ten mistakes or more, about ten). It gets all lines of the kind, twenty of its occasions whole, spread over the months, and the rules against it with their dates. It answers: is this one kind, what stood before each, did it get rarer after a rule, at most three causes, each with what would refute it.
-4. **The rest** is the plan of `../../failures/README.md` from its step 5 on: what knowledge had been in hand, the attack on the causes by the words and by the numbers, the page. These steps stand.
-
-**Who judges:** by script the 272 known mistakes of five keys. Then one session looks up 60 lines, drawn by chance over the months, in the talk: is it a mistake, is it the coordinator's, is the kind right?
-
-### The agreements
-
-1. **Pair** (34 sessions). Each gets one share of `agreements.py`. For each departure it answers: the IDs of the messages where that was agreed, or "none", or "elsewhere" with a few words for what it seems to break. The likeliest agreements stand below each departure, and all that was agreed in these days stands above it.
-2. **Look elsewhere** (script, then one to three sessions). For each "elsewhere" the script searches the whole conversation by the reader's words and puts the fifteen likeliest before a session. This is for the rules that were broken weeks later: in the proof ten of 69.
-3. **Cut the cases** (script, `agreements.py --answers`). What hangs on one agreement stands together: the words agreed and what they answered, the promises since, the passages of the briefs, the commits, the cuts of the context, the departures. 40 agreements that nobody found broken come in the same form for comparison. The trial had none, so its percentages meant little.
-4. **Read the cases** (about 14 sessions). A line for each: what was agreed, what became of it, the first step at which it was lost (the coordinator's reply itself, the launch, the brief, the plan, the worker, the landing, the record, the chat alone, a cut of the context, or not lost), the ID, brief or commit that shows this, what fell away, and how sure it is.
-5. **Put together** (one session). It gets all lines, the counts by script and the ten clearest cases whole. It answers which step loses most, what the broken ones have that the others lack, and what would have caught it.
-
-**Who judges:** by script the 69 known agreements of three keys, for the pairs. Then one session holds 30 of the lost steps against the briefs and the talk; there the briefs have to be whole.
+| Steps | Effort | Why |
+|---|---|---|
+| reading, pairing, sorting | low | They find and name what stands in front of them. On one share I read the way of working at low and at medium: medium found moves in 8 messages more, beside 108 that both had, gave the same yield in 94 of these 108, and cost a third more |
+| cases, single situations, single kinds, the judges | medium | They compare a few dozen things with each other |
+| situations, thinking over the whole, the attack, the report | high | One session each. An error there spoils all, and together they cost some 3 dollars |
 
 ### The way of working
 
-1. **Read** (35 sessions). Each gets one share of `way.py`. It says for each matter first whether it is a design, a fault, both or neither. Then a line for each move of the curator's: the ID, the move in a few words of its own, the ID or the words that set it off, what it left in hand, and whether the coordinator already had what the move asked for. At the end: how it opened, how it ended, and which other matter it carries on. The reader gets no list of moves: the nine that earlier studies found are the judge's.
-2. **Join** (one session, then a script). The session sorts the moves of all shares into at most twelve kinds, as `failures.py` does with mistakes. The script makes one of the matters that name each other. It counts which move follows which, what sets each off, and both by month and by design and fault.
-3. **Find the pattern** (one session, then a second one that attacks it). It gets the counts, all lines of the design and fault matters, and six matters whole that the first readers found clearest, from different months. It has to say what is firm and what is not, and name the first move that the coordinator could have made in each of the six.
-4. **Try it.** The test that the curator asked for is in `../../evidence/index-2026-12-24/PLAN-OF-THE-INDEX.md`: six real moments at which the coordinator put a thing to them. It isn't part of this price.
+The question is the curator's: in which situations do they ask which question? What did they see that made them ask it just then, what did it bring to light, and which of these questions could the coordinator have put to itself?
 
-**Who judges:** the three episodes of the first key, the ten of the second and the two of the third, by script for the messages named, and by one session with the yardstick of the known answer: whole episodes, what opens them, the step from the case to the class.
+1. **Read** (35 sessions). For each matter a line with what was at stake, how the curator's thinking went, and the message at which it turned. For each move a line: the situation just before it, what they saw in it, whether their words say so or the reader infers it, their words, what the move asks for in general terms, what came of it, whether the coordinator could have asked it itself, and what they did after the answer. Moves that led nowhere have their line as well. The reader doesn't learn of the nine moves that an earlier study had found.
+2. **Find the situations** (one session), over the moves of all months, at most twelve. Each has to be something that an agent can recognize before anybody asks.
+3. **Sort** the moves to them, or to none (18 sessions), and **count** by script: how often each came, what it yielded against the average, where in a matter it comes, what the curator did next, what follows on what.
+4. **Judge** 40 moves, drawn evenly over the time.
+5. **Go into each situation** (12 sessions), with all its moves and twelve of them as they stand in the talk: how one recognizes it, what the good questions have that the vain ones lack, how the curator goes on.
+6. **Think over the whole** (one session): from five to eight situations with their cases, what holds across them, and what an agent would do that had understood it. It gets all matters in their order and up to six of them whole, since the curator asked for the pattern of whole episodes and not for single questions.
+7. **Attack, compare with the nine moves, report, a cold reader, mend.**
 
-### The price
+### The agreements
 
-At list price, by what the sessions of tonight's reading paid: the large reader 4 dollars for a million tokens in and 20 out, the middle one 2 and 10. A share of 240,000 characters is reckoned as 57,000 tokens, and an answer with its thinking as 15,000 to 20,000. That length is an assumption: the thinkers of the trial wrote 34,000 to 44,000 with a report on top.
+1. **Pair** (34 sessions). For each departure: the messages where that was agreed, or "none", or "elsewhere" with the words that would stand there.
+2. **Look elsewhere.** For each "elsewhere" a script searches the whole talk by the reader's words and those of the message, and a session picks from the fifteen likeliest places. The lens `across` comes in one step earlier: where it is there, its ties stand among the likeliest agreements below each departure (`cuts.py`, `Talk.across`). It counts less than the marks' own ties, since a third of them are half right. Without the lens nothing changes.
+3. **Cut the cases.** One case holds what departures name as the plainest agreement. 420 of some 950 are drawn, evenly over the time, and 40 agreements beside them that nobody found broken.
+4. **Read the cases** (20 sessions): what was agreed, what became of it, the **first** step at which it was lost, what shows that, what fell away, and what was in the way.
+5. **Judge** 30 lines, **think, attack, report** as above.
 
-| | Reading | The steps after it | The judge | Together |
-|---|---|---|---|---|
-| Trial of the readers, for all three | 36 sessions, 12 | | | 12 |
-| The mistakes | 25 sessions, 15 | kinds 5; the later steps of the failures' plan about 20, by its own estimate of 3.5 million tokens | 2 | 42 |
-| The agreements | 34 sessions, 16 | elsewhere 1, cases 9, putting together 2 | 3 | 31 |
-| The way of working | 35 sessions, 19 | sorting 2, pattern and attack 3 | 2 | 26 |
+### The mistakes
 
-Together about 110 dollars. If the middle reader proves as good for the readings, it is about 85.
+1. **Read** (25 sessions). For each mistake: the message that shows it, the wrong words or work, one of twelve kinds, what happened in one sentence, an earlier word that had stood against it, an earlier occasion with the same mistake. An occasion without a mistake gets its reason.
+2. **Join** (script): how full the context was and which model wrote it, and the counts by month for each hundred messages of the curator's, by model for each hundred texts of the coordinator's, and by how full the context was.
+3. **Judge** 50 lines.
+4. **Go into each kind** (up to 11 sessions): its habits, what the coordinator was after in place of what was wanted, whether reminders helped.
+5. **Think, attack, report** as above. The thinking step sees the models as letters, and only the report gets their names.
 
-With fourteen sessions at once a reading takes about ten minutes, by the seconds that tonight's sessions took for what they wrote. The three can run side by side.
+## 6. Before the runs
 
-## 6. What is open
+For whoever reviews them. None of the full runs has started.
 
-- **Not written yet:** the three questions as a prompt, the program that asks them and checks the answers, the search of "look elsewhere", and the join into the lenses. The scripts for the cuts, the cases and the counting against the keys are done.
-- **The pairs may come from elsewhere.** A second worker tries tonight to tie a topic's points together over many weeks (`wip/topics-across`). If that pass says what repeats or breaks what, step 1 of the agreements shrinks to what it leaves open.
+**The order is the curator's,** 25 December, 01:14 UTC: way of working, agreements, mistakes. None needs another one's result, so they can also run side by side.
+
+| Study | Sessions | Dollars at list price | Points of the week | The guard stops at | Minutes, 14 at once |
+|---|---|---|---|---|---|
+| way of working | 75: 35 read, 18 sort, 12 go into a situation, 10 others | 43: reading 29, the rest 14 | 1.0 to 1.2 | 65 | 31 |
+| agreements | 73: 34 pair, 12 look elsewhere, 20 read the cases, 7 others | 32: pairs 13, elsewhere 3, cases 13, the rest 3 | 0.7 to 0.9 | 48 | 21, and some 10 for the scripts |
+| mistakes | 43: 25 read, 11 go into a kind, 7 others | 25: reading 19, the rest 6 | 0.6 to 0.7 | 37 | 20 |
+
+Together about 100 dollars, 2.2 to 2.8 points. A point is reckoned as 36 to 45 dollars at list price. The way of working costs more than I had said before, 26 dollars: its readers write a line for each move, some 27,000 tokens for a share, where I had reckoned 15,000. The numbers are from the proof below, and `--plan` reckons them anew.
+
+**The commands.** OUT is a new folder for each study, outside the repository, since it holds the talk itself.
+
+    cd explorations/coordinator/process-engineering/workbench/reading-blocks/studies
+    python3 run.py way OUT --plan --lanes 14              no session: cuts the shares, prints the steps with their price
+    python3 run.py way OUT --lanes 14 > OUT.log 2>&1      the whole study, in the background; the same command goes on after a stop
+    python3 run.py way OUT --state                        what it has cost so far
+    python3 run.py agreements OUT2 --lanes 14
+    python3 run.py mistakes OUT3 --lanes 14
+
+- **The report** is `OUT/report.md`, and what a script counted is `OUT/counts.md`. Neither goes into the repository before somebody has read it: the questions forbid anything about health, home or other people, and the cold reader looks for it, but only a reader who knows the people can be sure.
+- **The lens** is `OUT/lens.jsonl`. The names I would give: `situations`, `agreements`, `corrections`. To store it on trial: `workbench.py --put situations OUT/lens.jsonl --by 'Opus at low, run.py@COMMIT'`. Git ignores it until its line stands in the workbench's `.gitignore`.
+- **The guard.** No new session starts when what was paid and what is under way would pass one and a half times the estimate. `--limit` sets it otherwise.
+- **To look first:** `--until read` stops after the first step, and `--shares 31` reads one share alone.
+- **An answer that fails twice** stops the run after its step. The same command asks for it again; with `--without` the run goes on without it, and says so.
+
+### The proof on one share of each
+
+Each study ran whole, from the reading to the mended report, on one share, for 12 dollars together. The reports lie in the scratch folder, since they rest on three to four days alone and say so.
+
+| | Way of working, share 31, 15 to 19 December | Agreements, share 16, 25 to 29 October | Mistakes, share 21, 11 to 14 December |
+|---|---|---|---|
+| Lines | 124 moves in 3 matters, 12 situations; 10 moves fit none | 82 departures, 45 break something agreed; 28 cases | 135 mistakes at 140 occasions |
+| Lines refused by the script | none | 30 of 41 in one answer, since it gave the numbers of departures in place of IDs; mended by the second answer, and now the script takes both | none |
+| Known from earlier studies, by script | 53 of 55 messages of two episodes have a line | 7 of 8 broken agreements | 23 of 27 mistakes |
+| The judge | the situation right in 37 of 40, half in 3; what the words ask right in 40; the yield right in 34, half in 4 | agreed and broken: right in 13 of 25, half in 5, wrong in 1, not to tell in 6 | a mistake: right in 39 of 50, half in 10; the kind right in 44 |
+| The attack | 1 of 8 claims falls, the others hold in part; the common root holds in part | took back shares that rest on one episode | took back the common root |
+| Dollars | 5.9 | 4.2 | 4.1 |
+
+I read the answers myself. The lines of the way of working are what the study needs: "A known irregularity was to be excluded from the check instead of repaired" stands before "Why work around a known defect instead of fixing it?", with the message that shows what it found. The situations are recognizable without the words of the project. After the proof I mended five things: how a study was made now stands before the thinking steps, since one report had said that it didn't know it; quotes are held against the talk without a fault in the pairing of the marks; the cases of the agreements hang on the plainest agreement alone, for by all of them they had grown into one; the judge of the agreements gets what a line rests on; and long questions are kept within what a session holds.
+
+### What a reviewer should doubt
+
+- **The yield of a move is a judgement,** and the whole study of the way of working leans on it. The readers are generous: in the proof 28 of 100 moves "turned the matter", and only 3 of 124 "led nowhere". The judge called 34 of 40 yields right and 4 half right, but it is the same model. So the study compares situations with each other, and no yield is to be read by itself.
+- **"The coordinator could have asked itself"** is said after the event. The question warns of that, and still 56 of 100 are a yes.
+- **The step at which an agreement was lost** rests on passages of the briefs, not on whole briefs. Of the cases of the proof the judge could tell nothing on 6 of 25, since my program had cut what the judge got. That is mended, and the mended form hasn't been tried with a session.
+- **Nearly every occasion is called a mistake:** 135 mistakes at 140 occasions. The occasions are chosen by the marks of a fault, so many of them are. The judge calls 39 of 50 plain mistakes and 10 half.
+- **One model marks, reads, judges and thinks.** What it doesn't see at all, no step here finds. The keys of the earlier studies are the only check from outside.
+- **A month with more talk and closer attention has more of everything.** The counts are given for each hundred messages or texts. Whether a kind became rarer because of a new model or because of the time can't be told apart.
+
+## 7. What is open
+
+- **The mended judge of the agreements** and the smaller cases were cut and measured, but not asked about.
 - **The cuts are large.** The mistakes take 45 of 100 characters of the talk that they cover. The largest part that could go is what had stood before each occasion. I tried to drop the weaker ones that lie more than two days back. It saved some 7 of 100, and in 3 of 17 fresh cases the agreement no longer stood beside its departure. So I took it back.
-- **Which matters are design or troubleshooting** no mark says. The readers of step 1 say it, and that could become a mark.
 - **A fault that nobody named** stands in none of these cuts as a fault.
+- **The test in practice:** whether an agent that has the report asks better questions. The curator's test for it, six real moments, is in `../../evidence/index-2026-12-24/PLAN-OF-THE-INDEX.md`. It isn't part of these runs.
 
 ## How to repeat it
 
     cd explorations/coordinator/process-engineering/workbench/reading-blocks/studies
-    python3 mistakes/mistakes.py --out DIR
+    python3 run.py way OUT --plan                 a study whole: see "Before the runs"
+    python3 mistakes/mistakes.py --out DIR        the cuts alone
     python3 agreements/agreements.py --out DIR
     python3 briefs.py DIR/briefs.json
     python3 agreements/agreements.py --out DIR --answers LINES.jsonl --briefs DIR/briefs.json --held 40

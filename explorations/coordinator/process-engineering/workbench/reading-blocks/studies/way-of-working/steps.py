@@ -31,9 +31,9 @@ def plan(R):
     size, n = sum(map(len, texts.values())), len(texts)
     moves = size / 6.9e6 * 3900                      # so many moves, by the share that was tried
     big = lambda chars, out: chars / CHARS * IN + out * OUT
-    return [('read', n, 'low', big(size / n + 8000, 25000), 4), ('situations', 1, 'high', big(min(moves, 1600) * 330, 12000), 2), ('sort', max(1, round(moves / 220)), 'low', big(220 * 330 + 5000, 4000), 1), ('judge', 2, 'medium', big(20 * 5500, 6000), 1),
-            ('situation', min(12, max(3, n)), 'medium', big(moves / 12 * 650 + 60000, 7000), 1.5), ('think', 1, 'high', big(420000, 25000), 4), ('attack', 1, 'high', big(150000, 14000), 2.5), ('known', 1, 'low', big(50000, 2000), .5),
-            ('report', 1, 'high', big(120000, 18000), 3), ('cold', 1, 'medium', big(20000, 5000), 1), ('mend', 1, 'medium', big(80000, 9000), 1.5)]
+    return [('read', n, 'low', big(size / n + 8000, 27000), 4), ('situations', 1, 'high', big(min(moves, 1200) * 330, 12000), 2), ('sort', max(1, round(moves / 220)), 'low', big(220 * 330 + 5000, 4000), 1), ('judge', 2, 'medium', big(20 * 5500, 6000), 1),
+            ('situation', min(12, max(3, n)), 'medium', big(moves / 12 * 650 + 60000, 7000), 1.5), ('think', 1, 'high', big(380000, 25000), 4), ('attack', 1, 'high', big(280000, 15000), 2.5), ('known', 1, 'low', big(50000, 2000), .5),
+            ('report', 1, 'high', big(330000, 20000), 3.5), ('cold', 1, 'medium', big(20000, 5000), 1), ('mend', 1, 'medium', big(80000, 9000), 1.5)]
 
 
 estimate = lambda R: sum(n * d for _, n, _, d, _ in plan(R))
@@ -141,7 +141,7 @@ def run(R):
     def fine(v):
         L = v['situations']
         return (['no more than twelve situations'] if len(L) > 12 else []) + ['situation %s: a field is missing' % s.get('n') for s in L if not all(s.get(x) for x in ('n', 'name', 'sign', 'question', 'for'))] + (['the numbers must run from 1'] if [s['n'] for s in L] != list(range(1, len(L) + 1)) else [])
-    S = R.ask('situations', [('all', 'high', ask_text(FOLDER + '/situations.md', text='\n'.join(told(R, v) for v in spread(moves, 1600)), most=12), R.whole('situations', fine))])['all']['situations']
+    S = R.ask('situations', [('all', 'high', ask_text(FOLDER + '/situations.md', text='\n'.join(told(R, v) for v in spread(moves, 1200)), most=12), R.whole('situations', fine))])['all']['situations']
     said = '\n'.join('%d. **%s** Sign: %s Question: %s For: %s%s' % (s['n'], s['name'], s['sign'], s['question'], s['for'], ' Apart: ' + s['apart'] if s.get('apart') else '') for s in S)
     parts, numbers = [moves[k:k + 220] for k in range(0, len(moves), 220)], {s['n'] for s in S} | {0}
 
@@ -157,7 +157,7 @@ def run(R):
     R.lens([dict(id=v['id'], words=v['words'] if v['words'] in R.T.M.text[v['id']].text else None, about=[x for x in (v.get('at'), v.get('shown')) if x], matter=v['matter'], kind=v['kind'], situation=name.get(v['situation'], 'none'), before=v['before'], saw=v['saw'], said=v['said'], asks=v['asks'],
                  found=v.get('found'), self=v['self'], next=v['next'], **{'yield': v['yield']}) for v in moves])
     held = {i for k in index for m in index[k]['matters'] for i in m['messages']}
-    numbers = R.write('counts.md', counts(R, S, moves, matters, len(held)) + '\n')
+    numbers = R.write('counts.md', R.made(index, 'the matters of design and of troubleshooting, each with all that the curator said in it') + counts(R, S, moves, matters, len(held)) + '\n')
 
     # ---- how good the lines are ----
     drawn = spread(moves, 40)
@@ -216,7 +216,7 @@ def run(R):
     best, whole = {}, []
     for m in sorted(matters, key=lambda m: -sum(v['yield'] in (2, 3) for v in rows[m['matter']])):
         k = start[m['matter']]['start'][:7]
-        if m.get('turn') and m['kind'] != 'other' and len(heads[m['matter']]) < 70000 and sum(map(len, whole)) + len(heads[m['matter']]) < 240000 and sum(x == k for x in best.values()) < 2 and len(best) < 6:
+        if m.get('turn') and m['kind'] != 'other' and len(heads[m['matter']]) < 80000 and sum(map(len, whole)) + len(heads[m['matter']]) < 210000 and sum(x == k for x in best.values()) < 2 and len(best) < 6:
             best[m['matter']] = k
             whole.append(heads[m['matter']])
     claims = R.ask('think', [('whole', 'high', ask_text(FOLDER + '/think.md', counts=numbers, situations=single, matters=ways, whole='\n\n'.join(whole) or 'None.'), R.whole('think', lambda v: ['no message has the ID %s' % i for i in ids_in(v) if i not in ids] + ([] if 3 <= len(v['situations']) <= 9 and v['across'] and v['agent'] else ['between three and nine situations, claims across them and the part for the agent are asked for'])))])['whole']
@@ -231,4 +231,4 @@ def run(R):
     known = R.ask('known', [('nine', 'low', ask_text(FOLDER + '/known.md', known=first[:60000], claims=text), R.whole('known', lambda v: [] if v['moves'] else ['no moves']))])['nine']
     judge += '\nAn earlier study had read a few episodes and named the curator\'s moves; this one did not know it. ' + json.dumps(known, ensure_ascii=False)
     used = ids_in(claims) + [i for v in attack['verdicts'] for i in v.get('ids') or ()]
-    R.report(2600, claims=text, attack=json.dumps(attack, indent=1, ensure_ascii=False), judge=judge, counts=numbers, cases=R.cases(used, before=900, after=900, own=1200))
+    R.report(3200, claims=text, attack=json.dumps(attack, indent=1, ensure_ascii=False), judge=judge, counts=numbers, cases=R.cases(used, before=900, after=900, own=1200))
