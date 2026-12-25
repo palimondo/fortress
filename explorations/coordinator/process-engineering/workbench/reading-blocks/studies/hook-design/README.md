@@ -20,7 +20,7 @@ A hook is worth its place if a program sees its moment, if it says something tha
 | Four stretches checked by hand | 30 | 17 | 10 | 3 |
 | Eight other cuts | 29 | 12 | 11 | 6 |
 
-- It found two of the things that the coordinator's own check of 14 December, 09:16, had missed and that a second one found an hour later.
+- Of some 24 things that the hand checks had found missing, it named about half. As many again it named that they had not found, one of which a second hand check found an hour later.
 - Sonnet and Opus were each asked at five of the twelve. Most of what the one named, the other named too. Sonnet costs 0.15 to 0.20 dollars at list price for a cut, Opus 0.34 to 0.44. Both take 20 to 30 seconds.
 - One of the eight cuts gave ten things, because the boot note of that hour lay on the disk and not on `main`. The hook reads the disk.
 
