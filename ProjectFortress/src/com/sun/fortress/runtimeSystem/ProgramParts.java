@@ -53,6 +53,9 @@ public final class ProgramParts {
     /** The start of the first line beside a part's code. */
     private static final String NAMES = "names ";
 
+    /** The digest of what a component publishes where that is nothing (repository/ComponentFacts). */
+    private static final String NOTHING = "-";
+
     private static final class Part {
         final String name;
         final File code;
@@ -105,7 +108,7 @@ public final class ProgramParts {
                     published.put(line.substring(0, last), line.substring(last + 1));
                 }
             }
-            return published.getOrDefault(key, "-");
+            return published.getOrDefault(key, NOTHING);
         }
     }
 
@@ -258,6 +261,8 @@ public final class ProgramParts {
                     misfits.add(p.name + " was compiled with a wrapper of the Java class " + java.replace('/', '.') + " that is not there now.");
             for (String f : p.facts) {
                 int from = f.indexOf(' '), to = f.lastIndexOf(' ');
+                // Code that was made while the other component said nothing, as one that was not written yet, rests on nothing of it.
+                if (f.substring(to + 1).equals(NOTHING)) continue;
                 Part other = parts.get(p.component(f.substring(0, from)));
                 String key = f.substring(from + 1, to), has = other == null ? null : other.published(key);
                 if (has != null && !has.equals(f.substring(to + 1)))

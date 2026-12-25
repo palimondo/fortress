@@ -173,6 +173,26 @@ public class ProgramPartsJUTest extends TestCaseWrapper {
         prints("linked", "started 42", dir, "FitNeeds");
     }
 
+    /** A program is compiled against an api, which is there before its component; its code knows nothing of the component and fits it. */
+    public void testAPartThatCameLater() throws Throwable {
+        forget("FitLater");
+        File dir = folder("later");
+        String cell = "  coerce[\\nat n, nat r, nat v\\](x: NaturalNumeral[\\n, r, v\\])", area = "  area(): ZZ32";
+        write(dir, "FitLater.fsi", "api FitLater", "trait Shape", "  abstract area(): ZZ32", "end", "object Square(side: ZZ32) extends Shape", area, "end",
+              "object Cell(v: ZZ32) extends Shape", cell, area, "end", "end");
+        // The join of the two arms asks for the classes of the part's types, and the numeral for its coercion.
+        File use = write(dir, "FitEarly.fss", "component FitEarly", "import FitLater.{...}", "export Executable", "three: Cell = 3",
+                         "pick(b: Boolean): Shape = if b then Square(3) else three end",
+                         "run(): () = do", "  println(\"started\")", "  println(pick(true).area())", "  println(pick(false).area())", "end", "end");
+        compiles("of the program before its part is written", use);
+        assertTrue("what the program's code asked of its part", Files.readAllLines(beside("FitEarly", ".fingerprint").toPath()).contains("fact FitLater class Square -"));
+        File part = write(dir, "FitLater.fss", "component FitLater", "export FitLater", "trait Shape", area, "end",
+                          "object Square(side: ZZ32) extends Shape", area + " = side side", "end",
+                          "object Cell(v: ZZ32) extends Shape", cell + " = Cell(v)", area + " = v", "end", "end");
+        compiles("of the part", part);
+        prints("compiled before its part", "started 9 3", dir, "FitEarly");
+    }
+
     public void testAnotherBuildAndAnotherLibrary() throws Throwable {
         File dir = folder("build");
         File part = part(dir, "FitBuilt", "answer(): ZZ32", "42"), use = user(dir, "FitBuilds", "FitBuilt", "answer()");
