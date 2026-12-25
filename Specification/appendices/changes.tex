@@ -6248,7 +6248,8 @@ its clauses; a \KWD{try} expression, by its block and its \KWD{catch} clauses;
 and a \KWD{label} expression, by its body and the \KWD{with} value of each
 \KWD{exit} from it.
 It says that the rule holds also where such an expression is the last of a
-block or the body of an \KWD{atomic} expression, and that a \KWD{throw} or an
+block or the body of an \KWD{atomic} expression, that the numerals of tuples
+among the results are read position by position, and that a \KWD{throw} or an
 \KWD{exit} among the results gives no value.
 The passage gains a box.
 \item[Rationale] This change does not follow from route~A; it follows the
@@ -6257,15 +6258,20 @@ fixes a type (\secref{revival-numerals}).
 A variable has one type, so the numerals that it can hold take one default
 together, whichever expression chooses among them: the reason that the sentence
 has for an \KWD{if} expression holds for each of the others.
-Both implementations already read a numeral that is such a result so.
+Two names bound to a pair are two variables, so the numerals at one position
+take one default together, and those at another position theirs.
+Both implementations read a numeral that is such a result so.
 A \KWD{throw} and an \KWD{exit} have the type \TYP{BottomType}, which adds
 nothing to the type of the expression.
 A reversal would restore the two forms, and then say what type the numerals in
-the others have.
+the others have; to read the numerals of all positions together instead, the
+sentence on tuples would say so.
 \item[Effect] Both implementations bind \VAR{y} as a \EXP{\mathbb{Z}64} where
 the results are 1 and 3000000000, in each of the forms.
 A \KWD{typecase} expression whose clauses end in \EXP{(1, 2)} and \EXP{(3, 4)}
-is a pair of \EXP{\mathbb{Z}32} values.
+is a pair of \EXP{\mathbb{Z}32} values, and one whose clauses end in
+\EXP{(1, 2)} and \EXP{(3000000000, 4)} is a pair of a \EXP{\mathbb{Z}64} and
+a \EXP{\mathbb{Z}32}.
 The text does not speak of a numeral beside a result that is no numeral, as a
 \EXP{\mathbb{Z}64} value.
 \item[Original text] The Working Draft of February 2011 does not say how such a

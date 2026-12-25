@@ -316,9 +316,11 @@ read in the same way where the value of the expression is bound to a variable
 declared without a type: numerals there take the narrowest default that holds
 them all, also where the expression is the last of a block or the body of an
 \KWD{atomic} expression.
+Where the results are tuples, the numerals at each position take together the
+narrowest default that holds them, each position by itself.
 A \KWD{throw} or an \KWD{exit} among them gives no value and does not count.
 \revision{revival-numeral-results}{The passage named the branches of an \KWD{if}
-or \KWD{case} expression alone.}
+or \KWD{case} expression alone, and did not speak of tuples.}
 Where the types to which a numeral can be converted are incomparable under
 $\morespecificeq$, as \EXP{\mathbb{Z}32} and \EXP{\mathbb{N}32} are, each
 taking a numeral and neither converting into the other, the numeral is read as
