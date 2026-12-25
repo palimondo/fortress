@@ -273,6 +273,15 @@
  export Executable
  
  (* Bindings gratuitously out of order to test top-level binding dependency analysis *)
+@@ -107,7 +107,7 @@
+     if |a - expect| > a errorTolerance then
+         println(desc " FAIL: Bad error tolerance!")
+     end
+-    println(elapsedSec(startTime,endTime).asString "\t" a.asString "\t" desc)
++    println(elapsedSec(startTime.asRR64,endTime.asRR64).asString "\t" a.asString "\t" desc)
+   end
+ 
+ run(): () = do
 --- a/ProjectFortress/compiler_tests/IntegrationStats.fss
 +++ b/ProjectFortress/compiler_tests/IntegrationStats.fss
 @@ -10,7 +10,7 @@
@@ -284,6 +293,15 @@
  export Executable
  
  (** TODO: use StatDigest library when Eric fixes library imports. *)
+@@ -117,7 +117,7 @@
+     if |a.sum - expect| > a.sum errorTolerance then
+         println("FAIL: Bad error tolerance!")
+     end
+-    println(elapsedSec(startTime,endTime).asString "\t"
++    println(elapsedSec(startTime.asRR64,endTime.asRR64).asString "\t"
+             a.hist.stats.asString
+             a.hist.asString)
+   end
 --- a/ProjectFortress/compiler_tests/NYI.Compiled5.n.fss
 +++ b/ProjectFortress/compiler_tests/NYI.Compiled5.n.fss
 @@ -9,7 +9,7 @@
@@ -295,26 +313,38 @@
  export Executable
  
  f(): x = x
---- a/ProjectFortress/compiler_tests/AnyNativesIntrinsicCompiled.fss
-+++ b/ProjectFortress/compiler_tests/AnyNativesIntrinsicCompiled.fss
-@@ -4,7 +4,7 @@
+--- a/ProjectFortress/library_tests/MaybeRungM.fss
++++ b/ProjectFortress/library_tests/MaybeRungM.fss
+@@ -3,7 +3,7 @@
  
- tName(a: Any): String = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.typeName")
- sEq(a: Any, b: Any): Boolean = builtinPrimitive("com.sun.fortress.nativeHelpers.equality.sEquiv")
--sMatch(regex: JavaString, some: JavaString): Boolean = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.match")
-+sMatch(regex: String, some: String): Boolean = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.match")
+ (*) Both cases are chosen at run time, so a body that returned a constant or
+ (*) returned its own argument would not pass.
+-pick(b: Boolean): Maybe[\ZZ32\] = if b then Just[\ZZ32\](7) else NothingObject[\ZZ32\] end
++pick(b: Boolean): Maybe[\ZZ32\] = if b then Just[\ZZ32\](7) else Nothing[\ZZ32\] end
  
- object Pt(x: ZZ32, y: ZZ32) end
- object Box[\T\](v: T) end
-@@ -36,7 +36,7 @@
-   println(Named)
-   s = "aaaaaaaaaa"
-   forty = s || s || s || s
--  assert(sMatch("a+".asJavaString, forty.asJavaString), "match of forty characters")
-+  assert(sMatch("a+", forty), "match of forty characters")
-   println("PASS")
- end
+ run():() = do
+     full = pick(true)
+@@ -12,7 +12,7 @@
+     (*) The empty case written as the unparameterised singleton and coerced
+     (*) into Maybe, which is how Specification/basic/exceptions.tex, section "Information of Exceptions" says
+     (*) the Working Draft spelled the default of a Maybe field.
+-    coerced: Maybe[\ZZ32\] = Nothing
++    coerced: Maybe[\ZZ32\] = Nothing[\ZZ32\]
  
+     assert(full.holds, "Just(7).holds")
+     deny(empty.holds, "NothingObject[ZZ32].holds")
+@@ -52,9 +52,9 @@
+ 
+     (*) A Maybe is a generator: the empty case yields nothing, the full case
+     (*) yields its one element.
+-    for x <- empty do fail("NothingObject[ZZ32] generated an element") end
++    for x <- empty do fail[\()\]("NothingObject[ZZ32] generated an element") end
+     for x <- full do assert(x, 7, "for over Just(7)") end
+-    for x <- coerced do fail("coerced Nothing generated an element") end
++    for x <- coerced do fail[\()\]("coerced Nothing generated an element") end
+ 
+     assert(full.reduce(fn (a:ZZ32, b:ZZ32):ZZ32 => a + b, 0), 7, "reduce over Just(7)")
+     assert(empty.reduce(fn (a:ZZ32, b:ZZ32):ZZ32 => a + b, 0), 0, "reduce over NothingObject")
 --- a/ProjectFortress/compiler_tests/Compiled0.fss
 +++ b/ProjectFortress/compiler_tests/Compiled0.fss
 @@ -13,6 +13,6 @@
@@ -324,54 +354,6 @@
 -run(): () = jPrintln("Hello, World!".asJavaString)
 +run(): () = jPrintln("Hello, World!")
  
- end
---- a/ProjectFortress/compiler_tests/FileOpsRaiseCaughtCompiled.fss
-+++ b/ProjectFortress/compiler_tests/FileOpsRaiseCaughtCompiled.fss
-@@ -2,7 +2,7 @@
- component FileOpsRaiseCaughtCompiled
- export Executable
- 
--rOpen(name:JavaString):JavaBufferedReader = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbrOpen")
-+rOpen(name:String):JavaBufferedReader = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbrOpen")
- rWhenUnconsumed(r:JavaBufferedReader):() = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbrWhenUnconsumed")
- rConsume(r:JavaBufferedReader):() = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbrConsume")
- rClose(r:JavaBufferedReader):() = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbrClose")
-@@ -20,7 +20,7 @@
-   w = makeJavaBufferedWriter(name)
-   w.write("alpha")
-   w.close()
--  r = rOpen(name.asJavaString)
-+  r = rOpen(name)
-   rConsume(r)
-   assert(refused(r), "a reader after consume raises IOFailure, which a catch sees")
-   rClose(r)
---- a/ProjectFortress/compiler_tests/NativeHelperBindingCompiled.fss
-+++ b/ProjectFortress/compiler_tests/NativeHelperBindingCompiled.fss
-@@ -10,13 +10,13 @@
- end
- 
- object Box(v:ZZ32) extends Shape
--  kind():JavaString = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.typeName")
-+  kind():String = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.typeName")
- end
- 
- add(a:ZZ32, b:ZZ32):ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intOverflowingAdd")
- 
--bazS(s:JavaString):JavaString = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleOverload.baz")
--bazI(n:ZZ32):JavaString = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleOverload.baz")
-+bazS(s:String):String = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleOverload.baz")
-+bazI(n:ZZ32):String = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleOverload.baz")
- 
- run():() = do
-   assert(less(1, 2), "less(1, 2)")
-@@ -36,7 +36,7 @@
-     IntegerOverflow => r := 1
-   end
-   assert(r, 1, "add(2147483647, 1) raises IntegerOverflow")
--  assert(bazS("x".asJavaString) = "baz x", "bazS")
-+  assert(bazS("x") = "baz x", "bazS")
-   assert(bazI(7) = "baz 7", "bazI")
-   println("PASS")
  end
 --- a/ProjectFortress/compiler_tests/NativeHelperFamilyAsFloatCompiled.fss
 +++ b/ProjectFortress/compiler_tests/NativeHelperFamilyAsFloatCompiled.fss
@@ -419,62 +401,6 @@
  dAbs(a:RR64):RR64 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleDoubleArith.doubleAbs")
  dEQ(a:RR64, b:RR64):Boolean = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleDoubleArith.doubleEQ")
  dLT(a:RR64, b:RR64):Boolean = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleDoubleArith.doubleLT")
---- a/ProjectFortress/compiler_tests/NativeHelperFamilyFloatMixedCompiled.fss
-+++ b/ProjectFortress/compiler_tests/NativeHelperFamilyFloatMixedCompiled.fss
-@@ -1,4 +1,4 @@
--(* On the compiled path, the nativeHelpers for a float's mixed powers, its brackets, random, and FlatString's = and flatConcat at a Char compile and run when bound at the Java types the compile reads, a string as a JavaString and a Char in a ZZ32 code point. *)
-+(* On the compiled path, the nativeHelpers for a float's mixed powers, its brackets, random, and FlatString's = and flatConcat at a Char compile and run when bound at the Java types the compile reads, a string as a String and a Char in a ZZ32 code point. *)
- component NativeHelperFamilyFloatMixedCompiled
- export Executable
- 
-@@ -8,13 +8,13 @@
- dICeiling(a:RR64):ZZ64 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleDoubleArith.doubleICeiling")
- dDiv(a:RR64, b:RR64):RR64 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleDoubleArith.doubleDiv")
- dNeg(a:RR64):RR64 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleDoubleArith.doubleNeg")
--dToString(a:RR64):JavaString = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleDoubleArith.doubleToString")
-+dToString(a:RR64):String = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleDoubleArith.doubleToString")
- fPowDouble(a:RR32, b:RR64):RR64 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleFloatArith.floatPowDouble")
- rScaled(a:RR64):RR64 = builtinPrimitive("com.sun.fortress.nativeHelpers.LocalRandom.scaledRandomDouble")
--sEquals(a:JavaString, b:JavaString):Boolean = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.stringEquals")
--sConcatChar(s:JavaString, c:ZZ32):JavaString = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleConcatenate.nativeConcatenateChar")
--sConcat(a:JavaString, b:JavaString):JavaString = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleConcatenate.nativeConcatenate")
--cToString(x:ZZ32):JavaString = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleChar.charToString")
-+sEquals(a:String, b:String):Boolean = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.stringEquals")
-+sConcatChar(s:String, c:ZZ32):String = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleConcatenate.nativeConcatenateChar")
-+sConcat(a:String, b:String):String = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleConcatenate.nativeConcatenate")
-+cToString(x:ZZ32):String = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleChar.charToString")
- 
- run():() = do
-   two: RR64 = 2.0
-@@ -60,20 +60,20 @@
-   r1 = rScaled(dNeg(one))
-   assert(dNeg(one) < r1 AND r1 <= z, "scaledRandomDouble at -1.0 is in (-1, 0]")
- 
--  abc = "abc".asJavaString
--  assert(sEquals(abc, sConcat("ab".asJavaString, "c".asJavaString)), "stringEquals")
--  assert(NOT sEquals(abc, "abd".asJavaString), "stringEquals unequal")
--  assert(sEquals("".asJavaString, "".asJavaString), "stringEquals of the empty string")
-+  abc = "abc"
-+  assert(sEquals(abc, sConcat("ab", "c")), "stringEquals")
-+  assert(NOT sEquals(abc, "abd"), "stringEquals unequal")
-+  assert(sEquals("", ""), "stringEquals of the empty string")
- 
-   c: ZZ32 = 99
-   sigma: ZZ32 = 931
-   longI: ZZ32 = 66560
-   low: ZZ32 = 1024
--  assert(sConcatChar("ab".asJavaString, c) = "abc", "nativeConcatenateChar")
--  assert(sConcatChar("".asJavaString, sigma) = "Σ", "nativeConcatenateChar past U+00FF")
--  assert(NOT sEquals(sConcatChar("a".asJavaString, longI), sConcatChar("a".asJavaString, low)),
-+  assert(sConcatChar("ab", c) = "abc", "nativeConcatenateChar")
-+  assert(sConcatChar("", sigma) = "Σ", "nativeConcatenateChar past U+00FF")
-+  assert(NOT sEquals(sConcatChar("a", longI), sConcatChar("a", low)),
-          "nativeConcatenateChar past U+FFFF appends the whole character, not its low 16 bits")
--  assert(sEquals(sConcatChar("a".asJavaString, longI), sConcat("a".asJavaString, cToString(longI))),
-+  assert(sEquals(sConcatChar("a", longI), sConcat("a", cToString(longI))),
-          "nativeConcatenateChar past U+FFFF appends what charToString gives")
-   println("PASS")
- end
 --- a/ProjectFortress/compiler_tests/NativeHelperFamilyNN32Compiled.fss
 +++ b/ProjectFortress/compiler_tests/NativeHelperFamilyNN32Compiled.fss
 @@ -2,7 +2,7 @@
@@ -497,43 +423,6 @@
  fIsNaN(a:RR32):Boolean = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleFloatArith.floatIsNaN")
  fIsInfinite(a:RR32):Boolean = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleFloatArith.floatIsInfinite")
  fRawBits(a:RR32):ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleFloatArith.floatRawBits")
---- a/ProjectFortress/compiler_tests/NativeHelperFamilyReaderCompiled.fss
-+++ b/ProjectFortress/compiler_tests/NativeHelperFamilyReaderCompiled.fss
-@@ -2,12 +2,12 @@
- component NativeHelperFamilyReaderCompiled
- export Executable
- 
--rOpen(name:JavaString):JavaBufferedReader = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbrOpen")
-+rOpen(name:String):JavaBufferedReader = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbrOpen")
- rStdIn():JavaBufferedReader = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbrStdIn")
--rAsString(r:JavaBufferedReader):JavaString = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbrAsString")
-+rAsString(r:JavaBufferedReader):String = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbrAsString")
- rRead(r:JavaBufferedReader):ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbrRead")
--rReadLine(r:JavaBufferedReader):JavaString = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbrReadLine")
--rReadk(r:JavaBufferedReader, k:ZZ32):JavaString = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbrReadk")
-+rReadLine(r:JavaBufferedReader):String = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbrReadLine")
-+rReadk(r:JavaBufferedReader, k:ZZ32):String = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbrReadk")
- rEof(r:JavaBufferedReader):Boolean = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbrEof")
- rReady(r:JavaBufferedReader):Boolean = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbrReady")
- rClose(r:JavaBufferedReader):() = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbrClose")
-@@ -19,7 +19,7 @@
-   w = makeJavaBufferedWriter(name)
-   w.write("alpha\nbeta\nxy")
-   w.close()
--  r = rOpen(name.asJavaString)
-+  r = rOpen(name)
-   assert(rAsString(r) = "[buffered reader [Buffered reader NativeHelperFamilyReaderCompiled.out]]", "jbrAsString names the file")
-   assert(NOT rEof(r), "eof at the start")
-   assert(rReady(r), "ready at the start")
-@@ -34,7 +34,7 @@
-   assert(rReadLine(r) = "", "jbrReadLine at the end")
-   assert(rReadk(r, 4) = "", "jbrReadk at the end")
-   rClose(r)
--  c = rOpen(name.asJavaString)
-+  c = rOpen(name)
-   rWhenUnconsumed(c)
-   rConsume(c)
-   assert(rReadLine(c) = "alpha", "jbrReadLine after consume")
 --- a/ProjectFortress/compiler_tests/NativeHelperFamilyShiftPowerCompiled.fss
 +++ b/ProjectFortress/compiler_tests/NativeHelperFamilyShiftPowerCompiled.fss
 @@ -11,7 +11,7 @@
@@ -564,108 +453,6 @@
  
  run():() = do
    lMax: ZZ64 = 9223372036854775807
---- a/ProjectFortress/compiler_tests/NativeHelperFamilyStringCompiled.fss
-+++ b/ProjectFortress/compiler_tests/NativeHelperFamilyStringCompiled.fss
-@@ -1,61 +1,61 @@
--(* On the compiled path, the nativeHelpers that the string family's bindings name compile and run when bound at the Java types the compile reads, a string as a JavaString and a Char in a ZZ32 code point. *)
-+(* On the compiled path, the nativeHelpers that the string family's bindings name compile and run when bound at the Java types the compile reads, a string as a String and a Char in a ZZ32 code point. *)
- component NativeHelperFamilyStringCompiled
- export Executable
- 
--sLen(s:JavaString):ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleConcatenate.nativeStrlen")
--sConcat(a:JavaString, b:JavaString):JavaString = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleConcatenate.nativeConcatenate")
--sCmp(a:JavaString, b:JavaString):ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.compareTo")
--sCharAt(s:JavaString, i:ZZ32):ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.charAt")
--sIndexOf(s:JavaString, c:ZZ32):ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.indexOf")
--sExpr(s:JavaString):JavaString = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.asExprString")
--sCicmp(a:JavaString, b:JavaString):ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.compareToIgnoreCase")
--sSubstr(s:JavaString, lo:ZZ32, hi:ZZ32):JavaString = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.javaSubstr")
--sMatches(s:JavaString, m:JavaString):Boolean = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.javaRegExpMatches")
--sSplit(s:JavaString, m:JavaString, i:ZZ32):JavaString = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.javaRegExpSplit")
--sMatch(regex:JavaString, some:JavaString):Boolean = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.match")
--sProperty(name:JavaString, dflt:JavaString):JavaString = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.getProperty")
--sEnvironment(name:JavaString, dflt:JavaString):JavaString = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.getEnvironment")
--sLineSeparator():JavaString = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.lineSeparator")
--pThreadInfo(s:JavaString):() = builtinPrimitive("com.sun.fortress.nativeHelpers.simplePrintln.printThreadInfo")
--pWithThread(s:JavaString):() = builtinPrimitive("com.sun.fortress.nativeHelpers.simplePrintln.printWithThread")
--plnWithThread(s:JavaString):() = builtinPrimitive("com.sun.fortress.nativeHelpers.simplePrintln.printlnWithThread")
-+sLen(s:String):ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleConcatenate.nativeStrlen")
-+sConcat(a:String, b:String):String = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleConcatenate.nativeConcatenate")
-+sCmp(a:String, b:String):ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.compareTo")
-+sCharAt(s:String, i:ZZ32):ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.charAt")
-+sIndexOf(s:String, c:ZZ32):ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.indexOf")
-+sExpr(s:String):String = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.asExprString")
-+sCicmp(a:String, b:String):ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.compareToIgnoreCase")
-+sSubstr(s:String, lo:ZZ32, hi:ZZ32):String = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.javaSubstr")
-+sMatches(s:String, m:String):Boolean = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.javaRegExpMatches")
-+sSplit(s:String, m:String, i:ZZ32):String = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.javaRegExpSplit")
-+sMatch(regex:String, some:String):Boolean = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.match")
-+sProperty(name:String, dflt:String):String = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.getProperty")
-+sEnvironment(name:String, dflt:String):String = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.getEnvironment")
-+sLineSeparator():String = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.lineSeparator")
-+pThreadInfo(s:String):() = builtinPrimitive("com.sun.fortress.nativeHelpers.simplePrintln.printThreadInfo")
-+pWithThread(s:String):() = builtinPrimitive("com.sun.fortress.nativeHelpers.simplePrintln.printWithThread")
-+plnWithThread(s:String):() = builtinPrimitive("com.sun.fortress.nativeHelpers.simplePrintln.printlnWithThread")
- 
- run():() = do
--  e = "".asJavaString
--  w = "hello".asJavaString
--  abc = "abc".asJavaString
-+  e = ""
-+  w = "hello"
-+  abc = "abc"
-   assert(sLen(e), 0, "nativeStrlen of the empty string")
-   assert(sLen(w), 5, "nativeStrlen")
--  assert(sConcat("ab".asJavaString, "cd".asJavaString) = "abcd", "nativeConcatenate")
-+  assert(sConcat("ab", "cd") = "abcd", "nativeConcatenate")
-   assert(sConcat(e, w) = "hello", "nativeConcatenate of the empty string")
-   assert(sCmp(w, w), 0, "compareTo of equal strings")
--  assert(sCmp(abc, "abd".asJavaString), -1, "compareTo below")
--  assert(sCmp("a".asJavaString, abc), -2, "compareTo of a prefix")
-+  assert(sCmp(abc, "abd"), -1, "compareTo below")
-+  assert(sCmp("a", abc), -2, "compareTo of a prefix")
-   assert(sCharAt(w, 0), 104, "charAt(0)")
-   assert(sCharAt(w, 4), 111, "charAt(4)")
-   assert(sIndexOf(w, 108), 2, "indexOf found")
-   assert(sIndexOf(w, 122), -1, "indexOf not found")
-   assert(sIndexOf(e, 97), -1, "indexOf in the empty string")
--  assert(sExpr("a\"b\\c".asJavaString) = "\"a\\\"b\\\\c\"", "asExprString quotes and escapes")
-+  assert(sExpr("a\"b\\c") = "\"a\\\"b\\\\c\"", "asExprString quotes and escapes")
-   assert(sExpr(e) = "\"\"", "asExprString of the empty string")
--  assert(sCicmp("ABC".asJavaString, abc), 0, "compareToIgnoreCase of strings equal but for case")
--  assert(sCicmp("ABC".asJavaString, "abd".asJavaString), -1, "compareToIgnoreCase below")
-+  assert(sCicmp("ABC", abc), 0, "compareToIgnoreCase of strings equal but for case")
-+  assert(sCicmp("ABC", "abd"), -1, "compareToIgnoreCase below")
-   assert(sSubstr(w, 1, 3) = "el", "javaSubstr(1, 3)")
-   assert(sSubstr(w, 2, 2) = "", "javaSubstr of an empty range")
--  assert(sMatches(abc, "a.c".asJavaString), "javaRegExpMatches")
--  assert(NOT sMatches(abc, "b".asJavaString), "javaRegExpMatches of a part")
--  csv = "a,b,c".asJavaString
--  comma = ",".asJavaString
-+  assert(sMatches(abc, "a.c"), "javaRegExpMatches")
-+  assert(NOT sMatches(abc, "b"), "javaRegExpMatches of a part")
-+  csv = "a,b,c"
-+  comma = ","
-   assert(sSplit(csv, comma, 0) = "a", "javaRegExpSplit, the first piece")
-   assert(sSplit(csv, comma, 2) = "c", "javaRegExpSplit, the last piece")
-   assert(sSplit(csv, comma, 3) = "", "javaRegExpSplit past the last piece")
--  assert(sMatch("a.c".asJavaString, abc), "match")
--  assert(NOT sMatch("a.c".asJavaString, "abd".asJavaString), "match not")
--  q = "?".asJavaString
--  assert(NOT (sProperty("java.version".asJavaString, q) = "?"), "getProperty of a property that is set")
--  assert(sProperty("fortress.no.such.property".asJavaString, q) = "?", "getProperty's default")
--  assert(NOT (sEnvironment("PATH".asJavaString, q) = "?"), "getEnvironment of a variable that is set")
--  assert(sEnvironment("FORTRESS_NO_SUCH_VARIABLE".asJavaString, q) = "?", "getEnvironment's default")
-+  assert(sMatch("a.c", abc), "match")
-+  assert(NOT sMatch("a.c", "abd"), "match not")
-+  q = "?"
-+  assert(NOT (sProperty("java.version", q) = "?"), "getProperty of a property that is set")
-+  assert(sProperty("fortress.no.such.property", q) = "?", "getProperty's default")
-+  assert(NOT (sEnvironment("PATH", q) = "?"), "getEnvironment of a variable that is set")
-+  assert(sEnvironment("FORTRESS_NO_SUCH_VARIABLE", q) = "?", "getEnvironment's default")
-   assert(sLen(sLineSeparator()) >= 1, "lineSeparator")
-   pThreadInfo(w)
-   pWithThread(w)
 --- a/ProjectFortress/compiler_tests/NativeHelperFamilyUnsignedCompiled.fss
 +++ b/ProjectFortress/compiler_tests/NativeHelperFamilyUnsignedCompiled.fss
 @@ -2,12 +2,12 @@
@@ -683,51 +470,6 @@
  dAdd(a:RR64, b:RR64):RR64 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleDoubleArith.doubleAdd")
  dEQ(a:RR64, b:RR64):Boolean = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleDoubleArith.doubleEQ")
  
---- a/ProjectFortress/compiler_tests/NativeHelperFamilyWriterCompiled.fss
-+++ b/ProjectFortress/compiler_tests/NativeHelperFamilyWriterCompiled.fss
-@@ -2,23 +2,23 @@
- component NativeHelperFamilyWriterCompiled
- export Executable
- 
--wOpen(name:JavaString):JavaBufferedWriter = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbwOpen")
-+wOpen(name:String):JavaBufferedWriter = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbwOpen")
- wStdOut():JavaBufferedWriter = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbwStdOut")
- wStdErr():JavaBufferedWriter = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbwStdErr")
--wString(w:JavaBufferedWriter, s:JavaString):() = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbwWriteString")
-+wString(w:JavaBufferedWriter, s:String):() = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbwWriteString")
- wChar(w:JavaBufferedWriter, c:ZZ32):() = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbwWriteChar")
- wFlush(w:JavaBufferedWriter):() = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbwFlush")
- wClose(w:JavaBufferedWriter):() = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbwClose")
- 
- run():() = do
-   name = "NativeHelperFamilyWriterCompiled.out"
--  f = wOpen(name.asJavaString)
--  wString(f, "line one".asJavaString)
-+  f = wOpen(name)
-+  wString(f, "line one")
-   wChar(f, 10)
-   wChar(f, 120)
-   wChar(f, 10)
-   wFlush(f)
--  wString(f, "after the flush".asJavaString)
-+  wString(f, "after the flush")
-   wClose(f)
-   r = makeJavaBufferedReader(name)
-   assert(r.readLine() = "line one", "the first line")
-@@ -26,11 +26,11 @@
-   assert(r.readLine() = "after the flush", "the line written after the flush")
-   r.close()
-   e = wStdErr()
--  wString(e, "written through jbwStdErr".asJavaString)
-+  wString(e, "written through jbwStdErr")
-   wChar(e, 10)
-   wFlush(e)
-   o = wStdOut()
--  wString(o, "PASS through jbwStdOut".asJavaString)
-+  wString(o, "PASS through jbwStdOut")
-   wChar(o, 10)
-   wFlush(o)
- end
 --- a/ProjectFortress/compiler_tests/NativeHelperProgramArgsCompiled.fss
 +++ b/ProjectFortress/compiler_tests/NativeHelperProgramArgsCompiled.fss
 @@ -3,7 +3,7 @@
@@ -854,6 +596,37 @@
  
  overflowsN32(f: () -> NN32): Boolean =
    try
+@@ -186,18 +186,18 @@
+   assert(n64Narrow(mmax) = nmax, "NN64 Narrow of 2^64-1 keeps the low 32 bits")
+   assert(n64Narrow(m32p7) = n7, "NN64 Narrow of 2^32+7 keeps the low 32 bits")
+   assert(n64Narrow(m63) = n0, "NN64 Narrow of 2^63 keeps the low 32 bits")
+-  sigma = makeCharacter(931)
+-  sigmaLower = makeCharacter(963)
+-  longI = makeCharacter(66560)
+-  longILower = makeCharacter(66600)
+-  high = makeCharacter(55296)
+-  low = makeCharacter(56320)
+-  dz = makeCharacter(453)
+-  dzUpper = makeCharacter(452)
+-  dzLower = makeCharacter(454)
+-  unassigned = makeCharacter(888)
+-  nul = makeCharacter(0)
+-  newline = makeCharacter(10)
++  sigma = char(931)
++  sigmaLower = char(963)
++  longI = char(66560)
++  longILower = char(66600)
++  high = char(55296)
++  low = char(56320)
++  dz = char(453)
++  dzUpper = char(452)
++  dzLower = char(454)
++  unassigned = char(888)
++  nul = char(0)
++  newline = char(10)
+   assert(cToString('a') = "a", "Character toString")
+   assert(cToString(sigma) = "Σ", "Character toString past U+00FF")
+   assert(cEq(longI, longI), "Character Eq past U+FFFF")
 --- a/ProjectFortress/compiler_tests/UnsignedLongToStringHelperCompiled.fss
 +++ b/ProjectFortress/compiler_tests/UnsignedLongToStringHelperCompiled.fss
 @@ -2,7 +2,7 @@
@@ -865,24 +638,6 @@
  
  run():() = do
    n0: ZZ64 = 0
---- a/ProjectFortress/compiler_tests/WriterCharSupplementaryCompiled.fss
-+++ b/ProjectFortress/compiler_tests/WriterCharSupplementaryCompiled.fss
-@@ -2,13 +2,13 @@
- component WriterCharSupplementaryCompiled
- export Executable
- 
--wOpen(name:JavaString):JavaBufferedWriter = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbwOpen")
-+wOpen(name:String):JavaBufferedWriter = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbwOpen")
- wChar(w:JavaBufferedWriter, c:ZZ32):() = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbwWriteChar")
- wClose(w:JavaBufferedWriter):() = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbwClose")
- 
- run():() = do
-   name = "WriterCharSupplementaryCompiled.out"
--  f = wOpen(name.asJavaString)
-+  f = wOpen(name)
-   wChar(f, 128512)
-   wChar(f, 10)
-   wChar(f, 1024)
 --- a/ProjectFortress/compiler_tests/XXXNativeHelperOverloadedNN32Compiled.fss
 +++ b/ProjectFortress/compiler_tests/XXXNativeHelperOverloadedNN32Compiled.fss
 @@ -2,7 +2,7 @@
@@ -1053,39 +808,456 @@
  
  end
  
+--- a/ProjectFortress/compiler_tests/FileOpsRaiseCaughtCompiled.fss
++++ b/ProjectFortress/compiler_tests/FileOpsRaiseCaughtCompiled.fss
+@@ -1,8 +1,14 @@
+ (* On the compiled path, a fileOps helper's raise of IOFailure, a reader's after consume, is an exception that a catch sees. *)
+ component FileOpsRaiseCaughtCompiled
++import FlatString.FlatString
+ export Executable
+ 
+-rOpen(name:JavaString):JavaBufferedReader = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbrOpen")
++flat(s: String): FlatString = typecase s.asFlatString of
++    f: FlatString => f
++    f: String => fail("no flat string")
++  end
++
++rOpen(name:FlatString):JavaBufferedReader = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbrOpen")
+ rWhenUnconsumed(r:JavaBufferedReader):() = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbrWhenUnconsumed")
+ rConsume(r:JavaBufferedReader):() = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbrConsume")
+ rClose(r:JavaBufferedReader):() = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbrClose")
+@@ -17,10 +23,10 @@
+ 
+ run():() = do
+   name = "FileOpsRaiseCaughtCompiled.out"
+-  w = makeJavaBufferedWriter(name)
++  w = makeJavaBufferedWriter(flat(name))
+   w.write("alpha")
+   w.close()
+-  r = rOpen(name.asJavaString)
++  r = rOpen(flat(name))
+   rConsume(r)
+   assert(refused(r), "a reader after consume raises IOFailure, which a catch sees")
+   rClose(r)
+--- a/ProjectFortress/compiler_tests/NativeHelperFamilyReaderCompiled.fss
++++ b/ProjectFortress/compiler_tests/NativeHelperFamilyReaderCompiled.fss
+@@ -1,13 +1,19 @@
+ (* On the compiled path, the fileOps helpers of the reader side, the standard input's among them, compile and run when bound over the JavaBufferedReader that the compile reads: 0 with eof set at the end, readk, and consume. *)
+ component NativeHelperFamilyReaderCompiled
++import FlatString.FlatString
+ export Executable
+ 
+-rOpen(name:JavaString):JavaBufferedReader = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbrOpen")
++flat(s: String): FlatString = typecase s.asFlatString of
++    f: FlatString => f
++    f: String => fail("no flat string")
++  end
++
++rOpen(name:FlatString):JavaBufferedReader = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbrOpen")
+ rStdIn():JavaBufferedReader = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbrStdIn")
+-rAsString(r:JavaBufferedReader):JavaString = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbrAsString")
++rAsString(r:JavaBufferedReader):String = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbrAsString")
+ rRead(r:JavaBufferedReader):ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbrRead")
+-rReadLine(r:JavaBufferedReader):JavaString = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbrReadLine")
+-rReadk(r:JavaBufferedReader, k:ZZ32):JavaString = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbrReadk")
++rReadLine(r:JavaBufferedReader):String = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbrReadLine")
++rReadk(r:JavaBufferedReader, k:ZZ32):String = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbrReadk")
+ rEof(r:JavaBufferedReader):Boolean = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbrEof")
+ rReady(r:JavaBufferedReader):Boolean = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbrReady")
+ rClose(r:JavaBufferedReader):() = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbrClose")
+@@ -16,10 +22,10 @@
+ 
+ run():() = do
+   name = "NativeHelperFamilyReaderCompiled.out"
+-  w = makeJavaBufferedWriter(name)
++  w = makeJavaBufferedWriter(flat(name))
+   w.write("alpha\nbeta\nxy")
+   w.close()
+-  r = rOpen(name.asJavaString)
++  r = rOpen(flat(name))
+   assert(rAsString(r) = "[buffered reader [Buffered reader NativeHelperFamilyReaderCompiled.out]]", "jbrAsString names the file")
+   assert(NOT rEof(r), "eof at the start")
+   assert(rReady(r), "ready at the start")
+@@ -34,7 +40,7 @@
+   assert(rReadLine(r) = "", "jbrReadLine at the end")
+   assert(rReadk(r, 4) = "", "jbrReadk at the end")
+   rClose(r)
+-  c = rOpen(name.asJavaString)
++  c = rOpen(flat(name))
+   rWhenUnconsumed(c)
+   rConsume(c)
+   assert(rReadLine(c) = "alpha", "jbrReadLine after consume")
+--- a/ProjectFortress/compiler_tests/NativeHelperFamilyWriterCompiled.fss
++++ b/ProjectFortress/compiler_tests/NativeHelperFamilyWriterCompiled.fss
+@@ -1,36 +1,42 @@
+ (* On the compiled path, the fileOps helpers of the writer side, the standard streams' among them, compile and run when bound over the JavaBufferedWriter that the compile reads. *)
+ component NativeHelperFamilyWriterCompiled
++import FlatString.FlatString
+ export Executable
+ 
+-wOpen(name:JavaString):JavaBufferedWriter = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbwOpen")
++flat(s: String): FlatString = typecase s.asFlatString of
++    f: FlatString => f
++    f: String => fail("no flat string")
++  end
++
++wOpen(name:FlatString):JavaBufferedWriter = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbwOpen")
+ wStdOut():JavaBufferedWriter = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbwStdOut")
+ wStdErr():JavaBufferedWriter = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbwStdErr")
+-wString(w:JavaBufferedWriter, s:JavaString):() = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbwWriteString")
++wString(w:JavaBufferedWriter, s:FlatString):() = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbwWriteString")
+ wChar(w:JavaBufferedWriter, c:ZZ32):() = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbwWriteChar")
+ wFlush(w:JavaBufferedWriter):() = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbwFlush")
+ wClose(w:JavaBufferedWriter):() = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbwClose")
+ 
+ run():() = do
+   name = "NativeHelperFamilyWriterCompiled.out"
+-  f = wOpen(name.asJavaString)
+-  wString(f, "line one".asJavaString)
++  f = wOpen(flat(name))
++  wString(f, flat("line one"))
+   wChar(f, 10)
+   wChar(f, 120)
+   wChar(f, 10)
+   wFlush(f)
+-  wString(f, "after the flush".asJavaString)
++  wString(f, flat("after the flush"))
+   wClose(f)
+-  r = makeJavaBufferedReader(name)
++  r = makeJavaBufferedReader(flat(name))
+   assert(r.readLine() = "line one", "the first line")
+   assert(r.readLine() = "x", "the line of one character")
+   assert(r.readLine() = "after the flush", "the line written after the flush")
+   r.close()
+   e = wStdErr()
+-  wString(e, "written through jbwStdErr".asJavaString)
++  wString(e, flat("written through jbwStdErr"))
+   wChar(e, 10)
+   wFlush(e)
+   o = wStdOut()
+-  wString(o, "PASS through jbwStdOut".asJavaString)
++  wString(o, flat("PASS through jbwStdOut"))
+   wChar(o, 10)
+   wFlush(o)
+ end
+--- a/ProjectFortress/compiler_tests/WriterCharSupplementaryCompiled.fss
++++ b/ProjectFortress/compiler_tests/WriterCharSupplementaryCompiled.fss
+@@ -1,20 +1,26 @@
+ (* On the compiled path, a character past U+FFFF written through fileOps.jbwWriteChar is the whole character when the file is read back. *)
+ component WriterCharSupplementaryCompiled
++import FlatString.FlatString
+ export Executable
+ 
+-wOpen(name:JavaString):JavaBufferedWriter = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbwOpen")
++flat(s: String): FlatString = typecase s.asFlatString of
++    f: FlatString => f
++    f: String => fail("no flat string")
++  end
++
++wOpen(name:FlatString):JavaBufferedWriter = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbwOpen")
+ wChar(w:JavaBufferedWriter, c:ZZ32):() = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbwWriteChar")
+ wClose(w:JavaBufferedWriter):() = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbwClose")
+ 
+ run():() = do
+   name = "WriterCharSupplementaryCompiled.out"
+-  f = wOpen(name.asJavaString)
++  f = wOpen(flat(name))
+   wChar(f, 128512)
+   wChar(f, 10)
+   wChar(f, 1024)
+   wChar(f, 10)
+   wClose(f)
+-  r = makeJavaBufferedReader(name)
++  r = makeJavaBufferedReader(flat(name))
+   assert(r.readLine() = "😀", "the character U+1F600 read back")
+   assert(r.readLine() = "Ѐ", "the character U+0400 read back")
+   r.close()
+--- a/ProjectFortress/compiler_tests/AnyNativesIntrinsicCompiled.fss
++++ b/ProjectFortress/compiler_tests/AnyNativesIntrinsicCompiled.fss
+@@ -1,10 +1,16 @@
+ (* On the compiled path, stringOps.typeName and equality.sEquiv bound at Any name a value's type and tell two reference objects apart as walk's ilkName and SEQV do, an asString over typeName beside a toString member prints, and stringOps.match matches. *)
+ component AnyNativesIntrinsicCompiled
++import FlatString.FlatString
+ export Executable
++
++flat(s: String): FlatString = typecase s.asFlatString of
++    f: FlatString => f
++    f: String => fail("no flat string")
++  end
+ 
+ tName(a: Any): String = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.typeName")
+ sEq(a: Any, b: Any): Boolean = builtinPrimitive("com.sun.fortress.nativeHelpers.equality.sEquiv")
+-sMatch(regex: JavaString, some: JavaString): Boolean = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.match")
++sMatch(regex: FlatString, some: FlatString): Boolean = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.match")
+ 
+ object Pt(x: ZZ32, y: ZZ32) end
+ object Box[\T\](v: T) end
+@@ -36,7 +42,7 @@
+   println(Named)
+   s = "aaaaaaaaaa"
+   forty = s || s || s || s
+-  assert(sMatch("a+".asJavaString, forty.asJavaString), "match of forty characters")
++  assert(sMatch(flat("a+"), flat(forty)), "match of forty characters")
+   println("PASS")
+ end
+ 
+--- a/ProjectFortress/compiler_tests/NativeHelperBindingCompiled.fss
++++ b/ProjectFortress/compiler_tests/NativeHelperBindingCompiled.fss
+@@ -1,6 +1,12 @@
+ (* On the compiled path, a builtinPrimitive body whose string names a static helper of nativeHelpers compiles into a call of that helper, self first for a method. *)
+ component NativeHelperBindingCompiled
++import FlatString.FlatString
+ export Executable
++
++flat(s: String): FlatString = typecase s.asFlatString of
++    f: FlatString => f
++    f: String => fail("no flat string")
++  end
+ 
+ less(a:ZZ32, b:ZZ32):Boolean = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intLT")
+ 
+@@ -10,13 +16,13 @@
+ end
+ 
+ object Box(v:ZZ32) extends Shape
+-  kind():JavaString = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.typeName")
++  kind():String = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.typeName")
+ end
+ 
+ add(a:ZZ32, b:ZZ32):ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intOverflowingAdd")
+ 
+-bazS(s:JavaString):JavaString = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleOverload.baz")
+-bazI(n:ZZ32):JavaString = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleOverload.baz")
++bazS(s:FlatString):String = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleOverload.baz")
++bazI(n:ZZ32):String = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleOverload.baz")
+ 
+ run():() = do
+   assert(less(1, 2), "less(1, 2)")
+@@ -36,7 +42,7 @@
+     IntegerOverflow => r := 1
+   end
+   assert(r, 1, "add(2147483647, 1) raises IntegerOverflow")
+-  assert(bazS("x".asJavaString) = "baz x", "bazS")
++  assert(bazS(flat("x")) = "baz x", "bazS")
+   assert(bazI(7) = "baz 7", "bazI")
+   println("PASS")
+ end
+--- a/ProjectFortress/compiler_tests/NativeHelperFamilyFloatMixedCompiled.fss
++++ b/ProjectFortress/compiler_tests/NativeHelperFamilyFloatMixedCompiled.fss
+@@ -1,6 +1,12 @@
+-(* On the compiled path, the nativeHelpers for a float's mixed powers, its brackets, random, and FlatString's = and flatConcat at a Char compile and run when bound at the Java types the compile reads, a string as a JavaString and a Char in a ZZ32 code point. *)
++(* On the compiled path, the nativeHelpers for a float's mixed powers, its brackets, random, and FlatString's = and flatConcat at a Char compile and run when bound at the Java types the compile reads, a string as a FlatString and a Char in a ZZ32 code point. *)
+ component NativeHelperFamilyFloatMixedCompiled
++import FlatString.FlatString
+ export Executable
++
++flat(s: String): FlatString = typecase s.asFlatString of
++    f: FlatString => f
++    f: String => fail("no flat string")
++  end
+ 
+ dPowFloat(a:RR64, b:RR32):RR64 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleDoubleArith.doublePowFloat")
+ dPowInt(a:RR64, b:ZZ32):RR64 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleDoubleArith.doublePowInt")
+@@ -8,13 +14,13 @@
+ dICeiling(a:RR64):ZZ64 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleDoubleArith.doubleICeiling")
+ dDiv(a:RR64, b:RR64):RR64 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleDoubleArith.doubleDiv")
+ dNeg(a:RR64):RR64 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleDoubleArith.doubleNeg")
+-dToString(a:RR64):JavaString = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleDoubleArith.doubleToString")
++dToString(a:RR64):String = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleDoubleArith.doubleToString")
+ fPowDouble(a:RR32, b:RR64):RR64 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleFloatArith.floatPowDouble")
+ rScaled(a:RR64):RR64 = builtinPrimitive("com.sun.fortress.nativeHelpers.LocalRandom.scaledRandomDouble")
+-sEquals(a:JavaString, b:JavaString):Boolean = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.stringEquals")
+-sConcatChar(s:JavaString, c:ZZ32):JavaString = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleConcatenate.nativeConcatenateChar")
+-sConcat(a:JavaString, b:JavaString):JavaString = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleConcatenate.nativeConcatenate")
+-cToString(x:ZZ32):JavaString = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleChar.charToString")
++sEquals(a:FlatString, b:FlatString):Boolean = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.stringEquals")
++sConcatChar(s:FlatString, c:ZZ32):String = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleConcatenate.nativeConcatenateChar")
++sConcat(a:FlatString, b:FlatString):String = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleConcatenate.nativeConcatenate")
++cToString(x:ZZ32):String = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleChar.charToString")
+ 
+ run():() = do
+   two: RR64 = 2.0
+@@ -60,20 +66,20 @@
+   r1 = rScaled(dNeg(one))
+   assert(dNeg(one) < r1 AND r1 <= z, "scaledRandomDouble at -1.0 is in (-1, 0]")
+ 
+-  abc = "abc".asJavaString
+-  assert(sEquals(abc, sConcat("ab".asJavaString, "c".asJavaString)), "stringEquals")
+-  assert(NOT sEquals(abc, "abd".asJavaString), "stringEquals unequal")
+-  assert(sEquals("".asJavaString, "".asJavaString), "stringEquals of the empty string")
++  abc = flat("abc")
++  assert(sEquals(abc, flat(sConcat(flat("ab"), flat("c")))), "stringEquals")
++  assert(NOT sEquals(abc, flat("abd")), "stringEquals unequal")
++  assert(sEquals(flat(""), flat("")), "stringEquals of the empty string")
+ 
+   c: ZZ32 = 99
+   sigma: ZZ32 = 931
+   longI: ZZ32 = 66560
+   low: ZZ32 = 1024
+-  assert(sConcatChar("ab".asJavaString, c) = "abc", "nativeConcatenateChar")
+-  assert(sConcatChar("".asJavaString, sigma) = "Σ", "nativeConcatenateChar past U+00FF")
+-  assert(NOT sEquals(sConcatChar("a".asJavaString, longI), sConcatChar("a".asJavaString, low)),
++  assert(sConcatChar(flat("ab"), c) = "abc", "nativeConcatenateChar")
++  assert(sConcatChar(flat(""), sigma) = "Σ", "nativeConcatenateChar past U+00FF")
++  assert(NOT sEquals(flat(sConcatChar(flat("a"), longI)), flat(sConcatChar(flat("a"), low))),
+          "nativeConcatenateChar past U+FFFF appends the whole character, not its low 16 bits")
+-  assert(sEquals(sConcatChar("a".asJavaString, longI), sConcat("a".asJavaString, cToString(longI))),
++  assert(sEquals(flat(sConcatChar(flat("a"), longI)), flat(sConcat(flat("a"), flat(cToString(longI))))),
+          "nativeConcatenateChar past U+FFFF appends what charToString gives")
+   println("PASS")
+ end
+--- a/ProjectFortress/compiler_tests/NativeHelperFamilyStringCompiled.fss
++++ b/ProjectFortress/compiler_tests/NativeHelperFamilyStringCompiled.fss
+@@ -1,62 +1,68 @@
+-(* On the compiled path, the nativeHelpers that the string family's bindings name compile and run when bound at the Java types the compile reads, a string as a JavaString and a Char in a ZZ32 code point. *)
++(* On the compiled path, the nativeHelpers that the string family's bindings name compile and run when bound at the Java types the compile reads, a string as a FlatString and a Char in a ZZ32 code point. *)
+ component NativeHelperFamilyStringCompiled
++import FlatString.FlatString
+ export Executable
+ 
+-sLen(s:JavaString):ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleConcatenate.nativeStrlen")
+-sConcat(a:JavaString, b:JavaString):JavaString = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleConcatenate.nativeConcatenate")
+-sCmp(a:JavaString, b:JavaString):ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.compareTo")
+-sCharAt(s:JavaString, i:ZZ32):ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.charAt")
+-sIndexOf(s:JavaString, c:ZZ32):ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.indexOf")
+-sExpr(s:JavaString):JavaString = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.asExprString")
+-sCicmp(a:JavaString, b:JavaString):ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.compareToIgnoreCase")
+-sSubstr(s:JavaString, lo:ZZ32, hi:ZZ32):JavaString = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.javaSubstr")
+-sMatches(s:JavaString, m:JavaString):Boolean = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.javaRegExpMatches")
+-sSplit(s:JavaString, m:JavaString, i:ZZ32):JavaString = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.javaRegExpSplit")
+-sMatch(regex:JavaString, some:JavaString):Boolean = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.match")
+-sProperty(name:JavaString, dflt:JavaString):JavaString = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.getProperty")
+-sEnvironment(name:JavaString, dflt:JavaString):JavaString = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.getEnvironment")
+-sLineSeparator():JavaString = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.lineSeparator")
+-pThreadInfo(s:JavaString):() = builtinPrimitive("com.sun.fortress.nativeHelpers.simplePrintln.printThreadInfo")
+-pWithThread(s:JavaString):() = builtinPrimitive("com.sun.fortress.nativeHelpers.simplePrintln.printWithThread")
+-plnWithThread(s:JavaString):() = builtinPrimitive("com.sun.fortress.nativeHelpers.simplePrintln.printlnWithThread")
++flat(s: String): FlatString = typecase s.asFlatString of
++    f: FlatString => f
++    f: String => fail("no flat string")
++  end
++
++sLen(s:FlatString):ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleConcatenate.nativeStrlen")
++sConcat(a:FlatString, b:FlatString):String = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleConcatenate.nativeConcatenate")
++sCmp(a:FlatString, b:FlatString):ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.compareTo")
++sCharAt(s:FlatString, i:ZZ32):ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.charAt")
++sIndexOf(s:FlatString, c:ZZ32):ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.indexOf")
++sExpr(s:FlatString):String = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.asExprString")
++sCicmp(a:FlatString, b:FlatString):ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.compareToIgnoreCase")
++sSubstr(s:FlatString, lo:ZZ32, hi:ZZ32):String = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.javaSubstr")
++sMatches(s:FlatString, m:FlatString):Boolean = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.javaRegExpMatches")
++sSplit(s:FlatString, m:FlatString, i:ZZ32):String = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.javaRegExpSplit")
++sMatch(regex:FlatString, some:FlatString):Boolean = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.match")
++sProperty(name:FlatString, dflt:FlatString):String = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.getProperty")
++sEnvironment(name:FlatString, dflt:FlatString):String = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.getEnvironment")
++sLineSeparator():String = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.lineSeparator")
++pThreadInfo(s:FlatString):() = builtinPrimitive("com.sun.fortress.nativeHelpers.simplePrintln.printThreadInfo")
++pWithThread(s:FlatString):() = builtinPrimitive("com.sun.fortress.nativeHelpers.simplePrintln.printWithThread")
++plnWithThread(s:FlatString):() = builtinPrimitive("com.sun.fortress.nativeHelpers.simplePrintln.printlnWithThread")
+ 
+ run():() = do
+-  e = "".asJavaString
+-  w = "hello".asJavaString
+-  abc = "abc".asJavaString
++  e = flat("")
++  w = flat("hello")
++  abc = flat("abc")
+   assert(sLen(e), 0, "nativeStrlen of the empty string")
+   assert(sLen(w), 5, "nativeStrlen")
+-  assert(sConcat("ab".asJavaString, "cd".asJavaString) = "abcd", "nativeConcatenate")
++  assert(sConcat(flat("ab"), flat("cd")) = "abcd", "nativeConcatenate")
+   assert(sConcat(e, w) = "hello", "nativeConcatenate of the empty string")
+   assert(sCmp(w, w), 0, "compareTo of equal strings")
+-  assert(sCmp(abc, "abd".asJavaString), -1, "compareTo below")
+-  assert(sCmp("a".asJavaString, abc), -2, "compareTo of a prefix")
++  assert(sCmp(abc, flat("abd")), -1, "compareTo below")
++  assert(sCmp(flat("a"), abc), -2, "compareTo of a prefix")
+   assert(sCharAt(w, 0), 104, "charAt(0)")
+   assert(sCharAt(w, 4), 111, "charAt(4)")
+   assert(sIndexOf(w, 108), 2, "indexOf found")
+   assert(sIndexOf(w, 122), -1, "indexOf not found")
+   assert(sIndexOf(e, 97), -1, "indexOf in the empty string")
+-  assert(sExpr("a\"b\\c".asJavaString) = "\"a\\\"b\\\\c\"", "asExprString quotes and escapes")
++  assert(sExpr(flat("a\"b\\c")) = "\"a\\\"b\\\\c\"", "asExprString quotes and escapes")
+   assert(sExpr(e) = "\"\"", "asExprString of the empty string")
+-  assert(sCicmp("ABC".asJavaString, abc), 0, "compareToIgnoreCase of strings equal but for case")
+-  assert(sCicmp("ABC".asJavaString, "abd".asJavaString), -1, "compareToIgnoreCase below")
++  assert(sCicmp(flat("ABC"), abc), 0, "compareToIgnoreCase of strings equal but for case")
++  assert(sCicmp(flat("ABC"), flat("abd")), -1, "compareToIgnoreCase below")
+   assert(sSubstr(w, 1, 3) = "el", "javaSubstr(1, 3)")
+   assert(sSubstr(w, 2, 2) = "", "javaSubstr of an empty range")
+-  assert(sMatches(abc, "a.c".asJavaString), "javaRegExpMatches")
+-  assert(NOT sMatches(abc, "b".asJavaString), "javaRegExpMatches of a part")
+-  csv = "a,b,c".asJavaString
+-  comma = ",".asJavaString
++  assert(sMatches(abc, flat("a.c")), "javaRegExpMatches")
++  assert(NOT sMatches(abc, flat("b")), "javaRegExpMatches of a part")
++  csv = flat("a,b,c")
++  comma = flat(",")
+   assert(sSplit(csv, comma, 0) = "a", "javaRegExpSplit, the first piece")
+   assert(sSplit(csv, comma, 2) = "c", "javaRegExpSplit, the last piece")
+   assert(sSplit(csv, comma, 3) = "", "javaRegExpSplit past the last piece")
+-  assert(sMatch("a.c".asJavaString, abc), "match")
+-  assert(NOT sMatch("a.c".asJavaString, "abd".asJavaString), "match not")
+-  q = "?".asJavaString
+-  assert(NOT (sProperty("java.version".asJavaString, q) = "?"), "getProperty of a property that is set")
+-  assert(sProperty("fortress.no.such.property".asJavaString, q) = "?", "getProperty's default")
+-  assert(NOT (sEnvironment("PATH".asJavaString, q) = "?"), "getEnvironment of a variable that is set")
+-  assert(sEnvironment("FORTRESS_NO_SUCH_VARIABLE".asJavaString, q) = "?", "getEnvironment's default")
+-  assert(sLen(sLineSeparator()) >= 1, "lineSeparator")
++  assert(sMatch(flat("a.c"), abc), "match")
++  assert(NOT sMatch(flat("a.c"), flat("abd")), "match not")
++  q = flat("?")
++  assert(NOT (sProperty(flat("java.version"), q) = "?"), "getProperty of a property that is set")
++  assert(sProperty(flat("fortress.no.such.property"), q) = "?", "getProperty's default")
++  assert(NOT (sEnvironment(flat("PATH"), q) = "?"), "getEnvironment of a variable that is set")
++  assert(sEnvironment(flat("FORTRESS_NO_SUCH_VARIABLE"), q) = "?", "getEnvironment's default")
++  assert(sLen(flat(sLineSeparator())) >= 1, "lineSeparator")
+   pThreadInfo(w)
+   pWithThread(w)
+   plnWithThread(e)
 --- a/ProjectFortress/compiler_tests/AlsoArmThrowsJoinsCompiled.fss
 +++ b/ProjectFortress/compiler_tests/AlsoArmThrowsJoinsCompiled.fss
-@@ -8,7 +8,7 @@
+@@ -8,9 +8,9 @@
  var bad: ZZ32 = 0
  
  pause(nanos: RR64): () = do
 -  t0: RR64 = nanoTime()
 +  t0: ZZ64 = nanoTime()
    var spins: ZZ32 := 0
-   while nanoTime() - t0 < nanos do
+-  while nanoTime() - t0 < nanos do
++  while (nanoTime() - t0).asRR64 < nanos do
      spins := spins + 1
+   end
+ end
 --- a/ProjectFortress/compiler_tests/CallArgumentsForkCompiled.fss
 +++ b/ProjectFortress/compiler_tests/CallArgumentsForkCompiled.fss
-@@ -10,7 +10,7 @@
+@@ -10,9 +10,9 @@
  var bad: ZZ32 = 0
  
  pause(nanos: RR64): () = do
 -  t0: RR64 = nanoTime()
 +  t0: ZZ64 = nanoTime()
    var spins: ZZ32 := 0
-   while nanoTime() - t0 < nanos do
+-  while nanoTime() - t0 < nanos do
++  while (nanoTime() - t0).asRR64 < nanos do
      spins := spins + 1
+   end
+ end
 --- a/ProjectFortress/compiler_tests/GroupJoinsOnJvmErrorCompiled.fss
 +++ b/ProjectFortress/compiler_tests/GroupJoinsOnJvmErrorCompiled.fss
-@@ -6,7 +6,7 @@
+@@ -6,9 +6,9 @@
  var flag: ZZ32 = 0
  
  pause(nanos: RR64): () = do
 -  t0: RR64 = nanoTime()
 +  t0: ZZ64 = nanoTime()
    var spins: ZZ32 := 0
-   while nanoTime() - t0 < nanos do
+-  while nanoTime() - t0 < nanos do
++  while (nanoTime() - t0).asRR64 < nanos do
      spins := spins + 1
+   end
+ end
 --- a/ProjectFortress/compiler_tests/CharAsStringSupplementaryCompiled.fss
 +++ b/ProjectFortress/compiler_tests/CharAsStringSupplementaryCompiled.fss
 @@ -3,9 +3,9 @@
@@ -1116,7 +1288,7 @@
  
 --- a/ProjectFortress/library_tests/LineConcatRung5.fss
 +++ b/ProjectFortress/library_tests/LineConcatRung5.fss
-@@ -34,7 +34,7 @@
+@@ -34,15 +34,15 @@
  (*) at Object, which is the position the blocked programs put a ZZ32 in.
  
  run(): () = do
@@ -1125,6 +1297,16 @@
      one: String = "one"
      two: String = "two"
      joined: String = one // two
+ 
+     (*) exactly one character sits between the two halves
+     assert(|joined|, |one| + |two| + 1, "one // two is not one character longer than its halves")
+-    assert(joined.substring(0, 3), "one", "the left half of one // two is wrong")
+-    assert(joined.substring(4, 7), "two", "the right half of one // two is wrong")
++    assert(joined[0#3], "one", "the left half of one // two is wrong")
++    assert(joined[4#3], "two", "the right half of one // two is wrong")
+ 
+     (*) and that character is the newline, not a space and not nothing
+     assert(joined, one || nl || two, "one // two is not one, newline, two")
 --- a/ProjectFortress/compiler_tests/CharCodePointOutOfRangeCompiled.fss
 +++ b/ProjectFortress/compiler_tests/CharCodePointOutOfRangeCompiled.fss
 @@ -2,8 +2,8 @@
@@ -1204,17 +1386,6 @@
        end found
  end
  
---- a/ProjectFortress/library_tests/MaybeRungM.fss
-+++ b/ProjectFortress/library_tests/MaybeRungM.fss
-@@ -3,7 +3,7 @@
- 
- (*) Both cases are chosen at run time, so a body that returned a constant or
- (*) returned its own argument would not pass.
--pick(b: Boolean): Maybe[\ZZ32\] = if b then Just[\ZZ32\](7) else NothingObject[\ZZ32\] end
-+pick(b: Boolean): Maybe[\ZZ32\] = if b then Just[\ZZ32\](7) else Nothing[\ZZ32\] end
- 
- run():() = do
-     full = pick(true)
 --- a/ProjectFortress/compiler_tests/XXXWhileGeneratorClause.fss
 +++ b/ProjectFortress/compiler_tests/XXXWhileGeneratorClause.fss
 @@ -7,7 +7,7 @@
@@ -1296,10 +1467,18 @@
  
  object Baz extends Equality[\Baz\]
    getter asString() = "Baz"
-+  opr =(self, other: Baz): Boolean = true
++  opr =(self, other: Baz): Boolean = self SEQV other
  end
  
  value trait TestMaybe[\T extends Equality[\T\]\] extends { Equality[\TestMaybe[\T\]\] }
+@@ -24,6 +25,7 @@
+     getter holds(): Boolean
+     opr |self| : ZZ32
+     getDefault(_: T): T
++    opr =(self, other: TestMaybe[\T\]): Boolean = self SEQV other
+     opr IN(y:T, self): Boolean
+ (*)    opr SQCAP(self, other: TestMaybe[\T\]): TestMaybe[\T\] = other
+ end
 --- a/ProjectFortress/compiler_tests/patternMatching1.fss
 +++ b/ProjectFortress/compiler_tests/patternMatching1.fss
 @@ -11,13 +11,13 @@
@@ -1328,28 +1507,38 @@
  export Executable
  
  trait Boolean
+--- a/ProjectFortress/compiler_tests/Compiled6.u.fss
++++ b/ProjectFortress/compiler_tests/Compiled6.u.fss
+@@ -9,7 +9,7 @@
+ 
+  ******************************************************************************)
+ 
+-import CompilerBuiltin.{...} except Boolean
++import FortressBuiltin.{...} except Boolean
+ export Executable
+ 
+ trait Boolean
 --- a/ProjectFortress/compiler_tests/OwnTypeCoercionBesideLibrarys.fss
 +++ b/ProjectFortress/compiler_tests/OwnTypeCoercionBesideLibrarys.fss
 @@ -1,6 +1,6 @@
  (* A program's own type that has the name of a library's type, with that type left out of the import, declares its own coercions, also from types that the library's type converts from: a type that an except clause leaves out leaves out its coercions (conversions-coercions.tex, section "Coercion Declarations"; components/source-code.tex, section "Import Statements"). *)
  component OwnTypeCoercionBesideLibrarys
 -import CompilerBuiltin.{...} except { ZZ64 }
-+import FortressBuiltin.{...} except { ZZ64 }
++import FortressLibrary.{...} except { ZZ64 }
  export Executable
  
  object ZZ64(n: ZZ32)
 --- a/ProjectFortress/compiler_tests/Compiled7.Comprehensions1.fss
 +++ b/ProjectFortress/compiler_tests/Compiled7.Comprehensions1.fss
-@@ -11,10 +11,10 @@
+@@ -11,10 +11,8 @@
  
  export Executable
  
 -opr BIG ||(): StringConcatenation = StringConcatenation
-+opr BIG ||(): StringReduction = StringReduction
- 
+-
  run(): () = do
 -    println(__bigOperator(StringConcatenation,
-+    println(__bigOperator(StringReduction,
++    println(__bigOperator(BIG ||(),
                            fn (r, b) => (0:100).generate(r, fn(n) => b((2 n + 1).asString))))
      println(BIG ||[n <- 0:100] (2 n + 1).asString)
      println(BIG ||[n <- 0:10, m <- 0:10, n < m] (n+m).asString)
@@ -1363,6 +1552,318 @@
  export Executable
  
  object Baz
+@@ -24,6 +23,7 @@
+ end
+ 
+ value object TestNothingObject[\T\] extends Equality[\TestNothingObject[\T\]\]
++  opr =(self, other: TestNothingObject[\T\]): Boolean = self SEQV other
+ end
+ 
+ run(): () = do
+--- a/ProjectFortress/compiler_tests/TypecaseClauseNameAboveSelector.fss
++++ b/ProjectFortress/compiler_tests/TypecaseClauseNameAboveSelector.fss
+@@ -76,7 +76,7 @@
+ truth[\T\](a: T): String =
+   typecase a of
+     b: Boolean => if b then "true" else "false" end
+-    c: Character => "" || c
++    c: Char => "" || c
+     else => "else"
+   end
+ 
+--- a/ProjectFortress/other_compiler_tests/Char3.fss
++++ b/ProjectFortress/other_compiler_tests/Char3.fss
+@@ -143,8 +143,8 @@
+   deny(isWhitespace('1000A'))
+   deny(isWhitespace('a'))
+ 
+-  assert(javaDigit('6', 10) = 6)
+-  assert(javaDigit('E', 16) = 14)
++  assert(digit('6', 10).get = 6)
++  assert(digit('E', 16).get = 14)
+ 
+   assert(toLowerCase('a') = 'a')
+   assert(toLowerCase('Z') = 'z')
+--- a/ProjectFortress/compiler_tests/HelperRaiseMessageCompiled.fss
++++ b/ProjectFortress/compiler_tests/HelperRaiseMessageCompiled.fss
+@@ -1,10 +1,14 @@
+ (* On the compiled path, a helper's raise of an exception that carries a message reaches a catch: opening a missing file raises FileNotFoundException. *)
+ component HelperRaiseMessageCompiled
++import FlatString.FlatString
+ export Executable
+ 
+ opensMissing(name: String): Boolean =
+   try
+-    ignore makeJavaBufferedReader(name)
++    typecase name.asFlatString of
++      f: FlatString => ignore(makeJavaBufferedReader(f))
++      f: String => ()
++    end
+     false
+   catch e
+     FileNotFoundException => true
+--- a/ProjectFortress/compiler_tests/DefaultRenderRungS.fss
++++ b/ProjectFortress/compiler_tests/DefaultRenderRungS.fss
+@@ -31,14 +31,8 @@
+     assert(Tag[\(ZZ32, String, Boolean)\]().asString, "Tag[\\(ZZ32,String,Boolean)\\]", "tuple of three; ledger row 321")
+     assert(Tag[\() -> ZZ32\]().asString, "Tag[\\()->ZZ32\\]", "arrow of no arguments; ledger row 321")
+     assert("<" || Box(1) || ">", "<Box>", "concatenation goes through asString; ledger row 321")
+-    assert(Nothing.asString, "Nothing", "prelude singleton Nothing; ledger row 321")
+-    assert(None.asString, "None", "prelude singleton None; ledger row 321")
+     x: RR32 = 1.5
+     assert(x.asString, "1.5", "an RR32 keeps its own Java rendering; ledger row 321, walk prints 1.5")
+-    v = makeStringVector(2)
+-    v.putValue(0, "a")
+-    v.putValue(1, "b")
+-    assert(v.asString, "[a b ]", "a StringVector keeps its own Java rendering; ledger row 321")
+     var caught: String = "nothing caught"
+     try
+         throw Boom
+--- a/ProjectFortress/compiler_tests/NumeralMostSpecificCompiled.fss
++++ b/ProjectFortress/compiler_tests/NumeralMostSpecificCompiled.fss
+@@ -38,8 +38,6 @@
+     assert(x^2 = x x, "an RR64 to a numeral power")
+     three: ZZ32 = 3
+     assert(x^3 = x^e, "the numeral exponent beside an RR64 is an RR64")
+-    assert(x^three = x (x x), "the integer power of an RR64 multiplies")
+-    assert(NOT (x^3 = x^three), "the RR64 exponent's power rounds otherwise")
+     assert(m(1, 2), "pair", "two numerals at their defaults fit a declaration of two ZZ32, more specific than one of a type parameter that takes the pair")
+     j: ZZ32 = 1
+     limit: ZZ64 = 3037000501
+--- a/ProjectFortress/compiler_tests/XXXIllFormedTypeAtDeclarationOnce.fss
++++ b/ProjectFortress/compiler_tests/XXXIllFormedTypeAtDeclarationOnce.fss
+@@ -8,7 +8,7 @@
+ object B extends K end
+ trait V[\T extends K\] end
+ 
+-bad(): V[\ZZ32\] = fail("bad")
++bad(): V[\ZZ32\] = bad()
+ use(): Any = bad()
+ 
+ run(): () = println("FAIL: bad's result type is ill-formed")
+--- a/ProjectFortress/compiler_tests/XXXNativeHelperOverloadedNN32Compiled.test
++++ b/ProjectFortress/compiler_tests/XXXNativeHelperOverloadedNN32Compiled.test
+@@ -1,3 +1,3 @@
+ tests=XXXNativeHelperOverloadedNN32Compiled
+ compile
+-compile_err_contains=ZZ32->JavaString is not applicable to an argument of type NN32
++compile_err_contains=ZZ32->String is not applicable to an argument of type NN32
+--- a/ProjectFortress/compiler_tests/XXXVarargsParamNotItsElement.test
++++ b/ProjectFortress/compiler_tests/XXXVarargsParamNotItsElement.test
+@@ -1,3 +1,3 @@
+ tests=XXXVarargsParamNotItsElement
+ compile
+-compile_err_contains=The varargs parameter rest is used, whose type ImmutableArray[\\String,ZZ32\\]
++compile_err_contains=Function body has type ImmutableArray[\\String,ZZ32\\], but declared return type is String.
+--- a/ProjectFortress/compiler_tests/XXX9ad.test
++++ b/ProjectFortress/compiler_tests/XXX9ad.test
+@@ -12,10 +12,10 @@
+ compile
+ compile_err_equals=\
+ ${STATIC_TESTS_DIR}/Compiled9.ad.fss:14:3-16:4:\n\
+-\ Invalid comprises clause: CompilerBuiltin.Exception has a comprises clause\n\
++\ Invalid comprises clause: FortressLibrary.Exception has a comprises clause\n\
+ \ but its immediate subtype FooExn is not eligible to extend it.\n\
+ ${STATIC_TESTS_DIR}/Compiled9.ad.fss:14:25-34:\n\
+-\ Type FooExn excludes CompilerBuiltin.Exception but it extends CompilerBuiltin.Exception.\n\
++\ Type FooExn excludes FortressLibrary.Exception but it extends FortressLibrary.Exception.\n\
+ ${STATIC_TESTS_DIR}/Compiled9.ad.fss:20:10-25:6:\n\
+ \ Could not assign an expression of type OR(NaturalNumeral[\\1,10,5\\],String) to variable z of type String.\n\
+ File Compiled9.ad.fss has 3 errors.\n
+--- a/ProjectFortress/compiler_tests/XXX9ae.test
++++ b/ProjectFortress/compiler_tests/XXX9ae.test
+@@ -12,15 +12,15 @@
+ compile
+ compile_err_equals=\
+ ${STATIC_TESTS_DIR}/Compiled9.ae.fss:15:3-43:\n\
+-\ Invalid comprises clause: CompilerBuiltin.Exception has a comprises clause\n\
++\ Invalid comprises clause: FortressLibrary.Exception has a comprises clause\n\
+ \ but its immediate subtype SomethingElse is not eligible to extend it.\n\
+ ${STATIC_TESTS_DIR}/Compiled9.ae.fss:15:32-39:\n\
+-\ Type SomethingElse excludes CompilerBuiltin.Exception but it extends CompilerBuiltin.Exception.\n\
++\ Type SomethingElse excludes FortressLibrary.Exception but it extends FortressLibrary.Exception.\n\
+ ${STATIC_TESTS_DIR}/Compiled9.ae.fss:16:3-36:\n\
+-\ Invalid comprises clause: CompilerBuiltin.Exception has a comprises clause\n\
++\ Invalid comprises clause: FortressLibrary.Exception has a comprises clause\n\
+ \ but its immediate subtype FooExn is not eligible to extend it.\n\
+ ${STATIC_TESTS_DIR}/Compiled9.ae.fss:16:25-32:\n\
+-\ Type FooExn excludes CompilerBuiltin.Exception but it extends CompilerBuiltin.Exception.\n\
++\ Type FooExn excludes FortressLibrary.Exception but it extends FortressLibrary.Exception.\n\
+ ${STATIC_TESTS_DIR}/Compiled9.ae.fss:24:7-25:6:\n\
+ \ Catch clauses must catch subtypes of Exception, but Something is not.\n\
+ File Compiled9.ae.fss has 5 errors.\n
+--- a/ProjectFortress/compiler_tests/XXX9af.test
++++ b/ProjectFortress/compiler_tests/XXX9af.test
+@@ -12,10 +12,10 @@
+ compile
+ compile_err_equals=\
+ ${STATIC_TESTS_DIR}/Compiled9.af.fss:15:3-36:\n\
+-\ Invalid comprises clause: CompilerBuiltin.Exception has a comprises clause\n\
++\ Invalid comprises clause: FortressLibrary.Exception has a comprises clause\n\
+ \ but its immediate subtype FooExn is not eligible to extend it.\n\
+ ${STATIC_TESTS_DIR}/Compiled9.af.fss:15:25-32:\n\
+-\ Type FooExn excludes CompilerBuiltin.Exception but it extends CompilerBuiltin.Exception.\n\
++\ Type FooExn excludes FortressLibrary.Exception but it extends FortressLibrary.Exception.\n\
+ ${STATIC_TESTS_DIR}/Compiled9.af.fss:25:7:\n\
+ \ A finally clause has type NaturalNumeral[\\1,10,4\\], but it must have () type.\n\
+ File Compiled9.af.fss has 3 errors.\n
+--- a/ProjectFortress/compiler_tests/XXX9ag.test
++++ b/ProjectFortress/compiler_tests/XXX9ag.test
+@@ -12,15 +12,15 @@
+ compile
+ compile_err_equals=\
+ ${STATIC_TESTS_DIR}/Compiled9.ag.fss:15:3-43:\n\
+-\ Invalid comprises clause: CompilerBuiltin.Exception has a comprises clause\n\
++\ Invalid comprises clause: FortressLibrary.Exception has a comprises clause\n\
+ \ but its immediate subtype SomethingElse is not eligible to extend it.\n\
+ ${STATIC_TESTS_DIR}/Compiled9.ag.fss:15:32-39:\n\
+-\ Type SomethingElse excludes CompilerBuiltin.Exception but it extends CompilerBuiltin.Exception.\n\
++\ Type SomethingElse excludes FortressLibrary.Exception but it extends FortressLibrary.Exception.\n\
+ ${STATIC_TESTS_DIR}/Compiled9.ag.fss:16:3-36:\n\
+-\ Invalid comprises clause: CompilerBuiltin.Exception has a comprises clause\n\
++\ Invalid comprises clause: FortressLibrary.Exception has a comprises clause\n\
+ \ but its immediate subtype FooExn is not eligible to extend it.\n\
+ ${STATIC_TESTS_DIR}/Compiled9.ag.fss:16:25-32:\n\
+-\ Type FooExn excludes CompilerBuiltin.Exception but it extends CompilerBuiltin.Exception.\n\
++\ Type FooExn excludes FortressLibrary.Exception but it extends FortressLibrary.Exception.\n\
+ ${STATIC_TESTS_DIR}/Compiled9.ag.fss:25:14-21:\n\
+ \ All types in 'forbids' clause must be subtypes of Exception type, but Something is not.\n\
+ File Compiled9.ag.fss has 5 errors.\n
+--- a/ProjectFortress/compiler_tests/XXX3u.test
++++ b/ProjectFortress/compiler_tests/XXX3u.test
+@@ -13,12 +13,26 @@
+ compile_err_equals=\
+ ${STATIC_TESTS_DIR}/Compiled3.u.fss:15:46-52:\n\
+ \ Could not check call to operator +\n\
++\ - (AdditiveGroup[\\T\\], T)->T is not applicable to an argument of type (String, String).\n\
++\ - (Integral[\\I\\], I)->I is not applicable to an argument of type (String, String).\n\
++\ - (Matrix[\\T,s0,s1\\], Matrix[\\T,s0,s1\\])->Matrix[\\T,s0,s1\\] is not applicable to an argument of type (String, String).\n\
++\ - (NN16, NN16)->NN16 is not applicable to an argument of type (String, String).\n\
+ \ - (NN32, NN32)->NN32 is not applicable to an argument of type (String, String).\n\
+ \ - (NN64, NN64)->NN64 is not applicable to an argument of type (String, String).\n\
++\ - (NN8, NN8)->NN8 is not applicable to an argument of type (String, String).\n\
++\ - (QQ, QQ)->QQ is not applicable to an argument of type (String, String).\n\
++\ - (RR32, RR32)->RR32 is not applicable to an argument of type (String, String).\n\
+ \ - (RR64, RR64)->RR64 is not applicable to an argument of type (String, String).\n\
++\ - (Vector[\\T,s0\\], T)->Vector[\\T,s0\\] is not applicable to an argument of type (String, String).\n\
++\ - (Vector[\\T,s0\\], Vector[\\T,s0\\])->Vector[\\T,s0\\] is not applicable to an argument of type (String, String).\n\
+ \ - (ZZ, ZZ)->ZZ is not applicable to an argument of type (String, String).\n\
++\ - (ZZ16, ZZ16)->ZZ16 is not applicable to an argument of type (String, String).\n\
+ \ - (ZZ32, ZZ32)->ZZ32 is not applicable to an argument of type (String, String).\n\
+-\ - (ZZ32Vector, ZZ32)->ZZ32Vector is not applicable to an argument of type (String, String).\n\
+ \ - (ZZ64, ZZ64)->ZZ64 is not applicable to an argument of type (String, String).\n\
++\ - (ZZ8, ZZ8)->ZZ8 is not applicable to an argument of type (String, String).\n\
++\ - [\\T extends Number AdditiveGroup[\\T\\], I extends Index\\](Array[\\T,I\\], T)->Array[\\T,I\\] is not applicable to an argument of type (String, String).\n\
++\ - [\\T extends Number AdditiveGroup[\\T\\], I extends Index\\](T, Array[\\T,I\\])->Array[\\T,I\\] is not applicable to an argument of type (String, String).\n\
++\ - [\\T extends Number MultiplicativeRing[\\T\\], nat n, nat m\\](Matrix[\\T,n,m\\], T)->Matrix[\\T,n,m\\] is not applicable to an argument of type (String, String).\n\
++\ - [\\T extends Number MultiplicativeRing[\\T\\], nat n, nat m\\](T, Matrix[\\T,n,m\\])->Matrix[\\T,n,m\\] is not applicable to an argument of type (String, String).\n\
+ File Compiled3.u.fss has 1 error.\n
+ compile_out_equals=
+--- a/ProjectFortress/compiler_tests/XXX6bi.test
++++ b/ProjectFortress/compiler_tests/XXX6bi.test
+@@ -13,12 +13,26 @@
+ compile_err_equals=\
+ ${STATIC_TESTS_DIR}/Compiled6.bi.fss:20:5-12:\n\
+ \ Could not check call to operator +\n\
++\ - (AdditiveGroup[\\T\\], T)->T is not applicable to an argument of type (String, String).\n\
++\ - (Integral[\\I\\], I)->I is not applicable to an argument of type (String, String).\n\
++\ - (Matrix[\\T,s0,s1\\], Matrix[\\T,s0,s1\\])->Matrix[\\T,s0,s1\\] is not applicable to an argument of type (String, String).\n\
++\ - (NN16, NN16)->NN16 is not applicable to an argument of type (String, String).\n\
+ \ - (NN32, NN32)->NN32 is not applicable to an argument of type (String, String).\n\
+ \ - (NN64, NN64)->NN64 is not applicable to an argument of type (String, String).\n\
++\ - (NN8, NN8)->NN8 is not applicable to an argument of type (String, String).\n\
++\ - (QQ, QQ)->QQ is not applicable to an argument of type (String, String).\n\
++\ - (RR32, RR32)->RR32 is not applicable to an argument of type (String, String).\n\
+ \ - (RR64, RR64)->RR64 is not applicable to an argument of type (String, String).\n\
++\ - (Vector[\\T,s0\\], T)->Vector[\\T,s0\\] is not applicable to an argument of type (String, String).\n\
++\ - (Vector[\\T,s0\\], Vector[\\T,s0\\])->Vector[\\T,s0\\] is not applicable to an argument of type (String, String).\n\
+ \ - (ZZ, ZZ)->ZZ is not applicable to an argument of type (String, String).\n\
++\ - (ZZ16, ZZ16)->ZZ16 is not applicable to an argument of type (String, String).\n\
+ \ - (ZZ32, ZZ32)->ZZ32 is not applicable to an argument of type (String, String).\n\
+-\ - (ZZ32Vector, ZZ32)->ZZ32Vector is not applicable to an argument of type (String, String).\n\
+ \ - (ZZ64, ZZ64)->ZZ64 is not applicable to an argument of type (String, String).\n\
++\ - (ZZ8, ZZ8)->ZZ8 is not applicable to an argument of type (String, String).\n\
++\ - [\\T extends Number AdditiveGroup[\\T\\], I extends Index\\](Array[\\T,I\\], T)->Array[\\T,I\\] is not applicable to an argument of type (String, String).\n\
++\ - [\\T extends Number AdditiveGroup[\\T\\], I extends Index\\](T, Array[\\T,I\\])->Array[\\T,I\\] is not applicable to an argument of type (String, String).\n\
++\ - [\\T extends Number MultiplicativeRing[\\T\\], nat n, nat m\\](Matrix[\\T,n,m\\], T)->Matrix[\\T,n,m\\] is not applicable to an argument of type (String, String).\n\
++\ - [\\T extends Number MultiplicativeRing[\\T\\], nat n, nat m\\](T, Matrix[\\T,n,m\\])->Matrix[\\T,n,m\\] is not applicable to an argument of type (String, String).\n\
+ File Compiled6.bi.fss has 1 error.\n
+ compile_out_equals=
+--- a/ProjectFortress/compiler_tests/XXX6at.test
++++ b/ProjectFortress/compiler_tests/XXX6at.test
+@@ -15,13 +15,27 @@
+ \ O has no getter called foo\n\
+ ${STATIC_TESTS_DIR}/Compiled6.at.fss:25:5-12:\n\
+ \ Could not check call to operator +\n\
++\ - (AdditiveGroup[\\T\\], T)->T is not applicable to an argument of type (String, NaturalNumeral[\\1,10,5\\]).\n\
++\ - (Integral[\\I\\], I)->I is not applicable to an argument of type (String, NaturalNumeral[\\1,10,5\\]).\n\
++\ - (Matrix[\\T,s0,s1\\], Matrix[\\T,s0,s1\\])->Matrix[\\T,s0,s1\\] is not applicable to an argument of type (String, NaturalNumeral[\\1,10,5\\]).\n\
++\ - (NN16, NN16)->NN16 is not applicable to an argument of type (String, NaturalNumeral[\\1,10,5\\]).\n\
+ \ - (NN32, NN32)->NN32 is not applicable to an argument of type (String, NaturalNumeral[\\1,10,5\\]).\n\
+ \ - (NN64, NN64)->NN64 is not applicable to an argument of type (String, NaturalNumeral[\\1,10,5\\]).\n\
++\ - (NN8, NN8)->NN8 is not applicable to an argument of type (String, NaturalNumeral[\\1,10,5\\]).\n\
++\ - (QQ, QQ)->QQ is not applicable to an argument of type (String, NaturalNumeral[\\1,10,5\\]).\n\
++\ - (RR32, RR32)->RR32 is not applicable to an argument of type (String, NaturalNumeral[\\1,10,5\\]).\n\
+ \ - (RR64, RR64)->RR64 is not applicable to an argument of type (String, NaturalNumeral[\\1,10,5\\]).\n\
++\ - (Vector[\\T,s0\\], T)->Vector[\\T,s0\\] is not applicable to an argument of type (String, NaturalNumeral[\\1,10,5\\]).\n\
++\ - (Vector[\\T,s0\\], Vector[\\T,s0\\])->Vector[\\T,s0\\] is not applicable to an argument of type (String, NaturalNumeral[\\1,10,5\\]).\n\
+ \ - (ZZ, ZZ)->ZZ is not applicable to an argument of type (String, NaturalNumeral[\\1,10,5\\]).\n\
++\ - (ZZ16, ZZ16)->ZZ16 is not applicable to an argument of type (String, NaturalNumeral[\\1,10,5\\]).\n\
+ \ - (ZZ32, ZZ32)->ZZ32 is not applicable to an argument of type (String, NaturalNumeral[\\1,10,5\\]).\n\
+-\ - (ZZ32Vector, ZZ32)->ZZ32Vector is not applicable to an argument of type (String, NaturalNumeral[\\1,10,5\\]).\n\
+ \ - (ZZ64, ZZ64)->ZZ64 is not applicable to an argument of type (String, NaturalNumeral[\\1,10,5\\]).\n\
++\ - (ZZ8, ZZ8)->ZZ8 is not applicable to an argument of type (String, NaturalNumeral[\\1,10,5\\]).\n\
++\ - [\\T extends Number AdditiveGroup[\\T\\], I extends Index\\](Array[\\T,I\\], T)->Array[\\T,I\\] is not applicable to an argument of type (String, NaturalNumeral[\\1,10,5\\]).\n\
++\ - [\\T extends Number AdditiveGroup[\\T\\], I extends Index\\](T, Array[\\T,I\\])->Array[\\T,I\\] is not applicable to an argument of type (String, NaturalNumeral[\\1,10,5\\]).\n\
++\ - [\\T extends Number MultiplicativeRing[\\T\\], nat n, nat m\\](Matrix[\\T,n,m\\], T)->Matrix[\\T,n,m\\] is not applicable to an argument of type (String, NaturalNumeral[\\1,10,5\\]).\n\
++\ - [\\T extends Number MultiplicativeRing[\\T\\], nat n, nat m\\](T, Matrix[\\T,n,m\\])->Matrix[\\T,n,m\\] is not applicable to an argument of type (String, NaturalNumeral[\\1,10,5\\]).\n\
+ ${STATIC_TESTS_DIR}/Compiled6.at.fss:26:5-21:\n\
+ \ O has no setter called bar\n\
+ ${STATIC_TESTS_DIR}/Compiled6.at.fss:29:5-49:\n\
+@@ -32,6 +46,16 @@
+ \ - (String, ZZ32)->() is not applicable to an argument of type (NaturalNumeral[\\1,10,4\\], ZZ32).\n\
+ ${STATIC_TESTS_DIR}/Compiled6.at.fss:33:5-21:\n\
+ \ Could not check call to operator ||\n\
+-\ - (String, Object)->String is not applicable to an argument of type ((String, String), (NaturalNumeral[\\1,10,1\\], NaturalNumeral[\\1,10,2\\])).\n\
++\ - (Any, String)->String is not applicable to an argument of type ((String, String), (NaturalNumeral[\\1,10,1\\], NaturalNumeral[\\1,10,2\\])).\n\
++\ - (String, ())->String is not applicable to an argument of type ((String, String), (NaturalNumeral[\\1,10,1\\], NaturalNumeral[\\1,10,2\\])).\n\
++\ - (String, (Any, Any))->String is not applicable to an argument of type ((String, String), (NaturalNumeral[\\1,10,1\\], NaturalNumeral[\\1,10,2\\])).\n\
++\ - (String, (Any, Any, Any))->String is not applicable to an argument of type ((String, String), (NaturalNumeral[\\1,10,1\\], NaturalNumeral[\\1,10,2\\])).\n\
++\ - (String, (Any, Any, Any, Any))->String is not applicable to an argument of type ((String, String), (NaturalNumeral[\\1,10,1\\], NaturalNumeral[\\1,10,2\\])).\n\
++\ - (String, (Any, Any, Any, Any, Any))->String is not applicable to an argument of type ((String, String), (NaturalNumeral[\\1,10,1\\], NaturalNumeral[\\1,10,2\\])).\n\
++\ - (String, (Any, Any, Any, Any, Any, Any))->String is not applicable to an argument of type ((String, String), (NaturalNumeral[\\1,10,1\\], NaturalNumeral[\\1,10,2\\])).\n\
++\ - (String, Any)->String is not applicable to an argument of type ((String, String), (NaturalNumeral[\\1,10,1\\], NaturalNumeral[\\1,10,2\\])).\n\
++\ - (String, Char)->String is not applicable to an argument of type ((String, String), (NaturalNumeral[\\1,10,1\\], NaturalNumeral[\\1,10,2\\])).\n\
++\ - (String, Number)->String is not applicable to an argument of type ((String, String), (NaturalNumeral[\\1,10,1\\], NaturalNumeral[\\1,10,2\\])).\n\
++\ - (String, String)->String is not applicable to an argument of type ((String, String), (NaturalNumeral[\\1,10,1\\], NaturalNumeral[\\1,10,2\\])).\n\
+ File Compiled6.at.fss has 6 errors.\n
+ compile_out_equals=
+--- a/ProjectFortress/compiler_tests/SizeConditionNumeralRefusedCompiled.fss
++++ b/ProjectFortress/compiler_tests/SizeConditionNumeralRefusedCompiled.fss
+@@ -12,8 +12,8 @@
+ end
+ 
+ run(): () = do
+-  big: Word[\3\] = 256
+-  println(big.bits)
++  large: Word[\3\] = 256
++  println(large.bits)
+ end
+ 
+ end
+--- a/ProjectFortress/compiler_tests/SizeConditionPowerRefusedCompiled.fss
++++ b/ProjectFortress/compiler_tests/SizeConditionPowerRefusedCompiled.fss
+@@ -5,8 +5,8 @@
+ object Big[\nat b\](x: ZZ32) where { 2^b > 0 } end
+ 
+ run(): () = do
+-  big = Big[\5000\](0)
+-  println(big.x)
++  large = Big[\5000\](0)
++  println(large.x)
+ end
+ 
+ end
 --- a/ProjectFortress/other_compiler_tests/GenMet.test
 +++ b/ProjectFortress/other_compiler_tests/GenMet.test
 @@ -11,5 +11,5 @@

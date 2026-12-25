@@ -1,21 +1,314 @@
 test	verdict	first line
+compiler_tests/AbstractFieldDefined.test	pass	run AbstractFieldDefined: Passed
+compiler_tests/AccessorTypeWhereBound.test	pass	typecheck AccessorTypeWhereBound: 
 compiler_tests/ArrowCoercionThunkLink.test	pass	link XXXArrowCoercionThunk: 
 compiler_tests/ArrowNotationDeclLink.test	pass	link XXXArrowNotationDecl: 
+compiler_tests/ArrowVariableAssignedSubtype.test	pass	run ArrowVariableAssignedSubtype: Passed
 compiler_tests/AtomicBlockLaterArgumentLink.test	pass	link XXXAtomicBlockLaterArgument: 
 compiler_tests/BoolStaticArgMethodWrittenLink.test	pass	link XXXBoolStaticArgMethodWritten: 
 compiler_tests/BoolStaticArgRunLink.test	pass	link XXXBoolStaticArgRun: 
+compiler_tests/BoxDotSpellingsRungW.test	pass	run BoxDotSpellingsRungW: PASS
+compiler_tests/BoxDotSpellingsRungWLink.test	pass	link BoxDotSpellingsRungW: 
+compiler_tests/ChooseTableCompiledRungE.test	pass	run ChooseTableCompiledRungE: PASS
+compiler_tests/ChooseTableCompiledRungELink.test	pass	link ChooseTableCompiledRungE: 
+compiler_tests/Compiled5.ar.test	pass	run Compiled5.ar: Passed
+compiler_tests/CompoundAssignFieldIntersection.test	pass	run CompoundAssignFieldIntersection: Passed
+compiler_tests/ComprisesValueAtListedTypeCompiled.test	pass	run ComprisesValueAtListedTypeCompiled: Passed
+compiler_tests/ComprisesValueAtTypecaseArmRun.test	pass	run ComprisesValueAtTypecaseArmRun: Passed
+compiler_tests/ComprisesValueAtTypecaseArmRunLink.test	pass	link ComprisesValueAtTypecaseArmRun: 
 compiler_tests/ComprisesWhereDottedOverloadLink.test	pass	link XXXComprisesWhereDottedOverload: 
+compiler_tests/CondParentOverload.test	pass	run CondParentOverload: Passed
+compiler_tests/CoverageReturnGood.test	pass	run CoverageReturnGood: Passed
 compiler_tests/CoverageReturnInferred.test	pass	link CoverageReturnInferred: 
+compiler_tests/CrossComponentDispatchAssumption.test	pass	run CrossComponentDispatchAssumption: Passed
+compiler_tests/CrossComponentDispatchDottedApi.test	pass	run CrossComponentDispatchDottedApi: Passed
+compiler_tests/CrossComponentDispatchGenericBelow.test	pass	run CrossComponentDispatchGenericBelow: Passed
+compiler_tests/CrossComponentDispatchGenericCover.test	pass	run CrossComponentDispatchGenericCover: Passed
+compiler_tests/CrossComponentDispatchGenericReach.test	pass	run CrossComponentDispatchGenericReach: Passed
+compiler_tests/CrossComponentDispatchGenericReachLink.test	pass	link CrossComponentDispatchGenericReach: 
+compiler_tests/CrossComponentDispatchMethod.test	pass	run CrossComponentDispatchMethod: Passed
+compiler_tests/CrossComponentDispatchOwnGenericBelow.test	pass	run CrossComponentDispatchOwnGenericBelow: Passed
 compiler_tests/CrossComponentDispatchTupleParamLink.test	pass	link XXXCrossComponentDispatchTupleParam: 
+compiler_tests/DefaultRenderRungS.test	fail	link DefaultRenderRungS: Variable None is not defined.; run DefaultRenderRungS: Could not load DefaultRenderRungS
 compiler_tests/DispatchGenericArgumentsOfTwoTypesLink.test	pass	link XXXDispatchGenericArgumentsOfTwoTypes: 
+compiler_tests/DispatchGenericTupleArm.test	pass	run DispatchGenericTupleArm: PASS
+compiler_tests/DispatchGenericTupleArmLink.test	pass	link DispatchGenericTupleArm: 
+compiler_tests/DottedMethodShadowsVariable.test	pass	run DottedMethodShadowsVariable: Passed
 compiler_tests/DottedStaticArgsPlainBesideGenericCompiledLink.test	pass	link XXXDottedStaticArgsPlainBesideGenericCompiled: 
+compiler_tests/ExitOutOfAtomicCompiledLink.test	pass	link ExitOutOfAtomicCompiled: 
+compiler_tests/ExplicitGetterOfField.test	pass	run ExplicitGetterOfField: Passed
+compiler_tests/ExportKeptWhole.test	pass	compile ExportKeptWhole: 
+compiler_tests/ExportTwoDefinitionsOneName.test	pass	compile ExportTwoDefinitionsOneName: 
+compiler_tests/ExportTwoWholes.test	pass	compile ExportTwoWholes: 
+compiler_tests/ExportVarRungX.test	fail	link ExportVarRungX: Variable 'shared' not found.; run ExportVarRungX: Could not load ExportVarRungX
+compiler_tests/ExportWholeAndPart.test	pass	compile ExportWholeAndPart: 
+compiler_tests/FieldInitializerReadsEarlierField.test	pass	run FieldInitializerReadsEarlierField: Passed
+compiler_tests/FieldInitializerReadsEarlierFieldLink.test	pass	link FieldInitializerReadsEarlierField: 
+compiler_tests/FieldTupleBindingCompiledLink.test	pass	link FieldTupleBindingCompiled: 
 compiler_tests/FunctionOverAnyAtPairArrowCompiledLink.test	pass	link XXXFunctionOverAnyAtPairArrowCompiled: 
+compiler_tests/FunctionalMethodOverloadSelfPlaces.test	pass	run FunctionalMethodOverloadSelfPlaces: Passed
 compiler_tests/FunctionalMethodValueGenericTraitCompiledLink.test	pass	link XXXFunctionalMethodValueGenericTraitCompiled: 
 compiler_tests/GenericBoundsMeetLink.test	pass	link XXXGenericBoundsMeet: 
+compiler_tests/GenericCoverCall.test	pass	run GenericCoverCall: Passed
+compiler_tests/GenericCoverCallLink.test	pass	link GenericCoverCall: 
 compiler_tests/GenericFunctionalMethodSelfSecondLink.test	pass	link XXXGenericFunctionalMethodSelfSecond: 
 compiler_tests/GenericInstanceReturnOnlyLink.test	pass	link XXXGenericInstanceReturnOnly: 
+compiler_tests/GenericInstanceUnfixedLink.test	pass	link XXXGenericInstanceUnfixed: 
+compiler_tests/GenericMethodNarrowedBySubtraitLink.test	pass	link XXXGenericMethodNarrowedBySubtrait: 
+compiler_tests/GenericMethodVoidParameterCompiledLink.test	pass	link XXXGenericMethodVoidParameterCompiled: 
+compiler_tests/GenericNarrowThroughLaterSupertrait.test	pass	run GenericNarrowThroughLaterSupertrait: Passed
+compiler_tests/GenericOperatorSlashLink.test	pass	link XXXGenericOperatorSlash: 
+compiler_tests/GenericOperatorTupleOperandCompiledLink.test	pass	link XXXGenericOperatorTupleOperandCompiled: 
+compiler_tests/GenericPositionalBoxLink.test	pass	link XXXGenericPositionalBox: 
+compiler_tests/GenericPositionalFixedLink.test	pass	link XXXGenericPositionalFixed: 
+compiler_tests/GetterReadMostSpecific.test	pass	run GetterReadMostSpecific: Passed
+compiler_tests/GrainKnobDefaultCompiled.test	pass	run GrainKnobDefaultCompiled: PASS
+compiler_tests/HelperRaiseMessageCompiled.test	fail	link HelperRaiseMessageCompiled: link compiler_tests/HelperRaiseMessageCompiled ProjectFortress/compiler_tests/HelperRaiseMessageCompiled.fss:7:12-37:; run HelperRaiseMessageCompiled: Could not load HelperRaiseMessageCompiled
+compiler_tests/HelperRaiseSingletonCompiled.test	pass	run HelperRaiseSingletonCompiled: Passed
+compiler_tests/ImportExceptOverload.test	pass	run ImportExceptOverload: Passed
+compiler_tests/ImportedTupleVariableCompiled.test	pass	run ImportedTupleVariableCompiled: Passed
+compiler_tests/ImportedTupleVariableCompiledLink.test	pass	link ImportedTupleVariableCompiled: 
+compiler_tests/InferBoundMeetsExpectedTraitLink.test	pass	link InferBoundMeetsExpectedTrait: 
+compiler_tests/InferManyLoneParameters.test	pass	run InferManyLoneParameters: Passed
+compiler_tests/InheritedGenericBesidePlainMethodLink.test	pass	link XXXInheritedGenericBesidePlainMethod: 
+compiler_tests/InheritedMethodStaticParamSameName.test	pass	run InheritedMethodStaticParamSameName: Passed
+compiler_tests/IntArithBeyondRun.test	pass	run IntArithBeyondRun: java.lang.Error: java.lang.Error: IntArithBeyondRun?$sz64?2147483648??$?Arrow?IntArithBeyondRun$IBox?i?,com/sun/fortress/compiler/runtimeValues/FZZ64?: the stat
+compiler_tests/IntPowerNegativeExponentRun.test	pass	run IntPowerNegativeExponentRun: java.lang.Error: java.lang.Error: IntPowerNegativeExponentRun?$isz?2?-1?^??$?Arrow?IntPowerNegativeExponentRun$IBox?k?,com/sun/fortress/compiler/runtimeValues/F
+compiler_tests/IntPowerUncomputedInstanceRun.test	pass	run IntPowerUncomputedInstanceRun: java.lang.Error: java.lang.Error: IntPowerUncomputedInstanceRun?$IBox?2?-1?^??$?Arrow?com/sun/fortress/compiler/runtimeValues/FZZ32,IntPowerUncomputedInstanceRu
+compiler_tests/IntSemanticsRungB.test	pass	run IntSemanticsRungB: Passed
+compiler_tests/IntersectionClosureResultLink.test	pass	link XXXIntersectionClosureResult: 
+compiler_tests/LaterSupertraitConditionalParentLink.test	pass	link XXXLaterSupertraitConditionalParent: 
+compiler_tests/MethodNarrowedAtTraitParameterLink.test	pass	link XXXMethodNarrowedAtTraitParameter: 
+compiler_tests/NatArithBeyondRun.test	pass	run NatArithBeyondRun: java.lang.Error: java.lang.Error: NatArithBeyondRun?$sz64?-1??$?Arrow?NatArithBeyondRun$Box?k?,com/sun/fortress/compiler/runtimeValues/FZZ64?: the static argume
+compiler_tests/NatExtendsTwiceLink.test	pass	link XXXNatExtendsTwice: 
+compiler_tests/NatValueZZ32Compiled.test	pass	run NatValueZZ32Compiled: run compiler_tests/NatValueZZ32Compiled (1016ms) PASS
+compiler_tests/NativeHelperFamilyRemainderCompiled.test	pass	run NativeHelperFamilyRemainderCompiled: Passed
+compiler_tests/NullaryBelowUnitParameterCompiled.test	pass	run NullaryBelowUnitParameterCompiled: Passed
+compiler_tests/NumeralCoercionNumberAtCallCompiledLink.test	pass	link XXXNumeralCoercionNumberAtCallCompiled: 
+compiler_tests/NumeralCoercionNumberInfinityImportedLink.test	pass	link XXXNumeralCoercionNumberInfinityImported: 
+compiler_tests/NumeralCoercionNumberRangeImportedLink.test	pass	link XXXNumeralCoercionNumberRangeImported: 
+compiler_tests/NumeralMostSpecificCompiled.test	fail	run NumeralMostSpecificCompiled: FAIL: the integer power of an RR64 multiplies
+compiler_tests/NumeralPairBesideAnyCompiledLink.test	pass	link XXXNumeralPairBesideAnyCompiled: 
+compiler_tests/NumeralTupleBranchesUntypedCompiled.test	pass	run NumeralTupleBranchesUntypedCompiled: Passed
+compiler_tests/ObjectTupleValueParameterCompiledLink.test	pass	link XXXObjectTupleValueParameterCompiled: 
+compiler_tests/ObjectVoidValueParameterCompiledLink.test	pass	link XXXObjectVoidValueParameterCompiled: 
+compiler_tests/OprArmDispatchLink.test	pass	link OprArmDispatch: 
+compiler_tests/OprParamThroughSubtraitLink.test	pass	link XXXOprParamThroughSubtrait: Orphaned functional method, trait One, fmethod One.OCIRC(self:Baz[\OCIRC\], y:ZZ32):ZZ32
+compiler_tests/OverloadExistentialMeet.test	pass	run OverloadExistentialMeet: Passed
+compiler_tests/OverloadExistentialMeetLink.test	pass	link OverloadExistentialMeet: 
+compiler_tests/OverloadGenericArmBoundUnmet.test	pass	run OverloadGenericArmBoundUnmet: Passed
+compiler_tests/OverloadTwoBoundsClosedTrait.test	pass	run OverloadTwoBoundsClosedTrait: Passed
+compiler_tests/OverloadTwoGenericBare.test	pass	run OverloadTwoGenericBare: Passed
+compiler_tests/OverloadTwoGenericBareLink.test	pass	link OverloadTwoGenericBare: 
+compiler_tests/OverloadedFnValue.test	pass	run OverloadedFnValue: Passed
+compiler_tests/OverloadedFnValueBesideResult.test	pass	compile OverloadedFnValueBesideResult: 
+compiler_tests/OverloadedFnValueCapturedLink.test	pass	link XXXOverloadedFnValueCaptured: 
+compiler_tests/OverloadedFnValueReturnedLink.test	pass	link XXXOverloadedFnValueReturned: 
+compiler_tests/OverloadedMethodTupleParameterCompiled.test	pass	run OverloadedMethodTupleParameterCompiled: Passed
+compiler_tests/OverloadedMethodTupleParameterCompiledLink.test	pass	link OverloadedMethodTupleParameterCompiled: 
+compiler_tests/OverrideAnyBesideOwnNarrowerLink.test	pass	link XXXOverrideAnyBesideOwnNarrower: 
+compiler_tests/OverrideAnyBesideTwoParamsCompiled.test	pass	run OverrideAnyBesideTwoParamsCompiled: Passed
+compiler_tests/OverrideFunctionalAnyKeepsOthers.test	pass	run OverrideFunctionalAnyKeepsOthers: Passed
+compiler_tests/OwnTraitBoolean.test	fail	link OwnTraitBoolean: Type name may refer to: CompilerAlgebra.StandardTotalOrder, FortressLibrary.StandardTotalOrder
+compiler_tests/OwnTypeCoercionBesideLibrarys.test	fail	link OwnTypeCoercionBesideLibrarys: Type name may refer to: CompilerAlgebra.StandardTotalOrder, FortressLibrary.StandardTotalOrder
+compiler_tests/PairCallAtAnyCompiled.test	pass	run PairCallAtAnyCompiled: Passed
+compiler_tests/PairCallAtAnyCompiledLink.test	pass	link PairCallAtAnyCompiled: 
+compiler_tests/ResultAtSubtypeArrowReturnedLink.test	pass	link XXXResultAtSubtypeArrowReturned: 
+compiler_tests/RuntimeOwnOperationsCompiled.test	pass	run RuntimeOwnOperationsCompiled: run compiler_tests/RuntimeOwnOperationsCompiled (1455ms) Task: RuntimeOwnOperationsCompiled
+compiler_tests/SelfTypeMixinChain.test	pass	typecheck SelfTypeMixinChain: 
+compiler_tests/SelfTypedGetterNarrowedReturn.test	pass	run SelfTypedGetterNarrowedReturn: Passed
+compiler_tests/SetterTwoBoundsOneApplies.test	pass	run SetterTwoBoundsOneApplies: Passed
+compiler_tests/SizeConditionComparisonsCompiled.test	pass	run SizeConditionComparisonsCompiled: Passed
+compiler_tests/SizeConditionDispatchCompiledLink.test	pass	link XXXSizeConditionDispatchCompiled: 
+compiler_tests/SizeConditionsCompiled.test	pass	run SizeConditionsCompiled: Passed
+compiler_tests/SizeLoaderConditionCompiled.test	pass	run SizeLoaderConditionCompiled: java.lang.Error: java.lang.Error: SizeLoaderConditionCompiled$Small?5? does not meet the where clause of its type: 5 < 5.
+compiler_tests/SizeLoaderConditionOperationsCompiled.test	pass	run SizeLoaderConditionOperationsCompiled: java.lang.Error: java.lang.Error: SizeLoaderConditionOperationsCompiled$Two?3,3? does not meet the where clause of its type: 3 + 1 < 3 + 1.
+compiler_tests/SizeLoaderConditionTwiceCompiled.test	pass	run SizeLoaderConditionTwiceCompiled: SECOND
+compiler_tests/StaticArgsPlainBesideGenericCompiledLink.test	pass	link XXXStaticArgsPlainBesideGenericCompiled: 
+compiler_tests/TraitMethodDiamondRedeclaredGenericCompiled.test	pass	run TraitMethodDiamondRedeclaredGenericCompiled: Passed
+compiler_tests/TryOperandRungELink.test	pass	link XXXTryOperandRungE: 
+compiler_tests/TupleArgumentAtAnyCompiled.test	pass	run TupleArgumentAtAnyCompiled: Passed
+compiler_tests/TupleBranchesArgumentCompiled.test	pass	run TupleBranchesArgumentCompiled: Passed
+compiler_tests/TupleBranchesWiderElementLink.test	pass	link XXXTupleBranchesWiderElement: 
+compiler_tests/TupleClauseSpreadRungG.test	pass	run TupleClauseSpreadRungG: PASS
+compiler_tests/TupleLocalVarCompiled.test	pass	run TupleLocalVarCompiled: Passed
+compiler_tests/TupleLocalVarCompiledLink.test	pass	link TupleLocalVarCompiled: 
+compiler_tests/TupleVarFieldCompiled.test	pass	run TupleVarFieldCompiled: Passed
+compiler_tests/TupleVarFieldCompiledLink.test	pass	link TupleVarFieldCompiled: 
+compiler_tests/TypeClauseBoundMemberCall.test	pass	run TypeClauseBoundMemberCall: Passed
+compiler_tests/TypecaseBinderMethodCall.test	pass	run TypecaseBinderMethodCall: Passed
+compiler_tests/TypecaseClauseNameAboveSelector.test	fail	link TypecaseClauseNameAboveSelector: Character is undefined.
+compiler_tests/TypecaseClauseNameAboveSelectorLink.test	fail	link TypecaseClauseNameAboveSelector: Character is undefined.
+compiler_tests/TypecaseNameAboveTupleBranches.test	pass	run TypecaseNameAboveTupleBranches: Passed
+compiler_tests/TypecaseNameTupleIntersectionLink.test	pass	link XXXTypecaseNameTupleIntersection: 
+compiler_tests/TypecaseNarrowsVariable.test	pass	run TypecaseNarrowsVariable: Passed
+compiler_tests/TypecaseTupleNameAboveSelector.test	pass	run TypecaseTupleNameAboveSelector: Passed
+compiler_tests/UnionReturnRungSLink.test	pass	link XXXUnionReturnRungS: 
+compiler_tests/VarargsExpansionMeetThird.test	pass	typecheck VarargsExpansionMeetThird: 
+compiler_tests/VarargsMethodLowerTraitAtNoArgument.test	pass	typecheck VarargsMethodLowerTraitAtNoArgument: 
+compiler_tests/VarianceSizeParameter.test	pass	run VarianceSizeParameter: Passed
+compiler_tests/VarianceTest.test	pass	typecheck VarianceTest9: 
+compiler_tests/VecCtorLoadLink.test	fail	link XXXVecCtorLoad: ZZ32Vector is undefined.
+compiler_tests/VoidArgumentAtAnyCompiled.test	pass	run VoidArgumentAtAnyCompiled: Passed
+compiler_tests/VoidParameterReadCompiledLink.test	pass	link XXXVoidParameterReadCompiled: 
+compiler_tests/WhereBoundMethodOverloadCompiledLink.test	pass	link XXXWhereBoundMethodOverloadCompiled: 
+compiler_tests/WhereVariableBoundReceiverCompiled.test	pass	run WhereVariableBoundReceiverCompiled: Passed
+compiler_tests/WhereVariableCallCompiledLink.test	pass	link XXXWhereVariableCallCompiled: 
+compiler_tests/WhereVariableStaticArgumentLink.test	pass	link XXXWhereVariableStaticArgument: 
+compiler_tests/WitnessIdentityRungG.test	pass	run WitnessIdentityRungG: Passed
+compiler_tests/WrittenReferenceOverloadedGenericLink.test	pass	link XXXWrittenReferenceOverloadedGeneric: 
+compiler_tests/XXX0f.test	pass	compile Compiled0.f: Unmatched delimiter "component".
+compiler_tests/XXX10e.test	pass	compile Compiled10.e: S is undefined.
+compiler_tests/XXX1a.test	pass	compile Compiled1.a: Unmatched delimiter "component".
+compiler_tests/XXX1ab.test	pass	compile Compiled1.ab: Variable z is not defined.
+compiler_tests/XXX1am.test	pass	compile Compiled1.am: A 'spawn' expression must not occur inside an 'atomic' expression.
+compiler_tests/XXX1x.test	pass	compile Compiled1.x: Variable v is already declared.
+compiler_tests/XXX2r.test	pass	compile Compiled2.r: Unmatched delimiter "component".
+compiler_tests/XXX3u.test	fail	compile Compiled3.u: Could not check call to operator +
+compiler_tests/XXX5ag.test	pass	compile Compiled5.ag: Expression has type Any, but ascripted type is ZZ32.
+compiler_tests/XXX5an.test	pass	compile Compiled5.an: Function body has type String, but declared return type is ZZ32.
+compiler_tests/XXX5au.test	pass	compile Compiled5.au: Comprises clauses should not be empty.
+compiler_tests/XXX5be.test	pass	compile Compiled5.be: No such method (NaturalNumeral[\1,10,1\], NaturalNumeral[\1,10,2\], NaturalNumeral[\1,10,3\], NaturalNumeral[\1,10,4\]).something.
+compiler_tests/XXX5q.test	pass	compile Compiled5.q: The typecase clause, (String, ZZ32), is unreachable.
+compiler_tests/XXX6at.test	fail	compile Compiled6.at: O has no getter called foo
+compiler_tests/XXX6bi.test	fail	compile Compiled6.bi: Could not check call to operator +
+compiler_tests/XXX6bu.test	pass	compile Compiled6.bu: Could not check method invocation Foo.doIt
+compiler_tests/XXX6g.test	pass	compile Compiled6.g: Function body has type ZZ32, but declared return type is ().
+compiler_tests/XXX6z.test	pass	compile Compiled6.z: Variable z is not defined.
+compiler_tests/XXX9ad.test	fail	compile Compiled9.ad: Invalid comprises clause: FortressLibrary.Exception has a comprises clause
+compiler_tests/XXX9ae.test	fail	compile Compiled9.ae: Invalid comprises clause: FortressLibrary.Exception has a comprises clause
+compiler_tests/XXX9af.test	fail	compile Compiled9.af: Invalid comprises clause: FortressLibrary.Exception has a comprises clause
+compiler_tests/XXX9ag.test	fail	compile Compiled9.ag: Invalid comprises clause: FortressLibrary.Exception has a comprises clause
+compiler_tests/XXX9c.test	pass	compile Compiled9.c: Type f is already declared.
+compiler_tests/XXX9h.test	pass	compile Compiled9.h: Function body has type (NaturalNumeral[\1,10,5\], Boolean, RadixPointNumeral[\2,1,10,10\]), but declared return type is ().
+compiler_tests/XXX9w.test	pass	compile Compiled9.w: Could not find 'label' with name: l
+compiler_tests/XXXAbstractFieldUndefined.test	pass	compile AbstractFieldUndefined: This domain: ()
+compiler_tests/XXXAbstractMethodCoverUnsettled.test	pass	compile XXXAbstractMethodCoverUnsettled: This domain: (D, D, D, D, D)
+compiler_tests/XXXAccessorTypeNotFieldType.test	pass	compile AccessorTypeNotFieldType: The type of the field a, ZZ32, must be a subtype of
 compiler_tests/XXXArrowCoercionThunk.test	pass	run XXXArrowCoercionThunk: java.lang.NoClassDefFoundError
 compiler_tests/XXXArrowNotationDecl.test	pass	run XXXArrowNotationDecl: java.lang.NoClassDefFoundError
+compiler_tests/XXXAsIfAbstractDeclarationRefused.test	pass	compile AsIfAbstractDeclarationRefused: The type assumptions of this call select an abstract declaration of tag, which has no body to run.
 compiler_tests/XXXAtomicBlockLaterArgument.test	pass	run XXXAtomicBlockLaterArgument: Exception in thread "main" java.lang.VerifyError: Instruction type does not match stack map
 compiler_tests/XXXBoolStaticArgMethodWritten.test	pass	run XXXBoolStaticArgMethodWritten: java.lang.NoClassDefFoundError
 compiler_tests/XXXBoolStaticArgRun.test	pass	run XXXBoolStaticArgRun: java.lang.NoClassDefFoundError
+compiler_tests/XXXCoercionTieEachTime.test	pass	compile CoercionTieEachTime: Ambiguous coercion in coercion to K: of the declarations applicable to an argument of type M only by coercion, none is more specific than every other: S->K; T->
+compiler_tests/XXXCoercionTieUncovered.test	pass	compile CoercionTieUncovered: ProjectFortress/compiler_tests/CoercionTieUncovered.fss:9:3-37:
+compiler_tests/XXXComprisesWhereDottedOverload.test	pass	run XXXComprisesWhereDottedOverload: FAIL: J1/0:y =/= J1/0:x; an argument of the type itself
+compiler_tests/XXXCondExtendCoercionCompiled.test	pass	compile XXXCondExtendCoercionCompiled: No such method T.area.
+compiler_tests/XXXCondExtendValueParamsCompiled.test	pass	typecheck CondExtendValueParamsCompiled: Ill-formed type: Box[\E\]
+compiler_tests/XXXCoverageReturnInferred.test	pass	run CoverageReturnInferred: Exception in thread "main" java.lang.Error: Unable to read serialized data for Intersection??, recommend you delete the Fortress bytecode cache and relink
+compiler_tests/XXXCrossComponentDispatchTupleParam.test	pass	run XXXCrossComponentDispatchTupleParam: FAIL: J11/0:two Objects =/= J13/0:tuple of ZZ32; g(a: Object = 3, b: Object = 4)
+compiler_tests/XXXDispatchGenericArgumentsOfTwoTypes.test	pass	run XXXDispatchGenericArgumentsOfTwoTypes: FAIL: J3/0:any =/= J7/0:generic; a number and a string run the generic declaration, at an instance that holds both
+compiler_tests/XXXDottedMethodMeetBothBodies.test	pass	compile DottedMethodMeetBothBodies: ProjectFortress/compiler_tests/DottedMethodMeetBothBodies.fss:7:3-24:
+compiler_tests/XXXDottedStaticArgsPlainBesideGenericCompiled.test	pass	run XXXDottedStaticArgsPlainBesideGenericCompiled: FAIL: J5/0:plain =/= J7/0:generic; Ob.m[\ZZ32\](n)
+compiler_tests/XXXExclusionSelfTypeSharedLeft.test	pass	compile XXXExclusionSelfTypeSharedLeft: ProjectFortress/compiler_tests/XXXExclusionSelfTypeSharedLeft.fss:8:5-9:1:
+compiler_tests/XXXExportErrorsOfEachApi.test	pass	compile ExportErrorsOfEachApi: Component ExportErrorsOfEachApi exports API ExportErrorsOfEachApiA
+compiler_tests/XXXExportFieldName.test	pass	compile XXXExportFieldName: The following declarations in API XXXExportFieldName are not matched
+compiler_tests/XXXExportHeaderOrder.test	pass	compile XXXExportHeaderOrder: compile compiler_tests/XXXExportHeaderOrder ProjectFortress/compiler_tests/XXXExportHeaderOrder.fss:2:11-30:
+compiler_tests/XXXExportMethodWhereClause.test	pass	compile ExportMethodWhereClause: Component ExportMethodWhereClause exports API ExportMethodWhereClause
+compiler_tests/XXXExportOneDefinitionTwice.test	pass	compile ExportOneDefinitionTwice: Multiple exported API declarations must not be satisfied by a single definition.
+compiler_tests/XXXExportSettableFieldByMutableField.test	pass	compile XXXExportSettableFieldByMutableField: The following declarations in API XXXExportSettableFieldByMutableField are not matched
+compiler_tests/XXXExportTraitWhereClause.test	pass	compile ExportTraitWhereClause: The following declarations in API ExportTraitWhereClause are not matched
+compiler_tests/XXXExportWholeOfTwo.test	pass	compile ExportWholeOfTwo: Multiple exported API declarations must not be satisfied by a single definition.
+compiler_tests/XXXExportWholeOwnType.test	pass	compile XXXExportWholeOwnType: Component XXXExportWholeOwnType exports API XXXExportWholeOwnTypePart
+compiler_tests/XXXFunctionExpressionParameterMisuseRefused.test	pass	typecheck FunctionExpressionParameterMisuseRefused: Could not check call to operator -
+compiler_tests/XXXFunctionOverAnyAtPairArrowCompiled.test	pass	run XXXFunctionOverAnyAtPairArrowCompiled: java.lang.ClassCastException
+compiler_tests/XXXFunctionalMethodMeetTopLevelConcrete.test	pass	compile XXXFunctionalMethodMeetTopLevelConcrete: ProjectFortress/compiler_tests/XXXFunctionalMethodMeetTopLevelConcrete.fss:9:1-23:
+compiler_tests/XXXFunctionalMethodValueGenericTraitCompiled.test	pass	run XXXFunctionalMethodValueGenericTraitCompiled: java.lang.NoSuchMethodError
+compiler_tests/XXXGenericBoundsMeet.test	pass	run XXXGenericBoundsMeet: java.lang.Error: java.lang.Error: Unable to read serialized data for XXXGenericBoundsMeet?$\=sort{XXXGenericBoundsMeet?fss\!12\!1-48?XXXGenericBoundsMeet?fss\!1
+compiler_tests/XXXGenericFunctionalMethodSelfSecond.test	pass	run XXXGenericFunctionalMethodSelfSecond: java.lang.NoSuchMethodError
+compiler_tests/XXXGenericInstanceReturnOnly.test	pass	run XXXGenericInstanceReturnOnly: java.lang.NoClassDefFoundError
+compiler_tests/XXXGenericInstanceUnfixed.test	pass	run XXXGenericInstanceUnfixed: FAIL: J9/0:Box[ZZ32] =/= J11/0:Box[Number]; the generic declaration runs, its parameter at the bound Number
+compiler_tests/XXXGenericMethodNarrowedBySubtrait.test	pass	run XXXGenericMethodNarrowedBySubtrait: FAIL: J4/0:wide =/= J6/0:narrow; generic dotted method called at the trait's type
+compiler_tests/XXXGenericMethodVoidParameterCompiled.test	pass	run XXXGenericMethodVoidParameterCompiled: java.lang.ClassCastException
+compiler_tests/XXXGenericOperatorSlash.test	pass	run XXXGenericOperatorSlash: java.lang.ClassFormatError: Illegal class name "XXXGenericOperatorSlash?$///\=?com\|sun\|fortress\|compiler\|runtimeValues\|FZZ32??$\=?Arrow?Tuple?X,X?,fortress
+compiler_tests/XXXGenericOperatorTupleOperandCompiled.test	pass	run XXXGenericOperatorTupleOperandCompiled: java.lang.NoSuchMethodError
+compiler_tests/XXXGenericPositionalBox.test	pass	run XXXGenericPositionalBox: FAIL: J3/0:any =/= J3/0:box; a Box[Blue] through the generic caller gets the declaration on Box
+compiler_tests/XXXGenericPositionalFixed.test	pass	run XXXGenericPositionalFixed: FAIL: J3/0:tag =/= J5/0:fixed; a FixedRed held as a Tag[Blue] gets the declaration on Fixed
+compiler_tests/XXXGenericTieInUnitAmbiguous.test	pass	compile GenericTieInUnitAmbiguous: Ambiguous call to function f1: of the declarations applicable to an argument of type X, none is more specific than every other: T->ZZ32; T->String.
+compiler_tests/XXXGetterSetterMeetRuleInherited.test	pass	compile XXXGetterSetterMeetRuleInherited: ProjectFortress/compiler_tests/XXXGetterSetterMeetRuleInherited.fss:14:3-15:1:
+compiler_tests/XXXIllFormedAtEachAlikeCall.test	pass	compile IllFormedAtEachAlikeCall: Ill-formed type: Word[\9\]
+compiler_tests/XXXIllFormedTypeAtDeclarationOnce.test	fail	compile XXXIllFormedTypeAtDeclarationOnce: Ill-formed type: V[\ZZ32\]
+compiler_tests/XXXImportExceptOperator.test	pass	compile XXXImportExceptOperator: # XXXImportExceptOperator..-(x:ImportExceptOperatorApi.Pm, y:ImportExceptOperatorApi.Pm):ZZ32
+compiler_tests/XXXInferBoundMeetsExpectedTrait.test	pass	run InferBoundMeetsExpectedTrait: java.lang.Error: java.lang.Error: Unable to read serialized data for Intersection??, recommend you delete the Fortress bytecode cache and relink
+compiler_tests/XXXInheritedGenericBesidePlainMethod.test	pass	run XXXInheritedGenericBesidePlainMethod: java.lang.IndexOutOfBoundsException
+compiler_tests/XXXIntersectionClosureResult.test	pass	run XXXIntersectionClosureResult: java.lang.Error: java.lang.Error: Unable to read serialized data for Intersection??, recommend you delete the Fortress bytecode cache and relink
+compiler_tests/XXXLaterSupertraitConditionalParent.test	pass	run XXXLaterSupertraitConditionalParent: FAIL: J8/0:Par.same =/= J8/0:Seq.same; through the conditional parent
+compiler_tests/XXXMethodNarrowedAtTraitParameter.test	pass	run XXXMethodNarrowedAtTraitParameter: FAIL: J1/0:P =/= J1/0:Q; p.m(s: Object = "s") at p: P = Qs
+compiler_tests/XXXNamesakeTraitInstance.test	pass	compile NamesakeTraitInstance: Could not check call to function takes
+compiler_tests/XXXNatExtendsTwice.test	pass	run XXXNatExtendsTwice: java.lang.ClassFormatError: Duplicate interface name "XXXNatExtendsTwice$Vec?3?" in class file XXXNatExtendsTwice$O?3?
+compiler_tests/XXXNativeHelperOwnCharCompiled.test	fail	compile XXXNativeHelperOwnCharCompiled: Type name may refer to: Char, FortressBuiltin.Char
+compiler_tests/XXXNumeralCoercionNumberAtCallCompiled.test	pass	run XXXNumeralCoercionNumberAtCallCompiled: FAIL: ZZ32: 1 =/= ZZ32: 2; v at tag runs tag(ZZ32), which its conversion reaches, below tag(Number)
+compiler_tests/XXXNumeralCoercionNumberInfinityImported.test	pass	run XXXNumeralCoercionNumberInfinityImported: FAIL: a number that rounds to infinity at RR64 was accepted at Approx's parameter
+compiler_tests/XXXNumeralCoercionNumberRangeImported.test	pass	run XXXNumeralCoercionNumberRangeImported: Exception in thread "main" FortressException: class fortress.FortressLibrary$IntegerOverflow with string Integer Overflow
+compiler_tests/XXXNumeralJoinBeyondRange.test	pass	compile NumeralJoinBeyondRange: The numeral 2147483648 is out of range for ZZ32, whose values are -2147483648 to 2147483647.
+compiler_tests/XXXNumeralPairBesideAnyCompiled.test	pass	run XXXNumeralPairBesideAnyCompiled: FAIL: J3/0:any =/= J4/0:pair; two numerals beside a declaration of one pair parameter
+compiler_tests/XXXNumeralRejectedDigitBeyondRadix.test	pass	compile XXXNumeralRejectedDigitBeyondRadix: Syntax Error: a numeral has a radix specifier and contains a digit or letter that denotes a value greater than or equal to the numeral's radix.
+compiler_tests/XXXNumeralRejectedTwelveXOutside.test	pass	compile XXXNumeralRejectedTwelveXOutside: Syntax Error: a numeral has a radix specifier and contains a digit or letter that denotes a value greater than or equal to the numeral's radix.
+compiler_tests/XXXNumeralTupleJoinAtTypeParameter.test	pass	compile XXXNumeralTupleJoinAtTypeParameter: OK Saw expected exception
+compiler_tests/XXXNumeralTupleUnlikeDefaults.test	pass	compile XXXNumeralTupleUnlikeDefaults: Right-hand side has type OR((NaturalNumeral[\10,10,3000000000\], NaturalNumeral[\1,10,4\]),(NaturalNumeral[\1,10,1\], NaturalNumeral[\1,10,2\])), but left-hand 
+compiler_tests/XXXObjectExpressionGetterReturnType.test	pass	typecheck ObjectExpressionGetterReturnType: ProjectFortress/compiler_tests/ObjectExpressionGetterReturnType.fss:6:3-7:1:
+compiler_tests/XXXObjectExpressionUnlistedExtender.test	pass	compile XXXObjectExpressionUnlistedExtender: Invalid comprises clause: K has a comprises clause
+compiler_tests/XXXObjectParameterVariance.test	pass	compile ObjectParameterVariance: Type error: static parameter S of the object Tag is declared to be covariant, but an object's static parameters are always invariant
+compiler_tests/XXXObjectParameterVarianceImported.test	pass	compile ObjectParameterVarianceImported: Type error: static parameter S of the object Tag is declared to be covariant, but an object's static parameters are always invariant
+compiler_tests/XXXObjectTupleValueParameterCompiled.test	pass	run XXXObjectTupleValueParameterCompiled: java.lang.ClassCastException
+compiler_tests/XXXObjectVoidValueParameterCompiled.test	pass	run XXXObjectVoidValueParameterCompiled: java.lang.VerifyError
+compiler_tests/XXXOprArmDispatch.test	pass	run OprArmDispatch: FAIL: ZZ32: 1 =/= ZZ32: 2; overloading.tex, section "Overloading Resolution": the generic arm takes an OpBox
+compiler_tests/XXXOprParamThroughSubtrait.test	pass	run XXXOprParamThroughSubtrait: java.lang.ClassFormatError: Duplicate method name "OCIRC?" with signature "(LXXXOprParamThroughSubtrait$Baz?OCIRC?;Lcom.sun.fortress.compiler.runtimeValues.FZZ3
+compiler_tests/XXXOprParamTwoObjectsOneInstance.test	pass	compile XXXOprParamTwoObjectsOneInstance: OK Saw expected exception
+compiler_tests/XXXOverloadReturnEveryInstance.test	pass	compile XXXOverloadReturnEveryInstance: ProjectFortress/compiler_tests/XXXOverloadReturnEveryInstance.fss:9:1-37:
+compiler_tests/XXXOverloadedFnValueBesideResult.test	pass	compile XXXOverloadedFnValueBesideResult: Could not check call to function give
+compiler_tests/XXXOverloadedFnValueCaptured.test	pass	run XXXOverloadedFnValueCaptured: java.lang.Error: java.lang.Error: Unable to read serialized data for Intersection??, recommend you delete the Fortress bytecode cache and relink
+compiler_tests/XXXOverloadedFnValueGenericArrow.test	pass	compile OverloadedFnValueGenericArrow: Could not check call to function app2
+compiler_tests/XXXOverloadedFnValueReturned.test	pass	run XXXOverloadedFnValueReturned: java.lang.IncompatibleClassChangeError
+compiler_tests/XXXOverrideAnyBesideOwnNarrower.test	pass	run XXXOverrideAnyBesideOwnNarrower: FAIL: J8/0:O at Any =/= J11/0:O at Ci, Ci; the object's own narrower method at two Ci values
+compiler_tests/XXXOverrideFunctionalAnyNothing.test	pass	typecheck XXXOverrideFunctionalAnyNothing: Invalid override of m in object O:
+compiler_tests/XXXReferenceBesideArgument.test	pass	compile XXXReferenceBesideArgument: Unbound type: T
+compiler_tests/XXXRefusedEachTime.test	pass	compile RefusedEachTime: Could not check call to function g
+compiler_tests/XXXRefusedThenWritten.test	pass	compile RefusedThenWritten: Could not check call to function meet
+compiler_tests/XXXResultAtSubtypeArrowReturned.test	pass	run XXXResultAtSubtypeArrowReturned: java.lang.IncompatibleClassChangeError
+compiler_tests/XXXSelfTypeExtenderWrong.test	pass	compile XXXSelfTypeExtenderWrong: Bad extends Shape[\Pt\], whose self parameter is Pt, but Bad is not a subtype of Pt.
+compiler_tests/XXXSetterTypeNotGetterType.test	pass	typecheck SetterTypeNotGetterType: The parameter type of a setter must be the same as
+compiler_tests/XXXSizeConditionCoercionRefusedCompiled.test	pass	compile SizeConditionCoercionRefusedCompiled: Right-hand side has type Octet, but declared type is Word[\2\].
+compiler_tests/XXXSizeConditionCoercionTwoScopes.test	pass	compile SizeConditionCoercionTwoScopes: Right-hand side has type Octet, but declared type is Word[\k\].
+compiler_tests/XXXSizeConditionDispatchCompiled.test	pass	run XXXSizeConditionDispatchCompiled: FAIL: ZZ32: 1 =/= ZZ32: 2; a reference with written static arguments, passed as a value
+compiler_tests/XXXSizeConditionEquationRefusedCompiled.test	pass	compile SizeConditionEquationRefusedCompiled: Right-hand side has type Bytes[\1\], but declared type is Word[\4\].
+compiler_tests/XXXSizeConditionFunctionRefusedCompiled.test	pass	compile SizeConditionFunctionRefusedCompiled: Could not check call to function halfWidth
+compiler_tests/XXXSizeConditionMethodRefusedCompiled.test	pass	compile SizeConditionMethodRefusedCompiled: Could not check method invocation Word[\0\].lowHalf
+compiler_tests/XXXSizeConditionNumeralRefusedCompiled.test	fail	compile SizeConditionNumeralRefusedCompiled: Variable big is already declared.
+compiler_tests/XXXSizeConditionOpenCallRefusedCompiled.test	pass	compile SizeConditionOpenCallRefusedCompiled: Could not check method invocation Word[\k\].lowHalf
+compiler_tests/XXXSizeConditionOpenCoercionRefusedCompiled.test	pass	compile SizeConditionOpenCoercionRefusedCompiled: Right-hand side has type Octet, but declared type is Word[\k\].
+compiler_tests/XXXSizeConditionPowerRefusedCompiled.test	fail	compile SizeConditionPowerRefusedCompiled: Variable big is already declared.
+compiler_tests/XXXSizeConditionTypeRefusedCompiled.test	pass	compile SizeConditionTypeRefusedCompiled: Ill-formed type: Word[\9\]
+compiler_tests/XXXSizeConditionWrittenCallRefusedCompiled.test	pass	compile SizeConditionWrittenCallRefusedCompiled: Could not check reference to function g
+compiler_tests/XXXStaticArgBoundNestedCall.test	pass	compile XXXStaticArgBoundNestedCall: Ill-formed call of next:
+compiler_tests/XXXStaticArgsPlainBesideGenericCompiled.test	pass	run XXXStaticArgsPlainBesideGenericCompiled: FAIL: J5/0:plain =/= J7/0:generic; f[\ZZ32\](n)
+compiler_tests/XXXThrowInTupleCompiled.test	pass	compile XXXThrowInTupleCompiled: subtypeCompareTo(class com.sun.fortress.nodes.BottomType class com.sun.fortress.nodes.BottomType) is not implemented!
+compiler_tests/XXXTryOperandRungE.test	pass	run XXXTryOperandRungE: Exception in thread "main" java.lang.VerifyError: Inconsistent stackmap frames at branch target 46
+compiler_tests/XXXTupleBranchesWiderElement.test	pass	run XXXTupleBranchesWiderElement: java.lang.IncompatibleClassChangeError
+compiler_tests/XXXTwoBoundsMemberAmbiguousChecker.test	pass	compile XXXTwoBoundsMemberAmbiguousChecker: Ambiguous getter read X.fld: of the declarations applicable to an argument of type (), none is more specific than every other: ()->ZZ32; ()->String.
+compiler_tests/XXXTypeParameterBesideTupleDomain.test	pass	compile TypeParameterBesideTupleDomain: ProjectFortress/compiler_tests/TypeParameterBesideTupleDomain.fss:7:3-38:
+compiler_tests/XXXTypecaseClauseCoercedCompiled.test	pass	compile XXXTypecaseClauseCoercedCompiled: OK Saw expected exception
+compiler_tests/XXXTypecaseNameTupleBranches.test	pass	compile XXXTypecaseNameTupleBranches: Right-hand side has type OR((AND(Marked,Named), NaturalNumeral[\1,10,4\]),BottomType), but left-hand side is a tuple of 2 variables.
+compiler_tests/XXXTypecaseNameTupleIntersection.test	pass	run XXXTypecaseNameTupleIntersection: Exception in thread "main" java.lang.Error: Unable to read serialized data for Intersection??, recommend you delete the Fortress bytecode cache and relink
+compiler_tests/XXXTypecaseParenthesizedElementPattern.test	pass	compile XXXTypecaseParenthesizedElementPattern: The typecase clause, Pattern at ProjectFortress/compiler_tests/XXXTypecaseParenthesizedElementPattern.fss:9.15, is unreachable.
+compiler_tests/XXXTypecaseTupleNameOverUnion.test	pass	compile XXXTypecaseTupleNameOverUnion: Right-hand side has type AND((Shape, ZZ32),(OR(Ci,Sq), ZZ32)), but left-hand side is a tuple of 2 variables.
+compiler_tests/XXXTypecaseUndefinedArmCompiled.test	pass	compile XXXTypecaseUndefinedArmCompiled: NoSuchTypeHere is undefined.
+compiler_tests/XXXUnionReturnRungS.test	pass	run XXXUnionReturnRungS: Exception in thread "main" java.lang.VerifyError: Bad return type
+compiler_tests/XXXVarargsExpansionDuplicate.test	pass	compile XXXVarargsExpansionDuplicate: ProjectFortress/compiler_tests/XXXVarargsExpansionDuplicate.fss:6:1-30:
+compiler_tests/XXXVarargsExpansionDuplicateEmpty.test	pass	compile XXXVarargsExpansionDuplicateEmpty: ProjectFortress/compiler_tests/XXXVarargsExpansionDuplicateEmpty.fss:6:1-14:
+compiler_tests/XXXVarargsExpansionMeet.test	pass	compile XXXVarargsExpansionMeet: ProjectFortress/compiler_tests/XXXVarargsExpansionMeet.fss:6:1-38:
+compiler_tests/XXXVarargsExpansionReturnType.test	pass	compile XXXVarargsExpansionReturnType: ProjectFortress/compiler_tests/XXXVarargsExpansionReturnType.fss:6:1-47:
+compiler_tests/XXXVarargsParamNotItsElement.test	fail	compile XXXVarargsParamNotItsElement: Function body has type ImmutableArray[\String,ZZ32\], but declared return type is String.
+compiler_tests/XXXVarianceSizeParameterDiffers.test	pass	compile VarianceSizeParameterDiffers: Could not check call to function three
+compiler_tests/XXXVecCtorLoad.test	fail	run XXXVecCtorLoad: Could not load XXXVecCtorLoad
+compiler_tests/XXXVoidParameterReadCompiled.test	pass	run XXXVoidParameterReadCompiled: java.lang.NoClassDefFoundError
+compiler_tests/XXXWhereBoundMethodOverloadCompiled.test	pass	run XXXWhereBoundMethodOverloadCompiled: java.lang.ClassFormatError: Duplicate field name "\=h??Arrow?fortress\|FortressBuiltin\%Object,fortress\|FortressLibrary\%String??table" with signature "Lcom.su
+compiler_tests/XXXWhereVariableBoundGenericMethod.test	pass	compile XXXWhereVariableBoundGenericMethod: OK Saw expected exception
+compiler_tests/XXXWhereVariableCallCompiled.test	pass	run XXXWhereVariableCallCompiled: java.lang.NoClassDefFoundError
+compiler_tests/XXXWhereVariableStaticArgument.test	pass	run XXXWhereVariableStaticArgument: java.lang.NumberFormatException
+compiler_tests/XXXWrittenReferenceOverloadedGeneric.test	pass	run XXXWrittenReferenceOverloadedGeneric: java.lang.Error: java.lang.Error: Unable to read serialized data for XXXWrittenReferenceOverloadedGeneric?$\=pick{XXXWrittenReferenceOverloadedGeneric?fss\!5\!1
+library_tests/Comparison.test	fail	run ComparisonTest2: FAIL: Wanted (L CMP U) = L
+library_tests/Integer.test	fail	compile ShiftTest: Could not check call to operator <<; link ShiftTest: Could not check call to operator <<; run ShiftTest: Could not load ShiftTest; compile ShiftTest2: Could not check call to operator <<; link ShiftTest2: Could not check call to operator <<; run ShiftTest2: Could not load ShiftTest2
+other_compiler_tests/Char3.test	fail	compile Char3: Variable javaDigit is not defined.; link Char3: Variable javaDigit is not defined.; run Char3: Could not load Char3
+other_compiler_tests/TestComparison1.test	pass	run TestComparison1: Passed

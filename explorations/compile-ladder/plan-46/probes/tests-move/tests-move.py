@@ -205,7 +205,7 @@ for t, v in sorted(T.items(), key=lambda kv: (DIRS.index(kv[1]['dir']), kv[1]['f
     cl = sorted(n for n, x in r.items() if x[0] in CLOSED)
     ci = sorted(set().union(*(cites[(d, s)] for s in v['clo'] | {v['file'][:-5]})))
     h, ru = hand.get(t), runs.get(t)
-    good = (ru and ru['verdict'] == 'pass') or (not ru and f522.startswith('pass'))
+    good = (ru and ru['verdict'] == 'pass') or (not ru and f522 == 'pass')     # a pass from before a change counts for nothing
     if h: k, what = h['class'], h['change']
     elif v['xxx'] and good: k, what = ('gap stands' if rep else 'refusal stands'), 'nothing in the file'
     elif good: k, what = 'passes', 'nothing in the file'

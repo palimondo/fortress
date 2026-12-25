@@ -1,0 +1,10 @@
+component BareGenericSelect
+export Executable
+
+object Empty[\T\]
+  getter word(): String = "empty"
+end
+
+run(): () = println(Empty.word)
+
+end
