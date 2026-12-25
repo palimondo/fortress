@@ -1,4 +1,4 @@
-(* ZZ's CHOOSE gives 0 where k is negative or above a natural n, as the binomial coefficient's zero rule says; basic-integers.tex, section "Integers", opr CHOOSE. *)
+(* ZZ's CHOOSE gives 0 where k is negative or above n, at a negative n too, as the binomial coefficient's zero rule says; basic-integers.tex, section "Integers", opr CHOOSE. *)
 component ChooseZZOutOfRangeWalk
 export Executable
 
@@ -9,6 +9,10 @@ run():() = do
   assert((n3 CHOOSE n5).asString, "0", "ZZ 3 CHOOSE 5 is 0")
   assert((n0 CHOOSE big(1)).asString, "0", "ZZ 0 CHOOSE 1 is 0")
   assert((n5 CHOOSE big(-1)).asString, "0", "ZZ 5 CHOOSE -1 is 0")
+  m5: ZZ = big(-5)
+  assert((m5 CHOOSE n3).asString, "0", "ZZ -5 CHOOSE 3 is 0")
+  assert((m5 CHOOSE n0).asString, "0", "ZZ -5 CHOOSE 0 is 0")
+  assert((m5 CHOOSE m5).asString, "0", "ZZ -5 CHOOSE -5 is 0")
 end
 
 end
