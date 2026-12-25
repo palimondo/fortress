@@ -120,3 +120,5 @@
 {"id": "de9ee5b9-fc98", "file": "explorations/coordinator/INDEX.md", "version": "daee83d0924c", "how": "searched", "part": "741-741, filtered", "words": "arrays-page-review\\|Arrays in Fortress"}
 {"id": "213a1160-4034", "file": ".claude/skills/fortress-repo/references/revival-changes.md", "at": "$_", "how": "read", "part": "part"}
 {"id": "e40b734e-355e", "timestamp": "2026-12-25T12:46:01.674Z", "file": "/tmp/claude-0/s/942566632896/scratchpad/batch46/rehearsal.md", "how": "given"}
+{"id": "77db7e0d-128e", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 1, filtered"}
+{"id": "77db7e0d-128e", "file": "/tmp/claude-0/s/942566632896/scratchpad/batch46/read-m.md", "how": "read", "part": "part"}
