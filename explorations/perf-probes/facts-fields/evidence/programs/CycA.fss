@@ -1,0 +1,5 @@
+component CycA
+import CycB.{...}
+export CycA
+fa(n: ZZ32): ZZ32 = if n < 1 then 0 else 1 + fb(n - 1) end
+end

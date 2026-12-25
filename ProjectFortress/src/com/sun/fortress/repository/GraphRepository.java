@@ -609,7 +609,7 @@ public class GraphRepository extends StubRepository implements FortressRepositor
             if (code) {
                 List<String> questions = new ArrayList<String>(asked.getOrDefault(node.getName().getText(), new TreeSet<String>()));
                 cache.keepQuestions(nameInStore(node), questions);
-                ComponentCode.keep(node.getName(), codeFingerprint(node, questions));
+                ComponentCode.keep(node.getName(), codeFingerprint(node, questions), facts);
             }
         }
         catch (IOException e) {

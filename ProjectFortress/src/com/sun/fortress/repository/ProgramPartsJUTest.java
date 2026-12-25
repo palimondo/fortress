@@ -1,0 +1,205 @@
+package com.sun.fortress.repository;
+
+import static com.sun.fortress.repository.ComponentStoreJUTest.bin;
+import static com.sun.fortress.repository.ComponentStoreJUTest.compiles;
+import static com.sun.fortress.repository.ComponentStoreJUTest.folder;
+import static com.sun.fortress.repository.ComponentStoreJUTest.forget;
+import static com.sun.fortress.repository.ComponentStoreJUTest.fortress;
+import static com.sun.fortress.repository.ComponentStoreJUTest.jar;
+import static com.sun.fortress.repository.ComponentStoreJUTest.write;
+
+import java.io.File;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.attribute.FileTime;
+import java.util.Arrays;
+
+import com.sun.fortress.useful.TestCaseWrapper;
+
+/**
+ * fortress run starts a program whose parts were compiled for each other, and refuses any other before its first statement,
+ * with the names of the parts that do not fit.  Runs against the library that this JVM selects (OneLibraryJUTest too).
+ */
+public class ProgramPartsJUTest extends TestCaseWrapper {
+
+    private static final String LIBRARY = ProjectProperties.compiledPathUsesOneLibrary ? "FORTRESS_LIBRARY=one" : "FORTRESS_LIBRARY";
+
+    private static boolean libraryStands = false;
+
+    /** A compile makes no code of the library, so that a program linked first leaves it. */
+    protected void setUp() throws Exception {
+        super.setUp();
+        if (libraryStands) return;
+        File any = write(folder("library"), "FitLibrary.fss", "component FitLibrary", "export Executable", "run(): () = ()", "end");
+        try {
+            assertEquals("the exit code of a program's link", 0, fortress("link", any));
+        } catch (Throwable t) {
+            throw new RuntimeException(t);
+        }
+        libraryStands = true;
+    }
+
+    /** The program's exit code and all that it prints. */
+    private static String[] runs(File dir, String program, String... environment) throws Exception {
+        String[] env = Arrays.copyOf(new String[] { LIBRARY }, 1 + environment.length);
+        System.arraycopy(environment, 0, env, 1, environment.length);
+        return ComponentStoreJUTest.run(dir, Arrays.asList(bin("fortress"), "run", program), env);
+    }
+
+    private static void prints(String when, String expected, File dir, String program) throws Exception {
+        String[] out = runs(dir, program);
+        assertEquals("the exit code of " + program + " " + when + ": " + out[1], "0", out[0]);
+        assertEquals(program + " " + when, expected, out[1].replaceAll("\\s+", " "));
+    }
+
+    /** Refused before the program's first statement, with a message that holds all of this. */
+    private static void refused(String when, File dir, String program, String[] says, String... environment) throws Exception {
+        String[] out = runs(dir, program, environment);
+        assertFalse(program + " " + when + " exits 0: " + out[1], out[0].equals("0"));
+        assertFalse(program + " " + when + " starts: " + out[1], out[1].contains("started"));
+        for (String s : says) assertTrue("\"" + s + "\" in what a run says " + when + ": " + out[1], out[1].contains(s));
+        assertFalse("a stack trace in what a run says " + when + ": " + out[1], out[1].contains("\tat "));
+    }
+
+    private static final String LINK = "fortress link ";
+
+    /** The program says that it started and prints what the part answers to this call. */
+    private static File user(File dir, String program, String part, String call) throws Exception {
+        return write(dir, program + ".fss", "component " + program, "import " + part + ".{...}", "export Executable",
+                     "run(): () = do", "  println(\"started\")", "  println(" + call + ")", "end", "end");
+    }
+
+    private static File part(File dir, String part, String header, String body) throws Exception {
+        write(dir, part + ".fsi", "api " + part, header, "end");
+        return write(dir, part + ".fss", "component " + part, "export " + part, header + " = " + body, "end");
+    }
+
+    public void testAnotherInterface() throws Throwable {
+        File dir = folder("interface");
+        File part = part(dir, "FitPart", "answer(n: ZZ32): ZZ32", "n + 1"), use = user(dir, "FitUse", "FitPart", "answer(41)");
+        compiles("of the part", part);
+        compiles("of the program", use);
+        prints("compiled", "started 42", dir, "FitUse");
+        part(dir, "FitPart", "answer(n: ZZ32, m: ZZ32): ZZ32", "n + m");
+        compiles("of the part with another interface", part);
+        refused("compiled for the interface before", dir, "FitUse",
+                new String[] { "do not fit", "FitUse was compiled for another FitPart.fsi than FitPart", LINK + "FitUse.fss" });
+        user(dir, "FitUse", "FitPart", "answer(20, 22)");
+        assertEquals("the exit code of the link", 0, fortress("link", use));
+        prints("linked", "started 42", dir, "FitUse");
+
+        // Linked, it keeps its parts, whatever its parts' names mean later.
+        part(dir, "FitPart", "answer(n: ZZ32): ZZ32", "n + 1");
+        compiles("of the part with its first interface", part);
+        prints("with the parts that it was linked to", "started 42", dir, "FitUse");
+        user(dir, "FitUse", "FitPart", "answer(1)");
+        compiles("of the program, for the first interface", use);
+        prints("compiled for the part's interface as it is", "started 2", dir, "FitUse");
+    }
+
+    /* The code of a numeral at the part's type is made for the body of its coercion. */
+    public void testWhatTheCodeOfAPartWasKnownFor() throws Throwable {
+        File dir = folder("facts");
+        write(dir, "FitCells.fsi", "api FitCells", "object Cell(v: ZZ32)", "  coerce[\\nat n, nat r, nat v\\](x: NaturalNumeral[\\n, r, v\\])", "  get(): ZZ32", "end", "end");
+        String[] component = { "component FitCells", "export FitCells", "object Cell(v: ZZ32)",
+                               "  coerce[\\nat n, nat r, nat v\\](x: NaturalNumeral[\\n, r, v\\]) = Cell(v)", "  get(): ZZ32 = v", "end", "end" };
+        File cells = write(dir, "FitCells.fss", component);
+        File use = write(dir, "FitNumeral.fss", "component FitNumeral", "import FitCells.{...}", "export Executable", "three: Cell = 3",
+                         "run(): () = do", "  println(\"started\")", "  println(three.get())", "end", "end");
+        compiles("of the part", cells);
+        compiles("of the program", use);
+        prints("compiled", "started 3", dir, "FitNumeral");
+        component[4] = "  get(): ZZ32 = v + 1";
+        write(dir, "FitCells.fss", component);
+        compiles("of the part with another body of a method that the program calls", cells);
+        prints("after another body of a method", "started 4", dir, "FitNumeral");
+        component[3] = component[3].replace("Cell(v)", "Cell(r)");
+        write(dir, "FitCells.fss", component);
+        compiles("of the part with another coercion", cells);
+        refused("compiled for the coercion before", dir, "FitNumeral",
+                new String[] { "do not fit", "FitNumeral was compiled for another coercion to Cell than FitCells has", LINK + "FitNumeral.fss" });
+        assertEquals("the exit code of the link", 0, fortress("link", use));
+        prints("linked", "started 11", dir, "FitNumeral");
+    }
+
+    private interface Step {
+        void take() throws Exception;
+    }
+
+    /** What lies beside the component's code. */
+    private static File beside(String component, String suffix) throws Exception {
+        return new File(jar(component).toPath().toRealPath() + suffix);
+    }
+
+    /** Takes the step while the file has the other text. */
+    private static void edited(File beside, String old, String other, Step step) throws Exception {
+        String text = new String(Files.readAllBytes(beside.toPath()), StandardCharsets.UTF_8), changed = text.replaceFirst(old, other);
+        assertFalse(old + " in " + beside + ": " + text, changed.equals(text));
+        Files.write(beside.toPath(), changed.getBytes(StandardCharsets.UTF_8));
+        try {
+            step.take();
+        } finally {
+            Files.write(beside.toPath(), text.getBytes(StandardCharsets.UTF_8));
+        }
+    }
+
+    public void testAMissingPart() throws Throwable {
+        forget("FitAbsent");
+        File dir = folder("missing");
+        part(dir, "FitAbsent", "answer(): ZZ32", "42");
+        File use = user(dir, "FitNeeds", "FitAbsent", "answer()");
+        compiles("of the program alone", use);
+        refused("without its part", dir, "FitNeeds",
+                new String[] { "do not fit", "FitNeeds needs FitAbsent, which is not compiled", LINK + "FitNeeds.fss" });
+        assertEquals("the exit code of the link", 0, fortress("link", use));
+        prints("linked", "started 42", dir, "FitNeeds");
+    }
+
+    public void testAnotherBuildAndAnotherLibrary() throws Throwable {
+        File dir = folder("build");
+        File part = part(dir, "FitBuilt", "answer(): ZZ32", "42"), use = user(dir, "FitBuilds", "FitBuilt", "answer()");
+        assertEquals("the exit code of the link", 0, fortress("link", use));
+        refused("with the other library", dir, "FitBuilds",
+                new String[] { "do not fit", "FitBuilds was compiled for " + (ProjectProperties.compiledPathUsesOneLibrary ? "the one library" : "the compiler's library") },
+                ProjectProperties.compiledPathUsesOneLibrary ? "FORTRESS_LIBRARY" : "FORTRESS_LIBRARY=one");
+        // As if another build of the compiler had made the part.
+        edited(beside("FitBuilt", ".fingerprint"), "(?m)^compiler .*$", "compiler another", () ->
+            refused("with a part of another build", dir, "FitBuilds",
+                    new String[] { "do not fit", "FitBuilt was compiled by another build of Fortress", LINK + "FitBuilds.fss" }));
+        prints("with its own parts", "started 42", dir, "FitBuilds");
+    }
+
+    /* A caches folder has one wrapper for an imported Java class, which each compile of an importer writes. */
+    /** A compile finds the program made while its Java class's wrapper is as its compile made it, and a run refuses it with another. */
+    private static void wrapped(String program, String... text) throws Throwable {
+        File dir = folder(program), use = write(dir, program + ".fss", text);
+        String java = "com.sun.fortress.nativeHelpers.simplePrintResult";
+        compiles("of " + program, use);
+        FileTime made = Files.getLastModifiedTime(jar(program).toPath());
+        String printed = runs(dir, program)[1];
+        assertTrue("42 after started: " + printed, printed.replaceAll("\\s+", " ").matches("started .*42.*"));
+        compiles("of the same " + program, use);
+        assertEquals("the date of its code after a compile of the same", made, Files.getLastModifiedTime(jar(program).toPath()));
+        // As if another version of the class had been wrapped since.
+        File note = new File(ProjectProperties.NATIVE_WRAPPER_CACHE_DIR, "native/" + java.replace('.', '/') + ".class.fingerprint");
+        String noted = new String(Files.readAllBytes(note.toPath()), StandardCharsets.UTF_8);
+        Files.write(note.toPath(), noted.replaceFirst("(?m)^(java .*) .*$", "$1 0").getBytes(StandardCharsets.UTF_8));
+        refused("with the wrapper of another version", dir, program,
+                new String[] { "do not fit", program + " was compiled with a wrapper of the Java class " + java, LINK + program + ".fss" });
+        compiles("of " + program + " again", use);
+        assertEquals("the wrapper's note", noted, new String(Files.readAllBytes(note.toPath()), StandardCharsets.UTF_8));
+        assertEquals("what the program prints", printed, runs(dir, program)[1]);
+    }
+
+    public void testAWrapperOfAnotherVersionOfTheClass() throws Throwable {
+        wrapped("FitWrapped", "component FitWrapped", "import java com.sun.fortress.nativeHelpers.{simplePrintResult.nativePrintZZ32 => jPrint}",
+                "export Executable", "run(): () = do", "  println(\"started\")", "  jPrint(42)", "end", "end");
+    }
+
+    /** The comment names a helper that nothing calls. */
+    public void testAHelperThatAStringNames() throws Throwable {
+        wrapped("FitHelper", "(* com.sun.fortress.nativeHelpers.simplePrintArgs.nativePrint *)", "component FitHelper", "export Executable",
+                "show(n: ZZ32): () = builtinPrimitive(\"com.sun.fortress.nativeHelpers.simplePrintResult.nativePrintZZ32\")",
+                "run(): () = do", "  println(\"started\")", "  show(42)", "end", "end");
+    }
+}

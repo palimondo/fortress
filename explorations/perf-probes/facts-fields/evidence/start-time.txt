@@ -1,0 +1,30 @@
+What a compiled program's start costs: component Hello, run(): () = println("hello"), linked on each library, then run by
+java -XX:+UseCompactObjectHeaders -Xmx1536m com.sun.fortress.runtimeSystem.MainWrapper Hello, the class path of bin/run_classpath.
+The variants take turns, 15 rounds after one that is not counted; milliseconds; cpu is user and system time of the JVM.
+"no judging" and "as main starts" put changed copies of ProgramParts and MainWrapper before the build's classes: the first
+returns before it judges, the second initializes the program's class alone and asks nothing.
+
+Machine: nproc 4; Intel(R) Xeon(R) Processor @ 2.10GHz, cpu family 6, model 207, 2100.000 MHz; up since 2026-12-24 13:41:43;
+load 5.45 at the start, 8.53 at the end, from other work; JDK 25.0.5.1; FORTRESS_THREADS=4.
+
+The branch at 821b054d02
+prelude main (edd573470)               wall min 236 median 308    cpu min 415 median 445
+prelude branch                         wall min 249 median 308    cpu min 465 median 513
+prelude branch, no judging             wall min 225 median 318    cpu min 444 median 478
+prelude branch, as main starts         wall min 218 median 301    cpu min 412 median 448
+one     main (edd573470)               wall min 795 median 1442   cpu min 1664 median 1784
+one     branch                         wall min 987 median 1554   cpu min 1846 median 2018
+one     branch, no judging             wall min 1060 median 1516  cpu min 1831 median 2018
+one     branch, as main starts         wall min 1127 median 1506  cpu min 1651 median 1892
+
+The first version, 9bd446a773: a run read the classes of all parts' jars, and stamped headers were found. 12 rounds, load 7 to 8.
+prelude main (edd573470)               wall min 242 median 313    cpu min 426 median 467
+prelude branch                         wall min 336 median 461    cpu min 748 median 822
+prelude as main starts                 wall min 295 median 417    cpu min 617 median 657
+prelude as main starts, main's code    wall min 227 median 289    cpu min 443 median 482
+one     main (edd573470)               wall min 741 median 1195   cpu min 1674 median 1809
+one     branch                         wall min 1332 median 1963  cpu min 2733 median 2909
+one     as main starts                 wall min 909 median 1603   cpu min 1948 median 2119
+one     as main starts, main's code    wall min 720 median 1411   cpu min 1802 median 1991
+Between the last two lines of a library lie the stamped headers alone.  In one run each, reading the jars took 35 to 82 ms
+(prelude) and 125 to 151 ms (one library), and the judging 27 to 51 ms.
