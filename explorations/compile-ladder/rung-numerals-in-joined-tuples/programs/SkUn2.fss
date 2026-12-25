@@ -1,0 +1,19 @@
+component SkUn2
+export Executable
+trait Shape
+  nm(): String
+end
+object Sq extends Shape
+  nm(): String = "sq"
+end
+object Ci extends Shape
+  nm(): String = "ci"
+end
+tn(x: ZZ32): String = "ZZ32 " || x
+tn(x: ZZ64): String = "ZZ64 " || x
+run(): () = do
+    k: ZZ32 = 1
+    (s, n) = if k = 1 then (if k = 1 then Sq else Ci end, 1) else (if k = 2 then Sq else Ci end, 4) end
+    println(tn(n))
+end
+end

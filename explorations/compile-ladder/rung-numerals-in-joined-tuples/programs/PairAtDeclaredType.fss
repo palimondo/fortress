@@ -1,0 +1,9 @@
+component PairAtDeclaredType
+export Executable
+gen[\T extends Any\](x: T): T = x
+object Cell[\T extends Any\](x: T) end
+wh(c: Cell[\(ZZ64, NN32)\]): String = "cell (ZZ64, NN32)"
+run(): () = do
+  y: (ZZ64, NN32) = gen((1, 2)); (a, b) = y; println(a); println(b)
+end
+end

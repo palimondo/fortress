@@ -1,0 +1,24 @@
+component SkWhole
+export Executable
+tn(x: ZZ32): String = "ZZ32 " || x
+tn(x: ZZ64): String = "ZZ64 " || x
+tn(x: RR64): String = "RR64 " || x
+gen[\T extends Any\](x: T): T = x
+beside[\T extends Any\](x: T, y: ZZ64): T = x
+run(): () = do
+    k: ZZ32 = 1
+    (a, b) = gen(if k = 1 then 1 else 3000000000 end, 2)
+    println("1 " || tn(a) || " " || tn(b))
+    (c, d) = gen((2, if k = 1 then 1 else 3000000000 end))
+    println("2 " || tn(c) || " " || tn(d))
+    (e, f) = gen(if k = 1 then (1, 2) else (3000000000, 4) end, 2)
+    (g, h) = e
+    println("3 " || tn(g) || " " || tn(h) || " " || tn(f))
+    (i, j) = beside((if k = 1 then 1 else 3000000000 end, 2), 3)
+    println("4 " || tn(i) || " " || tn(j))
+    (l, m) = beside(if k = 1 then (1, 2) else (3000000000, 4) end, 3)
+    println("5 " || tn(l) || " " || tn(m))
+    (n, o) = beside((1, 3000000000), 3)
+    println("6 " || tn(n) || " " || tn(o))
+end
+end

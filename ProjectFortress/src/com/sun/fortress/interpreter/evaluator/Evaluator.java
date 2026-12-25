@@ -828,10 +828,11 @@ public class Evaluator extends EvaluatorBase<FValue> {
     }
 
     /**
-     * The numerals that are the results of the join x, an if, case,
-     * typecase, label or try, read from the tree: each result position's
-     * numeral, through blocks and nested joins; null where some result is
-     * not a numeral, or the join has no else clause where it needs one.
+     * The numerals and written tuples that are the results of the join x, an
+     * if, case, typecase, label or try, read from the tree: each result
+     * position's, through blocks and nested joins, but a throw and an exit,
+     * which give no value; null where some result is neither, or the join has
+     * no else clause where it needs one.
      * Kept for each join.
      */
     private static final Map<Expr, List<Expr>> joins =
@@ -848,12 +849,27 @@ public class Evaluator extends EvaluatorBase<FValue> {
         return r == NOT_NUMERALS ? null : r;
     }
 
-    /** Adds the numerals at e's result positions to out; false where one is not a numeral. */
+    /**
+     * The numerals and written tuples at position i of results, a join's
+     * (numeralJoin) that are each a tuple of the size given; null where one is
+     * not, or holds something else at that position.
+     */
+    public static List<Expr> numeralResultsAt(List<Expr> results, int i, int size) {
+        List<Expr> out = new ArrayList<Expr>();
+        for (Expr r : results) {
+            if (!(r instanceof TupleExpr) || ((TupleExpr) r).getExprs().size() != size) return null;
+            if (!numeralResults(((TupleExpr) r).getExprs().get(i), out)) return null;
+        }
+        return out;
+    }
+
+    /** Adds the numerals and written tuples at e's result positions to out; false where one is neither. */
     private static boolean numeralResults(Expr e, List<Expr> out) {
-        if (e instanceof IntLiteralExpr || e instanceof FloatLiteralExpr || quotientNumbers(e) != null) {
+        if (e instanceof IntLiteralExpr || e instanceof FloatLiteralExpr || e instanceof TupleExpr || quotientNumbers(e) != null) {
             out.add(e);
             return true;
         }
+        if (e instanceof Throw || e instanceof Exit) return true;
         if (e instanceof Block) {
             List<Expr> es = ((Block) e).getExprs();
             return !es.isEmpty() && numeralResults(es.get(es.size() - 1), out);

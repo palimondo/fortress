@@ -519,28 +519,29 @@ trait Functionals { self: STypeChecker with Common =>
     // A tuple argument at a parameter type that is a tuple of its size stands
     // element by element, so that a type parameter that is the whole type of
     // its elements, as T of (T, T), takes the narrowest type into which the
-    // elements convert, as at parameters of type T.
-    def flatten(a: Type, d: Type, e: Expr): List[(Type, Type, Expr)] = (a, d) match {
-      case (STupleType(_, ts, None, Nil), STupleType(_, ds, None, Nil)) if ts.size == ds.size =>
-        val es = e match {
-          case STupleExpr(_, xs, None, Nil, _) if xs.size == ts.size => xs
-          case _ => ts.map(_ => e)
-        }
-        ts.zip(ds).zip(es).flatMap { case ((t, x), y) => flatten(t, x, y) }
-      case _ => List((a, d, e))
-    }
-    def flattenLike(a: Type, d: Type, x: Type): List[Type] = (a, d, x) match {
+    // elements convert, as at parameters of type T. A join with a numeral among
+    // its results stands result by result, so that its numerals count as
+    // numerals. x is the parameter type d with other types for its static
+    // parameters, taken apart alike.
+    def flatten(a: Type, d: Type, e: Expr, x: Type): List[(Type, Type, Expr, Type)] = (a, d, x) match {
+      case _ if mayDefault(e) && numeralResult(e) && !resultLeaves(e).exists(_ eq e) =>
+        valuesOf(e).flatMap(v => flatten(normalize(getType(v).get), d, v, x))
       case (STupleType(_, ts, None, Nil), STupleType(_, ds, None, Nil), STupleType(_, xs, None, Nil))
           if ts.size == ds.size && xs.size == ds.size =>
-        ts.zip(ds).zip(xs).flatMap { case ((t, dd), xx) => flattenLike(t, dd, xx) }
-      case _ => List(x)
+        val es = e match {
+          case STupleExpr(_, ys, None, Nil, _) if ys.size == ts.size => ys
+          case _ => ts.map(_ => e)
+        }
+        ts.zip(es).zip(ds.zip(xs)).flatMap { case ((t, y), (dd, xx)) => flatten(t, dd, y, xx) }
+      case _ => List((a, d, e, x))
     }
     val declared = zipWithDomain(argTypes, arrow.getDomain)
-    val flat = declared.zip(checked).flatMap { case ((a, d), e) => flatten(a, d, e) }
+    def flatIn(dom: Type): List[(Type, Type, Expr, Type)] =
+      declared.zip(checked).zip(zipWithDomain(checked, dom)).flatMap { case (((a, d), e), (_, x)) => flatten(a, d, e, x) }
+    val flat = flatIn(arrow.getDomain)
     val positions = flat.map(p => (p._1, p._2))
     val flatChecked = flat.map(_._3)
-    def flatDomain(dom: Type): List[Type] =
-      declared.zip(zipWithDomain(checked, dom).map(_._2)).flatMap { case ((a, d), x) => flattenLike(a, d, x) }
+    def flatDomain(dom: Type): List[Type] = flatIn(dom).map(_._4)
     val numerals = zipWithDomain(checked, arrow.getDomain).map(p => isNumeral(p._1))
     val fixedElsewhere = positions.filter(p => bare(p._2).isEmpty).flatMap(p => mentioned(p._2)).toSet
     val chosen = positions.flatMap(p => bare(p._2)).distinct.filterNot(fixedElsewhere)
@@ -562,9 +563,11 @@ trait Functionals { self: STypeChecker with Common =>
       if (own(n).exists(p => NumeralConversion.isNumeral(p._2))) all.filterNot(isNumeralType) else all
     }
     // A parameter that numerals alone fix, with no expected type, takes the
-    // narrowest default that holds them all; where no candidate is found so,
-    // it is chosen as any other parameter.
-    def numeralsAlone(n: IdOrOp) = own(n).nonEmpty && own(n).forall(p => NumeralConversion.isNumeral(p._2))
+    // narrowest default that holds them all, and one that written tuples with
+    // numerals fix the type at which they meet position by position; where no
+    // candidate is found so, it is chosen as any other parameter.
+    def numeralsAlone(n: IdOrOp) = own(n).nonEmpty && (own(n).forall(p => NumeralConversion.isNumeral(p._2)) ||
+      own(n).forall(p => givesTuple(p._2)) && own(n).exists(p => numeralResult(p._2)))
     // The expected type fixes a type parameter only where the declared return
     // type mentions it other than as its whole type (inference.tex, "The
     // Static Arguments of a Call"), so idg(0.5) for idg[\T\](x: T): T takes
@@ -583,7 +586,7 @@ trait Functionals { self: STypeChecker with Common =>
           case Some(_: UnionType) => None :: named(n).map(Some(_))
           case v => List(v)
         }
-        case None if useDefault && byDefaultAt(n) => numeralDefault(own(n).map(_._2)).toList.map(Some(_))
+        case None if useDefault && byDefaultAt(n) => meetingByPosition(own(n).map(_._2)).toList.map(Some(_))
         case None => None :: named(n).map(Some(_))
       }
     }
@@ -1383,7 +1386,8 @@ trait Functionals { self: STypeChecker with Common =>
    * The expression with each numeral in its result positions converted into
    * its default: a numeral alone, each element of a tuple on its own, and the
    * results of a join (resultLeaves), as an if's branches, all numerals,
-   * together, into the narrowest default that holds them all.
+   * together, into the narrowest default that holds them all, or all tuples,
+   * the numerals at each position together (tupleJoin).
    * Any other expression is returned as it is: the default applies to a
    * numeral, never to an expression of a numeral's type.
    */
@@ -1491,23 +1495,45 @@ trait Functionals { self: STypeChecker with Common =>
   }
 
   /**
-   * A join with a tuple among its results, each tuple's numerals at their
-   * defaults: numerals of different values have different types, so the
-   * branches meet at one type only once their numerals take their defaults.
-   * A result of type Bottom, an exit or a throw, gives no value. None where
-   * the results are then not of one type, or of one that holds an
-   * intersection, as the name of a typecase clause beside the selector's type
-   * has: the run time has no class for a tuple of it.
+   * The one type that the results have once their numerals take their
+   * defaults, where numerals stand in tuples: the numerals at one position
+   * take together the narrowest default that holds them all, the results'
+   * tuples of one size position by position. None where the results then have
+   * no one type, or one that holds an intersection, as the name of a typecase
+   * clause beside the selector's type has: the run time has no class for a
+   * tuple of it. A result of type Bottom, an exit or a throw, gives no value.
    */
-  private def tupleJoin(e: Expr): Option[Expr] = {
-    val leaves = resultLeaves(e).filter(l => !getType(l).exists(_.isInstanceOf[BottomType]))
-    if (!leaves.exists(_.isInstanceOf[TupleExpr])) return None
-    val defaults = leaves.map(defaultNumeral)
-    val types = defaults.map(getType(_).getOrElse(return None))
-    if (defaults.zip(leaves).forall { case (d, l) => d eq l } || !types.forall(sameType(_, types.head)) ||
-        types.exists(holdsIntersection)) None
-    else joinInto(e, types.head)
+  private def meetingByPosition(results: List[Expr]): Option[Type] = {
+    // a conditional of typed values has its own type, their union
+    val values = results.filterNot(ofBottom).flatMap(r => if (numeralResult(r) || givesTuple(r)) valuesOf(r) else List(r))
+    val (numerals, others) = values.partition(NumeralConversion.isNumeral)
+    val tuples = others.collect { case STupleExpr(_, es, None, Nil, _) => es }
+    val typed = others.filter { case STupleExpr(_, _, None, Nil, _) => false; case _ => true }
+    if (tuples.exists(_.size != tuples.head.size)) return None
+    val types = (if (numerals.isEmpty) Nil else List(numeralMeeting(numerals).getOrElse(return None))) ++
+                (if (tuples.isEmpty) Nil else List(NF.makeTupleType(NU.getSpan(results.head),
+                   toJavaList(tuples.transpose.map(meetingByPosition(_).getOrElse(return None)))))) ++
+                (if (values.isEmpty) results else typed).map(getType(_).getOrElse(return None))
+    def one(ts: List[Type]) = if (ts.exists(holdsIntersection)) None else oneType(ts)
+    // where numerals stand beside typed values in the results themselves, as in
+    // a conditional of a String and 1, each result has its type at its default
+    one(types).orElse(if (tuples.isEmpty) one(results.filterNot(ofBottom).flatMap(r => getType(defaultNumeral(r)))) else None)
   }
+
+  /** A join with a tuple among its results, its numerals at their defaults position by position (meetingByPosition). */
+  private def tupleJoin(e: Expr): Option[Expr] =
+    if (givesTuple(e) && numeralResult(e)) meetingByPosition(List(e)).flatMap(joinInto(e, _)) else None
+
+  /** Whether the expression is a written tuple, or a join with one among its results. */
+  private def givesTuple(e: Expr): Boolean = resultLeaves(e).exists(_.isInstanceOf[TupleExpr])
+
+  /** The results of an expression that give it a value: all but those of type Bottom, an exit or a throw. */
+  private def valuesOf(e: Expr): List[Expr] = resultLeaves(e).filterNot(ofBottom)
+
+  private def ofBottom(e: Expr): Boolean = getType(e).exists(_.isInstanceOf[BottomType])
+
+  /** The one type that all the types are; None where two differ, or of no type. */
+  private def oneType(types: List[Type]): Option[Type] = types.headOption.filter(t => types.forall(sameType(_, t)))
 
   private def sameType(s: Type, t: Type): Boolean = isSubtype(s, t) && isSubtype(t, s)
 
@@ -1527,13 +1553,13 @@ trait Functionals { self: STypeChecker with Common =>
     if (NumeralConversion.isNumeral(e) || !numeralResult(e)) None else joinInto(e, t)
 
   /**
-   * Whether some result position of the join is a numeral, or one of a
-   * numeral coercion's four numbers, which converts where it stands as a
-   * numeral does.
+   * Whether some result position of the join, or some element of a tuple
+   * there, is a numeral, or one of a numeral coercion's four numbers, which
+   * converts where it stands as a numeral does.
    */
-  def numeralResult(e: Expr): Boolean = e match {
+  def numeralResult(e: Expr): Boolean = resultLeaves(e).exists {
     case STupleExpr(_, es, None, Nil, _) => es.exists(numeralResult)
-    case _ => resultLeaves(e).exists(n => NumeralConversion.isNumeral(n) || coercions.isNumber(n))
+    case n => NumeralConversion.isNumeral(n) || coercions.isNumber(n)
   }
 
   /**
@@ -1646,10 +1672,8 @@ trait Functionals { self: STypeChecker with Common =>
       // or at its numerals' defaults, where those give it the type
       case t@STupleExpr(SExprInfo(sp, p, _), es, None, Nil, inApp) => d match {
         case STupleType(_, ds, None, Nil) if ds.size == es.size =>
-          val dt = defaultNumeral(t)
-          if (getType(dt).exists(sameType(_, d))) return Some(dt)
           val nes = es.zip(ds).map { case (x, xt) =>
-            if (numeralResult(x)) joinInto(x, xt)
+            if (numeralResult(x)) Some(defaultNumeral(x)).filter(getType(_).exists(sameType(_, xt))).orElse(joinInto(x, xt))
             else if (getType(x).exists(isSubtype(_, xt))) Some(x)
             else coercions.buildCoercion(x, xt) }
           if (nes.forall(_.isDefined)) Some(STupleExpr(SExprInfo(sp, p, Some(d)), nes.map(_.get), None, Nil, inApp))
@@ -1714,16 +1738,15 @@ trait Functionals { self: STypeChecker with Common =>
    * given its default where nothing else fixes a type: at a parameter whose
    * type is a bare type parameter that numerals alone fix and no other
    * parameter type mentions, with no expected type, the narrowest default
-   * that holds them all; and at a parameter of the numeral's own default
+   * that holds them all; in a tuple that a type parameter takes whole, the
+   * numeral's default there; and at a parameter of the numeral's own default
    * type, that default, which ranks as no coercion, so that the declaration
    * fits the numeral as it is.
    */
   private def preDefault(arrow: ArrowType,
                          context: Option[Type],
                          args: List[Either[Expr, FnExpr]]): List[Either[Expr, FnExpr]] = {
-    if (!args.exists(_.left.toOption.exists(a => NumeralConversion.isNumeral(a) || numeralResult(a)))) return args
-    val domain = zipWithDomain(args, arrow.getDomain)
-    if (domain.size != args.size) return args
+    if (!args.exists(_.left.toOption.exists(numeralResult))) return args
     val sparams = getStaticParams(arrow).filter(sp => !sp.isLifted && sp.getKind.isInstanceOf[KindType]).
                     map(_.getName).toSet[IdOrOp]
     def bare(d: Type): Option[IdOrOp] = d match {
@@ -1741,16 +1764,27 @@ trait Functionals { self: STypeChecker with Common =>
       finder(t)
       found
     }
+    // A tuple that a type parameter takes whole, or a join of such tuples: its
+    // numerals stand at their defaults, unless the expected type fixes the
+    // parameter. The arguments of a call are such a tuple where the
+    // declaration's one parameter takes them all.
+    def takenWhole(d: Type) = bare(d).exists(n => !(context.isDefined && named(arrow.getRange)(n)))
+    if (args.size > 1 && bare(arrow.getDomain).isDefined)
+      return if (takenWhole(arrow.getDomain)) args.map(_.left.map(defaultNumeral)) else args
+    val domain = zipWithDomain(args, arrow.getDomain)
+    if (domain.size != args.size) return args
     // A tuple argument at a parameter type that is a tuple of its size stands
     // element by element, each element at its own declared type, as an
     // argument stands at its parameter type: so the order on pairs meets the
-    // numerals 2 and 2.5 of (1,2) < (1,2.5) at their second position. An
-    // argument of a tuple type that is no tuple expression gives its
-    // elements' types (Right).
+    // numerals 2 and 2.5 of (1,2) < (1,2.5) at their second position. So does
+    // each tuple among the results of a join. An argument of a tuple type that
+    // is no tuple expression gives its elements' types (Right).
     type Arg = Either[Either[Expr, FnExpr], Type]
     def flat(a: Arg, d: Type): List[(Arg, Type)] = (a, d) match {
       case (Left(Left(STupleExpr(_, es, None, Nil, _))), STupleType(_, ds, None, Nil)) if es.size == ds.size =>
         es.zip(ds).flatMap { case (e, t) => flat(Left(Left(e)), t) }
+      case (Left(Left(e)), STupleType(_, _, None, Nil)) if givesTuple(e) && !e.isInstanceOf[TupleExpr] =>
+        valuesOf(e).flatMap(r => flat(Left(Left(r)), d))
       case (Left(Left(e)), STupleType(_, ds, None, Nil)) if !mayDefault(e) => getType(e) match {
         case Some(t@STupleType(_, ts, None, Nil)) if ts.size == ds.size => flat(Right(t), d)
         case _ => List((a, d))
@@ -1765,12 +1799,14 @@ trait Functionals { self: STypeChecker with Common =>
       if (context.isDefined) Map()
       else flatDomain.flatMap(p => bare(p._2)).distinct.filterNot(elsewhere).flatMap { n =>
         // the arguments at one type parameter meet by the one meeting rule:
-        // numerals, joins of numerals and typed values (numeralMeeting)
+        // numerals, joins of numerals and typed values (numeralMeeting), or
+        // tuples of numerals, position by position
         val at = flatDomain.collect { case (a, d) if bare(d) == Some(n) => a }
         val exprs = at.collect { case Left(Left(e)) => e }
         if (at.exists { case Left(Right(_)) => true; case _ => false }) None
-        else if (exprs.exists(e => NumeralConversion.isNumeral(e) || numeralResult(e)))
-          numeralMeeting(exprs.flatMap(resultLeaves), at.collect { case Right(t) => t }).map(n -> _)
+        else if (exprs.exists(numeralResult))
+          numeralMeeting(exprs.flatMap(resultLeaves), at.collect { case Right(t) => t }).
+            orElse(if (exprs.size == at.size && exprs.forall(givesTuple)) meetingByPosition(exprs) else None).map(n -> _)
         else None
       }.toMap
     def converted(e: Expr, d: Type): Expr = (e, d) match {
@@ -1790,10 +1826,10 @@ trait Functionals { self: STypeChecker with Common =>
       }
       case _ if numeralResult(e) && bare(d).exists(groups.contains) =>
         joinInto(e, groups(bare(d).get)).getOrElse(e)
-      // a tuple that a type parameter takes whole: its numerals stand at their
-      // defaults, unless the expected type fixes the parameter
-      case (_: TupleExpr, v: VarType) if numeralResult(e) && bare(d).isDefined && !(context.isDefined && named(arrow.getRange)(v.getName)) =>
-        defaultNumeral(e)
+      case _ if takenWhole(d) && givesTuple(e) => defaultNumeral(e)
+      // a join of tuples, where they have one type once each is converted
+      case (_, STupleType(_, _, None, Nil)) if givesTuple(e) && numeralResult(e) && !e.isInstanceOf[TupleExpr] =>
+        oneType(valuesOf(e).flatMap(r => getType(converted(r, d)))).flatMap(joinInto(e, _)).getOrElse(e)
       case _ => e
     }
     domain.map {

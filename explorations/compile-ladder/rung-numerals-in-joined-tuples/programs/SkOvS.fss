@@ -1,0 +1,18 @@
+component SkOvS
+export Executable
+tn(x: ZZ32): String = "ZZ32 " || x
+tn(x: ZZ64): String = "ZZ64 " || x
+tn(x: RR64): String = "RR64 " || x
+os(x: ZZ32): String = "ZZ32"
+os(x: RR64): String = "RR64"
+o2(x: ZZ32, y: ZZ32): String = "ZZ32,ZZ32"
+o2(x: ZZ64, y: ZZ32): String = "ZZ64,ZZ32"
+o2(x: RR64, y: ZZ32): String = "RR64,ZZ32"
+run(): () = do
+    k: ZZ32 = 1
+    println("1 " || os(if k = 1 then 1 else 3 end))
+    println("2 " || tn(if k = 1 then 1 else 3000000000 end))
+    println("3 " || o2(if k = 1 then 1 else 3 end, 4))
+    println("4 " || o2(if k = 1 then 1 else 3000000000 end, 4))
+end
+end

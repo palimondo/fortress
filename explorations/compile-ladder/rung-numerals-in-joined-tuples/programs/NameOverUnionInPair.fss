@@ -1,0 +1,24 @@
+component NameOverUnionInPair
+export Executable
+trait Shape
+  nm(): String
+end
+object Sq extends Shape
+  nm(): String = "sq"
+end
+object Ci extends Shape
+  nm(): String = "ci"
+end
+wh(x: Sq): String = "Sq"
+wh(x: Ci): String = "Ci"
+wh(x: Shape): String = "Shape"
+g(b: Boolean): String = typecase if b then Sq else Ci end of
+    m: Shape => do
+      p = (m, 4)
+      (q, n) = p
+      m.nm() || q.nm() || n || wh(m)
+    end
+    else => "else"
+  end
+run(): () = println(g(true) || g(false))
+end

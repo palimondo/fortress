@@ -1,0 +1,9 @@
+component LabelFirstArgument
+export Executable
+idt[\T extends Any\](x: T): T = x
+g(k: ZZ32): ZZ32 = idt(label out
+        if k = 1 then exit out with k end
+        k + 1
+      end out)
+run(): () = println(g(1))
+end

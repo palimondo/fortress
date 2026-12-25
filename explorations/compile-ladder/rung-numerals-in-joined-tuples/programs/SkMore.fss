@@ -1,0 +1,25 @@
+component SkMore
+export Executable
+tn(x: ZZ32): String = "ZZ32 " || x
+tn(x: ZZ64): String = "ZZ64 " || x
+tn(x: RR64): String = "RR64 " || x
+two[\S extends Any\](x: S, y: ZZ64): S = x
+swap[\S extends Any\](x: S, p: (S, String)): S = do (a, b) = p; a end
+deep[\S extends Any\](x: S, p: ((S, ZZ64), String)): S = do (a, b) = p; (c, d) = a; c end
+show(x: Any): String = typecase x of
+    s: String => "String"
+    n: ZZ32 => "ZZ32"
+    n: ZZ64 => "ZZ64"
+    else => "else"
+  end
+run(): () = do
+    k: ZZ32 = 1
+    println("1 " || show(two(if k = 1 then "a" else 3 end, 2)))
+    println("2 " || show(two(if k = 2 then "a" else 3 end, 2)))
+    println("3 " || tn(swap(1, if k = 1 then (1, "a") else (1, "b") end)))
+    println("4 " || tn(swap(3000000000, if k = 1 then (1, "a") else (1, "b") end)))
+    println("5 " || tn(deep(1, if k = 1 then ((1, 2), "a") else ((3000000000, 5), "b") end)))
+    println("6 " || tn(swap(k, typecase k of n: ZZ32 => (1, "a")
+         else => (3000000000, "b") end)))
+end
+end

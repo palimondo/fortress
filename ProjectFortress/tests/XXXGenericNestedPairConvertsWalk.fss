@@ -1,0 +1,18 @@
+(* An argument converts element by element at a parameter that is a pair in a pair, also where one element's declared type is a type parameter (conversions-coercions.tex, section "Principles of Coercion"). *)
+component XXXGenericNestedPairConvertsWalk
+export Executable
+
+plain(p: ((ZZ64, ZZ64), String)): ZZ64 = do (a, b) = p; (c, d) = a; d end
+pair[\S\](p: (S, ZZ64)): ZZ64 = do (a, b) = p; b end
+nested[\S\](p: ((S, ZZ64), String)): ZZ64 = do (a, b) = p; (c, d) = a; d end
+
+run(): () = do
+    k: ZZ32 = 2
+    n: ZZ64 = 2
+    assert(plain(((k, k), "a")) = n, "a pair in a pair at declared types")
+    assert(pair((k, k)) = n, "a pair at a type parameter and a declared type")
+    println("REACHED")
+    assert(nested(((k, k), "a")) = n, "a pair in a pair at a type parameter and declared types")
+end
+
+end

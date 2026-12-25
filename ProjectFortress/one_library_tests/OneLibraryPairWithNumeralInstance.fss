@@ -1,0 +1,39 @@
+(* A numeral in a pair that a type parameter takes whole has its default there: Cell((s, 7)) is a Cell[\(String, ZZ32)\]; literals.tex, section "Literals", and conversions-coercions.tex, section "Principles of Coercion". *)
+component OneLibraryPairWithNumeralInstance
+export Executable
+
+object Cell[\T\](x: T) end
+object Counted[\T\](x: T, n: ZZ64) end
+
+object Maker
+  make[\T\](x: T): Cell[\T\] = Cell[\T\](x)
+end
+
+cell[\T\](x: T): Cell[\T\] = Cell[\T\](x)
+
+kind(c: Any): String =
+  typecase c of
+    Cell[\(String, ZZ32)\] => "String, ZZ32"
+    Cell[\(ZZ32, ZZ32)\] => "ZZ32, ZZ32"
+    Cell[\(ZZ64, RR64)\] => "ZZ64, RR64"
+    Cell[\((ZZ32, ZZ64), String)\] => "(ZZ32, ZZ64), String"
+    Counted[\(String, ZZ32)\] => "counted String, ZZ32"
+    else => "another instance"
+  end
+
+run(): () = do
+    s: String = "a"
+    one: ZZ32 = 7
+    assert(kind(Cell((s, one))), "String, ZZ32", "a string and a ZZ32")
+    assert(kind(Cell((s, 7))), "String, ZZ32", "a string and a numeral")
+    assert(kind(Cell((1, 7))), "ZZ32, ZZ32", "two numerals")
+    assert(kind(Cell((3000000000, 0.5))), "ZZ64, RR64", "two numerals of other defaults")
+    assert(kind(Cell(((1, 3000000000), s))), "(ZZ32, ZZ64), String", "a pair of numerals in a pair")
+    assert(kind(cell((s, 7))), "String, ZZ32", "a function's type parameter")
+    assert(kind(Maker.make((s, 7))), "String, ZZ32", "a method's type parameter")
+    assert(kind(Cell(if one = 7 then (1, 2) else (3, 4) end)), "ZZ32, ZZ32", "an if of two pairs of numerals")
+    assert(kind(Counted((s, 7), 1)), "counted String, ZZ32", "a string and a numeral beside a numeral that converts")
+    println("PASS")
+  end
+
+end

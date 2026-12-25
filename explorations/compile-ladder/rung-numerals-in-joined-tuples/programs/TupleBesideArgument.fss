@@ -1,0 +1,22 @@
+(* The trace of R-1735: a pair with a numeral takes the default as one argument of two, and not as the only argument, whose elements the checker lists as two arguments of a one-parameter declaration. *)
+component TupleBesideArgument
+export Executable
+
+object Cell[\T\](x: T) end
+object Duo[\S, T\](x: S, y: T) end
+
+kind(c: Any): String =
+  typecase c of
+    Cell[\(String, ZZ32)\] => "Cell at the default"
+    Duo[\(String, ZZ32), ZZ32\] => "Duo at the default"
+    else => "another instance"
+  end
+
+run(): () = do
+    s: String = "a"
+    one: ZZ32 = 7
+    println(kind(Duo((s, 7), one)))
+    println(kind(Cell((s, 7))))
+  end
+
+end
