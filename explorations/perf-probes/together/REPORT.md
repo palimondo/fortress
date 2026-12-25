@@ -314,3 +314,60 @@ The last three rows ran at the tree without point 3 of section 8.2, and not agai
 - point 3 of section 8.2: `TreeCheck.java`, its unit test, and a sentence of `tree-check/REPORT.md`;
 - the tests of R-1782, R-1765 and R-1792;
 - this folder.
+
+### 8.6 The three later pieces
+
+On top of the five and of this report, in the same way:
+
+| | Commit | Piece | Repairs of section 1 inside it | Files, lines |
+|---|---|---|---|---|
+| 6 | `7951b29f66` | `probe/class-check-gate` | | 23, +777 −57 |
+| 7 | `1cc16c26d2` | `probe/runtime-alone` | | 59, +1151 −265 |
+| 8 | `fc96368f8e` | `probe/all-errors` | `2330f60cc5`, `44db42e7f0` | 78, +2280 −1929 |
+
+**6. `probe/class-check-gate`.** Run 1's rung C changed the gate too, so git reports seven files. Six keep the text or the checks of both sides: `gate.md`, `repair.md`, `climb-batch-workflow.md`, `gate-beside.sh`, `test_gate_beside.py` and `suite-compiled/README.md`. In the seventh, `known.tsv`, R-1507 comes and R-498 goes, as the piece's report has it. Two things git does not show:
+
+- **Step 7 of the gate keeps its programs elsewhere now.** It compiles them all into one caches folder, `<library>/root/ladder-caches`, and the class check looked for one folder for each program under `compiled/files`. The part `step7` would have been red in every gate, with NOT CHECKED. It reads the new folder now, and its test builds that one.
+- **A gate can run some of its steps alone after a repair.** The class check has no entry of its own in that list. Each of its parts goes with the step whose classes it reads: `suites` with `testFast`, `models` with `microgpt-compiled`, `step7` with `suite-compiled`. `gate-beside.sh` starts the part `models` whenever `microgpt-compiled` runs, and the texts for the judge and the gate say the rest.
+
+**7. `probe/runtime-alone`.** The conflicts are in five files, all with rung N's reader of names.
+
+| Place | What stands, and why |
+|---|---|
+| `Naming.java` | N's one method that translates a descriptor, `mangleMethodSignature`. The union was erased there; the intersection is erased beside it, the piece's repair of R-1421 |
+| `InstantiatingClassloader.generalizedCastTo` | N's switch over the kinds of name, with the intersection beside the union |
+| `InstantiatingClassloader`, the older readers of names | N's deletion |
+| `MethodInstantiater` | N's constructor with the piece's `Stamping.ClassFiles`. Whether a class is an interface is read from its file, and the file's name is N's `CompiledName.template()`; the piece's own way to it used a method that N deleted |
+| `ManglingClassWriter`, `ClassPlanComparison` | the imports |
+
+`Stamping.ClassFiles.xlationFor` takes a `CompiledName`, as the class loader's method does. `CompiledNameJUTest` names `SignatureParser` at its new place.
+
+One break shows only when the class check runs: `LinkCheck.java` used a constant that rung N had taken away from it, so the tool did not compile and every part of the check would have been red. It asks `Naming` for the brackets now.
+
+**8. `probe/all-errors`.** `distance/add-patch.py` goes, as in section 2. `judge-tree.md`, `repair.md` and `climb-batch-workflow.js` keep `main`'s text on the steps that run again, without its sentences on `stages-fit.sh`, which the piece deletes with the copies that it asked about. `GraphRepository.java` has the imports of both sides. A comment of `workflow-scenarios.js` no longer speaks of a stale copy. The other sources that both change (`Shell`, `ExportChecker`, `VarianceChecker`, `DeclarationChoice`, `Functionals`) merge without a conflict, and hold every line that `main` had changed in them.
+
+### 8.7 The runs of the three
+
+The tree with all eight was built and tested; the trees after 6 and after 7 were not built. The runs were made before the edit of `LinkCheck.java` and before this report. Apart from those two the tree is that of `fc96368f8e`. What uses `LinkCheck.java` ran again after the edit.
+
+| What | Result |
+|---|---|
+| `ant clean`, `ant compileAll`, both libraries | built |
+| `compiler_tests`: near tests, 417 files | `OK (822 tests)` |
+| `compiler_tests`: every expected failure with its link half, 659 files, in one JVM | `OK (660 tests)`: nothing to promote |
+| `one_library_tests`: near tests and every expected failure, 205 files, in one JVM | `OK (460 tests)` |
+| walk: the programs with natives, and those that either side changed | `OK (89 tests)` |
+| walk: its refusals and expected failures | `OK (388 tests)` |
+| unit tests, 24 classes, `RunTimeAloneJUTest`, `StampingJUTest`, `ComponentStoreJUTest`, `NeighbourCompilesJUTest` and `KeptChoiceJUTest` among them | no failure |
+| the distance and the checker's count | total 0, no crash |
+| `test_run.py`, `test_classify.py`, `test_link_check.py`, `test_class_check.py`, `test_gate_beside.py`, `suite-compiled/test_library.py`, `workflow-scenarios.js` | `OK`, "problems: 0" |
+| `class-plan/compare.sh`, the libraries and the rows | `NEW: 0` |
+| byte oracle against the tree of the five | 16 jars of 339 differ, `FLIPS 52, caught 52`; the 24 atomic programs pass on both sides |
+
+**The 16 jars** are those of section 7.7, with the same number of classes in each. They are the ones that `runtime-alone/REPORT.md`, section 3, declares.
+
+**The class check on a real run of step 7.** Five programs of the gate's list, three on the one library and two on the prelude, went through `suite-compiled/run.sh` with `SUITE_KEEP=1` and then through `class-check.py`, part `step7`. It read 2,430 and 545 classes, the libraries' among them, and found nothing new. The parts `suites` and `models` have run only in their own tests, on classes made by hand.
+
+**In the tree's own caches of the prelude the class check then shows two cases,** `CacheParts` and `NbTakenHelper`. They are the unit tests' own classes, as in section 7.4.
+
+**Nothing of the two sides is lost.** `main` was merged into the end of `probe/together` by `git merge-tree`, without resolving anything. That tree differs from `fc96368f8e` in the files with conflicts, and in 25 others. Each of the 25 is an edit of this section or its report.
