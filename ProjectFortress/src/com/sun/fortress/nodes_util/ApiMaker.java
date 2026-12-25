@@ -14,6 +14,7 @@ import java.io.BufferedWriter;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -41,15 +42,16 @@ public final class ApiMaker extends NodeDepthFirstVisitor<Option<Node>> {
     private BufferedWriter writer;
     private HashSet<String> privates = new HashSet<String>();
 
-    /* What the component's other exported apis declare: each type and each
-       variable by its name, a type with the api that declares it. */
-    private final Set<APIName> read = new HashSet<APIName>();
-    private final Map<String, APIName> typesElsewhere = new LinkedHashMap<String, APIName>();
-    private final Map<String, LValue> variablesElsewhere = new LinkedHashMap<String, LValue>();
-    private final List<FnDecl> functionsElsewhere = new ArrayList<FnDecl>();
+    /* What the component's other exported apis declare: the types, the
+       variables and the functions, and the names of each api's declarations. */
+    private final Set<String> typesElsewhere = new HashSet<String>();
+    private final Map<String, LValue> variablesElsewhere = new HashMap<String, LValue>();
+    private final List<FnHeader> functionsElsewhere = new ArrayList<FnHeader>();
+    private final Map<APIName, Map<String, IdOrOpOrAnonymousName>> namesElsewhere =
+        new LinkedHashMap<APIName, Map<String, IdOrOpOrAnonymousName>>();
 
     public ApiMaker( String file, Component component, Path path ) throws FileNotFoundException {
-        read.add(component.getName());
+        namesElsewhere.put(component.getName(), new LinkedHashMap<String, IdOrOpOrAnonymousName>());
         for ( APIName exported : component.getExports() ) readElsewhere(exported, path);
         try {
             writer = Useful.filenameToBufferedWriter( file );
@@ -60,7 +62,7 @@ public final class ApiMaker extends NodeDepthFirstVisitor<Option<Node>> {
 
     /* An api is exported with the apis that it comprises. */
     private void readElsewhere(APIName name, Path path) throws FileNotFoundException {
-        if ( ! read.add(name) ) return;
+        if ( namesElsewhere.containsKey(name) ) return;
         Api api;
         try {
             api = (Api)Parser.parseFileConvertExn(path.findFile(name.getText().replace('.', '/') + "." +
@@ -69,21 +71,38 @@ public final class ApiMaker extends NodeDepthFirstVisitor<Option<Node>> {
             throw new FileNotFoundException(NodeUtil.getSpan(name) + ":\n    The api tool cannot tell what the exported api " +
                                             name + " declares.\n    " + e.getMessage());
         }
+        Map<String, IdOrOpOrAnonymousName> names = new LinkedHashMap<String, IdOrOpOrAnonymousName>();
+        namesElsewhere.put(name, names);
         for ( Decl d : api.getDecls() ) {
-            if ( d instanceof TraitObjectDecl )
-                typesElsewhere.put(NodeUtil.getName((TraitObjectDecl)d).getText(), name);
-            else if ( d instanceof TypeAlias )
-                typesElsewhere.put(((TypeAlias)d).getName().getText(), name);
-            else if ( d instanceof VarDecl )
-                for ( LValue lv : ((VarDecl)d).getLhs() ) variablesElsewhere.put(lv.getName().getText(), lv);
-            else if ( d instanceof FnDecl )
-                functionsElsewhere.add((FnDecl)d);
+            if ( d instanceof TraitObjectDecl ) {
+                Id type = NodeUtil.getName((TraitObjectDecl)d);
+                typesElsewhere.add(type.getText());
+                names.put(type.getText(), type);
+                // A functional method is imported by its own name.
+                for ( Decl m : NodeUtil.getDecls((TraitObjectDecl)d) )
+                    if ( m instanceof FnDecl && NodeUtil.isFunctionalMethod((FnDecl)m) ) addName(names, (FnDecl)m);
+            } else if ( d instanceof TypeAlias ) {
+                typesElsewhere.add(((TypeAlias)d).getName().getText());
+                names.put(((TypeAlias)d).getName().getText(), ((TypeAlias)d).getName());
+            } else if ( d instanceof VarDecl ) {
+                for ( LValue lv : ((VarDecl)d).getLhs() ) {
+                    variablesElsewhere.put(lv.getName().getText(), lv);
+                    names.put(lv.getName().getText(), lv.getName());
+                }
+            } else if ( d instanceof FnDecl ) {
+                functionsElsewhere.add(((FnDecl)d).getHeader());
+                addName(names, (FnDecl)d);
+            }
         }
         for ( APIName part : api.getComprises() ) readElsewhere(part, path);
     }
 
+    private static void addName(Map<String, IdOrOpOrAnonymousName> names, FnDecl f) {
+        names.put(((IdOrOp)NodeUtil.getName(f)).getText(), NodeUtil.getName(f));
+    }
+
     private boolean isElsewhere(TraitObjectDecl that) {
-        return typesElsewhere.containsKey(NodeUtil.getName(that).getText());
+        return typesElsewhere.contains(NodeUtil.getName(that).getText());
     }
 
     private boolean isElsewhere(LValue that) {
@@ -95,15 +114,16 @@ public final class ApiMaker extends NodeDepthFirstVisitor<Option<Node>> {
        function (source-code.tex, "Export Statements"). */
     private boolean isElsewhere(FnDecl that) {
         if ( inTrait || inObject ) return false;
-        for ( FnDecl f : functionsElsewhere ) {
-            if ( NodeUtil.getName(f).equals(NodeUtil.getName(that)) &&
-                 NodeUtil.getStaticParams(f).equals(NodeUtil.getStaticParams(that)) &&
-                 sameParams(NodeUtil.getParams(f), NodeUtil.getParams(that)) ) return true;
+        FnHeader h = that.getHeader();
+        for ( FnHeader f : functionsElsewhere ) {
+            if ( f.getName().equals(h.getName()) && f.getStaticParams().equals(h.getStaticParams()) &&
+                 sameParams(f.getParams(), h.getParams()) ) return true;
         }
-        LValue lv = NodeUtil.getName(that) instanceof Id ? variablesElsewhere.get(((Id)NodeUtil.getName(that)).getText()) : null;
+        LValue lv = h.getName() instanceof Id ? variablesElsewhere.get(((Id)h.getName()).getText()) : null;
         if ( lv == null || lv.getIdType().isNone() || ! (lv.getIdType().unwrap() instanceof ArrowType) ) return false;
-        for ( Param p : NodeUtil.getParams(that) ) if ( typeOf(p).isNone() ) return false;
-        return ExportChecker.equalTypes(((ArrowType)lv.getIdType().unwrap()).getDomain(), NodeUtil.getParamType(that));
+        for ( Param p : h.getParams() ) if ( typeOf(p).isNone() ) return false;
+        return ExportChecker.equalTypes(((ArrowType)lv.getIdType().unwrap()).getDomain(),
+                                        NodeUtil.getHeaderParamType(h, NodeUtil.getSpan(that)));
     }
 
     private static boolean sameParams(List<Param> inApi, List<Param> inComponent) {
@@ -125,23 +145,26 @@ public final class ApiMaker extends NodeDepthFirstVisitor<Option<Node>> {
         return Option.<Type>none();
     }
 
-    /* The imports of the types that the declarations name and that another
-       exported api declares. */
+    /* The imports of what the declarations name and another exported api
+       declares: a type, or a name in a contract. */
     private List<Import> importsFromElsewhere(Api that) {
         final Set<String> named = new HashSet<String>();
         that.accept(new NodeDepthFirstVisitor_void() {
                 @Override
                 public void forNamedTypeOnly(NamedType t) { named.add(t.getName().getText()); }
+                @Override
+                public void forVarRefOnly(VarRef v) { named.add(v.getVarId().getText()); }
+                @Override
+                public void forOpRefOnly(OpRef o) { named.add(o.getOriginalName().getText()); }
             });
-        Map<APIName, List<AliasedSimpleName>> names = new LinkedHashMap<APIName, List<AliasedSimpleName>>();
-        for ( Map.Entry<String, APIName> type : typesElsewhere.entrySet() ) {
-            if ( named.contains(type.getKey()) )
-                names.computeIfAbsent(type.getValue(), api -> new ArrayList<AliasedSimpleName>()).
-                    add(NodeFactory.makeAliasedSimpleName(NodeFactory.makeId(NodeUtil.getSpan(that), type.getKey())));
-        }
         List<Import> imports = new ArrayList<Import>();
-        for ( Map.Entry<APIName, List<AliasedSimpleName>> api : names.entrySet() )
-            imports.add(NodeFactory.makeImportNames(NodeUtil.getSpan(that), Option.<String>none(), api.getKey(), api.getValue()));
+        for ( Map.Entry<APIName, Map<String, IdOrOpOrAnonymousName>> api : namesElsewhere.entrySet() ) {
+            List<AliasedSimpleName> names = new ArrayList<AliasedSimpleName>();
+            for ( Map.Entry<String, IdOrOpOrAnonymousName> name : api.getValue().entrySet() )
+                if ( named.contains(name.getKey()) ) names.add(NodeFactory.makeAliasedSimpleName(name.getValue()));
+            if ( ! names.isEmpty() )
+                imports.add(NodeFactory.makeImportNames(NodeUtil.getSpan(that), Option.<String>none(), api.getKey(), names));
+        }
         return imports;
     }
 
@@ -273,7 +296,7 @@ public final class ApiMaker extends NodeDepthFirstVisitor<Option<Node>> {
     }
 
     public Option<Node> forTypeAlias(TypeAlias that) {
-        if ( typesElsewhere.containsKey(that.getName().getText()) ) return Option.<Node>none();
+        if ( typesElsewhere.contains(that.getName().getText()) ) return Option.<Node>none();
         return Option.<Node>some(that);
     }
 

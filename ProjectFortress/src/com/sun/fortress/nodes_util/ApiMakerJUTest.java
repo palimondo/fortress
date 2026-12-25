@@ -73,6 +73,25 @@ public class ApiMakerJUTest extends TestCaseWrapper {
             "object Kept extends Held end use(x: Pin, y: Pair): Held end");
     }
 
+    /** A contract that stays names a variable, a function and an operator of another api: the written api imports them too, an operator alone in braces and a long list without a break before the dot. */
+    public void testNamesOfContracts() throws Throwable {
+        write("AmLimit.fsi", "api AmLimit\ntrait Held end\nlevel: ZZ32\nunused: ZZ32\nopr OTIMES(a: Held, b: Held): Boolean\nend\n");
+        write("AmRule.fsi", "api AmRule\nopr OPLUS(a: ZZ32, b: ZZ32): Boolean\nend\n");
+        write("AmLong.fsi", "api AmLong\nlowestOfTheLevels: ZZ32\nhighestOfTheLevels: ZZ32\nmiddleOfTheLevels: ZZ32\nend\n");
+        write("AmContract.fss", "component AmContract\nexport { AmContract, AmLimit, AmRule, AmLong }\n" +
+            "trait Held end\nlevel: ZZ32 = 1\nunused: ZZ32 = 2\nopr OTIMES(a: Held, b: Held): Boolean = true\n" +
+            "opr OPLUS(a: ZZ32, b: ZZ32): Boolean = true\n" +
+            "lowestOfTheLevels: ZZ32 = 1\nhighestOfTheLevels: ZZ32 = 9\nmiddleOfTheLevels: ZZ32 = 5\n" +
+            "over(x: ZZ32): ZZ32 requires { x > level } = x\nmeet(x: Held): ZZ32 requires { x OTIMES x } = 1\n" +
+            "both(x: ZZ32): ZZ32 requires { x OPLUS x } = x\n" +
+            "range(x: ZZ32): ZZ32 requires { x > lowestOfTheLevels, x < highestOfTheLevels, x > middleOfTheLevels } = x\nend\n");
+        assertWritten("AmContract", "api AmContract import AmLimit.{ Held, level, opr OTIMES } import AmRule.{ opr OPLUS } " +
+            "import AmLong. { lowestOfTheLevels, highestOfTheLevels, middleOfTheLevels } " +
+            "over(x: ZZ32): ZZ32 requires { x > level } meet(x: Held): ZZ32 requires { x OTIMES x } " +
+            "both(x: ZZ32): ZZ32 requires { x OPLUS x } " +
+            "range(x: ZZ32): ZZ32 requires { x > lowestOfTheLevels, x < highestOfTheLevels, x > middleOfTheLevels } end");
+    }
+
     public void testAnExportedApiThatIsMissing() throws Throwable {
         String source = write("AmAlone.fss", "component AmAlone\nexport { AmAlone, AmNowhere }\nf(): ZZ32 = 1\nend\n");
         String said = command("api", source);
