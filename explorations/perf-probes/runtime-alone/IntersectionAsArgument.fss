@@ -1,0 +1,28 @@
+component IntersectionAsArgument
+export Executable
+trait A
+  a(): ZZ32 = 1
+end
+trait B
+  b(): ZZ32 = 2
+end
+object Twin extends {A, B} end
+object OnlyA extends A end
+fb(x: B): ZZ32 = x.b()
+meet(x: A): ZZ32 = typecase x of
+    z: B => do
+       c = fn (n: ZZ32): ZZ32 => z.b() + z.a() + n
+       local(n: ZZ32): ZZ32 = fb(z) + n
+       w = z
+       t = (z.a(), z)
+       (p, q) = t
+       r = fn (n: ZZ32) => z
+       c(10) + local(100) + w.b() + q.b() + r(3).b()
+     end
+    else => 0
+  end
+run(): () = do
+  println(meet(Twin))
+  println(meet(OnlyA))
+end
+end
