@@ -28,6 +28,7 @@ import com.sun.fortress.nodes_util.Span;
 import com.sun.fortress.repository.graph.ApiGraphNode;
 import com.sun.fortress.repository.graph.GraphNode;
 import com.sun.fortress.runtimeSystem.Naming;
+import com.sun.fortress.runtimeSystem.NativeWrappers;
 import com.sun.fortress.scala_src.typechecker.IndexBuilder;
 import com.sun.fortress.useful.*;
 
@@ -735,6 +736,11 @@ public class ForeignJava {
             if (size_partitioned_overloads == null)
                 size_partitioned_overloads = Collections.emptyMap();
             FortressTransformer.transform(t.getClassName(), name, size_partitioned_overloads, ta);
+            try {
+                NativeWrappers.made(t.getInternalName(), subsetHash(t, findClass(t.getClassName())));
+            } catch (IOException e) {
+                throw new WrappedException(e);
+            }
         }
     }
 

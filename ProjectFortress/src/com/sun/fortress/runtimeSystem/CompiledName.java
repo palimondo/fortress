@@ -205,6 +205,13 @@ public final class CompiledName {
         rest.appendTo(b, f);
     }
 
+    /** This name with the stems of its static arguments, at any depth, and its own as f gives them; what follows static arguments stays. */
+    public CompiledName withStems(F<String, String> f) {
+        List<CompiledName> renamed = new ArrayList<CompiledName>(arguments.size());
+        for (CompiledName a : arguments) renamed.add(a.withStems(f));
+        return new CompiledName(f.apply(stem), open, renamed, rest);
+    }
+
     @Override
     public String toString() {
         return text();

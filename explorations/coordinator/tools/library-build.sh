@@ -2,6 +2,7 @@
 # library-build.sh: compiles the compiled path's two libraries into the tree's own caches, incrementally. The prelude's five
 # components go to default_repository/caches, the one library's fourteen to default_repository/caches-one. The compiler is
 # asked for each component. It says which kept result still holds, and makes the rest. Run it after ant compileAll.
+# Then it takes the names of another build's code out of the two folders (others, below).
 #
 # library-build.sh --from-nothing FOLDER: compiles both once more, from nothing, in FOLDER/prelude and FOLDER/one, which it
 # empties. Then it compares the class files with those of the tree's own caches, byte for byte (library-same.py).
@@ -59,6 +60,22 @@ one () {
     FORTRESS_LIBRARY=one fortress "$ONE" "$OUT/tmp-one" junit one_library_tests/OneLibraryComponents.test > "$OUT/one.txt" 2>&1
     grep -q '^OK (' "$OUT/one.txt" || { echo "NOT COMPILED: the one library, $OUT/one.txt" ; return 1 ; }
 }
+# others <caches folder>: a build of the compiler empties no folder, so a name of bytecode_cache/ can still lead to code that
+# another build made, and the wrapper of a Java class can be another build's. No run takes either. Here they go, so that who
+# reads the folder next, as the gate's class check does, finds this build's alone. With a linked program's name go the names
+# of its parts, NAME.parts, which no run finds without it, and for which the store would keep the parts' code, a library's
+# among it, as long as they stand. The code stays in analyzed_cache/ until the store drops it.
+others () {
+    local stamp f n=0
+    stamp=$(cat build/implementation.stamp 2>/dev/null) || return 0
+    for f in "$1"/bytecode_cache/*.jar ; do
+        [ ! -L "$f" ] || grep -qsxF "compiler $stamp" "$(readlink -f "$f").fingerprint" || { rm -rf "$f" "${f%.jar}.parts" ; n=$((n+1)) ; }
+    done
+    while IFS= read -r -d '' f ; do
+        grep -qsxF "compiler $stamp" "$f.fingerprint" || { rm -f "$f" "$f.fingerprint" ; n=$((n+1)) ; }
+    done < <(find "$1/nativewrapper_cache" -name '*.class' -print0 2>/dev/null)
+    [ $n -eq 0 ] || echo "$n names of another build's code taken out of $1"
+}
 
 bad=0 ; t0=$(date +%s)
 if [ $# -eq 2 ] ; then
@@ -68,6 +85,7 @@ else
     one & pid=$!
     prelude || bad=1
     wait $pid || bad=1
+    others "$PRELUDE" ; others "$ONE"
 fi
 rm -rf "$OUT/tmp-prelude" "$OUT/tmp-one"
 if [ $# -eq 2 ] ; then

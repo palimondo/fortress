@@ -16,7 +16,7 @@
 # What it does, in order: adds the worktree; copies ProjectFortress/build, ProjectFortress/.dependencies
 # and default_repository/caches from the base, and ProjectFortress/build-one and default_repository/caches-one
 # where the base has them, since the implementation's stamp covers build-one, and a build that finds it
-# missing rebuilds the Scala and empties both caches (FACTS.md, F-404); and makes the new worktree the base's
+# missing rebuilds the Scala and makes every entry of both caches anew (FACTS.md, F-404); and makes the new worktree the base's
 # replica in its file dates too. The caches need no change: an entry is named by the content of what it was made
 # from, and a tree names a file of its checkout by its place in it (repository/Fingerprint.java,
 # nodes_util/Unprinter.java). The copies keep the base's dates (cp -a), every
@@ -27,8 +27,8 @@
 # files. And javac recompiles a source newer than its class (build-cache-exploration.md, section 6). So a
 # worktree whose ProjectFortress/src
 # differs from B is seeded with a warning: the copied build is B's, so the worker runs ant compileAll, which
-# recompiles the differing sources (and deletes the caches, build.xml:715 and :356), and the library-order
-# recompile before its first compiled run. The base's own dates must be a build's: a base built in place by
+# recompiles the differing sources, and the library-order recompile, since no entry of another build is used,
+# before its first compiled run. The base's own dates must be a build's: a base built in place by
 # ant, or seeded by this script.
 #
 # A worktree that already has ProjectFortress/build is left alone (a relaunch keeps the worker's own build);
@@ -52,6 +52,12 @@ for f in ProjectFortress/build/com/sun/fortress/Shell.class \
          default_repository/caches/bytecode_cache/fortress.CompilerLibrary.jar \
          default_repository/caches/bytecode_cache/CompilerSystem.jar ; do
     [ -e "$BASE/$f" ] || { echo "seed-worktree: $BASE is not built: $f is missing" >&2 ; exit 2 ; }
+done
+# A build empties no cache, so that a jar there can be what the compiler made before the last build (repository/Fingerprint.java).
+for j in fortress.CompilerBuiltin fortress.CompilerLibrary CompilerSystem ; do
+    f=$(realpath "$BASE/default_repository/caches/bytecode_cache/$j.jar").fingerprint
+    [ ! -e "$f" ] || grep -qxF "compiler $(cat "$BASE/ProjectFortress/build/implementation.stamp")" "$f" \
+      || { echo "seed-worktree: $BASE is not built: $j.jar is another build's; run library-build.sh there" >&2 ; exit 2 ; }
 done
 if [ -n "$(git -C "$BASE" status --porcelain -- ProjectFortress Library default_repository)" ]; then
     echo "seed-worktree: $BASE has changes under ProjectFortress, Library or default_repository:" >&2
