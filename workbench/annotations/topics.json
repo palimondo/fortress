@@ -1247,6 +1247,7 @@
 "false passages in the orientation",
 "fork check in planner and reviewer briefs",
 "fortress shell commands listed in the skill",
+"freeze of the workers' skill while a batch runs",
 "frozen copy of the old skill texts",
 "gap ledger section of the skill",
 "giving workers enough context without relearning, and the study of it",
@@ -1263,6 +1264,7 @@
 "overnight rewrite of the coordinator and container skills and its outline",
 "page of skill changes, its size and form",
 "pausing and resuming the curator's skill review",
+"planned skill changes that were lost though treated as done",
 "quiz of workers' pre-training beliefs about Fortress",
 "quiz test of orientation passages with and without them",
 "re-testing orientation passages when their sources change",
@@ -1454,6 +1456,7 @@
 "What belongs in FACTS": [
 "chasing fact references for worker briefings",
 "clarity and register of the entry texts",
+"clarity workflow for facts and its place in the record landing",
 "entry F-63 and the quality of batch-landed facts",
 "evergreen facts that later fixes do not falsify",
 "facts and the skill as separate homes",
@@ -1468,6 +1471,7 @@
 "test names in FACTS entries and reports",
 "the instruction that has workers write facts and its origin",
 "unneeded facts, their evolution and retirement",
+"when rewritten facts enter the record beside a running batch",
 "whether workers read FACTS and what it costs",
 "writing the bold openings of FACTS entries"
 ],
