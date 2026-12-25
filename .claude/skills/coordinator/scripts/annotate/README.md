@@ -144,11 +144,22 @@ Only this is not in the lenses: which points `cut` had looked at, and a claim th
     python3 $A/marks.py --yes ID                  what a yes covered, and what became of each offer
     python3 $A/marks.py --context 'WORDS'         what a worker has to know of the talk on a matter
     python3 $A/marks.py --back ID                 how it came to this: the way back from a message
+    python3 $A/marks.py --became ID               what became of this: when the same was said before and after, what took its place, what was not kept, with dates and IDs. Also --became 'WORDS'
     python3 $A/marks.py --topics                  the topics. --topic 'WORDS' gives the points of one
     python3 $A/marks.py --kind standing           all points of a kind: here the standing rules. SCHEME.md has the kinds
     python3 $A/marks.py --kind request,question,suggest --who curator --in 2026-12-24T21:00 now      what the curator asked for since 21:00 UTC
     python3 $A/marks.py --offers                  every offer of the coordinator's, and what became of it
     python3 $A/marks.py --unanswered              offers and questions that the curator never reacted to
+
+An example of `--became`, shortened. The curator had approved a wording on 22 December:
+
+    python3 $A/marks.py --became 4ff831ca-4d92.1
+    4ff831ca-4d92.1 12-22 12:29 curator, accept: "LGTM." (gloss: The curator approves draft 200 on when the coordinator sends a copy of itself.)
+      12-22 12:29 4ff831ca-4d92.1, THIS POINT: curator, above
+      12-24 12:13 8c4e3ebb-9420.1, took its place: curator, "idea" (gloss: The curator agrees this is the idea and accepts the new skill and hook wording.)
+      what holds on "Sending copies and delegating to protect context", by its reading up to 351de2c7-b911.1: 8c4e3ebb-9420.1
+
+It goes by the marks within a part, and over the parts by the lens `across` (below). As long as that lens isn't there, or no matter with the point's topic was read, the answer has the ties of one part alone, and says so. A reader made the ties over the parts from one sentence on each point, and some are wrong: read both sides before you rest on one.
 
 The last line of an answer names the talk that no reader has marked yet, with the command that prints it.
 
@@ -158,7 +169,7 @@ Two things close a line of `--owed`: the curator's own word, or a commit on `ori
 
 ## One matter over all parts (on trial)
 
-The marks tie a point to an earlier one only within a part. `across.py` reads all points of one matter in the order in which they were said, and says which one says an earlier one again, takes its place, shows that it was not kept, or finishes it. `ACROSS.md` in `reading-blocks/` has the trial, the price and two matters as they come out. No run over all matters has been made: it needs the curator's go.
+The marks tie a point to an earlier one only within a part. `across.py` reads all points of one matter in the order in which they were said, and says which one says an earlier one again, takes its place, shows that it was not kept, or finishes it. `ACROSS.md` in `reading-blocks/` has the trial, the price and two matters as they come out. No run over all matters has been made: it needs a review and the curator's go. "Before the run over all matters" in that file has the plan, the commands and what a wrong tie would do.
 
     X=explorations/coordinator/process-engineering/workbench/reading-blocks/across.json       copy it, and give "out" a folder of its own
     python3 $A/across.py $X --with small=haiku middle=sonnet large=opus
@@ -166,9 +177,9 @@ The marks tie a point to an earlier one only within a part. `across.py` reads al
     python3 $A/across.py $X --plan                             the matters, the most telling first, with the price up to each
     python3 $A/across.py $X --read across 'NAME OF A MATTER'   one matter: a minute or two, some 36 cents. A number takes so many from the top of the plan
     python3 $A/across.py $X --rules across                     after that: complaints and admissions that nothing was tied to, against all rules of the curator's
-    python3 $A/across.py $X --show across 'NAME OF A MATTER'   what holds, what never came, what was said again and what had been agreed before it, what was not kept
-    python3 $A/across.py $X --show across 'NAME OF A MATTER' steps       its way in order of time
-    python3 $A/across.py $X --store across DIR                 the ties as a lens of their own, "across"
+    python3 $A/across.py $X --show across 'NAME OF A MATTER'   what holds, what was said again and what had been agreed before it, what was not kept, what was replaced
+    python3 $A/across.py $X --show across 'NAME OF A MATTER' steps       its way in order of time. "unchecked": what was agreed and never came by the talk. Nobody may be shown that before it has been looked up in git
+    python3 $A/across.py $X --store across DIR                 the ties as a lens of their own, "across", which marks.py --became reads
 
 ## How to test a change
 

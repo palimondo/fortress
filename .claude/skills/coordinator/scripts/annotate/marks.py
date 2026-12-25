@@ -26,6 +26,10 @@ coordinator says of a line, that it is done or answered, stands beside it with i
                                            topic; --topic 'workbench' by the name of their topic; --topics lists the topics
   marks.py TAG --unanswered                the coordinator's offers, questions and suggestions that they never reacted to
   marks.py TAG --back ID                   from a point to where its matter began
+  marks.py TAG --became ID|'WORDS'         what became of this: every time that the same was said, before and after; what had been agreed and what
+                                           was shown as not kept; what took its place, or finished it; in order of time, each with its date
+                                           and ID. Within a part it goes by the marks. Over the parts it goes by the lens "across"
+                                           (across.py), which holds only the matters that were read; the answer says so where none was
   marks.py --figures 'conversation|transcript'          each number with a unit in a sentence that fits, in order of time; it needs no marks
   The last line of an answer says which talk no reader has marked yet, with the command that prints it: the newest, up to a stretch, is always
   among it (new_talk.py).
@@ -40,6 +44,7 @@ import collections
 import datetime
 import functools
 import json
+import os
 import re
 import signal
 import sys
@@ -124,6 +129,52 @@ def named():
 def on_page(p):
     """A yes on a page that leads to no more than the words of the page."""
     return p['act'] == 'accept' and any(t.get('how') == 'page' for t in p.get('to', ())) and not any(t.get('id') for t in p['to'])
+
+
+def finds_fault(M, p):
+    """Whether a point's act says that something went wrong. By that a script tells, in the lens "across", what was not kept from what was
+    finished: both stand under "to" there."""
+    return p['act'] in ('reject', 'retract') or bool({'negative', 'alloNegative'} & set(p['more'])) or M.who(p['id']) == 'curator' and p['act'] in ('question', 'request')
+
+
+def tied(lines):
+    """{point: {"to" or "restates" or "replaces": [points of earlier parts]}}, out of the lines of the lens "across"."""
+    return {'%s.%d' % (x['id'], y['n']): {k: v for k, v in y.items() if k != 'n'} for x in lines for y in x['points']}
+
+
+def became(M, p, ties):
+    """[(the word for it, the other point)] in order of time: all that a tie joins to a point, or to one that says the same, within its part and
+    over the parts. The words are about the thing itself, not about the one point, since it may have been said a dozen times."""
+    led, came = lambda q, link: [t for t in ties.get(q['id'], {}).get(link, ()) if t in M.points], collections.defaultdict(list)
+    for i, x in ties.items():
+        for link, L in x.items():
+            for t in L if i in M.points else ():
+                came[t].append((link, M.points[i]))
+    same, todo = {}, [p]
+    while todo:
+        q = todo.pop()
+        if q['id'] not in same:
+            same[q['id']] = q
+            todo += [x for x in M.leads(q, 'restates') + [M.points[t] for t in led(q, 'restates')] + [x for link, x in M.came[q['id']] + came[q['id']] if link == 'restates'] if M.who(x['id']) == M.who(p['id'])]
+    out = {}
+    say = lambda word, q: q['id'] in same or out.setdefault(q['id'], (word, q))
+    for q in same.values():
+        for x in M.leads(q, 'replaces') + [M.points[t] for t in led(q, 'replaces')]:
+            say('held before, and this took its place', x)
+        for link, x in came[q['id']] + [(link, x) for link, x in M.came[q['id']] if link == 'replaces']:
+            if link == 'replaces':
+                say('took its place', x)
+            elif link == 'to':
+                say('shows that it was not kept' if finds_fault(M, x) else 'says that it is finished', x)
+        for t in led(q, 'to'):
+            say('had been agreed, and was not kept' if finds_fault(M, q) else 'the wish or promise that this finishes', M.points[t])
+        for link, x in M.came[q['id']]:                     # what the other said to it at once
+            if link == 'to' and M.who(x['id']) != M.who(q['id']):
+                word = 'said to be done' if I.DONE in x['more'] else {'promise': 'taken on', 'accept': 'agreed to', 'decide': 'settled by the coordinator', 'retract': 'admitted', 'reject': 'refused'}.get(x['act'])
+                if word and not (word == 'settled by the coordinator' and M.who(x['id']) == 'curator'):
+                    say(word, x)
+    out.update({i: ('this point' if i == p['id'] else 'the same, said before' if M.ts(q) < M.ts(p) else 'said again', q) for i, q in same.items()})
+    return sorted(out.values(), key=lambda x: (M.ts(x[1]), x[1].get('at') or [0]))
 
 
 class Marks:
@@ -223,6 +274,15 @@ class Marks:
                 seen[q['id']] = q
                 todo += [x for x in self.leads(q, 'restates') + [x for link, x in self.came[q['id']] if link == 'restates'] if self.who(x['id']) == self.who(p['id'])]
         return sorted(seen.values(), key=self.ts)
+
+    @functools.cached_property
+    def across(self):
+        """({point: its ties to earlier parts}, {matter that was read: its topics, what holds, ...}) out of the lens "across"; two empty ones without it."""
+        path = A.home() + '/across/matters.json'
+        if A.name_of(self.tag) is None or not os.path.exists(path):
+            return {}, {}
+        with open(path) as f:
+            return tied(x for part in W.everything()[0] for x in A.stored('across', part) or ()), json.load(f)
 
     # ---- what waits ----
 
@@ -1087,6 +1147,37 @@ def show_context(M, S, fits, length, inside=lambda t: True):
     print('\n\n'.join(out + [end] * bool(end)))
 
 
+def show_became(M, S, which, fits):
+    """What became of a point, of each point of a message, or of all that fits some words, as far as a tie leads anywhere."""
+    ties, read = M.across
+    some = [p for i, p in M.points.items() if i.startswith(which)] if re.match(r'[0-9a-f]{8}\b', which) else [p for p in M.points.values() if fits(p) and not M.spare(p)]
+    if not some:
+        sys.exit('no point fits ' + which)
+    seen, bare, over, topics = set(), 0, 0, {t for x in read.values() for t in x['topics']}
+    alone = [p['id'] for p in some if (p.get('topic') or ['', ''])[1] not in topics]
+    for p in some:
+        L = became(M, p, ties)
+        if p['id'] in seen:             # it stood in the course of one before
+            continue
+        if len(L) < 2:
+            bare += 1
+            continue
+        seen |= {q['id'] for word, q in L if word in ('this point', 'said again', 'the same, said before')}
+        print('\n%s' % S.line(p))
+        for word, q in L:
+            print('  %s %s, %s: %s, %s' % (S.stamp(q), q['id'], word.upper() if q is p else word, M.who(q['id']), S.words(q, 160) if q is not p else 'above'))
+        for m, x in read.items():
+            if {q['id'] for word, q in L} & set(x['holds']):
+                print('  what holds on "%s", by its reading up to %s: %s' % (m, x['until'], ', '.join(sorted({q['id'] for word, q in L} & set(x['holds'])))))
+        over += len({M.text[B.bare(q['id'])].part for _, q in L}) > 1
+    if bare:
+        print('\n%d more point%s without a tie to anything said later or before' % (bare, 's' * (bare > 1)))
+    if over:
+        print('\nA reader made the ties over the parts from one sentence on each point. Of 100, 5 are wrong and 29 half right: read the words of both sides before you rest on one')
+    if alone:
+        print('\nTies within one part alone, since no matter with this topic was read over all parts%s: %s. across.py reads one, for some 36 cents' % ('' if read else ' (the lens "across" is not there)', ', '.join(alone[:6]) + ' and others' * (len(alone) > 6)))
+
+
 UNMARKED = 'Not in this answer, since no reader has marked it yet: '
 
 
@@ -1126,7 +1217,7 @@ def main(*what):
     if not M.points:
         sys.exit('no marks by the name ' + tag)
     S = Print(M, gloss='gloss' in o)
-    about = o.get('about') or [x for x in o.get('context', ()) if x]
+    about = o.get('about') or [x for x in o.get('context') or o.get('became') or () if x and not re.match(r'[0-9a-f]{8}\b', x)]
     fits = lambda p: inside(M.text[B.bare(p['id'])]) and (not o.get('who') or M.who(p['id']) == o['who'][0]) and (not about or re.search(about[0], ' '.join([M.gloss(p), p['subject'], M.words(p), *p.get('topic', ())]), re.I)) and (not o.get('matter') or (p.get('episode') or '').startswith(o['matter'][0])) and (not o.get('topic') or re.search(o['topic'][0], ' / '.join(p.get('topic', ())), re.I)) and (
         not o.get('kind') or {p['act'], *p['more']} & set(o['kind'][0].split(',')))
     if 'topics' in o:
@@ -1144,6 +1235,8 @@ def main(*what):
             if p['act'] == 'offer' and M.who(p['id']) == 'coordinator' and fits(p):
                 fate, by = M.fate(p)
                 print('%s%s | %s' % (fate, ' by ' + S.short(by, 120) if by else '', S.line(p)))
+    elif 'became' in o:
+        show_became(M, S, (o['became'] or [''])[0], fits)
     elif 'context' in o:
         show_context(M, S, fits, int((o.get('length') or ['16000'])[0]), inside)
     elif 'back' in o:

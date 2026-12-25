@@ -84,5 +84,24 @@ with tempfile.TemporaryDirectory() as folder:
     X.B.store = kept
     assert {x['id']: x['points'] for x in out}['bbbbbbbb-0001'] == [{'n': 1, 'to': ['aaaaaaaa-0002.1'], 'restates': ['aaaaaaaa-0001.1']}], out
     with open(folder + '/across/matters.json') as f:
-        assert json.load(f)['the shed'] == {'topics': ['shed'], 'holds': ['cccccccc-0001.1'], 'open': [], 'until': 'cccccccc-0002.1'}
+        assert json.load(f)['the shed'] == {'topics': ['shed'], 'holds': ['cccccccc-0001.1'], 'unchecked': [], 'until': 'cccccccc-0002.1'}
+# what became of a thing: marks.py asks it of the stored ties
+import marks as Q       # noqa: E402
+ties = Q.tied(out)
+course = lambda i: [(word, q['id']) for word, q in Q.became(M, M.points[i], ties)]
+assert course('aaaaaaaa-0001.1') == [('this point', 'aaaaaaaa-0001.1'), ('taken on', 'aaaaaaaa-0002.1'), ('said again', 'bbbbbbbb-0001.1'), ('admitted', 'bbbbbbbb-0002.1'), ('took its place', 'cccccccc-0001.1')], course('aaaaaaaa-0001.1')
+assert course('aaaaaaaa-0002.3')[1:] == [('says that it is finished', 'cccccccc-0002.1')] and ('shows that it was not kept', 'bbbbbbbb-0001.1') in course('aaaaaaaa-0002.1')
+assert course('cccccccc-0001.1')[0] == ('held before, and this took its place', 'aaaaaaaa-0001.1') and len(course('cccccccc-0003.1')) == 1
+
+# no new session over the limit, and what was answered before it is kept
+class Asked:
+    lanes, lost, stopped = 1, 0, False
+    ask = staticmethod(lambda jobs: jobs)
+with tempfile.TemporaryDirectory() as folder:
+    os.makedirs(folder + '/read-r')
+    turns = X.in_turns({'out': folder, 'limit': 3}, Asked, [1, 2, 3, 4, 5])
+    assert next(turns) == (0, [1, 2])
+    with open(folder + '/read-r/log.tsv', 'w') as f:
+        f.write('\t'.join(['x'] * 10 + ['3.5']) + '\n')
+    assert list(turns) == [], 'the limit is reached'
 print('all well')

@@ -1,5 +1,5 @@
 {
  "out": "/tmp/claude-0/s/942566632896/scratchpad/across",
- "lanes": 14, "points": 700, "dollars": 0.36,
+ "to": "2026-12-25T00:00", "lanes": 14, "points": 700, "dollars": 0.36, "limit": 36,
  "readings": {"across": {"reader": "large", "effort": "low", "sees": "gloss"}}
 }
