@@ -100,6 +100,7 @@ On `main` stands only what was tested, goes against no decision of his, and can 
 3. Send one Opus reviewer for the post-batch review (below). It changes nothing.
 4. When its review is committed, start the record landing: `Workflow({scriptPath: '/home/user/fortress/explorations/coordinator/tools/record-landing/record-landing.js', args: {batch: '<N>', base: '<BASE>', landing: '<LANDING>'}})`, with the commit from which the batch started and its landing commit.
 5. After it, see that the last rows of `explorations/coordinator/process-engineering/record-growth/rungs.csv` name the rungs that landed. The curator's widget on the phone reads this file. If they are missing, add one for each rung that `RECORD.md` says was applied, with the manifest's `phase` and title and the batch's last commit and its time. `rungs-classification.md` beside it explains the columns.
+6. Run the clarity workflow on the facts that came in beside the batches, from probes, reviews and your own work. The record landing takes only what its batch changed, and the record files are free now. `python3 -I explorations/coordinator/tools/record-clarity/unpassed.py` lists these facts. If it lists none, there is nothing to run. The `README.md` beside it has the call, the steps after the run, and what one entry costs. Tell him the estimate at the launch.
 
 ### What the post-batch review is asked
 

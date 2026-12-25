@@ -1,6 +1,8 @@
-# Rewriting many entries
+# Rewriting entries, a few or all
 
-This part is for work on many entries of FACTS or POSITIONS, or many rows of the gap ledger, at once. What a good entry is stands in `references/record.md`.
+This part is for work on entries of FACTS or POSITIONS, or on rows of the gap ledger. It can be a handful of facts or a whole file. What a good entry is stands in `references/record.md`.
+
+**The record landing and the clarity workflow are one process with two ways in.** The rules of an entry and the checks are the same. The landing takes what a batch changed. The clarity workflow takes any entries by their numbers, such as the facts of one probe. After each landing it runs on the facts that came in beside the batches (`references/batch.md`, "The landing", step 6).
 
 ## A consolidation
 
@@ -28,7 +30,7 @@ This part is for work on many entries of FACTS or POSITIONS, or many rows of the
 The workflows, under `explorations/coordinator/`, each with a `README.md`:
 
 - `positions-audit/`: whether an entry of POSITIONS comes from the curator's words, or from an agent's summary or default. Its writer changes only a sentence that is false, stale or not his. It runs before the clarity workflow on entries that it has not traced.
-- `tools/record-clarity/`: entries that read on their own, with their meaning kept. For FACTS it first judges each entry by the checks below. With `plan.md` in a piece's folder it also moves each claim to the entry that owns it. With `findings.md` there, it corrects what a review found, and only that. It leaves two files for you: `queue.md`, open questions, and `concepts.md`, terms for the orientation workflow. The README has the size of a piece and the steps after one.
+- `tools/record-clarity/`: the clarity workflow. It makes entries read on their own, with their meaning kept. For FACTS it first judges each entry by the checks below. With `plan.md` in a piece's folder it also moves each claim to the entry that owns it. With `findings.md` there, it corrects what a review found, and only that. It leaves two files for you: `queue.md`, open questions, and `concepts.md`, terms for the orientation workflow. The README has the size of a piece and the steps after one.
 - `tools/ledger-clarity/` and `tools/ledger-pass/`: rows of the ledger. `tools/plan-consolidate/`: PLAN.
 - `tools/orientation/`: the part of `fortress-repo` on what the revival changed, `references/revival-changes.md`, short enough to be read whole. It is brought up to date after each landing. Its consolidate mode runs when a cold read or its quiz shows that the part no longer reads whole, or when an update goes past the README's budget.
 - `tools/record-landing/`: brings the record in line after a batch, without a pilot (`references/batch.md`, "The landing").
