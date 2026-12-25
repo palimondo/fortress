@@ -26,9 +26,10 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.IntConsumer;
+import java.util.function.Supplier;
 import java.util.TreeMap;
 import java.util.TreeSet;
-import java.util.function.IntConsumer;
 import java.util.jar.JarOutputStream;
 
 import org.objectweb.asm.ClassVisitor;
@@ -111,7 +112,6 @@ import com.sun.fortress.nodes.Lhs;
 import com.sun.fortress.nodes.LValue;
 import com.sun.fortress.nodes.LetFn;
 import com.sun.fortress.nodes.Link;
-import com.sun.fortress.nodes.LetExpr;
 import com.sun.fortress.nodes.LocalVarDecl;
 import com.sun.fortress.nodes.MethodInfo;
 import com.sun.fortress.nodes.MethodInvocation;
@@ -178,8 +178,8 @@ import com.sun.fortress.runtimeSystem.Flatten;
 import com.sun.fortress.runtimeSystem.InstantiatingClassloader;
 import com.sun.fortress.runtimeSystem.MethodInstantiater;
 import com.sun.fortress.runtimeSystem.Naming;
+import com.sun.fortress.runtimeSystem.Slots;
 import com.sun.fortress.runtimeSystem.RTHelpers;
-import com.sun.fortress.runtimeSystem.SignatureParser;
 import com.sun.fortress.scala_src.overloading.OverloadingOracle;
 import com.sun.fortress.scala_src.typechecker.CFormula;
 import com.sun.fortress.scala_src.typechecker.ExportChecker;
@@ -210,7 +210,6 @@ import edu.rice.cs.plt.collect.IndexedRelation;
 import edu.rice.cs.plt.collect.Relation;
 import edu.rice.cs.plt.tuple.Null;
 import edu.rice.cs.plt.tuple.Option;
-import edu.rice.cs.plt.tuple.Wrapper;
 
 // Note we have a name clash with org.objectweb.asm.Type
 // and com.sun.fortress.nodes.Type.  If anyone has a better
@@ -230,17 +229,6 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     private String springBoardClass; // set to name of trait default methods class, if we are emitting it.
     /* The payload class of the built-in number object whose class is being written, else null. */
     private String payloadObjectSuper;
-
-    /* The opcode that loads a local of the JVM type jvmType, a payload's type. */
-    private static int payloadLoadOpcode(String jvmType) {
-        switch (jvmType.charAt(0)) {
-            case 'J': return LLOAD;
-            case 'D': return DLOAD;
-            case 'F': return FLOAD;
-            case 'L': return ALOAD;
-            default: return ILOAD;
-        }
-    }
 
     // traitsAndObjects appears to be dead code.
     // private final Map<String, ClassWriter> traitsAndObjects =
@@ -360,7 +348,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             this.fields = fields;
         }
 
-        public void pushValue(CodeGenMethodVisitor mv) {
+        public Left pushValue(CodeGenMethodVisitor mv) {
             throw new CompilerError("The fields of a tuple binding are read one at a time.");
         }
 
@@ -373,7 +361,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 mv.visitMethodInsn(INVOKEINTERFACE, tuple_desc,
                                    InstantiatingClassloader.TUPLE_TYPED_ELT_PFX + (Naming.TUPLE_ORIGIN + i),
                                    "()" + Naming.internalToDesc(element_descs[i]));
-                castTupleElement(type.getElements().get(i), fields.get(i).fortressType);
+                convert(Left.at(type.getElements().get(i)), Wanted.at(fields.get(i).fortressType));
                 fields.get(i).assignValue(mv);
             }
             mv.visitInsn(POP);
@@ -880,11 +868,11 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         case FORWARD:
             if (finder)
                 InstantiatingClassloader.forwardingMethod(cw, e.name, ACC_PUBLIC, 0,
-                    e.toClass, e.toName, INVOKESTATIC, e.toDesc, e.toDesc, 3, false, null);
+                    e.toClass, e.toName, INVOKESTATIC, e.toDesc, e.toDesc, false, null);
             else
                 InstantiatingClassloader.forwardingMethod(cw, e.name, ACC_PUBLIC, 0,
                     e.toClass, e.toName, INVOKESTATIC, e.toDesc, e.toDesc, e.toDesc,
-                    Flatten.parameterCount(e.toDesc), true, null, top.returnsBottom());
+                    true, null, top.returnsBottom());
             break;
         case BRIDGE:
             if (finder) finderBridge(e, self, op);
@@ -893,7 +881,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             else
                 InstantiatingClassloader.forwardingMethod(cw, e.name, ACC_PUBLIC, 0,
                     self, e.toName, op, e.desc, e.toDesc, null,
-                    Flatten.parameterCount(e.desc) + 1, true, null, top.returnsBottom());
+                    true, null, top.returnsBottom());
             break;
         case DISPATCH:
             /* Any other is one of the overload sets of the scope (generateTopLevelOverloads). */
@@ -941,9 +929,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     private void finderBridge(ClassPlan.Entry e, String self, int op) {
         MethodVisitor mv = cw.visitMethod(ACC_PUBLIC, e.name, e.desc, null, null);
         mv.visitCode();
-        mv.visitVarInsn(ALOAD, 0);
-        mv.visitVarInsn(LLOAD, 1);
-        mv.visitVarInsn(ALOAD, 3);
+        Slots.ofInstance(e.desc).loadFrom(mv, 0);
         mv.visitMethodInsn(op, self, e.toName, e.toDesc);
         mv.visitInsn(ARETURN);
         mv.visitMaxs(1,1);
@@ -967,8 +953,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                                      String fwdClass, String fwdName, int fwdOp, String fwdSig) {
         MethodVisitor bmv = cw.visitMethod(ACC_PUBLIC, thisName, thisSig, null, null);
         bmv.visitCode();
-        bmv.visitVarInsn(ALOAD, 0);
-        bmv.visitVarInsn(ALOAD, 1);
+        Slots.ofInstance(thisSig).loadFrom(bmv, 0);
         pushTupleElements(bmv, NamingCzar.jvmTypeDesc(tuple, thisApi(), Flatten.Role.CLASS));
         bmv.visitMethodInsn(fwdOp, fwdClass, fwdName, fwdSig);
         String returned = Naming.sigRet(thisSig);
@@ -990,12 +975,12 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                                    String fwdClass, String fwdName, int fwdOp, String fwdSig) {
         MethodVisitor bmv = cw.visitMethod(ACC_PUBLIC, thisName, thisSig, null, null);
         bmv.visitCode();
-        bmv.visitVarInsn(ALOAD, 0);
+        Slots in = Slots.ofInstance(thisSig);
+        in.load(bmv, 0);
         if (NodeUtil.isVoidType(tuple))
             pushVoid(bmv);
         else {
-            for (int i = 1; i <= Flatten.parameterCount(thisSig); i++)
-                bmv.visitVarInsn(ALOAD, i);
+            in.loadFrom(bmv, 1);
             makeTupleOfSpecifiedType(bmv, tuple);
         }
         bmv.visitMethodInsn(fwdOp, fwdClass, fwdName, fwdSig);
@@ -1440,22 +1425,126 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         Debug.debug(Debug.Type.CODEGEN,1,message);
     }
 
-    private void doStatements(List<Expr> stmts) {
-        int onStack = 0;
-        if (stmts.isEmpty()) {
-            pushVoid();
-            return;
+    /*
+     * Compiles the expression e for whoever wants wanted of its value, and answers what is then
+     * on the operand stack: the value as wanted asks for it, or nothing where e never comes to
+     * its end.
+     */
+    private Left compile(Expr e, Wanted wanted) {
+        return convert(leave(e, wanted), wanted);
+    }
+
+    /*
+     * The code of e, by its kind.  Each kind may leave its value as it makes it, and says what
+     * it left: compile converts it.  What is wanted tells it which form costs nothing to convert.
+     */
+    private Left leave(Expr e, Wanted wanted) {
+        return switch (e) {
+            case Assignment x -> forAssignment(x, wanted);
+            case AsIfExpr x -> forAsIfExpr(x, wanted);
+            case com.sun.fortress.nodes.AtomicExpr x -> onEmptyStack(() -> forAtomicExpr(x, wanted));
+            case Block x -> forBlock(x, wanted);
+            case BooleanLiteralExpr x -> forBooleanLiteralExpr(x, wanted);
+            case CharLiteralExpr x -> forCharLiteralExpr(x, wanted);
+            case Do x -> forDo(x, wanted);
+            case com.sun.fortress.nodes.Exit x -> forExit(x, wanted);
+            case FloatLiteralExpr x -> forFloatLiteralExpr(x, wanted);
+            case FnExpr x -> forFnExpr(x, wanted);
+            case FnRef x -> forFnRef(x, wanted);
+            case If x -> forIf(x, wanted);
+            case IntLiteralExpr x -> forIntLiteralExpr(x, wanted);
+            case com.sun.fortress.nodes.Label x -> onEmptyStack(() -> forLabel(x, wanted));
+            case LetFn x -> forLetFn(x, wanted);
+            case LocalVarDecl x -> forLocalVarDecl(x, wanted);
+            case MethodInvocation x -> forMethodInvocation(x, wanted);
+            case NativeOperation x -> forNativeOperation(x, wanted);
+            case OpExpr x -> forOpExpr(x, wanted);
+            case StringLiteralExpr x -> forStringLiteralExpr(x, wanted);
+            case SubscriptExpr x -> forSubscriptExpr(x, wanted);
+            case Throw x -> forThrow(x, wanted);
+            case Try x -> onEmptyStack(() -> forTry(x, wanted));
+            case TupleExpr x -> forTupleExpr(x, wanted);
+            case Typecase x -> forTypecase(x, wanted);
+            case VarRef x -> forVarRef(x, wanted);
+            case VoidLiteralExpr x -> forVoidLiteralExpr(x, wanted);
+            case While x -> forWhile(x, wanted);
+            case _RewriteFnApp x -> for_RewriteFnApp(x, wanted);
+            case ChainExpr x -> throw sayWhat(x, "ChainExpr should have been desugared earlier");
+            default -> throw sayWhat(e);
+        };
+    }
+
+    /*
+     * The code of an expression that a handler takes part in: a try, a label block, an atomic
+     * block.  The JVM clears the operand stack at a handler, so such an expression begins with
+     * an empty stack: the values that wait there (CodeGenMethodVisitor.waiting) are kept in
+     * locals meanwhile, and stand below its value after it.
+     */
+    private Left onEmptyStack(Supplier<Left> expression) {
+        List<Left> waiting = mv.waiting;
+        if (waiting.isEmpty()) return expression.get();
+        int[] kept = new int[waiting.size()];
+        for (int i = kept.length - 1; i >= 0; i--) kept[i] = keep(waiting.get(i));
+        mv.waiting = new ArrayList<Left>();
+        Left left = expression.get();
+        mv.waiting = waiting;
+        int result = left.isValue() ? keep(left) : -1;
+        for (int i = 0; i < kept.length; i++) mv.visitVarInsn(ALOAD, kept[i]);
+        if (left.isValue()) {
+            mv.visitVarInsn(ALOAD, result);
+            mv.disposeCompilerLocal(result);
         }
-        for ( Expr e : stmts ) {
-            popAll(mv, onStack);
-            e.accept(this);
-            onStack = 1;
-            // TODO: can we have multiple values on stack in future?
-            // Whither primitive types?
-            // May require some tracking of abstract stack state.
-            // For now we always have 1 pointer on stack and this doesn't
-            // matter.
+        for (int i = 0; i < kept.length; i++) mv.disposeCompilerLocal(kept[i]);
+        return left;
+    }
+
+    /* Moves the value left from the stack to a new local, and answers its slot. */
+    private int keep(Left left) {
+        int slot = mv.createCompilerLocal("kept", null);
+        mv.visitVarInsn(ASTORE, slot);
+        return slot;
+    }
+
+    /* Compiles what stands above the value left, which waits on the stack meanwhile. */
+    private <T> T above(Left left, Supplier<T> rest) {
+        int n = mv.waiting.size();
+        if (left.isValue()) mv.waiting.add(left);
+        T answer = rest.get();
+        mv.waiting.subList(n, mv.waiting.size()).clear();
+        return answer;
+    }
+
+    private Left convert(Left left, Wanted wanted) {
+        return Conversion.convert(mv, typeAnalyzer, thisApi(), left, wanted);
+    }
+
+    /* What an arm of the expression x, whose value is the arm's, is asked for: what is wanted of
+       x, or at x's own type where whoever asks takes any, so that the arms join at one class. */
+    private static Wanted ofArm(Expr x, Wanted wanted) {
+        return wanted == Wanted.ANY ? Wanted.at(x.getInfo().getExprType().unwrap(null)) : wanted;
+    }
+
+    /* What a call leaves whose range is range, its result on the stack.  A call at the empty
+       type never returns, which the JVM does not know: the loop tells it. */
+    private Left answered(Type range) {
+        if (range instanceof BottomType) {
+            castToBottom(mv);
+            return Left.NEVER;
         }
+        return Left.at(range);
+    }
+
+    /* What e leaves where it makes its value at its own type. */
+    private static Left own(Expr e) {
+        return Left.at(e.getInfo().getExprType().unwrap(null));
+    }
+
+    /* The value of a list of statements, a block's: the last one's, and of an empty list (). */
+    private Left doStatements(List<Expr> stmts, Wanted wanted) {
+        if (stmts.isEmpty()) return pushVoid();
+        int last = stmts.size() - 1;
+        for (Expr e : stmts.subList(0, last)) compile(e, Wanted.NOTHING);
+        return compile(stmts.get(last), wanted);
     }
 
     /*
@@ -1475,7 +1564,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * covers, so that a handler inside an arm comes first.
      */
     private void joinForkedArms(Label groupStart, String[] tasks, int[] taskVars,
-                                boolean[] inLine, int[] gammaHigh, int[] gammaLow) {
+                                int[] gammas) {
         final int n = tasks.length;
         Label groupEnd = new Label();
         Label handler = new Label();
@@ -1518,10 +1607,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
         // Most recently created first.
         for (int i = 1; i < n; i++) {
-            if (inLine[i]) {
-                mv.disposeCompilerLocal(gammaLow[i]);
-                mv.disposeCompilerLocal(gammaHigh[i]);
-            }
+            mv.disposeCompilerLocal(gammas[i]);
             mv.disposeCompilerLocal(taskVars[i]);
         }
     }
@@ -1530,27 +1616,26 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * An arm of a group, after the first, that no task was made for (BaseTask.armInLine): it
      * runs here, at its join, as arm 0 runs, under a stand-in for its task that takes the
      * pedigree and transaction that the task would have taken (BaseTask.enterArmInLine), its
-     * pedigree's value taken at the group's start (BaseTask.childGamma, in gammaHigh and
-     * gammaLow, two int locals), and the name of its task class for the task trace; the
+     * pedigree's value taken at the group's start (BaseTask.childGamma, in the local gamma),
+     * and the name of its task class for the task trace; the
      * task that was current is current again by any way out of the arm, as BaseTask.compute
      * restores it round a task's body.  The handler's entry is written after the code that it
      * covers, so that a handler inside the arm comes first.
      */
-    private void runArmInLine(Expr arm, Type taken, int gammaHigh, int gammaLow, String task) {
+    private void runArmInLine(Expr arm, Type taken, int gamma, String task) {
         final String baseTaskDesc = NamingCzar.descFortressBaseTask;
         int saved = mv.createCompilerLocal("armInLine$saved", baseTaskDesc);
-        mv.visitVarInsn(ILOAD, gammaHigh);
-        mv.visitVarInsn(ILOAD, gammaLow);
+        mv.visitVarInsn(LLOAD, gamma);
         mv.visitFieldInsn(GETSTATIC, task, TASK_TRACE_NAME, NamingCzar.descString);
         mv.visitMethodInsn(INVOKESTATIC, NamingCzar.fortressBaseTask, "enterArmInLine",
-                           "(II" + NamingCzar.descString + ")" + baseTaskDesc);
+                           "(J" + NamingCzar.descString + ")" + baseTaskDesc);
         mv.visitVarInsn(ASTORE, saved);
         Label start = new Label();
         Label end = new Label();
         Label handler = new Label();
         Label done = new Label();
         mv.visitLabel(start);
-        pushFor(arm, taken);
+        compile(arm, Wanted.at(taken));
         mv.visitLabel(end);
         mv.visitVarInsn(ALOAD, saved);
         mv.visitMethodInsn(INVOKESTATIC, NamingCzar.fortressBaseTask, "leaveArmInLine", "(" + baseTaskDesc + ")V");
@@ -1562,27 +1647,6 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         mv.visitLabel(done);
         mv.visitTryCatchBlock(start, end, handler, null);
         mv.disposeCompilerLocal(saved);
-    }
-
-    /*
-     * Whether an arm can run in line at its join (runArmInLine): where it holds no construct
-     * whose handler goes on with the operand stack that the handler clears, a try, a label
-     * block or an atomic block or expression (ledger R-322), since the results of the arms
-     * before it can be on the stack there.  Its task class is made all the same.
-     */
-    private static boolean mayRunInLine(Expr arm) {
-        final boolean[] handler = { false };
-        arm.accept(new com.sun.fortress.nodes.NodeDepthFirstVisitor_void() {
-            @Override public void forTry(Try x) { handler[0] = true; }
-            @Override public void forLabel(com.sun.fortress.nodes.Label x) { handler[0] = true; }
-            @Override public void forAtomicExpr(com.sun.fortress.nodes.AtomicExpr x) { handler[0] = true; }
-            @Override public void forTryAtomicExpr(com.sun.fortress.nodes.TryAtomicExpr x) { handler[0] = true; }
-            @Override public void forBlock(Block x) {
-                if (x.isAtomicBlock()) handler[0] = true;
-                else super.forBlock(x);
-            }
-        });
-        return !handler[0];
     }
 
     /*
@@ -1598,105 +1662,23 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         final int n = exprs.size();
         if (n != taken.size())
             throw new CompilerError("Internal error: " + n + " expressions for " + taken.size() + " that take them: " + exprs);
-        if (fork && n > 1) {
+        final int waiting = mv.waiting.size();
+        if (fork && n > 1)
             forkBeside(exprs, taken, then);
-            return;
-        }
-        for (int i = 0; i < n; i++) {
-            evalFor(exprs.get(i), taken.get(i));
-            then.accept(i);
-        }
+        else
+            for (int i = 0; i < n; i++)
+                handOver(i, compile(exprs.get(i), Wanted.at(taken.get(i))), then);
+        mv.waiting.subList(waiting, mv.waiting.size()).clear();
     }
 
     /* What becomes of a value that stays on the stack, as a call's argument does. */
     private static final IntConsumer STAYS = place -> { };
 
-    /* Leaves the value of expr on the stack as the type taken takes it. */
-    private void evalFor(Expr expr, Type taken) {
-        pushFor(expr, taken);
-        castFor(expr, taken);
-    }
-
-    /* The value of expr, before castFor casts it: an overloaded function's name depends on the
-       arrow type that receives it, and so does a tuple expression that holds one. */
-    private void pushFor(Expr expr, Type taken) {
-        if (expr instanceof FnRef) pushFnRef((FnRef) expr, taken);
-        else if (expr instanceof TupleExpr) pushTuple((TupleExpr) expr, expr, taken);
-        else expr.accept(this);
-    }
-
-    /*
-     * Casts the value of expr, on the stack, where the type taken needs another object or the
-     * JVM's verifier another class: a function and a tuple implement the interface of their
-     * own type alone, and castToTypeBelow names the values that the JVM knows at a type above
-     * the one that the checker found.  Any other value is held at its own type, and so at
-     * each type above it.  No value is of the class of a type that names a numeral's own type
-     * (needsCastTo).
-     */
-    private void castFor(Expr expr, Type taken) {
-        if (NodeUtil.isVoidType(taken)) return;
-        if (!(taken instanceof ArrowType || taken instanceof TupleType))
-            castToTypeBelow(expr, taken);
-        else if (!mentionsNumeralType(taken) && !makesTupleOf(expr, taken))
-            conditionallyCastParameter(expr, taken);
-    }
-
-    /*
-     * Whether expr's value is a tuple that a tuple expression in it makes at the type taken
-     * itself: the expression, a block's last one, or that of each block of an if.  The type
-     * of another expression does not say at which type its value was made: an if over two
-     * functions has the arrow type above both.
-     */
-    private boolean makesTupleOf(Expr expr, Type taken) {
-        if (expr instanceof TupleExpr)
-            return NamingCzar.jvmTypeDesc(exprType(expr), thisApi(), Flatten.Role.CLASS)
-                .equals(NamingCzar.jvmTypeDesc(taken, thisApi(), Flatten.Role.CLASS));
-        if (expr instanceof Do) {
-            List<Block> fronts = ((Do) expr).getFronts();
-            return fronts.size() == 1 && makesTupleOf(fronts.get(0), taken);
-        }
-        if (expr instanceof Block) {
-            List<Expr> es = ((Block) expr).getExprs();
-            return !es.isEmpty() && makesTupleOf(es.get(es.size() - 1), taken);
-        }
-        if (expr instanceof LetExpr)
-            return makesTupleOf(((LetExpr) expr).getBody(), taken);
-        if (expr instanceof If) {
-            for (IfClause c : ((If) expr).getClauses())
-                if (!makesTupleOf(c.getBody(), taken)) return false;
-            Option<Block> last = ((If) expr).getElseClause();
-            return last.isSome() && makesTupleOf(last.unwrap(), taken);
-        }
-        return false;
-    }
-
-    /*
-     * The type at which the value of e is made, where the type taken receives it, null where
-     * none does: e's own; but an overloaded function's name, whose type is an intersection,
-     * which no class names, at the arrow type that receives it (pushFnRef), and so each
-     * element of a tuple expression.
-     */
-    private Type madeAt(Expr e, Type taken) {
-        Type own = exprType(e);
-        if (e instanceof FnRef && own instanceof IntersectionType && taken instanceof ArrowType)
-            return taken;
-        if (!(e instanceof TupleExpr && NamingCzar.spreadsTuple(own, Flatten.Role.PARAMETERS) &&
-              NamingCzar.spreadsTuple(taken, Flatten.Role.PARAMETERS)))
-            return own;
-        List<Expr> es = ((TupleExpr) e).getExprs();
-        List<Type> owns = ((TupleType) own).getElements();
-        List<Type> takers = ((TupleType) taken).getElements();
-        if (es.size() != owns.size() || es.size() != takers.size()) return own;
-        List<Type> made = new ArrayList<Type>(owns);
-        boolean other = false;
-        for (int i = 0; i < es.size(); i++) {
-            if (!(es.get(i) instanceof FnRef || es.get(i) instanceof TupleExpr)) continue;
-            Type t = madeAt(es.get(i), takers.get(i));
-            if (0 == NodeComparator.compare(t, owns.get(i))) continue;
-            made.set(i, t);
-            other = true;
-        }
-        return other ? NodeFactory.makeTupleType(NodeUtil.getSpan(own), made) : own;
+    /* The value left of the expression at the place i becomes what then makes of it: one that
+       stays waits there while the expressions after it are compiled. */
+    private void handOver(int i, Left left, IntConsumer then) {
+        then.accept(i);
+        if (then == STAYS && left.isValue()) mv.waiting.add(left);
     }
 
     /* Runs exprs as evalBeside says, the first here and each other in a task. */
@@ -1705,9 +1687,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         String [] tasks = new String[n];
         String [] results = new String[n];
         int [] taskVars = new int[n];
-        boolean [] inLine = new boolean[n];
-        int [] gammaHigh = new int[n];
-        int [] gammaLow = new int[n];
+        int [] gammas = new int[n];
 
         // Push arg tasks from right to left, so
         // that local evaluation of args will proceed left to right.
@@ -1719,7 +1699,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             Option<Type> ot = NodeUtil.getExprType(arg);
             if (!ot.isSome())
                 throw sayWhat(arg, "Missing type information for argument " + arg);
-            Type t = madeAt(arg, taken.get(i));
+            // The task converts the value; a type that names an opened size has no class.
+            Type t = namesOpenedSize(taken.get(i)) ? ot.unwrap() : taken.get(i);
             String tDesc = NamingCzar.jvmTypeDesc(t, component.getName(), Flatten.Role.ELEMENT);
             // Find free vars of arg
             List<VarCodeGen> freeVars = getFreeVars(arg);
@@ -1738,37 +1719,25 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             /* Where forkIfProfitable would not fork the arm, no task is made: the arm runs
                in line at its join (runArmInLine), as joinOrRun would run it, with the
                pedigree's value that the task's constructor would have taken here. */
-            inLine[i] = mayRunInLine(arg);
             Label made = new Label();
-            if (inLine[i]) {
-                gammaHigh[i] = mv.createCompilerLocal("armInLine$gammaHigh", "I");
-                gammaLow[i] = mv.createCompilerLocal("armInLine$gammaLow", "I");
-                Label make = new Label();
-                mv.visitMethodInsn(INVOKESTATIC, NamingCzar.fortressBaseTask, "armInLine", "()Z");
-                mv.visitJumpInsn(IFEQ, make);
-                mv.visitMethodInsn(INVOKESTATIC, NamingCzar.fortressBaseTask, "childGamma", "()J");
-                mv.visitInsn(DUP2);
-                mv.visitInsn(L2I);
-                mv.visitVarInsn(ISTORE, gammaLow[i]);
-                mv.visitIntInsn(BIPUSH, 32);
-                mv.visitInsn(LUSHR);
-                mv.visitInsn(L2I);
-                mv.visitVarInsn(ISTORE, gammaHigh[i]);
-                mv.visitInsn(ACONST_NULL);
-                mv.visitVarInsn(ASTORE, taskVar);
-                mv.visitJumpInsn(GOTO, made);
-                mv.visitLabel(make);
-                mv.visitInsn(ICONST_0);           // a made task's arm reads neither
-                mv.visitVarInsn(ISTORE, gammaLow[i]);
-                mv.visitInsn(ICONST_0);
-                mv.visitVarInsn(ISTORE, gammaHigh[i]);
-            }
+            gammas[i] = mv.createCompilerLocal("armInLine$gamma", "J");
+            Label make = new Label();
+            mv.visitMethodInsn(INVOKESTATIC, NamingCzar.fortressBaseTask, "armInLine", "()Z");
+            mv.visitJumpInsn(IFEQ, make);
+            mv.visitMethodInsn(INVOKESTATIC, NamingCzar.fortressBaseTask, "childGamma", "()J");
+            mv.visitVarInsn(LSTORE, gammas[i]);
+            mv.visitInsn(ACONST_NULL);
+            mv.visitVarInsn(ASTORE, taskVar);
+            mv.visitJumpInsn(GOTO, made);
+            mv.visitLabel(make);
+            mv.visitInsn(LCONST_0);           // a made task's arm does not read it
+            mv.visitVarInsn(LSTORE, gammas[i]);
             constructWithFreeVars(task, freeVars, init);
 
             mv.visitInsn(DUP);
             mv.visitVarInsn(ASTORE, taskVar);
             mv.visitMethodInsn(INVOKEVIRTUAL, task, "forkIfProfitable", "()V");
-            if (inLine[i]) mv.visitLabel(made);
+            mv.visitLabel(made);
         }
 
         // The group's code: arg 0 and the joins.  Where it completes
@@ -1777,8 +1746,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         mv.visitLabel(groupStart);
 
         // arg 0 gets compiled in place, rather than turned into work.
-        evalFor(exprs.get(0), taken.get(0));
-        then.accept(0);
+        handOver(0, compile(exprs.get(0), Wanted.at(taken.get(0))), then);
 
         // join / perform work locally left to right.
         for (int i = 1; i < n; i++) {
@@ -1786,26 +1754,21 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             Label inLineArm = new Label();
             Label joined = new Label();
             mv.visitVarInsn(ALOAD, taskVar);
-            if (inLine[i]) {
-                mv.visitInsn(DUP);
-                mv.visitJumpInsn(IFNULL, inLineArm);
-            }
+            mv.visitInsn(DUP);
+            mv.visitJumpInsn(IFNULL, inLineArm);
             mv.visitInsn(DUP);
             String task = tasks[i];
             mv.visitMethodInsn(INVOKEVIRTUAL, task, "joinOrRun", "()V");
             mv.visitFieldInsn(GETFIELD, task, "result", results[i]);
-            if (inLine[i]) {
-                mv.visitJumpInsn(GOTO, joined);
-                mv.visitLabel(inLineArm);
-                mv.visitInsn(POP);
-                runArmInLine(exprs.get(i), taken.get(i), gammaHigh[i], gammaLow[i], task);
-                mv.visitLabel(joined);
-            }
-            castFor(exprs.get(i), taken.get(i));
-            then.accept(i);
+            mv.visitJumpInsn(GOTO, joined);
+            mv.visitLabel(inLineArm);
+            mv.visitInsn(POP);
+            runArmInLine(exprs.get(i), taken.get(i), gammas[i], task);
+            mv.visitLabel(joined);
+            handOver(i, Left.at(taken.get(i)), then);
         }
 
-        joinForkedArms(groupStart, tasks, taskVars, inLine, gammaHigh, gammaLow);
+        joinForkedArms(groupStart, tasks, taskVars, gammas);
     }
 
     /*
@@ -1827,7 +1790,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     private static final String LABEL_EXIT = "com/sun/fortress/runtimeSystem/LabelExit";
     private static final String LABEL_EXIT_TARGET = LABEL_EXIT + "$Target";
 
-    public void forLabel(com.sun.fortress.nodes.Label x) {
+    private Left forLabel(com.sun.fortress.nodes.Label x, Wanted wanted) {
         debug("forLabel ", x);
         Id name = x.getName();
 
@@ -1844,16 +1807,12 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         Label handler = new Label();
         Label done = new Label();
 
-        Option<Type> labelType = x.getInfo().getExprType();
-        if (labelType.isNone())
-            throw sayWhat(x, "Missing type information for a label block");
-
         // The label's name is in scope in the body only.
         CodeGen cg = new CodeGen(this);
         cg.addLocalVar(target);
         mv.visitLabel(start);
-        x.getBody().accept(cg);
-        castResult(x.getBody(), labelType.unwrap());
+        Wanted each = ofArm(x, wanted);
+        cg.compile(x.getBody(), each);
         mv.visitLabel(end);
         target.pushValue(mv);
         mv.visitMethodInsn(INVOKESTATIC, LABEL_EXIT, "completed", "(Ljava/lang/Object;)V");
@@ -1864,20 +1823,19 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         // It takes every throw, so that the evaluation records its completion.
         mv.visitTryCatchBlock(start, end, handler, null);
 
-        // The exit's value is the block's, at the block's type; any other throw goes on.
+        // The exit's value is the block's; any other throw goes on.
         mv.visitLabel(handler);
         target.pushValue(mv);
         mv.visitMethodInsn(INVOKESTATIC, LABEL_EXIT, "leave",
                            "(Ljava/lang/Throwable;Ljava/lang/Object;)Ljava/lang/Object;");
-        if (!(labelType.unwrap() instanceof BottomType))
-            InstantiatingClassloader.generalizedCastTo(mv,
-                NamingCzar.jvmTypeDesc(labelType.unwrap(), thisApi(), Flatten.Role.CAST_TARGET));
+        convert(Left.at(target.fortressType), each);
 
         mv.visitLabel(done);
         target.outOfScope(mv);
+        return each.met();
     }
 
-    public void forExit(com.sun.fortress.nodes.Exit x) {
+    private Left forExit(com.sun.fortress.nodes.Exit x, Wanted wanted) {
         debug("forExit ", x);
         // The disambiguator gives every exit its target.
         if (x.getTarget().isNone())
@@ -1889,13 +1847,14 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         // The with value first, so that nothing of the exit is on the
         // operand stack while it is evaluated.
         if (x.getReturnExpr().isSome())
-            x.getReturnExpr().unwrap().accept(this);
+            compile(x.getReturnExpr().unwrap(), Wanted.ANY);
         else
             pushVoid();
         target.pushValue(mv);
         mv.visitMethodInsn(INVOKESTATIC, LABEL_EXIT, "of",
                            "(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Error;");
         mv.visitInsn(ATHROW);
+        return Left.NEVER;
     }
 
     public void defaultCase(Node x) {
@@ -1906,7 +1865,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         // do nothing, don't think there is any code go generate
     }
 
-    public void forAssignment(Assignment x) {
+    private Left forAssignment(Assignment x, Wanted wanted) {
         List<Lhs> lhs_list = x.getLhs();
         if (lhs_list.size() != 1)
             throw new RuntimeException(" Can't do multiple assignments yet");
@@ -1927,32 +1886,32 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         Id var = vr.getVarId();
         VarCodeGen r = getLocalVarOrNull(var);
 
-        if (r != null) {
-            evalFor(rhs, r.fortressType);
-            r.assignValue(this.mv);
-        } else
-            rhs.accept(this);
+        if (r == null) r = importedVar(vr);
+        compile(rhs, Wanted.at(r.fortressType));
+        r.assignValue(this.mv);
         // All statements need to leave a value on the stack.
-        pushVoid();
+        return pushVoid();
     }
 
 
-    public void forBlockHelper(Block x) {
+    private Left forBlockHelper(Block x, Wanted wanted) {
         boolean oldInABlock = inABlock;
         inABlock = true;
         debug("forBlock ", x);
-        doStatements(x.getExprs());
+        Left left = doStatements(x.getExprs(), wanted);
         inABlock=oldInABlock;
+        return left;
     }
 
     /** The body of an atomic block and its commit, inside the transaction that forAtomicBlock began. */
-    public void forAtomicBlockHelper(Block x) {
-        forBlockHelper(x);
+    private Left forAtomicBlockHelper(Block x, Wanted wanted) {
+        Left left = forBlockHelper(x, wanted);
         mv.visitMethodInsn(INVOKESTATIC, NamingCzar.fortressBaseTask, 
                            "endTransaction", "()V");
+        return left;
     }
 
-    public void forAtomicBlock(Block x) {
+    private Left forAtomicBlock(Block x, Wanted wanted) {
         Label start = new Label();
         Label end = new Label();
         Label exit = new Label();
@@ -1965,7 +1924,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                            "startTransaction", "()V");     
         mv.visitLabel(start);
         mv.atomicDepth++;
-        forAtomicBlockHelper(x);
+        Left left = forAtomicBlockHelper(x, wanted);
         mv.atomicDepth--;
         mv.visitLabel(end);
         mv.visitJumpInsn(GOTO, exit);
@@ -1987,23 +1946,20 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
         // Exit
         mv.visitLabel(exit);
+        return left;
     }
 
     /** An atomic expression over a body that is no do block: the code of the atomic block that
      *  holds the body alone, which is what the parser makes of atomic do e end. */
-    public void forAtomicExpr(com.sun.fortress.nodes.AtomicExpr x) {
+    private Left forAtomicExpr(com.sun.fortress.nodes.AtomicExpr x, Wanted wanted) {
         Expr body = x.getExpr();
-        forAtomicBlock(ExprFactory.makeBlock(NodeUtil.getSpan(x), NodeUtil.getExprType(x), true, true,
-                                             Collections.<Expr>singletonList(body)));
+        return forAtomicBlock(ExprFactory.makeBlock(NodeUtil.getSpan(x), NodeUtil.getExprType(x), true, true,
+                                             Collections.<Expr>singletonList(body)), wanted);
     }
 
 
-    public void forBlock(Block x) {
-        if (x.isAtomicBlock()) {
-            forAtomicBlock(x);
-        } else {
-            forBlockHelper(x);
-        }
+    private Left forBlock(Block x, Wanted wanted) {
+        return x.isAtomicBlock() ? onEmptyStack(() -> forAtomicBlock(x, wanted)) : forBlockHelper(x, wanted);
     }
 
 // I took a stab at this, but got stuck on the comparison operator.
@@ -2053,10 +2009,6 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 //         mv.visitLabel(done);
 //     }
 
-    public void forChainExpr(ChainExpr x) {
-        throw sayWhat(x, "ChainExpr should have been desugared earlier");
-    }
-
     /*
      * The declarations of a component, a trait or an object, each compiled by itself: one that is refused is noted, and
      * those after it are compiled by a copy of the visitor as it was before the first, without the numerals' places of
@@ -2095,7 +2047,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         for (int i = 0; i < fields.size(); i++) {
             Expr init = fields.getFieldInitializers().get(i);
             Type taken = fields.getFieldTypes().get(i);
-            each.accepts(init, g -> g.evalFor(init, taken));
+            each.accepts(init, g -> g.compile(init, Wanted.at(taken)));
         }
         each.end();
     }
@@ -2242,18 +2194,16 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         throw sayWhat(x, "Can't handle decl class "+x.getClass().getName());
     }
 
-    public void forDo(Do x) {
+    private Left forDo(Do x, Wanted wanted) {
         debug("forDo ", x);
         int n = x.getFronts().size();
-        popAll(mv, 0);
 
         if (n > 1) {
-            /* The first arm's value, (), is the whole's: each other's is popped. */
             Type taken = NodeFactory.makeVoidType(x.getInfo().getSpan());
-            evalBeside(x.getFronts(), Collections.nCopies(n, taken), true, i -> popAll(mv, i == 0 ? 0 : 1));
-        } else { 
-            x.getFronts().get(0).accept(this);
+            evalBeside(x.getFronts(), Collections.nCopies(n, taken), true, i -> mv.visitInsn(POP));
+            return pushVoid();
         }
+        return compile(x.getFronts().get(0), wanted);
     }
 
 
@@ -2271,7 +2221,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     // TODO: arbitrary-precision version of FloatLiteralExpr, correct
     // handling of types other than double (float should probably just
     // truncate, but we want to warn if we lose bits I expect).
-    public void forFloatLiteralExpr(FloatLiteralExpr x) {
+    private Left forFloatLiteralExpr(FloatLiteralExpr x, Wanted wanted) {
         debug("forFloatLiteral ", x);
         BigInteger den = BigInteger.valueOf(x.getDenomBase()).pow(x.getDenomPower());
         BigInteger num = x.getIntPart().multiply(den).add(x.getNumerator());
@@ -2284,7 +2234,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             mv.visitLdcInsn(Float.valueOf(negated ? -roundToFloat(num, den) : roundToFloat(num, den)));
             mv.visitMethodInsn(INVOKESTATIC, NamingCzar.internalFortressRR32, NamingCzar.make,
                                Naming.makeMethodDesc(NamingCzar.descFloat, NamingCzar.descFortressRR32));
-            return;
+            return own(x);
         }
         double val = roundToDouble(num, den);
         if (negated) val = -val;
@@ -2292,21 +2242,27 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             mv.visitLdcInsn(Double.valueOf(val));
             mv.visitMethodInsn(INVOKESTATIC, NamingCzar.internalFortressRR64, NamingCzar.make,
                                Naming.makeMethodDesc(NamingCzar.descDouble, NamingCzar.descFortressRR64));
-            return;
+            return own(x);
         }
         // No numeral value exists at run time: a numeral that no place typed
         // is its default, an RR64.
         mv.visitLdcInsn(Double.valueOf(val));
         mv.visitMethodInsn(INVOKESTATIC, NamingCzar.internalFortressRR64, NamingCzar.make,
                            Naming.makeMethodDesc(NamingCzar.descDouble, NamingCzar.descFortressRR64));
+        return own(x);
     }
 
-    public void forThrow(Throw x) {
+    private Left forThrow(Throw x, Wanted wanted) {
         debug("forThrow ", x);
-        // The value first, since the handler of a label, a try or an atomic block clears the operand stack.
-        x.getExpr().accept(this);
-        // The verifier knows the value at its static type, which can be a trait.
-        mv.visitTypeInsn(CHECKCAST, "com/sun/fortress/compiler/runtimeValues/FValue");
+        return throwValue(compile(x.getExpr(), Wanted.ANY));
+    }
+
+    /* Throws the exception value left on the stack, wrapped in an FException, which takes an
+       FValue: the class of every value, which the JVM does not know of one held at a trait. */
+    private Left throwValue(Left value) {
+        if (value == Left.NEVER) return value;
+        if (!(value.type instanceof TraitType) || Conversion.isInterface(typeAnalyzer, thisApi(), value.type))
+            mv.visitTypeInsn(CHECKCAST, "com/sun/fortress/compiler/runtimeValues/FValue");
         mv.visitTypeInsn(NEW, "com/sun/fortress/compiler/runtimeValues/FException");
         mv.visitInsn(DUP_X1);
         mv.visitInsn(SWAP);
@@ -2314,6 +2270,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                            "<init>",
                            "(Lcom/sun/fortress/compiler/runtimeValues/FValue;)V");
         mv.visitInsn(ATHROW);
+        return Left.NEVER;
     }
 
     /*
@@ -2328,7 +2285,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * and the clauses keeps the escaping one in a local, runs the finally
      * clause, and throws it on.
      */
-    public void forTry(Try x) {
+    private Left forTry(Try x, Wanted wanted) {
          Label l0 = new Label();
          Label l1 = new Label();
          Label l2 = new Label();
@@ -2340,14 +2297,12 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
          Option<Block> finallyClause = x.getFinallyClause();
          boolean handles = catchClauses.isSome() || !forbid.isEmpty();
 
-         // The expression's type, at which the block and each clause leave their value (forIf).
-         Type joined = x.getInfo().getExprType().unwrap(null);
+         Wanted each = ofArm(x, wanted);
 
          mv.visitLabel(l0);
-         body.accept(this);
-         castResult(body, joined);
+         Left left = compile(body, each);
          mv.visitLabel(l1);
-         if (!handles && finallyClause.isNone()) return;
+         if (!handles && finallyClause.isNone()) return left;
          mv.visitJumpInsn(GOTO, normal);
 
          if (handles) {
@@ -2376,8 +2331,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                      mv.visitJumpInsn(IFEQ, end);
                      mv.visitMethodInsn(INVOKEVIRTUAL, "com/sun/fortress/compiler/runtimeValues/FException",
                                         "getValue","()Lcom/sun/fortress/compiler/runtimeValues/FValue;");
-                     bindAndGenerateClauseBody(name, match, clause.getBody());
-                     castResult(clause.getBody(), joined);
+                     if (bindAndGenerateClauseBody(Left.at(null), name, match, clause.getBody(), each) != Left.NEVER)
+                         left = each.met();
                      mv.visitJumpInsn(GOTO, normal);
                      mv.visitLabel(end);
                  }
@@ -2401,7 +2356,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
          if (finallyClause.isNone()) {
              mv.visitLabel(normal);
-             return;
+             return left;
          }
 
          // The escaping ways out: the handler's entry is written after the clauses' code,
@@ -2416,7 +2371,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
          mv.visitLabel(escape);
          int escaping = mv.createCompilerLocal("escaping", "Ljava/lang/Throwable;");
          mv.visitVarInsn(ASTORE, escaping);
-         mv.visitInsn(ACONST_NULL); // in place of the provisional value, which the throw below discards
+         if (each != Wanted.NOTHING)
+             mv.visitInsn(ACONST_NULL); // in place of the provisional value, which the throw below discards
          mv.visitJumpInsn(GOTO, runFinally);
 
          mv.visitLabel(normal);
@@ -2424,14 +2380,14 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
          mv.visitVarInsn(ASTORE, escaping);
 
          mv.visitLabel(runFinally);
-         finallyClause.unwrap().accept(this);
-         popAll(mv, 1);
+         above(each.met(), () -> compile(finallyClause.unwrap(), Wanted.NOTHING));
          mv.visitVarInsn(ALOAD, escaping);
          mv.visitJumpInsn(IFNULL, completed);
          mv.visitVarInsn(ALOAD, escaping);
          mv.visitInsn(ATHROW);
          mv.visitLabel(completed);
          mv.disposeCompilerLocal(escaping);
+         return each.met();
     }
 
     /**
@@ -2460,14 +2416,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         InstantiatingClassloader.generalizedCastTo(mv, NamingCzar.jvmTypeDesc(chainType, libApi, Flatten.Role.CAST_TARGET));
         mv.visitMethodInsn(INVOKESTATIC, pkgClassAndMethod.first(), pkgClassAndMethod.second(),
                            NamingCzar.jvmTypeDesc(arrow, libApi, Flatten.Role.METHOD));
-        // As forThrow throws a value: wrap it in an FException.
-        mv.visitTypeInsn(NEW, "com/sun/fortress/compiler/runtimeValues/FException");
-        mv.visitInsn(DUP_X1);
-        mv.visitInsn(SWAP);
-        mv.visitMethodInsn(INVOKESPECIAL, "com/sun/fortress/compiler/runtimeValues/FException",
-                           "<init>",
-                           "(Lcom/sun/fortress/compiler/runtimeValues/FValue;)V");
-        mv.visitInsn(ATHROW);
+        throwValue(Left.at(arrow.getRange()));
     }
 
     private Type getType(TypeOrPattern t) {
@@ -2500,68 +2449,73 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         mv.visitMethodInsn(INVOKESPECIAL, "java/lang/StringBuilder", "<init>", "()V");
         mv.visitLdcInsn("Object = ");
         mv.visitMethodInsn(INVOKEVIRTUAL, "java/lang/StringBuilder", "append", "(Ljava/lang/String;)Ljava/lang/StringBuilder;");
-        expr.accept(this);
+        compile(expr, Wanted.ANY);
         mv.visitMethodInsn(INVOKEVIRTUAL, "java/lang/StringBuilder", "append", "(Ljava/lang/Object;)Ljava/lang/StringBuilder;");
         mv.visitLdcInsn(" of class ");
         mv.visitMethodInsn(INVOKEVIRTUAL, "java/lang/StringBuilder", "append", "(Ljava/lang/String;)Ljava/lang/StringBuilder;");
-        expr.accept(this);
+        compile(expr, Wanted.ANY);
         mv.visitMethodInsn(INVOKEVIRTUAL, "java/lang/Object", "getClass", "()Ljava/lang/Class;");
         mv.visitMethodInsn(INVOKEVIRTUAL, "java/lang/StringBuilder", "append", "(Ljava/lang/Object;)Ljava/lang/StringBuilder;");
         mv.visitMethodInsn(INVOKEVIRTUAL, "java/lang/StringBuilder", "toString", "()Ljava/lang/String;");
         mv.visitMethodInsn(INVOKEVIRTUAL, "java/io/PrintStream", "println", "(Ljava/lang/String;)V");
     }
 
-    public void forTypecase(Typecase x) {
+    private Left forTypecase(Typecase x, Wanted wanted) {
         Expr expr = x.getBindExpr();
         Type selector = exprType(expr);
-        // The expression's type, at which each arm leaves its value (forIf).
-        Type joined = x.getInfo().getExprType().unwrap(null);
-        expr.accept(this);
+        Left matched = compile(expr, Wanted.ANY);
+        if (matched == Left.NEVER) return matched;
+        Wanted each = ofArm(x, wanted);
+        Left left = Left.NEVER;
+
+        // Without an else clause (CoercionDesugarer.desugarUnionCoercion), the clauses cover the
+        // selector's type: the last one takes every value that comes to it.
+        List<TypecaseClause> clauses = x.getClauses();
+        TypecaseClause untested = x.getElseClause().isNone() ? clauses.get(clauses.size() - 1) : null;
         
         Label done = new Label();
-        for (TypecaseClause c : x.getClauses()) {
+        for (TypecaseClause c : clauses) {
             Label next = new Label();
             Label end = new Label();
             TypeOrPattern match = c.getMatchType();
             Type typ = getType(match);
-            mv.visitInsn(DUP);
-            InstantiatingClassloader.generalizedInstanceOf(mv, NamingCzar.jvmTypeDesc(typ, thisApi(), Flatten.Role.CAST_TARGET));
-            mv.visitJumpInsn(IFNE, next);
-            mv.visitJumpInsn(GOTO, end);
-            mv.visitLabel(next);
+            if (c != untested) {
+                mv.visitInsn(DUP);
+                InstantiatingClassloader.generalizedInstanceOf(mv, NamingCzar.jvmTypeDesc(typ, thisApi(), Flatten.Role.CAST_TARGET));
+                mv.visitJumpInsn(IFNE, next);
+                mv.visitJumpInsn(GOTO, end);
+                mv.visitLabel(next);
+            }
+            Left arm;
             if (c.getName().isSome()) {
-                bindAndGenerateClauseBody(c.getName().unwrap(), clauseNameType(typ, selector), c.getBody());
+                arm = bindAndGenerateClauseBody(matched, c.getName().unwrap(), clauseNameType(typ, selector), c.getBody(), each);
             } else if (namesTupleElements(match)) {
-                bindElementsAndGenerateClauseBody((Pattern) match, (TupleType) clauseNameType(typ, selector), c.getBody());
+                arm = bindElementsAndGenerateClauseBody(matched, (Pattern) match, (TupleType) clauseNameType(typ, selector), c.getBody(), each);
             } else {
                 mv.visitInsn(POP);
-                c.getBody().accept(this);
+                arm = compile(c.getBody(), each);
             }
-            castResult(c.getBody(), joined);
-            mv.visitJumpInsn(GOTO, done);
-            mv.visitLabel(end);
-         }
+            if (arm != Left.NEVER) left = arm;
+            if (c != untested) {
+                mv.visitJumpInsn(GOTO, done);
+                mv.visitLabel(end);
+            }
+        }
 
         if (x.getElseClause().isSome()) {
             mv.visitInsn(POP);
-        	x.getElseClause().unwrap().accept(this);
-            castResult(x.getElseClause().unwrap(), joined);
-            mv.visitJumpInsn(GOTO, done);
+            Left arm = compile(x.getElseClause().unwrap(), each);
+            if (arm != Left.NEVER) left = arm;
         }
 
-         mv.visitMethodInsn(INVOKESTATIC,
-                            NamingCzar.internalFortressVoid, NamingCzar.make,
-                            NamingCzar.voidToFortressVoid);
-
-         mv.visitLabel(done);
-
-
+        mv.visitLabel(done);
+        return left;
     }
 
     /* The type at which a typecase clause's name is stored, for a clause of type clause over
      * a selector of type selector: the selector's, where the clause's lies above it, else the
      * clause's.  The checker gives the name the intersection of the two (typecase.tex, section
-     * "Typecase Expressions"), and where neither lies above the other, castToTypeBelow casts
+     * "Typecase Expressions"), and where neither lies above the other, convert casts
      * the name at a use that needs the selector's.  A tuple's, element by element. */
     private Type clauseNameType(Type clause, Type selector) {
         if (selector instanceof TraitSelfType) selector = ((TraitSelfType) selector).getNamed();
@@ -2580,14 +2534,16 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         return typeAnalyzer.lteq(selector, clause) ? selector : clause;
     }
 
-    private void bindAndGenerateClauseBody(Id name, Type typ, Block body) {
-        InstantiatingClassloader.generalizedCastTo(mv, NamingCzar.jvmTypeDesc(typ, thisApi(), Flatten.Role.CAST_TARGET));
+    /* The body of a clause that names the value left on the stack, matched at the type typ. */
+    private Left bindAndGenerateClauseBody(Left matched, Id name, Type typ, Block body, Wanted wanted) {
+        convert(matched, Wanted.at(typ));
         CodeGen cg = new CodeGen(this);
         VarCodeGen vcg = new VarCodeGen.LocalVar(name, typ, cg);
         cg.addLocalVar(vcg);
         vcg.assignValue(mv);
-        body.accept(cg);
+        Left left = cg.compile(body, wanted);
         vcg.outOfScope(mv);
+        return left;
     }
 
     /* Whether a clause's tuple pattern, as (a': A, b': B), names one of its elements, or a name
@@ -2607,12 +2563,14 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     }
 
     /* Each name of the clause's tuple pattern is bound to its element of the matched tuple, at the pattern's type for it. */
-    private void bindElementsAndGenerateClauseBody(Pattern p, TupleType typ, Block body) {
+    private Left bindElementsAndGenerateClauseBody(Left matched, Pattern p, TupleType typ, Block body, Wanted wanted) {
         CodeGen cg = new CodeGen(this);
         List<VarCodeGen> vcgs = new ArrayList<VarCodeGen>();
+        convert(matched, Wanted.at(typ));
         bindElements(p, typ, cg, vcgs);
-        body.accept(cg);
+        Left left = cg.compile(body, wanted);
         for (int i = vcgs.size() - 1; i >= 0; i--) vcgs.get(i).outOfScope(mv);
+        return left;
     }
 
     /* Binds each name of the tuple pattern p to its element of the tuple on the stack, at the
@@ -2622,7 +2580,6 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         String tuple_type = NamingCzar.jvmTypeDesc(typ, thisApi(), Flatten.Role.CAST_TARGET);
         String[] element_descs = NamingCzar.makeTupleElementDescriptors(typ, thisApi());
         List<PatternBinding> bindings = p.getPatterns().getPatterns();
-        InstantiatingClassloader.generalizedCastTo(mv, tuple_type);
         for (int i = 0; i < bindings.size(); i++) {
             PatternBinding pb = bindings.get(i);
             if (!(pb instanceof PlainPattern)) continue;
@@ -2984,9 +2941,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      */
     public void generateGenericMethodClosureFinder(String method_name, final String table_name, String template_class_name, final String class_file, boolean savedInATrait) {
         closureTable(table_name, class_file);
-        int hashOff = savedInATrait ? 0 : 1;
-        int stringOff = hashOff + 2;
-        int tmpOff = stringOff + 1;
+        Slots in = savedInATrait ? Slots.ofStatic(genericMethodClosureFinderSig) : Slots.ofInstance(genericMethodClosureFinderSig);
+        int hash = savedInATrait ? 0 : 1, string = hash + 1; // the finder's two parameters
+        int tmpOff = in.end();
         
         int access = savedInATrait ? ACC_PUBLIC + ACC_STATIC : ACC_PUBLIC;
         if (savedInATrait)
@@ -3000,8 +2957,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         mv.visitLabel(l0);
         //mv.visitLineNumber(1331, l0);
         mv.visitFieldInsn(GETSTATIC, class_file, table_name, Naming.internalToDesc(Naming.CACHE_TABLE_TYPE));
-        mv.visitVarInsn(LLOAD, hashOff);
-        mv.visitVarInsn(ALOAD, stringOff);
+        in.load(mv, hash);
+        in.load(mv, string);
         mv.visitMethodInsn(INVOKESTATIC, Naming.RT_HELPERS, "cachedGenericMethodClosure",
                 "(" + Naming.CACHE_TABLE_DESC + "JLjava/lang/String;)Ljava/lang/Object;");
         mv.visitVarInsn(ASTORE, tmpOff);
@@ -3014,10 +2971,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         Label l3 = new Label();
         mv.visitLabel(l3);
         //mv.visitLineNumber(1333, l3);
-        mv.visitVarInsn(LLOAD, hashOff);
+        in.load(mv, hash);
         mv.visitFieldInsn(GETSTATIC, class_file, table_name,Naming.internalToDesc(Naming.CACHE_TABLE_TYPE));
         mv.visitLdcInsn(template_class_name);
-        mv.visitVarInsn(ALOAD, stringOff);
+        in.load(mv, string);
         // if in a generic trait/object, need to call different method and include one more parameter.
         if (to_sparams.size() == 0) {
             mv.visitMethodInsn(INVOKESTATIC, Naming.RT_HELPERS, "findGenericMethodClosure", "(JLcom/sun/fortress/runtimeSystem/BAlongTree;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;");
@@ -3040,8 +2997,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         if (!savedInATrait)
             mv.visitLocalVariable("this", Naming.internalToDesc(class_file), null, l0, l4, 0);
         
-        mv.visitLocalVariable("hashcode", "J", null, l0, l4, hashOff);
-        mv.visitLocalVariable("signature", "Ljava/lang/String;", null, l0, l4, stringOff);
+        mv.visitLocalVariable("hashcode", "J", null, l0, l4, in.local(hash));
+        mv.visitLocalVariable("signature", "Ljava/lang/String;", null, l0, l4, in.local(string));
         mv.visitLocalVariable("o", "Ljava/lang/Object;", null, l1, l4, tmpOff);
         // 6,6 if in a generic trait.
         //        mv.visitMaxs(5, 5);
@@ -3109,7 +3066,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             if (! typeLevelOverloadedNamesAndSigs.takes(called.nameAtInstance()))
                 InstantiatingClassloader.forwardingMethod(cg.cw, called.name, ACC_PUBLIC, 0,
                         traitOrObjectName, entry.name, entry.call.opcode,
-                        entry.signature(), entry.signature(), null, entry.parameters.size()+1, true, null);
+                        entry.signature(), entry.signature(), null, true, null);
         } else {
             entry = entry.own(topLevelOverloadedNamesAndSigs);
             // trait default OR top level.
@@ -3152,13 +3109,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         // Modifiers should tell us how to do the call, maybe?
         // Invokestatic, for now.
 
-        int i = 0;
-
-        for (Param p : params) {
-            // Type ty = p.getIdType().unwrap();
-            mv.visitVarInsn(ALOAD, i);
-            i++;
-        }
+        Slots.ofStatic(sig).loadFrom(mv, 0);
 
         mv.visitMethodInsn(INVOKESTATIC, packageAndClassName, mname, sig);
 
@@ -3187,7 +3138,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         List<VarCodeGen> paramsGen = addParams(params, selfIndex);
         // Compile the body in the parameter environment
 
-        evalFor(body, declaredResult);
+        compile(body, Wanted.at(declaredResult));
         try {
             exitMethodScope(selfIndex, selfVar, paramsGen);
         } catch (Throwable t) {
@@ -3210,8 +3161,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         List<VarCodeGen> paramsGen = new ArrayList<VarCodeGen>(params.size());
         int index = 0;
         
-        /* A declaration's one parameter (), which takes no JVM parameter, and one of a tuple
-           type, which PARAMETERS spreads into the tuple's elements (Flatten). */
+        /* A declaration's one parameter (), which takes no JVM parameter, is a local of the
+           value (), and one of a tuple type, which PARAMETERS spreads into the tuple's
+           elements (Flatten), a local of the tuple made of them. */
         TypeOrPattern lone = params.size() == 1 && selfIndex == Naming.NO_SELF && params.get(0).getIdType().isSome() ?
             params.get(0).getIdType().unwrap() : null;
         if (lone instanceof Type && NodeUtil.isVoidType((Type) lone)) {
@@ -3477,7 +3429,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             String string_sargs = NamingCzar.genericDecoration(self_type, d.static_params, null, thisApi());
             
             // Obtain self
-            cg.mv.visitVarInsn(ALOAD, d.self);
+            Slots in = Slots.ofStatic(function.signature());
+            in.load(cg.mv, d.self);
 
             Type paramType = d.paramType();
             Type prepended_domain = null;
@@ -3498,13 +3451,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             // generic method closure (gmc) signature
             String gmc_sig = Entry.of(d, Entry.Place.BODY, null).signature();
             
-            SignatureParser sp = new SignatureParser(gmc_sig);
-
-            int parsed_arg_cursor = 1;
-            
             // Push params
-            InstantiatingClassloader.pushParamsNotSelf(d.self, params.size(), null, cg.mv,
-                    sp, parsed_arg_cursor);
+            in.loadAllBut(cg.mv, d.self);
             
             // invoke closure
             cg.emitInvokeGenericMethodClosure(gmc_sig,
@@ -3519,10 +3467,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             
             cg.cw.dumpClass(function.templateClass(), function.templateData());
         } else if (function.isTemplate()) {
-            functionalMethodOfGenericTraitObjectWrapper(function, method, d.self, params.size());
+            functionalMethodOfGenericTraitObjectWrapper(function, method, d.self);
         } else {
             functionalForwardingMethod(cw, function.name, function.signature(), traitOrObjectName,
-                    method.name, d.self, params.size(), method.call == Entry.Call.INTERFACE);
+                    method.name, d.self, method.call == Entry.Call.INTERFACE);
         }
     }
 
@@ -3535,7 +3483,6 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * @param invoked_method_trait_object
      * @param invoked_method_name
      * @param self_index
-     * @param n_params_including_self
      * @param is_a_trait
      */
     static void functionalForwardingMethod(
@@ -3545,7 +3492,6 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             String invoked_method_trait_object,
             String invoked_method_name,
             int self_index,
-            int n_params_including_self,
             boolean is_a_trait
             ) {
         String invoked_method_sig = Naming.removeNthSigParameter(generated_method_sig, self_index);
@@ -3556,17 +3502,15 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         
         MethodVisitor mv = cw.visitMethod(ACC_STATIC + ACC_PUBLIC, generated_method_name, generated_method_sig, null, null);
         mv.visitCode();
-        mv.visitVarInsn(ALOAD, self_index);
+        Slots in = Slots.ofStatic(generated_method_sig);
+        in.load(mv, self_index);
         // If the self_sig does not match the type that we are about to invoke,
         // cast it.
         if (! self_sig.equals(invoked_method_trait_object)) {
             InstantiatingClassloader.generalizedCastTo(mv, invoked_method_trait_object);
         }
         // push parameters, except for self
-        for (int i = 0; i < n_params_including_self; i++)
-            if (i != self_index) {
-                mv.visitVarInsn(ALOAD, i);
-            }
+        in.loadAllBut(mv, self_index);
         
         // invoke
         mv.visitMethodInsn(is_a_trait ? INVOKEINTERFACE : INVOKEVIRTUAL, invoked_method_trait_object, invoked_method_name, invoked_method_sig);
@@ -3585,7 +3529,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
     /* The function's class, a template over the static parameters of the method's type, which
        forwards to the method. */
-    private void functionalMethodOfGenericTraitObjectWrapper(Entry function, Entry method, int selfIndex, int n_params) {
+    private void functionalMethodOfGenericTraitObjectWrapper(Entry function, Entry method, int selfIndex) {
         CodeGen cg = new CodeGen(this);
         cg.cw = new CodeGenClassWriter(ClassWriter.COMPUTE_FRAMES, cw);
         
@@ -3599,7 +3543,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 selfIndex,
                 traitOrObjectName,
                 method.name, method.call.opcode, function.signature(), function.signature(),
-                n_params, true, null);
+                true, null);
 
         InstantiatingClassloader.optionalStaticsAndClassInitForTO(isf_list, cg.cw);
         
@@ -3617,19 +3561,24 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         mv.visitEnd();
     }
 
-    public void forTupleExpr(TupleExpr x) {
-        pushTuple(x, x, null);
+    private Left forTupleExpr(TupleExpr x, Wanted wanted) {
+        return pushTuple(x, x, wanted.type);
     }
 
     /* A tuple expression that the type taken receives, null where none does: its elements, in
-       order, and the tuple of them.  The elements run beside each other as beside's do, the
+       order, and the tuple of them, made at taken where that is a type of such tuples, else at
+       the expression's own.  The elements run beside each other as beside's do, the
        expression itself but where a call makes the tuple of its operands (evalTogether). */
-    private void pushTuple(TupleExpr x, ASTNode beside, Type taken) {
+    private Left pushTuple(TupleExpr x, ASTNode beside, Type taken) {
         refuseSpreadAndKeywords(x);
-        Type t = madeAt(x, taken);
-        evalBeside(x.getExprs(), ((TupleType) t).getElements(), pa.worthParallelizing(beside), STAYS);
+        List<Expr> es = x.getExprs();
+        boolean received = taken != null && NamingCzar.spreadsTuple(taken, Flatten.Role.PARAMETERS) &&
+            ((TupleType) taken).getElements().size() == es.size() && !namesOpenedSize(taken);
+        TupleType t = (TupleType) (received ? taken : exprType(x));
+        evalBeside(es, t.getElements(), pa.worthParallelizing(beside), STAYS);
         // Invoke Tuple[\ whatever \].make(Object;Object;Object;etc)
         makeTupleOfSpecifiedType(t);
+        return Left.at(t);
     }
 
     /**
@@ -3672,7 +3621,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         return names;
     }
 
-    public void forFnExpr(FnExpr x) {
+    private Left forFnExpr(FnExpr x, Wanted wanted) {
         debug("forFnExpr ", x);
         FnHeader header = x.getHeader();
         Expr body = x.getBody();
@@ -3722,11 +3671,12 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         
         cg.addParams(params, Naming.NO_SELF);
         
-        cg.evalFor(body, rt);
+        cg.compile(body, Wanted.at(rt));
 
         cg.methodReturnAndFinish();
         cg.cw.dumpClass(names.PCNOuter, names.xldata);
         constructWithFreeVars(className, freeVars, init);
+        return own(x);
     }
 
     /**
@@ -3737,7 +3687,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * field of its class, set once, right after the whole group is made.
      * The block's body then runs with each name bound to its closure.
      */
-    public void forLetFn(LetFn x) {
+    private Left forLetFn(LetFn x, Wanted wanted) {
         debug("forLetFn ", x);
         List<FnDecl> fns = x.getFns();
 
@@ -3792,10 +3742,11 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             }
         }
 
-        x.getBody().accept(cg);
+        Left left = cg.compile(x.getBody(), wanted);
 
         for (int i = n - 1; i >= 0; i--)
             group.get(i).outOfScope(mv);
+        return left;
     }
 
     /** The arrow type of a local function, from its parameters' declared
@@ -3866,7 +3817,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         cg.mv.reserveSlot0();
         cg.addParams(params, Naming.NO_SELF);
 
-        cg.evalFor(body, rt);
+        cg.compile(body, Wanted.at(rt));
 
         cg.methodReturnAndFinish();
         cg.cw.dumpClass(names.PCNOuter, names.xldata);
@@ -3887,9 +3838,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             cw.visitField(ACC_PUBLIC, v.getName(), desc, null, null);
         }
 
-        public void pushValue(CodeGenMethodVisitor mv) {
+        public Left pushValue(CodeGenMethodVisitor mv) {
             mv.visitVarInsn(ALOAD, mv.getThis());
             mv.visitFieldInsn(GETFIELD, closureClass, getName(), desc);
+            return Left.at(fortressType);
         }
 
         public void assignValue(CodeGenMethodVisitor mv) {
@@ -3906,8 +3858,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             super(v.getName(), v.fortressType);
         }
 
-        public void pushValue(CodeGenMethodVisitor mv) {
+        public Left pushValue(CodeGenMethodVisitor mv) {
             mv.visitVarInsn(ALOAD, mv.getThis());
+            return Left.at(fortressType);
         }
 
         public void assignValue(CodeGenMethodVisitor mv) {
@@ -3983,14 +3936,6 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             for (Type e : ((IntersectionType) t).getElements()) arrowsOf(e, out);
     }
 
-    private boolean lteqOrFalse(Type s, Type t) {
-        try {
-            return typeAnalyzer.lteq(s, t);
-        } catch (RuntimeException e) {
-            return false;
-        }
-    }
-
     /*
      * The declaration of an overloaded name, one of the arrows of its type it, that a value
      * received at the arrow type received takes: the most specific declaration without
@@ -4007,12 +3952,12 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         arrowsOf(it, arrows);
         List<ArrowType> applicable = new ArrayList<ArrowType>();
         for (ArrowType a : arrows)
-            if (a.getInfo().getStaticParams().isEmpty() && lteqOrFalse(domain, a.getDomain()))
+            if (a.getInfo().getStaticParams().isEmpty() && Conversion.lteqOrFalse(typeAnalyzer, domain, a.getDomain()))
                 applicable.add(a);
         for (ArrowType a : applicable) {
             boolean least = true;
             for (ArrowType b : applicable)
-                if (b != a && !lteqOrFalse(a.getDomain(), b.getDomain())) { least = false; break; }
+                if (b != a && !Conversion.lteqOrFalse(typeAnalyzer, a.getDomain(), b.getDomain())) { least = false; break; }
             if (least) return a;
         }
         return null;
@@ -4135,8 +4080,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 arrows.toArray(new String[0]));
         MethodVisitor m = c.visitCGMethod(ACC_PUBLIC, "<init>", init, null, null);
         m.visitCode();
-        m.visitVarInsn(ALOAD, 0);
-        m.visitVarInsn(ALOAD, 1);
+        Slots.ofInstance(init).loadFrom(m, 0);
         m.visitMethodInsn(INVOKESPECIAL, superClass, "<init>", init);
         m.visitInsn(RETURN);
         m.visitMaxs(Naming.ignoredMaxsParameter, Naming.ignoredMaxsParameter);
@@ -4157,7 +4101,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             m.visitCode();
             if (numbers.get(k) == 0 && functions.containsKey(1)) {
                 org.objectweb.asm.Label one = new org.objectweb.asm.Label();
-                m.visitVarInsn(ALOAD, 1);
+                Slots.ofInstance(sig).load(m, 1);
                 m.visitTypeInsn(INSTANCEOF, Naming.runtimeValues + "FVoid");
                 m.visitJumpInsn(IFEQ, one);
                 applyClosure(m, superClass, closures, k++, n, sig);
@@ -4183,12 +4127,13 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     }
 
     private static void applyClosure(MethodVisitor m, String owner, String closures, int k, int n, String sig) {
-        m.visitVarInsn(ALOAD, 0);
+        Slots in = Slots.ofInstance(sig);
+        in.load(m, 0);
         m.visitFieldInsn(GETFIELD, owner, "closures", closures);
         m.visitLdcInsn(k);
         m.visitInsn(AALOAD);
         m.visitTypeInsn(CHECKCAST, objectArrow(n));
-        for (int i = 1; i <= n; i++) m.visitVarInsn(ALOAD, i);
+        in.loadFrom(m, 1);
         m.visitMethodInsn(INVOKEINTERFACE, objectArrow(n), Naming.APPLY_METHOD, sig);
         m.visitInsn(ARETURN);
     }
@@ -4199,18 +4144,17 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     }
 
     // Setting up the alias table which we will refer to at runtime.
-    public void forFnRef(FnRef x) {
-        pushFnRef(x, null);
+    private Left forFnRef(FnRef x, Wanted wanted) {
+        return pushFnRef(x, wanted.type);
     }
 
     /* A function's name as a value, its closure, that the type taken receives, null where none does. */
-    private void pushFnRef(FnRef x, Type taken) {
+    private Left pushFnRef(FnRef x, Type taken) {
         debug("pushFnRef ", x);
         // A local function's name: its closure, bound in the block's lexical environment.
         VarCodeGen local = localFunctionOrNull(x);
         if (local != null) {
-            local.pushValue(mv);
-            return;
+            return local.pushValue(mv);
         }
 
         // Not entirely sure about this next bit; how are function-valued parameters referenced?
@@ -4224,21 +4168,26 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         boolean whereArgument = f != null && sargs.size() > new FnNameInfo(f.getF(), f.getA()).statics(Entry.Place.FUNCTION).size();
         if (rewrittenSets.containsKey(n.getText())) {
             overloadedValue(x, sargs, taken);
-        } else if (f != null && !whereArgument) {
+            return Left.at(null);
+        }
+        String arrow = NamingCzar.jvmTypeDesc(exprType(x), thisApi(), Flatten.Role.CLASS);
+        if (f != null && !whereArgument) {
             TraitType receiver = receiverOfTemplate(x, x.getOverloadingType().unwrap(null), sargs);
-            calledEntry(f, receiver == null ? sargs : templateStaticArgs(x, receiver, sargs)).pushClosure(mv);
+            Entry entry = calledEntry(f, receiver == null ? sargs : templateStaticArgs(x, receiver, sargs));
+            entry.pushClosure(mv);
+            if (!entry.isClosureOf(arrow)) return Left.at(null);
         } else {
             /* A Java function, which has no declaration; a coercion, whose name its type's other
                coercions have too; or a function whose where clause introduces a variable: the
                call has an argument for it, and the template no static parameter, so no class
                that the run makes has the name. */
             Pair<String, String> named = functionalRefToPackageClassAndMethod(x);
-            String arrow = NamingCzar.jvmTypeDesc(exprType(x), thisApi(), Flatten.Role.CLASS);
             String decoration = NamingCzar.instantiatedGenericDecoration(sargs, thisApi());
             mv.visitFieldInsn(GETSTATIC, decoration.isEmpty() ? named.first() + "$" + named.second() + Naming.ENVELOPE + "$" + arrow
                                   : genericTemplate(x, named.first(), named.second(), decoration, exprType(x)),
                               Naming.CLOSURE_FIELD_NAME, Naming.internalToDesc(arrow));
         }
+        return own(x);
     }
 
     /**
@@ -4321,10 +4270,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     }
 
     /*
-     * Calls the function or operator that x names, not a closure of it, with the call's
+     * The call of the function or operator that x names, not a closure of it, with the call's
      * arguments args on the stack as the evaluator left them (evalArguments), left.
      */
-    private void callNamed(FunctionalRef x, List<Expr> args, Taken left) {
+    private Left callNamed(FunctionalRef x, List<Expr> args, Taken left) {
         debug("callNamed ", x);
 
         /* Arrow, or perhaps an intersection if it is an overloaded function. */
@@ -4386,13 +4335,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             : NodeFactory.makeArrowType(NodeUtil.getSpan(arrow), left.domain, arrow.getRange());
         if (!assumedArgumentsCall(x, arrow, pkgClass, theFunction, args, decoration.length() > 0))
             callStaticSingleOrOverloaded(x, callArrow, pkgClass, theFunction);
-        if (arrow.getRange() instanceof BottomType) {
-            infiniteLoop(); // prevent bottoms from reaching other code and generating verify errors.
-        }
-    }
-
-    private void infiniteLoop() {
-        castToBottom(mv);
+        return answered(arrow.getRange());
     }
     
     static public void castToBottom(MethodVisitor mv) {
@@ -4470,14 +4413,12 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     private Pair<String, String> idToPackageClassAndName(IdOrOp fnName) {
         return NamingCzar.idToPackageClassAndName(fnName, thisApi());
     }
-    public void forIf(If x) {
+    private Left forIf(If x, Wanted wanted) {
         Debug.debug( Debug.Type.CODEGEN, 1,"forIf ", x);
         List<IfClause> clauses = x.getClauses();
         //Option<Block> elseClause = x.getElseClause();
-        // The conditional's type, at which each arm leaves its value: an arm that
-        // is self, where that type is below self's trait, is cast to it, so that
-        // the arms join at one class.
-        Type joined = x.getInfo().getExprType().unwrap(null);
+        Wanted each = ofArm(x, wanted);
+        Left left = Left.NEVER;
 
         org.objectweb.asm.Label done = new org.objectweb.asm.Label();
         org.objectweb.asm.Label falseBranch = new org.objectweb.asm.Label();
@@ -4491,7 +4432,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             // emit code for condition and to check resulting boolean
             Expr testExpr = cond.getInit();
             debug( "about to accept ", testExpr, " of class ", testExpr.getClass());
-            testExpr.accept(this);
+            compile(testExpr, Wanted.at(exprType(testExpr)));
             addLineNumberInfo(x);
             mv.visitMethodInsn(INVOKEVIRTUAL,
                                NamingCzar.internalFortressBoolean, "getValue",
@@ -4499,8 +4440,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             mv.visitJumpInsn(IFEQ, falseBranch);
 
             // emit code for condition true
-            ifclause.getBody().accept(this);
-            castResult(ifclause.getBody(), joined);
+            Left arm = compile(ifclause.getBody(), each);
+            if (arm != Left.NEVER) left = arm;
             mv.visitJumpInsn(GOTO, done);
 
             // control goes to following label if condition false (and we continue tests)
@@ -4508,13 +4449,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             falseBranch = new org.objectweb.asm.Label();
         }
         Option<Block> maybe_else = x.getElseClause();
-        if (maybe_else.isSome()) {
-            maybe_else.unwrap().accept(this);
-            castResult(maybe_else.unwrap(), joined);
-        } else {
-            pushVoid();
-        }
+        Left arm = maybe_else.isSome() ? compile(maybe_else.unwrap(), each) : convert(pushVoid(), each);
+        if (arm != Left.NEVER) left = arm;
         mv.visitLabel(done);
+        return left;
     }
 
     public void forImportNames(ImportNames x) {
@@ -4574,7 +4512,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         return (rest > 2 || (rest == 2 && (r & 1) == 1)) ? r + 1 : r;
     }
 
-    public void forIntLiteralExpr(IntLiteralExpr x) {
+    private Left forIntLiteralExpr(IntLiteralExpr x, Wanted wanted) {
         debug("forIntLiteral ", x);
         BigInteger bi = x.getIntVal();
         String typed = numeralTarget(x);
@@ -4589,7 +4527,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             pushInteger(bi.intValue());
             mv.visitMethodInsn(INVOKESTATIC, intCarried, NamingCzar.make,
                                Naming.makeMethodDesc(NamingCzar.descInt, Naming.internalToDesc(intCarried)));
-            return;
+            return own(x);
         }
         if (typed.equals("ZZ64") || typed.equals("NN64")) {
             boolean zz = typed.equals("ZZ64");
@@ -4597,28 +4535,28 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             mv.visitLdcInsn(Long.valueOf(bi.longValue()));
             mv.visitMethodInsn(INVOKESTATIC, zz ? NamingCzar.internalFortressZZ64 : NamingCzar.internalFortressNN64, NamingCzar.make,
                                Naming.makeMethodDesc(NamingCzar.descLong, zz ? NamingCzar.descFortressZZ64 : NamingCzar.descFortressNN64));
-            return;
+            return own(x);
         }
         if (typed.equals("ZZ")) {
             addLineNumberInfo(x);
             mv.visitLdcInsn(bi.toString());
             mv.visitMethodInsn(INVOKESTATIC, NamingCzar.internalFortressZZ, NamingCzar.make,
                                Naming.makeMethodDesc(NamingCzar.descString, NamingCzar.descFortressZZ));
-            return;
+            return own(x);
         }
         if (typed.equals("RR64")) {
             addLineNumberInfo(x);
             mv.visitLdcInsn(Double.valueOf(roundToDouble(bi, BigInteger.ONE)));
             mv.visitMethodInsn(INVOKESTATIC, NamingCzar.internalFortressRR64, NamingCzar.make,
                                Naming.makeMethodDesc(NamingCzar.descDouble, NamingCzar.descFortressRR64));
-            return;
+            return own(x);
         }
         if (typed.equals("RR32")) {
             addLineNumberInfo(x);
             mv.visitLdcInsn(Float.valueOf(roundToFloat(bi, BigInteger.ONE)));
             mv.visitMethodInsn(INVOKESTATIC, NamingCzar.internalFortressRR32, NamingCzar.make,
                                Naming.makeMethodDesc(NamingCzar.descFloat, NamingCzar.descFortressRR32));
-            return;
+            return own(x);
         }
         // No numeral value exists at run time: a numeral that no place typed is
         // its default, a ZZ32, or a ZZ64 or ZZ by its value.
@@ -4637,9 +4575,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             mv.visitMethodInsn(INVOKESTATIC, NamingCzar.internalFortressZZ, NamingCzar.make,
                                Naming.makeMethodDesc(NamingCzar.descString, NamingCzar.descFortressZZ));
         }
+        return own(x);
     }
 
-    public void forBooleanLiteralExpr(BooleanLiteralExpr x) {
+    private Left forBooleanLiteralExpr(BooleanLiteralExpr x, Wanted wanted) {
     	debug("forBooleanLiteralExpr ",x);
     	int b = x.getBooleanVal();
     	addLineNumberInfo(x);
@@ -4652,6 +4591,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 NamingCzar.internalFortressBoolean, NamingCzar.make,
                 Naming.makeMethodDesc(NamingCzar.descBoolean,
                                           NamingCzar.descFortressBoolean));    	
+        return own(x);
     }
     	
     /**
@@ -4697,7 +4637,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         return uses;
     }
 
-    public void forLocalVarDecl(LocalVarDecl d) {
+    private Left forLocalVarDecl(LocalVarDecl d, Wanted wanted) {
         debug("forLocalVarDecl", d);
 
         List<LValue> lhs = d.getLhs();
@@ -4714,7 +4654,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             VarCodeGen vcg;
             if (v.isMutable()) {
                 boolean[] uses = mutableLocalUses(v.getName(), d.getBody());
-                vcg = new VarCodeGen.LocalMutableVar(v.getName(), ty, this, thisApi(), uses[0], uses[1]);
+                vcg = new VarCodeGen.LocalMutableVar(v.getName(), ty, this, uses[0], uses[1]);
             } else {
                 vcg = new VarCodeGen.LocalVar(v.getName(), ty, this);
             }
@@ -4748,7 +4688,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             String[] rhs_element_type_descs = NamingCzar.makeTupleElementDescriptors(rhs_type, thisApi());
             // Assignment of tuple, to multiple left hand side varibles.
             // Serially pick the pieces out of the tuple.
-            rhs.accept(this);
+            compile(rhs, Wanted.ANY);
             // Tuple is TOS
             for (int i = 0; i < n; i++) {
                 // dup tuple (always, ensure swap will work).
@@ -4761,7 +4701,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 mv.visitInsn(SWAP);
                 // extract i'th member from tuple.
                 mv.visitMethodInsn(INVOKEINTERFACE, rhs_type_desc, InstantiatingClassloader.TUPLE_TYPED_ELT_PFX+(Naming.TUPLE_ORIGIN+i), "()" + Naming.internalToDesc(rhs_element_type_descs[i]));
-                castTupleElement(rhs_type.getElements().get(i), vcg.fortressType);
+                convert(Left.at(rhs_type.getElements().get(i)), Wanted.at(vcg.fortressType));
                 vcg.assignValue(mv);
             }
             // discard tuple from TOS
@@ -4779,12 +4719,13 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         CodeGen cg = new CodeGen(this);
         for (VarCodeGen vcg : vcgs) cg.addLocalVar(vcg);
 
-        cg.doStatements(d.getBody().getExprs());
+        Left left = cg.doStatements(d.getBody().getExprs(), wanted);
         // Dispose of bindings now that we're done
         // Do this in reverse order of creation.
         for (int i = n-1; i >= 0; i--) {
             vcgs.get(i).outOfScope(mv);
         }
+        return left;
     }
 
     // forObjectDecl just generates top-level bindings for functional
@@ -4934,14 +4875,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             mv.visitTypeInsn(NEW, cnb.className);
             mv.visitInsn(DUP);
 
-            // iterate, pushing parameters, beginning at zero.
-           // TODO actually handle N>0 parameters.
-
-            for (int stack_offset = 0; stack_offset < factory.parameters.size(); stack_offset++) {
-                // when we unbox, this will be type-dependent
-                mv.visitVarInsn(ALOAD, stack_offset);
-            }
-
+            factory.slots().loadFrom(mv, 0);
             Entry.of(d, Entry.Place.INIT, null).call(mv);
             mv.visitInsn(ARETURN);
             mv.visitMaxs(Naming.ignoredMaxsParameter, Naming.ignoredMaxsParameter);
@@ -4987,16 +4921,16 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             fmv.visitCode();
             fmv.visitTypeInsn(NEW, cnb.className);
             fmv.visitInsn(DUP);
-            fmv.visitVarInsn(payloadLoadOpcode(payload[1]), 0);
-            fmv.visitMethodInsn(INVOKESPECIAL, cnb.className, "<init>", "(" + payload[1] + ")V");
+            String init = "(" + payload[1] + ")V";
+            Slots.ofStatic(init).loadFrom(fmv, 0);
+            fmv.visitMethodInsn(INVOKESPECIAL, cnb.className, "<init>", init);
             fmv.visitInsn(ARETURN);
             fmv.visitMaxs(Naming.ignoredMaxsParameter, Naming.ignoredMaxsParameter);
             fmv.visitEnd();
-            CodeGenMethodVisitor imv = cw.visitCGMethod(ACC_PUBLIC, "<init>", "(" + payload[1] + ")V", null, null);
+            CodeGenMethodVisitor imv = cw.visitCGMethod(ACC_PUBLIC, "<init>", init, null, null);
             imv.visitCode();
-            imv.visitVarInsn(ALOAD, 0);
-            imv.visitVarInsn(payloadLoadOpcode(payload[1]), 1);
-            imv.visitMethodInsn(INVOKESPECIAL, payload[0], "<init>", "(" + payload[1] + ")V");
+            Slots.ofInstance(init).loadFrom(imv, 0);
+            imv.visitMethodInsn(INVOKESPECIAL, payload[0], "<init>", init);
             imv.visitInsn(RETURN);
             imv.visitMaxs(Naming.ignoredMaxsParameter, Naming.ignoredMaxsParameter);
             imv.visitEnd();
@@ -5076,7 +5010,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
    		   	String typeDesc = inCell ? NamingCzar.descFortressMutableFValueInternal
    		   	                         : NamingCzar.jvmTypeDesc(paramType, thisApi(), Flatten.Role.FIELD);
    		   	VarCodeGen.MutableFieldVar cellVcg = !inCell ? null :
-   		   	    new VarCodeGen.MutableFieldVar(id, paramType, cnb.className, paramName, thisApi());
+   		   	    new VarCodeGen.MutableFieldVar(id, paramType, cnb.className, paramName);
    		   	VarCodeGen vcg = inCell ? cellVcg : new VarCodeGen.FieldVar(id,
                paramType,
                cnb.className,
@@ -5127,7 +5061,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
          		   String typeDesc = inCell ? NamingCzar.descFortressMutableFValueInternal
          		                            : NamingCzar.jvmTypeDesc(fieldType, thisApi(), Flatten.Role.FIELD);
          		   VarCodeGen.MutableFieldVar cellVcg = !inCell ? null :
-         		       new VarCodeGen.MutableFieldVar(id, fieldType, cnb.className, fieldName, thisApi());
+         		       new VarCodeGen.MutableFieldVar(id, fieldType, cnb.className, fieldName);
          		   VarCodeGen fieldVcg = inCell ? cellVcg : new VarCodeGen.FieldVar(id,
                          fieldType,
                          cnb.className,
@@ -5456,15 +5390,15 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             if (v.isAMutableLocalVar())
                 result.put(name, new VarCodeGen.MutableTaskVarCodeGen((VarCodeGen.LocalMutableVar) v,
                                                                       taskClass,
-                                                                      thisApi(), cw, mv));
+                                                                      cw, mv));
             else if (v.isAMutableTaskVar())
                 result.put(name, new VarCodeGen.MutableTaskVarCodeGen((VarCodeGen.MutableTaskVarCodeGen) v,
                                                                       taskClass,
-                                                                      thisApi(), cw, mv));
+                                                                      cw, mv));
             else if (v.isAMutableStaticBinding())
                 result.put(name, new VarCodeGen.MutableTaskVarCodeGen((VarCodeGen.MutableStaticBinding) v,
                                                                       taskClass,
-                                                                      thisApi(), cw, mv));
+                                                                      cw, mv));
             else result.put(name, new VarCodeGen.TaskVarCodeGen(v, taskClass, thisApi(), cw));
         }
         return result;
@@ -5490,10 +5424,11 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         // VarCodeGen objects from the parent context, we must look
         // these up again in the child context or we'll get incorrect
         // code (or more usually the compiler will complain).
-        int varIndex = 1;
+        Slots in = Slots.ofInstance(initDesc);
+        int parameter = 1;
         for (VarCodeGen v0 : freeVars) {
             VarCodeGen v = lexEnv.get(v0.getName());
-            mv.visitVarInsn(ALOAD, varIndex++);
+            in.load(mv, parameter++);
             v.assignHandle(mv);
         }
 
@@ -5517,10 +5452,11 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         // VarCodeGen objects from the parent context, we must look
         // these up again in the child context or we'll get incorrect
         // code (or more usually the compiler will complain).
-        int varIndex = 1;
+        Slots in = Slots.ofInstance(initDesc);
+        int parameter = 1;
         for (VarCodeGen v0 : freeVars) {
             VarCodeGen v = lexEnv.get(v0.getName());
-            mv.visitVarInsn(ALOAD, varIndex++);
+            in.load(mv, parameter++);
             v.assignHandle(mv);
         }
 
@@ -5550,7 +5486,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
         // Nothing stays on the operand stack across the arm's body: a try or
         // an atomic block in it branches from a handler, which clears the stack.
-        pushFor(x, taken);
+        compile(x, Wanted.at(taken));
         mv.visitVarInsn(ALOAD, mv.getThis());
         mv.visitInsn(SWAP);
         mv.visitFieldInsn(PUTFIELD, className, "result", result);
@@ -5641,13 +5577,11 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             // Push the free variables in order.
             for (VarCodeGen v : freeVars) {
                 v.pushHandle(mv);
-                if (!(v.isAMutableLocalVar()  || v.isAMutableTaskVar() || v.isAMutableStaticBinding()))
-                    conditionallyCastParameter((Expr)null, v.fortressType);
             }
             mv.visitMethodInsn(INVOKESPECIAL, cname, "<init>", sig);
     }
 
-    public void forOpExpr(OpExpr x) {
+    private Left forOpExpr(OpExpr x, Wanted wanted) {
         debug("forOpExpr ", x, " op = ", x.getOp(),
                      " of class ", x.getOp().getClass(),  " args = ", x.getArgs());
         // A negative constant at a program's type: its minus on the coercion's
@@ -5655,16 +5589,16 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         _RewriteFnApp negated = negatedNumeralSite(x);
         if (negated != null && negated != emittingNumeralSite) {
             numeralSite(x, negated, NamingCzar.jvmTypeDesc(x.getInfo().getExprType().unwrap(), thisApi(), Flatten.Role.FIELD));
-            return;
+            return own(x);
         }
         negated = negatedGenericNumeral(x);
         if (negated != null && negated != emittingNumeralSite &&
             genericNumeralPlace(x, negated, x.getInfo().getExprType().unwrap()))
-            return;
+            return own(x);
         FunctionalRef op = x.getOp();
         List<Expr> args = x.getArgs();
 
-        callNamed(op, args, evalArguments(x, args, takenBy(op)));
+        return callNamed(op, args, evalArguments(x, args, takenBy(op)));
     }
 
     /*
@@ -5680,7 +5614,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             ? Taken.whole(domain) : Taken.at(domain);
     }
 
-    public void forCharLiteralExpr(CharLiteralExpr x) {
+    private Left forCharLiteralExpr(CharLiteralExpr x, Wanted wanted) {
         // This is cheating, but the best we can do for now.
         // We make a FJavaString and push it on the stack.
         debug("forCharLiteral ", x);
@@ -5689,9 +5623,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         addLineNumberInfo(x);
         mv.visitMethodInsn(INVOKESTATIC, NamingCzar.internalFortressCharacter, NamingCzar.make,
                            Naming.makeMethodDesc(NamingCzar.descCharacter, NamingCzar.descFortressCharacter));
+        return own(x);
     }
     
-    public void forStringLiteralExpr(StringLiteralExpr x) {
+    private Left forStringLiteralExpr(StringLiteralExpr x, Wanted wanted) {
         // This is cheating, but the best we can do for now.
         // We make a FJavaString and push it on the stack.
         debug("forStringLiteral ", x);
@@ -5700,9 +5635,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         addLineNumberInfo(x);
         mv.visitMethodInsn(INVOKESTATIC, NamingCzar.internalFortressJavaString, NamingCzar.make,
                            Naming.makeMethodDesc(NamingCzar.descString, NamingCzar.descFortressJavaString));
+        return own(x);
     }
 
-    public void forSubscriptExpr(SubscriptExpr x) {
+    private Left forSubscriptExpr(SubscriptExpr x, Wanted wanted) {
         // TODO: FIX!!  Only works for string subscripting.  Why does this
         // AST node still exist at all at this point in compilation??
         // It ought to be turned into a MethodInvocation.
@@ -5728,11 +5664,11 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
               " varRef = ", NamingCzar.idOrOpToString(id));
 
         
-         var.accept(this);
+         compile(var, Wanted.ANY);
 
          for (Expr e : subs) {
-             debug("calling accept on ", e);
-             e.accept(this);
+             debug("calling compile on ", e);
+             compile(e, Wanted.ANY);
          }
          addLineNumberInfo(x);
 
@@ -5760,6 +5696,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                                 args + "Lcom/sun/fortress/compiler/runtimeValues/FZZ32;");
 
          else throw new CompilerError("Unknow Vector type: " + vcg.fortressType);
+         return own(x);
     }
 
     public void forTraitDecl(TraitDecl x) {
@@ -6756,14 +6693,13 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                                            boolean isMutable) {
         final CodeGen cg = this;
         generateVarDeclInnerClass(x, classFile, ty, isMutable,
-                                  new Runnable() { public void run() { cg.pushFor(exp, ty); } });
+                                  new Runnable() { public void run() { cg.compile(exp, Wanted.at(ty)); } });
     }
 
     /** Supposed to be called with nested codegen context.  pushValue emits
      *  the code that leaves the variable's value on the stack. */
     private void generateVarDeclInnerClass(VarDecl x, String classFile, Type ty,
                                            boolean isMutable, Runnable pushValue) {
-        String tyName = NamingCzar.jvmTypeDesc(ty, thisApi(), Flatten.Role.CLASS);
         // A mutable variable's singleton field holds a MutableFValue cell and
         // the value lives in the cell, so the field is written only here in
         // <clinit> and stays final (VarCodeGen.MutableStaticBinding).
@@ -6780,10 +6716,6 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         mv = cw.visitCGMethod(ACC_STATIC,
                             "<clinit>", Naming.voidToVoid, null, null);
         pushValue.run();
-        // Might condition cast-to on inequality of static types
-        if (InstantiatingClassloader.isTupleOrArrow(tyName)) {
-            InstantiatingClassloader.generalizedCastTo(mv, tyName);
-        }
         if (isMutable) {
             mv.visitMethodInsn(INVOKESTATIC,
                                NamingCzar.internalFortressMutableFValue,
@@ -6855,7 +6787,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         List<Type> declared = new ArrayList<Type>();
         for (int i = 0; i < lhs.size(); i++)
             declared.add((Type) lhs.get(i).getIdType().unwrap(((TupleType) oty.unwrap()).getElements().get(i)));
-        TupleType tupleTy = (TupleType) madeAt(exp, NodeFactory.makeTupleType(NodeUtil.getSpan(v), declared));
+        TupleType tupleTy = NodeFactory.makeTupleType(NodeUtil.getSpan(v), declared);
         final String holderClass = tupleVarDeclHolderClass(v);
         if (holderClass == null) {
             debug("VarDecl ", v, " binds no name.");
@@ -6870,8 +6802,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             LValue lv = lhs.get(i);
             if (isWildcard(lv)) continue;
             Id var = lv.getName();
-            Type ty = (Type)lv.getIdType().unwrap();
+            final Type ty = (Type)lv.getIdType().unwrap();
             String classFile = NamingCzar.jvmClassForToplevelDecl(var, packageAndClassName);
+            final Type elementType = tupleTy.getElements().get(i);
             final String getter = InstantiatingClassloader.TUPLE_TYPED_ELT_PFX + (Naming.TUPLE_ORIGIN + i);
             final String getterDesc = "()" + Naming.internalToDesc(elementTypeDescs[i]);
             final CodeGen cg = new CodeGen(this);
@@ -6880,6 +6813,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                     cg.mv.visitFieldInsn(GETSTATIC, holderClass,
                                          NamingCzar.SINGLETON_FIELD_NAME, holderDesc);
                     cg.mv.visitMethodInsn(INVOKEINTERFACE, tupleDesc, getter, getterDesc);
+                    cg.convert(Left.at(elementType), Wanted.at(ty));
                 }
             });
         }
@@ -6906,7 +6840,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         addStaticVar(
             lv.isMutable()
                 ? new VarCodeGen.MutableStaticBinding(var, ty, classFile,
-                                                      NamingCzar.SINGLETON_FIELD_NAME, thisApi())
+                                                      NamingCzar.SINGLETON_FIELD_NAME)
                 : new VarCodeGen.StaticBinding(var, ty, classFile,
                                                NamingCzar.SINGLETON_FIELD_NAME,
                                                NamingCzar.jvmTypeDesc(ty, thisApi(), Flatten.Role.FIELD)));
@@ -6941,7 +6875,42 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             ((TraitType) ot.unwrap()).getArgs().isEmpty();
     }
 
-    public void forVarRef(VarRef v) {
+    /* The top-level variable or object of an api that v, a read of it or the left side of an
+       assignment to it, names, brought into scope at its first use. */
+    private VarCodeGen importedVar(VarRef v) {
+        debug("fresh import ", v);
+        Id id = v.getVarId();
+        List<StaticArg> lsargs = v.getStaticArgs();
+        VarCodeGen vcg;
+        Type ty = NodeUtil.getExprType(v).unwrap();
+        ty = typeAnalyzer.normalize(ty);
+        /* A built-in number object is no singleton (forObjectDeclPrePass): its class has
+           no field that holds a sole value, so its name is not compiled as a value. */
+        if (ty instanceof TraitType && NamingCzar.payloadObjectClass(ty, thisApi()) != null &&
+            ((TraitType) ty).getName().getText().equals(id.getText()))
+            throw sayWhat(v, "Can't compile the number type " + id.getText() + " as a value yet");
+        /* TODO if ty is an intersection type,
+         * need to be sure it really is normalized.
+         * Because of bugs in static analysis, it is not.
+         * For now, defer normalization till run time.
+         */
+        /* The field that the declaring component writes, a tuple boxed in it
+           (generateVarDeclInnerClass). */
+        String tyDesc = NamingCzar.jvmTypeDesc(ty, thisApi(), Flatten.Role.FIELD);
+        String className = NamingCzar.jvmClassForToplevelDecl(id, packageAndClassName);
+        if (importedVarIsMutable(id)) {
+            vcg = new VarCodeGen.MutableStaticBinding(id, ty, className,
+                                                      NamingCzar.SINGLETON_FIELD_NAME);
+        } else {
+            vcg = new VarCodeGen.StaticBinding(id, lsargs, ty,
+                                               className,
+                                               NamingCzar.SINGLETON_FIELD_NAME, tyDesc);
+        }
+        addStaticVar(vcg);
+        return vcg;
+    }
+
+    private Left forVarRef(VarRef v, Wanted wanted) {
         List<StaticArg> lsargs = v.getStaticArgs();
         Id id = v.getVarId();
         VarCodeGen vcg = getLocalVarOrNull(id, lsargs);
@@ -6954,47 +6923,19 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                     CompiledName.spell("", Collections.singletonList(id.getText())));
             mv.visitMethodInsn(INVOKESTATIC, Naming.magicInterpClass, loadNat,
                     "()" + NamingCzar.descFortressZZ32);
-            return;
+            return own(v);
         }
-        if (vcg == null) {
-            debug("forVarRef fresh import ", v);
-            Type ty = NodeUtil.getExprType(v).unwrap();
-            ty = typeAnalyzer.normalize(ty);
-            /* A built-in number object is no singleton (forObjectDeclPrePass): its class has
-               no field that holds a sole value, so its name is not compiled as a value. */
-            if (ty instanceof TraitType && NamingCzar.payloadObjectClass(ty, thisApi()) != null &&
-                ((TraitType) ty).getName().getText().equals(id.getText()))
-                throw sayWhat(v, "Can't compile the number type " + id.getText() + " as a value yet");
-            /* TODO if ty is an intersection type,
-             * need to be sure it really is normalized.
-             * Because of bugs in static analysis, it is not.
-             * For now, defer normalization till run time.
-             */
-            /* The field that the declaring component writes, a tuple boxed in it
-               (generateVarDeclInnerClass). */
-            String tyDesc = NamingCzar.jvmTypeDesc(ty, thisApi(), Flatten.Role.FIELD);
-            String className = NamingCzar.jvmClassForToplevelDecl(id, packageAndClassName);
-            if (importedVarIsMutable(id)) {
-                vcg = new VarCodeGen.MutableStaticBinding(id, ty, className,
-                                                          NamingCzar.SINGLETON_FIELD_NAME, thisApi());
-            } else {
-                vcg = new VarCodeGen.StaticBinding(id, lsargs, ty,
-                                                   className,
-                                                   NamingCzar.SINGLETON_FIELD_NAME, tyDesc);
-            }
-            addStaticVar(vcg);
-
-
-        }
+        if (vcg == null) vcg = importedVar(v);
         addLineNumberInfo(v);
         debug("forVarRef ", v , " Value = ", vcg);
         String static_args = NamingCzar.instantiatedGenericDecoration(lsargs, thisApi());
-        vcg.pushValue(mv, static_args);
-        convertNumber(v, vcg);
+        Left value = vcg.pushValue(mv, static_args);
+        return convertNumber(v, vcg) ? own(v) : value;
     }
 
-    private void pushVoid() {
+    private Left pushVoid() {
         pushVoid(mv);
+        return Left.at(NodeFactory.makeVoidType(NodeFactory.internalSpan));
     }
 
     /* The same, in the method that m writes. */
@@ -7003,13 +6944,13 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                            Naming.makeMethodDesc("", NamingCzar.descFortressVoid));
     }
 
-    public void forVoidLiteralExpr(VoidLiteralExpr x) {
+    private Left forVoidLiteralExpr(VoidLiteralExpr x, Wanted wanted) {
         debug("forVoidLiteral ", x);
         addLineNumberInfo(x);
-        pushVoid();
+        return pushVoid();
     }
     
-    public void forWhile(While x) {
+    private Left forWhile(While x, Wanted wanted) {
         GeneratorClause testExpr = x.getTestExpr();
         Do body = x.getBody();
 
@@ -7020,18 +6961,17 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         // start, if it's not, jump to done.
         mv.visitLabel(start);
         
-        testExpr.getInit().accept(this);
+        compile(testExpr.getInit(), Wanted.at(exprType(testExpr.getInit())));
         mv.visitMethodInsn(INVOKEVIRTUAL,
                            NamingCzar.internalFortressBoolean, "getValue",
                            Naming.makeMethodDesc("", NamingCzar.descBoolean));
         mv.visitJumpInsn(IFEQ, done);
 
-        body.accept(this);
-        mv.visitInsn(POP);
+        compile(body, Wanted.NOTHING);
         mv.visitJumpInsn(GOTO, start);
         
         mv.visitLabel(done);
-        pushVoid();
+        return pushVoid();
     }
     
     /*
@@ -7071,10 +7011,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     private static final String ASSUMPTION_GENERIC_METHOD =
         "Can't compile a type assumption at the receiver of a generic method yet";
 
-    public void forAsIfExpr(AsIfExpr x) {
-        Expr e = x.getExpr();
-        e.accept(this);
-        conditionallyCastParameter(e, x.getAnnType());
+    private Left forAsIfExpr(AsIfExpr x, Wanted wanted) {
+        return compile(x.getExpr(), Wanted.at(x.getAnnType()));
     }
 
     private static List<Expr> callArgList(Expr arg) {
@@ -7185,8 +7123,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> m : methodsNamed(t, method, Naming.NO_SELF))
             if (hasBodyInItsTrait(m._1(), m._3())) hasBody = true;
         if (!hasBody) return false;
-        obj.accept(this);
-        evalArguments(x, Collections.singletonList(x.getArg()), Taken.at(domain_type));
+        above(compile(obj, Wanted.ANY),
+              () -> evalArguments(x, Collections.singletonList(x.getArg()), Taken.at(domain_type)));
         return emitBodyGivenBy(x, t, method, Naming.NO_SELF, callParams);
     }
 
@@ -7326,7 +7264,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             throw sayWhat(x, "Can't compile a type assumption at a call of an overloaded generic function yet");
     }
 
-    public void forMethodInvocation(MethodInvocation x) {
+    private Left forMethodInvocation(MethodInvocation x, Wanted wanted) {
         debug("forMethodInvocation ", x,
               " obj = ", x.getObj(),
               " method = ", x.getMethod(),
@@ -7358,23 +7296,18 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         Type receiverType = exprType(obj);
         receiverType = sanitizePossibleStupidIntersectionType(receiverType);
         /* An intersection that none of its conjuncts lies below: the call goes to the
-           method's owner among the conjuncts, and the receiver is cast to it. */
-        TraitType receiverCast = null;
-        if (receiverType instanceof IntersectionType) {
-            receiverCast = intersectionMethodOwner(x, (IntersectionType) receiverType, method, chosen);
-            receiverType = receiverCast;
-        }
+           method's owner among the conjuncts. */
+        if (receiverType instanceof IntersectionType)
+            receiverType = intersectionMethodOwner(x, (IntersectionType) receiverType, method, chosen);
         /* A type variable: the call goes to the method's owner among the variable's
-           bounds, and the receiver is cast to it.  Where only a trait that names a
+           bounds.  Where only a trait that names a
            where-clause variable has the method, no class has the owner's name: the call goes
-           to the variable's own class, which inherits the method, and nothing is cast. */
+           to the variable's own class, which inherits the method. */
         VarType receiverVariable = null;
         if (receiverType instanceof VarType) {
             TraitType owner = typeVariableMethodOwner(x, (VarType) receiverType, method, chosen);
             if (namesWhereVariable(owner))
                 receiverVariable = (VarType) receiverType;
-            else
-                receiverCast = owner;
             receiverType = owner;
         }
 //        if (!(receiverType instanceof TraitType)) {
@@ -7452,16 +7385,16 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                     NamingCzar.genericMethodName(method, (ArrowType) overloading_schema, thisApi()));
 
             // Evaluate the object
-            obj.accept(this);
-            castReceiver(receiverCast, receiverType);
+            Left receiver = compileReceiver(obj, receiverType);
             
             String castToArrowType = emitFindGenericMethodClosure(
                     methodName, receiverType, prepended_domain, range_type,
                     string_sargs, anySymbolic);
 
-            // evaluate args
-            evalArguments(x, Collections.singletonList(arg),
-                          one_parameter ? Taken.whole(domain_type) : Taken.at(domain_type));
+            // evaluate args, above the closure and the receiver
+            Taken declared = one_parameter ? Taken.whole(domain_type) : Taken.at(domain_type);
+            above(Left.at(null), () -> above(receiver, () ->
+                evalArguments(x, Collections.singletonList(arg), declared)));
             
             String sig = NamingCzar.jvmSignatureFor(prepended_domain, range_type, thisApi());
 
@@ -7476,14 +7409,13 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 methodIsOverloaded((TraitType) receiverType, method, Naming.NO_SELF))
                 throw sayWhat(x, ASSUMPTION_PARTIAL_CALL); // the receiver dispatches too
             // put object on stack
-            obj.accept(this);
-            if (receiverVariable == null) castReceiver(receiverCast, receiverType);
+            Left receiver = compileReceiver(obj, receiverVariable == null ? receiverType : receiverVariable);
             /* put args on stack: a method over a type parameter that the receiver's type
                makes a tuple type takes the tuple as one value (paramTypeAtInstance) */
             boolean whole = receiverType instanceof TraitType &&
                 callTakesTupleBoxed((TraitType) receiverType, method, domain_type);
-            Taken left = evalArguments(x, Collections.singletonList(arg),
-                                       whole ? Taken.whole(domain_type) : Taken.at(domain_type));
+            Taken declared = whole ? Taken.whole(domain_type) : Taken.at(domain_type);
+            Taken left = above(receiver, () -> evalArguments(x, Collections.singletonList(arg), declared));
             if (receiverVariable == null)
                 methodCall(method, (TraitType)receiverType, left.domain, range_type);
             else
@@ -7493,7 +7425,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                         NamingCzar.jvmTypeDesc(receiverVariable, thisApi(), Flatten.Role.CLASS),
                         method.getText(), NamingCzar.jvmSignatureFor(left.domain, range_type, thisApi()));
         }
-
+        return answered(range_type);
     }
 
 
@@ -7521,7 +7453,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
     /*
      * Whether the generic method that a dotted call names, with nsargs static arguments, at the
-     * tuple domain_type, declares one parameter: a generic declaration of the name that the
+     * tuple domain_type or at (), declares one parameter: a generic declaration of the name that the
      * receiver's type holds with nsargs static parameters declares one, and none declares a
      * parameter for each of the tuple's elements, which is no parameter where domain_type is
      * ().  A declaration of another number of parameters cannot take the call.
@@ -7710,15 +7642,14 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         return a.getApiName().unwrap().getText().equals(b.getApiName().unwrap().getText());
     }
 
-    /* Casts the receiver on the stack to the class whose method the call names (methodCall):
-       a payload object's class, where receiverType, the owner that intersectionMethodOwner
-       found or the receiver's own type, is a payload object's; else that owner, if any. */
-    private void castReceiver(TraitType owner, Type receiverType) {
-        String payloadObject = NamingCzar.payloadObjectClass(receiverType, thisApi());
-        if (payloadObject != null)
+    /* The receiver obj of a call that names a method of the type owner (methodCall), as that
+       method's class: a payload object's, where owner is a payload object's type. */
+    private Left compileReceiver(Expr obj, Type owner) {
+        Left held = compile(obj, Wanted.at(owner));
+        String payloadObject = NamingCzar.payloadObjectClass(owner, thisApi());
+        if (payloadObject != null && held != Left.NEVER)
             mv.visitTypeInsn(CHECKCAST, payloadObject);
-        else if (owner != null)
-            InstantiatingClassloader.generalizedCastTo(mv, NamingCzar.jvmTypeDesc(owner, thisApi(), Flatten.Role.CAST_TARGET));
+        return held;
     }
 
 
@@ -7828,8 +7759,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         if (at.types.isEmpty()) {
             for (Expr arg : args) {
                 if (arg instanceof VoidLiteralExpr) continue;
-                arg.accept(this);
-                mv.visitInsn(POP);
+                compile(arg, Wanted.NOTHING);
             }
         } else if (args.size() == at.types.size()) {
             evalBeside(args, at.types, pa.worthParallelizing(beside), STAYS);
@@ -7849,10 +7779,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      */
     private void evalApart(Expr arg, TupleType tuple, List<Type> taken) {
         Type own = exprType(arg);
-        TupleType held = tuple;
-        arg.accept(this);
-        if (NamingCzar.spreadsTuple(own, Flatten.Role.PARAMETERS)) held = (TupleType) own;
-        else conditionallyCastParameter(arg, tuple);
+        TupleType held = NamingCzar.spreadsTuple(own, Flatten.Role.PARAMETERS) ? (TupleType) own : tuple;
+        compile(arg, Wanted.at(held));
         String owner = NamingCzar.jvmTypeDesc(held, thisApi(), Flatten.Role.CLASS);
         int l = held.getElements().size();
         for (int i = 0; i < l; i++) {
@@ -7861,8 +7789,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             if (!last) mv.visitInsn(DUP);
             mv.visitMethodInsn(INVOKEINTERFACE, owner, InstantiatingClassloader.TUPLE_TYPED_ELT_PFX + (i + Naming.TUPLE_ORIGIN),
                                "()" + NamingCzar.jvmTypeDesc(t, thisApi(), Flatten.Role.RESULT));
-            conditionallyCastParameter((Expr) null, t); // can't quite figure out what the type is here.
-            castTupleElement(t, taken.get(i));
+            convert(Left.at(t), Wanted.at(taken.get(i)));
             if (!last) mv.visitInsn(SWAP);
         }
     }
@@ -7875,8 +7802,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         Span span = NodeUtil.getSpan(x);
         Type t = NodeFactory.makeTupleType(span, types);
         TupleExpr tuple = ExprFactory.makeTupleExpr(span, false, Option.<Type>some(t), operands);
-        pushTuple(tuple, x, taken);
-        castFor(tuple, taken);
+        convert(pushTuple(tuple, x, taken), Wanted.at(taken));
     }
 
     private void refuseSpreadAndKeywords(TupleExpr x) {
@@ -8016,124 +7942,6 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             mv.visitMethodInsn(INVOKEINTERFACE, owner, WellKnownNames.arrayPutter, initSig);
             mv.visitInsn(POP);
         }
-    }
-
-    /*
-     * The checker reads self, in a trait whose comprises clause lists types
-     * and in a trait with a self-type parameter, as also a value of those
-     * types (traits.tex, section "Trait Declarations"), so self, or a value
-     * that has its type, may stand where such a type is declared.  So may a
-     * typecase clause's name at each of the types whose intersection it has
-     * (typecase.tex, section "Typecase Expressions").  The JVM's verifier knows
-     * only the one type at which the value is held, so the value on the stack is
-     * cast to the declared type.
-     */
-    private void castToTypeBelow(Expr expr, Type declared) {
-        // A declaration's self parameter, at a listed type's own declaration
-        // that the call takes, is that type.
-        if (declared instanceof TraitSelfType && ((TraitSelfType) declared).getComprised().isEmpty())
-            declared = ((TraitSelfType) declared).getNamed();
-        if (!(declared instanceof TraitType || declared instanceof VarType)) return;
-        Option<Type> ot = expr.getInfo().getExprType();
-        if (ot.isNone() || !heldAboveDeclared(ot.unwrap(), declared)) return;
-        String cast_to = NamingCzar.jvmTypeDesc(declared, thisApi(), Flatten.Role.CAST_TARGET);
-        InstantiatingClassloader.generalizedCastTo(mv, cast_to);
-    }
-
-    /*
-     * Whether a value of the type t, which the checker found below declared, can be held at a
-     * type that the JVM's verifier does not take at declared: self, where declared is a strict
-     * subtype of self's trait; an intersection that holds self so, or of which no type lies
-     * below the others, where declared is no interface, at which alone the verifier takes any
-     * value.
-     * A trait that lists a type at a where-clause variable gets no cast: there the checker's
-     * type names a variable of its own, which no class has.
-     */
-    private boolean heldAboveDeclared(Type t, Type declared) {
-        if (t instanceof IntersectionType) {
-            for (Type e : ((IntersectionType) t).getElements())
-                if (e instanceof TraitSelfType && heldAboveDeclared(e, declared)) return true;
-            return sanitizePossibleStupidIntersectionType(t) instanceof IntersectionType &&
-                !namesOpenedSize(declared) && !isInterface(declared);
-        }
-        if (!(t instanceof TraitSelfType)) return false;
-        TraitSelfType self_t = (TraitSelfType) t;
-        Type apparent = self_t.getNamed();
-        if (self_t.getComprised().isEmpty() || !(apparent instanceof TraitType)) return false;
-        if (typeAnalyzer.opensSizes(apparent)) return false;
-        return !typeAnalyzer.lteq(apparent, declared) && typeAnalyzer.lteq(declared, apparent);
-    }
-
-    /* Whether t is a trait that the JVM knows as an interface, not as a class written by hand. */
-    private boolean isInterface(Type t) {
-        return t instanceof TraitType &&
-            typeAnalyzer.typeCons(((TraitType) t).getName()).ast() instanceof TraitDecl &&
-            !NamingCzar.typeIsFortressSpecialType(
-                NamingCzar.jvmTypeDesc(t, thisApi(), Flatten.Role.CAST_TARGET));
-    }
-
-    private void conditionallyCastParameter(Expr expr, Type domain_type) {
-        conditionallyCastParameter(expr == null ?
-                Null.<Type>make() : expr.getInfo().getExprType(),
-                domain_type);
-    }
-        /**
-     * @param domain_type
-     */
-    private void conditionallyCastParameter(Option<Type> apparent_type, Type domain_type) {
-        if (domain_type instanceof ArrowType) {
-            // insert cast
-            String cast_to = NamingCzar.jvmTypeDesc(domain_type, thisApi(), Flatten.Role.CAST_TARGET);
-            InstantiatingClassloader.generalizedCastTo(mv, cast_to);
-        } else if ((domain_type instanceof TupleType) && ((TupleType)domain_type).getElements().size() > 0) {
-            // insert cast
-            String cast_to = NamingCzar.jvmTypeDesc(domain_type, thisApi(), Flatten.Role.CAST_TARGET);
-            InstantiatingClassloader.generalizedCastTo(mv, cast_to);
-        } else if ((domain_type instanceof VarType) &&
-                ((VarType)domain_type).getName().getText().equals(Naming.UP_INDEX)) {
-            // insert cast
-            String cast_to = NamingCzar.jvmTypeDesc(domain_type, thisApi(), Flatten.Role.CAST_TARGET);
-            InstantiatingClassloader.generalizedCastTo(mv, cast_to);
-        } else if (apparent_type.isNone() ||
-                /* This will insert unnecessary casts, but the JIT should remove them
-                 * It might be worthwhile to do a simple walk of supertraits of the
-                 * apparent_type to see if the subtyping is a trivial instance of
-                 * will-work-in-Java.
-                 */
-                0 != NodeComparator.compare(apparent_type.unwrap(), domain_type)) {
-            String cast_to = NamingCzar.jvmTypeDesc(domain_type, thisApi(), Flatten.Role.CAST_TARGET);
-            InstantiatingClassloader.generalizedCastTo(mv, cast_to);
-        }
-    }
-
-    /* Casts the value of the body of a function or a label, or of an arm of a conditional or a
-       try, on the stack at the type of e, to the type declared for it, or of the whole expression. */
-    private void castResult(Expr e, Type declared) {
-        castToTypeBelow(e, declared);
-        Option<Type> t = e.getInfo().getExprType();
-        if (t.isSome()) castTupleElement(t.unwrap(), declared);
-    }
-
-    /* Casts an element of a tuple, on the stack at the type from, to the type of the name of a
-       tuple binding or the parameter that takes it, where that is another arrow or tuple type. */
-    private void castTupleElement(Type from, Type to) {
-        if (needsCastTo(to, thisApi(), from, thisApi()))
-            conditionallyCastParameter(Wrapper.make(from), to);
-    }
-
-    /*
-     * Whether a value of the type from has to be cast to stand where the type to is declared,
-     * since that is an arrow or a tuple type of another class: a function and a tuple implement
-     * the interface of their own type alone.  No value is of the class of a type that names a
-     * numeral's own type.  Each type is read in its own component or api.
-     */
-    public static boolean needsCastTo(Type to, APIName toApi, Type from, APIName fromApi) {
-        if (!(to instanceof ArrowType || to instanceof TupleType) || NodeUtil.isVoidType(to) ||
-            from instanceof BottomType || mentionsNumeralType(to))
-            return false;
-        return !(from instanceof ArrowType || from instanceof TupleType) ||
-            !NamingCzar.jvmTypeDesc(to, toApi, Flatten.Role.CAST_TARGET).equals(
-                 NamingCzar.jvmTypeDesc(from, fromApi, Flatten.Role.CAST_TARGET));
     }
 
     private void generateHigherOrderCall(Type t) {
@@ -8317,7 +8125,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             mv.visitJumpInsn(IFNONNULL, done);
             emittingNumeralSite = app;
             if (whole == app) emitNumeralCoercionCall(app);
-            else whole.accept(this);
+            else compile(whole, Wanted.ANY);
             mv.visitFieldInsn(PUTSTATIC, owner, field, desc);
             mv.visitLabel(done);
             mv.visitFieldInsn(GETSTATIC, owner, field, desc);
@@ -8368,7 +8176,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             emittingNumeralSite = site.app;
             try {
                 if (site.whole == site.app) emitNumeralCoercionCall(site.app);
-                else site.whole.accept(this);
+                else compile(site.whole, Wanted.ANY);
             } finally {
                 emittingNumeralSite = saved;
             }
@@ -8396,18 +8204,6 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         return found[0];
     }
 
-    /** Whether the type names a numeral's own type anywhere, NaturalNumeral or RadixPointNumeral. */
-    private static boolean mentionsNumeralType(Type t) {
-        final boolean[] found = { false };
-        t.accept(new com.sun.fortress.nodes.NodeDepthFirstVisitor_void() {
-            @Override public void forTraitType(TraitType v) {
-                if (com.sun.fortress.compiler.Types.isNumeralType(v)) found[0] = true;
-                else super.forTraitType(v);
-            }
-        });
-        return found[0];
-    }
-
     /** The name of the method of a numeral coercion over a natural numeral's or a radix-point numeral's numbers. */
     static String numeralMethodName(String coercion, boolean radixPoint) {
         return coercion + (radixPoint ? "№point" : "№natural");
@@ -8418,7 +8214,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         return com.sun.fortress.scala_src.typechecker.staticenv.KindEnv$.MODULE$.exactValueType();
     }
 
-    private static Type withoutSelfType(Type t) {
+    static Type withoutSelfType(Type t) {
         return t instanceof TraitSelfType ? ((TraitSelfType) t).getNamed() : t;
     }
 
@@ -8448,15 +8244,15 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * library, converted into that type from the ZZ on the stack (literals.tex,
      * "Literals").
      */
-    private void convertNumber(VarRef v, VarCodeGen vcg) {
+    private boolean convertNumber(VarRef v, VarCodeGen vcg) {
         if (!(vcg.fortressType instanceof TraitType) || !((TraitType) vcg.fortressType).getName().getText().equals("ZZ"))
-            return;
+            return false;
         Option<Type> et = v.getInfo().getExprType();
-        if (et.isNone()) return;
+        if (et.isNone()) return false;
         Type t = withoutSelfType(et.unwrap());
-        if (!(t instanceof TraitType) || NamingCzar.payloadObjectClass(t, thisApi()) == null) return;
+        if (!(t instanceof TraitType) || NamingCzar.payloadObjectClass(t, thisApi()) == null) return false;
         String[] conversion = NUMBER_CONVERSIONS.get(((TraitType) t).getName().getText());
-        if (conversion == null) return;
+        if (conversion == null) return false;
         String payload = conversion[1];
         String method = conversion[0];
         String desc = NamingCzar.jvmTypeDesc(t, thisApi(), Flatten.Role.RESULT);
@@ -8464,6 +8260,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         mv.visitMethodInsn(INVOKEVIRTUAL, "com/sun/fortress/compiler/runtimeValues/FZZ", method, "()" + payload);
         mv.visitMethodInsn(INVOKESTATIC, desc.substring(1, desc.length() - 1), NamingCzar.make,
                            Naming.makeMethodDesc(payload, desc));
+        return true;
     }
 
     /**
@@ -8512,11 +8309,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * constants, with the coercion type's own static arguments; the call of a
      * coercion that is not generic over the numbers stays as it is.
      */
-    private void emitNumeralCoercionCall(_RewriteFnApp app) {
-        if (!isNumeralCoercionCall(app)) {
-            emitFnApp(app);
-            return;
-        }
+    private Left emitNumeralCoercionCall(_RewriteFnApp app) {
+        if (!isNumeralCoercionCall(app)) return emitFnApp(app);
         FnRef ref = (FnRef) app.getFunction();
         boolean point = app.getArgument() instanceof FloatLiteralExpr;
         int k = point ? 4 : 3;
@@ -8553,7 +8347,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                                         Collections.<com.sun.fortress.nodes.Overloading>emptyList(),
                                         Collections.<com.sun.fortress.nodes.Overloading>emptyList(),
                                         Option.<Type>some(arrow), schema);
-        emitFnApp(ExprFactory.make_RewriteFnApp(span, m, tuple));
+        return emitFnApp(ExprFactory.make_RewriteFnApp(span, m, tuple));
     }
 
     /**
@@ -8575,28 +8369,25 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         return true;
     }
 
-    public void for_RewriteFnApp(_RewriteFnApp x) {
+    private Left for_RewriteFnApp(_RewriteFnApp x, Wanted wanted) {
         debug("for_RewriteFnApp ", x,
                      " args = ", x.getArgument(), " function = ", x.getFunction(),
               " function class = ", x.getFunction());
         if (x == emittingNumeralSite) {
-            emitNumeralCoercionCall(x);
-            return;
+            return emitNumeralCoercionCall(x);
         }
         String siteDesc = numeralCoercionSiteDesc(x);
         if (siteDesc != null) {
-            if (emitFoldedNumeral(x, siteDesc)) return;
-            numeralSite(x, x, siteDesc);
-            return;
+            if (!emitFoldedNumeral(x, siteDesc)) numeralSite(x, x, siteDesc);
+            return own(x);
         }
         if (isNumeralCoercionCall(x)) {
             // A place whose value depends on a type variable: one value for each instance.
             if (genericNumeralPlace(x, x, ((ArrowType) ((FnRef) x.getFunction()).getInfo().getExprType().unwrap()).getRange()))
-                return;
-            emitNumeralCoercionCall(x);
-            return;
+                return own(x);
+            return emitNumeralCoercionCall(x);
         }
-        emitFnApp(x);
+        return emitFnApp(x);
     }
 
     /*
@@ -8610,28 +8401,28 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * size's read off the argument whose parameter type is a trait at it, and each other's
      * pushed as rttiOfStaticArg pushes it.  The arguments are evaluated, and the answer is
      * cast, at their types with a type that names an opened size written at its nearest
-     * supertype that names none (supertypeNamingNoOpenedSize).  False, having emitted
+     * supertype that names none (supertypeNamingNoOpenedSize).  Null, having emitted
      * nothing, where no static argument is an opened size, or where the call has a form
      * that this does not take: an opened size inside a type argument, an opened size that no
      * argument's type carries as a static argument, a static argument that is a bool, an
      * opr or a size expression, or a varargs parameter.
      */
-    private boolean openedSizeCall(_RewriteFnApp x, FnRef fn, Expr arg) {
+    private Left openedSizeCall(_RewriteFnApp x, FnRef fn, Expr arg) {
         List<StaticArg> sargs = fn.getStaticArgs();
-        if (sargs.isEmpty() || localFunctionOrNull(fn) != null) return false;
+        if (sargs.isEmpty() || localFunctionOrNull(fn) != null) return null;
         boolean anyOpened = false;
         for (StaticArg sa : sargs) {
             if (sa instanceof IntArg && Formula.isOpenedSize(((IntArg) sa).getIntVal())) anyOpened = true;
-            else if (namesOpenedSize(sa)) return false;
+            else if (namesOpenedSize(sa)) return null;
         }
-        if (!anyOpened || fn.getOverloadingSchema().isNone()) return false;
+        if (!anyOpened || fn.getOverloadingSchema().isNone()) return null;
         ArrowType arrow = (ArrowType) fn.getInfo().getExprType().unwrap();
         Type domain_type = arrow.getDomain();
-        if (domain_type instanceof TupleType && ((TupleType) domain_type).getVarargs().isSome()) return false;
+        if (domain_type instanceof TupleType && ((TupleType) domain_type).getVarargs().isSome()) return null;
         List<Type> dts = (domain_type instanceof TupleType) ? ((TupleType) domain_type).getElements()
                                                              : Useful.list(domain_type);
         int m = dts.size();
-        if (m < 1) return false;
+        if (m < 1) return null;
         /* The argument that carries each opened size, and the place of the size among the static
            arguments of its type. */
         int[] carrier = new int[sargs.size()];
@@ -8655,13 +8446,13 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                             break;
                         }
                 }
-                if (carrier[k] < 0) return false;
+                if (carrier[k] < 0) return null;
             } else if (!(sa instanceof TypeArg) &&
                        !(sa instanceof IntArg && (((IntArg) sa).getIntVal() instanceof IntBase ||
                                                   ((IntArg) sa).getIntVal() instanceof IntRef))) {
-                return false;
+                return null;
             } else if (sa instanceof TypeArg && !rttiOfStaticArg(null, sa)) {
-                return false;
+                return null;
             }
         }
 
@@ -8732,9 +8523,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 InstantiatingClassloader.jvmSignatureForNTypes(m, NamingCzar.internalObject,
                         Naming.internalToDesc(NamingCzar.internalObject)));
         Type answer = supertypeNamingNoOpenedSize(arrow.getRange());
-        if (answer != null)
-            InstantiatingClassloader.generalizedCastTo(mv, NamingCzar.jvmTypeDesc(answer, thisApi(), Flatten.Role.CAST_TARGET));
-        return true;
+        return convert(Left.at(null), Wanted.at(answer));
     }
 
     /*
@@ -8796,7 +8585,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     }
 
     /* Whether the node n names a size that the checker opened (Formula.isOpenedSize). */
-    private static boolean namesOpenedSize(Node n) {
+    static boolean namesOpenedSize(Node n) {
         final boolean[] found = { false };
         n.accept(new com.sun.fortress.nodes.NodeDepthFirstVisitor_void() {
             @Override public void forIntRef(IntRef r) {
@@ -8943,25 +8732,20 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * takes and gives values of the Fortress types at which an import java reads the helper.  A value that the
      * declaration gives another type of the same Java type goes through that type's transfer method.
      */
-    public void forNativeOperation(NativeOperation x) {
+    private Left forNativeOperation(NativeOperation x, Wanted wanted) {
         debug("forNativeOperation ", x);
         if (x.getHelper().isNone()) throw sayWhat(x, "No helper for " + x.getText());
         NativeHelper helper = x.getHelper().unwrap();
-        List<Expr> args = x.getArgs();
+        List<Expr> args = x.getArgs();   // the declaration's parameters: none of them clears the stack
         for (int i = 0; i < args.size(); i++) {
             NativeHelper transfer = NativeTypes.argumentTransfer(helper, i);
-            evalFor(args.get(i), transfer == null ? NativeTypes.wrapperDomain(helper, i) : transfer.getDomain().get(0));
+            compile(args.get(i), Wanted.at(transfer == null ? NativeTypes.wrapperDomain(helper, i) : transfer.getDomain().get(0)));
             if (transfer != null) callNativeWrapper(x, transfer);
         }
         callNativeWrapper(x, helper);
         NativeHelper transfer = NativeTypes.resultTransfer(helper);
         if (transfer != null) callNativeWrapper(x, transfer);
-        // Where the wrapper gives a wider type, Any at a type variable or String at a FlatString, the declaration
-        // says that the value has its type.
-        Type range = transfer == null ? NativeTypes.wrapperRange(helper) : transfer.getRange();
-        String given = NamingCzar.jvmTypeDesc(range, thisApi(), Flatten.Role.CAST_TARGET);
-        String declared = NamingCzar.jvmTypeDesc(NodeUtil.getExprType(x).unwrap(), thisApi(), Flatten.Role.CAST_TARGET);
-        if (!declared.equals(given)) InstantiatingClassloader.generalizedCastTo(mv, declared);
+        return Left.at(transfer == null ? NativeTypes.wrapperRange(helper) : transfer.getRange());
     }
 
     private void callNativeWrapper(NativeOperation x, NativeHelper helper) {
@@ -8970,7 +8754,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                            NativeTypes.wrapperSignature(helper));
     }
 
-    private void emitFnApp(_RewriteFnApp x) {
+    private Left emitFnApp(_RewriteFnApp x) {
         // This is a little weird.  If a function takes no arguments the parser gives me a void literal expr
         // however I don't want to be putting a void literal on the stack because it gets in the way.
         Expr arg = x.getArgument();
@@ -8984,27 +8768,23 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             || (fn instanceof FnRef && localFunctionOrNull((FnRef) fn) != null)
             ;
 
-        if (useClosure && fn instanceof FnRef && openedSizeCall(x, (FnRef) fn, arg))
-            return;
+        Left opened = useClosure && fn instanceof FnRef ? openedSizeCall(x, (FnRef) fn, arg) : null;
+        if (opened != null) return opened;
+        Left closure = Left.NOTHING;
         if (useClosure) {
             if (fn instanceof FunctionalRef && ((FunctionalRef) fn).getStaticArgs().size() > 0 &&
                 assumptionCount(callArgList(arg)) > 0)
                 refuseGenericAssumption((FunctionalRef) fn);
             // Higher-order call.
-            fn.accept(this); // Puts the VarRef function on the stack.
-            /* A variable that holds an overloaded function, at the arrow type of the
-               declaration that the call chooses: its closure is the overloaded function's
-               at another arrow type (pushFnRef), which the cast wraps. */
-            VarCodeGen held = fn instanceof VarRef ?
-                getLocalVarOrNull(((VarRef) fn).getVarId(), ((VarRef) fn).getStaticArgs()) : null;
-            if (held != null && held.fortressType instanceof IntersectionType)
-                conditionallyCastParameter((Expr) null, exprType(fn));
+            // Puts the function on the stack, at the arrow type of the declaration that the call
+            // chooses: the value of an overloaded name is a closure at another (pushFnRef).
+            closure = compile(fn, Wanted.at(exprType(fn)));
         }
-        Taken left = evalArguments(x, Collections.singletonList(arg), Taken.at(((ArrowType) exprType(fn)).getDomain()));
-        if (useClosure)
-            generateHigherOrderCall(exprType(fn));
-        else
-            callNamed((FunctionalRef) fn, callArgList(arg), left);
+        Taken left = above(closure, () ->
+            evalArguments(x, Collections.singletonList(arg), Taken.at(((ArrowType) exprType(fn)).getDomain())));
+        if (!useClosure) return callNamed((FunctionalRef) fn, callArgList(arg), left);
+        generateHigherOrderCall(exprType(fn));
+        return answered(((ArrowType) exprType(fn)).getRange());
     }
 
     public void for_RewriteFnOverloadDecl(_RewriteFnOverloadDecl x) {
@@ -9110,8 +8890,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         if (!rewrittenOverloadsWritten.add(nm + sig)) return;
         MethodVisitor fmv = cw.visitMethod(ACC_PUBLIC + ACC_STATIC, nm, sig, null, null);
         fmv.visitCode();
-        for (int k = 0; k < args.size(); k++)
-            fmv.visitVarInsn(ALOAD, k);
+        Slots.ofStatic(sig).loadFrom(fmv, 0);
         callAbove(fmv, calledEntry(f, Collections.<StaticArg>emptyList()), sig, f.getReturnType(), f.getA());
         fmv.visitInsn(ARETURN);
         fmv.visitMaxs(Naming.ignoredMaxsParameter, Naming.ignoredMaxsParameter);
@@ -9146,8 +8925,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         rewrittenOverloadsWritten.add(nm + callSig);
         MethodVisitor fmv = cw.visitMethod(ACC_PUBLIC + ACC_STATIC, nm, callSig, null, null);
         fmv.visitCode();
-        for (int k = 0; k < callArgs.size(); k++)
-            fmv.visitVarInsn(ALOAD, k);
+        Slots.ofStatic(callSig).loadFrom(fmv, 0);
         fmv.visitMethodInsn(INVOKESTATIC, packageAndClassName, nm, principalSig);
         if (!callSig.substring(callSig.indexOf(')')).equals(principalSig.substring(principalSig.indexOf(')'))))
             InstantiatingClassloader.generalizedCastTo(fmv, NamingCzar.jvmTypeDesc(ty.getRange(), thisApi(), Flatten.Role.CAST_TARGET));

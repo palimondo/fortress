@@ -1,0 +1,49 @@
+(* An overloaded function's and an overloaded method's result has the type of the declaration that the call's static types choose, also where the declaration that runs answers a tuple or a function of a narrower type (overloading.tex, section "Subtype Rule"). *)
+component DispatchArmNarrowerResultCompiled
+export Executable
+
+trait Shape
+  area(): ZZ32
+end
+object Square extends Shape area(): ZZ32 = 4 end
+object Circle extends Shape area(): ZZ32 = 3 end
+
+both(x: ZZ32): (ZZ32, ZZ32) = (x, x + 1)
+both(x: Any): (Any, Any) = ("a", "b")
+
+maker(x: Square): Square -> Square = fn (s: Square): Square => s
+maker(x: Shape): Square -> Shape = fn (s: Square): Shape => Circle
+
+trait Base
+  mark(x: Any): (Any, Any) = (x, "base")
+end
+object Leaf extends Base
+  mark(x: Any): (Any, Any) = (x, "leaf")
+  mark(x: ZZ32): (ZZ32, String) = (x + 1, "leaf at ZZ32")
+end
+
+text(x: ZZ32): String = "" x
+text(x: String): String = x
+text(x: Any): String = "neither"
+
+run(): () = do
+  println("REACHED")
+  one: Any = 1
+  (a, b) = both(one)
+  assert(text(a) || text(b), "12", "the narrower pair of both(ZZ32)")
+  q: Any = "q"
+  (c, d) = both(q)
+  assert(text(c) || text(d), "ab", "the pair of both(Any)")
+  s: Shape = Square
+  assert((maker(s))(Square).area(), 4, "the narrower function of maker(Square)")
+  t: Shape = Circle
+  assert((maker(t))(Square).area(), 3, "the function of maker(Shape)")
+  l: Base = Leaf
+  (e, f) = l.mark(one)
+  assert(text(e) || text(f), "2leaf at ZZ32", "the narrower pair of the method mark(ZZ32)")
+  (g, h) = l.mark(q)
+  assert(text(g) || text(h), "qleaf", "the pair of the method mark(Any)")
+  println("PASS")
+end
+
+end

@@ -269,6 +269,19 @@ public class Naming {
     public final static String COMPILER_BUILTIN = "CompilerBuiltin";
     public final static String NATIVE_PREFIX_DOT = "native.";
 
+    private static final java.util.regex.Pattern NUMERAL_TYPE =
+        java.util.regex.Pattern.compile("fortress/[^/$]*\\$(?:NaturalNumeral|RadixPointNumeral)");
+
+    /**
+     * Whether the name is of a numeral's own type, a library's NaturalNumeral or
+     * RadixPointNumeral at its static arguments.  That is a type of the checker
+     * alone: a value of it is of the class of the number type that the numeral
+     * takes.
+     */
+    public static boolean isNumeralType(CompiledName name) {
+        return name.kind() == CompiledName.Kind.INSTANCE && NUMERAL_TYPE.matcher(name.stem()).matches();
+    }
+
     public final static String APPLY_METHOD = "apply";
     public final static String APPLIED_METHOD = "the_function";
 

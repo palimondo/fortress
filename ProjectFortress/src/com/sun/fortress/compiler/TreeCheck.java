@@ -793,14 +793,7 @@ public final class TreeCheck extends NodeDepthFirstVisitor_void {
     @Override
     public void forAsIfExprOnly(AsIfExpr that) {
         same("AsIfExpr", that, typeOf(that), usable(that.getAnnType()));
-        if (!lastOfUnion(that)) below("AsIfExpr.value", that, typeOf(that.getExpr()), usable(that.getAnnType()));
-    }
-
-    /* The coercion of a value of a union type reads the value at the union's last type where it is of no other
-     * (CoercionDesugarer.desugarUnionCoercion). Every ascription of the program is asked after the type check. */
-    private boolean lastOfUnion(AsIfExpr that) {
-        Type t = typeOf(that.getExpr());
-        return stage == Stage.DESUGARED && t instanceof UnionType && ((UnionType) t).getElements().contains(that.getAnnType());
+        below("AsIfExpr.value", that, typeOf(that.getExpr()), usable(that.getAnnType()));
     }
 
     @Override public void forAtomicExprOnly(AtomicExpr that) { passed("AtomicExpr", that, typeOf(that.getExpr())); }
