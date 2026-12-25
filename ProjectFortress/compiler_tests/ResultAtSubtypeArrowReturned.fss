@@ -80,6 +80,8 @@ run(): () = do
 
   e = fn (g: Any -> ZZ32): (ZZ32 -> ZZ32) => g
   assert((e(wide))(1), 8, "a function expression's result")
+  c = fn (p: (Sq, ZZ32)): (Shape, ZZ32) => p
+  assert(name(c(Sq, 3)), "sq3", "a function expression's tuple")
   local(g: Any -> ZZ32): ZZ32 -> ZZ32 = g
   assert((local(wide))(1), 8, "a local function's result")
   localPair(p: (Sq, ZZ32)): (Shape, ZZ32) = p

@@ -1,0 +1,40 @@
+(* An overloaded function's name that is an element of a tuple expression is the declaration that the element's arrow type takes in the tuple type that receives the expression (functions.tex, section "Function Applications"; tuple-expr.tex, section "Tuple Expressions"). *)
+component OverloadedFnValueTuple
+export Executable
+
+g(x: ZZ32): ZZ32 = x + 1
+g(x: ZZ32, y: ZZ32): ZZ32 = x + y
+hh(x: ZZ32): ZZ32 = 1
+hh(x: Any): ZZ32 = 2
+
+(topf: ZZ32 -> ZZ32, topn: ZZ32) = (hh, 5)
+
+work(n: ZZ32): ZZ32 = do
+    s: ZZ32 := 0
+    for i <- seq(0#n) do s := s + i end
+    s
+  end
+
+first(p: (ZZ32 -> ZZ32, ZZ32), k: ZZ32): ZZ32 = do (f, x) = p; f(x) + k end
+inner(k: ZZ32, p: (ZZ32, (ZZ32 -> ZZ32, ZZ32)), l: ZZ32): ZZ32 = do
+    (j, q) = p
+    (f, x) = q
+    f(x) + j + k + l
+  end
+
+run(): () = do
+    n: ZZ32 = 3
+    p: (ZZ32 -> ZZ32, ZZ32) = (g, n)
+    (f, x) = p
+    assert(f(x), 4, "a variable, declarations of different numbers of parameters")
+    q: (ZZ32 -> ZZ32, ZZ32) = (hh, n)
+    (h, y) = q
+    assert(h(y), 1, "a variable, declarations of one number of parameters")
+    assert(first((g, n), 5), 9, "an argument beside another")
+    assert(first((hh, n), 5), 6, "an argument beside another, declarations of one number of parameters")
+    assert(inner(work(3), (n, (g, n)), work(4)), 16, "a tuple in a tuple beside arguments that fork")
+    assert(topf(topn), 1, "top-level variables, declarations of one number of parameters")
+    println("PASS")
+end
+
+end
