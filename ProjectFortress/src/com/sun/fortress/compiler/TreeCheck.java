@@ -107,11 +107,11 @@ public final class TreeCheck extends NodeDepthFirstVisitor_void {
         // The checker reads a type variable of a trait's where clause off a value and gives it to a generic function,
         // though no value says at run time what it is.
         "CHECKED CLOSED FnRef.argument", "DESUGARED CLOSED FnRef.argument",
-        // Misc makes the type of a tuple with a part that gives no value, and that of a typecase clause's name, and what
-        // is bound to either takes the type over.
-        "CHECKED NORMAL TupleExpr", "DESUGARED NORMAL TupleExpr",
-        "CHECKED NORMAL VarRef", "DESUGARED NORMAL VarRef",
-        "CHECKED NORMAL Block", "DESUGARED NORMAL Block"));
+        // Misc makes the type of a tuple with a part that gives no value, and that of a typecase clause's name. Whatever
+        // is bound to such a value or passes it on takes the type over, a block or a function's result as well, so the
+        // kind is that of the type (Looked.raw).
+        "CHECKED NORMAL TupleType", "DESUGARED NORMAL TupleType",
+        "CHECKED NORMAL IntersectionType", "DESUGARED NORMAL IntersectionType"));
 
     /** The kinds that a compile leaves unrefused, each as stage, rule and kind, for whoever counts. */
     public static Set<String> open() { return Collections.unmodifiableSet(OPEN); }
@@ -269,6 +269,8 @@ public final class TreeCheck extends NodeDepthFirstVisitor_void {
     /** What a type says of itself. */
     private static final class Looked {
         String unsolved, unbound, notNormal;
+        /* Where the type is not in normal form, the kind of the part that Misc is known to write so, null where it has none. */
+        String raw;
     }
 
     private Looked look(Type t) {
@@ -277,13 +279,16 @@ public final class TreeCheck extends NodeDepthFirstVisitor_void {
             l = new Looked();
             new Look(l).recur(t);
             if (l.unsolved == null && l.unbound == null) l.notNormal = notNormal(t);
+            if (l.notNormal != null) l.raw = raw(t);
             looked.put(t, l);
         }
         return l;
     }
 
     private void type(Type t) {
-        if (written(t) && bound(t)) ask(Rule.NORMAL, kindOf(owner) + part, owner, look(t).notNormal == null, () -> t + " is " + look(t).notNormal);
+        if (!written(t) || !bound(t)) return;
+        Looked l = look(t);
+        ask(Rule.NORMAL, l.raw == null ? kindOf(owner) + part : l.raw, owner, l.notNormal == null, () -> t + " is " + l.notNormal);
     }
 
     private boolean written(Type t) {
@@ -325,6 +330,23 @@ public final class TreeCheck extends NodeDepthFirstVisitor_void {
             return "without a normal form: " + e;
         }
         return alike(n, t) || alike(n, normalFunctions(t)) ? null : n.toString();
+    }
+
+    /* The type of a tuple of which a part gives no value, or the intersection of a typecase clause's type and the
+     * selector's, which a name has. An overloaded function's type is an intersection too, of arrows (normalFunctions). */
+    private String raw(Type t) {
+        String[] found = { null };
+        t.accept(new NodeDepthFirstVisitor_void() {
+            @Override
+            public void forTupleTypeOnly(TupleType that) {
+                if (that.getElements().stream().anyMatch(e -> e instanceof BottomType)) found[0] = kindOf(that);
+            }
+            @Override
+            public void forIntersectionTypeOnly(IntersectionType that) {
+                if (that.getElements().stream().noneMatch(e -> e instanceof ArrowType) && notNormal(that) != null) found[0] = kindOf(that);
+            }
+        });
+        return found[0];
     }
 
     /* The type with the declarations of each overloaded function in it reduced, if each is in normal form itself. */
