@@ -3,10 +3,10 @@
 usage: add-patch.py <shadow-src>
 
 <shadow-src> holds the shadow sources that ../desugar-codegen/shadow-patch.py wrote from
-the tracked ones; this script edits the copy of StaticChecker.java there, and writes two
-more shadows from the tracked sources (Desugarer, NodeComparator; the end of this file).
+the tracked ones; this script edits the copy of StaticChecker.java there, and writes
+one more shadow from the tracked sources (Desugarer; the end of this file).
 Run from $FORTRESS_HOME.  Nothing tracked is modified.  Every edit is inert unless its
--D switch is given (probe.all; probe.tolerant; probe.bottomCompare).
+-D switch is given (probe.all; probe.tolerant).
 
 With -Dprobe.all=true (for components only if -Dprobe.componentOnly=true too, so that a
 run over a small component does not repeat the apis' long overloading check),
@@ -207,17 +207,13 @@ io.open(p, "w", encoding="utf-8").write(t)
 print("probe.all edits written to " + p)
 
 # ------------------------------------------------------------------------------------
-# Two more shadows, copied from the tracked sources (run from $FORTRESS_HOME), for the
+# One more shadow, copied from the tracked source (run from $FORTRESS_HOME), for the
 # code-generation run of step `codegen`, which on today's tree does not get past
 # DESUGAR and OVERLOADREWRITE as it did on 2026-09-20:
 #
 #   Desugarer      under -Dprobe.tolerant, a desugaring that throws on the whole
 #                  component is applied again one top-level declaration at a time; a
 #                  declaration it throws on is printed (@@DS FAIL) and kept undesugared.
-#   NodeComparator under -Dprobe.bottomCompare, two BottomTypes compare equal instead of
-#                  throwing "subtypeCompareTo(BottomType BottomType) is not implemented!"
-#                  (NodeComparator.java:469-471); the first three comparisons print the
-#                  stack that reached them (@@NC BOTTOM).
 def copy_patch(rel, edits):
     src = os.path.join("ProjectFortress/src/com/sun/fortress", rel)
     s = io.open(src, encoding="utf-8").read()
@@ -269,24 +265,4 @@ copy_patch("compiler/Desugarer.java", [
  """            comp = probeApply(comp, "getset", n -> n.accept(desugaringVisitor));"""),
 ("""        	comp = (Component) comp.accept(typeAscriptionDesugarer);""",
  """        	comp = probeApply(comp, "ascription", n -> n.accept(typeAscriptionDesugarer));"""),
-])
-
-copy_patch("nodes_util/NodeComparator.java", [
-("""	} else if (left instanceof AnyType) {
-	    return 0;
-	} else {""",
-"""	} else if (left instanceof AnyType) {
-	    return 0;
-	} else if (left instanceof BottomType && Boolean.getBoolean("probe.bottomCompare")) {
-	    // PROBE (switch-over-distance): see add-patch.py
-	    if (probeBottomSeen++ < 3) {
-	        System.out.println("@@NC BOTTOM\\t" + NodeUtil.getSpan(left));
-	        StackTraceElement[] st = new Throwable().getStackTrace();
-	        for (int i = 0; i < Math.min(40, st.length); i++) System.out.println("@@NC BOTTOMAT\\t" + st[i]);
-	    }
-	    return 0;
-	} else {"""),
-("""    private static int subtypeCompareTo(Type left, Type right) {""",
- """    static int probeBottomSeen = 0;
-    private static int subtypeCompareTo(Type left, Type right) {"""),
 ])

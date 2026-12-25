@@ -111,8 +111,7 @@ elif ! javac -nowarn -encoding UTF-8 -cp "$CP" -d "$SCRATCH/shadow-classes" \
         "$SCRATCH/shadow-src/com/sun/fortress/compiler/phases/DesugarPhase.java" \
         "$SCRATCH/shadow-src/com/sun/fortress/compiler/phases/CodeGenerationPhase.java" \
         "$SCRATCH/shadow-src/com/sun/fortress/compiler/codegen/CodeGen.java" \
-        "$SCRATCH/shadow-src/com/sun/fortress/compiler/Desugarer.java" \
-        "$SCRATCH/shadow-src/com/sun/fortress/nodes_util/NodeComparator.java" >> "$SCRATCH/shadows.txt" 2>&1 ; then
+        "$SCRATCH/shadow-src/com/sun/fortress/compiler/Desugarer.java" >> "$SCRATCH/shadows.txt" 2>&1 ; then
     SHADOW="STALE: the shadow sources no longer compile against the tree; see $SCRATCH/shadows.txt"
 elif ! javac -nowarn -cp "$CP" -d "$SCRATCH/classes" "$D/DistanceMulti.java" >> "$SCRATCH/shadows.txt" 2>&1 ; then
     SHADOW="STALE: DistanceMulti.java no longer compiles against the tree; see $SCRATCH/shadows.txt"
