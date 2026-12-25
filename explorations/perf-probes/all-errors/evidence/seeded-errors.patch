@@ -1,0 +1,63 @@
+--- a/Library/Stream.fsi
++++ b/Library/Stream.fsi
+@@ -68,4 +68,10 @@
+ 
+ end WriteStream
+ 
++trait Strange[\T extends Number\] end
++strange(x: Strange[\String\], y: Any): ()
++strange(x: Any, y: Strange[\Boolean\]): ()
++clash(x: Object, y: String): ZZ32
++clash(x: String, y: Object): ZZ32
++
+ end Stream
+--- a/Library/FortressLibrary.fss
++++ b/Library/FortressLibrary.fss
+@@ -64,7 +64,7 @@
+ 
+ shared[\T extends Any\](x:T): T = x
+ 
+-isShared(x:Any): Boolean = true
++isShared(x:Any): Boolean = 3
+ 
+ localize[\T extends Any\](x:T): T = x
+ 
+@@ -164,7 +164,7 @@
+     empty(): Comparison = EqualTo
+     join(a:Comparison, b:Comparison):Comparison = a LEXICO b
+     isZero(_:Unordered): Boolean = true
+-    isZero(_:Comparison): Boolean = false
++    isZero(_:Comparison): String = "no"
+ end
+ 
+ object LexicographicReduction
+@@ -1785,7 +1785,7 @@
+     end
+ 
+ object __ElemsReduction extends MonoidReduction[\__ElemsAny\]
+-    getter asString(): String = "elements"
++    getter asString(): String = 17
+     empty(): __ElemsAny = __ElemsNone
+     join(a: __ElemsAny, b: __ElemsAny): __ElemsAny = __elemsJoin(a, b)
+ end
+@@ -2180,7 +2180,7 @@
+ object UniqueItemMeetReduction[\T\]
+         extends { CommutativeMonoidReduction[\UniqueItem[\T\]\],
+                   ReductionWithZeroes[\UniqueItem[\T\],UniqueItem[\T\]\] }
+-    getter asString(): String = "UniqueItemMeetReduction"
++    getter asString() = self.field(3)
+     empty(): UniqueItem[\T\] = NotUnique[\T\]
+     join(a: UniqueItem[\T\], b: UniqueItem[\T\]): UniqueItem[\T\] = a SQCAP b
+     isZero(a: UniqueItem[\T\]): Boolean = (a = Nothing[\T\])
+--- a/Library/List.fsi
++++ b/Library/List.fsi
+@@ -137,6 +137,9 @@
+   join(a:List[\E\], b:List[\E\]): List[\E\]
+ end
+ 
++lost(x: ZZ32): ZZ32
++lost(x: ZZ32): String
++
+ transpose[\E,F\](xs: List[\(E,F)\]): (List[\E\], List[\F\])
+ 
+ end

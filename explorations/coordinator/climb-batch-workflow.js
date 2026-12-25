@@ -1073,7 +1073,7 @@ const routedIds = (results) => new Set([].concat.apply([], results.filter(Boolea
 // alone runs these tests and the tests that import one of them, itself, and no suite; one of a stage's own tools runs that
 // stage; anything else that the gate reads runs the whole gate. The script decides by the changed paths and by the runs
 // that the repair returns, and where it is not sure, the whole gate runs.
-const AFTER_REPAIR = TOOLS + '/after-repair'   // tests-reached.py, step7-again.py, stages-fit.sh
+const AFTER_REPAIR = TOOLS + '/after-repair'   // tests-reached.py, step7-again.py
 const repoPath = (p) => p.trim().replace(/^\.\//, '')
 const TEST_FILE = /^ProjectFortress\/([A-Za-z_]+_tests|tests|test_library)\/[^/]+\.(fss|fsi|test)$/
 const STAGE_TOOLS = {

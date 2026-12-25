@@ -1,0 +1,26 @@
+#distance	setting compile; -Dfortress.library=one -Dfortress.analyzer.overload.cache=false; 14 components in one JVM (CheckStages)
+#total	15
+#kind	exclusion	0
+#kind	comprises	0
+#kind	overloading	3
+#kind	return-type	4
+#kind	abstract-method	0
+#kind	bound-Object	0
+#kind	wellformed	2
+#kind	typecheck	3
+#kind	export	3
+#class	M1	2	overloading: the Meet Rule
+#class	O1	1	overloading: same parameter type (LEXICO, INVERSE, SQCAP)
+#class	R3	4	return type: other declared-type slips
+#class	X1	3	export: component against api
+#class	V1	2	arrays: element type bounded by Number, which declares no arithmetic
+#class	NM	1	names the api does not declare (getters and methods of Range, String, Generator)
+#class	OT	2	other body errors (one-off library slips and checker limits)
+#unit	api List	3
+#unit	api Stream	4
+#unit	component FortressLibrary	6
+#unit	component List	1
+#unit	component Stream	1
+#crash	none
+#seconds	506	FortressLibrary 219
+#machine	nproc=4; Intel(R) Xeon(R) Processor @ 2.10GHz; 2100.000 MHz; load at start 10.21 12.45 13.24; openjdk version "25.0.5.1" 2026-11-17; FORTRESS_THREADS=1

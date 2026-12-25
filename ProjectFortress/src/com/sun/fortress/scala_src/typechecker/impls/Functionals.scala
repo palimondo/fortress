@@ -1154,7 +1154,7 @@ trait Functionals { self: STypeChecker with Common =>
         errors.signal(errorFactory.makeApplicationError(reasons))
         signalNumeralRanges(question.declarations, question.args)
       case Unfixed(reasons) => errors.signal(errorFactory.makeApplicationError(reasons))
-      case Tied(declarations, byCoercion, ofUnit) => signalAmbiguity(declarations, question.args, byCoercion, ofUnit)
+      case Tied(declarations, byCoercion, places) => signalAmbiguity(declarations, question.args, byCoercion, places)
     }
     None
   }
@@ -1249,7 +1249,7 @@ trait Functionals { self: STypeChecker with Common =>
   }
 
   private def declarationChoice(rules: CallRules): DeclarationChoice =
-    new DeclarationChoice(rules, traits, errors, NU.getSpan(current.ast).getFileName)(analyzer, coercions)
+    new DeclarationChoice(rules, traits, errors)(analyzer, coercions)
 
   /** What this checker answers to a choice about the question's declarations and arguments. */
   private class CheckerRules(question: CallQuestion, iargs: List[Expr])
@@ -1313,18 +1313,15 @@ trait Functionals { self: STypeChecker with Common =>
 
   /**
    * Signal that no candidate of a call is more specific than every other: of
-   * a call with coercion, or of a tie that the rules leave among declarations
-   * that fit it as it is (byCoercion false). A held error (held true) is
-   * signalled through the log's hold, for StaticChecker to report only where
-   * the overloading check refuses nothing.
+   * a call with coercion, or of a tie that the rules leave among the
+   * declarations at `places`, which fit it as it is (byCoercion false).
    */
   private def signalAmbiguity(tied: List[ArrowType], args: List[Either[Expr, FnExpr]], byCoercion: Boolean = true,
-                              held: Boolean = false)
+                              places: List[Span] = Nil)
                              (implicit errorFactory: ApplicationErrorFactory): scala.Unit = {
     val app = errorFactory.app
     if (app == null) {
-      if (held) errors.hold(errorFactory.makeApplicationError(Nil))
-      else errors.signal(errorFactory.makeApplicationError(Nil))
+      errors.signal(errorFactory.makeApplicationError(Nil))
       return
     }
     val kind = app match {
@@ -1345,7 +1342,7 @@ trait Functionals { self: STypeChecker with Common =>
       else
         "Ambiguous %s: of the declarations applicable to an argument of type %s, none is more specific than every other: %s.".
           format(kind, normalize(getArgType(args)), tied.map(_.toString).mkString("; "))
-    if (held) hold(app, msg) else signal(app, msg)
+    if (places.isEmpty) signal(app, msg) else signal(new AmbiguousCall(msg, app, toJavaList(places)))
   }
 
   /**
