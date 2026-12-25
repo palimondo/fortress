@@ -825,6 +825,7 @@
 "exploiting hardware numerics from the JVM",
 "filling an array from a function with fill and tabulate",
 "first program running on the one library",
+"five places where our design replaces the Sun team's",
 "fixed-width number types in Fortress and its peers",
 "flat number tower and its effect on users' programs and tests",
 "flat strings, the match native and the string cleanup",
