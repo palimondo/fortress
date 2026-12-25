@@ -101,3 +101,6 @@
 {"id": "b08eb5ff-66af", "file": "/tmp/claude-0/s/942566632896/scratchpad/batch45/checkins.txt", "how": "searched", "part": "40-40 43-43 55-55 79-79 89-89 91-91 98-98 111-111", "words": "classifier\\|refus"}
 {"id": "722b6571-9953", "file": ".claude/skills/coordinator/scripts/lenses.py", "version": "d21e2fa9ec2b", "how": "read", "part": "685-705"}
 {"id": "d19ddd2d-2657", "file": "/tmp/claude-0/s/942566632896/scratchpad/batch46/*.md", "how": "read", "part": "last 3, filtered"}
+{"id": "f879fc6f-8f8c", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 2, filtered"}
+{"id": "ccd892aa-2528", "file": "/tmp/claude-0/s/942566632896/scratchpad/batch46/rehearsal.md", "how": "read"}
+{"id": "ccd892aa-2528", "file": "/tmp/claude-0/s/942566632896/scratchpad/batch46/read-c.md", "how": "read"}
