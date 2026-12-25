@@ -1,6 +1,6 @@
 # Rung O: one order of declarations, and the run time's tables by the library in use
 
-Climb batch 45, rung O, on 4b11603bae. Row 1739 closes, and two new rows, NEW-O-1 and NEW-O-2, open and close here. No class file of either library changed.
+Climb batch 45, rung O, on 4b11603bae. Row 1739 closes, two new rows, NEW-O-1 and NEW-O-2, open and close here, and a third, NEW-O-3, opens. No class file of either library changed.
 
 ## 1. One order of declarations
 
@@ -23,11 +23,15 @@ Climb batch 45, rung O, on 4b11603bae. Row 1739 closes, and two new rows, NEW-O-
 | `CoercionOracle`, the coercions into a type | whole path | nothing |
 | `OverloadingChecker.duplicateError` | whole path (`writtenBefore`, deleted) | nothing |
 | `OverloadRewriteVisitor.overloadComparator` | the name's text, path included | the api (new), then the name's text, then the type, as before |
+| `ExportChecker.uncoveredAbove` | whole path | the printed declaration (`declaredBefore`) |
+| `OverloadingChecker.checkOprParameterMethods` | the name, then the place's text, path included | the printed declaration (`declaredBefore`) |
 | `CodeGen.inWrittenOrder`, `tabledInWrittenOrder`, `emitOrphanedFunctionalMethods` | line and column, no file | as before |
 
-The first six are the section's. The others say the same order, so they ask the same function. `overloadComparator` changed class files. `CoercionOracle` and `writtenBefore` compared the whole path too: the coercions into a type stand in one file, so no program shows the first, and the second changed the words of a refusal. The last three left the file out, so that two declarations in two files could keep the order of a hashed set; no run shows it.
+The first six are the section's. The others say the same order, so they ask the same function. `overloadComparator` changed class files. `CoercionOracle` and `writtenBefore` compared the whole path too: the coercions into a type stand in one file, so no program shows the first, and the second changed the words of a refusal. The next two sort declarations of one file, so nothing shows them. The last three left the file out, so that two declarations in two files could keep the order of a hashed set; no run shows it.
 
-**Files beyond the section's list:** `CoercionOracle.scala` (one line) and `OverloadingChecker.scala` (the deleted function and its one caller), which are rung D's, and `OverloadRewriteVisitor.java`, which no rung edits. Rung D's branch at 0971243887 touches none of these lines.
+**Walk's sets keep their order.** `OverloadRewriteVisitor` names walk's overload sets too. There a member is the name as the program writes it, and a component's own member has the place of the reference, not of its declaration. So walk orders its members by their names' text, as before (`walksComparator`; `ApiFolderOrderJUTest.testWalksSetOfTwoReferences`).
+
+**Files beyond the section's list:** `CoercionOracle.scala` (one line) and `OverloadingChecker.scala` (the deleted function and its one caller, and the sort in `checkOprParameterMethods`), which are rung D's; `ExportChecker.scala` (the end of `uncoveredAbove`), which is rung X's; and `OverloadRewriteVisitor.java`, which no rung edits. Neither D's branch at 0971243887 nor X's touches any of these lines.
 
 **Two files of one name.** Two apis `a.Shapes` and `b.Shapes`, found as `a/Shapes.fsi` and `b/Shapes.fsi`, can declare at one line and column. Before, `DeclarationChoice` ordered such a pair by the whole path. With the place alone, the pair would keep the order in which the call offers it, and for a dotted method that is a hashed set's (`Common.findMethodsInTraitHierarchy`). So the printed declaration decides: a method's with its receiver's type, else the arrow as declared. Two that also print alike keep the offered order. `overloadComparator` decides such a pair by the api's name.
 
@@ -143,7 +147,8 @@ None reached: no class file of either library changed.
 
 - NEW-O-1 and NEW-O-2, repaired here with their tests.
 - `ProjectFortress/test_library/oddJuxtComp.fss:15` declares `trait T excludes { HasRank, String, AnyMultiplicativeRing }`, and its api, `oddJuxtComp.fsi:14`, `excludes {HasRank, String}`. So `fortress link tests/oddJuxt.fss` on the one library is refused, 'due to different excludes clauses for traits', on the base too. The refusal is right. The gate compiles `oddJuxt` and does not link it. Not repaired: the fault is in the test's own files, and they are not this rung's.
-- What prints errors still orders by whole paths, and nothing else does: `StaticError.compareTo`, the errors of a compile; `MultiSpan.toString`, the places of one error; and `ExportChecker`'s `bySpan`, the aliases of one api that a component leaves out. Each path stands in the text that it orders, so they stay.
+- What prints errors still orders by whole paths, and nothing else does: `StaticError.compareTo`, the errors of a compile; `MultiSpan.toString`, the places of one error; and `ExportChecker`'s `comp` and `bySpan`, the declarations and the aliases of one api that a component leaves out or defines otherwise. Each path stands in the text that it orders, so they stay.
+- NEW-O-3, found by the skeptic: the compiled checker refuses as ambiguous a dotted call that an `override` and the method of an imported trait that it overrides both take. Not repaired: it is what decides which declaration a call names, which this rung must not touch. `compiler_tests/XXXOverrideOfImportedTrait.test` holds it.
 
 ## Sentences of the specification made false
 

@@ -1,0 +1,13 @@
+(* A call that an override and the method of an imported trait that it overrides both take: it names the override, which the object has in place of the other. *)
+component XXXOverrideOfImportedTrait
+import OverrideOfImportedTraitApi.{...}
+export Executable
+
+object Quill extends Pen
+    override draw(x: Shape): String = "override"
+end
+
+sketch(x: Square): String = Quill.draw(x)
+
+run(): () = println("PASS")
+end
