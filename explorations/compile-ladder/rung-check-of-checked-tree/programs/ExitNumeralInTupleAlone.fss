@@ -1,5 +1,5 @@
 (* A numeral in a pair that a label's exit gives takes its type there, also where the label's body does not end otherwise and the label is a branch of an if (inference.tex, section "The Static Arguments of a Call"; label.tex, section "Label and Exit"). *)
-component XXXExitNumeralInTupleAlone
+component ExitNumeralInTupleAlone
 export Executable
 
 branch(b: Boolean, s: String): (String, Any) =
