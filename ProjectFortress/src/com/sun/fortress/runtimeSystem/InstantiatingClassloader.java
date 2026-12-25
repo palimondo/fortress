@@ -2742,10 +2742,11 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
 
         // 3) create class for this object
         String stem = Naming.rttiClassToBaseClass(rttiClassName);
-        if (true || xldata == null) {
+        if (type_sparams_size == sparams_size) {
             // NOT symbolic (and a problem if we pretend that it is)
             mv.visitLdcInsn(stem);
         } else {
+            // rttiClassName is a template in the opr parameters, whose names the stem holds
             RTHelpers.symbolicLdc(mv, stem);
         }
         if (useSparamsArray) {

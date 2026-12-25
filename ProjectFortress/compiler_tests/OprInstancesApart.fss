@@ -3,6 +3,8 @@ component OprInstancesApart
 export Executable
 
 object Op[\opr ODOT\]() end
+object OpSize[\opr ODOT, nat n\]() end
+object OpType[\T extends Object, opr ODOT\](v: T) end
 object Box[\T extends Object\](v: T) end
 
 pick[\T extends Object\](b: Box[\T\], x: T): String = "its own"
@@ -15,6 +17,18 @@ run(): () = do
   println("REACHED")
   assert(pick(b, same), "its own", "a box at Op[\\+\\] beside an Op[\\+\\]")
   assert(pick(b, apart), "other", "a box at Op[\\+\\] beside an Op[\\-\\]")
+
+  sized: Object = Box[\OpSize[\+, 3\]\](OpSize[\+, 3\]())
+  sameSized: Object = OpSize[\+, 3\]()
+  apartSized: Object = OpSize[\-, 3\]()
+  assert(pick(sized, sameSized), "its own", "a box at OpSize[\\+,3\\] beside an OpSize[\\+,3\\]")
+  assert(pick(sized, apartSized), "other", "a box at OpSize[\\+,3\\] beside an OpSize[\\-,3\\]")
+
+  withType: Object = Box[\OpType[\String, +\]\](OpType[\String, +\]("a"))
+  sameWithType: Object = OpType[\String, +\]("b")
+  apartWithType: Object = OpType[\String, -\]("b")
+  assert(pick(withType, sameWithType), "its own", "a box at OpType[\\String,+\\] beside an OpType[\\String,+\\]")
+  assert(pick(withType, apartWithType), "other", "a box at OpType[\\String,+\\] beside an OpType[\\String,-\\]")
   println("PASS")
 end
 end
