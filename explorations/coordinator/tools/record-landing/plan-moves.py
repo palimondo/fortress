@@ -13,7 +13,7 @@ leaves no finished line in PLAN (routing.md, "How each home changes"):
             landing writes that line into PLAN-history.md under its heading, where the revival page's script reads
             it, and PLAN keeps no landed batch's line
   settled   a list line (`- ` or `N. `) whose own pointer, a sentence "Review-queue item 296.", names items that
-            are each settled in the queue's part (a), whether or not a cleanup marked them in place, and that names
+            are each settled in part (a), review-queue-history.md, whether or not a cleanup marked them in place, and that names
             no item open in (b) or (c)
   empty     a heading under "Off the path, parked" with no list line left under it: the heading and its list's
             head go
@@ -51,9 +51,11 @@ LEDGER = 'explorations/fortress-gap-ledger.md'
 LEDGER_PY = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'ledger.py')
 
 
-def at(rel, rev=None):
+def at(rel, rev=None, may_lack=False):
     rev = rev or a.base
     r = subprocess.run(['git', '-C', a.root, 'show', '%s:%s' % (rev, D + rel)], capture_output=True, text=True)
+    if r.returncode and may_lack:
+        return []
     if r.returncode:
         sys.exit('plan-moves.py: no %s at %s' % (rel, rev))
     return r.stdout.split('\n')
@@ -98,7 +100,7 @@ LIST_LINE = re.compile(r'\s*(?:- |\d+\. )')
 LANDED_LINE = re.compile(r"\s*- \*\*Climb batch \S+\*\*, phase \d+'s \w+ batch, landed \d{4}-\d{2}-\d{2} at `[0-9a-f]{7,40}`")
 ROW = re.compile(r'\bR-(\d+)\b')
 CLOSED = ('FIXED', 'DUPLICATE', 'RETIRED')
-RECORD = re.compile(r'explorations/(coordinator/(PLAN|PLAN-history|review-queue|INDEX|FACTS|POSITIONS|FACTS-history|POSITIONS-history|BOOT|HELD)\.md$|reviews/|fortress-gap-ledger)')
+RECORD = re.compile(r'explorations/(coordinator/(PLAN|PLAN-history|review-queue|review-queue-history|INDEX|FACTS|POSITIONS|FACTS-history|POSITIONS-history|BOOT|HELD)\.md$|reviews/|fortress-gap-ledger)')
 
 
 def items(ln):
@@ -134,7 +136,7 @@ def items(ln):
 
 
 def queue_sets(lines):
-    """(open, settled, heads): the item numbers open in (b) and (c), those settled in (a) and open nowhere,
+    """(open, settled, heads) of the queue with its history: the item numbers open in (b) and (c), those settled in (a) and open nowhere,
     and each list of the queue's head that names its items by number, {label in lower case: numbers}."""
     part, opened, settled, heads = None, set(), set(), {}
     for ln in lines:
@@ -265,7 +267,7 @@ def stale(plan, queue, rev, status=None, before=None):
 
 
 if a.stale_at:
-    plan, queue = at('PLAN.md', a.stale_at), at('review-queue.md', a.stale_at)
+    plan, queue = at('PLAN.md', a.stale_at), at('review-queue.md', a.stale_at) + at('review-queue-history.md', a.stale_at, True)
     status = ledger_status(a.stale_at)
     found = done(plan, queue, status) + stale(plan, queue, a.stale_at, *((status, ledger_status(a.since)) if a.since else ()))
     print('\n'.join(found) if found else 'None.')
@@ -296,7 +298,7 @@ for l in missing:
     print('FAIL not in PLAN-history.md word for word: PLAN.md:%d at %s: %s' % (first.get(l, 0), a.base, l[:160]))
 for l in lost:
     print('FAIL PLAN-history.md lost a line: %s' % l[:160])
-queue = now('review-queue.md')
+queue = now('review-queue.md') + now('review-queue-history.md')
 status = ledger_status()
 dones = done(plan1, queue, status)
 for l in dones:

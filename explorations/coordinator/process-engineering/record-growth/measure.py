@@ -5,8 +5,10 @@ Run from the repository root:
 
     python3 explorations/coordinator/process-engineering/record-growth/measure.py
 
-It walks the first-parent line of HEAD from the first commit under
-explorations/ (446836590) and reads four files at every commit:
+It walks main's line from the first commit under explorations/ (446836590)
+to HEAD and reads four files at every commit.  The line takes a merge's first
+parent, but where another parent holds a newer landing, that one (main_line):
+
 
     explorations/fortress-gap-ledger.md        (the gap ledger)
     explorations/coordinator/FACTS.md
@@ -15,7 +17,7 @@ explorations/ (446836590) and reads four files at every commit:
 
 Writes, next to this script:
 
-    series.csv       one row per first-parent commit: the four sizes after it
+    series.csv       one row per commit of the line: the four sizes after it
     changes.csv      one row per commit and file that changed the file
     by-day.csv       characters added and removed per file, UTC day and class
     top-additions.csv  the ten largest single-commit additions of each file
@@ -24,8 +26,8 @@ Writes, next to this script:
 Sizes are characters (Unicode code points) and bytes of the file as committed.
 The ledger also gets its row count: the table lines that start "| N |" above
 the heading "## Revival worklist" (the rule of gap-ledger-archaeology.md, 0).
-A merge is read twice: its net change against its first parent stays on the
-first-parent line, and each side-branch commit that touched a file adds a
+A merge is read twice: its net change against its parent on the line stays on
+the line, and each side-branch commit that touched a file adds a
 row of kind "branch_commit" to changes.csv (not to series.csv).
 
 Needs only git and Python 3.  Reads landings.csv and labels-2026-10-02.csv.
@@ -144,6 +146,25 @@ def entry_delta(kind, old, new):
     return nn, nl, top
 
 
+def main_line(landings):
+    """main's commits from START to HEAD, each (commit, its parent on the line or None).  The first-parent line alone is
+    not main's: where a branch takes main in and main is then moved forward onto that branch, it runs through the branch
+    and past main's landings.  So at a merge the line goes on at the parent that holds the newest landing, the first
+    such parent."""
+    order = {h: i for i, h in enumerate(landings)}
+    parents, newest = {}, {}
+    for ln in git('rev-list', '--topo-order', '--reverse', '--parents', START + '^..HEAD').splitlines():
+        h, *ps = ln.split()
+        parents[h] = [p for p in ps if p in parents]
+        newest[h] = max([order.get(h, -1)] + [newest[p] for p in parents[h]])
+    line, h = [], git('rev-parse', 'HEAD').strip()
+    while h:
+        up = max(parents[h], key=newest.get, default=None)
+        line.append((h, up))
+        h = up
+    return line[::-1]
+
+
 def main():
     land = list(csv.DictReader(open(os.path.join(HERE, 'landings.csv'))))
     full = lambda h: git('rev-parse', h).strip()
@@ -155,19 +176,20 @@ def main():
     classify.set_windows(windows)
     carried = {r['commit']: (r['class_fine'], r['batch']) for r in csv.DictReader(open(os.path.join(HERE, 'labels-2026-10-02.csv')))}
 
-    # first-parent line from START
-    fmt = '%H|%h|%cI|%P|%s'
-    lines = git('log', '--first-parent', '--reverse', '--abbrev=9', '--format=' + fmt, START + '^..HEAD').splitlines()
+    # main's line from START; each commit's parent on the line comes first among its parents
+    line = main_line([r['full'] for r in sorted(land, key=lambda r: dt.datetime.fromisoformat(r['landing_utc']))])
     meta = []
-    for ln in lines:
-        H, h, ci, P, s = ln.split('|', 4)
-        meta.append(dict(full=H, h=h, utc=ci, parents=P.split(), subject=clean(s)))
-    print('first-parent commits:', len(meta), meta[0]['utc'], '->', meta[-1]['utc'])
+    for ln, (H, up) in zip(git('log', '--no-walk=unsorted', '--stdin', '--abbrev=9', '--format=%h|%cI|%P|%s',
+                               inp=''.join(h + '\n' for h, _ in line)).splitlines(), line):
+        h, ci, P, s = ln.split('|', 3)
+        meta.append(dict(full=H, h=h, utc=ci, parents=sorted(P.split(), key=lambda p: p != up), subject=clean(s)))
+    print('commits of the line:', len(meta), meta[0]['utc'], '->', meta[-1]['utc'])
 
-    # paths touched by each first-parent commit (a merge: against its first parent)
+    # paths touched by each commit of the line, against its parent on the line
     paths = collections.defaultdict(set)
     cur = None
-    for ln in git('log', '--first-parent', '-m', '--name-only', '--format=@@%H', START + '^..HEAD').splitlines():
+    for ln in git('diff-tree', '--stdin', '-r', '-M', '--name-only', '--format=@@%H',
+                  inp=''.join('%s %s\n' % (h, up) if up else h + '\n' for h, up in line)).splitlines():
         if ln.startswith('@@'):
             cur = ln[2:]
         elif ln:

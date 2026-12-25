@@ -170,3 +170,7 @@ From `cold-read-2.md` (the coordinator's scratchpad, `skill-outline/checks/`), w
 
 - `stops.md`, what an interrupt does to the agents: the count over the transcripts since 10 December, `explorations/coordinator/process-engineering/skill-principles/evidence/facts/coordinator/delegating.md`; `a1c50789-62ef`. The old line said that an interrupt kills them.
 - `machine.md`, where the parser's folders lie: `fortress-repo`, `references/build-and-caches.md`. The two pointers to the `coordinator` skill name its new headings and its new part `pages.md`.
+
+## A check-in at the weekly reset, 2026-12-25
+
+- `stops.md`, "The weekly usage limit": the curator's order, as the coordinator's task quotes it: "Arm reminder for both sessions to resume after reset." The time of the reset: `coordinator`, `references/delegating.md`, "Which tier runs what".

@@ -42,6 +42,8 @@ If the source file of a published Artifact page was lost, the `coordinator` skil
 
 When the account's weekly limit on all models is reached, each new agent launch is refused ("You've hit your weekly limit"), and a running Workflow run ends. Later, turns and launches can be served again while the usage panel still shows the limit as reached. A launch that succeeds is the sign. If the limit ended a run, resume it as after a process stop.
 
+**Work that waits for the reset needs somebody to wake it.** The limit starts anew on Friday at 10:00 UTC, and nothing tells a session so. Without a check-in, the work stands still until the curator writes. So each session with such work arms a check-in for right after the reset. It does so before the limit is reached, since it may get no turn after that.
+
 ## What a stop kills and keeps here
 
 Any process stop kills and keeps what `fortress-repo`'s `references/session.md` says. On this platform, also:

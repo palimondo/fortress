@@ -25481,3 +25481,9 @@ rewritten
 note added
 
 | 1775 | compiled, a call of a function, or of an object with parameters, by the alias that an import statement gives it dies at run time: after `import A.{ P1, pick => choose }`, `choose(P1)` compiles and stops, `NoSuchMethodError: A.choose`; walk runs it | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/components/source-code.tex`, "Import Statements" | `ProjectFortress/compiler_tests/XXXImportAliasFunction.test` | climb batch 45 rung L | siblings: R-13, R-1181. On both libraries; an object with parameters, `Bar => Car`, dies so at its construction, `Car(4)`. The code calls the api's class by the alias, which that class does not declare. An alias of a type and of an object without parameters runs compiled (`tests/ImportAliasTypeWalk.fss`). Workaround: import the function by its own name. |
+
+### Row 984
+
+rewritten
+
+| 984 | on the compiled path a nested `atomic` block is not atomic with respect to a write that another thread of its outer block makes outside a nested block: a nested block that reads `u` twice while an arm of the outer block assigns `u` sees two values | NEGATIVE-VERIFIED | implementation gap (runtime) | `basic/expressions/atomic.tex`, "Atomic Expressions" | none | climb batch 30 rung X | siblings: R-948. A write in the outer transaction is a put into its write set that moves no clock, a nested read takes the nearest ancestor's write as it is then, and a read validates only when the global lock has moved (`ProjectFortress/src/com/sun/fortress/runtimeSystem/Transaction.java:228-248`, `:286-290` at 13c90e37e). Probe: an outer block with two arms, one calling 3,000 times `atomic do p: ZZ32 = u; q: ZZ32 = u; … end`, the other assigning `u := u + 1` 30,000 times: 'SAW u = 0 then 1355', 1, 0 and 186 such lines in three runs at four threads; walk 0 in two runs. No gated test: the race does not show in every run. |

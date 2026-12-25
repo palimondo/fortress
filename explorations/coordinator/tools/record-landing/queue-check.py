@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """queue-check.py --root WT --base AT: the review queue's numbers, its "Needed by" lines and its counts.
 
-The review queue, explorations/coordinator/review-queue.md, holds numbered items: (b) the open questions, all
-consequential, as `N. ...`, and (a) settled or stale, as `- **N, ...`; (c), routine, holds none since 2026-11-23.
-Each `### Theme (K)` heading counts its items. Checks the working file against the one at AT, the commit
-that the worktree WT was made at:
+The review queue, explorations/coordinator/review-queue.md, holds the open questions, all consequential, in (b), as
+`N. ...`; review-queue-history.md beside it holds those that are settled or stale, in (a), as `- **N, ...`. No part (c),
+routine, is left. Each `### Theme (K)` heading counts its items. Reads the two files as one, and checks the working text
+against the one at AT, the commit that the worktree WT was made at, whose queue may still hold (a) itself:
   numbers   each item number at AT is still in the file; the new numbers follow the last one at AT, one by one
   needed    each open item that is new, or that moved into (b) or (c), has a "Needed by:" line
   routine   no item is open in (c): a decision that is not consequential closes as landed
@@ -29,6 +29,7 @@ ap.add_argument('--root', required=True)
 ap.add_argument('--base', required=True)
 a = ap.parse_args()
 REL = 'explorations/coordinator/review-queue.md'
+HISTORY = 'explorations/coordinator/review-queue-history.md'
 ANSWERED = '### Answered by a decision of his'
 DEFAULT = re.compile(r"\b(?:at (?:its|the|their) defaults?|by the coordinator|the coordinator's (?:call|answer|default))\b", re.I)
 HIS = re.compile(r"\bP-\d+\b|\bUTC\b|\bhis (?:answer|yes|no|go|word|words|rule|decision|choice|reply)\b", re.I)
@@ -86,13 +87,22 @@ def answered(text):
     return out
 
 
-r = subprocess.run(['git', '-C', a.root, 'show', '%s:%s' % (a.base, REL)], capture_output=True, text=True)
-if r.returncode:
+def at_base(rel):
+    r = subprocess.run(['git', '-C', a.root, 'show', '%s:%s' % (a.base, rel)], capture_output=True, text=True)
+    return None if r.returncode else r.stdout
+
+
+def now(rel):
+    p = os.path.join(a.root, rel)
+    return open(p, encoding='utf-8').read() if os.path.exists(p) else ''
+
+
+if at_base(REL) is None:
     sys.exit('queue-check.py: no %s at %s' % (REL, a.base))
-old, _, _ = parse(r.stdout)
-old_answered = answered(r.stdout)
-with open(os.path.join(a.root, REL), encoding='utf-8') as f:
-    text_now = f.read()
+text_old = at_base(REL) + '\n' + (at_base(HISTORY) or '')
+old, _, _ = parse(text_old)
+old_answered = answered(text_old)
+text_now = now(REL) + '\n' + now(HISTORY)
 new, sections, lines = parse(text_now)
 fails = {'numbers': [], 'needed': [], 'routine': [], 'sections': [], 'head': [], 'answered': []}
 for n in sorted(set(old) - set(new)):

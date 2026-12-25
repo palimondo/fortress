@@ -1,0 +1,12 @@
+(* FillFirst's imported component, whose numeral coercion counts its runs: from the review of climb batch 45, section 1.2. *)
+component FillApi
+export FillApi
+object Cell(s: String)
+  coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) = cell()
+end
+object Boom extends UncheckedException end
+var count: ZZ32 = 0
+cell(): Cell = do count := count + 1; Cell("three") end
+made(): Cell = 3
+fills(): ZZ32 = count
+end

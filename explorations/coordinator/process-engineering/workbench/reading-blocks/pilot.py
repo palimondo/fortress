@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""pilot.py: the pilot of PILOT-PLAN.md, step by step. marker.py reads, this file picks the sample, makes the key and counts.
+"""pilot.py: the pilot of evidence/PILOT-PLAN.md, step by step. marker.py reads, this file picks the sample, makes the key and counts.
 
   pilot.py ARGS.json --step 1       the sample; readings 1 and 2; the key; the later goes over it, by two readers; the report
   pilot.py ARGS.json --step 2       after a mending of instruction.py by hand: readings 1m and 2m, by the readers of 1 and 2 with the

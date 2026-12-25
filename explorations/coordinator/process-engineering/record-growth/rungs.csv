@@ -323,3 +323,16 @@ batch 44b,54cdbf997,2026-12-24 15:10:47Z,F,4,inherited fields and getters and se
 batch 44b,54cdbf997,2026-12-24 15:10:47Z,W,4,walk load check over varargs and override at Any
 batch 44b,54cdbf997,2026-12-24 15:10:47Z,K,6,first error of a failed class and array factories
 batch 44b,54cdbf997,2026-12-24 15:10:47Z,P,4,pair or void at a parameter of type Any
+batch 45,07584b10b,2026-12-25 05:03:06Z,N,6,one reader and one writer of the compiled names
+batch 45,07584b10b,2026-12-25 05:03:06Z,D,6,five questions of the checker answered in one place each
+batch 45,07584b10b,2026-12-25 05:03:06Z,C,6,what names a kept result and a deleted source's classes
+batch 45,07584b10b,2026-12-25 05:03:06Z,H,6,integer helpers tested against exact arithmetic
+batch 45,07584b10b,2026-12-25 05:03:06Z,X,4,export check over mutable fields and header order
+batch 45,07584b10b,2026-12-25 05:03:06Z,B,6,a task begins and ends in one place
+batch 45,07584b10b,2026-12-25 05:03:06Z,L,4,walk's imports and overloads
+batch 45,07584b10b,2026-12-25 05:03:06Z,T,4,numerals in tuples out of a branch
+batch 45,07584b10b,2026-12-25 05:03:06Z,O,6,one order of declarations
+batch 45,07584b10b,2026-12-25 05:03:06Z,F,4,api tool and tests that were owed
+batch 45,07584b10b,2026-12-25 05:03:06Z,Q,4,four wrong programs refused
+batch 45,07584b10b,2026-12-25 05:03:06Z,V,4,valid programs that died at a parameter
+batch 45,07584b10b,2026-12-25 05:03:06Z,U,4,results at their declared types

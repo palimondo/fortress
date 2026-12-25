@@ -17,7 +17,7 @@ Its parts, in the order in which they are made:
 
 A reader is a session without tools. It gets one part of the conversation and answers in lines. It quotes the first and the last words of a passage. A script turns these into places and refuses what does not fit.
 
-**Three marks are agreed and not in here yet.** On 24 December at 15:55 the curator wanted these marked in the same pass too, "and probably more": whether a message was understood, what a statement of the coordinator's rests on, and where a name was explained. First the requirements are written, from the questions that the annotations have to answer. So the whole is not read with this prompt before that is settled. It would be paid twice. Since the evening of 24 December SCHEME.md has these marks, made from the queries, and PILOT-PLAN.md says how they are tried.
+**Three marks are agreed and not in here yet.** On 24 December at 15:55 the curator wanted these marked in the same pass too, "and probably more": whether a message was understood, what a statement of the coordinator's rests on, and where a name was explained. First the requirements are written, from the questions that the annotations have to answer. So the whole is not read with this prompt before that is settled. It would be paid twice. Since the evening of 24 December SCHEME.md has these marks, made from the queries, and evidence/PILOT-PLAN.md says how they are tried.
 
 ## A pointer in place of a copy
 

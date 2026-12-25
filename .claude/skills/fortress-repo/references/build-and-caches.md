@@ -62,8 +62,7 @@ Walk needs only the build: after an edit of Java, Scala or a parser grammar, run
 
 | You edited | First | Then, for a program of your own | Then, for compiled tests |
 |---|---|---|---|
-| Java, Scala or a parser grammar | `ant compileAll` | `link` | the library order |
-| a Java or Scala source that is deleted or renamed since your tree's last build, also by a merge | `ant clean`, once, then `ant compileAll` | `link` | the library order |
+| Java, Scala or a parser grammar, also by a deletion, a renaming or a merge | `ant compileAll` | `link` | the library order |
 | a generated source (`toolchain.md`, "Generated sources") | edit what it is made from instead, and take that file's step | | |
 | the `.fss` of one of the five library components of "The library order", and not its `.fsi` | `fortress compile` on that component | `link` again each program that you made by `link` | nothing |
 | the `.fsi` of AnyType, CompilerBuiltin, CompilerLibrary or CompilerAlgebra, on which every api depends | nothing | `link` | the library order |
@@ -73,7 +72,7 @@ Walk needs only the build: after an edit of Java, Scala or a parser grammar, run
 
 - For runs with `FORTRESS_LIBRARY=one`, `library-build.sh` stands in for the library order in every row ("The library order").
 - If you edited the body of a coercion from a numeral in a library component, also compile again each program that holds such a numeral.
-- The build keeps the class files of a source that is gone (ledger R-1680). Without `ant clean`, it can pass though code still uses the class, and `MethodSizeJUTest` still reads the old class files. `ant clean` empties both caches folders too.
+- `ant compileAll` removes the classes of a source that is gone, and compiles again each source that used one. It refuses Java and Scala code that still uses a deleted class, except code that used only a constant of it, whose value javac has copied (F-623).
 - `fortress run` could join jars of two builds. For this reason, a build with a changed implementation empties the caches ("Building").
 
 ## The caches

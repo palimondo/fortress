@@ -81,7 +81,7 @@ The body does not repeat the opening. It has these parts, in this order, and onl
 **Whoever keeps the record owns the final words, and checks them at the source.** A worker knows what it saw, and writes that down as a draft. Somebody who sees the whole record makes it an entry, before anybody reads FACTS to act on it: before the next boot or batch. After a single worker outside a batch, that is the coordinator or a clone. In a batch it is the record's writer, by `explorations/coordinator/batch-roles/record.md`, and after a landing the record-landing workflow. Opus words the entries, since Fable writes in shorthand.
 
 1. Read the report, and not only the draft.
-2. Set the draft against it: the path, walk or the compiled one; the form of call, dotted or top-level; the range of values; the conditions. Bring it into the form above. When a behaviour has changed, each entry that states it is wrong from then on, also one that nobody linked. So search by the subject.
+2. Set the draft against it: the path, walk or the compiled one; the form of call, dotted or top-level; the range of values; the conditions. Bring it into the form above. When a behaviour or a decision has changed, each entry that states the old one is wrong from then on, also one that nobody linked. So search by the subject.
 3. Before you remove a claim or an entry, make the search that "What an entry is" gives.
 4. If a cut text named an item of PLAN or the review queue, see that the item names the entry.
 5. Report each sentence that you added, with the question that keeps it, for whoever judges the pass; the rules of work that no skill has yet, for the skill writer; and the terms that a reader would lack, for the orientation workflow, which brings them into `fortress-repo`.

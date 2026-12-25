@@ -469,6 +469,13 @@ def queue_items(text):
     return items
 
 
+def queue_and_history():
+    """[(file, number or None, first line, section, text)]: the open items, then the settled ones, which have a file of their own."""
+    names_ = ['review-queue.md', 'review-queue-history.md']
+    held = subprocess.run(['git', '-C', WT, 'ls-tree', '--name-only', AT, '--'] + [COORD + n for n in names_], capture_output=True, text=True).stdout.split()
+    return [(n,) + tuple(x) for n in names_ if COORD + n in held for x in queue_items(show(AT, COORD + n))]
+
+
 def cites_md():
     out = ['<!-- The record-landing workflow\'s evidence of what names a changed entry or row: each other FACTS or POSITIONS entry, review-queue item and INDEX line, and each passage of the fortress-repo skill and line of its sources.md, at %s that names an entry or a gap-ledger row that %s..%s changed, each changed entry that names another such entry or row now or at the base, each claim of no measurement beside the figures of what its entry names, and the skill\'s passages and the entries that share terms with a changed entry, linked or not, written by evidence.py. -->' % (AT, BASE, AT), '',
            '# What names a changed entry or row', '',
@@ -515,12 +522,12 @@ def cites_md():
     out += unmeasured()
     out += ['', '## Review-queue items', '']
     n = 0
-    for num, ln, sec, text in queue_items(show(AT, COORD + 'review-queue.md')):
+    for name, num, ln, sec, text in queue_and_history():
         text = re.sub(r'\n\s*', ' ', text)
         ents, rows, spans = names(text)
         if ents or rows:
             n += 1
-            out.append('- %s (review-queue.md:%d, %s) names %s: %s' % ('Item %d' % num if num else 'An item without a number', ln, sec, describe(ents, rows), ' | '.join(sentences_at(text, spans))))
+            out.append('- %s (%s:%d, %s) names %s: %s' % ('Item %d' % num if num else 'An item without a number', name, ln, sec, describe(ents, rows), ' | '.join(sentences_at(text, spans))))
     if not n:
         out.append('None.')
     out += ['', '## INDEX lines', '']
