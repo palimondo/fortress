@@ -80,3 +80,11 @@
 {"id": "9bf0eddf-dbb0", "file": ".claude/skills/fortress-repo/references/sources.md", "version": "f149e006c015", "how": "searched", "part": "5-5 7-7 2689-2689 2707-2707 2716-2716 2720-2720 2727-2727, filtered", "words": "2026-12-25"}
 {"id": "69932188-7c36", "file": ".claude/skills/coordinator/references/sources.md", "version": "1239f163793d", "how": "read", "part": "148-160, filtered"}
 {"id": "69932188-7c36", "file": ".claude/skills/fortress-repo/references/sources.md", "version": "f149e006c015", "how": "read", "part": "2727-2738, filtered"}
+{"id": "54accd98-8a44", "file": "explorations/coordinator/BOOT.md", "version": "b74962dcafdd", "how": "searched", "part": "32-32", "words": "MEASURES"}
+{"id": "54accd98-8a44", "file": "explorations/coordinator/CLIMB-BATCH-46.md", "version": "58906d42439c", "how": "searched", "part": "221-221 249-249", "words": "MEASURES"}
+{"id": "54accd98-8a44", "file": "explorations/coordinator/INDEX.md", "version": "6f741a640069", "how": "searched", "part": "746-746, filtered", "words": "MEASURES"}
+{"id": "54accd98-8a44", "file": "explorations/coordinator/process-engineering/skill-principles/MEASURES.md", "version": "c5c8eb2dd42b", "how": "read", "part": "part"}
+{"id": "54accd98-8a44", "file": "explorations/coordinator/BOOT.md", "version": "b74962dcafdd", "how": "searched", "part": "32-32", "words": "review"}
+{"id": "54accd98-8a44", "file": "explorations/coordinator/CLIMB-BATCH-46.md", "version": "58906d42439c", "how": "searched", "part": "221-221 249-249", "words": "review"}
+{"id": "54accd98-8a44", "file": "explorations/coordinator/INDEX.md", "version": "6f741a640069", "how": "searched", "part": "746-746, filtered", "words": "review"}
+{"id": "54accd98-8a44", "file": ".claude/skills/coordinator/references/batch.md", "version": "2a19ed37001b", "how": "searched", "part": "20-21 23-24 28-28 34-34 44-44 52-52 58-58 68-68 72-73 85-85 94-94, filtered", "words": "review"}
