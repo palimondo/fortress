@@ -78,3 +78,4 @@
 {"id": "e6dfef96-9de9", "file": "explorations/coordinator/review-queue.md", "version": "3b643481648c", "how": "searched", "part": "59-59 206-206", "words": "^.*720\\b", "entries": ["Q-720"]}
 {"id": "c53820aa-d8e1", "file": "/tmp/claude-0/s/942566632896/scratchpad/plan46-review/review.md", "how": "read"}
 {"id": "c53820aa-d8e1", "file": "/tmp/claude-0/s/942566632896/scratchpad/plan46-review/err.txt", "how": "read", "part": "part"}
+{"id": "fbe64882-086a", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 1, filtered"}
