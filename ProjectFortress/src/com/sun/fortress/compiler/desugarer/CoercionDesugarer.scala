@@ -127,9 +127,13 @@ class CoercionDesugarer extends Walker {
 
     // Recomose these subexpressions into a tuple.
     val (subExprElts, subExprVararg) = maybeUnsnoc(varargCoercion.isSome, subExprs)
+    // An element that needs no coercion can lie below toType's, and leaves the tuple below toType.
+    val tupleType =
+      if (varargCoercion.isSome) info.getExprType
+      else some(NF.makeTupleType(info.getSpan, toJavaList(subExprElts.map(getType(_).get))).asInstanceOf[Type])
     val coercionsTuple = EF.makeTupleExpr(info.getSpan,
                                           info.isParenthesized,
-                                          info.getExprType,
+                                          tupleType,
                                           toJavaList(subExprElts),
                                           toJavaOption(subExprVararg),
                                           toJavaList(List[KeywordExpr]()),

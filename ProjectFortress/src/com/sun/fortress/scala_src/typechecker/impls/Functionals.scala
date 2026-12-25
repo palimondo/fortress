@@ -1670,8 +1670,10 @@ trait Functionals { self: STypeChecker with Common =>
             if (numeralResult(x)) joinInto(x, xt)
             else if (getType(x).exists(isSubtype(_, xt))) Some(x)
             else coercions.buildCoercion(x, xt) }
-          if (nes.forall(_.isDefined)) Some(STupleExpr(SExprInfo(sp, p, Some(d)), nes.map(_.get), None, Nil, inApp))
-          else None
+          if (!nes.forall(_.isDefined)) return None
+          // an element that stays below d's leaves the tuple below d
+          val parts = nes.map(ne => getType(ne.get).getOrElse(return None))
+          Some(STupleExpr(SExprInfo(sp, p, Some(NF.makeTupleType(sp, toJavaList(parts)))), nes.map(_.get), None, Nil, inApp))
         case _ => if (getType(t).exists(isSubtype(_, d))) Some(t) else None
       }
       // a result that the join's own typing coerced into its winner, as a
