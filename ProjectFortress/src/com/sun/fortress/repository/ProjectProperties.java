@@ -245,7 +245,7 @@ public class ProjectProperties {
     /** The switches that change nothing that is kept: they print or verify beside the work, or are read by a run or a test. */
     private static final List<String> OTHER_SWITCHES = List.of(
         "fortress.bytecode.list", "fortress.bytecode.verify", "fortress.debug.analyzer.subtype", "fortress.debug.method.tagging",
-        "fortress.debug.overloaded.methods", "fortress.junit.reset", "fortress.junit.verbose", "fortress.log.classloads",
+        "fortress.junit.reset", "fortress.junit.verbose", "fortress.log.classloads",
         "fortress.test.compiled.environments", "fortress.test.leaks", "fortress.unittests.noopt");
 
     /** The switches that can change an entry of the store, those that are set, each with its value. */

@@ -495,7 +495,7 @@ public final class ClassPlan {
     private final View plain;
     private final Map<String, View> views = new java.util.HashMap<String, View>();
     /** The conditions under which the type extends each of its supertypes, by the supertype's name; none for one that it extends in any case. */
-    private final Map<String, List<WhereConstraint>> conditions = new java.util.HashMap<String, List<WhereConstraint>>();
+    private final Map<String, List<WhereConstraint>> conditions = new TreeMap<String, List<WhereConstraint>>();
 
     private void reach(TraitType t, List<WhereConstraint> under) {
         String name = t.getName().toString();
@@ -521,10 +521,25 @@ public final class ClassPlan {
         List<WhereConstraint> under = conditions.get(name);
         if (under == null || under.isEmpty()) return plain;
         View v = views.get(name);
-        if (v == null)
-            views.put(name, v = new View(analyzer.extendJ(Collections.<StaticParam>emptyList(),
-                Option.some(NodeFactory.makeWhereClause(NodeUtil.getSpan(type), Collections.<WhereBinding>emptyList(), under)))));
+        if (v == null) views.put(name, v = new View(where(under)));
         return v;
+    }
+
+    private TypeAnalyzer where(List<WhereConstraint> conditions) {
+        return analyzer.extendJ(Collections.<StaticParam>emptyList(),
+            Option.some(NodeFactory.makeWhereClause(NodeUtil.getSpan(type), Collections.<WhereBinding>emptyList(), conditions)));
+    }
+
+    /**
+     * What is known inside the type where every type is above it that it extends under some
+     * condition: there a dispatch orders its arms (OverloadSet), since one declaration is more
+     * specific than another only where its type extends the other's.
+     */
+    TypeAnalyzer underItsConditions() {
+        Map<String, WhereConstraint> all = new LinkedHashMap<String, WhereConstraint>();
+        for (List<WhereConstraint> under : conditions.values())
+            for (WhereConstraint c : under) all.put(c.toString(), c);
+        return all.isEmpty() ? analyzer : where(new ArrayList<WhereConstraint>(all.values()));
     }
 
     /** Whether a's type extends b's, by the extends clauses, whatever condition one of them has. */

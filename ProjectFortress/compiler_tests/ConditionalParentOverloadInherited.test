@@ -1,0 +1,5 @@
+# A dispatch method orders the declarations of a type that holds a conditional parent's method and its overload in the trait between, both inherited.
+tests=ConditionalParentOverloadInherited
+link
+run
+run_out_contains=PASS

@@ -230,7 +230,11 @@ final class ClassPlanComparison {
         String params = ClassPlan.params(key.substring(key.indexOf('(')));
         MethodNode m = written.get(key);
         boolean finder = key.endsWith(Naming.mangleMethodSignature(CodeGen.genericMethodClosureFinderSig));
-        if (m == null || !open.add(key)) {
+        if (m != null && !open.add(key)) {
+            effect.put(params, "itself without end " + key);
+            return effect;
+        }
+        if (m == null) {
             ClassPlan.Entry e = reached.get(key);
             if (e == null) effect.put(params, "abstract " + key.replace(Naming.mangleMemberName(NamingCzar.ownName("", true)) + "(", "("));
             else for (Map.Entry<String, String> x : thePlan.effect(e.answer).entrySet())

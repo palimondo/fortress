@@ -2392,7 +2392,7 @@ members.get(0) + "\n" +
                 final APIName apiname, IdOrOpOrAnonymousName name,
                 TypeAnalyzer ta, Set<Functional> defs, OverloadSet parent, int n,
                 int self_index, ClassNameBundle cnb, Entry.Call call, CodeGen cg) {
-            super(apiname, name, ta, new MemberOracle(ta), Useful.applyToAll(defs, new F<Functional, TaggedFunctionName>() {
+            super(apiname, name, ta, new MemberOracle(cg.amongMembers()), Useful.applyToAll(defs, new F<Functional, TaggedFunctionName>() {
 
                 @Override
                 public TaggedFunctionName apply(Functional f) {
@@ -2413,7 +2413,7 @@ members.get(0) + "\n" +
                 OverloadSet parent, int paramCount,
                 boolean this_disambiguates_the_erasure,
                 int self_index, ClassNameBundle cnb, Entry.Call call, CodeGen cg) {
-            super(ifNone, name, ta, new MemberOracle(ta), childLSTSF, null, paramCount);
+            super(ifNone, name, ta, new MemberOracle(cg.amongMembers()), childLSTSF, null, paramCount);
             selfIndex = self_index;
             this.cnb = cnb;
             this.call = call;
