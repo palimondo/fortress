@@ -48,3 +48,13 @@
 {"id": "e80c1826-7f91", "file": "explorations/coordinator/tools/record-landing/check.md", "version": "097809947b63", "how": "read", "part": "part"}
 {"id": "e80c1826-7f91", "file": "/tmp/claude-0/s/118795807115/scratchpad/check-replay/b41/brief/check.md", "how": "read", "part": "part"}
 {"id": "9467823e-714c", "file": "/tmp/claude-0/s/118795807115/scratchpad/check-replay/b41/repo/explorations/compile-ladder/climb-batch-41/record-landing/check.md", "how": "searched", "part": "12-12 23-23 26-26 36-36 38-38 43-43 55-55 67-67 69-69", "words": "F-497|F-489|F-491"}
+{"id": "5768ab04-4f0a", "file": "explorations/coordinator/FACTS.md", "version": "8cfad1f0d2ac", "how": "read", "part": "F-500", "entries_cut": ["F-500"]}
+{"id": "5768ab04-4f0a", "file": "explorations/coordinator/POSITIONS-history.md", "version": "e3667e93a05f", "how": "searched", "part": "5032-5032 5036-5036 5040-5040 5042-5042 5048-5048 5052-5052, filtered", "words": "^#+ .*P-190|P-190"}
+{"id": "5768ab04-4f0a", "file": "explorations/coordinator/POSITIONS-history.md", "version": "e3667e93a05f", "how": "searched", "part": "5032-5032 5036-5036 5040-5040 5042-5042 5048-5048 5052-5052, filtered", "words": ".{400}2026-11-17 12:3[45].{900}"}
+{"id": "5768ab04-4f0a", "file": "explorations/coordinator/POSITIONS.md", "version": "727e703c2bb5", "how": "read", "part": "part", "entries": ["P-190"]}
+{"id": "c81ffd45-1bd4", "file": "explorations/coordinator/POSITIONS-history.md", "version": "e3667e93a05f", "how": "searched", "part": "5038-5038 5040-5040, filtered", "words": "2026-11-1[5-9]"}
+{"id": "c81ffd45-1bd4", "file": "explorations/coordinator/review-queue-history.md", "version": "527bcf6c2616", "how": "searched", "part": "736-736", "words": "^\\*\\*512|^- \\*\\*512|^### 512|^512\\."}
+{"id": "c81ffd45-1bd4", "file": "explorations/coordinator/POSITIONS-history.md", "version": "e3667e93a05f", "how": "read", "part": "5036-5042, filtered"}
+{"id": "c81ffd45-1bd4", "file": "git log", "how": "searched", "part": "23-23 27-27 736-736 2026-2026", "words": "--grep=limb batch 3[2-9]\\|limb batch 4[01]"}
+{"id": "c81ffd45-1bd4", "file": "explorations/coordinator/POSITIONS.md", "version": "727e703c2bb5", "how": "read", "part": "part", "entries_cut": ["P-190"]}
+{"id": "c81ffd45-1bd4", "file": "explorations/coordinator/review-queue.md", "version": "edf119178adb", "how": "read", "part": "part", "entries": ["Q-512"]}
