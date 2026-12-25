@@ -1,0 +1,3 @@
+tests=XXXUnionResultReferenceBound
+compile
+compile_err_contains=holds a type that is not in normal form

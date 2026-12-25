@@ -1327,11 +1327,51 @@ object STypesUtil {
     val apart = if (renameApart) renameStaticParamsApart(infTyp, resultArgs).asInstanceOf[T] else infTyp
     val prenorm = tSub(apart)
     val extendedAnalyzer = analyzer.extendJ(prenorm.getInfo().getStaticParams(),None)
-    val resultTyp = extendedAnalyzer.normalize(prenorm).asInstanceOf[T]
+    val resultTyp = resultAsWritten(prenorm, extendedAnalyzer.normalize(prenorm)).asInstanceOf[T]
 //   println("Static params helper normalized " + prenorm + " to " + resultTyp);
 
     // return (resultArrow,StaticArgs([U_i]))
     Some((resultTyp, resultArgs))
+  }
+
+  /**
+   * The normal form of a declaration's arrow type at its static args, with the
+   * result as the declaration has it where that holds a union or an
+   * intersection: the code generator names the JVM's method by it, and there the
+   * type stands as it is declared, also where the args make it smaller. The type
+   * of a call is the result reduced (DeclarationChoice).
+   */
+  private def resultAsWritten(declared: Type, normal: Type): Type = (declared, normal) match {
+    case (a: ArrowType, SArrowType(i, d, _, e, io, m)) if holdsJoinOrMeet(a.getRange) => SArrowType(i, d, a.getRange, e, io, m)
+    case _ => normal
+  }
+
+  /** A union, or an intersection that is not an overloaded function's type, which has an arrow for each declaration. */
+  private def isJoinOrMeet(node: Any): Boolean = node match {
+    case _: UnionType => true
+    case i: IntersectionType => !toListFromImmutable(i.getElements).exists(_.isInstanceOf[ArrowType])
+    case _ => false
+  }
+
+  /** Whether a union or an intersection stands in the type. */
+  def holdsJoinOrMeet(typ: Type): Boolean = {
+    object checker extends Walker {
+      var found = false
+      override def walk(node: Any): Any = if (isJoinOrMeet(node)) { found = true; node } else super.walk(node)
+    }
+    checker(typ); checker.found
+  }
+
+  /**
+   * The type of a value at typ, the result of a declaration at its static args:
+   * each union and intersection in it in its normal form. The result of
+   * if b then x else "s" end, for x: T, is a String where T is.
+   */
+  def reduced(typ: Type)(implicit analyzer: TypeAnalyzer): Type = if (!holdsJoinOrMeet(typ)) typ else {
+    object reducer extends Walker {
+      override def walk(node: Any): Any = if (isJoinOrMeet(node)) analyzer.normalize(node.asInstanceOf[Type]) else super.walk(node)
+    }
+    reducer(typ).asInstanceOf[Type]
   }
 
   /**

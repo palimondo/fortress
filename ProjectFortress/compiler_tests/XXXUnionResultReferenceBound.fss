@@ -1,0 +1,13 @@
+(* A name bound to a reference of a generic function whose undeclared result is a union has the arrow type of the instance, also where its static argument makes the union one type. *)
+component XXXUnionResultReferenceBound
+export Executable
+
+orNone[\T extends Any\](x: T, b: Boolean) = if b then x else "none" end
+
+run(): () = do
+    f = orNone[\String\]
+    assert(f("a", true) || "!", "a!", "a call of the name")
+    println("PASS")
+  end
+
+end
