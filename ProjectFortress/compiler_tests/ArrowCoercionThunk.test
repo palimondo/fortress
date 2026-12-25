@@ -1,0 +1,5 @@
+# A function of no parameters whose arrow type coerces to its parameter's arrow type runs in the wrapper that the arrow coercion makes, passed as an argument and as a conditional operator's thunk of a reduction.
+tests=ArrowCoercionThunk
+link
+run
+run_out_contains=PASS
