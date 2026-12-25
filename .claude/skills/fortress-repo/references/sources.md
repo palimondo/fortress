@@ -2685,3 +2685,21 @@ From the coordinator's list of the points gathered since the skill writer's last
 - `sources.md`: 18 citations of the specification by line, moved since `0d38731f18`. Each was read at the commit that wrote it. A passage that still stands has its line, and an entry of Appendix I its label, since each landing moves the lines there.
 - `gate.md`, step 8, and `tests-running.md`, the 52 demos: the cold read that `c6e01eada0`'s two changed sentences still owed. Step 8 now says what the command does and does not do. `gate-beside.sh`, its header and its first branch.
 - The cold read of the same day, 15 flags, settled by the skill writer. Declined: an action after R-1008's line, by P-180.
+
+## Climb batch 45's landing, 2026-12-25
+
+From the record landing's list of the sentences that the landing made false (`explorations/compile-ladder/climb-batch-45/record-landing/owed.md`, C206 to C222, and `entries-report.md`, "For the skill writer"), and the orientation admission's "Outside the orientation" (`explorations/compile-ladder/climb-batch-45/orientation/admission.md`), by the skill writer. The admission admitted no entry, so `revival-changes.md` stays as it was.
+
+- `SKILL.md`, "When you run something": the example of `ant clean`, cut. F-623; R-1680, fixed by `5246a31dd`.
+- `SKILL.md`, "Fortress as a language", static parameters: the modifier `covariant`. F-592; F-594; P-62; R-404.
+- `build-and-caches.md`, "After an edit": the row on a deleted source joined to the one on an edited source, and the bullet on the deleted source's classes. F-623; `useful/BuildSweep.java`. Supersedes, above, the line on "`ant clean` once, then `ant compileAll`".
+- `compiler.md`, "Before an edit": the two lists of switches, a new note. F-589; `repository/ProjectProperties.java:229-275`.
+- `compiler.md`, "Traps of the compiled path": the object whose one value parameter is a pair, cut, and the parameter of type `()`. F-378; R-1055, fixed by `374bc8ac3`. The function of no parameters at an arrow type that its own coerces to, cut. R-1084, fixed by `374bc8ac3`. The first argument of a generic call. R-322. Where the contravariance is ignored. R-851. Supersedes, above, the lines on R-1055 and R-1084.
+- `compiler.md`, "The checker's gaps": an `override` over a method of an imported trait. F-408; R-1760. The variables of a `where` clause without a trait constraint. F-256; R-1756.
+- `compiler.md`, "What the code generator does", and `library.md`, the bullet on a program's own number type: when a coercion of an imported component runs. F-348; R-1797.
+- `compiler.md`, "Testing an edit here": the switches are in an entry's name. F-589.
+- `interpreter.md`, "How walk evaluates a program": a functional method's parameters beside `self`. F-564; R-1728, fixed by `8730a8638`.
+- `library.md`, "The api and its component": a field of the api by its accessors. F-282; R-1702, fixed by `a339c50d7`; `ExportChecker.scala`, `satisfiedField` and `fieldFor`. The order of the types in a clause. F-612; `compiler_tests/ExportHeaderOrder`.
+- `gate.md`, "The suite on the compiled path": one caches folder. F-97.
+- `records.md`, `close`: a unit-test class in Scala. `ledger.py`, `close_test`; `explorations/compile-ladder/climb-batch-45/RECORD.md`, "Rules of work, for the skill writer".
+- `tests-writing.md`, "A test program": the names that need a receiver, new there. F-638; F-650.

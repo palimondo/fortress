@@ -58,7 +58,7 @@ Step 7 runs, on the compiled path, the programs of the interpreter's suite (`Pro
 
 The step also tries, under both libraries, each unlisted program of `ProjectFortress/tests/` whose `.fss` or `.test` file changed since the base. A tried program that passes joins the list; one that fails is only counted. A listed program leaves the list if its `.fss` file is gone, or if it fails and your brief declares that it leaves.
 
-Run it from the tree's root, detached, with its log in `tmp/gate/suite-compiled.txt`. It takes about 15 minutes. For each library, one JVM compiles all the programs, one after another, with 120 s for each. Then the programs run two at a time, each in a JVM of its own. A program whose compile gives something else there than alone shows a defect of the compiler, to be recorded, and its FAIL line stays red. `<base>` is your base. After the four arguments, name each program that your brief declares leaving the list:
+Run it from the tree's root, detached, with its log in `tmp/gate/suite-compiled.txt`. It takes about 15 minutes. For each library, one JVM compiles all the programs into one caches folder, one after another, with 120 s for each. Then the programs run out of that folder two at a time, each in a JVM of its own. So two programs of one name cannot stand on one library's list. A program whose compile gives something else there than alone shows a defect of the compiler, to be recorded, and its FAIL line stays red. `<base>` is your base. After the four arguments, name each program that your brief declares leaving the list:
 
     explorations/coordinator/tools/suite-compiled/run.sh explorations/compile-ladder/gate/suite-compiled.tsv \
         <base> tmp/gate/suite-compiled tmp/gate/out/suite-compiled [tests/X.fss ...]
