@@ -1,0 +1,15 @@
+(* An overloaded name bound to a variable that no arrow type receives is the overloaded function, also where one of its declarations has a varargs parameter (functions.tex, section "Function Applications"). *)
+component XXXOneLibraryOverloadedFnValueVarargs
+export Executable
+
+gv(x: String): String = "one"
+gv(x: ZZ32, y: ZZ32, zs: ZZ32...): String = "many"
+
+run(): () = do
+    f = gv
+    assert(f("a"), "one", "a call of one argument")
+    assert(f(1, 2), "many", "a call of two arguments")
+    println("PASS")
+  end
+
+end

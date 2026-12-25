@@ -1,0 +1,15 @@
+(* An overloaded name bound to a variable that no arrow type receives is the overloaded function, also where none of its declarations is less specific than each other one: a call runs the declaration of its argument (functions.tex, section "Function Applications"). *)
+component XXXOverloadedFnValueNoPrincipal
+export Executable
+
+pick(x: ZZ32): String = "ZZ32"
+pick(x: String): String = "String"
+
+run(): () = do
+    g = pick
+    assert(g(3), "ZZ32", "a call at ZZ32")
+    assert(g("a"), "String", "a call at String")
+    println("PASS")
+  end
+
+end

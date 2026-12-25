@@ -1,0 +1,3 @@
+tests=XXXOneLibraryOverloadedFnValueVarargs
+compile
+compile_exception_contains=no parameter of an arrow type receives it, and a declaration has static parameters or varargs
