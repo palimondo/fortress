@@ -1,26 +1,39 @@
-<!-- The boot note: what is in flight, for the coordinating session after a compaction, a clear, a stop or a lost container; what waits on the curator; and what the session is to do next. Written whole by the coordinator at 13:48 UTC on 2026-12-25, before a compaction; brought up to date at 13:55 UTC, after it, when the curator asked: "Don't launch yet. Should we /clear?" -->
+<!-- The boot note: what is in flight, for the coordinating session after a compaction, a clear, a stop or a lost container; what waits on the curator; and what the session is to do next. Written by the coordinator between 13:48 and 14:51 UTC on 2026-12-25, for the /clear that the curator decided on at 14:50. -->
 
 # Boot note
 
-**State at 13:55 UTC on 2026-12-25** (one hour later his time). `<scratchpad>` is `/tmp/claude-0/s/942566632896/scratchpad`. The log, line by line: `<scratchpad>/batch45/checkins.txt`, its last forty lines.
+**State at 14:51 UTC on 2026-12-25** (one hour later his time). `<scratchpad>` is `/tmp/claude-0/s/942566632896/scratchpad`. The log, line by line: `<scratchpad>/batch45/checkins.txt`, its last forty lines.
 
-He is here. **The launch of climb batch 46 is on hold by his word, 13:50 UTC: "Don't launch yet."** So after the boot: show him the picture, read the talk again (section 2) and go on with him. The run starts only when he says so.
+## The order after the /clear, in his words
 
-## 1. Climb batch 46: prepared, and held until his word
+At 14:50 UTC: "After the clear, I want you to ask a worker to read conversation from this point on: [his "🤯 is another record consolidation due?!"] (And its reference) then identify messages related to the ticket, discard them, and give you a clear conversation text for only points touching on this and the research related to it. Then you'll launch batch. It still has a go. I just want this and fresh skill to be as early in your skill [context, by my reading] as possible."
 
-- **His go of 13:45 UTC, "Yes, launch batch 46.", is held by his "Don't launch yet." of 13:50.** Before the go he had heard: 12 to 13M tokens, about 5 % of this week, 10 to 13 hours, the pieces stand on each other, no full test has seen the finished stack, a few rare defects stay open.
-- **Everything up to the launch commit is done and pushed; no run was started, and no worker runs.** `explorations/compile-ladder/plan-46/LAUNCH.md` (`0e0849894e`) has the call with its args, nine checks before it, the steps right after it, and a resume. The base is `ad3f58c981`, built in `/home/user/fortress-base46`; the launch commit is `6eebadc6ba`. The planner was agent `a1cc610c1396e73d1`. If he wants a `/clear`, it comes before the launch, since only the session that starts a run can resume it. While the launch is held, no code goes on `main`, or the base has to be made anew.
-- **When he releases it, read `references/batch.md` first** (the go, the launch, "While it runs"). Then go by `LAUNCH.md`: its checks, the call with the Workflow tool, then write the run's ID and task ID into this note and into `<scratchpad>/batch46/checkins.txt`, and arm check-ins 45 minutes apart.
+So, in this order:
+
+1. Load `fortress-repo`, then `coordinator`, with the Skill tool.
+2. Send the worker at once with the brief below, wait for it, and read its text whole, before the facts, POSITIONS and the rest of the boot. The model check and the backup check (steps 2 and 3 of the boot) can run while it works.
+3. The rest of the boot.
+4. Launch climb batch 46 (section 1).
+5. Go on with him on the talk (section 2).
+
+**The worker:** a fresh one with the Agent tool, `general-purpose`, Opus, no clone. The brief:
+
+> The curator of this project and the coordinating session (you work for it) talked today about how the project's memory, its record of facts and decisions, should be made better. The coordinator has lost that talk from its context, and wants it back as it was said, without the other subjects that ran between. Read the conversation from the coordinator's message `661caa70-2381` (11:35 UTC on 2026-12-25), which the curator quotes when the subject opens at `767c4f86-a7a9` (11:52), to its end, both sides, with `/home/user/fortress/.claude/skills/coordinator/scripts/workbench.py` (`2026-12-25T11:35 now --who both`; `--help` gives the rest).
+> List the messages with `--short` first. One subject to leave out whole is the safety stop and the curator's ticket on it (issue 120489), most of 12:10 to 12:33: tell those messages by their openings, and don't print them whole. Leave out too what is only about other work, such as climb batch 46, the launch, the compaction and the `/clear`.
+> Keep every message, and every part of a mixed message, that touches the project's memory, the record's consolidation, how the questions about it were asked, or the research on it: word for word, in order, each with its speaker, its time and its ID, and `[…]` where you cut. Beside each point of the coordinator's that rests on a worker's research, name the report's file. The reports lie in `/tmp/claude-0/s/942566632896/scratchpad/consolidation/` and `/tmp/claude-0/s/942566632896/scratchpad/record-by-marks/`. After the talk, give for each report the question that it was sent with, and in a few sentences what it found, marked as yours. Judge nothing and propose nothing.
+> Write the text to `/tmp/claude-0/s/942566632896/scratchpad/the-talk-on-the-memory.md`, and nothing into the repository, which is public. Your last message gives the path, its length, and what you left out, by ID.
+
+## 1. Climb batch 46: prepared, its go stands, launched as step 4
+
+- **His go:** "Yes, launch batch 46." (13:45 UTC). He held it at 13:49 ("Don't launch yet."), and gave it again at 14:50 for after the worker's text: "Then you'll launch batch. It still has a go." Before the go he had heard: 12 to 13M tokens, about 5 % of this week, 10 to 13 hours, the pieces stand on each other, no full test has seen the finished stack, a few rare defects stay open.
+- **Everything up to the launch commit is done and pushed; no run was started, and no worker runs.** `explorations/compile-ladder/plan-46/LAUNCH.md` (`0e0849894e`) has the call with its args, nine checks before it, the steps right after it, and a resume. The base is `ad3f58c981`, built in `/home/user/fortress-base46`; the launch commit is `6eebadc6ba`. The planner was agent `a1cc610c1396e73d1`. `LAUNCH.md` still says that the launch is on hold: that ended with his word of 14:50. Until the launch no code goes on `main`, or the base has to be made anew. Only the session that starts a run can resume it.
+- **Read `references/batch.md` first** (the go, the launch, "While it runs"). Then go by `LAUNCH.md`: its checks, the call with the Workflow tool, then write the run's ID and task ID into this note and into `<scratchpad>/batch46/checkins.txt`, and arm check-ins 45 minutes apart.
 - From the launch to the landing nobody edits the `fortress-repo` skill, and nothing else that changes code goes on `main`. A fault in one piece holds up those above it; two pieces on which no other rests can drop out alone, F (published facts) and C (what is wanted of an expression).
 - The stack: `wip/together-46`, its commits and builds in the planner's report (the log, 13:4x) and in `CLIMB-BATCH-46.md`. The post-batch review also answers the six questions on the rewritten worker skill: `process-engineering/skill-principles/MEASURES.md`.
 
 ## 2. The talk to go on with: what questions decide about the project's memory
 
-**His order: "Read relevant part of the conversation from inciting incident after the compaction."** Do it right after the boot, both sides, about 12K tokens, in two calls. What lies between them is another matter, the safety stop and his ticket (https://github.com/anthropics/claude-code/issues/120489):
-
-    W=/home/user/fortress/.claude/skills/coordinator/scripts/workbench.py
-    python3 $W 2026-12-25T11:33 2026-12-25T12:07 --who both
-    python3 $W 2026-12-25T12:33 2026-12-25T13:43 --who both
+The worker of step 2 above brings the talk back. If its text falls short, a message is one call away: `workbench.py ID -C 2`.
 
 - It began with his "🤯 is another record consolidation due?!" (`767c4f86-a7a9`). My first answer had false premises, my second proposal answered another question, my third repeated a worker's report. **He now wants no proposal.** He looks at the process of asking: "I'm now more interested in checking the process of asking the questions … Don't jump to proposals." And on my list of open questions: "you are applying no filter. Is this question relevant in this context?"
 - What I had answered last: the lack of a filter was mine. He asks the one question that the situation calls for, and its answer decides the next. The one that decides here, by my reading: **when I forgot something, was it missing from what I had in front of me, or did I have it and not use it?** He has not answered to that yet. Nothing has been started on it. `workbench.py --hand ID THING` tells for a past moment whether a thing stood in the context, in the files or only in the talk.
@@ -46,7 +59,7 @@ The orientation part, 24.2K characters against 12K. `wip/study-scripts` (`4549c7
 
 ## Session
 
-- Model Opus 5.6. No check-in is armed. The machine started at 09:20 UTC; the next stop of the process perhaps about 22:00. The week: 8 % used at 13:45 by his page; it ends on 1 January at 10:00 UTC, and the double limits on 4 January.
+- Model Opus 5.6. No check-in is armed, and no worker runs. The machine started at 09:20 UTC; the next stop of the process perhaps about 22:00. The week: 8 % used at 13:45 by his page; it ends on 1 January at 10:00 UTC, and the double limits on 4 January.
 - Push, in a Bash call of its own: `git push --atomic origin main main:claude/worker-brief-fable-vnnuv8 main:blinded-fable`. Footer: `Co-Authored-By: Claude <noreply@anthropic.com>` and the session line, no model name.
 - The probe session (`session_01DVPMEiwBWTwQy19cfnL7dd`) stays on call until its pieces have landed, then it lies dormant.
 - Pages: both skills old against new, https://claude.ai/artifact/RxLsTaXcB4PEvBTHFfbWrR and https://claude.ai/artifact/1aRCwcFuXZhycC4cB2F4GL ; how he asks, https://claude.ai/artifact/ESHYAEYp3Zp9yQmmtHbL4m ; where agreements slip, https://claude.ai/artifact/RvjyKCciX3sGyuEKVt1s7W ; mistakes that come back, https://claude.ai/artifact/Rs555e6VKVQ5cxtWiW9inN ; skill drafts, https://claude.ai/artifact/9tX3rwtAgYHgbu8XZQtNhr ; `fortress-repo` changes, https://claude.ai/artifact/Jo2YVmkhWec3rTqnqZhB9P ; revival, https://claude.ai/artifact/8Gg1f2ZRXg462qmhcwx1T5 ; the checker, https://claude.ai/artifact/SrDZcecKRy7KbCaQiQCRUm .
