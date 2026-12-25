@@ -2,6 +2,10 @@
 
 # Held list
 
+## Held in chat (2026-12-25)
+
+- 00:21 **For later, and now more urgent: a boot from a small context, by a memory in levels.** His words: "So we really need to find a way to consolidate the record further. The hierarchical memory idea, of how the Claude.ai gets to such crisp nuggets will be more urgent. I would prefer if we could work with smaller context from boot. But dunno how yet. Problem for later." It came up since newer versions of Claude Code compact near 367K by themselves, and the boot puts about 230K into the context (`reviews/copy-practice-2026-12-24.md`). The requirement stands as point 23 of `process-engineering/workbench/REQUIREMENTS.md`, not built; his earlier words on it are the line of 10:34 on 12-19 below. What it can start from now: the annotations with their topics, from August on, and the pass that follows one matter over many weeks. Whether his "dumb zone" shows in the coordinator's mistakes is being counted.
+
 ## Held in chat (2026-12-24)
 
 **For his return, reports, one line each** (from the record's landing for climb batches 43, 44 and 44b, ended 18:58 UTC):
