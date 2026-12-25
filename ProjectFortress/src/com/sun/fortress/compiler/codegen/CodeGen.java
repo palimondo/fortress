@@ -56,7 +56,6 @@ import com.sun.fortress.compiler.index.Method;
 import com.sun.fortress.compiler.index.TraitIndex;
 import com.sun.fortress.compiler.index.TypeConsIndex;
 import com.sun.fortress.compiler.index.Variable;
-import com.sun.fortress.compiler.nativeInterface.SignatureParser;
 import com.sun.fortress.compiler.typechecker.StaticTypeReplacer;
 import com.sun.fortress.compiler.typechecker.TypeNormalizer;
 import com.sun.fortress.exceptions.CompilerError;
@@ -180,6 +179,7 @@ import com.sun.fortress.runtimeSystem.InstantiatingClassloader;
 import com.sun.fortress.runtimeSystem.MethodInstantiater;
 import com.sun.fortress.runtimeSystem.Naming;
 import com.sun.fortress.runtimeSystem.RTHelpers;
+import com.sun.fortress.runtimeSystem.SignatureParser;
 import com.sun.fortress.scala_src.overloading.OverloadingOracle;
 import com.sun.fortress.scala_src.typechecker.CFormula;
 import com.sun.fortress.scala_src.typechecker.ExportChecker;
@@ -720,8 +720,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         // generation and the result is not reentrant (ie if we call
         // run() recursively we lose).
 
-        mv = cw.visitCGMethod(ACC_PUBLIC + ACC_STATIC, NamingCzar.SPRINGBOARD_NAME,
-                            NamingCzar.SPRINGBOARD_DESC, null, null);
+        mv = cw.visitCGMethod(ACC_PUBLIC + ACC_STATIC, Naming.SPRINGBOARD_NAME,
+                            Naming.SPRINGBOARD_DESC, null, null);
         mv.visitCode();
 
         // new packageAndClassName()

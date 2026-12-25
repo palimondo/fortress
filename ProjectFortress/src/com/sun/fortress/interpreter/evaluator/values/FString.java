@@ -11,7 +11,7 @@
 
 package com.sun.fortress.interpreter.evaluator.values;
 
-import com.sun.fortress.nodes_util.Unprinter;
+import com.sun.fortress.useful.Useful;
 
 
 public class FString extends FNativeObject {
@@ -29,7 +29,7 @@ public class FString extends FNativeObject {
     }
 
     public String toString() {
-        return "\"" + Unprinter.enQuote(val) + "\"";
+        return "\"" + Useful.enQuote(val) + "\"";
     }
 
     public boolean seqv(FValue v) {

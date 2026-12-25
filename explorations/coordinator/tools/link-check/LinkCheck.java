@@ -59,11 +59,13 @@ public class LinkCheck implements Opcodes {
         List<String> twice = new ArrayList<>();
         r.accept(new ClassVisitor(ASM9) {
             public MethodVisitor visitMethod(int a, String n, String d, String s, String[] e) {
-                if (c.methods.put(n + d, a) != null) twice.add(n);
+                Spelled m = template ? stamped(n, d) : new Spelled(n, d);
+                if (c.methods.put(m.name + m.desc, a) != null) twice.add(n);
                 return null;
             }
             public FieldVisitor visitField(int a, String n, String d, String s, Object v) {
-                if (c.fields.put(n + ":" + d, a) != null) twice.add(n);
+                Spelled f = template ? stamped(n, d) : new Spelled(n, d);
+                if (c.fields.put(f.name + ":" + f.desc, a) != null) twice.add(n);
                 return null;
             }
         }, ClassReader.SKIP_CODE);
@@ -77,6 +79,39 @@ public class LinkCheck implements Opcodes {
         c.bytes = bytes;
         toCheck.add(c);
         for (String m : twice) found("CLASS FILE", outline(m) + " twice in " + outline(c.name), plain(c.name) + " declares " + plain(m) + " twice", c.name + " : " + m);
+    }
+
+    /** A member's name and descriptor. */
+    record Spelled(String name, String desc) { }
+
+    /**
+     * A member of a template as stamping writes it. The template keeps a union or an intersection in a descriptor, since the
+     * type can name a static parameter; stamping makes it Object, and its text a part of the member's name, but for a
+     * constructor's (ManglingClassWriter.erases). So no class that the JVM loads holds the member as the template spells it.
+     */
+    static Spelled stamped(String name, String desc) {
+        if (!desc.contains(Naming.UNION_OX) && !desc.contains(Naming.INTERSECTION_OX)) return new Spelled(name, desc);
+        StringBuilder text = new StringBuilder();
+        String erased = Naming.mangleMethodSignature(Naming.demangleMethodSignature(desc), text, true);
+        return new Spelled(text.length() == 0 || Naming.pointyDelimitedInitMethod(name) ? name : Naming.mangleMemberName(Naming.demangleFortressIdentifier(name) + text), erased);
+    }
+
+    /** The types of a frame, or of a stack, likewise. */
+    static List<Object> stamped(List<Object> types) {
+        if (types != null) types.replaceAll(t -> t instanceof String s && stamped("", "L" + s + ";").desc.equals("Ljava/lang/Object;") ? "java/lang/Object" : t);
+        return types;
+    }
+
+    static void stamped(ClassNode template) {
+        for (MethodNode m : template.methods) {
+            Spelled d = stamped(m.name, m.desc);
+            m.name = d.name; m.desc = d.desc;
+            for (AbstractInsnNode i : m.instructions) {
+                if (i instanceof MethodInsnNode x) { Spelled u = stamped(x.name, x.desc); x.name = u.name; x.desc = u.desc; }
+                else if (i instanceof FieldInsnNode x) { Spelled u = stamped(x.name, x.desc); x.name = u.name; x.desc = u.desc; }
+                else if (i instanceof FrameNode x) { x.local = stamped(x.local); x.stack = stamped(x.stack); }
+            }
+        }
     }
 
     /** The class of that name, or null. */
@@ -279,6 +314,7 @@ public class LinkCheck implements Opcodes {
         ClassNode n = new ClassNode();
         try { new ClassReader(c.bytes).accept(n, ClassReader.EXPAND_FRAMES); }
         catch (RuntimeException e) { found("CLASS FILE", outline(c.name), plain(c.name) + " cannot be read: " + e, c.name + " : " + e); return; }
+        if (c.params != null) stamped(n);
         C s = c.sup == null ? null : named(c, "its header", "", c.sup);
         if (s != null && (s.isInterface() || (s.acc & ACC_FINAL) != 0))
             found("CLASS FILE", outline(c.name) + " extends " + outline(s.name), plain(c.name) + " extends " + plain(s.name) + (s.isInterface() ? ", an interface" : ", which is final"), c.name + " extends " + s.name);
