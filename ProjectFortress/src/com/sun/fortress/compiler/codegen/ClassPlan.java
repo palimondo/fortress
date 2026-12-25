@@ -598,11 +598,12 @@ public final class ClassPlan {
 
     /**
      * Whether a call that top takes can run o in top's place.  At equal parameter types, only a
-     * declaration below top whose bounds leave out some of top's static arguments: one that
-     * takes them all replaces top.
+     * declaration whose bounds leave out some of top's static arguments, and which is declared
+     * below top, where one that takes them all replaces top, or has bounds within top's, as
+     * another of the same type.
      */
     private boolean moreSpecific(Member o, Member top, View v) {
-        return v.takesAll(top, o) && (!v.takesAll(o, top) || (declaredBelow(o, top) && !v.boundsWithin(top, o)));
+        return v.takesAll(top, o) && (!v.takesAll(o, top) || ((declaredBelow(o, top) || v.boundsWithin(o, top)) && !v.boundsWithin(top, o)));
     }
 
     /* The plan. */
