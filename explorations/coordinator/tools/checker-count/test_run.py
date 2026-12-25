@@ -252,6 +252,13 @@ class Readings(unittest.TestCase):
         rc, again = self.stage("two", some, 0, scratch="one", stamp="build 2")
         self.assertEqual((rc, again), (0, first))
 
+    def test_a_class_that_an_earlier_run_left_does_not_stand_before_the_trees(self):
+        old = os.path.join(self.d, "one.scratch", "classes", "com", "sun", "fortress", "compiler")
+        os.makedirs(old)
+        write(old, "StaticChecker.class", "of another compiler")
+        rc, _ = self.stage("one", CLEAN, 0)
+        self.assertEqual((rc, os.path.exists(os.path.join(old, "StaticChecker.class"))), (0, False))
+
 
 if __name__ == "__main__":
     unittest.main()

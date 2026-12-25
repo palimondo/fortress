@@ -64,6 +64,7 @@ SCRATCH=${2:-${TMPDIR:-/tmp}/checker-count.$$}
 OVERLOAD_CACHE=false     # the overloading checker's memo, off: see the header
 
 rm -f "$OUT"
+rm -rf "$SCRATCH/classes"     # it stands first on the classpath, so a class that another driver left there would hide the tree's
 mkdir -p "$SCRATCH/classes" "$SCRATCH/caches" "$(dirname "$OUT")" || exit 1
 STAMP=$(cat "${COUNT_STAMP:-$FH/ProjectFortress/build/implementation.stamp}" 2>/dev/null)
 CP=$("$FH/bin/fortress_classpath" 2>/dev/null | tail -1)
