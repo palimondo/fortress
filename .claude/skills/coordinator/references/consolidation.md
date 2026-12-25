@@ -2,7 +2,7 @@
 
 This part is for work on entries of FACTS or POSITIONS, or on rows of the gap ledger. It can be a handful of facts or a whole file. What a good entry is stands in `references/record.md`.
 
-The record landing rewrites what a batch changed, and the clarity workflow any entries that you name by number. Both hold to the same rules of an entry.
+The clarity workflow rewrites any entries that you name by number. After each batch it takes the facts that somebody wrote or reworded, and then the record landing brings the record in line with the batch (`references/batch.md`, "The landing"). Both hold to the same rules of an entry.
 
 ## A consolidation
 

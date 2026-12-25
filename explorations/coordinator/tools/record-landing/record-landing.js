@@ -39,7 +39,7 @@ const SONNET = FABLE_WEEK ? { model: FABLE_MODEL, effort: 'low' } : { model: 'so
 // the entries the landing changed (README.md, "Landing its result"); then the skill update, its cold read, its
 // fixes, the page and the pushes (README.md, "The skill update"); then the revival page's update, its commit, its
 // push and its republish (README.md, "The revival page"). A replay lands nothing and runs no update.
-// One run does it all, as the coordinator skill's batch.md, "The landing", step 4, says: the stages from the
+// One run does it all, as the coordinator skill's batch.md, "The landing", step 5, says: the stages from the
 // orientation update on follow the land in the same run, with no step of the coordinator's between. With late, they
 // run alone, from what main holds: the record's landed commits, found by their message, and the facts list of the
 // landed diff.md. That serves a landing whose run stopped after its push, and the landings of climb batches 36b, 37
@@ -191,7 +191,7 @@ if (facts.length) {
   result.orientation = { skipped: 'diff.md, "Next", names no entry' }
 }
 
-// The skill update (the coordinator skill's batch.md, "The landing", step 4, and skill-rewrite.md, "The method",
+// The skill update (the coordinator skill's batch.md, "The landing", step 5, and skill-rewrite.md, "The method",
 // step 7): the skill writer, a headless Opus session through ../skill-writer.sh, installs the sections that the
 // orientation judge accepts and brings the fortress-repo skill in line with the landing, from the landing's
 // own list of the sentences it made false (skills.sh writes the task from skill-task.md and the landed files);
