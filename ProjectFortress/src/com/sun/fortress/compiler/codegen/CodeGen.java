@@ -2417,7 +2417,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         InstantiatingClassloader.generalizedCastTo(mv, NamingCzar.jvmTypeDesc(chainType, libApi, Flatten.Role.CAST_TARGET));
         mv.visitMethodInsn(INVOKESTATIC, pkgClassAndMethod.first(), pkgClassAndMethod.second(),
                            NamingCzar.jvmTypeDesc(arrow, libApi, Flatten.Role.METHOD));
-        throwValue(Left.at(arrow.getRange()));
+        // The range names its type as the library's api does, which is no type's name here.
+        throwValue(Left.at(null));
     }
 
     private Type getType(TypeOrPattern t) {
