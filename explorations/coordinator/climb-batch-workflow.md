@@ -11,7 +11,7 @@ A climb batch is a set of changes that agents make side by side and that land to
 |---|---|---|
 | Disk | one small agent | the free disk, whether the base build holds the compiled one library, the first count of killed programs |
 | Rungs, side by side | for each rung a worker, then its skeptic; a judge only where the two cannot settle a point; one round of repair only on the judge's word | a branch for each rung, with `REPORT.md`, `record.md` and `SKEPTIC.md` |
-| Gather | one agent | the approved rungs on `main`, one commit each; the merged code built, with both libraries |
+| Gather | one agent | the approved rungs on `main`, one commit each, and each commit builds; the merged code built, with both libraries, and every expected failure of the suites run once on it (`tools/expected-failures.sh`) |
 | Gate | one agent | every test run once on that code; `green`, or the red lines |
 | beside it: Record, then Review | one agent each, one after the other | the project's record brought in line; the whole change read once |
 | Judges and repairs of the merged tree | only for a finding that touches code, or a red gate | a ruling; a repair, and only what it can change run again |

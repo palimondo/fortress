@@ -26,7 +26,14 @@ A rung goes after every rung that it lands only with (named in your message). Am
 
 ## Then
 
-1. `explorations/coordinator/tools/after-repair/stages-fit.sh`: refresh what it calls stale, and commit that.
-2. Build: `ant compileAll`, detached, then `explorations/coordinator/tools/library-build.sh`. If the merged code does not build, mend what the merge broke, such as a name that one rung moved and another uses, in a commit that says so. If it takes more than that, the rungs do not fit together: return `built` false, and why.
-3. If a skeptic left a program for the merged code (`leftForGather`), run it now, and return what it printed in `programsRun`.
-4. Leave nothing of yours uncommitted, and look at `git log --oneline` from where you started: a commit that is not yours is somebody else's work in the code that the gate will test. Name it in `foreignCommits`.
+1. `explorations/coordinator/tools/after-repair/stages-fit.sh`: refresh what it calls stale.
+2. Build: `ant compileAll`, detached, then `explorations/coordinator/tools/library-build.sh`. If the merged code does not build, mend what the merge broke, such as a name that one rung moved and another uses. If it takes more than that, the rungs do not fit together: return `built` false, and why.
+3. `explorations/coordinator/tools/expected-failures.sh tmp/gather/expected-failures`, detached: every expected failure of the suites, in about three minutes. A red one says that the rungs have repaired a defect or lost a refusal, and nobody noticed. The gate would say so an hour later, and it would cost a judge and a repair. Settle it by the skill's `tests-writing.md`, "Promoting an `XXX` test", and return it in `repairedUnseen`. What you cannot settle stays red, for the gate's judge.
+4. Put each mend of yours into the commit of the rung that it belongs to, between two rungs the later one. Then every commit that lands builds, and whoever looks for a later fault by halves can stop at any of them. The review sees no commit of a mend, so name each in `conflicts`.
+
+       git commit --fixup=<that commit> -- <paths>
+       GIT_SEQUENCE_EDITOR=true git rebase -i --autosquash "$(cat tmp/gather/head-before-batch-$BATCH)"
+
+   This writes the commits after the first mended one anew. If one of these is pushed or somebody else's, the mend stays a commit of its own.
+5. If a skeptic left a program for the merged code (`leftForGather`), run it now, and return what it printed in `programsRun`.
+6. Leave nothing of yours uncommitted, and look at `git log --oneline` from where you started: a commit that is not yours is somebody else's work in the code that the gate will test. Name it in `foreignCommits`.
