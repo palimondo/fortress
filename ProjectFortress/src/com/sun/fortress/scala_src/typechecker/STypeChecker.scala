@@ -505,6 +505,21 @@ abstract class STypeChecker(val current: CompilationUnitIndex,
    */
   def typeCheck(node: Node): Node = check(node)
 
+  /**
+   * Check a declaration of the component, or a member of a type. An error of
+   * the program that ends its check, as a parameter without a type, is
+   * signalled as the others are, and the declaration stays as it was.
+   */
+  def checkDecl(d: Decl): Decl =
+    try {
+      check(d).asInstanceOf[Decl]
+    }
+    catch {
+      case e: TypeError =>
+        errors.signal(e)
+        d
+    }
+
   /** The declarations of the component that the check died on, each with what it threw, the last first. */
   var died: List[(Decl, Throwable)] = Nil
 
@@ -517,7 +532,7 @@ abstract class STypeChecker(val current: CompilationUnitIndex,
   protected def checkAlone(d: Decl): Decl = {
     val before = errors.errors
     try {
-      check(d).asInstanceOf[Decl]
+      checkDecl(d)
     }
     catch {
       case e: ProgramError if e.getLoc.isSome =>

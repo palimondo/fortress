@@ -1,0 +1,21 @@
+(* A parameter without a type ends the check of the declaration that has it. Its error is reported beside those of the other declarations, and of the other members of its object. *)
+component MissingParameterTypeReported
+export Executable
+
+number(): ZZ32 = "text"
+
+first(a): ZZ32 = 1
+
+object Crate()
+    put(x): ZZ32 = 2
+    get(): ZZ32 = "get"
+end
+
+local(): ZZ32 = do
+    inner(k): ZZ32 = 3
+    inner(4)
+end
+
+run(): () = println("no")
+
+end

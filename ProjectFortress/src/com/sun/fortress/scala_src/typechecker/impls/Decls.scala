@@ -119,13 +119,13 @@ trait Decls { self: STypeChecker with Common =>
               val newDecls = decls.map( (d:Decl) => d match {
                                         case SFnDecl(_,_,_,_,_) =>
                                           // methods see extra variables in scope
-                                          method_checker.check(d).asInstanceOf[Decl]
+                                          method_checker.checkDecl(d)
                                         case SVarDecl(_,lhs,_) =>
                                           // fields see other fields
-                                          val newD = field_checker.check(d).asInstanceOf[Decl]
+                                          val newD = field_checker.checkDecl(d)
                                           field_checker = field_checker.extend(lhs)
                                           newD
-                                        case _ => checkerWSparams.check(d).asInstanceOf[Decl] } )
+                                        case _ => checkerWSparams.checkDecl(d) } )
               STraitDecl(info,
                          STraitTypeHeader(sparams, mods, name, where,
                                           throwsC, contract, extendsC, params, newDecls),
@@ -172,17 +172,17 @@ trait Decls { self: STypeChecker with Common =>
               val newDecls = decls.map( (d:Decl) => d match {
                                         case SFnDecl(_,_,_,_,_) =>
                                           // Methods get some extra vars in their declarations
-                                          method_checker.check(d).asInstanceOf[Decl]
+                                          method_checker.checkDecl(d)
                                         case SVarDecl(_,lhs,_) =>
                                           // Fields get to see earlier fields, each with
                                           // the type that its check gives it
-                                          val newD = field_checker.check(d).asInstanceOf[Decl]
+                                          val newD = field_checker.checkDecl(d)
                                           field_checker = field_checker.extend(newD match {
                                             case SVarDecl(_, checked, _) =>
                                               checked.filter(_.getIdType.isSome)
                                             case _ => lhs.filter(_.getIdType.isSome) })
                                           newD
-                                        case _ => checkerWSparams.check(d).asInstanceOf[Decl] } )
+                                        case _ => checkerWSparams.checkDecl(d) } )
               SObjectDecl(info,
                           STraitTypeHeader(sparams, mods, name, where,
                                            throwsC, newContract, extendsC, params, newDecls),
