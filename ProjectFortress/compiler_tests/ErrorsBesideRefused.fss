@@ -17,7 +17,9 @@ object Disk(side: Frame[\String\]) extends Shape end
 draw(s: Shape): ZZ32 requires { "round" } = 1
 draw(d: Disk): String = "disk"
 
-(* neither pair rests on the type that the wrong call of size gives *)
+(* no pair of one parameter type, or without a meet, rests on what one returns, written or given by a wrong call of size *)
+made(n: ZZ32): Frame[\String\] = Frame[\String\]()
+made(n: ZZ32): ZZ32 = 1
 twice(n: ZZ32) = size("two")
 twice(n: ZZ32): ZZ32 = 2
 pick(x: String, y: Object) = size("three")

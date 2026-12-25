@@ -135,9 +135,10 @@ object FollowUps {
 
 /**
  * The declarations that errors refuse, so far as other declarations read them.
- * One is refused as a whole where an error lies in its header. It is refused in
- * its type alone where this is not written and an error lies in the body that
- * gives it. An error in a contract refuses none.
+ * One is refused as a whole where an error lies in its header. A function or
+ * method is refused in what it returns alone where the error lies in its return
+ * type, or, if that is not written, in the body that gives it; so is a variable
+ * whose type is not written. An error in a contract refuses none.
  *
  * An api writes the api of each name that it takes from another, and a
  * component does once its names are bound; before that a component's name can
@@ -149,7 +150,7 @@ private class Refused(unit: CompilationUnit, env: GlobalEnvironment) {
   private val declarations: List[Declared] = Declared.in(unit)
   private lazy val apis: List[CompilationUnit] = toSet(env.apis.keySet).toList.map(env.api(_).ast)
 
-  /* The places of the refused declarations, and of those that are refused in their type alone. */
+  /* The places of the refused declarations, and of those that are refused in what they return or hold alone. */
   private var refused = Set[String]()
   private var untyped = Set[String]()
 
@@ -167,7 +168,8 @@ private class Refused(unit: CompilationUnit, env: GlobalEnvironment) {
   /** An error lies at p. One of a type check at a whole declaration is about its body. */
   def at(p: Span, typing: Boolean): scala.Unit =
     for (d <- declarationAt(p) if !d.inContract(p)) {
-      if (!(d.inBody(p) || typing && d.isAt(p))) refuse(d, false)
+      if (d.inReturnType(p)) refuse(d, true)
+      else if (!(d.inBody(p) || typing && d.isAt(p))) refuse(d, false)
       else if (d.typeIsFound) refuse(d, true)
     }
 
@@ -245,13 +247,14 @@ private class Refused(unit: CompilationUnit, env: GlobalEnvironment) {
       // An exported declaration, against the unit's of its name.
       e.without(d => { val exported = new Declared(d, None, "")
                        exported.names.exists(n => functions(n) || owners(n)) ||
-                       (exported.names ++ exported.namedInHeader ++ exported.namedInParameters).exists(types) })
+                       (exported.names ++ exported.namedInHeader ++ exported.namedInParameters ++ exported.namedInReturnType).exists(types) })
     case _ =>
       val found = FollowUps.places(e).flatMap(declarationAt(_))
       // The members of one type meet whatever its header says, those of two types by what these extend.
       val owners = found.flatMap(_.owner)
+      def ofReturnType(d: Declared) = e.isInstanceOf[ReturnTypeError] || FollowUps.places(e).exists(d.inReturnType(_))
       if (found.exists(reads) || owners.map(_.place).distinct.size > 1 && owners.exists(reads) ||
-          e.isInstanceOf[ReturnTypeError] && found.exists(d => untyped(d.place))) None else Some(e)
+          found.exists(d => (untyped(d.place) || d.namedInReturnType.exists(types)) && ofReturnType(d))) None else Some(e)
   }
 
   /**
@@ -316,9 +319,14 @@ private class Declared(node: ASTNode, val outer: Option[Declared], val home: Str
     case _ => None
   }
 
+  private val returnType: Option[Type] = node match {
+    case f: FnDecl => toOption(f.getHeader.getReturnType)
+    case _ => None
+  }
+
   /** Whether the declaration's type is not written, but that of its body. */
   val typeIsFound: Boolean = body.isDefined && (node match {
-    case f: FnDecl => f.getHeader.getReturnType.isNone
+    case f: FnDecl => returnType.isEmpty
     case v: VarDecl => toListFromImmutable(v.getLhs).exists(_.getIdType.isNone)
     case _ => false
   })
@@ -331,6 +339,7 @@ private class Declared(node: ASTNode, val outer: Option[Declared], val home: Str
   })
   def inBody(p: Span): Boolean = body.exists(b => Declared.within(p, NU.getSpan(b)))
   def inContract(p: Span): Boolean = contract.exists(c => Declared.within(p, NU.getSpan(c)))
+  def inReturnType(p: Span): Boolean = returnType.exists(t => Declared.within(p, NU.getSpan(t)))
 
   /** The static parameters in its scope: what bears such a name here is no declared type. */
   lazy val staticParameters: Set[String] = outer.map(_.staticParameters).getOrElse(Set[String]()) ++ (node match {
@@ -340,11 +349,11 @@ private class Declared(node: ASTNode, val outer: Option[Declared], val home: Str
 
   private def named(parts: Any*): Set[String] = Declared.namedIn(home, parts: _*) -- staticParameters.map(home + _)
 
-  /** The names in the header, without the contract, and without an object's parameters, which are declarations. */
+  /** The names in the header, without the contract and the return type, and without an object's parameters, which are declarations. */
   lazy val namedInHeader: Set[String] = node match {
     case f: FnDecl =>
       val h = f.getHeader
-      named(h.getStaticParams, h.getWhereClause, h.getParams, h.getReturnType)
+      named(h.getStaticParams, h.getWhereClause, h.getParams)
     case t: TraitObjectDecl =>
       val h = t.getHeader
       named(h.getStaticParams, h.getWhereClause, h.getExtendsClause) ++ (t match {
@@ -360,6 +369,8 @@ private class Declared(node: ASTNode, val outer: Option[Declared], val home: Str
     case t: TraitObjectDecl => named(t.getHeader.getParams)
     case _ => Set()
   }
+
+  lazy val namedInReturnType: Set[String] = named(returnType)
 
   /** The names of the types that a trait or an object extends. */
   lazy val parents: Set[String] = node match {
