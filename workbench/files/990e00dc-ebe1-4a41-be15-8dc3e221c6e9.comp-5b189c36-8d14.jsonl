@@ -40,3 +40,6 @@
 {"id": "55c3f39c-3952", "file": "explorations/coordinator/PLAN.md", "version": "8561e29e2c95", "how": "read", "part": "28-45, filtered"}
 {"id": "55c3f39c-3952", "file": "explorations/coordinator/CLIMB-BATCH-46.md", "version": "58906d42439c", "how": "searched", "part": "5-5 36-36 226-226 262-262 476-476 506-506 520-520 531-531", "words": "^## "}
 {"id": "39bbfaeb-6fcb", "file": "explorations/coordinator/CLIMB-BATCH-46.md", "version": "58906d42439c", "how": "read", "part": "5-35"}
+{"id": "dae615a2-8da1", "file": "/tmp/claude-0/s/942566632896/scratchpad/landing-gap/what-the-landing-leaves.md", "how": "read"}
+{"id": "dae615a2-8da1", "file": "explorations/coordinator/FACTS.md", "version": "8cfad1f0d2ac", "how": "read", "part": "F-621", "entries": ["F-621"], "entries_cut": ["F-502", "F-519", "F-589", "F-592", "F-634", "F-646"]}
+{"id": "dae615a2-8da1", "file": "explorations/fortress-gap-ledger.md", "version": "cd3993c5edc9", "how": "read", "part": "part", "entries_cut": ["R-10", "R-11", "R-12"]}
