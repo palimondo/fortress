@@ -15,6 +15,7 @@ import static com.sun.fortress.exceptions.InterpreterBug.bug;
 import static com.sun.fortress.exceptions.ProgramError.error;
 import static com.sun.fortress.exceptions.ProgramError.errorMsg;
 import com.sun.fortress.compiler.NativeTypes;
+import com.sun.fortress.interpreter.evaluator.Environment;
 import com.sun.fortress.interpreter.evaluator.values.FValue;
 import com.sun.fortress.interpreter.evaluator.values.NativeConstructor;
 import com.sun.fortress.nodes.*;
@@ -189,8 +190,8 @@ public abstract class NativeApp implements Applicable {
      * fails.  The error checking is gratuitously detailed so the
      * library hacker can sort out what is going on when things break.
      */
-    public static Applicable checkAndLoadNative(Applicable defn, boolean isFunctionalMethod) {
-        return checkAndLoadNative(defn, isFunctionalMethod, null);
+    public static Applicable checkAndLoadNative(Applicable defn, boolean isFunctionalMethod, Environment e) {
+        return checkAndLoadNative(defn, isFunctionalMethod, null, e);
     }
 
     /**
@@ -202,9 +203,9 @@ public abstract class NativeApp implements Applicable {
     static final String ARRAY_HELPERS = "com.sun.fortress.nativeHelpers.arrayOps.";
     static final String ARRAY_OPERATIONS = "com.sun.fortress.interpreter.glue.prim.ArrayOps$";
 
-    /** declarer: the type that declares the method, whose value is self, or null for a function. */
+    /** declarer: the type that declares the method, whose value is self, or null for a function; e: the declaration's environment. */
     public static Applicable checkAndLoadNative(Applicable defn, boolean isFunctionalMethod,
-                                                com.sun.fortress.interpreter.evaluator.types.FType declarer) {
+                                                com.sun.fortress.interpreter.evaluator.types.FType declarer, Environment e) {
         Option<Expr> optBody = NodeUtil.getBody(defn);
         if (optBody.isNone()) return defn;
         Expr body = optBody.unwrap();
@@ -220,7 +221,7 @@ public abstract class NativeApp implements Applicable {
             NativeApp res = cache.get(key);
             if (res != null) return res;
             if (operation != null && str.equals(operation.getText())) {
-                NativeTypes.Choice helper = StaticNativeApp.choose(operation, defn, declarer);
+                NativeTypes.Choice helper = StaticNativeApp.choose(operation, defn, declarer, e);
                 if (helper.refusal != null) return bug(defn, helper.refusal);
                 res = new StaticNativeApp(helper.method, defn);
                 res.init(defn, isFunctionalMethod);
@@ -250,8 +251,8 @@ public abstract class NativeApp implements Applicable {
         }
     }
 
-    public static Applicable checkAndLoadNative(Applicable defn) {
-        return checkAndLoadNative(defn, false);
+    public static Applicable checkAndLoadNative(Applicable defn, Environment e) {
+        return checkAndLoadNative(defn, false, e);
     }
 
     static public void reset() {

@@ -1,0 +1,11 @@
+(* Under walk, no helper gives a program's own type FlatString: a binding with a result of that type is refused when it loads. *)
+component NativeHelperOwnFlatStringResultWalk
+export Executable
+
+object FlatString end
+
+made(n: ZZ32): FlatString = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intToString")
+
+run(): () = println(made(5))
+
+end

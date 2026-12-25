@@ -71,25 +71,36 @@ public class StaticNativeApp extends NativeMeth {
     static final String FLAT_STRING_COMPONENT = "FlatString";
 
     /**
-     * The name at which a value of the declaring type t, a method's self, is read, or null: t's own name,
+     * The name at which a value of the type t, declared in the environment e, is read, or null: t's own name,
      * which no program can give its own type where the table has it, except FlatString; that is the library's
-     * own only where the component FlatString declares it at its top level.
+     * own only as the api FlatString's, or where the component FlatString declares it.
      */
+    private static String nameOf(TypeOrPattern t, Environment e) {
+        String n = typeName(t);
+        if (!"FlatString".equals(n)) return n;
+        Option<APIName> api = ((NamedType) t).getName().getApiName();
+        return FLAT_STRING_COMPONENT.equals(api.isSome() ? api.unwrap().getText() : component(e)) ? n : null;
+    }
+
+    /** As nameOf, for the declaring type t, the type of a method's self. */
     static String selfName(FType t) {
         String n = t.getName();
         return "FlatString".equals(n) && !FLAT_STRING_COMPONENT.equals(declaringComponent(t)) ? null : n;
     }
 
+    /** The name of the component that declares the trait or object t, by the environment in which t was built; or null. */
+    static String declaringComponent(FType t) {
+        return t instanceof FTraitOrObjectOrGeneric ? component(((FTraitOrObjectOrGeneric) t).getWithin()) : null;
+    }
+
     /**
-     * The name of the component that declares the trait or object t, read from the top level of the
-     * environment in which t was built, whose location is that component's node (CUWrapper); or null.
+     * The name of the component in which the environment e lies, read from its top level, whose
+     * location is that component's node (CUWrapper); or null.
      * A native component's object is built in an environment at its own declaration, under the
      * component's top level.  The linker gives one component to a name, so in a run the component's
-     * name and the type's own name identify its declaration.
+     * name and a type's own name identify the type's declaration.
      */
-    static String declaringComponent(FType t) {
-        if (!(t instanceof FTraitOrObjectOrGeneric)) return null;
-        Environment e = ((FTraitOrObjectOrGeneric) t).getWithin();
+    private static String component(Environment e) {
         if (e == null) return null;
         try {
             HasAt at = (e.isTopLevel() ? e : e.getTopLevel()).getAt();
@@ -101,21 +112,23 @@ public class StaticNativeApp extends NativeMeth {
 
     /**
      * The helper of the operation that is the body of defn, by the table's one rule (NativeTypes.choose), at
-     * the declared types' names.  declarer is the type of self, where it is known; where it is not, any Java
-     * type that walk holds takes self.  A declaration without a result type is refused by NativeApp.init.
+     * the declared types' names, as the environment e of the declaration reads them.  declarer is the type of
+     * self, where it is known; where it is not, any Java type that walk holds takes self.  A declaration
+     * without a result type is refused by NativeApp.init.
      */
-    static NativeTypes.Choice choose(NativeOperation op, final Applicable defn, final FType declarer) {
+    static NativeTypes.Choice choose(NativeOperation op, final Applicable defn, final FType declarer, Environment e) {
         final List<String> names = new ArrayList<String>(), types = new ArrayList<String>();
         boolean hasSelf = op.getArgs().size() > NodeUtil.getParams(defn).size();
         for (Param p : NodeUtil.getParams(defn)) {
             if (p.getName().getText().equals("self")) { hasSelf = true; continue; }
             names.add(p.getName().getText());
-            types.add(p.getIdType().isSome() ? typeName(p.getIdType().unwrap()) : null);
+            types.add(p.getIdType().isSome() ? nameOf(p.getIdType().unwrap(), e) : null);
         }
         if (hasSelf) {
             names.add(0, "self");
             types.add(0, declarer == null ? ANY_SELF : selfName(declarer));
         }
+        final String result = hasResultType(defn) ? nameOf(NodeUtil.getReturnType(defn).unwrap(), e) : null;
         return NativeTypes.choose(op.getText(), new NativeTypes.Declaration() {
             public List<String> arguments() { return names; }
 
@@ -126,7 +139,7 @@ public class StaticNativeApp extends NativeMeth {
             }
 
             public boolean gives(NativeTypes.Row r) {
-                return !hasResultType(defn) || r.name().equals(declaredResult(defn));
+                return !hasResultType(defn) || r.name().equals(result);
             }
 
             public String types() {
