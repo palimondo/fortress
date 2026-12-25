@@ -1,0 +1,47 @@
+(* A call of a method or a function that only throws has the type BottomType, and stands wherever a value of another type is wanted, compiled (types-vals-vars.tex, section "Special Types"). *)
+component MethodNeverReturnsCompiled
+export Executable
+
+object Stop extends UncheckedException end
+
+object Dier
+    die(n: ZZ32) = throw Stop
+end
+
+work(n: ZZ32): ZZ32 = do
+    i: ZZ32 := 0
+    while i < n do i := i + 1 end
+    i
+  end
+workAndDie(n: ZZ32) = do
+    i: ZZ32 := 0
+    while i < n do i := i + 1 end
+    throw Stop
+  end
+
+one(a: ZZ32): ZZ32 = a
+two(a: ZZ32, b: ZZ32): ZZ32 = a + b
+opr AT(a: ZZ32, b: ZZ32): ZZ32 = a + b
+asResult(n: ZZ32): ZZ32 = Dier.die(n)
+
+stops(f: () -> ZZ32, place: String): () = do
+    s: String = try do n = f(); "runs on" end catch e Stop => "stops" end
+    assert(s, "stops", place)
+  end
+
+run(): () = do
+    n: ZZ32 = 3
+    stops(fn () => two(n, Dier.die(n)), "the last of two arguments")
+    stops(fn () => two(Dier.die(n), n), "the first of two arguments")
+    stops(fn () => n AT Dier.die(n), "an operand")
+    stops(fn () => two(work(n), workAndDie(n)), "an argument that runs as a task")
+    stops(fn () => do (a: ZZ32, b: ZZ32) = (n, Dier.die(n)); a + b end, "the first value of one of two variables")
+    stops(fn () => do p: (ZZ32, ZZ32) = (n, Dier.die(n)); (a, b) = p; a + b end, "a tuple's element")
+    stops(fn () => one(Dier.die(n)), "the one argument")
+    stops(fn () => do a: ZZ32 = Dier.die(n); a end, "a variable's first value")
+    stops(fn () => do a: ZZ32 := n; a := Dier.die(n); a end, "an assigned value")
+    stops(fn () => asResult(n), "a function's result")
+    println("PASS")
+  end
+
+end
