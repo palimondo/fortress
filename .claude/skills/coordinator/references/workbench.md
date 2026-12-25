@@ -63,6 +63,10 @@ A script makes a fifth one, which is on trial:
 
 - `entries`: each place at which the curator or the coordinator names an entry of the record. The line gives its range of characters and the entry in today's form. "row 307" counts as R-307, "P86" as P-86, "review-queue item 326" as Q-326. It also holds PLAN's items and phases, climb batches, and rungs that are named with their batch. Where the words do not tell which list a number belongs to, the line says so. `workbench.py --named P-58` prints all that the curator or the coordinator said about an entry, in order. It also gives the commands that print its text of that time and its history.
 
+A script makes a sixth one, also on trial:
+
+- `screens`: each usage or context screen of the Claude app that the curator pasted, with its numbers. `workbench.py --week` rests on it. It says how much of the week's limit is used now, what spent the last hour, and when the limit is reached at that pace.
+
 Readers made the other two permanent ones:
 
 - `annotations`: the points of each message, which are its stretches that each do one thing, such as ask or promise, with what each goes back to and its topic.

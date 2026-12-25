@@ -322,6 +322,9 @@ class Sources:
     def entries(self, one):
         return lenses.entries_of(lenses.lines(self.part.path), self.part.part, self.history())
 
+    def screens(self, one):
+        return lenses.screens_of(lenses.lines(self.part.path), self.part.part)
+
     def runs(self, one):
         return lenses.runs_of(self.details(launches_in), self.history())
 

@@ -1,5 +1,5 @@
 """lenses.py: stage 2 of the workbench. A lens is a folder beside conversation/, with a file of the same name for each part
-that it says something about. This file holds what all lenses share, and what the five that a script makes find. grow.py
+that it says something about. This file holds what all lenses share, and what the six that a script makes find. grow.py
 keeps the files up to date. The commands are workbench.py's: --put, --check, --stale, --dates and --write.
 
 The first line of a lens's file says what it is. "on" holds the lenses that it was built on, each with the first twelve
@@ -32,6 +32,9 @@ lens has its lines in the order in which they could first be known, and what is 
   entries  each place at which a message of the curator's or the coordinator's names an entry of the record: id, at (the range
            of characters), entry (in today's form), form (how it was written, if otherwise), unsure and "or" where the words
            do not tell. entries.py says more; it leads from an entry to all that was said about it
+  screens  the usage and context screens of the Claude app that the curator pastes into a message, with their numbers: id, at (the
+           range of characters), screen (usage, context, credits, or words where a percent of the weekly limit is told in a
+           sentence) and the numbers. screens.py lists the fields; week.py takes the points of its fit from here
   runs     which Workflow run was which climb batch: id (of the call that launched it), runId, kind (batch, landing), name
   workers  the sums of a worker each time that it ended: by its report, or by three hours without a word. A worker that got
            another message then goes on, so it has a line for each time, with what it spent since the line before; joined()
@@ -65,6 +68,7 @@ import sys
 
 import conversation
 import entries
+import screens
 import touched
 from conversation import iso, origin, seconds, text_of
 from rows import found_in, rows_of, short_id
@@ -76,8 +80,8 @@ ID = r'[0-9a-f]{8}-[0-9a-f]{4}(\.\d+)?'
 STAMP = re.compile(rb'"timestamp":"(\d{4}-\d\d-\d\dT[\d:.]+Z)"')
 RECORD = dict(F='explorations/coordinator/FACTS.md', P='explorations/coordinator/POSITIONS.md', R='explorations/fortress-gap-ledger.md',
               Q='explorations/coordinator/review-queue.md')
-SCRIPTS = ('conversation', 'files', 'commits', 'runs', 'workers', 'entries')
-ON_TRIAL = ('entries',)      # not in the first .gitignore of a base: the curator has not made them permanent
+SCRIPTS = ('conversation', 'files', 'commits', 'runs', 'workers', 'entries', 'screens')
+ON_TRIAL = ('entries', 'screens')      # not in the first .gitignore of a base: the curator has not made them permanent
 READERS = ('annotations', 'glosses')        # stored by annotate/annotations.py
 PROGRAM = re.compile(r'python[\d.]*|node|perl|jq|pdftotext|bash|sh|syntax')
 NO_TEXT = re.compile(r'[\w.-]*(?:test|gate|junit|harness|build|wait|backup|fortress|seed-worktree|setup|install|chrom|pip)[\w.-]*', re.I)      # these load no file's text
@@ -647,6 +651,13 @@ def entries_of(found, part, history):
             near.append({x['entry'] for x in those if 'unsure' not in x})
             out += [dict(id=r['id'], **x) for x in those]
     return out
+
+
+# ---- screens: the usage and context that the curator pastes ----
+
+def screens_of(found, part):
+    """The lines of the lens "screens", from the lines of the conversation of a part."""
+    return [dict(id=r['id'], **x) for r in found_in(found, part) if r['kind'] == 'curator' for x in screens.read(r['text'])]
 
 
 # ---- runs: which Workflow run was which batch ----
