@@ -1,0 +1,6 @@
+# Under the one library, a declaration can give a helper's Java String as a FlatString.
+tests=NativeHelperFlatStringResultCompiled
+compile
+link
+run
+run_out_contains=PASS

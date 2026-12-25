@@ -16,7 +16,6 @@ import com.sun.fortress.nodes_util.NodeFactory;
 import com.sun.fortress.nodes_util.Span;
 import com.sun.fortress.repository.FortressRepository;
 import com.sun.fortress.repository.ProjectProperties;
-import com.sun.fortress.runtimeSystem.Naming;
 import com.sun.fortress.useful.TestCaseWrapper;
 
 /** The fold of a numeral coercion evaluates the body of each of the prelude's numeral coercions at a numeral's four numbers, to the value the type's constant holds, and folds no constructor call, do block or native over a type that is not a number. */
@@ -129,6 +128,20 @@ public class NumeralCoercionFoldJUTest extends TestCaseWrapper {
         return NumeralCoercionFold.evaluate(e, Collections.singletonList("v"), Collections.<Object>singletonList(BigInteger.TEN), PRELUDE, facts());
     }
 
+    /** The call of a helper of ZZ, as the checker writes a native operation. */
+    private static Expr helper(Expr arg, String method, String descriptor, String range) {
+        String cls = "com.sun.fortress.nativeHelpers.simpleArbitraryPrecisionArith";
+        com.sun.fortress.nodes.NativeOperation op =
+            ExprFactory.makeNativeOperation(S, cls + "." + method, Collections.singletonList(arg));
+        return new com.sun.fortress.nodes.NativeOperation(op.getInfo(), op.getText(), op.getArgs(),
+            edu.rice.cs.plt.tuple.Option.some(NodeFactory.makeNativeHelper(S, cls, method, descriptor,
+                Collections.singletonList(prelude("ZZ")), prelude(range))));
+    }
+
+    private static com.sun.fortress.nodes.Type prelude(String name) {
+        return NodeFactory.makeTraitType(NodeFactory.makeId(api("CompilerBuiltin"), NodeFactory.makeId(S, name)));
+    }
+
     public void testOutsideTheFragmentIsNotFolded() throws Throwable {
         Expr v = ExprFactory.makeVarRef(S, "v");
         assertEquals("one of the four numbers", BigInteger.TEN, evaluate(v));
@@ -144,13 +157,8 @@ public class NumeralCoercionFoldJUTest extends TestCaseWrapper {
                                   edu.rice.cs.plt.tuple.Option.<com.sun.fortress.nodes.Type>none()),
             ExprFactory.makeVoidLiteralExpr(S));
         assertNull("a constructor call", evaluate(construct));
-        Id toString = NodeFactory.makeId(api("com.sun.fortress.nativeHelpers"),
-                                         NodeFactory.makeId(S, "simpleArbitraryPrecisionArith" + Naming.FOREIGN_TAG + "toString(Ljava/math/BigInteger;)Ljava/lang/String;"));
-        Expr nativeString = ExprFactory.make_RewriteFnApp(S, ExprFactory.makeFnRef(toString, Collections.<IdOrOp>singletonList(toString)), v);
-        assertNull("a native whose result is a String", evaluate(nativeString));
-        Id toLong = NodeFactory.makeId(api("com.sun.fortress.nativeHelpers"),
-                                       NodeFactory.makeId(S, "simpleArbitraryPrecisionArith" + Naming.FOREIGN_TAG + "bigOverflowingToLong(Ljava/math/BigInteger;)J"));
-        Expr nativeLong = ExprFactory.make_RewriteFnApp(S, ExprFactory.makeFnRef(toLong, Collections.<IdOrOp>singletonList(toLong)), v);
+        assertNull("a native whose result is a String", evaluate(helper(v, "toString", "(Ljava/math/BigInteger;)Ljava/lang/String;", "JavaString")));
+        Expr nativeLong = helper(v, "bigOverflowingToLong", "(Ljava/math/BigInteger;)J", "ZZ64");
         assertEquals("a native over the number types", Long.valueOf(10), evaluate(nativeLong));
     }
 }

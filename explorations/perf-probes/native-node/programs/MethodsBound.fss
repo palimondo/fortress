@@ -1,0 +1,12 @@
+component MethodsBound
+export Executable
+trait T
+  opr NEGG(self): String = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.typeName")
+  nm(): String = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.typeName")
+end
+object P extends T end
+object Q[\S extends Number\](x: S)
+  name(): String = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.typeName")
+end
+run(): () = do println(NEGG P); println(P.nm()); println(Q[\ZZ32\](3).name()) end
+end

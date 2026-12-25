@@ -1675,6 +1675,11 @@ public class FortressAstToConcrete extends NodeDepthFirstVisitor<String> {
     }
 
     @Override
+    public String forNativeOperation(NativeOperation that) {
+        return "builtinPrimitive(\"" + that.getText() + "\")";
+    }
+
+    @Override
     public String forVoidLiteralExprOnly(VoidLiteralExpr that, String info) {
         return "()";
     }

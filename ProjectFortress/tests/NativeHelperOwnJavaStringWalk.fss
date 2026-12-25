@@ -1,0 +1,11 @@
+(* Under walk, no Java type carries a program's own type JavaString: a binding with a parameter of that type is refused when it loads. *)
+component NativeHelperOwnJavaStringWalk
+export Executable
+
+object JavaString end
+
+lengthOf(x: JavaString): ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleConcatenate.nativeStrlen")
+
+run(): () = println(lengthOf(JavaString))
+
+end

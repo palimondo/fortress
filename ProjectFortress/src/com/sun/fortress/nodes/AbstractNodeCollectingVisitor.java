@@ -366,6 +366,10 @@ public abstract class AbstractNodeCollectingVisitor<RetType> extends AbstractNod
         return combine(that, function_result, argument_result);
     }
 
+    public RetType forNativeOperationOnly(NativeOperation that, List<RetType> args_result, Option<RetType> helper_result) {
+        return combine(that, combine(args_result), combine(helper_result));
+    }
+
     public RetType forOpExprOnly(OpExpr that, RetType op_result, List<RetType> args_result) {
         return combine(that, op_result, combine(args_result));
     }
@@ -828,6 +832,10 @@ public abstract class AbstractNodeCollectingVisitor<RetType> extends AbstractNod
 
     public RetType forOverloadingOnly(Overloading that, RetType unambiguousName_result, RetType originalName_result, Option<RetType> type_result, Option<RetType> schema_result) {
         return combine(that, unambiguousName_result, originalName_result, combine(type_result), combine(schema_result));
+    }
+
+    public RetType forNativeHelperOnly(NativeHelper that, List<RetType> domain_result, RetType range_result) {
+        return combine(that, combine(domain_result), range_result);
     }
 
     public RetType forNonterminalHeaderOnly(NonterminalHeader that, RetType name_result, List<RetType> params_result, List<RetType> staticParams_result, Option<RetType> paramType_result, Option<RetType> whereClause_result) {
@@ -1330,6 +1338,10 @@ public abstract class AbstractNodeCollectingVisitor<RetType> extends AbstractNod
         return combine(that, function_result, argument_result);
     }
 
+    public RetType for_SyntaxTransformationNativeOperationOnly(_SyntaxTransformationNativeOperation that, List<RetType> args_result, Option<RetType> helper_result) {
+        return combine(that, combine(args_result), combine(helper_result));
+    }
+
     public RetType for_SyntaxTransformationOpExprOnly(_SyntaxTransformationOpExpr that, RetType op_result, List<RetType> args_result) {
         return combine(that, op_result, combine(args_result));
     }
@@ -1792,6 +1804,10 @@ public abstract class AbstractNodeCollectingVisitor<RetType> extends AbstractNod
 
     public RetType for_SyntaxTransformationOverloadingOnly(_SyntaxTransformationOverloading that, RetType unambiguousName_result, RetType originalName_result, Option<RetType> type_result, Option<RetType> schema_result) {
         return combine(that, unambiguousName_result, originalName_result, combine(type_result), combine(schema_result));
+    }
+
+    public RetType for_SyntaxTransformationNativeHelperOnly(_SyntaxTransformationNativeHelper that, List<RetType> domain_result, RetType range_result) {
+        return combine(that, combine(domain_result), range_result);
     }
 
     public RetType for_SyntaxTransformationNonterminalHeaderOnly(_SyntaxTransformationNonterminalHeader that, RetType name_result, List<RetType> params_result, List<RetType> staticParams_result, Option<RetType> paramType_result, Option<RetType> whereClause_result) {
