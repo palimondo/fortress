@@ -156,3 +156,4 @@
 {"id": "0130366c-4221", "file": "explorations/coordinator/HELD.md", "version": "b96c2bae5d58", "how": "searched", "part": "7-8", "words": "^- 01:27"}
 {"id": "1569d22d-2e91", "file": "explorations/reviews/clone-hook-2026-12-25.md", "version": "57b8d4ddfed8", "how": "read", "part": "1-34, filtered"}
 {"id": "ca48f5d6-02aa", "file": "/proc/sys/kernel/random/uuid", "how": "read"}
+{"id": "bdcab315-0f94", "file": "/tmp/claude-0/s/942566632896/scratchpad/way-review/review.md", "how": "read"}
