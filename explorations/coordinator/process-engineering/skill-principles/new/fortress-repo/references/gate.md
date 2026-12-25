@@ -2,7 +2,7 @@
 
 The gate runs the eight steps below on one tree, in an hour or more. It is green if every step passes, and red if one fails.
 
-**A gate says what is true of this tree, whole.** Others decide by its summary whether the tree lands. So the summary holds every step's result, also after a step has failed: whoever repairs the tree wants to see all its faults at once, and not one after each hour. A red line stays red. If you know its reason, or the program is not at fault, write that beside it.
+**A gate says what is true of this tree, whole.** Others decide by its summary whether the tree lands. So the summary holds every step's result, also after a step has failed: whoever repairs the tree wants to see all its faults at once, and not one after each hour. A red line stays red. If you know its reason, or the program is not at fault, write that on a line of its own below it, which begins with `#`: the next gate reads the table by its tabs.
 
 ## What it writes
 
@@ -14,7 +14,7 @@ If your brief asks you to land a gate's results, copy `tmp/gate/out/` to `explor
 
 Your brief says whether you run the gate. If it does not ask, `tests-running.md`, "When to run a whole suite", names the tests that you run.
 
-If it asks, commit your tree, then check whether the newest gate still holds. This command prints what changed since that gate among the paths that a gate reads, test files excepted:
+If it asks, commit your tree, then check whether the newest gate still holds: a gate that ran on the same code has said it all, and costs an hour. This command prints what changed since that gate among the paths that a gate reads, test files excepted:
 
     G=$(git log -1 --diff-filter=A --format=%H -- 'explorations/compile-ladder/climb-batch-*/gate/summary.txt')
     git diff --name-only $G HEAD -- ProjectFortress Library SpecData bin build.xml default_repository/configuration \
@@ -28,7 +28,7 @@ If it asks, commit your tree, then check whether the newest gate still holds. Th
 
 Run these steps from the tree's root. Keep the logs of steps 2 to 4 in `tmp/gate/`, as `compileAll.txt`, `library.txt`, `beside.txt`, `testFast.txt`, `testSystem.txt` and `testSpecData.txt`.
 
-1. Read the Avail column of `df -h /`. Warning: deleting `/tmp/fortress*rats` can break other live runs. If the column shows less than 1 GB, delete `/tmp/fortress*rats`, `ProjectFortress/test-tmp` and `ProjectFortress/test-caches`, and read it again. If it still shows less than 500 MB, stop and report.
+1. Read the Avail column of `df -h /`. If it shows less than 1 GB, delete `ProjectFortress/test-tmp`, `ProjectFortress/test-caches`, and each `/tmp/fortress*rats` that no live run uses, since a run whose folder goes breaks. Then read it again. If it still shows less than 500 MB, stop and report.
 2. Run `rm -rf ProjectFortress/TEST-RESULTS tmp/gate && mkdir -p tmp/gate/out`, then `ant compileAll`, then `explorations/coordinator/tools/library-build.sh`. The last makes both libraries, and compiles only what changed. Before anything else compiles into the tree's caches, make the copies that later steps use:
 
        P=tmp/gate/suite-compiled/prelude/root ; mkdir -p $P
@@ -39,7 +39,7 @@ Run these steps from the tree's root. Keep the logs of steps 2 to 4 in `tmp/gate
    - the distance stage and the count stage (`compiler.md`);
    - both libraries, compiled once more from nothing and compared with step 2's, class file by class file;
    - the three quick checks of microGPT, on the compiled path;
-   - with `demos`, the 52 demos. Give it if `tests-running.md`, "Outside the gate", asks for them.
+   - with `demos`, the 52 demos: `tests-running.md`, "Outside the gate", says for which tree.
 4. Run `ant testFast`, then `ant testSystem`, then `ant testSpecData`. All three must have zero failures.
 5. Write the summary, and compare it with the last landed one, in one call that you set up as `build-and-caches.md` says:
 
@@ -54,11 +54,11 @@ Run these steps from the tree's root. Keep the logs of steps 2 to 4 in `tmp/gate
 
 ## The suite on the compiled path
 
-Step 7 runs, on the compiled path, the programs of the interpreter's suite (`ProjectFortress/tests/`) that pass there. Its list, `explorations/compile-ladder/gate/suite-compiled.tsv`, names them; `explorations/coordinator/tools/suite-compiled/README.md` gives its form. A program passes by its own checks, as the harness judges a test without the `XXX` prefix (`tests-writing.md`, "Where a test goes, and how it passes"). A program whose `.test` file has `load_` keys passes if the compile refuses it and the compile's output meets every such key.
+Step 7 runs, on the compiled path, the programs of the interpreter's suite (`ProjectFortress/tests/`) that pass there, each against the one library if it passes with it, else against the compiler's prelude. Its list, `explorations/compile-ladder/gate/suite-compiled.tsv`, names them; `explorations/coordinator/tools/suite-compiled/README.md` gives its form. A program passes by its own checks, as the harness judges a test without the `XXX` prefix (`tests-writing.md`, "Where a test goes, and how it passes"). A program whose `.test` file has `load_` keys passes if the compile refuses it and the compile's output meets every such key.
 
 The step also tries, under both libraries, each unlisted program of `ProjectFortress/tests/` whose `.fss` or `.test` file changed since the base. A tried program that passes joins the list; one that fails is only counted. A listed program leaves the list if its `.fss` file is gone, or if it fails and your brief declares that it leaves.
 
-Run it from the tree's root, in the background, with its log in `tmp/gate/suite-compiled.txt` (`session.md`, "Long commands"). It takes about 15 minutes. For each library, one JVM compiles all the programs, one after another, with 120 s for each. Then the programs run two at a time, each in a JVM of its own. If a program's compile gives something else there than alone, the compiler has a defect. The program's FAIL line stays red. `<base>` is your base. After the four arguments, name each program that your brief declares leaving the list:
+Run it from the tree's root, in the background, with its log in `tmp/gate/suite-compiled.txt` (`session.md`, "Long commands"). It takes about 15 minutes. For each library, one JVM compiles all the programs, one after another, with 120 s for each. Then the programs run two at a time, each in a JVM of its own. A program whose compile gives something else there than alone shows a defect of the compiler, to be recorded, and its FAIL line stays red. `<base>` is your base. After the four arguments, name each program that your brief declares leaving the list:
 
     explorations/coordinator/tools/suite-compiled/run.sh explorations/compile-ladder/gate/suite-compiled.tsv \
         <base> tmp/gate/suite-compiled tmp/gate/out/suite-compiled [tests/X.fss ...]
@@ -77,9 +77,9 @@ These are not red by themselves:
 - SLOW: a compile that took more than half of its 120 s;
 - JVM-ENDED: the compiler's JVM ended at that program, as it does when a compile reaches its 120 s. A listed program then has its own FAIL or MISSING line. A new JVM compiles the rest.
 
-A MISSING line can give as its reason that the system killed the program for memory. That says nothing about the program. When all else has ended, run it again, and put the new verdict in the place of the MISSING line in the summary:
+MISSING means that there is no verdict yet. If the reason given is that the system killed the program for memory, get the verdict when all else has ended: run the program again, and put what comes out in the place of the MISSING line in the summary.
 
     explorations/coordinator/tools/after-repair/step7-again.py tmp/gate/suite-compiled tmp/gate/out/suite-compiled \
         tmp/gate/step7-again tests/X.fss ...
 
-If your brief asks you to add to the list the programs that your change makes pass, run the script after your edit on a list of your own, with `-` as its base and with folders of your own. In your commit, add to the list each program that `verdicts.tsv`, in your output folder, shows passing.
+The step tries only programs whose own files changed. If your brief asks you to add to the list the older programs that your change makes pass, run `run.sh` after your edit on a list of your own, with `-` as its base and with folders of your own. In your commit, add to the list each program that `verdicts.tsv`, in your output folder, shows passing.
