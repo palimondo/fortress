@@ -1,0 +1,17 @@
+# The error of the api and the three of the component, without those of the calls of check, which the api's error made.
+tests=ErrorsOfApiAndComponent
+STATIC_TESTS_DIR=${FORTRESS_AUTOHOME}/ProjectFortress/compiler_tests
+compile
+compile_err_equals=\
+${STATIC_TESTS_DIR}/ErrorsOfApi.fsi:6:10-22:\n\
+\    Ill-formed type: ErrorsOfApi.Frame[\\String\\]\n\
+\    The static argument String does not satisfy the corresponding bound ErrorsOfApi.Shown.\n\
+${STATIC_TESTS_DIR}/ErrorsOfApiAndComponent.fss:6:18-21:\n\
+\    Function body has type String, but declared return type is ZZ32.\n\
+${STATIC_TESTS_DIR}/ErrorsOfApiAndComponent.fss:11:1-13:2:\n\
+\    The inherited abstract method area():ZZ32 from the trait Shape\n\
+\    has no concrete implementation in the object Disk in component ErrorsOfApiAndComponent.\n\
+${STATIC_TESTS_DIR}/ErrorsOfApiAndComponent.fss:17:13-22:\n\
+\    Could not check call to function size\n\
+\    - ZZ32->ZZ32 is not applicable to an argument of type String.\n\
+File ErrorsOfApiAndComponent.fss has 4 errors.\n

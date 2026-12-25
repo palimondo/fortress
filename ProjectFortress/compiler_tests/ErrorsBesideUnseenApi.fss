@@ -1,0 +1,10 @@
+(* The function check of an api that this component does not import is not the one that it calls. *)
+component ErrorsBesideUnseenApi
+import RefusedApiUser.{...}
+export Executable
+
+check(n: ZZ32): ZZ32 = n
+
+run(): () = println(check("three"))
+
+end

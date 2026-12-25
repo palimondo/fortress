@@ -41,6 +41,42 @@ object SExprUtil {
     case _ => true   
   }
   
+  /**
+   * The result positions of a join, each a value that the join can give: a
+   * block's last expression, a do's one block, an atomic body, an if's or a
+   * case's or a typecase's clauses and else, a try's block and catch clauses,
+   * a label's body and the with value of each exit to it; any other
+   * expression is its own one result.
+   */
+  def resultLeaves(e: Expr): List[Expr] = e match {
+    case SBlock(_, _, _, _, es) if es.nonEmpty => resultLeaves(es.last)
+    case SDo(_, List(front)) => resultLeaves(front)
+    case SAtomicExpr(_, body) => resultLeaves(body)
+    case STryAtomicExpr(_, body) => resultLeaves(body)
+    // a block's last element after a local declaration is the declaration's body
+    case SLetExpr(_, body) if !body.getExprs.isEmpty => resultLeaves(body)
+    case SIf(_, clauses, Some(els)) => (els :: clauses.map(_.getBody)).flatMap(resultLeaves)
+    case SCaseExpr(_, _, _, _, _, clauses, els) if clauses.nonEmpty => (els.toList ++ clauses.map(_.getBody)).flatMap(resultLeaves)
+    case STypecase(_, _, clauses, els) if clauses.nonEmpty => (clauses.map(_.getBody) ++ els.toList).flatMap(resultLeaves)
+    case STry(_, body, catchC, _, _) =>
+      (body :: catchC.toList.flatMap { case SCatch(_, _, cs) => cs.map { case SCatchClause(_, _, b) => b } }).flatMap(resultLeaves)
+    case SLabel(_, name, body) => resultLeaves(body) ++ exitValues(body, name).flatMap(resultLeaves)
+    case _ => List(e)
+  }
+
+  /** The with values of the exits to the label name in its body. */
+  private def exitValues(body: Expr, name: Id): List[Expr] = {
+    var found = List[Expr]()
+    object exits extends Walker {
+      override def walk(node: Any): Any = node match {
+        case SExit(_, Some(t), Some(r)) if t.getText == name.getText => found ::= r; walk(r); node
+        case _ => super.walk(node)
+      }
+    }
+    exits(body)
+    found.reverse
+  }
+
   def isFnExpr(e: Expr) = e match {
     case f:FnExpr => true
     case _ => false

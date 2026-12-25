@@ -1,0 +1,14 @@
+(* A value of type Any is no function, since its type is no arrow type, so what follows it is juxtaposed with it, and no operator takes the pair. The error is reported in a local function too. *)
+component AnyValueApplied
+export Executable
+
+applied(v: Any): ZZ32 = v(3)
+
+local(): () = do
+    shown(v: Any): ZZ32 = v 4
+    println(shown(5))
+end
+
+run(): () = println("no")
+
+end

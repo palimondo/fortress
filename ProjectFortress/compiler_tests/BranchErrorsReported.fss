@@ -1,0 +1,17 @@
+(* The errors of every branch of a typecase and of a try are reported, whichever of the others has one. *)
+component BranchErrorsReported
+export Executable
+
+size(n: ZZ32): ZZ32 = n
+
+cases(x: Any): ZZ32 = typecase x of
+    s: String => size(s)
+    n: ZZ32 => n
+    else => size("else")
+end
+
+tried(): ZZ32 = try size("body") catch e Exception => size("catch") finally "finally" end
+
+run(): () = println("no")
+
+end

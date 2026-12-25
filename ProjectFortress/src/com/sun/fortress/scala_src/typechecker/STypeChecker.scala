@@ -45,6 +45,7 @@ import com.sun.fortress.scala_src.useful.SNodeUtil._
 import com.sun.fortress.scala_src.useful.TryErrorLog
 import com.sun.fortress.useful.Debug
 import com.sun.fortress.useful.HasAt
+import com.sun.fortress.useful.Useful
 
 import scala.collection.mutable.{Map => MMap}
 
@@ -295,9 +296,6 @@ abstract class STypeChecker(val current: CompilationUnitIndex,
   protected def signal(error: StaticError) =
     errors.signal(error)
 
-  protected def hold(hasAt:HasAt, msg:String) =
-    errors.hold(msg, hasAt)
-
   protected def syntaxError(hasAt:HasAt, msg:String) =
     error(hasAt, msg)
 
@@ -505,16 +503,47 @@ abstract class STypeChecker(val current: CompilationUnitIndex,
    * @param node The node to type check.
    * @return The resulting node, possibly containing new type information.
    */
-  def typeCheck(node: Node): Node =
+  def typeCheck(node: Node): Node = check(node)
+
+  /**
+   * Check a declaration of the component, or a member of a type. An error of
+   * the program that ends its check, as a parameter without a type, is
+   * signalled as the others are, and the declaration stays as it was.
+   */
+  def checkDecl(d: Decl): Decl =
     try {
-      check(node)
+      check(d).asInstanceOf[Decl]
     }
     catch {
-      case e:ProgramError =>
-        errors.errors = List[StaticError]()
-        errors.signal(e.getOriginalMessage, e.getLoc.unwrap)
-        node
+      case e: TypeError =>
+        errors.signal(e)
+        d
     }
+
+  /** The declarations of the component that the check died on, each with what it threw, the last first. */
+  var died: List[(Decl, Throwable)] = Nil
+
+  /**
+   * Check a declaration of the component by itself: what ends its check keeps
+   * no other from its own. An error thrown stands for those found in the
+   * declaration before it, as they can come of what it refuses. The
+   * declaration then stays as it was.
+   */
+  protected def checkAlone(d: Decl): Decl = {
+    val before = errors.errors
+    try {
+      checkDecl(d)
+    }
+    catch {
+      case e: ProgramError if e.getLoc.isSome =>
+        errors.errors = before
+        errors.signal(e.getOriginalMessage, e.getLoc.unwrap)
+        d
+      case e @ (_: RuntimeException | _: Error) if Useful.canGoOnAfter(e) =>
+        died = (d, e) :: died
+        d
+    }
+  }
 
   /**
    * Type check an expression and guarantee that its type is substitutable for

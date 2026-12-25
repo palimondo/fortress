@@ -1,0 +1,16 @@
+# Five errors: two bodies of a wrong type, and three parameters without a type.
+tests=MissingParameterTypeReported
+STATIC_TESTS_DIR=${FORTRESS_AUTOHOME}/ProjectFortress/compiler_tests
+compile
+compile_err_equals=\
+${STATIC_TESTS_DIR}/MissingParameterTypeReported.fss:5:18-21:\n\
+\    Function body has type String, but declared return type is ZZ32.\n\
+${STATIC_TESTS_DIR}/MissingParameterTypeReported.fss:7:7:\n\
+\    Missing parameter type for a\n\
+${STATIC_TESTS_DIR}/MissingParameterTypeReported.fss:10:9:\n\
+\    Missing parameter type for x\n\
+${STATIC_TESTS_DIR}/MissingParameterTypeReported.fss:11:19-21:\n\
+\    Function body has type String, but declared return type is ZZ32.\n\
+${STATIC_TESTS_DIR}/MissingParameterTypeReported.fss:15:11:\n\
+\    Missing parameter type for k\n\
+File MissingParameterTypeReported.fss has 5 errors.\n

@@ -1148,7 +1148,7 @@ trait Functionals { self: STypeChecker with Common =>
         errors.signal(errorFactory.makeApplicationError(reasons))
         signalNumeralRanges(question.declarations, question.args)
       case Unfixed(reasons) => errors.signal(errorFactory.makeApplicationError(reasons))
-      case Tied(declarations, byCoercion, ofUnit) => signalAmbiguity(declarations, question.args, byCoercion, ofUnit)
+      case Tied(declarations, byCoercion, places) => signalAmbiguity(declarations, question.args, byCoercion, places)
     }
     None
   }
@@ -1243,7 +1243,7 @@ trait Functionals { self: STypeChecker with Common =>
   }
 
   private def declarationChoice(rules: CallRules): DeclarationChoice =
-    new DeclarationChoice(rules, traits, errors, NU.getSpan(current.ast).getFileName)(analyzer, coercions)
+    new DeclarationChoice(rules, traits, errors)(analyzer, coercions)
 
   /** What this checker answers to a choice about the question's declarations and arguments. */
   private class CheckerRules(question: CallQuestion, iargs: List[Expr])
@@ -1307,18 +1307,15 @@ trait Functionals { self: STypeChecker with Common =>
 
   /**
    * Signal that no candidate of a call is more specific than every other: of
-   * a call with coercion, or of a tie that the rules leave among declarations
-   * that fit it as it is (byCoercion false). A held error (held true) is
-   * signalled through the log's hold, for StaticChecker to report only where
-   * the overloading check refuses nothing.
+   * a call with coercion, or of a tie that the rules leave among the
+   * declarations at `places`, which fit it as it is (byCoercion false).
    */
   private def signalAmbiguity(tied: List[ArrowType], args: List[Either[Expr, FnExpr]], byCoercion: Boolean = true,
-                              held: Boolean = false)
+                              places: List[Span] = Nil)
                              (implicit errorFactory: ApplicationErrorFactory): scala.Unit = {
     val app = errorFactory.app
     if (app == null) {
-      if (held) errors.hold(errorFactory.makeApplicationError(Nil))
-      else errors.signal(errorFactory.makeApplicationError(Nil))
+      errors.signal(errorFactory.makeApplicationError(Nil))
       return
     }
     val kind = app match {
@@ -1339,7 +1336,7 @@ trait Functionals { self: STypeChecker with Common =>
       else
         "Ambiguous %s: of the declarations applicable to an argument of type %s, none is more specific than every other: %s.".
           format(kind, normalize(getArgType(args)), tied.map(_.toString).mkString("; "))
-    if (held) hold(app, msg) else signal(app, msg)
+    if (places.isEmpty) signal(app, msg) else signal(new AmbiguousCall(msg, app, toJavaList(places)))
   }
 
   /**
@@ -1563,41 +1560,6 @@ trait Functionals { self: STypeChecker with Common =>
     case n => NumeralConversion.isNumeral(n) || coercions.isNumber(n)
   }
 
-  /**
-   * The result positions of a join, each a value that the join can give: a
-   * block's last expression, a do's one block, an atomic body, an if's or a
-   * case's or a typecase's clauses and else, a try's block and catch clauses,
-   * a label's body and the with value of each exit to it; any other
-   * expression is its own one result.
-   */
-  def resultLeaves(e: Expr): List[Expr] = e match {
-    case SBlock(_, _, _, _, es) if es.nonEmpty => resultLeaves(es.last)
-    case SDo(_, List(front)) => resultLeaves(front)
-    case SAtomicExpr(_, body) => resultLeaves(body)
-    case STryAtomicExpr(_, body) => resultLeaves(body)
-    // a block's last element after a local declaration is the declaration's body
-    case SLetExpr(_, body) if !body.getExprs.isEmpty => resultLeaves(body)
-    case SIf(_, clauses, Some(els)) => (els :: clauses.map(_.getBody)).flatMap(resultLeaves)
-    case SCaseExpr(_, _, _, _, _, clauses, els) if clauses.nonEmpty => (els.toList ++ clauses.map(_.getBody)).flatMap(resultLeaves)
-    case STypecase(_, _, clauses, els) if clauses.nonEmpty => (clauses.map(_.getBody) ++ els.toList).flatMap(resultLeaves)
-    case STry(_, body, catchC, _, _) =>
-      (body :: catchC.toList.flatMap { case SCatch(_, _, cs) => cs.map { case SCatchClause(_, _, b) => b } }).flatMap(resultLeaves)
-    case SLabel(_, name, body) => resultLeaves(body) ++ exitValues(body, name).flatMap(resultLeaves)
-    case _ => List(e)
-  }
-
-  /** The with values of the exits to the label name in its body. */
-  private def exitValues(body: Expr, name: Id): List[Expr] = {
-    var found = List[Expr]()
-    object exits extends Walker {
-      override def walk(node: Any): Any = node match {
-        case SExit(_, Some(t), Some(r)) if t.getText == name.getText => found ::= r; walk(r); node
-        case _ => super.walk(node)
-      }
-    }
-    exits(body)
-    found.reverse
-  }
 
   /**
    * A typed value among the results of a join, at the join's type d, a type

@@ -54,7 +54,7 @@ class DeclarationChoiceJUTest extends TestCase {
     val ties = new ErrorLog
     implicit val coercions = new CoercionOracle(ta.traits, TypeParser.makeComponentIndex("DeclarationChoiceTest", Nil), ties)
     val args = arguments.toList.map(t => Left(makeDummyFor(typ(t))))
-    val choice = new DeclarationChoice(new BySubtyping, ta.traits, ties, "DeclarationChoiceTest.fss").
+    val choice = new DeclarationChoice(new BySubtyping, ta.traits, ties).
                    choose(CallQuestion(declarations, args, None, None, false))
     assertEquals("nothing is signalled", Nil, ties.errors)
     choice
@@ -112,10 +112,10 @@ class DeclarationChoiceJUTest extends TestCase {
 
   def testDeclarationsThatNoRuleOrdersAreATie() =
     chosen("{trait Aa, trait Bb, trait Cc extends {Aa, Bb}}", declared("[T extends {Aa}] Aa -> Aa", "Bb -> Bb"), "Cc") match {
-      case Tied(declarations, byCoercion, ofUnit) =>
+      case Tied(declarations, byCoercion, places) =>
         assertEquals("each tied declaration is named", 2, declarations.size)
         assertFalse("no coercion is in it", byCoercion)
-        assertTrue("both are of the unit", ofUnit)
+        assertEquals("the place of each is given", 2, places.distinct.size)
       case c => fail("chosen: " + c)
     }
 }

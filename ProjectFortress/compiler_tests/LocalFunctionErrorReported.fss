@@ -1,0 +1,19 @@
+(* The error in a local function's body is reported where the block that calls the function has no type because of it, and beside an error of the block's own. *)
+component LocalFunctionErrorReported
+export Executable
+
+next(n: ZZ32): ZZ32 = n + 1
+
+unwritten(): ZZ32 = do
+    size(k: ZZ32) = next("three")
+    size(2)
+end
+
+beside(): ZZ32 = do
+    size(k: ZZ32): ZZ32 = next("four")
+    next("five")
+end
+
+run(): () = println(unwritten() + beside())
+
+end
