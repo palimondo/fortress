@@ -2,7 +2,7 @@
 
 `probe/together` merges the finished branches of the probe session into one tree, to build it and to test them together. It is cut from `main`'s `edd573470`, which each of them holds.
 
-**Where it stands** (25 December, 03:50 UTC): five branches are merged, built and tested together, and `probe/class-check-gate` stands on top. The trial holds, after four small repairs, two for `probe/tree-check` and two for `probe/one-evaluator`. Section 7 has the runs, section 8 the way in beside run 1 of climb batch 45.
+**Where it stands** (25 December, 05:35 UTC): eight branches are merged, built and tested together: the first five, `probe/class-check-gate`, `probe/runtime-alone` and `probe/all-errors`. The trial holds, after small repairs that name their pieces: two for `probe/tree-check`, two for `probe/one-evaluator`, one for `probe/all-errors`. Section 7 has the runs, section 8 the way in beside run 1 of climb batch 45.
 
 ## 1. What the branch holds, and how a rung takes it
 
@@ -19,6 +19,9 @@ One merge commit for each branch, in this order. Each holds what it needs to com
 | | `d6866dea77`, `9bdb32c7f6` | for `probe/tree-check` | 3, 5 | a typecase's arms are cast; a type is excused by its cause (section 7.1) |
 | | `0dddd369ea`, `413f1be708`, `bd06c68971` | for `probe/one-evaluator` | 3, 3, 2 | no cast to a numeral's own type; an expected failure; the distance stage (section 7.1) |
 | 6 | `7407208ee1` | `probe/class-check-gate`, `4f967eed5` | 23, +768 −59 | one conflict, `link-check/known.tsv`: both branches' deletions hold |
+| 7 | `e7847b1126` | `probe/runtime-alone`, `51fd3f4a5` | 57, +1150 −261 | conflicts in 3 files and two edits that git does not ask for, all by that branch's script |
+| 8 | `709d14be27` | `probe/all-errors`, `c1fc248cd` | 76, +2245 −1949 | conflicts in 3 files by that branch's script, 5 by hand; one edit that git does not ask for |
+| | `2330f60cc5`, `44db42e7f0` | for `probe/all-errors` | 2, 2 | the checker count empties its folder of classes (section 7.7); a test of the edit (section 3, point 5) |
 
 **Why this order.** `probe/entry` is in every conflict, so it goes first, and each later merge resolves its own conflicts with it once. The next two change few class files by their own reports (6 jars of 339, and none), the last two change many on purpose (107 and 143). So a run that stops early has the least to explain. One order is not free: the switch's patch fits a tree that holds `probe/entry` and not yet `probe/one-evaluator`.
 
@@ -31,14 +34,21 @@ One merge commit for each branch, in this order. Each holds what it needs to com
     git apply --index explorations/perf-probes/class-plan/with-entry.patch
     git merge --no-commit --no-ff -Xignore-space-change origin/probe/one-evaluator
     python3 -I explorations/perf-probes/together/evaluator-onto-entry.py .
+    git merge --no-commit --no-ff origin/probe/class-check-gate      # known.tsv: both deletions
+    git merge --no-commit --no-ff origin/probe/runtime-alone
+    python3 -I explorations/perf-probes/runtime-alone/onto-together.py .
+    git merge --no-commit --no-ff origin/probe/all-errors
+    python3 -I explorations/perf-probes/all-errors/evidence/onto-together.py .      # then by hand, section 2
 
-**The build after it.** `probe/native-node` deletes a Java source, `compiler/BuiltinPrimitiveRewriter.java`, and `ant compileAll` keeps the class files of a deleted source (R-1680). So it is `ant clean` once, `ant compileAll`, then `explorations/coordinator/tools/library-build.sh` for both libraries.
+`probe/entry`'s `intersection-erasure.patch` is never applied: `probe/runtime-alone` holds what replaced it.
 
-**A repair goes with its piece.** A run that takes the pieces one by one puts each repair of the table into the commit of the piece that it names.
+**The build after it.** `probe/native-node` deletes a Java source, `compiler/BuiltinPrimitiveRewriter.java`, `probe/runtime-alone` moves sources, and `ant compileAll` keeps the class files of a deleted source (R-1680). So it is `ant clean` once, `ant compileAll`, then `explorations/coordinator/tools/library-build.sh` for both libraries.
+
+**A repair goes with its piece.** A run that takes the pieces one by one puts each repair of the table into the commit of the piece that it names. `bd06c68971` is needless once `probe/all-errors` is in, which deletes the patched copy that it mends. A run that stops before `probe/all-errors` needs it.
 
 ## 2. The conflicts
 
-Every conflict that git reports has `probe/entry` on one side: `git merge-tree` over the ten pairs of branches reports conflicts for `probe/entry` with `native-node`, with the switch and with `one-evaluator`, and for no other pair.
+Among the first five, every conflict that git reports has `probe/entry` on one side: `git merge-tree` over the ten pairs of branches reports conflicts for `probe/entry` with `native-node`, with the switch and with `one-evaluator`, and for no other pair.
 
 | Merge | Place | What stands, and why |
 |---|---|---|
@@ -52,16 +62,30 @@ Every conflict that git reports has `probe/entry` on one side: `git merge-tree` 
 | | `callNamed`, the arrow at which the method is called | `probe/one-evaluator`'s: the domain that its evaluator left |
 | | `OverloadSet`, the group on intersections of arrows | `probe/entry`'s deletion |
 | | `overloadedValue` | takes the type that receives the value as a parameter; the two fields that it read are gone |
+| 7 | `FortressMethodAdapter`, the imports | `runtimeSystem.SignatureParser` stays; `Flatten` goes, since `probe/native-node` reads it no more there |
+| | `CodeGen`, the imports | `runtimeSystem.SignatureParser` stays; `MemberOracle` goes, since the switch reads it no more there |
+| | `CodeGenClassWriter`, 2 places | `probe/runtime-alone`'s one body of the two visits, with the switch's `access = flags(…)` first in it |
+| 8 | `CodeGen.generateTopLevelOverloads` | `probe/all-errors`' `try` around the whole, with `probe/entry`'s call in it |
+| | `CodeGen`, the orphaned functional methods | `probe/entry`'s body, after `probe/all-errors`' question whether a declaration was refused |
+| | `CodeGen.forComponent` | both: the switch's loop first |
+| | `Shell.java` | `probe/all-errors`' text, without the line on `BuiltinPrimitiveRewriter`, a class that `probe/native-node` deletes |
+| | `tools/distance/`: `shadow-patch.py`, `add-patch.py` | deleted, as `probe/all-errors` does: `probe/tree-check` and `bd06c68971` had changed copies that this branch makes needless |
+| | `tools/distance/run.sh` | `probe/all-errors`', for the same reason |
+| | `batch-roles/gate.md`, `batch-roles/repair.md`, `workflow-scenarios.js` | `probe/class-check-gate`'s text on the class check beside `probe/all-errors`' text; the sentences and constants on a stale copy and on `stages-fit.sh` go |
 
 `probe/place-and-form-build` has merged `probe/entry` and `probe/one-evaluator` too (`ca17721b5d` and later). Its two forms of `overloadedValue` agree with those here. Then it goes on: each expression visitor returns what it left. So when it joins, `forNativeOperation` (merge 3), `forTypecase` (merge 2) and the switch's edits of `CodeGen` have to take that form.
 
 ## 3. What git does not show
 
-Three pairs merge without a conflict, or beside the conflicts, and still need an edit.
+Five pairs merge without a conflict, or beside the conflicts, and still need an edit.
 
 1. **`tree-check` with `entry`** does not compile, on three lines of `TreeCheck.java`: `probe/entry` gives a field read and a method call one field for the chosen declaration. Section 8 of that branch's report has the three lines. In merge 2.
 2. **`native-node` with `one-evaluator`** does not compile, and no report of the two says so: `CodeGen.forNativeOperation` calls `evalArg` and saves `paramCount`, which `probe/one-evaluator` deletes. It asks `evalFor` for each argument now. That is the one rule by which every other argument is cast. `evalArg`'s cases for a varargs domain, for `()` and for a tuple cannot come up there: a helper's argument has the type of a row of `NativeTypes`, and the one row of `()` is a Java method's result. In merge 5.
 3. **`tree-check` with `native-node`** compiles, and leaves a hole: the check refuses a call without its chosen declaration, and does not know the new node, which holds a chosen Java method. `TreeCheck.forNativeOperationOnly` asks for the method, and that it takes as many arguments as the operation has. `TreeCheckJUTest.testANativeOperationWithoutItsJavaMethod` is its test. In `dd103490b7`.
+4. **`runtime-alone` with the switch** does not compile: `ClassPlanComparison` calls `ManglingClassWriter.classFile`, which lies in `runtimeSystem` now. The method is public, and the class is imported from there. In merge 7, by the script.
+5. **`all-errors` with `one-evaluator`** compiles, and refuses too much. `CodeGen.fieldsAlone` generates the other fields of an object after one is refused, and did so with `init.accept(g)`. There an overloaded function's name has no type that receives it, so a right field would be refused beside the wrong one. It asks `evalFor` with the field's type now, as the constructor does. In merge 8. `XXXOverloadedNameBesideRefusedField` (`44db42e7f0`) is its test: with `init.accept(g)` it shows two refusals, now one.
+
+**One simplification is open.** `StaticChecker.Check.noneOpen` asks `assertAfterTypeChecking` for an answer and then calls `bug`. Since `probe/tree-check` the function throws by itself, so the call alone is enough. Left as it is.
 
 ## 4. Rows that two branches repair
 
@@ -69,7 +93,7 @@ Three pairs merge without a conflict, or beside the conflicts, and still need an
 |---|---|
 | R-1696, the table of an imported trait's generic method | The switch's. It asks for the declaration as its own trait has it, so it covers a generic trait too (R-1354). `probe/entry`'s lines and its test stay: they change nothing then, and answer right whoever asks (`class-plan/REPORT.md`, "With `probe/entry`") |
 | R-1354 | The switch closes it. It was step 3b of `probe/entry`'s design, still open there: a rung for that design must not build it again |
-| R-724 | The switch closes it. `probe/entry` lists one more form of it as open, two generic functional methods in one type: **to be run on the merged tree** |
+| R-724 | The switch closes it. `probe/entry` lists one more form of it as open, two generic functional methods in one type: it runs and answers right on the merged tree |
 | R-1420 | No overlap: `probe/entry` closes the half on different numbers of arguments, `probe/one-evaluator` the half where a declared arrow type receives the name. A generic or a varargs declaration beside another is still refused |
 
 No `.test` file is changed by two branches. Together they add or change 106: 93 in `compiler_tests`, 11 in `one_library_tests`, 2 in `tests`.
@@ -162,6 +186,45 @@ No whole suite and no gate ran.
 ### 7.5 `probe/class-check-gate`
 
 Its tests on the merged tree: `test_class_check.py` "problems: 0", `test_link_check.py` 3 tests `OK`, `test_gate_beside.py` "problems: 0", `workflow-scenarios.js` "problems: 0" after `bd06c68971`. In `known.tsv` stand `an-XXX-test`, `covered`, `R-339`, `R-1507` and `R-1698`, as that branch's report asks. Its report's head of the file is the one taken.
+
+### 7.6 `probe/runtime-alone`, at `e7847b1126`
+
+| What | Result |
+|---|---|
+| `ant clean`, `ant compileAll`, both libraries | built |
+| the class check of both libraries | `new: none` |
+| `compiler_tests`: near tests, 323 files | `OK (651 tests)` |
+| `compiler_tests`: every expected failure with its link half, 639 files | `OK (640 tests)` |
+| `one_library_tests`: near tests and every expected failure | `OK (390 tests)` |
+| walk: the programs with natives | `OK (52 tests)` |
+| unit tests | `RunTimeAloneJUTest` 3, `StampingJUTest` 6, `EntryJUTest` 9, `NativeTypesJUTest` 6, `TreeCheckJUTest` 18, `ComponentStoreJUTest` 26, `MethodSizeJUTest` 2, `NamingCzarJUTest`, those of the orders, every one of `runtimeSystem` and `codegen`: no failure |
+
+### 7.7 `probe/all-errors`, at `709d14be27`
+
+| What | Result |
+|---|---|
+| `ant compileAll`, both libraries | built |
+| the class check of both libraries | `new: none` |
+| `compiler_tests`: near tests, 323 files | `OK (651 tests)` |
+| `compiler_tests`: every expected failure with its link half, 645 files, in one JVM | `OK (646 tests)`: nothing to promote |
+| `one_library_tests`: near tests and every expected failure | `OK (390 tests)` |
+| the test of `44db42e7f0`, run after the others, with `XXXRefusedDeclarationsAllReported` | `OK (2 tests)` |
+| walk: the programs with natives | `OK (52 tests)` |
+| walk: its refusals and expected failures | 379 tests, one red for a reason of its own (below) |
+| unit tests | `TreeCheckJUTest` 18, `DeclarationChoiceJUTest` 4, `ComponentStoreJUTest` 26, `NeighbourCompilesJUTest` 14, `ComponentFactsJUTest` 4, `KeptChoiceJUTest` 7, `EntryJUTest` 9, `NativeTypesJUTest` 6, `RunTimeAloneJUTest` 3, `StampingJUTest` 6, `ConstraintJUTest` 4, `TypeAnalyzerJUTest` 4, `ChosenDeclarationJUTest`, `MethodSizeJUTest`, `TreeReadBackJUTest`, `STypesUtilJUTest`, those of the orders: no failure |
+| the tools' own tests | `test_class_check.py`, `test_gate_beside.py`, `workflow-scenarios.js`: "problems: 0"; `test_run.py`, `test_classify.py`, `test_link_check.py`: `OK` |
+| the distance | total 0, no crash |
+| the checker's count | total 0, no crash, at `2330f60cc5` |
+| `class-plan/compare.sh libraries` | `NEW: 0` |
+| byte oracle against `ca0e55f5d1`, the first six | 16 jars of 339 differ, `FLIPS 52, caught 52`; the 24 atomic programs pass on both sides |
+
+**The 16 jars are the ones that `runtime-alone/REPORT.md`, section 3, declares**, with the same number of classes in each: `RangeInternals` in 6 folders, 21 classes; `fortress.FortressLibrary` in 6, 2 classes; `FlatArrays` and `FlatArrays2`, 3 each; `ArrayAlgebra` and `MicroGptData`, 1 each. I compared the names and the numbers, and did not read the classes again. `probe/all-errors` changes no class file.
+
+**The fault, repaired in `2330f60cc5`.** The checker count found no total in a scratch folder that the older tool had used. `checker-count/run.sh` keeps the folder from run to run and puts its `classes/` first on the classpath, and there still lay the older tool's patched `StaticChecker`. It empties `classes/` first now, as `distance/run.sh` does, and keeps the caches (P-211). `test_run.py` has the case. A second gate of one batch and a worker's own folder can meet this.
+
+**The red walk test is no fault of the merge.** `NumberOpenTraitPlusBesideArrayWalk` expects a refusal that walk gives only on a run from an empty caches folder (F-269), and my run shared a filled one. Alone, from an empty folder, it passes; a second time in the same folder it fails. Both hold at `709d14be27` and at `ca0e55f5d1`.
+
+**For `probe/place-and-form-build`.** `all-errors/REPORT.md`, section 6, names five conflicts in `CodeGen` with it. `fieldsAlone` must then compile the field's value with that branch's method, for the field's type, which no conflict shows.
 
 ## 8. With run 1 of climb batch 45
 
