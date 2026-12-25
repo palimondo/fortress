@@ -161,3 +161,13 @@
 {"id": "6d527a12-cc88", "file": "explorations/coordinator/PLAN.md", "version": "e70dd4f3eb7a", "how": "searched", "part": "11-11 70-70 94-94 145-145 171-171 236-237, filtered", "words": "tests' move"}
 {"id": "6d527a12-cc88", "file": "explorations/coordinator/PLAN.md", "version": "e70dd4f3eb7a", "how": "searched", "part": "11-11 70-70 94-94 145-145 171-171 236-237, filtered", "words": ".\\{200\\}M1 and M2.\\{260\\}"}
 {"id": "3daadfc5-bee7", "file": "/tmp/claude-0/s/942566632896/scratchpad/studies/way.log", "how": "read", "part": "last 3, filtered"}
+{"id": "83acb48c-6232", "file": "/root/.claude/projects/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d/tool-results/bqrlm65cd.txt", "how": "read", "part": "22-400, filtered"}
+{"id": "9c1cba0b-8b66", "file": "/root/.claude/projects/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d/tool-results/bqrlm65cd.txt", "how": "read", "part": "22-400, filtered"}
+{"id": "9c1cba0b-8b66", "file": "explorations/coordinator/POSITIONS.md", "version": "f725ef79c3be", "how": "read", "part": "part", "entries_cut": ["P-87"]}
+{"id": "244954a9-b8d2", "file": "/tmp/claude-0/s/942566632896/scratchpad/skill-principles/rewrite/landing-fortress-repo.md", "how": "read"}
+{"id": "244954a9-b8d2", "file": "explorations/coordinator/POSITIONS.md", "version": "f725ef79c3be", "how": "read", "part": "part", "entries_cut": ["P-59", "P-87"]}
+{"id": "a75b700a-0873", "file": "/tmp/claude-0/s/942566632896/scratchpad/skill-principles/rewrite/landing-coordinator.md", "how": "read"}
+{"id": "df528180-722c", "file": "explorations/coordinator/process-engineering/skill-principles/new/coordinator/SKILL.md", "tree": "fortress-principles", "how": "read", "cut": true}
+{"id": "17ff1f16-075b", "file": "explorations/coordinator/process-engineering/skill-principles/new/coordinator/SKILL.md", "tree": "fortress-principles", "how": "read", "part": "6-259"}
+{"id": "2ebf8493-aad2", "file": "explorations/coordinator/process-engineering/skill-principles/delegating.md", "tree": "fortress-principles", "how": "read"}
+{"id": "66b3fabc-b778", "file": "/tmp/claude-0/s/942566632896/scratchpad/studies/way.log", "how": "read", "part": "last 2, filtered"}
