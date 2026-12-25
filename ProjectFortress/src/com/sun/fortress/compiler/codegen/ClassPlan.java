@@ -755,13 +755,22 @@ public final class ClassPlan {
         return !answer(m).below.isEmpty() && !(isTrait && m.generic() && !withBodies(answer(m)));
     }
 
+    /**
+     * Whether m's slot, where a answers, only calls the slot of the declaration that answers,
+     * one of m's own kind: that slot chooses among those more specific than it that have as
+     * many parameters.
+     */
+    private static boolean passesOn(Member m, Answer a) {
+        return !a.top.slot().equals(m.slot()) && m.generic() == a.top.generic() &&
+            (a.below.isEmpty() || m.functional.parameters().size() == a.top.functional.parameters().size());
+    }
+
     private void slots(Member m, ClassPlan first, Map<String, Entry> out) {
         Answer a = answer(m);
         Member top = a.top;
         Entry e = null;
-        /* The slot of the declaration that answers chooses among those more specific than it that have as many parameters. */
         boolean apart = m.generic() != top.generic();
-        if (!top.slot().equals(m.slot()) && !apart && (a.below.isEmpty() || m.functional.parameters().size() == top.functional.parameters().size()))
+        if (passesOn(m, a))
             e = joined(new Entry(m.methodName(), m.desc(), Kind.BRIDGE, null, top.methodName(), top.desc(), null, a, m), top);
         else if (apart || !a.below.isEmpty()) {
             List<String> arms = new ArrayList<String>();
@@ -914,23 +923,30 @@ public final class ClassPlan {
         Member there = first == null ? null : first.member(m.functional);
         if (there == null) return false;
         Answer its = first.answer(there);
-        if (!its.top.slot().equals(there.slot())) {
+        if (passesOn(there, its)) {
             Member called = member(its.top.functional);
             return !called.slot().equals(m.slot()) && answer(called).same(a);
         }
-        if (its.below.isEmpty() || its.top.generic()) return (its.top.hasBody || !its.below.isEmpty()) && its.same(a);
-        if (its.below.size() != a.below.size()) return false;
-        if (!reachedAtSlotOf(its.top, a.top)) return false;
-        for (Member o : its.below) {
+        if (there.generic() && !withBodies(its)) return false;
+        if (its.below.isEmpty() || its.top.generic() || !its.top.slot().equals(there.slot()))
+            return (its.top.hasBody || !its.below.isEmpty()) && its.same(a);
+        /* Its dispatch: as many arms, and one that runs each declaration of a. */
+        if (its.below.size() != a.below.size() || !reachedByArm(its.top, a.top)) return false;
+        for (Member b : a.below) {
             boolean reached = false;
-            for (Member b : a.below) reached |= reachedAtSlotOf(o, b);
+            for (Member o : its.below) reached |= reachedByArm(o, b);
             if (!reached) return false;
         }
         return true;
     }
 
-    /** Whether the slot of o, a declaration as the first supertrait has it, runs b in this type. */
-    private boolean reachedAtSlotOf(Member o, Member b) {
+    /**
+     * Whether the arm that a dispatch of the first supertrait's class has for its declaration
+     * o runs b on a value of this type: the arm of a generic one asks the table of o itself,
+     * and that of any other calls a slot of the value.
+     */
+    private boolean reachedByArm(Member o, Member b) {
+        if (o.generic()) return o.functional == b.functional;
         Member here = member(o.functional);
         return answer(here).top == b && here.slot().equals(b.slot());
     }
