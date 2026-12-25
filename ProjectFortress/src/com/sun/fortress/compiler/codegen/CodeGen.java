@@ -6295,26 +6295,19 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
         String erasedSuperI = (EMIT_ERASED_GENERICS && cnb.isGeneric) ?
                 cnb.stemClassName : "";
-        String [] superInterfaces =
-            NamingCzar.extendsClauseToInterfaces(extendsC, component.getName(), erasedSuperI);
+        final TypeClasses classes = new TypeClasses(x, cnb.className, component.getName(), erasedSuperI);
+        String [] superInterfaces = classes.parents;
 
         if (EMIT_ERASED_GENERICS && cnb.isGeneric) {
             emitErasedClassFor(cnb, (TraitObjectDecl) x);
         }
 
-        String abstractSuperclass;
+        String abstractSuperclass = classes.superName;
         /* A built-in number object's class extends its payload class, which holds the value;
            it is no singleton, and it takes its traits' bodies by forwarders. */
         final String[] payload = NamingCzar.payloadFor(classId.getText(), thisApi());
         String savedPayloadObject = payloadObjectSuper;
         payloadObjectSuper = payload == null ? null : payload[0];
-        if (payload != null) {
-            abstractSuperclass = payload[0];
-        } else if (superInterfaces.length > 0) {
-            abstractSuperclass = superInterfaces[0] + NamingCzar.springBoard;
-        } else {
-            abstractSuperclass = NamingCzar.internalObject;
-        }
         
         traitOrObjectName = cnb.className;
         debug("forObjectDeclPrePass ",x," classFile = ", traitOrObjectName);
@@ -6413,14 +6406,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         // Until we resolve the directory hierarchy problem.
         //            cw.visit( V1_5, ACC_PUBLIC + ACC_SUPER+ ACC_FINAL,
         //                      classFile, null, NamingCzar.internalObject, new String[] { parent });
-        String [] classInterfaces = superInterfaces;
-        if (header.getMods().isValue()) {
-            classInterfaces = java.util.Arrays.copyOf(superInterfaces, superInterfaces.length + 1);
-            classInterfaces[superInterfaces.length] = org.objectweb.asm.Type.getInternalName(
-                com.sun.fortress.compiler.runtimeValues.ValueObjectMark.class);
-        }
-        cw.visit( InstantiatingClassloader.JVM_BYTECODE_VERSION, ACC_PUBLIC + ACC_SUPER + ACC_FINAL,
-                cnb.className, null, abstractSuperclass, classInterfaces);
+        ManglingClassWriter.Header made = classes.ofType();
+        cw.visit( InstantiatingClassloader.JVM_BYTECODE_VERSION, made.access,
+                cnb.className, null, made.superName, made.interfaces);
 
         if (payload != null) {
             // The factory make(payload) and the constructor that passes the payload up.
@@ -7344,22 +7332,16 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         springBoardClass = cnb.className + NamingCzar.springBoard;
         String springBoardClassOuter = cnb.fileName + NamingCzar.springBoard;
 
-        String abstractSuperclass;
         traitOrObjectName = cnb.className;
-        String[] superInterfaces = NamingCzar.extendsClauseToInterfaces(
-                extendsC, component.getName(), erasedSuperI);
-        if (cnb.className.equals("fortress/AnyType$Any")) {
-            superInterfaces = new String[0];
-            abstractSuperclass = NamingCzar.FValueType;
-        } else {
-            abstractSuperclass = superInterfaces[0] + NamingCzar.springBoard;
-        }
+        final TypeClasses classes = new TypeClasses(x, cnb.className, component.getName(), erasedSuperI);
+        String[] superInterfaces = classes.parents;
+        String abstractSuperclass = classes.superName;
         CodeGenClassWriter prev = cw;
         cw = new CodeGenClassWriter(ClassWriter.COMPUTE_FRAMES, prev);
         cw.visitSource(NodeUtil.getSpan(x).begin.getFileName(), null);
-        cw.visit( InstantiatingClassloader.JVM_BYTECODE_VERSION,
-                  ACC_PUBLIC | ACC_ABSTRACT | ACC_INTERFACE,
-                  cnb.className, null, NamingCzar.internalObject, superInterfaces);
+        ManglingClassWriter.Header made = classes.ofType();
+        cw.visit( InstantiatingClassloader.JVM_BYTECODE_VERSION, made.access,
+                  cnb.className, null, made.superName, made.interfaces);
         
         dumpTraitMethodSigs(header.getDecls());
         /* The methods at a tuple's elements where the trait's extends clause fixes a
@@ -7388,8 +7370,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         newcg.cw.visitSource(NodeUtil.getSpan(x).begin.getFileName(), null);
         // Springboard *must* be abstract if any methods / fields are abstract!
         // In general Springboard must not be directly instantiable.
-        newcg.cw.visit(InstantiatingClassloader.JVM_BYTECODE_VERSION, ACC_PUBLIC | ACC_ABSTRACT, springBoardClass,
-                 null, abstractSuperclass, new String[] { cnb.className } );
+        made = classes.ofBodies();
+        newcg.cw.visit(InstantiatingClassloader.JVM_BYTECODE_VERSION, made.access, springBoardClass,
+                 null, made.superName, made.interfaces);
         
         debug("Start writing springboard class ",
               springBoardClass);

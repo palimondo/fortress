@@ -1,0 +1,18 @@
+(* An if whose branches make two objects of another component's generic types: at types that the program names, and at a type parameter of its own. *)
+component JoinOfImportedGenericObjects
+import JoinOfImportedGenericObjectsApi.{...}
+export Executable
+
+choose(b: Boolean): Held[\ZZ32\] = if b then Once[\ZZ32\](1) else Twice[\ZZ32\](2, 3) end
+
+chooseAny[\S\](b: Boolean, s: S, t: S): Held[\S\] = if b then Once[\S\](s) else Twice[\S\](s, t) end
+
+run(): () = do
+  assert(choose(true).held(), 1, "the first branch")
+  assert(choose(false).held(), 3, "the second branch")
+  assert(chooseAny[\String\](true, "a", "b").held(), "a", "the first branch at a type parameter")
+  assert(chooseAny[\String\](false, "a", "b").held(), "b", "the second branch at a type parameter")
+  println("PASS")
+end
+
+end

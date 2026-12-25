@@ -43,6 +43,7 @@ import edu.rice.cs.plt.tuple.Option;
 import edu.rice.cs.plt.tuple.OptionUnwrapException;
 import com.sun.fortress.useful.Pair;
 import com.sun.fortress.linker.Linker;
+import com.sun.fortress.runtimeSystem.NativeWrappers;
 
 
 import java.io.ByteArrayOutputStream;
@@ -456,7 +457,7 @@ public class GraphRepository extends StubRepository implements FortressRepositor
         } else {
             List<String> questions = makesCode() ? cache.getQuestions(name) : null;
             TaggedApiName code = questions == null ? null : codeFingerprint(node, questions).name(node.getName());
-            boolean made = makesCode() ? code != null && ComponentCode.has(code)
+            boolean made = makesCode() ? code != null && ComponentCode.has(code) && NativeWrappers.are(javaClasses(node))
                          : order() != PhaseOrder.factsPhaseOrder || cache.getFacts(name) != null;
             ComponentIndex component = made ? cache.getComponent(name) : null;
             if (component == null && !finishes()) component = cache.getComponent(nameOfFinished(node));
@@ -483,12 +484,8 @@ public class GraphRepository extends StubRepository implements FortressRepositor
         Fingerprint known = fingerprints.get(node);
         if (known != null) return known;
         SortedSet<String> read = new TreeSet<String>();
-        SortedSet<String> java = new TreeSet<String>();
-        for (GraphNode n : restsOn(node)) {
-            read.add(sourceName(n) + " " + sourceHash(sourceName(n)));
-            for (Map.Entry<org.objectweb.asm.Type, Long> c : foreignJava.classesImportedBy(n).entrySet())
-                java.add(c.getKey().getInternalName() + " " + c.getValue());
-        }
+        SortedSet<String> java = javaClasses(node);
+        for (GraphNode n : restsOn(node)) read.add(sourceName(n) + " " + sourceHash(sourceName(n)));
         Fingerprint f = new Fingerprint();
         f.add("unit", sourceName(node)).add("for", order() == PhaseOrder.interpreterPhaseOrder ? "walk" : "compile");
         f.add("compiler", ProjectProperties.IMPLEMENTATION_STAMP).add("settings", Shell.settings()).add("library", String.join(" ", roots()));
@@ -496,6 +493,15 @@ public class GraphRepository extends StubRepository implements FortressRepositor
         for (String s : java) f.add("java", s);
         fingerprints.put(node, f);
         return f;
+    }
+
+    /* The Java classes that the node and the apis below it import, each with the hash of what is imported of it. */
+    private SortedSet<String> javaClasses(GraphNode node) {
+        SortedSet<String> java = new TreeSet<String>();
+        for (GraphNode n : restsOn(node))
+            for (Map.Entry<org.objectweb.asm.Type, Long> c : foreignJava.classesImportedBy(n).entrySet())
+                java.add(c.getKey().getInternalName() + " " + c.getValue());
+        return java;
     }
 
     /* A tree holds the place of its source, for the messages, so that its name does too: for a file of this checkout, the
@@ -546,7 +552,7 @@ public class GraphRepository extends StubRepository implements FortressRepositor
             if (code) {
                 List<String> questions = new ArrayList<String>(asked.getOrDefault(node.getName().getText(), new TreeSet<String>()));
                 cache.keepQuestions(nameInStore(node), questions);
-                ComponentCode.keep(node.getName(), codeFingerprint(node, questions));
+                ComponentCode.keep(node.getName(), codeFingerprint(node, questions), facts);
             }
         }
         catch (IOException e) {

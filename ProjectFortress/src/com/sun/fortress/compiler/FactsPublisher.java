@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 
+import com.sun.fortress.compiler.codegen.TypeClasses;
 import com.sun.fortress.nodes.*;
 import com.sun.fortress.nodes_util.NodeUtil;
 import com.sun.fortress.nodes_util.NumeralNumbers;
@@ -18,8 +19,8 @@ import edu.rice.cs.plt.tuple.Option;
 
 /**
  * The facts of a component, read off the tree that its own class files are
- * made from. Today it publishes one kind of fact, a declaration's body, for
- * each function and method whose body lies in this closed language of terms:
+ * made from. The first kind of fact is a declaration's body, for each function
+ * and method whose body lies in this closed language of terms:
  *
  *   $k, $self                            a parameter, by its position; a dotted method's receiver
  *   (size k T)                           the k-th static parameter as a value, at the type T that the checker gave it
@@ -43,6 +44,27 @@ import edu.rice.cs.plt.tuple.Option;
  *
  * A group is published where one of its bodies is in the language, and then
  * whole: BODY is ? where a body is not in it, and - where there is none.
+ *
+ * What the classes of the component's types are follows from their declarations
+ * alone, and each type has its groups, of one fact each:
+ *
+ *   class NAME           the headers of the classes made for the trait or object NAME (codegen/TypeClasses)
+ *   fields NAME          what a value of the value object NAME holds; no other type has this group
+ *
+ * The fact of fields NAME is
+ *
+ *   (value (STATIC-PARAMETER...) (FIELD...))
+ *
+ * where a FIELD is (NAME TYPE), or (NAME TYPE var) where it is mutable, NAME
+ * the name of the class's field, before it is mangled. The fields stand in the
+ * order in which the object is built: those of its parameters, then those that
+ * its body declares. For a built-in number, whose class extends the class that
+ * holds the JVM value (NamingCzar.payloadFor), it is
+ *
+ *   (payload JVM-TYPE)
+ *
+ * A field's type names the type of another component, whose own group says what
+ * its values hold.
  */
 public final class FactsPublisher {
 
@@ -62,9 +84,29 @@ public final class FactsPublisher {
         for (Decl d : c.getDecls()) {
             if (!(d instanceof TraitObjectDecl)) continue;
             TraitObjectDecl t = (TraitObjectDecl) d;
-            p.declarations("method " + atom(NodeUtil.getName(t).getText()), NodeUtil.getDecls(t), t.getHeader().getStaticParams());
+            String name = atom(NodeUtil.getName(t).getText());
+            p.declarations("method " + name, NodeUtil.getDecls(t), t.getHeader().getStaticParams());
+            p.groups.put("class " + name, Collections.singletonList(TypeClasses.published(t, c.getName())));
+            if (t instanceof ObjectDecl && t.getHeader().getMods().isValue())
+                p.groups.put("fields " + name, Collections.singletonList(p.held((ObjectDecl) t, c.getName())));
         }
         return ComponentFacts.of(p.component, p.groups);
+    }
+
+    /** What a value of the value object holds. */
+    private String held(ObjectDecl d, APIName api) {
+        String[] payload = NamingCzar.payloadFor(NodeUtil.getName(d).getText(), api);
+        if (payload != null) return "(payload " + atom(payload[1]) + ")";
+        List<String> names = new ArrayList<String>(), kinds = new ArrayList<String>(), fields = new ArrayList<String>();
+        for (StaticParam p : d.getHeader().getStaticParams()) names.add(p.getName().getText());
+        Scope s = new Scope(Collections.<String>emptyList(), names);
+        for (StaticParam p : d.getHeader().getStaticParams()) kinds.add(s.kind(p));
+        for (Param p : NodeUtil.getParams(d).unwrap(Collections.<Param>emptyList()))
+            fields.add(s.field(p.getName(), p.getIdType(), NodeUtil.isMutable(p)));
+        for (Decl b : d.getHeader().getDecls())
+            if (b instanceof VarDecl)
+                for (LValue l : ((VarDecl) b).getLhs()) fields.add(s.field(l.getName(), l.getIdType(), l.isMutable()));
+        return "(value (" + String.join(" ", kinds) + ") (" + String.join(" ", fields) + "))";
     }
 
     private void declarations(String kind, List<Decl> decls, List<StaticParam> outer) {
@@ -157,7 +199,7 @@ public final class FactsPublisher {
             return b.append(") ").append(NodeUtil.selfParameterIndex(h.getParams())).append(' ').append(body).append(')').toString();
         }
 
-        private String kind(StaticParam p) {
+        String kind(StaticParam p) {
             StaticParamKind k = p.getKind();
             String s = k instanceof KindNat ? "nat" : k instanceof KindInt ? "int" : k instanceof KindBool ? "bool"
                      : k instanceof KindOp ? "opr" : k instanceof KindType ? "type" : OPAQUE;
@@ -165,6 +207,11 @@ public final class FactsPublisher {
             StringBuilder b = new StringBuilder("(").append(s);
             for (BaseType t : p.getExtendsClause()) b.append(' ').append(type(t));
             return b.append(')').toString();
+        }
+
+        String field(Id name, Option<TypeOrPattern> type, boolean mutable) {
+            String t = type.isSome() && type.unwrap() instanceof Type ? type((Type) type.unwrap()) : OPAQUE;
+            return "(" + atom(name.getText()) + " " + t + (mutable ? " var)" : ")");
         }
 
         private String constraint(WhereConstraint w) {
