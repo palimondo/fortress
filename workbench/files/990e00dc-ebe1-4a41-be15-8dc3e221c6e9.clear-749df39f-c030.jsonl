@@ -75,3 +75,5 @@
 {"id": "9a696f7c-45be", "file": "explorations/coordinator/tools/positions-facts.sh", "version": "5a7d4eb712d2", "how": "searched", "part": "4-5", "words": "positions-facts.sh"}
 {"id": "c8123fc6-980b", "file": ".claude/skills/fortress-repo/references/revival-changes.md", "at": "$c", "how": "read", "part": "part"}
 {"id": "f04a9c28-71b1", "file": "explorations/coordinator/tools/record-clarity/record-clarity.js", "version": "0a53bffb7da4", "how": "read", "part": "1-20, filtered"}
+{"id": "2ad81126-b3cf", "timestamp": "2026-12-25T21:24:34.723Z", "file": ".claude/skills/coordinator/references/record.md", "version": "6418226535c2", "how": "given", "part": "part"}
+{"id": "69704542-a7c1", "timestamp": "2026-12-25T21:24:34.723Z", "file": ".claude/skills/coordinator/references/batch.md", "version": "7907f694e2f6", "how": "given", "part": "part"}
