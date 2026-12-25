@@ -1,12 +1,109 @@
-<!-- The record of climb batch 45: two runs, planned on 2026-12-24 right after climb batch 44's run 2 landed, on the curator's standing go. Run 1 is for the night; run 2 brings the probe session's finished patches after run 1's landing. Pieces of the clean-up of the compiled path whose design is known, with run 2's settled fixes as filler. Run 1 has thirteen rungs. Three more, of run 2, bring a finished patch of the probe session. One stands in reserve. What the batch gives, decides and leaves out; how it is run; and each rung's section, which is its worker's brief word for word. A place that waits for a probe's report stands between two @@ signs, and the generator refuses a section that still holds one. -->
+<!-- The record of climb batch 45: two runs, planned on 2026-12-24 right after climb batch 44's run 2 landed, on the curator's standing go. Run 1, launched that evening, holds thirteen rungs: pieces of the clean-up of the compiled path whose design is known, with run 2 of climb batch 44's settled fixes as filler. Run 2, planned on 2026-12-25 while run 1 ran, brings five finished pieces of the probe session, E, J, P, M and A, one on another, or the first three with the filler K. What the batch gives, decides and leaves out; how it is run; and each rung's section, which is its worker's brief word for word. A place that waits for something that nobody has yet, such as a report of the probe session, stands between two @@ signs, and the generator refuses a section that still holds one. A name in braces, such as {commit E}, is a commit of the stack, which the generator fills in. -->
 
 # Climb batch 45
 
 ## 1. For the curator
 
-One batch in two runs, run 1 for tonight. It cleans up places of the compiler where one thing is decided several times, and it repairs small defects that the last batch found and whose answer is known. Run 1 has thirteen pieces of work (rungs), which can all start at once. Its list is fixed at the launch.
+One batch in two runs. Run 1 was for the night of 24 December. It cleaned up places of the compiler where one thing was decided several times, and it repaired small defects that the last batch had found and whose answer was known. Run 2 comes after run 1's landing and brings five pieces that the probe session has built. The first part here is run 2's.
 
-**Run 2 follows run 1's landing, and nothing of the probe session's work is lost.** It takes the three pieces that the probe session builds as finished patches, once they are ready: the checker keeps the declaration that a call chose, native operations become a node of their own, and a check of the checked tree counts what breaks its rules. None was ready at run 1's launch, and run 1 does not wait for them. The piece on native operations waits for your word as well (point 6 below). The piece in reserve helps to fill run 2's lanes.
+### Run 2: five finished pieces
+
+You said on 24 December at 23:42 UTC: five pieces if the trial merge holds, otherwise three. The probe session has built each piece, tested it, and then merged the five on one tree. Each takes a question that the compiler answers in many places and answers it in one.
+
+**1. The checker writes down which declaration a call chose, and one function says where its code stands** (rung E).
+
+- *What it gives.* Today the checker finds the declaration and keeps only its type. The code generator then searches for it again, in about a dozen ways and often by text. The unboxing will give many declarations a second method in the JVM. Then only one place may know which method holds what.
+- *What a program sees.* Eight defects go. A function as a value works in more shapes: `f = gg[\ZZ32\]` for two generic `gg`, or `f = g` for a `g` of one and a `g` of two parameters. One wrong answer in silence goes too: a generic function over a pair is now chosen by what the pair holds, as the interpreter does it.
+- *The team's code that goes.* Six of the nine ways to compute a method's signature, two ways to name a closure, and the code for a value of several declarations. Their idea stands in the one function, `Entry`.
+
+**2. A check of the checked tree** (rung J).
+
+- *What it gives.* After the type check the compiler looks at every part of the program: does it have a type, does the type fit its parts, is the chosen declaration there? A defect of the compiler is then told at its line. Today it shows later as a crash, or as nothing. The unboxing reads a type at every expression, and a wrong one would give a wrong number.
+- *What a program sees.* A `typecase` gets the right type, so `(a, b) = typecase x of ... end` compiles. No program that ran is refused: of 1,975 more programs the check stopped four, and all four had died before.
+- *The team's code.* Their check of seven kinds of node keeps its name and asks the new one.
+
+**3. A native operation is a node of its own** (rung P). You said yes to this one at 20:06 UTC.
+
+- *What it gives.* The parser no longer rewrites a binding into an import of Java that four later parts take apart again. One table says which Java type stands for which Fortress type, for both paths.
+- *What a program sees.* A program's own binding works in a local function and beside a grammar. A refusal names what the Java helper offers. One thing is newly refused, see below.
+- *The team's code that goes.* Two tables of foreign types. Their rows stand in the one table.
+
+**4. One plan of a class's methods** (rung M).
+
+- *What it gives.* Seven passes decide today which methods the class of a trait or an object holds. Each was added where a program had fallen into a gap of the others. The plan decides it once. The team's paper on dispatch describes such a plan, and their code had built two halves of it.
+- *What a program sees.* Fifteen defects go. Some of them ran the wrong method without a word. `override` compiles in generic types too.
+- *The team's code that goes.* Three of the seven passes: they copied inherited methods, chose among methods of one name, and listed a trait's methods. With them go two helpers and a debugging print. The plan holds the three ideas, and a tool of the probe prints more than the old print did.
+
+**5. One evaluator of a call's arguments** (rung A).
+
+- *What it gives.* Five methods evaluated arguments, each a little otherwise, and six fields told one of them what another had left. The unboxing has to decide here whether a number travels without a box.
+- *What a program sees.* An overloaded function's name can stand as an operand or in a list. The elements of `<|f(), g()|>` are evaluated at the same time, see below.
+- *The team's code that goes.* Four of the five methods, with their helpers and two of the fields. The fifth and the other fields are ours. The one evaluator keeps what each did right.
+
+**If a piece turns out bad,** it stays out and the others land. Each has its own worker and its own skeptic, though all five change the same files. This works because each starts from a tree that already holds the pieces before it, as the probe session merged them. Only the first piece is hard to take out, since the other four were written on it. For that case the tree without it is prepared.
+
+**Decided without you.** Each stands unless you turn it round.
+
+1. **The elements of a list, and all operands of such an operator, run at the same time.** So `<|print1(), print2()|>` can print in either order. The specification says it of every operator's operands ("Operator Applications"), and the interpreter does it.
+2. **A binding whose Java helper takes a wider number than its parameter is refused:** `f(x: ZZ32): ZZ64 = builtinPrimitive("...longNeg")`. The compiler converted in silence, the interpreter refuses it already, and no binding of the library does it.
+3. **A varargs method beside another of its name is refused with a message** where some arguments fit both. Such a program died before.
+4. **The filler, K, waits for a later batch.** The five fill the lanes, and K would be the one piece that nobody has tried together with the others. If only three pieces come, K joins them.
+
+**Two questions for you.** Neither holds the run. The first one lands with the answer that I recommend. The second changes nothing in this run.
+
+**Question 1. Two methods of a generic type that become one.**
+
+    object Shelf[\T extends Object\]()
+        find(x: T): String = "by its own kind"
+        find(x: Object): String = "by anything"
+    end
+
+`Shelf[\ZZ32\]().find(1)` gives "by its own kind", and with a string it gives "by anything". At `Shelf[\Object\]` both methods take the same: any object. What does `Shelf[\Object\]().find("s")` give?
+
+- *Today.* The interpreter stops there: "Overloading of find ... fails because their parameter lists have the same types". The compiler accepts the program, and it dies at the same place: "ClassFormatError: Duplicate method name". Both seen in a run, in the night to 25 December.
+- *The specification* compares two declarations as they are written, over everything that a type parameter can stand for ("Declarations with Static Parameters"). As written, the first is the more specific one. It says nothing of a type at which the two become one. For operator parameters it goes the other way and looks at each instance ("Operator Parameters").
+- *The team* did not agree. Their type checker judges the declarations once and accepts them. Their interpreter judges again at each instance and refuses.
+- *The ways.*
+  - **a. The more specific one runs, on both paths: "by its own kind".** The compiled half is built and is part of piece 4. The interpreter has to learn it, in the next batch. Nobody has looked yet how much work that is. Until then the two paths differ here, which P-209 calls a defect, so it gets a row.
+  - **b. Both paths refuse.** The compiler cannot see every instance, since a generic function can make one from its own parameter. So the refusal would come while the program runs. And a generic type that somebody wrote would break at a type that somebody else puts in.
+  - **c. The type itself is refused,** as Java does. That forbids pairs that never meet in any program. Nobody has counted how many the library holds.
+- *I recommend a.* The program then means the same at every type.
+
+**Question 2. A method that a library keeps to itself.**
+
+    (* the library's interface shows only: trait Greeter end, greet(g: Greeter): String *)
+    trait Greeter
+        word(): String = "hello"
+    end
+    greet(g: Greeter): String = g.word()
+
+    (* a program *)
+    object Parrot extends Greeter
+        word(): String = "squawk"
+    end
+
+The program's author cannot know that `Greeter` has a `word`. What does `greet(Parrot)` give?
+
+- *Today* "squawk", on both paths, seen in the same night.
+- *The specification:* a declaration that the interface does not show is "not visible from outside the component" ("Export Statements"). It does not speak of two that have one name by chance.
+- *The team's paper on dispatch:* "third parties extending T should not be prevented from using the name m as a method name, and the two methods [...] should not interact" (`Papers/Dispatch/body.tex`, "Conclusions and Future Work"). So "hello". Java does it so for a method without `public`.
+- *The ways.*
+  - **a. The two do not interact: "hello".** It takes a rung of its own on both paths: the compiled name of a hidden method then carries its component, and the interpreter's search for a method learns the same.
+  - **b. It stays.** Then a library that adds a helper for itself can change what a program does.
+  - **c. The program is refused.** Then the author meets an error about a name that nobody showed them, and the paper says "should not be prevented".
+- *I recommend a,* after this run. Piece 4 mends only the neighbouring crash: a library's own hidden method is now found in every object (R-1695).
+
+**Time and tokens,** by what run 1's rungs took. A finished patch took its worker 77 minutes and 0.5M tokens. A skeptic took 80 minutes and 0.6M.
+
+| | rungs side by side | then merge, gate, landing | tokens |
+|---|---|---|---|
+| five pieces | 3 h 30 min | 2 h 30 min | about 8M |
+| three pieces and K | 3 h 15 min | 2 h 30 min | about 7M |
+| each round of repair | | 1 h to 1 h 50 min | about 1M |
+
+### Run 1: thirteen pieces, as planned on 24 December
+
+Run 1 cleans up places of the compiler where one thing is decided several times, and it repairs small defects that the last batch found and whose answer is known. Its thirteen pieces of work (rungs) can all start at once.
 
 **What the clean-up gives**
 
@@ -32,17 +129,16 @@ One batch in two runs, run 1 for tonight. It cleans up places of the compiler wh
 3. **`covariant` on a function's, a method's or an alias's parameter is refused.** It means nothing there, and nothing reads it. No program of ours has it.
 4. **A result that is a function or a pair gets a cast where its type is narrower than the declared one,** in the library too. The rung lists each library function that this reaches.
 5. **The interpreter gets repairs too,** though this is the compiler's clean-up: the lane would stand empty otherwise.
-6. **You said yes to this one on 24 December, at 20:06 UTC, and it comes in run 2.** With the probe session's piece on native operations, the parser no longer rewrites a native binding. The compiler keeps it as what it is until the code is written. How a binding is written in the library, and that it is checked, stays as you decided (P-58). But P-58 also says, in one sentence, that the compiled path rewrites each binding at the parse into an import of Java and a call: that sentence is what the piece ends. It described a step inside the compiler that the coordinator had recommended, and with your yes it is out of P-58.
+6. **The piece on native operations,** which had this number, is run 2's third piece now, with your yes of 24 December.
 7. **The numerals of two branches are held together position by position.** In `(a, b) = if c then (1, 2) else (3000000000, 4) end`, `a` becomes a ZZ64 and `b` stays a ZZ32. The specification speaks of the numerals of the branches as a whole, not of positions. This reading follows its own rule for a type parameter, where only the numerals that one parameter takes are held together. By the letter `b` would be a ZZ64 too.
 
-**What it leaves out:** section 5 has each piece with its reason. The largest is the unboxing's own ground: which declaration a call runs, and which methods a class holds. The probe session builds both now.
+**What it leaves out:** section 5 has each piece with its reason.
 
 **Time and tokens,** from what the last two runs took. A rung took 148 minutes of a lane and 1.0M tokens, its worker and its skeptic together; one with a finished patch 139 minutes and 1.1M. What a run has once took 2.3M and 2 hours 15 minutes.
 
 | | rungs side by side | then merge, gate, landing | tokens |
 |---|---|---|---|
 | run 1, thirteen rungs | 7 h 30 min | 2 h 30 min | about 16M |
-| run 2, the three patches | 2 h 20 min to 5 h | 2 h 15 min | about 5M to 6M |
 | each round of repair, two last night | | 1 h to 1 h 50 min | about 1M |
 
 A gate after a repair runs only what the repair can change, which shortens such a round. A launch of run 1 at 17:00 UTC so ends between 03:00 and 09:00 UTC.
@@ -51,50 +147,76 @@ A gate after a repair runs only what the repair can change, which shortens such 
 
 ### The manifest
 
-Climb batch 45, run 1 of 2: the rungs marked "now", N, B, D, O, C, H, V, U, T, X, Q, L and F. Run 2 takes E, J and P after run 1's landing, P by the curator's yes of 24 December, 20:06 UTC (P-58), and K as filler; its block is made again from this record by the same three commands, whose flags then name its rungs. `explorations/compile-ladder/plan-45/manifest/` makes the script's block from this table, the run's intro below, section 4 and `lists45.py`, which holds each rung's one line and its briefing:
+Climb batch 45, run 2 of 2: the five finished pieces of the probe session, E, J, P, M and A, in the order in which they were merged one on another. Run 1 (N, B, D, O, C, H, V, U, T, X, Q, L and F) was launched on 24 December at 16:14 UTC from the block of commit `9885aa580d`. `explorations/compile-ladder/plan-45/manifest/` makes run 2's block from this table, the run's intro below, section 4, `stack45.tsv`, which holds the merges of the five, and `lists45.py`, which holds each rung's one line and its briefing. Four commands, in this order and with the same flags:
 
-    python3 -B lists45.py [--with E,J] [--without H]    every key is one place on this checkout
-    python3 -B gen45.py   [--with E,J] [--without H]    writes tmp/manifest45.js
-    node check45.js       [--with E,J] [--without H] [--write]
+    python3 -B stack45.py [--without M,A --with K] [--push]    each piece as one commit on the base; writes tmp/stack45.json
+    python3 -B lists45.py [--without M,A --with K]             every key is one place on this checkout
+    python3 -B gen45.py   [--without M,A --with K]             writes tmp/manifest45b.js
+    node check45.js       [--without M,A --with K] [--write]
 
-Without a flag the run holds the rungs marked "now". `--with` adds a patch's rung or the one in reserve, `--without` takes one out. Use the same flags for all three. The minutes only order the start.
+Without a flag the run holds the five. **With the flags as they stand here it holds three, E, J and P, and the filler K:** the version for a trial merge that does not hold with five. The three are the first of the stack, so their starts and their sections are the same in both versions. The minutes only order the start.
 
 | when | rung | slug | title | phase | minutes |
 |---|---|---|---|---|---|
-| now | N | `rung-one-reader-of-names` | One reader and one writer for the compiled names, by four patches | 6 | 60 |
-| now | B | `rung-task-set-once` | A task begins and ends in one place, and a draw in an atomic block that runs again | 6 | 95 |
-| now | D | `rung-checker-doubles` | Five questions of the checker, each answered in one place | 6 | 100 |
-| now | O | `rung-one-order-of-declarations` | One order of declarations, and the run time's table by the library in use | 6 | 65 |
-| now | C | `rung-what-names-a-kept-result` | What names a kept result, the classes of a deleted source, and the last step without a cleared folder | 6 | 90 |
-| now | H | `rung-helpers-against-a-reference` | The integer helpers against exact arithmetic | 6 | 70 |
-| now | V | `rung-void-and-lone-pair-parameters` | Five valid programs that die at a parameter: the void value, a lone pair, a throw, a captured size | 4 | 105 |
-| now | U | `rung-results-at-declared-types` | Four results that die at their declared type | 4 | 110 |
-| now | T | `rung-numerals-in-joined-tuples` | Tuples out of a branch: the numerals' one default, and a clause's name element by element | 4 | 115 |
-| now | X | `rung-export-check-headers` | The export check: a mutable field, the order in a header, a compound api, an untyped parameter | 4 | 85 |
-| now | Q | `rung-refused-names-and-kinds` | Four wrong programs refused: a getter's naked name, a name twice, a size as a type, a modifier without a meaning | 4 | 100 |
-| now | L | `rung-walk-imports-and-overloads` | Walk: an import that hangs, an imported type of a library's name, and three calls | 4 | 110 |
-| patch | E | `rung-chosen-declaration-kept` | The checker keeps the declaration that a call chose, by the probe's patches | 6 | 60 |
-| patch | P | `rung-native-operation-node` | A native operation is a node of its own, by the probe's patches | 6 | 60 |
-| patch | J | `rung-check-of-checked-tree` | A check of the checked tree that counts, by the probe's patches | 6 | 50 |
+| run 1 | N | `rung-one-reader-of-names` | One reader and one writer for the compiled names, by four patches | 6 | 60 |
+| run 1 | B | `rung-task-set-once` | A task begins and ends in one place, and a draw in an atomic block that runs again | 6 | 95 |
+| run 1 | D | `rung-checker-doubles` | Five questions of the checker, each answered in one place | 6 | 100 |
+| run 1 | O | `rung-one-order-of-declarations` | One order of declarations, and the run time's table by the library in use | 6 | 65 |
+| run 1 | C | `rung-what-names-a-kept-result` | What names a kept result, the classes of a deleted source, and the last step without a cleared folder | 6 | 90 |
+| run 1 | H | `rung-helpers-against-a-reference` | The integer helpers against exact arithmetic | 6 | 70 |
+| run 1 | V | `rung-void-and-lone-pair-parameters` | Five valid programs that die at a parameter: the void value, a lone pair, a throw, a captured size | 4 | 105 |
+| run 1 | U | `rung-results-at-declared-types` | Four results that die at their declared type | 4 | 110 |
+| run 1 | T | `rung-numerals-in-joined-tuples` | Tuples out of a branch: the numerals' one default, and a clause's name element by element | 4 | 115 |
+| run 1 | X | `rung-export-check-headers` | The export check: a mutable field, the order in a header, a compound api, an untyped parameter | 4 | 85 |
+| run 1 | Q | `rung-refused-names-and-kinds` | Four wrong programs refused: a getter's naked name, a name twice, a size as a type, a modifier without a meaning | 4 | 100 |
+| run 1 | L | `rung-walk-imports-and-overloads` | Walk: an import that hangs, an imported type of a library's name, and three calls | 4 | 110 |
+| run 1 | F | `rung-owed-tests-and-api-tool` | The api tool, a refusal that names its method, and tests that are owed | 4 | 60 |
+| run 2 | E | `rung-chosen-declaration-kept` | The checker keeps the declaration that a call chose, and one function says where its code stands | 6 | 75 |
+| run 2 | J | `rung-check-of-checked-tree` | A check of the checked tree that counts, and a typecase of the right type | 6 | 95 |
+| run 2 | P | `rung-native-operation-node` | A native operation is a node of its own, and one table says which types cross | 6 | 80 |
+| run 2 | M | `rung-one-plan-of-a-class` | One plan of a class's methods in place of seven passes | 6 | 90 |
+| run 2 | A | `rung-one-evaluator-of-arguments` | One evaluator of a call's arguments in place of five methods | 6 | 85 |
 | reserve | K | `rung-operator-parameters-and-references` | Four answers of the checker on references and operator parameters | 4 | 105 |
-| now | F | `rung-owed-tests-and-api-tool` | The api tool, a refusal that names its method, and tests that are owed | 4 | 60 |
 
-N, E, P and J say `finishedPatch: true`. No rung writes state, brings a step into the gate, lands only with another, or declares a checker count or a crash. No program is known to leave the list of the gate's step 7.
+N, E, J, P, M and A say `finishedPatch: true`. No rung writes state, brings a step into the gate, lands only with another, or declares a checker count or a crash. No program is known to leave the list of the gate's step 7.
 
-### Which patches come in
+### How the five go in
 
-At the launch, `git show origin/probe/session:explorations/coordinator/PROBE-STATUS.md` says which branches are "ready to merge". On 24 December at 15:30 UTC none was: `probe/entry` had finished its first piece of three, and `probe/class-plan`, `probe/native-node` and `probe/tree-check` were at work. At 15:50 UTC `probe/native-node` had pushed its piece whole, `5fc277e964` at 15:23 (the node in `Fortress.ast`, `BuiltinPrimitiveRewriter.java` deleted, `NativeTypes.java` and its unit test), but the status file of 15:18 (`8fc8e670c9`) still said running; `probe/tree-check` was not pushed. Neither `probe/entry` nor `probe/native-node` held `1a0e96e513`, the landed code of climb batch 44b, so `take-probe.sh` exits 2 for both until the probe session merges `main`; `probe/class-plan` held it. **Run 1 does not wait for one: E, J and P are run 2's.** At its launch the status file is read again.
+**A stack.** The five change the same files: `CodeGen.java` all of them, `OverloadSet.java` three. So the probe session merged them one on another, on `probe/together`, in the order E, J, P, M, A. Each merge resolved what met, once, and each can be built by itself. `stack45.py` puts these merges on the batch's base, a commit for each on the one before, and checks that what a build reads is then, file by file, the tree that the probe session tested. The branch of a rung starts at the commit before its own. The manifest's field for it is `stackedOn`, new in the script. So:
 
-- **E** from `probe/entry` (pieces 2 and 3 of the candidates' list), **P** from `probe/native-node` (piece 7), **J** from `probe/tree-check` (piece 6). For each that is ready: `bash explorations/compile-ladder/plan-45/manifest/take-probe.sh E entry`, which writes its patches and its report into this tree, tries them on the head, and names the first that does not apply. Then the places between @@ signs in its section are filled from its report, and the flag `--with` names it.
-- **If `probe/entry` is ready with piece 2 alone,** E takes that. Its section then loses the lines on piece 3.
-- **E and P together** change one syntax-tree file and what is generated from it. Tried on their state of 14:50 UTC: git stops at three generated files and at nothing else, and the gather makes those again. E and J, P and J, and N with each of the three join without a stop, but that `probe/entry` still has to take in what the repair of the last gate changed in the dotted call.
-- `probe/class-plan` brings a comparison and a design. Nothing of it lands before the rung that switches to the plan, which needs E on `main`. It is a later batch's.
-- `probe/class-check-gate`, if it is there before the base build, is no rung: it is a tool, and the coordinator merges it as work between batches. It would then guard this batch.
-- The probe session's other branches wait for a lane there and will not be ready tonight. After run 1's landing each merges `main` again before it is called ready, those of run 2 first.
+- **Nobody resolves again.** A rung's patch goes on without a stop, because it was made for this very tree. The gather puts the five on in the same order. Without a repair of a skeptic, the result is the tree of the trial merge.
+- **Each piece has its worker and its skeptic.** `$BASE` is the rung's own start in their messages, so `git diff $BASE...HEAD` shows the one piece and nothing of those beneath it. The worker sees the tests fail on the base build, which holds none of the five, and builds once, with its piece in.
+- **A piece can stay out.** The gather leaves it out, and the others go on. Tried on the merges of 24 December, by git alone:
 
-**What can move in if a rung leaves run 1 before its start:** K. It is written, builds on nothing here and changes no method of a rung of the run.
+| left out | what git does with the others |
+|---|---|
+| M | nothing stops |
+| A | nothing stops |
+| J | P's lines in `TreeCheck.java` and its test have no file to go to: they stay out |
+| P | A stops at `CodeGen.forNativeOperation`, which is P's method: it stays out |
+| E | P, M and A stop, and J's `TreeCheck.java` does not compile: each was written on E. The probe session prepares the merge of the four without E, and the gather takes the stack over to it by one patch |
 
-### What is refused from now on
+**Why not otherwise.** Five branches from one base would make the gather resolve some forty places, after the workers and skeptics had each worked without the others. One rung with five patches would give one skeptic 27,000 lines of patch, and the pieces would stand or fall together. `landsOnlyWith` alone ties landings and says nothing of trees. It would let four pieces fall with E.
+
+**What this needs of the probe session, after run 1's landing.** Its plan is to merge `main` into the end of `probe/together`. That gives the last tree and not the four before it. The same work done piece by piece gives all five, on `main`'s landed head:
+
+    git cherry-pick -m 1 <the five merges, one after another>      # each brings its own piece's change
+
+Each place where run 1 meets the five belongs to one piece (`explorations/perf-probes/together/REPORT.md`, section 8), so nothing is resolved twice:
+
+| piece | what git reports | what git does not report |
+|---|---|---|
+| E | `OverloadSet.java`, three places; `openedSizeCall`; `initializeInitMethod` | the names in `Entry.templateClass`, `emitPlainElementsInstanceOf`, `objectArrow` and `ArrowRTTI.Intersection.className` ask N's reader |
+| J | nothing | the two lines in `forTypecase`; the exception for a union's coercion in `TreeCheck` |
+| P | `FortressMethodAdapter.java` | the rule for the new node in `TreeCheck`, today `dd103490b7` |
+| M | `dumpMethodChaining`, `inWrittenOrder`, `known.tsv` | the name in `ClassPlanComparison.closureClass` |
+| A | the three bodies; the task of a forked argument; three test programs and two link tests | the exception for a numeral's own type in `castFor` |
+
+The last of the five trees must be the one that the merge of `main` with the two patches of that section gives. So each way checks the other. Then: the third tree and the last are built and tested, since a run may end at either. The four without E are merged as well. `stack45.tsv` takes the commits.
+
+**If the trial merge holds for fewer than five,** the probe session's merges end earlier, or leave a piece out, and `stack45.tsv` and the flags follow. `stack45.py` refuses a run whose tree nobody has tested.
+
+### What run 1 refuses from now on
 
 Four kinds, all by rung Q, each wrong by the text that its section quotes:
 
@@ -105,7 +227,14 @@ Four kinds, all by rung Q, each wrong by the text that its section quotes:
 
 A search of 24 December over the library, the test folders, the demos and microGPT's three programs found no program that one of the four refuses but the expected failures themselves (`evidence/climb-batch-45-fable-review.md`, "The searches"). It read parameter lists written on one line, a size parameter written as `name: size`, and a type's own getters against the file's and the library's top-level names, so a getter inherited from another file is not covered: where a step refuses a program after all, the rule of "A refusal that hits somebody's program" holds.
 
-### What every agent reads first
+### What run 2 refuses from now on
+
+1. A binding of a program's own whose Java helper takes another number type than the parameter has, such as `f(x: ZZ32): ZZ64` on `longNeg(long)`: by P, compiled. Walk refuses it already.
+2. A varargs method beside another of its name with as many parameters, where some arguments fit both, is refused with a message: by M, compiled. It died before.
+3. A program at which the compiler makes a broken tree, with the words "A defect of the compiler, found in the tree that the type check left": by J, compiled. The probe asked 1,975 programs beyond the suites, and the four that it stopped had died before.
+4. A name of two declarations that no arrow type joins, taken as a value without a type, `g = pick` for `pick(x: ZZ32)` beside `pick(x: String)`, is refused with a message (R-1574): by E, compiled. It died at the run before.
+
+### What every agent of run 1 read first
 
 This run is climb batch 45, run 1 of 2, of the record CLIMB-BATCH-45.md: pieces of the clean-up of the compiled path and small repairs, on the landed tree of climb batch 44. Each section says what is wrong, what is right, what is known of the place, which files the rung changes and what it must not touch. Line numbers are those of 8e093244db; where the tree differs, find the place by the name that the section gives. A section's steps are independent, unless it says otherwise. Each is a commit of its own.
 
@@ -133,9 +262,52 @@ This run is climb batch 45, run 1 of 2, of the record CLIMB-BATCH-45.md: pieces 
 
 **For the gather.** The record's section "How the rungs meet" says who edits what in each shared file. No conflict is expected but in the files that are generated from Fortress.ast, and only if both E and P are in the run: take the merged Fortress.ast, run the build, which writes src/com/sun/fortress/nodes/ and scala_src/nodes/FortressAst.scala again, and commit what it wrote. On the merged tree, compiled against the one library and under walk, run a program of your own for each of these places, each where two rungs meet: a function that returns an if of two pairs whose elements are numerals (U, T); an object with one pair as its parameter, made from an if of two pairs (V, U); a getter and a top-level variable of one name in a component that exports two apis (Q, X). And stamp a class whose name holds a slash, a tuple and a size in a program that a task runs (N, B).
 
+### What every agent of run 2 reads first
+
+This run is climb batch 45, run 2 of 2, of the record CLIMB-BATCH-45.md: pieces of the clean-up of the compiled path that the probe session has finished, on the landed tree of run 1. Nobody designs a patch again. Nobody repeats what the probe or the trial merge has run: each section says what that is.
+
+**The stack.** The finished patches edit the same methods. So the probe session merged them one on another and tested the result: explorations/perf-probes/together/REPORT.md. These merges stand on the batch's base as commits, in this order: {stack}. A rung's branch starts at the commit before its own, so its tree holds the pieces beneath, and its change is its own piece.
+
+**Your patch** is one commit, which your section names. This writes it as two files, in your tree:
+
+    bash explorations/compile-ladder/plan-45/manifest/patch45.sh <commit> tmp/$SLUG
+
+Put them on as rung-patch.md says. After both, git diff <commit> -- ProjectFortress Library default_repository/configuration prints nothing: what you build is the tree that the probe session tested. If you change a line of the patch, say which, and why.
+
+**A test that already passes.** Run 1 has repaired some of the same rows in another way, and its landed code is the base. Your section names those tests. Such a test shows nothing of your piece, so look for no failure of it. Every other test of your patch fails on the base build.
+
+**A fault in a piece beneath yours** belongs to that piece's rung. Your report names it with the program that shows it. Mend it only if your own piece brings it out.
+
+**The tools.** Some patches change files under explorations/coordinator/tools/: J the count of the tree check and a line of the distance stage, M a list of the class check. Those files are theirs to change here, though rung.md keeps the folder from a rung.
+
+**Read and not run.** The probe session found some places by reading where run 1 and a piece contradict each other though git joins them. Where a section says "read, not run", the rung shows the fault first, on its tree without these lines, and then its repair. That takes one build more, and it is the one thing here that nobody has shown.
+
+**What this run may decide.** Each piece's decisions stand in its report, with the ways that were not taken. If you find that one needs somebody's judgement after all, leave it as the patch has it, and say what the question is.
+
+**The checker's speed** (P-148). The pieces change what the checker keeps and add one walk over the tree. One pair of timings answers for all: the count stage once on the base build and once on the tree of the last rung of the stack, one right after the other. That rung's worker makes it, and nobody else times. If the new tree takes several times as long, find out why and mend it. K, if it runs, has a pair of its own.
+
+**One JVM compiles many programs** in the gate's last step, and nothing is cleared between two. So a new piece of state belongs to one unit, one jar or one command, and what is written out of a set goes in the order of the declarations.
+
+**No whole suite and no demo.** The tests of your patch, and the gated programs that your section names under "Checks left". The gate runs the rest once.
+
+**A refusal that hits somebody's program.** If your piece refuses a program of the library, a test or a demo of the team's, or microGPT that was accepted, look at that program. Where its right spelling is plain, respell it in the same commit and keep what it checks (P-79); your report gives each line before and after. Where it is not plain, return the program with its message. Never touch a line of microGPT.
+
+**The specification** names no gap of an implementation. So a piece that mends a gap changes no sentence there. A sentence that states a rule, and that your change makes false, is yours to report.
+
+**An expected failure** that a patch promotes loses its XXX, and its companion ...Link.test goes where the plain test holds its assertion. Promote one only if its run prints PASS: that the program compiles now is not enough.
+
+**For the gather.** The order is the stack's. With every piece approved, git diff {last} -- ProjectFortress Library shows the skeptics' repairs and nothing else. Two patches then meet only where a skeptic changed a line that a later piece changes too. If a piece was not approved, the others go in without it:
+
+- M or A out: nothing stops.
+- J out: P's lines in TreeCheck.java and TreeCheckJUTest.scala stay out with it.
+- P out: A stops at CodeGen.forNativeOperation, which is P's method. It stays out.
+- E out: the others were written on it. Put on all of them, E too, each as a commit of its own. Then take E out by one more commit, whose patch is git diff {last} {without E}. It gives the others the form that they have without E. The titles of E's commit and of the last one say that E does not land. Nobody has built that tree before you.
+
+If two are out and this does not settle a place, do not guess: return it unresolved. Leave the branch wip/climb-batch-45b-stack alone.
+
 ### How the rungs meet
 
-No two rungs edit one method.
+**Run 1.** No two rungs edit one method. The entries of E, P and J are those of the plan of 24 December.
 
 | file | who edits what |
 |---|---|
@@ -159,7 +331,27 @@ No two rungs edit one method.
 | `ApiMaker.java`, `FortressMethodAdapter.java` (`toImplFFFF`) | F |
 | walk: `Driver`, `DesugarerVisitor`, `DottedMethodApplication`, `SingleFcn`, `OverloadedFunction` | L |
 
+**Run 2.** All five edit `CodeGen.java`. Who owns what there after the merges, which stand in the stack:
+
+| file | who edits what |
+|---|---|
+| `CodeGen.java` | E the writers of methods, `forFnRef`, `memberValue`, `overloadedValue`, `entryAboveCovered`, and the call's type at `forMethodInvocation`; J `forTypecase`; P `forNativeOperation`, `callNativeWrapper` and one test of `functionalRefToPackageClassAndMethod`; M `writePlanned`, `dispatched` and the deletion of the seven passes; A `evalArguments` to `callNamed`, the three bodies, and `evalFor` in P's method |
+| `OverloadSet.java` | E the entry of a set and of its arms, and the deletion of nine methods; M the arms of an inherited method; A the deletion of two methods |
+| `Entry.java`, `ClassPlan.java`, `NativeTypes.java`, `TreeCheck.java`, `Taken.java` | new, one for each piece. M adds `Member.entry`, by which the plan asks E. P adds a rule to J's `TreeCheck` |
+| `Fortress.ast` and what is generated from it | E and P |
+| `NamingCzar.java` | E the signatures; P the foreign tables; M one name |
+| `Functionals.scala`, `Misc.scala` | E the chosen declaration; J the typecase's type |
+| `STypesUtil.scala` | J `assertAfterTypeChecking`; M deletes `allMethodsNotReplaced` |
+| `FnNameInfo.java`, `DeclaredMethod.java` | E; M a constructor and a line |
+| `InstantiatingClassloader.java`, `Instantiater.java` | A `castTo` of a tuple; M the methods that give way at an instance |
+| `NodeComparator.java` | A and run 1's V, the same line |
+| tools | J `tree-check/` and a line of `distance/shadow-patch.py`; M `link-check/known.tsv` |
+
+K edits `TypeWellFormedChecker`, `Functionals.rewriteOverloading` and `OverloadingChecker`, none of them in a method of the five.
+
 ### How far each step has been tried
+
+Run 1, at its launch:
 
 | rung | how far |
 |---|---|
@@ -170,7 +362,32 @@ No two rungs edit one method.
 
 Each defect of V, U, T, X, Q and L but four has an expected failure that stood in the gate of `1a0e96e513`, so it was there on the landed code. The four: R-1712, whose program the record of climb batch 44b ran on that batch's merged code; R-1692, which hangs and can have none; R-1658 and R-1542, whose probes ran on older code.
 
+Run 2, on 25 December at 00:30 UTC:
+
+| what | how far |
+|---|---|
+| each of the five alone | built and run by its probe, on `edd5734705`, before run 1 landed |
+| E with M; E with A; E with J | built and tested, each pair by one of the probes |
+| the five together | merged, `dd103490b7`; not built yet |
+| the five with run 1 | read and merged dry, with two patches of what has to change; not built |
+| the stack on the base | `stack45.py` made it from the merges of 24 December, and the tree is that of `dd103490b7`, file by file |
+| one piece left out | by git alone, the table of "How the five go in" |
+| K | read at the places that its section names |
+
 ### Before the launch
+
+**Run 2:**
+
+1. Run 1 has landed and is pushed, with its base build and worktrees gone.
+2. **The probe session** has put the five on `main`'s landed head, one merge for each ("How the five go in"), has built and tested the last tree and the third, and has written into its report what each run showed. Its status file says that they hold. If the five do not hold and the three do, the flags `--without M,A --with K` go with every command below.
+3. `stack45.tsv` takes the new commits and the line `without E`. The reports come again: `git checkout origin/probe/together -- explorations/perf-probes/together explorations/perf-probes/entry explorations/perf-probes/tree-check explorations/perf-probes/native-node explorations/perf-probes/class-plan explorations/perf-probes/one-evaluator`, and their lines in INDEX.
+4. The places between @@ signs in the five sections are filled from the trial merge's report. `gen45.py --open` lists them.
+5. The Fable review of run 2's part of this record.
+6. This branch, `wip/plan-45b`, merged: the record, the script with `stackedOn`, the manual, the scenarios, and four of the roles' files. PLAN's item on these four rules, "Climb batch 44b's review and record, for the batch's role files", is then done and goes.
+7. The disk: the script asks for 11.5 GB with five rungs, and for 10 GB with three and K.
+8. The base is `main`'s head now. Its base build is `/home/user/fortress-base45b`. Then the four commands, the first with `--push` and the last with `--write`, the scenarios, and the launch commit: the manual, "Before the launch".
+
+**Run 1,** as it was planned:
 
 1. The curator's go: a standing one since 15:22 UTC on 24 December, for this batch and its runs.
 2. **The base.** The specification's cleaning has landed (`0d38731f18`), and `ledger.py landing-check` has no finding. The narrower gate after a repair is on `main` too (`4f72c3fb33`).
@@ -184,7 +401,16 @@ Each defect of V, U, T, X, Q and L but four has an expected failure that stood i
 
 ### The gate, and what it should show
 
-Against climb batch 44b's (`compile-ladder/climb-batch-44b/gate/`).
+**Run 2,** against run 1's gate:
+
+- The checker's count 0, the distance 0, no crash. J changes a line of the distance stage's tool: `stages-fit.sh` says whether both stages fit.
+- `testFast` gains four unit-test classes, `EntryJUTest`, `ChosenDeclarationJUTest`, `NativeTypesJUTest` and `TreeCheckJUTest`, and some eighty new programs. Expected failures fall by the promoted ones. The numbers of tests that go down with a `...Link.test` have their assertion in the plain test.
+- A compile that stops with 'A defect of the compiler, found in the tree that the type check left' names a phase that wrote a node wrongly. The first suspects are run 1's T and U. The line names the node.
+- The class check loses the rows that M closes, R-1696 first.
+- The two libraries from nothing against the incremental build: no difference. Many class files differ from run 1's, by M and A, and none by J but `RangeInternals`, none by P.
+- microGPT compiled: all three pass. None of the five was timed.
+
+**Run 1,** against climb batch 44b's (`compile-ladder/climb-batch-44b/gate/`).
 
 - The checker's count 0, the distance 0, no crash. A new row is most likely Q's or X's refusal at a declaration of the library, and then that step should not have been on the branch.
 - `testFast` gains `CompiledNameJUTest`, the class of H, and the unit tests of B, C and D. If H finds a wrong helper, its row has an expected failure and its test names the exception, so nothing turns red.
@@ -194,6 +420,17 @@ Against climb batch 44b's (`compile-ladder/climb-batch-44b/gate/`).
 
 ### After the landing
 
+Run 2:
+
+- The curator's word on question 1. If it is not the default, the piece of M to change is `ClassPlan.atInstance` with `Instantiater`, and the row says so.
+- Question 2, if the answer is the recommended one: a rung on both paths, on the list for the next planning. Its design is decision 8's third case in explorations/perf-probes/class-plan/REPORT.md.
+- One pair of compiled microGPT runs, run 1's landed tree against run 2's, one right after the other with nothing beside it. M takes a choice out of `Diag.mul` and `Select.mul`, and A takes 2,679 casts out of the one library, so a difference is likely, and no probe has timed one.
+- The list for the next planning gets what the pieces have designed and not built: steps 4 to 10 of E's section 5.2, pieces 13 (J's section 6) and 16 (P's section 5), the decisions 8 to 10 of M's plan, and one rule for the cast (the trial merge's section 8.2, point 3).
+- The skill: each report's section for the skills.
+- PLAN loses pieces 2, 3, 4, 6, 7 and 10 of the candidates' list, and of piece 9 the first three steps.
+
+Run 1:
+
 - `rungs.csv`: the phases of the table above.
 - `perf-probes/names/REPORT.md`, section 7, "For FACTS": the correction of F-538 and three facts, which N's `record.md` carries.
 - PLAN's lists lose the rows that close, "The build keeps the classes of a deleted source", and items 2, 5 and 9 to 11 of climb batch 44's review as far as they landed.
@@ -201,19 +438,23 @@ Against climb batch 44b's (`compile-ladder/climb-batch-44b/gate/`).
 
 ## 3. What the batch is for
 
-PLAN's next result after climb batch 44 is the clean-up of the compiler, and after it the unboxing (P-33). The candidates' list (`reviews/cleanup-batch-candidates-2026-12-24.md`) orders the clean-up in 18 pieces and three runs. Its run 1 is pieces 1 to 8, and four of these are being built as finished patches now. So this batch takes the pieces that need none of them, and those of the four that are ready.
+PLAN's next result after climb batch 44 is the clean-up of the compiler, and after it the unboxing (P-33). The candidates' list (`reviews/cleanup-batch-candidates-2026-12-24.md`) orders the clean-up in 18 pieces and three runs. Its run 1 is pieces 1 to 8. The probe session builds them as finished patches, and has gone on into the list's run 2. So this batch's run 1 takes the pieces that need none of these patches, and its run 2 takes the patches that are finished.
 
 | piece of the list | here |
 |---|---|
-| 2, 3 (the entry) | E, if ready |
-| 6 (the tree's check) | J, if ready |
-| 7 (the native node) | P, if ready |
+| 2, 3 (the entry), and the first three steps of 9 | E |
+| 6 (the tree's check) | J |
+| 7 (the native node) | P |
+| 10 (the plan of a class's methods) | M |
+| 4 (one evaluator of arguments) | A |
 | 11 (one reader of names) | N |
 | 19 (a task's begin and end) | B |
 | 22 (small doubles), f6 | D, the checker's part |
 | 23 (one order) | O |
 | f1, f2 | H, C |
 | run 2's settled fixes | V, U, T, X, Q, and L under walk |
+
+What the unboxing gains from run 2. Its rungs need one place that knows where a declaration's code stands (E), one that knows which methods a class holds (M), one where a value takes its form (A), one row for each type that crosses into Java (P), and a type at every expression that can be believed (J).
 
 What the next step gains. The unboxing's first rung reads one table from one place: N gives it the static argument of a name as a value, H the reference against which an operation written by the code generator is tested, B a task whose generated part holds the work alone, and U and V fewer places where a value stands at a type that is not its own.
 
@@ -514,89 +755,6 @@ The tests are in the patches: `CompiledNameJUTest`, and in the third `FieldNamed
 
 **Rows.** Closes 1692, 1731, 1721, 1728 and 1738.
 
-### E. The checker keeps the declaration that a call chose, by the probe's patches
-
-**Wrong today.** The checker finds which declaration a method call, a field read or an assignment to a field runs, and keeps only its type. So the code generator searches for the declaration again, in about a dozen ways and often by text, and a signature is computed at 35 lines of `CodeGen.java` and 14 of `OverloadSet.java`.
-
-**Right after.** The nodes FieldRef, MethodInvocation and the setter's form hold the chosen declaration, as a function call does. @@If piece 3 is ready too: one function takes a declaration and an instance and answers its class, name, signature and the form of each parameter, and every writer of a method asks it.@@ No class file changes.
-
-**What settles it.** P-204; P-191, by which the code generator owns each value's representation: an unboxed entry is then added in one place.
-
-**The patches,** in explorations/coordinator/evidence/climb-batch-45/E/, written there from the branch probe/entry by take-probe.sh: @@their names, a .patch each, in their order@@. The report: @@explorations/perf-probes/entry/REPORT.md@@.
-
-**Already shown.** @@From the report: the oracle, the class check, the count and the distance, the tests.@@
-
-**Checks left.** @@From the report. At least: what climb batch 44's repair of the gate changed in the dotted call after the branch was cut, 7f970db527, `typeVariableMethodOwner` and `forMethodInvocation`, by reading, with `compiler_tests/WhereVariableBoundReceiverCompiled`; and a kept answer of the checker holds the chosen declaration too.@@
-
-**Must not touch.** The searches of the code generator: the next batch's rung takes them away.
-
-**Points to report.** A class file that changes. A call that has no declaration kept, with its kind.
-
-**Rows.** @@From the report.@@
-
-### P. A native operation is a node of its own, by the probe's patches
-
-**Wrong today.** The parser turns a body `builtinPrimitive("...")` into an import of Java and a call under a made-up name, and four later parts take that name apart again. The rewrite misses a local function and a component with a grammar, and it parses each such component three times (R-865, R-884, R-885, R-886, R-849, R-883).
-
-**Right after.** The tree holds a node with the operation's text, the named helper and its types. The checker has one rule that sets the Fortress type against the helper's Java type. The generated wrapper classes stay for now and are written from the node.
-
-**What settles it.** P-204, and P-58: how a binding is written, the named helper, and that each binding is checked. All three stay. P-58 no longer says that the compiled path rewrites each binding at the parse into a synthetic import of Java and a call: the curator said yes to this rung on 24 December, at 20:06 UTC, and the sentence left P-58 then. So the landing changes nothing in P-58, and the curator is told in one line that the parser no longer rewrites a binding.
-
-**The patches,** in explorations/coordinator/evidence/climb-batch-45/P/, written there from the branch probe/native-node by take-probe.sh: @@their names, a .patch each, in their order@@. The report: @@explorations/perf-probes/native-node/REPORT.md@@.
-
-**Already shown.** @@From the report.@@
-
-**Checks left.** @@From the report, or none.@@
-
-**Must not touch.** The wrapper classes and the helpers that lie around another, which a later rung takes away.
-
-**Points to report.** Each of the team's methods that goes, with the place where its idea lives on. A binding that is accepted now and was refused, or the other way round. A message whose words change.
-
-**Rows.** @@From the report.@@
-
-### J. A check of the checked tree that counts, by the probe's patches
-
-**Wrong today.** What the later phases may rely on in the checked tree is written nowhere. One assertion looks at seven kinds of node. A typecase gets a raw union as its type, and the code generator works round it (R-1479).
-
-**Right after.** One walk over the tree says for each node what it must hold: a normal type, no inference variable, a chosen declaration. It runs after the check and after the desugaring, counts what breaks it, and refuses only the kinds whose count is zero. The typecase's type is written right.
-
-**What settles it.** P-204. The unboxing reads a type at every expression, and a wrong type would give a wrong number in place of a crash (P-191).
-
-**The patches,** in explorations/coordinator/evidence/climb-batch-45/J/, written there from the branch probe/tree-check by take-probe.sh: @@their names, a .patch each, in their order@@. The report: @@explorations/perf-probes/tree-check/REPORT.md@@.
-
-**Already shown.** @@From the report, with the table of counts.@@
-
-**Checks left.** @@From the report, or none. The time of the walk over the one library, if the report has none: the checker's speed, P-148.@@
-
-**Must not touch.** `StaticChecker.java`. The causes of the counts: the next rung on this takes them.
-
-**Points to report.** A kind that the check refuses. A cast that a class file lost or gained.
-
-**Rows.** @@From the report; 1479 by the candidates' list.@@
-
-### K. Four answers of the checker on references and operator parameters
-
-**Wrong today,** by the compiled checker; walk is right but for 4.
-
-1. `beside(name, Ball)` stops with 'Unbound type: T' where `name` has a generic declaration beside a plain one that fits, and `alone(name)` is accepted (R-1674, `compiler_tests/XXXReferenceBesideArgument`).
-2. `app(fm[\3\])` for the functional method `fm[\nat n\](self): ZZ32` of `trait T[\nat k\]` is refused (R-1634).
-3. `object Z extends { A[\OTIMES\], B[\OCIRC\] }`, each trait declaring `opr ODOT(self, y: ZZ32)` over its own operator parameter `ODOT`, is refused, 'Invalid overloading of ODOT in object Z'; and an object whose inherited operator breaks the Meet Rule under its real name is accepted (R-1569).
-4. `f(x: Q[\OTIMES, OTIMES\])` for `trait Q[\opr OPA, opr OPB\]` compiles, and the class does not load, 'Duplicate method name' (R-1571).
-
-**Right after.** 1, 2 and the valid object of 3 are accepted and run. The other object of 3, and 4, are refused.
-
-**What settles them.** 1: `Specification/basic/inference.tex`, "The Static Arguments of a Call". 2: `Specification/basic/traits.tex`, "Method Declarations": a functional method is viewed as a top-level function. 3 and 4: `Specification/basic/trait-parameters.tex`, "Operator Parameters": a subtrait inherits such methods under the actual operators' names, and the restrictions hold for any instantiation.
-
-**What is known,** read and not tried. 1: `TypeWellFormedChecker` (`scala_src/typechecker/TypeWellFormedChecker.scala:448-456`) leaves out the types of a reference's declarations, and the type of a tuple of arguments holds them again. 2: `rewriteOverloading` in `Functionals.scala` keeps the trait's lifted parameter in the reference's arrow, which only a call fixes. 3: `OverloadingChecker.checkProvider` reads `allMethods`, whose `STypesUtil.gatherMethods` keys an inherited method by its declared name (R-1243's cause). 4: `OverloadingChecker.checkOprInstances` reads only an extends entry and a constructor with static arguments, as `nodes_util/TypeInstances.java` finds them.
-
-**The tests.** 1's expected failure becomes a plain test. The others have no gated test: explorations/compile-ladder/rung-checker-operator-parameter-refusals/REPORT.md and SKEPTIC.md there name the programs of 3 and 4 (ProvSplit, ProvMeetNoCall, SkTypeAnn, SkTypeAnnR2). Each is written first, in `compiler_tests/`.
-
-**Must not touch.** Which methods a class holds, `reachedOverloadings` and `allMethodsNotReplaced`: another session's. If 3 needs `gatherMethods` to change for every reader, stop that step.
-
-**Points to report.** A declaration of the library or a test that a step refuses or accepts anew.
-
-**Rows.** Closes 1674, 1634, 1569 and 1571.
-
 ### F. The api tool, a refusal that names its method, and tests that are owed
 
 **Wrong today.**
@@ -620,7 +778,173 @@ The tests are in the patches: `CompiledNameJUTest`, and in the third `FieldNamed
 
 **Rows.** Closes 1227, 1250 and 1506.
 
+### E. The checker keeps the declaration that a call chose, and one function says where its code stands
+
+**Wrong today.** The checker finds which declaration a method call, a field read or an assignment to a field runs, and keeps only its type. So the code generator searches for the declaration again, in about a dozen ways and often by text, and computes a signature at 35 lines of `CodeGen.java` and 14 of `OverloadSet.java`. Where two of these places differ, a valid program dies compiled: a reference to an overloaded generic function as a value (R-1489, R-1717), or to one with declarations of one and of two parameters (half of R-1420); a generic functional method with self second (R-594), or as a value inside its generic trait (R-1013); a method that an imported trait hands down (R-1696); a call over generic declarations that only their bounds tell apart (R-537); a call under a type assumption of a generic trait (R-1088). And one runs the wrong declaration in silence: `one(p)` for `p: (ZZ32, Object) = (1, 3)` runs `one(x: Any)` beside `one[\T extends Any\](x: (T, ZZ32))`, where walk runs the other.
+
+**Right after.** `FieldRef`, `MethodInvocation` and the setter's form hold the chosen declaration, as a function call does. `Entry.of(declaration, place, instance)`, in `compiler/codegen/Entry.java`, answers the class, the name, the signature, the kind of call and the form of each parameter. Every writer of a method and every arm of a dispatch method asks it. The programs above run.
+
+**What settles it.** P-204; P-191, by which the code generator owns each value's representation: an unboxed entry is then added in one place. For the silent case `Specification/advanced/overloading.tex`, "Declarations with Static Parameters".
+
+**The patch.** The commit {commit E}, as `tmp/$SLUG/1-tests.patch` and `tmp/$SLUG/2-code.patch`: the branch `probe/entry` at `43e6697f0`, on run 1's landed tree. The report: explorations/perf-probes/entry/REPORT.md. Its section 5 is the design of the next piece, of which steps 1 to 3 are in the patch.
+
+**Where run 1 meets it.** N gave the compiled names one reader and one writer, and the patch, cut before it, spells brackets by hand in `Entry.templateClass`, `OverloadSet.emitPlainElementsInstanceOf`, `CodeGen.objectArrow` and `ArrowRTTI.Intersection.className`. Each asks N's functions now, by the trial merge. The names are the same. Rung L's expected failure `XXXGenericOverloadedValueAtWritten` shows the defect of R-1489: run it. If it prints PASS, it becomes a plain test, and L's row closes with it, @@its number after run 1's landing@@.
+
+**Already shown,** on `edd5734705`, before run 1 landed: both libraries' class files the same; the byte oracle over 339 jars, of which 6 differ, all by R-1696; the class check with nothing new; the count and the distance 0; 414 tests of `compiler_tests` and 414 of `one_library_tests`; every expected failure of the two folders. @@On run 1's landed tree: what the trial merge's report says of the build of this piece and of the last tree.@@
+
+**Checks left.** Three, and no more:
+1. The search: the gated programs that name an overloaded or a generic function as a value, call a dotted method on a value of a type parameter's type, or use `asif`. The probe ran those of `compiler_tests/` and `one_library_tests/`. Run those that run 1 added or changed: git diff --name-only 9885aa580d {start E} over the test folders gives them. @@Or none, if the trial merge ran them.@@
+2. `XXXGenericOverloadedValueAtWritten`, as above.
+3. `compiler_tests/WhereVariableBoundReceiverCompiled` and the programs with a where clause that call a method on such a value: the place where the last batch's gate turned red, and where this patch moves the code.
+
+**Must not touch.** The searches that steps 4 to 10 of the report's section 5.2 take away: the next batch's rung does. `MethodInstantiater`'s guess at an interface call.
+
+**Points to report.** A class file of a library that changes. A program that runs another declaration than before, beside those of the rows. Each of the team's methods that goes, with the place where its idea lives on.
+
+**Rows.** Closes 1489, 1717, 1696, 1013, 537, 594 and 1088, each with the test of the report's section 6. R-1420 loses its half on numbers of parameters. Notes on 1228, 1354, 1437, 724 and 1574, by the report's section 8.1. New rows: its drafts 1 to 3. F-473 is written anew.
+
+### J. A check of the checked tree that counts, and a typecase of the right type
+
+**Wrong today.** What the later phases may rely on in the checked tree is written nowhere. One assertion looks at seven kinds of node, and dies with a `ClassCastException` where it finds one (R-1479). A typecase gets the raw union of its arms' types, and the code generator works round it. So `(a, b) = typecase x of ... end` is refused, 'Right-hand side has type OR((ZZ32, String),BottomType), but left-hand side is a tuple of 2 variables', and a function that a typecase answers cannot be called.
+
+**Right after.** `compiler/TreeCheck.java` walks the tree after the check and after the desugaring, and asks each node what the report's section 2 lists. It refuses 375 of the 390 pairs of a rule and a kind. The 15 others stand in its list `OPEN`, each with its cause. A typecase has the join of its arms' types.
+
+**What settles it.** P-204. The unboxing reads a type at every expression, and a wrong type would give a wrong number in place of a crash (P-191). For the typecase `Specification/basic/expressions/typecase.tex`, "Typecase Expressions".
+
+**The patch.** The commit {commit J}, as `tmp/$SLUG/1-tests.patch` and `tmp/$SLUG/2-code.patch`: the branch `probe/tree-check` at `fc94a6f82` on E and run 1's landed tree. The report: explorations/perf-probes/tree-check/REPORT.md; its section 8 has the three lines that E asks for.
+
+**Where run 1 meets it, read, not run.** Rung U and this piece contradict each other at two places that git joins (explorations/perf-probes/together/REPORT.md, section 8.2). @@If the trial merge has seen these faults in a run by now, this paragraph says so, and the checks below shrink to its citation.@@
+1. A function and a tuple implement the interface of their own type alone. So U casts the arms of `if`, `try` and `label` to the type of the whole, `castResult`. It left out a typecase's arms, since the raw union differed from every declared type and the cast outside always came. With the join, the type outside is often equal, and no cast comes. A call then ends in `IncompatibleClassChangeError`. The repair is in the patch: `castResult` for the arms too, two lines of `forTypecase`.
+2. U writes the coercion of a union as a typecase whose `else` reads the value as `u asif C`, C the union's last type. `TreeCheck` asks that the value of an `asif` lie below the named type, and the union lies above it. So a good program would stop as a defect of the compiler. The repair is in the patch: after the desugaring, `TreeCheck` accepts an `asif` whose value has a union type with the named type among its members. The program's own `asif`s are all asked after the type check. No line in `OPEN`, which would let every wrong `asif` through.
+
+**Already shown,** on `edd5734705`: the count over 639 and 866 compiled programs; 1,975 further programs, of which the check stopped four that had died before; 118, 45 and one test files with a typecase; the byte oracle, 6 jars that differ by one name in 12 classes of `RangeInternals`; the class check with nothing new; the count of the checker 0. @@On run 1's landed tree: from the trial merge's report.@@
+
+**Checks left.**
+1. Both faults of "Where run 1 meets it", each seen before its repair. This tree is the one to show the first: with A in it, `evalFor` casts a function's result in any case and hides it. Build once without the two repairs. `ResultAtSubtypeArrowReturned` should die in its case `byType`, and `TypecaseClauseCoercedCompiled` should not compile. Then put the repairs in, build, and see both pass.
+2. A test that no folder has, for the first: a typecase of `f: Any -> ZZ32` and `g: ZZ32 -> ZZ32` that is called where it stands, and one that is an arm of an `if`. It fails without the repair also where A is in the tree. It goes into `compiler_tests/`.
+3. `XXXTypecaseTupleClauseTakenApart` pins a refusal by the checker, which the join ends. So it turns red in any case. Its run has to print PASS before it is promoted; then U's row closes with it, @@its number@@.
+4. `XXXTypecaseNameTupleBranches` and `XXXTypecaseNameTupleIntersection` once more: this patch changes both, and run 1's T changed the rule for a clause's name.
+5. Run 1's T, U and Q write or change nodes. So the count once on this tree, by `run.sh` of the patch's new folder `tools/tree-check/`, less than half an hour, which has to end with 'Broken and refused: none'. @@Or none, if the trial merge has it.@@
+
+**Must not touch.** The causes in `OPEN`: piece 13, designed in the report's section 6, takes them. `StaticChecker.java`.
+
+**Points to report.** A valid program that the check stops, with the node. A cast that a class file lost or gained, beside those of the report and of the two repairs.
+
+**Rows.** Closes 1479. Notes on 1481, 1489 and 1690, by the report's section 9. New rows: its two drafts, a case inside a case and an ascription inside an ascription. F-377 is corrected, and F-640's last choice, which names this very piece, is done.
+
+### P. A native operation is a node of its own, and one table says which types cross
+
+**Wrong today.** The parser turns a body `builtinPrimitive("...")` into an import of Java and a call under a made-up name, and four later parts take that name apart again. The rewrite misses a local function (R-865) and a component that imports a grammar (R-884). It picks the wrong one of two helpers of one name (R-885), refuses with words about the library's own transfer (R-886, R-849), and parses each such component three times (R-883). Which Java type stands for which Fortress type is written in four tables.
+
+**Right after.** The tree holds a node `NativeOperation` with the operation's text, its arguments, the named helper and its types, from the first desugaring to the end, on both paths. The checker finds the helper. One table, `compiler/NativeTypes.java`, and one rule in it, `NativeTypes.choose`, say which helper fits. The checker, walk, `import java`, the writer of the wrappers and the code generator read it. The wrapper classes stay for now.
+
+**What settles it.** P-204, and P-58: how a binding is written, the named helper, and that each binding is checked. All three stay. The curator said yes to this piece on 24 December, at 20:06 UTC, and P-58's sentence on the rewrite at the parse went out then. So the landing changes nothing in P-58.
+
+**The patch.** The commit {commit P}, as `tmp/$SLUG/1-tests.patch` and `tmp/$SLUG/2-code.patch`: the branch `probe/native-node` at `29218222d` on E, J and run 1's landed tree. The report: explorations/perf-probes/native-node/REPORT.md. It deletes `compiler/BuiltinPrimitiveRewriter.java`. Since run 1's C the build removes the classes of a deleted source: see that no class of that name is left under `ProjectFortress/build`, and say so. The files under `nodes/` and `scala_src/nodes/FortressAst.scala` are generated: `git status` shows none of them changed after the build.
+
+**Where run 1 and J meet it, read, not run.**
+1. `TreeCheck` refuses a call without its chosen declaration, and does not know the new node, which holds a chosen Java method. So an operation without one would pass. The patch has the rule, `TreeCheck.forNativeOperationOnly`, and its unit test, `TreeCheckJUTest.testANativeOperationWithoutItsJavaMethod`: see the test fail with the rule taken out, then pass. @@Unless the trial merge has.@@
+2. Run 1's F made the refusal of a Java method name the method (R-1250), in `FortressMethodAdapter.java`, which this patch writes anew. The patch has F's message. `XXXJavaImportOwnClassType` shows it. `XXXJavaImportBesideOtherPackage` reads another error of that code.
+
+**Already shown,** on `edd5734705`: the class files of both libraries and all 40 wrapper classes the same byte for byte; the byte oracle, no jar differs; the class check with nothing new; the count 0; the 596 bindings of the one library and those of the prelude pass the rule; the native tests of both paths, 63 and 38 runs compiled and 44 programs under walk. @@On run 1's landed tree: from the trial merge's report.@@
+
+**Checks left.**
+1. The two points above.
+2. The search: the gated programs that hold `builtinPrimitive` or `import java`. The probe ran them, in the folders that its section 6 names. Run those that run 1 added or changed, on both paths where both run them, and `ComponentStoreJUTest`, since run 1's C changed what names a kept result and this patch changes what a fingerprint holds.
+
+**Must not touch.** The wrapper classes and the helpers that lie around another: piece 16, designed in the report's section 5, takes them away.
+
+**Points to report.** A binding that is accepted now and was refused, or the other way round, beside the report's section 3. A message whose words change. Each of the team's methods that goes, with the place where its idea lives on.
+
+**Rows.** Closes 865, 884, 885, 886, 849 and 883. R-877 loses its half on `JavaString`. A new row: the report's draft, `import java` with a boxed Java class. Its section 8 has the corrections of F-298, F-299, F-301, F-308, F-321 and F-519, and of the notes of R-368, R-845, R-1250 and R-1617.
+
+### M. One plan of a class's methods in place of seven passes
+
+**Wrong today.** Seven passes of `CodeGen.java` decide one after another which methods the class of a trait or an object holds. Each was added where a program had met a gap of the others, and each has its own test of which declaration answers which. The shapes that no pass thought of are the rows.
+- A wrong body runs in silence: a generic method that a subtrait narrows (R-1464), or at a narrower or wider bound (R-1688); one at the type's own static parameter (R-1675); an override at `Any` beside a narrower method (R-1729); a method of the first supertrait's conditional parent (R-1740); an overload at a where clause's type (R-1741).
+- The call dies: a result narrowed to a static parameter (R-1623); a finder at a wider bound (R-1687); a method that the trait's api does not declare (R-1695); an imported functional method with a narrower result (R-1697); a generic method that a generic trait hands down (R-1354).
+- The class does not load where two methods become one at an instance (R-1244).
+- The compiler stops: a generic functional method beside a plain one (R-724), `override` over a static parameter (R-1106) or of a generic method (R-1230), a varargs method beside another (half of R-1086).
+
+**Right after.** `compiler/codegen/ClassPlan.java` lists for one type each slot of its class, a name and a descriptor, and what stands there. It reads the checker's index and nothing that a pass wrote. `CodeGen.writePlanned` writes it. The seven passes are gone. The programs above run, and a varargs method is refused with a message where some arguments fit both declarations.
+
+**What settles it.** P-204; `Specification/basic/traits.tex`, "Method Declarations"; P-45, for the choice on the arguments. The plan is the team's: `Papers/Dispatch/body.tex`, "Copy Inherited Methods and Assign Unique Integers" and the two sections after it.
+
+**The patch.** The commit {commit M}, as `tmp/$SLUG/1-tests.patch` and `tmp/$SLUG/2-code.patch`: the branch `probe/class-plan-switch` at `c14f82e23` on E, J, P and run 1's landed tree, with the 13 places where it meets E resolved. The rule there: the plan says which declaration answers, the entry says where its code stands. The report: explorations/perf-probes/class-plan/REPORT.md.
+
+**Two decisions of the probe that the curator reads.** Leave both as the patch has them. Decision 7: where two methods of a generic type become one at an instance, the one that is more specific as written runs. Walk refuses such a program, so the difference gets a row (P-209), with `compiler_tests/MethodsMeetAtInstance` as its program. Decision 8: its first two cases are built. The third is not, and stays out: a program's own method that has by chance the name of a library's hidden one still replaces it, on both paths. `tests/XXXUnexportedMethodName` and the report's draft 2 hold it.
+
+**Where run 1 meets it.** O gave the comparison in `dumpMethodChaining` its one order of places. That method goes, and the plan reads its declarations through `CodeGen.byPlace`, which has this order. V's tests of a lone `()` or pair as a parameter now run through the plan.
+
+**Already shown,** on `edd5734705`: `compare.sh` finds nothing new over both libraries, the suites and the rows' programs, 25,880 slots; every program of the suites that compiled still compiles; the byte oracle, 107 of 339 jars differ, each group of methods explained; with E in the tree the class files are the same byte for byte. @@On run 1's landed tree: from the trial merge's report.@@
+
+**Checks left.**
+1. explorations/perf-probes/class-plan/compare.sh over the libraries and the rows on this tree, 'NEW: 0' each. @@Or none, if the trial merge has them.@@
+2. The search: `compare.sh suites` stands for it, since it asks every program of the suites. Run 1 added programs after the probe's run. V's come first: `VoidParameterDispatchCompiled`, `GenericMethodVoidParameterCompiled`; then the others of run 1 that declare a trait or an object with methods.
+3. Some run tests of `one_library_tests/`: the probe's first build passed 170 test files on the prelude while every program on the one library died.
+
+**Must not touch.** The names of methods and finders (R-1389, R-1212). `STypesUtil.reachedOverloadings`. `functionalForwardingMethod`, `forwardToMember` and `forwardToPrincipal`. The arms with another number of parameters (R-1310).
+
+**Points to report.** A method that a class lost or gained and that is in no group of the report's table. A program that is refused anew. Each of the team's methods that goes, with the place where its idea lives on: the report's section "How far the switch is" has the list.
+
+**Rows.** Closes 1464, 1623, 1675, 1687, 1688, 1695, 1697, 724, 1106, 1230, 1244, 1354, 1729, 1740 and 1741. R-1696 is E's. R-1086 loses the half where no arguments fit both; R-1724 is a refusal with a message now. Notes on 1257, 1264 and 1389. New rows: the report's drafts 2 and 3, and walk's refusal by decision 7. Nine entries of FACTS name a pass that is gone: F-338, F-378, F-400, F-436, F-455, F-490, F-561, F-563 and F-584.
+
+### A. One evaluator of a call's arguments in place of five methods
+
+**Wrong today.** `genParallelExprs`, `forExprsSerial`, `evaluateSubExprsAppropriately`, `evalVarargsArgs` and `evalArg` of `CodeGen.java` each evaluate the arguments of a call a little otherwise, and six fields tell one what another left on the stack. What a program sees of it: an overloaded function's name as an operand, a varargs argument, a tuple's element or a first value stops the compile, though its declared type chooses a declaration (what is left of R-1420); a generic operator at a pair dies (R-1056); a bracketing operator with one parameter stops the code generator at two operands; the operands of `<|f(), g()|>` run one after another. Run 1's V and U mended R-1707, R-1719 and R-1422 by lines of their own in these methods.
+
+**Right after.** `evalArguments(x, args, at)` takes with `Taken` what the called method's parameters ask, leaves one value for each, and answers what it left. One rule, `castFor`, says when a value is cast. A function's result goes through the same place. The fields are gone.
+
+**What settles it.** P-204; P-191, since a value takes its form in this one place later. For the operands `Specification/basic/expressions/operator-app.tex`, "Operator Applications": they are evaluated in parallel.
+
+**The patch.** The commit {commit A}, as `tmp/$SLUG/1-tests.patch` and `tmp/$SLUG/2-code.patch`: the branch `probe/one-evaluator` at `f5fce9771` on E, J, P, M and run 1's landed tree. The report: explorations/perf-probes/one-evaluator/REPORT.md. With it the tree holds all five pieces.
+
+**Where run 1 meets it.** U's `castResult` and this piece's `evalFor` repair the same three bodies, of a function, a local function and a function expression. The patch takes `evalFor` there, which also takes a body that is a bare overloaded name. `castResult` stays for the arms. So two functions still say when a function or a tuple is cast: that they are not one yet goes into your report, with the reason in the trial merge's section 8.2, point 3. The tests of R-1707, R-1719 and R-1422, `ThrowInTupleCompiled`, `ResultAtSubtypeArrowReturned` and `OverloadedFnValueReturned`, passed before this piece in part: run 1's cases pass on the base build, the cases of this piece fail.
+
+**Read, not run.** U's skeptic found that no value has the class of a type that names a numeral's own type, so `castResult` never casts to one. `castFor` always casts to an arrow or a tuple type. The patch brings the exception into `castFor`. The program that shows it: a function without a declared result type, whose body is `if k = 1 then (Disc, 1) else (s, 1) end`, its result handed to a parameter of type `Any`. @@If the trial merge has run it, its result.@@
+
+**Already shown,** on `edd5734705`: the byte oracle, 143 of 339 jars differ, and `CastDiff.java` finds casts and stack frames alone in each of the 5,038 classes that differ; the class check with nothing new, the verifier's rules among it; 535 and 140 tests near the change; `ArmInLineJUTest` at four threads. Nothing was timed. @@On run 1's landed tree: from the trial merge's report.@@
+
+**Checks left.**
+1. The program under "Read, not run": without the exception it should die, with it print. It becomes a test in `compiler_tests/`.
+2. The search: the gated programs with a varargs operator, a bracketing operator, or an overloaded function's name where a value stands. The probe chose its tests by their names. So search by the construct, `<|` among them, and run those that are not among its lists. If they are more than sixty, take those that write an effect in such an operand.
+3. V's tests of a lone `()` or pair as a parameter, whose calls this piece makes now.
+4. The pair of timings of the count stage for the whole run, as the last rung of the stack.
+
+**Must not touch.** How arms are forked, joined or run in line. `Entry`: `Taken` is made from the call's domain still, and a later step makes it from the entry.
+
+**Points to report.** A program whose operands ran in order and whose output changes. A class file that differs by more than casts and stack frames. Each of the team's methods that goes, with the place where its idea lives on.
+
+**Rows.** Closes 1056. R-1420 names what is still refused after E and this piece. New rows: the report's draft 4, and a note on R-1546 from its draft 5; what its drafts 1 to 3 describe is closed by the tests of the patch. Its section 6.2 has the corrections of F-350, F-390, F-473, F-507, F-561, F-613 and F-636, and of R-1475.
+
+### K. Four answers of the checker on references and operator parameters
+
+**Wrong today,** by the compiled checker; walk is right but for 4.
+
+1. `beside(name, Ball)` stops with 'Unbound type: T' where `name` has a generic declaration beside a plain one that fits, and `alone(name)` is accepted (R-1674, `compiler_tests/XXXReferenceBesideArgument`).
+2. `app(fm[\3\])` for the functional method `fm[\nat n\](self): ZZ32` of `trait T[\nat k\]` is refused (R-1634).
+3. `object Z extends { A[\OTIMES\], B[\OCIRC\] }`, each trait declaring `opr ODOT(self, y: ZZ32)` over its own operator parameter `ODOT`, is refused, 'Invalid overloading of ODOT in object Z'; and an object whose inherited operator breaks the Meet Rule under its real name is accepted (R-1569).
+4. `f(x: Q[\OTIMES, OTIMES\])` for `trait Q[\opr OPA, opr OPB\]` compiles, and the class does not load, 'Duplicate method name' (R-1571).
+
+**Right after.** 1, 2 and the valid object of 3 are accepted and run. The other object of 3, and 4, are refused.
+
+**What settles them.** 1: `Specification/basic/inference.tex`, "The Static Arguments of a Call". 2: `Specification/basic/traits.tex`, "Method Declarations": a functional method is viewed as a top-level function. 3 and 4: `Specification/basic/trait-parameters.tex`, "Operator Parameters": a subtrait inherits such methods under the actual operators' names, and the restrictions hold for any instantiation.
+
+**What is known,** read and not tried. 1: `TypeWellFormedChecker` (`scala_src/typechecker/TypeWellFormedChecker.scala:448-456`) leaves out the types of a reference's declarations, and the type of a tuple of arguments holds them again. 2: `rewriteOverloading` in `Functionals.scala` keeps the trait's lifted parameter in the reference's arrow, which only a call fixes. 3: `OverloadingChecker.checkProvider` reads `allMethods`, whose `STypesUtil.gatherMethods` keys an inherited method by its declared name (R-1243's cause). 4: `OverloadingChecker.checkOprInstances` reads only an extends entry and a constructor with static arguments, as `nodes_util/TypeInstances.java` finds them.
+
+**The tests.** 1's expected failure becomes a plain test. The others have no gated test: explorations/compile-ladder/rung-checker-operator-parameter-refusals/REPORT.md and SKEPTIC.md there name the programs of 3 and 4 (ProvSplit, ProvMeetNoCall, SkTypeAnn, SkTypeAnnR2). Each is written first, in `compiler_tests/`.
+
+**Must not touch.** Which methods a class holds, and `reachedOverloadings`: the plan of a class's methods, a later run's. If 3 needs `gatherMethods` to change for every reader, stop that step.
+
+**Points to report.** A declaration of the library or a test that a step refuses or accepts anew.
+
+**Rows.** Closes 1674, 1634, 1569 and 1571.
+
 ## 5. What it leaves out, and why
+
+**Run 2,** beside what stands below. The filler K, where five pieces come: they fill the lanes, and K would be the one piece that nobody has tried with the others. The probe session's pieces that are not finished: the run time apart from the compiler (5), all errors at once (1), the place and the form of a value (14), the class check in the gate, a component's facts (18), the dead code (8). The later steps that the five designed: steps 4 to 10 of piece 9, pieces 13 and 16. The rows without a rung that climb batch 44b left, R-1705 first, a wrong choice in silence, then R-1683, R-1685, R-1689, R-1693, R-1694 and R-1698: each needs a rung that somebody works out, and they stand in PLAN for the next planning. For an ending of the names (P-194, the compact spelling) the curator's word is awaited.
+
+What follows is of 24 December, for run 1.
 
 **Built by the probe session, and not ready.** The searches for a call's declaration (piece 9) and the plan of a class's methods (10), which build on E. One evaluator of arguments (4), the run time apart from the compiler (5), all errors at once (1), a component's facts and the check at `run` (18), the dead code (8), the class check in the gate: each waits for a lane there. With piece 10 go the rows on which methods a class holds, R-1464, R-1623, R-1675, R-1687, R-1688, R-1695 to R-1697, R-1724, R-1725, R-1729, R-1740 and R-1741. Two of them, R-1688 and R-1740, run a wrong body in silence. A repair of one shape now would meet the plan's switch in the same methods, and seven such repairs are what the plan replaces.
 
@@ -634,7 +958,7 @@ The tests are in the patches: `CompiledNameJUTest`, and in the third `FieldNamed
 
 ## 6. Decisions of this record
 
-Each is mine, on the evidence named; none is a question that a decision on record leaves to the curator. The seven that they may want to turn round stand in section 1.
+Each is mine, on the evidence named; none is a question that a decision on record leaves to the curator. Those that they may want to turn round stand in section 1. Decisions 10 to 15 are run 2's.
 
 1. **Two runs, not three.** Nothing in run 1 builds on another rung of it. Run 2 holds what comes as a finished patch of the probe session.
 2. **Rungs by the place of the code, not by the row's area,** so that no two edit one method. So the export check's reading of a setter is X's, and the variance check's is Q's.
@@ -642,10 +966,18 @@ Each is mine, on the evidence named; none is a question that a decision on recor
 4. **No rung on which methods a class holds,** though a row there runs a wrong body in silence: section 5.
 5. **R-1699 and R-1737 stay out,** though the specification answers them.
 6. **Step 7's clearing goes now,** the build's own later: the first has lost its reason with the store, the second waits for the check at `run`.
-7. **Three patch rungs, in run 2,** and of the probe session's first four not the plan of a class's methods, which only compares. P has the curator's yes of 24 December, 20:06 UTC; the sentence of P-58 that stood against it is gone.
+7. **Three patch rungs, in run 2,** and of the probe session's first four not the plan of a class's methods, which only compared then. Since 23:42 UTC on 24 December it is five, by the curator's word, since the switch to the plan is built and one evaluator is finished. P has the curator's yes of 24 December, 20:06 UTC; the sentence of P-58 that stood against it is gone.
 8. **The rungs that build on nothing wait for no patch.** They are run 1.
 9. **The numerals at one position of the branches' tuples take one default together** (T, step 1). `Specification/basic/inference.tex`, "A Numeral Whose Conversions Tie", speaks of the branches' numerals as a whole. The reading by position follows the text's own rule for a type parameter, which holds together only the numerals that this parameter takes, and it is what walk does in kind. One word of the curator's turns it round.
+10. **A stack, and not five branches from one base.** The curator's word asks for a worker and a skeptic for each finished patch, and the trial merge has resolved where the five meet. Only a start of its own for each rung gives both. The script needs one field for it.
+11. **The order is the trial merge's:** E, J, P, M, A. E is in every conflict. The first three are the smaller version of the run, so one record gives both.
+12. **`landsOnlyWith` is not used.** By it a refused E would take four finished pieces along. In its place the tree without E is prepared.
+13. **The failing run is made on the base build,** which holds none of the five. A build of each tree without its own piece would cost ten to twenty minutes a rung and show the same.
+14. **One pair of timings for five pieces** (P-148), on the tree that holds all.
+15. **The two repairs between U and J belong to J,** though U wrote the code: they are wrong only with J in the tree. If J stays out, they do too.
 
 ## What this rests on
 
 `reviews/cleanup-batch-candidates-2026-12-24.md`; `compile-ladder/climb-batch-44b/`, all five files; `reviews/batch-44-review.md`; PLAN, "Climb batch 42's content" and phase 4's lines for the checker, walk and the code generator; the ledger's rows by number; `reviews/architecture-debt-2026-12-22/`, RANKED and the run time's review; `perf-probes/names/REPORT.md` on `probe/names`; the probe session's brief and state, and its branches with the copies of its workers' trees as of 14:50 UTC; the times and tokens of runs `wf_74279671-fdb` and `wf_3cc86150-4f0`, read from their transcripts; and the code at each place cited, at `8e093244db`. Nothing was built and no program was run. The trials of patches ran in a scratch index and a scratch worktree.
+
+**Run 2's part** rests on the probe session's status file at `3822d516fb`; the reports of the five pieces and of the trial merge, at `d8d01d10b3`; the script, its manual and the roles' files at `a67d6e4a2a`; the rungs of run 1 as they stood on their branches at midnight UTC on 25 December; the times and tokens of run 1's agents, from their transcripts; and the specification and `Papers/Dispatch/` at the places cited. The merges of the stack, with each piece left out, ran on git's objects alone. The programs of the two questions, `ShelfTalk` and `ParrotTalk` as section 1 prints them, ran on the base build of run 1, under walk and compiled. Nothing was built.

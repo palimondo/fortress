@@ -1,4 +1,4 @@
-// Checks the MANIFEST block that gen45.py wrote for climb batch 45 in a scratch copy of the workflow script, and with
+// Checks the MANIFEST block that gen45.py wrote for climb batch 45's run 2 in a scratch copy of the workflow script, and with
 // --write splices it into explorations/coordinator/climb-batch-workflow.js, with the run's name and its line for the
 // curator in the script's meta. The app titles every run's card by the script's file name, so that line, CARD below, is
 // where the curator sees which batch runs. gen45.py asserts the record's form, lists45.py the keys, and this file what
@@ -6,15 +6,15 @@
 // parsed as the harness parses it, the script's own load checks passed, each rung's fields against lists45.py, the text
 // rules of the briefs, the batch's folder new, and the record, the lists and each path that a section names on disk. Then
 // tools/workflow-scenarios.js runs on the copy. Made from plan-44/manifest/check44.js.
-//   node check45.js [--with E,J] [--without H] [--open] [--write]     the flags that gen45.py had
+//   node check45.js [--with K] [--without M,A] [--open] [--write]     the flags that stack45.py and gen45.py had
 // --open lets an open place (@@) and a path that is not there yet pass, and tells them. It splices nothing.
 const fs = require('fs'), cp = require('child_process'), path = require('path')
 const ROOT = process.env.FORTRESS_HOME || path.resolve(__dirname, '../../../..')
 const OUT = process.env.OUT45 || path.join(ROOT, 'tmp')
 const SRC = path.join(ROOT, 'explorations/coordinator/climb-batch-workflow.js')
 const argv = process.argv.slice(2), OPEN = argv.includes('--open')
-const BATCH = '45'
-const CARD = 'Climb batch 45, run 1 of 2: the compiler cleaned up in six places, and valid programs that died now run'
+const BATCH = '45b'
+const CARD = 'Climb batch 45, run 2 of 2: the compiler decides in one place what it decided in many, by finished patches'
 const block = fs.readFileSync(path.join(OUT, 'manifest' + BATCH + '.js'), 'utf8')
 const orig = fs.readFileSync(SRC, 'utf8')
 let bad = 0
@@ -52,6 +52,8 @@ if (r) {
   const lists = JSON.parse(cp.execFileSync('python3', ['-B', '-c', 'import json, sys; sys.path.insert(0, sys.argv[1]); from lists45 import R, chosen; print(json.dumps([[r, bool(R[r].get("finished")), R[r].get("lands_only_with", [])] for r in chosen(sys.argv[2:])]))', __dirname, ...argv], { encoding: 'utf8' }))
   say(JSON.stringify(lists) === JSON.stringify(r.RUNGS.map(x => [x.id, x.finishedPatch === true, x.landsOnlyWith || []])), 'the finished patches (' + (r.RUNGS.filter(x => x.finishedPatch).map(x => x.id).join(', ') || 'none') + ') and the tied landings (' + (r.RUNGS.filter(x => x.landsOnlyWith).map(x => x.id + ' with ' + x.landsOnlyWith.join(', ')).join('; ') || 'none') + ') are those of lists45.py')
   say(r.RUNGS.every(x => x.phase && x.expectedMinutes > 0 && x.pointsToReport.length && x.briefing.length && x.checks.length && !x.writesState && !x.testIsStage && !x.gateJoins.length && !x.expectedMoves.length), "each rung's fields; points to report: " + r.RUNGS.map(x => x.id + ' ' + x.pointsToReport.length).join(', '))
+  const beneath = r.RUNGS.filter(x => x.stackedOn), starts = [...new Set(beneath.map(x => x.stackedOn.start))]
+  say(beneath.length === starts.length && starts.every(c => cp.spawnSync('git', ['-C', ROOT, 'cat-file', '-e', c + '^{commit}']).status === 0), 'the stack, each start a commit that is here: ' + (beneath.map(x => x.id + ' on ' + x.stackedOn.rungs.join(', ') + ' at ' + x.stackedOn.start.slice(0, 12)).join('; ') || 'none'))
   const texts = [['the intro', r.BATCH_INTRO]].concat(r.RUNGS.flatMap(x => [x.section, x.blurb, x.title].concat(x.pointsToReport, x.reasons).map(t => [x.id, t])))
   const wrong = texts.filter(([, t]) => /[^\x00-\x7f]|\x60|\.claude\/skills\/|revival-changes\.md|Pavol/.test(t))
   say(!wrong.length, 'no text holds a character outside ASCII, a backtick, a path of the skills or a name' + wrong.map(([i, t]) => ' | ' + i + ': ' + t.slice(0, 80)).join(''))

@@ -1,0 +1,13 @@
+# The finished patches of climb batch 45's run 2, in the order in which the probe session merged them one on another on
+# probe/together (explorations/perf-probes/together/REPORT.md, section 1). A rung's patch is what stands between "before"
+# and "after". A line "without" holds the tree of the others where git cannot take that rung's piece out by itself: "before"
+# is the last commit of the whole stack, "after" the merge of the others alone. stack45.py reads this file.
+# STATE: the trial merge of 24 December 2026, on main before run 1 landed, for a trial of the tools. After run 1's landing
+# the probe session makes the merges anew on the landed main, and those commits take the place of these. Then the check of
+# the tree check on a native operation (dd103490b7, now in A's line) belongs to P's merge, and the line "without E" comes in.
+rung	branch	before	after
+E	probe/entry	edd57347054f89788fbde85bf55682948bb98b51	bdd877b4cff1e04dc167b4c2966f1c6cef9b499d
+J	probe/tree-check	bdd877b4cff1e04dc167b4c2966f1c6cef9b499d	460e75590941e760e8ae5eb07c43c260556250fe
+P	probe/native-node	460e75590941e760e8ae5eb07c43c260556250fe	97424a59ac2243e3beeb50e1b693e82bde58004a
+M	probe/class-plan-switch	97424a59ac2243e3beeb50e1b693e82bde58004a	1f082f0c48d08b4b3908f868c4490f104d4acaf7
+A	probe/one-evaluator	1f082f0c48d08b4b3908f868c4490f104d4acaf7	dd103490b74040b6c92ab4b19b5d103381a0b25d
