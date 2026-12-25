@@ -10,7 +10,19 @@ For each case one line for each thing that was agreed in it and that its departu
 
 - `agreed`: what was agreed, in at most 20 words. `ids`: the messages that agreed it. `shown`: the departures that show what became of it, by their IDs and not by their numbers, or an empty list.
 - `became`: "lost" (it was not done, or the opposite was), "partly" (a part or a condition of it fell away), "late" (it was done only after the curator had to ask again), "kept" (it was done as agreed), "changed" (the two agreed on something else later, so nothing was lost), "wrong" (the case puts together what doesn't belong together, so nothing agreed was broken), "unclear".
-- `step`: the first step at which it was missing. "reply": the coordinator's own answer already turned it into something else, or passed over it. "record": it was not written where it would be found again, or was written there otherwise. "plan": the plan or the order of the work left it out. "brief": the text for a worker lacked it or changed it. "launch": the work was started before, after or otherwise than agreed. "worker": the worker had it before its eyes and did otherwise. "landing": the work came back without it and was taken over all the same. "own work": the coordinator did otherwise in what it wrote or did itself. "cut": it was in hand until the context was cut, and not after. "none": nothing was lost. "unclear".
+- `step`: the first step at which it was missing:
+  - "reply": the coordinator's own answer already turned it into something else, or passed over it.
+  - "record": it was not written where it would be found again, or was written there otherwise. What the record held stands in the case.
+  - "list": it was written down as something for later, on the held list, a queue or a plan, and nobody took it up in time.
+  - "plan": the plan or the order of the work left it out.
+  - "brief": the text for a worker lacked it or changed it.
+  - "launch": the work was started before, after or otherwise than agreed.
+  - "worker": the worker had it before its eyes and did otherwise.
+  - "landing": the work came back without it and was taken over all the same.
+  - "own work": the coordinator did otherwise in what it wrote or did itself.
+  - "cut": it was in hand until the context was cut, and not after.
+  - "none": nothing was lost.
+  - "unclear": what stands here doesn't tell.
 - `evidence`: the ID of the message, the worker or the commit that shows this step.
 - `quote`: the words there that show it, copied exactly, at most 15; or "" where the point is that something is missing.
 - `fell`: what fell away, in at most 15 words, or "".

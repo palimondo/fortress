@@ -25,7 +25,9 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)) + '/..')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cuts as C                 # noqa: E402
+import record                    # noqa: E402
 
 W, bare, stamp, cut = C.W, C.bare, C.stamp, C.cut
 
@@ -52,6 +54,7 @@ CASES = '''# What was agreed and what became of it (share %(n)d of %(of)d)
 - Lines with a dot: what the coordinator promised, settled or called finished on the same matter in between, and where its context was cut.
 - **worker**: a session launched in between whose brief shares the most words with the matter. "Told" are the passages of its brief nearest to the matter, "gave back" those of its report; a short brief stands whole. "Quotes the curator": six words in a row of theirs stand in the brief. A copy is a clone of the coordinator that has the whole talk in hand.
 - **commit**: the commits nearest in words.
+- **the record**: what the coordinator's own files held at that moment, out of git: the held list (points to be taken up later), the plan, the decisions, the review queue, the boot note and its skill. The lines nearest in words; some won't belong, and one may be missing.
 - A case without a departure stands there for comparison: work followed, and nobody found a fault. That doesn't prove that there is none.
 - **Departures** are numbered in bold: what was faulted, with the state at that moment, the curator's words, the admission, and what followed. After the fourth each stands in one line: "a departure again".
 '''
@@ -151,6 +154,7 @@ def cases(T, o):
     if int(o['most']) and len(groups) > int(o['most']):         # evenly drawn over the time: where they are lost shows in a part as well
         order = sorted(groups, key=lambda i: (M.text[i].ts, i))
         groups = {i: groups[i] for i in (order[int((k + .5) * len(order) / int(o['most']))] for k in range(int(o['most'])))}
+    written = record.Record(T)
     COMMITS = [(h, t, x, {w for w, _, _ in C.B.words_of(x[:500])}) for h, t, x in C.Q.commits()]
     # agreements with work and without a departure, to hold the others against: a yes, a wish or a rule after which a brief on the same words was written
     taken, some = {i for a, _ in groups.values() for i in a}, []
@@ -182,6 +186,10 @@ def cases(T, o):
             i = y.split()[3]
             if first < ts < last and ('context was cut' in y or i in M.by and any(T.topic(p) in topics and T.over(T.bag(p['id']), core) >= 9 for p in M.by[i])):
                 ev.append((ts, y))
+        # what the coordinator had written down: half a day after it was agreed, or before the loss showed, and as it stood when it showed
+        half = W.lenses.iso(W.seconds(M.text[A[0]].ts) + 43200)
+        for ts in dict.fromkeys([min(half, last)] + [M.text[D[0]].ts] * bool(D and M.text[D[0]].ts > half)):
+            ev.append((ts, '- **the record** as it stood on %s, nearest in words:\n%s' % (stamp(ts), written.shown(ts, core))))
         words = {tuple(x[k:k + 6]) for i in A if M.text[i].who == 'curator' for x in [[w.lower() for w in re.findall(r'[^\W_]+', M.text[i].text)]] for k in range(len(x) - 5)}
         ev += work.near(first, last, core, words, [M.text[i].ts for i in A])
         ev += [(t, '- commit %s, %s: %s' % (h, stamp(t), cut(' '.join(x.split('Co-Authored-By')[0].split()), 260))) for v, h, t, x in sorted(((T.over(w & core, core), h, t, x) for h, t, x, w in COMMITS if first < t < last), reverse=True)[:3] if v >= 14]

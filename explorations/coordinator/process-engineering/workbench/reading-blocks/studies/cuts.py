@@ -344,19 +344,36 @@ class Talk:
         return own
 
     @functools.cached_property
-    def across(self):
-        """{point: [(earlier point, steps)]}: what a reader has tied together over many weeks, where the lens "across" is there: said again, took
-        its place, not kept or finished. One such tie counts as two of the marks', for a third of them are only half right (ACROSS.md); as three,
-        where the judge called it half right, or where it came from holding a complaint against all rules. The wrong ones are left out."""
-        out, where = collections.defaultdict(list), os.path.join(W.BACKUP, 'workbench', os.environ.get('ACROSS') or 'across')
+    def ties(self):
+        """[(point, link, earlier point, "right" or "half" or None, whether it came from the rules)]: what a reader has tied together over many weeks,
+        where the lens "across" is there. The links: said again, took its place, not kept or finished. The wrong ones are left out."""
+        out, where = [], os.path.join(W.BACKUP, 'workbench', os.environ.get('ACROSS') or 'across')
         for f in sorted(os.listdir(where)) if os.path.isdir(where) else ():
             for x in B.lenses.lines(os.path.join(where, f)) if f.endswith('.jsonl') else ():
                 for p in x.get('points') or ():
                     i = '%s.%s' % (x.get('id'), p.get('n'))
-                    for t in (t for link in ('to', 'restates', 'replaces') for t in p.get(link) or ()):
+                    for link, t in ((link, t) for link in ('to', 'restates', 'replaces') for t in p.get(link) or ()):
                         t = t if isinstance(t, dict) else {'id': t}
                         if i in self.M.points and t['id'] in self.M.points and t.get('judged') != 'wrong':
-                            out[i].append((t['id'], 3 if t.get('judged') == 'half' or t.get('by') else 2))
+                            out.append((i, link, t['id'], t.get('judged'), bool(t.get('by'))))
+        return out
+
+    @functools.cached_property
+    def across(self):
+        """{point: [(earlier point, steps)]} out of these ties. One counts as two of the marks', for a third of them are only half right (ACROSS.md);
+        as three, where the judge called it half right, or where it came from holding a complaint against all rules."""
+        out = collections.defaultdict(list)
+        for i, _, j, judged, rule in self.ties:
+            out[i].append((j, 3 if judged == 'half' or rule else 2))
+        return out
+
+    @functools.cached_property
+    def again(self):
+        """{point: [(point, sure)]}: which points say the same wish, in both directions, by the marks and by these ties."""
+        out = collections.defaultdict(list)
+        for i, j, sure in [(p['id'], q['id'], True) for p in self.M.points.values() for q in self.M.leads(p, 'restates')] + [(i, j, judged == 'right') for i, link, j, judged, _ in self.ties if link == 'restates']:
+            out[i].append((j, sure))
+            out[j].append((i, sure))
         return out
 
     def steps(self, o):

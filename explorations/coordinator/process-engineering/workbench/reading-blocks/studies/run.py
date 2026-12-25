@@ -154,10 +154,13 @@ class Run:
             if not (self.o['without'] and len(out) >= 0.8 * len(jobs)) or self.S.held:
                 sys.exit('stopped in the step "%s": %s. What is there is kept, and the same command goes on from here%s' % (step, why, '' if self.S.held else '; with --without it goes on without them'))
             self.note('the step %s went on without %d of %d answers: %s' % (step, len(jobs) - len(out), len(jobs), ', '.join(str(j[0]) for j in jobs if j[0] not in out)))
+        self.pause(step)
+        return out
+
+    def pause(self, step):
         if self.o['until'] == step:
             print('stopped after the step "%s", as asked' % step)
             sys.exit(0)
-        return out
 
     def note(self, line):
         path = self.out + '/fallen.txt'
