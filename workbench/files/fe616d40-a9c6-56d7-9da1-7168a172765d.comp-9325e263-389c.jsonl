@@ -47,3 +47,4 @@
 {"id": "04b9f695-dda5", "file": "explorations/coordinator/tools/record-landing/README.md", "version": "4518ce642938", "how": "read", "part": "1-60, filtered"}
 {"id": "04b9f695-dda5", "file": "explorations/reviews/batch-45-review.md", "version": "ec8a53d08344", "how": "read", "part": "last 10500 bytes"}
 {"id": "9def0a9d-d26d", "file": "/tmp/claude-0/s/942566632896/scratchpad/studies/agreements.log", "how": "read", "part": "last 2"}
+{"id": "c73a5502-6ff6", "file": ".claude/hooks/clone-at-arrival.py", "version": "aebfc1d4a596", "at": "origin/wip/clone-at-arrival", "how": "read"}
