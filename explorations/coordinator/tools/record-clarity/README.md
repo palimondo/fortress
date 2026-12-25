@@ -23,7 +23,7 @@
 
 `from: 'judge'` runs only the judge, on chunks written before the judge existed.
 
-**Which entries of FACTS.** A record landing takes only what its batch changed. What came in beside the batches, from probes, reviews and the coordinator, is listed by `python3 -I explorations/coordinator/tools/record-clarity/unpassed.py`, with `--numbers` as the `entries` want them. A `plan.md` for each chunk names what is likely to merge, split or go ("The re-sort of FACTS", below). An entry leaves that list once its history has a block of this workflow, so apply the result with `--by 'the clarity workflow, chunk NAME'`. An entry cost about 110K to 130K tokens written, tests included (22 October and 4 December 2026).
+**Which entries of FACTS.** A record landing takes only what its batch changed. What came in beside the batches, from probes, reviews and the coordinator, is listed by `python3 -I explorations/coordinator/tools/record-clarity/unpassed.py`, with `--numbers` as the `entries` want them. A `plan.md` for each chunk names what is likely to merge, split or go. It puts the chunk into re-sort mode, so the steps after it are those of "After a chunk of the re-sort", below. Without a `plan.md` they are those of "After a chunk", with `--by 'the clarity workflow, chunk NAME'`. An entry leaves the list once its history has a block of either label. An entry cost about 110K to 130K tokens written, tests included (22 October and 4 December 2026).
 
 To correct what a review found, put `findings.md` in each chunk's folder before the run: one block per entry, each finding with the sentence at issue, the right reading and its ground.
 

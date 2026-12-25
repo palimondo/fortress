@@ -8,8 +8,8 @@ left out, and one leaves the list when a record landing or the clarity workflow 
   python3 -I explorations/coordinator/tools/record-clarity/unpassed.py            one line each: number, when it came in, opening
   python3 -I explorations/coordinator/tools/record-clarity/unpassed.py --numbers  the numbers alone, as the workflow's `entries` want them
 
-It sees who had an entry in hand, not whether the entry is good now. The blocks that the clarity workflow's results get have to name it:
-`record.py apply --by 'the clarity workflow, chunk NAME'`.
+It sees who had an entry in hand, not whether the entry is good now. The clarity workflow's results have to name it in
+`record.py apply --by`, as README.md gives the label: 'the re-sort, chunk NAME' or 'the clarity workflow, chunk NAME'.
 """
 import pathlib
 import re
