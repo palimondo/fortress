@@ -92,6 +92,19 @@ public class ApiMakerJUTest extends TestCaseWrapper {
             "range(x: ZZ32): ZZ32 requires { x > lowestOfTheLevels, x < highestOfTheLevels, x > middleOfTheLevels } end");
     }
 
+    /** One type under two names, a type alias's or an import's: a function that another api declares at either is left out. */
+    public void testTypesUnderTwoNames() throws Throwable {
+        write("AmHeld.fsi", "api AmHeld\ntrait Held end\nend\n");
+        write("AmLib.fsi", "api AmLib\ntrait Far end\nend\n");
+        write("AmShape.fsi", "api AmShape\nimport AmHeld.{Held => H}\nimport AmLib.{Far}\ntype Pair = (ZZ32, ZZ32)\ntype Two[\\T\\] = (T, T)\n" +
+            "byName(p: Pair): ZZ32\nbyType(p: (ZZ32, ZZ32)): ZZ32\nbyTwo(p: Two[\\Pair\\]): ZZ32\nbyImport(x: H): ZZ32\nbyFar(x: Far): ZZ32\nend\n");
+        write("AmTypes.fss", "component AmTypes\nimport AmLib.{Far => F}\nexport { AmTypes, AmHeld, AmShape }\n" +
+            "trait Held end\ntype Pair = (ZZ32, ZZ32)\ntype Two[\\T\\] = (T, T)\n" +
+            "byName(p: (ZZ32, ZZ32)): ZZ32 = 1\nbyType(p: Pair): ZZ32 = 1\nbyTwo(p: ((ZZ32, ZZ32), (ZZ32, ZZ32))): ZZ32 = 1\n" +
+            "byImport(x: Held): ZZ32 = 1\nbyFar(x: F): ZZ32 = 1\nkept(p: Pair): ZZ32 = 1\nend\n");
+        assertWritten("AmTypes", "api AmTypes import AmLib.Far => F import AmShape.Pair kept(p: Pair): ZZ32 end");
+    }
+
     public void testAnExportedApiThatIsMissing() throws Throwable {
         String source = write("AmAlone.fss", "component AmAlone\nexport { AmAlone, AmNowhere }\nf(): ZZ32 = 1\nend\n");
         String said = command("api", source);

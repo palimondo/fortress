@@ -21,6 +21,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import com.sun.fortress.compiler.Parser;
+import com.sun.fortress.compiler.typechecker.StaticTypeReplacer;
 import com.sun.fortress.nodes.*;
 import com.sun.fortress.repository.ProjectProperties;
 import com.sun.fortress.scala_src.typechecker.ExportChecker;
@@ -50,8 +51,15 @@ public final class ApiMaker extends NodeDepthFirstVisitor<Option<Node>> {
     private final Map<APIName, Map<String, IdOrOpOrAnonymousName>> namesElsewhere =
         new LinkedHashMap<APIName, Map<String, IdOrOpOrAnonymousName>>();
 
+    /* The component's type aliases, by name. */
+    private final Map<String, TypeAlias> aliases = new HashMap<String, TypeAlias>();
+    private final OneName oneName;
+
     public ApiMaker( String file, Component component, Path path ) throws FileNotFoundException {
         namesElsewhere.put(component.getName(), new LinkedHashMap<String, IdOrOpOrAnonymousName>());
+        oneName = new OneName(component.getImports());
+        for ( Decl d : component.getDecls() )
+            if ( d instanceof TypeAlias ) aliases.put(((TypeAlias)d).getName().getText(), (TypeAlias)d);
         for ( APIName exported : component.getExports() ) readElsewhere(exported, path);
         try {
             writer = Useful.filenameToBufferedWriter( file );
@@ -73,6 +81,7 @@ public final class ApiMaker extends NodeDepthFirstVisitor<Option<Node>> {
         }
         Map<String, IdOrOpOrAnonymousName> names = new LinkedHashMap<String, IdOrOpOrAnonymousName>();
         namesElsewhere.put(name, names);
+        OneName oneNameThere = new OneName(api.getImports());
         for ( Decl d : api.getDecls() ) {
             if ( d instanceof TraitObjectDecl ) {
                 Id type = NodeUtil.getName((TraitObjectDecl)d);
@@ -86,11 +95,11 @@ public final class ApiMaker extends NodeDepthFirstVisitor<Option<Node>> {
                 names.put(((TypeAlias)d).getName().getText(), ((TypeAlias)d).getName());
             } else if ( d instanceof VarDecl ) {
                 for ( LValue lv : ((VarDecl)d).getLhs() ) {
-                    variablesElsewhere.put(lv.getName().getText(), lv);
+                    variablesElsewhere.put(lv.getName().getText(), (LValue)lv.accept(oneNameThere));
                     names.put(lv.getName().getText(), lv.getName());
                 }
             } else if ( d instanceof FnDecl ) {
-                functionsElsewhere.add(((FnDecl)d).getHeader());
+                functionsElsewhere.add((FnHeader)((FnDecl)d).getHeader().accept(oneNameThere));
                 addName(names, (FnDecl)d);
             }
         }
@@ -99,6 +108,48 @@ public final class ApiMaker extends NodeDepthFirstVisitor<Option<Node>> {
 
     private static void addName(Map<String, IdOrOpOrAnonymousName> names, FnDecl f) {
         names.put(((IdOrOp)NodeUtil.getName(f)).getText(), NodeUtil.getName(f));
+    }
+
+    /* A declaration with each type under one name, as the export check compares
+       types: an alias of the component, which an exported api can only repeat
+       (source-code.tex, "Export Statements"), gives way to the type that it
+       stands for, and the name that an import gives a type to the type's own. */
+    private final class OneName extends NodeUpdateVisitor {
+        private final Map<String, Id> imported = new HashMap<String, Id>();
+        private final Set<String> expanding = new HashSet<String>();
+
+        OneName(List<Import> imports) {
+            for ( Import i : imports )
+                if ( i instanceof ImportNames )
+                    for ( AliasedSimpleName n : ((ImportNames)i).getAliasedNames() )
+                        if ( n.getName() instanceof Id && n.getAlias().isSome() )
+                            imported.put(((Id)n.getAlias().unwrap()).getText(), (Id)n.getName());
+        }
+
+        @Override
+        public Node forVarType(VarType that) {
+            return named(that, that.getName(), new ArrayList<StaticArg>());
+        }
+
+        @Override
+        public Node forTraitType(TraitType that) {
+            TraitType t = (TraitType)super.forTraitType(that);
+            return named(t, t.getName(), t.getArgs());
+        }
+
+        private Type named(Type that, Id name, List<StaticArg> args) {
+            Id own = imported.getOrDefault(name.getText(), name);
+            TypeAlias a = aliases.get(own.getText());
+            boolean ofTypes = a != null && a.getStaticParams().size() == args.size();
+            for ( StaticArg arg : args ) ofTypes &= arg instanceof TypeArg;
+            if ( ofTypes && expanding.add(own.getText()) ) {
+                Type t = (Type)new StaticTypeReplacer(a.getStaticParams(), args).replaceIn(a.getTypeDef()).accept(this);
+                expanding.remove(own.getText());
+                return t;
+            }
+            return own == name ? that : args.isEmpty() ? NodeFactory.makeVarType(NodeUtil.getSpan(that), own)
+                                                       : NodeFactory.makeTraitType(NodeUtil.getSpan(that), own, args);
+        }
     }
 
     private boolean isElsewhere(TraitObjectDecl that) {
@@ -114,7 +165,7 @@ public final class ApiMaker extends NodeDepthFirstVisitor<Option<Node>> {
        function (source-code.tex, "Export Statements"). */
     private boolean isElsewhere(FnDecl that) {
         if ( inTrait || inObject ) return false;
-        FnHeader h = that.getHeader();
+        FnHeader h = (FnHeader)that.getHeader().accept(oneName);
         for ( FnHeader f : functionsElsewhere ) {
             if ( f.getName().equals(h.getName()) && f.getStaticParams().equals(h.getStaticParams()) &&
                  sameParams(f.getParams(), h.getParams()) ) return true;
