@@ -757,9 +757,9 @@ trait Misc { self: STypeChecker with Common with Functionals =>
         case _ => None
       }
       val checkedClauses = clauses.map(checkClause(_,checkedType,expected,rebound))
+      val checkedElse = elseClause.map(checkExpr(_, expected).asInstanceOf[Block])
       val clauseTypes =
         checkedClauses.map(c => getType(c.getBody).getOrElse(return expr))
-      val checkedElse = elseClause.map(checkExpr(_, expected).asInstanceOf[Block])
 
       // The type is the join of the types of all clauses and else.
       val allTypes = checkedElse.map(getType(_).getOrElse(return expr)) match {
@@ -875,9 +875,7 @@ trait Misc { self: STypeChecker with Common with Functionals =>
       // the resulting type is the join of the try block and the catches; the
       // finally block must have type () (try.tex, "Try Expressions"); the try
       // block and each catch clause have the try's expected type
-      var allTypes = List[Type]()
       val newBody = checkExpr(body, expected).asInstanceOf[Block]
-              allTypes ::= getType(newBody).getOrElse(return expr)
       val newCatch = catchC match {
         case Some(SCatch(info, name, clauses)) =>
           val newClauses =
@@ -898,16 +896,7 @@ trait Misc { self: STypeChecker with Common with Functionals =>
                             val newB = newChecker.checkExpr(b, expected).asInstanceOf[Block]
                             SCatchClause(i, t, newB)
                           })
-          val newC = SCatch(info, name, newClauses)
-          // Gather all the types of the catch clauses
-          val clauseTypes =
-              newClauses.map(_ match {
-                             case SCatchClause(_,_,b) =>
-                               getType(b).getOrElse(return expr)
-                            })
-          // resulting type is the join of those types
-          allTypes ::= self.analyzer.join(clauseTypes)
-          Some(newC)
+          Some(SCatch(info, name, newClauses))
         case None => None
       }
       val newFinally = finallyC match {
@@ -916,7 +905,10 @@ trait Misc { self: STypeChecker with Common with Functionals =>
           Some(newB)
         case None => None
       }
-      val newTy = Some(self.analyzer.join(allTypes))
+      // each part is checked before the first without a type ends the try's check
+      val bodyType = getType(newBody).getOrElse(return expr)
+      val catchType = newCatch.map(c => self.analyzer.join(toListFromImmutable(c.getClauses).map(cl => getType(cl.getBody).getOrElse(return expr))))
+      val newTy = Some(self.analyzer.join(catchType.toList ::: List(bodyType)))
       STry(SExprInfo(span, paren, newTy), newBody, newCatch, forbidC, newFinally)
     }
 
