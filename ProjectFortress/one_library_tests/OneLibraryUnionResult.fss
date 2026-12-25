@@ -1,0 +1,22 @@
+(* Compiled on the one library: a function expression of the library whose value is one of two object types,
+   as the else part of an `if` with a generator is. *)
+component OneLibraryUnionResult
+export Executable
+
+run(): () = do
+  grid = (0, 0)#(4, 5)
+  p: (ZZ32, ZZ32) = (1, 2)
+  q: (ZZ32, ZZ32) = (9, 2)
+  place: ZZ32 = if (i, j) <- grid.indexOf(p) then 10 i + j else -1 end
+  assert(place, 12, "the place of a pair in a grid")
+  assert(grid.indexOf(q).holds, false, "the place of a pair outside the grid")
+  box = (0, 0, 0)#(2, 3, 4)
+  r: (ZZ32, ZZ32, ZZ32) = (1, 2, 3)
+  deep: ZZ32 = if (i, j, k) <- box.indexOf(r) then 100 i + 10 j + k else -1 end
+  assert(deep, 123, "the place of a triple in a box")
+  assert((#3) CMP (#4), LessThan, "a shorter extent against a longer")
+  assert((#4) CMP (#4), EqualTo, "an extent against itself")
+  println("PASS")
+end
+
+end

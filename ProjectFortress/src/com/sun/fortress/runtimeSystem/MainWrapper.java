@@ -12,12 +12,11 @@ package com.sun.fortress.runtimeSystem;
 
 import java.lang.reflect.InvocationTargetException;
 
-import com.sun.fortress.compiler.NamingCzar;
 import com.sun.fortress.useful.Useful;
 
 public class MainWrapper {
 
-    public static ClassLoader icl = InstantiatingClassloader.ONLY;
+    public static ClassLoader icl = InstantiatingClassloader.only();
 ;
     public static String[] cachedArgs;
     
@@ -30,7 +29,7 @@ public class MainWrapper {
      */
     private static Class initializeInRootTask(String name)
             throws ClassNotFoundException, NoSuchMethodException, IllegalAccessException {
-        String[] names = InstantiatingClassloader.ONLY.componentClasses(name).toArray(new String[0]);
+        String[] names = InstantiatingClassloader.only().componentClasses(name).toArray(new String[0]);
         Class executable = Class.forName("com.sun.fortress.runtimeSystem.FortressExecutable", true, icl);
         java.lang.reflect.Method init = executable.getMethod("initializeInRootTask", String[].class, ClassLoader.class);
         try {
@@ -48,7 +47,7 @@ public class MainWrapper {
 
     /**
      * The component class's springboard, the static method of the name and
-     * descriptor NamingCzar.SPRINGBOARD_NAME and SPRINGBOARD_DESC, which the
+     * descriptor Naming.SPRINGBOARD_NAME and SPRINGBOARD_DESC, which the
      * code generator writes to start the task pool and call the component's
      * run.  A program's own top-level main() is also a static main of no
      * parameters, but its result is an object, FVoid for (), so the name
@@ -56,12 +55,12 @@ public class MainWrapper {
      */
     private static java.lang.reflect.Method springboard(Class cl) throws NoSuchMethodException {
         for (java.lang.reflect.Method m : cl.getDeclaredMethods()) {
-            if (m.getName().equals(NamingCzar.SPRINGBOARD_NAME)
-                && org.objectweb.asm.Type.getMethodDescriptor(m).equals(NamingCzar.SPRINGBOARD_DESC)
+            if (m.getName().equals(Naming.SPRINGBOARD_NAME)
+                && org.objectweb.asm.Type.getMethodDescriptor(m).equals(Naming.SPRINGBOARD_DESC)
                 && java.lang.reflect.Modifier.isStatic(m.getModifiers()))
                 return m;
         }
-        throw new NoSuchMethodException(cl.getName() + "." + NamingCzar.SPRINGBOARD_NAME + NamingCzar.SPRINGBOARD_DESC);
+        throw new NoSuchMethodException(cl.getName() + "." + Naming.SPRINGBOARD_NAME + Naming.SPRINGBOARD_DESC);
     }
 
     /**

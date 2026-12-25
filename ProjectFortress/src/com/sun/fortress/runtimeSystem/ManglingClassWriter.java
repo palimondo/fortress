@@ -8,7 +8,7 @@
     This distribution may include materials developed by third parties.
 
 ******************************************************************************/
-package com.sun.fortress.compiler.codegen;
+package com.sun.fortress.runtimeSystem;
 
 // This class allows us to wrap ClassWriters.
 // It gives us the ability to turn bytecode debugging on and off.
@@ -27,10 +27,6 @@ import org.objectweb.asm.*;
 import org.objectweb.asm.util.*;
 
 import com.sun.fortress.repository.ProjectProperties;
-import com.sun.fortress.runtimeSystem.CompiledName;
-import com.sun.fortress.runtimeSystem.InstantiatingClassloader;
-import com.sun.fortress.runtimeSystem.Instantiater;
-import com.sun.fortress.runtimeSystem.Naming;
 import com.sun.fortress.useful.Useful;
 
 // Under ASM 3 this class subclassed ClassWriter directly and overrode its
@@ -134,7 +130,7 @@ public class ManglingClassWriter extends ClassVisitor {
     }
 
     /** A class's file ("class") or a template's translation ("xlation"), as its jar or the class path holds it, or null. */
-    static byte[] classFile(String name, String suffix) {
+    public static byte[] classFile(String name, String suffix) {
         String file = name + "." + suffix;
         byte[] b = PENDING.get(file);
         if (b != null) return b;
@@ -206,7 +202,7 @@ public class ManglingClassWriter extends ClassVisitor {
     }
 
     /** The class file with its frames computed again, now that the registry knows every class of its jar. */
-    static byte[] recomputeFrames(byte[] bytes) {
+    protected static byte[] recomputeFrames(byte[] bytes) {
         ClassReader cr = new ClassReader(bytes);
         // Not new ClassWriter(cr, ...), which copies an unchanged method as it is, frames and all.
         FortressClassWriter w = new FortressClassWriter(ClassWriter.COMPUTE_FRAMES);
@@ -216,16 +212,16 @@ public class ManglingClassWriter extends ClassVisitor {
     }
 
     /** A class file or translation of the jar being written, which the registry reads until the jar closes. */
-    static void notePending(String file, byte[] bytes) {
+    protected static void notePending(String file, byte[] bytes) {
         PENDING.put(file, bytes);
     }
 
-    static void forgetPending(String file) {
+    protected static void forgetPending(String file) {
         PENDING.remove(file);
     }
 
     /** A jar starts: of the other components' classes, the registry knows what their jars hold now. */
-    static void startJar() {
+    protected static void startJar() {
         PENDING.clear();   // also the files of a compile that stopped before its jar closed
         WRITTEN.clear();
         READ.clear();
@@ -316,12 +312,20 @@ public class ManglingClassWriter extends ClassVisitor {
     }
 
     /**
+     * Whether the class is written with each union and intersection type in a descriptor erased to Object, its
+     * text joined to the member's name.  A declaration and each use of it follow the same rule.
+     */
+    protected boolean erases() {
+        return true;
+    }
+
+    /**
      * Mangles name/desc/sig before handing off.
      */
     public MethodVisitor visitMethod(int access, String name, String desc, String signature, String[] exceptions) {
         StringBuilder erasedContent = new StringBuilder();
         signature = Naming.mangleFortressIdentifier(signature);
-        desc = Naming.mangleMethodSignature(desc, erasedContent, true);
+        desc = Naming.mangleMethodSignature(desc, erasedContent, erases());
         boolean is_not_special = ! Naming.pointyDelimitedInitMethod(name);
         name = Naming.mangleMemberName(TWEAK_ERASED_UNIONS && is_not_special ? name + erasedContent: name); // Need to mangle somehow if NOT ERASED
 
@@ -348,7 +352,7 @@ public class ManglingClassWriter extends ClassVisitor {
      */
     public ManglingMethodVisitor visitNoMangleMethod(int access, String name, String desc, String signature, String[] exceptions) {
         MethodVisitor mv = super.visitMethod(access, name, desc, signature, exceptions);
-        return new ManglingMethodVisitor(TRACE_METHODS ? new TraceMethodVisitor(mv, new Textifier()) : mv, access, name, desc);
+        return new ManglingMethodVisitor(TRACE_METHODS ? new TraceMethodVisitor(mv, new Textifier()) : mv, access, name, desc, erases());
     }
 
     @Override
@@ -378,7 +382,7 @@ public class ManglingClassWriter extends ClassVisitor {
             String signature, Object value) {
         StringBuilder erasedContent = new StringBuilder();
         signature = Naming.mangleFortressIdentifier(signature);
-        desc = Naming.mangleFortressDescriptor(desc, erasedContent, true);
+        desc = Naming.mangleFortressDescriptor(desc, erasedContent, erases());
         name = Naming.mangleMemberName(TWEAK_ERASED_UNIONS ? name + erasedContent: name); // Need to mangle somehow if NOT ERASED
         if (TRACE_METHODS) {
                 System.out.println(desc + " " + name);
