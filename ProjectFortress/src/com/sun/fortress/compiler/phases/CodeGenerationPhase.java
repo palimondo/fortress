@@ -20,7 +20,7 @@ import com.sun.fortress.compiler.codegen.CodeGen;
 import com.sun.fortress.compiler.codegen.FreeVarTypes;
 import com.sun.fortress.compiler.codegen.ParallelismAnalyzer;
 import com.sun.fortress.compiler.codegen.FreeVariables;
-import com.sun.fortress.compiler.codegen.ManglingClassWriter;
+import com.sun.fortress.runtimeSystem.ManglingClassWriter;
 import com.sun.fortress.compiler.index.ApiIndex;
 import com.sun.fortress.compiler.index.ComponentIndex;
 import com.sun.fortress.compiler.index.Function;

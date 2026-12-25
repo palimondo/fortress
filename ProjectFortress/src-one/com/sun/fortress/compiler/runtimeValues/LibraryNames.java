@@ -16,7 +16,7 @@ public final class LibraryNames {
     private LibraryNames() {}
 
     /** Whether this JVM's compiled path reads the one library, the interpreter's. */
-    static final boolean ONE_LIBRARY = com.sun.fortress.compiler.WellKnownNames.compiledPathUsesOneLibrary;
+    static final boolean ONE_LIBRARY = com.sun.fortress.repository.ProjectProperties.compiledPathUsesOneLibrary;
 
     /** The component of the one library that declares most of its built-in types and exceptions. */
     private static final String LIBRARY_CLASS_PREFIX = "fortress.FortressLibrary$";

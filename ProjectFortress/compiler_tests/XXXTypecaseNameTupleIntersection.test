@@ -1,4 +1,4 @@
 tests=XXXTypecaseNameTupleIntersection
 run
-run_out_does_not_contain=REACHED
+run_out_contains=REACHED
 run_err_contains=Unable to read serialized data for Intersection

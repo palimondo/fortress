@@ -16,6 +16,7 @@ import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.Opcodes;
 
 import com.sun.fortress.compiler.runtimeValues.FZZ32;
+import com.sun.fortress.runtimeSystem.ManglingClassWriter;
 import com.sun.fortress.useful.TestCaseWrapper;
 
 /** The stack-map frame of a join names the two classes' common superclass, so that a class written at class-file version 69, which has no fall-back verifier, loads and runs. */
