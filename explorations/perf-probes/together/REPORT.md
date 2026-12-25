@@ -425,3 +425,85 @@ The runs were made at the piece's commit without point 6 of section 8.8. That po
 **The wrappers.** After the runs, each wrapper that this build's code names in the two caches folders has its note, 21 and 22 of them. No test's output has the message of a refused run.
 
 **Not run:** a whole suite, a gate, and any timing.
+
+### 8.10 `probe/place-and-form`, on the nine
+
+| | Commit | Piece | Repairs of another piece inside it | Files, lines |
+|---|---|---|---|---|
+| 10 | `58288664f0` | `probe/place-and-form`, `cde8a49d99` | | 69, +2759 −1085 |
+
+It is merge 9 of `probe/together` (`0ce4ff2eff`), brought over with `git cherry-pick -m 1`, with the test of `7e71643322`. That merge's own report is section 7.8 of this file on `probe/together`, at `5c396c3ef5`. The piece's report is `../place-and-form/REPORT.md`.
+
+**What git reports.** Seven sources and the tests of six programs. The piece replaces the methods in which run 1's rungs U, V and T made their repairs, so for each row one repair stays:
+
+| Rows, or place | What stands, and why |
+|---|---|
+| the casts of a branch, of a `try`'s and a `label`'s value, of a function's result, of a `throw` (rung U: R-1715, R-1719, R-1422, R-1542, R-1707) | this piece's. Each expression says what it left (`Left`), and `Conversion.convert` alone decides the cast to what is wanted. `castResult` and `needsCastTo` are gone |
+| the answer of a dispatch method's arm (rung U, `armResultIsCastToRange`) | this piece's `armAnswers`, the same `convert` |
+| a parameter of type `()`, an object's one parameter that is a tuple or `()` (rung V: R-1055, R-1706, R-1709, R-1710) | rung V's. It binds the parameters in the scope of the init method, for every kind of parameter list. The piece bound them later, and needed an edit of `probe/all-errors`' refusal of the fields for it. That edit is gone too |
+| the coercion of a union's value (rung U: R-1711) | this piece's `typecase`, with a clause for each member and no `asif` |
+| the numerals in the tuples of a join (rung T: R-1714, R-1546) | rung T's `meetingByPosition` and `tupleJoin`. The piece only refused such a union, or left out the cast |
+| `Flatten.parameters`, `Naming.isNumeralType`, `InstantiatingClassloader.pushParamsNotSelf` | rung N's readers of names, `Naming.descriptorTypes` and `CompiledName`, inside the piece's functions. `pushParamsNotSelf` is deleted, with its last caller |
+| the comment of `runArmInLine` | rung B's `BaseTask.compute`, by name |
+| `ArrowCoercionThunk`, `GenericMethodVoidParameterCompiled`, `ObjectTupleValueParameterCompiled`, `ObjectVoidValueParameterCompiled`, `VoidParameterReadCompiled` | run 1's, which hold every case of the piece's, and more. The `Link.test` of each goes |
+| `XXXNumeralTupleJoinAtTypeParameter` | deleted. Run 1's `NumeralTupleJoinAtTypeParameter` has its two cases |
+
+**What git does not show:**
+
+1. **`TreeCheck`'s exception for the `asif` of a union's coercion goes** (point 2 of section 8.2), since nothing writes that `asif` any more.
+2. **`Functionals.heldAt` goes** (`54de154455`). It wrote a type assumption around a tuple's value among the results of a join, so that `castResult` saw a type to cast. The code generator makes or converts a tuple at the type wanted now. The test of that commit, `TupleBranchesWiderBesideNumeral`, passes without it.
+3. **The two repairs of the converted pair stay out** (`20cec825e7` and `7e71643322`). They gave a pair whose elements convert one by one its elements' own types, since `TreeCheck` asked for that. It accepts a wider tuple type now (point 3 of section 8.2). With the repairs, the pair's node has the more exact type, but it lies below the type coerced to, a second conversion follows, and three places in the checker and the desugarer compute types for it. Without them, the node says the type coerced to and the pair is made at it once. The tree is simpler without them. The test `PairInPairCoercedCompiled` stays. It passes at `fc96368f8e` too.
+4. **The simplification that section 8.2 leaves open is done**: `castFor` and `castResult` are both gone.
+5. **One test of run 1 expects another message.** `XXXNumeralJoinAtOverloadedFunction` (R-1769) has a call that takes an `if` of two pairs of numerals. The compile says "Ambiguous coercion in call to function ofPair" in place of "Ambiguous call". The defect is the same one, and stays.
+
+The message changes with a rule of the piece that `main` does not have: **a join of pairs with numerals ranks as a coercion in the choice of a declaration** (`Functionals.numeralJoinInto`). Without the rule, `main` runs another declaration than walk. For `g(p: (ZZ64, ZZ64))` beside `g(x: Any)`, the call `g(if k = 1 then (1, 2) else (3, 4) end)` runs the first at `fc96368f8e`, compiled, and the second under walk and here. A case of `BranchesCoercedAtArgument` asserts it: "a pair of ZZ64s =/= any" at `fc96368f8e`.
+
+**The refusal "Can't convert a value of one of several numerals' own types yet"** (`CoercionDesugarer.desugarUnionCoercion`) is a guard now. Rung T gives every such numeral its default first. Seventeen shapes of a join of numerals or of pairs of them, through type parameters, closures, local functions and undeclared results, print what walk prints on both libraries, and none meets the refusal.
+
+**Beside `probe/facts-fields`** there is no conflict, and no edit was needed. That piece writes the headers of the classes, this one the bodies.
+
+### 8.11 Rows of `probe/place-and-form`, for the record's writer
+
+| Row | What to write |
+|---|---|
+| R-322 | closes. `AtomicBlockLaterArgument`, "Error trying to close method scope" at `fc96368f8e` |
+| R-526 | closes. `TryOperandRungE`, `VerifyError: Inconsistent stackmap frames` at `fc96368f8e` |
+| R-365, R-1562, R-1421 | closed by `probe/runtime-alone`. The piece's report closes them too: once is enough |
+| R-1055, R-1084, R-1542, R-1546, R-1706, R-1709, R-1710, R-1711, R-1714, R-1715, R-1719, R-1422, R-1707 | closed by run 1. The piece's reports speak of some of them as closed or open: run 1's word stands |
+| R-1769 | stays open. Its test expects the new message of point 5 |
+| R-559, R-1669, R-1472 | the corrections of `../place-and-form/REPORT.md`, section 6 |
+
+Of the draft rows of that section, these fail at `fc96368f8e`, compiled, and pass here:
+
+| Draft | Its test | At `fc96368f8e` |
+|---|---|---|
+| a call whose declared result is the empty type, as a function's value | `ClosureNeverReturnsCompiled` | `VerifyError: Bad type on operand stack` |
+| an assignment to a variable that an api exports is dropped | `AssignImportedUnreadCompiled` | "1 =/= 10" |
+| an overloaded function's name at the end of a branch, a clause or a `try` | `OverloadedFnValueInBranch` | "Unable to read serialized data for Intersection" |
+| the wrong declaration for a join of pairs, above | `BranchesCoercedAtArgument` | "a pair of ZZ64s =/= any" |
+
+`DispatchArmNarrowerResultCompiled`, `GenericMethodAtTwoNumerals`, `NumeralPairAtWiderType`, `ThrowTraitValueCompiled` and `TypecaseInTypecaseCoercedCompiled` pass at `fc96368f8e` too, by run 1 and the other pieces. They hold more cases of the same rows, so they stay as tests, and their drafts need no row.
+
+### 8.12 The runs of `probe/place-and-form`
+
+The whole list ran on the eight pieces, at the commit before the move onto `probe/facts-fields`. After the move the tree was built again, and the table says what ran again.
+
+| What | On the eight | On the nine |
+|---|---|---|
+| `ant compileAll`, both libraries | built | built, by `library-build.sh` over the older build's caches |
+| the class check of both | `new: none` | `new: none` |
+| `compiler_tests`: near tests and every expected failure with its link half, in one JVM | 1,057 files, 1,464 tests, one failure: the test of point 5 above, as run 1 wrote it. It passes as it is now | 1,058 files, `OK (1466 tests)`: nothing to promote |
+| `one_library_tests`: near tests and every expected failure, 198 files, in one JVM | `OK (458 tests)` | `OK (458 tests)` |
+| `library_tests` and `other_compiler_tests`: those with a native, an `import java` or a typecase | `OK (29 tests)`, `OK (21 tests)` | the same |
+| walk: the programs with natives | `OK (52 tests)` | the same |
+| unit tests of `compiler`, `codegen`, `runtimeSystem`, `scala_src`, `repository` and `nodes_util`, with `MethodSizeJUTest` and `JvmFlagsJUTest` | 61 classes, 285 tests | 62 classes, 293 tests |
+| the programs of `place-and-form/`, on both libraries | each prints PASS, but `DispatchAndGenerics` on the prelude, which has not all that it uses. At `fc96368f8e` `BlocksBesideTasks`, `EveryKindAtOtherTypes`, `NeverReturns` and, on the one library, `DispatchAndGenerics` die | the same output |
+| `class-plan/compare.sh libraries` | `NEW: 0` | not run |
+| the distance and the checker's count | total 0, no crash | not run |
+| byte oracle against a build of `fc96368f8e` | 129 jars of 339 differ, `FLIPS 52, caught 52`; the 24 atomic programs, the three quick checks and the two Mandelbrot programs pass on both sides | not run: the move had no conflict |
+
+Of the unit tests two classes do not pass in the run of all. `JvmFlagsJUTest` needs the flags that `ant testOnly` sets, and passes there, on the nine. `TopLevelEnvGenJUTest` fails, `FileNotFoundException`: `build.xml` leaves it out as broken.
+
+**The class files**, against `fc96368f8e`. In the prelude 36 of 588 differ, 76 methods, and 738,297 bytes become 728,749. In the one library 493 of 3,544 differ, 737 methods, and 6,171,991 bytes become 6,030,058. In all jars of the oracle's runs 1,484 pairs of classes differ. No class has a member more or less, or in another order. The kinds are those of section 7.8 on `probe/together`: casts gone that no verifier needs, values of `()` no longer made and dropped, a statement's value popped in each arm, the pedigree of an `atomic` block or a task in one `long` local, and dead code gone after an expression that never returns. In this tree only there are 304 small `Arrow⟦…⟧` interfaces, two second copies `…#2` of a function expression, and in five runs `FortressLibrary.IndexOutOfBounds⟦ZZ32⟧`. The verifier loads that last class, since rung U's cast of a thrown value to `FValue` is gone where its static type is an object. I sorted the differences by the instruction that comes or goes, and did not read the pairs one by one.
+
+**Not run:** a whole suite, a gate, and any timing.
