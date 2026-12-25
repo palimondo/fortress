@@ -72,16 +72,9 @@ public class MethodInstantiater extends MethodVisitor {
         return n.hasBrackets() && !n.atOperators() && n.isDescriptorClass();
     }
 
-    /* The class that holds a static member.  Where its name is a word, it is a component, which
-       a static parameter of the same name does not replace. */
-    private String staticOwner(String owner) {
-        String name = Naming.demangleFortressIdentifier(owner);
-        return CompiledName.read(name).kind() == CompiledName.Kind.WORD ? name : xlation.getTypeName(owner);
-    }
-
     public void visitFieldInsn(int opcode, String owner, String name, String orig_desc) {
         boolean isStatic = opcode == Opcodes.GETSTATIC || opcode == Opcodes.PUTSTATIC;
-        owner = isStatic ? staticOwner(owner) : xlation.getTypeName(owner);
+        owner = isStatic ? xlation.getStaticOwner(owner) : xlation.getTypeName(owner);
         name = xlation.getTypeName(name);
         String desc = xlation.getFieldDesc(orig_desc);
         if (name.equals(Naming.RTTI_SINGLETON) && isInstanceDescriptor(owner)) {
@@ -256,7 +249,7 @@ public class MethodInstantiater extends MethodVisitor {
                           "' ('"+name+"') seen, but op is not recognized.");
             }
         } else {
-            String new_owner = opcode == Opcodes.INVOKESTATIC ? staticOwner(owner) : xlation.getTypeName(owner);  // demangled.
+            String new_owner = opcode == Opcodes.INVOKESTATIC ? xlation.getStaticOwner(owner) : xlation.getTypeName(owner);  // demangled.
             if (opcode == Opcodes.INVOKEINTERFACE && !new_owner.equals(owner) ) {
                 CompiledName owner_name = CompiledName.read(new_owner);
                 if (owner_name.hasBrackets() && !owner_name.atOperators()) {

@@ -82,6 +82,12 @@ public class InstantiationMap  {
         return CompiledName.read(Naming.demangleFortressIdentifier(s)).textWith(argumentFor);
     }
 
+    /** The internal name of the class that holds a static member: a word is a component there, which no static parameter of its name replaces. */
+    public String getStaticOwner(String s) {
+        CompiledName n = CompiledName.read(Naming.demangleFortressIdentifier(s));
+        return n.kind() == CompiledName.Kind.WORD ? n.text() : n.textWith(argumentFor);
+    }
+
     /** A descriptor that holds its names as CompiledName reads them. */
     public String getUnmangledTypeDesc(String s) {
         if (s == null)

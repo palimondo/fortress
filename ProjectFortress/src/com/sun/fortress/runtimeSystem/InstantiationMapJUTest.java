@@ -44,4 +44,9 @@ public class InstantiationMapJUTest extends TestCase {
         assertEquals("()Lbat;", map.getMethodDesc("()LB;"));
     }
 
+    public void testStaticOwner() {
+        assertEquals("A", map.getStaticOwner("A"));
+        assertEquals("X$Y\u27e6ant\u27e7", map.getStaticOwner("X$Y\u27e6A\u27e7"));
+    }
+
 }
