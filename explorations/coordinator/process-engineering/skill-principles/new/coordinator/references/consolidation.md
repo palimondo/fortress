@@ -35,7 +35,7 @@ The workflows, under `explorations/coordinator/`, each with a `README.md`:
 
 Decide the open questions of the runs as any decision: only one that is the curator's goes in the review queue.
 
-Fable may judge the form of a pilot. It does not review entry by entry.
+Fable does not review entry by entry.
 
 ## The checks of a fact
 
