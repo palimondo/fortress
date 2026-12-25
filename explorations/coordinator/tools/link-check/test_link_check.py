@@ -55,6 +55,17 @@ class LinkCheck(unittest.TestCase):
             self.assertIn('right as it is: 1 abstract methods of a name with \u2659', out)
             self.assertIn('not checked: 1 uses of classes that the class loader makes', out)
 
+    def test_a_known_case_hides_no_other(self):
+        """One member that is not there, called by an expected failure (known.tsv, an-XXX-test) and by another class after it."""
+        with tempfile.TemporaryDirectory() as d:
+            self.made(d, 'BESIDE A KNOWN ONE')
+            code, out, err = report('-o', d + '/cases', d)
+            self.assertEqual((code, err), (0, ''))
+            self.assertIn('new: 1\n  NO METHOD: help of T$Helper, once\n      help(): void of T$Helper, in run of T\n', out)
+            self.assertIn('known: an-XXX-test once\n', out)
+            with open(d + '/cases', encoding='utf-8') as f:
+                self.assertEqual([('an-XXX-test', 'T$Helper.help()V in XXXT.run()V'), ('new', 'T$Helper.help()V in T.run()V')], [(l.split('\t')[0], l.rstrip('\n').split('\t')[3]) for l in f])
+
     def test_nothing_to_read_is_no_clean_result(self):
         with tempfile.TemporaryDirectory() as d:
             os.mkdir(d + '/bytecode_cache')

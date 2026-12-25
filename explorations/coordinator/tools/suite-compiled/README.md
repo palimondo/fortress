@@ -36,7 +36,7 @@ The step's log begins with these lines, then the judge's:
 
 The first three are not red by themselves: the judge's `FAIL` or `MISSING` line follows for the program where it is listed. After either of the last two the programs without a result are `MISSING`, which is red.
 
-`SUITE_JAVA_FLAGS` adds options to the compiling JVM, as `-Dsuite.limit=10` for a limit of 10 s, and `SUITE_KEEP=1` keeps the folder with the programs' jars and trees, `<work-dir>/<library>/root/ladder-caches/`.
+`SUITE_JAVA_FLAGS` adds options to the compiling JVM, as `-Dsuite.limit=10` for a limit of 10 s, and `SUITE_KEEP=1` keeps the folder with the programs' jars and trees, `<work-dir>/<library>/root/ladder-caches/`, as the gate does for its class check (`../class-check.py`), which takes the jars and deletes the rest.
 
 ## The microGPT compile
 
