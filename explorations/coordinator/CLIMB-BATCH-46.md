@@ -4,7 +4,7 @@
 
 ## 1. For the curator
 
-**Ten finished pieces go in, and nothing else.** The probe session built them, tried them and put them one on another. A first whole test of all ten has run before the start, and two readers have looked for what no test asks. They found nine faults in the pieces, which are mended. The batch looks at each piece once more, tests all together, and lands them.
+**Ten finished pieces go in, and nothing else.** The probe session built them, tried them and put them one on another. A first whole test of all ten has run before the start, and two readers have looked for what no test asks. They found eight faults that the pieces brought, six of them wrong answers without a word, and three older ones beside them. All of these are mended. The batch looks at each piece once more, tests all together, and lands them.
 
 **What a program sees**
 
@@ -70,7 +70,7 @@ What the rehearsal does not replace is the gate after the gather, since the skep
 
 | rung | why |
 |---|---|
-| **M**, which methods a class holds | a mistake there is silent: another method runs. Decision 7 is new, and this plan has found a wrong answer in it |
+| **M**, which methods a class holds | a mistake there is silent: another method runs. Decision 7 is new |
 | **C**, every cast and conversion | 541 lines in and 763 out of the code generator; it takes the place of four repairs of last night; its own report found three wrong forms on the way |
 
 Each of the two gets a **reader before the launch**, beside its skeptic in the run. The script has one skeptic for a rung, and a reader beforehand costs the same as a second one, and the mend is in before others build on it. The reader takes the diff and the report of that one piece, reads the source around it, and writes programs that the report does not have, on the build of all ten.
@@ -278,7 +278,7 @@ The pieces' own reports hold the design, the runs and the drafts for the record.
 
 **The patch.** The commit {commit E}, as `tmp/$SLUG/1-tests.patch` and `tmp/$SLUG/2-code.patch`. The report: explorations/perf-probes/entry/REPORT.md.
 
-**Checks left.** None beyond the patch's own tests on your build. @@What the build of this tree before the launch showed.@@
+**Checks left.** None beyond the patch's own tests on your build. This tree has been built before the launch, both libraries with it: the class check has nothing new, and the patch's tests and unit tests pass.
 
 **Where to look.** A call on a value whose type is a type parameter with a where clause: there the gate of climb batch 44b turned red, and this patch moves that code (`WhereVariableBoundReceiverCompiled`). A method that two imported traits hand down.
 
@@ -298,7 +298,7 @@ The pieces' own reports hold the design, the runs and the drafts for the record.
 
 **The patch.** The commit {commit J}, as `tmp/$SLUG/1-tests.patch` and `tmp/$SLUG/2-code.patch`. The report: explorations/perf-probes/tree-check/REPORT.md. It holds three repairs that climb batch 45's rungs U and T made necessary: explorations/perf-probes/together/REPORT.md, section 8.2, points 1 to 3. Each has its test. And one mend made before this run, in `scala_src/types/TypeAnalyzer.scala`: an intersection is a subtype of a union that lists it. Without it the walk stopped valid programs with a clause's name of two types; its test is `TypecaseNameOfTwoTypesInUnion`.
 
-**Checks left.** None beyond the patch's own tests on your build. @@What the build of this tree before the launch showed, with the four programs of climb batch 45 that rest on the three repairs: ResultAtSubtypeArrowReturned, TypecaseClauseCoercedCompiled, TupleBranchesWiderBesideNumeral, TupleBranchesWiderElement.@@
+**Checks left.** None beyond the patch's own tests on your build. This tree has been built before the launch, both libraries with it: the class check has nothing new, and the patch's tests pass, with `TreeCheckJUTest` and the four programs of climb batch 45 that rest on the three repairs, `ResultAtSubtypeArrowReturned`, `TypecaseClauseCoercedCompiled`, `TupleBranchesWiderBesideNumeral` and `TupleBranchesWiderElement`.
 
 **Where to look.** A good program that the walk stops, with the words 'A defect of the compiler'. Nodes that a desugaring writes: comprehensions, big operators, setters, coercions in a tuple in a function.
 
@@ -344,14 +344,14 @@ The pieces' own reports hold the design, the runs and the drafts for the record.
 
 **Two of the probe's decisions stay as the patch has them.** Decision 7: where two methods of a generic type become one at an instance, the more specific one as written runs. That is the answer to review-queue item 720, decided on 25 December 2026 by the coordinator, and the curator has been told. It rests on the team's paper of 2012, by which the choice between two declarations is made on them as written (`Papers/Welterweight/inference.tick`, lines 9 to 17), and on their type checker, which judges a type once, with its parameters open. It is settled for this run. Walk refuses such a program, so the difference gets a row (P-209), with `compiler_tests/MethodsMeetAtInstance`. Decision 8, its third case: a program's own method that has by chance the name of a library's hidden one still replaces it, on both paths. `tests/XXXUnexportedMethodName` and the report's draft 2 hold it, and the rung for it is on the list after this batch (item 721).
 
-**Six mends stand in the patch that the report does not have.** They were made before this run, each with a test that is red without it.
-- `MethodChainMeetsAtInstance`. Three methods of one type in a chain, written `find(x: Object)`, `find(x: T)`, `find(x: S)` in `object Shelf[\S extends T, T extends Object\]`: at `Shelf[\Apple, Object\]` the first two become one, and the one written first ran, where `find(x: T)` is the more specific one. `ClassPlan.atInstance` gives its flags in the order of the declarations now, and `CodeGenClassWriter` holds the methods that give way until the class ends and writes them in that order.
-- `GenericMethodBoundsInOneType`, two generic methods of one type that differ in a bound, and `GenericMethodInsideAnother`, `m[\X\](x: X)` beside `m[\E\](x: Box[\E\])`: a call ran the wider one. The choice compares the instances now, and not the static parameters place by place alone (`ClassPlan`, `View.takesMore`; P-45).
-- `DispatchOfFirstSupertrait`. A class wrote no dispatch where the class of its first supertrait has one that runs another declaration (`ClassPlan.answeredBy`).
-- `FunctionalMethodAtSwappedInstance`. A functional method inherited at an instance of its trait overflowed the stack beside the object's own. The repair is in the checker's `STypesUtil.makeSpecialArrowFromFunctionalMethod`. The landed code dies in the same way.
-- `GenericMethodBoundsBesideInherited`. Two generic methods whose bounds alone differ, beside an inherited third: a call ran a wider one (`OverloadSet`). The landed code does the same.
+**Mends stand in the patch that the report does not have.** They were made before this run, each with a test that is red without it. All lie in the two places where the plan judges: which of two declarations takes less, and whether the first supertrait's class answers already.
+- `MethodChainMeetsAtInstance`. Three methods of one type in a chain, written `find(x: Object)`, `find(x: T)`, `find(x: S)` in `object Shelf[\S extends T, T extends Object\]`: at `Shelf[\Apple, Object\]` the first two become one, and the one written first ran, where `find(x: T)` is the more specific one. `ClassPlan.atInstance` gives its flags in the order of the declarations now, and `CodeGenClassWriter` holds the methods that give way until the class ends and writes them in that order. The class loader keeps the first, as before.
+- `GenericMethodBoundsInOneType`, two generic methods of one type that differ in a bound, and `GenericMethodInsideAnother`, `m[\X\](x: X)` beside `m[\E\](x: Box[\E\])`: a call ran the wider one, in silence, where the landed code is right. The choice compares the instances now, and not the static parameters place by place alone (`ClassPlan.View.takesMore`; P-45).
+- `DispatchOfFirstSupertrait`. A class wrote no dispatch where the class of its first supertrait has one that runs another declaration, in silence too (`ClassPlan.answeredBy`, `passesOn`).
+- `GenericMethodBoundsBesideInherited`. Two generic methods whose bounds alone differ, beside an inherited third: a call ran a wider one. The landed code does the same. One dispatch template answers the finders of both sets now (`OverloadSet`).
+- `FunctionalMethodAtSwappedInstance`. A functional method inherited at an instance of its trait overflowed the stack beside the object's own. The landed code dies in the same way. The repair is in the checker, `STypesUtil.makeSpecialArrowFromFunctionalMethod`.
 
-Three expected failures came with them, each with its cause in the test: `XXXFunctionalMethodChainMeetsAtInstance`, `XXXUnexportedMethodBesideSupertrait`, `XXXOverrideBesideOwnNarrower`.
+Four expected failures came with them, each with its cause in the test: `XXXFunctionalMethodChainMeetsAtInstance`, `XXXUnexportedMethodBesideSupertrait`, `XXXOverrideBesideOwnNarrower` and `XXXUnexportedMethodBesideExported`.
 
 @@What the comparison of plans and the near tests of the one library showed on the stack with the mends.@@
 
@@ -363,7 +363,7 @@ Three expected failures came with them, each with its cause in the test: `XXXFun
 
 **Points to report.** A method that a class lost or gained and that is in no group of the report's table. A program that is refused anew. Each of the team's methods that goes, with the place where its idea lives on: the report's section "How far the switch is" has the list.
 
-**Rows.** Closes 1464, 1623, 1675, 1687, 1688, 1697, 724, 1106, 1230, 1244, 1354, 1729, 1740 and 1741. R-1695 stays open for one shape: a method that the api does not declare, beside one of its name that the api does, has no body in another component's object. `XXXUnexportedMethodBesideExported` holds it, and a narrower line of `known.tsv`; the other shapes of the row are repaired. R-1696 is E's. R-1086 loses the half where no arguments fit both; R-1724 is a refusal with a message now; R-1792 stays open with a new claim, refused at the compile with that message. Notes on 1257, 1264 and 1389. New rows: the report's drafts 2 and 3, and walk's refusal by decision 7. Nine entries of FACTS name a pass that is gone: F-338, F-378, F-400, F-436, F-455, F-490, F-561, F-563 and F-584. The lines of R-1623, R-1696 and R-1697 leave `known.tsv` with this patch, and R-1695's gets narrower. New rows for the defects that the landed code has too: closed at once, with `FunctionalMethodAtSwappedInstance` and with `GenericMethodBoundsBesideInherited`; open, with the three expected failures above.
+**Rows.** Closes 1464, 1623, 1675, 1687, 1688, 1697, 724, 1106, 1230, 1244, 1354, 1729, 1740 and 1741. R-1695 stays open for one shape: a method that the api does not declare, beside one of its name that the api does, has no body in another component's object. `XXXUnexportedMethodBesideExported` holds it, and a narrower line of `known.tsv`; the other shapes of the row are repaired. R-1696 is E's. R-1086 loses the half where no arguments fit both; R-1724 is a refusal with a message now; R-1792 stays open with a new claim, refused at the compile with that message. Notes on 1257, 1264 and 1389. New rows: the report's drafts 2 and 3, and walk's refusal by decision 7. Nine entries of FACTS name a pass that is gone: F-338, F-378, F-400, F-436, F-455, F-490, F-561, F-563 and F-584. The lines of R-1623, R-1696 and R-1697 leave `known.tsv` with this patch, and R-1695's gets narrower. New rows for the defects that the landed code has too: closed at once, with `FunctionalMethodAtSwappedInstance` and with `GenericMethodBoundsBesideInherited`; open, with three of the expected failures above: functional methods in a chain that meet at an instance overflow the stack (siblings R-1244, R-1389); of two methods that no api declares, a trait's and its subtrait's, an object of another component runs the wider (R-1695, R-1264); the checker refuses as ambiguous a call that an overridden method and the object's own narrower one take (R-1760, R-694). A note on R-1389: where the object repeats a generic method with a narrower `where` bound, the wrong body runs in silence.
 
 ### A. One evaluator of a call's arguments in place of five methods
 
@@ -501,7 +501,7 @@ By the curator's word all of this moves behind the ten. The order is mine: first
 11. When a numeral's conversion runs, after the curator's answer.
 12. The dead code: eight pieces may go, six are worth finishing (`origin/probe/dead-code`), with a dozen methods that the ten leave without a caller.
 13. R-1683, R-1685, R-1689, R-1693, R-1694 and R-1698.
-14. What the whole gate and the readers found and did not mend. `opr[_:TrivialOpenRange]` in the api of `ZeroIndexed`, one line of `Library/FortressLibrary.fsi`, which repairs the library's case of R-1695; a user's own such trait waits for R-1264. An arm with a `try` that doubles its code at each nesting. A function beside an imported constructor of its name, which stops the compiler. The elements of a returned tuple, which walk leaves as they are. A `case` in a clause of a `case`, refused, whose cause is that of C's mended typecase, in `CaseExprDesugarer`. The three expected failures of M. Each without a row gets one at the batch's record.
+14. What the whole gate and the readers found and did not mend. `opr[_:TrivialOpenRange]` in the api of `ZeroIndexed`, one line of `Library/FortressLibrary.fsi`, which repairs the library's case of R-1695; a user's own such trait waits for R-1264. An arm with a `try` that doubles its code at each nesting. A function beside an imported constructor of its name, which stops the compiler. The elements of a returned tuple, which walk leaves as they are. A `case` in a clause of a `case`, refused, whose cause is that of C's mended typecase, in `CaseExprDesugarer`. The three new rows of M's expected failures; for the first the mend is known, `BAlongTree.Instance` keeps the template's name too, on the hot path of each generic dispatch. Functional methods that meet at an instance and answer different types, `NoSuchMethodError`, seen in one program and not reduced. Each without a row gets one at the batch's record.
 
 **Then the unboxing** (`explorations/representation-design/00-rungs.md`), for which the ten are made.
 

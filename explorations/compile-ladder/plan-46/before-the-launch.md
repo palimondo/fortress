@@ -32,7 +32,18 @@ One whole gate, by one agent, in `/home/user/fortress-ten`, 10:38 to 12:33 UTC, 
 | names with types bound to an `if` of two unlike pairs stop the compile | the landed code | C, `fefdc0022d`, `TypedTupleBindingUnlikeBranches` |
 | a call whose argument is a join of pairs of numerals runs another declaration than on the landed code; a written pair, a `try` and a `typecase` of a value and a numeral run a declaration that only a coercion of the value reaches | C, and the landed code | C, `acab577157`, `JoinConvertedBesideWiderDeclaration` |
 
-@@The reader of M: its table, from its final report.@@
+**The reader of M,** on `wip/46-read-m`:
+
+| found | since | mended in |
+|---|---|---|
+| the chain of three methods that meet at an instance: the one written first runs. Without a chain too, for two parameters | M, in place of a `ClassFormatError` | M, `d0661ff937`, `MethodChainMeetsAtInstance` |
+| of two generic methods of one type that differ in a bound, the wide one runs, in silence | M | M, `434a18ac78`, `GenericMethodBoundsInOneType` |
+| an object's own declaration of a generic method does not run where its first supertrait's class has a dispatch for it, in silence; so too a narrower one of a type at an instance | M | M, `ebdf57ea28`, `DispatchOfFirstSupertrait` |
+| `m[\X\](x: X)` beside `m[\E\](x: Box[\E\])`: the first runs for a box, in silence | M | M, `ef323b6b6d`, `GenericMethodInsideAnother` |
+| two generic methods whose bounds alone differ, beside an inherited third: a wider one runs, in silence | the landed code | M, `d1c782cc72`, `GenericMethodBoundsBesideInherited` |
+| a functional method inherited at an instance of its trait overflows the stack beside the object's own | the landed code | M, `f07173e953`, `FunctionalMethodAtSwappedInstance` |
+| three more, not mended: expected failures | the landed code, but for the first, a `ClassFormatError` there | M, `4996ce3825` |
+
 
 @@The agents' transcripts, for the review.@@
 
