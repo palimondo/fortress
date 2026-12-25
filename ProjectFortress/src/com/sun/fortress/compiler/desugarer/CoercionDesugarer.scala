@@ -11,7 +11,8 @@
 
 package com.sun.fortress.compiler.desugarer
 
-import com.sun.fortress.exceptions.InterpreterBug.bug
+import com.sun.fortress.compiler.Types
+import com.sun.fortress.exceptions.CompilerError
 import com.sun.fortress.nodes._
 import com.sun.fortress.nodes_util.{ExprFactory => EF}
 import com.sun.fortress.nodes_util.{NodeFactory => NF}
@@ -186,42 +187,31 @@ class CoercionDesugarer extends Walker {
    * type of the union, there is a typecase clause that evaluates to either
    * the name (which is bound to the coerced expr) if that type is a subtype of
    * the target, or to a desugared coercion expression if that type coerces to
-   * the target:
-   *   `T.coerce(e)` where e: OR(A, B, C) is desugared to
-   *   `u = e; typecase u of
-   *      x: A => T.coerce(x)
-   *      x: B => T.coerce(x)
-   *      else => x: C = (u asif C); T.coerce(x)
-   *    end`.
-   * The last constituent is the else, since a value of the union that is of no
-   * other constituent is of that one. It alone has no typecase.
+   * the target. The clauses cover the union, so there is no else clause.
+   * A numeral's value holds its default type and not its own, so no clause
+   * could tell the values of a union of numerals' own types apart.
    */
   protected def desugarUnionCoercion(coercion: UnionCoercionInvocation, e: Expr): Expr = {
     val SUnionCoercionInvocation(SExprInfo(span, _, _), toType, _, fromTypes, fromCoercions) = coercion
     val parts = constituents(fromTypes, fromCoercions)
 
+    def holdsNumeralType(t: Type): Boolean = t match {
+      case STupleType(_, es, _, _) => es.exists(holdsNumeralType)
+      case _ => Types.isNumeralType(t)
+    }
+    if (parts.exists(p => holdsNumeralType(p._1)))
+      throw new CompilerError(span, "Can't convert a value of one of several numerals' own types yet: " + getType(e).get)
+
     // A fresh name for the bound variable.
     val boundVarName = naming.makeId
     def boundVar(t: Type) = EF.makeVarRef(span, Some(t), boundVarName)
 
-    // The bound variable at one constituent type: a subtype, so no coercion, or coerced.
-    val converted = parts.map {
-      case (t, None) => boundVar(t)
-      case (t, Some(c)) => desugarCoercion(copyCoercion(c, boundVar(t)))
+    // Create the clauses, one for each constituent type of the union: a subtype, so no coercion, or coerced.
+    val clauses = parts.map { case (t, c) =>
+      STypecaseClause(SSpanInfo(span), Some(boundVarName), t,
+                      EF.makeBlock(c.fold[Expr](boundVar(t))(c => desugarCoercion(copyCoercion(c, boundVar(t))))))
     }
-    val types = parts.map(_._1)
-    def last(x: Expr) =
-      TempVarDecl(boundVar(types.last), EF.makeAsIfExpr(span, true, Some(types.last), x, types.last)).
-        makeLocalVarDeclDo(span, converted.last)
-    if (parts.size == 1) return last(e)
-
-    // Create the clauses, one for each constituent type of the union but the last.
-    val clauses = (types.init, converted.init).zipped.map { (t, x) =>
-      STypecaseClause(SSpanInfo(span), Some(boundVarName), t, EF.makeBlock(x))
-    }
-    val union = EF.makeVarRef(span, Some(NF.makeUnionType(span, false, toJavaList(types))), naming.makeId)
-    TempVarDecl(union, e).makeLocalVarDeclDo(
-      span, STypecase(SExprInfo(span, true, Some(toType)), union, clauses, Some(EF.makeBlock(last(union)))))
+    STypecase(SExprInfo(span, true, Some(toType)), e, clauses, None)
   }
 
   /**
