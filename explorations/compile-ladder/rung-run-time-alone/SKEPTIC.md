@@ -53,7 +53,7 @@ A generic method's finder is named with its own parameters at their bounds, so w
 - **Do the tests say what the specification says?** Each case of `UnionAtInstance` and `UnionTypeValue` follows from the union of the arms' types and from the equality of a union with a named type; walk agrees on each.
 - **Is it complete?** After the two mends, but for R-1830, R-1831 and the two rows that the section leaves. The report names them.
 - **Is it the smallest change?** Yes. The two walks over a result's type are linear in the type and are made once for each candidate or call (P-212 is not reached).
-- **Is the record true?** The three citations of the specification and the history of `SignatureParser.java` are as cited. Corrected: the row NEW-R-4, the limits of F-NEW-R-3, R-559's fourth route. New: F-NEW-R-4.
+- **Is the record true?** The three citations of the specification and the history of `SignatureParser.java` are as cited. Corrected: the row NEW-R-4, the limits of F-672, R-559's fourth route. New: the sentence on a union's descriptor in F-672.
 - **The checker's count and time.** Nobody times in this batch. `OneLibraryComponents` passes after my last edit, so the checker still accepts the fourteen components.
 
 ## The runs, on the code of `3127634e5c`
