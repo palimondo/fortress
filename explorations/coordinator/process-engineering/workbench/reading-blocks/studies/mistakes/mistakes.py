@@ -72,8 +72,9 @@ def written(a, z):
             if x.startswith('#'):
                 on = x.strip('# ') in SECTIONS or not any(s in skill(first) for s in SECTIONS)
                 out += ['*%s*' % x.strip('# ')] * on
-            elif on and re.match(r' *(-|\d+\.) ', x) and not (x.rstrip().endswith(':') and len(x) < 60) and not re.match(r' *- its ', x):
-                out.append('- ' + cut(C.B.LINK.sub(']', re.split(r'(?<=[.:]) ', x.lstrip(' -0123456789.'))[0]), 130))
+            elif on and re.match(r' *(-|\d+\.) ', x) and not x.rstrip().endswith(':') and not re.match(r' *- its ', x):
+                L = re.split(r'(?<=[.:]) ', x.lstrip(' -0123456789.'))
+                out.append('- ' + cut(C.B.LINK.sub(']', ' '.join(L[:2] if L[0].endswith(':') else L[:1])), 130))
         known = {k.strip(' -') for k in re.split(r'(?<=[.:]) |\n', skill(first))}
     when = collections.OrderedDict()
     for h in reversed([x for x in git('log', '--first-parent', '--format=%H %cI', (first + '..' if first else '') + last, '--', PATH).split('\n') if x]):

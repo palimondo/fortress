@@ -465,7 +465,7 @@ def block(T, o, before=2, least=5, near=None, found=None, most=WHOLE, place=500,
     seen = set()
     for i, who, ts, words, q in T.places(o, place if full else 200)[:3 if his and full else 1]:
         kind = ' '.join(filter(None, [short(ts) if ts else '', bare(i), '(%s)' % (label(q) + (', on somebody\'s word' if q.get('ground') else '')) if q else '(work)' if who == 'work' else '']))
-        out.append('- faulted %s: %s' % (kind, words))
+        out.append('- faulted%s: %s' % (' ' * bool(kind) + kind, words))
         if full and who in ('coordinator', 'work') and bare(i) not in seen and T.hand(bare(i)):
             out.append('  in hand: ' + T.hand(bare(i), calls))
             seen.add(bare(i))

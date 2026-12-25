@@ -5,6 +5,8 @@ cut before an agent reads it.
   coverage.py KEY.json CUT...        [--misses]  each case that is not whole, with what is missing      [--ids]  the cases by state
   coverage.py KEY.json CUT... --steps            for cases that are episodes: of the messages of each, how many stand whole in the cut, how
                                                  many of them in the one file and in the one block that hold the most
+  coverage.py KEY.json --answers LINES.jsonl     how many of the cases the answers of a run name: a line names a case if it holds, in whatever
+                                                 field, an ID of its first role; "whole" if it holds one of each role
   KEY   a list of cases: {"case", "title", "from", "places": [{"role", "id", "words"}]}. The files of keys/ hold them; their first
         entry says where they come from. "words" are the words that show the case, as they stand in the message "id", all of its pieces
         where a \u2026 parts them; a place without words is a whole message or a piece of work
@@ -76,6 +78,15 @@ class Cut:
 
 
 TEXT = {t.id: t for t in B.texts()}
+READ = {n for n, part in enumerate(B.W.everything()[0]) if B.stored(os.environ.get('MARKS') or 'annotations', part, B.W.BACKUP + '/workbench') is not None}
+
+
+def known(case):
+    """Whether readers have marked the talk of a case: at least one place of each role, apart from the work, which has no text."""
+    roles = collections.defaultdict(list)
+    for p in case['places']:
+        roles[p['role']].append(p['id'] in TEXT and TEXT[p['id']].part in READ)
+    return all(any(L) for r, L in roles.items() if r != 'wrong')
 
 
 def judge(case, cut):
@@ -112,10 +123,31 @@ def steps(case, paths):
     return len(ids), len({i for L in in_file for i in L}), max(map(len, in_file)), max(in_block), [i for i in ids if not any(i in L for L in in_file)]
 
 
+def named(cases, path):
+    """{state: [case]} of a run's answers. A case with several messages of one role is named by any of them; one line alone has to do it."""
+    with open(path) as f:
+        lines = [set(re.findall(r'\b[0-9a-f]{8}\b', x)) for x in f if x.strip()]
+    out = collections.defaultdict(list)
+    for c in cases:
+        roles = collections.OrderedDict()
+        for p in c['places']:
+            roles.setdefault(p['role'], set()).add(p['id'][:8])
+        first = next(iter(roles.values())) if 'objected' not in roles else roles['objected']
+        mine = [x for x in lines if x & first]
+        out['whole' if any(all(x & r for r in roles.values()) for x in mine) else 'named' if mine else 'missing'].append(c['case'])
+    return out
+
+
 def main(key, *what):
     show, ids = '--misses' in what, '--ids' in what
+    every = [c for c in json.load(open(key)) if 'case' in c]
+    cases = [c for c in every if known(c)]
+    if len(cases) < len(every):
+        print('%d of %d cases lie in talk that no reader has marked yet' % (len(every) - len(cases), len(every)))
+    if '--answers' in what:
+        found = named(cases, what[what.index('--answers') + 1])
+        return print('%s: %d cases: %s%s' % (os.path.basename(key), len(cases), ', '.join('%s %d' % (k, len(found[k])) for k in ('whole', 'named', 'missing')), '; missing: ' + ' '.join(found['missing']) if show and found['missing'] else ''))
     cut = Cut([x for x in what if not x.startswith('--')])
-    cases = [c for c in json.load(open(key)) if 'case' in c]
     if '--steps' in what:
         for c in cases:
             n, some, one, block, gone = steps(c, [x for x in what if not x.startswith('--')])

@@ -12,7 +12,9 @@ line for each message, so whatever was agreed in the days of a share is in it. A
 
 The cases. LINES has a line for each departure that breaks something: {"id": its message, "breaks": [the messages where that was agreed]}.
 What hangs together by one agreement is a case: the words that were agreed, whole, with what they answered; what the coordinator then promised
-and launched on the matter, with the passages of the briefs; the commits, the cuts of the context; the departures, whole.
+and launched on the matter, with the passages of the briefs; the commits, the cuts of the context; the departures, whole. --held N adds N
+agreements in the same form, spread over the time, to which a worker was launched and no departure was put. Without them nobody can say what the
+broken ones have that others lack.
 """
 import collections
 import functools
@@ -50,6 +52,7 @@ CASES = '''# What was agreed and what became of it (share %(n)d of %(of)d)
 - Lines with a dot: what the coordinator promised, settled or called finished on the same matter in between, and where its context was cut.
 - **worker**: a session launched in between whose brief shares the most words with the matter. "Told" are the passages of its brief nearest to the matter, "gave back" those of its report; a short brief stands whole. "Quotes the curator": six words in a row of theirs stand in the brief. A copy is a clone of the coordinator that has the whole talk in hand.
 - **commit**: the commits nearest in words.
+- A case without a departure stands there for comparison: work followed, and nobody found a fault. That doesn't prove that there is none.
 - **Departures** are numbered in bold: what was faulted, with the state at that moment, the curator's words, the admission, and what followed.
 '''
 
@@ -154,11 +157,20 @@ def cases(T, o):
             groups[top(L[0])][0].update(L)
             groups[top(L[0])][1].append(d)
     COMMITS = [(h, t, x, {w for w, _, _ in C.B.words_of(x[:500])}) for h, t, x in C.Q.commits()]
+    # agreements with work and without a departure, to hold the others against: a yes, a wish or a rule after which a brief on the same words was written
+    taken, some = {i for a, _ in groups.values() for i in a}, []
+    for i in dict.fromkeys(bare(p['id']) for p in T.points if T.his(p) and T.holds(p) in ('yes', 'wish', 'rule')) if int(o['held']) else ():
+        if i not in taken:
+            t, words = M.text[i].ts, frozenset().union(*[T.basis(p['id']) for p in M.by[i] if T.holds(p) in ('yes', 'wish', 'rule')])
+            if any(0 <= T.since(t, w['start']) < 3600 and T.over(work.bag(w['agentId']), words) >= 22 for w in work.all):
+                some.append(i)
+    step = max(1, len(some) / max(1, int(o['held'])))
+    held = [({some[int(k * step)]}, []) for k in range(min(len(some), int(o['held'])))]
     blocks = []
-    for agreed, gone in groups.values():
+    for agreed, gone in [*groups.values(), *held]:
         A, D = sorted(agreed, key=lambda i: M.text[i].ts), sorted(gone, key=lambda i: M.text[i].ts)
-        first, last, ev = M.text[A[0]].ts, M.text[D[-1]].ts, []
-        near = [p for i in D for p in O[i].points]
+        first, last, ev = M.text[A[0]].ts, M.text[D[-1]].ts if D else W.lenses.iso(W.seconds(M.text[A[0]].ts) + 2 * 86400), []
+        near = [p for i in D for p in O[i].points] or [p for i in A for p in M.by[i] if T.holds(p)]
         about = frozenset().union(*[T.basis(p['id']) for i in A for p in M.by[i]], *[T.bag(p['id']) for p in near])
         topics = {T.topic(p) for p in near} | {T.topic(p) for i in A for p in M.by[i]}
         core = frozenset(w for w in about if sum(w in T.basis(p['id']) for i in A for p in M.by[i])) & frozenset().union(*[T.bag(p['id']) | T.basis(p['id']) for p in near]) or about
@@ -191,17 +203,17 @@ def cases(T, o):
             del ev[k]
         name = collections.Counter(T.topic(p) for p in near).most_common(1)[0][0]
         span = T.since(first, last)
-        blocks.append((name, first, '%s\n\n%s to %s, %s from the first to the last; %d agreed, %d departures.\n\n' % (T.clean(name[-1]), stamp(first), stamp(last), C.ago(span), len(A), len(D)) + '\n\n'.join(x[1] for x in ev), D))
+        blocks.append((name, first, '%s\n\n%s to %s, %s from the first to the last; %d agreed, %d departures.\n\n' % (T.clean(name[-1]), stamp(first), stamp(last), C.ago(span), len(A), len(D)) + '\n\n'.join(x[1] for x in ev) + ('' if D else '\n\nNo departure from this was put to it; what stands here ends two days later.'), D))
     # cases on one wide topic stand together, so that one share sees what comes back
     order = collections.Counter(b[0][0] for b in blocks)
     blocks.sort(key=lambda b: (-order[b[0][0]], b[0][0], b[1]))
     parts = C.shares([(b[1], '## %d. ' % n + b[2], b) for n, b in enumerate(blocks, 1)], int(o['share']) - 5000)
     texts = [CASES % dict(n=n, of=len(parts)) + '\n' + C.together(some) + '\n' for n, some in enumerate(parts, 1)]
-    C.lay(o['out'], 'cases', texts, dict(cases=len(blocks), departures=sum(len(b[3]) for b in blocks), shares=[dict(share=n, cases=[b[2][3] for b in some]) for n, some in enumerate(parts, 1)]))
+    C.lay(o['out'], 'cases', texts, dict(cases=len(groups), held=len(held), departures=sum(len(b[3]) for b in blocks), shares=[dict(share=n, cases=[b[2][3] for b in some]) for n, some in enumerate(parts, 1)]))
 
 
 def main(*argv):
-    o = C.options(list(argv), out='', share='240000', briefs='', answers='', to=None, **{'from': None})
+    o = C.options(list(argv), out='', share='240000', briefs='', answers='', held='0', to=None, **{'from': None})
     if not o['out']:
         sys.exit(__doc__)
     T = C.Talk(o['from'], o['to'])
