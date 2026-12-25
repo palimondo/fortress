@@ -14,6 +14,7 @@ package com.sun.fortress.compiler.index;
 import com.sun.fortress.compiler.typechecker.StaticTypeReplacer;
 import com.sun.fortress.nodes.*;
 import com.sun.fortress.nodes_util.Modifiers;
+import com.sun.fortress.nodes_util.NodeFactory;
 import com.sun.fortress.nodes_util.NodeUtil;
 import edu.rice.cs.plt.lambda.SimpleBox;
 import edu.rice.cs.plt.lambda.Thunk;
@@ -25,8 +26,8 @@ import java.util.List;
 public class FieldGetterMethod extends FieldGetterOrSetterMethod {
 
     /** Create an implicit getter from a variable binding. */
-    public FieldGetterMethod(Binding b, TraitObjectDecl traitDecl) {
-        super(b, traitDecl);
+    public FieldGetterMethod(Binding b, TraitObjectDecl traitDecl, Option<APIName> declaringApi) {
+        super(b, traitDecl, declaringApi);
 
         // If the Binding has a declared type, use it for the thunk.
         Option<TypeOrPattern> tp = _ast.getIdType();
@@ -35,8 +36,8 @@ public class FieldGetterMethod extends FieldGetterOrSetterMethod {
     }
     
     /** Create an explicit getter from a function. */
-    public FieldGetterMethod(FnDecl f, TraitObjectDecl traitDecl) {
-        super(f, makeBinding(f), traitDecl);
+    public FieldGetterMethod(FnDecl f, TraitObjectDecl traitDecl, Option<APIName> declaringApi) {
+        super(f, makeBinding(f), traitDecl, declaringApi);
 
         // If the FnDecl has a declared return type, use it for the thunk.
         if (NodeUtil.getReturnType(f).isSome())
@@ -48,6 +49,11 @@ public class FieldGetterMethod extends FieldGetterOrSetterMethod {
      */
     private FieldGetterMethod(FieldGetterMethod that, List<StaticParam> params, StaticTypeReplacer visitor) {
         super(that, params, visitor);
+    }
+
+    @Override
+    protected Id implicitUnambiguousName() {
+        return NodeFactory.getterUnambiguousName(_ast);
     }
 
     /** Make a Binding for this getter from the given function. */

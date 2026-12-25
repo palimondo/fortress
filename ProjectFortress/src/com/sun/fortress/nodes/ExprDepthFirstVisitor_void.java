@@ -1853,7 +1853,7 @@ public class ExprDepthFirstVisitor_void extends ExprVisitorRunnable1 {
         recurOnExprInfo(that.getInfo());
         recur(that.getObj());
         recurOnId(that.getField());
-        recurOnOptionOfType(that.getOverloadingType());
+        recurOnOptionOfOverloading(that.getOverloading());
         forFieldRefOnly(that);
     }
 
@@ -1986,8 +1986,7 @@ public class ExprDepthFirstVisitor_void extends ExprVisitorRunnable1 {
         recurOnIdOrOp(that.getMethod());
         recurOnListOfStaticArg(that.getStaticArgs());
         recur(that.getArg());
-        recurOnOptionOfType(that.getOverloadingType());
-        recurOnOptionOfType(that.getOverloadingSchema());
+        recurOnOptionOfOverloading(that.getOverloading());
         forMethodInvocationOnly(that);
     }
 
@@ -2348,7 +2347,7 @@ public class ExprDepthFirstVisitor_void extends ExprVisitorRunnable1 {
         for_SyntaxTransformationFieldRefDoFirst(that);
         recur(that.getObj());
         recurOnId(that.getField());
-        recurOnOptionOfType(that.getOverloadingType());
+        recurOnOptionOfOverloading(that.getOverloading());
         recurOnExprInfo(that.getInfo());
         for_SyntaxTransformationFieldRefOnly(that);
     }
@@ -2502,8 +2501,7 @@ public class ExprDepthFirstVisitor_void extends ExprVisitorRunnable1 {
         recurOnIdOrOp(that.getMethod());
         recurOnListOfStaticArg(that.getStaticArgs());
         recur(that.getArg());
-        recurOnOptionOfType(that.getOverloadingType());
-        recurOnOptionOfType(that.getOverloadingSchema());
+        recurOnOptionOfOverloading(that.getOverloading());
         recurOnExprInfo(that.getInfo());
         for_SyntaxTransformationMethodInvocationOnly(that);
     }
@@ -3294,8 +3292,11 @@ public class ExprDepthFirstVisitor_void extends ExprVisitorRunnable1 {
         if (!that.isNone()) recurOnOp(that.unwrap());
     }
 
-    public void recurOnOptionOfType(Option<Type> that) {
-        if (!that.isNone()) recurOnType(that.unwrap());
+    public void recurOnOverloading(Overloading that) {
+    }
+
+    public void recurOnOptionOfOverloading(Option<Overloading> that) {
+        if (!that.isNone()) recurOnOverloading(that.unwrap());
     }
 
     public void recurOnIdOrOp(IdOrOp that) {
@@ -3307,13 +3308,14 @@ public class ExprDepthFirstVisitor_void extends ExprVisitorRunnable1 {
         }
     }
 
-    public void recurOnOverloading(Overloading that) {
-    }
-
     public void recurOnListOfOverloading(List<Overloading> that) {
         for (Overloading elt : that) {
             recurOnOverloading(elt);
         }
+    }
+
+    public void recurOnOptionOfType(Option<Type> that) {
+        if (!that.isNone()) recurOnType(that.unwrap());
     }
 
     public void recurOnLink(Link that) {

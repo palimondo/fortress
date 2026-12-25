@@ -446,6 +446,21 @@ public class NodeFactory {
     }
 
     /**
+     * The unambiguous name of the getter that a field declares: the name that a declaration
+     * with the field's span gets.
+     */
+    public static Id getterUnambiguousName(Binding field) {
+        Span span = NodeUtil.getSpan(field);
+        return makeId(span, uaName("FN", span));
+    }
+
+    /** The unambiguous name of the setter that a field declares: the getter's, marked as an assignment. */
+    public static Id setterUnambiguousName(Binding field) {
+        Span span = NodeUtil.getSpan(field);
+        return makeId(span, uaName("FN", span) + ":=");
+    }
+
+    /**
      * @param span
      * @return
      */

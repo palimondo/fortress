@@ -52,8 +52,6 @@ import com.sun.fortress.nodes.BoolUnaryOp;
 import com.sun.fortress.nodes.BottomType;
 import com.sun.fortress.nodes.DimArg;
 import com.sun.fortress.nodes.Fixity;
-import com.sun.fortress.nodes.FnDecl;
-import com.sun.fortress.nodes.FnHeader;
 import com.sun.fortress.nodes.FunctionalRef;
 import com.sun.fortress.nodes.Id;
 import com.sun.fortress.nodes.IdOrOp;
@@ -1089,26 +1087,40 @@ public class NamingCzar {
         return packageAndClassName + "$" + t;
     }
 
-    // CodeGen.generateHigherOrderCall
-    public static String jvmSignatureFor(ArrowType arrow, APIName ifNone) {
-        return jvmSignatureFor(arrow.getDomain(), arrow.getRange(), ifNone);
+    /**
+     * The descriptors of the JVM parameters that take an argument of the type domain, as a
+     * method takes them (Flatten.Role.PARAMETERS): none for (), a tuple's elements, one each,
+     * the array of a varargs part last; else the one of the type.
+     */
+    public static List<String> jvmParameters(com.sun.fortress.nodes.Type domain, APIName ifNone) {
+        if (NodeUtil.isVoidType(domain)) return Collections.<String>emptyList();
+        if (domain instanceof TupleType && ((TupleType) domain).getVarargs().isSome())
+            domain = varargsDomainAsArray((TupleType) domain);
+        if (!(domain instanceof TupleType))
+            return Collections.singletonList(jvmTypeDesc(domain, ifNone, Flatten.Role.ELEMENT));
+        List<String> result = new ArrayList<String>();
+        for (String e : Flatten.tupleElements(jvmTypeDesc(domain, ifNone, Flatten.Role.CLASS)))
+            result.add(Naming.internalToDesc(e));
+        return result;
     }
 
-    // Codegen, several methods
+    /**
+     * The signature of a method that takes domain and answers range, where no declaration gives
+     * it: a declaration's is its entry's (com.sun.fortress.compiler.codegen.Entry).
+     */
     public static String jvmSignatureFor(com.sun.fortress.nodes.Type domain,
                                          com.sun.fortress.nodes.Type range,
                                          APIName ifNone) {
-        return jvmSignatureFor(domain, jvmTypeDesc(range, ifNone, Flatten.Role.RESULT), ifNone);
+        return jvmSignatureFor(domain, jvmTypeDesc(range, ifNone, Flatten.Role.RESULT), -1, null, ifNone);
     }
 
-    //
-    private static String jvmSignatureFor(com.sun.fortress.nodes.Type domain,
-            String rangeDesc,
-            APIName ifNone) {
-        // Changing this to do the tuple thing, seems to break "run".  Why?
-        return Naming.makeMethodDesc(
-                NodeUtil.isVoidType(domain) ? "" : jvmTypeDesc(domain, ifNone, Flatten.Role.PARAMETERS),
-                        rangeDesc);
+    /** The same, with one more parameter, of the type spliceType, at the place spliceAt, where that is not negative. */
+    public static String jvmSignatureFor(com.sun.fortress.nodes.Type domain,
+            String rangeDesc, int spliceAt, com.sun.fortress.nodes.Type spliceType, APIName ifNone) {
+        List<String> parameters = new ArrayList<String>(jvmParameters(domain, ifNone));
+        if (spliceAt >= 0)
+            parameters.add(spliceAt, jvmTypeDesc(spliceType, ifNone, Flatten.Role.ELEMENT));
+        return Naming.makeMethodDesc(String.join("", parameters), rangeDesc);
     }
 
     /*
@@ -1145,45 +1157,9 @@ public class NamingCzar {
         return NodeUtil.optTypeOrPatternToType(p.getIdType()).unwrap();
     }
 
-    // CodeGen, several methods
-    public static String jvmSignatureFor(List<com.sun.fortress.nodes.Param> domain,
-            String rangeDesc, APIName ifNone) {
-        // This special case handles single void argument type properly.
-        if (domain.size() == 1)
-            return jvmSignatureFor(paramType(domain.get(0)), rangeDesc, ifNone);
-        String args = "";
-        StringBuilder buf = new StringBuilder();
-        for (Param p : domain) {
-            buf.append(jvmTypeDesc(paramType(p), ifNone, Flatten.Role.ELEMENT));
-        }
-        args = buf.toString();
-        return Naming.makeMethodDesc(args, rangeDesc);
-    }
-
-    /**
-     * Ultimately used for overloaded methods with self parameters in their list.
-     * @param domain
-     * @param self_index_to_skip
-     * @param rangeDesc
-     * @param ifNone
-     * @return
-     */
-    public static String jvmSignatureFor(List<com.sun.fortress.nodes.Param> domain,
-            int self_index_to_skip,
-            String rangeDesc, APIName ifNone) {
-        // This special case handles single void argument type properly.
-        if (domain.size() == 1)
-            return jvmSignatureFor(paramType(domain.get(0)), rangeDesc, ifNone);
-        String args = "";
-        StringBuilder buf = new StringBuilder();
-        int i = 0;
-        for (Param p : domain) {
-            if (i != self_index_to_skip)
-                buf.append(jvmTypeDesc(paramType(p), ifNone, Flatten.Role.ELEMENT));
-            i++;
-        }
-        args = buf.toString();
-        return Naming.makeMethodDesc(args, rangeDesc);
+    /* The dispatch method of a set and the forwarders to its members (CodeGen.forwardToMember). */
+    public static String jvmSignatureFor(Functional f, APIName ifNone) {
+        return jvmSignatureFor(NodeUtil.getParamType(f.parameters(), f.getSpan()), f.getReturnType().unwrap(), ifNone);
     }
 
     public static String jvmSignatureForNObjects(int n,
@@ -1196,68 +1172,6 @@ public class NamingCzar {
         }
         args = buf.toString();
         return Naming.makeMethodDesc(args, rangeDesc);
-    }
-
-    // CodeGen.forFnDecl
-    public static String jvmSignatureFor(com.sun.fortress.nodes.Type domain,
-            String rangeDesc, int spliceAt, com.sun.fortress.nodes.Type spliceType, APIName ifNone) {
-        String args = "";
-        if (spliceAt == 0)
-            args += jvmTypeDesc(spliceType, ifNone, Flatten.Role.ELEMENT);
-
-        if (domain instanceof TupleType && ((TupleType) domain).getVarargs().isSome())
-            domain = varargsDomainAsArray((TupleType) domain);
-        if (domain instanceof com.sun.fortress.nodes.TupleType) {
-            /* The domain's types are the parameters: each element of the boxed tuple of them,
-               one JVM parameter each, as PARAMETERS spread it. */
-            List<String> elements = NodeUtil.isVoidType(domain) ? Collections.<String>emptyList() :
-                Flatten.tupleElements(jvmTypeDesc(domain, ifNone, Flatten.Role.CLASS));
-            int i = 0;
-            StringBuilder buf = new StringBuilder();
-            buf.append(args);
-            for (String e : elements) {
-                buf.append(Naming.internalToDesc(e));
-                i++;
-                if (spliceAt == i)
-                    buf.append(jvmTypeDesc(spliceType, ifNone, Flatten.Role.ELEMENT));
-            }
-            args = buf.toString();
-        } else {
-            if (spliceAt < 0)
-                return jvmSignatureFor(domain, rangeDesc, ifNone);
-            else {
-                args += jvmTypeDesc(domain, ifNone, Flatten.Role.ELEMENT);
-                if (spliceAt == 1)
-                    args += jvmTypeDesc(spliceType, ifNone, Flatten.Role.ELEMENT);
-            }
-        }
-
-        return Naming.makeMethodDesc(args, rangeDesc);
-    }
-
-    private static String jvmSignatureFor(List<com.sun.fortress.nodes.Param> domain,
-            com.sun.fortress.nodes.Type range,
-            APIName ifNone) {
-        return jvmSignatureFor(domain, jvmTypeDesc(range, ifNone, Flatten.Role.RESULT), ifNone);
-    }
-
-    // OverloadSet.jvmSignatureFor
-    public static String jvmSignatureFor(Functional f, APIName ifNone) {
-        com.sun.fortress.nodes.Type range = f.getReturnType().unwrap();
-        return jvmSignatureFor(f.parameters(), range, ifNone);
-    }
-
-    // OverloadSet.jvmSignatureFor (method case, no AP
-    public static String jvmSignatureFor(Functional f, int self_index_to_skip, APIName ifNone) {
-        com.sun.fortress.nodes.Type range = f.getReturnType().unwrap();
-        return jvmSignatureFor(f.parameters(), self_index_to_skip, jvmTypeDesc(range, ifNone, Flatten.Role.RESULT), ifNone);
-    }
-
-    // Codegen.dumpSigs
-    public static String jvmSignatureFor(FnDecl f, APIName ifNone) {
-        FnHeader h = f.getHeader();
-        // needs to box tuple results
-        return jvmSignatureFor(h.getParams(), h.getReturnType().unwrap(), ifNone);
     }
 
     /**
