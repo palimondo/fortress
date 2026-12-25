@@ -289,3 +289,8 @@
 {"id": "ced2d383-4261", "file": "/tmp/claude-0/s/942566632896/scratchpad/docs-compact/for", "how": "read", "part": "1-14"}
 {"id": "ced2d383-4261", "file": "/tmp/claude-0/s/942566632896/scratchpad/docs-compact/the", "how": "read", "part": "1-14"}
 {"id": "ced2d383-4261", "file": "/tmp/claude-0/s/942566632896/scratchpad/docs-compact/reasons", "how": "read", "part": "1-14"}
+{"id": "4b3b8eb0-eb04", "file": ".claude/skills/coordinator/SKILL.md", "tree": "fortress-principles", "how": "searched", "part": "155-155", "words": "interrupt kills\\|An interrupt"}
+{"id": "4b3b8eb0-eb04", "file": ".claude/skills/coordinator/SKILL.md", "tree": "fortress-principles", "how": "read", "part": "part"}
+{"id": "4b3b8eb0-eb04", "file": ".claude/skills/coordinator/SKILL.md", "tree": "fortress-principles", "how": "read", "part": "part, filtered"}
+{"id": "4b3b8eb0-eb04", "file": "/tmp/claude-0/s/942566632896/scratchpad/skill-principles/SKILL-new.md", "how": "read", "part": "part, filtered"}
+{"id": "1c97b2d4-e6fd", "file": "/tmp/claude-0/s/942566632896/scratchpad/skill-principles/dry/subjects/*/log.tsv", "how": "read", "part": "last 2"}
