@@ -1,4 +1,4 @@
-{"lens": "files", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-3bf7b1a0-5b21", "on": {"conversation": "open"}, "by": "lenses.py@37bb628586", "made": "2026-12-24T22:29Z"}
+{"lens": "files", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-3bf7b1a0-5b21", "on": {"conversation": "02122da686bf"}, "by": "lenses.py@db5110c7c5", "made": "2026-12-25T00:26Z"}
 {"id": "4f5154d4-b378", "timestamp": "2026-12-24T22:28:31.041Z", "file": ".claude/skills/anthropic-skills:skill-creator/SKILL.md", "how": "given"}
 {"id": "4f5154d4-b378", "timestamp": "2026-12-24T22:28:31.041Z", "file": ".claude/skills/coordinator/SKILL.md", "version": "02919127af00", "how": "given", "part": "part"}
 {"id": "4f5154d4-b378", "timestamp": "2026-12-24T22:28:31.041Z", "file": ".claude/skills/fortress-repo/SKILL.md", "version": "5300dfc46bf7", "how": "given"}
