@@ -926,6 +926,18 @@ object SNamedType {
    def unapply(node:com.sun.fortress.nodes.NamedType) = 
       Some((scalaify(node.getInfo()).asInstanceOf[com.sun.fortress.nodes.TypeInfo], scalaify(node.getName()).asInstanceOf[com.sun.fortress.nodes.Id]))
 }
+object SNativeHelper {
+   def unapply(node:com.sun.fortress.nodes.NativeHelper) = 
+      Some((scalaify(node.getInfo()).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], scalaify(node.getJavaClass()).asInstanceOf[String], scalaify(node.getMethod()).asInstanceOf[String], scalaify(node.getDescriptor()).asInstanceOf[String], scalaify(node.getDomain()).asInstanceOf[List[com.sun.fortress.nodes.Type]], scalaify(node.getRange()).asInstanceOf[com.sun.fortress.nodes.Type]))
+   def apply(getInfo:com.sun.fortress.nodes.ASTNodeInfo, getJavaClass:String, getMethod:String, getDescriptor:String, getDomain:List[com.sun.fortress.nodes.Type], getRange:com.sun.fortress.nodes.Type) = 
+      new com.sun.fortress.nodes.NativeHelper(javaify(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], javaify(getJavaClass).asInstanceOf[String], javaify(getMethod).asInstanceOf[String], javaify(getDescriptor).asInstanceOf[String], javaify(getDomain).asInstanceOf[_root_.java.util.List[com.sun.fortress.nodes.Type]], javaify(getRange).asInstanceOf[com.sun.fortress.nodes.Type])
+}
+object SNativeOperation {
+   def unapply(node:com.sun.fortress.nodes.NativeOperation) = 
+      Some((scalaify(node.getInfo()).asInstanceOf[com.sun.fortress.nodes.ExprInfo], scalaify(node.getText()).asInstanceOf[String], scalaify(node.getArgs()).asInstanceOf[List[com.sun.fortress.nodes.Expr]], scalaify(node.getHelper()).asInstanceOf[Option[com.sun.fortress.nodes.NativeHelper]]))
+   def apply(getInfo:com.sun.fortress.nodes.ExprInfo, getText:String, getArgs:List[com.sun.fortress.nodes.Expr], getHelper:Option[com.sun.fortress.nodes.NativeHelper]) = 
+      new com.sun.fortress.nodes.NativeOperation(javaify(getInfo).asInstanceOf[com.sun.fortress.nodes.ExprInfo], javaify(getText).asInstanceOf[String], javaify(getArgs).asInstanceOf[_root_.java.util.List[com.sun.fortress.nodes.Expr]], javaify(getHelper).asInstanceOf[edu.rice.cs.plt.tuple.Option[com.sun.fortress.nodes.NativeHelper]])
+}
 object SNestedPattern {
    def unapply(node:com.sun.fortress.nodes.NestedPattern) = 
       Some((scalaify(node.getInfo()).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], scalaify(node.getField()).asInstanceOf[Option[com.sun.fortress.nodes.Id]], scalaify(node.getBinderName()).asInstanceOf[Option[com.sun.fortress.nodes.Id]], scalaify(node.getPat()).asInstanceOf[com.sun.fortress.nodes.Pattern]))
@@ -1709,17 +1721,19 @@ trait Walker {
              SNonterminalParameter(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(getName).asInstanceOf[com.sun.fortress.nodes.Id], walk(getParamType).asInstanceOf[com.sun.fortress.nodes.BaseType])
          case SNonterminalHeader(getInfo, getMods, getName, getParams, getStaticParams, getParamType, getWhereClause) =>
              SNonterminalHeader(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(getMods).asInstanceOf[com.sun.fortress.nodes_util.Modifiers], walk(getName).asInstanceOf[com.sun.fortress.nodes.Id], walk(getParams).asInstanceOf[List[com.sun.fortress.nodes.NonterminalParameter]], walk(getStaticParams).asInstanceOf[List[com.sun.fortress.nodes.StaticParam]], walk(getParamType).asInstanceOf[Option[com.sun.fortress.nodes.Type]], walk(getWhereClause).asInstanceOf[Option[com.sun.fortress.nodes.WhereClause]])
+         case SNativeHelper(getInfo, getJavaClass, getMethod, getDescriptor, getDomain, getRange) =>
+             SNativeHelper(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(getJavaClass).asInstanceOf[String], walk(getMethod).asInstanceOf[String], walk(getDescriptor).asInstanceOf[String], walk(getDomain).asInstanceOf[List[com.sun.fortress.nodes.Type]], walk(getRange).asInstanceOf[com.sun.fortress.nodes.Type])
          case SOverloading(getInfo, getUnambiguousName, getOriginalName, getType, getSchema) =>
              SOverloading(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(getUnambiguousName).asInstanceOf[com.sun.fortress.nodes.IdOrOp], walk(getOriginalName).asInstanceOf[com.sun.fortress.nodes.IdOrOp], walk(getType).asInstanceOf[Option[com.sun.fortress.nodes.ArrowType]], walk(getSchema).asInstanceOf[Option[com.sun.fortress.nodes.ArrowType]])
          case SSubscriptingMI(getInfo, getOp, getExprs, getStaticArgs) =>
              SSubscriptingMI(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(getOp).asInstanceOf[com.sun.fortress.nodes.Op], walk(getExprs).asInstanceOf[List[com.sun.fortress.nodes.Expr]], walk(getStaticArgs).asInstanceOf[List[com.sun.fortress.nodes.StaticArg]])
-         case SExponentiationMI(getInfo, getOp, getExpr) =>
-             SExponentiationMI(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(getOp).asInstanceOf[com.sun.fortress.nodes.FunctionalRef], walk(getExpr).asInstanceOf[Option[com.sun.fortress.nodes.Expr]])
          case _ => walkCases2(node)
       }
    }
    def walkCases2(node:Any):Any = {
        node match {
+         case SExponentiationMI(getInfo, getOp, getExpr) =>
+             SExponentiationMI(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(getOp).asInstanceOf[com.sun.fortress.nodes.FunctionalRef], walk(getExpr).asInstanceOf[Option[com.sun.fortress.nodes.Expr]])
          case SNonParenthesisDelimitedMI(getInfo, getExpr) =>
              SNonParenthesisDelimitedMI(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(getExpr).asInstanceOf[com.sun.fortress.nodes.Expr])
          case SParenthesisDelimitedMI(getInfo, getExpr) =>
@@ -1778,13 +1792,13 @@ trait Walker {
              SWhereCoerces(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(getLeft).asInstanceOf[com.sun.fortress.nodes.Type], walk(getRight).asInstanceOf[com.sun.fortress.nodes.Type], walk(isCoerces).asInstanceOf[Boolean], walk(isWidens).asInstanceOf[Boolean])
          case SWhereTypeAlias(getInfo, getAlias) =>
              SWhereTypeAlias(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(getAlias).asInstanceOf[com.sun.fortress.nodes.TypeAlias])
-         case SWhereExtends(getInfo, getName, getSupers) =>
-             SWhereExtends(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(getName).asInstanceOf[com.sun.fortress.nodes.Id], walk(getSupers).asInstanceOf[List[com.sun.fortress.nodes.BaseType]])
          case _ => walkCases3(node)
       }
    }
    def walkCases3(node:Any):Any = {
        node match {
+         case SWhereExtends(getInfo, getName, getSupers) =>
+             SWhereExtends(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(getName).asInstanceOf[com.sun.fortress.nodes.Id], walk(getSupers).asInstanceOf[List[com.sun.fortress.nodes.BaseType]])
          case SWhereBinding(getInfo, getName, getSupers, getKind) =>
              SWhereBinding(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(getName).asInstanceOf[com.sun.fortress.nodes.Id], walk(getSupers).asInstanceOf[List[com.sun.fortress.nodes.BaseType]], walk(getKind).asInstanceOf[com.sun.fortress.nodes.StaticParamKind])
          case SWhereClause(getInfo, getBindings, getConstraints) =>
@@ -1843,13 +1857,13 @@ trait Walker {
              SDimRef(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.TypeInfo], walk(getName).asInstanceOf[com.sun.fortress.nodes.Id])
          case SDimBase(getInfo) =>
              SDimBase(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.TypeInfo])
-         case SLabelType(getInfo) =>
-             SLabelType(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.TypeInfo])
          case _ => walkCases4(node)
       }
    }
    def walkCases4(node:Any):Any = {
        node match {
+         case SLabelType(getInfo) =>
+             SLabelType(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.TypeInfo])
          case SFixedPointType(getInfo, getName, getBody) =>
              SFixedPointType(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.TypeInfo], walk(getName).asInstanceOf[com.sun.fortress.nodes._InferenceVarType], walk(getBody).asInstanceOf[com.sun.fortress.nodes.Type])
          case SUnionType(getInfo, getElements) =>
@@ -1906,15 +1920,17 @@ trait Walker {
              SAmbiguousMultifixOpExpr(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ExprInfo], walk(getInfix_op).asInstanceOf[com.sun.fortress.nodes.FunctionalRef], walk(getMultifix_op).asInstanceOf[com.sun.fortress.nodes.FunctionalRef], walk(getArgs).asInstanceOf[List[com.sun.fortress.nodes.Expr]])
          case SOpExpr(getInfo, getOp, getArgs) =>
              SOpExpr(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ExprInfo], walk(getOp).asInstanceOf[com.sun.fortress.nodes.FunctionalRef], walk(getArgs).asInstanceOf[List[com.sun.fortress.nodes.Expr]])
-         case S_RewriteFnApp(getInfo, getFunction, getArgument) =>
-             S_RewriteFnApp(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ExprInfo], walk(getFunction).asInstanceOf[com.sun.fortress.nodes.Expr], walk(getArgument).asInstanceOf[com.sun.fortress.nodes.Expr])
-         case SJuxt(getInfo, getMultiJuxt, getInfixJuxt, getExprs, isFnApp, isTight) =>
-             SJuxt(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ExprInfo], walk(getMultiJuxt).asInstanceOf[com.sun.fortress.nodes.FunctionalRef], walk(getInfixJuxt).asInstanceOf[com.sun.fortress.nodes.FunctionalRef], walk(getExprs).asInstanceOf[List[com.sun.fortress.nodes.Expr]], walk(isFnApp).asInstanceOf[Boolean], walk(isTight).asInstanceOf[Boolean])
+         case SNativeOperation(getInfo, getText, getArgs, getHelper) =>
+             SNativeOperation(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ExprInfo], walk(getText).asInstanceOf[String], walk(getArgs).asInstanceOf[List[com.sun.fortress.nodes.Expr]], walk(getHelper).asInstanceOf[Option[com.sun.fortress.nodes.NativeHelper]])
          case _ => walkCases5(node)
       }
    }
    def walkCases5(node:Any):Any = {
        node match {
+         case S_RewriteFnApp(getInfo, getFunction, getArgument) =>
+             S_RewriteFnApp(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ExprInfo], walk(getFunction).asInstanceOf[com.sun.fortress.nodes.Expr], walk(getArgument).asInstanceOf[com.sun.fortress.nodes.Expr])
+         case SJuxt(getInfo, getMultiJuxt, getInfixJuxt, getExprs, isFnApp, isTight) =>
+             SJuxt(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ExprInfo], walk(getMultiJuxt).asInstanceOf[com.sun.fortress.nodes.FunctionalRef], walk(getInfixJuxt).asInstanceOf[com.sun.fortress.nodes.FunctionalRef], walk(getExprs).asInstanceOf[List[com.sun.fortress.nodes.Expr]], walk(isFnApp).asInstanceOf[Boolean], walk(isTight).asInstanceOf[Boolean])
          case S_RewriteObjectExprRef(getInfo, getGenSymName, getStaticArgs) =>
              S_RewriteObjectExprRef(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ExprInfo], walk(getGenSymName).asInstanceOf[String], walk(getStaticArgs).asInstanceOf[List[com.sun.fortress.nodes.StaticArg]])
          case S_RewriteFnRef(getInfo, getFnExpr, getStaticArgs) =>
@@ -1971,15 +1987,15 @@ trait Walker {
              STupleExpr(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ExprInfo], walk(getExprs).asInstanceOf[List[com.sun.fortress.nodes.Expr]], walk(getVarargs).asInstanceOf[Option[com.sun.fortress.nodes.Expr]], walk(getKeywords).asInstanceOf[List[com.sun.fortress.nodes.KeywordExpr]], walk(isInApp).asInstanceOf[Boolean])
          case STry(getInfo, getBody, getCatchClause, getForbidClause, getFinallyClause) =>
              STry(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ExprInfo], walk(getBody).asInstanceOf[com.sun.fortress.nodes.Block], walk(getCatchClause).asInstanceOf[Option[com.sun.fortress.nodes.Catch]], walk(getForbidClause).asInstanceOf[List[com.sun.fortress.nodes.BaseType]], walk(getFinallyClause).asInstanceOf[Option[com.sun.fortress.nodes.Block]])
-         case S_RewriteObjectExpr(getInfo, getHeader, getImplicitTypeParameters, getGenSymName, getStaticArgs) =>
-             S_RewriteObjectExpr(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ExprInfo], walk(getHeader).asInstanceOf[com.sun.fortress.nodes.TraitTypeHeader], walk(getImplicitTypeParameters).asInstanceOf[Map[String, com.sun.fortress.nodes.StaticParam]], walk(getGenSymName).asInstanceOf[String], walk(getStaticArgs).asInstanceOf[List[com.sun.fortress.nodes.StaticArg]])
-         case SObjectExpr(getInfo, getHeader, getSelfType) =>
-             SObjectExpr(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ExprInfo], walk(getHeader).asInstanceOf[com.sun.fortress.nodes.TraitTypeHeader], walk(getSelfType).asInstanceOf[Option[com.sun.fortress.nodes.SelfType]])
          case _ => walkCases6(node)
       }
    }
    def walkCases6(node:Any):Any = {
        node match {
+         case S_RewriteObjectExpr(getInfo, getHeader, getImplicitTypeParameters, getGenSymName, getStaticArgs) =>
+             S_RewriteObjectExpr(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ExprInfo], walk(getHeader).asInstanceOf[com.sun.fortress.nodes.TraitTypeHeader], walk(getImplicitTypeParameters).asInstanceOf[Map[String, com.sun.fortress.nodes.StaticParam]], walk(getGenSymName).asInstanceOf[String], walk(getStaticArgs).asInstanceOf[List[com.sun.fortress.nodes.StaticArg]])
+         case SObjectExpr(getInfo, getHeader, getSelfType) =>
+             SObjectExpr(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ExprInfo], walk(getHeader).asInstanceOf[com.sun.fortress.nodes.TraitTypeHeader], walk(getSelfType).asInstanceOf[Option[com.sun.fortress.nodes.SelfType]])
          case SLabel(getInfo, getName, getBody) =>
              SLabel(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ExprInfo], walk(getName).asInstanceOf[com.sun.fortress.nodes.Id], walk(getBody).asInstanceOf[com.sun.fortress.nodes.Block])
          case SIf(getInfo, getClauses, getElseClause) =>
@@ -2036,15 +2052,15 @@ trait Walker {
              SAliasedAPIName(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(getApiName).asInstanceOf[com.sun.fortress.nodes.APIName], walk(getAlias).asInstanceOf[Option[com.sun.fortress.nodes.Id]])
          case SAliasedSimpleName(getInfo, getName, getAlias) =>
              SAliasedSimpleName(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(getName).asInstanceOf[com.sun.fortress.nodes.IdOrOpOrAnonymousName], walk(getAlias).asInstanceOf[Option[com.sun.fortress.nodes.IdOrOpOrAnonymousName]])
-         case SImportApi(getInfo, getForeignLanguage, getApis) =>
-             SImportApi(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(getForeignLanguage).asInstanceOf[Option[String]], walk(getApis).asInstanceOf[List[com.sun.fortress.nodes.AliasedAPIName]])
-         case SImportNames(getInfo, getForeignLanguage, getApiName, getAliasedNames) =>
-             SImportNames(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(getForeignLanguage).asInstanceOf[Option[String]], walk(getApiName).asInstanceOf[com.sun.fortress.nodes.APIName], walk(getAliasedNames).asInstanceOf[List[com.sun.fortress.nodes.AliasedSimpleName]])
          case _ => walkCases7(node)
       }
    }
    def walkCases7(node:Any):Any = {
        node match {
+         case SImportApi(getInfo, getForeignLanguage, getApis) =>
+             SImportApi(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(getForeignLanguage).asInstanceOf[Option[String]], walk(getApis).asInstanceOf[List[com.sun.fortress.nodes.AliasedAPIName]])
+         case SImportNames(getInfo, getForeignLanguage, getApiName, getAliasedNames) =>
+             SImportNames(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(getForeignLanguage).asInstanceOf[Option[String]], walk(getApiName).asInstanceOf[com.sun.fortress.nodes.APIName], walk(getAliasedNames).asInstanceOf[List[com.sun.fortress.nodes.AliasedSimpleName]])
          case SImportStar(getInfo, getForeignLanguage, getApiName, getExceptNames) =>
              SImportStar(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(getForeignLanguage).asInstanceOf[Option[String]], walk(getApiName).asInstanceOf[com.sun.fortress.nodes.APIName], walk(getExceptNames).asInstanceOf[List[com.sun.fortress.nodes.IdOrOpOrAnonymousName]])
          case SApi(getInfo, getName, getImports, getDecls, getComprises) =>

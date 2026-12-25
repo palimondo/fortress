@@ -1,0 +1,8 @@
+(* The one library has no type for a Java array: the import of a Java class with a public method over int[] is refused, with the method and the type. *)
+component XXXJavaImportArrayOneLibrary
+import java com.sun.fortress.nativeHelpers.{arrayHelperOps.sum => jSum}
+export Executable
+
+run(): () = println("PASS")
+
+end

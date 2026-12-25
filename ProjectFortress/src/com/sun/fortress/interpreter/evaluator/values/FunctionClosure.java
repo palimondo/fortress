@@ -45,29 +45,29 @@ public class FunctionClosure extends NonPrimitive implements Scope {
 
     public FunctionClosure(Environment e, Applicable fndef) {
         super(e); // TODO verify that this is the proper environment
-        def = NativeApp.checkAndLoadNative(fndef);
+        def = NativeApp.checkAndLoadNative(fndef, e);
     }
 
     public FunctionClosure(Environment e, Applicable fndef, boolean isFunctionalMethod) {
         super(e); // TODO verify that this is the proper environment
-        def = NativeApp.checkAndLoadNative(fndef, isFunctionalMethod);
+        def = NativeApp.checkAndLoadNative(fndef, isFunctionalMethod, e);
     }
 
     protected FunctionClosure(Environment e, Applicable fndef, List<FType> args) {
         super(e);
-        def = NativeApp.checkAndLoadNative(fndef);
+        def = NativeApp.checkAndLoadNative(fndef, e);
         instArgs = args;
     }
 
     /** A method of the type declarer: the native loader is told that type, the type of self. */
     protected FunctionClosure(Environment e, Applicable fndef, boolean isFunctionalMethod, FType declarer) {
         super(e);
-        def = NativeApp.checkAndLoadNative(fndef, isFunctionalMethod, declarer);
+        def = NativeApp.checkAndLoadNative(fndef, isFunctionalMethod, declarer, e);
     }
 
     protected FunctionClosure(Environment e, Applicable fndef, List<FType> args, FType declarer) {
         super(e);
-        def = NativeApp.checkAndLoadNative(fndef, false, declarer);
+        def = NativeApp.checkAndLoadNative(fndef, false, declarer, e);
         instArgs = args;
     }
 
@@ -76,7 +76,7 @@ public class FunctionClosure extends NonPrimitive implements Scope {
      */
     public FunctionClosure(TraitMethod method, Environment environment) {
         super(environment);
-        def = NativeApp.checkAndLoadNative(method.def);
+        def = NativeApp.checkAndLoadNative(method.def, environment);
         instArgs = method.instArgs;
         setParamsAndReturnType(method.getParameters(), method.returnType);
     }

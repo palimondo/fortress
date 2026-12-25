@@ -1,0 +1,11 @@
+(* On the compiled path, a coercion bound to a helper takes no self, and gives its own type: for a program's own type it is refused at its result, which no Java type carries. *)
+component XXXNativeHelperCoercionCompiled
+export Executable
+
+trait Opposite
+  coerce(x: ZZ32) = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intNeg")
+end
+
+run():() = println("PASS")
+
+end

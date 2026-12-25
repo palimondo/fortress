@@ -11,7 +11,7 @@
 
 package com.sun.fortress.repository;
 
-import com.sun.fortress.compiler.NamingCzar;
+import com.sun.fortress.compiler.NativeTypes;
 import com.sun.fortress.compiler.index.ApiIndex;
 import com.sun.fortress.compiler.index.Function;
 import com.sun.fortress.compiler.index.Functional;
@@ -19,6 +19,7 @@ import com.sun.fortress.compiler.nativeInterface.FortressTransformer;
 import com.sun.fortress.compiler.OverloadSet;
 import com.sun.fortress.scala_src.types.TypeAnalyzer;
 import com.sun.fortress.exceptions.StaticError;
+import com.sun.fortress.exceptions.WrappedException;
 import com.sun.fortress.nodes.*;
 import com.sun.fortress.nodes_util.Modifiers;
 import com.sun.fortress.nodes_util.NodeFactory;
@@ -39,6 +40,8 @@ import org.objectweb.asm.tree.MethodNode;
 
 import java.io.*;
 import java.util.*;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class ForeignJava {
 
@@ -107,6 +110,12 @@ public class ForeignJava {
      * marker.
      */
     public Bijection<String, FnDecl> methodToDecl = new HashBijection<String, FnDecl>();
+
+    /**
+     * The Java method that each foreign api's declaration stands for, under the name by which a reference
+     * names it: the api and the declaration's unambiguous name.
+     */
+    private final Map<String, NativeHelper> methods = new HashMap<String, NativeHelper>();
 
     /**
      * Stores the TraitDecl for a trait.
@@ -308,8 +317,11 @@ public class ForeignJava {
 							   boolean isResultType) {
         // Need to special-case for primitives, String, Object, void.
         // Also, not a bijection.
-        com.sun.fortress.nodes.Type t = NamingCzar.fortressTypeForForeignJavaType(imported_type, simpleMethodName, isResultType);
-        if (t != null) return t;
+        NativeTypes.Row row = NativeTypes.importRow(imported_type.getDescriptor(), simpleMethodName, isResultType);
+        if (row != null) return row.fortress;
+        if (imported_type.getSort() != Type.OBJECT)
+            throw StaticError.make("No Fortress type (yet) for foreign Java type descriptor '" + imported_type.getDescriptor() +
+                                   "' of the method " + simpleMethodName, importing_package);
 
         String internal_name = imported_type.getInternalName();
         String package_name = getPackageName(internal_name);
@@ -413,6 +425,12 @@ public class ForeignJava {
         if (comp instanceof Api) classesImportedByAPI.putItem(importer, t, subsetHash(t, imported_class));
         else classesImportedByComp.putItem(importer, t, subsetHash(t, imported_class));
 
+        recurOnClass(pkg_name, imported_class, imported_item);
+    }
+
+    private void recurOnClass(APIName pkg_name, ClassNode imported_class, String imported_item) {
+        org.objectweb.asm.Type t = type(imported_class);
+
         Set<String> old = itemsFromClasses.get(t);
 
         /*
@@ -461,7 +479,7 @@ public class ForeignJava {
     private FnDecl recurOnMethod(APIName importing_package, ClassNode cl, MethodNode m, boolean is_static) {
         String methodKey = methodName(cl, m);
 	String simpleMethodName = getName(m);
-        if (methodToDecl.containsKey(methodKey)) return methodToDecl.get(methodKey);
+        if (methodToDecl.containsKey(methodKey)) return imported(importing_package, cl, m, methodToDecl.get(methodKey));
 
         Type rt = returnType(m);
         Type[] pts = argumentTypes(m);
@@ -500,8 +518,56 @@ public class ForeignJava {
                                                );
         
         methodToDecl.put(methodKey, fndecl);
-        return fndecl;
+        return imported(importing_package, cl, m, fndecl);
     }
+
+    private FnDecl imported(APIName api, ClassNode cl, MethodNode m, FnDecl decl) {
+        List<com.sun.fortress.nodes.Type> domain = new ArrayList<com.sun.fortress.nodes.Type>();
+        for (Param p : NodeUtil.getParams(decl)) domain.add((com.sun.fortress.nodes.Type) p.getIdType().unwrap());
+        methods.put(api.getText() + " " + decl.getUnambiguousName().getText(),
+                    NodeFactory.makeNativeHelper(NodeUtil.getSpan(decl), Type.getObjectType(cl.name).getClassName(), m.name, m.desc,
+                                                 domain, NodeUtil.getReturnType(decl).unwrap()));
+        return decl;
+    }
+
+    /** The Java method that a reference to a foreign api's function names, or null for any other name. */
+    public NativeHelper method(IdOrOp name) {
+        return name.getApiName().isNone() ? null
+            : methods.get(name.getApiName().unwrap().getText() + " " + name.getText());
+    }
+
+    /** Imports the class of a helper that a native operation calls, whose wrappers are then to be written; returns the class's api. */
+    public APIName importHelper(NativeHelper helper) {
+        try {
+            ClassNode cn = findClass(helper.getJavaClass());
+            APIName api = packageToAPIName(getPackageName(cn));
+            Set<String> items = itemsFromClasses.get(type(cn));
+            if (items == null || items.isEmpty()) recurOnClass(api, cn, "");
+            return api;
+        } catch (IOException e) {
+            throw new WrappedException(e);
+        }
+    }
+
+    /**
+     * The helper classes that a component's text names anywhere, each with its hash as it is now.  A compile of
+     * the component picks the methods that its native operations call, so that its results rest on these classes.
+     */
+    Map<Type, Long> helpersNamedIn(File source) throws IOException {
+        Map<Type, Long> classes = new HashMap<Type, Long>();
+        Matcher m = HELPER_STRING.matcher(new String(java.nio.file.Files.readAllBytes(source.toPath()), "UTF-8"));
+        while (m.find()) {
+            try {
+                ClassNode cn = findClass(m.group(1));
+                classes.put(type(cn), subsetHash(type(cn), cn));
+            } catch (IOException e) {
+                // No such class: the checker refuses the declaration.
+            }
+        }
+        return classes;
+    }
+
+    private static final Pattern HELPER_STRING = Pattern.compile("(" + Pattern.quote(NativeTypes.HELPERS) + "[\\w$.]*)\\.[\\w$]+");
 
     /**
      * @param m

@@ -236,6 +236,10 @@ public abstract class ExprAbstractVisitor<RetType>  extends ExprVisitorLambda<Re
         return forPrimary(that);
     }
 
+    public RetType forNativeOperation(NativeOperation that) {
+        return forPrimary(that);
+    }
+
     public RetType forOpExpr(OpExpr that) {
         return forPrimary(that);
     }
@@ -490,6 +494,10 @@ public abstract class ExprAbstractVisitor<RetType>  extends ExprVisitorLambda<Re
 
     public RetType for_SyntaxTransformation_RewriteFnApp(_SyntaxTransformation_RewriteFnApp that) {
         return for_RewriteFnApp(that);
+    }
+
+    public RetType for_SyntaxTransformationNativeOperation(_SyntaxTransformationNativeOperation that) {
+        return forNativeOperation(that);
     }
 
     public RetType for_SyntaxTransformationOpExpr(_SyntaxTransformationOpExpr that) {
@@ -748,6 +756,10 @@ public abstract class ExprAbstractVisitor<RetType>  extends ExprVisitorLambda<Re
         return for_RewriteFnApp(that);
     }
 
+    public RetType for_EllipsesNativeOperation(_EllipsesNativeOperation that) {
+        return forNativeOperation(that);
+    }
+
     public RetType for_EllipsesOpExpr(_EllipsesOpExpr that) {
         return forOpExpr(that);
     }
@@ -1002,6 +1014,10 @@ public abstract class ExprAbstractVisitor<RetType>  extends ExprVisitorLambda<Re
 
     public RetType forTemplateGap_RewriteFnApp(TemplateGap_RewriteFnApp that) {
         return for_RewriteFnApp(that);
+    }
+
+    public RetType forTemplateGapNativeOperation(TemplateGapNativeOperation that) {
+        return forNativeOperation(that);
     }
 
     public RetType forTemplateGapOpExpr(TemplateGapOpExpr that) {

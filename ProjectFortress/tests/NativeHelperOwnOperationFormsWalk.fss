@@ -1,0 +1,42 @@
+(* Under walk, a helper that walk answers with an operation of its own can be the body of a function, a getter, a dotted method and a functional method, with self in either place, as on the compiled path. *)
+component NativeHelperOwnOperationFormsWalk
+export Executable
+
+typeNameOf(x: Any): String = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.typeName")
+same(x: Any, y: Any): Boolean = builtinPrimitive("com.sun.fortress.nativeHelpers.equality.sEquiv")
+store(n: ZZ32): JavaArrayStore = builtinPrimitive("com.sun.fortress.nativeHelpers.arrayOps.make")
+elementAt[\E\](s: JavaArrayStore, i: ZZ32): E = builtinPrimitive("com.sun.fortress.nativeHelpers.arrayOps.get")
+putAt[\E\](s: JavaArrayStore, i: ZZ32, v: E): () = builtinPrimitive("com.sun.fortress.nativeHelpers.arrayOps.put")
+
+object Box(v: ZZ32)
+    getter kind(): String = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.typeName")
+    kindOf(self): String = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.typeName")
+    is(other: Any): Boolean = builtinPrimitive("com.sun.fortress.nativeHelpers.equality.sEquiv")
+    selfFirst(self, other: Any): Boolean = builtinPrimitive("com.sun.fortress.nativeHelpers.equality.sEquiv")
+    selfLast(other: Any, self): Boolean = builtinPrimitive("com.sun.fortress.nativeHelpers.equality.sEquiv")
+end
+
+run(): () = do
+    b = Box(1)
+    c = Box(1)
+    assert(typeNameOf(5), "ZZ32", "typeNameOf(5)")
+    assert(typeNameOf(b), "Box", "typeNameOf(b)")
+    assert(typeNameOf((5, "a")), "(ZZ32,String)", "typeNameOf of a pair")
+    assert(b.kind, "Box", "b.kind")
+    assert(kindOf(b), "Box", "kindOf(b)")
+    assert(same(b, b), "same(b, b)")
+    assert(NOT same(b, c), "same(b, c)")
+    assert(b.is(b), "b.is(b)")
+    assert(NOT b.is(c), "b.is(c)")
+    assert(selfFirst(b, b), "selfFirst(b, b)")
+    assert(NOT selfFirst(b, 1), "selfFirst(b, 1)")
+    assert(selfLast(b, b), "selfLast(b, b)")
+    assert(NOT selfLast(1, b), "selfLast(1, b)")
+    s = store(2)
+    putAt[\RR64\](s, 0, 2.5)
+    putAt[\(ZZ32, ZZ32)\](s, 1, (3, 4))
+    assert(elementAt[\RR64\](s, 0), 2.5, "the element 0 of the store")
+    assert(elementAt[\(ZZ32, ZZ32)\](s, 1), (3, 4), "the element 1 of the store")
+end
+
+end

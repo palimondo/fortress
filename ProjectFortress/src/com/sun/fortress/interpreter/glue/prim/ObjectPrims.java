@@ -19,7 +19,10 @@ import com.sun.fortress.interpreter.evaluator.types.GenericTypeInstance;
 import com.sun.fortress.interpreter.evaluator.types.LanguageTypes;
 import com.sun.fortress.interpreter.evaluator.values.FObject;
 import com.sun.fortress.interpreter.evaluator.values.FString;
+import com.sun.fortress.interpreter.evaluator.values.FValue;
 import com.sun.fortress.interpreter.glue.NativeMeth0;
+
+import java.util.List;
 
 /**
  * Functions from String.
@@ -43,6 +46,11 @@ public class ObjectPrims {
     public static final class ClassName extends O2S {
         protected final java.lang.String f(FObject o) {
             return ilk(o.type());
+        }
+
+        /** As a function's body, at a value that is no object, as a tuple. */
+        public FValue applyToArgs(List<FValue> args) {
+            return FString.make(ilk(args.get(0).type()));
         }
     }
 

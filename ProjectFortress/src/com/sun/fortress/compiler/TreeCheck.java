@@ -887,6 +887,15 @@ public final class TreeCheck extends NodeDepthFirstVisitor_void {
         call("FieldRef", that, usable(choice(that)), VOID);
     }
 
+    /* A declaration that a builtinPrimitive string binds holds the Java method that the checker picked for its types. */
+    @Override
+    public void forNativeOperationOnly(NativeOperation that) {
+        if (!ask(Rule.CHOSEN, "NativeOperation", that, that.getHelper().isSome(), () -> that.getText())) return;
+        NativeHelper helper = that.getHelper().unwrap();
+        ask(Rule.FITS, "NativeOperation.arguments", that, helper.getDomain().size() == that.getArgs().size(),
+            () -> that.getArgs().size() + " for " + helper.getMethod() + helper.getDescriptor());
+    }
+
     /* What a field read, an assignment to a field and a method call hold of the declaration that the checker chose: its
      * type, and a method's its schema. */
     private static Option<Type> choice(FieldRef that) { return typeOf(that.getOverloading()); }

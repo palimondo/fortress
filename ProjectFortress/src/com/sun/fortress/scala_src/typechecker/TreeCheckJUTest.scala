@@ -121,6 +121,17 @@ class TreeCheckJUTest extends TestCase {
   def testACallWithoutItsDeclaration() =
     refused(Stage.CHECKED, "FnRef does not hold the declaration that was chosen for it", typ("ANY"), g(schema("Aa -> Aa"), None, None))
 
+  def testANativeOperationWithoutItsJavaMethod() = {
+    def native(helper: Option[NativeHelper]): Expr =
+      new NativeOperation(NF.makeExprInfo(place, false, toJavaOption(Some(typ("Aa")))), "nativeHelpers.h.m",
+                          toJavaList(List(x(Some(typ("Aa"))))), toJavaOption(helper))
+    def helper(domain: Type*) =
+      Some(NF.makeNativeHelper(place, "nativeHelpers.h", "m", "(I)I", toJavaList(domain.toList), typ("Aa")))
+    check(Stage.CHECKED, typ("Aa"), native(helper(typ("Aa"))))
+    refused(Stage.CHECKED, "NativeOperation does not hold the declaration that was chosen for it: nativeHelpers.h.m", typ("Aa"), native(None))
+    refused(Stage.CHECKED, "NativeOperation.arguments has a type that does not fit its parts: 1 for m(I)I", typ("Aa"), native(helper()))
+  }
+
   def testAFunctionNamedWithStaticArgumentsThatADeclarationDoesNotTake() = {
     val arrow = schema("Aa -> Aa")
     refused(Stage.CHECKED, "FnRef has static arguments that a declaration of its name does not take", typ("ANY"),

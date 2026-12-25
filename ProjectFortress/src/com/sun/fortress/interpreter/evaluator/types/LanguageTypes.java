@@ -1,6 +1,7 @@
 package com.sun.fortress.interpreter.evaluator.types;
 
 import com.sun.fortress.interpreter.evaluator.Environment;
+import com.sun.fortress.nodes.APIName;
 import com.sun.fortress.nodes.Component;
 import com.sun.fortress.nodes_util.NodeUtil;
 import com.sun.fortress.useful.HasAt;
@@ -66,17 +67,24 @@ public final class LanguageTypes {
         return t;
     }
 
+    /** The name of the component that declares the trait or object t, by the environment in which t was built; or null. */
+    public static String declaringComponent(FType t) {
+        APIName c = t instanceof FTraitOrObjectOrGeneric ? component(((FTraitOrObjectOrGeneric) t).getWithin()) : null;
+        return c == null ? null : NodeUtil.nameString(c);
+    }
+
     /**
-     * The name of the component that declares the trait or object t, read from the top level of the
-     * environment in which t was built, whose location is that component's node; or null.
+     * The component in which the environment e lies, read from its top level, whose location is that
+     * component's node (CUWrapper); or null.
+     * A native component's object is built in an environment at its own declaration, under the
+     * component's top level.  The linker gives one component to a name, so in a run the component's
+     * name and a type's own name identify the type's declaration.
      */
-    static String declaringComponent(FType t) {
-        if (!(t instanceof FTraitOrObjectOrGeneric)) return null;
-        Environment e = ((FTraitOrObjectOrGeneric) t).getWithin();
+    public static APIName component(Environment e) {
         if (e == null) return null;
         try {
             HasAt at = (e.isTopLevel() ? e : e.getTopLevel()).getAt();
-            return at instanceof Component ? NodeUtil.nameString(((Component) at).getName()) : null;
+            return at instanceof Component ? ((Component) at).getName() : null;
         } catch (RuntimeException x) {    // an environment with no top level
             return null;
         }

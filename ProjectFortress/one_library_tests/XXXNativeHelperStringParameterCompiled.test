@@ -1,0 +1,4 @@
+# Under the one library, a helper bound with a parameter declared String is refused at the declaration, as walk refuses it: a String that is not flat holds no Java String.
+tests=../tests/NativeHelperNonFlatStringWalk
+compile
+compile_err_contains=NativeHelperNonFlatStringWalk.fss:5:23-102:\n    Native helper com.sun.fortress.nativeHelpers.simpleConcatenate.nativeStrlen: no Java type carries the declared type of parameter a.
