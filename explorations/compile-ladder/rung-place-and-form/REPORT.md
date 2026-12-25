@@ -11,7 +11,7 @@ The change was worked out, built and run by the probe `explorations/perf-probes/
 - a `try`, a `label` or an `atomic` block after a value that waits on the stack did not compile, or failed the JVM's verification: a handler clears the stack (R-322, R-526);
 - a call that never returns, of a closure, a local function or a method, failed the verification where a value was wanted;
 - an assignment to a variable that an api exports was dropped where nothing of the component read it before;
-- an overloaded function's name at the end of a branch, inside a tuple, was made at its own type, an intersection, for which the run time has no class;
+- an overloaded function's name at the end of a branch, or as an `exit`'s value, inside a tuple, was made at its own type, an intersection, for which the run time has no class;
 - names with types could not be bound to an `if` of two unlike pairs;
 - a `typecase` without an `else` clause inside another's clause did not compile;
 - a call whose argument holds a numeral beside a typed value ran, with no error, a declaration that only a coercion of the typed value reaches (R-1796).
@@ -37,7 +37,7 @@ The change was worked out, built and run by the probe `explorations/perf-probes/
 
 ## The patch as applied
 
-`3442966af2`, as two files by `explorations/compile-ladder/plan-46/manifest/patch46.sh`, on `5cde83ba8e`. Both applied with no change, and `git diff 3442966af2 -- ProjectFortress Library default_repository/configuration` printed nothing then. The code and the tests of the patch differ from it now in two places, and one test of mine stands beside them ("Defects met"):
+`3442966af2`, as two files by `explorations/compile-ladder/plan-46/manifest/patch46.sh`, on `5cde83ba8e`. Both applied with no change, and `git diff 3442966af2 -- ProjectFortress Library default_repository/configuration` printed nothing then. The code and the tests of the patch differ from it now in these two places, and one test of mine stands beside them ("Defects met"). The skeptic's repairs came after: a task's class, the value of an `exit`, and an argument that ends a block (`SKEPTIC.md`, "Findings and repairs"):
 
 1. **A comment in `CodeGen.methodCall`** named `castReceiver`, which the patch removes. It names `compileReceiver`.
 2. **The variable of `AssignImportedUnreadCompiled` is `tally`, not `shared`** (three files). Walk refuses `shared`, "Cannot assign to unbound variable shared", since its library declares a function of this name: R-343, another defect, which also stops the one library's compile. With `tally` walk prints PASS too, so the test asks its own question on both paths. It fails on the base build as before, and passes here.
@@ -104,7 +104,7 @@ After `ant compileAll` and `library-build.sh` on this branch, by `ONE_JVM=1 .../
 | **`Holder.m("s", (k, 2))`** | `ZZ64s` | any | any | any |
 | `Holder.m("s", (w, 2))` | `ZZ64s` | `ZZ64s` | any | `ZZ64s` |
 
-Five calls change, each to the declaration that the rule asks for and that walk runs. Walk is wrong at five others: by R-1558 where every element is a numeral, and at the last call by a defect that no row has ("Defects met", below). So the defect of R-1796 was wider than the row says: a `try`, a `typecase` and a written pair beside another argument had it too.
+Five calls of this test change, each to the declaration that the rule asks for and that walk runs. The skeptic found more of the same kind, at a `do`, a pair of a `ZZ32` and a trait's value, and a pair in a pair (`SKEPTIC.md`, "The choice of a declaration"). Walk is wrong at five others: by R-1558 where every element is a numeral, and at the last call by a defect that no row has ("Defects met", below). So the defect of R-1796 was wider than the row says: a `try`, a `typecase` and a written pair beside another argument had it too.
 
 ## Points to report
 

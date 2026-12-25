@@ -1,0 +1,49 @@
+(* Functions of every kind as values at a wider arrow type: imported, generic, overloaded, functional methods, constructors. The compiled path prints what walk prints. *)
+component SkFnv
+import SkFv.{...}
+export Executable
+object Boom(code: ZZ32) extends CheckedException end
+trait Fm
+  fm(self, x: Any): Sq = Sq(5)
+  fs(self): ZZ32 = 6
+end
+object Of extends Fm end
+own(x: Any): Sq = Sq(3)
+owng[\T\](x: T): (T, T) = (x, x)
+ownb[\T extends Shp\](x: T): T = x
+never(x: Any) = throw Boom(4)
+show(x: Any): String = typecase x of
+    n: ZZ32 => "" || n
+    s: String => s
+    c: Shp => c.name()
+    (p: Any, q: Any) => "(" || show(p) || "," || show(q) || ")"
+    else => "?"
+  end
+c1(k: ZZ32): Boolean = k > 0
+sh(f: ZZ32 -> Shp): String = f(7).name()
+an(f: ZZ32 -> Any): String = show(f(7))
+pr(f: ZZ32 -> (Any, Any)): String = do (a, b) = f(7); show(a) || show(b) end
+tw(p: (ZZ32 -> Shp, ZZ32 -> Any)): String = do (f, g) = p; sh(f) || an(g) end
+ss(f: Sq -> Shp): String = f(Sq(8)).name()
+sf(f: Of -> Any): String = show(f(Of))
+gen[\A, B\](f: A -> B, a: A): B = f(a)
+gg[\T\](f: T -> Any, a: T): String = show(f(a))
+run(): () = do
+    println(sh(imp) || sh(own) || sh(impo) || sh(Sq))
+    println(an(imp) || an(own) || an(impo) || an(Sq) || an(impg[\ZZ32\]) || an(owng[\ZZ32\]))
+    println(pr(impg[\ZZ32\]) || pr(owng[\ZZ32\]))
+    println(tw((imp, impg[\ZZ32\])) || tw(if c1(1) then (own, impo) else (impo, own) end) || tw((impo, owng[\ZZ32\])))
+    println(ss(ownb[\Sq\]) || ss(imp) || ss(impo) || sf(fs) || sf(own))
+    var f: ZZ32 -> Shp = imp
+    f := impo; print1 = sh(f); f := own; println(print1 || sh(f))
+    f := try (if c1(1) then throw Boom(1) else imp end) catch e Boom => Sq end
+    println(sh(f))
+    println(sh(label l if c1(1) then exit l with impo end; own end l) || an(label l if c1(1) then exit l with impg[\ZZ32\] end; own end l))
+    println(gen[\ZZ32, Shp\](impo, 3).name() || show(gen[\ZZ32, (ZZ32, ZZ32)\](owng[\ZZ32\], 3)) || gg[\ZZ32\](impo, 4) || gg[\String\](imp, "s"))
+    println(try an(never) catch e Boom => "b" || e.code end)
+    h = if c1(1) then imp else own end
+    println(h(1).name() || sh(h))
+    println((if c1(0) then impo else own end)(9).name())
+    println("PASS")
+  end
+end

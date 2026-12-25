@@ -1,0 +1,52 @@
+(* Against the one library: arrays, lists, varargs and comprehensions with a try, a label or an atomic block in them. The compiled path prints what walk prints. *)
+component SkArr
+import List.{...}
+export Executable
+object Boom(code: ZZ32) extends CheckedException end
+boomVal(k: ZZ32): ZZ32 = if k > 0 then throw Boom(k) else k end
+cond(k: ZZ32): Boolean = k > 0
+dot[\nat n\](a: RR64[n], b: RR64[n]): RR64 = SUM[i <- 0#n] a[i] b[i]
+scale[\nat n\](a: RR64[n], s: RR64): RR64[n] = do
+    r: RR64[n] = array1[\RR64, n\]()
+    for i <- 0#n do r[i] := s a[i] end
+    r
+  end
+pairOf[\nat n\](a: RR64[n], s: RR64): (RR64[n], RR64) = (scale[\n\](a, s), dot[\n\](a, a))
+both[\nat n\](a: RR64[n], b: RR64[n], k: ZZ32): RR64 = do
+    (p, q) = (scale[\n\](a, 2.0), if cond(k) then scale[\n\](b, 3.0) else b end)
+    var r: RR64[n] = p
+    r := try (if cond(k) then throw Boom(1) else p end) catch e Boom => q end
+    f = fn (): RR64[n] => label out if cond(k) then exit out with r end; p end out
+    dot[\n\](p, f()) + dot[\n\](scale[\n\](a, 1.0), try scale[\n\](b, 1.0) finally z = k end)
+  end
+mk3(x: RR64): RR64[3] = do r: RR64[3] = array1[\RR64, 3\](); for i <- 0#3 do r[i] := x + i end; r end
+mk23(): RR64[2, 3] = do r: RR64[2, 3] = array2[\RR64, 2, 3\](); for i <- 0#2, j <- 0#3 do r[i, j] := 1.0 + 3 i + j end; r end
+asArr(k: ZZ32, a: RR64[3], b: RR64[3]): Array[\RR64, ZZ32\] = if cond(k) then a else b end
+cnt(xs: ZZ32...): ZZ32 = |xs|
+tot(xs: ZZ32...): ZZ32 = SUM[x <- xs] x
+run(): () = do
+    k: ZZ32 = 1
+    a: RR64[3] = mk3(1.0)
+    b: RR64[3] = mk3(4.0)
+    println(both[\3\](a, b, 1)); println(both[\3\](a, b, 0))
+    c = asArr(k, a, b); println(c[try boomVal(2) catch e Boom => e.code end])
+    (d, e1) = if cond(k) then pairOf[\3\](a, 2.0) else (b, 0.5) end
+    println(d[1]); println(e1)
+    m: RR64[2, 3] = mk23()
+    println(m[try boomVal(1) catch e Boom => e.code end, atomic do 2 end])
+    d[try boomVal(2) catch e Boom => e.code end] := try (if cond(k) then throw Boom(9) else 0.0 end) catch e Boom => 7.5 end
+    println(d[2])
+    println(tot(1, try boomVal(5) catch e Boom => e.code end, label l exit l with 3 end l) + cnt(try boomVal(5) catch e Boom => e.code end, 2))
+    l = <| (try boomVal(i) catch e Boom => 10 e.code end) | i <- 0#4 |>
+    println(l)
+    l2: List[\(ZZ32, String)\] = <| (i, try "x" || boomVal(i) catch e Boom => "b" || e.code end) | i <- 0#3 |>
+    println(l2)
+    println(SUM[i <- 0#20] (i + (label q for j <- seq(0#20) do if j = i then exit q with 2 j end end; 0 end q)))
+    found = label out for i <- seq(0#3), j <- seq(0#3) do if m[i MIN 1, j] = 5.0 then exit out with Just((i, j)) end end; Nothing[\(ZZ32, ZZ32)\] end out
+    println(typecase found of
+        j: Just[\(ZZ32, ZZ32)\] => do (x, y) = j.get; "" || x || y end
+        else => "none"
+      end)
+    println("PASS")
+  end
+end

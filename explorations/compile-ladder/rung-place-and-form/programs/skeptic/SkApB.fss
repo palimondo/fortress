@@ -1,0 +1,15 @@
+component SkApB
+import SkApA.{Shape, Dot}
+export SkApB
+object Mark extends Shape
+  name(): String = "mark"
+end
+f(x: ZZ32): Dot = Dot(10 x)
+sh(x: ZZ32): Dot = Dot(11 x)
+sh(x: String): Mark = Mark
+pr(x: ZZ32): (Dot, ZZ32) = (Dot(12 x), x)
+pr(x: String): (Mark, String) = (Mark, x)
+ob(x: ZZ32): (Dot, ZZ32) = (Dot(13 x), x)
+ar(x: ZZ32): Any -> Dot = fn (y: Any): Dot => Dot(x)
+ar(x: String): Any -> Mark = fn (y: Any): Mark => Mark
+end

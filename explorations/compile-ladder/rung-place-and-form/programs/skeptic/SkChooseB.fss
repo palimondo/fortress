@@ -1,0 +1,113 @@
+(* Which declaration a call runs whose argument holds numerals, an if, a do or a written pair, beside a wider declaration. *)
+component SkChooseB
+export Executable
+
+object Boom(code: ZZ32) extends CheckedException end
+trait Shape
+  name(): String
+end
+object Square(n: ZZ32) extends Shape
+  name(): String = "sq" || n
+end
+object Circle extends Shape
+  name(): String = "circle"
+end
+
+one(x: ZZ64): String = "ZZ64"
+one(x: Any): String = "any"
+pair(p: (ZZ64, ZZ64)): String = "ZZ64s"
+pair(x: Any): String = "any"
+ps(p: (ZZ64, Shape)): String = "ZZ64,Shape"
+ps(x: Any): String = "any"
+pp(p: (ZZ64, Any)): String = "ZZ64,Any"
+pp(x: Any): String = "any"
+trip(p: (ZZ64, (ZZ64, ZZ64))): String = "nest"
+trip(x: Any): String = "any"
+gen[\T extends ZZ64\](x: T): String = "g64"
+gen(x: Any): String = "any"
+gp[\T\](p: (ZZ64, T)): String = "gp"
+gp(x: Any): String = "any"
+two(x: ZZ64, y: ZZ64): String = "64,64"
+two(x: ZZ32, y: ZZ32): String = "32,32"
+two(x: Any, y: Any): String = "any"
+nn(x: NN32): String = "NN32"
+nn(x: Any): String = "any"
+opr <<(x: String, p: ZZ64): String = "op64"
+opr <<(x: String, p: Any): String = "opAny"
+fp(s: String, p: (ZZ64, ZZ64)): String = "ZZ64s"
+fp(s: String, p: (ZZ32, ZZ32)): String = "ZZ32s"
+fp(s: String, p: Any): String = "any"
+wideOnly(p: (ZZ64, ZZ64)): String = "wide"
+wo2(p: (ZZ64, Any)): String = "zz64any"
+wo2(p: (Any, ZZ64)): String = "anyzz64"
+wo2(p: (ZZ64, ZZ64)): String = "zz64s"
+
+mk(k: ZZ32): (ZZ32, ZZ32) = (k, k)
+bye(k: ZZ32): ZZ32 = throw Boom(k)
+
+run(): () = do
+    k: ZZ32 = 1
+    w: ZZ64 = 2
+    a: Any = "s"
+    p: (ZZ32, ZZ32) = (5, 6)
+    q: (ZZ64, ZZ64) = (w, w)
+    println("1 " || one(if k = 1 then k elif k = 2 then w else 3 end))
+    println("2 " || one(if k = 1 then k else w end))
+    println("3 " || one(if k = 1 then w elif k = 2 then 4 else 3 end))
+    println("4 " || one(if k = 2 then throw Boom(1) else 3 end))
+    println("5 " || one(if k = 2 then throw Boom(1) elif k = 1 then k else 3 end))
+    println("11 " || one(do z = k; 3 end))
+    println("12 " || one(do z = k; k end))
+    println("14 " || one(if k = 1 then (if k = 2 then 3 else 4 end) else 5 end))
+    println("15 " || one(if k = 1 then (if k = 2 then 3 else k end) else 5 end))
+    println("20 " || pair((if k = 1 then 1 else 2 end, 3)))
+    println("21 " || pair((if k = 1 then k else 2 end, 3)))
+    println("22 " || pair((if k = 1 then w else 2 end, 3)))
+    println("23 " || pair((k, k)))
+    println("24 " || pair((w, k)))
+    println("25 " || pair((w, w)))
+    println("26 " || pair(if k = 1 then p else (3, 4) end))
+    println("27 " || pair(if k = 1 then q else (3, 4) end))
+    println("28 " || pair(if k = 1 then mk(1) else (3, 4) end))
+    println("29 " || pair(if k = 2 then throw Boom(1) else (3, 4) end))
+    println("36 " || pair(do (1, 2) end))
+    println("37 " || pair(do (k, 2) end))
+    println("39 " || pair((1, 2)))
+    println("40 " || ps(if k = 1 then (1, Square(1)) else (2, Circle) end))
+    println("41 " || ps(if k = 1 then (k, Square(1)) else (2, Circle) end))
+    println("42 " || ps((w, Circle)))
+    println("43 " || pp(if k = 1 then (1, "a") else (2, k) end))
+    println("44 " || pp(if k = 1 then (k, "a") else (2, k) end))
+    println("45 " || trip(if k = 1 then (1, (2, 3)) else (4, (5, 6)) end))
+    println("46 " || trip(if k = 1 then (1, (2, 3)) else (4, (k, 6)) end))
+    println("47 " || trip(if k = 1 then (1, (w, 3)) else (4, (5, 6)) end))
+    println("48 " || trip((1, if k = 1 then (2, 3) else (k, 4) end)))
+    println("49 " || trip((1, if k = 1 then (2, 3) else (3, 4) end)))
+    println("50 " || gen(if k = 1 then 1 else 2 end))
+    println("51 " || gen(if k = 1 then k else 2 end))
+    println("52 " || gp(if k = 1 then (1, "a") else (2, "b") end))
+    println("53 " || gp(if k = 1 then (k, "a") else (2, "b") end))
+    println("60 " || two(if k = 1 then 1 else 2 end, w))
+    println("61 " || two(if k = 1 then k else 2 end, w))
+    println("62 " || two(if k = 1 then k else 2 end, 3))
+    println("63 " || two(if k = 1 then w else 2 end, 3))
+    println("65 " || two(k, w))
+    println("70 " || nn(if k = 1 then 1 else 2 end))
+    println("71 " || nn(if k = 1 then k else 2 end))
+    println("72 " || nn(if k = 1 then 1 else 0 - 2 end))
+    println("73 " || nn(5))
+    println("80 " || ("a" << (if k = 1 then k else 2 end)))
+    println("81 " || ("a" << (if k = 1 then w else 2 end)))
+    println("82 " || ("a" << (if k = 1 then 1 else 2 end)))
+    println("90 " || fp("a", (k, 2)))
+    println("91 " || fp("a", (w, 2)))
+    println("92 " || fp("a", (1, 2)))
+    println("93 " || fp("a", if k = 1 then (k, 2) else (3, w) end))
+    println("94 " || wideOnly(if k = 1 then (k, 2) else (3, w) end))
+    println("95 " || wideOnly((k, 2)))
+    println("97 " || wo2(if k = 1 then (k, 2) else (3, k) end))
+    println("98 " || wo2((k, k)))
+    println("99 " || wo2((w, 2)))
+    println("PASS")
+  end
+end
