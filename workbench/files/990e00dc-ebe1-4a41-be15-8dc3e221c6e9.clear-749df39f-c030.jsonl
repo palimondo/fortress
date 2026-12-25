@@ -86,3 +86,5 @@
 {"id": "146a6d81-b92e", "file": "explorations/coordinator/batch-roles/rung.md", "version": "525790228955", "how": "read", "part": "37-37"}
 {"id": "146a6d81-b92e", "file": "explorations/coordinator/batch-roles/record.md", "version": "e36b5a057a03", "how": "searched", "part": "12-12, filtered", "words": "entry goes under its area"}
 {"id": "06dff54b-9425", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 1, filtered"}
+{"id": "1819d75f-73b4", "file": "/tmp/claude-0/s/942566632896/scratchpad/why-this-way/REPORT.md", "how": "searched", "part": "24-25 37-37 40-40 42-42 48-48", "words": "health|sick|ill\\b|tired|sleep|exhaust|doctor|adhd|depress|anx|home|family|wife|husband|kid|child|son\\b|daughter|mother|father|parent|partner|bed\\b|evening|night"}
+{"id": "55663ab2-d6b3", "file": "/tmp/claude-0/s/942566632896/scratchpad/why-this-way/REPORT.md", "how": "read"}
