@@ -1,4 +1,4 @@
-<!-- The record of climb batch 46: the probe session's ten finished pieces and nothing else, by the curator's word of 25 December 2026, about 10:05 UTC. Nine are rungs that stand one on another; the sixth, the class check in the gate, is on the base before the launch. What the plan of climb batch 45's second run held besides (`wip/plan-45b`) stands in section 5, in order for the batch after this one. Planned 25 December 2026, 10:10 to 10:36 UTC, on `main`'s `4313910295`. Beside it: `compile-ladder/plan-46/ask-720.md`, the material for the question that has to be answered first; `compile-ladder/plan-46/five-pairs.md`, one page for the curator; `compile-ladder/plan-46/manifest/`, the tools; and the branch `wip/process-46`, what the batch needs of the script and the roles' files. -->
+<!-- The record of climb batch 46: the probe session's ten finished pieces and nothing else, by the curator's word of 25 December 2026, about 10:05 UTC. Nine are rungs that stand one on another; the sixth, the class check in the gate, is on the base before the launch. What the plan of climb batch 45's second run held besides (`wip/plan-45b`) stands in section 5, in order for the batch after this one. Planned 25 December 2026, 10:10 to 10:36 UTC, on `main`'s `4313910295`. Beside it: `compile-ladder/plan-46/ask-720.md`, the evidence for review-queue item 720; `compile-ladder/plan-46/manifest/`, the tools; and the branch `wip/process-46`, what the batch needs of the script and the roles' files. -->
 
 # Climb batch 46
 
@@ -16,33 +16,30 @@
 
 Most of the work is inside. The compiler now decides in one place each: which methods a class holds, how the arguments of a call are computed, when a value gets a cast, where the code of a function stands. The unboxing of numbers needs these four places.
 
-**What I need from you before it starts**
-
-1. **Two methods that become one.** `find(x: T)` and `find(x: Object)` in one `Shelf[\T\]`: what runs at `Shelf[\Object\]`? The pieces build one answer. Nothing starts before yours. (The coordinator brought it at 10:41 UTC, with the passages.)
-2. **Five ways of the Sun team's that ours replace.** One page, each with a few lines of theirs and of ours (`compile-ladder/plan-46/five-pairs.md`).
-3. **How I measure microGPT's speed.** The big test no longer times it. I would let the old and the new program run at the same moment, three times, and compare their fastest steps. Ten minutes ("Is microGPT slower?", below).
+**Nothing needs you before it starts.**
 
 **Decided without you.** One word turns any of them round.
 
-1. The message of a refused run: "The parts of CycMain do not fit together, so it is not run.", then which part was made for what, then the command that mends it.
-2. Your decision on the common class of two classes (P-200) gets an exception, for classes that are only made while the program runs. It has always been so, though the text says otherwise. To change it would make every start slower, by 65 to 190 ms.
-3. An object with a method that takes any number of arguments, beside one of the same name and as many parameters, is refused with a message. It died before.
-4. A start on the big library takes 130 to 180 ms of processor time more. That is the repair of the first fault: imported parts are made ready before the program begins.
-5. Each worktree in which somebody builds takes about 360 MB more. A small repair for that is on the list for the batch after.
+1. `find(x: T)` and `find(x: Object)` in one `Shelf[\T\]` become one method at `Shelf[\Object\]`. The more specific one as written runs, `find(x: T)`. The Sun team's last paper says so, and their type checker did it. (You were told at about 10:55 UTC.)
+2. The message of a refused run: "The parts of CycMain do not fit together, so it is not run.", then which part was made for what, then the command that mends it.
+3. Your decision on the common class of two classes (P-200) gets an exception, for classes that are only made while the program runs. It has always been so, though the text says otherwise. To change it would make every start slower, by 65 to 190 ms.
+4. An object with a method that takes any number of arguments, beside one of the same name and as many parameters, is refused with a message. It died before.
+5. A start on the big library takes 130 to 180 ms of processor time more. That is the repair of the first fault: imported parts are made ready before the program begins.
+6. Each worktree in which somebody builds takes about 360 MB more. A small repair for that is on the list for the batch after.
 
 **One thing gets worse.** `g(if c then (1, 2) else (3, 4) end)`, with one `g` for a pair of large integers and one for anything, runs the first today, and that is right. After the batch it runs the second, as `g((1, 2))` does and as the interpreter does. All three are wrong by your rule on numbers. They are repaired together, first thing in the batch after.
 
-**The interpreter stays behind at one place, until the batch after.** With the answer that the pieces build to your question 1, the compiled program runs `Shelf[\Object\]`, and the interpreter still refuses it. Its half is the second item of the batch after.
+**The interpreter stays behind at one place, until the batch after.** The compiled program runs `Shelf[\Object\]`, and the interpreter still refuses it. Its half is the second item of the batch after.
 
 **It lands from the bottom up, or not at all.** The pieces stand one on another. If one is refused, those above it stay out too. If that is one of the first two, nothing lands, after a whole night. I think that unlikely: all ten run together before the start. And if more than half would stay out, the run stops and waits for a repair by hand, and does not pay for the big test.
 
-**The cost.** Three to four hours of preparation, most of it beside your answers, then ten to thirteen hours of run. In tokens about as much as last night's run, 5.5 % of a week.
+**The cost.** Three to four hours of preparation, then ten to thirteen hours of run. In tokens about as much as last night's run, 5.5 % of a week.
 
 ## 2. How it is run
 
 ### The shape
 
-    the rehearsal: one whole gate on all ten, before any rung    1.5 h    beside it: two readers, your answers
+    the rehearsal: one whole gate on all ten, before any rung    1.5 h    beside it: two readers
     four builds, the mends, the stack made again and tried        1.5 to 2 h
     the launch
     nine rungs, one on another, four at a time                    6 to 9 h
@@ -62,7 +59,7 @@ It ran some 830 tests of `compiler_tests`, 460 of `one_library_tests`, 390 progr
 | both libraries made from nothing beside the incremental ones, now that a build empties no cache | the rehearsal |
 | the class check on the suites' and the models' real classes: on this tree, two of its three parts have read only classes made by hand | the rehearsal |
 | microGPT's three programs, compiled and under walk, and the 52 demos | the rehearsal |
-| whether microGPT's compiled step gets slower | the pair of runs, below |
+| whether microGPT's compiled step gets slower | nobody, below |
 | the trees after the pieces 1, 2, 4 and 7, which were never built | a build of each after the rehearsal, with its piece's own tests |
 | a wrong answer that no test asserts | the two readers for M and C, then nine skeptics |
 | two builds back and forth in one tree, with programs of both | F's skeptic |
@@ -75,7 +72,7 @@ What the rehearsal does not replace is the gate after the gather, since the skep
 
 | rung | why |
 |---|---|
-| **M**, which methods a class holds | a mistake there is silent: another method runs. Decision 7 is the curator's question, and this plan has found a wrong answer in it |
+| **M**, which methods a class holds | a mistake there is silent: another method runs. Decision 7 is new, and this plan has found a wrong answer in it |
 | **C**, every cast and conversion | 541 lines in and 763 out of the code generator; it takes the place of four repairs of last night; its own report found three wrong forms on the way |
 
 Each of the two gets a **reader before the launch**, beside its skeptic in the run. The script has one skeptic for a rung, and a reader beforehand costs the same as a second one, and the mend is in before others build on it. The reader takes the diff and the report of that one piece, reads the source around it, and writes programs that the report does not have, on the build of all ten.
@@ -93,21 +90,11 @@ The other seven get one skeptic. Two of them have more to do than the rest, and 
 
 **Only a cost:** a search for another design; the comparison of all class files; the count and the distance; a timing; every expected failure in each rung, since the gather runs them all in three minutes; the runs that the report lists; a long report. `batch-roles/rung-patch.md` forbids most of them. It asks for one that is made already: the search for the gated programs that hold a changed construct. The gate on all ten runs every gated program there is. So the text for every agent says that this search is made, and the sections of M, A, S and C name it once more, since theirs would be the widest.
 
-### Is microGPT slower?
+### What is not measured
 
-Nothing in the run measures it, since the gate's line has no time any more. **I would know it before the launch.** M changes which class answers a call of `mul`, A takes 2,679 casts out of the library, C changes 747 methods of it. The clean-up is meant to change no speed, and in one landing of ten pieces a loss is found again only by building the trees one by one.
+**Whether microGPT's compiled step gets slower or faster.** The gate runs its three programs and looks at their values, and its line has no time any more. M changes which class answers a call of `mul`, A takes 2,679 casts out of the library, C changes 737 methods of it. So a change of speed is possible in both directions, and nobody will know it from this batch. By the curator's word nothing is made up for it here: the benchmark suite is designed with him first. Then the trees of the single pieces can still be built and asked, since each is a commit of its own on `main`.
 
-**The method,** for the curator before it runs, by P-206: it does not wait for a quiet machine.
-
-- The two programs `C4Steps` and `C5Steps` (`explorations/perf-probes/microgpt-compiled/`), which print the time of each of 300 training steps, about 0.03 s each when warm.
-- The old code and the new one start **at the same moment**, one thread each. What else the machine does then slows both.
-- Other work can only add time to a step. So each run gives one number: its fastest tenth of the steps after the first hundred.
-- Three such starts, since the JVM compiles a program a little differently each time.
-- **Slower** means: in all three the new one is behind, and by more than a tenth. Then the same pair on the trees after pieces 3, 5 and 8 says which piece it is, and the curator hears it before the launch. Anything less is told in one line.
-
-Cost: four links and three pairs for each program, about ten minutes and 0.1M tokens. Not tried yet on this code.
-
-The review asked for three more pairs. I would not make them. The checker's time matters only if it is several times the old one (P-148), and the rehearsal's count stage and `library-build.sh` show that. The start of a program was measured by piece 9.
+The checker's time matters only if it is several times the old one (P-148). The rehearsal's count stage and `library-build.sh` show that. The start of a program was measured by piece 9.
 
 ### The manifest
 
@@ -180,7 +167,7 @@ After both, git diff <commit> -- ProjectFortress Library default_repository/conf
 
 **Where to look.** A section names under these words what the merges have shown to be delicate. It is not the list of what can be wrong.
 
-**What stands.** What the sections of the reports on their runs list has run, on the tree of all pieces or on a neighbour of it. The search that rung-patch.md asks for, the gated programs that hold a construct which the patch changes, is made too: the gate before the launch ran every gated program on the tree of all pieces. So a worker runs the tests of the patch and what "Checks left" names. A skeptic runs programs of their own. microGPT's speed and the checker's time have been looked at before the launch: nobody times.
+**What stands.** What the sections of the reports on their runs list has run, on the tree of all pieces or on a neighbour of it. The search that rung-patch.md asks for, the gated programs that hold a construct which the patch changes, is made too: the gate before the launch ran every gated program on the tree of all pieces. So a worker runs the tests of the patch and what "Checks left" names. A skeptic runs programs of their own. The checker's time has been looked at before the launch: nobody times.
 
 **For the gather.** The order is the stack's. With every piece approved, git diff {last} -- ProjectFortress Library shows the skeptics' repairs and nothing else. Two patches then meet only where a skeptic changed a line that a later piece changes too: there both intentions hold, and the later piece's form of the line is the frame. S deletes tools/after-repair/stages-fit.sh and the patched copies that it asked about. If S is not in the run's tree, run that script after the last patch, and refresh what it calls stale. Leave the branch wip/climb-batch-46-stack alone.
 
@@ -204,22 +191,19 @@ Under way since 10:40 UTC, side by side:
 
 1. **The rehearsal,** by one agent, in `/home/user/fortress-ten`: a worktree at `58288664f0`. The gate's steps by that tree's own `batch-roles/gate.md`, with `demos`, base `8832543ed7`, and microGPT under walk. It compares with last night's gate, which that tree holds. It writes nothing into any branch.
 2. **The two readers,** M and C, on `wip/46-read-m` and `wip/46-read-c`. The first also mends the chain of three (section 4, M).
-3. **The curator:** item 720 since 10:41 UTC, the five pairs, the method for microGPT.
 
 The Fable review of this record is done: launch, with the changes that stand here now.
 
 Then, in this order:
 
-4. **The four trees that nobody has built,** after the pieces 1, 2, 4 and 7, one after another in `/home/user/fortress-four`, with each piece's own tests. After the rehearsal and not beside it, since a loaded machine lets a gate meet its limits of time.
-5. **The mends.** What 1, 2 and 4 found goes into its piece, the pieces above are made again on it, and `stack46.tsv` gets the commits. On that new stack: `explorations/perf-probes/class-plan/compare.sh` over both libraries and the rows, and the near tests of the one library, since a mend in `ClassPlan.atInstance` or `Instantiater` reaches every generic class that a program makes. The whole gate has not seen this tree. The batch's own will.
-6. The pair of microGPT runs, once he has said yes to the method.
-7. `explorations/compile-ladder/plan-46/before-the-launch.md` filled: each finding with who found it, by what, and where the mend is, and the agents' transcripts. The rungs' sections do not say what the readers found, but for M's chain ("The six questions", section 3).
-8. **His answer to 720.** Without it, or his word that the default stands, nothing starts: M's skeptic could refuse on this point, and the judge would stop the run at night. If the answer is not the default, `ClassPlan.atInstance` changes and step 5 is done again.
-9. A line `NEW` of the class check that `main`'s own code has too gets its row and its line in `known.tsv` now, and not at night.
-10. `wip/process-46` and this branch, merged into `main`. The record landing of climb batch 45 has ended by then.
-11. The disk. The script asks for 1.5 GB for each of nine rungs and 4 GB, 17.5 GB, and F's and C's caches grow. So 25 GB free: `/home/user/fortress-ten`, `/home/user/fortress-four`, the readers' two trees and `/home/user/fortress-base45` go, and what else the coordinator's look finds.
-12. The base is `main`'s head now. Its build is `/home/user/fortress-base46`.
-13. The four commands, the first with `--push`, the last with `--write`; the scenarios; the launch commit: the manual, "Before the launch".
+3. **The four trees that nobody has built,** after the pieces 1, 2, 4 and 7, one after another in `/home/user/fortress-four`, with each piece's own tests. After the rehearsal and not beside it, since a loaded machine lets a gate meet its limits of time.
+4. **The mends.** What 1, 2 and 3 found goes into its piece, the pieces above are made again on it, and `stack46.tsv` gets the commits. On that new stack: `explorations/perf-probes/class-plan/compare.sh` over both libraries and the rows, and the near tests of the one library, since a mend in `ClassPlan.atInstance` or `Instantiater` reaches every generic class that a program makes. The whole gate has not seen this tree. The batch's own will.
+5. `explorations/compile-ladder/plan-46/before-the-launch.md` filled: each finding with who found it, by what, and where the mend is, and the agents' transcripts. The rungs' sections do not say what the readers found, but for M's chain ("The six questions", section 3).
+6. A line `NEW` of the class check that `main`'s own code has too gets its row and its line in `known.tsv` now, and not at night.
+7. `wip/process-46` and this branch, merged into `main`. The record landing of climb batch 45 has ended by then.
+8. The disk. The script asks for 1.5 GB for each of nine rungs and 4 GB, 17.5 GB, and F's and C's caches grow. So 25 GB free: `/home/user/fortress-ten`, `/home/user/fortress-four`, the readers' two trees and `/home/user/fortress-base45` go, and what else the coordinator's look finds.
+9. The base is `main`'s head now. Its build is `/home/user/fortress-base46`.
+10. The four commands, the first with `--push`, the last with `--write`; the scenarios; the launch commit: the manual, "Before the launch".
 
 **If the launch comes after 18:00 UTC,** the landing falls between 04:00 and 07:00. Nothing speaks against it, since no step waits for a person.
 
@@ -237,8 +221,7 @@ Against last night's (`compile-ladder/climb-batch-45/gate/`), or better, against
 ### After the landing
 
 - **The post-batch review answers the six questions of `process-engineering/skill-principles/MEASURES.md`**, for this batch and for climb batch 45 (section 3, "The six questions", says which of them this batch can answer).
-- Walk's half of 720 gets its row at the landing, and its rung stands first in section 5's list.
-- The pair of microGPT runs is not made again unless a skeptic changed `Library/`, `ClassPlan` or `Conversion`.
+- Walk's half of 720 gets its row at the landing, and its rung stands second in section 5's list. The specification gets one sentence with it: at an instance that makes two declarations alike, the one that is more specific as written runs.
 - PLAN loses pieces 1 to 7, 10, 14 and 18 of the candidates' list (`reviews/cleanup-batch-candidates-2026-12-24.md`), and of piece 9 the first three steps, of piece 15 the first half.
 - The skills: each report's section for them. The most is in F's (`build-and-caches.md`: a build empties nothing) and in C's (`compiler.md`: `compile(e, Wanted)`, `above`, `Slots`).
 
@@ -252,7 +235,7 @@ By the measures of climb batch 45's run, whose finished patch, N, took 77 minute
 
 | | hours | tokens written |
 |---|---|---|
-| the rehearsal, two readers, four builds, the pair of runs, mends | 3 to 4, beside his answers | 1.8M |
+| the rehearsal, two readers, four builds, mends | 3 to 4 | 1.7M |
 | the Fable review of the plan, the launch | 1 | 0.4M |
 | nine rungs with their skeptics, four at a time, 143 to 174 minutes of a lane each by the measures; these patches are longer than N's, so up to 240 | 6 to 9 | 9.0M |
 | gather, first gate, record and review beside it | 2 | 2.3M |
@@ -358,7 +341,7 @@ The pieces' own reports hold the design, the runs and the drafts for the record.
 
 **The patch.** The commit {commit M}, as `tmp/$SLUG/1-tests.patch` and `tmp/$SLUG/2-code.patch`. The report: explorations/perf-probes/class-plan/REPORT.md.
 
-**Two of the probe's decisions stay as the patch has them.** Decision 7: where two methods of a generic type become one at an instance, the more specific one as written runs. @@The curator's answer to review-queue item 720, with its date.@@ Walk refuses such a program, so the difference gets a row (P-209), with `compiler_tests/MethodsMeetAtInstance`. Decision 8, its third case: a program's own method that has by chance the name of a library's hidden one still replaces it, on both paths. `tests/XXXUnexportedMethodName` and the report's draft 2 hold it, and the rung for it is on the list after this batch (item 721).
+**Two of the probe's decisions stay as the patch has them.** Decision 7: where two methods of a generic type become one at an instance, the more specific one as written runs. That is the answer to review-queue item 720, decided on 25 December 2026 by the coordinator, and the curator has been told. It rests on the team's paper of 2012, by which the choice between two declarations is made on them as written (`Papers/Welterweight/inference.tick`, lines 9 to 17), and on their type checker, which judges a type once, with its parameters open. It is settled for this run. Walk refuses such a program, so the difference gets a row (P-209), with `compiler_tests/MethodsMeetAtInstance`. Decision 8, its third case: a program's own method that has by chance the name of a library's hidden one still replaces it, on both paths. `tests/XXXUnexportedMethodName` and the report's draft 2 hold it, and the rung for it is on the list after this batch (item 721).
 
 **The chain of three, mended before the launch and in the patch.** Three methods, written `find(x: Object)`, `find(x: T)`, `find(x: S)` in this order in `object Shelf[\S extends T, T extends Object\]`: at `Shelf[\Apple, Object\]` the two wider ones meet. The probe's piece ran the one written first there, `find(x: Object)`, where `find(x: T)` is the more specific one. @@What the reader's mend does and where, or that such a chain is refused at the compile, with the test that holds it; and what the comparison of plans and the near tests of the one library showed on the stack with it.@@
 
@@ -485,7 +468,7 @@ By the curator's word all of this moves behind the ten. The order is mine: first
 **Ready, a rung each**
 
 1. **Numerals in a pair choose as numerals alone do** (R-1705, with walk's R-1558, and R-1769), written or out of a branch, on both paths, with one walk over an argument's tuples (the review's 8 and 9). First, since a wrong function runs in silence, and this batch makes one case more of it.
-2. **Walk's half of 720:** the more specific one as written, once he has answered.
+2. **Walk's half of 720:** the more specific one as written runs, at the instance too, with the sentence in the specification.
 3. **A library's hidden method and a program's method of the same name** (item 721), on both paths. The team's text settles it (`compile-ladder/plan-46/ask-720.md`, its last section).
 4. **The descriptors of an intersection and of a union of three** (R-559, R-1472, and the generic half of R-339): two classes of the run time and one method, small.
 5. **The caches' generations:** `StoreSweep` keeps one of another build and not four. A few lines, about 300 MB for each worktree.
@@ -517,7 +500,7 @@ Each is mine, on the evidence named. Those that the curator may want to turn rou
 4. **The second look at M and C is a reader before the launch,** not a second skeptic. The other way needs a change of the script, and a find of it would come after others have built on the piece.
 5. **Each rung lands only with those beneath it.** Climb batch 45's plan let the others go on without E, by a prepared tree. With ten pieces nobody has built such trees.
 6. **The failing runs are made on the base build,** which holds none of the pieces, since a build of each tree without its own piece would show the same.
-7. **One pair of timings, not four** ("Is microGPT slower?").
+7. **No timing** ("What is not measured").
 8. **The chain of three methods is repaired before the launch,** though the probe took it for a limit: it turns a loud failure into a quiet wrong answer. So M's rung applies its patch and does nothing else.
 9. **The readers' finds stay out of the rungs' sections,** for the six questions.
 
@@ -530,8 +513,7 @@ As it stands after the Fable review, the least sure first.
 3. **Everything falls with E or J.** I hold a refusal for unlikely, since a skeptic mends and seldom refuses, and the rehearsal has run. The stop before the gather saves the price of a gate, not the night.
 4. **Whether nine workers earn their price.** They repeat what the merge has shown, but for the failing runs. I follow the curator's word.
 5. **How the two settled files behave** if `main` gets another edit of `gather.md` or `known.tsv` before the launch. `stack46.py` settles by two rules, and says which files it settled. Read its output.
-6. **The method for microGPT.** Two programs side by side share the memory's bandwidth and the processors' cache, and parallel loops of both meet on four processors. If the three pairs scatter by more than a tenth, the answer is a bound and no number.
-7. **The disk,** until it shows 25 GB free.
+6. **The disk,** until it shows 25 GB free.
 
 ## What this rests on
 
