@@ -9225,8 +9225,19 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     private void castResult(Expr e, Type declared) {
         Expr value = passedOn(e);
         castToTypeBelow(value, declared);
-        Option<Type> t = value.getInfo().getExprType();
+        Option<Type> t = leftAt(value);
         if (t.isSome()) castTupleElement(t.unwrap(), declared);
+    }
+
+    /* The type at which the code of e leaves its value.  A call leaves it at its function's range, which
+       lies below the call's own type where the function was ascribed a wider arrow type. */
+    private Option<Type> leftAt(Expr e) {
+        Option<Type> t = e.getInfo().getExprType();
+        if (t.isNone() || !(e instanceof _RewriteFnApp)) return t;
+        Type function = ((_RewriteFnApp) e).getFunction().getInfo().getExprType().unwrap(null);
+        if (!(function instanceof ArrowType) || !function.getInfo().getStaticParams().isEmpty()) return t;
+        Type range = ((ArrowType) function).getRange();
+        return typeAnalyzer.lteq(range, t.unwrap()) ? Option.some(range) : t;
     }
 
     /* The expression whose value e passes on, at whose type that value is on the stack.  The type of e can

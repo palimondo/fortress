@@ -14,6 +14,22 @@ plain(o: Any): (Shape, Any) = typecase o of
     else => throw FailCalled("no string")
   end
 
+pairOf(k: ZZ32): (Disc, ZZ32) = (Disc, k)
+adder(k: ZZ32): Any -> ZZ32 = fn (x: Any): ZZ32 => k + 1
+
+ofCall(o: Any): (Shape, Any) = typecase o of
+    String => (pairOf typed (ZZ32 -> (Shape, Any)))(6)
+    else => throw FailCalled("no string")
+  end
+
+ofCallInBlock(o: Any): ZZ32 -> Any = typecase o of
+    String => do
+        ignore(1)
+        (adder typed (ZZ32 -> (ZZ32 -> Any)))(7)
+      end
+    else => throw FailCalled("no string")
+  end
+
 nested(o: Any, way: ZZ32): (Shape, Any) = typecase o of
     String => do
         first(): ZZ32 = 1
@@ -68,6 +84,11 @@ taken(p: (Shape, Any)): String = do
 
 run(): () = do
     assert(taken(plain("a")), "disc1", "a clause of the ascription alone")
+    assert(taken(ofCall("a")), "disc6", "a call of a function ascribed a wider result")
+    assert(typecase (ofCallInBlock("a"))(3) of
+        k: ZZ32 => k
+        else => 0
+      end, 8, "a function that such a call at the end of a block answers")
     for way <- seq(1:5) do
       assert(taken(nested("a", way)), "disc" || way.asString, "an ascription inside the clause")
     end
