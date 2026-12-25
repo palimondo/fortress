@@ -8,7 +8,7 @@ Words used here. To *refuse* a declaration is to report an error about it. The c
 
 ## 1. What the branch brings, and how a rung takes it
 
-**The code and its tests are finished; three checks and the built merge are not run yet (`NEXT.md`).** Merge `probe/all-errors`. Section 6 has the conflicts with the other branches and how each is resolved.
+**The piece is finished.** Merge `probe/all-errors`. Section 6 has the conflicts with the other branches and how each is resolved.
 
 | file | what changes |
 |---|---|
@@ -29,7 +29,7 @@ Words used here. To *refuse* a declaration is to report an error about it. The c
 | `tools/gate-functions.sh`, `workflow-scenarios.js`, `climb-batch-workflow.js`, `batch-roles/{gate,gather,judge-tree,repair}.md` | nothing asks any more whether a patched copy still fits |
 | fifteen new and seven changed files of tests | section 4 |
 
-**What the rung must not repeat.** The tests were seen to fail on the old code (section 4). The tools were compared on two trees (section 5). The comparison of 1,675 programs stands in section 5.
+**What the rung must not repeat.** The tests were seen to fail on the old code (section 4). The tools were compared on two trees (section 5). The oracle, the class check, the comparison of 1,675 programs and the runs of all expected failures stand in section 5.
 
 **What a change of these files no longer costs.** No tool finds a line of `CodeGen.java`, `StaticChecker.java`, `TypeCheckPhase.java` or `DesugarPhase.java` by its text.
 
@@ -155,7 +155,18 @@ What the tools' settings were, `CheckStages` gets from the compiler: `Shell.useS
 
 **The class files.** NOT RUN YET: the byte oracle and the class check against the base build (`NEXT.md`).
 
-**Its own tests.** The fifteen `.test` files of section 4 and of the faults named below: `OK (15 tests)`, on `4e9e77081`. NOT RUN YET: `DeclarationChoiceJUTest` and the other unit tests of the checker and the code generator, and walk's tests of refusals.
+**The suites' tests that it can reach,** on `b28d26e33`:
+
+```
+ONE_JVM=1 …/merged-tests/junit.sh xxx ProjectFortress/compiler_tests <all 611 XXX*.test, and the 65 that link for them>
+OK (677 tests)
+FORTRESS_LIBRARY=one ONE_JVM=1 …/junit.sh xxxone ProjectFortress/one_library_tests <all 33 XXX*.test, and 10 that link for them>
+OK (44 tests)
+…/rung-inference-walk/harness-one.sh tmp/h1 <the 234 .test of tests/ with their programs, and all XXX*.fss>
+OK (377 tests)
+```
+
+These hold every expected failure of `compiler_tests/` and `one_library_tests/`, each folder in one JVM, and walk's refusals, at load and at the run. Unit tests, each class OK: `DeclarationChoiceJUTest` (4), `ComponentStoreJUTest` (26), `NeighbourCompilesJUTest` (14), `ComponentFactsJUTest` (4), `TreeReadBackJUTest`, `SiblingFolderJUTest`, `SyntaxAbstractionJUTest`. On `4e9e77081`, which lacks one condition of `GraphRepository.java`: `KeptChoiceJUTest`, `ConstraintJUTest`, `TypeAnalyzerJUTest`, `STypesUtilJUTest`, `MethodSizeJUTest`, `NumeralCoercionFoldJUTest`, `OpenedSizeTableJUTest`, `LocalTransactionCheckJUTest`, `ForkByWorkJUTest`, `ArmInLineJUTest`, and the seven on the order of the code generator's output (`DispatchOrder…`, `ClosureTableOrder…`, `GenericFinderOrder…`, `NarrowingBridgeOrder…`, `DispatchInferenceOrder…`, `ForwarderOrder…`). The build leaves `TopLevelEnvGenJUTest` out as broken (`build.xml:1397`), and it is. No whole suite was run.
 
 **Programs written to break it.** `programs/`, compiled with the branch. For each, every error shown was looked at in the source, and every error put there was looked for.
 
@@ -172,20 +183,19 @@ These, the 1,675 programs and `ComponentStoreJUTest` found five faults of the br
 
 ## 6. The merges
 
-Tried as merges of text; NOT BUILT YET. `probe/together` (`0dddd369e`) holds `entry`, `native-node`, `tree-check`, `class-plan-switch` and `one-evaluator`, so one merge of this branch into it meets what the gather meets:
+Tried as merges of text, not built. `evidence/onto-together.py` makes the resolutions of the table in one step; run on `b28d26e33` and `0dddd369e` it left no conflict, and no name that this branch or another took away is still used in the merged sources or tools. `probe/together` (`0dddd369e`) holds `entry`, `native-node`, `tree-check`, `class-plan-switch` and `one-evaluator`, so one merge of this branch into it meets what the gather meets:
 
 | file | the conflict | the resolution |
 |---|---|---|
 | `CodeGen.java`, `generateTopLevelOverloads` | `entry` calls `os.generateAnOverloadDefinition(cw)`, without `s2` | this branch's `try` around the whole, with `entry`'s call; `s` and `s2` go |
 | `CodeGen.java`, the orphaned functional methods | `entry` has `functionalMethodWrapper(ofm.ast())` for the body | `entry`'s body, after this branch's `if (refusals.isEmpty())` before the line that is printed |
 | `CodeGen.java`, `forComponent` | `class-plan-switch`'s loop `if (ClassPlan.SHOW) …` stands where `EachDeclaration each` is made | both, its loop first |
-| `CodeGen.java`, `instanceInitForObject` | none with this branch's present form: `one-evaluator`'s call of `evalBeside` stays as it is | |
 | `Shell.java`, `subMain` | `native-node` takes out `BuiltinPrimitiveRewriter.setEnabled(false)`, which this branch moved | this branch's text; delete that line in `useSettingsOf`, or the build fails, since the class is gone |
 | `tools/distance/shadow-patch.py` | changed by `tree-check`, deleted here | deleted: its reason, the tolerant mode, is gone |
 
 `StaticChecker.Check.noneOpen` can then be the call of `assertAfterTypeChecking` alone, since `tree-check`'s throws itself.
 
-Alone against this branch: `runtime-alone` and `one-evaluator` have no conflict. `place-and-form-build` (`02d0e6205`) has five in `CodeGen.java`: the three above of `entry`; `forChainExpr` is deleted beside `EachDeclaration`, which stays; `instanceInitForObject` takes `params` too, inside this branch's `try`; the body of `emitNumeralSiteInitializer` stays for one place, with its `compile(site.whole, Wanted.ANY)`. There `fieldsAlone` must call `g.compile(init, Wanted.ANY)` in place of `init.accept(g)`, which no conflict shows. `class-check-gate` (`4f967eed5`) has three, in `batch-roles/{gate,repair}.md` and `workflow-scenarios.js`: its new text, without its sentences and constants on stale shadows and `stages-fit.sh`.
+Alone against this branch: `runtime-alone` and `one-evaluator` have no conflict. `place-and-form-build` (`02d0e6205`) has five in `CodeGen.java`: the two above of `entry`; `forChainExpr` is deleted beside `EachDeclaration`, which stays; `instanceInitForObject` takes `params` too, inside this branch's `try`; the body of `emitNumeralSiteInitializer` stays for one place, with its `compile(site.whole, Wanted.ANY)`. There `fieldsAlone` must call `g.compile(init, Wanted.ANY)` in place of `init.accept(g)`, which no conflict shows. `class-check-gate` (`4f967eed5`) has three, in `batch-roles/{gate,repair}.md` and `workflow-scenarios.js`: its new text, without its sentences and constants on stale shadows and `stages-fit.sh`.
 
 `entry` and `native-node` conflict with each other in three generated files of `nodes/`: the generator writes them again. `entry` and `class-plan-switch` conflict in `OverloadSet.java`; `probe/together` has that resolved.
 
