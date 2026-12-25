@@ -1,0 +1,39 @@
+component GetterNameInObjectExpressionWalk
+export Executable
+
+(* In the body of a type with a getter, an object expression names without a receiver its own field and its own dotted method of the getter's name; its own getter can have the name of a size parameter of the function around it, and a field that of a type parameter of its object (basic/declarations.tex, sections "Namespaces" and "Reach and Scope of Declarations"; basic/objects.tex, section "Field Declarations"). *)
+
+trait T
+  through(): ZZ32
+end
+
+object O
+  getter size(): ZZ32 = 1
+  ownField(): T = object extends T
+      size: ZZ32 = 20
+      through(): ZZ32 = size
+    end
+  ownMethod(): T = object extends T
+      size(x: ZZ32): ZZ32 = x + 3
+      through(): ZZ32 = size(30)
+    end
+end
+
+trait Sized
+  getter n(): ZZ32
+end
+
+besideSize[\nat n\](): Sized = object extends Sized
+    getter n(): ZZ32 = 14
+  end
+
+object BesideType[\X\](X: ZZ32) end
+
+run(): () = do
+  assert(O.ownField().through(), 20, "an object expression's own field of the getter's name")
+  assert(O.ownMethod().through(), 33, "an object expression's own method of the getter's name")
+  assert((besideSize[\3\]()).n, 14, "an object expression's own getter of the name of a size parameter around it")
+  assert(BesideType[\String\](4).X, 4, "a field of the name of its object's type parameter")
+end
+
+end

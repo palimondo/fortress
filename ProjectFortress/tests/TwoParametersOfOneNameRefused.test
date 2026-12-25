@@ -1,0 +1,1 @@
+load_exception_matches=(?s)(?=(.*(Variable|Field) \\w+ is already declared at ){8})(?=.*OneNameRefused\\.fss:5:17[-:0-9]*\\s+Variable x is already declared at [^\\n]*OneNameRefused\\.fss:5:8)(?=.*Variable a is)(?=.*Variable n is)(?=.*Field p is)(?=.*Variable m is)(?=.*Variable l is)(?=.*Variable w is).*Variable g is.*

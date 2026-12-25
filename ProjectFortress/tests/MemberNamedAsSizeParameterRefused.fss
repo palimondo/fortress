@@ -1,0 +1,29 @@
+(* A field, a getter, a setter or a dotted method that a trait or an object declares under the name of one of its own size or bool parameters is refused at its declaration: both declare the name as a value's in that one declaration, and neither shadows the other (declarations.tex, sections "Namespaces" and "Reach and Scope of Declarations"). *)
+component MemberNamedAsSizeParameterRefused
+export Executable
+
+object ValueParameter[\nat a\](a: ZZ32) end
+
+object Field[\nat b\]
+  b: ZZ32 = 5
+end
+
+object Getter[\int c\]
+  getter c(): ZZ32 = 11
+end
+
+object Setter[\nat d\]
+  setter d(x: ZZ32): () = ()
+end
+
+object Method[\bool e\]
+  e(x: ZZ32): ZZ32 = x + 1
+end
+
+trait InTrait[\nat g\]
+  getter g(): ZZ32
+end
+
+run(): () = println("members named as size parameters accepted")
+
+end

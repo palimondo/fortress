@@ -158,6 +158,8 @@ tests/GenericWhereBesideUnboundedWalk.fss	one
 tests/GetterInheritedBesideMethodPQ.fss	one
 tests/GetterInheritedBesideMethodQP.fss	one
 tests/GetterInheritedBesideOwnMethod.fss	one
+tests/GetterNameBesideLocalWalk.fss	one
+tests/GetterNamedNakedRefusedWalk.fss	one
 tests/GetterReadMostSpecificWalk.fss	one
 tests/GrainKnobDefaultWalk.fss	one
 tests/HiddenFieldBesideFunctionalMethod.fss	one
@@ -198,6 +200,7 @@ tests/MappedArrayReverseWalk.fss	one
 tests/MatrixProductLeafWalk.fss	one
 tests/MaybeIsNothingWalk.fss	one
 tests/MeetRuleOverlapRefused.fss	one
+tests/MemberNamedAsSizeParameterRefused.fss	one
 tests/MethodStaticArgCases.fss	one
 tests/MethodStaticArgDeclaredDomain.fss	one
 tests/MethodStaticArgInference.fss	one
@@ -323,6 +326,7 @@ tests/SizeConditionPowerRefusedWalk.fss	one
 tests/SizeConditionTypeLoadsWalk.fss	one
 tests/SizeConditionTypeRefusedWalk.fss	one
 tests/SizeConditionsWalk.fss	one
+tests/SizeParameterAsTypeRefused.fss	one
 tests/SmallIntegerNotIntoRR32Refused.fss	one
 tests/SmallIntegerTypes.fss	one
 tests/SplitMixLxmJdkOutputs.fss	one
@@ -354,6 +358,7 @@ tests/TryFinallyNoCatchWalk.fss	one
 tests/TupleBinding.fss	one
 tests/TupleBinding2.fss	one
 tests/TupleOrderMixedWalk.fss	one
+tests/TwoParametersOfOneNameRefused.fss	one
 tests/TypeAliasApiDeclaredTwiceRefused.fss	one
 tests/TypeAliasDeclaredTwiceRefused.fss	one
 tests/TypeAliasExpansion.fss	one
@@ -369,6 +374,7 @@ tests/TypecaseTypeParamArmWalk.fss	one
 tests/TypecaseUndefinedArmWalk.fss	one
 tests/TypecaseUndefinedNameInArmTypeWalk.fss	one
 tests/UnderscoreId.fss	one
+tests/UnderscoreParametersWalk.fss	one
 tests/UnwrittenBigMinMaxWalk.fss	one
 tests/UnwrittenComprehensionDeclaredTypeWalk.fss	one
 tests/UnwrittenEmptyFloatSumWalk.fss	one

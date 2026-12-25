@@ -169,6 +169,23 @@ public class TypeDisambiguator extends NodeUpdateVisitor {
     }
 
     /**
+     * Refuses the covariant and contravariant modifiers on the static parameters of
+     * a declaration that is no trait's: they relate the instances of a trait
+     * (Documentation/Specification/Prose/Language/types.tick, on a covariant
+     * parameter of a trait declaration; Papers/Variance/lang.tex, "Syntax").
+     */
+    private void refuseVariance(List<StaticParam> params, String whose, String why) {
+        for (StaticParam p : params)
+            if (p.getVariance() != 0)
+                error("Type error: static parameter " + p.getName().getText() + " of the " + whose +
+                      " is declared to be " + (p.getVariance() == 1 ? "covariant" : "contravariant") +
+                      ", but " + why, p);
+    }
+
+    private static final String ONLY_A_TRAITS =
+        "only a trait's static parameters can be: write it without the modifier";
+
+    /**
      * Return a TypeDisambiguator for the reach of the variables that the given
      * where clause binds, of every kind: refuses each that is declared there
      * already, and holds their names against the declarations inside.  It puts
@@ -257,6 +274,9 @@ public class TypeDisambiguator extends NodeUpdateVisitor {
      */
     @Override
     public Node forObjectDecl(final ObjectDecl that) {
+        // An object type has no strict subtype but the bottom type.
+        refuseVariance(NodeUtil.getStaticParams(that), "object " + NodeUtil.getName(that),
+                       "an object's static parameters are always invariant");
         TypeDisambiguator v = this.extend(NodeUtil.getStaticParams(that));
         // The type aliases that its where clause declares are in scope in the
         // object, but for its extends clause, as a trait's are.
@@ -285,6 +305,7 @@ public class TypeDisambiguator extends NodeUpdateVisitor {
      */
     @Override
     public Node forTypeAlias(final TypeAlias that) {
+        refuseVariance(that.getStaticParams(), "type alias " + that.getName(), ONLY_A_TRAITS);
         TypeDisambiguator v = this.extend(that.getStaticParams());
         return forTypeAliasOnly(that,
                                 that.getInfo(),
@@ -299,6 +320,7 @@ public class TypeDisambiguator extends NodeUpdateVisitor {
      */
     @Override
     public Node forFnDecl(final FnDecl that) {
+        refuseVariance(NodeUtil.getStaticParams(that), "function or method " + NodeUtil.getName(that), ONLY_A_TRAITS);
         // The type aliases that its where clause declares are in scope in it.
         TypeDisambiguator v = this.extend(NodeUtil.getStaticParams(that))
                                   .declareWhereVariables(NodeUtil.getWhereClause(that))
@@ -485,7 +507,9 @@ public class TypeDisambiguator extends NodeUpdateVisitor {
             }
             return typeConsHandler.value(newN);
         } else {
-            if (_env.hasTypeParam(n).isSome()) {
+            Option<StaticParam> param = _env.hasTypeParam(n);
+            if (param.isSome()) {
+                if (refuseOtherKind(n, param.unwrap())) return that;
                 return variableHandler.value();
             } else {
                 Set<Id> typeConses = _env.explicitTypeConsNames(n);
@@ -508,6 +532,65 @@ public class TypeDisambiguator extends NodeUpdateVisitor {
                 return result;
             }
         }
+    }
+
+    /**
+     * Refuses the name of a static parameter where a type stands, unless the
+     * parameter is a type parameter: any other names a value of its kind
+     * (trait-parameters.tex, "Nat and Int Parameters", "Bool Parameters",
+     * "Dimension and Unit Parameters").  True where it refuses.
+     */
+    private boolean refuseOtherKind(Id n, StaticParam param) {
+        if (NodeUtil.isTypeParam(param)) return false;
+        String kind = param.getKind().accept(new NodeAbstractVisitor<String>() {
+            @Override
+            public String forKindBool(KindBool k) {
+                return "a bool";
+            }
+
+            @Override
+            public String forKindDim(KindDim k) {
+                return "a dim";
+            }
+
+            @Override
+            public String forKindInt(KindInt k) {
+                return "an int";
+            }
+
+            @Override
+            public String forKindNat(KindNat k) {
+                return "a nat";
+            }
+
+            @Override
+            public String forKindUnit(KindUnit k) {
+                return "a unit";
+            }
+
+            @Override
+            public String forKindOp(KindOp k) {
+                return "an opr";
+            }
+        });
+        error(n.getText() + " is undefined here: it is " + kind + " parameter, and only a type or a type parameter" +
+              " can stand here.", n);
+        return true;
+    }
+
+    /**
+     * A static argument that is the name of a static parameter of another kind
+     * than a type is an argument of that kind (forTypeArgOnly), so the name is
+     * not read as a type's.
+     */
+    @Override
+    public Node forTypeArg(TypeArg that) {
+        if (that.getTypeArg() instanceof VarType) {
+            Option<StaticParam> param = _env.hasTypeParam(((VarType) that.getTypeArg()).getName());
+            if (param.isSome() && !NodeUtil.isTypeParam(param.unwrap()))
+                return forTypeArgOnly(that, that.getInfo(), that.getTypeArg());
+        }
+        return super.forTypeArg(that);
     }
 
     /**
@@ -552,6 +635,8 @@ public class TypeDisambiguator extends NodeUpdateVisitor {
 
                         @Override
                         public StaticArg forKindType(KindType p) {
+                            Option<StaticParam> named = _env.hasTypeParam(name);
+                            if (named.isSome()) refuseOtherKind(name, named.unwrap());
                             return a;
                         }
 

@@ -1,0 +1,24 @@
+(* Two parameters of one name in one declaration are refused, as no parameter shadows another: a function's, wherever the two stand, a method's, a local function's, a function expression's and an object's, a size parameter beside a value parameter, and two names of one generator (declarations.tex, sections "Namespaces" and "Reach and Scope of Declarations"). *)
+component TwoParametersOfOneNameRefused
+export Executable
+
+second(x: ZZ32, x: ZZ32): ZZ32 = x
+apart(a: ZZ32, b: ZZ32, a: ZZ32): ZZ32 = b
+size[\nat n\](n: ZZ32): ZZ32 = n
+
+object Fields(p: ZZ32, p: ZZ32) end
+
+object O
+  method(m: ZZ32, m: ZZ32): ZZ32 = m
+end
+
+pairs(): Generator[\(ZZ32, ZZ32)\] = seq(0#1).cross[\ZZ32\](0#1)
+
+run(): () = do
+  local(l: ZZ32, l: ZZ32): ZZ32 = l
+  e: (ZZ32, ZZ32) -> ZZ32 = fn (w: ZZ32, w: ZZ32): ZZ32 => w
+  for (g, g) <- pairs() do () end
+  println("two parameters of one name accepted: " second(1, 2))
+end
+
+end
