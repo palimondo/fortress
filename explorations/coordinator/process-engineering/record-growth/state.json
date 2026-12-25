@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "batch": "44b",
-  "landed_at": "2026-12-24T15:10:47Z",
-  "commit": "54cdbf997",
+  "batch": "45",
+  "landed_at": "2026-12-25T05:03:06Z",
+  "commit": "07584b10b",
   "phases": [
     {"n": 1, "name": "What is decided", "status": "done", "batches": 2, "rungs": 4},
     {"n": 2, "name": "The tower flips", "status": "done", "batches": 4, "rungs": 7},
     {"n": 3, "name": "The checker at zero", "status": "done", "batches": 23, "rungs": 81},
-    {"n": 4, "name": "The switch-over", "status": "active", "batches": 37, "rungs": 163},
+    {"n": 4, "name": "The switch-over", "status": "active", "batches": 38, "rungs": 170},
     {"n": 5, "name": "microGPT compiles", "status": "done", "batches": 5, "rungs": 19},
-    {"n": 6, "name": "microGPT fast", "status": "active", "batches": 10, "rungs": 23}
+    {"n": 6, "name": "microGPT fast", "status": "active", "batches": 11, "rungs": 29}
   ],
   "batches_before_plan": 7,
   "rungs_before_plan": 27,
@@ -17,10 +17,10 @@
   "distance": 0,
   "bindings": {"both": 402, "of": 430},
   "microgpt": {"walk": {"pass": 3, "of": 3}, "compiled": {"pass": 3, "of": 3}},
-  "tests": {"run": 4794, "failed": 0},
+  "tests": {"run": 4952, "failed": 0},
   "step_ms": {"c4": 10.81, "c5": 10.05, "java": 0.113, "facts": ["F-508", "F-355"]},
-  "next": "45",
-  "running": {"batch": "45", "rungs": 13, "since": "2026-12-24T16:13:36Z"},
+  "next": "46",
+  "running": null,
   "rungs": [
     {"batch": "ladder climb", "rung": "1", "phase": "0", "label": "Equality in the compiler prelude"},
     {"batch": "ladder climb", "rung": "2", "phase": "0", "label": "HasRank in the compiler prelude"},
@@ -345,7 +345,20 @@
     {"batch": "batch 44b", "rung": "F", "phase": "4", "label": "inherited fields and getters and setters"},
     {"batch": "batch 44b", "rung": "W", "phase": "4", "label": "walk load check over varargs and override at Any"},
     {"batch": "batch 44b", "rung": "K", "phase": "6", "label": "first error of a failed class and array factories"},
-    {"batch": "batch 44b", "rung": "P", "phase": "4", "label": "pair or void at a parameter of type Any"}
+    {"batch": "batch 44b", "rung": "P", "phase": "4", "label": "pair or void at a parameter of type Any"},
+    {"batch": "batch 45", "rung": "N", "phase": "6", "label": "one reader and one writer of the compiled names"},
+    {"batch": "batch 45", "rung": "D", "phase": "6", "label": "five questions of the checker answered in one place each"},
+    {"batch": "batch 45", "rung": "C", "phase": "6", "label": "what names a kept result and a deleted source's classes"},
+    {"batch": "batch 45", "rung": "H", "phase": "6", "label": "integer helpers tested against exact arithmetic"},
+    {"batch": "batch 45", "rung": "X", "phase": "4", "label": "export check over mutable fields and header order"},
+    {"batch": "batch 45", "rung": "B", "phase": "6", "label": "a task begins and ends in one place"},
+    {"batch": "batch 45", "rung": "L", "phase": "4", "label": "walk's imports and overloads"},
+    {"batch": "batch 45", "rung": "T", "phase": "4", "label": "numerals in tuples out of a branch"},
+    {"batch": "batch 45", "rung": "O", "phase": "6", "label": "one order of declarations"},
+    {"batch": "batch 45", "rung": "F", "phase": "4", "label": "api tool and tests that were owed"},
+    {"batch": "batch 45", "rung": "Q", "phase": "4", "label": "four wrong programs refused"},
+    {"batch": "batch 45", "rung": "V", "phase": "4", "label": "valid programs that died at a parameter"},
+    {"batch": "batch 45", "rung": "U", "phase": "4", "label": "results at their declared types"}
   ],
   "yardsticks": [
     {"program": "java", "step_ms": 0.116, "positions": 16},
