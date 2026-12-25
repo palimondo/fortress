@@ -14,12 +14,14 @@ package com.sun.fortress.compiler.codegen;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.TreeMap;
 
 import com.sun.fortress.compiler.index.Functional;
 import com.sun.fortress.exceptions.CompilerError;
+import com.sun.fortress.exceptions.MultipleStaticError;
 import com.sun.fortress.exceptions.StaticError;
 import com.sun.fortress.nodes.IdOrOp;
 import com.sun.fortress.nodes.LValue;
@@ -60,17 +62,32 @@ final class Refusals {
         note(first, t);
     }
 
+    boolean isEmpty() {
+        return thrown.isEmpty();
+    }
+
     /** The declaration was refused before the code of any was made. */
     void unprepared(Node declaration) {
-        if (declaration instanceof ObjectDecl) unprepared.add(NodeUtil.getName((ObjectDecl) declaration).getText());
+        unprepared.addAll(namesOf(declaration));
+    }
+
+    boolean isUnprepared(Node declaration) {
+        return !Collections.disjoint(unprepared, namesOf(declaration));
+    }
+
+    private static List<String> namesOf(Node declaration) {
+        List<String> names = new ArrayList<String>();
+        if (declaration instanceof ObjectDecl) names.add(NodeUtil.getName((ObjectDecl) declaration).getText());
         else if (declaration instanceof _RewriteFnOverloadDecl)
-            unprepared.add(((_RewriteFnOverloadDecl) declaration).getName().getText());
-        else for (LValue v : ((VarDecl) declaration).getLhs()) unprepared.add(v.getName().getText());
+            names.add(((_RewriteFnOverloadDecl) declaration).getName().getText());
+        else for (LValue v : ((VarDecl) declaration).getLhs()) names.add(v.getName().getText());
+        return names;
     }
 
     private void note(HasAt place, Throwable t) {
         if (!Useful.canGoOnAfter(t)) throw (Error) t;
-        thrown.putIfAbsent(StaticError.make(text(place, t)), t);
+        if (t instanceof MultipleStaticError) for (StaticError e : (MultipleStaticError) t) thrown.putIfAbsent(e, t);
+        else thrown.putIfAbsent(StaticError.make(text(place, t)), t);
     }
 
     private static Set<String> namesIn(Node tree) {
@@ -94,14 +111,13 @@ final class Refusals {
     /** Throw what was noted: a single one as it came, several as one error that lists them. */
     void report() {
         if (thrown.isEmpty()) return;
-        List<Throwable> each = new ArrayList<Throwable>(thrown.values());
+        Set<Throwable> each = new LinkedHashSet<Throwable>(thrown.values());
         if (each.size() == 1) {
-            if (each.get(0) instanceof Error) throw (Error) each.get(0);
-            throw (RuntimeException) each.get(0);
+            Throwable only = each.iterator().next();
+            if (only instanceof Error) throw (Error) only;
+            throw (RuntimeException) only;
         }
-        StringBuilder texts = new StringBuilder();
-        for (StaticError e : thrown.keySet()) texts.append("\n").append(e);
-        CompilerError all = new CompilerError(texts.toString());
+        CompilerError all = new CompilerError(new ArrayList<StaticError>(thrown.keySet()));
         for (Throwable t : each) all.addSuppressed(t);
         throw all;
     }

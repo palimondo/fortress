@@ -77,7 +77,7 @@ object FollowUps {
     val refused = new Refused(component, env)
     val apis = toListFromImmutable(ofApis)
     for (e <- apis) places(e) match {
-      case List(p) => refused.inApi(p)
+      case List(p) => refused.at(p, false)
       case _ =>
     }
     toJavaList(toListFromImmutable(errors).filterNot(settledBy(apis, _)).flatMap {
@@ -152,19 +152,17 @@ private class Refused(unit: CompilationUnit, env: GlobalEnvironment) {
   private var owners = Set[String]()
 
   /** An error lies at p. One of a type check at a whole declaration is about its body. */
-  def at(p: Span, typing: Boolean): scala.Unit = {
-    for (d <- declarations.filter(_.contains(p)).lastOption)
-      if (if (d.inBody(p) || typing && d.isAt(p)) d.typeIsFound else true) refuse(d)
-  }
+  def at(p: Span, typing: Boolean): scala.Unit =
+    for (d <- declarationAt(p) if !(d.inBody(p) || typing && d.isAt(p)) || d.typeIsFound) refuse(d)
 
   /** The declaration at p is refused. */
   def declaration(p: Span): scala.Unit = declarations.filter(_.isAt(p)).foreach(refuse)
 
-  /** An error lies at p in an api. */
-  def inApi(p: Span): scala.Unit =
-    for (api <- apis if NU.getSpan(api).getFileName == p.getFileName;
-         d <- Declared.in(api).filter(_.contains(p)).lastOption)
-      refuse(d)
+  /* The innermost declaration around p, in the unit or in an api. */
+  private def declarationAt(p: Span): Option[Declared] = {
+    def isOf(u: CompilationUnit) = NU.getSpan(u).getFileName == p.getFileName
+    (if (isOf(unit)) declarations else apis.filter(isOf).flatMap(Declared.in(_))).filter(_.contains(p)).lastOption
+  }
 
   private def refuse(d: Declared): scala.Unit = if (!refused(d.place)) {
     refused += d.place
@@ -196,7 +194,7 @@ private class Refused(unit: CompilationUnit, env: GlobalEnvironment) {
       e.without(d => { val api = new Declared(d, None)
                        api.names.exists(n => names(n) || owners(n)) || reads(api) })
     case _ =>
-      if (FollowUps.places(e).exists(p => declarations.filter(_.contains(p)).lastOption.exists(reads))) None else Some(e)
+      if (FollowUps.places(e).exists(declarationAt(_).exists(reads))) None else Some(e)
   }
 
   /** Whether the code at the error's place, or its text, names a refused declaration. */
