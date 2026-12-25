@@ -103,7 +103,9 @@ The five are known: three of `GenericMethodBoundsBesideInherited` and the two of
 - *The six closures* are lost and gained as one: each answers a typecase inside `FORWARD_CMP` (`Library/RangeInternals.fss:747` and five more), and the union type in its descriptor was the raw one of the arms' types, `java.lang.Object` among them, and is their join now. That is J's typecase of the right type, and not this rung's.
 - *Three interface methods stand nowhere beside:* `region` at the two or three elements of a tuple, of `Array2`, `Array3` and `Matrix`. The probe's table says of these that "each stands, with code, in the interface beside it". They come from `Indexed`'s interface instead, which the class loader writes at the tuple with both forms (`Instantiater.callAtTuple`). A program of this shape runs: a library's `trait Pairs extends Holder[\(ZZ32, ZZ32)\]` calls `p.one(1, 2)` and `p.one((1, 2))` of an unexported `one(x: T)`, on an object of another component, and so for a generic trait and for one at `(T, ZZ32)`.
 
-**2. A program that is refused anew.** Two shapes, both against the one library, each with 'Can't compile a varargs method beside another of its name with as many parameters yet, where some arguments can fit both.':
+*Since the skeptic's `873790aa55`* 103 methods more are gone from the classes beside the traits' interfaces, and 129 more stand in objects: the slots of the methods that no api declares, which the interface beside each trait's gives by default. `SKEPTIC.md`, "F4".
+
+**2. A program that is refused anew.** Three more shapes stopped with this patch where they ran or compiled before, by a fault of it, and run again since the skeptic's `6b17633265` and `a9d4522786` (`SKEPTIC.md`, "F1" and "F2"). Two shapes stay refused, both against the one library, each with 'Can't compile a varargs method beside another of its name with as many parameters yet, where some arguments can fit both.':
 
 - an object's generic `m[\T\](x: T)` beside its varargs `m(xs: ZZ32...)` (R-1792). It compiled, and a call that ran the generic one died as its class loaded, `VerifyError`. A call that ran the varargs one answered right, and such a program is refused now;
 - an object's own `m(x: ZZ32)` beside an inherited `m(xs: ZZ32...)` (R-1724). It compiled, and its class failed verification.
@@ -161,7 +163,7 @@ One, which the probe's report does not have: `Specification/fortress/preamble.te
 Each has its row or a draft in `record.md`:
 
 - R-1695 (narrower), R-1086, R-1724, R-1792 (each with a new claim), and notes on R-1257, R-1264 and R-1389.
-- New and open: a hidden method replaced by another component's (NEW-M-1), a varargs method with fewer parameters (NEW-M-2), walk's refusal at an instance (NEW-M-3), and the four expected failures (NEW-M-6 to NEW-M-9).
+- New and open: a hidden method replaced by another component's (NEW-M-1), a varargs method with fewer parameters (NEW-M-2), walk's refusal at an instance (NEW-M-3), and three of the four expected failures (NEW-M-6, NEW-M-7, NEW-M-9). The fourth, NEW-M-8, is mended by the skeptic, who found NEW-M-10 to NEW-M-17.
 - New and closed at once: NEW-M-4 and NEW-M-5.
 - `evidence/WhereBoundRepeated.fss`: where an object declares its trait's generic method again with a narrower `where` bound, both paths run the object's for each argument, in silence. R-1389 has it.
 - Draft 1 of the probe's report needs no row: `GenericMethodNarrowedSameParameterName` holds it.
