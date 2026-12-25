@@ -33,6 +33,7 @@ tests/AsRR64GetterWalk.fss	one
 tests/AtomicNestedReadsKeptWalk.fss	one
 tests/BadEncloser.fss	one
 tests/BigMinMax.fss	one
+tests/BodyFieldOfArrowTypeAppliedWalk.fss	one
 tests/BooleanEquivalenceWalk.fss	one
 tests/BooleanOplusNandNorMajorityWalk.fss	one
 tests/BooleanOps.fss	one
@@ -120,6 +121,7 @@ tests/FoldedQuotientAtRR64Walk.fss	one
 tests/ForbidClauseWalk.fss	one
 tests/FunctionalMethodMeetObjectExpressionWalk.fss	one
 tests/FunctionalMethodMeetProvided.fss	one
+tests/FunctionalPairBesideTwoParamsWalk.fss	one
 tests/GS0.fss	one
 tests/GS1.fss	one
 tests/GS3.fss	one
@@ -144,6 +146,7 @@ tests/GenericMethodBoundSameNameWalk.fss	one
 tests/GenericMethodOverloadArity.fss	one
 tests/GenericMethodOverloadSetWalk.fss	prelude
 tests/GenericMethodWrittenBoundsWalk.fss	one
+tests/GenericNullaryBesideOneAtVoid.fss	one
 tests/GenericObjectFunctionalMethodStaticArgWalk.fss	one
 tests/GenericOverloadBoundsApart.fss	one
 tests/GenericOverloadStaticArgKindsWalk.fss	one
@@ -164,7 +167,12 @@ tests/GetterReadMostSpecificWalk.fss	one
 tests/GrainKnobDefaultWalk.fss	one
 tests/HiddenFieldBesideFunctionalMethod.fss	one
 tests/ImmutableArrayRangeSubscript.fss	one
+tests/ImportAliasTypeWalk.fss	one
+tests/ImportExceptLibrarysWalk.fss	one
 tests/ImportedCoverMeetRuleWalk.fss	one
+tests/ImportedOperatorNamedAsLibrarysWalk.fss	one
+tests/ImportedTypeNamedAsLibrarysWalk.fss	one
+tests/ImportedTypeOfTwoApisWalk.fss	one
 tests/InferCoercionRungK.fss	one
 tests/InferContravariantWalk.fss	one
 tests/InferExpectedTypeCall.fss	one
@@ -175,6 +183,7 @@ tests/InferUnfixedBoundWalk.fss	one
 tests/InferVarargs.fss	one
 tests/InferredIntegerBindingWalk.fss	one
 tests/InferredStringStaticArgWalk.fss	one
+tests/InheritedMethodUnimportedApiWalk.fss	one
 tests/InheritedOverload2.fss	one
 tests/InitOrderWithMutable.fss	one
 tests/IntSemanticsRungI.fss	one
@@ -268,6 +277,7 @@ tests/NumeralWithNN32.fss	one
 tests/NumeratorPerType.fss	one
 tests/ObjectExprFieldLaterFieldRefusedWalk.fss	one
 tests/ObjectFieldShadowing.fss	one
+tests/OnDemandOperatorMethodBesideFunctionWalk.fss	one
 tests/OpenRangeInferredIndexWalk.fss	one
 tests/OprParamBesideGenericMethodWalk.fss	one
 tests/OprParamInstanceFixesOperatorWalk.fss	one
@@ -349,6 +359,7 @@ tests/SystemArgsWalk.fss	one
 tests/TestCompiledEnvironments.fss	one
 tests/TestCompiledNestedImports.fss	one
 tests/TestModifierWalk.fss	one
+tests/TightJuxtFrontOnceWalk.fss	one
 tests/ToTheEOLComment.fss	one
 tests/TraitGenericMethodInference.fss	one
 tests/TraitGenericMethodValueBoundWalk.fss	one
@@ -394,9 +405,9 @@ tests/WhereBoundCoercionWalk.fss	one
 tests/WhereBoundOverloadWalk.fss	one
 tests/WrapOperatorsRungD.fss	one
 tests/XXXAbstractMethodGenericBodyWalk.fss	one
+tests/XXXAbstractPairCoveredByPartsWalk.fss	one
 tests/XXXArrowCoercionFnArgument.fss	one
 tests/XXXAsIfBoundWalk.fss	one
-tests/XXXBodyFieldOfArrowTypeAppliedWalk.fss	one
 tests/XXXBooleanTypeAsValueWalk.fss	one
 tests/XXXCoercionOwnStaticRungK.fss	one
 tests/XXXCoercionReturnRungC.fss	one
@@ -411,18 +422,16 @@ tests/XXXExpectedTypeThroughIfWalk.fss	one
 tests/XXXExpectedTypeTupleElementWalk.fss	one
 tests/XXXFieldAssignedVoidWalk.fss	one
 tests/XXXFoldedNegativeConstantAtRR32Walk.fss	one
-tests/XXXFunctionalPairBesideTwoParamsWalk.fss	one
 tests/XXXGenericMethodBesidePlainAtTraitWalk.fss	one
 tests/XXXGenericMethodBoundUnimportedApiWalk.fss	one
 tests/XXXGenericMethodReceiverEqualDomainWalk.fss	one
 tests/XXXGenericMethodSharedKeyMeetWalk.fss	one
 tests/XXXGenericMethodTraitWhereWalk.fss	one
-tests/XXXGenericNullaryBesideOneAtVoid.fss	one
+tests/XXXGenericNestedPairConvertsWalk.fss	one
 tests/XXXGenericObjectFunctionalMethodStaticArgOverloadedWalk.fss	one
 tests/XXXGenericPairWhereExcludesTogetherWalk.fss	one
 tests/XXXGetterCalledWithParensRefusedWalk.fss	one
 tests/XXXImportedCoverExportedWalk.fss	one
-tests/XXXImportedTypeNamedAsLibrarysWalk.fss	one
 tests/XXXInferAboveBoundMentionsParamWalk.fss	one
 tests/XXXInferCallArgumentWalk.fss	one
 tests/XXXInferThroughBoundWalk.fss	one
@@ -432,11 +441,15 @@ tests/XXXListMapPairFunctionWalk.fss	one
 tests/XXXNatSizeExclusionWalk.fss	one
 tests/XXXNumeralAtFunctionValueWalk.fss	one
 tests/XXXNumeralBesideAnyWalk.fss	one
+tests/XXXNumeralPairsAtTypeParameterWalk.fss	one
 tests/XXXNumeralTypeParameterWalk.fss	one
 tests/XXXOprParamMethodWalk.fss	one
 tests/XXXOverloadExistentialMeetWalk.fss	one
 tests/XXXOverrideAnyOverUntypedNullaryWalk.fss	one
+tests/XXXPairParameterOverlapCoveredWalk.fss	one
 tests/XXXReductionDeclaredTypeMethodWalk.fss	one
+tests/XXXReturnRuleArrowOfParameterWalk.fss	one
+tests/XXXSizeConditionWhereVariableWalk.fss	one
 tests/XXXTopLevelVarForwardRead.fss	one
 tests/XXXTraitBoundGenericMethod.fss	one
 tests/XXXTraitMethodTypesFromImplementedWalk.fss	one
