@@ -89,3 +89,6 @@
 {"id": "16bc9303-4cf8", "file": "explorations/coordinator/review-queue-history.md", "version": "527bcf6c2616", "how": "searched", "part": "23-25, filtered", "words": "723\\|724"}
 {"id": "50a32c67-b1e8", "file": "/tmp/claude-0/s/942566632896/scratchpad/studies/way/report.md", "how": "read", "part": "1-14500 bytes"}
 {"id": "82bb3c2e-5152", "timestamp": "2026-12-25T12:06:38.547Z", "file": "explorations/coordinator/HELD.md", "version": "974360ceea6e", "how": "given", "part": "part"}
+{"id": "ae725b81-21c4", "file": "/tmp/claude-0/s/942566632896/scratchpad/studies/way/left-out.txt", "how": "read"}
+{"id": "ae725b81-21c4", "file": "/tmp/claude-0/s/942566632896/scratchpad/studies/way/fallen.txt", "how": "read", "part": "part"}
+{"id": "ae725b81-21c4", "file": "/tmp/claude-0/s/942566632896/scratchpad/studies/way/counts-with-the-rest.md", "how": "read", "part": "part"}
