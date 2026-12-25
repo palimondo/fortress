@@ -120,3 +120,6 @@
 {"id": "bf434a00-3d47", "file": "/tmp/claude-0/s/942566632896/scratchpad/skill-principles/run/one/subjects/*/log.tsv", "how": "read", "part": "part"}
 {"id": "4c4a6855-462d", "file": "/proc/sys/kernel/random/uuid", "how": "read"}
 {"id": "8e7e0c21-5e6f", "file": "/tmp/claude-0/s/942566632896/scratchpad/skill-principles/round-1.md", "how": "read", "part": "last 600 bytes"}
+{"id": "c0e26fc1-dbdf", "file": "explorations/coordinator/process-engineering/workbench/reading-blocks/studies/STUDY-CUTS.md", "tree": "fortress-study-scripts", "how": "searched", "part": "1-1 22-22 42-42 51-51 137-137 188-188", "words": "question"}
+{"id": "7332a3a0-5962", "file": "/tmp/claude-0/s/942566632896/scratchpad/across-review/review.md", "how": "read"}
+{"id": "7332a3a0-5962", "file": "/tmp/claude-0/s/942566632896/scratchpad/across-review/err.txt", "how": "read", "part": "1-400 bytes"}
