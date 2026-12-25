@@ -38,13 +38,13 @@ public class ComponentStoreJUTest extends TestCaseWrapper {
     private static int folders = 0;
 
     /** A new folder for a test's sources. */
-    private static File folder(String name) {
+    static File folder(String name) {
         File f = new File(new File(TMP, "ComponentStoreJUTest-" + System.nanoTime() + "-" + folders++), name);
         assertTrue("a scratch folder", f.mkdirs());
         return f;
     }
 
-    private static File write(File dir, String name, String... lines) throws Exception {
+    static File write(File dir, String name, String... lines) throws Exception {
         File f = new File(dir, name);
         Files.write(f.toPath(), Arrays.asList(lines), StandardCharsets.UTF_8);
         return f;
@@ -55,16 +55,16 @@ public class ComponentStoreJUTest extends TestCaseWrapper {
     }
 
     /** The exit code of the command, run in this JVM. */
-    private static int fortress(String command, File src) throws Throwable {
+    static int fortress(String command, File src) throws Throwable {
         Shell.useCompilerLibraries();
         return Shell.subMain(new String[] { command, src.getPath() });
     }
 
-    private static void compiles(String when, File src) throws Throwable {
+    static void compiles(String when, File src) throws Throwable {
         assertEquals("the exit code of the compile " + when, 0, fortress("compile", src));
     }
 
-    private static File jar(String component) {
+    static File jar(String component) {
         return new File(ProjectProperties.BYTECODE_CACHE_DIR, component + ".jar");
     }
 
@@ -123,7 +123,7 @@ public class ComponentStoreJUTest extends TestCaseWrapper {
     }
 
     /** What a command prints that is run in a JVM of its own, or a script, over this JVM's caches, and its exit code. */
-    private static String[] run(File dir, List<String> command, String... environment) throws Exception {
+    static String[] run(File dir, List<String> command, String... environment) throws Exception {
         ProcessBuilder b = new ProcessBuilder(command).directory(dir).redirectErrorStream(true);
         Map<String, String> env = b.environment();
         env.remove("JAVA_TOOL_OPTIONS");
@@ -144,7 +144,7 @@ public class ComponentStoreJUTest extends TestCaseWrapper {
         return new String[] { String.valueOf(p.waitFor()), out.toString("UTF-8").replaceAll("(?m)^Picked up .*\\R", "").trim() };
     }
 
-    private static String bin(String script) {
+    static String bin(String script) {
         return ProjectProperties.FORTRESS_AUTOHOME + "/bin/" + script;
     }
 

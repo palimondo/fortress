@@ -184,13 +184,13 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
      * that it imports, at any depth, in the order in which the classes of
      * its jar name them.  A component's class has the component's name, and
      * its class file is in the jar of that name; the classes of its jar name
-     * the class of each component whose members they use.
+     * the class of each component whose members they use.  Into named go
+     * the names of all classes outside any other that these classes name.
      */
-    public List<String> componentClasses(String component) {
+    public List<String> componentClasses(String component, Set<String> named) {
         List<String> found = new ArrayList<String>();
         found.add(component);
-        Set<String> seen = new HashSet<String>();
-        seen.add(component);
+        named.add(component);
         for (int i = 0; i < found.size(); i++) {
             java.net.URL jar = componentJar(found.get(i));
             if (jar == null) continue;
@@ -211,7 +211,7 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
                         int at = cr.getItem(k);
                         if (at == 0 || cr.readByte(at - 1) != 7) continue;   // a CONSTANT_Class entry
                         String name = topLevelName(cr.readUTF8(at, buf));
-                        if (name != null && seen.add(name) && componentJar(name) != null) found.add(name);
+                        if (name != null && named.add(name) && componentJar(name) != null) found.add(name);
                     }
                 }
             } catch (IOException ex) {

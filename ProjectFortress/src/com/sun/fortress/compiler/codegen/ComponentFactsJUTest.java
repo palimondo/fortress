@@ -207,6 +207,78 @@ public class ComponentFactsJUTest extends TestCaseWrapper {
         }
     }
 
+    private static final String SHAPES =
+        "trait Shape\n  area(): ZZ32\nend\n" +
+        "trait Holder[\\T extends Shape, nat n\\] extends { Shape }\n  held(): T\n  area(): ZZ32 = n\nend\n" +
+        "object Square(side: ZZ32) extends Shape\n  area(): ZZ32 = side side\nend\n" +
+        "object Strip(length: ZZ32) extends Shape\n  area(): ZZ32 = length\nend\n" +
+        "value object Span(low: ZZ32, high: ZZ32) extends Shape\n  middle: ZZ32 = low + high\n  area(): ZZ32 = high - low\nend\n" +
+        "value object Both[\\T extends Shape, nat n\\](one: T, two: Span) extends Holder[\\T, n\\]\n  held(): T = one\nend\n";
+
+    private static File shapes(File dir) throws Exception {
+        write(new File(dir, "FactsShapes.fsi"), "api FactsShapes\ntrait Shape\n  abstract area(): ZZ32\nend\n" +
+              "object Square(side: ZZ32) extends Shape\n  area(): ZZ32\nend\nobject Strip(length: ZZ32) extends Shape\n  area(): ZZ32\nend\nend\n");
+        File shapes = new File(dir, "FactsShapes.fss");
+        write(shapes, "component FactsShapes\nexport FactsShapes\n" + SHAPES + "end\n");
+        return shapes;
+    }
+
+    private static File scratch(String name) {
+        File dir = new File(new File(System.getProperty("java.io.tmpdir"), "ComponentFactsJUTest-" + System.nanoTime()), name);
+        assertTrue("a scratch folder for the programs", dir.mkdirs());
+        return dir;
+    }
+
+    /* The join of the two arms is the class that Square and Strip have in common. */
+    public void testAClassFileIsTheSameWhateverJarsAreThere() throws Throwable {
+        com.sun.fortress.Shell.useCompilerLibraries();
+        File dir = scratch("order"), shapes = shapes(dir), use = new File(dir, "FactsPicks.fss");
+        write(use, "component FactsPicks\nimport FactsShapes.{...}\nexport Executable\n" +
+              "pick(b: Boolean): Shape = if b then Square(3) else Strip(4) end\nrun(): () = println(pick(true).area())\nend\n");
+        Map<String, List<Byte>> before = compiledTo(use, "FactsPicks");
+        assertFalse("a jar of the other component", new File(ProjectProperties.BYTECODE_CACHE_DIR, "FactsShapes.jar").exists());
+        compiledTo(shapes, "FactsShapes");
+        forget("FactsPicks");
+        assertEquals("the program's code with the other component's jar there and without", compiledTo(use, "FactsPicks"), before);
+    }
+
+    public void testWhatIsPublishedOfATypeIsWhatItsClassesAre() throws Throwable {
+        com.sun.fortress.Shell.useCompilerLibraries();
+        File dir = scratch("types");
+        Map<String, List<Byte>> files = compiledTo(shapes(dir), "FactsShapes");
+        com.sun.fortress.repository.FortressRepository repository =
+            com.sun.fortress.Shell.specificRepository(ProjectProperties.SOURCE_PATH.prepend(dir.getPath()));
+        repository.getApi(api("FactsShapes"));
+        assertEquals("the fields of a value object", Arrays.asList("(value () ((low LIB.ZZ32) (high LIB.ZZ32) (middle LIB.ZZ32)))"),
+                     library(repository.facts(api("FactsReader"), api("FactsShapes"), "fields Span")));
+        assertEquals("the fields of a generic one", Arrays.asList("(value ((type FactsShapes.Shape) nat) ((one #0) (two FactsShapes.Span)))"),
+                     repository.facts(api("FactsReader"), api("FactsShapes"), "fields Both"));
+        assertEquals("the fields of a reference object", Collections.emptyList(), repository.facts(api("FactsReader"), api("FactsShapes"), "fields Square"));
+        ManglingClassWriter.Others others = TypeClasses.published(api("FactsReader"),
+            (api, key) -> repository.facts(api("FactsReader"), api(api), key), new com.sun.fortress.compiler.GlobalEnvironment.FromMap(repository.apis()));
+        int compared = 0;
+        for (Map.Entry<String, List<Byte>> e : files.entrySet()) {
+            String file = e.getKey().replace(".class", "");
+            if (!e.getKey().endsWith(".class") || !file.replace("$DefaultTraitMethods", "").matches("FactsShapes\\$[^$]*")) continue;
+            byte[] bytes = new byte[e.getValue().size()];
+            for (int i = 0; i < bytes.length; i++) bytes[i] = e.getValue().get(i);
+            ClassReader made = new ClassReader(bytes);
+            ManglingClassWriter.Header published = others.header(file).mangled();
+            assertEquals("the access of " + file, made.getAccess(), published.access);
+            assertEquals("the superclass of " + file, made.getSuperName(), published.superName);
+            assertEquals("the interfaces of " + file, Arrays.asList(made.getInterfaces()), Arrays.asList(published.interfaces));
+            compared++;
+        }
+        assertEquals("the classes compared", 8, compared);
+    }
+
+    /** The facts with the library's component that declares the numbers called LIB. */
+    private static List<String> library(List<String> facts) {
+        List<String> l = new ArrayList<String>();
+        for (String f : facts) l.add(f.replace("CompilerBuiltin.", "LIB."));
+        return l;
+    }
+
     public void testAFactsFileIsReadAsItWasWritten() throws Throwable {
         Map<String, List<String>> facts = new HashMap<String, List<String>>();
         facts.put("method T +", Arrays.asList("(b)", "(a)"));
