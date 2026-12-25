@@ -1704,8 +1704,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             Type t = namesOpenedSize(taken.get(i)) ? ot.unwrap() : taken.get(i);
             String tDesc = NamingCzar.jvmTypeDesc(t, component.getName(), Flatten.Role.ELEMENT);
             // Find free vars of arg
-            List<VarCodeGen> freeVars = getFreeVars(arg);
-            BASet<VarType> fvts = fvt.freeVarTypes(arg);
+            BASet<VarType> fvts = new BASet<VarType>(NodeComparator.varTypeComparer);
+            fvts.addAll(fvt.freeVarTypes(arg));
+            fvts.addAll(fvt.recur(t));
+            List<VarCodeGen> freeVars = getFreeVars(arg, fvts);
 
             // Generate descriptor for init method of task
             String init = taskConstructorDesc(freeVars);
