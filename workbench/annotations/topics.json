@@ -1472,6 +1472,7 @@
 "the instruction that has workers write facts and its origin",
 "unneeded facts, their evolution and retirement",
 "when rewritten facts enter the record beside a running batch",
+"whether listed facts would have prevented faults",
 "whether workers read FACTS and what it costs",
 "writing the bold openings of FACTS entries"
 ],
@@ -1536,6 +1537,7 @@
 "probe prototypes, their reuse, scratch files and branches",
 "process slip and its corrective measures",
 "provenance comments in test files",
+"push of untested commits during a run and the hook against it",
 "push-hold rule and the push made while stops were held",
 "race-dependent test, its withdrawal and repair",
 "record-landing workflow, its instructions and skipped runs",
