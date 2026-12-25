@@ -225,6 +225,8 @@ The comments "DRC back this out" at these lines are then answered, and go.
 - **`probe/tree-check`.** Built and tested with this branch, in a scratch worktree that is not pushed: 1,033 tests of `compiler_tests`, among them every expected failure, with three failures of two programs, both explained below.
 - **`probe/class-plan-switch`, `probe/native-node`, rung U of climb batch 45.** Read against this branch, not built with it.
 
+**Done since:** the branch is merge 9 of `probe/together`, `0ce4ff2eff`. `together/REPORT.md` says what stood at each place (sections 2 to 4) and what the runs showed (section 7.8), and where it differs from the text below, it is right: `ThrowInTupleCompiled` passes, and R-1421, R-365 and R-1562 keep the repair of `probe/runtime-alone`.
+
 **For whoever puts this branch on top of `probe/together`** (tried with `git merge-tree` at `0dddd369ea`: 12 places in `CodeGen.java`, one in `CodeGenClassWriter.java`, none in `OverloadSet.java`).
 
 *The rule.* Every method of a kind of expression, and every cast of an expression's value, is this branch's. So where `probe/together` has `accept(this)`, `evalFor`, `pushFor`, `castFor`, `castResult`, `castToTypeBelow`, `castTupleElement`, `needsCastTo`, `mentionsNumeralType` or `heldAboveDeclared`, take this branch's side. None of these names is left here.

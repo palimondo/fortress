@@ -2,7 +2,7 @@
 
 `probe/together` merges the finished branches of the probe session into one tree, to build it and to test them together. It is cut from `main`'s `edd573470`, which each of them holds.
 
-**Where it stands** (25 December, 05:35 UTC): eight branches are merged, built and tested together: the first five, `probe/class-check-gate`, `probe/runtime-alone` and `probe/all-errors`. The trial holds, after small repairs that name their pieces: two for `probe/tree-check`, two for `probe/one-evaluator`, one for `probe/all-errors`. Section 7 has the runs, section 8 the way in beside run 1 of climb batch 45.
+**Where it stands** (25 December, 07:41 UTC): nine branches are merged, built and tested together: the first five, `probe/class-check-gate`, `probe/runtime-alone`, `probe/all-errors` and `probe/place-and-form-build`. The trial holds, after small repairs that name their pieces: two for `probe/tree-check`, two for `probe/one-evaluator`, one for `probe/all-errors`, one for `probe/tree-check` beside `probe/place-and-form-build`. Section 7 has the runs, section 8 the way in beside run 1 of climb batch 45.
 
 ## 1. What the branch holds, and how a rung takes it
 
@@ -22,8 +22,10 @@ One merge commit for each branch, in this order. Each holds what it needs to com
 | 7 | `e7847b1126` | `probe/runtime-alone`, `51fd3f4a5` | 57, +1150 −261 | conflicts in 3 files and two edits that git does not ask for, all by that branch's script |
 | 8 | `709d14be27` | `probe/all-errors`, `c1fc248cd` | 76, +2245 −1949 | conflicts in 3 files by that branch's script, 5 by hand; one edit that git does not ask for |
 | | `2330f60cc5`, `44db42e7f0` | for `probe/all-errors` | 2, 2 | the checker count empties its folder of classes (section 7.7); a test of the edit (section 3, point 5) |
+| 9 | `0ce4ff2eff` | `probe/place-and-form-build`, `cde8a49d9` | 97, +2968 −1146 | conflicts in 5 files, by hand (section 2); three edits that git does not ask for (section 3, points 6 to 8). `git cherry-pick -m 1` takes it on `5eb87d313a` |
+| | `7e71643322` | for `probe/tree-check` with `probe/place-and-form-build` | 3 | a tuple around a coerced pair has its elements' types (section 7.8) |
 
-**Why this order.** `probe/entry` is in every conflict, so it goes first, and each later merge resolves its own conflicts with it once. The next two change few class files by their own reports (6 jars of 339, and none), the last two change many on purpose (107 and 143). So a run that stops early has the least to explain. One order is not free: the switch's patch fits a tree that holds `probe/entry` and not yet `probe/one-evaluator`.
+**Why this order.** `probe/entry` is in every conflict, so it goes first, and each later merge resolves its own conflicts with it once. The next two change few class files by their own reports (6 jars of 339, and none), the last two change many on purpose (107 and 143). So a run that stops early has the least to explain. One order is not free: the switch's patch fits a tree that holds `probe/entry` and not yet `probe/one-evaluator`. `probe/place-and-form-build` goes last. It holds `probe/entry` and `probe/one-evaluator`, and it rewrites every method of `CodeGen` that compiles an expression, so what the others change there takes its form once.
 
 **The commands**, from `edd573470`:
 
@@ -39,12 +41,13 @@ One merge commit for each branch, in this order. Each holds what it needs to com
     python3 -I explorations/perf-probes/runtime-alone/onto-together.py .
     git merge --no-commit --no-ff origin/probe/all-errors
     python3 -I explorations/perf-probes/all-errors/evidence/onto-together.py .      # then by hand, section 2
+    git merge --no-commit --no-ff origin/probe/place-and-form-build                 # by hand, section 2
 
 `probe/entry`'s `intersection-erasure.patch` is never applied: `probe/runtime-alone` holds what replaced it.
 
 **The build after it.** `probe/native-node` deletes a Java source, `compiler/BuiltinPrimitiveRewriter.java`, `probe/runtime-alone` moves sources, and `ant compileAll` keeps the class files of a deleted source (R-1680). So it is `ant clean` once, `ant compileAll`, then `explorations/coordinator/tools/library-build.sh` for both libraries.
 
-**A repair goes with its piece.** A run that takes the pieces one by one puts each repair of the table into the commit of the piece that it names. `bd06c68971` is needless once `probe/all-errors` is in, which deletes the patched copy that it mends. A run that stops before `probe/all-errors` needs it.
+**A repair goes with its piece.** A run that takes the pieces one by one puts each repair of the table into the commit of the piece that it names. `bd06c68971` is needless once `probe/all-errors` is in, which deletes the patched copy that it mends. A run that stops before `probe/all-errors` needs it. The code of `0dddd369ea` and `d6866dea77` is needless once `probe/place-and-form-build` is in, and merge 9 takes it out. Their tests stay, and a run that stops before that merge needs the code.
 
 ## 2. The conflicts
 
@@ -72,18 +75,32 @@ Among the first five, every conflict that git reports has `probe/entry` on one s
 | | `tools/distance/`: `shadow-patch.py`, `add-patch.py` | deleted, as `probe/all-errors` does: `probe/tree-check` and `bd06c68971` had changed copies that this branch makes needless |
 | | `tools/distance/run.sh` | `probe/all-errors`', for the same reason |
 | | `batch-roles/gate.md`, `batch-roles/repair.md`, `workflow-scenarios.js` | `probe/class-check-gate`'s text on the class check beside `probe/all-errors`' text; the sentences and constants on a stale copy and on `stages-fit.sh` go |
-
-`probe/place-and-form-build` has merged `probe/entry` and `probe/one-evaluator` too (`ca17721b5d` and later). Its two forms of `overloadedValue` agree with those here. Then it goes on: each expression visitor returns what it left. So when it joins, `forNativeOperation` (merge 3), `forTypecase` (merge 2) and the switch's edits of `CodeGen` have to take that form.
+| 9 | `CodeGen`: the fields after `STAYS`, `forTypecase` (2 places), a named function's closure, the block of cast functions | the branch's. Each method of a kind of expression says in which form it left the value, and `Conversion.convert` is the one cast. So `evalFor`, `pushFor`, `castFor`, `castResult`, `castToTypeBelow`, `castTupleElement`, `needsCastTo`, `madeAt`, `makesTupleOf`, `heldAboveDeclared` and `conditionallyCastParameter` go, with the code of `0dddd369ea` and `d6866dea77`, whose `mentionsNumeralType` goes too |
+| | `CodeGen`: `generateForwardingFor`, the passes for the bridges, `dumpTraitMethodSigs` | the switch's, which replaced them. The branch had only taken the count of parameters out of the calls of `forwardingMethod`, since the signature gives it: done in the three calls of `writePlanned` |
+| | `CodeGen.generateGenericMethodClosureFinder` | both: the switch's `closureTable`, and the branch's `Slots` for the loads |
+| | `CodeGen`, `forChainExpr` beside `EachDeclaration` | `forChainExpr` goes, since the one `switch` refuses what it has no line for. `EachDeclaration` stays |
+| | `CodeGen`, an object's constructor | both, in another place (section 3, point 7) |
+| | `CodeGen.emitNumeralSiteInitializer` | `probe/all-errors`' one place at a time, with the branch's `compile(site.whole, Wanted.ANY)` |
+| | `CodeGen`, `forNativeOperation` beside `emitFnApp` | both, the first in the branch's form (section 3, point 6) |
+| | `CodeGenClassWriter`, 2 places; the imports of `InstantiatingClassloader` | `probe/runtime-alone`'s (section 4) |
+| | `OverloadedFnValueCaptured.fss` | `probe/runtime-alone`'s program, with the branch's two cases of a name with declarations of one and of two parameters, which `runtime-alone/REPORT.md` asks for |
+| | `UnionReturnRungSLink.test` | deleted, with `UnionReturnRungS` and `ExtentRangeCompareCompiled`. `UnionReturn`, `UnionTypeValue` and `OneLibraryUnionResult` hold the same; the two cases that they lacked are added |
 
 ## 3. What git does not show
 
-Five pairs merge without a conflict, or beside the conflicts, and still need an edit.
+Eight times two branches merge without a conflict, or beside the conflicts, and still need an edit.
 
 1. **`tree-check` with `entry`** does not compile, on three lines of `TreeCheck.java`: `probe/entry` gives a field read and a method call one field for the chosen declaration. Section 8 of that branch's report has the three lines. In merge 2.
 2. **`native-node` with `one-evaluator`** does not compile, and no report of the two says so: `CodeGen.forNativeOperation` calls `evalArg` and saves `paramCount`, which `probe/one-evaluator` deletes. It asks `evalFor` for each argument now. That is the one rule by which every other argument is cast. `evalArg`'s cases for a varargs domain, for `()` and for a tuple cannot come up there: a helper's argument has the type of a row of `NativeTypes`, and the one row of `()` is a Java method's result. In merge 5.
 3. **`tree-check` with `native-node`** compiles, and leaves a hole: the check refuses a call without its chosen declaration, and does not know the new node, which holds a chosen Java method. `TreeCheck.forNativeOperationOnly` asks for the method, and that it takes as many arguments as the operation has. `TreeCheckJUTest.testANativeOperationWithoutItsJavaMethod` is its test. In `dd103490b7`.
 4. **`runtime-alone` with the switch** does not compile: `ClassPlanComparison` calls `ManglingClassWriter.classFile`, which lies in `runtimeSystem` now. The method is public, and the class is imported from there. In merge 7, by the script.
 5. **`all-errors` with `one-evaluator`** compiles, and refuses too much. `CodeGen.fieldsAlone` generates the other fields of an object after one is refused, and did so with `init.accept(g)`. There an overloaded function's name has no type that receives it, so a right field would be refused beside the wrong one. It asks `evalFor` with the field's type now, as the constructor does. In merge 8. `XXXOverloadedNameBesideRefusedField` (`44db42e7f0`) is its test: with `init.accept(g)` it shows two refusals, now one.
+6. **`place-and-form` with `native-node`** compiles, and then compiles no library. `CodeGen.leave` is one `switch` over the kinds of expression, and refuses a kind that has no line, so the first `builtinPrimitive` body stops. `NativeOperation` has its line now, and `forNativeOperation` hands each argument on at the type that the wrapper takes, and says at which type the result stands. The cast that it made by itself for a wider result, `Any` at a type variable or `String` at a `FlatString`, is `convert`'s now: `one_library_tests/NativeHelperElementTypeCompiled` and `NativeHelperFlatStringResultCompiled` have the two cases, and pass. No binding of the two libraries has either. In merge 9.
+7. **`place-and-form` with `all-errors`.** Two edits.
+   - `fieldsAlone` compiles a field's value for the field's type, `compile(init, Wanted.at(taken))`, as the constructor does.
+   - The parameters of an object are bound in `instanceInitForObject` in that branch, not before it. The copy of the visitor that compiles the fields one by one was made before, so it did not know them, and a refused field brought a false second refusal: "XXXRefusedDeclarationsAllReported.fss:12:15-17: OptionUnwrapException", the object's own parameter. The `try` stands in `instanceInitForObject` now, after the parameters. `XXXRefusedDeclarationsAllReported` is its test, and was red.
+   In merge 9.
+8. **`place-and-form` with the switch.** `CodeGen.finderBridge`, new in the switch, counted its three loads by hand. It takes them from `Slots`, as the method did that it replaced. In merge 9.
 
 **One simplification is open.** `StaticChecker.Check.noneOpen` asks `assertAfterTypeChecking` for an answer and then calls `bug`. Since `probe/tree-check` the function throws by itself, so the call alone is enough. Left as it is.
 
@@ -95,8 +112,11 @@ Five pairs merge without a conflict, or beside the conflicts, and still need an 
 | R-1354 | The switch closes it. It was step 3b of `probe/entry`'s design, still open there: a rung for that design must not build it again |
 | R-724 | The switch closes it. `probe/entry` lists one more form of it as open, two generic functional methods in one type: it runs and answers right on the merged tree |
 | R-1420 | No overlap: `probe/entry` closes the half on different numbers of arguments, `probe/one-evaluator` the half where a declared arrow type receives the name. A generic or a varargs declaration beside another is still refused |
+| R-1421, R-365, R-1562 | `probe/runtime-alone`'s, and `probe/place-and-form-build`'s own repair (`5ad1490852`) goes. Both give a union and an intersection the JVM type `Object`. `place-and-form-build` did so at once in every class, in a template too, where the type can name a static parameter. The member's name then keeps the parameter, a caller names its static argument, and a generic function without a declared result whose body is a union dies. `runtime-alone` leaves the type in a template until stamping. `UnionTypeValue` holds that case |
+| R-1420, the open draft 4 of `probe/one-evaluator` | `probe/place-and-form-build` closes the draft: an overloaded function's name in a tuple at the end of a block, a branch, a clause or a `try` (`OverloadedFnValueInBranch`) |
+| the draft row of `probe/place-and-form-build` on a `typecase` in a `typecase` | closes with `probe/tree-check` beside it, which joins the types of the arms. `TypecaseInTypecaseCoercedCompiled` was the expected failure, and runs now |
 
-No `.test` file is changed by two branches. Together they add or change 106: 93 in `compiler_tests`, 11 in `one_library_tests`, 2 in `tests`.
+Among the first eight, no `.test` file is changed by two branches. The first five add or change 106: 93 in `compiler_tests`, 11 in `one_library_tests`, 2 in `tests`. `probe/runtime-alone` and `probe/place-and-form-build` change four alike: `XXXCoverageReturnInferred`, `XXXTypecaseNameTupleIntersection`, `OverloadedFnValueCaptured` and its link half.
 
 ## 5. A run that takes some of the branches
 
@@ -108,6 +128,7 @@ No `.test` file is changed by two branches. Together they add or change 106: 93 
 - **A choice without `probe/entry`** merges without a conflict. `native-node` with `one-evaluator` then still needs `forNativeOperation` as `dd97fa6001` has it.
 - **`tree-check` with `native-node`** takes the edit of `dd103490b7`: `git cherry-pick`.
 - **`native-node`** in any choice needs the `ant clean` of section 1.
+- **`probe/place-and-form-build`** holds `probe/entry` and `probe/one-evaluator`, so a run that takes it has both. With `probe/tree-check` it needs `7e71643322`.
 - Without the switch, R-1354 and R-724 stay open. Without `probe/entry`, the switch closes R-1696 by itself.
 
 ## 6. What was compared without a build
@@ -132,7 +153,7 @@ Each was seen red first, through the harness or, for the fourth, in the scenario
 | A function without a declared result whose body is `if k = 1 then (Disc, 1) else (s, 1) end` dies when it returns: `ClassCastException` | `one-evaluator`. It casts to the pair's type, which names the numeral's own type, and no value has that class | runs | `0dddd369ea`: no cast to such a type, as in rung U | `NumeralPairWidened` |
 | The distance stage cannot count: its edit of `NodeComparator` is stale | `one-evaluator`, which changed the line | counts | `bd06c68971`: the edit is gone, since the tree does the same now | `workflow-scenarios.js`, "problems: 0"; the stage gives a total of 0 |
 
-The second fault also stopped `probe/one-evaluator`'s own `ThrowInTupleCompiled`, which is how it was found. No test of the tree and none of the pieces had shown it on programs that the base runs. **A run that takes `tree-check` needs both repairs.**
+The second fault also stopped `probe/one-evaluator`'s own `ThrowInTupleCompiled`, which is how it was found. No test of the tree and none of the pieces had shown it on programs that the base runs. **A run that takes `tree-check` needs both repairs, and the one of section 7.8.**
 
 **Rung V of climb batch 45 makes the fourth fault too:** it changes the same line of `NodeComparator`, and at `62a854d0f7` leaves the distance stage alone.
 
@@ -224,13 +245,67 @@ Its tests on the merged tree: `test_class_check.py` "problems: 0", `test_link_ch
 
 **The red walk test is no fault of the merge.** `NumberOpenTraitPlusBesideArrayWalk` expects a refusal that walk gives only on a run from an empty caches folder (F-269), and my run shared a filled one. Alone, from an empty folder, it passes; a second time in the same folder it fails. Both hold at `709d14be27` and at `ca0e55f5d1`.
 
-**For `probe/place-and-form-build`.** `all-errors/REPORT.md`, section 6, names five conflicts in `CodeGen` with it. `fieldsAlone` must then compile the field's value with that branch's method, for the field's type, which no conflict shows.
+### 7.8 `probe/place-and-form-build`, at `7e71643322`
+
+| What | Result |
+|---|---|
+| `ant compileAll`, both libraries | built |
+| the class check of both libraries | `new: none` |
+| `compiler_tests`: near tests and every expected failure with its link half, 1,026 files, in one JVM | `OK (1423 tests)`: nothing to promote |
+| `one_library_tests`: near tests and every expected failure, 196 files, in one JVM | `OK (454 tests)` |
+| `library_tests` and `other_compiler_tests`: those with a native, an `import java` or a typecase | `OK (29 tests)`, `OK (21 tests)` |
+| walk: the programs with natives | `OK (52 tests)` |
+| unit tests, 57 classes of `compiler`, `codegen`, `runtimeSystem`, `scala_src`, `repository` and `nodes_util`, with `MethodSizeJUTest` | 56 pass, 254 tests, `JvmFlagsJUTest` by `ant testOnly`, which sets its flags. `TopLevelEnvGenJUTest` fails, `FileNotFoundException`: `build.xml` leaves it out as broken |
+| `class-plan/compare.sh libraries` | `NEW: 0`, at `0ce4ff2eff` |
+| the distance, and the checker's count | total 0, no crash, at `0ce4ff2eff` |
+| byte oracle against `5eb87d313a` | at `0ce4ff2eff`: 129 jars of 339 differ, `FLIPS 52, caught 52`; the 24 atomic programs, the three quick checks and the two Mandelbrot programs pass on both sides |
+| the libraries at `7e71643322` against `0ce4ff2eff` | 588 and 3,544 class files, none differs |
+| the programs of `place-and-form/`, on both libraries | each prints what it prints on that branch, at `0ce4ff2eff`. `PairsThroughConversions` needs `7e71643322`. `TypecaseWhereItStands` needs `probe/tree-check`, so it does not compile there, and prints PASS here |
+
+**The class files, explained.** In the prelude 36 of 588 differ from those of `5eb87d313a`, 76 methods, and 737,883 bytes become 728,783. In the one library 497 of 3,544 differ, 741 methods, and 6,170,433 bytes become 6,030,450. I counted the changed instructions method by method, in the libraries and in all jars of the oracle's runs, 1,488 pairs of classes. No class has a member more or less, or in another order. The kinds are those of `place-and-form/REPORT.md`, sections 5 and 10:
+
+- casts that no verifier needs are gone, and values of `()` made and dropped;
+- a `throw` makes its wrapper after the value;
+- a statement's value is popped in each arm;
+- the pedigree of an `atomic` block or a task is one `long` local;
+- dead code after an expression that never returns is gone.
+
+In one tree only: 304 small `Arrow⟦…⟧` interfaces more in the runs, which the verifier loads where a cast is gone; two second copies `…#2` of a function expression, from arms that hold an `atomic` block and have a copy that runs in line now; and `NaturalNumeral`, loaded no more in five runs. I sorted the differences by the instruction that comes or goes, and did not read the 1,488 pairs one by one.
+
+**A fault that only the merged tree shows, repaired in `7e71643322`. `probe/tree-check` refuses a good program**: "A defect of the compiler, found in the tree that the desugaring left: TupleExpr has a type that does not fit its parts". A pair is coerced element by element. Where one element needs a coercion and the other lies below its type as it stands, as `(k, Square(k))` at `(ZZ64, Shape)` for a `ZZ32` `k`, the node had the type coerced to, and not its elements' types.
+
+- The base runs the program, and `5eb87d313a` refuses it. The tests of section 7.7 did not show it; `place-and-form/PairsThroughConversions.fss` found it.
+- `20cec825e7`, in merge 9, repairs the pair alone. Its message says that no program sees the fault, which is so only without `probe/tree-check`.
+- In a tuple around such a pair, the outer tuple kept the type from before. `CoercionDesugarer` gives it its elements' types too now.
+- Test: `PairInPairCoercedCompiled`, refused at `5eb87d313a`, red at `0ce4ff2eff`, and green now.
+- **A run that takes `tree-check` without `place-and-form-build` has the fault.** The two repairs alone may not be enough there: they leave a pair below the type that is wanted of it, and it is `compile(e, wanted)` that makes the pair at that type. The other way is a line in the list `OPEN` of `TreeCheck`, `DESUGARED FITS TupleExpr`. I built neither.
+
+**Two tests of other pieces.**
+
+- `XXXRefusedDeclarationsAllReported` was red in the first run of the merge, by the false refusal of section 3, point 7. Green since.
+- `ThrowInTupleCompiled` passes. `place-and-form/REPORT.md`, section 8, reports it as refused, "Do holds a type that is not in normal form". The scratch merge of that report held `probe/tree-check` as its branch has it, from before `9bdb32c7f6`, the second repair of section 7.1. There is nothing to repair.
+
+**The dispatch methods' loads can take `Slots` now.** `place-and-form/REPORT.md`, section 7, left them until the switch had rewritten the methods. Three places write the body of a dispatch method, and each has the method's signature in hand:
+
+| Place | Its `Slots` |
+|---|---|
+| `OverloadSet.writeDispatch(entry)`, a static method | `entry.slots()` |
+| `OverloadSet.ForTraitOrObject.generateAnOverloadDefinitionInner` | `Slots.ofInstance` of the signature |
+| `OverloadSet.generateGenericMethodBody(cg, name, sig)` | `Slots.ofStatic(sig)` |
+
+`generateBody` and `generateCall` would take the `Slots` in place of `one_if_method_closure`, which only a comment reads, and of `firstArg()`. Not built. It should change no class file, so the byte oracle is its proof.
 
 ## 8. With run 1 of climb batch 45
 
 Run 1 stands before run 2 on `main`, so its thirteen rungs were merged with this branch in a scratch worktree, on 24 December, 23:47 to midnight UTC. **Nothing of it is in `probe/together`, and nothing was built or run.** The rungs went onto `main`'s `a67d6e4a2a` in the manifest's order (`explorations/coordinator/CLIMB-BATCH-45.md`), then the result into this branch at `7d71c63aa4`.
 
 **Since then** (25 December): items 1 and 3 of section 8.2 are repaired in this branch, by rung U's own text, so `run1-silent.patch` no longer applies as it stands: its two hunks on the typecase's arms and on `castFor` are in the tree. The rest of the two patches stays right. The real merge makes them again.
+
+**With merge 9, and since run 1 has landed** (25 December). This section was not made again. What `git merge-tree` says of this branch and `main` at `8832543ed7`: conflicts in 24 files at `5eb87d313a`, in 40 with merge 9. The 16 more are `VarCodeGen.java`, `Flatten.java`, `CoercionDesugarer.scala`, `Functionals.scala` and 12 files of tests. Rungs U, V and T and `probe/place-and-form-build` close many of the same rows, each in its own form: R-1055, R-1542, R-1546, R-1706, R-1709, R-1710, R-1711 and R-1715 (`place-and-form/REPORT.md`, section 6). Not tried, and expected:
+
+- In `CodeGen`, where the two sides differ on the cast of a value, a throw or a cell, this branch's side stands, with the tests of both.
+- `castFor`'s exception (section 8.2, item 3) is needless: there is no `castFor`.
+- The repair of item 2 is needless if this branch's `CoercionDesugarer` stands: it writes a union's coercion as a typecase without an `else` clause, so with no `asif`.
 
 **In short.** Git reports nine files, and all nine are mechanical. Four more places merge without a conflict and are wrong; two of these are hard, and both lie between rung U and `probe/tree-check`. Two patches beside this report hold all of it:
 
