@@ -1,0 +1,16 @@
+(* An overloaded name bound to a variable of an arrow type of two arguments, where its declarations of one argument have no least specific one. *)
+component DeclaredArrowValue
+export Executable
+
+kk(x: ZZ32): ZZ32 = 1
+kk(x: String): ZZ32 = 2
+kk(x: ZZ32, y: ZZ32): ZZ32 = 3
+kk(x: Any, y: Any): ZZ32 = 4
+
+run(): () = do
+    g: (ZZ32, ZZ32) -> ZZ32 = kk
+    assert(g(5, 5), 3, "the declaration of two ZZ32")
+    println("PASS")
+  end
+
+end
