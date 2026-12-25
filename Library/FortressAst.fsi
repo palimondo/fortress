@@ -409,6 +409,12 @@ object NamedTransformerDef  extends TransformerDecl
  getter asString():String
  end
 trait NamedType extends BaseType  end
+object NativeHelper  extends AbstractNode
+ getter asString():String
+ end
+object NativeOperation  extends Primary
+ getter asString():String
+ end
 object NestedPattern  extends PatternBinding
  getter asString():String
  end

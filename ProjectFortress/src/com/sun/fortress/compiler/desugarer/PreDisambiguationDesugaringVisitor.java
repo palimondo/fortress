@@ -26,6 +26,7 @@ import com.sun.fortress.nodes_util.NodeFactory;
 import com.sun.fortress.nodes_util.OprUtil;
 import com.sun.fortress.nodes_util.NodeUtil;
 import com.sun.fortress.nodes_util.Span;
+import com.sun.fortress.compiler.NativeTypes;
 import com.sun.fortress.compiler.WellKnownNames;
 import com.sun.fortress.compiler.typechecker.TypeNormalizer;
 import com.sun.fortress.compiler.typechecker.SelfTypeBoundsInserter;
@@ -52,6 +53,8 @@ import static com.sun.fortress.exceptions.InterpreterBug.bug;
  *  4) Desugar compound assignments (this requires identifying subexpressions of LHS)
  *  5) Desugar subscripting expressions to method calls.
  *  6) Desugar subscripting assignments
+ *  7) Make a native operation of the body builtinPrimitive("...") of a function or method, local ones too,
+ *     whose string names a helper.  Walk loads a glue class by any other string, and there the body stays.
  */
 public class PreDisambiguationDesugaringVisitor extends NodeUpdateVisitor {
 
@@ -141,6 +144,48 @@ public class PreDisambiguationDesugaringVisitor extends NodeUpdateVisitor {
                                          WellKnownNames.objectTypeName);
         TraitType typeObject = NodeFactory.makeTraitType(objectId);
         return Collections.singletonList((BaseType)typeObject);
+    }
+
+    /** Whether the declarations visited are the members of a trait, an object or an object expression. */
+    private boolean inType = false;
+
+    @Override
+    public Node forTraitTypeHeader(TraitTypeHeader that) {
+        boolean outer = inType;
+        inType = true;
+        try {
+            return super.forTraitTypeHeader(that);
+        } finally {
+            inType = outer;
+        }
+    }
+
+    @Override
+    public Node forFnDecl(FnDecl that) {
+        boolean method = inType;
+        inType = false;
+        try {
+            return super.forFnDecl(withNativeOperation(that, method));
+        } finally {
+            inType = method;
+        }
+    }
+
+    /** The declaration with its body as a native operation on its parameters, self first, where it names a helper. */
+    private static FnDecl withNativeOperation(FnDecl f, boolean method) {
+        if (f.getBody().isNone()) return f;
+        Option<String> text = NodeUtil.builtinPrimitiveString(f.getBody().unwrap());
+        if (text.isNone() || !text.unwrap().startsWith(NativeTypes.HELPERS)) return f;
+        Span span = NodeUtil.getSpan(f.getBody().unwrap());
+        List<Expr> args = new ArrayList<Expr>();
+        for (Param p : NodeUtil.getParams(f)) {
+            if (p.getName().getText().equals(WellKnownNames.defaultSelfName)) method = true;
+            else args.add(ExprFactory.makeVarRef(span, p.getName().getText()));
+        }
+        if (method) args.add(0, ExprFactory.makeVarRef(span, WellKnownNames.defaultSelfName));
+        return new FnDecl(f.getInfo(), f.getHeader(), f.getUnambiguousName(),
+                          Option.<Expr>some(ExprFactory.makeNativeOperation(span, text.unwrap(), args)),
+                          f.getImplementsUnambiguousName());
     }
 
     @Override

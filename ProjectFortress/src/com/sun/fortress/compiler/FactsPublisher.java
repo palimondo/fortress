@@ -12,6 +12,7 @@ import com.sun.fortress.nodes.*;
 import com.sun.fortress.nodes_util.NodeUtil;
 import com.sun.fortress.nodes_util.NumeralNumbers;
 import com.sun.fortress.repository.ComponentFacts;
+import com.sun.fortress.repository.ForeignJava;
 import com.sun.fortress.runtimeSystem.Naming;
 
 import edu.rice.cs.plt.tuple.Option;
@@ -255,6 +256,7 @@ public final class FactsPublisher {
                 String args = terms(x.getArgs());
                 return args == null ? null : call(x.getOp(), args, x.getArgs().size());
             }
+            if (e instanceof NativeOperation) return operation((NativeOperation) e);
             if (e instanceof MethodInvocation) {
                 MethodInvocation x = (MethodInvocation) e;
                 if (!x.getStaticArgs().isEmpty()) return null;
@@ -300,7 +302,8 @@ public final class FactsPublisher {
 
         private String call(FunctionalRef ref, String args, int count) {
             List<IdOrOp> names = ref.getNames();
-            if (names.size() == 1 && names.get(0).getText().indexOf(Naming.FOREIGN_TAG) >= 0) return foreign(names.get(0), args);
+            NativeHelper java = names.size() == 1 ? ForeignJava.only.method(names.get(0)) : null;
+            if (java != null) return java(java, args);
             Option<Type> t = ref.getInfo().getExprType();
             if (t.isNone() || !(t.unwrap() instanceof ArrowType)) return null;
             ArrowType arrow = (ArrowType) t.unwrap();
@@ -322,15 +325,25 @@ public final class FactsPublisher {
             return b.append(")").append(args).append(")").toString();
         }
 
-        /** A generated import java: its name is the tag, the class, the tag, the method and its descriptor. */
-        private String foreign(IdOrOp n, String args) {
-            String text = n.getText();
-            if (text.startsWith(Naming.FOREIGN_TAG)) text = text.substring(Naming.FOREIGN_TAG.length());
-            int tag = text.indexOf(Naming.FOREIGN_TAG);
-            int paren = text.indexOf('(', tag + 1);
-            if (tag <= 0 || paren < 0 || n.getApiName().isNone()) return null;
-            return "(java " + n.getApiName().unwrap().getText() + "." + text.substring(0, tag) + " "
-                 + text.substring(tag + Naming.FOREIGN_TAG.length(), paren) + " " + atom(text.substring(paren)) + args + ")";
+        /** A call of a Java method, one that an import java names or the helper of a native operation. */
+        private String java(NativeHelper h, String args) {
+            return "(java " + h.getJavaClass() + " " + h.getMethod() + " " + atom(h.getDescriptor()) + args + ")";
+        }
+
+        /** The helper's call, with the transfers through which its arguments and its result pass. */
+        private String operation(NativeOperation x) {
+            if (x.getHelper().isNone()) return null;
+            NativeHelper h = x.getHelper().unwrap();
+            StringBuilder args = new StringBuilder();
+            for (int i = 0; i < x.getArgs().size(); i++) {
+                String arg = term(x.getArgs().get(i));
+                if (arg == null) return null;
+                NativeHelper transfer = NativeTypes.argumentTransfer(h, i);
+                args.append(' ').append(transfer == null ? arg : java(transfer, " " + arg));
+            }
+            NativeHelper transfer = NativeTypes.resultTransfer(h);
+            String call = java(h, args.toString());
+            return transfer == null ? call : java(transfer, " " + call);
         }
     }
 

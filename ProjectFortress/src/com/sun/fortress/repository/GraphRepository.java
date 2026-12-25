@@ -479,7 +479,8 @@ public class GraphRepository extends StubRepository implements FortressRepositor
     }
 
     /* What a node is made from, with no place on the disk: its own source and every api that it names, at any depth, by their
-     * content; the Java classes that they import; the library, the compiler's settings and the compiler. */
+     * content; the Java classes that they import, and for a compile the helper classes that its own strings name; the library,
+     * the compiler's settings and the compiler. */
     private Fingerprint fingerprint(GraphNode node) throws IOException {
         Fingerprint known = fingerprints.get(node);
         if (known != null) return known;
@@ -487,7 +488,10 @@ public class GraphRepository extends StubRepository implements FortressRepositor
         SortedSet<String> java = new TreeSet<String>();
         for (GraphNode n : restsOn(node)) {
             read.add(sourceName(n) + " " + sourceHash(sourceName(n)));
-            for (Map.Entry<org.objectweb.asm.Type, Long> c : foreignJava.classesImportedBy(n).entrySet())
+            Map<org.objectweb.asm.Type, Long> classes = new HashMap<org.objectweb.asm.Type, Long>(foreignJava.classesImportedBy(n));
+            if (n instanceof ComponentGraphNode && order() != PhaseOrder.interpreterPhaseOrder)
+                classes.putAll(foreignJava.helpersNamedIn(sourceFile(sourceName(n))));
+            for (Map.Entry<org.objectweb.asm.Type, Long> c : classes.entrySet())
                 java.add(c.getKey().getInternalName() + " " + c.getValue());
         }
         Fingerprint f = new Fingerprint();
@@ -1064,7 +1068,7 @@ public class GraphRepository extends StubRepository implements FortressRepositor
         return all;
     }
 
-    /* What each source imports, by its place and its content, as this JVM read it for walk or for the compiler. */
+    /* What each source imports, by its place and its content, as this JVM read it. */
     private static final Map<String, CompilationUnit> imports = new HashMap<String, CompilationUnit>();
 
     private CompilationUnit readCUFor(GraphNode node, String sourceSuffix) throws FileNotFoundException {
@@ -1072,7 +1076,7 @@ public class GraphRepository extends StubRepository implements FortressRepositor
         File fdot = findFile(name, sourceSuffix);
         String key;
         try {
-            key = fdot + " " + sourceHash(sourceName(node)) + " " + BuiltinPrimitiveRewriter.enabled();
+            key = fdot + " " + sourceHash(sourceName(node));
         }
         catch (IOException e) {
             throw new WrappedException(e);

@@ -147,6 +147,9 @@ public abstract class ExprVisitorLambda<RetType> implements edu.rice.cs.plt.lamb
     /** Process an instance of _RewriteFnApp. */
     public abstract RetType for_RewriteFnApp(_RewriteFnApp that);
 
+    /** Process an instance of NativeOperation. */
+    public abstract RetType forNativeOperation(NativeOperation that);
+
     /** Process an instance of OpExpr. */
     public abstract RetType forOpExpr(OpExpr that);
 
@@ -332,6 +335,9 @@ public abstract class ExprVisitorLambda<RetType> implements edu.rice.cs.plt.lamb
 
     /** Process an instance of _SyntaxTransformation_RewriteFnApp. */
     public abstract RetType for_SyntaxTransformation_RewriteFnApp(_SyntaxTransformation_RewriteFnApp that);
+
+    /** Process an instance of _SyntaxTransformationNativeOperation. */
+    public abstract RetType for_SyntaxTransformationNativeOperation(_SyntaxTransformationNativeOperation that);
 
     /** Process an instance of _SyntaxTransformationOpExpr. */
     public abstract RetType for_SyntaxTransformationOpExpr(_SyntaxTransformationOpExpr that);
@@ -525,6 +531,9 @@ public abstract class ExprVisitorLambda<RetType> implements edu.rice.cs.plt.lamb
     /** Process an instance of _Ellipses_RewriteFnApp. */
     public abstract RetType for_Ellipses_RewriteFnApp(_Ellipses_RewriteFnApp that);
 
+    /** Process an instance of _EllipsesNativeOperation. */
+    public abstract RetType for_EllipsesNativeOperation(_EllipsesNativeOperation that);
+
     /** Process an instance of _EllipsesOpExpr. */
     public abstract RetType for_EllipsesOpExpr(_EllipsesOpExpr that);
 
@@ -716,6 +725,9 @@ public abstract class ExprVisitorLambda<RetType> implements edu.rice.cs.plt.lamb
 
     /** Process an instance of TemplateGap_RewriteFnApp. */
     public abstract RetType forTemplateGap_RewriteFnApp(TemplateGap_RewriteFnApp that);
+
+    /** Process an instance of TemplateGapNativeOperation. */
+    public abstract RetType forTemplateGapNativeOperation(TemplateGapNativeOperation that);
 
     /** Process an instance of TemplateGapOpExpr. */
     public abstract RetType forTemplateGapOpExpr(TemplateGapOpExpr that);
