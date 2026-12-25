@@ -1,0 +1,20 @@
+(* A varargs method beside a plain one with more parameters: at three arguments, both of them strings after the first, the varargs one is the more specific.  Walk runs it; the compiled path, on the one library (FORTRESS_LIBRARY=one), runs the plain one. *)
+component VarargsBesideMoreParameters
+export Executable
+
+trait Tagger
+  tag(x: Object, y: Object, z: Object): String = "plain"
+  tag(x: Object, rest: String...): String = "varargs"
+end
+object T extends Tagger end
+
+run(): () = do
+    y: Object = "s"
+    n: Object = 3
+    assert(T.tag("a", n, y), "plain", "a number among them")
+    assert(T.tag("a"), "varargs", "one argument")
+    assert(T.tag("a", y, y), "varargs", "strings alone")
+    println("PASS")
+  end
+
+end

@@ -1,0 +1,20 @@
+(* A varargs method and another method of its name with as many parameters, which one argument list can fit both: the call runs the more specific one at the arguments' run-time types (overloading.tex, sections "Applicability for Functionals with Varargs and Keyword Parameters" and "Overloading Resolution"). *)
+component XXXOneLibraryVarargsMethodOverlap
+export Executable
+
+trait Tagger
+    tag(x: Object, y: Object): String = "plain"
+    tag(x: Object, rest: String...): String = "varargs"
+end
+
+object T extends Tagger end
+
+run(): () = do
+    y: Object = "s"
+    z: Object = 3
+    assert(T.tag("a", y), "varargs", "a string, held as an Object")
+    assert(T.tag("a", z), "plain", "a number, held as an Object")
+    println("PASS")
+end
+
+end

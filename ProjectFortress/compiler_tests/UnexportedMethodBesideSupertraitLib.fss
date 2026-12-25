@@ -1,0 +1,13 @@
+component UnexportedMethodBesideSupertraitLib
+export UnexportedMethodBesideSupertraitLib
+
+trait Top
+    secret(x: Object): String = "Top"
+end
+trait Middle extends Top
+    secret(x: String): String = "Middle"
+end
+
+ask(x: Top, y: Object): String = x.secret(y)
+
+end

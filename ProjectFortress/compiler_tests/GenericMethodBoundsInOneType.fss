@@ -1,0 +1,42 @@
+(* Two generic methods of one type that differ in the bound of their static parameter: a call that both take runs the one with the narrower bound where the argument is inside it. *)
+component GenericMethodBoundsInOneType
+export Executable
+
+trait Shape end
+object Circle extends Shape end
+
+object WideFirst
+    kind[\X extends Object\](x: X): Object = "wide"
+    kind[\X extends Shape\](x: X): String = "narrow"
+end
+object NarrowFirst
+    kind[\X extends Shape\](x: X): String = "narrow"
+    kind[\X extends Object\](x: X): Object = "wide"
+end
+trait Both
+    kind[\X extends Object\](x: X): Object = "wide"
+    kind[\X extends Shape\](x: X): String = "narrow"
+end
+object Below extends Both end
+object BelowInstance[\T extends Object\]() extends Both end
+
+is(got: Object, want: String, msg: String): () = assert("" || got, want, msg)
+
+run(): () = do
+    s: Object = "s"
+    c: Object = Circle
+    b: Both = Below
+    is(WideFirst.kind(s), "wide", "wide first, a string")
+    is(WideFirst.kind(c), "narrow", "wide first, a shape")
+    is(WideFirst.kind(Circle), "narrow", "wide first, a shape by its type")
+    is(NarrowFirst.kind(s), "wide", "narrow first, a string")
+    is(NarrowFirst.kind(c), "narrow", "narrow first, a shape")
+    is(Below.kind(s), "wide", "inherited, a string")
+    is(Below.kind(c), "narrow", "inherited, a shape")
+    is(b.kind(s), "wide", "through the trait, a string")
+    is(b.kind(c), "narrow", "through the trait, a shape")
+    is(BelowInstance[\Circle\]().kind(c), "narrow", "inherited by a generic object, a shape")
+    println("PASS")
+end
+
+end

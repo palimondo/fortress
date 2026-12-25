@@ -1,0 +1,4 @@
+# A compiled call that writes a static argument beyond the narrower declaration's bound runs the wider body: it fails after REACHED while dispatch reads the static argument from the value.
+tests=XXXStaticArgBeyondNarrowedBound
+run
+run_out_contains=REACHED

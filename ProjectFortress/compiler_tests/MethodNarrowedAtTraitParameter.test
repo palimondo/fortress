@@ -1,0 +1,5 @@
+# A compiled p.m(s) at p: P = Q[\String\] and s: Object = "s" runs Q's m(x: T) at T = String.
+tests=MethodNarrowedAtTraitParameter
+link
+run
+run_out_contains=PASS

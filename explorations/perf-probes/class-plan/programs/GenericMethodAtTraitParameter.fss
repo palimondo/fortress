@@ -1,0 +1,20 @@
+(* R-1389, a second shape: two generic methods of a generic trait, one at the trait's static parameter and one at its bound, get one finder name, which has each static parameter's bound in its place. *)
+component GenericMethodAtTraitParameter
+export Executable
+
+trait G[\E extends Any\]
+  h[\X extends Any\](x: X, y: Any): String = "any"
+  h[\X extends Any\](x: X, y: E): String = "element"
+end
+object R extends G[\String\] end
+
+run(): () = do
+    g: G[\String\] = R
+    s: Any = "s"
+    b: Any = true
+    assert(g.h("x", b), "any", "any")
+    assert(g.h("x", s), "element", "element")
+    println("PASS")
+  end
+
+end

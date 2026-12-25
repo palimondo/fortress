@@ -1,0 +1,5 @@
+# A call of a functional method that an instance of its type makes alike to another overflows the stack where a third is more specific: the table of one declaration's closures holds two classes, its dispatch's and its own.
+tests=XXXFunctionalMethodChainMeetsAtInstance
+run
+run_out_contains=REACHED
+run_err_contains=java.lang.StackOverflowError

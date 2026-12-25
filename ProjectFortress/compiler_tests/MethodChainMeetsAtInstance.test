@@ -1,0 +1,5 @@
+# Three methods of a generic type in a chain, two of them alike at one instance: the more specific of the two runs, whatever the order in which they are written.
+tests=MethodChainMeetsAtInstance
+link
+run
+run_out_contains=PASS

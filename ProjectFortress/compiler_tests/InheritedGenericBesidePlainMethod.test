@@ -1,0 +1,5 @@
+# An object's own method beside an inherited generic one runs the inherited declaration where only it applies.
+tests=InheritedGenericBesidePlainMethod
+link
+run
+run_out_contains=PASS

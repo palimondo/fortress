@@ -1,0 +1,4 @@
+# The code generator refuses a varargs method beside another method of its name with as many parameters where one argument list can fit both; the dispatch between the two is not built.
+tests=XXXOneLibraryVarargsMethodOverlap
+compile
+compile_exception_contains=Can't compile a varargs method beside another of its name with as many parameters yet

@@ -1,0 +1,996 @@
+package com.sun.fortress.compiler.codegen;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.IdentityHashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeMap;
+
+import com.sun.fortress.compiler.NamingCzar;
+import com.sun.fortress.compiler.index.Functional;
+import com.sun.fortress.compiler.index.FunctionalMethod;
+import com.sun.fortress.compiler.index.HasSelfType;
+import com.sun.fortress.compiler.index.TraitIndex;
+import com.sun.fortress.compiler.index.TypeConsIndex;
+import com.sun.fortress.compiler.typechecker.StaticTypeReplacer;
+import com.sun.fortress.nodes.*;
+import com.sun.fortress.nodes_util.NodeFactory;
+import com.sun.fortress.nodes_util.NodeUtil;
+import com.sun.fortress.nodes_util.Span;
+import com.sun.fortress.runtimeSystem.Flatten;
+import com.sun.fortress.runtimeSystem.Instantiater;
+import com.sun.fortress.runtimeSystem.Naming;
+import com.sun.fortress.scala_src.types.TypeAnalyzer;
+import com.sun.fortress.scala_src.types.TypeSchemaAnalyzer;
+import com.sun.fortress.scala_src.useful.Lists;
+import com.sun.fortress.scala_src.useful.STypesUtil;
+import com.sun.fortress.scala_src.useful.Sets;
+import com.sun.fortress.useful.Useful;
+
+import edu.rice.cs.plt.tuple.Option;
+
+/**
+ * The plan of the classes that the code generator writes for one trait or object: every slot
+ * of them, and what stands in each.
+ *
+ * A slot is the name and the descriptor of a JVM method.  Each method declaration that the
+ * type has, its own or a supertype's, provided or not, asks for a slot, at the type's
+ * instance: a caller that knows the value by a supertype calls it by that supertype's
+ * declaration.  What answers there follows from the declarations that the type provides
+ * (Specification/basic/traits.tex, "Method Declarations") and from the choice of the most
+ * specific one that applies (Specification/basic/overloading.tex, "Overloading Resolution"),
+ * and from nothing else: not from the order of the extends clause.
+ *
+ * CodeGen writes the code of each declaration while it visits it, and every other method of
+ * the class from its plan: writePlanned, and the dispatch methods with
+ * generateTopLevelOverloads.  ClassPlanComparison compares a class with its plan, where the
+ * property fortress.class.plan asks for it.
+ */
+public final class ClassPlan {
+
+    /** Whether, and into which file, the code generator compares the classes it writes with their plans. */
+    static final String COMPARE_INTO = System.getProperty("fortress.class.plan");
+
+    /** Whether the code generator also prints the plan of each class before it writes the first, into the same file. */
+    static final boolean SHOW = COMPARE_INTO != null && Boolean.getBoolean("fortress.class.plan.show");
+
+    /** What stands in a slot. */
+    enum Kind {
+        /** The code of the type's own declaration. */
+        BODY,
+        /** A call of the code of an inherited or own declaration, a static method of the class of the trait that declares it. */
+        FORWARD,
+        /** A call of another slot of the same value: the slot of the declaration that answers here, whose descriptor or name is another. */
+        BRIDGE,
+        /** The choice, by the arguments, among the declaration that answers here and those more specific than it. */
+        DISPATCH,
+        /** No code: an interface's method. */
+        ABSTRACT
+    }
+
+    /** One slot of a class, and what stands there. */
+    static final class Entry {
+        final String name;
+        final String desc;
+        final Kind kind;
+        /** BRIDGE: the slot called, toClass null.  FORWARD: the static method called, and its class. */
+        final String toClass, toName, toDesc;
+        /** The declaration that answers, and those more specific than it, which DISPATCH chooses among. */
+        final Answer answer;
+        /** DISPATCH: how each arm calls its declaration. */
+        final List<String> arms;
+        /** Whether the class of the first supertrait answers so already, and this class writes nothing. */
+        boolean inherited;
+        /** BRIDGE: the tuple that one of the two methods takes as one value and the other as its elements; takesTuple: whether this one takes it as one. */
+        TupleType tuple;
+        boolean takesTuple;
+        /** The declaration for which the slot is asked first. */
+        final Member asked;
+
+        Entry(String name, String desc, Kind kind, String toClass, String toName, String toDesc, List<String> arms, Answer answer, Member asked) {
+            this.name = name;
+            this.desc = desc;
+            this.kind = kind;
+            this.toClass = toClass;
+            this.toName = toName;
+            this.toDesc = toDesc;
+            this.arms = arms;
+            this.answer = answer;
+            this.asked = asked;
+        }
+
+        Entry(String name, String desc, Kind kind, List<String> arms, Answer answer, Member asked) {
+            this(name, desc, kind, null, null, null, arms, answer, asked);
+        }
+
+        /** The declarations that DISPATCH chooses among: those more specific than the answer, and the one that has the slot. */
+        List<Member> among() {
+            List<Member> among = new ArrayList<Member>(answer.below);
+            among.add(answer.top.slot().equals(name + desc) || answer.top.generic() || apart() ? answer.top : asked);
+            return among;
+        }
+
+        /**
+         * Whether DISPATCH stands at the slot of a declaration that is not among them, a generic one
+         * where they answer it with a plain one, or the other way: no call of one name reaches the
+         * other, so the choice is written here, also among one alone.
+         */
+        boolean apart() {
+            return kind == Kind.DISPATCH && asked.generic() != answer.top.generic();
+        }
+
+        String key() {
+            return name + desc;
+        }
+
+        /** The method called, its class before it where it is another's. */
+        String target() {
+            return toClass == null ? toName + toDesc : toClass + "." + toName + toDesc;
+        }
+
+        /** What stands here, as ClassPlanComparison reads it from a class file. */
+        String content() {
+            switch (kind) {
+            case BODY: return "body";
+            case ABSTRACT: return "abstract";
+            case FORWARD: return "forward " + target();
+            case BRIDGE: return "bridge " + target();
+            default:
+                List<String> sorted = new ArrayList<String>(arms);
+                Collections.sort(sorted);
+                return "dispatch " + sorted;
+            }
+        }
+    }
+
+    /** The declaration that runs at a slot when no other is more specific, and the more specific ones. */
+    static final class Answer {
+        final Member top;
+        final List<Member> below;
+
+        Answer(Member top, List<Member> below) {
+            this.top = top;
+            this.below = below;
+        }
+
+        /** Whether the two run the same declaration for each call. */
+        boolean same(Answer o) {
+            if (top.functional != o.top.functional || below.size() != o.below.size()) return false;
+            Set<Functional> mine = Collections.newSetFromMap(new IdentityHashMap<Functional, Boolean>());
+            for (Member m : below) mine.add(m.functional);
+            for (Member m : o.below) if (!mine.contains(m.functional)) return false;
+            return true;
+        }
+
+        public String toString() {
+            StringBuilder b = new StringBuilder(top.toString());
+            for (Member m : below) b.append(" | ").append(m);
+            return b.toString();
+        }
+    }
+
+    /** A method declaration that a type has, at the instance at which the type has it. */
+    public final class Member {
+        final Functional functional;
+        final StaticTypeReplacer instance;
+        /** The type that declares it, at its instance. */
+        final TraitType owner;
+        final boolean own;
+        final int self;
+        /** The name by which declarations overload each other: the declaration's, an operator parameter's at the instance. */
+        final String overloadName;
+        /** Its static parameters, renamed by their places, with their bounds at the instance. */
+        final List<StaticParam> places;
+        /** The type of its parameters without self at the instance, its static parameters renamed by their places. */
+        final Type domain;
+        /** The same as a schema over its own static parameters, or null where a parameter has no type. */
+        final Type schema;
+        final boolean hasBody;
+
+        Member(Functional f, StaticTypeReplacer instance, TraitType owner, boolean own, Set<String> taken) {
+            this.functional = f;
+            this.instance = instance;
+            this.owner = owner;
+            this.own = own;
+            this.self = ((HasSelfType) f).selfPosition();
+            this.overloadName = NodeUtil.nameString(instance.replaceIn(f.name())) + (f instanceof FunctionalMethod ? " self " + self : "");
+            this.hasBody = CodeGen.hasBodyInItsTrait(f, owner);
+            Span span = NodeUtil.getSpan(f.name());
+            List<StaticParam> sps = f.staticParameters();
+            StaticTypeReplacer byPlace = byPlace(sps, span);
+            List<StaticParam> renamed = new ArrayList<StaticParam>();
+            for (int i = 0; i < sps.size(); i++) {
+                StaticParam sp = sps.get(i);
+                List<BaseType> bounds = new ArrayList<BaseType>();
+                for (BaseType b : sp.getExtendsClause()) {
+                    Type t = instance.replaceIn(byPlace.replaceIn(b));
+                    if (t instanceof BaseType) bounds.add((BaseType) t);
+                }
+                IdOrOp place = placeName(sp, i, span);
+                renamed.add(place instanceof Id ? NodeFactory.makeStaticParam(sp, (Id) place, bounds)
+                                                : new StaticParam(sp.getInfo(), sp.getVariance(), place, bounds, sp.getDominatesClause(), sp.getDimParam(), sp.isAbsorbsParam(), sp.getKind()));
+            }
+            this.places = renamed;
+            this.domain = instance.replaceIn(byPlace.replaceIn(withoutSelf()));
+            scala.Option<Type> s = STypesUtil.paramsWithoutSelfApart(f, instance, taken(taken));
+            this.schema = s.isDefined() ? s.get() : null;
+        }
+
+        /** Whether it has static parameters of its own: its slots hold finders, which give its closure at an instance. */
+        boolean generic() {
+            return !places.isEmpty();
+        }
+
+        private Type withoutSelf() {
+            List<Param> ps = new ArrayList<Param>(functional.parameters());
+            if (functional instanceof FunctionalMethod) ps.remove(self);
+            return NodeUtil.getParamType(ps, NodeUtil.getSpan(functional.name()));
+        }
+
+        boolean varargs() {
+            List<Param> ps = functional.parameters();
+            return !ps.isEmpty() && NodeUtil.isVarargsParam(ps.get(ps.size() - 1));
+        }
+
+        /** The type of its parameters without self at the instance, a varargs one taken for one argument. */
+        private Type expanded() {
+            Span span = NodeUtil.getSpan(functional.name());
+            List<Param> ps = new ArrayList<Param>(functional.parameters());
+            if (functional instanceof FunctionalMethod) ps.remove(self);
+            List<Type> types = new ArrayList<Type>();
+            for (Param p : ps)
+                types.add(NodeUtil.isVarargsParam(p) ? p.getVarargsType().unwrap() : NodeUtil.getParamType(Useful.list(p), span));
+            return instance.replaceIn(types.size() == 1 ? types.get(0) : NodeFactory.makeTupleType(span, types));
+        }
+
+        /* The names and descriptors of its slots: where a declaration's code stands, and by
+         * which method a caller reaches it.  The methods from here to staticDesc are the one
+         * place at which the plan asks that. */
+
+        private String methodName;
+        /** The name of the method by which a caller reaches it. */
+        public String methodName() {
+            if (methodName == null)
+                methodName = generic() ? NamingCzar.genericMethodName(new FnNameInfo(functional, api), self, api)
+                                       : Naming.fmDottedName(NamingCzar.idOrOpToString((IdOrOp) functional.name()), self);
+            return methodName;
+        }
+
+        /** Its parameters' type for a descriptor: a tuple at a parameter whose declared type is none is one value. */
+        private Type parameterType() {
+            Type declared = NodeUtil.getParamType(functional.parameters(), NodeUtil.getSpan(functional.name()));
+            Type t = instance.replaceIn(declared);
+            if (!(declared instanceof TupleType) && t instanceof TupleType && !NodeUtil.isVoidType(t))
+                return NodeFactory.makeTupleType(NodeUtil.getSpan(t), Useful.list(t));
+            return t;
+        }
+
+        /** The one parameter's tuple at the instance, where its declared type is no tuple type and the method takes it as one value, else null. */
+        TupleType boxedTuple() {
+            if (generic() || functional.parameters().size() != 1 || functional instanceof FunctionalMethod) return null;
+            Type t = parameterType();
+            if (!(t instanceof TupleType) || ((TupleType) t).getElements().size() != 1) return null;
+            Type e = ((TupleType) t).getElements().get(0);
+            return e instanceof TupleType ? (TupleType) e : null;
+        }
+
+        private String resultDesc() {
+            return NamingCzar.jvmTypeDesc(instance.replaceIn(functional.getReturnType().unwrap()), api, Flatten.Role.RESULT);
+        }
+
+        private String desc;
+        /** The descriptor of the method by which a caller reaches it. */
+        String desc() {
+            if (desc == null) {
+                if (generic()) desc = CodeGen.genericMethodClosureFinderSig;
+                else {
+                    desc = NamingCzar.jvmSignatureFor(parameterType(), resultDesc(), -1, owner, api);
+                    if (functional instanceof FunctionalMethod) desc = Naming.removeNthSigParameter(desc, self);
+                }
+            }
+            return desc;
+        }
+
+        /** The class that holds its code: the class of the trait that declares it. */
+        public String codeClass() {
+            return own ? codeClass : NamingCzar.jvmTypeDesc(owner, api, Flatten.Role.INTERFACE) + NamingCzar.springBoard;
+        }
+
+        /** The descriptor of its code's static method there. */
+        String staticDesc() {
+            if (generic()) return CodeGen.genericMethodClosureFinderSig;
+            String s = NamingCzar.jvmSignatureFor(parameterType(), resultDesc(), 0, owner, api);
+            return functional instanceof FunctionalMethod ? Naming.removeNthSigParameter(s, self + 1) : s;
+        }
+
+        public Functional functional() {
+            return functional;
+        }
+
+        /** The JVM method in which it stands, in the type that declares it: a finder at the type's instance, a body's template over the type's own static parameters. */
+        public com.sun.fortress.compiler.codegen.Entry entry(com.sun.fortress.compiler.codegen.Entry.Place place) {
+            return com.sun.fortress.compiler.codegen.Entry.of(new FnNameInfo(functional, declaringTrait(), api), place,
+                place == com.sun.fortress.compiler.codegen.Entry.Place.BODY ? null : owner.getArgs());
+        }
+
+        /** The type that declares it, with its api where another component declares it. */
+        public Id declaringTrait() {
+            return owner.getName();
+        }
+
+        /** The api, or this component, whose class holds its code. */
+        public APIName declaringApi() {
+            return owner.getName().getApiName().unwrap(api);
+        }
+
+        /** Whether it answers the type of no value, at a descriptor of its own. */
+        boolean returnsBottom() {
+            return functional.getReturnType().isSome() && instance.replaceIn(functional.getReturnType().unwrap()) instanceof BottomType;
+        }
+
+        String staticName() {
+            return generic() ? methodName() + Naming.GENERIC_METHOD_FINDER_SUFFIX_IN_TRAIT : methodName();
+        }
+
+        /** The static field that caches its closures. */
+        String table() {
+            return "table " + codeClass() + "." + Naming.cacheTableName(methodName());
+        }
+
+        String slot() {
+            return methodName() + desc();
+        }
+
+        public String toString() {
+            Span s = functional.getSpan();
+            return owner.getName().getText() + (owner.getArgs().isEmpty() ? "" : owner.getArgs().toString()) + "." + functional.name() + functional.staticParameters() + functional.parameters() + "@" +
+                new java.io.File(s.getFileName()).getName() + ":" + s.getBegin().getLine();
+        }
+    }
+
+    private static IdOrOp placeName(StaticParam sp, int i, Span span) {
+        String place = Naming.UP_INDEX + "place" + i;
+        return sp.getName() instanceof Op ? NodeFactory.makeOp(span, place) : NodeFactory.makeId(span, place);
+    }
+
+    private static StaticTypeReplacer byPlace(List<StaticParam> sps, Span span) {
+        List<StaticArg> places = new ArrayList<StaticArg>();
+        for (int i = 0; i < sps.size(); i++) {
+            IdOrOp place = placeName(sps.get(i), i, span);
+            places.add(place instanceof Op ? NodeFactory.makeOpArg(span, (Op) place)
+                       : STypesUtil.staticParamToArg(NodeFactory.makeStaticParam(sps.get(i), (Id) place, sps.get(i).getExtendsClause())));
+        }
+        return new StaticTypeReplacer(sps, places);
+    }
+
+    @SuppressWarnings("unchecked")
+    private static scala.collection.immutable.Set<String> taken(Set<String> names) {
+        return Sets.toSet(names);
+    }
+
+    final TraitType type;
+    final boolean isTrait;
+    private final TypeAnalyzer analyzer;
+    private final APIName api;
+    /** The class that holds the type's own code, and the interface or class by which its value's methods are called. */
+    private final String codeClass;
+    final List<Member> members = new ArrayList<Member>();
+    private final Map<String, List<Member>> byName = new LinkedHashMap<String, List<Member>>();
+    private final Map<Functional, Functional> overriddenBy = new IdentityHashMap<Functional, Functional>();
+    private final Map<Member, Answer> answers = new IdentityHashMap<Member, Answer>();
+
+    /**
+     * The plan of the type, as inside reads it, whose own code stands in codeClass; api names
+     * the component that is compiled.
+     */
+    ClassPlan(TraitType type, boolean isTrait, TypeAnalyzer inside, APIName api, String codeClass) {
+        this.type = type;
+        this.isTrait = isTrait;
+        this.analyzer = inside;
+        this.plain = new View(inside);
+        this.api = api;
+        this.codeClass = codeClass;
+        Set<String> taken = new java.util.HashSet<String>();
+        for (StaticArg a : type.getArgs()) taken.add(a.toString());
+        TypeConsIndex index = inside.traits().typeCons(type.getName()).unwrap();
+        for (StaticParam p : index.staticParameters()) taken.add(NodeUtil.nameString(p.getName()));
+        for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> t :
+                 CodeGen.byPlace(STypesUtil.allMethods(type, inside).secondSet())) {
+            if (!(t._1() instanceof HasSelfType)) continue;
+            Member m = new Member(t._1(), t._2(), t._3(), inside.equiv(t._3(), type), taken);
+            members.add(m);
+            List<Member> group = byName.get(m.overloadName);
+            if (group == null) byName.put(m.overloadName, group = new ArrayList<Member>());
+            group.add(m);
+        }
+        reach(type, Collections.<WhereConstraint>emptyList());
+        for (scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType> h :
+                 CodeGen.hiddenByPlace(STypesUtil.overriddenNotProvided(type, inside)))
+            if (!overriddenBy.containsKey(h._1())) overriddenBy.put(h._1(), h._4());
+    }
+
+    /* The relations between two declarations of one name. */
+
+    /**
+     * What is known of the type's static parameters where a value of the type is held by a type
+     * that it extends: the conditions of the conditional extends entries that lead there.
+     */
+    private static final class View {
+        final TypeAnalyzer analyzer;
+        final TypeSchemaAnalyzer schemas;
+        private final Map<Member, TypeAnalyzer> inside = new IdentityHashMap<Member, TypeAnalyzer>();
+        final Map<Member, Member> provided = new IdentityHashMap<Member, Member>();
+
+        View(TypeAnalyzer analyzer) {
+            this.analyzer = analyzer;
+            this.schemas = new TypeSchemaAnalyzer(analyzer);
+        }
+
+        /** The analyzer inside m, its static parameters named by their places. */
+        TypeAnalyzer inside(Member m) {
+            if (m.places.isEmpty()) return analyzer;
+            TypeAnalyzer in = inside.get(m);
+            if (in == null) inside.put(m, in = analyzer.extendJ(m.places, Option.<WhereClause>none()));
+            return in;
+        }
+
+        /**
+         * Whether b takes each argument list that a takes: a's parameter types lie below b's.  Two
+         * declarations with as many static parameters of their own are compared place by place, as
+         * a call hands its static arguments to whichever declaration it reaches; else some
+         * instance of b takes them.
+         */
+        boolean takesAll(Member b, Member a) {
+            if (a.places.size() == b.places.size()) return inside(a).lteq(a.domain, b.domain);
+            return instancesTakeAll(b, a);
+        }
+
+        /** Whether for each argument list that a takes, at its bounds, some instance of b within b's bounds takes it. */
+        private boolean instancesTakeAll(Member b, Member a) {
+            return a.schema != null && b.schema != null && schemas.subtypeED(a.schema, b.schema);
+        }
+
+        /**
+         * Whether b takes each argument list that a takes, and a not each that b takes.  The arm
+         * of a dispatch finds the static arguments of its declaration from the arguments, so two
+         * generic declarations are compared by their instances too: m[\X\](x: X) takes more than
+         * m[\E\](x: Box[\E\]), which place by place does not lie below it, and
+         * m[\X extends Object\](x: X) more than m[\X extends Fruit\](x: X).
+         */
+        boolean takesMore(Member b, Member a) {
+            return takesAll(b, a) && !takesAll(a, b) ||
+                a.generic() && b.generic() && instancesTakeAll(b, a) && !instancesTakeAll(a, b);
+        }
+
+        /** Whether each static argument list that a's bounds take, b's take, where the two have as many. */
+        boolean boundsWithin(Member a, Member b) {
+            if (a.places.size() != b.places.size()) return true;
+            for (int i = 0; i < a.places.size(); i++)
+                if (a.places.get(i).getKind() instanceof KindType)
+                    for (BaseType bound : b.places.get(i).getExtendsClause())
+                        if (!inside(a).lteq(NodeFactory.makeVarType(NodeUtil.getSpan(a.places.get(i)), (Id) a.places.get(i).getName()), bound))
+                            return false;
+            return true;
+        }
+
+        boolean sameParameters(Member a, Member b) {
+            /* A dotted method's one parameter can take the tuple of another's; a functional method's, beside self, takes none. */
+            return (a.functional.parameters().size() == b.functional.parameters().size() || !(a.functional instanceof FunctionalMethod)) &&
+                takesAll(a, b) && takesAll(b, a);
+        }
+
+        /** Whether the result of a lies strictly below that of b. */
+        boolean narrower(Member a, Member b) {
+            if (a.functional.getReturnType().isNone() || b.functional.getReturnType().isNone()) return false;
+            Type ra = a.instance.replaceIn(a.functional.getReturnType().unwrap());
+            Type rb = b.instance.replaceIn(b.functional.getReturnType().unwrap());
+            return analyzer.lteq(ra, rb) && !analyzer.lteq(rb, ra);
+        }
+    }
+
+    private final View plain;
+    private final Map<String, View> views = new java.util.HashMap<String, View>();
+    /** The conditions under which the type extends each of its supertypes, by the supertype's name; none for one that it extends in any case. */
+    private final Map<String, List<WhereConstraint>> conditions = new java.util.HashMap<String, List<WhereConstraint>>();
+
+    private void reach(TraitType t, List<WhereConstraint> under) {
+        String name = t.getName().toString();
+        List<WhereConstraint> known = conditions.get(name);
+        if (known != null && known.size() <= under.size()) return;
+        conditions.put(name, under);
+        if (!(analyzer.traits().typeCons(t.getName()).unwrap() instanceof TraitIndex)) return;
+        for (BaseType p : Sets.toJavaSet(analyzer.parents(t)))
+            if (p instanceof TraitType) reach((TraitType) p, under);
+        for (scala.Tuple2<BaseType, scala.collection.immutable.List<scala.Tuple2<Type, BaseType>>> p : Lists.toJavaList(analyzer.conditionalParents(t))) {
+            if (!(p._1() instanceof TraitType)) continue;
+            List<WhereConstraint> with = new ArrayList<WhereConstraint>(under);
+            for (scala.Tuple2<Type, BaseType> c : Lists.toJavaList(p._2()))
+                if (c._1() instanceof VarType && analyzer.env().staticParam(((VarType) c._1()).getName()).isDefined())
+                    with.add(new WhereExtends(NodeFactory.makeSpanInfo(NodeUtil.getSpan(c._1())), ((VarType) c._1()).getName(), Useful.list(c._2())));
+            reach((TraitType) p._1(), with);
+        }
+    }
+
+    /** What is known where a value of the type is held by the type that declares m. */
+    private View at(Member m) {
+        String name = m.owner.getName().toString();
+        List<WhereConstraint> under = conditions.get(name);
+        if (under == null || under.isEmpty()) return plain;
+        View v = views.get(name);
+        if (v == null)
+            views.put(name, v = new View(analyzer.extendJ(Collections.<StaticParam>emptyList(),
+                Option.some(NodeFactory.makeWhereClause(NodeUtil.getSpan(type), Collections.<WhereBinding>emptyList(), under)))));
+        return v;
+    }
+
+    /** Whether a's type extends b's, by the extends clauses, whatever condition one of them has. */
+    private boolean declaredBelow(Member a, Member b) {
+        String of = a.owner.getName().toString();
+        Set<String> above = supertypes.get(of);
+        if (above == null) {
+            above = new java.util.HashSet<String>();
+            Option<TypeConsIndex> index = analyzer.traits().typeCons(a.owner.getName());
+            if (index.isSome() && index.unwrap() instanceof TraitIndex)
+                for (Id s : STypesUtil.allSupertraitsAndStaticArgs((TraitIndex) index.unwrap(), analyzer).keySet()) above.add(s.toString());
+            above.remove(of);
+            supertypes.put(of, above);
+        }
+        return above.contains(b.owner.getName().toString());
+    }
+    private final Map<String, Set<String>> supertypes = new java.util.HashMap<String, Set<String>>();
+
+    /** Whether o, declared by a type below p's, keeps the type from inheriting p: at p's parameter types, and at each of p's static arguments. */
+    private boolean replaces(Member o, Member p, View v) {
+        return o != p && declaredBelow(o, p) && v.sameParameters(o, p) && v.boundsWithin(p, o);
+    }
+
+    /** The declaration that the type provides in p's place, p itself where it provides p. */
+    private Member providedFor(Member p, View v) {
+        if (v.provided.containsKey(p)) return v.provided.get(p);
+        Member found = p;
+        List<Member> group = byName.get(p.overloadName);
+        Functional override = overriddenBy.get(p.functional);
+        if (override != null) {
+            for (Member o : group)
+                if (o.functional == override) found = o;
+        } else {
+            for (Member o : group)
+                if (replaces(o, p, v) && (found == p || lower(o, found, v))) found = o;
+        }
+        v.provided.put(p, p);
+        if (found != p) found = providedFor(found, v);
+        v.provided.put(p, found);
+        return found;
+    }
+
+    /** Of two declarations that replace one: a is declared below b, or, neither below the other, has the narrower result. */
+    private boolean lower(Member a, Member b, View v) {
+        return declaredBelow(a, b) || (!declaredBelow(b, a) && v.narrower(a, b));
+    }
+
+    boolean provided(Member m) {
+        return providedFor(m, at(m)) == m;
+    }
+
+    /**
+     * A varargs declaration that the type provides beside another of its name with as many
+     * parameters, where some arguments can fit both, which no dispatch chooses among yet; or
+     * null where it has none but among those of checked.
+     */
+    Member varargsBesideAnother(Set<Functional> checked) {
+        for (Member v : members) {
+            if (!v.varargs() || !provided(v)) continue;
+            for (Member o : byName.get(v.overloadName))
+                if (o != v && o.functional.parameters().size() == v.functional.parameters().size() && provided(o) &&
+                    !(checked.contains(v.functional) && checked.contains(o.functional)) &&
+                    (v.generic() || o.generic() || !analyzer.definitelyExcludes(v.expanded(), o.expanded()))) return v;
+        }
+        return null;
+    }
+
+    /**
+     * What runs at the slot that m asks for: of the provided declarations that take each call of
+     * m, the most specific one, and those more specific than it that a call of m can reach.
+     */
+    Answer answer(Member m) {
+        Answer a = answers.get(m);
+        if (a == null) {
+            View v = at(m);
+            Member top = providedFor(m, v);
+            List<Member> group = byName.get(top.overloadName);
+            for (Member o : group)
+                if (o != top && providedFor(o, v) == o && v.takesAll(o, m) && v.boundsWithin(m, o) && v.takesMore(top, o)) top = o;
+            List<Member> below = new ArrayList<Member>();
+            for (Member o : group)
+                if (o != top && providedFor(o, v) == o && o.functional.parameters().size() == m.functional.parameters().size() && moreSpecific(o, top, v)) below.add(o);
+            a = new Answer(top, below);
+            answers.put(m, a);
+        }
+        return a;
+    }
+
+    /**
+     * Whether a call that top takes can run o in top's place.  At parameter types that are
+     * equal place by place, a declaration below top does so too whose bounds leave out some of
+     * top's static arguments: one that takes them all replaces top.
+     */
+    private boolean moreSpecific(Member o, Member top, View v) {
+        return v.takesMore(top, o) ||
+            v.takesAll(top, o) && v.takesAll(o, top) && declaredBelow(o, top) && !v.boundsWithin(top, o);
+    }
+
+    /* The plan. */
+
+    /**
+     * The slots of the interface that a trait compiles to: those that its own declarations ask
+     * for.  exported holds the declarations of the component's traits in the apis that it
+     * exports.  An object of another component that has the trait does not know of a method
+     * that the trait's declaration there does not have, so the interface answers such a slot
+     * by a default method.  It does so where the trait declares the method, and where the
+     * supertraits, which extendsClause names as outside reads it, do not all give the trait's
+     * answer, as where a second one brings a more specific declaration.
+     *
+     * The JVM initializes with a class each interface with a default method that it has.  A
+     * trait's interface has a static initializer, which can ask for the object that is being
+     * initialized.  So the default methods stand in an interface of their own, which the
+     * trait's one extends (NamingCzar.unexportedMethods, takeUnexported).
+     */
+    Map<String, Entry> interfaceEntries(Map<String, TraitIndex> exported, List<TraitTypeWhere> extendsClause, TypeAnalyzer outside) {
+        Map<String, Entry> out = new TreeMap<String, Entry>();
+        Map<String, Entry> answered = null;
+        List<ClassPlan> above = null;
+        for (Member m : members) {
+            boolean known = known(exported, m);
+            if (!known) {
+                if (answered == null) {
+                    answered = classEntries(null);
+                    above = ofSupertraits(extendsClause, outside, api);
+                }
+                if (!m.own && answeredByEach(above, m)) continue;
+            }
+            for (String name : names(m)) {
+                Entry e = known ? null : answered.get(name + m.desc());
+                if (e != null) put(out, e);
+                else if (m.own) put(out, new Entry(name, m.desc(), Kind.ABSTRACT, null, new Answer(m, Collections.<Member>emptyList()), m));
+            }
+            String elements = known ? null : elementsDesc(m);
+            if (elements != null && answered.containsKey(m.methodName() + elements)) put(out, answered.get(m.methodName() + elements));
+        }
+        for (Member m : members) {
+            String elements = elementsDesc(m);
+            if (elements != null && known(exported, m) && !out.containsKey(m.methodName() + elements) && !takenAtElements(m, elements))
+                put(out, new Entry(m.methodName(), elements, Kind.ABSTRACT, null, answer(m), m));
+        }
+        return out;
+    }
+
+    /** Takes out of a trait's interfaceEntries those with code, which stand in the interface of the unexported methods. */
+    static Map<String, Entry> takeUnexported(Map<String, Entry> entries) {
+        Map<String, Entry> out = new TreeMap<String, Entry>();
+        for (Entry e : entries.values()) if (e.kind != Kind.ABSTRACT) out.put(e.key(), e);
+        entries.keySet().removeAll(out.keySet());
+        return out;
+    }
+
+    /** The names at which a trait's interface has the method m: a caller's, and for its own plain one a dispatch's. */
+    private static String[] names(Member m) {
+        return m.own && !m.generic() ? new String[] { m.methodName(), NamingCzar.ownName(m.methodName(), true) } : new String[] { m.methodName() };
+    }
+
+    /** Whether each of the supertraits above that has m gives this type's answer at its slot. */
+    private boolean answeredByEach(List<ClassPlan> above, Member m) {
+        for (ClassPlan p : above)
+            if (p.member(m.functional) != null && !answeredBy(p, m, answer(m))) return false;
+        return true;
+    }
+
+    /** Whether a component that imports the type of m, as exported declares it, knows of m. */
+    private boolean known(Map<String, TraitIndex> exported, Member m) {
+        Option<APIName> from = m.owner.getName().getApiName();
+        if (from.isSome() && !from.unwrap().equals(api)) return true;
+        TraitIndex t = exported.get(m.owner.getName().getText());
+        return t == null || declares(t, m);
+    }
+
+    /**
+     * The own methods of a trait that its declaration in the api does not have, each with a
+     * method of its name that another component knows the trait to have.  The specification
+     * allows none (Specification/basic/components/source-code.tex, "Export Statements"): an
+     * object of that component answers a call of either by what it knows.
+     */
+    Map<Member, Member> hiddenBesideKnown(Map<String, TraitIndex> exported) {
+        Map<Member, Member> out = new LinkedHashMap<Member, Member>();
+        for (Member m : members)
+            if (m.own && !known(exported, m))
+                for (Member o : byName.get(m.overloadName))
+                    if (known(exported, o) && !out.containsKey(m)) out.put(m, o);
+        return out;
+    }
+
+    private static boolean declares(TraitIndex t, Member m) {
+        Set<? extends IdOrOpOrAnonymousName> names = m.functional instanceof FunctionalMethod
+            ? t.functionalMethods().firstSet() : t.dottedMethods().firstSet();
+        String name = NodeUtil.nameString(m.functional.name());
+        for (IdOrOpOrAnonymousName n : names)
+            if (NodeUtil.nameString(n).equals(name)) return true;
+        if (m.functional instanceof FunctionalMethod) return false;
+        for (Id n : t.getters().keySet()) if (n.getText().equals(name)) return true;
+        for (Id n : t.setters().keySet()) if (n.getText().equals(name)) return true;
+        return false;
+    }
+
+    /** The descriptor at which a caller passes the elements of the tuple that m takes as one value at the type's instance, or null. */
+    private String elementsDesc(Member m) {
+        return m.boxedTuple() == null ? null : Flatten.spreadParameter(m.desc());
+    }
+
+    private boolean takenAtElements(Member m, String elements) {
+        for (Member o : byName.get(m.overloadName))
+            if (o != m && !o.generic() && o.boxedTuple() == null &&
+                Naming.sigRet(o.desc()).length() > 0 && params(o.desc()).equals(params(elements))) return true;
+        return false;
+    }
+
+    static String params(String desc) {
+        return desc.substring(0, desc.lastIndexOf(')') + 1);
+    }
+
+    private void put(Map<String, Entry> out, Entry e) {
+        Entry there = out.get(e.key());
+        if (there == null) out.put(e.key(), e);
+        else if (!there.answer.same(e.answer))
+            clashes.add(e.key() + "\n      " + there.answer + "\n      " + e.answer);
+    }
+
+    /** The slots that two declarations ask for and at which each would have another answer. */
+    final Set<String> clashes = new java.util.LinkedHashSet<String>();
+
+    /**
+     * The slots of the class of the type: of an object, its class; of a trait, the class
+     * beside its interface.  first is the plan of the first supertrait, whose class this one
+     * extends, or null where it extends no trait's class.
+     */
+    Map<String, Entry> classEntries(ClassPlan first) {
+        Map<String, Entry> out = new TreeMap<String, Entry>();
+        for (Member m : members) {
+            if (m.own && m.hasBody && isTrait)
+                put(out, new Entry(m.generic() && dispatches(m) ? NamingCzar.ownName(m.methodName(), true) + Naming.GENERIC_METHOD_FINDER_SUFFIX_IN_TRAIT
+                                   : m.staticName(), m.staticDesc(), Kind.BODY, null, new Answer(m, Collections.<Member>emptyList()), m));
+        }
+        /* A provided declaration's own slots before those of the ones that it answers for. */
+        for (int pass = 0; pass < 2; pass++)
+            for (Member m : members)
+                if (provided(m) == (pass == 0)) slots(m, first, out);
+        return out;
+    }
+
+    private boolean dispatches(Member m) {
+        return !answer(m).below.isEmpty() && !(isTrait && m.generic() && !withBodies(answer(m)));
+    }
+
+    /**
+     * Whether m's slot, where a answers, only calls the slot of the declaration that answers,
+     * one of m's own kind: that slot chooses among those more specific than it that have as
+     * many parameters.
+     */
+    private static boolean passesOn(Member m, Answer a) {
+        return !a.top.slot().equals(m.slot()) && m.generic() == a.top.generic() &&
+            (a.below.isEmpty() || m.functional.parameters().size() == a.top.functional.parameters().size());
+    }
+
+    private void slots(Member m, ClassPlan first, Map<String, Entry> out) {
+        Answer a = answer(m);
+        Member top = a.top;
+        Entry e = null;
+        boolean apart = m.generic() != top.generic();
+        if (passesOn(m, a))
+            e = joined(new Entry(m.methodName(), m.desc(), Kind.BRIDGE, null, top.methodName(), top.desc(), null, a, m), top);
+        else if (apart || !a.below.isEmpty()) {
+            List<String> arms = new ArrayList<String>();
+            if (apart || top.slot().equals(m.slot())) arms.add(arm(top));
+            else {
+                /* The answer has another number of parameters than those more specific than it that
+                 * a call of m can reach: the choice among them ends at m's own name, which calls it. */
+                String own = NamingCzar.ownName(m.methodName(), true);
+                arms.add(own + m.desc());
+                put(out, joined(new Entry(own, m.desc(), Kind.BRIDGE, null, top.methodName(), top.desc(), null,
+                                          new Answer(top, Collections.<Member>emptyList()), m), top));
+            }
+            for (Member o : a.below) arms.add(arm(o));
+            if (isTrait && m.generic()) {
+                /* A trait's finder is a static method, and the slot's instance method calls it.
+                 * An object that has the trait provides a body for each arm that has none here,
+                 * and so answers otherwise. */
+                if (!withBodies(a)) return;
+                Entry s = new Entry(m.staticName(), m.desc(), Kind.DISPATCH, arms, a, m);
+                s.inherited = answeredBy(first, m, a);
+                put(out, s);
+                e = new Entry(m.methodName(), m.desc(), Kind.FORWARD, codeClass, m.staticName(), m.desc(), null, a, m);
+            } else
+                e = new Entry(m.methodName(), m.desc(), Kind.DISPATCH, arms, a, m);
+        } else if (top.hasBody) {
+            e = !top.own || isTrait
+                ? new Entry(m.methodName(), m.desc(), Kind.FORWARD, top.codeClass(), top.staticName(), top.staticDesc(), null, a, m)
+                : top.generic() ? new Entry(m.methodName(), m.desc(), Kind.BODY, null, a, m)
+                : new Entry(m.methodName(), m.desc(), Kind.BRIDGE, null, NamingCzar.ownName(m.methodName(), true), m.desc(), null, a, m);
+        }
+        if (e != null) {
+            e.inherited = answeredBy(first, m, a);
+            put(out, e);
+        }
+        /* A dispatch reaches a generic declaration by the table of its closures, and any other by this name. */
+        if (m == top && m.hasBody && !m.generic()) {
+            String own = NamingCzar.ownName(m.methodName(), true);
+            Entry o = m.own && !isTrait
+                ? new Entry(own, m.desc(), Kind.BODY, null, new Answer(m, Collections.<Member>emptyList()), m)
+                : new Entry(own, m.desc(), Kind.FORWARD, m.codeClass(), m.staticName(), m.staticDesc(), null,
+                            new Answer(m, Collections.<Member>emptyList()), m);
+            Member there = first == null ? null : first.member(m.functional);
+            o.inherited = there != null && first.provided(there);
+            put(out, o);
+        }
+        String elements = elementsDesc(m);
+        if (elements != null && !takenAtElements(m, elements)) {
+            Entry t = new Entry(m.methodName(), elements, Kind.BRIDGE, null, m.methodName(), m.desc(), null, a, m);
+            t.inherited = first != null && first.member(m.functional) != null;
+            t.tuple = m.boxedTuple();
+            put(out, t);
+        }
+    }
+
+    /**
+     * The flags of the methods written at entries, by key, that say which gives way where an
+     * instance of the type gives two one name and descriptor (Instantiater).
+     * Of two declarations that meet so, the more specific one here takes each call there, at
+     * whichever of the two slots it comes, so its code and what calls that alone stay.
+     * Where a third, more specific than both, meets neither there, both of them give way, and
+     * the class loader keeps the first of the two in the class file.  So the flags are in the
+     * order in which the class has to hold the methods: each before those of less specific
+     * declarations, which have it and all those more specific than it among the more specific.
+     */
+    Map<String, Integer> atInstance(Map<String, Entry> entries) {
+        Map<String, Integer> flags = new LinkedHashMap<String, Integer>();
+        if (type.getArgs().isEmpty()) return flags;
+        Map<String, Integer> alike = new java.util.HashMap<String, Integer>();
+        for (Entry e : entries.values()) {
+            String shape = e.name + " " + Flatten.parameterCount(e.desc);
+            Integer n = alike.get(shape);
+            alike.put(shape, n == null ? 1 : n + 1);
+        }
+        List<Entry> mostSpecificFirst = new ArrayList<Entry>(entries.values());
+        mostSpecificFirst.sort(Comparator.comparingInt(e -> answer(e.asked).below.size()));
+        for (Entry e : mostSpecificFirst) {
+            if (e.inherited || alike.get(e.name + " " + Flatten.parameterCount(e.desc)) == 1) continue;
+            if (e.kind == Kind.BRIDGE && e.name.equals(e.toName)) flags.put(e.key(), Instantiater.PASSES_ON);
+            else if (e.kind == Kind.DISPATCH || e.kind == Kind.ABSTRACT || !answer(e.asked).below.isEmpty()) flags.put(e.key(), Instantiater.GIVES_WAY);
+        }
+        return flags;
+    }
+
+    /** The bridge e to the slot of to, with the tuple that one of the two takes as one value where the other takes its elements. */
+    private Entry joined(Entry e, Member to) {
+        if (e.asked.generic() || to.generic() || Flatten.parameterCount(e.desc) == Flatten.parameterCount(e.toDesc) &&
+            (e.asked.boxedTuple() == null) == (to.boxedTuple() == null)) return e;
+        e.takesTuple = e.asked.boxedTuple() != null;
+        e.tuple = e.takesTuple ? e.asked.boxedTuple() : (TupleType) e.asked.parameterType();
+        return e;
+    }
+
+    /** What runs at the slot of the answer a: by the parameters of each declaration of a, its code. */
+    Map<String, String> effect(Answer a) {
+        Map<String, String> effect = new LinkedHashMap<String, String>();
+        for (Member o : a.below) effect.put(o.generic() ? o.table() : params(o.desc()), code(o));
+        effect.put(a.top.generic() ? a.top.table() : params(a.top.desc()), code(a.top));
+        return effect;
+    }
+
+    /** The code of m: the static method that holds it, the object's own method, or the table of its closures. */
+    private String code(Member m) {
+        if (!m.hasBody) return "abstract " + m.slot();
+        if (m.generic()) return m.table();
+        String own = NamingCzar.ownName(m.methodName(), true) + m.desc();
+        return m.own && !isTrait ? "own " + own : "forward " + m.codeClass() + "." + m.staticName() + m.staticDesc();
+    }
+
+    /** The declarations of a that stand before one more specific than they, in the order of the parameters given. */
+    List<String> outOfOrder(Entry e, List<String> params) {
+        Answer a = e.answer;
+        View v = at(e.asked);
+        Map<String, Member> at = new LinkedHashMap<String, Member>();
+        for (Member o : a.below) at.put(o.generic() ? o.table() : params(o.desc()), o);
+        at.put(a.top.generic() ? a.top.table() : params(a.top.desc()), a.top);
+        List<Member> order = new ArrayList<Member>();
+        for (String p : params) if (at.containsKey(p)) order.add(at.get(p));
+        List<String> wrong = new ArrayList<String>();
+        for (int i = 0; i < order.size(); i++)
+            for (int j = i + 1; j < order.size(); j++)
+                if (moreSpecific(order.get(j), order.get(i), v) && !moreSpecific(order.get(i), order.get(j), v))
+                    wrong.add(order.get(i) + " before " + order.get(j));
+        return wrong;
+    }
+
+    private static boolean withBodies(Answer a) {
+        for (Member o : a.below) if (!o.hasBody) return false;
+        return a.top.hasBody;
+    }
+
+    private String arm(Member m) {
+        return m.generic() ? m.table() : (dispatches(m) ? NamingCzar.ownName(m.methodName(), true) : m.methodName()) + m.desc();
+    }
+
+    private Map<Functional, Member> byFunctional;
+    private Member member(Functional f) {
+        if (byFunctional == null) {
+            byFunctional = new IdentityHashMap<Functional, Member>();
+            for (Member m : members) byFunctional.put(m.functional, m);
+        }
+        return byFunctional.get(f);
+    }
+
+    /**
+     * Whether the class of the first supertrait, which this one extends, gives the answer a at
+     * the slot that m asks for.  Its own answer need not be a: where its method calls another
+     * slot of the value, this class answers there.
+     */
+    private boolean answeredBy(ClassPlan first, Member m, Answer a) {
+        Member there = first == null ? null : first.member(m.functional);
+        if (there == null) return false;
+        Answer its = first.answer(there);
+        if (passesOn(there, its)) {
+            Member called = member(its.top.functional);
+            return !called.slot().equals(m.slot()) && answer(called).same(a);
+        }
+        if (there.generic() && !withBodies(its)) return false;
+        if (its.below.isEmpty() || its.top.generic() || !its.top.slot().equals(there.slot()))
+            return (its.top.hasBody || !its.below.isEmpty()) && its.same(a);
+        /* Its dispatch: as many arms, and one that runs each declaration of a. */
+        if (its.below.size() != a.below.size() || !reachedByArm(its.top, a.top)) return false;
+        for (Member b : a.below) {
+            boolean reached = false;
+            for (Member o : its.below) reached |= reachedByArm(o, b);
+            if (!reached) return false;
+        }
+        return true;
+    }
+
+    /**
+     * Whether the arm that a dispatch of the first supertrait's class has for its declaration
+     * o runs b on a value of this type: the arm of a generic one asks the table of o itself,
+     * and that of any other calls a slot of the value.
+     */
+    private boolean reachedByArm(Member o, Member b) {
+        if (o.generic()) return o.functional == b.functional;
+        Member here = member(o.functional);
+        return answer(here).top == b && here.slot().equals(b.slot());
+    }
+
+    /** The plans of the supertraits of the type, as the extends clause names them. */
+    private static List<ClassPlan> ofSupertraits(List<TraitTypeWhere> extendsClause, TypeAnalyzer analyzer, APIName api) {
+        List<ClassPlan> out = new ArrayList<ClassPlan>();
+        for (TraitTypeWhere t : extendsClause) {
+            ClassPlan p = t.getBaseType() instanceof TraitType ? ofTrait(((TraitType) t.getBaseType()).getName(), analyzer, api) : null;
+            if (p != null) out.add(p);
+        }
+        return out;
+    }
+
+    /** The plan of the first supertrait of the type, as the extends clause names it. */
+    static ClassPlan ofFirstSupertrait(List<TraitTypeWhere> extendsClause, TypeAnalyzer analyzer, APIName api) {
+        if (extendsClause.isEmpty() || !(extendsClause.get(0).getBaseType() instanceof TraitType)) return null;
+        return ofTrait(((TraitType) extendsClause.get(0).getBaseType()).getName(), analyzer, api);
+    }
+
+    /** The plan of the class beside the interface of the trait name, or null where the name is no trait's. */
+    static ClassPlan ofTrait(Id name, TypeAnalyzer analyzer, APIName api) {
+        Option<TypeConsIndex> index = analyzer.traits().typeCons(name);
+        if (index.isNone() || !(index.unwrap() instanceof TraitIndex)) return null;
+        TraitIndex ti = (TraitIndex) index.unwrap();
+        TraitType self = NodeFactory.makeTraitType(NodeUtil.getSpan(name), false, name, STypesUtil.staticParamsToArgs(ti.staticParameters()));
+        return new ClassPlan(self, true, STypesUtil.analyzerInside(((TraitObjectDecl) ti.ast()).getHeader(), analyzer), api,
+                             NamingCzar.jvmTypeDesc(self, api, Flatten.Role.INTERFACE) + NamingCzar.springBoard);
+    }
+}

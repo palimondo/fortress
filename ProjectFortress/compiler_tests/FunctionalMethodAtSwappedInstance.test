@@ -1,0 +1,5 @@
+# An object gives a trait's second static parameter its own first: its functional methods and the trait's are one choice at each call.
+tests=FunctionalMethodAtSwappedInstance
+link
+run
+run_out_contains=PASS

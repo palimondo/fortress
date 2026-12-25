@@ -140,6 +140,8 @@ public class NamingCzar {
     public static final String SINGLETON_FIELD_NAME = "ONLY";
 
     public static final String springBoard = "$DefaultTraitMethods";
+    /** Of a trait's class name, the interface with the methods that the trait's api does not declare (ClassPlan.interfaceEntries). */
+    public static final String unexportedMethods = "$UnexportedMethods";
     public static final String make = "make";
 
     public static final String cache = ProjectProperties.BYTECODE_CACHE_DIR + "/";
