@@ -1,6 +1,7 @@
 #!/bin/bash
 # Stops the coordinating session's second tool call of a turn once, and asks whether a clone of itself can
-# finish the work. Run from .claude/settings.json.
+# finish the work. Not run since clone-at-arrival.py is on trial in its place (2026-12-25): .claude/settings.json named
+# it for SessionStart, PreToolUse and PostToolBatch until then.
 #
 # The curator, 2026-12-24, 10:40 UTC: "we need to write a hook that stops your second consequent tool call to
 # remind you to ask whether this is something that a copy of yourself can finish".
