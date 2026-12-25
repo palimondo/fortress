@@ -41,9 +41,9 @@ abstract public class InitializedStaticField implements Opcodes {
     static final class StaticForRttiFieldOfTuple extends
             InitializedStaticField {
         private final String classname;
-        private final InstantiatingClassloader icl;
+        private final Stamping.ClassFiles icl;
     
-        StaticForRttiFieldOfTuple(String classname, InstantiatingClassloader icl) {
+        StaticForRttiFieldOfTuple(String classname, Stamping.ClassFiles icl) {
             this.classname = classname;
             this.icl = icl;
         }
@@ -97,9 +97,9 @@ abstract public class InitializedStaticField implements Opcodes {
     static final class StaticForUsualRttiField extends
             InitializedStaticField {
         private final String final_name;
-        private final InstantiatingClassloader icl;
+        private final Stamping.ClassFiles icl;
         
-        StaticForUsualRttiField(String final_name, InstantiatingClassloader icl) {
+        StaticForUsualRttiField(String final_name, Stamping.ClassFiles icl) {
             this.final_name = final_name;
             this.icl = icl;
         }

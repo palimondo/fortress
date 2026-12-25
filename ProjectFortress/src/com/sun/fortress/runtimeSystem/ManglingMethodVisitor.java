@@ -8,9 +8,7 @@
     This distribution may include materials developed by third parties.
 
 ******************************************************************************/
-package com.sun.fortress.compiler.codegen;
-
-import com.sun.fortress.compiler.nativeInterface.SignatureParser;
+package com.sun.fortress.runtimeSystem;
 
 // This class allows us to wrap MethodVisitor.visitMaxs Methods to
 // dump bytecodes.  It is generally used with CodeGenClassWriter.
@@ -20,20 +18,21 @@ import java.util.*;
 import org.objectweb.asm.*;
 import org.objectweb.asm.util.*;
 
-import com.sun.fortress.runtimeSystem.InstantiatingClassloader;
-import com.sun.fortress.runtimeSystem.Naming;
 import com.sun.fortress.useful.Debug;
 
 public class ManglingMethodVisitor extends MethodVisitor {
 
     String name, desc;
     int access;
+    /* As ManglingClassWriter.erases says. */
+    private final boolean erases;
 
-    public ManglingMethodVisitor(MethodVisitor mvisitor, int access, String name, String desc) {
+    public ManglingMethodVisitor(MethodVisitor mvisitor, int access, String name, String desc, boolean erases) {
         super(Opcodes.ASM9, mvisitor);
         this.access = access;
         this.name = name;
         this.desc = desc;
+        this.erases = erases;
     }
 
     public void visitMaxs(int maxStack, int maxLocals) {
@@ -70,7 +69,7 @@ public class ManglingMethodVisitor extends MethodVisitor {
 
         StringBuilder erasedContent = new StringBuilder();
         owner = Naming.mangleFortressIdentifier(owner);
-        desc = Naming.mangleFortressDescriptor(desc, erasedContent, true);
+        desc = Naming.mangleFortressDescriptor(desc, erasedContent, erases);
         _name = Naming.mangleMemberName(ManglingClassWriter.TWEAK_ERASED_UNIONS ? _name + erasedContent: _name); // Need to mangle somehow if NOT ERASED
         
         super.visitFieldInsn(opcode, owner, _name, desc);
@@ -97,7 +96,7 @@ public class ManglingMethodVisitor extends MethodVisitor {
 
         StringBuilder erasedContent = new StringBuilder();
         owner = Naming.mangleFortressIdentifier(owner);
-        desc = Naming.mangleMethodSignature(desc, erasedContent, true);
+        desc = Naming.mangleMethodSignature(desc, erasedContent, erases);
         boolean is_not_special = ! Naming.pointyDelimitedInitMethod(_name);
         _name = Naming.mangleMemberName(ManglingClassWriter.TWEAK_ERASED_UNIONS && is_not_special ? _name + erasedContent: _name);  // Need to mangle somehow if NOT ERASED
 
@@ -124,7 +123,7 @@ public class ManglingMethodVisitor extends MethodVisitor {
         
         if (opcode == Opcodes.INSTANCEOF && type.startsWith(Naming.UNION_OX)) {
             InstantiatingClassloader.generalizedInstanceOf(this, type);
-        } else if (opcode == Opcodes.CHECKCAST && type.startsWith(Naming.UNION_OX)) {
+        } else if (opcode == Opcodes.CHECKCAST && (type.startsWith(Naming.UNION_OX) || type.startsWith(Naming.INTERSECTION_OX))) {
             InstantiatingClassloader.generalizedCastTo(this, type);
         } else {
             type = Naming.mangleFortressIdentifier(type);

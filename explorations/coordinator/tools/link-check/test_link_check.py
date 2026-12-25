@@ -16,6 +16,7 @@ ASM = [j for j in glob.glob(TREE + '/ProjectFortress/third_party/asm/asm-9*.jar'
 # The line that each fault gives, and the word that its case holds.
 FAULTS = {
     'NO METHOD': ('NO METHOD: help of T$Helper, once', 'help(): void of T$Helper, in run of T'),
+    'UNION': ('NO METHOD: takeUnion-> of T$Helper, once', 'takeUnion[\\T, X\\]->(java/lang/Object): java/lang/Object of T$Helper, in eitherUnion[\\T, X\\]->Union[\\T, X\\] of T$Box[\\X\\]'),
     'NO FIELD': ('NO FIELD: count of T$Helper, once', 'count: int of T$Helper, in run of T'),
     'NO CLASS': ('NO CLASS: T$Gone, once', 'T$Gone, in run of T'),
     'NO BODY': ('NO BODY: area of T$Shape, once', 'T$Square has no area(): int, which nothing read calls'),

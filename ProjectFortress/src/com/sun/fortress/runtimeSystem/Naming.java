@@ -21,7 +21,6 @@ import java.util.Map;
 
 import org.objectweb.asm.Type;
 
-import com.sun.fortress.compiler.nativeInterface.SignatureParser;
 import com.sun.fortress.useful.CheapSerializer;
 import com.sun.fortress.useful.F;
 import com.sun.fortress.useful.Pair;
@@ -270,6 +269,15 @@ public class Naming {
 
     public final static String APPLY_METHOD = "apply";
     public final static String APPLIED_METHOD = "the_function";
+
+    /**
+     * The springboard's name and descriptor: the static method of an executable component's
+     * class that starts the task pool and calls the component's run, which the code generator
+     * writes (CodeGen.generateMainMethod) and MainWrapper calls.  No Fortress function has
+     * the descriptor: a compiled function answers an object, FVoid for ().
+     */
+    public static final String SPRINGBOARD_NAME = "main";
+    public static final String SPRINGBOARD_DESC = "()V";
     
     // By default, the static and instance methods would have the same name, which does not work.
     public final static String GENERIC_METHOD_FINDER_SUFFIX_IN_TRAIT = "_static";
@@ -278,6 +286,8 @@ public class Naming {
 
     // java.lang.Object correctly formatted for asm generation
     public static final String javaObject = "java/lang/Object";
+    public static final String javaString = "java/lang/String";
+    public static final String javaClass = "java/lang/Class";
     
     //BAlongTrees used to keep track of instantiated instances of generic closures
     public static final String CACHE_TABLE_TYPE = "com/sun/fortress/runtimeSystem/BAlongTree";
@@ -909,7 +919,7 @@ public class Naming {
             String s, int start, int i, boolean mangleOrNot, StringBuilder erasedContent, boolean erase_UI) {
         if (i - start > 0) {
             s = s.substring(start, i);
-            if (erase_UI && s.startsWith(UNION_OX)) {
+            if (erase_UI && (s.startsWith(UNION_OX) || s.startsWith(INTERSECTION_OX))) {
                     erasedContent.append(s);
                     s = ERASED_UNION_TYPE;
                     sb.append(s);
