@@ -4,7 +4,7 @@
 
 The consequential items that stay after the triages of 2026-11-23 and 2026-12-08, grouped by the work on PLAN's road that needs his word, in PLAN's order; each line gives the question and its default, and the item's own text in (b) gives the other way, the cost, the home and its "Needed by" line. A landing files only its consequential items here, each with its "Needed by" line, and brings this section and its counts in line; its other defaults go to FACTS or the gap ledger (`coordinator/tools/record-landing/routing.md`). PLAN's order (P-207; PLAN, "Where we stand", "Next."): climb batch 46, the probe session's ten finished pieces; then the planning of the next batch, from the list "Climb batch 42's content"; the benchmark system's design with him, before any speed work; and the optimization work, which starts with the representation program, after the clean-up and the consolidation (P-33). Work that an item below places on that list belongs to no batch yet.
 
-**Counts**, 56 open items, all consequential:
+**Counts**, 57 open items, all consequential:
 - Before the benchmark suite's design: 1.
 - Before the algebraic layer's design, on the list for the next planning: 1.
 - Before the rungs that open the core and the library to a program's own types: 2.
@@ -24,7 +24,7 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
 - Before rung L4a: 2.
 - Before microGPT runs fast: 2.
 - No planned work: 16.
-- To be put to him, with no planned work waiting: 2.
+- To be put to him, with no planned work waiting: 3.
 
 **Before the benchmark suite's design** (PLAN, "Off the path, parked", the benchmark suite's design: climb batch 42, for which his words parked it, has closed, so it is the next work with him, before any speed work: PLAN, "Where we stand", "Next.").
 - **676.** A3: `CC64` "runs as the native types run" read as within the rounds' spread of a twin of two `RR64`s. As written in document 1; his confirmation goes with the suite's design, where the coordinator told him it moves.
@@ -120,6 +120,7 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
 **To be put to him, once each; no planned work waits on them** (the questions of two reports of 2026-12-19, never asked; `HELD.md`, 09:5x on 2026-12-19).
 - **703.** What review a text that is not a skill gets, and so where the batch roles' rules that no skill holds live; for the batch script his words of 10:34 UTC on 2026-12-19 answer it. No default on record for the other texts; for the roles' rules, the two reports' recommendation, not his: the general ones into `fortress-repo`, the pipeline's left in the script.
 - **705.** Whether work meant to keep every program's behaviour adds a guard test where no gated test holds a case that it touches. Default: a guard only where a brief asks for one, as now.
+- **724.** Whether and when the record is consolidated again, and which part of it. Put to him on 2026-12-25; no default, it waits for his go.
 
 ## (b) Consequential, by theme
 
@@ -489,7 +490,7 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
    - Home: `process-engineering/test-rules-map-2026-12-19.md`, "Corrected on 2026-12-19" and Q1; `reviews/p102-test-first-2026-12-18.md`, section 3; POSITIONS P-102; `HELD.md`, the line of 09:5x on 2026-12-19
    - Needed by: no planned work; the rungs of the next batches take guards where their sections ask for them, at the default.
 
-### The record, its tools and the repository (7)
+### The record, its tools and the repository (8)
 
 236. **May a worker correct a file's account of the tree's lineage while editing it for another reason, or does every such file wait for the lineage cleanup (P-19)?** P-19 says that the tree is not described as a third-party port's migration grafted onto the team's history. The port is a third-party port of the tree to Java 9, which commit `8fe1daa8f` copied onto the team's last commit. The files that still describe the tree so wait for the lineage cleanup, a task parked in PLAN ("Off the path, parked"); `coordinator/lineage.md`, "Files that still repeat it", lists them. On 2026-09-23 at 06:02 UTC he held the cleanup. At 06:33 UTC he gave a first cleanup its go (`a4e266faa`, 12 files), and the rest was parked. In the same message he said that he prefers that the record does not mislead anyone into thinking that the tree is built on the port, because it is not. That leans to correcting a file when it is touched. No message of his says which.
    - Landed: The entry as it reads. Default: every such file waits for the lineage cleanup, until he answers.
@@ -533,6 +534,12 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
    - Its cost: Under the default, a Fable reader of the messages from the value-types discussion on, about the size of one reviewer of the week.
    - Home: PLAN, "Work that can start now", the Fable 5.1 review of the conversation; `coordinator/process-engineering/week-review-2026-12-18/`
    - Needed by: no planned work.
+
+724. **Is the record consolidated again now, and which part of it?** He asked for it himself: "the skill rewrite or a record consolidation would be my pick" (06:50 UTC on 2026-12-24, `9b67a38f-1e86`) and "we really need to find a way to consolidate the record further" (00:21 on 2026-12-25, `dde175db-f87b`). FACTS holds 533 entries in 958K characters, and has more than doubled since 8 December. About two thirds of that growth is new entries at the length at which they were first written. A study of 2026-12-23 had the answer and was never put to him; the coordinator told it at about 11:51 UTC on 2026-12-25.
+   - The coordinator's proposal, not his: first, a new entry is short when it is first written, and a probe's facts pass the same check as a batch's; second, the 69 entries that POSITIONS cites are written anew, three or four shown to him first, old beside new; third, each of the entries that nothing cites is judged once, whether it stays. Not the whole file.
+   - Its cost: the second step 8M to 16M tokens written, by the study's estimate; the whole file would take 65M to 120M.
+   - Home: `process-engineering/record-consolidations-2026-12-23/REPORT.md`; the cause in the landing, `process-engineering/record-landing-2026-12-25/REPORT.md`, sections 5 and 6
+   - Needed by: no planned work; the coordinator's boot reads the 69 entries whole.
 
 ## (a) Settled or stale: these leave the lists
 
