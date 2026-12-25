@@ -170,7 +170,7 @@ Contiguous runs of `//`-commented code of six lines or more, at least half of th
 | `compiler/asmbytecodeoptimizer/DefUseChains.java:57-69` | `removeUnusedBoxedValues(bcmv)` in the optimizer's driver loop | 13 | no comment | the bytecode optimizer; step 4 | finished, unwired |
 | `useful/BASet.java:326-339` | `headSet`, `tailSet`, `subSet` | 14 | no comment; `SortedSet` methods never needed | collections | sketch |
 | `nodes_util/NodeUtil.java:215-225` | `getAsType(TraitObjectDecl)` | 11 | stated: "TODO: we want a way to convert a decl into the corresponding type." | AST utilities | sketch |
-| `nodes_util/Unprinter.java:513-526` | a parenthesis case in the cache reader | 14 | no comment; the layer whose round trip is untested (§3.1) | the cache; step 0 | unknown |
+| `nodes_util/Unprinter.java:470-482` | a parenthesis case in the cache reader | 14 | no comment; the layer whose round trip is untested (§3.1) | the cache; step 0 | unknown |
 
 ### 2.2 Flags that default off (or on) with live code behind them
 

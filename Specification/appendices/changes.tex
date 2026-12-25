@@ -4249,13 +4249,12 @@ names either a glue class, a subclass of
 \texttt{com.sun.fortress.interpreter.glue.NativeApp}, which only the
 interpreter runs, or a helper, a public static method of a Java class of the
 package \texttt{com.sun.fortress.nativeHelpers}, which both the interpreter
-and the compiled code call; that the interpreter loads a helper beside its glue
-classes, taking among the methods of that name the one whose Java parameter and
-result types carry the declared types, \KWD{self} first, and carrying each value
-at its declared type; that the compiler, before type checking, rewrites such a
-body into a call of the helper, which the type checker checks against the
-helper's Java signature; and that a string under that package that names no
-such method is an error on both.
+and the compiled code call; that both read one table of the Java types that
+carry Fortress values, taking among the methods of that name the one whose Java
+parameter and result types carry the declared types, \KWD{self} first, and
+carrying each value at its declared type, with no coercion; and that a string
+under that package that names no such method, or none that fits the declared
+types, is an error on both, in the compiler at the declaration.
 It also names the package that defines the subclasses of the classes
 \texttt{NativeFn0} to \texttt{NativeFn4}
 \texttt{com.sun.fortress.interpreter.glue.prim}, where it said
@@ -4330,25 +4329,30 @@ it answers each with an operation of its own, and the compiled code calls the
 helper.
 The other 28 name a glue class, which only the interpreter runs: those of the
 component \TYP{Reflect}.
-Where a binding declares \EXP{\mathbb{N}32}, \EXP{\mathbb{N}64} or \TYP{Char}
-at a position at which its helper takes or answers a Java \texttt{int} or
-\texttt{long}, the compiler composes the call with one of six transfer helpers
-at that position, as the compiled library writes its own operations on those
-types, and the type checker checks the composition.
+A coercion between the declaration and the Java method is not taken, since it
+would hide a helper that computes on other values than the declaration names: a
+declaration over \EXP{\mathbb{Z}32} does not fit a helper over a Java
+\texttt{long}, and the error gives the types of the helper's own overloads.
+A program's own type that has the name of a type of \library\ is not taken for
+it.
+Where a binding declares \EXP{\mathbb{N}32}, \EXP{\mathbb{N}64}, \TYP{Char},
+\EXP{\mathbb{Z}8}, \EXP{\mathbb{Z}16}, \EXP{\mathbb{N}8} or
+\EXP{\mathbb{N}16} at a position at which its helper takes or answers a Java
+\texttt{int} or \texttt{long}, the compiled code passes the value through one of
+fourteen transfer helpers at that position, two for each of these types.
 Under the interpreter a helper's raise of \TYP{IntegerOverflow} or
 \TYP{DivisionByZero} is the library's own exception, so \EXP{\div}, \OPR{REM} and \OPR{MOD} by zero on \EXP{\mathbb{Z}32},
 \EXP{\mathbb{Z}64}, \EXP{\mathbb{Z}}, \EXP{\mathbb{N}32} and
 \EXP{\mathbb{N}64} throw a \TYP{DivisionByZero}, as \chapref{operators} says
 of an integer result.
-The interpreter refuses at load a helper bound with a parameter declared
-\TYP{String}, since such a value need not be a flat string.
+Both refuse a helper bound with a parameter declared \TYP{String}, the
+interpreter at load, since such a value need not be a flat string.
 No binding of \library\ takes a parameter declared \TYP{String}.
 For a method, the interpreter is told the type that declares it: it refuses at
 load a helper bound in a method of a type that no Java type carries, as a
 program's own object, and takes only an overload whose first Java parameter
-carries that type, which it reads by the type's name for the types of
-\library\ whose names no program can give its own types, and for the object
-\TYP{FlatString} of \library\ by the component that declares it.
+carries that type, which it reads by the type's name and the component that
+declares it.
 \item[Original text] The comment is typeset from the file
 \nolinkurl{ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi} of the revival's
 repository, the comment on \VAR{builtinPrimitive} at its head, unchanged from

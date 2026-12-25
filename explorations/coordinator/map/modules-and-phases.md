@@ -392,7 +392,7 @@ Implicit parallelism and transactions are the interpreter's own: tuple elements 
 
 `CodeGen`'s constructor opens the output jar immediately — `NamingCzar.cache + <dotted component name> + ".jar"` in `bytecode_cache` (`codegen/CodeGen.java:391-393`, `compiler/NamingCzar.java:132`) — which is why a failed compile leaves a truncated jar behind.
 
-Classes are written with ASM `COMPUTE_FRAMES` through `CodeGenClassWriter`/`ManglingClassWriter` (`CodeGen.java:406`); generic declarations are emitted once as templates, to be stamped out at load time (B.11).
+Classes are written with ASM `COMPUTE_FRAMES` through `CodeGenClassWriter` and `runtimeSystem/ManglingClassWriter`; generic declarations are emitted once as templates, to be stamped out at load time (B.11).
 
 For apis that were synthesized from `import java`, the same phase asks `ForeignJava` to generate wrappers (`CodeGenerationPhase.java:94`, `repository/ForeignJava.java:757,807` → `compiler/nativeInterface/FortressTransformer.java:37`), which writes them into `nativewrapper_cache` (`FortressTransformer.java:33`).
 
@@ -420,7 +420,7 @@ Staleness is decided by file dates alone (`GraphRepository.java:359-398,526-661`
 
 ## B.11 The runtime
 
-`MainWrapper.main` first stashes the program's arguments in a static field rather than passing them (`runtimeSystem/MainWrapper.java:94`). It then initializes the named component's class, and the class of each component that it uses, through `InstantiatingClassloader.ONLY`, in a root task (`:19`, `:30-46`, `:95`; F-348). Then it invokes the named class's static `main` of descriptor `()V`, the springboard that the code generator writes, which a program's own top-level `main()`, a static `main` of no parameters returning `FVoid`, does not match (`MainWrapper.springboard`, `:55-63`, called at `:113`, since climb batch 42's rung E; the other lines are those of climb batch 30's landing, `d89fc0fda4`).
+`MainWrapper.main` first stashes the program's arguments in a static field rather than passing them (`runtimeSystem/MainWrapper.java:94`). It then initializes the named component's class, and the class of each component that it uses, through `InstantiatingClassloader.only()`, in a root task (`:19`, `:30-46`, `:95`; F-348). Then it invokes the named class's static `main` of descriptor `()V`, the springboard that the code generator writes, which a program's own top-level `main()`, a static `main` of no parameters returning `FVoid`, does not match (`MainWrapper.springboard`, `:55-63`, called at `:113`, since climb batch 42's rung E; the other lines are those of climb batch 30's landing, `d89fc0fda4`).
 
 `InstantiatingClassloader.loadClass` (`runtimeSystem/InstantiatingClassloader.java:178`) is where compiled Fortress stops being ordinary bytecode: a class name is examined for markers, and depending on what it finds the loader *generates* the class rather than reading it.
 

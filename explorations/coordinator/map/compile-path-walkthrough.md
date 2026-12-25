@@ -534,7 +534,7 @@ for years (`repo-internals.md:152-160`).
 **What `MainWrapper` does.** It first stashes the program's arguments in a
 static field rather than passing them. It then initializes the named component's
 class, and the class of each component that it uses, through
-`InstantiatingClassloader.ONLY`, in a root task (F-348). Then it invokes the
+`InstantiatingClassloader.only()`, in a root task (F-348). Then it invokes the
 named class's static `main` of descriptor `()V`, the springboard, which a
 program's own top-level `main()`, returning `FVoid`, does not match
 (`runtimeSystem/MainWrapper.java:55-63`, `:113`, since climb batch 42's rung E;
