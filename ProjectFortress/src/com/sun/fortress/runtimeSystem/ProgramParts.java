@@ -97,15 +97,15 @@ public final class ProgramParts {
 
         /** The digest of what the part publishes under the key, or null where nothing beside its code says it. */
         String published(String key) throws IOException {
+            if (!beside(code).isFile()) return null;
             if (published == null) {
                 published = new HashMap<String, String>();
-                if (beside(code).isFile())
-                    for (String line : digests(code).lines().toList()) {
-                        int last = line.lastIndexOf(' ');
-                        published.put(line.substring(0, last), line.substring(last + 1));
-                    }
+                for (String line : digests(code).lines().toList()) {
+                    int last = line.lastIndexOf(' ');
+                    published.put(line.substring(0, last), line.substring(last + 1));
+                }
             }
-            return published.isEmpty() ? null : published.getOrDefault(key, "-");
+            return published.getOrDefault(key, "-");
         }
     }
 

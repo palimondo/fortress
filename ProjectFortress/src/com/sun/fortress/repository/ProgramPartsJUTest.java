@@ -122,6 +122,24 @@ public class ProgramPartsJUTest extends TestCaseWrapper {
         prints("linked", "started 11", dir, "FitNumeral");
     }
 
+    /** The coercion of one part calls a function of another part, which is that one's only declaration and comes to publish nothing. */
+    public void testAPartThatPublishesNothingNow() throws Throwable {
+        File dir = folder("nothing");
+        File adds = part(dir, "FitAdds", "one(n: ZZ32): ZZ32", "n + 1");
+        String sum = "  coerce[\\nat n, nat r, nat v\\](x: NaturalNumeral[\\n, r, v\\])";
+        write(dir, "FitSums.fsi", "api FitSums", "object Sum(v: ZZ32)", sum, "end", "end");
+        File sums = write(dir, "FitSums.fss", "component FitSums", "import FitAdds.{...}", "export FitSums", "object Sum(v: ZZ32)", sum + " = Sum(one(v))", "end", "end");
+        File use = write(dir, "FitTotal.fss", "component FitTotal", "import FitSums.{...}", "export Executable", "four: Sum = 3",
+                         "run(): () = do", "  println(\"started\")", "  println(four.v)", "end", "end");
+        compiles("of the function", adds);
+        compiles("of the coercion", sums);
+        compiles("of the program", use);
+        prints("compiled", "started 4", dir, "FitTotal");
+        part(dir, "FitAdds", "one(n: ZZ32): ZZ32", "do println(\"adds\") ; n + 1 end");
+        compiles("of the function with a body that is no fact", adds);
+        refused("compiled for the function's body before", dir, "FitTotal", new String[] { "FitTotal was compiled for another one than FitAdds has", LINK + "FitTotal.fss" });
+    }
+
     private interface Step {
         void take() throws Exception;
     }
