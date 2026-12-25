@@ -149,11 +149,7 @@ public class ManglingMethodVisitor extends MethodVisitor {
     @Override
     public void visitLdcInsn(Object cst) {
         if (cst instanceof Type) {
-            Type type = (Type) cst;
-            String desc = type.getDescriptor();
-            // this fails because Asm Type.getType fails for generic types
-            // desc = Naming.mangleFortressDescriptor(desc);
-            cst = Type.getType(desc);
+            cst = Type.getType(Naming.mangleFortressDescriptor(((Type) cst).getDescriptor()));
         }
         super.visitLdcInsn(cst);
     }

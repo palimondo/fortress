@@ -29,49 +29,24 @@ public class InstantiationMapJUTest extends TestCase {
     }
     
     public void testMaybeVarInOxfords() {
-        StringBuilder b = new StringBuilder();
-        int i = map.maybeVarInOxfords("A"+Naming.RIGHT_OXFORD, 0, b);
-  
-        assertEquals(2, i);
-        assertEquals("ant"+Naming.RIGHT_OXFORD, b.toString());
- 
-        b = new StringBuilder();
-        i = map.maybeVarInOxfords("BB"+Naming.RIGHT_OXFORD, 0, b);
-        assertEquals(3, i);
-        assertEquals("BB"+Naming.RIGHT_OXFORD, b.toString());
-
-        b = new StringBuilder();
-        i = map.maybeVarInOxfords("C" + Naming.GENERIC_SEPARATOR + "D"+Naming.RIGHT_OXFORD, 0, b);
-        assertEquals(4, i);
-        assertEquals("cat" + Naming.GENERIC_SEPARATOR + "dog"+Naming.RIGHT_OXFORD, b.toString());
-        
-        // Don't know what this is for, we aren't using it.
-//        b = new StringBuilder();
-//        i = map.maybeVarInOxfords("C=C;D=D"+Naming.RIGHT_OXFORD, 0, b);
-//        assertEquals(8, i);
-//        assertEquals("C=cat;D=dog"+Naming.RIGHT_OXFORD, b.toString());
+        assertEquals("X\u27e6ant\u27e7", map.getTypeName("X\u27e6A\u27e7"));
+        assertEquals("X\u27e6BB\u27e7", map.getTypeName("X\u27e6BB\u27e7"));
+        assertEquals("X\u27e6cat,dog\u27e7", map.getTypeName("X\u27e6C,D\u27e7"));
     }
 
     public void testMaybeVarInLSemi() {
-        // fail("Not yet implemented"); // TODO
+        assertEquals("(Lant;LX\u27e6bat,D/D\u27e7;)LCC;", map.getMethodDesc("(LA;LX\u27e6B,D/D\u27e7;)LCC;"));
     }
 
     public void testMaybeBareVar() {
-        StringBuilder b = new StringBuilder();
-        int i = map.maybeBareVar("A", 0, b, false, false);
-        assertEquals(1, i);
-        assertEquals("ant", b.toString());
- 
-        b = new StringBuilder();
-        i = map.maybeBareVar("B;", 0, b, false, false);
-        assertEquals(1, i);
-        assertEquals("bat", b.toString());
+        assertEquals("ant", map.getTypeName("A"));
+        assertEquals("CC", map.getTypeName("CC"));
+        assertEquals("()Lbat;", map.getMethodDesc("()LB;"));
+    }
 
-        b = new StringBuilder();
-        i = map.maybeBareVar("CC;", 0, b, false, false);
-        assertEquals(2, i);
-        assertEquals("CC", b.toString());
-
+    public void testStaticOwner() {
+        assertEquals("A", map.getStaticOwner("A"));
+        assertEquals("X$Y\u27e6ant\u27e7", map.getStaticOwner("X$Y\u27e6A\u27e7"));
     }
 
 }

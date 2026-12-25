@@ -29,11 +29,14 @@ import com.sun.fortress.useful.Useful;
 public class MethodInstantiater extends MethodVisitor {
 
     InstantiationMap xlation;
+    /* Of the static parameters, only an opr parameter names a method, as Instantiater.visitMethod writes it. */
+    InstantiationMap oprs;
     InstantiatingClassloader icl;
 
-    public MethodInstantiater(MethodVisitor mv, InstantiationMap xlation, InstantiatingClassloader icl) {
+    public MethodInstantiater(MethodVisitor mv, InstantiationMap xlation, InstantiationMap oprs, InstantiatingClassloader icl) {
         super(Opcodes.ASM9, mv);
         this.xlation = xlation;
+        this.oprs = oprs;
         this.icl = icl;
     }
 
@@ -63,16 +66,18 @@ public class MethodInstantiater extends MethodVisitor {
        argument between oxfords, whose instance this loader substitutes (visitMethodInsn). */
     public static final String RTTI_METHOD = "RTTI";
 
-    public static final String FACTORY_SUFFIX =
-        Naming.RIGHT_OXFORD + Naming.RTTI_CLASS_SUFFIX;
-
-    public final static int FACTORY_SUFFIX_LENGTH = FACTORY_SUFFIX.length();
+    /* Whether owner is the class of the descriptor of a type at its static arguments. */
+    private static boolean isInstanceDescriptor(String owner) {
+        CompiledName n = CompiledName.read(owner);
+        return n.hasBrackets() && !n.atOperators() && n.isDescriptorClass();
+    }
 
     public void visitFieldInsn(int opcode, String owner, String name, String orig_desc) {
-        owner = xlation.getTypeName(owner);
+        boolean isStatic = opcode == Opcodes.GETSTATIC || opcode == Opcodes.PUTSTATIC;
+        owner = isStatic ? xlation.getStaticOwner(owner) : xlation.getTypeName(owner);
         name = xlation.getTypeName(name);
         String desc = xlation.getFieldDesc(orig_desc);
-        if (owner.endsWith(FACTORY_SUFFIX) && name.equals(Naming.RTTI_SINGLETON)) {
+        if (name.equals(Naming.RTTI_SINGLETON) && isInstanceDescriptor(owner)) {
             rttiReference(owner);
         } else {
             mv.visitFieldInsn(opcode, owner, name, desc);
@@ -80,71 +85,70 @@ public class MethodInstantiater extends MethodVisitor {
     }
 
     /**
-     * @param owner
+     * Pushes the descriptor of the type, or of the size, that owner names, or of the type whose
+     * descriptor's class it names.
      */
     public void rttiReference(String owner) {
-        int lox_index = owner.indexOf(Naming.LEFT_OXFORD);
-        if (lox_index != -1) {
-            int rox_index = owner.lastIndexOf(Naming.RIGHT_OXFORD);
-            String stem = owner.substring(0,lox_index);
-            List<String> parameters = RTHelpers.extractStringParameters(
-                    owner, lox_index, rox_index);
-
-
-            // special case hack for tuples, and arrows
-            if (stem.equals(Naming.TUPLE_TAG) || stem.equals("ConcreteTuple")) {
-                stem = Naming.tupleRTTIclass(parameters.size());
-            } else if (stem.equals(Naming.ARROW_TAG) || stem.equals(InstantiatingClassloader.ABSTRACT_ +Naming.ARROW_TAG )) {
-            	stem = Naming.arrowRTTIclass(parameters.size());
-            } else if (stem.contains(Naming.ENVELOPE)  && stem.endsWith(Naming.ARROW_TAG)) {
-            	stem = Naming.arrowRTTIclass(parameters.size());
-            } else if (stem.equals(Naming.UNION)) {
-
-            } else {
-                // a real class that might have opr parameters.
-                // Obtain the xldata for the original type
-                Naming.XlationData xldata =
-                    icl.xlationForGeneric(owner.substring(0,rox_index+1));
-                List<Boolean> filter = xldata.isOprKind();
-                List<String> opr_params = Useful.retain(parameters, filter);
-                parameters = Useful.exclude(parameters, filter);
-                stem = Naming.oprArgAnnotatedRTTI(stem, opr_params);
-            }
-
-            //recursive call
-            for (String parameter : parameters) {
-                rttiReference(parameter);
-            }
-
-            //call the factory
-            String stem_rtti = Naming.stemClassToRTTIclass(stem);
-            if (parameters.size() == 0) {
-                // every static argument was an opr, annotated onto the stem:
-                // its RTTI class has no factory, only the singleton, as below
-                mv.visitFieldInsn(Opcodes.GETSTATIC, stem_rtti, Naming.RTTI_SINGLETON, Naming.RTTI_CONTAINER_DESC);
-                return;
-            }
-            String fact_sig = Naming.rttiFactorySig(parameters.size());
-            mv.visitMethodInsn(Opcodes.INVOKESTATIC, stem_rtti, Naming.RTTI_FACTORY, fact_sig);
-        } else if (isSizeLiteral(owner)) {
-            sizeReference(mv, owner);
-        } else {
-            //just get the field
-            String ownerRTTIc = Naming.stemClassToRTTIclass(owner);
-        	if (ownerRTTIc.startsWith(Naming.SNOWMAN)) {
-        	    ownerRTTIc = ownerRTTIc.replaceFirst(Naming.SNOWMAN, Naming.RT_VALUES_PKG + "FVoid");
-            }
-        	mv.visitFieldInsn(Opcodes.GETSTATIC, ownerRTTIc, Naming.RTTI_SINGLETON, Naming.RTTI_CONTAINER_DESC);
-        }
+        rttiReference(CompiledName.read(owner));
     }
 
-    /**
-     * A size static argument is written as its number, and no Fortress name
-     * begins with a digit or a minus sign.
-     */
-    public static boolean isSizeLiteral(String s) {
-        char c = s.charAt(0);
-        return c == '-' || Character.isDigit(c);
+    private void rttiReference(CompiledName owner) {
+        List<CompiledName> parameters = owner.arguments();
+        String stem = owner.stem();
+        switch (owner.kind()) {
+        case SIZE:
+        case OPEN_SIZE:
+            sizeReference(mv, stem);
+            return;
+        case VOID:
+            singletonReference(Naming.RT_VALUES_PKG + "FVoid");
+            return;
+        case TUPLE:
+        case CONCRETE_TUPLE:
+            stem = Naming.tupleRTTIclass(parameters.size());
+            break;
+        case ARROW:
+        case ABSTRACT_ARROW:
+        case CLOSURE:
+            stem = Naming.arrowRTTIclass(parameters.size());
+            break;
+        case UNION:
+            break;
+        default:
+            if (!owner.hasBrackets()) {
+                singletonReference(stem);
+                return;
+            }
+            // a real class that might have opr parameters.
+            // Obtain the xldata for the original type
+            List<Boolean> filter = icl.xlationFor(owner.withoutRest()).isOprKind();
+            stem = Naming.oprArgAnnotatedRTTI(stem, Useful.retain(owner.argumentTexts(), filter));
+            parameters = Useful.exclude(parameters, filter);
+        }
+
+        //recursive call
+        for (CompiledName parameter : parameters) {
+            rttiReference(parameter);
+        }
+
+        if (parameters.size() == 0) {
+            // every static argument was an opr, annotated onto the stem:
+            // its RTTI class has no factory, only the singleton
+            singletonReference(stem);
+            return;
+        }
+        //call the factory
+        String fact_sig = Naming.rttiFactorySig(parameters.size());
+        mv.visitMethodInsn(Opcodes.INVOKESTATIC, Naming.stemClassToRTTIclass(stem), Naming.RTTI_FACTORY, fact_sig);
+    }
+
+    /* The static argument that a magic method's name holds between oxfords. */
+    private static CompiledName onlyArgument(String s) {
+        return CompiledName.read(s).arguments().get(0);
+    }
+
+    private void singletonReference(String stem) {
+        mv.visitFieldInsn(Opcodes.GETSTATIC, Naming.stemClassToRTTIclass(stem), Naming.RTTI_SINGLETON, Naming.RTTI_CONTAINER_DESC);
     }
 
     /**
@@ -182,6 +186,7 @@ public class MethodInstantiater extends MethodVisitor {
     }
 
     public void visitLdcInsn(Object cst) {
+        if (cst instanceof Type) cst = Type.getType(xlation.getFieldDesc(((Type) cst).getDescriptor()));
         mv.visitLdcInsn(cst);
     }
 
@@ -226,7 +231,7 @@ public class MethodInstantiater extends MethodVisitor {
                 // (Naming.refusedInstance). A size read as a value is a ZZ32
                 // (P-173), whose values are an int parameter's, and one beyond it
                 // raises IntegerOverflow there.
-                BigInteger bi = new BigInteger(s.substring(1, s.length() - 1));
+                BigInteger bi = new BigInteger(onlyArgument(s).text());
                 String zz32 = Naming.RT_VALUES_PKG + "FZZ32";
                 if (Naming.sizeOutOfKind(bi, bi.toString(), false, true) == null) {
                     mv.visitLdcInsn(Integer.valueOf(bi.intValue()));
@@ -238,23 +243,24 @@ public class MethodInstantiater extends MethodVisitor {
             } else if (op.equals(RTTI_METHOD)) {
                 // s is a static argument of the instance between oxfords: its descriptor,
                 // as for a static argument of a class that this loader instantiates
-                rttiReference(s.substring(1, s.length() - 1));
+                rttiReference(onlyArgument(s));
             } else {
                 throw new Error("Invocation of magic class Method '"+oname+
                           "' ('"+name+"') seen, but op is not recognized.");
             }
         } else {
-            String new_owner = xlation.getTypeName(owner);  // demangled.
+            String new_owner = opcode == Opcodes.INVOKESTATIC ? xlation.getStaticOwner(owner) : xlation.getTypeName(owner);  // demangled.
             if (opcode == Opcodes.INVOKEINTERFACE && !new_owner.equals(owner) ) {
-                if (new_owner.contains(Naming.LEFT_OXFORD)) {
-                    if (new_owner.startsWith(Naming.UNION_OX)) {
+                CompiledName owner_name = CompiledName.read(new_owner);
+                if (owner_name.hasBrackets() && !owner_name.atOperators()) {
+                    CompiledName.Kind kind = owner_name.kind();
+                    if (kind == CompiledName.Kind.UNION) {
                         // replace invokeinterface with invokestatic, modify desc
                         opcode = Opcodes.INVOKESTATIC;
                         descSplice = Naming.ERASED_UNION_DESC;
-                    } else if (! new_owner.startsWith(Naming.ARROW_OX) &&
-                        ! new_owner.startsWith(Naming.TUPLE_OX)   ) {
+                    } else if (kind != CompiledName.Kind.ARROW && kind != CompiledName.Kind.TUPLE) {
                         Naming.XlationData xldata =
-                            icl.xlationForGeneric(new_owner);
+                            icl.xlationFor(owner_name);
                         String stem_sort = xldata.first();
                         if (stem_sort.equals(Naming.OBJECT_GENERIC_TAG)
                             // || stem_sort.equals(Naming.FUNCTION_GENERIC_TAG)
@@ -285,7 +291,7 @@ public class MethodInstantiater extends MethodVisitor {
                     }
                 }
             }
-            name = xlation.getMethodName(name);
+            name = oprs.getMethodName(name);
             desc = xlation.getMethodDesc(desc);
             if (descSplice != null)
                 desc = "(" + descSplice + desc.substring(1);

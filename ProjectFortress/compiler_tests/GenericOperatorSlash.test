@@ -1,0 +1,5 @@
+# A compiled call of the generic operator ///, whose name holds the character that parts the packages in a class's name, runs it.
+tests=GenericOperatorSlash
+link
+run
+run_out_contains=PASS

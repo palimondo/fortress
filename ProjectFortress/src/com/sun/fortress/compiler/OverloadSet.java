@@ -79,6 +79,7 @@ import com.sun.fortress.nodes_util.NodeUtil;
 import com.sun.fortress.nodes_util.Span;
 import com.sun.fortress.repository.ProjectProperties;
 import com.sun.fortress.runtimeSystem.InitializedStaticField;
+import com.sun.fortress.runtimeSystem.CompiledName;
 import com.sun.fortress.runtimeSystem.Flatten;
 import com.sun.fortress.runtimeSystem.InstantiatingClassloader;
 import com.sun.fortress.runtimeSystem.MethodInstantiater;
@@ -1584,7 +1585,7 @@ members.get(0) + "\n" +
         String fname = functionName(f);
         return NamingCzar.ownName(fname, overloadNames.takes(Naming.genericFunctionPkgClass(
                 NamingCzar.javaPackageClassForApi(f.tagA), fname,
-                Naming.LEFT_OXFORD + Naming.RIGHT_OXFORD, instanceArrowSchema(f))));
+                CompiledName.TEMPLATE_ARGUMENTS, instanceArrowSchema(f))));
     }
 
     public void generateCall(MethodVisitor mv, int firstArgIndex, int one_if_method_closure) {
@@ -1966,7 +1967,7 @@ members.get(0) + "\n" +
                 //load template class name
                 String arrow = this.instanceArrowSchema(f); //NamingCzar.makeArrowDescriptor(f.getParameters(), f.getReturnType(),f.tagA);
                 String templateClass = Naming.genericFunctionPkgClass(
-                        NamingCzar.javaPackageClassForApi(f.tagA), ownGenericFunctionName(f), Naming.LEFT_OXFORD + Naming.RIGHT_OXFORD, arrow);
+                        NamingCzar.javaPackageClassForApi(f.tagA), ownGenericFunctionName(f), CompiledName.TEMPLATE_ARGUMENTS, arrow);
                 
                 mv.visitLdcInsn(templateClass);
                 
@@ -2093,7 +2094,7 @@ members.get(0) + "\n" +
     /* The n elements of the tuple on the stack, each as an Object, through its AnyTuple
      * interface, in place of the tuple: for a generic arm, whose closure's apply takes Objects. */
     private static void pushUntypedTupleElements(MethodVisitor mv, int n) {
-        String owner = InstantiatingClassloader.ANY_TUPLE + Naming.LEFT_OXFORD + n + Naming.RIGHT_OXFORD;
+        String owner = InstantiatingClassloader.anyTupleName(n);
         InstantiatingClassloader.generalizedCastTo(mv, owner);
         for (int k = 0; k < n; k++) {
             String m = InstantiatingClassloader.TUPLE_OBJECT_ELT_PFX + (k + Naming.TUPLE_ORIGIN);
@@ -2460,7 +2461,7 @@ members.get(0) + "\n" +
                                                    sparamsType, genericSchema);
             PCNOuter =
                 Naming.genericFunctionPkgClass(packageAndClassName, _name,
-                                                   Naming.LEFT_OXFORD + Naming.RIGHT_OXFORD,
+                                                   CompiledName.TEMPLATE_ARGUMENTS,
                                                    genericSchema);
             // System.err.println("Looks generic.\n    signature " + signature +
             //                    "\n    gArrType " + genericArrowType +

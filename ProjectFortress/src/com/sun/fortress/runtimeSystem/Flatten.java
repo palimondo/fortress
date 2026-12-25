@@ -1,6 +1,5 @@
 package com.sun.fortress.runtimeSystem;
 
-import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -59,15 +58,14 @@ public final class Flatten {
 
     /** Whether the internal name is a boxed tuple's class, Tuple⟦E1,...,En⟧. */
     public static boolean isTupleName(String internalName) {
-        return internalName.startsWith(Naming.TUPLE_OX) && internalName.endsWith(Naming.RIGHT_OXFORD);
+        if (!internalName.startsWith(Naming.TUPLE_TAG)) return false;
+        CompiledName n = CompiledName.read(internalName);
+        return n.kind() == CompiledName.Kind.TUPLE && n.rest().text().isEmpty();
     }
 
     /** The internal names of the elements of the boxed tuple whose class is tupleName, in order. */
     public static List<String> tupleElements(String tupleName) {
-        return InstantiationMap.extractStringParameters(tupleName,
-                                                         Naming.TUPLE_OX.length() - 1,
-                                                         tupleName.length() - 1,
-                                                         new ArrayList<String>());
+        return CompiledName.read(tupleName).argumentTexts();
     }
 
     /** The spread form of the boxed tuple whose class is tupleName: its elements' descriptors. */
@@ -80,11 +78,11 @@ public final class Flatten {
 
     /** The class of the boxed tuple that is the method descriptor desc's one parameter, or null. */
     public static String tupleParameter(String desc) {
-        String params = desc.substring(desc.indexOf('(') + 1, desc.indexOf(')'));
-        if (params.length() < 2 || params.charAt(0) != 'L' || !params.endsWith(";"))
-            return null;
-        String name = params.substring(1, params.length() - 1);
-        return name.indexOf(';') < 0 && isTupleName(name) ? name : null;
+        if (!desc.startsWith("(L" + Naming.TUPLE_TAG)) return null;
+        List<String> types = Naming.descriptorTypes(desc);
+        if (types.size() != 2) return null;
+        String name = types.get(0).substring(1, types.get(0).length() - 1);
+        return isTupleName(name) ? name : null;
     }
 
     /**
@@ -96,30 +94,11 @@ public final class Flatten {
         String name = tupleParameter(desc);
         if (name == null)
             return desc;
-        return desc.substring(0, desc.indexOf('(') + 1) + spread(name) + desc.substring(desc.indexOf(')'));
+        return Naming.makeMethodDesc(spread(name), Naming.descriptorTypes(desc).get(1));
     }
 
-    /**
-     * The number of JVM parameters of the method descriptor desc, mangled or not: a class's
-     * name between L and ; may hold a static argument's descriptor within oxford brackets.
-     */
+    /** The number of JVM parameters of the method descriptor desc, mangled or not. */
     public static int parameterCount(String desc) {
-        int i = desc.indexOf('(') + 1;
-        int n = 0;
-        while (desc.charAt(i) != ')') {
-            char ch = desc.charAt(i);
-            while (ch == '[') ch = desc.charAt(++i);
-            if (ch == 'L') {
-                int depth = 0;
-                for (i++; depth > 0 || desc.charAt(i) != ';'; i++) {
-                    char c = desc.charAt(i);
-                    if (c == Naming.LEFT_OXFORD_CHAR || c == Naming.LEFT_HEAVY_ANGLE_CHAR) depth++;
-                    else if (c == Naming.RIGHT_OXFORD_CHAR || c == Naming.RIGHT_HEAVY_ANGLE_CHAR) depth--;
-                }
-            }
-            i++;
-            n++;
-        }
-        return n;
+        return Naming.descriptorTypes(desc).size() - 1;
     }
 }

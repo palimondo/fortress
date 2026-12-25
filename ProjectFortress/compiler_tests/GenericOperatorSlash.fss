@@ -1,5 +1,5 @@
 (* A call of a generic operator whose name holds slashes runs it (operator-app.tex, section "Operator Names"). *)
-component XXXGenericOperatorSlash
+component GenericOperatorSlash
 export Executable
 opr ///[\X extends Object\](a: X, b: X): String = "generic"
 run(): () = do

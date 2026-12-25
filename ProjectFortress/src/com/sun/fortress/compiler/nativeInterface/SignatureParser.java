@@ -12,11 +12,8 @@ package com.sun.fortress.compiler.nativeInterface;
 
 import com.sun.fortress.runtimeSystem.Naming;
 
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.Iterator;
-import java.util.NoSuchElementException;
 
 import org.objectweb.asm.Opcodes;
 
@@ -90,85 +87,14 @@ public class SignatureParser implements Opcodes {
      * a lsit of parameter types and a return type.
      */
     public SignatureParser(String s) {
-        arguments = new ArrayList<String>();
         signature = s;
-        
-        s = Naming.mangleMethodSignature(s);
-
-        if (s.charAt(0) != '(') error(s);
-        int index = 1;
-        int ch = s.charAt(index);
-
-        while (ch != ')') {
-            switch(ch) {
-            case 'B':
-            case 'S': error(s);
-            break; // Superfluous, but just in case you thought error returned.
-            case '[': error(s);
-            break; // Superfluous, but just in case you thought error returned.
-            case 'C': 
-            case 'D': 
-            case 'F':
-            case 'I': 
-            case 'J': 
-            case 'Z': 
-            {
-                String arg_desc = String.valueOf((char)ch);
-                arguments.add(arg_desc);
-                 
-                index++;
-            } break;
-                 
-            case 'L': 
-            {
-                int end = s.indexOf(';', index) + 1;
-                String javaType = s.substring(index, end);
-                arguments.add(Naming.demangleFortressDescriptor(javaType));
-                    
-                index = end;
-            } break;
-            
-            default: error(s);
-            }
-            ch = s.charAt(index);
-        }
-
-        index++;
-        ch = s.charAt(index);
-
-        switch(ch) {
-        case 'B': error(s);
-        break; // Superfluous, but just in case you thought error returned.
-        case 'S': error(s);
-        break; // Superfluous, but just in case you thought error returned.
-        case '[': error(s);
-        break; // Superfluous, but just in case you thought error returned.
-        case 'C':
-        case 'D': 
-        case 'F':
-        case 'I':
-        case 'J':
-        case 'V': 
-        case 'Z':   
-        {
-            String arg_desc = String.valueOf((char)ch);
-            result = arg_desc;
-        }
-        break;
-        
-        case 'L': 
-            {
-                int end = s.indexOf(';', index) + 1;
-                String javaType = s.substring(index, end);
-                result = Naming.demangleFortressDescriptor(javaType);
-            } 
-            
-            break;
-        default: error(s);
-        }
+        List<String> types = Naming.descriptorTypes(s);
+        // We can't represent bytes, shorts or arrays yet.
+        for (String type : types)
+            if ("BS[".indexOf(type.charAt(0)) >= 0) error(s);
+        arguments = types.subList(0, types.size() - 1);
+        result = types.get(types.size() - 1);
     }
-
-  
 
     public List<String> getJVMArguments() { return Collections.unmodifiableList(arguments);}
     public String getJVMResult() {return result;}
