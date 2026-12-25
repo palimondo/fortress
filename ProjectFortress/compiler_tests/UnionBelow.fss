@@ -1,0 +1,45 @@
+(* The union of two types lies below each type that both lie below (types-vals-vars.tex, section "Intersection and Union Types"), where a call asks at run time for the type of a function, of a function of pairs, and of a static argument. *)
+component UnionBelow
+export Executable
+
+trait Shape end
+object Circle extends Shape end
+object Square extends Shape end
+object Cell[\T extends Any\](x: T) end
+
+to(f: ZZ32 -> Shape): String = "Shape"
+to(f: Any): String = "Any"
+toPair(f: ZZ32 -> (Shape, ZZ32)): String = "(Shape, ZZ32)"
+toPair(f: Any): String = "Any"
+from(f: Circle -> String): String = "Circle"
+from(f: Any): String = "Any"
+holds[\X extends Shape\](c: Cell[\X\]): String = "a Shape"
+holds(c: Any): String = "Any"
+alike[\X extends Any\](a: Cell[\X\], b: Cell[\X\]): String = "one type"
+alike(a: Any, b: Any): String = "two"
+
+either(b: Boolean): Any = fn (n: ZZ32) => if b then Circle else Square end
+giving[\Y extends Any\](y: Y): Any = fn (n: ZZ32): Y => y
+paired[\Y extends Any\](y: Y): Any = fn (n: ZZ32): (Y, ZZ32) => (y, n)
+taking[\Y extends Any\](y: Y): Any = fn (z: Y): String => "taken"
+cell[\Y extends Any\](y: Y): Any = Cell[\Y\](y)
+
+run(): () = do
+    println("REACHED")
+    yes = true
+    u = if yes then Circle else Square end
+    v = if yes then "none" else Circle end
+    assert(to(either(yes)), "Shape", "a function's result")
+    assert(to(giving(v)), "Any", "a result of which one type is no Shape")
+    assert(toPair(paired(u)), "(Shape, ZZ32)", "a pair in a result")
+    assert(toPair(paired(v)), "Any", "a pair in a result, one type no Shape")
+    assert(from(taking(u)), "Circle", "a function's parameter")
+    assert(from(taking(Square)), "Any", "a parameter of another type")
+    assert(holds(cell(u)), "a Shape", "a static argument against a bound")
+    assert(holds(cell(v)), "Any", "a static argument of which one type is no Shape")
+    assert(alike(cell(u), cell(u)), "one type", "two static arguments, one union")
+    assert(alike(cell(u), cell(v)), "two", "two unions")
+    println("PASS")
+  end
+
+end
