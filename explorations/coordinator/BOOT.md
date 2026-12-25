@@ -1,16 +1,16 @@
-<!-- The boot note: what is in flight, for the coordinating session after a compaction, a clear, a stop or a lost container; what waits on the curator; and what the session is to do next. Written whole by the coordinator at 13:48 UTC on 2026-12-25, before the compaction that the curator asked for ("Compaction next, then we'll return to the topic we were just discussing."). -->
+<!-- The boot note: what is in flight, for the coordinating session after a compaction, a clear, a stop or a lost container; what waits on the curator; and what the session is to do next. Written whole by the coordinator at 13:48 UTC on 2026-12-25, before a compaction; brought up to date at 13:53 UTC, right after it, when the curator asked: "Don't launch yet. Should we /clear?" -->
 
 # Boot note
 
-**State at 13:48 UTC on 2026-12-25** (one hour later his time). `<scratchpad>` is `/tmp/claude-0/s/942566632896/scratchpad`. The log, line by line: `<scratchpad>/batch45/checkins.txt`, its last forty lines.
+**State at 13:53 UTC on 2026-12-25** (one hour later his time). `<scratchpad>` is `/tmp/claude-0/s/942566632896/scratchpad`. The log, line by line: `<scratchpad>/batch45/checkins.txt`, its last forty lines.
 
-He is here. After the boot, two things in this order: **launch climb batch 46**, then **read the talk again and go on with him**.
+He is here. **The launch of climb batch 46 is on hold by his word, 13:50 UTC: "Don't launch yet."** So after the boot: show him the picture, read the talk again (section 2) and go on with him. The run starts only when he says so.
 
-## 1. Climb batch 46: his go is given, the launch is the first act
+## 1. Climb batch 46: prepared, and held until his word
 
-- **His go, 13:45 UTC:** "Yes, launch batch 46." He had heard: 12 to 13M tokens, about 5 % of this week, 10 to 13 hours, the pieces stand on each other, no full test has seen the finished stack, a few rare defects stay open.
+- **His go of 13:45 UTC, "Yes, launch batch 46.", is held by his "Don't launch yet." of 13:50.** Before the go he had heard: 12 to 13M tokens, about 5 % of this week, 10 to 13 hours, the pieces stand on each other, no full test has seen the finished stack, a few rare defects stay open.
 - The planner, agent `a1cc610c1396e73d1`, prepares it since 13:46: both branches merged (`wip/process-46`, `wip/plan-46`), the base built in `/home/user/fortress-base46`, the manifest, the scenarios, the launch commit. It leaves `LAUNCH.md` with the script's path, the args as JSON and what a resume needs, in `explorations/compile-ladder/climb-batch-46/` or in `<scratchpad>/batch46/`. Its last message says that it is ready, or what stopped it.
-- **Before the launch, read `references/batch.md`** (the go, the launch, "While it runs"). Then start the run with the Workflow tool, write its run ID and task ID into this note and into `<scratchpad>/batch46/checkins.txt`, and arm check-ins 45 minutes apart.
+- **When he releases it, read `references/batch.md` first** (the go, the launch, "While it runs"). Then start the run with the Workflow tool, write its run ID and task ID into this note and into `<scratchpad>/batch46/checkins.txt`, and arm check-ins 45 minutes apart.
 - From the launch to the landing nobody edits the `fortress-repo` skill, and nothing else that changes code goes on `main`. A fault in one piece holds up those above it; only the piece on published facts can drop out alone.
 - The stack: `wip/together-46`, its commits and builds in the planner's report (the log, 13:4x) and in `CLIMB-BATCH-46.md`. The post-batch review also answers the six questions on the rewritten worker skill: `process-engineering/skill-principles/MEASURES.md`.
 
@@ -46,8 +46,10 @@ The orientation part, 24.2K characters against 12K. `wip/study-scripts` (`4549c7
 
 ## Session
 
-- Model Opus 5.6. Check-in armed: 14:30 UTC. The machine started at 09:20 UTC; the next stop of the process perhaps about 22:00. The week: 8 % used at 13:45 by his page.
+- Model Opus 5.6. Check-in armed: 14:30 UTC, for the planner's preparation; it starts no run. The machine started at 09:20 UTC; the next stop of the process perhaps about 22:00. The week: 8 % used at 13:45 by his page; it ends on 1 January at 10:00 UTC, and the double limits on 4 January.
 - Push, in a Bash call of its own: `git push --atomic origin main main:claude/worker-brief-fable-vnnuv8 main:blinded-fable`. Footer: `Co-Authored-By: Claude <noreply@anthropic.com>` and the session line, no model name.
 - The probe session (`session_01DVPMEiwBWTwQy19cfnL7dd`) stays on call until its pieces have landed, then it lies dormant.
 - Pages: both skills old against new, https://claude.ai/artifact/RxLsTaXcB4PEvBTHFfbWrR and https://claude.ai/artifact/1aRCwcFuXZhycC4cB2F4GL ; how he asks, https://claude.ai/artifact/ESHYAEYp3Zp9yQmmtHbL4m ; where agreements slip, https://claude.ai/artifact/RvjyKCciX3sGyuEKVt1s7W ; mistakes that come back, https://claude.ai/artifact/Rs555e6VKVQ5cxtWiW9inN ; skill drafts, https://claude.ai/artifact/9tX3rwtAgYHgbu8XZQtNhr ; `fortress-repo` changes, https://claude.ai/artifact/Jo2YVmkhWec3rTqnqZhB9P ; revival, https://claude.ai/artifact/8Gg1f2ZRXg462qmhcwx1T5 ; the checker, https://claude.ai/artifact/SrDZcecKRy7KbCaQiQCRUm .
+- What portrays or quotes him stays in `<scratchpad>` until he has approved it: the studies of how he asks, of the agreements, of the mistakes, of the hooks and the context trial, the marks, the consolidation files. None of it goes into the repository, which is public.
+- Until batch 46 has landed, nothing that changes code goes on `main` beside it. A headless session or a side worker runs no whole suite.
 - Worktrees that go only at his word: `fortress-cacheprobe`, `fortress-checkerprobe`, `fortress-sizeprobe`, `fortress-wordprobe`; also left alone: `fortress-geq`, `fortress-harvest`.
