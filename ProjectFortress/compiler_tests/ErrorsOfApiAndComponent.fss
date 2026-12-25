@@ -1,12 +1,19 @@
-(* One compile reports the errors of an api and those of the component that imports it. The call of mark is refused too, but at the parameter type that the api's error refuses, so its error is not shown. *)
+(* One compile reports the errors of an api and those of the component that imports it. The two calls of check are refused too, but at the parameter type that the api's error refuses, so their errors are not shown. The other three have nothing to do with it: check is only a word of one's message, and is called in the object of another. *)
 component ErrorsOfApiAndComponent
 import ErrorsOfApi.{...}
 export Executable
 
 number(): ZZ32 = "text"
 
+trait Shape
+    area(): ZZ32
+end
+object Disk() extends Shape
+    edges(): ZZ32 = check(1)
+end
+
 run(): () = do
-    println(mark(3))
+    println(check(3))
     println(size("three"))
 end
 

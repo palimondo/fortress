@@ -141,9 +141,10 @@ private class Refused(unit: CompilationUnit, env: GlobalEnvironment) {
   private val declarations: List[Declared] = Declared.in(unit)
   private lazy val apis: List[CompilationUnit] = toSet(env.apis.keySet).toList.map(env.api(_).ast)
 
-  /* The places of the refused declarations, and their names. */
+  /* The places of the refused declarations, their names, and the names of those at the top level. */
   private var refused = Set[String]()
   private var names = Set[String]()
+  private var topLevel = Set[String]()
 
   /* The types that are refused, or whose header names one that is. */
   private var types = Set[String]()
@@ -167,6 +168,7 @@ private class Refused(unit: CompilationUnit, env: GlobalEnvironment) {
   private def refuse(d: Declared): scala.Unit = if (!refused(d.place)) {
     refused += d.place
     names ++= d.names
+    if (d.outer.isEmpty) topLevel ++= d.names
     if (d.isType) types ++= d.names
     owners ++= d.owner.toList.flatMap(_.names)
     for (o <- d.outer if o.typeIsFound && o.inBody(d.span)) refuse(o)
@@ -192,16 +194,30 @@ private class Refused(unit: CompilationUnit, env: GlobalEnvironment) {
   def remaining(e: StaticError): Option[StaticError] = e match {
     case e: ExportError =>
       e.without(d => { val api = new Declared(d, None)
-                       api.names.exists(n => names(n) || owners(n)) || reads(api) })
+                       api.names.exists(n => topLevel(n) || owners(n)) || reads(api) })
     case _ =>
       if (FollowUps.places(e).exists(declarationAt(_).exists(reads))) None else Some(e)
   }
 
-  /** Whether the code at the error's place, or its text, names a refused declaration. */
+  /**
+   * Whether the code at the error's place, or its text, names a refused declaration. An error at a whole trait or object
+   * is not about the code of its members. The text has words of its own: it names a type by any but its first, and a
+   * function or method where it writes the header out.
+   */
   def namedBy(e: StaticError): Boolean = {
-    val named = Declared.namesIn(unit, FollowUps.places(e)) ++ e.description.split("\\W+") ++ e.description.split("\\s+")
-    named.exists(n => names(n) || types(n))
+    val code = FollowUps.places(e).flatMap(p => declarations.find(d => d.isType && d.isAt(p)) match {
+      case Some(t) => t.namedInHeader
+      case None => Declared.namesIn(unit, List(p))
+    })
+    val text = e.description.trim
+    code.exists(n => names(n) || types(n)) || text.split("\\W+").drop(1).exists(types) ||
+      Refused.HEADER.findAllIn(text).exists(names)
   }
+}
+
+private object Refused {
+  /* A name before its static or value parameters. */
+  private val HEADER = "[^\\s(\\[]+(?=\\(|\\[\\\\)".r
 }
 
 /** A declaration with those around it, as other declarations read it. */
