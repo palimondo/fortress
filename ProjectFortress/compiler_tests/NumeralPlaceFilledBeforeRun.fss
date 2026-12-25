@@ -1,0 +1,11 @@
+(* The places of numerals in every component of a program, also an imported one, are filled before the program's run starts. *)
+component NumeralPlaceFilledBeforeRun
+import NumeralPlaceFilledBeforeRunApi.{...}
+export Executable
+
+run(): () = do
+  println("started")
+  println(made().s)
+end
+
+end
