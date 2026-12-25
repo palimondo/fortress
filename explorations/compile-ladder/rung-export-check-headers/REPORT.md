@@ -141,6 +141,7 @@ No decision of the curator covers these; each follows the cited passage, or the 
 
 - R-1702, R-1733, R-1734 and R-1658 are repaired, by the tests above.
 - Repaired with them, without rows of their own: walk's 'Missing api name' at a component of a compound api (`CompoundApiOwnTypeWalk`), and the api names compared up to the shorter (`XXXExportOwnTypeOfTwo`).
+- The skeptic found four more, repaired after this report in `aec0c63cd0`, `7368370f91` and `7eb16bc138`: a client's call of a dotted generic method whose bounds the component lists in another order than its api died, `NoSuchMethodError`; a getter or a setter without its types stopped the compiler, `None.get`, where the api has a field, and a setter took the getter's types where the api has both; a function or a method of the name of an api's variable or field stopped it too; and a trait's `(first, last): (ZZ32, ZZ32)` was refused for the api's two fields. `SKEPTIC.md` has them.
 - NEW-X-1: a component's field does not satisfy an api's explicit `getter x()` and `setter x(v)`, the mirror of step 1. Test: `XXXExportAccessorsByField`.
 - Not repaired, and known: a component that has not the name of an api that it exports dies at its own run where it names a type of the api, `NoClassDefFoundError: SimpA$Held`, on the base with a simple api, and now with a compound one, which the check refused before (R-320). An object's value parameter `var x` does not satisfy the api's `settable x`: it is part of the header, which must be the same (R-844 is the row on `var` there).
 
