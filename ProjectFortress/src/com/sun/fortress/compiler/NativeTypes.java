@@ -171,12 +171,16 @@ public final class NativeTypes {
             // A trait that no one class of the run time carries, as the one library's String.
             if (!heldAt.equals("L" + cls + ";")) mv.visitTypeInsn(Opcodes.CHECKCAST, cls);
             mv.visitMethodInsn(Opcodes.INVOKEVIRTUAL, cls, "getValue", "()" + payload());
+            if (primitive(java) != java)
+                mv.visitMethodInsn(Opcodes.INVOKESTATIC, Type.getInternalName(java), "valueOf", "(" + payload() + ")" + Type.getDescriptor(java));
         }
 
         /** Emits the step from the Java value on the stack to the Fortress value. */
         public void toFortress(MethodVisitor mv) {
             if (java == Object.class) mv.visitTypeInsn(Opcodes.CHECKCAST, "fortress/AnyType$Any");
             if (box == null) return;
+            if (primitive(java) != java)
+                mv.visitMethodInsn(Opcodes.INVOKEVIRTUAL, Type.getInternalName(java), primitive(java).getName() + "Value", "()" + payload());
             String cls = RUNTIME_VALUES + box;
             mv.visitMethodInsn(Opcodes.INVOKESTATIC, cls, "make", "(" + payload() + ")L" + cls + ";");
         }
@@ -184,6 +188,7 @@ public final class NativeTypes {
         public String toString() { return java.getSimpleName() + " as " + fortress; }
     }
 
+    /** The primitive type of a box of java.lang; any other class as it is. */
     private static Class<?> primitive(Class<?> c) {
         return c == Boolean.class ? boolean.class : c == Integer.class ? int.class : c == Long.class ? long.class
              : c == Float.class ? float.class : c == Double.class ? double.class : c;

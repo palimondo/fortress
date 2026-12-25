@@ -1,0 +1,20 @@
+(* An imported Java method over the classes of java.lang that box a number or a boolean takes and gives them as the numbers and booleans that they hold. *)
+component JavaImportBoxedCompiled
+import java com.sun.fortress.nativeHelpers.{boxedHelperOps.twiceInt => jTwiceInt, boxedHelperOps.twiceLong => jTwiceLong,
+    boxedHelperOps.twiceFloat => jTwiceFloat, boxedHelperOps.twiceDouble => jTwiceDouble, boxedHelperOps.isPositive => jIsPositive}
+export Executable
+
+run(): () = do
+  assert(jTwiceInt(21) = 42, "twiceInt(21)")
+  n: ZZ64 = 3000000000
+  assert(jTwiceLong(n) = 6000000000, "twiceLong(3000000000)")
+  f: RR32 = 1.5
+  assert(jTwiceFloat(f).asString, "3.0", "twiceFloat(1.5)")
+  d: RR64 = 0.1
+  assert(jTwiceDouble(d) = 0.2, "twiceDouble(0.1)")
+  assert(jIsPositive(0, true), "isPositive(0, true)")
+  assert(NOT jIsPositive(0, false), "isPositive(0, false)")
+  println("PASS")
+end
+
+end
