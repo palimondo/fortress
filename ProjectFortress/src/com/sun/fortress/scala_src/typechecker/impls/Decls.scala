@@ -476,9 +476,10 @@ trait Decls { self: STypeChecker with Common =>
       // Prime functionals to infer return types.
       Thunker.primeFunctionals(fnIndices, STypeCheckerFactory.makeTryChecker(newChecker))
 
-      // Check the contained body and FnDecls.
-      val (newBody, newType) = checkLetBody(newChecker, body, expected).getOrElse(return expr)
+      // Check the contained body and FnDecls, these also where the body has no type: an error of one of them can be why.
+      val letBody = checkLetBody(newChecker, body, expected)
       val newFns = fns.map(newChecker.check(_).asInstanceOf[FnDecl])
+      val (newBody, newType) = letBody.getOrElse(return expr)
 
       SLetFn(SExprInfo(span, paren, newType), newBody, newFns)
     }
