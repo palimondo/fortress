@@ -62,4 +62,21 @@ M and R were built without their last mend's three test files (`1290266441`), wh
 
 ## The stack as it was launched
 
-@@The commits of stack46.tsv, made by restack46.py with these mends; the comparison of plans and the near tests on its last tree.@@
+`wip/together-46`, made by `restack46.py` out of `origin/probe/together-45b` with fourteen mends: J one, M nine, C four. Eleven change code, and three of these the checker. `manifest/stack46.tsv` has the ten commits. The mends of M had to be put into M's own form of `CodeGenClassWriter.java`, since R changes the same lines: `wip/46-m-hand`. The reader of M made the same file on their own, letter by letter.
+
+**No whole gate has seen this tree.** What ran on its last commit, `8f49b59287`, in `/home/user/fortress-four`, 13:09 to 13:39 UTC:
+
+| | |
+|---|---|
+| `ant compileAll`, both libraries, the class check of both | built; nothing new |
+| `compiler_tests`: every test that a piece or a mend brings or changes, with its link half, 128 files in one JVM | `OK (213 tests)` |
+| `one_library_tests`: the whole folder, 397 files in one JVM | `OK (956 tests)` |
+| every expected failure of all folders (`expected-failures.sh`) | 708, 43 and 188 tests, none to promote |
+| the checker's count and the distance | total 0 and 0, no crash; 125 s for the distance |
+| `class-plan/compare.sh` over the libraries and the rows | `NEW: 0` |
+| `class-plan/compare.sh suites`, 2,041 programs, 28,668 slots | 17 differences, below |
+| the three programs of step 7 that were red | compile and pass on the one library |
+| 17 unit test classes: the entry, the tree check, the native types, stamping, the run time alone, the generic tables, the type analyzer, the choice of a declaration, the arms in line, the facts and the store of components, the parts of a program, the slots, the orders, the frames | no failure |
+| microGPT's three programs, compiled, and the class check of what they load | 3 of 3 pass; the class check has nothing new, and meets R-339 and R-1695's narrow line |
+
+**The 17 differences of the plans over the suites.** Twelve are of `UnionTypeValue`, a test that R brings. R writes a result of a union type into the method's name, and the tool compares the names without that; the program passes. Two are of `XXXVoidVarFieldCompiled`, the expected failure of R-1762, an object whose getter and setter are one method. Three are of `GenericMethodBoundsBesideInherited`: by the mend, the dispatch of the wider set answers there too, with one arm more at the end, which no argument reaches. When the plan's tool is next used, its `known.tsv` can take these.

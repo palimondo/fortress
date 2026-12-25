@@ -119,10 +119,10 @@ All nine are finished patches. The minutes only order the start. No rung writes 
 
 ### The stack
 
-The ten change the same files, `CodeGen.java` nearly all of them. The probe session merged them one on another on `main` as it stands, each as one commit, `origin/probe/together-45b`. With the mends made since they are `wip/together-46`. `stack46.py` puts them on the batch's base in the same way. It was tried on `main`'s `4313910295` with `wip/process-46` and this branch: all nine go on, and what a build reads is after each of them, file by file, the tree of that commit. Git stops at two files outside the build, and the tool settles both by rule: `known.tsv` loses the lines of the rows that M closes, and `gather.md` keeps the base's words.
+The ten change the same files, `CodeGen.java` nearly all of them. The probe session merged them one on another on `main` as it stands, each as one commit, `origin/probe/together-45b`. With the mends made since they are `wip/together-46`. `stack46.py` puts them on the batch's base in the same way. It was tried on `main`'s `8d9e8f8c06` with `wip/process-46` and this branch: all nine go on, and what a build reads is after each of them, file by file, the tree of that commit. Git stops at two files outside the build, and the tool settles both by rule: `known.tsv` is joined row by row (`known46.py`), and `gather.md` keeps the base's words.
 
 - **A rung's branch starts at the commit before its own.** The script's field is `stackedOn`. `$BASE` is that commit in the messages of its worker and its skeptic, so their diff shows the one piece.
-- **Only the first pieces can land, or all of them.** Git does not take a piece out of the middle: without M six files stop, without A `CodeGen.java` at 32 places. So each rung lands only with the one beneath it (`landsOnlyWith`), and if one is refused, those beneath it land. F is the exception. C stands on S alone and lands without F; its own session tested it so.
+- **Only the first pieces can land, or all of them.** Git does not take a piece out of the middle: without M, R, S, F and C stop at `CodeGen.java` and four other files, without A `CodeGen.java` stops at 32 places. So each rung lands only with the one beneath it (`landsOnlyWith`), and if one is refused, those beneath it land. F is the exception. C stands on S alone and lands without F; its own session tested it so, before the mends of 25 December.
 - **How a mend gets into its piece.** The mend is a commit on the tree of all ten. `python3 -B restack46.py M=<commit> [C=<commit>]` puts it into its piece, makes those above again on it, and checks that the last tree is the one of all ten with the mends; with `--write` it changes `stack46.tsv` and pushes the pieces as `wip/together-46`. The pieces of the probe session were `58288664f0` and the commits under it; those with the mends are the column "commit" of `stack46.tsv`.
 - **A drop near the bottom takes the run along.** The judge of a rung is told how many rungs its drop holds back. If more than half are withheld, the run ends before the gather. Then the rung is mended on its branch, and the run goes on with `args.mended` (the manual, "A dropped rung that takes others along").
 
@@ -164,7 +164,7 @@ After both, git diff <commit> -- ProjectFortress Library default_repository/conf
 
 **Files under explorations/coordinator/.** Some patches change tools there, M a list, J, S and F scripts, S also deletes some. These are the rungs' own, though rung.md keeps the folder from a rung.
 
-**Where to look.** A section names under these words what the merges have shown to be delicate. It is not the list of what can be wrong. Two readings before the launch, of M and of C, found both sound in their design, and wrong at rare shapes that no program of the tree has, without an error. No test, no comparison of class files and no gate had seen one of them. The programs that found them took a construct at every shape that the language allows: generic beside plain, at a bound, at an instance, inherited, in another component, one nested in the other.
+**Where to look.** A section names under these words what the merges have shown to be delicate. It is not the list of what can be wrong. Two readings before the launch, of M and of C, found both sound in their design, and wrong at rare shapes that no program of the tree has, without an error. The gate had seen one of them, and no test and no comparison of class files any. The programs that found them took a construct at every shape that the language allows: generic beside plain, at a bound, at an instance, inherited, in another component, one nested in the other.
 
 **What stands.** What the sections of the reports on their runs list has run, on the tree of all pieces or on a neighbour of it. The search that rung-patch.md asks for, the gated programs that hold a construct which the patch changes, is made too: the gate before the launch ran every gated program on the tree of all pieces. So a worker runs the tests of the patch and what "Checks left" names. A skeptic runs programs of their own. The checker's time has been looked at before the launch: nobody times.
 
@@ -192,7 +192,7 @@ After both, git diff <commit> -- ProjectFortress Library default_repository/conf
 2. The two readers of M and C, and their mends. The Fable review of this record, whose changes stand here.
 3. The pieces made again with every mend in the piece that it belongs to: `wip/together-46`, by `restack46.py`. `stack46.tsv` has the commits.
 4. The trees after the pieces 1, 2, 4 and 7, built one after another in `/home/user/fortress-four`, with each piece's own tests.
-5. On the last tree of the new stack, what stands in for a second whole gate: every test that a piece or a mend brings, all of `one_library_tests`, every expected failure, the comparison of plans over the libraries, the rows and the suites, the checker's count and the distance, since three mends edit the checker, the three programs of step 7 that were red, and the class check of the model programs. @@What it showed.@@
+5. On the last tree of the new stack, what stands in for a second whole gate: every test that a piece or a mend brings, all of `one_library_tests`, every expected failure, the comparison of plans over the libraries, the rows and the suites, the checker's count and the distance, since three mends edit the checker, the three programs of step 7 that were red, and the class check of the model programs. All of it passes.
 
 **Open, for the coordinator, in this order:**
 
@@ -349,7 +349,7 @@ The pieces' own reports hold the design, the runs and the drafts for the record.
 
 Five expected failures came with them, each with its cause in the test: `XXXFunctionalMethodChainMeetsAtInstance`, `XXXFunctionalMethodMeetsNarrowerResult`, `XXXUnexportedMethodBesideSupertrait`, `XXXOverrideBesideOwnNarrower` and `XXXUnexportedMethodBesideExported`.
 
-@@What the comparison of plans and the near tests of the one library showed on the stack with the mends.@@
+On the last tree of the stack, with all mends in it, `class-plan/compare.sh` finds nothing new over both libraries and the rows. Over the suites it finds 17 differences, each with its reason in explorations/compile-ladder/plan-46/before-the-launch.md. All 397 test files of the one library pass.
 
 **Checks left.** None: the rung applies the patch and runs its tests on its own build. The search is made: `class-plan/compare.sh suites` has asked the plan of every program of the suites, 25,880 slots, and the gate before the launch ran them all. This tree has been built before the launch with the mends in it, both libraries with it: the class check has nothing new, and the patch's tests and the mends' pass, 81 of `compiler_tests/`, 6 of the one library, and walk's.
 
