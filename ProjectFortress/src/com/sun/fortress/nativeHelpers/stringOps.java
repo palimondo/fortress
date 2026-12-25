@@ -125,6 +125,8 @@ public class stringOps {
         case TUPLE:
         case CONCRETE_TUPLE:
             return "(" + typeNames(args) + ")";
+        case WORD:
+            return type.text(); // an operator may hold a slash
         }
         String stem = type.stem();
         String name = stem.substring(Math.max(stem.lastIndexOf('/'), stem.lastIndexOf('$')) + 1);
