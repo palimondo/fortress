@@ -29,6 +29,7 @@ import com.sun.fortress.nodes.TraitObjectDecl;
 import com.sun.fortress.nodes.TraitType;
 import com.sun.fortress.nodes_util.NodeUtil;
 import com.sun.fortress.runtimeSystem.Flatten;
+import com.sun.fortress.runtimeSystem.ManglingClassWriter;
 import com.sun.fortress.runtimeSystem.Naming;
 import com.sun.fortress.scala_src.types.TypeAnalyzer;
 import com.sun.fortress.scala_src.useful.STypesUtil;

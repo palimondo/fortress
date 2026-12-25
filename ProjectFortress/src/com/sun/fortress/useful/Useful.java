@@ -983,6 +983,68 @@ public class Useful {
         return s.substring(start, end);
     }
 
+    /**
+     * The inside of a string literal that stands for s: a backslash before each
+     * character that the literal cannot hold as it is, and \'hex' for each one
+     * outside printable ASCII.  nodes_util.Unprinter.deQuote reads it back.
+     */
+    public static String enQuote(CharSequence s) {
+        StringBuilder sb = new StringBuilder(s.length() + 2);
+        int l = s.length();
+        for (int i = 0; i < l; i++) {
+            char c = s.charAt(i);
+            if (needsBackslash(c)) {
+                sb.append('\\');
+                sb.append(afterBackslash(c).charValue());
+            } else if (needsUnicoding(c)) {
+                // At least two characters following \',
+                // and also beginning with 0-9.
+                sb.append('\\');
+                sb.append('\'');
+                String hex = Integer.toHexString(c);
+                if (hex.length() < 2 || hex.charAt(0) > '9') {
+                    sb.append('0');
+                }
+                sb.append(hex);
+                sb.append('\'');
+            } else {
+                sb.append(c);
+            }
+
+        }
+        return sb.toString();
+    }
+
+    private static boolean needsUnicoding(char c) {
+        return c < ' ' || c > '~';
+    }
+
+    private static boolean needsBackslash(char c) {
+        return c == '\b' || c == '\t' || c == '\n' || c == '\f' || c == '\r'
+                || c == '\"' || c == '\\';
+    }
+
+    private static Character afterBackslash(char c) {
+        switch (c) {
+        case '\b':
+            return Character.valueOf('b');
+        case '\t':
+            return Character.valueOf('t');
+        case '\n':
+            return Character.valueOf('n');
+        case '\f':
+            return Character.valueOf('f');
+        case '\r':
+            return Character.valueOf('r');
+        case '\"':
+            return Character.valueOf('\"');
+        case '\\':
+            return Character.valueOf('\\');
+        default:
+            throw new IllegalArgumentException("character value 0x" + Integer.toHexString(c));
+        }
+    }
+
     public static int commonPrefixLength(String s1, String s2) {
         int i = 0;
         while (i < s1.length() && i < s2.length() && s1.charAt(i) == s2.charAt(i)) {

@@ -10,7 +10,6 @@
 ******************************************************************************/
 package com.sun.fortress.compiler.codegen;
 
-import com.sun.fortress.compiler.nativeInterface.SignatureParser;
 
 // This class allows us to wrap MethodVisitor.visitMaxs Methods to
 // dump bytecodes.  It is generally used with CodeGenClassWriter.

@@ -11,7 +11,6 @@
 
 package com.sun.fortress.runtimeSystem;
 import java.util.concurrent.ConcurrentHashMap;
-import com.sun.fortress.compiler.codegen.VarCodeGen;
 import com.sun.fortress.compiler.runtimeValues.FValue;
 import com.sun.fortress.runtimeSystem.FValueHandle;
 

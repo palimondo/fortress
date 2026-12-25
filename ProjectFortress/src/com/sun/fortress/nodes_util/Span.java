@@ -17,6 +17,7 @@ import java.io.Serializable;
 import com.sun.fortress.useful.HasAt;
 import com.sun.fortress.useful.MagicNumbers;
 import com.sun.fortress.useful.NI;
+import com.sun.fortress.useful.Useful;
 
 
 public class Span implements Serializable, HasAt {
@@ -152,7 +153,7 @@ public class Span implements Serializable, HasAt {
             if (printer) w.append("\"");
             // Need to add escapes to the file name
             String beginFileName;
-            if (printer) beginFileName = Unprinter.enQuote(Unprinter.withoutTree(begin.getFileName()));
+            if (printer) beginFileName = Useful.enQuote(Unprinter.withoutTree(begin.getFileName()));
             else beginFileName = begin.getFileName();
             w.append(beginFileName);
             if (printer) w.append("\"");
@@ -168,7 +169,7 @@ public class Span implements Serializable, HasAt {
                 if (printer) w.append("\"");
                 // Need to add escapes to the file name
                 String endFileName;
-                if (printer) endFileName = Unprinter.enQuote(Unprinter.withoutTree(end.getFileName()));
+                if (printer) endFileName = Useful.enQuote(Unprinter.withoutTree(end.getFileName()));
                 else endFileName = end.getFileName();
                 w.append(endFileName);
                 if (printer) w.append("\"");
