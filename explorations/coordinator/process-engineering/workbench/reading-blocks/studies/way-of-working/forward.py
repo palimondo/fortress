@@ -3,6 +3,7 @@ coordinator's as it stood before the curator had read it, and says what they wou
 without it. Half of the texts and more had drawn no question. The moves of the test were kept from whoever found the situations."""
 import collections
 import json
+import os
 import re
 import statistics
 
@@ -64,7 +65,7 @@ def texts(R, moves, asked, apart):
                 drawn.append(pools[s].pop(len(pools[s]) // 2 if k % 2 else 0))
         k += 1
     quiet = []
-    for i in asked:
+    for i in sorted(asked, key=lambda i: (M.text[i].ts, i)):
         t = R.moments[i].get('stood') if i not in by else None
         if fit(t) and t not in aimed and t not in seen and any(C.bare(x.get('id') or '') == t for p in M.by[i] for x in p.get('to', ())):
             seen.add(t)
@@ -83,9 +84,15 @@ def texts(R, moves, asked, apart):
 
 
 def run(R, moves, S, asked, apart, commits):
-    """The test, and what it says, as text for the counts."""
-    T, M = R.T, R.T.M
-    drawn, quiet, natural = texts(R, moves, asked, apart)
+    """The test, and what it says, as text for the counts. Which texts it takes is settled once for a study."""
+    T, M, path = R.T, R.T.M, R.out + '/forward-texts.json'
+    if not os.path.exists(path):
+        drawn, quiet, natural = texts(R, moves, asked, apart)
+        R.write('forward-texts.json', json.dumps(dict(drawn=[[t, i, [v['no'] for v in L]] for t, i, L in drawn], quiet=[[t, i, []] for t, i, _ in quiet], natural=natural)))
+    with open(path) as f:
+        chosen, by = json.load(f), {v['no']: v for v in moves}
+    drawn, quiet = ([(t, i, [by[n] for n in L]) for t, i, L in chosen[k]] for k in ('drawn', 'quiet'))
+    natural = chosen['natural']
     if not drawn or not quiet:
         return 'The test forwards found no texts.'
     listed = '# What the curator questions\n\nSomebody who had read months of their talk found these situations in which the curator steps in:\n\n%s\n\n' % '\n'.join('%d. **%s** Sign: %s Question: %s' % (s['n'], s['name'], s['sign'], s['question']) for s in S)

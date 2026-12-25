@@ -67,7 +67,8 @@ def run(R):
     T, stamp = R.T, C.stamp
     of = {k: {int(n): i for n, i in re.findall(r'^\*\*(\d+)\*\* \S+ \S+ ([0-9a-f]{8}-[0-9a-f]{4})', text, re.M)} for k, text in texts.items()}
     got = R.ask('read', [(str(k), 'low', ask_text(FOLDER + '/read.md', text=texts[k], kinds=kinds_told), reader(R, k, texts[k], of[k])) for k in texts])
-    every, none = {n: i for L in of.values() for n, i in L.items()}, collections.Counter(v[1] for L in got.values() for v in L if isinstance(v, list))
+    missing, index, texts = [index[k] for k in index if str(k) not in got], {k: index[k] for k in index if str(k) in got}, {k: texts[k] for k in texts if str(k) in got}
+    every, none = {n: i for k in texts for n, i in of[k].items()}, collections.Counter(v[1] for L in got.values() for v in L if isinstance(v, list))
     T.rows
     model = {r['id']: r.get('model') or '' for c in T.contexts for r in c if r['kind'] == 'answer'}
     letter = lambda m: next((a for n, a in T.names.items() if n in m), '?')
@@ -90,7 +91,7 @@ def run(R):
     R.write('mistakes.jsonl', ''.join(json.dumps(v, ensure_ascii=False) + '\n' for v in L))
     print('%d mistakes; occasions without one: %s' % (len(L), dict(none)))
     R.lens([dict(id=v['id'], about=[x for x in (v.get('of'), v.get('against'), v['again']) if x and x in T.M.text], kind=KINDS[v['kind']][0], what=v['what'], sure=v['sure'], full=v['full']) for v in L])
-    numbers = R.write('counts.md', R.made(index, 'the places where something went wrong, by the curator\'s words or by the coordinator\'s admission') + counts(T, L, none, len(every), model, letter) + '\n')
+    numbers = R.write('counts.md', R.made(index, 'the places where something went wrong, by the curator\'s words or by the coordinator\'s admission', missing) + counts(T, L, none, len(every), model, letter) + '\n')
     old = R.known('mistakes', [{k: v.get(k) for k in ('id', 'of', 'against')} for v in L], set(every.values()))
 
     # ---- how good the lines are ----

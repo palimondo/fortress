@@ -345,17 +345,18 @@ class Talk:
 
     @functools.cached_property
     def across(self):
-        """{point: [earlier points]}: what a reader has tied together over many weeks, where the lens "across" is there: said again, took its
-        place, not kept or finished. One such tie counts as two of the marks', for a third of them are only half right (ACROSS.md)."""
+        """{point: [(earlier point, steps)]}: what a reader has tied together over many weeks, where the lens "across" is there: said again, took
+        its place, not kept or finished. One such tie counts as two of the marks', for a third of them are only half right (ACROSS.md); as three,
+        where the judge called it half right, or where it came from holding a complaint against all rules. The wrong ones are left out."""
         out, where = collections.defaultdict(list), os.path.join(W.BACKUP, 'workbench', os.environ.get('ACROSS') or 'across')
         for f in sorted(os.listdir(where)) if os.path.isdir(where) else ():
             for x in B.lenses.lines(os.path.join(where, f)) if f.endswith('.jsonl') else ():
                 for p in x.get('points') or ():
                     i = '%s.%s' % (x.get('id'), p.get('n'))
                     for t in (t for link in ('to', 'restates', 'replaces') for t in p.get(link) or ()):
-                        j, wrong = (t['id'], t.get('judged') == 'wrong') if isinstance(t, dict) else (t, False)
-                        if i in self.M.points and j in self.M.points and not wrong:
-                            out[i].append(j)
+                        t = t if isinstance(t, dict) else {'id': t}
+                        if i in self.M.points and t['id'] in self.M.points and t.get('judged') != 'wrong':
+                            out[i].append((t['id'], 3 if t.get('judged') == 'half' or t.get('by') else 2))
         return out
 
     def steps(self, o):
@@ -372,8 +373,8 @@ class Talk:
                             after.append(q)
             front = after
         for p in o.points:
-            for j in self.across.get(p['id'], ()):
-                seen[j] = min(2, seen.get(j, 2))
+            for j, n in self.across.get(p['id'], ()):
+                seen[j] = min(n, seen.get(j, n))
         return seen
 
     def before(self, o, n=6, least=5, until=None):

@@ -142,6 +142,7 @@ What holds for all three:
 - **The lines are judged before anybody thinks about them.** A session that didn't write them holds a sample against the talk, and a script counts how many of the cases known from earlier studies they name. The report has to give both numbers.
 - **What the thinking step claims is attacked by another session.** It gets the cases as they stand in the talk, and lines that the claims don't rest on. The report has to put each claim as it holds, or leave it out.
 - **The report is read by a session that knows nothing of the project,** and mended after it. A script holds every ID and every quote of the report against the talk.
+- **An answer that a safety classifier stops is left out.** It is not asked again, in that form or another. `left-out.txt` names it, and so do the counts and the report.
 - **What was found becomes a lens,** `lens.jsonl`, a line for each find with the ID of its message. All lines of the three proofs pass the check of `workbench.py`.
 
 **The reader is the large one in all steps.** The effort goes by what a step has to do:
@@ -157,12 +158,16 @@ What holds for all three:
 The question is the curator's: in which situations do they ask which question? What did they see that made them ask it just then, what did it bring to light, and which of these questions could the coordinator have put to itself?
 
 1. **Read** (35 sessions). For each matter a line with what was at stake, how the curator's thinking went, and the message at which it turned. For each move a line: the situation just before it, what they saw in it, whether their words say so or the reader infers it, their words, what the move asks for in general terms, what came of it, whether the coordinator could have asked it itself, and what they did after the answer. Moves that led nowhere have their line as well. The reader doesn't learn of the nine moves that an earlier study had found.
-2. **Find the situations** (one session), over the moves of all months, at most twelve. Each has to be something that an agent can recognize before anybody asks.
-3. **Sort** the moves to them, or to none (18 sessions), and **count** by script: how often each came, what it yielded against the average, where in a matter it comes, what the curator did next, what follows on what.
-4. **Judge** 40 moves, drawn evenly over the time.
-5. **Go into each situation** (12 sessions), with all its moves and twelve of them as they stand in the talk: how one recognizes it, what the good questions have that the vain ones lack, how the curator goes on.
-6. **Think over the whole** (one session): from five to eight situations with their cases, what holds across them, and what an agent would do that had understood it. It gets all matters in their order and up to six of them whole, since the curator asked for the pattern of whole episodes and not for single questions.
-7. **Attack, compare with the nine moves, report, a cold reader, mend.**
+2. **Find the situations** twice, at most twelve each time, each session over another third of the messages. The last third is kept for the test of step 6. Each has to be something that an agent can recognize before anybody asks.
+3. **Sort** 660 moves by both lists. The list stays that leaves fewer of them over, and the rest is sorted by it. The counts say for each situation how far the other list has it too.
+4. **Count** by script: how often each came, what it yielded beside the others, where in a matter it comes, what the curator did next, and what stood before each move: the minutes since their last message, the calls, launches and commits since, how full the context was, and the coordinator's last text by its ID.
+5. **Hold the lines against the talk.** Two sessions check the situation and the question of 40 moves. Five others give 100 moves a yield without knowing the reader's, and see four later messages of the curator's. A script compares, and counts for each yield how often the coordinator took something back in its reply, by the marks.
+6. **Test the situations forwards.** Sessions see a text of the coordinator's as it stood before the curator read it, and say what they would question: 110 texts that drew a move, and 150 that drew none. Half of them are asked a second time without the list of situations. Another session says whether they asked what the curator asked.
+7. **Go into each situation** (12 sessions), with all its moves and twelve of them as they stand in the talk: how one recognizes it, what the good questions have that the vain ones lack, how the curator goes on.
+8. **Think over the whole** (one session): from five to eight situations with their cases, what holds across them, and what an agent would do that had understood it. It gets all matters in their order and up to six of them whole, since the curator asked for the pattern of whole episodes and not for single questions.
+9. **Attack, compare with the nine moves, report, a cold reader, mend.**
+
+Steps 2, 5 and 6 and what step 4 says of the moment came out of a review, after the proof and before the run.
 
 ### The agreements
 
@@ -182,7 +187,7 @@ The question is the curator's: in which situations do they ask which question? W
 
 ## 6. Before the runs
 
-For whoever reviews them. None of the full runs has started.
+For whoever reviews them. The way of working has run since (section 7). The agreements and the mistakes have not started.
 
 **The order is the curator's,** 25 December, 01:14 UTC: way of working, agreements, mistakes. None needs another one's result, so they can also run side by side.
 
@@ -203,7 +208,7 @@ Together about 100 dollars, 2.2 to 2.8 points. A point is reckoned as 36 to 45 d
     python3 run.py agreements OUT2 --lanes 14
     python3 run.py mistakes OUT3 --lanes 14
 
-- **The report** is `OUT/report.md`, and what a script counted is `OUT/counts.md`. Neither goes into the repository before somebody has read it: the questions forbid anything about health, home or other people, and the cold reader looks for it, but only a reader who knows the people can be sure.
+- **The report** is `OUT/report.md`, and what a script counted is `OUT/counts.md`. Neither goes into the repository before somebody has read it, and the lens not into the workbench, whose backup is public: the questions forbid anything about health, home or other people, and the cold reader looks for it, but only a reader who knows the people can be sure.
 - **The lens** is `OUT/lens.jsonl`. The names I would give: `situations`, `agreements`, `corrections`. To store it on trial: `workbench.py --put situations OUT/lens.jsonl --by 'Opus at low, run.py@COMMIT'`. Git ignores it until its line stands in the workbench's `.gitignore`.
 - **The guard.** No new session starts when what was paid and what is under way would pass one and a half times the estimate. `--limit` sets it otherwise.
 - **To look first:** `--until read` stops after the first step, and `--shares 31` reads one share alone.
@@ -234,9 +239,21 @@ I read the answers myself. The lines of the way of working are what the study ne
 - **One model marks, reads, judges and thinks.** What it doesn't see at all, no step here finds. The keys of the earlier studies are the only check from outside.
 - **A month with more talk and closer attention has more of everything.** The counts are given for each hundred messages or texts. Whether a kind became rarer because of a new model or because of the time can't be told apart.
 
-## 7. What is open
+## 7. The way of working, after its run
 
-- **The last changes to the thinking steps were tried without a model alone.** `test_way.py` runs the way of working over all 35 shares with invented readings and the answers of the proof. Every step took what the one before gave, and the longest question has 240,000 characters in the reading and 440,000 after it, some 155,000 tokens. The agreements and the mistakes have no such test yet.
+It ran on 25 December, 01:48 to 02:26 UTC, for 63 dollars at list price, 1.4 to 1.7 points of the week. The reading alone cost 40 where I had reckoned 29, since its answers were longer again. The report, the counts, the claims and the lens stay outside the repository until the coordinator and the curator have read them.
+
+- **33 of 35 shares were read.** A safety classifier stopped the readers of shares 21 and 23, twelve matters between 5 and 21 November with 322 messages of the curator's. They were not asked again. A person would have to read them, or decide what to do.
+- **4,269 moves in 150 matters, in twelve situations.** 694 moves fit none. A second list was made from other messages. For six situations one of its own holds 65 to 75 of 100 of the same moves; for the other six it is less than half.
+- **The yields are stricter than in the proof:** 9 of 100 moves turned the matter, where it had been 28, and 8 led nowhere. Sessions that didn't know them gave the same yield to 60 of 97, and lie on the same side of "it brought something" for 78. The marks agree in order: the coordinator took something back in 52 of 100 replies to a move of yield 3, in 35 for 2, 30 for 1 and 23 for 0.
+- **Forwards the situations help little.** A session that saw only the coordinator's text asked what the curator then asked for 10 of 110 texts, and without the list for 4 of 55. It also questioned 138 of 150 texts at which the curator had asked nothing. So the text alone doesn't carry the sign for most situations. The best is a limit or a delay presented as given: named at 6 of its 16 texts, at 8 of 94 others and at 18 of 150 quiet ones. The readers had said for 55 of 100 moves that the coordinator could have asked it itself; seen forwards, that is hindsight.
+- **What the test doesn't tell:** those sessions had neither the record nor the earlier talk. Whether they'd see more with these at hand is the next question for a hook.
+- **After the run** I put into the report six numbers that its last writer hadn't been given, and gave that step the counts for the next studies. The report as it was written stands beside it.
+
+## 8. What is open
+
+- **`test_way.py` runs the way of working over all shares without a model,** with invented readings and the answers of the proof. The agreements and the mistakes have no such test yet.
+- **The ties of the lens `across`** are there since 25 December. With them the true agreement stands among the script's eight likeliest for 35 of 67 known cases, without them for 32. A tie that the judge called half right, or that came from the rules, counts less, and a wrong one not at all.
 - **The second reading of the agreements** went as far as the judge. I stopped it there on the coordinator's word, since the week's limit was near.
 - **The cuts are large.** The mistakes take 45 of 100 characters of the talk that they cover. The largest part that could go is what had stood before each occasion. I tried to drop the weaker ones that lie more than two days back. It saved some 7 of 100, and in 3 of 17 fresh cases the agreement no longer stood beside its departure. So I took it back.
 - **A fault that nobody named** stands in none of these cuts as a fault.

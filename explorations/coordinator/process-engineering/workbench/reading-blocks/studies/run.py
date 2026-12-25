@@ -293,7 +293,7 @@ class Run:
         first = self.ask('report', [('first', 'high', ask_text(name + '/report.md', words=words, **parts), judge)])['first']
         cold = self.ask('cold', [('reader', 'medium', ask_text('cold.md', report=first), self.whole('cold', lambda v: [] if isinstance(v, list) and all('where' in x and 'what' in x for x in v) else ['a list of objects was asked for']))])['reader']
         ids = [i for i in ID.findall(first) if i in self.order[1]]
-        last = self.ask('mend', [('report', 'medium', ask_text('mend.md', report=first, faults='\n'.join('- %s: %s %s' % (x['where'], x['what'], x.get('how') or '') for x in cold) or 'Nothing.', cases=self.cases(ids, before=700, after=500, own=900, more=0), words=words), judge)])['report']
+        last = self.ask('mend', [('report', 'medium', ask_text('mend.md', report=first, faults='\n'.join('- %s: %s %s' % (x['where'], x['what'], x.get('how') or '') for x in cold) or 'Nothing.', cases=self.cases(ids, before=700, after=500, own=900, more=0), words=words, counts=parts['counts']), judge)])['report']
         self.write('report.md', last + '\n')
         print('the report: %s/report.md, %d words' % (self.out, len(last.split())))
         return last
@@ -313,7 +313,16 @@ class Run:
         return text
 
     def lens(self, L):
-        self.write('lens.jsonl', ''.join(json.dumps({k: v for k, v in r.items() if v not in (None, '', [])}, ensure_ascii=False) + '\n' for r in sorted(L, key=lambda r: self.order[1].get(r['id'], 0))))
+        """Writes the lens. Words that the workbench's own check doesn't find in its copy of the message fall away; the ID stays."""
+        L = sorted(L, key=lambda r: self.order[1].get(r['id'], 0))
+        put = lambda: self.write('lens.jsonl', ''.join(json.dumps({k: v for k, v in r.items() if v not in (None, '', [])}, ensure_ascii=False) + '\n' for r in L))
+        put()
+        check = subprocess.run([sys.executable, HERE + '/../../../../../../.claude/skills/coordinator/scripts/workbench.py', '--check', self.out + '/lens.jsonl'], capture_output=True, text=True).stdout
+        gone = {tuple(m) for m in re.findall(r'^the words do not stand in (\S+): (.*)$', check, re.M)}
+        for r in L:
+            if (r['id'], str(r.get('words'))[:60]) in gone:
+                r['words'] = None
+        put()
 
     def known(self, pattern, L, read):
         """How many of the cases that earlier studies had found the lines name, by script (coverage.py). read: the messages that were asked

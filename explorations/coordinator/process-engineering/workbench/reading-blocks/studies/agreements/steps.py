@@ -78,6 +78,7 @@ def run(R):
     T, stamp = R.T, C.stamp
     of = {k: {int(n): i for n, i in re.findall(r'^\*\*(\d+)\*\* \S+ \S+ ([0-9a-f]{8}-[0-9a-f]{4})', text, re.M)} for k, text in texts.items()}
     got = R.ask('pair', [(str(k), 'low', ask_text(FOLDER + '/pair.md', text=texts[k]), pairer(R, k, texts[k], of[k])) for k in texts])
+    missing, index, texts = [index[k] for k in index if str(k) not in got], {k: index[k] for k in index if str(k) in got}, {k: texts[k] for k in texts if str(k) in got}
     said = {of[int(k)][v[0]]: (v[0], v[1], v[2] if len(v) > 2 else '') for k, L in got.items() for v in L}
 
     # ---- what lies in another share ----
@@ -131,7 +132,7 @@ def run(R):
         v['cuts'] = sum(v['ts'] < c[0]['ts'] <= min(shown) for c in T.contexts) if shown else None
     R.write('agreements.jsonl', ''.join(json.dumps(v, ensure_ascii=False) + '\n' for v in L))
     R.lens([dict(id=v['ids'][0], about=[i for i in v['ids'][1:] + v['shown'] if i in T.M.text], **{k: v[k] for k in ('agreed', 'became', 'step', 'evidence', 'fell', 'why', 'sure')}) for v in L if v['became'] != 'wrong' and v['ids'][0] in T.M.text])
-    numbers = R.write('counts.md', R.made(index, 'the places where something went wrong, with what had been agreed before') + counts(T, pairs, L, texts) + '\n')
+    numbers = R.write('counts.md', R.made(index, 'the places where something went wrong, with what had been agreed before', missing) + counts(T, pairs, L, texts) + '\n')
 
     # ---- how good the lines are ----
     drawn, judged = spread([v for v in L if v['became'] in BROKEN], 30), []
