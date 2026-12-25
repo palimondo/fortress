@@ -145,6 +145,16 @@ The lost rules were found by a comparison of the text of `8ba00e9c91`, here "old
 - `references/record.md`, "The pass", step 2: a decision that the curator replaces. Old "The pass"; the coordinator.
 - The cold read of these changes, the same day, 17 flags, judged by the coordinator. What counts as a stop that he meant, in "Stopped work goes on": the coordinator. In `SKILL.md`, "An ask", "a leftover makes no question" is cut, since the removal of one can be a question.
 
+### The additions taken back or sharpened, 2026-12-25, afternoon
+
+The curator's worry that the additions above were exemptions in place of sharper principles, as the writer's task quotes it. Which goes and which stays: the skill writer. The lines on the review queue and the hook stand, as facts. The others above are superseded by these:
+
+- `SKILL.md`, "Before you build around a thing": the condition on a consequential removal is struck. "What matters reaches the curator before it lands" holds for a removal too, and a thing that a decision of his keeps has a reason. In "An ask", the cut stays, since the sentence repeated this passage.
+- `references/delegating.md`, "Stopped work goes on": what his stop button hit is told, as a clause of the resuming. What he stops in words stays stopped by `SKILL.md`, "When he reads back".
+- `references/delegating.md`, "Which tier runs what": the lowered effort of a run is part of what he agrees to, which ties it to `SKILL.md`, "A launch waits". The step in `references/batch.md` is struck.
+- `references/delegating.md`: the update of a document is struck ("The brief keeps the job" says it), the token spend ("An estimate tells you when to look"), and the report that was not written ("look at the commit and not only at the message").
+- `references/record.md`, "The pass", step 2: a replaced decision is struck. `SKILL.md`, "A premise that he corrects", has it.
+
 # The text up to `8ba00e9c91`
 
 The skill was written from scratch on 2026-10-13 by the skill writer, from the writer's task `explorations/coordinator/process-engineering/coordinator-writer-task.md`. Entries are cited by number (`facts-extract.sh P-143`). "HELD n" is line n of `explorations/coordinator/HELD.md` at `55847bd34`. "Protocol" is `explorations/protocol.md` and "README" is `explorations/coordinator/README.md` at `fb1aa7c7b`. "Settled by the coordinator" marks a default that the coordinator took in the writer's task, section 4, on 2026-10-13.

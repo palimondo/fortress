@@ -71,7 +71,7 @@ Both count errors of the compiled checker on the interpreter's library, and F-53
 
 1. The review of the code, the probes, then the planner.
 2. Fable reviews the batch record in place of the curator's reading. It gets his own words on the target and says first whether this is the right batch (`references/delegating.md`, "Before you send somebody"). Then it edits the record, with a reason for each change. Read the diff. Its questions count as the batch record's own. Its review goes into `explorations/coordinator/evidence/`, with no line in INDEX.
-3. The go. The run inherits your session's effort. If that is lower than `xhigh`, ask in the same message whether the run is to have it so.
+3. The go.
 4. The steps of the manual's "Before the launch": the base build, the briefings checked, the rungs' fields and the `description` put into the script, `workflow-scenarios.js`, the launch commit, the disk.
 5. The boot note names the check-in file, `<scratchpad>/batch<N>/checkins.txt`, since the note cannot be changed from the gather on.
 6. `Workflow({scriptPath: 'explorations/coordinator/climb-batch-workflow.js', args: {base: '<full hash>', baseBuild: '/home/user/fortress-base<N>'}})`. `lanes` in `args` says how many agents work side by side, 4 if it is not given. Write the arguments, the run's ID and the ID of each armed check-in into the check-in file. `list_triggers` finds a lost one.

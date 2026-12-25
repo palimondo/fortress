@@ -2723,3 +2723,11 @@ The cold read of these changes, 2026-12-25, its flags settled by the skill write
 - After the cold read of the same day, judged by the coordinator: the known defects to mend are those of P-180, in the files that the change edits and with no decision needed. What the store of components does: F-627.
 - `interpreter.md`, "The model program": no `step2` in the compiled check's time line. `mg-compiled.sh`, its header; F-488.
 - C220 of `explorations/compile-ladder/climb-batch-45/record-landing/owed.md` is left out: each refusal has a message that says what is wrong, and `tests-writing.md` names what needs a receiver. C221 and C222 stood in the parts already.
+
+### The additions taken back or sharpened, 2026-12-25, afternoon
+
+The curator's worry that the additions above were exemptions in place of sharper principles, as the writer's task quotes it. The new words: the skill writer. They supersede the lines above on the same passages of `SKILL.md`.
+
+- "Keep the team's work": the idea is what is kept, and a different idea in place of a whole design is the curator's choice. P-210. The example of the store of components and the list of what needs no look are struck.
+- "Repair a fault where it arises": a clean build repairs nothing (P-211), in place of a rule on where cleaning is allowed. A known limit is still to be repaired (P-180). Which rows a rung mends stands in `records.md`, "Reading the record", alone.
+- "What stays only with you is lost": the pointer to the report's items stands where the report is named.
