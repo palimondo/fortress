@@ -451,7 +451,12 @@ public final class NativeTypes {
         String helper = "Native helper " + text;
         if (!least.isEmpty())
             return refused(helper + " has " + least.size() + " overloads that fit the declaration's types, " + d.types() + ": it has " + inJava(named) + ".");
-        for (int i = 0; i < arity; i++)
+        // Where a helper takes any value, no parameter's type is at fault.
+        boolean any = false;
+        for (Method m : named)
+            for (Class<?> p : m.getParameterTypes())
+                for (Row r : rows(p)) any |= r.carriesAny() && d.carries(r);
+        for (int i = 0; i < arity && !any; i++)
             if (!carried(d, i)) {
                 String name = d.arguments().get(i);
                 return refused(helper + ": no Java type carries "
