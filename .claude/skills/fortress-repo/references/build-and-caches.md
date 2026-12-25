@@ -72,7 +72,7 @@ Walk needs only the build: after an edit of Java, Scala or a parser grammar, run
 
 - For runs with `FORTRESS_LIBRARY=one`, `library-build.sh` stands in for the library order in every row ("The library order").
 - If you edited the body of a coercion from a numeral in a library component, also compile again each program that holds such a numeral.
-- `ant compileAll` removes the classes of a source that is gone, and compiles again each source that used one. So it refuses code that still uses a deleted class (F-623). It misses a use of a constant alone, since javac copies the constant's value. It also removes a class file that you put into `ProjectFortress/build/` yourself, if the source that the file names is not in the tree.
+- `ant compileAll` removes the classes of a source that is gone, and compiles again each source that used one. It refuses Java and Scala code that still uses a deleted class, except code that used only a constant of it, whose value javac has copied (F-623).
 - `fortress run` could join jars of two builds. For this reason, a build with a changed implementation empties the caches ("Building").
 
 ## The caches

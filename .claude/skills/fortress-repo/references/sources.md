@@ -2703,3 +2703,12 @@ From the record landing's list of the sentences that the landing made false (`ex
 - `gate.md`, "The suite on the compiled path": one caches folder. F-97.
 - `records.md`, `close`: a unit-test class in Scala. `ledger.py`, `close_test`; `explorations/compile-ladder/climb-batch-45/RECORD.md`, "Rules of work, for the skill writer".
 - `tests-writing.md`, "A test program": the names that need a receiver, new there. F-638; F-650.
+
+The cold read of these changes, 2026-12-25, its flags settled by the skill writer (`explorations/compile-ladder/climb-batch-45/skills/cold-read.md`):
+
+- `SKILL.md`, "The caches": the switches in the hash. F-589. "When you run something": no clean build, since no part gives that step any more. "Static parameters": `covariant` works on neither path. P-62; R-404.
+- `build-and-caches.md`, "After an edit": the refusal is of Java and Scala code. F-623. The sentence on a class file of one's own in the build folder, cut.
+- `compiler.md`, "Traps of the compiled path": only a lone tuple parameter is spread, and the rule stands with the roles, `()` too. `runtimeSystem/Flatten.java`, `Role`; `CodeGen.addParams`; F-378. Supersedes, above, the lines on the descriptor of a `VerifyError`. The workaround for a block as an argument, cut by P-180; R-322 and R-526 hold it. Where the dispatch ignores contravariance, restated. R-851.
+- `compiler.md`, "What the compiled path cannot compile yet": the example of R-867 with its constraint. `compiler_tests/XXXWhereVariableCallCompiled.fss`. "The checker's gaps": the calls of R-1756 and R-1760, restated. "Testing an edit here": what the hash does not cover. F-589.
+- `library.md`: when the compiled path computes a coercion's value stands in `compiler.md` alone. The row on a field of the api, restated. `ExportChecker.scala`, `satisfiedField` and `fieldFor`.
+- `gate.md`: the sentence on two programs of one name, cut. `interpreter.md`, `records.md`, `tests-writing.md`: wording.
