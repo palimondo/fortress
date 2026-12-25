@@ -428,6 +428,12 @@ public class GraphRepository extends StubRepository implements FortressRepositor
                     result = checked != null && !namesOpenedType(checked) ? parseComponent(checked, PhaseOrder.codePhaseOrder)
                                                                           : parseComponent(syntaxExpand(node, null), order());
 
+                    // A program with a refused part stays as it was: the parts after that one are made for their refusals only.
+                    if (!refusals.isEmpty()) {
+                        ComponentCode.inTheMaking(node.getName()).delete();
+                        continue;
+                    }
+
                     for (Map.Entry<APIName, ComponentIndex> entry : result.components().entrySet()) {
                         if (reparseComponents.contains(graph.find(ComponentGraphNode.key(entry.getKey())))) {
                             addComponent(entry.getKey(), entry.getValue());

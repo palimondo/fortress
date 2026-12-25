@@ -21,7 +21,7 @@ Words used here. To *refuse* a declaration is to report an error about it. The c
 | `scala_src/typechecker/impls/Functionals.scala`, `DeclarationChoice.scala`, `exceptions/AmbiguousCall.java` (new) | an ambiguous call says which declarations it ties. The held ties (F-408) are gone, and `ErrorLog`'s part for them |
 | `scala_src/typechecker/ExportChecker.scala`, `VarianceChecker.scala`, `nodes_util/MultiSpan.scala` | an export error can lose the entries that are follow-ups; the variance check reports each error, not the first; an error at two places gives both |
 | `compiler/phases/{Phase,PhaseOrder,TypeCheckPhase}.java`, `compiler/typechecker/TypeCheckerResult.java`, `useful/Useful.java` | a phase that finds errors returns them, and the later ones do not run |
-| `repository/GraphRepository.java` | `refreshGraph` checks the component also where an api has errors (`checkAgainst`), and goes on to the next component of a link |
+| `repository/GraphRepository.java` | `refreshGraph` checks the component also where an api has errors (`checkAgainst`), and goes on to the next component of a link. After a refusal it keeps nothing of what it makes, so a program whose link is refused stays as it was |
 | `Shell.java` | `useSettingsOf(command)`: the one place that gives a command its library, switches and phases |
 | `explorations/coordinator/tools/check-stages/CheckStages.java`, new | listens to the check and prints a line for each thing that it is told. Both tools run it |
 | `tools/distance/run.sh`, `table.py`, `errors.py`, `compare.sh`, `test_classify.py`; `tools/checker-count/run.sh`, `test_run.py` | the two tools on the compiler as it is |
@@ -168,7 +168,7 @@ What the tools' settings were, `CheckStages` gets from the compiler: `Shell.useS
 | `RefusedMembers` | refused bodies in generic objects and functions, numerals before and after them | 4 refusals, no false one |
 | `RefusedFields` | refused fields one by one and in a tuple, a refused overload, a refused variable that others read | 9 refusals, no false one |
 
-These found four faults of the branch's own first form, all repaired: an object's second refused method was not shown; the variance check no longer ran over apis (`XXXObjectParameterVarianceImported` compiled); a follow-up export error was shown where the first error's place lies in an api (`Compiled5.y`); a refused constructor hid its later fields.
+These, the 1,675 programs and `ComponentStoreJUTest` found five faults of the branch's own first form, all repaired: an object's second refused method was not shown; the variance check no longer ran over apis (`XXXObjectParameterVarianceImported` compiled); a follow-up export error was shown where the first error's place lies in an api (`Compiled5.y`); a refused constructor hid its later fields; a link with a refused part still kept the new code of the program, which then ran with the part's old code (`testARefusedLinkLeavesTheProgramAsItWas`).
 
 ## 6. The merges
 
