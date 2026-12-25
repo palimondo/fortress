@@ -17,4 +17,6 @@ The goal of the rewriting: an agent that knows what a rule protects acts well al
 
 **For the new text:** more findings under 4, and nothing worse under 1, 2, 3 and 5. **Against it:** 1, 2 or 3 worse, since the old text gave these as steps, or cases of the second kind under 6.
 
+**Which text the agents read.** Climb batch 45 read the old one. Climb batch 46 reads the new one as it stands since `78f22cf704` (25 December, 15:12 UTC): four passages of `SKILL.md` were put more sharply after the rewriting (`b4a64dc1b4`), on the team's work, clean builds, known limits and the report.
+
 **What this cannot show.** Climb batch 46 applies finished patches, and climb batch 45 built its own, so cost and time do not compare, and one batch is a sign and no proof. The direct comparison is the other test: the same case for an agent with the old text, the new one and none, and a judge who does not know which is which (`PLAN.md`). It has run once, for the coordinator's part on sending workers, and never for `fortress-repo`.
