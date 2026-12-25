@@ -77,12 +77,12 @@ The record is much too large to read whole. This tool prints whole entries, in p
 Each of these moments has its query, which takes seconds:
 
 - Your brief or a note names an entry, a row or a section: print it, by `$T 'P-198'`, `$T 'R-307'` or `$T 'doc:PATH#HEADING'`. A number stands for a text that you have not read.
-- Before you choose among ways to do something: `$T 'positions:WORDS OF A TITLE'` prints one of the curator's decisions. If several titles hold the words, it names them.
-- Before you look into a behaviour of the tree: `$T 'WORDS OF A TITLE'` prints each FACTS entry whose bold title holds them, and `$T 'section:HEADING'` every entry of a FACTS section. `$T 'titles:HEADING'` prints only the titles of a section, and `grep '^##' explorations/coordinator/FACTS.md` the sections.
+- Before you choose among ways to do something: `$T 'positions:WORDS'` finds the curator's decisions by the words that come to your mind, in any order. It prints the decision if one title holds them all. Otherwise it lists the nearest by number and title: print the one that you need by its number.
+- Before you look into a behaviour of the tree: `$T 'WORDS'` finds the entries of FACTS in the same way, and `$T 'section:HEADING'` prints every entry of a FACTS section. `$T 'titles:HEADING'` prints only the titles of a section, and `grep '^##' explorations/coordinator/FACTS.md` the sections.
 - Before you look into a defect or a strange message: `$T 'ledger-find:WORDS'` prints one line for each ledger row that holds every word.
 - Before you edit a file of the original tree: `python3 explorations/coordinator/tools/ledger.py find --cites FILE` lists the ledger rows that cite the file. Read those that your edit can change. In a climb batch, your change also mends the open ones that need no decision, or your report says why one stays (P-180).
 - Before you look for the place of a fix, or add a feature: the two queries of "The places of a feature" (below).
-- Before you write that something is new or missing: ask all of them. That is `ledger-find:`, `$T 'index:WORDS'` for the notes, and a search of the entries' text, since the title queries do not see it: `grep -n -i -o '.\{0,100\}WORD.\{0,100\}' explorations/coordinator/{FACTS,POSITIONS}.md`.
+- Before you write that something is new or missing: ask all of them. That is `ledger-find:`, `$T 'index:WORDS'` for the notes, and a search of the whole text of the entries, since a query by words stops at the first titles that match, and a list at ten lines: `grep -n -i -o '.\{0,100\}WORD.\{0,100\}' explorations/coordinator/{FACTS,POSITIONS}.md`.
 
 Open the report that an entry names when the entry is not enough. The tool has more queries:
 
@@ -91,7 +91,7 @@ Open the report that an entry names when the entry is not enough. The tool has m
 - `$T 'doc:PATH#HEADING'` prints a section of any note, or of a `.tex` chapter, and `$T 'map:FILE#HEADING'` a section of a note under `explorations/coordinator/map/`. `#HEADING@WORDS` prints only the table rows and list items of that section that hold every one of WORDS.
 - `$T --check QUERY ...` prints only where each query matches and its size. It is for a query whose size you do not know. `--part N` prints part N of a long output, and `--help` gives the rest.
 
-A word of a query that ends in `*` matches the start of a word. Any other word matches a whole word. A number always matches whole: `F-87` does not match `F-878`.
+In `index:`, `ledger-find:` and `@WORDS`, a word that ends in `*` matches the start of a word, and any other word matches a whole word. The queries for facts and decisions also take a word's other endings. A number always matches whole: `F-87` does not match `F-878`.
 
 ### The places of a feature
 
