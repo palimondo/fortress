@@ -1,0 +1,11 @@
+component Refused
+export Executable
+pair(x: (ZZ32, ZZ32)): ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intOverflowingAdd")
+none(): ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intNeg")
+two(x: ZZ32, y: ZZ32): ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intNeg")
+unitt(x: ZZ32): () = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intNeg")
+cls(x: ZZ32): ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.noSuch.intNeg")
+nodot(x: ZZ32): ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.intNeg")
+empty(x: ZZ32): ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.")
+run(): () = println(pair(3, 4))
+end

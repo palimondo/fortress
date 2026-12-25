@@ -1,0 +1,24 @@
+(* An object's generic method answers a call through the supertrait that declares it, where the supertrait's method names its static parameter as the object names its own (Specification/basic/traits.tex, section "Method Declarations"). *)
+component GenericNarrowedSameName
+export Executable
+
+trait Gen[\E\]
+    gen[\R\](f: E -> R): R
+end
+
+trait Pair[\R\] extends Gen[\Pair[\R\]\]
+end
+
+object P[\R\](x: R) extends Pair[\R\]
+    gen[\G\](f: Pair[\R\] -> G): G = f(self)
+end
+
+through[\E\](g: Gen[\E\], f: E -> String): String = g.gen[\String\](f)
+
+run(): () = do
+    assert(P[\ZZ32\](3).gen[\String\](fn (q: Pair[\ZZ32\]): String => "gen"), "gen", "by the object")
+    assert(through[\Pair[\ZZ32\]\](P[\ZZ32\](3), fn (q: Pair[\ZZ32\]): String => "gen"), "gen", "through Gen")
+    println("PASS")
+end
+
+end

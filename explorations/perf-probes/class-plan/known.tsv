@@ -1,0 +1,9 @@
+# The differences that are known to be today's: a row of the gap ledger or another word, a tab, and a pattern (Python's) that is found in the difference's
+# line, "KIND class side slot", as differences.py prints it. The first pattern that is found counts. Delete a line when its row closes.
+# A method of a trait beside one of its name that the trait's api has: the text allows none, and the checker does not refuse it.
+R-1264	^HIDDEN 
+# Two methods of one name whose bounds alone differ: one name for both finders.
+R-1389	^CLASH XXXWhereBoundMethodOverloadCompiled\$Q h☝
+R-1389	^(CLASH|OTHER|MISSING) GenericMethodAtTraitParameter\$(G⟦E⟧|R) ((class|object|interface) )?h☝
+# A varargs method, which the code generator refuses.
+refused	^NOPLAN (XXXVarargsMethodCodeGeneration\$T|VarargsMethodLowerTraitAtNoArgument\$[OP]|VarianceVarargsMethod\$Single⟦T⟧) 

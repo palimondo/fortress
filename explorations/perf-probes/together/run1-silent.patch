@@ -1,0 +1,162 @@
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java b/ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java
+index 088fda632a..ce85de2cae 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java
+@@ -933,7 +933,7 @@ members.get(0) + "\n" +
+             if (fullname.startsWith(Naming.TUPLE_OX))
+                 for (TypeStructure p : staticParameters) plain = plain || !p.containsTypeVariables;
+             if (!plain) return false;
+-            String tuple = InstantiatingClassloader.ANY_TUPLE + Naming.LEFT_OXFORD + staticParameters.length + Naming.RIGHT_OXFORD;
++            String tuple = InstantiatingClassloader.anyTupleName(staticParameters.length);
+             mv.visitVarInsn(Opcodes.ASTORE, localIndex);
+             mv.visitVarInsn(Opcodes.ALOAD, localIndex);
+             mv.visitTypeInsn(Opcodes.INSTANCEOF, tuple);
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/TreeCheck.java b/ProjectFortress/src/com/sun/fortress/compiler/TreeCheck.java
+index fb07551cc7..939b343f87 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/TreeCheck.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/TreeCheck.java
+@@ -771,7 +771,14 @@ public final class TreeCheck extends NodeDepthFirstVisitor_void {
+     @Override
+     public void forAsIfExprOnly(AsIfExpr that) {
+         same("AsIfExpr", that, typeOf(that), usable(that.getAnnType()));
+-        below("AsIfExpr.value", that, typeOf(that.getExpr()), usable(that.getAnnType()));
++        if (!lastOfUnion(that)) below("AsIfExpr.value", that, typeOf(that.getExpr()), usable(that.getAnnType()));
++    }
++
++    /* The coercion of a value of a union type reads the value at the union's last type where it is of no other
++     * (CoercionDesugarer.desugarUnionCoercion). Every ascription of the program is asked after the type check. */
++    private boolean lastOfUnion(AsIfExpr that) {
++        Type t = typeOf(that.getExpr());
++        return stage == Stage.DESUGARED && t instanceof UnionType && ((UnionType) t).getElements().contains(that.getAnnType());
+     }
+ 
+     @Override public void forAtomicExprOnly(AtomicExpr that) { passed("AtomicExpr", that, typeOf(that.getExpr())); }
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/ClassPlanComparison.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/ClassPlanComparison.java
+index fba467a024..d08a19fe3c 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/ClassPlanComparison.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/ClassPlanComparison.java
+@@ -28,7 +28,9 @@ import com.sun.fortress.nodes.TraitDecl;
+ import com.sun.fortress.nodes.TraitObjectDecl;
+ import com.sun.fortress.nodes.TraitType;
+ import com.sun.fortress.nodes_util.NodeUtil;
++import com.sun.fortress.runtimeSystem.CompiledName;
+ import com.sun.fortress.runtimeSystem.Flatten;
++import com.sun.fortress.runtimeSystem.InstantiatingClassloader;
+ import com.sun.fortress.runtimeSystem.Naming;
+ import com.sun.fortress.scala_src.types.TypeAnalyzer;
+ import com.sun.fortress.scala_src.useful.STypesUtil;
+@@ -402,25 +404,13 @@ final class ClassPlanComparison {
+     }
+ 
+     private static ClassNode closureClass(String template) {
+-        int open = template.indexOf(Naming.LEFT_OXFORD);
+-        int close = matching(template, open);
+-        String file = template.substring(0, open) + Naming.LEFT_OXFORD + Naming.RIGHT_OXFORD + template.substring(close + 1);
+-        byte[] bytes = ManglingClassWriter.classFile(Naming.mangleFortressIdentifier(file), "class");
++        byte[] bytes = ManglingClassWriter.classFile(InstantiatingClassloader.templateName(CompiledName.read(template)), "class");
+         if (bytes == null) return null;
+         ClassNode c = new ClassNode();
+         new ClassReader(bytes).accept(c, ClassReader.SKIP_DEBUG | ClassReader.SKIP_FRAMES);
+         return c;
+     }
+ 
+-    private static int matching(String s, int open) {
+-        int depth = 0;
+-        for (int i = open; i < s.length(); i++) {
+-            if (s.charAt(i) == Naming.LEFT_OXFORD_CHAR) depth++;
+-            else if (s.charAt(i) == Naming.RIGHT_OXFORD_CHAR && --depth == 0) return i;
+-        }
+-        return s.length() - 1;
+-    }
+-
+     /** The arms of a dispatch, in the order of its tests: a method of the receiver, or the table of a generic declaration's closures. */
+     private List<String> arms(MethodNode m) {
+         String receiver = receiver(writtenName);
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
+index 306ac79f73..7aedc3955c 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
+@@ -1621,13 +1621,14 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+      * JVM's verifier another class: a function and a tuple implement the interface of their
+      * own type alone, and castToTypeBelow names the values that the JVM knows at a type above
+      * the one that the checker found.  Any other value is held at its own type, and so at
+-     * each type above it.
++     * each type above it.  No value is of the class of a type that names a numeral's own type
++     * (needsCastTo).
+      */
+     private void castFor(Expr expr, Type taken) {
+         if (NodeUtil.isVoidType(taken)) return;
+         if (!(taken instanceof ArrowType || taken instanceof TupleType))
+             castToTypeBelow(expr, taken);
+-        else if (!makesTupleOf(expr, taken))
++        else if (!mentionsNumeralType(taken) && !makesTupleOf(expr, taken))
+             conditionallyCastParameter(expr, taken);
+     }
+ 
+@@ -2475,7 +2476,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+                 mv.visitInsn(POP);
+                 c.getBody().accept(this);
+             }
+-            castToTypeBelow(c.getBody(), joined);
++            castResult(c.getBody(), joined);
+             mv.visitJumpInsn(GOTO, done);
+             mv.visitLabel(end);
+          }
+@@ -2483,7 +2484,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+         if (x.getElseClause().isSome()) {
+             mv.visitInsn(POP);
+         	x.getElseClause().unwrap().accept(this);
+-            castToTypeBelow(x.getElseClause().unwrap(), joined);
++            castResult(x.getElseClause().unwrap(), joined);
+             mv.visitJumpInsn(GOTO, done);
+         }
+ 
+@@ -4133,10 +4134,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+ 
+     /* The interface of a function of n Objects whose result is an Object, which every closure of n JVM parameters has. */
+     private static String objectArrow(int n) {
+-        String object = "java/lang/Object";
+-        String domain = n < 2 ? object : Useful.listInDelimiters(Naming.TUPLE_TAG + Naming.LEFT_OXFORD,
+-                Collections.nCopies(n, object), Naming.RIGHT_OXFORD, Naming.GENERIC_SEPARATOR);
+-        return Naming.ARROW_TAG + Naming.LEFT_OXFORD + domain + Naming.GENERIC_SEPARATOR + object + Naming.RIGHT_OXFORD;
++        return NamingCzar.objectArrowTypeForNParams(Math.max(n, 1));
+     }
+ 
+     // Setting up the alias table which we will refer to at runtime.
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/Entry.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/Entry.java
+index 2e3db5e59c..ef0972ca7e 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/Entry.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/Entry.java
+@@ -26,6 +26,7 @@ import com.sun.fortress.nodes.TupleType;
+ import com.sun.fortress.nodes.Type;
+ import com.sun.fortress.nodes_util.NodeFactory;
+ import com.sun.fortress.nodes_util.NodeUtil;
++import com.sun.fortress.runtimeSystem.CompiledName;
+ import com.sun.fortress.runtimeSystem.Flatten;
+ import com.sun.fortress.runtimeSystem.Naming;
+ 
+@@ -372,7 +373,7 @@ public final class Entry {
+ 
+     /** The name of the template's class file, which leaves the static parameters out. */
+     public String templateClass() {
+-        return templateClass(Naming.LEFT_OXFORD + Naming.RIGHT_OXFORD);
++        return templateClass(CompiledName.TEMPLATE_ARGUMENTS);
+     }
+ 
+     /** The name of the template's class at the decoration that names an instance's static arguments. */
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/ArrowRTTI.java b/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/ArrowRTTI.java
+index 6a14e272b0..c272ec9057 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/ArrowRTTI.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/ArrowRTTI.java
+@@ -103,10 +103,7 @@ public abstract class ArrowRTTI extends RTTI {
+         /* As the code generator names the type (NamingCzar.makeBoxedIntersectionName). */
+         @Override
+         public String className() {
+-            StringBuilder names = new StringBuilder(Naming.INTERSECTION + Naming.LEFT_OXFORD);
+-            for (int i = 0; i < arrows.length; i++)
+-                names.append((i == 0 ? "" : Naming.GENERIC_SEPARATOR) + arrows[i].className());
+-            return names.append(Naming.RIGHT_OXFORD).toString();
++            return CompiledName.spell(Naming.INTERSECTION, classNames(arrows));
+         }
+     }
+ }

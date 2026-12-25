@@ -1,0 +1,636 @@
+diff --git a/ProjectFortress/compiler_tests/OverloadedFnValueReturned.fss b/ProjectFortress/compiler_tests/OverloadedFnValueReturned.fss
+remerge CONFLICT (rename/delete): ProjectFortress/compiler_tests/XXXOverloadedFnValueReturned.fss renamed to ProjectFortress/compiler_tests/OverloadedFnValueReturned.fss in d76e25117c (scratch: F), but deleted in 7d71c63aa4 (Probe together: the report of the merges, and a script for the last one).
+remerge CONFLICT (add/add): Merge conflict in ProjectFortress/compiler_tests/OverloadedFnValueReturned.fss
+index d1b6eb587d..5adb96523a 100644
+--- a/ProjectFortress/compiler_tests/OverloadedFnValueReturned.fss
++++ b/ProjectFortress/compiler_tests/OverloadedFnValueReturned.fss
+@@ -1,14 +1,9 @@
+-<<<<<<< ours
+-(* An overloaded function's name returned by a function of a declared arrow type is the declaration that the arrow type takes, also among declarations of different numbers of parameters and as a tuple's element (functions.tex, section "Function Applications"). *)
+-=======
+-(* An overloaded function's name returned by a function of a declared arrow type is the overloaded function: a call of the result runs its most specific applicable declaration. *)
+->>>>>>> theirs
++(* An overloaded function's name returned by a function of a declared arrow type is the overloaded function: a call of the result runs its most specific applicable declaration, also among declarations of different numbers of parameters and as a tuple's element (functions.tex, section "Function Applications"). *)
+ component OverloadedFnValueReturned
+ export Executable
+ 
+ hh(x: ZZ32): ZZ32 = 1
+ hh(x: Any): ZZ32 = 2
+-<<<<<<< ours
+ g(x: ZZ32): ZZ32 = x + 1
+ g(x: ZZ32, y: ZZ32): ZZ32 = x + y
+ getH(): ZZ32 -> ZZ32 = hh
+@@ -22,13 +17,6 @@ run(): () = do
+     assert(getG()(z, z), 10, "one of two numbers of parameters")
+     (f, n) = getPair()
+     assert(f(n), 6, "in a tuple")
+-=======
+-getH(): ZZ32 -> ZZ32 = hh
+-
+-run(): () = do
+-    z: ZZ32 = 5
+-    assert(getH()(z), 1, "the function that getH returns, applied to a ZZ32")
+->>>>>>> theirs
+     println("PASS")
+   end
+ 
+diff --git a/ProjectFortress/compiler_tests/ResultAtSubtypeArrowReturned.fss b/ProjectFortress/compiler_tests/ResultAtSubtypeArrowReturned.fss
+remerge CONFLICT (add/add): Merge conflict in ProjectFortress/compiler_tests/ResultAtSubtypeArrowReturned.fss
+index 1849976760..a4d1cf4483 100644
+--- a/ProjectFortress/compiler_tests/ResultAtSubtypeArrowReturned.fss
++++ b/ProjectFortress/compiler_tests/ResultAtSubtypeArrowReturned.fss
+@@ -1,8 +1,4 @@
+-<<<<<<< ours
+-(* A function's result whose type is a strict subtype of the declared arrow or tuple type is a value of the declared type, compiled: the caller applies the function, and takes the tuple apart (types-vals-vars.tex, sections "Arrow Types" and "Tuple Types"). *)
+-=======
+ (* A result whose type is a strict subtype of the declared arrow or tuple type is a value of the declared type, compiled: the caller applies the function, and takes the tuple apart. A function's result, a generic function's, a method's, a getter's, a functional method's, a function expression's and a local function's, and an atomic expression's, an if's, a label's, a try's and a typecase's of which one branch has the narrower type (types-vals-vars.tex, sections "Arrow Types" and "Tuple Types"). *)
+->>>>>>> theirs
+ component ResultAtSubtypeArrowReturned
+ export Executable
+ 
+@@ -14,34 +10,6 @@ object Sq extends Shape
+ end
+ 
+ wide(x: Any): ZZ32 = 8
+-<<<<<<< ours
+-own(x: ZZ32): ZZ32 = 9
+-narrow(f: Any -> ZZ32): ZZ32 -> ZZ32 = f
+-chosen(b: Boolean, f: Any -> ZZ32, h: ZZ32 -> ZZ32): ZZ32 -> ZZ32 = if b then f else h end
+-shapes(p: (Sq, ZZ32)): (Shape, ZZ32) = p
+-
+-object Held(f: Any -> ZZ32, p: (Sq, ZZ32))
+-  function(): ZZ32 -> ZZ32 = f
+-  pair(): (Shape, ZZ32) = p
+-end
+-
+-run(): () = do
+-  println("REACHED")
+-  assert((narrow(wide))(1), 8, "a function returned at an arrow type above its own")
+-  assert((chosen(true, wide, own))(1), 8, "a branch at an arrow type below the other's")
+-  assert((chosen(false, wide, own))(1), 9, "the other branch")
+-  (s, n) = shapes((Sq, 1))
+-  assert(s.nm(), "sq", "a tuple returned at a tuple type above its own")
+-  held = Held(wide, (Sq, 2))
+-  assert((held.function())(1), 8, "a method's function")
+-  (t, m) = held.pair()
+-  assert(t.nm(), "sq", "a method's tuple")
+-  local(f: Any -> ZZ32): ZZ32 -> ZZ32 = f
+-  assert((local(wide))(1), 8, "a local function's function")
+-  c = fn (p: (Sq, ZZ32)): (Shape, ZZ32) => p
+-  (u, k) = c(Sq, 3)
+-  assert(u.nm(), "sq", "a function expression's tuple")
+-=======
+ same(x: ZZ32): ZZ32 = x
+ narrow(f: Any -> ZZ32): ZZ32 -> ZZ32 = f
+ shapes(p: (Sq, ZZ32)): (Shape, ZZ32) = p
+@@ -112,11 +80,12 @@ run(): () = do
+ 
+   e = fn (g: Any -> ZZ32): (ZZ32 -> ZZ32) => g
+   assert((e(wide))(1), 8, "a function expression's result")
++  c = fn (p: (Sq, ZZ32)): (Shape, ZZ32) => p
++  assert(name(c(Sq, 3)), "sq3", "a function expression's tuple")
+   local(g: Any -> ZZ32): ZZ32 -> ZZ32 = g
+   assert((local(wide))(1), 8, "a local function's result")
+   localPair(p: (Sq, ZZ32)): (Shape, ZZ32) = p
+   assert(name(localPair((Sq, 5))), "sq5", "a local function's tuple")
+->>>>>>> theirs
+   println("PASS")
+ end
+ 
+diff --git a/ProjectFortress/compiler_tests/ThrowInTupleCompiled.fss b/ProjectFortress/compiler_tests/ThrowInTupleCompiled.fss
+remerge CONFLICT (add/add): Merge conflict in ProjectFortress/compiler_tests/ThrowInTupleCompiled.fss
+index bb5e6ed462..8ab04c6362 100644
+--- a/ProjectFortress/compiler_tests/ThrowInTupleCompiled.fss
++++ b/ProjectFortress/compiler_tests/ThrowInTupleCompiled.fss
+@@ -4,15 +4,6 @@ export Executable
+ 
+ object Stop extends UncheckedException end
+ 
+-<<<<<<< ours
+-caught(x: Any): Boolean = typecase x of
+-    s: String => true
+-    else => false
+-  end
+-
+-pairFirst(p: (ZZ32, ZZ32), n: ZZ32): ZZ32 = n
+-opr <| x: Any |>: ZZ32 = 5
+-=======
+ isString(x: Any): Boolean =
+   typecase x of
+     String => true
+@@ -25,25 +16,13 @@ work(k: ZZ32): ZZ32 = do
+   while i < k do i := i + 1; s := s + i end
+   s
+ end
+->>>>>>> theirs
++
++pairFirst(p: (ZZ32, ZZ32), n: ZZ32): ZZ32 = n
++opr <| x: Any |>: ZZ32 = 5
+ 
+ run(): () = do
+   k: ZZ32 = 2
+   s: Any = try (throw Stop, k) catch e Stop => "caught" end
+-<<<<<<< ours
+-  assert(caught(s), "the first element")
+-  t: Any = try (k, (k, throw Stop)) catch e Stop => "caught" end
+-  assert(caught(t), "an element of a tuple in a tuple")
+-  n: ZZ32 = try
+-      p: (ZZ32, (ZZ32, ZZ32)) = (k, (throw Stop, k))
+-      1
+-    catch e Stop => 0 end
+-  assert(n, 0, "a variable's value")
+-  a: ZZ32 = try pairFirst(do (); ((throw Stop, k), k) end) catch e Stop => 0 end
+-  assert(a, 0, "an argument that the call takes apart")
+-  o: ZZ32 = try <| throw Stop, k |> catch e Stop => 0 end
+-  assert(o, 0, "an operand")
+-=======
+   assert(isString(s), "the throw as the first element of a tuple is caught")
+   t: Any = try (k, throw Stop) catch e Stop => "caught" end
+   assert(isString(t), "the throw as the last element of a tuple is caught")
+@@ -51,7 +30,17 @@ run(): () = do
+   assert(isString(u), "the throws as both elements of a tuple are caught")
+   v: Any = try (work(k), work(k), throw Stop) catch e Stop => "caught" end
+   assert(isString(v), "the throw as an element of a tuple whose elements run as tasks is caught")
+->>>>>>> theirs
++  w: Any = try (k, (k, throw Stop)) catch e Stop => "caught" end
++  assert(isString(w), "the throw in a tuple in a tuple is caught")
++  n: ZZ32 = try
++      p: (ZZ32, (ZZ32, ZZ32)) = (k, (throw Stop, k))
++      1
++    catch e Stop => 0 end
++  assert(n, 0, "the throw in a declared variable's value is caught")
++  a: ZZ32 = try pairFirst(do (); ((throw Stop, k), k) end) catch e Stop => 0 end
++  assert(a, 0, "the throw in an argument that the call takes apart is caught")
++  o: ZZ32 = try <| throw Stop, k |> catch e Stop => 0 end
++  assert(o, 0, "the throw in an operand is caught")
+   println("PASS")
+ end
+ 
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java b/ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java
+remerge CONFLICT (content): Merge conflict in ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java
+index b1929d0e76..088fda632a 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java
+@@ -1270,7 +1270,6 @@ members.get(0) + "\n" +
+      * principal member; else null.  An arm takes it where none of its parameters' types names
+      * sp, so that no argument tells it.
+      */
+-<<<<<<< ours
+     private StaticArg calledWith(TaggedFunctionName f, StaticParam sp) {
+         List<StaticParam> called = templateStaticParams();
+         int own = ownStaticParams(f), place = f.tagF.staticParameters().indexOf(sp) - firstOwnStaticParam();
+@@ -1316,13 +1315,6 @@ members.get(0) + "\n" +
+     public Entry entry(List<StaticArg> at) {
+         return Entry.of(new FnNameInfo(principalMember.tagF, principalMember.tagA), Entry.Place.FUNCTION, at)
+             .named(NamingCzar.javaPackageClassForApi(ifNone), name.stringName());
+-=======
+-    private String ownGenericFunctionName(TaggedFunctionName f) {
+-        String fname = functionName(f);
+-        return NamingCzar.ownName(fname, overloadNames.takes(Naming.genericFunctionPkgClass(
+-                NamingCzar.javaPackageClassForApi(f.tagA), fname,
+-                CompiledName.TEMPLATE_ARGUMENTS, instanceArrowSchema(f))));
+->>>>>>> theirs
+     }
+ 
+     public void generateCall(MethodVisitor mv, int firstArgIndex, int one_if_method_closure) {
+@@ -1712,15 +1704,7 @@ members.get(0) + "\n" +
+                 mv.visitFieldInsn(Opcodes.GETSTATIC, tableOwner, tableName, Naming.CACHE_TABLE_DESC);
+                 
+                 //load template class name
+-<<<<<<< ours
+                 mv.visitLdcInsn(entry(specificDispatchOrder[i], null).templateClass());
+-=======
+-                String arrow = this.instanceArrowSchema(f); //NamingCzar.makeArrowDescriptor(f.getParameters(), f.getReturnType(),f.tagA);
+-                String templateClass = Naming.genericFunctionPkgClass(
+-                        NamingCzar.javaPackageClassForApi(f.tagA), ownGenericFunctionName(f), CompiledName.TEMPLATE_ARGUMENTS, arrow);
+-                
+-                mv.visitLdcInsn(templateClass);
+->>>>>>> theirs
+                 
+                 String ic_sig;
+                 if (staticParams.size() > 6) { //use an array
+@@ -2163,21 +2147,6 @@ members.get(0) + "\n" +
+             // calling its apply method.  Thus we need to make sure
+             // that we generate the expected closure class rather than
+             // a top-level method.
+-<<<<<<< ours
+-=======
+-            String PCN =
+-                Naming.genericFunctionPkgClass(packageAndClassName, _name,
+-                                                   sparamsType, genericSchema);
+-            PCNOuter =
+-                Naming.genericFunctionPkgClass(packageAndClassName, _name,
+-                                                   CompiledName.TEMPLATE_ARGUMENTS,
+-                                                   genericSchema);
+-            // System.err.println("Looks generic.\n    signature " + signature +
+-            //                    "\n    gArrType " + genericArrowType +
+-            //                    "\n    sparamsType " + sparamsType +
+-            //                    "\n    PCN " + PCN +
+-            //                    "\n    PCNOuter " + PCNOuter);
+->>>>>>> theirs
+             cv = new CodeGenClassWriter(ClassWriter.COMPUTE_FRAMES, cv);
+             InstantiatingClassloader.closureClassPrefix(entry.owner, cv, entry.owner, entry.closureSignature(), null, isf_list);
+         }
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
+remerge CONFLICT (content): Merge conflict in ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
+index 78bfe4a169..306ac79f73 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
+@@ -1017,214 +1017,6 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+     }
+ 
+ 
+-<<<<<<< ours
+-=======
+-    /**
+-      Fortress objects, compiled into classes, will class-inherit default methods
+-      defined in the first trait they extend (they are compiled to extend its
+-      trait default methods, which are in a class), but not default methods
+-      defined in subsequent extended traits.
+-
+-      To fix this forwarding methods are added to the object to call the
+-      non-inherited default methods (where appropriate, meaning not defined
+-      in either the object itself or an earlier trait).
+-
+-      Forwarding methods are also added to the compiled default-trait-methods
+-      classes, so that if they are inherited, they will supply all the necessary
+-      methods, and to ensure that the forwarding analysis is entirely local
+-      (that is, this trait/object, its first extended trait, and subsequent
+-      extended traits).
+-
+-      includeCurrent is true for traits.  default-trait-method bodies are static,
+-      but instance methods are required for inheritance and dispatch.  For traits,
+-      in order to inherit the own (current) default methods, instance-to-static
+-      forwarding methods must be also be added.
+-
+-      The conditions for adding a forwarding method are:
+-
+-          1) Inherited through the second and subsequent supertraits -OR-
+-             includeCurrent and defined in the current trait.
+-
+-          2) Are not also inherited through the first supertrait
+-             (due to joins in type hierarchy)
+-
+-          3) Are not overridden by a method in the present trait or object
+-          
+-     Note the assumption that trait inheritance is normalized.
+-     If "A extends {B,C}" has been normalized,
+-     then B does not extend C and C does not extend B.
+-     That is, the extends clause is minimal.
+-     (There may be some issues with normalized inheritance and
+-      comprises clauses.)
+-    */
+-    /*
+-     * The methods that dumpMethodChaining considers, in the order in which it writes their
+-     * forwarders: by name, then by the declaration as it prints (its static parameters, its
+-     * parameters and its return type), then by the type that declares it, then by its place
+-     * (Span.comparePlaces).  The relation iterates in the order of its tuples' hashes, which
+-     * add each Functional's identity hash, so that two compiles of one source wrote a class's
+-     * methods in two orders (R-996).  The sort is stable, and reads no identity hash and no
+-     * absolute path.
+-     */
+-    private static List<edu.rice.cs.plt.tuple.Pair<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>>
+-        inWrittenOrder(Relation<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> methods) {
+-        List<edu.rice.cs.plt.tuple.Pair<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>> out =
+-            new ArrayList<edu.rice.cs.plt.tuple.Pair<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>>();
+-        for (edu.rice.cs.plt.tuple.Pair<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> m : methods)
+-            out.add(m);
+-        Collections.sort(out, new Comparator<edu.rice.cs.plt.tuple.Pair<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>>() {
+-            public int compare(edu.rice.cs.plt.tuple.Pair<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> a,
+-                               edu.rice.cs.plt.tuple.Pair<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> b) {
+-                int c = NodeUtil.nameString(a.first()).compareTo(NodeUtil.nameString(b.first()));
+-                if (c == 0) c = a.second()._1().toString().compareTo(b.second()._1().toString());
+-                if (c == 0) c = a.second()._3().toString().compareTo(b.second()._3().toString());
+-                if (c == 0) c = Span.comparePlaces(a.second()._1().getSpan(), b.second()._1().getSpan());
+-                return c;
+-            }
+-        });
+-        return out;
+-    }
+-
+-    private void dumpMethodChaining(String [] superInterfaces, boolean includeCurrent) {
+-        debug("Dump method chaining");
+-        /*
+-         * If the number of supertraits is 0, there is nothing to inherit.
+-         * If it is one, inheritance comes via the class hierarchy.
+-         * If not includeCurrent, then there are no own-trait methods to forward.
+-         *
+-         * In that case, there is nothing to do.
+-         */
+-        if (!includeCurrent && superInterfaces.length <= 1 && payloadObjectSuper == null) return;
+-
+-        TraitType currentTraitObjectType = STypesUtil.declToTraitType(currentTraitObjectDecl);
+-        List<TraitTypeWhere> extendsClause = NodeUtil.getExtendsClause(currentTraitObjectDecl);
+-        Relation<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>
+-            alreadyIncluded;
+-        /*
+-         * Initialize alreadyIncluded to empty, or to the inherited methods
+-         * from the first t
+-         */
+-        if (payloadObjectSuper != null || extendsClause.size() == 0 || !(extendsClause.get(0).getBaseType() instanceof TraitType)) {
+-            alreadyIncluded =
+-                new IndexedRelation<IdOrOpOrAnonymousName,
+-                             scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>();
+-        } else {
+-//          alreadyIncluded = STypesUtil.inheritedMethods(extendsClause.subList(0,1), typeAnalyzer);
+-            alreadyIncluded = firstSupertraitMethods((TraitType)(extendsClause.get(0).getBaseType()));
+-	    debug("Already included: ", alreadyIncluded);
+-        }
+-        /* The bridges of the classes of the supertraits that this class does not extend, ahead
+-         * of the forwarders below: a bridge to the declaration that replaces another at the same
+-         * parameter types takes that declaration's name and descriptor.  A payload object's
+-         * class extends its payload class, the class of no supertrait, so it writes the
+-         * bridges of every supertrait's class: alreadyIncluded is empty for it. */
+-        {
+-            Set<Functional> viaFirst = Collections.newSetFromMap(new java.util.IdentityHashMap<Functional, Boolean>());
+-            for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> f : alreadyIncluded.secondSet())
+-                viaFirst.add(f._1());
+-            laterSupertraitBridges(currentTraitObjectType, viaFirst);
+-            tupleElementsMethods(currentTraitObjectType, viaFirst);
+-        }
+-	//        System.err.println("For " + currentTraitObjectType + " the already included methods are " + alreadyIncluded);
+-        /*
+-         * Apparently allMethods returns the transitive closure of all methods
+-         * declared in a particular trait or object and the types it extends.
+-         * Iterate over all of them, noting the ones with bodies, that are not
+-         * already defined in this type or the first extending type (those
+-         * defined in this type are conditional on includeCurrent).
+-         *
+-         * Note that extends clauses should be minimal by this point, or at
+-         * least as-if minimal; we don't want to be dealing with duplicated
+-         * methods that would not trigger overriding by the meet rule (if the
+-         * extends clause is minimal, and a method is defined twice in the
+-         * extends clause, then it needs to be disambiguated in this type).
+-         */
+-        /*
+-         * The methods to consider are those of this trait or object and of the types that it
+-         * extends, without each declaration that a type below its own replaces at the same
+-         * parameter types, self apart (Specification/basic/traits.tex, section "Method
+-         * Declarations").  The rule names one declaration of each such group whatever the
+-         * order of the gathered methods, so no method is written twice and the declaration
+-         * of the lowest type runs.
+-         */
+-        Relation<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>
+-            toConsider = STypesUtil.allMethodsNotReplaced(currentTraitObjectType, typeAnalyzer);
+-        List<scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType>> hidden =
+-            STypesUtil.overriddenNotProvided(currentTraitObjectType, typeAnalyzer);
+-        Map<Functional, Functional> overriddenHere = overriddenNotProvided(hidden);
+-        debug("Considering chains for ", currentTraitObjectType, ": ", toConsider);
+-        for (edu.rice.cs.plt.tuple.Pair<IdOrOpOrAnonymousName,scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>
+-                 assoc : inWrittenOrder(toConsider)) {
+-            scala.Tuple3<Functional, StaticTypeReplacer, TraitType> tup = assoc.second();
+-            TraitType tupTrait = tup._3();
+-            StaticTypeReplacer inst = tup._2();
+-            Functional fnl = (tup._1()); // better be true
+-            //System.err.println("  "+assoc.first()+" "+tupTrait+" "+fnl);
+-            /* Skip non-definitions. */
+-            if (!hasBodyInItsTrait(fnl, tupTrait)) {
+-                // need to worry about tighter definitions in implementing types.
+-                continue;
+-            }
+-            /* Skip a declaration that an override keeps this type from inheriting: a call at
+-             * its signature runs the override (dumpOverloadedMethodChaining). */
+-            if (overriddenHere.containsKey(fnl)) continue;
+-
+-            List<StaticParam> static_parameters = fnl.staticParameters();
+-            
+-	    //            if (tupTrait.equals(currentTraitObjectType)) {
+-            if (typeAnalyzer.equiv(tupTrait, currentTraitObjectType)) {
+-                /* If defined in the current trait. */
+-                if (includeCurrent) {
+-                    // Trait, not object
+-                    generateForwardingFor(fnl, inst, currentTraitObjectType, tupTrait); // swapped
+-                    generateForwardingFor(fnl, fnl, true, inst, currentTraitObjectType, tupTrait, false); // swapped
+-                }
+-            } else {
+-                /* If not defined in the current trait. */
+-		boolean alreadyThere = false;
+-
+-		/* Iterate over tuples for
+-		 * already-defined methods
+-		 * whose names match
+-		 * that of the method being considered (assoc.first()).
+-		 *
+-		 * If the trait of the method being considered,
+-		 * and the trait of any name-matching already included method
+-		 * match, then don't generate a wrapper.
+-		 *
+-		 * DOES THIS HAVE A BUG IN IT?  WHAT ABOUT OVERLOADED METHODS?
+-		 * Their names will match, but the parameter types need not.
+-		 */
+-		debug("For method ", assoc.first(), ", does any of these match: ", alreadyIncluded.matchFirst(assoc.first()));
+-		for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> tupAlready :
+-			 alreadyIncluded.matchFirst(assoc.first())) {
+-		    if (tupAlready._3().equals(tupTrait)) {
+-		        alreadyThere = true;
+-	            break;
+-		    }
+-		    
+-		    StaticTypeReplacer str = tupAlready._2();
+-		    Type alreadyType = str.replaceIn(tupAlready._3());
+-		    if (typeAnalyzer.equiv(alreadyType,tupTrait)) {
+-			//System.err.println("    " + fnl + " already imported by first supertrait.");
+-			alreadyThere = true;
+-			break;
+-		    }
+-		}
+-		if (!alreadyThere) {
+-		    /* A forwarder to an inherited body, where no method of the class has its
+-		     * name and descriptor, as the class's own (CodeGenClassWriter). */
+-		    cw.startBridges();
+-		    generateForwardingFor(fnl, inst, currentTraitObjectType, tupTrait); // swapped
+-		    generateForwardingFor(fnl, fnl, true, inst, currentTraitObjectType, tupTrait, false); // swapped
+-		    cw.endBridges();
+-		}
+-	    }
+-        }
+-        overrideBridges(currentTraitObjectType, alreadyIncluded, hidden);
+-    }
+-
+->>>>>>> theirs
+     /*
+      * Whether the trait that declares the method fnl holds a body for it.  A declaration read
+      * from an imported api has no body there; unless it has the modifier abstract its body is
+@@ -3333,12 +3125,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+         List<VarCodeGen> paramsGen = addParams(params, selfIndex);
+         // Compile the body in the parameter environment
+ 
+-<<<<<<< ours
+         evalFor(body, declaredResult);
+-=======
+-        body.accept(this);
+-        castResult(body, declaredResult);
+->>>>>>> theirs
+         try {
+             exitMethodScope(selfIndex, selfVar, paramsGen);
+         } catch (Throwable t) {
+@@ -3873,12 +3660,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+         
+         cg.addParams(params, Naming.NO_SELF);
+         
+-<<<<<<< ours
+         cg.evalFor(body, rt);
+-=======
+-        body.accept(cg);
+-        cg.castResult(body, rt);
+->>>>>>> theirs
+ 
+         cg.methodReturnAndFinish();
+         cg.cw.dumpClass(names.PCNOuter, names.xldata);
+@@ -4022,12 +3804,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+         cg.mv.reserveSlot0();
+         cg.addParams(params, Naming.NO_SELF);
+ 
+-<<<<<<< ours
+         cg.evalFor(body, rt);
+-=======
+-        body.accept(cg);
+-        cg.castResult(body, rt);
+->>>>>>> theirs
+ 
+         cg.methodReturnAndFinish();
+         cg.cw.dumpClass(names.PCNOuter, names.xldata);
+@@ -5491,16 +5268,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+    /**
+     * sets up a CodeGen in which to create a initialization method for an object
+     * 
+-<<<<<<< ours
+     * @param init_sig - the init function's signature
+-    * @param params - input parameters to init function.  If empty, don't need to
+-    * 					add a self parameter either (might not be able to if not for an object/trait)
+-    * 					Note that this is needed to put stack parameters into the method scope
+-    * 					for the inputs.
+-=======
+     * @param params - input parameters to init function, which stand in its scope.  Slot 0 is the
+     * 					object's own: self is in no initializer's scope.
+->>>>>>> theirs
+     * @return
+     */
+    private CodeGen initializeInitMethod(List<Param> params, String init_sig) {
+@@ -5690,17 +5460,11 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+ 
+ 
+ 
+-<<<<<<< ours
+-    private void generateTaskCompute(String className, Expr x, Type taken, String result) {
+-        mv = cw.visitCGMethod(ACC_PUBLIC + ACC_FINAL,
+-                                  "compute", "()V", null, null);
+-=======
+     /* The body of a task, which BaseTask.compute calls with the task made current:
+        the arm's value goes into the task's field. */
+-    private void generateTaskBody(String className, Expr x, String result) {
++    private void generateTaskBody(String className, Expr x, Type taken, String result) {
+         mv = cw.visitCGMethod(ACC_PROTECTED + ACC_FINAL,
+                                   "body", "()V", null, null);
+->>>>>>> theirs
+         mv.visitCode();
+ 
+         // Debugging CHF
+@@ -5781,11 +5545,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+ 
+         cg.generateTaskInit(NamingCzar.fortressBaseTask, init, freeVars);
+ 
+-<<<<<<< ours
+-        cg.generateTaskCompute(className, x, taken, result);
+-=======
+-        cg.generateTaskBody(className, x, result);
+->>>>>>> theirs
++        cg.generateTaskBody(className, x, taken, result);
+         cg.generateTaskTraceName(className);
+ 
+         cg.cw.dumpClass(names.PCNOuter, names.xldata);
+@@ -8860,11 +8620,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+         openedSizeTable();
+         Pair<String, String> calleeInfo = functionalRefToPackageClassAndMethod(fn);
+         mv.visitLdcInsn(genericTemplate(fn, calleeInfo.first(), calleeInfo.second(),
+-<<<<<<< ours
+-                Naming.LEFT_OXFORD + Naming.RIGHT_OXFORD, arrow));
+-=======
+-                CompiledName.TEMPLATE_ARGUMENTS, null, arrow).first());
+->>>>>>> theirs
++                CompiledName.TEMPLATE_ARGUMENTS, arrow));
+         /* Six descriptors at most as arguments of their own, more in an array, as
+            RTHelpers.loadClosureClass takes them. */
+         boolean inArray = sargs.size() > 6;
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/nativeInterface/FortressMethodAdapter.java b/ProjectFortress/src/com/sun/fortress/compiler/nativeInterface/FortressMethodAdapter.java
+remerge CONFLICT (content): Merge conflict in ProjectFortress/src/com/sun/fortress/compiler/nativeInterface/FortressMethodAdapter.java
+index ef635d6f5b..79af7d1a85 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/nativeInterface/FortressMethodAdapter.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/nativeInterface/FortressMethodAdapter.java
+@@ -116,55 +116,19 @@ public class FortressMethodAdapter extends ClassVisitor {
+     }
+ 
+     /** The type at which a wrapper takes or gives a value of a foreign Java type, and the row of the table that converts it. */
+-    private static class Position {
++    private class Position {
+         final NativeTypes.Row row;
+         final String signature;
+ 
+         Position(String foreign, String method, boolean isResult) {
+             row = NativeTypes.importRow(foreign, method, isResult);
+             if (row == null)
+-                throw new Error("No Fortress type (yet) for foreign Java type descriptor '" + foreign + "'");
++                throw new Error("No Fortress type (yet) for foreign Java type descriptor '" + foreign + "' of the method " +
++                        method + " of the class " + inputClassName.replace('/', '.'));
+             signature = row.inWrapper();
+         }
+     }
+-<<<<<<< ours
+-
+-=======
+-    
+-    /**
+-     * converts an input, foreign, Java type descriptor into the Java type
+-     * descriptor for the implementation of the corresponding Fortress type.
+-     * 
+-     * The name is an abbreviation for toImplForFortressForForeign.
+-     * 
+-     * @param arg_desc
+-     * @return
+-     */
+-    private SignatureAndConverter toImplFFFF(String jvmArgType, String method_name, boolean isResultType) {
+-        com.sun.fortress.nodes.Type ftype = NamingCzar.fortressTypeForForeignJavaType(jvmArgType, method_name, isResultType);
+-        if (ftype == null) {
+-            // Perhaps this type is in the Fortress implementation hierarchy.
+-            if (NamingCzar.jvmTypeExtendsAny(jvmArgType))
+-                return new SignatureAndConverter(jvmArgType, emptyConverter.ONLY);;
+-            
+-            throw new Error("No Fortress type (yet) for foreign Java type descriptor '" + jvmArgType + "' of the method " +
+-                    method_name + " of the class " + inputClassName.replace('/', '.'));
+-        }
+-        String fortressArgType = NamingCzar.jvmTypeDesc(ftype, null, Flatten.Role.ELEMENT);
+-        if (fortressArgType == null)
+-            throw new Error("No Java impl type (yet) for Fortress type " + ftype + " for foreign descriptor '" + jvmArgType + "'");
+-        String stripped = strip(fortressArgType);
+-        fortressConverter converter = (fortressConverter) conversionTable
+-                .get(stripped);
+-        
+-        if (converter == null)
+-            throw new RuntimeException("Can't generate header for method "
+-                    + method_name + " with jvm desc =" + jvmArgType + " stripped = " + stripped);
+-        
+-        return new SignatureAndConverter(fortressArgType, converter);
+-    }
+-    
+->>>>>>> theirs
++
+     private MethodVisitor generateNewBody(int access, String desc, String signature,
+             String[] exceptions, String name, String newName) {
+ 
+diff --git a/explorations/coordinator/tools/link-check/known.tsv b/explorations/coordinator/tools/link-check/known.tsv
+remerge CONFLICT (content): Merge conflict in explorations/coordinator/tools/link-check/known.tsv
+index 22611f2d70..782470b51d 100644
+--- a/explorations/coordinator/tools/link-check/known.tsv
++++ b/explorations/coordinator/tools/link-check/known.tsv
+@@ -5,11 +5,6 @@ an-XXX-test	\bXXX[A-Z]
+ # The checker has shown that the object's two concrete declarations take each pair that this arm of its dispatch method would.
+ covered	^NO BODY: g☞0♙ of AbstractMethodCoveredPairs
+ R-339	^NO BODY: (getDefault of Condition|indexOf of Indexed)
+-<<<<<<< ours
+-R-1603	^NO BODY: subarray☝✖Arrow of ReadableArray1
+-=======
+-R-1623	^NO BODY: x of CovariantCollection\$AnySingleton
+->>>>>>> theirs
+ R-1694	^NO CLASS: a number of the numeral in .*
+ R-1698	^VERIFIER: the_function of Boolean☝(cond|cross|generate|map|mapReduce)
+ R-498	^NO CLASS: CONST\n.* of Compiled7/PatternMatching/d
