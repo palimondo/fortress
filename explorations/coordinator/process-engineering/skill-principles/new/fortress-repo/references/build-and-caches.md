@@ -35,6 +35,7 @@ Start every Bash call with these lines. They put you at the tree's root, where t
 - If `/usr/lib/jvm/java-25-openjdk-amd64` or `ant` is missing, run `apt-get update -qq && apt-get install -y openjdk-25-jdk-headless ant` first.
 - `bin/fortress` takes `FORTRESS_HOME` from the shell whenever it is set. If it names another tree, you run that tree's code. `echo $FORTRESS_HOME` shows it.
 - `JAVA_TOOL_OPTIONS` is unset, because the proxy's trust-store flags in it break ant's JVM forks.
+- If you run beside a climb batch, the line of `session.md`, "Beside a batch", comes after these.
 
 The JVM's temporary directory is your tree's `tmp/`, which is gitignored. The lines stand in for `explorations/experiment/env.sh`: use them also if your brief tells you to source that file and then to point `TMPDIR` and `JAVA_FLAGS` at `tmp/`.
 
@@ -63,6 +64,7 @@ Walk needs only the build: after an edit of Java, Scala or a parser grammar, run
 |---|---|---|---|
 | Java, Scala or a parser grammar | `ant compileAll` | `link` | the library order |
 | a Java or Scala source that is deleted or renamed since your tree's last build, also by a merge | `ant clean`, once, then `ant compileAll` | `link` | the library order |
+| a generated source (`toolchain.md`, "Generated sources") | edit what it is made from instead, and take that file's step | | |
 | the `.fss` of one of the five library components of "The library order", and not its `.fsi` | `fortress compile` on that component | `link` again each program that you made by `link` | nothing |
 | the `.fsi` of AnyType, CompilerBuiltin, CompilerLibrary or CompilerAlgebra, on which every api depends | nothing | `link` | the library order |
 | `CompilerSystem.fsi` | `fortress compile` on CompilerSystem | compile the programs that import it | nothing |
@@ -83,15 +85,15 @@ All the caches are gitignored. A caches folder also holds:
 - `global.map`: the linker's saved state, an empty map in practice. If it is missing, the linker writes an empty one, also in a private caches folder.
 - `implementation.stamp`: the stamp of the build that the caches belong to ("Building", below).
 
-These runs use private caches folders, and need neither the library order nor warm caches: `harness-one.sh`, the gate's step 7 (`gate.md`), both ant suites, and the old code (`worktrees.md`). Every other run reads and writes the tree's own, `default_repository/caches`: `fortress compile`, `link`, `run` and `junit` (and so `junit.sh`), `ant testOnly`, and a direct walk run.
+These runs use private caches folders, and need neither the library order nor warm caches: `harness-one.sh`, the gate's step 7 (`gate.md`), both ant suites, and the old code (`worktrees.md`). The tree's own, `default_repository/caches`, is read and written by `fortress compile`, `link`, `run` and `junit` (and so `junit.sh`), by `ant testOnly`, and by a direct walk run.
 
-With `FORTRESS_LIBRARY=one`, a run that names no private caches folder uses `default_repository/caches-one` in place of `default_repository/caches`, because a caches folder holds the jars of a single library. The property `-Dfortress.library=one` in `JAVA_FLAGS` does the same. Run the library order without either: it fills `caches` with the prelude's jars. A program compiled with the variable runs only if its caches folder holds the one library's jars: `library-build.sh` makes them (below).
+With `FORTRESS_LIBRARY=one`, a run that names no private caches folder uses `default_repository/caches-one` in place of `default_repository/caches`, because a caches folder holds the jars of a single library. The property `-Dfortress.library=one` in `JAVA_FLAGS` does the same. Run the library order without either: it fills `caches` with the prelude's jars.
 
 ## The library order
 
 To run a program of your own, `bin/fortress link <path>/P.fss` and then `bin/fortress run P` are enough. `link` replaces the library order and the compile of P. It compiles each component that P needs, the library's too, if it has no entry for the present sources and build. Then it compiles P. `fortress compile P.fss` compiles only P. With empty caches, start `link` detached (`session.md`, "Long commands").
 
-With `FORTRESS_LIBRARY=one`, run `library-build.sh` first (below). `link` then compiles what P needs beyond the one library's fourteen components, such as `System`.
+With `FORTRESS_LIBRARY=one`, a program runs only if its caches folder holds the one library's jars, so run `library-build.sh` first (below). `link` then compiles what P needs beyond the one library's fourteen components, such as `System`.
 
 Compiled tests need the library order instead of `link`, since `link` compiles CompilerSystem only for a program that imports it. They need it in a tree whose caches are empty, as after a build that printed `Caches <tree>/default_repository/caches started again, empty`, and after the edits that the table above gives.
 

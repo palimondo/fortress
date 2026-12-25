@@ -1,13 +1,16 @@
 # The compiled checker, the code generator and the runtime
 
 **count stage**
-: Script that runs the compiled checker over the interpreter's library, on the `FortressLibrary` component and the apis that it imports, and prints the errors in a table: `explorations/coordinator/tools/checker-count/run.sh`. Its total is the checker count.
+: Script that runs the compiled checker over the interpreter's library, on the `FortressLibrary` component and the apis that it imports, and prints the errors in a table ("The count stage"). Its total is the checker count.
 
 **distance stage**
-: Stage of the gate that runs the compiled checker over fourteen components of the interpreter's library, `FortressLibrary` among them, runs each of the checker's steps on each component whatever the earlier steps report, and prints the errors in a table: `explorations/coordinator/tools/distance/run.sh <out-file> <scratch>`, about 13 to 24 minutes. The distance is what the checker still refuses there before the switch-over.
+: Stage of the gate that runs the compiled checker over fourteen components of the interpreter's library, `FortressLibrary` among them, runs each of the checker's steps on each component whatever the earlier steps report, and prints the errors in a table: `explorations/coordinator/tools/distance/run.sh <out-file> <scratch>`, about 13 to 24 minutes. Its total is the distance. It is 0 as long as the checker accepts all fourteen.
 
 **code-generator wall**
 : Construct that the code generator cannot compile yet. It calls `sayWhat` there or throws another `CompilerError`.
+
+**helper**
+: Public static Java method of a class under `nativeHelpers/`, bound as the body of a Fortress declaration. Both paths run it ("Natives").
 
 **size condition**
 : Comparison of two sizes in a `where` clause, as `b <= 4` in `object Word[\nat b\](bits: ZZ32) where { b <= 4 }`. A size equation is one written with `=`.
@@ -34,7 +37,8 @@ The phases' names in the code are parse, PREDISAMBIGUATEDESUGAR, DISAMBIGUATE, G
 A small program compiles in about 5 s and runs in about 1 s.
 
 - A crash of the checker prints one line and hides the Java stack. To see the stack, put `-debug stacktrace` before the file: `../bin/fortress compile -debug stacktrace <path>/P.fss`.
-- After a failed compile or link of P, `fortress run P` runs the older P, with no warning. Run P only after a compile that exits 0. If there is no older P, the run prints "Could not load P".
+- Run P only after a compile that exits 0, since a failed one leaves an older P in place (`build-and-caches.md`, "Before you believe a result"). If there is no older P, the run prints "Could not load P".
+- microGPT on this path: `mg-compiled.sh` (`interpreter.md`, "The model program").
 - Extracting a jar of `bytecode_cache/` with plain `unzip` fails: its class names are too long for file names. List the jar's entries with `unzip -Z1 <jar>`, and read one class with `javap -cp <jar> '<class>'`.
 - Each class's `SourceFile` attribute holds the base name of its source file, with no folder. A class holds no tree's path, and you can compare the classes of two trees' jars byte by byte.
 - To compare the jars of two folders, run `python3 -I explorations/coordinator/tools/byte-oracle/jarcmp.py DIR_A DIR_B`. It compares each jar, and each loose class file, with the one at the same path in the other folder, entry by entry. In a caches folder, it compares, by component, the jars that the links of `bytecode_cache/` lead to. It prints `same` or `DIFFER` for each jar, the differing classes under it, and a `TOTAL` line. It exits 1 if a jar differs or is in one folder only.
@@ -50,29 +54,20 @@ A small program compiles in about 5 s and runs in about 1 s.
 
 ## Before an edit
 
-**See the whole way of a feature before you edit one place of it.** A feature runs through the grammar, the checker, walk, the code generator and the prelude, and a fault often shows in another place than the one where it is.
+`records.md`, "The places of a feature", shows where a feature of the language runs, from its section of the specification to the code generator, and what comes before and after each phase.
 
-Two notes under `explorations/coordinator/map/` help you find where a fix belongs. They were written before most of the revival's work, so they show the places, and prove no state. A status or a line number in them can be stale. The ledger rows that a status cites hold the present status. A grep for the method's name gives the present line.
-
-- The feature table has a row for each language feature. This prints the row (`$T`: `SKILL.md`, "The record"). WORD names the feature, such as `spawn`, `coercion` or `typecase`. The row names the feature's section of the specification, its parser rule, checker class, walk site, code-generator site, prelude declaration and ledger rows.
-
-      $T 'map:spec-to-implementation.md#Feature by feature@WORD'
-
-- The phase map has a section for each phase, which says what runs before and after it on each path. This prints a section by its number: B.1 is the phase list, B.4 disambiguation, B.5 desugaring, B.6 type checking, B.7 overloading, B.10 the caches, B.11 the runtime and B.12 the natives.
-
-      $T 'map:modules-and-phases.md#B.5'
-
-- A `.test` file can pin a whole diagnostic with `compile_err_equals`, its `file:line:column` included. `grep -l 'TEXT' ProjectFortress/*tests/*.test`, with words of the diagnostic as TEXT, lists the files that pin it. A line that you add to or remove from a compiler test program moves the pinned spans below it.
+A `.test` file can pin a whole diagnostic with `compile_err_equals`, its `file:line:column` included. `grep -l 'TEXT' ProjectFortress/*tests/*.test`, with words of the diagnostic as TEXT, lists the files that pin it. A line that you add to or remove from a compiler test program moves the pinned spans below it.
 
 **An answer that is kept is given only to the same question.** The checker keeps some of its answers and gives them again. If the key of a kept answer lacks something that the answer reads, an argument or a state of the checker such as the context, the checker gets faster and accepts a wrong program, or chooses another declaration, and no message shows it. One key did not tell a folded quotient from a folded negative constant, and the program compiled and gave another value. So whenever an answer comes to read something more, look whether the key holds it. For the choice of a declaration for a call, that is `QuestionShape` in `scala_src/typechecker/KeptChoice.scala`, beside `DeclarationChoice.scala`, which makes the choice. A program that holds two calls that differ only in the new thing shows whether it does.
 
-## What the two paths share
+## What each path has of its own
 
 After the phases, each path has its own code for these:
 
 - Values: walk's `interpreter/evaluator/values/` (`FInt`, `FFloat`), and the compiled `compiler/runtimeValues/` (`FZZ32`, `FRR64`), payload classes, which hold the JVM value, as `FRR64` holds a `double`. The classes of the number objects of both compiled libraries, the prelude and the one library, extend them, and under the one library so do those of `Boolean`, `Char` and `FlatString`.
 - Number natives: walk's glue classes, in `interpreter/glue/prim/` (`ZZ32.java`, `ZZ64.java`).
-- Dispatch: walk searches at run time, in `OverloadedFunction`. The compiled path calls a dispatch method that `OverloadSet` generates. That method chooses among the declarations that the calling component declares or imports: functions and functional methods, generic ones too (F-444). A compiled class extends the class of the first type in its `extends` clause. The code generator writes the methods of the later supertraits into it, so a method that only a later supertrait declares runs (F-372). If a later supertrait brings a more specific overload of an inherited name, the class gets a dispatch method for that name, which runs the more specific body, as walk does (F-490). But a call can run the less specific body, with no error, where an inherited overload of the name is one of these (ledger R-1464):
+- Dispatch: walk searches at run time, in `OverloadedFunction`. The compiled path calls a dispatch method that `OverloadSet` generates. That method chooses among the declarations that the calling component declares or imports: functions and functional methods, generic ones too (F-444).
+- Inherited methods, on the compiled path. A compiled class extends the class of the first type in its `extends` clause. The code generator writes the methods of the later supertraits into it, so a method that only a later supertrait declares runs (F-372). If a later supertrait brings a more specific overload of an inherited name, the class gets a dispatch method for that name, which runs the more specific body, as walk does (F-490). But a call can run the less specific body, with no error, where an inherited overload of the name is one of these (ledger R-1464):
   - an overload with static parameters of its own;
   - an operator whose name is an `opr` static parameter of its trait or object;
   - an overload whose parameter types, with the supertrait's static arguments put in, name a static parameter that the compiled type does not declare.
@@ -162,7 +157,7 @@ It also refuses these forms:
   - an object whose one value parameter is a pair dies in its constructor with `ClassCastException` (ledger R-1055). Add a second value parameter beside the pair, as `object Holder(n: ZZ32, var pr: (ZZ32, ZZ32))`;
   - a generic operator whose one parameter has its type parameter's type, applied to a pair, dies at the call with `NoSuchMethodError`, as `pr!!` for `opr (x: T)!![\T\] : T = x` and `pr = (1, 2)` (ledger R-1056). Write no such call in a compiled program.
 - Arguments and operands can run at once, also where one of them has an effect that the other reads. They fork, which is to run as such tasks, where two or more of them are calls, written `f(x)`, of the component's own functions that do work: whose body holds a `while` or `for` loop, a reduction, a comprehension, a recursion, or a call of another such function. A dotted method call and a call of another component's function do not count.
-- Where `FORTRESS_LOOP_CHUNK` is unset (`tests-writing.md`, "Names, comments, citations"), a compiled parallel `for` runs its bodies at once over at least 17 elements on the one library, and over 18, as `0#18`, on the compiler's prelude.
+- A parallel `for` over a short range runs its bodies one after another: `tests-writing.md`, "What runs in parallel", says from which length on they run at once.
 - An `atomic` block (`atomic do ... end`) or atomic expression (`atomic e`, as `atomic 1`), a `try` or a `label` block as a call's argument after the first, as `f(k, atomic do ... end)`, fails with a `VerifyError` at class load, unless the arguments fork (ledger R-322). So does a `try` as an operator's operand after the first (ledger R-526). Bind its value in a statement of its own.
 - The checker refuses as unreachable a `typecase` clause at a type that the selector's static type excludes. A number type is an object, so it excludes every trait that it does not extend, as a program's trait `Shape` for `x: ZZ32` (ledger R-1081). Walk accepts such a clause. Which of them is right is the row's open question: write no such clause.
 - On the compiled path, two `value` objects with a `var` field, built alike, are not strictly equivalent: `V(1) === V(1)` is `false` (ledger R-112).
@@ -184,15 +179,28 @@ It also refuses these forms:
   - A `where`-clause constraint on a function's or method's own static parameter counts as its bound (`OverloadingChecker.boundedStaticParameters`).
   - In a method of a self-typed trait `T`, `self` has the intersection type of `T[\X\]` and `X`. When the checker applies the overloading rules elsewhere, it has the type `T[\X\]`. So the library's generic `+` and `-` between an array and a number are valid beside `AdditiveGroup`'s own.
 
-  `interpreter.md`, "What walk checks", gives how both paths read exclusion over the whole tuple of parameter types (P-152). Both accept `tint[\T extends Red\](x: Box[\T\])` beside `tint[\U extends Blue\](x: Box[\U\])`, where `Red`, `Blue` and `Box` are objects. The pair is valid: `Bottom` is never a static argument (P-48), so `Box[\Bottom\]` lies in neither domain. The checker reads a static parameter whose bounds meet only at `Bottom` as having no instantiation (`compiler_tests/ExclusionExcludingBoundsBox.fss`). At a dotted call that several methods fit, where none is the most specific, the checker chooses the method that overrides the others. Where none does, it refuses the call: 'Ambiguous method invocation'.
-- The Return Type Rule: the checker refuses a pair of declarations that the rule accepts: a generic declaration beside one without static parameters whose domain is a tuple of object types, as `ident[\T\](x: T): T` beside `ident(x: (Circle, Circle)): (Circle, Circle)`, `Circle` an object (ledger R-1048). Walk loads and runs the pair. The checker also applies the rule where a type or an object expression redeclares an inherited getter or dotted method at the same parameter types: the redeclared return type must be a subtype of the inherited one, or the checker reports '... should be a subtype of the ...'. Walk does not check such a pair (ledger R-1305). In an object expression, test the rule with a `typecheck` test, as `compiler_tests/XXXObjectExpressionGetterReturnType.test` does.
+  `interpreter.md`, "What walk checks", gives how both paths read exclusion over the whole tuple of parameter types (P-152).
+
+  Both paths accept `tint[\T extends Red\](x: Box[\T\])` beside `tint[\U extends Blue\](x: Box[\U\])`, where `Red`, `Blue` and `Box` are objects. The pair is valid: `Bottom` is never a static argument (P-48), so `Box[\Bottom\]` lies in neither domain. The checker reads a static parameter whose bounds meet only at `Bottom` as having no instantiation (`compiler_tests/ExclusionExcludingBoundsBox.fss`).
+- 'Ambiguous method invocation': the checker refuses a dotted call that several methods fit, where none is the most specific and none overrides the others. If one overrides the others, it chooses that one.
+- The Return Type Rule at a tuple of objects: the checker refuses `ident[\T\](x: T): T` beside `ident(x: (Circle, Circle)): (Circle, Circle)`, `Circle` an object, though the rule accepts the pair (ledger R-1048). So it does with each generic declaration beside one without static parameters whose domain is a tuple of object types. Walk loads and runs the pair.
+- '... should be a subtype of the ...': the checker also applies the Return Type Rule where a type or an object expression redeclares an inherited getter or dotted method at the same parameter types. The redeclared return type must be a subtype of the inherited one. Walk does not check such a pair (ledger R-1305). In an object expression, test the rule with a `typecheck` test, as `compiler_tests/XXXObjectExpressionGetterReturnType.test` does.
 - A method call through a type variable whose bound is another type variable: the checker refuses `x.n()` with `x: F` in `chained[\H extends Gen, F extends H\]`, where the trait `Gen` declares `n()`: 'No such method F.n.'. Walk runs the call (ledger R-1093). Write `F extends Gen` in place of `F extends H`.
 - Inheritance: a trait can declare a generic self-typed trait's method again at the same parameter types. An object can inherit the method along two lines, one through the redeclaring trait. Walk and the compiled path then both run that trait's declaration (`compiler_tests/TraitMethodDiamondRedeclaredGenericCompiled.fss`). The checker refuses a cover of an inherited abstract method by several bodies where the abstract or a covering method has static parameters (ledger R-725).
-- A `where` clause's constraint: the checker checks a function's or functional method's constraint on its own static parameters at the call (P-151). At a dotted call, a candidate is not applicable where the receiver's static argument breaks the method's constraint. A trait's or object's own constraint is checked where its type is used, also at a constructor call. Only the checker checks its constraints of the form `T extends SomeTrait`. The compiled code does not. A `where`-clause variable is a static parameter of the function's arrow type, inferred at the call. The checker does not yet check these, and no ledger row holds the first two:
+- A `where` clause's constraint. The checker checks it in these places:
+  - of a function or functional method, on its own static parameters: at the call (P-151);
+  - of a method, at a dotted call: a candidate is not applicable where the receiver's static argument breaks the method's constraint;
+  - of a trait or object: where its type is used, also at a constructor call. Only the checker checks its constraints of the form `T extends SomeTrait`. The compiled code does not.
+
+  A `where`-clause variable is a static parameter of the function's arrow type, inferred at the call. The checker does not yet check these, and no ledger row holds the first two:
   - at a dotted call, a constraint whose bound names the method's own static parameters or a `where`-clause variable;
   - at a type's use, a constraint whose bound names a `where`-clause variable;
   - at a call of a generic functional method, a static argument against a bound that names its type's static parameter (ledger R-1465). The checker accepts `pick[\String\](b, "s")` for `pick[\U extends T\](self, u: U)` of `object Bx[\T extends Object\]` and `b: Bx[\ZZ32\]`.
-- Inference: a type parameter that a call does not fix takes the intersection of its upper bounds, narrowed by the expected type (P-48). If the enclosing call fails as written, the checker types a call written as its argument again, against each declaration's parameter type (P-51). So `takesBox64(mk())` compiles for `mk[\T\](): BoxT[\T\]`. An overloaded function can be passed at a parameter whose arrow type names a static parameter, as `app2[\T, U\](f: T -> U)`. For `hh(x: ZZ32): ZZ32` beside `hh(x: String): ZZ32`, `app2(hh)` fits at two instances. The checker refuses such a call, and this refusal is the rule (P-181): '... fits the call's arguments at more than one instance, ...'. Walk does not check it. Write the static arguments, as `app2[\String, ZZ32\](hh)`, or give the call an expected type that fixes them. A function expression's untyped parameter takes its type from an expected arrow type. A function expression applied directly to an argument, as `(fn x => x + 1)(3)`, gives its parameter the argument's type.
+- Inference:
+  - A type parameter that a call does not fix takes the intersection of its upper bounds, narrowed by the expected type (P-48).
+  - `takesBox64(mk())` compiles for `mk[\T\](): BoxT[\T\]`: if the enclosing call fails as written, the checker types a call written as its argument again, against each declaration's parameter type (P-51).
+  - '... fits the call's arguments at more than one instance, ...': an overloaded function can be passed at a parameter whose arrow type names a static parameter, as `app2[\T, U\](f: T -> U)`. For `hh(x: ZZ32): ZZ32` beside `hh(x: String): ZZ32`, `app2(hh)` fits at two instances. The checker refuses such a call, and this refusal is the rule (P-181). Walk does not check it. Write the static arguments, as `app2[\String, ZZ32\](hh)`, or give the call an expected type that fixes them.
+  - A function expression's untyped parameter takes its type from an expected arrow type. A function expression applied directly to an argument, as `(fn x => x + 1)(3)`, gives its parameter the argument's type.
 - A reduction without its static argument, whose bound names its parameter, such as `SUM`: the checker reports a type error in its body as the big operator's refusal, 'is not applicable to an argument of type ()' (ledger R-1015). Write the static argument to read the body's error.
 - Imports: `import A.{...}`, with three dots typed as they stand here, is an on-demand import. It imports every name of `A`. The overloading check also reads `A`'s declarations of a name that the component imports by name from another api. The checker then refuses with 'There are multiple declarations of pick' (ledger R-813) in these cases:
   - `import A.{...}` beside `import B.{ pick }`, where both apis declare `pick(x: P)`. Leave the name out of the on-demand import, as `import A.{...} except { pick }`.
@@ -207,8 +215,15 @@ It also refuses these forms:
   - the declaration's own `where`, `excludes` and `comprises` clauses.
 
   The checker lets a member that it checked under the condition be called where the condition fails (ledger R-773).
-- A `comprises` clause that lists a type at a `where`-clause variable, as `NatParam comprises { N[\n\] } where [\ nat n \]` or `AnyList comprises List[\E\] where [\E\]`: at a call, the checker gives the variable a fresh size or type, equal only to itself. Two values passed in one call get two. A fresh type is bounded by the binding and by the clause's constraints. The variable is in scope in the trait, except in its `extends` and `excludes` clauses. The checker gives no fresh type where it meets the trait as a supertype of another type. `reflect` in `NatReflect.fsi` makes a `NatParam` from a `ZZ32` known only at run time. Passed where `N[\n\]` is expected, it binds `n` at the call. Departures: a fresh type also under a function type's result (ledger R-751), none for an extender that the clause does not list (ledger R-752), and a crash at a call, from outside the trait, of a member whose type names the variable (ledger R-756).
-- Sizes: the checker compares sizes by their written form (P-55). It checks a size against its kind, and the runtime carries each size as a descriptor. A static parameter is not known to differ from a numeral, so in `typecase N[\b0\] of N[\0\] => ...` the arm is reachable. The checker checks a size condition or equation at a type's use, a coercion, a call and a function used as a value. A constructor call counts as its type's use. At a call, it checks the condition whether the static arguments are inferred or written: it refuses `g[\1\]()` for `g[\nat n\](): ZZ32 where { n > 1 }`, 'is not applicable: its where clause requires 1 > 1.', and also `g[\1\]` passed as an argument.
+- A `comprises` clause that lists a type at a `where`-clause variable, as `NatParam comprises { N[\n\] } where [\ nat n \]` or `AnyList comprises List[\E\] where [\E\]`: at a call, the checker gives the variable a fresh size or type, equal only to itself.
+  - Two values passed in one call get two. A fresh type is bounded by the binding and by the clause's constraints.
+  - The variable is in scope in the trait, except in its `extends` and `excludes` clauses.
+  - The checker gives no fresh type where it meets the trait as a supertype of another type.
+  - `reflect` in `NatReflect.fsi` makes a `NatParam` from a `ZZ32` known only at run time. Passed where `N[\n\]` is expected, it binds `n` at the call.
+  - Departures: a fresh type also under a function type's result (ledger R-751), none for an extender that the clause does not list (ledger R-752), and a crash at a call, from outside the trait, of a member whose type names the variable (ledger R-756).
+- Sizes: the checker compares sizes by their written form (P-55). It checks a size against its kind, and the runtime carries each size as a descriptor. A static parameter is not known to differ from a numeral, so in `typecase N[\b0\] of N[\0\] => ...` the arm is reachable.
+
+  The checker checks a size condition or equation at a type's use, a coercion, a call and a function used as a value. A constructor call counts as its type's use. At a call, it checks the condition whether the static arguments are inferred or written: it refuses `g[\1\]()` for `g[\nat n\](): ZZ32 where { n > 1 }`, 'is not applicable: its where clause requires 1 > 1.', and also `g[\1\]` passed as an argument.
 
   A condition stays open on sizes that are not numerals, such as the static parameters of the code around the call:
 
@@ -239,7 +254,7 @@ It also refuses these forms:
 
 `import java com.sun.fortress.nativeHelpers.{...}` in a `.fss` file binds static Java methods over plain Java values.
 
-A body `builtinPrimitive("com.sun.fortress.nativeHelpers.Class.method")` binds one such method too. Such a public static method of a class under `nativeHelpers/` is a helper, and both paths run it. In a compile, at the parse, the compiled path, and not walk, rewrites the body as a call of the method through a generated `import java`, with `self` first in a trait or object (`compiler/BuiltinPrimitiveRewriter.java`). The checker then checks the declaration against the method's Java signature. It reads `int` as `ZZ32`, `long` as `ZZ64`, `float` as `RR32`, `double` as `RR64`, `boolean` as `Boolean`, `BigInteger` as `ZZ` and `Object` as `Any` (`NamingCzar.fortressTypeForForeignJavaType`). It reads the Java type `String` as `JavaString` against the prelude, and as `String` against the one library. The compile stops in these cases:
+A body `builtinPrimitive("com.sun.fortress.nativeHelpers.Class.method")` binds one such method too, a helper. In a compile, at the parse, the compiled path, and not walk, rewrites the body as a call of the method through a generated `import java`, with `self` first in a trait or object (`compiler/BuiltinPrimitiveRewriter.java`). The checker then checks the declaration against the method's Java signature. It reads `int` as `ZZ32`, `long` as `ZZ64`, `float` as `RR32`, `double` as `RR64`, `boolean` as `Boolean`, `BigInteger` as `ZZ` and `Object` as `Any` (`NamingCzar.fortressTypeForForeignJavaType`). It reads the Java type `String` as `JavaString` against the prelude, and as `String` against the one library. The compile stops in these cases:
 
 - If the string is in that package but names no public static method: 'builtinPrimitive names no static helper: …'.
 - If the string names a glue class or anything else outside that package: 'Variable builtinPrimitive is not defined.'
@@ -294,20 +309,18 @@ So give each method of a helper class a signature that maps to Fortress, or make
 
   Each side compiles its own tree's sources, with that tree as `FORTRESS_HOME`. A component of the library reads its api from `FORTRESS_HOME`, so with another tree there, its jar differs although nothing changed. The script sets each side's `FORTRESS_HOME` and empty caches itself.
 
-  Run `explorations/coordinator/tools/byte-oracle/oracle.sh <base build> <your tree> <your tree>/tmp/oracle` in the background (`session.md`). It takes about 15 to 35 minutes. Its exit code gives the result:
+  Run `explorations/coordinator/tools/byte-oracle/oracle.sh <base build> <your tree> <your tree>/tmp/oracle` detached (`session.md`, "Long commands"). It takes about 15 to 35 minutes. Its exit code gives the result:
 
   - 0: no class differs. Its `TOTAL` line is the line to cite.
   - 1: a class differs. The `DIFFER` lines name the jars, and the `differs:` lines under them name the classes. `javap -c` shows the code of a class, on each side.
   - 2: an argument is wrong, a step failed, or the negative control failed. In the negative control, the script reads some of your jars with one bit flipped in memory, and checks that the comparison finds each flip. The jars on disk do not change. The message, the step's log under `tmp/oracle/base/` or `tmp/oracle/head/`, or `tmp/oracle/negative-control.txt` says what happened. If the negative control failed, the run shows nothing about your change, and your report says that there is no result.
 - A change of the code generator, the class loader or the library can leave calls that the JVM refuses at run time. `link-check.sh` finds them. Fill the caches folder first with `library-build.sh` (`build-and-caches.md`), then run `explorations/coordinator/tools/link-check/link-check.sh <caches folder>` in the built tree. It takes about 10 s and reads every class of the folder's jars, called or not. It lists each call of a method or class that does not exist, and each method that the verifier refuses. It also lists each class that has no body for a method that it must have. `new: none` means that the ledger already holds each finding. `tests-writing.md` says how a new finding that you do not fix is recorded. The script's `README.md` explains the report.
 
-## The checker's time
+## The count stage
 
-This section is for a change of the checker: its Scala under `scala_src/`, or `ProjectFortress/astgen/Fortress.ast` and the generators under `ProjectFortress/src/com/sun/fortress/astgen/`, from which the build generates the checker's syntax tree and `Walker`.
+The count stage shows what the checker says of the interpreter's library, after an edit of either.
 
-**Correct first, and then fast, in the same task (P-148).** The checker may become slower when it learns something new. But new checks have made it slower many times over, until the gate ran past its limit and nothing could land. Each time, one more pass made it faster than before. That pass belongs to your task, after every change of the checker. Commit the correct change by itself first, so that the pass has something to be compared with, and can be dropped. Then time the base and the change, one after the other: a time holds only for its machine and its boot, so an older one in your brief does not do. The pass begins with a profile, which shows where the time goes. If it shows nothing to gain, you are done.
-
-The count stage takes `<out-file> <scratch>` and about 80 to 240 seconds. It takes longer under load: 500 to 760 seconds while the gate's suites run on the same machine. So start it detached (`session.md`). It writes a table to the out-file: the errors of each api, the total, the number of places with errors, and the first crash. It keeps the checker's whole output in `<scratch>/run.txt`, and its caches in `<scratch>`, so a run from the base build leaves the base build as it was. A second run in one `<scratch>` checks only what changed. Its table is whole. For its time or its `run.txt`, and for a profiled or instrumented run, name a new `<scratch>`.
+`explorations/coordinator/tools/checker-count/run.sh <out-file> <scratch>` takes about 80 to 240 seconds. It takes longer under load: 500 to 760 seconds while the gate's suites run on the same machine. So start it detached (`session.md`, "Long commands"). It writes a table to the out-file: the errors of each api, the total, the number of places with errors, and the first crash. It keeps the checker's whole output in `<scratch>/run.txt`, and its caches in `<scratch>`, so a run from the base build leaves the base build as it was. A second run in one `<scratch>` checks only what changed. Its table is whole. For its time or its `run.txt`, and for a profiled or instrumented run, name a new `<scratch>`.
 
 The checker checks every api first, and the component only if no api has an error. In each api or component, it stops at the first of its stages that finds errors, with one exception. In a component, where every error of the first stage below is an 'Ambiguous call' among the component's own declarations, the overloading check still runs. If it refuses the set of declarations, its refusal is reported in place of those errors. The stages run in this order (`compiler/StaticChecker.java`, `checkCompilationUnit`):
 
@@ -324,6 +337,12 @@ The table's rows tell a clean run from a run that the checker did not finish:
 - `#crash`: the first crash of the overloading check that the run survived, or `none`.
 
 If the run printed no error total and was not clean, the script writes no table and exits 1.
+
+## The checker's time
+
+This section is for a change of the checker: its Scala under `scala_src/`, or `ProjectFortress/astgen/Fortress.ast` and the generators under `ProjectFortress/src/com/sun/fortress/astgen/`, from which the build generates the checker's syntax tree and `Walker`. The time is that of the count stage.
+
+**Correct first, and then fast, in the same task (P-148).** The checker may become slower when it learns something new. But new checks have made it slower many times over, until the gate ran past its limit and nothing could land. Each time, one more pass made it faster than before. That pass belongs to your task, after every change of the checker. Commit the correct change by itself first, so that the pass has something to be compared with, and can be dropped. Then time the base and the change, one after the other: a time holds only for its machine and its boot, so an older one in your brief does not do. The pass begins with a profile, which shows where the time goes. If it shows nothing to gain, you are done.
 
 **What the change did to the checker's results stands in your report.** Compare the two tables with `diff`, and the two `run.txt` files after you replace each run's own tree path with one word, such as `TREE`. From `base` to `change`, the difference is what your change is for, and nothing beside it: a new error in the interpreter's library is a step back from the switch-over. From `change` to `pass`, there is none. An order in the output, such as the apis' checks, does not vary from run to run, since a node's hash starts from its class name. So an order that moved comes from your change too: keep the old one, or report it.
 

@@ -39,7 +39,7 @@ To change a script that is running, write the new text to another file, and `mv`
 
 ## Beside a batch
 
-A batch is a run of other agents that build and test at the same time. Your brief says if you run beside one.
+Your brief says if you run beside a climb batch, whose agents build and test at the same time as you.
 
 The batch goes first, because others wait for it. The machine has four processors and no swap, so a second run can slow a suite of the batch, or make the kernel kill it. This line gives way to it. It stands between the setup lines and a command that starts a build, a suite, a stage of the gate or a Fortress program:
 

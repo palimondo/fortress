@@ -2,13 +2,13 @@
 
 ## What every report holds
 
-**The report is a file in the tree, and your final message is its short form.** The message reaches only the one who sent you. The file is what everybody after that reads, and it is safe once it is pushed. Your brief says where it goes. If it names no place, choose one under `explorations/`, beside the work that it belongs to, and name it in your message.
+**The report is a file in the tree, and your final message is its short form.** The message reaches only the one who sent you. The file is what everybody after that reads, and it is safe once it is pushed. Your brief says where it goes. If it names no place, choose one under `explorations/`, beside the work that it belongs to. Your message names the file, the branch and the commit, so that your work is found.
 
 Write a `.md` file whose name starts with REPORT, SUMMARY, FINDINGS or ANALYSIS, in any letter case, with Bash: `cat > <file> <<'EOF'`, whose quoted delimiter keeps backticks and `$` as written. The Write tool refuses such a file for a subagent, and Claude Code can also tell you in words to write none. Both are limits of the tool, and the curator wants the report written. If Bash fails or is refused too, the whole report goes in your final message, which says that the file is not written.
 
 A finding is something that your work learned about the tree or the language, and that the record does not hold yet. Examples: a defect, a behaviour that departs from the specification or from a decision of the curator, a measurement. What you did along the way is not a finding, for example the files that you read or edited.
 
-A fact is a finding that is true of the language or of the original tree, a measurement of them included, and on which later work builds. A defect also gets its ledger row, and a fact about it may cite the row.
+A fact is a finding that is true of the language or of the original tree, a measurement of them included, and on which later work builds. `tests-writing.md`, "How a defect is recorded", says how a defect is recorded. If it has a ledger row, a fact about it may cite the row.
 
 A point to report is a kind of change or finding that the curator wants to review. Your brief names its points to report. Examples: a changed line of a test that the team wrote, a checker edit inside a change to the library, a changed line of the model program.
 
@@ -33,7 +33,7 @@ A brief says what to do at each of its points. For example, a brief can say that
 
 ## Timings and citations
 
-**A time holds for one machine and one boot.** The same stage once took 90 s on one host and 131 s on another with the same CPU model. So only a pair of timings taken in one run, the old code and then the new, measures a difference. More care than that is not needed, because what is looked for here is a slowdown of several times.
+**A time holds for one machine and one boot.** The same stage once took 90 s on one host and 131 s on another with the same CPU model. So only a pair of timings taken in one run, the old code and then the new, measures a difference. In the checker (P-148) and in walk (P-30), only a slowdown of several times is looked for, and one pair shows it. A smaller difference needs a measurement whose design makes it robust. A quiet machine or a long run does not do that (P-206).
 
 - A timing names its machine: `nproc`, the CPU by the `model name`, `cpu family`, `model` and `cpu MHz` lines of `/proc/cpuinfo`, the boot time (`uptime -s`), the load at start, the JDK, `FORTRESS_THREADS`. Two timings that do not name the same CPU lines and boot time are not comparable.
 - A result is quoted in the two to five lines of output that carry it, with the command. A file under `tmp/` is no source, since nobody else has it.
@@ -80,7 +80,8 @@ Each of these moments has its query, which takes seconds:
 - Before you choose among ways to do something: `$T 'positions:WORDS OF A TITLE'` prints one of the curator's decisions. If several titles hold the words, it names them.
 - Before you look into a behaviour of the tree: `$T 'WORDS OF A TITLE'` prints each FACTS entry whose bold title holds them, and `$T 'section:HEADING'` every entry of a FACTS section. `$T 'titles:HEADING'` prints only the titles of a section, and `grep '^##' explorations/coordinator/FACTS.md` the sections.
 - Before you look into a defect or a strange message: `$T 'ledger-find:WORDS'` prints one line for each ledger row that holds every word.
-- Before you edit a file of the original tree: `python3 explorations/coordinator/tools/ledger.py find --cites FILE` lists the ledger rows that cite the file. Read those that your edit can change. In a climb batch (`tests-running.md`), your change also mends the open ones that need no decision, or your report says why one stays (P-180).
+- Before you edit a file of the original tree: `python3 explorations/coordinator/tools/ledger.py find --cites FILE` lists the ledger rows that cite the file. Read those that your edit can change. In a climb batch, your change also mends the open ones that need no decision, or your report says why one stays (P-180).
+- Before you look for the place of a fix, or add a feature: the two queries of "The places of a feature" (below).
 - Before you write that something is new or missing: ask all of them. That is `ledger-find:`, `$T 'index:WORDS'` for the notes, and a search of the entries' text, since the title queries do not see it: `grep -n -i -o '.\{0,100\}WORD.\{0,100\}' explorations/coordinator/{FACTS,POSITIONS}.md`.
 
 Open the report that an entry names when the entry is not enough. The tool has more queries:
@@ -91,6 +92,20 @@ Open the report that an entry names when the entry is not enough. The tool has m
 - `$T --check QUERY ...` prints only where each query matches and its size. It is for a query whose size you do not know. `--part N` prints part N of a long output, and `--help` gives the rest.
 
 A word of a query that ends in `*` matches the start of a word. Any other word matches a whole word. A number always matches whole: `F-87` does not match `F-878`.
+
+### The places of a feature
+
+**See the whole way of a feature before you edit one place of it.** A feature runs through the grammar, the checker, walk, the code generator and the compiler's prelude, and a fault often shows in another place than the one where it is.
+
+Two notes under `explorations/coordinator/map/` help you find where a fix belongs. They were written before most of the revival's work, so they show the places, and prove no state. A status or a line number in them can be stale. The ledger rows that a status cites hold the present status. A grep for the method's name gives the present line.
+
+- The feature table has a row for each language feature. This prints the row. WORD names the feature, such as `spawn`, `coercion` or `typecase`. The row names the feature's section of the specification, its parser rule, checker class, walk site, code-generator site, declaration in the compiler's prelude, and ledger rows.
+
+      $T 'map:spec-to-implementation.md#Feature by feature@WORD'
+
+- The phase map has a section for each phase, which says what runs before and after it on each path. This prints a section by its number: B.1 is the phase list, B.4 disambiguation, B.5 desugaring, B.6 type checking, B.7 overloading, B.10 the caches, B.11 the runtime and B.12 the natives.
+
+      $T 'map:modules-and-phases.md#B.5'
 
 ## Writing to the record
 
@@ -119,7 +134,7 @@ Write the gap ledger only with `ledger.py`, which checks each line that it write
 
     L="python3 explorations/coordinator/tools/ledger.py"
 
-A row, in the ledger or in a report, is only for a gap that a run shows: a test, a probe or a command that your work ran, or whose output your brief cites. A command whose output shows the gap counts, also where no program can observe it (`tests-writing.md`, "How a defect is recorded"). So a gap that you know only from reading gets its reproducer first. Often ten lines settle it. If you cannot write one, the gap stands in the report under "Defects", and has no row.
+A row, in the ledger or in a report, is only for a gap that a run shows: a test or a command that your work ran, or whose output your brief cites. A command whose output shows the gap counts, also where no program can observe it (`tests-writing.md`, "How a defect is recorded"). So a gap that you know only from reading gets its reproducer first. Often ten lines settle it. If you cannot write one, the gap stands in the report under "Defects", and has no row.
 
 A draft row is a row that a report holds and the ledger does not. Before you add one, run its reproducer on your tree as it stands, if the report does not show such a run. What you see decides whether the row is added, narrowed or dropped. One draft was filed as an open defect an hour and a half after its repair.
 

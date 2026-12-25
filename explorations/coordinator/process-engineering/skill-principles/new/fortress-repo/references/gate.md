@@ -26,16 +26,16 @@ If it asks, commit your tree, then check whether the newest gate still holds: a 
 
 ## The steps
 
-Run these steps from the tree's root. Keep the logs of steps 2 to 4 in `tmp/gate/`, as `compileAll.txt`, `library.txt`, `beside.txt`, `testFast.txt`, `testSystem.txt` and `testSpecData.txt`.
+Run these steps from the tree's root, with each command that takes more than a minute or two detached (`session.md`, "Long commands"). Keep the logs of steps 2 to 4 in `tmp/gate/`, as `compileAll.txt`, `library.txt`, `beside.txt`, `testFast.txt`, `testSystem.txt` and `testSpecData.txt`.
 
-1. Read the Avail column of `df -h /`. If it shows less than 1 GB, delete `ProjectFortress/test-tmp`, `ProjectFortress/test-caches`, and each `/tmp/fortress*rats` that no live run uses, since a run whose folder goes breaks. Then read it again. If it still shows less than 500 MB, stop and report.
+1. Read the Avail column of `df -h /`. If it shows less than 1 GB, delete `ProjectFortress/test-tmp`, `ProjectFortress/test-caches` and the tree's `tmp/fortress*rats`, when no run of this tree is live, since a run whose folder goes breaks. Then read it again. What else can go: the `cloud-container` skill. If it still shows less than 500 MB, stop and report.
 2. Run `rm -rf ProjectFortress/TEST-RESULTS tmp/gate && mkdir -p tmp/gate/out`, then `ant compileAll`, then `explorations/coordinator/tools/library-build.sh`. The last makes both libraries, and compiles only what changed. Before anything else compiles into the tree's caches, make the copies that later steps use:
 
        P=tmp/gate/suite-compiled/prelude/root ; mkdir -p $P
        cp -a default_repository/caches $P/ladder-caches ; cp -a $P/ladder-caches $P/pristine
        cp -a default_repository/caches-one tmp/gate/onelib-jars
 
-3. Start `explorations/coordinator/tools/gate-beside.sh tmp/gate tmp/gate/out <label> [demos]`, detached (`session.md`, "Long commands"). `<label>` is any word that marks the run. Beside the steps after it, it runs these jobs, one at a time:
+3. Start `explorations/coordinator/tools/gate-beside.sh tmp/gate tmp/gate/out <label> [demos]`, detached. `<label>` is any word that marks the run. Beside the steps after it, it runs these jobs, one at a time:
    - the distance stage and the count stage (`compiler.md`);
    - both libraries, compiled once more from nothing and compared with step 2's, class file by class file;
    - the three quick checks of microGPT, on the compiled path;
@@ -48,9 +48,9 @@ Run these steps from the tree's root. Keep the logs of steps 2 to 4 in `tmp/gate
        gate_compare "$(last_landed_summary)" tmp/gate/out/summary.txt
 
    Each line that the comparison prints is red, except a `COUNT SUMMED` line. For that line, check that each changed count comes from a test that your change moved, added or deleted.
-6. The atomic runs: run `explorations/coordinator/tools/atomic-runs.sh tmp/gate/out/summary.txt`, detached. It runs programs that test `atomic` blocks at four threads, and adds a line for each run. They need the library's jars in the tree's caches (`build-and-caches.md`). Every line that is not PASS is red. Outside a gate, name a file under your `tmp/`.
+6. The atomic runs: run `explorations/coordinator/tools/atomic-runs.sh tmp/gate/out/summary.txt`. It runs programs that test `atomic` blocks at four threads, and adds a line for each run. They need the library's jars in the tree's caches (`build-and-caches.md`). Every line that is not PASS is red. Outside a gate, name a file under your `tmp/`.
 7. Run the interpreter's suite on the compiled path (below).
-8. When step 7 has ended, run `explorations/coordinator/tools/gate-beside.sh full tmp/gate`. It starts no job. It raises what is left of step 3 from the lowest share of the processors, which spared the suites, to the usual share. When `tmp/gate/beside.txt` has its `EXIT=` line, add step 3's results to the summary. `explorations/coordinator/batch-roles/gate.md`, step 8, says which lines go in and which are red. There, `$L` is `tmp/gate`, `$O` is `tmp/gate/out` and `$T` is `explorations/coordinator/tools`.
+8. When step 7 has ended, run `explorations/coordinator/tools/gate-beside.sh full tmp/gate`. It starts no job. It raises what is left of step 3 from the lowest share of the processors, which spared the suites, to the usual share. When `tmp/gate/beside.txt` has its `EXIT=` line, add step 3's results to the summary. `explorations/coordinator/batch-roles/gate.md`, step 8, says which lines go in and which are red. That file has short names of its own: its `$L` stands for `tmp/gate`, its `$O` for `tmp/gate/out`, and its `$T` for `explorations/coordinator/tools`.
 
 ## The suite on the compiled path
 
@@ -58,7 +58,7 @@ Step 7 runs, on the compiled path, the programs of the interpreter's suite (`Pro
 
 The step also tries, under both libraries, each unlisted program of `ProjectFortress/tests/` whose `.fss` or `.test` file changed since the base. A tried program that passes joins the list; one that fails is only counted. A listed program leaves the list if its `.fss` file is gone, or if it fails and your brief declares that it leaves.
 
-Run it from the tree's root, in the background, with its log in `tmp/gate/suite-compiled.txt` (`session.md`, "Long commands"). It takes about 15 minutes. For each library, one JVM compiles all the programs, one after another, with 120 s for each. Then the programs run two at a time, each in a JVM of its own. A program whose compile gives something else there than alone shows a defect of the compiler, to be recorded, and its FAIL line stays red. `<base>` is your base. After the four arguments, name each program that your brief declares leaving the list:
+Run it from the tree's root, detached, with its log in `tmp/gate/suite-compiled.txt`. It takes about 15 minutes. For each library, one JVM compiles all the programs, one after another, with 120 s for each. Then the programs run two at a time, each in a JVM of its own. A program whose compile gives something else there than alone shows a defect of the compiler, to be recorded, and its FAIL line stays red. `<base>` is your base. After the four arguments, name each program that your brief declares leaving the list:
 
     explorations/coordinator/tools/suite-compiled/run.sh explorations/compile-ladder/gate/suite-compiled.tsv \
         <base> tmp/gate/suite-compiled tmp/gate/out/suite-compiled [tests/X.fss ...]

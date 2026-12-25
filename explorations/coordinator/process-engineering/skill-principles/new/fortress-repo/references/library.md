@@ -2,7 +2,7 @@
 
 The library is `Library/` and `ProjectFortress/LibraryBuiltin/`, without the compiler's own files there:
 
-- In `Library/`: the interpreter's prelude, `FortressLibrary.fss` and `.fsi`, and its other components. The compiler's `CompilerLibrary`, `CompilerAlgebra` and `CompilerSystem` are not part of it. `FortressAst.fss` and `.fsi` are generated from `ProjectFortress/astgen/Fortress.ast`: edit that file, never these two.
+- In `Library/`: `FortressLibrary.fss` and `.fsi`, the component that every program imports without naming it, and other components. The compiler's `CompilerLibrary`, `CompilerAlgebra` and `CompilerSystem` are not part of it. `FortressAst.fss` and `.fsi` are generated from `ProjectFortress/astgen/Fortress.ast`: edit that file, never these two.
 - In `ProjectFortress/LibraryBuiltin/`: `FortressBuiltin`, `NativeArray` and the rest. The compiler's `CompilerBuiltin` is not part of it.
 - `LibraryBuiltin/AnyType`, the top type, belongs to both libraries. After an edit to it, also take the compiled path's step (`build-and-caches.md`, "After an edit").
 - `Library/incomplete/` is not on the source path (`default_repository/configuration`), so no program can import what it declares. Nothing that the suites or the model program run imports `Library/GeneratorLibrary.fss` either. Both look alive in a search, but they show what the team meant to do, and not what works.
@@ -51,7 +51,7 @@ The library's practice says how the library is extended. It does not choose betw
 **This library is to serve both paths, and walk sees little of what the checker refuses.** So an edit that runs well under walk is only half tried. The run of the compiled checker belongs to it:
 
 - For any of the fourteen components: `OneLibraryComponents.test`, through `junit.sh` (`tests-running.md`, "Compiled tests"). It compiles them, so it also fails on a declaration that the code generator refuses.
-- For the `FortressLibrary` component and the apis that it imports, also the count stage (`compiler.md`, "The checker's time"). For all fourteen, the distance stage, which the gate runs.
+- For the `FortressLibrary` component and the apis that it imports, also the count stage (`compiler.md`, "The count stage"). For all fourteen, the distance stage, which the gate runs.
 - For a component of a compiled program or test: `fortress compile`.
 - For another component of the one library: no step, until the switch-over.
 

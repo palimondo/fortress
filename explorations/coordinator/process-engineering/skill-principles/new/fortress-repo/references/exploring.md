@@ -7,7 +7,7 @@ For a while your task is to find what the sources say, to write it down, and to 
 - `records.md` has the queries of the record. INDEX has a query of its own (`index:WORDS`).
 - If two of the team's sources disagree, `revival-changes.md` can hold the construct. The look there comes before the search of the record.
 - A decision's POSITIONS entry, and the notes that it names, show which evidence the decision used.
-- These help in a search of the original tree: the feature table and the phase map (`compiler.md`, "Before an edit"), the map of design areas (below), the team's `\note{}` boxes (`specification.md`), and the history of a file (`records.md`, "The repository's history"). For a collection, begin in `ProjectFortress/BirdyLib/`: it holds the team's last word on `Map`, `Set`, `List` and `Pairs`, of 2012. Nothing builds or runs it.
+- These help in a search of the original tree: the feature table and the phase map (`records.md`, "The places of a feature"), the map of design areas (below), the team's `\note{}` boxes (`specification.md`), and the history of a file (`records.md`, "The repository's history"). For a collection, begin in `ProjectFortress/BirdyLib/`: it holds the team's last word on `Map`, `Set`, `List` and `Pairs`, of 2012. Nothing builds or runs it.
 - `tests-writing.md`, "How a defect is recorded", says how each defect that you found is recorded, whether you repair it or the question stays open. `records.md`, "Writing to the record", says how a finding that is not a defect, such as a fact about the original tree, is recorded.
 - If your brief keeps you out of the ledger, the row goes into your report. Write it in a file, in the form that `records.md` gives for a new row, and correct it until `python3 explorations/coordinator/tools/ledger.py check --rows FILE` names no broken rule but the `?` in the number cell.
 
@@ -40,7 +40,7 @@ Then open the sources that the row names. Among them are the `\note{}` boxes and
 
 **The work does not stop for a question, and no choice stays hidden.** What you choose can bind others: the specification, the library and the two paths have to agree in the end, and you see one of them. Choices made with such a local view were a great fault of the early runs. So the curator settles every conflict and every question about a decision of the curator. Any other choice is yours if it meets all four of these conditions:
 
-- It changes only one area.
+- It changes only one area: nobody who works in another has to follow it.
 - It changes no line of the model program.
 - It changes no decision of the curator.
 - It can be undone.

@@ -53,7 +53,7 @@ Write `ProjectFortress/tests/Name.fss`, whose component is `Name`.
 
 - Every `.fss` file there is gated, with no `.test` file needed.
 - It is green if it throws no exception, exits 0, and neither its standard output nor its standard error contains `fail` or `FAIL`. A longer word counts too: `failure` fails the test. Only a file whose name contains `QuickCheckTest` is exempt.
-- An api that it imports, and a helper component, go in `ProjectFortress/test_library/`. In `tests/`, a helper would run as a test.
+- An api that it imports, and the component that implements it, go in `ProjectFortress/test_library/`. In `tests/`, that component would run as a test.
 - The harness skips files whose names end in `Syntax.fss`, `DynamicSemantics.fss` or `Satisfiability.fss`, or contain `GenomeUtil`.
 
 ### A refusal at load
@@ -165,9 +165,9 @@ Two runs through the harness (`harness-one.sh`, `junit.sh` or `fortress junit`),
 
 ## Promoting an `XXX` test
 
-**A red `XXX` test says that a program which used to fail now runs. Ask first whether it should.** If the test asserts a correct refusal, as `compiler_tests/XXXNatRangeChecker.test` does, your change has lost it, and to rename the test would hide that. No ledger row of an unfixed defect names such a test. If it waited for your repair, it is your failing test. So look for it before the edit. Give it its plain name first, see it fail under that name, and then make the change. Nothing new has to be written.
+**A red `XXX` test says that a program which used to fail now runs. Ask first whether it should.** Read the test: its comment, its assertions and its keys show what it holds to be right. If it asserts that a wrong program is refused, as `compiler_tests/XXXNatRangeChecker.test` does, your change has lost the refusal, and to rename the test would hide that. A missing ledger row tells you nothing here, since a test that waits for a repair often has none ("How a defect is recorded"). If the test waited for your repair, it is your failing test. So look for it before the edit. Give it its plain name first, see it fail under that name, and then make the change. Nothing new has to be written.
 
-If your change fixes a defect that has a gated `XXX` test, the fix turns that test red. To find such a test, search the gap ledger (`records.md`): a row's reproducer names it. Also list the `XXX` files: `git ls-files 'ProjectFortress/*XXX*'`. To promote it is to make it a plain test:
+If your change fixes a defect that has a gated `XXX` test, the fix turns that test red. To find such a test, list the `XXX` files, `git ls-files 'ProjectFortress/*XXX*'`. Also search the gap ledger (`records.md`): the reproducer of a row names its test. To promote it is to make it a plain test:
 
 - The prefix goes: the test gets a plain name by its topic. Rename each file with `git mv` (`committing.md` gives the commit), or with `mv` if the file is not committed yet. Rename each `XXX` name inside: the `component` line, and in a compiled test the `tests=` lines and keys. Change a run-time pair as below.
 - On the base's code, the plain-named test fails.
@@ -178,17 +178,22 @@ A run-time pair keeps its three files, renamed without `XXX`. For example, `comp
 - `NameLink.test`: `tests=Name` and `link`.
 - `Name.test`, in place of `XXXName.test`: `tests=Name`, `link`, `run` and `run_out_contains=PASS`.
 
+## A test of the team's that turns red
+
+**A test of the team's goes on asking what the team wanted to know.** If your change turns one red, your change and their intent differ, so find out first which is right. The line may have to be written differently, where the language is stricter now. What it checks stays: the same value, and every assertion. Your report shows each such line before and after, or nobody notices that a check has grown weaker.
+
+## What runs in parallel
+
+**What runs in parallel is tried at four threads, and once at one.** That is for a change of what several tasks write or load at once, as a mutable variable, a field, an `atomic` block, library code that writes shared state, or the Java of tasks, transactions or the class loader. At four threads a race can show. At one it can't, but code that waits for a second thread hangs there. So a wrong answer at one thread too is no race. A test that fails only now and then has found something: either it lacks an `atomic`, or the tree has a defect. To run it at one thread only hides that (P-125).
+
+- `harness-one.sh`, `junit.sh` and the suites force four threads. For one thread, run the program directly with the prefix `FORTRESS_THREADS=1` (a compiled program: `compiler.md`, "Running"), and check its exit code and output.
+- The environment variable `FORTRESS_LOOP_CHUNK` sets the length up to which a parallel `for` over a range runs its bodies in index order. Where it is unset, the length is 16. So a test of parallelism needs a range of at least 17 elements. A program compiled against the compiler's prelude needs 18, as `0#18`.
+- If N tasks of a JUnit test must run at once on a pool of N threads, start one task in the pool. Let that task fork N - 1 of the N, and run the last one itself. If it forks all N, its join can block the thread that the last one needs. `ArrayStoreJUTest` shows the form.
+
 ## Names, comments, citations
 
 **A test is read by somebody whose change has just turned it red.** So the name gives the topic, one comment line says what is checked, and the message of an assertion is short. A reason that several assertions share stands once, above them. The record's numbers stay out, because they belong to the revival and the test to the language. A case that is asserted somewhere already is not written again. A new one goes beside its like, so that it can be found and changed in one place.
 
-**A test of the team's goes on asking what the team wanted to know.** If your change turns one red, your change and their intent differ, so find out first which is right. The line may have to be written differently, where the language is stricter now. What it checks stays: the same value, and every assertion. Your report shows each such line before and after, or nobody notices that a check has grown weaker.
-
-**What runs in parallel is tried at four threads, and once at one.** That is for a change of what several tasks write or load at once, as a mutable variable, a field, an `atomic` block, library code that writes shared state, or the Java of tasks, transactions or the class loader. At four threads a race can show. At one it can't, but code that waits for a second thread hangs there. So a wrong answer at one thread too is no race. A test that fails only now and then has found something: either it lacks an `atomic`, or the tree has a defect. To run it at one thread only hides that (P-125).
-
 - `git grep` for a case's name or value finds the test that already asserts cases of its kind. A case that fails today goes in an `XXX` test, since it would turn a plain test red.
 - The gate's step 7 (`gate.md`) also runs the walk tests of its list on the compiled path, each as a whole, and tries each new or changed file of `tests/` there. So a case that runs only under walk turns a listed test red: give it a file of its own, and say in your report that nothing asks the compiled path.
 - A citation of the specification in a test names the file and the section or entry, and no line: `opr-overview.tex, subsection "GCD, LCM, and CHOOSE Operators"`. In the library chapters, name the entry too: `basic-integers.tex, section "Integers", opr CHOOSE`.
-- `harness-one.sh`, `junit.sh` and the suites force four threads. For one thread, run the program directly with the prefix `FORTRESS_THREADS=1` (a compiled program: `compiler.md`, "Running"), and check its exit code and output.
-- The environment variable `FORTRESS_LOOP_CHUNK` sets the length up to which a parallel `for` over a range runs its bodies in index order. Where it is unset, the length is 16. A test of parallelism needs a range of at least 17 elements. On the compiler's prelude, it needs 18 (`compiler.md`, "Traps of the compiled path").
-- If N tasks of a JUnit test must run at once on a pool of N threads, start one task in the pool. Let that task fork N - 1 of the N, and run the last one itself. If it forks all N, its join can block the thread that the last one needs. `ArrayStoreJUTest` shows the form.

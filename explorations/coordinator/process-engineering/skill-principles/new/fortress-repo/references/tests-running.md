@@ -6,9 +6,6 @@
 **shard**
 : One of the four JVMs of `ant testSystem`. Shard i of n takes every n-th file of the sorted list, from index i.
 
-**climb batch**
-: Several changes, called rungs, that are built at the same time and merged. One gate checks them all. If your work is part of one, your brief names it.
-
 ## The two suites
 
 `ant testFast` runs its tests in five tracks, four at once, in about 13 to 32 minutes, depending on the machine:
@@ -55,7 +52,7 @@ Put a `-D` switch on the `java` line of a run by hand; the `java` line in `harne
 - `ant testNotPassing` runs the interpreter programs of `ProjectFortress/not_passing_yet/`, which are expected to fail. It fails if one of them passes.
 - No suite runs the team demos, the programs of `ProjectFortress/demos/`. Each of the 52 demos that `DemoTests` lists is kept reaching its end (P-79). The demo driver, `explorations/compile-ladder/rung-team-demos/run-demos.sh`, checks them. The test of the output in `ant testDemos` is weaker.
   - They are the programs with which the team showed its language, and nobody notices when one stops. They pin no value: a demo that reaches its end is well.
-  - They are run once for each tree that lands, if something changed that walk runs: walk, the parser, a phase that both paths run, the interpreter's library, or a class under `nativeHelpers/` that this library binds. Whoever runs the gate gives it `demos` (`gate.md`, step 3), and in a climb batch that one run is for every change. Outside a batch, and if you run no gate, run the driver yourself, once, after your last edit of code. Allow half an hour.
+  - They are run once for each tree that lands, if something changed that walk runs: walk, the parser, a phase that both paths run, the interpreter's library, or a class under `nativeHelpers/` that this library binds. Whoever runs the gate gives it `demos` (`gate.md`, step 3), and in a climb batch that one run is for every change. Whoever lands a tree without a gate runs the driver, once, after the last edit of code. Allow half an hour.
   - From the tree's root, after you set up the call, run `<driver> tmp/demos` detached (`session.md`, "Long commands"). It runs the 52 demos under walk, two to four at a time. To run single demos, give another folder and then their names: `<driver> tmp/some trips mg`. The folder gets each demo's output, `<demo>.txt`, and `summary.tsv`, one line for each demo.
   - The driver's last line of output, before the log's `EXIT=` line, must read 'demos: 52 run, 52 reached their end'. For single demos, both numbers are theirs. A demo reaches its end if it exits 0 and its output holds no "fail" in upper or lower case.
   - A demo that a change breaks is repaired in the commit of the change, if the way to repair it is known (P-79). Otherwise it is a defect that the change makes or uncovers: the report names the demo, its output and the ledger row that holds the missing feature.
@@ -76,7 +73,7 @@ The tests nearest to a change are these:
 - the examples of the specification that show what you changed (`SpecData/examples/`);
 - `one_library_tests/OneLibraryComponents.test`, if you edited one of the fourteen components that its `tests` key names;
 - the four-thread atomic runs (`gate.md`), if `compiler.md` asks for them;
-- the demos ("Outside the gate").
+- a demo that you edited or that tries your change ("Outside the gate").
 
 Run interpreter tests through `harness-one.sh`, compiled tests through `junit.sh`, and a unit-test class through `ant testOnly` (all below). An example of the specification is run directly under walk.
 
