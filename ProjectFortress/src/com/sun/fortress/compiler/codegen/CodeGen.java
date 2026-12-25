@@ -112,6 +112,7 @@ import com.sun.fortress.nodes.IntersectionType;
 import com.sun.fortress.nodes.KindOp;
 import com.sun.fortress.nodes.Lhs;
 import com.sun.fortress.nodes.LValue;
+import com.sun.fortress.nodes.LetExpr;
 import com.sun.fortress.nodes.LetFn;
 import com.sun.fortress.nodes.Link;
 import com.sun.fortress.nodes.LocalVarDecl;
@@ -9217,9 +9218,24 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     /* Casts the value of the body of a function or a label, or of an arm of a conditional or a
        try, on the stack at the type of e, to the type declared for it, or of the whole expression. */
     private void castResult(Expr e, Type declared) {
-        castToTypeBelow(e, declared);
-        Option<Type> t = e.getInfo().getExprType();
+        Expr value = passedOn(e);
+        castToTypeBelow(value, declared);
+        Option<Type> t = value.getInfo().getExprType();
         if (t.isSome()) castTupleElement(t.unwrap(), declared);
+    }
+
+    /* The expression whose value e passes on, at whose type that value is on the stack.  The type of e can
+       lie above it, as where the value was ascribed one (TypeAscriptionDesugarer). */
+    private static Expr passedOn(Expr e) {
+        List<? extends Expr> parts = Collections.<Expr>emptyList();
+        if (e instanceof Block) parts = ((Block) e).getExprs();
+        else if (e instanceof Do && ((Do) e).getFronts().size() == 1) parts = ((Do) e).getFronts();
+        else if (e instanceof LetExpr) parts = Collections.singletonList(((LetExpr) e).getBody());
+        else if (e instanceof com.sun.fortress.nodes.AtomicExpr)
+            parts = Collections.singletonList(((com.sun.fortress.nodes.AtomicExpr) e).getExpr());
+        if (parts.isEmpty()) return e;
+        Expr value = passedOn(parts.get(parts.size() - 1));
+        return value.getInfo().getExprType().isSome() ? value : e;
     }
 
     /* Casts an element of a tuple, on the stack at the type from, to the type of the name of a

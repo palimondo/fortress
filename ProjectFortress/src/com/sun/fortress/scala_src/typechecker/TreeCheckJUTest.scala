@@ -150,6 +150,17 @@ class TreeCheckJUTest extends TestCase {
     refused(Stage.CHECKED, "TupleExpr has a type that does not fit its parts: Any is not (Aa, Bb)", typ("ANY"), pair(typ("ANY")))
   }
 
+  /* A function ascribed a wider arrow type is called at that type's range, and the desugaring leaves the function alone. */
+  def testACallAboveOrBesideItsFunctionsRange() = {
+    val arrow = schema("Aa -> Bb")
+    def call(t: Type): Expr =
+      EF.make_RewriteFnApp(place, false, toJavaOption(Some(t)), g(arrow, Some(arrow), Some(arrow)), x(Some(typ("Aa"))))
+    check(Stage.DESUGARED, typ("ANY"), call(typ("Aa")))
+    assertTrue(told(Stage.DESUGARED, typ("ANY"), call(typ("Aa"))).contains("DESUGARED FITS _RewriteFnApp.above"))
+    refused(Stage.CHECKED, "_RewriteFnApp.above has a type that does not fit its parts: Aa is not a subtype of Bb", typ("ANY"), call(typ("Aa")))
+    refused(Stage.DESUGARED, "_RewriteFnApp has a type that does not fit its parts: Cc is not a subtype of Bb", typ("ANY"), call(typ("Cc")))
+  }
+
   /* An open kind stops no compile, and whoever counts is told of it; no kind is refused while somebody counts. */
   def testAnOpenKindIsToldAndNotRefused() = {
     val open = block(None, x(Some(typ("Aa"))))

@@ -94,10 +94,11 @@ public final class TreeCheck extends NodeDepthFirstVisitor_void {
         // It applies the operator of a clause as a function.
         "DESUGARED FITS _RewriteFnApp.operator",
         // TypeAscriptionDesugarer does not look inside an ascription, and leaves the value at its own type where the
-        // ascribed one is wider.
-        "DESUGARED GONE AsExpr", "DESUGARED FITS Block",
-        // Functionals.joinInto gives the block of each arm the type of all arms together.
-        "CHECKED FITS Block",
+        // ascribed one is wider: at the end of a block, in an atomic expression, as the function of a call.
+        "DESUGARED GONE AsExpr", "DESUGARED FITS Block", "DESUGARED FITS AtomicExpr", "DESUGARED FITS TryAtomicExpr",
+        "DESUGARED FITS _RewriteFnApp.above",
+        // Functionals.joinInto gives the block of each arm, and an atomic expression in it, the type of all arms together.
+        "CHECKED FITS Block", "CHECKED FITS AtomicExpr", "CHECKED FITS TryAtomicExpr",
         // Functionals.checkFunctional gives a reference that is no call the type of its declarations as they are written, a
         // generic function's with its static parameters. The two operators of a case are such references.
         "CHECKED INSTANCE FnRef", "DESUGARED INSTANCE FnRef",
@@ -836,7 +837,10 @@ public final class TreeCheck extends NodeDepthFirstVisitor_void {
         if (!arrow.getInfo().getStaticParams().isEmpty()) return;
         // The checker opened the argument's type where the domain names a type of its own.
         if (!namesOpened(arrow.getDomain())) below(kind + ".argument", call, argument, usable(arrow.getDomain()));
-        below(kind, call, typeOf(call), usable(arrow.getRange()));
+        Type value = typeOf(call), range = usable(arrow.getRange());
+        // The call of a function that was ascribed a wider arrow type is a kind of its own: it has the ascribed range.
+        boolean above = value != null && range != null && !lteq(value, range) && lteq(range, value);
+        below(above ? kind + ".above" : kind, call, value, range);
     }
 
     @Override
