@@ -51,7 +51,7 @@ On the base build, `ad3f58c981`, which holds none of the batch's pieces, through
 | `AssignImportedUnreadCompiled` | `FAIL:  1 =/= 10; the exporting component's read after the assignment` |
 | `AtomicBlockLaterArgument` | the compile stops, "Error trying to close method scope", `ArrayIndexOutOfBoundsException: Index -1` |
 | `TryOperandRungE` | `VerifyError: Inconsistent stackmap frames at branch target 49` |
-| `BranchesCoercedAtArgument` | `IncompatibleClassChangeError` at an earlier assertion, which piece A repairs. The assertion that is this piece's, the last one, is the fifth line of the table below |
+| `BranchesCoercedAtArgument` | `IncompatibleClassChangeError` at an earlier assertion, which a piece beneath repairs: on the nine the merge saw the test fail at its last assertion, "a pair of ZZ64s =/= any". That one is this piece's, and the fifth line of the table below |
 | `JoinConvertedBesideWiderDeclaration` | `FAIL:  ZZ64s =/= any; a numeral beside a ZZ32 in each pair` |
 | `ClosureNeverReturnsCompiled` | `VerifyError: Bad return type`, in `inBranch` |
 | `OverloadedFnValueInBranch` | "Unable to read serialized data for Intersection" |
@@ -59,7 +59,7 @@ On the base build, `ad3f58c981`, which holds none of the batch's pieces, through
 | `TypedTupleBindingUnlikeBranches` | the compile stops, "binds 2 names to a right side that is no tuple of as many elements"; for a local and for a field alone, 'UnionType cannot be cast to class ... TupleType' |
 | `OneLibraryForbidClause` | `VerifyError: Inconsistent stackmap frames`, by its second assertion, a `try` after a value (R-526). Its `forbid` clause compiles there: that defect was this patch's own, before its mend |
 | `TypecaseInTypecaseCoercedCompiled` | refused by the checker: piece J repairs it |
-| `UnionTypeValue`, `OneLibraryUnionResult`, `OverloadedFnValueCaptured`, and five neighbours `OverloadedFnValue…` | as the pieces A and R beneath this one found them |
+| `UnionTypeValue`, `OneLibraryUnionResult`, `OverloadedFnValueCaptured`, and five neighbours `OverloadedFnValue…` | fail for what the pieces beneath repair, mostly R and A, whose tests they are |
 | `DispatchArmNarrowerResultCompiled`, `GenericMethodAtTwoNumerals`, `NumeralPairAtWiderType`, `ThrowTraitValueCompiled`, `PairInPairCoercedCompiled`, `OverloadedFnValue` | pass, by climb batch 45. They hold more cases of the same constructs, or, `PairInPairCoercedCompiled`, a case that must stay as it is |
 
 `ClosureNeverReturnsCompiled` says "Bad return type" where the probe saw "Bad type on operand stack": another method of the class is verified first. The cause is the same one, a call that never returns and whose class the verifier does not know.
