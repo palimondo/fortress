@@ -1,8 +1,8 @@
-<!-- The boot note: what is in flight, for the coordinating session after a compaction, a clear, a stop or a lost container; what waits on the curator; and what the session is to do next. Written by the coordinator between 13:48 and 15:07 UTC on 2026-12-25, for the /clear that the curator decided on at 14:50. -->
+<!-- The boot note: what is in flight, for the coordinating session after a compaction, a clear, a stop or a lost container; what waits on the curator; and what the session is to do next. Written by the coordinator between 13:48 and 15:11 UTC on 2026-12-25, for the /clear that the curator decided on at 14:50. -->
 
 # Boot note
 
-**State at 15:07 UTC on 2026-12-25** (one hour later his time). `<scratchpad>` is `/tmp/claude-0/s/942566632896/scratchpad`. The log, line by line: `<scratchpad>/batch45/checkins.txt`, its last forty lines.
+**State at 15:11 UTC on 2026-12-25** (one hour later his time). `<scratchpad>` is `/tmp/claude-0/s/942566632896/scratchpad`. The log, line by line: `<scratchpad>/batch45/checkins.txt`, its last forty lines.
 
 ## The order after the /clear, in his words
 
@@ -42,8 +42,8 @@ The worker of step 2 above brings the talk back. If its text falls short, a mess
 
 ## With him, one at a time, not pressed
 
-- **Both skills are back at the state after the principled rewriting (`88f6025187`), at his word of 15:07: "I'd prefer more of a revert to after the principled rewrite state."** The rules read as at `b41e46a780`, and only corrected facts differ. The clauses of 25 December are gone, and so are the sharpened sentences that a writer had put in their place.
-  - **A principle is sharpened from now on in the open:** the new words come from an Opus writer, he sees them on the skill's page, and they land after that. Fable may judge them, and its words are never taken over: "That I'd allow, if its words aren't applied verbatim. But I'd need the page update to check that." Candidates, none urgent: the team's designs, whose night's wording is wider than P-210 now is, and known defects (P-180).
+- **Both skills are mended, and he took the new words** (`b4a64dc1b4`, `de7cd60b99`; about 15:11 UTC: "I like those. Also what you wrote down. […] I would prefer that correction than the reversion that I was talking about."). The clauses and exemptions of 25 December are struck, a few principles beside them are put more sharply, and corrected facts stay. What reads differently and what was struck: `<scratchpad>/skill-1225/principles.md`.
+  - Fable may judge a sharpened principle, and its words are never taken over: "That I'd allow, if its words aren't applied verbatim. But I'd need the page update to check that." So the next time an Opus writer words it, and he sees it on the skill's page before it lands.
   - What he hopes for from the skills and their pages, in his words: "for me to learn how to work in Fortress repo myself. An orientation for agents and humans alike." And from the coordinator's own edits: "to monitor and get a feel for a limited form of recursive self-improvement […] To see for myself what's hype and what's real."
   - The cause of the clauses was my task to the writer ("mostly as a clause or a sentence there"), written about a minute after I had opened `skill-rewrite.md`, whose "What a skill holds" says the opposite. So this is one case for the question of section 2: I had it in front of me and did not use it.
 - The four texts in `<scratchpad>/skill-1225/for-his-yes.md` have the same fault and don't go to him as they stand. What he said himself binds me already: **no account of my context names the boot; he hears of a launch once, in the last text; I say whom I sent, and why, if it is no clone.**
@@ -59,7 +59,7 @@ The worker of step 2 above brings the talk back. If its text falls short, a mess
 
 ## Owed by the coordinator, after batch 46
 
-The orientation part, 24.2K characters against 12K. `wip/study-scripts` (`4549c7f066`) and `wip/context-trial` to `main`. The rewritten skills' test, rounds 2 and 3. The skeptic's guard against new places that decide a value's representation. The sources check on the pattern parameters. 114 ledger rows that hold good news. The page of skill drafts: the changes of 25 December to the coordinator skill are taken back, only two corrected facts are left to show. `workbench.py --named Q-N` looks for settled items in `review-queue.md`, and they are in `review-queue-history.md`. An effort in the `OPUS` line of the landing's and the orientation's scripts, which take over a lowered session.
+The orientation part, 24.2K characters against 12K. `wip/study-scripts` (`4549c7f066`) and `wip/context-trial` to `main`. The rewritten skills' test, rounds 2 and 3. The skeptic's guard against new places that decide a value's representation. The sources check on the pattern parameters. 114 ledger rows that hold good news. The pages of both skills brought in line with the text of 25 December, 15:00 UTC (`de7cd60b99`). `workbench.py --named Q-N` looks for settled items in `review-queue.md`, and they are in `review-queue-history.md`. An effort in the `OPUS` line of the landing's and the orientation's scripts, which take over a lowered session.
 
 ## Session
 
