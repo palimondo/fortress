@@ -139,3 +139,11 @@
 {"id": "570b6c28-8ded", "file": "/tmp/claude-0/s/942566632896/scratchpad/record-by-marks/the-proposal-questioned.md", "how": "searched", "part": "1-1 9-9 19-19 27-27 48-48 62-62 72-72 80-80 86-86 92-92 112-112 122-122 147-147", "words": "^#"}
 {"id": "570b6c28-8ded", "file": "/tmp/claude-0/s/942566632896/scratchpad/record-by-marks/the-proposal-questioned.md", "how": "read", "part": "part, filtered"}
 {"id": "1c4823e5-9a12", "file": "/tmp/claude-0/s/942566632896/scratchpad/record-by-marks/the-proposal-questioned.md", "how": "read", "part": "part"}
+{"id": "3791244f-5dc6", "file": "explorations/coordinator/tools/record.py", "version": "9118f4b2d589", "how": "searched", "part": "1524-1524", "words": "add"}
+{"id": "3791244f-5dc6", "file": "explorations/coordinator/HELD.md", "version": "974360ceea6e", "how": "searched", "part": "68-68, filtered", "words": "target for the checker's speed"}
+{"id": "3791244f-5dc6", "file": "explorations/coordinator/FACTS.md", "version": "8b5946b07ece", "how": "read", "part": "F-634", "entries_cut": ["F-634"]}
+{"id": "6ffda9b6-bed8", "file": "explorations/compile-ladder/plan-46/before-the-launch.md", "tree": "fortress-plan45b", "how": "read", "part": "part, filtered"}
+{"id": "da2cd412-edc6", "file": "explorations/coordinator/POSITIONS.md", "version": "04ff750d14d1", "how": "read", "part": "part", "entries": ["P-212"]}
+{"id": "5a1b646c-a7d0", "file": "explorations/coordinator/BOOT.md", "version": "f4e7e03b80eb", "how": "read", "part": "1-700 bytes"}
+{"id": "0cc293cb-e769", "file": "explorations/coordinator/BOOT.md", "version": "f4e7e03b80eb", "how": "read", "part": "1-14, filtered"}
+{"id": "2d4ddfef-0d3b", "file": "/tmp/claude-0/s/942566632896/scratchpad/batch45/checkins.txt", "how": "read", "part": "last 1, filtered"}
