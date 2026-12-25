@@ -1,0 +1,15 @@
+(* Where one field of an object is refused, an overloaded function's name that is another field's value is not refused with it. *)
+component XXXOverloadedNameBesideRefusedField
+export Executable
+
+step(n: ZZ32): ZZ32 = n + 1
+step(s: String): String = s "."
+
+object Walker
+    next: ZZ32 -> ZZ32 = step
+    legs: ZZ32 = tryatomic do 4 end
+end
+
+run(): () = println(Walker.legs)
+
+end
