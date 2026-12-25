@@ -15,7 +15,7 @@ Five methods of `compiler/codegen/CodeGen.java` each evaluated the arguments of 
 | An operator with one parameter that two operands reach together, as `<\| a, b \|>` for `opr <\| x: Any \|>` | `IndexOutOfBoundsException` in the code generator |
 | The operands of an operator with a varargs parameter, as `<\| f(), g() \|>` | they run one after another |
 
-A call now says with a `Taken` (`compiler/codegen/Taken.java`) what the called method's JVM parameters take. `evalArguments` (`CodeGen.java:7747`) leaves one value for each and answers with a `Taken`: what it left. The call names the method from the answer (`callNamed`, `:4266`). Each other place where a declared type takes a value goes through the evaluator's parts, `evalFor` (`:1606`) and `evalBeside` (`:1588`), with one rule for the cast, `castFor` (`:1627`). A function's result is one of these places. The six fields are gone.
+A call now says with a `Taken` (`compiler/codegen/Taken.java`) what the called method's JVM parameters take. `evalArguments` (`CodeGen.java:7748`) leaves one value for each and answers with a `Taken`: what it left. The call names the method from the answer (`callNamed`, `:4267`). Each other place where a declared type takes a value goes through the evaluator's parts, `evalFor` (`:1607`) and `evalBeside` (`:1589`), with one rule for the cast, `castFor` (`:1628`). A function's result is one of these places. The six fields are gone.
 
 The class loader's `castTo` of a tuple class answers a tuple that is of the type already (`runtimeSystem/InstantiatingClassloader.java:2243`), so a cast that turns out needless makes no object.
 
@@ -47,6 +47,8 @@ The class loader's `castTo` of a tuple class answers a tuple that is of the type
 | `e51cccff70` | a case of mine in the patch's `compiler_tests/GenericOperatorTupleOperandCompiled.fss` |
 
 Both patches went on whole. After them, `git diff 9cee5640eeb3a22f704bc84d24d7a68d57b7c75e -- ProjectFortress Library default_repository/configuration` printed nothing. **No line of the code is changed.** With my two commits, that command shows the two tests and nothing else.
+
+After this report the skeptic changed the code at two places, `heldAboveDeclared` and `evalVarargs`: `SKEPTIC.md` beside this file. Sections 4 and 5 were run before that.
 
 Why the two additions:
 
@@ -148,6 +150,8 @@ The rest that goes is the revival's: `evalVarargsArgs` (now `evalVarargs`), `pus
 | An overloaded name in a tuple at the end of a block or a branch dies at run time; walk runs it | rung C closes it (`OverloadedFnValueInBranch`); `NEW-A-2` if C does not land. `explorations/perf-probes/one-evaluator/NameInBlockTuple.fss` dies on this tree |
 | `<\|[\(ZZ32, ZZ32)\] pr \|>`, a list of one pair, is refused by the checker; walk makes a list of one | R-1331 |
 | A spread argument is dropped by the checker, so the evaluator's refusal of one is never reached | R-1085 |
+
+The skeptic's finds are in `record.md`, `NEW-A-3`, `NEW-A-4` and the route for R-559.
 
 No fault of a piece beneath this one came to light.
 
