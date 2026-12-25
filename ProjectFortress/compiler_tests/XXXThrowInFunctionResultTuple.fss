@@ -1,0 +1,19 @@
+(* A function expression whose body is a pair of which one part throws can be called, and the throw is caught (types-vals-vars.tex, section "Special Types": BottomType is a subtype of every type). *)
+component XXXThrowInFunctionResultTuple
+export Executable
+
+object Stop extends UncheckedException end
+
+run(): () = do
+  println("REACHED")
+  k: ZZ32 = 2
+  pairing = fn (n: ZZ32) => (n, throw Stop)
+  s: String = try
+      ignore(pairing(k))
+      "no"
+    catch e Stop => "caught" end
+  assert(s, "caught", "the throw")
+  println("PASS")
+end
+
+end
