@@ -1,14 +1,14 @@
 # The cases that are known: a row of the gap ledger or another word, a tab, and a pattern (Java's) that is found in the finding, "KIND: member of class", or
 # in the case, the line below it. The report counts them by the first column, and names every other case as new. A line goes in the change that repairs its row.
+# It holds what the gate's class check meets, and no more, so that the check can say which line nothing meets any longer.
 # An expected failure of the suites has its test and its row.
 an-XXX-test	\bXXX[A-Z]
 # The checker has shown that the object's two concrete declarations take each pair that this arm of its dispatch method would.
 covered	^NO BODY: g☞0♙ of AbstractMethodCoveredPairs
 R-339	^NO BODY: (getDefault of Condition|indexOf of Indexed)
+R-1507	^NO METHOD: a of overloadTest6
 R-1623	^NO BODY: x of CovariantCollection\$AnySingleton
-R-1694	^NO CLASS: a number of the numeral in .*
 R-1695	^NO BODY: ((isNaN|isInfinite) of Integral|region of Indexed|_\[_\] of ZeroIndexed)
-R-1696	^NO CLASS: (FlatArrays2?|ArrayAlgebra)\$Matrix\$(RTTIi|DefaultTraitMethods)
+R-1696	^NO CLASS: ((FlatArrays2?|ArrayAlgebra)\$Matrix|GenericMethodBoundSameNameWalk\$Wd)\$(RTTIi|DefaultTraitMethods)
 R-1697	^NO BODY: (CAP☞0 of RangeInternals\$Range[23]D|CMP☞0 of StandardPartialOrder)
 R-1698	^VERIFIER: the_function of Boolean☝(cond|cross|generate|map|mapReduce)
-R-498	^NO CLASS: CONST\n.* of Compiled7/PatternMatching/d
