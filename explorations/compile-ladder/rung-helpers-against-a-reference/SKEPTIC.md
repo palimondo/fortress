@@ -26,7 +26,7 @@ I read the 513. 508 change no answer: a bound that no value of the type reaches,
 
 This is the finding that I mended (section 3, first repair).
 
-**`CHOOSE` on both paths.** `SkChooseGrid`, a program of mine, compares `ZZ`'s `CHOOSE` with the entry's rule for `n` from -6 to 8 and `k` from -6 to 9, directly and through a generic function over `Integral[\I\]`. It checks the eight fixed widths at the same operands, and then a negative `n` past 200 bits, a numeral beside a variable, and a sum of coefficients. Walk and the compiled run (`FORTRESS_LIBRARY=one`) print the same:
+**`CHOOSE` on both paths.** `SkChooseGrid`, a program of mine, compares `ZZ`'s `CHOOSE` with the entry's rule for `n` from -6 to 8 and `k` from -6 to 9, directly and through a generic function over `Integral[\I\]`. It checks the eight fixed widths at the same operands, the `NN` types at the natural ones, and then a negative `n` past 200 bits, a numeral beside a variable, and a sum of coefficients. Walk and the compiled run (`FORTRESS_LIBRARY=one`) print the same:
 
     old:  ZZ differs at 60 pairs, 60 of them at a negative n     var 1 fold 0 mixed 1    wide 1 0 0    sum 16
     new:  ZZ differs at 0 pairs, 0 of them at a negative n       var 0 fold 0 mixed 0    wide 0 0 0    sum 16
