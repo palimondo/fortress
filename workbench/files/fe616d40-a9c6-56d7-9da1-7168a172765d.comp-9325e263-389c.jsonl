@@ -31,3 +31,12 @@
 {"id": "a11d0345-e751", "file": "explorations/coordinator/HELD.md", "version": "191084a17136", "how": "read", "part": "from 57501 bytes"}
 {"id": "a8151706-a4f9", "file": "explorations/coordinator/curator-profile/PROFILE.md", "version": "0d6cfad3fd25", "how": "read"}
 {"id": "e2eed8a3-dd45", "file": "/tmp/claude-0/s/942566632896/scratchpad/batch45/checkins.txt", "how": "read", "part": "last 300 bytes"}
+{"id": "c0f8caf4-0fd7", "file": "explorations/reviews/clone-hook-2026-12-25.md", "version": "57b8d4ddfed8", "how": "read", "part": "part"}
+{"id": "c0f8caf4-0fd7", "file": ".claude/hooks/clone-question.sh", "version": "1b4ab8c4ce65", "how": "read"}
+{"id": "e99957e8-7ec6", "file": "explorations/coordinator/process-engineering/workbench/reading-blocks/ACROSS.md", "version": "2c7320383d31", "how": "searched", "part": "14-14 19-19 28-28 34-34 60-60 78-78 84-84 89-89 105-105 107-107 113-113 117-117 119-119 135-135 137-137 162-162 166-166 175-175 177-185 188-188 217-217 230-230 236-236 238-238 248-248 254-254 269-269 273-273 275-278 281-283 287-287 297-297 308-308 326-326 351-351 360-360 383-383, filtered", "words": "rest\\|261\\|--matters\\|--first\\|at once\\|parallel\\|workers\\|dollar\\|\\$"}
+{"id": "e99957e8-7ec6", "file": "*.log", "tree": "fortress-across-run", "how": "read", "part": "last 5, filtered"}
+{"id": "49fbb1ed-2c41", "file": "/tmp/claude-0/s/942566632896/scratchpad/across-review/review.md", "how": "read", "part": "part"}
+{"id": "4a1dac21-47cc", "file": "explorations/coordinator/process-engineering/workbench/reading-blocks/across.json", "version": "beb598dc518e", "how": "read", "part": "part"}
+{"id": "4a1dac21-47cc", "file": "read.log", "tree": "fortress-across-run", "how": "read", "part": "last 3, filtered"}
+{"id": "41fcdda7-2e67", "file": "/tmp/claude-0/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d/tasks/ba2wltovs.output", "how": "read", "part": "1-1500 bytes, filtered"}
+{"id": "8a983460-15d2", "file": "/tmp/claude-0/s/942566632896/scratchpad/batch45/checkins.txt", "how": "read", "part": "last 1, filtered"}
