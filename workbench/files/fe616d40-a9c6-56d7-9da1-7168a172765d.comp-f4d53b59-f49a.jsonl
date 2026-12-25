@@ -60,3 +60,6 @@
 {"id": "8b8fcac9-eadc", "file": "/root/.claude/projects/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d.jsonl", "how": "read", "part": "last 3000000 bytes, filtered"}
 {"id": "9124bb38-8d4a", "file": "explorations/compile-ladder/plan-46/LAUNCH.md", "version": "506a11e04311", "how": "read", "part": "part"}
 {"id": "7a8925a8-5b29", "file": "explorations/coordinator/BOOT.md", "version": "b96a14fc02d7", "how": "read", "part": "12-24, filtered"}
+{"id": "f87a009c-1086", "file": "explorations/coordinator/BOOT.md", "version": "82f64ba54182", "how": "read", "part": "part"}
+{"id": "f87a009c-1086", "file": ".claude/hooks/after-compaction.sh", "version": "d9b7f538bd46", "how": "read", "part": "part"}
+{"id": "a216bb48-118f", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 1"}
