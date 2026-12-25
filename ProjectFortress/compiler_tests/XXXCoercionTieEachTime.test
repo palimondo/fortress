@@ -1,4 +1,5 @@
-# An ambiguous coercion is refused at each place that asks for it, not at the first alone.
+# An ambiguous coercion is refused at each place that asks for it, not at the first alone. The fifth error is that of the two
+# coercions' own overloading.
 tests=CoercionTieEachTime
 compile
-compile_err_contains=File CoercionTieEachTime.fss has 4 errors.
+compile_err_contains=File CoercionTieEachTime.fss has 5 errors.

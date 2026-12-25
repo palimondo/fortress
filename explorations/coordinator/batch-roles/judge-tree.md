@@ -62,7 +62,6 @@ The step whose red line the repair mends runs again, unless the red line names o
 
 - Each is concrete enough to be done without your reasoning, and cites the line that it rests on.
 - Choose the smallest repair that is right, not the one that avoids a run.
-- If the repair edits the compiler's Java, name `explorations/coordinator/tools/after-repair/stages-fit.sh`: it says in seconds whether the two counting stages still fit the sources, and what to refresh in the same commit.
 - If you keep or restore a test line that was rewritten so that the test kept its expected message, name every such line of the batch (`git diff $BASE...HEAD` of the test files, and the review's `respelled`).
 
 The specification is the standard, and the decisions on record bind. Say which claims of each side were right.

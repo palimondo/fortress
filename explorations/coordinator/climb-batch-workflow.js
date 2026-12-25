@@ -1239,7 +1239,7 @@ const routedIds = (results) => new Set([].concat.apply([], results.filter(Boolea
 // stage. For anything else that the gate reads, a gate builds the tree again and runs the steps that the judge did not let
 // stand (gateAgain), those that the repair names besides, and those that a run missing or failed here asks for. Where the
 // judge named none, or somebody else changed the code too, the whole gate runs.
-const AFTER_REPAIR = TOOLS + '/after-repair'   // tests-reached.py, step7-again.py, stages-fit.sh
+const AFTER_REPAIR = TOOLS + '/after-repair'   // tests-reached.py, step7-again.py
 const repoPath = (p) => p.trim().replace(/^\.\//, '')
 const TEST_FILE = /^ProjectFortress\/([A-Za-z_]+_tests|tests|test_library)\/[^/]+\.(fss|fsi|test)$/
 const RUN_STEP = { walk: 'testSystem', compiled: 'testFast', step7: 'suite-compiled', demo: 'demos' }     // the step whose verdict on a test a repair's own run replaces

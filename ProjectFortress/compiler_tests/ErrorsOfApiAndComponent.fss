@@ -1,0 +1,13 @@
+(* One compile reports the errors of an api and those of the component that imports it. The call of mark is refused too, but at the parameter type that the api's error refuses, so its error is not shown. *)
+component ErrorsOfApiAndComponent
+import ErrorsOfApi.{...}
+export Executable
+
+number(): ZZ32 = "text"
+
+run(): () = do
+    println(mark(3))
+    println(size("three"))
+end
+
+end

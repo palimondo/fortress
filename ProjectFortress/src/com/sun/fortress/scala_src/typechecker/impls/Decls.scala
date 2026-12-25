@@ -79,7 +79,7 @@ trait Decls { self: STypeChecker with Common =>
 
     case SComponent(info, name, imports, decls, comprises, isNative, exports) =>
       val checked = SComponent(info, name, imports,
-                               decls.map((n:Decl) => check(n).asInstanceOf[Decl]), comprises,
+                               decls.map(checkAlone), comprises,
                                isNative, exports)
       // A numeral coercion's number that does not fit where its body converts
       // it is refused at the numeral's place, once every body is checked.
