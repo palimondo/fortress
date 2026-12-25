@@ -69,7 +69,7 @@ Two earlier runs of the first failed another way, since the test did not set the
 
 A second table had the same fault: `LANGUAGE_TRAITS` in `nativeHelpers/stringOps.java`, by which the compiled default `asString` names the one library's string objects `String` and its ratio `QQ`. On the prelude, the program's own `FlatString` printed as `String` (NEW-O-2).
 
-**Changed.** Each table enters the rows of the library that `ProjectProperties.compiledPathUsesOneLibrary` names (`runtimeSystem/Naming.java:344`, `nativeHelpers/stringOps.java:109`). `NamingCzar` and `LibraryNames` read the same flag, by way of `WellKnownNames`, and `bin/fortress_classpath` puts the second set of classes first by the same rule. Of the way that the section names, the class path, the flag is the one that a class of the first set can read.
+**Changed.** Each table enters the rows of the library that `ProjectProperties.compiledPathUsesOneLibrary` names (`runtimeSystem/Naming.java:344`, `nativeHelpers/stringOps.java:108`). `NamingCzar` and `LibraryNames` read the same flag, by way of `WellKnownNames`, and `bin/fortress_classpath` puts the second set of classes first by the same rule. Of the way that the section names, the class path, the flag is the one that a class of the first set can read.
 
 **The governing text.** "Every component has a unique name, used for the purposes of component linking" (`Specification/basic/components/apis.tex:191-192`). The other library's components are not linked with the program, so the names do not clash. Under walk they do, and walk's message for that is R-878.
 
