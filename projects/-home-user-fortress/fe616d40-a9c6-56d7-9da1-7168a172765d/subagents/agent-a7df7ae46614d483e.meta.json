@@ -1,0 +1,1 @@
+{"agentType":"general-purpose","isBuiltIn":true,"launchedOnNamedModel":true,"description":"Correct the page \"How you ask\"","toolUseId":"toolu_018EeAw1JaToQT4fuNiSb3Wn","spawnDepth":1,"requestShape":"background","requestNonInteractive":true,"model":"opus","effort":"high","pickedEffortModel":"claude-opus-5-6"}

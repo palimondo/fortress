@@ -1,0 +1,1 @@
+{"agentType":"general-purpose","isBuiltIn":true,"launchedOnNamedModel":true,"description":"Mend the batch workflow by the review","toolUseId":"toolu_013r6rUQcFcvqpS6bkdoDY9A","spawnDepth":1,"requestShape":"background","requestNonInteractive":true,"model":"opus","effort":"xhigh","pickedEffortModel":"claude-opus-5-6"}
