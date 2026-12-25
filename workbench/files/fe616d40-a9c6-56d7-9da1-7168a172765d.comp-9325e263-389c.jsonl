@@ -48,3 +48,7 @@
 {"id": "04b9f695-dda5", "file": "explorations/reviews/batch-45-review.md", "version": "ec8a53d08344", "how": "read", "part": "last 10500 bytes"}
 {"id": "9def0a9d-d26d", "file": "/tmp/claude-0/s/942566632896/scratchpad/studies/agreements.log", "how": "read", "part": "last 2"}
 {"id": "c73a5502-6ff6", "file": ".claude/hooks/clone-at-arrival.py", "version": "aebfc1d4a596", "at": "origin/wip/clone-at-arrival", "how": "read"}
+{"id": "c77372be-9362", "file": "explorations/coordinator/PROBE-STATUS.md", "version": "bb6f3eea638c", "at": "origin/probe/session", "how": "read", "part": "part"}
+{"id": "c77372be-9362", "file": "explorations/fortress-gap-ledger.md", "version": "66c6866c35a9", "how": "searched", "part": "34-34, filtered", "words": "index:skill use"}
+{"id": "c77372be-9362", "file": "explorations/fortress-gap-ledger.md", "version": "66c6866c35a9", "how": "searched", "part": "34-34, filtered", "words": "index:skills workers"}
+{"id": "c77372be-9362", "file": "explorations/fortress-gap-ledger.md", "version": "66c6866c35a9", "how": "searched", "part": "34-34, filtered", "words": "index:loaded parts"}
