@@ -36,7 +36,7 @@ The files of purposes are in `explorations/coordinator/process-engineering/skill
 - "Pages": C2 24 (`207a4047-dd5d`); no Sonnet: `48533437-2f43`.
 - "The record: what goes where": C3 1 to 6 and 8. One home: drafts 70 to 76 (`82f83110-ef58`), `f40083b4-a393`, `41d5414f-5012`. The question and PLAN's phases: draft 135 (`72265392-7f9d`), draft 202. What he says holds: `51196cfd-8c29`, `e87fc993-df15`, `b734ea38-9e79`. "What already runs": Round 1, `stop-own-run-for-the-budget`, with his words of that moment. The held list: `b734ea38-9e79`, `f485bbc9-1620`. "Mend that case first": Mistakes, "The pattern over them", 2. What he decided: `bd7a976e-0b66`, C1 15, `23b705a9-8c39`. A question leaves the held list for the queue: `b734ea38-9e79`, C3 3. The premise: `c4c8f7c9-8b29`. The commit: `4f8c05e6-ae76`; its line `Closes:`: S 24 (`9eaafb46-816c`). Which way the pointers run stands in `record.md` alone now.
 - "The boot": C3 9 to 14 (`12be11b5-9eb3`, `9ef32d5e-ad53`, `6418241e-0df6`, `935587ac-12f7`, `5a69cad3-1815`, `946e23c9-2e59`); smaller: `dde175db-f87b`. The boot note: `764f211a-55fd`, `7117da46-d15f`, `32ed02e2-3045`; in it his rules that no skill holds yet: C3 4 (`e87fc993-df15`), and how far he has read: S 7 (`aa15c9d7-0040`); that note and compaction wait for the push: B 16. The new lines of INDEX in the next commit: B 16. A small model: `92cc2e40-28db`. "The facts whole": `6418241e-0df6`. The backup: `7f58cfb9-9942`, facts C3, 11. New: the line "States" of PLAN, `new_talk.py --state`.
-- "The facts": C2 8, 19 and 20, facts C1 7, C2 1, C3 11; the hook read from its script; the branches `aa4a6f1a-ebc3`. How often `# no-clone:` was written, and that its reason was mostly untrue where a clone was due: `explorations/reviews/clone-hook-2026-12-25.md`, points 7 and 9.
+- "The facts": C2 8, 19 and 20, facts C1 7, C2 1, C3 11; the hook read from its script; the branches `aa4a6f1a-ebc3`. The hook of today: "Rules that the rewriting lost" (below).
 
 ## references/record.md
 
@@ -129,6 +129,20 @@ The files of purposes are in `explorations/coordinator/process-engineering/skill
 ## references/workbench.md
 
 - S 18 (`557e683b-e01a`, `882b9a2e-7f1e`, `8a75750b-e6cf`), 19 (`5c1734a3-b1f9`, `4205b4fa-469c`), 20 (`fb5d5dd9-c9df`), 21 (`223d9ff8-9c40`, the long reading waits for his go; `e37ea55f-fb5a`), 22 (`16e74bff-e921`), 23, 25 (`aeb8c2ac-2bcc`).
+
+## Rules that the rewriting lost, and what has changed since, 2026-12-25
+
+The lost rules were found by a comparison of the text of `8ba00e9c91`, here "old", with that of `0a60cdf5d1`.
+
+- `SKILL.md`, "Before you build around a thing": a leftover whose removal is consequential. Old "The standing goal", approved by the curator (`e807707a-8845`, `437ba9e4-efe7`).
+- `SKILL.md`, "The record: what goes where": the queue holds open items alone, and the settled ones have a file of their own. `9563161726`.
+- `SKILL.md`, "Your session": the hook `clone-at-arrival.py`, on trial since `8da0b12a36` in place of `clone-question.sh`; read from its script. The label `# no-clone:` and the finding on the 102 of 114 turns went with the old hook. The study: `explorations/reviews/clone-hook-2026-12-25.md`.
+- `references/delegating.md`, "Stopped work goes on": he hears what his stop hit. `4f5c5052-3f86`, `f7aae04a-7f28`.
+- `references/delegating.md`, "Which tier runs what", and `references/batch.md`, "Before the launch", step 6: the session's effort before a run that inherits it. `79e01412-999f`, `55002e6d-ff02`. That he may have lowered it for the talk alone is the skill writer's reason.
+- `references/delegating.md`, "The worker finishes its own work": a report that the worker could not write. Old "What a brief holds"; the coordinator.
+- `references/delegating.md`, "Tell the worker what it cannot know": the token spend. `14bf9eab-64e3`.
+- `references/delegating.md`, "The brief keeps the job": the update of a document. `e5066f45-0a4d`. The old length cap was the coordinator's, and stays out.
+- `references/record.md`, "The pass", step 2: a decision that the curator replaces. Old "The pass"; the coordinator.
 
 # The text up to `8ba00e9c91`
 

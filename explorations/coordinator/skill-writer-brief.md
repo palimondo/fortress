@@ -15,7 +15,7 @@ The curator directs this restoration. He reads the skills on a phone, cold. Ever
 - Write halfway to ASD-STE100: short sentences, active voice, one word for one thing, and the most important thing first. Say what to do. Keep the small words, "the", "a", "that".
 - The reader understands a sentence without the record and the talk. The record and many notes are written in the dense shorthand of earlier models. Take their content, and never their words.
 - Describe a thing before you give the steps with it. Put a list as a list.
-- A rewrite is no longer than the text that it replaces, unless the task brings new content.
+- A rewrite is no longer than the text that it replaces. New content of the task may add its own length, and no more.
 - A term that recurs with one meaning opens the file, in a definition list without a heading: the term in bold on its line, then ": " and a noun phrase. Both stand without an article, as in a dictionary: "**revival**", ": Person in charge of this restoration."
 - A part says how things are. Where a rule comes from, who decided it and when, stands in the skill's `references/sources.md` alone.
 

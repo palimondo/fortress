@@ -36,7 +36,7 @@ A brief says what to do at each of its points. For example, a brief can say that
 **A time holds for one machine and one boot.** The same stage once took 90 s on one host and 131 s on another with the same CPU model. So only a pair of timings taken in one run, the old code and then the new, measures a difference. In the checker (P-148) and in walk (P-30), only a slowdown of several times is looked for, and one pair shows it. A smaller difference needs a measurement whose design makes it robust. A quiet machine or a long run does not do that (P-206).
 
 - A timing names its machine: `nproc`, the CPU by the `model name`, `cpu family`, `model` and `cpu MHz` lines of `/proc/cpuinfo`, the boot time (`uptime -s`), the load at start, the JDK, `FORTRESS_THREADS`. Two timings that do not name the same CPU lines and boot time are not comparable.
-- A result is quoted in the two to five lines of output that carry it, with the command. A file under `tmp/` is no source, since nobody else has it.
+- A place in the tree is cited as file:line. A result is quoted in the two to five lines of output that carry it, with the command. A file under `tmp/` is no source, since nobody else has it.
 
 ## POSITIONS and FACTS
 
