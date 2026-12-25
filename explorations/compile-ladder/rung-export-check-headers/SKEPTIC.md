@@ -58,7 +58,7 @@ The passing runs, on the code of `7eb16bc138`, with both libraries compiled by i
 
 The second of two exported apis that are not of the component's name still names its types by itself, and the component dies at its own run, `NoClassDefFoundError: SkE$T3`. The base's code does so with a simple api, `NoClassDefFoundError: SkSimY$T3`: R-320, as the report says.
 
-`TopLevelEnv` is walk's too. Old code against new under walk, over `compiler_tests/`: `Compiled5.ar`, whose api comprises others, prints 1 on both; `ExportWholeOwnTypeUse` 'Missing api name ExportWholeOwnTypePart' on the old, PASS on the new; `ExportWholeUntyped`, `ExportHeaderOrderUse`, `ExportAccessorTypes` and `ExportSettableFieldByMutableFieldUse` PASS on both. No other gated component exports two apis that hold one type.
+`TopLevelEnv` is walk's too. Old code against new under walk, over `compiler_tests/`: `Compiled5.ar`, whose api comprises others, prints 1 on both, and so does `one_library_tests/Compiled5.ax.A`; `ExportWholeOwnTypeUse` 'Missing api name ExportWholeOwnTypePart' on the old, PASS on the new; `ExportWholeUntyped`, `ExportHeaderOrderUse`, `ExportAccessorTypes` and `ExportSettableFieldByMutableFieldUse` PASS on both. The other gated components of a compound api have no `run`.
 
 **Did the test come first?** Yes. The worker's first run of the tests stands in its transcript at 19:12:42, after the lines `Expected failure:` and before its first edit of the code at 19:16:50; the runs of 19:14:00 and 19:14:55 complete it, and 20:08:51 is the final form on the base's code. Its last runs, from 20:09:29 on, come after its last edit. `CompoundApiOwnTypeWalk` on the old code, run by me: 'Missing api name CompoundOwnTypePart', exit 1.
 
