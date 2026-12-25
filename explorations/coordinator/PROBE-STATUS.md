@@ -8,6 +8,8 @@ States: waiting, running, ready to merge.
 
 The coordinating session, 23:45 UTC: by the curator's word of 23:42 UTC run 2 of climb batch 45 takes all five finished pieces if `probe/together` holds, otherwise entry, tree-check and native-node. When run 1 is on `main`, `main` goes into `probe/together` and the tests run again.
 
+The coordinating session, 00:15 UTC on 25 December, for the time after run 1's landing (its plan: `wip/plan-45b`, `CLIMB-BATCH-45.md`, "How the five go in"; the places marked @@ wait for our results): from the landed head, `git cherry-pick -m 1` the five merge commits of `probe/together` one after another, in the order entry, tree-check, native-node, class-plan-switch, one-evaluator. Rung U's typecase arms and the exception in `TreeCheck` go into tree-check's commit, `dd103490b7` into native-node's. The last tree equals the one that `main` merged into the end gives. Build and test the third tree and the last; a tree without entry is a bonus. The new commits, in order, in this file. Not yet given to the worker: it goes with the message that a lane is free.
+
 The curator, 2026-12-24: send a push notification (the PushNotification tool) whenever something is needed from the curator.
 
 | branch | pieces | state | brings | leaves open |
