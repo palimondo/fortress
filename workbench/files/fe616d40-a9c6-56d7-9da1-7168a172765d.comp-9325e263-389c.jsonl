@@ -60,3 +60,19 @@
 {"id": "4ba54ac6-0c95", "file": "/tmp/claude-0/s/942566632896/scratchpad/studies/agreements/checked.md", "how": "searched", "part": "1-1 16-16 18-18 29-29 36-36 42-42 47-47 52-52 66-66 73-73 79-79 85-85 95-95 102-102 113-113 154-154 166-166 172-172 265-265 284-284", "words": "^#"}
 {"id": "4ba54ac6-0c95", "file": "/tmp/claude-0/s/942566632896/scratchpad/studies/agreements/checked.md", "how": "read", "part": "1-26000 bytes"}
 {"id": "677d4480-5635", "file": "/tmp/claude-0/s/942566632896/scratchpad/studies/agreements/checked.md", "how": "read", "part": "from 26001 bytes, filtered"}
+{"id": "32ab2177-6af4", "file": "explorations/coordinator/CLIMB-BATCH-46.md", "tree": "fortress-plan45b", "how": "read", "part": "part", "cut": true}
+{"id": "17d9041e-8390", "file": "explorations/coordinator/CLIMB-BATCH-46.md", "tree": "fortress-plan45b", "how": "read", "part": "from 30001 bytes, filtered"}
+{"id": "3cf05465-ca19", "file": "/root/.claude/projects/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d/tool-results/bzzmcba0d.txt", "how": "read"}
+{"id": "4fda6e1e-3a72", "file": "explorations/coordinator/CLIMB-BATCH-46.md", "tree": "fortress-plan45b", "how": "read", "part": "last 3600 bytes"}
+{"id": "4fda6e1e-3a72", "file": "explorations/compile-ladder/plan-46/ask-720.md", "tree": "fortress-plan45b", "how": "read"}
+{"id": "4fda6e1e-3a72", "file": "explorations/compile-ladder/plan-46/five-pairs.md", "tree": "fortress-plan45b", "how": "read"}
+{"id": "4fda6e1e-3a72", "file": "explorations/compile-ladder/plan-46/before-the-launch.md", "tree": "fortress-plan45b", "how": "read"}
+{"id": "29ed02ae-0310", "file": "/tmp/claude-0/s/942566632896/scratchpad/agree-review/brief.md", "how": "read", "part": "part"}
+{"id": "de5a3f34-5cde", "file": "/proc/sys/kernel/random/uuid", "how": "read"}
+{"id": "e6dfef96-9de9", "file": "Specification/advanced/overloading.tex", "version": "b9f4816c0216", "how": "read", "part": "528-562"}
+{"id": "e6dfef96-9de9", "file": "Specification/basic/overloading.tex", "version": "f88e0662b9fe", "how": "read", "part": "366-384"}
+{"id": "e6dfef96-9de9", "file": "Specification/basic/trait-parameters.tex", "version": "26946b3609cf", "how": "read", "part": "232-248"}
+{"id": "e6dfef96-9de9", "file": "Papers/Welterweight/inference.tick", "version": "06f1079adbf6", "how": "read", "part": "1-20"}
+{"id": "e6dfef96-9de9", "file": "Papers/Welterweight/static.tick", "version": "c838424d92f4", "how": "read", "part": "60-100"}
+{"id": "e6dfef96-9de9", "file": "ProjectFortress/src/com/sun/fortress/compiler/codegen/ClassPlan.java", "version": "50e9b7e7c406", "at": "58288664f0", "how": "read", "part": "part"}
+{"id": "e6dfef96-9de9", "file": "explorations/coordinator/review-queue.md", "version": "3b643481648c", "how": "searched", "part": "59-59 206-206", "words": "^.*720\\b", "entries": ["Q-720"]}
