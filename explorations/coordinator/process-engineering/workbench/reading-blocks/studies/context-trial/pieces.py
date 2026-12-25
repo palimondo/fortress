@@ -445,6 +445,15 @@ class Moment:
             self.P.low[n] = clean(self.P.L[n].text).lower()
         return self.P.low[n]
 
+    def again(self, words, n=7):
+        """A second search of the whole talk up to the text, with other words, as those of a remark: the best passages, and the best of the last
+        three days, in order of time. No marks are used, so it reaches to the last minute."""
+        query = {w: self.idf(w) for w in bag(words) if self.idf(w) > 2}
+        found = [(self.score([query], bag(x)), i, x) for i in range(self.k) for x in pieces_of(B.own(self.P.L[i].text) if self.P.L[i].who == 'curator' else self.P.L[i].text)]
+        late = [x for x in found if x[0] > 6 and W.seconds(self.ts) - W.seconds(self.P.L[x[1]].ts) < 3 * 86400]
+        best = sorted(sorted((x for x in found if x[0] > 8), reverse=True)[:n] + sorted(late, reverse=True)[:n], key=lambda x: x[1])
+        return list(dict.fromkeys('- %s, the %s: "%s"' % (ago(self.P.L[i].ts, self.ts), self.P.L[i].who, cut(x, 260)) for _, i, x in best))
+
     KINDS = ('his', 'order', 'before', 'fault', 'limit', 'record', 'work', 'names')
     HEAD = dict(his='What the curator had said on this matter', order='What the reported work came from', before='What had been ruled, promised or settled for the same purpose',
                 fault='Faults of this kind that had come up before', limit='When the same thing was put off or called impossible before', record='What the project\'s record and rules said at that time',

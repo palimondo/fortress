@@ -9,6 +9,7 @@ the curator did? README.md beside this file explains the trial.
   trial.py ground OUT SET ROUND              did the pieces hold what the curator's question was about?
   trial.py sound OUT SET ARM[,ARM...] ROUND  is a question that rests on a piece right by the piece and the text?
   trial.py later OUT SET ARM[,ARM...] ROUND  did the curator come to raise it by themselves in the weeks after?
+  trial.py second OUT SET ROUND              does what the hook would say still stand, when the talk is searched with its own words?
   trial.py count OUT SET ARM[,ARM...]        the numbers
 
 SET is test, dev or fresh. The arms: base, the text and the last five texts of the talk; past, with the pieces; other, with the pieces that
@@ -356,6 +357,32 @@ class Trial:
         save('%s/sound-%s-%s.json' % (self.out, which, turn), out)
         print('%d questions, %d sessions, $%.2f' % (number, len(jobs), self.spent()))
 
+    def remarks(self, which, least=50, kinds=('his', 'before', 'limit', 'record')):
+        """[(text, number of the question, question, its piece)]: what past_check.py would say from the answers of the arm "only"."""
+        have, out = load('%s/pieces-%s.json' % (self.out, which)), []
+        for t, v in self.said(which, 'only').items():
+            L = [(t, n, q, have[t][q['on']]) for n, q in enumerate(v['questions']) if v['chance'] >= least and q['strength'] >= 2 and q['on'] in kinds]
+            out += L[:1]
+        return out
+
+    def second(self, which, turn='1', effort='medium', limit=40, size=6):
+        """A second look at the remarks: a script searches the talk up to the text with the words of each, and another session says whether it stands."""
+        S, X, L = self.sessions(float(limit)), self.past, self.remarks(which)
+        random.Random(500 + int(turn)).shuffle(L)
+        jobs = []
+        for k in range(0, len(L), int(size)):
+            some, names = [], {}
+            for j, (t, n, q, piece) in enumerate(L[k:k + int(size)], 1):
+                m = X.at(t)
+                names['r%d' % (k + j)] = (t, n)
+                best = m.again('%s %s %s' % (q['question'], q.get('shows') or '', q.get('sign') or ''))
+                some.append('## r%d\n\nThe text: "%s"\n\nThe remark: %s (at the words "%s"; the piece shows: %s)\n\nThe piece:\n%s\n\nThe talk, by the second search:\n%s\n\nThe last of the talk before the text:\n%s' % (
+                    k + j, self.names(P.cut(P.clean(m.text), 1800)), q['question'], q.get('sign') or '', q.get('shows') or '', self.names('\n'.join(piece)), self.names('\n'.join(best)) or 'nothing', self.before(m)))
+            jobs.append(Job('second%s:%s:%d' % (turn, which, k // int(size)), (MODEL, effort), ask_text('second.md', text='\n\n'.join(some)), self.lines(names)))
+        out = [[t, n, *v] for got in S.ask(jobs) for (t, n), v in (got or {}).items()]
+        save('%s/second-%s-%s.json' % (self.out, which, turn), out)
+        print('%d remarks, %d sessions, $%.2f: %s' % (len(L), len(jobs), self.spent(), dict(collections.Counter(x[2] for x in out))))
+
     def later(self, which, arms, turn='1', effort='medium', limit=40, days=21, size=14):
         """Did the curator come to raise the question by themselves within some weeks? A script looks for their words that match it."""
         S, T, M = self.sessions(float(limit)), self.past, self.past.M
@@ -429,7 +456,7 @@ def count(T, which, arms):
 
 
 def main(step='', out='', *more):
-    if step not in ('sets', 'bring', 'ask', 'judge', 'ground', 'sound', 'later', 'count'):
+    if step not in ('sets', 'bring', 'ask', 'judge', 'ground', 'sound', 'later', 'second', 'count'):
         sys.exit(__doc__)
     o = {more[k][2:]: more[k + 1] for k in range(len(more)) if more[k].startswith('--')}
     plain = [x for k, x in enumerate(more) if not x.startswith('--') and not (k and more[k - 1].startswith('--'))]

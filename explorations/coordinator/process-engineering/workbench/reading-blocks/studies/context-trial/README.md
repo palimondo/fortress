@@ -17,7 +17,7 @@ The study of the way of working showed fresh sessions the coordinator's texts al
 - `trial.py`: the texts, the sessions, the judges. Its head has the steps in order.
 - `counts.py OUT SET ARMS`: the numbers.
 - `past_check.py`: the smallest hook that could follow, to try by hand or with `--log`. It is registered nowhere.
-- `reader.md`, `only.md`: the questions to the readers. `same.md`, `ground.md`, `sound.md`, `later.md`: the questions to the judges.
+- `reader.md`, `only.md`: the questions to the readers. `same.md`, `ground.md`, `sound.md`, `later.md`: the questions to the judges. `second.md`: does a remark still stand, when the talk is searched again with its own words?
 
 ## How to repeat it
 
@@ -26,13 +26,15 @@ The study of the way of working showed fresh sessions the coordinator's texts al
     python3 trial.py ask $O test base,past,only --limit 20;  python3 trial.py ask $O test only-other --part 1/2
     python3 trial.py judge $O test base,past,only,only-other 1;  the same with 2
     python3 trial.py ground $O test 1;  python3 trial.py sound $O test past,only,only-other 1;  python3 trial.py later $O test base,only 1
+    python3 trial.py second $O test 1        the remarks that the hook would make, and which of them still stand
     python3 counts.py $O test base,past,only,only-other
 
-It needs the folder of the study before (`STUDY`), whose moves are the keys. OUT holds the talk itself, so it stays outside. A session costs 2 to 3 cents at list price, and all of it cost 27 dollars.
+It needs the folder of the study before (`STUDY`), whose moves are the keys. OUT holds the talk itself, so it stays outside. A session costs 2 to 3 cents at list price, and all of it cost 28 dollars.
 
 ## What is weak
 
 - A rule finds by words, and not by meaning. It adds pairs of words and the marks' topics, no more.
 - The reader sees the last five texts of the talk, and not what the coordinator had in its context.
 - Readers and judges are the same model. A judge sees no arm, but knows the curator's question where that is what it judges.
+- The hook's settings, four kinds of pieces and a chance of 50, were chosen on the texts of the set `test`. The set `fresh` was read before that, but played no part in the choice.
 - Links are cut from the texts, as in the study before. One question of a reader's was wrong for that.
