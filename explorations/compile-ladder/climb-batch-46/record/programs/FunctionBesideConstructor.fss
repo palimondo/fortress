@@ -1,0 +1,10 @@
+(* A function that overloads the constructor of an imported object, its domain above the constructor's. Walk prints 'function' and 3; the compiled checker stops with a Java exception, 'Not in the trait table: Foo'. *)
+component FunctionBesideConstructor
+import ConstructorApi.{...}
+export Executable
+Foo(s: Any): String = "function"
+run(): () = do
+    println(Foo("a"))
+    println(Foo(3).x)
+  end
+end

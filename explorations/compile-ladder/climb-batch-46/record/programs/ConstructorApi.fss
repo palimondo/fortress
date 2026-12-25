@@ -1,0 +1,4 @@
+component ConstructorApi
+export ConstructorApi
+object Foo(x: ZZ32) end
+end

@@ -1,0 +1,10 @@
+(* A function that overloads the constructor of an object of its own component, its domain above the constructor's. Walk prints 'function' and 3; the code generator stops, 'Unimplemented arm of jvm signature'. *)
+component FunctionBesideOwnConstructor
+export Executable
+object Foo(x: ZZ32) end
+Foo(s: Any): String = "function"
+run(): () = do
+    println(Foo("a"))
+    println(Foo(3).x)
+  end
+end
