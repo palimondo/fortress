@@ -1,0 +1,12 @@
+(* Under walk, no Java type carries the self of a type that a program declares in the place of a library type that it does not import. *)
+component NativeHelperOwnZZ8SelfWalk
+import FortressBuiltin.{...} except { ZZ8 }
+export Executable
+
+object ZZ8(x: ZZ32)
+    neg(): ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intNeg")
+end
+
+run(): () = println(ZZ8(5).neg())
+
+end

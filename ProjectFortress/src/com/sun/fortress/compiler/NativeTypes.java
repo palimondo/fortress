@@ -58,8 +58,8 @@ import com.sun.fortress.runtimeSystem.Flatten;
  *   - the writer of the wrapper classes (nativeInterface/FortressMethodAdapter), for the
  *     conversions;
  *   - the code generator and the publisher of facts, for the transfers of a row;
- *   - walk (interpreter/glue/StaticNativeApp), by the same rule at the types' names,
- *     since it has no static types.
+ *   - walk (interpreter/glue/StaticNativeApp), by the same rule at the types that the
+ *     declaration names, since it has no static types.
  */
 public final class NativeTypes {
 
@@ -117,11 +117,6 @@ public final class NativeTypes {
         /** Whether the Java type carries any value: Object, and the interface that every Fortress value has. */
         public boolean carriesAny() { return java == Object.class || java == ANY_VALUE; }
 
-        /** The Fortress type's simple name; () for (). */
-        public String name() {
-            return fortress instanceof TraitType ? ((TraitType) fortress).getName().getText() : fortress.toString();
-        }
-
         /**
          * Whether t is the row's type, a trait or object at any static arguments: a Java class says nothing of
          * the static arguments of the trait whose values it carries, as FortressArrayStore of its elements' type.
@@ -132,9 +127,15 @@ public final class NativeTypes {
             if (!(fortress instanceof TraitType))
                 return fortress instanceof AnyType ? t instanceof AnyType : NodeUtil.isVoidType(t);
             if (!(t instanceof TraitType)) return false;
-            Id mine = ((TraitType) fortress).getName(), its = ((TraitType) t).getName();
-            return its.getText().equals(mine.getText())
-                && its.getApiName().unwrap(unit).getText().equals(mine.getApiName().unwrap().getText());
+            Id its = ((TraitType) t).getName();
+            return names(its.getText(), its.getApiName().unwrap(unit).getText());
+        }
+
+        /** Whether the row's type is the trait or object of this name that this api, or the component of its name, declares. */
+        public boolean names(String name, String api) {
+            if (!(fortress instanceof TraitType)) return false;
+            Id mine = ((TraitType) fortress).getName();
+            return mine.getText().equals(name) && mine.getApiName().unwrap().getText().equals(api);
         }
 
         /** The Java method that takes a value of this row's type to the row that an import reads, or null where it needs none. */
@@ -377,8 +378,8 @@ public final class NativeTypes {
     }
 
     /**
-     * What a path knows of the types of a declaration whose body is a native operation.  The checker compares
-     * types; walk, which has none, compares names.
+     * What a path knows of the types of a declaration whose body is a native operation: the checker has the
+     * static types of its parameters, walk the types that it names.
      */
     public interface Declaration {
         /** The names of the operation's arguments, self first in a method. */

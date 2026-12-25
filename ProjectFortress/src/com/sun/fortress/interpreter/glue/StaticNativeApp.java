@@ -8,14 +8,13 @@ import com.sun.fortress.compiler.runtimeValues.FortressImplementationError;
 import com.sun.fortress.exceptions.FortressError;
 import com.sun.fortress.interpreter.Driver;
 import com.sun.fortress.interpreter.evaluator.Environment;
-import com.sun.fortress.interpreter.evaluator.types.FTraitOrObjectOrGeneric;
 import com.sun.fortress.interpreter.evaluator.types.FType;
+import com.sun.fortress.interpreter.evaluator.types.LanguageTypes;
 import com.sun.fortress.interpreter.evaluator.values.*;
 import com.sun.fortress.interpreter.glue.prim.JavaBufferedReaderObject;
 import com.sun.fortress.interpreter.glue.prim.JavaBufferedWriterObject;
 import com.sun.fortress.nodes.*;
 import com.sun.fortress.nodes_util.NodeUtil;
-import com.sun.fortress.useful.HasAt;
 import edu.rice.cs.plt.tuple.Option;
 
 import java.lang.reflect.InvocationTargetException;
@@ -44,7 +43,7 @@ public class StaticNativeApp extends NativeMeth {
     private final int selfAt;        // index of self among the declared parameters, or -1
     private int arity;
 
-    static String typeName(TypeOrPattern t) {
+    private static String typeName(TypeOrPattern t) {
         if (t instanceof TupleType && ((TupleType) t).getElements().isEmpty()) return "()";
         if (t instanceof NamedType) return ((NamedType) t).getName().getText();
         return null;
@@ -67,93 +66,68 @@ public class StaticNativeApp extends NativeMeth {
             || c == FortressBufferedWriter.class || c == FortressBufferedReader.class;
     }
 
-    /** The component whose own FlatString declares the library's String values. */
-    static final String FLAT_STRING_COMPONENT = "FlatString";
-
     /**
-     * The name at which a value of the type t, declared in the environment e, is read, or null: t's own name,
-     * which no program can give its own type where the table has it, except FlatString; that is the library's
-     * own only as the api FlatString's, or where the component FlatString declares it.
+     * Whether t, written in the component unit, is the row's type.  A name of another component's type holds
+     * its api; a name without one is a type of unit itself, and none of the table where unit is not known.
      */
-    private static String nameOf(TypeOrPattern t, Environment e) {
-        String n = typeName(t);
-        if (!"FlatString".equals(n)) return n;
-        Option<APIName> api = ((NamedType) t).getName().getApiName();
-        return FLAT_STRING_COMPONENT.equals(api.isSome() ? api.unwrap().getText() : component(e)) ? n : null;
+    private static boolean isRow(NativeTypes.Row r, TypeOrPattern t, APIName unit) {
+        if (!(t instanceof NamedType)) return t instanceof Type && r.names((Type) t, unit);
+        Id name = ((NamedType) t).getName();
+        APIName api = name.getApiName().unwrap(unit);
+        return api != null && r.names(name.getText(), api.getText());
     }
 
-    /** As nameOf, for the declaring type t, the type of a method's self. */
-    static String selfName(FType t) {
-        String n = t.getName();
-        return "FlatString".equals(n) && !FLAT_STRING_COMPONENT.equals(declaringComponent(t)) ? null : n;
-    }
-
-    /** The name of the component that declares the trait or object t, by the environment in which t was built; or null. */
-    static String declaringComponent(FType t) {
-        return t instanceof FTraitOrObjectOrGeneric ? component(((FTraitOrObjectOrGeneric) t).getWithin()) : null;
-    }
-
-    /**
-     * The name of the component in which the environment e lies, read from its top level, whose
-     * location is that component's node (CUWrapper); or null.
-     * A native component's object is built in an environment at its own declaration, under the
-     * component's top level.  The linker gives one component to a name, so in a run the component's
-     * name and a type's own name identify the type's declaration.
-     */
-    private static String component(Environment e) {
-        if (e == null) return null;
-        try {
-            HasAt at = (e.isTopLevel() ? e : e.getTopLevel()).getAt();
-            return at instanceof Component ? NodeUtil.nameString(((Component) at).getName()) : null;
-        } catch (RuntimeException x) {    // an environment with no top level
-            return null;
-        }
+    /** Whether the declaration is a method: its operation has self beside the declared parameters, or self is one of them. */
+    static boolean hasSelf(NativeOperation op, Applicable defn) {
+        return op.getArgs().size() > NodeUtil.getParams(defn).size() || NodeUtil.selfParameterIndex(defn) >= 0;
     }
 
     /**
      * The helper of the operation that is the body of defn, by the table's one rule (NativeTypes.choose), at
-     * the declared types' names, as the environment e of the declaration reads them.  declarer is the type of
-     * self, where it is known; where it is not, any Java type that walk holds takes self.  A declaration
-     * without a result type is refused by NativeApp.init.
+     * the types that defn declares, as the environment e of the declaration reads them.  declarer is the type
+     * of self, where it is known; where it is not, any Java type that walk holds takes self.  A declaration without a result type is refused by NativeApp.init.
      */
     static NativeTypes.Choice choose(NativeOperation op, final Applicable defn, final FType declarer, Environment e) {
-        final List<String> names = new ArrayList<String>(), types = new ArrayList<String>();
-        boolean hasSelf = op.getArgs().size() > NodeUtil.getParams(defn).size();
+        final List<String> names = new ArrayList<String>();
+        final List<TypeOrPattern> types = new ArrayList<TypeOrPattern>();   // null for self, and where none is declared
+        if (hasSelf(op, defn)) {
+            names.add("self");
+            types.add(null);
+        }
         for (Param p : NodeUtil.getParams(defn)) {
-            if (p.getName().getText().equals("self")) { hasSelf = true; continue; }
+            if (p.getName().getText().equals("self")) continue;
             names.add(p.getName().getText());
-            types.add(p.getIdType().isSome() ? nameOf(p.getIdType().unwrap(), e) : null);
+            types.add(p.getIdType().unwrap(null));
         }
-        if (hasSelf) {
-            names.add(0, "self");
-            types.add(0, declarer == null ? ANY_SELF : selfName(declarer));
-        }
-        final String result = hasResultType(defn) ? nameOf(NodeUtil.getReturnType(defn).unwrap(), e) : null;
+        final Type result = hasResultType(defn) ? NodeUtil.getReturnType(defn).unwrap() : null;
+        final APIName unit = LanguageTypes.component(e);
         return NativeTypes.choose(op.getText(), new NativeTypes.Declaration() {
+            private boolean isSelf(int i) { return i == 0 && names.get(0).equals("self"); }
+
             public List<String> arguments() { return names; }
 
             public boolean carries(NativeTypes.Row r) { return r.java == void.class || carried(r.java); }
 
             public boolean takes(int i, NativeTypes.Row r) {
-                return r.name().equals(types.get(i)) || ANY_SELF.equals(types.get(i));
+                if (isSelf(i)) return declarer == null || r.names(declarer.getName(), LanguageTypes.declaringComponent(declarer));
+                return isRow(r, types.get(i), unit);
             }
 
             public boolean gives(NativeTypes.Row r) {
-                return !hasResultType(defn) || r.name().equals(result);
+                return result == null || isRow(r, result, unit);
             }
 
             public String types() {
-                List<String> shown = new ArrayList<String>(types);
-                if (!names.isEmpty() && names.get(0).equals("self")) shown.set(0, self());
-                return (shown.size() == 1 ? shown.get(0) : "(" + String.join(", ", shown) + ")") + "->" + declaredResult(defn);
+                List<String> shown = new ArrayList<String>();
+                for (int i = 0; i < names.size(); i++) shown.add(isSelf(i) ? self() : shown(types.get(i)));
+                return (shown.size() == 1 ? shown.get(0) : "(" + String.join(", ", shown) + ")") + "->" + shown(result);
             }
+
+            private String shown(TypeOrPattern t) { return typeName(t) != null ? typeName(t) : String.valueOf(t); }
 
             public String self() { return declarer == null ? "self" : declarer.getName(); }
         });
     }
-
-    /** The name of a self whose type is not known. */
-    private static final String ANY_SELF = "self";
 
     StaticNativeApp(Method m, Applicable defn) {
         this.m = m;
