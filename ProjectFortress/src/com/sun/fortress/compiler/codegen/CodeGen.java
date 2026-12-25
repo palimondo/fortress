@@ -5085,7 +5085,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         ClassPlan plan = new ClassPlan(STypesUtil.declToTraitType(x), false, typeAnalyzer, thisApi(), cnb.className);
         amongMembers = plan.underItsConditions();
         Map<String, ClassPlan.Entry> planned =
-            plan.classEntries(payload != null ? null : ClassPlan.ofFirstSupertrait(extendsC, typeAnalyzer, thisApi()));
+            plan.classEntries(payload != null ? null : ClassPlan.ofFirstSupertrait(extendsC, typeAnalyzer, thisApi()), exportedTraits());
         checkCompilable(plan);
         cw.atInstance(plan.atInstance(planned));
         cw.startBridges();
@@ -5880,7 +5880,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         // but they don't yet.
         /* The bridges from inherited declarations and the dispatch methods among them, each
          * where the trait's own methods leave its name and descriptor free (CodeGenClassWriter). */
-        Map<String, ClassPlan.Entry> planned = plan.classEntries(ClassPlan.ofFirstSupertrait(extendsC, typeAnalyzer, thisApi()));
+        Map<String, ClassPlan.Entry> planned = plan.classEntries(ClassPlan.ofFirstSupertrait(extendsC, typeAnalyzer, thisApi()), exportedTraits());
         newcg.checkCompilable(plan);
         newcg.cw.atInstance(plan.atInstance(planned));
         newcg.cw.startBridges();

@@ -79,7 +79,7 @@ final class ClassPlanComparison {
             String code = NamingCzar.jvmTypeDesc(type, api, Flatten.Role.INTERFACE) + (isTrait ? NamingCzar.springBoard : "");
             ClassPlan plan = new ClassPlan(type, isTrait, STypesUtil.analyzerInside(decl.getHeader(), outside), api, code);
             if (isTrait) show(b, "interface", plan.interfaceEntries(exported, NodeUtil.getExtendsClause(decl), outside));
-            show(b, isTrait ? "class" : "object", plan.classEntries(ClassPlan.ofFirstSupertrait(NodeUtil.getExtendsClause(decl), outside, api)));
+            show(b, isTrait ? "class" : "object", plan.classEntries(ClassPlan.ofFirstSupertrait(NodeUtil.getExtendsClause(decl), outside, api), exported));
             for (String clash : plan.clashes) b.append("  CLASH ").append(clash).append('\n');
         } catch (RuntimeException e) {
             b.append("  NOPLAN ").append(e).append('\n');
@@ -110,7 +110,7 @@ final class ClassPlanComparison {
         }
         ClassPlan first = payload != null ? null
             : ClassPlan.ofFirstSupertrait(NodeUtil.getExtendsClause(decl), outside, api);
-        against(isTrait ? "class" : "object", plan, plan.classEntries(first), isTrait ? plan.slots(null) : null, isTrait ? cnb.fileName + NamingCzar.springBoard : cnb.fileName);
+        against(isTrait ? "class" : "object", plan, plan.classEntries(first, exported), isTrait ? plan.slots(null) : null, isTrait ? cnb.fileName + NamingCzar.springBoard : cnb.fileName);
         if (isTrait)
             for (Map.Entry<ClassPlan.Member, ClassPlan.Member> h : plan.hiddenBesideKnown(exported).entrySet()) {
                 differences++;

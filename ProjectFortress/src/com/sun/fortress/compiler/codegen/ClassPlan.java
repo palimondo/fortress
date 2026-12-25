@@ -778,16 +778,28 @@ public final class ClassPlan {
      * extends no trait's class.
      *
      * A trait's class leaves out a slot whose name and descriptor the code of a declaration
-     * has (takenByCode).
+     * has (takenByCode), and those that only methods ask for that no api of the component,
+     * exported, declares.  The interface of the unexported methods answers these
+     * (interfaceEntries), and the JVM takes a class's method before an interface's: an object
+     * of another component would run it beside a second supertrait's more specific one, of
+     * which that component does not know.  An object of this one writes each itself.
      */
-    Map<String, Entry> classEntries(ClassPlan first) {
+    Map<String, Entry> classEntries(ClassPlan first, Map<String, TraitIndex> exported) {
+        Set<String> known = new java.util.HashSet<String>(), unexported = new java.util.HashSet<String>();
+        for (Member m : members) {
+            Set<String> asked = known(exported, m) ? known : unexported;
+            for (String name : new String[] { m.methodName(), NamingCzar.ownName(m.methodName(), true) }) asked.add(name + m.desc());
+            if (elementsDesc(m) != null) asked.add(m.methodName() + elementsDesc(m));
+        }
+        unexported.removeAll(known);
         Map<String, Entry> out = new TreeMap<String, Entry>();
         for (Member m : members)
             if (m.own && m.hasBody && isTrait)
                 put(out, new Entry(m.generic() && dispatches(m) ? NamingCzar.ownName(m.methodName(), true) + Naming.GENERIC_METHOD_FINDER_SUFFIX_IN_TRAIT
                                    : m.staticName(), m.staticDesc(), Kind.BODY, null, new Answer(m, Collections.<Member>emptyList()), m));
         for (Entry e : slots(first).values()) {
-            if (!isTrait || !out.containsKey(e.key())) put(out, e);
+            if (unexported.contains(e.key())) e.inherited = false;
+            if (!isTrait || !unexported.contains(e.key()) && !out.containsKey(e.key())) put(out, e);
         }
         return out;
     }
