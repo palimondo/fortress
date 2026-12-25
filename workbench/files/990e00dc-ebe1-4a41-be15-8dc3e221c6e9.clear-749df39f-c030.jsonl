@@ -60,3 +60,5 @@
 {"id": "755861b1-233a", "file": "/tmp/claude-0/s/942566632896/scratchpad/why-this-way/REPORT.md", "how": "searched", "part": "23-23 25-25", "words": "22 of 25|41 of 41|33 of 192|38 to 79|25 to 40K"}
 {"id": "79f45eec-47ed", "file": "explorations/coordinator/batch-roles/rung.md", "version": "525790228955", "how": "read", "part": "37-37, filtered"}
 {"id": "79f45eec-47ed", "file": "explorations/coordinator/batch-roles/record.md", "version": "e36b5a057a03", "how": "searched", "part": "3-3 11-12 17-17 26-26 30-30 34-34 36-36 38-38, filtered", "words": "fact"}
+{"id": "71e8bc42-5af6", "file": "explorations/coordinator/review-queue.md", "version": "7f1f7107cf1f", "how": "searched", "part": "123-123 538-538, filtered", "words": "724", "entries_cut": ["Q-724"]}
+{"id": "71e8bc42-5af6", "file": "explorations/coordinator/review-queue.md", "version": "7f1f7107cf1f", "how": "read", "part": "part, filtered"}
