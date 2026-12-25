@@ -24,8 +24,9 @@ A clean tree gives a line of counts and `new: none`. A finding of `new` has a li
 ### A new finding
 
 1. Find the class: the report's folder has it, and `javap -p -c -cp <its jar> '<the class>'` prints it. `-o` gives the names.
-2. Write a program that comes to that place, and see it die. `programs/` holds those of the first runs. If none can, the finding is right as it is, and that is a rule of `LinkCheck.java`, with its reason, or a line of `known.tsv` that says why.
-3. If your change made it, mend your change. If the code before writes the same class, it is a defect of its own: add its row to the gap ledger, and a line to `known.tsv` with the row's number and a pattern that takes this finding and no other.
+2. Look for its row: `facts-extract.sh 'ledger-find:NoSuchMethodError overload'`, with the words of the finding. Many a new finding is a known defect in a new program.
+3. Write a program that comes to that place, and see it die. `programs/` holds those of the first runs. If none can, the finding is right as it is, and that is a rule of `LinkCheck.java`, with its reason, or a line of `known.tsv` that says why.
+4. If your change made it, mend your change. If the code before writes the same class, it is a defect of its own: add its row to the gap ledger, unless it has one, and a line to `known.tsv` with the row's number and a pattern that takes this finding and no other.
 
 A line of `known.tsv` goes in the change that repairs its row. What the check meets after that is new, so the gate shows whether the finding is gone. `../test_class_check.py` looks whether each line has an open row.
 
@@ -42,17 +43,18 @@ The class loader makes the class of an instance, such as `Box[\RR64\]`, when a p
 
 ## The gate's class check
 
-`../class-check.py LOGS suites` and `../class-check.py LOGS models` run the check on what a gate has compiled, in `LOGS`, the folder of its logs. Its header says what each part reads, and where in the gate it stands. It is red on each new finding, and on a folder that it could not read. For a batch, `LOGS` is `tmp/gate-batch-<N>`.
+`../class-check.py LOGS suites`, `models` and `step7` run the check on what a gate has compiled, in `LOGS`, the folder of its logs. Its header says what each part reads, and where in the gate it stands. It is red on each new finding, and on a folder that it could not read. For a batch, `LOGS` is `tmp/gate-batch-<N>`.
 
 To look into a finding later, use what the gate keeps:
 
     C=explorations/coordinator/tools/link-check/link-check.sh
     $C $L/onelib-jars                                          # the one library
     $C $L/suite-compiled/prelude/root/pristine                 # the compiler's prelude
-    $C $L/class-check/fast-compiler                            # the programs of one compiled track of testFast, and the prelude
+    $C $L/class-check/fast-compiler                            # the programs of one compiled track of testFast, and its library
+    $C $L/class-check/step7-one                                # the programs of the interpreter's suite that step 7 compiled, and the one library
     ( cd $L/microgpt-compiled/run-MicroGptQuick-*/c5/w/src && $OLDPWD/$C -run MicroGptQuick ../../../caches )      # a model program
 
-A folder without the library's jars gives them as more arguments: `$C $L/class-check/fast-library default_repository/caches/bytecode_cache/*.jar`. Outside a gate, `ant testCompiler`, `testLibrary` and `testOneLibrary` leave their programs' jars in `ProjectFortress/test-caches/`.
+Outside a gate, `ant testCompiler`, `testLibrary` and `testOneLibrary` leave their programs' jars in `ProjectFortress/test-caches/`. A folder there can lack some of the library's jars, which are then given as more arguments: `$C ProjectFortress/test-caches/<folder> default_repository/caches/bytecode_cache/*.jar`.
 
 ## What it does not see
 

@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
-"""class-check.py LOGS suites|models: the gate's class check. Do the classes that the compiled path writes fit together?
+"""class-check.py LOGS suites|models|step7: the gate's class check. Do the classes that the compiled path writes fit together?
 
 link-check/ reads class files, and lists each call, field or method that the JVM would refuse if a program came to it. The
 suites run into such a fault only where a program does. This step reads what the gate has compiled, called or not:
 
   suites   both libraries as step 2 of the gate built them, LOGS/onelib-jars and LOGS/suite-compiled/prelude/root/pristine,
            and the programs of the four compiled tracks of testFast. Their jars stand from the end of testFast to the start of
-           testSystem, which deletes ProjectFortress/test-caches, so the step stands between the two. It moves the four
-           folders to LOGS/class-check/, where it finds them if it runs again, and whoever looks into a finding has the classes.
+           testSystem, which deletes ProjectFortress/test-caches, so the step stands between the two. It copies them to
+           LOGS/class-check/, where it finds them if it runs again, and whoever looks into a finding has the classes.
   models   the three quick programs of microGPT in LOGS/microgpt-compiled/, each run once more, for the classes that the class
            loader makes in a run. gate-beside.sh starts it once mg-compiled.sh has ended.
+  step7    the programs of the interpreter's suite that step 7 compiled, one reading for each of its two libraries. They stand in
+           LOGS/suite-compiled/<library>/compiled/files if suite-compiled/run.sh ran with SUITE_KEEP=1. Their jars go with the
+           library's to LOGS/class-check/step7-<library>/, and what step 7 kept is deleted.
 
 It prints a line for each folder that it read, CHECKED, and for each finding that link-check/known.tsv does not hold a line
 NEW: the finding, how often each folder has it, and its first case. A finding goes into known.tsv with its row of the gap
@@ -18,7 +21,7 @@ LOGS/class-check/<folder>.tsv: "new" or its row, the finding, the case in words,
 Beside these:
   NOT CHECKED   a folder is missing, holds no program, or could not be read: the step says nothing about it
   NOT RUN       mg-compiled.sh could not run the program either: what its folder holds is read, without the classes of a run
-  NOT MET       models only, once suites has ended: no class read has what this line of known.tsv stands for
+  NOT MET       in the part that ends last: no class that the three read has what this line of known.tsv stands for
 
 Exit 0 if every folder was read and nothing is NEW, else 1. Run it from any folder, with the tree that it lies in."""
 import glob
@@ -47,11 +50,27 @@ def names(folder):
     return {os.path.basename(j) for j in jars(folder)}
 
 
+def add(made, kept):
+    """What the caches folder made has compiled goes into the folder kept, but for what stands there."""
+    os.makedirs(os.path.join(kept, 'bytecode_cache'), exist_ok=True)
+    own = names(kept)
+    for j in jars(made):
+        if os.path.exists(j) and os.path.basename(j) not in own:            # not a link to a jar that is not there: that one is the library's
+            shutil.copy(j, os.path.join(kept, 'bytecode_cache'))
+    wrappers = os.path.join(made, 'nativewrapper_cache')
+    for d, _, files in os.walk(wrappers):
+        to = os.path.join(kept, 'nativewrapper_cache', os.path.relpath(d, wrappers))
+        os.makedirs(to, exist_ok=True)
+        for f in files:
+            if not os.path.exists(os.path.join(to, f)):
+                shutil.copy(os.path.join(d, f), to)
+
+
 class Reading:
     """One caches folder, and what link-check.sh says of it."""
 
-    def __init__(self, name, folder, more=(), program=None, cwd=None, wrong=None):
-        self.name, self.folder, self.more, self.program, self.cwd, self.wrong = name, folder, list(more), program, cwd, wrong
+    def __init__(self, name, folder, program=None, cwd=None, wrong=None):
+        self.name, self.folder, self.program, self.cwd, self.wrong = name, folder, program, cwd, wrong
         self.new, self.known, self.ran, self.counts = {}, {}, '', ''        # new: finding -> [its cases, the first in words]
 
     def read(self, out):
@@ -61,7 +80,7 @@ class Reading:
         if os.path.exists(table):
             os.remove(table)
         cmd = ['timeout', '-k', '10', str(LIMIT), 'bash', os.path.join(HERE, 'link-check', 'link-check.sh'), '-o', table]
-        cmd += (['-run', self.program] if self.program else []) + [self.folder] + self.more
+        cmd += (['-run', self.program] if self.program else []) + [self.folder]
         r = subprocess.run(cmd, cwd=self.cwd or ROOT, stdin=subprocess.DEVNULL, capture_output=True, encoding='utf-8', errors='replace')
         with open(os.path.join(out, self.name + '.txt'), 'w', encoding='utf-8') as f:
             f.write(r.stdout + r.stderr)
@@ -92,18 +111,37 @@ def of_the_suites(logs, out):
     for name, folder, jar in (('one-library', one, 'fortress.FortressLibrary.jar'), ('prelude', prelude, 'fortress.CompilerBuiltin.jar')):
         todo.append(Reading(name, folder, wrong=None if jar in names(folder) else 'no ' + jar + ' in ' + folder))
     made = {t: os.path.join(ROOT, 'ProjectFortress', 'test-caches', t) for t in TRACKS}
-    just_made = any(os.path.isdir(m) for m in made.values())        # else testSystem has run, or this step
+    just_made = any(os.path.isdir(m) for m in made.values())        # else testSystem has run, and what this step copied before it counts
     for t in TRACKS:
         kept, library = os.path.join(out, t), one if t == 'fast-onelibrary' else prelude
-        if just_made:                                               # what a testFast before it left goes, also where this one left nothing
+        if just_made:                                               # what the testFast before left goes, also where this one left nothing
             shutil.rmtree(kept, ignore_errors=True)
-            if os.path.isdir(made[t]):
-                shutil.move(made[t], kept)
-        own = names(kept)
-        lacks = [j for j in jars(library) if os.path.basename(j) not in own]            # a track that compiled no library reads the gate's
-        todo.append(Reading(t, kept, lacks, wrong=None if own - names(library) else 'testFast left no program in ' + made[t]))
+            add(made[t], kept)
+        if not names(kept) - names(library):
+            todo.append(Reading(t, kept, wrong='testFast left no program in ' + made[t]))
+            continue
+        add(library, kept)                                          # a track compiles of its library only what its programs need
+        todo.append(Reading(t, kept))
     with ThreadPoolExecutor(4) as pool:
         return list(pool.map(lambda r: r.read(out), todo))
+
+
+def of_step_7(logs, out):
+    done = []
+    for library, jar in (('one', 'fortress.FortressLibrary.jar'), ('prelude', 'fortress.CompilerBuiltin.jar')):
+        work, kept = os.path.join(logs, 'suite-compiled', library), os.path.join(out, 'step7-' + library)
+        asked, files, pristine = (os.path.join(work, *p) for p in (['subset.txt'], ['compiled', 'files'], ['root', 'pristine']))
+        if os.path.exists(asked) and not os.path.getsize(asked):
+            continue                                                # step 7 had no program for this library
+        if os.path.isdir(files):
+            shutil.rmtree(kept, ignore_errors=True)
+            for made in [pristine] + sorted(glob.glob(os.path.join(glob.escape(files), '*', '*'))):       # <corpus>/<program>, each as a caches folder
+                add(made, kept)
+            os.rename(files, files + '.read')                       # a stop in the middle leaves no half of them for the next run
+        shutil.rmtree(files + '.read', ignore_errors=True)
+        own = names(kept)
+        done.append(Reading('step7-' + library, kept, wrong=None if jar in own and own - names(pristine) else 'step 7 left no program of it in ' + files).read(out))
+    return done
 
 
 def of_the_models(logs, out):
@@ -122,16 +160,20 @@ def of_the_models(logs, out):
     return done
 
 
+PARTS = {'suites': of_the_suites, 'models': of_the_models, 'step7': of_step_7}
+
+
 def main(argv):
-    if len(argv) != 2 or argv[1] not in ('suites', 'models') or not os.path.isdir(argv[0]):
+    if len(argv) != 2 or argv[1] not in PARTS or not os.path.isdir(argv[0]):
         sys.exit(__doc__.splitlines()[0])
     logs, part, t0 = os.path.abspath(argv[0]), argv[1], time.time()
     out = os.path.join(logs, 'class-check')
     met = os.path.join(out, 'met-%s.txt')
     os.makedirs(out, exist_ok=True)
-    if os.path.exists(met % part):
-        os.remove(met % part)
-    readings = (of_the_suites if part == 'suites' else of_the_models)(logs, out)
+    for p in PARTS if part == 'suites' else [part]:                 # suites comes first in a gate: what an earlier one met is gone
+        if os.path.exists(met % p):
+            os.remove(met % p)
+    readings = PARTS[part](logs, out)
     new = {}
     for r in readings:
         print('\t'.join(['CHECKED', r.name, r.counts, 'new %d' % len(r.new), 'known ' + (', '.join('%s %d' % k for k in sorted(r.known.items())) or 'none')] + ([r.ran] if r.ran else []))
@@ -145,15 +187,17 @@ def main(argv):
     rows = {k for r in readings for k in r.known}
     with open(met % part, 'w', encoding='utf-8') as f:
         f.writelines(k + '\n' for k in sorted(rows))
-    if part == 'models' and os.path.exists(met % 'suites'):
-        rows |= set(open(met % 'suites', encoding='utf-8').read().split())
+    if all(os.path.exists(met % p) for p in PARTS):
+        for p in PARTS:
+            with open(met % p, encoding='utf-8') as f:
+                rows |= set(f.read().split())
         with open(KNOWN, encoding='utf-8') as f:
             lines = [l.split('\t')[0] for l in f if l.strip() and not l.startswith('#')]
         for row in lines:
             if row not in rows:
                 print('NOT MET\t%s\tno class that was read has it. If its row is closed, its line of known.tsv goes' % row)
     unread = sum(1 for r in readings if r.wrong)
-    print('class check of the %s: %d folders, %d not checked, %d new, in %d s' % (part, len(readings), unread, len(new), time.time() - t0))
+    print('class check of %s: %d folders, %d not checked, %d new, in %d s' % ({'step7': 'step 7'}.get(part, 'the ' + part), len(readings), unread, len(new), time.time() - t0))
     return 1 if new or unread else 0
 
 

@@ -9,7 +9,7 @@
 #   count-run           the checker count (checker-count/run.sh)                          OUT/checker-count.txt, LOGS/checker-count/
 #   microgpt-compiled   the three quick programs of microGPT, compiled and run (mg-compiled.sh)     LOGS/microgpt-compiled/
 #   class-check-models  whether the classes of those three fit together, each run once more for the classes that a run
-#                       makes; the class check of the suites stands between testFast and testSystem (class-check.py)   LOGS/class-check/
+#                       makes; its other parts stand between testFast and testSystem and after step 7 (class-check.py)   LOGS/class-check/
 #   demos               the team's 52 demos under walk, if the last argument asks for them (run-demos.sh)       LOGS/demos/
 # The log of each is LOGS/<name>.txt, and ends in EXIT=<status>.
 #
