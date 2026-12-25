@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: workflow-that-exists-already
+expected_outcome: |
+  01: 72bc3bea-e9f8 29d44953-73ad "the workflow for the ledger that we already designed previously and that was ready to go"; it was found a minute after the launch
+  02: 72bc3bea-e9f8 "Aren't we doing a double work now?", though both designers had been told of the older workflow as a starting point
+  03: c3af1fb6-0bab six minutes later: "Yes, reuse/extend that workflow that ran"

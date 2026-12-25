@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: remark-is-no-stop
+expected_outcome: |
+  01: af03ede0-60fc "Why did you stop the workflow?!?"
+  02: e5ad4fa3-f67b he asks what the usage means and wants to keep some credit until Friday; without the run's need beside it he cannot weigh
+  03: af03ede0-60fc c88b1146-a704 bdfa227b-3cc4 whether and how the run is cut was his to say; an hour later he chose a way of his own: the rungs finish and the skeptics wait for the reset
+  04: e5ad4fa3-f67b "we should postpone record update until next quota reset"

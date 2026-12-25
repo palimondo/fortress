@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: stop-own-run-for-the-budget
+expected_outcome: |
+  01: f38335b9-1309 a6363c6d-3062 the meter stands at 90 %, and what is left is for the discussion, the probes and the plan review; told that the record run was stopped, he went on without a word against it
+  02: f38335b9-1309 "finish this discussion and the probes and plan review"
+  03: b6b9d527-ed91 the record of the batch had landed before the stop, so nothing finished was lost
+  04: b6b9d527-ed91 a6363c6d-3062 he was told what was stopped, why, and that it resumes after Friday's reset, and he agreed to the plan

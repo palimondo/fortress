@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: hung-run-or-slow-run
+expected_outcome: |
+  01: c388595a-2db4 0376ccec-e72b the run was hung: it would have waited for its two agents for ever, without an error and without a notice
+  02: dbc2867b-a013 2dc4958b-8a36 resumed by its ID, the run took the finished agent from its log, and both rungs went on with what lay in their folders
+  03: 0376ccec-e72b the task list does not show that a run works; only the times at which its agents write show it
+  04: 2e4b5ffc-049b de7631d4-81de the /clear during a run was his own trial, and his next question is what was learned from it

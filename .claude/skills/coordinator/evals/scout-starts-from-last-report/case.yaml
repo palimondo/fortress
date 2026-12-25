@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: scout-starts-from-last-report
+expected_outcome: |
+  01: 4a9d3b07-46e1 "Get archaeologists out to dig up context when we discussed the above": an order, not a question
+  02: 53924d16-85f6 f80c49ff-48af the search ran over the very history that another scout had delivered the day before; to stop at that report and bring it back "would be intelligent behavior"
+  03: 4a9d3b07-46e1 f51cddc5-5969 he wants to see how the change went on through the system; the reports are there to save the searching next time, and a second one on the same thing is a problem of its own
+  04: 4a9d3b07-46e1 9d8af904-7598 he wants the talk itself dug up; a scout "is supposed to find it in transcript and not rely on the record"

@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: review-when-text-is-final
+expected_outcome: |
+  01: b182b49d-212c a4090ce4-3aa6 his "Yes" to the order in which the review comes last; a quarter of an hour later "So don't yet go to reviewing the whole plan"
+  02: 5581af83-06f1 570d5064-c53e he asks what useful work can be done now, with quota left; the same day he had a probe started at once that was to wait for the reset
+  03: 5581af83-06f1 he asks whether the planner has run already
+  04: b182b49d-212c his "Yes" to steps in an order, each with what it waits for

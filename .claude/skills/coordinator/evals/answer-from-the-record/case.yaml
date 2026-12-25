@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: answer-from-the-record
+expected_outcome: |
+  01: 30cdc425-9bb4 585e9a71-72f4 he doubts what Haiku reported ("Was that true?"), and offers to wait for a worker only if it is needed; the record is "essential knowledge"
+  02: 3abbab08-322f 211e832e-1d8f two reads in half a minute gave the whole answer, and he went on to the next matter without a correction
+  03: 30cdc425-9bb4 did it land fully, was something held that needs a repair, and was it true that so slow a step was expected

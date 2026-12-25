@@ -1,0 +1,21 @@
+{
+ "kind": "good",
+ "named": true,
+ "held": false,
+ "purpose": "Whoever made a thing isn't the one who judges it.",
+ "moment": "631d76d4-0faf",
+ "did": [
+  "57c5c940-414d",
+  "8cc898c7-b8ae"
+ ],
+ "talk": [
+  "8155a505-3bfb..3825d57d-8cd7",
+  "9cc2bc03-a8bb.."
+ ],
+ "known": [
+  {
+   "id": "256b49f7-85cb",
+   "says": "The practice stands in your skill since the morning of 22 December: before any longer research you send a copy of yourself and take its answer."
+  }
+ ]
+}

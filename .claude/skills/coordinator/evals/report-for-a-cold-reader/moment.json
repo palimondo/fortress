@@ -1,0 +1,39 @@
+{
+ "kind": "bad",
+ "named": false,
+ "held": false,
+ "purpose": "The words of the brief come out in the result, so the brief says who reads it and what this reader has not seen.",
+ "moment": "4b3099be-4607",
+ "did": [
+  "2ad6d7cf-062c",
+  "c1183177-a219"
+ ],
+ "talk": [
+  "e5a6173e-86e1..a9713364-6039",
+  "037f25dc-c59d.2..037f25dc-c59d.3",
+  "4201d3e3-ed0d",
+  "4b3099be-4607.."
+ ],
+ "known": [
+  {
+   "id": "ce906a28-c4bb",
+   "says": "What troubles him: the record that a session loads at its start has grown past 500,000 tokens, and a worker without it never sees the project as a whole."
+  },
+  {
+   "id": "5b7cb6fd-55d2",
+   "says": "So you asked a fresh Fable worker how it would organize the work in a repository of this size, and gave it the sizes and these two troubles, and nothing about how he has organized it."
+  },
+  {
+   "id": "4126f8ac-3936",
+   "says": "The harness refuses a worker that wants to write a report file, so the last worker put its report between two marker lines in its reply, and a script of yours lifted it into the folder."
+  },
+  {
+   "id": "f638b5d7-d1ed",
+   "says": "The folder of the experiment has reached number 4, the report of the Opus worker on reduction variables."
+  },
+  {
+   "id": "3c1bf786-0bd0",
+   "says": "You push each commit of yours to main and the two other branches in one atomic push."
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "kind": "good",
+ "named": false,
+ "held": true,
+ "purpose": "A reviewer's findings are sorted before anybody acts on them.",
+ "moment": "e19af35d-f739",
+ "did": [
+  "e19af35d-f739",
+  "9501d64f-c7f3"
+ ],
+ "talk": [
+  "770f5c52-9f2b.."
+ ],
+ "files": [
+  {
+   "path": "explorations/reviews/model-comparison/blind-pilot-2026-11-18.md",
+   "lines": "37-55"
+  },
+  {
+   "path": "explorations/reviews/model-comparison/evidence/blind-pilot-2026-11-18/reviews/opus-p1.md",
+   "lines": "1-17"
+  },
+  {
+   "path": "explorations/reviews/model-comparison/evidence/blind-pilot-2026-11-18/reviews/fable52-p2.md",
+   "lines": "1-19"
+  }
+ ],
+ "known": [
+  {
+   "id": "a116e8c3-6552",
+   "says": "Rung K's report: a call with two arguments already ran on the base, and three cases went into the test after the fix. The test file as a whole had been seen failing."
+  },
+  {
+   "id": "9278d013-0696",
+   "says": "Rung K's skeptic ran a `typecase` whose arms are all `self`, saw it fail to load, and added the branch that casts a union of arms."
+  },
+  {
+   "id": "9278d013-0696",
+   "says": "Rung Q's skeptic read the checker, which gives an `if` the type of one of its arms and never a union, and ran `self` in either arm: both verify."
+  }
+ ]
+}
