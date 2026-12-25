@@ -63,3 +63,9 @@
 {"id": "71e8bc42-5af6", "file": "explorations/coordinator/review-queue.md", "version": "7f1f7107cf1f", "how": "searched", "part": "123-123 538-538, filtered", "words": "724", "entries_cut": ["Q-724"]}
 {"id": "71e8bc42-5af6", "file": "explorations/coordinator/review-queue.md", "version": "7f1f7107cf1f", "how": "read", "part": "part, filtered"}
 {"id": "adbe83c4-837f", "file": "explorations/coordinator/climb-batch-workflow.md", "version": "faea3c0c6c2f", "how": "read", "part": "61-61, filtered"}
+{"id": "d72115d0-722e", "file": "explorations/coordinator/batch-roles/skeptic.md", "version": "cab9a228e344", "how": "searched", "part": "13-13 19-19, filtered", "words": "delete\\|free"}
+{"id": "d72115d0-722e", "file": "explorations/coordinator/batch-roles/gather.md", "version": "6335f478abe3", "how": "searched", "part": "7-7 11-11 23-23 27-27 32-32 36-36, filtered", "words": "delete\\|free"}
+{"id": "d72115d0-722e", "file": "explorations/coordinator/batch-roles/every-role.md", "version": "a34de2bbc3a2", "how": "searched", "part": "24-25 37-37", "words": "delete\\|free"}
+{"id": "d72115d0-722e", "file": "explorations/coordinator/batch-roles/skeptic.md", "version": "cab9a228e344", "how": "searched", "part": "13-13 19-19, filtered", "words": "disk\\|worktree remove\\|tmp/"}
+{"id": "d72115d0-722e", "file": "explorations/coordinator/batch-roles/gather.md", "version": "6335f478abe3", "how": "searched", "part": "7-7 11-11 23-23 27-27 32-32 36-36, filtered", "words": "disk\\|worktree remove\\|tmp/"}
+{"id": "d72115d0-722e", "file": "explorations/coordinator/batch-roles/every-role.md", "version": "a34de2bbc3a2", "how": "searched", "part": "24-25 37-37", "words": "disk\\|worktree remove\\|tmp/"}
