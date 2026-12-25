@@ -67,7 +67,21 @@ class CoercionDesugarer extends Walker {
   override def walk(node: Any) = node match {
     case c @ SCoercionInvocation(_, _, expr) =>
       desugarCoercion(c, this.walk(expr).asInstanceOf[Expr])
+    case t: TupleExpr if t.getVarargs.isNone && t.getKeywords.isEmpty =>
+      asItsElements(t, super.walk(t).asInstanceOf[TupleExpr])
     case _ => super.walk(node)
+  }
+
+  /**
+   * The walked tuple, with its elements' types where one of them has a type
+   * of its own now: a pair that is coerced in another keeps the type of its
+   * element that needs no coercion, and lies below the type coerced to.
+   */
+  private def asItsElements(before: TupleExpr, walked: TupleExpr): Expr = {
+    def types(t: TupleExpr) = toListFromImmutable(t.getExprs).map(getType(_))
+    val now = types(walked)
+    if (now == types(before) || now.exists(_.isEmpty)) walked
+    else addType(walked, NF.makeTupleType(NU.getSpan(walked), toJavaList(now.map(_.get))))
   }
 
   /** Desugar the given coercion, using the given arg. */
