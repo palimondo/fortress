@@ -319,6 +319,9 @@ public class ForeignJava {
         // Also, not a bijection.
         NativeTypes.Row row = NativeTypes.importRow(imported_type.getDescriptor(), simpleMethodName, isResultType);
         if (row != null) return row.fortress;
+        if (imported_type.getSort() != Type.OBJECT)
+            throw StaticError.make("No Fortress type (yet) for foreign Java type descriptor '" + imported_type.getDescriptor() +
+                                   "' of the method " + simpleMethodName, importing_package);
 
         String internal_name = imported_type.getInternalName();
         String package_name = getPackageName(internal_name);

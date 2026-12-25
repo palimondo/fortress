@@ -25,6 +25,7 @@ import com.sun.fortress.compiler.OverloadSet;
 import com.sun.fortress.scala_src.types.TypeAnalyzer;
 import com.sun.fortress.nodes.APIName;
 import com.sun.fortress.nodes.IdOrOpOrAnonymousName;
+import com.sun.fortress.runtimeSystem.Naming;
 import com.sun.fortress.useful.Debug;
 import com.sun.fortress.useful.MultiMap;
 
@@ -103,7 +104,7 @@ public class FortressMethodAdapter extends ClassVisitor {
         else if ((access & Opcodes.ACC_PRIVATE) != 0)
             // No wrapper can call another class's private method.
             Debug.debug(Debug.Type.COMPILER, 1, "Don't visit private Method ", name);
-        else if (SignatureParser.unsayable(desc))
+        else if (unsayable(name, desc))
             Debug.debug(Debug.Type.COMPILER, 1,
                     "Don't visit Method with unsayable desc", name);
         else {
@@ -113,6 +114,15 @@ public class FortressMethodAdapter extends ClassVisitor {
         }
 
         return new MethodVisitor(Opcodes.ASM9) {};// super.visitMethod(access, name, desc, signature, exceptions);
+    }
+
+    /** Whether the method takes or gives a byte or a short, or an array for which the table has no row. */
+    private static boolean unsayable(String name, String desc) {
+        List<String> types = Naming.descriptorTypes(desc);
+        for (int i = 0; i < types.size(); i++)
+            if ("BS[".indexOf(types.get(i).charAt(0)) >= 0
+                && NativeTypes.importRow(types.get(i), name, i == types.size() - 1) == null) return true;
+        return false;
     }
 
     /** The type at which a wrapper takes or gives a value of a foreign Java type, and the row of the table that converts it. */
@@ -135,16 +145,15 @@ public class FortressMethodAdapter extends ClassVisitor {
         Debug.debug(Debug.Type.COMPILER, 1, "generateNewBody: ", name,
                     " with desc ", desc);
 
-        SignatureParser sp = new SignatureParser(desc);
-        
+        List<String> types = Naming.descriptorTypes(desc);
         List<Position> args = new ArrayList<Position>();
         StringBuilder buf = new StringBuilder("(");
-        for (String s : sp.getJVMArguments()) {
+        for (String s : types.subList(0, types.size() - 1)) {
             Position arg = new Position(s, name, false);
             buf.append(arg.signature);
             args.add(arg);
         }
-        Position result = new Position(sp.getJVMResult(), name, true);
+        Position result = new Position(types.get(types.size() - 1), name, true);
         String fsig = buf.append(")").append(result.signature).toString();
 
         // FORWARDING METHOD, only with type conversions on the way in/out!
@@ -162,8 +171,7 @@ public class FortressMethodAdapter extends ClassVisitor {
         Debug.debug(Debug.Type.COMPILER, 1, "className = ", inputClassName,
                     " name = ", name, " access = ", access);
 
-        mv.visitMethodInsn(Opcodes.INVOKESTATIC, inputClassName, name, sp
-                .getSignature());
+        mv.visitMethodInsn(Opcodes.INVOKESTATIC, inputClassName, name, desc);
         
         result.row.toFortress(mv);
 
