@@ -155,6 +155,10 @@ The curator's worry that the additions above were exemptions in place of sharper
 - `references/delegating.md`: the update of a document is struck ("The brief keeps the job" says it), the token spend ("An estimate tells you when to look"), and the report that was not written ("look at the commit and not only at the message").
 - `references/record.md`, "The pass", step 2: a replaced decision is struck. `SKILL.md`, "A premise that he corrects", has it.
 
+### The rules go back to the night's words, 2026-12-25, 15:08 UTC
+
+At the curator's word of that hour, "I'd prefer more of a revert to after the principled rewrite state.", each rule reads again as at `b41e46a780`, and the lines of the two sections above on "Stopped work goes on", the effort and "An ask" are history. The facts stay as corrected: the review queue's two files and the hook `clone-at-arrival.py`. Put back from git, word for word, by the coordinator.
+
 # The text up to `8ba00e9c91`
 
 The skill was written from scratch on 2026-10-13 by the skill writer, from the writer's task `explorations/coordinator/process-engineering/coordinator-writer-task.md`. Entries are cited by number (`facts-extract.sh P-143`). "HELD n" is line n of `explorations/coordinator/HELD.md` at `55847bd34`. "Protocol" is `explorations/protocol.md` and "README" is `explorations/coordinator/README.md` at `fb1aa7c7b`. "Settled by the coordinator" marks a default that the coordinator took in the writer's task, section 4, on 2026-10-13.

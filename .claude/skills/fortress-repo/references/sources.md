@@ -2731,3 +2731,7 @@ The curator's worry that the additions above were exemptions in place of sharper
 - "Keep the team's work": the idea is what is kept, and a different idea in place of a whole design is the curator's choice. P-210. The example of the store of components and the list of what needs no look are struck.
 - "Repair a fault where it arises": a clean build repairs nothing (P-211), in place of a rule on where cleaning is allowed. A known limit is still to be repaired (P-180). Which rows a rung mends stands in `records.md`, "Reading the record", alone.
 - "What stays only with you is lost": the pointer to the report's items stands where the report is named.
+
+### The rules go back to the night's words, 2026-12-25, 15:08 UTC
+
+At the curator's word of that hour, "I'd prefer more of a revert to after the principled rewrite state.", the four passages of `SKILL.md` above read again as at `b41e46a780`, and the lines on their new words are history. One example stays out, `ant clean` after a source was deleted: it has been false since climb batch 45 (F-623). The facts stay as corrected. Put back from git, word for word, by the coordinator.
