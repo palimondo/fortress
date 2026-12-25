@@ -371,3 +371,57 @@ The tree with all eight was built and tested; the trees after 6 and after 7 were
 **In the tree's own caches of the prelude the class check then shows two cases,** `CacheParts` and `NbTakenHelper`. They are the unit tests' own classes, as in section 7.4.
 
 **Nothing of the two sides is lost.** `main` was merged into the end of `probe/together` by `git merge-tree`, without resolving anything. That tree differs from `fc96368f8e` in the files with conflicts, and in 25 others. Each of the 25 is an edit of this section or its report.
+
+### 8.8 `probe/facts-fields`, on the eight
+
+| | Commit | Piece | Repairs of another piece inside it | Files, lines |
+|---|---|---|---|---|
+| 9 | `6bd702aab7` | `probe/facts-fields`, `06747a501c` | | 43, +1895 −352 |
+
+It closes R-1610 and brings two draft rows and changes of FACTS: `../facts-fields/REPORT.md`, section 8.
+
+**What git reports**, five files:
+
+| Place | What stands, and why |
+|---|---|
+| `ManglingClassWriter.java` | `probe/runtime-alone`'s place, `runtimeSystem/`, and its open methods; the piece's text of the registry. `stampedHeader`, for which rung N had written its reader of names, goes with the other code that opened the jars of components |
+| `CodeGen.forTraitDecl` | the switch's `interfaceWriter`, which takes the class's header from its caller now, and the piece's `TypeClasses`, which decides that header |
+| `CodeGenerationPhase.java` | the imports of both sides |
+| `MainWrapper.java` | `probe/runtime-alone`'s start, without its line on `componentClasses`: the names of the components to initialize come from the check of the parts |
+| `GraphRepository.fingerprint` | the tree's text, unchanged. The piece's edit there is not needed: point 1 below |
+
+**What git does not show:**
+
+1. **Which Java classes have a wrapper (with `probe/native-node`).** A caches folder has one wrapper for a Java class, so code that names it is good only while that wrapper is this build's. The piece asked this of every Java class in the fingerprint. `probe/native-node` adds the helpers that a component names in a string, and a comment can hold such a name too. No compile writes a wrapper for a class that only a comment names. Built that way, each compile of such a program made its code again: `ProgramPartsJUTest.testAHelperThatAStringNames`, "the date of its code after a compile of the same expected:<…07:52:55.828…> but was:<…07:52:56.688…>". Now the code itself says it: the list of classes beside it names each wrapper that it calls, also those of helpers that no source names. `ComponentCode.has` asks for these. The same test then finds the code made, and made again where the wrapper's note is another version's. A run refuses a wrapper without a note too.
+2. **The interface of a trait's unexported methods (with the switch).** It is one more class that `forTraitDecl` writes, and `TypeClasses` gives its header. It is not published, since no other component names it, and `ComponentFactsJUTest` says that it stands above its own component's class alone.
+3. **Readers of names beside the one reader (with rung N).** `TypeClasses` took a class's own component out of a name by a pattern over the brackets. It asks `CompiledName.withStems` now (P-204).
+4. **`ClassPlanComparison`** read class files through a method that the piece deletes. It calls `ManglingClassWriter.file`.
+5. **A test of run 1 counted on empty caches.** `ComponentStoreJUTest.testACheckWithASwitchTurnedDoesItsWork` counts the trees that a check makes. A build empties no folder now, so on the second run in a tree it found those of the first: "round 0 expected:<1> but was:<4>". It forgets them first, as the other tests of the class do.
+6. **The class check reads whatever a folder names (with `probe/class-check-gate`).** A second gate in one tree, after a repair, would have read what the first gate's atomic runs had compiled, with the repaired library beside it, and could have named calls that only old code makes. `library-build.sh` takes the names of another build's code, and its wrappers, out of the tree's two folders once it has made the libraries. `test_library_build.py` has the case.
+
+**What run 1 did to the caches stands beside the piece without a conflict.** The switches in the fingerprint (`ProjectProperties.switchesSet`) make an entry's name finer. `BuildSweep`, which removes the classes of a deleted source, runs where the property `sources.unchanged` is not set, and the target `readStamps` still sets it. `seed-worktree.sh` has run 1's first lines and the piece's text on F-404.
+
+### 8.9 The runs of `probe/facts-fields`
+
+The runs were made at the piece's commit without point 6 of section 8.8. That point changes `library-build.sh` and its test alone, and what uses them ran after it.
+
+| What | Result |
+|---|---|
+| `ant compileAll`, both libraries | built |
+| the class check of both | the one library `new: none`; the prelude the two cases of section 8.7, which are the unit tests' own classes |
+| `compiler_tests`: near tests, 418 files | `OK (824 tests)` |
+| `compiler_tests`: every expected failure with its link half, 659 files, in one JVM | `OK (660 tests)`: nothing to promote |
+| `one_library_tests`: near tests and every expected failure, 205 files, in one JVM | `OK (460 tests)` |
+| walk: the programs with natives, and those that either side changed | `OK (89 tests)` |
+| unit tests, 21 classes: `ProgramPartsJUTest`, `ComponentFactsJUTest`, `ComponentStoreJUTest`, `NeighbourCompilesJUTest`, `KeptChoiceJUTest`, `TreeReadBackJUTest`, `SiblingFolderJUTest`, `RunTimeAloneJUTest`, `StampingJUTest`, `CompiledNameJUTest`, `NativeTypesJUTest`, `EntryJUTest`, `TreeCheckJUTest` and `MethodSizeJUTest` among them | no failure |
+| `ProgramPartsJUTest` on the one library | `OK (6 tests)` |
+| the distance and the checker's count | total 0, no crash |
+| `test_run.py`, `test_classify.py`, `test_link_check.py`, `test_class_check.py`, `test_gate_beside.py`, `suite-compiled/test_library.py`, `workflow-scenarios.js`; after point 6 `test_library_build.py` | `OK`, "problems: 0" |
+| `class-plan/compare.sh`, the libraries and the rows | `NEW: 0` |
+| byte oracle against a build of the eight | 5 jars of 339 differ, `FLIPS 52, caught 52`; the 24 atomic programs and the three quick checks pass on both sides |
+
+**The 5 jars** are the stamped classes of `AlsoArmThrowsJoinsCompiled`, `AtomicThrowRevertsCompiled`, `AtomicTopLevelObjectVar`, `atomic0` and `atomic1`, as `facts-fields/REPORT.md`, section 5, declares. No class in them differs. Each has two classes more, where it had one more on the branch: `CompilerAlgebra.Equality` at `CompilerLibrary.GeneratorZZ32`, and now also at `RR32`. The cause is the same: the class of `CompilerLibrary` is initialized before `run`, in programs that name it and do not use it. On this tree a program that uses it, as `atomic2`, has both classes on either side.
+
+**The wrappers.** After the runs, each wrapper that this build's code names in the two caches folders has its note, 21 and 22 of them. No test's output has the message of a refused run.
+
+**Not run:** a whole suite, a gate, and any timing.
