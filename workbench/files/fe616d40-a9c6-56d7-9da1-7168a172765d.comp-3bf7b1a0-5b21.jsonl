@@ -273,3 +273,7 @@
 {"id": "646faf25-1f79", "file": "/tmp/claude-0/s/942566632896/scratchpad/newest-third/store.log", "how": "read", "part": "last 1, filtered"}
 {"id": "06fbb2ff-dd37", "file": "/tmp/claude-0/s/942566632896/scratchpad/newest-third/run.log", "how": "searched", "part": "23-23", "words": "part [0-9]+ of 17"}
 {"id": "06fbb2ff-dd37", "file": "/tmp/claude-0/s/942566632896/scratchpad/newest-third/store.log", "how": "read", "part": "last 1, filtered"}
+{"id": "ef281023-5b75", "file": "projects/-home-user-fortress/ad21c2cb-841e-4c30-bac9-e081aca78755.jsonl", "version": "eebdb78d49bc", "at": "origin/transcripts-probes", "how": "read", "part": "part"}
+{"id": "e19247f7-7ec8", "file": "/tmp/claude-0/s/942566632896/scratchpad/newest-third/run.log", "how": "searched", "part": "20-23", "words": "part [0-9]+ of 17"}
+{"id": "e19247f7-7ec8", "file": "/tmp/claude-0/s/942566632896/scratchpad/batch45/checkins.txt", "how": "read", "part": "last 25, filtered"}
+{"id": "38da063e-8c11", "timestamp": "2026-12-25T00:09:58.748Z", "file": "explorations/coordinator/BOOT.md", "version": "bf03a41751e5", "how": "given", "part": "part"}
