@@ -7,7 +7,7 @@
            --least 50     speaks only from this chance on
 
 For a text of the coordinator's of 200 characters or more, a script fetches what stood in the past beside it (pieces.py: the curator's own
-words on the matter, what was ruled or promised for the same purpose, when the same was put off, the record and the skills), and one bare
+words on the matter, what was ruled or promised for the same purpose, faults of the kind, when the same was put off, the record and the skills), and one bare
 session holds the text against it (only.md). It says something only if a piece shows what the text should have said and doesn't. Then the talk
 is searched again with the remark's own words, and a second session says whether it still stands (second.md). The words go to the coordinator,
 not to the curator: about 150 tokens. The first session costs about 2.5 cents at list price, the second, at every fifth text, about 2."""
@@ -24,7 +24,7 @@ sys.path.insert(0, HERE)
 sys.dont_write_bytecode = True
 import pieces as P                          # noqa: E402
 
-KINDS = ('his', 'before', 'limit', 'record')        # the four that held what the curator asked about; "work" gave false alarms, "names" and "order" little
+KINDS = ('his', 'before', 'fault', 'limit', 'record')       # those that held what the curator asked about; "work" gave false alarms, "names" and "order" little
 MODEL, EFFORT = 'claude-opus-5-6', 'low'
 SAY = 'Past check, by a script and a fresh reader who saw only your text and what the script found; it can be wrong. You wrote: "%s". %s The question: %s Look it up if you don\'t know. If it holds, put it right in a line; if not, let it go and don\'t mention this.'
 

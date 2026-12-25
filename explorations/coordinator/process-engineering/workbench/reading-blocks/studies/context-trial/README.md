@@ -36,5 +36,5 @@ It needs the folder of the study before (`STUDY`), whose moves are the keys. OUT
 - A rule finds by words, and not by meaning. It adds pairs of words and the marks' topics, no more.
 - The reader sees the last five texts of the talk, and not what the coordinator had in its context.
 - Readers and judges are the same model. A judge sees no arm, but knows the curator's question where that is what it judges.
-- The hook's settings, four kinds of pieces and a chance of 50, were chosen on the texts of the set `test`. The set `fresh` was read before that, but played no part in the choice.
+- The hook's settings, five kinds of pieces and a chance of 50, were chosen on the texts of the set `test`. The set `fresh` was read before that, but played no part in the choice.
 - Links are cut from the texts, as in the study before. One question of a reader's was wrong for that.

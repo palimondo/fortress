@@ -357,7 +357,7 @@ class Trial:
         save('%s/sound-%s-%s.json' % (self.out, which, turn), out)
         print('%d questions, %d sessions, $%.2f' % (number, len(jobs), self.spent()))
 
-    def remarks(self, which, least=50, kinds=('his', 'before', 'limit', 'record')):
+    def remarks(self, which, least=50, kinds=('his', 'before', 'fault', 'limit', 'record')):
         """[(text, number of the question, question, its piece)]: what past_check.py would say from the answers of the arm "only"."""
         have, out = load('%s/pieces-%s.json' % (self.out, which)), []
         for t, v in self.said(which, 'only').items():
@@ -367,7 +367,9 @@ class Trial:
 
     def second(self, which, turn='1', effort='medium', limit=40, size=6):
         """A second look at the remarks: a script searches the talk up to the text with the words of each, and another session says whether it stands."""
-        S, X, L = self.sessions(float(limit)), self.past, self.remarks(which)
+        S, X = self.sessions(float(limit)), self.past
+        old = {(x[0], x[1]) for p in ('%s/second-%s-%d.json' % (self.out, which, n) for n in range(1, int(turn))) if os.path.exists(p) for x in load(p)}
+        L = [x for x in self.remarks(which) if (x[0], x[1]) not in old]          # a later round looks only at what an earlier one did not have
         random.Random(500 + int(turn)).shuffle(L)
         jobs = []
         for k in range(0, len(L), int(size)):
