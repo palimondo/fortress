@@ -1,0 +1,22 @@
+(* The run-time type of an object that has a trait with an operator parameter through another such trait gives that trait's static arguments to a call that infers them. *)
+component XXXRunTimeTypeThroughOperatorTrait
+export Executable
+
+trait Mag[\T extends Object, opr ODOT\] end
+trait Mid[\T extends Object, opr OPLUS\] extends Mag[\T, OPLUS\] end
+object Direct extends Mag[\String, BOXPLUS\] end
+object Through extends Mid[\String, BOXPLUS\] end
+
+kind(x: Object): String = "any"
+kind[\T extends Object\](x: Mag[\T, BOXPLUS\]): String = "Mag"
+
+run(): () = do
+    direct: Object = Direct
+    through: Object = Through
+    assert(kind(direct), "Mag", "the trait itself")
+    println("REACHED")
+    assert(kind(through), "Mag", "through another trait")
+    println("PASS")
+end
+
+end

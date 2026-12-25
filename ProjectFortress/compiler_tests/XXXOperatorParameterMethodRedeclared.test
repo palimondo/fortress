@@ -1,0 +1,5 @@
+# The component's dispatch finds the static arguments of the subtrait's method from the values, whose run-time types hold no operator.
+tests=XXXOperatorParameterMethodRedeclared
+run
+run_out_contains=REACHED
+run_err_contains=java.lang.ClassCastException

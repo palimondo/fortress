@@ -1,0 +1,20 @@
+(* A subtrait declares again the functional method that an operator parameter names, and a call of the operator at the trait's instance runs the subtrait's. *)
+component XXXOperatorParameterMethodRedeclared
+export Executable
+
+trait Mag[\T extends Object, opr ODOT\]
+    opr ODOT(self, x: T): String = "Mag"
+end
+trait Mon[\T extends Object, opr ODOT\] extends Mag[\T, ODOT\]
+    opr ODOT(self, x: T): String = "Mon"
+end
+object Plus extends Mon[\String, +\] end
+
+run(): () = do
+    println("REACHED")
+    m: Mag[\String, +\] = Plus
+    assert(m + "s", "Mon", "the subtrait's")
+    println("PASS")
+end
+
+end

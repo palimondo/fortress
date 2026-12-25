@@ -1,0 +1,4 @@
+# The arm of a dispatch lists the method's static parameters before the trait's, and refuses a bound that names a later one.
+tests=XXXGenericMethodBoundedByItsTraitParameter
+compile
+compile_exception_contains=Bad Scoping of static parameters found during runtime inference codegen:T not declared before used in a bound
