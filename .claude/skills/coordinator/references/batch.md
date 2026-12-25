@@ -1,144 +1,128 @@
-# Running and reviewing a batch
+# A batch
 
-The batch workflow is `explorations/coordinator/climb-batch-workflow.js`, with its manual, `climb-batch-workflow.md`, beside it. Each role's instructions are its file in `explorations/coordinator/batch-roles/`. The stages run in this order:
+A batch changes the tree. It is planned as a list of changes, the rungs, and goes through the batch workflow in one or more runs. The script and the files of the roles do most of it. What is left to you is the planning, the go, the launch, a look at the run, the main tree, and the steps after the landing. The way of each stage stands in the manual, `explorations/coordinator/climb-batch-workflow.md`. It is long: `facts-extract.sh 'doc:explorations/coordinator/climb-batch-workflow.md#Before the launch'` prints one section. A script without a path lies in `explorations/coordinator/tools/`.
 
-1. The rungs, side by side: worker, then skeptic, then a judge and a repair where needed.
-2. The gather.
-3. The gate. At the same time the record's writer works, and then the merged-diff review.
-4. Where needed, the judges and the repairs, round after round until the gate is green.
-5. The landing stage.
-
-Each run goes through these stages and then every step of "The landing". Read a section of the manual when your work reaches it: `facts-extract.sh 'doc:explorations/coordinator/climb-batch-workflow.md#<heading>'`.
+**planner**
+: Opus worker that writes the batch record before the launch.
 
 **batch record**
-: `explorations/coordinator/CLIMB-BATCH-<N>.md`, written by the planner before the launch. Its rung sections are the workers' briefs; its other sections are for the curator.
+: `explorations/coordinator/CLIMB-BATCH-<N>.md`: how the batch is run, a section for each rung, which is its worker's brief, and sections for the curator.
 
 **manifest**
-: Batch record's first section, "The manifest, rung by rung", written by the planner: one entry for each rung, with its fields.
-
-**base**
-: Commit that the batch starts from.
+: Fields of each rung in the batch record, from which the script takes them.
 
 **gather**
-: Stage that merges onto `main` the rungs that their skeptic or a judge passed, one commit each, and builds the merged code.
+: Stage that puts the passed rungs onto `main`, one commit each, and builds the merged code.
 
-**record's writer**
-: Agent that writes what the merged rungs found into the record, and writes the landing record, `RECORD.md`.
+**skeptic, judge**
+: The skeptic attacks a rung after its worker, and mends it. A judge rules where the two disagree, and where the merged code fails.
 
 **merged-diff review**
-: Review of the gathered diff, the record and the points to report.
+: Review inside the run, of the merged change, by the role `reviewer.md`.
 
-**repair round**
-: One round of fixes on the merged tree, after the merged-diff review or the gate.
+**post-batch review**
+: Review after the landing, by one Opus worker that you send.
 
-**landing stage**
-: Last stage, which commits the gate's results, checks microGPT under walk and pushes.
+## Planning it
 
-**point to report**
-: Kind of change or finding that the batch record names (`fortress-repo`, its records part), such as a model line beyond the approved ones.
+**A batch goes somewhere.** Have the planner plan each batch toward PLAN's next target: the next result that its phases set. Name the target in its brief. Have the batch record say how the batch moves toward it. The post-batch review's list for the batch after is an input to the plan, not its target. That list is long, near and easy to take up, and a batch made from it is busy and moves nothing. A decision of the curator's on what microGPT needs first was once lost in this way for three weeks.
 
-**revival page**
-: Page that tells where the revival stands: `explorations/coordinator/process-engineering/revival-story.md` and its rendered `revival-story.html`, published at the URL that `explorations/coordinator/tools/revival-page/update.py` names, with a GitHub Pages copy under `docs/revival-story/`.
+**The code is looked at before more is built on it.** Every worker adds its case where it finds the others, and in the end nobody can change the compiler: the representation of the built-in types stood in twelve places. So before the planner starts, somebody reads the code that the target needs changed, and brings two lists. What is decided in more than one place becomes a rung that brings the places together, in a run before anything rests on it (P-204). What has no design yet that a worker could build gets a probe now (P-205).
 
-**checker count**
-: Errors that the compiled checker reports on the interpreter's library, up to each component's first error.
+**A rung is a task whose decisions are taken.** A worker that has to choose will choose, and everybody sees the choice when it has landed. So a question that a probe can answer is answered during the planning. If it is then still the curator's, it goes to him as an ask, and the planner takes the way that you recommend as its default. Where nobody can recommend one, the work waits for a later batch. What is hard or entangled comes as a finished patch from its probe. A plain repair goes to a rung as it is, because he does not want the batch done in probes.
 
-**distance**
-: All the compiled checker's errors on the interpreter's library, which must reach zero before the switch-over, the move of the compiled path onto the interpreter's library. The gate's distance stage counts them (`explorations/coordinator/tools/distance/run.sh`), and FACTS holds the current value.
+**A batch is full when it starts, and closed from then on** (P-207). A run costs hours of gate and review, whether it holds three changes or fifteen. So everything goes in whose decisions are taken, that moves the project on, and that can be merged. The batch record names for each run the rungs of a later run that can move up into it, since they stand on nothing that has not landed and share no file with the others. Then a rung that falls out before the start leaves no gap. What a run finds adds nothing to the batch, or the batch feeds itself without end: a gap goes to the gap ledger, other work to PLAN's list for the next planning, where it is weighed against everything else. What the batch's own rungs broke is no such find, and is repaired now.
+
+**Changes that meet are brought together before the run.** All rungs of a run start from the same commit and see nothing of each other. The merge comes late, and the agent there may not guess. So ask of each pair whether their edits collide, whether one has to be built on the other, and whether they pull one behaviour in two directions. Those that do go into different runs. Finished patches that may touch each other are tried on one tree first, by one worker, with a test where they meet.
+
+**No agent has learned Fortress, and the habits of Java and Scala mislead it.** The planner knows the whole field. So have it gather for each rung what that rung has to know from the record, the specification and the library: its briefing. The briefing helps the worker, who need not prove that it was read. Its words are neutral: "the decisions on record", not the curator's name.
 
 ## The go
 
-- Launch the batches in PLAN's order, each on the curator's go, once the batch before it has landed and its own batch record has no open question, apart from one taken at its default (below). In the message that asks for the go, list each default that the batch lands and each piece of the team's code that it deletes.
-- Before a batch is planned, have the code that PLAN's next target needs changed reviewed for its quality and its architecture. Ask the reviewer for two lists:
-  - each decision that the compiler makes at more than one decision site ("The landing", step 3);
-  - the work whose design needs a probe.
+Launch the batches in PLAN's order, each on the curator's go, once its own batch record has no open question, apart from one taken at its default (below). Wait until the record landing of the batch before has ended, so that the workers read the record and the skill as they are now. In the message that asks for the go, list each default that the batch lands and each piece of the team's code that it deletes. He answers for the tree, and he can answer only for what he has seen: 19 files of the team's were once deleted in a batch, and he learned of it afterwards and had them brought back.
 
-  Run the probes, then give the planner the review and their results. A rung that brings a decision into one place comes before a rung that builds on it. The two share a batch only by the rule for a pair of rungs, below.
-- Have the planner plan each batch toward PLAN's next target: the next result that its phases set. Name the target in its brief. Have the batch record say how the batch moves toward it. The post-batch review's list for the batch after is an input to the plan, not its target.
-- Pack the batch record with all the well-defined work on PLAN's road that moves the project forward and can merge. Work is well defined when its decisions are taken.
-- The batch's launch fixes its rungs. Until then, the batch record's reviews may change them. If a rung leaves a run that has not started, move a rung of a later run into its place, also after the batch's launch. The moved rung builds on no rung that has not landed, and changes no file that a rung of this run changes. If none fits, launch the run without one. Have the batch record name the rungs that can move into each run. Add no rung to a run that has started. For what a run finds, add no rung and no further run. The next planning weighs each finding against all the other work. A resume after a stop is no further run. A finding that the batch's own rungs do not repair becomes a ledger row if it is a gap in the tree. Otherwise, it becomes a line of PLAN's "list for the next planning".
-- Before you launch each run, replace the last run's `description` in the batch script's `meta` with one line for this run, in the launch commit. The line names the batch and the run, and says in plain words what the run changes. An example: "Climb batch <N>, run 2 of 3: ten repairs of pairs, sizes and fields". In the curator's client, every run's entry has the script's file name as its title, so the curator learns only from this line which batch runs.
-- A new deliverable still waits for its go (`SKILL.md`, "The curator's role and decisions"). Work that is not well defined, or that would put the batch's merge at risk, waits for a later planning. Two rungs put it at risk if their edits do not merge cleanly. If a rung needs another's result, or two rungs change one behaviour in different ways, put them in one batch only with the manifest's `landsOnlyWith`. It names the rung that a rung cannot land without.
-- If two finished patches can change each other's results, have one worker put them on one tree before the launch. The worker makes a commit for each, and a test for each place where they meet.
-- If a question that the batch record raises is the curator's to decide (`SKILL.md`), take its recommended default, and launch. Otherwise decide it. A question that is the curator's goes in the review queue, with the batch as the work that needs it. If that default would reverse a decision of the curator, hold that batch, and launch the repair batch (`explorations/coordinator/REPAIR-BATCH.md`) in its place.
-- Have the planner give each rung of the manifest a `phase` field. The field names the phase of PLAN that the rung's work moves forward. The planner chooses it by the guide in `explorations/coordinator/process-engineering/record-growth/rungs-classification.md`.
-- Have one Fable review read each coming batch record before the launch, with a go in advance. It is written for the curator in place of reading the record. Treat its questions as the batch record's. The review's file goes in `evidence/` beside the batch record, and gets no INDEX line.
+**A question of his does not hold up a launch, unless its answer cannot be taken back.** A choice that can be undone lands as the planner recommends. Its item stays in the review queue until he answers, and he may turn it round. That is no licence to be silent: a question that is known early goes to him early, while other work runs. What does hold up a launch is a hold, and between two runs a question on which the whole next run rests and which nobody can answer with confidence. Other work goes on meanwhile.
+
+**The principles that you heard from him are looked at now.** The workers read POSITIONS, not the held list. So before you ask for the go, show him the candidates that you gathered there. Each is a decision of its own, and the go is no yes to it. What he takes goes into POSITIONS before the launch, and a yes or a no takes the line off the list.
+
+**He sees on his phone which batch runs.** His app shows the script's file name for every run. The one thing that tells them apart is the line `description` in the script's `meta`, new for each run, in words that he can read: "Climb batch <N>, run 2 of 3: ten repairs of pairs, sizes and fields".
 
 ## The workflow
 
-- Between batches, improve the script, the manual and the roles' files where a batch showed a problem.
-- Keep in a role's file only the batch's own: the role's task, inputs and outputs, and who builds, checks, commits and pushes. Every other rule of how a worker works belongs to `fortress-repo`. Before you cut such a rule from a role's file, check that `fortress-repo` holds it and that the role's agent loads it.
-- Let every step spend the fewest workers that it needs. Unless a role has its own reason, have its file ask for no build, suite or measurement that another stage ran on the same code.
-- Build the base once, yourself, in a worktree where nobody compiles or runs (`args.baseBuild`; the manual, "Before the launch"). Every rung worktree is seeded from it, never built clean.
-- Let the planner give each rung its mission briefing, from the territory map (`explorations/coordinator/map/`), in neutral words: "the decisions on record", not the curator's name. Require no answers from the worker about how it searched.
-- At each landing, report the share of briefed agents that read the briefing at all. Aim for all of them. By the brief's order, none reads it in its first turn.
+A run goes through these stages: the rungs side by side, each with its worker, its skeptic and, if needed, a judge and a repair; the gather; the gate, with the record's writer beside it and then the merged-diff review; judges and repairs, round after round, until the gate is green; the landing, with microGPT's check under walk and the push. Each run of a batch goes through all of them, and then through every step of "The landing".
 
-## The roles
+**Nothing is built or run twice on the same code.** Hours of machine time for a result that was there already made the curator angry. One build of the starting commit serves all rungs. You build it once, in a worktree of its own, and nobody works in it. A stage uses what another one measured. One that measures again has a reason of its own, such as a skeptic that doubts the number.
 
-- The skeptic looks for faults in a rung's result, and repairs them itself.
-- If the specification, the library or a decision on record settles how to repair a fault, the repair lands. It lands also where it reaches a point to report, or a file that the rung's section does not name. The post-batch review's section "For the curator" lists such a file.
-- A judge rules in these cases. The first ruling runs on Opus, a second on the same rung or tree on Fable (`judgeTier`):
-  - worker and skeptic disagree;
-  - a worker reports that it cannot go on;
-  - the gate is red;
-  - the merged-diff review finds a fault in the code.
-- The gate's judge can rule that a line that made the gate red shows no fault. It gives its evidence, and nothing runs again for that line.
+**What is broken is repaired, and the batch goes on until it is.** It is not taken apart to find the green pieces. It ends without a landing when a judge rules that the curator has to decide, when a judge drops a rung, or after eight rounds, and such an end goes to him at once. If only the script or a role's file stood in the way, it is no question for him: mend that and resume the run. A red result of the gate is a sign and no verdict. One that a judge can show to be no fault is cleared, and nothing runs again for it.
 
-## The checker count and the distance
+**A small thing does not stop a large landing.** What can be undone lands, and he looks at it later. The batch record names the kinds of change that he wants to look at, and he is told of these and not asked. An output that nobody can explain, or that varied from run to run before, gets a row in the gap ledger, and its cause is looked for afterwards. A fault that the merged-diff review found and the repair left goes to the post-batch review. What the rungs broke is repaired without a question where the specification, the library or a decision settles how, also in a file that no rung was given.
 
-Until the switch-over lands, the gate of every batch reports the checker count and the distance. Neither number turns the gate red.
+**A lesson goes into the script, the manual or a role's file,** or the fault comes back in the next batch. In the script, one changed word of a message makes the agents of an open run work again, and between two batches it costs nothing. A role's file can be corrected at any time, since a message holds only its name (the manual, "A resume"). It says what this role is for, what it gets and gives back, and who builds, checks, commits and pushes. How a worker works stands in `fortress-repo`. If both say it, they drift apart, and a worker with a detailed file stops looking at the skill. So before a rule leaves a role's file, see that the skill has it.
 
-- The post-batch review ties every new or risen row of the count's table to a named rung edit.
-- It lists each line of the team's tests that a rung rewrote to keep its checked value, with its before and after.
+### The roles
 
-## Points to report and repairs
+Every agent runs on Opus, but for a judge's second ruling on the same rung or the same merged tree, which runs on Fable. The script chooses (`judgeTier`). What each role does stands in `explorations/coordinator/batch-roles/`.
 
-- A point to report that can be undone does not stop the batch, which lands with the point's default (`SKILL.md`, "Landed, then asked"). Its push can still be held ("The landing"). A point that is no decision becomes a ledger row, such as an output that a rung cannot explain or that the base already varies from run to run.
-- A fault in the code that the merged-diff review found and the repair round left does not stop a batch whose gate is green. Give it to the post-batch reviewer, for the list that the next planner reads. The merged-diff review happens once in each run.
-- Everything broken gets repaired: a red gate goes to a judge and a repair, and then to the next gate, until it is green. A batch ends without landing only where a judge rules that the curator has to decide, or drops a rung, or after eight rounds. Put such a batch to the curator at once, as a hold. If a role's file or the script stopped it, and no question of the curator's, mend that and resume the run (the manual, "A resume").
+### The checker count and the distance
+
+Both count errors of the compiled checker on the interpreter's library, and F-53 has their values. The **checker count** looks at the component `FortressLibrary` and stops in each unit at the first stage that fails. The **distance** counts every error over fourteen components, and has to be 0 before the **switch-over**, the move of the compiled path onto the interpreter's library. Until then each gate reports both. They show how much is left to do, so a rise fails no batch (P-39). But a rise that nobody can explain hides a mistake, so the post-batch review names its cause. The stage of the count turns the gate red in three cases: a crash that no rung announced, a table without a sum, and an instrumented copy of the checker that no longer matches the source.
+
+## Before the launch
+
+1. The review of the code, the probes, then the planner.
+2. Fable reviews the batch record in place of the curator's reading. It gets his own words on the target and says first whether this is the right batch (`references/delegating.md`, "Before you send somebody"). Then it edits the record, with a reason for each change. Read the diff. Its questions count as the batch record's own. Its review goes into `explorations/coordinator/evidence/`, with no line in INDEX.
+3. The go.
+4. The steps of the manual's "Before the launch": the base build, the briefings checked, the rungs' fields and the `description` put into the script, `workflow-scenarios.js`, the launch commit, the disk.
+5. The boot note names the check-in file, `<scratchpad>/batch<N>/checkins.txt`, since the note cannot be changed from the gather on.
+6. `Workflow({scriptPath: 'explorations/coordinator/climb-batch-workflow.js', args: {base: '<full hash>', baseBuild: '/home/user/fortress-base<N>'}})`. `lanes` in `args` says how many agents work side by side, 4 if it is not given. Write the arguments, the run's ID and the ID of each armed check-in into the check-in file. `list_triggers` finds a lost one.
+
+- `landsOnlyWith`, a field of the manifest, names a rung without which this one does not land. It ties the landing alone: each worker builds without the other's change. It serves a rung that is right in its own tree and wrong on `main` without the other.
+- `phase` is the phase of PLAN that the rung serves. The planner chooses it by the guide in `explorations/coordinator/process-engineering/record-growth/rungs-classification.md`.
+- In the record, a later run of a batch has a letter and a folder of its own: run 2 of climb batch <N> is climb batch <N>b.
 
 ## While it runs
 
-- At a boot, read the batch record's sections for the curator. Then run `explorations/coordinator/tools/run-status.sh <run> --long`, with the run's ID from the check-in file (below). For an agent that has finished, it prints how the result begins. For any other agent, it prints how many seconds ago the agent last wrote. The whole results are in the run's journal (`references/delegating.md`). At a check-in, run it without `--long`. It then prints two lines. The first says how many agents are done, which are at work, and when each last wrote. The second gives the free disk space, the machine's last start and the backup's last pass.
-- The rungs work in their own worktrees. From the gather on, the batch works in the main tree. At its first start, the gather stops if that tree holds a change, untracked files under `explorations/` excepted. Until then, commit there as usual, by named paths, and push at once from there. From the gather's start until the batch's push, change nothing there, the boot note included. In that time, push `main` from no tree: the landing stage pushes it. A compaction ask waits for the push.
-- Before the launch, name the check-in file in the boot note: `<scratchpad>/batch<N>/checkins.txt`, where `<N>` is the batch's number. After the launch, write the run's ID and each armed check-in's ID in that file. If the scratchpad loses a check-in's ID, find the check-in again with `list_triggers`.
-- Workers push to their own `wip/` branches as they go. A branch holds only what `main` is to hold (`fortress-repo`, its committing part).
-- If a process stop or the usage limit ends the run, resume it by `references/delegating.md`, "Interrupts and process stops", then the manual, "A resume". The limit drops no rung.
+**From the gather's start to the batch's push, the main tree belongs to the batch.** The gate tests exactly what lies there, so any other commit is untested code or a push that fails. Before the gather, commit there as always, and leave nothing uncommitted: the gather stops if the tree holds a change, untracked files under `explorations/` excepted. From then on change nothing in it, the boot note, the review queue and the record included, and push `main` from no tree. `run-status.sh` names the agents at work, so it shows when the gather has begun. What comes up meanwhile, such as a decision of his or a promised question, goes into the check-in file, which lies outside the tree, and into the record in the first turn after the push. The boot note waits for the push, so a compaction does too: tell him so when he asks for one. He wants no finer rule than this.
+
+**A run can be found and continued by somebody who remembers nothing.** The check-in file has its ID. What the agents did lies on their branches, `wip/...`, so a stop costs little, and no rung is given up because a limit was reached. To resume: `references/delegating.md`, "Interrupts and process stops", then the manual, "A resume".
+
+- `explorations/coordinator/tools/run-status.sh <run>` prints two lines on the agents, the disk and the backup, for a check-in. With `--long`, for a boot, it adds a line for each agent. Nobody opens transcripts for this.
+- At a boot, read the batch record's sections for the curator first. They bring you back into the matter.
 
 ## The landing
 
-A batch lands only when `ledger.py landing-check BASE` reports no finding. The record's writer and the merged-diff review repair what it finds.
+**A push that waits holds up only what needs the pushed commits.** The run's result has `pushHeld`, and `heldBy` with the reasons: a step that cannot be undone; one that still acts against a decision; a red result that a judge let pass without a word on it; code that changed after the gate and that no run tested. Steps 1 to 3 go on at once, on the local commits. Step 4 waits, since its workflow pushes `main` itself. If the batch's push is held, have the reviewer end its review with one line. The line names each landed change that must not reach `main`, or says that there is none. Have it commit and not push, since its commit goes out with the batch's.
 
-If the batch's result gives `pushHeld` true, take steps 1 to 3 at once on the local commits. Only these wait: the push, the parts of step 3's routing check that need the pushed hashes, and step 4, since the record-landing workflow pushes `main` itself. `heldBy` lists the reasons:
+On `main` stands only what was tested, goes against no decision of his, and can still be taken back. Each of these reasons says that something of this is missing. So put it to him, with what the review found, and push after his go. Where nothing of it is missing and the review names nothing, push without asking.
 
-- If each reason is a point to report that can be undone and does not act against the curator's word, this is the standing go. When the last line of step 3's review names no change, push the batch. When it names one, put it to the curator as a hold, and push only after the curator's go.
-- If any reason is another one, put it to the curator as a hold, and push only after the curator's go.
+1. `explorations/coordinator/tools/sweep-tasks.py --delete` removes the agents' to-dos from the list that every agent of the session is shown. While another workflow runs, add `--running`.
+2. Tell him that the batch has landed, or that its push is held and why. Name each decision in it in one line, so that he can stop one that he does not want.
+3. Send one Opus reviewer for the post-batch review (below). It changes nothing.
+4. When its review is committed, start the record landing: `Workflow({scriptPath: '/home/user/fortress/explorations/coordinator/tools/record-landing/record-landing.js', args: {batch: '<N>', base: '<BASE>', landing: '<LANDING>'}})`, with the commit from which the batch started and its landing commit.
+5. After it, see that the last rows of `explorations/coordinator/process-engineering/record-growth/rungs.csv` name the rungs that landed. The curator's widget on the phone reads this file. If they are missing, add one for each rung that `RECORD.md` says was applied, with the manifest's `phase` and title and the batch's last commit and its time. `rungs-classification.md` beside it explains the columns.
 
-The review's commit goes with that push. Then run step 4.
+### What the post-batch review is asked
 
-1. Sweep the batch agents' to-dos from the session's shared task list: `explorations/coordinator/tools/sweep-tasks.py --delete`. If another workflow still runs, add `--running`, which removes only the completed tasks. The agents write these to-dos themselves, and the harness shows the whole list to every agent.
-2. Name each decision that landed in one line.
-3. Have one Opus reviewer, which only reads, check the landed changes against the decisions on record and the library's way; measure misses by kind, the briefing's use and cost, and re-measuring; and run the routing check (the manual, "After the landing: the coordinator's routing"). If the batch's push is held, have the reviewer end its review with one line. The line names each landed change that must not reach `main`, or says that there is none. Have the review's section on cost count the tokens written in three spans, each on its own. Give the reviewer each span as two times, read from the commits and the workflow journals:
+The rungs were judged one by one, by agents in a hurry to land. One fresh reader looks at all of it together, and its list is what the next planner starts from. The review is `explorations/reviews/batch-<N>-review.md`. The record landing finds four of its sections by their headings: "The routing check", "For the curator", "The list for the next planning", and one whose heading has the word "false". As long as no file holds the reviewer's brief, ask for:
 
-   - the landing work of the batch before: from that batch's last commit to the end of its record-landing workflow;
-   - the preparation: from then to the launch of the batch under review;
-   - the run: from that launch to the batch's last commit, pushed or not.
+- the landed changes against the decisions on record and the library's own way;
+- what the agents missed, by kind, and what was measured twice;
+- each place in which a rung decides something that the compiler already decides elsewhere: how a value is represented or boxed, a mangled name, a dispatch arm, a rewrite by the class loader, the code for a `builtinPrimitive` binding. It is work for the next batch;
+- the faults that the merged-diff review found and the repair left;
+- the cause of each new or higher row of the checker count: the edit of a rung;
+- for the section "For the curator": each line of the team's tests that a rung rewrote, before and after, since it may hide that the language now behaves otherwise; and each file outside a rung's section that a repair touched;
+- as the routing check: whether every open row, question and step of the batch has a home;
+- the sentences of the skills that the landing made false;
+- what both checks of microGPT show, compiled and under walk;
+- how many of the agents that had a briefing opened it;
+- the cost, in three spans, because the curator wants to see what comes before and after a run as well: the landing work of the batch before, from its last commit to the end of its record landing; the preparation, from then to this launch; the run, from the launch to its last commit. Give the reviewer the times. `spend.py` counts from a time on, so a span is its sum from the start less its sum from the end, over the same folders, and a transcript counts where it last changed. `python3 explorations/coordinator/tools/batch-measures.py FOLDER...`, over this batch's runs and earlier ones to compare, explains the run by its roles, and does not replace the three sums.
 
-   Have the reviewer count a span as `spend.py` from its start less `spend.py` from its end, over the same folders. A transcript then counts in the span where it last changed.
+### What the record landing leaves to you
 
-   Give the reviewer also the folder of each Workflow run of the batch, `~/.claude/projects/-home-user-fortress/<session>/subagents/workflows/<run>/`, and those of earlier batches to compare. Have the reviewer run `python3 explorations/coordinator/tools/batch-measures.py <folder>...` on them. It prints the tokens written by role, and each worker's builds. It also prints the tokens written again after a prompt cache expired, and those written on each rung after its first skeptic. These numbers explain the span of the run. They do not replace it.
+**The workflow does the filing, and you judge the result.** It brings FACTS, POSITIONS, INDEX, PLAN and the review queue in line, then the chapter on how the revived language differs, `fortress-repo`, its page and the revival page, the one that tells where the revival stands. It commits and pushes on its own. Do not hold its work back, pick from it, or do it beside it. While it runs, write none of its files, and start no writer on `fortress-repo`. What he decides meanwhile waits in the check-in file again. Afterwards read what changed in FACTS and POSITIONS, by which you decide, and the landed `explorations/compile-ladder/climb-batch-<N>/record-landing/diff.md`, not the record. Ask: would I have done it otherwise?
 
-   Have the reviewer report each decision site that a rung added for a thing that code elsewhere already decides. The reviewer puts each in its list for the batch after. Each is work that moves the decision into the place that already makes it. The compiled path then keeps one place for each decision, not special cases. A decision site is code that chooses one of these:
-
-   - a value's representation, or a boxing;
-   - a mangled name, or a naming-table entry;
-   - a dispatch arm;
-   - a rewrite that the class loader makes;
-   - the code that a `builtinPrimitive` binding is compiled to.
-4. After the post-batch review is committed, run the record-landing workflow (`explorations/coordinator/tools/record-landing/README.md`). It brings FACTS, POSITIONS, INDEX, PLAN and the review queue in line with the landing. Its Land stage, the step that lands its commits on `main`, also pushes them. Then it runs the orientation workflow in update mode itself, on the entries that the landing added or changed. The orientation workflow writes new text for each section of `fortress-repo`'s `revival-changes.md` that these entries touch. Next, the workflow has the skill writer install the sections that the orientation judge accepts. The writer also brings in line the sentences of `fortress-repo`'s `SKILL.md` and other parts that the landing's changes to FACTS and POSITIONS made false, and no others. A new rule, or a change of a rule's meaning, is not made in the workflow: the writer lists it for you in its reports, `writer-1.md` and `writer-2.md` in `explorations/compile-ladder/climb-batch-N/skills/`. After the workflow ends, judge each such rule on its merits: what it protects against what it costs, its ground, and whether the skill already covers it. Then take it or drop it. Give the rules that you take to your own skill writer. They land after their cold read and the writer's fixes (`references/skill-rewrite.md`, "The method"). Name the rules that you dropped, with their reasons, in one line of the message that sends the curator the one line for the page of `fortress-repo` changes (below). The workflow runs a cold read of the writer's changes, and the writer fixes its flags. Then it has a worker update the page of `fortress-repo` changes (`references/skill-rewrite.md`, "The method", step 7), and pushes the writer's commits, as its Land stage pushes the record's. Last, if every push went through, it updates the revival page with `update.py`, commits and pushes the files that the script names, and republishes the page. No step of yours comes between. Its result gives one line: the commits and the link of the page of `fortress-repo` changes (the README, "The skill update"), then the revival page's commit and version (the README, "The revival page"). If the landing made no sentence of the skill false and the orientation judge did not run, no writer starts, and the line names only the revival page. While the workflow runs, start no skill-writer task of your own on `fortress-repo`.
-
-   Then read the workflow's commits on `main`, as the README's "Landing its result" says. If the result's `stopped` is set, take the step that the README gives for it there, or, for the revival page, in "The revival page": a stopped push leaves the commits on the local `main`, for you to push or take off. If a page's agent could not publish, the line names that page's files and URL: publish them yourself by that URL. Decide each held section of the orientation update, in its `queue.md`, as any decision: only one that is the curator's goes in the review queue. Ask whether you would have done anything differently. Tell the curator of its POSITIONS changes as `SKILL.md`, "Quiet times", says. Send the curator the one line for the page of `fortress-repo` changes (`SKILL.md`, "The curator's role and decisions") when "Quiet times" allows: while the curator is away, hold it with the reports of skill changes. Once the reviews show the workflow sound, read only its changes to FACTS and POSITIONS.
-5. After the record-landing workflow ends, read the last rows of `explorations/coordinator/process-engineering/record-growth/rungs.csv`. If the file holds no row of the landed batch, append one row for each landed rung, in the form of the header. Commit and push the file by its path. Take the values from these places:
-   - the rungs: the landing record that the record's writer writes, `explorations/compile-ladder/climb-batch-<N>/RECORD.md`, its rungs applied, less those under "Not landed". Not every rung in the manifest lands;
-   - each rung's `phase`, and its title as the label: the manifest;
-   - the landing's commit and UTC time: the batch's last commit.
+- `diff.md` names each change that the workflow's judge set aside, which it calls held: run it again, file it in the queue, or leave it. In its "For the curator" stands what the workflow set by itself, such as a "Needed by". It waits for you to confirm it.
+- `line`, one line with the commits and links, goes to the curator with the changes of POSITIONS (`SKILL.md`, "Quiet times"). If it names a page that could not be published, publish that by its URL.
+- The writer brings the sentences of `fortress-repo` in line that the landing made false. A new rule, or a change of a rule's meaning, it only lists, in `writer-1.md` and `writer-2.md` in `explorations/compile-ladder/climb-batch-<N>/skills/`. Judge each such rule on its merits: what it protects against what it costs, its ground, and whether the skill already covers it. Then take it or drop it. What you take goes to your own skill writer, and lands after its cold read and the writer's fixes (`references/skill-rewrite.md`). What you drop, you name with the reason, in one line of the message that carries `line`.
+- The sections of the chapter that were set aside in the same way lie in `explorations/compile-ladder/climb-batch-<N>/orientation/queue.md`. Decide each as any decision.
+- `stopped` says where and why it stopped. The workflow's `README.md` says what to do then. A run that stopped after the record's push goes on with `late: true`.

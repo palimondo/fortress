@@ -1,17 +1,21 @@
 # Exploring: a question that the record does not settle
 
-## The choices that are yours
+For a while your task is to find what the sources say, to write it down, and to see who may choose. Then you go back to building, and sooner if the record or `revival-changes.md` turns out to settle the question.
 
-The curator settles every conflict and every question about a decision of the curator. Any other choice is yours only if it meets all four of these conditions:
+## The procedure
 
-- It changes only one area.
-- It changes no line of the model program.
-- It changes no decision of the curator.
-- It can be undone.
+- `records.md` has the queries of the record. INDEX has a query of its own (`index:WORDS`).
+- If two of the team's sources disagree, `revival-changes.md` can hold the construct. The look there comes before the search of the record.
+- A decision's POSITIONS entry, and the notes that it names, show which evidence the decision used.
+- These help in a search of the original tree: the feature table and the phase map (`records.md`, "The places of a feature"), the map of design areas (below), the team's `\note{}` boxes (`specification.md`), and the history of a file (`records.md`, "The repository's history"). For a collection, begin in `ProjectFortress/BirdyLib/`: it holds the team's last word on `Map`, `Set`, `List` and `Pairs`, of 2012. Nothing builds or runs it.
+- `tests-writing.md`, "How a defect is recorded", says how each defect that you found is recorded, whether you repair it or the question stays open. `records.md`, "Writing to the record", says how a finding that is not a defect, such as a fact about the original tree, is recorded.
+- If your brief keeps you out of the ledger, the row goes into your report. Write it in a file, in the form that `records.md` gives for a new row, and correct it until `python3 explorations/coordinator/tools/ledger.py check --rows FILE` names no broken rule but the `?` in the number cell.
 
 ## Weighing the sources
 
-The type group is the part of the team that built the type checker and the compiler, from 2009 to 2012. Where their late positions disagree with the specification's earlier text, the late positions weigh more. These positions are:
+**The team's intent comes first, and its later word knows more.** The first specification was written before anybody had made the language run. Then the type group, the part of the team that built the type checker and the compiler from 2009 to 2012, learned what is possible. The revival knows less than either. So the team's later decision wins over its earlier one, where the team made it the language's rule (P-26), and `revival-changes.md` says where that is settled. What stays open the curator settles. For that, a report that sets the team's sources side by side says which of them is a late one. On a type rule, it also names the later works that you looked at, so that a gap can be seen: two judgements on the arrays once left out the paper of 2019, and only the curator noticed.
+
+Where the type group's late positions disagree with the specification's earlier text, the late positions weigh more. These positions are:
 
 - the exclusion rule;
 - compiled code specialised to each instantiation of a generic, which they kept;
@@ -24,7 +28,7 @@ The team's later work is outside the original tree. It is in these places:
 - `research/extracts/`: the POPL 2019 paper, Steele's talks of 2015 and 2016, and the project's web sites with the post of July 2012 that ended the project;
 - the reading of the team's 2012 patents: `explorations/reviews/mie-probes/patents-forest-rule.md`.
 
-If a conflict or a decision not taken needs the designers' reason for a rule, print the row of its design area. WORD is a word of the area, such as `coercion`, `juxtaposition`, `dispatch` or `Arrays`. A word can match several rows.
+If a conflict or a decision not taken needs the designers' reason for a rule, print the row of its design area (`$T`: `SKILL.md`, "The record"). WORD is a word of the area, such as `coercion`, `juxtaposition`, `dispatch` or `Arrays`. A word can match several rows.
 
     $T 'map:design-intent-sources.md#The map, by design area@WORD'
 
@@ -32,25 +36,22 @@ Then open the sources that the row names. Among them are the `\note{}` boxes and
 
     $T 'map:design-intent-sources.md#After the repository@WORD'
 
-When your report describes the team's sources on a question, say which of them is one of the late positions above. If the question is about a type rule, also name each later work that you checked.
+## The choices that are yours
 
-## The procedure
+**The work does not stop for a question, and no choice stays hidden.** What you choose can bind others: the specification, the library and the two paths have to agree in the end, and you see one of them. Choices made with such a local view were a great fault of the early runs. So the curator settles every conflict and every question about a decision of the curator. Any other choice is yours if it meets all four of these conditions:
 
-1. Search the record with the queries in `records.md`. If two of the team's sources disagree, look for the construct in `revival-changes.md` before you search the record.
-2. If the record or `revival-changes.md` settles the question, go back to building. Cite what settles it.
-3. If you have evidence against a decision of the curator, read its POSITIONS entry and the notes that it names. If the decision used your evidence, go back to building.
-4. Search the original tree. These help: the feature table and the phase map (`compiler.md`, "Before an edit"), the `\note{}` boxes and the map of design areas ("Weighing the sources"), and the history of a file (`records.md`, "The repository's history"). For a collection, begin in `ProjectFortress/BirdyLib/`: it holds the team's last word on `Map`, `Set`, `List` and `Pairs`, of 2012. Nothing builds or runs it.
-5. Before you write that something does not exist, search the record for it, INDEX included (`index:WORDS`).
-6. Decide whose choice it is, by "The choices that are yours".
-7. Record each defect that you found as `tests-writing.md`, "How a defect is recorded", says. If you make the choice and repair the defect, that is its item 1. If the question stays open, it is its item 3. Record a finding that is not a defect, such as a fact about the original tree, as `records.md`, "Writing to the record", says.
-8. If your brief does not let you edit the ledger, put the ledger row in your report:
-   1. Write the row in a file, in the form that `records.md` gives for a new row.
-   2. Run `python3 explorations/coordinator/tools/ledger.py check --rows FILE`. It counts the `?` in the number cell as a broken rule. Correct the row until the check names no other rule.
-   3. Copy the row into your report.
-9. If the choice is yours, make it. Report it as a decision.
-10. If the choice is the curator's, report it as a decision not taken. Give these:
-    - the question;
-    - each source, and its date ("Weighing the sources" says what else to note);
-    - each possible solution, and what it changes;
-    - which solution keeps the current behaviour.
-11. If you cannot get some evidence in your task, say in your report what is missing and how to get it.
+- It changes only one area: nobody who works in another has to follow it.
+- It changes no line of the model program.
+- It changes no decision of the curator.
+- It can be undone.
+
+If the choice is yours, make it. Take the way that lets the work go on and that is easiest to take back, and report it as a decision, so that somebody can still see it.
+
+If it is the curator's, leave it open, and make it ready to be decided. The curator has not read the passages that you have read, so your report has to hold all that the decision needs. The form of a decision not taken:
+
+- the question;
+- each source, and its date ("Weighing the sources" says what else to note);
+- each possible solution, and what it changes;
+- which solution keeps the current behaviour.
+
+If you could not get some piece of evidence, say which one, and how somebody can get it.

@@ -10,7 +10,10 @@
 : Harness's report on a test that JUnit counts as failed.
 
 **`XXX` test**
-: Gated expected failure. It asserts the answer that the specification gives, and fails today. The harness reports it green while it fails, and red when the defect is fixed.
+: Gated expected failure. The harness reports it green while its program fails, and red when it no longer does. Most assert the answer that the specification gives and that a defect withholds today. Some assert that a wrong program is refused.
+
+**compiled test folder**
+: One of the five folders with `.test` files for the compiled path: `compiler_tests/`, `library_tests/`, `parser_tests/`, `one_library_tests/` and `other_compiler_tests/`, all under `ProjectFortress/`.
 
 ## A test program
 
@@ -42,23 +45,38 @@ A test program has this form:
 
 ## Where a test goes, and how it passes
 
-Interpreter (walk): write `ProjectFortress/tests/Name.fss`, whose component is `Name`.
+A test goes into a folder that the suites run, because only there it is asked again at every gate.
+
+### Interpreter tests (walk)
+
+Write `ProjectFortress/tests/Name.fss`, whose component is `Name`.
 
 - Every `.fss` file there is gated, with no `.test` file needed.
 - It is green if it throws no exception, exits 0, and neither its standard output nor its standard error contains `fail` or `FAIL`. A longer word counts too: `failure` fails the test. Only a file whose name contains `QuickCheckTest` is exempt.
-- An api that it imports, and a helper component, go in `ProjectFortress/test_library/`. In `tests/`, a helper would run as a test.
+- An api that it imports, and the component that implements it, go in `ProjectFortress/test_library/`. In `tests/`, that component would run as a test.
 - The harness skips files whose names end in `Syntax.fss`, `DynamicSemantics.fss` or `Satisfiability.fss`, or contain `GenomeUtil`.
-- For a refusal at load, put `Name.test` beside `tests/Name.fss`, with `load_exception_contains=<message>`. A plain test is green if walk refuses the program at load as named. A failure while the top-level variables are initialised, or a static error of the parse or of a later phase before the run, such as the disambiguator's, counts as a refusal. The library's `fail` prints `FAIL:`, so a plain test in which it runs is red. Assert such a failure as a refusal at load: raise it in a top-level variable's initialiser, not in a `do` block, with `load_exception_contains=FailCalled`, as `tests/TrivialOpenRangeEveryStop.test` does. Walk stops at the first declared name whose overloads break a rule. Within one name, it stops at the pair that its own order finds first. In a program with several refused pairs, give each pair a name of its own. In `load_exception_contains`, match the message for the pair whose name is declared first in the source text. Step 7 of the gate compiles programs of `tests/` and judges such a key against the compile's output (`gate.md`, "The suite on the compiled path"). If the checker also refuses the program, write one key, a regular expression, that matches walk's message or the checker's: `load_exception_matches=(?s).*(<walk's words>|<the checker's words>).*`, as `tests/ReturnRuleTupleInstanceRefused.test` does. Where the checker's message holds a line break, write `\\s+` in its place. To see the checker's message, compile the program (`compiler.md`, "Running"). An `XXX` test here records a refusal that walk misses: it is green while the program loads and runs clean, and red once walk refuses it.
 
-Compiled: write `Name.fss` and `Name.test` in the compiled test folder that holds tests of its kind:
+### A refusal at load
+
+If walk is to refuse the program when it loads it, put `Name.test` beside `tests/Name.fss`, with `load_exception_contains=<message>`. A plain test is green if walk refuses the program at load as named. A failure while the top-level variables are initialised, or a static error of the parse or of a later phase before the run, such as the disambiguator's, counts as a refusal. An `XXX` test with such a key records a refusal that walk misses: it is green while the program loads and runs clean, and red once walk refuses it.
+
+Walk stops at the first declared name whose overloads break a rule. Within one name, it stops at the pair that its own order finds first. So in a program with several refused pairs, give each pair a name of its own, and match the message for the pair whose name is declared first in the source text.
+
+Step 7 of the gate compiles programs of `tests/` and judges such a key against the compile's output (`gate.md`, "The suite on the compiled path"). If the checker also refuses the program, write one key, a regular expression, that matches walk's message or the checker's: `load_exception_matches=(?s).*(<walk's words>|<the checker's words>).*`, as `tests/ReturnRuleTupleInstanceRefused.test` does. Where the checker's message holds a line break, write `\\s+` in its place. To see the checker's message, compile the program (`compiler.md`, "Running").
+
+The library's `fail` prints `FAIL:`, so a plain test in which it runs is red. Assert such a failure as a refusal at load: raise it in a top-level variable's initialiser, not in a `do` block, with `load_exception_contains=FailCalled`, as `tests/TrivialOpenRangeEveryStop.test` does.
+
+### Compiled tests
+
+Write `Name.fss` and `Name.test` in the compiled test folder that holds tests of its kind:
 
 - `library_tests/`: the compiler's library. A test of the interpreter's library is an interpreter test (above).
 - `parser_tests/`: the parser.
 - `compiler_tests/`: the rest, beside most of the team's numbered `CompiledN` tests.
 - `one_library_tests/`: a test whose program compiles against the one library: a test of a binding of the one library, or of a defect that only that library shows. Its tests compile with `FORTRESS_LIBRARY=one`, and `testFast` runs them in its onelibrary track. A plain run test there runs against the one library's jars, as `OneLibraryRunHello.test` does. Some of the team's compiled tests, such as `Compiled10`, are in this folder, not in `compiler_tests/`, and compile only against the one library. A test file here can name a program of another folder, as `tests=../tests/X`. Such a test compiles or links that program, but cannot run it. An `XXX` test of this form records a gap that the one library shows in a program of another folder. `compiler.md`, "What the compiled path cannot compile yet", lists what it cannot run, and `tests-running.md`, "Compiled tests", says how to run it.
-- `other_compiler_tests/`: the team's compiled tests that do not fit the `CompiledN` series. Put no new test there.
+- `other_compiler_tests/`: the team's compiled tests that do not fit the `CompiledN` series. No new test goes there.
 
-The `.test` files are the whole list of tests: a `.fss` that no `.test` file names never runs. A `.test` file is a Java property file, so write every backslash of a value twice: `has 4 errors\\.` reads as `has 4 errors\.`, and `BoxT[\\Any\\]` as `BoxT[\Any\]`. A `matches` check takes a regular expression. It names the commands to run and the checks on their output, as lit's RUN and CHECK lines do:
+In these folders, the `.test` files are the whole list of tests: a `.fss` that no `.test` file names never runs. A `.test` file names the commands to run and the checks on their output, as lit's RUN and CHECK lines do. It is a Java property file, so write every backslash of a value twice: `has 4 errors\\.` reads as `has 4 errors\.`, and `BoxT[\\Any\\]` as `BoxT[\Any\]`. A `matches` check takes a regular expression.
 
     tests=Name                 the component(s) it drives; without it, the .test file's own name
     compile | link | typecheck each present command is one JUnit case; link compiles, then links
@@ -77,62 +95,82 @@ A `run` fails if the program exits non-zero or a `run_*` check fails. With no `r
 
 ## How `XXX` works
 
-- Under walk, an `XXX` test is `tests/XXXName.fss`, whose component is `XXXName`. With no `.test` file, it is green when it fails as a plain test would.
-- In the compiled test folders, the `XXX` prefix of a `.test` file's name applies to every command that the file drives: each must fail. So a defect at run time, whose link succeeds, needs two `.test` files ("Writing an `XXX` test").
-- An unmet `run_*` check makes a run test red, whatever the prefix.
-- The harness reports any link or compile exception of a component whose name contains `XXX` as expected, whatever the `.test` file's name. Only an unmet key of that command makes it red.
-- An `XXX` compile test with a `compile_err_contains` key, whose program compiles, reports "Saw wrong failure", which is red.
+Under walk, an `XXX` test is `tests/XXXName.fss`, whose component is `XXXName`. It is green when a plain test with the same program would be red: at any exception, any `fail` in the output, and any exit code but 0. No key can name the failure: the `load_` keys mean something else ("A refusal at load").
+
+In the compiled test folders, the harness asks two things: whether the `.test` file's name begins with `XXX`, and whether the name of the component that it drives contains `XXX`.
+
+| | The command succeeds | It reports static errors | It ends in an exception |
+|---|---|---|---|
+| `compile`, `link` or `typecheck`, `XXX` in both names | red | green | green |
+| the same, `XXX` in the file's name only | red | green | red |
+| the same, `XXX` in the component's name only | green | red | green |
+| `run`, `XXX` in the file's name | red | | green, if the exit code is not 0 |
+
+- The file's name counts for every command that the file drives. So a defect at run time, whose link succeeds, needs two `.test` files ("Writing an `XXX` test").
+- A key that is not met makes the test red in every case. An `XXX` compile test with a `compile_err_contains` key, whose program compiles, reports "Saw wrong failure".
 - A green `XXX` test prints `Saw expected failure` or `OK Saw expected exception`.
-- Some `XXX` compile tests assert a correct refusal, as `compiler_tests/XXXNatRangeChecker.test` does. No ledger row of an unfixed defect names such a test. If your change turns one red, your change lost the refusal: fix your change, and do not promote the test.
 
 ## How a defect is recorded
 
-Record every defect that you measure in one of three ways, and say in your report which:
+**A defect that you have seen leaves something behind that notices when it is gone.** Told only in a report, it is forgotten, and somebody finds it again. The curator wants defects mended as the work goes on (P-180), so a repair comes first. What stays for later gets its test now, while you have the case before you. On the day on which somebody mends the defect, perhaps without knowing it, the test turns red and says so.
+
+There are three ways to record a defect that a run has shown:
 
 1. Your change repairs it: an assertion in your plain gated test. It needs no `XXX` stage.
-2. It is deferred, and a rule of `revival-changes.md` or the specification settles it: a gated `XXX` test that asserts the rule's answer. Write it in the change that measured the defect, even if a later change will repair it. If walk crashes on the program, still write the `XXX` test, unlike under 3: the harness counts the crash as the expected failure. A deferred defect of a program that the checker accepts and that then fails the JVM's verification (`VerifyError`), linkage or a range check at run time is one of these.
-3. It is deferred, and no such rule settles it, or a conflict leaves it open (`exploring.md`): a test that asserts today's behaviour, and a row in the gap ledger (`records.md`). If no program can observe the defect, or no gated test can pass while it shows, as when walk crashes on the program, write the ledger row only. Its reproducer, the row's cell that names the test, is `none`, and its notes give the command and its output.
+2. It is deferred, and a rule of `revival-changes.md` or the specification settles what is right: a gated `XXX` test that asserts the right answer. A crash is a failure too, so this works also if walk crashes on the program. A deferred defect of a program that the checker accepts and that then fails the JVM's verification (`VerifyError`), linkage or a range check at run time is one of these.
+3. It is deferred, and no such rule settles it, or a conflict leaves it open (`exploring.md`): a test that asserts today's behaviour, so that a change is noticed, and a row in the gap ledger, which holds the question (`records.md`).
 
-If your brief does not let you edit the original tree, say in your report which of the three the defect needs, and write a ledger row for it, whichever it needs. The change that next works there writes the test.
+If no program can observe the defect, or no gated test can pass while it shows, as under 3 when walk crashes on the program, the ledger row stands alone. Its reproducer, the row's cell that names the test, is `none`, and its notes give the command and its output.
+
+Where a brief does not allow an edit of the original tree, the ledger row holds what the test would. The change that next works there writes the test, and your report says which of the three ways the defect needs.
 
 ## The order: the test, its failure, the fix, the pass
 
-This order holds where your change makes true something that a Fortress program can observe and that does not hold on the base. That is your change's goal: the defect fixed or the behaviour added. Where the goal already holds on the base, write no new test: say in your report what shows that it still holds. Where no Fortress program can observe the goal, write no test: say in your report what shows the goal met.
+**Test the defect itself, and not the program in which you met it.** That program was about something else. So ask what the core of the problem is, and write that, as small and clean as you can. Such a test still says something when the first program has long changed.
 
-1. Write the test, with a plain name. Write the essence of the defect as a clean, minimal program, not the shape in which a probe met it.
-2. Run the test's program through the harness before you run it any other way. If your tree already holds the fix, first run the test on the old code instead, as `worktrees.md`, "Running the old code", says. In that Bash call, echo a line that starts `Expected failure:` before the command. In that line, say how the harness should report the failure, or, for a walk run on the old code, what the run should print and its exit code. Then see the test fail that way on the base's code (`harness-one.sh` or `junit.sh`, `tests-running.md`). Do this in a run that ends before you first build or compile your edit. Under walk, do it before you edit a library source that the test reads. If the test passes, or fails another way, find out why and correct it before you make the fix. Then echo the expected failure again in the Bash call that runs the test again. If the run meets a second defect, record it as "How a defect is recorded" says.
-3. Make the fix. See the test pass in your last run after your last change of code.
+**A failure proves something only if you wrote it down before you saw it.** A test that fails as foreseen, and then passes, shows that the change did it. So the order is this (P-102):
 
-The test needs no commit of its own. A test that comes with no fix has no failing run: see it pass through the harness.
+1. Write the test, with a plain name, in its folder. If a test of the suite asks for your goal already, take that one.
+2. Run it through the harness, by `harness-one.sh` or `junit.sh` (`tests-running.md`), before you run its program in any other way. In that Bash call, echo before the command a line that starts `Expected failure:`. It says how the harness will report the failure, or, for a walk run on the old code, what the run will print and its exit code. A reviewer looks for the line in the call that first ran the test. If the test fails in another way, or passes, find out why before you go on.
+3. Make the change. The last run comes after your last edit of code, and passes.
 
-In your report, quote each `Expected failure:` line as the call echoed it, two to five lines of each failing run, and the passing line, each run with its command. Give the cause of each run that failed another way. When you edit the original tree, put each check that a Fortress program can make into a gated test, never into a one-off script. A check that no Fortress program can make, and a task that only measures, may use a script. Give its command and output in your report. Assert a value with `assert` (above). A compiled test can instead print it and check it with a `run_out_equals` key.
+- Step 2 needs the code as it was. A run shows that only if it ends before you first build or compile your edit, and under walk also before you edit a library source that the test reads. If your tree already holds the fix, `worktrees.md`, "Running the old code", says how to run the test on the old code.
+- The test needs no commit of its own. A test that comes with no fix has no failing run: it only has to pass through the harness.
+- If your goal holds already on the base, or no Fortress program can observe it, there is no test to write first. Your report says what shows that the goal is met.
 
-An edit of prose in `Specification/` or `Documentation/` has no test. Check it as `specification.md`, "Changing the text: the revision form", says.
+Your report shows the failure that you expected, the failing run and the passing one, with the commit that each ran on, where that code is committed. If a run failed in another way, it gives the cause.
+
+A check that no Fortress program can make, and a task that only measures, may use a script. Assert a value with `assert` (above). A compiled test can instead print it and check it with a `run_out_equals` key.
+
+An edit of prose in `Specification/` or `Documentation/` has no test (P-102). `specification.md`, "Changing the text: the revision form", says how it is checked.
 
 ## Writing an `XXX` test
+
+**An `XXX` test fails because of its defect, and because of nothing else.** Green says only that it failed. A slip in your program fails just as well, and then the test stays green for ever, also after the repair. So a compiled test names what it waits for: the message of the refusal, the text of the exception, and that the program came as far as the part that fails. Under walk nothing can name it, so only a run with the defect taken away shows that the test can turn red (below).
 
 In a compiled test folder, name the component `XXXName`, in its file `XXXName.fss` and in its `component` line.
 
 - For a refusal at compile time, write one `XXX` compile test, with `compile` and `compile_err_contains=<the refusal's message>`.
 - For a code-generator wall (`compiler.md`, "What the compiled path cannot compile yet"), write `XXXName.test` with `tests=XXXName`, `compile` and `compile_exception_contains=<text of the exception>`.
-- For a program that compiles and fails at run time, write two `.test` files over the component:
-  - `NameLink.test`, a plain name, with `tests=XXXName` and `link`. It is red if the link reports static errors, but green on an exception.
+- For a program that compiles and fails at run time, write a run-time pair, two `.test` files over the component:
+  - `NameLink.test`, a plain name, with `tests=XXXName` and `link`. It is red if the link reports static errors, but green on an exception, so look once that the link succeeds.
   - `XXXName.test`, with `tests=XXXName` and `run`, and no `link`. Its run uses the plain file's link, so run the two files in one call of `junit.sh` or `fortress junit`, the plain one first.
-  - The program prints `REACHED` in `run()` before the part that fails. The `XXX` file checks it with `run_out_contains=REACHED`, or with `run_out_does_not_contain=REACHED` if the run dies before `run()` prints. Never use `run_out_contains=PASS`.
+  - The program prints `REACHED` in `run()` before the part that fails. The `XXX` file checks it with `run_out_contains=REACHED`, or with `run_out_does_not_contain=REACHED` if the run dies before `run()` prints. Never use `run_out_contains=PASS`. A second key names the failure in the run's error output, as `run_err_contains=java.lang.VerifyError` in `compiler_tests/XXXTryOperandRungE.test`.
   - Example: `compiler_tests/XXXOverloadedFnValueCaptured.test` and `OverloadedFnValueCapturedLink.test`.
 
-Show the first `XXX` test that your change adds, and only the first, working through the harness (`harness-one.sh`, `junit.sh` or `fortress junit`), from its place in a gated test folder. Run it twice:
+Two runs through the harness (`harness-one.sh`, `junit.sh` or `fortress junit`), from the test's place in a gated test folder, show that an `XXX` test works. The first `XXX` test of your change gets both, since the second shows that your way of writing them is right:
 
 1. As it is: the harness must report an expected failure.
 2. Changed for one run so that the defect does not show, then restored: the harness must report it red. For example, add the missing declaration to the test program, set the expected string to what the run prints, or, in a run-time pair, remove the part that fails.
 
 ## Promoting an `XXX` test
 
-If your change fixes a defect that has a gated `XXX` test, the fix turns that test red. To find such a test, search the gap ledger (`records.md`): a row's reproducer names it. Also list the `XXX` files: `git ls-files 'ProjectFortress/*XXX*'`. Then promote it:
+**A red `XXX` test says that a program which used to fail now runs. Ask first whether it should.** Read the test: its comment, its assertions and its keys show what it holds to be right. If it asserts that a wrong program is refused, as `compiler_tests/XXXNatRangeChecker.test` does, your change has lost the refusal, and to rename the test would hide that. A missing ledger row tells you nothing here, since a test that waits for a repair often has none ("How a defect is recorded"). If the test waited for your repair, it is your failing test. So look for it before the edit. Give it its plain name first, see it fail under that name, and then make the change. Nothing new has to be written.
 
-1. Before you edit the code, remove the prefix: give the test a plain name by its topic. Rename each file with `git mv` (`committing.md` gives the commit), or with `mv` if the file is not committed yet. Rename each `XXX` name inside: the `component` line, and in a compiled test the `tests=` lines and keys. Change a run-time pair as below.
-2. See the plain-named test fail on the base's code, as "The order", step 2, says.
-3. Make the fix and see the test pass.
+If your change fixes a defect that has a gated `XXX` test, the fix turns that test red. To find such a test, list the `XXX` files, `git ls-files 'ProjectFortress/*XXX*'`. Also search the gap ledger (`records.md`): the reproducer of a row names its test. To promote it is to make it a plain test:
+
+- The prefix goes: the test gets a plain name by its topic. Rename each file with `git mv` (`committing.md` gives the commit), or with `mv` if the file is not committed yet. Rename each `XXX` name inside: the `component` line, and in a compiled test the `tests=` lines and keys. Change a run-time pair as below.
+- On the base's code, the plain-named test fails.
 
 A run-time pair keeps its three files, renamed without `XXX`. For example, `compiler_tests/NatRtTask` was promoted so in `fd5cb4864`:
 
@@ -140,12 +178,22 @@ A run-time pair keeps its three files, renamed without `XXX`. For example, `comp
 - `NameLink.test`: `tests=Name` and `link`.
 - `Name.test`, in place of `XXXName.test`: `tests=Name`, `link`, `run` and `run_out_contains=PASS`.
 
+## A test of the team's that turns red
+
+**A test of the team's goes on asking what the team wanted to know.** If your change turns one red, your change and their intent differ, so find out first which is right. The line may have to be written differently, where the language is stricter now. What it checks stays: the same value, and every assertion. Your report shows each such line before and after, or nobody notices that a check has grown weaker.
+
+## What runs in parallel
+
+**What runs in parallel is tried at four threads, and once at one.** That is for a change of what several tasks write or load at once, as a mutable variable, a field, an `atomic` block, library code that writes shared state, or the Java of tasks, transactions or the class loader. At four threads a race can show. At one it can't, but code that waits for a second thread hangs there. So a wrong answer at one thread too is no race. A test that fails only now and then has found something: either it lacks an `atomic`, or the tree has a defect. To run it at one thread only hides that (P-125).
+
+- `harness-one.sh`, `junit.sh` and the suites force four threads. For one thread, run the program directly with the prefix `FORTRESS_THREADS=1` (a compiled program: `compiler.md`, "Running"), and check its exit code and output.
+- The environment variable `FORTRESS_LOOP_CHUNK` sets the length up to which a parallel `for` over a range runs its bodies in index order. Where it is unset, the length is 16. So a test of parallelism needs a range of at least 17 elements. A program compiled against the compiler's prelude needs 18, as `0#18`.
+- If N tasks of a JUnit test must run at once on a pool of N threads, start one task in the pool. Let that task fork N - 1 of the N, and run the last one itself. If it forks all N, its join can block the thread that the last one needs. `ArrayStoreJUTest` shows the form.
+
 ## Names, comments, citations
 
-- Name a test by its topic. Give it one comment line that says what it checks, with no pointer to a record.
-- Assert each case in one test only. Add a new case to the test that already asserts cases of its kind: `git grep` for the case's name or value finds it. A case that fails today goes in an `XXX` test, since it would turn a plain test red. If the list of the gate's step 7 (`gate.md`) lacks that walk test, report each operation in the case that no gated compiled test asserts.
-- Write an assertion's message as one short line that says what was checked. Put a reason that several assertions share in one comment line above them.
-- In a test, cite the specification by file and section or entry, never by line: `opr-overview.tex, subsection "GCD, LCM, and CHOOSE Operators"`. In the library chapters, name the entry too: `basic-integers.tex, section "Integers", opr CHOOSE`.
-- If your change breaks a line of a test that the team wrote, respell the line and keep the value that it checks. Keep every assertion. List each line's before and after in your report.
-- If your change touches mutable state, a field, an `atomic` block, library code that writes shared state, or the Java of tasks, transactions or the class loader, run its checks at one thread and at four. `harness-one.sh`, `junit.sh` and the suites force four threads. For one thread, run the program directly with the prefix `FORTRESS_THREADS=1` (a compiled program: `compiler.md`, "Running"), and check its exit code and output.
-- The environment variable `FORTRESS_LOOP_CHUNK` sets the length up to which a parallel `for` over a range runs its bodies in index order. Where it is unset, the length is 16. A test of parallelism needs a range of at least 17 elements. On the compiler's prelude, it needs 18 (`compiler.md`, "Traps of the compiled path").
+**A test is read by somebody whose change has just turned it red.** So the name gives the topic, one comment line says what is checked, and the message of an assertion is short. A reason that several assertions share stands once, above them. The record's numbers stay out, because they belong to the revival and the test to the language. A case that is asserted somewhere already is not written again. A new one goes beside its like, so that it can be found and changed in one place.
+
+- `git grep` for a case's name or value finds the test that already asserts cases of its kind. A case that fails today goes in an `XXX` test, since it would turn a plain test red.
+- The gate's step 7 (`gate.md`) also runs the walk tests of its list on the compiled path, each as a whole, and tries each new or changed file of `tests/` there. So a case that runs only under walk turns a listed test red: give it a file of its own, and say in your report that nothing asks the compiled path.
+- A citation of the specification in a test names the file and the section or entry, and no line: `opr-overview.tex, subsection "GCD, LCM, and CHOOSE Operators"`. In the library chapters, name the entry too: `basic-integers.tex, section "Integers", opr CHOOSE`.
