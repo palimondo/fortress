@@ -53,7 +53,7 @@ CASES = '''# What was agreed and what became of it (share %(n)d of %(of)d)
 - **worker**: a session launched in between whose brief shares the most words with the matter. "Told" are the passages of its brief nearest to the matter, "gave back" those of its report; a short brief stands whole. "Quotes the curator": six words in a row of theirs stand in the brief. A copy is a clone of the coordinator that has the whole talk in hand.
 - **commit**: the commits nearest in words.
 - A case without a departure stands there for comparison: work followed, and nobody found a fault. That doesn't prove that there is none.
-- **Departures** are numbered in bold: what was faulted, with the state at that moment, the curator's words, the admission, and what followed.
+- **Departures** are numbered in bold: what was faulted, with the state at that moment, the curator's words, the admission, and what followed. After the fourth each stands in one line: "a departure again".
 '''
 
 
@@ -138,24 +138,19 @@ def pairs(T, o):
 
 
 def cases(T, o):
-    M, O, up, broken = T.M, {x.i: x for x in T.occasions}, {}, {}
+    M, O = T.M, {x.i: x for x in T.occasions}
     work = Workers(T, o['briefs'])
-
-    def top(i):
-        while up.setdefault(i, i) != i:
-            i = up[i]
-        return i
+    # one case for each message that departures name first, the plainest one: by all of their messages the whole talk would hang together
+    groups = collections.defaultdict(lambda: (set(), []))
     with open(o['answers']) as f:
         for r in map(json.loads, filter(str.strip, f)):
-            if r.get('breaks') and r['id'] in O:
-                broken[r['id']] = [i for i in r['breaks'] if i in M.text and M.text[i].ts <= M.text[r['id']].ts]
-                for i in broken[r['id']][1:]:
-                    up[top(i)] = top(broken[r['id']][0])
-    groups = collections.defaultdict(lambda: (set(), []))
-    for d, L in broken.items():
-        if L:
-            groups[top(L[0])][0].update(L)
-            groups[top(L[0])][1].append(d)
+            L = [i for i in r.get('breaks') or () if i in M.text and r['id'] in O and M.text[i].ts <= M.text[r['id']].ts]
+            if L:
+                groups[L[0]][0].update(L)
+                groups[L[0]][1].append(r['id'])
+    if int(o['most']) and len(groups) > int(o['most']):         # evenly drawn over the time: where they are lost shows in a part as well
+        order = sorted(groups, key=lambda i: (M.text[i].ts, i))
+        groups = {i: groups[i] for i in (order[int((k + .5) * len(order) / int(o['most']))] for k in range(int(o['most'])))}
     COMMITS = [(h, t, x, {w for w, _, _ in C.B.words_of(x[:500])}) for h, t, x in C.Q.commits()]
     # agreements with work and without a departure, to hold the others against: a yes, a wish or a rule after which a brief on the same words was written
     taken, some = {i for a, _ in groups.values() for i in a}, []
@@ -181,8 +176,8 @@ def cases(T, o):
             to = list({x[3]: x for p in fits for t in p.get('to', ()) for x in [T.place(p, t, 700)] if x and x[1] != 'curator' and x[3]}.values())[:3]
             ev.append((M.text[i].ts, '**AGREED** %s %s %s | %s | context %dK\n%s%s' % (stamp(M.text[i].ts), i, M.text[i].who, '; '.join(dict.fromkeys(C.label(p) for p in fits[:4])), full // 1000,
                                        T.message(i, fits, C.WHOLE) if M.text[i].who == 'curator' else T.words(fits, 900), ''.join('\n- in answer to %s: %s' % (bare(x[0]) or 'words from before', x[3]) for x in to))))
-        for i in D:
-            ev.append((M.text[i].ts, C.block(T, O[i], before=0, then=2)))
+        for k, i in enumerate(D):           # the first four stand whole, since the question is where it was lost first; the others say that it came again
+            ev.append((M.text[i].ts, C.block(T, O[i], before=0, then=2) if k < 4 else '- a departure again, %s %s %s: %s' % (stamp(M.text[i].ts), i, M.text[i].who, ' '.join(cut(T.clean(M.gloss(p) or M.words(p)), 200) for p in O[i].points[:3]))))
         for ts, y in T.deeds(set(A) | set(D)):
             i = y.split()[3]
             if first < ts < last and ('context was cut' in y or i in M.by and any(T.topic(p) in topics and T.over(T.bag(p['id']), core) >= 9 for p in M.by[i])):
@@ -213,7 +208,7 @@ def cases(T, o):
 
 
 def main(*argv):
-    o = C.options(list(argv), out='', share='240000', briefs='', answers='', held='0', to=None, **{'from': None})
+    o = C.options(list(argv), out='', share='240000', briefs='', answers='', held='0', most='0', to=None, **{'from': None})
     if not o['out']:
         sys.exit(__doc__)
     T = C.Talk(o['from'], o['to'])

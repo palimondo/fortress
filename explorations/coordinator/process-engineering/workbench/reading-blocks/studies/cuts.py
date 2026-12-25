@@ -343,6 +343,21 @@ class Talk:
             own = own.union(*[self.bag(q['id']) for q in self.M.leads(p)])
         return own
 
+    @functools.cached_property
+    def across(self):
+        """{point: [earlier points]}: what a reader has tied together over many weeks, where the lens "across" is there: said again, took its
+        place, not kept or finished. One such tie counts as two of the marks', for a third of them are only half right (ACROSS.md)."""
+        out, where = collections.defaultdict(list), os.path.join(W.BACKUP, 'workbench', os.environ.get('ACROSS') or 'across')
+        for f in sorted(os.listdir(where)) if os.path.isdir(where) else ():
+            for x in B.lenses.lines(os.path.join(where, f)) if f.endswith('.jsonl') else ():
+                for p in x.get('points') or ():
+                    i = '%s.%s' % (x.get('id'), p.get('n'))
+                    for t in (t for link in ('to', 'restates', 'replaces') for t in p.get(link) or ()):
+                        j, wrong = (t['id'], t.get('judged') == 'wrong') if isinstance(t, dict) else (t, False)
+                        if i in self.M.points and j in self.M.points and not wrong:
+                            out[i].append(j)
+        return out
+
     def steps(self, o):
         """{point: how many ties lie between it and an occasion}, three at most, in both directions of what its words go back to."""
         seen = {p['id']: 0 for p in o.points}
@@ -356,6 +371,9 @@ class Talk:
                             seen[q['id']] = n
                             after.append(q)
             front = after
+        for p in o.points:
+            for j in self.across.get(p['id'], ()):
+                seen[j] = min(2, seen.get(j, 2))
         return seen
 
     def before(self, o, n=6, least=5, until=None):
