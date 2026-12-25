@@ -8,6 +8,8 @@
 #                       incremental build, on which everything else in the gate runs (library-build.sh)   LOGS/from-nothing/
 #   count-run           the checker count (checker-count/run.sh)                          OUT/checker-count.txt, LOGS/checker-count/
 #   microgpt-compiled   the three quick programs of microGPT, compiled and run (mg-compiled.sh)     LOGS/microgpt-compiled/
+#   class-check-models  whether the classes of those three fit together, each run once more for the classes that a run
+#                       makes; its other parts stand between testFast and testSystem and after step 7 (class-check.py)   LOGS/class-check/
 #   demos               the team's 52 demos under walk, if the last argument asks for them (run-demos.sh)       LOGS/demos/
 # The log of each is LOGS/<name>.txt, and ends in EXIT=<status>.
 #
@@ -58,5 +60,6 @@ job distance "$T/distance/run.sh" "$O/distance.txt" "$L/distance"
 job from-nothing "$T/library-build.sh" --from-nothing "$L/from-nothing"
 job count-run "$T/checker-count/run.sh" "$O/checker-count.txt" "$L/checker-count"
 job microgpt-compiled "$T/mg-compiled.sh" "$L/microgpt-compiled" "batch-$BATCH"
+job class-check-models python3 -B "$T/class-check.py" "$L" models
 [ "$DEMOS" != demos ] || job demos demos
 rm -f "$L/beside.pid"
