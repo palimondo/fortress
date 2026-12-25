@@ -184,18 +184,17 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
      * that it imports, at any depth, in the order in which the classes of
      * its jar name them.  A component's class has the component's name, and
      * its class file is in the jar of that name; the classes of its jar name
-     * the class of each component whose members they use.
+     * the class of each component whose members they use.  Into named go
+     * the names of all classes outside any other that these classes name.
      */
-    public List<String> componentClasses(String component) {
+    static List<String> componentClasses(String component, Map<String, java.io.File> jars, Set<String> named) {
         List<String> found = new ArrayList<String>();
         found.add(component);
-        Set<String> seen = new HashSet<String>();
-        seen.add(component);
+        named.add(component);
         for (int i = 0; i < found.size(); i++) {
-            java.net.URL jar = componentJar(found.get(i));
+            java.io.File jar = jars.get(found.get(i));
             if (jar == null) continue;
-            try {
-                java.util.jar.JarFile jf = ((java.net.JarURLConnection) jar.openConnection()).getJarFile();
+            try (java.util.jar.JarFile jf = new java.util.jar.JarFile(jar)) {
                 for (java.util.Enumeration<java.util.jar.JarEntry> es = jf.entries(); es.hasMoreElements();) {
                     java.util.jar.JarEntry e = es.nextElement();
                     if (!e.getName().endsWith(".class")) continue;
@@ -211,13 +210,11 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
                         int at = cr.getItem(k);
                         if (at == 0 || cr.readByte(at - 1) != 7) continue;   // a CONSTANT_Class entry
                         String name = topLevelName(cr.readUTF8(at, buf));
-                        if (name != null && seen.add(name) && componentJar(name) != null) found.add(name);
+                        if (name != null && named.add(name) && jars.containsKey(name)) found.add(name);
                     }
                 }
             } catch (IOException ex) {
                 // a jar that cannot be read names no component
-            } catch (ClassCastException ex) {
-                // not in a jar
             }
         }
         return found;
@@ -236,19 +233,17 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
         return internal.substring(0, n).replace('/', '.');
     }
 
-    /** The jar of the named component, where the named class's file is in a jar of its own name: jar:...!/, or null. */
-    private java.net.URL componentJar(String name) {
-        if (_classLoadChecker.mustUseSystemLoader(name)) return null;
-        String file = Naming.dotToSep(name) + ".class";
-        java.net.URL u = getResource(file);
-        if (u == null) return null;
-        String s = u.toString();
-        if (!s.startsWith("jar:") || !s.endsWith("/" + name + ".jar!/" + file)) return null;
-        try {
-            return new java.net.URL(s.substring(0, s.length() - file.length()));
-        } catch (java.net.MalformedURLException ex) {
-            return null;
+    /**
+     * The jars of the class path by their names there, without .jar.  A component's jar has the name of the component's
+     * class, whatever the name of the file that it leads to (repository/ComponentCode).
+     */
+    static Map<String, java.io.File> namedJars() {
+        Map<String, java.io.File> jars = new java.util.HashMap<String, java.io.File>();
+        for (String entry : System.getProperty("java.class.path").split(java.io.File.pathSeparator)) {
+            java.io.File f = new java.io.File(entry);
+            if (f.getName().endsWith(".jar")) jars.putIfAbsent(f.getName().substring(0, f.getName().length() - 4), f);
         }
+        return jars;
     }
 
     protected Class loadClass(String name, boolean resolve)
