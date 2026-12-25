@@ -8,4 +8,4 @@ For each numbered place you get the talk, cut where it was long: what came befor
 
 {{text}}
 
-Answer with one line for each place and nothing else, a JSON list: [number, "was it a mistake", "was it the coordinator's", "is the kind right", "what is wrong, in at most 20 words, or empty"]. The three verdicts are "right", "half", "wrong" or "not to tell". Write END as the last line.
+Answer with one line for each place and nothing else, a JSON list: [number, "was it a mistake", "was it the coordinator's", "is the kind right", "what is wrong, in at most 20 words and without quotation marks, or empty"]. The three verdicts are "right", "half", "wrong" or "not to tell". Write END as the last line.

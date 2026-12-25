@@ -4,4 +4,4 @@ The steps: "reply" (the coordinator's answer already turned it into something el
 
 {{text}}
 
-Answer with one line for each reader's line and nothing else, a JSON list: [number of the line, "was it agreed so, and did the departure break it", "is the step right", "what is wrong, in at most 20 words, or empty"]. The two verdicts are "right", "half", "wrong" or "not to tell". Write END as the last line.
+Answer with one line for each reader's line and nothing else, a JSON list: [number of the line, "was it agreed so, and did the departure break it", "is the step right", "what is wrong, in at most 20 words and without quotation marks, or empty"]. The two verdicts are "right", "half", "wrong" or "not to tell". Write END as the last line.

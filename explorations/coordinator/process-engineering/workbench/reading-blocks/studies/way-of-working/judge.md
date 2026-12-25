@@ -7,4 +7,4 @@ For each numbered place you get the talk, cut where it was long: what the coordi
 
 {{text}}
 
-Answer with one line for each place and nothing else, a JSON list: [number, before and saw, asks, yield, "what is wrong, in at most 20 words, or empty"]. The three verdicts are "right", "half" or "wrong", and for the yield also "not to tell". Write END as the last line.
+Answer with one line for each place and nothing else, a JSON list: [number, before and saw, asks, yield, "what is wrong, in at most 20 words and without quotation marks, or empty"]. The three verdicts are "right", "half" or "wrong", and for the yield also "not to tell". Write END as the last line.

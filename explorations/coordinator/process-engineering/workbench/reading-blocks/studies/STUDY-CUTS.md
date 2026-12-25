@@ -211,7 +211,7 @@ Together about 100 dollars, 2.2 to 2.8 points. A point is reckoned as 36 to 45 d
 
 ### The proof on one share of each
 
-Each study ran whole, from the reading to the mended report, on one share, for 12 dollars together. The reports lie in the scratch folder, since they rest on three to four days alone and say so.
+Each study ran whole, from the reading to the mended report, on one share, for 14 dollars together. The reports lie in the scratch folder, since they rest on three to four days alone and say so.
 
 | | Way of working, share 31, 15 to 19 December | Agreements, share 16, 25 to 29 October | Mistakes, share 21, 11 to 14 December |
 |---|---|---|---|
@@ -220,7 +220,7 @@ Each study ran whole, from the reading to the mended report, on one share, for 1
 | Known from earlier studies, by script | 53 of 55 messages of two episodes have a line | 7 of 8 broken agreements | 23 of 27 mistakes |
 | The judge | the situation right in 37 of 40, half in 3; what the words ask right in 40; the yield right in 34, half in 4 | agreed and broken: right in 13 of 25, half in 5, wrong in 1, not to tell in 6 | a mistake: right in 39 of 50, half in 10; the kind right in 44 |
 | The attack | of 7 situations 6 hold in part and 1 falls; of 8 claims across them 4 fall; the common root holds in part | the common root and 2 of 6 findings fall, 4 hold in part | the common root falls, 4 findings hold in part |
-| Dollars | 5.9 | 4.2 | 4.1 |
+| Dollars | 6.1 | 4.2 | 4.1 |
 
 I read the answers myself. The lines of the way of working are what the study needs: "A known irregularity was to be excluded from the check instead of repaired" stands before "Why work around a known defect instead of fixing it?", with the message that shows what it found. The situations are recognizable without the words of the project. After the proof I mended five things: how a study was made now stands before the thinking steps, since one report had said that it didn't know it; quotes are held against the talk without a fault in the pairing of the marks; the cases of the agreements hang on the plainest agreement alone, for by all of them they had grown into one; the judge of the agreements gets what a line rests on; and long questions are kept within what a session holds.
 
@@ -229,14 +229,15 @@ I read the answers myself. The lines of the way of working are what the study ne
 - **The yield of a move is a judgement,** and the whole study of the way of working leans on it. The readers are generous: in the proof 28 of 100 moves "turned the matter", and only 3 of 124 "led nowhere". The judge called 34 of 40 yields right and 4 half right, but it is the same model. So the study compares situations with each other, and no yield is to be read by itself.
 - **The thinking step claims too much.** The attack left hardly a claim of the three proofs whole. The report follows it, so what is lost there is mostly the wide words. Whoever reads `claims.json` alone reads the wrong text.
 - **"The coordinator could have asked itself"** is said after the event. The question warns of that, and still 56 of 100 are a yes.
-- **The step at which an agreement was lost** rests on passages of the briefs, not on whole briefs. Of the cases of the proof the judge could tell nothing on 6 of 25, since my program had cut what the judge got. That is mended, and the mended form hasn't been tried with a session.
+- **The step at which an agreement was lost** rests on passages of the briefs, not on whole briefs. In the first proof the judge could tell nothing on 6 of 25 lines, since my program had cut what the judge got. With that mended I read the cases a second time: of 30 lines the judge calls the agreement and its breach right in 22 and half right in 8, the step right in 20, half right in 5 and wrong in 4. So one step in three is doubtful, and a table of the steps is no better than that.
 - **Nearly every occasion is called a mistake:** 135 mistakes at 140 occasions. The occasions are chosen by the marks of a fault, so many of them are. The judge calls 39 of 50 plain mistakes and 10 half.
 - **One model marks, reads, judges and thinks.** What it doesn't see at all, no step here finds. The keys of the earlier studies are the only check from outside.
 - **A month with more talk and closer attention has more of everything.** The counts are given for each hundred messages or texts. Whether a kind became rarer because of a new model or because of the time can't be told apart.
 
 ## 7. What is open
 
-- **The mended judge of the agreements** and the smaller cases were cut and measured, but not asked about.
+- **The last changes to the thinking steps were tried without a model alone.** `test_way.py` runs the way of working over all 35 shares with invented readings and the answers of the proof. Every step took what the one before gave, and the longest question has 240,000 characters in the reading and 440,000 after it, some 155,000 tokens. The agreements and the mistakes have no such test yet.
+- **The second reading of the agreements** went as far as the judge. I stopped it there on the coordinator's word, since the week's limit was near.
 - **The cuts are large.** The mistakes take 45 of 100 characters of the talk that they cover. The largest part that could go is what had stood before each occasion. I tried to drop the weaker ones that lie more than two days back. It saved some 7 of 100, and in 3 of 17 fresh cases the agreement no longer stood beside its departure. So I took it back.
 - **A fault that nobody named** stands in none of these cuts as a fault.
 - **The test in practice:** whether an agent that has the report asks better questions. The curator's test for it, six real moments, is in `../../evidence/index-2026-12-24/PLAN-OF-THE-INDEX.md`. It isn't part of these runs.
