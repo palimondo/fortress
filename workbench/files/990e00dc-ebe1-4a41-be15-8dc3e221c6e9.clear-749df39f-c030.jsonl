@@ -88,3 +88,4 @@
 {"id": "06dff54b-9425", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 1, filtered"}
 {"id": "1819d75f-73b4", "file": "/tmp/claude-0/s/942566632896/scratchpad/why-this-way/REPORT.md", "how": "searched", "part": "24-25 37-37 40-40 42-42 48-48", "words": "health|sick|ill\\b|tired|sleep|exhaust|doctor|adhd|depress|anx|home|family|wife|husband|kid|child|son\\b|daughter|mother|father|parent|partner|bed\\b|evening|night"}
 {"id": "55663ab2-d6b3", "file": "/tmp/claude-0/s/942566632896/scratchpad/why-this-way/REPORT.md", "how": "read"}
+{"id": "22f07341-e1ae", "file": "explorations/coordinator/process-engineering/question-walkthrough-2026-12-25/WALKTHROUGH.md", "version": "23116274e7fa", "how": "searched", "part": "68-68 72-72, filtered", "words": "why-this-way\\|evidence/14\\|evidence/13"}
