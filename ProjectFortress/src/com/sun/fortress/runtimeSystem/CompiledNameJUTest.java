@@ -6,7 +6,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import com.sun.fortress.compiler.nativeInterface.SignatureParser;
 import com.sun.fortress.runtimeSystem.CompiledName.Kind;
 import com.sun.fortress.useful.TestCaseWrapper;
 

@@ -22,6 +22,7 @@ import org.objectweb.asm.Opcodes;
 
 import com.sun.fortress.compiler.codegen.CodeGenClassWriter;
 import com.sun.fortress.compiler.OverloadSet;
+import com.sun.fortress.runtimeSystem.SignatureParser;
 import com.sun.fortress.useful.Debug;
 
 public class FortressForeignAdapter extends ClassVisitor {
