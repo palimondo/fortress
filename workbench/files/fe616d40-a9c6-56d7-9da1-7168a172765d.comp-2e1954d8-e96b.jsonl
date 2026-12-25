@@ -79,3 +79,28 @@
 {"id": "a4526bb0-4339", "file": ".claude/skills/coordinator/SKILL.md", "tree": "fortress-principles", "how": "read", "part": "part"}
 {"id": "102e0219-0ad7", "file": "/tmp/claude-0/s/942566632896/scratchpad/newest-third/store.log", "how": "read", "part": "last 2"}
 {"id": "fc4055aa-358b", "file": "/tmp/claude-0/s/942566632896/scratchpad/batch45/checkins.txt", "how": "read", "part": "last 4, filtered"}
+{"id": "265ef4b2-ee54", "file": "explorations/coordinator/PROBE-STATUS.md", "version": "4c9642595026", "at": "origin/probe/session", "how": "read", "part": "part"}
+{"id": "265ef4b2-ee54", "file": "explorations/coordinator/CLIMB-BATCH-45.md", "version": "9c5171f5c6d8", "how": "searched", "part": "625-625, filtered", "words": "dead code\\|dead-code\\|unused\\|no caller"}
+{"id": "265ef4b2-ee54", "file": "explorations/coordinator/PLAN.md", "version": "43b9fad99528", "how": "searched", "part": "203-203, filtered", "words": "dead code\\|dead-code\\|unused\\|no caller"}
+{"id": "265ef4b2-ee54", "file": "explorations/coordinator/HELD.md", "version": "109f778c98ce", "how": "searched", "part": "150-150, filtered", "words": "dead code\\|dead-code\\|unused\\|no caller"}
+{"id": "265ef4b2-ee54", "file": "explorations/coordinator/INDEX.md", "version": "f2bb4984a52c", "how": "searched", "part": "493-493 720-720, filtered", "words": "dead code\\|dead-code\\|unused\\|no caller"}
+{"id": "265ef4b2-ee54", "file": "explorations/coordinator/PLAN.md", "version": "43b9fad99528", "how": "searched", "part": "203-203, filtered", "words": "dead code\\|dead-code"}
+{"id": "265ef4b2-ee54", "file": "explorations/coordinator/HELD.md", "version": "109f778c98ce", "how": "searched", "part": "150-150, filtered", "words": "dead code\\|dead-code"}
+{"id": "265ef4b2-ee54", "file": "explorations/coordinator/INDEX.md", "version": "f2bb4984a52c", "how": "searched", "part": "493-493 720-720, filtered", "words": "dead code\\|dead-code"}
+{"id": "265ef4b2-ee54", "file": "git log", "how": "searched", "part": "28-28 625-625", "words": "--grep=dead code"}
+{"id": "265ef4b2-ee54", "file": "explorations/coordinator/PLAN.md", "version": "43b9fad99528", "how": "searched", "part": "203-203, filtered", "words": "--grep=dead code"}
+{"id": "265ef4b2-ee54", "file": "explorations/coordinator/HELD.md", "version": "109f778c98ce", "how": "searched", "part": "150-150, filtered", "words": "--grep=dead code"}
+{"id": "265ef4b2-ee54", "file": "explorations/coordinator/INDEX.md", "version": "f2bb4984a52c", "how": "searched", "part": "493-493 720-720, filtered", "words": "--grep=dead code"}
+{"id": "265ef4b2-ee54", "file": "#", "how": "read", "part": "1-8"}
+{"id": "265ef4b2-ee54", "file": "no-clone:", "how": "read", "part": "1-8"}
+{"id": "265ef4b2-ee54", "file": "he", "how": "read", "part": "1-8"}
+{"id": "265ef4b2-ee54", "file": "waits,", "how": "read", "part": "1-8"}
+{"id": "265ef4b2-ee54", "file": "one", "how": "read", "part": "1-8"}
+{"id": "265ef4b2-ee54", "file": "look", "how": "read", "part": "1-8"}
+{"id": "91f7c782-e433", "file": "explorations/coordinator/PROBE-STATUS.md", "version": "4c9642595026", "at": "origin/probe/session", "how": "read", "part": "part"}
+{"id": "91f7c782-e433", "file": "explorations/reviews/architecture-debt-2026-12-22/RANKED.md", "version": "19c4f4b83fc9", "how": "searched", "part": "1-1 51-51 74-74 80-80 90-90 343-343 357-357 360-360 374-374", "words": "dead code\\|dead"}
+{"id": "91f7c782-e433", "file": "explorations/coordinator/POSITIONS.md", "version": "f725ef79c3be", "how": "read", "part": "history:P-210", "entries_cut": ["P-210"]}
+{"id": "32a74ee5-8581", "file": "explorations/reviews/architecture-debt-2026-12-22/RANKED.md", "version": "19c4f4b83fc9", "how": "read", "part": "343-362, filtered"}
+{"id": "1e73e9ce-3e82", "file": "explorations/coordinator/PROBE-SESSION.md", "how": "read", "part": "36-46, filtered"}
+{"id": "1e73e9ce-3e82", "file": "ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGenMethodVisitor.java", "version": "07f2883baa63", "at": "a874948ac", "how": "read", "part": "part"}
+{"id": "3e64ec3e-02bd", "file": "explorations/coordinator/PROBE-SESSION.md", "version": "448ee14b53a7", "at": "origin/probe/session", "how": "read", "part": "part"}
