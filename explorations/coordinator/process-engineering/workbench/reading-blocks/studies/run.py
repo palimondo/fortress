@@ -114,7 +114,7 @@ class Run:
             print('cutting: %s' % os.path.basename(script), flush=True)
             subprocess.run([sys.executable, os.path.join(HERE, script), '--out', where, *stretch, *more], check=True)
             open(where + '/done', 'w').close()
-        base = next(f[:-5] for f in sorted(os.listdir(where)) if f.endswith('.json'))
+        base = next(f[:-5] for f in sorted(os.listdir(where)) if f.endswith('.json') and os.path.exists('%s/%s-01.md' % (where, f[:-5])))
         with open('%s/%s.json' % (where, base)) as f:
             index = json.load(f)
         texts = {}

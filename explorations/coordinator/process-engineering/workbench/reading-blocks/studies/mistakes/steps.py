@@ -98,7 +98,11 @@ def run(R):
     print('%d mistakes; occasions without one: %s' % (len(L), dict(none)))
     R.lens([dict(id=v['id'], about=[x for x in (v.get('of'), v.get('against'), v['again']) if x and x in T.M.text], kind=KINDS[v['kind']][0], what=v['what'], sure=v['sure'], full=v['full'], made=v['hand']['at'], against=v['hand']['against'], calls=v['hand']['calls']) for v in L])
     numbers = R.write('counts.md', R.made(index, 'the places where something went wrong, by the curator\'s words or by the coordinator\'s admission', missing) + counts(T, L, none, len(every), model, letter) + '\n\n' + '\n\n'.join([hand.moved(T, L, [index[k]['of'] for k in index], KINDS, GROUPS), hand.beside(T, written, L, model, letter), hand.in_hand(L, KINDS, GROUPS, hand.every_text(T, R.order))]) + '\n')
-    old = R.known('mistakes', [{k: v.get(k) for k in ('id', 'of', 'against')} for v in L], set(every.values()))
+    # a line names its occasion too, and those that a reader called the same: it may show the mistake by another message of the same exchange
+    also = collections.defaultdict(list)
+    for v in (v for some in got.values() for v in some if isinstance(v, list) and v[1] == 'same'):
+        also[v[2]].append(every.get(v[0]))
+    old = R.known('mistakes', [dict({k: v.get(k) for k in ('id', 'of', 'against')}, at=[every.get(v['n']), *also[v['n']]]) for v in L], set(every.values()))
 
     R.pause('join')
 
