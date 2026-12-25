@@ -36,7 +36,7 @@ To recover:
 3. Push your own commits, as `fortress-repo`'s `references/committing.md` says.
 4. In the coordinating session, after the next turn ends, read the backup's last log line (`hooks.md`).
 
-If the source file of a published Artifact page was lost, the `coordinator` skill says how to rebuild it from the page.
+If the source file of a published Artifact page was lost, the `coordinator` skill says how to rebuild it from the page (`references/pages.md`).
 
 ## The weekly usage limit
 
@@ -63,4 +63,4 @@ Check-ins keep the session busy across a long run. Each wake falls inside the ma
 - A series ends with its last check-in. If the run outlasts it, have the last check-in arm a whole new series.
 - Add one check-in a few minutes after the cap's next stop, 12 h 58 min after the last start. In its message, tell the session to resume what the stop killed.
 - After a stop, or when you relaunch a run, delete or re-arm the reminders to fit the run.
-- An interrupt of any turn, one that a check-in started included, kills the run's agents. If the curator means to stop the session while agents run, ask them to wait until the turn has ended and about 10 s more, for the backup's pass.
+- An interrupt ends the turn, one that a check-in started included, and a worker in the foreground with it. Workers in the background went on in all 25 cases since 10 December (`coordinator`, `references/delegating.md`, "Interrupts and process stops"). If the curator means to stop the session itself, ask them to wait until the turn has ended and about 10 s more, for the backup's pass.

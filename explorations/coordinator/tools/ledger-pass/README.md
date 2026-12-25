@@ -16,7 +16,7 @@ Before the runs, the coordinator plans them with `chunks.py`. Then each run, for
 6. **Probe** (Opus, `probe.md`): once for the run, after its chunks, when a writer asked to measure: the questions run from the main tree's build in private caches, one JVM at a time; the prober's folder, `NAME-probe/`, then takes the read, the check and the judge like a chunk.
 7. **Land** (a Sonnet driver runs `land.sh`): only with `land: true` (below, "After a chunk").
 
-The script sets no lanes, so a run can start one agent for each of its chunks at once. Several runs can go side by side, within the number of agents that the `coordinator` skill gives (`references/delegating.md`, "A long writing pass").
+The script sets no lanes, so a run can start one agent for each of its chunks at once. Several runs can go side by side, within the number of agents that the `coordinator` skill gives (`references/delegating.md`, "How much the machine takes").
 
 ## Planning the runs
 
@@ -34,7 +34,7 @@ One run:
                args: { name: 'c-run1', out: '/home/user/fortress/tmp/ledger-pass/c-run1/',
                        chunks: [{ name: 'c1', rows: ['349', '381'] }] } })
 
-`args` is one element of `runs` in the plan, as written. Optional: `probe: false` leaves the questions to measure in the queue; `land: true` lands the run at its end. Several runs side by side: one Workflow call per run, in one turn, each with its own element; their rows and chunk names differ. In October 2026 the machine took four or five runs at once (`delegating.md`, "A long writing pass"). `out` lies under the main tree's `tmp/`, which git ignores, so a batch's gather still finds the main tree clean.
+`args` is one element of `runs` in the plan, as written. Optional: `probe: false` leaves the questions to measure in the queue; `land: true` lands the run at its end. Several runs side by side: one Workflow call per run, in one turn, each with its own element; their rows and chunk names differ. In October 2026 the machine took four or five runs at once. `out` lies under the main tree's `tmp/`, which git ignores, so a batch's gather still finds the main tree clean.
 
 If the coordinator ran `evidence.py` itself before the launch, with the same chunks and `out`, its output in `OUT/evidence.log`, and touched `OUT/evidence.done`, the evidence driver only reads the log.
 
@@ -46,7 +46,7 @@ In `out`: `run/` (`base.txt`, `signals.tsv`, `refused.tsv`, `repro/` with each r
 
 ## After a chunk
 
-The coordinator lands each run as it ends, one run at a time (`delegating.md`, "A long writing pass"), between batches: from a batch's launch until it lands, no tracked file of the main tree changes (`coordinator` skill, `references/batch.md`, "While it runs"), and no record-landing run may be in flight.
+The coordinator lands each run as it ends, one run at a time, and not while a batch has the main tree, from its gather's start to its push (`coordinator` skill, `references/batch.md`, "While it runs"). No record-landing run may be in flight.
 
     bash land.sh --dry-run /home/user/fortress/tmp/ledger-pass/c-run1/     # the plan and the commands; changes nothing
     bash land.sh /home/user/fortress/tmp/ledger-pass/c-run1/

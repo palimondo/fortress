@@ -996,7 +996,7 @@ const shellWord = (v) => /^[A-Za-z0-9._\/:@%+=,-]+$/.test(v) ? v : '\'' + String
 // The waits go through one program, tools/wait.sh, whose header says why. It is run from the main tree, so that a correction
 // of it reaches the agents that are at work, and a worktree at an older commit need not hold it.
 const WAITING = [
-'A command that takes more than two minutes runs detached, as the skill\'s session.md, "Long commands", gives it. Then wait for it with this, in place of the skill\'s wait_for, again and again until it shows the log\'s EXIT= line:',
+'A command that takes more than two minutes runs detached, as the skill\'s session.md, "Long commands", gives it. Then wait for it with this, again and again until it shows the log\'s EXIT= line:',
 '',
 '    ' + MAIN + '/' + TOOLS + '/wait.sh <log>',
 '',
