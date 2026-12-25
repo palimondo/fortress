@@ -1,6 +1,8 @@
-<!-- Rung P of climb batch 46: the body of a native binding is a node of the syntax tree, NativeOperation, on both paths, and one table with one rule, compiler/NativeTypes.java, says which Java helper fits a declaration. Seven rows close. Five shapes that the finished patch did not have were found and mended: a local function in a field's initial value, a coercion, two parameters named _, a program's own FlatString under walk, and an imported Java method over a boxed number. -->
+<!-- Rung P of climb batch 46: the body of a native binding is a node of the syntax tree, NativeOperation, on both paths, and one table with one rule, compiler/NativeTypes.java, says which Java helper fits a declaration. Seven rows close. Five shapes that the finished patch did not have were found and mended by the worker, and four faults more by the skeptic (SKEPTIC.md), whose corrections stand in this text. -->
 
 # Rung P, `rung-native-operation-node`: a native operation is a node of its own, and one table says which types cross
+
+*Corrected by the skeptic, whose commits `233db886af` to `39709aff40` came after this report: SKEPTIC.md gives them.*
 
 The change is the finished patch of the probe `perf-probes/native-node/REPORT.md` (below: the probe's report), as the commit `58f899385c` has it, and five repairs of mine. For the design read the probe's report, sections 2 and 4. Paths without a folder are under `ProjectFortress/src/com/sun/fortress/`. Lines are those of this rung's tree.
 
@@ -11,7 +13,7 @@ A *binding* is a declaration whose body is `builtinPrimitive("…")`. A *helper*
 The parser turned the body of a binding into an `import java` and a call under a made-up name, and four later parts took that name apart again. The rewrite missed a local function and a component that imports a grammar, and it was in four tables that a Java type stood against a Fortress type.
 
 - **The node.** `NativeOperation(text, args, helper)` and in it `NativeHelper(javaClass, method, descriptor, domain, range)` (`ProjectFortress/astgen/Fortress.ast`). The first desugaring makes it of the body, on both paths (`compiler/desugarer/PreDisambiguationDesugaringVisitor.java`, `withNativeOperation`).
-- **The table and the rule.** `compiler/NativeTypes.java`: one list of rows for each library, and `NativeTypes.choose`. The checker writes the helper that the rule finds into the node (`scala_src/typechecker/impls/Natives.scala`). Walk asks the same rule at the types' names (`interpreter/glue/StaticNativeApp.java`, `choose`). `import java`, the writer of the wrappers, the code generator and the publisher of facts read the table.
+- **The table and the rule.** `compiler/NativeTypes.java`: one list of rows for each library, and `NativeTypes.choose`. The checker writes the helper that the rule finds into the node (`scala_src/typechecker/impls/Natives.scala`). Walk asks the same rule at the types that the declaration names, each with its api (`interpreter/glue/StaticNativeApp.java`, `choose`). `import java`, the writer of the wrappers, the code generator and the publisher of facts read the table.
 - **Gone:** `compiler/BuiltinPrimitiveRewriter.java`, its switch in `Shell`, and the whole parse of a component for its imports.
 
 **The way of the team that it follows.** The binding stays as they write it. Their table from a Java type to a Fortress type and their table of conversions (`NamingCzar`, `FortressMethodAdapter`) are one table now, read by all.
@@ -43,13 +45,15 @@ The next paragraph, `:4343`, "The interpreter refuses at load a helper bound wit
 | `b87484b973` | mine: a program's own `FlatString` under walk (section 5, 4) |
 | `f13e3c70a6` | mine: two tests (section 5, 6 and 7) |
 | `2fa40bb98a` | mine: an imported Java method over a boxed number (section 5, 5) |
+| `233db886af`, `72a5a6379a`, `492bac5c14`, `c356b4b36f`, `39709aff40` | the skeptic's (SKEPTIC.md, section 2) |
 
 Both patches went on whole: after the second, `git diff 58f899385c987047358a30ccd2a8d559a21d5bda -- ProjectFortress Library default_repository/configuration` printed nothing. No class `BuiltinPrimitiveRewriter` is left under `ProjectFortress/build`, and `git status` shows no generated file changed after a build.
 
 **Lines of the patch that I changed**, and why:
 
 - `PreDisambiguationDesugaringVisitor`: `forLetFn` clears the mark that a function is a member of a type, where `forFnDecl` did; a coercion is no method; `withDistinctNames` is new (section 5).
-- `StaticNativeApp.choose`, `selfName`, `declaringComponent`: the environment of the declaration is one more parameter (section 5, 4).
+- `StaticNativeApp.choose`: the environment of the declaration is one more parameter, and the skeptic's repair compares each type with its api (section 5, 4). `LanguageTypes` has the one function that finds the component of an environment or a type.
+- `FortressMethodAdapter.unsayable`: a method over an array that has a row gets its wrapper (the skeptic's).
 - `NativeTypes.Row`, `toJava` and `toFortress`: one more step at a row of a boxed class (section 5, 5).
 - `compiler_tests/NativeHelperLocalFunctionCompiled.fss`: a case more. Its first comment named "a function that a loop's body declares", which the program did not have, and names the new case in its place.
 
@@ -102,7 +106,7 @@ I took a binding at the shapes that a declaration can have: local, in a field, a
 Two more, recorded:
 
 6. **A `String` parameter, under the one library.** The compile now refuses `slen(a: String): ZZ32` bound to `simpleConcatenate.nativeStrlen`, as walk does; on the base it compiled, and a string that is not flat would have died in the wrapper's cast. The probe's report does not list it. Test: `one_library_tests/XXXNativeHelperStringParameterCompiled`, over walk's `NativeHelperNonFlatStringWalk`.
-7. **A function bound to an operation of walk's own.** `typeNameOf(x: Any): String` at the top level, bound to `stringOps.typeName`, runs compiled and is refused by walk: "Arity of type 1 does not match native arity 0". The base does the same. `NEW-P-1`, with `tests/XXXNativeHelperOwnOperationFunctionWalk`. With the defect taken away, `x.ilkName()` in place of the binding, the harness reports it red.
+7. **A function bound to an operation of walk's own.** `typeNameOf(x: Any): String` at the top level, bound to `stringOps.typeName`, runs compiled and is refused by walk: "Arity of type 1 does not match native arity 0". The base does the same. The skeptic mended it, with the methods bound to `equality.sEquiv` and the generic functions bound to the array store, which had the same fault: `tests/NativeHelperOwnOperationFormsWalk`.
 
 What ran right, on the paths where it can run: `store`, `put` and `get` at a tuple, a function, a trait, `Maybe[\ZZ32\]` and at an object's own type parameter, also in a local function; `sEquiv` at a type parameter, plain and bounded by `Number`, at tuples and at a trait; two components with `simpleIntArith` and `simpleOverload`; an exported binding with parameters `_`; the methods of an object expression, under walk. A generic function at `()` dies as R-339 has it, on the base too.
 
@@ -112,8 +116,11 @@ Rows of this area that stay open: R-864 (a generic type's binding is refused onl
 
 **A binding accepted now and refused before, or the other way round, beside the probe's section 3:**
 
-- Refused now: compiled against the one library, a parameter declared `String` (section 5, 6). Under walk, a parameter or a result of a program's own type `FlatString` (section 5, 4).
-- Accepted now: none beside the section's. An imported Java method over a boxed class was accepted, and runs now (section 5, 5).
+- Refused now, compiled: against the one library, a parameter declared `String` (section 5, 6). A parameter of a type parameter's type, `g[\T extends ZZ32\](a: T)` over an `int`, which the base passed as a `ZZ32`; walk refused it.
+- Refused now, under walk: a parameter, a result or a `self` of a program's own type of a library type's name (section 5, 4). A binding to one of the 15 helpers that walk answers itself, where the declared types do not fit the helper.
+- Accepted now, under walk: such a helper as the body of a function or a method, whichever form walk's operation has (section 5, 7).
+- Accepted now, compiled: `import java` of a class with a public method over `String[]`, which the base refused, 'Attempt to import an API not in the repository: [Ljava.lang'. An imported Java method over a boxed class (section 5, 5) or over `int[]` was accepted, and runs now.
+- `fortress disambiguate` and `fortress grammar` pass a misspelt helper, which they refused; `desugar`, `typecheck` and `compile`, which run the checker, refuse it.
 - Of another value now: two parameters `_`, compiled (section 5, 3).
 
 **Messages whose words change.** Section 4 has each old form.
@@ -124,6 +131,9 @@ Rows of this area that stay open: R-864 (a generic type's binding is refused onl
 | compiled, a declared type that no Java type carries, a varargs parameter among them | `Native helper …: no Java type carries the declared type of parameter a.` or `… the declared result type.` |
 | compiled, a coercion: `Variable self is not defined.` | `… no Java type carries the declared result type.` |
 | walk, a misspelt helper: `… names no static method of …`, `Native helper class … not found.` | `builtinPrimitive names no static helper: …`, as compiled |
+| walk, a misspelt helper of `arrayOps`: `Native class …ArrayOps$makeStore not found.` | `builtinPrimitive names no static helper: …`, as compiled |
+| the import of a Java method over a type that is no class and has no row, as a `byte`, or an `int[]` under the one library: a `StringIndexOutOfBoundsException`, or `FortressBuiltin.ZZ32Vector is undefined.` | `No Fortress type (yet) for foreign Java type descriptor '[I' of the method …` |
+| walk, the first call of a binding with a contract: the library's `FAIL: Implementation should not invoke builtinPrimitive …` | `Cannot evaluate the node NativeOperation …` (NEW-P-2) |
 | walk, `has no overload that fits the declaration's types.` | the same, with the declaration's types and the helper's overloads after it |
 | compiled, the place of a misspelt helper | the whole body, where it was the string |
 | compiled against the one library, a helper beside a method of a type that no row holds: `FortressBuiltin.StringVector is undefined.` | a Java stack trace, `No Fortress type (yet) for foreign Java type descriptor …` (the probe's section 7, point 1; R-368's note) |
@@ -145,9 +155,9 @@ The rest that goes is the revival's own: `BuiltinPrimitiveRewriter`, the one lib
 
 1. **A function is a member of a type where the type's header holds it, and a local one where a `LetFn` does.** The patch asked it of the function around it, which a field's initial value does not have. Not taken: a third mark at the declaration of a field, since the tree says the same by the node that holds the function.
 2. **Two parameters `_` get names of their own, `_$1` and `_$2`, where a binding is made into a node, and one alone keeps its name.** Not taken: a refusal, since walk runs such a binding, and P-209 asks for one answer; names for every `_`, which would change the names in class files that are right.
-3. **The other half of R-877 is mended, though the section leaves it.** P-180 asks a change to mend the open rows that it meets and that need no decision, and P-209 settles what is right: the compiled path refuses. Walk knew the component for the type of `self` already. It asks the same now of the environment in which the declaration stands, where the tree names no api. Not taken: to compare every row by its api under walk, as the checker does. No program can give its own type another name of the table, so it would decide nothing more.
+3. **The other half of R-877 is mended, though the section leaves it.** P-180 asks a change to mend the open rows that it meets and that need no decision, and P-209 settles what is right: the compiled path refuses. The first repair told only `FlatString` by its api, since no other name of the table seemed free for a program. It is: `import FortressBuiltin.{...} except { ZZ8 }` leaves `ZZ8` to the program. So the skeptic's repair compares every row by its api under walk, as the checker does.
 4. **The boxed classes are mended, where the section asks for a row.** The step in and the step out stand in one place now, `NativeTypes.Row`, the team's table names the five classes, and P-180 has a rung mend what needs no decision. Not taken: to drop the five rows, so that the import is refused, which would take away what the team meant to allow. A binding meets no such row still: no Fortress declaration needs a boxed parameter where a primitive one serves.
-5. **`NEW-P-1` is a row and not a repair.** It needs a second form of each of walk's own operations, for a function. Such a program is refused at load and gives no wrong answer, and none of the tree has the shape.
+5. **A function bound to one of walk's own operations was left as a row at first**, since it seemed to need a second form of each operation. One adapter serves them all (`StaticNativeApp`, the field `own`), and the skeptic made it.
 
 ## 8. Commands
 
@@ -161,8 +171,8 @@ A program that imports a Java class of its own, as `perf-probes/native-node/prog
 
 What the `fortress-repo` skill says that is false now. I edited nothing there.
 
-- `compiler.md`, "Natives": the rewrite at the parse with its cases, the two cases of a varargs parameter and a local function, 'Variable builtinPrimitive is not defined.' for them, the difference of the count and distance stages at a varargs parameter and at a component with a grammar, the transfers "through the rewrite" with the lines of `NamingCzar`, and the overloaded helper that gets none. F-298, the entry on the table, F-308 and F-321 in `record.md` have what holds.
-- `interpreter.md`, "Natives": the table of the declared types is the one library's rows of `compiler/NativeTypes.java`. `FlatString` is carried only where it is the library's own, as a parameter and a result too (R-877). `JavaString` is no type of these rows, and a `String` is carried as a result alone, no longer as `self`: a method of the library's trait `String` binds none. The messages: 'builtinPrimitive names no static helper: …' for a class or a method that does not exist, and 'has no overload that fits the declaration's types, …: it has …'.
+- `compiler.md`, "Natives": the rewrite at the parse with its cases, the two cases of a varargs parameter and a local function, 'Variable builtinPrimitive is not defined.' for them, the difference of the count and distance stages at a varargs parameter and at a component with a grammar, the transfers "through the rewrite" with the lines of `NamingCzar`, and the overloaded helper that gets none; and that the wrapper generator skips a method with an array type: it writes one over `int[]` or `String[]` against the prelude, and a `byte`, a `short` or an array without a row stops the import. F-298, the entry on the table, F-308 and F-321 in `record.md` have what holds.
+- `interpreter.md`, "Natives": the table of the declared types is the one library's rows of `compiler/NativeTypes.java`. A type is the library's only by its api, so a program's own `FlatString` or `ZZ8` is carried nowhere (R-877). `JavaString` is no type of these rows, and a `String` is carried as a result alone, no longer as `self`: a method of the library's trait `String` binds none. The messages: 'builtinPrimitive names no static helper: …' for a class or a method that does not exist, and 'has no overload that fits the declaration's types, …: it has …'.
 - `sources.md` names `BuiltinPrimitiveRewriter`.
 - A rule: whoever makes a node out of a declaration tries it at a function local to a field's initial value, at a coercion and at two parameters `_`. The libraries, their class files and the natives' tests of both paths have none of the three.
 - A rule: walk desugars a body once more after the shared phases (`interpreter/rewrite/DesugarerVisitor`) and renames `self` in it, so read a declaration's parameters from its header (the probe's report, section 8).
