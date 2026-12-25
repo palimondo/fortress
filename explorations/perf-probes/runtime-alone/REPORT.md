@@ -8,14 +8,15 @@ The branch is `probe/runtime-alone`. It stands on `main`'s `edd573470` and merge
 
 | Commit | What it brings |
 |---|---|
-| `c4a972604f` | `FValueHandle` and `TransactionRecord` leave the run time |
+| `c4a972604f` | deletes `FValueHandle` and `TransactionRecord`; **undone by `039ed9644c`** |
 | `d451a79906` | the piece: the run time names no class of the compiler; `Stamping.stamp`; two unit tests |
 | `2d2d98e67b` | the test of the run time's classes reads the default package too |
 | `123379fd90` | the JVM type of an intersection is `Object`, as a union's is, and a template keeps both until it is stamped: R-1421, R-365 and R-1562 close |
 | `49f65617e6` | a test on the one library for the same repair |
 | `5f22f9000a` | `link-check` reads a template's members as stamping writes them |
+| `039ed9644c` | `FValueHandle` and `TransactionRecord` stand in the run time again, and name nothing of the compiler |
 
-The first three are the piece, and change no class file. The last three belong together: without `5f22f9000a` the class check reports a false finding on two of the model programs.
+The first three and the last are the piece, and change no class file that the compiler writes. The three between belong together: without `5f22f9000a` the class check reports a false finding on two of the model programs.
 
 **The run time names nothing of the compiler, the checker or the tree.** What both sides use moved to `runtimeSystem/`, by `git mv`:
 
@@ -28,7 +29,7 @@ The first three are the piece, and change no class file. The last three belong t
 | the choice of the library, read by `LibraryNames` (both copies) | `compiler/WellKnownNames` | `repository/ProjectProperties`, where it is made |
 | `enQuote` and its three helpers | `nodes_util/Unprinter` | `useful/Useful` |
 
-Nothing is left at the old places.
+Nothing is left at the old places. Two unused files of the team's first design of transactions stay where they are, with one change each. `FValueHandle` holds the visitor that it writes to as ASM's `MethodVisitor` and no longer as the compiler's `CodeGenMethodVisitor`, which extends it; it calls nothing else of it. `TransactionRecord` loses an import of `VarCodeGen` that it never used.
 
 **Stamping is a function.** `Stamping.stamp(template, xldata, instance, sargs, classFiles)` (`runtimeSystem/Stamping.java:45`) takes the template's bytes, its static parameters, the instance's name, the static arguments and a `Stamping.ClassFiles`. It answers the instance's bytes. `ClassFiles` has two methods: the translation data of another template, and the file of another class. The loader implements it. `InstantiatingClassloader.readAndExpandGenericThing` (`:490`) calls the function, and keeps the check of `fortress.bytecode.verify`.
 
@@ -131,6 +132,7 @@ Its cause, as far as I followed it: the dispatch names the owner's descriptor wi
 | `ComponentStoreJUTest`, 26 tests | 24 pass on caches where the test had run before. The other 2 fail there, and pass on caches without entries of their names (below) |
 | Compiled tests on the prelude, 4 threads | OK (257 tests) |
 | Compiled tests on the one library, 4 threads | OK (137 tests) |
+| Every expected failure of `compiler_tests` (666 test files, the link halves among them) and of `one_library_tests` (43), at `039ed9644c`, one JVM for each folder | OK (667 and 44 tests): each still fails, so none is to be promoted beyond the two of section 4. Each program that a test runs was linked in the same list |
 | The atomic programs, three times each at 4 threads | 72 PASS of 72 |
 | The class check on the one library, the prelude and the three quick checks with their stamped classes | `new: none` on each |
 | `test_link_check.py` | OK |
@@ -180,7 +182,7 @@ Its patches fit after the paths of the three moved classes are changed. These pl
 
 ## 9. Decisions
 
-1. **`FValueHandle` and `TransactionRecord` are deleted**, though the team wrote them. They named the compiler's method visitor, nothing called them, and what they were for lives on in `Transaction.java`. One hint is not there, a clock in each record; `explorations/reviews/unused-files-harvest-2026-12-23.md`, section 1, keeps it.
+1. **`FValueHandle` and `TransactionRecord` stay** (P-210), since one of their ideas is in nothing that replaced them, a clock in each record (`explorations/reviews/unused-files-harvest-2026-12-23.md`, section 1, "A clock in each record"). `c4a972604f` had deleted them, and `039ed9644c` brings them back. `git log` on each path shows both commits and what was before.
 2. **The three shared classes moved whole.** A second copy, or an interface between the two sides, would keep one thing in two places.
 3. **`ProjectProperties` is allowed to the run time.** It reads settings, and names nothing of the compiler.
 4. **A template keeps a union** (section 4), and the class check follows (section 6).
@@ -199,7 +201,7 @@ Its patches fit after the paths of the three moved classes are changed. These pl
 - F-385: the fall-back to `Class.forName` is gone. A name at an operator is answered by its template's file.
 - F-558: `SPRINGBOARD_NAME` and `SPRINGBOARD_DESC` are `Naming`'s.
 - F-521, F-536: `ManglingClassWriter` is in `runtimeSystem/`.
-- `map/compile-path-walkthrough.md:537` and `map/modules-and-phases.md:423`: `ONLY` is `only()`. `modules-and-phases.md:395`: the writer's place. `map/spec-to-implementation.md:182`: `TransactionRecord` and `FValueHandle` are gone. `map/dormant-code.md:173`: the lines of `Unprinter` moved up by 57.
+- `map/compile-path-walkthrough.md:537` and `map/modules-and-phases.md:423`: `ONLY` is `only()`. `modules-and-phases.md:395`: the writer's place. `map/dormant-code.md:173`: the lines of `Unprinter` moved up by 57.
 - `cleanup-batch-candidates-2026-12-24.md`, piece 5: the thousand classes of the tree are the one library's alone.
 - R-1421: the cause is the JVM type of an intersection, as `probe/entry` found. R-559: the two tests above now reach their first line. R-1472: `(3:) = (5:)` on two `Range[\ZZ32\]` is one more program for it.
 - `explorations/perf-probes/variance/RttiProbe.java` uses `ONLY`, and compiles only on an older tree.
