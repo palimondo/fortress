@@ -1,0 +1,10 @@
+{"lens": "files", "of": "990e00dc-ebe1-4a41-be15-8dc3e221c6e9", "part": "clear-749df39f-c030", "on": {"conversation": "open"}, "by": "lenses.py@b21dec990c", "made": "2026-12-25T15:36Z"}
+{"id": "e25d789b-251d", "file": ".claude/skills/fortress-repo/SKILL.md", "version": "f260516f5c96", "how": "loaded"}
+{"id": "1a11d5c9-97dd", "timestamp": "2026-12-25T15:35:57.171Z", "file": ".claude/skills/fortress-repo/SKILL.md", "version": "f260516f5c96", "how": "given"}
+{"id": "6e313937-421c", "file": ".claude/skills/coordinator/SKILL.md", "version": "b9b715ab8f41", "how": "loaded"}
+{"id": "2a26d6c5-c464", "timestamp": "2026-12-25T15:35:57.296Z", "file": ".claude/skills/coordinator/SKILL.md", "version": "b9b715ab8f41", "how": "given"}
+{"id": "932733da-8035", "file": "explorations/coordinator/BOOT.md", "version": "b74962dcafdd", "how": "read"}
+{"id": "69dc6fe1-cf11", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 1"}
+{"id": "1b6f5867-4be9", "file": "/dev/null", "how": "read", "part": "part"}
+{"id": "1b6f5867-4be9", "file": ".claude/skills/coordinator/references/delegating.md", "version": "8bf033d696fb", "how": "read", "part": "1-400"}
+{"id": "c377fffb-4e76", "file": "explorations/compile-ladder/plan-46/LAUNCH.md", "version": "506a11e04311", "how": "read"}
