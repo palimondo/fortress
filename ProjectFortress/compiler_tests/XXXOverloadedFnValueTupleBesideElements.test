@@ -1,0 +1,3 @@
+tests=XXXOverloadedFnValueTupleBesideElements
+compile
+compile_exception_contains=one declaration takes a tuple and another its elements
