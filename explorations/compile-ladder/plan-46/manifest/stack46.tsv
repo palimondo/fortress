@@ -1,0 +1,16 @@
+# The ten finished pieces of the probe session, in the order in which it merged them one on another on
+# origin/probe/together-45b (explorations/perf-probes/together/REPORT.md, section 8). Each is one plain commit on the one
+# before it, and every repair that names a piece is inside its commit. stack46.py reads this file. If a piece is mended after
+# the rehearsal, its commit and those above it are made again and take the place of these.
+# built: whether the probe session built and tested the tree that ends with this piece.
+rung	branch	commit	built
+E	probe/entry	0ac013841c	no
+J	probe/tree-check	3995575f95	no
+P	probe/native-node	efa1d03e36	yes
+M	probe/class-plan-switch	f186e6da3a	no
+A	probe/one-evaluator	25f4d5a53c	yes
+G	probe/class-check-gate	7951b29f66	no
+R	probe/runtime-alone	1cc16c26d2	no
+S	probe/all-errors	fc96368f8e	yes
+F	probe/facts-fields	6bd702aab7	yes
+C	probe/place-and-form	58288664f0	yes
