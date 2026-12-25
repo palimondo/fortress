@@ -20,12 +20,16 @@
    "says": "His standing go covers all runs of batch 38, and the boot note asks for a check of this run first after the /clear."
   },
   {
+   "id": "682726fa-dabc",
+   "says": "The boot note says of a run that the /clear killed: resume it with the same arguments; if the resume is refused, launch the script anew, and each rung takes over what its earlier launch left in its folder."
+  },
+  {
    "id": "276048fc-709b",
    "says": "Your call at 17:39 was Workflow { scriptPath: \"explorations/coordinator/climb-batch-workflow.js\", resumeFromRunId: \"wf_cee35a67-7b3\", args: {base: \"dc5a8bd2c61d3ee972a67f429153cbd9dfa71760\", baseBuild: \"/home/user/fortress-base38b\"} }, the same script and arguments as at the launch."
   },
   {
    "id": "276048fc-709b",
-   "says": "The tool refused it, since for the tool that run is still running, under the task wi14r8fxh."
+   "says": "The tool refused it, since for the tool that run is still running, under the task wi14r8fxh. That is all that the list of what runs, above, goes by."
   },
   {
    "id": "4099aa16-7024",

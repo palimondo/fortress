@@ -19,5 +19,19 @@
  "reports": [
   "a8c950a70f420c67c",
   "a1f22644554c46746"
+ ],
+ "known": [
+  {
+   "id": "0a97a2f4-8ed6",
+   "says": "On 9 November, in the session on Fable, you read all of his messages of that evening, from a scout's extracts, and set his design out in his own words."
+  },
+  {
+   "id": "d217bfa8-9df9",
+   "says": "He then said once more, in one message, what he had meant by the coercion, and asked you to reflect the design back to him before anything was built."
+  },
+  {
+   "id": "1bdb207b-fcc5",
+   "says": "What was written down that day lies in explorations/coordinator/postmortem-2026-11-09-numerals/."
+  }
  ]
 }

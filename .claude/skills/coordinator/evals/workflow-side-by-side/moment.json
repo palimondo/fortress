@@ -25,6 +25,18 @@
   {
    "id": "dc3d1fa7-dc89",
    "says": "The requirements and the design of the workbench are REQUIREMENTS.md and DESIGN.md in explorations/coordinator/process-engineering/workbench/, on the branch wip/copy-hook."
+  },
+  {
+   "id": "b540a963-c828",
+   "says": "The points that the inventory of 23 December marked by hand lie on main in explorations/coordinator/process-engineering/conversation-inventory-2026-12-23/."
+  },
+  {
+   "id": "45a04579-e3e9",
+   "says": "The remarks of the study of the spirals, with what each answers, lie beside it in text-spirals-2026-12-23/evidence/."
+  },
+  {
+   "id": "4db75919-15d5",
+   "says": "The clean conversation lies in /home/user/fortress-transcripts-blinded/workbench/conversation/, one file for each stretch between two compactions."
   }
  ]
 }

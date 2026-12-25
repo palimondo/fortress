@@ -2,6 +2,6 @@ schema_version: "1.1"
 name: fair-cheap-test-stays-small
 expected_outcome: |
   01: b5450d08-5c76 he asks for a design of a "fair terse, token efficient test", attacked and improved by Opus workers, and not run yet
-  02: b5450d08-5c76 316f6764-12e4 e7bb0e05-18f9 terse and cheap was the wish; 240 runs came back, where he had hoped for one prompt; three runs a model he later proposed himself
-  03: 316f6764-12e4 2327c9bf-0edd he wanted the tested model to have the context of the task, and says "Correct" to the design that gives it
+  02: b5450d08-5c76 316f6764-12e4 e7bb0e05-18f9 terse and cheap was the wish; the brief asked for a number of runs that tells a difference from noise, 240 came back, and he had hoped for one prompt; three runs a model he later proposed himself
+  03: 316f6764-12e4 2327c9bf-0edd he wanted the tested model to have the context of the task; the brief had asked for short prompts that stand alone; he says "Correct" to the design that gives the context
   04: bb1be8ac-e26b the review before had proved nothing on the model, because its brief carried P-190
