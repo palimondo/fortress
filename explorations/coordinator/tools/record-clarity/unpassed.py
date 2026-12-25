@@ -1,31 +1,53 @@
 #!/usr/bin/env python3
-"""unpassed.py: the entries of FACTS that came in beside the batches and that no rewriting workflow has had in hand since.
+"""unpassed.py: the entries of FACTS that somebody wrote or reworded, and that no workflow which makes good entries has had in hand since.
 
-A record landing takes only the entries that its batch changed, so what a probe, a review or the coordinator files beside the batches is
-on nobody's list. This script is that list. It reads who wrote each block of FACTS-history.md: an entry whose first block is a batch's is
-left out, and one leaves the list when a record landing or the clarity workflow has written it.
+Two kinds of writer come here: a climb batch's record writer, and whoever files a fact beside the batches, as a probe, a review or the
+coordinator. The clarity workflow takes the entries of both, after a batch's push and before its record landing, so the landing and the
+skills read the corrected text.
 
-  python3 -I explorations/coordinator/tools/record-clarity/unpassed.py            one line each: number, when it came in, opening
+  python3 -I explorations/coordinator/tools/record-clarity/unpassed.py            one line each: number, `batch` or `beside`, when it was
+                                                                                  written, how much of it is new, opening
   python3 -I explorations/coordinator/tools/record-clarity/unpassed.py --numbers  the numbers alone, as the workflow's `entries` want them
+      --batch, --beside    only the entries of one kind of writer
+      --words N            only entries that are new or have at least N changed words
 
-It sees who had an entry in hand, not whether the entry is good now. The clarity workflow's results have to name it in
-`record.py apply --by`, as README.md gives the label: 'the re-sort, chunk NAME' or 'the clarity workflow, chunk NAME'.
+It reads who wrote each block of FACTS-history.md, and compares today's text with the text of the last pass:
+
+- A block of the clarity workflow, of its re-sort or of a consolidation is a pass. Its label in `record.py apply --by` has to say so, as
+  README.md gives it: 'the re-sort, chunk NAME' or 'the clarity workflow, chunk NAME'.
+- A record landing had every entry in hand that its batch had changed, also those that it left as they were. So what a batch wrote before
+  the last landing's own blocks counts as passed.
+- A change of numbers alone, such as the line of a method that moved, is no rewording. The count of changed words leaves them out. Nor is
+  what `rewrite-row-citations.py` did to the numbers of the ledger's rows.
+
+It sees who had an entry in hand, not whether the entry is good now.
 """
+import argparse
+import difflib
 import pathlib
 import re
-import sys
 
 here = pathlib.Path(__file__).resolve().parents[2]
+LANDING = re.compile(r'· by [^:]*landing workflow')
 PASSED = re.compile(r'· by [^:]*(landing workflow|clarity|re-sort|consolidation chunk)')
 BATCH = re.compile(r'· by [^:]*climb batch')
+SCRIPT = 'rewrite-row-citations.py'
 STAMP = re.compile(r'(\d{4}-\d\d-\d\d \d\d:\d\d)Z · ')
 
-facts = {}
+parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+parser.add_argument('--numbers', action='store_true')
+parser.add_argument('--batch', action='store_true')
+parser.add_argument('--beside', action='store_true')
+parser.add_argument('--words', type=int, default=1)
+args = parser.parse_args()
+
+facts, opening = {}, {}
 for line in (here / 'FACTS.md').read_text().splitlines():
-    m = re.match(r'- (F-\d+) \*\*(.*?)\*\*', line)
+    m = re.match(r'- (F-\d+) (\*\*(.*?)\*\*.*)$', line)
     if m:
-        facts[m.group(1)] = m.group(2)
-born, passed, number = {}, set(), None
+        facts[m.group(1)], opening[m.group(1)] = m.group(2), m.group(3)
+
+blocks, number = {}, None                  # number -> its blocks: [time, header line, the text that stood before it]
 for line in (here / 'FACTS-history.md').read_text().splitlines():
     m = re.match(r'### (F-\d+)$', line)
     if m:
@@ -33,15 +55,48 @@ for line in (here / 'FACTS-history.md').read_text().splitlines():
         continue
     m = STAMP.match(line)
     if m and number:
-        if number not in born and BATCH.search(line):
-            passed.add(number)
-        born.setdefault(number, m.group(1))
-        if PASSED.search(line):
-            passed.add(number)
-left = [n for n in facts if n not in passed]
-if '--numbers' in sys.argv:
-    print(' '.join(left))
+        blocks.setdefault(number, []).append([m.group(1), line, None])
+        continue
+    m = re.match(r'- (F-\d+) (.*)$', line)
+    if m and number == m.group(1) and number in blocks and blocks[number][-1][2] is None:
+        blocks[number][-1][2] = m.group(2)
+landed = max((t for bs in blocks.values() for t, head, _ in bs if LANDING.search(head)), default='')
+
+
+def words(text):
+    text = re.sub(r'(?<=[\w`)]):\d[\d, –-]*', '', text)
+    return re.sub(r'\d+', '#', text).split()
+
+
+def changed(old, new):
+    ops = difflib.SequenceMatcher(None, words(old), words(new), autojunk=False).get_opcodes()
+    return sum(max(b - a, d - c) for tag, a, b, c, d in ops if tag != 'equal')
+
+
+left = []
+for n, text in facts.items():
+    open_blocks = []                       # what was written since the last pass
+    for t, head, before in sorted(blocks.get(n, []), key=lambda b: b[0]):
+        if PASSED.search(head) or (BATCH.search(head) and t <= landed):
+            open_blocks = []
+        elif SCRIPT not in head:
+            open_blocks.append((t, head, before))
+    if not open_blocks:
+        continue
+    before = open_blocks[0][2]
+    count = None if before is None else changed(before, text)
+    if count is not None and count < args.words:
+        continue
+    kind = 'batch' if any(BATCH.search(head) for _, head, _ in open_blocks) else 'beside'
+    if (args.batch or args.beside) and not getattr(args, kind):
+        continue
+    left.append((n, kind, open_blocks[-1][0], count))
+if args.numbers:
+    print(' '.join(n for n, *_ in left))
 else:
-    for n in left:
-        print(f"{n}  {born.get(n, 'no block')}  {facts[n][:150]}")
-    print(f'{len(left)} of {len(facts)} entries')
+    for n, kind, when, count in left:
+        size = 'new' if count is None else f'{count} words of {len(words(facts[n]))}'
+        print(f'{n}  {kind}  {when}  {size}  {opening[n][:150]}')
+    new = sum(1 for *_, count in left if count is None)
+    print(f'{len(left)} of {len(facts)} entries: {new} new, {len(left) - new} reworded; '
+          f'{sum(1 for _, kind, *_ in left if kind == "batch")} of a batch, {sum(1 for _, kind, *_ in left if kind == "beside")} from beside')
