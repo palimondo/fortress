@@ -220,18 +220,24 @@ public abstract class NativeApp implements Applicable {
         synchronized (cache) {
             NativeApp res = cache.get(key);
             if (res != null) return res;
-            if (operation != null && str.equals(operation.getText())) {
-                NativeTypes.Choice helper = StaticNativeApp.choose(operation, defn, declarer, e);
+            NativeTypes.Choice helper = null;
+            if (operation != null) {
+                boolean answered = !str.equals(operation.getText());
+                helper = StaticNativeApp.choose(operation, defn, declarer, e, answered);
                 if (helper.refusal != null) return bug(defn, helper.refusal);
-                res = new StaticNativeApp(helper.method, defn);
-                res.init(defn, isFunctionalMethod);
-                cache.put(key, res);
-                return res;
+                if (!answered) {
+                    res = new StaticNativeApp(helper.method, defn, null);
+                    res.init(defn, isFunctionalMethod);
+                    cache.put(key, res);
+                    return res;
+                }
             }
             try {
                 // System.err.println("Loading primitive class "+str);
                 Class nativeAct = Class.forName(str);
                 res = (NativeApp) nativeAct.newInstance();
+                if (helper != null && res instanceof NativeMeth != StaticNativeApp.hasSelf(operation, defn))
+                    res = new StaticNativeApp(helper.method, defn, res);
                 res.init(defn, isFunctionalMethod);
                 cache.put(key, res);
                 return res;

@@ -42,6 +42,7 @@ public class StaticNativeApp extends NativeMeth {
     private final String result;     // the declared result type's name
     private final int selfAt;        // index of self among the declared parameters, or -1
     private int arity;
+    private final NativeApp own;     // walk's own operation that answers the helper, or null
 
     private static String typeName(TypeOrPattern t) {
         if (t instanceof TupleType && ((TupleType) t).getElements().isEmpty()) return "()";
@@ -77,6 +78,11 @@ public class StaticNativeApp extends NativeMeth {
         return api != null && r.names(name.getText(), api.getText());
     }
 
+    /** Whether t names a static parameter: walk's rewrite has every named type as a VarType, and a trait or an object at the top level. */
+    private static boolean isTypeParameter(Type t) {
+        return t instanceof VarType && ((VarType) t).getLexicalDepth() != Environment.TOP_LEVEL;
+    }
+
     /** Whether the declaration is a method: its operation has self beside the declared parameters, or self is one of them. */
     static boolean hasSelf(NativeOperation op, Applicable defn) {
         return op.getArgs().size() > NodeUtil.getParams(defn).size() || NodeUtil.selfParameterIndex(defn) >= 0;
@@ -85,9 +91,11 @@ public class StaticNativeApp extends NativeMeth {
     /**
      * The helper of the operation that is the body of defn, by the table's one rule (NativeTypes.choose), at
      * the types that defn declares, as the environment e of the declaration reads them.  declarer is the type
-     * of self, where it is known; where it is not, any Java type that walk holds takes self.  A declaration without a result type is refused by NativeApp.init.
+     * of self, where it is known; where it is not, any Java type takes self.  own holds where walk answers the
+     * helper with an operation of its own, which takes and gives walk's values as they are: there each Java
+     * type of the table is carried.  A declaration without a result type is refused by NativeApp.init.
      */
-    static NativeTypes.Choice choose(NativeOperation op, final Applicable defn, final FType declarer, Environment e) {
+    static NativeTypes.Choice choose(NativeOperation op, final Applicable defn, final FType declarer, Environment e, final boolean own) {
         final List<String> names = new ArrayList<String>();
         final List<TypeOrPattern> types = new ArrayList<TypeOrPattern>();   // null for self, and where none is declared
         if (hasSelf(op, defn)) {
@@ -106,7 +114,7 @@ public class StaticNativeApp extends NativeMeth {
 
             public List<String> arguments() { return names; }
 
-            public boolean carries(NativeTypes.Row r) { return r.java == void.class || carried(r.java); }
+            public boolean carries(NativeTypes.Row r) { return own || r.java == void.class || carried(r.java); }
 
             public boolean takes(int i, NativeTypes.Row r) {
                 if (isSelf(i)) return declarer == null || r.names(declarer.getName(), LanguageTypes.declaringComponent(declarer));
@@ -114,7 +122,7 @@ public class StaticNativeApp extends NativeMeth {
             }
 
             public boolean gives(NativeTypes.Row r) {
-                return result == null || isRow(r, result, unit);
+                return result == null || isRow(r, result, unit) || r.carriesAny() && isTypeParameter(result);
             }
 
             public String types() {
@@ -129,8 +137,13 @@ public class StaticNativeApp extends NativeMeth {
         });
     }
 
-    StaticNativeApp(Method m, Applicable defn) {
+    /**
+     * own is null, or walk's own operation in the helper's place, a function or a method: whichever the
+     * declaration is, the operation gets what the helper would, self first.
+     */
+    StaticNativeApp(Method m, Applicable defn, NativeApp own) {
         this.m = m;
+        this.own = own;
         this.ps = m.getParameterTypes();
         this.result = declaredResult(defn);
         int at = -1, i = 0;
@@ -162,6 +175,9 @@ public class StaticNativeApp extends NativeMeth {
     }
 
     private FValue call(List<FValue> args) {
+        if (own != null)
+            return own instanceof NativeMeth && args.get(0) instanceof FObject
+                ? ((NativeMeth) own).applyMethod((FObject) args.get(0), args.subList(1, args.size())) : own.applyToArgs(args);
         if (args.size() != ps.length) return error("Native " + m + " given " + args.size() + " arguments");
         Object[] xs = new Object[ps.length];
         for (int i = 0; i < ps.length; i++) xs[i] = unbox(ps[i], args.get(i));

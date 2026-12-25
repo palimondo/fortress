@@ -1,9 +1,0 @@
-(* Under walk, a top-level function bound to a helper that walk answers with an operation of its own runs that operation on its argument, as the compiled path calls the helper. *)
-component XXXNativeHelperOwnOperationFunctionWalk
-export Executable
-
-typeNameOf(x: Any): String = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.typeName")
-
-run(): () = assert(typeNameOf(5), "ZZ32", "the name of the type of 5")
-
-end
