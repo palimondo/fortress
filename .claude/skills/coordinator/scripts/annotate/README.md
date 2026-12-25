@@ -116,12 +116,14 @@ For much talk at once, such as older talk, or for a pass that is to be made anew
     python3 $A/annotate.py ARGS.json --state      how far it is, and what it has cost
     python3 $A/annotate.py ARGS.json --anew extras ID...     one pass and all later ones anew, for parts that are stored
 
-- **Talk that has come since:** the same command. It adds the parts that have ended since, and leaves out what is stored, also if the run's folder is gone. It never reads a part that goes on, nor the rest of one that `new_talk.py` has begun.
+- **Talk that has come since:** the same command. It adds the parts that have ended since, and leaves out what is stored, also if the run's folder is gone. It never reads a part that goes on, nor the rest of one that `new_talk.py` has begun. If `new_talk.py` stores a part of the plan before its turn has come, the part leaves the plan. Start only the program of the main tree: an older copy in a worktree doesn't look at what is stored, and reads it a second time.
 - **After a stop:** the same command. Every answer of a session is kept in `out`, so only the sessions that were running are paid again. `base` holds only working files: if they are lost, the program makes them again from the lenses.
 - **After a change of an instruction:** the same command makes that pass and all later ones anew, **for every part of its plan**, and for no other part. Look at `--plan` first. For other parts, or with a new `out`, name them with `--anew`. To try the change on one part, use another `out` and `base`, a `name`, and `--context ID`: that stores `annotations-NAME` beside the rest.
 - **If a run was started without storing,** or by an older program: `--store` stores what is read. `--store --follow` does so while the run goes on.
 
 After each group a proof runs by script (`proof-*.txt`). It looks whether what is known to have been owed on 19 and 24 December (`known.json`) is on the list, and whether the reading left too many words out. If the proof fails, the run stops. Read why before you go on with `--go-on`.
+
+**If `--store` says "stands now for other words"** for a whole part, that part was read twice. The stored marks stay. Move the part's files out of the folders in `base`, and take the part out of `plan.json` and `state.json` in `out`.
 
 **If a mark is wrong:** correct its line in `annotations/PART.jsonl`, or its sentence in `glosses/PART.jsonl`, keep the number, and run `annotations.py --check`. While a run of `annotate.py` still has the part in its `base`, correct it in `marks-talk/PART.jsonl` there too, or its next `--store` brings the old line back. If many marks are wrong in the same way, the instruction is wrong.
 

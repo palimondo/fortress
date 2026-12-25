@@ -470,6 +470,11 @@ def newest(K, Q, R):
     again.locked.close()
     fresh = N.Newest(dict(a, out=folder + '-lost'))                 # the run's folder is gone: what is stored is not read again, and its topics are known
     assert fresh.parts() == [] and A.subjects('n')['hook'] == ['the work', 'all'] and run.parts(), A.subjects('n')
+    fresh.save('plan.json', run.parts())            # and a part that somebody else has stored since the plan was made leaves the plan, but not the plan of the run that read it
+    assert run.parts() and fresh.parts() == [] == fresh.load('plan.json', None), fresh.load('plan.json', None)
+    fresh.state['contexts'][run.parts()[0][0]['id']] = {'read': 'x'}
+    fresh.save('plan.json', run.parts())
+    assert fresh.parts() == run.parts()
     yes[0] = 'accept'                               # now the curator says that the hook will do, and the list of known lines says that it won't
     a['size'] = 90000                               # the steps are done anew
     for x in os.listdir(folder + '/part-1/talk/sessions'):          # else the answer to the same question would do
