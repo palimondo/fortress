@@ -1,4 +1,4 @@
-<!-- The record of climb batch 46: the probe session's ten finished pieces and nothing else, by the curator's word of 25 December 2026, about 10:05 UTC. Nine are rungs that stand one on another; the sixth, the class check in the gate, is on the base before the launch. What the plan of climb batch 45's second run held besides (`wip/plan-45b`) stands in section 5, in order for the batch after this one. Planned 25 December 2026, 10:10 to 11:30 UTC, on `main`'s `4313910295`. Beside it: `compile-ladder/plan-46/ask-720.md`, the material for the question that has to be answered first; `compile-ladder/plan-46/five-pairs.md`, one page for the curator; `compile-ladder/plan-46/manifest/`, the tools; and the branch `wip/process-46`, what the batch needs of the script and the roles' files. -->
+<!-- The record of climb batch 46: the probe session's ten finished pieces and nothing else, by the curator's word of 25 December 2026, about 10:05 UTC. Nine are rungs that stand one on another; the sixth, the class check in the gate, is on the base before the launch. What the plan of climb batch 45's second run held besides (`wip/plan-45b`) stands in section 5, in order for the batch after this one. Planned 25 December 2026, 10:10 to 10:36 UTC, on `main`'s `4313910295`. Beside it: `compile-ladder/plan-46/ask-720.md`, the material for the question that has to be answered first; `compile-ladder/plan-46/five-pairs.md`, one page for the curator; `compile-ladder/plan-46/manifest/`, the tools; and the branch `wip/process-46`, what the batch needs of the script and the roles' files. -->
 
 # Climb batch 46
 
@@ -25,7 +25,7 @@ Most of the work is inside. The compiler now decides in one place each: which me
 **Decided without you.** One word turns any of them round.
 
 1. The message of a refused run: "The parts of CycMain do not fit together, so it is not run.", then which part was made for what, then the command that mends it.
-2. Your decision on the common class of two classes (P-200) gets an exception, for classes that are only made while the program runs. It has always been so, though the text says otherwise. To change it would make every start slower by some 150 ms.
+2. Your decision on the common class of two classes (P-200) gets an exception, for classes that are only made while the program runs. It has always been so, though the text says otherwise. To change it would make every start slower, by 65 to 190 ms.
 3. An object with a method that takes any number of arguments, beside one of the same name and as many parameters, is refused with a message. It died before.
 4. A start on the big library takes 130 to 180 ms of processor time more. That is the repair of the first fault: imported parts are made ready before the program begins.
 5. Each worktree in which somebody builds takes about 360 MB more. A small repair for that is on the list for the batch after.
@@ -55,7 +55,7 @@ It ran some 830 tests of `compiler_tests`, 460 of `one_library_tests`, 390 progr
 | the whole suites, compiled and under walk, and the specification's programs | the rehearsal |
 | the 530 programs of the gate's step 7, compiled in one JVM, of which five were tried | the rehearsal |
 | both libraries made from nothing beside the incremental ones, now that a build empties no cache | the rehearsal |
-| the class check on the suites' and the models' real classes: two of its three parts have run on nothing but classes made by hand | the rehearsal |
+| the class check on the suites' and the models' real classes: on this tree, two of its three parts have read only classes made by hand | the rehearsal |
 | microGPT's three programs, compiled and under walk, and the 52 demos | the rehearsal |
 | whether microGPT's compiled step gets slower | the pair of runs, below |
 | the trees after the pieces 1, 2, 4 and 7, which were never built | the rungs of these pieces: each builds its own tree |

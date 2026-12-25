@@ -14,7 +14,7 @@ const OUT = process.env.OUT46 || path.join(ROOT, 'tmp')
 const SRC = path.join(ROOT, 'explorations/coordinator/climb-batch-workflow.js')
 const argv = process.argv.slice(2), OPEN = argv.includes('--open')
 const BATCH = '46'
-const CARD = 'Climb batch 46: ten finished pieces, so that the compiler decides each thing in one place, shows all errors at once, and runs some thirty programs more'
+const CARD = 'Climb batch 46: ten finished pieces that show all errors at once and run programs which died'
 const block = fs.readFileSync(path.join(OUT, 'manifest' + BATCH + '.js'), 'utf8')
 const orig = fs.readFileSync(SRC, 'utf8')
 let bad = 0
