@@ -260,6 +260,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     // references to them to `self.name` because `self` is not in scope
     // within such initializers.
     private BATree<String, VarCodeGen> lexEnv;
+    /* What is wanted of the value of each label block in scope, by the name of its variable in lexEnv. */
+    private Map<String, Wanted> labels = Collections.emptyMap();
     boolean inATrait = false;
     boolean inAnObject = false;
     boolean inABlock = false;
@@ -428,6 +430,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         this.typeLevelOverloadedNamesAndSigs = c.typeLevelOverloadedNamesAndSigs;
 
         this.lexEnv = new BATree<String,VarCodeGen>(c.lexEnv);
+        this.labels = c.labels;
         this.localFunctionNames = c.localFunctionNames;
         this.closureClassNames = c.closureClassNames;
 
@@ -1813,8 +1816,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         // The label's name is in scope in the body only.
         CodeGen cg = new CodeGen(this);
         cg.addLocalVar(target);
-        mv.visitLabel(start);
         Wanted each = ofArm(x, wanted);
+        cg.labels = new HashMap<String, Wanted>(labels);
+        cg.labels.put(target.getName(), each);
+        mv.visitLabel(start);
         cg.compile(x.getBody(), each);
         mv.visitLabel(end);
         target.pushValue(mv);
@@ -1848,9 +1853,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             throw sayWhat(x, "An exit whose label is not in scope");
 
         // The with value first, so that nothing of the exit is on the
-        // operand stack while it is evaluated.
+        // operand stack while it is evaluated; as the block's is wanted.
         if (x.getReturnExpr().isSome())
-            compile(x.getReturnExpr().unwrap(), Wanted.ANY);
+            compile(x.getReturnExpr().unwrap(), Wanted.at(labels.get(target.getName()).type));
         else
             pushVoid();
         target.pushValue(mv);
@@ -5357,6 +5362,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                     if (free_type_vars != null && t instanceof VarType) {
                         free_type_vars.add((VarType) t);
                     }
+                    // An exit from n makes its value at the type wanted of the label block.
+                    Wanted ofLabel = labels.get(vcg.getName());
+                    if (free_type_vars != null && ofLabel != null && ofLabel.type != null)
+                        free_type_vars.addAll(fvt.recur(ofLabel.type));
                 }
             }
             return vcgs;
@@ -7761,11 +7770,21 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     }
 
     /* The tuple type at which e's value is taken apart into elements that the types taken take: e's
-       own, or, where that is another type, as the union of two branches' tuple types, their tuple. */
+       own, or, where that is another type, as the union of two branches' tuple types, or names an
+       intersection, as an overloaded function's name in it has, their tuple. */
     private TupleType takenApart(Expr e, List<Type> taken) {
         Type own = exprType(e);
-        return NamingCzar.spreadsTuple(own, Flatten.Role.PARAMETERS) ? (TupleType) own
+        return NamingCzar.spreadsTuple(own, Flatten.Role.PARAMETERS) && !namesIntersection(own) ? (TupleType) own
             : NodeFactory.makeTupleType(NodeUtil.getSpan(e), taken);
+    }
+
+    /* Whether the type t names an intersection, for which the run time has no class. */
+    private static boolean namesIntersection(Type t) {
+        final boolean[] found = { false };
+        t.accept(new com.sun.fortress.nodes.NodeDepthFirstVisitor_void() {
+            @Override public void forIntersectionType(IntersectionType i) { found[0] = true; }
+        });
+        return found[0];
     }
 
     /* One argument, of a tuple type, for parameters that take its elements, each at its type in taken. */
