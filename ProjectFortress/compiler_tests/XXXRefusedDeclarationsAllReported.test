@@ -6,9 +6,19 @@ compile_exception_equals=\
 com.sun.fortress.exceptions.CompilerError: \n\
 ${STATIC_TESTS_DIR}/XXXRefusedDeclarationsAllReported.fss:7:21-41:\n\
 \    Can't compile TryAtomicExpr at ${STATIC_TESTS_DIR}/XXXRefusedDeclarationsAllReported.fss:7.21\n\
-${STATIC_TESTS_DIR}/XXXRefusedDeclarationsAllReported.fss:13:9-45:\n\
+${STATIC_TESTS_DIR}/XXXRefusedDeclarationsAllReported.fss:9:22-42:\n\
+\    Can't compile TryAtomicExpr at ${STATIC_TESTS_DIR}/XXXRefusedDeclarationsAllReported.fss:9.22\n\
+${STATIC_TESTS_DIR}/XXXRefusedDeclarationsAllReported.fss:13:19-35:\n\
+\    Can't compile TryAtomicExpr at ${STATIC_TESTS_DIR}/XXXRefusedDeclarationsAllReported.fss:13.19\n\
+${STATIC_TESTS_DIR}/XXXRefusedDeclarationsAllReported.fss:15:20-36:\n\
+\    Can't compile TryAtomicExpr at ${STATIC_TESTS_DIR}/XXXRefusedDeclarationsAllReported.fss:15.20\n\
+${STATIC_TESTS_DIR}/XXXRefusedDeclarationsAllReported.fss:18:9-45:\n\
 \    Can't compile a local function with static parameters of its own yet node = same[\\T extends Object\\](x:T):T\n\
-${STATIC_TESTS_DIR}/XXXRefusedDeclarationsAllReported.fss:20:1-49:\n\
+${STATIC_TESTS_DIR}/XXXRefusedDeclarationsAllReported.fss:21:26-49:\n\
+\    Can't compile TryAtomicExpr at ${STATIC_TESTS_DIR}/XXXRefusedDeclarationsAllReported.fss:21.26\n\
+${STATIC_TESTS_DIR}/XXXRefusedDeclarationsAllReported.fss:26:1-49:\n\
 \    Don't know how to compile this kind of FnDecl. node = halved(n:ZZ32):ZZ32\n\
-${STATIC_TESTS_DIR}/XXXRefusedDeclarationsAllReported.fss:22:15-35:\n\
-\    Can't compile TryAtomicExpr at ${STATIC_TESTS_DIR}/XXXRefusedDeclarationsAllReported.fss:22.15
+${STATIC_TESTS_DIR}/XXXRefusedDeclarationsAllReported.fss:28:15-35:\n\
+\    Can't compile TryAtomicExpr at ${STATIC_TESTS_DIR}/XXXRefusedDeclarationsAllReported.fss:28.15\n\
+${STATIC_TESTS_DIR}/XXXRefusedDeclarationsAllReported.fss:32:19-49:\n\
+\    Can't compile TryAtomicExpr at ${STATIC_TESTS_DIR}/XXXRefusedDeclarationsAllReported.fss:32.19

@@ -1,18 +1,24 @@
-(* Each declaration that the code generator refuses is reported at its place, and none of the declarations between them. *)
+(* Each declaration that the code generator refuses is reported at its place, a member of a trait or an object too, and none of the declarations between them. *)
 component XXXRefusedDeclarationsAllReported
 export Executable
 
 trait Shape
     area(self): ZZ32
     twice(): ZZ32 = tryatomic do 2 + 2 end
+    once(): ZZ32 = 1
+    thrice(): ZZ32 = tryatomic do 3 + 3 end
 end
 
 object Square(side: ZZ32) extends Shape
+    edges: ZZ32 = tryatomic do 4 end
+    corners: ZZ32 = 4
+    angles: ZZ32 = tryatomic do 4 end
     area(self): ZZ32 = side side
     grown(): ZZ32 = do
         same[\T extends Object\](x: T): T = x
         same[\ZZ32\](side) + 1
     end
+    grownTwice(): ZZ32 = tryatomic do side + 2 end
 end
 
 next(n: ZZ32): ZZ32 = n + 1
@@ -22,6 +28,8 @@ halved(n: ZZ32): ZZ32 requires { n > 0 } = n - 1
 start: ZZ32 = tryatomic do 3 + 3 end
 
 after(s: Shape): ZZ32 = next(area(s)) + start
+
+largest(): ZZ32 = tryatomic do area(Square(9)) end
 
 run(): () = println(after(Square(3)))
 

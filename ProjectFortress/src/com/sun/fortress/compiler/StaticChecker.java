@@ -245,7 +245,7 @@ public class StaticChecker {
         new Stage("wellformed2", "both",      each(),            each("normalize", "typecheck"), Check::wellFormed),
         new Stage("overloading", "both",      each(),            each("acyclic", "typecheck"), Check::overloadings),
         new Stage("export",      "component", each(),            each("acyclic", "typecheck"), Check::exports),
-        new Stage("variance",    "component", each(),            each("normalize", "typecheck"), Check::variances));
+        new Stage("variance",    "both",      each(),            each("normalize", "typecheck"), Check::variances));
 
     private static final List<String> COMPARING = each("overloading", "export", "variance");
 
@@ -420,7 +420,7 @@ public class StaticChecker {
         // Hack: don't run the variance checker if running the interpreter
         private void variances() {
             if (Shell.getCompiledExprDesugaring())
-                errors.addAll(VarianceChecker.run((Component)ast));
+                errors.addAll(VarianceChecker.run(ast));
         }
 
         private CompilationUnitIndex buildIndex(CompilationUnit ast) {

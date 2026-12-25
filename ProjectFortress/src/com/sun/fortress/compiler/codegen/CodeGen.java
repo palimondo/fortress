@@ -851,11 +851,15 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
     private void dumpTraitDecls(List<Decl> decls) {
         debug("dumpDecls", decls);
+        EachDeclaration each = new EachDeclaration();
         for (Decl d : decls) {
-            if (d instanceof FnDecl) d.accept(this);
-            else if (!(d instanceof VarDecl))
-                throw sayWhat(d);
+            each.accepts(d, g -> {
+                if (d instanceof FnDecl) d.accept(g);
+                else if (!(d instanceof VarDecl))
+                    throw g.sayWhat(d);
+            });
         }
+        each.end();
     }
 
     /**
@@ -3174,13 +3178,14 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     }
 
     /*
-     * The component's declarations, each compiled by itself: one that is refused is noted, and those after it are
-     * compiled by a copy of the visitor as it was before the first, without the numerals' places of the refused one, so
-     * that nothing of it is left.
+     * The declarations of a component, a trait or an object, each compiled by itself: one that is refused is noted, and
+     * those after it are compiled by a copy of the visitor as it was before the first, without the numerals' places of
+     * the refused one, so that nothing of it is left.
      */
     private final class EachDeclaration {
         private final CodeGen before = new CodeGen(CodeGen.this);
         private CodeGen now = CodeGen.this;
+        private boolean refusedAny = false;
 
         boolean accepts(Node declaration, java.util.function.Consumer<CodeGen> step) {
             int places = numeralCoercionSites.size();
@@ -3189,11 +3194,17 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 return true;
             } catch (RuntimeException | Error e) {
                 refusals.add(declaration, e);
+                refusedAny = true;
                 now = new CodeGen(before);
                 if (numeralCoercionSites.size() > places)
                     numeralCoercionSites.subList(places, numeralCoercionSites.size()).clear();
                 return false;
             }
+        }
+
+        /** The members of a type are over: where one was refused, so is the type. */
+        void end() {
+            if (refusedAny) throw new Refusals.Noted();
         }
     }
 
@@ -3214,7 +3225,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         EachDeclaration sets = new EachDeclaration();
         for (Decl d : x.getDecls())
             if (d instanceof _RewriteFnOverloadDecl && !sets.accepts(d, g -> g.rewrittenSet((_RewriteFnOverloadDecl) d)))
-                refusals.unprepared(d);
+                refusals.unprepared((_RewriteFnOverloadDecl) d);
 
         /* Need wrappers for the API, too. */
 
@@ -3241,7 +3252,6 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 accepted = each.accepts(d, g -> g.forVarDeclPrePass((VarDecl)d));
             }
             if (accepted) prepared.add(d);
-            else refusals.unprepared(d);
         }
 
         for ( Decl d : prepared ) {
@@ -6268,7 +6278,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             }
         });
         for (FunctionalMethod ofm : orphans) {
-            System.err.println("Orphaned functional method, trait " + for_class_id + ", fmethod " + ofm);
+            if (refusals.isEmpty()) System.err.println("Orphaned functional method, trait " + for_class_id + ", fmethod " + ofm);
             FnDecl x = ofm.ast();
             int selfIndex = ofm.selfPosition();
             List<StaticParam> sparams = ofm.staticParameters(); // what about trait static parameters??
@@ -6663,13 +6673,15 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         debug("End of dump overloaded method chaining for ", x);
        
         debug("Process declarations for ", x);
+        EachDeclaration each = new EachDeclaration();
         for (Decl d : header.getDecls()) {
             // This does not work yet.
-            d.accept(this);
+            each.accepts(d, g -> d.accept(g));
         }
         debug("End of processing declarations for ", x);
         
-        if (payload == null) initCodeGen.instanceInitForObject(abstractSuperclass);
+        if (payload == null) each.accepts(x, g -> initCodeGen.instanceInitForObject(abstractSuperclass));
+        each.end();
         
 	debug("Dump method chaining for ", x);
         dumpMethodChaining(superInterfaces, false);
@@ -6848,6 +6860,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
       		Type type = types.size() == 1 ? types.get(0) : NodeFactory.makeTupleType(types);
       		
       		
+      		try {
       		if (pa.worthParallelizing(
       				ExprFactory.makeTupleExpr(
       						NodeFactory.internalSpan,
@@ -6856,6 +6869,13 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             } else {
                 forExprsSerial(initializers, type, vcgs);
             }
+      		} catch (RuntimeException | Error e) {
+      		    // Each field that is refused is told, not the first alone.
+      		    EachDeclaration each = new EachDeclaration();
+      		    for (Expr init : initializers) each.accepts(init, g -> init.accept(g));
+      		    each.end();
+      		    throw e;
+      		}
       		
       	}
       
@@ -10663,6 +10683,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     private RewrittenSet rewrittenSet(_RewriteFnOverloadDecl x) {
         RewrittenSet named = rewrittenSets.get(x.getName().getText());
         if (named != null) return named;
+        if (refusals.isUnprepared(x)) throw sayWhat(x, "an overload set that is refused");
         named = new RewrittenSet();
         for (IdOrOp fn : x.getFns()) {
             Option<APIName> fnapi = fn.getApiName();

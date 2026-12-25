@@ -14,21 +14,18 @@ package com.sun.fortress.compiler.codegen;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
-import java.util.List;
+import java.util.LinkedHashSet;
 import java.util.Set;
 import java.util.TreeMap;
 
 import com.sun.fortress.compiler.index.Functional;
 import com.sun.fortress.exceptions.CompilerError;
+import com.sun.fortress.exceptions.MultipleStaticError;
 import com.sun.fortress.exceptions.StaticError;
 import com.sun.fortress.nodes.IdOrOp;
-import com.sun.fortress.nodes.LValue;
 import com.sun.fortress.nodes.Node;
 import com.sun.fortress.nodes.NodeDepthFirstVisitor_void;
-import com.sun.fortress.nodes.ObjectDecl;
-import com.sun.fortress.nodes.VarDecl;
 import com.sun.fortress.nodes._RewriteFnOverloadDecl;
-import com.sun.fortress.nodes_util.NodeUtil;
 import com.sun.fortress.useful.HasAt;
 import com.sun.fortress.useful.Useful;
 
@@ -41,12 +38,18 @@ final class Refusals {
     /* What was thrown, by its text with its place, in the order of the places. */
     private final TreeMap<StaticError, Throwable> thrown = new TreeMap<StaticError, Throwable>(StaticError.comparator);
 
-    /* The names of what was refused before the code of any declaration was made: the code that names one of them has
-     * nothing to refer to. */
+    /* The names of the overload sets that were refused before the code of any declaration was made: the code that names
+     * one of them has nothing to refer to. */
     private final Set<String> unprepared = new HashSet<String>();
 
-    /** Note what the declaration threw, once for each text and place; not where it names what was refused before it. */
+    /** What a trait or an object throws whose members' refusals are noted. */
+    static final class Noted extends RuntimeException {
+        private static final long serialVersionUID = 7418093622508171432L;
+    }
+
+    /** Note what the declaration threw, once for each text and place; not where it names a set that was refused. */
     void add(Node declaration, Throwable t) {
+        if (t instanceof Noted) return;
         if (unprepared.isEmpty() || Collections.disjoint(unprepared, namesIn(declaration))) note(declaration, t);
     }
 
@@ -60,17 +63,23 @@ final class Refusals {
         note(first, t);
     }
 
-    /** The declaration was refused before the code of any was made. */
-    void unprepared(Node declaration) {
-        if (declaration instanceof ObjectDecl) unprepared.add(NodeUtil.getName((ObjectDecl) declaration).getText());
-        else if (declaration instanceof _RewriteFnOverloadDecl)
-            unprepared.add(((_RewriteFnOverloadDecl) declaration).getName().getText());
-        else for (LValue v : ((VarDecl) declaration).getLhs()) unprepared.add(v.getName().getText());
+    boolean isEmpty() {
+        return thrown.isEmpty();
+    }
+
+    /** The set was refused before the code of any declaration was made. */
+    void unprepared(_RewriteFnOverloadDecl set) {
+        unprepared.add(set.getName().getText());
+    }
+
+    boolean isUnprepared(_RewriteFnOverloadDecl set) {
+        return unprepared.contains(set.getName().getText());
     }
 
     private void note(HasAt place, Throwable t) {
         if (!Useful.canGoOnAfter(t)) throw (Error) t;
-        thrown.putIfAbsent(StaticError.make(text(place, t)), t);
+        if (t instanceof MultipleStaticError) for (StaticError e : (MultipleStaticError) t) thrown.putIfAbsent(e, t);
+        else thrown.putIfAbsent(StaticError.make(text(place, t)), t);
     }
 
     private static Set<String> namesIn(Node tree) {
@@ -94,15 +103,15 @@ final class Refusals {
     /** Throw what was noted: a single one as it came, several as one error that lists them. */
     void report() {
         if (thrown.isEmpty()) return;
-        List<Throwable> each = new ArrayList<Throwable>(thrown.values());
+        Set<Throwable> each = new LinkedHashSet<Throwable>(thrown.values());
         if (each.size() == 1) {
-            if (each.get(0) instanceof Error) throw (Error) each.get(0);
-            throw (RuntimeException) each.get(0);
+            Throwable only = each.iterator().next();
+            if (only instanceof Error) throw (Error) only;
+            throw (RuntimeException) only;
         }
-        StringBuilder texts = new StringBuilder();
-        for (StaticError e : thrown.keySet()) texts.append("\n").append(e);
-        CompilerError all = new CompilerError(texts.toString());
-        for (Throwable t : each) all.addSuppressed(t);
+        CompilerError all = new CompilerError(new ArrayList<StaticError>(thrown.keySet()));
+        // Where the generator died, its trace says at what.
+        for (Throwable t : each) if (!(t instanceof CompilerError)) all.addSuppressed(t);
         throw all;
     }
 }
