@@ -64,3 +64,6 @@
 {"id": "6bf4dad1-1633", "file": "/tmp/claude-0/s/118795807115/scratchpad/prev-talk/part2.txt", "how": "read"}
 {"id": "3cd1451e-d615", "file": "/tmp/claude-0/s/118795807115/scratchpad/prev-talk/part5.txt", "how": "read"}
 {"id": "a4f67851-5f3b", "file": "/tmp/claude-0/s/118795807115/scratchpad/prev-talk/part1.txt", "how": "read"}
+{"id": "869d33fe-41e9", "file": "/tmp/claude-0/s/118795807115/scratchpad/prev-talk/part1.txt", "how": "read", "part": "1-300 bytes"}
+{"id": "eda74ae6-13ce", "file": "/tmp/claude-0/s/118795807115/scratchpad/overnight/fable/raw2.txt", "how": "read", "part": "1-1500 bytes"}
+{"id": "d4d0f40e-5a0f", "file": "/tmp/claude-0/s/118795807115/scratchpad/overnight/fable/talk-2-after-the-compaction.txt", "how": "read", "part": "last 4200 bytes, filtered"}
