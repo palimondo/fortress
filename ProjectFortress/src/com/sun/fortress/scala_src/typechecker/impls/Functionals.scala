@@ -1547,8 +1547,16 @@ trait Functionals { self: STypeChecker with Common =>
     found
   }
 
+  /**
+   * The expression with the numerals in its result positions converted into t
+   * where they stand. A join of tuples ranks as a coercion that a call needs,
+   * as the conversion of its value does, so a declaration that takes the join
+   * as it is runs first.
+   */
   def numeralJoinInto(e: Expr, t: Type): Option[Expr] =
-    if (NumeralConversion.isNumeral(e) || !numeralResult(e)) None else joinInto(e, t)
+    if (NumeralConversion.isNumeral(e) || !numeralResult(e)) None
+    else if (!e.isInstanceOf[TupleExpr] && givesTuple(e)) joinInto(e, t).map(NumeralConversion.countsAsCoercion)
+    else joinInto(e, t)
 
   /**
    * Whether some result position of the join, or some element of a tuple
@@ -1597,21 +1605,9 @@ trait Functionals { self: STypeChecker with Common =>
   }
 
   /**
-   * A typed value among the results of a join, at the join's type d, a type
-   * above its own: itself, or, where d is a tuple type and not its own, a type
-   * assumption. The block around it gets the type d, and a tuple is of the
-   * class of its own type alone, so it is cast where it stands.
-   */
-  private def heldAt(x: Expr, d: Type): Expr = d match {
-    case STupleType(_, _, None, Nil) if !getType(x).exists(sameType(_, d)) =>
-      SAsIfExpr(SExprInfo(NU.getSpan(x), true, Some(d)), x, d)
-    case _ => x
-  }
-
-  /**
    * The join with each numeral, or number, in its result positions converted
-   * into leaf, d unless given, each typed value of a type below d held at d
-   * (heldAt), each other typed value coerced into it, and its type d.
+   * into leaf, d unless given, each typed value that is not of type d coerced
+   * into it, and its type d.
    */
   private def joinInto(e: Expr, d: Type, leaf: Type = null): Option[Expr] = {
     val into = if (leaf == null) d else leaf
@@ -1692,10 +1688,10 @@ trait Functionals { self: STypeChecker with Common =>
       }
       // a result that the join's own typing coerced into its winner, as a
       // numeral or a ZZ32 variable beside a number into ZZ: its own value,
-      // converted, coerced into d or held at d where it stands
-      case c: CoercionInvocation if getType(c.getArg).isDefined => numeralInto(c.getArg, into).map(heldAt(_, into))
-      // a result that already has the type, or one below it, is held at d
-      case x if !NumeralConversion.isNumeral(x) && !numeralResult(x) && getType(x).exists(t => isSubtype(t, d)) => Some(heldAt(x, d))
+      // converted or coerced into d where it stands
+      case c: CoercionInvocation if getType(c.getArg).isDefined => numeralInto(c.getArg, into)
+      // a result that already has the type, or one below it, stays as it is
+      case x if !NumeralConversion.isNumeral(x) && !numeralResult(x) && getType(x).exists(t => isSubtype(t, d)) => Some(x)
       // a typed value of another type is coerced into it where it stands
       case x if !NumeralConversion.isNumeral(x) && !numeralResult(x) && getType(x).isDefined => coercions.buildCoercion(x, d)
       case _ => None

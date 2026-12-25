@@ -22,6 +22,7 @@ import org.objectweb.asm.util.*;
 import com.sun.fortress.runtimeSystem.Naming;
 import com.sun.fortress.useful.Debug;
 import com.sun.fortress.compiler.NamingCzar;
+import com.sun.fortress.runtimeSystem.Slots;
 import com.sun.fortress.exceptions.CompilerError;
 
 // ASM 3's TraceMethodVisitor was subclassable and kept the trace text
@@ -48,6 +49,10 @@ public class CodeGenMethodVisitor extends MethodVisitor {
 
     /** The number of atomic blocks of this method that enclose the code being written. */
     int atomicDepth;
+
+    /** What the operand stack holds, the lowest first, where the code of an expression starts:
+        the values of this method that wait for that expression's. */
+    List<Left> waiting = new ArrayList<Left>();
 
     // This stuff is kept around to emit debugging information.
     // All these lists are managed stack-fashion and indexed by handle.
@@ -187,7 +192,8 @@ public class CodeGenMethodVisitor extends MethodVisitor {
      * VarCodeGen; CodeGen maintains a lexEnv that maps a Fortress
      * variable to the corresponding VarCodeGen. */
 
-    // Non-user-accessible local variable
+    // Non-user-accessible local variable, of the descriptor type; null for a pointer that the
+    // debug information leaves out.
     public int createCompilerLocal(String _name, String type) {
         if (localVariableCount != varNames.size()) {
             throw new CompilerError("Trying to create local " + _name +
@@ -203,7 +209,18 @@ public class CodeGenMethodVisitor extends MethodVisitor {
         visitLabel(start);
         varFirstUse.add(start);
 
-        return localVariableCount++;
+        int local = localVariableCount++;
+        // The second word of a long or a double.
+        for (int w = 1; w < words(type); w++, localVariableCount++) {
+            varNames.add(null);
+            varTypes.add(null);
+            varFirstUse.add(null);
+        }
+        return local;
+    }
+
+    private static int words(String type) {
+        return type == null ? 1 : Slots.words(type);
     }
 
     // I need to reserve slot 0.  
@@ -226,11 +243,13 @@ public class CodeGenMethodVisitor extends MethodVisitor {
         }
         Debug.debug(Debug.Type.CODEGEN, 2,
                     "LOCAL destroy ", localId, " ", varNames.get(localId));
-        if (localId == (localVariableCount-1)) {
-            varNames.remove(localId);
-            varTypes.remove(localId);
-            varFirstUse.remove(localId);
-            localVariableCount--;
+        if (localId + words(ty) == localVariableCount) {
+            while (localVariableCount > localId) {
+                localVariableCount--;
+                varNames.remove(localVariableCount);
+                varTypes.remove(localVariableCount);
+                varFirstUse.remove(localVariableCount);
+            }
         } else {
             varNames.set(localId, null);
             varTypes.set(localId, null);

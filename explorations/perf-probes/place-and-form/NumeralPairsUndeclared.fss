@@ -1,0 +1,38 @@
+(* Pairs with numerals and functions as results of functions, methods, closures and local functions without a declared result, out of an if, a typecase, a try and a label. *)
+component NumeralPairsUndeclared
+export Executable
+trait Shape area(): ZZ32 end
+object Disc extends Shape area(): ZZ32 = 3 end
+object Sq(n: ZZ32) extends Shape area(): ZZ32 = n n end
+pick(k: ZZ32, s: Shape) = if k = 1 then (Disc, 1) else (s, 1) end
+pickT(x: Any, s: Shape) = typecase x of n: ZZ32 => (Disc, 1); else => (s, 1) end
+pickF(k: ZZ32) = if k = 1 then (fn (x: ZZ32): ZZ32 => x + 1) else (fn (x: ZZ32): ZZ32 => x + 2) end
+pickG(k: ZZ32) = if k = 1 then (fn (x: ZZ32): ZZ32 => x + 1) else (fn (x: ZZ32): Any => "s") end
+pickTry(k: ZZ32, s: Shape) = try (if k = 1 then throw FailCalled("a") else (Disc, 1) end) catch e Exception => (s, 1) end
+pickL(k: ZZ32, s: Shape) = label l do if k = 1 then exit l with (Disc, 1) end; (s, 1) end end l
+pickB(k: ZZ32, s: Shape) = do t = 5; if k = 1 then (Disc, t) else (s, t) end end
+object O(s: Shape)
+  m(k: ZZ32) = if k = 1 then (Disc, 1) else (s, 1) end
+  g[\T extends Any\](k: ZZ32, t: T) = if k = 1 then (Disc, t) else (s, t) end
+end
+use(p: (Shape, ZZ32)): ZZ32 = do (a, b) = p; a.area() + b end
+anyUse(x: Any): ZZ32 = typecase x of q: (Shape, ZZ32) => use(q); else => -1 end
+sq(j: ZZ32): Shape = Sq(j)
+sh(x: Any): String = typecase x of i: ZZ32 => "zz" i; j: String => j; else => "other" end
+run(): () = do
+  println("REACHED")
+  for k <- seq(1#2) do
+    (a, b) = pick(k, Sq(2)); println(a.area() + b); println(use(pick(k, Sq(2))))
+    println(anyUse(pickT(if k = 1 then 7 else "s" end, Sq(2))))
+    println((pickF(k))(1)); f = pickF(k); println(f(2))
+    println(sh((pickG(k))(1))); g = pickG(k); println(sh(g(2)))
+    println(use(pickTry(k, Sq(2))))
+    println(use(pickL(k, Sq(2))))
+    println(use(pickB(k, Sq(2))))
+    o = O(Sq(4)); println(use(o.m(k))); println(use(o.g[\ZZ32\](k, 5)))
+    h = fn (j: ZZ32) => if j = 1 then (Disc, 1) else (sq(j), 1) end; println(use(h(k)))
+    loc(j: ZZ32) = if j = 1 then (Disc, 1) else (sq(j), 1) end; println(use(loc(k)))
+  end
+  println("PASS")
+end
+end
