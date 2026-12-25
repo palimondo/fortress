@@ -112,3 +112,10 @@
 {"id": "d2bf11bf-6850", "file": "/tmp/claude-0/s/942566632896/scratchpad/batch46/rehearsal.md", "how": "read", "part": "part"}
 {"id": "e5cac268-8265", "timestamp": "2026-12-25T12:25:25.268Z", "file": "/tmp/claude-0/s/942566632896/scratchpad/batch46/read-c.md", "how": "given"}
 {"id": "6f9b7e16-1881", "file": "/tmp/claude-0/s/942566632896/scratchpad/studies/way/system.txt", "how": "read", "part": "part"}
+{"id": "3c19247c-ca97", "file": "/tmp/claude-0/s/942566632896/scratchpad/consolidation/review.md", "how": "read"}
+{"id": "751d0842-36dd", "file": "explorations/reviews/project-memory-2026-12-24/HISTORY.md", "version": "d058e5208b93", "how": "read", "part": "1-7500 bytes"}
+{"id": "de9ee5b9-fc98", "file": ".claude/skills/fortress-repo/references/revival-changes.md", "version": "8128426ac310", "how": "searched", "part": "13-13 34-34 62-62 81-81 135-135 141-141", "words": "^## "}
+{"id": "de9ee5b9-fc98", "file": ".claude/skills/fortress-repo/references/revival-changes.md", "at": "$_", "how": "read", "part": "part"}
+{"id": "de9ee5b9-fc98", "file": ".claude/skills/fortress-repo/references/revival-changes.md", "version": "8128426ac310", "how": "searched", "part": "13-13 34-34 62-62 81-81 135-135 141-141", "words": "on both paths\\|walk"}
+{"id": "de9ee5b9-fc98", "file": "explorations/coordinator/INDEX.md", "version": "daee83d0924c", "how": "searched", "part": "741-741, filtered", "words": "arrays-page-review\\|Arrays in Fortress"}
+{"id": "213a1160-4034", "file": ".claude/skills/fortress-repo/references/revival-changes.md", "at": "$_", "how": "read", "part": "part"}
