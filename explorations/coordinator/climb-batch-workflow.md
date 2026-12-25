@@ -44,7 +44,7 @@ Everything that a batch changes stands between the script's `MANIFEST` and `END 
 - `expectedMinutes`, which only orders the scatter: the longest worker starts first;
 - `finishedPatch: true` for a rung that applies a finished patch ("Preparing a batch record");
 - `stackedOn`, for finished patches that edit the same methods and were merged one on another before the launch: `start`, the commit on which this rung begins, and `rungs`, the patches that it holds. The rung's agents get this commit as `$BASE`, so they see its own change alone. The gather puts the stack on in its order, each piece from its own start. A piece that is not approved stays out, and those above it still land;
-- `writesState`, `testIsStage`, `gateJoins` (a step that the rung brings into the gate, such as `testSpecData`), `expectedMoves` (programs that will leave the list of the gate's step 7, each as "path (library): reason"), and, if needed, `landsOnlyWith`, `expectedCheckerCount` and `expectedCheckerCrash`.
+- `writesState`, `testIsStage`, `gateJoins` (a step that the rung brings into the gate, such as `testSpecData`), `expectedMoves` (programs that will leave the list of the gate's step 7, each as "path (library): reason"), and, if needed, `landsOnlyWith`, `expectedCheckerCount`, `expectedCheckerCrash` and `expectedCounts` (unit-test classes that lose tests on purpose, each as `{ suite: 'fast-misc/XJUTest', by: -1, why }`: the gate's comparison then says COUNT DECLARED and is not red).
 
 The script refuses at its start a rung without its required fields, a key with a character that a shell would read, a `checks` key that is not in the briefing, `reasons` that are not one for each key, and a `finishedPatch` whose section lacks what its worker needs.
 

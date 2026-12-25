@@ -31,9 +31,10 @@ The first part starts nothing where this gate has the log already. So a call tha
 
        source $T/gate-functions.sh
        gate_summary $L $O/summary.txt "gate batch $BATCH"
+       # here, if your message declares test counts: append its lines `# count-declared` to $O/summary.txt, as they are
        gate_compare "$(last_landed_summary)" $O/summary.txt
 
-   Each line that it prints is red, but for `COUNT SUMMED`.
+   Each line that it prints is red, but for `COUNT SUMMED` and `COUNT DECLARED`. The second says that a unit-test class has fewer tests, by no more than a rung declared before the launch, and why.
 6. The atomic runs: `rm -f $L/atomic-lines.txt ; $T/atomic-runs.sh $L/atomic-lines.txt`, with its log in `$L/atomic.txt`. Append the lines to the summary when it has ended. One that is not PASS is red.
 7. The interpreter's suite on the compiled path, with its log in `$L/suite-compiled.txt`:
 

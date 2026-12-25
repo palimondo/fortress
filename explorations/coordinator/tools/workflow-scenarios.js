@@ -784,6 +784,29 @@ function check(sc, out) {
     const o9 = await run({ name: 'ST9', over: {}, args: args({ mended: ['FX'] }) }, null, null, five)
     say(!!o9.threw && /args.mended names no rung/.test(o9.threw.message) && !o9.calls.length, 'ST9 args.mended with a rung that the run does not have: the script refuses to start')
   }
+  // CD1 to CD3: tests that a rung takes away on purpose (expectedCounts): the gate's message has their lines, and gate_compare
+  // reads them.
+  {
+    const counted = body.replace('const RUNGS = [FA_ENTRY', "FA_ENTRY.expectedCounts = [{ suite: 'fast-misc/StubJUTest', by: -2, why: 'their table is gone' }]\nconst RUNGS = [FA_ENTRY")
+    const LINE = '# count-declared\tfast-misc/StubJUTest\t-2\trung FA: their table is gone'
+    const c1 = await run({ name: 'CD1', over: {} }, null, null, counted)
+    const gate = (c1.calls.find(c => c.label === 'gate') || { raw: '' }).raw, plain = await run({ name: 'CD1', over: {} })
+    say(gate.indexOf(LINE) >= 0 && (plain.calls.find(c => c.label === 'gate') || { raw: 'Step 5, test counts' }).raw.indexOf('Step 5, test counts') < 0, 'CD1 a rung that takes tests away on purpose: the gate gets the line, and without one no word of it')
+    const c2 = await run({ name: 'CD2', over: {} }, null, null, counted.replace('by: -2', 'by: 2'))
+    say(!!c2.threw && /expectedCounts holds entries/.test(c2.threw.message) && !c2.calls.length, 'CD2 a declared count that does not go down: the script refuses to start')
+    const os = require('os'), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'counts-')), was = path.join(dir, 'was'), now = path.join(dir, 'now')
+    fs.writeFileSync(was, 'fast-misc/StubJUTest\t5\t0\t0\t0\nfast-misc/OtherJUTest\t3\t0\t0\t0\n')
+    const compared = (stub, other, line) => {
+      fs.writeFileSync(now, 'fast-misc/StubJUTest\t' + stub + '\t0\t0\t0\nfast-misc/OtherJUTest\t' + other + '\t0\t0\t0\n' + (line ? LINE + '\n' : ''))
+      const r = cp.spawnSync('bash', ['-c', 'source "$1" && gate_compare "$2" "$3"', 'x', path.join(ROOT, 'explorations/coordinator/tools/gate-functions.sh'), was, now], { encoding: 'utf8' })
+      return r.stdout.trim().replace(/\n/g, ' | ') + ' exit ' + r.status
+    }
+    const got = [compared(3, 3, true), compared(3, 3, false), compared(2, 3, true), compared(5, 3, true), compared(3, 2, true)]
+    fs.rmSync(dir, { recursive: true })
+    say(JSON.stringify(got) === JSON.stringify(['COUNT DECLARED\tfast-misc/StubJUTest\t5 -> 3\tdeclared -2, rung FA: their table is gone exit 0', 'COUNT DOWN\tfast-misc/StubJUTest\t5 -> 3 exit 1',
+      'COUNT DOWN\tfast-misc/StubJUTest\t5 -> 2 exit 1', ' exit 0', 'COUNT DECLARED\tfast-misc/StubJUTest\t5 -> 3\tdeclared -2, rung FA: their table is gone | COUNT DOWN\tfast-misc/OtherJUTest\t3 -> 2 exit 1']),
+      'CD3 gate_compare: a count down by what was declared is told and not red, one down by more or undeclared is red: ' + JSON.stringify(got))
+  }
   // A18: the run stopped in the commit stage and resumed from its journal.
   {
     const sc = { name: 'A18', over: {}, killAt: 'commit' }

@@ -982,6 +982,9 @@ RUNGS.forEach(r => {
   const lacks = [['the patch files', /\.patch\b/], ['the probe\'s REPORT.md', /REPORT\.md/], ['a paragraph "**Checks left.**", the checks that the probe did not run, or that there are none', /\*\*Checks left\.\*\*/]].filter(([, form]) => !form.test(r.section)).map(([what]) => what)
   if (r.finishedPatch && lacks.length) throw new Error('rung ' + r.id + ': its worker applies a finished patch (batch-roles/rung-patch.md), and its section does not name ' + lacks.join('; nor '))
   if (!Array.isArray(r.reasons) || r.reasons.length !== r.briefing.length) throw new Error('rung ' + r.id + ': reasons holds one line per briefing key, in order')
+  // expectedCounts: the rows of the gate's summary in which this rung takes tests away on purpose, for its comparison (step 5).
+  if (r.expectedCounts !== undefined && !(Array.isArray(r.expectedCounts) && r.expectedCounts.every(c => c && /^[a-z0-9-]+\/[A-Za-z0-9_]+$/.test(c.suite) && Number.isInteger(c.by) && c.by < 0 && typeof c.why === 'string' && c.why && !/[\t\n]/.test(c.why))))
+    throw new Error('rung ' + r.id + ': expectedCounts holds entries { suite: "<track>/<class>", by: a negative number, why: one line }')
   // stackedOn: { start, rungs }, for finished patches that were merged one on another before the launch. The rung's branch
   // starts at the commit start, the base with the patches of the rungs named, which stand before it in the manifest.
   const s = r.stackedOn, at = RUNGS.indexOf(r)
@@ -1117,7 +1120,8 @@ const checkerDeclared = (ec) => '"' + (ec.counts.length ? ec.counts.join(', ') :
 // told.part: what runs again after a repair and what stands (runsAgain), where that is not everything.
 const gateBrief = (name, expectedMoves, expectedChecker, specData, told) => brief('the gate', ['main-tree.md', 'gate.md'],
   { GATE: name, LEAVING: [].concat.apply([], expectedMoves.map(m => m.match(/\btests\/[A-Za-z0-9_.]+\.fss\b/g) || [])).join(' ') }, [
-  ['What this batch adds to the steps', '- Step 4, testSpecData: ' + specData + '.\n- Step 7, declared to leave the list: ' + (expectedMoves.join('; ') || 'none') + '.\n- Step 8, CHECKER_DECLARED: ' + checkerDeclared(expectedChecker)],
+  ['What this batch adds to the steps', '- Step 4, testSpecData: ' + specData + '.\n- Step 7, declared to leave the list: ' + (expectedMoves.join('; ') || 'none') + '.\n- Step 8, CHECKER_DECLARED: ' + checkerDeclared(expectedChecker)
+    + (expectedChecker.tests.length ? '\n- Step 5, test counts that go down on purpose. Their lines for the summary, tab-separated as they are here:\n\n' + expectedChecker.tests.join('\n') : '')],
   told && told.part && ['Only some steps run again', 'A repair changed the tree, and its judge ruled what it can reach. Run again, by gate.md, "When only some steps run again": ' + (told.part.steps.join(', ') || 'none of the steps below the build') + '.\n\nThe others stand as they ran. Each has a line for the summary, tab-separated as it is here:\n\n' + told.part.stand.map(x => ['# stands', x.step, x.gate, x.head, x.why].join('\t')).join('\n')],
   told && told.cleared.length > 0 && ['Red lines of the gate before, which its judge cleared', json(told.cleared)],
   told && told.answered.length > 0 && ['Red lines of the gate before, which a repair\'s own run answers', json(told.answered)]])
@@ -1690,6 +1694,7 @@ const expectedMoves = [].concat.apply([], approvedEntries.map(m => (m.expectedMo
 const expectedChecker = {
   counts: approvedEntries.filter(m => m.expectedCheckerCount !== undefined).map(m => m.id + ': ' + m.expectedCheckerCount),
   crashes: approvedEntries.filter(m => m.expectedCheckerCrash !== undefined).map(m => m.id + ': ' + m.expectedCheckerCrash),
+  tests: [].concat.apply([], approvedEntries.map(m => (m.expectedCounts || []).map(c => ['# count-declared', c.suite, c.by, 'rung ' + m.id + ': ' + c.why].join('\t')))),
 }
 // testSpecData, which an approved rung brings into the gate, or which the last landed summary already carries.
 const bringsSpecData = approvedEntries.filter(m => (m.gateJoins || []).includes('testSpecData')).map(m => m.id)
