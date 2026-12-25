@@ -64,6 +64,12 @@ class Workers:
         T = self.T
         return frozenset(w for w in {w for w, _, _ in C.B.words_of(self.told[a][0])} if len(w) > 3 and T.df[w] > 1 and T.idf(w) > 3.6)
 
+    @functools.lru_cache(None)
+    def six(self, a):
+        """The runs of six words of a brief."""
+        run = [x.lower() for x in re.findall(r'[^\W_]+', self.told[a][0])]
+        return frozenset(tuple(run[k:k + 6]) for k in range(len(run) - 5))
+
     def nearest(self, text, about, n, most, least=6):
         """The sentences of a brief or a report that share the most rare words with a matter, in their own order."""
         S = [x.strip() for x in re.split(r'(?<=[.?!:])["*)\\u201d]*\\s+|\\n+', text) if len(x.split()) > 3][:1500]
@@ -71,12 +77,14 @@ class Workers:
         best = sorted(((score(x), -j) for j, x in enumerate(S)), reverse=True)[:most]
         return ' [...] '.join(cut(self.T.clean(S[-j]), n) for v, j in sorted(best, key=lambda x: -x[1]) if v >= least)
 
-    def near(self, first, last, about, words, most=3):
-        """The workers launched between two moments whose briefs share the most rare words with a matter, as text: [(time, text)]"""
+    def near(self, first, last, about, words, said=(), most=4):
+        """The workers launched between two moments whose briefs share the most rare words with a matter, as text: [(time, text)]. A brief written
+        within three hours of the words that were agreed (their times: said), or that quotes them, counts for more."""
         T, L = self.T, []
         for w in self.all:
             if first <= w['start'] < last:
-                v = T.over(self.bag(w['agentId']), about) / (1 + math.log(max(1, len(self.told[w['agentId']][0]) / 4000)))
+                v = T.over(self.bag(w['agentId']), about) / (1 + math.log(max(1, len(self.told[w['agentId']][0]) / 4000))) * (1.6 if any(0 <= T.since(t, w['start']) < 10800 for t in said) else 1)
+                v *= 1.6 if v >= 12 and words & self.six(w['agentId']) else 1
                 if v >= 20:
                     L.append((v, w))
         out, seen = [], set()
@@ -87,8 +95,7 @@ class Workers:
             told, gave = T.clean(brief) if len(brief) < 1800 else self.nearest(brief, about, 420, 5), self.nearest(report, about, 320, 3)
             if told:
                 seen.add(w.get('runId') or w['agentId'])
-                run = [x.lower() for x in re.findall(r'[^\W_]+', brief)]
-                quotes = bool(words & {tuple(run[k:k + 6]) for k in range(len(run) - 5)})
+                quotes = bool(words & self.six(w['agentId']))
                 out.append((w['start'], '- %s %s, launched %s, "%s"%s%s\n  told: "%s"%s' % ('copy' if w.get('agentType') == 'fork' else 'worker', w['agentId'][:9], stamp(w['start']), T.clean(w.get('description') or ''), ' of run ' + w['runId'] if w.get('runId') else '',
                                          ', quotes the curator' if quotes else '', told, '\n  gave back: "%s"' % gave if gave else '')))
         return out
@@ -169,9 +176,14 @@ def cases(T, o):
             if first < ts < last and ('context was cut' in y or i in M.by and any(T.topic(p) in topics and T.over(T.bag(p['id']), core) >= 9 for p in M.by[i])):
                 ev.append((ts, y))
         words = {tuple(x[k:k + 6]) for i in A if M.text[i].who == 'curator' for x in [[w.lower() for w in re.findall(r'[^\W_]+', M.text[i].text)]] for k in range(len(x) - 5)}
-        ev += work.near(first, last, core, words)
+        ev += work.near(first, last, core, words, [M.text[i].ts for i in A])
         ev += [(t, '- commit %s, %s: %s' % (h, stamp(t), cut(' '.join(x.split('Co-Authored-By')[0].split()), 260))) for v, h, t, x in sorted(((T.over(w & core, core), h, t, x) for h, t, x, w in COMMITS if first < t < last), reverse=True)[:3] if v >= 14]
         ev.sort(key=lambda x: x[0])
+        cuts_ = [k for k, x in enumerate(ev) if 'the context was cut here' in x[1]]
+        for k in reversed(cuts_):               # one line for the cuts that follow on one another
+            if k + 1 in cuts_:
+                n, to = (ev[k + 1][2:] + (1, stamp(ev[k + 1][0])))[:2]
+                ev[k:k + 2] = [(ev[k][0], '\u00b7 %s to %s the context was cut %d times' % (stamp(ev[k][0]), to, n + 1), n + 1, to)]
         while len(ev) > 40:         # of a long one the lines in the middle go
             k = next((k for k in range(len(ev) // 2, len(ev)) if ev[k][1][0] == '\u00b7'), None)
             if k is None:
@@ -179,7 +191,7 @@ def cases(T, o):
             del ev[k]
         name = collections.Counter(T.topic(p) for p in near).most_common(1)[0][0]
         span = T.since(first, last)
-        blocks.append((name, first, '%s\n\n%s to %s, %s from the first to the last; %d agreed, %d departures.\n\n' % (T.clean(name[-1]), stamp(first), stamp(last), C.ago(span), len(A), len(D)) + '\n\n'.join(x for _, x in ev), D))
+        blocks.append((name, first, '%s\n\n%s to %s, %s from the first to the last; %d agreed, %d departures.\n\n' % (T.clean(name[-1]), stamp(first), stamp(last), C.ago(span), len(A), len(D)) + '\n\n'.join(x[1] for x in ev), D))
     # cases on one wide topic stand together, so that one share sees what comes back
     order = collections.Counter(b[0][0] for b in blocks)
     blocks.sort(key=lambda b: (-order[b[0][0]], b[0][0], b[1]))

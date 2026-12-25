@@ -7,7 +7,6 @@ text that is made from the talk.
 A brief is the user's text before the worker's first call. A copy of the coordinator opens with the coordinator's whole context, so its brief is
 the prompt of the call that made it. Each is kept to 60,000 characters, each report to 20,000.
 """
-import collections
 import glob
 import json
 import os

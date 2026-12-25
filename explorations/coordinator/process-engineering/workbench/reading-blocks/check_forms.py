@@ -10,9 +10,8 @@ It asks both forms three things, and ends with 1 if an answer differs:
   the queries   those of marks.py below, each answer line by line
   the keys      proof-keys.json and known.json: what somebody who had read the talk of seven days wrote down before a script ran on it.
                 For each thing: on the list, only counted, closed, or in no mark
-  the studies   scripts that build a text for a reader from the marks. Each SCRIPT writes context.md beside itself, or on the standard
-                output; it runs in a copy, with either form behind its own marks.py. A context.md that lies beside SCRIPT is compared too:
-                it can differ because more of the talk is marked since. Those of the first three studies are in studies/
+  the studies   scripts that cut the ground of a study out of the marks, those in the folders of studies/. Each SCRIPT takes --out, --from
+                and --to, and the tag of the marks from the environment's MARKS; both forms cut the same two days
 """
 import collections
 import contextlib
@@ -22,8 +21,6 @@ import io
 import json
 import os
 import re
-import runpy
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -86,59 +83,17 @@ def keys(Q, tag):
 # ---- the studies ----
 
 def through(script, tag):
-    """What a study's script writes, with one form of the marks behind it."""
+    """What a study's script writes of two days, with one form of the marks behind it."""
     import annotations as A
     with tempfile.TemporaryDirectory() as d:
-        for x in os.listdir(os.path.dirname(os.path.abspath(script))):
-            if os.path.isfile(os.path.join(os.path.dirname(os.path.abspath(script)), x)) and x != 'context.md':
-                shutil.copy(os.path.join(os.path.dirname(os.path.abspath(script)), x), d)
-        done = subprocess.run([sys.executable, os.path.abspath(__file__), '--behind', tag, d + '/' + os.path.basename(script)], capture_output=True, text=True, env=dict(os.environ, PYTHONHASHSEED='0', ANNOTATE=A.B.HERE))       # a script may go through a set
+        done = subprocess.run([sys.executable, os.path.abspath(script), '--out', d, '--from', '2026-12-18', '--to', '2026-12-19'], capture_output=True, text=True, env=dict(os.environ, PYTHONHASHSEED='0', ANNOTATE=A.B.HERE, MARKS=tag))       # a script may go through a set
         if done.returncode:
             sys.exit('%s with %s: %s' % (script, tag, done.stderr[-1500:]))
-        path = d + '/context.md'
-        if os.path.exists(path):
-            with open(path) as f:
-                return f.read()
-        return done.stdout
-
-
-def behind(tag, script):
-    """Runs a script whose marks.py asks blocks.stored() for the steps' files: with a stored form it gets the same points out of that."""
-    import annotations as A
-    name, load = A.name_of(tag), functools.lru_cache(None)(lambda name, part: (A.load(name, part), A.glosses(name, part)))
-    parts = {p.name: p for p in A.W.everything()[0]}
-    steps = A.B.stored
-    own = {x: sys.modules.pop(x) for x in ('annotations', 'blocks', 'instruction', 'workbench', 'lenses', 'grow', 'conversation', 'rows', 'touched') if x in sys.modules}         # the script brings its own
-    sys.path[:] = [x for x in sys.path if '/scripts' not in x and x != HERE]
-    was = sys.meta_path[:]
-
-    def stored(lens, part, base=None):
-        (points, episodes, names, read), glosses = load(name, parts[part.name])
-        if lens.startswith('marks-'):
-            if not read:
-                return None
-            return [dict(p, **({'says': glosses[i]} if i in glosses else {})) for i, p in points.items()] + [dict(id=i, act='none' if x == 'none' else 'unread') for i, x in read.items() if x in ('none', 'unread')]
-        return list(episodes.values()) if lens.startswith('episodes-') else names if lens.startswith('names-') else () if '-' in lens else steps(lens, part)
-
-    class Way:
-        """Puts the stored form behind blocks.py as soon as the script has loaded its own."""
-        def find_spec(self, module, path=None, target=None):
-            if module == 'blocks':
-                import importlib.util
-                sys.meta_path.remove(self)
-                spec = importlib.util.find_spec('blocks')
-                run = spec.loader.exec_module
-
-                def exec_module(m):
-                    run(m)
-                    m.stored = stored
-                spec.loader.exec_module = exec_module
-                return spec
-    if name is not None:
-        sys.meta_path.insert(0, Way())
-    sys.argv = [script]
-    runpy.run_path(script, run_name='__main__')
-    del own, was
+        out = []
+        for x in sorted(os.listdir(d)):
+            with open(os.path.join(d, x)) as f:
+                out.append(f.read())
+        return '\n'.join(out)
 
 
 def main(one, other=None, *scripts):
@@ -154,18 +109,12 @@ def main(one, other=None, *scripts):
     for script in scripts:
         a = through(script, one)
         bad += differ(script, a, through(script, other))
-        beside = os.path.join(os.path.dirname(os.path.abspath(script)), 'context.md')
-        if os.path.exists(beside):
-            with open(beside) as f:
-                differ('  and the context.md beside it', f.read(), a)
     print('NOTHING DIFFERS' if not bad else '%d ANSWERS DIFFER' % bad)
     sys.exit(bool(bad))
 
 
 if __name__ == '__main__':
-    if sys.argv[1:2] == ['--behind']:
-        behind(*sys.argv[2:])
-    elif len(sys.argv) > 1:
+    if len(sys.argv) > 1:
         main(*sys.argv[1:])
     else:
         print(__doc__)
