@@ -1,4 +1,4 @@
-(* A try, a label or an atomic block beside a value that waits, in every place that evaluates two things. Two lines hold values that the order of the arguments decides, which the language leaves open. The compiled path prints what walk prints. *)
+(* A try, a label or an atomic block beside a value that waits, in every place that evaluates two things. Three lines hold values that the order of the arguments decides, which the language leaves open. The compiled path prints what walk prints. *)
 component SkWait
 export Executable
 

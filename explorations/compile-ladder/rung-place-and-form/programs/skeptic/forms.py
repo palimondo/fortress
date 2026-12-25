@@ -137,5 +137,6 @@ def write(name, v, skip=(), only=None, keep=None):
     open(D + name + '.fss', 'w').write(s)
 if __name__ == '__main__':
     F = ('fsec', 'felem', 'fbind', 'fobj', 'also', 'exit')
-    for v in V: write('Fk' + v[0].upper() + v[1:], v, keep=F)
-    for v in V: write('Sk' + v[0].upper() + v[1:], v, skip=(('asif','vfield'),) + (('vfield', 'generic', 'gen') if v == 'unit' else ()))
+    W = lambda v: ('asif',) if v in ('wide', 'wpair') else ()  # walk refuses a number at a type that it only converts into
+    for v in V: write('Fk' + v[0].upper() + v[1:], v, skip=W(v), keep=F)
+    for v in V: write('Sk' + v[0].upper() + v[1:], v, skip=W(v) + (('asif','vfield'),) + (('vfield', 'generic', 'gen') if v == 'unit' else ()))
