@@ -2,13 +2,22 @@ package com.sun.fortress.compiler.codegen;
 
 import java.io.File;
 import java.nio.file.Files;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 import java.util.Map;
 
 import com.sun.fortress.compiler.OverloadRewriteVisitor;
 import com.sun.fortress.exceptions.StaticError;
 import com.sun.fortress.nodes.ArrowType;
+import com.sun.fortress.nodes.FunctionalRef;
 import com.sun.fortress.nodes.Id;
+import com.sun.fortress.nodes.IdOrOp;
+import com.sun.fortress.nodes.Op;
 import com.sun.fortress.nodes.Overloading;
+import com.sun.fortress.nodes.StaticArg;
+import com.sun.fortress.nodes.Type;
+import com.sun.fortress.nodes_util.ExprFactory;
 import com.sun.fortress.nodes_util.NodeFactory;
 import com.sun.fortress.nodes_util.Span;
 import com.sun.fortress.repository.ProjectProperties;
@@ -106,6 +115,27 @@ public class ApiFolderOrderJUTest extends TestCaseWrapper {
     public void testMembersInFilesOfOneName() {
         assertTrue(OverloadRewriteVisitor.overloadComparator.compare(member("a.Twins", "one"), member("b.Twins", "two")) < 0);
         assertTrue(OverloadRewriteVisitor.overloadComparator.compare(member("a.Twins", "two"), member("b.Twins", "one")) < 0);
+    }
+
+    /** A reference to + at the line of a component, as walk reads it: the component's own + at the place of the reference, an api's, and an operator named by an opr parameter that the component declares at line 11. */
+    private static FunctionalRef walksReference(int line) {
+        Span s = NodeFactory.makeSpan("Aa.fss", line, 1, 1);
+        Op plus = NodeFactory.makeOpInfix(s, "+");
+        List<Overloading> offered = new ArrayList<Overloading>();
+        for (Op o : new Op[] { plus,
+                               NodeFactory.makeOp(NodeFactory.makeAPIName(s, "Bb"), NodeFactory.makeOpInfix(NodeFactory.makeSpan("Bb.fsi", 3, 1, 1), "+")),
+                               NodeFactory.makeOpInfix(NodeFactory.makeSpan("Aa.fss", 11, 1, 4), "ODOT") })
+            offered.add(NodeFactory.makeOverloading(NodeFactory.makeSpanInfo(s), o, plus, Option.<ArrowType>none(), Option.<ArrowType>none()));
+        return ExprFactory.makeOpRef(s, false, Option.<Type>none(), Collections.<StaticArg>emptyList(), 0, plus,
+                                     Collections.<IdOrOp>singletonList(plus), offered, Collections.<Overloading>emptyList(), Option.<Type>none());
+    }
+
+    /** Under walk two references to one name share one set, before and after the declaration of another member. */
+    public void testWalksSetOfTwoReferences() {
+        OverloadRewriteVisitor visitor = new OverloadRewriteVisitor(true);
+        walksReference(4).accept(visitor);
+        walksReference(19).accept(visitor);
+        assertEquals("the sets of +", 1, visitor.getOverloadedOperators().size());
     }
 
     /** The refusal of two declarations of one domain, which prints it as the first of them writes it. */
