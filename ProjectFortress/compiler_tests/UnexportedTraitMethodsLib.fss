@@ -1,0 +1,14 @@
+component UnexportedTraitMethodsLib
+export UnexportedTraitMethodsLib
+
+trait Shape
+    secret(x: Object): String = "any"
+    secret(x: String): String = "a string"
+    veiled[\T extends Object\](x: T): String = "veiled"
+    opr OTIMES(self, x: ZZ32): String = "times"
+end
+
+describe(s: Shape, x: Object): String =
+    s.secret(x) || ", " || s.veiled[\Object\](x) || ", " || (s OTIMES 3)
+
+end

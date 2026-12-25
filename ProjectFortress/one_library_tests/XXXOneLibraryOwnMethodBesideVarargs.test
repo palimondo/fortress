@@ -1,4 +1,4 @@
-# An object's own method of one parameter beside an inherited varargs one: the object's class fails the JVM's verification after REACHED, since the compiler reads the varargs parameter as a plain one of its element type and takes the object's method for a declaration at the same parameter types.
+# The code generator refuses an object's own method of one parameter beside an inherited varargs one that takes the same argument; the dispatch between the two is not built.
 tests=XXXOneLibraryOwnMethodBesideVarargs
-run
-run_out_contains=REACHED
+compile
+compile_exception_contains=Can't compile a varargs method beside another of its name with as many parameters yet

@@ -2193,53 +2193,16 @@ object STypesUtil {
   }
 
   /**
-   * The method declarations of the trait or object tt and of the types that it extends
-   * (allMethods), without each declaration that another replaces: one of the same name
-   * and kind, with self at the same position, declared by a type strictly below the
-   * first one's, whose parameter types without self are the first one's as tt has them
-   * (Specification/basic/traits.tex, section "Method Declarations": a trait does not
-   * inherit a declaration whose parameter types are those of one that it declares). The
-   * parameter types are compared at the instance that the extends clauses give
-   * (paramsWithoutSelfApart), as providedAndOverridden compares them, not as schemas over
-   * each declaring trait's own static parameters, whose bounds differ from trait to trait.
-   * The rule names the declarations that stay whatever the order of the gathered methods.
-   * These are the methods for which the code generator writes a class's forwarders.
-   */
-  def allMethodsNotReplaced(tt: TraitType, analyzer: TypeAnalyzer):
-        Relation[IdOrOpOrAnonymousName, (Functional, StaticTypeReplacer, TraitType)] = {
-    type D = (Functional, StaticTypeReplacer, TraitType)
-    val taken: Set[String] = toOption(analyzer.traits.typeCons(tt.getName)) match {
-      case Some(ti: TraitIndex) => toListFromImmutable(ti.staticParameters).map(p => NU.nameString(p.getName)).toSet
-      case _ => Set() }
-    val tsa = new TypeSchemaAnalyzer()(analyzer)
-    val methods = allMethods(tt, analyzer)
-    def selfAt(f: Functional): Int = f match { case h: HasSelfType => h.selfPosition; case _ => -1 }
-    def replaces(o: D, p: D): Boolean =
-      !(o._1 eq p._1) &&
-      o._1.isInstanceOf[FunctionalMethod] == p._1.isInstanceOf[FunctionalMethod] &&
-      selfAt(o._1) == selfAt(p._1) && takesAsMany(o._1, p._1) &&
-      analyzer.lteq(o._3, p._3) && !analyzer.lteq(p._3, o._3) &&
-      ((paramsWithoutSelfApart(o._1, o._2, taken), paramsWithoutSelfApart(p._1, p._2, taken)) match {
-        case (Some(od), Some(pd)) => tsa.equivalentED(pd, od)
-        case _ => false })
-    val result = new IndexedRelation[IdOrOpOrAnonymousName, D](false)
-    for (name <- toSet(methods.firstSet)) {
-      val all = toSet(methods.matchFirst(name))
-      for (p <- all ; if !all.exists(o => replaces(o, p))) result.add(name, p)
-    }
-    result
-  }
-
-  /**
    * Each declaration p of the methods of the trait or object tt and of the types that it
    * extends (allMethods) that a declaration o with the modifier override keeps a type of
    * tt's walk from inheriting, p's parameter types without self strictly below o's, and
    * that tt does not provide, as (p's declaration, replacer and declaring type, and o's
    * declaration and declaring type): the checker's own table (providedAndOverridden), the
    * parameter types compared at the instance that the extends clauses give
-   * (paramsWithoutSelfApart), as allMethodsNotReplaced compares them
-   * (Specification/basic/traits.tex, section "Method Declarations"). The code generator
-   * writes no method of tt's class for such a p, and makes a call at p's signature run o.
+   * (paramsWithoutSelfApart), not as schemas over each declaring trait's own static
+   * parameters, whose bounds differ from trait to trait (Specification/basic/traits.tex,
+   * section "Method Declarations"). The code generator's plan of tt's class (ClassPlan)
+   * makes a call at p's signature run o.
    */
   def overriddenNotProvided(tt: TraitType, analyzer: TypeAnalyzer):
         JList[(Functional, StaticTypeReplacer, TraitType, Functional, TraitType)] = {

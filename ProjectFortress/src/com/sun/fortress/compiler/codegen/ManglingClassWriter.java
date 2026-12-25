@@ -134,7 +134,7 @@ public class ManglingClassWriter extends ClassVisitor {
     }
 
     /** A class's file ("class") or a template's translation ("xlation"), as its jar or the class path holds it, or null. */
-    private static byte[] classFile(String name, String suffix) {
+    static byte[] classFile(String name, String suffix) {
         String file = name + "." + suffix;
         byte[] b = PENDING.get(file);
         if (b != null) return b;
