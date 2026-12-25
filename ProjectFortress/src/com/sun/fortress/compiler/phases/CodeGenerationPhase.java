@@ -13,7 +13,6 @@ package com.sun.fortress.compiler.phases;
 
 import com.sun.fortress.compiler.AnalyzeResult;
 import com.sun.fortress.compiler.GlobalEnvironment;
-import com.sun.fortress.compiler.NamingCzar;
 import com.sun.fortress.compiler.NativeTypes;
 import com.sun.fortress.compiler.OverloadSet;
 import com.sun.fortress.compiler.codegen.CodeGen;
@@ -21,6 +20,7 @@ import com.sun.fortress.compiler.codegen.FreeVarTypes;
 import com.sun.fortress.compiler.codegen.ParallelismAnalyzer;
 import com.sun.fortress.compiler.codegen.FreeVariables;
 import com.sun.fortress.runtimeSystem.ManglingClassWriter;
+import com.sun.fortress.compiler.codegen.TypeClasses;
 import com.sun.fortress.compiler.index.ApiIndex;
 import com.sun.fortress.compiler.index.ComponentIndex;
 import com.sun.fortress.compiler.index.Function;
@@ -34,6 +34,7 @@ import com.sun.fortress.nodes.IdOrOpOrAnonymousName;
 import com.sun.fortress.nodes.NativeHelper;
 import com.sun.fortress.nodes.NativeOperation;
 import com.sun.fortress.nodes.NodeDepthFirstVisitor_void;
+import com.sun.fortress.nodes_util.NodeFactory;
 import com.sun.fortress.repository.ComponentCode;
 import com.sun.fortress.repository.ForeignJava;
 import com.sun.fortress.repository.FortressRepository;
@@ -224,12 +225,13 @@ public class CodeGenerationPhase extends Phase {
 
             CodeGen c = new CodeGen(component, sta, pa, lbv, fvt, ci, apiEnv, repository);
             boolean done = false;
-            ManglingClassWriter.startComponent(NamingCzar.javaPackageClassForApi(component.getName(), "."));
+            ManglingClassWriter.readOthers(TypeClasses.published(component.getName(),
+                (api, key) -> repository.facts(component.getName(), NodeFactory.makeAPIName(NodeFactory.repoSpan, api), key), apiEnv));
             try {
                 component.accept(c);
                 done = true;
             } finally {
-                ManglingClassWriter.startComponent(null);
+                ManglingClassWriter.readOthers(null);
                 if (!done) ComponentCode.inTheMaking(component.getName()).delete();
             }
         }

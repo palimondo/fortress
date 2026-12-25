@@ -134,7 +134,7 @@ final class ClassPlanComparison {
 
     /** Compares the class file with the entries of plan; elsewhere, or null, has those that the class can reach in another class. */
     private void against(String what, ClassPlan plan, Map<String, ClassPlan.Entry> entries, Map<String, ClassPlan.Entry> elsewhere, String file) {
-        byte[] bytes = ManglingClassWriter.classFile(Naming.mangleFortressIdentifier(file), "class");
+        byte[] bytes = ManglingClassWriter.file(Naming.mangleFortressIdentifier(file) + ".class");
         if (bytes == null) throw new RuntimeException("no class file " + file);
         ClassNode node = new ClassNode();
         new ClassReader(bytes).accept(node, ClassReader.SKIP_DEBUG | ClassReader.SKIP_FRAMES);
@@ -405,7 +405,7 @@ final class ClassPlanComparison {
     }
 
     private static ClassNode closureClass(String template) {
-        byte[] bytes = ManglingClassWriter.classFile(InstantiatingClassloader.templateName(CompiledName.read(template)), "class");
+        byte[] bytes = ManglingClassWriter.file(InstantiatingClassloader.templateName(CompiledName.read(template)) + ".class");
         if (bytes == null) return null;
         ClassNode c = new ClassNode();
         new ClassReader(bytes).accept(c, ClassReader.SKIP_DEBUG | ClassReader.SKIP_FRAMES);

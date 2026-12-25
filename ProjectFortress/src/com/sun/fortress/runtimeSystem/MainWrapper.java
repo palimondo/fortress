@@ -21,15 +21,13 @@ public class MainWrapper {
     public static String[] cachedArgs;
     
     /**
-     * The named component class, loaded and initialized by
-     * FortressExecutable.initializeInRootTask, and after it the class of each
-     * component that it imports, at any depth.  The class loader has its own
-     * copies of the run time's classes, of the task pool and of BaseTask
-     * among them, so the call goes through icl.
+     * The first of these component classes, loaded and initialized by
+     * FortressExecutable.initializeInRootTask, and the others after it.  The
+     * class loader has its own copies of the run time's classes, of the task
+     * pool and of BaseTask among them, so the call goes through icl.
      */
-    private static Class initializeInRootTask(String name)
+    private static Class initializeInRootTask(String[] names)
             throws ClassNotFoundException, NoSuchMethodException, IllegalAccessException {
-        String[] names = InstantiatingClassloader.only().componentClasses(name).toArray(new String[0]);
         Class executable = Class.forName("com.sun.fortress.runtimeSystem.FortressExecutable", true, icl);
         java.lang.reflect.Method init = executable.getMethod("initializeInRootTask", String[].class, ClassLoader.class);
         try {
@@ -110,7 +108,13 @@ public class MainWrapper {
             // The program's arguments are set first: a component's
             // top-level variable may read them as its class is initialized.
             cachedArgs = subargs;
-            Class cl = initializeInRootTask(whatToRun);
+            ProgramParts parts = new ProgramParts(whatToRun);
+            String misfit = parts.misfit();
+            if (misfit != null) {
+                System.err.println(misfit);
+                System.exit(1);
+            }
+            Class cl = initializeInRootTask(parts.classes().toArray(new String[0]));
             java.lang.reflect.Method m = springboard(cl);
             try {
                 m.invoke(null);
