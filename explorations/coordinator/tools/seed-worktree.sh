@@ -53,6 +53,12 @@ for f in ProjectFortress/build/com/sun/fortress/Shell.class \
          default_repository/caches/bytecode_cache/CompilerSystem.jar ; do
     [ -e "$BASE/$f" ] || { echo "seed-worktree: $BASE is not built: $f is missing" >&2 ; exit 2 ; }
 done
+# A build empties no cache, so that a jar there can be what the compiler made before the last build (repository/Fingerprint.java).
+for j in fortress.CompilerBuiltin fortress.CompilerLibrary CompilerSystem ; do
+    f=$(realpath "$BASE/default_repository/caches/bytecode_cache/$j.jar").fingerprint
+    [ ! -e "$f" ] || grep -qxF "compiler $(cat "$BASE/ProjectFortress/build/implementation.stamp")" "$f" \
+      || { echo "seed-worktree: $BASE is not built: $j.jar is another build's; run library-build.sh there" >&2 ; exit 2 ; }
+done
 if [ -n "$(git -C "$BASE" status --porcelain -- ProjectFortress Library default_repository)" ]; then
     echo "seed-worktree: $BASE has changes under ProjectFortress, Library or default_repository:" >&2
     git -C "$BASE" status --short -- ProjectFortress Library default_repository | head -5 >&2
