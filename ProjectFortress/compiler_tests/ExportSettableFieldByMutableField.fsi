@@ -32,6 +32,15 @@ trait Sink
     hidden settable x: ZZ32
 end
 
+(* two names by one field declaration in the one, and by two in the other *)
+trait Apart
+    first: ZZ32
+    last: ZZ32
+end
+trait Joined
+    (first, last): (ZZ32, ZZ32)
+end
+
 mk(): Held
 
 end

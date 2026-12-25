@@ -43,6 +43,14 @@ trait Sink
     setter x(v: ZZ32): ()
 end
 
+trait Apart
+    (first, last): (ZZ32, ZZ32)
+end
+trait Joined
+    first: ZZ32
+    getter last(): ZZ32
+end
+
 mk(): Held = Holder
 
 end

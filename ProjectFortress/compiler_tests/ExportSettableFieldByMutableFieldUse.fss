@@ -8,6 +8,10 @@ object Drain extends Sink
     setter x(v: ZZ32): () = do seen := v end
 end
 
+object Ends(first: ZZ32, last: ZZ32) extends { Apart, Joined } end
+width(r: Apart): ZZ32 = r.last - r.first
+sum(r: Joined): ZZ32 = r.first + r.last
+
 run(): () = do
     assert(O.x, 1, "O.x")
     O.x := 11
@@ -27,6 +31,8 @@ run(): () = do
     assert(Wrap(h).inner.x, 16, "Wrap(h).inner.x")
     Drain.x := 17
     assert(Drain.seen, 17, "Drain.seen after Drain.x := 17")
+    assert(width(Ends(3, 8)), 5, "width(Ends(3, 8))")
+    assert(sum(Ends(3, 8)), 11, "sum(Ends(3, 8))")
     println("PASS")
   end
 

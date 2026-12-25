@@ -1233,8 +1233,10 @@ object ExportChecker {
    * is matched by a member of the same header with a body or without one.
    */
   private def equalListMembers(inAPI: List[Decl], inComp: List[Decl],
-                               original: String)(implicit env: GlobalEnvironment): (Boolean, String) =
-    if ( inAPI.length > inComp.length )
+                               original: String)(implicit env: GlobalEnvironment): (Boolean, String) = {
+    // One field declaration of several names declares as many members.
+    def members(ds: List[Decl]) = ds.map { case SVarDecl(_, lhs, _) => lhs.length ; case _ => 1 }.sum
+    if ( members(inAPI) > members(inComp) )
       (false, "missing members of the trait/object in the component")
     else {
       var cause = original
@@ -1259,6 +1261,7 @@ object ExportChecker {
       }
       (inAPI.forall(handleOne), cause)
     }
+  }
 
   /* Returns true if a member declared abstract in the API has the header of a
    * member of the component, the abstract modifier aside.  An abstract getter
