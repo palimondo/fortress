@@ -1,8 +1,12 @@
-(* On the compiled path, a local function whose body is a builtinPrimitive string naming a helper is a call of the helper, as such a body is at the top level: in a block, in a method and in a function that a loop's body declares. *)
+(* On the compiled path, a local function whose body is a builtinPrimitive string naming a helper is a call of the helper, as such a body is at the top level: in a block, in a method and in the initial value of an object's field. *)
 component NativeHelperLocalFunctionCompiled
 export Executable
 
 object Holder(n: ZZ32)
+  opposite: ZZ32 = do
+    h(x: ZZ32): ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intNeg")
+    h(n)
+  end
   negated(): ZZ32 = do
     h(x: ZZ32): ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intNeg")
     h(n)
@@ -13,6 +17,7 @@ run():() = do
   g(x: ZZ32): ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intNeg")
   assert(g(4) = -4, "the local g bound to intNeg negates 4")
   assert(Holder(5).negated() = -5, "a method's local h bound to intNeg negates 5")
+  assert(Holder(7).opposite = -7, "a field's local h bound to intNeg negates 7")
   apply(f: ZZ32 -> ZZ32, x: ZZ32): ZZ32 = f(x)
   assert(apply(g, 6) = -6, "g as a value")
   println("PASS")

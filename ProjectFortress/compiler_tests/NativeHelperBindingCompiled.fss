@@ -1,4 +1,4 @@
-(* On the compiled path, a builtinPrimitive body whose string names a static helper of nativeHelpers compiles into a call of that helper, self first for a method. *)
+(* On the compiled path, a builtinPrimitive body whose string names a static helper of nativeHelpers compiles into a call of that helper, self first for a method, and the others in their order, also where two have the ignored name _. *)
 component NativeHelperBindingCompiled
 export Executable
 
@@ -14,6 +14,7 @@ object Box(v:ZZ32) extends Shape
 end
 
 add(a:ZZ32, b:ZZ32):ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intOverflowingAdd")
+minus(_:ZZ32, _:ZZ32):ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intOverflowingSub")
 
 bazS(s:JavaString):JavaString = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleOverload.baz")
 bazI(n:ZZ32):JavaString = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleOverload.baz")
@@ -29,6 +30,7 @@ run():() = do
   assert(NOT sameAs(c, b), "sameAs(c, b)")
   assert(b.kind() = "Box", "b.kind()")
   assert(add(2, 3), 5, "add(2, 3)")
+  assert(minus(5, 3), 2, "minus(5, 3)")
   r: ZZ32 := 0
   try
     r := add(2147483647, 1)

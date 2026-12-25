@@ -146,7 +146,7 @@ public class PreDisambiguationDesugaringVisitor extends NodeUpdateVisitor {
         return Collections.singletonList((BaseType)typeObject);
     }
 
-    /** Whether the declarations visited are the members of a trait, an object or an object expression. */
+    /** Whether the functions visited are the members of a trait, an object or an object expression, and no local functions. */
     private boolean inType = false;
 
     @Override
@@ -161,14 +161,19 @@ public class PreDisambiguationDesugaringVisitor extends NodeUpdateVisitor {
     }
 
     @Override
-    public Node forFnDecl(FnDecl that) {
-        boolean method = inType;
+    public Node forLetFn(LetFn that) {
+        boolean outer = inType;
         inType = false;
         try {
-            return super.forFnDecl(withNativeOperation(that, method));
+            return super.forLetFn(that);
         } finally {
-            inType = method;
+            inType = outer;
         }
+    }
+
+    @Override
+    public Node forFnDecl(FnDecl that) {
+        return super.forFnDecl(withNativeOperation(that, inType && !NodeUtil.isCoercion(that)));
     }
 
     /** The declaration with its body as a native operation on its parameters, self first, where it names a helper. */
@@ -177,15 +182,28 @@ public class PreDisambiguationDesugaringVisitor extends NodeUpdateVisitor {
         Option<String> text = NodeUtil.builtinPrimitiveString(f.getBody().unwrap());
         if (text.isNone() || !text.unwrap().startsWith(NativeTypes.HELPERS)) return f;
         Span span = NodeUtil.getSpan(f.getBody().unwrap());
+        FnHeader header = withDistinctNames(f.getHeader());
         List<Expr> args = new ArrayList<Expr>();
-        for (Param p : NodeUtil.getParams(f)) {
+        for (Param p : header.getParams()) {
             if (p.getName().getText().equals(WellKnownNames.defaultSelfName)) method = true;
             else args.add(ExprFactory.makeVarRef(span, p.getName().getText()));
         }
         if (method) args.add(0, ExprFactory.makeVarRef(span, WellKnownNames.defaultSelfName));
-        return new FnDecl(f.getInfo(), f.getHeader(), f.getUnambiguousName(),
+        return new FnDecl(f.getInfo(), header, f.getUnambiguousName(),
                           Option.<Expr>some(ExprFactory.makeNativeOperation(span, text.unwrap(), args)),
                           f.getImplementsUnambiguousName());
+    }
+
+    /** The header with a name of its own for each parameter where several have the ignored name _, which a reference cannot tell apart. */
+    private static FnHeader withDistinctNames(FnHeader h) {
+        List<Param> params = new ArrayList<Param>();
+        int ignored = 0;
+        for (Param p : h.getParams())
+            params.add(NodeUtil.isUnderscore(p.getName())
+                       ? NodeFactory.makeParam(p, NodeFactory.makeId(NodeUtil.getSpan(p), "_$" + ++ignored)) : p);
+        return ignored < 2 ? h
+            : NodeFactory.makeFnHeader(h.getMods(), h.getName(), h.getStaticParams(), h.getWhereClause(),
+                                       h.getThrowsClause(), h.getContract(), params, h.getReturnType());
     }
 
     @Override
