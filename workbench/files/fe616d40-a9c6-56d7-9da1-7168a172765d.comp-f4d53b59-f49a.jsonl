@@ -1,0 +1,29 @@
+{"lens": "files", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-f4d53b59-f49a", "on": {"conversation": "open"}, "by": "lenses.py@b21dec990c", "made": "2026-12-25T13:51Z"}
+{"id": "dd5dd1f5-9b00", "timestamp": "2026-12-25T13:49:54.556Z", "file": ".claude/skills/coordinator/SKILL.md", "version": "1d6db7369978", "how": "given"}
+{"id": "dd5dd1f5-9b00", "timestamp": "2026-12-25T13:49:54.556Z", "file": ".claude/skills/fortress-repo/SKILL.md", "version": "ddb67703fbd5", "how": "given", "part": "part"}
+{"id": "dd5dd1f5-9b00", "timestamp": "2026-12-25T13:49:54.556Z", "file": ".claude/skills/anthropic-skills:skill-creator/SKILL.md", "how": "given"}
+{"id": "dd5dd1f5-9b00", "timestamp": "2026-12-25T13:49:54.556Z", "file": ".claude/skills/workflow-authoring/SKILL.md", "how": "given"}
+{"id": "dd2d1b71-dde9", "file": ".claude/skills/coordinator/references/batch.md", "version": "2d3937ce2c6f", "how": "searched", "part": "56-56", "words": "/clear|cleared"}
+{"id": "dd2d1b71-dde9", "file": ".claude/skills/coordinator/references/delegating.md", "version": "9db6866ff99f", "how": "searched", "part": "123-123", "words": "/clear|cleared"}
+{"id": "dd2d1b71-dde9", "file": ".claude/skills/coordinator/references/sources.md", "version": "996767e508b0", "how": "searched", "part": "687-687 689-689 691-691 693-693 774-774 892-892, filtered", "words": "/clear|cleared"}
+{"id": "dd2d1b71-dde9", "file": ".claude/skills/coordinator/references/analysis.md", "version": "e5c5c031d370", "how": "searched", "part": "30-30", "words": "/clear|cleared"}
+{"id": "dd2d1b71-dde9", "file": ".claude/skills/coordinator/SKILL.md", "version": "1d6db7369978", "how": "searched", "part": "80-80 221-221, filtered", "words": "/clear|cleared"}
+{"id": "dd2d1b71-dde9", "file": ".claude/skills/coordinator/scripts/annotate/quotes.py", "version": "11b00d619c71", "how": "searched", "part": "26-26", "words": "/clear|cleared"}
+{"id": "dd2d1b71-dde9", "file": ".claude/skills/coordinator/scripts/annotate/README.md", "version": "d0e0cb98b572", "how": "searched", "part": "17-17 106-106", "words": "/clear|cleared"}
+{"id": "dd2d1b71-dde9", "file": ".claude/skills/coordinator/scripts/test_workbench.py", "version": "72a04f08b14a", "how": "searched", "part": "132-132 224-224 232-232 588-588 601-601 603-603", "words": "/clear|cleared"}
+{"id": "dd2d1b71-dde9", "file": ".claude/skills/coordinator/scripts/grow.py", "version": "9071d9c004c8", "how": "searched", "part": "5-5 233-233", "words": "/clear|cleared"}
+{"id": "dd2d1b71-dde9", "file": ".claude/skills/coordinator/scripts/rows.py", "version": "1f5b292316d6", "how": "searched", "part": "120-120", "words": "/clear|cleared"}
+{"id": "dd2d1b71-dde9", "file": ".claude/skills/coordinator/scripts/lenses.py", "version": "d21e2fa9ec2b", "how": "searched", "part": "129-129", "words": "/clear|cleared"}
+{"id": "dd2d1b71-dde9", "file": ".claude/skills/coordinator/scripts/conversation.py", "version": "9cbcba03ef66", "how": "searched", "part": "7-7 12-12 26-26 38-38 132-132", "words": "/clear|cleared"}
+{"id": "dd2d1b71-dde9", "file": ".claude/skills/coordinator/evals/hung-run-or-slow-run/case.yaml", "version": "425b5cb987fd", "how": "searched", "part": "7-7", "words": "/clear|cleared"}
+{"id": "dd2d1b71-dde9", "file": ".claude/skills/coordinator/evals/hung-run-or-slow-run/moment.json", "version": "075152c63906", "how": "searched", "part": "20-20 24-24", "words": "/clear|cleared"}
+{"id": "dd2d1b71-dde9", "file": ".claude/skills/coordinator/evals/hung-run-or-slow-run/graders/04-he-hears-what-the-clear-did.md", "version": "566473c6e13d", "how": "searched", "part": "7-7", "words": "/clear|cleared"}
+{"id": "dd2d1b71-dde9", "file": ".claude/skills/cloud-container/references/stops.md", "version": "c5d17e1578c0", "how": "searched", "part": "57-57", "words": "/clear|cleared"}
+{"id": "dd2d1b71-dde9", "file": ".claude/skills/cloud-container/references/sources.md", "version": "c0cd4163d66c", "how": "searched", "part": "136-136 138-138 140-140, filtered", "words": "/clear|cleared"}
+{"id": "dd2d1b71-dde9", "file": ".claude/hooks/clone-at-arrival.py", "version": "02fca378ad49", "how": "searched", "part": "25-25 75-75", "words": "/clear|cleared"}
+{"id": "de868cdc-5f82", "file": "/tmp/claude-0/s/942566632896/scratchpad/batch45/checkins.txt", "how": "read", "part": "last 15, filtered"}
+{"id": "355dfd13-06b1", "file": ".claude/skills/coordinator/references/delegating.md", "version": "9db6866ff99f", "how": "read", "part": "108-130"}
+{"id": "355dfd13-06b1", "file": ".claude/skills/coordinator/references/sources.md", "version": "996767e508b0", "how": "read", "part": "685-696"}
+{"id": "355dfd13-06b1", "file": "explorations/coordinator/BOOT.md", "version": "4f87226f810a", "how": "read"}
+{"id": "e7d377c8-7bcd", "file": "tmp/build46.log", "tree": "fortress-base46", "how": "read", "part": "last 3"}
+{"id": "ad4706bf-92be", "file": "explorations/coordinator/HELD.md", "version": "0cad9438e59e", "how": "searched", "part": "7-7", "words": "HELD\\|724"}
