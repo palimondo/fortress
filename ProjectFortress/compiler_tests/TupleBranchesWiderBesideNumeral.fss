@@ -1,4 +1,4 @@
-(* An if whose branches are pairs of an object and a numeral, and of its trait and a numeral, is a pair of the trait and of the numerals' default, and its elements can be bound to two names, as with a ZZ32 in each numeral's place (if.tex, section "If Expressions"; literals.tex, section "Literals"). So are such pairs where a type parameter takes them, one in another, and where one numeral stands in both. *)
+(* An if whose branches are pairs of an object and a numeral, and of its trait and a numeral, is a pair of the trait and of the numerals' default, and its elements can be bound to two names, as with a ZZ32 in each numeral's place (if.tex, section "If Expressions"; literals.tex, section "Literals"). So are such pairs where a type parameter takes them, one in another, and where one numeral stands in both. A tuple's value of the narrower type may stand beside a written pair, as a result of any expression that joins its branches, and wherever the pair goes. *)
 component TupleBranchesWiderBesideNumeral
 export Executable
 
@@ -42,6 +42,104 @@ firstOf[\S, T\](p: (S, T)): S = do (a, b) = p; a end
 second[\T\](x: T, y: T): T = y
 declared(p: (Shape, ZZ64)): String = do (a, n) = p; a.nm() || " " || kind(n) end
 
+(* a pair's value beside a written pair *)
+named(k: ZZ32, p: (Disc, ZZ32), s: Shape): String = do
+    (a, n) = if k = 1 then p else (s, 2) end
+    a.nm() || " " || kind(n)
+  end
+assigned(k: ZZ32, p: (Disc, ZZ32), s: Shape): String = do
+    var a: Shape = s
+    var n: ZZ32 = 0
+    (a, n) := if k = 1 then p else (s, 2) end
+    a.nm() || " " || kind(n)
+  end
+afterLocal(k: ZZ32, p: (Disc, ZZ32), s: Shape): String = do
+    (a, n) = if k = 1 then
+        r = p
+        r
+      else (s, 2) end
+    a.nm() || " " || kind(n)
+  end
+fromTypecase(x: Any, p: (Disc, ZZ32), s: Shape): String = do
+    (a, n) = typecase x of
+        i: ZZ32 => p
+        else => (s, 2)
+      end
+    a.nm() || " " || kind(n)
+  end
+caught(k: ZZ32, p: (Disc, ZZ32), s: Shape): String = do
+    (a, n) = try
+        if k = 1 then throw IntegerOverflow end
+        (s, 2)
+      catch e
+        IntegerOverflow => p
+      end
+    a.nm() || " " || kind(n)
+  end
+exited(k: ZZ32, p: (Disc, ZZ32), s: Shape): String = do
+    (a, n) = label out
+        if k = 1 then exit out with p end
+        (s, 2)
+      end out
+    a.nm() || " " || kind(n)
+  end
+aroundAtomic(k: ZZ32, p: (Disc, ZZ32), s: Shape): String = do
+    (a, n) = atomic if k = 1 then p else (s, 2) end
+    a.nm() || " " || kind(n)
+  end
+atomicArm(k: ZZ32, p: (Disc, ZZ32), s: Shape): String = do
+    (a, n) = if k = 1 then atomic do p end else (s, 2) end
+    a.nm() || " " || kind(n)
+  end
+
+object Cell[\T\](v: T) end
+idt[\T\](q: T): T = q
+shown(x: Any): String = typecase x of
+    (a: Shape, n: ZZ32) => a.nm() || " " || kind(n)
+    else => "no pair"
+  end
+onePair(q: (Shape, ZZ32)): String = do (a, n) = q; a.nm() || " " || kind(n) end
+spread(a: Shape, n: ZZ32): String = a.nm() || " " || kind(n)
+
+generic[\T extends Shape\](k: ZZ32, p: (T, ZZ32), s: Shape): String = do
+    (a, n) = if k = 1 then p else (s, 2) end
+    a.nm() || " " || kind(n)
+  end
+object Box[\T extends Shape\](t: T)
+  take(k: ZZ32, p: (Disc, (T, ZZ32)), s: Shape): String = do
+      (a, q) = if k = 1 then p else (s, (t, 2)) end
+      (b, n) = q
+      a.nm() || " " || b.nm() || " " || kind(n)
+    end
+end
+
+(* the pairs of the inner if have a type of their own, (Disc, ZZ64), and stand in the whole as they are *)
+innerIf(k: ZZ32, p: (Disc, ZZ32), r: (Disc, ZZ64), t: (Shape, Any), s: Shape): String = do
+    (a, n) = if k < 3 then (if k = 1 then p else r end) elif k = 3 then t else (s, 2) end
+    m = typecase n of
+        i: ZZ32 => kind(i)
+        j: ZZ64 => kind(j)
+        else => "other"
+      end
+    a.nm() || " " || m
+  end
+
+values(p: (Disc, ZZ32), s: Shape, k: ZZ32, name: String): () = do
+    assert(named(k, p, s), name, "a pair's value beside a written pair, bound to two names")
+    assert(assigned(k, p, s), name, "assigned to two variables")
+    assert(afterLocal(k, p, s), name, "the value after a local declaration in the arm")
+    assert(caught(k, p, s), name, "the value out of a catch clause")
+    assert(exited(k, p, s), name, "the value out of an exit")
+    assert(aroundAtomic(k, p, s), name, "an atomic if")
+    assert(atomicArm(k, p, s), name, "the value out of an atomic block")
+    assert(firstOf(if k = 1 then p else (s, 2) end).nm(), if k = 1 then "disc" else "sq" end, "a value at two type parameters")
+    assert(shown(Cell(if k = 1 then p else (s, 2) end).v), name, "a value held by a generic object")
+    assert(shown(idt(if k = 1 then p else (s, 2) end)), name, "a value at one type parameter")
+    assert(onePair(if k = 1 then p else (s, 2) end), name, "a value at a declared pair")
+    assert(spread(if k = 1 then p else (s, 2) end), name, "a value at two parameters")
+    assert(generic(k, p, s), name, "a value in a generic function")
+  end
+
 run(): () = do
     assert(pick(2, Sq), "sq", "the pair of the wider element type")
     assert(pick(1, Sq), "disc", "the pair of the narrower element type")
@@ -59,6 +157,19 @@ run(): () = do
     (a, n) = second((Disc, 1), (s, 2))
     assert(a.nm() || " " || kind(n), "sq ZZ32 2", "two pairs at one type parameter")
     assert(declared(if k = 1 then (Disc, 7) else (s, 7) end), "disc ZZ64 7", "at a declared pair, whose type decides")
+    p: (Disc, ZZ32) = (Disc, 7)
+    values(p, s, 1, "disc ZZ32 7")
+    values(p, s, 2, "sq ZZ32 2")
+    assert(fromTypecase(1, p, s), "disc ZZ32 7", "a pair's value out of a typecase clause")
+    assert(fromTypecase("x", p, s), "sq ZZ32 2", "the written pair out of a typecase")
+    assert(Box(Sq).take(1, (Disc, (Sq, 7)), s), "disc sq ZZ32 7", "a pair in a pair's value, in a generic object's method")
+    assert(Box(Sq).take(2, (Disc, (Sq, 7)), s), "sq sq ZZ32 2", "the written pair beside it")
+    r: (Disc, ZZ64) = (Disc, 11)
+    t: (Shape, Any) = (Sq, 13)
+    assert(innerIf(1, p, r, t, s), "disc ZZ32 7", "an if in a branch, its first pair")
+    assert(innerIf(2, p, r, t, s), "disc ZZ64 11", "an if in a branch, its second pair")
+    assert(innerIf(3, p, r, t, s), "sq ZZ32 13", "the pair of the widest type beside it")
+    assert(innerIf(4, p, r, t, s), "sq ZZ32 2", "the written pair beside it")
     println("PASS")
 end
 
