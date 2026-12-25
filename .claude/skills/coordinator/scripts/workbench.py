@@ -20,6 +20,11 @@ post-mortem or one question. It joins the conversation and the lenses, and store
                                              written, cached, output. Of calls: the characters of their results, the tokens
                                              that these added to the context (measured for each answer, shared out by
                                              length), and the time that the calls took
+  workbench.py --week                        how much of the subscription's week is used now, the pace of the last hour by what
+                                             spent it, and when it runs out: the last two lines are enough. --hours 3: the
+                                             pace over more; --fit: how well it meets the curator's usage pages; --meter COST
+                                             [COST]: keep the cost_usd that get_session gives for this session, and for the
+                                             probe session, and compare. week.py says what it counts and what it cannot see
   workbench.py --hand 16e74bff --grep POSITIONS          which files' texts had come into that context by then: read, loaded,
                                              given, or by a search. Of a program that opened files by
                                              itself, what it was run for
@@ -122,6 +127,7 @@ import conversation  # noqa: E402
 import entries  # noqa: E402
 import grow  # noqa: E402
 import lenses  # noqa: E402
+import week  # noqa: E402
 from conversation import iso, seconds, text_of  # noqa: E402
 from lenses import RECORD, Lock, chronology, git, say  # noqa: E402
 from rows import ROWS, rows_of, short_id, squash, tokens  # noqa: E402
@@ -901,7 +907,7 @@ SHOWN = {'who', 'grep', 'calls', 'final', 'last', 'first', 'around', 'after', 'b
 TAKES = dict(parts={'session', 'base'}, at={'session', 'base'}, sum={'by', 'session', 'base'}, rows={'session', 'base'}, workers={'base'}, raw={'next', 'limit'},
              take={'session', 'base'}, named=SHOWN - {'calls', 'state'} | {'points'}, share={'base'}, page={'base'}, hand={'grep', 'session', 'base'}, commit={'base'}, brief=set(), report=set(), file_at=set(),
              put={'by', 'on', 'again', 'base'}, check={'base'}, stale={'base'}, dates=set(), write=set(),
-             inside=SHOWN - {'session', 'base'}, read=SHOWN - {'session', 'base'})
+             inside=SHOWN - {'session', 'base'}, read=SHOWN - {'session', 'base'}, week={'hours', 'fit', 'meter'})
 
 
 def main():
@@ -913,7 +919,9 @@ def main():
     p.add_argument('--who', choices=('curator', 'coordinator', 'both'))
     for name, meta in (('--by', 'WHAT'), ('--on', 'LENSES'), ('--grep', 'REGEX'), ('--calls', 'PATTERNS'), ('--session', 'ID'), ('--base', 'DIR'), ('--points', 'FOLDER')):
         p.add_argument(name, metavar=meta)
-    for name in ('--final', '--short', '--state', '--again'):
+    p.add_argument('--hours', type=float, metavar='N')
+    p.add_argument('--meter', nargs='+', metavar='COST')
+    for name in ('--final', '--short', '--state', '--again', '--fit'):
         p.add_argument(name, action='store_true')
     for flags in (('--last',), ('--first',), ('-C', '--around'), ('-A', '--after'), ('-B', '--before'), ('--next',), ('--limit',)):
         p.add_argument(*flags, type=int, metavar='N')
@@ -936,9 +944,11 @@ def main():
         p.error('--sum --by tool, model, context, day or worker')
     os.nice(10)
     here = o.base or os.path.join(BACKUP, 'workbench')
-    if command and not o.what and command not in ('parts', 'stale'):
+    if command and not o.what and command not in ('parts', 'stale', 'week'):
         p.error('--%s needs a TIME, an ID or a FILE' % command.replace('_', '-'))
-    if o.write:
+    if o.week:
+        week.main(sys.modules[__name__], o.hours or 1, o.fit, o.meter or ())
+    elif o.write:
         grow.write(o.what[0])
     elif o.dates:
         with Lock(o.what[0]):

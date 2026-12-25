@@ -111,6 +111,13 @@ One thing is neither a filter nor a view of the conversation, and is stored all 
 - A bare "item 35" is sure if the message, or one of the thirty before it, names its list, or if only the review queue had reached that number. The field `unsure` says why the words do not tell, the field `or` what else it can be. What nothing tells is left out: a rung's letter without its batch, an "item 3" without a list.
 - No line says where an entry went, since that changes later. `workbench.py --named` reads it from the history files when it is asked.
 
+**A sixth, on trial: `screens`,** the usage and context screens of the Claude app that the curator pastes into a message (`screens.py`, whose head lists the fields):
+
+    {"id": "8422ddb3-df3d", "at": [22, 117], "screen": "usage", "offer": 2, "offer_until": "Jan 4", "reset": "at 11:00", "all": 81, "fable": 7}
+
+- A screen has a fixed form, so a script reads it and no reader. 116 weekly screens, 82 of the context, 4 of credits, and 15 times a percent of the weekly limit told in a sentence, up to 25 December. Of the messages with a weekly screen it cannot read two, `fb19ba5e-6d13` and `cce96178-5c6e`: there the numbers of both limits stand together after both headings.
+- `workbench.py --week` rests on it. `week.py` sets each weekly screen beside what all sessions had spent until then, fits what a percent is, and says how much is used now. `week-points.tsv` holds these sums since September.
+
 **Two that readers made,** permanent by the curator's word of 24 December (22:01 UTC):
 
 - **`annotations`:** a line for each message of the curator's and the coordinator's, with its points: the stretches of it, what the speaker does with each, what it goes back to, its subject and topic. `topics.json` beside the parts has the wide topics, each with its narrow ones.

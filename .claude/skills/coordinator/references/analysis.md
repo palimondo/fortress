@@ -12,7 +12,7 @@
 
 ## Measuring
 
-- **The share of his week:** `workbench.py --week` says how much of it is used, how fast and by what. As long as `--help` does not name it, it lies on the branch `wip/week-spend` alone. Without it, tell him tokens written.
+- **The share of his week:** `workbench.py --week` says how much of it is used, how fast and by what. It takes some 15 seconds, and its last two lines are enough.
 - To compare models, weigh their tokens by what they take of the week's limit: `references/delegating.md`, "Which tier runs what". Haiku takes one fortieth of Opus by list price. Fable's weight is from the curator's usage panel (`facts-extract.sh 'history:F-212'`). To check a weight, he reads the panel before and after a stretch of work on one model. How much cached reads take is not known.
 - What a day, a context or a kind of worker spent: `workbench.py --sum`. A worker that runs has no line in it yet, nor in `--workers`, and one that was killed gets it after three hours. `spend.py` counts the transcripts in a folder, also of those that still run (`references/delegating.md`, "Watching a run").
 - The spend of a batch: its own record, `explorations/coordinator/CLIMB-BATCH-<N>.md`, and its post-batch review. How it is split by role and kind of work: `explorations/coordinator/tools/transcript-study/README.md`. Earlier studies: `explorations/coordinator/process-engineering/workbench/STUDIES.md`.
@@ -65,5 +65,6 @@ A time below can be a day, a minute, or `now`. Two of them give a span.
 - `--yes ID`: what a yes of his covered, and what became of each offer.
 - `--context 'WORDS'`: what a worker has to know from the talk on a matter.
 - `--back ID`: how it came to this. `--topic 'WORDS'`, `--unanswered`.
+- `--became ID`, or `--became 'WORDS'`: what became of a thing over all the weeks: who said it again, what took its place, what was not kept, what finished it. A tie between two weeks is right in six of ten cases and half right in most others, so read both messages.
 
 A matter is closed by his word, or by a commit on `origin/main` with the line `Closes: ID.n`, the point's ID as the list prints it. Your own "done" closes nothing, since your word on such things has been wrong.
