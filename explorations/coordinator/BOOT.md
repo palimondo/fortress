@@ -1,55 +1,53 @@
-<!-- The boot note: what is in flight, for the coordinating session after a compaction, a clear, a stop or a lost container; what waits on the curator; and what the session is to do next. Written whole by the coordinator at 11:08 UTC on 2026-12-25, before the compaction that the curator asked for ("I would like to compact you now."). -->
+<!-- The boot note: what is in flight, for the coordinating session after a compaction, a clear, a stop or a lost container; what waits on the curator; and what the session is to do next. Written whole by the coordinator at 13:48 UTC on 2026-12-25, before the compaction that the curator asked for ("Compaction next, then we'll return to the topic we were just discussing."). -->
 
 # Boot note
 
-**State at 11:08 UTC on 2026-12-25** (one hour later his time). `<scratchpad>` is `/tmp/claude-0/s/942566632896/scratchpad`. The log, line by line, from the night on: `<scratchpad>/batch45/checkins.txt`. Its last forty lines say more on each point below.
+**State at 13:48 UTC on 2026-12-25** (one hour later his time). `<scratchpad>` is `/tmp/claude-0/s/942566632896/scratchpad`. The log, line by line: `<scratchpad>/batch45/checkins.txt`, its last forty lines.
 
-The curator is here and reads. He compacts now.
+He is here. After the boot, two things in this order: **launch climb batch 46**, then **read the talk again and go on with him**.
 
-## Climb batch 46, the next run
+## 1. Climb batch 46: his go is given, the launch is the first act
 
-**The probe session's ten finished pieces and nothing else** (his word, about 10:05 and 10:10 UTC: "It should be the very next run", "I believe we can launch"). What the planner had besides moves behind it. **Until they have landed, nothing else that changes code goes on `main`.** His go is still to come: ask for it with the cost, 14 to 15M tokens written, about 5.5 % of a week, 10 to 13 hours, and with the sentence that the landing is all or nothing from the bottom.
+- **His go, 13:45 UTC:** "Yes, launch batch 46." He had heard: 12 to 13M tokens, about 5 % of this week, 10 to 13 hours, the pieces stand on each other, no full test has seen the finished stack, a few rare defects stay open.
+- The planner, agent `a1cc610c1396e73d1`, prepares it since 13:46: both branches merged (`wip/process-46`, `wip/plan-46`), the base built in `/home/user/fortress-base46`, the manifest, the scenarios, the launch commit. It leaves `LAUNCH.md` with the script's path, the args as JSON and what a resume needs, in `explorations/compile-ladder/climb-batch-46/` or in `<scratchpad>/batch46/`. Its last message says that it is ready, or what stopped it.
+- **Before the launch, read `references/batch.md`** (the go, the launch, "While it runs"). Then start the run with the Workflow tool, write its run ID and task ID into this note and into `<scratchpad>/batch46/checkins.txt`, and arm check-ins 45 minutes apart.
+- From the launch to the landing nobody edits the `fortress-repo` skill, and nothing else that changes code goes on `main`. A fault in one piece holds up those above it; only the piece on published facts can drop out alone.
+- The stack: `wip/together-46`, its commits and builds in the planner's report (the log, 13:4x) and in `CLIMB-BATCH-46.md`. The post-batch review also answers the six questions on the rewritten worker skill: `process-engineering/skill-principles/MEASURES.md`.
 
-- The plan: `wip/plan-46`, worktree `/home/user/fortress-plan45b`, `CLIMB-BATCH-46.md`; what it changes in the script and the role files: `wip/process-46`, merged at the launch. Fable: launch with changes (`<scratchpad>/plan46-review/review.md`), all taken; the planner, agent `a1cc610c1396e73d1`, works them in and then builds the four trees that were never built, once the whole gate is through.
-- **At work before the launch,** each kept by his word ("keep all of it running"): the whole gate on all ten in `/home/user/fortress-ten` (agent `a8ace0586427174aa`, since 10:38, result `<scratchpad>/batch46/rehearsal.md`, until about 12:30); a reader of the piece that decides which method runs (`a09194ecc8f50d56e`, branch `wip/46-read-m`, repairs the chain of three methods too); a reader of the piece that decides every cast (`a1d0aa845b6298036`, `wip/46-read-c`). Send the readers' mends and the gate's red lines to the planner: he makes the stack anew.
-- **Settled, not to be asked again:** the five places where our design takes the place of the Sun team's go in (his "Would you like to apply common sense reasoning?"); of two methods that become one, the more specific one as written runs (item 720, decided by the coordinator, told him; he can turn it round); no timing of microGPT before the launch.
-- **Before the launch, in this order:** the second half of the record landing ends; the skill writer's task (below) is through, since nobody edits `fortress-repo` from the launch to the landing; the disk holds 25 GB free (`fortress-base45` and `fortress-ten` go); he sees the principle candidate "the checker's own work on any program of the suites takes under a second" with the go (`batch.md`, "The go"); "Before the launch" in the plan has the rest.
-- The post-batch review answers the six questions on the rewritten worker skill: `process-engineering/skill-principles/MEASURES.md`.
-- The probe session (`session_01DVPMEiwBWTwQy19cfnL7dd`) stays on call for its pieces until they have landed, then it lies dormant (his wish). If it is woken later, it first takes `main` in and loads the skills anew. Its report on the team's unused code is with the record's worker (below).
+## 2. The talk to go on with: what questions decide about the project's memory
 
-## The record
+**His order: "Read relevant part of the conversation from inciting incident after the compaction."** Do it right after the boot, both sides, about 12K tokens, in two calls. What lies between them is another matter, the safety stop and his ticket (https://github.com/anthropics/claude-code/issues/120489):
 
-- **Batch 45's record is on `main`** (`278c92e0f2`, `1395cbcbce`). The second half, orientation, worker skill and pages: `wf_1aa6eea5-f21`, task `w04ojvudh`, script `explorations/coordinator/tools/record-landing/record-landing.js`, args `{"batch": "45", "base": "4b11603bae6703ddac9afdf65a2d5bc0f7fd4105", "landing": "7d41dbca5d9e596a7a82aa564a8fb53e4045c2ca", "late": true}`; until about 12:20.
-- What it still owes: agent `a4811eae0eb10c336`: P-210's narrower words, the review queue (720, 691, 702, 704, 722, 723, its settled part into a history file, the decisions on the unused code), PLAN, three facts. Then `rungs.csv` for batch 45, thirteen rows, if nobody has written them.
-- **Why the record landing takes so long and costs so much,** his question of about 11:05 UTC ("We must be doing something very wrong here"): agent `abc57fd236901980f`, report `process-engineering/record-landing-2026-12-25/REPORT.md`. Its answer goes to him; no landing runs again before he has it.
+    W=/home/user/fortress/.claude/skills/coordinator/scripts/workbench.py
+    python3 $W 2026-12-25T11:33 2026-12-25T12:07 --who both
+    python3 $W 2026-12-25T12:33 2026-12-25T13:43 --who both
 
-## For the skill writer, one task, when the second half of the landing has ended
-
-1. The eight rules that the rewriting lost come back in the new manner, as promised him at 10:20, and most of the bent places: `<scratchpad>/skill-principles/rewrite/lost-rules.md`. Number 1 (a second coordinating session) with his new word on the probe session; its words go to him. Number 11 (a held push) stays a question to him.
-2. `fortress-repo`, `SKILL.md`, "Keep the team's work": P-210's narrower sentence, in the words that he was given (the log, "P-210, AFTER THE LANDING").
-3. `coordinator`, `SKILL.md`, "Your session": the hook `clone-at-arrival.py` in place of `clone-question.sh`, and no `# no-clone:` any more; `sources.md` with it.
-4. No compaction while he reads back. In an account of the context the boot is not named (his rebuke of 11:0x UTC). When the coordinator launches, it says whom it sends and why, a clone or a fresh worker. A check-in stands right at the weekly reset (`stops.md`). `interpreter.md`, "The model program": the line of `mg-compiled.sh` has no `step2`.
-
-## The hooks
-
-- **On trial since 10:03 UTC:** `.claude/hooks/clone-at-arrival.py`; the count and what he is owed: `HELD.md`, 09:35. The judge counts a fresh worker as right wherever one fits better than a clone (told him).
-- **The next ask to him, promised at 10:28:** the first hook to build, by the design of today (`<scratchpad>/studies/hooks/REPORT.md`, branch `wip/hook-design`, worktree `/home/user/fortress-hook-design`): at each compaction a small reader holds the talk since the last cut against the files, and lists what stands only in the talk; the list lies in the new context at the boot. At eight cuts of December nobody had checked it named 29 things, 23 in no file, 12 of which came back later. He asked for this check himself seven times in December. About 3 dollars a week. Tried by hand for this very note: seven of its ten things were worth writing down here. It would also answer his idea of 19 December, a copy that checks the record every few turns. With it, one line of it to him: the reminder to read his words again (`curator-words-reminder.sh`) helped at 23 of 458 times and could go.
-- The trial with pieces of the past beside a text: `<scratchpad>/studies/context-trial/`; 34 remarks for him to mark come last.
+- It began with his "🤯 is another record consolidation due?!" (`767c4f86-a7a9`). My first answer had false premises, my second proposal answered another question, my third repeated a worker's report. **He now wants no proposal.** He looks at the process of asking: "I'm now more interested in checking the process of asking the questions … Don't jump to proposals." And on my list of open questions: "you are applying no filter. Is this question relevant in this context?"
+- What I had answered last: the lack of a filter was mine. He asks the one question that the situation calls for, and its answer decides the next. The one that decides here, by my reading: **when I forgot something, was it missing from what I had in front of me, or did I have it and not use it?** He has not answered to that yet. Nothing has been started on it. `workbench.py --hand ID THING` tells for a past moment whether a thing stood in the context, in the files or only in the talk.
+- What lies ready, private, never for the repository: `<scratchpad>/record-by-marks/what-he-wants.md` (what he wants from the memory, by the annotations, with IDs) and `the-proposal-questioned.md`; `<scratchpad>/consolidation/` (`premises.md`, `readers.md`, `contents.md`, `review.md`); how he questions: `<scratchpad>/studies/way/report.md` and `<scratchpad>/context/WAY.md`. Read them when the talk needs them, `what-he-wants.md` first.
+- Review-queue item 724. The record landing stays as it is: "You're not taking anything out of the lending yet." The analysis of its time and cost: `process-engineering/record-landing-2026-12-25/REPORT.md`.
 
 ## With him, one at a time, not pressed
 
-- What parallel work costs, and why four threads run slower than one: promised him at 10:32 as a message of its own; the material is in `<scratchpad>/studies/agreements/checked.md`, 1.1.
-- The pages: both skills old against new, https://claude.ai/artifact/RxLsTaXcB4PEvBTHFfbWrR and https://claude.ai/artifact/1aRCwcFuXZhycC4cB2F4GL ; how he asks, https://claude.ai/artifact/ESHYAEYp3Zp9yQmmtHbL4m ; where agreements slip, https://claude.ai/artifact/RvjyKCciX3sGyuEKVt1s7W ; mistakes that come back, https://claude.ai/artifact/Rs555e6VKVQ5cxtWiW9inN . Private, as are the studies: nothing of them goes into the repository.
-- May the lenses `across`, `entries`, `screens` and those of the studies (`situations`, `agreements`, `corrections`) become permanent; does a large Opus run outside a batch wait for his go; who releases a held push; review-queue items 703, 705 and 722; the benchmark suite, which is to be designed with him.
+- Four short changes to how we work wait for his yes, exact words in `<scratchpad>/skill-1225/for-his-yes.md`: the second session, how he hears of a launch, the boot left out of an account of the context, a compaction while he reads back. They bind me already where he said them himself: **no account of my context names the boot; he hears of a launch once, in the last text; I say whom I sent, and why, if it is no clone.**
+- The first hook to build, promised at 10:28: a small reader at each compaction that lists what stands only in the talk (`<scratchpad>/studies/hooks/REPORT.md`). It touches the matter of section 2, so it comes after that.
+- What parallel work costs, and why four threads run slower than one, promised at 10:32: `<scratchpad>/studies/agreements/checked.md`, 1.1.
+- Whether his reading of the page on both skills old against new settles the older changes 78 to 387 on the page of `fortress-repo` changes. The lenses permanent or not. A large Opus run outside a batch. A held push. Items 703, 705, 722. The benchmark suite, designed with him.
+- Agreed today: eight unused pieces of the team's go in a later batch, by a study first (P-210). The checker's own work under a second (P-212; the general form is mine, he did not object).
+- What a safety check stopped is not run again, on no model (told him, against his order).
+
+## The hooks
+
+`clone-at-arrival.py` on trial since 10:03 UTC. It gives the clone's prompt again since `e1260eda92`: that sentence and no more. The count is owed after about five contexts and 150 messages (`HELD.md`, 09:35).
 
 ## Owed by the coordinator, after batch 46
 
-The orientation part is 24.2K characters against a budget of 12K: a run in its consolidate mode. `wip/study-scripts` (`4549c7f066`) and `wip/context-trial` to `main` (the first conflicts in `annotate/README.md`). The rewritten skills' test, rounds 2 and 3, with new paths (`<scratchpad>/skill-principles/round-1.md`). The skeptic's guard against new places that decide a value's representation, before the unboxing. The sources check on the pattern parameters. 114 ledger rows that hold good news can close. The other 181 matters of the lens `across`, when somebody needs them.
+The orientation part, 24.2K characters against 12K. `wip/study-scripts` (`4549c7f066`) and `wip/context-trial` to `main`. The rewritten skills' test, rounds 2 and 3. The skeptic's guard against new places that decide a value's representation. The sources check on the pattern parameters. 114 ledger rows that hold good news. The page of skill drafts brought in line with today's changes of the coordinator skill (`e3ddbf0aab`, `928babf178`). `workbench.py --named Q-N` looks for settled items in `review-queue.md`, and they are in `review-queue-history.md`. An effort in the `OPUS` line of the landing's and the orientation's scripts, which take over a lowered session.
 
 ## Session
 
-- Model Opus 5.6. Check-ins armed: 11:30, 12:15, 13:00 UTC; arm new ones 45 minutes apart. The machine started at 09:20 UTC; the next stop of the process perhaps about 22:00.
-- The week by our estimate: 4.2 % in the first hour after the reset of 10:00 UTC. **His word on my own reading: a clone or a worker reads what lies behind a report; I take its last message.**
-- Other pages: skill drafts, version 87, https://claude.ai/artifact/9tX3rwtAgYHgbu8XZQtNhr ; `fortress-repo` changes https://claude.ai/artifact/Jo2YVmkhWec3rTqnqZhB9P ; revival https://claude.ai/artifact/8Gg1f2ZRXg462qmhcwx1T5 ; the checker https://claude.ai/artifact/SrDZcecKRy7KbCaQiQCRUm .
+- Model Opus 5.6. Check-in armed: 14:30 UTC. The machine started at 09:20 UTC; the next stop of the process perhaps about 22:00. The week: 8 % used at 13:45 by his page.
 - Push, in a Bash call of its own: `git push --atomic origin main main:claude/worker-brief-fable-vnnuv8 main:blinded-fable`. Footer: `Co-Authored-By: Claude <noreply@anthropic.com>` and the session line, no model name.
+- The probe session (`session_01DVPMEiwBWTwQy19cfnL7dd`) stays on call until its pieces have landed, then it lies dormant.
+- Pages: both skills old against new, https://claude.ai/artifact/RxLsTaXcB4PEvBTHFfbWrR and https://claude.ai/artifact/1aRCwcFuXZhycC4cB2F4GL ; how he asks, https://claude.ai/artifact/ESHYAEYp3Zp9yQmmtHbL4m ; where agreements slip, https://claude.ai/artifact/RvjyKCciX3sGyuEKVt1s7W ; mistakes that come back, https://claude.ai/artifact/Rs555e6VKVQ5cxtWiW9inN ; skill drafts, https://claude.ai/artifact/9tX3rwtAgYHgbu8XZQtNhr ; `fortress-repo` changes, https://claude.ai/artifact/Jo2YVmkhWec3rTqnqZhB9P ; revival, https://claude.ai/artifact/8Gg1f2ZRXg462qmhcwx1T5 ; the checker, https://claude.ai/artifact/SrDZcecKRy7KbCaQiQCRUm .
 - Worktrees that go only at his word: `fortress-cacheprobe`, `fortress-checkerprobe`, `fortress-sizeprobe`, `fortress-wordprobe`; also left alone: `fortress-geq`, `fortress-harvest`.
