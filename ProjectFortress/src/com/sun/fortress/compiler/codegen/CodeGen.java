@@ -5032,7 +5032,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 memberValue(among, takers, sargs).pushClosure(mv);
                 return;
             }
-            if (members.isEmpty() || open) continue;
+            /* The declaration taken can stand among those of another number of arguments. */
+            if (taken != null || members.isEmpty() || open) continue;
             Entry function = memberValue(among, members, sargs);
             if (function == null)
                 throw sayWhat(x, "Can't compile this reference to an overloaded function yet: no parameter of an arrow type receives it, " +
