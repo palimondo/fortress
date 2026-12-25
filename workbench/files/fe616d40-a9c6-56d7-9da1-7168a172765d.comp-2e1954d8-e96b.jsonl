@@ -51,3 +51,5 @@
 {"id": "8c3f49ab-07c6", "file": "explorations/coordinator/CLIMB-BATCH-45.md", "tree": "fortress-plan45b", "how": "read", "part": "50-102"}
 {"id": "8c3f49ab-07c6", "file": "explorations/coordinator/review-queue.md", "version": "accaf753e665", "how": "read", "part": "40-66 158-171, filtered", "entries": ["Q-717", "Q-718"], "entries_cut": ["Q-652", "Q-656", "Q-658", "Q-660", "Q-677", "Q-678", "Q-679", "Q-681", "Q-682", "Q-683", "Q-684", "Q-700"]}
 {"id": "936707ca-c7ba", "file": "explorations/coordinator/curator-profile/PROFILE.md", "version": "0d6cfad3fd25", "how": "read", "part": "1-9500 bytes"}
+{"id": "895e2897-c489", "file": "explorations/coordinator/INDEX.md", "version": "fa980989b248", "how": "searched", "part": "740-740, filtered", "words": "process-engineering/text-spirals"}
+{"id": "e3222e09-c3ab", "file": "explorations/coordinator/process-engineering/full-context-2026-12-25/REPORT.md", "how": "read", "part": "1-5, filtered"}

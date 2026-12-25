@@ -1,0 +1,22 @@
+{"lens":"glosses","of":"bdff267d-67dc-5bb9-b970-8c3dfaa634b6","part":"comp-cd644635-7413","on":{"conversation":"13033b679d05"},"by":"marks: the middle reader at medium, instruction.py@4147e9cf10; extras: the small reader at medium, instruction.py@4147e9cf10; claims: the small reader at medium, instruction.py@4147e9cf10; again: the middle reader at medium, instruction.py@4147e9cf10; topics: marker.py, topics of all subjects","made":"2026-12-25T00:27Z"}
+{"id":"7514a7da-d17a","glosses":{"1":"The coordinator is starting to execute the rebuild plan."}}
+{"id":"1e90052e-06f5","glosses":{"1":"The clean worktree and the clean-ladder branch are set up.","2":"The coordinator is doing step E1: the kickoff README with the deferred-clause edit, plus hero SVGs."}}
+{"id":"dd4c7b20-b4bd","glosses":{"1":"The curator wants the rebuild plan executed to produce the clean-ladder branch.","2":"The curator wants a message posted at each major rung, to follow progress on a phone.","3":"The curator wants the execution continued."}}
+{"id":"cfb007df-f82e","glosses":{"1":"Step E1, the kickoff README and hero SVGs, is committed.","2":"The coordinator is cherry-picking the fortify.sty macros as step E2."}}
+{"id":"7fea77b7-710c","glosses":{"1":"Step E3 is committed.","2":"The coordinator is cherry-picking the spec fixes as step E4."}}
+{"id":"b3036c5f-9218","glosses":{"1":"Step E4, the spec fixes, is committed.","2":"The coordinator is committing authorship.md as step E5."}}
+{"id":"6af7d2cf-9ad6","glosses":{"1":"The coordinator is committing the four verified experiment programs as step E6."}}
+{"id":"e2c0ba55-d491","glosses":{"1":"The exhibit block of steps E1 to E6 is complete.","2":"The coordinator is pushing the clean-ladder branch."}}
+{"id":"874b9992-883d","glosses":{"1":"The coordinator is ticking the exhibit block checklist on the working branch."}}
+{"id":"fbcab904-674f","glosses":{"1":"The checklist tick is pushed and main is fast-forwarded.","2":"The coordinator is launching a worker for step B1."}}
+{"id":"2713bf35-5bc8","glosses":{"1":"The exhibit block's six commits are pushed to origin/clean-ladder.","2":"The coordinator will verify the B1 worker's result when it reports.","3":"The coordinator will launch step B2 after B1."}}
+{"id":"7d800bca-c57f","glosses":{"1":"The coordinator admits its pre-flight ant clean deleted the tracked generated nodes tree.","2":"The deleted nodes tree is restored and the working tree is clean.","3":"The B1 worker was relaunched after the interrupt killed the first launch.","4":"The coordinator will drive steps B2 to B8 serially through workers.","5":"The coordinator will drive ladder rungs R1 to R8 serially through workers.","6":"The coordinator will send a phone notification at each gated milestone, through final C1.","7":"The coordinator will notify the curator's phone immediately on any stop condition."}}
+{"id":"f24430b0-a40d","glosses":{"1":"Step B1 is committed, verified and ticked.","2":"The coordinator is launching a worker for step B2."}}
+{"id":"2f016424-c6e9","glosses":{"1":"The coordinator will verify B2 when its worker reports and continue the sequence."}}
+{"id":"02367c33-f3a9","glosses":{"1":"Step B2 is landed and verified.","2":"The coordinator is launching step B3, reviving the 2012 build on JDK 8."}}
+{"id":"95ebc976-6208","glosses":{"1":"The coordinator will verify B3 and notify the curator's phone when it reports.","2":"The coordinator will launch step B4 when the B3 worker reports."}}
+{"id":"139f2f21-c5b2","glosses":{"1":"Step B3, the JDK 8 revival, passes its gate.","2":"The coordinator will add the missing global.map line to .gitignore.","3":"The coordinator will flag the fifth generated file to the B4 worker.","4":"The coordinator is sending the B3 milestone notification."}}
+{"id":"80bd0c49-fc42","glosses":{"1":"The global.map ignore fixup is pushed.","2":"The coordinator is launching step B4: committing generated sources with a double-regeneration proof."}}
+{"id":"0ca60a6f-d5d6","glosses":{"1":"The B3 milestone notification was sent to the curator's phone.","2":"The B4 worker's brief names the fifth generated file, Operators.java.","3":"The coordinator will report on B4 in roughly 20 minutes."}}
+{"id":"75b6f786-c595","glosses":{"1":"B4's regeneration appears byte-identical, inferred from the worker moving on to testFast."}}
+{"id":"4054ddb5-b112","glosses":{"1":"The curator wants workers to push clean-ladder too, so steps can be monitored and verified externally.","2":"The curator sees only the initial README commit publicly."}}
