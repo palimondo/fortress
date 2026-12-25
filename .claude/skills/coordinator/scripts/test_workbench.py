@@ -653,7 +653,7 @@ def real(base):
         m = re.match(r'  workbench\.py(.*?)(?: {4,}.*)?$', line)
         words = shlex.split(m.group(1).replace(' [PART...]', '').replace('[', '').replace(']', '')) if m else None
         if m and not {'--check', '--put', '--write'} & set(words):
-            more = [] if {'--raw', '--brief', '--inside', '--file-at'} & set(words) else ['--base', base]
+            more = [] if {'--raw', '--brief', '--inside', '--file-at', '--week'} & set(words) else ['--base', base]
             got = subprocess.run([sys.executable, HERE + '/workbench.py'] + words + more, capture_output=True, text=True)
             check('the example "workbench.py%s"' % m.group(1), (got.returncode, bool(got.stdout), 'Traceback' in got.stderr), (0, True, False))
     span = [r for r in w.between(w.load('2026-10-28T05:56', '2026-11-16T13:36', base=base), '2026-10-28T05:56', '2026-11-16T13:36') if r['kind'] == 'curator' and r['via'] != 'page']
