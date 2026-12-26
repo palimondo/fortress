@@ -2772,4 +2772,11 @@ The writer's first task of that day. The words are the skill writer's, and the c
 - `records.md`, "Timings and citations": a design that shows a small difference. `explorations/reviews/batch-46-review.md`, section 5; P-206. That other work can only add to a step is the skill writer's reason.
 - `gate.md`, "The suite on the compiled path": nobody declares that a program leaves the list. Commit `f65be402a1`; `suite-compiled/README.md`, "The step"; the headers of `run.sh` and `judge.py`. The 60 s of a run: `run.sh`.
 - `compiler.md`, "Before an edit": the type of a new node, F-665, `compiler/TreeCheck.java`; a new step of the check, F-42, `compiler/StaticChecker.java`. "What the code generator does": `CodeGen.compile`, F-640, `codegen/Wanted.java`; the second place of a member's spelling, `LinkCheck.stamped`, `CodeGenClassWriter.visitCGMethod`, rung R's rule in `climb-batch-46/RECORD.md`. "The runtime": F-670, `RunTimeAloneJUTest`.
-- `compiler.md`, "The checker's time": the target. P-212. What the reader does with it: the coordinator.
+- `compiler.md`, "The checker's time": the target. P-212.
+
+The cold read of these changes, 2026-12-26, its fourteen flags upheld by the coordinator, who decided 1 to 5, 7 and 12:
+
+- `tests-writing.md`, "Where a test goes, and how it passes": the family is looked for in the folders of the path that the case asks. A case that runs only under walk is a defect of the compiled path. P-209; P-59 for the one difference. Only the file that takes the case is renamed. "A test of the team's that turns red": the reason for a program that a change made fail on purpose, moved from `gate.md`.
+- `gate.md`, "The suite on the compiled path": what happens to a listed program, in one order, and LEAVES among the lines that are not red. `suite-compiled/judge.py`, its header and `main`.
+- `records.md`: the measurement begins with its case, and its story and the benchmark suite are cut. The changed build stands once, in "Say how far a fact reaches". A wrong entry is named in the "For FACTS" item.
+- `compiler.md`: which nodes get a type, by the stages of `TreeCheck`; what `Wanted.ANY` is, by `Wanted.java`; the target claims no more than P-212.

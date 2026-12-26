@@ -56,16 +56,16 @@ Run these steps from the tree's root, with each command that takes more than a m
 
 Step 7 runs, on the compiled path, the programs of the interpreter's suite (`ProjectFortress/tests/`) that pass there, each against the one library if it passes with it, else against the compiler's prelude. Its list, `explorations/compile-ladder/gate/suite-compiled.tsv`, names them; `explorations/coordinator/tools/suite-compiled/README.md` gives its form. A program passes by its own checks, as the harness judges a test without the `XXX` prefix (`tests-writing.md`, "Where a test goes, and how it passes"). A program whose `.test` file has `load_` keys passes if the compile refuses it and the compile's output meets every such key.
 
-The step also tries, under both libraries, each unlisted program of `ProjectFortress/tests/` whose `.fss` or `.test` file changed since the base. A tried program that passes joins the list; one that fails is only counted. A listed program leaves the list if its `.fss` file is gone, or if it fails. But one that met a time limit, or has no result, has shown nothing about itself. It stays on the list, and its line is red all the same. The limits are 120 s for the compile and 60 s for the run. A renamed program is judged under its new name. If it then fails, it leaves the list with a line LEAVES, which is not red.
+The step also tries, under both libraries, each unlisted program of `ProjectFortress/tests/` whose `.fss` or `.test` file changed since the base. A tried program that passes joins the list; one that fails is only counted. A listed program that fails gets a red line and leaves the list. One that met a time limit, or has no result, gets a red line and stays, because it has shown nothing about itself. One whose `.fss` file is gone leaves the list. A renamed one is judged under its new name (LEAVES, below).
 
-Run it from the tree's root, detached, with its log in `tmp/gate/suite-compiled.txt`. It takes about 15 minutes. For each library, one JVM compiles all the programs into one caches folder, one after another, with 120 s for each. Then the programs run out of that folder two at a time, each in a JVM of its own. A program whose compile gives something else in that folder than alone shows a defect of the compiler, to be recorded, and its FAIL line stays red. `<base>` is your base:
+Run it from the tree's root, detached, with its log in `tmp/gate/suite-compiled.txt`. It takes about 15 minutes. For each library, one JVM compiles all the programs into one caches folder, one after another, with 120 s for each. Then the programs run out of that folder two at a time, each in a JVM of its own, with 60 s for each. A program whose compile gives something else in that folder than alone shows a defect of the compiler, to be recorded, and its FAIL line stays red. `<base>` is your base:
 
     explorations/coordinator/tools/suite-compiled/run.sh explorations/compile-ladder/gate/suite-compiled.tsv \
         <base> tmp/gate/suite-compiled tmp/gate/out/suite-compiled
 
 Append each line of the log, except `EXIT=`, to the summary, with `# suite-compiled ` before it. These are red:
 
-- FAIL: a listed program that failed. If a change made it fail on purpose, the report of that change says why. Whoever judges the gate reads it there, and may clear the line;
+- FAIL: a listed program that failed. The line stays red in the summary, also if a report says that the program was made to fail on purpose;
 - MISSING: a listed or a tried program with no verdict;
 - a line that begins `ONE-LIBRARY-`: the step had no sound copy of the one library;
 - NOT-STARTED or COMPILER-JVM-FAILED: the step could not compile a library's programs, or not all of them;
@@ -75,6 +75,7 @@ These are not red by themselves:
 
 - COMPILES: the number and the time of a library's compiles;
 - SLOW: a compile that took more than half of its 120 s;
+- LEAVES: a renamed program that failed, and leaves the list. A rename is most often the promotion of an `XXX` walk test, whose repair the compiled path can still lack;
 - JVM-ENDED: the compiler's JVM ended at that program, as it does when a compile reaches its 120 s. A listed program then has its own FAIL or MISSING line. A new JVM compiles the rest.
 
 MISSING means that there is no verdict yet. If the reason given is that the system killed the program for memory, get the verdict when all else has ended: run the program again, and put what comes out in the place of the MISSING line in the summary.

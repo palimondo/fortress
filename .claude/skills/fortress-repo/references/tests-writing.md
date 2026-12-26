@@ -50,18 +50,18 @@ A test goes into a folder that the suites run, because only there it is asked ag
 
 **A new case goes into the file where its like already are** (P-203). There one sees what is tested and what is missing. Where each case has a file of its own, nobody sees that, and the same case is written twice. So when you have your assertion and are about to name a file, look for its family:
 
-- Search the test folders for the construct, the operator or the function: `git grep -l -F 'asif' -- 'ProjectFortress/*tests/*.fss'`.
+- Search for the construct, the operator or the function in the test folders of the path that your case is to ask. For walk, that is `git grep -l -F 'asif' -- ProjectFortress/tests`. For the compiled path, name the compiled test folders in its place, as `ProjectFortress/compiler_tests ProjectFortress/one_library_tests`.
 - Look at the tests that the facts and the ledger rows on the subject name (`records.md`, "Reading the record").
 
-Add your case to that file. If a file holds the case already, do not write it again. Make a new file only if no file holds tests of this kind, and name it for the family, not for your case.
+Add your case to that file. If a file asks that path the same thing already, do not write it again. Make a new file only if no file holds tests of this kind, and name it for the family, not for your case.
 
 Not every case can join its family's file:
 
-- Walk stops at its first refusal at load, and a run stops at the first exception that nothing catches. So a program holds one such case. The checker goes on after an error, so one compiled test can hold several refusals, if its key names each.
+- Walk stops at its first refusal at load, and a run stops at the first exception that nothing catches. So a program holds one such case. The checker goes on after an error, so one compiled test can hold several refusals, if its keys check for each message.
 - A case that fails today would turn a plain test red. It goes into an `XXX` test, which holds one defect alone: with two, the repair of one would not turn it red.
-- The gate's step 7 (`gate.md`) also runs the walk tests of its list on the compiled path, each as a whole, and tries each new or changed file of `tests/` there. So a case that runs only under walk turns a listed test red. Put it into a file that is not on the list, and say in your report that nothing asks the compiled path.
+- Step 7 of the gate runs the walk tests of its list on the compiled path too, each as a whole (`gate.md`, "The suite on the compiled path"). So a case that runs only under walk turns a listed test red. Put it into a file that is not on that list. The case shows a defect of the compiled path, and is recorded as one ("How a defect is recorded"), but for the one difference that the curator accepts (`SKILL.md`, "How a program runs").
 
-If a file's name does not tell its family, rename the file with `git mv`. `git grep -l -w OLDNAME` finds what else holds the name: the `component` line, the `tests=` key of a `.test` file, a script that lists tests, a ledger row, an entry of FACTS. Change it wherever the text says how things are now, and name in your report the places that your brief does not let you write. A finished report keeps the old name. The list of step 7 follows by itself at the next gate.
+If the name of the file that takes your case does not tell its family, rename that file with `git mv`. `git grep -l -w OLDNAME` finds what else holds the name: the `component` line, the `tests=` key of a `.test` file, a script that lists tests, a ledger row, an entry of FACTS. Change it wherever the text says how things are now, and name in your report the places that your brief does not let you write. A finished report keeps the old name. The list of step 7 follows by itself at the next gate.
 
 ### Interpreter tests (walk)
 
@@ -197,6 +197,8 @@ A run-time pair keeps its three files, renamed without `XXX`. For example, `comp
 ## A test of the team's that turns red
 
 **A test of the team's goes on asking what the team wanted to know.** If your change turns one red, your change and their intent differ, so find out first which is right. The line may have to be written differently, where the language is stricter now. What it checks stays: the same value, and every assertion. Your report shows each such line before and after, or nobody notices that a check has grown weaker.
+
+If your change makes a program of step 7's list fail on purpose, your report says why. The gate shows the program red, and whoever judges the gate looks for the reason there.
 
 ## What runs in parallel
 
