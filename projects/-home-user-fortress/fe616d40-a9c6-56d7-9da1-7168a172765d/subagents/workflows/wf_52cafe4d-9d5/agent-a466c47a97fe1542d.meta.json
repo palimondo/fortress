@@ -1,0 +1,1 @@
+{"agentType":"workflow-subagent","isBuiltIn":true,"description":"cold-read","workflowPhase":"Read","parentAgentId":"a1d5f99e985868c46","spawnDepth":2,"requestShape":"foreground","requestNonInteractive":true,"model":"opus","pickedEffortModel":"claude-opus-5-6","inWorkflowRun":true}
