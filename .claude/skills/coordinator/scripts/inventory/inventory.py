@@ -91,7 +91,8 @@ def talk(a, b):
     out = []
     for r in W.between(W.load(a, b), a, b):
         if r['kind'] in ('curator', 'coordinator'):
-            out.append((r['ts'][:19], '[%s, %s, %s]\n%s' % (r['id'], r['ts'][5:16].replace('T', ' '), r['kind'], r['text'])))
+            who = r['kind'] + (', folded away' if r['kind'] == 'coordinator' and not r.get('final') else '')         # a text between two calls
+            out.append((r['ts'][:19], '[%s, %s, %s]\n%s' % (r['id'], r['ts'][5:16].replace('T', ' '), who, r['text'])))
         elif r['kind'] == 'call' and r['tool'] in ('Agent', 'Workflow', 'SendMessage', 'send_later'):
             out.append((r['ts'][:19], '[%s: %s]' % (r['tool'], r['text'][:140])))
     for ts, id, name, said in reports(a, b if b != 'now' else now()):

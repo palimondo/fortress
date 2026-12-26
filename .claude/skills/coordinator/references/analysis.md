@@ -56,6 +56,11 @@ A time below can be a day, a minute, or `now`. Two of them give a span.
 
 **"Nothing is owed" has to be looked up, and the look has a blind spot.** Readers have marked the whole talk, so a script lists what was asked, promised and agreed. It finds what was said and never came to its home, the review queue or PLAN. The newest stretch, some 38,000 characters while the marking runs, is not marked yet. Each answer ends by naming it, with the command that prints it. Read it, and only then speak.
 
+Two tools look, and each sees what the other does not:
+
+- The inventory, for the newest stretch: the talk and the workers' reports since the last inventory, held against what changed in the files. The hooks take it. In between, for example after a night of reports, take it by hand: `python3 /home/user/fortress/.claude/skills/coordinator/scripts/inventory/inventory.py --now`. The next one begins where this one ends. `--from 2026-12-25T22:53 --to 2026-12-26T08:29` looks at a past stretch, and does not move that point.
+- `marks.py --owed`, for the marked talk of all months: before you say that nothing is owed, and for what became of an older thing.
+
 **matter**
 : Points of the talk that belong together, from when a thing comes up until it is settled. A point is one stretch of a message, such as an ask or a promise, and has the message's ID with a number: `c2622ea3-8415.2`.
 
