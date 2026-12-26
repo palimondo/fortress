@@ -1001,7 +1001,7 @@ The curator, 2026-12-26, 08:29 UTC (`9c46904f-df00`): "We need a name for this a
 - `scripts/inventory/reader.md`: a question that is the curator's to decide counts as a question, as the reader of the night of 25 December took it already; the batch's log as the one exception stands beside "Nothing else is a home". The skill writer's.
 - `scripts/inventory/reader.md`, a trouble that was set aside in a message to the curator: proposed by the skill writer, settled by the coordinator, who bound it to such a message, since the curator can object to what they see. "Unless the curator objected" is the skill writer's.
 
-## A worry in a brief, and a rule that nobody gave, 2026-12-26
+## The project is public, 2026-12-26
 
-- `references/delegating.md`, "When you write the brief", the first paragraph, its end: a worry about the material. The curator, 2026-12-25, 22:02 UTC: "There is nothing in that file. And you raising that worry was 90% sure that is what triggered the auto refusal." Two launches within ten hours were refused, by the coordinator's account. That what is there is named plainly, so that it can be weighed: the coordinator's task.
+- `SKILL.md`, the opening, and `CLAUDE.md`, the first paragraph: the project is agentic coding research done fully in public. The curator, 2026-12-26, 08:37 UTC: "This project is agentic coding research done fully in public. All session transcripts are backed up on my public git."; 08:45 UTC: "Reinforce your knowledge about the nature of this project. Everything is public."
 - `references/record.md`, "Reading and writing", the last item: the sentence on health, home and family is struck. The coordinator had made it up in the rewriting of 2026-12-25, and by its account it never came up in the record. The curator, 2026-12-26, 08:37 UTC: "This project is agentic coding research done fully in public. All session transcripts are backed up on my public git."
