@@ -12,13 +12,11 @@
 
 ## 1. What runs over the compaction
 
-Climb batch 46 and its record landing are through (`a390230655`, `8411f7cbce`; the review: `reviews/batch-46-review.md`). The next batch is not planned; it waits for his go. Three agents run, and their reports come to me; `SendMessage` with the ID wakes one that is silent.
+Climb batch 46 and its record landing are through (`a390230655`, `8411f7cbce`; the review: `reviews/batch-46-review.md`). The next batch is not planned; it waits for his go. One agent still runs, and its report comes to me; `SendMessage` with the ID wakes it if it is silent.
 
 - **The study on committing and pushing,** his order of 08:29 UTC: "we'll go through whole annotated conversation to bring in all evidence where we discussed committing and pushing. [...] better to bulldoze through this once and for all." A fresh Opus worker, `a7cf6aed591f7152b`, which was told neither view. Report: `process-engineering/commit-and-push-2026-12-26/REPORT.md`. **He gets the evidence first and its conclusion after that, and I defend no version of mine:** within twelve hours I gave him three accounts of where the rule on pushing during a gather comes from. Then what goes against his words goes out of the skills.
-- **The inventory,** his order of 08:29: a name, the practice in the coordinator skill, and a hook that fires after a compaction and at his first message after a long break. A clone, `a1d5f99e985868c46`. The name is his own word. The first one was taken by hand (`<old>/inventory/`), and what it found without a place stands in `HELD.md`, 2026-12-26. **What a message of mine names as a trouble has its place in the ledger, PLAN, the queue or the held list before the message goes out, and the message names it;** this note is no such place.
+- **The inventory** is built (`ed3430569a`): `.claude/skills/coordinator/scripts/inventory/`, step 11 of the boot, a paragraph of the skill. It fires after a compaction and at his first message after three hours. If no list comes, run `inventory.py --log` there. **What a message of mine names as a trouble has its home before the message goes out, and the message names it.**
 - **Fable has checked the later changes** (`<old>/fable3/REPORT-check-3.md`): they do what he ordered, and the one thing to mend is mended (`30a91456d7`, `6af0803ae6`; the published page of the changes gets it at its next update): a promoted `XXX` test that fails in the gate's step 7 becomes a red line for the judge, by his word of 23 December.
-
-**The inventory's hook is on `main`** (`75e1775cbf`) and fires for the first time at this compaction. What it lists gets its home before I write to him about anything else.
 
 **His word on what is public,** 26 December, about 08:37 UTC: "Please file the reports. This project is agentic coding research done fully in public. All session transcripts are backed up on my public git." So a report that quotes him goes into the evidence of its study like any other, and waits for no yes. The night's four are filed (evidence 20 to 23 of the question walkthrough). The earlier studies that lie in `<old>/studies/` for the old reason follow (`HELD.md`, 2026-12-26).
 
