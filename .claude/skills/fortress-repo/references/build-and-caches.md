@@ -21,7 +21,7 @@
 
 **A wrong result out of the caches is a finding.** Some messages advise you to clear the caches, and that is the habit too. But an entry says what it was made from, and a compile, a link and walk use it only if that still holds. If one of them uses an old entry all the same, the fault is in the caches or in the compiler, and an emptied folder only hides it. So write down first what shows it. Then take the step that this part gives for the symptom, `link` or the library order. It makes what is missing, and the folder stays as it is for whoever looks for the cause.
 
-`fortress run` is different. It compares nothing. A compile or link that fails, of a library component or of a program, leaves the last good code in place, and runs use that with no warning. So an old result there mostly means a compile that was left out, or that failed.
+`fortress run` is different. It reads no source. It compares the program's jars, the library's too, only with each other. If they were made by different builds, or saw different texts of an api, for example, it refuses the program (F-673). But a compile or link that fails, of a library component or of a program, leaves the last good code in place, and a run uses that with no warning where it still fits. So an old result there mostly means a compile that was left out, or that failed.
 
 ## Setting up each call
 
@@ -73,7 +73,6 @@ Walk needs only the build: after an edit of Java, Scala or a parser grammar, run
 - For runs with `FORTRESS_LIBRARY=one`, `library-build.sh` stands in for the library order in every row ("The library order").
 - If you edited the body of a coercion from a numeral in a library component, also compile again each program that holds such a numeral.
 - `ant compileAll` removes the classes of a source that is gone, and compiles again each source that used one. It refuses Java and Scala code that still uses a deleted class, except code that used only a constant of it, whose value javac has copied (F-623).
-- `fortress run` could join jars of two builds. For this reason, a build with a changed implementation empties the caches ("Building").
 
 ## The caches
 
@@ -82,7 +81,6 @@ All the caches are gitignored. A caches folder also holds:
 - `environment_cache/`: another cache of walk's.
 - `nativewrapper_cache/`: the wrappers for the Java classes that an api imports with `import java`.
 - `global.map`: the linker's saved state, an empty map in practice. If it is missing, the linker writes an empty one, also in a private caches folder.
-- `implementation.stamp`: the stamp of the build that the caches belong to ("Building", below).
 
 These runs use private caches folders, and need neither the library order nor warm caches: `harness-one.sh`, the gate's step 7 (`gate.md`), both ant suites, and the old code (`worktrees.md`). The tree's own, `default_repository/caches`, is read and written by `fortress compile`, `link`, `run` and `junit` (and so `junit.sh`), by `ant testOnly`, and by a direct walk run.
 
@@ -94,7 +92,7 @@ To run a program of your own, `bin/fortress link <path>/P.fss` and then `bin/for
 
 With `FORTRESS_LIBRARY=one`, a program runs only if its caches folder holds the one library's jars, so run `library-build.sh` first (below). `link` then compiles what P needs beyond the one library's fourteen components, such as `System`.
 
-Compiled tests need the library order instead of `link`, since `link` compiles CompilerSystem only for a program that imports it. They need it in a tree whose caches are empty, as after a build that printed `Caches <tree>/default_repository/caches started again, empty`, and after the edits that the table above gives.
+Compiled tests need the library order instead of `link`, since `link` compiles CompilerSystem only for a program that imports it. They need it in a tree whose caches are empty or hold only another build's library, and after the edits that the table above gives.
 
 To make both libraries in the tree's own caches, run `explorations/coordinator/tools/library-build.sh`. It takes about 4 minutes from empty caches, and names a missing jar. For the prelude alone, run the library order, about 100 to 110 s after `ant compileAll`. Run either detached (`session.md`, "Long commands"):
 
@@ -121,17 +119,18 @@ Run `ant compileAll` from the tree's root. It is the only build: `ProjectFortres
 
 - It makes the parser and the syntax tree again only if their sources changed.
 - javac compiles only the changed Java files and the files that depend on them. scalac runs only if its inputs changed, and then compiles every Scala file.
-- It decides by a stamp whether it deletes the caches. `ProjectFortress/build/implementation.stamp` is a hash of the built implementation, and each caches folder holds the stamp of the build that filled it. At its end, the build keeps `default_repository/caches` and `default_repository/caches-one`, each if its stamp equals the new one, and empties it if not. It does not empty a private caches folder: after a build, `link` your program again there. It prints `Caches <folder> kept` or `Caches <folder> started again, empty`. The comment "The caches and the implementation" in `build.xml` gives the rule.
-- `ant cleanCache` deletes both folders, whatever their stamp.
+- It empties no caches folder, so a folder can hold the code of several builds. `ProjectFortress/build/implementation.stamp` is a hash of the built implementation, and it counts in each entry's name. After a build that changed the implementation, a compile, a link and walk therefore make each entry anew when they need it, and `fortress run` refuses the older code (F-100). This holds in a private caches folder too. That a library jar lies in a folder does not show that it is this build's.
+- `library-build.sh` takes the names of another build's programs out of `bytecode_cache/`. A run of such a program prints "Could not load P" until you `link` it again.
+- `ant cleanCache` deletes `default_repository/caches` and `default_repository/caches-one`.
 - With nothing changed, it takes about 4 s. After an edit, it takes about 25 to 60 s on an idle machine, scalac about 19 s of it, and about 50 to 80 s on a new or cleaned tree. While other agents build, it takes up to about 140 s.
 - After a Java or Scala edit, allow 2 to 3 minutes before a compiled run: the build, and then the library again.
 - After a failed build and the repair of the error, the same command goes on.
 
 ## Symptoms of a skipped step
 
-If you skip the step after an edit of a body, the run uses the old code and gives no warning. After an edit of an api, it stops with `NoSuchMethodError` or `NoClassDefFoundError` on a library member. Examples: `fortress.CompilerBuiltin.println`, `coerce✎ZZ` (the `✎` is part of the name), `fortress/CompilerLibrary$GeneratorZZ32`. Either the program was compiled against an older form of the api, or the run found no library jar. Without the jar, it uses the bootstrap stubs: old class files of the compiler's library that the build compiles from `ProjectFortress/src/fortress/` into `ProjectFortress/build/fortress/`.
+If you skip the step after an edit of a body, the run uses the old code and gives no warning. After an edit of an api or of the implementation, or without a library jar, it stops before the program's first statement: 'The parts of P do not fit together, so it is not run.' The message names what does not fit.
 
-If you see either, `link` the program. For compiled tests, run the library order. Neither needs an emptied folder.
+If you see either, `link` the program. For compiled tests, run the library order. Neither needs an emptied folder. A program that is refused right after its link shows a defect.
 
 Two messages look like a skipped step, but usually show a defect:
 

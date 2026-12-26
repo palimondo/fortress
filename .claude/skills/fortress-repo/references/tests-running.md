@@ -24,7 +24,7 @@ The newest summary of a landed gate has the exact counts and times. This prints 
 
 The two suites work in the same way:
 
-- Each suite runs `ant compileAll` first, as every `ant` test target does, so it never tests stale classes. After an edit of Java or Scala, that build empties `default_repository/caches` (`build-and-caches.md`, "Building"). Each analyses or compiles the Fortress code that it tests, in private caches.
+- Each suite runs `ant compileAll` first, as every `ant` test target does, so it never tests stale classes. After an edit of Java or Scala, the library in `default_repository/caches` is then an older build's (`build-and-caches.md`, "Building"). Each analyses or compiles the Fortress code that it tests, in private caches.
 - Each JVM gets 768 MB, a 32 MB stack and `FORTRESS_THREADS=4`, whatever the shell exports. The run steps of the compiled tests get `JAVA_FLAGS=-Xmx4g -Xss64m`, also whatever the shell exports.
 - Each suite deletes `ProjectFortress/test-caches` when it starts. Each JVM keeps its caches in a folder of its own under it, so that the JVMs do not overwrite each other's entries. Temporary files go to `ProjectFortress/test-tmp/`.
 - The results are in `ProjectFortress/TEST-RESULTS/fast-<track>/` and `system-<i>/`, as `TEST-<class>.txt`.
@@ -114,7 +114,7 @@ The direct run and the harness use different heaps (`interpreter.md`, "Running a
 
 ### Compiled tests
 
-Compiled tests are the `.test` files of the compiled test folders (`tests-writing.md`, "Where a test goes, and how it passes"). They link with the library's jars in the tree's `default_repository/caches`. After an edit of Java or Scala, the build has emptied that folder: run the library order first (`build-and-caches.md`, "After an edit"). The tests of `one_library_tests/` compile against the one library, and a run test there needs the jars of its fourteen components. To run them with `junit.sh`, first fill `default_repository/caches-one` with `library-build.sh` (`build-and-caches.md`, "The library order"). Then set `FORTRESS_LIBRARY=one ONE_JVM=1`.
+Compiled tests are the `.test` files of the compiled test folders (`tests-writing.md`, "Where a test goes, and how it passes"). They link with the library's jars in the tree's `default_repository/caches`. After an edit of Java or Scala, the jars there are an older build's: run the library order first (`build-and-caches.md`, "After an edit"). The tests of `one_library_tests/` compile against the one library, and a run test there needs the jars of its fourteen components. To run them with `junit.sh`, first fill `default_repository/caches-one` with `library-build.sh` (`build-and-caches.md`, "The library order"). Then set `FORTRESS_LIBRARY=one ONE_JVM=1`.
 
 `junit.sh` is `explorations/compile-ladder/climb-batch-N/merged-tests/junit.sh`. `climb-batch-N` is the folder's real name, not a placeholder. Run your own tree's copy: it runs the tree that it is in.
 

@@ -156,8 +156,8 @@ In a compiled test folder, name the component `XXXName`, in its file `XXXName.fs
 - For a program that compiles and fails at run time, write a run-time pair, two `.test` files over the component:
   - `NameLink.test`, a plain name, with `tests=XXXName` and `link`. It is red if the link reports static errors, but green on an exception, so look once that the link succeeds.
   - `XXXName.test`, with `tests=XXXName` and `run`, and no `link`. Its run uses the plain file's link, so run the two files in one call of `junit.sh` or `fortress junit`, the plain one first.
-  - The program prints `REACHED` in `run()` before the part that fails. The `XXX` file checks it with `run_out_contains=REACHED`, or with `run_out_does_not_contain=REACHED` if the run dies before `run()` prints. Never use `run_out_contains=PASS`. A second key names the failure in the run's error output, as `run_err_contains=java.lang.VerifyError` in `compiler_tests/XXXTryOperandRungE.test`.
-  - Example: `compiler_tests/XXXOverloadedFnValueCaptured.test` and `OverloadedFnValueCapturedLink.test`.
+  - The program prints `REACHED` in `run()` before the part that fails. The `XXX` file checks it with `run_out_contains=REACHED`, or with `run_out_does_not_contain=REACHED` if the run dies before `run()` prints. Never use `run_out_contains=PASS`. A second key names the failure in the run's error output, as `run_err_contains=NoClassDefFoundError: java/lang/Object` in `compiler_tests/XXXThrowInFunctionResultTuple.test`.
+  - Example: `compiler_tests/XXXIntersectionClosureResult.test` and `IntersectionClosureResultLink.test`.
 
 Two runs through the harness (`harness-one.sh`, `junit.sh` or `fortress junit`), from the test's place in a gated test folder, show that an `XXX` test works. The first `XXX` test of your change gets both, since the second shows that your way of writing them is right:
 

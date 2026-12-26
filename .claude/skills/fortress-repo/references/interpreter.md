@@ -202,33 +202,32 @@ Walk carries each declared type of a helper's binding in one Java type:
 | `RR64`; `RR32` | `double`; `float` | anywhere |
 | `Boolean` | `boolean` | anywhere |
 | `ZZ` | `BigInteger` | anywhere |
-| `FlatString` | `String` | anywhere, but as `self` only if it is the library's own |
-| `JavaString` | `String` | not as `self` |
-| `String` | `String` | as `self` or as the result, and with the trap below |
+| `FlatString` | `String` | anywhere |
+| `String` | `String` | as the result |
 | `()` | `void` | as the result |
 | `JavaBufferedWriter`, `JavaBufferedReader`, the library's writer and reader traits | `FortressBufferedWriter`, `FortressBufferedReader` in `compiler/runtimeValues/`, which the checker reads back as the two traits | anywhere |
 
 `self` is carried by the type that declares the method.
 
-A program can give its own type the name `FlatString` or `JavaString`, since neither is a type of `FortressLibrary`. Walk tells the library's `FlatString` by the component that declares it, so a program's own type of either name carries no `self`. But walk carries a parameter declared at such a type in `String`, by the type's name alone, and does not refuse the binding. The native then receives the name of the type, not the value's text (ledger R-877). Give a program's own type another name.
+The table means the library's own types, by the api that declares them. A program's own type of such a name, as its own `FlatString`, is carried nowhere (F-666).
 
 Walk refuses a helper's binding at load in these cases. The message names the string, and contains the words below, which a `load_exception_contains` key can match:
 
-- The class or the method does not exist: 'not found' or 'names no static method of'.
+- The class or the method does not exist: 'builtinPrimitive names no static helper: …'.
 - The result type, or a parameter type other than `self`'s, is not carried by the table above: 'no Java type carries the declared'.
 - The binding is in a method of a type whose `self` walk does not carry, as a program's own object: 'no Java type carries T, the type of self.', with the type's name as T. Match ', the type of self.' to tell it from the refusal above.
-- No method of that name, or more than one, has exactly the Java types of the table above, with `self`'s first in a method: 'has no overload that fits the declaration's types', or 'overloads that fit'.
+- No method of that name has the Java types of the table above, with `self`'s first in a method: 'has no overload that fits the declaration's types'. Of several that fit, walk binds the one that takes the least. If none of them does, the message says 'overloads that fit'.
 
 The check has two gaps:
 
 - Walk checks the binding of a dotted method of a generic trait or object only when the program makes an instance, at run time. So a program that makes no instance loads. One that makes an instance stops there with the same message, as an `InterpreterBug` (ledger R-864). So only a program that makes an instance shows whether walk accepts such a binding.
 - Walk reads the type that declares the method, not the type of the value. So a program's object that extends `JavaBufferedWriter` loads. A call of its inherited native method then stops with 'No Java FortressBufferedWriter carries' and the object's name (ledger R-928). Extend `WriteStream`, the library's trait of an output stream (`Library/Stream.fsi`), instead.
 
-**The trap of `String`.** A glue class bound over `String`, and a helper bound in a method of `String` as `self`, receive the wrong text for a `CatString`: the name of the type, not its characters (ledger R-846). `||` builds a `CatString` when the joined string is longer than `maxLeafSize`, 32 characters by default. A `||` of string literals folds into one literal, a `FlatString`, so a test that needs a `CatString` joins a literal with a variable. Bind such a native over `FlatString`. Beside it, write an overload over `String` that is a `typecase` on `s.asFlatString`: its `FlatString` arm calls the native, and its `String` arm calls `fail`. `printlnWithThread` has this form (`Library/FortressLibrary.fss:4919-4923`). In a method of `String`, call that overload with `self`.
+**The trap of `String`.** A glue class bound over `String` receives the wrong text for a `CatString`: the name of the type, not its characters (ledger R-846). A helper bound so is refused (F-322). `||` builds a `CatString` when the joined string is longer than `maxLeafSize`, 32 characters by default. A `||` of string literals folds into one literal, a `FlatString`, so a test that needs a `CatString` joins a literal with a variable. Bind such a native over `FlatString`. Beside it, write an overload over `String` that is a `typecase` on `s.asFlatString`: its `FlatString` arm calls the native, and its `String` arm calls `fail`. `printlnWithThread` has this form (`Library/FortressLibrary.fss`). In a method of `String`, call that overload with `self`.
 
 `x.ilkName` gives the name of the run-time type of `x` as a string. Under walk, `"Hello".ilkName` is `String`, not `FlatString`, and the `ilkName` of a `Ratio` is `QQ` (`interpreter/glue/prim/ObjectPrims.java`; `tests/StringIlkWalk.fss`). That is the rule. The compiled path under the one library gives the same names (`one_library_tests/ObjectIlkAtTraitOneLibrary.fss`).
 
-An `import java` written in a `.fss` file is wired under walk but unfinished, and no test uses it. So bind a native by `builtinPrimitive`. The compiled path's generated `import java` (`compiler.md`, "Natives") is not this one.
+An `import java` written in a `.fss` file is wired under walk but unfinished, and no test uses it. So bind a native by `builtinPrimitive`.
 
 A glue class raises a Fortress exception that a `catch` sees by throwing a `FortressError` that holds the exception's object. `ZZ32.overflow()` in `interpreter/glue/prim/ZZ32.java` makes one, and its callers throw it:
 

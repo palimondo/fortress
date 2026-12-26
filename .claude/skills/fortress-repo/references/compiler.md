@@ -4,7 +4,7 @@
 : Script that runs the compiled checker over the interpreter's library, on the `FortressLibrary` component and the apis that it imports, and prints the errors in a table ("The count stage"). Its total is the checker count.
 
 **distance stage**
-: Stage of the gate that runs the compiled checker over fourteen components of the interpreter's library, `FortressLibrary` among them, runs each of the checker's steps on each component whatever the earlier steps report, and prints the errors in a table: `explorations/coordinator/tools/distance/run.sh <out-file> <scratch>`, about 13 to 24 minutes. Its total is the distance. It is 0 as long as the checker accepts all fourteen.
+: Stage of the gate that runs the compiled checker over fourteen components of the interpreter's library, `FortressLibrary` among them, and their apis, and prints in a table each error that a step of the check finds, also those that a programmer is not shown ("The count stage"): `explorations/coordinator/tools/distance/run.sh <out-file> <scratch>`, about 13 to 24 minutes. Its total is the distance. It is 0 as long as the checker accepts all fourteen.
 
 **code-generator wall**
 : Construct that the code generator cannot compile yet. It calls `sayWhat` there or throws another `CompilerError`.
@@ -67,12 +67,8 @@ A new `-D` switch of the compiler, the checker or walk goes into one of two list
 After the phases, each path has its own code for these:
 
 - Values: walk's `interpreter/evaluator/values/` (`FInt`, `FFloat`), and the compiled `compiler/runtimeValues/` (`FZZ32`, `FRR64`), payload classes, which hold the JVM value, as `FRR64` holds a `double`. The classes of the number objects of both compiled libraries, the prelude and the one library, extend them, and under the one library so do those of `Boolean`, `Char` and `FlatString`.
-- Number natives: walk's glue classes, in `interpreter/glue/prim/` (`ZZ32.java`, `ZZ64.java`).
 - Dispatch: walk searches at run time, in `OverloadedFunction`. The compiled path calls a dispatch method that `OverloadSet` generates. That method chooses among the declarations that the calling component declares or imports: functions and functional methods, generic ones too (F-444).
-- Inherited methods, on the compiled path. A compiled class extends the class of the first type in its `extends` clause. The code generator writes the methods of the later supertraits into it, so a method that only a later supertrait declares runs (F-372). If a later supertrait brings a more specific overload of an inherited name, the class gets a dispatch method for that name, which runs the more specific body, as walk does (F-490). But a call can run the less specific body, with no error, where an inherited overload of the name is one of these (ledger R-1464):
-  - an overload with static parameters of its own;
-  - an operator whose name is an `opr` static parameter of its trait or object;
-  - an overload whose parameter types, with the supertrait's static arguments put in, name a static parameter that the compiled type does not declare.
+- Inherited methods, on the compiled path. A compiled class extends the class of the first type in its `extends` clause. One plan, `compiler/codegen/ClassPlan.java`, says which methods the class holds, those of the later supertraits too, and what each runs. So a call through any supertrait runs the declaration that the type provides, also a generic one (F-455).
 - The run: `fortress run` starts a second JVM (`bin/run`), which never enters `Shell.java`.
 
 Walk also turns off some desugarings that the compiled path runs (`interpreter.md`, "Where a fix of walk belongs"). So a fix of one of those desugarers changes only the compiled path.
@@ -116,10 +112,12 @@ Against the prelude, a compiled program meets these limits, which are the prelud
 
 The code generator has no case for `spawn`, an object expression, and an array literal, such as `[1 2 3]`. It refuses these too:
 
-- A varargs parameter, against the prelude: 'Can't compile VarArgs yet: the library in use, CompilerLibrary, declares no ImmutableArray, ...'. Against the one library, it compiles one. But there it stops with `OptionUnwrapException` on a varargs method, or a generic varargs function, where another declaration of its name has the same number of parameters, the varargs parameter counted as one (ledger R-1086, R-1228). Give the varargs declaration its own name.
+- A varargs parameter, against the prelude: 'Can't compile VarArgs yet: the library in use, CompilerLibrary, declares no ImmutableArray, ...'. Against the one library, it compiles one. But there it refuses two forms where another declaration of the name has as many parameters, the varargs parameter counted as one. Give the varargs declaration its own name there:
+  - a varargs method, if some arguments can fit both: 'Can't compile a varargs method beside another of its name with as many parameters yet, …' (ledger R-1086);
+  - a generic varargs function: 'Can't compile a varargs declaration with static parameters yet …' (ledger R-1228).
 - A function or method with a contract (`requires`, `ensures`, `invariant`). A trait's or object's contract never reaches it: the disambiguator, which both paths run, drops it, and walk does not check one either (ledger R-781).
 - A function or method with a modifier other than `getter`, `setter`, `io`, `private`, `abstract`, `test` and `override`, such as a coercion's `widens` in `coerce(x: ZZ32) widens = e`: 'Don't know how to compile this kind of FnDecl.' (ledger R-1255).
-- An `override` of or by a method with static parameters of its own: 'Can't compile an override of or by a method with static parameters of its own yet.' Also one in a generic trait or object where its parameter types, or the overridden declaration's, name a static parameter: 'Can't compile an override in a trait or object with static parameters, …' (ledger R-1106).
+- An `override` between a varargs method and one without the same varargs parameter: 'Can't compile an override of or by a varargs method yet, …' (ledger R-1725).
 - A trait or object that extends a generic trait at the static argument `Bottom` or `Self`. At `Any` it compiles. An abbreviated array type there, as in `object O extends Holder[\RR64[3]\]`, compiles against the one library, and a tuple or an arrow type against the prelude.
 
 **Local functions.** It compiles a local function as a closure, also one that calls itself or another local function of its block. It refuses these forms (ledger R-304, R-1203, R-1204):
@@ -151,15 +149,14 @@ It also refuses these forms:
 - a call of an overloaded function of another component with an assumption at an argument: 'Can't compile a type assumption at a call of an overloaded function of another component yet';
 - a generic method on an assumed receiver: 'Can't compile a type assumption at the receiver of a generic method yet';
 - a call of an overloaded function whose chosen declaration is generic, with an assumption at an argument: 'Can't compile a type assumption at a call of an overloaded generic function yet';
-- a call, at an assumption of a generic trait, of a method whose parameter has the trait's type parameter, as `stamp(Q asif Tagged[\String\], s asif String)` for `stamp(self, x: T)` in `Tagged[\T\]`: 'Can't find the body that Tagged[\String\] gives stamp at ...' (ledger R-1088).
+- a call, at an assumption of a generic trait at a tuple type, of a method whose parameter has the trait's type parameter, as `(q asif Tagged[\(ZZ32, ZZ32)\]).stamp((1, 2))` for `stamp(x: T)` in `Tagged[\T\]`: 'Can't find the body that ...' (ledger R-1801).
 
 ## Traps of the compiled path
 
 - If a declaration's only parameter is a tuple, the method's descriptor in a `VerifyError` lists the tuple's elements as its parameters ("What the code generator does", the roles).
-- A generic operator whose one parameter has its type parameter's type, applied to a pair, dies at the call with `NoSuchMethodError`, as `pr!!` for `opr (x: T)!![\T\] : T = x` and `pr = (1, 2)` (ledger R-1056). Write no such call in a compiled program.
 - Arguments and operands can run at once, also where one of them has an effect that the other reads. They fork, which is to run as such tasks, where two or more of them are calls, written `f(x)`, of the component's own functions that do work: whose body holds a `while` or `for` loop, a reduction, a comprehension, a recursion, or a call of another such function. A dotted method call and a call of another component's function do not count.
 - A parallel `for` over a short range runs its bodies one after another: `tests-writing.md`, "What runs in parallel", says from which length on they run at once.
-- An `atomic` block or expression, a `try` or a `label` block can fail with a `VerifyError` at class load in two places: as a call's argument after the first, and as the first argument of a generic call (ledger R-322). So can a `try` as an operator's operand after the first (ledger R-526).
+- 'A defect of the compiler, found in the tree that the type check left' (or 'that the desugaring left'): the phase that the message names, or one before it, wrote a wrong node of the syntax tree. The repair belongs there, and not in the program or the code generator (F-665).
 - The checker refuses as unreachable a `typecase` clause at a type that the selector's static type excludes. A number type is an object, so it excludes every trait that it does not extend, as a program's trait `Shape` for `x: ZZ32` (ledger R-1081). Walk accepts such a clause. Which of them is right is the row's open question: write no such clause.
 - On the compiled path, two `value` objects with a `var` field, built alike, are not strictly equivalent: `V(1) === V(1)` is `false` (ledger R-112).
 - A reference to a generic function with one declaration, as `count[\F extends Object\](b: Box[\F\]): ZZ32`, takes its instance from the arrow type that receives it. Where the receiving type is not an arrow type, as in `p(count)` for `p(x: Any)`, the compile passes and the run dies with `NoClassDefFoundError` (ledger R-1012). Write the static argument there, as `p(count[\ZZ32\])`. The checker refuses a reference to a name with several declarations of which one is generic, unless one without static parameters fits the receiving arrow type (ledger R-1009). Pass a function of one declaration that calls the name.
@@ -237,9 +234,9 @@ It also refuses these forms:
 ## What the code generator does
 
 - It emits no primitive `double` arithmetic.
-- It runs a program's own `coerce` from a numeral once for each numeral in the source text, in the component class's static initializer. The runtime initializes the class of the program's own component before `run()`, in one task. So a coercion's output comes before the program's first line, and the parallel parts of a coercion's body run one after another there. A coercion that raises there stops the program before `run()`. The class of an imported component is initialized only at its first use inside `run()`, and its coercions run then (F-348; a defect, ledger R-1797). Where the place's type names a type parameter, the coercion runs instead inside `run()`, the first time that the place is evaluated at each instantiation. A test of a coercion that raises sets `run_exits_nonzero=true` (`tests-writing.md`).
-- The class loader rewrites a template's bytes with ASM. Every class file is version 69, the class-file version of JDK 25 (`JVM_BYTECODE_VERSION` in `runtimeSystem/InstantiatingClassloader.java`). ASM computes its stack-map frames with `FortressClassWriter.getCommonSuperClass` in `compiler/codegen/ManglingClassWriter.java`. It answers two classes' common supertype from their class headers, and loads no class (F-521). P-200 is the decision on it. Read it before you change this: the obvious way, ASM's own, was in the tree and loaded a second copy of each library class that it asked about.
-  At version 69, a frame that the verifier refuses is a `VerifyError` at load: the JVM does not fall back to its older verifier. To compute frames in a writer of the compiled path, use a `ManglingClassWriter` or its subclass `CodeGenClassWriter`, both in `compiler/codegen/`. A plain ASM `ClassWriter` with `COMPUTE_FRAMES` loads classes to answer a common supertype. Declare a field `static final` only if `<clinit>` alone writes it. From version 53, the JVM refuses a write from another method: "IllegalAccessError: Update to static final field". If the version is ever raised past 71, the loader also needs a newer ASM: its ASM 9.10.1 refuses version 72 (ledger R-1483).
+- It runs a program's own `coerce` from a numeral once for each numeral in the source text, in the component class's static initializer. The runtime initializes the class of each component that the program uses, an imported one too, before `run()`, in one task (F-348). So a coercion's output comes before the program's first line, and the parallel parts of a coercion's body run one after another there. A coercion that raises there stops the program before `run()`, and no `try` in the program catches it. Where the place's type names a type parameter, the coercion runs instead inside `run()`, the first time that the place is evaluated at each instantiation. A test of a coercion that raises sets `run_exits_nonzero=true` (`tests-writing.md`).
+- The class loader rewrites a template's bytes with ASM. Every class file is version 69, the class-file version of JDK 25 (`JVM_BYTECODE_VERSION` in `runtimeSystem/InstantiatingClassloader.java`). ASM computes its stack-map frames with `FortressClassWriter.getCommonSuperClass` in `runtimeSystem/ManglingClassWriter.java`. It answers two classes' common supertype from their class headers, and loads no class (F-521). P-200 is the decision on it. Read it before you change this: the obvious way, ASM's own, was in the tree and loaded a second copy of each library class that it asked about.
+  At version 69, a frame that the verifier refuses is a `VerifyError` at load: the JVM does not fall back to its older verifier. To compute frames in a writer of the compiled path, use a `ManglingClassWriter` or its subclass `CodeGenClassWriter`, in `compiler/codegen/`. A plain ASM `ClassWriter` with `COMPUTE_FRAMES` loads classes to answer a common supertype. Declare a field `static final` only if `<clinit>` alone writes it. From version 53, the JVM refuses a write from another method: "IllegalAccessError: Update to static final field". If the version is ever raised past 71, the loader also needs a newer ASM: its ASM 9.10.1 refuses version 72 (ledger R-1483).
 - **A new kind of place gets a role, and not a flag.** Code that flattens a tuple into JVM values calls `Flatten` (`runtimeSystem/Flatten.java`). A declaration whose only parameter is a tuple takes the tuple's elements as its JVM parameters, and one whose only parameter has the type `()` takes none (F-378). Every other place holds a tuple as one boxed object. Each call that builds a JVM descriptor passes the role of the place that it builds, a value of `Flatten.Role`, such as `PARAMETERS`, `RESULT` or `FIELD`. A boolean parameter is quicker, but then two places decide about one value, and when they disagree the JVM refuses the class (F-561).
 - The `value` modifier adds the mark interface `ValueObjectMark` to the object's class. The compiled `SEQV` (`nativeHelpers/equality.java`) reads the mark. The modifier does not inline or unbox the fields.
 - An array of `RR64` values is to be stored as an unboxed `double[]`. The code generator does not build it yet. The decisions on this storage and on how numbers are unboxed are P-84, P-85, P-190, P-191, P-192 and P-196. It looks like an open engineering question, but most of it is settled there. By P-193, no program can see how a value is stored, and a design that would let one is put to the curator before it lands.
@@ -254,35 +251,34 @@ It also refuses these forms:
 
 `import java com.sun.fortress.nativeHelpers.{...}` in a `.fss` file binds static Java methods over plain Java values.
 
-A body `builtinPrimitive("com.sun.fortress.nativeHelpers.Class.method")` binds one such method too, a helper. In a compile, at the parse, the compiled path, and not walk, rewrites the body as a call of the method through a generated `import java`, with `self` first in a trait or object (`compiler/BuiltinPrimitiveRewriter.java`). The checker then checks the declaration against the method's Java signature. It reads `int` as `ZZ32`, `long` as `ZZ64`, `float` as `RR32`, `double` as `RR64`, `boolean` as `Boolean`, `BigInteger` as `ZZ` and `Object` as `Any` (`NamingCzar.fortressTypeForForeignJavaType`). It reads the Java type `String` as `JavaString` against the prelude, and as `String` against the one library. The compile stops in these cases:
+A body `builtinPrimitive("com.sun.fortress.nativeHelpers.Class.method")` binds one such method too, a helper. On both paths, the body is a node of the syntax tree, `NativeOperation`. Its arguments are the declaration's parameters, with `self` first in a method (F-298). Both paths choose the helper by the declared types, over one table, `compiler/NativeTypes.java`. For each of the two libraries, it says which Java type carries which Fortress type. For the one library, `interpreter.md`, "Natives", lists it. Against the prelude, the Java type `String` carries `JavaString`. No value is converted: `f(x: ZZ32): ZZ64` over a helper's `long` is refused. Of several overloads that fit, the one that takes the least is bound (F-666). On the compiled path, a helper's `Object` also takes a value of every type. The compile stops in these cases:
 
 - If the string is in that package but names no public static method: 'builtinPrimitive names no static helper: …'.
-- If the string names a glue class or anything else outside that package: 'Variable builtinPrimitive is not defined.'
-- If the declaration has a varargs parameter: the same message (ledger R-849).
-- If the declaration is a local function or a method of an object expression: the same message. The rewrite reaches only a component's declarations and the members of its traits and objects (ledger R-865).
+- If the string names a glue class or anything else outside that package, against the prelude: 'Variable builtinPrimitive is not defined.' Against the one library, the compile accepts it, and the call stops the run (ledger R-1850).
+- If the table has no Java type for a declared type, a varargs parameter's among them: 'no Java type carries the declared type of parameter …'.
+- If no overload of the helper fits: 'has no overload that fits the declaration's types, …', with the overloads that it has.
 
-`compile`, `disambiguate`, `grammar`, `desugar` and `typecheck` rewrite the body. `parse` and `api` do not, so they accept a misspelt helper. Test a binding with `compile`.
+`desugar`, `typecheck` and `compile` check a binding. `parse`, `api`, `disambiguate` and `grammar` do not, so they accept a misspelt helper. Test a binding with `compile`.
 
 To test a helper on the compiled path, write a compiled test whose own declarations bind it, as `compiler_tests/NativeHelperBindingCompiled.fss` does. To test a binding of the one library, put the test in `one_library_tests/`, whose tests compile against the one library and run against its jars (`tests-running.md`, "Compiled tests").
 
-The count stage and the distance stage check the interpreter's library with the same rewrite. There, the checker differs from a compile in these ways:
+The count stage and the distance stage check the bindings of the interpreter's library by the same rule, with two limits:
 
-- A string that names a glue class, or a declaration with a varargs parameter, does not stop the check. The body stays a call of `builtinPrimitive`, typed at the declared result type, and no Java signature checks it (ledger R-849).
-- A component that imports a DSL grammar is parsed by other code (`GraphRepository.syntaxExpand`), which does not rewrite its bindings. So, as for a glue class, no Java signature checks them.
+- A binding of a glue class is accepted at its declared types, as in a compile against the one library.
 - The count stage checks only the `FortressLibrary` component's bindings. A binding of another component, as `FortressBuiltin`'s, only the distance stage checks.
 
 **The checker accepts a signed helper for an unsigned type, and the reverse.** So test a binding at values that tell the two readings apart. For `ZZ8` and `ZZ16`, these are the negative ones. For `NN8`, `NN16`, `NN32` and `NN64`, they are at least 2^7, 2^15, 2^31 and 2^63. `compiler_tests/NativeHelperFamilyNN32Compiled.fss` and `tests/NativeHelperFamilyNN32Walk.fss` test at such values, one on each path.
 
-The reason: the checker reads `int` as `NN32`, `Char`, `ZZ8`, `ZZ16`, `NN8` or `NN16`, and `long` as `NN64`, only through transfer helpers. It does so in a compile and in both stages. The helpers have fixed names (`NamingCzar.java:390-401`, `:507-521`). A binding can give a parameter, `self` or the result one of these seven types where its helper has `int` or `long`. The rewrite then passes that value through the matching transfer helper. `self` gets a transfer helper only in a method of one of these seven types itself. The transfer helpers return their argument unchanged. So the checker accepts such a binding whatever helper it names, a signed one included, as `simpleIntArith.intLT` for `NN32`'s `<`.
+The reason: one Java type carries several Fortress types, `int` seven of them and `long` two. The table sets types against each other, and does not know for which of them a helper computes. So the checker accepts `simpleIntArith.intLT` for `NN32`'s `<` (F-308).
 
-If the class has more than one method of the helper's name and number of parameters, the rewrite adds no transfer helper. The checker then reports 'Could not check call to function builtinPrimitive_<Class>_<method>', followed by '… is not applicable to an argument of type …'.
+The compiled path calls a helper through a wrapper. The wrapper generator writes the wrappers of each Java class that an `import java` names or that holds a bound helper. It wraps every method of the class, static or not, the package-private and protected ones too. It skips a method declared `private`, a constructor, a static initializer and a method with a `byte`, `short` or array type that the table does not carry. If a wrapped method has another type that the table does not carry, the compile stops: 'No Fortress type (yet) for foreign Java type descriptor …' (ledger R-368).
 
-The wrapper generator writes the Fortress wrappers of each Java class that an `import java` names, written or generated by a binding. It wraps every method of the class, static or not, the package-private and protected ones too. It skips a method declared `private`, a constructor, a static initializer and a method with a `byte`, `short` or array type at a parameter or at its result. If a wrapped method has a type with no Fortress counterpart, the whole import fails:
+An `import java` reads the types of the public methods too, and refuses the whole class sooner:
 
 - for a type of a package other than the helper's, as `java.util.List<?>`: 'Attempt to import an API not in the repository: java.util';
-- for any other type: 'No Fortress type (yet) for foreign Java type descriptor …'.
+- for a `byte`, a `short` or an array that the table does not carry: 'No Fortress type (yet) …'. Against the prelude, it carries `int[]` and `String[]`. Against the one library, it carries no Java array.
 
-So give each method of a helper class a signature that maps to Fortress, or make it `private`. In the count stage and the distance stage, a type maps only if the interpreter's library declares it. So there, a binding stops its component if any method of its helper's class has a type that only the compiler's prelude declares. The distance stage then counts the component as a stopped target. `nativeHelpers/systemOps` is such a class: its `getArgs` answers `StringVector`, so the message is 'FortressBuiltin.StringVector is undefined.' (F-321). Bind a helper of another class.
+So give each method of a helper class a signature that the table carries, or make it `private`. Against the one library, `nativeHelpers/systemOps` breaks this, by the result of its `getArgs`: bind a helper of another class. The checker reads only the method that a binding names. So the count stage and the distance stage pass such a binding, and only a compile stops at it.
 
 ## Testing an edit here
 
@@ -322,19 +318,15 @@ The count stage shows what the checker says of the interpreter's library, after 
 
 `explorations/coordinator/tools/checker-count/run.sh <out-file> <scratch>` takes about 80 to 240 seconds. It takes longer under load: 500 to 760 seconds while the gate's suites run on the same machine. So start it detached (`session.md`, "Long commands"). It writes a table to the out-file: the errors of each api, the total, the number of places with errors, and the first crash. It keeps the checker's whole output in `<scratch>/run.txt`, and its caches in `<scratch>`, so a run from the base build leaves the base build as it was. A second run in one `<scratch>` checks only what changed. Its table is whole. For its time or its `run.txt`, and for a profiled or instrumented run, name a new `<scratch>`.
 
-The checker checks every api first, and the component only if no api has an error. In each api or component, it stops at the first of its stages that finds errors, with one exception. In a component, where every error of the first stage below is an 'Ambiguous call' among the component's own declarations, the overloading check still runs. If it refuses the set of declarations, its refusal is reported in place of those errors. The stages run in this order (`compiler/StaticChecker.java`, `checkCompilationUnit`):
+The checker goes on after an error, to the later steps of an api or component, and from the apis to the component. Only an error of the type hierarchy, as a cycle or an unknown type, ends the check of its api or component. `STAGES` in `compiler/StaticChecker.java` lists the steps, and which earlier ones each needs. An error that only follows from another is not shown (`scala_src/typechecker/FollowUps.scala`; F-42).
 
-1. The type hierarchy and the type check.
-2. The overloading check, which also compares the overloads' return types.
-3. In the component only, the export check (`library.md`, "The api and its component").
-
-So the count misses the errors of the later stages, and a fix of an early error can raise it.
+So the count holds the errors of all steps, as a programmer is shown them. A fix of an error can bring up one that was not shown. The distance counts those too.
 
 The table's rows tell a clean run from a run that the checker did not finish:
 
 - `#total 0` and `#locations 0`: the checker reached the component and found no error.
 - `#stopped`, in place of `#total` and `#locations`: the errors came from a phase before the checker, such as the parse. The checker reported none and did not reach the component. The script exits 1, and the gate reads the table as red.
-- `#crash`: the first crash of the overloading check that the run survived, or `none`.
+- `#crash`: the first crash of a step, or of the type check on one declaration, that the run survived, or `none`.
 
 If the run printed no error total and was not clean, the script writes no table and exits 1.
 

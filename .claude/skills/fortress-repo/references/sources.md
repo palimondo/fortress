@@ -79,7 +79,7 @@ A purpose is named by its file in `explorations/coordinator/process-engineering/
 - The role in `Flatten`: compiler 6, F-561.
 - That a feature's places stand in `records.md` now: compiler 5.
 - "The count stage" is a section of its own, out of "The checker's time", since an edit of the library needs it too. Its facts are as they were. The distance is 0: the summary of batch 44b's gate, and F-53.
-- **Choose the run that can show the fault:** compiler 8. **A change that is meant to change nothing:** compiler 9, with both outputs for the checker (`rung-checker-choice-of-declaration/REPORT.md`, 3.1). **An answer that is kept:** compiler 7, now in "Before an edit". Which library a helper's `String` is read for: `NamingCzar.fortressTypeForForeignJavaType`.
+- **Choose the run that can show the fault:** compiler 8. **A change that is meant to change nothing:** compiler 9, with both outputs for the checker (`rung-checker-choice-of-declaration/REPORT.md`, 3.1). **An answer that is kept:** compiler 7, now in "Before an edit". Which library a helper's `String` is read for: the two lists of rows in `compiler/NativeTypes.java`.
 - **Correct first, and then fast:** compiler 11. P-148. `25d6da7e-8db1`, `51b630e7-2c41`, `00fc395b-1c03`. The timing as a smoke test: compiler 12, `39762a49-53ee`, `d31310e8-d782`, `9ae06bfb-b7ae`.
 - What the report gives: compiler 14. The reviewer's own run: compiler 13, `51b630e7-2c41`.
 - The rest: facts.
@@ -113,7 +113,7 @@ A purpose is named by its file in `explorations/coordinator/process-engineering/
 - "Where a test goes": tests 3, `850e7deb-f2d7`, `059f97db-2d07`.
 - **A defect that you have seen:** tests 4. P-180. `bdebe40e-5a6f`, `10c1b14a-8cc2`. The three ways: facts.
 - "The order": tests 1, P-102, `ada22f19-5d31`. **Test the defect itself:** tests 2, `6bb5eee1-d028`. The first run through the harness: tests 1. The runs in the report: tests 12.
-- "How `XXX` works", the table, and that no key names a failure under walk: `FileTests.java`. The key for the run's error output: `compiler_tests/XXXTryOperandRungE.test`.
+- "How `XXX` works", the table, and that no key names a failure under walk: `FileTests.java`. The key for the run's error output: `compiler_tests/XXXThrowInFunctionResultTuple.test`.
 - **An `XXX` test fails because of its defect:** tests 5.
 - **A red `XXX` test:** tests 6, `bdebe40e-5a6f`. The refusal that a red test can show: tests 6, in "Promoting". That the test itself tells the two kinds apart, and a missing row doesn't: the tree has tests that wait for a repair and have no row, such as `tests/XXXGenericNestedPairConvertsWalk.fss` and `tests/XXXImportAliasOperatorWalk.fss`. The old sentence and tests 6 took the row for the sign.
 - **A test is read by somebody whose change has just turned it red:** tests 7. `c803c56a-5f9a`, `1ee1fcee-998f`.
@@ -667,7 +667,7 @@ Every part rewritten whole by the outline, `explorations/reviews/fortress-repo-o
 - The cases that walk still gives `Bottom` (`revival-changes.md`, "A type parameter that a call does not fix") as ledger R-424 (D2), R-587, R-591 and R-612 close.
 - The `import java` line under walk when the natives' one binding text is chosen (PLAN item 35) and built.
 - The setup of each call if `explorations/experiment/env.sh` changes.
-- The build's rule on the caches and its messages if `build.xml`'s `checkCaches` or `stampCache` change.
+- The build's rule on the caches if the comment "The caches and the implementation" in `build.xml` changes, and the message of a refused run if `runtimeSystem/ProgramParts.java` does.
 - `session.md` when Claude Code changes: the Bash tool's timeouts (its description) and what happens at them, whether a call is a new shell, and the prompt cache's lives (the usage records' `ephemeral_1h_input_tokens` and `ephemeral_5m_input_tokens`).
 - The edits of the two ladder drivers in `gate.md` if `run-subset.sh` or `microgpt-phase.sh` change.
 - `compiler.md`'s array storage line once the array design is decided further or built; its `-debug` flag if `Shell.compilerPhases` or `Debug.parseOptions` changes.
@@ -2733,3 +2733,23 @@ The curator's worry that the additions above were exemptions in place of sharper
 - "Keep the team's work": the idea is what is kept, and a different idea in place of a whole design is the curator's choice. P-210. The example of the store of components and the list of what needs no look are struck.
 - "Repair a fault where it arises": a clean build repairs nothing (P-211), in place of a rule on where cleaning is allowed. A known limit is still to be repaired (P-180). Which rows a rung mends stands in `records.md`, "Reading the record", alone.
 - "What stays only with you is lost": the pointer to the report's items stands where the report is named.
+
+## Climb batch 46's landing, 2026-12-26
+
+From the record landing's list of the sentences that the landing made false (`explorations/compile-ladder/climb-batch-46/record-landing/owed.md`, C301 to C352, `entries-report.md`, "For the skill writer", and `diff.md`), and the orientation admission's "Outside the orientation" (`explorations/compile-ladder/climb-batch-46/orientation/admission.md`), by the skill writer. The admission admitted no entry, so `revival-changes.md` stays as it was.
+
+The numbers in the lines above, since this landing: F-321 is R-368. F-372, F-400 and F-490 are F-455. What a line cites F-83 for, the implicit strided subscript, is F-679's. `BuiltinPrimitiveRewriter`, `NamingCzar.fortressTypeForForeignJavaType` and `StaticNativeApp.javaFor` are gone: F-298 and F-666 say what stands in their place, and the lines below supersede each line above that rests on one of them.
+
+- `SKILL.md`, "The caches": a run compares the jars. F-673; F-629. What the build empties, cut. F-100.
+- `build-and-caches.md`: what `fortress run` compares and what it does not see. F-673; `runtimeSystem/ProgramParts.java`. The build empties no caches folder, and `library-build.sh` takes names away. F-100; F-589; P-211; `build.xml`, "The caches and the implementation"; `library-build.sh`, `others`. The symptoms of a skipped step, with the bootstrap stubs cut, since the run is refused without the library's jar. F-673; F-449. Supersedes, above, each line on the emptied caches, on the stamp in a caches folder and on the stubs.
+- `worktrees.md`: the two jars of a base build are of its present build, shown by the `.fingerprint` files. F-100; F-589; `seed-worktree.sh` and `library-build.sh`, which read the same line; seen in the main checkout's two folders. The script's exit 2, and the seeded build kept: `seed-worktree.sh`; F-404.
+- `tests-running.md`: the library in the tree's caches is an older build's after an edit of Java or Scala. F-100.
+- `compiler.md`, the term **distance stage**, and "The count stage": the checker goes on after an error. F-42; F-53; `StaticChecker.STAGES`; the headers of `checker-count/run.sh` and `distance/run.sh`. Supersedes, above, the lines on the order of the checker's stages.
+- `compiler.md`, "What each path has of its own": number natives cut, since both paths call the same helpers. F-32. The plan of a class. F-455; R-1464, fixed by `b8a0323de8`.
+- `compiler.md`, "What the compiled path cannot compile yet": varargs declarations, R-1086 and R-1228; `override`, R-1725, since R-1106 and R-1230 are fixed by `b8a0323de8`; the type assumption, R-1801, since R-1088 is fixed by `0336ea678e`. The messages: `CodeGen.java`, `OverloadSet.java`.
+- `compiler.md`, "Traps of the compiled path": two bullets cut. R-1056, fixed by `3bd6f4a7a1`; R-322 and R-526, fixed by `d53c2829b9`. The message 'A defect of the compiler, …', new. F-665; `compiler/TreeCheck.java`.
+- `compiler.md`, "What the code generator does": every component is initialized before `run()`. F-348; R-1797, fixed by `13c2345128`. The folder of `ManglingClassWriter`. F-521; F-670.
+- `compiler.md`, "Natives": the node, the one table, the refusals, and what the wrapper generator skips. F-298; F-666; F-308; F-106; R-368; R-1850; R-849, R-865 and R-885, fixed by `d51a5be512`; `compiler/NativeTypes.java`, `choose`; `nativeInterface/FortressMethodAdapter.java`, `unsayable`; `repository/ForeignJava.java`, `recurOnOpaqueClass`.
+- `interpreter.md`, "Natives": the table, a program's own type of a library type's name, the messages and the trap of `String`. F-666; F-322; R-846; R-877, fixed by `d51a5be512`. The last sentence on `import java`, cut: a binding makes none any more. F-298.
+- `library.md`, the bullet on `Index`: what the compiled run time does not know. F-278; R-1853.
+- `tests-writing.md`, "Writing an `XXX` test": two examples, since R-526 and R-1421 are closed.
