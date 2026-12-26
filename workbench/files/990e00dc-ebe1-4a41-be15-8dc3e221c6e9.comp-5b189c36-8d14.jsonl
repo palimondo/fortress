@@ -88,3 +88,5 @@
 {"id": "16e7d75a-b465", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 1"}
 {"id": "95871efb-0dd3", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 1"}
 {"id": "d1efb6e9-05c6", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 1, filtered"}
+{"id": "934960e3-6d8e", "file": "scripts/backup.sh", "tree": "fortress-transcripts-blinded", "how": "read", "part": "60-125"}
+{"id": "934960e3-6d8e", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 1"}
