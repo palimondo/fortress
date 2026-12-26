@@ -1,4 +1,4 @@
-{"lens": "files", "of": "990e00dc-ebe1-4a41-be15-8dc3e221c6e9", "part": "comp-5b189c36-8d14", "on": {"conversation": "open"}, "by": "lenses.py@b21dec990c", "made": "2026-12-25T22:54Z"}
+{"lens": "files", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-5b189c36-8d14", "on": {"conversation": "open"}, "by": "lenses.py@b21dec990c", "made": "2026-12-26T03:55Z"}
 {"id": "af39bd6a-2b14", "timestamp": "2026-12-25T22:53:23.113Z", "file": ".claude/skills/coordinator/SKILL.md", "version": "93b53ee22fee", "how": "given"}
 {"id": "af39bd6a-2b14", "timestamp": "2026-12-25T22:53:23.113Z", "file": ".claude/skills/fortress-repo/SKILL.md", "version": "f260516f5c96", "how": "given"}
 {"id": "e9c0d964-0120", "file": ".claude/skills/fortress-repo/SKILL.md", "version": "f260516f5c96", "how": "loaded"}
@@ -100,3 +100,4 @@
 {"id": "2f62b3ef-6bfe", "timestamp": "2026-12-26T02:28:11.535Z", "file": "explorations/coordinator/BOOT.md", "version": "f583d0b01c49", "how": "given", "part": "part"}
 {"id": "23572b9b-14db", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 1, filtered"}
 {"id": "20e8c2a9-2310", "file": "explorations/compile-ladder/climb-batch-46/record-landing/diff.md", "version": "7ed7e4f5102b", "how": "read", "part": "part"}
+{"id": "f2aab153-ff13", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 1, filtered"}
