@@ -48,9 +48,24 @@ A test program has this form:
 
 A test goes into a folder that the suites run, because only there it is asked again at every gate.
 
+**A new case goes into the file where its like already are** (P-203). There one sees what is tested and what is missing. Where each case has a file of its own, nobody sees that, and the same case is written twice. So when you have your assertion and are about to name a file, look for its family:
+
+- Search the test folders for the construct, the operator or the function: `git grep -l -F 'asif' -- 'ProjectFortress/*tests/*.fss'`.
+- Look at the tests that the facts and the ledger rows on the subject name (`records.md`, "Reading the record").
+
+Add your case to that file. If a file holds the case already, do not write it again. Make a new file only if no file holds tests of this kind, and name it for the family, not for your case.
+
+Not every case can join its family's file:
+
+- Walk stops at its first refusal at load, and a run stops at the first exception that nothing catches. So a program holds one such case. The checker goes on after an error, so one compiled test can hold several refusals, if its key names each.
+- A case that fails today would turn a plain test red. It goes into an `XXX` test, which holds one defect alone: with two, the repair of one would not turn it red.
+- The gate's step 7 (`gate.md`) also runs the walk tests of its list on the compiled path, each as a whole, and tries each new or changed file of `tests/` there. So a case that runs only under walk turns a listed test red. Put it into a file that is not on the list, and say in your report that nothing asks the compiled path.
+
+If a file's name does not tell its family, rename the file with `git mv`. `git grep -l -w OLDNAME` finds what else holds the name: the `component` line, the `tests=` key of a `.test` file, a script that lists tests, a ledger row, an entry of FACTS. Change it wherever the text says how things are now, and name in your report the places that your brief does not let you write. A finished report keeps the old name. The list of step 7 follows by itself at the next gate.
+
 ### Interpreter tests (walk)
 
-Write `ProjectFortress/tests/Name.fss`, whose component is `Name`.
+A test is `ProjectFortress/tests/Name.fss`, whose component is `Name`.
 
 - Every `.fss` file there is gated, with no `.test` file needed.
 - It is green if it throws no exception, exits 0, and neither its standard output nor its standard error contains `fail` or `FAIL`. A longer word counts too: `failure` fails the test. Only a file whose name contains `QuickCheckTest` is exempt.
@@ -69,7 +84,7 @@ The library's `fail` prints `FAIL:`, so a plain test in which it runs is red. As
 
 ### Compiled tests
 
-Write `Name.fss` and `Name.test` in the compiled test folder that holds tests of its kind:
+A test is `Name.fss` and `Name.test`, in the compiled test folder that holds tests of its kind:
 
 - `library_tests/`: the compiler's library. A test of the interpreter's library is an interpreter test (above).
 - `parser_tests/`: the parser.
@@ -131,7 +146,7 @@ Where a brief does not allow an edit of the original tree, the ledger row holds 
 
 **A failure proves something only if you wrote it down before you saw it.** A test that fails as foreseen, and then passes, shows that the change did it. So the order is this (P-102):
 
-1. Write the test, with a plain name, in its folder. If a test of the suite asks for your goal already, take that one.
+1. Write the test as a plain one, in the file of its family ("Where a test goes, and how it passes"). If a test of the suite asks for your goal already, take that one.
 2. Run it through the harness, by `harness-one.sh` or `junit.sh` (`tests-running.md`), before you run its program in any other way. In that Bash call, echo before the command a line that starts `Expected failure:`. It says how the harness will report the failure, or, for a walk run on the old code, what the run will print and its exit code. A reviewer looks for the line in the call that first ran the test. If the test fails in another way, or passes, find out why before you go on.
 3. Make the change. The last run comes after your last edit of code, and passes.
 
@@ -193,8 +208,6 @@ A run-time pair keeps its three files, renamed without `XXX`. For example, `comp
 
 ## Names, comments, citations
 
-**A test is read by somebody whose change has just turned it red.** So the name gives the topic, one comment line says what is checked, and the message of an assertion is short. A reason that several assertions share stands once, above them. The record's numbers stay out, because they belong to the revival and the test to the language. A case that is asserted somewhere already is not written again. A new one goes beside its like, so that it can be found and changed in one place.
+**A test is read by somebody whose change has just turned it red.** So the name gives the family, one comment line says what is checked, and the message of an assertion is short. A reason that several assertions share stands once, above them. The record's numbers stay out, because they belong to the revival and the test to the language.
 
-- `git grep` for a case's name or value finds the test that already asserts cases of its kind. A case that fails today goes in an `XXX` test, since it would turn a plain test red.
-- The gate's step 7 (`gate.md`) also runs the walk tests of its list on the compiled path, each as a whole, and tries each new or changed file of `tests/` there. So a case that runs only under walk turns a listed test red: give it a file of its own, and say in your report that nothing asks the compiled path.
-- A citation of the specification in a test names the file and the section or entry, and no line: `opr-overview.tex, subsection "GCD, LCM, and CHOOSE Operators"`. In the library chapters, name the entry too: `basic-integers.tex, section "Integers", opr CHOOSE`.
+A citation of the specification in a test names the file and the section or entry, and no line: `opr-overview.tex, subsection "GCD, LCM, and CHOOSE Operators"`. In the library chapters, name the entry too: `basic-integers.tex, section "Integers", opr CHOOSE`.

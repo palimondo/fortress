@@ -56,16 +56,16 @@ Run these steps from the tree's root, with each command that takes more than a m
 
 Step 7 runs, on the compiled path, the programs of the interpreter's suite (`ProjectFortress/tests/`) that pass there, each against the one library if it passes with it, else against the compiler's prelude. Its list, `explorations/compile-ladder/gate/suite-compiled.tsv`, names them; `explorations/coordinator/tools/suite-compiled/README.md` gives its form. A program passes by its own checks, as the harness judges a test without the `XXX` prefix (`tests-writing.md`, "Where a test goes, and how it passes"). A program whose `.test` file has `load_` keys passes if the compile refuses it and the compile's output meets every such key.
 
-The step also tries, under both libraries, each unlisted program of `ProjectFortress/tests/` whose `.fss` or `.test` file changed since the base. A tried program that passes joins the list; one that fails is only counted. A listed program leaves the list if its `.fss` file is gone, or if it fails and your brief declares that it leaves.
+The step also tries, under both libraries, each unlisted program of `ProjectFortress/tests/` whose `.fss` or `.test` file changed since the base. A tried program that passes joins the list; one that fails is only counted. A listed program leaves the list if its `.fss` file is gone, or if it fails. But one that met a time limit, or has no result, has shown nothing about itself. It stays on the list, and its line is red all the same. The limits are 120 s for the compile and 60 s for the run. A renamed program is judged under its new name. If it then fails, it leaves the list with a line LEAVES, which is not red.
 
-Run it from the tree's root, detached, with its log in `tmp/gate/suite-compiled.txt`. It takes about 15 minutes. For each library, one JVM compiles all the programs into one caches folder, one after another, with 120 s for each. Then the programs run out of that folder two at a time, each in a JVM of its own. A program whose compile gives something else in that folder than alone shows a defect of the compiler, to be recorded, and its FAIL line stays red. `<base>` is your base. After the four arguments, name each program that your brief declares leaving the list:
+Run it from the tree's root, detached, with its log in `tmp/gate/suite-compiled.txt`. It takes about 15 minutes. For each library, one JVM compiles all the programs into one caches folder, one after another, with 120 s for each. Then the programs run out of that folder two at a time, each in a JVM of its own. A program whose compile gives something else in that folder than alone shows a defect of the compiler, to be recorded, and its FAIL line stays red. `<base>` is your base:
 
     explorations/coordinator/tools/suite-compiled/run.sh explorations/compile-ladder/gate/suite-compiled.tsv \
-        <base> tmp/gate/suite-compiled tmp/gate/out/suite-compiled [tests/X.fss ...]
+        <base> tmp/gate/suite-compiled tmp/gate/out/suite-compiled
 
 Append each line of the log, except `EXIT=`, to the summary, with `# suite-compiled ` before it. These are red:
 
-- FAIL: a listed program that failed;
+- FAIL: a listed program that failed. If a change made it fail on purpose, the report of that change says why. Whoever judges the gate reads it there, and may clear the line;
 - MISSING: a listed or a tried program with no verdict;
 - a line that begins `ONE-LIBRARY-`: the step had no sound copy of the one library;
 - NOT-STARTED or COMPILER-JVM-FAILED: the step could not compile a library's programs, or not all of them;

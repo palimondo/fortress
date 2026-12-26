@@ -8,7 +8,7 @@ Write a `.md` file whose name starts with REPORT, SUMMARY, FINDINGS or ANALYSIS,
 
 A finding is something that your work learned about the tree or the language, and that the record does not hold yet. Examples: a defect, a behaviour that departs from the specification or from a decision of the curator, a measurement. What you did along the way is not a finding, for example the files that you read or edited.
 
-A fact is a finding that is true of the language or of the original tree, a measurement of them included, and on which later work builds. `tests-writing.md`, "How a defect is recorded", says how a defect is recorded. If it has a ledger row, a fact about it may cite the row.
+A fact is a finding about the language or the original tree that holds beyond your task, a measurement of them included. `tests-writing.md`, "How a defect is recorded", says how a defect is recorded. If it has a ledger row, a fact about it may cite the row.
 
 A point to report is a kind of change or finding that the curator wants to review. Your brief names its points to report. Examples: a changed line of a test that the team wrote, a checker edit inside a change to the library, a changed line of the model program.
 
@@ -20,7 +20,7 @@ A report has these items, whatever else the brief asks for. Leave out an item fo
 - **Sentences of the specification made false.** Each sentence of the specification that your change makes false, quoted with its file and line. It can state the rule that you changed (P-95: the text changes with the language). Or it says what walk or the compiled path does. Then it stands in a `\revision` or `\note{}` box beside a passage, in an entry of Appendix I (`Specification/appendices/changes.tex`), or in the front matter (`Specification/fortress/preamble.tex`).
 - **Decisions.** Each choice that you made among alternatives, as a decision apart from the findings: what you chose, the alternatives, and the evidence, cited. For a choice that no decision of the curator covers, also that, and the reading that you acted on.
 - **Points to report.** Each point that your brief names and the work reached, with its evidence, also one that only part of the work reached.
-- **For FACTS.** Each fact that your work established, in the hand-over form of "Writing to the record". If your brief let you write FACTS, the item gives instead the number of each entry that you added or rewrote. If your work established no fact, it says "none", so that its reader knows that you thought of it. A rule of how to do a task, such as how to cite or what to check before a run, is not a fact: it goes under "Rules for the skills". If a property of the tree stands behind the rule, that property goes here.
+- **For FACTS.** Each fact that your work established, in a few lines ("Writing to the record"). If your brief let you write FACTS, the item gives instead the number of each entry that you added or rewrote. If your work established no fact, it says "none", so that its reader knows that you thought of it. A rule of how to do a task, such as how to cite or what to check before a run, is not a fact: it goes under "Rules for the skills". If a property of the tree stands behind the rule, that property goes here.
 - **Commands.** Each command that you had to work out because this skill does not give it, with what it does.
 - **Rules for the skills.** Each rule of how to do a task that your work learned, with its evidence.
 - **Questions for the curator.** Each thing that needs the curator's decision, as a decision not taken, in the form that `exploring.md` gives. The reader of your report brings it to the curator, so don't leave one out because it seems too small to ask.
@@ -34,6 +34,8 @@ A brief says what to do at each of its points. For example, a brief can say that
 ## Timings and citations
 
 **A time holds for one machine and one boot.** The same stage once took 90 s on one host and 131 s on another with the same CPU model. So only a pair of timings taken in one run, the old code and then the new, measures a difference. In the checker (P-148) and in walk (P-30), only a slowdown of several times is looked for, and one pair shows it. A smaller difference needs a measurement whose design makes it robust. A quiet machine or a long run does not do that (P-206).
+
+One design that has worked answers the question whether a change made a program slower. Run both builds on one boot, in turn, in several pairs. Let each run do the same step many times, and compare the least time of a step in each. Other work on the machine can only add to a step, so the least time holds the least of it. Five pairs of 300 steps showed that a training step of microGPT had become 8 to 9 % faster. The machine was busy, and single times had said the reverse. The design shows nothing of a program's start. The benchmark suite has no design yet: that one is to be made with the curator.
 
 - A timing names its machine: `nproc`, the CPU by the `model name`, `cpu family`, `model` and `cpu MHz` lines of `/proc/cpuinfo`, the boot time (`uptime -s`), the load at start, the JDK, `FORTRESS_THREADS`. Two timings that do not name the same CPU lines and boot time are not comparable.
 - A result is quoted in the two to five lines of output that carry it, with the command. A file under `tmp/` is no source, since nobody else has it.
@@ -109,24 +111,22 @@ Two notes under `explorations/coordinator/map/` help you find where a fix belong
 
 ## Writing to the record
 
-**FACTS holds what is true of Fortress and changes what a later worker does.** So before you put something there, ask what a later worker would get wrong without it.
+**FACTS holds what is true of Fortress and changes what a later worker does.** Whoever writes an entry asks what a later worker would get wrong without it.
 
 **Say how far a fact reaches while you know it.** Only you know what your runs covered: which path, which types, which build. Later the sentence is taken to hold everywhere. Your wording gets rewritten afterwards, but nobody can add the limits. The one that is missed most easily is that somebody had changed the build for a trial.
 
 - Your brief says what you may write. If it is silent, you write the ledger, and hand facts over in your report.
 - Write FACTS and POSITIONS only with `explorations/coordinator/tools/record.py`, never by hand. `add` gives a new entry its number, and `set` rewrites an entry. `split F-87 KEPT NEW... --note WHY` divides an entry that holds more than one subject. F-87 keeps the line in KEPT, and each NEW file holds a new entry's line, without a number. Take the steps of a row's `split` (below). The tool writes the entry to `FACTS.md` or `POSITIONS.md`, and its earlier text to the history file beside it. It commits nothing: commit both files in one commit. Its header gives its usage.
-- If your brief lets you write FACTS, each fact is a new entry in the section of its topic, in the commit that establishes it. Its detail is in a section of your report: the file:line citations, the commands with their output, and the measured numbers. The entry points to that section, by your report's file and the section's heading. The entry holds what the hand-over below lists. The rest of its wording is rewritten to the record's form after your work.
-- If your brief does not let you write FACTS, each fact is handed over in the "For FACTS" item of your report, with:
-  - the fact as it stands now, in one sentence that names the construct, the operator, the class, the test or the file, and the path (walk or the compiled path) where it holds;
-  - its limits: the conditions, the exceptions, and the cases that neither your runs nor a test cover;
-  - the choice that a later worker would get wrong without it. If you can name none, the hand-over says so: the rewrite after your work decides whether the fact stays;
-  - the number that a decision rests on, if any, with what it counts, and the part of each ledger row if it falls into several;
-  - each defect that is not fixed, with a few words, by its ledger row as `R-307`, by its `XXX` test if it has no row, or by its file:line if you only read it in the code. If its repair is the curator's to decide, the hand-over says so, or gives the `P-` number of the decision;
-  - its evidence and its kind: the test that fails if the fact stops holding, or the command and the output that show it; for a measurement, also the commit and the machine that it measured. For a fact that you read in the code or inferred, that, and that no run shows it;
-  - for evidence from a build that you or a probe changed: whether the change makes the compiled path treat a named library class or function unlike a program's own, which P-190 rules out as a design. If so, also whether a change that names no library code would do the same for every program, as far as anybody knows;
-  - the section of your report that holds the detail.
-- An entry or a hand-over cites the code, the specification, a test or a command, never this skill or its parts: the skill rests on FACTS, and the entry would rest on itself.
-- If your brief lets you write FACTS, a wrong entry is rewritten in place. Otherwise the hand-over says that the entry is wrong, with the evidence.
+- If your brief lets you write FACTS, each fact is a new entry in the section of its topic, in the commit that establishes it. Its detail is in a section of your report: the file:line citations, the commands with their output, and the measured numbers. The entry points to that section, by your report's file and the section's heading. "POSITIONS and FACTS" above says what the entry holds. Its wording is rewritten to the record's form after your work.
+- If your brief does not let you write FACTS, hand each fact over in the "For FACTS" item of your report, in a few lines. Somebody else judges whether the record needs it, and words the entry. What stands in your report or in the code, they find there. So write what nobody can find afterwards:
+  - the fact, in a sentence;
+  - how far it reaches by your runs, and above all if a build had been changed for a trial;
+  - what shows it: a test, a run, or the code alone; for a measurement, also the commit and the machine;
+  - the section of your report that has the detail.
+
+  If you know what a later worker would get wrong without the fact, add a clause on it. If you know of nothing, hand the fact over all the same.
+- An entry cites the code, the specification, a test or a command, never this skill or its parts: the skill rests on FACTS, and the entry would rest on itself.
+- If your brief lets you write FACTS, a wrong entry is rewritten in place. Otherwise your report names the entry and says what is true, with the evidence.
 - POSITIONS holds each of the curator's decisions, in one place. A worker writes a decision there only if its brief gives the decision to it to record. `exploring.md` says what to do with evidence against one.
 - New files of the work go under `explorations/`. A file that only feeds a report, such as a table or a program, goes in an `evidence/` folder beside it, with no INDEX line. Another note or report directly in `explorations/` or `explorations/reviews/` has its line in INDEX: ``- `PATH`: `` and the text of its header comment, the `<!-- ... -->` with which it begins. The comment says what the note answers and what it found, in the words that a reader would search for. INDEX is read to learn whether a question has an answer already, and ten lines for the parts of one study would hide it.
 
