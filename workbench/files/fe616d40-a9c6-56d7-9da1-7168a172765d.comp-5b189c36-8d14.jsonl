@@ -101,3 +101,8 @@
 {"id": "23572b9b-14db", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 1, filtered"}
 {"id": "20e8c2a9-2310", "file": "explorations/compile-ladder/climb-batch-46/record-landing/diff.md", "version": "7ed7e4f5102b", "how": "read", "part": "part"}
 {"id": "f2aab153-ff13", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 1, filtered"}
+{"id": "070b1e09-8042", "file": "explorations/coordinator/process-engineering/record-growth/rungs.csv", "version": "2bc3ae872699", "how": "read", "part": "last 12, filtered"}
+{"id": "99140b84-cc27", "file": "explorations/compile-ladder/climb-batch-46/skills/writer-1.md", "version": "1d7d4b4f7a70", "how": "searched", "part": "86-86 89-89 91-91 93-93 95-97 99-99 101-109 111-111 113-116 118-118", "words": "rules\\b"}
+{"id": "99140b84-cc27", "file": "explorations/compile-ladder/climb-batch-46/skills/writer-1.md", "version": "1d7d4b4f7a70", "how": "read", "part": "part, filtered"}
+{"id": "99140b84-cc27", "file": "explorations/coordinator/FACTS.md", "version": "f41e86283678", "how": "read", "part": "part", "entries_cut": ["F-404"]}
+{"id": "089a6a1c-1108", "file": "explorations/coordinator/review-queue.md", "version": "cd9e8b466258", "how": "read", "part": "part, filtered", "entries": ["Q-725"]}
