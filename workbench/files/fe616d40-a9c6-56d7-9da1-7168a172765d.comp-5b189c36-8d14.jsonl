@@ -118,3 +118,4 @@
 {"id": "91994be7-26db", "file": "explorations/coordinator/FACTS.md", "version": "f41e86283678", "how": "read", "part": "--grounds"}
 {"id": "91994be7-26db", "file": "explorations/coordinator/FACTS.md", "version": "f41e86283678", "how": "read", "part": "--openings"}
 {"id": "91994be7-26db", "file": "explorations/coordinator/BOOT.md", "version": "8b7c44935bbd", "how": "read", "part": "1-75, filtered"}
+{"id": "667f92d1-91f9", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 1, filtered"}
