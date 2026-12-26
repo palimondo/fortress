@@ -269,7 +269,7 @@ const C_SECTION = [
 ].join('\n')
 
 const E_ENTRY = { id: 'E', slug: 'rung-chosen-declaration-kept', path: '/home/user/fortress-chosen-declaration-kept', branch: 'wip/rung-chosen-declaration-kept', expectedMinutes: 75, phase: '6',
-    writesState: false, testIsStage: false, gateJoins: [], expectedMoves: [], finishedPatch: true,
+    writesState: false, testIsStage: false, gateJoins: [], finishedPatch: true,
     title: "The checker keeps the declaration that a call chose, and one function says where its code stands",
     blurb: "the checker finds which declaration a method call, a field read or an assignment to a field runs, and keeps only its type, so the code generator searches again: the tree now holds the declaration, and one function says in which JVM method its code stands.",
     section: E_SECTION,
@@ -330,7 +330,7 @@ const E_ENTRY = { id: 'E', slug: 'rung-chosen-declaration-kept', path: '/home/us
     ] }
 
 const J_ENTRY = { id: 'J', slug: 'rung-check-of-checked-tree', path: '/home/user/fortress-check-of-checked-tree', branch: 'wip/rung-check-of-checked-tree', expectedMinutes: 70, phase: '6',
-    writesState: false, testIsStage: false, gateJoins: [], expectedMoves: [], finishedPatch: true, landsOnlyWith: ["E"],
+    writesState: false, testIsStage: false, gateJoins: [], finishedPatch: true, landsOnlyWith: ["E"],
     stackedOn: { start: "66e152e8aa370f5d3a9ae4f2db2f44f10cc04b84", rungs: ["E"] },
     title: "A check of the checked tree that counts, and a typecase of the right type",
     blurb: "what the later phases may rely on in the checked tree is written nowhere: one walk says for each node what it must hold, counts what breaks it, and refuses the kinds whose count is zero; a typecase gets its right type (R-1479).",
@@ -385,8 +385,7 @@ const J_ENTRY = { id: 'J', slug: 'rung-check-of-checked-tree', path: '/home/user
     ] }
 
 const P_ENTRY = { id: 'P', slug: 'rung-native-operation-node', path: '/home/user/fortress-native-operation-node', branch: 'wip/rung-native-operation-node', expectedMinutes: 75, phase: '6',
-    writesState: false, testIsStage: false, gateJoins: [], expectedMoves: [], finishedPatch: true, landsOnlyWith: ["J"],
-    expectedCounts: [{"suite": "fast-misc/NamingCzarJUTest", "by": -2, "why": "testForeign and testForeignOneLibrary go with the tables that they read; their assertions stand in NativeTypesJUTest"}],
+    writesState: false, testIsStage: false, gateJoins: [], finishedPatch: true, landsOnlyWith: ["J"],
     stackedOn: { start: "cf672c4f42ba80bb2b723e040476311d96a71e84", rungs: ["E", "J"] },
     title: "A native operation is a node of its own, and one table says which types cross",
     blurb: "the parser turns a native binding into an import of Java and a call under a made-up name that four later parts take apart again; the tree now holds a node with the helper and its types, and one table and one rule say which helper fits, on both paths.",
@@ -445,7 +444,7 @@ const P_ENTRY = { id: 'P', slug: 'rung-native-operation-node', path: '/home/user
     ] }
 
 const M_ENTRY = { id: 'M', slug: 'rung-one-plan-of-a-class', path: '/home/user/fortress-one-plan-of-a-class', branch: 'wip/rung-one-plan-of-a-class', expectedMinutes: 110, phase: '6',
-    writesState: false, testIsStage: false, gateJoins: [], expectedMoves: [], finishedPatch: true, landsOnlyWith: ["P"],
+    writesState: false, testIsStage: false, gateJoins: [], finishedPatch: true, landsOnlyWith: ["P"],
     stackedOn: { start: "58f899385c987047358a30ccd2a8d559a21d5bda", rungs: ["E", "J", "P"] },
     title: "One plan of a class's methods in place of seven passes",
     blurb: "seven passes decide one after another which methods the class of a trait or an object holds, each with a gap that the next one fills, and some programs run a wrong body in silence (R-1688, R-1740): one plan decides it from the checker's index.",
@@ -521,7 +520,7 @@ const M_ENTRY = { id: 'M', slug: 'rung-one-plan-of-a-class', path: '/home/user/f
     ] }
 
 const A_ENTRY = { id: 'A', slug: 'rung-one-evaluator-of-arguments', path: '/home/user/fortress-one-evaluator-of-arguments', branch: 'wip/rung-one-evaluator-of-arguments', expectedMinutes: 70, phase: '6',
-    writesState: false, testIsStage: false, gateJoins: [], expectedMoves: [], finishedPatch: true, landsOnlyWith: ["M"],
+    writesState: false, testIsStage: false, gateJoins: [], finishedPatch: true, landsOnlyWith: ["M"],
     stackedOn: { start: "82d0ed8fd2bf8bc40038f755fb926562fcb15e66", rungs: ["E", "J", "P", "M"] },
     title: "One evaluator of a call's arguments in place of five methods",
     blurb: "five methods of the code generator evaluate the arguments of a call, each a little otherwise, and a field tells one what another left: one evaluator, asked with what the called method takes, and one rule for the cast.",
@@ -586,7 +585,7 @@ const A_ENTRY = { id: 'A', slug: 'rung-one-evaluator-of-arguments', path: '/home
     ] }
 
 const R_ENTRY = { id: 'R', slug: 'rung-run-time-alone', path: '/home/user/fortress-run-time-alone', branch: 'wip/rung-run-time-alone', expectedMinutes: 60, phase: '6',
-    writesState: false, testIsStage: false, gateJoins: [], expectedMoves: [], finishedPatch: true, landsOnlyWith: ["A"],
+    writesState: false, testIsStage: false, gateJoins: [], finishedPatch: true, landsOnlyWith: ["A"],
     stackedOn: { start: "9cee5640eeb3a22f704bc84d24d7a68d57b7c75e", rungs: ["E", "J", "P", "M", "A"] },
     title: "The run time without the compiler, and a result whose type is a union",
     blurb: "a compiled program loads a thousand classes of the compiler's syntax tree before its first line, and a function whose result is a union or an intersection does not load (R-365, R-1421, R-1562): the run time names no class of the compiler, and an instance's class is made by one function.",
@@ -644,7 +643,7 @@ const R_ENTRY = { id: 'R', slug: 'rung-run-time-alone', path: '/home/user/fortre
     ] }
 
 const S_ENTRY = { id: 'S', slug: 'rung-every-error', path: '/home/user/fortress-every-error', branch: 'wip/rung-every-error', expectedMinutes: 65, phase: '6',
-    writesState: false, testIsStage: false, gateJoins: [], expectedMoves: [], finishedPatch: true, landsOnlyWith: ["R"],
+    writesState: false, testIsStage: false, gateJoins: [], finishedPatch: true, landsOnlyWith: ["R"],
     stackedOn: { start: "595ec192c3e2168f306ae2def748a77e0e5e1c15", rungs: ["E", "J", "P", "M", "A", "R"] },
     title: "Every error of a compile",
     blurb: "the check ends at the first step that finds an error, and the code generator at the first declaration that it refuses, so a programmer repairs one error to learn of the next (R-1286, R-1292): the steps stand in a list, each with what it needs, and errors that only follow from another are left out.",
@@ -705,7 +704,7 @@ const S_ENTRY = { id: 'S', slug: 'rung-every-error', path: '/home/user/fortress-
     ] }
 
 const F_ENTRY = { id: 'F', slug: 'rung-parts-that-fit', path: '/home/user/fortress-parts-that-fit', branch: 'wip/rung-parts-that-fit', expectedMinutes: 80, phase: '6',
-    writesState: false, testIsStage: false, gateJoins: [], expectedMoves: [], finishedPatch: true, landsOnlyWith: ["S"],
+    writesState: false, testIsStage: false, gateJoins: [], finishedPatch: true, landsOnlyWith: ["S"],
     stackedOn: { start: "9960657417b1416aaa94aaccf6b8f0895e25c774", rungs: ["E", "J", "P", "M", "A", "R", "S"] },
     title: "What a component publishes of its classes, and a run that refuses parts that do not fit",
     blurb: "a class file depends on which jars happen to lie in the cache (R-1610), a run starts parts that were not made for each other, and since the store came the imported components are not initialized before run, so a program can stop for good: a component publishes its classes' headers, a run checks its parts, and a build empties no cache.",
@@ -773,8 +772,7 @@ const F_ENTRY = { id: 'F', slug: 'rung-parts-that-fit', path: '/home/user/fortre
     ] }
 
 const C_ENTRY = { id: 'C', slug: 'rung-place-and-form', path: '/home/user/fortress-place-and-form', branch: 'wip/rung-place-and-form', expectedMinutes: 90, phase: '6',
-    writesState: false, testIsStage: false, gateJoins: [], expectedMoves: [], finishedPatch: true, landsOnlyWith: ["S"],
-    expectedCounts: [{"suite": "fast-misc/ArmInLineJUTest", "by": -1, "why": "testAnArmWithATryKeepsItsTask goes, since an arm with a try runs in line now, which the two other tests ask of it"}],
+    writesState: false, testIsStage: false, gateJoins: [], finishedPatch: true, landsOnlyWith: ["S"],
     stackedOn: { start: "5cde83ba8ec84c249edddbc17dedb71388e84e92", rungs: ["E", "J", "P", "M", "A", "R", "S", "F"] },
     title: "Whoever compiles an expression says what is wanted, and is told what was left",
     blurb: "the code generator leaves each value on the stack and whoever asked casts it, by eight functions with a rule each, so a branch, a try or a closure can lack its cast or its stack (R-322, R-526), and a call over a branch of pairs runs the wrong function in silence: one function converts what was left into what is wanted.",
@@ -900,9 +898,6 @@ RUNGS.forEach(r => {
   const lacks = [['the patch files', /\.patch\b/], ['the probe\'s REPORT.md', /REPORT\.md/], ['a paragraph "**Checks left.**", the checks that the probe did not run, or that there are none', /\*\*Checks left\.\*\*/]].filter(([, form]) => !form.test(r.section)).map(([what]) => what)
   if (r.finishedPatch && lacks.length) throw new Error('rung ' + r.id + ': its worker applies a finished patch (batch-roles/rung-patch.md), and its section does not name ' + lacks.join('; nor '))
   if (!Array.isArray(r.reasons) || r.reasons.length !== r.briefing.length) throw new Error('rung ' + r.id + ': reasons holds one line per briefing key, in order')
-  // expectedCounts: the rows of the gate's summary in which this rung takes tests away on purpose, for its comparison (step 5).
-  if (r.expectedCounts !== undefined && !(Array.isArray(r.expectedCounts) && r.expectedCounts.every(c => c && /^[a-z0-9-]+\/[A-Za-z0-9_]+$/.test(c.suite) && Number.isInteger(c.by) && c.by < 0 && typeof c.why === 'string' && c.why && !/[\t\n]/.test(c.why))))
-    throw new Error('rung ' + r.id + ': expectedCounts holds entries { suite: "<track>/<class>", by: a negative number, why: one line }')
   // stackedOn: { start, rungs }, for finished patches that were merged one on another before the launch. The rung's branch
   // starts at the commit start, the base with the patches of the rungs named, which stand before it in the manifest.
   const s = r.stackedOn, at = RUNGS.indexOf(r)
@@ -1036,10 +1031,9 @@ const reviewBrief = (gather, record, items, checkingByRung) => brief('reviewer o
 const checkerDeclared = (ec) => '"' + (ec.counts.length ? ec.counts.join(', ') : 'none') + '"' + (ec.crashes.length ? ' "' + ec.crashes[0].replace(/^[^:]*: /, '') + '"' : '')
 // told.cleared: the red lines that a judge has shown to be no fault. told.answered: those that a repair's own run answers.
 // told.part: what runs again after a repair and what stands (runsAgain), where that is not everything.
-const gateBrief = (name, expectedMoves, expectedChecker, specData, told) => brief('the gate', ['main-tree.md', 'gate.md'],
-  { GATE: name, LEAVING: [].concat.apply([], expectedMoves.map(m => m.match(/\btests\/[A-Za-z0-9_.]+\.fss\b/g) || [])).join(' ') }, [
-  ['What this batch adds to the steps', '- Step 4, testSpecData: ' + specData + '.\n- Step 7, declared to leave the list: ' + (expectedMoves.join('; ') || 'none') + '.\n- Step 8, CHECKER_DECLARED: ' + checkerDeclared(expectedChecker)
-    + (expectedChecker.tests.length ? '\n- Step 5, test counts that go down on purpose. Their lines for the summary, tab-separated as they are here:\n\n' + expectedChecker.tests.join('\n') : '')],
+const gateBrief = (name, expectedChecker, specData, told) => brief('the gate', ['main-tree.md', 'gate.md'],
+  { GATE: name }, [
+  ['What this batch adds to the steps', '- Step 4, testSpecData: ' + specData + '.\n- Step 8, CHECKER_DECLARED: ' + checkerDeclared(expectedChecker)],
   told && told.part && ['Only some steps run again', 'A repair changed the tree, and its judge ruled what it can reach. Run again, by gate.md, "When only some steps run again": ' + (told.part.steps.join(', ') || 'none of the steps below the build') + '.\n\nThe others stand as they ran. Each has a line for the summary, tab-separated as it is here:\n\n' + told.part.stand.map(x => ['# stands', x.step, x.gate, x.head, x.why].join('\t')).join('\n')],
   told && told.cleared.length > 0 && ['Red lines of the gate before, which its judge cleared', json(told.cleared)],
   told && told.answered.length > 0 && ['Red lines of the gate before, which a repair\'s own run answers', json(told.answered)]])
@@ -1608,11 +1602,9 @@ const notLanded = rungs.filter(r => !isApproved(r))
 const withheld = rungs.filter(r => r.state === 'withheld')
 if (withheld.length) log('Withheld by landsOnlyWith: ' + withheld.map(r => r.withheldReason).join('; '))
 const approvedEntries = RUNGS.filter(m => approved.some(a => a.rung === m.id))
-const expectedMoves = [].concat.apply([], approvedEntries.map(m => (m.expectedMoves || []).map(x => m.id + ': ' + x)))
 const expectedChecker = {
   counts: approvedEntries.filter(m => m.expectedCheckerCount !== undefined).map(m => m.id + ': ' + m.expectedCheckerCount),
   crashes: approvedEntries.filter(m => m.expectedCheckerCrash !== undefined).map(m => m.id + ': ' + m.expectedCheckerCrash),
-  tests: [].concat.apply([], approvedEntries.map(m => (m.expectedCounts || []).map(c => ['# count-declared', c.suite, c.by, 'rung ' + m.id + ': ' + c.why].join('\t')))),
 }
 // testSpecData, which an approved rung brings into the gate, or which the last landed summary already carries.
 const bringsSpecData = approvedEntries.filter(m => (m.gateJoins || []).includes('testSpecData')).map(m => m.id)
@@ -1700,7 +1692,7 @@ const checkingByRung = approved.map(r => ({ rung: r.rung, branch: r.branch, stat
 
 // The gate, and beside it the record and then the review. The gate commits nothing, and the other two commit one after the
 // other, so that no two agents ever commit here at once.
-const gateRun = callAgent(gateBrief('gate', expectedMoves, expectedChecker, specData), { label: 'gate', phase: 'Gate', schema: GATE_SCHEMA, model: OPUS })
+const gateRun = callAgent(gateBrief('gate', expectedChecker, specData), { label: 'gate', phase: 'Gate', schema: GATE_SCHEMA, model: OPUS })
 gateRun.catch(() => null)
 // No batch lands without its record. If its writer returns nothing three times, the gate is let come to its end, and the run
 // stops with the code committed and nothing pushed; a resume goes on here.
@@ -1758,7 +1750,7 @@ const answers = (by, r, lines) => answered.push(...lines.filter(l => answeredBy(
 async function gateAgain(name, label, again) {
   const part = again && again.steps ? { steps: again.steps, stand: again.stand.map(x => Object.assign({}, ranIn[x.step], x)) } : null
   if (!part) answered.length = 0
-  const g = await callAgent(gateBrief(name, expectedMoves, expectedChecker, specData, { part, cleared, answered }), { label, phase: 'Gate', schema: GATE_SCHEMA, model: OPUS })
+  const g = await callAgent(gateBrief(name, expectedChecker, specData, { part, cleared, answered }), { label, phase: 'Gate', schema: GATE_SCHEMA, model: OPUS })
   ran(name, g, part && part.steps)
   const stands = (step) => !!part && !part.steps.includes(step)
   const left = afterGate.map(e => Object.assign({}, e, { paths: [], runs: e.runs.filter(r => stands(stepOfRun(r))), countChanges: e.countChanges.filter(c => c && stands(ROW_STEP(String(c.suite)))) }))

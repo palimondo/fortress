@@ -1,5 +1,5 @@
 #!/bin/bash
-# run.sh <list> <base|-> <work-dir> <out-dir> [declared ...]: the interpreter's suite on the compiled path, the
+# run.sh <list> <base|-> <work-dir> <out-dir>: the interpreter's suite on the compiled path, the
 # gate's step 7 (POSITIONS.md, P-103, "The suite's verdict is the check."; a batch's gate, ../../batch-roles/gate.md).
 #
 # <list> holds, below its "#" lines, one "program<TAB>library" line per program of ProjectFortress/tests/ that
@@ -14,7 +14,7 @@
 # judge.py beside this script judges each by its own verdict, as the suite's harness judges it under walk, never
 # against an earlier run, writes <out-dir>/verdicts.tsv and <out-dir>/list.tsv (the list after this run, which
 # the gate's commit stage lands in the list's place) and prints its lines (its header). Exit 1 when a listed
-# program fails, not renamed, and no [declared] argument names it: a program that a rung declared leaving the list.
+# program fails, not renamed. Nobody names beforehand a program that will fail: the reason stands in the rung's report.
 #
 # The two libraries run at once, each in <work-dir>/<library>/. First one JVM compiles all its programs, one after
 # another (compile_all; CompileSuite.java beside this script): a program gets 120 s, one past half of that a SLOW line,
@@ -43,13 +43,12 @@
 # build.
 # Check the judge with: python3 -B explorations/coordinator/tools/suite-compiled/test_judge.py
 set -u
-U='usage: run.sh <list> <base|-> <work-dir> <out-dir> [declared ...]'
-[ $# -ge 4 ] || { echo "$U" >&2 ; exit 2 ; }
+U='usage: run.sh <list> <base|-> <work-dir> <out-dir>  (no program is named that will leave the list: its reason stands in the report)'
+[ $# -eq 4 ] || { echo "$U" >&2 ; exit 2 ; }
 HERE=$(cd "$(dirname "$0")" && pwd)
 ROOT=$(cd "$HERE/../../../.." && pwd)
 abs () { case "$1" in /*) echo "$1" ;; *) echo "$ROOT/$1" ;; esac ; }
 LIST=$(abs "$1") BASE=$2 W=$(abs "$3") O=$(abs "$4")
-shift 4
 cd "$ROOT" || exit 2
 [ -f "$LIST" ] || { echo "no list: $LIST" >&2 ; exit 2 ; }
 [ "$BASE" = - ] || git rev-parse -q --verify "$BASE^{commit}" > /dev/null || { echo "no such base: $BASE, so nobody would know the batch's own programs" >&2 ; exit 2 ; }
@@ -189,4 +188,4 @@ SUITE_JAVA_FLAGS=${SUITE_JAVA_FLAGS:-}   # more options for the compiling JVM, a
 lane "$W/prelude" > "$W/prelude/lane.txt" 2>&1
 wait
 cat "$W/prelude/lane.txt" "$W/one/lane.txt"
-python3 -B "$HERE/judge.py" "$LIST" "$W" "$O" "$@"
+python3 -B "$HERE/judge.py" "$LIST" "$W" "$O"
