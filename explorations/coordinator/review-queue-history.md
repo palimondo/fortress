@@ -4,6 +4,17 @@
 
 ## (a) Settled or stale: these leave the lists
 
+### Settled on 2026-12-26, before the compaction (1)
+
+- **725, In which order does the coordinator read FACTS at a boot?** Settled 2026-12-26 by the curator's own words, given before the item was opened: the facts that the decisions cite whole, then `POSITIONS.md` whole, then the openings of the other facts. 17 November, 06:14 UTC (`d6c8d9a7`): "a script that extracts subset of facts referred to in positions, and then the positions." 24 November, 12:47 (`378b48f0`): the grounds first, "because otherwise your attention cannot connect those positions to the correct meaning". 25 December, 23:06 (`cd7109a6-022d`): "after that, you load the remaining facts only by their openings". Built: `positions-facts.sh --grounds` and `--openings`; the `coordinator` skill, "The boot", step 4 (`ae7138bb2c`). The item as it stood called the mixed print the default, since nobody had looked up these words.
+   - Its line in the queue's head: **725.** The order in which the coordinator's boot prints FACTS: section by section, as now, or first the facts on which his decisions rest, whole, and then the openings of the others. Default, as landed: section by section.
+   - The item as it stood: 725. **In which order does the coordinator read FACTS at a boot?** After each compaction the coordinator reads FACTS anew by a script, `positions-facts.sh --boot`. It prints whole each entry on which a decision of his rests, and of every other entry the title. Today it goes through FACTS section by section, so whole entries and titles stand mixed. In the night of 25 December a commit put the whole entries first, all together, and the titles after them (`ac3255ea00`). A commit 25 minutes later took that back, "since the order waits for the curator's word" (`0718d9c3b0`), and no item asked him. Opened 2026-12-26 at climb batch 46's landing, from its post-batch review.
+   - Landed: section by section. Default, as landed: it stays so.
+   - The other way: the facts under his decisions first and whole, then the titles of the others.
+   - Its cost: small, since the change is written (`ac3255ea00`). Both orders print the same entries, so the boot gets no smaller. No size on record says which one the coordinator works better from.
+   - Home: `explorations/coordinator/tools/positions-facts.sh`; the `coordinator` skill, `SKILL.md`, "The boot", step 4; `reviews/batch-46-review.md`, section 9 and its list, item 4
+   - Needed by: no planned work (set by the landing workflow).
+
 ### Settled on 2026-12-25, after the landing of climb batch 45's run 1 (6)
 
 - **720, What runs where two methods of a generic type become one at an instance (R-1244)?** Settled 2026-12-25, about 10:55 UTC, by the coordinator: way a, the one that is more specific as written runs, on both paths. Its ground: the type group's last paper (`Papers/Welterweight/`) checks a type's methods once, on the declaration, and sorts them there, so that the first applicable one runs; the team's type checker judged so; and both paths already do it where the second method is inherited. The curator was told at 10:56 UTC, and one word turns it round. The compiled half is rung M of climb batch 46; walk's half, R-1811, a repair in `OverloadedFunction`, and the specification's sentence come in the batch after (PLAN, the list for the next planning). Home: `compile-ladder/plan-46/ask-720.md`; R-1811.
