@@ -26033,3 +26033,33 @@ note added
 rewritten
 
 | 1689 | compiled, a call that opens a value to a type dies when it runs: `inside(b)` for `b: AnyBox`, `trait AnyBox comprises Box[\E\] where [\E extends Shape\]`, `inside[\E extends Shape\](b: Box[\E\]): ZZ32`: 'ClassCastException: class Box⟦Sq⟧ cannot be cast to class Box⟦E#3⟧'; walk runs it | NEGATIVE-VERIFIED | implementation gap (codegen) | `Specification/basic/trait-parameters.tex`, "Where Clauses" | `explorations/perf-probes/dying-programs/programs/ReceiverOpened.fss` | probe dying-programs | siblings: R-1173, R-1369, R-1430. Seen at c2b0374e03, against the one library; the code before the call runs. The checker opens the variable at the call and gives it a fresh type; the code generator then names the callee's class, and casts the argument, at that type. At a size, such a call reads the size off the value when it runs (`CodeGen.openedSizeCall`), and there is no such reading for a type. A program that calls a generic function, operator or dotted method so compiles (`compiler_tests/OpenTypeCallsCompiled.test`; `compiler/TreeCheck.java` lists the three kinds as open) and dies at the call. A dotted method's call: 'NoClassDefFoundError: CONST'. |
+
+### Row 305
+
+rewritten
+
+| 305 | the compiled path has no array type: `Array`, `Array1`/`2`/`3` and `Vector` are undefined and there is no generic `array[\T\]` constructor; the prelude ships only `ZZ32Vector` and `StringVector` | NEGATIVE-VERIFIED | library gap vs spec (prelude) | `library/default-libraries.tex`, "FortressLibrary" (subsection Array support, typeset from `Library/FortressLibrary.fsi`) | `explorations/run-c4/src/FlatArrays.fss` | kernels probe | siblings: R-310. `fortress compile` of `explorations/run-c4/src/FlatArrays.fss` stops in DISAMBIGUATE (77 errors at `b176a4b79`: `Array is undefined.` 60, `Array3` 11, `Vector` 6), and so do three microGPT-shaped kernels, whose `SQRT`, `^` and `RR64` juxtaposition compile. `array[\RR64\](4)` gives `Function array is not defined.` No minimal shim: `FlatArrays` uses the array protocol (`fill`, `map`, `ivmap`, `t()`, `get`/`put`/`init0`/`replica`, `import NatReflect`), `NativeArray.fss` plus about 1,000 lines of `FortressLibrary` (R-310). Vectors: `CompilerBuiltin.fsi:563`, `:582`. Report `explorations/perf-probes/kernels/REPORT.md`. full text: history, R-305 |
+
+### Row 314
+
+rewritten
+
+| 314 | the compiled path's prelude lacks the specification's comparing `assert(x: Any, y: Any, failMsg: Any...)` and its `deny`, declaring them only at `ZZ32`, `String` and `Character`, so a call such as `assert(3 IN C, true, "...")` is refused: `Could not check call to function assert` | NEGATIVE-VERIFIED | implementation gap (prelude) | `library/default-libraries.tex`, "FortressLibrary" (subsection Assertions, typeset from `Library/FortressLibrary.fsi`) | none | ladder rung 4 | siblings: R-604. `Library/CompilerLibrary.fsi:45-58` declare `assert` at `(ZZ32, ZZ32)` and `(String, String)`, with or without a message, and at `(Character, Character, String)`, and `deny` at the three-argument shapes; a `(Boolean, Boolean, String)` call, a pair of objects or a second message value is refused, as in the team's four `objectCC_*mutVar*` tests (`explorations/compile-ladder/baseline-2026-09-19/ladder.tsv:315-318`). The `Any` form cannot be copied: `opr ===` over `Any` compares boxes, and a varargs parameter's use is refused there (R-604). Workaround: `assert(3 IN C, "...")` (`:36`). full text: history, R-314 |
+
+### Row 1794
+
+rewritten
+
+| 1794 | compiled against the compiler's prelude, a program that imports the interpreter's library, `import FortressLibrary.{...} except { Maybe }`, itself or through an api, is refused at name binding, 'Type name may refer to: FortressLibrary.Exception, CompilerBuiltin.Exception' | NEGATIVE-VERIFIED | design limit (prelude) | `basic/components/source-code.tex`, "Import Statements" | `ProjectFortress/tests/ImportExceptLibrarysWalk.fss` | the gate of climb batch 45, step 7 | siblings: R-71, R-288. The program is valid; walk runs it, and so does the one library. The prelude is imported beside the library that the program names, so a name of both stands for two things, and one that the prelude lacks is undefined, 'DelegatedIndexed is undefined.': 1793 errors. An api that imports `FortressBuiltin` stops its client so too, 294 errors. In `tests/`: `ImportAliasTypeWalk`, `ImportAliasFunctionWalk`, `ImportedOperatorNamedAsLibrarysWalk`, `InheritedMethodUnimportedApiWalk`, `OnDemandOperatorMethodBesideFunctionWalk`, `XXXImportAliasBesideLibrarysTypeWalk`. The switch-over deletes the prelude. Workaround: `FORTRESS_LIBRARY=one`. |
+
+### Row 1659
+
+note added
+
+| 1659 | both paths refuse a component's own trait or object whose name an on-demand import offers, the library's own names among them: `trait T end` beside `import ReachB.{...}`, whose api declares a `trait T`, 'Type name may refer to: T, ReachB.T' | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/components/source-code.tex`, "Import Statements" | `ProjectFortress/tests/XXXImportLocalCollision.fss` | climb batch 42d rung A3's skeptic | siblings: 813, 1592. The text imports a name on demand only where the component provides no explicit declaration of it. `TopLevelEnv.explicitTypeConsNames` adds the on-demand names to the unit's own (`compiler/disambiguator/TopLevelEnv.java:342` at 95bfc4937d), against `TypeNameEnv`'s comment, and the trait's self type then names two types (`TypeDisambiguator.handleTypeName`). Probes, base and 95bfc4937d alike: `StarOwn`, as above, walk and compiled on the prelude, rc 255; `OwnMaybe`, `trait Maybe end` with no import, walk 'Type name may refer to: Maybe, FortressLibrary.Maybe', rc 255. |
+
+### Row 1806
+
+note added
+
+| 1806 | under walk, a native binding with a contract loads and stops at its first call: `neg(x: ZZ32): ZZ32 requires { x > 0 }` bound to `simpleIntArith.intNeg`, 'Cannot evaluate the node NativeOperation' | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification/basic/functions.tex`, "Function Contracts" | `ProjectFortress/tests/XXXNativeHelperContractWalk.fss` | climb batch 46 rung P's skeptic | siblings: R-781. Walk's rewrite puts the contract's checks and the body into one block (`interpreter/rewrite/DesugarerVisitor.java`, `forFnDecl`), and the loader looks for a native that is the whole body (`interpreter/glue/NativeApp.java`, `checkAndLoadNative`). Before the rung the call ended in the library's `fail`, 'Implementation should not invoke builtinPrimitive'. The code generator refuses every function with a contract. No library binding has one. Workaround: a function with the contract that calls the binding. |
