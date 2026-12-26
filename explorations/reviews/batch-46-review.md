@@ -308,7 +308,7 @@ New rules that the rungs offer stand in `RECORD.md`, "Rules from the rungs". In 
 **Ready, no rung needed**
 
 1. **The role files of rungs and skeptics:** a new test that holds a call which no run makes goes through `link-check.sh`, and brings its line of `known.tsv`.
-2. **A guard on `main`:** from the first commit of the gather to the landing nothing is pushed from the main tree. A line in `batch.md`, or better, a hook that refuses.
+2. **A guard on `main`:** from the first commit of the gather to the landing nothing is pushed from the main tree. A line in `batch.md`, or better, a hook that refuses. (The coordinator: not built. The curator declined it at 22:25 UTC on 25 December: "Why should push be a problem? We are pushing all the time.")
 3. **The rule of item 3 of the last list,** in the same files: a rung that changes how a call is chosen tries a plain function, a generic one, a method and an operator.
 4. **The boot's order:** ask the curator, or put `ac3255ea00`'s order back.
 5. **The record's writer** answers for each draft what a worker would see without it (section 8).
