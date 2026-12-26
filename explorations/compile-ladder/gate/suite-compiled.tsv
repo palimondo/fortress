@@ -24,6 +24,7 @@ tests/ArrayFactoryNumberTypes.fss	one
 tests/ArrayFactoryOtherTypes.fss	one
 tests/ArrayInferredElementVectorWalk.fss	one
 tests/ArrayLiteralWholeStaticArgsSizeWalk.fss	one
+tests/ArrayOpsMisspeltWalk.fss	one
 tests/ArrayScalarExtension.fss	one
 tests/AsExprSimple.fss	one
 tests/AsIfCallsWalk.fss	one
@@ -226,6 +227,7 @@ tests/NatOpenWalk.fss	one
 tests/NatPowerOutOfRangeWalk.fss	one
 tests/NatReflectTest.fss	one
 tests/NatValueZZ32Walk.fss	one
+tests/NativeHelperCoercionWalk.fss	one
 tests/NativeHelperFamilyAsFloatWalk.fss	one
 tests/NativeHelperFamilyCharWalk.fss	one
 tests/NativeHelperFamilyFloatBitsWalk.fss	one
@@ -236,6 +238,15 @@ tests/NativeHelperFamilyUnsignedWalk.fss	one
 tests/NativeHelperFamilyZZ32Walk.fss	one
 tests/NativeHelperFloatCarriedWalk.fss	one
 tests/NativeHelperFloatMixedWalk.fss	one
+tests/NativeHelperLocalFunctionWalk.fss	one
+tests/NativeHelperMisspeltWalk.fss	one
+tests/NativeHelperOwnFlatStringResultWalk.fss	one
+tests/NativeHelperOwnFlatStringWalk.fss	one
+tests/NativeHelperOwnJavaStringWalk.fss	one
+tests/NativeHelperOwnOperationFormsWalk.fss	one
+tests/NativeHelperOwnOperationMisfitWalk.fss	one
+tests/NativeHelperOwnZZ8ResultWalk.fss	one
+tests/NativeHelperOwnZZ8SelfWalk.fss	one
 tests/NativeHelperRationalArgumentWalk.fss	one
 tests/NativeHelperReaderWalk.fss	one
 tests/NativeHelperShiftPowerWalk.fss	one
@@ -449,8 +460,10 @@ tests/XXXInferUntypedLambdaResultWalk.fss	one
 tests/XXXInitializerCallReadsLaterMutableWalk.fss	one
 tests/XXXListMapPairFunctionWalk.fss	one
 tests/XXXNatSizeExclusionWalk.fss	one
+tests/XXXNativeHelperWiderResultWalk.fss	one
 tests/XXXNumeralAtFunctionValueWalk.fss	one
 tests/XXXNumeralBesideAnyWalk.fss	one
+tests/XXXNumeralInPairArgumentWalk.fss	one
 tests/XXXNumeralPairsAtTypeParameterWalk.fss	one
 tests/XXXNumeralTypeParameterWalk.fss	one
 tests/XXXOprParamMethodWalk.fss	one
