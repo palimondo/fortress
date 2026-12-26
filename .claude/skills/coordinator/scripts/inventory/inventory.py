@@ -170,10 +170,11 @@ def look(things, b=None):
         there = home.lower() != 'none' and (all(re.search(r'^\| *%s *\|' % n, files[LEDGER], re.M) for n in rows) if rows else True)
         for n in re.findall(r'(?:item|queue)\D{0,6}(\d{3})\b', home):
             there = there and re.search(r'\b%s\.' % n, files[C + 'review-queue.md']) is not None
-        for name, start in re.findall(r'\b(PLAN|HELD): *([^;]+)', home):
+        for name, start in re.findall(r'\b(PLAN|HELD|BOOT|LOG): *([^;]+)', home):
             start = plain(start)
-            start = start[:28] if name == 'PLAN' else (re.search(r'\d\d \d\d', start) or ['a time'])[0]
-            there = there and start in plain(files[C + name + '.md'])
+            start = (re.search(r'\d\d \d\d', start) or ['a time'])[0] if name == 'HELD' else start[:28]
+            text = '' if name == 'LOG' and b else batch_log(now()[:10] + 'T00:00:00', None) if name == 'LOG' else files.get(C + name + '.md') or held(C + name + '.md', b)
+            there = there and start in plain(text)
         if home.lower() != 'none' and not there:
             x['said'], home = home, 'none'
         x['home'] = 'none' if home.lower() == 'none' else home

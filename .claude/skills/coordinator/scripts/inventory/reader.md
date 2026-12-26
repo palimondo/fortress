@@ -7,7 +7,7 @@ Take the inventory of this stretch: every thing that stands open at its end. The
 - promise: the coordinator said that it will do, look up, bring or tell something later, and it hasn't.
 - trouble: the coordinator, a review or a worker named a fault, a gap, a wrong answer, a stale text or a thing left undone, and it is not mended.
 
-For each give its home: the one place in the files that makes somebody take care of it. Homes are a row of the gap ledger (`R-1831`), an item of the review queue (`queue 725`), a line of PLAN (`PLAN: ` and its first six words, copied), or a line of the held list (`HELD: ` with its time, copied). Nothing else is a home, except the batch's log while that batch runs. The boot note is written anew at each cut of the context, so what stands only there gets lost. It holds what runs at this moment, and nothing more. Nobody comes back to a test, a report, a review, a commit message, a file in a scratchpad or the talk itself. If you see no home, write "none". Never guess a number.
+For each give its home: the one place in the files that makes somebody take care of it. Homes are a row of the gap ledger (`R-1831`), an item of the review queue (`queue 725`), a line of PLAN (`PLAN: ` and its first six words, copied), a line of the held list (`HELD: ` with its time, copied), and, while a batch runs, a line of the batch's log (`LOG: ` and its first six words, copied). The boot note is written anew at each cut of the context. So it is a home only for a rule of the curator's about the coordinator's own work that no skill holds yet (`BOOT: ` and its first six words, copied). Nothing else is a home. Nobody comes back to a test, a report, a review, a commit message, a file in a scratchpad or the talk itself. If you see no home, write "none". Never guess a number.
 
 Rules:
 
@@ -44,5 +44,5 @@ Rules:
 
 # Your answer
 
-A JSON list and nothing else, at most 25 things. Those without a home first, and of these the ones first that would cost the curator most. [] if nothing stands open.
+A JSON list and nothing else, at most 25 things. Those without a home first, and of these the ones first that would cost the curator most time or lead them to a wrong decision. [] if nothing stands open.
 [{"id": "the ID of the message or report", "who": "curator", "coordinator" or "worker", "words": "its words, copied, at most 20", "what": "in one plain sentence of at most 25 words what is open", "kind": "question", "order", "promise" or "trouble", "home": "the place, or none", "search": ["two or three single words that a line about this thing would hold, the rarest first"]}]

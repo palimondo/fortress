@@ -1000,6 +1000,7 @@ The curator, 2026-12-26, 08:29 UTC (`9c46904f-df00`): "We need a name for this a
 - `scripts/inventory/session.md`: the coordinator's task. The skill writer's: the things that the coordinator is about to write about come first and the curator's message does not wait for the rest; the check-in file while a batch has the main tree; the line for a thing that has its home already, since the reader does not see an unchanged file.
 - `scripts/inventory/reader.md`: a question that is the curator's to decide counts as a question, as the reader of the night of 25 December took it already; the batch's log as the one exception stands beside "Nothing else is a home". The skill writer's.
 - `scripts/inventory/reader.md`, a trouble that was set aside in a message to the curator: proposed by the skill writer, settled by the coordinator, who bound it to such a message, since the curator can object to what they see. "Unless the curator objected" is the skill writer's.
+- The cold read of the same day, settled by the coordinator: the boot note as a home for a rule of the curator's that no skill holds yet, for "What he says holds" (`SKILL.md`, `reader.md`); what is run before "nothing is owed" (`analysis.md`); the boot without a list; in `session.md`, the search before the order to write; the form of a line of the batch's log and one name for it; smaller words. That both tools are run before "nothing is owed", and `--now` where no list was taken, are the skill writer's.
 
 ## The project is public, 2026-12-26
 
