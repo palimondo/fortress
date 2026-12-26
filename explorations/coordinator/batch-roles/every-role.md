@@ -22,7 +22,7 @@ Two kinds of step are not yours: one that cannot be undone, and one that acts ag
 - `$BASE_BUILD` is the build that every rung's tree is copied from. Nobody builds, compiles or runs in it. The old code runs through `$BASE_BUILD/explorations/coordinator/tools/old-fortress.sh $BASE_BUILD <a caches folder of your own> <fortress arguments>`.
 - Do not run again what stands: a build, a suite, a stage or a measurement of the same code that your message, a report or a log gives. Cite it.
 - What your role does not commit goes under the `tmp/` of the tree that you work in, in a folder of your own. All agents of the run share the session's scratch folder: write nothing there.
-- Cite code as `file:line`, a result by its command and the few lines that show it, and never a file under `tmp/`. No name of an AI model goes into a file or a commit message.
+- Cite code as `file:line` in a report and in a row of the ledger. In a draft or an entry of FACTS, cite it by the method's name. Cite a result by its command and the few lines that show it, and never a file under `tmp/`. No name of an AI model goes into a file or a commit message.
 - At the end run `echo $(cat /proc/stat /proc/vmstat 2>/dev/null | sed -n 's/^btime //p; s/^oom_kill //p')`, and return what it prints in `killed`: when the machine started, and how many programs the system has killed since, because the memory was full. If it prints nothing, return an empty text.
 
 ## If you start on work that is already there

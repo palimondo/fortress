@@ -30,12 +30,12 @@ Every brief reads the record only through `facts-extract.sh`, `record.py` and `l
 
 ## Running it
 
-After the post-batch review is committed:
+After the post-batch review is committed, and the entries of the clarity workflow's run after the batch stand on `main`:
 
     Workflow({ scriptPath: '/home/user/fortress/explorations/coordinator/tools/record-landing/record-landing.js',
                args: { batch: 'N', base: 'BASE', landing: 'LANDING' } })
 
-It makes `/home/user/fortress-landing-N` on the branch `record/landing-N` at `main`'s head. One run does the whole landing, as the `coordinator` skill's `references/batch.md`, "The landing", step 4, says: after the record is pushed, the same run goes on to the orientation update, the skill update and the revival page, with no step of the coordinator's between.
+It makes `/home/user/fortress-landing-N` on the branch `record/landing-N` at `main`'s head. One run does the whole landing, as the `coordinator` skill's `references/batch.md`, "The landing", step 5, says: after the record is pushed, the same run goes on to the orientation update, the skill update and the revival page, with no step of the coordinator's between.
 
 A landing whose record already landed and was pushed runs those stages alone with `late`, the same arguments and `late: true`:
 
@@ -70,7 +70,7 @@ The coordinator then reviews the commits on `main`: `git show --stat` of each co
 
 ## The skill update
 
-After the orientation update, the workflow brings the `fortress-repo` skill in line with the landing, by the `coordinator` skill's `references/batch.md`, "The landing", step 4, and `references/skill-rewrite.md`, "The method", step 7. No step of the coordinator's comes between. Each driver waits in steps of 230 s, under the five minutes that its prompt cache lives.
+After the orientation update, the workflow brings the `fortress-repo` skill in line with the landing, by the `coordinator` skill's `references/batch.md`, "The landing", step 5, and `references/skill-rewrite.md`, "The method", step 7. No step of the coordinator's comes between. Each driver waits in steps of 230 s, under the five minutes that its prompt cache lives.
 
 1. **The task.** `skills.sh N 1` writes `task-1.md`: the standing rules of `skill-task.md`, then the landing's data from the main tree. The data is the landing's own list of the skill sentences that it made false: the landed `diff.md`'s section "For the skill writer", if the judge wrote one, and else the bullets of its "For the coordinator" that name the skill, which the judge copies from the sort's `owed.md`; the same bullets of `owed.md`, which give each sentence's ground; and the "For the skill writer" sections of `entries-report.md` and `routing-report.md`, one that holds only "None." left out. A report without that heading gives each section whose heading names the skill writer, and a NOTE line at the head of the output and in the data says so; an `entries-report.md` with none, which its brief asks for in every run, gets a NOTE line too. Then `diff.md`'s "POSITIONS", and the orientation update's verdicts: its `judgement.md` if its judge ran, or that its admission admitted nothing. If no line names the skill and the judge did not run, no writer starts, and no page or cold read follows. Climb batch 25's landing gives the instance (`skills.sh 25 1 --dry-run` prints its task): its data names the seven sentences that the coordinator's own task to the writer brought in line at that landing; the task's two other changes, a wait cap and a reading rule, came from the review's findings on the process, which stay the coordinator's.
 2. **The writer.** `skills.sh` starts a fresh skill writer on the task (`../skill-writer.sh new`), with the standing brief `../../skill-writer-brief.md`. It installs each section that the orientation judge judged "install", word for word, and the lines of `sources-mapping.md`; brings each listed sentence in line, after it reads the entry or row that grounds it; checks each sentence that rests on a changed decision; edits only `fortress-repo`; and commits on `main` by named paths, without pushing. Its session is kept under `tmp/record-landing-N/skill-writer/` (`SKILL_WRITER_STATE`), so the coordinator's own writer session stays as it was. `skills.sh` prints the writer's report, the base, the commits since the base that touch `.claude/skills/`, and the parts that they changed, `sources.md` left out.
