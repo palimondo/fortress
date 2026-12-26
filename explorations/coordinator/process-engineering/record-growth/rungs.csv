@@ -336,12 +336,12 @@ batch 45,07584b10b,2026-12-25 05:03:06Z,F,4,api tool and tests that were owed
 batch 45,07584b10b,2026-12-25 05:03:06Z,Q,4,four wrong programs refused
 batch 45,07584b10b,2026-12-25 05:03:06Z,V,4,valid programs that died at a parameter
 batch 45,07584b10b,2026-12-25 05:03:06Z,U,4,results at their declared types
-batch 46,a39023065,2026-12-26 00:17:35Z,E,6,the declaration that a call chose is kept to the code
-batch 46,a39023065,2026-12-26 00:17:35Z,J,6,a check of the checked tree
-batch 46,a39023065,2026-12-26 00:17:35Z,P,6,a native operation as a node and one table of its types
-batch 46,a39023065,2026-12-26 00:17:35Z,M,6,one plan of a class's methods
-batch 46,a39023065,2026-12-26 00:17:35Z,A,6,one evaluator of a call's arguments
-batch 46,a39023065,2026-12-26 00:17:35Z,R,6,the run time without the compiler
-batch 46,a39023065,2026-12-26 00:17:35Z,S,6,every error of a compile
-batch 46,a39023065,2026-12-26 00:17:35Z,F,6,a run refuses parts that do not fit
-batch 46,a39023065,2026-12-26 00:17:35Z,C,6,each expression is told what is wanted of it
+batch 46,3602d9662,2026-12-26 00:17:35Z,E,6,the declaration that a call chose is kept to the code
+batch 46,3602d9662,2026-12-26 00:17:35Z,J,6,a check of the checked tree
+batch 46,3602d9662,2026-12-26 00:17:35Z,P,6,a native operation as a node and one table of its types
+batch 46,3602d9662,2026-12-26 00:17:35Z,M,6,one plan of a class's methods
+batch 46,3602d9662,2026-12-26 00:17:35Z,A,6,one evaluator of a call's arguments
+batch 46,3602d9662,2026-12-26 00:17:35Z,R,6,the run time without the compiler
+batch 46,3602d9662,2026-12-26 00:17:35Z,S,6,every error of a compile
+batch 46,3602d9662,2026-12-26 00:17:35Z,F,6,a run refuses parts that do not fit
+batch 46,3602d9662,2026-12-26 00:17:35Z,C,6,each expression is told what is wanted of it
