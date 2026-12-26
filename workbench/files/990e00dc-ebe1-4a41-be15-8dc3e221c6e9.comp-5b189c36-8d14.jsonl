@@ -90,3 +90,11 @@
 {"id": "d1efb6e9-05c6", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 1, filtered"}
 {"id": "934960e3-6d8e", "file": "scripts/backup.sh", "tree": "fortress-transcripts-blinded", "how": "read", "part": "60-125"}
 {"id": "934960e3-6d8e", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 1"}
+{"id": "a601de14-d334", "file": "explorations/reviews/batch-46-review.md", "version": "f1178c3415d4", "how": "searched", "part": "4-4 6-6 53-53 55-55 57-58 82-82 86-86 102-102 120-120 127-127 137-137 152-152 166-166 191-191 206-206 226-226 247-247 260-260 272-272 290-290 299-299 306-306 342-342", "cut": true, "words": "^#"}
+{"id": "a601de14-d334", "file": "explorations/reviews/batch-46-review.md", "version": "f1178c3415d4", "how": "read", "part": "part, filtered", "cut": true}
+{"id": "a601de14-d334", "file": "explorations/reviews/batch-46-review.md", "version": "f1178c3415d4", "how": "searched", "part": "4-4 6-6 53-53 55-55 57-58 82-82 86-86 102-102 120-120 127-127 137-137 152-152 166-166 191-191 206-206 226-226 247-247 260-260 272-272 290-290 299-299 306-306 342-342", "cut": true, "words": "guard\\|b4129dfb62"}
+{"id": "b15cc342-6697", "file": "explorations/reviews/batch-46-review.md", "version": "f1178c3415d4", "how": "read", "part": "4-52, filtered"}
+{"id": "b15cc342-6697", "file": "explorations/reviews/batch-46-review.md", "version": "f1178c3415d4", "how": "read", "part": "226-246, filtered"}
+{"id": "b15cc342-6697", "file": "explorations/reviews/batch-46-review.md", "version": "f1178c3415d4", "how": "searched", "part": "4-4 6-6 8-17 19-19 21-24 26-26 28-35 37-37 39-42 44-44 46-51 187-187 200-200 220-220 226-226 228-228 230-230 232-236 238-238 240-245 311-311", "words": "push|b4129dfb62"}
+{"id": "7ec1179b-42da", "file": "explorations/coordinator/tools/record-landing/README.md", "version": "70f40b68d1d9", "how": "read", "part": "1-60, filtered"}
+{"id": "2f62b3ef-6bfe", "timestamp": "2026-12-26T02:28:11.535Z", "file": "explorations/coordinator/BOOT.md", "version": "f583d0b01c49", "how": "given", "part": "part"}
