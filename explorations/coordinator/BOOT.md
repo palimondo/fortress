@@ -1,8 +1,8 @@
-<!-- The boot note: what is in flight, for the coordinating session after a compaction, a clear, a stop or a lost container; what waits on the curator; and what the session is to do next. Written whole by the coordinator at 02:28 UTC on 2026-12-26, in the night in which it carried out the curator's order to mend its own process. -->
+<!-- The boot note: what is in flight, for the coordinating session after a compaction, a clear, a stop or a lost container; what waits on the curator; and what the session is to do next. Written whole by the coordinator at 02:28 UTC on 2026-12-26 and brought up to date at 04:42, in the night in which it carried out the curator's order to mend its own process. -->
 
 # Boot note
 
-**State at 02:28 UTC on 2026-12-26** (one hour later his time). Two scratchpads are in use: `<old>` is `/tmp/claude-0/s/942566632896/scratchpad`, `<new>` is `/tmp/claude-0/s/118795807115/scratchpad`. The log of the night, line by line: `<old>/batch46/checkins.txt`.
+**State at 04:42 UTC on 2026-12-26** (one hour later his time). Two scratchpads are in use: `<old>` is `/tmp/claude-0/s/942566632896/scratchpad`, `<new>` is `/tmp/claude-0/s/118795807115/scratchpad`. The log of the night, line by line: `<old>/batch46/checkins.txt`.
 
 ## 0. How we work
 
@@ -10,11 +10,10 @@
 
 **When he scrolls back, hold.** Four reports in twelve minutes, two of them with "is that the question you'd ask next?", ended at 23:12 UTC in "I'm asking no more questions because I'm distraught."
 
-## 1. The record landing of climb batch 46 runs
+## 1. Climb batch 46 is through, and nothing runs
 
-- **Batch 46 landed** at 00:19 UTC on 26 December, `a390230655`, all nine pieces, pushed. The review: `reviews/batch-46-review.md`.
-- **The record landing** was launched at 02:27 UTC: run `wf_24d04d51-e80`, task `wt51j3p4b`, script `explorations/coordinator/tools/record-landing/record-landing.js`, args `{"batch": "46", "base": "ad3f58c981ff0788c7bb004e361166e5c62dc1c6", "landing": "a390230655e28d921f8b69747257f379c3061925"}`. About 6M tokens and three to four hours. After the process stop: resume with the same script and args and `resumeFromRunId`. Meanwhile nobody writes FACTS, POSITIONS, PLAN, the queue, INDEX or `fortress-repo`.
-- **When it ends:** `references/batch.md`, "The landing", steps 6 and 7; `diff.md` read; then the list of section 4.
+- **Batch 46 landed** at 00:19 UTC on 26 December, `a390230655`, all nine pieces. The review: `reviews/batch-46-review.md`. The record landing ended at 04:18 (`8411f7cbce`), its leftovers at about 04:40 (`f6a317f1b7`). No check-in is armed.
+- **The next batch is not planned.** The planner starts by `batch-roles/planner.md`, and the batch waits for his go.
 
 ## 2. The night's order, and what became of it
 
@@ -32,9 +31,11 @@
 
 **The first use of 1** (`661ef5f6a3`, `ead13210a2`): 14 of batch 46's 26 own entries would have misled a reader. 200K tokens an entry, 5.9M in all, and the entries grew by 21 %. The 16 facts of the evening are in too (`680e900510`).
 
+**Its test at the landing:** of the 29 facts that the clarity workflow had just corrected, the landing changed five, three because of the review's news and two by a merge.
+
 **The case study:** 52 of his 80 messages set me right. An order gets lost in the talk (my question in place of his, a yes asked for twice, something added) and, costlier, on its way into the text that the work runs by. None of our lenses sees the second kind, since all look at the talk. The new one holds an instruction text against his marked orders (`case-study/tools/orders.py`, `judge.py`): blind, it named 5 of 8 known breaks; of 26 finds in today's texts 7 hold, 2 in part.
 
-**Owed to him in the morning, in one message:** what was broken, what is mended, what waits; and two corrections: (a) at about 23:07 UTC I told him that the boot runs exactly as he describes. What is read whole is right, the order is not: the script mixes whole facts and openings, section by section, since 5 December. (b) At 22:25 UTC I called the rule on pushing during a gather "dragged in from other projects". It stands in my skill and follows his own word of 7 November.
+**Told him in the morning message of 26 December, about 04:45 UTC:** what was broken, what is mended, what waits; and two corrections: (a) at about 23:07 UTC I told him that the boot runs exactly as he describes. What is read whole is right, the order is not: the script mixes whole facts and openings, section by section, since 5 December. (b) At 22:25 UTC I called the rule on pushing during a gather "dragged in from other projects". It stands in my skill and follows his own word of 7 November.
 
 **Waits for his yes, one at a time** (`for-his-yes.md` has the words): he hears the result of each remedy; the order of the boot, with his decisions between the grounds and the openings or after both (`boot-order.patch`); the landing leaves alone what the clarity workflow has just corrected.
 
@@ -44,14 +45,13 @@
 
 The walkthrough holds each question with its answer: `process-engineering/question-walkthrough-2026-12-25/WALKTHROUGH.md`, evidence 01 to 19. The whole talk of 25 December, 15:35 to 22:52 UTC, 39K tokens: `<new>/prev-talk/part1.txt` to `part5.txt`; he had it loaded at 23:28 UTC, so that I don't work from a summary. Since then known: of forty faults one or two would have been prevented by a fact that the worker did not get. That count says nothing about decisions and plans, for which he wants the facts.
 
-## 4. After the record landing
+## 4. What is left, not urgent
 
-- **For the writer of `fortress-repo`:** new tests go into the file of their family (P-203); the hand-over of a fact shorter (his word of 1 November, no "special forms"); `references/gate.md`, "The suite on the compiled path", false in two places since `f65be402a1`; the sentences in `climb-batch-46/record/facts-clarity/*/concepts.md`; the review's section 12.
-- **Rows:** the review's draft row (a pair of indices is no `Index` when compiled) and its new texts of R-1843, R-773 and F-278, as far as the landing has not filed them; under walk a helper over `int` bound at `Char` gives an out-of-range character with no error; R-1851 and R-1852 need a gated `XXX` test in the next batch.
-- **Pages:** Arrays, and the pages of both skills. `representation-design/00-rungs.md` and `01-table-and-codegen.md` count twelve places, now eleven.
+- **17 older facts** that came in beside the batches and had no clarity pass (`unpassed.py --beside`; about 3.4M tokens, 1.4 % of a week). Four more on its list are tonight's own (F-444, F-646, F-676, F-677): the script does not know the note under which they were applied.
 - **The orientation part,** 24.2K characters against his 8 to 12K (30 November): its consolidate mode.
-- **For the next planning,** by the review: first the wrong answers without a word (R-1831, `Index`, numerals in pairs, R-773), then the four places that decide twice what unboxing has to go through. The planner starts by `batch-roles/planner.md`.
-- `rungs.csv`: nine rows for batch 46.
+- **For the next planning,** by the review: first the wrong answers without a word (R-1831, R-1853, R-1843, R-773), then the four places that decide twice what unboxing has to go through. PLAN names the rows that need a gated `XXX` test.
+- **Pages:** Arrays (a line in PLAN), and both skills old against new.
+- **For the writer of the skills:** `consolidation.md` on the facts that a run leaves out.
 
 ## With him, one at a time, not pressed
 
@@ -76,7 +76,7 @@ The orientation part, 24.2K characters against 12K. `wip/study-scripts` (`4549c7
 
 ## Session
 
-- Model Opus 5.6 at `xhigh`. The machine started at 15:23 UTC on 12-25; the next stop of the process about 04:21 UTC on 12-26. The week: 20 % used at 00:20 UTC on 12-26 by `workbench.py --week`; it ends on 1 January at 10:00 UTC, and the double limits on 4 January.
+- Model Opus 5.6 at `xhigh`. The machine started at 15:23 UTC on 12-25; the process stopped at 03:53 UTC on 12-26, and stops again at about 16:50. The week: 25 % used at 04:19 UTC on 12-26 by `workbench.py --week`; it ends on 1 January at 10:00 UTC, and the double limits on 4 January.
 - Push, in a Bash call of its own: `git push --atomic origin main main:claude/worker-brief-fable-vnnuv8 main:blinded-fable`. Footer: `Co-Authored-By: Claude <noreply@anthropic.com>` and the session line, no model name.
 - The probe session (`session_01DVPMEiwBWTwQy19cfnL7dd`) lies dormant: its ten pieces have landed.
 - Pages: both skills old against new, https://claude.ai/artifact/RxLsTaXcB4PEvBTHFfbWrR and https://claude.ai/artifact/1aRCwcFuXZhycC4cB2F4GL ; how he asks, https://claude.ai/artifact/ESHYAEYp3Zp9yQmmtHbL4m ; where agreements slip, https://claude.ai/artifact/RvjyKCciX3sGyuEKVt1s7W ; mistakes that come back, https://claude.ai/artifact/Rs555e6VKVQ5cxtWiW9inN ; skill drafts, https://claude.ai/artifact/9tX3rwtAgYHgbu8XZQtNhr ; `fortress-repo` changes, https://claude.ai/artifact/Jo2YVmkhWec3rTqnqZhB9P ; revival, https://claude.ai/artifact/8Gg1f2ZRXg462qmhcwx1T5 ; the checker, https://claude.ai/artifact/SrDZcecKRy7KbCaQiQCRUm .
