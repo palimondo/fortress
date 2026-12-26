@@ -130,3 +130,10 @@
 {"id": "8c89e883-25b9", "file": ".claude/skills/coordinator/references/record.md", "version": "a378283351f6", "how": "searched", "part": "99-99", "words": "health, home\\|home or family"}
 {"id": "8c89e883-25b9", "file": ".claude/skills/coordinator/references/sources.md", "version": "3b0a6411e0a2", "how": "searched", "part": "45-45", "words": "health, home\\|home or family"}
 {"id": "bd3b22c3-ed79", "file": "explorations/coordinator/HELD.md", "version": "1b7fdeedf59a", "how": "read", "part": "part, filtered"}
+{"id": "0a3072d0-086c", "file": "explorations/coordinator/HELD.md", "version": "48715db8fea8", "how": "searched", "part": "7-7 54-54, filtered", "words": "his-yes\\|for his yes"}
+{"id": "0a3072d0-086c", "file": "explorations/coordinator/BOOT.md", "version": "7b071e8e3e11", "how": "searched", "part": "18-18 21-21, filtered", "words": "his-yes\\|for his yes"}
+{"id": "0a3072d0-086c", "file": "explorations/coordinator/HELD.md", "version": "48715db8fea8", "how": "searched", "part": "7-7 54-54, filtered", "words": "inventory"}
+{"id": "0a3072d0-086c", "file": "explorations/coordinator/BOOT.md", "version": "7b071e8e3e11", "how": "searched", "part": "18-18 21-21, filtered", "words": "inventory"}
+{"id": "0a3072d0-086c", "file": "CLAUDE.md", "version": "e43048599652", "how": "read", "part": "1-12, filtered"}
+{"id": "5ead980b-4ed3", "file": "/tmp/claude-0/s/942566632896/scratchpad/inventory/writer-1.out", "how": "searched", "part": "34-43", "words": "yes"}
+{"id": "45236fb9-53f8", "file": "explorations/coordinator/BOOT.md", "version": "d3b92ff7d3aa", "how": "read", "part": "12-24, filtered"}
