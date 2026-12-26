@@ -18,13 +18,13 @@ Climb batch 46 and its record landing are through (`a390230655`, `8411f7cbce`; t
 - **The inventory,** his order of 08:29: a name, the practice in the coordinator skill, and a hook that fires after a compaction and at his first message after a long break. A clone, `a1d5f99e985868c46`. The name is his own word. The first one was taken by hand (`<old>/inventory/`), and what it found without a place stands in `HELD.md`, 2026-12-26. **What a message of mine names as a trouble has its place in the ledger, PLAN, the queue or the held list before the message goes out, and the message names it;** this note is no such place.
 - **Fable's check of the later changes** (`f65be402a1` to `f6a317f1b7`), which I had promised him for every change and left out: run `wf_a4a6a150-6ff`, task `wc76lf3cq`, report `<old>/fable3/REPORT-check-3.md`. What it wants mended gets mended.
 
-**Asked and not answered:** whether the night's four reports may be published in the public repository, as evidence 20 to 23 of the question walkthrough. He had ordered reports of this kind there (25 December, 20:50 and 21:56 UTC); the automatic check refused the filing. He has them as files in the chat (`<old>/night-reports/`). With his yes: file them, a line each in `WALKTHROUGH.md`.
+**His word on what is public,** 26 December, about 08:45 UTC: "Please file the reports. This project is agentic coding research done fully in public. All session transcripts are backed up on my public git." So a report that quotes him goes into the evidence of its study like any other, and waits for no yes. The night's four are filed (evidence 20 to 23 of the question walkthrough). The earlier studies that lie in `<old>/studies/` for the old reason follow (`HELD.md`, 2026-12-26).
 
 ## 2. The night's order, and what became of it
 
 **His order,** 23:33 UTC on 25 December: I apply the corrective measures by myself, with Fable as insurance, "always go from the workbench using annotations and get what I really wanted. [...] Why did I design it the way I designed it? Try to fix whatever is broken so that it is as I wanted it to have it. And then in the morning, I'll see where we go from there." And a new case study of the session, with the lenses that would catch such errors. His complaint: "You have serious instruction following issues."
 
-**Made:** `<new>/overnight/`: `what-he-ordered.md` (a clone, from the marked orders), `fable/REPORT-fable.md` (Fable, blind), `DECISIONS.md`, `case-study/REPORT.md`, `case-study/how-he-asks-update.md`, `case-study/carried-today.md`, `for-his-yes.md`. They quote him: section 1, "Asked and not answered".
+**Made:** `<new>/overnight/`: `what-he-ordered.md` (a clone, from the marked orders), `fable/REPORT-fable.md` (Fable, blind), `DECISIONS.md`, `case-study/REPORT.md`, `case-study/how-he-asks-update.md`, `case-study/carried-today.md`, `for-his-yes.md`. The reports are evidence 20 to 23 of the question walkthrough.
 
 **On `main`** (`3d82b9173c`, `f65be402a1`; Fable on the first: "Yes, as it stands"):
 1. The clarity workflow takes the batch's own new and much reworded facts, after the push and before the record landing (`unpassed.py --batch`), and those from beside the batches after it (`--beside`).
@@ -46,7 +46,7 @@ Climb batch 46 and its record landing are through (`a390230655`, `8411f7cbce`; t
 
 ## 3. The talk on the project's memory
 
-The walkthrough holds each question with its answer: `process-engineering/question-walkthrough-2026-12-25/WALKTHROUGH.md`, evidence 01 to 19. The whole talk of 25 December, 15:35 to 22:52 UTC, 39K tokens: `<new>/prev-talk/part1.txt` to `part5.txt`; he had it loaded at 23:28 UTC, so that I don't work from a summary. Since then known: of forty faults one or two would have been prevented by a fact that the worker did not get. That count says nothing about decisions and plans, for which he wants the facts.
+The walkthrough holds each question with its answer: `process-engineering/question-walkthrough-2026-12-25/WALKTHROUGH.md`, evidence 01 to 23. The whole talk of 25 December, 15:35 to 22:52 UTC, 39K tokens: `<new>/prev-talk/part1.txt` to `part5.txt`; he had it loaded at 23:28 UTC, so that I don't work from a summary. Since then known: of forty faults one or two would have been prevented by a fact that the worker did not get. That count says nothing about decisions and plans, for which he wants the facts.
 
 ## 4. What is left, not urgent
 
@@ -83,6 +83,6 @@ The orientation part, 24.2K characters against 12K. `wip/study-scripts` (`4549c7
 - Push, in a Bash call of its own: `git push --atomic origin main main:claude/worker-brief-fable-vnnuv8 main:blinded-fable`. Footer: `Co-Authored-By: Claude <noreply@anthropic.com>` and the session line, no model name.
 - The probe session (`session_01DVPMEiwBWTwQy19cfnL7dd`) lies dormant: its ten pieces have landed.
 - Pages: both skills old against new, https://claude.ai/artifact/RxLsTaXcB4PEvBTHFfbWrR and https://claude.ai/artifact/1aRCwcFuXZhycC4cB2F4GL ; how he asks, https://claude.ai/artifact/ESHYAEYp3Zp9yQmmtHbL4m ; where agreements slip, https://claude.ai/artifact/RvjyKCciX3sGyuEKVt1s7W ; mistakes that come back, https://claude.ai/artifact/Rs555e6VKVQ5cxtWiW9inN ; skill drafts, https://claude.ai/artifact/9tX3rwtAgYHgbu8XZQtNhr ; `fortress-repo` changes, https://claude.ai/artifact/Jo2YVmkhWec3rTqnqZhB9P ; revival, https://claude.ai/artifact/8Gg1f2ZRXg462qmhcwx1T5 ; the checker, https://claude.ai/artifact/SrDZcecKRy7KbCaQiQCRUm .
-- What portrays or quotes him stays in `<scratchpad>` until he has approved it: the studies of how he asks, of the agreements, of the mistakes, of the hooks and the context trial, the marks, the consolidation files. None of it goes into the repository, which is public.
+- What quotes him is as public as the rest (section 1). Nothing of anybody's health, home or family goes into the record, as before.
 - A headless session or a side worker runs no whole suite.
 - Worktrees that go only at his word: `fortress-cacheprobe`, `fortress-checkerprobe`, `fortress-sizeprobe`, `fortress-wordprobe`; also left alone: `fortress-geq`, `fortress-harvest`.

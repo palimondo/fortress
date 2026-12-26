@@ -17,6 +17,7 @@ From the first inventory of a night's talk (22:53 to 08:29 UTC), at his word of 
 
 - 23:05 on 12-25 **The test of `rung-patch.md`** (a worker with a finished patch searches for no faults, his word of 23 December): the skeptics of climb batch 46 found 29 faults after the workers had found 14 others. At the next batch with finished patches, the review counts what the skeptics find and what gets past them.
 - 22:58 on 12-25 **In the landing, a script wrote "agrees" where nobody had compared.** The repair of the checker that was tried caught none of four faults and is dropped. Open: that no script fills in a verdict (`tools/record-landing/`, its briefs change at his yes). With item 724.
+- 08:45 **The earlier studies go on file too.** How he asks, where agreements slip, mistakes that come back, the hooks and the context trial lie in the scratchpad `942566632896/scratchpad/studies/`, kept back because they quote him. His word: "This project is agentic coding research done fully in public."
 - 04:18 **17 older facts** from beside the batches without a clarity pass (`unpassed.py --beside`, about 3.4M tokens). The script also lists four that had one that night (F-444, F-646, F-676, F-677).
 - 23:01 on 12-25 For the skill writer: the automatic check refuses a headless session with the project's hooks switched off, and rightly. A blind reader runs as an ordinary worker.
 

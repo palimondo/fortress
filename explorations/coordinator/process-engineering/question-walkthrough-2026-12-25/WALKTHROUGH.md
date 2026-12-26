@@ -77,6 +77,15 @@ Both are in review-queue item 724.
 - **And the facts that a batch writes itself, before any landing?** Answered on 26 December, from the first run of the clarity workflow between a batch's push and its record landing. Of the 26 entries that climb batch 46 wrote new or whole, 14 would have misled a reader, and for nine of these another entry or row said otherwise. An entry costs about 200K tokens. The entries came out right, but longer by a fifth, so this does not stop the growth of FACTS. [`evidence/19-the-batchs-own-facts.md`](evidence/19-the-batchs-own-facts.md)
 - **Do facts about the JVM alone belong in FACTS?** 11 of the 46 are such.
 
+## The night after
+
+At 23:35 UTC the curator ordered the mends and a new case study, "always go from the workbench using annotations and get what I really wanted". What came of it, filed at their word of 26 December: "This project is agentic coding research done fully in public."
+
+- **What did he order, and what stands?** Eleven gaps, from 617 marked orders. Four break the chain of the design: the planner without the record, two processes for the facts in place of one, instructions that put into facts what grows old, and no end for a fact whose gap is closed. [`evidence/20-what-he-ordered.md`](evidence/20-what-he-ordered.md)
+- **What does Fable see, who read the talk alone?** The same two gaps first. [`evidence/21-fables-reading.md`](evidence/21-fables-reading.md)
+- **Where does his word get lost?** In the talk, and at a higher price on the way into the texts by which the work runs. All lenses looked at the talk. A new one holds a text against his orders. [`evidence/22-where-his-word-gets-lost.md`](evidence/22-where-his-word-gets-lost.md), its finds and its two scripts in `evidence/22-lens/`
+- **What does the walkthrough add to the study of how he asks?** The question about the question, the end of a thing, and an order for one matter from its first word to the mended text. [`evidence/23-how-he-asks-update.md`](evidence/23-how-he-asks-update.md)
+
 ## The scripts
 
 `evidence/scripts/` holds them as they ran, for whoever wants to count again. Some read files that a run before them made, and paths of this machine. `grow.py` made `evidence/openings-by-day.txt`, `form.py` the counts of question 6, `entrances.py` those of question 4, and the others those of questions 3 and 7.
