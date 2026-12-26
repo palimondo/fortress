@@ -1,0 +1,1 @@
+{"agentType":"workflow-subagent","isBuiltIn":true,"description":"cold read: fortress-repo","workflowPhase":"Cold read","parentAgentId":"a45479b68de683926","spawnDepth":2,"requestShape":"foreground","requestNonInteractive":true,"model":"opus","pickedEffortModel":"claude-opus-5-6","inWorkflowRun":true}
