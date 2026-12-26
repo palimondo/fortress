@@ -34,7 +34,7 @@ BATCH = re.compile(r'· by [^:]*climb batch')
 SCRIPT = 'rewrite-row-citations.py'
 # From how many changed words on an entry goes through the workflow, the same at every landing. An entry costs 130K to 300K tokens, and most
 # rewordings are a few words. The coordinator's choice of 26 December 2026, for the curator to set: it takes 47 of the 94 entries that climb
-# batch 46 wrote or reworded. The others are named by number in the last line, and wait for a pass over the whole file.
+# batch 46 wrote or reworded. The others are named by number in the last line. A batch's among them get the record landing's pass alone.
 WORDS = 40
 STAMP = re.compile(r'(\d{4}-\d\d-\d\d \d\d:\d\d)Z · ')
 
