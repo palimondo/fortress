@@ -14,6 +14,7 @@ Rules:
 - What was done or answered later in the talk is not open. The commits show what was done.
 - One thing, one line, also if it came up five times. Name it by the message where it was said first or most clearly.
 - A mistake that somebody made and took back is not open. What it left undone is.
+- A trouble that the coordinator set aside in a message to the curator, with its reason, is not open, unless the curator objected.
 - Leave out the small steps of the moment, politeness, and what nobody would miss in a week. A run that still goes on and that the boot note names is not open.
 - The things that the last inventory found without a home come first below. List each one again, with its ID, unless the talk or the files now show it done or at home.
 

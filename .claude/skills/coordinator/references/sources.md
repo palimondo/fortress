@@ -42,7 +42,7 @@ The files of purposes are in `explorations/coordinator/process-engineering/skill
 
 - "What an entry is": C3 2, 15 to 20 (`f40083b4-a393`, `541bfa56-e676`, `41d5414f-5012`, `04bc8f90-0936`, `c029e74d-1739`, `bea83b07-20f1`, `aa13d2c4-8356`, `d182959d-df6a`; P-190). "To bring in line with the tree what an entry says about it": C3 2 (`f4a21c99-393e`), and for POSITIONS C3 5. "Pointers run one way", now for all files of the record: C3 1 (`f40083b4-a393`, `41d5414f-5012`). The six questions keep their numbers. What FACTS is about: `0466d550-9bcc`.
 - "The pass": C3 21 (`c3fb8bcd-ce73`, `04810d95-7af0`). Steps 3 and 5 keep their numbers. "Opus words the entries": facts C3, 13.
-- "Reading and writing": facts C3, 3 and 4; the hook of 11-10. Public, and names models: `c0e5f85d-da05`. Health, home and family: the task of this rewriting, not his word.
+- "Reading and writing": facts C3, 3 and 4; the hook of 11-10. Public, and names models: `c0e5f85d-da05`.
 - "INDEX and the gap ledger": C3 24 (`21c64df0-c753`, `501c3fea-bc3d`).
 
 ## references/consolidation.md (new)
@@ -991,7 +991,7 @@ The occasion: 46 facts from probes, reviews and the coordinator had gone through
 
 ## The inventory, 2026-12-26
 
-The curator, 2026-12-26, 08:29 UTC (`82556351-38aa`, the ID by the line `Closes:` of `97a28668dc`): "We need a name for this and encoding of the practice in coordinator skill, as well as the hook automation for that. After compaction or a long break in a session like now." And: "raising a point in this manner, without insurance that it is captured in a reliable system that ensures it will get taken care of soon, shifts the burden of maintaining the correct process to me."
+The curator, 2026-12-26, 08:29 UTC (`9c46904f-df00`): "We need a name for this and encoding of the practice in coordinator skill, as well as the hook automation for that. After compaction or a long break in a session like now." And: "raising a point in this manner, without insurance that it is captured in a reliable system that ensures it will get taken care of soon, shifts the burden of maintaining the correct process to me."
 
 - `SKILL.md`, the term "inventory": the name is the curator's word, "inventory check". The coordinator's task.
 - `SKILL.md`, "What stands open has a home before you tell the curator of it", before "A promise has a place, or you do not make it": the same message. That one paragraph carries promises, questions, orders and troubles, and that the boot note is no home: the coordinator's task. "Worth mending" is the skill writer's, for "A worker's report is evidence, not a list of work". The brief as a place is struck by the skill writer: to send a worker is to do it now, and the reader of the inventory counts no brief as a home.
@@ -999,3 +999,9 @@ The curator, 2026-12-26, 08:29 UTC (`82556351-38aa`, the ID by the line `Closes:
 - `references/analysis.md`, "Asking what is owed", the two tools: the coordinator's task; the header of `inventory.py`.
 - `scripts/inventory/session.md`: the coordinator's task. The skill writer's: the things that the coordinator is about to write about come first and the curator's message does not wait for the rest; the check-in file while a batch has the main tree; the line for a thing that has its home already, since the reader does not see an unchanged file.
 - `scripts/inventory/reader.md`: a question that is the curator's to decide counts as a question, as the reader of the night of 25 December took it already; the batch's log as the one exception stands beside "Nothing else is a home". The skill writer's.
+- `scripts/inventory/reader.md`, a trouble that was set aside in a message to the curator: proposed by the skill writer, settled by the coordinator, who bound it to such a message, since the curator can object to what they see. "Unless the curator objected" is the skill writer's.
+
+## A worry in a brief, and a rule that nobody gave, 2026-12-26
+
+- `references/delegating.md`, "When you write the brief", the first paragraph, its end: a worry about the material. The curator, 2026-12-25, 22:02 UTC: "There is nothing in that file. And you raising that worry was 90% sure that is what triggered the auto refusal." Two launches within ten hours were refused, by the coordinator's account. That what is there is named plainly, so that it can be weighed: the coordinator's task.
+- `references/record.md`, "Reading and writing", the last item: the sentence on health, home and family is struck. The coordinator had made it up in the rewriting of 2026-12-25, and by its account it never came up in the record. The curator, 2026-12-26, 08:37 UTC: "This project is agentic coding research done fully in public. All session transcripts are backed up on my public git."
