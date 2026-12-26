@@ -107,3 +107,6 @@
 {"id": "99140b84-cc27", "file": "explorations/coordinator/FACTS.md", "version": "f41e86283678", "how": "read", "part": "part", "entries_cut": ["F-404"]}
 {"id": "089a6a1c-1108", "file": "explorations/coordinator/review-queue.md", "version": "cd9e8b466258", "how": "read", "part": "part, filtered", "entries": ["Q-725"]}
 {"id": "68ea07d1-7c6c", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 1, filtered"}
+{"id": "e851d7af-c06e", "file": "explorations/fortress-gap-ledger.md", "version": "d3cc9ceed27e", "how": "read", "part": "R-1831", "entries_cut": ["R-1831"]}
+{"id": "e851d7af-c06e", "file": "explorations/coordinator/PLAN.md", "version": "07676e4da9c6", "how": "searched", "part": "105-105 144-144 227-227, filtered", "words": "R-1831"}
+{"id": "f52152b2-59d5", "file": "/tmp/claude-0/s/942566632896/scratchpad/night-reports/4-how-you-ask-update.md", "how": "read", "part": "part"}
