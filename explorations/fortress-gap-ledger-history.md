@@ -26093,3 +26093,27 @@ rewritten
 rewritten
 
 | 559 | on the compiled path a generic declaration or a tuple at an intersection type dies when the run reads the type's descriptor, 'Unable to read serialized data for Intersection⟦⟧', and the checker gives such an instance by six routes | NEGATIVE-VERIFIED | implementation gap (runtime) | `basic/inference.tex`, "The Static Arguments of a Call"; `basic/types-vals-vars.tex`, "Intersection and Union Types" | `ProjectFortress/compiler_tests/XXXCoverageReturnInferred.test` | climb batch 8 rung I, its skeptic | siblings: R-448, R-616, R-1067. `MethodInstantiater.rttiReference` has a case for a union, none for an intersection. Route 1, a bare parameter: `pass[\X\](x: X): X` on `choose(m)`. 2, a bound and an unrelated expected trait (`XXXInferBoundMeetsExpectedTrait`). 3, an overloaded name passed to `idy[\X\]`, or in a tuple that no arrow type receives: `x: Any = (over, k)`. 4, a function expression so typed (`XXXIntersectionClosureResult`), or a generic function's result (`XXXIntersectionResultGeneric`). 5, two arrow arguments' meet, `tag2(fa, fb)`. 6, a tuple of a `typecase` clause's name (`XXXTypecaseNameTupleIntersection`; in branches refused, `XXXTypecaseNameTupleBranches`). |
+
+### Row 1843
+
+rewritten
+
+| 1843 | compiled, an `if` of numerals runs the declaration over `Any` beside a generic one that one numeral runs: `gen(if c then 1 else 2 end)` for `gen[\T extends ZZ64\](x: T)` beside `gen(x: Any)`; walk, and `gen(1)` compiled, run the generic one | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/conversions-coercions.tex`, "Coercion Resolution" | `ProjectFortress/compiler_tests/XXXNumeralJoinBesideGenericCompiled.test` | climb batch 46 rung C, skeptic | siblings: R-1705, R-1769. No error tells of it. So also where another argument fixes the static parameter, `held[\T\](h: Holder[\T\], x: T)`. A declaration without static parameters takes the same `if` (`compiler_tests/JoinConvertedBesideWiderDeclaration`). By the text a declaration with static parameters is applicable when some instance of it is. At ad3f58c981 too. Not traced; read in the code: `DeclarationChoice.numeralAttempt`, which seeks what a numeral's own coercion reaches, asks for an argument that is a numeral, not for one whose results are. Workaround: bind the argument first, `n: ZZ64 = if ...`. |
+
+### Row 773
+
+rewritten
+
+| 773 | the compiled checker lets a member that it checked under a conditional extension's condition be called where the condition fails: `Lst[\Fn\](Fn(inc), Fn(inc)).lt(...)` is accepted for `object Lst[\E\](a: E, b: E) extends { Ord[\Lst[\E\]\] where { E extends Ord[\E\] } }` | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/trait-parameters.tex`, "Where Clauses" | none | climb batch 18 rung X | siblings: R-774, R-1407. `lt(o: Lst[\E\]): Boolean = a.lt(o.a)` is checked with `E extends Ord[\E\]` holding (`scala_src/typechecker/impls/Decls.scala`, the object's case); `bin/fortress typecheck` accepts the call. Compiled, the run dies, 'NoSuchMethodError: ... CondExtendMember$Fn.lt(CondExtendMember$Fn)'; walk stops, 'Cannot find definition for method lt given receiver Fn'. The one library's `List`'s `=` (`Library/List.fss:124-126`), checked under `E extends StandardTotalOrder[\E\]`, meets it: `p = q` for two lists of pairs dies compiled, 'ClassCastException' of the pair to `StandardPartialOrder⟦Tuple⟦FZZ32,FZZ32⟧⟧` (`one_library_tests/XXXOneLibraryRunListOfPairsEquality`); walk passes. |
+
+### Row 1442
+
+rewritten
+
+| 1442 | compiled against the one library, `tests/ExportAlignedMembersWalk.fss`, which the checker accepts since `truncate(-2.5)` resolves to `RR64`'s truncate, dies at run time with `java.lang.IndexOutOfBoundsException`, where walk runs it to its end | NEGATIVE-BOUNDED | implementation gap (codegen) | silent | `ProjectFortress/tests/ExportAlignedMembersWalk.fss` | climb batch 40b rung N | siblings: 1396. `explorations/coordinator/tools/suite-compiled/run.sh <list> - <work> <out>` at 1e0356d39f, the program listed under `one`: verdicts.tsv 'FAIL run exit 1: java.lang.IndexOutOfBoundsException'; under the prelude the compile stops with 4 errors. The failing construct and its site are not traced. |
+
+### Row 699
+
+rewritten
+
+| 699 | on the compiled path, a generic declaration reached only by dispatch whose type parameter only its return type mentions dies at the dispatched call: `sort[\P\](x: Ltwo): Sorted[\P\]` beside `sort(x: Lst): Sorted[\A\]` compiles, and the run dies, 'NoClassDefFoundError: P$RTTIc' | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/overloading.tex`, "Overloading Resolution" | `ProjectFortress/compiler_tests/XXXGenericInstanceReturnOnly.test` | POPL 2019 examples sorting | siblings: R-496, R-538, R-706. The paper's p. 11:7 `sort`/`merge` example made invariant: `merge(sort(l1), sort(l2))` with `l2: Lst` holding an `Ltwo`; the text gives `Sorted[\A\]`, the bound `Any` under the call's static type. The dispatcher `sort(Lst)` casts the arm's answer to its range, `Sorted[\A\]` (`OverloadSet.armResultIsCastToRange`), so the class loads and `run` prints `REACHED`; the call then dies at the arm's `P`, which no argument fixes, not traced further. The dispatcher is not given the static return type (R-538). Linked by `GenericInstanceReturnOnlyLink.test`. `explorations/reviews/popl2019-examples.md` |
