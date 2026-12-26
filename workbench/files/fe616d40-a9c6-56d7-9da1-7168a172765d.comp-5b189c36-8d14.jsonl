@@ -121,3 +121,12 @@
 {"id": "667f92d1-91f9", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 1, filtered"}
 {"id": "95882c0d-5e86", "file": "explorations/coordinator/process-engineering/question-walkthrough-2026-12-25/WALKTHROUGH.md", "version": "4dacfd745b4e", "how": "searched", "part": "11-11 17-17 44-44 51-51 58-58 65-65 80-80", "words": "^## "}
 {"id": "95882c0d-5e86", "file": "/tmp/claude-0/s/118795807115/scratchpad/overnight/case-study/carried-today.md", "how": "read", "part": "1-1500 bytes"}
+{"id": "8c89e883-25b9", "file": "explorations/coordinator/BOOT.md", "version": "2519b7ca4913", "how": "searched", "part": "86-86", "words": "health, home"}
+{"id": "8c89e883-25b9", "file": ".claude/skills/coordinator/references/record.md", "version": "a378283351f6", "how": "searched", "part": "99-99", "words": "health, home"}
+{"id": "8c89e883-25b9", "file": ".claude/skills/coordinator/references/sources.md", "version": "3b0a6411e0a2", "how": "searched", "part": "45-45", "words": "health, home"}
+{"id": "8c89e883-25b9", "file": "explorations/coordinator/BOOT.md", "version": "2519b7ca4913", "how": "searched", "part": "86-86", "words": "health, home\\|never names a worry"}
+{"id": "8c89e883-25b9", "file": ".claude/skills/coordinator/references/record.md", "version": "a378283351f6", "how": "searched", "part": "99-99", "words": "health, home\\|never names a worry"}
+{"id": "8c89e883-25b9", "file": ".claude/skills/coordinator/references/sources.md", "version": "3b0a6411e0a2", "how": "searched", "part": "45-45", "words": "health, home\\|never names a worry"}
+{"id": "8c89e883-25b9", "file": ".claude/skills/coordinator/references/record.md", "version": "a378283351f6", "how": "searched", "part": "99-99", "words": "health, home\\|home or family"}
+{"id": "8c89e883-25b9", "file": ".claude/skills/coordinator/references/sources.md", "version": "3b0a6411e0a2", "how": "searched", "part": "45-45", "words": "health, home\\|home or family"}
+{"id": "bd3b22c3-ed79", "file": "explorations/coordinator/HELD.md", "version": "1b7fdeedf59a", "how": "read", "part": "part, filtered"}
