@@ -9,8 +9,8 @@
 # was left out of that form, for ledger row 1130; climb batch 38c's rung D listed it, since it passes from
 # pristine caches under both libraries.
 # Each gate rewrites it, and its commit stage lands it here: a program of ProjectFortress/tests/ that the batch
-# added or changed and that passes joins it; a listed program that fails leaves it only where a rung declared that
-# it leaves (the manifest's expectedMoves); one whose file is gone leaves it. A rung adds the programs that its
+# added or changed and that passes joins it; a listed program that fails turns the gate red, and leaves
+# the list if the gate's judge clears that line; one whose file is gone leaves it. A rung adds the programs that its
 # change makes pass.
 #program	library
 tests/AfterTypeChecking.fss	one
