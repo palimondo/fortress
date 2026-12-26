@@ -6,9 +6,9 @@
 #   positions-facts.sh --list     only the cited numbers, one a line
 #   positions-facts.sh --titles   only each cited entry's number and bold opening, one a line
 #   positions-facts.sh --boot [--part N]
-#                                 the boot's read, in two halves: first each entry of FACTS.md that POSITIONS.md cites, whole; then
-#                                 every other entry by its bold opening. Each half goes section by section. It comes in parts of at most
-#                                 28000 bytes, which the Bash tool shows whole; part 1 (or N) with the number of parts
+#                                 the boot's read: every FACTS.md entry by its bold opening, section by section,
+#                                 and each entry that POSITIONS.md cites whole, in parts of at most 28000 bytes, which the Bash tool shows whole;
+#                                 part 1 (or N) with the number of parts
 #
 # The numbers are every F-<n> that POSITIONS.md holds today, so the set follows the record with no list to keep.
 set -euo pipefail
@@ -25,27 +25,15 @@ if [[ "${1:-}" == "--boot" ]]; then
   printf '%s\n' "${nums[@]}" | python3 -c '
 import re, sys
 want = set(sys.stdin.read().split()); part = int(sys.argv[1])
-whole, opened = [], []
+out, whole, opened = [], 0, 0
 for line in open("explorations/coordinator/FACTS.md", encoding="utf-8"):
     line = line.rstrip("\n")
     if line.startswith("## "):
-        for half in (whole, opened): half.append(line)
-        continue
+        out.append(""); out.append(line); continue
     m = re.match(r"- (F-[0-9]+) (\*\*.+?\*\*)", line)
     if not m: continue
-    if m.group(1) in want: whole.append(line)
-    else: opened.append("- %s %s" % (m.group(1), m.group(2)))
-def half(title, lines):
-    # a section without an entry in this half is left out
-    kept = [l for i, l in enumerate(lines) if not l.startswith("## ") or (i + 1 < len(lines) and not lines[i + 1].startswith("## "))]
-    out = ["", "# " + title]
-    for l in kept:
-        if l.startswith("## "): out.append("")
-        out.append(l)
-    return out, sum(not l.startswith("## ") for l in kept)
-first, nwhole = half("The facts that the decisions cite, whole", whole)
-second, nopened = half("The other facts, by their openings", opened)
-out = first + second
+    if m.group(1) in want: out.append(line); whole += 1
+    else: out.append("- %s %s" % (m.group(1), m.group(2))); opened += 1
 parts, cur, size = [], [], 0
 for l in out:
     b = len(l.encode()) + 1
@@ -54,7 +42,7 @@ for l in out:
 parts.append(cur)
 n = len(parts)
 if not 1 <= part <= n: sys.exit("no part %d of %d" % (part, n))
-print("positions-facts --boot: part %d of %d; %d entries whole (cited by POSITIONS), %d by their opening" % (part, n, nwhole, nopened))
+print("positions-facts --boot: part %d of %d; %d entries whole (cited by POSITIONS), %d by their opening" % (part, n, whole, opened))
 print("\n".join(parts[part-1]))
 print("positions-facts --boot: end of part %d of %d%s" % (part, n, "" if part == n else "; run it with --boot --part %d for the next" % (part+1)))
 ' "$part"

@@ -2,14 +2,14 @@
 """unpassed.py: the entries of FACTS that somebody wrote or reworded, and that no workflow which makes good entries has had in hand since.
 
 Two kinds of writer come here: a climb batch's record writer, and whoever files a fact beside the batches, as a probe, a review or the
-coordinator. The clarity workflow takes the entries of both, after a batch's push and before its record landing, so the landing and the
-skills read the corrected text.
+coordinator. The clarity workflow takes a batch's entries after its push and before its record landing, so the landing and the skills read
+the corrected text, and those from beside the batches after the landing.
 
   python3 -I explorations/coordinator/tools/record-clarity/unpassed.py            one line each: number, `batch` or `beside`, when it was
                                                                                   written, how much of it is new, opening
   python3 -I explorations/coordinator/tools/record-clarity/unpassed.py --numbers  the numbers alone, as the workflow's `entries` want them
       --batch, --beside    only the entries of one kind of writer
-      --words N            only entries that are new or have at least N changed words
+      --words N            the entries that are new or have at least N changed words; 40 if it is not given (WORDS, below)
 
 It reads who wrote each block of FACTS-history.md, and compares today's text with the text of the last pass:
 
@@ -32,13 +32,17 @@ LANDING = re.compile(r'· by [^:]*landing workflow')
 PASSED = re.compile(r'· by [^:]*(landing workflow|clarity|re-sort|consolidation chunk)')
 BATCH = re.compile(r'· by [^:]*climb batch')
 SCRIPT = 'rewrite-row-citations.py'
+# From how many changed words on an entry goes through the workflow, the same at every landing. An entry costs 130K to 300K tokens, and most
+# rewordings are a few words. The coordinator's choice of 26 December 2026, for the curator to set: it takes 47 of the 94 entries that climb
+# batch 46 wrote or reworded. The others are named by number in the last line, and wait for a pass over the whole file.
+WORDS = 40
 STAMP = re.compile(r'(\d{4}-\d\d-\d\d \d\d:\d\d)Z · ')
 
 parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
 parser.add_argument('--numbers', action='store_true')
 parser.add_argument('--batch', action='store_true')
 parser.add_argument('--beside', action='store_true')
-parser.add_argument('--words', type=int, default=1)
+parser.add_argument('--words', type=int, default=WORDS)
 args = parser.parse_args()
 
 facts, opening = {}, {}
@@ -73,7 +77,7 @@ def changed(old, new):
     return sum(max(b - a, d - c) for tag, a, b, c, d in ops if tag != 'equal')
 
 
-left = []
+left, small = [], []
 for n, text in facts.items():
     open_blocks = []                       # what was written since the last pass
     for t, head, before in sorted(blocks.get(n, []), key=lambda b: b[0]):
@@ -85,10 +89,13 @@ for n, text in facts.items():
         continue
     before = open_blocks[0][2]
     count = None if before is None else changed(before, text)
-    if count is not None and count < args.words:
+    if count == 0:
         continue
     kind = 'batch' if any(BATCH.search(head) for _, head, _ in open_blocks) else 'beside'
     if (args.batch or args.beside) and not getattr(args, kind):
+        continue
+    if count is not None and count < args.words:
+        small.append(n)
         continue
     left.append((n, kind, open_blocks[-1][0], count))
 if args.numbers:
@@ -100,3 +107,5 @@ else:
     new = sum(1 for *_, count in left if count is None)
     print(f'{len(left)} of {len(facts)} entries: {new} new, {len(left) - new} reworded; '
           f'{sum(1 for _, kind, *_ in left if kind == "batch")} of a batch, {sum(1 for _, kind, *_ in left if kind == "beside")} from beside')
+    if small:
+        print(f'{len(small)} more have fewer than {args.words} changed words: {" ".join(small)}')
