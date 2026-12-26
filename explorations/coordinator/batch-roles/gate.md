@@ -31,16 +31,15 @@ The first part starts nothing where this gate has the log already. So a call tha
 
        source $T/gate-functions.sh
        gate_summary $L $O/summary.txt "gate batch $BATCH"
-       # here, if your message declares test counts: append its lines `# count-declared` to $O/summary.txt, as they are
        gate_compare "$(last_landed_summary)" $O/summary.txt
 
-   Each line that it prints is red, but for `COUNT SUMMED` and `COUNT DECLARED`. The second says that a unit-test class has fewer tests, by no more than a rung declared before the launch, and why.
+   Each line that it prints is red, but for `COUNT SUMMED`.
 6. The atomic runs: `rm -f $L/atomic-lines.txt ; $T/atomic-runs.sh $L/atomic-lines.txt`, with its log in `$L/atomic.txt`. Append the lines to the summary when it has ended. One that is not PASS is red.
 7. The interpreter's suite on the compiled path, with its log in `$L/suite-compiled.txt`:
 
-       SUITE_KEEP=1 $T/suite-compiled/run.sh explorations/compile-ladder/gate/suite-compiled.tsv $BASE $L/suite-compiled $O/suite-compiled $LEAVING
+       SUITE_KEEP=1 $T/suite-compiled/run.sh explorations/compile-ladder/gate/suite-compiled.tsv $BASE $L/suite-compiled $O/suite-compiled
 
-   Append each line of its log but `EXIT=` to the summary, with `# suite-compiled ` before it. A line FAIL, MISSING, NOT-STARTED, COMPILER-JVM-FAILED, ONE-LIBRARY-NOT-BUILT or ONE-LIBRARY-STALE is red, and so is an `EXIT=` that is not 0. A line SLOW names a program whose compile took more than half of its 120 seconds. That limit is there to catch a compiler that gets slower, so return each such line in `nearTheLimit`. It is told and not red. MISSING with "the system killed" says nothing about the program: once all else has ended, run it again with `$T/after-repair/step7-again.py $L/suite-compiled $O/suite-compiled $L/step7-again <programs>`, and take what that says. The programs in `$LEAVING` are those that a rung said will leave the list.
+   Append each line of its log but `EXIT=` to the summary, with `# suite-compiled ` before it. A line FAIL, MISSING, NOT-STARTED, COMPILER-JVM-FAILED, ONE-LIBRARY-NOT-BUILT or ONE-LIBRARY-STALE is red, and so is an `EXIT=` that is not 0. A line SLOW names a program whose compile took more than half of its 120 seconds. That limit is there to catch a compiler that gets slower, so return each such line in `nearTheLimit`. It is told and not red. MISSING with "the system killed" says nothing about the program: once all else has ended, run it again with `$T/after-repair/step7-again.py $L/suite-compiled $O/suite-compiled $L/step7-again <programs>`, and take what that says.
 
    When it has ended, the class check of the programs that it compiled: `$T/class-check.py $L step7` to `$L/class-check-step7.txt`.
 8. As soon as step 7 has ended, `$T/gate-beside.sh full $L`: what is left of step 3 no longer has to spare the suites, and the demos then run up to four at a time. When `$L/beside.txt` has its `EXIT=` line, its results. Append the lines of `$L/*.beside` to the summary, each with `# ` before it, then the lines of each job with the mark given here:

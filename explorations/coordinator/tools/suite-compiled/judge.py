@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""judge.py <list> <work-dir> <out-dir> [declared ...]: the verdicts of run.sh beside it (its header).
+"""judge.py <list> <work-dir> <out-dir>: the verdicts of run.sh beside it (its header).
 
 Each program is judged by its own verdict, as the interpreter suite's harness judges it under walk
 (ProjectFortress/src/com/sun/fortress/tests/unit_tests/FileTests.java, SourceFileTest.testFile and its
@@ -14,16 +14,16 @@ refusalVerdict), on the compiled path's two commands: the compile stands for wal
 The lines it prints, tab-separated, each with its library and program:
 - LISTED and CANDIDATES: the counts.
 - FAIL: a listed program that fails, with its reason; MISSING: a listed program with no result, since its driver
-  stopped or the system killed the program for memory. Each is red, unless a [declared] argument names the program: then it prints LEAVES, and the
-  program leaves the list. A declared program that passes prints DECLARED-PASS and stays.
+  stopped or the system killed the program for memory. Each is red. If a rung changed on purpose what the program
+  relies on, the gate's judge reads the reason in the rung's report and clears the line; the new list has no such
+  program. A program with no result, or one that met a time limit, has shown nothing about itself: it stays on the
+  new list, and its line says so, since the judge may clear it for the machine's sake.
 - RENAMED: a listed program whose file is no longer in the tree and that <work-dir>/renames.tsv ("old<TAB>new",
   run.sh's) maps to a file that is: it is judged under its new name, at its listed library, and its line follows
-  under the new name. One that fails prints LEAVES and leaves the list, declared or not, and is not red: a
+  under the new name. One that fails, but not at a time limit, prints LEAVES and leaves the list, and is not red: a
   rename is most often the promotion of an XXX walk test that the rung's fix made pass under walk, where the
-  compiled path has no such fix yet, which is no regression of the compiled path. One with no result prints
-  MISSING, red unless declared; one that passes stays, under the one library where its new name passes there,
-  else under its listed library, and prints DECLARED-PASS where declared. A [declared] argument may name either
-  name. Its new name is no candidate.
+  compiled path has no such fix yet, which is no regression of the compiled path. One that passes stays, under the
+  one library where its new name passes there, else under its listed library. Its new name is no candidate.
 - GONE: a listed program whose file is no longer in the tree and that no rename maps leaves the list, not red.
 - JOINS: a candidate that passes joins the list, under the one library where it passes there, else under the
   prelude. A candidate that fails is only counted. One with no result under a library, since its driver stopped
@@ -126,9 +126,9 @@ def verdict(corpus, base, crc, rrc, comp, run, cs='', rs=''):
 
 
 def main(argv):
-    if len(argv) < 3:
+    if len(argv) != 3:
         sys.exit(__doc__.splitlines()[0])
-    list_path, work, out_dir, declared = argv[0], argv[1], argv[2], argv[3:]
+    list_path, work, out_dir = argv
     head, listed = [], []
     for line in read(list_path).splitlines():
         if line.startswith('#') or not line.strip():
@@ -169,28 +169,25 @@ def main(argv):
             mapped.add(prog)
         v, why = res.get((prog, lib), ('MISSING', 'no result: its driver stopped'))
         rows.append((prog, lib, 'listed', v, ('renamed from %s%s' % (old, '; ' + why if why else '')) if old else why))
-        decl = [d for d in declared if prog in d or (old and old in d)]
         if v == 'PASS':
             n['PASS'] += 1
             to = 'one' if old and res.get((prog, 'one'), ('MISSING',))[0] == 'PASS' else lib
             keep.append((prog, to))
             if old:
                 lines.append('RENAMED\t%s\t%s\t%s\tpasses as listed under its new name; kept under %s' % (lib, old, prog, to))
-            if decl:
-                lines.append('DECLARED-PASS\t%s\t%s\tdeclared leaving, but passes: it stays' % (lib, prog))
             continue
         if old:
             lines.append('RENAMED\t%s\t%s\t%s\tjudged under its new name' % (lib, old, prog))
-        if decl:
+        unknown = v == 'MISSING' or why in ('compile timed out', 'run timed out')
+        if old and not unknown:
             n['LEAVES'] += 1
-            lines.append('LEAVES\t%s\t%s\t%s; declared: %s' % (lib, prog, why, '; '.join(decl)))
-        elif old and v == 'FAIL':
-            n['LEAVES'] += 1
-            lines.append('LEAVES\t%s\t%s\t%s; renamed from %s, not declared' % (lib, prog, why, old))
+            lines.append('LEAVES\t%s\t%s\t%s; renamed from %s' % (lib, prog, why, old))
         else:
             n['FAIL'] += 1
             red = True
-            lines.append('%s\t%s\t%s\t%s' % ('FAIL' if v == 'FAIL' else 'MISSING', lib, prog, why))
+            if unknown:
+                keep.append((prog, lib))
+            lines.append('%s\t%s\t%s\t%s%s' % ('FAIL' if v == 'FAIL' else 'MISSING', lib, prog, why, '; it stays on the list' if unknown else ''))
     cands = [p for p in cands if p not in mapped]
     joins = []
     for prog in cands:
