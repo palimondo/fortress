@@ -83,3 +83,5 @@
 {"id": "530b7015-f990", "file": "/tmp/claude-0/s/118795807115/scratchpad/overnight/for-his-yes.md", "how": "read"}
 {"id": "99919827-7507", "file": "/root/.claude/projects/-home-user-fortress/990e00dc-ebe1-4a41-be15-8dc3e221c6e9/tool-results/b0bng1yy7.txt", "how": "read", "part": "15-400, filtered"}
 {"id": "eb56c671-800b", "timestamp": "2026-12-26T00:22:34.165Z", "file": ".claude/skills/coordinator/references/record.md", "version": "a378283351f6", "how": "given", "part": "part"}
+{"id": "a79559be-67eb", "timestamp": "2026-12-26T00:30:44.558Z", "file": ".claude/skills/coordinator/references/delegating.md", "version": "b106cff15e2b", "how": "given", "part": "part"}
+{"id": "343d3db1-1334", "timestamp": "2026-12-26T00:30:44.558Z", "file": "explorations/coordinator/process-engineering/question-walkthrough-2026-12-25/WALKTHROUGH.md", "version": "d82ccb5b0cdc", "how": "given", "part": "part"}
