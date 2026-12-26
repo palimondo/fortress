@@ -1,10 +1,10 @@
-<!-- The items that wait for the curator's word, each a consequential decision by the `coordinator` skill's `SKILL.md`, "The curator's role and decisions": it reverses, bends or reads anew a decision of his; touches microGPT, a line of its programs, its speed or its readability; chooses among ways that the record does not settle, where the three principles split or are silent; or cannot be undone. A choice that common sense, the team's texts or a decision on record settles is no item: it lands, stands in FACTS, POSITIONS, a ledger row or PLAN, and he is told. Each item gives what landed, the other way, its cost, its home and a last line "Needed by:", the work on PLAN's road that waits for it, or "no planned work". A number is never given twice: the highest is 723. An item that is not here has left, and `review-queue-history.md` says what settled it. Its new line goes there, with the item's whole text. -->
+<!-- The items that wait for the curator's word, each a consequential decision by the `coordinator` skill's `SKILL.md`, "The curator's role and decisions": it reverses, bends or reads anew a decision of his; touches microGPT, a line of its programs, its speed or its readability; chooses among ways that the record does not settle, where the three principles split or are silent; or cannot be undone. A choice that common sense, the team's texts or a decision on record settles is no item: it lands, stands in FACTS, POSITIONS, a ledger row or PLAN, and he is told. Each item gives what landed, the other way, its cost, its home and a last line "Needed by:", the work on PLAN's road that waits for it, or "no planned work". A number is never given twice: the highest is 725. An item that is not here has left, and `review-queue-history.md` says what settled it. Its new line goes there, with the item's whole text. -->
 
 ## When each item is needed
 
-The consequential items that stay after the triages of 2026-11-23 and 2026-12-08, grouped by the work on PLAN's road that needs his word, in PLAN's order; each line gives the question and its default, and the item's own text in (b) gives the other way, the cost, the home and its "Needed by" line. A landing files only its consequential items here, each with its "Needed by" line, and brings this section and its counts in line; its other defaults go to FACTS or the gap ledger (`coordinator/tools/record-landing/routing.md`). PLAN's order (P-207; PLAN, "Where we stand", "Next."): climb batch 46, the probe session's ten finished pieces; then the planning of the next batch, from the list "Climb batch 42's content"; the benchmark system's design with him, before any speed work; and the optimization work, which starts with the representation program, after the clean-up and the consolidation (P-33). Work that an item below places on that list belongs to no batch yet.
+The consequential items that stay after the triages of 2026-11-23 and 2026-12-08, grouped by the work on PLAN's road that needs his word, in PLAN's order; each line gives the question and its default, and the item's own text in (b) gives the other way, the cost, the home and its "Needed by" line. A landing files only its consequential items here, each with its "Needed by" line, and brings this section and its counts in line; its other defaults go to FACTS or the gap ledger (`coordinator/tools/record-landing/routing.md`). PLAN's order (P-207; PLAN, "Where we stand", "Next."): the planning of the next batch, from the list of climb batch 46's review and the list "Climb batch 42's content"; the benchmark system's design with him, before any speed work; and the optimization work, which starts with the representation program, after the clean-up and the consolidation (P-33). Work that an item below places on that list belongs to no batch yet.
 
-**Counts**, 57 open items, all consequential:
+**Counts**, 58 open items, all consequential:
 - Before the benchmark suite's design: 1.
 - Before the algebraic layer's design, on the list for the next planning: 1.
 - Before the rungs that open the core and the library to a program's own types: 2.
@@ -24,7 +24,7 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
 - Before rung L4a: 2.
 - Before microGPT runs fast: 2.
 - No planned work: 16.
-- To be put to him, with no planned work waiting: 3.
+- To be put to him, with no planned work waiting: 4.
 
 **Before the benchmark suite's design** (PLAN, "Off the path, parked", the benchmark suite's design: climb batch 42, for which his words parked it, has closed, so it is the next work with him, before any speed work: PLAN, "Where we stand", "Next.").
 - **676.** A3: `CC64` "runs as the native types run" read as within the rounds' spread of a twin of two `RR64`s. As written in document 1; his confirmation goes with the suite's design, where the coordinator told him it moves.
@@ -121,6 +121,7 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
 - **703.** What review a text that is not a skill gets, and so where the batch roles' rules that no skill holds live; for the batch script his words of 10:34 UTC on 2026-12-19 answer it. No default on record for the other texts; for the roles' rules, the two reports' recommendation, not his: the general ones into `fortress-repo`, the pipeline's left in the script.
 - **705.** Whether work meant to keep every program's behaviour adds a guard test where no gated test holds a case that it touches. Default: a guard only where a brief asks for one, as now.
 - **724.** Whether and how the record is consolidated again. The first proposal, of 2026-12-25, fell; a new one is being prepared, at his word a focus beside climb batch 46. No default.
+- **725.** The order in which the coordinator's boot prints FACTS: section by section, as now, or first the facts on which his decisions rest, whole, and then the openings of the others. Default, as landed: section by section.
 
 ## (b) Consequential, by theme
 
@@ -490,7 +491,7 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
    - Home: `process-engineering/test-rules-map-2026-12-19.md`, "Corrected on 2026-12-19" and Q1; `reviews/p102-test-first-2026-12-18.md`, section 3; POSITIONS P-102; `HELD.md`, the line of 09:5x on 2026-12-19
    - Needed by: no planned work; the rungs of the next batches take guards where their sections ask for them, at the default.
 
-### The record, its tools and the repository (8)
+### The record, its tools and the repository (9)
 
 236. **May a worker correct a file's account of the tree's lineage while editing it for another reason, or does every such file wait for the lineage cleanup (P-19)?** P-19 says that the tree is not described as a third-party port's migration grafted onto the team's history. The port is a third-party port of the tree to Java 9, which commit `8fe1daa8f` copied onto the team's last commit. The files that still describe the tree so wait for the lineage cleanup, a task parked in PLAN ("Off the path, parked"); `coordinator/lineage.md`, "Files that still repeat it", lists them. On 2026-09-23 at 06:02 UTC he held the cleanup. At 06:33 UTC he gave a first cleanup its go (`a4e266faa`, 12 files), and the rest was parked. In the same message he said that he prefers that the record does not mislead anyone into thinking that the tree is built on the port, because it is not. That leans to correcting a file when it is touched. No message of his says which.
    - Landed: The entry as it reads. Default: every such file waits for the lineage cleanup, until he answers.
@@ -539,6 +540,13 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
    - The coordinator's first proposal, of about 11:51 UTC on 2026-12-25, fell: "There are many false premises in your reasoning there and I would not sign most of your recommendations." It wanted new entries short, the 69 entries that POSITIONS cites written anew, and a judgement on those that nothing cites. A better one is being prepared by his way of questioning, on evidence.
    - Home: `process-engineering/record-consolidations-2026-12-23/REPORT.md`; the cause in the landing, `process-engineering/record-landing-2026-12-25/REPORT.md`, sections 5 and 6
    - Needed by: no planned work; the coordinator's boot reads the 69 entries whole.
+
+725. **In which order does the coordinator read FACTS at a boot?** After each compaction the coordinator reads FACTS anew by a script, `positions-facts.sh --boot`. It prints whole each entry on which a decision of his rests, and of every other entry the title. Today it goes through FACTS section by section, so whole entries and titles stand mixed. In the night of 25 December a commit put the whole entries first, all together, and the titles after them (`ac3255ea00`). A commit 25 minutes later took that back, "since the order waits for the curator's word" (`0718d9c3b0`), and no item asked him. Opened 2026-12-26 at climb batch 46's landing, from its post-batch review.
+   - Landed: section by section. Default, as landed: it stays so.
+   - The other way: the facts under his decisions first and whole, then the titles of the others.
+   - Its cost: small, since the change is written (`ac3255ea00`). Both orders print the same entries, so the boot gets no smaller. No size on record says which one the coordinator works better from.
+   - Home: `explorations/coordinator/tools/positions-facts.sh`; the `coordinator` skill, `SKILL.md`, "The boot", step 4; `reviews/batch-46-review.md`, section 9 and its list, item 4
+   - Needed by: no planned work (set by the landing workflow).
 
 ## (a) Settled or stale: these leave the lists
 

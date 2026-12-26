@@ -1,0 +1,11 @@
+Climb batch 46's record-landing: FACTS, POSITIONS and the gap ledger brought in line with the nine rungs landed at a390230655 and with their review
+
+FACTS, false since the landing or found false by its review: F-278 (compiled, a tuple of indices is no Index), F-366 and F-443 (a numeral in a pair or a block beside declarations with static parameters), F-671 and F-675 (which classes the loader's one function meets, and which places still count JVM locals by hand), F-629 (a program that was only compiled can be refused at the run), F-183 (where a Java array may stand in an import), F-558 (what is initialized before run), and F-78, F-347, F-386 and F-639 (when a program dies at an intersection type or at a numeral whose type names a size).
+FACTS, figures of this landing: F-97 (step 7), F-348 (a program's start) and F-508 (microGPT's step, old and new in turn).
+FACTS: F-372 is merged into F-455, and its claim on the overloading check goes to F-483.
+FACTS: two new entries, each split off another: F-678, what holds the team's demos off the compiled path (from F-283), and F-679, what a string's operations answer (from F-83).
+FACTS: F-180 has three gaps and not four; F-290 says what its counts mean today; F-433 and F-442 gain a limit from the rows.
+FACTS: in the other changed entries line numbers become names, openings keep one claim, and long sentences are taken apart, with no change of meaning.
+POSITIONS: P-39 and P-175 lose what the tree made false; P-186, P-188 and P-189 lose line numbers; each decision is unchanged.
+Gap ledger: one new row, R-1853 (compiled, a tuple of indices is no Index at run time); R-699, R-773, R-1442 and R-1843 rewritten.
+The checks of the run (mech-final.md) pass: record.py check, ledger.py check and landing-check, check-index.sh, plan-moves.py, queue-check.py.

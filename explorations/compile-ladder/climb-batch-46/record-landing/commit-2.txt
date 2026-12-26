@@ -1,0 +1,10 @@
+Climb batch 46's record-landing: PLAN, the review queue and INDEX routed after the landing, and the run's folder
+
+PLAN: "Where we stand" rewritten for the landing: climb batch 46 is in with all nine rungs, microGPT's compiled step stands at 10.12 and 8.96 ms, and the next batch is planned with the curator.
+PLAN: the line of climb batch 46 moved to PLAN-history in its landed form, with its rungs, their commits and the 60 rows that it closed.
+PLAN: the lines of the checker, the code generator, the rows of phase 5, the clean-up pile, the disk caches, the technical debt and four review lists cut to their open parts.
+PLAN: six built lines and a stale one moved to PLAN-history.
+PLAN: five new lines: the list of the review of climb batch 46, what unboxed numbers have to pass, three defects read in the code, what the review asks of the role files, and small corrections that no stage makes.
+Review queue: one new question, item 725 (in which order the coordinator's boot prints FACTS); 58 open items; items 720 and 721 name their rows.
+Review queue history, INDEX and the design note on variance: entries that were merged are named by the entry that holds them now; INDEX gains the review's line and the answer to the six questions on the worker skill.
+The run's folder: the sort, the evidence, the writers' files and reports, the check, the cold read, the mechanical checks, the judge's final files and diff.md.
