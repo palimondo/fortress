@@ -96,7 +96,7 @@ A script without a path lies in `explorations/coordinator/tools/`.
 - Before each commit, `record.py check --base COMMIT`, with the commit before your edits, shows that nothing was lost. Its list of entries over 600 characters is a measure and asks for nothing. The file and its history go into one commit.
 - Where a decision comes from: `python3 -I explorations/coordinator/positions-audit/tools/leads.py 190` prints each text that P-190 had, with its commit and reason, the curator's messages around each, and each line that names it. It is long, so a Sonnet scout reads it. `python3 -I explorations/coordinator/positions-audit/tools/quote.py "WORDS" 2026-12-22T12:23` says whether a message of his in that minute holds the words.
 - After a write to POSITIONS, the held list or the boot note, a hook asks you to read his messages on the subject again before the line stands (`.claude/hooks/curator-words-reminder.sh`).
-- The record is public, and names models on purpose. Nothing of anybody's health, home or family goes into it, also when it stood in the talk.
+- The record is public, and names models on purpose.
 
 ## INDEX and the gap ledger
 
