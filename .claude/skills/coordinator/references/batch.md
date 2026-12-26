@@ -65,7 +65,7 @@ Every agent runs on Opus, but for a judge's second ruling on the same rung or th
 
 ### The checker count and the distance
 
-Both count errors of the compiled checker on the interpreter's library, and F-53 has their values. The **checker count** looks at the component `FortressLibrary` and stops in each unit at the first stage that fails. The **distance** counts every error over fourteen components, and has to be 0 before the **switch-over**, the move of the compiled path onto the interpreter's library. Until then each gate reports both. They show how much is left to do, so a rise fails no batch (P-39). But a rise that nobody can explain hides a mistake, so the post-batch review names its cause. The stage of the count turns the gate red in three cases: a crash that no rung announced, a table without a sum, and an instrumented copy of the checker that no longer matches the source.
+Both count errors of the compiled checker on the interpreter's library, and F-53 has their values. The **checker count** is the number of errors that a programmer is shown of the component `FortressLibrary`. The **distance** counts every error over fourteen components, also one that only follows from another, and has to be 0 before the **switch-over**, the move of the compiled path onto the interpreter's library. Until then each gate reports both. They show how much is left to do, so a rise fails no batch (P-39). But a rise that nobody can explain hides a mistake, so the post-batch review names its cause. The stage of the count turns the gate red in two cases: a crash that no rung announced, and a table without a sum.
 
 ## Before the launch
 
