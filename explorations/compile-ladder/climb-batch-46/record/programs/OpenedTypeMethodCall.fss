@@ -1,0 +1,21 @@
+(* A generic dotted method called on a value of a trait that lists Box[\E\] where [\E\]: the call opens the value to a type (trait-parameters.tex, section "Where Clauses"). Walk prints 1; compiled, the call dies, NoClassDefFoundError: CONST. *)
+component OpenedTypeMethodCall
+export Executable
+
+trait AnyBox comprises { Box[\E\] } where [\E\] end
+trait Box[\E\] extends AnyBox
+    size(): ZZ32 = 1
+end
+object Full[\E\](item: E) extends Box[\E\] end
+object Counter
+    count[\E\](b: Box[\E\]): ZZ32 = b.size()
+end
+
+ofMethod(b: AnyBox): ZZ32 = Counter.count(b)
+
+run(): () = do
+    println("REACHED")
+    println(ofMethod(Full[\ZZ32\](3)))
+  end
+
+end

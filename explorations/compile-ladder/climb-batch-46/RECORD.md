@@ -284,7 +284,7 @@ What the review read: each change after the workers' commits, the places of `Cod
 - **R-1849,** opened: the checker refuses the one argument of a varargs parameter where it is an `if` of pairs in which a numeral has to convert. At `ad3f58c981` too. Its program is `record/programs/VarargsAtBranchesWithNumerals.fss`.
 - **Mended:** the front matter's words on `override` left out the third form of R-1725, two varargs methods whose parameters have different types.
 - **Routed, review-routed.1:** the gated expected failures that R-1690, R-1810, R-1846, R-1847, R-1848 and R-1849 lack, on `PLAN.md`'s line of the checker.
-- **The gate's class check** calls `NO CLASS: CONST` new, in `ofMethod` of `OpenTypeCallsCompiled`, a test of rung J's skeptic. It is R-1689 at a dotted method, and no fault of the merge: the test holds such calls and makes none, and a program that makes one dies, 'NoClassDefFoundError: CONST' (run once). The row says so now. Its line of `tools/link-check/known.tsv` is owed by whoever rules on the gate.
+- **The gate's class check** calls `NO CLASS: CONST` new, in `ofMethod` of `OpenTypeCallsCompiled`, a test of rung J's skeptic. It is R-1689 at a dotted method, and no fault of the merge: the test holds such calls and makes none, and a program that makes one dies, 'NoClassDefFoundError: CONST' (run once). The row says so now. The gate's judge ruled so, and `REPAIR-gate.md` gave the finding its line in `tools/link-check/known.tsv`.
 
 ## Left for the coordinator
 
