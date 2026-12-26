@@ -29,7 +29,7 @@ In `explorations/compile-ladder/$SLUG/`, on your branch. Your skeptic and the ga
 - the passage of the specification that governs the change, quoted with its file and line, or the search that shows that there is none;
 - the test's failing run and its passing run, each with its command and the lines that show it; or, where no program can show the goal, what does;
 - your decisions, each with the ways that you did not take;
-- each test that you took away, and each program that no longer passes compiled because of your change, with the reason, and where what it guarded is tested now. The gate is red on it, and its judge rules by what you write here;
+- each test that you took away, and each program that you made fail on purpose, with the reason. If what it guarded still matters, say where that is tested now. The gate's judge looks for the reason here;
 - the sentences of the specification that your change makes false, with file and line. The record's writer corrects those that your section does not give you;
 - each point to report that you reached, and each defect that you found, with its test or row.
 
