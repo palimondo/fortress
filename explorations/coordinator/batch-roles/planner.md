@@ -6,9 +6,10 @@ You plan a batch. You choose the changes that go in, the rungs. What a worker co
 
 Read this before you plan anything. It costs about 150K tokens. A search cannot take its place, since it finds only what you thought of.
 
-1. `explorations/coordinator/tools/positions-facts.sh --boot`, then the same with `--part N` for each further part, each in a call of its own. It goes through FACTS section by section. It prints whole each fact on which a decision rests, and of the others the opening, the bold title.
+1. `explorations/coordinator/tools/positions-facts.sh --grounds`, then the same with `--part N` for each further part, each in a call of its own. It prints whole each fact that a decision cites, so that you read the decisions with their grounds in view.
 2. `explorations/coordinator/POSITIONS.md`, whole: what the curator, who directs the project, has decided. Use the Read tool, page by page to the end. The file is too long for one call, and `cat` shows only its beginning.
-3. `explorations/coordinator/PLAN.md`: its first section, which says where the work stands, and the list for the next planning that this section names. The list holds the work that waits, and the target in your brief decides what you take from it.
+3. The script of step 1 with `--openings`, and its further parts in the same way: of every other fact the opening, the bold title.
+4. `explorations/coordinator/PLAN.md`: its first section, which says where the work stands, and the list for the next planning that this section names. The list holds the work that waits, and the target in your brief decides what you take from it.
 
 ## What you do with it
 
