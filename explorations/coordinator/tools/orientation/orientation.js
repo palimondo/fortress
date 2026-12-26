@@ -20,7 +20,7 @@ const OPUS = FABLE_WEEK ? { model: FABLE_MODEL, effort: 'medium' } : { model: 'o
 const SONNET = FABLE_WEEK ? { model: FABLE_MODEL, effort: 'low' } : { model: 'sonnet' }
 
 // args: { mode: 'consolidate' | 'update', out: '/abs/folder/', stream: 'name', concepts: ['/abs/concepts.md', ...] (consolidate),
-//         facts: ['F-261', 'P-153', ...] (update: the FACTS and POSITIONS entries the landing added or changed) }
+//         facts: ['F-263', 'P-153', ...] (update: the FACTS and POSITIONS entries the landing added or changed) }
 // Writes into out: outline.md and disposition.md, or admission.md; orientation.md and sources-mapping.md; the
 // reports; judgement.md and queue.md. The coordinator installs a judged text through the skill writer.
 const T = '/home/user/fortress/explorations/coordinator/tools/orientation/'
