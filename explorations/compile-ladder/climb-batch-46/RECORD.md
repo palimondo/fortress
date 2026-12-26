@@ -2,7 +2,7 @@
 
 # Climb batch 46: the record
 
-Nine finished patches of the probe session, which stand one on another. All nine are on `main`, each approved by its skeptic, in the stack's order. No ruling was needed. The gather's head before its first commit is `6f6a87fc66`.
+Nine finished patches of the probe session, which stand one on another, the first cut from `ad3f58c981` on `main`. All nine are on `main`, each approved by its skeptic, in the stack's order. No ruling was needed. The gather's head before its first commit is `6f6a87fc66`.
 
 ## The commits, in their order
 
@@ -46,7 +46,7 @@ On `c2b0374e03`'s code, beside the gate, in private caches folders copied from t
 
 ## Rows
 
-**Opened,** forty-nine, each open one with a place in `PLAN.md`: phase 4, "Beside the steps", on the line of its area.
+**Opened,** forty-nine and one more by the review, each open one with a place in `PLAN.md`: phase 4, "Beside the steps", on the line of its area.
 
 | Row | Placeholder | Section | Claim, in short | Line |
 |---|---|---|---|---|
@@ -99,6 +99,7 @@ On `c2b0374e03`'s code, beside the gate, in private caches folders copied from t
 | R-1846 | none; the record's own | 12 | An object expression's method does not find another of the expression's own | checker |
 | R-1847 | none; the record's own | 3 | A function that overloads an imported object's constructor crashes the checker | checker |
 | R-1848 | none; the record's own | 5 | A function that overloads the constructor of its component's object stops the code generator | code generator |
+| R-1849 | none; the review's | 3 | The one argument of a varargs parameter, an `if` of pairs in which a numeral has to convert, is refused | checker |
 
 Placeholders without a row: `NEW-J-4`, `NEW-J-5` and `NEW-A-2`, whose programs run since rung C; `NEW-P-1` and `NEW-R-4`, mended by their skeptics. `NEW-A-4`, a pair held at `Any` beside two parameters, is R-1310's second form, whose line has its test now. `NEW-R-6`, a `case` with an arm of a type parameter, has the cause of R-1480, which has both tests now.
 

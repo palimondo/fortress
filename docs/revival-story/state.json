@@ -358,7 +358,16 @@
     {"batch": "batch 45", "rung": "F", "phase": "4", "label": "api tool and tests that were owed"},
     {"batch": "batch 45", "rung": "Q", "phase": "4", "label": "four wrong programs refused"},
     {"batch": "batch 45", "rung": "V", "phase": "4", "label": "valid programs that died at a parameter"},
-    {"batch": "batch 45", "rung": "U", "phase": "4", "label": "results at their declared types"}
+    {"batch": "batch 45", "rung": "U", "phase": "4", "label": "results at their declared types"},
+    {"batch": "batch 46", "rung": "E", "phase": "6", "label": "the declaration that a call chose is kept to the code"},
+    {"batch": "batch 46", "rung": "J", "phase": "6", "label": "a check of the checked tree"},
+    {"batch": "batch 46", "rung": "P", "phase": "6", "label": "a native operation as a node and one table of its types"},
+    {"batch": "batch 46", "rung": "M", "phase": "6", "label": "one plan of a class's methods"},
+    {"batch": "batch 46", "rung": "A", "phase": "6", "label": "one evaluator of a call's arguments"},
+    {"batch": "batch 46", "rung": "R", "phase": "6", "label": "the run time without the compiler"},
+    {"batch": "batch 46", "rung": "S", "phase": "6", "label": "every error of a compile"},
+    {"batch": "batch 46", "rung": "F", "phase": "6", "label": "a run refuses parts that do not fit"},
+    {"batch": "batch 46", "rung": "C", "phase": "6", "label": "each expression is told what is wanted of it"}
   ],
   "yardsticks": [
     {"program": "java", "step_ms": 0.116, "positions": 16},
