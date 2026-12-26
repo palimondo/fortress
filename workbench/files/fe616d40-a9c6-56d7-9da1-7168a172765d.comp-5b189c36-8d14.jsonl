@@ -110,3 +110,11 @@
 {"id": "e851d7af-c06e", "file": "explorations/fortress-gap-ledger.md", "version": "d3cc9ceed27e", "how": "read", "part": "R-1831", "entries_cut": ["R-1831"]}
 {"id": "e851d7af-c06e", "file": "explorations/coordinator/PLAN.md", "version": "07676e4da9c6", "how": "searched", "part": "105-105 144-144 227-227, filtered", "words": "R-1831"}
 {"id": "f52152b2-59d5", "file": "/tmp/claude-0/s/942566632896/scratchpad/night-reports/4-how-you-ask-update.md", "how": "read", "part": "part"}
+{"id": "0c640105-d9e0", "file": "/tmp/claude-0/s/942566632896/scratchpad/inventory/inventory.md", "how": "read", "part": "13-60, filtered"}
+{"id": "cd9cc307-6c7a", "file": "explorations/representation-design/00-rungs.md", "version": "6195fa153545", "how": "read", "part": "19-19, filtered"}
+{"id": "91994be7-26db", "file": ".claude/skills/coordinator/SKILL.md", "version": "642af3e730c3", "how": "searched", "part": "210-210", "words": "^4\\. Read `references/record.md`"}
+{"id": "91994be7-26db", "file": "explorations/coordinator/tools/positions-facts.sh", "version": "bbb261dc515a", "how": "searched", "part": "25-25", "words": "^4\\. Read `references/record.md`"}
+{"id": "91994be7-26db", "file": "explorations/coordinator/tools/positions-facts.sh", "version": "bbb261dc515a", "how": "searched", "part": "25-25", "words": "positions-facts.sh --boot\\|--boot"}
+{"id": "91994be7-26db", "file": "explorations/coordinator/FACTS.md", "version": "f41e86283678", "how": "read", "part": "--grounds"}
+{"id": "91994be7-26db", "file": "explorations/coordinator/FACTS.md", "version": "f41e86283678", "how": "read", "part": "--openings"}
+{"id": "91994be7-26db", "file": "explorations/coordinator/BOOT.md", "version": "8b7c44935bbd", "how": "read", "part": "1-75, filtered"}
