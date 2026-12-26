@@ -1,58 +1,57 @@
-<!-- The boot note: what is in flight, for the coordinating session after a compaction, a clear, a stop or a lost container; what waits on the curator; and what the session is to do next. Written whole by the coordinator between 22:37 and 22:50 UTC on 2026-12-25, for the compaction that the curator proposed at 22:30. -->
+<!-- The boot note: what is in flight, for the coordinating session after a compaction, a clear, a stop or a lost container; what waits on the curator; and what the session is to do next. Written whole by the coordinator at 02:28 UTC on 2026-12-26, in the night in which it carried out the curator's order to mend its own process. -->
 
 # Boot note
 
-**State at 22:50 UTC on 2026-12-25** (one hour later his time). `<scratchpad>` is still `/tmp/claude-0/s/942566632896/scratchpad`, since every file that this note names lies there. The log, line by line: `<scratchpad>/batch46/checkins.txt`.
+**State at 02:28 UTC on 2026-12-26** (one hour later his time). Two scratchpads are in use: `<old>` is `/tmp/claude-0/s/942566632896/scratchpad`, `<new>` is `/tmp/claude-0/s/118795807115/scratchpad`. The log of the night, line by line: `<old>/batch46/checkins.txt`.
 
-## 0. How we work now: his order for after the compaction
+## 0. How we work
 
-**The clones go on, in the same diligent form. He asked for this to be underlined three times.** His words at 22:30 UTC: "triple underline that this practice continues in this diligent form after compaction"; he calls the long run without a compaction a success of it. In practice:
+**The clones go on.** His words at 22:30 UTC on 25 December: "triple underline that this practice continues in this diligent form after compaction". Each ask of his that needs a look goes to a clone before my first look: `subagent_type: "fork"`, "You are a clone. Finish the ask and inform the main coordinator.", and its own question in a few words when several run or when his last message alone does not say it. I look myself where one short command is the answer. What comes back goes to him in plain words, the answer first.
 
-- **Each of his asks that needs a look goes to a clone before my first look:** `subagent_type: "fork"`, the prompt "You are a clone. Finish the ask and inform the main coordinator." I add its own question in a few words when several run, or when his last message alone does not say it. During a gather, a gate or a landing I add "commit nothing".
-- **I look myself only** where one short command is the answer, or where I check the one claim that a change of mine rests on. When I dug on my own once, it cost 27K; the clone's report on the same question took 1.6K.
-- **Its report goes to him in my words:** plain, the answer first, few numbers, each with what it says. No name of my own that he does not know. When he asks what a sentence meant, it was mine that was unclear.
-- **A clone also sets the check-ins of a batch** (tried, works), lands what is finished, and files reports.
-- The numbers of this run against earlier ones: from the /clear of 15:35 to 22:33 UTC, 65 messages of his and 31 clones. The context grew by 4.2K for each message of his, against 11.1K by the median in the 19 contexts since the clone rule of 22 December, and 15.9K in the ten before it. The clones read and wrote about 1.9M tokens, and about 30K of that came back. Script: `/tmp/claude-0/s/118795807115/scratchpad/run-count/runs.py`. What it does not show: whether the answers were better.
+**When he scrolls back, hold.** Four reports in twelve minutes, two of them with "is that the question you'd ask next?", ended at 23:12 UTC in "I'm asking no more questions because I'm distraught."
 
-**The questions go on in his way:** one question at a time, and the answer gives the next. Before a verdict I ask what I would need to know to judge the answer. I do not go down a list, and I do not take his examples for the list. I start from what set him off, not from the number beside it.
+## 1. The record landing of climb batch 46 runs
 
-## 1. Climb batch 46 runs
+- **Batch 46 landed** at 00:19 UTC on 26 December, `a390230655`, all nine pieces, pushed. The review: `reviews/batch-46-review.md`.
+- **The record landing** was launched at 02:27 UTC: run `wf_24d04d51-e80`, task `wt51j3p4b`, script `explorations/coordinator/tools/record-landing/record-landing.js`, args `{"batch": "46", "base": "ad3f58c981ff0788c7bb004e361166e5c62dc1c6", "landing": "a390230655e28d921f8b69747257f379c3061925"}`. About 6M tokens and three to four hours. After the process stop: resume with the same script and args and `resumeFromRunId`. Meanwhile nobody writes FACTS, POSITIONS, PLAN, the queue, INDEX or `fortress-repo`.
+- **When it ends:** `references/batch.md`, "The landing", steps 6 and 7; `diff.md` read; then the list of section 4.
 
-- **Launched at 15:43 UTC on 2026-12-25,** on his words of 13:45 ("Yes, launch batch 46.") and 14:50 ("Then you'll launch batch. It still has a go."). Run ID `wf_8fd67083-521`, task `w3tvf2az9`, `args` `{"base": "ad3f58c981ff0788c7bb004e361166e5c62dc1c6", "baseBuild": "/home/user/fortress-base46"}`. Transcripts under session `990e00dc-ebe1-4a41-be15-8dc3e221c6e9`. The script is the launch commit's, `6eebadc6ba`. Only this session can resume it.
-- **Estimate:** 10 to 13 hours, so an end between 01:45 and 04:45 UTC on 12-26; 12 to 13M tokens written, not quite 5 % of a week.
-- **Check-ins** every 45 minutes from 16:29 UTC on, and one after the platform's next stop of the process, about 04:21 UTC on 12-26; their IDs in the check-in file. Each: `explorations/coordinator/tools/run-status.sh wf_8fd67083-521`. A resume, and what to do if a piece is refused: `explorations/compile-ladder/plan-46/LAUNCH.md`.
-- **The gather began at 22:16 UTC.** At 22:22 a clone pushed a text commit of ours in between, and the nine code commits with it. His word: "Why should push be a problem? We are pushing all the time." So no lock, and no alarm for it. The agents know by `tmp/to-the-agents.txt`, which goes after the landing.
-- **Until the landing** nobody edits the `fortress-repo` skill, and nothing else that changes code goes on `main`. From the gather on, nothing is written in the main tree: what comes up goes into the check-in file (`references/batch.md`, "While it runs"). A fault in one piece holds up those above it; only F (published facts) and C (what is wanted of an expression) can drop out alone. If more than half would stay out, the run stops before the gather.
-- **After the landing:** `references/batch.md`, "The landing"; `CLIMB-BATCH-46.md`, "After the landing". **The test of the remedy of 21:41 UTC (`a5a2c8e23f`), told to him:** the record writer now takes a draft for FACTS only where a later worker or planner would do wrong without it, and moves an entry into its history when its row closes and nothing in it is needed. Count in `RECORD.md` how many drafts stayed out and how many entries left, beside climb batch 45's 15 taken and one refused, and tell him the result, also if it failed. The post-batch review also answers the six questions on the rewritten worker skill: `process-engineering/skill-principles/MEASURES.md`.
+## 2. The night's order, and what became of it
 
-## 2. The talk to go on with: the project's memory
+**His order,** 23:33 UTC on 25 December: I apply the corrective measures by myself, with Fable as insurance, "always go from the workbench using annotations and get what I really wanted. [...] Why did I design it the way I designed it? Try to fix whatever is broken so that it is as I wanted it to have it. And then in the morning, I'll see where we go from there." And a new case study of the session, with the lenses that would catch such errors. His complaint: "You have serious instruction following issues."
 
-**The walkthrough holds every question with its answer and evidence:** `explorations/coordinator/process-engineering/question-walkthrough-2026-12-25/WALKTHROUGH.md`. Read it whole before going on with him. What we learned, in short:
+**Made:** `<new>/overnight/`: `what-he-ordered.md` (a clone, from the marked orders), `fable/REPORT-fable.md` (Fable, blind), `DECISIONS.md`, `case-study/REPORT.md`, `case-study/how-he-asks-update.md`, `case-study/carried-today.md`, `for-his-yes.md`. They quote him and stay there.
 
-1. **FACTS grows where facts come in, not at the landing.** Each piece of work was asked for "the FACTS entry that the change earns", my wording since 17 September. Of 288 pieces of work, none handed in nothing. Mended at 21:41 UTC in `batch-roles/rung.md` and `record.md` (`a5a2c8e23f`).
-2. **A fact had no end.** A gap is closed into its history, a fact never was when a repair left nothing in it that anybody needs. Now the batch's record writer asks this when a row closes. My choice, told to him, not confirmed by him.
-3. **The bold sentences are for the coordinator, the body is for the worker, who gets it by ID in the briefing.** A fact given in a briefing is read whole, and 77 % of these are named later in the work.
-4. **The briefings lost their facts on 8 October,** when I had the batch workflow redesigned: the planner's list named none any more. Mended at 21:03 (`4cf165b7bc`).
-5. **The planner took over my job without my practice.** It gets the procedure and not the record. Not mended yet: the skill writer's first task (below).
-6. **The clarity workflow existed, and I had forgotten it:** the duty and the tool stood in the skill, never together and without a moment. Mended: `batch.md`, "The landing", step 6. It makes facts true and evergreen, not shorter: 45 facts, 69.5K characters before, 68.4K after.
-7. **Repaired traps do leave the worker skill,** 139 of 139, since that rule is written down and checked at each landing.
-8. **My start grew by 55K tokens since 5 December,** mostly through the decisions and the facts under them. Of the 70 facts read whole, 29 are a ground of a decision and 36 only say how it was built. His rule of 5 December was: "Only the subset where the positions are grounded, it gets read in full." About 31K tokens at each start hang on that. **I told him that I want to take this up with him next.**
-9. **What runs through all of it:** I promise a remedy and do not look at the result. The test that I owe him: how many drafts climb batch 46's record writer kept out, and how many entries left, beside climb batch 45's 15 taken and one refused.
+**On `main`** (`3d82b9173c`, `f65be402a1`; Fable on the first: "Yes, as it stands"):
+1. The clarity workflow takes the batch's own new and much reworded facts, after the push and before the record landing (`unpassed.py --batch`), and those from beside the batches after it (`--beside`).
+2. The planner has a role file, `batch-roles/planner.md`, that begins with the load of the record. The false sentence "The planner knows the whole field" is gone.
+3. The worker hands in what it found out, and the record's writer judges what the record needs.
+4. No line numbers in facts: a moved one gives way to the method's name.
+5. The skeptic judges the change from its code first (his word of 18 November). Losses are not declared beforehand (23 December).
+6. A commit that mends our process has a line `Remedy-test:`, and the post-batch review looks at each.
 
-**The clarity workflow on 16 more facts is done, judged and not applied** (`tmp/read-whole-facts/{step,classes,calls}/`, 22:43 UTC). It was a test of the landing, in his words: "if it changes them, then it will uncover a gap in the one that is running in the post landing record update. So there would be a genuine finding, and we would have to fix it." It has found false and outdated statements, not only line numbers. A fresh worker, no clone, looks since 22:43 at which of them the landing should have caught and why it did not: `<scratchpad>/landing-gap/what-the-landing-leaves.md`. Its answer goes to him, then the landing's briefs are mended. The 16 land after the batch's push, before the record landing; F-502, F-519 and F-589 are written for the code of batch 46.
+**The first use of 1** (`661ef5f6a3`, `ead13210a2`): 14 of batch 46's 26 own entries would have misled a reader. 200K tokens an entry, 5.9M in all, and the entries grew by 21 %. The 16 facts of the evening are in too (`680e900510`).
 
-**Two agents run over the compaction, and their reports come to me:**
-- the fresh worker `ad59748d995fc456e` on the landing's gap (above);
-- the clone `a006e18d65c8e5495` on his question of 22:43 UTC, whether the facts are needed at all, since the work went on without them on the lists: "is everything still functioning because of a miracle, or is it really proof that the facts are not needed, or we would be working so much better if the facts were in the whole time?" It draws forty faults at random from rungs since 8 October that had no finished patch, over many batches (his correction: one batch is too few, and it has to be regular work), and holds each against FACTS as it stood then: did a fact say it, was it in the briefing, did the worker look it up, would it have prevented the fault. If a report does not come, `SendMessage` with the ID wakes the agent.
+**The case study:** 52 of his 80 messages set me right. An order gets lost in the talk (my question in place of his, a yes asked for twice, something added) and, costlier, on its way into the text that the work runs by. None of our lenses sees the second kind, since all look at the talk. The new one holds an instruction text against his marked orders (`case-study/tools/orders.py`, `judge.py`): blind, it named 5 of 8 known breaks; of 26 finds in today's texts 7 hold, 2 in part.
 
-**After the landing of batch 46, in this order beside `batch.md`'s steps:** the leftovers of the 46 facts (`process-engineering/side-loaded-facts-2026-12-25/README.md`); the test of point 9; then the skill writer: (a) `batch.md`, "Planning it", "The planner knows the whole field" is false: the planner loads the record as I do at my start, bold sentences, the facts under the decisions, the decisions whole, about 140K tokens, and briefs by ID; (b) in `fortress-repo`, `records.md` asks for "the commit and the machine" with a measurement, which brings machine data into facts; (c) `stops.md`: a clone arms the check-ins; (d) the three small corrections in the README named above.
+**Owed to him in the morning, in one message:** what was broken, what is mended, what waits; and two corrections: (a) at about 23:07 UTC I told him that the boot runs exactly as he describes. What is read whole is right, the order is not: the script mixes whole facts and openings, section by section, since 5 December. (b) At 22:25 UTC I called the rule on pushing during a gather "dragged in from other projects". It stands in my skill and follows his own word of 7 November.
 
-**What waits for his word:**
-- **The facts under his decisions** (point 8): are only the grounds read whole? Told at 21:54 UTC, not taken up yet.
-- **Facts about the JVM alone:** do they belong in FACTS? (17:05 UTC; review-queue item 724.)
-- **One sentence for the skill,** his yes to its words: "A process whose form he has approved, and that has not changed since, needs no new pilot, however many entries it takes. He hears what it is for and what it costs." (21:27 UTC.) By my reading he meant this with "just run it".
-- Choices of mine that he can turn round: the clarity workflow runs after each record landing without a go, and the next batch does not wait for it (21:27); the batch's record writer judges when a fact has done its work (21:40); the planner loads the record as I do (22:24).
-- **He scrolls back now to what he has not read.** The list with times went to him at about 22:37 UTC. When he quotes one of these messages, it is taken up.
+**Waits for his yes, one at a time** (`for-his-yes.md` has the words): he hears the result of each remedy; the order of the boot, with his decisions between the grounds and the openings or after both (`boot-order.patch`); the landing leaves alone what the clarity workflow has just corrected.
+
+**Questions for him, later, one at a time:** do the landing's own fact writer and checker go, now that the clarity workflow does their work; who checks a probe's piece before the run; test names in facts (his order of 24 November, dropped); the batch's record writer beside the landing; the landing's working files in the repository (2.9 MB with batch 45); P-173 says that `n SEQV 7` is `true` as his decision, and it is my reading; facts about the JVM alone (queue, item 724); the sentence on samples (21:27 UTC).
+
+## 3. The talk on the project's memory
+
+The walkthrough holds each question with its answer: `process-engineering/question-walkthrough-2026-12-25/WALKTHROUGH.md`, evidence 01 to 19. The whole talk of 25 December, 15:35 to 22:52 UTC, 39K tokens: `<new>/prev-talk/part1.txt` to `part5.txt`; he had it loaded at 23:28 UTC, so that I don't work from a summary. Since then known: of forty faults one or two would have been prevented by a fact that the worker did not get. That count says nothing about decisions and plans, for which he wants the facts.
+
+## 4. After the record landing
+
+- **For the writer of `fortress-repo`:** new tests go into the file of their family (P-203); the hand-over of a fact shorter (his word of 1 November, no "special forms"); `references/gate.md`, "The suite on the compiled path", false in two places since `f65be402a1`; the sentences in `climb-batch-46/record/facts-clarity/*/concepts.md`; the review's section 12.
+- **Rows:** the review's draft row (a pair of indices is no `Index` when compiled) and its new texts of R-1843, R-773 and F-278, as far as the landing has not filed them; under walk a helper over `int` bound at `Char` gives an out-of-range character with no error; R-1851 and R-1852 need a gated `XXX` test in the next batch.
+- **Pages:** Arrays, and the pages of both skills. `representation-design/00-rungs.md` and `01-table-and-codegen.md` count twelve places, now eleven.
+- **The orientation part,** 24.2K characters against his 8 to 12K (30 November): its consolidate mode.
+- **For the next planning,** by the review: first the wrong answers without a word (R-1831, `Index`, numerals in pairs, R-773), then the four places that decide twice what unboxing has to go through. The planner starts by `batch-roles/planner.md`.
+- `rungs.csv`: nine rows for batch 46.
 
 ## With him, one at a time, not pressed
 
@@ -71,17 +70,16 @@
 
 `clone-at-arrival.py` on trial since 10:03 UTC. It gives the clone's prompt again since `e1260eda92`: that sentence and no more. The count is owed after about five contexts and 150 messages (`HELD.md`, 09:35).
 
-## Owed by the coordinator, after batch 46
+## Owed by the coordinator, older
 
 The orientation part, 24.2K characters against 12K. `wip/study-scripts` (`4549c7f066`) and `wip/context-trial` to `main`. The rewritten skills' test, rounds 2 and 3. The skeptic's guard against new places that decide a value's representation. The sources check on the pattern parameters. 114 ledger rows that hold good news. The pages of both skills brought in line with the text of 25 December, 15:00 UTC (`de7cd60b99`). `workbench.py --named Q-N` looks for settled items in `review-queue.md`, and they are in `review-queue-history.md`. An effort in the `OPUS` line of the landing's and the orientation's scripts, which take over a lowered session.
 
 ## Session
 
-- Model Opus 5.6. The machine started at 15:23 UTC; the next stop of the process about 04:21 on 12-26. The week: about 16 % used at 22:33 by `workbench.py --week`, 2.6 points in the last hour, most of it the clarity runs and the readers that mark the talk; it ends on 1 January at 10:00 UTC, and the double limits on 4 January.
+- Model Opus 5.6 at `xhigh`. The machine started at 15:23 UTC on 12-25; the next stop of the process about 04:21 UTC on 12-26. The week: 20 % used at 00:20 UTC on 12-26 by `workbench.py --week`; it ends on 1 January at 10:00 UTC, and the double limits on 4 January.
 - Push, in a Bash call of its own: `git push --atomic origin main main:claude/worker-brief-fable-vnnuv8 main:blinded-fable`. Footer: `Co-Authored-By: Claude <noreply@anthropic.com>` and the session line, no model name.
-- The probe session (`session_01DVPMEiwBWTwQy19cfnL7dd`) stays on call until its pieces have landed, then it lies dormant.
+- The probe session (`session_01DVPMEiwBWTwQy19cfnL7dd`) lies dormant: its ten pieces have landed.
 - Pages: both skills old against new, https://claude.ai/artifact/RxLsTaXcB4PEvBTHFfbWrR and https://claude.ai/artifact/1aRCwcFuXZhycC4cB2F4GL ; how he asks, https://claude.ai/artifact/ESHYAEYp3Zp9yQmmtHbL4m ; where agreements slip, https://claude.ai/artifact/RvjyKCciX3sGyuEKVt1s7W ; mistakes that come back, https://claude.ai/artifact/Rs555e6VKVQ5cxtWiW9inN ; skill drafts, https://claude.ai/artifact/9tX3rwtAgYHgbu8XZQtNhr ; `fortress-repo` changes, https://claude.ai/artifact/Jo2YVmkhWec3rTqnqZhB9P ; revival, https://claude.ai/artifact/8Gg1f2ZRXg462qmhcwx1T5 ; the checker, https://claude.ai/artifact/SrDZcecKRy7KbCaQiQCRUm .
-- This note was written without a commit, at his word, while climb batch 46 has the main tree. Commit it after the batch's push.
 - What portrays or quotes him stays in `<scratchpad>` until he has approved it: the studies of how he asks, of the agreements, of the mistakes, of the hooks and the context trial, the marks, the consolidation files. None of it goes into the repository, which is public.
-- Until batch 46 has landed, nothing that changes code goes on `main` beside it. A headless session or a side worker runs no whole suite.
+- A headless session or a side worker runs no whole suite.
 - Worktrees that go only at his word: `fortress-cacheprobe`, `fortress-checkerprobe`, `fortress-sizeprobe`, `fortress-wordprobe`; also left alone: `fortress-geq`, `fortress-harvest`.
