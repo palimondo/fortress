@@ -51,6 +51,11 @@
           {
             "type": "command",
             "command": "/home/user/fortress/.claude/hooks/after-compaction.sh"
+          },
+          {
+            "type": "command",
+            "command": "timeout -k 1 8 /home/user/fortress/.claude/skills/coordinator/scripts/inventory/inventory.py show 2>/dev/null || true",
+            "timeout": 15
           }
         ]
       }
@@ -62,6 +67,12 @@
             "type": "command",
             "command": "timeout -k 1 5 /home/user/fortress/.claude/hooks/clone-at-arrival.py 2>/dev/null || true",
             "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "/home/user/fortress/.claude/skills/coordinator/scripts/inventory/inventory.py arrival",
+            "timeout": 600,
+            "asyncRewake": true
           }
         ]
       }
@@ -74,6 +85,29 @@
             "type": "command",
             "command": "/home/user/fortress/.claude/hooks/curator-words-reminder.sh",
             "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "timeout -k 1 8 /home/user/fortress/.claude/skills/coordinator/scripts/inventory/inventory.py start 2>/dev/null || true",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "matcher": "clear",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "timeout -k 1 8 /home/user/fortress/.claude/skills/coordinator/scripts/inventory/inventory.py start 2>/dev/null || true",
+            "timeout": 15
           }
         ]
       }
