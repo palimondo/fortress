@@ -2,6 +2,24 @@
 
 # Held list
 
+## Held in chat (2026-12-26)
+
+From the first inventory of a night's talk (22:53 to 08:29 UTC), at his word of 08:29: "raising a point in this manner, without insurance that it is captured in a reliable system that ensures it will get taken care of soon, shifts the burden of maintaining the correct process to me." The boot note is no such system, since it is rewritten.
+
+**His to say, one at a time, not pressed:**
+
+- 08:29 **Two sentences wait for his yes to their words.** (1) For `SKILL.md`, "A promise has a place": "When you tell him of a remedy, or of a practice of his that you bring back, say how it will show that it runs and that it works. The commit has this as its line `Remedy-test:`. After each post-batch review, give him one line for each of these tests: it works, it failed, it doesn't run, or it could not be seen yet." (2) For the landing's sorter, `tools/record-landing/sort.md`: what the clarity workflow has just corrected gets no second pass, unless the batch has made a sentence of it false.
+- 21:27 on 12-25 **A third sentence of the same kind:** "A process whose form he has approved, and that has not changed since, needs no new pilot, however many entries it takes. He hears what it is for and what it costs."
+- 23:42 on 12-25 **Questions that came out of the night's look at his orders:** do the landing's own fact writer and checker go, now that the clarity workflow does their work; who looks at a probe's piece before the run, since his words of 23 December, 16:54 and 17:20, pull apart; test names in facts, his order of 24 November, begun and dropped; whether the batch's own record writer stays beside the landing; whether the landing's working files belong in the repository (2.9 MB with climb batch 45; his words of 29 September and of 21 and 22 October).
+- 00:15 **P-173 says as his decision that `n SEQV 7` is `true`.** The example is the coordinator's reading, found by the blind reader of climb batch 44b's landing. He has not been asked.
+
+**Owed by the coordinator:**
+
+- 23:05 on 12-25 **The test of `rung-patch.md`** (a worker with a finished patch searches for no faults, his word of 23 December): the skeptics of climb batch 46 found 29 faults after the workers had found 14 others. At the next batch with finished patches, the review counts what the skeptics find and what gets past them.
+- 22:58 on 12-25 **In the landing, a script wrote "agrees" where nobody had compared.** The repair of the checker that was tried caught none of four faults and is dropped. Open: that no script fills in a verdict (`tools/record-landing/`, its briefs change at his yes). With item 724.
+- 04:18 **17 older facts** from beside the batches without a clarity pass (`unpassed.py --beside`, about 3.4M tokens). The script also lists four that had one that night (F-444, F-646, F-676, F-677).
+- 23:01 on 12-25 For the skill writer: the automatic check refuses a headless session with the project's hooks switched off, and rightly. A blind reader runs as an ordinary worker.
+
 ## Held in chat (2026-12-25)
 
 - 16:11 **Two studies for later, both with the workbench, neither started.** (1) Of the remedies that the coordinator announced to him, how many it checked afterwards against what they were for. His words: "It is a generic problem. We are coming to this all the time. This is a good question for a study, case study using the workbench." (2) His claim that without all the skills the coordinator would perform no better, since "We tried here to stay as close as possible to your pre-trained habits. That's my claim that should be checked as well. In a different place and time."
