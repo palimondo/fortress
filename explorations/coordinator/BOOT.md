@@ -1,8 +1,8 @@
-<!-- The boot note: what is in flight, for the coordinating session after a compaction, a clear, a stop or a lost container; what waits on the curator; and what the session is to do next. Written whole by the coordinator at 02:28 UTC on 2026-12-26 and brought up to date at 04:42, in the night in which it carried out the curator's order to mend its own process. -->
+<!-- The boot note: what is in flight, for the coordinating session after a compaction, a clear, a stop or a lost container; what waits on the curator; and what the session is to do next. Written whole by the coordinator at 02:28 UTC on 2026-12-26 and brought up to date at 08:37, for the compaction that the curator asked for at 08:29. -->
 
 # Boot note
 
-**State at 04:42 UTC on 2026-12-26** (one hour later his time). Two scratchpads are in use: `<old>` is `/tmp/claude-0/s/942566632896/scratchpad`, `<new>` is `/tmp/claude-0/s/118795807115/scratchpad`. The log of the night, line by line: `<old>/batch46/checkins.txt`.
+**State at 08:37 UTC on 2026-12-26** (one hour later his time). Two scratchpads are in use: `<old>` is `/tmp/claude-0/s/942566632896/scratchpad`, `<new>` is `/tmp/claude-0/s/118795807115/scratchpad`. The log of the night, line by line: `<old>/batch46/checkins.txt`.
 
 ## 0. How we work
 
@@ -10,16 +10,21 @@
 
 **When he scrolls back, hold.** Four reports in twelve minutes, two of them with "is that the question you'd ask next?", ended at 23:12 UTC in "I'm asking no more questions because I'm distraught."
 
-## 1. Climb batch 46 is through, and nothing runs
+## 1. What runs over the compaction
 
-- **Batch 46 landed** at 00:19 UTC on 26 December, `a390230655`, all nine pieces. The review: `reviews/batch-46-review.md`. The record landing ended at 04:18 (`8411f7cbce`), its leftovers at about 04:40 (`f6a317f1b7`). No check-in is armed.
-- **The next batch is not planned.** The planner starts by `batch-roles/planner.md`, and the batch waits for his go.
+Climb batch 46 and its record landing are through (`a390230655`, `8411f7cbce`; the review: `reviews/batch-46-review.md`). The next batch is not planned; it waits for his go. Three agents run, and their reports come to me; `SendMessage` with the ID wakes one that is silent.
+
+- **The study on committing and pushing,** his order of 08:29 UTC: "we'll go through whole annotated conversation to bring in all evidence where we discussed committing and pushing. [...] better to bulldoze through this once and for all." A fresh Opus worker, `a7cf6aed591f7152b`, which was told neither view. Report: `process-engineering/commit-and-push-2026-12-26/REPORT.md`. **He gets the evidence first and its conclusion after that, and I defend no version of mine:** within twelve hours I gave him three accounts of where the rule on pushing during a gather comes from. Then what goes against his words goes out of the skills.
+- **The inventory,** his order of 08:29: a name, the practice in the coordinator skill, and a hook that fires after a compaction and at his first message after a long break. A clone, `a1d5f99e985868c46`. The name is his own word. The first one was taken by hand (`<old>/inventory/`), and what it found without a place stands in `HELD.md`, 2026-12-26. **What a message of mine names as a trouble has its place in the ledger, PLAN, the queue or the held list before the message goes out, and the message names it;** this note is no such place.
+- **Fable's check of the later changes** (`f65be402a1` to `f6a317f1b7`), which I had promised him for every change and left out: run `wf_a4a6a150-6ff`, task `wc76lf3cq`, report `<old>/fable3/REPORT-check-3.md`. What it wants mended gets mended.
+
+**Asked and not answered:** whether the night's four reports may be published in the public repository, as evidence 20 to 23 of the question walkthrough. He had ordered reports of this kind there (25 December, 20:50 and 21:56 UTC); the automatic check refused the filing. He has them as files in the chat (`<old>/night-reports/`). With his yes: file them, a line each in `WALKTHROUGH.md`.
 
 ## 2. The night's order, and what became of it
 
 **His order,** 23:33 UTC on 25 December: I apply the corrective measures by myself, with Fable as insurance, "always go from the workbench using annotations and get what I really wanted. [...] Why did I design it the way I designed it? Try to fix whatever is broken so that it is as I wanted it to have it. And then in the morning, I'll see where we go from there." And a new case study of the session, with the lenses that would catch such errors. His complaint: "You have serious instruction following issues."
 
-**Made:** `<new>/overnight/`: `what-he-ordered.md` (a clone, from the marked orders), `fable/REPORT-fable.md` (Fable, blind), `DECISIONS.md`, `case-study/REPORT.md`, `case-study/how-he-asks-update.md`, `case-study/carried-today.md`, `for-his-yes.md`. They quote him and stay there.
+**Made:** `<new>/overnight/`: `what-he-ordered.md` (a clone, from the marked orders), `fable/REPORT-fable.md` (Fable, blind), `DECISIONS.md`, `case-study/REPORT.md`, `case-study/how-he-asks-update.md`, `case-study/carried-today.md`, `for-his-yes.md`. They quote him: section 1, "Asked and not answered".
 
 **On `main`** (`3d82b9173c`, `f65be402a1`; Fable on the first: "Yes, as it stands"):
 1. The clarity workflow takes the batch's own new and much reworded facts, after the push and before the record landing (`unpassed.py --batch`), and those from beside the batches after it (`--beside`).
@@ -37,9 +42,7 @@
 
 **Told him in the morning message of 26 December, about 04:45 UTC:** what was broken, what is mended, what waits; and two corrections: (a) at about 23:07 UTC I told him that the boot runs exactly as he describes. What is read whole is right, the order is not: the script had mixed whole facts and openings, section by section, since 5 December. Mended on 26 December by his own words: `--grounds`, then POSITIONS, then `--openings` (`ae7138bb2c`). (b) At 22:25 UTC I called the rule on pushing during a gather "dragged in from other projects". It stands in my skill and follows his own word of 7 November.
 
-**Waits for his yes, one at a time** (`for-his-yes.md` has the words): he hears the result of each remedy; the landing leaves alone what the clarity workflow has just corrected.
-
-**Questions for him, later, one at a time:** do the landing's own fact writer and checker go, now that the clarity workflow does their work; who checks a probe's piece before the run; test names in facts (his order of 24 November, dropped); the batch's record writer beside the landing; the landing's working files in the repository (2.9 MB with batch 45); P-173 says that `n SEQV 7` is `true` as his decision, and it is my reading; facts about the JVM alone (queue, item 724); the sentence on samples (21:27 UTC).
+**What waits for his yes, and the questions for him, one at a time:** `HELD.md`, 2026-12-26.
 
 ## 3. The talk on the project's memory
 
