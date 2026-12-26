@@ -988,3 +988,14 @@ The occasion: 46 facts from probes, reviews and the coordinator had gone through
 ## The checker count since climb batch 46, 2026-12-26
 
 - `references/batch.md`, "The checker count and the distance": what the two count, since the checker goes on after an error. F-42; F-53; P-39. The coordinator's task. The third case in which the count's stage was red, an instrumented copy of the checker, is struck by the skill writer: the stage runs the tree's own compiler (the header of `tools/checker-count/run.sh`), and F-53 names two.
+
+## The inventory, 2026-12-26
+
+The curator, 2026-12-26, 08:29 UTC (`82556351-38aa`, the ID by the line `Closes:` of `97a28668dc`): "We need a name for this and encoding of the practice in coordinator skill, as well as the hook automation for that. After compaction or a long break in a session like now." And: "raising a point in this manner, without insurance that it is captured in a reliable system that ensures it will get taken care of soon, shifts the burden of maintaining the correct process to me."
+
+- `SKILL.md`, the term "inventory": the name is the curator's word, "inventory check". The coordinator's task.
+- `SKILL.md`, "What stands open has a home before you tell the curator of it", before "A promise has a place, or you do not make it": the same message. That one paragraph carries promises, questions, orders and troubles, and that the boot note is no home: the coordinator's task. "Worth mending" is the skill writer's, for "A worker's report is evidence, not a list of work". The brief as a place is struck by the skill writer: to send a worker is to do it now, and the reader of the inventory counts no brief as a home.
+- `SKILL.md`, "The boot", step 11, and "Your session", the hook: the same message; the place in the boot is the coordinator's. The facts: `scripts/inventory/inventory.py`, its header, `arrival` and `say`.
+- `references/analysis.md`, "Asking what is owed", the two tools: the coordinator's task; the header of `inventory.py`.
+- `scripts/inventory/session.md`: the coordinator's task. The skill writer's: the things that the coordinator is about to write about come first and the curator's message does not wait for the rest; the check-in file while a batch has the main tree; the line for a thing that has its home already, since the reader does not see an unchanged file.
+- `scripts/inventory/reader.md`: a question that is the curator's to decide counts as a question, as the reader of the night of 25 December took it already; the batch's log as the one exception stands beside "Nothing else is a home". The skill writer's.
