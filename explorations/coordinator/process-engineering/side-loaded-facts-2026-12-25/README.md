@@ -28,21 +28,21 @@ By the curator's word of about 21:20 UTC, each chunk lands on `main` as soon as 
 | jvm | yes, 10 entries became 5 |
 | step | yes, 11 entries became 8 |
 | checker | yes, 8 entries rewritten |
-| runtime | yes but F-584, 9 of 10 entries rewritten |
+| runtime | yes, 10 entries rewritten, F-584 by climb batch 46's record |
 
-**F-584, after climb batch 46's push:** its lines stand in `evidence/runtime/final.apply`. Before they go in, a space after "at several places:", and `tupleElementsMethods` and `genericNarrowingFinder` struck, since the batch takes both out of the code (`evidence/runtime/judgement.md`, "For the coordinator").
+**Done on 26 December, after climb batch 46's push** (`680e900510`):
 
-**Runs that the judge of the chunk runtime names, not made:** F-524's two methods called in a program on both paths; F-597's 76 things on today's build; F-622's `=` beside a program's type with no coercion from the number's; F-585's share of methods that only open a size.
+- F-444 no longer warns of comparing plain declarations, and is split in two; the rule for a call at an api's cover is F-677. F-619 is written for the batch's code. `PLAN.md`'s clause on document 2 is cut. `fortress-repo`'s `references/sources.md` has lost F-535. F-516's item in `evidence/step/queue.md` is settled by the text that went in, and none is filed.
+- **Sixteen more entries,** which a decision cites and which only the record landings had rewritten, went through the same workflow: F-443, F-444, F-489, F-491, F-497, F-498, F-502, F-519, F-536, F-537, F-538, F-589, F-592, F-599, F-634 and F-646, from which F-676 is split off. Their chunks `step`, `classes` and `calls` are in `evidence/read-whole/`, and what went in, merged with the batch's own changes, in its `applied/`. What this says of the landing: `../question-walkthrough-2026-12-25/evidence/18-what-the-landing-leaves.md`.
 
-**For the coordinator, from the judges of the chunks step and checker, not done yet:**
+**Left:**
 
-- F-516 went in with the three phrases that the judge gave for it. Its item in `evidence/step/queue.md` is settled by that, and none is filed.
-- F-444's sentence that warns of `OverloadingOracle.lteq` between plain declarations is at odds with F-621, by which only a pair with a generic declaration costs. F-586 says that two generic declarations are compared each time, and their own answer is kept. `PLAN.md`, the line on document 2 that "still repeats the inference that F-513 refutes", is out of date.
-- F-619, after climb batch 46's push: two passages on native operations (`evidence/checker/judgement.md`, "For the coordinator").
-- The Arrays page's source has the new numbers. The published page does not have them yet. Two of its lines say what F-513 and F-499 have since corrected (`evidence/step/judgement.md`, "For the coordinator").
-- For the skill writer, once `fortress-repo` may be edited: `build-and-caches.md`, `environment_cache/` is no cache of walk's, since nothing fills or reads it (F-591); `compiler.md`, the list of the phases lacks PUBLISH (F-619).
+- **Runs that the judge of the chunk runtime names, not made:** F-524's two methods called in a program on both paths; F-597's 76 things on today's build; F-622's `=` beside a program's type with no coercion from the number's; F-585's share of methods that only open a size.
+- **The Arrays page.** Its source has the new numbers, and the published page does not. Lines of the source are out of date too (`evidence/step/judgement.md`, "For the coordinator", and those of the chunks in `evidence/read-whole/`).
+- **For the skill writer:** `build-and-caches.md`, `environment_cache/` is no cache of walk's, since nothing fills or reads it (F-591); `compiler.md`, the list of the phases lacks PUBLISH (F-619).
 
 ## What is here
 
 - `evidence/<chunk>/plan.md`: the plan of each chunk, with its reasons.
+- `evidence/read-whole/`: the sixteen entries of 26 December, their chunks and what went in.
 - `evidence/scripts/`: `plan.py` writes the plans from `split.py` and `un.txt`; `cites.py` lists who cites the entries.
