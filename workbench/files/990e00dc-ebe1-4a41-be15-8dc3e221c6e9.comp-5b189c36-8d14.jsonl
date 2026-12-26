@@ -69,3 +69,5 @@
 {"id": "d4d0f40e-5a0f", "file": "/tmp/claude-0/s/118795807115/scratchpad/overnight/fable/talk-2-after-the-compaction.txt", "how": "read", "part": "last 4200 bytes, filtered"}
 {"id": "1e110aae-37be", "file": "/tmp/claude-0/s/118795807115/scratchpad/overnight/what-he-ordered.md", "how": "read"}
 {"id": "312109d0-a999", "file": "/tmp/claude-0/s/118795807115/scratchpad/overnight/fable/REPORT-fable.md", "how": "read"}
+{"id": "275a6e5e-58ca", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 3"}
+{"id": "275a6e5e-58ca", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 1"}
