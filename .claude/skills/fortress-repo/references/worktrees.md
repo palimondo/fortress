@@ -21,7 +21,7 @@ Run the code of a base build only as "Running the old code" says, with a private
   - `git -C <it> rev-parse HEAD` prints your base;
   - `git -C <it> status --porcelain` prints nothing;
   - in `default_repository/`, it holds `caches/bytecode_cache/fortress.CompilerBuiltin.jar` and `caches-one/bytecode_cache/fortress.FortressLibrary.jar`;
-  - both jars are of its present build, since a build leaves older ones in place. Each is a link. Beside the jar that it leads to, the file `<jar>.fingerprint` has the line `compiler <stamp>`, with the text of `ProjectFortress/build/implementation.stamp` as the stamp.
+  - both jars are of its present build, since a build leaves older ones in place. Each is a link, and `readlink -f` prints the `<file>` that it leads to. For each, `grep -cFf <it>/ProjectFortress/build/implementation.stamp <file>.fingerprint` prints 1.
 - If no worktree passes them, build one at a path of your own, outside the main tree. The builds take about 6 minutes: start their line detached (`session.md`, "Long commands"). If the base has no `library-build.sh`, run the library order (`build-and-caches.md`) in its place. `<base-commit>` is your base: the commit that your brief names, else your tree's `HEAD` when you start. If you chose the base yourself, name the commit in your report: your results rest on it, and nobody can see it from the change.
 
       git worktree add --detach <base-build> <base-commit>
@@ -34,12 +34,12 @@ If you check a fix against its old code, use a base build at the commit that the
 
 ## Seeding a worktree
 
-Seeding takes about 3 s and 206 MB of disk. The new worktree runs walk and both compiled libraries right away. If its `default_repository/caches-one/bytecode_cache/` holds no `fortress.FortressLibrary.jar`, run `library-build.sh` in it (`build-and-caches.md`, "The library order").
+Seeding takes about 3 s and 206 MB of disk. The new worktree runs walk and both compiled libraries right away. If its `default_repository/caches-one/bytecode_cache/` holds no `fortress.FortressLibrary.jar` of the present build (the check above), run `library-build.sh` in it (`build-and-caches.md`, "The library order").
 
     explorations/coordinator/tools/seed-worktree.sh <base-build> <new-worktree> <branch> [<start-point>]
 
 - The script checks out `<branch>`: a local branch, else origin's, else a new branch cut from `<start-point>`, by default the base build's commit. With `-`, it makes a detached worktree at `<start-point>`.
-- If the script exits 2, the base build is not built, its prelude's jars are another build's, or it is not clean, and the script made nothing. Then make the worktree with `git worktree add`, build it yourself, and say so in your report, since the base build needs a look.
+- If the script exits 2, it made nothing. The base build is not built, is not clean, or holds the prelude of another build. Then make the worktree with `git worktree add`, build it yourself, and say so in your report, since the base build needs a look.
 - If the worktree already exists, the script keeps its branch. If it already has a build, the script keeps that too. `SEED_FORCE=1` replaces it.
 - If you start in a worktree that has no build, seed it in place: name it as `<new-worktree>`, and its branch as `<branch>`.
 - The script lists the library sources that differ from the base build's commit. Before a compiled run, take for each the step that `build-and-caches.md`, "After an edit", gives.

@@ -24,7 +24,7 @@ The newest summary of a landed gate has the exact counts and times. This prints 
 
 The two suites work in the same way:
 
-- Each suite runs `ant compileAll` first, as every `ant` test target does, so it never tests stale classes. After an edit of Java or Scala, the library in `default_repository/caches` is then an older build's (`build-and-caches.md`, "Building"). Each analyses or compiles the Fortress code that it tests, in private caches.
+- Each suite runs `ant compileAll` first, as every `ant` test target does, so it never tests stale classes. Each analyses or compiles the Fortress code that it tests, in private caches.
 - Each JVM gets 768 MB, a 32 MB stack and `FORTRESS_THREADS=4`, whatever the shell exports. The run steps of the compiled tests get `JAVA_FLAGS=-Xmx4g -Xss64m`, also whatever the shell exports.
 - Each suite deletes `ProjectFortress/test-caches` when it starts. Each JVM keeps its caches in a folder of its own under it, so that the JVMs do not overwrite each other's entries. Temporary files go to `ProjectFortress/test-tmp/`.
 - The results are in `ProjectFortress/TEST-RESULTS/fast-<track>/` and `system-<i>/`, as `TEST-<class>.txt`.

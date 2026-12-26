@@ -2753,3 +2753,12 @@ The numbers in the lines above, since this landing: F-321 is R-368. F-372, F-400
 - `interpreter.md`, "Natives": the table, a program's own type of a library type's name, the messages and the trap of `String`. F-666; F-322; R-846; R-877, fixed by `d51a5be512`. The last sentence on `import java`, cut: a binding makes none any more. F-298.
 - `library.md`, the bullet on `Index`: what the compiled run time does not know. F-278; R-1853.
 - `tests-writing.md`, "Writing an `XXX` test": two examples, since R-526 and R-1421 are closed.
+
+The cold read of these changes, 2026-12-26, its flags settled by the skill writer (`explorations/compile-ladder/climb-batch-46/skills/cold-read.md`):
+
+- `SKILL.md`, "The caches", and `build-and-caches.md`: a run compares each jar with the present build too, so "only with each other" was wrong. `ProgramParts.builds`; F-673.
+- `worktrees.md`: the check of the two jars as a command, tried in the main checkout on an entry of the present build (1) and on an older one (0). After the seeding, the jar's build and not its presence. F-100.
+- `tests-running.md`, "The two suites": the sentence on the tree's own caches, cut. The suites use private ones, and "Compiled tests" says it.
+- `compiler.md`, "The count stage": which errors are left out, and what each step needs. `FollowUps.scala`, its header; `StaticChecker.Stage`; F-42.
+- `compiler.md`, "Natives": the prelude's pairs, when a helper fits, and the most specific overload. `NativeTypes.java`, `PRELUDE`, `choose` and `Choice.under`. "Test a binding with `compile`", cut, since a compile against the one library accepts a string outside the package. R-1850. `interpreter.md`, "Natives": the choice among several, cut, since walk takes no helper's `Object`. `StaticNativeApp.carried`.
+- `library.md`: the line on a tuple of `Index` types stands in the list of what falls short, not among the decisions. R-1853.

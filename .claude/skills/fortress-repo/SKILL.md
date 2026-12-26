@@ -193,7 +193,7 @@ A run keeps the results of its phases in the caches, so that a later run can reu
 
 `<hash>` is a hash of what the file `<entry>.fingerprint` lists: the source, every api that it depends on, the imported Java classes, which of the two libraries the run reads, the build, and the switches that can change what the caches keep. For a jar, it also covers what the code took from another component. A compile, or walk, looks whether the entry of that name is there, so no date counts.
 
-`fortress link P` also makes the folder `bytecode_cache/P.parts`, with links to the jars of P's components, the library's too. `fortress run P` uses these: a linked program runs with the library of its link until you link or compile it again. A program made by `fortress compile` runs with the jars that the links of `bytecode_cache/` lead to at the run. `fortress run` first compares the jars of either program, and refuses the program if they were not made for each other.
+`fortress link P` also makes the folder `bytecode_cache/P.parts`, with links to the jars of P's components, the library's too. `fortress run P` uses these: a linked program runs with the library of its link until you link or compile it again. A program made by `fortress compile` runs with the jars that the links of `bytecode_cache/` lead to at the run. `fortress run` first checks the jars of either program. It refuses the program if one is of another build, or was compiled against another text of an api, for example.
 
 `references/build-and-caches.md` says what to make again after an edit.
 

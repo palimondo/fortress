@@ -216,7 +216,7 @@ Walk refuses a helper's binding at load in these cases. The message names the st
 - The class or the method does not exist: 'builtinPrimitive names no static helper: …'.
 - The result type, or a parameter type other than `self`'s, is not carried by the table above: 'no Java type carries the declared'.
 - The binding is in a method of a type whose `self` walk does not carry, as a program's own object: 'no Java type carries T, the type of self.', with the type's name as T. Match ', the type of self.' to tell it from the refusal above.
-- No method of that name has the Java types of the table above, with `self`'s first in a method: 'has no overload that fits the declaration's types'. Of several that fit, walk binds the one that takes the least. If none of them does, the message says 'overloads that fit'.
+- No method of that name has the Java types of the table above, with `self`'s first in a method: 'has no overload that fits the declaration's types'.
 
 The check has two gaps:
 

@@ -21,7 +21,7 @@
 
 **A wrong result out of the caches is a finding.** Some messages advise you to clear the caches, and that is the habit too. But an entry says what it was made from, and a compile, a link and walk use it only if that still holds. If one of them uses an old entry all the same, the fault is in the caches or in the compiler, and an emptied folder only hides it. So write down first what shows it. Then take the step that this part gives for the symptom, `link` or the library order. It makes what is missing, and the folder stays as it is for whoever looks for the cause.
 
-`fortress run` is different. It reads no source. It compares the program's jars, the library's too, only with each other. If they were made by different builds, or saw different texts of an api, for example, it refuses the program (F-673). But a compile or link that fails, of a library component or of a program, leaves the last good code in place, and a run uses that with no warning where it still fits. So an old result there mostly means a compile that was left out, or that failed.
+`fortress run` is different. It reads no source, but it checks the program's jars, the library's too. If one is not of the present build, or if two were compiled against different texts of an api, for example, it refuses the program (F-673). But a compile or link that fails, of a library component or of a program, leaves the last good code in place, and a run uses that with no warning where it still fits. So an old result there mostly means a compile that was left out, or that failed.
 
 ## Setting up each call
 
@@ -119,16 +119,16 @@ Run `ant compileAll` from the tree's root. It is the only build: `ProjectFortres
 
 - It makes the parser and the syntax tree again only if their sources changed.
 - javac compiles only the changed Java files and the files that depend on them. scalac runs only if its inputs changed, and then compiles every Scala file.
-- It empties no caches folder, so a folder can hold the code of several builds. `ProjectFortress/build/implementation.stamp` is a hash of the built implementation, and it counts in each entry's name. After a build that changed the implementation, a compile, a link and walk therefore make each entry anew when they need it, and `fortress run` refuses the older code (F-100). This holds in a private caches folder too. That a library jar lies in a folder does not show that it is this build's.
-- `library-build.sh` takes the names of another build's programs out of `bytecode_cache/`. A run of such a program prints "Could not load P" until you `link` it again.
+- It empties no caches folder, so a folder can hold the code of several builds. `ProjectFortress/build/implementation.stamp` is a hash of the built implementation, and it counts in each entry's name. So after a build that changed the implementation, a compile, a link and walk make each entry anew when they need it. `fortress run` refuses a program with older code (F-100). This holds in a private caches folder too. That a library jar lies in a folder does not show that it is this build's.
+- `library-build.sh` removes from `bytecode_cache/` the links of the programs that another build compiled. A run of such a program prints "Could not load P" until you `link` it again.
 - `ant cleanCache` deletes `default_repository/caches` and `default_repository/caches-one`.
-- With nothing changed, it takes about 4 s. After an edit, it takes about 25 to 60 s on an idle machine, scalac about 19 s of it, and about 50 to 80 s on a new or cleaned tree. While other agents build, it takes up to about 140 s.
+- With nothing changed, the build takes about 4 s. After an edit, it takes about 25 to 60 s on an idle machine, scalac about 19 s of it, and about 50 to 80 s on a new or cleaned tree. While other agents build, it takes up to about 140 s.
 - After a Java or Scala edit, allow 2 to 3 minutes before a compiled run: the build, and then the library again.
 - After a failed build and the repair of the error, the same command goes on.
 
 ## Symptoms of a skipped step
 
-If you skip the step after an edit of a body, the run uses the old code and gives no warning. After an edit of an api or of the implementation, or without a library jar, it stops before the program's first statement: 'The parts of P do not fit together, so it is not run.' The message names what does not fit.
+If you skip the step after an edit of a body in a `.fss` file, the run uses the old code and gives no warning. It stops before the program's first statement if you edited an api, if a build changed the implementation, or if a library jar is missing. It says 'The parts of P do not fit together, so it is not run.', and names what does not fit.
 
 If you see either, `link` the program. For compiled tests, run the library order. Neither needs an emptied folder. A program that is refused right after its link shows a defect.
 
