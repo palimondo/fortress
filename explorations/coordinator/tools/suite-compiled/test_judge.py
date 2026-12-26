@@ -104,6 +104,10 @@ with tempfile.TemporaryDirectory() as w:
     abstract2 = 'tests/GenericMethodBesideAbstract2.fss'
     rc, out, lst = judge(w, [('tests/XXXgenericMethod2.fss', 'one')], [abstract2], [('tests/XXXgenericMethod2.fss', abstract2)])
     say(rc == 1 and any(l.startswith('MISSING\tone\t%s\tno result' % abstract2) for l in out.splitlines()), 'a renamed program with no result, its driver stopped, is MISSING and red: exit %d' % rc)
+    # A rename that is no promotion: the file got the name of its family, and a failure under it is one as any other.
+    rc, out, lst = judge(w, [('tests/OverrideOne.fss', 'prelude')], [keep], [('tests/OverrideOne.fss', keep)])
+    say(rc == 1 and any(l.startswith('FAIL\tprelude\t%s\tcompile exit 1' % keep) for l in out.splitlines()) and 'LEAVES\t' not in out,
+        'a program renamed without a promotion that fails is red: exit %d' % rc)
 
 with tempfile.TemporaryDirectory() as w:
     # The batch's own programs run last. A driver that stopped before one leaves no result of it: red, since nobody has seen

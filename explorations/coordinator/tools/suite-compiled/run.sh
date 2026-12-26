@@ -9,7 +9,7 @@
 # under its library. Each program of ProjectFortress/tests/ that git diff --diff-filter=AMR <base> HEAD names, by its
 # .fss or by its .test alone, and the list does not hold, a candidate, is tried under both libraries; with "-" for
 # <base> there is none. A listed program that the batch renamed, its old file gone, is judged under its new name,
-# which runs as a candidate does (<work-dir>/renames.tsv, below); one that fails prints LEAVES and is not red
+# which runs as a candidate does (<work-dir>/renames.tsv, below); a promoted XXX test that fails prints LEAVES and is not red
 # (judge.py's header).
 # judge.py beside this script judges each by its own verdict, as the suite's harness judges it under walk, never
 # against an earlier run, writes <out-dir>/verdicts.tsv and <out-dir>/list.tsv (the list after this run, which

@@ -20,9 +20,10 @@ The lines it prints, tab-separated, each with its library and program:
   new list, and its line says so, since the judge may clear it for the machine's sake.
 - RENAMED: a listed program whose file is no longer in the tree and that <work-dir>/renames.tsv ("old<TAB>new",
   run.sh's) maps to a file that is: it is judged under its new name, at its listed library, and its line follows
-  under the new name. One that fails, but not at a time limit, prints LEAVES and leaves the list, and is not red: a
-  rename is most often the promotion of an XXX walk test that the rung's fix made pass under walk, where the
-  compiled path has no such fix yet, which is no regression of the compiled path. One that passes stays, under the
+  under the new name. If the rename took the prefix XXX away, it is the promotion of a walk test that the rung's fix
+  made pass under walk. One that then fails, but not at a time limit, prints LEAVES and leaves the list, and is not
+  red, since the compiled path has no such fix yet, which is no regression of it. One renamed otherwise, as to the
+  name of its family of tests, fails as any listed program does. One that passes stays, under the
   one library where its new name passes there, else under its listed library. Its new name is no candidate.
 - GONE: a listed program whose file is no longer in the tree and that no rename maps leaves the list, not red.
 - JOINS: a candidate that passes joins the list, under the one library where it passes there, else under the
@@ -179,7 +180,9 @@ def main(argv):
         if old:
             lines.append('RENAMED\t%s\t%s\t%s\tjudged under its new name' % (lib, old, prog))
         unknown = v == 'MISSING' or why in ('compile timed out', 'run timed out')
-        if old and not unknown:
+        name = os.path.basename
+        promoted = old and name(old).startswith('XXX') and not name(prog).startswith('XXX')
+        if promoted and not unknown:
             n['LEAVES'] += 1
             lines.append('LEAVES\t%s\t%s\t%s; renamed from %s' % (lib, prog, why, old))
         else:
