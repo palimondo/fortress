@@ -16,7 +16,7 @@ Each item of work is in exactly one rung. The documents keep their rung sections
 - **What has landed.** Climb batch 42 took the rungs of the clean-up out of their batches: K1 (`472524637b`), K2 (`53ad3c3598`), K4 (`de7e04b838`) and F1477 with its raise to version 69 (`ac1974640d`). K3 is in its run 4. Their rows stay below, marked, since other rows build on them.
 - **Dependencies.** "Depends on" lists every rung whose landed work this rung builds on. A rung's earliest batch is one more than the latest earliest batch among its dependencies; a rung with none, or whose dependencies have landed, can go in B1. A planner may put a rung later, never earlier.
 - **Shared declarations.** Where two rungs could fall in one batch and change one declaration, one of them is made to depend on the other, and the column "shares" says so. 
-- **Fork 5's order** (the coordinator's determination, item 661): the arithmetic first, then the store with unboxed reads. The store alone makes the step slower (F-497), so no store rung lands before the reads that it serves.
+- **Fork 5's order** (the coordinator's determination, item 661): the arithmetic first, then the store with unboxed reads. The store alone, with the boxed store's volatile access, makes the step no faster (F-497), so no store rung lands before the reads that it serves.
 - **Producers with consumers** (document 1, section 3.4): a type's locals are unboxed in the rung that unboxes its operators. So the rungs split by kind of type (one slot, several slots), never by rule.
 - **Consolidate before extending** (AR, section 0): where a representation rung extends a decision that today's code makes in several places, a consolidation rung first makes the places one, and the representation rung depends on it.
 
