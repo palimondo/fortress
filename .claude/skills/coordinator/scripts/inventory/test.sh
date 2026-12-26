@@ -26,7 +26,7 @@ said=$(hook show '{"hook_event_name":"SessionStart"}' | jq -r .hookSpecificOutpu
 ok "the list comes into the new context" "$(grep -c 'A made-up' <<<"$said")" 2
 ok "an invented row is no home" "$(grep -c 'It named R-99999, and that is not there' <<<"$said")" 1
 ok "a subagent doesn't get it" "$(hook show '{"hook_event_name":"SessionStart","agent_id":"a"}' | wc -c)" 0
-ok "the reader got all its parts" "$(grep -c -E '^# (Found without|The talk|What came into|The batch|The held list|The boot note)' "$dir/asked")" 6
+ok "the reader got all its parts" "$(grep -E '^# (Found without a home at|The talk, with|What came into the files|The batch.s log|The held list, whole|The boot note, whole)' "$dir/asked" | sort -u | wc -l)" 6
 ok "no place in the reader's text stayed empty" "$(grep -c '^{{' "$dir/asked")" 0
 
 his 0 9; ok "a second start within ten minutes takes none" "$(arrive 'Good morning?') $(lists)" "0 1"
