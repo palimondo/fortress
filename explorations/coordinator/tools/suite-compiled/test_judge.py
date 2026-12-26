@@ -59,7 +59,7 @@ with tempfile.TemporaryDirectory() as w:
     rc, out, lst = judge(w, listed, cands)
     lines = out.splitlines()
     say(rc == 1, 'a listed program that fails is red: exit %d' % rc)
-    say('LISTED\t7\tPASS 3\tFAIL 3\tLEAVES 0\tGONE 1' in lines, 'the counts: fib, XXXGenericMethodBesidePlainAtTraitWalk (the prefix not turned round) and QuickCheckTest (its "fail" excused) pass')
+    say('LISTED\t7\tPASS 3\tFAIL 3\tGONE 1' in lines, 'the counts: fib, XXXGenericMethodBesidePlainAtTraitWalk (the prefix not turned round) and QuickCheckTest (its "fail" excused) pass')
     say(any(l.startswith('FAIL\tprelude\ttests/AsExprSimple.fss\tfail or FAIL') for l in lines), 'FAIL in the output fails the program')
     say('MISSING\tone\ttests/GS0.fss\tno result: its driver stopped; it stays on the list' in lines, 'a listed program with no result is MISSING, and its line says that it stays on the list')
     say('FAIL\tprelude\ttests/ampersand.fss\trun timed out; it stays on the list' in lines, 'one that met a time limit is red, and its line says that it stays on the list')
@@ -70,13 +70,13 @@ with tempfile.TemporaryDirectory() as w:
             'tests/XXXGenericMethodBesidePlainAtTraitWalk.fss\tone\ntests/ampersand.fss\tprelude\ntests/fib.fss\tone\ntests/fmTest1.fss\tprelude\n')
     say(lst == want, 'the new list keeps the head, the programs with no result and those that met a time limit, drops the failing and gone ones, adds the joins, sorted')
     rc, out, lst = judge(w, [('tests/fib.fss', 'one')], [])
-    say(rc == 0 and out.splitlines()[:2] == ['LISTED\t1\tPASS 1\tFAIL 0\tLEAVES 0\tGONE 0', 'CANDIDATES\t0\tJOINS 0'], 'all listed pass: exit 0, %r' % out[:80])
+    say(rc == 0 and out.splitlines()[:2] == ['LISTED\t1\tPASS 1\tFAIL 0\tGONE 0', 'CANDIDATES\t0\tJOINS 0'], 'all listed pass: exit 0, %r' % out[:80])
 
 # A listed program that the batch renamed, its old file gone (run.sh's renames.tsv): judged under its new name, which
-# runs as a candidate does, never a candidate of its own; one that fails leaves the list with a LEAVES line
-# and is not red, since a rename is most often the promotion of an XXX walk test that the rung's fix made pass
-# under walk (climb batch 38b's tests/XXXOverrideKeepsOtherOverloadsWalk.fss left the list as GONE, with no line of its
-# failure: reviews/batch-38b-review.md, Part 1, finding 3).
+# runs as a candidate does, never a candidate of its own; one that fails is red as any listed program is, also a
+# promoted XXX walk test, since the gate's judge rules on it and not this script (climb batch 38b's
+# tests/XXXOverrideKeepsOtherOverloadsWalk.fss left the list as GONE, with no line of its failure:
+# reviews/batch-38b-review.md, Part 1, finding 3).
 with tempfile.TemporaryDirectory() as w:
     keep, dispatch, abstract1 = 'tests/OverrideKeepsOtherOverloadsWalk.fss', 'tests/DispatchGenericMethodBesidePlain.fss', 'tests/GenericMethodBesideAbstract1.fss'
     cerr = 'Exception in thread "main" com.sun.fortress.exceptions.CompilerError: Can\'t compile an override\n'
@@ -88,14 +88,14 @@ with tempfile.TemporaryDirectory() as w:
               ('tests/XXXgenericMethod1.fss', 'one'), ('tests/NoSuchProgramAnyMore.fss', 'prelude')]
     rc, out, lst = judge(w, listed, [keep, dispatch, abstract1], renames)
     lines = out.splitlines()
-    say(rc == 0, 'renamed listed programs that fail are not red: exit %d' % rc)
-    say('LISTED\t4\tPASS 1\tFAIL 0\tLEAVES 2\tGONE 1' in lines and 'CANDIDATES\t0\tJOINS 0' in lines, 'the counts: the three renamed judged under their new names, none a candidate, the unmapped one GONE: %r' % lines[:2])
+    say(rc == 1, 'promoted XXX tests that fail are red: exit %d' % rc)
+    say('LISTED\t4\tPASS 1\tFAIL 2\tGONE 1' in lines and 'CANDIDATES\t0\tJOINS 0' in lines, 'the counts: the three renamed judged under their new names, none a candidate, the unmapped one GONE: %r' % lines[:2])
     say('RENAMED\tprelude\ttests/XXXOverrideKeepsOtherOverloadsWalk.fss\t%s\tjudged under its new name' % keep in lines
-        and any(l.startswith('LEAVES\tprelude\t%s\tcompile exit 1' % keep) and l.endswith('; renamed from tests/XXXOverrideKeepsOtherOverloadsWalk.fss') for l in lines)
-        and not any(l.startswith('FAIL') or l.startswith('GONE\tprelude\ttests/XXXOverride') for l in lines),
-        'a renamed program that fails prints RENAMED and LEAVES under its new name, not FAIL or GONE')
+        and any(l.startswith('FAIL\tprelude\t%s\tcompile exit 1' % keep) and l.endswith('; renamed from tests/XXXOverrideKeepsOtherOverloadsWalk.fss') for l in lines)
+        and not any(l.startswith('GONE\tprelude\ttests/XXXOverride') for l in lines),
+        'a renamed program that fails prints RENAMED and FAIL under its new name, the old one named, not GONE')
     say(any(l.startswith('RENAMED\tone\ttests/XXXgenericMethod1.fss\t%s' % abstract1) for l in lines)
-        and any(l.startswith('LEAVES\tone\t%s\tcompile exit 1' % abstract1) for l in lines), 'one listed under the one library and one under the prelude both print LEAVES under the new name')
+        and any(l.startswith('FAIL\tone\t%s\tcompile exit 1' % abstract1) for l in lines), 'one listed under the one library and one under the prelude both print FAIL under the new name')
     say('RENAMED\tprelude\ttests/XXXDispatchGenericMethodBesidePlain.fss\t%s\tpasses as listed under its new name; kept under one' % dispatch in lines,
         'a renamed program that passes as listed stays, under the one library where it passes there')
     say(any(l.startswith('GONE\tprelude\ttests/NoSuchProgramAnyMore.fss') for l in lines), 'a rename whose new file is not in the tree leaves the listed program GONE')
@@ -104,9 +104,9 @@ with tempfile.TemporaryDirectory() as w:
     abstract2 = 'tests/GenericMethodBesideAbstract2.fss'
     rc, out, lst = judge(w, [('tests/XXXgenericMethod2.fss', 'one')], [abstract2], [('tests/XXXgenericMethod2.fss', abstract2)])
     say(rc == 1 and any(l.startswith('MISSING\tone\t%s\tno result' % abstract2) for l in out.splitlines()), 'a renamed program with no result, its driver stopped, is MISSING and red: exit %d' % rc)
-    # A rename that is no promotion: the file got the name of its family, and a failure under it is one as any other.
+    # A rename to the name of its family of tests: a failure under it is one as any other.
     rc, out, lst = judge(w, [('tests/OverrideOne.fss', 'prelude')], [keep], [('tests/OverrideOne.fss', keep)])
-    say(rc == 1 and any(l.startswith('FAIL\tprelude\t%s\tcompile exit 1' % keep) for l in out.splitlines()) and 'LEAVES\t' not in out,
+    say(rc == 1 and any(l.startswith('FAIL\tprelude\t%s\tcompile exit 1' % keep) for l in out.splitlines()),
         'a program renamed without a promotion that fails is red: exit %d' % rc)
 
 with tempfile.TemporaryDirectory() as w:

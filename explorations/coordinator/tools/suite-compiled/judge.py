@@ -20,11 +20,10 @@ The lines it prints, tab-separated, each with its library and program:
   new list, and its line says so, since the judge may clear it for the machine's sake.
 - RENAMED: a listed program whose file is no longer in the tree and that <work-dir>/renames.tsv ("old<TAB>new",
   run.sh's) maps to a file that is: it is judged under its new name, at its listed library, and its line follows
-  under the new name. If the rename took the prefix XXX away, it is the promotion of a walk test that the rung's fix
-  made pass under walk. One that then fails, but not at a time limit, prints LEAVES and leaves the list, and is not
-  red, since the compiled path has no such fix yet, which is no regression of it. One renamed otherwise, as to the
-  name of its family of tests, fails as any listed program does. One that passes stays, under the
-  one library where its new name passes there, else under its listed library. Its new name is no candidate.
+  under the new name. One that fails is red as any listed program is, and its FAIL line names the old name. That
+  holds for a promoted XXX test too: it stood on the list because it passed compiled, so its failure is a changed
+  verdict, and the gate's judge reads why. One that passes stays, under the one library where its new name passes
+  there, else under its listed library. Its new name is no candidate.
 - GONE: a listed program whose file is no longer in the tree and that no rename maps leaves the list, not red.
 - JOINS: a candidate that passes joins the list, under the one library where it passes there, else under the
   prelude. A candidate that fails is only counted. One with no result under a library, since its driver stopped
@@ -156,7 +155,7 @@ def main(argv):
     exists = lambda p: os.path.isfile(os.path.join(ROOT, 'ProjectFortress', p))
     held = {p for p, _ in listed}
     lines, rows, keep, red, mapped = [], [], [], False, set()
-    n = {'PASS': 0, 'FAIL': 0, 'LEAVES': 0, 'GONE': 0}
+    n = {'PASS': 0, 'FAIL': 0, 'GONE': 0}
     for prog, lib in listed:
         old = None
         if not exists(prog):
@@ -180,17 +179,12 @@ def main(argv):
         if old:
             lines.append('RENAMED\t%s\t%s\t%s\tjudged under its new name' % (lib, old, prog))
         unknown = v == 'MISSING' or why in ('compile timed out', 'run timed out')
-        name = os.path.basename
-        promoted = old and name(old).startswith('XXX') and not name(prog).startswith('XXX')
-        if promoted and not unknown:
-            n['LEAVES'] += 1
-            lines.append('LEAVES\t%s\t%s\t%s; renamed from %s' % (lib, prog, why, old))
-        else:
-            n['FAIL'] += 1
-            red = True
-            if unknown:
-                keep.append((prog, lib))
-            lines.append('%s\t%s\t%s\t%s%s' % ('FAIL' if v == 'FAIL' else 'MISSING', lib, prog, why, '; it stays on the list' if unknown else ''))
+        n['FAIL'] += 1
+        red = True
+        if unknown:
+            keep.append((prog, lib))
+        why += ('; renamed from ' + old if old else '') + ('; it stays on the list' if unknown else '')
+        lines.append('%s\t%s\t%s\t%s' % ('FAIL' if v == 'FAIL' else 'MISSING', lib, prog, why))
     cands = [p for p in cands if p not in mapped]
     joins = []
     for prog in cands:
