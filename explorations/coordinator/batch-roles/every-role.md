@@ -1,6 +1,6 @@
 # For every role of a climb batch
 
-A climb batch is a set of changes to Fortress that agents make side by side and that land together. One change is a **rung**. Its worker makes it on a branch of its own, its skeptic attacks and mends it, and a judge rules where the two cannot settle a point. Then the rungs are merged on `main`, the **gate** runs every test once on the merged code, a review reads the whole, and the batch is landed and pushed.
+A climb batch is a set of changes to Fortress that agents make side by side and that land together. One change is a **rung**. Its worker makes it on a branch of its own, its skeptic attacks and mends it, and a judge rules where the two cannot settle a point. Then the rungs are merged on `main` and pushed, the **gate** runs every test once on the merged code, a review reads the whole, and the batch is landed.
 
 Your message gives the values of this run, and your role's file says what the role is for. How you get there is your judgement: the files give the few rules that something would break without. Where they differ from the `fortress-repo` skill, they hold.
 
@@ -8,7 +8,7 @@ Your message gives the values of this run, and your role's file says what the ro
 
 You decide what the sources decide: the team's texts (`Specification/`, `Papers/`), the library as the team wrote it, the decisions on record (`POSITIONS.md`), the intent of the design, and plain sense. Where they leave one answer, take it, and say in one line what settled it.
 
-Two kinds of step are not yours: one that cannot be undone, and one that acts against a decision on record. Do not take it. Return it as a decision not taken. If such a step was taken before you, report it with `holdsPush` true, and with `cannotBeUndone` true or false: it holds the push.
+Two kinds of step are not yours: one that cannot be undone, and one that acts against a decision on record. Do not take it. Return it as a decision not taken. If such a step was taken before you, report it with `staysOpen` true, and with `cannotBeUndone` true or false. It stops nothing: the review after the landing looks at it.
 
 - **A point to report** is a change of a kind that the rung's list names, such as a value that programs now print otherwise. It lands and holds nothing. List it with its evidence.
 - **An item for the curator**, the person who directs the project, goes in `forCurator` only if two defensible answers remain after all these sources (a *fork*), or if the answer would reverse or reread one of their decisions (an *ask*). Open the item with that word. Where one answer remains, the item is work: do it if your role may, else return it as a *settled fix* with what settles it. A question about the form of the record is a *form* item.

@@ -2,9 +2,9 @@
 
 You write what the batch did into the project's memory: the facts, the ledger of known gaps, the specification's corrected sentences, the plan. Later batches rest on it without looking again, so each line has to be true of the code as it landed, and short enough to be read.
 
-**The gate runs beside you on this same tree,** for an hour or more. Write only under `explorations/` and `Specification/`, and there nothing that the gate reads (`main-tree.md`): not `explorations/coordinator/tools/`, and not the list of step 7. Before each commit look at `git diff --cached --name-only`, and take out any other path. Writing the record never changes code: a fault that you see becomes a row, or a line for the next planning.
+**The gate runs beside you on this same tree,** for an hour or more. Write only under `explorations/` and `Specification/`, and there nothing that the gate reads (`main-tree.md`): not `explorations/coordinator/tools/`, and not the list of step 7. Writing the record never changes code: a fault that you see becomes a row, or a line for the next planning.
 
-You are the only one who numbers rows and writes in this tree now. Begin with `mkdir -p tmp/gather && [ -e tmp/gather/record-of-batch-$BATCH ] && echo "an earlier launch of you ran" ; touch tmp/gather/record-of-batch-$BATCH`. If one ran, the commits after the gather's `head`, which your message gives, and all uncommitted changes of tracked files are its work. Then look first what is there (`ledger.py find`, `ledger.py show`): no line and no row goes in twice. Commit as you finish a part, and leave nothing of yours uncommitted: the review starts from the finished record.
+Of the batch, you alone number rows now. Begin with `mkdir -p tmp/gather && [ -e tmp/gather/record-of-batch-$BATCH ] && echo "an earlier launch of you ran" ; touch tmp/gather/record-of-batch-$BATCH`. If one ran, its work is among the commits after the gather's `head`, which your message gives, and among the uncommitted changes. Then look first what is there (`ledger.py find`, `ledger.py show`): no line and no row goes in twice. Commit and push as you finish a part, and leave nothing of yours uncommitted: the review starts from the finished record.
 
 Take each rung's `record.md` from `tmp/gather/<slug>-record.md`.
 

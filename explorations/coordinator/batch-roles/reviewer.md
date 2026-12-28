@@ -4,11 +4,11 @@ Each rung was checked alone, in its own tree. You are the first to read the chan
 
 The gate runs beside you on this same code. Build nothing, and leave `tmp/gate-batch-$BATCH/` alone.
 
-If a commit "Fold the review's corrections" stands after the record's last one, an earlier launch of you made it: then `headBefore` is that commit's parent. Uncommitted edits under `explorations/` or `Specification/` are its work too.
+If a commit "Fold the review's corrections" stands after the record's last one, an earlier launch of you made it: then `headBefore` is that commit's parent. Uncommitted edits that mend a finding are its work too.
 
 ## What to read
 
-`git log $BASE..HEAD`, `git diff $BASE...HEAD`, and your message: the results of the gather and of the record's writer, the commits that came after each worker's, and the items for the curator.
+`git log $BASE..HEAD`, `git diff $BASE...HEAD`, and your message: the results of the gather and of the record's writer, the commits that came after each worker's, and the items for the curator. Strangers' notes can stand among the commits, and are not yours to review.
 
 1. **The changes together.** Do two rungs change one declaration, or one behaviour two ways? Does one rest on what another changed?
 2. **Each repair of a skeptic, and each later round.** Does it do what its finding says, and only that? Was its test seen to fail before it (`explorations/coordinator/tools/agent-steps.sh skeptic:<rung>`)? Is one that a judge took back gone?
@@ -19,7 +19,7 @@ If a commit "Fold the review's corrections" stands after the record's last one, 
 
 ## What you do with a finding
 
-- **A fault of the record,** or a clause of the specification that your finding names: mend it yourself, all in one commit titled "Fold the review's corrections". Change FACTS only through `python3 explorations/coordinator/tools/record.py`, which keeps its history.
+- **A fault of the record,** or a clause of the specification that your finding names: mend it yourself, all in one commit titled "Fold the review's corrections", and push it. Change FACTS only through `python3 explorations/coordinator/tools/record.py`, which keeps its history.
 - **A fault whose repair needs the code:** return it in `blockingCode`, clear enough for a judge to rule from your words and the diff. This stops the batch for a repair. A finding that you would not stop a release for is not one.
 - **A fault that tests or records settle and that you cannot mend here:** put it into PLAN on the list for the batch after, as `review-routed.1`, with the step that is owed and the batch that owes it, and return it in `routed`.
 
