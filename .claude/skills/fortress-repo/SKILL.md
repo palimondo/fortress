@@ -47,7 +47,7 @@ The team at Sun Labs built the Fortress language from 2003 to 2012 and left it u
 : Commit that your work starts from.
 
 **gate**
-: Full check of a tree, when a brief asks for it. To land a tree is to commit it to `main` and push `main`. A climb batch has landed once its merged tree has passed the gate as well.
+: Full check of a tree, when a brief asks for it. To land a tree is to commit it to `main` and push `main`. A climb batch has landed when its merged tree is on `main` and has passed the gate.
 
 **climb batch**
 : Several changes, called rungs, that agents build at the same time and that are merged. One gate checks them all. If your work is part of one, your brief names it. The parts also say "batch".

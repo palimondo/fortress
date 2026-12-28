@@ -46,6 +46,6 @@ One command that names its paths makes a commit:
 
   Send it as it stands, alone in a Bash call: this text is what the settings allow. It runs in the tree that your session started in. If it fails, the Bash tool says so by itself. With `--atomic`, the three refs update together or not at all. The platform rebuilds a lost container from `blinded-fable`.
 
-  Other agents commit to `main` too, and your push takes their commits along. That is right, since a commit is a finished piece. If git refuses the push because GitHub is ahead, take its commits in, `git fetch origin` and `git merge --no-edit origin/main`, and push again.
+  Other agents commit to `main` too. Your push takes their commits along, as theirs takes yours. If git refuses the push because GitHub is ahead, take its commits in, `git fetch origin` and `git merge --no-edit origin/main`, and push again.
 - The branches for you to push are those that this section or your brief names.
-- After any other refusal, git's message names the refused ref. Report the message and what is not pushed, and look for no way around it (`session.md`, "When the automatic permission check refuses a call").
+- If git refuses the push for another reason, or the permission check refuses it, report the message and what is not pushed. Look for no way around it (`session.md`, "When the automatic permission check refuses a call").
