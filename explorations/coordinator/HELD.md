@@ -2,6 +2,10 @@
 
 # Held list
 
+## Held in chat (2026-12-28)
+
+- (`b4654ac0-e4b9`) **His order: a plan for a study of the gap ledger, in work with a clone.** His words: "I want you to prepare a plan for a study of gaps in the ledger. I want to understand what fraction of these are caused by revival and which were present in the original tree. I want you to devise a metric and workflow (using ultracode practices) for this purpose. This is triggered by the fact that we are still opening more rows than we are closing. Is this because of low quality of the new code, lack of proper QA or other testing practices? What other factors can be causing this?" He gets the plan with its cost. The study itself has no go yet.
+
 ## Held in chat (2026-12-26)
 
 From the first inventory of a night's talk (22:53 to 08:29 UTC), at his word of 08:29: "raising a point in this manner, without insurance that it is captured in a reliable system that ensures it will get taken care of soon, shifts the burden of maintaining the correct process to me." The boot note is no such system, since it is rewritten.
