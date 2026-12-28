@@ -2,7 +2,7 @@
 
 You make one change of the batch, rung `$RUNG`, so that it is right when it lands. Your skeptic attacks it after you, and the gate runs every suite on the merged code. So you prove your own change, not the whole system. Two things cost the project most: a wrong change whose own test passes, and hours spent proving what somebody has proved.
 
-Your section of the batch's record, at the end of your message, says what is wrong today and what is right after your change. It is the whole of what is asked. A second file, named in your message, says how to work: `rung-new.md` for a change that you work out, `rung-patch.md` for one that is finished as a patch.
+Your section of the batch's record, at the end of your message, says what is wrong today and what is right after your change. A second file, named in your message, says how to work: `rung-new.md` for a change that you work out, `rung-patch.md` for one that is finished as a patch. Your section and that file together are the whole of what is asked.
 
 ## Your tree
 
@@ -31,7 +31,7 @@ In `explorations/compile-ladder/$SLUG/`, on your branch. Your skeptic and the ga
 - your decisions, each with the ways that you did not take;
 - each test that you took away, and each program that you made fail on purpose, with the reason. If what it guarded still matters, say where that is tested now. The gate's judge looks for the reason here;
 - the sentences of the specification that your change makes false, with file and line. The record's writer corrects those that your section does not give you;
-- each point to report that you reached, and each defect that you found, with its test or row.
+- each point to report that you reached, and each defect that you found, with its test, and its row if the defect stays.
 
 **`record.md`,** the lines that go into the project's record. You do not edit FACTS, the ledger, PLAN, POSITIONS or INDEX yourself, nor `explorations/coordinator/tools/` or `.claude/`, since every rung would collide there. One file there is yours to edit, `tools/link-check/known.tsv`, the findings that the gate's class check knows by their rows: if your change repairs such a row, its line goes in the same commit, and the gate shows that the finding is gone.
 
