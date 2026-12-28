@@ -95,3 +95,4 @@
 {"id": "12f09461-be80", "file": "explorations/coordinator/process-engineering/ledger-origins-2026-12-28/evidence/flow.txt", "version": "4b2ce8c38a49", "how": "read", "part": "last 5, filtered"}
 {"id": "53247c51-1df8", "file": "explorations/coordinator/process-engineering/ledger-origins-2026-12-28/tools/ledger-origins.js", "version": "cd8376879e97", "how": "read"}
 {"id": "53247c51-1df8", "file": "explorations/coordinator/process-engineering/ledger-origins-2026-12-28/tools/origin.md", "version": "19d1703880b3", "how": "read"}
+{"id": "74899b13-bf73", "file": "explorations/coordinator/process-engineering/ledger-origins-2026-12-28/PLAN.md", "version": "d2e12340e12b", "how": "read", "part": "part"}
