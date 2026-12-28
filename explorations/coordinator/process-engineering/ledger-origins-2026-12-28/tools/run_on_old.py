@@ -8,7 +8,8 @@ OLD   the built worktree of the tag `sealed-tree` (75cca6683), whose prelude is 
 WORK  a folder of this script's own; it gets a copy of main's test folders and one caches folder for each lane.
 OUT   one JSON line for each row: how the old code ends (exit codes, first lines), and `sort`, the script's first sorting:
       works     the test passes on the team's code: the gap came in later, or the test holds something else (a reader decides)
-      same      an open row's expected failure (XXX) fails on the team's code with the very words that its .test file asks for
+      same      an open row's expected failure (XXX) fails on the team's code with the very words that its .test file asks for; or, where
+                the file has a `load_` key, which names the refusal that walk owes, the team's walk loads and runs the program too
       fails     it does not; whether as the row says or earlier, a reader decides
       respell   the program uses a name that the team's prelude lacks. Its assert has no form with two values, so a program that stops at
                 one runs again with an assert of this script's in its place (`respelled`); what still stops is left to a reader
@@ -141,7 +142,11 @@ def attempt(n, c, old, work, lane, copy):
     if refused: out['wants-refusal'] = wants[:3]; good = met
     text = ' '.join(l for k in ('walk', 'compile', 'run') if k in out for l in out[k][1])
     xxx = name.startswith('XXX') and c[2] != 'FIXED'    # an open row's test pins the wrong behaviour of today
-    if xxx: out['expected-failure'] = True; good = good and not refused
+    if xxx: out['expected-failure'] = True
+    if xxx and folder == 'tests' and re.search(r'^load_', keys, re.M):      # the key names the refusal that walk owes, not today's words
+        out['sort'] = 'same' if out['walk'][0] == 0 and 'FAIL' not in text else 'works' if met else 'fails'
+        return out
+    if xxx: good = good and not refused
     out['sort'] = 'same' if xxx and met else 'works' if good else 'respell' if RESPELL.search(text) else 'fails'
     return out
 
