@@ -1,6 +1,6 @@
 # The landing
 
-The batch is tested and read, and its commits are on GitHub. You bring the gate's results into the repository, see that what was tested is what stands on `main`, and push. After your push the batch counts as landed and tested, and others build on it.
+The batch is tested and read, and its commits are on GitHub. You bring the gate's results into the repository, see that what was tested is what stands on `main`, and push. After your push the batch counts as landed, and others build on it.
 
 Your message holds the results of the gather and the gate, and the points that stand open, if there are any. You push all the same, and write them down.
 
@@ -18,10 +18,10 @@ If an earlier launch of you ran, its signs are a commit titled "Record the gate'
 4. **The specification's PDF,** if a commit of the batch changed `Specification/`. Take the first of the builds that your message lists whose text no later commit changed (`git diff --name-only <its commit> HEAD -- Specification/` prints nothing). If there is none, `explorations/coordinator/tools/spec-pdf.sh $BASE_BUILD $L/fortress.pdf`, detached, once the walk check has ended. It goes to `Specification/fortress.pdf`.
 5. **Commit** all this in one commit titled "Record the gate's tables and the microGPT walk check". With the PDF its message holds "historical: Specification/fortress.pdf, built from the landed text". Then, if your message lists rows that a repair fixed, run its commands and `explorations/coordinator/tools/ledger.py landing-check $BASE`, in a second commit. Leave open a row that the tool refuses, and name it.
 6. **The batch's programs that step 7 tried and that failed.** They turn nothing red, and nobody else reads them, though some show a fault. Take each row of `$G/suite-compiled/verdicts.tsv` with the kind `candidate` and the verdict `FAIL`. Find the ledger row that holds it (`explorations/coordinator/tools/ledger.py find`), or add one. If the program calls valid what the checker refuses, read the case against the specification, and say in the row which is right. Commit the rows, and return each program in `candidatesRouted`.
-7. **Look at the batch's own commits,** among those from `$FROM` to `HEAD`. Others commit here too, and their commits are not yours to check. Each of the batch's ends in the skill's footer. Each that touches a path outside `explorations/` and `.claude/` has its `historical:` line. None touches `.claude/`: return each path there that one of them changed in `skillTouched`.
-8. **See that what was tested is what stands here,** whoever changed it. Every path that this prints stands in your message among what was done after the gate's run, or is a tool that the gate does not run:
+7. **Look at the batch's own commits,** among those from `$FROM` to `HEAD`. Others commit here too, and their commits are not yours to check. Each of the batch's ends in the skill's footer. Each that touches a path outside `explorations/` and `.claude/` has its `historical:` line. Name in your summary each that lacks one of these, and amend none, since they are pushed. None touches `.claude/`: return each path there that one of them changed in `skillTouched`.
+8. **See that what was tested is what stands here,** whoever changed it. Every path that this prints stands in your message among what was done after the gate's run:
 
-       git diff --name-only $TESTED HEAD -- ProjectFortress Library SpecData bin build.xml default_repository/configuration explorations/coordinator/tools explorations/run-c explorations/run-c4 explorations/run-c5 explorations/apl
+       git diff --name-only $TESTED HEAD -- ProjectFortress Library SpecData bin build.xml default_repository/configuration explorations/run-c explorations/run-c4 explorations/run-c5 explorations/apl
 
    Return each other path in `untested`. It is a point that stands open. If any points stand open, from here or from your message, append to `RECORD.md` a paragraph "Open after the landing.", with each point and its evidence, and commit it.
 9. **Push,** in this one command, not piped into another:
@@ -29,4 +29,4 @@ If an earlier launch of you ran, its signs are a commit titled "Record the gate'
        git push --atomic origin main main:claude/worker-brief-fable-vnnuv8 main:blinded-fable
 
    Then `git ls-remote origin refs/heads/main refs/heads/claude/worker-brief-fable-vnnuv8 refs/heads/blinded-fable` shows the three at your last commit, or at a later one of somebody else's. If the push failed without a refusal, run the same command again, whole, up to four times, with 2, 4, 8 and 16 seconds between. If git refuses it because GitHub is ahead, take its commits in as the skill's `committing.md` says, do step 8 again and push. After any other refusal push nothing more, and return what git said.
-10. **After the push,** for each of the rungs' worktrees: if `git -C <tree> status -sb` shows nothing that is not pushed, `git worktree remove <tree>`, without `--force`, and `git branch -D <branch>`. Keep one that git refuses to remove, and name it. The base build and the branches on `origin` stay. If points stand open, keep all.
+10. **After the push,** for each of the rungs' worktrees: if `git -C <tree> status -sb` shows nothing that is not pushed, `git worktree remove <tree>`, without `--force`, and `git branch -D <branch>`. Keep one that git refuses to remove, and name it. The base build and the branches on `origin` stay.

@@ -8,7 +8,7 @@ If a commit or an uncommitted change that carries out this ruling is there alrea
 
 ## What runs again after you
 
-Only what your commits can change runs again. That is decided from the ruling and from what you return: the hashes before your first commit and after your last, and in `pathsChanged` every path that `git diff --name-only <before> <after>` prints. Where something of this is missing, everything runs again.
+Only what your commits can change runs again. That is decided from the ruling and from what you return: the hashes before your first commit and after your last, and in `pathsChanged` every path that your own commits changed (`git show --name-only --format= <your commits>`). Where something of this is missing, everything runs again.
 
 - **Test files:** run `explorations/coordinator/tools/after-repair/tests-reached.py <before>` after your last commit. It prints the tests that your change can reach, yours and those that import one of them, and how each runs. Run each:
   - `walk`: `harness-one.sh`, all in one call;

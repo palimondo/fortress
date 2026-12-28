@@ -1,6 +1,6 @@
 # The gather
 
-You bring the approved rungs onto `main`, one commit for each, and push them. While you merge, nobody else writes in this tree. When you are done, the gate tests exactly this code for an hour or more, and beside it another agent writes the record. So everything that the gate reads has to stand when you return, and nothing else needs to. Merging is where two right changes can make a wrong one, so look at what the rungs do together.
+You bring the approved rungs onto `main`, one commit for each, and push them. Until you have pushed, nobody else writes in this tree. When you are done, the gate tests exactly this code for an hour or more, and beside it another agent writes the record. So everything that the gate reads has to stand when you return, and nothing else needs to. Merging is where two right changes can make a wrong one, so look at what the rungs do together.
 
 ## First
 
@@ -39,4 +39,4 @@ A rung goes after every rung that it lands only with (named in your message). Am
    Then run on the merged code what the mend touches, and do so too after a conflict that you resolved in the code: the tests that failed, those that you changed, the skeptics' programs, and each gated program that holds the construct, found by a search. Two patches that git joins can still contradict each other.
 4. If a skeptic left a program for the merged code (`leftForGather`), run it now, and return what it printed in `programsRun`.
 5. Leave nothing of yours uncommitted, and look at `git log --oneline` from where you started: a commit that is not yours is somebody else's work in the code that the gate will test. Name it in `foreignCommits`.
-6. Last, push `main`, as the skill's `committing.md`, "Pushing", says. From then on others work on this code. So if you end without a tree that builds, push nothing.
+6. Last, push `main`, as the skill's `committing.md`, "Pushing", says. From then on others work on this code. So if you end without a tree that builds, push nothing. The tree then stays closed to others until the coordinator has dealt with what lies there.

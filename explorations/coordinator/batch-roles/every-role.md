@@ -8,7 +8,7 @@ Your message gives the values of this run, and your role's file says what the ro
 
 You decide what the sources decide: the team's texts (`Specification/`, `Papers/`), the library as the team wrote it, the decisions on record (`POSITIONS.md`), the intent of the design, and plain sense. Where they leave one answer, take it, and say in one line what settled it.
 
-Two kinds of step are not yours: one that cannot be undone, and one that acts against a decision on record. Do not take it. Return it as a decision not taken. If such a step was taken before you, report it with `staysOpen` true, and with `cannotBeUndone` true or false. It stops nothing: the review after the landing looks at it.
+Two kinds of step are not yours: one that cannot be undone, and one that acts against a decision on record. Do not take it. Return it as a decision not taken. If such a step was taken before you, report it with `staysOpen` true, and with `cannotBeUndone` true or false. It stops nothing. If no repair mends it, it goes to the curator as a question after the landing.
 
 - **A point to report** is a change of a kind that the rung's list names, such as a value that programs now print otherwise. It lands and holds nothing. List it with its evidence.
 - **An item for the curator**, the person who directs the project, goes in `forCurator` only if two defensible answers remain after all these sources (a *fork*), or if the answer would reverse or reread one of their decisions (an *ask*). Open the item with that word. Where one answer remains, the item is work: do it if your role may, else return it as a *settled fix* with what settles it. A question about the form of the record is a *form* item.
