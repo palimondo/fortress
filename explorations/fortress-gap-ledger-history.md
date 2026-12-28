@@ -26117,3 +26117,789 @@ rewritten
 rewritten
 
 | 699 | on the compiled path, a generic declaration reached only by dispatch whose type parameter only its return type mentions dies at the dispatched call: `sort[\P\](x: Ltwo): Sorted[\P\]` beside `sort(x: Lst): Sorted[\A\]` compiles, and the run dies, 'NoClassDefFoundError: P$RTTIc' | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/overloading.tex`, "Overloading Resolution" | `ProjectFortress/compiler_tests/XXXGenericInstanceReturnOnly.test` | POPL 2019 examples sorting | siblings: R-496, R-538, R-706. The paper's p. 11:7 `sort`/`merge` example made invariant: `merge(sort(l1), sort(l2))` with `l2: Lst` holding an `Ltwo`; the text gives `Sorted[\A\]`, the bound `Any` under the call's static type. The dispatcher `sort(Lst)` casts the arm's answer to its range, `Sorted[\A\]` (`OverloadSet.armResultIsCastToRange`), so the class loads and `run` prints `REACHED`; the call then dies at the arm's `P`, which no argument fixes, not traced further. The dispatcher is not given the static return type (R-538). Linked by `GenericInstanceReturnOnlyLink.test`. `explorations/reviews/popl2019-examples.md` |
+
+### Row 103
+
+rewritten
+
+| 103 | with `except { opr BIG + }`, one user nullary `opr SUM(): BigReduction[\Any,Any\]` whose `join` dispatches on its arguments serves numbers and user objects alike | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/basic/expressions/reductions.tex:27-34, 82-91`, "Summations and Other Reduction Expressions" | none | run-b | `(a) SUM[t <- 0#3] nums[t] = 6.0` over user objects and `(c) numeric SUM[i <- 1:4] i = 10`, in one component. Sharpens R-41: the replacement Σ need not be typed to a single carrier. The empty-Σ identity is still the numeral `0` (R-45). Probe `explorations/run-b/probes/c13_sum_protocol.fss`, in the parent of `ed6dafb52`; full text: history, R-103 |
+
+### Row 105
+
+rewritten
+
+| 105 | vector pasting `[ u v ]` works, at runtime sizes too, when the left-hand type has a literal size | POSITIVE-VERIFIED | — | `Specification/basic/expressions/aggregate.tex`, "Array Expressions" | none | run-b | `[ u v ] = [0#4][ 1.0 2.0 3.0 4.0 ]`; `[ u v u v ]` into a `Vector[\RR64,8\]` likewise. Also `explorations/run-b/probes/c02e_pasting_variants.fss` (a). Probe `explorations/run-b/probes/c02b_pasting_only.fss`, in the parent of `ed6dafb52`. |
+
+### Row 110
+
+rewritten
+
+| 110 | a user object may declare `opr [_: TrivialOpenRange, c: Range[\ZZ32\]]` and be called as `Q[:, c]`, with `c.lower`, `c.upper` and `\|c\|` giving the bounds | POSITIVE-VERIFIED | — | `Specification/advanced/subscripting.tex`, "Subscripting Operator Method Declarations" | none | run-b | Output: `(2) Q[:, 1#2] = columns [1,2]`; `(4) range 2#3: lower 2  upper 4  \|c\| = 3`. It is the column-block spelling the shipped library does not provide (R-56). `c.lower` is reached by dynamic lookup; the declared `Range[\ZZ32\]` does not provide it. Probe `explorations/run-b/probes/c16_model_spellings.fss`, cases (2) and (4), in the parent of `ed6dafb52`. |
+
+### Row 115
+
+rewritten
+
+| 115 | value traits work, and a reference object extending a value trait is rejected: the trait rule is the one valueness rule that is enforced | POSITIVE-VERIFIED | — | `basic/traits.tex`, "Value Traits" | `ProjectFortress/tests/NonValueBelowValueTypeWalk.fss` | run-b2 | The good case runs (`a.area + b.area = 18.0`, `Sq(3.0) SEQV Sq(3.0) = true`), though both instances print as `Shape(area=9.0)`, the inherited getter's rendering; `object Bad(s: RR64) extends Shape` gives `Bad: non-value subtype of value type Shape`. The check passes only the symbolic type of a type parameter (`FTraitOrObject.enforceValueness`, at fcdf7bc2da). Object valueness is not enforced (R-112). The compiled checker refuses it too, in walk's words, since `TypeHierarchyChecker.checkDeclComprises` reads the modifier (`compiler_tests/XXXNonValueBelowValueTraitChecker.test`). full text: history, R-115 |
+
+### Row 116
+
+rewritten
+
+| 116 | the specification's `settable` abbreviation on a value object works: `z.im := 7.0` rebuilds the object | POSITIVE-VERIFIED | — | `basic/objects.tex`, "Value Objects" | none | run-b2 | `value object Cpx(settable re: RR64, settable im: RR64)`: `z = (1.0 + 2.0 i)`, after `z.im := 7.0` `z = (1.0 + 7.0 i)`, `z + z = (2.0 + 14.0 i)`. The receiver must be a `var`. This is the shipped path to the specification's own `Complex` example. Probe `explorations/run-b2/probes/g1a_settable.fss`, in the parent of `22ea0cd90`; full text: history, R-116 |
+
+### Row 117
+
+rewritten
+
+| 117 | a value object with an `Array[\RR64,(ZZ32,ZZ32)\]` field and `opr +` and `opr juxtaposition` as functional methods works, and its extents can be recovered from the array alone | POSITIVE-VERIFIED | — | `basic/objects.tex`, "Value Objects"; `basic/traits.tex`, "Method Declarations" | none | run-b2 | `A + B = [ 2.0 3.5 ; 2.5 5.0 ;]` and `A B = [ 2.5 3.5 ; 4.0 5.0 ;]`. `a.bounds.extent.get` recovers the shape, so the carrier needs neither `nat` parameters nor stored extents: the escape from R-23 and R-25 that run-b2's `Mat` is built on. Probes `explorations/run-b2/probes/g1a_valobj.fss`, `g1a_valobj_arrayonly.fss`, in the parent of `22ea0cd90`. |
+
+### Row 118
+
+rewritten
+
+| 118 | function and method contracts are implemented and enforced: `requires`, `ensures … provided …` and `invariant` on one header, with `CallerViolation` and `CalleeViolation` catchable as ordinary exceptions | POSITIVE-VERIFIED | — | `basic/functions.tex`, "Function Contracts"; `basic/traits.tex`, "Method Contracts" | none | run-b2, run-b | `caught CallerViolation from f(-1)`, `caught CalleeViolation from g(5)`, `h(3) = 3   (provided-guard false, ensures skipped)`, and a method `requires { n > 0 }` throwing on the second `pop`. The contract sits after the return type, on the header line (`ProjectFortress/src/com/sun/fortress/parser/NoNewlineHeader.rats:213-215`). The note at the head of `basic/traits.tex` ("Traits") that method contracts are not yet supported is stale, as R-1190 says of value traits. Probes `explorations/run-b2/probes/g1b_{ok,requires_bad,catch,method}.fss`, in the parent of `22ea0cd90`; `explorations/run-b/probes/c07_contracts_tests.fss`, in the parent of `ed6dafb52`; full text: history, R-118 |
+
+### Row 1185
+
+rewritten
+
+| 1185 | Fortify typesets `DOT` as `\cdot` | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/basic/lexical-structure.tex:1466-1476`, "Rendering of Fortress Programs" | none | ours, astra, blinded | Probe `explorations/gap-ledger-probes/g14.fss`, output `g14.tex`, in the parent of `e879b6a44`. |
+
+### Row 1186
+
+rewritten
+
+| 1186 | the Meet Rule accepts an overload on a user trait declared `excludes { List[\ZZ32\] }` beside one on `List[\ZZ32\]` | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/advanced/overloading.tex:258-262`, "Meet Rule"; `Specification-1.0-frozen/basic/trait-parameters.tex:339`, "Where Clauses" | none | run-b2 | siblings: R-99. One of the overload shapes that R-99 recorded together as passing the Meet Rule check. Probe `explorations/run-b2/probes/g4e_excludes.fss`, in the parent of `22ea0cd90`. Of run-b2's routes for `List[\ZZ32\]` beside `Range[\ZZ32\]`, one `opr[k: Object]` with a `typecase`, a single declaration and so no overload pair for the Meet Rule to judge, is the only one that leaves both library types unchanged (`explorations/run-b2/probes/g4e_typecase.fss`, in the parent of `22ea0cd90`). |
+
+### Row 1187
+
+rewritten
+
+| 1187 | the Meet Rule check accepts an overload with a parameter of a user object type: walk counts an all-object-instance overload as distinct | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/advanced/overloading.tex:258-262`, "Meet Rule" | none | run-b2 | siblings: R-99. One of the overload shapes that R-99 recorded together as passing the Meet Rule check. The rule that passes it: `OverloadedFunction.java:486` at `052a7c3fe`. Probe `explorations/run-b2/probes/g4e_objwrap.fss`, in the parent of `22ea0cd90`. |
+
+### Row 1189
+
+rewritten
+
+| 1189 | a user prefix `opr SUM(x: T): U` on an object type coexists with a user nullary `opr SUM()` declared under `except { opr BIG + }`, in one component | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/basic/expressions/reductions.tex:27-34, 82-91`, "Summations and Other Reduction Expressions" | none | run-b | siblings: R-103. `(b) SUM e over a Vec node = 10.0`, in the component where R-103's nullary `SUM` serves numbers and user objects. Probe `explorations/run-b/probes/c13_sum_protocol.fss`, in the parent of `ed6dafb52`. |
+
+### Row 1191
+
+rewritten
+
+| 1191 | the `test` modifier works on a top-level variable and on an object: `test goldenInputs: Range[\ZZ32\] = 0#5` and `test object Golden(v: ZZ32)` both work | POSITIVE-VERIFIED | — | `basic/tests.tex`, "Other Test Constructs" | none | run-b2 | siblings: R-120. The workaround for R-121. Probes `explorations/run-b2/probes/g1c_testmods.fss`, `g1c_testgen.fss`, in the parent of `22ea0cd90`. |
+
+### Row 1192
+
+rewritten
+
+| 1192 | bare `UNION` of two `Map`s keeps the left map's value at a key that both hold | POSITIVE-VERIFIED | — | silent | none | run-b2 | siblings: R-134. Its evidence is the probe's `l = e1 UNION e2` over matrix-valued maps and its print of `l[W]`; R-134's text, which held this finding, recorded no output for it beyond the claim. Probe `explorations/run-b2/probes/g1e_union.fss`, in the parent of `22ea0cd90`. |
+
+### Row 1193
+
+rewritten
+
+| 1193 | `dom` is a functional method on a `Map`: `dom(bu)` prints the map's keys, `{W,b,c}` | POSITIVE-VERIFIED | — | silent | none | run-b2 | siblings: R-136. `dom(bu)` prints `{W,b,c}`, `bu` being the probe's `BIG UNION` over a list of maps. `Map` declares `dom(self)` (`Library/Map.fsi`). Probe `explorations/run-b2/probes/g1e_gen.fss`, in the parent of `22ea0cd90`. |
+
+### Row 1194
+
+rewritten
+
+| 1194 | an importing component calls an API's runtime-typed functions (`Array[\RR64,ZZ32\]`, `Array[\ZZ32,ZZ32\]`) whose bodies call `nat`-generic functions, at two different sizes, correctly | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/appendices/grammars/concrete-syntax.tex:162-164`, "Components and APIs" (`Exports ::= Export+`) | none | run-c | siblings: R-151. `Chk.run: l = 3.0 g = [0#6][ 0.0 1.0 2.0 3.0 4.0 5.0 ]` and `Chk.run: l2 = 7.5 \|g2\| = 9`: two sizes through one API, both right. Bears on contested R-83: no mis-unification when the `nat` generics stay behind runtime-sized API signatures. An API file must end with `end`; the importer must run with the API's directory as the working directory. The specification citation is the one of the row this was split from. Probes `explorations/run-c/probes/api/` (`Prog.fsi`, `Prog.fss`, `Chk.fss`), in the parent of `4ebf80aec`. |
+
+### Row 1195
+
+rewritten
+
+| 1195 | a mutable top-level variable (`x: ZZ32 := 0`) is updated by a function of its component: `passed` and `failed` are incremented inside `report` | POSITIVE-VERIFIED | — | `Specification/basic/variables.tex`, "Top-Level Variable Declarations" | `explorations/run-c3/src/MicroGptFlatCheck.fss` | run-c3 | siblings: R-173. Read, not run; Run C3's check ended `VERDICT: 36 PASS, 0 FAIL of 36 -- ALL PASS`. The mutable top-level `passed` and `failed` are incremented inside `report` (`explorations/run-c3/src/MicroGptFlatCheck.fss:18-22`). |
+
+### Row 1196
+
+rewritten
+
+| 1196 | top-level declarations may be written several to a line, separated by semicolons: `nEmbd = 16; blockSize = 16; nHead = 4` and `epsilon = 10.0^(-5); lr0 = 0.01` each bind | POSITIVE-VERIFIED | — | `basic/declarations.tex`, "Kinds of Declarations"; `basic/expressions/blocks.tex`, "Do Expressions" (the semicolon as a separator) | none | run-c4 | siblings: R-175. Output (`run.txt` beside the probe): `ints 16 16 4 4 27 26 product 256` / `floats 1.0E-5 0.01 0.85 0.99 1.0E-8 1000 sqrt 2.0 lr 0.00997` / `typed use 16 0.6141249999999999`. An alternative to tuple bindings (R-152), set aside in the model because the APL sub-language expands a strand assignment to a tuple binding (`explorations/run-c4/design.md`). The model in this form passes its 40 checks with the same losses (`threads1.txt` and `smoke.txt` beside the probe). Probe `explorations/run-c4/probes/semicolon/SemiTop.fss`, in the parent of `11bf69c39`. |
+
+### Row 1197
+
+rewritten
+
+| 1197 | a component need not repeat the type of a top-level value its api declares: `corpus = loadCorpus(…)` beside `corpus: Corpus` in the api compiles and runs | POSITIVE-VERIFIED | — | `basic/components/components.tex`, "Components and APIs" (api and component correspondence) | none | run-c4 | siblings: R-178. Variant `D` (output in its `run.txt`) prints the typed control's five losses to the last digit. The api carries the contract once. R-173 is the neighbour on the same boundary: there an api-declared object is constructed and used through the api; here the component's own definition is checked against the api's type without repeating it. Probe `explorations/run-c4/probes/types/D`, in the parent of `11bf69c39`. |
+
+### Row 1199
+
+rewritten
+
+| 1199 | a lambda of two or three parameters applied to one tuple-valued expression binds them all, which is what a destructuring binding expands to | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/basic/functions.tex:128`, "Function Declarations" | `explorations/apl/rung-5/v03_destr.fss` | apl rung 5 | This is what makes `Q K Vv ← …` possible without a nested APL array (`Rung5.out` checks `Y4`-`Y7`, in the parent of `1ee3b0bc5`). The specification: a function takes one argument, which may be a tuple. |
+
+### Row 120
+
+rewritten
+
+| 120 | `test` functions run under `fortress test`, in declaration order, and a failing `assert` aborts the run | POSITIVE-VERIFIED | — | `basic/tests.tex`, "Tests and Properties" (its note on the limited form the interpreter supports) | none | run-b2 | `fortress test g1c_testfn.fss` prints `[testDoubleSmall running]` / `[testDoubleZero running]`; the same file under plain `fortress` runs `run()` only. A failed assert prints `FAIL: double(3) should have been 7` and aborts with `FailCalled` (`Library/FortressLibrary.fss:56`). Probes `explorations/run-b2/probes/g1c_testfn.fss`, `g1c_testfail.fss`, `g1c_plainrun.fss`, in the parent of `22ea0cd90`; full text: history, R-120 |
+
+### Row 1205
+
+rewritten
+
+| 1205 | walk runs the kernels probe's three kernels (a 4192-element dot product, a 16×16 matrix product, the `rmsn` row lift) 5452×, 14376× and 2533× slower than primitive Java: 43.5 % AST walk, 32.3 % environment lookup, 5.2 % run-time dispatch, 0 % number representation | POSITIVE-VERIFIED | design limit (walk) | silent | none | ours (kernels probe) | Top leaf `StringHashComparer.compare` 12.4 % (R-154's mechanism). The same kernels' boxing cost in Java: R-306. Probes `explorations/perf-probes/kernels/java/`, `jfr/`, in the parent of `fc89ee7a5`. |
+
+### Row 129
+
+rewritten
+
+| 129 | a lazily allocated adjoint, a `Maybe` field with a getter returning a fresh zero and a setter, lets `x.grad += g` accumulate through the setter, so a carrier holds its own adjoint without an infinite chain of zero adjoints | POSITIVE-VERIFIED | — | `basic/objects.tex`, "Value Objects"; `basic/expressions/bindings.tex`, "Assignments" | none | run-b | `y.grad after two += : [0#3][ 2.0 2.0 2.0 ]`, `x.grad after push (2 per use, 2 uses) : [0#3][ 4.0 4.0 4.0 ]`. The key to writing backward maps in the forward algebra. Probe `explorations/run-b/probes/c14_lazy_grad_generators.fss`, in the parent of `ed6dafb52`. |
+
+### Row 130
+
+rewritten
+
+| 130 | a trailing varargs parameter of a trait type, after a closure parameter, receives zero to n objects of different subtypes as a generator | POSITIVE-VERIFIED | — | `basic/functions.tex`, "Function Declarations" | none | run-b, run-c2 | `vec(4.0) children: <\|a, b, vec(1.0)\|>`: the factory shape that R-11 forces on object constructors. So does a runtime-sized array type: `flat(ms: Array[\RR64,(ZZ32,ZZ32)\]...)` takes nine matrices of five shapes in one call, and with `SUM[m <- ms] \|m\|` and `for m <- seq(ms)` inside, `flat(a, b) = [0#10][ 0.0 1.0 … 13.0 ]`, `\|flat(a, b, a)\| = 16`. A list comprehension of the same matrices holds each since R-96's fix. Probes `explorations/run-b/probes/c15b_factory_varargs.fss`, in the parent of `ed6dafb52`; `explorations/run-c/probes/q04a_varargs.fss`, in the parent of `4ebf80aec`; full text: history, R-130 |
+
+### Row 131
+
+rewritten
+
+| 131 | function-expression parameters may be written without types, `fn (C_bar) => …`, including one stored in an object field and applied later | POSITIVE-VERIFIED | — | `basic/expressions/function.tex`, "Function Expressions" | none | run-b2 | Every pullback in run-b2's skeleton B is `fn (C_bar) => …`, and the skeleton reproduces its finite-difference check (`err = 2.79E-11`, `7.36E-13`, `9.79E-11`); `g1e_bigmerge` does it for a two-parameter closure. Contrast R-21, where static arguments on a generic method must be given. Probes `explorations/run-b2/probes/skelB.fss`, `g1e_bigmerge.fss`, in the parent of `22ea0cd90`; full text: history, R-131 |
+
+### Row 132
+
+rewritten
+
+| 132 | an API can export an object whose operators are functional methods: `opr +`, `opr juxtaposition` and `opr[i,j]` declared in the `.fsi` all reach the importing component | POSITIVE-VERIFIED | — | `Specification/basic/components/source-code.tex`, "Export Statements"; `Specification/basic/traits.tex`, "Method Declarations" (functional methods) | none | run-b2 | `B[1,1] = 2.0  (A + A)[1,2] = 6.0`: matrix multiplication by juxtaposition and subscripting both cross the component boundary. The positive counterpart of R-30, where a *top-level* `opr` does not cross. Probes `explorations/run-b2/probes/apix/Core.fsi`, `Core.fss`, `UseCore.fss`, in the parent of `22ea0cd90`. |
+
+### Row 134
+
+rewritten
+
+| 134 | `Map.union(f, other)` with a three-argument combining function works, including over matrix-valued maps | POSITIVE-VERIFIED | — | silent | none | run-b2 | The overlapping key holds the matrix sum, non-overlapping keys pass through, `\|u\| = 3`. The combiner is `(k: String, a: T, b: T) -> T` (`Library/Map.fsi:66`) — the key is passed and may be ignored. A fold of `union` over a list of maps sums many gradient environments, which is how run-b2 builds a parameter record around R-96. Probe `explorations/run-b2/probes/g1e_union.fss`, in the parent of `22ea0cd90`. |
+
+### Row 136
+
+rewritten
+
+| 136 | a `Map` is a generator of `(key, value)` pairs in `for`, in a list comprehension and in a map comprehension | POSITIVE-VERIFIED | — | `Specification/basic/expressions/comprehensions.tex`, "Comprehensions" | none | run-b2 | `for (k,v) <- seq(e1) do …`, `<\|[\String\] k \| (k,v) <- e1 \|>` and `{[\String,RR64\] k \|-> v[0,0] \| (k,v) <- e1 }` all work. `Map` extends `Generator[\(Key,Val)\]` (`Library/Map.fsi`). The generator is parallel unless wrapped in `seq` (R-111). Probe `explorations/run-b2/probes/g1e_gen.fss`, in the parent of `22ea0cd90`. |
+
+### Row 137
+
+rewritten
+
+| 137 | a user big operator over maps — `BIG MERGE`, reducing a generator of gradient environments by *summing* overlapping values — can be declared, and works | POSITIVE-VERIFIED | — | `Specification/basic/expressions/reductions.tex`, "Summations and Other Reduction Expressions" | none | run-b2 | `W = 11100.0`, `b = 20200.0`, `c = 3000.0` — the summing reduction `BIG UNION` cannot express, because `UNION` keeps the leftmost value. Built exactly as the library builds `BIG UNION` (`Library/Map.fss:197-201`): a nullary `opr BIG MERGE()` plus a generator-taking one delegating to `__bigOperatorSugar`. Consistent with R-39, R-40, R-41: the two-declaration form is the one that works. Probe `explorations/run-b2/probes/g1e_bigmerge.fss`, in the parent of `22ea0cd90`. |
+
+### Row 138
+
+rewritten
+
+| 138 | `s.indexOf(c)` on a `String` returns a `Maybe[\ZZ32\]`, and the surrounding idioms (`.holds`, `.get`, `getDefault`, `if i <- …`, `IN`, `BIG MIN` over `.indices`) all work | POSITIVE-VERIFIED | — | silent | none | run-b2 | `indexOf('c') = Just(2)`, `.holds = true`, `.get = 2`, `if i <- uchars.indexOf(c)` binds `2`; the absent case prints `Nothing`, `.holds = false`, `getDefault(-1) = -1`. `indexOf(e:E): Maybe[\I\]` is declared on `Indexed[\E,I\]` (`Library/FortressLibrary.fsi:1356-1358`), and `Library/FlatString.fss:101` overrides it for `String`. Note the interaction with R-114: `SEQV` on the result is useless. Probe `explorations/run-b2/probes/g4i_indexof.fss`, in the parent of `22ea0cd90`. |
+
+### Row 139
+
+rewritten
+
+| 139 | the functional-backprop shape (every node carries a map from its cotangent to the parameter cotangents, sharing summed at fan-out) is exponential in the number of fan-outs along a chain; a tape is linear | POSITIVE-VERIFIED | — | silent | none | run-b | Not a Fortress defect: it is why run-b's engine is a tape, and the two shapes cannot be told apart at depth 1. At residual depths 1, 2, 4, 6, 8, 10: functional 79 / 70 / 197 / 400 / 1617 / 6587 ms per forward+backward, tape 105 / 41 / 62 / 84 / 72 / 77 ms (run-b measured 45/45/135/481/1872/6950 against 53/32/46/75/68/198). Probes `explorations/run-b/probes/s03_functional_depth.fss`, `s03_tape_depth.fss`, in the parent of `ed6dafb52`; full text: history, R-139 |
+
+### Row 149
+
+rewritten
+
+| 149 | a postfix operator's static parameters follow the operator symbol: `opr (m: Matrix[\RR64,r,c\])^T[\nat r, nat c\]: Matrix[\RR64,c,r\] = m.t()` runs on a runtime-sized matrix, and the prefix placement is a `Syntax Error` | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/appendices/grammars/concrete-syntax.tex:721-731`, "Parameters" | none | run-c | The grammar has `opr ValParam (Op \| ExponentOp \| ^) StaticParams?`. `p04b`: `m^T sizes 3x2 t[2,1] = 12.0`. `opr [\nat r, nat c\](m: …)^T` gives a bare `Syntax Error` at the `opr` line (`explorations/run-c/probes/p04a_transpose.fss`, `3:5`). R-99 names `nat` parameters after the operator in passing. The same `^T` works on the `PView`, `Block` and transposed receivers of R-150. Probe `explorations/run-c/probes/p04b_transpose.fss`, in the parent of `4ebf80aec`. full text: history, R-149 |
+
+### Row 150
+
+rewritten
+
+| 150 | a six-line object extending `Matrix[\RR64,r,c\]` over a slice of a `Vector`, its shape from `reflect(rows)`/`reflect(cols)` through a hoisted generic, is a full `Matrix`: the product in both spellings, `.t()`, `+`, scaling, `map`, `ivmap`, and writes reach the vector | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/basic/traits.tex:231-235`, "Trait Declarations" | none | run-c | The hoisted generic is the library's own idiom (`Library/FortressLibrary.fss:2114-2126`). `a DOT b` and `a b` agree (`28.0 31.0 / 100.0 112.0`), `.t()` and the user `^T` of R-149 agree, `p[5] after a[1,2] := 55.0 : 55.0` shows the write reaching the vector, and `Block`, a sub-block view, writes through two levels. R-55 at rank 2 and runtime shapes. Needs `import NatReflect.{...}` for `N[\n\]` (`N is undefined.` otherwise). `-` and `assign` are exercised by `explorations/run-c/src/MicroGptFlat.fss` (R-152), whose every parameter access and gradient write goes through such a view. Probe `explorations/run-c/probes/p01_views.fss`, in the parent of `4ebf80aec`. full text: history, R-150 |
+
+### Row 151
+
+rewritten
+
+| 151 | a component may `export Executable` and its own API on two `export` lines, and an importing component calls that API's functions and runs | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/appendices/grammars/concrete-syntax.tex:162-164`, "Components and APIs" (`Exports ::= Export+`) | none | run-c | `Chk.run: l = 3.0 g = [0#6][ 0.0 1.0 2.0 3.0 4.0 5.0 ]` and `Chk.run: l2 = 7.5 \|g2\| = 9`. An API file must end with `end` (`Unmatched delimiter "api"` otherwise). The importer must run with the API's directory as the working directory (the source path starts at `.`). Probes `explorations/run-c/probes/api/` (`Prog.fsi`, `Prog.fss`, `Chk.fss`), in the parent of `4ebf80aec`. |
+
+### Row 152
+
+rewritten
+
+| 152 | top-level values are initialised at component load in declaration order, including a tuple binding whose right-hand side reads a file (`(corpusTokens, corpusLengths) = loadCorpus(corpusPath)`) and a matrix built by a function declared above it (`causalMask`); functions declared later use them | POSITIVE-VERIFIED | — | `Specification/basic/variables.tex`, "Top-Level Variable Declarations" | `explorations/run-c/src/MicroGptFlat.fss` | run-c, run-c2 | Run from `explorations/run-c/src/`: `microgpt flat \| params 4192 \| corpus 2000 x 17 \| batch 1, 5 steps`, then `step 1 loss 3.3659669475848513` … `step 5 loss 3.2208830897506235`, the committed check's goldens. The corpus loads once, on import as on run: a top-level tuple binding's right side runs once (`tests/TopLevelTupleBindingOnceWalk`). A top-level tuple binding of literals, untyped (`(nEmbd, blockSize, nHead, headDim, vocabSize, bosId) = (16, 16, 4, 4, 27, 26)`) or typed (`(a: ZZ32, b: RR64) = (3, 2.5)`), binds every name: `(1) 16 16 4 4 27 26`, `(3) 3 2.5` (probe `explorations/run-c/probes/q04d_toplevel.fss`, in the parent of `4ebf80aec`); full text: history, R-152 |
+
+### Row 154
+
+rewritten
+
+| 154 | the library matrix product costs tens of microseconds per multiply-add under walk, and hand-written products are no faster: at 16K multiply-adds (64x16 . 16x16), 217 ms library, 215 ms juxtaposition, 383 ms a `fill` of `SUM`s, 325 ms a sequential loop | POSITIVE-VERIFIED | design limit (walk) | silent | none | run-c | At 65K, (64x64 . 64x16) is 884 ms library against 1259 ms as a loop, (64x16 . (64x16)^T) 890 against 1098 ms; second of two repetitions, the first up to 2x slower; about 13 us per multiply-add here, Run C's 24 us a uniform host factor. The library product is the fastest spelling, a loop 1.4-1.5x slower, and cost tracks the multiply-add count, not the shape: the library's recursive partition costs per leaf what a `for` costs per iteration. A batch-1 step is about 190K multiply-adds plus the row-wise maps; the check's finite differences, two steps per index, take 855 s at one thread. Probe `explorations/run-c/probes/p05_mmtime.fss`, in the parent of `4ebf80aec`; full text: history, R-154 |
+
+### Row 155
+
+rewritten
+
+| 155 | a parallel `for d <- 0#bsz, h <- 0#nHead` whose iterations write disjoint blocks of shared matrices through views, with reads of shared matrices, gives the same results at `FORTRESS_THREADS=4` as at 1 | POSITIVE-VERIFIED | — | `Specification/basic/expressions/for.tex`, "For Loops" | `explorations/run-c/src/MicroGptFlat.fss` | run-c, run-c3 | The attention loops' check at 4 threads against 1 (`explorations/run-c/checks/threads4.txt`, `threads1.txt`): only the header, timing lines and total differ; every loss, gradient, Adam and finite difference agrees to the last digit, 36 PASS, 0 FAIL on both, so the library's parallel `SUM` and product associate alike at both counts. R-59's race is avoided by construction: nothing accumulates across iterations and `assignInto` writes each cell once. Run C3 adds two shapes, alike at 1 and 4 threads: a whole matrix per iteration into a shared `array[\Any\](bsz nHead)` (`explorations/run-c3/probes/att_b.fss:96-97`), rows written through `Row` views (`lift_c.fss:52`). full text: history, R-155 |
+
+### Row 16
+
+rewritten
+
+| 16 | `10.0^(-5)`, `0.00001`, radix numerals (`7fff_16`), and letter-subscripted names (`W_q`, `w17`) all work | POSITIVE-VERIFIED | — | `basic/lexical-structure.tex`, "Numerals" | none | review | `10.0^(-5)` prints `1.0E-5`; neither the blinded run nor Astra tried it, both wrote `0.00001`. Probe `explorations/gap-ledger-probes/g04.fss`, in the parent of `e879b6a44`. |
+
+### Row 160
+
+rewritten
+
+| 160 | the prefix reduction `SUM v` over a library `RR64` vector works and equals `SUM[t <- v] t`, unlike the prefix `BIG MAX v` of R-102 | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/basic/expressions/reductions.tex:82-91`, "Summations and Other Reduction Expressions" | none | run-c2 | `(1) SUM[t <- v] t = 6.0`, `(2) SUM v = 6.0`. The bound on `opr SUM[\T extends Number\](g: Generator[\T\])` (`Library/FortressLibrary.fss:3044` at `2d1b4a792`) is one an `RR64` vector meets; R-102's `T extends StandardMax[\T\]` is not. So the specification's equivalence holds wherever the bound does, and R-102 is a claim about that bound, not about the prefix form. Probe `explorations/run-c/probes/q04b_prefixsum.fss`, in the parent of `4ebf80aec`; full text: history, R-160 |
+
+### Row 161
+
+rewritten
+
+| 161 | one top-level `opr` generic in the index type, `opr +[\I\](a: Array[\RR64,I\], s: RR64)` and likewise `-`, `×`, `/`, `MAX`, `>`, `SQRT`, `exp`, `log`, serves `Vector`, `Matrix` and rank 3 from one body, coexists with the library's operators, and its results still dispatch as vectors and matrices | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/basic/overloading.tex:170-175`, "Applicability to Named Functional Calls"; `Specification-1.0-frozen/basic/trait-parameters.tex:339`, "Where Clauses" | none | run-c2 | siblings: 172, 295. The bodies are over `map`/`ivmap`. Seventeen lines on a cold cache: the scalar forms on a vector and a matrix, `0.0 MAX (m - 2.0)`, `m > 2.0` as a 0/1 matrix, `SQRT v`, `exp`/`log` on an array and a scalar, the library's own `+`, scaling and `DOT` unchanged, and `(m + 1.0) DOT (m.t())`, a user result dispatching as a matrix. Thirteen declarations replace the forty-odd per-rank spellings of Run C2's APL source; a wrapper type works too, at the price of re-exporting every library method by hand. Probes `explorations/run-c/probes/q01_algebra.fss`, `q01b_wrapper.fss`, in the parent of `4ebf80aec`; their `.out` files stay; full text: history, row 161 |
+
+### Row 162
+
+rewritten
+
+| 162 | `fail(msg)` ends the interpreter with exit status 1, after `FAIL: msg`, a `FailCalled` context and the usual Java boilerplate; everything printed before it is flushed | POSITIVE-VERIFIED | — | `library/default-libraries.tex`, "FortressLibrary" (subsection Simple Combinators, typeset from `Library/FortressLibrary.fsi`) | none | run-c2, run-c3 | `(3) about to fail` / `FAIL: checks FAILED` / `FortressLibrary.fss:56:5-23:` / `FailCalled`, exit status 1; run-c3's probe prints `before`, fails, and never reaches its `println "after"`. The body is `Library/FortressLibrary.fss:54-57`, the throw at `:56`. This makes a red check a non-zero exit: both ports end their checks with a verdict line and then `fail(…)` if any comparison failed. Probes `explorations/run-c/probes/q04e_fail.fss`, in the parent of `4ebf80aec`; `explorations/run-c3/probes/g170_fail_exit/ExitFail.fss`, in the parent of `a0a0c7c99`; full text: history, R-162 |
+
+### Row 163
+
+rewritten
+
+| 163 | the attention block as rank-3 views with a batched product computes the same numbers as a loop over (doc, head) block views to the last digit and costs about a third more: 16.8 s against 13.4 s at one thread, 8.0 s against 5.9 s at four | POSITIVE-VERIFIED | design limit (walk) | silent | none | run-c2 | Every read of a product passes one more view level, and a rank-3 `fill` costs more per element than a rank-2 one. Form: `+.×⍤2` as one `opr juxtaposition` over rank 3, `⍉⍤2` a view, `MK+⍤2` one `opr +`, `sm⍤1` the row lift over planes; four documents, three forward-backward repetitions. No variant beats the views (rank-3 / loop, ms): fill-of-sums 21340 / 15463, copied planes 18977 / 14720; only copy-and-fill reassociates (1E-17 to 2E-16), as R-154's `fill` of `SUM`s. Run C2 ships it: four Dyalog lines, six Fortress lines. Probes `explorations/run-c/probes/q03e_heads_rowsb.fss`, `q03_heads`, `q03b`-`q03d`, in the parent of `4ebf80aec`; the `.out` files stay; full text: history, R-163 |
+
+### Row 170
+
+rewritten
+
+| 170 | a vector is written into row *i* of a matrix by `Row(out, i).assign(y)`, and a matrix into a view of a flat vector by `view(g, i).assign(m)`: `assign` goes through the view's `put`, so the write reaches the base | POSITIVE-VERIFIED | — | silent | `explorations/run-c3/src/MicroGptFlat.fss:44-48` | run-c3 | `assign(v:T):T = do for i <- zeroIndices() do put(i,v.get(i)) end`, in `trait StandardMutableArrayType` (`Library/FortressLibrary.fss:2173-2178`). Output `(c2) [0#4,0#3]` with row 1 `1.0 2.0 3.0` and every other row zero: `Row[\4,3\](out, 1).assign(y)` wrote the vector into the row. The user view objects of R-150 inherit `assign`, which makes a row lift and the nine-block gradient flattener `flat` writable without any range subscript (R-169). Probe `explorations/run-c3/probes/lift_c2.fss`, in the parent of `a0a0c7c99`. full text: history, R-170 |
+
+### Row 171
+
+rewritten
+
+| 171 | overload resolution distinguishes declarations that differ only in the arrow type of a function parameter when the argument is a typed lambda or a named function: four `rows` overloads (`Vec->Vec`, `Vec->RR64`, `(Vec,Vec)->Vec`, `(RR64,Vec)->Vec`) coexist and each is picked | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/basic/overloading.tex:170-175`, "Applicability to Named Functional Calls" | none | run-c3 | `(7) scalar-result overload: \|sv\| = 64  sv[5] = 3.7203411149839445` is the `Vec->RR64` overload picked by a typed lambda while a `Vec->Vec` one is in scope; no declaration-time diagnostic, cold cache included. The complement of R-164: what fails is the untyped lambda, not the arrow-typed overload set. This is the row lift both ports needed once R-156 had ruled out passing a `nat`-generic function. Probes `explorations/run-c3/probes/lift_c.fss` (declarations at `:47`, `:56`, `:64`, `:73`; output lines (1), (2), (5), (6), (7)) and `g158_untyped_overload/G158.fss` (1)-(2), in the parent of `a0a0c7c99`; full text: history, R-171 |
+
+### Row 172
+
+rewritten
+
+| 172 | twenty-four user operator overloads at top level over `Vector[\RR64,n\]` and `Matrix[\RR64,r,c\]`, and four of `exp`/`log`, coexist in one component with the library's `+ - / > = MAX SQRT exp log` on numbers, with no ambiguity and no "already declared" | POSITIVE-VERIFIED | — | `advanced/operator-definitions.tex`, "Operator Declarations"; `Specification-1.0-frozen/basic/overloading.tex:170-175`, "Applicability to Named Functional Calls" | none | run-c3 | siblings: R-161. The operators: `×` (Hadamard), `/` in six shapes, `+` and `-` with a scalar in both orders, `SQRT`, `MAX` in three shapes, `>` and `=` returning 0/1 matrices, postfix `^T`. Last output line: `library scalars still: 3.0 / 2.0 = 1.5  SQRT 9.0 = 3.0  2.0 MAX 5.0 = 5.0  1.0 > 0.0 = true  1.0 = 1.0 = true  exp 0.0 = 1.0  log 1.0 = 0.0`. Allowed because `Vector` and `Matrix` are not `Number`s, so the new declarations never overlap the library's; the `V+V` and `M+M` lines are the library's own array `+`. Probe `explorations/run-c3/probes/alg_a2.fss`, in the parent of `a0a0c7c99`; full text: history, R-172 |
+
+### Row 173
+
+rewritten
+
+| 173 | an object declared in an api, constructor parameters and all its methods, is constructed in its component and used through the api by two importing components, also as the type of an exported top-level value (`corpus: Corpus`) | POSITIVE-VERIFIED | — | `Specification/basic/components/source-code.tex`, "Export Statements" | `explorations/run-c3/src/MicroGptFlatCheck.fss` | run-c3 | Read, not run; Run C3's check ended `VERDICT: 36 PASS, 0 FAIL of 36 -- ALL PASS`. `object Corpus(…)` is declared in the api with six methods (`explorations/run-c3/src/FlatData.fsi:12-19`), constructed only in its component (`FlatData.fss:123`); `MicroGptFlat` (`MicroGptFlat.fsi:16`) and `MicroGptFlatCheck` call `corpus.token(d, j)` and `corpus.length(d)` through the api. Neighbours: R-132 (an object's operators), R-151 (functions on two `export` lines). full text: history, R-173 |
+
+### Row 174
+
+rewritten
+
+| 174 | `/` on two `ZZ32`s yields a rational: `7 / 2` prints `7/2`, so a learning-rate schedule written `s / scheduleLength` is exact `QQ` arithmetic, not a float | POSITIVE-VERIFIED | deliberate (library) | `Specification/basic/operators/opr-overview.tex`, "Multiplication, Division, Modulo, and Remainder Operators" | none | run-c3 | Not a defect, but a `QQ` where an `RR64` was meant propagates silently. Workaround: `(1.0 s) / scheduleLength`, as both ports' schedules do. `ZZ32`'s `opr /(self, other: ZZ32): QQ` is at `Library/FortressLibrary.fss:808` (at 052a7c3fe; `Integral` declares it, `:687`). R-153's trap from the other side: an integer-valued `fill` silently lands in an `RR64` matrix. Probe `explorations/run-c3/probes/alg_g3.fss` (5), in the parent of a0a0c7c99: `7.0 / 2.0 = 3.5  7 / 2 = 7/2`. full text: history, R-174 |
+
+### Row 175
+
+rewritten
+
+| 175 | top-level declarations may be written untyped: `nEmbd = 16` and `epsilon = 10.0^(-5)` bind, each with its literal's type (`ZZ32`, `RR64`), and compose in arithmetic | POSITIVE-VERIFIED | — | `basic/declarations.tex`, "Kinds of Declarations" | none | run-c4 | Output (`run.txt` beside the probe): `ints 16 16 4 4 27 26 product 256` / `floats 1.0E-5 0.01 0.85 0.99 1.0E-8 1000 sqrt 2.0 lr 0.00997` / `typed use 16 0.6141249999999999`, so `nEmbd blockSize` is 256, `SQRT (1.0 headDim)` is 2.0 and `beta1^3` is a float. The probe writes them several to a line, separated by semicolons. The model in this form passes its 40 checks with the same losses (`threads1.txt` and `smoke.txt` beside the probe). Probe `explorations/run-c4/probes/semicolon/SemiTop.fss`, in the parent of `11bf69c39`. full text: history, R-175 |
+
+### Row 176
+
+rewritten
+
+| 176 | a named function may be declared with untyped parameters, at top level (`rmsn(x) = x / SQRT (…)`) and locally (`h(m) = heads(m, …)`), and is accepted where a parameter of type `Array[\RR64,ZZ32\] -> Array[\RR64,ZZ32\]` is declared (`rows(rmsn, x)`) | POSITIVE-VERIFIED | — | `basic/declarations.tex`, "Kinds of Declarations" (function declarations; a parameter's type is optional) | none | run-c4 | Variants `B` and `C` (beside it, output in each `run.txt`) print the typed control's five losses to the last digit (3.3659669475848513, 3.424272783871772, 3.177802125458053, 3.066355684224198, 3.2208830897506235). Before it the ledger had only untyped lambdas (R-131, R-164, R-171). It says nothing about arrow-type resolution: the four `rows` overloads differ in the number and rank of their array arguments, so the arrow type never decides between them (`explorations/run-c4/probes/types/REPORT.md`, at its end); hence it does not extend R-171. This is walk: the compiled path refuses an untyped parameter (R-405). probe and full text: history, R-176 |
+
+### Row 178
+
+rewritten
+
+| 178 | a component need not repeat the parameter types of the functions its api declares: `matName(i) = …`, `step(p, b) = …`, `adam(p, m, v, g, t, lr) = …` beside an api that types them compile and run | POSITIVE-VERIFIED | — | `basic/components/components.tex`, "Components and APIs" (api and component correspondence) | none | run-c4 | Variant `F` (output in its `run.txt`) prints the typed control's five losses to the last digit. The api carries the contract once. R-173 is the neighbour on the same boundary: there an api-declared object is constructed and used through the api; here the component's own definitions are checked against the api's types without repeating them. Probe `explorations/run-c4/probes/types/F`, in the parent of `11bf69c39`. |
+
+### Row 179
+
+rewritten
+
+| 179 | whitespace in a grammar production is optional at the use site: a literal space between symbols and an explicit `SPACE` both translate to the nonterminal `w` | POSITIVE-VERIFIED | — | silent | none | apl rung 1 | `nospace⦇5,5⦈` and `nospace⦇ 5 , 5 ⦈` both print `10`, which lets the book's `2 4⍴⍳8` parse against a production written with spaces. `Syntax.rats:343-345` lexes `SPACE`; `ComposingSyntaxDefTranslator.java:147` maps it and a literal space to `w`. The converse is the limit: a sub-grammar cannot require whitespace, so APL strand notation rests on the greediness of `LiteralExpr`, not on `SPACE`. Verified on the retired first library, in a worktree of `0ff5eae27~1`; probe `explorations/apl/v1-probes/p02b_mech.fss`, in the parent of 1ee3b0bc5. full text: history, R-179 |
+
+### Row 180
+
+rewritten
+
+| 180 | one production serves `f/` for **every** function glyph: a glyph-table gap followed by the reduce slash, and the same with `⌿` | POSITIVE-VERIFIED | — | silent | none | apl rung 1 | `redop⦇ +/ 3 ⦈`, `⍳/`, `*/` and `redfi⦇ +⌿ 3 ⦈` all reduce to one call with the glyph's name, so APL's reduce is one rule, not one per glyph, though the `?`-bound gap that would make the slash optional is unimplemented (R-274). Measured on the retired first library; probe `explorations/apl/v1-probes/p02b_mech.fss`, gone. The current base writes one rule per glyph (`explorations/apl/base/AplSyntax.fsi:419-422`). full text: history, R-180 |
+
+### Row 185
+
+rewritten
+
+| 185 | APL's `≡` and `≢` (U+2261, U+2262) **are** in the host operator table and are user-definable as ordinary infix operators, unlike `⍳ ⍴ ⌽ ⍉ ⍬ ⍎ ⌿ ⍝` | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/appendices/operators.tex:418,452`, "Equivalence and Inequivalence Operators" | none | apl rung 1 | `v ≡ v` → `true`, `v ≢ m` → `true` over a user value object, so match is available in plain Fortress; the glyphs absent from the table stay sub-grammar-only (R-278). The earlier line also listed `⊃` as absent: it is in the table (`SUPSET`, `Specification-1.0-frozen/appendices/operators.tex:620`) and takes prefix and infix declarations (R-216). Verified on the retired first library, in a worktree of `0ff5eae27~1`; probe `explorations/apl/v1-probes/p10_eqv.fss`, in the parent of 1ee3b0bc5. full text: history, R-185 |
+
+### Row 189
+
+rewritten
+
+| 189 | integers can nevertheless be **printed** as integers at user level: the floor bracket's `ZZ64` stringifies without a fractional part | POSITIVE-VERIFIED | — | silent | `explorations/apl/base/AplCore.fss` | apl rung 1 | `("" (\|\ 7.0 /\|))` → `7`; `aplFmt` prints `7`, `-3`, `2.5`, `0`, `0.3333333333333333`. So an array of `RR64` displays as APL's integers with no integer type and no working narrowing (R-188, R-283). Dyalog would print `1÷3` to ten significant digits; this prints seventeen. The bracket is `opr \|\self/\| : ZZ` (`Library/FortressLibrary.fss:415`). Verified on the retired first library, in a worktree of `0ff5eae27~1`; probes `explorations/apl/v1-probes/p01b_numfmt.fss` and `p01d_numfmt.fss`, in the parent of 1ee3b0bc5; full text: history, R-189 |
+
+### Row 190
+
+rewritten
+
+| 190 | a grammar api and its stub component may live in a different directory from the component that uses them, but setting `FORTRESS_SOURCE_PATH` replaces the shipped default, which is four entries | POSITIVE-VERIFIED | packaging (tools) | silent | `explorations/apl/v1-probes/REPORT-rung-1.md` | apl rung 1 | `default_repository/configuration:44` sets `fortress.source.path=;.;${_fr}/LibraryBuiltin;${FORTRESS_AUTOHOME}/Library;${_fr}/test_library`, `${_fr}` being `ProjectFortress`; `ProjectFortress/src/com/sun/fortress/Shell.java:1175-1189` prepends only the run file's directory. With `apl/base/` alone: `Could not find an implementation for API FortressLibrary on path …`; with `Library` added, `… for API FortressBuiltin …`. The separator is `File.pathSeparator` (`ProjectFortress/src/com/sun/fortress/useful/Path.java:23`), `:` on Linux, unless the string starts with `;`. Probes `explorations/apl/v1-probes/p05_core.out.0`, `p06_cross.fss`, in the parent of `1ee3b0bc5`; full text: history, R-190 |
+
+### Row 191
+
+rewritten
+
+| 191 | `fortress parse FILE` checks the preparser and parser in about 0.6 s, the only fast check for a grammar api, but always fails on a component that uses an expander, with an empty-message error, because it does not run the syntax-abstraction phase | POSITIVE-VERIFIED | packaging (tools) | silent | `explorations/apl/v1-probes/REPORT-rung-1.md` | apl rung 1 | `ProjectFortress/src/com/sun/fortress/Shell.java:431`. Without it every grammar attempt costs a 20-40 s Rats! regeneration. The reproducer quotes the failure on `Rung1.fss`. Probes `explorations/apl/v1-probes/p08a_pre.out`, `p08b_pre.out`, `p08c_aplsyntax_pre.out`, run on the retired first library (`explorations/apl/v1/base` at `0ff5eae27~1`), in the parent of `1ee3b0bc5`; full text: history, R-191 |
+
+### Row 192
+
+rewritten
+
+| 192 | Dyalog's matrix display falls out of the library: `BIG \|\|\|` per row, `BIG //` per matrix, each column padded to its own width | POSITIVE-VERIFIED | — | silent | `explorations/apl/base/AplCore.fss` | apl rung 1 | `aplShow` prints `1  2  3  4` / `5  6  7  8` / `9 10 11 12`, character for character the book's output, from a 25-line function with no formatting library; the operators are `Library/FortressLibrary.fss:3513-3528`. Re-verified on the retired first library, from a git worktree of `0ff5eae27~1`: `explorations/apl/v1/rung-1/Rung1.out` there (Ex 14) re-ran as committed; its probes are kept as `explorations/apl/v1-probes/`. full text: history, R-192 |
+
+### Row 194
+
+rewritten
+
+| 194 | a **bare identifier can be a terminal** of a sub-grammar by **spelling** the name, not by splicing an `Id` gap (R-182): a letter class, then letter-or-digit classes concatenated right-recursively into a `String`, APL's own rule | POSITIVE-VERIFIED | — | silent | none | apl rung 2 | `apl⦇ v ⦈` reads the book's `v` (the retired first library's `AplId`, `AplIdTail`; the current base spells the closed name set `AplName`). The shipped `syntax_abstraction_tests/Xml.fsi:120-133` builds its attribute names so, and `Regex.fsi:141-142`. One class `[A:Za:z0:9]` is wrong: a name is tried before a numeral, so the `9` of `9 2 6` would be read as a name; with it `sel3⌿m` died at `p14_idx.fss:35:45: Syntax Error`, the name stopping at `sel` and `3⌿m` left over. Probes `explorations/apl/v1-probes/p12_name.fss`, `p14_idx.fss`, gone. full text: history, R-194 |
+
+### Row 195
+
+rewritten
+
+| 195 | with the name spelled, **APL's assignment arrow works at user level**: `v ← 9 2 6`, the book's line, has the array as its value, and the binding survives from one `apl⦇ … ⦈` to the next, because the template expands to a call on a workspace object, not to a binding | POSITIVE-VERIFIED | — | silent | none | apl rung 2 | The store is one reference `object` with `var` `List` fields in a component-level binding (`aplWs: AplWs = AplWs()`); `aplSet` returns what it stored, so `a ← b ← 1 2` works. `AplArr` is a `value object`, so indexed assignment rebuilds the array: `v[3] ← ¯1` expands to `aplSet("v", aplIxSet1(aplGet("v"), …))`. A Fortress value enters the workspace through rung 1's escape, `w ← ⍎(hostm)`. Retired first library, worktree of `0ff5eae27~1`; probes `explorations/apl/v1-probes/p11_ws.fss`, `p12_name.fss`, `p14_idx.fss`, in the parent of 1ee3b0bc5. full text: history, R-195 |
+
+### Row 197
+
+rewritten
+
+| 197 | a `*`-**repeated gap** spliced with `**` carries a list of any arity into the expansion, so a `;`-separated index list needs no production per arity; **elision** (`m[1;]`) still does, because a bound optional gap is unimplemented (R-274) | POSITIVE-VERIFIED | — | silent | none | apl rung 2 | `ixl⦇ 7[1;2;3] ⦈` → `7 indexed by 3 axes: 1 2 3`, from `b:Num `[ SPACE xs:Sep* SPACE l:Num SPACE `] => <[ lst((b), <\|[\ZZ32\] xs**, (l) \|>) ]>`. Without a bound optional gap (`MacroError: not supported now`, `ComposingSyntaxDefTranslator.java:508-509`) an elided axis would have to become a sentinel value in the array domain, so `explorations/apl/base/AplSyntax.fsi` writes one production per bracket shape, six of them, to keep the sentinel out of `AplArr`. Probe `explorations/apl/v1-probes/p17_ixlist.fss`, gone. full text: history, R-197 |
+
+### Row 198
+
+rewritten
+
+| 198 | an **enclosure and a vector of coordinate vectors in an index position can be absorbed by the grammar**, so APL's scatter indexing runs over a flat numeric carrier: `⊂` is consumed by the production and a list of coordinate vectors becomes a k×rank **matrix** | POSITIVE-VERIFIED | — | silent | `explorations/apl/base/AplSyntax.fsi` | apl rung 2 | `m[⊂1 1]` → `2`, `m[(0 0)(1 1)(2 2)]` → `4 2 3`, `(⊂1 1)⌷n` → two copies of R-179: five of the chapter's examples the goldens label "needs nested arrays" need no nesting, because what is nested is the *index*, not the indexed array. The cost: `⊂` exists only in those positions, not as a function. Grammar `AplAtom`, `AplCoord`; library `explorations/apl/base/AplCore.fss` (`aplPick`, `aplIdxOne`, `aplIdxCons`, `aplScatter`, `aplSquadEncl`). Checks `Rung2.out` (Ex 7, 8, 18, 19, 21), `p13_core.out`, `p14_idx.out`, gone. full text: history, R-198 |
+
+### Row 201
+
+rewritten
+
+| 201 | an `Id` gap **does** work spliced into a **lambda parameter**, the one binding position the design has, and the name is then an ordinary Fortress variable: later sub-language statements read it with no `⍎(…)` escape, and host code in the block reads it as itself | POSITIVE-VERIFIED | — | `Specification/advanced/domain-specific-languages.tex`, "Support for Domain-Specific Languages" | none | apl rung 2b | `qbind⦇ v ← 41 ⋄ v + 1 ⦈` → `42` from `n:Id SPACE ← SPACE e:Q01Num ⋄ SPACE b:Expr => <[ (fn n => b)((e)) ]>`; in `Rung2b.fss`, `v ← 9 2 6 3 5 8 7 4 0 1 ⋄ v[5]` → `8` and `v ← … ⋄ ⍎(aplCellGet(v))` → `9 2 6`. A gap-bound binder is not gensymmed: `generateId` returns the original for a `TemplateGapId` (`Transform.java:115-118`); the shipped `syntax_abstraction_tests/For.fsi:22` binds so. The half of R-182 that works. The paper the chapter defers to agrees (§2; Fig. 3's `fn ia ⇒ …` is its only binding example). Probes `explorations/apl/v1-probes/q01_bind.fss`, `q06_block.fss`, gone. full text: history, R-201 |
+
+### Row 204
+
+rewritten
+
+| 204 | **hygiene is implemented**: a binder written as a literal identifier of a template is gensymmed while the free name of another variant's template is not, so an expander-written preamble cannot bind the names its other templates use | POSITIVE-VERIFIED | — | `Specification/advanced/domain-specific-languages.tex`, "Support for Domain-Specific Languages" | none | apl rung 2b | `Transform.java:110-118`, `SyntaxEnvironment`. A preamble `(fn (v, m) => (blk))(cell(), cell())` leaves the reference templates unbound: `q08_g.fsi:1:2: Variable m is not defined.` / `Variable v is not defined.` The two ends of a name meet only if both come from outside the macro: from a gap (R-201) or from the use site's own declarations (R-206). The paper the chapter defers to agrees: §5.3, "any bindings introduced by a macro are fresh", pattern variables exempt. Probe `explorations/apl/v1-probes/q08_cell.fss`, gone. full text: history, R-204 |
+
+### Row 205
+
+rewritten
+
+| 205 | a template **can** expand to an **assignment** if the left of `:=` is a **literal name** of the template rather than a gap: `<[ do v := (r); v end ]>` assigns an ordinary host `var` | POSITIVE-VERIFIED | — | silent | none | apl rung 2b | `qvar⦇ v ← 41 ⋄ v ⦈` → `41` and `b4. the host reads it directly: v = 2`. The wall of R-186 and R-196 is the gap in `AssignLeft`, not the assignment: a sub-language assigns host variables it names literally, at one production per name per left-hand-side shape, which is why `AplSyntaxB.fsi` prefers a cell object (one production per shape, generic over the name). The paper is silent: Core Fortress has no assignment. Probe `explorations/apl/v1-probes/q09_hostvar.fss` (section b), gone. full text: history, R-205 |
+
+### Row 206
+
+rewritten
+
+| 206 | the **host may declare the sub-language's variables**, and then both sides see them: the sub-language reads and writes them across separate use sites, and the host reads every update without the grammar | POSITIVE-VERIFIED | — | silent | none | apl rung 2b | A reference object with a `var` field and a plain Fortress `var` both work (`Rung2b.fss` part B, 32 checks). The design keeps everything rung 2's workspace had (rebinding, indexed and selective assignment, a name surviving from one `apl⦇ … ⦈` to the next, the book's lines one per block) and adds real scope, a real type and host visibility; its price is R-202's closed name set plus one host declaration per name. The paper is silent: §5.3 and §8.2 never contemplate a name crossing a use-site boundary. Probes `explorations/apl/v1-probes/q09_hostvar.fss`, gone, and `explorations/apl/v1/rung-2b/Rung2b.fss` at `0ff5eae27~1`. full text: history, R-206 |
+
+### Row 208
+
+rewritten
+
+| 208 | a sub-language can have **statements**: `⋄` as an ordinary terminal separates them, and so does a **line break** in the production, which becomes the host parser's own required line break `br`, so a `;` works in its place too | POSITIVE-VERIFIED | — | silent | none | apl rung 2b | `apl⦇ m ← 3 3⍴4 1 6 5 2 9 7 8 3` / `     m[1;1] ⦈` → `2`: the book's layout, no separator glyph. A line break in a production becomes `br` (`ComposingSyntaxDefTranslator.java:152-153`), and `br = nl / s semicolon w` (`Spacing.rats:99`). A `⍝` tail spelled `NOT ⦈ _` runs to the closing bracket, so such a comment may follow only a block's last statement; R-227's `AplLn` lifts that. The paper is silent: its calculus has no statements. Retired first library, worktree of `0ff5eae27~1` (`AplbStm` in its `explorations/apl/v1/rung-2b/AplSyntaxB.fsi`); probe `explorations/apl/v1-probes/q06_g.fsi`, in the parent of 1ee3b0bc5. full text: history, R-208 |
+
+### Row 209
+
+rewritten
+
+| 209 | an extension form can be **entered by a keyword and left by the end of the line**, with no closing bracket: `NEWLINE` is an Item of the macro language and `AND NEWLINE` a non-consuming lookahead; newline-terminated and bracketed forms coexist in one grammar | POSITIVE-VERIFIED | — | `Specification/advanced/domain-specific-languages.tex`, "Support for Domain-Specific Languages" | none | apl rung 2b | Two bounds, both NEGATIVE-VERIFIED: a consuming `NEWLINE` eats the host's statement separator, so it may only end a block (`q11b_nlmid.fss:17:12`); neither spelling stands in an argument list (`q11_nlform.fss:19:58`). `aplw SPACE e:Q11E# AND NEWLINE => <[ (e) ]>` reads `aplw 2 3 ⍴ ⍳ 6` as `(2 3 ⍴ (⍳ 6))`. The `#` is needed: a space before `NEWLINE` is `w`, which crosses line breaks (`Spacing.rats:92`). `NEWLINE` (`Syntax.rats:362`) is the literal `"\n"` (`ComposingSyntaxDefTranslator.java:162`); `AND` is `:257`. Paper §3 agrees with the goal. Retired first library, worktree of `0ff5eae27~1`; probes `explorations/apl/v1-probes/q11*`, in the parent of 1ee3b0bc5. full text: history, R-209 |
+
+### Row 212
+
+rewritten
+
+| 212 | `#` after a grammar symbol deletes the optional-whitespace nonterminal the following space would have inserted; it neither requires nor writes whitespace, so it cannot replace a production's `SPACE` terminals, and nothing can require a space | POSITIVE-VERIFIED | — | silent | `ProjectFortress/syntax_abstraction_tests/Regex.fsi:92-150` | apl rung 2b | `Syntax.rats:330` `Symbol ::= Item hash?` gives a `NoWhitespaceSymbol` (`:409` `hash`); `WhitespaceElimination.java:26-38` drops the following `WhitespaceSymbol`, the `w` that `ComposingSyntaxDefTranslator.java:147` would emit. `SPACE`s are droppable already (R-179). Its uses: gluing a name's characters (`AplId`, `AplNum` in `explorations/apl/base/AplSyntax.fsi`), gluing `¯` to its digits, and (unused) forbidding `m [1]`; `Xml.fsi:120-133` is the other idiom. Probe `explorations/apl/v1-probes/q11_g.fsi`, in the parent of 1ee3b0bc5, is the one case where omitting it breaks the parse. The paper is silent: `#` appears nowhere in it. full text: history, R-212 |
+
+### Row 214
+
+rewritten
+
+| 214 | rank overloading works through `Vector`/`Matrix`, with the `nat` inferred from a runtime-built array: `f(x: RR64)`, `f[\nat s\](v: Vector[\RR64,s\])` and `f[\nat r, nat c\](m: Matrix[\RR64,r,c\])` coexist, and `array[\RR64\](3)` and `array[\RR64\](2,4)` select the right one | POSITIVE-VERIFIED | — | `advanced/overloading.tex`, "Incompatibility Rule" | `explorations/apl/rung-1/r02a_rankover.fss` | apl redesign | siblings: R-99, R-225. Output `scalar 2.5` / `vector of 3: 0.0` / `matrix (2,4): 0.0`. `Vector` reaches `Rank1` (through `Array1`→`ReadableArray1`) and `Matrix` reaches `Rank2`, and `trait Rank1 … excludes { Rank2, … }` (`Library/FortressLibrary.fsi:1209`) is the excluding pair R-97 wants; `explorations/apl/base/AplCore.fss` uses it throughout. Sharpens R-23: the `T[n]` array-type syntax does not unify with a runtime-built array, but `Vector[\RR64,s\]` does. The cost is that `Vector` carries `T extends Number` (R-219). The compiled twin is `ProjectFortress/compiler_tests/NatRtDisp.test`, which prints as walk does at one and four threads; full text: history, R-214 |
+
+### Row 215
+
+rewritten
+
+| 215 | a **top-level `opr` declared in an api reaches an importing component** at a user call site | POSITIVE-VERIFIED | — | `Specification/basic/components/source-code.tex`, "Import Statements" | `explorations/apl/rung-1/r03_apiopr.fss` | apl redesign | `2 ⊕ v = [0#4][ 2.0 3.0 4.0 5.0 ]` for `opr ⊕[\nat s\](a: RR64, v: Vector[\RR64,s\])` declared in `explorations/apl/rung-1/AplT.fsi` and defined in `AplT.fss`. R-30 is about library generic code (`SUM` inside `FortressLibrary`) failing to see a top-level `opr`, not about a user call site. This is what makes a glyph-as-operator design possible over the library's arrays, which cannot be given functional methods (R-132's route). full text: history, R-215 |
+
+### Row 218
+
+rewritten
+
+| 218 | a **comparison glyph can be redeclared with a non-Boolean result**: `opr =` over two vectors returning APL's 0/1 array coexists with the library's Boolean `=`, the more specific overload winning | POSITIVE-VERIFIED | — | `Specification/basic/overloading.tex`, "Overloading Resolution" | `explorations/apl/rung-1/r06_hostops.fss` | apl redesign | `a = b = [0#3][ 0.0 1.0 0.0 ]`. With `opr =` and `opr ≤` declared in `explorations/apl/base/AplCore.fss`, `1 0 1=1 1 1` is the host's `=`, not a dispatch string (`"eq"`, `"le"`) as in the older base. The same probe: `÷` (DIV) and `*` are undefined on `RR64` by the library and free for APL's divide and power, `10 ÷ 4 = 2.5`, `2 * 10 = 1024.0`. full text: history, R-218 |
+
+### Row 219
+
+rewritten
+
+| 219 | under walk a `Char` array parameter (`Array1[\Char,0,s\]`) joins one rank-overloaded family beside `RR64` ones (`Vector[\RR64,s\]`, `Matrix[\RR64,r,c\]`): the family loads and `tally(c)` on `array[\Char\](5)` dispatches to it | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/basic/expressions/aggregate.tex:152-170`, "Array Expressions" | none | apl redesign | siblings: R-159. The refusal the row held (`… at least one pair of parameters must have excluding types`) no longer occurs; the commit that removed it is not bisected (`6d187d069`, `5262a2412` and `14e91723f` changed walk's pair check). At c124c6b65, bin/fortress walk r07t_edge.fss, `explorations/apl/rung-1/r07_edge.fss` with each `.fill(` of a function (lines 9, 10, 31) made `.tabulate(`, prints `tally(c) = 5.0`, `c = [0#5][ h e l l o ]`; `r07_edge.fss` itself stops at `fill`, which takes a value since `f3b62bc83`. The compiled path cannot state the family before the switch-over: its prelude has no `Array`, `Vector` or `Char`. full text: history, R-219 |
+
+### Row 220
+
+rewritten
+
+| 220 | a `requires` contract on a top-level generic operator fires through a macro expansion as a catchable `CallerViolation`, so APL's LENGTH ERROR and DOMAIN ERROR are contracts on the declarations | POSITIVE-VERIFIED | — | `basic/functions.tex`, "Function Contracts" | `explorations/apl/rung-1/r12_contract.fss` | apl redesign | siblings: R-231. `1 2 3×1 2 -> CallerViolation (APL LENGTH ERROR)`, `⍳¯1 -> CallerViolation`, `¯2 3⍴⍳6 -> CallerViolation`. The contracts are on `opr ×`, `opr ÷`, `opr MAX`, `opr MIN`, `opr =`, `opr ≤`, `aplIota`, `aplReshapeV` and `aplReshapeM` in `explorations/apl/base/AplCore.fss`. Limit: the library's own `Vector.+` carries a single `nat`, so `1 2 3+1 2` is a dispatch failure (`Failed to find any matching overload`), and no contract can be attached to a method the program does not own. full text: history, R-220 |
+
+### Row 222
+
+rewritten
+
+| 222 | a **template may expand to a host operator application**, prefix or infix, with the operator characters **unescaped** inside `<[ … ]>`: the backtick escape of R-181 is required only for a production's *terminal* | POSITIVE-VERIFIED | — | silent | `explorations/apl/rung-1/r11_gram.fss` | apl redesign | `\| l:AplAtom SPACE \`+ SPACE r:AplE => <[ (l) + (r) ]>`, the terminal escaped and the template not, gives `1 + 1 = 2`; `<[ (l) * (r) ]>` gives `2*10 = 1024`; `<[ ≢ (r) ]>`, `<[ ⊃ (r) ]>`, `<[ - (r) ]>` all expand. `Syntax.rats:406-410` defines the escape for the macro language's own specials; a template body is parsed as Fortress. So a glyph table need not become a string: one production per glyph per arity, and the host's overload resolution does the rest. R-181's preparser collision still applies to the escapes. The host caret is the exception (R-286). full text: history, R-222 |
+
+### Row 224
+
+rewritten
+
+| 224 | an array passed as a `Vector` or `Matrix` parameter is mutable through it: `v.put(i,x)` and `m.put((i,j),x)` reach the caller's array, so APL's indexed and selective assignment are in-place puts, with no cell, copy or rebinding | POSITIVE-VERIFIED | — | silent | `explorations/apl/rung-2/s01_ix.fss` | apl rung 2 | `Array[\E,I\]` has `put` and `opr[i]:=` (`Library/FortressLibrary.fsi:1459-1461`), and `Vector` extends `Array1` (`:1602-1603`). `v[3] ← ¯1` expands to `aplIxPut1(v, 3, ¯1)` and the lambda parameter keeps its binding, which removes rung 2b's `AplCell` and v1's `aplSet`/`aplGet`. Narrows R-206 and R-207: the host's one binding form is enough for APL's variables as long as the values are mutable. The paper the APL design follows is silent: it has no mutable state. Output: `s01_ix.out` (a), `s02_lib.out`, `Rung2.out` (Ex 5, 37b, 38, X3-X5), in the parent of `1ee3b0bc5`. full text: history, R-224 |
+
+### Row 225
+
+rewritten
+
+| 225 | overloading on the index's rank works: `f(v: Vector, i: RR64)` beside `f(v: Vector, i: Vector[\RR64,t\])` is accepted, because `Array1 excludes {Number, String}` supplies the excluding pair, so a scalar index lowering the rank and a vector index keeping it is dispatch, never a run-time shape test | POSITIVE-VERIFIED | — | `advanced/overloading.tex`, "Incompatibility Rule" | `explorations/apl/rung-2/s01_ix.fss` | apl rung 2 | siblings: R-214. Question (b) of the probe. `trait Array1 … excludes {Number, String}` is `Library/FortressLibrary.fsi:1577-1580`. Four overloads (`aplIx1`, `aplIx2`, `aplIxRow`, `aplIxCol` in `explorations/apl/base/AplCore.fss`) give APL's whole bracket algebra for a matrix: `m[1;1]` a scalar, `m[1;1 2]` and `m[1 2;0]` vectors, `m[1 2;1 2]` a matrix. The price is one declaration per combination of index ranks, 36 declarations for the chapter, against v1's one `aplIx2` that concatenated shape lists at run time; full text: history, R-225 |
+
+### Row 226
+
+rewritten
+
+| 226 | a 6-line row view `object AplRow[\nat r, nat c\](base: Matrix[\RR64,r,c\], i: ZZ32) extends Vector[\RR64,c\]` over a runtime-built matrix is an `AnyVector`, keeping the vector algebra the library's own `m[1,:]` loses | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/basic/traits.tex:231-235`, "Trait Declarations" | `explorations/apl/rung-2/s01_ix.fss` | apl rung 2 | The library half is R-54 at runtime sizes: `m[1,:] = [0#3][ 3.0 99.0 5.0 ]` / `m[1,:] is NOT an AnyVector` against `RowView IS an AnyVector` (cases (c), (d)). R-55 at runtime sizes. `+/m[1;]` and `+/1⌷m` are the shipped `SUM` over a zero-copy row (`Rung2.out` X10, X11), and `m[1;] ← 7 7 7` writes through. Views: `AplRow`, `AplCol`, `aplIxRow`, `aplSquad1` in `explorations/apl/base/AplCore.fss`. Cost: the view aliases where APL copies: after `w ← m[1;]` and `m[1;1] ← 99`, `w` reads `3 99 5` (`explorations/apl/rung-2/s08_alias.fss`), and a vector index, which must copy, then disagrees with it. Outputs in the parent of `1ee3b0bc5`. full text: history, R-226 |
+
+### Row 227
+
+rewritten
+
+| 227 | a sub-language comment may follow a **non-final** statement if its tail is bounded by the end of the line, `NOT ⦈# NOT NEWLINE# _#`, and **every symbol of it needs the `#`** | POSITIVE-VERIFIED | — | silent | `explorations/apl/rung-2/s04_stm.fss` | apl rung 2 | Without the `#`s the optional whitespace between two symbols (`Spacing.rats:92`, `w = Whitespace*`) crosses the line break, the `NOT NEWLINE` looks past the newline, and the comment swallows the statements below it (`s04_stm.fss:21:42: Syntax Error`). A `#` on a `NOT`-prefixed symbol is lifted back out over the predicate (`Syntax.rats:248-254`), so the combination is legal. The rule is `AplLn` in `explorations/apl/base/AplSyntax.fsi`; with it the book's line-by-line commentary survives inside one block. Corrects R-208: only a tail spelled `NOT ⦈ _` runs to the closing bracket. full text: history, R-227 |
+
+### Row 231
+
+rewritten
+
+| 231 | APL's INDEX ERROR and LENGTH ERROR are `requires` contracts on the indexing functions, firing through the expansion as catchable `CallerViolation`s | POSITIVE-VERIFIED | — | `basic/functions.tex`, "Function Contracts" | `explorations/apl/rung-2/Rung2.fss` | apl rung 2 | siblings: R-220. Checks X19 and X20: `v[99]` and `(select/data) ← ¯1 ¯1` with `\|select\| ≠ \|data\|` both end in `CallerViolation`. The contracts are on `aplIx1`, `aplIxPut1`, `aplCompress`, `aplCompressFirst` and `aplSelPut` in `explorations/apl/base/AplCore.fss`. A contract still cannot cover a rank error: `m[1]` on a matrix is R-230's unification error, not an APL `RANK ERROR`. full text: history, R-231 |
+
+### Row 232
+
+rewritten
+
+| 232 | the chapter's remaining glyphs are all usable **terminals**: `~ ∊ ∪ ∩ ↑ ↓ ⍋ ⍒ ⍟ ⍪ ≠ ∧ ∨ < >` need no escape, `\|` needs R-181's backtick escape, and `<` `>` do not collide with the template delimiters `<[` `]>`, in a production or inside a template | POSITIVE-VERIFIED | — | silent | `explorations/apl/rung-3/t02_gram.fss` | apl rung 3 | `tst⦇ 5\|13 ⦈` → `3`, `tst⦇ 1 2 3 < 3 2 1 ⦈` → `1 0 0`, with templates spelled `<[ (l) < (r) ]>` and `<[ (l) > (r) ]>`. One rule per glyph in `explorations/apl/rung-3/T02Syn.fsi`; the rung-3 dyadic block of `explorations/apl/base/AplSyntax.fsi`. The `\|` escape works as long as an APL glyph stands above it (R-181). What is not a terminal question is the fixity of the host operator the template names (R-233). full text: history, R-232 |
+
+### Row 233
+
+rewritten
+
+| 233 | the **host operator table admits the rest of APL's dyadic glyphs**: `≠ < > ≥ ∧ ∨` take infix declarations returning an array, not a `Boolean`; `⊖` takes a dyadic declaration beside its monadic one, and `*` a prefix one (APL's exp) beside its infix one (power) | POSITIVE-VERIFIED | — | `Specification/appendices/operators.tex`, "Relational Operators", "Boolean Operators" (`⊖` is `OMINUS`) | `explorations/apl/rung-3/t01_ops.fss` | apl rung 3 | Extends R-216's fixity inventory. Cases (a) to (d) of `t01_ops.fss`; the declarations are the rung-3 block of `explorations/apl/base/AplCore.fsi`. With these, 8 of the 10 glyphs rung 3 adds in both arities are real operators, and only `⌈ ⌊ \| ,` stay named, the refusals of R-216. full text: history, R-233 |
+
+### Row 234
+
+rewritten
+
+| 234 | an **untyped host lambda is a first-class glyph value and still dispatches on rank at the call**: `fn (x, y) => x × y`, handed to a rule that applies it, resolves the overload from the *arguments*, so one alternative per glyph serves every rank | POSITIVE-VERIFIED | — | silent | `explorations/apl/rung-3/t01_ops.fss` | apl rung 3 | Case (f) of `t01_ops.fss`: `f(2,3)`, `f(2, 1 2 3)`, `f(1 2 3, 1 2 3)`. `AplDy` in `explorations/apl/base/AplSyntax.fsi` is 31 one-line alternatives, and `v↑⍨1`, `=⍨1 2 3 4 5`, `q⊖⍨1` and `5⍴⍨3` all pick the right overload of `aplTake` / `=` / `⊖` / `aplReshapeV` at the call (rung 3's Ex 43, 45, `X21`-`X25`). This is what makes APL's **operators** possible on a rank-in-the-type library; rungs 4-6 (`/ ¨ ⍤ ∘. .`) reuse it. full text: history, R-234 |
+
+### Row 245
+
+rewritten
+
+| 245 | every APL function value can be a zero-parameter lambda over one mutable frame stack, the only shape that survives nesting: `aplCall(f, ⍺, ⍵)` pushes, calls `f()` and pops, so no name is ever bound | POSITIVE-VERIFIED | — | silent | `explorations/apl/rung-4/u04_frame.fss` | apl rung 4 | So u01's "already declared" cannot arise; `⍺ ⍵ ∇` are frame reads, the default `⍺ ←` a write to the current frame, and APL's rule that `⍺ ⍵` are never inherited comes free. Code: `AplFrames`, `aplCall`, `aplAlpha`, `aplDefaultAlpha` in `explorations/apl/base/AplCore.fss`. Cost (`u21_cost.fss`): `1 {⍺+⍵} 2` against `1+2` is 3.5×, `v {⍺+⍵} v` against `v+v` on 100-element vectors 1.0×, the array work swamping the closure and the push; a re-run under load kept the ratios at twice the times. One stack in one mutable object, so `FORTRESS_THREADS=1` is assumed. Also `u11_lib.fss`, `Rung4.fss`; outputs in the parent of `1ee3b0bc5`; full text: history, R-245 |
+
+### Row 246
+
+rewritten
+
+| 246 | rank 3 is a full member of the rank dispatch family as `Array3[\RR64,0,a,0,b,0,c\]`, and a plane, a row and the `1 0 2` axis order are six-line view objects, the plane a real `Matrix` that the rank-2 overloads accept | POSITIVE-VERIFIED | — | silent | `explorations/apl/rung-4/u08_plane.fss` | apl rung 4 | There is no rank-3 analogue of `Vector`/`Matrix` (R-292): `array1` and `array2` route numeric elements to `vector`/`matrix` (`Library/FortressLibrary.fss:2442-2447`, `:2802-2807`), `array3` does not (`:3023-3024`); `Rank3` at `:1797`. The rank-3 half of APL rung 4 (display, `≢ ⍴ , ⊃`, reshape, `1 0 2⍉`, elementwise arithmetic, the six comparisons) is 39 declarations over three zips plus `AplPlane`, `AplRow3`, `AplPerm102` (`explorations/apl/base/AplCore.fss`). A view object may not name a parameter after a supertrait method: `t` collides with `Matrix.t()` (R-147). Outputs `u07_rank3.out`, `u08_plane.out`, in the parent of `1ee3b0bc5`. full text: history, R-246 |
+
+### Row 248
+
+rewritten
+
+| 248 | the result rank of a rank-operator application can be read off the first cell's result by overload resolution: `aplAsm1From(r0: RR64, …)` builds the lower rank, `(r0: Vector, …)` the same rank, `(r0: Matrix, …)` one rank higher | POSITIVE-VERIFIED | — | silent | `explorations/apl/rung-4/u09_result.fss` | apl rung 4 | This is what makes `⍤` possible on a rank-in-the-type library: `{+/⍵}⍤1⊢m` gives a vector and `⌽⍤1⊢m` a matrix off the same rule (`aplAsm1From`, `aplAsm2From` in `explorations/apl/base/AplCore.fss`; `explorations/apl/rung-4/Rung4.fss`, checks `X13`, `X10`, `X11`). Cells of different shapes are APL's LENGTH ERROR, as a contract violation (`X29`). `asif` is a worse way to reach a value's rank than an overload is (`u09_result.out.0`, `.out.1`). The `.out` captures are in the parent of `1ee3b0bc5`; full text: history, R-248 |
+
+### Row 249
+
+rewritten
+
+| 249 | the shipped library declares **no `opr ×` in any arity**: APL's `×` between two scalars needs one line of its own, though every array shape was already declared in rungs 1-3 | POSITIVE-VERIFIED | — | silent | `explorations/apl/base/AplCore.fss` | apl rung 4 | The line is `opr ×(a: RR64, b: RR64): RR64 = a b` (`AplCore.fss:1209` at 052a7c3fe); in `Library/FortressLibrary.fsi` multiplication is juxtaposition. Rungs 1-3 never wrote `2×3`; the first dfn that multiplies two scalars did, `fact ← {⍺ ← 1 ⋄ ⍵=0: ⍺ ⋄ (⍺×⍵)∇⍵-1}` (`X21` of rung 4). At 052a7c3fe `Library/FortressLibrary.fsi:338` declares `opr TIMES(self,b:RR64):RR64`, and `TIMES` is `×`'s ASCII name; the claim was not re-run against it. full text: history, R-249 |
+
+### Row 252
+
+rewritten
+
+| 252 | tuples carry a strand of arrays: an overload family dispatches on tuple arity, a tuple is a legal result type of an overloaded family, and a tuple may hold values of three different APL ranks | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/basic/functions.tex:128`, "Function Declarations" | `explorations/apl/rung-5/v01_tuple.fss` | apl rung 5 | `aplEachT2`, `aplEachT3`, `aplShowT` in `explorations/apl/base/AplCore.fss` (`Rung5.out` checks `Y4`-`Y7`, in the parent of `1ee3b0bc5`). This is what makes `wq wk wv` possible without a nested APL array. The tuple result type does not hit R-240: `Any` as a result kills dispatch, `(Any, Any, Any)` does not. The specification: a function takes one argument, which may be a tuple; full text: history, R-252 |
+
+### Row 256
+
+rewritten
+
+| 256 | a direct grammar rule that reaches a typed library entry costs 3.8x less than the same function through `aplCall`: 200 products of 16x16 by 16x16 `+.×` take 12.97 s by the direct rule and 49.32 s through `{⍺+⍵}.{⍺×⍵}` | POSITIVE-VERIFIED | — | silent | `explorations/apl/rung-6/w04_cost.fss` | apl rung 6 | The general path pays 2·16^3 = 8192 frame pushes per product: R-245's stack, where the call is per element, not per array, so the array work does not swamp it as on R-245's vectors. It is the argument for the direct rules of rungs 1, 3, 5 and 6. The shipped `DOT` takes 0.69 of a hand-written triple loop's time (`direct (DOT) / hand loop : 0.6865632796514034`). A re-run under load kept the ratios at 1.7× the times: `general / direct` 4.06, `general / hand loop` 2.65 (committed 2.61), `direct (DOT) / hand loop` 0.65. Outputs `w04_cost.out`, `w04_cost.rerun.out`, in the parent of `1ee3b0bc5`; full text: history, R-256 |
+
+### Row 259
+
+rewritten
+
+| 259 | a host lambda in the dfn calling shape, `h = fn (): Any => heads(aplOmega(), aplInt(Blk), …)`, called from APL text as `h¨Q K Vv`, dispatches at run time from the `Any`-typed `aplOmega()` onto C4's `heads[\nat br, nat bc\](m: Matrix[\RR64,br,bc\], …)` | POSITIVE-VERIFIED | — | `basic/overloading.tex`, "Applicability to Named Functional Calls" | none | apl microgpt rung | It gives the planes the direct host call gives. This is how the program reaches every C4 function the sub-language does not have (`view`, `heads`, `unheads`) without a grammar rule per function. Probe `explorations/apl/microgpt/probes/x02_host.fss` and its `.out`, in the parent of `1ee3b0bc5`. |
+
+### Row 260
+
+rewritten
+
+| 260 | a function declared with a **tuple result type** `(RR64, Array[\RR64,ZZ32\])` may have an `apl⦇ … ⦈` block as its whole body, bare or inside `do … end` after host statements, ending in a two-name strand; the block reads a host parameter or local under its own spelling if `AplName` holds it | POSITIVE-VERIFIED | — | silent | `explorations/apl/microgpt/MicroGptApl.fss` | apl microgpt rung | `step` and `adam` in `explorations/apl/microgpt/MicroGptApl.fss` are written so. A host parameter or local read from a block must itself be in the closed name set `AplName`, like any other name (`x02_host.out.0`). Probe `explorations/apl/microgpt/probes/x02_host.fss`, in the parent of 1ee3b0bc5. full text: history, R-260 |
+
+### Row 264
+
+rewritten
+
+| 264 | the APL base's reduction `+/` and C4's `DOT` fold in different orders: the step-1 loss is `3.3659669475848517` in the APL microGPT and `3.3659669475848504` in C4, 8.9e-16 apart, inside the check's 1e-12 tolerance | POSITIVE-VERIFIED | — | silent | none | apl microgpt rung | Not a defect, as expected of floating point; recorded so the last digits are not chased again. The other four losses agree digit for digit. Outputs `explorations/apl/microgpt/checks/model_run.out` (parent of `1ee3b0bc5`) against `explorations/run-c4/checks/threads1.txt` (parent of `11bf69c39`). |
+
+### Row 266
+
+rewritten
+
+| 266 | the Fortress syntax-abstraction mechanism runs on this tree: a user `grammar` declared in an api adds a new `Expr` form that a separate component then uses | POSITIVE-VERIFIED | — | `Specification/advanced/domain-specific-languages.tex`, "Support for Domain-Specific Languages" | `ProjectFortress/syntax_abstraction_tests/ForUse.fss` | apl feasibility | `twice⦇ 21 ⦈` → `42`, `twice⦇ 1 + 2 ⦈` → `6`, from `Expr \|:= twice⦇ a:Expr ⦈ => <[ (a) + (a) ]>`. The chapter is a stub citing FOOL'09; the spec's only `grammar` text, `library/apis/FortressSyntax.tex`, shows the native grammars only. Two Rats! parser generations run at run time (about 40 s on a cold parser cache), so a program that uses a grammar needs a JDK with `javac`, and `fortress parse` is the only fast check on a grammar api (R-191). The 21 non-`SXX` `*Use.fss` of the shipped suite's top directory pass; the three `SXX` fail as intended. Probe `explorations/apl-probes/a02_twice.fss`, in the parent of 7c3218956. full text: history, R-266 |
+
+### Row 270
+
+rewritten
+
+| 270 | free identifiers inside a `<[ … ]>` template resolve at the use site, not in the grammar's api | POSITIVE-VERIFIED | — | silent | none | apl feasibility | `mydouble` is declared only in the using component and `dbl⦇ 21 ⦈` prints `42`. Pattern-variable names, by contrast, are hygienic against template identifiers (the shipped `GrammarCompositionUse{C,D}`, green). So a grammar desugars into library calls without exporting operators across an api boundary, the standing workaround for R-30, and the APL ladder's dispatchers `aplDy`/`aplMon` live in the using component (R-282). R-204: a binder written in a template is gensymmed; R-243: an unbound free name is a static error against the grammar api's line 1. Probe `explorations/apl-probes/b05_hygiene.fss`, in the parent of 7c3218956. full text: history, R-270 |
+
+### Row 272
+
+rewritten
+
+| 272 | repetition `*`/`+` works and splices into a template with `**`, also into a list literal that writes no static type where its elements are integers | POSITIVE-VERIFIED | — | silent | none | apl feasibility | `sumc⦇ 1 2 3 4 ⦈` → `10` and `sumc⦇ 7 ⦈` → `7` from `<[ sumOf3(<\|[\ZZ32\] (n1), ns** \|>) ]>`. Without `[\ZZ32\]`, `sum⦇ 1 2 3 4 ⦈` gives `10` as well, each element read at its trait (`interpreter/evaluator/types/LanguageTypes.java`); a display of float numerals, a `List[\FloatLiteral\]`, still needs `[\RR64\]` (R-20). R-197 uses the same splice for an index list of any arity, and names what it cannot carry (an elided axis, R-274). Probes `explorations/apl-probes/b06c_repeat.fss` (typed, works) and `b06a_repeat.fss` (untyped, works), in the parent of 7c3218956. full text: history, R-272 |
+
+### Row 276
+
+rewritten
+
+| 276 | a sub-grammar's terminals and character classes may be any characters, the APL functional-symbol block U+2336-U+237A included, which the host lexer rejects (R-278) | POSITIVE-VERIFIED | — | silent | none | apl feasibility | `Syntax.rats:386-397`: `ItemText` is any `utf16` character but the macro language's special characters; `:369-375`: `CharacterClass` with `CharacterInterval`. Six glyphs, `⍳ ⍴ ⍵ ⍺ ⌽ ⍉`, are told apart as terminals, and the interval `[⍳:⍺]` matches (`:` separates; `-` is ordinary there). A generated Rats! parser matches raw characters and never goes through the Fortress lexer. R-232 adds the chapter's other glyphs and `<`/`>` beside `<[` `]>`; R-181 the backtick escape the special characters need. Probes `explorations/apl-probes/b09a_glyph.fss` and `b09b_charclass.fss`, in the parent of 7c3218956. full text: history, R-276 |
+
+### Row 277
+
+rewritten
+
+| 277 | `⦇` U+2987 and `⦈` U+2988 are unused in the parser, the operator table, the library and the specification, and so serve as expander delimiters; the mechanism privileges no particular pair | POSITIVE-VERIFIED | — | silent | `explorations/apl/base/AplSyntax.fsi` | apl feasibility | Neither codepoint occurs under `ProjectFortress/src`, `Library/`, `ProjectFortress/syntax_abstraction_tests/` or `Specification/` at 052a7c3fe. An expander's brackets are just `ItemText` (R-276), so any glyph run works that holds none of the macro language's special characters, `space : ? # + * [ ] \| _ { }` and the backtick (`Syntax.rats:395-397`, the literals at `:408-416`). APL's `+` and `+/` therefore need the backtick escape, R-181's trap, and `\` and `.` refuse it (R-250). Probes `explorations/apl-probes/a02_twice_g.fsi` and `e30_aplg.fsi`, in the parent of 7c3218956. full text: history, R-277 |
+
+### Row 28
+
+rewritten
+
+| 28 | a user object with a `nat` static parameter and dimension-checked `+` works today | POSITIVE-VERIFIED | — | `basic/trait-parameters.tex`, "Nat and Int Parameters" | none | ours | `r[2] = V(12.0)  \|r\| = 3`. The spec-shaped destination for shape-typed carriers. Probe `explorations/spec-probes/p9_natvec.fss`, in the parent of `e879b6a44`. |
+
+### Row 281
+
+rewritten
+
+| 281 | a complete APL array library (dynamic shape, eleven primitives including a user `BIG` reduction) runs on the walk interpreter as one ordinary component | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/basic/expressions/reductions.tex:24-30`, "Summations and Other Reduction Expressions"; `Specification-1.0-frozen/basic/lexical-structure.tex:1167-1172`, "Operator Tokens" | none | apl feasibility | 130 lines: `value object AplArr(shape: List[\ZZ32\], data: List[\RR64\])` with `IOTA`, monadic and dyadic `RHO`, `+ - × ÷ MAX MIN` elementwise with scalar extension, `⊖`, `^T`, `∘` outer product, `opr BIG APLUS` and `PLUSRED` (`+/`); `PLUSRED IOTA 5` = `15.0`. Display is free: `BIG \|\|\|` per row and `BIG //` per matrix (`Library/FortressLibrary.fss:3513-3528`; R-192). Glyphs not in the host table become operator words (R-7); `⌈ ⌊` cannot be used (R-280). Strand notation cannot be bought: juxtaposed numerals multiply and `opr juxtaposition` cannot be declared for `RR64` (R-282). Probe `explorations/apl-probes/d20_apl.fss`, in the parent of `7c3218956`. full text: history, R-281 |
+
+### Row 282
+
+rewritten
+
+| 282 | a **right-to-left APL sub-language** with strand notation, the real glyphs and `+/` reduce can be added as a user grammar and desugared onto R-281's array library | POSITIVE-VERIFIED | — | silent | `explorations/apl/base/AplSyntax.fsi` | apl feasibility | Five nonterminals, 24 alternatives, no operator declaration; twelve expressions run. `apl⦇ 2 × 3 + 4 ⦈` = `14.0`: the dyadic production takes a strand on the left and the whole rest on the right: no precedence table. `apl⦇ 3 4 ⌈ 4 3 ⦈` = `4.0 4.0`, `⌈` being an unmatched delimiter to the host lexer (R-280); `apl⦇ +/ ⍳ 5 ⦈` = `15.0`. `AplStrand` is right-recursive over `LiteralExpr` and backtracks at the first glyph. Each glyph reduces to a `String` for two dispatchers in the using component (legal by R-270, needed by 275). The seed of rows 179-265, at scale in the reproducer and `AplCore.fss`. Probes `explorations/apl-probes/e30_*`, in the parent of 7c3218956. full text: history, R-282 |
+
+### Row 285
+
+rewritten
+
+| 285 | a **typed lambda written whole inside one template** works and dispatches: hygiene renames the binder and its references together, and the lambda selects an arrow-typed overload as a hand-written one does; a template-written free identifier naming a typed host function does the same | POSITIVE-VERIFIED | — | `Specification/basic/overloading.tex`, "Applicability to Named Functional Calls" | none | apl rung 4b | `fn (w: Matrix): Matrix => (a) transpose(w)`, passed as an argument, selects an arrow-typed overload of `rows` (a scalar result type the `Vec -> RR64` member, a vector result type the `Vec -> Vec` member); the free identifier resolves at the use site. The negative control holds: a binder in one template and its reference in another is `Y01Syn.fsi:1:2: Variable w is not defined.` Sharpens R-204, R-171 and R-270 into one rule: a function crosses a rule boundary only as a name or as a lambda the rule writes whole. The first template in this lineage carrying a full `[\ \]` type parses. Probes `explorations/apl/probes-4b/y02_lambda.fss` to `y04_split.fss`, gone. full text: history, R-285 |
+
+### Row 289
+
+rewritten
+
+| 289 | with that api graph supplied by probe-only shims, a user grammar compiles to bytecode and runs: Rats! generates a template parser under `fortress compile`, and `fortress run` executes the using program's class | POSITIVE-VERIFIED | — | silent | none | grammar-compile probe | `twicep⦇ 21 ⦈` → `42`, `twicep⦇ 1 + 2 ⦈` → `6`, `rc=0`, through PARSE → GRAMMAR → DISAMBIGUATE → PRETYPECHECKDESUGAR → INTEGERLITERALFOLDING → TYPECHECK → DESUGAR → OVERLOADREWRITE → CODEGEN; the class is 1,121 bytes. The shims `shim/FortressLibrary.fsi` and `shim/List.fsi` shadow `Library/` because `.` comes first on `fortress.source.path`; they are a measuring instrument, near-empty, not a proposal. R-288 is why they are needed; R-290 and R-291 are what still fails behind them, and the template must write its own parentheses (R-290). Probes `explorations/perf-probes/grammar-compile/shim/TwiceP.fsi` and `a02p_twice.fss`, in the parent of fc89ee7a5. full text: history, R-289 |
+
+### Row 295
+
+rewritten
+
+| 295 | one declaration generic in the element type by its bound serves every element type and rank: `opr +[\T extends Number, I\](a: Array[\T,I\], s: T)` and likewise `⊙` serve `RR64` and `ZZ32` arrays at rank 1, 2 and 3 | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/basic/overloading.tex:170-175`, "Applicability to Named Functional Calls" | none | run-c4 vocabulary | siblings: R-161, R-172. Measured beside the library's then `opr +(x: Array[\ZZ32,ZZ32\], y: ZZ32)`; `RR64` in C4's 13 operators (`FlatArrays2.fss`) was a habit. Two findings changed with the flat tower, `d846e3644` (climb batch 6, rung F): the negative half is fixed, `RR64` now extending `AdditiveGroup[\RR64\]` and so meeting the bound `T extends AdditiveGroup[\T\]`, which gave `Failed to find any matching overload`; and an integer no longer goes into an `RR64` array's slot (`a + i` with `i: ZZ32` is refused, R-388), where a float literal does. Probes `explorations/run-c4/probes/vocabulary/v04_elemgeneric.fss`, `v04b_groupbound.fss`, in the parent of `11bf69c39`; full text: history, R-295 |
+
+### Row 296
+
+rewritten
+
+| 296 | a single user generic declaration of an operator beside the library's generic declaration of it is accepted and dispatches by specificity: `opr juxtaposition[\I\](x: Array[\RR64,I\], y: Array[\RR64,I\])` leaves `m m` the library's `Matrix` product and gives `t t` the user's | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/basic/overloading.tex:170-175`, "Applicability to Named Functional Calls" | none | run-c4 vocabulary | siblings: R-341. Likewise `opr DOT[\T extends Number\](a: Array[\T,ZZ32\], b: Array[\T,ZZ32\])` beside the library's `Vector` `DOT` serves the library's `Row` view and leaves a `Vector`'s `DOT` correct; both on a cold cache. Why C4's batched product needs none of its six `nat`s. It passes because walk does not check a single user declaration against an imported one; two user declarations of one operator beside the library's are refused on a cold cache, ground ones too (R-341). Probes `explorations/run-c4/probes/vocabulary/v08_genericjuxt.fss`, `v12b_dot_generic.fss`, `v12_dot_array.fss` (non-generic), in the parent of `11bf69c39`; full text: history, R-296 |
+
+### Row 298
+
+rewritten
+
+| 298 | the library's own row view costs five times a six-line user view on a row lift under walk: `m[i,:]` takes 162 ms against 32 ms for a user `RowView` extending `Array1[\RR64,0,c\]`, same function, 64 × 16, and 25 ms with the view extending `Vector` and the library's `DOT` | POSITIVE-VERIFIED | design limit (library) | silent | none | run-c4 vocabulary | `m[i,:]` is a `Row` over a range subarray built by `narrowToRange`, four `reflect`s and two objects, read via two indirections (`Library/FortressLibrary.fss:2330-2337`, `:2363` at `b176a4b79`). User view: `object RowView[\nat r, nat c\](base: Matrix[\RR64,r,c\], i: ZZ32)`. Whole lift family: 3-5× (`Time2.libview.out` against `Time2.out`). The library row also loses the algebra (R-54, R-226), but with a user `opr DOT` over `Array[\RR64,ZZ32\]` (R-296) it suffices for the model's vector functions (`v06_librow.fss`, `v12_dot_array.fss`): the choice is cost, not capability. Probe `explorations/run-c4/probes/vocabulary/v20_rowcost.fss`, in the parent of `11bf69c39`; full text: history, R-298 |
+
+### Row 299
+
+rewritten
+
+| 299 | a diagonal as a `Matrix` view makes `diag(v) m` the library's product, same numbers at 13-54× the cost of a row-scaling `opr juxtaposition(Diag, Matrix)`: 94 against 7 ms at n = 16, 1379-1499 against 22-26 ms at n = 64 (a 27-column right factor) | POSITIVE-VERIFIED | design limit (library) | silent | none | run-c4 vocabulary | `mul` walks n × n × c (`Library/FortressLibrary.fss:2506-2547` at `b176a4b79`) and a diagonal view hides n × n of them (R-154); about 5 % of a batch-4 step. Workaround, the library's pattern: override `mul` on `Diag` (`object Diag[\nat s\](d: Vector[\RR64,s\]) extends Matrix[\RR64,s,s\]` in `explorations/run-c4/src/FlatArrays.fss`, `explorations/apl/mg/FlatArrays2.fss`), since `juxtaposition` and `DOT` forward to it (`:2627-2633` at `405a31b0e`); it costs what the operator did, 14 against 13 ms at n = 16, 52-55 against 52-53 at n = 64 (`explorations/run-c4/probes/vocabulary/diag-override.md`). Probe `v07_diag_matrix.fss` there, in the parent of `11bf69c39`; full text: history, R-299 |
+
+### Row 300
+
+rewritten
+
+| 300 | **a library scalar function is a value that `map` takes**: `v.map[\RR64\](exp)`, `v.map[\RR64\](log)` and `m.map[\RR64\](exp)` apply the library's functional methods `exp(self)`, `log(self)` elementwise | POSITIVE-VERIFIED | — | `basic/functions.tex`, "Functions" (functional methods are functions); `basic/expressions/function.tex`, "Function Expressions" | none | run-c4 vocabulary | New here: the functional method as a value; the contrast is R-156, the `nat`-generic function that is *not* one. `explorations/run-c4/probes/vocabulary/FlatArrays2.fss`, in the parent of `11bf69c39`, uses `exp`, `log`. The run's untyped lambdas passed to `fill` are R-131's and R-176's finding, and `fill` now takes a value, not a function (`Library/FortressLibrary.fsi:1593`, at 6e77e1658). Output: `(2) v.map[\RR64\](exp) = [0#3][ 2.718281828459045 7.38905609893065 20.085536923187668 ]`. Probe `explorations/run-c4/probes/vocabulary/v09_mapfn.fss`, in the parent of `11bf69c39`. full text: history, R-300 |
+
+### Row 301
+
+rewritten
+
+| 301 | a dotted method call may follow a call where a postfix operator may not: `onehot(ks, 5).t() dx` runs, where `onehot(ks, 5)^T dx` is R-144's static error; in parentheses the call takes the operator, `(onehot(ks, 5))^T dx` | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/basic/operators/juxtameaning.tex:156-162`, "Juxtaposition" | none | run-c4 vocabulary | The rule names non-expression elements, and a dotted call is a `Primary`. A workaround of R-144 beside binding first, a `transpose` function and parentheses around the call (`ProjectFortress/tests/SuperscriptAfterParenthesisedCall.fss`): none is needed when the library has the method. The output's two lines are identical to the `transpose` spelling. Probe `explorations/run-c4/probes/vocabulary/v17_calldot.fss`, in the parent of `11bf69c39`. full text: history, R-301 |
+
+### Row 306
+
+rewritten
+
+| 306 | over the runtime's own box shape in Java, boxing costs 6.3× (a 4192-element dot product), 6.5× (a 16×16 matrix product) and 2.6× (the `rmsn` row lift) against primitive `double[]`, and the generic array object adds only 9 %, 1.6 % and 4.8 % on top | POSITIVE-VERIFIED | implementation gap (runtime) | silent | none | ours (kernels probe) | The generic array object is `Object[]` behind an interface with a `checkcast` per read, as `array[\RR64\](n)` is. In the scalar loop the boxes cost 1.7×: there they are scalar-replaced, in an array they escape; so the performance roadmap's A1/A2 hold for array-shaped code, not scalar code (R-302, R-303). Probes `explorations/perf-probes/kernels/java/`, in the parent of `fc89ee7a5`; full text: history, R-306 |
+
+### Row 31
+
+rewritten
+
+| 31 | a **functional method** crosses the component boundary: `SUM` over a user `W` whose `opr +(self, other: W)` is declared inside the object gives `W(6.0)` | POSITIVE-VERIFIED | — | `Specification/basic/traits.tex`, "Method Declarations" | none | ours (the merge) | `SUM over W (method opr +) = W(6.0)`; the same `+` declared top-level fails (R-30). This is why the library's own `AdditiveGroup` defaults work for user types. Probe `explorations/gap-ledger-probes/g09.fss`, in the parent of e879b6a44. |
+
+### Row 310
+
+rewritten
+
+| 310 | plain-Fortress library code passes the compiled path's name resolution and type rules away from `nat` static parameters: C4's `FlatArrays.fsi`, 63 api and 189 component lines with no natives, type-checks with zero errors of its own against the interpreter's prelude | POSITIVE-VERIFIED | — | silent | none | prelude probe | Every error in the run is the prelude's (R-308); `FlatArrays`' only failure is R-307's `nat` crash, from 20 of its 63 api lines and 30 of its 189 component lines, and forced past the api errors the component dies there, before DESUGAR and CODEGEN. So what stops the compiler from using the interpreter's library is the checker, R-307 first and R-308 second, not code generation (R-309). In the compiler's world the same file gives R-305's 77 errors. Probes `explorations/perf-probes/prelude/09-flatarrays-worldflip.out` and `10-flatarrays-dropapi.out`, no longer in the tree; report `explorations/perf-probes/prelude/REPORT.md`. full text: history, R-310 |
+
+### Row 33
+
+rewritten
+
+| 33 | both juxtaposition directions (`M v` and `v M`) coexist when the two carriers are unrelated object types, or are made mutually `excludes` | POSITIVE-VERIFIED | — | `advanced/overloading.tex`, "Meet Rule"; `Specification-1.0-frozen/basic/trait-parameters.tex:339`, "Where Clauses" | none | ours, blinded, review | siblings: R-99. Falsifies the claim that two instantiations of one generic trait are disjoint; the library's own `Rank1 excludes Rank2` is the shipped idiom. Probes `explorations/spec-probes/p7_excludes.fss`, `p14_genwrap.fss`, in the parent of `e879b6a44`. |
+
+### Row 34
+
+rewritten
+
+| 34 | postfix `^T` is a declarable operator and runs | POSITIVE-VERIFIED | — | `basic/operators/opr-overview.tex`, "Superscript Operators" | none | ours, review | `opr (m: Mat)^T: Mat` → `m^T = Mat(3,2)`. Astra and the blinded run both recorded transpose as a departure without finding it. Probe `explorations/gap-ledger-probes/g17.fss`, in the parent of `e879b6a44`. |
+
+### Row 36
+
+rewritten
+
+| 36 | inheriting `AdditiveGroup` / `MultiplicativeRing` gives a user type binary `-`, unary `-`, `zero`, juxtaposition as `TIMES` and `^` for free, beside the user's own scalar overloads | POSITIVE-VERIFIED | — | `Specification/advanced-lib/algebraic-constraints.tex`, "Monoids, Groups, Rings, and Fields" | none | ours | These two traits are the *whole* of what trait compliance buys today (R-37). Probes `explorations/spec-probes/p4_addgroup.fss` and `p5_ring.fss`, in the parent of e879b6a44. |
+
+### Row 38
+
+rewritten
+
+| 38 | a user `opr SQRT(V)` coexists with the library's `Number.SQRT` | POSITIVE-VERIFIED | — | silent | none | ours | `SQRT \|q\| = 2.0` and `SQRT V(9.0) = V(3.0)` in one program. Probe `explorations/spec-probes/p10_sqrt.fss`, in the parent of e879b6a44. |
+
+### Row 41
+
+rewritten
+
+| 41 | Σ is extensible by replacement: `import FortressLibrary.{...} except { opr BIG + }` plus a reduction object and two `opr SUM` declarations | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/basic/components/source-code.tex:69-71`, "Components"; `Specification-1.0-frozen/basic/expressions/reductions.tex:27`, "Summations and Other Reduction Expressions" | none | ours, astra, blinded | 12/12 cases pass, numeric `SUM` in the same component included. Probe `explorations/sum-probes/p15_full_sum.fss`, in the parent of `e879b6a44`; full text: history, R-41 |
+
+### Row 43
+
+rewritten
+
+| 43 | extension by addition works for `BIG MAX`: one trait declaration (`extends StandardMax[\V\]` and `opr MAX`) opens the library's own big operator to a user type | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/basic/expressions/reductions.tex:27`, "Summations and Other Reduction Expressions" | none | review | `BIG MAX over a user type = V(9.0)`. The asymmetry with Σ is entirely the nullary-registration protocol (R-39, R-40). Probe `explorations/gap-ledger-probes/g12.fss`, in the parent of `e879b6a44`. |
+
+### Row 46
+
+rewritten
+
+| 46 | a user `CommutativeMonoidReduction[\T\]` driven by `__generate`, or wrapped in a user `opr BIG OPLUS`, gives parallel-safe accumulation over any type | POSITIVE-VERIFIED | — | `advanced/parallelism-locality/defining-generators.tex`, "Use and Definition of Generators" | none | ours | Identical results at 1 and 4 threads, three runs each. Probe `explorations/matrix-ad-probes/p11.fss`, in the parent of `e879b6a44`. |
+
+### Row 47
+
+rewritten
+
+| 47 | a user carrier gains the whole generator protocol (`\|x\|`, `x[i]`, `x[r]`, `u <- x`, comprehensions, `BIG op[u <- x]`) from `ZeroIndexed` + `DelegatedIndexed` in about six lines | POSITIVE-VERIFIED | — | `advanced/parallelism-locality/defining-generators.tex`, "Use and Definition of Generators" | none | ours, blinded | Caveat (R-100): the mix-in also brings an abstract `opr[r: Range[\ZZ32\]]`, which is selected over a user `opr[Generator[\ZZ32\]]` for a range argument and then fails. Probe `explorations/spec-probes/p14_genwrap.fss`, in the parent of `e879b6a44`; full text: history, R-47 |
+
+### Row 48
+
+rewritten
+
+| 48 | multi-generator, multi-level comprehensions preserve natural order | POSITIVE-VERIFIED | — | `basic/expressions/comprehensions.tex`, "Comprehensions"; `advanced/parallelism-locality/defining-generators.tex`, "Use and Definition of Generators" | none | ours | `flat = <\|1, 2, 3, 4, 5, 6\|>` from a 3-level nesting. Probe `explorations/spec-probes/p17_nested.fss`, in the parent of `e879b6a44`. |
+
+### Row 55
+
+rewritten
+
+| 55 | a ~6-line user object extending `Vector[\RR64,k\]` keeps both the zero-copy view and the vector algebra, legally, since `Vector` has no `comprises` clause | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/basic/traits.tex:231-235`, "Trait Declarations" | none | ours | Output: `VecView IS an AnyVector`; `s DOT s = 126.0`; writes reach the base. The claim holds under the 2012 reading of `comprises` (`Specification/basic/traits.tex`, "Trait Declarations"): a trait with no clause still admits any extender. Probe `explorations/matrix-ad-probes/p13.fss`, in the parent of `e879b6a44`. full text: history, R-55 |
+
+### Row 57
+
+rewritten
+
+| 57 | runtime-sized shapes need no `nat` gymnastics: `array[\T\](n)` / `array[\T\](n,m)` yield objects that dispatch as `Vector`/`Matrix` | POSITIVE-VERIFIED | — | `Specification/basic/trait-parameters.tex`, "Nat and Int Parameters" | none | ours | Cost: the static type is `Array[\RR64,ZZ32\]` and must be spelled out everywhere, because `type` aliases are unimplemented (R-18). Second probe: `explorations/libvector-probes/p22_runtime_sized.fss`. Probe `explorations/matrix-ad-probes/p07.fss`, in the parent of `e879b6a44`. |
+
+### Row 60
+
+rewritten
+
+| 60 | reduction expressions and `__generate` are parallel-safe at `FORTRESS_THREADS=4` | POSITIVE-VERIFIED | — | `Specification/basic/evaluation/reduction.tex`, "Reduction Variables" | none | ours | The probe's rows (b) `__generate` with a user `CommutativeMonoidReduction`, (c) a user `BIG OPLUS` and (d) an accumulator updated inside `atomic` came out identical across three runs at four threads. Probe `explorations/matrix-ad-probes/p11.fss`, in the parent of `e879b6a44`. |
+
+### Row 61
+
+rewritten
+
+| 61 | `spawn` and `.val()` work under walk | POSITIVE-VERIFIED | — | `Specification/basic/expressions/spawn.tex`, "Spawn Expressions" | none | ours | Run under walk, `t = spawn do 40 + 2 end` then `t.val()` prints `p32 42`. Compiled, the same probe fails (R-82). Probe `explorations/compiler-probes/p32.fss`, in the parent of `c69cb2064`. |
+
+### Row 64
+
+rewritten
+
+| 64 | Fortify typesets the postfix declaration `opr (m: Mat)^T` correctly, as `(m: Mat)^{T}` | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/basic/operators/opr-overview.tex:87-91`, "Superscript Operators" | none | ours | Probe `explorations/gap-ledger-probes/g14.fss`, output `g14.tex`, in the parent of `e879b6a44`. |
+
+### Row 65
+
+rewritten
+
+| 65 | Fortify typesets `SUM[m <- g] body` as `\sum\limits_{m \leftarrow g}` | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/basic/lexical-structure.tex:1466-1476`, "Rendering of Fortress Programs" | none | ours, astra, blinded | This is why R-5 (no Unicode `∑`) does not affect the rendered result. Probe `explorations/gap-ledger-probes/g14.fss`, output `g14.tex`, in the parent of `e879b6a44`. |
+
+### Row 70
+
+rewritten
+
+| 70 | the compiled path works end to end for what `CompilerLibrary` covers, including implicit tuple parallelism and `atomic` | POSITIVE-VERIFIED | — | `Specification/basic/expressions/atomic.tex`, "Atomic Expressions" | none | ours | `p12 200.0`, `p13 10.0`, from probes `explorations/compiler-probes/p12.fss` and `p13.fss` (each a `var acc` declared inside a function), in the parent of c69cb2064. `atomic` on a variable declared at a component's top level is correct too since repair batch R1 (`42d51c47`, test `AtomicTopLevelVar`), in a function body or a loop body. Not covered: as the trailing expression of a `do … also` arm the class does not verify (R-322), and a Fortress exception thrown out of an `atomic` block leaves the block's writes visible (R-324). full text: history, R-70 |
+
+### Row 93
+
+rewritten
+
+| 93 | a prime-marked identifier (`X'`) is a legal name | POSITIVE-VERIFIED | — | `basic/lexical-structure.tex`, "Characters" (identifier characters include prime characters and apostrophe); `appendices/rendering.tex`, "Rendering of Fortress Identifiers" (renders them as primes) | none | run-b2 | `X' = 4.0` alongside `d_k = 4`, `epsilon_adam = 1.0E-8`, `lr_t = 0.01`, `SQRT d_k = 2.0`. The mathematical register for "the updated value of X"; contrast R-15, where `W_1` is not a name at all. Probe `explorations/run-b2/probes/p_names.fss`, in the parent of `22ea0cd90`. |
+
+### Row 99
+
+rewritten
+
+| 99 | the Meet Rule accepts the library's `Vector[\RR64,n\]` beside `Matrix[\RR64,n,p\]`, with `nat` parameters, through `Rank1 excludes Rank2`: `x^T` and `M^T` both dispatch, on runtime-sized arrays, from one pair of declarations | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/advanced/overloading.tex:258-262`, "Meet Rule"; `Specification-1.0-frozen/basic/trait-parameters.tex:339`, "Where Clauses" | none | run-b | siblings: R-33, R-214. The `nat` parameters are written after the operator. Extends R-33 from user objects to the library's own generics. Probe `explorations/run-b/probes/worker/w01_transpose.fss`, in the parent of `ed6dafb52`; full text: history, R-99 |
+
+### Row 1190
+
+rewritten
+
+| 1190 | the note at the head of `basic/traits.tex` ("Traits") says that value traits are not yet supported, which is stale for this tree: value traits work and the trait rule is enforced (R-115) | NEGATIVE-VERIFIED | implementation gap (specification) | `basic/traits.tex`, "Traits"; `basic/traits.tex`, "Value Traits" | none | run-b2 | siblings: R-115. The note is `Specification/basic/traits.tex:15-16`, at `153887360`. The evidence is R-115's: the good case runs (`a.area + b.area = 18.0`, `Sq(3.0) SEQV Sq(3.0) = true`), and `object Bad(s: RR64) extends Shape` gives `Bad: non-value subtype of value type Shape`. Probes `explorations/run-b2/probes/g1a_valtrait.fss`, `g1a_valtrait_bad.fss`, in the parent of `22ea0cd90`. |
+
+### Row 613
+
+rewritten
+
+| 613 | under walk, a lone type parameter whose bound mentions another static parameter takes the arguments' narrowest named common supertype: `loneS`/`loneT[\S, T extends S\](a: T, b: T, s: S)` give `Fruit` for `S` and `T` over `Apple, Pear, Pear`, and `Any` for both over `Apple, Cherry, Apple` | POSITIVE-VERIFIED | — | `basic/inference.tex`, "The Static Arguments of a Call" | `ProjectFortress/tests/InferLoneBoundMentionsParamWalk.fss` | climb batch 9 rung W's second skeptic; batch 10 rung W | The test pins today's behaviour (D5's reach). The chapter does not say whether a call's type parameters are solved jointly: its items give `S` the type of `s` alone, `Pear`, and then `T` has no instance over `Apple`. Walk takes the checker's instances once it has its static types, after the switch-over. full text: history, R-613 |
+
+### Row 615
+
+rewritten
+
+| 615 | walk refuses at load an object that extends both a trait and that trait's supertrait, where the trait's `override` declaration overrides the supertrait's functional method | POSITIVE-VERIFIED | — | `Specification/basic/traits.tex`, "Method Declarations" | `ProjectFortress/tests/FunctionalMethodOverrideOtherPathWalk.fss` | climb batch 10 rung W's skeptic | The test pins today's behaviour. `trait S` declaring `tag(self, x: ZZ32)`, `trait W extends S` declaring `override tag(self, x: Number)` and `object Dio extends { W, S }`: walk refuses 'Invalid overloading of tag in Dio', and the compiled checker refuses it at `W` and `Dio`. Walk counts as not inherited only what the type's own `override` declarations override (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java:1211-1233`). The section's "overridden" names no owner; both paths' refusal is kept, a worker's choice (`explorations/reviews/open-markers-sweep-2026-12-08.md`, "Minor"). full text: history, R-615 |
+
+### Row 40
+
+rewritten
+
+| 40 | a big-operator name admits exactly one nullary declaration per program, so Σ is not extensible by addition: a user `opr SUM()` beside the library's is refused | NEGATIVE-VERIFIED | design limit (walk) | `Specification-1.0-frozen/basic/overloading.tex:99-105`, "Principles of Overloading" | none | ours, astra, blinded | Two nullary declarations have the same empty value parameter list, and static parameters must agree and do not decide overloading, so walk refuses the pair: `fails because their parameter lists have the same types`. A consequence of R-39's nullary protocol; two more: `BIG CUP` from `Set` and `Map` cannot coexist in one component (R-101), and a user big operator must be written in the library's two-declaration form (R-137). Probe `explorations/spec-probes/p6_sum.fss`, in the parent of `e879b6a44`. |
