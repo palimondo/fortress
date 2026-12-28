@@ -2,7 +2,8 @@
 """What the scripts have on a row, in one piece, for the judge: packet.py N ...      packet.py --table > rows.tsv: a line for each row
 
 Reads evidence/rows-evidence.jsonl.gz (evidence.py) and evidence/old-run.jsonl.gz (run_on_old.py). `sort` is run_on_old.py's word, and
-`quoted` where the team's code gives words that the row itself quotes: the gap then most likely stood in the team's code.
+`quoted` where the team's code gives words that the row itself quotes: the gap then most likely stood in the team's code. It is `named`
+where these words are only the name of an exception, such as ClassCastException, which another fault can raise as well.
 """
 import gzip, json, os, re, sys
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/evidence/'
@@ -18,7 +19,9 @@ def said(o): return [l for k in ('walk', 'compile', 'run') if k in o for l in o[
 def sort(e, o):
     if o['sort'] != 'fails': return o['sort'], None
     out = flat(' '.join(said(o))); hit = [q for q in quotes(e['line']) if len(flat(q)) >= 10 and flat(q)[:45] in out]
-    return ('quoted', hit[0]) if hit else ('fails', None)
+    if not hit: return 'fails', None
+    words = [q for q in hit if not re.fullmatch(r'\w+(?:Error|Exception|Overflow)', q)]
+    return ('quoted', words[0]) if words else ('named', hit[0])
 def blame(e):
     g = [s for s in e['source'] if s.get('by')]; names = {k for s in g for k in s['by']}
     return '-' if not g else names.pop() if len(names) == 1 else 'both'

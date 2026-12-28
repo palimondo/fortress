@@ -53,3 +53,11 @@ batch 44   2026-12-24  opened  19  fixed  18  open 616  other 11, probe 4, worke
 batch 44b  2026-12-24  opened  43  fixed  41  open 618  worker 27, skeptic 11, gate 3, review 2
 batch 45   2026-12-25  opened  50  fixed  46  open 622  worker 25, skeptic 21, other 2, review 1, probe 1
 batch 46   2026-12-26  opened  55  fixed  60  open 618  worker 18, skeptic 17, probe 12, review 4, gate 3, other 1
+
+Against the work done, in six stretches of landings (rung lines: Java, Scala and Fortress, added and deleted, no tests; a moved line counts twice)
+batches  11 to 20   rungs  39 (patched 12)  lines   8257  opened 145  fixed 192  a rung  3.7  a 1,000 lines  17.6  by a split   0  found and fixed in one landing   7  a rung by workers 1.7, skeptics 1.2; by probes 21, reviews 4
+batches  21 to 28   rungs  49 (patched 32)  lines   6863  opened 136  fixed  82  a rung  2.8  a 1,000 lines  19.8  by a split   0  found and fixed in one landing  22  a rung by workers 1.0, skeptics 0.6; by probes 17, reviews 24
+batches  29 to 34b  rungs  43 (patched  8)  lines  13542  opened 155  fixed 107  a rung  3.6  a 1,000 lines  11.4  by a split   0  found and fixed in one landing  14  a rung by workers 2.0, skeptics 0.7; by probes 6, reviews 18
+batches  35 to 39   rungs  39 (patched  1)  lines   4887  opened 231  fixed 165  a rung  5.9  a 1,000 lines  47.3  by a split  48  found and fixed in one landing   7  a rung by workers 1.8, skeptics 1.5; by probes 32, reviews 38
+batches 39b to 42d  rungs  70 (patched 14)  lines  18876  opened 297  fixed 229  a rung  4.2  a 1,000 lines  15.7  by a split   0  found and fixed in one landing  38  a rung by workers 1.5, skeptics 0.9; by probes 39, reviews 48
+batches  43 to 46   rungs  41 (patched 27)  lines  37911  opened 188  fixed 180  a rung  4.6  a 1,000 lines   5.0  by a split   0  found and fixed in one landing  23  a rung by workers 2.0, skeptics 1.2; by probes 28, reviews 9
