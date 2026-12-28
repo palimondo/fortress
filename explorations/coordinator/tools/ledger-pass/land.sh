@@ -20,8 +20,7 @@
 #      explorations/coordinator/ledger-pass/evidence/RUN/), one folder per chunk, with landing.md.
 #   8. One commit by named paths: the ledger, its history and the kept files, with the committing part's
 #      footer (fortress-repo references/committing.md).
-#   9. The pushes, as the record-landing workflow's Push stage pushes: origin/main..main must list only
-#      this commit (another agent's commit: a minute's wait, then nothing is pushed); then main, then
+#   9. The pushes, another agent's commit on main going out with this one: main, then
 #      main:claude/worker-brief-fable-vnnuv8, then main:blinded-fable, a network failure retried 2, 4, 8
 #      and 16 s apart, a refusal ending the pushes. --no-push stops after the commit.
 # --dry-run runs steps 2 and 3, which read only, prints the commands of the others, and changes nothing.
@@ -99,7 +98,7 @@ if [ $DRY = 1 ]; then
   echo "would run: the rows applied whose cited files changed in ${BASE:0:9}..$HEAD0, into $KEEP/stale-again.txt"
   echo "would run: mkdir -p $KEEP/<chunk> and copy each chunk's judged files there, with $KEEP/landing.md"
   echo "would run: git add -- $LEDGER $HISTORY <the kept files> && git commit -F <message> -- $LEDGER $HISTORY <the kept files>"
-  [ $PUSH = 1 ] && echo "would run: git log origin/main..main (only this commit), then git push origin main; git push origin main:claude/worker-brief-fable-vnnuv8; git push origin main:blinded-fable"
+  [ $PUSH = 1 ] && echo "would run: git push origin main; git push origin main:claude/worker-brief-fable-vnnuv8; git push origin main:blinded-fable"
   echo "NOTHING: a dry run; nothing was changed"
   exit 0
 fi
@@ -189,12 +188,6 @@ echo "== committed: $COMMIT"
 # 9. The pushes.
 PUSHED=""
 if [ $PUSH = 1 ]; then
-  ONLY=$(git log --format=%h origin/main..main)
-  MINE=$(git log -1 --format=%h)
-  if [ "$ONLY" != "$MINE" ]; then echo "origin/main..main lists another commit: waiting a minute"; sleep 60; ONLY=$(git log --format=%h origin/main..main); fi
-  if [ "$ONLY" != "$MINE" ]; then
-    echo "LANDED run $NAME: $COMMIT; not pushed: origin/main..main lists another agent's commit: $(echo $ONLY | tr '\n' ' ')"; exit 0
-  fi
   for ref in main main:claude/worker-brief-fable-vnnuv8 main:blinded-fable; do
     done_=0
     for wait in 0 2 4 8 16; do

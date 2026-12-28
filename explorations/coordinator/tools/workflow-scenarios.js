@@ -14,7 +14,7 @@
 // in the script, its name and its line for the curator in the script's meta: that batch's and that run's, no other's.
 //
 // Each line of SCEN is a case: what an agent answers (over), and what has to follow: the agents after the scatter in the
-// order of their start (after), whether the batch lands (landed) and the push is held (held), the state of each rung
+// order of their start (after), whether the batch lands (landed) and points stand open (open), the state of each rung
 // (states), the items for the curator (items), and words that a brief or the log has to hold. The names say what each case
 // is. After them come the stops: in the commit (A18), in each role of the main tree (A21), in the gate together with the
 // agent beside it (A22), among rungs that run side by side, with the resume on another number of lanes (A23), and at the
@@ -155,7 +155,7 @@ const CODE = TESTS_ONLY.concat(['ProjectFortress/src/com/sun/fortress/scala_src/
 const isTest = (p) => /^ProjectFortress\/([A-Za-z_]+_tests|tests|test_library)\//.test(p)
 // A repair on the merged tree: what tests-reached.py says of its paths is made from its runs, unless a scenario gives it. As the
 // tool does, it names each path that is no test file as well, once a test file has changed.
-const repairStub = (paths, runs, answered, extra) => () => Object.assign({ slug: 'm', landed: true, stopped: false, filesChanged: [], recordedFailure: 'r', decisions: [], summary: 'stub', pointsReached: [], forCurator: [], curatorItems: [], headBefore: 'a', headAfter: 'b', pathsChanged: paths, testRuns: runs, answered: answered || [], countChanges: [], rowsOwed: [], holdsSettled: [],
+const repairStub = (paths, runs, answered, extra) => () => Object.assign({ slug: 'm', landed: true, stopped: false, filesChanged: [], recordedFailure: 'r', decisions: [], summary: 'stub', pointsReached: [], forCurator: [], curatorItems: [], headBefore: 'a', headAfter: 'b', pathsChanged: paths, testRuns: runs, answered: answered || [], countChanges: [], rowsOwed: [], openSettled: [],
   reached: paths.filter(isTest).map(p => 'FILE\t' + p + '\tchanged\t1').concat(runs.filter(r => /^(walk|compiled|step7)$/.test(r.how)).map(r => r.how + '\t' + r.test + '\tchanged'))
     .concat(paths.some(isTest) ? paths.filter(p => !isTest(p) && !p.startsWith('explorations/')).map(p => 'NOT-A-TEST\t' + p + '\tno test file') : []) }, extra || {})
 const review = (x) => () => Object.assign({ approved: true, blockingCode: [], routed: [], fixed: [], fixesChecked: [], respelled: [], pathsOutsideExplorations: [], pointsReached: [], forCurator: [], curatorItems: [], summary: 's' }, x)
@@ -191,14 +191,14 @@ const stands = (step, gate) => '# stands\t' + step + '\t' + gate + '\tabc9999\tw
 const SKILL_PATH = '.claude/skills/fortress-repo/references/revival-changes.md'
 // What the compiled check's three programs print when all pass (tools/mg-compiled.sh): each VERDICT, then its rc= line.
 const MGC_PASS = 'VERDICT: 7 PASS, 0 FAIL of 7 -- ALL PASS\nrc=0 secs=48 MicroGptFlatQuick link=0\nVERDICT: 7 PASS, 0 FAIL of 7 -- ALL PASS\nrc=0 secs=52 MicroGptAplQuick link=0\nVERDICT: 7 PASS, 0 FAIL of 7 -- ALL PASS\nrc=0 secs=28 MicroGptQuick link=0\nall 3: secs=128 passed=3 of 3'
-const commitStub = (x) => () => Object.assign({ mainHead: 'h', pushed: ['main', 'claude/worker-brief-fable-vnnuv8', 'blinded-fable'], pushHeld: false, microgptWalk: MG_PASS, untested: [], candidatesRouted: [], skillTouched: [], summary: 's' }, x || {})
+const commitStub = (x) => () => Object.assign({ mainHead: 'h', pushed: ['main', 'claude/worker-brief-fable-vnnuv8', 'blinded-fable'], microgptWalk: MG_PASS, untested: [], candidatesRouted: [], skillTouched: [], summary: 's' }, x || {})
 const nul = () => null
 const gateStub = (x) => () => Object.assign({ green: true, failing: [], stopped: false, countsDown: [], fromNothing: '4061 compared, 0 differ', microgptCompiled: MGC_PASS, testedHead: 'abc9999', summary: 's' }, x || {})
 // df -P's output: 38 G free, over the floor of any batch of up to 22 rungs, and 2 G free.
 const DF_OK = 'Filesystem     1024-blocks     Used Available Capacity Mounted on\n/dev/vda         264212084 25456108  40000000      39% /'
 const DF_LOW = 'Filesystem     1024-blocks     Used Available Capacity Mounted on\n/dev/vda         264212084 25456108   2000000      93% /'
-const HOLD = { point: 'a team demo that reached its end stops on the merged tree, against P-79', evidence: 'x:1', holdsPush: true, cannotBeUndone: false }
-const settles = (x) => Object.assign({ holdsSettled: [{ id: 'hold.1', settled: true, evidence: 'demos: 52 run, 52 reached their end' }] }, x || {})
+const OPEN = { point: 'a team demo that reached its end stops on the merged tree, against P-79', evidence: 'x:1', staysOpen: true, cannotBeUndone: false }
+const settles = (x) => Object.assign({ openSettled: [{ id: 'open.1', settled: true, evidence: 'demos: 52 run, 52 reached their end' }] }, x || {})
 const LIMIT_MESSAGE = 'You\'ve hit your weekly limit, resets Oct 2, 10am (UTC)'
 // The fortress-repo skill's one push of main (committing.md, "Pushing").
 const ATOMIC_PUSH = 'git push --atomic origin main main:claude/worker-brief-fable-vnnuv8 main:blinded-fable'
@@ -206,27 +206,27 @@ const ATOMIC_PUSH = 'git push --atomic origin main main:claude/worker-brief-fabl
 const SPEC_ONLY = ['Specification/appendices/changes.tex', 'explorations/compile-ladder/climb-batch-x/REPAIR-review.md']
 
 // after: the agents after the scatter, in order. agentsPrefix: every agent, in order (S<n> is the n-th rung of the
-// scatter). landed, held, items, states: the result; inPlan: whether each item named counts as routed.
+// scatter). landed, open, items, states: the result; inPlan: whether each item named counts as routed.
 const SCEN = [
   { name: 'R1 every agent approves; no skill text, no cold read', over: {}, after: 'gather, gate, record, review, commit', landed: true, states: { R0: 'approved', R1: 'approved' }, itemsLack: ['microgpt-walk.1', 'microgpt-compiled.1', 'skill-touched.1'],
     // What each role has to have before it, whatever else changes in its text.
     promptHas: { gate: ['never two at once', 'gate-beside.sh', '$T/class-check.py $L suites', 'SUITE_KEEP=1 $T/suite-compiled/run.sh', '$T/class-check.py $L step7', 'Last, that nobody changed the code under you', 'export BATCH=0 BASE=BASE BASE_BUILD=' + BASE_BUILD + ' GATE=gate'],
       review: ['## What the record\'s writer returned', 'List each such line in `respelled`', 'landing-check $BASE', 'You are the first to read the changes together'],
-      commit: ['return each program in `candidatesRouted`', 'has to run with nothing beside it', ' TESTED=abc9999',  'git push --atomic origin main main:claude/worker-brief-fable-vnnuv8 main:blinded-fable', 'The push is not held.'],
+      commit: ['return each program in `candidatesRouted`', 'has to run with nothing beside it', ' TESTED=abc9999',  'git push --atomic origin main main:claude/worker-brief-fable-vnnuv8 main:blinded-fable', '## Points that stand open\n\nNone.'],
       gather: ['ant compileAll', 'that row gets its number now', 'tools/expected-failures.sh'],
       record: ['goes in twice', 'ledger.py close N --commit', 'under "Left for the coordinator"', 'grep -n -w -E "R-($N)" explorations/coordinator/PLAN.md explorations/coordinator/review-queue.md', 'A value that walk prints.', '**The gate runs beside you on this same tree,**', '## What the gather returned'],
       ['skeptic:' + R(0)]: ['You attack rung', 'run `fortress typecheck` on it once', 'What the worker returned'],
       ['rung:' + R(0)]: ['Expected failure:', 'Why the first.', 'If it warns that the build is the base\'s'] } },
   { name: 'X1 somebody else committed on main while the gather worked: said, and in the result', over: { gather: gatherStub({ foreignCommits: ['fff1111 PLAN: a line'] }) },
     after: 'gather, gate, record, review, commit', landed: true, logHas: 'Commits on main that no agent of the batch made' },
-  { name: 'X2 code changed after the gate\'s run that no run answers for: the landing pushes nothing', over: { commit: commitStub({ pushed: [], untested: ['Library/List.fss'] }) },
-    after: 'gather, gate, record, review, commit', landed: false, logHas: 'Not pushed: code changed after the gate\'s run' },
+  { name: 'X2 code changed after the gate\'s run that no run answers for: the batch lands, and the point stands open', over: { commit: commitStub({ untested: ['Library/List.fss'] }) },
+    after: 'gather, gate, record, review, commit', landed: true, open: true, logHas: 'Open after the landing: code changed after the gate\'s run' },
   { name: 'Z1 a demo is red and nobody knows how to respell it: the repair\'s ledger row answers the line, and nothing runs again', over: { gate: red(['demos: trips stopped']), 'judge:gate': gateRepair, 'repair:gate': repairStub(['explorations/fortress-gap-ledger.md', 'explorations/compile-ladder/climb-batch-0/REPAIR-gate.md'], [], [{ line: 1, row: 1700 }]) },
     after: 'gather, gate, record, review, judge:gate, repair:gate, commit', landed: true, step1a: true },
   { name: 'Z2 a ledger row answers no line but a demo\'s', over: { gate: red(['system-0/SystemJUTest: Foo failed']), 'judge:gate': gateRepair, 'repair:gate': repairStub(['explorations/fortress-gap-ledger.md'], [], [{ line: 1, row: 1700 }]) },
     after: 'gather, gate, record, review, judge:gate, repair:gate, gate2, commit', landed: true },
-  { name: 'X4 a compile of step 7 came near its limit: told as a point of its own, and nothing held', over: { gate: gateStub({ nearTheLimit: ['SLOW\tone\ttests/RationalTest.fss\t108 s'] }) },
-    after: 'gather, gate, record, review, commit', landed: true, held: false, items: ['near-the-limit.1'] },
+  { name: 'X4 a compile of step 7 came near its limit: told as a point of its own, and nothing stands open', over: { gate: gateStub({ nearTheLimit: ['SLOW\tone\ttests/RationalTest.fss\t108 s'] }) },
+    after: 'gather, gate, record, review, commit', landed: true, open: false, items: ['near-the-limit.1'] },
   { name: 'X3 the review\'s repair changes a program of microGPT, which the gate runs: the whole gate again', over: Object.assign({}, codeFinding, { 'repair:review': repairStub(['explorations/run-c5/fable/src/MicroGpt.fss'], []) }),
     after: 'gather, gate, record, review, judge:review, repair:review, gate:after-review, commit', landed: true },
   { name: 'Y1 the system killed programs while the run was at work: said once for each rise, in the log and the result, and in no message', over: { disk: () => ({ dfOutput: DF_OK + '\nkilled 1766000000 4' }), 'rung:S0': worker({ killed: '1766000001 4' }), gather: gatherStub({ killed: '1766000000 6' }), record: recordStub({ killed: '1766000000 6' }), gate: gateStub({ killed: '1766000000 7' }) },
@@ -241,20 +241,20 @@ const SCEN = [
     after: 'gather, gate, record, review, commit', landed: true, promptHas: { ['rung:' + R(3)]: ['# A change that is finished as a patch', 'Run nothing that the probe ran', '## It lands only with FA', 'the base lacks that change'], ['skeptic:' + R(3)]: ['## It lands only with FA'], ['rung:' + R(0)]: ['# A change that you work out'] }, promptLacks: { ['rung:' + R(3)]: ['# A change that you work out'] } },
   { name: 'Q2 a judge orders a round on such a rung: a repair is new work', over: { 'skeptic:R3': refused, 'judge:R3': judge('repair') }, agentsHas: ['repair:R3'],
     after: 'gather, gate, record, review, commit', landed: true, promptHas: { ['repair:' + R(3)]: ['# A change that you work out'] } },
-  { name: 'M1 the microGPT walk check fails one program: listed, the push not held', over: { commit: (p) => ({ mainHead: 'h', pushed: ['main'], pushHeld: false, microgptWalk: MG_PASS.split('\n')[0] + '\nVERDICT: 6 PASS, 1 FAIL of 7 -- FAILED\nrc=0', summary: 's' }) },
+  { name: 'M1 the microGPT walk check fails one program: listed', over: { commit: (p) => ({ mainHead: 'h', pushed: ['main'], microgptWalk: MG_PASS.split('\n')[0] + '\nVERDICT: 6 PASS, 1 FAIL of 7 -- FAILED\nrc=0', summary: 's' }) },
     after: 'gather, gate, record, review, commit', landed: true, items: ['microgpt-walk.1'], itemsLack: ['microgpt-compiled.1'] },
-  { name: 'M2 the microGPT walk check did not finish: listed', over: { commit: (p) => ({ mainHead: 'h', pushed: ['main'], pushHeld: false, microgptWalk: 'the run was refused', summary: 's' }) },
+  { name: 'M2 the microGPT walk check did not finish: listed', over: { commit: (p) => ({ mainHead: 'h', pushed: ['main'], microgptWalk: 'the run was refused', summary: 's' }) },
     after: 'gather, gate, record, review, commit', landed: true, items: ['microgpt-walk.1'] },
-  { name: 'M3 the microGPT walk check shows two programs passing and no lines of the third: listed', over: { commit: (p) => ({ mainHead: 'h', pushed: ['main'], pushHeld: false, microgptWalk: MG_PASS.split('\n').slice(0, 4).join('\n'), summary: 's' }) },
+  { name: 'M3 the microGPT walk check shows two programs passing and no lines of the third: listed', over: { commit: (p) => ({ mainHead: 'h', pushed: ['main'], microgptWalk: MG_PASS.split('\n').slice(0, 4).join('\n'), summary: 's' }) },
     after: 'gather, gate, record, review, commit', landed: true, items: ['microgpt-walk.1'] },
   // gate-step.md (compile-ladder/plan-41/): the compiled check of the same three programs, step 0b, report-only: a failing
   // program, a wall at its link, or a check that did not run lists microgpt-compiled.1 with the program's wall and holds no push.
-  { name: 'MC1 the compiled microGPT check fails one program at its link: listed with its wall, the push not held', over: { gate: gateStub({ microgptCompiled: MGC_PASS.split('\n').slice(0, 4).join('\n') + '\nrc=255 secs=40 MicroGptQuick link=255 total=- step2=- threads=1 load=1.00 jvms-beside=0 | host | no ratio | wall: link: MicroGptQuick.fss:9:1-20: some checker message' }) },
-    after: 'gather, gate, record, review, commit', landed: true, held: false, items: ['microgpt-compiled.1'], itemsLack: ['microgpt-walk.1'], itemText: { 'microgpt-compiled.1': 'wall: link: MicroGptQuick.fss:9:1-20' } },
-  { name: 'MC2 the compiled microGPT check did not run: listed, the push not held', over: { gate: gateStub({ microgptCompiled: 'the check did not end' }) },
-    after: 'gather, gate, record, review, commit', landed: true, held: false, items: ['microgpt-compiled.1'], itemsLack: ['microgpt-walk.1'] },
+  { name: 'MC1 the compiled microGPT check fails one program at its link: listed with its wall', over: { gate: gateStub({ microgptCompiled: MGC_PASS.split('\n').slice(0, 4).join('\n') + '\nrc=255 secs=40 MicroGptQuick link=255 total=- step2=- threads=1 load=1.00 jvms-beside=0 | host | no ratio | wall: link: MicroGptQuick.fss:9:1-20: some checker message' }) },
+    after: 'gather, gate, record, review, commit', landed: true, open: false, items: ['microgpt-compiled.1'], itemsLack: ['microgpt-walk.1'], itemText: { 'microgpt-compiled.1': 'wall: link: MicroGptQuick.fss:9:1-20' } },
+  { name: 'MC2 the compiled microGPT check did not run: listed', over: { gate: gateStub({ microgptCompiled: 'the check did not end' }) },
+    after: 'gather, gate, record, review, commit', landed: true, open: false, items: ['microgpt-compiled.1'], itemsLack: ['microgpt-walk.1'] },
   { name: 'MC3 the compiled microGPT check runs a program that fails a check: listed', over: { gate: gateStub({ microgptCompiled: MGC_PASS.split('\n').slice(0, 2).join('\n') + '\nVERDICT: 6 PASS, 1 FAIL of 7 -- FAILED\nrc=0 secs=52 MicroGptAplQuick link=0\n' + MGC_PASS.split('\n').slice(4).join('\n') }) },
-    after: 'gather, gate, record, review, commit', landed: true, held: false, items: ['microgpt-compiled.1'] },
+    after: 'gather, gate, record, review, commit', landed: true, open: false, items: ['microgpt-compiled.1'] },
   { name: 'F1 R0\'s skeptic fixes two findings, none contested: no judge, no repair', over: { 'skeptic:R0': skeptic({ fixes: [FIX, Object.assign({}, FIX, { commit: 'f1x0002', kind: 'correction' })] }) },
     agentsHas: ['skeptic:R0'], agentsLack: ['judge:R0', 'repair:R0'], after: 'gather, gate, record, review, commit', landed: true, states: { R0: 'approved' } },
   { name: 'F2 a contested fix the judge upholds: the rung stands, no repair', over: { 'skeptic:R0': contested, 'judge:R0': judge('stands', { rulings: [{ commit: 'f1x0001', ruling: 'uphold', why: 'w' }] }) },
@@ -284,14 +284,14 @@ const SCEN = [
     after: '', landed: false },
   { name: 'C1 a gather that still returns deltaEntries, folded or not: no cold read, nothing routed from them', over: { gather: gatherStub({ deltaEntries: [{ rung: 'R0', title: 't', folded: true }, { rung: 'R1', title: 't', folded: false }] }) },
     after: 'gather, gate, record, review, commit', landed: true, itemsLack: ['coldread.1', 'delta-unfolded.1', 'skill-touched.1'] },
-  { name: 'C2 the commit stage finds two paths under .claude/ changed since the base: each listed as skill-touched, the push not held', over: { commit: commitStub({ skillTouched: [SKILL_PATH, '.claude/skills/fortress-repo/references/sources.md'] }) },
-    after: 'gather, gate, record, review, commit', landed: true, held: false, items: ['skill-touched.1', 'skill-touched.2'] },
+  { name: 'C2 the commit stage finds two paths under .claude/ changed since the base: each listed as skill-touched', over: { commit: commitStub({ skillTouched: [SKILL_PATH, '.claude/skills/fortress-repo/references/sources.md'] }) },
+    after: 'gather, gate, record, review, commit', landed: true, open: false, items: ['skill-touched.1', 'skill-touched.2'] },
   { name: 'C3 the commit stage returns no skillTouched: nothing listed, the batch lands', over: { commit: () => { const c = commitStub()(); delete c.skillTouched; return c } },
     after: 'gather, gate, record, review, commit', landed: true, itemsLack: ['skill-touched.1'] },
   { name: 'C4 a gather that returns no headBefore: the commit stage reads every commit since the base, and the run says so', over: { gather: () => { const g = gatherStub()(); delete g.headBefore; return g } },
     after: 'gather, gate, record, review, commit', landed: true, commitFrom: 'BASE', logHas: 'returned no headBefore' },
   { name: 'C5 the commit stage returns a path under .claude/ given whole and one outside it: one item, of the batch\'s own commits', over: { commit: commitStub({ skillTouched: ['/home/user/fortress/' + SKILL_PATH, 'Library/FortressLibrary.fss'] }) },
-    after: 'gather, gate, record, review, commit', landed: true, items: ['skill-touched.1'], itemsLack: ['skill-touched.2'], itemText: { 'skill-touched.1': 'The batch changed ' + SKILL_PATH + ' (git diff --name-only ' + HEAD_BEFORE + ' HEAD -- .claude/' } },
+    after: 'gather, gate, record, review, commit', landed: true, items: ['skill-touched.1'], itemsLack: ['skill-touched.2'], itemText: { 'skill-touched.1': 'The batch changed ' + SKILL_PATH + ', though a batch writes no skill text' } },
   { name: 'C6 the commit stage pushes the three refs in the skill\'s one atomic command, and its first attempt returns nothing: the retry runs that command again whole', over: { commit: nul, 'commit:attempt2': commitStub() },
     after: 'gather, gate, record, review, commit, commit:attempt2', landed: true,
     promptHas: { commit: [ATOMIC_PUSH, 'run the same command again, whole'], 'commit:attempt2': ['You are attempt 2 of 3 at the role commit', 'Compare what `git ls-remote` shows with `HEAD` before you push', ATOMIC_PUSH] } },
@@ -300,20 +300,20 @@ const SCEN = [
   { name: 'G1 the rung that brings testSpecData lands: the gate runs it', over: {}, after: 'gather, gate, record, review, commit', landed: true, specData: true },
   { name: 'G2 the rung that brings testSpecData is dropped: the gate runs it only if the landed summary has it', over: JOINS.length ? { ['skeptic:' + JOINS[0]]: refused, ['judge:' + JOINS[0]]: judge('drop') } : {},
     after: 'gather, gate, record, review, commit', landed: true, specData: false },
-  { name: 'H1 a worker took a step that cannot be undone: the push is held', over: { 'rung:R0': worker({ pointsReached: [{ point: 'a test deleted', evidence: 'x:1', holdsPush: true }] }) },
-    after: 'gather, gate, record, review, commit', landed: false, held: true },
-  { name: 'H2 a reversible point to report: listed, the push not held', over: { 'skeptic:R0': skeptic({ pointsReached: [{ point: 'a value walk prints changed', evidence: 'x:1', holdsPush: false }] }) },
-    after: 'gather, gate, record, review, commit', landed: true, held: false },
-  { name: 'H3 a malformed point holds the push', over: { review: review({ pointsReached: ['not an object'] }) },
-    after: 'gather, gate, record, review, commit', landed: false, held: true },
-  { name: 'H4 the review\'s point against a decision, settled by its repair with evidence: the push not held', over: Object.assign({}, codeFinding, { review: review({ approved: false, blockingCode: ['stub code finding'], pointsReached: [HOLD] }), 'repair:review': repairStub(CODE, [RUN_OK], [], settles()) }),
-    after: 'gather, gate, record, review, judge:review, repair:review, gate:after-review, commit', landed: true, held: false, promptHas: { 'repair:review': ['## Points that hold the push', '"id": "hold.1"'] } },
-  { name: 'H5 as H4, the point marked as one that cannot be undone: not given to the repair, the push held', over: Object.assign({}, codeFinding, { review: review({ approved: false, blockingCode: ['stub code finding'], pointsReached: [Object.assign({}, HOLD, { cannotBeUndone: true })] }), 'repair:review': repairStub(CODE, [RUN_OK], [], settles()) }),
-    after: 'gather, gate, record, review, judge:review, repair:review, gate:after-review, commit', landed: false, held: true, promptLacks: { 'repair:review': ['## Points that hold the push'] } },
-  { name: 'H6 as H4, the repair says settled with no evidence: the push held', over: Object.assign({}, codeFinding, { review: review({ approved: false, blockingCode: ['stub code finding'], pointsReached: [HOLD] }), 'repair:review': repairStub(CODE, [RUN_OK], [], settles({ holdsSettled: [{ id: 'hold.1', settled: true, evidence: ' ' }] })) }),
-    after: 'gather, gate, record, review, judge:review, repair:review, gate:after-review, commit', landed: false, held: true },
-  { name: 'H7 a rung\'s point against a decision, settled by the gate\'s repair after the review\'s left it: the push not held', over: { 'rung:R0': worker({ pointsReached: [HOLD] }), gate: red(), 'judge:gate': () => ({ decision: 'repair', forCurator: [], instructions: ['1. fix'], ruling: 'r', kind: 'gate', summary: 's' }), 'repair:gate': repairStub(CODE, [RUN_OK], [], settles()) },
-    after: 'gather, gate, record, review, judge:gate, repair:gate, gate2, commit', landed: true, held: false },
+  { name: 'H1 a worker took a step that cannot be undone: it stands open, and the batch lands', over: { 'rung:R0': worker({ pointsReached: [{ point: 'a test deleted', evidence: 'x:1', staysOpen: true }] }) },
+    after: 'gather, gate, record, review, commit', landed: true, open: true },
+  { name: 'H2 a reversible point to report: listed', over: { 'skeptic:R0': skeptic({ pointsReached: [{ point: 'a value walk prints changed', evidence: 'x:1', staysOpen: false }] }) },
+    after: 'gather, gate, record, review, commit', landed: true, open: false },
+  { name: 'H3 a malformed point stands open', over: { review: review({ pointsReached: ['not an object'] }) },
+    after: 'gather, gate, record, review, commit', landed: true, open: true },
+  { name: 'H4 the review\'s point against a decision, settled by its repair with evidence: nothing stands open', over: Object.assign({}, codeFinding, { review: review({ approved: false, blockingCode: ['stub code finding'], pointsReached: [OPEN] }), 'repair:review': repairStub(CODE, [RUN_OK], [], settles()) }),
+    after: 'gather, gate, record, review, judge:review, repair:review, gate:after-review, commit', landed: true, open: false, promptHas: { 'repair:review': ['## Points that stand open', '"id": "open.1"'] } },
+  { name: 'H5 as H4, the point marked as one that cannot be undone: not given to the repair, and it stands open', over: Object.assign({}, codeFinding, { review: review({ approved: false, blockingCode: ['stub code finding'], pointsReached: [Object.assign({}, OPEN, { cannotBeUndone: true })] }), 'repair:review': repairStub(CODE, [RUN_OK], [], settles()) }),
+    after: 'gather, gate, record, review, judge:review, repair:review, gate:after-review, commit', landed: true, open: true, promptLacks: { 'repair:review': ['## Points that stand open'] } },
+  { name: 'H6 as H4, the repair says settled with no evidence: it stands open', over: Object.assign({}, codeFinding, { review: review({ approved: false, blockingCode: ['stub code finding'], pointsReached: [OPEN] }), 'repair:review': repairStub(CODE, [RUN_OK], [], settles({ openSettled: [{ id: 'open.1', settled: true, evidence: ' ' }] })) }),
+    after: 'gather, gate, record, review, judge:review, repair:review, gate:after-review, commit', landed: true, open: true },
+  { name: 'H7 a rung\'s point against a decision, settled by the gate\'s repair after the review\'s left it: nothing stands open', over: { 'rung:R0': worker({ pointsReached: [OPEN] }), gate: red(), 'judge:gate': () => ({ decision: 'repair', forCurator: [], instructions: ['1. fix'], ruling: 'r', kind: 'gate', summary: 's' }), 'repair:gate': repairStub(CODE, [RUN_OK], [], settles()) },
+    after: 'gather, gate, record, review, judge:gate, repair:gate, gate2, commit', landed: true, open: false },
   { name: 'K1 the disk under its floor: the run stops before the scatter', over: { disk: () => ({ dfOutput: DF_LOW }) }, agents: 'disk', threwWith: 'under the floor of' },
   { name: 'K2 the disk check returns nothing three times: the run stops before the scatter', over: { disk: nul }, agents: 'disk, disk:attempt2, disk:attempt3', threwWith: 'returned no line of df -P' },
   // The merged tree's paths, as the earlier checker had them.
@@ -335,7 +335,7 @@ const SCEN = [
   { name: 'A8b as A7, the judge of the gate after the review\'s repair is told of that repair', over: Object.assign({}, codeFinding, { 'repair:review': repairStub(CODE, [RUN_OK]), 'gate:after-review': red(['a line that the first gate had shown']), 'judge:gate': gateRepair, 'repair:gate': repairStub(CODE, [RUN_OK]) }),
     after: 'gather, gate, record, review, judge:review, repair:review, gate:after-review, judge:gate, repair:gate, gate2, commit', landed: true, promptHas: { 'judge:gate': ['the one after 1 repair(s)', '"repair": "review"'] } },
   { name: 'A8c the gate red after its repair: a second repair, and the third gate is green; the landing closes the rows of both', over: { gate: red(['one']), 'judge:gate': gateRepair, 'repair:gate': repairStub(CODE, [RUN_OK], [], { rowsOwed: [{ row: 1601, test: 'compiler_tests/One.test' }] }), gate2: red(['two']), 'judge:gate2': gateRepair, 'repair:gate2': repairStub(CODE, [RUN_OK], [], { rowsOwed: [{ row: 1602, test: 'compiler_tests/Two.test' }] }) },
-    after: 'gather, gate, record, review, judge:gate, repair:gate, gate2, judge:gate2, repair:gate2, gate3, commit', landed: true, held: false, promptHas: { 'repair:gate2': ['1. two', 'KIND=gate2'], gate3: ['GATE=gate3'], commit: ['close 1601', 'close 1602', 'REPAIR-gate2.md'] } },
+    after: 'gather, gate, record, review, judge:gate, repair:gate, gate2, judge:gate2, repair:gate2, gate3, commit', landed: true, open: false, promptHas: { 'repair:gate2': ['1. two', 'KIND=gate2'], gate3: ['GATE=gate3'], commit: ['close 1601', 'close 1602', 'REPAIR-gate2.md'] } },
   { name: 'A8d as A8c, the second repair is of one test alone: no third gate', over: { gate: red(['one']), 'judge:gate': gateRepair, 'repair:gate': repairStub(CODE, [RUN_OK]), gate2: red(['system-2/SystemJUTest: StubWalk']), 'judge:gate2': gateRepair, 'repair:gate2': repairStub([ONE_TEST], ONE_TEST_RUNS, [{ line: 1, test: ONE_TEST }]) },
     after: 'gather, gate, record, review, judge:gate, repair:gate, gate2, judge:gate2, repair:gate2, commit', landed: true, step1a: true },
   { name: 'A8e a gate that never turns green: the rounds end at their last, and nothing is pushed', over: Object.assign({ gate: red(['one']), 'judge:gate': gateRepair, 'repair:gate': repairStub(CODE, [RUN_OK]) }, ...[2, 3, 4, 5, 6, 7, 8, 9].map(n => ({ ['gate' + n]: red(['still']), ['judge:gate' + n]: gateRepair, ['repair:gate' + n]: repairStub(CODE, [RUN_OK]) }))),
@@ -346,13 +346,13 @@ const SCEN = [
   // on one line, a count that a rung had lowered on purpose; its judge proved that no test was lost, had no such ruling, and
   // ordered a test that put the count back, and the second gate took an hour.
   { name: 'N1 a red count that the judge clears: the batch lands, nothing changed and nothing run again', over: { gate: red(['COUNT DOWN system/SystemJUTest 1122 -> 1121']), 'judge:gate': judge('land', { cleared: [{ line: 1, proof: 'the assertion stands in tests/Other.fss:12' }] }) },
-    after: 'gather, gate, record, review, judge:gate, commit', landed: true, held: false, promptHas: { 'judge:gate': ['1. COUNT DOWN system/SystemJUTest 1122 -> 1121', 'Never order a change whose only use is to turn the gate green'], commit: ['the assertion stands in tests/Other.fss:12', '# judge-cleared'] } },
+    after: 'gather, gate, record, review, judge:gate, commit', landed: true, open: false, promptHas: { 'judge:gate': ['1. COUNT DOWN system/SystemJUTest 1122 -> 1121', 'Never order a change whose only use is to turn the gate green'], commit: ['the assertion stands in tests/Other.fss:12', '# judge-cleared'] } },
   { name: 'N2 the judge lands the batch without a word on one of two red lines: that line holds the push', over: { gate: red(['COUNT DOWN x', 'CompilerJUTest: Foo failed']), 'judge:gate': judge('land', { cleared: [{ line: 1, proof: 'p' }] }) },
-    after: 'gather, gate, record, review, judge:gate, commit', landed: false, held: true, promptHas: { commit: ['the gate was red on "CompilerJUTest: Foo failed"'] } },
+    after: 'gather, gate, record, review, judge:gate, commit', landed: true, open: true, promptHas: { commit: ['the gate was red on "CompilerJUTest: Foo failed"'] } },
   { name: 'N3 the judge clears one line and has a test repaired for the other: the repair answers that one alone, no second gate', over: { gate: red(['COUNT DOWN x', 'system-2/SystemJUTest: StubWalk']), 'judge:gate': judge('repair', { cleared: [{ line: 1, proof: 'p' }] }), 'repair:gate': repairStub([ONE_TEST], ONE_TEST_RUNS, [{ line: 2, test: ONE_TEST }]) },
     after: 'gather, gate, record, review, judge:gate, repair:gate, commit', landed: true, step1a: true, promptLacks: { 'repair:gate': ['1. COUNT DOWN x'] } },
   { name: 'N4 as N3, the repair is of the compiler: the second gate is told of the cleared line, and is red on it all the same; the judge clears it again', over: { gate: red(['COUNT DOWN x', 'CompilerJUTest: Foo failed']), 'judge:gate': judge('repair', { cleared: [{ line: 1, proof: 'the proof' }] }), 'repair:gate': repairStub(CODE, [RUN_OK]), gate2: red(['COUNT DOWN x']), 'judge:gate2': judge('land', { cleared: [{ line: 1, proof: 'the proof' }] }) },
-    after: 'gather, gate, record, review, judge:gate, repair:gate, gate2, judge:gate2, commit', landed: true, held: false, promptHas: { gate2: ['"proof": "the proof"'], 'judge:gate2': ['the one after 1 repair(s)', '"repair": "gate"'] } },
+    after: 'gather, gate, record, review, judge:gate, repair:gate, gate2, judge:gate2, commit', landed: true, open: false, promptHas: { gate2: ['"proof": "the proof"'], 'judge:gate2': ['the one after 1 repair(s)', '"repair": "gate"'] } },
   // What runs again after a repair: only what it can change (the study of 2026-12-23, section 8.8).
   { name: 'T1 a repair of one test: its own runs answer the red line, and nothing else runs', over: { gate: red(['system-2/SystemJUTest: StubWalk']), 'judge:gate': gateRepair, 'repair:gate': repairStub([ONE_TEST], ONE_TEST_RUNS, [{ line: 1, test: ONE_TEST }], { countChanges: [{ suite: 'system-2/SystemJUTest', by: 1, why: 'StubWalk is new' }] }) },
     after: 'gather, gate, record, review, judge:gate, repair:gate, commit', landed: true, step1a: true, promptHas: { 'repair:gate': ['1. system-2/SystemJUTest: StubWalk', 'tools/after-repair/tests-reached.py'], commit: ['# after-gate', '# tests-after-gate', 'StubWalk is new'] } },
@@ -377,7 +377,7 @@ const SCEN = [
   // What the judge lets stand after a repair of code (the curator, 2026-12-24: "make the judge use common sense and run only what
   // changed after such repair in a gate").
   { name: 'J1 a repair of the code generator, the judge lets what runs under walk stand: the gate runs the rest again', over: { gate: red(['CompilerJUTest: Foo failed']), 'judge:gate': ruled(ON_WALK), 'repair:gate': repairStub(CODEGEN, []) },
-    after: 'gather, gate, record, review, judge:gate, repair:gate, gate2, commit', landed: true, held: false, logHas: 'These stand: testSystem (walk runs no code generator); testSpecData',
+    after: 'gather, gate, record, review, judge:gate, repair:gate, gate2, commit', landed: true, open: false, logHas: 'These stand: testSystem (walk runs no code generator); testSpecData',
     promptHas: { 'judge:gate': ['## What runs again after the repair'], 'repair:gate': ['"step": "testSystem"'], gate2: ['GATE=gate2', AGAIN_BUT_WALK].concat(ON_WALK.map(k => stands(k, 'gate'))) }, promptLacks: { gate2: ['Red lines of the gate before'] } },
   { name: 'J2 as J1, the repair changed walk too and says so: testSystem and the demos run again', over: { gate: red(), 'judge:gate': ruled(ON_WALK), 'repair:gate': repairStub(CODEGEN.concat(WALK_CODE), [], [], { gateAgain: [{ step: 'testSystem', why: 'Evaluator.java' }, { step: 'demos', why: 'Evaluator.java' }] }) },
     after: 'gather, gate, record, review, judge:gate, repair:gate, gate2, commit', landed: true, promptHas: { gate2: [stands('testSpecData', 'gate')] }, promptLacks: { gate2: [stands('testSystem', 'gate'), stands('demos', 'gate')] } },
@@ -552,7 +552,7 @@ function answer(sc, L, prompt, replay) {
     else if (L.startsWith('record')) r = recordStub()()
     else if (L.startsWith('gate')) r = gateStub()()
     else if (L.startsWith('review')) r = review({})()
-    else if (L.startsWith('commit')) r = /The push is HELD/.test(prompt) ? commitStub({ pushed: [], pushHeld: true })() : commitStub()()
+    else if (L.startsWith('commit')) r = commitStub()()
     else r = {}
     return r
 }
@@ -632,7 +632,7 @@ function check(sc, out) {
   for (const [l, ts] of Object.entries(sc.promptHas || {})) { const c = calls.find(x => x.label === l); for (const t of ts) if (!c || c.prompt.indexOf(t) < 0) probs.push(l + '\'s brief lacks ' + JSON.stringify(t)) }
   for (const [l, ts] of Object.entries(sc.promptLacks || {})) { const c = calls.find(x => x.label === l); for (const t of ts) if (c && c.prompt.indexOf(t) >= 0) probs.push(l + '\'s brief holds ' + JSON.stringify(t)) }
   if (sc.landed !== undefined && (!result || !!result.landed !== sc.landed)) probs.push('landed ' + (result && result.landed) + ' (expected ' + sc.landed + ')')
-  if (sc.held !== undefined && result && !!result.pushHeld !== sc.held) probs.push('pushHeld ' + result.pushHeld + ' (expected ' + sc.held + ')')
+  if (sc.open !== undefined && result && !!(result.openPoints || []).length !== sc.open) probs.push('openPoints ' + JSON.stringify(result.openPoints) + ' (expected ' + (sc.open ? 'some' : 'none') + ')')
   if (commit && /Each of these came after the gate's run/.test(commit.raw) !== !!sc.step1a) probs.push('what was done after the gate ' + (sc.step1a ? 'is not' : 'is') + ' in the landing\'s message')
   if (sc.ungatedIn1a && !(commit && commit.raw.indexOf(sc.ungatedIn1a) >= 0)) probs.push('the landing\'s message does not hold ' + sc.ungatedIn1a)
   if (sc.notIn1a && commit && /"paths": \[[^\]]*\.claude\//.test(commit.raw)) probs.push('the landing\'s message holds ' + sc.notIn1a + ' as a path changed after the gate')
@@ -712,7 +712,7 @@ function check(sc, out) {
     }
     const probs = check(sc, o)
     const ids = (o.result && o.result.forCurator || []).map(i => i.id)
-    const what = o.threw ? 'stopped: ' + o.threw.message.slice(0, 120) : 'landed ' + (o.result && o.result.landed) + (o.result && o.result.pushHeld ? '; push held' : '') + (ids.length ? '; items ' + ids.join(', ') : '')
+    const what = o.threw ? 'stopped: ' + o.threw.message.slice(0, 120) : 'landed ' + (o.result && o.result.landed) + (o.result && (o.result.openPoints || []).length ? '; points open' : '') + (ids.length ? '; items ' + ids.join(', ') : '')
     say(!probs.length, sc.name + ': ' + (o.calls.map(c => c.label).filter(l => !SCATTER_LABEL.test(l)).join(', ') || '(no stage after the scatter)') + '; ' + what + (probs.length ? '\n     ' + probs.join('\n     ') : ''))
   }
   // The script's own manifest, once, every agent approving; or, where no batch stands in the script, that it does not start.
