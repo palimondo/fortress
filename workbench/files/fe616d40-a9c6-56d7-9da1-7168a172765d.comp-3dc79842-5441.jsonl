@@ -128,3 +128,7 @@
 {"id": "738c19be-8db4", "file": ".claude/skills/fortress-repo/references/records.md", "version": "c2d1425609a5", "how": "searched", "part": "53-53 55-55 57-57 59-59 61-61 63-63 65-65 67-69 71-71 73-73 75-75 87-87", "words": "open ledger rows\\|open rows\\|fault lies\\|P-180"}
 {"id": "738c19be-8db4", "file": ".claude/skills/fortress-repo/references/tests-writing.md", "version": "c00f4026f63c", "how": "searched", "part": "131-131", "words": "open ledger rows\\|open rows\\|fault lies\\|P-180"}
 {"id": "738c19be-8db4", "file": ".claude/skills/fortress-repo/references/records.md", "version": "c2d1425609a5", "how": "read", "part": "part, filtered"}
+{"id": "2a5bdf2c-bf00", "file": "explorations/coordinator/process-engineering/ledger-origins-2026-12-28/PLAN.md", "version": "0a8b6c546e03", "how": "read"}
+{"id": "220dda1a-cf74", "file": "explorations/coordinator/process-engineering/ledger-origins-2026-12-28/evidence/what-was-taken.md", "version": "1e441ad01197", "how": "read"}
+{"id": "220dda1a-cf74", "file": "explorations/coordinator/process-engineering/ledger-origins-2026-12-28/evidence/flow.txt", "version": "6a2bf0f75a79", "how": "read", "part": "last 8"}
+{"id": "220dda1a-cf74", "file": "explorations/coordinator/HELD.md", "version": "24ea4333ea75", "how": "searched", "part": "7-7, filtered", "words": "17:38"}
