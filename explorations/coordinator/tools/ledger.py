@@ -8,7 +8,8 @@ cells, and keeps its number wherever it sits:
 
   | # | claim | status | class | spec citation | reproducer | found by | notes / workaround |
 
-The template (POSITIONS.md, "The gap ledger's form"; the proposal behind it is
+The template (the ledger's own head; the rules for its rows are in the
+fortress-repo skill's records.md; the proposal behind it is
 explorations/coordinator/process-engineering/gap-ledger-archaeology.md, 4.1):
   status       exactly one of POSITIVE-VERIFIED, NEGATIVE-VERIFIED,
                NEGATIVE-BOUNDED, CONTESTED, RETIRED, FIXED, DUPLICATE
@@ -50,13 +51,17 @@ usage: ledger.py COMMAND [ARGS] [--root DIR] [--ledger FILE] [--history FILE]
   show N [--short]           row N under its section and table header; with
                              --short, its status, class, claim and the notes'
                              first 300 characters
-  find WORDS [--open] [--cites FILE[:LINE]] [--all]
+  find WORDS [--open] [--cites FILE[:LINE]] [--defects] [--unplanned] [--all]
                              one line per row that holds every word (whole
                              words, or a word's start with a trailing *):
                              number, status, class, the claim's start; --open
                              leaves out FIXED, DUPLICATE and RETIRED; --cites
                              keeps the rows citing FILE (at LINE) and prints
-                             the lines they cite; at most 10 rows unless --all
+                             the lines they cite; --defects keeps the open rows
+                             that hold a defect, so none that works or is so
+                             on purpose; --unplanned keeps those of them that
+                             neither PLAN.md nor review-queue.md names; these
+                             two need no word; at most 10 rows unless --all
   count                      the rows by status, kind and area; nothing stored
   add FILE --section TITLE   FILE holds one row line, its # cell `?` (or the
                              seven cells after it); numbers it max + 1 and
@@ -199,6 +204,9 @@ HEADER_NAMES = dict(zip(HEADER, CELLS), **{'why unsettled': 'notes'})
 
 STATUSES = ('POSITIVE-VERIFIED', 'NEGATIVE-VERIFIED', 'NEGATIVE-BOUNDED', 'CONTESTED', 'RETIRED', 'FIXED', 'DUPLICATE')
 CLOSED = ('FIXED', 'DUPLICATE', 'RETIRED')
+OPEN_DEFECT = ('NEGATIVE-VERIFIED', 'NEGATIVE-BOUNDED', 'CONTESTED')
+ON_PURPOSE = ('design limit', 'deliberate')
+PLANS = ('coordinator/PLAN.md', 'coordinator/review-queue.md')   # from the ledger's folder
 NO_CLASS = ('POSITIVE-VERIFIED', 'RETIRED')
 KINDS = ('implementation gap', 'library gap vs spec', 'library bug', 'design limit', 'deliberate', 'typesetter', 'packaging')
 AREAS = ('parser', 'walk', 'checker', 'codegen', 'runtime', 'library', 'prelude', 'specification', 'tests', 'tools')
@@ -839,19 +847,31 @@ def cmd_show(a, p):
         print('\n'.join(r.header + [r.line]))
 
 
+def named_in(p, *files):
+    """The numbers of the rows that these files of the record name as R-N."""
+    out = set()
+    for f in files:
+        with open(os.path.join(os.path.dirname(p.ledger), f), encoding='utf-8') as h:
+            out.update(int(n) for n in re.findall(r'\bR-(\d+)\b', h.read()))
+    return out
+
+
 def cmd_find(a, p):
     words = norm(' '.join(a.words)).split()
     at, file = None, None
     if a.cites:
         file, _, line = a.cites.partition(':')
         at = int(line) if line.isdigit() else None
-    if not words and not file:
-        raise LedgerError('find needs words, --cites FILE, or both')
+    if not (words or file or a.defects or a.unplanned):
+        raise LedgerError('find needs words, --cites FILE, --defects, --unplanned, or several of them')
+    planned = named_in(p, *PLANS) if a.unplanned else ()
     hits = []
     for r in Ledger(p.ledger).rows:
         if words and not holds_all(words, r.line):
             continue
         if a.open and r.status_word in CLOSED:
+            continue
+        if (a.defects or a.unplanned) and (r.num in planned or r.status_word not in OPEN_DEFECT or r.klass.startswith(ON_PURPOSE)):
             continue
         c = cites(r.line, file, at) if file else None
         if file and not c:
@@ -866,7 +886,7 @@ def cmd_find(a, p):
     if len(hits) > len(shown):
         print('... and %d more rows; add a word to narrow them, or --all' % (len(hits) - len(shown)))
     if not hits:
-        print('no row holds every word' + (' and cites %s' % a.cites if file else ''))
+        print('no row holds every word' + (' and cites %s' % a.cites if file else '') if words or file else 'every open defect is named in ' + ' or '.join(PLANS))
         return 1
     return 0
 
@@ -1530,6 +1550,8 @@ def main(argv):
     s.add_argument('words', nargs='*')
     s.add_argument('--open', action='store_true')
     s.add_argument('--cites', metavar='FILE[:LINE]')
+    s.add_argument('--defects', action='store_true')
+    s.add_argument('--unplanned', action='store_true')
     s.add_argument('--all', action='store_true')
     sp('count', cmd_count)
     s = sp('add', cmd_add)

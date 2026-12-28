@@ -1026,3 +1026,11 @@ The study with the curator's words, and where the old rules came from: `explorat
 ## The rows of `rungs.csv`, 2026-12-28
 
 - `references/batch.md`, "The landing", step 6: the script adds the rows itself, and the coordinator looks at what it could not read. The coordinator, from `eee7ce1671` and `explorations/coordinator/tools/revival-page/README.md`, "The state file" and "What it cannot read". The old step named the batch's last commit, and the script joins by the landing commit. That a manifest is read at the landing commit, so that its rows are added by hand: `rung_rows` in `update.py`; the skill writer. The step opens with `--check`, the script can be what is wrong, and the rows come before the run: the cold read, upheld by the coordinator, who ran `--check` for batch 46.
+
+## The gap ledger by the curator's words, 2026-12-28
+
+The study: `explorations/coordinator/process-engineering/ledger-origins-2026-12-28/evidence/how-the-ledger-came-about.md`. The definition of a gap has its sources in `fortress-repo`'s `sources.md`, under the same heading.
+
+- `SKILL.md`, "The record: what goes where", and `references/record.md`, the term "row" and the pointer to a row: brought in line with that definition. The coordinator's task.
+- `references/batch.md`, "Planning it": the probe of a finished patch mends the open rows of the patch's files. The curator, `c7bf1876-9895`, "by file in hand should be the standing rule", P-180; and `fb5b4c77-42bb`, by which the worker of a finished patch only applies and tests it. That the work then falls to the probe: the coordinator.
+- `references/batch.md`, "Planning it": the planner reads the list of the open gaps. The curator, `c7bf1876-9895`, "inventory for the planning", and `efa3eed2-da27`. The 200K tokens: the 150K of before, and the coordinator's measure of the two lists, 35K and 12K.

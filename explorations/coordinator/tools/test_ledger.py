@@ -164,7 +164,7 @@ class LedgerTest(unittest.TestCase):
         self.assertEqual(s, summary)
 
     def test_heads_sections(self):
-        heads = self.run_tool('heads').stdout.strip().split('\n')
+        heads = self.run_tool('heads').stdout.strip('\n').split('\n')   # the last row can end in a tab, where it cites no path
         led = ledger.Ledger(self.path)
         self.assertEqual(len(heads), len(led.rows))
         for h in heads:
@@ -195,6 +195,17 @@ class LedgerTest(unittest.TestCase):
         self.assertLess(opened, allrows)
         self.assertIn('more rows', self.run_tool('find', 'the').stdout)
         self.run_tool('find', 'zzqqxx-no-such-word', ok=False)
+        for f in ledger.PLANS:
+            with open(os.path.join(os.path.dirname(self.path), f), 'w', encoding='utf-8') as h:
+                h.write('waits: R-%d\n' % n)
+        names = lambda out: {int(m) for m in re.findall(r'(?m)^(\d+) \| ', out)}
+        rest = names(self.run_tool('find', '--unplanned', '--all').stdout)
+        rows = {r.num: r for r in ledger.Ledger(self.path).rows}
+        self.assertNotIn(n, rest)
+        defects = {m for m, r in rows.items() if r.status_word in ledger.OPEN_DEFECT and not r.klass.startswith(ledger.ON_PURPOSE)}
+        self.assertEqual(names(self.run_tool('find', '--defects', '--all').stdout), defects)
+        self.assertEqual(rest, defects - {n})
+        self.run_tool('find', ok=False)
         p = self.run_tool('count')
         self.assertIn('rows %d' % len(ledger.Ledger(self.path).rows), p.stdout)
 

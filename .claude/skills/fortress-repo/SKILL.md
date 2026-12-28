@@ -73,7 +73,7 @@ The record's main files:
 - `explorations/coordinator/POSITIONS.md`: the curator's decisions. Each has a number, such as P-190.
 - `explorations/coordinator/FACTS.md`: what is established about the original tree. Each fact has a number, such as F-87, names its test and points to the report that holds its detail.
 - `explorations/coordinator/INDEX.md`: one line for each note under `explorations/`.
-- `explorations/fortress-gap-ledger.md`, the gap ledger: the known gaps, one row each, with a number such as R-307.
+- `explorations/fortress-gap-ledger.md`, the gap ledger: the known gaps, the places where Fortress is not yet what it is meant to be. Each has a row with a number, such as R-307.
 
 **Before you use the record, read `references/records.md`.** It says what a decision, a fact and a ledger row are for, and how to find them. A reviewer who had not read it took the number of gaps for something to bring down, and proposed to file fewer.
 
@@ -85,7 +85,7 @@ Most of the time you are building. The facts and decisions under your work rest 
 
 Then the work meets something open:
 
-- A gap: something missing or broken that the record does not know.
+- A gap that the record does not know: something is missing or broken.
 - A conflict: two of the team's sources disagree, and no decision of the curator says which one is correct. The team's sources are the specification, the papers, the library and the implementations.
 - New evidence against a decision of the curator, or against a fact of the record. Evidence is new only if the decision did not use it. Your own view of the evidence that it used is not new.
 
