@@ -46,7 +46,7 @@ In `out`: `run/` (`base.txt`, `signals.tsv`, `refused.tsv`, `repro/` with each r
 
 ## After a chunk
 
-The coordinator lands each run as it ends, one run at a time, and not while a batch has the main tree, from its gather's start to its push (`coordinator` skill, `references/batch.md`, "While it runs"). No record-landing run may be in flight.
+The coordinator lands each run as it ends, one run at a time, and not while a batch's gather merges in the main tree (`coordinator` skill, `references/batch.md`, "While it runs"), or its record's writer works on the ledger. No record-landing run may be in flight.
 
     bash land.sh --dry-run /home/user/fortress/tmp/ledger-pass/c-run1/     # the plan and the commands; changes nothing
     bash land.sh /home/user/fortress/tmp/ledger-pass/c-run1/
