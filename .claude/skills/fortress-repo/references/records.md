@@ -52,7 +52,7 @@ Each entry is one line that starts with its permanent number: `F-87` in FACTS, `
 
 ## The gap ledger
 
-**A gap is a place where the Fortress in this tree is not what it is meant to be.** What it is meant to be, the specification says first, then the team's papers and library, and the decisions of the curator. One of these is that both paths give the same answer. Where the sources disagree, or are all silent, the open question is a gap too. What the team built so on purpose is no gap, unless a source or a decision speaks against it. Each gap that the work meets and a run shows gets a row, unless it is repaired at once. The row is a bug report. It stays open until the gap is repaired or its question is settled. Whoever next edits the file with the fault repairs it (P-180).
+**A gap is a place where the Fortress in this tree is not what it is meant to be.** What it is meant to be, the specification says first, then the team's papers and library, and the decisions of the curator. One of these is that both paths give the same answer. Where the sources disagree, or are all silent, the open question is a gap too. What the team built so on purpose is no gap, unless a source or a decision speaks against it. Each gap that the work meets and a run shows gets a row, unless it is repaired at once. The row is a bug report. It stays open until the gap is repaired or its question is settled. Whoever next edits the file with the fault repairs it, or says why it stays (P-180).
 
 `exploring.md`, "Weighing the sources", says which source wins where two disagree. Some rows hold no gap, but what works (`POSITIVE-VERIFIED`) or what is so on purpose (the kinds `deliberate` and `design limit`).
 
