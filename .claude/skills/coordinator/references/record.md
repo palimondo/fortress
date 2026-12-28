@@ -6,7 +6,7 @@ The workers and you decide by FACTS and POSITIONS. Somebody opens an entry month
 : `FACTS-history.md` or `POSITIONS-history.md`. For each change of an entry it holds, under the entry's number, where the change came from, and the line as it stood before.
 
 **row**
-: Numbered line of the gap ledger, such as `R-507`, for one gap. What a gap is: `fortress-repo`, `references/records.md`, "The gap ledger". Each row has a kind. `deliberate` is the kind for what is so on purpose.
+: Numbered line of the gap ledger, such as `R-507`. What a gap is: `fortress-repo`, `references/records.md`, "The gap ledger". Each row has a kind. `deliberate` is the kind for what is so on purpose.
 
 **pointer**
 : Number of an entry or a row in the sentence that needs it, with a few words on what lies there: "refused (R-507)", "It builds P-48, on a type parameter that a call does not fix."
@@ -63,7 +63,7 @@ The body does not repeat the opening. It has these parts, in this order, and onl
 8. the report's section that holds the detail.
 
 - A default of a worker's turns into a decision of the curator's when nobody marks it. So a choice that a worker landed is written as a fact about the tree, with the words "a worker's choice, which the curator has not decided", and the report's section, or the ledger row whose kind is `deliberate`. If the choice is the curator's to decide, its review-queue item names that entry. When he decides, "It builds P-48", with its subject, takes the place of these words in each entry that has them. `git grep` of the words finds these, and so does `facts-extract.sh 'R-589+'` if they cite the row.
-- A pointer to a row gives the symptom and never the row's status, such as `NEGATIVE-VERIFIED`. If it is so on purpose, or a decision settles it, the pointer says so too: "deliberate (R-N)", "its repair the curator's to decide (R-589)". A bare list of numbers goes to the history.
+- A pointer to a row gives the symptom and never the row's status, such as `NEGATIVE-VERIFIED`. If the behaviour is so on purpose, or a decision settles it, the pointer says so too: "deliberate (R-N)", "its repair the curator's to decide (R-589)". A bare list of numbers goes to the history.
 - A count that each landing changes stands in one entry, with what it counts, the kinds with the largest share, and how to read a move. The others point there. A count that was taken once says so.
 - A term that a reader of the skills would lack is not explained in the entry. The pass lists it. A term that belongs to one entry alone is defined there.
 

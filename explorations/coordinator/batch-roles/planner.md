@@ -10,11 +10,11 @@ Read this before you plan anything. It costs about 200K tokens. A search cannot 
 2. `explorations/coordinator/POSITIONS.md`, whole: what the curator, who directs the project, has decided. Use the Read tool, page by page to the end. The file is too long for one call, and `cat` shows only its beginning.
 3. The script of step 1 with `--openings`, and its further parts in the same way: of every other fact the opening, the bold title.
 4. `explorations/coordinator/PLAN.md`: its first section, which says where the work stands, and the list for the next planning that this section names. The list holds the work that waits, and the target in your brief decides what you take from it.
-5. `python3 explorations/coordinator/tools/ledger.py find --defects --all`: a line for each open row of the gap ledger that holds a defect. This is what is broken. The same with `--unplanned` in place of `--defects` lists those that neither PLAN nor the review queue names.
+5. `python3 explorations/coordinator/tools/ledger.py find --defects --all`: a line for each open row of the gap ledger that holds a defect. Write it to a file under `tmp/`, and read that whole with the Read tool, since a call shows only its beginning. The same with `--unplanned` in place of `--defects` lists those that neither PLAN nor the review queue names.
 
 ## What you do with it
 
-**The gaps.** Take into the batch those that fit its target, and those of the files that its rungs edit, and give each rung its rows. For the gaps that no plan names, the batch record says what is to become of them, in groups where they go together: into a rung, on PLAN's list, or why not now.
+**The gaps.** Take into the batch those that fit its target, and those of the files that its rungs edit, and give each rung its rows. The batch record gives each gap that no plan names a rung, a place on PLAN's list, or the reason why it waits. Gaps that go together stand as one group.
 
 **The whole.** What makes a good batch and a good rung stands in `.claude/skills/coordinator/references/batch.md`, "Planning it". With the record read, you also see where a decision has settled a question already, and where a rung goes against something established.
 

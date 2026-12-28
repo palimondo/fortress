@@ -12,7 +12,7 @@ A row is one line of eight cells, `| # | claim | status | class | spec citation 
 - **claim**: at most 300 characters, whose first 150 name the defect or the capability: what fails or what holds, and where.
 - **status**: exactly one word of seven, with no second status and nothing in brackets:
   - `POSITIVE-VERIFIED`: it works; it ran and its output is recorded.
-  - `NEGATIVE-VERIFIED`: a source settles it and the reproducer confirms it. Where the spec citation is `silent`, the notes say in words what settles it, such as a paper or the library of the team's, or a decision of the curator's. If nothing does, the row is `CONTESTED`. A row with one half fixed stays `NEGATIVE-VERIFIED`, and its notes say which half is fixed.
+  - `NEGATIVE-VERIFIED`: a source or a decision settles it and the reproducer confirms it. Where the spec citation is `silent`, the notes say in words what settles it: a paper or the library of the team's, a decision of the curator's, the intent of the design, or plain sense. If nothing does, the row is `CONTESTED`. A row with one half fixed stays `NEGATIVE-VERIFIED`, and its notes say which half is fixed.
   - `NEGATIVE-BOUNDED`: the failure reproduces; the mechanisms tried are named and are not exhaustive.
   - `CONTESTED`: unsettled; the notes say why.
   - `RETIRED`: a source's claim falsified here, kept so that it is not derived again.

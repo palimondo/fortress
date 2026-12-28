@@ -52,7 +52,7 @@ Each entry is one line that starts with its permanent number: `F-87` in FACTS, `
 
 ## The gap ledger
 
-**A gap is a place where the Fortress in this tree is not what it is meant to be.** What it is meant to be, the specification says first, then the team's papers and library, and the decisions of the curator. One of these is that both paths give the same answer. A conflict between two sources that nobody has decided yet is a gap too. What the team built so on purpose is none, unless a decision of the curator wants it otherwise. Each gap that the work meets and does not repair at once gets a row, with a way to see it. The row is a bug report: it stays open until the gap is repaired, and it is no place to leave one.
+**A gap is a place where the Fortress in this tree is not what it is meant to be.** What it is meant to be, the specification says first, then the team's papers and library, and the decisions of the curator. One of these is that both paths give the same answer. Where the sources disagree, or are all silent, the open question is a gap too. What the team built so on purpose is no gap, unless a source or a decision speaks against it. Each gap that the work meets and a run shows gets a row, unless it is repaired at once. The row is a bug report. It stays open until the gap is repaired or its question is settled. Whoever next edits the file with the fault repairs it (P-180).
 
 `exploring.md`, "Weighing the sources", says which source wins where two disagree. Some rows hold no gap, but what works (`POSITIVE-VERIFIED`) or what is so on purpose (the kinds `deliberate` and `design limit`).
 
@@ -84,7 +84,7 @@ Each of these moments has its query, which takes seconds:
 - Before you choose among ways to do something: `$T 'positions:WORDS'` finds the curator's decisions by the words that come to your mind, in any order. It prints the decision if one title holds them all. Otherwise it lists the nearest by number and title: print the one that you need by its number.
 - Before you look into a behaviour of the tree: `$T 'WORDS'` finds the entries of FACTS in the same way, and `$T 'section:HEADING'` prints every entry of a FACTS section. `$T 'titles:HEADING'` prints only the titles of a section, and `grep '^##' explorations/coordinator/FACTS.md` the sections.
 - Before you look into a defect or a strange message: `$T 'ledger-find:WORDS'` prints one line for each ledger row that holds every word.
-- Before you edit a file of the original tree: `python3 explorations/coordinator/tools/ledger.py find --open --cites FILE --all` lists the open ledger rows that cite the file. Read those that your edit can change. In a climb batch, your change also mends the open ones that need no decision, or your report says why one stays (P-180).
+- Before you edit a file of the original tree: `python3 explorations/coordinator/tools/ledger.py find --open --cites FILE --all` lists the open ledger rows that cite the file. Read those that your edit can change.
 - Before you look for the place of a fix, or add a feature: the two queries of "The places of a feature" (below).
 - Before you write that something is new or missing: ask all of them. That is `ledger-find:`, `$T 'index:WORDS'` for the notes, and a search of the whole text of the entries, since a query by words stops at the first titles that match, and a list at ten lines: `grep -n -i -o '.\{0,100\}WORD.\{0,100\}' explorations/coordinator/{FACTS,POSITIONS}.md`.
 
