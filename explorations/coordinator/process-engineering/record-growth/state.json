@@ -4,15 +4,15 @@
   "landed_at": "2026-12-26T00:17:35Z",
   "commit": "3602d9662",
   "phases": [
-    {"n": 1, "name": "What is decided", "status": "done", "batches": 1, "rungs": null},
-    {"n": 2, "name": "The tower flips", "status": "done", "batches": 4, "rungs": null},
-    {"n": 3, "name": "The checker at zero", "status": "done", "batches": 22, "rungs": null},
-    {"n": 4, "name": "The switch-over", "status": "active", "batches": 32, "rungs": null},
-    {"n": 5, "name": "microGPT compiles", "status": "done", "batches": 0, "rungs": null},
-    {"n": 6, "name": "microGPT fast", "status": "active", "batches": 9, "rungs": null}
+    {"n": 1, "name": "What is decided", "status": "done", "batches": 2, "rungs": 4},
+    {"n": 2, "name": "The tower flips", "status": "done", "batches": 4, "rungs": 7},
+    {"n": 3, "name": "The checker at zero", "status": "done", "batches": 23, "rungs": 81},
+    {"n": 4, "name": "The switch-over", "status": "active", "batches": 38, "rungs": 170},
+    {"n": 5, "name": "microGPT compiles", "status": "done", "batches": 5, "rungs": 19},
+    {"n": 6, "name": "microGPT fast", "status": "active", "batches": 12, "rungs": 38}
   ],
   "batches_before_plan": 7,
-  "rungs_before_plan": null,
+  "rungs_before_plan": 27,
   "checker_count": 0,
   "distance": 0,
   "bindings": {"both": 402, "of": 430},

@@ -9,7 +9,8 @@ record-growth/per-batch.csv and, where they exist, record-growth/rungs.csv and y
 between <!-- stand:begin --> and <!-- stand:end --> in revival-story.md and revival-story.html
 in its fixed form, writes the state file record-growth/state.json, adds to
 record-growth/landings.csv each missing row, the landing's and that of each landing that a
-landed line records before it, runs record-growth/measure.py and chart.py, and sets the end of
+landed line records before it, and to record-growth/rungs.csv the rungs of each of these that
+it lacks, runs record-growth/measure.py and chart.py, and sets the end of
 the date range in the HTML's chart alt text to the data's last day; then it writes the GitHub
 Pages copy (docs/revival-story/ with state.json, and docs/index.html, which keeps every other
 page's link that it holds).  --pages writes only that copy.  With --check it reads the values
@@ -43,7 +44,8 @@ LANDINGS = os.path.join(RG, 'landings.csv')
 CHART = os.path.join(RG, 'record-growth.png')
 DATA = [os.path.join(RG, f) for f in ('series.csv', 'changes.csv', 'by-day.csv', 'top-additions.csv', 'per-batch.csv')]
 PER_BATCH = DATA[4]
-RUNGS = os.path.join(RG, 'rungs.csv')                               # another worker's file; may be missing
+RUNGS = os.path.join(RG, 'rungs.csv')                               # may be missing; a run adds a landing's rungs
+BATCH_SCRIPT = 'explorations/coordinator/climb-batch-workflow.js'   # at a landing's commit, it holds the batch's manifest
 STATE = os.path.join(RG, 'state.json')                              # the state file's source copy
 PAGE_URL = 'https://claude.ai/artifact/8Gg1f2ZRXg462qmhcwx1T5'   # the revival page (coordinator/BOOT.md, version 26)
 DOCS = os.path.join(ROOT, 'docs')                                  # GitHub Pages: branch main, folder /docs
@@ -62,6 +64,7 @@ LABELS_BEFORE = ['Phase', 'Checker count', 'Distance', 'Native bindings that bot
                  'microGPT under the interpreter', 'microGPT on the compiler', 'Next']
 # What a bullet says when its source does not give its value.
 UNREAD = 'not shown: the script that writes this block could not read it in the record.'
+COUNTS = 'the phases\' batches and rungs'                            # the log's name for these values of the state file
 # PLAN.md's two tables for this script, each found by its columns, wherever it stands.
 PHASES_TABLE = ['Phase', 'Name', 'State', 'In words']
 SPEED_TABLE = ['Climb batch', 'C4', 'C5', 'Java', 'Facts']
@@ -354,8 +357,8 @@ def phase_counts(v, rrows):
     landed-form lines landed no later than this landing; each has the phase it was planned under (the fixed table for
     phases 1 to 3, the landed-form line from phase 4 on).  Where rungs.csv covers every batch to this landing, a batch
     counts to each phase that one of its rungs is in, and a phase's rungs are its rows there; otherwise every rung count
-    is null and each batch counts to the phase it was planned under.  The batches before the plan, and their rungs, count
-    to no phase: a rung of phase 0 predates the plan.  Returns the counts, and the batches and the rungs before the plan.
+    is null, each batch counts to the phase it was planned under, and the log says so.  The batches before the plan, and
+    their rungs, count to no phase: a rung of phase 0 predates the plan.  Returns the counts, and the batches and the rungs before the plan.
     The README's "The state file" states these rules for the file's readers."""
     cutoff = datetime.strptime(v['landed_at'], '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=timezone.utc)
     rows = [r for r in csv.DictReader(open(PER_BATCH, encoding='utf-8'))]
@@ -401,6 +404,7 @@ def phase_counts(v, rrows):
     counts = {p: {'batches': sum(1 for _, _, ph in plan_batches if ph == p), 'rungs': None} for p in numbered}
     n_before = sum(1 for _, _, ph in batches if ph is None)
     if rrows is None:
+        v['unread'][COUNTS] = '%s is missing' % rel(RUNGS)
         return counts, n_before, None
     by_batch = {}
     for r in rrows:
@@ -409,7 +413,10 @@ def phase_counts(v, rrows):
             stop('%s: the landing commit %s of %s matches %d batches' % (rel(RUNGS), r['landing_commit'], r['batch'], len(match)))
         if match:
             by_batch.setdefault(match[0], []).append(r['phase'])
-    if any(b not in by_batch for b, _, _ in batches):
+    lacks = [(b, c, sorted({r['landing_commit'] for r in rrows if r['batch'] == b})) for b, c, _ in batches if b not in by_batch]
+    if lacks:
+        v['unread'][COUNTS] = '%s holds no rung of %s, so no phase has a count of its rungs, and a batch counts to the phase it was planned under' % (
+            rel(RUNGS), '; '.join('%s at its landing commit %s%s' % (b, c[:9], ' (its rows name %s)' % ', '.join(at) if at else '') for b, c, at in lacks))
         return counts, n_before, None
     early = [b for b, _, _ in plan_batches if '0' in by_batch[b]]
     if early:
@@ -427,12 +434,14 @@ def still_running(v):
     return now if now and now['batch'] not in v['landed'] else None
 
 
-def state(v):
+def state(v, more=()):
     """The state file: the schema of the widget session's handover, Proposal A (fortress-widget-handover-2026-12-15.md),
     with "rungs" beside each phase's "batches", "rungs_before_plan", and the array "rungs": every row of rungs.csv, in
     its order, its batch, rung, phase and label; and, where yardsticks.csv exists, the array "yardsticks": its rows, in
-    its order, each program, step time in ms and positions a step."""
+    its order, each program, step time in ms and positions a step.  more: the rows that a run would add to rungs.csv."""
     rrows = read_rungs()
+    if rrows is not None:
+        rrows += more
     counts, before, rungs_before = phase_counts(v, rrows) if 'states' in v else ({}, None, None)
     phases = []
     for p in sorted(counts, key=int):
@@ -586,6 +595,47 @@ def check_form(path, inner, is_html):
 
 # ---------------------------------------------------------------- the chart's row
 
+def rung_table(batch):
+    """The landing record of a batch: its path, its text, and its rungs in their order, each (name, commit on main)."""
+    rec = os.path.join(EXP, 'compile-ladder', 'climb-batch-%s' % batch, 'RECORD.md')
+    text = open(rec, encoding='utf-8').read()
+    # The table is found by its header, which every record since climb batch 36 has once: no brief names the heading over
+    # it, which was "The landed commits" to climb batch 44 and is "The commits, in their order" in climb batch 44b's.
+    tab = one(r'^%s\n\|[-|]+\|\n((?:\|.*\|\n)+)' % re.escape(RUNGS_TABLE), text, rel(rec) + ', the table of the rungs and their commits', re.M).group(1)
+    rungs = re.findall(r'^\| *([A-Z]+[0-9]*)\b.*\| `([0-9a-f]{7,40})` \|$', tab, re.M)
+    if len(rungs) != tab.count('\n'):
+        raise Unread('%s: %d of the %d rows of the rungs\' table open with a rung\'s name and end in a commit' % (rel(rec), len(rungs), tab.count('\n')))
+    return rec, text, rungs
+
+
+def rung_rows(batch, commit, rrows):
+    """The rows of a landing's rungs that rungs.csv lacks, or none where it holds the batch: the rungs of the landing
+    record's table, each with the phase and the title that the batch's manifest gives it, in the batch script as the
+    landing commit has it.  The label is the title."""
+    name = 'batch %s' % batch
+    if any(r['batch'] == name for r in rrows):
+        return []
+    where = '%s at %s' % (BATCH_SCRIPT, commit[:9])
+    script = git('show', '%s:%s' % (commit, BATCH_SCRIPT))
+    of = one(r"^const BATCH = '([^']+)'", script, where + ', the batch that it names', re.M).group(1)
+    if of != batch:
+        raise Unread('%s holds the manifest of climb batch %s, not of %s' % (where, of, batch))
+    manifest = {i: (ph, t) for i, ph, t in re.findall(
+        r'''^const \w+_ENTRY = \{ id: '([^']+)',.*?\bphase: '([^']+)'.*\n(?: +(?!title:).*\n)*? +title: "((?:[^"\\\n]|\\.)+)"''', script, re.M)}
+    rec, _, rungs = rung_table(batch)
+    lacks = [r for r, _ in rungs if r not in manifest]
+    if lacks:
+        raise Unread('%s gives no phase and title to rung %s of %s' % (where, ', '.join(lacks), rel(rec)))
+    out = []
+    for r, _ in rungs:
+        ph, title = manifest[r]
+        label = re.sub(r'\\(.)', r'\1', title)
+        if not label[1:2].isupper():
+            label = label[:1].lower() + label[1:]
+        out.append(dict(zip(RUNGS_HEADER, [name, commit[:9], utc(commit).strftime('%Y-%m-%d %H:%M:%SZ'), r, ph, label])))
+    return out
+
+
 def landing_row(batch, commit, run_start, earlier=False):
     """The row of a landing that landings.csv lacks, or None; an earlier landing's row takes its run start only from base."""
     rows = list(csv.DictReader(open(LANDINGS, encoding='utf-8')))
@@ -602,14 +652,8 @@ def landing_row(batch, commit, run_start, earlier=False):
     summary_rel = 'explorations/compile-ladder/climb-batch-%s/gate/summary.txt' % batch
     if earlier and not git('show', '--name-only', '--format=', commit, '--', summary_rel).strip():
         stop('commit %s, PLAN-history.md\'s landing of climb batch %s, does not record %s, so it is not the gate\'s tables commit' % (commit, batch, summary_rel))
-    rec = os.path.join(EXP, 'compile-ladder', 'climb-batch-%s' % batch, 'RECORD.md')
-    text = open(rec, encoding='utf-8').read()
-    # The table is found by its header, which every record since climb batch 36 has once: no brief names the heading over
-    # it, which was "The landed commits" to climb batch 44 and is "The commits, in their order" in climb batch 44b's.
-    tab = one(r'^%s\n\|[-|]+\|\n((?:\|.*\|\n)+)' % re.escape(RUNGS_TABLE), text, rel(rec) + ', the table of the rungs and their commits', re.M).group(1)
-    commits = re.findall(r'^\|.*\| `([0-9a-f]{7,40})` \|$', tab, re.M)
-    if len(commits) != tab.count('\n'):
-        raise Unread('%s: %d of the %d rows of the rungs\' table end in a commit' % (rel(rec), len(commits), tab.count('\n')))
+    rec, text, rungs = rung_table(batch)
+    commits = [c for _, c in rungs]
     note = ('landing = the gate\'s tables commit; run start = %s; rungs\' commits from compile-ladder/climb-batch-%s/RECORD.md')
     if run_start is None:
         stop('landings.csv has no row for %s; its run start is its first agent\'s first line in the run\'s transcripts, which '
@@ -805,9 +849,16 @@ def main():
             continue
         if row:
             add.append(row)
-    not_read = ''.join('NOT READ, %s: %s\n' % x for x in v['unread'].items())
+    # the rungs that rungs.csv lacks, in the same way, so that the state file counts this landing's
+    rungs, rrows = [], read_rungs()
+    for b, c in v['earlier'] + [(v['batch'], v['commit'])] if rrows is not None else []:
+        try:
+            rungs += rung_rows(b, c, rrows)
+        except (Stop, OSError) as s:
+            v['unread']['the rungs of batch %s' % b] = str(s)
+    not_read = lambda: ''.join('NOT READ, %s: %s\n' % x for x in v['unread'].items())
     if a.check:
-        st = state_text(state(v))
+        st = state_text(state(v, rungs))
         print()
         print(st, end='')
         for path in (STATE, PAGES_STATE):
@@ -816,13 +867,15 @@ def main():
                               'is the same, byte for byte' if have == st else 'differs and would be rewritten'))
         for row in add:
             print('%s: has no row for %s; the run adds it, at --run-start base: %s' % (rel(LANDINGS), row[0], ','.join(row)))
+        for r in rungs:
+            print('%s: lacks a rung of %s; the run adds it: %s' % (rel(RUNGS), r['batch'], ','.join(r.values())))
         if not add and not any(k.startswith('the chart') for k in v['unread']):
             print('%s: has the row of batch %s and of each landing before it' % (rel(LANDINGS), v['batch']))
-        print(not_read, end='')
+        print(not_read(), end='')
         print('--check: no file changed.')
         return
 
-    tracked = [PAGE_MD, PAGE_HTML, LANDINGS, CHART, STATE] + DATA + PAGES_FILES
+    tracked = [PAGE_MD, PAGE_HTML, LANDINGS, RUNGS, CHART, STATE] + DATA + PAGES_FILES
     before = {p: digest(p) for p in tracked}
     for path, new, _ in files:
         text, s, e = current_block(path)
@@ -834,6 +887,10 @@ def main():
         with open(LANDINGS, 'a', encoding='utf-8', newline='') as f:
             csv.writer(f, lineterminator='\n').writerow(row)
         print('%s: added %s' % (rel(LANDINGS), ','.join(row)))
+    if rungs:
+        with open(RUNGS, 'a', encoding='utf-8', newline='') as f:
+            csv.writer(f, lineterminator='\n').writerows(r.values() for r in rungs)
+        print('%s: added the rungs %s' % (rel(RUNGS), ', '.join('%s of %s' % (r['rung'], r['batch']) for r in rungs)))
     for script in ('measure.py', 'chart.py'):
         r = subprocess.run([sys.executable, os.path.join(RG, script)], cwd=ROOT, capture_output=True, text=True)
         sys.stdout.write(''.join('  %s: %s\n' % (script, ln) for ln in r.stdout.splitlines()))
@@ -854,9 +911,9 @@ def main():
     print('Changed:')
     for p in tracked:
         print('  %-75s %s' % (rel(p), 'changed' if digest(p) != before[p] else 'unchanged'))
-    paths = [rel(p) for p in (PAGE_MD, PAGE_HTML, LANDINGS, CHART, STATE, PAGES_HTML, PAGES_CHART, PAGES_STATE)]
+    paths = [rel(p) for p in (PAGE_MD, PAGE_HTML, LANDINGS, RUNGS, CHART, STATE, PAGES_HTML, PAGES_CHART, PAGES_STATE)]
     print()
-    print(not_read, end='')
+    print(not_read(), end='')
     print('The coordinator then runs, from the repository root:')
     print('  1. git add -- %s && git commit -m "Revival page: where it stands at the landing of climb batch %s, the record chart and the state file regenerated%s" -- %s'
           % (' '.join(paths), v['batch'], '; not read: ' + ', '.join(v['unread']) if v['unread'] else '', ' '.join(paths)))
