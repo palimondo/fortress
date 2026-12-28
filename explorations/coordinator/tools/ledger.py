@@ -11,10 +11,10 @@ cells, and keeps its number wherever it sits:
 The template (the ledger's own head; the rules for its rows are in the
 fortress-repo skill's records.md; the proposal behind it is
 explorations/coordinator/process-engineering/gap-ledger-archaeology.md, 4.1):
-  status       exactly one of POSITIVE-VERIFIED, NEGATIVE-VERIFIED,
-               NEGATIVE-BOUNDED, CONTESTED, RETIRED, FIXED, DUPLICATE
+  status       exactly one of NEGATIVE-VERIFIED, NEGATIVE-BOUNDED,
+               CONTESTED, RETIRED, FIXED, DUPLICATE
   class        `kind (area)`, kind one of the legend's seven, area one of ten;
-               `—` only for POSITIVE-VERIFIED and RETIRED
+               `—` only for RETIRED
   spec         the .tex file and the section heading in quotes; a line number
                only against Specification-1.0-frozen/; `silent` where the
                specification does not say
@@ -202,12 +202,12 @@ CELLS = ('num', 'claim', 'status', 'class', 'spec', 'reproducer', 'found_by', 'n
 # A header title to its cell; R-83's table names its notes "why unsettled".
 HEADER_NAMES = dict(zip(HEADER, CELLS), **{'why unsettled': 'notes'})
 
-STATUSES = ('POSITIVE-VERIFIED', 'NEGATIVE-VERIFIED', 'NEGATIVE-BOUNDED', 'CONTESTED', 'RETIRED', 'FIXED', 'DUPLICATE')
+STATUSES = ('NEGATIVE-VERIFIED', 'NEGATIVE-BOUNDED', 'CONTESTED', 'RETIRED', 'FIXED', 'DUPLICATE')
 CLOSED = ('FIXED', 'DUPLICATE', 'RETIRED')
 OPEN_DEFECT = ('NEGATIVE-VERIFIED', 'NEGATIVE-BOUNDED', 'CONTESTED')
 ON_PURPOSE = ('design limit', 'deliberate')
 PLANS = ('coordinator/PLAN.md', 'coordinator/review-queue.md')   # from the ledger's folder
-NO_CLASS = ('POSITIVE-VERIFIED', 'RETIRED')
+NO_CLASS = ('RETIRED',)
 KINDS = ('implementation gap', 'library gap vs spec', 'library bug', 'design limit', 'deliberate', 'typesetter', 'packaging')
 AREAS = ('parser', 'walk', 'checker', 'codegen', 'runtime', 'library', 'prelude', 'specification', 'tests', 'tools')
 DASH = '—'
@@ -330,7 +330,7 @@ class Row:
 
     @property
     def status_word(self):
-        """The status, or for a cell that is not one word of the seven, the first such word it opens with."""
+        """The status, or for a cell that is not one word of the six, the first such word it opens with."""
         s = self.status
         if s in STATUSES:
             return s
@@ -665,11 +665,11 @@ class Linter:
             out.append(('number', 'the # cell is not a number: %s' % clip(row.cells[0] if row.cells else '', 20)))
         status = row.status
         if status not in STATUSES:
-            out.append(('status', 'not one word of the seven: %s' % clip(status, 70)))
+            out.append(('status', 'not one word of the six: %s' % clip(status, 70)))
         k = row.klass
         if k == DASH:
             if status not in NO_CLASS:
-                out.append(('class', '%s only for POSITIVE-VERIFIED and RETIRED' % DASH))
+                out.append(('class', '%s only for RETIRED' % DASH))
         elif not CLASS.match(k):
             out.append(('class', 'not `kind (area)`: %s' % clip(k, 70)))
         out += self.lint_spec(row.spec)
@@ -895,7 +895,7 @@ def cmd_count(a, p):
     rows = Ledger(p.ledger).rows
     status, kind, area = collections.Counter(), collections.Counter(), collections.Counter()
     for r in rows:
-        status[r.status if r.status in STATUSES else '(not one word of the seven)'] += 1
+        status[r.status if r.status in STATUSES else '(not one word of the six)'] += 1
         m = CLASS.match(r.klass)
         if m:
             kind[m.group(1)] += 1

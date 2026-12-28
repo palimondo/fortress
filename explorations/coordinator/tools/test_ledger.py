@@ -236,6 +236,7 @@ class LedgerTest(unittest.TestCase):
     def test_add_refused(self):
         text = self.read()
         for bad, rule in ((GOOD.replace('NEGATIVE-VERIFIED', 'NEGATIVE-VERIFIED + POSITIVE-VERIFIED'), 'status'),
+                          (GOOD.replace('NEGATIVE-VERIFIED', 'POSITIVE-VERIFIED'), 'status'),    # that something works gets no row
                           (GOOD.replace('implementation gap (walk)', 'implementation gap'), 'class'),
                           (GOOD.replace('(made up', 'with `a || b` (made up'), None),
                           (GOOD.replace('`basic/operators/precedence.tex`', '`basic/operators/precedence.tex:26`'), 'spec-line'),

@@ -54,7 +54,7 @@ Each entry is one line that starts with its permanent number: `F-87` in FACTS, `
 
 **A gap is a place where the Fortress in this tree is not what it is meant to be.** What it is meant to be, the specification says first, then the team's papers and library, and the decisions of the curator. One of these is that both paths give the same answer. Where the sources disagree, or are all silent, the open question is a gap too. What the team built so on purpose is no gap, unless a source or a decision speaks against it. Each gap that the work meets and a run shows gets a row, unless it is repaired at once. The row is a bug report. It stays open until the gap is repaired or its question is settled. Whoever next edits the file with the fault repairs it, or says why it stays (P-180).
 
-`exploring.md`, "Weighing the sources", says which source wins where two disagree. Some rows hold no gap, but what works (`POSITIVE-VERIFIED`) or what is so on purpose (the kinds `deliberate` and `design limit`).
+`exploring.md`, "Weighing the sources", says which source wins where two disagree. Some rows hold no gap, but what is so on purpose (the kinds `deliberate` and `design limit`). That something works gets no row.
 
 A row is one line of eight cells, at most 1,200 characters, in the table of a topic section. It keeps its number for good.
 
@@ -64,7 +64,7 @@ A row is cited as `R-307`, as an entry is cited as `F-87`. A list of rows is wri
 
 A row's specification cell cites the passage that the gap departs from. A row points to the specification, never the other way (`specification.md`, "Changing the text: the revision form").
 
-- Its status is one of seven words: `POSITIVE-VERIFIED`, `NEGATIVE-VERIFIED`, `NEGATIVE-BOUNDED`, `CONTESTED`, `RETIRED`, `FIXED`, `DUPLICATE`. The last three close a row. The row template (below) defines each.
+- Its status is one of six words: `NEGATIVE-VERIFIED`, `NEGATIVE-BOUNDED`, `CONTESTED`, `RETIRED`, `FIXED`, `DUPLICATE`. The last three close a row. The row template (below) defines each.
 - Its class is a kind and an area, such as `implementation gap (checker)`.
 - The earlier text of a changed row is in `explorations/fortress-gap-ledger-history.md`.
 

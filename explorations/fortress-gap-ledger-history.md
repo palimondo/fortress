@@ -26903,3 +26903,9 @@ rewritten
 rewritten
 
 | 40 | a big-operator name admits exactly one nullary declaration per program, so Σ is not extensible by addition: a user `opr SUM()` beside the library's is refused | NEGATIVE-VERIFIED | design limit (walk) | `Specification-1.0-frozen/basic/overloading.tex:99-105`, "Principles of Overloading" | none | ours, astra, blinded | Two nullary declarations have the same empty value parameter list, and static parameters must agree and do not decide overloading, so walk refuses the pair: `fails because their parameter lists have the same types`. A consequence of R-39's nullary protocol; two more: `BIG CUP` from `Set` and `Map` cannot coexist in one component (R-101), and a user big operator must be written in the library's two-declaration form (R-137). Probe `explorations/spec-probes/p6_sum.fss`, in the parent of `e879b6a44`. |
+
+### Row 30
+
+rewritten
+
+| 30 | a **top-level** `opr` declaration is component-scoped: library generic code (`SUM`) cannot see it, so `SUM` over a user `Number` `W` whose `+` is top-level fails to dispatch inside the library's reduction | NEGATIVE-VERIFIED | design limit (walk) | `Specification/basic/components/source-code.tex`, "Import Statements" | none | ours | 'Failed to find any matching overload, args = (W,W)' in `SumReduction`'s `join(a: T, b: T): T = a + b` (`Library/FortressLibrary.fss:3448` at c124c6b65), whose candidates are the library's `+` alone, while `W(1.0) + W(2.0)` in the component prints `W(3.0)`; exit 1. Probe `explorations/gap-ledger-probes/g10.fss`, in the parent of e879b6a44. A user call site does see an api's top-level `opr` (R-215). Its API counterpart is R-132: an object's operators declared as *functional methods* in an `.fsi` do cross the boundary. Workaround: a functional method (R-31). |
