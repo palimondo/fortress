@@ -114,3 +114,5 @@
 {"id": "a343c2ee-37b5", "file": "tools/numbers.py", "how": "read", "part": "1-30, filtered"}
 {"id": "a343c2ee-37b5", "file": "PLAN.md", "how": "read", "part": "36-42, filtered"}
 {"id": "ce2b2523-300a", "file": "explorations/fortress-gap-ledger.md", "version": "d3cc9ceed27e", "how": "read", "part": "R-1398"}
+{"id": "3682087f-dc8b", "file": "explorations/coordinator/process-engineering/ledger-origins-2026-12-28/tools/ledger-origins.js", "version": "31d55dd23d14", "how": "searched", "part": "79-79 81-81", "words": "const base\\|label: .report\\|label: .second reader\\|Two judges read"}
+{"id": "3682087f-dc8b", "file": "explorations/coordinator/process-engineering/ledger-origins-2026-12-28/tools/ledger-origins.js", "version": "31d55dd23d14", "how": "searched", "part": "79-79 81-81", "words": "First read what a gap"}
