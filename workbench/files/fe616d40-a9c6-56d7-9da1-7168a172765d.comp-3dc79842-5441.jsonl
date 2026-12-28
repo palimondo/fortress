@@ -1,0 +1,8 @@
+{"lens": "files", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-3dc79842-5441", "on": {"conversation": "open"}, "by": "lenses.py@87a104ee54", "made": "2026-12-28T06:35Z"}
+{"id": "44fdc9e0-e10a", "timestamp": "2026-12-28T06:33:40.889Z", "file": ".claude/skills/coordinator/SKILL.md", "version": "57aa4e1ed6df", "how": "given", "part": "part"}
+{"id": "44fdc9e0-e10a", "timestamp": "2026-12-28T06:33:40.889Z", "file": ".claude/skills/fortress-repo/SKILL.md", "version": "185c330b8757", "how": "given"}
+{"id": "10648644-21d9", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 1"}
+{"id": "d2124a8a-1920", "file": ".claude/skills/fortress-repo/SKILL.md", "version": "185c330b8757", "how": "loaded"}
+{"id": "af40260c-07f4", "timestamp": "2026-12-28T06:33:52.188Z", "file": ".claude/skills/fortress-repo/SKILL.md", "version": "185c330b8757", "how": "given"}
+{"id": "f672f86b-5a08", "file": ".claude/skills/coordinator/SKILL.md", "version": "57aa4e1ed6df", "how": "loaded"}
+{"id": "6a7526e0-b7b5", "timestamp": "2026-12-28T06:33:52.230Z", "file": ".claude/skills/coordinator/SKILL.md", "version": "57aa4e1ed6df", "how": "given"}
