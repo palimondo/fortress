@@ -67,4 +67,4 @@ The step whose red line the repair mends runs again, unless the red line names o
 
 The specification is the standard, and the decisions on record bind. Say which claims of each side were right.
 
-Write the ruling to `explorations/compile-ladder/climb-batch-$BATCH/JUDGE-$KIND.md`, and commit it on `main` without a push. If the file already holds this ruling, an earlier launch of you wrote it: complete it, and return it. If it holds a `stop` whose reason is that a repair had already been made, that reason is gone: rule `repair`, with the instructions that stand there once you have checked them, and say so in the file.
+Write the ruling to `explorations/compile-ladder/climb-batch-$BATCH/JUDGE-$KIND.md`, commit it on `main`, and push. If the file already holds this ruling, an earlier launch of you wrote it: complete it, and return it. If it holds a `stop` whose reason is that a repair had already been made, that reason is gone: rule `repair`, with the instructions that stand there once you have checked them, and say so in the file.

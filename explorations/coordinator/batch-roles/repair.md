@@ -4,11 +4,11 @@ A judge has ruled on the merged tree, and you carry the ruling out. Do what the 
 
 Carry out the instructions in order. Where one is wrong against a source, do what the source says, and write down why. A change of code has its test first, where a program can show the goal. What you did and why goes into `REPAIR-$KIND.md` in the same folder.
 
-If a commit stands after the judge's, or the tree holds uncommitted changes, an earlier launch of you left them: `headBefore` is then the parent of its first commit.
+If a commit or an uncommitted change that carries out this ruling is there already, an earlier launch of you left it: `headBefore` is then the parent of its first commit.
 
 ## What runs again after you
 
-Only what your commits can change runs again. That is decided from the ruling and from what you return: the hashes before your first commit and after your last, and in `pathsChanged` every path that `git diff --name-only <before> <after>` prints. Where something of this is missing, everything runs again.
+Only what your commits can change runs again. That is decided from the ruling and from what you return: the hashes before your first commit and after your last, and in `pathsChanged` every path that your own commits changed (`git show --name-only --format= <your commits>`). Where something of this is missing, everything runs again.
 
 - **Test files:** run `explorations/coordinator/tools/after-repair/tests-reached.py <before>` after your last commit. It prints the tests that your change can reach, yours and those that import one of them, and how each runs. Run each:
   - `walk`: `harness-one.sh`, all in one call;
@@ -26,7 +26,7 @@ If your message holds the gate's red lines, name in `answered` each line, by its
 ## The rest
 
 - A row that your commit fixes cannot be closed in that commit. Return it in `rowsOwed` with its test, and the landing closes it. A row that the batch closed and that is not fixed after all cannot be opened again: add a new one for what stays broken, and name the closed one in it.
-- If your message holds points that hold the push, say of each in `holdsSettled` whether the tree now keeps the decision that it broke, with the command that shows it. If the ruling does not reach one, say so and check nothing.
+- If your message holds points that stand open, say of each in `openSettled` whether the tree now keeps the decision that it broke, with the command that shows it. If the ruling does not reach one, say so and check nothing.
 - If the judge left items for the curator, enter them in PLAN as `record.md` says of the items.
 
-Commit on `main` without a push. Do not run the gate.
+Commit on `main`, and push. Do not run the gate.

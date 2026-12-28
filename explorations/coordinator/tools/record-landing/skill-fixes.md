@@ -15,7 +15,7 @@ A flag is a question about the text, and no order to add to it. Meet it with a c
 
 ## Committing
 
-Run `python3 explorations/coordinator/tools/skills-lint.py` on the files you changed. Commit by named paths, as your standing brief says, with the subject "fortress-repo: the cold read of" and the batch's landing. Do not push.
+Run `python3 explorations/coordinator/tools/skills-lint.py` on the files you changed. Commit by named paths, as your standing brief says, with the subject "fortress-repo: the cold read of" and the batch's landing.
 
 ## Your report
 

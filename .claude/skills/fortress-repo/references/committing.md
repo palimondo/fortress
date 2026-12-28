@@ -3,7 +3,7 @@
 **scratch**
 : Files and folders that your work makes and `main` does not keep: logs, captured and raw run output, copies of tools, lists and private caches folders.
 
-Your brief says whether you commit and push, and on which branch. If it says nothing, commit on your current branch, and push it.
+**Whoever makes a thing commits it, and pushes it at once,** each piece as it is finished. A lost machine then takes nothing, and everybody can see the work on GitHub. Your brief can name the branch. If it names none, it is your current one.
 
 ## What to commit
 
@@ -40,13 +40,12 @@ One command that names its paths makes a commit:
 
 - If you work on your own branch, push it: `git push -u origin <branch>` the first time, then `git push`. If somebody else has pushed to it since, take their commits in and push again. Your brief says how the branch reaches `main`.
 - A session in a cloud container cannot delete a branch on GitHub (the `cloud-container` skill, "Rules for every agent"). Removing a worktree leaves its branch. The curator knows of the old branches and deletes them.
-- If you work on `main`, other agents commit to it too.
-  1. `git log origin/main..main` lists the commits that are not pushed yet. Your commits are those whose hashes your own `git commit` printed.
-  2. Another agent pushes right after it commits, so its commit leaves the list shortly. If it stays, push nothing, and say so in your report.
-  3. Once the list holds only your commits, this one command pushes the three refs. Wait for it to end:
+- If you work on `main`, this one command pushes the three refs. Wait for it to end:
 
-         git push --atomic origin main main:claude/worker-brief-fable-vnnuv8 main:blinded-fable
+      git push --atomic origin main main:claude/worker-brief-fable-vnnuv8 main:blinded-fable
 
-     Send it as it stands, alone in a Bash call: this text is what the settings allow. It runs in the tree that your session started in. If it fails, the Bash tool says so by itself. With `--atomic`, the three refs update together or not at all. The platform rebuilds a lost container from `blinded-fable`.
+  Send it as it stands, alone in a Bash call: this text is what the settings allow. It runs in the tree that your session started in. If it fails, the Bash tool says so by itself. With `--atomic`, the three refs update together or not at all. The platform rebuilds a lost container from `blinded-fable`.
+
+  Other agents commit to `main` too. Your push takes their commits along, as theirs takes yours. If git refuses the push because GitHub is ahead, take its commits in, `git fetch origin` and `git merge --no-edit origin/main`, and push again.
 - The branches for you to push are those that this section or your brief names.
-- Git's message names a refused ref. Report the message and what is not pushed, and look for no way around it (`session.md`, "When the automatic permission check refuses a call").
+- If git refuses the push for another reason, or the permission check refuses it, report the message and what is not pushed. Look for no way around it (`session.md`, "When the automatic permission check refuses a call").

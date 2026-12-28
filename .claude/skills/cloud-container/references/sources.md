@@ -174,3 +174,11 @@ From `cold-read-2.md` (the coordinator's scratchpad, `skill-outline/checks/`), w
 ## A check-in at the weekly reset, 2026-12-25
 
 - `stops.md`, "The weekly usage limit": the curator's order, as the coordinator's task quotes it: "Arm reminder for both sessions to resume after reset." The time of the reset: `coordinator`, `references/delegating.md`, "Which tier runs what".
+
+## Committing and pushing, 2026-12-28
+
+The study with the curator's words: `explorations/coordinator/process-engineering/commit-and-push-2026-12-26/REPORT.md`.
+
+- `SKILL.md`, "Rules for every agent": every agent pushes as it goes, and the clause on the brief is struck. The curator, `f8677d2d-b2a7`, "Workers should be committing themselves as they go", and `4054ddb5-b112`, on pushing. The clause was the coordinator's, of 2026-10-13 (`8ca0d7e615`).
+- The same section, the git-check reminder: "or push" is struck, since every commit is pushed. The skill writer's.
+- `references/stops.md`, "A VM restart that rolls the disk back", step 3: "your own commits" is struck, since a push takes along what others committed. The coordinator (`fortress-repo`, `references/sources.md`, "Committing and pushing, 2026-12-28").

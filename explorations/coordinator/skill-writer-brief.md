@@ -30,7 +30,7 @@ The curator directs this restoration. He reads the skills on a phone, cold. Ever
       Co-Authored-By: Claude <noreply@anthropic.com>
       Claude-Session: https://claude.ai/code/session_01AmiXNpJxQ6TBwec4vJZHDB
 
-- Do not push: a cold read comes first, and the coordinator pushes. Leave the pages alone.
+- Push each commit at once, as `.claude/skills/fortress-repo/references/committing.md`, "Pushing", says. Every agent reads the skills from the disk, so an edit in the main tree takes effect at once. That is right for a dead path or a wrong fact. A change of what somebody does is written on a branch in a worktree, which the task names, and pushed there: `git push origin <branch>`. It reaches `main` after the cold read and your fixes. Leave the pages alone.
 - Name a model by its tier, never by its identifier.
 
 ## Your report
