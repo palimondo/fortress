@@ -4,11 +4,7 @@
 
 ## Held in chat (2026-12-28)
 
-- (`b4654ac0-e4b9`) **His order: a plan for a study of the gap ledger, in work with a clone.** His words: "I want you to prepare a plan for a study of gaps in the ledger. I want to understand what fraction of these are caused by revival and which were present in the original tree. I want you to devise a metric and workflow (using ultracode practices) for this purpose. This is triggered by the fact that we are still opening more rows than we are closing. Is this because of low quality of the new code, lack of proper QA or other testing practices? What other factors can be causing this?" He gets the plan with its cost. The study itself has no go yet.
-
-## Held in chat (2026-12-28)
-
-- 17:38 (`b4654ac0-e4b9`, `04a73e51-c3c2`) **The study of where the ledger's gaps come from is planned and waits for his go:** `process-engineering/ledger-origins-2026-12-28/PLAN.md`. He asked for the plan, the measure and the workflow; the trial of 40 rows, the thresholds and the price of about 8M tokens are the coordinator's. Before the whole run, Fable reads the plan. The team's code stands built for it in `/home/user/fortress-sealed`.
+- 17:38 (`b4654ac0-e4b9`, `04a73e51-c3c2`) **The study of where the ledger's gaps come from is planned and waits for his go:** `process-engineering/ledger-origins-2026-12-28/PLAN.md`. His words: "I want you to prepare a plan for a study of gaps in the ledger. I want to understand what fraction of these are caused by revival and which were present in the original tree. I want you to devise a metric and workflow (using ultracode practices) for this purpose. This is triggered by the fact that we are still opening more rows than we are closing. Is this because of low quality of the new code, lack of proper QA or other testing practices? What other factors can be causing this?" The trial of 40 rows, the thresholds and the price of about 8M tokens are the coordinator's. Before the whole run, Fable reads the plan. The team's code stands built for it in `/home/user/fortress-sealed`.
 
 ## Held in chat (2026-12-26)
 
