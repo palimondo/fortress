@@ -116,3 +116,8 @@
 {"id": "ce2b2523-300a", "file": "explorations/fortress-gap-ledger.md", "version": "d3cc9ceed27e", "how": "read", "part": "R-1398"}
 {"id": "3682087f-dc8b", "file": "explorations/coordinator/process-engineering/ledger-origins-2026-12-28/tools/ledger-origins.js", "version": "31d55dd23d14", "how": "searched", "part": "79-79 81-81", "words": "const base\\|label: .report\\|label: .second reader\\|Two judges read"}
 {"id": "3682087f-dc8b", "file": "explorations/coordinator/process-engineering/ledger-origins-2026-12-28/tools/ledger-origins.js", "version": "31d55dd23d14", "how": "searched", "part": "79-79 81-81", "words": "First read what a gap"}
+{"id": "7f9088e5-cefd", "file": "explorations/coordinator/process-engineering/ledger-origins-2026-12-28/evidence/how-the-ledger-came-about.md", "version": "dbe2db29f905", "how": "read"}
+{"id": "b926b8b7-22c4", "file": "explorations/coordinator/batch-roles/rung.md", "version": "a689c00666dc", "how": "searched", "part": "20-20 36-36 39-39, filtered", "words": "ledger\\|open row"}
+{"id": "b926b8b7-22c4", "file": "explorations/coordinator/batch-roles/every-role.md", "version": "4f203f93519f", "how": "searched", "part": "25-25, filtered", "words": "ledger\\|open row"}
+{"id": "b926b8b7-22c4", "file": "explorations/coordinator/batch-roles/planner.md", "version": "26aabb0ecd36", "how": "searched", "part": "18-18, filtered", "words": "ledger\\|open row"}
+{"id": "b926b8b7-22c4", "file": "explorations/coordinator/climb-batch-workflow.js", "version": "4e9a006896ec", "at": "e26f6a9bd4^", "how": "read", "part": "part"}
