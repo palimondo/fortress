@@ -121,3 +121,10 @@
 {"id": "b926b8b7-22c4", "file": "explorations/coordinator/batch-roles/every-role.md", "version": "4f203f93519f", "how": "searched", "part": "25-25, filtered", "words": "ledger\\|open row"}
 {"id": "b926b8b7-22c4", "file": "explorations/coordinator/batch-roles/planner.md", "version": "26aabb0ecd36", "how": "searched", "part": "18-18, filtered", "words": "ledger\\|open row"}
 {"id": "b926b8b7-22c4", "file": "explorations/coordinator/climb-batch-workflow.js", "version": "4e9a006896ec", "at": "e26f6a9bd4^", "how": "read", "part": "part"}
+{"id": "738c19be-8db4", "file": "explorations/coordinator/batch-roles/rung-new.md", "version": "51ecc4bc3e28", "how": "searched", "part": "5-5", "words": "open ledger rows\\|open rows\\|fault lies\\|P-180"}
+{"id": "738c19be-8db4", "file": "explorations/coordinator/batch-roles/rung-patch.md", "version": "6493b0ff3f2b", "how": "searched", "part": "3-3", "words": "open ledger rows\\|open rows\\|fault lies\\|P-180"}
+{"id": "738c19be-8db4", "file": "explorations/coordinator/batch-roles/skeptic.md", "version": "d9b67cf48e6c", "how": "searched", "part": "19-19", "words": "open ledger rows\\|open rows\\|fault lies\\|P-180"}
+{"id": "738c19be-8db4", "file": ".claude/skills/fortress-repo/SKILL.md", "version": "858e2a7375ea", "how": "searched", "part": "126-126 148-148", "words": "open ledger rows\\|open rows\\|fault lies\\|P-180"}
+{"id": "738c19be-8db4", "file": ".claude/skills/fortress-repo/references/records.md", "version": "c2d1425609a5", "how": "searched", "part": "53-53 55-55 57-57 59-59 61-61 63-63 65-65 67-69 71-71 73-73 75-75 87-87", "words": "open ledger rows\\|open rows\\|fault lies\\|P-180"}
+{"id": "738c19be-8db4", "file": ".claude/skills/fortress-repo/references/tests-writing.md", "version": "c00f4026f63c", "how": "searched", "part": "131-131", "words": "open ledger rows\\|open rows\\|fault lies\\|P-180"}
+{"id": "738c19be-8db4", "file": ".claude/skills/fortress-repo/references/records.md", "version": "c2d1425609a5", "how": "read", "part": "part, filtered"}
