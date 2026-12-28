@@ -1,18 +1,18 @@
 # Fortress gap ledger
 
-The gap ledger records, one claim to a row, where the revival's tree departs from Fortress as its specification and the team's papers describe it: what fails, what works that a source doubted, and what a source claimed wrongly. Each row carries its status, its kind and area, the specification's word on it, a reproducer, and who found it; the open rows are the bug reports that the work fixes. A row keeps its number for good, wherever it sits: a fixed or repeated row becomes one line in its place, and the full earlier line of every changed row is in `explorations/fortress-gap-ledger-history.md`.
+The gap ledger holds the known gaps, the places where the Fortress in this tree is not what it is meant to be, one to a row. The `fortress-repo` skill's `references/records.md`, "The gap ledger", says what a gap is and which one gets a row. Some rows hold what works that a source doubted, what a source claimed wrongly, or what is so on purpose. Each row carries its status, its kind and area, the specification's word on it, a reproducer, and who found it; the open rows are the bug reports that the work fixes. A row keeps its number for good, wherever it sits: a fixed or repeated row becomes one line in its place, and the full earlier line of every changed row is in `explorations/fortress-gap-ledger-history.md`.
 
 Read a row with `explorations/coordinator/tools/facts-extract.sh 'ledger:N'`, and find rows with `explorations/coordinator/tools/facts-extract.sh 'ledger-find:WORDS'`; do not read this file whole. Write it only with `explorations/coordinator/tools/ledger.py` (`add FILE --section TITLE`, `note`, `rewrite N FILE`, `close`, `duplicate`), which checks every line it writes against the template below and keeps the history; `ledger.py count` prints the counts by status, kind and area, `ledger.py check` lints the whole file, and `ledger.py landing-check BASE` runs the checks of a landing since BASE.
 
 ## The row template
 
-A row is one line of eight cells, `| # | claim | status | class | spec citation | reproducer | found by | notes / workaround |`, at most 1,200 characters, in the table of its topic section, in number order. A pipe inside a cell is written `\|`. (POSITIONS, "The gap ledger's form"; the proposal behind it is `explorations/coordinator/process-engineering/gap-ledger-archaeology.md`, section 4.)
+A row is one line of eight cells, `| # | claim | status | class | spec citation | reproducer | found by | notes / workaround |`, at most 1,200 characters, in the table of its topic section, in number order. A pipe inside a cell is written `\|`. (The rules for the rows: `references/records.md` of the `fortress-repo` skill, "The gap ledger" and "Writing to the record"; the proposal behind the template is `explorations/coordinator/process-engineering/gap-ledger-archaeology.md`, section 4.)
 
 - **#**: the row's number, the next free one when it is added; never reused, renumbered or given to another row. 148 is vacant.
 - **claim**: at most 300 characters, whose first 150 name the defect or the capability: what fails or what holds, and where.
 - **status**: exactly one word of seven, with no second status and nothing in brackets:
   - `POSITIVE-VERIFIED`: it works; it ran and its output is recorded.
-  - `NEGATIVE-VERIFIED`: the specification settles it and the reproducer confirms it. A row with one half fixed stays `NEGATIVE-VERIFIED`, and its notes say which half is fixed.
+  - `NEGATIVE-VERIFIED`: a source settles it and the reproducer confirms it. Where the spec citation is `silent`, the notes say in words what settles it, such as a paper or the library of the team's, or a decision of the curator's. If nothing does, the row is `CONTESTED`. A row with one half fixed stays `NEGATIVE-VERIFIED`, and its notes say which half is fixed.
   - `NEGATIVE-BOUNDED`: the failure reproduces; the mechanisms tried are named and are not exhaustive.
   - `CONTESTED`: unsettled; the notes say why.
   - `RETIRED`: a source's claim falsified here, kept so that it is not derived again.

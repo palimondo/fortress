@@ -186,7 +186,7 @@ A text to read goes on a page, where he can hear it and comment on it. A questio
 - `review-queue.md`: each question that waits for the curator, numbered, with the work that needs the answer. It takes a consequential decision, a decision of the early weeks that goes past him again (`references/road.md`), and a landed one to which he objected. It holds open items alone. `review-queue-history.md`: each item that is settled, word for word, with what settled it.
 - `BOOT.md`, the boot note: what runs now and what waits. `HELD.md`, the held list: what the two of you will come back to.
 - `INDEX.md`: a line for each note under `explorations/`. The notes hold the detail.
-- `explorations/fortress-gap-ledger.md`: the gaps between the team's design and the tree, a row each.
+- `explorations/fortress-gap-ledger.md`: the known gaps, the places where Fortress is not yet what it is meant to be, a row each.
 - The skills: how to work. This one is for you, `fortress-repo` for the workers, `cloud-container` for the platform.
 
 **A question or an order of work that stands only in the talk is lost.** A question's home is its review-queue item. Open the item when you put the question, and give its number, not its text, in every other file. When the curator decides the order of the work or its next target, rewrite PLAN's phases to it. Do it, or have a worker do it, before the next batch is planned: the batches follow the phases, not a note beside them. The questions that the new order needs get their items then, and the boot note names the one that now comes first.

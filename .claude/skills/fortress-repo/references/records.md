@@ -16,7 +16,7 @@ A point to report is a kind of change or finding that the curator wants to revie
 
 A report has these items, whatever else the brief asks for. Leave out an item for which the work has nothing, all but the one for FACTS:
 
-- **Defects.** Each defect that you measured, and the test or ledger row that records it (`tests-writing.md`, "How a defect is recorded"). Also each defect that you read in the code and could not reproduce, with its file:line and the words "no run shows it".
+- **Defects.** Each defect that you measured, with the test and the ledger row that record it (`tests-writing.md`, "How a defect is recorded"). Also each defect that you read in the code and could not reproduce, with its file:line and the words "no run shows it".
 - **Sentences of the specification made false.** Each sentence of the specification that your change makes false, quoted with its file and line. It can state the rule that you changed (P-95: the text changes with the language). Or it says what walk or the compiled path does. Then it stands in a `\revision` or `\note{}` box beside a passage, in an entry of Appendix I (`Specification/appendices/changes.tex`), or in the front matter (`Specification/fortress/preamble.tex`).
 - **Decisions.** Each choice that you made among alternatives, as a decision apart from the findings: what you chose, the alternatives, and the evidence, cited. For a choice that no decision of the curator covers, also that, and the reading that you acted on.
 - **Points to report.** Each point that your brief names and the work reached, with its evidence, also one that only part of the work reached.
@@ -52,7 +52,9 @@ Each entry is one line that starts with its permanent number: `F-87` in FACTS, `
 
 ## The gap ledger
 
-The ledger's rows are the bug reports that the work fixes.
+**A gap is a place where the Fortress in this tree is not what it is meant to be.** What it is meant to be, the specification says first, then the team's papers and library, and the decisions of the curator. One of these is that both paths give the same answer. A conflict between two sources that nobody has decided yet is a gap too. What the team built so on purpose is none, unless a decision of the curator wants it otherwise. Each gap that the work meets and does not repair at once gets a row, with a way to see it. The row is a bug report: it stays open until the gap is repaired, and it is no place to leave one.
+
+`exploring.md`, "Weighing the sources", says which source wins where two disagree. Some rows hold no gap, but what works (`POSITIVE-VERIFIED`) or what is so on purpose (the kinds `deliberate` and `design limit`).
 
 A row is one line of eight cells, at most 1,200 characters, in the table of a topic section. It keeps its number for good.
 
@@ -82,7 +84,7 @@ Each of these moments has its query, which takes seconds:
 - Before you choose among ways to do something: `$T 'positions:WORDS'` finds the curator's decisions by the words that come to your mind, in any order. It prints the decision if one title holds them all. Otherwise it lists the nearest by number and title: print the one that you need by its number.
 - Before you look into a behaviour of the tree: `$T 'WORDS'` finds the entries of FACTS in the same way, and `$T 'section:HEADING'` prints every entry of a FACTS section. `$T 'titles:HEADING'` prints only the titles of a section, and `grep '^##' explorations/coordinator/FACTS.md` the sections.
 - Before you look into a defect or a strange message: `$T 'ledger-find:WORDS'` prints one line for each ledger row that holds every word.
-- Before you edit a file of the original tree: `python3 explorations/coordinator/tools/ledger.py find --cites FILE` lists the ledger rows that cite the file. Read those that your edit can change. In a climb batch, your change also mends the open ones that need no decision, or your report says why one stays (P-180).
+- Before you edit a file of the original tree: `python3 explorations/coordinator/tools/ledger.py find --open --cites FILE --all` lists the open ledger rows that cite the file. Read those that your edit can change. In a climb batch, your change also mends the open ones that need no decision, or your report says why one stays (P-180).
 - Before you look for the place of a fix, or add a feature: the two queries of "The places of a feature" (below).
 - Before you write that something is new or missing: ask all of them. That is `ledger-find:`, `$T 'index:WORDS'` for the notes, and a search of the whole text of the entries, since a query by words stops at the first titles that match, and a list at ten lines: `grep -n -i -o '.\{0,100\}WORD.\{0,100\}' explorations/coordinator/{FACTS,POSITIONS}.md`.
 

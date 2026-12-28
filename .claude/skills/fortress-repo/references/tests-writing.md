@@ -128,13 +128,15 @@ In the compiled test folders, the harness asks two things: whether the `.test` f
 
 ## How a defect is recorded
 
-**A defect that you have seen leaves something behind that notices when it is gone.** Told only in a report, it is forgotten, and somebody finds it again. The curator wants defects mended as the work goes on (P-180), so a repair comes first. What stays for later gets its test now, while you have the case before you. On the day on which somebody mends the defect, perhaps without knowing it, the test turns red and says so.
+**A defect that you have seen leaves something behind that notices when it is gone.** Told only in a report, it is forgotten, and somebody finds it again. The curator wants defects mended as the work goes on (P-180), so a repair comes first. What stays for later gets its test and its ledger row now, while you have the case before you. By the row, a later worker and the planner find the defect. On the day on which somebody mends the defect, perhaps without knowing it, the test turns red and says so.
+
+**Ask first whether the team meant it.** A comment, a commit, or the way the library checks elsewhere can show it. What they built so on purpose is no defect, unless a decision of the curator wants it otherwise. The team's native arrays check no bounds, because the library checks them above. That was once filed as a defect. Five agents read the row, each took its proposed fix as the task, and correct code was changed.
 
 There are three ways to record a defect that a run has shown:
 
 1. Your change repairs it: an assertion in your plain gated test. It needs no `XXX` stage.
-2. It is deferred, and a rule of `revival-changes.md` or the specification settles what is right: a gated `XXX` test that asserts the right answer. A crash is a failure too, so this works also if walk crashes on the program. A deferred defect of a program that the checker accepts and that then fails the JVM's verification (`VerifyError`), linkage or a range check at run time is one of these.
-3. It is deferred, and no such rule settles it, or a conflict leaves it open (`exploring.md`): a test that asserts today's behaviour, so that a change is noticed, and a row in the gap ledger, which holds the question (`records.md`).
+2. It is deferred, and a source or a decision settles what is right (`records.md`, "The gap ledger"): a gated `XXX` test that asserts the right answer, and a ledger row whose reproducer is this test. A crash is a failure too, so this works also if walk crashes on the program. A deferred defect of a program that the checker accepts and that then fails the JVM's verification (`VerifyError`), linkage or a range check at run time is one of these.
+3. It is deferred, and nothing settles it, or a conflict leaves it open (`exploring.md`): a test that asserts today's behaviour, so that a change is noticed, and a row in the gap ledger, which holds the question (`records.md`).
 
 If no program can observe the defect, or no gated test can pass while it shows, as under 3 when walk crashes on the program, the ledger row stands alone. Its reproducer, the row's cell that names the test, is `none`, and its notes give the command and its output.
 
@@ -181,7 +183,7 @@ Two runs through the harness (`harness-one.sh`, `junit.sh` or `fortress junit`),
 
 ## Promoting an `XXX` test
 
-**A red `XXX` test says that a program which used to fail now runs. Ask first whether it should.** Read the test: its comment, its assertions and its keys show what it holds to be right. If it asserts that a wrong program is refused, as `compiler_tests/XXXNatRangeChecker.test` does, your change has lost the refusal, and to rename the test would hide that. A missing ledger row tells you nothing here, since a test that waits for a repair often has none ("How a defect is recorded"). If the test waited for your repair, it is your failing test. So look for it before the edit. Give it its plain name first, see it fail under that name, and then make the change. Nothing new has to be written.
+**A red `XXX` test says that a program which used to fail now runs. Ask first whether it should.** Read the test: its comment, its assertions and its keys show what it holds to be right. If it asserts that a wrong program is refused, as `compiler_tests/XXXNatRangeChecker.test` does, your change has lost the refusal, and to rename the test would hide that. If no ledger row names the test, that is a fault of the record, and the test's own text still says what it holds to be right. If the test waited for your repair, it is your failing test. So look for it before the edit. Give it its plain name first, see it fail under that name, and then make the change. Nothing new has to be written.
 
 If your change fixes a defect that has a gated `XXX` test, the fix turns that test red. To find such a test, list the `XXX` files, `git ls-files 'ProjectFortress/*XXX*'`. Also search the gap ledger (`records.md`): the reproducer of a row names its test. To promote it is to make it a plain test:
 
