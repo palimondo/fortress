@@ -273,7 +273,7 @@ if (changed) {
 }
 
 // The pushes, as the Land stage's: the skill folder and the orientation's folder committed by named paths, then
-// main pushed only when every commit past the skill base is the run's own.
+// main pushed.
 phase('Push')
 const PUSH = {
   type: 'object',

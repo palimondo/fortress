@@ -1107,7 +1107,7 @@ const GATE_JUDGE_SCHEMA = judgeSchema(['land', 'repair', 'drop', 'stop'], Object
 
 const ROUTED = LIST_OF('one entry for each item for the curator that you placed or found placed', { id: TEXT('the item\'s id'),
   section: TEXT('where it is: the heading in PLAN.md, ' + PLAN_SECTIONS.map(x => '"' + x + '"').join(' or ') + ', or the phase whose line holds it, as "Phase 4"; or "settled by <entry>", "done in <commit>", "left for the coordinator"'), entry: TEXT('its opening words') })
-const OUTSIDE = LIST('every path that git diff --name-only <headBefore> <headAfter> prints and that is not under explorations/, or that the gate reads there (main-tree.md names them); empty if none')
+const OUTSIDE = LIST('every path that your own commits changed and that is not under explorations/, or that the gate reads there (main-tree.md names them); empty if none')
 const GATHER_SCHEMA = OF({
   headBefore: TEXT('the hash that tmp/gather/head-before-batch-' + BATCH + ' holds'), head: TEXT('HEAD when you finish, pushed'),
   commits: LIST_OF('', { rung: TEXT(), hash: TEXT(), files: LIST('') }, ['rung', 'hash']), applyOrder: TEXT('the order of the rungs, and what decided it'),
@@ -1140,7 +1140,7 @@ const GATE_SCHEMA = OF({
   checkerCount: TEXT('the total, the last landed one, and every line of the comparison'), distance: TEXT('the same'), summary: TEXT() }, ['green', 'failing', 'stopped', 'fromNothing', 'microgptCompiled', 'testedHead', 'summary'])
 
 const MERGED_REPAIR_SCHEMA = OF(Object.assign({}, RUNG_FIELDS, {
-  curatorItems: ROUTED, headBefore: TEXT('the hash before your first commit'), headAfter: TEXT('the hash after your last'), pathsChanged: LIST('every path that git diff --name-only <headBefore> <headAfter> prints'),
+  curatorItems: ROUTED, headBefore: TEXT('the hash before your first commit'), headAfter: TEXT('the hash after your last'), pathsChanged: LIST('every path that your own commits changed, each as git show --name-only prints it'),
   reached: LIST('every line that tests-reached.py printed, each with its tabs; empty if you changed no test file'),
   testRuns: LIST_OF('each run that repair.md, "What runs again after you", asks of you; empty if none', { how: ENUM(['walk', 'compiled', 'step7', 'demo', 'stage']), test: TEXT('as tests-reached.py names it; a demo by its path; a stage as step 7, checker count, distance or class check'), verdict: ENUM(['pass', 'fail']), lines: TEXT('the command and its verdict') }),
   countChanges: LIST_OF('for each row of the gate\'s summary whose number of tests your commits change; empty if none', { suite: TEXT('the row, as system-0/SystemJUTest'), by: { type: 'integer' }, why: TEXT() }),
@@ -1252,9 +1252,10 @@ function runsAgain(repair, others, red, decision) {
 }
 function stepOfRun(r) { return r ? (r.how === 'stage' ? STAGE_STEP[r.test] : RUN_STEP[r.how]) : undefined }
 
-// Nothing holds the push (the curator, 2026-12-28, on the rule of August: whoever commits pushes). A step taken that
+// Nothing holds the push: every commit of the batch is on GitHub before the landing, since whoever commits pushes (the
+// curator's rule); that the hold is gone with it is the coordinator's step, 2026-12-28. A step taken that
 // cannot be undone, or that still acts against a decision on record after the repairs, stands open: the landing writes it
-// into the record, the result names it, and the coordinator hands it to the post-batch review. The points
+// into the record, and the result names it for the coordinator, who puts it to the curator. The points
 // are read from each landed rung's last worker and its skeptic, the review, and the repairs on the
 // merged tree; an entry that is not an object with a boolean staysOpen stays open too. Each repair on the
 // merged tree, in order, is given the points that are still open and can be undone (cannotBeUndone
@@ -1869,7 +1870,7 @@ const mergedRepairs = byLabel()
 const openPoints = openAfter(approved, review, mergedRepairs).concat(noWord.map(l => 'the gate was red on "' + l + '", and its judge let the batch land without a word on that line'))
 const openSettled = openSettledBy(approved, review, mergedRepairs)
 if (openSettled.length) log('Settled by a repair on the merged tree: ' + openSettled.join('; '))
-if (openPoints.length) log('Open after the landing: ' + openPoints.length + ' step(s) that cannot be undone or still act against a decision on record, for the post-batch review: ' + openPoints.join('; '))
+if (openPoints.length) log('Open after the landing: ' + openPoints.length + ' step(s) that cannot be undone or still act against a decision on record, for the curator: ' + openPoints.join('; '))
 const commit = await callAgent(landingBrief(gather, record, gate, openPoints, afterGate, treeRepairs, cleared), { label: 'commit', phase: 'Commit', schema: COMMIT_SCHEMA, model: OPUS })
 report.commit = commit
 // A batch writes no skill text (skills-agenda-audit.md): a path under .claude/ that the batch's own

@@ -24,6 +24,7 @@ task=$(cd "$(dirname "${2:?task file}")" && pwd)/$(basename "$2")
 tools=(Read Edit Write Glob Grep
        "Bash(git add:*)" "Bash(git commit:*)" "Bash(git diff:*)" "Bash(git log:*)"
        "Bash(git status:*)" "Bash(git show:*)" "Bash(git grep:*)" "Bash(wc:*)"
+       "Bash(git push -u origin wip/*)" "Bash(git push origin wip/*)"   # main's push is in .claude/settings.json
        "Bash(explorations/coordinator/tools/facts-extract.sh:*)"
        "Bash(python3 explorations/coordinator/tools/skills-lint.py:*)")
 out="$state/$(date -u +%Y%m%dT%H%M%SZ)-$mode.json"

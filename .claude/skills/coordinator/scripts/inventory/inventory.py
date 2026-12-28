@@ -133,7 +133,7 @@ def held(name, b=None):
 
 
 def batch_log(a, b):
-    """The check-in file of a batch, which holds what comes up while the batch has the main tree: its lines, if it was written since a."""
+    """The check-in file of a batch, which holds what comes up while its gather merges: its lines, if it was written since a."""
     logs = [p for p in glob.glob('/tmp/claude-0/s/*/scratchpad/batch*/checkins.txt') if os.path.getmtime(p) > datetime.datetime.fromisoformat(a + '+00:00').timestamp()]
     if not logs:
         return 'none'
