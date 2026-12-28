@@ -8,7 +8,6 @@ From the first inventory of a night's talk (22:53 to 08:29 UTC), at his word of 
 
 **His to say, one at a time, not pressed:**
 
-- 09:05 **Asked and not answered: may the rules on committing and pushing be brought in line with what he has said since August, by the reading of the study that he ordered?** The study: `process-engineering/commit-and-push-2026-12-26/REPORT.md`, section 3, points A, B, D, F, H and I, and `landing.md`. The ban on pushing during a batch is the coordinator's. The automatic check refused the clone that was to do it, so it waits for his plain yes.
 - 08:29 **Two sentences wait for his yes to their words.** (1) For `SKILL.md`, the paragraph "What stands open has a home before you tell the curator of it": "When you tell him of a remedy, or of a practice of his that you bring back, say how it will show that it runs and that it works. The commit has this as its line `Remedy-test:`. After each post-batch review, give him one line for each of these tests: it works, it failed, it doesn't run, or it could not be seen yet." (2) For the landing's sorter, `tools/record-landing/sort.md`: what the clarity workflow has just corrected gets no second pass, unless the batch has made a sentence of it false.
 - 08:29 **Two sentences for the inventory, his yes to their words:** "When you tell him of a trouble, say in a few words where it stands, such as "it has a row in the gap ledger"." It follows from his own complaint and binds the coordinator already. And for the inventory's reader, `scripts/inventory/reader.md`: "A trouble that a worker or a review named is not open if the coordinator set it aside with a reason." Then he hears the reason; without it, what was set aside on purpose comes back in each list.
 - 21:27 on 12-25 **A third sentence of the same kind:** "A process whose form he has approved, and that has not changed since, needs no new pilot, however many entries it takes. He hears what it is for and what it costs."
@@ -32,7 +31,7 @@ From the first inventory of a night's talk (22:53 to 08:29 UTC), at his word of 
   - The clarity workflow makes entries longer, 21 % at climb batch 46's 29, and nothing yet stops the growth of FACTS.
   - No step sees to it that the clarity run on the facts from beside the batches ends before the next batch's gather (`references/batch.md`, "The landing", step 7).
   - Two commits that changed our process have no line `Remedy-test:`, so no review looks at them: `9a040e62ba` (which facts the clarity workflow takes, and when) and `410cf09a01` (the skeptic's first look without the reports). The next post-batch review looks at both by these hashes.
-  - The published page of `fortress-repo`'s changes still has the struck `LEAVES` line of the gate's step 7, until its next update.
+  - The published page of `fortress-repo`'s changes still has the struck `LEAVES` line of the gate's step 7, until its next update. Both skills' pages also lack the change of 12-28 on committing and pushing (`wip/push-rules`).
 - 04:18 **17 older facts** from beside the batches without a clarity pass (`unpassed.py --beside`, about 3.4M tokens). The script also lists four that had one that night (F-444, F-646, F-676, F-677).
 - 23:01 on 12-25 For the skill writer: the automatic check refuses a headless session with the project's hooks switched off, and rightly. A blind reader runs as an ordinary worker.
 
