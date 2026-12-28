@@ -73,8 +73,7 @@ The limits below are the coordinator's, fixed before the run so that nobody bend
 5. **We count more finely.** One cause gets several rows, and rows are split. Shown from 1.5 rows for each cause, not shown under 1.15.
 6. **The standard moved.** Later decisions made gaps of what was fine, such as that both paths must give one answer. Shown if M is a tenth, not shown under a twentieth.
 7. **We repair narrowly.** A repair mends the case at hand and leaves its neighbours. Shown if 15 % of the rows share a cause with a row that was closed at the same landing or one of the five before, not shown under 5 %.
-8. **Few rows are worth closing.** Shown if a plain program meets less than a quarter of the open rows, not shown from half on. Beside it, why each is still open: a decision, its turn in the plan, not needed, hard, or simply not scheduled.
-9. **Our own rule files every find.** The worker's skill says that a limit that no row names is a find, and that each measured defect gets its row. The decision behind it (P-180) asks that a defect is fixed, not only recorded. Nothing asks whether a find is worth a row. Shown if half of the rows are corner cases that give no wrong answer, not shown under a quarter. The number also says how many open rows would be left if such finds had not been filed. That would be a lever for the curator: a limit on what becomes a row.
+8. **We find gaps and don't plan their repair.** By P-180 a defect is fixed, and the ledger is no place to leave one. Shown if a third of the open rows are open only because nobody has planned them, not shown under a tenth. Beside it stand the other reasons, a decision, its turn in the plan or a hard repair, and how many open rows a plain program meets.
 
 ## 5. The workflow
 
@@ -84,7 +83,7 @@ The limits below are the coordinator's, fixed before the run so that nobody bend
 2. **Second look, blind.** Another agent judges every fifth row again, and every row called ours, without seeing the first verdict.
 3. **Ruling.** Fable decides where the two differ.
 4. **Our own faults,** beside 1 to 3: three agents. They start from a list of 203 faults that exists since 25 December, bring it into one form, and add the rungs and batches that it left out. For three early batches they also read the skeptics' reports whole, to see how much such a list misses.
-5. **The numbers,** by code (`tools/numbers.py`), with their intervals. For explanations 3 to 9 they are the whole answer.
+5. **The numbers,** by code (`tools/numbers.py`), with their intervals. For explanations 3 to 8 they are the whole answer.
 6. **Two readers,** each trying to refute one explanation: poor code, and poor checks.
 7. **The report,** then Fable as a reader that tries to break it.
 
@@ -113,6 +112,8 @@ Fable read the first version before any run, tried the measure on 16 rows, and a
 - The words that a row quotes and the bare name of an exception were one sort. Now they are two.
 - Ten agents were to read again what a list of 25 December mostly holds. Now three start from that list.
 - One of three readers is gone. The numbers for "we look harder" and "we count more finely" come from code alone.
-- New are the rows for each rung and each 1,000 lines, and the ninth explanation, our own rule of filing.
+- New are the rows for each rung and each 1,000 lines.
 
 The coordinator added two things: ten rows that can be ours in the trial, since a random draw would hold hardly any; and the three early batches read whole, since otherwise the late batches would look worse only because their reports were read more closely.
+
+A ninth explanation, that we file every find as a row, came in with Fable's reading and is out again since the curator questioned it on 28 December. A gap that isn't written down is still there, so filing fewer would mend the count and nothing else. The eighth asked how many rows are "worth closing". It now asks what keeps them open.

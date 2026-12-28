@@ -96,9 +96,8 @@ O['rows a cause'] = base and round(len(base) / sum(1 / size_of(n) for n in base)
 narrow = lambda n: any(c < n and c in closed and n in opened and 0 <= opened[n] - closed[c] <= 5 for c in V[n].get('cause') or [])
 O['narrow'] = share(narrow); O['M'] = share(L('M'))
 O['open rows that a plain program meets'] = share(field('reach', ('plain',)), is_open)
+O['open rows that nobody has planned'] = share(field('open_because', ('unscheduled',)), is_open)
 O['why open rows are open'] = tally(V[n].get('open_because') for n in base if is_open(n))
-quiet = lambda n: V[n]['reach'] == 'corner' and V[n]['weight'] != 'wrong'
-O['corner rows without a wrong answer'] = {'all': share(quiet), 'open': share(quiet, is_open), 'open rows now': sum(map(is_open, pop)), 'open rows left if none of these were filed': (lambda s: s and sum(map(is_open, pop)) - rows(s, is_open)[0])(share(quiet, is_open))}
 
 # The readings that section 4 of the plan fixed before the run.
 def between(x, no, yes): return 'no data' if x is None else 'shown' if x >= yes else 'not shown' if x < no else 'mixed'
@@ -113,8 +112,7 @@ O['readings'] = {
     '5 we count more finely': between(O['rows a cause'] or None, 1.15, 1.5),
     '6 the standard moved': between(O['M'] and O['M'][0], 5, 10),
     '7 we repair narrowly': between(O['narrow'] and O['narrow'][0], 5, 15),
-    '8 few open rows are worth closing': 'no data' if not O['open rows that a plain program meets'] else {'shown': 'not shown', 'not shown': 'shown'}.get(between(O['open rows that a plain program meets'][0], 25, 50), 'mixed'),
-    '9 every find becomes a row': between((O['corner rows without a wrong answer']['all'] or [None])[0], 25, 50)}
+    '8 we find gaps and do not plan their repair': between(O['open rows that nobody has planned'] and O['open rows that nobody has planned'][0], 10, 100 / 3)}
 json.dump(O, open(here + '/../evidence/numbers.json' if len(sys.argv) < 2 else J + '/numbers.json', 'w'), indent=1, ensure_ascii=False)
 for k, v in O.items():
     print(f'{k}:' + (f' {v}' if not isinstance(v, dict) else '')); [print(f'  {a}: {b}') for a, b in v.items()] if isinstance(v, dict) else None

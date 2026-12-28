@@ -22,7 +22,7 @@ const ROW = { type: 'object', required: ['n', 'letter', 'lines', 'weight', 'reac
   n: { type: 'integer' }, letter: { enum: LETTERS }, lines: { enum: ['team', 'revival', 'both', 'none'] },
   weight: { enum: ['wrong', 'dies', 'refuses', 'accepts', 'words', 'other'] }, reach: { enum: ['plain', 'corner'] },
   cause: { type: 'array', items: { type: 'integer' } }, by: { type: 'string' }, check: { enum: CHECKS },
-  open_because: { enum: ['decision', 'order', 'small', 'hard', 'unscheduled', 'done'] }, seen: { type: 'string' } } }
+  open_because: { enum: ['decision', 'order', 'hard', 'unscheduled', 'done'] }, seen: { type: 'string' } } }
 const ROWS = { type: 'object', required: ['rows'], properties: { rows: { type: 'array', items: ROW } } }
 const chunk = (xs, k) => Array.from({ length: Math.ceil(xs.length / k) }, (_, i) => xs.slice(i * k, i * k + k))
 
