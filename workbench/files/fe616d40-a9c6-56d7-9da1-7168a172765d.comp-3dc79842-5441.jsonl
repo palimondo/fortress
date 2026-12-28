@@ -90,3 +90,8 @@
 {"id": "e86c3d64-a30f", "file": ".claude/skills/coordinator/references/batch.md", "version": "6c2c7415d0e5", "how": "read", "part": "85-87, filtered"}
 {"id": "e86c3d64-a30f", "file": ".claude/skills/coordinator/references/batch.md", "version": "6c2c7415d0e5", "how": "read", "part": "96-100"}
 {"id": "e86c3d64-a30f", "file": "explorations/coordinator/HELD.md", "version": "45f0af4103a0", "how": "searched", "part": "34-34 61-61", "words": "skill changes\\|two web pages\\|push rule\\|committing and pushing"}
+{"id": "e91e46cc-3c12", "file": "explorations/coordinator/process-engineering/ledger-origins-2026-12-28/PLAN.md", "version": "06133a201643", "how": "read"}
+{"id": "12f09461-be80", "file": "explorations/coordinator/process-engineering/ledger-origins-2026-12-28/evidence/flow.txt", "version": "4b2ce8c38a49", "how": "read", "part": "part"}
+{"id": "12f09461-be80", "file": "explorations/coordinator/process-engineering/ledger-origins-2026-12-28/evidence/flow.txt", "version": "4b2ce8c38a49", "how": "read", "part": "last 5, filtered"}
+{"id": "53247c51-1df8", "file": "explorations/coordinator/process-engineering/ledger-origins-2026-12-28/tools/ledger-origins.js", "version": "cd8376879e97", "how": "read"}
+{"id": "53247c51-1df8", "file": "explorations/coordinator/process-engineering/ledger-origins-2026-12-28/tools/origin.md", "version": "19d1703880b3", "how": "read"}
