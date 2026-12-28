@@ -30,7 +30,7 @@ The curator directs this restoration. He reads the skills on a phone, cold. Ever
       Co-Authored-By: Claude <noreply@anthropic.com>
       Claude-Session: https://claude.ai/code/session_01AmiXNpJxQ6TBwec4vJZHDB
 
-- Do not push: a cold read comes first, and the coordinator pushes. Leave the pages alone.
+- Push each commit at once, as `.claude/skills/fortress-repo/references/committing.md`, "Pushing", says. An edit in the main tree holds at once, since every agent reads the skills from the disk. So words that need a cold read first are written on a branch in a worktree, which the task names. Leave the pages alone.
 - Name a model by its tier, never by its identifier.
 
 ## Your report

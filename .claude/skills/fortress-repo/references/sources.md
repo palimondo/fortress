@@ -2780,3 +2780,12 @@ The cold read of these changes, 2026-12-26, its fourteen flags upheld by the coo
 - `gate.md`, "The suite on the compiled path": what happens to a listed program, in one order. `suite-compiled/judge.py`, its header and `main`. The same day: a promoted `XXX` test that fails is red like any other listed program, and LEAVES is struck, as in `judge.py` (`30a91456d7`). The curator, 2026-12-23: "do we really need to plan losses declared? [...] The whole reasoning is there, so the judge can just read it. We do not need to declare it somehow up front." (`95bddde2`), and "I don't want the planned losses to be declared" (`f2228c72`). That the failure is a changed verdict, since the program stood on the list because it passed compiled: the coordinator.
 - `records.md`: the measurement begins with its case, and its story and the benchmark suite are cut. The changed build stands once, in "Say how far a fact reaches". A wrong entry is named in the "For FACTS" item.
 - `compiler.md`: which nodes get a type, by the stages of `TreeCheck`; what `Wanted.ANY` is, by `Wanted.java`; the target claims no more than P-212.
+
+## Committing and pushing, 2026-12-28
+
+The study with the curator's words: `explorations/coordinator/process-engineering/commit-and-push-2026-12-26/REPORT.md`.
+
+- `committing.md`, the opening: whoever makes a thing commits it and pushes it at once. The curator, `f8677d2d-b2a7`, `fe12b7c5-44f5`, `4054ddb5-b112`, and on 2026-11-24, as the coordinator's task quotes it, "that they should be committing themselves". That the brief says whether to commit was the coordinator's (`af7e3aca93`).
+- `committing.md`, "Pushing", `main`: a push takes along what others committed. The curator, `6c3cf471-a14d`, `f8677d2d-b2a7`. The look at `git log origin/main..main`, and the wait for another's commit, were the coordinator's (`45570dc0a4`). The merge when GitHub is ahead: the coordinator's task.
+- `SKILL.md`, "What stays only with you is lost" and "Touch only what you made": "as far as your brief lets you" and "push the commits that you made" are struck. As the two lines above.
+- `SKILL.md`, the term "gate": a climb batch's merged tree is on `main` before its gate has run, and has landed after it. The coordinator's task.

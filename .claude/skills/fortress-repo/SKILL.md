@@ -47,7 +47,7 @@ The team at Sun Labs built the Fortress language from 2003 to 2012 and left it u
 : Commit that your work starts from.
 
 **gate**
-: Full check of a tree before it lands, when a brief asks for it. To land a tree is to commit it to `main` and push `main`.
+: Full check of a tree, when a brief asks for it. To land a tree is to commit it to `main` and push `main`. A climb batch has landed once its merged tree has passed the gate as well.
 
 **climb batch**
 : Several changes, called rungs, that agents build at the same time and that are merged. One gate checks them all. If your work is part of one, your brief names it. The parts also say "batch".
@@ -129,9 +129,9 @@ A limit that a ledger row or a part of this skill names is known, and still to b
 
 An explanation that fits the code as you read it is a guess until a run shows it. A message once looked like that of a known defect of the compiler, and for eight days nobody reduced the program. Then the fault was in a script of ours. So if a small program can show it, run that first. What you have only read or inferred is worth writing too, if you say so.
 
-**What stays only with you is lost.** Whoever goes on from here sees the tree and your report (`references/records.md`, "What every report holds"). So commit and push each finished piece as you go, the report too, as far as your brief lets you: a container can be lost with everything on its disk. Note a defect, a fact, or a command that you had to work out when you meet it. And when you took one of two ways, say what you took, what else was possible, and why. The curator answers for this work, sees little of its code, and never learns of a choice that hides in a sentence of the findings.
+**What stays only with you is lost.** Whoever goes on from here sees the tree and your report (`references/records.md`, "What every report holds"). So commit and push each finished piece as you go, the report too: a container can be lost with everything on its disk. Note a defect, a fact, or a command that you had to work out when you meet it. And when you took one of two ways, say what you took, what else was possible, and why. The curator answers for this work, sees little of its code, and never learns of a choice that hides in a sentence of the findings.
 
-**Touch only what you made.** An edit, a commit, a process or a folder that looks left over can be somebody's work of this minute: others work on the same machine, often on the same branch, and sometimes in your tree. A worker once deleted the whole shared scratch folder, with the files of a running worker in it. So commit by name the paths that you wrote, push the commits that you made, stop the processes that you started, and delete the folders that you created. `references/committing.md` and `references/session.md` show how to tell them from the others.
+**Touch only what you made.** An edit, a commit, a process or a folder that looks left over can be somebody's work of this minute: others work on the same machine, often on the same branch, and sometimes in your tree. A worker once deleted the whole shared scratch folder, with the files of a running worker in it. So commit by name the paths that you wrote, stop the processes that you started, and delete the folders that you created. `references/committing.md` and `references/session.md` show how to tell them from the others.
 
 ### What the tools ask of every task
 

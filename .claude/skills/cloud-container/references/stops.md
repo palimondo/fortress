@@ -33,7 +33,7 @@ To recover:
 
 1. Run `git fetch`.
 2. On each branch that you work on, `main` included, run `git rebase origin/<branch>`. With no commit after the restart, this moves the branch forward to the pushed commit.
-3. Push your own commits, as `fortress-repo`'s `references/committing.md` says.
+3. Push, as `fortress-repo`'s `references/committing.md` says.
 4. In the coordinating session, after the next turn ends, read the backup's last log line (`hooks.md`).
 
 If the source file of a published Artifact page was lost, the `coordinator` skill says how to rebuild it from the page (`references/pages.md`).
