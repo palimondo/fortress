@@ -75,7 +75,9 @@ The record's main files:
 - `explorations/coordinator/INDEX.md`: one line for each note under `explorations/`.
 - `explorations/fortress-gap-ledger.md`, the gap ledger: the known gaps, one row each, with a number such as R-307.
 
-Read a slice of the record with `explorations/coordinator/tools/facts-extract.sh`. `references/records.md` lists its queries. In the commands of all parts, `$T` stands for this script. Set it in each call that uses it: `T=explorations/coordinator/tools/facts-extract.sh`. Then `$T 'P-190'` prints the entry with this number.
+**Before you use the record, read `references/records.md`.** It says what a decision, a fact and a ledger row are for, and how to find them. A reviewer who had not read it took the number of gaps for something to bring down, and proposed to file fewer.
+
+You read a slice of the record with `explorations/coordinator/tools/facts-extract.sh`. In the commands of all parts, `$T` stands for this script. Set it in each call that uses it: `T=explorations/coordinator/tools/facts-extract.sh`. Then `$T 'P-190'` prints the entry with this number.
 
 ## When to explore
 
@@ -229,6 +231,7 @@ Each point below corrects an assumption from a language that you know. `referenc
 
 In the order that work meets them:
 
+- The record: what its files are for, how to query it and write to it, `ledger.py`; the places of a feature; what a report holds; timings; the repository's history: `references/records.md`
 - Setting up each call, building, the caches, what to rebuild after an edit: `references/build-and-caches.md`
 - The Bash tool and its timeout, scratch files, long commands and polling, waits and the prompt cache, running beside a batch, stopping processes, going on after a stop, the automatic permission check: `references/session.md`
 - The base and its build, worktrees seeded from it, the old code beside the new: `references/worktrees.md`
@@ -243,7 +246,6 @@ In the order that work meets them:
 - Running one test, a few, or a whole suite, and when to run a whole suite; what runs outside the gate: `references/tests-running.md`
 - The gate: what it runs and writes, the atomic runs, the interpreter's suite on the compiled path: `references/gate.md`
 - Committing and pushing: `references/committing.md`
-- What every report holds and where it goes, findings and points to report, timings; POSITIONS, FACTS and the gap ledger; the queries of the record and when to run each; the places through which a feature runs; writing the ledger with `ledger.py`; the repository's history: `references/records.md`
 - This cloud platform (the machine, the disk, the network, the platform's stops, the transcript backup, a lost container): the `cloud-container` skill.
 
 A task usually needs several parts. Read `revival-changes.md` whole, after this file, before you read, change or judge anything of the original tree: its Java and Scala, the library, the tests or the specification. A task that only runs a build, a suite, a stage of the gate or a commit comes to this point when it has to read a failing test's source.
