@@ -12,7 +12,7 @@ import json,glob,math,time,os,re,sys,collections
 from concurrent.futures import ProcessPoolExecutor
 R='/root/.claude/projects'
 VERSIONS=[('old','Every task needs `records.md`','','2026-12-25T02:24'),
-          ('router','The names alone mislead','2026-12-28T21:20','9'),
+          ('router','Before you use the record, read ','2026-12-28T21:20','9'),
           ('new','What stays only with you is lost','2026-12-25T02:05','2026-12-28T21:30')]   # name, sentence, first and last start of an agent that counts
 PART=re.compile(r'fortress-repo/references/([\w-]+\.md)')
 def one(f):

@@ -75,7 +75,7 @@ The record's main files:
 - `explorations/coordinator/INDEX.md`: one line for each note under `explorations/`.
 - `explorations/fortress-gap-ledger.md`, the gap ledger: the known gaps, one row each, with a number such as R-307.
 
-**Before you ask the record, write to it, or judge something by it, read `references/records.md`.** It says what a decision, a fact and a ledger row are for, and how to find them. The names alone mislead. A reviewer who had not read it took the number of gaps for something to bring down, and proposed to file fewer.
+**Before you use the record, read `references/records.md`.** It says what a decision, a fact and a ledger row are for, and how to find them. A reviewer who had not read it took the number of gaps for something to bring down, and proposed to file fewer.
 
 You read a slice of the record with `explorations/coordinator/tools/facts-extract.sh`. In the commands of all parts, `$T` stands for this script. Set it in each call that uses it: `T=explorations/coordinator/tools/facts-extract.sh`. Then `$T 'P-190'` prints the entry with this number.
 
@@ -99,7 +99,7 @@ The parts hold the facts. This is what you carry through every step. Nobody coul
 
 ### Before you search or edit
 
-**Ask the record before you search the tree.** Most of what you will stumble on has been met before. A search of the tree takes long and brings a second account of the same thing. So one query comes first when you are about to choose among ways to do something, to look into a behaviour or a strange message, to edit a file of the original tree, or to write that something is new or missing. The last counts most: nobody doubts such a sentence, and others set to work on it. A worker once opened a ledger row for a defect that had one. `references/records.md`, "Reading the record", has the query for each of these moments. What a query prints is written in the project's words, and the parts give you these. So load `references/records.md` and the parts of your area before the first query, also before the one that your brief gives.
+**Ask the record before you search the tree.** Most of what you will stumble on has been met before. A search of the tree takes long and brings a second account of the same thing. So one query comes first when you are about to choose among ways to do something, to look into a behaviour or a strange message, to edit a file of the original tree, or to write that something is new or missing. The last counts most: nobody doubts such a sentence, and others set to work on it. A worker once opened a ledger row for a defect that had one. `references/records.md`, "Reading the record", has the query for each of these moments. What a query prints is written in the project's words, and the parts give you these. So load the parts of your area before the first query, also before the one that your brief gives.
 
 **Say what will be true after your change, and let a test show it.** If a Fortress program can see it, as a value, an error or a refusal, write that program first, as a test. Say how it will fail before you run it, and see it fail in that way. If it fails for another reason, there is something that you have not understood, and that comes before the change. The test stays in the suite, so each later gate asks the question again, while a check by a script of your own is gone the next day. The value that matters is asserted in the test, so green or red is the whole answer: no test's printed output is compared with an earlier run, and no expected-output files are added (P-103). Where no program can see the difference, as in a refactoring, make up no test, and say what shows the goal met. `references/tests-writing.md`, "The order", has the steps.
 
@@ -231,7 +231,7 @@ Each point below corrects an assumption from a language that you know. `referenc
 
 In the order that work meets them:
 
-- The record: what POSITIONS, FACTS and the gap ledger hold, the queries and when to run each, the places through which a feature runs, writing to the record, the ledger with `ledger.py`; what every report holds and where it goes, findings and points to report, timings; the repository's history: `references/records.md`
+- The record: what its files are for, how to query it and write to it, `ledger.py`; the places of a feature; what a report holds; timings; the repository's history: `references/records.md`
 - Setting up each call, building, the caches, what to rebuild after an edit: `references/build-and-caches.md`
 - The Bash tool and its timeout, scratch files, long commands and polling, waits and the prompt cache, running beside a batch, stopping processes, going on after a stop, the automatic permission check: `references/session.md`
 - The base and its build, worktrees seeded from it, the old code beside the new: `references/worktrees.md`
