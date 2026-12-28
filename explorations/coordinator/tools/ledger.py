@@ -8,7 +8,8 @@ cells, and keeps its number wherever it sits:
 
   | # | claim | status | class | spec citation | reproducer | found by | notes / workaround |
 
-The template (POSITIONS.md, "The gap ledger's form"; the proposal behind it is
+The template (the ledger's own head; the rules for its rows are in the
+fortress-repo skill's records.md; the proposal behind it is
 explorations/coordinator/process-engineering/gap-ledger-archaeology.md, 4.1):
   status       exactly one of POSITIVE-VERIFIED, NEGATIVE-VERIFIED,
                NEGATIVE-BOUNDED, CONTESTED, RETIRED, FIXED, DUPLICATE
