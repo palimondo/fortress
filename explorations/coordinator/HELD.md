@@ -10,6 +10,8 @@
 - **For him, our wording and not his:** the definition of a gap in `fortress-repo`'s `records.md`, "The gap ledger", which goes to him in its exact words. It stands on `main` meanwhile, since it restores what he said.
 - **Owed once the role files are mended:** climb batches 43 to 46 ran without that order, so nobody said of their rows why they stay. At the next planning, the planner goes through the open rows that cite the files which those batches edited.
 
+- 21:39 **Open rows without a test:** 248 of the 554 open rows from R-310 on have no test in a suite, and for 176 of them nothing in the tree shows the gap (`process-engineering/ledger-origins-2026-12-28/PLAN.md`, section 1). By his words a row comes with "a reproducer test case" (`a640137c-43c5`). To weigh at the next planning: a job of its own that writes these `XXX` tests, which needs no change of the implementation.
+
 ## Held in chat (2026-12-26)
 
 From the first inventory of a night's talk (22:53 to 08:29 UTC), at his word of 08:29: "raising a point in this manner, without insurance that it is captured in a reliable system that ensures it will get taken care of soon, shifts the burden of maintaining the correct process to me." The boot note is no such system, since it is rewritten.
