@@ -4,13 +4,16 @@
     count.py scan OUT.jsonl            one line for each transcript on this machine that loaded the skill or one of its parts
     count.py table OUT.jsonl [PART]    the shares, for records.md or PART
 
-The text that an agent had is told by a sentence of SKILL.md in its transcript (VERSIONS, the oldest first; give a later change its own line, and end the line before it).
+The text that an agent had is told by the first line of VERSIONS whose sentence stands in its transcript. A later change gets a line of its own above the
+line of the text before it, since it still holds that one's sentence, and ends that one's time.
 "Opened" is a Read, or a Bash call that is no search, that names the part. Left out: clones, and agents whose text is not told.
 An agent whose brief names records.md is counted apart, since the router did not send it."""
 import json,glob,math,time,os,re,sys,collections
 from concurrent.futures import ProcessPoolExecutor
 R='/root/.claude/projects'
-VERSIONS=[('old','Every task needs `records.md`','','2026-12-25T02:24'),('new','What stays only with you is lost','2026-12-25T02:05','9')]   # name, sentence, first and last start of an agent that counts
+VERSIONS=[('old','Every task needs `records.md`','','2026-12-25T02:24'),
+          ('router','The names alone mislead','2026-12-28T21:20','9'),
+          ('new','What stays only with you is lost','2026-12-25T02:05','2026-12-28T21:30')]   # name, sentence, first and last start of an agent that counts
 PART=re.compile(r'fortress-repo/references/([\w-]+\.md)')
 def one(f):
     try:
@@ -67,11 +70,14 @@ def table(path,part='records.md'):
     R=[r for r in R if r['ver']!='?' and r['when'] and when[r['ver']][0]<=r['when']<when[r['ver']][1] and 'fork-boilerplate' not in r['brief'] and 'You are a clone' not in r['brief'][:3000]]
     for r in R: r['kind'],r['told']=kind(r['brief']),'records.md' in r['brief']
     # The same model on both sides: the Opus that most agents of the newest text ran on.
-    opus=collections.Counter(r['model'] for r in R if r['ver']==VERSIONS[-1][0] and 'opus' in (r['model'] or '')).most_common(1)[0][0]
-    fable={r['model'] for r in R if r['ver']==VERSIONS[-1][0] and 'fable' in (r['model'] or '')}
+    last=[v for v,*_ in sorted(VERSIONS,key=lambda x:x[2]) if any(r['ver']==v and 'opus' in (r['model'] or '') for r in R)][-1]
+    opus=collections.Counter(r['model'] for r in R if r['ver']==last and 'opus' in (r['model'] or '')).most_common(1)[0][0]
+    fable=dict(collections.Counter(r['model'] for r in R if 'fable' in (r['model'] or '')).most_common(1))
     def show(t,xs): print(f'  {t:44}',share(sum(part in x['read'] for x in xs),len(xs)))
-    for v,*_ in VERSIONS:
-        X=[r for r in R if r['ver']==v]; O=[r for r in X if not r['told'] and r['model']==opus]; B=[r for r in O if r['kind'] in('batch','other')]
+    for v,*_ in sorted(VERSIONS,key=lambda x:x[2]):
+        X=[r for r in R if r['ver']==v]
+        if not X: continue
+        O=[r for r in X if not r['told'] and r['model']==opus]; B=[r for r in O if r['kind'] in('batch','other')]
         print(f'== {part}, text "{v}", {min(r["when"] for r in X)[:16]} to {max(r["when"] for r in X)[:16]}; one Opus version, not told by the brief')
         show('batch agents and single workers',B)
         show('  of these, those that used the ledger',[r for r in B if r['led']]); show('  of these, those that wrote the ledger',[r for r in B if r['ledw']])
