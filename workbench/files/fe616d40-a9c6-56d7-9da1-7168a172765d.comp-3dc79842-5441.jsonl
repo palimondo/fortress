@@ -132,3 +132,5 @@
 {"id": "220dda1a-cf74", "file": "explorations/coordinator/process-engineering/ledger-origins-2026-12-28/evidence/what-was-taken.md", "version": "1e441ad01197", "how": "read"}
 {"id": "220dda1a-cf74", "file": "explorations/coordinator/process-engineering/ledger-origins-2026-12-28/evidence/flow.txt", "version": "6a2bf0f75a79", "how": "read", "part": "last 8"}
 {"id": "220dda1a-cf74", "file": "explorations/coordinator/HELD.md", "version": "24ea4333ea75", "how": "searched", "part": "7-7, filtered", "words": "17:38"}
+{"id": "fe762a94-1e23", "file": "explorations/fortress-gap-ledger.md", "version": "0c28e9cdd0a0", "how": "read", "part": "count"}
+{"id": "fe762a94-1e23", "file": "explorations/fortress-gap-ledger.md", "version": "0c28e9cdd0a0", "how": "read", "part": "check"}
