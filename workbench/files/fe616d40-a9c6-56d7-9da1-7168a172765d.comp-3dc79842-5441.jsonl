@@ -96,3 +96,21 @@
 {"id": "53247c51-1df8", "file": "explorations/coordinator/process-engineering/ledger-origins-2026-12-28/tools/ledger-origins.js", "version": "cd8376879e97", "how": "read"}
 {"id": "53247c51-1df8", "file": "explorations/coordinator/process-engineering/ledger-origins-2026-12-28/tools/origin.md", "version": "19d1703880b3", "how": "read"}
 {"id": "74899b13-bf73", "file": "explorations/coordinator/process-engineering/ledger-origins-2026-12-28/PLAN.md", "version": "d2e12340e12b", "how": "read", "part": "part"}
+{"id": "55b2ec49-291b", "file": ".claude/skills/fortress-repo/references/tests-writing.md", "version": "08e8c441bd1b", "how": "read", "part": "part, filtered"}
+{"id": "55b2ec49-291b", "file": "explorations/fortress-gap-ledger.md", "version": "d3cc9ceed27e", "how": "read", "part": "part, filtered"}
+{"id": "55b2ec49-291b", "file": "explorations/fortress-gap-ledger.md", "version": "d3cc9ceed27e", "how": "read", "part": "1-12, filtered"}
+{"id": "0f5ee3e6-525a", "file": ".claude/skills/fortress-repo/references/tests-writing.md", "version": "08e8c441bd1b", "how": "read", "part": "part, filtered"}
+{"id": "0f5ee3e6-525a", "file": ".claude/skills/fortress-repo/SKILL.md", "version": "c0e36c204ac7", "how": "searched", "part": "3-3 76-76 86-86 122-122 246-246, filtered", "words": "gap"}
+{"id": "0f5ee3e6-525a", "file": ".claude/skills/coordinator/SKILL.md", "version": "c2dd4bfdd0c4", "how": "searched", "part": "75-75 100-100 151-151 189-189, filtered", "words": "gap"}
+{"id": "0f5ee3e6-525a", "file": ".claude/skills/coordinator/references/record.md", "version": "adeea580c021", "how": "searched", "part": "9-9 44-44 66-66 75-75 101-101 105-105, filtered", "words": "gap"}
+{"id": "a92e59e9-9882", "file": "tools/numbers.py", "how": "read", "part": "92-125"}
+{"id": "a92e59e9-9882", "file": "tools/ledger-origins.js", "how": "searched", "part": "52-52", "words": "rule\\b.*fil\\|3 to 9\\|ninth"}
+{"id": "a92e59e9-9882", "file": "PLAN.md", "how": "searched", "part": "77-77 87-87 116-116", "words": "rule\\b.*fil\\|3 to 9\\|ninth"}
+{"id": "a92e59e9-9882", "file": "../../INDEX.md", "how": "searched", "part": "83-83 93-93 96-96 161-161 226-226 237-237 274-274 289-289 294-294 325-325 330-330 410-410 415-415 449-449 570-570 596-596 601-601 605-605 700-700 719-719 799-799", "words": "rule\\b.*fil\\|3 to 9\\|ninth"}
+{"id": "a6986076-6016", "file": "tools/origin.md", "how": "searched", "part": "45-45", "words": "small"}
+{"id": "a6986076-6016", "file": "tools/ledger-origins.js", "how": "searched", "part": "25-25", "words": "small"}
+{"id": "a6986076-6016", "file": "tools/numbers.py", "how": "searched", "part": "45-45 54-54", "words": "field = \\|def field\\|def share\\|share = "}
+{"id": "a6986076-6016", "file": "PLAN.md", "how": "searched", "part": "86-86 119-119", "words": "explanations 3\\|3 to 9\\|nine\\|worth closing"}
+{"id": "a343c2ee-37b5", "file": "tools/numbers.py", "how": "read", "part": "1-30, filtered"}
+{"id": "a343c2ee-37b5", "file": "PLAN.md", "how": "read", "part": "36-42, filtered"}
+{"id": "ce2b2523-300a", "file": "explorations/fortress-gap-ledger.md", "version": "d3cc9ceed27e", "how": "read", "part": "R-1398"}
