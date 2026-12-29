@@ -1,4 +1,4 @@
-<!-- The plan of a study: is our way of working too loose, and where has it to be constrained, so that there are fewer bugs before the optimization work? For each open row of the gap ledger and a sample of the closed ones: a bug of ours, a bug of the team's, or a missing thing, and who worked right beside it and left it. With what scripts found (the flow has levelled off; of 625 open rows, 209 had one of our changes in their very method; about one in ten of the open rows of the edited files closed by a batch), the measure, the workflow (tools/ledger-origins.js), the readings fixed before the run, and the cost. First comes a pilot of 40 rows, judged by Sonnet and by Opus. -->
+<!-- The plan of a study: is our way of working too loose, and where has it to be constrained, so that there are fewer bugs before the optimization work? For each open row of the gap ledger and a sample of the closed ones: a bug of ours, a bug of the team's, or a missing thing, and who worked right beside it and left it. With what scripts found (the flow has levelled off; of 625 open rows, 209 had one of our changes in their very method; about one in ten of the open rows of the edited files closed by a batch), the measure, the workflow (tools/ledger-origins.js), the readings fixed before the run, and the cost. First comes a pilot, two rounds of 40 rows, judged by Sonnet and by Opus. -->
 
 # Where the ledger's gaps come from: a plan
 
@@ -47,11 +47,11 @@ Not each of these changes had to do with the gap. The judges read them one by on
 
 ## 2. The measure
 
-**Is it a bug, or is something missing?** In a bug, code is there and does wrong. Something is missing where what is specified isn't built yet. His words: "Missing thing needs different classification from a bug" (29 December). A missing thing is counted by itself, and is nobody's bug. A row about a wrong test, tool or text is counted apart too.
+**Is it a bug, or is something missing?** His words: "Missing thing needs different classification from a bug" (29 December). Missing is what nobody has built, or what the code itself refuses with a message that it isn't built yet. It waits for somebody to begin it, is counted by itself, and is nobody's bug. Code that is there for a thing and passes over a case, dies at it or answers wrongly has a bug: whoever wrote it left that hole. A row about a wrong test, tool or text is counted apart too.
 
 **Whose bug is it?** The line with the bug decides. If it stands as the team wrote it, it's theirs, also where we moved it. If we wrote or changed it, it's ours. His words: "We wrote it, it has a bug in it, it's ours." (`d51aa533-a6d7`) "Theirs is only bug in the original code." (`75a7fb4d-55bf`) "If the lines is the same as they wrote it, it's team's." (`6b3814f2-8a2c`)
 
-**Did we work beside it and leave it?** That's his special note: "deliberately kept bug or failure to engage with a ledger gap's row during a work in affected part of the code" (`6b3814f2-8a2c`). It holds for every row, whosever the bug, and for missing things. The judge reads each change that the script found in the affected method while the row was open, and says `kept`, with the reason, or `missed`. If the briefing had named the row, missing it is the worker's failure. If not, it's the planner's.
+**Did we work beside it and leave it?** That's his special note: "deliberately kept bug or failure to engage with a ledger gap's row during a work in affected part of the code" (`6b3814f2-8a2c`). It holds for every row, whosever the bug, and for missing things. The judge reads each change that the script found in the affected method while the row was open, and answers for every one: `kept`, with the reason, `missed`, or `elsewhere` if it didn't work at the place after all. The last is in no count. The script asks again for a change that has no answer. If the briefing had named the row, missing it is the worker's failure. If not, it's the planner's.
 
 **The numbers** are given for the open rows, where all are judged, and for the closed ones, with an interval, and by age and by the part of the system.
 
@@ -90,13 +90,17 @@ Each of these is a way by which the language comes to have more or fewer gaps, o
 
 `tools/ledger-origins.js`. Scripts do the counting, and agents only judge. Each agent first reads what a gap and a row are. The judges' brief is `tools/origin.md`.
 
-**First a pilot of 40 rows, which also tries the model.** His words: "I'd rather try in small pilot to use Sonnet 5.6 instead. It apparently is very good at such task" (`75a7fb4d-55bf`). So two agents of Sonnet 5.6 judge the 40 rows, and two of Opus 5.6 judge the same ones, at the same effort, and neither sees the other's answers. 30 of the rows are open and 10 closed, all drawn at random.
+**First a pilot, which also tries the model.** His words: "I'd rather try in small pilot to use Sonnet 5.6 instead. It apparently is very good at such task" (`75a7fb4d-55bf`). So two agents of Sonnet 5.6 judge 40 rows, and two of Opus 5.6 judge the same ones, at the same effort, and neither sees the other's answers. 30 of the rows are open and 10 closed, all drawn at random.
 - The script says on how many rows the two give the same verdict, and lists each row on which they differ, with what each saw. It does the same for who worked beside a gap and left it.
-- The coordinator reads these rows against the code, and five of those on which the two agree, and says who was right. The answers go to `judged/settled.jsonl`, and the account to `evidence/pilot-of-the-judges.md`.
+- The coordinator reads these rows against the code, and says who was right. The answers go to `judged/settled.jsonl`, and the account to `evidence/pilot-of-the-judges.md`.
 - **The limit, fixed before the pilot:** Sonnet judges the whole run if its verdict was wrong on at most 4 of the 40 rows. Else Opus does.
 
+**The first round** ran on 29 December. Sonnet was wrong on 6 of the 40 rows, Opus on 2. Sonnet's six are one error: it said "missing" where code is there and passes over a case. The brief allowed that, so it was mended. So was the question who worked beside a gap, since each model had left out about half of the listed changes.
+
+**The second round** is the same on 40 new rows, by the mended brief and with the same limit. Nothing is judged for the pilot alone: the 80 rows belong to the whole run, and count there as Opus judged them, with the settled ones over it. `tools/rounds.py` prints both rounds side by side.
+
 **Then the whole run:**
-1. **The judges,** of the model that the pilot bore out: all 625 rows that are open on 29 December, and 200 drawn at random from the 903 closed ones from R-310 on, less the pilot's (`evidence/drawn.json`). An agent takes 20 rows. It starts from the packet and runs only what reading leaves in doubt.
+1. **The judges,** of the model that the pilot bore out: all 625 rows that are open on 29 December, and 200 drawn at random from the 903 closed ones from R-310 on, less the pilot's 80 (`evidence/drawn.json`). An agent takes 20 rows. It starts from the packet and runs only what reading leaves in doubt.
 2. **Our own faults,** beside 1: three agents. They start from the list of 203 faults that exists since 25 December (`evidence/faults-pool.jsonl`), bring it into one form, and add the rungs and batches that it left out. For three early batches they also read the skeptics' reports whole, to see how much such a list misses.
 3. **The numbers,** by code (`tools/numbers.py`), with their intervals. For explanations 3 to 6 they are the whole answer.
 4. **One reader** follows the bugs of ours, and the rows that were left, through the steps of our work, tries to refute what the numbers seem to say, and names the constraints that would have stopped the most, counted case by case.
@@ -105,9 +109,9 @@ Each of these is a way by which the language comes to have more or fewer gaps, o
 
 2, 4, 5 and 6 run on Opus. A judge can find that a gap is gone on `main` today. These rows come back as a list, and the coordinator has them closed.
 
-**Cost, estimated:** the pilot about 1M tokens, half of them Sonnet's, which count half. The whole run about 11M: 40 judges at some 250K each, and six agents of Opus. With Sonnet as the judge that is some 3 % of a week, with Opus some 5 %. Judges run programs, so only four work at a time.
+**Cost, estimated:** the first round wrote 1.1M tokens, 0.5M of them Sonnet's, which count half. The second is about the same, and some 0.2M for the commits that are asked for again. The whole run about 10M: 38 judges at some 230K each, and six agents of Opus. With Sonnet as the judge that is some 3 % of a week, with Opus some 5 %. Judges run programs, so only four work at a time.
 
-**How to start it.** `git worktree add --detach /home/user/fortress-sealed 75cca6683`, `ant compileAll` there, then its prelude compiled: `AnyType`, `CompilerBuiltin`, `CompilerLibrary`, `CompilerAlgebra`, `CompilerSystem`. The worktree stands built on this machine. The rows are drawn already (`tools/draw.py --draw`). `python3 tools/draw.py /home/user/fortress-sealed WORK --pilot` prints the arguments of the pilot, and with `--whole sonnet` or `--whole opus` those of everything after it.
+**How to start it.** `git worktree add --detach /home/user/fortress-sealed 75cca6683`, `ant compileAll` there, then its prelude compiled: `AnyType`, `CompilerBuiltin`, `CompilerLibrary`, `CompilerAlgebra`, `CompilerSystem`. The worktree stands built on this machine. The rows are drawn already (`tools/draw.py --draw`). `python3 tools/draw.py /home/user/fortress-sealed WORK --second` prints the arguments of the pilot's second round, and with `--whole sonnet` or `--whole opus` those of everything after it.
 
 ## 6. What it won't show
 

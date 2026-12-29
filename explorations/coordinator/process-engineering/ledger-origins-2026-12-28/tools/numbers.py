@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
 """The numbers of the study (../PLAN.md), from what the judges wrote: numbers.py [FOLDER]   prints them, and writes ../evidence/numbers.json
 
-FOLDER is judged/ unless named. It reads there: whole-MODEL-*.jsonl, the judges of the whole run; pilot-sonnet-* and pilot-opus-*, which count
-where the two give the same verdict; settled.jsonl, the answer of whoever read the rows on which they differ, one row a line, as a judge
-writes it; and faults-*. All numbers count rows, not gaps: one gap can have several rows. How many rows a repair closes, and how much of the
-open rows each batch closed, are factors.py's and need no judge.
+FOLDER is judged/ unless named. It reads there, by rounds.py: whole-MODEL-*.jsonl, the judges of the whole run; the two rounds of the pilot, pilot-* and
+second-*, which count as Opus judged them where Sonnet gave the same verdict; settled.jsonl, which goes over them; and faults-*. All numbers
+count rows, not gaps: one gap can have several rows. How many rows a repair closes, and how much of the open rows each batch closed, are
+factors.py's and need no judge.
 
 A share is [percent, low, high]. Every open row is judged, so a share of the open rows is a count, and its three numbers are the same. The closed
 ones stand on a random sample, with Wilson's interval at 95 %. `all` is both together: the open rows of the day of the draw (evidence/drawn.json)
 and the closed ones from R-310 on.
 verdict    a bug, by whose line it is; a missing thing, which is nobody's bug; or aside, a wrong test, tool or text, by its writer
-left       a commit of ours that worked in the affected method while the row was open, and left the gap: `kept`, knowing it, or `missed`. Missed
-           with the row in its briefing is the worker's, without it the planner's. The candidates are touched.py's
+beside     a commit of ours that worked in the affected method while the row was open, and left the gap: `kept`, knowing it, or `missed`. Missed
+           with the row in its briefing is the worker's, without it the planner's. The candidates are touched.py's, and the judge answers for
+           each; one that he calls `elsewhere` didn't work at the place, and is in no count but its own
 age        four quarters by the batch that the row's finder names, else by the landing at which it first stood
 faults     our own, from faults-*.jsonl, climb batches 11 to 46. For most batches they come from the review's list of misses, which can leave some
            out. For climb batches 13, 24 and 35 the skeptics' reports were read as well, and what the list lacked is marked `extra`. The share
@@ -23,30 +24,20 @@ leftover   rows whose case an earlier repair, closed at most five landings befor
 """
 import collections, glob, json, math, os, re, sys
 here = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, here); sys.dont_write_bytecode = True
-import draw, flow
+import draw, flow, rounds
 J = sys.argv[1] if len(sys.argv) > 1 else here + '/../judged'
-bad = []
-def read(kind):
-    out = []
-    for f in sorted(glob.glob(f'{J}/{kind}-*.jsonl') + glob.glob(f'{J}/{kind}.jsonl')):
-        for i, l in enumerate(open(f), 1):
-            if l.strip():
-                try: out.append(json.loads(l))
-                except ValueError: bad.append(f'{os.path.basename(f)}:{i}')
-    return out
-whole, settled = read('whole'), {r['n']: r for r in read('settled')}
-model = next((m for m in ('opus', 'sonnet') if glob.glob(f'{J}/whole-{m}-*.jsonl')), 'sonnet')
-two = [{r['n']: r for r in read('pilot-' + m)} for m in (model, 'opus' if model == 'sonnet' else 'sonnet')]
-verdict = lambda r: r['kind'] if r['kind'] == 'missing' else r['kind'] + ' of ' + r.get('whose', '?')
-beside = lambda r: sorted((x['commit'][:7], x['how']) for x in r.get('left', []))
-V = {r['n']: r for r in whole}; apart, apart_left = [], []
-for n, r in two[0].items():
-    if n in settled: V[n] = {**r, **settled[n]}
-    elif n in two[1] and verdict(two[1][n]) == verdict(r):
-        V[n] = r
-        if beside(two[1][n]) != beside(r): apart_left.append(n)
-    else: apart.append(n)
-faults = read('faults')
+bad, verdict = rounds.bad, rounds.verdict
+settled = rounds.settled(J); V, apart, apart_left, both = {}, [], [], 0
+for k in rounds.ROUNDS:
+    s, o = (rounds.rows(f'{k}-{m}', J) for m in ('sonnet', 'opus'))
+    for n, r in o.items():
+        both += n in s
+        if n in settled: V[n] = {**r, **settled[n]}
+        elif n in s and verdict(s[n]) != verdict(r): apart.append(n)
+        else: V[n] = r
+        if n in s and n not in settled and rounds.left(s[n]) != rounds.left(r): apart_left.append(n)
+V.update({n: r for m in ('sonnet', 'opus') for n, r in rounds.rows('whole-' + m, J).items()})
+faults = rounds.lines('faults', J)
 drawn = draw.drawn(); OPEN, CLOSED, SAMPLE = drawn['open'], drawn['closed'], drawn['closed_sample']; pop = OPEN + CLOSED; opens = set(OPEN)
 
 # The ledger over the landings: where each row first stood, who found it and in which batch.
@@ -76,8 +67,8 @@ kind = lambda k, w=None: lambda n: V[n]['kind'] == k and (w is None or V[n].get(
 ours, theirs = kind('bug', 'ours'), kind('bug', 'theirs')
 area = lambda n: (re.search(r'\((.+?)\)', now[n][3]) or [0, 'none named'])[1] if n in now else 'none named'; tally = lambda xs: dict(collections.Counter(map(str, xs)).most_common())
 O = {}
-O['read'] = {'open rows judged': f'{sum(n in V for n in OPEN)} of {len(OPEN)}', 'closed rows judged': f'{sum(n in V for n in SAMPLE)}, drawn from {len(CLOSED)}', 'pilot: judged by both': sum(n in two[1] for n in two[0]),
-    'pilot: the verdicts differ, and nobody has settled it': sorted(apart), 'pilot: who left it differs, and nobody has settled it': sorted(apart_left), 'faults': len(faults), 'lines that are no JSON': bad}
+O['read'] = {'open rows judged': f'{sum(n in V for n in OPEN)} of {len(OPEN)}', 'closed rows judged': f'{sum(n in V for n in SAMPLE)}, drawn from {len(CLOSED)}', 'pilot: judged by both': both,
+    'pilot: the verdicts differ, and nobody has settled it': sorted(apart), 'pilot: who left it differs, and Opus\'s answer counts': sorted(apart_left), 'listed commits that no answer names': [f'R-{n}: {c[:10]}' for n, r in sorted(V.items()) for c in rounds.lacking(n, r)], 'faults': len(faults), 'lines that are no JSON': bad}
 O['BUGS OF OURS'] = cuts(ours); O["BUGS OF THE TEAM'S"] = cuts(theirs); O['MISSING: specified, and not built'] = cuts(kind('missing'))
 O['a wrong test, tool or text of ours'] = cuts(kind('aside', 'ours')); O["a wrong test, tool or text of the team's"] = cuts(kind('aside', 'theirs'))
 judged = [n for n in OPEN + SAMPLE if n in V]
@@ -87,16 +78,16 @@ O['bugs of ours, by age'] = {f'found from batch {name(age.get(c[0], 0))} to {nam
 
 # The rows that somebody of ours worked beside and left.
 W = {int(k): v for k, v in json.load(open(here + '/../evidence/worked-beside.json')).items()}
-how = lambda h: lambda n: any(x['how'] == h for x in V[n].get('left', []))
+how = lambda h: lambda n: any(x['how'] == h for x in V[n]['beside'])
 entry = lambda n, c: next((x for x in W.get(n, []) if x['commit'][:7] == c[:7]), {})
-times = [(n, x, entry(n, x['commit'])) for n in judged for x in V[n].get('left', [])]
-O['WORKED BESIDE IT AND LEFT IT: rows'] = {'kept, knowing it': cuts(how('kept')), 'missed': cuts(how('missed')), 'open rows with a candidate, by script': f'{sum(n in W for n in OPEN)} of {len(OPEN)}'}
-O['  missed, the times'] = {'in all': sum(x['how'] == 'missed' for _, x, _ in times), "the briefing named the row: the worker's": sum(x['how'] == 'missed' and x['briefed'] for _, x, _ in times),
-    "it did not: the planner's": sum(x['how'] == 'missed' and not x['briefed'] and 'batch' in e for _, x, e in times), 'by no rung of a batch': sum(x['how'] == 'missed' and not x['briefed'] and 'batch' not in e for _, x, e in times)}
+times = [(n, x, entry(n, x['commit'])) for n in judged for x in V[n]['beside'] if x['how'] != 'elsewhere']; briefed = lambda x, e: x.get('briefed', e.get('briefed', False))
+O['WORKED BESIDE IT AND LEFT IT: rows'] = {'kept, knowing it': cuts(how('kept')), 'missed': cuts(how('missed')), 'open rows with a candidate, by script': f'{sum(n in W for n in OPEN)} of {len(OPEN)}', 'candidates that did not work at the place': sum(x['how'] == 'elsewhere' for n in judged for x in V[n]['beside'])}
+O['  missed, the times'] = {'in all': sum(x['how'] == 'missed' for _, x, e in times), "the briefing named the row: the worker's": sum(x['how'] == 'missed' and briefed(x, e) for _, x, e in times),
+    "it did not: the planner's": sum(x['how'] == 'missed' and not briefed(x, e) and 'batch' in e for _, x, e in times), 'by no rung of a batch': sum(x['how'] == 'missed' and not briefed(x, e) and 'batch' not in e for _, x, e in times)}
 when = lambda d: 'before P-180 (23 November)' if d < '2026-11-24' else 'while the batch records asked for it' if d < '2026-12-23' else 'since 23 December'
 O['  kept and missed, over time'] = {t: tally(x['how'] for _, x, e in times if e and when(e['date']) == t) for t in ('before P-180 (23 November)', 'while the batch records asked for it', 'since 23 December')}
 O['  what was missed: verdicts'] = tally(verdict(V[n]) for n in judged if how('missed')(n))
-O['  MISSED'] = [f"R-{n} ({verdict(V[n])}, {'open' if is_open(n) else 'closed'}): {x['commit'][:10]}, " + (f"climb batch {e['batch']} rung {e['rung']}" if 'batch' in e else 'no rung') + (', briefed' if x['briefed'] else '') + f": {x['why']}" for n, x, e in times if x['how'] == 'missed']
+O['  MISSED'] = [f"R-{n} ({verdict(V[n])}, {'open' if is_open(n) else 'closed'}): {x['commit'][:10]}, " + (f"climb batch {e['batch']} rung {e['rung']}" if 'batch' in e else 'no rung') + (', briefed' if briefed(x, e) else '') + f": {x['why']}" for n, x, e in times if x['how'] == 'missed']
 O['  KEPT'] = [f"R-{n} ({verdict(V[n])}, {'open' if is_open(n) else 'closed'}): {x['commit'][:10]}, " + (f"climb batch {e['batch']} rung {e['rung']}" if 'batch' in e else 'no rung') + f": {x['why']}" for n, x, e in times if x['how'] == 'kept']
 
 # Our own faults, and the checks.

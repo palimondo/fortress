@@ -6,15 +6,16 @@ You judge rows of the Fortress revival's gap ledger. Fortress is a language that
 
 ## What you say of each row
 
-**Is it a bug, or is something missing?** In a bug, code is there and does wrong. Something is missing where what the specification asks isn't built yet. A missing thing is counted by itself and is nobody's bug. A row can also be about neither, but about a wrong test, tool or text.
+**Is it a bug, or is something missing?** The two ask for different work. A missing thing waits for somebody to begin it: nobody has built it, or the code itself refuses it with a message that it isn't built yet. It is counted by itself and is nobody's bug. A bug sits in work that somebody has done. Whoever wrote that code left a hole in it, and a program that falls into the hole isn't told. These holes are what the curator is after. So code that is there for a thing and passes over a case, dies at it or answers wrongly has a bug, and "the check was never built for this case" describes the bug. A row can also be about neither, but about a wrong test, tool or text.
 
 **Whose bug is it?** The line with the bug decides. If it stands as the team wrote it, it's theirs, also where we have moved it. If we wrote or changed it, it's ours. That's the curator's rule: "We wrote it, it has a bug in it, it's ours", and "Theirs is only bug in the original code." An excuse would hide a place where we have to work better, so there is none. A wrong test, tool or text has a writer in the same way.
 
-**Did we work beside it and leave it?** The ledger exists so that whoever works at a place knows what is broken there and mends it. The packet lists each commit of ours that changed the method around the gap while its row was open. Read what that commit did there. If it worked on that method and the gap stayed, say how:
-- `kept`: they knew of the row and left the gap with a reason. Give the reason.
-- `missed`: nobody in that change dealt with the row, though it was on file.
+**Did we work beside it and leave it?** The ledger exists so that whoever works at a place knows what is broken there and mends it. The packet lists each commit of ours that changed the method around the gap while its row was open. Read what each of them did there, and answer for every one, so that none is lost without a word:
+- `kept`: they worked there, knew of the row, and left the gap with a reason. Give the reason.
+- `missed`: they worked there, and nobody in that change dealt with the row, though it was on file.
+- `elsewhere`: their work didn't touch the place. Say in a few words why not, such as a rename, or a method that the script took for the place and that isn't.
 
-A commit that only moved or renamed the method, or that didn't really work at the place, needs no word.
+The list comes from a script that sees only the places which the row cites. So add a commit that it doesn't have if you find one that worked at the place, or whose section or report took up the row and left it.
 
 ## The original code
 
@@ -40,7 +41,7 @@ It is the commit `75cca6683`: the team's last commit, ported to today's Java, be
 4. **Write the row down** as one line of JSON in the file of your message, as soon as you are done with it, so that a stop loses nothing:
    - `n`: the row's number. `kind`: `bug`, `missing`, or `aside` for a wrong test, tool or text. `whose`: `theirs` or `ours`, for a bug and for an `aside`.
    - `seen`: what shows it, for a reader who will look: the file and the line, whose it is and by which commit, and the output of a run if you made one. In one to three sentences.
-   - `left`: a list with an object for each commit that worked beside the gap and left it, `[]` if none did. `commit`, `how` (`kept` or `missed`), `briefed` (true if the change's briefing or section named the row), and `why`: the reason in one sentence, or for `missed` what the change did there.
+   - `beside`: a list with an object for each commit that the packet lists, and for those that you add; `[]` if there is none. `commit`, `how` (`kept`, `missed` or `elsewhere`), `briefed` (true if the change's briefing or section named the row), and `why`: the reason in one sentence, for `missed` what the change did there.
    - `check`, for a bug of ours: which check would have shown it before the landing. `found`: one did, and the row records it, as its finder and its date tell. `own-test`: a case next to those that the worker wrote. `other-path`: the same program on the other path, interpreter or compiler. `old-new`: the same program on the code before the change. `suite`: a suite that nobody ran. `merged`: it shows only together with another change of the batch. `none`: no check could have been expected to.
    - `open_because`, for a row that is still open: `decision` (it waits for one of the curator's), `order` (its turn in the plan has not come), `hard` (somebody tried, or a design is missing), `unplanned` (nobody has planned its repair), `done` (the gap is gone on `main` today: name the run that shows it, since the row will be closed on your word).
    - `leftover`, for a row whose packet names a NEIGHBOUR: true if the neighbour's repair should have covered this row too, because one rule governs both.
