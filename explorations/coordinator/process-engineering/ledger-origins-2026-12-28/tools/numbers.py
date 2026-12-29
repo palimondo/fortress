@@ -2,21 +2,23 @@
 """The numbers of the study (../PLAN.md), from what the judges wrote: numbers.py [FOLDER]   prints them, and writes ../evidence/numbers.json
 
 FOLDER is judged/ unless named. It reads there: whole-MODEL-*.jsonl, the judges of the whole run; pilot-sonnet-* and pilot-opus-*, which count
-where the two say the same; settled.jsonl, the answer of whoever read the rows on which they differ, a line {n, whose, seen} each; and faults-*.
-All numbers count rows, not gaps: one gap can have several rows. How many rows a repair closes, and how much of the open rows each batch closed,
-are factors.py's and need no judge.
+where the two give the same verdict; settled.jsonl, the answer of whoever read the rows on which they differ, one row a line, as a judge
+writes it; and faults-*. All numbers count rows, not gaps: one gap can have several rows. How many rows a repair closes, and how much of the
+open rows each batch closed, are factors.py's and need no judge.
 
-A share is [percent, low, high] at 95 %, for the whole population: the rows whose test passes on the original code were all judged, so they count
-as they are; the rest stands on the random sample, with Wilson's interval. In `rows` a share says how many rows of the population that is.
-OURS       all but the rows whose bug is in the team's original code: "We wrote it, it has a bug in it, it's ours." "Theirs is only bug in the original code."
-age        four quarters by the batch that the row's finder names, else by the landing at which it first stood: a row made by a split has a late
-           number and an old finder
+A share is [percent, low, high]. Every open row is judged, so a share of the open rows is a count, and its three numbers are the same. The closed
+ones stand on a random sample, with Wilson's interval at 95 %. `all` is both together: the open rows of the day of the draw (evidence/drawn.json)
+and the closed ones from R-310 on.
+verdict    a bug, by whose line it is; a missing thing, which is nobody's bug; or aside, a wrong test, tool or text, by its writer
+left       a commit of ours that worked in the affected method while the row was open, and left the gap: `kept`, knowing it, or `missed`. Missed
+           with the row in its briefing is the worker's, without it the planner's. The candidates are touched.py's
+age        four quarters by the batch that the row's finder names, else by the landing at which it first stood
 faults     our own, from faults-*.jsonl, climb batches 11 to 46. For most batches they come from the review's list of misses, which can leave some
            out. For climb batches 13, 24 and 35 the skeptics' reports were read as well, and what the list lacked is marked `extra`. The share
            of the faults that the list had there, `the lists hold`, raises the count of every batch known by its list alone
 caught     those faults that a check found before the landing, raised in the same way
-escaped    rows of ours filed from climb batch 11 on that a check could have shown before the landing: all but those whose `check` is `found`, known
-           by then and put off as a row, or `none`
+escaped    bugs of ours filed from climb batch 11 on that a check could have shown before the landing: all but those whose `check` is `found`,
+           known by then and put off as a row, or `none`
 leftover   rows whose case an earlier repair, closed at most five landings before, left out though one rule governs both
 """
 import collections, glob, json, math, os, re, sys
@@ -35,13 +37,17 @@ def read(kind):
 whole, settled = read('whole'), {r['n']: r for r in read('settled')}
 model = next((m for m in ('opus', 'sonnet') if glob.glob(f'{J}/whole-{m}-*.jsonl')), 'sonnet')
 two = [{r['n']: r for r in read('pilot-' + m)} for m in (model, 'opus' if model == 'sonnet' else 'sonnet')]
-V = {r['n']: r for r in whole}; apart = []
+verdict = lambda r: r['kind'] if r['kind'] == 'missing' else r['kind'] + ' of ' + r.get('whose', '?')
+beside = lambda r: sorted((x['commit'][:7], x['how']) for x in r.get('left', []))
+V = {r['n']: r for r in whole}; apart, apart_left = [], []
 for n, r in two[0].items():
     if n in settled: V[n] = {**r, **settled[n]}
-    elif n in two[1] and two[1][n]['whose'] == r['whose']: V[n] = r
+    elif n in two[1] and verdict(two[1][n]) == verdict(r):
+        V[n] = r
+        if beside(two[1][n]) != beside(r): apart_left.append(n)
     else: apart.append(n)
 faults = read('faults')
-pop, sample, sus, _, _ = draw.draw(); S = set(sus); D = [n for n in sample if n in V and n not in S]; J_S = [n for n in sus if n in V]
+drawn = draw.drawn(); OPEN, CLOSED, SAMPLE = drawn['open'], drawn['closed'], drawn['closed_sample']; pop = OPEN + CLOSED; opens = set(OPEN)
 
 # The ledger over the landings: where each row first stood, who found it and in which batch.
 opened, who, order, age = {}, {}, [], {}; now = {}
@@ -52,28 +58,46 @@ for i, (b, h, cur) in enumerate(flow.landings()):
             opened[n] = i; who[n] = flow.finder(c); m = re.search(r'climb batch (\d+)(\w?)', c[6]); k = m and m[1] + m[2]
             age[n] = order.index(k) if k in order else -1 if m and int(m[1]) < 10 else i
     now = cur
-size = flow.sizes(); is_open = lambda n: n in now and now[n][2] in flow.OPEN
-CUTS = {'all': lambda n: True, 'open': is_open, 'fixed': lambda n: not is_open(n)}
+size = flow.sizes(); is_open = opens.__contains__
+CUTS = {'open': is_open, 'closed': lambda n: not is_open(n), 'all': lambda n: True}
 
 def share(test, sub=lambda n: True):
-    P = [n for n in pop if sub(n)]; s = [n for n in J_S if sub(n)]; d = [n for n in D if sub(n)]; Ns = sum(n in S for n in P); Nr = len(P) - Ns
-    if not d or not P or (Ns and not s): return None
-    ks = Ns * sum(map(test, s)) / len(s) if s else 0; k = sum(map(test, d)); n = len(d); z = 1.96; p = k / n; q = 1 + z * z / n
-    mid = (p + z * z / (2 * n)) / q; h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / q
-    f = lambda x: round(100 * (ks + Nr * x) / len(P), 1)
-    return [f(p), f(max(0, mid - h)), f(min(1, mid + h))]
+    No, Nc = sum(map(sub, OPEN)), sum(map(sub, CLOSED)); o, d = ([n for n in x if n in V and sub(n)] for x in (OPEN, SAMPLE))
+    if not No + Nc or (No and not o) or (Nc and not d): return None
+    ko = No * sum(map(test, o)) / len(o) if o else 0; lo = p = hi = 0
+    if d:
+        k = sum(map(test, d)); n = len(d); z = 1.96; p = k / n; q = 1 + z * z / n
+        mid = (p + z * z / (2 * n)) / q; h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / q; lo, hi = max(0, mid - h), min(1, mid + h)
+    return [round(100 * (ko + Nc * x) / (No + Nc), 1) for x in (p, lo, hi)]
 rows = lambda s, sub=lambda n: True: s and [round(x * sum(map(sub, pop)) / 100) for x in s]
 cuts = lambda test: {k: share(test, f) for k, f in CUTS.items()}
 field = lambda k, x: lambda n: V[n].get(k) in x
-ours, theirs = field('whose', ('ours',)), field('whose', ('theirs',))
+kind = lambda k, w=None: lambda n: V[n]['kind'] == k and (w is None or V[n].get('whose') == w)
+ours, theirs = kind('bug', 'ours'), kind('bug', 'theirs')
 area = lambda n: (re.search(r'\((.+?)\)', now[n][3]) or [0, 'none named'])[1] if n in now else 'none named'; tally = lambda xs: dict(collections.Counter(map(str, xs)).most_common())
 O = {}
-O['read'] = {'rows judged': len(V), 'of the random sample': sum(n in V for n in sample), 'whose test passes on the original code': f'{len(J_S)} of {len(sus)}', 'population': len(pop),
-    'pilot: judged by both': sum(n in two[1] for n in two[0]), 'pilot: the two differ, and nobody has settled it': sorted(apart), 'faults': len(faults), 'lines that are no JSON': bad}
-O['OURS'] = cuts(ours); O["THEIRS: the bug is in the team's original code"] = cuts(theirs)
-O['ours in the sample, by the row\'s area'] = {a: f'{sum(ours(n) for n in x)} of {len(x)}' for a, x in sorted(((a, [n for n in sample if n in V and area(n) == a]) for a in {area(n) for n in sample if n in V}), key=lambda t: -len(t[1]))}
+O['read'] = {'open rows judged': f'{sum(n in V for n in OPEN)} of {len(OPEN)}', 'closed rows judged': f'{sum(n in V for n in SAMPLE)}, drawn from {len(CLOSED)}', 'pilot: judged by both': sum(n in two[1] for n in two[0]),
+    'pilot: the verdicts differ, and nobody has settled it': sorted(apart), 'pilot: who left it differs, and nobody has settled it': sorted(apart_left), 'faults': len(faults), 'lines that are no JSON': bad}
+O['BUGS OF OURS'] = cuts(ours); O["BUGS OF THE TEAM'S"] = cuts(theirs); O['MISSING: specified, and not built'] = cuts(kind('missing'))
+O['a wrong test, tool or text of ours'] = cuts(kind('aside', 'ours')); O["a wrong test, tool or text of the team's"] = cuts(kind('aside', 'theirs'))
+judged = [n for n in OPEN + SAMPLE if n in V]
+O['the judged rows, by area'] = {a: tally(verdict(V[n]) for n in judged if area(n) == a) for a, _ in collections.Counter(map(area, judged)).most_common()}
 by_age = sorted(pop, key=lambda n: (age.get(n, 0), n)); q = -(-len(pop) // 4); name = lambda i: 'before 11' if i < 0 else order[i]
-O['ours, by age'] = {f'found from batch {name(age.get(c[0], 0))} to {name(age.get(c[-1], 0))}': share(ours, set(c).__contains__) for c in (by_age[i:i + q] for i in range(0, len(pop), q))}
+O['bugs of ours, by age'] = {f'found from batch {name(age.get(c[0], 0))} to {name(age.get(c[-1], 0))}': share(ours, set(c).__contains__) for c in (by_age[i:i + q] for i in range(0, len(pop), q))}
+
+# The rows that somebody of ours worked beside and left.
+W = {int(k): v for k, v in json.load(open(here + '/../evidence/worked-beside.json')).items()}
+how = lambda h: lambda n: any(x['how'] == h for x in V[n].get('left', []))
+entry = lambda n, c: next((x for x in W.get(n, []) if x['commit'][:7] == c[:7]), {})
+times = [(n, x, entry(n, x['commit'])) for n in judged for x in V[n].get('left', [])]
+O['WORKED BESIDE IT AND LEFT IT: rows'] = {'kept, knowing it': cuts(how('kept')), 'missed': cuts(how('missed')), 'open rows with a candidate, by script': f'{sum(n in W for n in OPEN)} of {len(OPEN)}'}
+O['  missed, the times'] = {'in all': sum(x['how'] == 'missed' for _, x, _ in times), "the briefing named the row: the worker's": sum(x['how'] == 'missed' and x['briefed'] for _, x, _ in times),
+    "it did not: the planner's": sum(x['how'] == 'missed' and not x['briefed'] and 'batch' in e for _, x, e in times), 'by no rung of a batch': sum(x['how'] == 'missed' and not x['briefed'] and 'batch' not in e for _, x, e in times)}
+when = lambda d: 'before P-180 (23 November)' if d < '2026-11-24' else 'while the batch records asked for it' if d < '2026-12-23' else 'since 23 December'
+O['  kept and missed, over time'] = {t: tally(x['how'] for _, x, e in times if e and when(e['date']) == t) for t in ('before P-180 (23 November)', 'while the batch records asked for it', 'since 23 December')}
+O['  what was missed: verdicts'] = tally(verdict(V[n]) for n in judged if how('missed')(n))
+O['  MISSED'] = [f"R-{n} ({verdict(V[n])}, {'open' if is_open(n) else 'closed'}): {x['commit'][:10]}, " + (f"climb batch {e['batch']} rung {e['rung']}" if 'batch' in e else 'no rung') + (', briefed' if x['briefed'] else '') + f": {x['why']}" for n, x, e in times if x['how'] == 'missed']
+O['  KEPT'] = [f"R-{n} ({verdict(V[n])}, {'open' if is_open(n) else 'closed'}): {x['commit'][:10]}, " + (f"climb batch {e['batch']} rung {e['rung']}" if 'batch' in e else 'no rung') + f": {x['why']}" for n, x, e in times if x['how'] == 'kept']
 
 # Our own faults, and the checks.
 B = [b for b in order if b in size]; third = lambda i: B[i * len(B) // 3:(i + 1) * len(B) // 3]
@@ -101,8 +125,8 @@ for i in range(3):
 O['bugs of the original code that a skeptic finds, a rung'] = old
 O['leftover of a repair shortly before'] = share(lambda n: V[n].get('leftover') is True)
 O['open, and nobody has planned the repair'] = share(field('open_because', ('unplanned',)), is_open)
-O['why open rows are open'] = tally(V[n].get('open_because') for n in sample if n in V and is_open(n))
-O['TO CLOSE: gone on main, by the judge\'s run'] = sorted(n for n in V if V[n].get('open_because') == 'done')
+O['why open rows are open'] = tally(V[n].get('open_because') for n in OPEN if n in V)
+O['TO CLOSE: gone on main, by the judge\'s run'] = sorted(n for n in V if V[n].get('open_because') == 'done' and is_open(n))
 fac = open(here + '/../evidence/factors.txt').read(); O['by script, factors.py'] = [l.strip() for l in fac.split('\n') if re.search(r' of \d+, \d+ %|Rows for a repair', l)]
 repair = float(re.search(r'([\d.]+) rows for each', fac)[1])
 

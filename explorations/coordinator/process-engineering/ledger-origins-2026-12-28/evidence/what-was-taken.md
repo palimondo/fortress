@@ -4,7 +4,7 @@
 
 The coordinator weighed each point by the ledger's rules in `records.md`, by `how-the-ledger-came-about.md` and by the curator's messages. A clone of the coordinator checked each count and built the changes. "Holds" means that a script gave the same number.
 
-**Overtaken in part on 29 December.** Points 1 and 3 below ended in seven letters and a mark `uncovered`. The curator's word on them: "We don't play this blame game. We wrote it, it has a bug in it, it's ours." (`d51aa533-a6d7`) And, on the version after that: "Theirs is only bug in the original code." (`75a7fb4d-55bf`) So each row has one question now, whose bug it is (`../PLAN.md`, section 2). Point 2's second set of numbers, `reach`, `weight` and the ruling by Fable are gone with the rest. This text stands as it was written on 28 December.
+**Overtaken in part on 29 December.** Points 1 and 3 below ended in seven letters and a mark `uncovered`. The curator's word on them: "We don't play this blame game. We wrote it, it has a bug in it, it's ours." (`d51aa533-a6d7`) And, on the version after that: "Theirs is only bug in the original code." (`75a7fb4d-55bf`) So a row is a bug, by whose line it is, or a missing thing, and beside it stands who worked there and left it (`../PLAN.md`, section 2). Every open row is judged, and a sample of the closed ones. Point 2's second set of numbers, `reach`, `weight` and the ruling by Fable are gone with the rest. This text stands as it was written on 28 December.
 
 ## Fable's points
 
