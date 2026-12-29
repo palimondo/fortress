@@ -2811,3 +2811,11 @@ The study with all the messages: `explorations/coordinator/process-engineering/l
 - The same two places, after the cold read: the row is for a gap that the work leaves open, the test for a gap that a program can show, and "Ask first whether the team meant it" stands before the mending. The coordinator.
 - `tests-writing.md`, "The order": the edit before which the failing run ends is the one that repairs the defect. The coordinator, after the cold read.
 - `records.md`, the report's item "Defects": the ledger row only if the defect stays. The skill writer's proposal, taken by the coordinator.
+
+## A generic function as a value, 2026-12-29
+
+The coordinator's correction after `d9a6427cb1`, with a run of each program on that commit.
+
+- `interpreter.md`, "How walk evaluates a program": an object's field declared with an arrow type receives the instance, and only a declared arrow return type keeps the generic value. R-1176, fixed by `7ae58b5ef`; `ProjectFortress/tests/GenericFunctionAssignedWalk.fss`, `Holder.f` and `Holder.g`; R-1036. Supersedes, above, the three lines on the field's departure, of which two name R-1176.
+- `compiler.md`, "Traps of the compiled path": `p(count)` for `p(x: Any)` compiles and runs, though the specification makes the reference a static error. R-1012; F-365; `compiler_tests/GenericFunctionAsValueAnyCompiled.test`.
+- `interpreter.md`, the same section: the checker refuses a reference that no arrow type receives, "or is to refuse it", since it accepts one at `Any` and at a type parameter. R-1012; F-367. The skill writer.
