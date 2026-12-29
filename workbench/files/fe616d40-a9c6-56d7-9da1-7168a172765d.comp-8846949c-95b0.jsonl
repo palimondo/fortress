@@ -38,3 +38,10 @@
 {"id": "f2e8f29a-5f7a", "file": "explorations/coordinator/POSITIONS.md", "version": "1efcaba3363b", "how": "read", "part": "history:P-180"}
 {"id": "f2e8f29a-5f7a", "file": "explorations/coordinator/batch-roles/rung-new.md", "version": "3d88a65cee07", "how": "searched", "part": "13-13", "words": "open rows|gets its row|why (it|a row) stays|not its own|finished patch"}
 {"id": "f2e8f29a-5f7a", "file": "explorations/coordinator/batch-roles/skeptic.md", "version": "d9b67cf48e6c", "how": "searched", "part": "28-28", "words": "open rows|gets its row|why (it|a row) stays|not its own|finished patch"}
+{"id": "144b2453-f7f8", "file": "explorations/coordinator/review-queue.md", "version": "88ea12ba7858", "how": "searched", "part": "31-31 127-127 133-133 555-555, filtered", "words": "^#+ .*72[4-9]|^- \\*\\*72[4-9]|^\\*\\*72[4-9]|^72[4-9]\\.", "entries": ["Q-726"], "entries_cut": ["Q-724"]}
+{"id": "144b2453-f7f8", "file": "explorations/coordinator/review-queue.md", "version": "88ea12ba7858", "how": "searched", "part": "31-31 127-127 133-133 555-555, filtered", "words": "72[67]"}
+{"id": "144b2453-f7f8", "file": "explorations/coordinator/HELD.md", "version": "96eed3853bd5", "how": "searched", "part": "7-7, filtered", "words": "hasn't heard\\|has not heard\\|not heard"}
+{"id": "ed785bb5-5bb8", "file": "explorations/coordinator/review-queue.md", "version": "88ea12ba7858", "how": "read", "part": "25-33, filtered", "entries_cut": ["Q-726"]}
+{"id": "ed785bb5-5bb8", "file": "explorations/coordinator/review-queue.md", "version": "88ea12ba7858", "how": "read", "part": "129-134, filtered"}
+{"id": "d790f9e3-bddc", "file": "explorations/coordinator/review-queue.md", "version": "88ea12ba7858", "how": "read", "part": "8-24, filtered"}
+{"id": "0d3e8e85-1201", "file": "explorations/coordinator/review-queue.md", "version": "3a631230c7fd", "how": "read", "part": "1-8, filtered"}
