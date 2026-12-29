@@ -144,3 +144,5 @@
 {"id": "933c1b00-6bfb", "file": "explorations/fortress-gap-ledger.md", "version": "0c28e9cdd0a0", "how": "searched", "part": "512-512, filtered", "words": "^| 1398 "}
 {"id": "e29b951b-732c", "file": "explorations/coordinator/process-engineering/ledger-origins-2026-12-28/tools/origin.md", "version": "c0bf290ca7f2", "how": "read", "part": "part"}
 {"id": "e29b951b-732c", "file": "explorations/coordinator/process-engineering/ledger-origins-2026-12-28/PLAN.md", "version": "fd5a3875b6ec", "how": "read", "part": "part"}
+{"id": "1ca0d169-49d5", "file": ".claude/skills/coordinator/scripts/inventory/inventory.py", "version": "4fb3860c482b", "how": "read", "part": "1-40, filtered"}
+{"id": "c51a3b6c-3deb", "file": "/tmp/claude-0/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d/tasks/b6wfj2701.output", "how": "read", "part": "part"}
