@@ -1,3 +1,4 @@
 tests=GenericBoundsNoMeet
 compile
-compile_err_contains=Invalid overloading of sort
+compile_err_contains=File GenericBoundsNoMeet.fss has 3 errors.
+compile_err_WImatches=(?=.*Invalid overloading of sort )(?=.*Invalid overloading of boundFirst )(?=.*Invalid overloading of freeFirst ).*
