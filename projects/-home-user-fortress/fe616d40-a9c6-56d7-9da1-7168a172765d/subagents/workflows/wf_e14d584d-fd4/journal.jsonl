@@ -1,0 +1,5 @@
+{"type":"launched","inputSha256":"30517e72dd5db3ddedbefca4b2f4e2eaa6bf8bf8e0acd55599e7e5ff899fb2cf"}
+{"type":"started","key":"v2:4c9083f69a6ccc2e8e56e0be62add13e401670176f4eae5be54d8cda0f63e30d","agentId":"ad5e9c0291840ef99","label":"second-sonnet-1","phase":"Judge"}
+{"type":"started","key":"v2:e4fc75da85c950bd673df95dfc99a23f5310dad731c0ef305b998cbf2ee52d23","agentId":"a01da5294807042b9","label":"second-opus-1","phase":"Judge"}
+{"type":"started","key":"v2:37e43b17f5c74e3865039e155d38ad7f95dc1d7f5393551ffb830faae7e00f14","agentId":"af0c3bbaf5a0f6f38","label":"second-sonnet-2","phase":"Judge"}
+{"type":"started","key":"v2:844788afb2ebc3bba661ee8ed2572636c130fbb72f9f0d9d33e0422f95df9e17","agentId":"a37ce8f10db8d2e1f","label":"second-opus-2","phase":"Judge"}
