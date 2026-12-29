@@ -152,3 +152,5 @@
 {"id": "024a0371-da64", "file": "explorations/coordinator/process-engineering/ledger-origins-2026-12-28/evidence/factors.txt", "version": "47e70b0a61be", "how": "searched", "part": "57-57 59-59", "words": "beside\\|named\\|P-180\\|since"}
 {"id": "18297923-285f", "file": "explorations/coordinator/process-engineering/ledger-origins-2026-12-28/evidence/factors.txt", "version": "47e70b0a61be", "how": "read", "part": "45-95, filtered"}
 {"id": "18297923-285f", "file": "explorations/coordinator/process-engineering/ledger-origins-2026-12-28/PLAN.md", "version": "81978218d49f", "how": "searched", "part": "29-32 54-54 71-71, filtered", "words": "39 of\\|99 of 135\\|19 of 167\\|named"}
+{"id": "a02ac209-0f27", "file": "explorations/coordinator/POSITIONS.md", "version": "1efcaba3363b", "how": "searched", "part": "31-31", "words": "^- P-33 ", "entries": ["P-33"]}
+{"id": "a02ac209-0f27", "file": "explorations/coordinator/review-queue.md", "version": "33465d501a7c", "how": "read", "part": "3-3, filtered", "entries": ["Q-726"]}
