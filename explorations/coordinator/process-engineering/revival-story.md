@@ -28,7 +28,7 @@ The words below have one meaning on this page. Skim them if a term is new to you
 - **microGPT**: Karpathy's small GPT, in three Fortress programs.
 - **microGPT's slice**: Part of the switch-over that microGPT needs.
 - **native binding**: Library function whose body is Java code.
-- **phase**: One of the six parts of the curator's plan, which can run at the same time.
+- **phase**: One of the seven parts of the curator's plan, which can run at the same time.
 - **quick check**: Short run of microGPT's programs, under the interpreter and compiled.
 - **reading**: One of several interpretations of a rule.
 - **record**: Project's notes.
@@ -127,7 +127,7 @@ A reading is one interpretation of a rule where the specification's text allows 
 
 ## 4. Where it stands
 
-A script rewrites the block below at each landing, from the plan and the gate. The rest of the page changes as the story moves on; it was last brought up to date on 15 December, after batch 41.
+A script rewrites the block below at each landing, from the plan and the gate. The rest of the page changes as the story moves on; it was last brought up to date on 15 December, after batch 41, and in its phases on 29 December.
 
 <!-- stand:begin -->
 **Where it stands, at the landing of batch 46 on 26 December 2026**
