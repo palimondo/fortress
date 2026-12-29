@@ -1,7 +1,7 @@
 component GenericFunctionAssignedWalk
 export Executable
 
-(* An assignment to a variable of arrow type receives a generic function at that type, as the variable's declaration does (var-ref.tex, section "Identifier References"). *)
+(* An assignment to a variable of arrow type receives a generic function at that type, as the variable's declaration and an object's field do (var-ref.tex, section "Identifier References"). *)
 
 kind[\T\](x: T): String = typecase x of
     ZZ64 => "ZZ64"
@@ -12,6 +12,12 @@ kind[\T\](x: T): String = typecase x of
 name64(x: ZZ64): String = "plain"
 
 var top: ZZ64 -> String = kind
+
+object Holder
+    f: ZZ64 -> String = kind
+    var g: ZZ64 -> String = kind
+    again(): () = do g := name64; g := kind end
+end
 
 run(): () = do
     z: ZZ32 = 5
@@ -32,6 +38,11 @@ run(): () = do
     top := name64
     top := kind
     assert(top(z), "ZZ64", "top(z), kind assigned to top")
+
+    assert((Holder.f)(z), "ZZ64", "f(z), a field declared with kind")
+    assert((Holder.g)(z), "ZZ64", "g(z), a mutable field declared with kind")
+    Holder.again()
+    assert((Holder.g)(z), "ZZ64", "g(z), kind assigned to g")
 
     println("done")
 end

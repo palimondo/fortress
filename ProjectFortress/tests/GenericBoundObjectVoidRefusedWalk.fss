@@ -1,0 +1,10 @@
+(* The void value passed at a type parameter bounded by Object is refused with a type error, since () is no Object; types-vals-vars.tex, section "Relationships between Types". *)
+component GenericBoundObjectVoidRefusedWalk
+export Executable
+
+k[\T extends Object\](x: T): ZZ32 = 1
+picked: ZZ32 = k(())
+
+run(): () = println(picked)
+
+end

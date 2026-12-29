@@ -1,7 +1,7 @@
 component GenericBoundsNoMeet
 export Executable
 
-(* Two generic declarations over ListI[P], one with P bounded by A and one by B, overlap at every ListI[P] with P below both, and no declaration covers the overlap, a static error (overloading.tex, section "Declarations with Static Parameters"). *)
+(* Two generic declarations over ListI[P], one with P bounded by A and one by B, overlap at every ListI[P] with P below both, and no declaration covers the overlap, a static error. So do two over a Box and a second value, one with both at a T bounded by R[ZZ32], the other with a Box of any type beside an Ob, called where both fit and declared in either order (overloading.tex, section "Declarations with Static Parameters"). *)
 
 trait A end
 trait B end
@@ -12,8 +12,21 @@ object SortedListI[\X\] end
 sort[\P extends A\](x: ListI[\P\]): SortedListI[\P\] = SortedListI[\P\]
 sort[\P extends B\](x: ListI[\P\]): SortedListI[\P\] = SortedListI[\P\]
 
+trait R[\T\] end
+object Ob[\U\] extends R[\U\] end
+trait Box[\T\] end
+object BoxOb extends Box[\Ob[\ZZ32\]\] end
+
+boundFirst[\T extends R[\ZZ32\]\](x: Box[\T\], y: T): ZZ32 = 1
+boundFirst[\U, V\](x: Box[\V\], y: Ob[\U\]): ZZ32 = 2
+
+freeFirst[\U, V\](x: Box[\V\], y: Ob[\U\]): ZZ32 = 2
+freeFirst[\T extends R[\ZZ32\]\](x: Box[\T\], y: T): ZZ32 = 1
+
 run(): () = do
   println(sort(ListI[\C\]))
+  println(boundFirst(BoxOb, Ob[\ZZ32\]))
+  println(freeFirst(BoxOb, Ob[\ZZ32\]))
   println("ran")
 end
 

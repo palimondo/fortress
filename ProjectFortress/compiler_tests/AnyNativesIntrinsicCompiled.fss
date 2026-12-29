@@ -1,5 +1,6 @@
-(* On the compiled path, stringOps.typeName and equality.sEquiv bound at Any name a value's type and tell two reference objects apart as walk's ilkName and SEQV do, an asString over typeName beside a toString member prints, and stringOps.match matches. *)
+(* On the compiled path, stringOps.typeName and equality.sEquiv bound at Any name a value's type and tell two reference objects apart as walk's ilkName and SEQV do, an asString over typeName beside a toString member prints, and stringOps.match matches; stringOps.defaultAsString, imported by import java, takes the void value, a tuple and a function at its Any. *)
 component AnyNativesIntrinsicCompiled
+import java com.sun.fortress.nativeHelpers.{stringOps.defaultAsString => jDefaultAsString}
 export Executable
 
 tName(a: Any): String = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.typeName")
@@ -14,6 +15,8 @@ trait ByName
   getter toString(): String = self.asString
 end
 object Named extends ByName end
+
+inc(x: ZZ32): ZZ32 = x + 1
 
 run(): () = do
   p = Pt(1, 2)
@@ -37,6 +40,10 @@ run(): () = do
   s = "aaaaaaaaaa"
   forty = s || s || s || s
   assert(sMatch("a+".asJavaString, forty.asJavaString), "match of forty characters")
+  assert(jDefaultAsString(i), "3", "a number at an imported helper")
+  assert(jDefaultAsString(()), "()", "the void value at an imported helper")
+  assert(jDefaultAsString((i, "a")), "(ZZ32,String)", "a tuple at an imported helper")
+  assert(jDefaultAsString(inc), "Arrow[\\ZZ32,ZZ32\\]", "a function at an imported helper")
   println("PASS")
 end
 
