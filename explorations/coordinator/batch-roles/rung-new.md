@@ -10,4 +10,4 @@
    - The code generator, the class loader or a library: a class that calls what is not there dies only when a program comes to that place, so no test may show it. The gate's class check reads every class, and is red on a finding that is new. Run it on what you compiled, your test programs and the library: `explorations/coordinator/tools/link-check/link-check.sh <the caches folder>`.
    - A test of `ProjectFortress/tests/` that asserts what the checker also judges, such as an overloading: run `fortress typecheck` on it once. If the checker refuses it, read the specification before the test calls the case valid.
    - A name that you add: look for other declarations of it in the test folders and in `ProjectFortress/src/com/sun/fortress/`.
-6. **Each defect that you meet on the way** and do not mend gets its test and its row, by the skill's `tests-writing.md`, "How a defect is recorded".
+6. **Each defect that you meet on the way** leaves its test in the suite, also when you mend it. One that stays gets its row too. The skill's `tests-writing.md`, "How a defect is recorded", has the ways.

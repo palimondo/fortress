@@ -128,13 +128,13 @@ In the compiled test folders, the harness asks two things: whether the `.test` f
 
 ## How a defect is recorded
 
-**A defect that you have seen leaves something behind that notices when it is gone.** Told only in a report, it is forgotten, and somebody finds it again. The curator wants defects mended as the work goes on (P-180), so a repair comes first. What stays for later gets its test and its ledger row now, while you have the case before you. By the row, a later worker and the planner find the defect. On the day on which somebody mends the defect, perhaps without knowing it, the test turns red and says so.
+**A defect that you have seen leaves a test in the suite for good: the program that shows it.** What broke once can break again, also a small fault that you mended in passing. The test asks at every gate, so the defect can't come back unseen. The curator wants defects mended as the work goes on (P-180). So write the program while you have the case before you, see it fail, and then mend the defect. What stays for later gets its ledger row now, beside its test. By the row, a later worker and the planner find the defect, which would be forgotten in a report. On the day on which somebody mends it, perhaps without knowing it, the test turns red and says so.
 
 **Ask first whether the team meant it** (`records.md`, "The gap ledger"). A comment, a commit, or the way the library does it elsewhere can show it. The team's native arrays check no bounds, because the library checks them above. That was once filed as a defect. Five agents read the row, each took its proposed fix as the task, and correct code was changed.
 
 There are three ways to record a defect that a run has shown:
 
-1. Your change repairs it: an assertion in your plain gated test. It needs no `XXX` stage.
+1. Your change repairs it: the program that shows the defect stays, as an assertion in the plain gated test of its family. You saw it fail before the repair ("The order", below). It needs no `XXX` stage and no new row.
 2. It is deferred, and a source or a decision settles what is right (`records.md`, "The gap ledger"): a gated `XXX` test that asserts the right answer, and a ledger row whose reproducer is this test. A crash is a failure too, so this works also if walk crashes on the program. A deferred defect of a program that the checker accepts and that then fails the JVM's verification (`VerifyError`), linkage or a range check at run time is one of these.
 3. It is deferred, and nothing settles it, or a conflict leaves it open (`exploring.md`): a test that asserts today's behaviour, so that a change is noticed, and a row in the gap ledger, which holds the question (`records.md`).
 
