@@ -142,3 +142,5 @@
 {"id": "933c1b00-6bfb", "file": "git log", "how": "searched", "part": "512-512", "words": "--grep=^Remedy-test:"}
 {"id": "933c1b00-6bfb", "file": "explorations/fortress-gap-ledger.md", "version": "0c28e9cdd0a0", "how": "read", "part": "count", "entries_cut": ["R-1398"]}
 {"id": "933c1b00-6bfb", "file": "explorations/fortress-gap-ledger.md", "version": "0c28e9cdd0a0", "how": "searched", "part": "512-512, filtered", "words": "^| 1398 "}
+{"id": "e29b951b-732c", "file": "explorations/coordinator/process-engineering/ledger-origins-2026-12-28/tools/origin.md", "version": "c0bf290ca7f2", "how": "read", "part": "part"}
+{"id": "e29b951b-732c", "file": "explorations/coordinator/process-engineering/ledger-origins-2026-12-28/PLAN.md", "version": "fd5a3875b6ec", "how": "read", "part": "part"}
