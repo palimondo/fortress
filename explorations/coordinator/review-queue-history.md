@@ -4,6 +4,16 @@
 
 ## (a) Settled or stale: these leave the lists
 
+### Settled on 2026-12-23, found still in the queue on 2026-12-29 (1)
+
+- **674, Is the widget's Proposal B built: a second small file, `now.json`, of what runs and what waits on him?** Settled 2026-12-23, 18:05 UTC, by the curator: not built. What he asked for in its place, the number of rungs in flight in the state file that exists, is built. It had left the list by what needs it and not the queue itself.
+   - The item as it stood: 674. **Is the widget's Proposal B built: a second small file, `now.json`, of what runs and what waits on him?** The widget handover of 2026-12-15 proposes `docs/revival-story/now.json`, written with the boot note: what runs now and the asks that wait on him, the first the one to take first. The state file changes only at a landing, so between landings the widget's one fresh value is the latest commit. The handover itself says that it is one more file to keep true at every boot note, and to leave it out if that costs more than it gives. Opened 2026-12-15 at the boot-gap fixes.
+   - Answered, 2026-12-23, 18:05 UTC: not built. "Nah… That sounds like a lot of work for a little benefit. Like, do we at least have indication that the run is in progress? Maybe we should just say somewhere there the number of rungs in flight or something like that. And that would be enough." So the launch of a run writes the batch and its number of rungs into the state file that exists, `docs/revival-story/state.json`, and the landing takes them out; built with the new workflow, on `main` since the evening of that day.
+   - The other way: build it now, written with every boot note.
+   - Its cost: Under the default, nothing. Built, one more file kept true at every boot note, and a schema the widget reads.
+   - Home: `coordinator/process-engineering/fortress-widget-handover-2026-12-15.md`, "Proposal B: what runs now, and what waits on Pavol"; `coordinator/process-engineering/boot-gap-2026-12-15.md`, section 2.3, case 27
+   - Needed by: no planned work.
+
 ### Settled on 2026-12-26, before the compaction (1)
 
 - **725, In which order does the coordinator read FACTS at a boot?** Settled 2026-12-26 by the curator's own words, given before the item was opened: the facts that the decisions cite whole, then `POSITIONS.md` whole, then the openings of the other facts. 17 November, 06:14 UTC (`d6c8d9a7`): "a script that extracts subset of facts referred to in positions, and then the positions." 24 November, 12:47 (`378b48f0`): the grounds first, "because otherwise your attention cannot connect those positions to the correct meaning". 25 December, 23:06 (`cd7109a6-022d`): "after that, you load the remaining facts only by their openings". Built: `positions-facts.sh --grounds` and `--openings`; the `coordinator` skill, "The boot", step 4 (`ae7138bb2c`). The item as it stood called the mixed print the default, since nobody had looked up these words.

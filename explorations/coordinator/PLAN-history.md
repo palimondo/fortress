@@ -6371,3 +6371,31 @@ The live phase ("The phases", above). Timed once, compiled on climb batch 40b's 
 ### Stop conditions for autonomous work (widened 2026-09-17 on Pavol's word; kept)
 
 - Changed since: the two forks named are decided. The storage is unboxed, each number type's array a Java array of its primitive type, with the `nat` sizes (POSITIONS 2026-09-19), and the array design is decided by P-192, an array's layout following its element type's representation, and runs as phase 6's representation program, before the names work (review-queue item 634, closed). The library route is one library, the interpreter's (POSITIONS 2026-09-21).
+
+## Moved on 2026-12-29, when eight rows of the ledger were closed with their tests (`d9a6427cb1`)
+
+### Phase 4, the prelude's own defects: R-1179 is closed, and the line as it stood
+
+- The compiler prelude's own defects retire with it, each gated (P-38): its range defects, R-453, R-1208, R-479 and R-481; its `RR32`, R-528, R-529, R-1178 and R-1179, R-528 with the respelling of its test and a second test, `XXXNumeralEqualsRR32Compiled`; and its `RR32` and `RR64` without `=/=`, R-1059, with `XXXNumeralNotEqualsFloatCompiled`. No declaration is added to the prelude meanwhile (P-37), and P-37 takes no third exception for R-528 and R-1059 (review-queue item 586). Two rows of climb batch 33b go with them: R-1087, `RR64[n,n]` at a declared return type, which crashes the checker under the prelude, 'Not in the trait table: CompilerLibrary.Array2'; and R-1089, the prelude `String`'s placeholder comparisons, which answer `false` at a type assumption; it has no test yet (C111's compiled `XXX` test).
+
+### Phase 4, the line "Walk": the test owed for R-471, written as `GenericBoundObject{Void,Arrow}RefusedWalk` and `GenericBoundIndex{String,Void,Tuple}RefusedWalk`
+
+- Climb batch 38c's merged-diff review adds, a test owed, not a question, by the walk rung of the batch that takes this line: review-routed.1, R-471's other cases, which rung E's change (`d371fc0b91`) answers with walk's type error by probes alone (`compile-ladder/rung-walk-evaluator-where/REPORT.md:184`, `:239`): a gated refusal test keyed on 'Cannot unify' for each of `k(())` and an arrow argument at `k[\T extends Object\]`, and `ident((1, "a"))` and `ident("a")` at `ident[\I extends Index\]`, beside `ProjectFortress/tests/GenericBoundObjectTupleRefusedWalk.fss`, each seen passing, and then R-471 closed by `d371fc0b91` with them (E.worker.1 and E.skeptic.1, settled by P-180, a row records a defect until its fix lands, and fork X3, no row fixed without its test).
+
+### Phase 4, the line "Walk", from climb batch 39's rung W2: R-1337, its test `tests/ReturnTypeSizeArithWalk`
+
+- R-1337, whose probe `explorations/compile-ladder/plan-39/probes/static-hyperparameters/ShpMethodSize.fss` prints PASS since R-1361's fix (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/EvalType.java:467-474`), a walk test made from it and the row closed (W2.worker.1, W2.skeptic.1, settled by `Specification/basic/trait-parameters.tex`, "Nat and Int Parameters", and P-180);
+
+### Phase 4, the line "Test edits that the static rules ask", R-1560: the half on R-1482, whose program passes under the one library
+
+- ... as fork X9 asks of M2's one-library expected failures and R-1482 then can have (S.worker.3 ...
+
+### Phase 3's candidates at its end, the other candidates of item 18: R-789, closed
+
+- ... R-785 and R-787, R-788, R-789; climb batch 37 closed ...
+
+### Climb batch 19, listed for his review, its one item: the test owed for R-789, written into `compiler_tests/GenericBoundsNoMeet`
+
+The items for him that climb batch 19's rungs, skeptics, gather and merged-diff review left (`compile-ladder/climb-batch-19/RECORD.md`, "Items for the curator"), one entry for each point, opening with the ids it holds. None blocks a batch or the switch-over; each is reversible, and each default is the one on record.
+
+- review-routed.1 of climb batch 19's merged-diff review, for the next batch that edits the checker's overloading code or its tests: R-789 (the compiled checker refuses an overlapping pair with 'V is not in the kind env' in place of 'Invalid overloading') is filed only as a row, with no reproducer, but a gated test can pass while it shows, so one is owed (`.claude/skills/fortress-repo/references/tests-writing.md`, "How a defect is recorded", the third way): a plain compiled test of the row's program, `compile` with `compile_err_contains=is not in the kind env`, seen passing through `junit.sh`, and named in the row once `ledger.py` has a route for a reproducer (review-queue item 165). Evidence: `explorations/fortress-gap-ledger.md:460`; `compile-ladder/rung-existential-reduction/SKEPTIC.md` section 5.

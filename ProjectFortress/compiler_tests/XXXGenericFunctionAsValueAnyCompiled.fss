@@ -1,0 +1,11 @@
+(* A reference to a generic function that no arrow type receives, here at a parameter of type Any, is a static error (inference.tex, section "The Static Arguments of a Call"). *)
+component XXXGenericFunctionAsValueAnyCompiled
+export Executable
+
+object Box[\F\] end
+count[\F extends Object\](b: Box[\F\]): ZZ32 = 1
+p(x: Any): () = println("unused")
+
+run(): () = p(count)
+
+end

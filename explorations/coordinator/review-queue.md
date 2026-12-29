@@ -1,4 +1,4 @@
-<!-- The items that wait for the curator's word, each a consequential decision by the `coordinator` skill's `SKILL.md`, "The curator's role and decisions": it reverses, bends or reads anew a decision of his; touches microGPT, a line of its programs, its speed or its readability; chooses among ways that the record does not settle, where the three principles split or are silent; or cannot be undone. A choice that common sense, the team's texts or a decision on record settles is no item: it lands, stands in FACTS, POSITIONS, a ledger row or PLAN, and he is told. Each item gives what landed, the other way, its cost, its home and a last line "Needed by:", the work on PLAN's road that waits for it, or "no planned work". A number is never given twice: the highest is 725. An item that is not here has left, and `review-queue-history.md` says what settled it. Its new line goes there, with the item's whole text. -->
+<!-- The items that wait for the curator's word, each a consequential decision by the `coordinator` skill's `SKILL.md`, "The curator's role and decisions": it reverses, bends or reads anew a decision of his; touches microGPT, a line of its programs, its speed or its readability; chooses among ways that the record does not settle, where the three principles split or are silent; or cannot be undone. A choice that common sense, the team's texts or a decision on record settles is no item: it lands, stands in FACTS, POSITIONS, a ledger row or PLAN, and he is told. Each item gives what landed, the other way, its cost, its home and a last line "Needed by:", the work on PLAN's road that waits for it, or "no planned work". A number is never given twice: the highest is 727. An item that is not here has left, and `review-queue-history.md` says what settled it. Its new line goes there, with the item's whole text. -->
 
 ## When each item is needed
 
@@ -25,7 +25,7 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
 - Before rung C7a: 1.
 - Before rung L4a: 2.
 - Before microGPT runs fast: 2.
-- No planned work: 16.
+- No planned work: 15.
 - To be put to him, with no planned work waiting: 3.
 
 **Before the next batch is planned** (PLAN, phase 6).
@@ -518,7 +518,7 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
    - Home: `process-engineering/test-rules-map-2026-12-19.md`, "Corrected on 2026-12-19" and Q1; `reviews/p102-test-first-2026-12-18.md`, section 3; POSITIONS P-102; `HELD.md`, the line of 09:5x on 2026-12-19
    - Needed by: no planned work; the rungs of the next batches take guards where their sections ask for them, at the default.
 
-### The record, its tools and the repository (8)
+### The record, its tools and the repository (7)
 
 236. **May a worker correct a file's account of the tree's lineage while editing it for another reason, or does every such file wait for the lineage cleanup (P-19)?** P-19 says that the tree is not described as a third-party port's migration grafted onto the team's history. The port is a third-party port of the tree to Java 9, which commit `8fe1daa8f` copied onto the team's last commit. The files that still describe the tree so wait for the lineage cleanup, a task parked in PLAN ("Off the path, parked"); `coordinator/lineage.md`, "Files that still repeat it", lists them. On 2026-09-23 at 06:02 UTC he held the cleanup. At 06:33 UTC he gave a first cleanup its go (`a4e266faa`, 12 files), and the rest was parked. In the same message he said that he prefers that the record does not mislead anyone into thinking that the tree is built on the port, because it is not. That leans to correcting a file when it is touched. No message of his says which.
    - Landed: The entry as it reads. Default: every such file waits for the lineage cleanup, until he answers.
@@ -535,12 +535,6 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
    - Home: `coordinator/pages-inventory-2026-11-05.md`; `coordinator/postmortem-2026-11-24-held-list/evidence/held-lines-151-241.md`, line 153
    - Needed by: no planned work.
 
-674. **Is the widget's Proposal B built: a second small file, `now.json`, of what runs and what waits on him?** The widget handover of 2026-12-15 proposes `docs/revival-story/now.json`, written with the boot note: what runs now and the asks that wait on him, the first the one to take first. The state file changes only at a landing, so between landings the widget's one fresh value is the latest commit. The handover itself says that it is one more file to keep true at every boot note, and to leave it out if that costs more than it gives. Opened 2026-12-15 at the boot-gap fixes.
-   - Answered, 2026-12-23, 18:05 UTC: not built. "Nah… That sounds like a lot of work for a little benefit. Like, do we at least have indication that the run is in progress? Maybe we should just say somewhere there the number of rungs in flight or something like that. And that would be enough." So the launch of a run writes the batch and its number of rungs into the state file that exists, `docs/revival-story/state.json`, and the landing takes them out; built with the new workflow, on `main` since the evening of that day.
-   - The other way: build it now, written with every boot note.
-   - Its cost: Under the default, nothing. Built, one more file kept true at every boot note, and a schema the widget reads.
-   - Home: `coordinator/process-engineering/fortress-widget-handover-2026-12-15.md`, "Proposal B: what runs now, and what waits on Pavol"; `coordinator/process-engineering/boot-gap-2026-12-15.md`, section 2.3, case 27
-   - Needed by: no planned work.
 
 692. **Does he confirm P-37's harvest gate as it was written, in his words, by the coordinator's decision of 2026-12-15 and not at his yes?** His words of about 12:3x UTC on 2026-12-14 were carried from PLAN into P-37 at 16:07 UTC on 2026-12-15 "at the coordinator's decision ... on the boot-gap report's question 1" (P-37's history; `4bd3b99764`), where that report's fix 9 said that the change goes to him first (`process-engineering/boot-gap-2026-12-15.md`). The pre-launch inventory put it as its question 1 (`evidence/pre-launch-inventory-2026-12-15.md`, section 7), and it was not put to him. Opened 2026-12-18 at the week's review (`w4.md`, W4-3).
    - Landed: P-37 with the gate in his words. Default, the inventory's: confirm as landed.
