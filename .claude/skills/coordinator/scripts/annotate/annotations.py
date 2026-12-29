@@ -38,6 +38,7 @@ A line of glosses, by the same numbers: {"id":"c2622ea3-8415","glosses":{"1":"Th
 A script fetches a gloss where the words of a point say too little by themselves, or are cut, and looks for a word in it too.
 """
 import collections
+import functools
 import json
 import os
 import re
@@ -175,10 +176,25 @@ def restore(tag, name, part, base=None):
 
 # ---- the stored form ----
 
+@functools.lru_cache(None)
+def spoken():
+    """Every word of the talk."""
+    return {w for t in B.texts() for w, _, _ in B.words_of(t.text)}
+
+
+def seekable(text):
+    """Words to search for, without those that the talk doesn't have. A reader may search with words of its own (instruction.py, "passage"),
+    and a search finds only a text that holds them all, so one such word would hide what the others lead to."""
+    for w, a, b in reversed(B.words_of(text)):
+        if w not in spoken():
+            text = text[:a] + text[b:]
+    return ' '.join(text.split())
+
+
 def place(t):
     """A place of the steps, {"id", "at", "how", "seek"}, as a string. Where a point stands the range is the point's."""
     if not t.get('id'):
-        return 'page' if t.get('how') == 'page' else '?' + t.get('seek', '')
+        return 'page' if t.get('how') == 'page' else '?' + seekable(t.get('seek', ''))
     return t['id'] + ('[%d:%d]' % tuple(t['at']) if t.get('at') and '.' not in t['id'] else '')
 
 
@@ -350,7 +366,7 @@ def join(tag, name='', only=None, drop=(), base=None, until=None):
 def faults(files):
     """What is wrong in the lines of all parts: a number that stands twice in its message or has fallen away, a pointer that leads to no
     point, and in a name or in words to search for a word that the talk doesn't have. The other words are the reader's own."""
-    there, wrong, said, size = set(), [], {w for t in B.texts() for w, _, _ in B.words_of(t.text)}, {t.id: len(t.text) for t in B.texts()}
+    there, wrong, said, size = set(), [], spoken(), {t.id: len(t.text) for t in B.texts()}
     for line in (x for lines in files for x in lines):
         for x in line['points']:
             i = '%s.%d' % (line['id'], x['n'])

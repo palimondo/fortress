@@ -427,6 +427,12 @@ def lists():
     assert stores(A, 'hand', 'hand') == without[0]['id'] + ' stands twice'
     keep([p for p in without if p['id'] != i(9, 4)])
     assert stores(A, 'hand', 'hand') is True and A.check('hand') == []
+    # a reader may search with a word that the talk doesn't have: the word falls away, and the rest leads to the text
+    fewer = [p for p in without if p['id'] != i(9, 4)]
+    keep([dict(p, to=[dict(seek='zymurgy, open the hedge batch')]) if p['id'] == i(39, 1) else p for p in fewer])
+    assert stores(A, 'hand', 'hand') is True and line(39)['points'][0]['to'] == ['?, open the hedge batch'] and A.check('hand') == [], line(39)
+    M = Q.Marks('annotations-hand')
+    assert M.sought(M.points[i(39, 1)], 'zymurgy, open the hedge batch') is None and M.sought(M.points[i(39, 1)], ', open the hedge batch')
     keep([p for p in without if p['id'] not in (i(9, 4), i(22, 1))])
     assert stores(A, 'hand', 'hand') == '%s -> %s leads to no point' % (i(23, 1), i(22, 1)) and A.check('hand') == []                # and nothing is written
     print('the lists are well')
@@ -510,7 +516,7 @@ def grows():
         """The talk as it stands after so many lines."""
         lines = every[:n] + list(late)
         W.everything = lambda base=None: ([whole._replace(open=open_, end=lines[-1]['timestamp'])], {whole.name: lines} if open_ else {})
-        for x in (W.rows, B.texts, Q.interim):
+        for x in (W.rows, B.texts, Q.interim, A.spoken):
             x.cache_clear()
         R._records.clear()
 
