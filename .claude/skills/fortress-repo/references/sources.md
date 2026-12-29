@@ -2808,3 +2808,6 @@ The study with all the messages: `explorations/coordinator/process-engineering/l
 ## The test of a repaired gap, 2026-12-29
 
 - `records.md`, "The gap ledger", the definition, and `tests-writing.md`, "How a defect is recorded", the opening and the first way: a gap that a run has shown leaves its test for good, also when it is repaired at once and never has a row. The curator, `4a814875-fdac`: "Here we still need a reproducer test, even if we file no row in the ledger. So that we build a safety net that ensures the issue does not come back." The words "unless it is repaired at once" are gone. That the program is seen to fail before the repair: P-102. The file of its family: P-203. The role file `rung-new.md`, step 6, which asked for a test only of a defect that is not mended, is brought in line: the skill writer.
+- The same two places, after the cold read: the row is for a gap that the work leaves open, the test for a gap that a program can show, and "Ask first whether the team meant it" stands before the mending. The coordinator.
+- `tests-writing.md`, "The order": the edit before which the failing run ends is the one that repairs the defect. The coordinator, after the cold read.
+- `records.md`, the report's item "Defects": the ledger row only if the defect stays. The skill writer's proposal, taken by the coordinator.
