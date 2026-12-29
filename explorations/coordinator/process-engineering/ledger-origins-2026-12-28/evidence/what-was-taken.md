@@ -4,6 +4,8 @@
 
 The coordinator weighed each point by the ledger's rules in `records.md`, by `how-the-ledger-came-about.md` and by the curator's messages. A clone of the coordinator checked each count and built the changes. "Holds" means that a script gave the same number.
 
+**Overtaken in part on 29 December.** Points 1 and 3 below ended in seven letters and a mark `uncovered`. The curator's word on them: "We don't play this blame game. We wrote it, it has a bug in it, it's ours." (`d51aa533-a6d7`) Each row now says who wrote the code that holds the fault, and beside it whether the original tree had the gap already (`../PLAN.md`, section 2). The rest of this text stands as it was written on 28 December.
+
 ## Fable's points
 
 1. **The letters mixed who left a gap with whether the team's tree could reach it.** Taken. A letter now says only who left it. R-1288 and R-1083 are as Fable says, by their packets.

@@ -2,23 +2,23 @@
 """The numbers of the study (../PLAN.md), from what the judges wrote: numbers.py [FOLDER]   prints them, and writes ../evidence/numbers.json
 
 FOLDER is judged/ unless named. It reads first-*, second-*, ruling-* and faults-*.jsonl there, with or without `trial-` before the name, and no
-folder below. A row's letter is the ruling's where there is one, else the first judge's. All numbers count rows, not gaps: one gap can have
+folder below. A row's answers are the ruling's where there is one, else the first judge's. All numbers count rows, not gaps: one gap can have
 several rows. How many rows a repair closes, and how much of the open rows each batch closed, are factors.py's and need no judge.
 
 A share is [percent, low, high] at 95 %, for the whole population: the rows whose test passes on the team's code were all judged, so they count
 as they are; the rest stands on the random sample, with Wilson's interval. In `rows` a share says how many rows of the population that is.
 CUTS       each main share stands for all rows, for those that have a test which the script could run on the team's code and those that have none,
            and for the rows open and fixed today. Without a run the verdict stands more often on reading and blame alone (`ran`)
-ours       N, B and O, shown in their parts
-uncovered  rows H whose program ran right on the team's code because nothing there looked at the fault: the user of that program sees a
-           change for the worse, and the gap is older
+OURS       the code that holds the fault, as the row was filed, is ours: "We wrote it, it has a bug in it, it's ours." The team's where they wrote it,
+           and not built where nobody has begun the thing
+ALREADY    the original tree had the gap: shown by a run there, or by reading alone where no run reaches the place. A fact beside the first
 age        four quarters by the batch that the row's finder names, else by the landing at which it first stood: a row made by a split has a late
            number and an old finder
 faults     our own, from faults-*.jsonl, climb batches 11 to 46. For most batches they come from the review's list of misses, which can leave some
            out. For climb batches 13, 24 and 35 the skeptics' reports were read as well, and what the list lacked is marked `extra`. The share
            of the faults that the list had there, `the lists hold`, raises the count of every batch known by its list alone
 caught     those faults that a check found before the landing, raised in the same way
-escaped    rows N, B and O filed from climb batch 11 on, but those whose `check` is `found`: caught, and put off as a row
+escaped    rows of ours filed from climb batch 11 on, but those whose `check` is `found`: known before the landing, and put off as a row
 leftover   rows whose case an earlier repair, closed at most five landings before, left out though one rule governs both
 """
 import collections, glob, json, math, os, re, sys
@@ -60,20 +60,21 @@ def share(test, sub=lambda n: True):
     return [f(p), f(max(0, mid - h)), f(min(1, mid + h))]
 rows = lambda s, sub=lambda n: True: s and [round(x * sum(map(sub, pop)) / 100) for x in s]
 cuts = lambda test: {k: share(test, f) for k, f in CUTS.items()}
-L = lambda x: lambda n: V[n]['letter'] in x
 field = lambda k, x: lambda n: V[n].get(k) in x
-ours = L('NBO'); tally = lambda xs: dict(collections.Counter(map(str, xs)).most_common())
+ours, already = field('owner', ('ours',)), field('before', ('yes',)); ran = field('ran', (True,)); both = lambda *f: lambda n: all(g(n) for g in f)
+area = lambda n: (re.search(r'\((.+?)\)', now[n][3]) or [0, 'none named'])[1] if n in now else 'none named'; tally = lambda xs: dict(collections.Counter(map(str, xs)).most_common())
 O = {}
 O['read'] = {'rows judged': len(V), 'of the random sample': sum(n in V for n in sample), 'whose test passes on the team\'s code': f'{len(J_S)} of {len(sus)}', 'population': len(pop), 'looked at twice': len(second), 'ruled': len(ruling), 'on reading alone': sum(V[n].get('ran') is False for n in V), 'faults': len(faults), 'lines that are no JSON': bad}
-O['OURS: N, B and O'] = cuts(ours)
-for x, t in zip('NBO', ('brought in with something new', 'broken by us', 'a test or tool of ours')): O[f'  {x}, {t}'] = cuts(L(x))
-O['THE TEAM\'S: T and H'] = cuts(L('TH'))
-for x, t in zip('TH', ('their code shows it', 'their code did not show it')): O[f'  {x}, {t}'] = cuts(L(x))
-O['  uncovered, of H'] = cuts(lambda n: V[n]['letter'] == 'H' and V[n].get('uncovered') is True)
-O['NEITHER, OR OPEN'] = {x: share(L(x)) for x in 'MX?'}
+O['OURS: we wrote the code that holds the fault'] = cuts(ours)
+O['  the original tree had the gap already'] = cuts(both(ours, already)); O['  the original tree did not have it'] = cuts(both(ours, field('before', ('no',))))
+O['THE TEAM\'S: they wrote it'] = cuts(field('owner', ('team',))); O['NOT BUILT by anybody'] = cuts(field('owner', ('not-built',)))
+O['IN THE ORIGINAL TREE ALREADY'] = cuts(already)
+O['  a run there shows it'] = cuts(both(already, ran)); O['  only reading shows it'] = cuts(both(already, field('ran', (False,))))
+O['NOT SETTLED'] = {'who wrote it': share(field('owner', ('?',))), 'whether the original tree had it': share(field('before', ('?',)))}
+O['ours in the sample, by the row\'s area'] = {a: f'{sum(ours(n) for n in x)} of {len(x)}' for a, x in sorted(((a, [n for n in sample if n in V and area(n) == a]) for a in {area(n) for n in sample if n in V}), key=lambda t: -len(t[1]))}
 by_age = sorted(pop, key=lambda n: (age.get(n, 0), n)); q = -(-len(pop) // 4); name = lambda i: 'before 11' if i < 0 else order[i]
 O['ours, by age'] = {f'found from batch {name(age.get(c[0], 0))} to {name(age.get(c[-1], 0))}': share(ours, set(c).__contains__) for c in (by_age[i:i + q] for i in range(0, len(pop), q))}
-O['B, all that were found'] = sorted(n for n in V if V[n]['letter'] == 'B')
+O['right in the original tree by a run, and wrong now'] = sorted(n for n in V if V[n]['before'] == 'no' and ran(n))
 O['weight of the rows that are ours'] = tally(V[n]['weight'] for n in V if ours(n)); O['weight of the sample'] = tally(V[n]['weight'] for n in sample if n in V)
 
 # Our own faults, and the checks.
@@ -98,8 +99,9 @@ O['the check that would have shown it'] = tally(V[n].get('check') for n in V if 
 old = {}
 for i in range(3):
     t = {order.index(b) for b in third(i)}; r = sum(size[b][0] for b in third(i)); inn = lambda n: opened.get(n) in t
-    s = share(lambda n: L('TH')(n) and who.get(n) == 'skeptic', inn); old[f'batches {third(i)[0]} to {third(i)[-1]}'] = s and [round(x / r, 2) for x in rows(s, inn)]
+    s = share(lambda n: already(n) and who.get(n) == 'skeptic', inn); old[f'batches {third(i)[0]} to {third(i)[-1]}'] = s and [round(x / r, 2) for x in rows(s, inn)]
 O['old gaps that a skeptic finds, a rung'] = old
+O['a gap only by a later decision'] = share(lambda n: bool(V[n].get('by_decision')))
 O['leftover of a repair shortly before'] = share(lambda n: V[n].get('leftover') is True)
 O['open, and nobody has planned the repair'] = share(field('open_because', ('unscheduled',)), is_open)
 O['why open rows are open'] = tally(V[n].get('open_because') for n in sample if n in V and is_open(n))
@@ -116,10 +118,10 @@ sk = [x and x[0] for x in old.values()]
 O['readings'] = {
     '1 the new code is poor': 'shown' if rises else between(share(ours), 15, 100 / 3),
     '2 our checks are poor': 'no data' if not before or not faults else {'shown': 'not shown', 'not shown': 'shown'}.get(between(before, 80, 90), 'mixed'),
-    '3 we uncover what the team left': between(share(L('H')), 10, 20),
+    '3 we uncover what the team left': between(share(both(already, field('ran', (False,)))), 10, 20),
     '4 we look harder, and the store of old gaps is large': 'no data' if None in (sk[0], sk[2]) or not sk[0] else 'shown' if sk[2] >= .75 * sk[0] else 'not shown' if sk[2] < .5 * sk[0] else 'mixed',
     '5 we count more finely (rows, not gaps)': between(repair, 1.15, 1.5),
-    '6 the standard moved': between(share(L('M')), 5, 10),
+    '6 the standard moved': between(O['a gap only by a later decision'], 5, 10),
     '7 we repair narrowly': between(O['leftover of a repair shortly before'], 5, 15),
     '8 we do not mend as we go': between(O['open, and nobody has planned the repair'], 10, 100 / 3)}
 json.dump(O, open(here + '/../evidence/numbers.json' if len(sys.argv) < 2 else J + '/numbers.json', 'w'), indent=1, ensure_ascii=False)
