@@ -1,8 +1,8 @@
-<!-- The boot note: what is in flight, for the coordinating session after a compaction, a clear, a stop or a lost container; what waits on the curator; and what the session is to do next. Written whole by the coordinator at 13:10 UTC on 2026-12-29, for the compaction that the curator asked about at that time. The note before it: `git show 4c5be3ed63:explorations/coordinator/BOOT.md`. -->
+<!-- The boot note: what is in flight, for the coordinating session after a compaction, a clear, a stop or a lost container; what waits on the curator; and what the session is to do next. Written whole by the coordinator at 13:19 UTC on 2026-12-29, for the compaction that the curator asked about at that time. The note before it: `git show 4c5be3ed63:explorations/coordinator/BOOT.md`. -->
 
 # Boot note
 
-**State at 13:10 UTC on 2026-12-29** (one hour later his time). `<old>` is the scratchpad `/tmp/claude-0/s/942566632896/scratchpad`, `<new>` is `/tmp/claude-0/s/118795807115/scratchpad`.
+**State at 13:19 UTC on 2026-12-29** (one hour later his time). `<old>` is the scratchpad `/tmp/claude-0/s/942566632896/scratchpad`, `<new>` is `/tmp/claude-0/s/118795807115/scratchpad`.
 
 ## 0. How we work
 
@@ -16,7 +16,7 @@
 
 ## 1. What runs
 
-**The study of the gap ledger, run `wf_9f60a3cf-95b`,** in its last stage since 13:00 UTC. All 745 rows are judged by Sonnet 5.6, and our own faults are counted. Now one Opus agent after another: the reader who follows our bugs through the steps of our work, the writer of the report, and a fresh reader who judges 20 rows anew, tries to break the report, commits the folder and pushes. Estimate: about 11M tokens in all, the end at about 14:00 UTC. The script with its arguments in it: `<old>/ledger-study/whole/ledger-origins-whole.js`; a resume is `Workflow({scriptPath, resumeFromRunId})` with that file unchanged. Check-in 4 stands at 13:46 UTC (`trig_011PY9vxxqUdNBZ7vFbKS9jq`).
+**The study of the gap ledger, run `wf_9f60a3cf-95b`,** in its last stage since 13:00 UTC. All 745 rows are judged by Sonnet 5.6, and our own faults are counted. The report is written, `SUMMARY.md`. Since 13:19 UTC the last agent works, a fresh reader who judges 20 rows anew, tries to break the report, commits the folder and pushes. Estimate: about 11M tokens in all, the end at about 14:00 UTC. The script with its arguments in it: `<old>/ledger-study/whole/ledger-origins-whole.js`; a resume is `Workflow({scriptPath, resumeFromRunId})` with that file unchanged. Check-in 4 stands at 13:46 UTC (`trig_011PY9vxxqUdNBZ7vFbKS9jq`).
 
 The study's folder: `process-engineering/ledger-origins-2026-12-28/` (PLAN.md, the pilot in `evidence/pilot-of-the-judges.md`, the answers in `judged/`, the numbers by `tools/numbers.py`, the report as `SUMMARY.md`).
 
@@ -58,7 +58,7 @@ What is known so far, none of it final: of the 80 pilot rows 48 are bugs of the 
 
 ## Session
 
-- Model Opus 5.6. The machine started at 09:41 UTC on 12-29; the process stops at about 22:40. The week: about 27 to 30 % used (`workbench.py --week`); it ends on 1 January at 10:00 UTC.
+- Model Opus 5.6. The machine started at 09:41 UTC on 12-29; the process stops at about 22:40. The week: 33 % used at 13:19 UTC (`workbench.py --week`); it ends on 1 January at 10:00 UTC.
 - Push, in a Bash call of its own: `git push --atomic origin main main:claude/worker-brief-fable-vnnuv8 main:blinded-fable`. Footer: `Co-Authored-By: Claude <noreply@anthropic.com>` and the session line, no model name.
 - The team's original tree stands built in `/home/user/fortress-sealed`, for the study.
 - Pages: both skills old against new, https://claude.ai/artifact/RxLsTaXcB4PEvBTHFfbWrR and https://claude.ai/artifact/1aRCwcFuXZhycC4cB2F4GL ; how he asks, https://claude.ai/artifact/ESHYAEYp3Zp9yQmmtHbL4m ; where agreements slip, https://claude.ai/artifact/RvjyKCciX3sGyuEKVt1s7W ; mistakes that come back, https://claude.ai/artifact/Rs555e6VKVQ5cxtWiW9inN ; skill drafts, https://claude.ai/artifact/9tX3rwtAgYHgbu8XZQtNhr ; `fortress-repo` changes, https://claude.ai/artifact/Jo2YVmkhWec3rTqnqZhB9P ; revival, https://claude.ai/artifact/8Gg1f2ZRXg462qmhcwx1T5 ; the checker, https://claude.ai/artifact/SrDZcecKRy7KbCaQiQCRUm .
