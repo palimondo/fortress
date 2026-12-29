@@ -146,3 +146,6 @@
 {"id": "e29b951b-732c", "file": "explorations/coordinator/process-engineering/ledger-origins-2026-12-28/PLAN.md", "version": "fd5a3875b6ec", "how": "read", "part": "part"}
 {"id": "1ca0d169-49d5", "file": ".claude/skills/coordinator/scripts/inventory/inventory.py", "version": "4fb3860c482b", "how": "read", "part": "1-40, filtered"}
 {"id": "c51a3b6c-3deb", "file": "/tmp/claude-0/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d/tasks/b6wfj2701.output", "how": "read", "part": "part"}
+{"id": "1f2b42ab-c69f", "file": "/tmp/claude-0/s/942566632896/scratchpad/ledger-study/pilot/args.json", "how": "read"}
+{"id": "1f2b42ab-c69f", "file": "explorations/coordinator/process-engineering/ledger-origins-2026-12-28/tools/ledger-origins.js", "version": "26bd2537f940", "at": "b3a3355c1e", "how": "read", "part": "part"}
+{"id": "1f2b42ab-c69f", "file": "explorations/coordinator/process-engineering/ledger-origins-2026-12-28/tools/origin.md", "version": "2b6dcc210b90", "how": "read"}
