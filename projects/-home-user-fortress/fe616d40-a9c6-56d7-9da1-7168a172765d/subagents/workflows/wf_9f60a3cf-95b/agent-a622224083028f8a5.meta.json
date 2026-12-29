@@ -1,0 +1,1 @@
+{"agentType":"workflow-subagent","isBuiltIn":true,"description":"batches 44b to 46","workflowPhase":"Our own faults","spawnDepth":1,"requestShape":"foreground","requestNonInteractive":true,"model":"claude-opus-5-6","pickedEffortModel":"claude-opus-5-6","inWorkflowRun":true}

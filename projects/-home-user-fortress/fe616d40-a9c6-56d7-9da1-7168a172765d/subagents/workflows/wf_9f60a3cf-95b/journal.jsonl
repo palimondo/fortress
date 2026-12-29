@@ -1,0 +1,8 @@
+{"type":"launched","inputSha256":"e46acbb5fefd3f165f114d0141bddf6c252b2f4a2e84faf1a1be6a90d6c1ff43"}
+{"type":"started","key":"v2:10714695b9b2945cfd70fa5f991e9fb015eeec906dcdc0a91ac6ddfdfa63d555","agentId":"a8f35991d07dde65d","label":"whole-sonnet-1","phase":"Judge"}
+{"type":"started","key":"v2:0b0549640de195c03758661f8cdcf3a30ad0cb77baa6ddb320220cb2396ee75a","agentId":"af271528eeedf37ac","label":"whole-sonnet-2","phase":"Judge"}
+{"type":"started","key":"v2:8f4844a086a9683fa82dc7eced921e00cf77b0798f46a24c975675f6da5e46f9","agentId":"a122bdf630b77cebb","label":"whole-sonnet-3","phase":"Judge"}
+{"type":"started","key":"v2:354a37f05236fb33c7ba61eafc3c942822cfdb278af0ee27f89660b4eca29bd2","agentId":"a26f21ea0c4baf3ec","label":"whole-sonnet-4","phase":"Judge"}
+{"type":"started","key":"v2:b49edf5acb5fc8b313aa76962f05865a2328c073f309d73388d66f674a6f58ca","agentId":"a132f2da12359eed8","label":"batches 11 to 42b","phase":"Our own faults"}
+{"type":"started","key":"v2:12efdd3c99dfec732818ab4179529e1f919a4de6734098b9a1a59a6f8b6123fe","agentId":"aeed1dcb6841685ce","label":"batches 42c to 44","phase":"Our own faults"}
+{"type":"started","key":"v2:6429536358bc37ee08ed2cd4f48d8959051e9ede8ba04c698afe254dff66ede7","agentId":"a622224083028f8a5","label":"batches 44b to 46","phase":"Our own faults"}
