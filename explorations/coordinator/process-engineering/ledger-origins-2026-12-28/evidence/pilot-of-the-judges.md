@@ -45,3 +45,15 @@ By the limit that stood before the pilot, at most 4 wrong verdicts of 40, Sonnet
 **How the first round counts.** Its rows count as Opus judged them, with the eight above as settled. Opus judged by the old brief, and two of the rows that both called missing look like bugs of the team's by the new one, read in the code and not settled yet:
 - R-1303: the checker's test of an object expression is there, and its error is commented out under a TODO, so the wrong program passes without a word.
 - R-1220: walk reads a `where` clause, but never binds the variable of a function's own one. The program loads, and stops with 'Missing type n'.
+
+## The second round
+
+Forty new rows, by both models, with the brief as adjusted, on 29 December.
+
+- **The verdicts are the same on all 40 rows:** 24 bugs of the team's, 10 of ours, 3 missing things, 2 wrong texts or tools of the team's and 1 of ours. In the first round it was 32 of 40.
+- **Neither judge saw the other's answers.** That was looked up, since 40 of 40 seemed too good: no sentence of one judge's file stands in the transcript of another.
+- **Every commit on the script's list got its answer,** 28 of 28 from each model.
+- **Commits beyond the list:** here they still differ. Opus added 27 that Sonnet doesn't have, 25 of them kept with a reason, mostly the batch that filed the row itself. Sonnet added 10 that Opus doesn't have. So the whole run counts too few that were kept. For the missed ones the two are close: Opus named 17 and Sonnet 22, 14 of them the same, and four that Sonnet calls missed are `elsewhere` for Opus.
+- The coordinator looked at the code behind three of the rows on which both agree, R-916, R-1760 and R-1825. All three verdicts hold.
+
+So Sonnet judges the whole run. The limit was set before the round: at most 4 of the 40 wrong. Two judges can still be wrong together, and the fresh reader at the end, who judges 20 rows anew, gives the rate of error.
