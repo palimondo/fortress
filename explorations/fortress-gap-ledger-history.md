@@ -26957,3 +26957,9 @@ closed by 6c678da92
 rewritten
 
 | 1433 | under walk, a top-level generic `opr juxtaposition` whose declared return type writes arithmetic on its static parameters, as `N[\a b\]`, stops the … | FIXED | implementation gap (walk) | `basic/trait-parameters.tex`, "Nat and Int Parameters" | `ProjectFortress/tests/OprReturnSizeArithWalk.fss` | plan-40 decision D's APL prototype | fixed `6c678da92`; full text: history, R-1433 |
+
+### Row 1010
+
+rewritten
+
+| 1010 | the compiled checker stops, 'F is not in the kind env', on a variable bound without a type to a reference to a generic function and never applied: `g = count` for `count[\F extends Object\](b: Box[\F\]): ZZ32`; where `g` is applied it refuses the call with a message | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/inference.tex`, "The Static Arguments of a Call" | none | climb batch 32 rung C | siblings: 156. The reference has no receiving arrow type and keeps the function's type with its static parameters; the well-formedness pass then reads `Box[\F\]` outside the function (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeWellFormedChecker.scala:310` at e5c519a425). `fortress compile` of `run(): () = do g = count; println("unused") end`: 'F is not in the kind env [][][]'. An application `g(Box[\ZZ32\](z))` is refused first, 'The applicand is the value of a generic function that no arrow type received' (`compiler_tests/XXXGenericFunctionAsValueUntypedCompiled`). The refusal belongs at the binding, in `impls/Decls.scala`. Workaround: declare the variable's arrow type. |
