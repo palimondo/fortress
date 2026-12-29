@@ -1,84 +1,71 @@
 export const meta = {
   name: 'ledger-origins',
-  description: 'How many gaps of the ledger stand in code that we wrote, how many the original tree had already, how many of our own faults the checks catch, and why the ledger grows',
+  description: 'Is our way of working too loose? For each gap of the ledger: a bug of ours, a bug of the team\'s or a missing thing, and who worked right beside it and left it. First a pilot of 40 rows, judged by Sonnet and by Opus',
   phases: [
-    { title: 'Origin', detail: 'rows drawn at random, and rows whose test passes on the team\'s code: 20 an agent', model: 'opus' },
-    { title: 'Second look', detail: 'blind: in the trial every row, else every row called ours and a fifth of the others', model: 'opus' },
-    { title: 'Ruling', detail: 'the rows on which the two differ', model: 'claude-fable-5-1' },
-    { title: 'Own faults', detail: 'the faults of our rungs and the check that found each, from the list of 25 December and the reviews', model: 'opus' },
-    { title: 'Explain', detail: 'one reader against poor code and poor checks; the other explanations are numbers by script', model: 'opus' },
-    { title: 'Report', detail: 'the report, then a reader who tries to break it', model: 'opus' },
+    { title: 'Judge', detail: '20 rows an agent; in the pilot each row by Sonnet and by Opus, neither seeing the other' },
+    { title: 'Our own faults', detail: 'the faults of our rungs and the check that found each, from the list of 25 December and the reviews', model: 'opus' },
+    { title: 'Report', detail: 'a reader who tries to refute, the report, and a fresh reader who tries to break it', model: 'opus' },
   ],
 }
 
-// args: what draw.py prints: { dir: the study's folder, old: the built team tree, work: a scratch folder, trial: true|false,
-//       rows: [{ n, sort, drawn }], batches: [['11','12',...], ...] }
-// The judges write into dir/judged/, one file each. tools/numbers.py makes the numbers from these files; this script only counts how often two judges agree.
-const A = args, D = A.dir + '/', J = D + 'judged/', P = A.trial ? 'trial-' : ''
-// The two questions of the curator's: who wrote the code that holds the fault, and whether the original tree had the gap already. The trial and the
-// second look measure agreement on each.
-const OWNER = ['ours', 'team', 'not-built', '?'], BEFORE = ['yes', 'no', '?']
-const ROW = { type: 'object', required: ['n', 'owner', 'before', 'ran', 'weight', 'reach', 'seen'], properties: {
-  n: { type: 'integer' }, owner: { enum: OWNER }, before: { enum: BEFORE }, ran: { type: 'boolean' }, by: { type: 'string' },
-  check: { enum: ['found', 'own-test', 'other-path', 'old-new', 'suite', 'merged', 'none'] }, by_decision: { type: 'string' },
-  weight: { enum: ['wrong', 'dies', 'refuses', 'accepts', 'words', 'other'] }, reach: { enum: ['plain', 'corner'] }, leftover: { type: 'boolean' },
-  open_because: { enum: ['decision', 'order', 'hard', 'unscheduled', 'done'] }, seen: { type: 'string' } } }
+// args: what draw.py prints: { dir: the study's folder, old: the built original tree, work: a scratch folder, pilot: true|false,
+//       model: 'sonnet'|'opus' (the whole run: the one that the pilot bore out), rows: [{ n, sort }], batches: [['11','12',...], ...] }
+// The judges write into dir/judged/, one file each. tools/numbers.py makes the numbers from these files.
+const A = args, D = A.dir + '/', J = D + 'judged/'
+const MODELS = { sonnet: 'claude-sonnet-5-6', opus: 'claude-opus-5-6' }
+const WHOSE = { enum: ['theirs', 'ours'] }
+const LEFT = { type: 'array', items: { type: 'object', required: ['commit', 'how', 'briefed', 'why'], properties: { commit: { type: 'string' }, how: { enum: ['kept', 'missed'] }, briefed: { type: 'boolean' }, why: { type: 'string' } } } }
+const ROW = { type: 'object', required: ['n', 'kind', 'seen', 'left'], properties: {
+  n: { type: 'integer' }, kind: { enum: ['bug', 'missing', 'aside'] }, whose: WHOSE, seen: { type: 'string' }, left: LEFT,
+  check: { enum: ['found', 'own-test', 'other-path', 'old-new', 'suite', 'merged', 'none'] },
+  open_because: { enum: ['decision', 'order', 'hard', 'unplanned', 'done'] }, leftover: { type: 'boolean' } } }
 const ROWS = { type: 'object', required: ['rows'], properties: { rows: { type: 'array', items: ROW } } }
-// Every agent reads this first, or has it as the first paragraph of its brief (origin.md, rungs.md).
-const WHAT = `First learn what a gap and a row are, before you open anything of the study: load the \`fortress-repo\` skill, read its parts records.md, "The gap ledger", and tests-writing.md, "How a defect is recorded", and then ${D}evidence/how-the-ledger-came-about.md, "What a gap is, by his words". An open row is a known bug or an open question, so only its repair or its answer closes it. `
 const chunk = (xs, k) => Array.from({ length: Math.ceil(xs.length / k) }, (_, i) => xs.slice(i * k, i * k + k))
 
 // Four agents that build or run programs at a time: a gate of our own, since the harness lets eight run.
 let free = 4; const queue = []
 const lane = async f => { if (free > 0) free--; else await new Promise(go => queue.push(go)); try { return await f() } finally { const go = queue.shift(); go ? go() : free++ } }
 
+const judgeOnce = (rows, name, model, extra) => lane(() => agent(
+  `Read your brief and follow it: ${D}tools/origin.md\nFOLDER: ${D}. OLD: ${A.old}. MY, your own folder: ${A.work}/${name}. Your file: ${J}${name}.jsonl. Open no other file of ${J}.${extra}\nYour rows, with what a script saw when it ran their tests on the original code:\n${rows.map(r => `R-${r.n}: ${r.sort}`).join('\n')}\nReturn every row that stands in your file.`,
+  { label: name, phase: 'Judge', model: MODELS[model], effort: 'high', schema: ROWS }))
 // An agent that ends without an answer is asked once more; its file keeps what it had.
-const judge = async (rows, name, title, extra) => await judgeOnce(rows, name, title, extra) || judgeOnce(rows, name, title, extra + ' An earlier judge was cut off: look first at what stands in that file.')
-const judgeOnce = (rows, name, title, extra) => lane(() => agent(
-  `Read your brief and follow it: ${D}tools/origin.md\nFOLDER: ${D}. OLD: ${A.old}. Your own folder: ${A.work}/${name}. Your file: ${J}${name}.jsonl.${extra}\nYour rows, with the script's sorting:\n${rows.map(r => `R-${r.n}: ${r.sort}`).join('\n')}\nReturn every row that stands in your file.`,
-  { label: name, phase: title, model: 'opus', effort: 'high', schema: ROWS }))
-const judgeAll = async (rows, kind, title, extra) => {
-  const got = await parallel(chunk(rows, 20).map((c, i) => () => judge(c, `${P}${kind}-${i + 1}`, title, extra)))
-  const byN = new Map(rows.map(r => [r.n, r]))
-  return new Map(got.filter(Boolean).flatMap(g => g.rows).filter(r => byN.has(r.n)).map(r => [r.n, r]))
+const judge = async (rows, name, model) => await judgeOnce(rows, name, model, '') || judgeOnce(rows, name, model, ' An earlier judge was cut off: look first at what stands in your file.')
+const judgeAll = async (kind, model) => {
+  const got = await parallel(chunk(A.rows, 20).map((c, i) => () => judge(c, `${kind}-${model}-${i + 1}`, model)))
+  const mine = new Set(A.rows.map(r => r.n))
+  return new Map(got.filter(Boolean).flatMap(g => g.rows).filter(r => mine.has(r.n)).map(r => [r.n, r]))
 }
+const lost = got => A.rows.filter(r => !got.has(r.n)).map(r => r.n)
 
-const origin = async () => {
-  const first = await judgeAll(A.rows, 'first', 'Origin', '')
-  // The second judge hears no verdict and no reason. The rows are gathered first, so that no agent is started for a few.
-  const again = A.rows.filter((r, k) => first.has(r.n) && (A.trial || first.get(r.n).owner === 'ours' || first.get(r.n).owner === '?' || k % 5 === 0))
-  const second = await judgeAll(again, 'second', 'Second look', ` Open no other file of ${J}.`)
-  const pairs = again.filter(r => second.has(r.n)).map(r => ({ n: r.n, first: first.get(r.n), second: second.get(r.n) }))
-  const same = (p, k) => p.first[k] === p.second[k] && p.first[k] !== '?', both = p => same(p, 'owner') && same(p, 'before')
-  const differ = pairs.filter(p => !both(p))
-  const ruled = await parallel(chunk(differ, 20).map((c, i) => () => agent(
-    `${WHAT}Two judges read the same rows of the gap ledger by the brief ${D}tools/origin.md and differ on who wrote the code that holds the fault, or on whether the original tree had the gap already. Read the brief, then each row and the ground that each judge names, and rule. ${D}tools/packet.py prints what is on file for a row. Open the code or run a program only where their grounds do not settle it (OLD: ${A.old}; your own folder: ${A.work}/${P}ruling-${i + 1}). Write each row, whole and with the answers that hold, into ${J}${P}ruling-${i + 1}.jsonl, one JSON object a line, with the reason why the other answer does not hold in \`seen\`. Return the same rows.\n${JSON.stringify(c)}`,
-    { label: `${P}ruling-${i + 1}`, phase: 'Ruling', model: 'claude-fable-5-1', effort: 'xhigh', schema: ROWS })))
-  const settled = new Set(ruled.filter(Boolean).flatMap(r => r.rows).map(r => r.n))
-  const ours = pairs.filter(p => [p.first, p.second].some(r => r.owner === 'ours'))
-  const done = [...first.values()].filter(r => r.open_because === 'done').map(r => r.n)
-  return { judged: first.size, to_close: done, lost: A.rows.filter(r => !first.has(r.n)).map(r => r.n),
-    // A row without a ruling keeps the first judge's answers in numbers.py, so it is named here and in the report.
-    not_ruled: differ.filter(p => !settled.has(p.n)).map(p => p.n),
-    twice: pairs.length, agree_owner: pairs.filter(p => same(p, 'owner')).length, agree_before: pairs.filter(p => same(p, 'before')).length, called_ours_by_one: ours.length, by_both: ours.filter(p => same(p, 'owner')).length,
-    differ: differ.map(p => `R-${p.n}: ${p.first.owner}, ${p.first.before} before; or ${p.second.owner}, ${p.second.before} before`) }
+if (A.pilot) {
+  const [s, o] = await Promise.all([judgeAll('pilot', 'sonnet'), judgeAll('pilot', 'opus')])
+  const verdict = r => r.kind === 'missing' ? 'missing' : `${r.kind} of ${r.whose || 'nobody named'}`
+  const left = r => r.left.map(x => `${x.commit.slice(0, 7)} ${x.how}`).sort().join(', ') || 'nobody left it'
+  const two = A.rows.map(r => r.n).filter(n => s.has(n) && o.has(n)), alike = f => two.filter(n => f(s.get(n)) === f(o.get(n)))
+  const same = alike(verdict), tally = m => two.reduce((t, n) => { const v = verdict(m.get(n)); return { ...t, [v]: (t[v] || 0) + 1 } }, {})
+  const field = k => { const x = two.filter(n => s.get(n)[k] !== undefined && o.get(n)[k] !== undefined); return `${x.filter(n => s.get(n)[k] === o.get(n)[k]).length} of ${x.length}` }
+  log(`${two.length} rows judged by both, the same verdict on ${same.length}, the same on who left it for ${alike(left).length}`)
+  return { judged_by_both: two.length, same_verdict: same.length, same_on_who_left_it: alike(left).length, sonnet: tally(s), opus: tally(o),
+    lost: { sonnet: lost(s), opus: lost(o) }, the_same_otherwise: { check: field('check'), open_because: field('open_because'), leftover: field('leftover') },
+    differ: two.filter(n => !same.includes(n)).map(n => ({ n, sonnet: `${verdict(s.get(n))}: ${s.get(n).seen}`, opus: `${verdict(o.get(n))}: ${o.get(n).seen}` })),
+    differ_on_who_left_it: two.filter(n => left(s.get(n)) !== left(o.get(n))).map(n => ({ n, sonnet: s.get(n).left, opus: o.get(n).left })) }
 }
 
 const FAULTS = { type: 'object', required: ['faults', 'left_out'], properties: { faults: { type: 'integer' }, left_out: { type: 'array', items: { type: 'string' } }, trouble: { type: 'string' } } }
-const ownFaults = () => parallel(A.batches.map((b, i) => () => agent(
+const [judged, counted] = await Promise.all([judgeAll('whole', A.model), parallel(A.batches.map((b, i) => () => agent(
   `Read your brief and follow it: ${D}tools/rungs.md\nFOLDER: ${D}. Your climb batches: ${b.join(' ')}. Your file: ${J}faults-${i + 1}.jsonl. Return the number of faults in it, and the codes of the pool that you left out, each with its reason.`,
-  { label: `batches ${b[0]} to ${b[b.length - 1]}`, phase: 'Own faults', model: 'opus', effort: 'high', schema: FAULTS })))
+  { label: `batches ${b[0]} to ${b[b.length - 1]}`, phase: 'Our own faults', model: MODELS.opus, effort: 'high', schema: FAULTS })))])
+const looked = { judged: judged.size, lost: lost(judged), to_close: [...judged.values()].filter(r => r.open_because === 'done').map(r => r.n) }
+log(`${looked.judged} rows judged, ${looked.lost.length} lost`)
 
-const [looked, counted] = await Promise.all([origin(), ownFaults()])
-log(`${looked.judged} rows judged, ${looked.lost.length} lost. Looked at twice: ${looked.twice}, the same owner ${looked.agree_owner}, the same answer on the original tree ${looked.agree_before}. Called ours by one judge: ${looked.called_ours_by_one}, by both: ${looked.by_both}`)
-if (A.trial) return { looked, goes_on: looked.lost.length <= 4 && Math.min(looked.agree_owner, looked.agree_before) >= 0.8 * looked.twice }
-
-const base = `${WHAT}Then read ${D}PLAN.md, sections 1 to 4. \`python3 ${D}tools/numbers.py\` prints the numbers of the run, and its header says how each is made. The judged rows and the faults lie in ${J}, the ledger's flow in ${D}evidence/flow.txt, and what scripts alone can say in ${D}evidence/factors.txt.\n`
+const WHY = 'What the study is for: the curator wants to know if our way of working is too loose, and where he has to constrain it, so that there are fewer bugs before the work on speed begins. His rule for whose bug it is: "We wrote it, it has a bug in it, it\'s ours." And: "Theirs is only bug in the original code." A missing thing, which nobody has built yet, is counted by itself. Offer no excuse for a bug of ours.'
+const base = `First learn what a gap and a row are: load the \`fortress-repo\` skill and read its part records.md, "The gap ledger". ${WHY}\nThen read ${D}PLAN.md, sections 1 to 4. \`python3 ${D}tools/numbers.py\` prints the numbers of the run, and its header says how each is made. The judged rows and the faults lie in ${J}, the ledger's flow in ${D}evidence/flow.txt, and what scripts alone can say in ${D}evidence/factors.txt.\n`
 const view = await agent(
-  `${base}Two explanations of why the gap ledger grows are: "the new code is poor", and "our checks are poor". Try to refute each with these data, and say what is left of it. For the first, look at our own faults for each rung and for each 1,000 changed lines, over the months, by area, and with or without a finished patch, and at the share of the rows opened lately that is ours. For the second, look at what share of our own faults each check finds, what slips through to later batches and for how long, and which check would have shown each one that slipped. Both stand on the same faults, so say also where the data can't tell the two apart. Count with scripts of your own in ${A.work}/view, and keep to what the data can carry: name each interval that is too wide. Name also a cause that section 4 does not list, if the data show one. A cause is something by which the language comes to have more or fewer gaps, or by which we come to know of them. Write your findings, each with its count and how you got it, to ${D}evidence/view.md, and return them in at most 700 words.`,
-  { label: 'poor code, poor checks', phase: 'Explain', model: 'opus', effort: 'xhigh' })
-const report = await agent(`${base}A reader tried to refute that the new code is poor, and that our checks are:\n${view || 'no answer; say so in the report'}\n\nThe judges: ${JSON.stringify(looked)}. A row in "not_ruled" has only the first judge's answers, though the second judge gave others: say how many there are. The counters of our own faults: ${JSON.stringify(counted)}.\n\nWrite the report for the curator, an experienced programmer who reads on a phone and is not in the details: ${D}SUMMARY.md, with Bash (\`cat > FILE <<'EOF'\`), plain short sentences, lists and no wide tables. First what the ledger's own flow says to his "still opening more rows than we are closing", from section 1 of the plan and today's flow.txt. Then the answers: what fraction of the rows stands in code that we wrote; what fraction the original tree had already, which is a fact of its own beside the first and no excuse; whether new code or checks are to blame; and what else makes the ledger grow; each with its number, its interval and one example that he can picture. Say it apart for the rows that a run settles and those that stand on reading, and for the open and the fixed. The numbers count rows, not gaps: say so where it matters. Then the readings that section 4 of the plan fixed before the run, each shown, not shown or mixed, with its number: numbers.py gives them, and a mixed one stays mixed. Then what to change in how we work, only where a number asks for it, with the gain that the number promises. A change mends gaps, or keeps them from coming; one that only makes the count smaller is none. Then the rows to close, since a judge saw them gone on main. Then the limits.`,
-  { label: 'report', phase: 'Report', model: 'opus', effort: 'xhigh' })
-const critic = await agent(`${WHAT}Then read ${D}SUMMARY.md, then hold every claim of it against ${D}evidence/, ${J} and \`python3 ${D}tools/numbers.py\`. Find each sentence that says more than its number shows, each interval left out, each other explanation that the data allow, and what the study has not looked at. Open three rows of each owner and check both answers yourself by ${D}tools/origin.md (OLD: ${A.old}; your folder: ${A.work}/critic). Mend the report's sentences where you are sure, and list the rest under "What a second reader doubts". Then commit the folder ${D} by its path and push, by the \`fortress-repo\` skill, references/committing.md. Return what you changed, what you doubt, and the commit.`,
-  { label: 'second reader', phase: 'Report', model: 'claude-fable-5-1', effort: 'xhigh' })
-return { looked, counted, report, critic }
+  `${base}Follow the bugs of ours, and the known rows that somebody worked beside and left, through the steps of our work: the planning and the briefing of a rung, the rung's worker, its skeptic, the judge, the merge and its review, the gate, the review after the landing (explorations/coordinator/climb-batch-workflow.md says what each does). For each step, say how much passed it that it could have stopped, how much it did stop, and how both changed over the months; and for the rungs with a finished patch and those without. Then try to refute what you found: could the numbers come from something else, such as harder looking, or rungs of another size? Then name the constraints that would have stopped the most, each with the number of bugs or rows that it would have stopped, by counting the cases one by one, and with what it would cost the work. Say which rule existed already and was not followed, since another rule does not help there. Count with scripts of your own in ${A.work}/view, and keep to what the data can carry: name each interval that is too wide. Write your findings, each with its count and how you got it, to ${D}evidence/view.md, and return them in at most 900 words.`,
+  { label: 'where our work lets bugs through', phase: 'Report', model: MODELS.opus, effort: 'xhigh' })
+const report = await agent(`${base}A reader followed the bugs of ours through the steps of our work:\n${view || 'no answer; say so in the report'}\n\nThe judges: ${JSON.stringify(looked)}. The counters of our own faults: ${JSON.stringify(counted)}. How far the judges' model can be trusted: ${D}evidence/pilot-of-the-judges.md.\n\nWrite the report for the curator, an experienced programmer who reads on a phone and is not in the details: ${D}SUMMARY.md, with Bash (\`cat > FILE <<'EOF'\`), plain short sentences, lists and no wide tables. First the answer to what the study is for: is our way of working too loose, at which step, how much passed there, and which constraint would have stopped it, each with its number. Then what the ledger holds: bugs of ours, bugs of the team's, missing things, and wrong tests, tools or texts, for the open rows and for the closed ones, each with one example that he can picture. Then, under a heading of its own, the rows that somebody of ours worked beside and left: how many were kept with a reason and how many were missed, and of the missed ones how many had the row in their briefing, which is the worker's failure, and how many had not, which is the planner's. List these rows. Then why the ledger still grows, by the readings that section 4 of the plan fixed before the run, each shown, not shown or mixed, with its number: numbers.py gives them, and a mixed one stays mixed. The numbers count rows, not gaps: say so where it matters. A constraint mends gaps, or keeps them from coming; one that only makes the count smaller is none. Then the rows to close, since a judge saw them gone on main. Then the limits.`,
+  { label: 'report', phase: 'Report', model: MODELS.opus, effort: 'xhigh' })
+const checked = await agent(`${base}You made nothing of this study. Draw 20 of the judged rows at random with a script, take their numbers alone, and judge them yourself by ${D}tools/origin.md (OLD: ${A.old}; your folder: ${A.work}/checker) before you look at what the judges said. Then read ${D}SUMMARY.md, put your share of other answers into it as the judges' rate of error, and hold every claim of it against ${D}evidence/, ${J} and the numbers. Take five of the rows that the report calls missed, and see for yourself if that commit worked at the place and if the row was on file. Find each sentence that says more than its number shows, each interval left out, each other explanation that the data allow, and what the study has not looked at. Mend the report's sentences where you are sure, and list the rest under "What a second reader doubts". Then commit the folder ${D} by its path and push, by the \`fortress-repo\` skill, references/committing.md. Return what you changed, what you doubt, on which rows you differ from the judges, and the commit.`,
+  { label: 'fresh reader', phase: 'Report', model: MODELS.opus, effort: 'xhigh' })
+return { looked, counted, report, checked }

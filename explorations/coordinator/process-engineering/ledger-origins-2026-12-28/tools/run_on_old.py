@@ -173,4 +173,4 @@ def main():
         with open(outfile, 'a') as f: f.write(json.dumps(r, ensure_ascii=False) + '\n')
     with ThreadPoolExecutor(lanes) as p: list(p.map(job, [n for n in todo if n not in done]))
 
-main()
+if __name__ == "__main__": main()
