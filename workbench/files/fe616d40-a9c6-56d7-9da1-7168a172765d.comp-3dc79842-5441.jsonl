@@ -261,3 +261,6 @@
 {"id": "249f2a08-6bf0", "file": "/tmp/claude-0/s/942566632896/scratchpad/ledger-study/round2/args.json", "how": "read"}
 {"id": "249f2a08-6bf0", "file": "explorations/coordinator/process-engineering/ledger-origins-2026-12-28/tools/origin.md", "version": "9d657c0542c5", "how": "read", "part": "part"}
 {"id": "a20c37c1-cfa2", "file": "tools/numbers.py", "how": "searched", "part": "118-120", "words": "'right'\\|\"right\"\\|because"}
+{"id": "c6149288-5378", "file": "explorations/coordinator/process-engineering/ledger-origins-2026-12-28/tools/ledger-origins.js", "version": "dba3a124e7b6", "how": "searched", "part": "16-16 55-56 66-67 74-74, filtered", "words": "const A = args\\|A\\.round\\|A\\.models\\|A\\.owed\\|A\\.first_round\\|A\\.model\\b"}
+{"id": "c6149288-5378", "file": "Library/FortressLibrary.fss", "tree": "fortress-sealed", "how": "searched", "part": "16-16 55-56 66-67 74-74 194-208 238-238 4201-4201", "words": "match(regex"}
+{"id": "c6149288-5378", "file": "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/staticenv/KindEnv.scala", "version": "be7f929353c5", "how": "searched", "part": "194-208", "words": "def constraintBounds"}
