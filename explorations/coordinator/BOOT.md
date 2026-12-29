@@ -12,6 +12,8 @@
 
 ## 1. What runs over the compaction
 
+**29 December, 10:12 UTC: the pilot of the ledger study runs,** `wf_b5cc1a8d-f06`, four judges (two Sonnet 5.6, two Opus) on the same 40 rows, estimated at 1M tokens. Its arguments: `<old>/ledger-study/pilot/args.json`; script and brief under `process-engineering/ledger-origins-2026-12-28/tools/`, which stay as they are until it ends. When it ends: read each row on which the two differ against the code, tell him who was right, choose the model, mend the brief. Then the full study has his go (`6b3814f2-8a2c`): every open row and a random sample of the closed ones. What it is for: whether our process is too loose, and where he has to constrain it, so that there are fewer bugs before the optimization work. The rest of this note is of 26 December.
+
 Climb batch 46 and its record landing are through (`a390230655`, `8411f7cbce`; the review: `reviews/batch-46-review.md`). The next batch is not planned; it waits for his go. Nothing runs.
 
 - **Committing and pushing:** done on 28 December, at his word of about 09:50 UTC: "Do you need my permission to undo your wrong interpretation and do as I told you the first time?" Whoever makes a thing commits it by its files' names and pushes it at once. The main tree is closed only from a gather's start to its push, and no push is held. The skills, the batch's roles, the manual and the script say so. The study: `process-engineering/commit-and-push-2026-12-26/REPORT.md`.
