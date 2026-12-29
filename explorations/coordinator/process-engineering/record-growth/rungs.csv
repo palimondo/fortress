@@ -161,8 +161,8 @@ batch 29,7daf51fe8,2026-11-09 08:49:18Z,T,4,literals specification
 batch 29b,a2be3e9e1,2026-11-10 00:38:49Z,A,4,static numerals on both paths
 batch 29b,a2be3e9e1,2026-11-10 00:38:49Z,T,4,static numerals specification
 batch 30,d89fc0fda,2026-11-10 12:42:30Z,N,4,numerals leftovers in walk and prelude
-batch 30,d89fc0fda,2026-11-10 12:42:30Z,P,6,forked arms and arguments
-batch 30,d89fc0fda,2026-11-10 12:42:30Z,X,6,compiled transaction repairs
+batch 30,d89fc0fda,2026-11-10 12:42:30Z,P,7,forked arms and arguments
+batch 30,d89fc0fda,2026-11-10 12:42:30Z,X,7,compiled transaction repairs
 batch 32,567c36dad,2026-11-16 05:35:01Z,P,5,parser api postfix operator and sigma
 batch 32,567c36dad,2026-11-16 05:35:01Z,S,5,superscript after a dotted access
 batch 32,567c36dad,2026-11-16 05:35:01Z,C,5,checker static arguments inferred
@@ -238,7 +238,7 @@ batch 39b,2f1b01c2d,2026-12-09 15:02:46Z,S,4,pair subscript and run-time size
 batch 39b,2f1b01c2d,2026-12-09 15:02:46Z,N,4,checker numerals at their places
 batch 39b,2f1b01c2d,2026-12-09 15:02:46Z,B,4,shared numeral phases and library
 batch 39b,2f1b01c2d,2026-12-09 15:02:46Z,W,4,walk numerals at their places
-batch 39c,5591d372a,2026-12-09 23:14:24Z,D,6,transaction check and numerals compiled
+batch 39c,5591d372a,2026-12-09 23:14:24Z,D,7,transaction check and numerals compiled
 batch 39c,5591d372a,2026-12-09 23:14:24Z,V,4,walk overloading and native names
 batch 39c,5591d372a,2026-12-09 23:14:24Z,O,4,checker overloading triage
 batch 39c,5591d372a,2026-12-09 23:14:24Z,T,4,walk transactions
@@ -260,82 +260,82 @@ batch 41,b8fccfd90,2026-12-12 10:48:17Z,K,5,C4 wall in later supertrait dispatch
 batch 41,b8fccfd90,2026-12-12 10:48:17Z,C,5,C5 wall in static name capture
 batch 41,b8fccfd90,2026-12-12 10:48:17Z,A,5,APL walls in grammar templates
 batch 41,b8fccfd90,2026-12-12 10:48:17Z,P,4,prelude designs CONVERSE and drandom
-batch 41,b8fccfd90,2026-12-12 10:48:17Z,G,6,one grain knob
-batch 41,b8fccfd90,2026-12-12 10:48:17Z,T,6,arms run in line
-batch 42,a2c2e06c7,2026-12-18 23:37:58Z,H,4,instance caches checked on a hit
+batch 41,b8fccfd90,2026-12-12 10:48:17Z,G,7,one grain knob
+batch 41,b8fccfd90,2026-12-12 10:48:17Z,T,7,arms run in line
+batch 42,a2c2e06c7,2026-12-18 23:37:58Z,H,6,instance caches checked on a hit
 batch 42,a2c2e06c7,2026-12-18 23:37:58Z,A,6,type aliases
-batch 42,a2c2e06c7,2026-12-18 23:37:58Z,C,4,one dotted-member path in the checker
+batch 42,a2c2e06c7,2026-12-18 23:37:58Z,C,6,one dotted-member path in the checker
 batch 42,a2c2e06c7,2026-12-18 23:37:58Z,Z,6,size conditions Step 1
 batch 42,a2c2e06c7,2026-12-18 23:37:58Z,F,6,frames registry and class-file version 69
-batch 42,a2c2e06c7,2026-12-18 23:37:58Z,D,4,type parameter beside tuple domain refused
-batch 42,a2c2e06c7,2026-12-18 23:37:58Z,L,4,lifted coercion name
-batch 42,a2c2e06c7,2026-12-18 23:37:58Z,T,4,task class names
-batch 42,a2c2e06c7,2026-12-18 23:37:58Z,E,4,compiled entry point
-batch 42,a2c2e06c7,2026-12-18 23:37:58Z,U,4,dispatch suite families
-batch 42,a2c2e06c7,2026-12-18 23:37:58Z,W1,4,walk load check
+batch 42,a2c2e06c7,2026-12-18 23:37:58Z,D,6,type parameter beside tuple domain refused
+batch 42,a2c2e06c7,2026-12-18 23:37:58Z,L,6,lifted coercion name
+batch 42,a2c2e06c7,2026-12-18 23:37:58Z,T,6,task class names
+batch 42,a2c2e06c7,2026-12-18 23:37:58Z,E,6,compiled entry point
+batch 42,a2c2e06c7,2026-12-18 23:37:58Z,U,6,dispatch suite families
+batch 42,a2c2e06c7,2026-12-18 23:37:58Z,W1,6,walk load check
 batch 42b,09528d13b,2026-12-19 16:37:26Z,K1,6,tuple spreading as one function
-batch 42b,09528d13b,2026-12-19 16:37:26Z,Q,4,ambiguous overloaded function value refused
-batch 42b,09528d13b,2026-12-19 16:37:26Z,G,4,getter beside inherited method refused
-batch 42b,09528d13b,2026-12-19 16:37:26Z,W2,4,walk choice at a call
+batch 42b,09528d13b,2026-12-19 16:37:26Z,Q,6,ambiguous overloaded function value refused
+batch 42b,09528d13b,2026-12-19 16:37:26Z,G,6,getter beside inherited method refused
+batch 42b,09528d13b,2026-12-19 16:37:26Z,W2,6,walk choice at a call
 batch 42b,09528d13b,2026-12-19 16:37:26Z,M1,4,compiled tests moved to one library
 batch 42b,09528d13b,2026-12-19 16:37:26Z,M2,4,other compiled tests moved to one library
 batch 42b,09528d13b,2026-12-19 16:37:26Z,S,4,SQCAP rename
-batch 42b,09528d13b,2026-12-19 16:37:26Z,Z2,4,size decisions made once
+batch 42b,09528d13b,2026-12-19 16:37:26Z,Z2,6,size decisions made once
 batch 42b,09528d13b,2026-12-19 16:37:26Z,B,4,saturating operators and prelude spellings
 batch 42c,8d7128af6,2026-12-20 15:38:50Z,I,6,8- and 16-bit integer types
-batch 42c,8d7128af6,2026-12-20 15:38:50Z,D2,4,varargs and lone-parameter refusals in the checker
-batch 42c,8d7128af6,2026-12-20 15:38:50Z,D3,4,operator-parameter refusals in the checker
+batch 42c,8d7128af6,2026-12-20 15:38:50Z,D2,6,varargs and lone-parameter refusals in the checker
+batch 42c,8d7128af6,2026-12-20 15:38:50Z,D3,6,operator-parameter refusals in the checker
 batch 42c,8d7128af6,2026-12-20 15:38:50Z,K2,6,overload tag decided once
 batch 42c,8d7128af6,2026-12-20 15:38:50Z,K4,6,one cell-access emitter
-batch 42c,8d7128af6,2026-12-20 15:38:50Z,W3,4,walk load check widened again
-batch 42c,8d7128af6,2026-12-20 15:38:50Z,Q2,4,dotted tie refused
-batch 42c,8d7128af6,2026-12-20 15:38:50Z,Z3,4,sizes decided once more
-batch 42c,8d7128af6,2026-12-20 15:38:50Z,G2,4,dotted and functional names refused by name binding
+batch 42c,8d7128af6,2026-12-20 15:38:50Z,W3,6,walk load check widened again
+batch 42c,8d7128af6,2026-12-20 15:38:50Z,Q2,6,dotted tie refused
+batch 42c,8d7128af6,2026-12-20 15:38:50Z,Z3,6,sizes decided once more
+batch 42c,8d7128af6,2026-12-20 15:38:50Z,G2,6,dotted and functional names refused by name binding
 batch 42c,8d7128af6,2026-12-20 15:38:50Z,A2,6,alias text and where-clause aliases
 batch 42c,8d7128af6,2026-12-20 15:38:50Z,P,6,pinning programs' correctness tests
 batch 42d,386ad8751,2026-12-22 19:03:00Z,V,4,ComparisonTest1 on both paths and prelude names carried
 batch 42d,386ad8751,2026-12-22 19:03:00Z,I2,6,8- and 16-bit types into RR64 and prelude integer designs carried
 batch 42d,386ad8751,2026-12-22 19:03:00Z,N,6,integer ranges in one table
-batch 42d,386ad8751,2026-12-22 19:03:00Z,Z4,4,sizes decided at coercions constructors and references
+batch 42d,386ad8751,2026-12-22 19:03:00Z,Z4,6,sizes decided at coercions constructors and references
 batch 42d,386ad8751,2026-12-22 19:03:00Z,K3,6,one template-parameter rule
-batch 42d,386ad8751,2026-12-22 19:03:00Z,C6,4,compiled generic call reaches a plain declaration
-batch 42d,386ad8751,2026-12-22 19:03:00Z,D4,4,operator-parameter methods under walk
-batch 42d,386ad8751,2026-12-22 19:03:00Z,W4,4,Map's one member and dotted methods of two lengths
-batch 42d,386ad8751,2026-12-22 19:03:00Z,G3,4,dotted and functional names in one body refused
+batch 42d,386ad8751,2026-12-22 19:03:00Z,C6,6,compiled generic call reaches a plain declaration
+batch 42d,386ad8751,2026-12-22 19:03:00Z,D4,6,operator-parameter methods under walk
+batch 42d,386ad8751,2026-12-22 19:03:00Z,W4,6,Map's one member and dotted methods of two lengths
+batch 42d,386ad8751,2026-12-22 19:03:00Z,G3,6,dotted and functional names in one body refused
 batch 42d,386ad8751,2026-12-22 19:03:00Z,A3,6,aliases and exported where clauses compared
-batch 42d,386ad8751,2026-12-22 19:03:00Z,J,4,array store unit test repaired
-batch 43,c6a052e76,2026-12-23 09:46:20Z,Q,4,checker's repeated questions asked once
-batch 43,c6a052e76,2026-12-23 09:46:20Z,D,4,compiled call reaches another component's functional method
-batch 43,c6a052e76,2026-12-23 09:46:20Z,N,4,numeral beside a value and one generic =
+batch 42d,386ad8751,2026-12-22 19:03:00Z,J,6,array store unit test repaired
+batch 43,c6a052e76,2026-12-23 09:46:20Z,Q,6,checker's repeated questions asked once
+batch 43,c6a052e76,2026-12-23 09:46:20Z,D,6,compiled call reaches another component's functional method
+batch 43,c6a052e76,2026-12-23 09:46:20Z,N,6,numeral beside a value and one generic =
 batch 43,c6a052e76,2026-12-23 09:46:20Z,T,4,test programs respelled for the compiled path
 batch 43,c6a052e76,2026-12-23 09:46:20Z,X,6,dead files deleted
-batch 43,c6a052e76,2026-12-23 09:46:20Z,K,6,class loader's slow lines
+batch 43,c6a052e76,2026-12-23 09:46:20Z,K,7,class loader's slow lines
 batch 44,b4db3ba6b,2026-12-24 03:00:06Z,C,6,disk caches as a store of components
 batch 44,b4db3ba6b,2026-12-24 03:00:06Z,J,6,one compile after another in one JVM
-batch 44,b4db3ba6b,2026-12-24 03:00:06Z,D,4,checker's choice of a declaration kept
-batch 44b,54cdbf997,2026-12-24 15:10:47Z,G,4,valid programs that died compiled now run
-batch 44b,54cdbf997,2026-12-24 15:10:47Z,E,4,export check over two apis and where clauses
-batch 44b,54cdbf997,2026-12-24 15:10:47Z,B,4,library integers in either order and = by value
-batch 44b,54cdbf997,2026-12-24 15:10:47Z,A,4,wrong programs refused by the checker
-batch 44b,54cdbf997,2026-12-24 15:10:47Z,Z,4,uncomputed sizes and references with size conditions
-batch 44b,54cdbf997,2026-12-24 15:10:47Z,M,4,own types beside run-time classes
-batch 44b,54cdbf997,2026-12-24 15:10:47Z,F,4,inherited fields and getters and setters
-batch 44b,54cdbf997,2026-12-24 15:10:47Z,W,4,walk load check over varargs and override at Any
+batch 44,b4db3ba6b,2026-12-24 03:00:06Z,D,6,checker's choice of a declaration kept
+batch 44b,54cdbf997,2026-12-24 15:10:47Z,G,6,valid programs that died compiled now run
+batch 44b,54cdbf997,2026-12-24 15:10:47Z,E,6,export check over two apis and where clauses
+batch 44b,54cdbf997,2026-12-24 15:10:47Z,B,6,library integers in either order and = by value
+batch 44b,54cdbf997,2026-12-24 15:10:47Z,A,6,wrong programs refused by the checker
+batch 44b,54cdbf997,2026-12-24 15:10:47Z,Z,6,uncomputed sizes and references with size conditions
+batch 44b,54cdbf997,2026-12-24 15:10:47Z,M,6,own types beside run-time classes
+batch 44b,54cdbf997,2026-12-24 15:10:47Z,F,6,inherited fields and getters and setters
+batch 44b,54cdbf997,2026-12-24 15:10:47Z,W,6,walk load check over varargs and override at Any
 batch 44b,54cdbf997,2026-12-24 15:10:47Z,K,6,first error of a failed class and array factories
-batch 44b,54cdbf997,2026-12-24 15:10:47Z,P,4,pair or void at a parameter of type Any
+batch 44b,54cdbf997,2026-12-24 15:10:47Z,P,6,pair or void at a parameter of type Any
 batch 45,07584b10b,2026-12-25 05:03:06Z,N,6,one reader and one writer of the compiled names
 batch 45,07584b10b,2026-12-25 05:03:06Z,D,6,five questions of the checker answered in one place each
 batch 45,07584b10b,2026-12-25 05:03:06Z,C,6,what names a kept result and a deleted source's classes
 batch 45,07584b10b,2026-12-25 05:03:06Z,H,6,integer helpers tested against exact arithmetic
-batch 45,07584b10b,2026-12-25 05:03:06Z,X,4,export check over mutable fields and header order
+batch 45,07584b10b,2026-12-25 05:03:06Z,X,6,export check over mutable fields and header order
 batch 45,07584b10b,2026-12-25 05:03:06Z,B,6,a task begins and ends in one place
-batch 45,07584b10b,2026-12-25 05:03:06Z,L,4,walk's imports and overloads
-batch 45,07584b10b,2026-12-25 05:03:06Z,T,4,numerals in tuples out of a branch
+batch 45,07584b10b,2026-12-25 05:03:06Z,L,6,walk's imports and overloads
+batch 45,07584b10b,2026-12-25 05:03:06Z,T,6,numerals in tuples out of a branch
 batch 45,07584b10b,2026-12-25 05:03:06Z,O,6,one order of declarations
-batch 45,07584b10b,2026-12-25 05:03:06Z,F,4,api tool and tests that were owed
-batch 45,07584b10b,2026-12-25 05:03:06Z,Q,4,four wrong programs refused
-batch 45,07584b10b,2026-12-25 05:03:06Z,V,4,valid programs that died at a parameter
-batch 45,07584b10b,2026-12-25 05:03:06Z,U,4,results at their declared types
+batch 45,07584b10b,2026-12-25 05:03:06Z,F,6,api tool and tests that were owed
+batch 45,07584b10b,2026-12-25 05:03:06Z,Q,6,four wrong programs refused
+batch 45,07584b10b,2026-12-25 05:03:06Z,V,6,valid programs that died at a parameter
+batch 45,07584b10b,2026-12-25 05:03:06Z,U,6,results at their declared types
 batch 46,3602d9662,2026-12-26 00:17:35Z,E,6,the declaration that a call chose is kept to the code
 batch 46,3602d9662,2026-12-26 00:17:35Z,J,6,a check of the checked tree
 batch 46,3602d9662,2026-12-26 00:17:35Z,P,6,a native operation as a node and one table of its types

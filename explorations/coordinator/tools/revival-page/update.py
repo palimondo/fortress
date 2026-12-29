@@ -81,7 +81,7 @@ RUNGS_HEADER = ['batch', 'landing_commit', 'landing_utc', 'rung', 'phase', 'labe
 RUNGS_TABLE = '| Rung | Slug | Branch head | Commit on `main` |'      # the header of a landing record's table of its rungs' commits
 YARDSTICKS = os.path.join(RG, 'yardsticks.csv')                     # the cross-implementation step times; may be missing
 YARDSTICKS_HEADER = ['program', 'step_ms', 'positions', 'measured_utc', 'report']
-RUNG_PHASES = {'0', '1', '2', '2b', '3', '4', '5', '6', 'process'}   # 0: a rung that predates the plan of 2026-09-26
+RUNG_PHASES = {'0', '1', '2', '2b', '3', '4', '5', '6', '7', 'process'}   # 0: a rung that predates the plan of 2026-09-26
 
 
 class Stop(Exception):

@@ -4,7 +4,8 @@
 
 The consequential items that stay after the triages of 2026-11-23 and 2026-12-08, grouped by the work on PLAN's road that needs his word, in PLAN's order; each line gives the question and its default, and the item's own text in (b) gives the other way, the cost, the home and its "Needed by" line. A landing files only its consequential items here, each with its "Needed by" line, and brings this section and its counts in line; its other defaults go to FACTS or the gap ledger (`coordinator/tools/record-landing/routing.md`). PLAN's order (P-207; PLAN, "Where we stand", "Next."): the planning of the next batch, from the list of climb batch 46's review and the list "Climb batch 42's content"; the benchmark system's design with him, before any speed work; and the optimization work, which starts with the representation program, after the clean-up and the consolidation (P-33). Work that an item below places on that list belongs to no batch yet.
 
-**Counts**, 57 open items, all consequential:
+**Counts**, 58 open items, all consequential:
+- Before phase 6, the consolidation, can end: 1.
 - Before the benchmark suite's design: 1.
 - Before the algebraic layer's design, on the list for the next planning: 1.
 - Before the rungs that open the core and the library to a program's own types: 2.
@@ -26,6 +27,9 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
 - No planned work: 16.
 - To be put to him, with no planned work waiting: 3.
 
+**Before phase 6, the consolidation, can end** (PLAN, phase 6; and so before the first rung for speed).
+- **726.** What state ends the consolidation: how many bugs, or which kinds, may stand open in the gap ledger when the optimization work starts. No default.
+
 **Before the benchmark suite's design** (PLAN, "Off the path, parked", the benchmark suite's design: climb batch 42, for which his words parked it, has closed, so it is the next work with him, before any speed work: PLAN, "Where we stand", "Next.").
 - **676.** A3: `CC64` "runs as the native types run" read as within the rounds' spread of a twin of two `RR64`s. As written in document 1; his confirmation goes with the suite's design, where the coordinator told him it moves.
 
@@ -46,7 +50,7 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
 - **700.** The numbers' operators written over the word's inherited operations, or not in the word view's first form. Default: not in the first form, the design's.
 - **684.** The bound on a word's `b`: its numeral, 6 until the 128-bit types, or the chapter's name `maxBinaryWordBitLog` as a static constant of kind `nat`. Default: the numeral, the design's.
 
-**Before the rung that changes `mul`'s leaf or measures the knob's value on the landed tree** (PLAN, phase 6, the library's own splits; a measurement waits with the benchmark suite's design).
+**Before the rung that changes `mul`'s leaf or measures the knob's value on the landed tree** (PLAN, phase 7, the library's own splits; a measurement waits with the benchmark suite's design).
 - **658.** Fork G1: what the grain knob's number N means for the matrix product `mul`: (a) a dimension of at most N elements runs in sequence, a leaf of at most N by N by N, (b) a leaf of at most N multiply-adds, or (c) a result block of at most N; with his doubt of 2026-12-11 on one knob for both paths. Default: (a), as landed by climb batch 41's rung G.
 
 **Before the checker rung that takes R-1348 and R-834** (PLAN, phase 4, "Beside the steps", "The checker"; a rung on the list for the next planning, PLAN, "Climb batch 42's content").
@@ -61,7 +65,7 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
 **Before the repair of R-1713** (PLAN, phase 4, "Beside the steps", "The checker").
 - **718.** Two names bound to an `if` whose branches are two unlike pairs: each name a value of either type, or each at the narrowest type that both convert into. Default: of either type.
 
-**Before the rung that takes R-1469's repair or P-186's dynamic grain** (PLAN, "Off the path, parked", "Climb batch 41, listed for his review", and phase 6, the library's own splits; the cross-path half of the PRNG pinning program, an expected failure until then).
+**Before the rung that takes R-1469's repair or P-186's dynamic grain** (PLAN, "Off the path, parked", "Climb batch 41, listed for his review", and phase 7, the library's own splits; the cross-path half of the PRNG pinning program, an expected failure until then).
 - **660.** Fork R1: whether walk's random draws equal the compiled path's: (a) each path schedule-free on its own fork tree, (b) both on the specification's implicit threads, or (c) walk on the compiled path's tree; and whether a program's draws may depend on the grain knob's value. Default: (a), as landed by climb batch 41's rung P; climb batch 42c's rung P keeps it, its draws' comparison across the paths an expected failure, `tests/XXXDrandomTabulatePathsAgree.fss`; for the knob, no default on record, and as landed the draws depend on it.
 
 **Before the names rung** (PLAN, phase 4, step 4: the names batch, which moves the compiled path onto the one library, after the representation program by P-33, and its line "His answers needed before the switch-over").
@@ -86,17 +90,17 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
 - **545.** Array comprehensions (R-50): left out, the size from the declared type, or the size from the generators. Default: left out for now, which builds nothing.
 - **626.** C4's layout, one parameter vector with views or nine sized matrices, and which vocabulary operations move into the library (the C4 review's questions 2 and 6). No default on record.
 
-**Before rung S1 lands** (PLAN, phase 6, the representation program; `representation-design/00-rungs.md`, batch B2, after C1; R-1478's fix with it).
+**Before rung S1 lands** (PLAN, phase 7, the representation program; `representation-design/00-rungs.md`, batch B2, after C1; R-1478's fix with it).
 - **675.** A1: what a read of a never-written array element answers. The coordinator's derivation: the element type's zero where the type has one, a raise that a `catch` takes where it has none; he objected to its raise half at 16:54 UTC on 2026-12-15 and leaned to relaxing the specification's wording, and "A1 stands" or "park A1" is unanswered. No default of his.
 
-**Before rung C7a** (PLAN, phase 6, the representation program; `representation-design/00-rungs.md`, row C7a, batch B5; then rungs L4b and S4b).
+**Before rung C7a** (PLAN, phase 7, the representation program; `representation-design/00-rungs.md`, row C7a, batch B5; then rungs L4b and S4b).
 - **716.** A4: what a program sees when two tasks write one array element of several slots, such as a `CC64`, at once outside `atomic`: a mix of the two writes accepted, or each write kept whole, and by which means. No default on record.
 
-**Before rung L4a** (PLAN, phase 6, the representation program; `representation-design/00-rungs.md`, row L4a).
+**Before rung L4a** (PLAN, phase 7, the representation program; `representation-design/00-rungs.md`, row L4a).
 - **686.** The flat stores' element access: plain, or opaque. Default: plain, on document 3's four conditions, the coordinator's.
 - **687.** Whether the loader's pass copies a store's helper into its caller, so that the transaction question is asked once at the caller's entry (document 2's Q4). Default: copy no code, the coordinator's.
 
-**Before microGPT runs fast** (PLAN, phase 6: unboxed arithmetic, the timing against the Java baseline, dispatch, and compiled parallelism).
+**Before microGPT runs fast** (PLAN, phase 7: unboxed arithmetic, the timing against the Java baseline, dispatch, and compiled parallelism).
 - **524.** The baseline that P-7 names: the careful scalar Java program, or the fastest Java that keeps the checks. As built: the scalar program.
 - **688.** How dispatch gets fast: the design's static choice and stamping rule first, then the residual of dynamic call sites measured, or `invokedynamic` as a goal of its own (the verifier dossier's question 2). Default: the static choice first, the residual measured after the representation batches, the coordinator's order of 11:34 UTC on 2026-12-14.
 
@@ -123,6 +127,13 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
 - **724.** Whether and how the record is consolidated again. The first proposal, of 2026-12-25, fell; a new one is being prepared, at his word a focus beside climb batch 46. No default.
 
 ## (b) Consequential, by theme
+
+### The order of the work (1)
+
+726. **What state ends the consolidation?** On 29 December the curator made it phase 6: "I want to lower the bug count during the consolidation phase before we start the optimization work." (10:05 UTC, `50d3a4ba-215b`). He has not said at which count, or at which kind of open bugs, the phase is done. Phase 3 had a number that ended it, the distance at zero. Here the ledger's rows hold bugs, missing things and open questions side by side (625 open rows on that day), so a bare count of rows would also ask for every feature that nobody has built. The study of where the ledger's gaps come from sorts the open rows into bugs of ours, bugs of the team's and missing things, and gives the numbers that such a state can be set by.
+   - Landed: nothing. No default on record, and none is set.
+   - Home: PLAN, "The phases", phase 6; POSITIONS P-33; `process-engineering/ledger-origins-2026-12-28/PLAN.md`
+   - Needed by: the first rung of phase 7. The planning of the next batch does not wait for it.
 
 ### The checker's typing and inference (6)
 
@@ -305,7 +316,7 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
 
 37. **The array decisions after the switch-over.** Forks 4 to 6 of the arrays: the element width (`RR64` or `RR32`), the model's sized types (decision D, 21 model lines out and 29 in), and what puts each number type's unboxed store, `double[]` first, under the generic traits (decision A). Decision D is answered since 2026-12-10 (P-87) and built by climb batch 40b's rung Z (`5c15ef575`; F-487). Decision A is answered since 2026-12-13 by his position P-192: an array's unboxed layout comes from the compiler's one table of representations, applied by the class loader as it stamps the class, by the element type's representation, never by a name. The element width stays open.
    - Landed: Decision D, by his answer (P-87); decision A decided by P-192, not yet built; for the element width, nothing built; `RR64` as written. Plain explainers are to be prepared before the switch-over.
-   - The other way: The ways on file for each (`reviews/array-design-ways.md` section 8). The element width: 5a `RR64` as written; 5b `RR32` throughout, with new float32 goldens from the reference; 5c the model generic in its width; 5d the width named once by a type alias (F-549); 5e `RR32` storage with `RR64` sums; the two Java width pairs show no difference beyond their noise. The model's sized types (decision D): D1 the re-based diff, 21 model lines out and 29 in, each shown to him as a diff; D2 the vocabulary over the unsized `Array`, the model unchanged and its shapes unchecked, the sidestep his ruling of 2026-09-19 refuses; D3 D1 in the specification's `T^n` notation, which neither path takes today; D4 sizes static from the top, the batch size fixed at compile time; D1's 10 bridge lines are fork 3's answer. What puts `double[]` under the generic traits (decision A's first case, answered by P-192 with A4's general form; the others stay on file as measured or read): A1 the library's witness `typecase` with its `cast`, measured on both paths, sized too; A2 a plain factory beside the generic one, compiled yes, walk refuses the pair today; A3 a factory name per element type; A4 the loader stamps the class's layout, P-192's design in its general form, by the element type's representation from the one table; the team's ground for the rule is F-502's two traces, `Unbox.java`'s unboxed fields and the future-work appendix's `value` type whose field or array element carries no header, though no team source names the loader for it; slice 3 built it keyed by naming `PrimitiveArray` in the loader, a path that P-190 rules out, which stays a measurement (F-497); A5 a special type, as `ZZ32Vector`, which a table of the code generator would name and P-190 rules out; none is faster alone, and decision B (phase 6) unboxes the traffic.
+   - The other way: The ways on file for each (`reviews/array-design-ways.md` section 8). The element width: 5a `RR64` as written; 5b `RR32` throughout, with new float32 goldens from the reference; 5c the model generic in its width; 5d the width named once by a type alias (F-549); 5e `RR32` storage with `RR64` sums; the two Java width pairs show no difference beyond their noise. The model's sized types (decision D): D1 the re-based diff, 21 model lines out and 29 in, each shown to him as a diff; D2 the vocabulary over the unsized `Array`, the model unchanged and its shapes unchecked, the sidestep his ruling of 2026-09-19 refuses; D3 D1 in the specification's `T^n` notation, which neither path takes today; D4 sizes static from the top, the batch size fixed at compile time; D1's 10 bridge lines are fork 3's answer. What puts `double[]` under the generic traits (decision A's first case, answered by P-192 with A4's general form; the others stay on file as measured or read): A1 the library's witness `typecase` with its `cast`, measured on both paths, sized too; A2 a plain factory beside the generic one, compiled yes, walk refuses the pair today; A3 a factory name per element type; A4 the loader stamps the class's layout, P-192's design in its general form, by the element type's representation from the one table; the team's ground for the rule is F-502's two traces, `Unbox.java`'s unboxed fields and the future-work appendix's `value` type whose field or array element carries no header, though no team source names the loader for it; slice 3 built it keyed by naming `PrimitiveArray` in the loader, a path that P-190 rules out, which stays a measurement (F-497); A5 a special type, as `ZZ32Vector`, which a table of the code generator would name and P-190 rules out; none is faster alone, and decision B (phase 7) unboxes the traffic.
    - Its cost: Decision D answered (P-87) and decision A answered (P-192); the array work runs now, on the one library, before the names work, by P-33's order (item 634, closed); the element width placed after the switch-over by the coordinator's recommendation of 2026-09-25T23:30:06Z, which he did not answer. His own question, why microGPT uses `RR64` and not `RR32`, is owed an answer; the reason on record is the Python reference's float64 values.
    - Home: PLAN, "Pavol's answers, in the order they are needed", item 13, fork 4; item 13, fork 5; item 13, fork 6; `reviews/array-design-ways.md` section 8; P-85, "Two of the array design's questions are open"; P-192; `experiment/run-c-goldens/README.md` (10-02: 100)
    - Needed by: microGPT compiles: the array design after the switch-over (PLAN, "Pavol's answers", item 13, forks 4 to 6; phase 5, the array design's line).
@@ -368,8 +379,8 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
    - Landed: (a), by climb batch 41's rung G (`47804212ca`; F-506). Default: (a), a dimension of at most N runs in sequence, so that `mm` and `mma` run their leaf where `i <= N AND j <= N AND k <= N`: a block of at most N by N by N, 4,096 multiply-adds at N = 16, and microGPT's products one to four leaves each.
    - The other way: (b) by work, the leaf where `i j k <= N`, the speed probe's form (`perf-probes/microgpt-compiled/matrix-leaf.patch`), at most N multiply-adds while a range's block is at most N elements; (c) by the result block, `i k <= N`.
    - Its cost: No way changes a value: each leaf adds in the recursion's order, and the planner's composition probe ran (a) at 16 with every other change of the batch, the three quick checks' difference lines unchanged, compiled and under walk. Speed, by the speed probe's figures: (a) is near its whole product as one leaf, which gained most on both paths and at both thread counts (x1.39 and x1.79 compiled at one thread, x2.87 and x2.34 at four, x1.99 and x1.88 under walk); (b) at 16 gained x1.31 and x1.37 compiled, and at 64 nothing compiled, which the probe did not explain; (c) lies between them. Reversible by two lines of `mul`, and per run by the knob's value. Consequential, since it touches microGPT's speed.
-   - Home: `coordinator/CLIMB-BATCH-41.md`, section 3, "The consequential forks", G1, and section 2, "The forks that wait for you"; POSITIONS P-186; `compile-ladder/plan-41/probes/composition/notes.md`, sections 4 and 5; `perf-probes/microgpt-compiled/`; PLAN, phase 6, the line of the library's own splits
-   - Needed by: the rung that changes `mul`'s leaf or measures the knob's value on the landed tree (PLAN, phase 6, the library's own splits); the steady step at (a) is F-508's.
+   - Home: `coordinator/CLIMB-BATCH-41.md`, section 3, "The consequential forks", G1, and section 2, "The forks that wait for you"; POSITIONS P-186; `compile-ladder/plan-41/probes/composition/notes.md`, sections 4 and 5; `perf-probes/microgpt-compiled/`; PLAN, phase 7, the line of the library's own splits
+   - Needed by: the rung that changes `mul`'s leaf or measures the knob's value on the landed tree (PLAN, phase 7, the library's own splits); the steady step at (a) is F-508's.
 
 
 224. **Does the bare `Nothing` wait for `where` clauses, or is it never tried (P-90)?** `Maybe`'s empty case is the team's parametric `Nothing[\T\]` (P-90). On 2026-09-21 at 21:20 UTC he kept that spelling and had the bare `Nothing`, one object for every `T`, recorded as future work, gated on `where` clauses. P-90 says so: "it needs a `where` clause that binds a type variable in an `extends` clause, which neither path implements, and it is not tried before then." The specification that his yes of 2026-09-26 ordered refuses the bare `Nothing` by instantiation exclusion, with or without a `where` clause, since one object would be a `Maybe` of every type at once (`Specification/basic-lib/convenience.tex`, its callout on `Nothing`; F-21, F-167). And the team's `where` forms are now being built (P-151), so the entry reads as if the gate were about to open. He held P-90 for his answer, so the entry is unchanged.
@@ -423,7 +434,7 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
    - The other way: The fastest Java that keeps the checks, which moves the target by a quarter or more and reorders some sums.
    - Its cost: None now. It sets what a ratio of compiled Fortress to Java means.
    - Home: `java-baseline/REPORT.md`, section 5, "What is not optimal in the baseline", and section 9, "Questions for the curator"; F-355; POSITIONS P-7
-   - Needed by: microGPT fast, which measures against the baseline (PLAN, phase 6, the timing line).
+   - Needed by: microGPT fast, which measures against the baseline (PLAN, phase 7, the timing line).
 
 676. **Is the criterion that `CC64` "runs as the native types run" met when the `CC64` form's time is within the rounds' spread of a twin that holds two `RR64`s (the rung table's A3)?** P-192 requires that the work succeed when `CC64` runs as the native types run, measured beside microGPT in two forms. Document 1 (section 7.4, Q9) makes it operational: each stress program beside a twin that carries the complex number as two `RR64` variables, the criterion holding where the `CC64` form's time is within the rounds' spread of its twin's and its orbit loop allocates no more. The consistency review's A3 calls that a reading of his acceptance criterion, which he confirms before a rung measures against it; the stored twin is the planar layout, so under the recommended interleaved layout a layout effect alone can fail it, and a switch to planar on a measurement is his (`reviews/representation-design-review-2026-12-13.md`, A3). Opened 2026-12-15 at the boot-gap fixes.
    - Landed: the twin criterion as document 1 states it, not confirmed by him; the confirmation rides the first measurement rung's brief, each counter and its twin in a JVM of their own (the boot note).
@@ -457,8 +468,8 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
    - Landed: no `invokedynamic`; dispatch by the generated dispatch methods. Default, the coordinator's order of 11:34 UTC: the static choice first, then a probe that sizes the residual in microGPT's step and races `invokedynamic` against small inlinable dispatchers, the question put to him with the residual's size.
    - The other way: `invokedynamic` as a goal of its own, designed with the representation program.
    - Its cost: Under the default, the residual's probe after the representation batches. Under the other way, a design of call sites that the representation's rungs would meet.
-   - Home: `reviews/verifier-class-version-dossier-2026-12-14.md`, section 4 and question 2; POSITIONS P-199; `perf-probes/frames-probe/raise-69/REPORT.md`; PLAN, phase 6, "The step's other costs"
-   - Needed by: the probe of the residual, after the representation batches (PLAN, phase 6).
+   - Home: `reviews/verifier-class-version-dossier-2026-12-14.md`, section 4 and question 2; POSITIONS P-199; `perf-probes/frames-probe/raise-69/REPORT.md`; PLAN, phase 7, "The step's other costs"
+   - Needed by: the probe of the residual, after the representation batches (PLAN, phase 7).
 
 ### How batches run (4)
 

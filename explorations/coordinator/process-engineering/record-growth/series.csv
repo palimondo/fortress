@@ -7500,3 +7500,62 @@ seq,utc,commit,ledger_rows,ledger_chars,facts_chars,positions_chars,index_chars,
 7498,2026-12-26 04:05:55Z,f2141b89a,1852,1281363,991197,166925,439987,1284899,991499,167020,440062,,fortress-repo: the cold read of climb batch 46's landing
 7499,2026-12-26 04:17:23Z,2ac24ef03,1852,1281363,991197,166925,439987,1284899,991499,167020,440062,,"Climb batch 46's skill update after its landing: the writer's tasks and reports, the cold read, the orientation update's"
 7500,2026-12-26 04:18:53Z,8411f7cbc,1852,1281363,991197,166925,439987,1284899,991499,167020,440062,,"Revival page: where it stands at the landing of climb batch 46, the record chart and the state file regenerated; not rea"
+7501,2026-12-26 04:24:01Z,cc138af67,1852,1281363,991197,166925,439987,1284899,991499,167020,440062,,"Revival page: climb batch 46's nine rungs and its line of the chart, and the record names the batch's base, which the pa"
+7502,2026-12-26 04:24:01Z,80f780b92,1853,1282313,991197,166925,439987,1285849,991499,167020,440062,,"After climb batch 46's record landing: R-1854, walk takes any int for a Char at a native binding, run on both paths; the"
+7503,2026-12-26 04:24:17Z,851458d0f,1853,1282313,991197,166925,439987,1285849,991499,167020,440062,,rungs.csv: batch 46's rungs join per-batch.csv on its landing commit
+7504,2026-12-26 04:25:18Z,67f93112f,1853,1282313,991197,166925,439987,1285849,991499,167020,440062,,fortress-repo: a new case goes into the file of its family; a fact is handed over in a few lines; step 7 as it runs now;
+7505,2026-12-26 04:25:19Z,1b064c017,1853,1282313,991197,166925,439987,1285849,991499,167020,440062,,"The coordinator skill: what the checker count and the distance count, since the checker goes on after an error"
+7506,2026-12-26 04:29:28Z,3fd82b4d9,1853,1282313,991197,166925,439987,1285849,991499,167020,440062,,fortress-repo: the cold read of the six places after climb batch 46
+7507,2026-12-26 04:29:29Z,518625eb9,1853,1282313,991197,166925,439987,1285849,991499,167020,440062,,"The role of the record writer: RECORD.md names the base of the batch in its opening, in the words that the script of the"
+7508,2026-12-26 04:30:28Z,d6a4eb168,1853,1282313,991197,166925,439987,1285849,991499,167020,440062,,fortress-repo: step 7 prints LEAVES for a promoted XXX test alone
+7509,2026-12-26 04:30:48Z,7b7dde987,1853,1282313,991197,166925,439987,1285849,991499,167020,440062,,"Step 7's judge: only a promoted XXX test that fails leaves the list without a red line; a program renamed otherwise, as "
+7510,2026-12-26 04:35:30Z,f6a317f1b,1853,1282313,991197,166925,439987,1285849,991499,167020,440062,,"The page of fortress-repo's changes after climb batch 46's landing, as published, and the writer's tasks and reports beh"
+7511,2026-12-26 04:36:02Z,f39566cd0,1853,1282313,991197,166925,439987,1285849,991499,167020,440062,,"Boot note: climb batch 46 and its record landing are through; what is left, and what waits for the curator"
+7512,2026-12-26 08:33:12Z,ae7138bb2,1853,1282313,991197,166925,439987,1285849,991499,167020,440062,,"coordinator skill, ""The boot"", step 4, and the planner's role: the grounds of the decisions first, then POSITIONS, then "
+7513,2026-12-26 08:33:47Z,203fe8a93,1853,1282313,991197,166925,439987,1285849,991499,167020,440062,,"Held list: what the first inventory of a night's talk found without a place, and what waits for the curator, out of the "
+7514,2026-12-26 08:33:49Z,abc171fa9,1853,1282313,991197,166925,439987,1285849,991499,167020,440062,,"The boot reads FACTS in the curator's order: positions-facts.sh --grounds, then POSITIONS, then --openings; review-queue"
+7515,2026-12-26 08:34:51Z,ba692f7a2,1853,1282313,991197,166925,439987,1285849,991499,167020,440062,,"Boot note: what runs over the compaction of 26 December, 08:4x UTC, and what is asked"
+7516,2026-12-26 08:38:38Z,be696d3e2,1853,1282313,991197,166925,439987,1285849,991499,167020,440062,,"Question walkthrough: the night's four reports on file, with the lens that holds a text against the curator's orders; an"
+7517,2026-12-26 08:38:46Z,723018850,1853,1282313,991197,166925,439987,1285849,991499,167020,440062,,Boot note and held list: the time of the curator's word
+7518,2026-12-26 08:39:05Z,75e1775cb,1853,1282313,991197,166925,439987,1285849,991499,167020,440062,,Merge branch 'wip/inventory'
+7519,2026-12-26 08:39:40Z,78e62a3ec,1853,1282313,991197,166925,439987,1285849,991499,167020,440062,,Boot note: a brief names no worry about private matters that nobody has seen
+7520,2026-12-26 08:40:11Z,1dd207ea8,1853,1282313,991197,166925,439987,1285849,991499,167020,440062,,Held list: the rest of what the inventory's own reader found without a home
+7521,2026-12-26 08:42:51Z,004e63c85,1853,1282313,991197,166925,439987,1285849,991499,167020,440062,,"Boot note: Fable's check is in, and the inventory's hook fires at this compaction"
+7522,2026-12-26 08:43:55Z,30a91456d,1853,1282313,991197,166925,439987,1285849,991499,167020,440062,,"Step 7's judge: a promoted XXX test that fails is a red line that the gate's judge reads, and no LEAVES clears it"
+7523,2026-12-26 08:44:32Z,6af0803ae,1853,1282313,991197,166925,439987,1285849,991499,167020,440062,,"fortress-repo, gate.md: a promoted XXX test that fails in step 7 is red like any other, LEAVES struck"
+7524,2026-12-26 08:48:12Z,82a6430e3,1853,1282313,991197,166925,439987,1285849,991499,167020,440062,,Merge remote-tracking branch 'origin/main' into wip/step7-no-leaves
+7525,2026-12-26 08:48:13Z,dac16aeb8,1853,1282313,991197,166925,439987,1285849,991499,167020,440062,,The page of fortress-repo's changes: step 7 has no LEAVES any more; and the held list: P-190 in the hand-over needs no m
+7526,2026-12-26 08:48:46Z,27169a640,1853,1282313,991197,166925,439987,1285849,991499,167020,440062,,Boot note: the mend of step 7 is in
+7527,2026-12-26 08:49:04Z,ed3430569,1853,1282313,991197,166925,439987,1285849,991499,167020,440062,,Merge branch 'wip/inventory'
+7528,2026-12-26 08:49:48Z,cda09c048,1853,1282313,991197,166925,439987,1285849,991499,167020,440062,,"Boot note and held list: the inventory is built, and two sentences of it wait for the curator's yes"
+7529,2026-12-26 09:01:54Z,8e137ce33,1853,1282313,991197,166925,439987,1285849,991499,167020,440062,,"Committing and pushing: everything that the curator and the coordinator said on it since August, what became of it, and "
+7530,2026-12-26 09:02:44Z,c6efa6152,1853,1282313,991197,166925,439987,1285849,991499,167020,440062,,"Boot note: what the study on committing and pushing found, and what holds from now on"
+7531,2026-12-26 09:02:54Z,2315ed07d,1853,1282313,991197,166925,439987,1285849,991499,167020,440062,,Boot note: the change of the rules on pushing waits for the curator's yes
+7532,2026-12-28 06:36:47Z,688d00f32,1853,1282313,991197,166925,440358,1285849,991499,167020,440433,,"Held list: the ten things of the inventory of 28 December that had no home, and the open question on pushing; INDEX: the"
+7533,2026-12-28 06:38:25Z,eee7ce167,1853,1282313,991197,166925,440358,1285849,991499,167020,440433,,"The widget's state file counts climb batch 46, and the page's script adds a landing's rungs itself"
+7534,2026-12-28 06:40:07Z,8731bbb70,1853,1282313,991197,166925,440358,1285849,991499,167020,440433,,Held list: step 6 of the landing names the wrong commit for the rows of rungs.csv
+7535,2026-12-28 10:14:45Z,29dc3e409,1853,1282313,991197,166925,440358,1285849,991499,167020,440433,,Merge branch 'wip/push-rules': whoever makes a thing commits it by name and pushes it at once; the main tree is closed o
+7536,2026-12-28 10:14:46Z,cf8db419f,1853,1282313,991197,166925,440358,1285849,991499,167020,440433,,Held list and boot note: the rules on committing and pushing are as the curator ordered them
+7537,2026-12-28 17:39:42Z,593a3aed3,1853,1282313,991197,166925,440358,1285849,991499,167020,440433,,Held list: his order for a plan of a study of the gap ledger
+7538,2026-12-28 18:41:12Z,ffd0a774e,1853,1282313,991197,166925,440836,1285849,991499,167020,440911,,"A plan for a study: which of the ledger's gaps the team left and which the revival brought in, with what scripts found o"
+7539,2026-12-28 18:41:27Z,f964d1b50,1853,1282313,991197,166925,440836,1285849,991499,167020,440911,,Held list: the study of the ledger's gaps on one line
+7540,2026-12-28 19:03:31Z,a922e9968,1853,1282313,991197,166925,440897,1285849,991499,167020,440972,,"The study of the ledger's gaps: the plan and its tools mended by Fable's reading, before any run"
+7541,2026-12-28 21:00:32Z,3d9b6cd8f,1853,1282313,991197,166925,440897,1285849,991499,167020,440972,,The study of the ledger's gaps: filing fewer finds is no explanation and is out; the eighth asks what keeps the open row
+7542,2026-12-28 21:08:54Z,8370648df,1853,1282313,991197,166925,440897,1285849,991499,167020,440972,,The study of the ledger's gaps: each reader reads first what a gap and a row are
+7543,2026-12-28 21:11:24Z,872060a0f,1853,1282313,991197,166925,440836,1285849,991499,167020,440911,,"Undone, at the curator's word: all that followed from Fable's reading of the ledger study's plan (a922e99681, 3d9b6cd8fc"
+7544,2026-12-28 21:21:39Z,311100417,1853,1282313,991197,166925,440836,1285849,991499,167020,440911,,"How the gap ledger came about: its origins and turns from the messages and the git history, what a gap is by the curator"
+7545,2026-12-28 21:22:30Z,af546f273,1853,1282313,991197,166925,440836,1285849,991499,167020,440911,,"Held list: eight places where our texts depart from what the curator said of the gap ledger, and what is owed for climb "
+7546,2026-12-28 21:23:18Z,90d2c807b,1853,1282313,991197,166925,440836,1285849,991499,167020,440911,,Merge branch 'wip/router': whoever uses the record reads records.md first; the landing's step 6 asks the script what it 
+7547,2026-12-28 21:23:18Z,a96185908,1853,1282313,991197,166925,440836,1285849,991499,167020,440911,,Held list: the landing's step 6 is mended
+7548,2026-12-28 21:36:27Z,ff545eb81,1853,1282762,991197,166925,440836,1286298,991499,167020,440911,,"Merge branch 'wip/gap-by-his-words': the gap ledger as the curator wants it: a gap defined once, each deferred defect wi"
+7549,2026-12-28 21:36:28Z,e245c5074,1853,1282762,991197,166925,440836,1286298,991499,167020,440911,,Held list: seven of the eight departures on the gap ledger are mended; what is left
+7550,2026-12-28 21:38:53Z,9e19d3673,1853,1282762,991197,166925,441031,1286298,991499,167020,441106,,"The study of the ledger's gaps: the plan and its tools with Fable's second reading worked in, each of its counts checked"
+7551,2026-12-28 21:39:25Z,63af91fc9,1853,1282762,991197,166925,441031,1286298,991499,167020,441106,,Held list: the open rows that no test shows
+7552,2026-12-28 21:41:13Z,34dca5443,1853,1239309,991197,166925,441031,1242375,991499,167020,441106,,"The gap ledger: the 127 rows that only say that something works are closed, at the curator's order; two that hold an ope"
+7553,2026-12-28 21:43:40Z,bdc9ec371,1853,1239358,991197,166896,441031,1242424,991499,166991,441106,,"The gap ledger takes no row that says that something works: the status POSITIVE-VERIFIED is gone from the template, the "
+7554,2026-12-29 09:33:34Z,20f0da55a,1853,1239358,991197,166896,441031,1242424,991499,166991,441106,,The study of the ledger's gaps: a row on which the judges differ and that nobody ruled on is named in the result and in 
+7555,2026-12-29 09:33:51Z,9af6cbdd1,1853,1239358,991197,166896,441031,1242424,991499,166991,441106,,"The study of the ledger's gaps: the script parses again (20f0da55a0 broke it), and both runs go through with stand-ins"
+7556,2026-12-29 09:34:45Z,911c65d2f,1853,1239358,991197,166896,441031,1242424,991499,166991,441106,,Held list: where the batch's roles read P-180 more narrowly than it stands
+7557,2026-12-29 09:51:43Z,bf15c180d,1853,1239358,991197,166896,441055,1242424,991499,166991,441130,,"The study of the ledger's gaps by the curator's rule, ""We wrote it, it has a bug in it, it's ours"": each row says who wr"
+7558,2026-12-29 10:01:46Z,04bcec248,1853,1239358,991197,166896,441055,1242424,991499,166991,441130,,"Held list: the restoring of our process that waits for the curator's yes, his special note for the review, and the two c"
+7559,2026-12-29 10:09:21Z,b3a3355c1,1853,1239358,991197,166896,441113,1242424,991499,166991,441188,,"The study of the ledger's gaps, ready for its pilot: each gap a bug, by whose line it is, or a missing thing, and who wo"

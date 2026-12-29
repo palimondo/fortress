@@ -1,6 +1,29 @@
 # Every landed rung in its phase: method and judgement calls
 
-The classification behind `rungs.csv` (this folder), written 2026-12-15 for the curator's progress widget, which reads the CSV raw from GitHub and shows how the plan's phases overlap batch by batch. The phases are the plan's steps of the work (P-33), not the compiler's phases.
+The classification behind `rungs.csv` (this folder), written 2026-12-15 for the curator's progress widget, which reads the CSV raw from GitHub and shows how the plan's phases overlap batch by batch. The phases are the plan's steps of the work (P-33), not the compiler's phases. Its phase 6 is phase 7 since 2026-12-29: the next section holds today's guide and the counts, and the rest of this file stands as it was written on 2026-12-15.
+
+## The phases since 2026-12-29
+
+By the curator's decision of that day (P-33), phase 6 is the consolidation, whose aim is a lower count of bugs before the optimization work starts, and microGPT fast, the old phase 6, is phase 7. His word covers the batches that did this work already.
+
+**The guide for a rung,** which the planner uses too (the `coordinator` skill, `references/batch.md`). Ask what the rung is for:
+- **4, the switch-over:** it carries a design of the compiler's prelude into the one library, moves the compiled tests onto it, or takes a step toward the prelude's deletion.
+- **6, the consolidation:** it mends a bug, builds something missing that the specification asks for, writes tests that were owed, or brings a decision of the compiler into one place. The checker's own speed counts here too: it serves the work, and no compiled program gets faster.
+- **7, microGPT fast:** compiled programs start or run faster by it.
+
+**What was counted anew,** 50 of 346 rungs:
+- The five rungs of the old phase 6 before climb batch 42 go to 7: 30 P, 30 X, 39c D, 41 G and 41 T.
+- Climb batch 42 opened the clean-up, by his order of 18 December. From there on, the rungs of phase 4 that mended defects go to 6, 44 of them. Six stay in 4: 42b S, B, M1 and M2, 42d V, and 43 T.
+- One goes from 6 to 7: 43 K, the class loader's ten slow lines, after which only the time differs.
+
+**Where one could judge otherwise:**
+- 30 X repairs the compiled transactions. It goes with 30 P, as before, since both came from the review of the parallelism's foundations.
+- 42d I2 carries designs of the prelude, and completes the 8- and 16-bit types. It stays in 6.
+- 43 Q and 44 D make the checker faster. They are in 6 by the guide.
+- 44b K has five steps, some for speed. It stays in 6 for the first, a failed class that now gives its first error.
+- Before climb batch 42, repairs of defects stay in phase 4, or in 3, the phase that they rode in, since nobody had begun a clean-up.
+
+**Counts:** 0: 27, 1: 4, 2: 3, 2b: 4, 3: 81, 4: 126, 5: 19, 6: 76, 7: 6. Together 346.
 
 ## The file
 
