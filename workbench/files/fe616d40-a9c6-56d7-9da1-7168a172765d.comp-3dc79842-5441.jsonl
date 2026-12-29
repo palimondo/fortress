@@ -139,3 +139,6 @@
 {"id": "ae1a3f92-68cd", "file": "explorations/coordinator/process-engineering/ledger-origins-2026-12-28/tools/rungs.md", "version": "0a341c27d766", "how": "read"}
 {"id": "ae1a3f92-68cd", "file": "explorations/coordinator/process-engineering/ledger-origins-2026-12-28/tools/draw.py", "version": "e460058ee47b", "how": "read", "part": "1-40"}
 {"id": "8696362f-60f1", "file": "ledger-origins.js", "how": "searched", "part": "61-61 79-79", "words": "not_ruled"}
+{"id": "933c1b00-6bfb", "file": "git log", "how": "searched", "part": "512-512", "words": "--grep=^Remedy-test:"}
+{"id": "933c1b00-6bfb", "file": "explorations/fortress-gap-ledger.md", "version": "0c28e9cdd0a0", "how": "read", "part": "count", "entries_cut": ["R-1398"]}
+{"id": "933c1b00-6bfb", "file": "explorations/fortress-gap-ledger.md", "version": "0c28e9cdd0a0", "how": "searched", "part": "512-512, filtered", "words": "^| 1398 "}
