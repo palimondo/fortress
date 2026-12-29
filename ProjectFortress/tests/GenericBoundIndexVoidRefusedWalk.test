@@ -1,0 +1,1 @@
+load_exception_matches=(?s).*(Cannot unify \\(\\) with Index|is not applicable to an argument of type \\(\\)).*

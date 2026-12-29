@@ -1,0 +1,10 @@
+(* The void value passed at a type parameter bounded by Index is refused with a type error (trait-parameters.tex, section "Type Parameters"). *)
+component GenericBoundIndexVoidRefusedWalk
+export Executable
+
+ident[\I extends Index\](x: I): ZZ32 = 1
+picked: ZZ32 = ident(())
+
+run(): () = println(picked)
+
+end

@@ -148,7 +148,7 @@ tests/GenericMethodBesideConditionedMethodWalk.fss	one
 tests/GenericMethodBoundRedeclaredThroughApiWalk.fss	one
 tests/GenericMethodBoundSameNameWalk.fss	one
 tests/GenericMethodOverloadArity.fss	one
-tests/GenericMethodOverloadSetWalk.fss	prelude
+tests/GenericMethodOverloadSetWalk.fss	one
 tests/GenericMethodWrittenBoundsWalk.fss	one
 tests/GenericNullaryBesideOneAtVoid.fss	one
 tests/GenericObjectFunctionalMethodStaticArgWalk.fss	one
@@ -302,7 +302,6 @@ tests/OprParamNoInstanceAbstractRefused.fss	one
 tests/OprParamNoInstanceOverloadRefused.fss	one
 tests/OprParamOverloadRefused.fss	one
 tests/OprParamTraitImportedWalk.fss	one
-tests/OprReturnSizeArithWalk.fss	one
 tests/OverloadConstructor1.fss	one
 tests/OverloadConstructor2.fss	one
 tests/OverloadConstructor3.fss	one
@@ -343,6 +342,7 @@ tests/ReturnRuleAnyBesideTwoParamsRefused.fss	one
 tests/ReturnRuleDottedAnyBesideTwoParamsRefused.fss	one
 tests/ReturnRuleDottedAnyBesideVarargsRefused.fss	one
 tests/ReturnRuleTupleInstanceRefused.fss	one
+tests/ReturnTypeSizeArithWalk.fss	one
 tests/SaturatingOperatorsWalk.fss	one
 tests/SequentialGeneratorMap.fss	one
 tests/SettableFieldBesideInheritedMethodRefused.fss	one

@@ -26909,3 +26909,51 @@ rewritten
 rewritten
 
 | 30 | a **top-level** `opr` declaration is component-scoped: library generic code (`SUM`) cannot see it, so `SUM` over a user `Number` `W` whose `+` is top-level fails to dispatch inside the library's reduction | NEGATIVE-VERIFIED | design limit (walk) | `Specification/basic/components/source-code.tex`, "Import Statements" | none | ours | 'Failed to find any matching overload, args = (W,W)' in `SumReduction`'s `join(a: T, b: T): T = a + b` (`Library/FortressLibrary.fss:3448` at c124c6b65), whose candidates are the library's `+` alone, while `W(1.0) + W(2.0)` in the component prints `W(3.0)`; exit 1. Probe `explorations/gap-ledger-probes/g10.fss`, in the parent of e879b6a44. A user call site does see an api's top-level `opr` (R-215). Its API counterpart is R-132: an object's operators declared as *functional methods* in an `.fsi` do cross the boundary. Workaround: a functional method (R-31). |
+
+### Row 377
+
+closed by ff6e63686
+
+| 377 | a component that imports the compiler prelude's `stringOps` natives and applies them to fifteen values dies in the code generator, `Error trying to close method scope.`; applied to three values it compiles and runs | NEGATIVE-VERIFIED | implementation gap (codegen) | silent | none | climb batch 3 rung S's second skeptic | The probe `explorations/compile-ladder/rung-default-rendering/probes/skeptic/Sk2OldNew.fss` (parent of ab067d9b6) passes `stringOps.asString` and `defaultAsString`, imported by `import java`, fifteen values from `ZZ32` to `()`, a tuple and a function. `bin/fortress compile` of it at c124c6b65 stops rc=1 with an instruction dump, thrown at `compiler/codegen/CodeGen.java:2874` from an `ArrayIndexOutOfBoundsException` in `visitMaxs`; without any one of `()`, the tuple, the function, `Nothing` or `None` it still stops, so none alone is the cause. The three-value probe is Sk2NewOne, beside it. full text: history, R-377 |
+
+### Row 471
+
+closed by d371fc0b9
+
+| 471 | under walk, an argument whose type is a tuple, `()` or an arrow, at a parameter typed by a type variable bounded by `Object`, stops the program with an `InterpreterBug`, not a type error: `k((1, 2))` for `k[\T extends Object\](x: T): T` gives "** bug! Meet((ZZ32,ZZ32), Object) not a singleton: []" | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification-1.0-frozen/basic/types-vals-vars.tex:135-136`, "Relationships between Types" | none | climb batch 7 rung B | `k(())` gives "Meet((), Object)", an arrow "Meet(ZZ32->BOTTOM, Object)". The `Index` bound stops too, at an argument that is no `Index`: `ident((1, "a"))` for `ident[\I extends Index\](x: I): I` gives 'Meet((ZZ32,String), Index)', `ident("a")` 'Meet(String, Index)', `ident(())` 'Meet((), Index)'. Walk installs a written bound as an upper bound before it unifies the arguments (`abm.meetPut`, `EvaluatorBase.java:585`, `:989`, at 5657631793), so `TypeLatticeOps.java:42` finds the meet empty. The verdict is right, since a tuple, `()` or an arrow is no `Object`; the message is an internal bug's, as R-184's. The specification does not say how a run reports it. full text: history, R-471 |
+
+### Row 1176
+
+closed by 7ae58b5ef
+
+| 1176 | under walk, a generic function bound to an object's field declared with an arrow type stays generic and is not its instance at that type: with a field `g: Vector[\RR64,3\] -> Vector[\RR64,3\] = half` in an object's body, `g` runs for a `Vector[\RR64,2\]` | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/expressions/var-ref.tex`, "Identifier References" | `explorations/compile-ladder/plan-31/probes/planner/PArrowField.fss` | climb batch 31 planner | siblings: R-1036, R-1019. The probe prints 'ran at size 2' at fcdf7bc2da; no test holds this form. Walk receives the instance only at a parameter, a typed local variable and an assignment (the calls of `Fcn.received`: `interpreter/evaluator/BaseEnv.java:333`, `:614`; `values/NonPrimitive.java:273`). |
+
+### Row 1179
+
+closed by a26e74f5c
+
+| 1179 | on the compiled path a negated radix-point numeral is refused at `RR32`: `e: RR32 = -0.0` gives 'Right-hand side has type RR64, but declared type is RR32.', the prelude's `FloatLiteral` declaring no prefix `-` | NEGATIVE-VERIFIED | library gap vs spec (prelude) | silent | none | climb batch 25 rung A | siblings: R-529. `FloatLiteral` declares no prefix `-` (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:479`). Recorded on R-529 as a note; the evidence is a probe in `tmp/`, gone, recorded in `explorations/compile-ladder/rung-natives-asfloat/REPORT.md`, decision 4. Closes at the switch-over. |
+
+### Row 1482
+
+closed by 82a6177fb
+
+| 1482 | against the one library a call of an overloaded generic dotted method at a numeral dies at run: with `g[\T\](t: T): T` beside `g[\T, V\](t1: T, t2: V): V` in an object, `Statics.g(1, "two")` raises `ClassCastException`, a `ZZ32` cast to `NaturalNumeral[\1,10,1\]`; walk runs it | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/overloading.tex`, "Overloading Resolution" | `ProjectFortress/tests/GenericMethodOverloadSetWalk.fss` | probe X, the switch-over's test move | siblings: R-495, R-1354, R-957, R-1057. At b8fccfd90d, `FORTRESS_LIBRARY=one`: `fortress compile` then `run` of a program holding only that object and `assert(Statics.g(1, "two"), "two", "k")` raises it at run; with `g[\T, V\]` alone, or with the argument a `ZZ32` variable, it prints PASS; under walk it passes. The gate's step 7 runs the test under the prelude, where it passes. Not traced: where `T` is fixed at the numeral's type while the argument arrives coerced. Workaround: a typed variable for the numeral. No one-library expected failure holds it: a test of `one_library_tests/` runs no program named in place, 'Could not load ...tests.GenericMethodOverloadSetWalk'. |
+
+### Row 1509
+
+closed by 82a6177fb
+
+| 1509 | under walk numerals do not reach a varargs declaration whose expansion their coercions make more specific: `f(1, 2)` runs `f(a: Any, b: Any)` beside `f(xs: NN32...)` | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/conversions-coercions.tex`, "Applicability with Coercion" | explorations/reviews/dispatch-edge-suite-2026-12-17/probes/DeNumeralVarargs.fss | the dispatch edge-suite design | siblings: 1510. An expansion applicable with coercion makes the varargs declaration applicable with coercion, and by the curator's rule for numerals the more specific declaration that a numeral's coercion reaches runs: `(NN32, NN32)` lies inside `(Any, Any)`. `f(1)` runs the varargs body. At d90e35fd11. The compiled checker against the one library chooses as walk does, R-1510. |
+
+### Row 1337
+
+closed by 6c678da92
+
+| 1337 | under walk, a generic object whose generic method writes arithmetic on the method's own size in its declared type stops when the object is made: 'IntExpr m evaluated to m (instead of IntNat)' for `rep[\nat m\](x: Vector[\ZZ32,m\]): Vector[\ZZ32,m k\]` in `Box[\nat k\]` | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/trait-parameters.tex`, "Nat and Int Parameters" | explorations/compile-ladder/plan-39/probes/static-hyperparameters/ShpMethodSize.fss | plan-39 static-hyperparameters probe | siblings: R-767. `FunctionClosure.finishInitializing` evaluated the method's return type before its own static parameters were bound, and `EvalType` refused the symbolic `m` (`interpreter/evaluator/EvalType.java:444`, at 690f0eaa69). Since 8ef1a94401, R-1361's fix, `EvalType.forIntBinaryOp` makes a symbolic size of `m k` and the probe prints PASS under walk; the row stays open for a walk test. The checker accepts the program and it runs compiled. |
+
+### Row 1433
+
+rewritten
+
+| 1433 | under walk, a top-level generic `opr juxtaposition` whose declared return type writes arithmetic on its static parameters, as `N[\a b\]`, stops the … | FIXED | implementation gap (walk) | `basic/trait-parameters.tex`, "Nat and Int Parameters" | `ProjectFortress/tests/OprReturnSizeArithWalk.fss` | plan-40 decision D's APL prototype | fixed `6c678da92`; full text: history, R-1433 |

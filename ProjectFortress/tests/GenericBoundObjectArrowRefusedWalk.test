@@ -1,0 +1,1 @@
+load_exception_matches=(?s).*(Cannot unify ZZ32->ZZ32 with Object|is not applicable to an argument of type ZZ32->ZZ32).*
