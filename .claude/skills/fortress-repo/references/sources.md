@@ -2804,3 +2804,10 @@ The study with all the messages: `explorations/coordinator/process-engineering/l
 - `tests-writing.md`, "How a defect is recorded": ask first whether the team meant it. `78215e26-488f`, on R-932. The question for the finder: the coordinator.
 - `records.md`, "Reading the record": the query takes `--open` and `--all`, since the tool prints ten rows without the second. That a batch's change mends such rows stands in the role's file, `rung-new.md`, and no longer here. The coordinator's task.
 - `records.md`, "The gap ledger": the status `POSITIVE-VERIFIED` gone from the sentence on rows that hold no gap and from the list of statuses, since the curator had the rows closed that only say that something works ("Close the 114 rows that only say something works", 28 December; before it `a42361ed-7281` and `db1993b9-c261`). The clone that closed them made the two edits, and no skill writer.
+
+## The test of a repaired gap, 2026-12-29
+
+- `records.md`, "The gap ledger", the definition, and `tests-writing.md`, "How a defect is recorded", the opening and the first way: a gap that a run has shown leaves its test for good, also when it is repaired at once and never has a row. The curator, `4a814875-fdac`: "Here we still need a reproducer test, even if we file no row in the ledger. So that we build a safety net that ensures the issue does not come back." The words "unless it is repaired at once" are gone. That the program is seen to fail before the repair: P-102. The file of its family: P-203. The role file `rung-new.md`, step 6, which asked for a test only of a defect that is not mended, is brought in line: the skill writer.
+- The same two places, after the cold read: the row is for a gap that the work leaves open, the test for a gap that a program can show, and "Ask first whether the team meant it" stands before the mending. The coordinator.
+- `tests-writing.md`, "The order": the edit before which the failing run ends is the one that repairs the defect. The coordinator, after the cold read.
+- `records.md`, the report's item "Defects": the ledger row only if the defect stays. The skill writer's proposal, taken by the coordinator.

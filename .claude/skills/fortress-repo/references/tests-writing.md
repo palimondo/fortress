@@ -128,13 +128,15 @@ In the compiled test folders, the harness asks two things: whether the `.test` f
 
 ## How a defect is recorded
 
-**A defect that you have seen leaves something behind that notices when it is gone.** Told only in a report, it is forgotten, and somebody finds it again. The curator wants defects mended as the work goes on (P-180), so a repair comes first. What stays for later gets its test and its ledger row now, while you have the case before you. By the row, a later worker and the planner find the defect. On the day on which somebody mends the defect, perhaps without knowing it, the test turns red and says so.
+**A defect that you have seen leaves a test in the suite for good: the program that shows it.** What broke once can break again, also a small fault that you mended in passing. The test asks at every gate, so the defect can't come back unseen.
 
 **Ask first whether the team meant it** (`records.md`, "The gap ledger"). A comment, a commit, or the way the library does it elsewhere can show it. The team's native arrays check no bounds, because the library checks them above. That was once filed as a defect. Five agents read the row, each took its proposed fix as the task, and correct code was changed.
 
+**Then write the program while you have the case before you, see it fail, and mend the defect.** The curator wants defects mended as the work goes on (P-180). A defect that stays for later gets its ledger row now, beside its test. Told only in a report, it is forgotten. By the row, a later worker and the planner find it. The test of a defect that stays is green while the defect is there. On the day on which somebody mends the defect, perhaps without knowing it, that test turns red and says so.
+
 There are three ways to record a defect that a run has shown:
 
-1. Your change repairs it: an assertion in your plain gated test. It needs no `XXX` stage.
+1. Your change repairs it: the program that shows the defect stays, as an assertion in the plain gated test of its family. You saw it fail before the repair ("The order", below). It needs no `XXX` stage and no new row.
 2. It is deferred, and a source or a decision settles what is right (`records.md`, "The gap ledger"): a gated `XXX` test that asserts the right answer, and a ledger row whose reproducer is this test. A crash is a failure too, so this works also if walk crashes on the program. A deferred defect of a program that the checker accepts and that then fails the JVM's verification (`VerifyError`), linkage or a range check at run time is one of these.
 3. It is deferred, and nothing settles it, or a conflict leaves it open (`exploring.md`): a test that asserts today's behaviour, so that a change is noticed, and a row in the gap ledger, which holds the question (`records.md`).
 
@@ -152,7 +154,7 @@ Where a brief does not allow an edit of the original tree, the ledger row holds 
 2. Run it through the harness, by `harness-one.sh` or `junit.sh` (`tests-running.md`), before you run its program in any other way. In that Bash call, echo before the command a line that starts `Expected failure:`. It says how the harness will report the failure, or, for a walk run on the old code, what the run will print and its exit code. A reviewer looks for the line in the call that first ran the test. If the test fails in another way, or passes, find out why before you go on.
 3. Make the change. The last run comes after your last edit of code, and passes.
 
-- Step 2 needs the code as it was. A run shows that only if it ends before you first build or compile your edit, and under walk also before you edit a library source that the test reads. If your tree already holds the fix, `worktrees.md`, "Running the old code", says how to run the test on the old code.
+- Step 2 needs the code as it was before the repair. A run shows that only if it ends before you first build or compile the edit that repairs the defect. Under walk it also ends before you make that edit in a library source that the test reads. If your tree already holds the fix, `worktrees.md`, "Running the old code", says how to run the test on the old code.
 - The test needs no commit of its own. A test that comes with no fix has no failing run: it only has to pass through the harness.
 - If your goal holds already on the base, or no Fortress program can observe it, there is no test to write first. Your report says what shows that the goal is met.
 

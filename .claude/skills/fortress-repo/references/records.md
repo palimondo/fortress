@@ -16,7 +16,7 @@ A point to report is a kind of change or finding that the curator wants to revie
 
 A report has these items, whatever else the brief asks for. Leave out an item for which the work has nothing, all but the one for FACTS:
 
-- **Defects.** Each defect that you measured, with the test and the ledger row that record it (`tests-writing.md`, "How a defect is recorded"). Also each defect that you read in the code and could not reproduce, with its file:line and the words "no run shows it".
+- **Defects.** Each defect that you measured, with its test, and its ledger row if the defect stays (`tests-writing.md`, "How a defect is recorded"). Also each defect that you read in the code and could not reproduce, with its file:line and the words "no run shows it".
 - **Sentences of the specification made false.** Each sentence of the specification that your change makes false, quoted with its file and line. It can state the rule that you changed (P-95: the text changes with the language). Or it says what walk or the compiled path does. Then it stands in a `\revision` or `\note{}` box beside a passage, in an entry of Appendix I (`Specification/appendices/changes.tex`), or in the front matter (`Specification/fortress/preamble.tex`).
 - **Decisions.** Each choice that you made among alternatives, as a decision apart from the findings: what you chose, the alternatives, and the evidence, cited. For a choice that no decision of the curator covers, also that, and the reading that you acted on.
 - **Points to report.** Each point that your brief names and the work reached, with its evidence, also one that only part of the work reached.
@@ -52,7 +52,7 @@ Each entry is one line that starts with its permanent number: `F-87` in FACTS, `
 
 ## The gap ledger
 
-**A gap is a place where the Fortress in this tree is not what it is meant to be.** What it is meant to be, the specification says first, then the team's papers and library, and the decisions of the curator. One of these is that both paths give the same answer. Where the sources disagree, or are all silent, the open question is a gap too. What the team built so on purpose is no gap, unless a source or a decision speaks against it. Each gap that the work meets and a run shows gets a row, unless it is repaired at once. The row is a bug report. It stays open until the gap is repaired or its question is settled. Whoever next edits the file with the fault repairs it, or says why it stays (P-180).
+**A gap is a place where the Fortress in this tree is not what it is meant to be.** What it is meant to be, the specification says first, then the team's papers and library, and the decisions of the curator. One of these is that both paths give the same answer. Where the sources disagree, or are all silent, the open question is a gap too. What the team built so on purpose is no gap, unless a source or a decision speaks against it. Each gap that the work meets and a program can show leaves that program in the suite for good (`tests-writing.md`, "How a defect is recorded"). A gap that was repaired can come back. A gap that the work leaves open gets a row, the bug report by which others find it and mend it. The row stays open until the gap is repaired or its question is settled. Whoever next edits the file with the fault repairs it, or says why it stays (P-180).
 
 `exploring.md`, "Weighing the sources", says which source wins where two disagree. Some rows hold no gap, but what is so on purpose (the kinds `deliberate` and `design limit`). That something works gets no row.
 
