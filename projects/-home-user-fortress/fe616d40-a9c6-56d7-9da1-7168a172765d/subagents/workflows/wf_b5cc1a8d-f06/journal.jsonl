@@ -1,0 +1,5 @@
+{"type":"launched","inputSha256":"44c6884d65787c25ba41198494829031dbc542e1f08b2aa65fb61d85a8939bb4"}
+{"type":"started","key":"v2:a19098c6ab474f1b4e2167fe063dcbe79b83beef6258f53817a670215e548c04","agentId":"a251a46e966343883","label":"pilot-sonnet-1","phase":"Judge"}
+{"type":"started","key":"v2:224e9dfb099878c01f8be3827475831391fdea72c5d600647483a24df465051c","agentId":"aa356998e7599c035","label":"pilot-opus-1","phase":"Judge"}
+{"type":"started","key":"v2:ee97c4f4b717daf0b3be7103f25a923a669b3fc1b0c2292b7587b3ce00804945","agentId":"a7deff09dcefbe174","label":"pilot-sonnet-2","phase":"Judge"}
+{"type":"started","key":"v2:7a719f97f32f1e2f166523dfdb35a9e79a09ffc8ecdd2a1f22355f6a3a9ddf65","agentId":"a9d3a893866929aac","label":"pilot-opus-2","phase":"Judge"}
