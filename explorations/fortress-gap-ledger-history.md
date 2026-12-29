@@ -26969,3 +26969,9 @@ rewritten
 closed by 1a997bf88
 
 | 789 | the compiled checker refuses an overlapping pair with 'V is not in the kind env' in place of 'Invalid overloading': `h[\T extends R[\ZZ32\]\](x: Box[\T\], y: T)` beside `h[\U, V\](x: Box[\V\], y: Ob[\U\])`, `object Ob[\U\] extends R[\U\]` | NEGATIVE-VERIFIED | implementation gap (checker) | `advanced/overloading.tex`, "Declarations with Static Parameters" | none | climb batch 19 rung P's skeptic | siblings: R-557, R-788. `bin/fortress compile` of `P789` of the pair with `trait R[\T\]`, `trait Box[\T\]`, `object BoxOb extends Box[\Ob[\ZZ32\]\]` and `run(): () = println(h(BoxOb, Ob[\ZZ32\]))` prints 'P789.fss:8:19: V is not in the kind env [][][]' and 'File P789.fss has 1 error.' (rc 255); the second declaration alone compiles and prints 2. Walk loads the pair (788). |
+
+### Row 1315
+
+rewritten
+
+| 1315 | the compiled checker accepts a tuple of numerals at a type parameter bounded by `Object`: `k((1, 2))` for `k[\T extends Object\](x: T): ZZ32` typechecks, where against the one library `k((a, a))` for `a: ZZ32` is refused, 'not applicable to an argument of type (ZZ32, ZZ32).' | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/types-vals-vars.tex`, "Relationships between Types" | none | climb batch 38c rung E's skeptic | siblings: R-471, R-258. A tuple type is no subtype of `Object` (the section; P-42), and a numeral takes its default where nothing fixes its type (P-173), so the call is ill-typed; walk refuses it, 'Cannot unify (ZZ32,ZZ32) with Object, the bound of T'. `FORTRESS_LIBRARY=one bin/fortress typecheck` on the program prints no error, at 8243ae9b71; with `(a, a)` or `()` in its place: 'Could not check call to function k'. The compiler's prelude accepts it too (`bin/fortress compile`, rc 0, at bec5d583c4), and `k((a, a))` as well: step 7 of climb batch 38c's gate compiles and runs `tests/GenericBoundObjectTupleRefusedWalk.fss` under it, printing 1 (b5bd7378cf). Not traced. |
