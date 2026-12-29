@@ -5,6 +5,7 @@
 The consequential items that stay after the triages of 2026-11-23 and 2026-12-08, grouped by the work on PLAN's road that needs his word, in PLAN's order; each line gives the question and its default, and the item's own text in (b) gives the other way, the cost, the home and its "Needed by" line. A landing files only its consequential items here, each with its "Needed by" line, and brings this section and its counts in line; its other defaults go to FACTS or the gap ledger (`coordinator/tools/record-landing/routing.md`). PLAN's order (P-207; PLAN, "Where we stand", "Next."): the planning of the next batch, from the list of climb batch 46's review and the list "Climb batch 42's content"; the benchmark system's design with him, before any speed work; and the optimization work, which starts with the representation program, after the clean-up and the consolidation (P-33). Work that an item below places on that list belongs to no batch yet.
 
 **Counts**, 58 open items, all consequential:
+- Before the next batch is planned: 1.
 - Before phase 6, the consolidation, can end: 1.
 - Before the benchmark suite's design: 1.
 - Before the algebraic layer's design, on the list for the next planning: 1.
@@ -26,6 +27,9 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
 - Before microGPT runs fast: 2.
 - No planned work: 16.
 - To be put to him, with no planned work waiting: 3.
+
+**Before the next batch is planned** (PLAN, phase 6).
+- **727.** Which constraints bind our work from the next batch on, after the study of where the ledger's gaps come from. Put to him in chat at 13:35 UTC on 2026-12-29. No default.
 
 **Before phase 6, the consolidation, can end** (PLAN, phase 6; and so before the first rung for speed).
 - **726.** What state ends the consolidation: how many bugs, or which kinds, may stand open in the gap ledger when the optimization work starts. No default.
@@ -128,7 +132,14 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
 
 ## (b) Consequential, by theme
 
-### The order of the work (1)
+### The order of the work (2)
+
+727. **Which constraints bind our work from the next batch on?** The study that he ordered to see whether our way of working is too loose (10:05 UTC on 2026-12-29, `50d3a4ba-215b`) says yes, in three places (`process-engineering/ledger-origins-2026-12-28/SUMMARY.md`). Put to him at 13:35 UTC on 2026-12-29 (`7e839703-7c95`).
+   - The first constraint: a rung doesn't land with a hole that it knows of in its own change. It is mended, or a judge names the decision or the design that it waits for. Up to 64 open rows.
+   - The second: a script hands each rung the open rows of the methods that it changes. Each is mended, or waits for a decision, a design or a rung that is named; "not in my section" is no reason. Up to 184 open rows.
+   - The third, new and never tried: a rung that builds a mechanism first lists all the forms of the language that it has to hold for, and each becomes a test. Up to 82 open rows.
+   - His options: (1) the first two, held by a script at the merge; the words "or says in its report why a row stays", which the coordinator proposed, leave P-180, and the 217 rows of the two become the core of the consolidation. (2) The same, and a trial of the third on the next rung that builds a mechanism. (3) All three at once.
+   - The coordinator recommends (2): the first two only enforce what he decided, and the third has to show first that it finds bugs.
 
 726. **What state ends the consolidation?** On 29 December the curator made it phase 6: "I want to lower the bug count during the consolidation phase before we start the optimization work." (10:05 UTC, `50d3a4ba-215b`). He has not said at which count, or at which kind of open bugs, the phase is done. Phase 3 had a number that ended it, the distance at zero. Here the ledger's rows hold bugs, missing things and open questions side by side (625 open rows on that day), so a bare count of rows would also ask for every feature that nobody has built. The study of where the ledger's gaps come from has sorted all rows that were open on that day.
    - What stands open, once the eight rows are closed that a run showed to be gone: 617 rows. 179 are bugs of ours, 325 bugs of the team's, 88 missing things, which are nobody's bug, and 25 wrong tests, tools or texts.
