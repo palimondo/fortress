@@ -80,12 +80,15 @@ def authors(c, path, a, b):
     return None if out is None else ['team' if h in TEAM else 'revival' for h in re.findall(r'^([0-9a-f]{40}) \d+ \d+', out, re.M)]
 
 def cites(line, filing):
-    """FILE:LINE and FILE:A-B, with `:N` alone read as another line of the last file; and the commit named after it, if any."""
+    """FILE:LINE and FILE:A-B, with `:N` alone read as another line of the last file; and the commit named after it, if any. A name that is no code,
+    such as blocks.tex:40, ends the last file's claim on a `:N`, and a column, as in Foo.fss:3:12, is no line."""
     got, last = [], None
-    for m in re.finditer(r'([\w/.$-]+' + CODE + r')?:(\d+)(?:-(\d+))?', line):
-        if m.group(1): last = m.group(1)
+    for m in re.finditer(r'([\w/.$-]+)?(`?):(\d+)(?:-(\d+))?', line):
+        name = m.group(1)
+        if m.start() and line[m.start() - 1].isdigit() or name and re.fullmatch(r'[\d-]+', name): continue
+        if name: last = name if re.fullmatch(r'.+' + CODE, name) and not m.group(2) else None
         if not last: continue
-        a = int(m.group(2)); b = int(m.group(3) or a)
+        a = int(m.group(3)); b = int(m.group(4) or a)
         if b < a or b - a > 200: continue
         near = re.search(r'\bat ([0-9a-f]{8,12})\b', line[m.end():m.end() + 220])
         got.append((last, a, b, near.group(1) if near else None))

@@ -102,7 +102,7 @@ The counts are upper limits: they take it that the constraint is kept and that e
 
 ## 6. Where numbers.py says something else
 
-- **"Missed, by no rung of a batch: 92"** is wrong. The script knows a rung only for the commits of its own list, not for those that a judge added. By `rungs.tsv` and git's ancestry 181 of the 196 are of rungs since climb batch 11, and 15 of the batches before it. None is by nobody.
+- **"Missed, by no rung of a batch: 92"** was wrong, and is mended. The script knew a rung only for the commits of its own list, not for those that a judge added. It asks git now: 175 of the 196 are of rungs since climb batch 11, 6 of repairs and other changes since then, which this reader had given to the rungs beside them, and 15 of the time before.
 - **"Escaped: 226 rows"** goes by the day of filing. 55 of all rows that were seen later (38 to 87) were written before climb batch 11, by the batches of 26 September to 3 October. Its caught ones are all of later rungs, and hold tests, words and tools too. By one measure for both it is 57 %, not 62 %. The reading of the plan, under 80 %, stays "shown".
 - **"Found"** holds 12 rows that a later batch found (section 1).
 

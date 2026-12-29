@@ -1,4 +1,4 @@
-<!-- The plan of a study: is our way of working too loose, and where has it to be constrained, so that there are fewer bugs before the optimization work? For each open row of the gap ledger and a sample of the closed ones: a bug of ours, a bug of the team's, or a missing thing, and who worked right beside it and left it. With what scripts found (the flow has levelled off; of 625 open rows, 209 had one of our changes in their very method; about one in ten of the open rows of the edited files closed by a batch), the measure, the workflow (tools/ledger-origins.js), the readings fixed before the run, and the cost. First comes a pilot, two rounds of 40 rows, judged by Sonnet and by Opus. -->
+<!-- The plan of a study: is our way of working too loose, and where has it to be constrained, so that there are fewer bugs before the optimization work? For each open row of the gap ledger and a sample of the closed ones: a bug of ours, a bug of the team's, or a missing thing, and who worked right beside it and left it. With what scripts found (the flow has levelled off; of 625 open rows, 195 had one of our changes in their very method; about one in ten of the open rows of the edited files closed by a batch), the measure, the workflow (tools/ledger-origins.js), the readings fixed before the run, and the cost. First comes a pilot, two rounds of 40 rows, judged by Sonnet and by Opus. -->
 
 # Where the ledger's gaps come from: a plan
 
@@ -26,10 +26,10 @@ They took no judge, so they are a first signal. All of them count rows, and one 
 
 A row can cite a file for another method of it, and some of these rows need a decision or a design, so nobody could close them all. The study finds out how many (section 4, 6). And of the rows that probes, reviews and others opened, half were still open three landings later (195 of 379). Of those that the rungs' own workers, skeptics and gates opened, two thirds were (407 of 625).
 
-**We often work in the very method of a known gap and leave the gap** (`tools/touched.py`, `evidence/worked-beside.json`). A script follows the method around each place that a row names through every later commit. Of the 625 open rows, 209 had at least one change of ours in that method since they were filed. Rungs made 433 of these changes. The briefing or the section of the rung named the row in 43 of them. The briefing or a report named it
-- in 39 of 131 before the decision P-180 of 23 November;
-- in 99 of 135 while each batch record asked for it;
-- in 19 of 167 since the role files of 23 December left the order out.
+**We often work in the very method of a known gap and leave the gap** (`tools/touched.py`, `evidence/worked-beside.json`). A script follows the method around each place that a row names through every later commit. Of the 625 open rows, 195 had at least one change of ours in that method since they were filed. Rungs made 387 of these changes. The briefing or the section of the rung named the row in 43 of them. The briefing or a report named it
+- in 37 of 108 before the decision P-180 of 23 November;
+- in 96 of 128 while each batch record asked for it;
+- in 19 of 151 since the role files of 23 December left the order out.
 
 Not each of these changes had to do with the gap. The judges read them one by one (section 2).
 

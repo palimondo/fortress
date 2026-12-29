@@ -130,9 +130,15 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
 
 ### The order of the work (1)
 
-726. **What state ends the consolidation?** On 29 December the curator made it phase 6: "I want to lower the bug count during the consolidation phase before we start the optimization work." (10:05 UTC, `50d3a4ba-215b`). He has not said at which count, or at which kind of open bugs, the phase is done. Phase 3 had a number that ended it, the distance at zero. Here the ledger's rows hold bugs, missing things and open questions side by side (625 open rows on that day), so a bare count of rows would also ask for every feature that nobody has built. The study of where the ledger's gaps come from sorts the open rows into bugs of ours, bugs of the team's and missing things, and gives the numbers that such a state can be set by.
+726. **What state ends the consolidation?** On 29 December the curator made it phase 6: "I want to lower the bug count during the consolidation phase before we start the optimization work." (10:05 UTC, `50d3a4ba-215b`). He has not said at which count, or at which kind of open bugs, the phase is done. Phase 3 had a number that ended it, the distance at zero. Here the ledger's rows hold bugs, missing things and open questions side by side (625 open rows on that day), so a bare count of rows would also ask for every feature that nobody has built. The study of where the ledger's gaps come from has sorted all rows that were open on that day.
+   - What stands open, once the eight rows are closed that a run showed to be gone: 617 rows. 179 are bugs of ours, 325 bugs of the team's, 88 missing things, which are nobody's bug, and 25 wrong tests, tools or texts.
+   - Where the 504 bugs lie: 156 in the interpreter, 146 in the checker, 67 in the code generator, 42 in the library, and the rest elsewhere.
+   - What the 504 bugs wait for, by the judges: 322 for their turn in the plan, 26 for a decision, 22 for a design, and for 132 nobody has planned the repair. For two the judges give no reason that holds.
+   - At most 217 of the 625 rows would be mended already if two rules had held: no rung lands with a hole in its own change that it knows of, and a rung mends the open rows of the methods that it changes, where nothing holds them back. By the price of climb batch 38's small repairs, these 217 cost some 34 million tokens.
+   - How fast the count moves: climb batches 43 to 46 opened 188 rows and fixed 179. So at today's way of working it stands still.
+   - What the study doesn't say: how many gaps nobody has found yet, and which of the open bugs give a wrong answer without an error.
    - Landed: nothing. No default on record, and none is set.
-   - Home: PLAN, "The phases", phase 6; POSITIONS P-33; `process-engineering/ledger-origins-2026-12-28/PLAN.md`
+   - Home: PLAN, "The phases", phase 6; POSITIONS P-33; `process-engineering/ledger-origins-2026-12-28/SUMMARY.md`, "What the ledger holds" and "Is our way of working too loose?"
    - Needed by: the first rung of phase 7. The planning of the next batch does not wait for it.
 
 ### The checker's typing and inference (6)

@@ -204,21 +204,6 @@
 "reports": []
 }
 ],
-"304": [
-{
-"commit": "b8a0323de8",
-"date": "2026-12-25",
-"subject": "One plan, made from the checker's index, decides which methods the class of a trait or an object holds, in place of seven passes of the code generator",
-"changed": [
-"CodeGen.java:40-44"
-],
-"batch": "46",
-"rung": "M",
-"folder": "rung-one-plan-of-a-class",
-"briefed": false,
-"reports": []
-}
-],
 "307": [
 {
 "commit": "3f297441c3",
@@ -240,16 +225,6 @@
 }
 ],
 "314": [
-{
-"commit": "d846e3644c",
-"date": "2026-09-27",
-"subject": "The one library's number types are siblings under Number, SUM and PROD are typed, and rationals are exact",
-"changed": [
-"FortressLibrary.fsi:296",
-"opr DOT_DOWN",
-"opr IEEE_MINUS_DOWN"
-]
-},
 {
 "commit": "f36a651243",
 "date": "2026-11-10",
@@ -349,21 +324,6 @@
 ]
 },
 {
-"commit": "a26e74f5c8",
-"date": "2026-11-09",
-"subject": "Build the static numerals on both paths: each numeral's place one value from its type's own coercion of the four numbers",
-"changed": [
-"opr +"
-],
-"batch": "29b",
-"rung": "A",
-"folder": "rung-static-numerals",
-"briefed": false,
-"reports": [
-"SKEPTIC.md"
-]
-},
-{
 "commit": "bdee2a4c65",
 "date": "2026-11-30",
 "subject": "Meet an api's field by a getter, compare bool and opr static arguments and object parameter names in the export check, and join numerals through try, case and a",
@@ -444,19 +404,6 @@
 "reports": []
 },
 {
-"commit": "060f3ec096",
-"date": "2026-11-16",
-"subject": "A top-level tuple binding compiles, each name typed by its element",
-"changed": [
-"forVarDeclPrePass"
-],
-"batch": "32",
-"rung": "D",
-"folder": "rung-tuple-binding",
-"briefed": false,
-"reports": []
-},
-{
 "commit": "75f9f2fbf4",
 "date": "2026-11-18",
 "subject": "The compiler's prelude declares its seven number types as value objects, each written by the code generator over a hand-written payload class",
@@ -487,7 +434,6 @@
 "date": "2026-12-19",
 "subject": "Decide tuple spreading in one run-time function, Flatten, and name each descriptor call's role",
 "changed": [
-"forVarDeclPrePass",
 "forVarRef"
 ],
 "batch": "42b",
@@ -512,34 +458,6 @@
 "reports": [
 "REPORT.md"
 ]
-},
-{
-"commit": "c3ba57df3a",
-"date": "2026-12-22",
-"subject": "Give a closure's, a local function's and a task's class its template parameters by one rule, and answer whether a transaction runs in one place",
-"changed": [
-"forVarDeclPrePass"
-],
-"batch": "42d",
-"rung": "K3",
-"folder": "rung-compiled-template-rule-cell-names",
-"briefed": false,
-"reports": [
-"REPORT.md"
-]
-},
-{
-"commit": "7ab68ae34c",
-"date": "2026-12-24",
-"subject": "fortress run runs the program that was compiled last: the disk caches are the team's store of components, whose entries never change",
-"changed": [
-"new_ClassNameBundle"
-],
-"batch": "44",
-"rung": "C",
-"folder": "rung-store-of-components",
-"briefed": false,
-"reports": []
 },
 {
 "commit": "211f87a304",
@@ -577,19 +495,6 @@
 "batch": "45",
 "rung": "N",
 "folder": "rung-one-reader-of-names",
-"briefed": false,
-"reports": []
-},
-{
-"commit": "fdc5185712",
-"date": "2026-12-25",
-"subject": "A compile tells every error that it can find: the check runs each step whose needs are met, the code generator goes on after a declaration that it refuses, and ",
-"changed": [
-"new_ClassNameBundle"
-],
-"batch": "46",
-"rung": "S",
-"folder": "rung-every-error",
 "briefed": false,
 "reports": []
 },
@@ -814,14 +719,6 @@
 ]
 },
 {
-"commit": "9d2e4c8563",
-"date": "2026-10-02",
-"subject": "The one library's numeral type is IntLiteral, a sibling under Number that each integer type, QQ and RR64 coerce from, with each integer type's own comparisons, ",
-"changed": [
-"asFloat"
-]
-},
-{
 "commit": "8dd64e8fca",
 "date": "2026-10-24",
 "subject": "FortressLibrary's api states its component's last members at the component's headers, all but String's",
@@ -869,19 +766,6 @@
 "reports": []
 },
 {
-"commit": "f7a33b97bc",
-"date": "2026-11-03",
-"subject": "The compiled path prints NN32 and NN64 unsigned and negates NN64 by wrapping; UnsignedLong's three, NN64's prefix DOTMINUS and NN32's CHOOSE call helpers (rows ",
-"changed": [
-"asFloat"
-],
-"batch": "25",
-"rung": "U",
-"folder": "rung-natives-unsigned",
-"briefed": false,
-"reports": []
-},
-{
 "commit": "e4872ad938",
 "date": "2026-11-07",
 "subject": "The floats' natives over Number and AnyIntegral are declared at RR64 or convert in Fortress, and group 3's six name one-line helpers",
@@ -895,37 +779,10 @@
 "reports": []
 },
 {
-"commit": "45868b1137",
-"date": "2026-11-08",
-"subject": "The integer types convert by checked getters that raise IntegerOverflow, bitsAs getters keep the bits, the low-bits names are declared on every type, and ZZ's n",
-"changed": [
-"asString"
-],
-"batch": "28",
-"rung": "V",
-"folder": "rung-integer-conversions",
-"briefed": false,
-"reports": []
-},
-{
-"commit": "3de571bac7",
-"date": "2026-11-09",
-"subject": "Give numerals the types NaturalNumeral and RadixPointNumeral, and convert them where walk's places fix a type",
-"changed": [
-"asString"
-],
-"batch": "29",
-"rung": "N",
-"folder": "rung-numeral-types",
-"briefed": false,
-"reports": []
-},
-{
 "commit": "f6e24650e7",
 "date": "2026-11-17",
 "subject": "The five number types ZZ32, ZZ64, ZZ, NN64 and RR64 as value objects in the one library and walk, each merged with its one native object",
 "changed": [
-"asFloat",
 "floor",
 "round",
 "truncate"
@@ -978,7 +835,6 @@
 "changed": [
 "Int.java:130-134",
 "Int.java:136-141",
-"Int.java:172-176",
 "Long.java:140-144",
 "gcd"
 ]
@@ -1045,14 +901,6 @@
 ],
 "340": [
 {
-"commit": "4e4b802535",
-"date": "2026-09-20",
-"subject": "A mutable variable imported through an api assigns and reads back when compiled",
-"changed": [
-"CodeGen.java:53-55"
-]
-},
-{
 "commit": "6df780a7d0",
 "date": "2026-11-17",
 "subject": "The compiled code casts self where it stands at a type below its trait",
@@ -1088,7 +936,6 @@
 "date": "2026-12-24",
 "subject": "fortress run runs the program that was compiled last: the disk caches are the team's store of components, whose entries never change",
 "changed": [
-"ComponentWrapper.java:35-52",
 "getCached",
 "populateOne"
 ],
@@ -1114,90 +961,12 @@
 ],
 "343": [
 {
-"commit": "57600bc276",
-"date": "2026-09-26",
-"subject": "ZZ32's shifts take a count of any integral type, and ZZ64's api pair matches its component",
-"changed": [
-"opr DIV"
-]
-},
-{
-"commit": "ab914b6e07",
-"date": "2026-09-26",
-"subject": "The specification's wrapping operators are declared in the interpreter's library, and the library and team tests that meant to wrap use them",
-"changed": [
-"opr DIV"
-]
-},
-{
-"commit": "d846e3644c",
-"date": "2026-09-27",
-"subject": "The one library's number types are siblings under Number, SUM and PROD are typed, and rationals are exact",
-"changed": [
-"opr SLASH_UP"
-]
-},
-{
 "commit": "7ed2a83878",
 "date": "2026-10-03",
 "subject": "Walk checks at load the comprises clauses of the program's main component and reads a generic beside a plain declaration for every shape of static parameter; it",
 "changed": [
 "testFile"
 ]
-},
-{
-"commit": "031c38bbcf",
-"date": "2026-10-23",
-"subject": "The export check matches an api's members by name and header and reads abstract, and FortressLibrary's api states its component's members",
-"changed": [
-"opr CHOOSE"
-],
-"batch": "21b",
-"rung": "E",
-"folder": "rung-export-align",
-"briefed": false,
-"reports": []
-},
-{
-"commit": "45868b1137",
-"date": "2026-11-08",
-"subject": "The integer types convert by checked getters that raise IntegerOverflow, bitsAs getters keep the bits, the low-bits names are declared on every type, and ZZ's n",
-"changed": [
-"big"
-],
-"batch": "28",
-"rung": "V",
-"folder": "rung-integer-conversions",
-"briefed": false,
-"reports": []
-}
-],
-"344": [
-{
-"commit": "b190b8eb25",
-"date": "2026-11-16",
-"subject": "A numeral at a call goes to the most specific declaration that takes it, on both paths",
-"changed": [
-"FortressLibrary.fsi:73-76"
-],
-"batch": "32",
-"rung": "N",
-"folder": "rung-numeral-most-specific",
-"briefed": false,
-"reports": []
-},
-{
-"commit": "82a6177fb4",
-"date": "2026-12-23",
-"subject": "A numeral beside a value takes the value's type at every call, and one generic = replaces the library's 82 between number types",
-"changed": [
-"FortressLibrary.fsi:66-72"
-],
-"batch": "43",
-"rung": "N",
-"folder": "rung-numeral-beside-value-generic-equals",
-"briefed": false,
-"reports": []
 }
 ],
 "345": [
@@ -1337,8 +1106,6 @@
 "date": "2026-11-17",
 "subject": "The five number types ZZ32, ZZ64, ZZ, NN64 and RR64 as value objects in the one library and walk, each merged with its one native object",
 "changed": [
-"Int.java:155",
-"Int.java:68",
 "rc"
 ],
 "batch": "31b",
@@ -1393,47 +1160,6 @@
 "forTry",
 "forTypecase"
 ]
-}
-],
-"353": [
-{
-"commit": "74f53ec886",
-"date": "2026-11-17",
-"subject": "The code generator writes each inherited method once into a class and forwards to a body in an api's trait",
-"changed": [
-"CodeGen.java:45-48"
-],
-"batch": "31",
-"rung": "M",
-"folder": "rung-method-forwarders",
-"briefed": false,
-"reports": []
-},
-{
-"commit": "d51a5be512",
-"date": "2026-12-25",
-"subject": "A native operation is a node of the syntax tree on both paths, and one table and one rule say which Java helper fits a declaration",
-"changed": [
-"CodeGen.java:34-40"
-],
-"batch": "46",
-"rung": "P",
-"folder": "rung-native-operation-node",
-"briefed": false,
-"reports": []
-},
-{
-"commit": "b8a0323de8",
-"date": "2026-12-25",
-"subject": "One plan, made from the checker's index, decides which methods the class of a trait or an object holds, in place of seven passes of the code generator",
-"changed": [
-"CodeGen.java:45-48"
-],
-"batch": "46",
-"rung": "M",
-"folder": "rung-one-plan-of-a-class",
-"briefed": false,
-"reports": []
 }
 ],
 "354": [
@@ -1513,43 +1239,9 @@
 "folder": "rung-library-small-integer-types",
 "briefed": false,
 "reports": []
-},
-{
-"commit": "82a6177fb4",
-"date": "2026-12-23",
-"subject": "A numeral beside a value takes the value's type at every call, and one generic = replaces the library's 82 between number types",
-"changed": [
-"FortressLibrary.fsi:231-241"
-],
-"batch": "43",
-"rung": "N",
-"folder": "rung-numeral-beside-value-generic-equals",
-"briefed": false,
-"reports": []
-},
-{
-"commit": "d64982b2c4",
-"date": "2026-12-24",
-"subject": "The library answers in either order of two operands: DIVREM, DIVMOD, DIVIDES and CMP take the narrower number first, n SEQV 7 is true for a ZZ64 7, and = compar",
-"changed": [
-"opr >"
-],
-"batch": "44b",
-"rung": "B",
-"folder": "rung-library-integers-order-of-operands",
-"briefed": false,
-"reports": []
 }
 ],
 "356": [
-{
-"commit": "57600bc276",
-"date": "2026-09-26",
-"subject": "ZZ32's shifts take a count of any integral type, and ZZ64's api pair matches its component",
-"changed": [
-"opr CHOOSE"
-]
-},
 {
 "commit": "0ae526b31a",
 "date": "2026-10-02",
@@ -1671,21 +1363,6 @@
 "changed": [
 "CodeGen.java:5784-5785"
 ]
-}
-],
-"367": [
-{
-"commit": "0b73ed09d9",
-"date": "2026-12-18",
-"subject": "Judge a getter read and a setter assignment as dotted calls in the checker",
-"changed": [
-"getGetterType"
-],
-"batch": "42",
-"rung": "C",
-"folder": "rung-checker-dotted-member-path",
-"briefed": false,
-"reports": []
 }
 ],
 "368": [
@@ -1849,30 +1526,7 @@
 "reports": []
 }
 ],
-"372": [
-{
-"commit": "7fd8fddc86",
-"date": "2026-10-09",
-"subject": "The compiled checker accepts arithmetic in a size and compares sizes by their written form once numerals are folded, the class loader computes a folded size, an",
-"changed": [
-"checkDeclComprises"
-],
-"batch": "13",
-"rung": "N",
-"folder": "rung-size-expressions",
-"briefed": false,
-"reports": []
-}
-],
 "373": [
-{
-"commit": "70d5486f99",
-"date": "2026-10-02",
-"subject": "The compiled checker judges two functional methods by the Meet Rule for Functional Methods in each type that provides both, renames an inherited method's static",
-"changed": [
-"checkOverloading"
-]
-},
 {
 "commit": "aa07efb310",
 "date": "2026-10-03",
@@ -1974,50 +1628,7 @@
 "reports": []
 }
 ],
-"376": [
-{
-"commit": "c199610c6d",
-"date": "2026-12-07",
-"subject": "State PureList's subscripts and map, Condition's getDefault and reverse and GenGenerator's generate in their apis, read a coercion's widens and the constraint w",
-"changed": [
-"MayNewlineHeader.rats:182-203"
-],
-"batch": "38",
-"rung": "L",
-"folder": "rung-library-apis-front-end",
-"briefed": false,
-"reports": [
-"REPORT.md"
-]
-}
-],
 "377": [
-{
-"commit": "955cad76df",
-"date": "2026-11-09",
-"subject": "Fold numerals alone exactly on both paths; round a compiled numeral constant once",
-"changed": [
-"CodeGen.java:9-46"
-],
-"batch": "29",
-"rung": "F",
-"folder": "rung-literal-fold",
-"briefed": false,
-"reports": []
-},
-{
-"commit": "74f53ec886",
-"date": "2026-11-17",
-"subject": "The code generator writes each inherited method once into a class and forwards to a body in an api's trait",
-"changed": [
-"CodeGen.java:9-46"
-],
-"batch": "31",
-"rung": "M",
-"folder": "rung-method-forwarders",
-"briefed": false,
-"reports": []
-},
 {
 "commit": "6df780a7d0",
 "date": "2026-11-17",
@@ -2049,19 +1660,6 @@
 "batch": "45",
 "rung": "U",
 "folder": "rung-results-at-declared-types",
-"briefed": false,
-"reports": []
-},
-{
-"commit": "0336ea678e",
-"date": "2026-12-25",
-"subject": "A method call, a field read and an assignment to a field keep the declaration that the checker chose, and one function says in which JVM method a declaration's ",
-"changed": [
-"CodeGen.java:9-46"
-],
-"batch": "46",
-"rung": "E",
-"folder": "rung-chosen-declaration-kept",
 "briefed": false,
 "reports": []
 },
@@ -2117,16 +1715,7 @@
 "date": "2026-09-27",
 "subject": "The one library's number types are siblings under Number, SUM and PROD are typed, and rationals are exact",
 "changed": [
-"FortressLibrary.fss:646",
-"isNumber"
-]
-},
-{
-"commit": "de22fd9285",
-"date": "2026-09-28",
-"subject": "Result-only type parameters are written bounded by Object, and StandardMinMax's MIN and MAX return T",
-"changed": [
-"fail"
+"FortressLibrary.fss:646"
 ]
 },
 {
@@ -2135,14 +1724,6 @@
 "subject": "The one library's numeral type is IntLiteral, a sibling under Number that each integer type, QQ and RR64 coerce from, with each integer type's own comparisons, ",
 "changed": [
 "FortressLibrary.fss:646"
-]
-},
-{
-"commit": "a1b5c253d1",
-"date": "2026-10-03",
-"subject": "The one library's numbers, orderings, List and natives answer their declared types, and its result-only parameters are unbounded again",
-"changed": [
-"fail"
 ]
 }
 ],
@@ -2169,30 +1750,6 @@
 "reports": [
 "REPORT.md"
 ]
-}
-],
-"383": [
-{
-"commit": "d846e3644c",
-"date": "2026-09-27",
-"subject": "The one library's number types are siblings under Number, SUM and PROD are typed, and rationals are exact",
-"changed": [
-"FortressLibrary.fsi:355",
-"opr SLASH_UP"
-]
-},
-{
-"commit": "8f90e1e8cc",
-"date": "2026-10-09",
-"subject": "A generator's size is a counted default on Generator, the relational predicate is one reduction in the natural order, and Indexed's default index-value pairs ar",
-"changed": [
-"FortressLibrary.fsi:695-702"
-],
-"batch": "13",
-"rung": "G",
-"folder": "rung-generator-size",
-"briefed": false,
-"reports": []
 }
 ],
 "384": [
@@ -2525,21 +2082,6 @@
 "reports": []
 },
 {
-"commit": "5ef54866ad",
-"date": "2026-12-18",
-"subject": "Compute a where clause's size conditions exactly wherever their sizes are numerals",
-"changed": [
-"Functionals.scala:170-175"
-],
-"batch": "42",
-"rung": "Z",
-"folder": "rung-size-conditions-step-one",
-"briefed": false,
-"reports": [
-"REPORT.md"
-]
-},
-{
 "commit": "55dce8308d",
 "date": "2026-12-19",
 "subject": "Refuse a generic call whose overloaded function value fits the parameter at more than one instance",
@@ -2630,21 +2172,6 @@
 ]
 }
 ],
-"406": [
-{
-"commit": "75f9f2fbf4",
-"date": "2026-11-18",
-"subject": "The compiler's prelude declares its seven number types as value objects, each written by the code generator over a hand-written payload class",
-"changed": [
-"CodeGen.java:218-237"
-],
-"batch": "33b",
-"rung": "N",
-"folder": "rung-number-payload-objects",
-"briefed": false,
-"reports": []
-}
-],
 "407": [
 {
 "commit": "1538873603",
@@ -2716,21 +2243,6 @@
 "reports": []
 }
 ],
-"412": [
-{
-"commit": "1538873603",
-"date": "2026-10-23",
-"subject": "The library's index parameters are bounded by Index, and a tuple of indices is an Index on both paths",
-"changed": [
-"PreDisambiguationDesugaringVisitor.java:68-90"
-],
-"batch": "21",
-"rung": "B",
-"folder": "rung-index-bound",
-"briefed": false,
-"reports": []
-}
-],
 "414": [
 {
 "commit": "7fd8fddc86",
@@ -2762,22 +2274,6 @@
 }
 ],
 "416": [
-{
-"commit": "8f7e183d49",
-"date": "2026-09-30",
-"subject": "Walk chooses between a generic declaration and a plain one on their declared domains, dispatches a converted call again, and loads the overload sets the checker",
-"changed": [
-"OverloadedFunction.java:469-499"
-]
-},
-{
-"commit": "833420ce48",
-"date": "2026-10-03",
-"subject": "Walk refuses at load the functional methods the Meet Rule refuses per providing type and a single parameter written bounded by Any, and instantiates a type para",
-"changed": [
-"finishInitializingSecondPart"
-]
-},
 {
 "commit": "5456aba7eb",
 "date": "2026-12-18",
@@ -2855,14 +2351,6 @@
 "FortressLibrary.fss:3022-3031",
 "distribute",
 "empty"
-]
-},
-{
-"commit": "a1b5c253d1",
-"date": "2026-10-03",
-"subject": "The one library's numbers, orderings, List and natives answer their declared types, and its result-only parameters are unbounded again",
-"changed": [
-"FortressLibrary.fss:297-306"
 ]
 }
 ],
@@ -3010,19 +2498,6 @@
 ]
 },
 {
-"commit": "3308aad550",
-"date": "2026-10-31",
-"subject": "ZZ64's 20 and ZZ's 16 native bindings name their static helpers, so their DIV by zero raises DivisionByZero under walk",
-"changed": [
-"opr -"
-],
-"batch": "24",
-"rung": "Z",
-"folder": "rung-natives-integers",
-"briefed": false,
-"reports": []
-},
-{
 "commit": "e143d45f00",
 "date": "2026-12-20",
 "subject": "Declare the 8- and 16-bit integer types ZZ8, ZZ16, NN8 and NN16 on both paths",
@@ -3045,44 +2520,6 @@
 "fill",
 "matrix"
 ]
-}
-],
-"440": [
-{
-"commit": "9d2e4c8563",
-"date": "2026-10-02",
-"subject": "The one library's numeral type is IntLiteral, a sibling under Number that each integer type, QQ and RR64 coerce from, with each integer type's own comparisons, ",
-"changed": [
-"FortressLibrary.fss:374-379"
-]
-},
-{
-"commit": "a97d60dc60",
-"date": "2026-11-07",
-"subject": "Number declares nothing in the one library; each number type declares its own asFloat and an = at each type it coerces from or into",
-"changed": [
-"FortressLibrary.fss:355-359",
-"FortressLibrary.fss:365-369",
-"FortressLibrary.fss:374-379"
-],
-"batch": "27",
-"rung": "N",
-"folder": "rung-number-open",
-"briefed": false,
-"reports": []
-},
-{
-"commit": "f6e24650e7",
-"date": "2026-11-17",
-"subject": "The five number types ZZ32, ZZ64, ZZ, NN64 and RR64 as value objects in the one library and walk, each merged with its one native object",
-"changed": [
-"FortressLibrary.fss:374-379"
-],
-"batch": "31b",
-"rung": "O",
-"folder": "rung-number-objects",
-"briefed": false,
-"reports": []
 }
 ],
 "441": [
@@ -3213,21 +2650,6 @@
 ]
 },
 {
-"commit": "53a6074ed7",
-"date": "2026-11-09",
-"subject": "Convert a numeral that nothing fixes into its default in the compiled checker, and refuse one out of range",
-"changed": [
-"recurOnArgs"
-],
-"batch": "29",
-"rung": "C",
-"folder": "rung-numeral-checker",
-"briefed": false,
-"reports": [
-"SKEPTIC.md"
-]
-},
-{
 "commit": "a26e74f5c8",
 "date": "2026-11-09",
 "subject": "Build the static numerals on both paths: each numeral's place one value from its type's own coercion of the four numbers",
@@ -3237,32 +2659,6 @@
 "batch": "29b",
 "rung": "A",
 "folder": "rung-static-numerals",
-"briefed": false,
-"reports": []
-},
-{
-"commit": "1f6c166b0d",
-"date": "2026-11-17",
-"subject": "The compiled code casts self at a conditional's arm and a closure's result, and loads no class to choose an opcode",
-"changed": [
-"visitMethodInsn"
-],
-"batch": "33",
-"rung": "Q",
-"folder": "rung-self-arm-closure",
-"briefed": false,
-"reports": []
-},
-{
-"commit": "e0b8983dbc",
-"date": "2026-11-30",
-"subject": "Load an object that lists one trait twice, a tuple-typed local var, a bound dispatch arm, Any inside an extends tuple and an all-opr object on the compiled path",
-"changed": [
-"rttiReference"
-],
-"batch": "37",
-"rung": "G",
-"folder": "rung-codegen-runtime-small-defects",
 "briefed": false,
 "reports": []
 },
@@ -3295,19 +2691,6 @@
 "reports": [
 "REPORT.md"
 ]
-},
-{
-"commit": "55dce8308d",
-"date": "2026-12-19",
-"subject": "Refuse a generic call whose overloaded function value fits the parameter at more than one instance",
-"changed": [
-"recurOnArgs"
-],
-"batch": "42b",
-"rung": "Q",
-"folder": "rung-checker-function-value-generic-arrow",
-"briefed": false,
-"reports": []
 },
 {
 "commit": "f8e0289570",
@@ -3357,40 +2740,11 @@
 "date": "2026-12-25",
 "subject": "One reader and one writer take the names of compiled classes apart and put them together, runtimeSystem/CompiledName.java, in place of some twenty loops over br",
 "changed": [
-"MethodInstantiater.java:136-171",
-"MethodInstantiater.java:2-42",
-"rttiReference",
 "visitMethodInsn"
 ],
 "batch": "45",
 "rung": "N",
 "folder": "rung-one-reader-of-names",
-"briefed": false,
-"reports": []
-},
-{
-"commit": "b8a0323de8",
-"date": "2026-12-25",
-"subject": "One plan, made from the checker's index, decides which methods the class of a trait or an object holds, in place of seven passes of the code generator",
-"changed": [
-"rttiReference"
-],
-"batch": "46",
-"rung": "M",
-"folder": "rung-one-plan-of-a-class",
-"briefed": false,
-"reports": []
-},
-{
-"commit": "1af6cf1378",
-"date": "2026-12-25",
-"subject": "The run time of a compiled program names no class of the compiler, the class of an instance is made by one function, and a result whose type is a union or an in",
-"changed": [
-"MethodInstantiater.java:2-42"
-],
-"batch": "46",
-"rung": "R",
-"folder": "rung-run-time-alone",
 "briefed": false,
 "reports": []
 }
@@ -3401,7 +2755,6 @@
 "date": "2026-09-28",
 "subject": "The compiled run's generics: the first load takes the JDK's lock, tasks are generic, arms are dispatched at the template's parameters, and clause names are boun",
 "changed": [
-"InstantiatingClassloader.java:174-203",
 "loadClass"
 ]
 },
@@ -3425,19 +2778,10 @@
 ],
 "448": [
 {
-"commit": "fd5cb48648",
-"date": "2026-09-28",
-"subject": "The compiled run's generics: the first load takes the JDK's lock, tasks are generic, arms are dispatched at the template's parameters, and clause names are boun",
-"changed": [
-"OverloadSet.java:2-133"
-]
-},
-{
 "commit": "d96242f0af",
 "date": "2026-11-05",
 "subject": "The code generator compiles a local function as a closure, recursive and mutually recursive within its block (row 304)",
 "changed": [
-"CodeGen.java:81-110",
 "forFnRef"
 ],
 "batch": "26",
@@ -3484,22 +2828,6 @@
 "folder": "rung-varargs",
 "briefed": false,
 "reports": []
-},
-{
-"commit": "aa0f065bd9",
-"date": "2026-12-08",
-"subject": "On the compiled path, dispatch a call over every visible declaration below the one the checker names, whichever component declares it, and call an api's uncover",
-"changed": [
-"OverloadSet.java:2-133",
-"OverloadSet.java:63-132"
-],
-"batch": "38c",
-"rung": "D",
-"folder": "rung-compiled-dispatch-components",
-"briefed": true,
-"reports": [
-"REPORT.md"
-]
 }
 ],
 "449": [
@@ -3526,10 +2854,7 @@
 "changed": [
 "CompactFullParScalarRange",
 "CompactFullRange2D",
-"CompactFullRange3D",
-"RangeInternals.fss:103-106",
-"indexOf",
-"meetingPoint"
+"CompactFullRange3D"
 ]
 },
 {
@@ -3558,7 +2883,6 @@
 "date": "2026-09-28",
 "subject": "The one library's scalar ranges are over ZZ32 alone, and the compiled checker's case asks for Contains in its world",
 "changed": [
-"RangeInternals.fss:54-56",
 "else",
 "generate",
 "loop"
@@ -3610,27 +2934,11 @@
 ],
 "454": [
 {
-"commit": "952892a00f",
-"date": "2026-09-28",
-"subject": "The comparisons, Maybe and the Condition site conform to instantiation exclusion",
-"changed": [
-"FortressLibrary.fsi:115-127"
-]
-},
-{
 "commit": "9d2e4c8563",
 "date": "2026-10-02",
 "subject": "The one library's numeral type is IntLiteral, a sibling under Number that each integer type, QQ and RR64 coerce from, with each integer type's own comparisons, ",
 "changed": [
 "FortressBuiltin.fsi:117"
-]
-},
-{
-"commit": "0ae526b31a",
-"date": "2026-10-02",
-"subject": "The one library's Meet Rule pairs inside one type are repaired by declarations on the meet, String's juxtaposition becomes three top-level operators, and its de",
-"changed": [
-"FortressLibrary.fsi:132-148"
 ]
 },
 {
@@ -3696,24 +3004,6 @@
 ]
 }
 ],
-"457": [
-{
-"commit": "9ba86f7da4",
-"date": "2026-10-09",
-"subject": "The tuple orders bound each element by StandardPartialOrder, Comparison gains the lazy LEXICO, isLeftZero takes TotalComparison, and IntMap's objects define gen",
-"changed": [
-"opr >"
-],
-"batch": "13",
-"rung": "O",
-"folder": "rung-tuple-orders",
-"briefed": false,
-"reports": [
-"REPORT.md",
-"SKEPTIC.md"
-]
-}
-],
 "459": [
 {
 "commit": "9d2e4c8563",
@@ -3721,14 +3011,6 @@
 "subject": "The one library's numeral type is IntLiteral, a sibling under Number that each integer type, QQ and RR64 coerce from, with each integer type's own comparisons, ",
 "changed": [
 "FortressLibrary.fsi:433-436"
-]
-},
-{
-"commit": "a1b5c253d1",
-"date": "2026-10-03",
-"subject": "The one library's numbers, orderings, List and natives answer their declared types, and its result-only parameters are unbounded again",
-"changed": [
-"FortressLibrary.fsi:22-60"
 ]
 }
 ],
@@ -3761,22 +3043,6 @@
 }
 ],
 "472": [
-{
-"commit": "2770550c3d",
-"date": "2026-09-29",
-"subject": "Each integer type declares its own MIN, MAX and MINMAX, so walk answers the family at answer 8's type",
-"changed": [
-"coerce"
-]
-},
-{
-"commit": "9d2e4c8563",
-"date": "2026-10-02",
-"subject": "The one library's numeral type is IntLiteral, a sibling under Number that each integer type, QQ and RR64 coerce from, with each integer type's own comparisons, ",
-"changed": [
-"coerce"
-]
-},
 {
 "commit": "0ae526b31a",
 "date": "2026-10-02",
@@ -3817,21 +3083,6 @@
 ]
 }
 ],
-"479": [
-{
-"commit": "f36a651243",
-"date": "2026-11-10",
-"subject": "The numerals' leftovers: the prelude's RR64 and RR32 take an integer numeral, a compiled program's component classes are initialized in a root task before run, ",
-"changed": [
-"CompilerLibrary.fss:94"
-],
-"batch": "30",
-"rung": "N",
-"folder": "rung-numeral-leftovers",
-"briefed": false,
-"reports": []
-}
-],
 "480": [
 {
 "commit": "0bd4e6a5ba",
@@ -3867,24 +3118,6 @@
 ]
 }
 ],
-"482": [
-{
-"commit": "70d5486f99",
-"date": "2026-10-02",
-"subject": "The compiled checker judges two functional methods by the Meet Rule for Functional Methods in each type that provides both, renames an inherited method's static",
-"changed": [
-"Types.java:74-115"
-]
-},
-{
-"commit": "aa07efb310",
-"date": "2026-10-03",
-"subject": "The compiled checker types a varargs parameter as the team's ImmutableArray and applies a varargs declaration by the expansion rule, renames an inherited method",
-"changed": [
-"Types.java:74-115"
-]
-}
-],
 "483": [
 {
 "commit": "0ae526b31a",
@@ -3897,14 +3130,6 @@
 }
 ],
 "484": [
-{
-"commit": "a1b5c253d1",
-"date": "2026-10-03",
-"subject": "The one library's numbers, orderings, List and natives answer their declared types, and its result-only parameters are unbounded again",
-"changed": [
-"simplestRationalBetween"
-]
-},
 {
 "commit": "3308aad550",
 "date": "2026-10-31",
@@ -4026,14 +3251,6 @@
 ],
 "492": [
 {
-"commit": "70d5486f99",
-"date": "2026-10-02",
-"subject": "The compiled checker judges two functional methods by the Meet Rule for Functional Methods in each type that provides both, renames an inherited method's static",
-"changed": [
-"checkOverloading"
-]
-},
-{
 "commit": "aa07efb310",
 "date": "2026-10-03",
 "subject": "The compiled checker types a varargs parameter as the team's ImmutableArray and applies a varargs declaration by the expansion rule, renames an inherited method",
@@ -4043,22 +3260,6 @@
 }
 ],
 "503": [
-{
-"commit": "e455ccd98f",
-"date": "2026-09-29",
-"subject": "RR32 is a sibling of RR64 under Number, RR64 converts from it, and RR32's natives take the RR32 they read",
-"changed": [
-"FortressLibrary.fsi:294-296"
-]
-},
-{
-"commit": "9d2e4c8563",
-"date": "2026-10-02",
-"subject": "The one library's numeral type is IntLiteral, a sibling under Number that each integer type, QQ and RR64 coerce from, with each integer type's own comparisons, ",
-"changed": [
-"FortressLibrary.fsi:294-296"
-]
-},
 {
 "commit": "631fb867e3",
 "date": "2026-10-03",
@@ -4093,19 +3294,6 @@
 "reports": []
 },
 {
-"commit": "3de571bac7",
-"date": "2026-11-09",
-"subject": "Give numerals the types NaturalNumeral and RadixPointNumeral, and convert them where walk's places fix a type",
-"changed": [
-"Functionals.scala:417-432"
-],
-"batch": "29",
-"rung": "N",
-"folder": "rung-numeral-types",
-"briefed": false,
-"reports": []
-},
-{
 "commit": "53a6074ed7",
 "date": "2026-11-09",
 "subject": "Convert a numeral that nothing fixes into its default in the compiled checker, and refuse one out of range",
@@ -4119,19 +3307,6 @@
 "reports": [
 "REPORT.md"
 ]
-},
-{
-"commit": "a26e74f5c8",
-"date": "2026-11-09",
-"subject": "Build the static numerals on both paths: each numeral's place one value from its type's own coercion of the four numbers",
-"changed": [
-"Functionals.scala:417-432"
-],
-"batch": "29b",
-"rung": "A",
-"folder": "rung-static-numerals",
-"briefed": false,
-"reports": []
 },
 {
 "commit": "3b3156b104",
@@ -4178,19 +3353,6 @@
 "reports": []
 },
 {
-"commit": "3de571bac7",
-"date": "2026-11-09",
-"subject": "Give numerals the types NaturalNumeral and RadixPointNumeral, and convert them where walk's places fix a type",
-"changed": [
-"Functionals.scala:417-432"
-],
-"batch": "29",
-"rung": "N",
-"folder": "rung-numeral-types",
-"briefed": false,
-"reports": []
-},
-{
 "commit": "53a6074ed7",
 "date": "2026-11-09",
 "subject": "Convert a numeral that nothing fixes into its default in the compiled checker, and refuse one out of range",
@@ -4200,45 +3362,6 @@
 "batch": "29",
 "rung": "C",
 "folder": "rung-numeral-checker",
-"briefed": false,
-"reports": []
-},
-{
-"commit": "a26e74f5c8",
-"date": "2026-11-09",
-"subject": "Build the static numerals on both paths: each numeral's place one value from its type's own coercion of the four numbers",
-"changed": [
-"Functionals.scala:417-432"
-],
-"batch": "29b",
-"rung": "A",
-"folder": "rung-static-numerals",
-"briefed": false,
-"reports": []
-},
-{
-"commit": "82a6177fb4",
-"date": "2026-12-23",
-"subject": "A numeral beside a value takes the value's type at every call, and one generic = replaces the library's 82 between number types",
-"changed": [
-"Functionals.scala:417-432"
-],
-"batch": "43",
-"rung": "N",
-"folder": "rung-numeral-beside-value-generic-equals",
-"briefed": false,
-"reports": []
-},
-{
-"commit": "a753eff0a0",
-"date": "2026-12-24",
-"subject": "The checker answers once which declaration a call runs: the choice is a module of its own, and an alike call in its scope gets the answer that was kept",
-"changed": [
-"Functionals.scala:417-432"
-],
-"batch": "44",
-"rung": "D",
-"folder": "rung-checker-choice-of-declaration",
 "briefed": false,
 "reports": []
 }
@@ -4267,46 +3390,7 @@
 "date": "2026-10-03",
 "subject": "Walk instantiates a type parameter that nothing at a call fixes at its declared bound, throws MatchFailure from a typecase that matches nothing, and runs generi",
 "changed": [
-"EvaluatorBase.java:19-21",
-"EvaluatorBase.java:22-24",
-"EvaluatorBase.java:31-41",
 "inferWithCoercionOrFail"
-]
-},
-{
-"commit": "833420ce48",
-"date": "2026-10-03",
-"subject": "Walk refuses at load the functional methods the Meet Rule refuses per providing type and a single parameter written bounded by Any, and instantiates a type para",
-"changed": [
-"EvaluatorBase.java:19-21"
-]
-},
-{
-"commit": "20474c1449",
-"date": "2026-10-14",
-"subject": "Walk instantiates the big operator of a reduction or comprehension that writes no static argument by the declared type of its value, else by its elements' join,",
-"changed": [
-"EvaluatorBase.java:31-41"
-],
-"batch": "15",
-"rung": "B",
-"folder": "rung-walk-elements",
-"briefed": false,
-"reports": []
-},
-{
-"commit": "5262a2412a",
-"date": "2026-10-18",
-"subject": "Walk reads a trait's generic method's bounds and coercion targets where the trait declares them, and names the overloading rule that refuses a generic pair",
-"changed": [
-"inferWithCoercionOrFail"
-],
-"batch": "18",
-"rung": "W",
-"folder": "rung-walk-trait-method-bounds",
-"briefed": false,
-"reports": [
-"SKEPTIC.md"
 ]
 },
 {
@@ -4479,34 +3563,6 @@
 "changed": [
 "fullScalarRange"
 ]
-},
-{
-"commit": "abe8b03427",
-"date": "2026-10-09",
-"subject": "The ranges' bounds check and narrowToRange move to the ZZ32 kinds of rank 1 to 3, comparing corner by corner at rank 2 and 3; the open range's five methods fail",
-"changed": [
-"RangeInternals.fss:135"
-],
-"batch": "12",
-"rung": "R",
-"folder": "rung-range-kinds",
-"briefed": false,
-"reports": []
-}
-],
-"523": [
-{
-"commit": "f6469d96ec",
-"date": "2026-11-21",
-"subject": "Compile the one library to jars over a second set of run-time classes, so a program compiled against it runs",
-"changed": [
-"intToIntPower"
-],
-"batch": "34b",
-"rung": "C",
-"folder": "rung-first-run-one-library",
-"briefed": false,
-"reports": []
 }
 ],
 "525": [
@@ -4567,21 +3623,6 @@
 ]
 },
 {
-"commit": "c731a53553",
-"date": "2026-12-12",
-"subject": "Compiled path: a class dispatches to a more specific overload that comes through a later supertrait, and a call at an opened size keeps its instance table",
-"changed": [
-"CodeGen.java:92-104"
-],
-"batch": "41",
-"rung": "K",
-"folder": "rung-compiled-later-supertrait-dispatch",
-"briefed": false,
-"reports": [
-"REPORT.md"
-]
-},
-{
 "commit": "211f87a304",
 "date": "2026-12-24",
 "subject": "Six kinds of valid programs that died compiled now run: a number's getter on a type variable, a sized method of a later supertrait, a method's own operator para",
@@ -4606,21 +3647,6 @@
 "folder": "rung-results-at-declared-types",
 "briefed": false,
 "reports": []
-},
-{
-"commit": "3bd6f4a7a1",
-"date": "2026-12-25",
-"subject": "One evaluator leaves a call's arguments on the stack, asked with what the called method takes, in place of five methods and six fields of the code generator",
-"changed": [
-"CodeGen.java:144-156"
-],
-"batch": "46",
-"rung": "A",
-"folder": "rung-one-evaluator-of-arguments",
-"briefed": false,
-"reports": [
-"SKEPTIC.md"
-]
 }
 ],
 "528": [
@@ -4748,32 +3774,8 @@
 "date": "2026-10-03",
 "subject": "The string components' slips are repaired in the library's own spelling, and String's indexing reads a strided range element by element as List's does",
 "changed": [
-"avFlat",
-"get"
+"avFlat"
 ]
-}
-],
-"533": [
-{
-"commit": "9d2e4c8563",
-"date": "2026-10-02",
-"subject": "The one library's numeral type is IntLiteral, a sibling under Number that each integer type, QQ and RR64 coerce from, with each integer type's own comparisons, ",
-"changed": [
-"opr +"
-]
-},
-{
-"commit": "604d0e23cb",
-"date": "2026-10-14",
-"subject": "IntMap's node map SYMDIFF a singleton keeps its other entries, Array2's offset takes Array1's shape, and each integer type declares its own numerator",
-"changed": [
-"opr +"
-],
-"batch": "14",
-"rung": "L",
-"folder": "rung-library-followups",
-"briefed": false,
-"reports": []
 }
 ],
 "538": [
@@ -4981,16 +3983,6 @@
 ]
 }
 ],
-"553": [
-{
-"commit": "a1b5c253d1",
-"date": "2026-10-03",
-"subject": "The one library's numbers, orderings, List and natives answer their declared types, and its result-only parameters are unbounded again",
-"changed": [
-"simplestRationalBetween"
-]
-}
-],
 "554": [
 {
 "commit": "a1b5c253d1",
@@ -5009,14 +4001,6 @@
 "subject": "The one library's Meet Rule pairs inside one type are repaired by declarations on the meet, String's juxtaposition becomes three top-level operators, and its de",
 "changed": [
 "FortressLibrary.fss:3543-3549"
-]
-},
-{
-"commit": "a1b5c253d1",
-"date": "2026-10-03",
-"subject": "The one library's numbers, orderings, List and natives answer their declared types, and its result-only parameters are unbounded again",
-"changed": [
-"opr PLUS_DOWN"
 ]
 }
 ],
@@ -5759,21 +4743,6 @@
 ]
 }
 ],
-"674": [
-{
-"commit": "8dd64e8fca",
-"date": "2026-10-24",
-"subject": "FortressLibrary's api states its component's last members at the component's headers, all but String's",
-"changed": [
-"join"
-],
-"batch": "22",
-"rung": "E",
-"folder": "rung-export-last",
-"briefed": false,
-"reports": []
-}
-],
 "682": [
 {
 "commit": "3c67d5204b",
@@ -6428,21 +5397,6 @@
 "reports": []
 }
 ],
-"776": [
-{
-"commit": "53a6074ed7",
-"date": "2026-11-09",
-"subject": "Convert a numeral that nothing fixes into its default in the compiled checker, and refuse one out of range",
-"changed": [
-"TypeWellFormedChecker.scala:36-46"
-],
-"batch": "29",
-"rung": "C",
-"folder": "rung-numeral-checker",
-"briefed": false,
-"reports": []
-}
-],
 "779": [
 {
 "commit": "e3c1f54137",
@@ -6887,19 +5841,6 @@
 "folder": "rung-export-check-two-apis-where",
 "briefed": false,
 "reports": []
-},
-{
-"commit": "a339c50d74",
-"date": "2026-12-25",
-"subject": "The compiled export check accepts four valid components: a mutable field for the api's settable one, a header in another order, an api beside the one that conta",
-"changed": [
-"ExportChecker.scala:355-360"
-],
-"batch": "45",
-"rung": "X",
-"folder": "rung-export-check-headers",
-"briefed": false,
-"reports": []
 }
 ],
 "845": [
@@ -7095,22 +6036,6 @@
 "reports": []
 }
 ],
-"853": [
-{
-"commit": "b82bca83f0",
-"date": "2026-12-23",
-"subject": "The checker asks its repeated questions once: a reference compares only types of one outline, and a judgement on two types is computed once",
-"changed": [
-"subtypeED",
-"subtypeEDInner"
-],
-"batch": "43",
-"rung": "Q",
-"folder": "rung-checker-answers-asked-once",
-"briefed": false,
-"reports": []
-}
-],
 "854": [
 {
 "commit": "1db0e878c8",
@@ -7124,14 +6049,6 @@
 "folder": "rung-self-not-first-dispatch",
 "briefed": false,
 "reports": []
-},
-{
-"commit": "808c6ef236",
-"date": "2026-12-16",
-"subject": "Land the determinism fix: the code generator's output no longer depends on identity-hash order (R-1484)",
-"changed": [
-"OverloadSet.java:407-411"
-]
 },
 {
 "commit": "5ef54866ad",
@@ -7156,19 +6073,6 @@
 "batch": "45",
 "rung": "D",
 "folder": "rung-checker-doubles",
-"briefed": false,
-"reports": []
-},
-{
-"commit": "0336ea678e",
-"date": "2026-12-25",
-"subject": "A method call, a field read and an assignment to a field keep the declaration that the checker chose, and one function says in which JVM method a declaration's ",
-"changed": [
-"OverloadSet.java:438-439"
-],
-"batch": "46",
-"rung": "E",
-"folder": "rung-chosen-declaration-kept",
 "briefed": false,
 "reports": []
 },
@@ -9920,21 +8824,6 @@
 "reports": [
 "REPORT.md"
 ]
-}
-],
-"1448": [
-{
-"commit": "124078e484",
-"date": "2026-12-22",
-"subject": "Give the library's maps one member of one key, and read two dotted methods of different lengths by the Subtype Rule on both paths",
-"changed": [
-"Map.fsi:1-50"
-],
-"batch": "42d",
-"rung": "W4",
-"folder": "rung-walk-map-member-two-lengths",
-"briefed": false,
-"reports": []
 }
 ],
 "1451": [

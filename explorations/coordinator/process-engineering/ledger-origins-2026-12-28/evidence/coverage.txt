@@ -1,8 +1,8 @@
 the line as filed, with its commit                                  1457 of 1457, 100 %
 cites a line of code                                                1135 of 1457, 78 %
   the lines themselves found                                        1130 of 1457, 78 %
-  all of them the team's by blame                                    490 of 1457, 34 %
-  all of them the revival's                                          246 of 1457, 17 %
+  all of them the team's by blame                                    505 of 1457, 35 %
+  all of them the revival's                                          255 of 1457, 18 %
 fixed, and the fix took code out                                     780 of 1457, 54 %
   by a commit that closed at most three rows                         240 of 1457, 16 %
 source lines or such a fix                                          1165 of 1457, 80 %

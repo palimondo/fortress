@@ -11,8 +11,8 @@ ones stand on a random sample, with Wilson's interval at 95 %. `all` is both tog
 and the closed ones from R-310 on.
 verdict    a bug, by whose line it is; a missing thing, which is nobody's bug; or aside, a wrong test, tool or text, by its writer
 beside     a commit of ours that worked in the affected method while the row was open, and left the gap: `kept`, knowing it, or `missed`. Missed
-           with the row in its briefing is the worker's, without it the planner's. The candidates are touched.py's, and the judge answers for
-           each; one that he calls `elsewhere` didn't work at the place, and is in no count but its own
+           with the row in its briefing is the worker's, without it the planner's. The candidates are touched.py's and those that a judge added; git
+           says to which rung each belongs. The judge answers for each; one that he calls `elsewhere` didn't work at the place, and is in no count but its own
 age        four quarters by the batch that the row's finder names, else by the landing at which it first stood
 faults     our own, from faults-*.jsonl, climb batches 11 to 46. For most batches they come from the review's list of misses, which can leave some
            out. For climb batches 13, 24 and 35 the skeptics' reports were read as well, and what the list lacked is marked `extra`. The share
@@ -22,7 +22,7 @@ escaped    bugs of ours filed from climb batch 11 on that a check could have sho
            known by then and put off as a row, or `none`
 leftover   rows whose case an earlier repair, closed at most five landings before, left out though one rule governs both
 """
-import collections, glob, json, math, os, re, sys
+import collections, csv, glob, json, math, os, re, subprocess, sys
 here = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, here); sys.dont_write_bytecode = True
 import draw, flow, rounds
 J = sys.argv[1] if len(sys.argv) > 1 else here + '/../judged'
@@ -80,15 +80,28 @@ O['bugs of ours, by age'] = {f'found from batch {name(age.get(c[0], 0))} to {nam
 W = {int(k): v for k, v in json.load(open(here + '/../evidence/worked-beside.json')).items()}
 how = lambda h: lambda n: any(x['how'] == h for x in V[n]['beside'])
 entry = lambda n, c: next((x for x in W.get(n, []) if x['commit'][:7] == c[:7]), {})
+# Which rung a change belongs to, and its day, by git: also for a change that a judge added, and that the script's list lacks.
+git = lambda *a: subprocess.run(['git', '-C', here, *a], capture_output=True, text=True).stdout
+RUNG, LAND = {}, {}
+for x in csv.DictReader(open(here + '/../evidence/rungs.tsv'), delimiter='\t'):
+    for c in x['commit'].split():
+        h, *up = git('log', '-1', '--format=%H %P', c).split()
+        for k in [h] + (git('rev-list', f'{h}^1..{h}').split() if len(up) > 1 else []): RUNG.setdefault(k, (x['batch'], x['rung']))
+def change(c):
+    if c not in LAND: h, _, d = git('log', '-1', '--format=%H %cI', c).strip().partition(' '); LAND[c] = {'date': d[:10], 'rung': RUNG.get(h)}
+    return LAND[c]
+def by(c):
+    x = change(c); return f"climb batch {x['rung'][0]} rung {x['rung'][1]}" if x['rung'] else 'before climb batch 11' if x['date'] < '2026-10-08' else 'no rung'
 times = [(n, x, entry(n, x['commit'])) for n in judged for x in V[n]['beside'] if x['how'] != 'elsewhere']; briefed = lambda x, e: x.get('briefed', e.get('briefed', False))
 O['WORKED BESIDE IT AND LEFT IT: rows'] = {'kept, knowing it': cuts(how('kept')), 'missed': cuts(how('missed')), 'open rows with a candidate, by script': f'{sum(n in W for n in OPEN)} of {len(OPEN)}', 'candidates that did not work at the place': sum(x['how'] == 'elsewhere' for n in judged for x in V[n]['beside'])}
-O['  missed, the times'] = {'in all': sum(x['how'] == 'missed' for _, x, e in times), "the briefing named the row: the worker's": sum(x['how'] == 'missed' and briefed(x, e) for _, x, e in times),
-    "it did not: the planner's": sum(x['how'] == 'missed' and not briefed(x, e) and 'batch' in e for _, x, e in times), 'by no rung of a batch': sum(x['how'] == 'missed' and not briefed(x, e) and 'batch' not in e for _, x, e in times)}
+lost = [(by(x['commit']), briefed(x, e)) for _, x, e in times if x['how'] == 'missed']
+O['  missed, the times'] = {'in all': len(lost), "the briefing named the row: the worker's": sum(b for _, b in lost), "it did not, by a rung since climb batch 11: the planner's": sum(not b and w.startswith('climb') for w, b in lost),
+    'by a repair or another change since then, and no rung': sum(not b and w == 'no rung' for w, b in lost), 'before climb batch 11': sum(not b and w.startswith('before') for w, b in lost)}
 when = lambda d: 'before P-180 (23 November)' if d < '2026-11-24' else 'while the batch records asked for it' if d < '2026-12-23' else 'since 23 December'
-O['  kept and missed, over time'] = {t: tally(x['how'] for _, x, e in times if e and when(e['date']) == t) for t in ('before P-180 (23 November)', 'while the batch records asked for it', 'since 23 December')}
+O['  kept and missed, over time'] = {t: tally(x['how'] for _, x, e in times if when(change(x['commit'])['date']) == t) for t in ('before P-180 (23 November)', 'while the batch records asked for it', 'since 23 December')}
 O['  what was missed: verdicts'] = tally(verdict(V[n]) for n in judged if how('missed')(n))
-O['  MISSED'] = [f"R-{n} ({verdict(V[n])}, {'open' if is_open(n) else 'closed'}): {x['commit'][:10]}, " + (f"climb batch {e['batch']} rung {e['rung']}" if 'batch' in e else 'no rung') + (', briefed' if briefed(x, e) else '') + f": {x['why']}" for n, x, e in times if x['how'] == 'missed']
-O['  KEPT'] = [f"R-{n} ({verdict(V[n])}, {'open' if is_open(n) else 'closed'}): {x['commit'][:10]}, " + (f"climb batch {e['batch']} rung {e['rung']}" if 'batch' in e else 'no rung') + f": {x['why']}" for n, x, e in times if x['how'] == 'kept']
+O['  MISSED'] = [f"R-{n} ({verdict(V[n])}, {'open' if is_open(n) else 'closed'}): {x['commit'][:10]}, " + by(x['commit']) + (', briefed' if briefed(x, e) else '') + f": {x['why']}" for n, x, e in times if x['how'] == 'missed']
+O['  KEPT'] = [f"R-{n} ({verdict(V[n])}, {'open' if is_open(n) else 'closed'}): {x['commit'][:10]}, " + by(x['commit']) + f": {x['why']}" for n, x, e in times if x['how'] == 'kept']
 
 # Our own faults, and the checks.
 B = [b for b in order if b in size]; third = lambda i: B[i * len(B) // 3:(i + 1) * len(B) // 3]
