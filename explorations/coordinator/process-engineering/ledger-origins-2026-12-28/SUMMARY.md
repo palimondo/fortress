@@ -104,6 +104,22 @@ Eleven rungs were followed, the source of half of those that were judged.
 - **The row is the end.** More often still there is no ground, only the row. Nothing in it says when it is due, and nobody goes over the rows when the aim changes.
 - **My wording stands between your words and the plan.** Fable holds a plan against your decisions as I wrote them down. Every later check holds the work against the plan.
 
+## Where the gaps lie, and whose they are
+
+Of the 617 open rows:
+
+- **The interpreter has 161:** 64 bugs of ours, 89 of the team's.
+- **The compiled path has 250:** 94 of ours, 121 of the team's, 35 missing things. Its checker alone has 142, with 69 of ours.
+- **The front end that both share has 68:** 11 of ours, 47 of the team's.
+- **The library has 61:** 8 of ours, 34 of the team's, 17 missing things.
+- The rest: 34 in the compiler's old library, which goes, 36 in tests and tools, 7 in the specification.
+
+**Three of four open bugs of ours are in the checker and the interpreter.** Counting the closed ones too, we made about 16 for each 1,000 lines that we wrote in the checker, 11 in the interpreter and 6 in the code generator.
+
+**Where do the two paths answer differently?** In 230 rows. In 141 of them the compiled path has the fault, in 80 the interpreter, and on each side about half is ours. In 148 rows both are wrong alike, mostly by the team's hand. In 162 the row tells of one path, and nobody wrote down what the other does. In six rows two of the team's own sources contradict each other.
+
+**What it means for the clean-up:** the checker first. It has the most bugs of ours, and the interpreter is to run it too. Some 60 of the interpreter's rows are about its own checks before a run, and may answer themselves then. ([by-part](evidence/by-part.md))
+
 ## What the debt costs from now on
 
 - **364 of the 617 open rows are debt:** 197 bugs of the team's, 90 of ours, 57 missing things, 20 wrong tests, tools or texts. 169 of them stand, by their number, in no plan and in no question to you.

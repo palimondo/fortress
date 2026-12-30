@@ -39,6 +39,10 @@ Of the text that is new each time:
 - **Copied into a script, 58,000:** the sections of the last batch's record. The worker gets the copy.
 - **Typed by me at the launch, and in no file:** the briefs named above, 3,000 to 4,000 characters each.
 
+And rebuilt for each batch:
+- **The reading list of each rung,** the numbers of the facts, decisions and gaps that its worker reads first. It stands in a file of its own. In climb batches 27 to 42 it stood in the record too, with a reason for each entry. The trim for batch 43 took it out there, and I didn't tell him (`evidence/where-the-reading-list-stands.md`).
+- **The two programs that put the prompts together and check them.** There are 43 copies of each since September, each made from an earlier batch's.
+
 **Who sees a change?** For the skills there is a page. The landing's briefs may change only at the curator's yes. For the batch's roles there was one page, on 23 December. Since then 32 commits have changed them, and no page shows it. What I type by hand, nobody sees but the worker.
 
 ## Why it kept coming back
@@ -102,7 +106,7 @@ The comparison comes first, because the steps after it are again a great rewrite
 1. **The comparison becomes a step before the launch.** The batch's checker can already write out every message with its files. *Risk:* the list gets long, and nobody reads it.
 2. **Both sentences go,** and the rule of the layers takes their place, once, in the skill. *Risk:* a worker does more than its rung. I found no case of that. What "the whole of what is asked" was made for is another fault: skeptics read the batch's whole record, 7,000 to 15,000 tokens each. A file for each section ends that without any such sentence.
 3. **The 70 paragraphs are sorted:** first the 17 into the skill, then the 30 out. *Risk:* an old fault comes back, since each paragraph once answered one. In climb batch 24 two skeptics wrote into one file. In 44b nobody ran 32 programs that a change touched, and the repair cost three and a half hours. So each old sentence is listed with its fault and its new place, and a second reader goes through the list.
-4. **What is typed gets a file:** the planner's brief, both reviews, the landing's four stages, and a file for each rung's section. *Risk:* other tools read the sections from the script, such as the one behind the revival page. They have to change with it.
+4. **What is typed gets a file:** the planner's brief, both reviews, the landing's four stages, and a file for each rung's section. The reading list stands beside the section, with its reasons, and the two programs become one each for all batches. *Risk:* other tools read the sections from the script, such as the one behind the revival page. They have to change with it.
 5. **A trial of the terse brief in the next batch.** Two ordinary rungs get a short section: the goal, the reason, what is decided, pointers. Two others get one as planners write it today, with the causes, the repairs and the places. Everything else is the same for all four, and we count what each skeptic finds. A complex rung keeps its worked-out design in any case, as the curator decided. *Risk:* four rungs show only a large difference.
 6. **Then the record landing and the clarity workflow,** in the same way.
 
