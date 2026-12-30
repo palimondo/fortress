@@ -141,10 +141,12 @@
 "compile ladder climb, its baseline, workflow and rungs",
 "cost analysis of batch 3 and its refusals",
 "cost estimate of batch 41",
+"cost of mending the gap ledger's open rows",
 "decisions made without the curator in batch 44",
 "design documents before batches",
 "forks of batch 40 landed at default",
 "go for climb batch 39",
+"how the clean-up order was turned around and lost",
 "integer-semantics rung and its rows",
 "interpreter defects and their own batch",
 "item 636 review, probe and follow-ups",
@@ -204,7 +206,8 @@
 "what goes into batch 41 and how its plan is reviewed",
 "what goes into batch 42",
 "what goes into batch 43 and when it runs",
-"what goes into batch 46"
+"what goes into batch 46",
+"what the planner knows and hands to a batch, against the intended planning"
 ],
 "Budget, sessions and backup": [
 "backup branches and merging them",
@@ -1607,6 +1610,7 @@
 "when process engineering pays off",
 "where test cases live and how test files are named",
 "whether tests compare output or assert values",
+"whether the process is too loose",
 "why the probe session's pieces had so many faults",
 "worker questions on library precedent, ledger and recorded decisions",
 "workers running whole test suites",
