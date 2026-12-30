@@ -2823,3 +2823,4 @@ The coordinator's correction after `d9a6427cb1`, with a run of each program on t
 ## The parts of a divided row, 2026-12-30
 
 - `records.md`, "Writing to the record": the reproducer is run before a row enters the ledger, by `split` as by `add`; it held only for a draft row before. The coordinator. The case: R-1176 (`057219b7f6`) and R-1179 (`e0864b6fac`), split off on 2 December, repaired before by `7ae58b5efe` (30 November) and `a26e74f5c8` (9 November). A part whose gap is gone gets no line: the skill writer, from `ledger.py`, `cmd_split` and `write_split`.
+- The same places, after the cold read: a run of the same code is enough; the program of a part stays, whatever it shows; with one gap left, `rewrite`; a text that cites the row for a gap that is gone is corrected. The coordinator. That it is corrected after the split: the skill writer, since `split` refuses a repoint file that does not match the citations that it finds (`cmd_split`).
