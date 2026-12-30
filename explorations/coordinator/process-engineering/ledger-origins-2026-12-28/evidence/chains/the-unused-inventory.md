@@ -1,4 +1,4 @@
-<!-- Why the planning of the climb batches didn't use the gap ledger, followed question by question for the new form of the ledger study's report, 30 December 2026. The ledger was the source of one batch, 37, after six workers had sorted its 569 open rows by hand. All later batches took what the batch before had just found: the rows repaired in climb batches 42 to 46 were two days old at the median. No manual named the ledger as a source; the coordinator's own briefs did, and stopped with climb batch 42. The ledger can say if a gap is known, and not which one comes next. "Cleaning up" meant one place for each decision, not fewer bugs, until 29 December. Four looks passed the sentence that a rung fixes no row beyond its section's, since each compared the work with the record and none the record with the curator's words. -->
+<!-- Why the planning of the climb batches didn't use the gap ledger, followed question by question for the new form of the ledger study's report, 30 December 2026. The ledger was the source of one batch, 37, after six workers had sorted its 569 open rows by hand. All later batches took what the batch before had just found: the rows repaired in climb batches 42 to 46 were two days old at the median. No manual named the ledger as a source; the coordinator's own briefs did, and stopped with climb batch 42. The ledger can say if a gap is known, and not which one comes next. "Cleaning up" meant one place for each decision, not fewer bugs, until 29 December. Four looks passed the sentence that a rung fixes no row beyond its section's: three compared the work with the record, and the Fable review held the record against the order as the coordinator had written it down, with a way out. -->
 
 # The inventory that the planning didn't use
 
@@ -77,7 +77,9 @@ First, it wasn't simply the opposite. The planners of 39 to 41 did carry out the
 - **The review after each landing** scored it "held" for 37 to 41: did the rungs keep to the record? They did.
 - **The rungs' lists of rows that stay** had no reader. I found no mention of one in the reviews of 39 to 43.
 
-Each look compared the work with the record. Nobody compared the record with his words, and nobody had that task.
+So three of the four looks compared the work with the record. The Fable review did hold the record against his decisions: its brief for 37 asks "does any default reverse or bend a decision of the curator's?". But it held it against the order as I had proposed it to him (`d78c1bc2`) and written it down (`f0a9679df2`), with "or says in its report why a row stays", and by that half the ban passed.
+
+Two more things, found when the report was checked. The same evening the review of climb batch 36's second run asked in writing, for him, if that run may leave the open rows of its files (`climb-batch-36-review.md`, "The question", `557de08c7d`). I found no message in which I passed it on. And for climb batch 43, whose plan dropped the list, I found no such review: there is no file of one, and no Fable agent started between 20:00 UTC on 22 December and 05:00 on the 23rd.
 
 **Why the next question:** from 18 December on there was no path to hurry along any more. Why didn't the clean-up itself lead to the ledger?
 

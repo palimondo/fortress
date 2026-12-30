@@ -98,13 +98,13 @@ Source: `explorations/reviews/batch-12-review.md` to `batch-42c-review.md`, by t
 - **Mostly the run.** From climb batch 26 to 41 they list 265 process findings. By their titles about nine are on a known gap that was left. The others are on waits, estimates, tools, the gate, his list and the record.
 - **For a left gap, whether it has a home.** "Six new rows without a home" was a finding. A row with a line in PLAN was none.
 - **A kind of its own, "filed".** Until the end of September the reviews counted "sibling sites left" as misses. Later the leftovers stand under kinds such as "a defect of the tree found and filed, not the batch's" and "a remaining form or a departure of the rung's design, filed" (climb batch 36). A miss had become a kind of good order.
-- **Rows closed against rows opened** stands among the measures from climb batch 35 to 42d, without a verdict. The first who asked what it means was the curator, on 22 December: "had this even tendency to converge down to 0?"
+- **Rows closed against rows opened** stands among the measures from climb batch 35 to 46, without a verdict. The first who asked what it means was the curator, on 22 December: "had this even tendency to converge down to 0?"
 
 No review sets what was found and mended beside what was found and filed. So the numbers looked well: the checks found the faults, and each had its row.
 
 Source: the reviews' "Misses, by kind" and "The practice's measures"; `48d18d5b-455e`. The nine are one reader's count by title.
 
-*Why no next:* here the sources stop. Why a row counted as "dealt with" goes back to 19 September, when I proposed that a defect may wait in a row and the curator said yes. For the climb that was the agreed way. No text took it back when the climb ended (`../the-big-picture.md`).
+*Why no next:* here the sources stop. Why a row counted as "dealt with" goes back to 19 September. In a question about tests I took it for granted, in half a sentence, that a defect may be deferred to a row, and the curator said yes to the question (`653cbf40`, `73c26132`). For the climb that became the way we worked. No text took it back when the climb ended (`../the-big-picture.md`).
 
 ## What this chain can't say
 

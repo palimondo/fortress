@@ -42,7 +42,7 @@ The first group is about one decision, which declaration a call runs, taken by t
 
 **A measured gain: hardly. Here the trigger does not hold.**
 - The programs that measure pass. The two `CC64` stress programs pass every assert on both paths (F-511), and microGPT's three programs pass their checks compiled, 40, 40 and 14 (F-491). By a search of the open rows for their names, two touch what C4 does, and it goes round both today: R-1346, met by its arrays before they had sizes, and R-1369 (*read*).
-- What does make their times uncertain is no row: they drift by up to 17 % from a cause that nobody has found (F-526).
+- What does make their times uncertain is no row: two runs of the same code lay 17 % apart in their median, and other measures up to 39 %, from a cause that nobody has found (F-526).
 
 **A test: yes, in three ways.**
 - **A form that nobody tests can change unseen.** Of the 22 rows of the wrong choice, 8 have no test in a suite (R-400, R-480, R-694, R-1390, R-1510, R-1622, R-1810, R-1853), and 7 of the 9 on writes have none (*counted*). The rung table verifies by "tests; suites".

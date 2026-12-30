@@ -10,7 +10,7 @@ The ground: the eleven rungs that the study names, with 52 of the 102 judged bug
 
 ## 1. Who decided which programs were tried?
 
-**All three did, and none of them had a list.** The eleven rungs landed 161 new or renamed test programs. The prompt names 50 of them. The worker or the skeptic added the others.
+**All three did, and hardly any of them had a list.** Only 39b/N and 39b/W had one, the audit's table of the numerals' places (section 7). The eleven rungs landed 161 new or renamed test programs. The prompt names 50 of them. The worker or the skeptic added the others.
 
 - **The planner** names the programs of the ledger rows, of the probe or the prototype. Rung 29/C: "`LiteralDefaultCompiled.fss` with its `.test`, from the prototype", then twelve cases one by one.
 - **The worker** gets no word on which forms to try. The skill's `tests-writing.md` of 9 October, 9 and 18 November and 9 December says how a test is written, and not which cases a rule needs.
