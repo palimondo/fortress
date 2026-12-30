@@ -1,8 +1,8 @@
-<!-- Where the reading list of a rung stands (the briefing: the keys of facts, decisions, ledger rows and sections that a command prints for its worker, each with its reason), for every batch run from 27 September to climb batch 46: since 28 September in a file that is still in the tree for every batch, compile-ladder/plan-N/manifest/listsN.py; in the batch's record as well in climb batches 7R, 7C, 6.5, N and 27 to 42; only in the batch script, and so only in git, for 6b and the first run of 7. When and why it entered and left the record, what the curator said, and how to find an old one. By a clone of the coordinator, 30 December 2026; the count is reading-list-places.py, its output reading-list-places.txt. -->
+<!-- Where the reading list of a rung stands (the briefing: the keys of facts, decisions, ledger rows and sections that a command prints for its worker, each with its reason), for every batch run from 27 September to climb batch 46: for climb batch 6.5 and every one since 7b in a file of its own that is still in the tree, compile-ladder/plan-N/manifest/listsN.py; in the batch's record in 7R, 7C, 6.5, N and 27 to 42; only in the batch script, and so only in git, for 6b and the first run of 7. When and why it entered and left the record, what the curator said, and how to find an old one. By a clone of the coordinator, 30 December 2026; the count is reading-list-places.py, its output reading-list-places.txt. -->
 
 # Where does a rung's reading list stand?
 
-The coordinator told the curator on 30 December: "It stands in the batch script, where each launch fills it in and the next one overwrites it. So you'd only find an old one in git." That is wrong. The script holds only a copy. Since climb batch 6.5 each list has a file of its own, and all of them are in the tree today.
+The coordinator told the curator on 30 December: "It stands in the batch script, where each launch fills it in and the next one overwrites it. So you'd only find an old one in git." That is wrong. The script holds only a copy. Climb batch 6.5 and every one since 7b have a file of their own for the list, and all of them are in the tree today.
 
 ## By batch
 
@@ -20,7 +20,7 @@ Wherever a list file exists, it holds all the keys that the workers got (100 % i
 ## When it left the record, and why
 
 - **In on 6 November,** with climb batch 27 (`3240bf5a4e`), by its Opus planner. The coordinator's brief said that a rung's section is the worker's brief, "its mission briefing from the territory map" among its parts. It didn't ask for the list of keys.
-- **Out on 23 December,** with climb batch 43 (`b81a4e33d7`), by its Opus planner. The coordinator's brief asked for a record "much shorter where the manual allows". The new list file says: "a rung's section holds the design, and a key is here only where the worker must read more than the section says." Later planners copied the form of 43.
+- **Out on 23 December,** with climb batch 43 (`b81a4e33d7`), by its Opus planner. The coordinator's brief asked for a record "much shorter where the manual allows". The new list file says: "a rung's section holds the design, and a key is here only where the worker must read more than the section says." The records of 44 to 46 have kept that form; that their planners copied it is inferred.
 - The manual, `climb-batch-workflow.md`, asks for the list and for the program that checks it. It never said that the list has to stand in the record.
 
 ## What the curator said
