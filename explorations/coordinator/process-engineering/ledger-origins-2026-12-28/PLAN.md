@@ -22,14 +22,14 @@ They took no judge, so they are a first signal. All of them count rows, and one 
 **We mend about one in ten of the rows that lie where we work** (`evidence/factors.txt`). By the curator's decision P-180, each rung also fixes the open rows that cite the files that it edits, if they need no decision. A batch meets some 100 to 210 such rows. Of all these, batch by batch, it closed:
 - 6 % before that decision (197 of 3,316, climb batches 11 to 36);
 - 8 % while each batch record asked for it (224 of 2,665, climb batches 36b to 42d);
-- 10 % since the role files of 23 December, which left the order out until the 28th (109 of 1,041, climb batches 43 to 46).
+- 10 % since climb batch 43's record of 23 December dropped the order (109 of 1,041, climb batches 43 to 46).
 
 A row can cite a file for another method of it, and some of these rows need a decision or a design, so nobody could close them all. The study finds out how many (section 4, 6). And of the rows that probes, reviews and others opened, half were still open three landings later (195 of 379). Of those that the rungs' own workers, skeptics and gates opened, two thirds were (407 of 625).
 
 **We often work in the very method of a known gap and leave the gap** (`tools/touched.py`, `evidence/worked-beside.json`). A script follows the method around each place that a row names through every later commit. Of the 625 open rows, 195 had at least one change of ours in that method since they were filed. Rungs made 387 of these changes. The briefing or the section of the rung named the row in 43 of them. The briefing or a report named it
 - in 37 of 108 before the decision P-180 of 23 November;
 - in 96 of 128 while each batch record asked for it;
-- in 19 of 151 since the role files of 23 December left the order out.
+- in 19 of 151 since climb batch 43's record of 23 December dropped the order (`evidence/after-batch-42.md`).
 
 Not each of these changes had to do with the gap. The judges read them one by one (section 2).
 

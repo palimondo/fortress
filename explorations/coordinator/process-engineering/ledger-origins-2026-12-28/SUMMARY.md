@@ -26,7 +26,7 @@
 
 - **What got through:** at 332 of the 625 open rows at least one change of ours met the gap and left it. For 198 of them a change worked in the very method. For the other 134 a judge found only a rung whose section or report takes the row up, or just lists it, and leaves it. In 196 cases, 182 of them at open rows, nobody in the change dealt with the row at all, by the judges' reading. The rung's briefing had named the row in one of the 196.
 - **An example:** a call with four arguments to a generic function of three compiles, and the fourth is dropped without a word (R-691, ours). I ran it today: `g(a, a, a, a)` still answers as `g(a, a, a)`. Five rungs have reworked that very method since the row was filed, in climb batches 29, 40b, 42b, 43 and 45. None of them says a word about the row.
-- **The rule stood already, with a way out.** P-180 says that each rung fixes the open rows that cite the files that it edits and need no decision, "or says in its report why a row stays". It doesn't say which reasons count. The records of climb batches 37 to 42 then said that a rung "fixes no row beyond its section's", and the one of 43 forbade it outright. From 23 to 28 December the role files left the rule out. Since climb batch 36b a row was left 392 times with a reason, and in some 214 of these, counted by their words, the reason is the rung's own section.
+- **The rule stood already, with a way out.** P-180 says that each rung fixes the open rows that cite the files that it edits and need no decision, "or says in its report why a row stays". It doesn't say which reasons count. The records of climb batches 37 to 42 then said that a rung "fixes no row beyond its section's", and the one of 43 forbade it outright. No role file held the rule until 28 December. Since climb batch 36b a row was left 392 times with a reason, and in some 214 of these, counted by their words, the reason is the rung's own section.
 - **The constraint:** the planner hands each rung the open rows of the methods that it will change, found by a script. Each one is mended, or waits for a decision, a design or a rung that is named. "Not in my section" is no reason. A row that a third rung meets is planned at once. That holds for 70 open rows today.
 - **What it would have stopped: 184 open rows.** 101 are bugs of the team's, 58 of ours, 16 missing things, 9 wrong tests, tools or texts. So it mends mostly what the team left. Of our 58, the other two constraints reach all but 5.
 - **What stands today:** since the evening of 28 December the role files ask for these repairs again. No batch has run by them yet. They still accept any reason for a row that stays. And a rung that brings a finished patch is told that these rows are not its own.
@@ -113,7 +113,7 @@ Twice the change mended the gap, and nobody noticed: R-377 and R-1509.
 
 - in 37 % in climb batches 11 to 36, before P-180;
 - in 11 % in 36b to 42d, while the records asked each rung to list the rows;
-- in 50 % in 43 to 46, after the role files had left that out.
+- in 50 % in 43 to 46, after climb batch 43's record had dropped that order. No role file had ever held it (`evidence/after-batch-42.md`).
 
 The list alone mended little. While it was asked for, the batches closed 8 % of the open rows that cite their files. Before, it was 6 %, and since then 10 %. The rows were named, and still left. So "missed" shows if somebody named the row, and not if anybody mended it.
 

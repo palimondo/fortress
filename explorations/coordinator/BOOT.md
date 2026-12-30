@@ -28,7 +28,7 @@ The study's folder: `process-engineering/ledger-origins-2026-12-28/` (PLAN.md, t
 3. The rows that a judge saw gone on `main` go to `ledger.py close`, each with its run.
 4. Review-queue item 726, what ends phase 6, gets its numbers from it. He decides, not before he has seen them.
 
-What is known so far, none of it final: of the 80 pilot rows 48 are bugs of the team's, 19 of ours, 10 missing, 3 texts or tools. 209 of the 625 open rows had a change of ours in their method since they were filed. A briefing or a report named the row in 30 % of such changes before his order P-180, in 73 % while each batch record asked for it, and in 11 % since my rewrite of the role files on 23 December left the order out (he was told).
+What is known so far, none of it final: of the 80 pilot rows 48 are bugs of the team's, 19 of ours, 10 missing, 3 texts or tools. 209 of the 625 open rows had a change of ours in their method since they were filed. A briefing or a report named the row in 30 % of such changes before his order P-180, in 73 % while each batch record asked for it, and in 11 % since climb batch 43's record of 23 December dropped the order (he was told on 30 December that it was not the role files' rewrite).
 
 ## 2. What waits for him
 
