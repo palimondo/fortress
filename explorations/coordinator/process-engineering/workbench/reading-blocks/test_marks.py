@@ -433,6 +433,9 @@ def lists():
     assert stores(A, 'hand', 'hand') is True and line(39)['points'][0]['to'] == ['?, open the hedge batch'] and A.check('hand') == [], line(39)
     M = Q.Marks('annotations-hand')
     assert M.sought(M.points[i(39, 1)], 'zymurgy, open the hedge batch') is None and M.sought(M.points[i(39, 1)], ', open the hedge batch')
+    # so does a word of a name that the reader gives; a name of which nothing is left falls away
+    K.keep('names-hand', [dict(id=ident(24), at=[0, 34], name='zymurgy lamp rule'), dict(id=ident(24), at=[53, 71], name='zymurgy')], 'by hand', 'conversation')
+    assert stores(A, 'hand', 'hand') is True and line(24)['names'] == [['lamp rule', 0, 34]] and A.check('hand') == [], line(24)
     keep([p for p in without if p['id'] not in (i(9, 4), i(22, 1))])
     assert stores(A, 'hand', 'hand') == '%s -> %s leads to no point' % (i(23, 1), i(22, 1)) and A.check('hand') == []                # and nothing is written
     print('the lists are well')

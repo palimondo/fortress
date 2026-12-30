@@ -183,8 +183,9 @@ def spoken():
 
 
 def seekable(text):
-    """Words to search for, without those that the talk doesn't have. A reader may search with words of its own (instruction.py, "passage"),
-    and a search finds only a text that holds them all, so one such word would hide what the others lead to."""
+    """Words to search for, or a name that was explained, without the words that the talk doesn't have. A reader may search with words of its
+    own (instruction.py, "passage"), and it words the name itself. A search finds only a text that holds them all, so one such word would hide
+    what the others lead to."""
     for w, a, b in reversed(B.words_of(text)):
         if w not in spoken():
             text = text[:a] + text[b:]
@@ -212,7 +213,9 @@ def pack(points, episodes, names, read, gone=None, drop=()):
     for i, p in points.items():
         by[B.bare(i)].append(p)
     for n in names:
-        said[n['id']].append([n['name'], *n['at']])
+        name = seekable(n['name'])      # it is looked up as words are searched for; the range has the coordinator's own words for the thing
+        if B.words_of(name):
+            said[n['id']].append([name, *n['at']])
     for i in sorted({*by, *said, *read}, key=lambda i: when.get(i, ('', i))):
         line, mine = dict(id=i), sorted(by.get(i, ()), key=lambda p: (p['at'], number(p['id'])))
         fields = [{k: (p[k][1] if k == 'topic' else p[k]) for k in SHARED if k not in drop and p.get(k)} for p in mine]
