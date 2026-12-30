@@ -29,7 +29,7 @@ The 11 % is the share over 36b to 42d.
 - 42 to 42d: 42 rungs left a row 152 times, 21 of them missed. 43 to 46: 41 rungs, 155 times, 77 missed. So the total for each rung is the same, 3.6 and 3.8. What moved is the split between "left with a reason" and "nobody named it".
 - The reasons were often thin. In 65 of the 131 kept times of batch 42 the reason is, by a word search, the rung's own section.
 - Mending didn't get worse: 42 to 42d closed 36 of 899 open rows that cite their files (4 %), 43 to 46 closed 109 of 1,041 (10 %).
-- The loss is still real: a row that nobody names can't be weighed by the skeptic, the review or him. The judges found five rungs in 43 to 46 that rewrote the very line or method of a row without a word on it, for example R-507, R-691 and R-1315.
+- The loss is still real: a row that nobody names can't be weighed by the skeptic, the review or him. By the judges' reasons, climb batches 43 (N: R-807, R-1558), 44b (B: R-1148, R-1232), 45 (N: R-446; T: R-1315) and 46 (A: R-1764; C: R-1369) rewrote the very lines or the place of a gap without a word on it. At R-507 and R-691 a rung changed the method around the gap, and not necessarily that line.
 
 **Wrong in the report:** "after the role files had left that out", and in PLAN, BOOT and what he was told ("my rewrite of the role files on 23 December left the order out"). It should say: the order stood only in the batch records, and batch 43's record dropped it.
 
