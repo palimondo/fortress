@@ -1,0 +1,92 @@
+1. ROWS THROUGH THE PERIODS (main until 2026-12-30T03:30:00Z)
+A  setting aside allowed, 11 to 29: open 301 -> 420; {'opened': 342, 'mended': 198, 'closed otherwise': 35, 'opened again': 10}; 94 rungs, 2.1 mended a rung
+      the mended ones were opened in {'A': 120, 'before': 78}; median age 5.7 days, over 30 days 27
+B  the path first, 29b to 34b: open 420 -> 465; {'opened': 129, 'mended': 84}; 37 rungs, 2.3 mended a rung
+      the mended ones were opened in {'B': 33, 'A': 29, 'before': 22}; median age 6.2 days, over 30 days 26
+C  clean up as we go, 35 to 38c: open 465 -> 514; {'opened': 193, 'mended': 143, 'closed otherwise': 1}; 35 rungs, 4.1 mended a rung
+      the mended ones were opened in {'C': 56, 'A': 31, 'B': 29, 'before': 27}; median age 14.0 days, over 30 days 43
+D  back to the path, 39 to 41: open 514 -> 511; {'mended': 161, 'opened': 160, 'closed otherwise': 2}; 32 rungs, 5.0 mended a rung
+      the mended ones were opened in {'D': 85, 'C': 23, 'A': 20, 'B': 17, 'before': 16}; median age 1.6 days, over 30 days 36
+E  no batch, 12 to 18 December: open 511 -> 549; {'opened': 42, 'mended': 4}
+      the mended ones were opened in {'E': 4}; median age 1.0 days, over 30 days 0
+F  the consolidation, 42 to 42d: open 549 -> 609; {'opened': 141, 'mended': 81}; 42 rungs, 1.9 mended a rung
+      the mended ones were opened in {'F': 46, 'E': 20, 'D': 5, 'before': 3, 'C': 3, 'A': 2, 'B': 2}; median age 2.0 days, over 30 days 7
+G  the consolidation, 43 to 46: open 609 -> 618; {'opened': 176, 'mended': 167}; 41 rungs, 4.1 mended a rung
+      the mended ones were opened in {'G': 60, 'F': 50, 'C': 13, 'A': 13, 'B': 9, 'D': 8, 'before': 8, 'E': 6}; median age 2.1 days, over 30 days 31
+since: open 618 -> 617; {'mended': 8, 'opened': 7}
+      the mended ones were opened in {'E': 2, 'before': 2, 'C': 2, 'D': 1, 'A': 1}; median age 27.5 days, over 30 days 3
+of the rows that were open at a cut, still open at the later ones:
+      A  setting aside allowed, 11 to 29: 420; B 369, C 311, D 277, E 277, F 272, G 252, now 249
+      B  the path first, 29b to 34b: 465; C 378, D 328, E 328, F 321, G 292, now 289
+      C  clean up as we go, 35 to 38c: 514; D 441, E 441, F 431, G 389, now 384
+      D  back to the path, 39 to 41: 511; E 511, F 496, G 445, now 439
+
+2. OF WHAT SORT THE OPENED ROWS ARE: open today, and all by estimate (its range)
+before climb batch 11: 368 rows, 45 of the closed ones judged, by a split 0, found {'by the rungs': 264, 'otherwise': 83, 'by probes and reviews': 21}
+      bugs of ours 17, 58 (39 to 87); known at their landing 17, 49 (33 to 76); seen later 0, 9 (3 to 31); bugs of the team's 93, 249 (219 to 270); missing 44, 44 (44 to 60); tests, tools, texts 8, 17 (11 to 39)
+A  setting aside allowed, 11 to 29: 310 rows, 42 of the closed ones judged, by a split 0, found {'by the rungs': 210, 'by probes and reviews': 79, 'otherwise': 21}
+      bugs of ours 31, 82 (60 to 114); known at their landing 21, 47 (32 to 75); seen later 10, 31 (18 to 58); bugs of the team's 52, 196 (163 to 223); missing 8, 23 (13 to 49); tests, tools, texts 3, 8 (4 to 30)
+B  the path first, 29b to 34b: 130 rows, 19 of the closed ones judged, by a split 0, found {'by the rungs': 104, 'otherwise': 14, 'by probes and reviews': 12}
+      bugs of ours 12, 36 (23 to 56); known at their landing 8, 13 (9 to 30); seen later 4, 18 (9 to 38); bugs of the team's 24, 81 (61 to 97); missing 3, 12 (6 to 31); tests, tools, texts 1, 1 (1 to 16)
+C  clean up as we go, 35 to 38c: 191 rows, 23 of the closed ones judged, by a split 48, found {'by the rungs': 124, 'by probes and reviews': 44, 'otherwise': 23}
+      bugs of ours 21, 62 (45 to 81); known at their landing 13, 42 (28 to 61); seen later 8, 20 (12 to 39); bugs of the team's 44, 89 (72 to 108); missing 21, 29 (23 to 46); tests, tools, texts 10, 10 (10 to 24)
+D  back to the path, 39 to 41: 154 rows, 29 of the closed ones judged, by a split 0, found {'by the rungs': 92, 'by probes and reviews': 54, 'otherwise': 8}
+      bugs of ours 29, 70 (54 to 87); known at their landing 8, 15 (10 to 30); seen later 21, 55 (41 to 73); bugs of the team's 24, 68 (52 to 85); missing 1, 1 (1 to 12); tests, tools, texts 2, 16 (7 to 32)
+E  no batch, 12 to 18 December: 42 rows, 4 of the closed ones judged, by a split 0, found {'by probes and reviews': 21, 'otherwise': 18, 'by the rungs': 3}
+      bugs of ours 5, 12 (6 to 26); known at their landing 0, 0 (0 to 15); seen later 5, 12 (6 to 26); bugs of the team's 6, 28 (15 to 35); missing 1, 1 (1 to 16); tests, tools, texts 0, 0 (0 to 15)
+F  the consolidation, 42 to 42d: 140 rows, 25 of the closed ones judged, by a split 0, found {'by the rungs': 86, 'by probes and reviews': 37, 'otherwise': 17}
+      bugs of ours 19, 54 (38 to 72); known at their landing 5, 9 (6 to 24); seen later 12, 43 (29 to 62); bugs of the team's 21, 75 (57 to 91); missing 3, 11 (5 to 27); tests, tools, texts 1, 1 (1 to 14)
+G  the consolidation, 43 to 46: 188 rows, 13 of the closed ones judged, by a split 0, found {'by the rungs': 136, 'by probes and reviews': 37, 'otherwise': 15}
+      bugs of ours 43, 60 (49 to 79); known at their landing 6, 6 (6 to 22); seen later 35, 52 (41 to 71); bugs of the team's 66, 121 (102 to 132); missing 7, 7 (7 to 23); tests, tools, texts 0, 0 (0 to 16)
+
+3. OUR OWN HOLES, by the period in which the line was written: open today, and all by estimate
+before climb batch 11: known at the landing 17, 53; seen later 23, 55
+A  setting aside allowed, 11 to 29: known at the landing 24, 56; seen later 35, 98; known ones for 100 rungs: 59, of those open today 26
+B  the path first, 29b to 34b: known at the landing 9, 14; seen later 19, 37; known ones for 100 rungs: 37, of those open today 24
+C  clean up as we go, 35 to 38c: known at the landing 9, 27; seen later 6, 20; known ones for 100 rungs: 77, of those open today 26
+D  back to the path, 39 to 41: known at the landing 8, 17; seen later 9, 18; known ones for 100 rungs: 53, of those open today 25
+F  the consolidation, 42 to 42d: known at the landing 5, 10; seen later 5, 23; known ones for 100 rungs: 23, of those open today 12
+G  the consolidation, 43 to 46: known at the landing 7, 7; seen later 1, 1; known ones for 100 rungs: 17, of those open today 17
+bugs of ours opened in E to G: 80 judged, of which written before microGPT compiled 58
+
+4. WORKED BESIDE AND LEFT, in times: open rows, and the closed ones by estimate. The rung's own section as the reason is found by words
+before climb batch 11: set aside with a reason 28 + 45; the rung's section as the reason 9 + 5; overlooked 13 + 9
+A  setting aside allowed, 11 to 29: set aside with a reason 62 + 54; the rung's section as the reason 17 + 9; overlooked 32 + 18
+B  the path first, 29b to 34b: set aside with a reason 29 + 36; the rung's section as the reason 8 + 5; overlooked 15 + 27
+C  clean up as we go, 35 to 38c: set aside with a reason 64 + 27; the rung's section as the reason 45 + 9; overlooked 13 + 5
+D  back to the path, 39 to 41: set aside with a reason 114 + 14; the rung's section as the reason 71 + 14; overlooked 12 + 0
+E  no batch, 12 to 18 December: set aside with a reason 0 + 0; the rung's section as the reason 0 + 0; overlooked 0 + 0
+F  the consolidation, 42 to 42d: set aside with a reason 118 + 59; the rung's section as the reason 59 + 27; overlooked 21 + 0
+G  the consolidation, 43 to 46: set aside with a reason 75 + 14; the rung's section as the reason 29 + 0; overlooked 76 + 5
+
+5. THE OPEN ROWS AND THE PLAN
+before climb batch 11: 301 open; PLAN names 111, the review queue 34, neither 178
+A  setting aside allowed, 11 to 29: 420 open; PLAN names 182, the review queue 98, neither 199
+B  the path first, 29b to 34b: 465 open; PLAN names 243, the review queue 176, neither 181
+C  clean up as we go, 35 to 38c: 514 open; PLAN names 254, the review queue 156, neither 202
+D  back to the path, 39 to 41: 511 open; PLAN names 271, the review queue 125, neither 186
+E  no batch, 12 to 18 December: 549 open; PLAN names 280, the review queue 129, neither 216
+F  the consolidation, 42 to 42d: 609 open; PLAN names 366, the review queue 144, neither 190
+G  the consolidation, 43 to 46: 618 open; PLAN names 397, the review queue 29, neither 216
+now: 617 open; PLAN names 397, the review queue 29, neither 215
+climb batch 42's content, as PLAN held it on 18 December, by its headings: open rows named, of them mended by the end of F, of G, open now
+      The seventeen rungs of the record (`coordinator/CLIMB-BATCH-42.md`, section 4): 20, 20, 20, 0
+      Rungs to add, from the probes finished or finishing before the launch: 4, 3, 3, 1
+      The dispatch suite's later rungs, and the collision review's leftovers: 9, 1, 4, 5
+      From PLAN's lists of rows, each row its own home: 65, 1, 14, 51
+      Left out of batch 42, each with its reason: 16, 0, 2, 14
+
+6. DEBT
+waits for nothing: 524, filed before microGPT compiled 364, after 160
+waits for a design: 23, filed before microGPT compiled 16, after 7
+waits for a decision: 34, filed before microGPT compiled 27, after 7
+goes with the compiler's prelude: 36, filed before microGPT compiled 35, after 1
+DEBT, from before: 364: {'bug of theirs': 197, 'bug of ours': 90, 'missing': 57, 'aside of theirs': 15, 'aside of ours': 5}
+      on PLAN or in the queue 195, of them under "Off the path, parked" 48; named nowhere 169: {'bug of theirs': 94, 'missing': 38, 'bug of ours': 22, 'aside of theirs': 12, 'aside of ours': 3}
+      a rung of 42 to 46 worked beside it and left it 124; by area {'walk': 118, 'checker': 86, 'library': 47, 'codegen': 42, 'parser': 31, 'tools': 12, 'runtime': 12, 'tests': 9, 'specification': 6, 'none named': 1}
+      R-13, R-23, R-24, R-29, R-35, R-37, R-39, R-42, R-53, R-56, R-59, R-63, R-67, R-69, R-77, R-78, R-82, R-90, R-91, R-94, R-95, R-100, R-101, R-104, R-106, R-107, R-112, R-121, R-122, R-123, R-125, R-164, R-169, R-177, R-181, R-186, R-187, R-193, R-196, R-200, R-202, R-203, R-211, R-213, R-229, R-237, R-239, R-242, R-254, R-261, R-267, R-268, R-273, R-274, R-275, R-286, R-304, R-307, R-313, R-320, R-321, R-323, R-330, R-339, R-342, R-343, R-350, R-352, R-353, R-354, R-357, R-359, R-367, R-368, R-369, R-371, R-374, R-375, R-376, R-384, R-387, R-391, R-392, R-393, R-400, R-404, R-406, R-407, R-408, R-414, R-416, R-430, R-440, R-441, R-465, R-466, R-480, R-482, R-487, R-489, R-490, R-498, R-507, R-513, R-523, R-524, R-525, R-538, R-539, R-551, R-559, R-579, R-587, R-589, R-591, R-595, R-596, R-597, R-598, R-604, R-611, R-612, R-613, R-640, R-652, R-661, R-665, R-683, R-691, R-693, R-694, R-699, R-700, R-701, R-705, R-714, R-716, R-717, R-719, R-728, R-735, R-745, R-747, R-751, R-754, R-755, R-762, R-769, R-773, R-774, R-776, R-777, R-778, R-779, R-781, R-785, R-787, R-788, R-792, R-798, R-803, R-805, R-806, R-807, R-813, R-814, R-817, R-818, R-830, R-835, R-841, R-843, R-845, R-846, R-850, R-853, R-854, R-864, R-867, R-868, R-869, R-870, R-878, R-892, R-893, R-896, R-904, R-912, R-913, R-914, R-918, R-919, R-922, R-931, R-936, R-956, R-964, R-982, R-995, R-999, R-1000, R-1001, R-1002, R-1007, R-1008, R-1009, R-1010, R-1011, R-1012, R-1015, R-1018, R-1020, R-1023, R-1027, R-1033, R-1034, R-1035, R-1044, R-1048, R-1049, R-1071, R-1072, R-1077, R-1083, R-1085, R-1087, R-1092, R-1093, R-1095, R-1096, R-1114, R-1115, R-1117, R-1146, R-1147, R-1152, R-1153, R-1154, R-1155, R-1159, R-1164, R-1180, R-1181, R-1182, R-1183, R-1184, R-1188, R-1190, R-1200, R-1203, R-1204, R-1207, R-1209, R-1213, R-1214, R-1215, R-1216, R-1217, R-1218, R-1219, R-1220, R-1221, R-1222, R-1223, R-1224, R-1225, R-1226, R-1228, R-1229, R-1231, R-1232, R-1233, R-1236, R-1237, R-1238, R-1239, R-1242, R-1243, R-1245, R-1251, R-1255, R-1257, R-1261, R-1262, R-1264, R-1267, R-1268, R-1269, R-1270, R-1271, R-1272, R-1273, R-1274, R-1275, R-1276, R-1277, R-1282, R-1283, R-1287, R-1288, R-1289, R-1290, R-1291, R-1297, R-1301, R-1303, R-1304, R-1305, R-1310, R-1311, R-1312, R-1313, R-1315, R-1317, R-1318, R-1331, R-1338, R-1340, R-1344, R-1345, R-1346, R-1347, R-1356, R-1360, R-1362, R-1365, R-1367, R-1369, R-1370, R-1375, R-1389, R-1393, R-1394, R-1406, R-1407, R-1408, R-1409, R-1418, R-1420, R-1425, R-1427, R-1430, R-1437, R-1438, R-1442, R-1443, R-1445, R-1446, R-1448, R-1449, R-1450, R-1451, R-1452, R-1453, R-1454, R-1456, R-1462, R-1465, R-1466, R-1467, R-1470, R-1472, R-1474, R-1476
+since then: 160: {'bug of theirs': 87, 'bug of ours': 63, 'missing': 9, 'aside of theirs': 1}
+      on PLAN or in the queue 148, of them under "Off the path, parked" 1; named nowhere 12: {'bug of ours': 5, 'bug of theirs': 4, 'missing': 3}
+      a rung of 42 to 46 worked beside it and left it 42; by area {'checker': 52, 'codegen': 37, 'walk': 35, 'tools': 12, 'runtime': 8, 'library': 7, 'none named': 5, 'parser': 3, 'tests': 1}
+      R-1480, R-1483, R-1486, R-1498, R-1503, R-1505, R-1510, R-1519, R-1520, R-1527, R-1528, R-1529, R-1530, R-1532, R-1533, R-1538, R-1541, R-1544, R-1553, R-1558, R-1560, R-1568, R-1569, R-1571, R-1572, R-1573, R-1574, R-1579, R-1580, R-1581, R-1582, R-1583, R-1587, R-1588, R-1621, R-1622, R-1625, R-1626, R-1627, R-1629, R-1634, R-1639, R-1642, R-1643, R-1644, R-1647, R-1649, R-1655, R-1659, R-1660, R-1666, R-1669, R-1670, R-1672, R-1674, R-1682, R-1683, R-1685, R-1690, R-1691, R-1695, R-1698, R-1704, R-1705, R-1722, R-1723, R-1724, R-1726, R-1727, R-1732, R-1736, R-1737, R-1742, R-1743, R-1744, R-1745, R-1747, R-1749, R-1750, R-1751, R-1752, R-1753, R-1754, R-1755, R-1756, R-1757, R-1760, R-1762, R-1763, R-1764, R-1767, R-1768, R-1769, R-1770, R-1771, R-1772, R-1773, R-1774, R-1775, R-1776, R-1777, R-1778, R-1779, R-1780, R-1781, R-1783, R-1784, R-1785, R-1786, R-1787, R-1788, R-1789, R-1790, R-1791, R-1792, R-1793, R-1799, R-1801, R-1802, R-1803, R-1804, R-1805, R-1806, R-1807, R-1808, R-1809, R-1810, R-1811, R-1814, R-1815, R-1817, R-1820, R-1821, R-1822, R-1823, R-1824, R-1825, R-1826, R-1827, R-1829, R-1830, R-1831, R-1832, R-1833, R-1834, R-1840, R-1841, R-1842, R-1843, R-1844, R-1845, R-1846, R-1847, R-1848, R-1849, R-1850, R-1851, R-1852, R-1853, R-1854
+not judged, since filed later: []
