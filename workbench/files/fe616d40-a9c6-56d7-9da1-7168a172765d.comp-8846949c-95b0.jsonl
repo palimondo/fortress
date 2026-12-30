@@ -82,3 +82,5 @@
 {"id": "99eeb1ee-e8a5", "file": "explorations/coordinator/HELD.md", "version": "aac0c8719030", "how": "searched", "part": "7-7, filtered", "words": "ledger-origins-2026-12-28/SUMMARY.md"}
 {"id": "99eeb1ee-e8a5", "file": "explorations/coordinator/PLAN.md", "version": "e289a88ab762", "how": "searched", "part": "154-154, filtered", "words": "ledger-origins-2026-12-28/SUMMARY.md"}
 {"id": "77dbfdc6-0bba", "file": "explorations/compile-ladder/plan-46/manifest/stack46.py", "version": "cb190a8ee6b7", "how": "read", "part": "1-25, filtered"}
+{"id": "60276ae2-ba98", "file": "explorations/coordinator/process-engineering/ledger-origins-2026-12-28/evidence/by-part.md", "version": "1d4aee9517eb", "how": "read", "part": "from $_"}
+{"id": "69f32b37-244d", "file": "prompt-layers-2026-12-30/REPORT.md", "how": "read"}
