@@ -81,3 +81,4 @@
 {"id": "02657b38-3885", "file": "../../INDEX.md", "how": "read", "part": "801-801, filtered"}
 {"id": "99eeb1ee-e8a5", "file": "explorations/coordinator/HELD.md", "version": "aac0c8719030", "how": "searched", "part": "7-7, filtered", "words": "ledger-origins-2026-12-28/SUMMARY.md"}
 {"id": "99eeb1ee-e8a5", "file": "explorations/coordinator/PLAN.md", "version": "e289a88ab762", "how": "searched", "part": "154-154, filtered", "words": "ledger-origins-2026-12-28/SUMMARY.md"}
+{"id": "77dbfdc6-0bba", "file": "explorations/compile-ladder/plan-46/manifest/stack46.py", "version": "cb190a8ee6b7", "how": "read", "part": "1-25, filtered"}
