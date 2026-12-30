@@ -2819,3 +2819,7 @@ The coordinator's correction after `d9a6427cb1`, with a run of each program on t
 - `interpreter.md`, "How walk evaluates a program": an object's field declared with an arrow type receives the instance, and only a declared arrow return type keeps the generic value. R-1176, fixed by `7ae58b5ef`; `ProjectFortress/tests/GenericFunctionAssignedWalk.fss`, `Holder.f` and `Holder.g`; R-1036. Supersedes, above, the three lines on the field's departure, of which two name R-1176.
 - `compiler.md`, "Traps of the compiled path": `p(count)` for `p(x: Any)` compiles and runs, though the specification makes the reference a static error. R-1012; F-365; `compiler_tests/GenericFunctionAsValueAnyCompiled.test`.
 - `interpreter.md`, the same section: the checker refuses a reference that no arrow type receives, "or is to refuse it", since it accepts one at `Any` and at a type parameter. R-1012; F-367. The skill writer.
+
+## The parts of a divided row, 2026-12-30
+
+- `records.md`, "Writing to the record": the reproducer is run before a row enters the ledger, by `split` as by `add`; it held only for a draft row before. The coordinator. The case: R-1176 (`057219b7f6`) and R-1179 (`e0864b6fac`), split off on 2 December, repaired before by `7ae58b5efe` (30 November) and `a26e74f5c8` (9 November). A part whose gap is gone gets no line: the skill writer, from `ledger.py`, `cmd_split` and `write_split`.
