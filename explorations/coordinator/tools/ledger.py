@@ -114,6 +114,8 @@ usage: ledger.py COMMAND [ARGS] [--root DIR] [--ledger FILE] [--history FILE]
                              (# cell ?) becomes a new row, numbered max + 1
                              on, in N's section or TITLE's; each line checked
                              against the template, as add and rewrite check.
+                             A part whose gap is gone gets no line: the history
+                             file keeps the old row whole.
                              It finds every citation of R-N in the tracked
                              files, in the form R-N or a prose form (row N,
                              rows N and M, rows N to M, siblings: N): the
@@ -1168,7 +1170,9 @@ def cmd_split(a, p):
                 fails.append('the line of row %d: %s' % (n, e))
                 continue
             if row.status in ('FIXED', 'DUPLICATE'):
-                fails.append('row %d would be %s: a part of a split is an open row; close it after, with close or duplicate' % (n, row.status))
+                fails.append('row %d would be %s: a part of a split is an open row; %s' % (n, row.status,
+                             'a part whose gap is gone gets no line, since the history file keeps the old row whole' if row.status == 'FIXED'
+                             else 'mark it after, with duplicate'))
         if fails:
             raise LedgerError('the split is refused:\n' + '\n'.join(fails))
         ledger_rel = rel_to(root, p.ledger) or p.ledger

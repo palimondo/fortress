@@ -721,6 +721,9 @@ class LedgerTest(unittest.TestCase):
         p = self.run_tool('split', str(n), kept, self.row_file(GOOD.replace('NEGATIVE-VERIFIED', 'FIXED soon')),
                           '--repoint', self.row_file('\n'.join(full)), ok=False)
         self.assertIn('  status: ', p.stderr)
+        gone = GOOD.replace('| NEGATIVE-VERIFIED |', '| FIXED |').replace('| none |', '| fixed `%s` |' % BASE_COMMIT[:9])
+        p = self.run_tool('split', str(n), kept, self.row_file(gone), '--repoint', self.row_file('\n'.join(full)), ok=False)
+        self.assertIn('would be FIXED: a part of a split is an open row; a part whose gap is gone gets no line', p.stderr)
         self.assertEqual((self.read(), self.read_file('explorations/notes/b.md')), (before, notes))
         self.assertFalse(os.path.exists(self.history))
         # applied
