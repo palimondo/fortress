@@ -1,5 +1,7 @@
 <!-- The report of the ledger study for the curator, 29 December 2026: is our way of working too loose, and where has it to be constrained before the work on speed begins? Yes, in three places: rungs land with holes that they know of, rungs work beside known gaps and leave them, and new mechanisms are built for the forms that their worker thought of. With what each let through and the constraint that would have stopped it, whose the bugs of the ledger are (of 625 open rows 182 bugs of ours, 330 of the team's, 88 missing things), the rows that we worked beside and left, by number, why the ledger still grows, the rows to close, the limits, and what a second reader doubts. The evidence for the first part is evidence/view.md. -->
 
+*The first form of the report, of 29 December 2026. The one that holds is [`../SUMMARY.md`](../SUMMARY.md), which says what is wrong here. This one keeps the lists of all rows by number. Its paths count from the folder above.*
+
 # Is our way of working too loose?
 
 29 December 2026. All numbers count rows of the ledger, not gaps: one gap can have several rows. All 625 open rows were judged. Of the 903 closed ones from R-310 on, 200 were drawn and judged, so a number that rests on them has its range at 95 % in brackets. The range holds the chance of the draw, and not the judges' errors. A second reader judged 20 rows anew and tried to break this report. Where he was sure, the text is mended, and the rest stands under "What a second reader doubts".

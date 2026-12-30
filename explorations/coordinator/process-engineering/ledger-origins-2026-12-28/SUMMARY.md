@@ -127,7 +127,7 @@ These are my proposals, not decisions. Each goes at a cause and not at a count.
 1. **A row says when it is due:** how large its repair is, what it waits for, and which coming work it lies under. The 364 are gone over once for that. The next batch can then be planned from the ledger.
 2. **A defect that waits has a named person who let it wait, a ground and an end.** "Outside my section" is no ground. When the aim changes, the grounds are looked at again.
 3. **A rung's section names the rule and where in the language it has to hold,** and points to the text that says so. The worker finds the cases. The skeptic starts from the rule, not from the section.
-4. **Somebody compares each plan with your words** before you get it for your go. The report on the prompts has a way to do that: [`prompt-layers-2026-12-30/REPORT.md`](../prompt-layers-2026-12-30/REPORT.md).
+4. **Each plan is compared with your own messages** before you get it for your go, and not only with your decisions as I wrote them down. The report on the prompts has a way to show you what changed in what the workers are told: [`prompt-layers-2026-12-30/REPORT.md`](../prompt-layers-2026-12-30/REPORT.md).
 
 They take the place of the three constraints that I put to you on 29 December. The first also gives phase 6 a possible end: no gap from the climb is left without a reason that holds today.
 
