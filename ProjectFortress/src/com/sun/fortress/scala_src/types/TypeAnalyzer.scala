@@ -208,6 +208,8 @@ class TypeAnalyzer(val traits: TraitTable, scope: KindEnv) extends BoundedLattic
         // || sid.asInstanceOf[Id].getText == tid.asInstanceOf[Id].getText
         ) => True
             
+    // a type parameter's bound is no tuple type, so a value of its type is one value of the varargs
+    case (s: VarType, t: TupleType) if t.getVarargs.isSome => pSub(s, disjunctFromTuple(t, 1))
     case (s@SVarType(_, id, _), t) =>
       val hEntry = (negate, true, s, t)
       traits.readContext()

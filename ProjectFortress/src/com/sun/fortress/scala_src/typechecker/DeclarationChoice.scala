@@ -20,6 +20,7 @@ import com.sun.fortress.nodes_util.{NodeUtil => NU}
 import com.sun.fortress.nodes_util.Span
 import com.sun.fortress.scala_src.nodes._
 import com.sun.fortress.scala_src.overloading.OverloadingOracle
+import com.sun.fortress.scala_src.overloading.Signature
 import com.sun.fortress.scala_src.typechecker.Formula._
 import com.sun.fortress.scala_src.types.TypeAnalyzer
 import com.sun.fortress.scala_src.useful.ErrorLog
@@ -163,7 +164,7 @@ class DeclarationChoice(rules: CallRules, traits: TraitTable, ties: ErrorLog)
               p.filterNot(v => params.lift(i).exists(u => isSubtype(v.valueType, u) && !isSubtype(u, v.valueType))) }
             if (rest == places) atValues
             else tried(rest) match {
-              case Some(r@Chosen(own :: _, _)) if coercions.moreSpecificDeclared(schema(own), schema(chosen)) => r
+              case Some(r@Chosen(own :: _, _)) if moreSpecificAt(q, schema(own), schema(chosen)) => r
               case _ => atValues
             }
           }
@@ -208,10 +209,7 @@ class DeclarationChoice(rules: CallRules, traits: TraitTable, ties: ErrorLog)
       case s: TraitSelfType => isSubtype(t, s.getNamed)
       case _ => false
     }
-    def inVarargs(k: Int) = c.arrow.getDomain match {
-      case STupleType(_, es, Some(_), _) => k >= es.size
-      case _ => false
-    }
+    def inVarargs(k: Int) = Signature.readings(c.arrow.getDomain, args.size).headOption.exists(k >= _.varargsFrom)
     def wider(t: Type) = isSubtype(v.valueType, t) && !isSubtype(t, v.valueType)
     if (ownAt(i).isDefined || ownAt(j).isDefined) ownAt(i) == ownAt(j)
     else if ((inVarargs(i) || inVarargs(j)) && paramsOf(c.arrow.getDomain)(i).exists(wider)) false
@@ -261,6 +259,26 @@ class DeclarationChoice(rules: CallRules, traits: TraitTable, ties: ErrorLog)
           flatMap(j => args(j).left.toOption.flatMap(takes(_, e)).map { case (t, c) => Beside(j, t, c) })
       case _ => Nil
     }
+  }
+
+  /** Whether the first declaration is the more specific for the call, by their declared domains. */
+  private def moreSpecificAt(q: CallQuestion, f: ArrowType, g: ArrowType): Boolean =
+    coercions.moreSpecificDeclared(atCall(q, f), atCall(q, g))
+
+  /**
+   * The arrow of a declaration as the call meets it: one with a varargs parameter at its
+   * expansion to the number of values that the call hands over (basic/overloading.tex,
+   * "Applicability for Functionals with Varargs and Keyword Parameters"). A function's stays as
+   * it is declared: the code generator does not call the expansion of a function yet.
+   */
+  private def atCall(q: CallQuestion, a: ArrowType): ArrowType = (a, a.getDomain, toOption(a.getMethodInfo)) match {
+    case (SArrowType(i, _, r, e, io, m), t: TupleType, Some(SMethodInfo(_, -1))) if t.getVarargs.isSome =>
+      val n = q.args match {
+        case List(Left(e)) => getType(e).map(t => Signature.valuesOf(normalize(t))).getOrElse(1)
+        case as => as.size
+      }
+      Signature.readings(t, n).headOption.map(d => SArrowType(i, d.domain, r, e, io, m)).getOrElse(a)
+    case _ => a
   }
 
   private def isSubtype(t: Type, u: Type): Boolean = isTrue(analyzer.subtype(t, u))
@@ -435,10 +453,16 @@ class DeclarationChoice(rules: CallRules, traits: TraitTable, ties: ErrorLog)
     // domain holds the other's (P-45), as walk orders the two.
     private def moreSpecific(a: Ranked, b: Ranked) = {
       def byInstance(a: Ranked, b: Ranked) =
-        moreSpecificCandidate(a.candidate, b.candidate, a.generic, b.generic, !counted(a), !counted(b))
+        moreSpecificInstance(a.candidate, b.candidate, a.generic, b.generic, !counted(a), !counted(b))
       def against(a: Ranked, b: Ranked) =
         !counted(a) && !counted(b) && ownParams(a.declared).nonEmpty && above(b, a)
       if (byInstance(a, b)) !against(a, b) else byInstance(b, a) && against(b, a)
+    }
+
+    private def moreSpecificInstance(a: AppCandidate, b: AppCandidate, declaredA: Option[ArrowType], declaredB: Option[ArrowType],
+                                     promotedA: Boolean, promotedB: Boolean) = {
+      def at(c: AppCandidate) = AppCandidate(atCall(q, c.arrow), c.sargs, c.args, c.overloading, c.fnl)
+      moreSpecificCandidate(at(a), at(b), declaredA.map(atCall(q, _)), declaredB.map(atCall(q, _)), promotedA, promotedB)
     }
 
     // The candidates no other candidate is more specific than.
@@ -449,7 +473,7 @@ class DeclarationChoice(rules: CallRules, traits: TraitTable, ties: ErrorLog)
     // method's receiver among them, a declaration with static parameters on
     // its declared domain, with no static argument inferred
     // (overloading.tex, "Overloading Resolution"; P-45).
-    private def above(a: Ranked, b: Ranked) = coercions.moreSpecificDeclared(a.declared, b.declared)
+    private def above(a: Ranked, b: Ranked) = moreSpecificAt(q, a.declared, b.declared)
 
     private def paramTypes(c: Ranked) = zipWithDomain(c.candidate.args, c.candidate.arrow.getDomain).map(_._2)
     private def sameTypes(a: List[Type], b: List[Type]) =
@@ -704,7 +728,7 @@ class DeclarationChoice(rules: CallRules, traits: TraitTable, ties: ErrorLog)
               case Tried(Left(c), d, p) =>
                 val r = new Ranked(c, d, p)
                 counted(r) && onlyNumerals(r) &&
-                heads.forall(h => coercions.moreSpecificDeclared(declared(r), declared(h)))
+                heads.forall(h => moreSpecificAt(q, declared(r), declared(h)))
               case _ => false
             }
             if (below.isEmpty ||
@@ -734,9 +758,9 @@ class DeclarationChoice(rules: CallRules, traits: TraitTable, ties: ErrorLog)
       // declared domain, makes the call an error.
       val unfixed = refusals.filter {
         case NoContextError(_, _, Some(u)) =>
-          candidates.forall(c => moreSpecificCandidate(u, c.candidate, None, c.generic, false, c.promoted))
+          candidates.forall(c => moreSpecificInstance(u, c.candidate, None, c.generic, false, c.promoted))
         case AmbiguousInstanceError(d, _, u) =>
-          candidates.forall(c => moreSpecificCandidate(u, c.candidate, Some(d), c.generic, false, c.promoted))
+          candidates.forall(c => moreSpecificInstance(u, c.candidate, Some(d), c.generic, false, c.promoted))
         case _ => false
       }
       if (!unfixed.isEmpty) return Unfixed(unfixed)
@@ -780,7 +804,7 @@ class DeclarationChoice(rules: CallRules, traits: TraitTable, ties: ErrorLog)
       case Chosen(c :: _, _) if c.args.size == args.size && ownParams(schema(c)).nonEmpty &&
                                 converted(new Ranked(c, None, false)).nonEmpty =>
         trying(new Resolution(q.copy(args = c.args.map(Left(_))), c.args.map(_ => None), false).choice) match {
-          case Some(s@Chosen(d :: _, _)) if coercions.moreSpecificDeclared(schema(d), schema(c)) => s
+          case Some(s@Chosen(d :: _, _)) if moreSpecificAt(q, schema(d), schema(c)) => s
           case _ => chosen
         }
       case _ => chosen
@@ -848,7 +872,7 @@ class DeclarationChoice(rules: CallRules, traits: TraitTable, ties: ErrorLog)
         case some => some
       }
       def better(a: (PreAppCandidate, Chosen), b: (PreAppCandidate, Chosen)) =
-        (a eq b) || moreSpecificCandidate(a._2.candidates.head, b._2.candidates.head, Some(a._1.arrow), Some(b._1.arrow))
+        (a eq b) || moreSpecificInstance(a._2.candidates.head, b._2.candidates.head, Some(a._1.arrow), Some(b._1.arrow), false, false)
       found.filter(a => found.forall(better(a, _))) match {
         case List(best) =>
           Some(Chosen(best._2.candidates ++ found.filterNot(_ eq best).map(_._2.candidates.head), best._2.callType))

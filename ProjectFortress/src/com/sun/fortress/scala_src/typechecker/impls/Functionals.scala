@@ -24,6 +24,7 @@ import com.sun.fortress.nodes_util.{NodeUtil => NU}
 import com.sun.fortress.nodes_util.Span
 import com.sun.fortress.nodes_util.SizeConditions
 import com.sun.fortress.scala_src.nodes._
+import com.sun.fortress.scala_src.overloading.Signature
 import com.sun.fortress.scala_src.useful.Lists._
 import com.sun.fortress.scala_src.useful.Options._
 import com.sun.fortress.scala_src.useful.SExprUtil._
@@ -162,13 +163,14 @@ trait Functionals { self: STypeChecker with Common =>
    */
   def checkApplicable(preCandidate: PreAppCandidate,
                       context: Option[Type],
-                      args: List[Either[Expr, FnExpr]],
+                      given: List[Either[Expr, FnExpr]],
                       mOpName: Option[Op],
                       coerce: Boolean = false,
                       promote: Option[List[StaticArg]] = None)
                      (implicit errorFactory: ApplicationErrorFactory)
                       : Either[AppCandidate, OverloadingError] = {
     val arrow = preCandidate.arrow
+    val args = asRead(arrow, given).getOrElse(return Right(errorFactory.makeNotApplicableError(arrow, given)))
 
     // Make sure all uncheckable args correspond to arrow type params.
     zipWithDomain(args, arrow.getDomain).foreach {
@@ -216,7 +218,11 @@ trait Functionals { self: STypeChecker with Common =>
     // A declaration whose size condition is false at the call's static
     // arguments, or open and stated by no hypothesis, is not applicable.
     candidateOrError.left.map { c =>
-      AppCandidate(c.arrow, liftedSargs ++ c.sargs, c.args, c.overloading, c.fnl)
+      val checked = c.args match {
+        case List(STupleExpr(_, es, None, Nil, _)) if es.size == given.size => es
+        case as => as
+      }
+      AppCandidate(c.arrow, liftedSargs ++ c.sargs, checked, c.overloading, c.fnl)
     } match {
       case Left(c) => unmetCondition(arrow, liftedArrow, liftedSargs, c.sargs.drop(liftedSargs.size),
                                      preCandidate.overloading.exists(isConstructor(_))) match {
@@ -226,6 +232,22 @@ trait Functionals { self: STypeChecker with Common =>
       case r => r
     }
   }
+
+  /**
+   * The arguments of a call as the declaration of the arrow reads so many of them
+   * (Signature.readings): each at a parameter of its own, or all as one tuple at the one
+   * parameter that takes them; none where it does not take so many. One argument is held
+   * against the domain, which may take it apart. A function expression whose parameter types
+   * are still open is no element of such a tuple.
+   */
+  private def asRead(arrow: ArrowType, args: List[Either[Expr, FnExpr]]): Option[List[Either[Expr, FnExpr]]] =
+    if (args.size < 2) Some(args)
+    else Signature.readings(arrow.getDomain, args.size).headOption.map(r =>
+      if (!r.whole || args.exists(_.isRight)) args
+      else {
+        val es = args.map(_.left.get)
+        List(Left(STupleExpr(SExprInfo(NU.spanTwo(es.head, es.last), false, Some(getArgType(args))), es, None, Nil, true)))
+      })
 
   /**
    * The first size condition of the arrow's declaration that the call does
@@ -746,13 +768,7 @@ trait Functionals { self: STypeChecker with Common =>
 
     // Make sure that all the args were checked. If any remain unchecked, gather
     // up all the inference errors into an overloading error.
-    val (newArgs, maybeErrors) = arrow.getDomain match {
-          case d:AnyType => (args.map {
-                               case Left(e) => Left(defaultAtUnfixed(e, d))
-                               case a => a
-                             }, None)
-          case _ => (newArgsAndErrors).unzip
-        }
+    val newArgs = newArgsAndErrors.map(_._1)
     if (newArgs.count(_.isRight) != 0) {
       Right(makeOverloadingError(originalArrow,
                                  arrow.getDomain,

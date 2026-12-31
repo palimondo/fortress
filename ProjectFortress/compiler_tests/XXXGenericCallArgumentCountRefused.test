@@ -1,0 +1,3 @@
+tests=XXXGenericCallArgumentCountRefused
+compile
+compile_err_matches=(?s)(.*call to function three\\s+- [^\\n]* is not applicable to an argument of type ){2}(.*method invocation [^\\n]*first\\s+- [^\\n]* is not applicable to an argument of type ){2}(.*call to function second\\s+- [^\\n]* is not applicable to an argument of type ){2}(.*call to function fromTwo\\s+- [^\\n]* is not applicable to an argument of type ){2}.*

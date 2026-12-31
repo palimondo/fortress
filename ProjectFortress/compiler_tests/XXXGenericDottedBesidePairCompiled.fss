@@ -1,0 +1,20 @@
+(* A dotted method of one parameter of a type parameter's type beside one that takes a pair of objects: a call runs the one that takes its argument (basic/overloading.tex, section "Applicability to Dotted Method Calls"). *)
+component XXXGenericDottedBesidePairCompiled
+export Executable
+
+object Circle end
+
+trait Shapes
+  name[\T\](x: T): String = "generic"
+  name(x: (Circle, Circle)): String = "pair"
+end
+object Drawn extends Shapes end
+
+run(): () = do
+  println("REACHED")
+  assert(Drawn.name(Circle), "generic", "one object")
+  assert(Drawn.name((Circle, Circle)), "pair", "a pair of objects")
+  println("PASS")
+end
+
+end

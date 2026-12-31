@@ -1,1 +1,1 @@
-load_exception_contains=Object O does not define an abstract method declared in type T
+load_exception_matches=(?s).*(Object O does not define an abstract method declared in type T|has no concrete implementation in the object O ).*

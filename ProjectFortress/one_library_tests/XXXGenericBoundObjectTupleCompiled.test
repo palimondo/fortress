@@ -1,0 +1,3 @@
+tests=XXXGenericBoundObjectTupleCompiled
+compile
+compile_err_matches=(?s)(.*call to function k\\s+- [^\\n]* is not applicable to an argument of type \\(){3}(.*method invocation [^\\n]*dotted\\s+- [^\\n]* is not applicable to an argument of type \\()(.*call to function functional\\s+- [^\\n]* is not applicable to an argument of type \\().*
