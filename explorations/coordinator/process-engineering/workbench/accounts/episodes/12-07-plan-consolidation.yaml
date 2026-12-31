@@ -9,12 +9,14 @@ matter: >-
   that the work waits for, and the parked items. After each batch a workflow,
   the record landing, brings it in line with what landed. On 7 December the
   curator saw the headings of PLAN pass by and said that they looked like past
-  work only. The curator had it consolidated at once, and wanted every landing
-  to do this from then on.
+  work only. The curator had PLAN consolidated at once, which means that
+  finished work moves out of it into the file PLAN-history. From then on every
+  landing was to move its finished work out too.
 wrong: >-
   Phase 4 opened with 23 lines on batches that had landed, and many of its open
   lines told mostly what had been built. The parked items took 189K characters.
-  The coordinator found it slow to say what comes next.
+  The coordinator gave this as the reason why it had taken long to find in PLAN
+  what comes next.
 why: >-
   By the report of the worker that did the work, from the workflow's files and
   the 190 commits to PLAN since the consolidation of 3 November:
@@ -57,7 +59,9 @@ method: >-
   workflow and not to design a new one, and to show what the changed check
   would have found at the last landing. The line on a landed batch now goes
   into PLAN-history, and the page's script reads it there. What a batch leaves
-  for later joins the step of the phase to which that work belongs.
+  for later joins the step of the phase to which that work belongs. The
+  coordinator's skill got no rule on when to consolidate: the work now comes
+  with every landing.
 
   4. `plan-moves.py` now fails on three kinds of finished line, also where the
   batch did not touch the line: a landed batch, a line whose review-queue item

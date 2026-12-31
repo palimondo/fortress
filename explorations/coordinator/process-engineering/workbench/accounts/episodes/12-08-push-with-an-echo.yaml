@@ -11,14 +11,16 @@ matter: >-
   allow rule in the repository's settings word for word is not judged. The
   skill has one push command, `git push --atomic origin main
   main:claude/worker-brief-fable-vnnuv8 main:blinded-fable`, which moves `main`
-  and its two copies together. It has had such a rule since 30 November.
+  and its two copies together. The settings have had an allow rule for this
+  command since 30 November.
 wrong: >-
   At 12:27 the push of a worker was refused. The worker had put `; echo rc=$?`
-  behind the command, so the rule did not match. By the skill it did not try
-  again. Two more commits had to wait on the machine behind its own, and the
-  coordinator asked the curator for a permission that had been given long
-  before. The curator remembered that this very addition had been talked about,
-  and had to insist that it be looked up.
+  behind the command, so the rule did not match. By the skill, a worker whose
+  push is refused pushes nothing more and reports it, and so it did. Two more
+  commits had to wait on the machine behind its own, and the coordinator asked
+  the curator for a permission that had been given long before. The curator
+  remembered that this very addition had been talked about, and had to insist
+  that it be looked up.
 why: >-
   A Sonnet scout found the talk of 30 November in the backup of the
   transcripts. Of seven workers whose pushes had been read that day, five had
@@ -42,19 +44,20 @@ done: >-
   The skill's wording changed three times in three hours. The first plan was a
   sentence that forbids anything before or after the command. When the scout
   had found the curator's words of 30 November, the form with the echo got an
-  allow rule of its own, and a draft of the skill and the two workflows took it
-  over. The curator disliked that form, wanted a wording that tells a worker
-  why nothing has to be added, and wanted to hear no more of the matter. So the
-  bare command came back, with the sentence that the Bash tool reports the exit
-  code. The rule for the form with the echo stayed, so that a worker who adds
-  it all the same is not refused.
+  allow rule of its own, and a draft of the skill took it over, and so did the
+  workflows of the climb batch and of the record landing. The curator disliked
+  that form, wanted a wording that tells a worker why nothing has to be added,
+  and wanted to hear no more of the matter. So the bare command came back, with
+  the sentence that the Bash tool reports the exit code. The rule for the form
+  with the echo stayed, so that a worker who adds it all the same is not
+  refused.
 
   The cold reader then said that this gives two facts and no instruction, and
   that a worker would probably still add something. The wording that landed
   tells the worker to run the command exactly as written, as a Bash call of its
   own, which the settings allow. It adds that the call runs in the tree in
-  which the session started, and that the Bash tool shows an exit code only for
-  a command that fails.
+  which the session started, so that no setup line is needed before it, and
+  that the Bash tool shows an exit code only for a command that fails.
 
   The coordinator had itself pushed with three commands in place of the one, as
   the workflow did that updates the record after a batch. Both use the one

@@ -25,19 +25,20 @@ wrong: >-
   of the slip in 1,000 words in the week of the rewriting, and 34 to 53 in each
   week from 19 October on. The average sentence had grown from 13 words to 18.
 why: >-
-  By that worker's trace it was not Fable. The text of its week had 38 marks,
-  that of the week before 38 and that of the week after 43, and Fable had
-  written only 4 percent of what was added since October.
+  By that worker's trace it was not Fable. The text of its week had 38 marks in
+  1,000 words, that of the week before 38 and that of the week after 43, and
+  Fable had written only 4 percent of what was added since October.
 
-  Since 10 October each batch that lands updates the skills. These updates had
-  48 marks. Their task, `skill-task.md` of the record landing, says to change a
-  sentence "by the fewest words that make it true". So the new fact is grafted
-  into the old sentence, in the wording of the record from which it comes: 21
-  percent of the runs of five words in it stand in the record too, against 2 to
-  3 percent in the text of October. That the task leads to the grafting is what
-  the worker inferred, the numbers are counted. The fixes after a cold read
-  made sentences longer still. And the cold reader was asked for sentences that
-  break "the part's register", a measure that had drifted along with the text.
+  Since 10 October each batch that lands updates the skills. The text of these
+  updates had 48 marks in 1,000 words. Their task, `skill-task.md` of the
+  record landing, says to change a sentence "by the fewest words that make it
+  true". So the new fact is grafted into the old sentence, in the wording of
+  the record from which it comes: 21 percent of the runs of five words in it
+  stand in the record too, against 2 to 3 percent in the text of October. That
+  the task leads to the grafting is what the worker inferred, the numbers are
+  counted. The fixes after a cold read made sentences longer still. And the
+  cold reader was asked for sentences that break "the part's register", a
+  measure that had drifted along with the text.
 
   The coordinator's own way of talking may have another cause, the worker
   suspected. At its start it reads parts of the record and its own notes, and
@@ -56,6 +57,9 @@ method: >-
   verb. It reads only sentences that are new since a commit (`--since`), since
   the whole files would give hundreds of hits. Each mark was narrowed until the
   praised texts gave none, and the examples stay in the script as its own test.
+  The writer of a skill change runs the lint before each commit, and the cold
+  reader after it. It blocks no commit: the writer takes each hit out, or says
+  in the report why it stays.
 
   3. The cold reader, who reads each changed sentence with no other knowledge.
   The same evening the curator rejected "whose report the record keeps", which
@@ -75,10 +79,12 @@ method: >-
   the curator's words on each, the rule, and the praised passage as the model
   for the register. Its version stood.
 worked: >-
-  Tasks that ask for the register by name had given 0 to 18 marks in 1,000
-  words. The curator accepted the five passages that had been rewritten so by
-  the evening. Over the last ten commits on the skills the lint found one mark,
-  which the next commit had already mended.
+  Three tasks for the writer had asked for the register by name, those for
+  changes 97, 101 and 102 on the page of skill drafts, and the text that came
+  of them had 0 to 18 marks in 1,000 words. By the evening the curator had
+  accepted all three, the last one, the bullet on commits, in the wording of
+  the fresh worker. Over the last ten commits on the skills the lint found one
+  mark, which the next commit had already mended.
 open: >-
   The words "by the fewest words" still stood in the task of the landing, since
   a change of the landing needs a trial and the curator's word. Whether the

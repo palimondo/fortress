@@ -18,7 +18,9 @@ wrong: >-
   On 7 December the curator asked what comes next. The coordinator named the
   whole switch-over, with the prelude's deletion, as the step before microGPT,
   the order that the curator had decided against. The milestone, which a review
-  had sized at 3 to 5 batches, was not reached after about ten runs of batches.
+  had sized at 3 to 5 batches, was not reached, though about ten runs had
+  landed since the decision. A batch can be built in several runs, one after
+  the other, and each of them lands by itself.
 why: >-
   A scout, a worker that only gathers evidence, traced the decision through the
   files and the talk. From its report the coordinator named the causes.
@@ -45,15 +47,17 @@ why: >-
   after each compaction, and fell out of it on 4 December.
 
   That question shows one more cause, which nobody named in those days. The
-  plan review whose way the curator had taken puts the deletion "beside or
-  after the model", that is, microGPT. The entry in POSITIONS kept only "last".
-  So the coordinator read it as last within phase 4, before microGPT compiles,
-  and asked for leave to change that.
+  decision had chosen one of the ways that a review of the plan had set out on
+  10 November, and that review puts the deletion "beside or after the model",
+  that is, microGPT. The entry in POSITIONS kept only "last". So the
+  coordinator read it as last within phase 4, before microGPT compiles, and
+  asked for leave to change that.
 method: >-
   1. The scout, on Sonnet, was told to bring evidence with its source and no
   verdict: each change to the decision and to PLAN's phases 4 and 5, what each
   batch's planner was asked to aim at, what each batch chose, and the curator's
-  words at each go. It took five minutes and 253K tokens.
+  words at each go, the yes on which a batch is launched. It took five minutes
+  and 253K tokens.
 
   2. The worker that consolidated PLAN the same evening wrote phases 4 and 5
   anew, as numbered steps in the order of the decision. The step for the next
@@ -64,33 +68,39 @@ method: >-
 
   3. Where an older decision no longer fits the new order, PLAN keeps both as
   they are, and the conflict becomes a question in the review queue. The one
-  case: the design of the arrays was to come "after the switch-over". The
-  switch-over now ends with the deletion, after microGPT compiles, and microGPT
-  cannot compile without a part of that design, sizes in the types of its
-  arrays.
+  case: the design of the arrays was to come "after the switch-over". In the
+  new phases the switch-over ends with the deletion, after microGPT compiles,
+  and microGPT cannot compile without a part of that design, sizes in the types
+  of its arrays.
 
   4. Three rules went into the coordinator's skill, with the curator's yes to
   their words. When the curator decides an order or a target, PLAN's phases are
   rewritten to it before another batch is planned, since the batches follow the
   phases and not a note beside them. Each batch is planned toward PLAN's next
   target, which the planner's brief names, and the review's list is only an
-  input. A question gets its item in the review queue when it is put.
+  input. A question gets its item in the review queue when it is put. The lost
+  question of 30 November got its item too, number 633. A triage of the queue
+  closed it the next day without asking the curator again: the deletion comes
+  after microGPT compiles, since the decision itself puts it last.
 worked: >-
-  Climb batch 39 was planned on 8 December toward the walls, and its first run,
-  with five of the seven, started that evening.
+  Climb batch 39 was planned on 8 December toward seven ledger rows, the walls
+  before the milestone. Its first run, which takes five of the seven, started
+  that evening.
 
-  The new phases still carried old text whose reason nobody had asked for, and
-  the curator found three such places. The repair of arrays whose size is known
-  only at run time had been put off to phase 5, though it is a plain defect
-  that every form of microGPT meets. It moved into batch 39. Timing the
-  milestone against Java, and tests for it beside those of the rungs, came from
-  a review of 10 November that wanted to measure early. The coordinator had
-  copied both from PLAN into the planner's brief. Both were dropped.
+  The new phases still held pieces of the old text, and nobody had asked
+  whether the reason for each still held. The curator found three of them. The
+  repair of arrays whose size is known only at run time had been put off to
+  phase 5, though it is a plain defect that every form of microGPT meets. It
+  moved into batch 39. Timing the milestone against Java, and tests for it
+  beside those of the rungs, came from a review of 10 November that wanted to
+  measure early. The coordinator had copied both from PLAN into the planner's
+  brief. Both were dropped.
 
-  That brief named the target and forgot the list beside it, the obvious errors
-  that the curator had ordered into the next batch that morning. The
-  coordinator noticed after the plan had been reviewed, and the planner had to
-  amend it, from two runs to four.
+  That brief named the target and left out a second list, which PLAN held
+  beside the target: the obvious errors that the curator had ordered into the
+  next batch that morning. The coordinator noticed it only when the plan of
+  batch 39 had been written and reviewed, and the planner had to amend that
+  plan, from two runs to four.
 open: >-
   Nothing compares PLAN's phases with POSITIONS. That a new decision reaches
   the phases rests on the coordinator keeping the rule. When the design of the
@@ -101,7 +111,7 @@ from:
   wrong: bca6abdb-0f60.2 2ef7070d-b75f.1,2 e44b0b59-ada6.1,5
   why: b0282a80-090b.1,3,4,5,6,7 d5ab9dec-78cb.1,2
   method: >-
-    93e586cb-88d1.6 b0282a80-090b.8,13,14,15 4dd9cdfa-13c6.2 e44b0b59-ada6.4
+    93e586cb-88d1.6 b0282a80-090b.8,11,13,14,15 4dd9cdfa-13c6.2 e44b0b59-ada6.4
     fdcd84b8-8bdb.1,3,5 72265392-7f9d.1
   worked: >-
     fa029b04-62a8.1,2,3 1ce301e2-f280.4,5 eeb75d8a-587c.1,2 dd82bec2-1039.2
@@ -116,7 +126,8 @@ workers: >-
   a8e35864a59a862cd the planner of batch 39
 docs: >-
   coordinator/process-engineering/plan-consolidation-2026-12-07/REPORT.md,
-  reviews/plan-review-2026-11-10.md
+  reviews/plan-review-2026-11-10.md, reviews/review-queue-triage-2026-12-08.md,
+  coordinator/CLIMB-BATCH-39.md
 phases: 83, 84
 kind: >-
   a decision that did not reach the plan, work that follows leftovers, a

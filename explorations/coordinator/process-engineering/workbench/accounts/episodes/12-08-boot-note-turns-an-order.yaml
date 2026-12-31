@@ -28,16 +28,17 @@ why: >-
   A first correction, before the compaction, had missed this. The coordinator
   had read "one-by-one" as an order never to put two of the three together, and
   told the curator so. The curator answered that nothing of the kind had been
-  suggested. The coordinator then changed in the note which of the three go
-  together, and left them as questions to prepare.
+  suggested. The coordinator then changed only the grouping in the note, the
+  first by itself and the second and third as one question, since both turn on
+  the same rule. All three stayed questions to prepare.
 done: >-
   The note was corrected with the curator's own sentence, "Not reviewing these
   as open decisions before next climb, but learning of what landed". It now
   says what the curator is told on each of the three: what was built, a small
   program that shows it, why it was built so, and what it means in the tree.
-  The decision stands unless the curator reverses it. The test programs were
-  stopped. The two histories were done by then and gave the reasons for the new
-  form.
+  The decision stands unless the curator reverses it. The worker on the test
+  programs was stopped. The two histories were done by then, and the
+  coordinator took from them why each of the three had been built so.
 
   For the third point the coordinator still pointed back to its earlier
   message, in which it had treated the point as a question. The curator asked

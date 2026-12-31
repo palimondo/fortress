@@ -1,9 +1,9 @@
 episode: >-
-  Numerals, the type of a number written in a program, repaired one ledger row
-  at a time kept showing new gaps: an audit of every kind of expression on both
-  paths, 215 cases, found that neither path has one rule, and that one
-  mechanism in each would close most of the wrong cases, where the three rows
-  planned for the next rung would have left 55 open
+  Numerals, the numbers written in a program: how they get their types was
+  repaired one ledger row at a time, and new gaps kept showing; an audit of
+  every kind of expression on both paths, 215 cases, found that neither path
+  has one rule, and that one mechanism in each would close most of the wrong
+  cases, where the three rows planned for the next rung would have left 55 open
 when: 2026-12-08
 matter: >-
   In revived Fortress a number written in a program takes its type from the
@@ -21,22 +21,23 @@ wrong: >-
 why: >-
   By the audit, neither path has one rule. The checker of the compiled path
   gives each number a type by its own digits first, also where a declared type
-  is known, and converts it afterwards. It does so only in the kinds of
-  expression on a fixed list in its code, to which five commits had each added
-  one. The interpreter converts a number only where its value arrives at a
-  declared type, so it cannot see a branch that did not run. The specification
-  names the places one by one as well. So each kind of expression that is on
-  none of these lists is a new gap.
+  is known, and converts it to the declared type afterwards. It makes this
+  conversion only in the kinds of expression on a fixed list in its code, to
+  which five commits had each added one. The interpreter converts a number only
+  where its value arrives at a declared type, so it cannot see a branch that
+  did not run. The specification names the places one by one as well. So each
+  kind of expression that is on none of these lists is a new gap.
 
   By the coordinator's account the way of working had fed this. A batch is made
   to close rows, each rung repaired the rows of its brief, and nobody had
   looked at all of them together and asked for the one repair behind them.
 method: >-
-  One Opus worker got the whole table to fill, with the order to repair
-  nothing: each kind of expression with a declared type and without one, a
-  small program for each, run under the interpreter and through the compiled
-  checker, and compiled where that works. The brief listed the kinds and asked
-  for any other that the specification or the checker's code shows.
+  One Opus worker was told to make a table of all cases and to repair nothing.
+  The table has each kind of expression with a declared type and without one,
+  and for each a small program, which was run under the interpreter and through
+  the compiled checker, and compiled where that works. The brief listed the
+  kinds and asked for any other that the specification or the checker's code
+  shows.
 
   For each case the worker wrote what each path gives and what the rule gives.
   Where the words of the rule do not name the case, it applied what the rule is
@@ -46,21 +47,28 @@ method: >-
   rungs against the repairs row by row. It took 50 minutes and 0.58M tokens.
 worked: >-
   Of the 215 cases the interpreter had 44 wrong and the compiled path 57: in 45
-  the checker, in 12 more the compiled program. 32 of these stood in no ledger
-  row. One of them silently lost a minus sign: `q: QQ = -0.5` compiled to 1/2.
-  The audit also found that the command `fortress typecheck` leaves out a step
-  that `fortress compile` takes, the computing of expressions that consist of
-  numbers alone, such as `-0.5`, and so refuses programs that the other
-  accepts. A ledger row and an entry of FACTS were wrong because of this.
+  the checker, in 12 more the compiled program. 32 of these 101 wrong cases
+  stood in no ledger row. One of them silently lost a minus sign: `q: QQ =
+  -0.5` compiled to 1/2. The audit also found that the command `fortress
+  typecheck` leaves out a step that `fortress compile` takes, the computing of
+  expressions that consist of numbers alone, such as `-0.5`, and so refuses
+  programs that the other accepts. A ledger row and an entry of FACTS were
+  wrong because of this.
 
   Passing the declared type down to every place that gives a result would close
   39 of the checker's 45 cases and 30 of the interpreter's 44. That is a rung
   for each path, and a third takes the small faults, against the one rung that
   had been planned. The planned one would have left 14 cases of the checker and
   41 of the interpreter open. The three went into the plan of climb batch 39.
+  Of the 12 compiled programs that went wrong, they close two for certain,
+  those with the lost minus sign. Nine are faults of the code generator, left
+  to other work on it, and the cause of the twelfth was not traced.
 
   In two cases the words of the rule and what it is meant to do lead to
-  different answers. The coordinator settled both by what it is meant to do.
+  different answers: `q: QQ = idg(0.5)`, where `idg` is a generic function that
+  returns its argument, and `1 typed RR64`. The coordinator settled both by
+  what the rule is meant to do, so the type that is written there decides, and
+  told the curator so.
 open: >-
   Nothing was built yet. Nine wrong cases of the interpreter cannot be closed
   by its rung, since their answer depends on a branch that did not run. They

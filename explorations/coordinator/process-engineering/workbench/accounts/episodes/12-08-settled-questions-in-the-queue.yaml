@@ -13,21 +13,22 @@ matter: >-
   type, holds `RR64` values.
 wrong: >-
   The compiled checker refused this program, the batch had left it so, and the
-  row in the gap ledger said that the reading is the curator's. The curator
-  called the answer obvious, since the declared type of the array gives the
-  type of its numbers. Six stations had passed the question on as open: the
-  review inside batch 36b, which filed the row; the planner of batch 38; Fable,
-  the largest model, which checked that plan; the rung's worker with its
-  skeptic, the second worker who tries to refute the change; the review after
-  batch 38b; and the coordinator.
+  row in the gap ledger said that it is for the curator to decide how such a
+  list is to be read. The curator called the answer obvious, since the declared
+  type of the array gives the type of its numbers. Six stations had passed the
+  question on as open: the review inside batch 36b, which filed the row; the
+  planner of batch 38; Fable, the largest model, which checked that plan; the
+  rung's worker with its skeptic, the second worker who tries to refute the
+  change; the review after batch 38b; and the coordinator.
 why: >-
   By the coordinator's account:
 
-  The curator's decision on numerals, as POSITIONS has it, lacked a condition
-  from its first wording on. A rule for several numerals together holds only
-  where no declared type fixes them. The revised specification had said so
-  since the day after the decision. The entry in POSITIONS was never brought in
-  line, and workers read the entry.
+  The curator's decision on numerals says that several numerals which share one
+  type take the narrowest default type that holds them all, `ZZ32` for `[0 1
+  3]`. The entry in POSITIONS lacked a condition from its first wording on:
+  this holds only where no declared type fixes that type. The revised
+  specification had said so since the day after the decision. The entry had not
+  been brought in line, and workers read the entry.
 
   The worker read the decision as a list of places, did not find the elements
   of an array on it, and stopped there. Its brief had told it to leave the case
@@ -66,9 +67,10 @@ method: >-
 
   4. The batch script. The head of every brief states the test once. Each item
   that a role sends on opens with its kind: open question, a question that
-  would change a decision, settled and to be fixed, or a matter of form. Only
-  the first two go to the curator, and the stage that merges the rungs applies
-  the test again. The planner applies it to the open questions of its own plan.
+  would change a decision, settled and to be fixed, or a question of the
+  record's or the workflow's own form, which is the coordinator's. Only the
+  first two go to the curator, and the stage that merges the rungs applies the
+  test again. The planner applies it to the open questions of its own plan.
 
   5. The curator's order, now in the decision on cleaning up defects as the
   work goes (P-180): an obvious error that a landing's review finds needs no go
@@ -84,8 +86,9 @@ worked: >-
   coordinator could keep. The 6 open ones all stood in the queue already.
 
   All five items that batches 38b and 38c had sent to the curator failed the
-  test. By the review of 38c, settling what had been carried as the curator's
-  questions cost 2.47M tokens in the hours of that batch, the triage included.
+  test. The review after batch 38c reckoned that settling what had been carried
+  as the curator's questions had cost 2.47M tokens in the hours of that batch,
+  the triage included.
 open: >-
   The sentence in the coordinator's skill still stood, since a change of what
   reaches the curator needs the curator's yes to its words. The first run with

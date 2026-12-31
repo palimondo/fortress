@@ -19,8 +19,8 @@ wrong: >-
   A report of that night put the waste at about 4.2M tokens, against 5.3M for
   which the whole run had been priced. 2.0M of it had been spent by then. The
   other 2.2M was an estimate for the steps that the new launch still had to
-  repeat. In the end that launch took 3.84M, 0.57M of it lost to a restart of
-  the machine at 02:26.
+  repeat. In the end that launch took 3.84M, 0.57M of it lost at 02:26, when
+  the new machine restarted and kept its disk.
 why: >-
   The rebuild came from the platform, and no record says why. By the report,
   two habits of the project made the loss larger.
@@ -28,26 +28,29 @@ why: >-
   While a batch is merged and tested, its merge stays on the local `main`, so
   that no untested code goes out, and until then nothing else is pushed from
   there either. The merge had begun at 21:25, two hours before the rebuild. A
-  review that a worker had corrected was committed on top of it and not pushed.
+  worker had corrected a review document, the one on when the work on arrays
+  comes, and committed it on top of this merge, so it was not pushed either.
   The boot note, which the coordinator reads after each compaction, and a
   question for the review queue waited in scratch notes.
 
   The tasks for the skill writer said "do not push". Its branch with the
   evening's skill changes was on this machine alone.
 
-  To do the corrected review and the skill changes again cost 393K tokens. The
-  rest was the run itself.
+  To correct that document once more and to do the skill changes again cost
+  393K tokens. The rest was the run itself.
 
-  A third cause was found at the restart. The platform builds a container from
-  the session's own branch, `blinded-fable`, and not from `main`. The skill has
-  one push command that moves `main` and two more branches together, this one
-  among them. That evening the coordinator had pushed `main` alone.
+  A third cause was found when the session came back. The platform builds a
+  container from the session's own branch, `blinded-fable`, and not from
+  `main`. The skill has one push command that moves `main` and two more
+  branches together, this one among them. That evening the coordinator had
+  pushed `main` alone, so the new machine started from the tree of about 17:30,
+  six hours old.
 done: >-
   The coordinator followed the part of the `cloud-container` skill on a lost
   container. It fetched `main` and ran the repository's setup script, which
   installs the tools, builds the tree and arms the transcript backup again. It
   built the batch's base again and launched the run with the same arguments ten
-  minutes after the restart. This works because each role of the batch's script
+  minutes after the rebuild. This works because each role of the batch's script
   looks first for a pushed branch of its own and takes over what is on it.
 
   A fresh skill writer did the lost skill changes again in four minutes. The
@@ -59,11 +62,14 @@ done: >-
   coordinator began to fetch it and launched without waiting for it. No case is
   known in which a run was resumed from a copied journal.
 worked: >-
-  The new launch took over the four rungs and their checks in 1 hour 23 minutes
-  and with 2.13M tokens, against 3 hours 52 minutes and 3.65M the first time.
-  One of the second checks found a defect that all the readers of the first
-  launch had passed. The conversation and the armed check-ins, timed messages
-  that wake the session, had survived the rebuild.
+  In the new launch the worker of each of the four rungs ran once more, and so
+  did its skeptic, the second worker who checks the rung. Each took over what
+  its earlier launch had pushed, and ran again what no log showed as finished.
+  That took 1 hour 23 minutes and 2.13M tokens, against 3 hours 52 minutes and
+  3.65M the first time. One of these skeptics found a defect that the skeptic,
+  the merge and the review of the first launch had passed. The conversation and
+  the armed check-ins, timed messages that wake the session, had survived the
+  rebuild.
 
   While the next batch was merged on 8 December, workers pushed their reports
   to branches of their own, and these were merged after the batch's push. So
@@ -73,10 +79,10 @@ worked: >-
   work twice, once as lost and once as done again, and an Opus worker had to
   check it.
 open: >-
-  Both habits stayed. The very task that had the skill changes done again said
-  "do not push", and so did those of the next day. During the merge on 8
-  December the coordinator again kept its notes in a scratch file until the
-  push.
+  Both habits stayed, and no rule came of the loss on either. The very task
+  that had the skill changes done again said "do not push", and so did those of
+  the next day. During the merge on 8 December the coordinator again kept its
+  notes in a scratch file until the push.
 
   The transcripts are saved only when a turn of the coordinator ends. At night
   these are the check-ins, 45 minutes apart. So nothing shows what the gate and

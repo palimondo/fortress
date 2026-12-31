@@ -2,16 +2,16 @@ episode: >-
   Report files of workers: Claude Code's Write tool refuses every subagent a
   file named REPORT.md, 186 times since September, which the project had taken
   for single cases; a rule made from two cases forbade workers to write
-  reports, and was turned twice in one evening, until they write them with Bash
-  and commit them
+  reports, and was changed twice in one evening; by its last form they write
+  them with Bash and commit them
 when: 2026-12-08
 matter: >-
   Workers write their findings into a file and commit it. On 8 December two
   workers had their report refused: "Subagents should return findings as text,
   not write report files." A subagent is a worker that the session starts with
   the Agent tool or in a workflow. The coordinator saved both reports by hand
-  and made a rule for its skill of it: a worker started with the Agent tool
-  writes no report file and puts everything into its final message.
+  and wrote a rule into its skill: a worker started with the Agent tool writes
+  no report file and puts everything into its final message.
 wrong: >-
   The curator learned of the rule that evening, when the coordinator told why
   it had saved another worker's report itself. Workers had always written their
@@ -83,8 +83,8 @@ worked: >-
   committed it. The changed batch script passed its checks, with three new
   cases for a missing file.
 open: >-
-  A later version of Claude Code can guard the shell too, and nothing would
-  tell of it before a report is missing.
+  A later version of Claude Code might refuse such files from the shell too,
+  and nobody would learn of it before a report is missing.
 from:
   matter: 96f13ae0-f15d.2 457ca95c-cc38.6,7
   wrong: 5e1a945b-af39.2,4 a8d64485-7028.1,2,5

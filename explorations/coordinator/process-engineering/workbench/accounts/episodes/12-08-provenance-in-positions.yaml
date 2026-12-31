@@ -1,8 +1,9 @@
 episode: >-
   POSITIONS, provenance in the curator's decisions: clauses on how a decision
-  came about were cut from ten entries, by one short scan in place of a
-  rewriting of all 108; two clauses that say whose words a decision holds were
-  cut too, since the scout's brief named them wrongly, and were put back
+  came about were cut from ten entries, nine of them found by one short scan in
+  place of a rewriting of all 108; two clauses that say whose words a decision
+  holds were cut too, since the scout's brief named them wrongly, and were put
+  back
 when: 2026-12-08
 matter: >-
   An entry of POSITIONS states what the curator decided, why and where it
@@ -13,10 +14,10 @@ matter: >-
   curator then had the other entries checked for the like.
 wrong: >-
   The clause broke a rule that the coordinator had read at its start. By its
-  own account it wrote one entry after the other in a hurry and tied the rule
-  to the case at hand. It left out a step that the same part of the skill
-  gives: for each sentence that is added, say which question of a reader it
-  answers, and take it out if there is none.
+  own account it wrote one entry after the other in a hurry and put the case
+  that had prompted the decision into its rule. It left out a step that the
+  same part of the skill gives: for each sentence that is added, say which
+  question of a reader it answers, and take it out if there is none.
 first_try: >-
   The coordinator set an Opus worker to rewrite all 108 entries in a worktree.
   The curator asked whether that was worth it, since the record had been
@@ -50,8 +51,8 @@ correction: >-
   brief so, and had itself told the curator before the scan that it expected
   both to be found.
 worked: >-
-  Ten entries lost a clause for good, the one that the curator had found among
-  them.
+  Ten entries lost such a clause for good: the one in which the curator had
+  found it, and nine of the eleven that were cut after the scan.
 from:
   matter: 13011933-5d54.1,2 74ae6846-8b58.1
   wrong: 97499b5e-b4a4.1 aa710656-1981.1,2,3

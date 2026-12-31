@@ -22,10 +22,11 @@ wrong: >-
   tokens, had to be loaded again.
 why: >-
   By the coordinator's own account it took the go to be for run 1 alone, since
-  the plan calls each run a batch, and did not ask how far the go reached
-  before the curator went to sleep. Then it took the stop for routine progress,
-  about which the rule says to keep quiet. The rule had been written for a
-  batch that runs. It did not mention work that has stopped and waits.
+  the plan names each run as a batch of its own, 38, 38b and 38c, and did not
+  ask how far the go reached before the curator went to sleep. Then it took the
+  stop for routine progress, about which the rule says to keep quiet. The rule
+  had been written for a batch that runs. It did not mention work that has
+  stopped and waits.
 done: >-
   The curator gave a go for all runs of batch 38, for as long as the weekly
   quota lasted. With that, run 3 needed no go of its own. It was to start once
@@ -34,9 +35,9 @@ done: >-
   The skill now says that one chat message goes out when the record landing,
   the last work after a batch, ends, or when work comes to wait on a go. It
   holds the result and the go that is needed, and nothing else. The skill says
-  that this goes before the other rules on quiet times, also before the "." at
-  a check-in, and gives the reason: without the message the work waits, and the
-  curator does not know it. A notification to the phone goes out for such a
+  that this rule overrides the others on quiet times, also the one on the "."
+  at a check-in, and gives the reason: without the message the work waits, and
+  the curator does not know it. A notification to the phone goes out for such a
   wait too, and names the go.
 second_case: >-
   The next morning the same rule did harm in another place. After a compaction
@@ -44,21 +45,25 @@ second_case: >-
   skill told it to leave out a running batch there. The curator read that climb
   batch 39 waited for a go, and asked how that could be while a run was going.
   The coordinator changed nothing at first, and offered to propose a new rule.
-  The curator called it common sense, to be fixed at once. This account now
-  names a running batch, by the stage that it is in and by whether its run has
-  stopped.
+  The curator called it common sense, to be fixed at once. What the coordinator
+  tells after a compaction now names a running batch, by the stage that it is
+  in and by whether its run has stopped.
 worked: >-
-  Runs 2 and 3 were launched without a wait. Each landing after that got its
-  message when its landing work ended, the first at 04:54 while the curator
-  slept, with the words that nothing waited. In the evening of 8 December the
-  curator, before going to sleep, gave a go for all runs of climb batch 39 at
-  once, and the coordinator wrote into the boot note what this go covers: each
-  run to its end, its review, its landing, and the launch of the next.
+  After this go, neither run 2 nor run 3 had to wait for another one. Each
+  landing after that got its message when its landing work ended, the first at
+  04:54 while the curator slept, with the words that nothing waited. In the
+  evening of 8 December the curator, before going to sleep, gave a go for all
+  runs of climb batch 39 at once, and the coordinator wrote into the boot note
+  what this go covers: each run to its end, its review, its landing, and the
+  launch of the next.
 open: >-
-  What the coordinator answers at a check-in while the curator is watching. The
-  curator had asked about a row of "." and half-sentences whether that is good
-  communication. The coordinator proposed to write one line when something has
-  changed, and nothing otherwise, and got no answer. The skill kept the ".".
+  No rule says to ask how far a go reaches when it is given.
+
+  It is also open what the coordinator answers at a check-in while the curator
+  is watching. The curator had asked about a row of "." and half-sentences
+  whether that is good communication. The coordinator proposed to write one
+  line when something has changed, and nothing otherwise, and got no answer.
+  The skill kept the ".".
 from:
   matter: cb835945-31bd.1 be9da13b-9384.1 08884eec-859f.3
   wrong: >-
