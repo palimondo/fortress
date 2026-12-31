@@ -1,8 +1,8 @@
-<!-- Report of the probe members, its methods rung, 31 December 2026: what the branch brings and how a rung takes it, how each test fails before it, what was run and compared, what the curator has to decide on R-773, and what is left open. Beside it: DESIGN.md, the design; record.md, what the record takes over; plan-versus-table.sh, the check of the class plan; way-a.patch, the trial for R-773. trial-members.patch is the design's trial, and the code replaces it. By an Opus worker. -->
+<!-- Report of the probe members, 31 December 2026: its methods rung, and in a part of its own, at the end, its second rung, the object expressions. For each: what the branch brings and how a rung takes it, how each test fails before it, what was run and compared, and what is left open; also what the curator has to decide on R-773. Beside it: DESIGN.md, the design; record.md, what the record takes over; plan-versus-table.sh, the check of the class plan; way-a.patch, the trial for R-773. trial-members.patch is the design's trial, and the code replaces it. By an Opus worker. -->
 
 # Members: which methods a type has
 
-The branch is `probe/members`, from `d1bbbfa4ca`. This is its first rung, the methods. The second, the object expressions, is not on it yet.
+The branch is `probe/members`, from `d1bbbfa4ca`. This is its first rung, the methods. The second has its own part at the end, "The second rung: object expressions".
 
 ## What the branch brings
 
@@ -15,7 +15,7 @@ The branch is `probe/members`, from `d1bbbfa4ca`. This is its first rung, the me
 | `OverloadingChecker`: overloads, return types, `override`, the names of operator methods | `readings`, `named`, `all` |
 | `AbstractMethodChecker` | the same, and `parameters` |
 | a dotted call, a field access, an assignment (`Common`, `Misc`) | `Members.dotted` |
-| a call of a functional method (`DeclarationChoice.isThere`) | `Members.has`, for the argument at `self` |
+| a call of a functional method (`DeclarationChoice.candidatesOf`) | `Members.isReplaced`, for the argument at `self` |
 | the methods that a body can name (`Decls`, `Thunker`, `Misc`) | `inherited` |
 | `ClassPlan`, for the class of a trait or an object | `all`, `inside`, `conditionsTo`, `parameters` |
 | `CodeGen`, for the owner of a call and the finder of a generic method | `typesOf`, `running`, `providedOf` |
@@ -164,7 +164,7 @@ The other rows that cite these files are about inference, coercions, sizes, or f
 ## For the reader
 
 - **The checks read under the type's own `where` clause now,** as its body does. Before, the overloading check read a declaration without it. No gated program shows a difference.
-- **`Members.has` says yes where it does not know** that the argument's type lies below the declaring trait. So a functional method that a conversion or a wider bound brings stays a candidate.
+- **A functional method leaves the candidates only for another candidate that replaces it.** Until `c7c4e325e9` it left them where the argument's type had replaced it. But that was asked of a trait of the program's own component alone, since the declaration names its trait without an api. So a call that only a coercion makes fit was refused where the trait was imported, 'Ambiguous coercion in call to function dip' (`53bc58634c`, in `OverrideOfImportedTrait`). The other way round, a call can name the trait's declaration alone, where the object that replaces it is not imported. Then it stays.
 - **`Members` compares parameters once for a declared type, not at each instance.** Two declarations that become equal only at an instance are both provided, as before.
 - **What I tried with one program each:** a union, an intersection and a type variable over an imported trait and one of the program's own (`programs/NearUnion.fss` with `FarTraits`), and a type that reaches one trait along three lines under different conditions (`programs/CondLines.fss`). Both paths answer alike. No gated test holds them.
 
@@ -175,3 +175,105 @@ The other rows that cite these files are about inference, coercions, sizes, or f
 **A rule for the skills:** a test that asks what a compile prints passes when the caches hold the compiled program already. To see it fail on the base, compile it there under another name.
 
 **Commands:** `explorations/perf-probes/members/plan-versus-table.sh FOLDER [TEST.fss …]`, about 6 minutes; it exits 1 at a difference.
+
+# The second rung: object expressions
+
+## What it brings
+
+**An object expression is checked and compiled as a declared object is.** Before the check it gets a name and a header: its `extends` clause, and the static parameters and `where` clauses around it. The checker's table holds it as an object of the component, so every check of objects reads it. After the check, as the last step of the desugarer, it becomes an object declaration at the top level, and a call of its constructor stands in its place. The code generator needs nothing new. All of it is in one file, `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ObjectExpressions.scala`.
+
+**This is the team's plan.** Their note in `AbstractMethodChecker` says that "the eventual plan is to lift all object expressions to become top-level objects with generated names", and that the checker "needs for object expression types to have names". Their switch, `Shell.setObjExprDesugaring`, turns it on.
+
+**Five special copies go:** `IndexBuilder.buildObjectExprIndex`, and what `AbstractMethodChecker`, `OverloadingChecker`, `TypeHierarchyChecker` (two) and `Members.ofExpression` had for object expressions. The code has 459 lines new, 293 of them this file, and 293 gone.
+
+**A message names the expression by its place,** "object expression at 19:12", since the generated name means nothing to a reader.
+
+## How a rung takes it
+
+| commit | what |
+|---|---|
+| `c631338c5e`, `b397f87364` | a defect of declared objects that the rung met: a function in a field's initial value that writes a `var` parameter stopped at run time, `IllegalAccessError`. Test, then code |
+| `53bc58634c`, `c7c4e325e9` | the methods rung's mend, above ("For the reader"). Test, then code |
+| `8795f41870`, `b06a30d23e` | the tests |
+| `1b706049d2` | the code, with the deletions |
+
+**What it leans on.** On the methods rung: `AbstractMethodChecker`, `OverloadingChecker` and `Thunker` read the table there, and so they need no word on object expressions. Without that rung it would be written over the older listing of a declared object's methods, which knows an object by its name too. I did not try that. On `takes` it does not lean: of its changes only one line of `OverloadingChecker.toMethodArrows` meets a line of `takes`, the receiver of a declaration. On `ab98b56e49`, the methods rung before `takes`, `git merge-tree` gives that one conflict in the code, and that side's lines are right as they stand. I did not build it there.
+
+## The early trials
+
+None turned the design round. "Team" is their converter of 2008 (`git show 9e6082f875^:ProjectFortress/src/com/sun/fortress/compiler/desugarer/ObjectExpressionVisitor.java`). Each runs with one answer at four threads, at one thread, and under walk (`folded` but for walk, R-1519).
+
+| what | how the team did it | how it is here | test |
+|---|---|---|---|
+| inside a generic method of a generic trait, called from a generic function; with a size and an operator as static parameters | the object takes all static parameters around it: of the trait, then of the method | the same, with their `where` clauses | `Maker.make`, `second`, `folded` |
+| a mutable variable, written from a parallel loop and inside `atomic` | a generated object holds the variable, and every use in its scope is rewritten to go through that | the object gets a function that reads the variable and one that writes it. They share the cell that the code generator already makes for a captured variable, so the scope stays as written | `shared` |
+| a `var` field or `var` parameter of the object around it | the same container | the same two functions | `Around` |
+| an exit to a label around it | the object gets a function that exits. It has the type of the exit's value, "a cheat", since the bottom type had no name | the same function, with the bottom type | `out` |
+| a method of the object around it | the outer `self` becomes a parameter, and calls go to it | the same | `ofMethod`, `ofBoth` |
+| one expression inside another | they count the nesting | the inner one is lifted first, and what it needs passes through the outer one | `within` |
+| two evaluations are two objects | each calls the constructor | the same | `alone() SEQV alone()` |
+
+The tests are in `compiler_tests/ObjectExpressions.fss`.
+
+**A decision, by P-210: the cell in place of their container.** Their idea is that a variable which an object shares lives in a cell of its own. The code generator has that cell by now (`MutableFValue`), for closures. So their container would be a second one, and the rest of the scope would have to be rewritten for it. I took the cell. The cost: a read of such a variable inside the expression is a call of a function.
+
+**Tried too, one program each, all as under walk:** an expression in the initial value of a field and of a top-level variable; as an argument, an operand and both arms of an `if`; in a comprehension and a parallel loop; in a trait with a self parameter; one that extends two traits; one that extends nothing; a `typecase` that names a captured variable again; a captured varargs parameter, tuple binding and local function, also one that calls itself through the expression; a thrown exception; and two components whose expressions stand at the same line and column.
+
+## How each test fails before it
+
+On `d944027a41`, or on the tree named:
+
+| test | what it says there |
+|---|---|
+| `ObjectExpressions`, was `XXXObjExprRungS` | 'No such method Step.up.' |
+| its functional methods, `Pile` | on this rung's first form: the call `size(self)` found no declaration, and the compile ended without a word |
+| `ObjectExpressionMembersRefused` | no error: R-1303 and R-1312 |
+| `ObjectExpressionMethodTypesFromImplemented`, was `XXX…` | 'Missing parameter type for k' |
+| `VarFieldCapturedCompiled` (one library) | `IllegalAccessError` |
+| `OverrideOfImportedTrait` | 'Ambiguous coercion in call to function dip' |
+
+**Two tests whose words change:**
+
+- `XXX6an`, of the team. Its object expression gives no body for the abstract `m`, and the test expected no word on that, since their check was switched off. Now the error is there, so the test expects one more: 'The inherited abstract method m(self:T):() from the trait T has no concrete implementation in the object expression at 22:5 in component Compiled6.an.', and "3 errors" for "2 errors". Both errors that it had stay.
+- `XXXSelfTypeObjectExprWrong`, of the revival. Before: 'An object expression extends Shape[\Pt\], whose self parameter is Pt, but the object expression is not a subtype of Pt.' Now: 'An object expression at 10:9 extends Shape[\Pt\], whose self parameter is Pt, but object expression at 10:9 is not a subtype of Pt.'
+
+## What was run
+
+On `1b706049d2`, three other workers beside (load 8 to 12):
+
+- **Both libraries** compile. Compared with the build of `d1bbbfa4ca`, the class files are as after the methods rung: of the prelude's 588 none differs, of the one library's 3544 the same four. The library holds no object expression.
+- **Every expected failure** of `compiler_tests/` and `one_library_tests/`, with the link tests that they need: 709 and 47 runs, as expected. One passes since this rung and is promoted, `ObjectExpressionMethodTypesFromImplemented`, beside `ObjectExpressions`.
+- **The nearest compiled tests** of the methods rung, 237 files, 377 runs, since the choice among candidates changed: all pass. And the tests of `compiler_tests/` whose program holds an object expression, 21 runs: all as expected.
+- **Under walk**, since the name binding and the desugarer of getters are both paths': the 36 programs of `tests/` that hold an object expression, or refuse one, against `d1bbbfa4ca`. @WALKCMP@
+- **At four threads and at one:** `ObjectExpressions` with both libraries, `VarFieldCapturedCompiled`, and the programs of the early trials.
+- **Unit tests:** @JUNIT@
+- **The specification's examples:** `Expr.Object.a` and `Expr.Object.b` compile and run. `Expr.Object.c` is refused, as its section says: it declares a new functional method, `opr |self|`, and calls a method that the extended trait does not have. Walk runs it.
+- **Not run:** the other compiled tests, the interpreter's suites, the count stage. The checker's time I did not measure: a component without an object expression is only searched for one.
+
+## The rows
+
+| row | |
+|---|---|
+| R-375 | ends: an object expression compiles and runs |
+| R-1303 | ends: an abstract method without a body is refused, as walk does |
+| R-1312 | ends: an object expression that extends a value trait is refused, as walk does when it evaluates it |
+| R-1846 | ends: its program prints `v: 3` on both paths |
+| R-597 | stays, for walk alone: compiled, its program `tests/XXXComprisesObjectExpressionUnlisted.fss` is refused, 'Invalid comprises clause: S has a comprises clause but its immediate subtype object expression at 17:9 is not eligible to extend it.' Walk prints `f(S)`. Its check at load reads declared types alone (`ComprisesCheck`) |
+| R-405 | its part on an object expression ends. A function's untyped parameter, and walk's reading of a trait's method, stay |
+
+**Limits that a program with an object expression meets, and that a declared object meets too:** a local variable without an initial value (R-1001, R-1154; the team's `tests/objectCC_label.fss` stops there, and runs with one written), a `bool` static parameter as a value (R-1844), a local function with static parameters (R-304) or two of one name (R-1203), a contract at a method (R-701), and `spawn` (R-82). A closure meets this one: a variable that changes, whose type names an operator parameter, dies at run time, `IncompatibleClassChangeError` (R-1763). One that does not change is right.
+
+**The team's ten `tests/objectCC*.fss`:** eight run compiled, with walk's answers. `objectCC_label` stops as above. `objectCC_staticParams` is refused, and rightly: its `z(): ZZ32` redeclares a `z(): Boolean`.
+
+## For the reader
+
+- **A name cannot clash:** it is `object`, a mark that no program can write, and the line and column.
+- **The checker can visit one expression twice,** as an argument of an overloaded call, with other types around it. So a method that gives no type has it inferred again at each visit (`Thunker.primeObjectExpression`).
+- **`NestedSTypeEnv.selfOf`** says on which `self` a naked method call goes: the expression's, or one around it.
+- **An expression's functional methods are found in it alone.** From outside, the traits' declarations are, and the run finds the expression's. A declared object's are found everywhere.
+
+## Found beside it
+
+- **Walk stops at an operator that a function has as a static parameter,** '** bug! Expect all oprefs to be top level ODOT', with an object expression and without: `sq[\T extends Joins[\T, ODOT\], opr ODOT\](t: T): T = t ODOT t`. It is the place that R-1519 names, `Evaluator.getOp`. So of `ObjectExpressions` only `folded` does not run under walk.
+- **Walk counts an overridden functional method where a coercion decides,** 'Ambiguous coercion': a new expected failure, `tests/XXXOverrideBesideCoercionWalk.fss`, and a draft row in `record.md`.
+- **A compile that ends with an error of no text prints nothing and exits 0,** and makes no jar. I met it when a call had no candidate left and no reason for it. Since `c7c4e325e9` no program that I know of gets there.

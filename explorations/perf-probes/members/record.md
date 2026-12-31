@@ -70,3 +70,54 @@ All of `scala_src/useful/STypesUtil.scala`, but for the last two.
 | `paramTySchemaWithoutSelf`, `makeLiftedArrowWithoutSelfFromFunctional` | a method's parameter types without self as a type schema; the first with their note "Remove this" | `Members.parameters` |
 | `Common.traitTypesCallable` | the trait types as which a value can be called, with the union as an open case | `Members.types`, the union's case built |
 | `CodeGen`'s reading of inherited operator methods over these functions | the same | the same place, over `Members` |
+
+# The object expressions rung: what the record takes over
+
+"Before" is `d944027a41`, the methods rung with `takes`' first rung taken in. The code is `1b706049d2`.
+
+## Rows that end
+
+| row | what holds now | test |
+|---|---|---|
+| R-375 | An object expression compiles and runs: the checker's `ObjectExpressions.named` gives it a name and a header, and `ObjectExpressions.lifted` makes it an object declaration at the end of the desugarer. | `ObjectExpressions`, was `XXXObjExprRungS`: the row's reproducer |
+| R-1303 | An object expression that leaves an inherited abstract method without a body is refused, with its place. | `XXXObjectExpressionMembersRefused`; also `XXX6an`, of the team |
+| R-1312 | An object expression that extends a value trait is refused, 'non-value subtype of value type'. | `XXXObjectExpressionMembersRefused` |
+| R-1846 | A method of an object expression finds the others that it alone declares, also one without a result type. | `ObjectExpressions`, `ownMembers` |
+
+## Rows that change
+
+- **R-597** stays, for walk alone. Compiled, the program is refused, 'Invalid comprises clause', as before. Walk prints `f(S)`: `ComprisesCheck` reads declared types alone.
+- **R-405:** its part on an object expression ends: `ApiTypeExtractor` walks an object expression as an object. Its reproducer, `XXXObjectExpressionMethodTypesFromImplemented`, is `ObjectExpressionMethodTypesFromImplemented` now, so the row needs another: a function's untyped parameter, compiled, and walk's `tests/XXXTraitMethodTypesFromImplementedWalk.fss`. In the row's first field, "and an object expression's" goes.
+- **R-693, R-665** stand, for walk: the same programs are refused compiled.
+- Rows that name `XXXObjExprRungS` or 'Can't compile ObjectExpr' as what stops a program: R-1303, R-1312, R-1846, in their last field.
+
+## New rows, drafts
+
+- a function in the initial value of an object's field that writes the object's `var` parameter stopped at run time, `IllegalAccessError`: `object Around(var w: ZZ32) add: ZZ32 -> () = fn (k) => w := w + k end` | FIXED, `b397f87364` | implementation gap (codegen) | `basic/objects.tex`, "Object Declarations" | `ProjectFortress/one_library_tests/VarFieldCapturedCompiled.fss`
+- under walk, a call that only a coercion makes fit counts a functional method that the object's `override` has replaced: 'Ambiguous coercion' at `m(O, k)`, for `T` with `m(self, x: Deg)` and `O extends T` with `override m(self, x: W)`, where `Deg extends W` and both take a `ZZ32` by coercion | implementation gap (walk) | `basic/traits.tex`, "Method Declarations" | `ProjectFortress/tests/XXXOverrideBesideCoercionWalk.fss` | siblings: R-694, R-1760. Compiled it runs (`compiler_tests/OverrideOfImportedTrait`).
+
+## Facts whose text changes
+
+- **F-625:** both paths turn an object expression into a declaration of its own. Compiled, `ObjectExpressions` does it in two steps: a name and a header before the check, since the checker needs a type for `self`, and the declaration after it, since only then the types of the captured variables are known. A captured variable becomes a hidden value parameter. One that can change becomes a function that reads it and one that writes it, over the cell that the code generator makes for a captured variable. An exit becomes a function, and the `self` around it a parameter. `Shell.getObjExprDesugaring()` is set by `compile`, `link` and `build`.
+- **F-442:** for `OverloadingChecker.objectExpressions`, `STypesUtil.allMethodsOfObjectExpr` and `IndexBuilder.buildObjectExprIndex` read `ObjectExpressions.declaredIn`, whose objects `IndexBuilder` puts into the component's table, so that the checks of an object read them. Its three limits go (R-375, R-1846, R-1303).
+- **F-469:** the types that a method leaves out, compiled: an object expression's method too. The sentence "a method with static parameters of its own, an object expression's method (R-405) and a local function are not read" loses its second item, and its test is `ObjectExpressionMethodTypesFromImplemented`.
+- **The fact on value traits** (`traits.tex`, "Value Traits"; its limit names R-1312): the limit goes.
+- **The fact on the glue classes** (its sentence "No object expression compiles (R-375)"): the sentence goes.
+- **F-408:** a functional method leaves the candidates where another candidate replaces it in the type of the argument at `self` (`DeclarationChoice.candidatesOf`, `Members.isReplaced`), whichever component declares the two.
+
+## Sentences of the skills that change
+
+- `references/compiler.md`, "What the compiled path cannot compile yet", its first sentence: "The code generator has no case for `spawn` and an array literal, such as `[1 2 3]`."
+- `references/compiler.md`, the point '... should be a subtype of the ...': its last sentence goes ("In an object expression, test the rule with a `typecheck` test, as …"). `XXXObjectExpressionGetterReturnType` stays as it is.
+- `references/revival-changes.md`, "Write every parameter type": "A trait's or object's method also takes it" becomes "A method of a trait, an object or an object expression also takes it", and the sentence "The compiled checker refuses an object expression's untyped parameter, also where an inherited abstract method gives its type." goes.
+- `references/sources.md`: the lines that give the sources of these, and the one that names `compiler_tests/XXXObjExprRungS`.
+- New, for `references/compiler.md`: "An object expression is compiled as an object: `ObjectExpressions` names it before the check and lifts it after. A message names it by its place, `object expression at 19:12`."
+
+## The team's pieces that go, and where their ideas live on (P-210)
+
+| piece | its idea | where it lives on |
+|---|---|---|
+| `IndexBuilder.buildObjectExprIndex` | an index for an object expression, "helpful" in "some circumstances", with their note that its functions should reach the component's own maps | `IndexBuilder`, over `ObjectExpressions.declaredIn`: they do now |
+| `AbstractMethodChecker.checkObjectExpression`, `traceObjectExprMethods` | the check of the inherited abstract methods, switched off since "the typechecker needs for object expression types to have names" | `checkObjectDeclaration`, which reads it as an object |
+| the comment in `Functionals` on the "bogosity" of `self` in an object expression | a naked method call is rewritten after the check, to work around `self` having the type of the supertraits alone | not needed: `self` has the expression's own type |
+| `compiler/desugarer/ObjectExpressionVisitor.java`, gone since `9e6082f875` | the lifting | `ObjectExpressions.lifted`. Their container for a mutable variable lives on in the code generator's cell |

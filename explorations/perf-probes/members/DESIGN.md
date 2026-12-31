@@ -47,7 +47,7 @@ Walk already lifts them to generated top-level objects. So did the team's conver
 1. **Before the check** the expression gets a generated name and a header in the component's table: its `extends` clause, and all static parameters around it, as the team did. Inside, `self` has that named type. The ordinary checks then see a declared object, and the special copies go. Outside, the type stays the meet of the listed types, since new methods are not part of it (`expressions/object.tex`).
 2. **After the check**, in the desugarer, the body becomes an `ObjectDecl`. Captured variables become value parameters, mutable ones a box, the outer `self` a parameter, an exit a function. The index is rebuilt after the desugarer, so the code generator should need little. The team's ten tests `objectCC*.fss` are the measure.
 
-Not built yet. `Lifted.fss`, lifted by hand with a type variable and a captured string, compiles and runs.
+Built as the second rung, with a function that reads and one that writes in place of the box (`REPORT.md`, its second part). `Lifted.fss`, lifted by hand with a type variable and a captured string, compiles and runs.
 
 ## The rows
 
