@@ -12,7 +12,7 @@ States: design, design stands, building, with the reader, ready.
 
 | branch | state | brings | leaves open |
 |---|---|---|---|
-| `probe/takes` | design stands, building, since 11:00 UTC on 31 December | one value that says what a declaration takes: how many values, of which types, under which condition; four rungs, the first of them with no change of a verdict | R-1544, a decision not taken: the team's own tests declare a pair that the rule refuses; 11 of the 32 rows stay, with reasons; a last commit for four rows needs `dispatch` too |
+| `probe/takes` | building: rung 1 pushed (`b914c5fbdd`, no class file differs), rung 2 next, 31 December, 11:45 UTC | one value that says what a declaration takes: how many values, of which types, under which condition; four rungs, the first of them with no change of a verdict | R-1544, a decision not taken: the team's own tests declare a pair that the rule refuses; 11 of the 32 rows stay, with reasons; a last commit for four rows needs `dispatch` too |
 | `probe/dispatch` | design stands, building, since 10:36 UTC on 31 December | one answer, made at compile time, to when a declaration may run and at which static arguments | four decisions not taken, one on P-48: what `T` becomes in the library's `APPCOV`; its conditions and numbers of values wait for the code of `takes` |
 | `probe/members` | design stands, building the methods, since 10:52 UTC on 31 December | one table of the methods that a type has, read by the checks, the calls and the code generator; then object expressions, a rung of its own | R-773: which members a conditional `extends` scopes, a decision not taken |
 | `probe/test-tracks` | building, since 10:06 UTC on 31 December |  |  |
@@ -25,7 +25,7 @@ For the curator, through the coordinating session, as decisions not taken:
 
 - `dispatch`: P-48 at the library's `APPCOV`, with a list comprehension that was run (on the held list of `main`). A generic arm with as many static parameters as the call, of which nothing fixes one: by position as P-45 lines them up, or the bound by P-48; built by position, as today. The declaration that the static call chose, at the checker's instance or at the bound (R-538). A size that nothing fixes (R-446).
 - `members`: which members a conditional `extends` scopes (R-773; on the held list of `main`).
-- `takes`: the pair of methods that the Return Type Rule refuses (R-1544; on the held list of `main`). Which reading of a varargs declaration goes first where a pair fits as two values and as one, unless the specification settles it by "most specific"; built one by one.
+- `takes`: the pair of methods that the Return Type Rule refuses (R-1544; on the held list of `main`). That a varargs declaration takes a pair as two values before it takes it as one is settled by the specification ("most specific"), and is no decision.
 
 Draft rows, the program run first:
 
