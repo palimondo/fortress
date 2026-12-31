@@ -13,7 +13,7 @@ You load this part at every boot, so that work goes to somebody else at the mome
 
 ## Before you send somebody
 
-**Look first who has the answer already.** A report on file may hold it, or you read it this morning. A worker that has read the material still has it after it finished: send it the new question, and it answers without a new search. A workflow may have done such a job before ("What exists already", below).
+**Look first who has the answer already.** A report on file may hold it, or you read it this morning. Our own past is studied already in large part (`references/analysis.md`, "Finding out what happened"). A worker that has read the material still has it after it finished: send it the new question, and it answers without a new search. A workflow may have done such a job before ("What exists already", below).
 
 **Cut the job where the judgement changes and a finished piece can be handed on.** To find what was said, measured or built takes little judgement. To make a report, a page or a program from it takes much more. To weigh what it means for the design takes the most, and whoever weighs should find the material ready. So a large job is often three pieces, and each goes to the smallest model that does it well. A strong model that gathers is paid for a search that a small one does as well. A small one that writes or programs leaves something that must be done again. If you doubt that the smaller one can do a piece, let it try a sample, and look at the result.
 
@@ -91,7 +91,7 @@ The curator follows the work in the app and looks there for what was ordered. A 
 
 ### What a worker has
 
-- It loads `fortress-repo` by itself if its task touches the repository. The parts of this skill are unknown to it, so name the one that it needs by its path, such as `.claude/skills/coordinator/references/analysis.md` for a study.
+- It loads `fortress-repo` by itself if its task touches the repository. The parts of this skill are unknown to it, so name the one that it needs by its path, such as `.claude/skills/coordinator/references/analysis.md` for a question about our past.
 - It commits its own files on its branch and pushes them. The brief need not ask for it. It runs its own tests. The gate runs the whole suites once, on the merged tree, so a suite that a worker runs before is run twice.
 - A probe puts its report, patch and programs into the `probes/` folder that its brief names. A report that only feeds another report goes into an `evidence/` folder beside it, with no line in the index, so that a study has one line there.
 - The Write tool refuses a worker a `.md` file whose name begins with REPORT, SUMMARY, FINDINGS or ANALYSIS. `fortress-repo` tells it the way around. A worker without that skill needs another file name.
@@ -99,6 +99,7 @@ The curator follows the work in the app and looks there for what was ordered. A 
 
 ### What exists already
 
+- The studies of our own work, and what readers marked in the talk: `references/analysis.md`, "Finding out what happened".
 - `workbench.py ID -C 2` prints a message in its place, so what has a known ID needs no scout. `--workers DATE now | grep -i WORD` finds earlier workers. `--brief ID` and `--report ID` show what one was told, and what it gave back. `--help` shows the rest.
 - `.claude/skills/*/references/sources.md`: where each rule of a skill came from. `research/authorship.md`: who wrote what in the team's code.
 - What a brief on design has to know: the decisions P-190, P-193, P-198 and P-210, and the nine steps, `references/road.md`.

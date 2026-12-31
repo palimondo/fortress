@@ -1034,3 +1034,14 @@ The study: `explorations/coordinator/process-engineering/ledger-origins-2026-12-
 - `SKILL.md`, "The record: what goes where", and `references/record.md`, the term "row" and the pointer to a row: brought in line with that definition. The coordinator's task.
 - `references/batch.md`, "Planning it": the probe of a finished patch mends the open rows of the patch's files. The curator, `c7bf1876-9895`, "by file in hand should be the standing rule", P-180; and `fb5b4c77-42bb`, by which the worker of a finished patch only applies and tests it. That the work then falls to the probe: the coordinator.
 - `references/batch.md`, "Planning it": the planner reads the list of the open gaps. The curator, `c7bf1876-9895`, "inventory for the planning", and `efa3eed2-da27`. The 200K tokens: the 150K of before, and the coordinator's measure of the two lists, 35K and 12K.
+
+## The way to our own past, 2026-12-31
+
+The curator, `5d99a077-0a69`, 2026-12-31, 08:24 UTC, as the coordinator's task quotes it: "don't forget to document these in the workbench skill, so that next time you know about them", and "Is the trigger in the coordinator skill for when and how to use the workbench correct, or do you need improvements there?" The count: `explorations/coordinator/process-engineering/kaizen-timeline-2026-12-31/evidence/reuse-in-this-round.md`. The way itself is the coordinator's.
+
+- `SKILL.md`, "Look first whether it is known": the past of our own work, and the three moments at which it is asked. "The parts": `analysis.md` for every question about it, `workbench.md` for a study that reads much. The coordinator.
+- `references/analysis.md`, "Finding out what happened": written anew. The question comes before the words, the earlier studies before a new one, and each level leads to the next. All nine findings, seven of them worked out twice: the count. The forms of `map.py` and `marks.py`: tried by the coordinator, and read in the programs by the skill writer. An episode ends with a compaction: `workbench/phases/PHASES.md`, "Weak spots".
+- `references/analysis.md`, the opening: three tools in place of one. "Asking what is owed": `--context`, `--back`, `--topic` and `--became` stand in the section before it now. "Measuring": the pointer to `STUDIES.md` too. The skill writer.
+- `references/workbench.md`, "The lenses", new: each lens by its question, from `PHASES.md`, and where those that nobody grows end. That a stored copy of `events` hides what came after it: `PHASES.md`, "In short", and `stored` in `events.py`.
+- `references/workbench.md`, "A study": the earlier studies come first, and when a study is finished. The three studies of 25 December in the scratch folder: the coordinator's task.
+- `references/delegating.md`, "Look first who has the answer already", "What a worker has" and "What exists already": pointers to the section. The coordinator.
