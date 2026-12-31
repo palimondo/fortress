@@ -9,16 +9,18 @@ matter: >-
   The curator asked on 27 September why one small rung took hours, and on the
   29th why batch 6.5b, with two rungs, had taken millions of tokens for 280
   lines of code. Both rungs had run the whole interpreter suite, some 440
-  tests, three times, as rungs had done since batch 4: twice on the unchanged
-  tree and once after their edits, 25 to 75 minutes a run. Then they had
-  compared all that the tests print. The second run on the unchanged tree was
-  there because 18 tests print something else each time.
+  tests, which the reports call the corpus, three times, as rungs had done
+  since batch 4: twice on the unchanged tree and once after their edits, 25 to
+  75 minutes a run. Then they had compared all that the tests print. The second
+  run on the unchanged tree was there because 18 tests print something else
+  each time.
 wrong: >-
-  - The comparison found no defect that the tests had missed. A reviewer looked
-  for one in the reports of eleven rungs. In batch 4 an edit had changed the
-  output of eleven tests, and all eleven also failed, which the gate sees. The
-  18 tests are the team's own. They use random input or measure time, and pass
-  or fail rightly whatever they print.
+  - The comparison found no defect that the tests had missed. A reviewer read
+  the reports of eleven rungs from several batches for one, and there was none.
+  The nearest was a rung of batch 4, whose edit had changed what some tests
+  print. All of these tests failed as well, and the gate sees a failure without
+  any comparison. The 18 tests are the team's own. They use random input or
+  measure time, and pass or fail rightly whatever they print.
 
   - The waiting was the largest cost. The prompt cache holds an agent's context
   for five minutes. If one call takes longer, the agent's next call writes the
@@ -81,15 +83,16 @@ worked: >-
   Batch 7b ran by these rules in the night to 30 September. By its review
   (`reviews/batch-7b-review.md`) it wrote 6.0M tokens for four rungs, all its
   stages from the rung workers to the landing included. That is 1.5M a rung,
-  where batch 6.5b had written 17.1M for two rungs, 8.6M a rung. Another 1.2M
-  was lost to a restart and to the weekly limit. Rungs differ in size, so this
-  is no exact comparison. No call waited longer than 292 seconds, and no agent
-  lost its cache. One habit lived on: the worker, the skeptics and the repair
-  of one rung ran the whole compiler and library suites five times in all, 8
-  minutes each, and found nothing by it.
+  where batch 6.5b had written 17.1M for two rungs, 8.6M a rung. On top of the
+  6.0M, 1.2M was lost to a restart and to the weekly limit. Rungs differ in
+  size, so this is no exact comparison. No call waited longer than 292 seconds,
+  and no agent lost its cache. One habit lived on: the worker, the skeptics and
+  the repair of one rung ran the whole compiler and library suites five times
+  in all, 8 minutes each, and found nothing by it.
 open: >-
-  That no rung compares output stood as a default until the curator had looked
-  at it.
+  The curator had not decided yet that no rung compares output. It was in force
+  as a default, that is, until the curator said otherwise, and by 30 September
+  it still stood on the list of points for the curator's review.
 from:
   matter: >-
     e8320ded-4136.1 7a41d61a-7d0f.2 ce9db3a6-be39.10,11 a7847b47-7b31.4

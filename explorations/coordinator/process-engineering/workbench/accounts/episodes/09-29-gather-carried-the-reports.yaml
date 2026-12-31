@@ -42,7 +42,9 @@ done: >-
   journal, the file in which the Workflow tool keeps each agent's result, and
   writes it to the file without passing it through the agent's context:
   `journal-text.py --out FILE FIELD LABEL`, where FIELD is the part of the
-  result, such as `reportText`, and LABEL the agent, such as `rung:T`. One
+  result, such as `reportText`, and LABEL the agent, such as `rung:T`. The tool
+  finds the journal by itself: it takes the latest one in which the merging was
+  the last agent to start. For any other run `--journal PATH` names it. One
   sentence for all agents says what to do after a compaction of their own: read
   the own brief and the own files again, and not the coordinator's.
 not_taken: >-

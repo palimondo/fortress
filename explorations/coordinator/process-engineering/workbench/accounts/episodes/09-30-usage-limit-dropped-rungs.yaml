@@ -11,12 +11,12 @@ matter: >-
 wrong: >-
   The script tried each agent three times within seconds, and each try was
   refused. It then read a skeptic that returned nothing as a refusal, called
-  the judge, and read a judge that returned nothing as an order to drop the
-  rung. So it marked three finished rungs as dropped and began to merge the
-  fourth alone. The merging failed at the limit too, and only this kept the
-  fourth from landing without the others. Had the limit ended before the
-  merging began, one rung would have landed, and the other three would have
-  stood in the record as not landed.
+  the judge, the agent that rules on what follows a refusal, and read a judge
+  that returned nothing as an order to drop the rung. So it marked three
+  finished rungs as dropped and began to merge the fourth alone. The merging
+  failed at the limit too, and only this kept the fourth from landing without
+  the others. Had the limit ended before the merging began, one rung would have
+  landed, and the other three would have stood in the record as not landed.
 why: >-
   The three tries had been built for another case, a single agent that comes
   back empty while the others work. There an attempt at once is right, and the
@@ -34,16 +34,20 @@ done: >-
   an agent fails with a message that names a usage or rate limit. It also stops
   when a rung worker, a skeptic or a judge has returned nothing three times,
   since an empty answer does not say why the agent died. Nothing is decided
-  after that. An empty answer of the merging, the review or the gate is never
-  read as a decision about a rung, and these stages kept their old course. The
-  script has no clock and cannot wait for the end of a limit. The coordinator
-  has to resume it, and a scheduled check-in can do this at night.
+  after that. The later stages go on as before if they return nothing and no
+  message names a limit. A merging without an answer ends the run, the gate is
+  run once more, and without a review the batch lands on its gate and the
+  missing review is reported. None of this drops a rung. The script has no
+  clock and cannot wait for the end of a limit. The coordinator has to resume
+  it, and a scheduled check-in can do this at night.
 worked: >-
-  In stubbed runs only. The limit was let fall at five places of a batch, and
-  the script stopped each time without dropping a rung. One of these runs
-  repeated the sequence of batch 7b, and the old script failed it. The first
-  version of the change had left out the rung worker, and this was mended a few
-  minutes later.
+  In stubbed runs only. In four of them the limit fell at a skeptic, once as an
+  empty answer and once as a message, at the gate, and at the last rung worker,
+  and the script stopped each time without dropping a rung. A fifth resumed the
+  first of them, and all four rungs landed. The first repeated the sequence of
+  batch 7b, and the old script had dropped three rungs in it. The first version
+  of the change had left out the rung worker, and this was mended a few minutes
+  later.
 from:
   matter: 62c774ab-4aea.1 fa7524aa-4190.2
   wrong: 8896587f-891f.4

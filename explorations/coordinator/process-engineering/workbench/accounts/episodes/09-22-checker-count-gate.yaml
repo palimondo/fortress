@@ -31,15 +31,17 @@ wrong: >-
 why: >-
   By the review of the stage (`coordinator/checker-gate-review.md`):
 
-  1. The number does not tell progress from harm. When the checker finds errors
-  in an api file of the library, it stops checking that file there. Whoever
-  repairs these errors lets the later checks run on the file for the first
-  time, and they find new ones. The rung in question had repaired the 30
-  defects that it was made for, and the count went up from 93 to 103. Nor can
-  the changes of two rungs be added up. One rung's change, measured alone, left
-  33 errors of the 93, and another's, alone, left 102. By addition the two
-  together would leave 42. Measured together, they had left 23 or 41, depending
-  on where in the checker the first change was made.
+  1. The number does not tell progress from harm. The checker puts each api
+  file of the library through several checks, one after the other, and if one
+  of them finds errors, the later ones do not run on that file. Whoever repairs
+  these errors lets the later checks run on it for the first time, and they
+  find new ones. The rung in question had repaired the 30 defects that it was
+  made for, and the count went up from 93 to 103. Nor can the changes of two
+  rungs be added up. One rung's change, measured alone, left 33 errors of the
+  93, and another's, alone, left 102. By addition the two together would leave
+  42. Measured together, they had left 41. They had left 23 if the first of the
+  two, which relaxed a rule of the checker, relaxed it also in the check that
+  compares overloads.
 
   2. The declared 102 had been measured on a copy of the library, an hour
   before the rung made its own edit. The rung then had to write one clause
@@ -54,10 +56,11 @@ why: >-
   4. The curator had asked about exactly this. Nine minutes after the go for
   the batch came the question whether numeric targets in the briefs could halt
   it. The coordinator answered within half a minute, without opening the
-  script, that they could not. At worst a judge would declare the measured
-  number, and the gate would run once more. In fact no judge could change the
-  declared number, the second gate would have been red as well, and after a
-  second red gate the script ends the run.
+  script, that they could not. At worst a judge, the agent that rules on what
+  follows a refusal or a red gate, would declare the measured number, and the
+  gate would run once more. In fact no judge could change the declared number,
+  the second gate would have been red as well, and after a second red gate the
+  script ends the run.
 
   5. The curator had doubted the count when it was first proposed, on 20
   September, since it does not say how much work is left. The coordinator had
@@ -65,13 +68,14 @@ why: >-
   sentence in a list of things to prepare, and the curator's yes was to the
   list.
 method: >-
-  The curator remembered having been against the stage, and asked that this
-  memory be doubted too. So one Opus worker got both tasks, and needed nine
-  minutes. First it looked up every sentence of the curator's about the stage,
-  with its time, and set beside them what the coordinator had claimed and what
-  then happened. Then it described what the stage is for, what it stops in
-  fact, and six ways to change it, each with what it costs and what it would
-  let through.
+  The curator remembered having been sceptical of the stage, and asked for two
+  things: a check of this memory against the talk, and a new look at how the
+  stage had been built and what else was possible. One Opus worker did both in
+  nine minutes. First it looked up every sentence of the curator's about the
+  stage, with its time, and set beside them what the coordinator had claimed
+  and what then happened. Then it described what the stage is for, what it
+  stops in fact, and six ways to change it, each with what it costs and what it
+  would let through.
 done: >-
   The stage now only reports. The gate still counts, commits its table, which
   has a row for each api file and the total, and prints the change beside the
@@ -80,10 +84,10 @@ done: >-
   every row which is new or has risen "must be explained as the consequence of
   a named rung edit", with file and line. A row that cannot be explained so
   goes to a judge and a repair. The skeptic, the agent that checks a single
-  rung, compares the total in the rung's table with the one in its report. Only
-  what is plainly wrong and can be mended within a run is still red: the
-  checker crashes at a new place, the stage ran on an old copy of the checker,
-  or the table has no total.
+  rung, compares the total in the table that the rung has committed with the
+  total that the rung's report gives. Only what is plainly wrong and can be
+  mended within a run is still red: the checker crashes at a new place, the
+  stage ran on an old copy of the checker, or the table has no total.
 not_taken: >-
   Red only above the sum of what the rungs measured, or above the highest total
   that one rung measured: both can still stop a batch for a joint effect that

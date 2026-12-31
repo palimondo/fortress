@@ -17,9 +17,10 @@ wrong: >-
   By the measurement of the run (`coordinator/climb-batch-3-cost.md`):
 
   - The rung workers and the first skeptics, for whose work the batch exists,
-  took 42 percent of the tokens. (A skeptic checks one rung and can refuse it.)
-  The rest went to judges, repairs, second skeptics, the merging, the review of
-  the merged change and the gate.
+  took 42 percent of the tokens. (A skeptic checks one rung and can refuse it,
+  and a judge rules on what follows a refusal.) The rest went to judges,
+  repairs, second skeptics, the merging, the review of the merged change and
+  the gate.
 
   - Four refusals by skeptics cost 2.7M, a third of the batch, and held the
   merging back by 80 minutes. Two were worth it: one rung had broken an output
@@ -37,8 +38,9 @@ method: >-
   1. The first study measured the run by role: tokens, calls, minutes, and what
   each refusal was about. The curator asked at once whether the worker had been
   told enough, so that its numbers show what a change of the process would
-  save, for example more rounds of repair. It had not. The study ended with the
-  run, and what the stop had cost after it was missing.
+  save, for example more rounds of repair. It had not. The study went no
+  further than the end of the run. What it had cost after that to find out why
+  the batch had stopped, and to finish it by hand, was missing.
 
   2. A second worker (`coordinator/climb-batch-3-redesign.md`) priced two
   courses. One is what was done after the stop, the coordinator's own turns
@@ -57,14 +59,15 @@ method: >-
 done: >-
   The coordinator sent eight of the nine in one message and recommended six.
   The curator read it all and understood almost nothing, perhaps for the many
-  numbers, and approved none. A part of the first one, that the skeptic
-  compares a rung's error count with its report, was built the same morning
-  together with a repair of the gate. The others lay for a day. On 24 September
-  three of them were taken within half an hour. For the first, the curator said
-  in own words what it would mean, and the coordinator checked this against the
-  second worker's note before building it. For the other two the coordinator
-  told, when asked, where the script waits or writes today, what would change,
-  what that saves and what could go wrong.
+  numbers, and approved none. A part of one of them, that the skeptic compares
+  a rung's count of checker errors with the rung's report, was built the same
+  morning together with a repair of the gate. The others lay for a day. On 24
+  September three of them, numbered below, were approved within half an hour.
+  The curator put number 1 into one sentence, and approved it if this was the
+  right understanding. The coordinator checked the sentence against the second
+  worker's note before building it. For numbers 2 and 3 the coordinator told,
+  when asked, where the script waits or writes today, what would change, what
+  that saves and what could go wrong.
 
   1. The first ruling of a judge on a rung, or on the merged change, runs on
   Opus. Only a second ruling on the same thing goes to Fable.
@@ -84,10 +87,10 @@ not_taken: >-
   reads it from there at every later call, wherever it stands. Only a shorter
   text saves reads.
 worked: >-
-  The three changes had not run by the end of these days, since the next batch
-  waited for the new week of tokens. The second one saves less than was said.
-  Its five to eight minutes had been measured on batches 2 and 3. Since then
-  the review itself had been made to wait for the table of checker errors,
+  By the end of 24 September no batch had run with the three changes, since the
+  next one waited for the new week of tokens. Number 2 saves less than was
+  said. Its five to eight minutes had been measured on batches 2 and 3. Since
+  then the review itself had been made to wait for the table of checker errors,
   which the gate writes last. The coordinator found this while building the
   change, and said so.
 open: >-

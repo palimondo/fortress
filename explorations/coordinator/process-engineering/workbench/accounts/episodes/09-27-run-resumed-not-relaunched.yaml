@@ -6,17 +6,19 @@ episode: >-
 when: 2026-09-27
 matter: >-
   The platform restarted the process of the coordinating session at 12:09 UTC.
-  This killed climb batch 6b, whose rung worker, skeptic and judge had already
-  finished and whose repair had just begun. The coordinator launched the batch
-  anew from the start. The curator stopped this: the run had been past the
-  skeptic and the judge, so why was the implementation running again?
+  This killed climb batch 6b. Its rung worker, its skeptic, which had refused
+  the rung, and the judge that ruled on the refusal had already finished, and
+  the repair had just begun. The coordinator launched the batch anew from the
+  start. The curator stopped this: the run had been past the skeptic and the
+  judge, so why was the implementation running again?
 wrong: >-
   The relaunch would have done some three hours of finished work a second time.
   It cost seven minutes, since the curator saw it. The coordinator had called
   the event a restart of the container without checking. The machine had never
   stopped, the session lived on, and everything on the disk was there.
 why: >-
-  FACTS and the manual of the container both said that a run is relaunched and
+  FACTS and the project's notes on its container,
+  `coordinator/remote-container.md`, both said that a run is relaunched and
   never resumed. A worker traced the rule through git and the talk
   (`coordinator/resume-rule-archaeology.md`):
 
@@ -57,8 +59,9 @@ done: >-
   FACTS now says when which holds. If the session that launched the run lives
   on and the journal holds a finished agent, the run is resumed. If the session
   is gone, or no agent had finished, it is launched anew. The curator asked
-  whether the old rule was gone for good. It still stood in three other places,
-  and these were changed after the batch had landed.
+  whether the old rule was gone for good. It still stood in three other places:
+  another entry of FACTS, a line of POSITIONS, and a paragraph of the notes on
+  the container. These were changed after the batch had landed.
 worked: >-
   At the first try the worker, the skeptic and the judge came back from the
   journal in seconds, and only the repair ran again. Lost were the first four

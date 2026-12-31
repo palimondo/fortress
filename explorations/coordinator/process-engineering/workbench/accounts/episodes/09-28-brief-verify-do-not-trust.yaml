@@ -6,14 +6,18 @@ episode: >-
   gate's tables as its state before the edit
 when: 2026-09-28
 matter: >-
-  The curator had one decision to make, whether the type checker should accept
-  the clause that closes the trait `AnyIntegral`, and had asked for the usual
-  briefing, the nine steps: what the specification says, what both paths do
-  today, which ways there are, what others do, and the history. A clean Opus
-  worker, one that is not told which way the coordinator prefers, was to
-  prepare it. After more than two hours and some 240 calls the curator found
-  this excessive for a question that the type rules and a few declarations
-  should answer, and asked what in the brief had set it off.
+  The curator had one decision to make: should the type checker accept the
+  `comprises` clause of the trait `AnyIntegral`, by which only the types that
+  it lists may extend the trait? The curator had asked for the usual briefing
+  before such a decision, which the project called the nine steps. The brief
+  for it named six things to find out: what the mathematics and the
+  specification say, what each path does today, every way that the language and
+  the library offer, what each way touches, gains and costs, what other
+  languages do, and the history. A clean Opus worker, one that is not told
+  which way the coordinator prefers, was to prepare it. After more than two
+  hours and some 240 calls the curator found this excessive for a question that
+  the type rules and a few declarations should answer, and asked what in the
+  brief had set it off.
 why: >-
   The coordinator read its brief again and found four instructions that added
   up:
@@ -24,8 +28,8 @@ why: >-
 
   - What each path does today was to be "measured", with the long tools named:
   the run that counts the errors still in the way of the switch-over to one
-  library, 14 to 24 minutes each time, the interpreter tests, and both checks
-  of microGPT.
+  library, 14 to 24 minutes each time, the interpreter tests, and the two
+  checks of microGPT under walk, one for its flat and one for its APL version.
 
   - Each way that a rung had measured a few hours before was to be "measured
   again on today's tree".
@@ -62,12 +66,13 @@ done: >-
   (`reviews/anyintegral-comprises-ways.md`), with one line for each: its
   number, the number on record, and whether they agree.
 
-  4. The protocol got the rule: what the record has measured is handed over "as
-  findings to cite, with their sources, never as claims to verify by running
-  them again". The brief names the one thing that is new to measure and asks
-  only for that. Something is measured again only when the tree has changed
-  under it, and the brief says what changed. A clean worker is kept clean of
-  the coordinator's preferences and not of the measurements.
+  4. The rule went into `explorations/protocol.md`, the principles by which the
+  coordinator worked in those days: what the record has measured is handed over
+  "as findings to cite, with their sources, never as claims to verify by
+  running them again". The brief names the one thing that is new to measure and
+  asks only for that. Something is measured again only when the tree has
+  changed under it, and the brief says what changed. A clean worker is kept
+  clean of the coordinator's preferences and not of the measurements.
 
   5. A rung that has to show the count of errors before its edit takes the
   tables of the last landed gate. The gate now also commits its list of all

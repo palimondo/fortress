@@ -21,8 +21,10 @@ why: >-
   - The rule asked whether a record names a file, and not who opens it. The
   records of the batches named nearly every place somewhere, and the brief had
   said outright that a file is cited when a folder that holds it is named. At
-  least 2,435 of the files that were kept are named by no record in use
-  themselves.
+  least 2,435 of the files that were kept are not named themselves in any
+  record that the project works with, such as FACTS, PLAN or the gap ledger.
+  They stayed because a folder that holds them was named, or because a whole
+  class of folders was kept.
 
   - A citation does not need the file in the working tree, since git shows it
   at any commit. Only a program that opens a file by its path needs it there.
@@ -53,25 +55,26 @@ method: >-
   from these kinds, and from a search for the paths that programs open. Nobody
   reads thousands of files.
 
-  3. No record is rewritten. One sentence, in one place, says how a missing
-  path is read from history: `git show $(git log -1 --diff-filter=D --format=%h
-  -- PATH)^:PATH`. It names no commit, so it also survives a rewriting of the
-  history.
+  3. No record is rewritten. One sentence, in the README of the post-mortem and
+  nowhere else, says how a missing path is read from history: `git show $(git
+  log -1 --diff-filter=D --format=%h -- PATH)^:PATH`. It names no commit, so it
+  also survives a rewriting of the history.
 
   4. Work on a branch, one commit for each folder, with explicit lists of files
-  and never a directory. Merge when no batch runs. Three files that the
-  briefings of the running batch opened by path were put back until it had
-  landed.
+  and never a directory. Merge when no batch runs. Here batch 7b was running
+  while the branch was made, and its briefings opened three of the files by
+  path. These three were put back on the branch, the branch was merged right
+  after the batch had landed, and then they were removed as well.
 
   5. Measure by what somebody gets who fetches the repository: a clone of depth
   1, before and after.
 worked: >-
   The Fable worker had proposed this rule only for the folder of the batches.
   The curator had it applied to all of `explorations/`, one-off scripts
-  included, and had the same worker carry it out. Of the 11,006 files that were
-  there after the first cleaning, 9,923 with 173 MB went, and 1,083 with 26 MB
-  stayed. A clone of depth 1 fell from 329 MB on disk to 127, and its `.git`
-  from 100 MB to 54.
+  included, and had the same worker carry it out. After the first cleaning all
+  of `explorations/` still held 11,006 files. Of these, 9,923 with 173 MB went,
+  and 1,083 with 26 MB stayed. A clone of depth 1 fell from 329 MB on disk to
+  127, and its `.git` from 100 MB to 54.
 open: >-
   No program was run on the cleaned tree. The checks were that INDEX finds its
   notes and that briefings find their sources. The worker listed the doubtful

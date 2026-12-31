@@ -12,13 +12,16 @@ wrong: >-
   Two rules of the script held it up.
 
   A second refusal ends the batch. The review of the merged change had refused
-  over missing tests and records. The judge could only order a repair, drop a
-  rung or stop, and so ordered a repair of tests and records. The second review
-  refused again, over two expected-failure tests for programs that compile and
-  then crash. By the script this ended the run at 08:14. The coordinator
-  offered the curator to go on with a second ruling by Fable, another repair
-  and a new gate, 1.5M to 2.5M tokens and up to two hours. The curator chose to
-  land at once and to give the two tests to the next run.
+  over missing tests and records. The judge, the agent that rules on what
+  follows a refusal, could only order a repair, drop a rung or stop, and so
+  ordered a repair of tests and records. The second review refused again, over
+  two expected-failure tests for programs that compile and then crash. By the
+  script this ended the run at 08:14. The coordinator offered the curator to go
+  on with a second ruling by Fable, another repair and a new gate, by an
+  estimate 1.5M to 2.5M tokens and up to two hours. (Tokens stand here as they
+  were counted then: the size of each agent's context at its last call, added
+  up over the agents.) The curator chose to land at once and to give the two
+  tests to the next run.
 
   Any repair makes the gate stale. When the run was resumed at 08:46 to land,
   the script started the whole gate again, since the first repair had added six
@@ -51,19 +54,21 @@ done: >-
   and stop, the judge can now also rule that the batch lands and the findings
   go to the next one. This would have saved 54 minutes and 1.0M tokens here.
   The second review now runs beside the last stage and no longer before it,
-  since it can hold nothing any more: 17 minutes and 0.35M. A rung is not asked
-  for the checker count if its edit cannot move it.
+  since by point 1 its refusal does not hold the batch any more. In batch N the
+  second review had taken 17 minutes. A rung is not asked for the checker count
+  if its edit cannot move it.
 
   Each change was tried on a copy of the script with stubs in place of the
   agents. Three of the six cases written for the second change failed on the
   old script and passed on the new one.
 worked: >-
-  The second rule held at its first use, in batch 6.5b on the same afternoon,
-  and saved one full gate of 42 minutes. But in that batch another step of the
-  same kind cost 42 minutes, 30 of them waiting at a permission prompt: the
-  repair of the review had already mended what the gate was red over, and the
-  script still sent the red gate to a second judge. This was changed in the
-  evening.
+  The change of point 2, by which the first gate stands, held at its first use,
+  in batch 6.5b on the same afternoon, and saved one full gate of 42 minutes.
+  But in that batch another step of the same kind cost 42 minutes, 30 of them
+  waiting at a permission prompt. The gate was red over one test. The repair
+  that the review of the merged change had led to had already mended this test,
+  and the script still sent the red gate to a second judge and a second repair.
+  This was changed in the evening.
 permission_check: >-
   The curator's go was not enough. To land on the first gate, its output had to
   be moved back to where the last stage reads it (`mv
@@ -76,8 +81,12 @@ permission_check: >-
   needed, and the curator switched the session to manual approval for some
   minutes. Then both went through, each on a prompt.
 open: >-
-  The changes of the third point lay on a branch until batch 6.5b had landed,
-  and no batch had run with them by the end of the day.
+  The changes of point 3 lay on a branch until batch 6.5b had landed. In the
+  evening the script was rewritten once more, after a post-mortem of the
+  batches. The new script has no second review at all, and the review itself
+  gives missing tests and records to the next batch, without a judge. Batch 7b
+  was launched with it at 22:52 UTC, so no batch had run with point 3 as it
+  stands here, and none had landed yet with the new script.
 from:
   matter: 74cb54eb-008f.7,10 936bcba6-24ab.1
   wrong: >-
@@ -91,10 +100,11 @@ from:
   permission_check: >-
     aea8f469-8b45.1,5,6 5f29bc3d-bfb8.1 3d0880d3-2aef.1,2,3
     78c04560-9e56.1,2,4,5,6 886ffa08-dd9f.1 f47f74e5-7b41.1 1b0901e7-7be9.1
-  open: 4951416f-84ac.11
+  open: 4951416f-84ac.11 6aa71558-34c1.1
 commits: >-
   12d5525d50 the first rule, 9caac07dac the second, 3c36c7ba19 the others,
-  3428426bc2 the second judge, 3fb0cd8c18 the landing
+  3428426bc2 the second judge, 3fb0cd8c18 the landing, 05212ab07f the script
+  without a second review
 workers: >-
   aa251e29999af30bf the review of batch N, a3fb454215dedd6cb built the second
   rule, ac7b70cb024c34ffe built the others, a0be70c2548c9f1da the review of

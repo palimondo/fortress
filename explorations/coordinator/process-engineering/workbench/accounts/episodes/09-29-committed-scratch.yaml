@@ -86,9 +86,12 @@ worked: >-
 
   But the platform refuses to let a worker write a file named `REPORT.md`. In
   batch 7b this happened in four of the five times that a rung worker finished
-  its work. The script no longer handed the text of the report to the skeptic,
-  on the belief that the file was there, so the skeptics checked without it. On
-  30 September the script was changed to hand it over if the file is missing.
+  its work. The script no longer put the text of the report into the skeptic's
+  prompt, in the belief that the file was on the branch. So one skeptic left a
+  part of the report unchecked, and three searched the transcripts for the
+  text. Since 30 September the skeptic's prompt carries the text whenever the
+  worker has returned one, since the script cannot see whether the file is on
+  the branch.
 open: >-
   The older tests kept the names of their rungs, and their messages still cited
   line numbers of the specification, which every edit of the specification
