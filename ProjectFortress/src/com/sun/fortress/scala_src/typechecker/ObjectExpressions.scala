@@ -9,7 +9,7 @@ import com.sun.fortress.nodes_util.{NodeUtil => NU}
 import com.sun.fortress.runtimeSystem.Naming
 import com.sun.fortress.scala_src.disambiguator.SelfParamDisambiguator
 import com.sun.fortress.scala_src.nodes._
-import com.sun.fortress.scala_src.typechecker.staticenv.{KindEnv, STypeEnv}
+import com.sun.fortress.scala_src.typechecker.staticenv.STypeEnv
 import com.sun.fortress.scala_src.useful.ExpressionWalker
 import com.sun.fortress.scala_src.useful.Lists._
 import com.sun.fortress.scala_src.useful.Options._
@@ -90,13 +90,12 @@ object ObjectExpressions {
       override def walk(node: Any): Any = node match {
         case _: Type | _: FunctionalRef => node
         case d: TraitObjectDecl =>
-          within(toListFromImmutable(NU.getStaticParams(d)),
-                 KindEnv.withExtendsConditions(toOption(NU.getWhereClause(d)), toListFromImmutable(NU.getExtendsClause(d))), node)
+          within(toListFromImmutable(NU.getStaticParams(d)), toOption(NU.getWhereClause(d)), node)
         case f: FnDecl => within(toListFromImmutable(NU.getStaticParams(f)), toOption(f.getHeader.getWhereClause), node)
         case SObjectExpr(info, STraitTypeHeader(_, mods, _, _, throwsC, contract, extendsC, _, decls), _) =>
           val name = fresh(info.getSpan)
           val self = NF.makeSelfType(NF.makeTraitType(name, STypesUtil.staticParamsToArgs(toJavaList(sparams))))
-          within(Nil, KindEnv.withExtendsConditions(None, extendsC), new SelfParamDisambiguator().replaceSelfParamsWithType(
+          super.walk(new SelfParamDisambiguator().replaceSelfParamsWithType(
             SObjectExpr(info, STraitTypeHeader(sparams, mods, name, where, throwsC, contract, extendsC, Some(Nil), decls),
                         Some(self)), self))
         case _ => super.walk(node)

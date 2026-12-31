@@ -146,7 +146,7 @@ final class Signature private (val staticParams: List[StaticParam],
                       replacer.replaceIn(b)).collect { case b: BaseType => b })),
                   whereNames, d, onlyParameter || (!domain.isInstanceOf[TupleType] && d.isInstanceOf[TupleType]),
                   self.map { case (t, i) => (replacer.replaceIn(t), i) },
-                  condition.map(_.map(_.accept(replacer).asInstanceOf[Node])),
+                  condition.map(_.at(replacer)),
                   result.map(replacer.replaceIn(_)))
   }
 
@@ -227,6 +227,10 @@ final class Reading private[overloading] (val count: Int, val domain: Type, val 
  */
 sealed abstract class Condition {
   private[overloading] def map(f: Node => Node): Condition
+  /** The condition with the replacer's static arguments in it. */
+  def at(replacer: StaticTypeReplacer): Condition = map(_.accept(replacer).asInstanceOf[Node])
+  /** The names of the static parameters and of the variables that it reads. */
+  def mentioned: Set[String]
 }
 
 /**
@@ -236,11 +240,15 @@ sealed abstract class Condition {
 final class ExtendsCondition(val tested: Type, val bound: Type) extends Condition {
   private[overloading] def map(f: Node => Node) =
     new ExtendsCondition(f(tested).asInstanceOf[Type], f(bound).asInstanceOf[Type])
+  def mentioned = Signature.mentioned(List(tested, bound))
+  override def toString = tested + " extends " + bound
 }
 
 /** A comparison of sizes, an equation of them or a boolean condition, which SizeConditions decides. */
 final class SizeCondition(val constraint: WhereConstraint) extends Condition {
   private[overloading] def map(f: Node => Node) = new SizeCondition(f(constraint).asInstanceOf[WhereConstraint])
+  def mentioned = Signature.mentioned(List(constraint))
+  override def toString = SizeConditions.show(constraint, java.util.Collections.emptyMap[String, java.math.BigInteger])
 }
 
 /**
@@ -249,6 +257,7 @@ final class SizeCondition(val constraint: WhereConstraint) extends Condition {
  */
 final class UnreadCondition(val node: Node) extends Condition {
   private[overloading] def map(f: Node => Node) = new UnreadCondition(f(node))
+  def mentioned = Signature.mentioned(List(node))
 }
 
 object Signature {
@@ -408,7 +417,7 @@ object Signature {
   }
 
   /** The names of the static parameters that the arguments mention. */
-  def mentioned(args: List[StaticArg]): Set[String] = {
+  def mentioned(args: List[Node]): Set[String] = {
     val names = scala.collection.mutable.Set[String]()
     object collect extends Walker {
       override def walk(x: Any): Any = x match {

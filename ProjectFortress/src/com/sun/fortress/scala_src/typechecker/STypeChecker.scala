@@ -277,6 +277,17 @@ abstract class STypeChecker(val current: CompilationUnitIndex,
                 labelExitTypes,
                 errors)
 
+  /** The checker of a member of the type with these members, which has the where clause w. */
+  def inMember(members: Members, w: Option[WhereClause]): STypeChecker = members.inScopeUnder(w) match {
+    case (Nil, Nil) => this
+    case (without, besides) =>
+      constructor(current,
+                  traits,
+                  env.extendWithout(without.map(_.unambiguousName)).extendWithListOfFunctions(besides),
+                  labelExitTypes,
+                  errors)
+  }
+
   def extendWithout(declSite: Node, names: Set[Id]) =
     constructor(current,
                 traits,

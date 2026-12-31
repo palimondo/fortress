@@ -284,6 +284,14 @@ class TypeWellFormedChecker(compilation_unit: CompilationUnitIndex,
     types
   }
 
+  /* The entries of an extends clause, each where its own conditions hold (KindEnv.extendsConditions). */
+  private def walkExtends(extendsC: List[TraitTypeWhere]): Unit = {
+    val header = analyzer
+    for (tw <- extendsC) {
+      if (!staticenv.KindEnv.extendsConditions(tw).isEmpty) analyzer = header.extend(Nil, toOption(tw.getWhereClause))
+      walk(tw); analyzer = header }
+  }
+
   override def walk(node:Any):Any = {
     val outer = enclosingExpr
     node match { case e: Expr => enclosingExpr = Some(e) ; case _ => }
@@ -305,24 +313,8 @@ class TypeWellFormedChecker(compilation_unit: CompilationUnitIndex,
                                        params, decls),
                       self, excludes, comprises, _) =>
         val oldAnalyzer = analyzer
-        // The header holds at every instance, so it is checked without a conditional
-        // extension's conditions,
-        val header = oldAnalyzer.extend(sparams, where)
-        analyzer = header
-        walk(sparams); walk(where); walk(throwsC); walk(contract)
-        // which hold while the value parameters and the members are checked,
-        val inDecl =
-          if (extendsC.exists(e => !staticenv.KindEnv.extendsConditions(e).isEmpty))
-            oldAnalyzer.extend(sparams, staticenv.KindEnv.withExtendsConditions(where, extendsC))
-          else header
-        analyzer = inDecl
-        // and an extends entry is checked with its own conditions only.
-        for (tw <- extendsC) {
-          if (extendsC.exists(e => !(e eq tw) && !staticenv.KindEnv.extendsConditions(e).isEmpty))
-            analyzer = oldAnalyzer.extend(sparams, staticenv.KindEnv.withExtendsConditions(where, List(tw)))
-          walk(tw); analyzer = inDecl }
-        walk(params); walk(decls); walk(self)
-        analyzer = header
+        analyzer = oldAnalyzer.extend(sparams, where)
+        walk(sparams); walk(where); walk(throwsC); walk(contract); walkExtends(extendsC); walk(params); walk(decls); walk(self)
         walk(excludes); walk(comprises)
         analyzer = oldAnalyzer
       case SObjectDecl(_,
@@ -331,24 +323,8 @@ class TypeWellFormedChecker(compilation_unit: CompilationUnitIndex,
                                         params, decls),
                        self) =>
         val oldAnalyzer = analyzer
-        // The header holds at every instance, so it is checked without a conditional
-        // extension's conditions,
-        val header = oldAnalyzer.extend(sparams, where)
-        analyzer = header
-        // and so are the value parameters, which the constructor takes at every instance,
-        walk(sparams); walk(where); walk(throwsC); walk(contract); walk(params)
-        // which hold while the members are checked,
-        val inDecl =
-          if (extendsC.exists(e => !staticenv.KindEnv.extendsConditions(e).isEmpty))
-            oldAnalyzer.extend(sparams, staticenv.KindEnv.withExtendsConditions(where, extendsC))
-          else header
-        analyzer = inDecl
-        // and an extends entry is checked with its own conditions only.
-        for (tw <- extendsC) {
-          if (extendsC.exists(e => !(e eq tw) && !staticenv.KindEnv.extendsConditions(e).isEmpty))
-            analyzer = oldAnalyzer.extend(sparams, staticenv.KindEnv.withExtendsConditions(where, List(tw)))
-          walk(tw); analyzer = inDecl }
-        walk(decls); walk(self)
+        analyzer = oldAnalyzer.extend(sparams, where)
+        walk(sparams); walk(where); walk(throwsC); walk(contract); walk(params); walkExtends(extendsC); walk(decls); walk(self)
         analyzer = oldAnalyzer
       // An object expression is checked as the declared object that it becomes.
       case o: ObjectExpr => walk(o.getInfo); walk(ObjectExpressions.declaredWithin(o))

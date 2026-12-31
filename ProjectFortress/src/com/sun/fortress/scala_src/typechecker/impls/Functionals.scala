@@ -24,7 +24,9 @@ import com.sun.fortress.nodes_util.{NodeUtil => NU}
 import com.sun.fortress.nodes_util.Span
 import com.sun.fortress.nodes_util.SizeConditions
 import com.sun.fortress.scala_src.nodes._
+import com.sun.fortress.scala_src.overloading.ExtendsCondition
 import com.sun.fortress.scala_src.overloading.Signature
+import com.sun.fortress.scala_src.overloading.SizeCondition
 import com.sun.fortress.scala_src.useful.Lists._
 import com.sun.fortress.scala_src.useful.Options._
 import com.sun.fortress.scala_src.useful.SExprUtil._
@@ -245,16 +247,17 @@ trait Functionals { self: STypeChecker with Common =>
         val sizes = new SizeConditions.Sizes().
           bind(toJavaList(getStaticParams(arrow).filter(_.isLifted)), toJavaList(liftedSargs)).
           bind(toJavaList(getStaticParams(liftedArrow).filter(!_.isLifted)), toJavaList(sargs))
-        cs.filter(SizeConditions.isCondition).flatMap { c =>
-          sizes.standing(c, () => toJavaList(analyzer.env.conditions)) match {
-            case SizeConditions.Standing.MET => None
-            case SizeConditions.Standing.FALSE => Some(SizeConditions.explain(c, sizes.values))
-            case SizeConditions.Standing.UNSTATED if atConstructor => None
-            case SizeConditions.Standing.UNSTATED =>
-              Some(SizeConditions.show(sizes.at(c), sizes.values) + ", which nothing here states")
-          }
-        }.headOption
+        cs.filter(SizeConditions.isCondition).flatMap(unmetSize(_, sizes, atConstructor)).headOption
       case _ => None
+    }
+
+  private def unmetSize(c: WhereConstraint, sizes: SizeConditions.Sizes, atConstructor: Boolean): Option[String] =
+    sizes.standing(c, () => toJavaList(analyzer.env.conditions)) match {
+      case SizeConditions.Standing.MET => None
+      case SizeConditions.Standing.FALSE => Some(SizeConditions.explain(c, sizes.values))
+      case SizeConditions.Standing.UNSTATED if atConstructor => None
+      case SizeConditions.Standing.UNSTATED =>
+        Some(SizeConditions.show(sizes.at(c), sizes.values) + ", which nothing here states")
     }
 
   /**
@@ -1835,6 +1838,20 @@ trait Functionals { self: STypeChecker with Common =>
     ranges.distinct.foreach { case (e, m) => signal(e, m) }
   }
 
+  /** Says which condition of its where clause a method of the name, one that isAsked, does not meet at the type; false where there is no such method. */
+  private def signalUnmetCondition(loc: HasAt, recvrType: Type, name: IdOrOp, isAsked: Method => Boolean): Boolean =
+    Members.unmetCondition(recvrType, name, isAsked, analyzer).flatMap {
+      case e: ExtendsCondition => Some("%s to extend %s".format(normalize(e.tested), normalize(e.bound)))
+      case s: SizeCondition => unmetSize(s.constraint, new SizeConditions.Sizes(), false)
+      case _ => None
+    } match {
+      case Some(condition) =>
+        signal(loc, "Method %s.%s is not applicable: its where clause requires %s.".
+                      format(normalize(recvrType), name, condition))
+        true
+      case None => false
+    }
+
   /**
    * Given a receiver type and a method name, return the list of all the arrow types for each
    * method overloading. Ignores any arrows that were for getters or setters.
@@ -1845,12 +1862,13 @@ trait Functionals { self: STypeChecker with Common =>
                              loc: HasAt,
                              kind: Int = DottedKind.Method): Option[List[PreAppCandidate]] = {
     // the members of the kind asked for: a getter is read, a setter assigned, a method called
-    def ofKind(m: Method): Option[Method] = m match {
-      case g:FieldGetterMethod => if (kind == DottedKind.Getter) Some(m) else None
-      case s:FieldSetterMethod => if (kind == DottedKind.Setter) Some(m) else None
-      case m => if (kind == DottedKind.Method) Some(m) else None
-    }
-    val methods = findMethodsInTraitHierarchy(name, recvrType).toList.flatMap(ofKind)
+    def isOfKind(m: Method): Boolean = kind == (m match {
+      case g:FieldGetterMethod => DottedKind.Getter
+      case s:FieldSetterMethod => DottedKind.Setter
+      case m => DottedKind.Method })
+    val methods = findMethodsInTraitHierarchy(name, recvrType).toList.filter(isOfKind)
+    // one whose where clause does not hold at the receiver is none that it has
+    if (methods.isEmpty && signalUnmetCondition(loc, recvrType, name, isOfKind)) return None
     var arrowsAndSchemataAndMethods = methods.flatMap{ m =>
       (makeArrowFromFunctional(m), makeArrowFromFunctional(m.originalMethod)) match {
         case (Some(s), Some(t)) => Some((s,t,m))
@@ -1862,64 +1880,6 @@ trait Functionals { self: STypeChecker with Common =>
     if (arrowsAndSchemataAndMethods.size != methods.size) {
       signal(loc, "The return type for %s could not be inferred".format(name))
       return None
-    }
-
-    // A method, getter or setter whose where clause constrains its trait's or object's
-    // static parameter applies only where the receiver's static argument meets the
-    // constraint. Each method comes instantiated at the receiver, its self
-    // type at the arguments that its original's self type gives the trait's
-    // parameters. A constraint whose bound names the method's own static
-    // parameters or where-clause variables is not read here.
-    import com.sun.fortress.scala_src.types.TypeAnalyzerUtil.substitute
-    def unmetWhere(m: Method): Option[(Type, Type)] = {
-      val o = m.originalMethod
-      Signature.whereClauseOf(o) match {
-        case Some(SWhereClause(_, bindings, cs)) if cs.exists(_.isInstanceOf[WhereExtends]) =>
-          def selfArgs(st: Option[SelfType]): Option[List[StaticArg]] = st match {
-            case Some(STraitSelfType(_, STraitType(_, _, as, _), _)) => Some(as)
-            case _ => None
-          }
-          val params = toListFromImmutable(o.traitStaticParameters)
-          val args = selfArgs(toOption(m.selfType)).getOrElse(return None)
-          if (args.size != params.size) return None
-          val own = (toListFromImmutable(o.staticParameters).map(_.getName.getText) ++
-                     bindings.map(_.getName.getText)).toSet
-          var named = false
-          object finder extends Walker {
-            override def walk(node: Any): Any = node match {
-              case v: VarType if own(v.getName.getText) => named = true; node
-              case r: IntRef if own(r.getName.getText) => named = true; node
-              case _ => super.walk(node)
-            }
-          }
-          cs.collect { case SWhereExtends(_, n, supers) => (n, supers) }.flatMap { case (n, supers) =>
-            params.find(_.getName.getText == n.getText) match {
-              case Some(p) if p.getKind.isInstanceOf[KindType] =>
-                val arg = substitute(args, params, NF.makeVarType(NU.getSpan(n), n))
-                supers.flatMap { b =>
-                  named = false; finder(b)
-                  if (named) None
-                  else {
-                    val bound = substitute(args, params, b)
-                    if (isSubtype(arg, bound)) None else Some((arg, bound))
-                  }
-                }
-              case _ => Nil
-            }
-          }.headOption
-        case _ => None
-      }
-    }
-    val unmet = arrowsAndSchemataAndMethods.map(a => unmetWhere(a._3))
-    if (unmet.exists(_.isDefined)) {
-      val kept = arrowsAndSchemataAndMethods.zip(unmet).filter(_._2.isEmpty).map(_._1)
-      if (kept.isEmpty) {
-        val (arg, bound) = unmet.flatten.head
-        signal(loc, "Method %s.%s is not applicable: its where clause requires %s to extend %s.".
-                      format(normalize(recvrType), name, normalize(arg), normalize(bound)))
-        return None
-      }
-      arrowsAndSchemataAndMethods = kept
     }
 
     // Instantiate the arrows if you were given static args
@@ -2214,7 +2174,10 @@ trait Functionals { self: STypeChecker with Common =>
       val inScope = overloadings.filter(o => nameHasBinding(o.getUnambiguousName))
       if (inScope.isEmpty && !overloadings.isEmpty)
         getTypeFromName(NF.makeId(NU.getSpan(fn), "self")) match {
-          case Some(selfType) => signal(new NoSuchMethod(fn, selfType)); return expr
+          case Some(selfType) =>
+            if (!signalUnmetCondition(fn, selfType, fn.getOriginalName, !_.isInstanceOf[FieldGetterOrSetterMethod]))
+              signal(new NoSuchMethod(fn, selfType))
+            return expr
           case None => }
       val justcheckedOverloadings = (if (inScope.isEmpty) overloadings else inScope).flatMap(checkOverloading)
       val fittingOverloadings = justcheckedOverloadings.flatMap(rewriteOverloading)
