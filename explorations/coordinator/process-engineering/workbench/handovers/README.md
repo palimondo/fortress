@@ -1,4 +1,4 @@
-<!-- The lens `handovers`, planned and not built: the level above the episodes. One file for each handover of our work, told through all the months, as the input for the rewrite of the skills before the next climb batch. The curator approved the principle, the six handovers and this summary on 31 December 2026, between 22:16 and 22:19 UTC. -->
+<!-- The lens `handovers`, planned and not built: the level above the episodes. One file for each handover of our work, told through all the months, as the input for the rewrite of the skills before the next climb batch. The curator approved the principle and this summary on 31 December 2026, between 22:16 and 22:19 UTC, and at 22:21 questioned the number of six handovers, which is the coordinator's. -->
 
 # The handover lens
 
@@ -11,7 +11,7 @@
 - Handover: a place where one stretch of work passes on what it learned to the next.
 - The handover lens: one file for each handover, through all the months.
 
-**The six handovers.**
+**Handovers that the coordinator could name** before anybody had read the episodes for it. Neither their number nor their cut is settled. The one from a probe to the rung that builds on it is missing, though the curator had asked that very morning why each round pays for it again; so is the one from a batch's review to the next plan. Which ones there are has to come out of the episodes.
 1. From the record to the plan: what does the planner get to see?
 2. From the plan to the worker: what is in the brief, and what must the worker search for again?
 3. From the worker to those who check: what do they check a second time?
@@ -23,4 +23,4 @@
 
 FACTS is no handover. It is what is carried through nearly all of them: read whole at a start, by openings, by a number in a brief, or by a search.
 
-**Proposed by the coordinator, and not decided:** first a sorting, in which each episode gets the handovers that it tells of; then a writer for each file, and a fresh reader who looks for what is missing. The first file follows the facts from the worker who finds one to the next worker who needs it, and the curator sees it before the other files are written.
+**Proposed by the coordinator, and not decided:** first a reading, in which each episode gets a note on every handover that it shows, in plain words: who passed what on to whom, and what became of it; then these notes are put together, and the handovers that come out are named; then a writer for each file, and a fresh reader who looks for what is missing. The first file follows the facts from the worker who finds one to the next worker who needs it, and the curator sees it before the other files are written.
