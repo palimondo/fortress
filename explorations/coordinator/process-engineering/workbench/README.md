@@ -35,3 +35,4 @@ Each study has a folder here, with its plan, its prompts, the script that counts
 - `evidence/requirements-list.md`: an older numbered list for the builders, with its case studies. `REQUIREMENTS.md` overrules it.
 - `DESIGN.md`: the design as built; the fields that the filter keeps, the lenses, the outputs, the steps and their state, and the practices of a study.
 - `STUDIES.md`: the earlier studies, and what each needed.
+- `phases/PHASES.md`: every lens that there is and what it answers, and the levels above the messages: `phases/map.py` leads from a phase of the project to its episodes, their messages and what was built.
