@@ -1,0 +1,20 @@
+component RdCover3
+export Executable
+trait S[\U\] comprises {A[\U\], B[\U\]} end
+object A[\U\]() extends S[\U\] end
+object B[\U\]() extends S[\U\] end
+trait Q comprises {Qa, Qb} end
+object Qa extends Q end
+object Qb extends Q end
+trait T
+  abstract k[\U\](self, x: S[\U\]): String
+end
+object O extends T
+  k[\U\](self, x: A[\U\]): String = "kA"
+  k[\U\](self, x: B[\U\]): String = "kB"
+end
+run(): () = do
+  s: S[\ZZ32\] = A[\ZZ32\]()
+  println(k(O, s))
+end
+end

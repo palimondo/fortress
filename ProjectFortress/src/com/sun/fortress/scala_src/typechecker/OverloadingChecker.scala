@@ -177,10 +177,11 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
      *   its receiver, as where the traits have no self type (lowerByReceiver).
      * least is the least number of arguments that a varargs one takes, the receiver counted, and
      * each the declaration with the varargs type in its domain; none where a dotted method's one
-     * parameter has a tuple type, whose elements are read as parameters (tupleParamSpread). */
+     * parameter has a tuple type, whose elements are read as parameters (tupleParamSpread).
+     * asOneTuple tells a dotted method whose parameters are read as one tuple (atOneParameter). */
     private final case class Declared(arrow: ArrowType, self: Option[Int], functional: Option[JavaFunctional],
                                       forExclusion: ArrowType, byReceiver: Option[ArrowType],
-                                      least: Option[Int], each: Option[Declared]) {
+                                      least: Option[Int], each: Option[Declared], asOneTuple: Boolean = false) {
 
       /* Its arrow types with other domains; none where there is none for arrow. */
       def withDomains(f: ArrowType => Option[Type]): Option[Declared] = {
@@ -914,7 +915,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
 
     private def duplicateError(name: IdOrOpOrAnonymousName, first: Declared, second: Declared, isMethod: Boolean): Unit = {
       // the domain of the pair's declaration written first, whatever the order of the set
-      val Declared(shown, shownSp, _, _, _, _, _) =
+      val Declared(shown, shownSp, _, _, _, _, _, _) =
         if (Span.comparePlaces(NU.getSpan(second.arrow), NU.getSpan(first.arrow)) < 0) second else first
       error(mergeSpan(first.arrow, second.arrow),
             "There are multiple declarations of " +
@@ -978,7 +979,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
         case _ => None
       })
       // at its own number of parameters alone
-      def atOne(s: Declared) = grouped(s).getOrElse(s).copy(least = None, each = None)
+      def atOne(s: Declared) = grouped(s).map(_.copy(asOneTuple = true)).getOrElse(s).copy(least = None, each = None)
       def thirdsFor(other: Declared) =
         if (grouped(other).isEmpty) signatures
         else declarationsAt(signatures, other.size).map(atOne)
@@ -1125,7 +1126,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
       if (fsp != gsp || (isMethod && fsp.isEmpty)) false
       else {
         val hs = declarationsAt(signatures, first.size).collect {
-          case Declared(ha, hsp, _, _, _, _, _) if hsp == fsp && !(ha eq fa) && !(ha eq ga) &&
+          case Declared(ha, hsp, _, _, _, _, _, _) if hsp == fsp && !(ha eq fa) && !(ha eq ga) &&
                                oa.lteq(ha, fa) && oa.lteq(ha, ga) => ha }
         if (isMethod) {
           val i = fsp.get
@@ -1207,7 +1208,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
       val (fa, fsp) = (first.arrow, first.self)
       val (ga, gsp) = (second.arrow, second.self)
 //          println("Satisfies return type rule?\n   " + typeAndSpanToString(fa) + "\n   " + typeAndSpanToString(ga))
-      if (!oa.satisfiesReturnTypeRule(fa, ga)) {
+      if (!oa.satisfiesReturnTypeRule(fa, ga, first.asOneTuple)) {
 //        println("For " + name + ",\nthe return type of " + typeAndSpanToString(fa) + " should be a subtype of the\n    return type of " + typeAndSpanToString(ga))
         returnTypeError(mergeSpan(fa, ga),
 	      "For " + name + ",\nthe return type of " + typeAndSpanToString(fa) + " should be a subtype of the\n    return type of " + typeAndSpanToString(ga))
@@ -1332,10 +1333,11 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
 
 object OverloadingChecker {
   /* A functional's static parameters (getStaticParameters), each of its own with all its bounds,
-   * those that its where clause gives it too (Signature). */
+   * those that its where clause gives it too, and after them the variables of that clause, which
+   * are static parameters to the rules, whatever name a declaration gives them (Signature). */
   def boundedStaticParameters(f: JavaFunctional, lifted: Boolean): JavaList[StaticParam] =
     Signature.of(f, STypesUtil.whereClauseRead(f)) match {
-      case Some(s) => toJavaList(if (lifted) s.ofTrait ++ s.own else s.own)
+      case Some(s) => toJavaList(if (lifted) s.ofTrait ++ s.ownAndVariables else s.ownAndVariables)
       case None => getStaticParameters(f, lifted) // a parameter has no type: refused already
     }
 }

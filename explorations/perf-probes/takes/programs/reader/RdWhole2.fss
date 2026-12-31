@@ -1,0 +1,25 @@
+component RdWhole2
+export Executable
+kind(x: Any): String = typecase x of
+    (a: ZZ32, b: ZZ32 -> ZZ32) => "ZZ32 and fn"
+    (a: ZZ32, b: Any) => "ZZ32 and any"
+    a: ZZ32 => "ZZ32"
+    else => "other"
+  end
+one[\T\](x: T): String = kind(x)
+trait Dd[\E\]
+  d[\T\](x: T): String = kind(x)
+end
+object Do2[\E\]() extends Dd[\E\] end
+object Bx[\T\](x: T) end
+inG[\S\](s: S): String = one(s, fn (y) => y)
+run(): () = do
+  n: ZZ32 = 3
+  println("one(3, fn) " one(3, fn (y) => y))
+  println("one(n, fn) " one(n, fn (y) => y))
+  println("one(n, typed fn) " one(n, fn (y: ZZ32): ZZ32 => y))
+  println("dotted " (Do2[\ZZ32\]()).d(n, fn (y) => y))
+  println("ctor " kind((Bx(n, fn (y) => y)).x))
+  println("inG " inG(n))
+end
+end

@@ -1,0 +1,12 @@
+component Rp41b
+export Executable
+trait Gt[\S\]
+  m[\U\](x: U): U = x
+  m[\A\](a: S, b: A): A = b
+end
+object Go[\S\] extends Gt[\S\] end
+run(): () = do
+  n: ZZ32 = 3
+  println(Go[\ZZ32\].m(n, "invalid"))
+end
+end

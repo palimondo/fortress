@@ -1,0 +1,11 @@
+component Rp42
+export Executable
+trait Ta
+  m[\U\](x: U): U = x
+end
+trait Tb
+  m(a: ZZ32, b: ZZ32): ZZ32 = b
+end
+object Go extends {Ta, Tb} end
+run(): () = println("invalid")
+end

@@ -1,0 +1,10 @@
+component RdBugG
+export Executable
+trait Two[\P, Q\]
+  h[\U\](self): P
+end
+object Keeper[\A, B\](b: B) extends Two[\B, A\]
+  h[\U\](self): B = self.b
+end
+run(): () = println(h(Keeper[\String, ZZ32\](7)))
+end

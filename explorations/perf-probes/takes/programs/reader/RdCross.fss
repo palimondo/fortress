@@ -1,0 +1,30 @@
+component RdCross
+import RdLibX.{...}
+export Executable
+gen[\S\](s: S, o: Xt[\S\]): () = do
+  println("gen one " xone(s, s))
+  println("gen any " xany(s, s))
+  println("gen many " xmany(s, s))
+  println("gen two " xtwo(s, s))
+  println("gen m " o.m(s, s))
+  println("gen v " o.v(s, s))
+  println("gen fm " fm(o, s))
+  println("gen fv " fv(o, s, s))
+end
+run(): () = do
+  n: ZZ32 = 3
+  k: ZZ32 = 4
+  p: (ZZ32, ZZ32) = (n, k)
+  println(xone(n, k)); println(xone(p)); println(xone(n))
+  println(xany(n, k)); println(xany(p))
+  println(xmany(n, k)); println(xmany(n)); println(xmany[\ZZ32\]())
+  println(xbound(n)); println(xtwo(p)); println(xtwo(n, k))
+  b = Xb(n, k); (b1, b2) = b.x; println(b1 + b2)
+  c = Xb(p); (c1, c2) = c.x; println(c1 + c2)
+  o = Xo[\ZZ32\]()
+  println(o.m(n, k)); println(o.m(p)); println(o.m(n))
+  println(o.v(n, k)); println(o.v(n)); println(o.v[\ZZ32\]())
+  println(fm(o, p)); println(fm(o, n)); println(fv(o, n, k)); println(fv(o, n)); println(fv[\ZZ32\](o))
+  gen(n, o)
+end
+end

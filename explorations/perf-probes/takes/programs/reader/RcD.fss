@@ -1,0 +1,38 @@
+component RcD
+export Executable
+trait Eq[\T\] end
+object A1 extends Eq[\A1\] end
+object Bx[\T\](v: T) end
+fa(x: Pa): String where { type Pa = Bx[\ZZ32\] } = "fa " x.v
+fb[\T\](x: Pa, t: T): String where { type Pa = Bx[\T\], T extends Eq[\T\] } = "fb"
+fb[\T\](x: Bx[\T\], t: T, k: ZZ32): String = "fb3"
+fc[\T\](x: Pa): Pa where { type Pa = Bx[\T\] } = x
+object Ob[\S\]
+  m(x: Pa): String where { type Pa = Bx[\S\] } = "m"
+  n[\T\](x: Pa): String where { type Pa = (S, T) } = "n"
+  fm(self, x: Pa): String where { type Pa = Bx[\S\] } = "fm"
+end
+trait Ta[\S\]
+  ab(x: Pa): String where { type Pa = Bx[\S\] }
+end
+object To extends Ta[\ZZ32\]
+  ab(x: Bx[\ZZ32\]): String = "ab " x.v
+end
+value object Co[\T\](s: String)
+  coerce(x: Pa) where { type Pa = Bx[\T\] } = Co[\T\]("co")
+end
+trait Cx[\T\] extends { Eq[\Cx[\T\]\] where { type Pa = Bx[\T\] } } end
+object Cy[\T\] extends Cx[\T\] end
+eq[\T extends Eq[\T\]\](x: T): String = "eq"
+gc[\T extends Eq[\T\]\](t: T): String = fb(Bx[\T\](t), t) " " fb(Bx[\T\](t), t, 3) " " Ob[\T\].m(Bx[\T\](t)) " " Ob[\T\].n((t, "s")) " " fm(Ob[\T\], Bx[\T\](t))
+run(): () = do
+  println(fa(Bx[\ZZ32\](3)))
+  println(fc(Bx[\ZZ32\](3)).v)
+  println(gc(A1))
+  println(To.ab(Bx[\ZZ32\](3)))
+  c: Co[\ZZ32\] = Bx[\ZZ32\](3)
+  println(c.s)
+  z: Eq[\Cx[\ZZ32\]\] = Cy[\ZZ32\]
+  println("z")
+end
+end

@@ -1,0 +1,21 @@
+component RwUse
+export Executable
+import RwLib.{...}
+object Lo[\A\] extends Lt[\A\]
+  ab(x: Tg[\k\]): String where [\nat k\] = "ab " st(x)
+end
+object Lp extends Lt[\String\]
+  ab[\nat k\](x: Tg[\k\]): String = "abp " k
+  dm(x: Tg[\k\], a: String): String where [\nat k\] = "own dm " st(x)
+end
+ap(f: Tg[\7\] -> ZZ32): ZZ32 = f(Tg[\7\](1))
+gen[\nat m, T\](t: Tg[\m\], a: T, l: Lt[\T\]): String =
+  "" st(t) " " bothw(t, a) " " (t OPLUS t) " " (3 OPLUS t) " " fm(l, O2, a) " " l.dm(t, a) " " l.ab(t) " " va(t, t)
+run(): () = do
+  t = Tg[\4\](5)
+  println("" st(t) " " bothw(t, "s") " " bothw[\ZZ32\](t, 3) " " (t OPLUS t) " " (3 OPLUS t) " " va(t))
+  println(ap(st))
+  println(gen(t, "g", Lo[\String\]))
+  println(gen(t, "g", Lp))
+end
+end

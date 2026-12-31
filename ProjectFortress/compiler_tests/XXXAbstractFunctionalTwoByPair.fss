@@ -1,4 +1,4 @@
-(* An object whose functional method takes a pair beside self does not define the inherited abstract one of two parameters beside self, whose parameter type holds three elements, nor the other way round, at an instance of a generic trait; one that takes as many does (overloading.tex, section "Applicability to Named Functional Calls"; traits.tex, section "Method Declarations"). *)
+(* An object whose functional method takes a pair beside self does not define the inherited abstract one of two parameters beside self, whose parameter type holds three elements, nor the other way round, at an instance of a generic trait; one that takes as many does. Nor does one that takes any number of values define one of self alone (overloading.tex, section "Applicability to Named Functional Calls"; traits.tex, section "Method Declarations"). *)
 component XXXAbstractFunctionalTwoByPair
 export Executable
 
@@ -24,6 +24,14 @@ end
 
 object PairForPair[\E\]() extends U[\(E, E)\]
   k(self, p: (E, E)): String = "pair"
+end
+
+trait V
+  z(self): String
+end
+
+object ManyForNone extends V
+  z(self, xs: ZZ32...): String = "many"
 end
 
 run(): () = println(m(PairForTwo, 3, 3))

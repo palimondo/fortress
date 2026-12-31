@@ -1,0 +1,4 @@
+tests=XXXGenericBesidePairAtWiderPair
+compile
+compile_err_contains=the return type of (Circle, Circle)->(Circle, Circle) @
+compile_err_WIcontains=File XXXGenericBesidePairAtWiderPair.fss has 1 error.

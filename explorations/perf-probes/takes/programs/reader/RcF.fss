@@ -1,0 +1,28 @@
+component RcF
+export Executable
+trait X[\nat n\] end
+trait Y[\nat n, nat m\] end
+trait B[\T\] end
+object O1 extends {X[\1\], B[\Q1\]} end
+object Q1 extends {Y[\3, 4\], X[\3\]} end
+object Tg[\T\](v: ZZ32) end
+sz[\nat n, U extends X[\n\]\](x: Tg[\U\]): ZZ32 = n
+szl[\nat n, U extends X[\n\]\](x: Tg[\U\], y: Tg[\U\]): ZZ32 = n
+xy[\nat n, nat m, U extends Y[\n, m\]\](x: Tg[\U\]): String = "" n "," m
+chain[\nat n, V extends X[\n\], U extends B[\V\]\](x: Tg[\U\]): ZZ32 = n
+bnd[\nat n, U extends {X[\n\], B[\Q1\]}\](x: Tg[\U\]): ZZ32 = n
+ovl[\nat n, U extends X[\n\]\](x: Tg[\U\]): String = "x" n
+ovl(x: Any): String = "any"
+arr[\nat n, U extends X[\n\]\](f: U -> ZZ32, u: U): ZZ32 = n + f(u)
+gen[\S extends X[\3\]\](s: S): String = "" sz(Tg[\S\](1)) " " ovl(Tg[\S\](1)) " " arr(fn (z: S): ZZ32 => 5, s)
+run(): () = do
+  println(sz(Tg[\O1\](1)) " " sz(Tg[\Q1\](1)) " " szl(Tg[\O1\](1), Tg[\O1\](1)))
+  println(xy(Tg[\Q1\](1)))
+  println(chain(Tg[\O1\](1)))
+  println(bnd(Tg[\O1\](1)))
+  a: Any = Tg[\Q1\](1)
+  println(ovl(Tg[\O1\](1)) " " ovl(a) " " ovl(Tg[\ZZ32\](1)) " " ovl(3))
+  println(arr(fn (z: O1): ZZ32 => 5, O1))
+  println(gen(Q1))
+end
+end

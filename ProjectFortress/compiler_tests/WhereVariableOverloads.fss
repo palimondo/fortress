@@ -1,0 +1,46 @@
+(* Valid pairs of declarations with a variable of a where clause, under one name of the variable or two: an override that returns the type at its own variable, a more specific function, one that repeats its variable beside one with two, and an ordinary static parameter in the variable's place (trait-parameters.tex, section "Where Clauses"; advanced/overloading.tex, section "Declarations with Static Parameters"). *)
+component WhereVariableOverloads
+export Executable
+
+trait X[\nat n\] end
+object O extends {X[\1\]} end
+object Tag[\nat n\](v: ZZ32) end
+sizeOfTag[\nat k\](t: Tag[\k\]): ZZ32 = k
+seven[\nat k\](t: Tag[\k\]): Tag[\k\] = Tag[\k\](7)
+
+over(x: Tag[\n\]): ZZ32 where [\nat n\] = sizeOfTag(x)
+over(x: Any): Object = "any"
+pair(x: Tag[\n\], y: Tag[\n\]): String where [\nat n\] = "same"
+pair(x: Tag[\n\], y: Tag[\m\]): String where [\nat n, nat m\] = "two"
+back(x: Tag[\n\], y: Object): Tag[\n\] where [\nat n\] = x
+back(x: Tag[\k\], y: O): Tag[\k\] where [\nat k\] = seven(x)
+
+trait Up
+  dotted(x: Tag[\n\]): Tag[\n\] where [\nat n\] = x
+  functional(self, x: Tag[\n\]): String where [\nat n\] = "up"
+  ordinary(x: Tag[\n\]): String where [\nat n\]
+end
+object Down extends Up
+  dotted(x: Tag[\k\]): Tag[\k\] where [\nat k\] = seven(x)
+  functional(self, x: Tag[\k\]): String where [\nat k\] = "down"
+  ordinary[\nat k\](x: Tag[\k\]): String = "ordinary"
+end
+
+inGeneric[\nat m, S extends Object\](u: Up, t: Tag[\m\], s: S): ZZ32 = back(t, s).v + u.dotted(t).v
+
+run(): () = do
+  a: Any = Tag[\3\](1)
+  assert(over(Tag[\4\](1)), 4, "beside a declaration of Any")
+  assert("" over(a), "3", "the declaration that the call reaches when it runs")
+  assert(pair(Tag[\3\](1), Tag[\3\](1)), "same", "one variable at two parameters")
+  assert(pair(Tag[\3\](1), Tag[\4\](1)), "two", "two variables")
+  assert(back(Tag[\3\](1), O).v, 7, "the more specific function")
+  u: Up = Down
+  assert(u.dotted(Tag[\3\](1)).v, 7, "an override")
+  assert(functional(u, Tag[\3\](1)), "down", "an override of a functional method")
+  assert(u.ordinary(Tag[\3\](1)), "ordinary", "an ordinary static parameter")
+  assert(inGeneric(u, Tag[\3\](1), O), 14, "from a generic function")
+  println("PASS")
+end
+
+end

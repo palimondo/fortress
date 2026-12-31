@@ -1,0 +1,11 @@
+component Rp37
+export Executable
+object Bx[\T\](v: T) end
+trait Tt
+end
+object Ob extends Tt
+  m[\U\](x: U): U = x
+  m(f: ZZ32 -> ZZ32, b: ZZ32): ZZ32 = b
+end
+run(): () = println("invalid")
+end

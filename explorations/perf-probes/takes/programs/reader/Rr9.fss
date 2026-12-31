@@ -1,0 +1,10 @@
+component Rr9
+export Executable
+trait X[\nat n\] end
+object O1 extends X[\1\] end
+object Tg[\nat n\](v: ZZ32) end
+f(x: Tg[\n\], y: Object): String where [\nat n\] = "wide"
+f(x: Tg[\k\], y: O1): ZZ32 where [\nat k\] = 3
+h[\S extends Object\](s: S): String = do r: String = f(Tg[\3\](1), s); r end
+run(): () = println(h(O1))
+end

@@ -1,0 +1,11 @@
+component Rp19
+export Executable
+object Bx[\T\](v: T) end
+trait Tt
+end
+object Ob extends Tt
+  m[\U\](x: U, f: U -> U): U = x
+  m[\A\](a: A): A = a
+end
+run(): () = println("valid-or-not")
+end

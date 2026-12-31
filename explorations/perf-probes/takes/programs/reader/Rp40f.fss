@@ -1,0 +1,6 @@
+component Rp40f
+export Executable
+m[\U\](x: U): U where {U extends Object} = x
+m(a: ZZ32, b: ZZ32): ZZ32 = b
+run(): () = println("valid")
+end

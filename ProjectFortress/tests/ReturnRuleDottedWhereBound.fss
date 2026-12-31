@@ -1,0 +1,35 @@
+component ReturnRuleDottedWhereBound
+export Executable
+
+(* A dotted method m[\U\](x: U): U beside one of another number of parameters is a valid pair where a where clause bounds U by a trait, as where the bound stands in the header: U is then no tuple, nor (), so no instance takes what the other takes (trait-parameters.tex, section "Where Clauses"; advanced/overloading.tex, section "Declarations with Static Parameters"). *)
+
+trait Shape end
+object Circle extends Shape end
+
+object O
+  same[\U\](x: U): U where { U extends Object } = x
+  same(a: ZZ32, b: ZZ32): ZZ32 = a + b
+
+  named[\U\](x: U): String where { U extends Shape } = "a shape"
+  named(): ZZ32 = 3
+end
+
+trait In[\S\]
+  low[\U\](x: U): U where { U extends Object } = x
+  low[\U, V\](a: U, b: V): V = b
+end
+object Within[\S\]() extends In[\S\] end
+
+run(): () = do
+    n: ZZ32 = 3
+    assert(O.same(n), 3, "one argument at same")
+    assert(O.same(n, n), 6, "two arguments at same")
+    assert(O.named(Circle), "a shape", "one argument at named")
+    assert(O.named(), 3, "no argument at named")
+    w = Within[\String\]()
+    assert(w.low(n), 3, "one argument at low")
+    assert(w.low("a", n), 3, "two arguments at low")
+    println("PASS")
+  end
+
+end

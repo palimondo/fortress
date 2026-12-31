@@ -82,13 +82,14 @@ class OverloadingOracle(implicit ta: TypeAnalyzer) extends PartialOrdering[Funct
     satisfiesReturnTypeRule(fa, ga)
   }
 
-  def satisfiesReturnTypeRule(x: ArrowType, y: ArrowType): Boolean =
+  // together tells that x is a dotted method whose parameters are read as one tuple.
+  def satisfiesReturnTypeRule(x: ArrowType, y: ArrowType, together: Boolean = false): Boolean =
     // The rule asks something of y's return type only where x's domain is below an instance of
     // y's: without static parameters, where x is the more specific, which lteq answers from its memo.
     if (getStaticParams(x).isEmpty && getStaticParams(y).isEmpty && !lteq(x, y)) true
-    else ta.answered("returnTypeRule", x, y)(returnTypeRuleHolds(x, y))
+    else ta.answered(if (together) "returnTypeRuleTogether" else "returnTypeRule", x, y)(returnTypeRuleHolds(x, y, together))
 
-  private def returnTypeRuleHolds(x: ArrowType, y: ArrowType): Boolean =
+  private def returnTypeRuleHolds(x: ArrowType, y: ArrowType, together: Boolean): Boolean =
     (alphaRenameTypeSchema(x, ta.extend(toList(x.getInfo.getStaticParams), None).env),
      alphaRenameTypeSchema(y, ta.extend(toList(y.getInfo.getStaticParams), None).env)) match {
       case (fa@SArrowType(STypeInfo(s1, p1, sp1, w1), d1, r1, e1, i1, m1), 
@@ -125,7 +126,7 @@ class OverloadingOracle(implicit ta: TypeAnalyzer) extends PartialOrdering[Funct
 	    // type there is an object type, the two meet only at the instances where
 	    // the parameter holds the object: there the parameter is read as its union
 	    // with the object type, which ranges over just those instances.
-	    val meeting = meetingInstances(d1, d2, kept)
+	    val meeting = meetingInstances(d1, d2, kept, together)
 	    val newr2 = meeting(bindEscaped(str.replaceIn(r2)))
 	    val ra = ntsa.normalizeUA(SArrowType(STypeInfo(s1, p1, nsp1, None), nta.meet(d1,meeting(bindEscaped(str.replaceIn(d2)))), newr2, nta.mergeEffect(e1,e2), i1 && i2, None))
 	    // Now test against that special arrow
@@ -145,8 +146,11 @@ class OverloadingOracle(implicit ta: TypeAnalyzer) extends PartialOrdering[Funct
   // whose domain can meet f's domain d1.  A kept type parameter that is a whole parameter
   // type of g's domain d2, where d1 has an object type at that position, is replaced by
   // its union with that object type; every other type is left as it is.  A tuple type of
-  // object types has one value too, and the one parameter of g takes all of f's as one tuple.
-  private def meetingInstances(d1: Type, d2: Type, kept: List[StaticParam]): Type => Type = {
+  // object types has one value too.  It is read so only where f's parameters are read as one
+  // tuple (together): the compiled dispatch does not run every call of the other pairs of
+  // that kind yet, so they stay refused, as ident[\T\](x: T): T beside
+  // ident(x: (Circle, Circle)): (Circle, Circle).
+  private def meetingInstances(d1: Type, d2: Type, kept: List[StaticParam], together: Boolean): Type => Type = {
     def positions(d: Type): Option[List[Type]] = d match {
       case STupleType(_, es, None, Nil) => Some(es)
       case _: TupleType => None
@@ -155,7 +159,7 @@ class OverloadingOracle(implicit ta: TypeAnalyzer) extends PartialOrdering[Funct
     def isObject(t: Type): Boolean = t match {
       case tt: TraitType => toOption(ta.traits.typeCons(tt.getName)).exists(_.isInstanceOf[ObjectTraitIndex])
       case STraitSelfType(_, named, _) => isObject(named)
-      case STupleType(_, es, None, Nil) => es.forall(isObject)
+      case STupleType(_, es, None, Nil) => together && es.forall(isObject)
       case _ => false
     }
     val typeParams = kept.filter(_.getKind.isInstanceOf[KindType])
@@ -166,8 +170,6 @@ class OverloadingOracle(implicit ta: TypeAnalyzer) extends PartialOrdering[Funct
           val os = fs.zip(gs).collect { case (o, SVarType(_, id, _)) if id.getText == p.getName.asInstanceOf[Id].getText && isObject(o) => o }.distinct
           if (os.isEmpty) None else Some((p, os))
         }
-      case (Some(fs), Some(List(SVarType(_, id, _)))) if isObject(d1) =>
-        typeParams.filter(_.getName.asInstanceOf[Id].getText == id.getText).map((_, List(d1)))
       case _ => Nil
     }
     if (held.isEmpty) return (t: Type) => t

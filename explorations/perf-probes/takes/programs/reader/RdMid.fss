@@ -1,0 +1,17 @@
+component RdMid
+export Executable
+trait Fm
+  a1[\T\](self, x: T): String = "a1"
+  a2[\T\](x: T, self): String = "a2"
+  a3[\T\](self, xs: T...): String = "a3 " |xs|
+  a4[\T\](x: T, self, xs: T...): String = "a4 " |xs|
+  a5[\T\](x: T, self, y: T, xs: T...): String = "a5 " |xs|
+  a6(x: ZZ32, self, xs: ZZ32...): String = "a6 " |xs|
+end
+object Fo extends Fm end
+run(): () = do
+  n: ZZ32 = 3
+  println(a1(Fo, n)); println(a2(n, Fo)); println(a3(Fo, n, n)); println(a6(n, Fo, n))
+  println(a4(n, Fo, n, n))
+end
+end

@@ -1,0 +1,11 @@
+component Rp40
+export Executable
+object Bx[\T\](v: T) end
+trait Tt
+end
+object Ob extends Tt
+  m[\U\](x: U): U where {U extends Object} = x
+  m(a: ZZ32, b: ZZ32): ZZ32 = b
+end
+run(): () = println("valid")
+end

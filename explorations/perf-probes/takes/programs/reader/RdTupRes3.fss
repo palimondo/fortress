@@ -1,0 +1,17 @@
+component RdTupRes3
+export Executable
+object Circle end
+ident[\T\](x: T): T = do println("generic"); x end
+ident(x: (Circle, Circle)): (Circle, Circle) = do println("pair"); x end
+one(a: Any): () = do (x, y) = ident((a, a)); println("bound") end
+two(p: (Any, Any)): () = do ignore(ident(p)); println("p") end
+thr(p: (Object, Circle)): () = do ignore(ident(p)); println("q") end
+fou(p: Any): () = do ignore(ident(p)); println("r") end
+gen[\S\](s: S, t: S): () = do ignore(ident((s, t))); println("gen") end
+run(): () = do
+  fou((Circle, Circle))
+  gen(Circle, Circle)
+  gen[\Any\](Circle, 3)
+  thr((Circle, Circle))
+end
+end

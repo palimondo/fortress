@@ -1,0 +1,36 @@
+component RdDotted2
+export Executable
+trait T
+  m(x: Any, y: Any): String = "T.m(x, y)"
+end
+trait U extends T
+  m(xs: ZZ32...): String = "U.m(xs...)"
+end
+object O extends U end
+trait P
+  q(xs: Any...): String = "P.q(xs...)"
+end
+trait Q extends P
+  q(x: ZZ32, y: ZZ32): String = "Q.q(x, y)"
+end
+object R extends Q end
+call(o: T, a: Any, b: Any): String = o.m(a, b)
+callU(o: U, a: Any, b: Any): String = o.m(a, b)
+callP(o: P, a: Any, b: Any): String = o.q(a, b)
+callQ(o: Q, a: Any, b: Any): String = o.q(a, b)
+callG[\X, Y\](o: Q, a: X, b: Y): String = o.q(a, b)
+callPair(o: Q, p: (Any, Any)): String = o.q(p)
+run(): () = do
+  n: ZZ32 = 3
+  println("call(O, n, n) " call(O, n, n))
+  println("callU(O, n, n) " callU(O, n, n))
+  println("callU(O, n, s) " callU(O, n, "s"))
+  println("R.q(n, n) " R.q(n, n))
+  println("callP(R, n, n) " callP(R, n, n))
+  println("callQ(R, n, n) " callQ(R, n, n))
+  println("callQ(R, n, s) " callQ(R, n, "s"))
+  println("callG(R, n, n) " callG(R, n, n))
+  println("callG(R, n, s) " callG(R, n, "s"))
+  println("callPair(R, (n, n)) " callPair(R, (n, n)))
+end
+end

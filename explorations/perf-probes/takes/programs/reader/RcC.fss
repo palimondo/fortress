@@ -1,0 +1,31 @@
+component RcC
+export Executable
+trait Eq[\T\] end
+object A1 extends Eq[\A1\] end
+object A2 end
+object Raw[\T\](v: T) end
+value object Gn[\T\](s: String)
+  coerce(x: Raw[\T\]) where { T extends Eq[\T\] } = Gn[\T\]("eq")
+  coerce(x: ZZ32) = Gn[\T\]("zz " x)
+end
+value object Ot[\T\](s: String)
+  coerce[\U\](x: Raw[\U\]) where { U extends Eq[\U\], T extends Eq[\T\] } = Ot[\T\]("both")
+  coerce[\U\](x: (U, U)) = Ot[\T\]("pair")
+end
+tg[\T\](g: Gn[\T\], t: T): String = g.s
+th[\T\](g: Ot[\T\], t: T): String = g.s
+via[\T extends Eq[\T\]\](t: T): String = tg[\T\](Raw[\T\](t), t) " " th[\T\](Raw[\A1\](A1), t)
+run(): () = do
+  g: Gn[\A1\] = Raw[\A1\](A1)
+  println(g.s)
+  k: ZZ32 = 3
+  h: Gn[\A2\] = k
+  println(h.s)
+  println(via(A1))
+  println(tg[\A1\](Raw[\A1\](A1), A1))
+  o: Ot[\A1\] = Raw[\A1\](A1)
+  println(o.s)
+  q: Ot[\A2\] = (A2, A2)
+  println(q.s)
+end
+end

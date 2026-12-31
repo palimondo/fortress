@@ -1,8 +1,8 @@
-<!-- Report of the probe takes, 31 December 2026: what the branch brings, how a rung takes it, how each test fails before it, what was run and compared, what the last commit on probe/together-2 holds, and what is open. Beside it: DESIGN.md, the design; rows.md, the 32 rows as measured before; record.md, what the record takes over; programs/, the small programs. trial.patch is the design's trial, and the code replaces it. By an Opus worker. -->
+<!-- Report of the probe takes, 31 December 2026: what the branch brings, how a rung takes it, how each test fails before it, what was run and compared, what the last commit on probe/together-2 holds, and what is open. Beside it: DESIGN.md, the design; READER.md, the account of a reader who did not build it, whose repairs are merged in; rows.md, the 32 rows as measured before; record.md, what the record takes over; programs/, the small programs. trial.patch is the design's trial, and the code replaces it. By an Opus worker. -->
 
 # What a declaration takes
 
-The branch is `probe/takes`, from `d1bbbfa4ca`.
+The branch is `probe/takes`, from `d1bbbfa4ca`. A reader who did not build it attacked every piece, and mended four things: `READER.md`. Those repairs are in, by the merge `c5c0dd07f4`, and this report names them where they belong.
 
 ## What the branch brings
 
@@ -13,14 +13,14 @@ The branch is `probe/takes`, from `d1bbbfa4ca`.
 | a call of a function or a method (`impls/Functionals`), with and without coercion | `readings` |
 | the choice among its candidates (`DeclarationChoice`) | `readings` at the call's number of values |
 | the overloading rules (`OverloadingChecker`, `OverloadingOracle`) | `domain`, `readings`, the domain with `self` at the trait's own type, the bounds |
-| what an object leaves undefined, and what a type inherits (`AbstractMethodChecker`, `STypesUtil.providedAndOverridden`) | `apart`, `domain` with `self` in its place |
+| what an object leaves undefined, and what a type inherits (`AbstractMethodChecker`, `STypesUtil.providedAndOverridden`) | `apart`, the domain beside `self`, or with `self` at one type for all |
 | whether a coercion applies (`CoercionOracle`) | the condition |
 | every arrow (`STypesUtil.makeArrowFromFunctional`) | the domain, the static parameters with their bounds, the condition |
 | the static parameters that a `where` clause gives a compiled declaration (`WhereVariables`, Java) | `variablesAtCall` |
 
 A keyword parameter has its slot, `keywords`, as `Types.extractKeywords` of the team gives it, and nothing fills it (P-198).
 
-**18 rows end**, R-1825 with `members`' commits among them, and the first halves of R-1331 and R-1724 (`record.md`, with their tests).
+**17 rows end**, R-1825 with `members`' commits among them, and the first halves of R-1331 and R-1724 (`record.md`, with their tests). R-1048 does not end on this branch: see "R-1048 waits", below.
 
 **These places still count or compare by themselves:**
 
@@ -41,18 +41,21 @@ These commits, in this order:
 | commit | what |
 |---|---|
 | `b914c5fbdd`, `c99bc08940` | first rung: the place, and what it replaces. No verdict changes, so there is no test but `SignatureJUTest`, and equal class files are the proof |
-| `324d32d5b0`, `9d3b9db3bf` | R-1764, in the code generator: the tests, the code |
-| `4036475d43`, `1a31aa36a6` | second rung, the number of values |
+| `324d32d5b0`, `9d3b9db3bf`, `c923c49223`, `58b87ac592` | R-1764, in the code generator: the tests, the code, and the reader's test and repair for a functional method whose `self` is not first |
+| `4036475d43`, `1a31aa36a6`, `163bb929af`, `163cd6891b`, `31eeb13acf`, `296a38b730`, `37d1ebb46c` | second rung, the number of values; the reader's repair of the check of abstract methods; and R-1048's pairs refused again, with the reader's two tests for them |
 | `cd12507666`, `f48239fa72` | R-1825, `members`' two commits (`5e9fe1925a`, `c9aba6ece8`). Whoever lands second leaves them out |
-| `e2e6902ef8`, `8ff4ca6ef1` | fourth rung, the variables of a `where` clause in compiled code |
-| `bf701932ba`, `11950b511c` | third rung, the condition |
-| `5de02ff5d1`, `340a046679` | R-1544, the Return Type Rule at a tuple instance |
+| `e2e6902ef8`, `8ff4ca6ef1`, `bf701932ba`, `11950b511c`, `61b8fee5e6`, `0f9d51bbc0` | **one rung:** the fourth, the variables of a `where` clause in compiled code, then the third, the condition, then the reader's repair, by which the overloading rules read those variables |
+| `5de02ff5d1`, `340a046679`, `410b9d57db`, `ff119b6baf`, `f606e50239` | R-1544, the Return Type Rule at a tuple instance; the reader's repair for walk, where a `where` clause bounds the method; and an expected failure for the one valid pair that the rule costs |
 
-Each pair is the tests alone, then the code with the deletion of what it replaces. A rung needs those above it, with two exceptions: R-1764's pair needs none of them, and R-1544's needs the first and the second alone. Both I read from the code: I built neither pair by itself. The fourth stands before the third since the third accepts calls that only the fourth lets run.
+In each pair the tests come alone, then the code with the deletion of what it replaces. A rung needs those above it, with two exceptions: R-1764's needs none of them, and R-1544's needs the first and the second alone. Both I read from the code: I built neither by itself. The fourth stands before the third since the third accepts calls that only the fourth lets run.
 
-**Where it meets the two other branches.** Read from `git merge-tree` against `probe/members` at `aae03d4ac0` and `probe/dispatch` at `99c0cf00d6`; I built neither merge.
+**R-1048 across two rungs.** `37d1ebb46c` stands on R-1544's code. Where the second rung lands before R-1544's, its `OverloadingOracle.meetingInstances` is simply the base's, and `Declared.asOneTuple` comes with R-1544's.
 
-- `members`, `AbstractMethodChecker` and `OverloadingChecker`: theirs stands. My `domainApart`, `implemented` and `paramsWithoutSelf` go, and with them `Signature.domainAtAnySelf`, if nothing else reads it then.
+**The fourth and the third land together.** Without `0f9d51bbc0` both let two declarations through that the rules forbid, where each gives the variable a name of its own: a variable of type `String` then held `3`, without an error. The repair and its tests ran only on both.
+
+**Where it meets the two other branches.** Read from `git merge-tree` against `probe/members` at `aae03d4ac0` and `probe/dispatch` at `99c0cf00d6`.
+
+- `members`, `AbstractMethodChecker` and `OverloadingChecker`: theirs stands, and my `domainApart`, `implemented` and `paramsWithoutSelf` go. But what the reader's repair `163cd6891b` says has to stay in it: a functional method is held against the bodies that take as many values, by the domain beside `self`. The merge is built on `probe/together-2`, and its report says what came of it (`../together-2/REPORT.md` there).
 - `members`, `STypesUtil.instantiateMethodApart`: theirs in its name and place, mine in its body, which renames the variables of the `where` clause apart too.
 - `dispatch`, `OverloadSet`: theirs stands. It finds the static arguments in steps, so my `inferenceOrder` has probably no place there. `one_library_tests/WhereVariableCallCompiled` (`atRunTime`) shows whether it does.
 - `dispatch`, `Functionals`: my case for a reference at an opened size, with the field that their `FnRef` and `OpRef` have more. `SExprUtil.withOverloadings` needs that field too, and there Git reports no conflict: the build does.
@@ -64,7 +67,6 @@ The messages of the test commits have it for the second, the third and the fourt
 | test | what the commit before says |
 |---|---|
 | `one_library_tests/OneLibraryVarargsGenericMethod` | links, then `VerifyError`; with the calls of the `XXX` test alone, `ClassCastException` |
-| `OverloadReturnTupleDomain` | 'the return type of (Circle, Circle)->(Circle, Circle)' |
 | `XXXGenericCallArgumentCountRefused`, `one_library_tests/XXXGenericBoundObjectTupleCompiled`, `XXXAbstractFunctionalTwoByPair` | accepted, "Saw wrong failure" |
 | `tests/SeveralArgumentsOneParameter` | 'Index->String is not applicable to an argument of type (S, S)' |
 | `tests/InferVarargs` | '[\E\](E...)->List.List[\E\] is not applicable to an argument of type S' |
@@ -83,8 +85,12 @@ The messages of the test commits have it for the second, the third and the fourt
 | `tests/CoercionToOpenTypeTrait` | 'X is undefined.', on both paths |
 | `tests/CoercionOwnStaticRungK` | under walk, 'Unification error'. Compiled it ran |
 | `tests/ReturnRuleDottedTupleInstanceRefused`, `XXXOverloadDottedReturnTupleInstance` | accepted, on both paths |
+| the reader's: `AbstractMethodCoveredPairs`, `XXXAbstractFunctionalTwoByPair` with one object more | on `1a31aa36a6`, a valid object refused, and an object accepted whose call dies, `AbstractMethodError` |
+| `OneLibraryVarargsGenericMethod` with `self` second and third | `ClassCastException`; `VerifyError` on the base |
+| `XXXWhereVariableOverloadRules` | on `11950b511c`, none of six refusals |
+| `tests/ReturnRuleDottedWhereBound` | on `340a046679`, refused under walk |
 
-`XXXSizeUnmetThroughBound` and `tests/ReturnRuleDottedTupleInstance` pass before too: they hold what must not change.
+`XXXSizeUnmetThroughBound`, `tests/ReturnRuleDottedTupleInstance` and `WhereVariableOverloads` pass before too: they hold what must not change.
 
 **The generic neighbours.** Each rule is also asked in a generic function, a method of a generic trait and, where the rule has one, a generic varargs declaration, called from inside another generic function with its static parameter as an argument:
 
@@ -97,6 +103,12 @@ The messages of the test commits have it for the second, the third and the fourt
 | opened size | `OneLibraryOpenedSizeAsOperand` (`inGeneric`) |
 | dotted varargs method in compiled code | `OneLibraryVarargsGenericMethod` (`Counts`, `inGeneric`) |
 | Return Type Rule at a tuple | `XXXOverloadDottedReturnTupleInstance` (`Two`, `Generic`, `Many`), and the valid pairs with their calls in `tests/ReturnRuleDottedTupleInstance` (`Bounded`, `inGeneric`) |
+
+## R-1048 waits
+
+The pairs of R-1048 are valid: `ident[\T\](x: T): T` beside `ident(x: (Circle, Circle)): (Circle, Circle)`, and `twice[\T\](x: T): T` beside `twice(x: Circle, y: Circle): (Circle, Circle)`. The second rung accepted them, and the reader ran them in a generic caller. There compiled code runs `twice[\T\]` for two circles, without an error (R-1310), and `ident` at `(Any, Any)` dies (R-1827). By this probe's own measure no rung accepts what then goes wrong. So `37d1ebb46c` refuses the pairs as the base does, and the last commit on `probe/together-2` accepts them, where `dispatch` has mended the choice.
+
+The rule still reads two circles as one value where a dotted method of two parameters stands beside `m[\U\](x: U): U`. The base compared no such pair, so to refuse it would refuse what runs today (`tests/ReturnRuleDottedTupleInstance`, `pair`). `Declared.asOneTuple` tells this case, and goes with the last commit.
 
 ## The return type rule at a tuple instance (R-1544)
 
@@ -113,24 +125,35 @@ Two dotted methods are read by the Return Type Rule as they are read by the othe
 
 A search through the libraries and all gated folders, by the parameter lists, found no other program with such a pair.
 
+**It costs one valid pair:** `r[\U\](x: U): U` beside `r[\A extends Object, B extends Object\](a: A, b: B): (A, B)`. The second returns the pair of its arguments' types, which is below every `U` that holds the two. The rule leaves `U` open and cannot show it, so the checker refuses the methods, as it always refused two such functions. It ran on both paths before. No program of the libraries or the gated folders has such a pair. The expected failure is `XXXDottedReturnsItsOwnTuple`, and the last commit on `probe/together-2` is to mend it.
+
+**On one kind of pair the two paths differ now:** `m[\U\](x: U): Bx[\U\]` beside `m[\A, B\](a: A, b: B): Bx[\(A, B)\]`. The checker refuses it, rightly, since at `U = Any` the two results are unrelated. Walk loads and runs it, as it does two such functions (R-1515).
+
 One neighbour stays open, a draft row: beside a varargs declaration, `f[\U\](x: U): U` and `f(xs: ZZ32...): ZZ32`. Both paths load the two functions. Of two such dotted methods, the checker refuses the pair, and walk loads it.
 
 ## What the last commit on `probe/together-2` holds
 
-It comes on top of `dispatch`'s third group, when the code generator calls the reading that the checker chose. Until then the checker accepts none of these, so that no program that is refused today is accepted and dies.
+It comes on top of `dispatch`'s third group, when the code generator calls the reading that the checker chose. Until then the checker accepts none of these, so that no program that is refused today is accepted and then goes wrong.
 
 1. **The order of functions at the call's number of values** (R-1510, R-1581). `DeclarationChoice.atCall` reads two dotted methods at the call, and two functions by their declared domains. The condition that says so goes. It needs R-1507, the call of a function's expansion beside another declaration. Today R-1581's program is refused as ambiguous, a wrong message, and R-1510's runs the other body.
 2. **All values as one tuple at a varargs declaration** (R-1723; `{ k |-> v }`, R-1331's second half). `Signature.readings` has it, as the second. A call takes it where the first does not fit, and the choice goes into the tree, since `evalVarargs` splits a tuple today without asking. Its test has a conversion among the values, so that a second choice in the code generator would show. Today such a call is refused, 'is not applicable to an argument of type', which is a wrong message by R-1723.
 3. **The tie of two readings**: at `f(x: (Any, String), ys: Any...)` neither expansion is below the other for a call of two values, so the call is refused as ambiguous. With 2 it can arise.
 
-The tests for it exist: `tests/XXXVarargsExpansionTakesPair` for 2, and the programs that R-1510 and R-1581 name for 1.
+4. **R-1048's pairs**: `37d1ebb46c` turned back, with its tests. `XXXGenericBesideTwoObjectsWithin` shows whether the dispatch chooses right (R-1310), and `XXXGenericBesidePairAtWiderPair` needs the cast at a tuple type in the run time (R-1827).
+5. **The pair that R-1544 costs**, `XXXDottedReturnsItsOwnTuple`, for functions too: the rule reads `U`, where it is one whole parameter and stands only covariantly in the result, as the tuple of the other's parameter types.
+
+The tests for it exist: `tests/XXXVarargsExpansionTakesPair` for 2, the programs that R-1510 and R-1581 name for 1, and those named in 4 and 5.
 
 ## What was run
 
-No gate, no whole suite and no clean build. "Final" is the build of `340a046679`.
+No gate, no whole suite and no clean build. "Final" is the build of `340a046679`, before the reader's repairs, and "merged" is that of `37d1ebb46c`, with them and with R-1048 refused again. What the reader ran on each repair is in `READER.md`.
 
 | what | on | result |
 |---|---|---|
+| `compiler_tests/`: 989 of the 1351 `.test` files, each `XXX` among them | merged | OK, 1256 tests |
+| `one_library_tests/`: 141 of the 407, each `XXX` among them | merged | OK, 284 tests |
+| 51 programs of `tests/` on generic methods and the Return Type Rule, under walk | merged | OK |
+| 16 of them and of the rungs' own compiled against the one library and run | merged | each passes, or is refused as its `.test` says, but `GenericReturnRuleHoldsWalk`, which the checker refuses by the positional rule (R-1555, on the base too) |
 | `compiler_tests/`: 985 of the 1346 `.test` files, each `XXX` among them | final | OK, 1251 tests, and 97 tests for `AfterTypeChecking.test` |
 | `one_library_tests/`: 141 of the 407, each `XXX` among them | final | OK, 284 tests |
 | two more of `one_library_tests/`, from the search below | final | OK, 4 tests |
@@ -145,11 +168,11 @@ No gate, no whole suite and no clean build. "Final" is the build of `340a046679`
 
 **The search.** I took the programs that hold a changed construct, a `where` clause, a `coerce`, a varargs parameter or a call of `reflect`, by their text: 151 in `compiler_tests/`, 58 in `one_library_tests/`, 123 in `tests/`, and 65 of these that step 7 compiles. All of them ran. `compiler_tests/Compiled17ee`, `Compiled270` and two programs of `other_compiler_tests/`, `CoerceTest2` and `3`, have no `.test` and no importer, so nothing runs them. The generic methods of one lone type parameter, for R-1544, I searched by their parameter lists.
 
-**Not run:** the 361 other `.test` files of `compiler_tests/`, the 264 other ones of `one_library_tests/`, and the rest of `tests/`, on either path. They hold none of these constructs.
+**Not run:** the other `.test` files of the two folders, some 360 and 260, and the rest of `tests/`, on either path. They hold none of these constructs.
 
 ## The class files, and the checker's time
 
-**No class file differs.** Compared with the base build's: the prelude's 24 jars with 502 classes, the one library's 35 jars with 2384 classes.
+**No class file differs,** on the merged code as on the final. Compared with the base build's: the prelude's 24 jars with 502 classes, the one library's 35 jars with 2384 classes.
 
 **The tables are equal.** The count stage gives the same table as the base, 0 errors. The distance stage gives the table of climb batch 46, 0 errors in all 14 components, but for its seconds.
 

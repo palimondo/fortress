@@ -1,0 +1,17 @@
+component RdHideM
+export Executable
+trait A1
+  z(self): String = "A1.z"
+end
+trait B1
+  z(self): String = "B1.z"
+end
+object O extends { A1, B1 }
+  z(self, xs: ZZ32...): String = "O.z"
+end
+run(): () = do
+  println("REACHED")
+  println(z(O, 3))
+  println(z(O))
+end
+end

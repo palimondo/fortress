@@ -2,7 +2,7 @@
 
 # The rows, as measured
 
-This is the state before the first rung. What became of each row is in `record.md`, and in `REPORT.md` for those that stay.
+This is the state before the first rung. What became of each row is in `record.md`, and in `REPORT.md` for those that stay. R-1048 left the second rung again: its programs run right in a plain call, as this table says, but not within a generic function.
 
 Rungs: 1 gather, 2 number of values, 3 condition, 4 `where` variables in class names. "Right" means that the program does what the row asks. A dash means that the trial does not touch the row, so its program was not looked at again. Programs without a folder are the ones that the row names; `programs/` holds those that had none.
 
@@ -12,7 +12,7 @@ Rungs: 1 gather, 2 number of values, 3 condition, 4 `where` variables in class n
 |---|---|---|---|---|---|
 | R-691 | `TakesTooMany` | refuses | runs, drops the fourth value | refuses, right | 2 |
 | R-805 | `programs/RIndexTuple` | 7 7 7 | refuses | 7 7 7, right | 2 |
-| R-1048 | `XXXOverloadReturnTupleDomain` | PASS | refuses | PASS, right | 2 |
+| R-1048 | `XXXOverloadReturnTupleDomain` | PASS | refuses | PASS, right | the last commit, with R-1310 and R-1827 |
 | R-1315 | `XXXGenericBoundObjectTupleCompiled` | refuses | runs | refuses, right | 2 |
 | R-1331 | `NpSideListTC`; the pair: `programs/RCheckedMapPair` | runs both | refuses both | the first runs, right; the pair passes the checker | 2; the pair also needs `evalVarargs`, which always splits a tuple |
 | R-1510 | `DeNumeralVarargs` | varargs body (the row says otherwise: R-1509's fix came after it) | the wrong body | the checker chooses right, then `NoSuchMethodError` | 2, with R-1507 |

@@ -1,4 +1,4 @@
-(* A dotted method with static parameters of its own takes its arguments at a varargs parameter, compiled against the one library, also behind other parameters, in a generic trait and called from a generic function (functions.tex, section "Function Applications"; expressions/method-invocation.tex, section "Dotted Method Invocations"). *)
+(* A dotted method with static parameters of its own takes its arguments at a varargs parameter, compiled against the one library, also behind other parameters, in a generic trait and called from a generic function; so does a functional method, wherever its self stands (functions.tex, section "Function Applications"; expressions/method-invocation.tex, section "Dotted Method Invocations"). *)
 component OneLibraryVarargsGenericMethod
 export Executable
 
@@ -10,10 +10,14 @@ end
 trait Counts[\E\]
   behind[\T\](e: E, xs: T...): ZZ32 = |xs|
   behindTwo[\T, U\](t: T, u: U, xs: E...): ZZ32 = |xs|
+  behindSelf[\T\](self, xs: T...): ZZ32 = |xs|
+  selfSecond[\T\](e: E, self, xs: T...): ZZ32 = |xs|
+  selfThird[\T, U\](t: T, u: U, self, e: E, xs: E...): ZZ32 = |xs|
 end
 object CountsAt[\E\]() extends Counts[\E\] end
 
 inGeneric[\S\](c: Counts[\S\], x: S): ZZ32 = c.behind(x, x, x)
+selfSecondInGeneric[\S\](c: Counts[\S\], x: S): ZZ32 = selfSecond(x, c, x, x)
 
 run(): () = do
   assert(Counter.count[\String\](4), 1, "one argument at a generic method's varargs parameter")
@@ -24,6 +28,11 @@ run(): () = do
   assert(c.behind("s", 4, 5), 2, "behind a plain parameter, in a generic trait")
   assert(c.behindTwo[\ZZ32, String\](4, "s", "t"), 1, "behind two plain parameters")
   assert(inGeneric(c, "s"), 2, "called from a generic function")
+  assert(behindSelf(c, 4, 5), 2, "a functional method, behind self")
+  assert(selfSecond("s", c, 4, 5, 6), 3, "a functional method whose self is second")
+  assert(selfSecond[\ZZ32\]("s", c), 0, "no argument, self second")
+  assert(selfThird(4, "s", c, "t", "u"), 1, "self third, behind two plain parameters and before one")
+  assert(selfSecondInGeneric(c, "s"), 2, "self second, called from a generic function")
   println("PASS")
 end
 

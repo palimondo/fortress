@@ -1,0 +1,4 @@
+tests=WhereVariableOverloads
+link
+run
+run_out_equals=PASS\n
