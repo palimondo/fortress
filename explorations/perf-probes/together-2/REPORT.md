@@ -1,6 +1,8 @@
 <!-- How the probe branches takes, members and dispatch are put together on probe/together-2, 31 December 2026: each conflict, how it was solved and why, what Git does not see, what was run, and what was found, so that a batch that lands them as rungs can do the same. By an Opus worker. -->
 
-# The probes `takes` and `members` on one branch
+# The probes `takes`, `members` and `dispatch` on one branch
+
+`takes` and `members` were put together first, then `dispatch` came on top, then the last commit, which `takes` had left for this branch. The report has its parts in that order.
 
 ## The two questions
 
@@ -19,9 +21,20 @@ The branch starts at `probe/takes`, `68bf734684`, and merges `probe/members`, `2
 | `151a472c96` | `probe/takes` again, `705681368d`: its reader's repairs, and R-1048 refused again. Three conflicts, each where the join stands already |
 | `68c7e7d1f7` | `probe/members` again, `08aa324956`: the repairs of the reader of the object expressions. No conflict |
 
-The merge alone is not right: it needs `1c0bca72ef`, as the two tests below show. In a batch, the rung that lands second takes both commits.
+| `db67089802` | `probe/dispatch`, `1faa72284a`: its three groups. The conflicts are below |
+| `1c02277200`, `f0392f159f` | `probe/dispatch` again, `776f8cce1c`, and two expected failures that pass where the three stand together |
+| `79defb6310` | `probe/dispatch` again, `65f6155f7f`. No conflict |
+| `c569b53bfb`, `093f4a2720` | the last commit: tests, then code |
+| `274f51fa47` | `probe/dispatch` again, `2b4a9e06d7`. No conflict |
+| `d83a00d355` | `probe/members` again, `ab8f89bd29`: its third rung, R-773, and its repairs of the unit tests. Two conflicts, below |
+| `016a481c43`, `db31aa5669`; `8493097898` | the last commit's check of the overloading rules, for a function of one parameter too; and its repair, for a method that replaces an inherited one |
+| `9a3ad1e352`, `8b549f6073` | a member whose `where` clause fails leaves the inherited one in its place: tests, then code |
+| `29792204f1` | `probe/members` again, `eb9cee43d0`: its report alone. No conflict |
+| `3ac6eaf003` | `probe/dispatch` again, `072dff21b9`, with its reader's repairs. One conflict, below |
 
-## The conflicts
+The merge `07a473a50c` alone is not right: it needs `1c0bca72ef`, as the two tests below show. In a batch, the rung that lands second takes both commits.
+
+## The conflicts of `takes` and `members`
 
 | file | which side stands | why |
 |---|---|---|
@@ -34,7 +47,7 @@ The merge alone is not right: it needs `1c0bca72ef`, as the two tests below show
 
 R-1825's two commits stand on both branches, and Git merged them as one.
 
-## What Git does not see
+## What Git does not see there
 
 **1. How many values two methods take.** The two branches had solved it in two ways. `takes` compared functional methods with self in its place at one type, so that a pair beside self is not two values. `members` compared without self, and counted the parameters first. The second way stands, and the count is in `Signature.takesAsMany` now. The reader of `takes` gave the reason (`163cd6891b` on `wip/read-takes`): only without self can two bodies together cover one parameter's type through its `comprises` clause. So `Signature.domainAtOneSelf`, which was `domainAtAnySelf`, goes. The reader's repair says the same in `AbstractMethodChecker` itself, by its own `signatureApart`, `domainBesideSelf` and `takesAsMany`. A batch may take it in either place, as long as it takes the count: `probe/members`' side alone does not ask it there, only where one method replaces another. With both readers' repairs in, `AbstractMethodCoveredPairs` runs, and `XXXAbstractFunctionalTwoByPair` and `XXXWhereVariableOverloadRules` are refused as their tests say.
 
@@ -58,7 +71,82 @@ Both show on the merge without `1c0bca72ef` (its three files compiled alone befo
 - `ClassPlan.Member.withoutSelf` builds a method's parameter types from the parameters, by the plan's own names for static parameters. It is a third place for what `Signature` says. I left it, because `dispatch` changes the file.
 - Name binding lists methods before types are known (`ExprDisambiguator`, `exprProvidedMembers`). `members` says why it stays.
 
-## What was run
+## `dispatch` on top
+
+The conflicts of `db67089802`:
+
+| file | which side stands | why |
+|---|---|---|
+| `OverloadSet.java` | `dispatch` | Its `Arm` finds the static arguments of a member. So `inferenceOrder` of `takes`, and `Signature.isVariableOf`, which only that called, go |
+| `ClassPlan.java`, `Member` | both | The member is built from the declaration that `Members` gives. Its types are those of `Signature.besideSelf`, since `dispatch` compares declarations whatever their numbers of values, and it keeps their plain part and their varargs part. `Members.besideSelf` gives them, in place of `STypesUtil.paramsBesideSelfApart` |
+| `STypesUtil.scala` | `members` | The block that `Members` replaced stays out |
+| `CodeGen.java`, `checkCompilable` | it goes | `members` had it for refusals that `dispatch` ended |
+| `CodeGen.java`, one method that two types of an object have at one instance | `dispatch` | It compares by `OverloadingOracle.equiv` without the place of self |
+| `CodeGen.java`, the stub of a generic functional method | `takes`, its reader's `58b87ac592` | The stub keeps its varargs part where self is not the first parameter. Without it `OneLibraryVarargsGenericMethod` dies, `ClassCastException` |
+| `FnNameInfo.java` | `dispatch` | |
+| `Signature.scala` | all three | `takesAsMany`, `domainWithoutSelf` and `besideSelf`. `atOneVararg` goes |
+
+**What Git does not see:** a `FunctionalRef` has a tenth field since `dispatch`, `staticArgsWritten`. `SExprUtil.withOverloadings` and `withStaticArgs` hand it on, and the constructor call that `ObjectExpressions` makes says that its static arguments are written. The compiler names each pattern with a field too few, so nothing of it stays hidden.
+
+**The tests that both had added** ask what both asked: `OprParamThroughSubtrait`, `OprParamTwoObjectsOneInstance`, `OneLibraryVarargsGenericMethod`.
+
+**Two expected failures pass only where the three stand together,** and are promoted in `f0392f159f`: `FunctionalMethodTypeConditionCompiled` of `dispatch`, and `GenericDottedBesidePairCompiled` of `takes`. So the row that `takes`' `record.md` drafts for the second is not opened if all three land.
+
+**The conflicts of `d83a00d355`:** `Signature.mentioned` takes any list of nodes, as in `members`, and one type too, as the last commit needs. In `ObjectExpressions` a type's own `where` clause is read alone, as in `members`, and a function's with the variables that `takes` makes static parameters, as here.
+
+**The conflict of `3ac6eaf003`,** `OverloadSet.ArmCalls`: both branches had given a varargs declaration the elements of one value that is a tuple, `dispatch` in `e854bd24c5` and I in the last commit. `dispatch`'s way stands, `oneIsMore`, and my field and `RTHelpers.values(Object[])` go. Three things stay from here:
+
+- A set with a self takes no value apart. Beside self a value is one of two arguments, so `two(H, t)` with a pair `t` held at `Any` gives the pair as one value. Walk does the same, and `OneLibraryVarargsTakesTuple` has the case (`besideSelf`). `dispatch` at `072dff21b9` does not ask for the self. I read that and did not run it there, and told its worker.
+- In such a set the values have no known type, since they can be the elements of the tuple and not the value of the declared type.
+- `takesTogether` says where an arm takes all the values as one tuple, and so whether the method keeps its list of the values. `dispatch` made that list depend on the arms (`6cad1c8ea9`).
+
+## The last commit
+
+`takes`' report names its parts. `c569b53bfb` has the tests, `093f4a2720` the code.
+
+**1. A varargs declaration stands for each of its expansions** (`basic/overloading.tex`, "Applicability for Functionals with Varargs and Keyword Parameters").
+
+- The checker reads a function, too, at the expansion to the call's number of values. This ends R-1510 and R-1581, and R-1507 runs since `dispatch` (`OneLibraryVarargsExpansionOrder`).
+- The expansion to one parameter takes all the values of a call as one tuple. `DeclarationChoice` tries it as a candidate of its own, unless the values fit one by one and that expansion is the more specific, as `(Any, Any)` is than `Any`. This ends the compiled half of R-1723 and R-1331's second half (`OneLibraryVarargsTakesTuple`). Walk's half stays, with `tests/XXXVarargsExpansionTakesPair`.
+- **The choice stands in the tree.** The argument of such a call is a tuple expression whose only element is the one tuple (`STypesUtil.asOneArgument`). The code generator hands over the elements of a tuple expression, so it chooses nothing itself. I took this rather than a new field of the call: the tree's text form, its fingerprints and every phase between stay as they are, and `TreeCheck` holds the call against that expansion. Its cost: a phase that would drop a tuple expression around a single element would lose the choice. None does.
+- Two expansions that no order tells apart make the call ambiguous, `f(x: (Any, String), ys: Any...)` with two values (`XXXOneLibraryVarargsExpansionsTie`).
+- **The overloading rules hold for that expansion too** (`OverloadingChecker`, `Declared.ofOneTuple`; `XXXOneLibraryVarargsOneTupleRules`). This was not among the parts. Without it the checker would accept what then goes wrong: with `f(x: Any, ys: ZZ32...): ZZ32` beside `f(a: String, b: String): String`, a call with two `Object`s is a `ZZ32` for the checker, and the dispatch would run the second. The generic function of one parameter beside a varargs one, which `takes`' `record.md` drafts as a row, `f[\U\](x: U): U` beside `f(xs: ZZ32...): ZZ32`, is of the same kind, and `db31aa5669` refuses it as well. The check needed one repair (`8493097898`): a varargs method that is the lower by its receiver, and has the inherited method's parameters at that number, leaves no call to the pair (`OneLibraryVarargsBelowInheritedPair`).
+
+**2. A pair held at `Any` is two values beside a varargs declaration as well.** The dispatch method takes a lone value that can be a tuple apart before it asks its arms. With this R-1310 has no case left that I know.
+
+**3. R-1048's pairs run.** `37d1ebb46c` is turned back. With the arms of `dispatch`, `GenericBesideTwoObjectsWithin` chooses right, and `GenericBesidePairAtWiderPair` needed R-1827, which was small: where a template casts a value to a static parameter, and the instance is a tuple or an arrow type, the class loader now converts the value, as the code generator does where the type is written (`MethodInstantiater.visitTypeInsn`). That ends R-1827 (`VariableBelowVariableAtArrow`, with a pair too).
+
+**4. The pair that R-1544 cost** (`DottedReturnsItsOwnTuple`): the Return Type Rule reads `U`, where it is one whole parameter and stands only covariantly in the result, as the tuple of fresh parameters below the other declaration's parameter types (`OverloadingOracle.openedTuples`). The least instance that takes values of the types `X` and `Y` is `U = (X, Y)`, and what lies below the result there lies below it at every other. The two functions are accepted too. So the row that `takes`' `record.md` drafts for it is not opened.
+
+**Rows that end if the three branches and this commit land:** 1507, 1510, 1581, 1310, 1048, 1827, and of 1723 and 1331 the compiled half. 1723 stays open for walk.
+
+## A member whose `where` clause fails
+
+A quiet wrong answer that only the branches together can end. Compiled, a member whose own `where` clause does not hold at an instance ran there all the same, in place of the one that it overrides: `Bag[\Plain\](Plain).size()` gave `bag`, where walk gives `sized`. `members` had it as `XXXWhereBoundOverrideCompiled`.
+
+The class plan kept the replacing member alone. Since `dispatch`, a dispatch method tests a declaration's condition, so what was missing was the inherited member beside the other one. `8b549f6073` gives the plan both, where the clause of the one can fail at an instance that has the other (`Members.leaves`, `ClassPlan.replacesAtSome`). Then they are two overloads like any others.
+
+The two can have the same name and descriptor in the class. The slot stays the replacing member's, and the last arm calls the inherited one's code where the class of its trait has it, as a static method (`ClassPlan.Member.besideItsReplacer`).
+
+- **Tests:** `WhereBoundOverrideCompiled`, promoted, and `WhereBoundOverrideShapes`: among overloads, below a wider parameter type, with static parameters, with a narrower return type, in a trait and in the object below it, two clauses one below the other. `programs/OverD.fss` of `members` stands as `WhereBoundOverloadsCompiled`, and passes since the two branches stand together.
+- **Cost:** no class file of either library changes.
+- `explorations/perf-probes/members/plan-versus-table.sh` compares the plan with the checker's table of the members that run. Where the plan has both members, it can print a difference, which is then this one.
+
+## The unit tests
+
+Every class that `build.xml`'s misc track holds, once, on `db31aa5669`: 94 classes, 691 tests, no failure, 11 minutes. Before that, on `79defb6310`, five classes were red. None was red by `takes`:
+
+| class | by | mended |
+|---|---|---|
+| `ComponentStoreJUTest` | `members`, `1b706049d2` | `ea905a9c8b` |
+| `NeighbourCompilesJUTest` | `members`, `acb173e41b` | `7db68516ac` |
+| `GenericFinderOrderJUTest` | `members` | the test is changed, `7db68516ac` |
+| `StaticChoiceJUTest` | the branches together, at the `-out` switch | `12e7179e89` |
+| `RunTimeAloneJUTest` | `dispatch`, `dc77d19c1b` | `43058de2ff` |
+
+Not among them: the classes that run the suites, and `TopLevelEnvGenJUTest` and `tools/AstJUTest`, which `build.xml` leaves out of every track.
+
+## What was run on the way
 
 On `0c975024fd`; its code is that of `0e8db79d6e`.
 
