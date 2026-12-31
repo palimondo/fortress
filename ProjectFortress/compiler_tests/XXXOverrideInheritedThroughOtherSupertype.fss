@@ -1,4 +1,4 @@
-(* An object inherits a declaration through a supertype that does not override it, beside the declaration that overrides it in another supertype, so it provides both and, providing none on their meet, is refused, while the supertype that overrides it provides its own alone; so too where the first is abstract and a declaration with its own parameter types lies between the two (traits.tex, section "Method Declarations"; overloading.tex, section "Meet Rule"). *)
+(* An object inherits a declaration through a supertype that does not override it, beside the declaration that overrides it in another supertype, so it provides both and, providing none on their meet, is refused, while the supertype that overrides it provides its own alone; so too where the first is abstract and a declaration with its own parameter types lies between the two, and where the object extends the other supertype only under a condition, whichever of the two its extends clause lists first (traits.tex, section "Method Declarations"; overloading.tex, section "Meet Rule"; trait-parameters.tex, section "Where Clauses"). *)
 component XXXOverrideInheritedThroughOtherSupertype
 export Executable
 
@@ -34,6 +34,20 @@ object V extends U
   g(self, other: ZZ32): String = "V"
 end
 
-run(): () = println(f(T, 17) g(V, 17))
+trait Shown end
+
+trait F
+  h(other: ZZ32): Object = "F"
+end
+
+trait F2 extends F
+  override h(other: Number): String = "F2"
+end
+
+object W[\S extends Object\] extends { F2, F where { S extends Shown } } end
+
+object Z[\S extends Object\] extends { F where { S extends Shown }, F2 } end
+
+run(): () = println(f(T, 17) g(V, 17) W[\ZZ32\].h(17) Z[\ZZ32\].h(17))
 
 end
