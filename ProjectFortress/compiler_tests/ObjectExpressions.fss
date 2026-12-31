@@ -209,6 +209,13 @@ out(x: ZZ32): ZZ32 = label outer
         y + 1000
     end outer
 
+outOf[\T extends Any\](t: T, u: T, first: Boolean): T = label outer
+        c: Cell[\String\] = object extends Cell[\String\]
+                got(): String = if first then exit outer with t else "second" end
+            end
+        if c.got() = "second" then u else t end
+    end outer
+
 (* It has a type that it extends under a condition where the condition holds (basic/trait-parameters.tex, section "Where Clauses"). *)
 
 trait Heavy
@@ -293,6 +300,8 @@ run(): () = do
 
     assert(out(3), 1004, "an exit to the inner label")
     assert(out(7), 7, "an exit to the outer label")
+    assert(outOf[\ZZ32\](1, 2, true), 1, "an exit in a generic function")
+    assert(outOf[\String\]("a", "b", false), "b", "no exit in a generic function")
 
     assert(loaded[\Feather\](Feather).name, "shape", "a type beside one whose condition does not hold")
     assert(loadOf(loaded[\Stone\](Stone)), 115, "a type whose condition holds")

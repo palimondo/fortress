@@ -1,0 +1,39 @@
+(* A function whose body throws, wholly or in a part of a tuple, is a value like another: it can be made, passed on and called, and its type is below that of each function type with its parameter type (types-vals-vars.tex, section "Special Types": BottomType is a subtype of every type; section "Arrow Types"). *)
+component ThrowInFunctionResult
+export Executable
+
+object Stop extends UncheckedException end
+
+object Holder[\T extends Any\](t: T)
+    held(): T = t
+end
+
+hold[\T extends Any\](t: T): T = Holder[\T\](t).held()
+
+which(x: Any): String = typecase x of
+        String -> ZZ32 => "from String"
+        ZZ32 -> ZZ32 => "from ZZ32"
+        else => "none"
+    end
+
+whichPair(x: Any): String = typecase x of
+        ZZ32 -> (String, ZZ32) => "String first"
+        ZZ32 -> (ZZ32, String) => "ZZ32 first"
+        else => "none"
+    end
+
+caught(f: () -> ()): String = try f(); "no" catch e Stop => "caught" end
+
+run(): () = do
+  k: ZZ32 = 2
+  pairing = fn (n: ZZ32) => (n, throw Stop)
+  assert(caught(fn (): () => ignore(pairing(k))), "caught", "a throw in a pair")
+  assert(whichPair(pairing), "ZZ32 first", "the type of a function to a pair of which one part throws")
+  stopping = fn (n: ZZ32) => throw Stop
+  assert(caught(fn (): () => stopping(k)), "caught", "a throw alone")
+  assert(which(stopping), "from ZZ32", "the type of a function that throws")
+  assert(which(hold(stopping)), "from ZZ32", "a generic function and a generic object at its type")
+  println("PASS")
+end
+
+end

@@ -1,0 +1,5 @@
+# A function whose body throws, wholly or in a part of a tuple, compiles, runs and has a type below its function type.
+tests=ThrowInFunctionResult
+link
+run
+run_out_contains=PASS
