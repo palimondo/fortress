@@ -1,0 +1,57 @@
+episode: >-
+  CPU priority between workers: `nice -n 19`, which the skill asked for beside
+  a batch, gave the batch nothing, since the kernel shares the processors
+  between shell calls first; a line for the autogroup works
+when: 2026-12-23
+matter: >-
+  Four processors carry the batch, the probes and the research workers. So that
+  work beside a batch does not slow it, the workers' skill told each to start
+  it under `nice -n 19`, the lowest priority.
+wrong: >-
+  In the night to 23 December the last checks before a launch hardly moved, at
+  a load of 29. They had been raised to a high priority, and a probe's build
+  stood at the lowest. A look at the running programs showed that both got the
+  same share, 52 and 55 percent of a processor.
+why: >-
+  The Linux kernel of the machine puts the programs of one process session into
+  a group, the autogroup, and shares the processors between these groups first
+  (`/proc/sys/kernel/sched_autogroup_enabled` is 1). Each shell call of an
+  agent is a process session of its own. `nice` orders only the programs inside
+  one group, so between two calls it does nothing. The rule had stood in the
+  skill since October without a measurement.
+done: >-
+  1. For programs that run already: the coordinator found the session number of
+  the two checks that were to go first, by `ps -o sid= -p PID`, and wrote a
+  higher priority to the group, `echo -10 > /proc/SID/autogroup`. Within half a
+  minute they had 126 and 112 percent of a processor, and the build at the
+  lowest `nice` had 16. 2. For a command that is to stand back: `echo 19 >
+  /proc/self/autogroup` in the shell call, before it starts its program.
+  Everything that the call starts afterwards has the smallest share. 3. The
+  skill's sentence was changed to that line the same morning. Before that a
+  worker measured it once more, with two calls on one processor for six
+  seconds. With `nice` on the second both got 3.0 seconds, with the autogroup
+  5.9 and 0.7. The line got a second half for the memory, `echo 1000 >
+  /proc/self/oom_score_adj`, by which the kernel stops one of these programs
+  first when the memory is full, and not one of the batch.
+worked: >-
+  The load went from 29 to 17 within minutes, and then to 7. Part of that came
+  from stopping a probe's test suite, which the coming batch did not need.
+  Priority shares the processors out and adds none. The coordinator had started
+  nine research workers beside the building ones and had not watched the load.
+open: >-
+  Reviews of earlier batches had called timings undisturbed because the work
+  beside them ran under `nice`. Four such places were found and listed, and
+  none of these timings was taken again.
+from:
+  wrong: 2f2970ee-e0aa.6,8,9
+  why: d8ed3b6b-9a37.2,3
+  done: d8ed3b6b-9a37.1,4
+  worked: 41fc515c-4dc7.7 2f2970ee-e0aa.7,9
+commits: 13a8b20551 the measurement, d3a0174acf the skill's line
+workers: a8bf234e4e7531192 the second measurement and the skill's line
+docs:
+  "reviews/workflow-redesign-2026-12-23/evidence/00-start/\
+  nice-between-commands.md,
+  reviews/workflow-redesign-2026-12-23/evidence/04/nice-was-no-guard.md"
+phases: 98
+kind: rule without a measurement, machine shared by many workers

@@ -1,0 +1,80 @@
+episode: >-
+  Gather, the stage that merges the rungs of a climb batch, took 54 minutes
+  though the merges took seconds: demos one at a time, tests that the gate
+  repeats right after, record work, and a compaction hook that sent the worker
+  through the coordinator's boot
+when: 2026-12-22 to 2026-12-23
+matter: >-
+  When all changes of a climb batch, the rungs, are done, one agent merges
+  them, builds the merged code and writes the batch's record: rows of the gap
+  ledger, facts, and a report on the batch. The gate, the full test run,
+  follows. The curator had believed that this stage only merges finished work,
+  and asked what takes 54 minutes in it.
+method: >-
+  A copy of the coordinator read the agent's transcript and gave each stretch
+  of time to the job whose log the agent was waiting for. It took two minutes.
+  It also held each job against the brief. The brief had asked for all of them
+  but one, the boot that is told of below. So the stage was slow by order and
+  not by a worker's fault.
+wrong: >-
+  The 11 merges took seconds and had no conflict. Of the 53 minutes measured,
+  14.5 went into rows of the ledger, facts and sentences of the specification
+  for the rungs, and 7.5 into the report on the batch. 13 went by with nothing
+  but waiting for the team's 52 demo programs, which ran one at a time. 11 went
+  into the build and the rungs' own tests, which the gate runs again on the
+  same code minutes later. Batch 42d was no exception. In the twelve runs
+  before it, since 8 December, the stage had taken from 38 to 68 minutes. 3
+  minutes and 250K tokens went into a boot that was not the agent's. The boot
+  is the reading of skills and record with which the coordinating session
+  starts. The agent's context had filled and was compacted, and the hook that
+  speaks after a compaction told it to do this boot. The hook did not know a
+  worker from the coordinator. The batch's manual said that the boot is not the
+  agents', and the agent followed the hook.
+why: >-
+  Each part had come in for a reason and nobody had added them up. Closing a
+  row of the ledger asked for its test to pass on the merged code, so the
+  rungs' tests ran here. The demos had been run on the merged code in this
+  stage since October, since a demo that a change has broken is found here, and
+  the command for it took them one after another.
+done: >-
+  1. A row of the ledger is closed on the pass that the rung's own report
+  shows, so the rungs' tests are not run again in this stage. If the gate then
+  turns red on such a test, the repair adds a new row that names the closed
+  one. What still runs here is a program that a skeptic had left for the merged
+  code, since no suite holds it. 2. The demos run two at a time, the longest
+  first, by a script,
+  `explorations/compile-ladder/rung-team-demos/run-demos.sh`, in place of a
+  command that each agent copied out of a report. Each of the two lanes has
+  caches of its own. 3. The input that Claude Code gives the hook holds the
+  field `agent_id` when a worker was compacted, and does not when the main
+  session was. Two real compactions showed it. The hook,
+  `.claude/hooks/after-compaction.sh`, now looks for the field and sends a
+  worker back to its brief, with the command that prints it.
+worked: >-
+  The copy had estimated that the first two changes would shorten the stage
+  from 53 minutes to about 37. In the next run, climb batch 43, it took 20. But
+  that run's stage had no demos at all, since they had been run before the
+  launch, on all patches merged on trial. So the 20 minutes do not show what
+  the two changes brought by themselves.
+open: >-
+  Writing the record still stood before the gate, although no test reads it. A
+  headless session (`claude -p`) has no `agent_id` in the hook's input either,
+  so if it is compacted, only the first sentence of the hook's text tells it
+  that the boot is not meant for it.
+from:
+  matter: 7595e95e-eeb3.3,7
+  wrong: 6b18bbdc-afa0.10,11
+  done: 6b18bbdc-afa0.12,13,14 93eba078-5ed9.1,2
+  worked: 6b18bbdc-afa0.15 af9d6237-9e0f.1
+  open: 93eba078-5ed9.3
+commits: >-
+  d63af182e9 no rung's tests again, 52caefb6c8 the demos two at a time,
+  ebbbac5b2f the hook
+workers: >-
+  a4a92e2b7b94ecc20 the copy that timed the stage, afdf2a37a3da85b7d the three
+  changes
+docs: reviews/batch-43-review.md, coordinator/CLIMB-BATCH-43.md
+phases: 98
+kind: >-
+  time of a batch, test runs that repeat each other, a hook that speaks to the
+  wrong agent

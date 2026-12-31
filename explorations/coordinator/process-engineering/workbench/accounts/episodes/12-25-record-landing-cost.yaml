@@ -1,0 +1,97 @@
+episode: >-
+  Record landing, the workflow that brings the record in line after a batch:
+  its price of 146 minutes and 5.9M tokens was split by phase and held against
+  who used the result; correcting what a batch had made false paid, polishing
+  facts a second time and a run for one chapter did not, and the curator cut
+  nothing yet
+when: 2026-12-25
+matter: >-
+  The record landing is a workflow of its own that runs after a climb batch has
+  landed its code. It sorts what the batch changed, rewrites entries of FACTS
+  and POSITIONS, checks and judges them, then updates one chapter of the
+  workers' skill, `revival-changes.md` on how the revived Fortress differs from
+  the team's, then the rest of that skill, and three pages. The chapter had a
+  run of its own with a quiz: one agent writes questions, another answers them
+  from the skill, a third grades. The curator asked why the record landing
+  takes so long and costs so much, whether each phase pays for itself, and to
+  begin with the purpose for which it had been designed.
+wrong: >-
+  On average of eleven record landings since 8 December it took 146 minutes and
+  wrote 5.9M tokens, 3.8 percent of the subscription's limit for a normal week.
+  In the week from 7 December the record landings took 15 percent of all that
+  was spent, and the batches 32. In ten cases the next batch waited for it. The
+  curator had complained of its length five times since November and had got
+  numbers twice, and nobody had taken a step to shorten it.
+why: >-
+  For 111 of the 146 minutes one agent works alone, thinking and writing. The
+  programs take 10. Half of the time, the 71 minutes for the record itself, is
+  a true chain: writers need the sorted list, the check needs the text, the
+  judge needs the mended text. The chapter, the skill and the pages wait only
+  because the script puts them last. To run them side by side would save an
+  hour and no token. Of the reasons of November two did not hold. The record
+  landing was to keep the record small, and it never had. Its design had left
+  that to the tool of October's consolidation, and the coordinator had not said
+  so when the curator approved the design. FACTS had grown from 277K to 955K
+  characters meanwhile. And it was to bring raw facts into form, which since
+  batch 44 a writer inside the batch does. The instructions of the record
+  landing did not know of that writer.
+method: >-
+  1. A fresh worker did it, and not a copy of the coordinator. Its brief left
+  open what was wrong and whether anything was, and called it the most useful
+  find if the premise no longer holds. What was already measured it was told,
+  so that nobody measures it twice. 2. First the purpose, in the curator's
+  words at the time of the design, and what they had said about its length
+  since. 3. Then the price of each phase, in minutes and tokens, over enough
+  runs to see what is steady. 4. Then the test, and it is the core: a phase
+  pays if a later worker, a start of the coordinator or a decision went better
+  for its result, or if it caught a fault that would have cost more. For that
+  the worker counted, for each phase, what it had changed in the end and, from
+  the transcripts, who had fetched it afterwards, and looked for cases on both
+  sides.
+worked: >-
+  What pays: to find and correct what the batch has made false, some 14 places
+  each time. By a search for words, neither the batch's record nor its review
+  had named about half of them. One false sentence in the skill had made three
+  of ten answers of a quiz wrong. A single check of the new text pays too, and
+  so do taking finished lines out of PLAN and the script that updates the
+  public page in 90 seconds. What does not: the second pass over the wording of
+  facts. Of 874 facts 53 percent needed nothing and 8 percent something that
+  matters. The run for the chapter, 48 minutes, brought a new correction in 3
+  of 16 record landings, and in the last four its quiz had found no wrong
+  sentence of the chapter. Of 145 faults that the checks quoted, at least 92
+  stood in text that the same run had just written. So less rewriting needs
+  less checking. And the page that shows the curator each change of the skill
+  had had the curator's last comment ten days before. Batches 43, 44 and 44b
+  had shared one record landing by chance. It cost what one costs for a single
+  batch, and no agent was found that had been misled meanwhile.
+not_taken: >-
+  To take the chapter's run and the page of skill changes out at once, 61
+  minutes and 36 percent of the price. The skill writer, who runs anyway, would
+  have corrected the chapter's false lines. The coordinator asked for a yes
+  twice within an hour. The curator refused for the time being. What came first
+  for them was the coordinator's plan for consolidating the record, many of
+  whose premises they held to be false. A record landing with two agents in
+  place of 26 was drawn up. A script gathers what the batch's own texts call
+  false, one agent corrects only that, a second checks it. It was to be tried
+  on two old batches, from the state of the repository before their record
+  landings, and compared with what the long one had corrected. The trial was
+  not begun.
+open: >-
+  What the short form would miss. Whether the polish of facts helps anybody: no
+  case was found for it and none against it. And the growth of FACTS, which the
+  record landing will not stop.
+from:
+  matter: 52fe9382-be61.1,2,3,4,5
+  wrong: 661caa70-2381.2
+  why: 332214d0-165e.2,4 661caa70-2381.3,4
+  method: 68baf9da-2051.1
+  not_taken: >-
+    661caa70-2381.5,6,7 1491ddab-1c19.1,3 deeab6db-4bad.1,3,4,6
+    7e81fced-b705.1,2
+commits: fa8d015624 the report
+workers: abc57fd236901980f the analysis
+docs: coordinator/process-engineering/record-landing-2026-12-25/REPORT.md
+phases: 105
+kind: >-
+  price of a workflow held against its use, premise that no longer holds,
+  record that has to shrink

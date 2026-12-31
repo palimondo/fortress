@@ -1,0 +1,121 @@
+episode: >-
+  Whole test suites (`testFast`, `testSystem`) run by rung workers, skeptics
+  and probes, though the gate runs them all once at the end: the ban of
+  September had dropped out of the batch script in October unnoticed, and when
+  it came back on 22 December it covered batch workers alone, so a probe's
+  brief ordered two suites the same evening
+when: 2026-12-22 to 2026-12-23
+matter: >-
+  In a climb batch several agents change the code side by side. Each change,
+  called a rung, has a worker, and after the worker a skeptic, an agent that
+  attacks the change and mends what it finds. The gate is the one full test
+  run, on the merged code, before the batch lands. So the cost of the whole
+  suites is paid once for all rungs. The curator had asked for that since
+  September. A probe is a trial beside the batches, which works a change out
+  before a batch takes it.
+wrong: >-
+  In climb batch 42d four skeptics ran whole suites at the same time on four
+  processors. A suite that takes 8 minutes in a gate took 38 and 50 there, and
+  the gate ran them all again. A count over the transcripts: up to 8 October
+  160 workers and skeptics had together run 3 whole suites, and after it 521
+  had run 505. In the night to 23 December the same happened outside a batch. A
+  worker took one article out of a debug text, five minutes of work with its
+  test, and then ran a suite for 45 minutes. A probe ran suites beside it, and
+  nine research workers searched. About 30 programs shared four processors, and
+  the last checks before the next batch's launch got hardly any time.
+why: >-
+  The first batch script, of 19 September, forbade `ant testFast` and `ant
+  testSystem` by name. On 30 September a rung that changes the type checker or
+  the interpreter was allowed one suite for each state of its code. That was
+  meant as a limit on repeats, and the curator had agreed to it. On 8 October a
+  redesign of the script dropped the prohibition, and skeptics were told to run
+  a suite after their own repairs. The message of its commit says that a review
+  by the model Fable had approved this in the curator's stead. Nobody told the
+  curator. The curator asked whether the new model, Opus 5.6, was ignoring the
+  rule. It was not. The skeptics followed the text that they had. Outside a
+  batch the orders for suites had come from the project's own reviews and from
+  cold reads of its instructions, between October and December. Only one of
+  them rested on a word of the curator's. On 17 September the curator had said
+  that after a change of the type checker the whole suite has to run again. The
+  gate does that, so no worker has to. The correction of 22 December stopped
+  halfway. The copy of the coordinator that had traced the rule wrote that a
+  worker outside a batch has no gate and so keeps the old rule, and the
+  coordinator took that over into the brief for the correction. But the gate of
+  the next batch runs over everything that has landed. Seven hours later the
+  coordinator ordered two whole suites in a probe's brief, although it had just
+  agreed that the whole runs only at the end.
+done: >-
+  1. Before anything was changed, a copy of the coordinator, an agent that
+  starts with the coordinator's whole conversation, traced the rule: each
+  commit that had changed it, on whose word, and how many agents had run suites
+  before and after each. This took five minutes. It turned a complaint about a
+  model into one about a text. 2. The script of a running batch cannot be
+  changed without making finished agents work again. So the rule went into the
+  workers' skill, `fortress-repo`, which each agent loads when it starts. It
+  stood there ten minutes after the curator's question. But the head of every
+  brief of that run said that the brief holds where it differs from the skill,
+  and the briefs still asked for suites. So the skill names this case: if the
+  brief asks for a suite, the skill's rule holds over that sentence, and the
+  agent runs its own tests and those that use the mechanism that it changed,
+  and reports that the suites are left to the gate. And a suite that a worker
+  did not run is no finding of its skeptic. The script's own sentences were
+  changed after the batch had landed. 3. On 23 December a scout listed for each
+  probe since 11 December whether its brief had ordered, limited or forbidden a
+  suite or said nothing, and which model had written the brief. It also traced
+  each sentence of the rule for work outside a batch to its origin. Then the
+  two halves of the rule became one principle, shorter than before: the gate
+  runs the suites, in a batch and outside one. A change that lands by itself is
+  checked by the gate of the next batch. A worker outside the gate runs a whole
+  suite only if its brief names the suite and the wrong result that no smaller
+  test would show. If the brief gives no such result, the worker leaves the
+  suite out and says so. 4. One of the orders that fell was the one that had
+  sent the worker with the article through its 45 minutes: after an edit of any
+  of the 14 compiled components of the interpreter's library, run the suite
+  `testOneLibrary`. It stood there since November, because a declaration that
+  the code generator refuses turns that suite red. One test,
+  `one_library_tests/OneLibraryComponents.test`, compiles all 14 and shows the
+  same, and it alone took the place of the suite.
+worked: >-
+  None of the six skeptics of batch 42d that started after the correction ran a
+  suite. One that was already at work ran them a second time. Two hours later
+  the same waste showed under another name. The last skeptic ran the team's 52
+  demo programs one at a time for 27 minutes and held up the batch, though the
+  stage that merges the rungs runs them all again. The correction had looked
+  for suites only, and the skill still sent each worker to the demos. This was
+  changed after the landing. And the agent that merges the rungs no longer runs
+  the rungs' own tests, which it had done right before the gate ran the same
+  ones. The scout found no sign that Opus 5.6 orders suites more often. It had
+  done so in 1 of 9 briefs, Opus 5.5 in 4 of 18, Fable 5 in 2 of 6. Nine of the
+  24 probes before batch 42 had run whole suites, five of them by order of
+  their first brief.
+open: >-
+  A break that a skeptic's suite would have found before the merge is now found
+  in the gate, at the price of a repair and a second gate. Agents that had
+  started before a correction kept the old text. A worker outside a batch still
+  had to run all 52 demos after a change of the interpreter or the library.
+from:
+  matter: e04ad373-3622.3 7b3fd593-7221.2 babace48-ee4e.9,14
+  wrong: b1992f93-ec6e.1,2 08fbf0f3-0856.2 2f2970ee-e0aa.3,6,8 3edc86d9-dfdd.2
+  why: 08fbf0f3-0856.1,3 e04ad373-3622.5 41fc515c-4dc7.3,4 af9d6237-9e0f.7
+  done: >-
+    7b3fd593-7221.1 08fbf0f3-0856.5,6 93e533ba-a9bc.1 65aa661e-3886.7
+    6d4159eb-c86c.2 41fc515c-4dc7.5,6,9,10,11
+  worked: >-
+    495c845b-2e39.1,3,4 f61f8a12-2a38.2 6b18bbdc-afa0.13 41fc515c-4dc7.1,2
+commits: >-
+  b00817dca2 281a4e34d1 the rule in the skill for batches, 63356962e1
+  0e0d126e3e the demos and the script, d63af182e9 no rung's tests again before
+  the gate, 45d92fa33d 3457f10689 one principle for all; the loss: e32af006d7
+  e020159857 89b6f73e2f
+workers: >-
+  a43ae500af7753603 the copy that traced the rule, a3fbaa020eab40ad1 the
+  correction for batches, a16a61ec51f8c185c the scout on the probes,
+  aa5939a742737c437 the one principle
+docs:
+  "reviews/workflow-redesign-2026-12-23/evidence/00-start/\
+  whole-suites-by-probes.md,
+  reviews/workflow-redesign-2026-12-23/evidence/01-words-and-choices.md"
+phases: 98
+kind: >-
+  rule lost in a rewrite, a correction of half a rule, test runs that repeat
+  each other

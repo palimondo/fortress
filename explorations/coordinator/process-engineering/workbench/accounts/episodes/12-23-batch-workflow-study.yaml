@@ -1,0 +1,119 @@
+episode: >-
+  Batch workflow studied before its redesign for speed: the first five changes
+  were under way within minutes and were stopped, then workers listed each
+  constraint of the workflow with the failure behind it, and showed that one of
+  the five would have made a wrong green gate normal
+when: 2026-12-23
+matter: >-
+  A climb batch lands several changes of the code together. When the last of
+  them is done, the stages stand in one row: the merge, the writing of the
+  record (facts, known defects, plans), the full test run that is called the
+  gate, the review, and the landing, which pushes everything to `main`. In
+  climb batch 42d this end took 168 minutes, and the processors stood partly
+  idle. The curator asked whether independent parts could run side by side.
+wrong: >-
+  A copy of the coordinator read one run's log for three minutes and named five
+  changes. A worker had them in hand at once, for a batch that was to be
+  launched the same night. One change was on `main` a few minutes later. Then
+  the curator asked for the history first: what had been asked for and chosen
+  at each turning point since August, so that a working system is not broken
+  out of ignorance.
+why: >-
+  Nobody had asked why the steps stood in their order. The coordinator said
+  itself that a step that looks slow may answer a failure that nobody
+  remembers. The study began with the same haste. Six workers were sent off
+  before anybody had looked for what was on file. The coordinator's skill says
+  to search the index first, to load the skill's part on analysis for such
+  work, and that the file `sources.md` in each skill holds the origin of each
+  rule. The coordinator had read these lines when its session started, twenty
+  minutes before. The curator's questions brought out that no brief named the
+  study of 3 October on how the work is run and where the time goes. It covered
+  much of the ground and had scripts that take times and roles out of the
+  transcripts of any batch. (Its reports are listed in
+  `explorations/coordinator/process-engineering/README.md`.) The six got it
+  some ten minutes after their start.
+method: >-
+  1. Stop. The one change that had landed was taken back, though nothing was
+  wrong with it. The others were kept as patches, and their worker wrote a
+  report on what they rest on in the code and what the brief had not said. 2.
+  Define what the study has to bring: a list of constraints and no redesign.
+  For each constraint every worker gave the place in the script, the event,
+  measurement or decision that had put it there, with commit or message,
+  whether that reason still holds, what would break without it and how that
+  would show, and whether it is hard, a cost to weigh or left over. Of a part
+  that looks slow or odd the brief said to find the failure behind it, or to
+  say where one had looked and found none. 3. Cut by subject and not by batch.
+  Six workers dug, one for each of these subjects: the curator's words against
+  what was built, the gate, the stages around it, every failure of the workflow
+  itself, the minutes of each stage in every batch, and builds and caches.
+  Beside them three others only collected what was already written: the rules
+  of the workflow with their sources, the rules of the gate and the builds with
+  theirs, and the existing reports, with the ten to read first. 4. One writer
+  made one report out of seven, the six of the diggers and the one on the five
+  changes. Its brief took the seven as evidence and not as truth. A claim on
+  which something rests and that only one of them makes is checked at its
+  source, and where two differ, that is settled there. Five claims did not
+  hold. Joining them also brought two hazards that none had stated. The first
+  page can be read alone on a phone. Headings for the decisions stood empty at
+  first and were filled as the redesign was decided. 5. The seven went into the
+  study's `evidence` folder, and the index has one line for all.
+worked: >-
+  No text gave a reason for the row as a whole. The coordinator had written it
+  so on 18 and 19 September. Only one place had a written ground: `testFast`
+  and `testSystem`, the two large test suites, cannot overlap, since each
+  deletes the same folder, `ProjectFortress/test-caches`, when it starts. Three
+  hazards lay where the quick changes or their successors would have gone.
+  First, a repair of the compiler in the middle of a batch brings a second
+  gate, and its last step found the library that the old compiler had made and
+  tested on that. So far the agent had cleared it away by its own care. One of
+  the five changes was to let that step take its library ready-made from an
+  earlier step, and it would have made such reuse normal. Second, an agent that
+  starts again after a stop takes every unfinished change in the main copy of
+  the repository for its own, so a second writer beside it loses work. Third,
+  two programs that read the same faulty test file at once can delete each
+  other's error message, and nothing shows it. The study also set the goal
+  right. In the last five runs the order alone cost 67 to 112 minutes, about a
+  tenth of the working time. Three quarters went to making and checking the
+  changes. Safeguards that were only a sentence had failed again, and those
+  that a tool enforces had held. It took a good hour, from order to report, and
+  some 7M tokens written. Two things went wrong. The worker on the curator's
+  words had never seen the talks, and listed as unmet some wishes that had long
+  been settled. The coordinator read one page of that report, checked a few
+  quotes, and passed the list on without asking whether the wishes still stood.
+  The curator refused it. The writer's brief then said not to bring back an old
+  wish as an open request. And the nine workers, six that dug and three that
+  collected, took processor time from the last checks of the batch that was to
+  be launched.
+open: >-
+  What the study had not looked at: what a worker's minutes go to, within the
+  three quarters, and which of the constraints live only in the texts of the
+  agents' roles and would move with them.
+from:
+  matter: 8ab0b1c3-9b55.1 f6a647ee-d846.2 277a6b65-1afa.1
+  wrong: 277a6b65-1afa.6,7,8,9,12 c787ed5c-5b78.1,2,3 f1dcfd43-a1c0.2,3
+  why: >-
+    03a3d6dd-9d20.1,2 a85e7fe0-e6a0.1,2,4 ec548589-da6e.1,2 d0576c9e-6866.1,2
+  method: >-
+    03a3d6dd-9d20.3,4,5,6,7,8,9,10,11,12 c16a509e-b84e.5 58d7b920-483e.1,2
+    ec548589-da6e.3,4,5,6 de81c7a4-1f88.3,4 34959afd-de68.1
+  worked: >-
+    092bce6f-da9f.2,7 92618e77-c3a8.9,11 34959afd-de68.2,3,4
+    28ca543c-e9a5.3,4,6 9e048745-a9d7.1,2 c8c13516-1d28.2,3,4
+commits: >-
+  80d2a9b806 the change that landed, 2268fffcaa taken back, 2bcca76dd3 the
+  study's folder, 2ba739112a the one report, d10fdc8f8f the seven into the
+  evidence folder
+workers: >-
+  a12f09b3f71b3d741 the copy with the first look, a2832d286f35990a5 the five
+  changes, a44386bfc8cf4e9a4 the words and the choices, a3c7168ff77933c94 the
+  gate, a6f8aca5b9d5d2a57 the stages around it, a21d9a11d611e0d55 what went
+  wrong, a85510088f4b19510 the times, a9b714a3423dad4e9 builds and caches,
+  afcc55de468e71d1d the one report
+docs: >-
+  reviews/workflow-redesign-2026-12-23/REPORT.md,
+  reviews/workflow-redesign-2026-12-23/evidence/00-start/brief-common.md,
+  reviews/workflow-redesign-2026-12-23/evidence/06-first-changes-held.md
+phases: 98
+kind: >-
+  redesign of a grown process, study of constraints before a change, many
+  workers on one question

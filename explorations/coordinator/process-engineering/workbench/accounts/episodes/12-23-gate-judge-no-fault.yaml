@@ -1,0 +1,88 @@
+episode: >-
+  Gate judge without the ruling "no fault": a planned drop of one in the count
+  of tests turned the gate red, the judge proved that nothing was wrong and
+  still ordered a repair, and 55 minutes of tests ran again; its new text says
+  what the gate is for and lets it clear a line that it can show to be no fault
+when: 2026-12-23 to 2026-12-24
+matter: >-
+  The gate is the full test run on the merged code of a climb batch. A script
+  compares its results with those of the last batch, line by line. If a line is
+  red, a judge reads the evidence and rules what happens next. The judge is an
+  agent with a text of its own.
+wrong: >-
+  In batch 43 one line was red: the interpreter's suite had run 1,121 tests in
+  place of 1,122. A worker had moved one assertion into another test and
+  deleted its file, as the batch's record had foreseen. The judge found all of
+  this out, showed the assertion at its new place, and wrote that no code was
+  at fault. Then it ordered a repair all the same, a new test for another
+  defect, which the batch still owed. That raised the count by one, and the
+  gate ran the suite and all 500 programs of its last step again. The compiler
+  and the library had not changed.
+why: >-
+  The judge had three rulings to choose from: a repair, to drop a change, or to
+  stop the batch. The judge of the review had a fourth, to land. The comparison
+  of counts knew no reason for a lower number, and the gate's text called every
+  such line red. So the only way to a landing led through a change, and the
+  judge looked for one that did no harm. In its ruling it named the fault
+  itself, as a question for the coordinator: a batch that rightly deletes a
+  test turns its own gate red. The new test was one file, and it should have
+  cost minutes. But the gate's last step runs the interpreter's test programs
+  on the compiled path, so the script treated the two as one: if the
+  interpreter's suite had to run again, the last step had to as well, whole.
+done: >-
+  1. The judge may clear a red line if it shows what proves that nothing is
+  wrong. If all are cleared, the batch lands with nothing changed and nothing
+  run again. A line about which it says nothing holds the push. 2. Its text was
+  written anew around what the gate is for: that no batch breaks a program that
+  ran, a refusal that held or a test that guarded something. A red line is a
+  sign of that and no proof, since the comparison knows numbers and not why
+  they changed. The judge asks of each line whether something is wrong with the
+  code, or no longer guarded. A failure that it cannot explain is a fault. It
+  never orders a change whose only use is to turn the gate green. The text
+  gives two examples of a line that may be cleared: a count that fell because
+  an assertion moved, once the judge has seen it at its new place, and a
+  compile that met its time limit on a full machine, if it had time to spare at
+  the last gates. 3. A repair repeats only what it can change. If only test
+  files changed, these run again with the tests that import them. After any
+  other change the whole gate runs, and also where the script is not sure.
+not_taken: >-
+  To declare in the plan which tests a batch takes away, so that the comparison
+  expects them. The coordinator had proposed it first. The curator refused it:
+  the reason stands in the reports of the worker and the skeptic already, and a
+  judge can read it there.
+worked: >-
+  In the next run, the first of batch 44, a demo program met its time limit
+  twice. The judge compared the new code with the old, found both equally slow,
+  and cleared the line. The batch landed without a change, and nothing ran
+  again but the judge's own comparison, 42 minutes on a machine whose speed
+  swung by almost a factor of two.
+open: >-
+  Two things were left as they had been. After a repair the judge could not
+  order a second one, only land or stop. And a repair of code still ran the
+  whole gate again, also those steps that it cannot reach. The second run of
+  batch 44 met both on 24 December. Its judge had the second repair written
+  down and had to stop the batch. The same day the limit was struck, and the
+  judge was given the ruling which steps run again.
+from:
+  matter: 2e499346-f445.2
+  wrong: 2e499346-f445.1,2,3 74138e1e-a518.6 8cad7ffe-593d.3,5
+  why: 8cad7ffe-593d.4 fa9a99ed-f776.4,7 3ef51275-4631.3
+  done: >-
+    8cad7ffe-593d.1,2,7 95bddde2-18ce.2 6dc509eb-63af.3 bdb5b420-33af.3
+    fa9a99ed-f776.1,2
+  not_taken: 3ef51275-4631.5 95bddde2-18ce.1 6dc509eb-63af.2
+  worked: 2db0ebc9-a767.1,3
+  open: c1975aba-12b1.2 ab69670a-8ff0.2,3
+commits: >-
+  0324c437ac the ruling, be47d4cddf what runs again, 2117e98153 the limit of
+  one repair struck, 4f72c3fb33 the judge names the steps
+workers: >-
+  a5571aad063da9aa2 the judge of batch 43, ac7a3651bcab55185 the new text
+docs: >-
+  compile-ladder/climb-batch-43/JUDGE-gate.md,
+  reviews/workflow-redesign-2026-12-23/REPORT.md, reviews/batch-44-review.md,
+  coordinator/batch-roles/judge-tree.md
+phases: 98
+kind: >-
+  agent bound by the form of its instructions, gate red for no fault, test runs
+  that repeat each other

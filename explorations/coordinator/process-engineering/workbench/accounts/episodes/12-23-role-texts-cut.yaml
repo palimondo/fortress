@@ -1,0 +1,100 @@
+episode: >-
+  Role texts of the batch workflow, moved out of the script into files and cut
+  from 175K to 56K characters: some twenty conditions vanished while long
+  sentences were shortened, though a list said that each had its place, and
+  half of them were not needed back
+when: 2026-12-22 to 2026-12-23
+matter: >-
+  Each agent of the batch workflow gets instructions for its role: worker,
+  skeptic, judge, gate, landing and others. They stood inside the script. A run
+  in progress uses the script as it was at the start, and a changed text would
+  make finished agents work again. So on 22 December a wrong instruction could
+  not be corrected for the agents that had not started yet. The curator asked
+  for texts in files.
+wrong: >-
+  The texts had grown with each batch, by a rule or an anecdote at a time, to
+  175K characters for all roles, of which a skeptic had to read 28K. The
+  curator called them lawyerly, after a judge had followed its rules against
+  its own findings. They were cut to a third. But some twenty conditions and
+  exceptions were gone with that, six of them from rules of the curator's own,
+  and nobody had decided it.
+why: >-
+  The loss came from the shortening itself. The brief asked for a list of each
+  old sentence with its new place or the reason why it goes. The worker made it
+  for 790 sentences. But where it said that a rule had a new place, the rule
+  stood there and its condition or exception was gone. The worker's transcript
+  holds no reason for any of these. A list by sentences cannot show such a
+  loss, since the sentence has its place.
+method: >-
+  1. Move first, cut later. The texts went into files word for word, one file
+  for each role in `explorations/coordinator/batch-roles/`, and a script showed
+  that every message that the workflow can send was the same as before. The
+  script now only names the file and the task, so its message stays the same
+  when a file is corrected. 2. The order for the cut: a text says what the role
+  is for, what is at stake and what the agent decides by its own judgement, and
+  only then the few rules without which something breaks. An anecdote goes,
+  unless its rule cannot be understood without it. Nothing that the study of
+  the workflow had named as a must may get lost. 3. A second worker, who had
+  not written the texts, made a page for the curator with those of the
+  curator's rules that would go or change. Its brief told it to check each
+  claim of the list at the place that the list names. So it found the six
+  conditions, under rows that said "stays" or "changed". The first worker then
+  compared old and new once more, by conditions and exceptions in place of
+  sentences, and found more, some twenty in all. All of them went back in at
+  once. 4. The curator asked why they had been cut, and whether putting them
+  back undoes the shortening. A copy of the coordinator read the brief and the
+  transcript of the worker. Then each restored sentence was weighed by one
+  question: which wrong outcome does it stop, and does the workers' skill or
+  another file that the same agent reads stop it already? Of 2.9K characters
+  1.2K stayed. One that stayed: a slowdown that correctness needs is no fault,
+  since without it a correct change is trimmed for speed. One that went: an
+  order to think harder, written into three files, since the file that all
+  agents read says it. 5. Of the curator's own rules four were to leave the
+  texts. The coordinator showed these with what does the work of each now: two
+  stand in the skill, one in the build file, one had lost its object. Its first
+  try was the link to the page, and the curator did not know what to look at
+  there. The second was five lines in the chat, and brought a yes.
+worked: >-
+  What an agent reads as its instructions went from 26.4K characters to 15.7K
+  for a worker and from 27.9K to 13.8K for a skeptic. The judges' texts did not
+  shrink, since they had been short. A corrected file reaches each agent that
+  starts later, also in a run in progress. The shortening saves little by
+  itself, about 3K tokens an agent by an estimate, where an agent writes 100K
+  to 200K before its first own step. What had made the batches slow and dear
+  lay elsewhere: waits that lost the context, whole suites run by workers, a
+  second gate for one test. Its gain is a text that says what a role is for.
+not_taken: >-
+  Agents that report which version of a file they had read. The curator struck
+  it: in the rare case where it matters, git has the times.
+open: >-
+  An agent that is at work has read its file and does not see a correction. Two
+  things were built for that. An agent that goes on after a stop is told by the
+  file for all roles to read its files again, and in a trial it did. And the
+  script by which every agent waits, `wait.sh`, prints whatever the coordinator
+  writes into `tmp/to-the-agents.txt` of the main tree. Neither had been used
+  in a real batch yet.
+from:
+  matter: f3407786-bef9.1,3 a2b63c5f-f15d.1,3,4
+  wrong: 95bddde2-18ce.3,4 5318309c-c2c3.3 15ebc2ba-8405.2 48094df5-d134.2
+  why: 5318309c-c2c3.2
+  method: >-
+    f8b0b74b-4179.3,4 6dc509eb-63af.3,5,6 eac2f5ba-12e4.5,6 15ebc2ba-8405.2,3
+    a798d2ff-eeb8.1,2 5318309c-c2c3.1,4 39b04916-73e0.1,2,4
+    bdb5b420-33af.1,2,3,4 d0b2b2bd-1a13.1
+  worked: 5318309c-c2c3.3
+  not_taken: 1caec4a6-ebf6.1
+  open: 48094df5-d134.3
+commits: >-
+  b85d964e26 word for word into files, e26f6a9bd4 the cut, b9a9881afb the
+  conditions back, bdae203f2c half of them out again, a66fc09e30 what a cut
+  agent does, 9cf0fa2071 on main
+workers: >-
+  ac7a3651bcab55185 the moving and the cut, a70d658334c79be06 the page that
+  found the loss, acd1a7cbe46e54f1a the copy that read why
+docs: >-
+  reviews/workflow-redesign-2026-12-23/evidence/10-build/NOTES.md,
+  reviews/workflow-redesign-2026-12-23/REPORT.md
+phases: 98
+kind: >-
+  instructions that have to shrink, rules lost in a rewrite, texts outside a
+  script
