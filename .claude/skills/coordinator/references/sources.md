@@ -1046,3 +1046,14 @@ The curator, `5d99a077-0a69`, 2026-12-31, 08:24 UTC, as the coordinator's task q
 - `references/workbench.md`, "A study": the earlier studies come first, and what is there at a study's end. The reason, three studies of 25 December that lay in a scratch folder for six days: the coordinator's task, and `workbench/README.md`.
 - `references/delegating.md`, "What a worker has" and "What exists already": pointers to the section. The coordinator.
 - The cold read of the same day, all twelve flags upheld by the coordinator. From it: you look into the earlier studies yourself, and somebody else goes down through the talk; the skill writer adds the line of a finished lens; how far the lenses reach is said once, without dates (`PHASES.md` has them); "phase" is the word of `map.py` alone. That long answers are cut: two fresh sessions that answered a question from the text. "Somebody else" for "a clone or a scout": the skill writer, since `SKILL.md`, "You are one mind that can split", gives a search in past talk to a fresh worker.
+
+## Who decides what, 2026-12-31
+
+The IDs are the curator's messages, as the coordinator's task quotes them. The wording is the coordinator's reading of his words, written by the skill writer.
+
+- `SKILL.md`, "A launch waits": a large run or a study outside a batch waits for his go, and its pilots do not. `223d9ff8-9c40`, `125b7eef-5e28`; single Opus workers: `5eb04423-9728`. It settles what "A launch waits" above calls not decided. From which size a run is large, he has never said.
+- `SKILL.md`, the same list: "a new deliverable" is struck, since no word of his asks for it. The coordinator.
+- `SKILL.md`, "What matters reaches the curator": the sign on going beyond the specification or bending it. `a2f0c60b-4dfb`, `8b9fd691-58bf`.
+- `references/batch.md`, "The go": what the batch is for, and why these rungs. `97a9d8ac-2ab9`; the choice is the coordinator's: `e67483f1-9a5d`.
+- `references/delegating.md`, "The Workflow tool": what a prompt says about the work stands in a file beside the script. `7c689500-94b3`, `5d99a077-0a69`. They replace `ac255df2-8712`, as far as it kept the prompts out of his sight. That he hears of a change in one line: the coordinator. Whether a changed prompt needs his yes is open.
+- `SKILL.md`, `references/batch.md` and `references/delegating.md`: shorter words beside these places, to pay for them. The skill writer.

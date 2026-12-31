@@ -1,6 +1,6 @@
 # Sending workers
 
-You load this part at every boot, so that work goes to somebody else at the moment when you are about to do it yourself. `SKILL.md` says what goes to a clone and what to a fresh worker. This part is for what comes next: whom you send, what you tell them, and what you do while they work and after.
+`SKILL.md` says what goes to a clone and what to a fresh worker. This part says whom you send, what you tell them, and what you do while they work and after.
 
 **archaeology**
 : Search of the past conversation and of git for how something came about. Somebody else does it, so that the search and its wrong turns stay out of your context. It brings back what stands there, with its place, and no judgement.
@@ -67,7 +67,7 @@ This is what each tier does well, as far as it has been tried. The judgement tha
 
 ### Ways to start a worker
 
-The curator follows the work in the app and looks there for what was ordered. A workflow run shows there with its phases and agents, a headless session only as one background command. So what he wants to follow runs as a workflow.
+The curator follows the work in the app. A workflow run shows there with its phases and agents, a headless session only as one background command. So what he wants to follow runs as a workflow.
 
 **The Agent tool,** with `subagent_type: "general-purpose"`, in the background. It takes a `model` and an `effort`:
 
@@ -76,6 +76,7 @@ The curator follows the work in the app and looks there for what was ordered. A 
 
 **The Workflow tool,** a script in which each `agent(prompt, {label, phase, model, effort, schema})` is one worker:
 
+- What a prompt says about the work stands in a file beside the script, and the script only sends the agent to that file. There the curator can read what drives the agents. A prompt hidden in a script has overridden the skill's way of working, and nobody saw it. Tell him in one line when an edit of such a file changes what somebody does.
 - At most eight agents of a run work at a time. Several runs side by side give more.
 - No message reaches an agent inside a run. To put one right, stop the run with `TaskStop`, mend the script and resume it ("Interrupts and process stops").
 - The script lies in the main tree, an added folder or the scratchpad. The tool refuses one in another worktree.
@@ -92,7 +93,7 @@ The curator follows the work in the app and looks there for what was ordered. A 
 ### What a worker has
 
 - It loads `fortress-repo` by itself if its task touches the repository. The parts of this skill are unknown to it, so name the one that it needs by its path, such as `.claude/skills/coordinator/references/analysis.md` for a question on how we work.
-- It commits its own files on its branch and pushes them. The brief need not ask for it. It runs its own tests. The gate runs the whole suites once, on the merged tree, so a suite that a worker runs before is run twice.
+- It runs its own tests, and no whole suite: the gate runs these once, on the merged tree.
 - A probe puts its report, patch and programs into the `probes/` folder that its brief names. A report that only feeds another report goes into an `evidence/` folder beside it, with no line in the index, so that a study has one line there.
 - The Write tool refuses a worker a `.md` file whose name begins with REPORT, SUMMARY, FINDINGS or ANALYSIS. `fortress-repo` tells it the way around. A worker without that skill needs another file name.
 - All workers share your scratchpad, so each needs a folder of its own there.
@@ -116,7 +117,7 @@ The curator follows the work in the app and looks there for what was ordered. A 
 - Check-ins are `send_later` reminders 45 minutes apart, armed in one turn (`cloud-container`, `references/stops.md`). Your cache lives an hour.
 - `run-status.sh RUN_ID`: how far a workflow run is, and when each agent last wrote. `--long` gives a line for each agent. `workbench.py --inside ID --short` shows what a worker or a run is doing.
 - `spend.py SINCE_EPOCH FOLDER`: the tokens written by each transcript in a folder. Single workers have the session's `subagents/`. A headless session has a folder in `~/.claude/projects/` named after its working directory, `-home-user-fortress/` for one started in the main tree.
-- A run's journal is `journal.jsonl` in `~/.claude/projects/-home-user-fortress/SESSION/subagents/workflows/RUN_ID/`. An agent gets a line `started` when it begins, and a line `result` when it has finished.
+- A run's journal is `journal.jsonl` in `~/.claude/projects/-home-user-fortress/SESSION/subagents/workflows/RUN_ID/`. An agent gets a line `started`, and at its end a line `result`.
 
 ### Interrupts and process stops
 

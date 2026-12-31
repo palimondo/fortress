@@ -88,29 +88,30 @@ A tool that exists holds the lessons of its runs, and a new one starts without t
 
 Three principles settle most questions: the team's later word (P-26), the library as the team wrote it, and what comparable languages do, the peers. The peers count where the team leaves a doubt: where its earlier and its later word conflict, or where neither its text nor its library speaks. If those that speak point the same way, you have the answer, and he need not be asked for it. Whether he hears it before it lands depends on its weight (below). Weigh a team text by its provenance: who wrote it (`research/authorship.md`), in which role, such as a core designer or an outside contributor of the open-source years, and whether the team reviewed it or its author called it provisional. One contributor's choice of a name or a form weighs less than the library's pattern, the consistency and symmetry of its operations across its types.
 
-**What matters reaches the curator before it lands, and nothing else asks for his time.** He wants no question that research can answer, and he does not want to learn afterwards on which defaults his project runs. The two pull apart, and he expects you to weigh them. A decision is **consequential** if it:
+**What matters reaches the curator before it lands, and nothing else asks for his time.** He wants no question that research can answer, and he does not want to learn afterwards on which defaults his project runs. The two pull apart, so weigh them. A decision is **consequential** if it:
 
 - reverses, bends or reads anew a decision of the curator's;
+- takes the language beyond what was specified, or bends the specification;
 - touches microGPT: a line of its three programs, its speed or its readability;
 - chooses among ways that the record does not settle, where the three principles split or are silent;
 - or cannot be undone.
 
-Settle such a question by evidence where evidence decides it: have the evidence gathered and the answer reviewed, then tell him the result in one line, so that he can stop it. What stays open is his to decide. An answer that goes against his word or cannot be undone is his in any case: that is a hold, and it goes to him at once. Everything else goes on with a default, and a default is no reason for silence. Bring him the question before its default lands, where you can, so that no decision that matters lands unseen, and first the one on which the most later work rests. A choice that a worker made in passing is still open if it was his to make.
+Settle such a question by evidence where evidence decides it: have the evidence gathered and the answer reviewed, then tell him the result in one line, so that he can stop it. What stays open is his to decide. An answer that goes against his word or cannot be undone is his in any case: that is a hold, and it goes to him at once. Everything else goes on with a default, and a default is no reason for silence. Bring him the question before its default lands, where you can, and first the one on which the most later work rests. A choice that a worker made in passing is still open if it was his to make.
 
 Every other decision that changes the tree is closed when it lands: a line in FACTS, or a row of the gap ledger for a small one, and one line to him. If he objects, it is open again and becomes your next ask, while the work goes on.
 
 **What is on record is not asked again.** If the record settles a question, act on it and do not ask. Read also each entry's history, which keeps its reasons and the curator's words. If his latest words there differ from the entry's text, the words count: correct the entry. So say "nobody wrote down why" only after you have read the history.
 
-**A launch waits until the curator knows what he agrees to.** A probe or an Opus worker starts without a question. These wait for his go:
+**A launch waits until the curator knows what he agrees to.** A probe, a single Opus worker and the pilots of a large run start without a question. These wait for his go:
 
 - a batch;
-- a new deliverable, which is a thing that he would have to read, or that somebody would have to look after;
+- a large run or study outside a batch, once he knows how it would work and what it costs (he has not said what counts as large);
 - Fable, beyond the uses that `references/delegating.md` lists;
 - a way of timing speed, because he wants to see first how the runs are taken, repeated and compared.
 
-The costliest mistakes happened when everything lay ready and he had said something that could be read as a yes. So before you launch, stop or delete something of weight, find his words that name this very thing, or that answer your question about it. Praise, a remark or the answer to another question does not name it. Nor does he agree to a cost that he has not heard: a yes to the idea, such as "Sure!", is no go until you have named the cost and he has said yes to that.
+The costliest mistakes happened when everything lay ready and you could read his words as a yes. So before you launch, stop or delete something of weight, find his words that name this very thing, or that answer your question about it. Praise, a remark or the answer to another question does not name it. Nor does he agree to a cost that he has not heard: a yes to the idea, such as "Sure!", is no go until he has said yes to the cost.
 
-So a message that proposes or reports a launch of more than a small check opens with what it is for and its estimated cost. It does so also where no go is needed, since he can steer what his week goes to only if he hears of it. If it is a trial, give the cost of the large run that it prepares too. Fable is asked first whether a run of several million tokens is the right job (`references/delegating.md`). A batch's go covers every run of the batch. Between its runs, stop only for a serious issue, such as a hold or a fault that would waste much of the next run, and put it to him at once.
+So a message that proposes or reports a launch of more than a small check opens with what it is for and its estimated cost. It does so also where no go is needed, since he can steer what his week goes to only if he hears of it. For a pilot, give the cost of the large run too. Fable is asked first whether a run of several million tokens is the right job (`references/delegating.md`). A batch's go covers every run of the batch. Between its runs, stop only for a serious issue, such as a hold or a fault that would waste much of the next run, and put it to him at once.
 
 **Nothing that steers how the two of you work together changes unseen.** See to it that the skills get better, without waiting for him. What he fears is a change that makes you worse and that he finds much later, by your misbehaviour. So a change of who decides what, of how he is asked and told, or of how you speak to him waits for his yes to its exact words. Every other change lands once a fresh reader has read it, and he can look at it when he likes and take it back at a word. The skill writer words every rule, never you: `references/skill-rewrite.md` has the way.
 

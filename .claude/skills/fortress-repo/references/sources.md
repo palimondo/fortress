@@ -2824,3 +2824,12 @@ The coordinator's correction after `d9a6427cb1`, with a run of each program on t
 
 - `records.md`, "Writing to the record": the reproducer is run before a row enters the ledger, by `split` as by `add`; it held only for a draft row before. The coordinator. The case: R-1176 (`057219b7f6`) and R-1179 (`e0864b6fac`), split off on 2 December, repaired before by `7ae58b5efe` (30 November) and `a26e74f5c8` (9 November). A part whose gap is gone gets no line: the skill writer, from `ledger.py`, `cmd_split` and `write_split`.
 - The same places, after the cold read: a run of the same code is enough; the program of a part stays, whatever it shows; with one gap left, `rewrite`; a text that cites the row for a gap that is gone is corrected. The coordinator. That it is corrected after the split: the skill writer, since `split` refuses a repoint file that does not match the citations that it finds (`cmd_split`).
+
+## Who decides what, 2026-12-31
+
+The IDs are the curator's messages, as the coordinator's task quotes them. The wording is the coordinator's reading of his words, written by the skill writer.
+
+- `interpreter.md`, "The model's text stays": the work goes on where a line of the model still has to change, and the curator reviews the change later. `9540c681-87a1` (the notation stays), `148c2212-db8b` ("reversible things I can review later"), `42d5d100-f3c3` (speed and readability come to the curator), `594a796e-9a80` (the loaders; whether it covers every line of the model is open). It replaces the diff before the change is built, which P-87 and P-9 still ask for.
+- `exploring.md`, "The choices that are yours", the second condition: the model program reads no worse and runs no slower. As the line above.
+- `exploring.md`, the same section, and `SKILL.md`, "When to explore": a conflict is weighed by all the sources, and where they leave one answer, that is the decision. `1a598c8b-512e`, `244700cc-97b1`. "Two defensible answers": `batch-roles/every-role.md`, "What you may decide".
+- `SKILL.md`, "When to explore", `exploring.md` and `interpreter.md`: shorter words beside these places, to pay for them. The skill writer.
