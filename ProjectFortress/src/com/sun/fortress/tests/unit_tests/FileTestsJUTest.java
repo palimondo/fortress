@@ -5,6 +5,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.util.Collections;
 
+import com.sun.fortress.useful.StringMap;
 import junit.framework.Test;
 import junit.framework.TestCase;
 import junit.framework.TestFailure;
@@ -64,6 +65,15 @@ public class FileTestsJUTest extends TestCase {
     public void testCheckOfAStepThatTheFileDoesNotAskFor() throws IOException {
         TestSuite suite = compiled("tests=P", "fss", "fss_out_contains=a", "arg1=a", "run_exits_nonzero=true", "run_out_contains=goodbye", "run_err_contains=");
         assertFails("P.test: nothing reads arg1, fss_out_contains, run_exits_nonzero, run_out_contains", suite);
+    }
+
+    /** compile_out_equals= says that the compile prints nothing. */
+    public void testEqualsNothing() throws IOException {
+        StringMap keys = new StringMap.FromMap(Collections.singletonMap("compile_out_equals", ""));
+        String d = dir.getCanonicalPath();
+        FileTests.CommandTest compile = new FileTests.CommandTest("compile", keys, d, "P", "P", true, false, false);
+        assertNull(compile.testFailed("", "", ""));
+        assertEquals("compile_out_equals; expected nothing", compile.testFailed("goodbye", "", ""));
     }
 
     public void testKeyThatWalkDoesNotRead() throws IOException {
