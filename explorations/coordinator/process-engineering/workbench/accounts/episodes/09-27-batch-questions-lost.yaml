@@ -1,9 +1,10 @@
 episode: >-
   Questions for the curator out of a climb batch were lost on the way to PLAN:
   seven of batch 6 stood only in the ledger and the handover. Now each agent
-  hands them in by a field, `forPavol`, and the gather files them in PLAN. What
-  stood outside the field was lost as before, and in three batches running a
-  question was filed as open that the record had already answered
+  hands them in by a field, `forPavol`, and the gather, the agent that merges
+  the rungs, files them in PLAN. What stood outside the field was lost as
+  before, and in batches 6.5, N and 6.5b a question was filed as open that the
+  record had already answered
 when: 2026-09-27 to 2026-09-29
 matter: >-
   PLAN, `explorations/coordinator/PLAN.md`, says what is to be done. One of its
@@ -39,14 +40,15 @@ method: >-
   rungs, writes each into PLAN in the commit of its rung: among the answers
   owed, before the phase of the work that needs it, or else in the section of
   parked points. It says in a sentence or two what the curator is asked, gives
-  the default "on record if there is one", that is, what holds until the
-  curator answers, and names the evidence. It hands back for each number the
-  section and the first words of the entry, and the numbers that it could not
-  place.
+  the default, that is, what holds until the curator answers, if one is on
+  record, and names the evidence. It hands back for each number the section and
+  the first words of the entry, and the numbers that it could not place.
 
-  3. The review of the merged batch compares that list with PLAN and files what
-  is missing. What is missing even then is logged for the coordinator. Nothing
-  waits for it.
+  3. The reviewer of the merged batch, who works before the landing, compares
+  that list with PLAN and files what is missing or stands in the wrong place. A
+  point that neither the gather nor this reviewer reports as entered in PLAN is
+  named in the script's log for the coordinator, and the batch lands all the
+  same.
 
   4. Since 28 September the manual of the batch script
   (`climb-batch-workflow.md`, "After the landing") gives the coordinator the
@@ -57,16 +59,24 @@ method: >-
   curator's decisions stand, and against the notes that INDEX lists.
 not_taken: >-
   That a batch cannot land while a point has no line in PLAN. The coordinator
-  had ordered it in this form, together with other changes of the script. The
-  curator objected to one of these changes, a review after each batch, since
-  the coordinator may propose changes of the process and not decide them. So
-  the coordinator made this one a proposal too, in which nothing waits for a
-  missing line, and the curator said yes to that.
+  had ordered it in this form, together with other changes of the script.
+  Another of these changes was a review of every batch after its landing. The
+  curator objected that the coordinator had decided on it alone: the
+  coordinator may propose changes of the process, and the curator decides on
+  them. So the coordinator made the rule about PLAN a proposal too. The curator
+  understood it so that the gather looks through each report for its points,
+  and did not speak of a batch that has to wait. The coordinator changed the
+  rule to that, so nothing waits for a missing line, and the curator said yes.
+  The review after the landing became an offer of the coordinator's for each
+  batch, and since 28 September it runs after every batch, on the curator's
+  word.
 worked: >-
   For the field, yes. Batch 6b had started before the change, and its points
-  were lost in the old way. From batch 7 to batch 6.5b, by the review after
-  each batch, every point handed in through the field had its entry in PLAN. In
-  batch N these were 54, and the agents themselves had filed 53.
+  were lost in the old way. In the batches after it, which were 7, 7R, 7C, 6.5,
+  N and 6.5b in this order, every point handed in through the field had its
+  entry in PLAN, as the review after each landing found. In batch N these were
+  54. The agents of the batch had filed 53 of them, and the coordinator the
+  last one.
 
   Not for what stands outside the field. The plan of a batch asks each rung for
   certain lists for the curator, such as the programs whose output has changed.
@@ -88,11 +98,13 @@ worked: >-
   worker and a judgement by Fable, the largest model, cost 0.7M tokens before
   the curator noticed. So the comparison in step 4 came about. But in batches N
   and 6.5b, after that, an entry again said that no default was on record where
-  POSITIONS gives one. In batch 6.5b the decision was of 21 September, and the
-  skeptic, the gather, both reviews and both judges had let the entry through.
-  The review after the batch found both. The instruction to the gather asked
-  for a default on record and did not say to search POSITIONS for it, and this
-  was still so on 29 September.
+  POSITIONS gives one. In batch 6.5b the decision was of 21 September, and
+  everybody before the landing had let the entry through: the skeptic, the
+  gather, the two reviewers of the merged batch, one before and one after a
+  repair, and the two judges, one on the review and one on the gate. The
+  reviews after the landing found both entries. The instruction to the gather
+  asked for a default on record and did not say to search POSITIONS for it, and
+  this was still so on 29 September.
 open: >-
   The lists of the rungs. The review of batch 7C had proposed that PLAN says of
   each list whether it was sent to the curator or only lies on file. By the
@@ -107,8 +119,8 @@ from:
     1f497118-b8c4.4 86561999-e72c.1 8295de03-e780.1 62c5f173-fb8e.7
     9c0c0759-4dbc.8,10
   not_taken: >-
-    1ca120e2-9c20.4 1de9fcd9-bb02.6 3995ede5-294f.2,3 a290a669-524a.4
-    5156fdbd-2b02.3,6,12 86561999-e72c.1
+    1ca120e2-9c20.4 1de9fcd9-bb02.6 3995ede5-294f.2,3 a290a669-524a.3,4
+    5156fdbd-2b02.3,6,12 86561999-e72c.1 cd24532d-1ede.1
   worked: e748dd3a-b18b.7 73e56c95-6632.2,5 9c0c0759-4dbc.2,3,4
 commits: >-
   e840949598 the field and the filing, 832f1c004e the seven questions filed by
