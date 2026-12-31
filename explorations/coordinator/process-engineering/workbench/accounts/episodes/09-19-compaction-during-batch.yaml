@@ -1,0 +1,80 @@
+episode: >-
+  Compaction while a batch runs: the coordinator advised against it for want of
+  evidence, the curator remembered that it had worked, and a worker proved it
+  in five minutes from the transcript of an earlier session
+when: 2026-09-19
+matter: >-
+  A compaction replaces the coordinator's long context with a summary. The
+  curator orders it by hand when the context has grown, since the model works
+  worse then. A climb batch runs for hours in the background, as a run of
+  Claude Code's Workflow tool. Nobody knew any more whether such a run lives
+  through a compaction.
+wrong: >-
+  In the morning climb batch 1 had died when a turn of the coordinator's was
+  broken off. While its second launch ran, the curator asked whether to compact
+  now. The coordinator said no: it had no evidence, and would not try it on the
+  second launch. It advised to wait until the batch had landed. With 40 percent
+  of the window in use it saw no pressure. The curator named the pressure:
+  quality falls as the context fills. The coordinator then gave its best guess
+  of the mechanism, that a compaction does not touch a running task, and left
+  the choice to the curator.
+why: >-
+  The evidence lay in another session. The first climb, eight rungs in one run
+  on 17 September, had been run from a container that was lost since. In the
+  new container no compaction had fallen into a run yet, and nobody had written
+  the experience of the 17th into the record. The coordinator argued from the
+  mechanism and did not look for an earlier case. That there had been one came
+  from the curator's memory.
+method: >-
+  The question went to an Opus worker as a search with a verdict, and not as a
+  question on how Claude Code works. The brief said:
+
+  - which run and which day the curator remembered, and where the transcript of
+  that session lies: on the branch `transcripts`, where the sessions are backed
+  up.
+
+  - by which marks one finds a compaction in a transcript: `isCompactSummary`,
+  `compact_boundary` and `/compact`. The files are hundreds of megabytes, so
+  they are searched and not read.
+
+  - how to know from when to when the run lasted if its own files are missing:
+  the report on that climb has the times of its agents.
+
+  - what comes back, in 300 words: each compaction with the run that was in
+  flight, the records that prove the verdict, and whatever contradicts it.
+  Nothing is written to the repository.
+
+  The worker found two compactions during the run of the 17th. 84 seconds after
+  the first, at 10:47 UTC, rung 5 was committed, and rungs 6 to 8 followed.
+  After the second the run's last step was committed, and the notice of its end
+  named all eight rungs.
+done: >-
+  The rule went at once into FACTS and into `remote-container.md`, the manual
+  of the container: the curator may compact at any time while a batch runs, if
+  the coordinator is not in the middle of a turn. A run dies when a turn is
+  broken off. The coordinator held that a message sent during a turn breaks it
+  off, so the rule also told the curator to send none then. Before the
+  compaction the coordinator put off the next turn that a timer would start,
+  from 09:59 to 10:29, so that no turn could begin during it.
+worked: >-
+  Yes. The curator compacted at 09:47 UTC. Climb batch 1 ran on, passed its
+  gate two hours later and landed.
+open: >-
+  The journal of the run of the 17th and the transcripts of its agents are in
+  no backup. That the agents had lived through the compactions is concluded
+  from their commits and from the notice at the end.
+from:
+  matter: 97206c31-9eb8.1 be40d9ec-41a1.1
+  wrong: >-
+    b20a4e2a-5707.1,2,3 be40d9ec-41a1.1 f285af47-0905.1,2,3 c6e8e090-a590.1
+  why: 49736f0c-3d9f.2 5e00ff73-1a6e.4
+  method: 49736f0c-3d9f.1 a878c251-8dcf.1 5e00ff73-1a6e.1
+  done: 5e00ff73-1a6e.1,2 9f3f9f0f-df24.1,2
+  worked: 7352f70c-5e7e.3 e3641c14-4c07.1
+  open: 5e00ff73-1a6e.4
+commits: 02d0833662 the rule in FACTS and in the manual of the container
+workers: ace70f7a9b4f0097c the search in the old transcript
+phases: 19
+kind: >-
+  context of the coordinator, an experience that is not on record, evidence in
+  place of a guess

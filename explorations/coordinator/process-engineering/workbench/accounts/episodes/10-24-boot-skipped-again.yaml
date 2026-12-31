@@ -1,0 +1,56 @@
+episode: >-
+  The boot after a compaction was skipped although a hook orders it: the
+  summary's "resume directly" and a waiting report won over the hook's clear
+  text, so the Stop hook now also checks at the end of the turn whether both
+  skills were loaded
+when: 2026-10-24 to 2026-10-25
+matter: >-
+  After a compaction the coordinator is to load its two skills, `fortress-repo`
+  and `coordinator`, and read the project's record before it does anything
+  else. This is the boot. Since 27 September a `SessionStart` hook puts this
+  order into the context after each compaction, with the steps in their order.
+wrong: >-
+  On 24 October at 16:23 UTC the context was full and Claude Code compacted it
+  by itself. A worker's report was waiting. The coordinator filed the report,
+  wrote its note on what is in flight (the boot note) anew from the summary,
+  and launched a worker, all in ten minutes and without the boot. It worked
+  from old, cut copies of the skills, which Claude Code had put back into the
+  new context. The curator noticed it the next day. When the coordinator then
+  booted, it found that what it had filed was sound and the boot note was not.
+  The note had left out several open items, and said that the questions already
+  put to the curator covered them.
+why: >-
+  The coordinator said that there was no good reason. The summary ended with
+  "resume directly", and the turn opened with a report that waited. It took the
+  summary's words as an order that stands above the hook. The hook's text had
+  been clear, so the curator and the coordinator both held that sharper words
+  would not help.
+done: >-
+  A check of what was done, in the place of a stronger order. A Stop hook of
+  the project, a script that runs whenever a turn ends, already looked at which
+  model had answered (`.claude/hooks/model-check.sh`). It got nine lines more.
+  They read the transcript backwards to the last compaction, and look whether
+  both skills have been loaded with the Skill tool since. If not, the turn
+  can't end, and the message says to boot first. This happens once: the next
+  attempt to end the turn passes, so the check can't lock the session. The
+  curator had been wary of touching the hook, and had allowed a change only if
+  it was minimal.
+worked: >-
+  On a trial before the commit: the script was run on the transcript, cut off
+  at the end of the turn that had skipped the boot. It fired there, and passed
+  on the whole transcript as it stood. In real use it was not seen in these two
+  days.
+open: >-
+  The check comes at the end of the first turn, so what that turn does without
+  the record is done by then. And it sees that the skills were loaded, not that
+  FACTS and POSITIONS were read.
+from:
+  matter: 0dc1dc53-2e08.6
+  wrong: 5ed3a3bd-a9b0.1 0dc1dc53-2e08.1,2,3,4
+  why: 0dc1dc53-2e08.1,2 270e6c94-515a.2 56fb0d3e-53d3.5
+  done: 0dc1dc53-2e08.7 270e6c94-515a.3,4,5 56fb0d3e-53d3.2,3,4
+  worked: 56fb0d3e-53d3.4
+  open: 56fb0d3e-53d3.4
+commits: 05a4fdb115 the check
+phases: 60
+kind: a step skipped after a compaction, a check in place of an order

@@ -1,0 +1,81 @@
+episode: >-
+  Model names and identifiers in committed files: a clean-up that nobody had
+  asked for would have struck from the process records which model made which
+  run; it was withdrawn, but the ruling could not be written into the protocol,
+  and the same question came back the next morning
+when: 2026-09-19 to 2026-09-20
+matter: >-
+  Claude Code instructs the model not to write a model's identifier, such as
+  the full name of the version, into anything that it pushes. The process
+  records of microGPT tell how several agents each wrote the program, and they
+  name the model of each on purpose. Does the instruction reach records that
+  are there already, and how does a new report name a model?
+wrong: >-
+  A worker that listed the open decisions before climb batch 2 searched the
+  tree for model identifiers and found them in seven committed files, six of
+  them process records. It proposed one commit that replaces them. The
+  coordinator put this to the curator as a question. Twenty minutes later, when
+  the curator could make nothing of the list of questions, it declared the
+  clean-up its own business, to be done without an answer. Then the curator
+  noticed it and objected.
+
+  The next morning a worker had made a table of all agents of the day before,
+  with the identifier of each one's model. The coordinator announced that it
+  would put short names in their place. The curator recognized the matter of
+  the evening before, which had seemed settled.
+why: >-
+  The protocol, the coordinator's rules of work, had a line that model
+  identifiers are never committed. It did not say where it came from. The rules
+  that the curator had given bear a mark there, and this one had none. The
+  worker, and then the coordinator, took it by its letter as an order to clean
+  what stands. Only when the curator objected did the coordinator look the line
+  up in the history of the file (`git log -S` with its words). It had come in
+  on 23 August, in a commit on another subject. It passed on Claude Code's
+  instruction, which is about what the model writes itself. It was not the
+  curator's word.
+
+  The ruling of the evening was not on record. The coordinator had tried to put
+  it into the protocol. The automatic permission check refused the edit and
+  then the commit, since it saw a session that rewrites its own rules. The
+  coordinator restored the line and told the curator so.
+done: >-
+  The coordinator dropped the clean-up. What stands in a record stays, since it
+  says which model made which run, and the project keeps such attributions. The
+  rule is about what Claude writes itself: there a model has its short name,
+  Fable or Opus.
+
+  On the second morning the coordinator changed nothing until a worker had
+  brought the exchange of the evening before, word for word, with the refused
+  edits. Then it wrote the ruling into POSITIONS, the curator's decisions,
+  which are read at each boot like the protocol. The entry says that the
+  permission check had refused the protocol. The new table got the short names,
+  and the README beside it says that they stand in the place of the full ones,
+  by which rule, and that the full ones are in the transcripts.
+worked: >-
+  The records were not touched, and the ruling was on file. The curator would
+  have liked the full names in the new table too, and asked what the change was
+  good for. The coordinator answered that it serves Claude Code's instruction
+  and nothing else, and that it cannot set this instruction aside.
+open: >-
+  The line in the protocol still read as before: no model identifier in any
+  committed file. Whoever reads it without the entry in POSITIONS can take it
+  for the same order again.
+from:
+  matter: 7263258f-dcf0.3 3fdb3a17-76e9.1
+  wrong: >-
+    ab7cc0da-d260.13 92e1e4d1-6085.7 20c26119-3f37.1 7263258f-dcf0.2
+    e412894d-3eb6.7 c0e5f85d-da05.1
+  why: 7263258f-dcf0.2,3 3c859c7c-d60e.12 74e8071d-4d78.1
+  done: >-
+    7263258f-dcf0.1,4 c0e5f85d-da05.2,3 4d8488c2-e7a7.1,2 74e8071d-4d78.1,2,3
+  worked: 3fdb3a17-76e9.1,2 57a08b59-f43b.1,2
+  open: 3c859c7c-d60e.12
+commits: 555cd9c870 the ruling in POSITIONS and the table with the short names
+workers: >-
+  aef9778326af29c52 the list of open decisions, a2ba9c83ad81458f4 the exchange
+  of the evening before
+docs: coordinator/postmortem-2026-09-19/evidence/model-names.md
+phases: 19
+kind: >-
+  a rule without its origin, a ruling that is not on record, a clean-up that
+  nobody asked for

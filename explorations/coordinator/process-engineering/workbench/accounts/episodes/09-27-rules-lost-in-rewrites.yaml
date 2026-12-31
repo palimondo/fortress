@@ -1,0 +1,132 @@
+episode: >-
+  Rules in force were lost when the protocol was rewritten as principles and
+  POSITIONS was cleaned up in one night: both changes were approved from a
+  summary of what goes, and nobody started from the old text; an audit rule by
+  rule found nine more that were gone
+when: 2026-09-27 to 2026-09-30
+matter: >-
+  Two texts that steer the coordinator were made shorter in the night of 27
+  September. An Opus worker took out of POSITIONS, the curator's decisions, the
+  entries that only gave a go to some piece of work. A Fable worker rewrote the
+  protocol, the coordinator's rules of work, as six principles. What was in
+  force had to survive.
+wrong: >-
+  The clean-up removed nine entries of POSITIONS and changed eleven. The old
+  text was kept nowhere but in git, since POSITIONS had no history file yet.
+  Two of the removed entries gave a go, and also said how the plan of a climb
+  batch is reviewed: Fable edits the plan itself and gives a short reason for
+  each change, and the coordinator reads the difference. Ninety minutes later
+  the coordinator described this review wrongly to the curator, who remembered
+  it better.
+
+  At six in the morning came the report of a worker that had to find out why
+  workers no longer opened the maps, the surveys of the source tree. It had
+  found, by the way, that the new protocol lacked the oldest rule of all: a
+  brief points to earlier research, so that nothing is worked out twice.
+why: >-
+  Both times the coordinator had read the old text, and approved the change
+  from a summary of it.
+
+  The brief for the clean-up said to remove what is only a go, with the words
+  "review is a go" as an example, and to keep a decision that comes with a go.
+  It did not ask what else such an entry holds. The worker reported each
+  removed entry by a date and a few words. By these words the coordinator
+  approved the two entries with the others, and did not open them.
+
+  With the new protocol came a list of what becomes of each old rule: moved to
+  a manual, covered by a principle, or dropped. The coordinator had asked for
+  one check of it, whether each rule that the list calls moved really stands in
+  its new home. Five did not, and were put there. Nobody checked the rules that
+  the list calls covered, nor whether the list was whole. It named rules by the
+  subjects of whole sections, so nobody could see that one was missing. The
+  audit found later that the list was wrong in several places, and that it left
+  out most of the section on how one speaks with the curator.
+method: >-
+  1. The texts come back first. A worker compared POSITIONS as it had been
+  before that night, and before the clean-up, with POSITIONS and its new
+  history file as they were now. Twenty entries stood in neither. It put them
+  into the history file word for word, each with a note of the change that had
+  removed it.
+
+  2. Then the question whether something in force was among them. The worker
+  read every text that now stood only in the history, and listed each standing
+  method that no file states any more. There was one, that the coordinator
+  looks after a running batch every 45 minutes. It went into the manual of the
+  container.
+
+  3. For the protocol another worker started from the old text and went to the
+  new: a table with every rule, instruction and named failure of the old
+  protocol and README, where it lives now, and in which words. One sentence of
+  the brief kept this honest. That a rule is "carried in spirit by a principle"
+  counts only if a reader of the current text would do the same thing in the
+  case for which the old rule was written, and the table has to say what that
+  case is.
+
+  4. The audit found nine rules gone besides the one that was known, and two
+  that held only loosely. Each came back in the smallest place, mostly as a
+  clause in a sentence that was there. The protocol grew from 127 to 136 lines.
+  What had been dropped on purpose was listed with its reason.
+
+  5. The coordinator read the table line by line, and not the worker's summary
+  of it.
+
+  6. The script that had compared the entries that night stayed in the
+  session's scratch folder. It was found there two days later, when the curator
+  asked for the known way to consolidate FACTS and POSITIONS and for its
+  checks. It went into the repository as `coordinator/tools/check-verbatim.py`,
+  and now takes either file. It takes the old version from git, and fails if an
+  entry does not stand word for word in the new file or in its history, or
+  stands in both.
+worked: >-
+  The same night showed what the brief does. Half an hour after the clean-up a
+  second worker split POSITIONS into decisions in force and a history. Its
+  brief wanted a script to prove that each entry stands whole in one of the two
+  files, and nothing was lost.
+
+  With `check-verbatim.py` both files were consolidated on 29 September. A
+  Fable worker then read the changed entries beside their old text, and found
+  six small gaps and nothing crucial. So the script proves that no text is
+  lost. Whether the shorter entry still says what is needed, only a reader
+  sees.
+not_taken: >-
+  A rule for the protocol that a file read at the boot is rewritten only with a
+  check line by line of the old text against the new. The curator found it too
+  narrow, a single case made into a rule. The coordinator then withdrew it, and
+  said that a sentence of the protocol covered it already: notice what is going
+  wrong and propose the fix. The curator called this sentence a platitude and
+  the withdrawal too quick: the rule had to stand somewhere between the two.
+open: >-
+  A wording between the two, which the coordinator offered at once: a worker's
+  change is reviewed by reading the change and not its report, and what was
+  removed is read as well. The curator did not answer it. It went into PLAN as
+  an open point.
+from:
+  matter: 3e0c5131-33b3.1,4
+  wrong: >-
+    7cbdab9e-76a2.3 b2534822-7688.2 392028fd-8442.2 74a30b18-a8d4.2,3,4
+    0626b6e2-839b.5
+  why: >-
+    58b220ad-9cd4.3,4 45c1c35c-5598.2,3 e8a991a4-604c.3 a1566bfc-1363.2,3
+    af4dc5e5-ad44.1,2 3051cf56-2d6c.2,3,4
+  method: >-
+    58b220ad-9cd4.6,7 b2534822-7688.2,3 af4dc5e5-ad44.4,5 57847b28-ddb9.1,2,3
+    71621760-4ce5.2,3 45abbf89-326d.1,2,4 e56cdcd5-a24b.1,4 7e03a02a-1d6e.5
+  worked: db037b20-1653.1 d71b87b0-fb92.4 3548537f-c263.1 2ce384e0-0165.1
+  not_taken: >-
+    3051cf56-2d6c.5 6f04d211-13e1.2,4 71df646e-b709.3 3fcdddec-8bc3.1,2,3
+  open: 2b00fdfb-0b5d.2,3
+commits: >-
+  9e7d12c753 and 892687076f the losses, 886a06e1d5 the split, cda7d86a6f the
+  twenty entries, 0635b5b07e the rules, 9355a1d79a the script, d5b5fa7865 the
+  open point in PLAN
+workers: >-
+  aa67615a5a031108e the clean-up, ac5210473f23d448f the protocol,
+  a150383e59744df19 the split, a6dddc56da6335d53 the twenty entries,
+  af8f385cd6cc16b59 the audit rule by rule
+docs: >-
+  coordinator/record-keeping-proposal.md,
+  coordinator/postmortem-2026-09-29/evidence/consolidation-review.md
+phases: 26, 34
+kind: >-
+  a rule lost in a rewrite, a change approved from its summary, a brief that
+  asks for less text

@@ -1,0 +1,95 @@
+episode: >-
+  Committing a worker's evidence: a copied scratch folder brought 85 MB of
+  interpreter caches into main and had to be taken out of its history, and the
+  index of a post-mortem held 692K of the transcript once more; since then
+  files enter by name, and an index points and does not copy
+when: 2026-09-19 to 2026-09-20
+matter: >-
+  Workers do their experiments in a scratch folder outside the repository. What
+  proves a finding is copied into the repository and committed. What goes in,
+  how, and who looks at it?
+wrong: >-
+  On 19 September a worker had investigated why the microGPT program C4 fails
+  when Fortress's caches are empty. To keep its evidence the coordinator copied
+  the worker's whole scratch folder, leaving out what was named `caches`. The
+  worker had made four caches for its experiments and named them `cA` to `cD`.
+  So the commit had 127 files, 206,000 lines and 85 MB, and it was pushed.
+
+  On 20 September a worker's index for a post-mortem of the day before was
+  committed: 25 files, 1.5 MB. Four of them, 692K, held all messages of the
+  curator's and the coordinator's from two stretches, word for word, though the
+  transcript is backed up on a branch of its own.
+
+  The same morning the coordinator held back two other things because a batch
+  was running and had staged files in the main folder: an edit of the record,
+  and a finished report, which it put on a side branch.
+why: >-
+  For the caches the coordinator named two faults of its own. It had copied a
+  folder and not the files that it needed. And the summary of the staged change
+  had shown the size before the commit, and it had gone on. `.gitignore` had
+  not helped, because it names the paths of the project's own caches, and a
+  cache in any other place is not ignored.
+
+  The four files had been made for the convenience of the worker that analysed
+  the day. The coordinator first offered to leave them out and gave no reason.
+  The curator took this for a worry about what may be public, answered that
+  nothing is withheld, and asked whether the doubled data was the concern. The
+  coordinator said that there was no concern, neither space nor duplication,
+  and committed them. What the files were for came up only after that, when the
+  curator said that an index should point to the record and not repeat it.
+done: >-
+  1. A worker's evidence enters by a list of file names, never by a copied
+  folder. If a staged change has more than a few hundred lines, `git diff
+  --cached --stat` is read before the commit.
+
+  2. Each report that a worker writes into the repository is committed at once,
+  by itself and by its name (`git commit --only -- FILE`), whatever else is
+  changed or staged there. The files of a running batch are left alone, since
+  the batch commits them.
+
+  3. An index points into the transcript and does not copy it. Each line of its
+  tables has the time of the record that it is about. The worker's script
+  `parse.py` takes a transcript and a span of time and writes the full messages
+  out whenever somebody needs them. The four files were deleted from the
+  repository. The script, the tables and the analyses stayed.
+
+  The caches also had to leave the history. A commit that deleted them left
+  some 22 MB in it. The permission check refused the coordinator's own forced
+  push. When the curator had ordered it, it went through. The branch then held
+  three new commits: the one with the caches, the one that deleted them, and
+  one on top. The coordinator made the first and the third anew with `git
+  commit-tree`, the first from the files as they were after the deletion, and
+  moved the branch there with `git reset --soft`. This touches no file on disk,
+  and another worker had unfinished changes in the same folder. Then it pushed
+  with `--force-with-lease` and the old tip.
+worked: >-
+  For the caches, yes: nothing of them can be reached from main. The four files
+  are gone from the present state only. The curator had asked to take them out
+  of the history too, but the permission check refused `git filter-branch`, and
+  the coordinator did not try again. It deleted them in an ordinary commit and
+  gave the curator the commands to run on another machine.
+open: >-
+  The four files stand in the history of main. The curator planned to make a
+  clean main later that holds only the changes to Fortress.
+from:
+  matter: f62a5bb0-2994.1 5044f672-5841.2
+  wrong: >-
+    ab10d11d-cd88.1 f62a5bb0-2994.1,3 74e8071d-4d78.4 57a08b59-f43b.4,5
+    e412894d-3eb6.2 06de4440-0e11.2
+  why: >-
+    f62a5bb0-2994.2,3 e412894d-3eb6.6 c0e5f85d-da05.4,5,6 4d8488c2-e7a7.3,4,5
+    3fdb3a17-76e9.3
+  done: >-
+    f62a5bb0-2994.4 e412894d-3eb6.1 57a08b59-f43b.3,4,6 cd380371-b090.1
+    5942b71f-944a.3,4 c632aafb-5610.1 2fce1bf3-f88f.1
+  worked: 2fce1bf3-f88f.1 cd380371-b090.2 b1adf835-91ba.5,6,7
+  open: cd380371-b090.3 b1adf835-91ba.7
+commits: >-
+  85a1454d29 the rule on file lists, f4dc020099 the commit without the caches,
+  555cd9c870 the index, cad3dc16c5 the four files deleted
+workers: >-
+  ae128157dd84e195c the investigation of C4, a77a4638b6b0dac50 the index and
+  its script
+docs: coordinator/postmortem-2026-09-19/evidence/README.md
+phases: 19
+kind: what is committed, a copy in place of a pointer

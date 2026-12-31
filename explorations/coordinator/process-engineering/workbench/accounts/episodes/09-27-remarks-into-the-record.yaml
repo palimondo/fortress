@@ -1,0 +1,135 @@
+episode: >-
+  Opus as the coordinator followed the protocol by its letter: it wrote each
+  remark of the curator's into the record and put corrections beside wrong
+  lines; two rules contradicted each other, and the protocol was rewritten as
+  six principles with their purpose
+when: 2026-09-25 to 2026-09-27
+matter: >-
+  On 25 September the session of the coordinator went from Fable to Opus, on
+  trial. The protocol, which held its rules of work, and the record stayed the
+  same. The curator found Opus plainer to talk to, but more literal and with
+  less judgement, and saw it first in how it kept the record.
+wrong: >-
+  In 26 hours Opus added 43 clauses of the sort "Corrected ..." or "Superseded
+  ..." beside lines that were wrong. Fable had added 10 in the ten days before.
+  Opus appended to the boot note, the note on what is in flight, 79 times, from
+  13 to 54 KB, and never wrote it anew. The curator's remark that the
+  coordinator need not chat at each look at a running batch became a dated
+  decision in POSITIONS, and so did the next remark, that not everything the
+  curator says has to be written down in several places. The coordinator told
+  the curator of each such edit.
+why: >-
+  The two models had the same instructions, and two of these contradicted each
+  other. The README of the record said that entries are never deleted and that
+  a replaced one gets a note. An entry of 24 September in POSITIONS had the
+  curator's wish that the files read at the boot, after each compaction, hold a
+  clean current state. A Fable worker compared the two times from git and the
+  transcript. Both models had written down about as much, one decision for six
+  to ten messages. They differed in what they did with a line that was wrong or
+  old. Fable had served the purpose of both rules: it wrote the line anew and
+  moved the old text to a history file. Opus followed the letter of the first
+  rule.
+
+  The curator held that the protocol had too many and too narrow rules.
+method: >-
+  1. Before any proposal, a Sonnet worker looked up when and how the files had
+  been cleaned up before. The coordinator, then on Fable, had designed each
+  clean-up, Opus workers had made the edits, and each file had grown back
+  beyond its old size.
+
+  2. A fresh Fable worker wrote a proposal, and the coordinator went over it
+  with this worker in several rounds, and passed on at once what the curator
+  said in between. The first version cut the boot from 125K to 25K tokens. The
+  curator refused this: the full boot spares the curator from being the
+  project's memory. After that the aim was a record that is true and clean, and
+  not a small one.
+
+  3. The new protocol in this proposal answered each fault of the night with
+  one more specific line. When the curator asked whether anything in it would
+  make Opus follow the spirit of the rules, the coordinator saw that this was
+  the literal way again. It passed on the curator's wish for fewer principles,
+  and asked the Fable worker for two things. It should show from the weeks in
+  which Fable had been the coordinator how Fable had read the rules, in cases
+  and not in general sentences. And it should write a few principles, each with
+  its purpose, and plain rules only where judgement must not bend.
+
+  4. One of the cases gave a test of what is written down: does it change what
+  the project does, or does a coordinator that starts anew have to know it? A
+  question gets an answer, a yes sets something going, a remark on manner
+  changes the next reply, and none of the three becomes an entry. From this
+  follows how the record is kept. A wrong line is corrected where it stands,
+  since git keeps the old one. A decision is written once. Edits of the record
+  are not reported. The boot note says only what is in flight, and is written
+  whole each time.
+
+  5. The new protocol had 7 KB in place of 16. It begins: follow the purpose of
+  a rule and not its wording, and where the two conflict do the better thing,
+  say so in one line and propose the repair. Then come the hard rules: what
+  waits for the curator's yes, what is never committed, how one pushes, the
+  gate. The six principles: the project finishes the designers' language and
+  does not redesign it; a design question is answered from the evidence before
+  it reaches the curator; the curator's attention is scarce, so one question a
+  message; every open issue is held for the curator, in the order in which it
+  needs deciding; the coordinator delegates and keeps its context for
+  judgement; the record says what is true now, and each thing once.
+
+  6. Another fresh Fable worker held the text against the prompting guides for
+  the two models. They describe opposite habits: Opus acts too fast, Fable asks
+  too often. One protocol serves both, since a rule that states its purpose
+  meets both faults. One line came in for a fault of that night, when the
+  coordinator had invented a way to look after a running batch although a good
+  one was on record: before something is done a new way, look up in the record
+  how it was done last time.
+not_taken: >-
+  A test of the new text. The coordinator offered to give eight to ten real
+  situations of that night and of Fable's time to fresh workers who have only
+  the protocol and the record: Opus with the old protocol, which should repeat
+  the faults, Opus with the new one, and Fable with the new one. The curator
+  chose one page that says what was changed and from which commits to go back,
+  and the experience of the next weeks as the test.
+worked: >-
+  In the files, yes. The boot note went from 54 to 2 KB, and a pass over FACTS
+  that morning took such clauses from 18 to one.
+
+  In the conduct, in part. Some hours later, under the new protocol, the
+  coordinator proposed a rule for the one case that had just gone wrong, and
+  the curator called it the same lawyerly way. And it told a worker to build a
+  further review stage into the batch script, for which nobody had asked. It
+  made this a mere proposal only when the curator objected.
+open: >-
+  Whether the new protocol changes the conduct. The page on the change
+  (`coordinator/evidence/postmortem-2026-09-27-record-keeping.md`) names what
+  would show it: whether the curator still has to correct the keeping of the
+  record, a literal reading, or a report that nobody asked for.
+from:
+  matter: ec06db23-2585.1,2,3
+  wrong: >-
+    d21ed831-6b26.2 9a4ebd52-7b87.1 639a237d-899a.1 5c5f650b-4342.1
+    be6aa3a2-00ee.1 4adfa40a-3f6c.1 d79e8800-d272.1,3 3f5f3a3a-865d.5
+  why: 3f5cd290-ba76.2 c97cd212-42d0.2 433ddfba-8f6d.4
+  method: >-
+    ebc9f292-b6de.3,4 d05d0b6b-e3bb.1 c97cd212-42d0.3 d21ed831-6b26.1
+    3f5f3a3a-865d.2,3,4 9e8ab307-d41c.2,3 7e23a734-6727.2,3 b06147b9-4d5e.1,3,4
+    433ddfba-8f6d.3,5 14a06bdc-e498.5,6 e8a991a4-604c.1,2 db7d6477-c891.1
+    ef18497d-662d.1 093d42f2-833b.1 6a32ec40-43b1.1,2,6
+  not_taken: >-
+    5d4d317f-4b52.3,4 6b6c5a8b-fb36.1,2,3 301105f0-f12c.1 9187d79c-2c9d.1
+  worked: >-
+    e66770d6-4baf.8 3051cf56-2d6c.5 6f04d211-13e1.2 1de9fcd9-bb02.1,6
+    3995ede5-294f.1
+commits: >-
+  9e7d12c753 the protocol and the README, efaf0fb851 the changes after the
+  guides, 2152f74451 the boot note, f0958b4db1 the clauses in FACTS, 22e5784f25
+  the page
+workers: >-
+  a810c7cc5107730c7 the earlier clean-ups, ac5210473f23d448f the comparison and
+  the protocol, a43fff88f3ef53063 the guides
+docs: >-
+  coordinator/record-keeping-proposal.md,
+  coordinator/protocol-guides-review.md,
+  coordinator/evidence/postmortem-2026-09-27-record-keeping.md,
+  coordinator/postmortem-2026-09-27-record-keeping-REPORT.md
+phases: 26
+kind: >-
+  a rule followed by its letter, texts that contradict each other, difference
+  between models

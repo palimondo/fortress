@@ -1,0 +1,106 @@
+episode: >-
+  INDEX.md, the list of the notes on file: 42 of 118 notes had no line in it,
+  so a review was briefed without a plan that existed, and the curator was told
+  that nobody had looked at a question which that plan answers; since then the
+  script check-index.sh finds the gaps, and INDEX is read whole at each boot
+when: 2026-09-20 to 2026-09-30
+matter: >-
+  INDEX.md, in `explorations/coordinator/`, has a line for each note under
+  `explorations/`: its path, and in a sentence what it is and what it found.
+  The coordinator reads INDEX at the boot, the reading that it does after each
+  compaction, and briefs workers from it, so that nobody works out again what
+  is on file. That fails if a note has no line, or if nobody looks into INDEX.
+wrong: >-
+  On 20 September a worker was sent to review the design of the arrays, and its
+  brief did not name the plan for checking sizes in types
+  (`nat-checking-plan.md`), on which a part of that design rests. The curator
+  had seen the file in its folder by chance, and asked. On the 21st the
+  coordinator told the curator that nobody had yet looked into the type checker
+  to see how large the work on sizes is. The same plan, written because the
+  curator had asked, says it: some 24 functions in five files.
+
+  On 24 September the coordinator had left INDEX out at the boot to save
+  tokens, and offered to make this the rule: INDEX is searched when needed, and
+  not read.
+why: >-
+  The lines were written by hand, and nothing checked them. On 20 September 42
+  of 118 notes had none, and a day later it was 48, among them every design
+  document of the last three days. Whole folders were missing, not only single
+  notes.
+
+  There was a rule to search INDEX before something is called absent. The
+  coordinator had not followed it on the 21st. It would not have helped either,
+  since the plan had no line. The coordinator found a further cause in itself:
+  it had booted from summaries, and had opened none of the design documents on
+  which it asked the curator to decide.
+done: >-
+  1. A script, `explorations/coordinator/check-index.sh`, compares INDEX with
+  the folder. Its hard part was to say what a note is: every `.md` under
+  `explorations/`, except in the folders of the runs, which have a README of
+  their own, and in folders of evidence. The two lists of such folders stand at
+  the top of the script. It names the notes without a line, the lines whose
+  file is gone, and the paths in the text of a line that lead nowhere. On the
+  first two it fails.
+
+  2. A worker wrote the 48 missing lines in five minutes. It was told to read
+  only the head of each note, up to 15 lines, and to write one sentence that
+  does not retell the note. This could work because each note begins with a
+  comment that says what it is.
+
+  3. The coordinator ran the script whenever it filed a note, and from 24
+  September also at the boot.
+
+  4. The curator had INDEX read whole at the boot. The coordinator should know
+  at all times what is on file, and not only when somebody asks. On 30
+  September the coordinator advised to take INDEX out of the boot, since it had
+  grown from 30 to 122 KB and cost 45K tokens each time. The curator kept it
+  in.
+not_taken: >-
+  To shorten INDEX from 42K to 10K tokens, which the coordinator proposed on 29
+  September. The curator asked what was wrong with it. Nothing was: the
+  proposal came from the size alone, and the sentences that it would have cut
+  are what tells a reader where to look.
+worked: >-
+  The script, yes, as long as it was run. That it runs at the boot was agreed
+  on 24 September, but it was written only into a boot note, the coordinator's
+  own note of what is in flight, and not into the README that gives the order
+  of the boot. At the next ten boots it was run. In the night of 27 September
+  the boot note was cleaned up, and the old note with the agreement went to a
+  part that is not read at a boot. At the ten boots from then to the 29th the
+  script was run once. When the curator asked about it on the 29th, 14 notes
+  had no line. The check now stands in the README as a step of the boot. The
+  next boot ran it and found nothing missing.
+
+  When the coordinator read INDEX whole on 24 September, it found four notes
+  that it had not had in mind. One of them, an inventory of the folders, seemed
+  to bear on a clean-up that the coordinator had just proposed. When it had
+  read the note, it did not.
+open: >-
+  Whether the workers search INDEX. The coordinator had meant to tell each
+  worker who plans or reviews to search it first. By a count of 27 September,
+  none of the workers of climb batch 4 had opened it.
+
+  An order for the folders. The worker that wrote the script had also proposed
+  ten moves, which break 139 citations. The proposal waited for the curator to
+  read it.
+from:
+  matter: 52938544-ceaa.1 e9160067-3474.9 9d813fe8-8b97.11
+  wrong: >-
+    d03fa6ff-5750.2 f037003a-dee9.1,3 fed1cf37-f8a8.1 47ef656f-d5f0.1,2,3
+    e69aa7fe-ebf9.11 83593f08-6a5c.5
+  why: 52938544-ceaa.1 9d813fe8-8b97.10,11 47ef656f-d5f0.5 fc505129-0d91.3
+  done: >-
+    80df247a-81c1.4 9d813fe8-8b97.12,13 8fd686b2-2933.1 434d9474-c017.3,7
+    bc8fa1ec-f822.2,7,11 0eda9ce1-8134.3,4 b88eb4b5-6647.1,4
+  not_taken: 91f936b9-bb16.4 0999afdc-f9e6.4,9 e9160067-3474.7,8,10
+  worked: 434d9474-c017.2,3,4 7e03a02a-1d6e.1,2,3,4 b90e2fca-b5ae.2
+  open: 52938544-ceaa.3 0626b6e2-839b.2 80df247a-81c1.3,6 b90e2fca-b5ae.3
+commits: >-
+  29a8278774 the script and the inventory, 2c837b175b the 48 lines, 3eacc03150
+  the note with the agreement moved away, 9acc5ce338 the check in the order of
+  the boot
+workers: aae8f5c23d40eea1b the script, ae3dc06f62cceee2f the 48 lines
+docs: coordinator/explorations-inventory.md, coordinator/check-index.sh
+phases: 19, 24, 34
+kind: >-
+  knowledge on file that is not found, a rule written where no step reads it
