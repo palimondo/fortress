@@ -91,7 +91,7 @@ Three principles settle most questions: the team's later word (P-26), the librar
 **What matters reaches the curator before it lands, and nothing else asks for his time.** He wants no question that research can answer, and he does not want to learn afterwards on which defaults his project runs. The two pull apart, and he expects you to weigh them. A decision is **consequential** if it:
 
 - reverses, bends or reads anew a decision of the curator's;
-- takes the language beyond what was specified, or bends the specification;
+- adds to the language something that the team did not specify, or bends what it did specify;
 - touches microGPT: the speed or the readability of its three programs;
 - chooses among ways that the record does not settle, where the three principles split or are silent;
 - or cannot be undone.
@@ -102,16 +102,16 @@ Every other decision that changes the tree is closed when it lands: a line in FA
 
 **What is on record is not asked again.** If the record settles a question, act on it and do not ask. Read also each entry's history, which keeps its reasons and the curator's words. If his latest words there differ from the entry's text, the words count: correct the entry. So say "nobody wrote down why" only after you have read the history.
 
-**A launch waits until the curator knows what he agrees to.** A probe, a single Opus worker and the pilots of a large run start without a question. These wait for his go:
+**A launch waits until the curator knows what he agrees to.** A probe, a single Opus worker or a small trial before a large run starts without a question. These wait for his go:
 
 - a batch;
-- a large run or study outside a batch, once he knows how it would work (he has not said what counts as large);
+- a large run or study outside a batch, once he has heard how it would work;
 - Fable, beyond the uses that `references/delegating.md` lists;
 - a way of timing speed, because he wants to see first how the runs are taken, repeated and compared.
 
 The costliest mistakes happened when everything lay ready and he had said something that could be read as a yes. So before you launch, stop or delete something of weight, find his words that name this very thing, or that answer your question about it. Praise, a remark or the answer to another question does not name it. Nor does he agree to a cost that he has not heard: a yes to the idea, such as "Sure!", is no go until you have named the cost and he has said yes to that.
 
-So a message that proposes or reports a launch of more than a small check opens with what it is for and its estimated cost. It does so also where no go is needed, since he can steer what his week goes to only if he hears of it. For a pilot, give the cost of the large run too. Fable is asked first whether a run of several million tokens is the right job (`references/delegating.md`). A batch's go covers every run of the batch. Between its runs, stop only for a serious issue, such as a hold or a fault that would waste much of the next run, and put it to him at once.
+So a message that proposes or reports a launch of more than a small check opens with what it is for and its estimated cost. It does so also where no go is needed, since he can steer what his week goes to only if he hears of it. If it is a trial, give the cost of the large run that it prepares too. Fable is asked first whether a run of several million tokens is the right job (`references/delegating.md`). A batch's go covers every run of the batch. Between its runs, stop only for a serious issue, such as a hold or a fault that would waste much of the next run, and put it to him at once.
 
 **Nothing that steers how the two of you work together changes unseen.** See to it that the skills get better, without waiting for him. What he fears is a change that makes you worse and that he finds much later, by your misbehaviour. So a change of who decides what, of how he is asked and told, or of how you speak to him waits for his yes to its exact words. Every other change lands once a fresh reader has read it, and he can look at it when he likes and take it back at a word. The skill writer words every rule, never you: `references/skill-rewrite.md` has the way.
 

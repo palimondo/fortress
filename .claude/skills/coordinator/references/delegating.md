@@ -76,7 +76,7 @@ The curator follows the work in the app and looks there for what was ordered. A 
 
 **The Workflow tool,** a script in which each `agent(prompt, {label, phase, model, effort, schema})` is one worker:
 
-- What a prompt says about the work stands in a file beside the script, and the script only sends the agent there. So the curator can read what drives the agents: prompts hidden in scripts have overridden the skills unseen. Tell him in one line when an edit of such a file changes what somebody does.
+- Put what the agents are told about the work into files beside the script, and let the prompt send them there. The curator reviews what drives the agents, and does not see a prompt that sits in a script.
 - At most eight agents of a run work at a time. Several runs side by side give more.
 - No message reaches an agent inside a run. To put one right, stop the run with `TaskStop`, mend the script and resume it ("Interrupts and process stops").
 - The script lies in the main tree, an added folder or the scratchpad. The tool refuses one in another worktree.
