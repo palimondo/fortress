@@ -185,6 +185,8 @@ class Members private (val tt: TraitType, private val index: TraitIndex, analyze
     private[Members] def reaches(i: TraitIndex): Boolean = above.values.exists(a => (a.index eq i) && reached(a.key))
     private[Members] def provides(f: Functional, i: TraitIndex): Boolean =
       above.values.exists(a => (a.index eq i) && named(a.name(f)).provided.exists(_._1 eq f))
+    private[Members] def inPlaceOf(f: Functional, i: TraitIndex): List[Functional] =
+      above.values.toList.filter(_.index eq i).flatMap(a => named(a.name(f)).inPlaceOf(f))
   }
 
   private val readingsMade = new HashMap[Set[String], Reading]()
@@ -238,6 +240,9 @@ object Members {
      *  type provides, or that itself is behind such a one. */
     def isBehind(d: Declaration): Boolean = replaced.exists { case (o, p, equal) =>
       equal && (p._1 eq d._1) && (provided.exists(_._1 eq o._1) || isBehind(o)) }
+    /** The declarations that replaced f, and those that replaced one of them. */
+    def inPlaceOf(f: Functional): List[Functional] =
+      replaced.collect { case (o, p, _) if p._1 eq f => o._1 }.flatMap(o => o :: inPlaceOf(o))
     /** The provided declarations that a call can run. */
     def running: List[Declaration] = provided.filterNot(isBehind)
   }
@@ -334,15 +339,18 @@ object Members {
       case (m: Method, _, owner) => STypesUtil.instantiateMethodApart(m, owner.getArgs) }
 
   /**
-   * Whether a value of type t has the functional method f of the trait or object named owner. A
-   * type that is not known to lie below owner says nothing against it.
+   * Whether a call with a self of type t can name the functional method f of the trait or object
+   * named owner: t has it, or no declaration that t has in its place is one that the call offers.
+   * An importer that leaves out the method of a lower type calls that one by f. A type that is
+   * not known to lie below owner says nothing against f.
    */
-  def has(t: Type, f: Functional, owner: Id, analyzer: TypeAnalyzer): Boolean =
+  def isNamed(t: Type, f: Functional, owner: Id, offers: Functional => Boolean, analyzer: TypeAnalyzer): Boolean =
     toOption(analyzer.traits.typeCons(owner)) match {
       case Some(declarer: TraitIndex) =>
         val below = types(t, analyzer).flatMap(tt => of(tt.getName, analyzer.traits).map(m => (m, m.at(argsOf(tt, m), analyzer)))).
                       filter { case (_, r) => r.reaches(declarer) }
-        below.isEmpty || below.exists { case (m, r) => (m.index eq declarer) || r.provides(f, declarer) }
+        below.exists { case (m, r) => (m.index eq declarer) || r.provides(f, declarer) } ||
+        !below.exists { case (_, r) => r.inPlaceOf(f, declarer).exists(offers) }
       case _ => true
     }
 
