@@ -1,4 +1,4 @@
-# Writes and checks episodes: python3 episode.py FILE... writes each file anew in the one form, every line under 80 characters, and says what is wrong with the fields, the IDs, the commits and the paths. It exits 1 on any. Over 5000 characters it asks whether a file holds two matters, which is no fault. Without FILE, it takes all of episodes/, and later.yaml, what was found about the days after them. --list prints the first line of each, the one by which an episode is found, and the fields that some have of their own.
+# Writes and checks episodes: python3 episode.py FILE... writes each file anew in the one form, every line under 80 characters, and says what is wrong with the fields, the IDs, the commits and the paths. It exits 1 on any. Over 5000 characters it asks whether a file holds two matters, which is no fault. Without FILE, it takes all of episodes/, and later.yaml, what was found about the days after them. --list prints the first line of each, the one by which an episode is found, and the fields that some have of their own. --text FILE... prints each without its sources, for a cold reader.
 # A writer (write.md) types the fields as YAML with lines of any length. No word changes: the new text is read back and compared before the file is written.
 import glob, json, os, re, subprocess, sys
 import yaml
@@ -103,6 +103,12 @@ if __name__ == '__main__':
             for k in d:
                 if k not in FIELDS: own.setdefault(k, []).append(os.path.basename(f)[:-5])
         print('\nFields of their own:', '; '.join('%s (%s)' % (k, ', '.join(v)) for k, v in sorted(own.items())) or 'none')
+        sys.exit()
+    if sys.argv[1:2] == ['--text']:
+        for f in sys.argv[2:]:                 # a path, or the name alone
+            if not os.path.exists(f): f = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'episodes', f + '.yaml')
+            d = read(open(f, encoding='utf-8').read())
+            print('\n\n'.join(['# ' + os.path.basename(f)[:-5]] + ['%s: %s' % (k, v) for k, v in d.items() if k not in FIELDS[8:]]), end='\n\n\n')
         sys.exit()
     any_bad = 0
     here = os.path.dirname(os.path.abspath(__file__))

@@ -1,83 +1,105 @@
 episode: >-
-  Boot size: FACTS was cut six times in two weeks and grew back within days, as
-  each rung wrote its whole finding into it and no rule bounded an entry before
-  the last cut
+  Boot size: FACTS was cut six times in two weeks and grew back within days,
+  since each rung wrote its whole finding into it and nothing limited a new
+  entry until the day of the last cut
 when: 2026-09-19 to 2026-10-02
 matter: >-
-  The boot is what the coordinator reads after each compaction: the protocol,
-  FACTS (what is true of the tree), POSITIONS (what the curator decided) and
-  INDEX (a line for each note). With it the curator need not be the project's
-  memory, and accepted 125K tokens for that. But the curator also held that the
-  model works worse as its context fills.
+  The boot is what the coordinator reads after each compaction, when a summary
+  has replaced the long conversation: the protocol (its rules of work), FACTS
+  (what is true of the tree), POSITIONS (what the curator decided) and INDEX (a
+  line for each note). It spares the curator from being the project's memory,
+  and for that the curator was ready to pay 125K tokens each time. But the
+  curator also held that a model works worse as its context fills.
 wrong: >-
-  The boot went from 124K tokens on 20 September to 245K on the 27th and 310K
-  on the 29th. FACTS drove it, with 53 KB on the 20th, 155 on the 26th and 333
-  on the 29th.
+  The boot took 124K tokens on 20 September, 245K on the 27th and 310K on the
+  29th. Most of the growth was FACTS: 53 KB on the 20th, after a cut, 155 on
+  the 26th and 333 on the 29th.
 why: >-
   New text came in faster than any cut took old text out. Each landed batch
-  added about 14 KB: every rung's worker wrote its whole finding into FACTS and
-  once more into its report. The rule asked for no less, a fact "at the length
-  it takes". From 15 September to 2 October batches brought 244 KB, workers
-  with probes 98, the coordinator 44. FACTS was also consolidated before each
-  batch, but that meant folding the new text in: of ten such passes from 27 to
-  29 September eight left the file larger, one by 28 KB.
+  added about 14 KB to FACTS, since every rung's worker wrote its whole finding
+  there, and once more in its report. The rule on file wanted it so: a fact is
+  written "at the length it takes". From 15 September to 2 October the batches
+  brought 244 KB into FACTS, workers who made a probe or judged a design 98,
+  and the coordinator 44. FACTS was also consolidated before each batch, but
+  that meant working the new text in. Of ten such passes from 27 to 29
+  September eight left the file larger, one of them by 28 KB.
 cuts: >-
-  19 and 20 September, sorting out. A worker moves whole entries into a history
-  file, word for word, and a script proves that nothing else changed. What goes
-  describes a state that the tree no longer has, a measurement that a later one
-  replaced, or the course of finished rungs. 102 to 71 KB, and a day later 108
-  to 53. The second brief named four kinds of entries that go and a target, 100
-  lines, and the file ended at 100. So much goes only while old entries stand
-  in the file.
+  Each with the size of FACTS before and after it. Between two cuts the file
+  grew again.
 
-  24 September, condensing. 19 entries become the fact or rule as it stands,
-  and the sections follow the areas of the tree and not the events. 100 to 79
-  KB.
+  19 September, 102 to 71 KB, and 20 September, 108 to 53: whole entries are
+  moved out. A worker takes them word for word into a history file, and a
+  script proves that nothing else changed. What goes describes a state that the
+  tree no longer has, a measurement that a later one replaced, or the course of
+  a finished rung. The second brief also set a size, at most 100 lines where
+  the file had 184, and it ended at exactly 100. In this way a file shrinks
+  only while there are outdated entries in it.
 
-  29 September, by the rules on file. The brief says "When unsure whether a
-  detail is still relevant, keep it", and wants no size, since the curator had
-  refused one. Only what later work overtook goes, not detail that a report
-  holds as well. 17 of 160 entries changed. 333 to 326 KB.
+  24 September, 100 to 79 KB: entries are condensed. A worker rewrites 19 of
+  them to the fact or rule as it stands, and orders the sections by the areas
+  of the tree and no longer by events.
 
-  30 September, a rewrite by Fable as what is true now, in the curator's
-  picture an optimized build beside the debug build of the history. Dates,
-  origins, the course of counts and stories of incidents go. POSITIONS 99 to 63
-  KB, but FACTS only 328 to 284: its 160 entries were nearly all current. So
-  the next question was scope and not provenance, said the coordinator: which
-  numbers and details belong in FACTS, and which in the report.
+  29 September, 333 to 326 KB: a pass by the rules that stood on file for a
+  consolidation. The brief says "When unsure whether a detail is still
+  relevant, keep it". It sets no size, since the curator had refused 40K tokens
+  as the size for FACTS. Only what later work has overtaken goes. That a report
+  holds a detail as well is no reason to take it out. 17 of 160 entries
+  changed.
 
-  2 October, detail to the report. The brief names for the 65 entries from
-  rungs what stays (title, what is true now, the place in the code, tests, open
-  rows, source) and what goes (how it was measured, the numbers of the run, the
-  skeptic's story, timings, all that the cited report holds), and a size, a few
-  hundred bytes. What no report holds stays. These entries went from 158 to 66
-  KB, the file from 311 to 219.
+  30 September, 328 to 284 KB: Fable, the largest model, rewrites FACTS and
+  POSITIONS to what is true now. The curator had compared the two files to the
+  optimized build of a program, and their history files to its debug build.
+  Dates, origins, the steps by which a count moved and stories of incidents go.
+  POSITIONS fell from 99 to 63 KB, but nearly all entries of FACTS were
+  current. So the coordinator concluded that it was no longer a question of old
+  or new, but of what belongs where: which numbers and details in FACTS, and
+  which only in the report.
 
-  The same day, the source. The batch script asks each rung for the fact, its
-  source and its test in a few hundred bytes, and the stage that merges cuts a
-  longer one.
+  2 October, 311 to 219 KB: detail goes to the report. The brief is for the 65
+  entries that rungs had written. It names what stays: the title, what is true
+  now, the place in the code, the tests, the open rows of the gap ledger, and
+  the report that the entry comes from. It names what goes: how it was
+  measured, the numbers of the run, what the rung's reviewers had tried,
+  timings, and all that the report holds. And it gives a size, not for the file
+  but for an entry, a few hundred bytes. What no report holds stays. These
+  entries went from 158 to 66 KB.
+done: >-
+  On 2 October the growth was also stopped where it came from. The coordinator
+  showed the curator who had written how much of FACTS, and gave three options:
+  new entries of a rung are held to a few lines; that, and the old ones are
+  shortened too; or all stays as it is. The coordinator recommended the first.
+  The curator chose the second, and wanted it done before the next batch. Until
+  then each rung's worker had written its whole finding into FACTS. From then
+  on the script of the climb batch told the worker to write a few lines: the
+  fact, the report that it comes from, and the test that shows it. The detail
+  stays in the report. The stage that merges the rungs shortens an entry that
+  is longer.
 not_taken: >-
-  Targets of 25K and 40K tokens: the curator wanted relevance and fidelity to
-  decide. INDEX out of the boot, as the coordinator proposed: the curator
-  wanted all three files in its context. A second agent that holds the record
-  and answers: it answers only what somebody thinks of asking, said the
-  coordinator, and what had gone wrong before had come from questions that
-  nobody knew to ask.
+  A size for the whole of FACTS, 25K tokens and later 40K, as the coordinator
+  proposed: the curator wanted relevance and fidelity to decide what stays, and
+  no number. INDEX out of the boot, also the coordinator's proposal: the
+  curator wanted it in the coordinator's context, beside FACTS and POSITIONS. A
+  second agent that holds the record and answers questions about it, the
+  curator's idea: the coordinator argued that such an agent answers only what
+  somebody thinks of asking, and that earlier mistakes had come from questions
+  that nobody knew to ask.
 worked: >-
-  In part, and no cut was tested for whether decisions stay as good. The most,
-  92 KB, went by the brief that named what stays, what goes and a size. No cut
-  of September held for more than some days. The boot after the last one took
-  250K tokens and not 285K, nearly all of it from the shorter FACTS.
+  In part. No cut was tested for whether decisions stay as good. The largest,
+  92 KB, came from the brief that named what stays, what goes and a size for
+  the entry. None of the cuts of September held for more than some days. The
+  boot before the last cut took 285K tokens and the one after it 250K, nearly
+  all of it by the shorter FACTS.
 open: >-
-  Whether the new rule for entries keeps FACTS small. INDEX, at 45K tokens now
-  the second largest part of the boot.
+  Whether the limit on new entries keeps FACTS small. INDEX, with 45K tokens
+  now the second largest part of the boot.
 from:
   matter: 7d274d97-5f26.3 be47e002-1d40.4,5 3f5f3a3a-865d.3
   wrong: b7287502-928b.1 be47e002-1d40.1 fcf5e1f2-158c.3 0eda9ce1-8134.2
   why: 083ff15d-78fe.1,5 91f936b9-bb16.2
   cuts: >-
     cf8610ca-10df.4 71e1948e-7063.1,10,12 71621760-4ce5.8 6022233b-f92d.5,9
-    083ff15d-78fe.5,6 f21f9ac0-a4b9.1 acd0f5d6-228a.2
+    acd0f5d6-228a.2
+  done: 083ff15d-78fe.5,6 f21f9ac0-a4b9.1,2
   not_taken: 3f5f3a3a-865d.2 71621760-4ce5.8 f302b58e-8f82.3 b88eb4b5-6647.1
   worked: acd0f5d6-228a.1 887a3ea4-fbe8.2
 commits: >-

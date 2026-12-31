@@ -8,7 +8,7 @@
 
 1. **Assess** (FACTS only): Astra's rubric over every entry (`assess.md`); a disposition each: keep, reword, reorganize or investigate. Only reword and reorganize go on. In re-sort mode its product is the settlement of each flagged claim (`resort.md`, "The assessor's part").
 2. **Write**: the stream's headless Opus writer (`writer-stream.sh`, the skill writer's standing brief) with `writer.md`. For POSITIONS its evidence is the provenance audit's, by `entries.py`; for FACTS, the assessment and each entry's cited sources. A Sonnet step only runs the command and waits (`wait.py`).
-3. **Cold read**: an Opus reader with only the `fortress-repo` skill's core and area parts, never its revival part (`coldread.md`).
+3. **Cold read**: an Opus reader with only the `fortress-repo` skill's core and area parts, never its revival part (`coldread.md`). The workflow that writes the episodes, `../../process-engineering/workbench/accounts/episodes.js`, uses this brief too, so a change of it is held against both.
 4. **Check**: fidelity against the sources, and the reader's answers against the source meaning (`check.md`).
 5. **Fix**: the writer's second round (`fix.md`), in the same stream, so it resumes the session that wrote the chunk with its evidence in the cache.
 6. **Reread**: a second cold read of the fixed entries.
