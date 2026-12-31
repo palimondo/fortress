@@ -254,6 +254,10 @@ public class FileTests {
             what = pfx + which + "_equals";
             test = props.get(what);
             test = props.getCompletely(test);
+            if (test != null && test.length() == 0) {
+                if (contents.length() > 0) return what + "; expected nothing";
+                any_check = true;
+            }
             if (test != null && test.length() > 0) {
 
                 String wi_contents = contents.replaceAll("[ \\\t]+", " ");

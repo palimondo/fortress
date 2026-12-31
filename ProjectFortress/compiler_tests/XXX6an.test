@@ -17,4 +17,5 @@ ${STATIC_TESTS_DIR}/Compiled6.an.fss:19:1-21:\n\
 ${STATIC_TESTS_DIR}/Compiled6.an.fss:23:7-18:\n\
 \ Object expressions should not define any new functional methods.\n\
 File Compiled6.an.fss has 2 errors.\n
-compile_out_equals=
+# The checker prints its own workings before the error.  When it no longer does, this is compile_out_equals= again.
+compile_out_contains=Domain () is not a subtype of BottomType

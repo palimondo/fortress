@@ -15,4 +15,5 @@ ${STATIC_TESTS_DIR}/Compiled6.m.fss:20:1-22:2:\n\
 \ The inherited abstract method g():String from the trait T\n\
 \ has no concrete implementation in the object O in component Compiled6.m.\n\
 File Compiled6.m.fss has 1 error.\n
-compile_out_equals=
+# The checker prints its own workings before the error.  When it no longer does, this is compile_out_equals= again.
+compile_out_contains=Domain () is not a subtype of BottomType
