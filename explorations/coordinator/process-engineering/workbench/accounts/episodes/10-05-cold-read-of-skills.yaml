@@ -1,0 +1,123 @@
+episode: >-
+  Cold read of the skills: fresh readers who had only the skill found dozens of
+  passages in fortress-repo that mislead, but did not say that it never
+  explains how a program runs, until the brief asked them to list what they had
+  to assume
+when: 2026-10-05 to 2026-10-08
+matter: >-
+  The skill `fortress-repo` is read by workers who know nothing of the project.
+  The coordinator, who knows all of it, cannot see what the text leaves out.
+  The curator, reading as a newcomer, kept finding such places one at a time,
+  and asked whether a fresh worker could find them.
+method: >-
+  A fresh Opus worker gets the skill and nothing else. It opens no other file
+  and runs nothing, since the test is what the skill alone gives. It reads as
+  three or four kinds of worker would who have just got a task, for example a
+  worker who fixes the interpreter, one who changes the library, and one who
+  only adds a test. For each it says step by step what it would do, with the
+  lines on which it acts. For each finding it gives the words, what it cannot
+  tell, what it would guess and do, what that costs if the guess is wrong, and
+  how sure it is. Those that lead to a wrong or costly action come first. Terms
+  that are never defined are listed at the end. The coordinator reads the
+  findings. The writer of the skill checks each against the code or the record
+  before anything is changed, and a finding that would change what a rule means
+  is reported and not decided.
+reads: >-
+  1. On 5 October, the whole skill, in seven minutes. Some 30 passages and 25
+  undefined terms. The first was the costliest: the text told a worker to run a
+  set-up script at each command, and that script deletes folders that other
+  runs on the machine are using.
+
+  2. On 8 October, the three parts on building and testing
+  (`build-and-caches.md`, `tests-writing.md`, `tests-running.md`), after they
+  had been rewritten. They had gone to the curator without a cold read. The
+  curator stumbled three times in an hour, over an undefined word, a word used
+  for two things and a step that could be read two ways, and asked for the read
+  that had been left out. This read found 12 passages that would send a worker
+  wrong and 16 that would make it search.
+
+  3. The same day, the same three parts after the fixes. The curator had
+  meanwhile taken "compile" for the compiling of Fortress code, where it meant
+  building the compiler itself. So `build-and-caches.md` now opened with the
+  two layers of code: the implementation in Java and Scala, which `ant
+  compileAll` builds, and the Fortress code, which the `fortress` commands
+  compile into the caches. The brief asked whether that confusion was gone. All
+  four plans came out right, with seven small gaps.
+wrong: >-
+  Then the curator read, and needed an hour for the first section. What does
+  walk, the interpreter, do with a program before it runs it? What is an entry
+  in a cache? What is made only while a program runs? None of the three reads
+  had said that the skill does not tell this.
+
+  Another gap was of the brief's own making. The first brief said not to list
+  shorthand on which the reader could act. So the read did not name the slogans
+  and the tone of the rules, which disturbed the curator the same day.
+why: >-
+  The coordinator asked the third reader, still at hand, six questions on these
+  points without any hint, each to be answered with its source and how sure it
+  was. It answered from its training and by guess, unsure on the caches and on
+  what a compiled file holds. By its own account three of its four kinds of
+  worker would act wrongly or lose time without these facts. A reader fills a
+  gap from its own knowledge and does not notice it. A question for unclear
+  passages finds what the text says badly, and not what it does not say.
+done: >-
+  From then on a cold read has one more task: list all that had to be assumed
+  or recalled to make the plans work, also where the gap was filled easily,
+  with its source, and say which of it a worker would act wrongly without. The
+  skill got a section on how a program runs. The next read, of `SKILL.md` with
+  this section and of the three parts, listed 20 such assumptions, nine of
+  which would lead to a wrong action. One of them showed a trap that a change
+  of the same day had made. Each test command now ran `ant compileAll` first,
+  and after an edit of Java or Scala this build empties the caches. The next
+  compiled program then finds no library there and stops with a
+  `NoSuchMethodError`, which looks like a defect of the worker's own. The skill
+  had each half of this in another part. Now it says in one place that the
+  library is to be compiled again first.
+
+  A cold read now stands before each reading by the curator. When the rest of
+  the skill was rewritten the same night, three readers each took other kinds
+  of worker through the whole of it.
+worked: >-
+  The curator read the new section and the three parts that evening and
+  accepted all four with two small remarks, in some 40 minutes. That a cold
+  read finds a bad word does not mean that the fix is good. The first read had
+  said that a "stop" is never defined. The writer defined it, and the curator
+  still took it for something that halts the worker. What helped was another
+  name, "points to report".
+open: >-
+  A cold read tests what a reader says it would do, and not what it does. The
+  second half of the idea, tasks with known traps from the record given to
+  fresh workers and graded, was planned on 5 October and had not been run.
+from:
+  matter: 6afcef58-1c28.8 f9f4e6ef-a180.1
+  method: 46924aee-1d2f.3,5 816e5837-6f89.2,6 072fcf31-f42b.3,4
+  reads: >-
+    bf27feb1-127b.5,6 a3011980-72c5.2 072fcf31-f42b.1 816e5837-6f89.4
+    5c4d8a86-2612.1 cc343ca4-5bb5.1 93d690b3-7c05.2,6 2a5ad36c-f279.1
+    4872bdc9-ce14.1
+  wrong: >-
+    32e00504-375f.1,2 56a4da69-9eda.2,7 eb415162-f992.1,2 e94825d3-7391.1
+    4724358e-6e77.3,13
+  why: 638e7fd3-21b5.2,3,4 604ac84b-fd22.2,3 3738cccb-7816.3
+  done: >-
+    604ac84b-fd22.4,5 07bc5d76-7b21.2,4 5855ba7b-9496.2,3 9eb1c7fc-089d.1
+    7b518f0c-ef01.3
+  worked: >-
+    78a27b6e-2fc9.1 c30fa7e5-6aaa.1 f35b2233-8649.1 21f1f802-b5a0.1
+    17627a62-fffb.1 8f71dd45-0043.2
+  open: 46924aee-1d2f.6 9c275254-1bcb.6
+commits: >-
+  075e55d447 to 073d3f6070 the fixes of the first read, bd8e6bb198 of the
+  second, 1327c3b0da 431982226b the two layers and the third, 071b8263b5 how a
+  program runs, c69504e173 the fixes of the fourth
+workers: >-
+  afce7b3ee768da868 the first reader, a615b4d29fda016f3 the third and the six
+  questions, aff69c35c85f744f8 the fourth, with the question for assumptions,
+  aadf3fc196c12fcaf aeaec21228f4a4d17 a28ea1dae34824234 the three of the night
+docs: >-
+  reviews/skills-cold-read-fortress-repo.md,
+  reviews/skills-cold-read-testing-parts.md,
+  reviews/skills-cold-read-build-layers.md,
+  reviews/skills-cold-read-architecture.md
+phases: 38, 42
+kind: test of a text, text for workers

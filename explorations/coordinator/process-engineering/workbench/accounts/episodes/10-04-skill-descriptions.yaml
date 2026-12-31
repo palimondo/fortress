@@ -1,0 +1,95 @@
+episode: >-
+  Skill descriptions and their trigger test: whether an agent loads the right
+  project skill was measured with the skill-creator's loop; one round mended
+  fortress-repo from 17 to 20 of 20 requests, and the next cost some 4.3M
+  tokens and gained one request
+when: 2026-10-04 to 2026-10-05
+matter: >-
+  A skill is loaded only if its description, a short text that every agent sees
+  at its start, fits the task. Three project skills were new. The curator
+  wanted to know whether each is loaded when it should be, with traps among the
+  cases, and whether the agent then opens the right parts of it.
+wrong: >-
+  `fortress-repo` was also loaded for three requests that were none of its
+  business: how to answer the hook that reminds of uncommitted files at the end
+  of a turn, the rewriting of the note from which the coordinator starts the
+  next time, and which decisions in a batch worker's report go to the curator.
+  Its description had listed too much, down to what a report holds, the
+  coordinator's records and the launch of agents.
+first_try: >-
+  The coordinator had first designed a test of its own: read-only runs in the
+  real repository, for each skill about eight requests that should load it and
+  six near ones that should not, eight tasks for which it was counted which
+  parts the agent opened, and a limit of 1.5M tokens that the worker had to
+  measure and keep. The curator stopped it after seven minutes. The limit was a
+  guess of the coordinator's, and to watch the spending is the coordinator's
+  work and not the worker's. And the skill-creator, a skill that comes with
+  Claude, has a procedure with scripts for this, so a harder set-up was not to
+  be invented. With this design its second question was dropped too, which
+  parts an agent opens. Nothing else tested that.
+method: >-
+  The skill-creator's section "Description Optimization", run by an Opus worker
+  with its scripts unchanged. For each skill the worker writes 20 requests as
+  agents really get them, with paths and names: ten that should load the skill
+  and ten near ones that should not. Each is run three times in a fresh
+  session, and passes if at least two of the three runs did right. The loop
+  lets a model rewrite the description from what failed on 12 of the requests,
+  up to five rounds, and picks the text that does best on the other eight.
+
+  Three things had to be seen to. First, the script does not test the skill
+  itself. For each run it makes a copy of it under a name of its own, and it
+  counts the run only if the agent loaded this copy. By default ten runs go at
+  once. Then each session saw the copies of the other nine too and often loaded
+  one of those: in a trial with requests that should load the skill, one run of
+  nine was counted as right. With one run at a time, nine of nine were. Second,
+  in the first round each skill stood alone, so a request that belongs to
+  another skill had nowhere to go. In the second round the other two stood
+  beside it, and eight of the ten near requests were ones meant for those.
+  Third, the text that the loop returns still needs a reader. The one for
+  `fortress-repo` ended with the sentence that all it is not for, the
+  coordinator's notes among it, belongs to the container's skill, which is
+  wrong. The worker replaced that sentence and ran all 20 requests again on the
+  final text.
+worked: >-
+  First round, on 4 October: `fortress-repo` went from 17 to 20 of 20 requests,
+  52 to 59 of 60 runs. The new description speaks of hands-on work on the code,
+  names the commands and kinds of file that a request would contain, and ends
+  with what the skill is not for. The other two skills kept their descriptions,
+  which had passed 20 and 19 of 20.
+
+  Second round, on 5 October, after the skills had been cut anew:
+  `fortress-repo` and the container's skill passed every request with their old
+  descriptions already, so for these two the test could not tell old from new.
+  The coordinator's skill went from 19 to 20, and its description from 1,667
+  characters, which the list of skills cut off in the middle, to 897.
+cost: >-
+  The first round wrote some 3.3M tokens in about 370 runs, the second some
+  4.3M in 485. Both figures are one measured run, 8.9K tokens, times the number
+  of runs. The coordinator had expected several millions for the first round
+  and wanted to watch it. But its script counts from the transcripts, and these
+  test sessions leave no usage there. At its one look, half an hour after the
+  start, it saw 0.15M and took that for the whole.
+open: >-
+  Whether an agent opens the right parts after it has loaded a skill. Whether a
+  worker that only reads and reports loads `fortress-repo`, since the new
+  description speaks of touching the code. Therefore the coordinator's briefs
+  were to name the skill.
+from:
+  matter: 8093f969-2784.1,2 169fecea-30a4.3
+  wrong: bdd85a36-51e5.4
+  first_try: >-
+    cfca9f79-7bf4.2,3,4,6 ef54a459-4ae5.3 0bd92622-a758.1 14bf9eab-64e3.1,2
+    0f4b5630-deb9.1,2,3
+  method: 5fe7c038-bd06.1,2,3 7ab5969a-c5a1.3
+  worked: bdd85a36-51e5.4 669e57dd-d8f2.6 3badb68b-5bbc.2
+  cost: 911eb66e-6c3b.2 bdd85a36-51e5.2,3 3badb68b-5bbc.3
+  open: 46924aee-1d2f.4 bdd85a36-51e5.5
+commits: a9c0573d44 the first round, 18c042aca6 07cc1eb425 the second
+workers: >-
+  acbbd2178d8ae7cbd the coordinator's own design, stopped, a893c8ec990fac35b
+  the first round, a25249703caaa658d the second
+docs: >-
+  reviews/skills-description-optimization.md,
+  reviews/skills-description-optimization-2.md
+phases: 37, 38
+kind: test of a text, text for workers, cost of a test

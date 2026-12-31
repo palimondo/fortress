@@ -1,0 +1,112 @@
+episode: >-
+  Skill writer: the coordinator, its context at 600K tokens and full of the
+  record's shorthand, took four to six versions for one sentence of the skills
+  that a newcomer can follow; a separate writer that does not read the record
+  took over, as a headless session (`claude -p`), whose prompt cache lives an
+  hour
+when: 2026-10-05 to 2026-10-08
+matter: >-
+  The curator read the skill `fortress-repo` on a web page and commented on
+  passages that a newcomer cannot follow. The coordinator rewrote each passage
+  and put the new version on the page.
+wrong: >-
+  On 5 October two sentences at the top of the skill took the curator 45
+  minutes. To the first the coordinator wrote a paragraph and then five more
+  proposals, until the curator dictated the sentence instead. The second went
+  through four versions. The third missed again what the comment was about,
+  that `walk` is one of the commands of the shell, and the fourth still had to
+  be tightened an hour later. On 6 October one rule on reports took six
+  versions. On 7 October two drafts of a new part were refused, the second as
+  "spaghetti code".
+why: >-
+  By the curator's finding, two things about the coordinator's context. It was
+  too full: 609K to 691K tokens during the two sentences. And it was full of
+  the record. The coordinator used terms as known that only a reader of FACTS
+  and POSITIONS knows. Earlier models had written both files in a dense
+  shorthand, and whoever reads much of it writes like it. The curator and the
+  coordinator had agreed on a plain style, halfway to Simplified Technical
+  English (ASD-STE100), and the coordinator had to be told again and again to
+  keep to it. The coordinator agreed with both findings. No test told apart
+  which of them did the harm. A compaction alone did not cure it: the six
+  versions on 6 October came within two hours after one, with the context back
+  at some 600K by then.
+
+  The coordinator's first remedy had been a note to itself, to keep the
+  curator's sentence and add only a few words. The curator refused that: a
+  marked passage shows a problem area, and the fix is at the level of the
+  paragraph or the section, with the whole skill in mind.
+done: >-
+  From 7 October an Opus worker wrote, under a standing brief that holds for
+  all later tasks too (since 8 October in `coordinator/skill-writer-brief.md`).
+  It asks for the agreed style. A thing is described first, in sentences of at
+  most 25 words, and then come the steps, in sentences of at most 20. A term is
+  defined before it is used, and one word stands for one thing. FACTS,
+  POSITIONS and the notes are read for their content only. Before a sentence is
+  kept, the question is whether a newcomer understands it without the record. A
+  rewrite is never longer than what it replaces. A change in what a rule means
+  is reported with its alternatives, and not made. Each claim about the code is
+  checked against the code, also a reason that the coordinator gives. The
+  coordinator wrote the brief itself in this style, so that it would not pull
+  the writer the other way.
+
+  The work was divided. The writer edits the skill files and commits. The
+  coordinator writes the task, reads the difference, pushes, keeps the web page
+  in step and answers the curator.
+cost: >-
+  On 8 October the writer was woken for a comment on one word, and wrote 323K
+  tokens for it: 26K for the fix, and 297K to put its own context, the history
+  of the large first task, into the prompt cache once more. The cache of a
+  worker that was launched with the Agent tool lives five minutes, and more had
+  passed. Three ways were weighed: go on so, collect comments and wake the
+  writer once for several, or a fresh writer for each task. The curator asked
+  instead whether the writer could have the cache of the coordinator, which
+  lives an hour, since comments come faster than that. A subagent cannot. A
+  headless session, started with `claude -p` from the coordinator's shell, can.
+  The script `coordinator/tools/skill-writer.sh` starts one with the standing
+  brief and resumes it for each task. Its start wrote 19K tokens.
+
+  The curator asked whether the resuming had really been measured, and it had
+  not. So the coordinator resumed the writer six and a half minutes after its
+  first run: it read its whole context, 45K tokens, from the cache, and wrote
+  only 109 tokens anew. After more than an hour, or after a large task, a fresh
+  writer is started.
+worked: >-
+  The first task, new concepts at the top of the skill and all parts put in a
+  new order, was done in 21 minutes. The curator then gave the glossary another
+  form by hand, and commented on some ten passages more, mostly on what could
+  be left out. The writer found several wrong facts in what the coordinator had
+  told it, since it looked into the code. Among them were the reason for a
+  warning about one script, and which files a build compiles again.
+open: >-
+  The writer's session and its uncommitted edits lie only on the machine. When
+  the container was lost on 8 October, the fixes of one task went with it and
+  were made again for some 185K tokens. Whether the clean context or the
+  standing brief makes the better text was not tried apart.
+from:
+  matter: 6afcef58-1c28.2,8
+  wrong: >-
+    55fbbc30-e979.1 7527b438-9b41.1 dc158c5a-18dc.1,3 c761ee01-9297.1
+    ec436483-bf04.1,3 567e276b-26fc.1 a9b1ebda-06eb.1 ab07539f-662b.1
+    e5853c50-b828.1 99edf3c4-42b2.1
+  why: >-
+    dc158c5a-18dc.2 6afcef58-1c28.1,3,5,8 4724358e-6e77.4,5 b7397a30-8c6e.7,13
+    428473e8-2898.7 58d7b6e9-8979.1 d0c5e3bd-46f5.3
+  done: 6afcef58-1c28.4 b7397a30-8c6e.5,8,9,10,14,18 2bd54612-9689.3,4,5,15
+  cost: >-
+    492cc745-db72.5,6,7,8 917461a9-5a10.2 428824ae-bdd5.1,2 0c04b549-248c.2,3,4
+    8b17055f-ad9b.1,2,3 64863857-2428.1 33241a0f-d04f.1 51182be0-4a68.1
+  worked: >-
+    d1f5faf6-c0de.1,7 a444e8d3-420e.1 4afdd50b-f98c.1 cd0775bc-f673.1
+    492cc745-db72.4 2a5ad36c-f279.2 07ab7ecc-ab42.4,5
+  open: 4ccbe6cf-bead.7 67efcc1c-58a7.1 a7870723-2c99.1,2
+commits: >-
+  9b007218f7 the sentence that the curator dictated, 49cb0d208f the second
+  after four versions, 1de5eafaf4 to 2ce5db200c the six versions of the rule,
+  ca492993f7 the writer's first task, ea4d2f1bfb the script and the standing
+  brief, 9003c56965 the measured resume
+workers: ace4a8e9d58c97b64 the first writer, with the brief
+docs: coordinator/skill-writer-brief.md, coordinator/tools/skill-writer.sh
+phases: 38, 42
+kind: >-
+  context of the coordinator, who does what, text for workers, cost of waking a
+  worker

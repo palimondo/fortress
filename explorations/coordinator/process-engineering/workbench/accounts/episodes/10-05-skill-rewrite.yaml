@@ -1,0 +1,146 @@
+episode: >-
+  Skill rewrite: how the parts of fortress-repo were rewritten so that the
+  curator did not have to comment on them line by line; a catalogue of the
+  curator's earlier comments was refused as a brief for the writers, and seven
+  principles with their reasons, tried on one part first, were accepted
+when: 2026-10-05 to 2026-10-08
+matter: >-
+  `fortress-repo`, the skill that every worker loads, was to be clear to a
+  newcomer, short, and without the shorthand of the project's records. The
+  curator read it on a web page and commented passage by passage, and each
+  comment was answered with a change.
+wrong: >-
+  At the top file, `SKILL.md` with its 8K characters, this took the curator
+  some four hours and 35 comments. At that pace the other 133K characters, the
+  parts of `fortress-repo` and the skills of the coordinator and of the
+  container, would have taken 60 hours or more. The next batch waited for the
+  skills. So the curator asked what it was that these comments did, and that it
+  be applied to the rest without them.
+first_try: >-
+  On 6 October the coordinator listed eight questions that the comments had
+  asked of a sentence, each with the cases and the fixes that the curator had
+  accepted. An Opus writer applied the list to every part of `fortress-repo`.
+  With its file of sources the skill went from 148K to 138K bytes, and the
+  writer cut two rules that decide what a worker does when its brief is silent:
+  commit as the work goes, and do not run the gate unasked. The coordinator
+  took this for a breach of the brief, which forbade to change what a rule
+  does. But the same brief also said that the skill makes no statement on who
+  runs the gate or commits, and the list said that the worker's brief is the
+  one authority.
+
+  On 8 October a Sonnet worker was to extend the list. Its brief asked for the
+  kinds of comment with examples, dates and fixes, for further questions to
+  add, for the changes in the project's process that had come out of comments,
+  and only at the end for a profile of how the curator reads, as instructions
+  that a writer can apply to a whole skill. It brought 14 questions, 12 changes
+  of the process, which it called moves, and 34 instructions, 45K characters.
+  The curator read all of it and refused it as dangerous.
+why: >-
+  The coordinator named four faults of the catalogue, and the curator agreed.
+  It made rules of single cases: a word that had misled in one place became a
+  word never to be used. It recorded what the curator had said and not why. It
+  was itself written in labels, fragments, dates and references, and a writer
+  takes on the style of what it reads. And it mixed in history on which a
+  writer cannot act. The cause lay in the coordinator's brief. The purpose
+  stood there in one line, and the five tasks under it led away from it. To
+  find the few reasons behind many comments is also a matter of judgement, and
+  the coordinator had given it to Sonnet, the model that it uses for searches.
+  The coordinator held that the error lay in what the brief had asked, and not
+  in the model.
+method: >-
+  1. A new brief, for Fable, the largest model, began with the question: which
+  few principles, applied by a writer, give a text on which the curator would
+  not need to comment? `SKILL.md`, which the curator had accepted, was the
+  model. The evidence was the comments, the curator's messages, and the text
+  before and after each change. A principle earns its place only if its reason
+  explains several comments. The list of eight questions and the refused
+  catalogue were not to be read, and the brief named the faults of the second.
+  One page, with no dates and no history, in the style that it describes. The
+  comments that no principle explains were to be listed.
+
+  2. The result, after ten minutes, was seven principles, on one page
+  (`reviews/skills-writing-principles.md`). Each has its reason, a passage that
+  the curator had marked and the one accepted in its place, and where it is
+  easily misapplied. In short: define a term before it is used, and say the
+  rest in plain words; first the concepts, then the steps in the order in which
+  the work meets them; every sentence says what to do or a fact needed for it;
+  state a rule for exactly the cases where it holds; say what to do and not
+  what to avoid, one instruction to a sentence; state a fact once, and in no
+  more words than before; put knowledge in the part that is loaded when it is
+  needed. At the fourth stands the warning from the first try: a cut must not
+  take away the sentence that says what to do when the brief is silent.
+
+  3. The curator read the page and approved it. The part on running tests was
+  rewritten by it as a trial. Reading that, the curator found that it cannot be
+  followed without the parts on building and on writing tests. So these two
+  were rewritten next, and the curator read the three together. The rest waited
+  for that.
+
+  4. An outline said for each part what comes in, what moves where and what is
+  cut, and from which of six reports that waited to be worked in. Without it
+  the writer would have settled the structure part by part, and the curator
+  would have found it out while reading.
+
+  5. The rest was one workflow in the night to 9 October. Sixteen writers, two
+  at a time, had one file each, those that the curator had read among them, and
+  the whole skill to read. What belonged in another file they handed back as a
+  text with its place, and one step put all of it together in one commit. Three
+  fresh readers who had only the skill took different kinds of worker through
+  it, and one writer mended what they found. Last, Fable compared the three
+  parts on building and testing with the versions that the curator had
+  accepted. The curator had asked that an accepted version not be put back
+  whole where the new one was worse, but that the best of both be joined.
+worked: >-
+  The curator found the principles safe to apply everywhere, and found the tone
+  and style of the parts written by them good. What was still missing there was
+  not style but knowledge: the text could not be understood without a picture
+  of how a program runs, and no principle had asked for one. With such a
+  section at the top of `SKILL.md`, the curator accepted it and the three parts
+  on the evening of the 8th. Of the versions of the night, Fable left one of
+  the three parts as it was, and mended the other two in three places: a
+  sentence with three conditions in it, a pointer that led to nothing, and an
+  ambiguous "that folder". The workflow took two hours and some 3.8M tokens
+  written.
+
+  The skill did not become shorter. Without the file of sources it had 77K
+  bytes on 6 October, 108K before that night and 126K after it. Most of the
+  growth was knowledge that the reports and the fresh readers had found
+  missing, and 8K of it a new part on what the revival has changed in Fortress.
+open: >-
+  Of the sixteen files the curator had accepted four, `SKILL.md` and the three
+  parts, in the versions before that night. The new text of all sixteen went in
+  unread, by the curator's own word, since the batch waited. Whether the skill
+  makes workers better was to be seen in climb batch 11. The skills of the
+  coordinator and of the container were not rewritten yet.
+from:
+  matter: 6afcef58-1c28.2,6,8 4724358e-6e77.9,14
+  wrong: 417be005-7008.2,3,4,7 6e826e3e-5f8a.5 12578c57-3c21.7,8,13
+  first_try: >-
+    6e826e3e-5f8a.1,2,3,8 e023802f-126f.1,3,6 e8ee6970-cc30.11
+    1ebfb7fc-326b.1,2 12578c57-3c21.2,3,14
+  why: >-
+    b25999d6-fd6f.1 5a048e70-0b4d.2,3,4,5 12578c57-3c21.1 eb2907f7-8ea8.1,3,7
+  method: >-
+    eb2907f7-8ea8.4,5,6 124a93d4-d6ed.1 d4259339-6914.2,3 6299bbf5-0710.1
+    291b1375-3111.1,2 09971008-c0cc.1 c8d2a228-f8bd.3,4 9c6e8778-9336.1,3
+    7b518f0c-ef01.1,2,3,4,5 01958ba0-6862.3,4 f38bbd0b-02b2.1
+  worked: >-
+    ce278632-89d7.1,2 56a4da69-9eda.6,7 78a27b6e-2fc9.1 c30fa7e5-6aaa.1
+    f35b2233-8649.1 21f1f802-b5a0.1 2da16d92-92b8.1
+  open: f033fa0a-e960.4 8fbfef25-622d.4,5 01958ba0-6862.2 75599d9c-40f7.1
+commits: >-
+  45aa4b793d the list applied, 0e395505f3 the two defaults restored, 7160a4aa6
+  the principles, 8f307941e5 the trial, 24af7743b6 the sixteen files,
+  9a9c30d954 what the readers found, cae2a0ad54 Fable's comparison
+workers: >-
+  adc7cba08352a278c applied the list, a3af67eb0a3f77f76 the refused profile,
+  aa4872eff94668688 the principles, a4584c8728f8f866e the outline,
+  a79257767adefc5e9 one of the sixteen writers, a2d97212af47f260f put them
+  together, aac2bef3292c526dd mended, ad1fb2ca4f1545966 compared
+docs: >-
+  reviews/skills-review-lenses.md, reviews/skills-review-style.md,
+  reviews/skills-writing-principles.md, reviews/fortress-repo-outline.md
+phases: 38, 42
+kind: >-
+  a brief that catalogues cases, text for workers, reading that takes the
+  curator too long
