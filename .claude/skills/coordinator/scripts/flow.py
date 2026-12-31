@@ -1,40 +1,44 @@
 #!/usr/bin/env python3
-"""flow.py: the lens "flow", the joints of the chain from the curator through the coordinator to the workers and back, and the
-index that answers from it. No model reads anything. trace_flow.py asks it; its commands are workbench.py's: --origin, --agent,
---touched, --up and --down.
+"""flow.py: the index of what passed from hand to hand, from the curator over the coordinator to the workers and back, and of every
+passage that one of them wrote. It is a cache, as the conversation is: made from the raw transcripts and git alone, on this
+machine alone, never in the backup. trace_flow.py asks it; its commands are workbench.py's: --origin, --agent, --touched, --up
+and --down.
 
-  flow.py --build        everything anew, from every raw transcript, as after a change of this file: 8 to 17 minutes, so run it in
-                         the background. The index that stands answers until it ends
+  flow.py --build        everything anew, from all transcripts, as in a new container or after a change of this file: some minutes,
+                         so run it in the background. The index that stands answers until it ends
   flow.py --grow [held]  what the transcripts and git got since: about a second. Each question does this first. held: the caller
                          holds the backup's lock
-  flow.py --state        up to when it reaches, and how large it is
+  flow.py --state        up to when it reaches, and what fills it
 
-THE LENS. A line stands for one moment at which something passed from one hand to another. It lies in the file of the part in
-which the worker, or the first agent of its run, started, as in the lens "workers". The lines come in the order in which a pass
-met them, by time within a pass; none ever changes.
+THE TABLES, in workbench/.index/flow.db. Everything that repeats is a number: an agent, a path, a commit, a record of a transcript by
+its first twelve digits, a file's version by the same of its hash, a time in milliseconds.
 
-  {"id": "764af7ac-84b3", "agentId": "aaa2dacc2aafa7d42", "timestamp": "2026-10-08T22:03:38.120Z", "how": "wrote", "file": "explorations/…"}
+  agents    each worker, clone, run's agent, headless session and coordinator: its names, its model, the record that launched it, and
+            what the reading of its transcript has to know to go on
+  records   where a record of a transcript stands: agent, rec, ts, and the file with the place in it. Only those that something below
+            names
+  joints    a moment at which something passed on (JOINTS), in a record:
+              told       the agent was given its task, or a later message (who)
+              forwarded  the harness copied a message of the curator's to it, as it does since 22 December 2026
+              launched   it started an agent or a run (who), and saw its ID
+              got        a report or a result reached it, from who
+              sent       it wrote a message to who
+              returned   its last word: a report, a structured result, or the text that ended its turn
+              wrote      a file (path), by a tool or by the shell; named: a program inside the command names it and writes something
+              committed  a commit
+              published  a page or a file for the curator
+              read, loaded, given, searched      a file's text came to it, as in the lens "files": path, version, part (the lines, or the
+                         entries of the record). A file that no commit has is left out, unless another agent wrote it
+              fetched    a web page, or the words of a web search
+              started    it ran a command that can start a headless session. The session itself names nobody
+            more holds what is rare. "sure" there says how a link was inferred that no field records; without it, it is recorded
+  words     the full-text index of the passages that somebody wrote: messages, files, commands, briefs, reports. A passage ends at an
+            empty line. Its words stand without marks, breaks and capitals, so a sentence is found whatever quotes or stars it got on
+            its way. Each passage is there once: blocks has its number, and places all records in which it stands, and how (HOW)
+  commits, versions      the commits of all branches since August 2026, with the versions of each file
 
-  id         the record that did it, in the transcript of its agent
-  agentId    whose transcript that is, or sessionId of a headless session; without either, the coordinator's
-  how        told       it was given its task, or a later message: who and about say by whom, and in which record
-             forwarded  the harness copied a message of the curator's to it (about), as it does since 22 December 2026
-             launched   it started an agent or a run (who), of which it saw the ID; use is the call's own ID
-             got        a report or a result reached it, from who
-             sent       it wrote a message to who
-             returned   its last word: a report, a structured result, or the text that ended its turn
-             wrote      a file, by a tool or by the shell; named: a program inside the command names it and writes something
-             committed  a commit (all its forty digits)
-             published  a page or a file for the curator (file, url)
-             read, loaded, given, searched      a file's text came to it, as in the lens "files", which has the coordinator's
-             fetched    a web page, or the words of a web search (url)
-  files      of a search: the files of which it brought lines, each with its worktree, if another, and the lines; 40 at most
-  sure       how a link was inferred that no field of the transcript records; a line without it is recorded
-
-THE INDEX lies in workbench/.index/, on this machine alone, and can be made again. It holds the same joints, the commits of every
-branch since August 2026 with the versions of each file, and every passage of text that went through a transcript, each once,
-with all the records in which it stands and which way it went (HOW). A passage ends at an empty line. Its words are indexed
-without marks, breaks and capitals, so a sentence is found whatever quotes, line breaks or stars it got on its way.
+What tools printed is not in it: who read a sentence follows from the files that hold it and the lines that were read, and the
+nearest text that a writer had in hand is looked up in the writer's transcript. The texts themselves stay in the transcripts.
 """
 import collections
 import fcntl
@@ -46,6 +50,7 @@ import json
 import multiprocessing
 import os
 import re
+import shutil
 import sqlite3
 import subprocess
 import sys
@@ -62,43 +67,61 @@ from rows import short_id  # noqa: E402
 
 BACKUP = '/home/user/fortress-transcripts-blinded'
 SINCE = '2026-08-01'        # the revival began on 18 August
-# Which way a passage went. The first ones were written by somebody; the last ones came in.
-HOW = ('curator', 'said', 'wrote', 'old', 'sent', 'returned', 'ran', 'told', 'got', 'page', 'came', 'given')
-#      his message; a text; into a file or a program; what an edit replaced; a brief, a script or a message; a report; a command that wrote nothing;
-#      a brief as it arrived; a report or a message as it arrived; the comments of a page; a tool's result; by the harness
-TYPED, CAME = HOW[:7], HOW[7:]
+# Which way a passage went: his message; a text; into a file or a program; what an edit replaced; a brief, a script or a message; a report; a
+# command that carries a text, and of which the reader of the shell sees no file that it writes; and as it arrived: a brief, a report, the comments of a page.
+HOW = ('curator', 'said', 'wrote', 'old', 'sent', 'returned', 'ran', 'told', 'got', 'page')
+TYPED = HOW[:7]
+JOINTS = ('told', 'forwarded', 'launched', 'got', 'sent', 'returned', 'wrote', 'named', 'committed', 'published', 'read', 'loaded', 'given', 'searched', 'fetched', 'started')
 LOADS = ('read', 'loaded', 'given', 'searched')
 LAUNCH = ('Agent', 'Task', 'Workflow')
-GIVEN = '''file edited_text_file invoked_skills instructions nested_memory hook_additional_context compact_file_reference pdf_reference'''.split()
+TOKEN = re.compile(r'[^\W_]+')
 COMMIT = re.compile(r'^\s*\[[^\]\n]*?\b([0-9a-f]{7,40})\] (.*)', re.M)
 NUMBERS = re.compile(r'^ *\d+\t', re.M)      # the numbers that the Read tool and cat -n put before each line
 HEX = re.compile(r'(?<![\w-])[0-9a-f]{7,40}(?![\w-])')
 COMMITS = re.compile(r'\bgit\b[^\n;&|]*\s(?:commit|merge|cherry-pick|revert|am|rebase)\b')
+HEADLESS = re.compile(r'\bclaude\b[^\n]* (?:-p|--print)\b|skill-writer|annotate|new_talk|inventory|run[\w-]*\.(?:sh|py)')
+CARRIES = re.compile(r'<<|>|\btee\b|\s-c\b')
 WRITES = re.compile(r'''\bwrite(?:_text|_bytes|lines|FileSync)?\(|['"][wa]b?['"]|\bdump\(|\.save\(|to_csv|inplace''')
 SCHEMA = '''
-create table agents(n integer primary key, name text, folder text, kind text, run text, label text, phase text, model text, effort text, use text, parent int, launch text, part text,
-  start text, end text, state text, unique(folder, name));
+create table agents(n integer primary key, name text, folder text, kind text, run text, label text, phase text, model text, effort text, use text, parent int, launch int, start int, end int,
+  state text, unique(folder, name));
 create table files(n integer primary key, path text unique, agent int, read int);
-create table records(n integer primary key, agent int, rec text, ts text, file int, at int);
+create table records(n integer primary key, agent int, rec int, ts int, source int, at int);
 create index records_rec on records(rec);
 create index records_agent on records(agent, ts);
-create table blocks(n integer primary key, hash int unique);
+create table paths(n integer primary key, file text, tree text, unique(file, tree));
+create table joints(n integer primary key, record int, how int, path int, version int, part text, who text, hash int, more text);
+create index joints_record on joints(record);
+create index joints_path on joints(path) where path is not null;
+create index joints_who on joints(who) where who is not null;
+create index joints_hash on joints(hash) where hash is not null;
+create table blocks(hash integer primary key, n int);
 create table places(block int, record int, how int, primary key(block, record, how)) without rowid;
 create index places_his on places(record) where how = 0;
 create virtual table words using fts5(t, content='', columnsize=0, detail=full);
-create table joints(n integer primary key, agent int, rec text, ts text, how text, file text, who text, hash text, more text);
-create index joints_agent on joints(agent, ts);
-create index joints_file on joints(file) where file is not null;
-create index joints_who on joints(who) where who is not null;
-create index joints_hash on joints(hash) where hash is not null;
-create index joints_rec on joints(rec);
-create table commits(hash text primary key, ct int, at int, subject text) without rowid;
+create table commits(n integer primary key, hash text unique, ct int, at int, subject text);
 create index commits_at on commits(at);
-create table versions(file text, hash text, old text, new text);
-create index versions_file on versions(file);
+create table versions(path int, hash int, old int, new int);
+create index versions_path on versions(path);
 create index versions_hash on versions(hash);
 create table facts(name text primary key, value text);
 '''
+
+
+# ---- numbers in place of what repeats ----
+
+def number(digits):
+    """The first twelve digits of an ID or a hash as a number; None of nothing."""
+    return int(digits.replace('-', '')[:12], 16) if digits else None
+
+
+def rec_of(n):
+    n = '%012x' % n
+    return n[:8] + '-' + n[8:]
+
+
+def ms(ts):
+    return round(seconds(ts) * 1000)
 
 
 # ---- one transcript ----
@@ -112,50 +135,50 @@ def strings(x):
             yield from strings(y)
 
 
-def passages(text, least=12):
+def passages(text):
     """A text in passages, each up to an empty line. An escaped line break inside a program counts as one."""
-    for x in re.split(r'\n[ \t]*\n', text.replace('\\n', '\n')):
-        x = x.strip()
-        if len(x) > least:
-            yield x
+    return (x for x in re.split(r'\n[ \t]*\n', text.replace('\\n', '\n')) if x.strip())
 
 
-def hash_of(passage):
-    return int.from_bytes(hashlib.blake2b(passage.encode('utf-8', 'replace'), digest_size=8).digest(), 'big', signed=True)
+def plain(passage):
+    """The words of a passage alone, as they are indexed."""
+    return ' '.join(TOKEN.findall(passage.lower()))
+
+
+def hash_of(words):
+    return int.from_bytes(hashlib.blake2b(words.encode('utf-8', 'replace'), digest_size=8).digest(), 'big', signed=True)
 
 
 class Reader:
-    """Reads the records of one agent in their order. read(record) gives the texts of it, as (how, text), and the joints that
-    are complete with it. state holds what has to be known of the records before; it goes to disk and back as JSON."""
+    """Reads the records of one agent in their order. read(record, place) gives the texts of it that somebody wrote, as (how, text),
+    and the joints that are complete with it. A joint belongs to the record that did it, which can stand further up: it has its id,
+    its time and its place. state holds what has to be known of the records before; it goes to disk and back as JSON."""
 
     def __init__(self, kind, use=None, state=None, history=None):
         self.kind, self.use, self.history = kind, use, history
         self.state = state or dict(calls={}, begun=False)
 
-    def read(self, r):
-        kind, self.texts, self.joints = r['type'], [], []
-        self.id, self.ts = short_id(r['uuid']), r['timestamp']
-        if kind == 'assistant' and isinstance(r.get('message'), dict) and r['message'].get('model') != '<synthetic>':
+    def read(self, r, place=None):
+        self.texts, self.joints = [], []
+        self.own = dict(id=short_id(r['uuid']), ts=r['timestamp'], at=place)
+        if r['type'] == 'assistant' and isinstance(r.get('message'), dict) and r['message'].get('model') != '<synthetic>':
             self.answer(r)
-        elif kind == 'user':
+        elif r['type'] == 'user':
             self.user(r)
-        elif kind == 'attachment':
+        elif r['type'] == 'attachment':
             a = r['attachment']
             if a.get('type') == 'queued_command':
-                self.message(a, text_of(a.get('prompt')), a.get('timestamp') or self.ts)
-            elif a.get('type') in GIVEN:
-                text = '\n\n'.join(text_of(x.get('content')) for x in r.get('rendered') or [] if isinstance(x, dict)) or '\n\n'.join(strings(a.get('content') or a.get('files') or ''))
-                self.text('given', text)
-                if a.get('filename') and a['type'] != 'compact_file_reference':
-                    self.joint('given', **self.place(a['filename']))
+                self.message(a, text_of(a.get('prompt')))
+            elif a.get('filename') and a.get('type') != 'compact_file_reference':
+                self.joint('given', **self.place(a['filename']))
         return self.texts, self.joints
 
     def text(self, how, text):
         if text and text.strip():
             self.texts.append((how, text))
 
-    def joint(self, how, id=None, ts=None, **more):
-        self.joints.append(dict(id=id or self.id, timestamp=ts or self.ts, how=how, **{x: y for x, y in more.items() if y not in (None, '', [])}))
+    def joint(self, how, own=None, **more):
+        self.joints.append(dict(own or self.own, how=how, **{x: y for x, y in more.items() if y not in (None, '', [])}))
 
     def place(self, path):
         """A file by its path in the repository, and its worktree if that is another one."""
@@ -169,25 +192,26 @@ class Reader:
             if b.get('type') == 'text':
                 self.text('said', b['text'])
                 if m.get('stop_reason') in lenses.ENDS and b['text'].strip():
-                    self.joint('returned', chars=len(b['text']))
+                    self.joint('returned')
             elif b.get('type') == 'tool_use':
                 name, i = (b.get('name') or '?').split('__')[-1], b.get('input') or {}
                 if b.get('id') == self.use:     # a clone's transcript opens with the call that launched it
                     self.begin(i.get('prompt') or '')
                     continue
-                call = dict(id=self.id, ts=self.ts, tool=name, input=i)
+                call = dict(self.own, tool=name, input=i)
                 if (r.get('cwd') or '').rstrip('/') + '/' != touched.ROOT and r.get('cwd'):
                     call['here'] = r['cwd'].rstrip('/') + '/'
-                how = 'sent' if name in LAUNCH + ('SendMessage',) else 'returned' if name in lenses.REPORTS else 'wrote' if name in ('Write', 'NotebookEdit', 'Artifact') else 'ran'
+                how = 'sent' if name in LAUNCH + ('SendMessage',) else 'returned' if name in lenses.REPORTS else 'wrote' if name in ('Write', 'NotebookEdit', 'Artifact') else None
                 if name == 'Edit':
                     self.text('wrote', i.get('new_string'))
                     self.text('old', i.get('old_string'))
                 elif name == 'Bash':
                     call['does'] = self.does(call)
-                    how = 'wrote' if call['does'] else 'ran'
-                    self.text(how, i.get('command'))
-                    self.text('ran', i.get('description'))
-                else:
+                    if HEADLESS.search(i.get('command') or ''):
+                        self.joint('started')
+                    if call['does'] or CARRIES.search(re.sub(r'\d?>+\s*(/dev/null|&\d)', '', i.get('command') or '')):        # a search or a test run carries no text on
+                        self.text('wrote' if call['does'] else 'ran', i.get('command'))
+                elif how:
                     self.text(how, '\n\n'.join(strings(i)))
                 if name in ('Write', 'Edit'):
                     call['input'] = dict(file_path=i.get('file_path'))
@@ -214,7 +238,7 @@ class Reader:
     def begin(self, text, who=None):
         self.state['begun'] = True
         self.text('told', text)
-        self.joint('told', chars=len(text), who=who)
+        self.joint('told', who=who)
 
     def user(self, r):
         content = r['message'].get('content')
@@ -225,73 +249,68 @@ class Reader:
         if not text.strip():
             return
         if origin(r) in ('human', 'peer', 'task-notification'):
-            self.message(r, text, self.ts)
+            self.message(r, text)
         elif self.kind != 'coordinator' and not self.state['begun'] and not r.get('isMeta'):
             self.begin(text)
-        else:
-            self.text('given', text)
 
-    def message(self, r, text, ts):
+    def message(self, r, text):
         """A message that somebody sent: the curator, another agent, or the harness with what a run gave back."""
         whose = 'task-notification' if text.startswith('<task-notification') else origin(r)
         if r.get('forwardedIntent'):        # the harness lays the curator's last messages before a new worker's task
-            self.text('given', text)
-            return self.joint('forwarded', ts=ts, about=[short_id(r['forwardedIntent'].get('lineage') or '')])
-        if whose == 'human' and self.kind == 'coordinator':
-            return self.text('curator', text)
-        if whose == 'peer':
-            who = r['origin'].get('from') or (re.search(r'<agent-message from="([^"]+)"', text) or [None, None])[1]
+            self.joint('forwarded', about=short_id(r['forwardedIntent'].get('lineage') or ''))
+        elif whose == 'human' and self.kind == 'coordinator':
+            self.text('curator', text)
+        elif whose == 'peer':
             self.text('got', text)
-            return self.joint('got' if self.kind == 'coordinator' or r['origin'].get('handback') else 'told', ts=ts, who=who, chars=len(text))
-        if whose == 'task-notification':
+            self.joint('got' if self.kind == 'coordinator' or r['origin'].get('handback') else 'told', who=r['origin'].get('from') or (re.search(r'<agent-message from="([^"]+)"', text) or [None, None])[1])
+        elif whose == 'task-notification':
             use, task = (re.search(r'<%s>([^<]+)<' % x, text) for x in ('tool-use-id', 'task-id'))
             if '<result>' in text or use and '<status>completed' in text:
                 self.text('got', text)
-                self.joint('got', ts=ts, use=use and use.group(1), task=task and task.group(1), chars=len(text))
-            return
-        self.text('told', text)
-        self.joint('told', ts=ts, chars=len(text))
+                self.joint('got', use=use and use.group(1), task=task and task.group(1))
+        else:
+            self.text('told', text)
+            self.joint('told')
 
     def result(self, b, r):
         """What a call gave back, and with it what the call did."""
         call, text, more = self.state['calls'].pop(b.get('tool_use_id'), None), text_of(b.get('content')), r.get('toolUseResult')
-        plain = NUMBERS.sub('', text)
         more = more if isinstance(more, dict) else {}
         tool = call['tool'] if call else ''
-        self.text('page' if tool == 'ArtifactComments' else 'got' if tool in LAUNCH and more.get('status') == 'completed' else 'came', plain)
+        self.text('page', text) if tool == 'ArtifactComments' else self.text('got', text) if tool in LAUNCH and more.get('status') == 'completed' else None
         if not call:
             return
-        own = dict(id=call['id'], ts=call['ts'])
+        own = {x: call[x] for x in ('id', 'ts', 'at')}
         for x in call.get('does') or ():
             if x['how'] != 'committed':
-                self.joint(**own, **x)
+                self.joint(own=own, **x)
             else:       # the hash that git printed; else the pass looks for a commit of that moment
                 hashes = dict(COMMIT.findall(text))
                 for h, title in hashes.items():
-                    self.joint(**own, how='committed', commit=h, title=title)
+                    self.joint('committed', own, commit=h, title=title)
                 if not hashes and not b.get('is_error'):
-                    self.joint(**own, how='committed', until=self.ts, command=call['input'].get('command'), printed=sorted(set(HEX.findall(text)))[:40])
+                    self.joint('committed', own, until=self.own['ts'], command=call['input'].get('command'), printed=sorted(set(HEX.findall(text)))[:40])
         if b.get('is_error'):
             return
         if tool in LAUNCH:
             who, state = more.get('runId') or more.get('agentId'), more.get('status')
             if who:
-                self.joint('launched', **own, who=who, use=b.get('tool_use_id'), task=more.get('taskId') if more.get('runId') else None)
+                self.joint('launched', own, who=who, use=b.get('tool_use_id'), task=more.get('taskId') if more.get('runId') else None)
                 if state == 'completed':
-                    self.joint('got', who=who, chars=len(text))
+                    self.joint('got', who=who)
         elif tool == 'SendMessage':
-            self.joint('sent', **own, who=call['input'].get('to'), chars=len(str(call['input'].get('message') or '')))
+            self.joint('sent', own, who=call['input'].get('to'))
         elif tool in lenses.REPORTS:
-            self.joint('returned', **own, chars=len(json.dumps(call['input'], ensure_ascii=False)))
+            self.joint('returned', own)
         elif tool in ('Write', 'Edit', 'NotebookEdit'):
-            self.joint('wrote', **own, **self.place(call['input'].get('file_path') or call['input'].get('notebook_path') or ''))
+            self.joint('wrote', own, **self.place(call['input'].get('file_path') or call['input'].get('notebook_path') or ''))
         elif tool in ('Artifact', 'SendUserFile'):
             url = re.search(r'https://claude\.ai/\S*?artifact/[\w-]+', text)
             path = call['input'].get('file_path') or next((x for x in strings(call['input']) if x.startswith('/')), None)
             if path:
-                self.joint('published', **own, **self.place(path), url=url and url.group(0))
+                self.joint('published', own, **self.place(path), url=url and url.group(0))
         elif tool in ('WebFetch', 'WebSearch'):
-            self.joint('fetched', **own, url=call['input'].get('url') or call['input'].get('query'))
+            self.joint('fetched', own, url=call['input'].get('url') or call['input'].get('query'))
         else:
             self.loads(call, b, text, more)
 
@@ -305,11 +324,9 @@ class Reader:
         except (ValueError, IndexError, KeyError, RecursionError):      # a command that the reader of the shell cannot take apart
             found = []
         for x in found:
-            x.pop('words', None)
-            x.pop('id')
-            if len(x.get('part') or '') > 80:
-                x['part'] = x['part'][:80].rpartition(' ')[0] + ' …'
-            self.joint(id=call['id'], ts=call['ts'], **x)
+            part = re.sub(r'\b(\d+)-\1\b', r'\1', ' '.join(x.get('entries') or x.get('entries_cut') or ()) or x.get('part') or '')
+            self.joint(x['how'], {y: call[y] for y in ('id', 'ts', 'at')}, file=x['file'], tree=x.get('tree') if x.get('tree') != 'fortress' else None, version=x.get('version'),
+                       part=part if len(part) <= 80 else part[:80].rpartition(' ')[0] + ' …')
 
 
 def lines_from(path, at):
@@ -323,15 +340,16 @@ def lines_from(path, at):
             at += len(line)
 
 
-def digest(job, history, seen_texts=None):
-    """What the files of one agent say from the given places on: its records with their passages, its joints, its new state."""
-    agent, todo, seen = job['agent'], job['files'], job['seen']
+def digest(job, history, sent=None):
+    """What the files of one agent say from the given places on: its records with their passages, its joints, its new state. sent: the
+    passages whose words went out already, which are not sent again."""
+    agent, seen = job['agent'], job['seen']
     reader, records, joints = Reader(agent['kind'], agent['use'], agent['state'], history), [], []
     reached = {}
-    for n, path, start in todo:
-        reached[n] = start
+    for path, start in job['files']:
+        reached[path] = start
         for at, line in lines_from(path, start):
-            reached[n] = at + len(line)
+            reached[path] = at + len(line)
             try:
                 r = json.loads(line)
             except ValueError:
@@ -341,21 +359,23 @@ def digest(job, history, seen_texts=None):
             if agent['kind'] == 'coordinator' and (r.get('isSidechain') or conversation.is_headless(r)):
                 continue
             seen.add(r['uuid'][:13])
-            texts, found = reader.read(r)
+            texts, found = reader.read(r, [path, at])
+            now = ms(r['timestamp'])
             if not (r.get('attachment') or {}).get('forwardedIntent'):      # these keep the time at which the curator wrote them
-                agent['start'], agent['end'] = min(agent['start'] or r['timestamp'], r['timestamp']), max(agent['end'] or '', r['timestamp'])
+                agent['start'], agent['end'] = min(agent['start'] or now, now), max(agent['end'] or 0, now)
             if r['type'] == 'assistant' and (r.get('message') or {}).get('model') not in (None, '<synthetic>'):
                 agent['model'], agent['effort'] = r['message']['model'], r.get('effort')
             places = {}
             for how, text in texts:
-                for x in passages(text, 0 if how == 'curator' else 12):
-                    h = hash_of(x)
-                    fresh = seen_texts is None or h not in seen_texts
-                    if seen_texts is not None:
-                        seen_texts.add(h)
-                    places.setdefault((h, HOW.index(how)), x if fresh else None)
+                for words in map(plain, passages(text)):
+                    if len(words) > 12 or how == 'curator' and words:
+                        h = hash_of(words)
+                        fresh = sent is None or h not in sent
+                        if sent is not None:
+                            sent.add(h)
+                        places.setdefault((h, HOW.index(how)), words if fresh else None)
             if places:
-                records.append((short_id(r['uuid']), r['timestamp'], n, at, [(h, how, x) for (h, how), x in places.items()]))
+                records.append((dict(reader.own), [(h, how, words) for (h, how), words in places.items()]))
             joints += found
     agent['state'] = reader.state
     return agent, reached, records, joints
@@ -374,7 +394,7 @@ class Index:
         self.base = base or BACKUP + '/workbench'
         self.projects = projects or os.path.dirname(os.path.abspath(self.base)) + '/projects'
         self.folder, self.first, self.known = self.base + '/.index', first, None
-        self.db = None
+        self.db, self.loose, self.numbers, self.last = None, [], {}, None        # last: the number of the last passage
 
     @property
     def path(self):
@@ -382,7 +402,7 @@ class Index:
 
     def open(self):
         if not os.path.exists(self.path):
-            raise SystemExit('workbench.py: there is no index yet. Make it, 8 to 17 minutes in the background: python3 %s/flow.py --build' % HERE)
+            raise SystemExit('workbench.py: there is no index of the chain yet. Make it, some minutes in the background: python3 %s/flow.py --build' % HERE)
         self.db = sqlite3.connect(self.path, timeout=30)
         self.db.execute('pragma mmap_size=2000000000')
         return self
@@ -398,31 +418,14 @@ class Index:
             return self.one('select value from facts where name = ?', name)
         self.db.execute('insert or replace into facts values (?, ?)', (name, value))
 
-    @property
-    def maker(self):
-        return 'flow.py@' + lenses.by_script().partition('@')[2]
+    def number_of(self, file, tree=None):
+        """The number of a path."""
+        key = file, tree or ''
+        if key not in self.numbers:
+            self.numbers[key] = self.one('select n from paths where file = ? and tree = ?', *key) or self.db.execute('insert into paths(file, tree) values (?,?)', key).lastrowid
+        return self.numbers[key]
 
     # ---- the transcripts ----
-
-    def roots(self):
-        return [x for x in (self.projects, self.folder + '/first/projects') if os.path.isdir(x)]
-
-    def unpack_first(self):
-        """The transcripts of the first container lie on a branch: a copy of its files, since places in them are looked up."""
-        there = self.folder + '/first'
-        if self.first and not os.path.isdir(there) and lenses.git('rev-parse', '--verify', '-q', self.first).returncode == 0:
-            os.makedirs(there + '.tmp')
-            tar = subprocess.Popen(['git', '-C', lenses.HERE + '/' + lenses.git('rev-parse', '--show-cdup').stdout.decode().strip(), 'archive', self.first, 'projects'], stdout=subprocess.PIPE)
-            subprocess.run(['tar', '-x', '-C', there + '.tmp'], stdin=tar.stdout, check=True)
-            os.rename(there + '.tmp', there)
-
-    def found(self):
-        """All agents and sessions with their files: (folder, name) to the files."""
-        out = {}
-        for root in self.roots():
-            for one, files in lenses.worker_files(root).items():
-                out.setdefault(one, []).extend(files)
-        return out
 
     def described(self, one, files):
         """What is known of an agent before its transcript is read."""
@@ -435,79 +438,106 @@ class Index:
     # ---- everything anew ----
 
     def build(self, processes=4):
-        """Index everything, beside the index that stands, and put it in its place at the end; then write the lens anew."""
-        began = time.time()
+        """Index everything, beside the index that stands, and put it in its place at the end. The transcripts of the first container
+        lie on a branch: they are unpacked for the time of the build, and later read from git."""
+        began, new, away = time.time(), self.path + '.new', self.folder + '/first'
+        shutil.rmtree(away, ignore_errors=True)
         os.makedirs(self.folder, exist_ok=True)
-        self.unpack_first()
-        new, self.known = self.path + '.new', {}
         for x in (new, new + '-wal', new + '-shm'):
             if os.path.exists(x):
                 os.remove(x)
-        self.db = sqlite3.connect(new)
+        if self.first and lenses.git('rev-parse', '--verify', '-q', self.first).returncode == 0:
+            os.makedirs(away)
+            top = lenses.git('rev-parse', '--show-toplevel').stdout.decode().strip()
+            tar = subprocess.Popen(['git', '-C', top, 'archive', self.first, 'projects'], stdout=subprocess.PIPE)
+            subprocess.run(['tar', '-x', '-C', away], stdin=tar.stdout, check=True)
+        self.db, self.known, self.numbers = sqlite3.connect(new), {}, {}
         self.db.executescript('pragma journal_mode=off; pragma synchronous=off; pragma cache_size=-1000000;' + SCHEMA)
-        jobs = []
-        for one, files in self.found().items():
-            jobs.append((sum(map(os.path.getsize, files)), dict(agent=self.described(one, files), files=[(p, p, 0) for p in files], seen=set())))
+        everyone, jobs, words = {}, [], 0
+        for root in (self.projects, away + '/projects'):
+            for one, files in lenses.worker_files(root).items() if os.path.isdir(root) else ():
+                everyone.setdefault(one, []).extend(files)
+        for one, files in everyone.items():
+            jobs.append((sum(map(os.path.getsize, files)), dict(agent=self.described(one, files), files=[(p, 0) for p in files], seen=set())))
         jobs = [j for _, j in sorted(jobs, key=lambda x: -x[0])]
-        texts = 0
         with multiprocessing.Pool(processes, _begin) as pool:
             for n, out in enumerate(pool.imap_unordered(_digest, jobs, chunksize=1), 1):
-                texts += self.store(*out)
+                words += self.store(*out)
                 if n % 2000 == 0:
-                    print('%d of %d transcripts, %.1f GB of new text, %d s' % (n, len(jobs), texts / 1e9, time.time() - began), file=sys.stderr, flush=True)
+                    print('%d of %d transcripts, %d s' % (n, len(jobs), time.time() - began), file=sys.stderr, flush=True)
+        self.db.executemany('insert into blocks values (?,?)', sorted(self.known.items()))
         self.known = None
-        self.settle()
+        self.settle(0)
+        if os.path.isdir(away):
+            self.db.execute('update files set path = ? || substr(path, ?) where path like ?', ('git:%s:' % self.first, len(away) + 2, away + '/%'))
+            shutil.rmtree(away)
+        self.db.execute('delete from paths where n not in (select path from versions union select path from joints where path is not null)')
         self.db.execute("insert into words(words) values('optimize')")
         self.db.execute('analyze')
-        self.fact('built', iso(began))
-        self.fact('exported', '0')
+        self.fact('built', '%s, %d s, %d characters of words' % (iso(began), time.time() - began, words))
         self.db.commit()
+        self.db.execute('vacuum')
         self.db.close()
         for x in ('-wal', '-shm'):
             if os.path.exists(self.path + x):
                 os.remove(self.path + x)
         os.replace(new, self.path)
-        self.open()
-        self.db.execute('pragma journal_mode=wal')
-        with lenses.Lock(self.base):
-            for p in glob.glob(self.base + '/flow/*.jsonl'):
-                os.remove(p)
-            self.export()
+        self.open().db.execute('pragma journal_mode=wal')
         return time.time() - began
 
     def store(self, agent, reached, records, joints):
-        """Put what one agent's transcript said into the index. Gives the characters of the text that was new."""
+        """Put what one agent's transcript said into the index. Gives the characters of the words that were new."""
         db, much = self.db, 0
         state = json.dumps(agent['state'], ensure_ascii=False)
         n = self.one('select n from agents where folder = ? and name = ?', agent['folder'], agent['name'])
+        names = ('model', 'effort', 'start', 'end')
         if n is None:
-            n = db.execute('insert into agents(name, folder, kind, run, label, phase, model, effort, use, start, end, state) values (?,?,?,?,?,?,?,?,?,?,?,?)',
-                           [agent[x] for x in ('name', 'folder', 'kind', 'run', 'label', 'phase', 'model', 'effort', 'use', 'start', 'end')] + [state]).lastrowid
+            more = ('name', 'folder', 'kind', 'run', 'label', 'phase', 'use')
+            n = db.execute('insert into agents(%s, state) values (%s)' % (', '.join(names + more), ', '.join('?' * 12)), [agent[x] for x in names + more] + [state]).lastrowid
         else:
-            db.execute('update agents set model = ?, effort = ?, start = ?, end = ?, state = ? where n = ?', [agent[x] for x in ('model', 'effort', 'start', 'end')] + [state, n])
-        files = {}
+            db.execute('update agents set model = ?, effort = ?, start = ?, end = ?, state = ? where n = ?', [agent[x] for x in names] + [state, n])
         for path, read in reached.items():
             db.execute('insert into files(path, agent, read) values (?,?,?) on conflict(path) do update set read = excluded.read', (path, n, read))
-            files[path] = self.one('select n from files where path = ?', path)
-        twice = set()
-        if agent['kind'] == 'coordinator' and records:      # after a /clear, a session's transcript takes in what stands in another
-            twice = {rec for rec, *_ in records if self.one("select 1 from records r join agents a on a.n = r.agent where r.rec = ? and a.kind = 'coordinator' and a.n != ?", rec, n)}
-        fresh, places = [], []
-        for rec, ts, path, at, texts in records:
-            r = None if rec in twice else db.execute('insert into records(agent, rec, ts, file, at) values (?,?,?,?,?)', (n, rec, ts, files[path], at)).lastrowid
-            for h, how, text in texts:
+        files, here = {}, {}
+
+        def record(own):
+            """The number of a record; None if another transcript of the coordinator's has it, as after a /clear."""
+            rec = number(own['id'])
+            if rec not in here:
+                there = self.rows('select r.n, r.agent, a.kind from records r join agents a on a.n = r.agent where rec = ?', rec)
+                here[rec] = next((r for r, a, _ in there if a == n), None)
+                if here[rec] is None and not (agent['kind'] == 'coordinator' and any(kind == 'coordinator' for *_, kind in there)):
+                    path, at = own['at']
+                    if path not in files:
+                        files[path] = self.one('select n from files where path = ?', path)
+                    here[rec] = db.execute('insert into records(agent, rec, ts, source, at) values (?,?,?,?,?)', (n, rec, ms(own['ts']), files[path], at)).lastrowid
+            return here[rec]
+        fresh, places, rows = [], [], []
+        for own, texts in records:
+            r = record(own)
+            for h, how, words in texts:
                 b = self.known.get(h) if self.known is not None else self.one('select n from blocks where hash = ?', h)
                 if b is None:
-                    b = db.execute('insert into blocks(hash) values (?)', (h,)).lastrowid
+                    if self.last is None:
+                        self.last = self.one('select max(n) from blocks') or 0
+                    b = self.last = self.last + 1
                     if self.known is not None:
                         self.known[h] = b
-                    fresh.append((b, text or ''))
-                    much += len(text or '')
+                    else:
+                        db.execute('insert into blocks values (?,?)', (h, b))
+                    fresh.append((b, words or ''))
+                    much += len(words or '')
                 places += [(b, r, how)] if r else []
         db.executemany('insert into words(rowid, t) values (?,?)', fresh)
         db.executemany('insert or ignore into places values (?,?,?)', places)
-        db.executemany('insert into joints(agent, rec, ts, how, file, who, hash, more) values (?,?,?,?,?,?,?,?)', [
-            (n, x.pop('id'), x.pop('timestamp'), x.pop('how'), x.pop('file', None), x.pop('who', None), x.pop('commit', None), json.dumps(x, ensure_ascii=False) if x else None) for x in joints if x['id'] not in twice])
+        for x in joints:
+            r = record(x)
+            if r and (x['how'] == 'committed' or x['how'] == 'got' and not x.get('who')):
+                self.loose.append((r, ms(x['ts']), x))
+            elif r:
+                more = {y: z for y, z in x.items() if y not in ('id', 'ts', 'at', 'how', 'file', 'tree', 'version', 'part', 'who')}
+                rows.append((r, JOINTS.index(x['how']), self.number_of(x['file'], x.get('tree')) if x.get('file') else None, number(x.get('version')), x.get('part'), x.get('who'), json.dumps(more, ensure_ascii=False) if more else None))
+        db.executemany('insert into joints(record, how, path, version, part, who, more) values (?,?,?,?,?,?,?)', rows)
         return much
 
     # ---- what came since ----
@@ -520,32 +550,27 @@ class Index:
                 held or fcntl.flock(lock, fcntl.LOCK_EX | (0 if wait else fcntl.LOCK_NB))
             except OSError:
                 raise Busy
-            read = {path: (n, much) for n, path, much in self.rows('select agent, path, read from files')}
+            read = dict(self.rows('select path, read from files'))
             news = collections.defaultdict(list)
             for folder, _, names in os.walk(self.projects):
                 for name in names:
                     if name.endswith('.jsonl') and name != 'journal.jsonl':
                         p = folder + '/' + name
-                        if os.path.getsize(p) != read.get(p, (0, -1))[1]:
+                        if os.path.getsize(p) != read.get(p, -1):
                             news[self.owner(p)].append(p)
             news.pop(None, None)
-            newest = self.one('select max(end) from agents')
-            history = functools.lru_cache(None)(lambda: lenses.History(newest and iso(seconds(newest) - 3 * 86400)))
-            some = 0
+            newest, last = self.one('select max(end) from agents'), self.one('select max(n) from joints') or 0
+            history = functools.lru_cache(None)(lambda: lenses.History(newest and iso(newest / 1000 - 3 * 86400)))
+            some, names = 0, ('n', 'name', 'folder', 'kind', 'run', 'label', 'phase', 'use', 'model', 'effort', 'start', 'end', 'state')
             for one, files in news.items():
-                row = self.db.execute('select n, name, folder, kind, run, label, phase, use, model, effort, start, end, state from agents where folder = ? and name = ?', one).fetchone()
-                if row:
-                    agent = dict(zip(('name', 'folder', 'kind', 'run', 'label', 'phase', 'use', 'model', 'effort', 'start', 'end', 'state'), row[1:]))
-                    agent['state'] = json.loads(agent['state'])
-                else:
-                    agent = self.described(one, files)
-                todo = [(p, p, read[p][1] if p in read and os.path.getsize(p) > read[p][1] else 0) for p in sorted(files, key=lambda p: ('.until-' not in p, p))]
+                row = self.db.execute('select %s from agents where folder = ? and name = ?' % ', '.join(names), one).fetchone()
+                agent = dict(zip(names, row), state=json.loads(row[-1])) if row else self.described(one, files)
+                todo = [(p, read[p] if p in read and os.path.getsize(p) > read[p] else 0) for p in sorted(files, key=lambda p: ('.until-' not in p, p))]
                 out = digest(dict(agent=agent, files=todo, seen=Known(self, row and row[0])), history)
                 self.store(*out)
                 some += bool(out[2] or out[3])
-            self.settle()
+            self.settle(last)
             self.db.commit()
-            self.export()
             return some
 
     def owner(self, path):
@@ -558,66 +583,63 @@ class Index:
 
     # ---- the ends of the joints ----
 
-    def settle(self):
-        """Close what one transcript alone cannot tell: the commits by their whole hash, who launched an agent, whose report came."""
+    def settle(self, last):
+        """Close what one transcript alone cannot tell, for the joints after this number: the commits by their whole hash, who
+        launched an agent, whose report came, and which scratch files passed from one hand to another."""
         self.read_commits()
-        db = self.db
-        plain = lambda text: ' '.join(re.findall(r'\w+', text))
-        for n, h, more, ts, agent, rec in self.rows("select n, hash, more, ts, agent, rec from joints where how = 'committed' and (hash is null or length(hash) < 40)"):
-            more, sure = json.loads(more or '{}'), None
-            title, command, until, printed = (more.pop(x, None) for x in ('title', 'command', 'until', 'printed'))
-            if h:
-                those = self.rows('select hash, at, subject from commits where hash >= ? and hash < ?', h, h + 'g')
-                if not those:       # amended or rebased since: no branch holds it, only one with its title
-                    those, sure = self.rows('select hash, at, subject from commits where at between ? and ? and subject = ? limit 1', int(seconds(ts)) - 1, int(seconds(ts)) + 86400, title), 'by its title, it was rewritten since'
-            else:
-                near, said = self.rows('select hash, at, subject from commits where at between ? and ?', int(seconds(ts)) - 1, int(seconds(until)) + 1), plain(command or '')
-                those = [x for x in near if any(x[0].startswith(y) for y in printed or ())][:1]
-                if not those:
-                    those, sure = [x for x in near if plain(x[2])[:50] in said][:1], 'by time and title'
-                if not those and len({x[1:] for x in near}) == 1:
-                    those, sure = near[:1], 'by time'
-            db.execute('delete from joints where n = ?', (n,))      # what nobody can name goes: a commit of another repository, or one that is lost
-            copies = [x for x in self.rows('select hash, at, subject from commits where at = ?', those[0][1]) if x[2] == those[0][2] and x != those[0]] if those else []
-            for x, how in [(y, sure) for y in those[:1]] + [(y, 'a copy of it on another branch, by time and title') for y in copies]:
-                db.execute("insert into joints(agent, rec, ts, how, hash, more) values (?,?,?,'committed',?,?)", (agent, rec, ts, x[0], json.dumps(dict(more, **(dict(sure=how) if how else {}))) if more or how else None))
+        db, common, add = self.db, lambda text: ' '.join(re.findall(r'\w+', text)), []
         launched, by_task, by_who = {}, {}, collections.defaultdict(list)
-        for rec, agent, ts, who, more in self.rows("select rec, agent, ts, who, more from joints where how = 'launched' order by ts"):
+        for r, agent, ts, who, more in self.rows('select r.n, r.agent, r.ts, who, more from joints j join records r on r.n = j.record where how = ? order by r.ts', JOINTS.index('launched')):
             more = json.loads(more or '{}')
-            launched[more.get('use')] = by_task[more.get('task')] = (rec, agent, who)
-            by_who[who].append((ts, rec, agent))
-        last = int(self.fact('exported') or 0)
-        for n, more in self.rows("select n, more from joints where how = 'got' and who is null and n > ?", last):
-            more = json.loads(more or '{}')
-            there = launched.get(more.pop('use', None) or '?') or by_task.get(more.get('task') or '?')
-            if there:
-                db.execute('update joints set who = ?, more = ? where n = ?', (there[2], json.dumps(more), n))
+            launched[more.get('use')] = by_task[more.get('task')] = (r, agent, who)
+            by_who[who].append((ts, r, agent))
+        for r, ts, x in self.loose:
+            if x['how'] == 'got':
+                there = launched.get(x.get('use') or '?') or by_task.get(x.get('task') or '?')
+                if there:       # else a command in the background ended, and no agent
+                    add.append((r, x['how'], there[2], None, None))
+                continue
+            h, sure, at = x.get('commit'), None, ts // 1000
+            if h:
+                those = self.rows('select n, at, subject from commits where hash >= ? and hash < ?', h, h + 'g')
+                if not those:       # amended or rebased since: no branch holds it, only one with its title
+                    those, sure = self.rows('select n, at, subject from commits where at between ? and ? and subject = ? limit 1', at - 1, at + 86400, x.get('title')), 'by its title, it was rewritten since'
             else:
-                db.execute('delete from joints where n = ?', (n,))      # a command in the background ended, no agent
-        parts = lenses.chronology(self.base)
-        names, name_of = {p.name for p in parts}, dict(self.rows('select n, name from agents'))
-        for n, name, folder, kind, run, use, start, part, launch in self.rows('select n, name, folder, kind, run, use, start, part, launch from agents where part is null or launch is null and folder = ?', ''):
-            if not launch and not folder:
-                own = [launched[use][:2]] if use in launched else self.running(use, start) or ([(rec, agent) for ts, rec, agent in by_who.get(run or name) or () if ts <= (start or '9')][-1:] or [x[1:] for x in by_who.get(run or name) or ()][:1])
-                if own:
-                    db.execute('update agents set launch = ?, parent = ? where n = ?', (*own[0], n))
-                    who = name_of[own[0][1]] if self.one('select kind from agents where n = ?', own[0][1]) != 'coordinator' else None
-                    first = db.execute("select n, more from joints where agent = ? and how = 'told' order by n limit 1", (n,)).fetchone()
-                    if first and first[0] > last:
-                        db.execute('update joints set who = ?, more = ? where n = ?', (who, json.dumps(dict(json.loads(first[1] or '{}'), about=[own[0][0]])), first[0]))
-            if part not in names and parts:
-                if kind == 'coordinator':
-                    continue
-                at = run and self.one('select min(start) from agents where run = ?', run) or start or ''
-                db.execute('update agents set part = ? where n = ?', (max([p for p in parts if p.start <= at] or parts[:1], key=lambda p: p.start).name, n))
+                near, said = self.rows('select n, at, subject, hash from commits where at between ? and ?', at - 1, int(seconds(x['until'])) + 1), common(x.get('command') or '')
+                those = [y for y in near if any(y[3].startswith(z) for z in x.get('printed') or ())][:1]
+                if not those:
+                    those, sure = [y for y in near if common(y[2])[:50] in said][:1], 'by time and title'
+                if not those and len({y[1:3] for y in near}) == 1:
+                    those, sure = near[:1], 'by time'
+            for y in those[:1]:     # what nobody can name is left out: a commit of another repository, or one that is lost
+                copies = [z for z, title in self.rows('select n, subject from commits where at = ?', y[1]) if title == y[2] and z != y[0]]
+                add += [(r, x['how'], None, y[0], sure)] + [(r, x['how'], None, z, 'a copy of it on another branch, by time and title') for z in copies]
+        self.loose = []
+        db.executemany('insert into joints(record, how, who, hash, more) values (?,?,?,?,?)', [(r, JOINTS.index(how), who, h, json.dumps(dict(sure=sure)) if sure else None) for r, how, who, h, sure in add])
+        for n, name, run, use, start in self.rows("select n, name, run, use, start from agents where launch is null and folder = ''"):
+            own = launched[use][:2] if use in launched else self.running(use, start)
+            those = by_who.get(run or name) or ()
+            own = own or ([x[1:] for x in those if x[0] <= (start or 0)][-1:] or [x[1:] for x in those][:1] or [None])[0]
+            if own:
+                db.execute('update agents set launch = ?, parent = ? where n = ?', (*own, n))
+        # A file that no commit has passes something on only if another agent wrote it. So the reads of one's own logs go.
+        loads, writes = (','.join(str(JOINTS.index(x)) for x in y) for y in (LOADS, ('wrote', 'named', 'published')))
+        tree = set(lenses.git('ls-tree', '-r', '-z', '--name-only', '--full-tree', 'main').stdout.decode('utf-8', 'replace').split('\0'))
+        for path, file in self.rows('select distinct p.n, file from joints j join paths p on p.n = j.path where j.n > ? and how in (%s)' % loads, last):
+            if file not in tree and not self.one('select 1 from versions v join paths p on p.n = v.path where p.file = ? and p.tree = ? limit 1', file, ''):
+                writers = {a for a, in self.rows('select distinct r.agent from joints j join records r on r.n = j.record where path = ? and how in (%s)' % writes, path)}
+                for a, in self.rows('select distinct r.agent from joints j join records r on r.n = j.record where path = ? and j.n > ? and how in (%s)' % loads, path, last):
+                    if not writers - {a}:
+                        db.execute('delete from joints where path = ? and n > ? and how in (%s) and record in (select n from records where agent = ?)' % loads, (path, last, a))
 
     def running(self, use, start):
         """The call that launched an agent, while it still runs: its result, which names the agent, comes at the end."""
-        if use and start and seconds(self.one('select max(end) from agents')) - seconds(start) < 2 * 86400:
+        if use and start and self.one('select max(end) from agents') - start < 2 * 86400000:
             for n, state in self.rows('select n, state from agents where instr(state, ?)', '"%s"' % use):
                 call = json.loads(state)['calls'].get(use)
                 if call:
-                    return [(call['id'], n)]
+                    r = self.one('select n from records where rec = ? and agent = ?', number(call['id']), n)
+                    return (r, n) if r else None
 
     def read_commits(self):
         """The commits of all branches but those of the transcripts, with the versions of the files that each one changed."""
@@ -627,63 +649,22 @@ class Index:
         fresh = [x for x in tips if x not in set(before)]
         if not fresh:
             return
-        said = subprocess.run(['git', '-C', lenses.HERE, 'log', '--stdin', '--ignore-missing', '--raw', '--no-abbrev', '--no-renames', '--since=' + SINCE, '--format=@%H %ct %at %s'],
+        said = subprocess.run(['git', '-C', lenses.HERE, 'log', '--stdin', '--ignore-missing', '--raw', '--abbrev=12', '--no-renames', '--since=' + SINCE, '--format=@%H %ct %at %s'],
                               input='\n'.join(fresh + ['^' + x for x in before]).encode(), capture_output=True).stdout.decode('utf-8', 'replace')
-        commit = None
-        commits, versions = [], []
+        commit, versions = None, []
         for line in said.split('\n'):
             if line[:1] == '@':
-                commit, ct, at, subject = (line[1:].split(' ', 3) + [''])[:4]
-                commits.append((commit, int(ct), int(at), subject))
-            elif line[:1] == ':':
+                h, ct, at, subject = (line[1:].split(' ', 3) + [''])[:4]
+                commit = None if self.one('select 1 from commits where hash = ?', h) else self.db.execute('insert into commits(hash, ct, at, subject) values (?,?,?,?)', (h, int(ct), int(at), subject)).lastrowid
+            elif line[:1] == ':' and commit:
                 about, path = line.split('\t', 1)
-                versions.append((path, commit, *about.split()[2:4]))
-        have = {x for x, *_ in commits if self.one('select 1 from commits where hash = ?', x)}
-        self.db.executemany('insert or ignore into commits values (?,?,?,?)', commits)
-        self.db.executemany('insert into versions values (?,?,?,?)', (x for x in versions if x[1] not in have))
+                versions.append((self.number_of(path), commit, *map(number, about.split()[2:4])))
+        self.db.executemany('insert into versions values (?,?,?,?)', versions)
         self.fact('tips', ' '.join(tips))
 
-    # ---- the lens ----
-
-    def export(self):
-        """Append to the lens the joints that it does not have yet."""
-        last, new = int(self.fact('exported') or 0), self.one('select max(n) from joints') or 0
-        parts = {p.name: p for p in lenses.chronology(self.base)}
-        for path in glob.glob(self.base + '/flow/*.jsonl'):       # a part of a /clear moves into the session's transcript some hours later
-            name = os.path.basename(path)[:-6]
-            twin = next((p for p in parts.values() if p.part == name.partition('.')[2]), None)
-            if name not in parts and twin:
-                there = lenses.lens_file(self.base, 'flow', twin.name)
-                lenses.write_lens(self.base, 'flow', twin, (lenses.lines(there)[1:] if os.path.exists(there) else []) + lenses.lines(path)[1:], self.maker, on=())
-                os.remove(path)
-        out = collections.defaultdict(list)
-        for n, name, folder, kind, run, label, part, rec, ts, how, file, who, commit, more in self.rows(
-                'select j.n, a.name, a.folder, a.kind, a.run, a.label, a.part, rec, ts, how, file, who, hash, more from joints j join agents a on a.n = j.agent where j.n > ? order by ts, j.n', last):
-            if kind == 'coordinator':
-                if how in LOADS or how == 'returned':
-                    continue        # the lens "files" and the conversation have them
-                part = max([p for p in parts.values() if p.start <= ts and p.of == name] or [p for p in parts.values() if p.start <= ts], key=lambda p: p.start, default=None)
-                part = part and part.name
-            if part not in parts:
-                continue
-            line = dict(id=rec, **({} if kind == 'coordinator' else dict(agentId=name) if not folder else dict(sessionId=name, folder=folder)), timestamp=ts, how=how)
-            line.update({x: y for x, y in dict(file=file, who=who, commit=commit).items() if y}, **json.loads(more or '{}'))
-            if how == 'searched':       # one search can bring lines of many files: one line for it
-                before, one = out[part][-1] if out[part] else {}, [x for x in (line.get('tree'), file, line.get('part')) if x]
-                if before.get('how') == how and before['id'] == rec:
-                    before['files'] += [one] if len(before['files']) < 40 else []
-                    continue
-                line = dict(line, files=[one])
-                for x in ('file', 'tree', 'version', 'part', 'cut'):
-                    line.pop(x, None)
-            out[part].append(line)
-        for part, found in out.items():
-            path = lenses.lens_file(self.base, 'flow', part)
-            if not os.path.exists(path):
-                lenses.write_lens(self.base, 'flow', parts[part], [], self.maker, on=())
-            conversation.append(path, conversation.encoded(found, lenses.SPACED), parts[part].start, parts[part].end)
-        self.fact('exported', str(new))
-        self.db.commit()
+    def fill(self):
+        """What fills the index: (table or index, MB), the largest first."""
+        return self.rows('select name, round(sum(pgsize) / 1048576.0, 1) from dbstat group by name having sum(pgsize) > 1000000 order by 2 desc')
 
 
 class Known:
@@ -693,7 +674,7 @@ class Known:
         self.index, self.agent, self.here = index, agent, set()
 
     def __contains__(self, rec):
-        return rec in self.here or self.agent is not None and self.index.one('select 1 from records where rec = ? and agent = ?', rec, self.agent) is not None
+        return rec in self.here or self.agent is not None and self.index.one('select 1 from records where rec = ? and agent = ?', number(rec), self.agent) is not None
 
     def add(self, rec):
         self.here.add(rec)
@@ -708,7 +689,7 @@ def is_ours(files):
     return False
 
 
-_history, _seen = None, set()
+_history, _sent = None, set()
 
 
 def _begin():
@@ -718,9 +699,7 @@ def _begin():
 
 
 def _digest(job):
-    if job['agent']['kind'] != 'coordinator' and len(_seen) > 3000000:
-        _seen.clear()
-    return digest(job, _history, _seen)
+    return digest(job, _history, _sent)
 
 
 def main(command='', *more):
@@ -734,10 +713,8 @@ def main(command='', *more):
     elif command != '--state':
         return print(__doc__)
     index = index if index.db else index.open()
-    size = lambda x: sum(os.path.getsize(os.path.join(d, f)) for d, _, names in os.walk(x) for f in names)
-    print('the newest record: %s; %d agents, %d records, %d passages, %d joints, %d commits; the index %d MB, the first container\'s copy %d MB, the lens %d MB' % (
-        index.one('select max(end) from agents'), *(index.one('select count(*) from ' + x) for x in ('agents', 'records', 'blocks', 'joints', 'commits')), os.path.getsize(index.path) >> 20,
-        size(index.folder + '/first') >> 20, size(index.base + '/flow') >> 20))
+    print('the newest record: %s; %s; %d MB: %s' % (iso(index.one('select max(end) from agents') / 1000), ', '.join('%d %s' % (index.one('select count(*) from ' + x), x) for x in ('agents', 'records', 'blocks', 'joints', 'commits')),
+                                                 os.path.getsize(index.path) >> 20, ', '.join('%s %s' % x for x in index.fill()[:8])))
 
 
 if __name__ == '__main__':

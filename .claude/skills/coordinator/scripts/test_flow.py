@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""test_flow.py: the tests of the lens "flow" and of the questions that go along the chain (flow.py, trace_flow.py), on invented
+"""test_flow.py: the tests of the index of what passed from hand to hand, and of the questions that go along the chain (flow.py, trace_flow.py), on invented
 transcripts and a small repository in a temporary folder.
 
   python3 test_flow.py           the tests, some seconds
@@ -120,6 +120,10 @@ def world(repo):
         {'type': 'user', 'uuid': uid(101), 'timestamp': at(1, 10), 'message': {'role': 'user', 'content': 'Write a rule for workers.\n\nSay which text wins.'}},
         answer(102, at(2), use('w1', 'Read', file_path='/home/user/fortress/explorations/old.md')),
         result(103, at(2, 5), 'w1', '     1\tThe brief is the only authority, whatever the skill says.', dict(file=dict(startLine=1, numLines=1, totalLines=1)), by=102),
+        answer(112, at(3), use('w6', 'Bash', command='make > tmp/build.log; cp x tmp/draft.txt', description='Build it')),
+        result(113, at(3, 5), 'w6', '', by=112),
+        answer(114, at(4), use('w7', 'Read', file_path='/home/user/fortress/tmp/build.log')),
+        result(115, at(4, 5), 'w7', '     1\tAll is built.', dict(file=dict(startLine=1, numLines=1, totalLines=1)), by=114),
         answer(104, at(6), use('w2', 'Write', file_path='/home/user/fortress/explorations/rule.md', content='# Rules\n\n' + RULE + '\n')),
         result(105, at(6, 5), 'w2', 'File created', by=104),
         answer(110, at(6, 10), use('w5', 'Write', file_path='/home/user/fortress/explorations/batch-1.md', content=LISTED + '\n')),
@@ -131,6 +135,8 @@ def world(repo):
         READER: (dict(agentType='general-purpose', description='Word the rule anew', toolUseId='c2', model='opus'), [
             {'type': 'attachment', 'uuid': uid(200), 'timestamp': at(20), 'attachment': {'type': 'queued_command', 'prompt': 'Go.', 'origin': {'kind': 'unclassified'}, 'timestamp': at(20), 'forwardedIntent': {'lineage': uid(6)}}},
             {'type': 'user', 'uuid': uid(201), 'timestamp': at(21, 5), 'message': {'role': 'user', 'content': 'The rule in explorations/rule.md is unclear. Word it anew.'}},
+            answer(208, at(21, 30), use('r9', 'Read', file_path='/home/user/fortress/tmp/draft.txt')),
+            result(209, at(21, 35), 'r9', '     1\tA draft.', dict(file=dict(startLine=1, numLines=1, totalLines=1)), by=208),
             answer(202, at(22), use('r1', 'Bash', command='cat explorations/rule.md', description='Read the rule')),
             result(203, at(22, 5), 'r1', '# Rules\n\n**Where the brief** and the `skill` differ,\nthe brief holds.', by=202),
             answer(204, at(26), use('r2', 'Bash', command="python3 - <<'EOF'\np='explorations/rule.md'\ns=open(p).read()\nopen(p,'w').write(s.replace('x', '%s'))\nEOF\ngit commit -q -m 'The rule in other words' -- explorations/rule.md && git log -1 --format=%%h" % NEWER, description='Word it anew')),
@@ -175,14 +181,16 @@ def lay(root, main, agents, run, headless, until='9'):
     conversation.main(root + '/workbench/conversation', home + CLOUD + '.jsonl')
 
 
-def lens(root):
-    return sorted(json.dumps(r, sort_keys=True) for p in glob.glob(root + '/workbench/flow/*.jsonl') for r in lenses.lines(p)[1:])
+def joints(index):
+    """What the index says of each joint, without its own numbers."""
+    return [dict(agent=a, id=flow.rec_of(rec), ts=ts, how=flow.JOINTS[how], file=file, tree=tree, version=version, part=part, who=who, commit=h, **json.loads(more or '{}')) for a, rec, ts, how, file, tree, version, part, who, h, more in index.rows(
+        'select a.name, rec, ts, how, file, tree, version, part, who, c.hash, more from joints j join records r on r.n = record join agents a on a.n = agent left join paths p on p.n = path left join commits c on c.n = j.hash')]
 
 
 def indexed(index):
-    """What the index says, without its own numbers."""
-    return sorted(map(repr, index.rows('select a.name, rec, ts, how, file, who, hash, more from joints join agents a on a.n = agent'))), sorted(index.rows(
-        'select a.name, r.rec, r.ts, p.how, b.hash from places p join records r on r.n = p.record join blocks b on b.n = p.block join agents a on a.n = r.agent')), sorted(index.rows('select name, kind, launch, part, start, end from agents'))
+    return sorted(map(repr, joints(index))), sorted(index.rows(
+        'select a.name, r.rec, r.ts, p.how, b.hash from places p join records r on r.n = p.record join blocks b on b.n = p.block join agents a on a.n = r.agent')), sorted(index.rows(
+        'select a.name, a.kind, r.rec, a.start, a.end from agents a left join records r on r.n = a.launch'))
 
 
 def main():
@@ -196,20 +204,19 @@ def main():
         lay(root + '/a', *told)
         index = flow.Index(root + '/a/workbench', first=None)
         index.build(2)
-        found = [json.loads(x) for x in lens(root + '/a')]
-        kinds = lambda name, how: [r for r in found if r.get('agentId') == name and r['how'] == how]
-        check('a lens says what it is in its first line', {x: y for x, y in lenses.lines(glob.glob(root + '/a/workbench/flow/*.jsonl')[0])[0].items() if x in ('lens', 'of', 'part', 'on')},
-              dict(lens='flow', of=CLOUD, part='start', on={}))
-        check('a worker\'s task names the record that launched it', kinds(WORKER, 'told')[0]['about'], [rec(2)])
-        check('a message of the curator\'s that the harness copied to a worker is no task', ([r['about'] for r in kinds(READER, 'forwarded')], kinds(READER, 'told')[0]['about']), ([[rec(6)]], [rec(7)]))
-        check('a file that a worker read stands with its place', (kinds(READER, 'read')[0]['file'], kinds(READER, 'read')[0]['id']), ('explorations/rule.md', rec(202)))
+        found = joints(index)
+        kinds = lambda name, how: [r for r in found if r['agent'] == name and r['how'] == how]
+        launch = lambda name: flow.rec_of(index.one('select rec from records r join agents a on a.launch = r.n where a.name = ?', name))
+        check('a worker, a run and a clone name the record that launched them', [launch(x) for x in (WORKER, READER, RUNG, CLONE)], [rec(2), rec(7), rec(9), rec(15)])
+        check('a message of the curator\'s that the harness copied to a worker is no task', ([r['about'] for r in kinds(READER, 'forwarded')], [r['id'] for r in kinds(READER, 'told')]), ([rec(6)], [rec(201), rec(207)]))
+        check('a file that a worker read stands with its place', (kinds(READER, 'read')[-1]['file'], kinds(READER, 'read')[-1]['id']), ('explorations/rule.md', rec(202)))
         check('a commit that git printed nothing about is found by its time and title', [(r['commit'], r.get('sure')) for r in kinds(WORKER, 'committed')], [(first, 'by time and title')])
-        check('a commit whose hash came back is recorded', [(r['commit'], r.get('sure')) for r in kinds(READER, 'committed') + [r for r in found if r['how'] == 'committed' and 'agentId' not in r]], [(second, None), (third, None)])
-        check('a file that a program names is told apart', [r['how'] for r in found if r['id'] == rec(204) and r.get('file')], ['named'])
+        check('a commit whose hash came back is recorded', [(r['commit'], r.get('sure')) for r in kinds(READER, 'committed') + kinds(CLOUD, 'committed')], [(second, None), (third, None)])
+        check('a file that a program names is told apart', [r['how'] for r in found if r['id'] == rec(204) and r['file']], ['named'])
         check('a report reaches the coordinator, a run\'s result too, and the end of a shell command is none', sorted((r['id'], r['who']) for r in found if r['how'] == 'got'), sorted([(rec(4), WORKER), (rec(8), READER), (rec(11), 'wf_1')]))
-        check('a clone\'s task is told, not typed by it', [r['how'] for r in found if r.get('agentId') == CLONE], ['told', 'returned'])
-        check('the lens leaves the coordinator\'s own reading to "files"', [r for r in found if r['how'] in flow.LOADS and 'agentId' not in r], [])
-        check('every line has an ID', all(re.fullmatch(lenses.ID, r['id']) for r in found))
+        check('a clone\'s task is told, not typed by it', [r['how'] for r in found if r['agent'] == CLONE], ['told', 'returned'])
+        check('a log that only its reader wrote is left out, and a scratch file of another agent\'s is not', [r['file'] for r in found if r['how'] == 'read' and 'tmp/' in r['file']], ['tmp/draft.txt'])
+        check('no text that a tool printed is indexed', index.one("select count(*) from words where words match '\"whatever the skill says\"'"), 0)
 
         ask = lambda command, what: '\n'.join(trace_flow.ask(command, what, root + '/a/workbench', grow=False))
         said_of = ask('origin', RULE)
@@ -234,6 +241,7 @@ def main():
         check('a commit: its maker, and who read that version', 'by ' + WORKER in ask('touched', first[:10]) and '1 agents: ' + READER in ask('touched', first[:10]))
         check('a headless session is tied to the call that ran, and that is inferred', rec(13) in ask('up', HEADLESS) and 'inferred by time' in ask('up', HEADLESS))
         check('one step down from the curator\'s message', rec(2) in ask('down', rec(1)) and rec(7) not in ask('down', rec(1)))
+        check('who read a sentence follows from the version and the lines that came', READER + ' worker' in ask('down', RULE) and RUNG in ask('down', NEWER) and RUNG not in ask('down', RULE))
         check('one step down from a launch', WORKER in ask('down', rec(2)))
 
         whole = indexed(index)
@@ -245,13 +253,9 @@ def main():
             else:
                 grown.grow()
         check('grown minute by minute, the index says the same as at once', indexed(grown), whole)
-        check('... and so does the lens', lens(root + '/b'), [json.dumps(x, sort_keys=True) for x in sorted(found, key=lambda x: json.dumps(x, sort_keys=True))])
-        before = {p: os.path.getsize(p) for p in glob.glob(root + '/b/workbench/flow/*')}
-        check('a pass without news writes nothing', (grown.grow(), {p: os.path.getsize(p) for p in before}), (0, before))
-        os.rename('%s/b/workbench/flow/%s.start.jsonl' % (root, CLOUD), '%s/b/workbench/flow/%s.start.jsonl' % (root, CLOUD.replace('1', '2')))
-        grown.export()
-        check('the lines of a part that moved to another session go with it', (lens(root + '/b') == lens(root + '/a'), len(os.listdir(root + '/b/workbench/flow'))), (True, 1))
-        path, place = trace_flow.Trace(grown).place_of(rec(204)[:8])
+        check('a pass without news finds none', grown.grow(), 0)
+        t = trace_flow.Trace(grown)
+        path, place = t.place_of(t.record(rec(204)[:8]))
         with open(path) as f:
             f.seek(place)
             check('a worker\'s record is found in its raw transcript', json.loads(f.readline())['uuid'], uid(204))
@@ -265,7 +269,7 @@ def main():
                 f.writelines(those)
         grown.grow()
         check('a transcript that the backup cut in pieces gives nothing twice', indexed(grown)[:2], whole[:2])
-        check('... and its texts are found in the pieces', trace_flow.Trace(grown).texts(grown.record(rec(5)) if hasattr(grown, 'record') else trace_flow.Trace(grown).record(rec(5))[0]), 'The rule is written.')
+        check('... and its texts are found in the pieces', trace_flow.Trace(grown).texts(t.record(rec(5))), 'The rule is written.')
         with lenses.Lock(root + '/b/workbench'):
             check('while the backup works, a question is answered from what is there', 'The backup is at work' in '\n'.join(trace_flow.ask('origin', RULE, root + '/b/workbench')))
     finally:

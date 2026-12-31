@@ -52,7 +52,7 @@ post-mortem or one question. It joins the conversation and the lenses, and store
   workbench.py --raw 16e74bff --next 2       the raw record of an ID, a worker's too, and the two after it, in --limit characters
                                              (20000)
 
-  Along the chain from the curator over the coordinator to the workers and back, by the lens "flow" (flow.py, trace_flow.py).
+  Along the chain from the curator over the coordinator to the workers and back, by an index (flow.py, trace_flow.py).
   "inferred" marks a link that rests on equal words or on the time; any other is recorded. --all leaves nothing out:
   workbench.py --origin 'the brief holds, and it says so where it does'       who first typed a sentence, on whose order, out of
                                              which words, and each later place that took it over, changed or dropped it.
@@ -886,10 +886,11 @@ def raw_record(one, more, limit):
             found = [('%s, the first session' % lenses.FIRST, x) for x in lenses.first_lines()[n:n + more + 1]] if n is not None else []
         if found:
             break
-    if not found:       # a worker's: the index of the lens flow knows where it stands
+    if not found:       # a worker's: the index of the chain knows where it stands
         import flow
         import trace_flow
-        there = trace_flow.Trace(flow.Index().open()).place_of(one.partition('.')[0]) if os.path.exists(flow.Index().path) else None
+        t = trace_flow.Trace(flow.Index().open()) if os.path.exists(flow.Index().path) else None
+        there = t and t.record(one.partition('.')[0]) and t.place_of(t.record(one.partition('.')[0]))
         if there:
             with open(there[0], 'rb') as f:
                 f.seek(there[1])
