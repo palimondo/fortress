@@ -1,0 +1,106 @@
+episode: >-
+  `ant compileAll` deleted all Fortress caches at each build, and test runs
+  began with an empty one; the mended build keeps them unless a hash over the
+  compiler's own files differs
+when: 2026-10-08 to 2026-10-10
+matter: >-
+  The curator read the part of the worker's skill on testing and asked in
+  comments on the page what each sentence means in the build. It told workers
+  to run `ant compileAll` before each suite, and not why. The coordinator
+  offered a clearer sentence. The curator asked why the build system does not
+  do this by itself, and wanted the tool mended in place of the text.
+wrong: >-
+  Three habits of the tools cost time. Each `ant compileAll` deleted the whole
+  cache of compiled Fortress code, also when nothing had changed, and took 20
+  seconds, 19 of them in the Scala compiler. The library then had to be
+  compiled anew, some 100 seconds, before a compiled program ran. The test
+  suites did the opposite and built nothing, so after an edit they tested the
+  classes from before it without a word. And `harness-one.sh`, the script by
+  which workers run single tests, emptied its cache at each call.
+
+  In batches 8 to 10, 120 test runs began with an empty cache. Together they
+  lasted 248 minutes. 98 of them were calls of `harness-one.sh`, 50 minutes in
+  all, and of these some 21 to 39 went into filling the cache.
+why: >-
+  The team that wrote Fortress deleted the caches on purpose: its build file
+  says that nobody can be sure that code compiled earlier is still valid when
+  the compiler has changed. That was right. In those days Fortress judged a
+  cache entry only by the date of its source, and never by the compiler that
+  had made it. The build had no way to see whether the compiler had changed,
+  and so took it for changed each time.
+method: >-
+  1. First the size was taken from the transcripts of the last three batches,
+  as the curator had suggested, since another run needed the machine for
+  itself. They gave the number of runs and their length, and showed that the
+  first test of a run took 15 to 29 seconds where a later one took 0.4. They
+  did not show whether this went on filling the cache or on starting the JVM.
+  One measurement did, with the same files twice: 17.6 seconds with an empty
+  cache and 2.9 with a full one. So filling the cache took some 14.5 seconds.
+
+  2. The brief for the engineer had eight items in a fixed order and asked for
+  a rule that is never wrong, rather than a fine one that might be. What turns
+  out unsafe or not worth it was to be reported with the evidence, and not
+  built.
+
+  3. The rule that was built compared content and not dates. After each build a
+  hash was made of everything that runs: the compiled classes, the jars, the
+  scripts, the configuration, the version of Java. The cache carried the hash
+  of the build that had filled it. If both were equal the cache stayed, and
+  otherwise it was deleted. A second hash over the sources let the Scala
+  compiler be skipped when none of its input had changed.
+
+  4. The test targets built first. `harness-one.sh` kept its cache between
+  calls, as long as the same hash and one over the library's sources were
+  unchanged.
+
+  5. Each change was shown by the case for which it was made, before and after.
+  One of them: with an edit of a Java file that must make a test fail, the test
+  still passed under the old target, which ran the old class, and failed under
+  the new one. At the end both suites ran after a clean build and again after
+  an edit without one, with the test counts of batch 10.
+not_taken: >-
+  To start the suites themselves from a cache that an earlier run had filled,
+  which would halve them (`testFast` 8 minutes 42 to 4 minutes 35). When a
+  program that uses a library component was compiled, Fortress in those days
+  did not compile that component again, even if its source was newer. A suite
+  on an old cache would then test an edit of the library against the old
+  library, without a warning. The safe form, a cache filled with the library
+  alone just before the suite, would save under a tenth of the suite's time.
+worked: >-
+  `ant compileAll` with nothing changed took 4 seconds and kept the caches.
+  After an edit of Java or Scala the caches still went. An entry of FACTS was
+  found wrong on the way: it had blamed the first compile after a build for the
+  loss of the compiled library, and the build itself had deleted it.
+
+  What it brought the batches was not known. On 10 October, after batches 11 to
+  13, an Opus worker assessed what the changes of 8 October had achieved, and
+  for the builds it found no measurement of time to go by. The only rough sign,
+  the length of a `harness-one.sh` call, had hardly moved: 34 seconds on
+  average in batches 8 to 10 and 31 in batches 11 to 13.
+open: >-
+  A trap was left. After an edit of the compiler, the suites build first and so
+  empty the caches, the compiled library included. A compiled program that is
+  started next then fails in a way that looks like a fault of the code. A cold
+  reader of the skill found this the same evening, and it was written into the
+  skill. Whether the build should compile the library again by itself, two
+  minutes each time, was left for later.
+from:
+  matter: 5c4d8a86-2612.1 0ad9e3e1-aac8.1,5 db7e650c-df3a.3,4,6
+  wrong: f87972b4-db70.5,6 b5e03654-3031.2,3
+  why: f87972b4-db70.5 4653f0ff-e59a.2
+  method: >-
+    57670685-fff7.1 b5e03654-3031.3,5 43f01f16-51e9.3 f87972b4-db70.7,8,9
+    f7d948c5-7b22.6
+  not_taken: 88419e6f-1bc4.1 f7d948c5-7b22.12
+  worked: f7d948c5-7b22.1,2,3,4,5,10 918f3931-408f.1
+  open: 5855ba7b-9496.3,9
+commits: >-
+  2c0fa1291e the count, 4e0f344216 the build and the scripts, 2fdcb2d142 the
+  report, 66d01a80fc the judgement two days later
+workers: a994ab7b779358b74 the engineer
+docs: >-
+  coordinator/process-engineering/build-efficiency.md,
+  coordinator/process-engineering/harness-cache-cost.md,
+  coordinator/process-engineering/measures-judgement.md
+phases: 43
+kind: tests and gate, waste of tokens or time

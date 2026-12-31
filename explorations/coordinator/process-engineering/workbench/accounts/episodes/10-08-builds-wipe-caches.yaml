@@ -1,106 +1,151 @@
 episode: >-
-  `ant compileAll` deleted all Fortress caches at each build, and test runs
-  began with an empty one; the mended build keeps them unless a hash over the
-  compiler's own files differs
+  `ant compileAll` deleted all caches of compiled Fortress code at each build,
+  and test runs began with empty ones; since then the caches stay while a hash
+  of the compiler is unchanged, and the suites build first
 when: 2026-10-08 to 2026-10-10
 matter: >-
-  The curator read the part of the worker's skill on testing and asked in
-  comments on the page what each sentence means in the build. It told workers
-  to run `ant compileAll` before each suite, and not why. The coordinator
-  offered a clearer sentence. The curator asked why the build system does not
-  do this by itself, and wanted the tool mended in place of the text.
-wrong: >-
-  Three habits of the tools cost time. Each `ant compileAll` deleted the whole
-  cache of compiled Fortress code, also when nothing had changed, and took 20
-  seconds, 19 of them in the Scala compiler. The library then had to be
-  compiled anew, some 100 seconds, before a compiled program ran. The test
-  suites did the opposite and built nothing, so after an edit they tested the
-  classes from before it without a word. And `harness-one.sh`, the script by
-  which workers run single tests, emptied its cache at each call.
+  Fortress keeps what it has parsed, analysed and compiled in a folder of
+  caches. The compiler and the interpreter themselves are Java and Scala, and
+  `ant compileAll` builds them.
 
-  In batches 8 to 10, 120 test runs began with an empty cache. Together they
-  lasted 248 minutes. 98 of them were calls of `harness-one.sh`, 50 minutes in
-  all, and of these some 21 to 39 went into filling the cache.
-why: >-
-  The team that wrote Fortress deleted the caches on purpose: its build file
-  says that nobody can be sure that code compiled earlier is still valid when
-  the compiler has changed. That was right. In those days Fortress judged a
-  cache entry only by the date of its source, and never by the compiler that
-  had made it. The build had no way to see whether the compiler had changed,
-  and so took it for changed each time.
+  Before climb batch 11 the curator read the new text on testing in
+  fortress-repo, the skill of the workers, and asked what its words mean. The
+  test suite `testFast` runs as four processes, called tracks, and each has
+  caches of its own. The coordinator explained that each starts with an empty
+  folder and compiles the library again. The curator asked whether the suites
+  could start from filled caches, as worktrees had since 2 October.
+course: >-
+  The coordinator thought so. Fortress compiles again whatever has changed, it
+  said, so a filled cache would be just as correct, and the trial with the
+  copied worktrees had shown it. But the report of that trial also said, with
+  an experiment, that compiling a program never rebuilds the compiled library,
+  even after an edit. The coordinator passed on only the good half. It wanted
+  to measure first, and to change nothing before batch 11.
+
+  The curator refused the delay: waste in the workers' tools is mended before
+  the next batch uses them. The curator also pointed out that the transcripts
+  of the last batches held much of the answer, without a new run. A worker
+  counted there. In batches 8 to 10, 120 test runs had begun with an empty
+  cache and lasted 248 minutes together. 98 of them were calls of
+  `harness-one.sh`, the script by which workers run single tests.
+
+  Meanwhile the curator had come to a sentence that told workers to run `ant
+  compileAll` before a suite. The coordinator offered a clearer sentence, but
+  the curator asked why the suites do not build by themselves, quickly when
+  nothing has changed, and wanted the tool mended in place of a complicated
+  instruction.
+
+  Only now did the coordinator look into the build file. `ant compileAll`
+  deleted all caches each time, also when nothing had changed, and the library
+  then took some 100 seconds to compile before a compiled program could run.
+  The suites built nothing, so after an edit of Java they tested the old
+  classes without a word. The deletion was the team's own, with its reason
+  beside it: after a change of the compiler, nobody can be sure that code
+  compiled earlier is still valid. That was right, since Fortress judged a
+  cache entry by the date of its source and never by the compiler that had made
+  it. All this, too, had stood in the report on the worktrees for days.
+
+  The coordinator proposed that the suites build first, that the caches go only
+  when the compiler has changed, and that scripts and tracks start from filled
+  ones. The curator agreed, and one Opus engineer did the work that evening.
+
+  The brief asked for a rule that is never wrong: "a conservative rule that is
+  correct beats a fine-grained one that might not be". What proved unsafe was
+  to be reported and not built. The brief also passed on a sentence of FACTS,
+  that Fortress itself clears the compiled library when the compiler was
+  rebuilt. The engineer found that only the build had ever deleted it, and
+  FACTS was corrected.
+
+  The measurement came first. A call of `harness-one.sh` took 17.6 seconds with
+  an empty cache and 2.9 with a filled one. In a build with nothing changed, 19
+  of the 20 seconds went to the Scala compiler, which compiled every file each
+  time.
 method: >-
-  1. First the size was taken from the transcripts of the last three batches,
-  as the curator had suggested, since another run needed the machine for
-  itself. They gave the number of runs and their length, and showed that the
-  first test of a run took 15 to 29 seconds where a later one took 0.4. They
-  did not show whether this went on filling the cache or on starting the JVM.
-  One measurement did, with the same files twice: 17.6 seconds with an empty
-  cache and 2.9 with a full one. So filling the cache took some 14.5 seconds.
+  The rule that was built compares content and not dates.
 
-  2. The brief for the engineer had eight items in a fixed order and asked for
-  a rule that is never wrong, rather than a fine one that might be. What turns
-  out unsafe or not worth it was to be reported with the evidence, and not
-  built.
+  1. After each successful build a hash is made of everything that runs: the
+  compiled classes, the jars, the scripts, the configuration, the version of
+  Java.
 
-  3. The rule that was built compared content and not dates. After each build a
-  hash was made of everything that runs: the compiled classes, the jars, the
-  scripts, the configuration, the version of Java. The cache carried the hash
-  of the build that had filled it. If both were equal the cache stayed, and
-  otherwise it was deleted. A second hash over the sources let the Scala
-  compiler be skipped when none of its input had changed.
+  2. The caches folder carries the hash of the build that filled it. If both
+  are equal it stays, otherwise it is emptied. A finer rule, by which an edit
+  of one part spares some caches, would need a proof for each cache, since
+  nearly every part of the compiler works on each.
 
-  4. The test targets built first. `harness-one.sh` kept its cache between
-  calls, as long as the same hash and one over the library's sources were
-  unchanged.
+  3. A second hash, over the sources, lets the Scala compiler be skipped when
+  nothing has changed.
 
-  5. Each change was shown by the case for which it was made, before and after.
-  One of them: with an edit of a Java file that must make a test fail, the test
-  still passed under the old target, which ran the old class, and failed under
-  the new one. At the end both suites ran after a clean build and again after
-  an edit without one, with the test counts of batch 10.
+  4. Every suite builds first. `harness-one.sh` keeps its cache between calls
+  while the hash of the build and one over the library's sources are unchanged.
+
+  5. Each change was shown by the case for which it was made. An edit of a Java
+  file that must make a test fail still passed under the old target, which ran
+  the old class, and failed under the new one. At the end both suites passed
+  after a clean build, and again after an edit without one.
 not_taken: >-
-  To start the suites themselves from a cache that an earlier run had filled,
-  which would halve them (`testFast` 8 minutes 42 to 4 minutes 35). When a
-  program that uses a library component was compiled, Fortress in those days
-  did not compile that component again, even if its source was newer. A suite
-  on an old cache would then test an edit of the library against the old
-  library, without a warning. The safe form, a cache filled with the library
-  alone just before the suite, would save under a tenth of the suite's time.
-worked: >-
-  `ant compileAll` with nothing changed took 4 seconds and kept the caches.
-  After an edit of Java or Scala the caches still went. An entry of FACTS was
-  found wrong on the way: it had blamed the first compile after a build for the
-  loss of the compiled library, and the build itself had deleted it.
+  The suites themselves still start empty, though on the caches of an earlier
+  run they took half the time. The tracks of `testFast` could then test an edit
+  of the library against the old compiled library and pass, without a warning.
+  A safe cache would seldom be valid, since a suite is run after a change.
+  Filling it with the library alone, just before the run, would save under a
+  tenth. The coordinator's message on the landing did not say that its answer
+  of the afternoon had been wrong.
+outcome: >-
+  `ant compileAll` with nothing changed takes 4 seconds and keeps the caches.
+  So does `harness-one.sh` between two calls. Both suites were also set to four
+  threads, of which the episode 10-08-suites-on-one-thread tells.
 
-  What it brought the batches was not known. On 10 October, after batches 11 to
-  13, an Opus worker assessed what the changes of 8 October had achieved, and
-  for the builds it found no measurement of time to go by. The only rough sign,
-  the length of a `harness-one.sh` call, had hardly moved: 34 seconds on
-  average in batches 8 to 10 and 31 in batches 11 to 13.
+  The old deletion had also protected against something else. The hash does not
+  cover the Fortress library, so after an edit of the library alone the old
+  compiled one now stayed, and the last steps of the gate could have run on it.
+  This was found the same night, and the skill's steps for the gate now have
+  the library compiled in that case.
+
+  What the change saved the batches was not known. On 10 October, after batch
+  13, an Opus worker judged the changes of 8 October and found that nothing had
+  measured time after this one. The only sign, the average length of a
+  `harness-one.sh` call, had hardly moved, from 34 seconds to 31.
 open: >-
-  A trap was left. After an edit of the compiler, the suites build first and so
-  empty the caches, the compiled library included. A compiled program that is
-  started next then fails in a way that looks like a fault of the code. A cold
-  reader of the skill found this the same evening, and it was written into the
-  skill. Whether the build should compile the library again by itself, two
-  minutes each time, was left for later.
+  After an edit of Java or Scala a suite's own build now empties the caches,
+  the compiled library included. The next compiled program then fails in a way
+  that looks like a fault in the code. The skill warns of it. Whether the build
+  should compile the library again by itself, some two minutes each time, was
+  left for later.
+
+  The curator had been promised each edit of the build file one at a time. They
+  came on one page, with five decisions already at their defaults. No answer to
+  them was found in these days, nor one to the proposal of 10 October to repeat
+  the count once.
 from:
-  matter: 5c4d8a86-2612.1 0ad9e3e1-aac8.1,5 db7e650c-df3a.3,4,6
-  wrong: f87972b4-db70.5,6 b5e03654-3031.2,3
-  why: f87972b4-db70.5 4653f0ff-e59a.2
-  method: >-
-    57670685-fff7.1 b5e03654-3031.3,5 43f01f16-51e9.3 f87972b4-db70.7,8,9
-    f7d948c5-7b22.6
-  not_taken: 88419e6f-1bc4.1 f7d948c5-7b22.12
-  worked: f7d948c5-7b22.1,2,3,4,5,10 918f3931-408f.1
-  open: 5855ba7b-9496.3,9
+  matter: >-
+    85d98b30-ab03.1,2 eed7839b-035c.1,3 f09bda92-7bfb.1,2 88419e6f-1bc4.1,3
+  course: >-
+    4653f0ff-e59a.1,2,3,4,5 fa6d5c76-af17.1,2 43f01f16-51e9.1,3,4,5,6
+    57670685-fff7.1 908fd8d6-96a9.1,2 b5e03654-3031.2,3,4,5 5c4d8a86-2612.1
+    0ad9e3e1-aac8.4,5 db7e650c-df3a.3,4,5,6 f87972b4-db70.1,5,6,7,8,9
+    93d690b3-7c05.1 be60bfdc-fe52.3 5ebc6b0d-8462.5,6 f7d948c5-7b22.6,10
+  method: f7d948c5-7b22.1,2,4,5
+  not_taken: f7d948c5-7b22.12 4653f0ff-e59a.2
+  outcome: >-
+    f7d948c5-7b22.1,2,3,4,5,7,8,13,14 a367a457-4e8a.2 fc029f70-e8ff.1
+    918f3931-408f.1
+  open: 5855ba7b-9496.3,8,9 5ebc6b0d-8462.14 f7d948c5-7b22.11,12
 commits: >-
-  2c0fa1291e the count, 4e0f344216 the build and the scripts, 2fdcb2d142 the
-  report, 66d01a80fc the judgement two days later
-workers: a994ab7b779358b74 the engineer
+  2c0fa1291e the count from the transcripts, 4e0f344216 the build and the
+  scripts, 840368f922 the stack size for four threads, 2fdcb2d142 the
+  engineer's report, 0c96188d04 FACTS corrected, 071b8263b5 the skill brought
+  up to date, c69504e173 the skill's warning, 9a9c30d954 the gate's step in the
+  skill, fc81949e82 the report on the worktrees, 66d01a80fc the judgement of 10
+  October
+workers: >-
+  a994ab7b779358b74 the engineer, aff69c35c85f744f8 the fresh reader of the
+  skill, ae6a444eb3ba06e2d the judgement of 10 October
 docs: >-
+  coordinator/build-cache-exploration.md,
   coordinator/process-engineering/build-efficiency.md,
   coordinator/process-engineering/harness-cache-cost.md,
-  coordinator/process-engineering/measures-judgement.md
-phases: 43
-kind: tests and gate, waste of tokens or time
+  coordinator/process-engineering/measures-judgement.md,
+  reviews/skills-cold-read-architecture.md,
+  reviews/fortress-repo-rewrite-points.md
+phases: 43, 45
+kind: tests and gate, waste of tokens or time, claim without a look

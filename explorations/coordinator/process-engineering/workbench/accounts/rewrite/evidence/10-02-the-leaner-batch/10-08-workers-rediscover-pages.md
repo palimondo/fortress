@@ -1,0 +1,65 @@
+# Do the workers use what the record holds, and how does such knowledge reach them (8 October 2026)
+
+## The days, before the account was opened
+
+**What brought it up.** While the curator reviewed the records part of the `fortress-repo` skill, he wrote a long general note at 06:21 (c2153d52-dd70). The project has piled up knowledge, and he suspects that workers rediscover what was already established. He asked for a study of recent workers: how does a worker build its context before it first edits, does it weigh alternatives, what does it write back? Behind that stood the real question: how does one keep "a write only repository where we are just searching with a flashlight" from collapsing under its own weight. The coordinator agreed. It said that a compaction step with an owner is missing, "the coordinator's job, or a librarian role's, never a worker's", and offered the study in order to size that role (35cea84a-e23a). He said yes at 08:19 (ef193a7b-b224).
+
+**The first count** (`process-engineering/context-study.md`, commit a81eb954d9): the four rung workers of climb batch 10, read from their transcripts.
+- Of 43 facts that they worked out themselves, the record held 15 whole, 15 in part and 13 not at all. Seven of the 15 stood in the worker's own briefing.
+- Reading again what the record held whole was about 1% of what they read; with the part-held, about 9% (12% if the briefing is left out of the count).
+- What they learned anew was mostly how to work: how to run the measuring stages and the test harness. Several such findings never reached the record.
+- Before their first fix they named none of the 87 POSITIONS and FACTS entries in their briefings. By the end they had named 24. The study calls this a lower bound: a decision that is followed without being named does not show. It lists shorter briefings as "not recommended", since the curator's reading of 27 September is that a briefing is worth the decisions it prevents, and it offers an experiment instead.
+- A librarian after each batch would cost 0.7M to 0.9M weighted tokens and remove about 0.55M of rediscovery. It would pay only if it also turned the causes of refusals into rules.
+
+**The talk about searching.** The coordinator's summary (d0c0f908-ad1b) ended in four questions, which he did not understand. He did not want another front, and asked instead: is searching so cheap, "or are we doing wrong decisions unbeknownst to us?" (d8c77935-1274). The answer (2974daed-8d41): both. The search is cheap; the cost comes later, as rework. The three refusals of batch 10 took 28% of its written tokens: one worker missed a precedent in the specification, one followed a record that was wrong, one had no rule telling it to compare old and new behaviour everywhere. The remedy is to have the knowledge in the part that a worker has loaded when it decides, and the next batch is the test. The four questions were dropped, the librarian among them.
+- Two slips stood in these answers. The summary said that the workers cited none of the entries, without "before the first fix". And it blamed the batch script for not telling workers to load the skill, which did not exist until the day after batch 10; he corrected that (db81e1c7-69bb), and also pointed out that `CLAUDE.md` now names the skill (e8961547-d927).
+
+**He came back to it.** At 11:05, after a compaction, he called it "the central question", still to be resolved before batch 11 (34c750ab-bb65). He expected reports on the practices that were "relearned a thousand times", to be turned into skill text or tools. The coordinator put it on the path to the redesign of the batch: "who consolidates the record after each batch, and when" (510d15f7-dae4).
+
+**The second count** (`process-engineering/testing-practices.md`, commit 9dd86ee7a6): 64 transcripts of batches 8 to 10. He asked at once whether this had not been run already (15a46de2-9d5b). The coordinator said partly, named the three older pieces and what was new, and said it had been running for about 20 minutes; it had been running for two. He let it finish (cebbb9e5-7bf7). Result: relearning how to build and test took about 3M of 119.5M weighted tokens, 2.8%; 27 of 42 working agents wrote their own runner scripts; eight lines of the skill to change, six tools proposed. It went into the outline and the rewritten testing parts that same day. The tools were left as proposals.
+
+**The evening.** Falling asleep, he asked for the redesign, reviewed by Fable in his place (f033fa0a-e960), and said yes at 21:41 (552f1ab2-e723). The worker's brief named both studies as sources but did not ask who consolidates the record, and the redesign (`process-engineering/batch-redesign.md`) does not answer it. What it did take from the study was a cut: the briefings of batch 11 left out the positions on process and the facts about the harness, because no worker had named one before its first fix. Its own list of decisions to check (section 9, item 11) repeats the study's caution. It does not cite the curator's reading of 27 September. The Fable review kept the cut and listed it for him.
+
+**What he was told of the cut.** At 21:43 only that the redesign was running. At 23:42 that Fable had found nothing blocking and that points were listed for the morning (57de36e4-6b07). At 03:36 a link to section 11 of the note, which mentions the item by its number only (5c97dbbd-ddad). No message says that the briefings were cut, or why. The reports on batch 11 (6cd763fc-bfa9, 95e5a1f7-e297) don't say it either, though the review judged the cut: no slip found that a left-out position would have prevented.
+
+**What came of it.** Batch 11 wrote 5.03M tokens against 6.26M, and refusals took 3% instead of 28%. The skill and the redesign arrived together, so neither can claim it. The coordinator had promised to compare "tokens spent re-learning" (a599fcf7-deff); neither the redesign's measures nor the review of batch 11 held that. It was measured on 9 and 10 October: relearning fell where the skill has a part and hardly where it has none; misses of what was on record did not fall (fc794e09-dbaf). The question who consolidates the record was left open without anybody saying so.
+
+## The account held against the days
+
+One file tells both parts. I checked its figures against the study, the lists of both batches' briefings and the change of the manual. Nearly all of them hold. What follows is in order of weight.
+
+**What it lacks**
+
+1. **The curator's return to the question, and its silent end.** Under `not_taken` the matter closes at 09:04: he wanted no new front, and the coordinator let the librarian go. But at 11:05 he called it "the central question", which must be resolved before batch 11 (34c750ab-bb65). At 11:19 the coordinator promised that the redesign would settle "who consolidates the record after each batch, and when" (510d15f7-dae4). The brief of the redesign did not ask it, the redesign did not answer it, and nobody said so. The account cites 34c750ab-bb65, but only for the second count. Whoever was there misses the thing he cared about most. Whoever was not there believes that the curator had turned the librarian down, and would not raise it again.
+2. **Who approved the leaner briefings, and how.** The account says that the curator was not told. It does not say that he was falling asleep, asked that Fable review the redesign in his place (f033fa0a-e960), and agreed at 21:41, before the redesign was written (552f1ab2-e723). Nor does it say that Fable let the cut pass, or that he was sent a link the next morning to a section which names the item by number only (5c97dbbd-ddad). Without this the reader cannot see how a change of this size got through: every step was allowed, and none of the messages named it.
+3. **His own earlier answer to the same argument.** On 27 September he had said that a briefing is worth the decisions it prevents, not the reading it saves (431f5a05-a92d; `explorations/reviews/worker-context-cost.md`, "How to read these numbers"). The study of 8 October cites this and therefore lists shorter briefings as "not recommended", and proposes an experiment. The redesign cut them without mentioning either. The account gives the study's caution but not this. It is the strongest reason why the cut was a mistake in procedure, and the most useful lesson for the next person who wants to shorten a briefing.
+4. **How the test came out.** `open` stops at "the next batch was to be the test". Batch 11 landed the next morning with refusals at 3 percent instead of 28. The rewritten skill and the redesign had arrived together, so neither can claim it. The review of batch 11 looked for slips that a left-out position on process would have prevented and found none; about the left-out facts on the language it did not ask. Two days later `process-engineering/skill-effect.md` found that relearning had fallen where the skill has a part, and that misses of what was on record had not fallen. One sentence with that path would do; now a reader takes the question for unanswered.
+5. **What became of the tools.** The account says that the second count asked of each practice whether it needs the skill or a tool, and that its answers went into the skill. The six tools it proposed stayed proposals that day. The sentence reads as if all was carried out.
+
+**What it has wrong, or nearly**
+
+- "None opened POSITIONS again" holds only until the first fix. Three of the four opened it later (`context-study.md`, section 3). The account blames the coordinator, rightly, for leaving out this same limit, and then leaves it out itself.
+- "The curator was not told of it" should say what he did get: a sentence that points were listed, and the link. As it stands, the next sentence about the list of fifteen decisions does not say whether he ever had that list.
+- The saving of "some 0.4M" is one of the study's two figures. The other, 0.55M, is the one that the curator was given (d0c0f908-ad1b). This changes nothing in the conclusion.
+
+**What should be shorter**
+
+- `result` has four paragraphs of percentages, about a third of the account. Someone with the like work needs three: 15 of 43 facts were on record whole, seven of them in the worker's own briefing, and the cost was small. The entries of other kinds (85, of which 71 were named) matter only as the contrast to the 0 of 87.
+
+**What it has better than my page**
+
+- It saw that the ground given for the cut covers only the facts about the harness, some 15 of 34, while the manual's new list names no facts at all. A rung had 8.5 facts before and 1.8 after. I had taken the redesign at its word, that only process and harness entries went. The lists and the manual's change (ff4068cd4d) show that the account is right. This is its most valuable finding.
+- It connects the cut with the coordinator's shortened report of the study. I had noted both and not joined them.
+- It explains the three refusals plainly, with the remedy that follows from them.
+
+**What stood between the two parts and is told in neither**
+
+The hours from 09:05 to 21:40: the correction that batch 10 had no skill to load, since it was written the day after (db81e1c7-69bb); the return to the central question; his doubt whether the second count had not been run already (15a46de2-9d5b), answered with a running time of 20 minutes where it was two; and the evening's yes. The first and third are small. The second and fourth are points 1 and 2 above.
+
+**Would somebody who was there find the days again?** In part. The suspicion, the count and the answer about searching are there. The curator's insistence is not, nor his words for it (the flashlight, the "write-only repository"), nor the evening in which he handed the decision over.
+
+**What would somebody with the like work do differently?** They would not take "not named" for "not used", and would check whether a new list drops more than its stated ground covers. They would put knowledge into the text that a worker has loaded, instead of making search cheaper. But they would also think the librarian refused, and would not learn that a briefing had been defended by the curator before it was cut.
+
+**Grade: 3.** The facts are sound and one finding is excellent, but the thread of the question is cut in the middle.
+
+**What in its build brought this about.** The fields sort the matter by kind, so the study fills `method` and `result`, and the talk is left with `why` and `not_taken`. There is no place where the question can come back after it was put aside. The second part was then added under `done`, as a consequence of the study, although it is an event of its own with its own decision, approval and silence. And `from` gives no message at all for that part: no f033fa0a-e960, 552f1ab2-e723, 57de36e4-6b07 or 5c97dbbd-ddad. So the claim that he was not told cannot be checked from the account. Told in the order of time, from his suspicion in the morning to the link the next morning, the account would have had to say what became of the central question.

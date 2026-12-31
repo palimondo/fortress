@@ -1,154 +1,156 @@
 episode: >-
-  Refused rungs, the chain of judge, repair and second skeptic, took 20 to 28
-  percent of a climb batch; from batch 11 on the skeptic mended what it found,
-  and 3 to 6 percent were left
+  Climb batch, what a refused rung costs: judge, repair and second skeptic took
+  20 to 28 percent of a batch; since batch 11 the skeptic mends what it finds,
+  and a judge rules only on contested mends
 when: 2026-10-07 to 2026-10-10
 matter: >-
-  In a climb batch a worker makes a change to Fortress, a rung, and a skeptic
-  checks it. Until batch 10 the skeptic could only approve or refuse. After a
-  refusal a judge ruled, another agent made the repair, and a second skeptic
-  checked again. The curator could not see why the mending of one small thing
-  costs as much as the work itself. Token counts in this account are tokens
-  written: new input and what goes into the prompt cache, without cached reads
-  and output.
-wrong: >-
-  In batches 8 to 10 the seven refusals cost 5.1M tokens, 25, 20 and 28 percent
-  of each batch. In batch 10 three of four rungs were refused. One of these
-  refusals was about a single missing assertion, and its three further agents
-  cost 0.49M. All three judges of batch 10 ruled that a repair is needed, and
-  all three second skeptics approved it. The second skeptics found nothing new
-  but two wrong citations.
-why: >-
-  The mending was cheap: edits of code and tests were under 2 percent of all
-  that was written. The price lay in the new agents. Each paid 70K to 100K
-  tokens before it did anything. Its brief carried the reports of the agents
-  before it, whole: the harness usually refused it when an agent of a workflow
-  wanted to write a report as a file, as it did with all workers and all
-  repairers of batch 10, so the script pasted the texts from the agents'
-  results into the next brief. A judge's brief had 142K characters, two thirds
-  of them such copies, and the judge used some 30 percent of these. And of what
-  the agents after the worker read, 42 percent had been read by an agent before
-  them.
+  In a climb batch several workers each make one change to Fortress, a rung,
+  and a skeptic checks each rung. Until batch 10 the skeptic could only approve
+  or refuse. After a refusal a judge ruled, another agent made the repair, and
+  a second skeptic checked again. The curator asked why the repair of one small
+  thing costs as much as the whole work. Tokens here are tokens written,
+  without cached reads and output.
+course: >-
+  By the counts of batches 8 and 9, edits were under 2 percent of all that was
+  written. The price lay in the new agents. Each paid 70K to 100K tokens before
+  it did anything, and then read again much of what others had read. The worker
+  could not be sent back to its own work: a workflow script cannot speak again
+  to an agent that has ended, and after five minutes the agent's cache is gone.
 
-  The curator named the root on 7 October: the skeptic already has everything
-  in its head to mend the fault, and to require another agent for it is waste,
-  unless this breaks a principle of separation that keeps the quality up.
+  In batch 10 three of four rungs had been refused, and what followed took
+  1.75M of 6.26M tokens. Two refusals had met real faults: a change with a flaw
+  that the worker had seen only in the way that it rejected, and a wrong
+  premise of the record, guarded against in one place only. The third, for
+  0.49M, was about a single missing assertion.
+
+  The curator named the root: the skeptic already has everything in its head to
+  mend the fault, so another agent for it is waste, unless this breaks a
+  principle that keeps the quality up. The coordinator answered that one thing
+  is lost: nobody independent checks the skeptic's own mend. Two checks that
+  run anyway could stand in for that, the review of the merged code and the
+  gate, which runs all suites. A judge would be needed mainly where worker and
+  skeptic disagree.
+
+  The next day the coordinator recommended to run batch 11 on the old script
+  and to redesign afterwards. The curator refused, since this waste was the
+  reason for all the work of these days. The order had stood only in the
+  coordinator's boot note, and now went into POSITIONS, the curator's
+  decisions.
+
+  That evening the curator repeated the idea from memory: the skeptic mends,
+  and a judge then rules on that mend. The redesign was to be made overnight,
+  with Fable as reviewer in the curator's place. In the brief for the Opus
+  worker the idea had become "a judge that rules only on a contested fix (the
+  curator's idea)".
+
+  A program played the new script through with stand-ins for the agents, and
+  Fable still found six points to mend, such as a brief that forbade a suite
+  which the skill demands. Fable also listed two doubts for the curator.
+  "Contested" was narrower than the curator's words. And one ground for it,
+  called (c) below, was wider than a decision of the curator's. The coordinator
+  reported that nothing blocks, and later gave a link to the reviewed text, in
+  which the second doubt did not stand.
+
+  The review of batch 11 found that ground (c) had called a judge for nothing,
+  and proposed to narrow it. The coordinator put this into PLAN and did not
+  name it to the curator, nor after batch 12, whose review found the same. Only
+  the report on batch 13 said that a rule awaits the curator's word, and the
+  curator asked what that was. By then six rulings had cost 0.9M tokens and
+  reverted nothing, five of them for (c) alone. The curator chose the narrower
+  rule at once.
 method: >-
-  1. The loss that the change brings was named before anything was built:
-  nobody checks the work of the skeptic when the skeptic mends. Two checks that
-  run anyway were to stand in for that. The reviewer of the merged code of all
-  rungs reads each mend and, in the transcript of the agent that made it,
-  whether its test failed first. The gate runs all suites.
+  The rule as batch 11 ran by it:
 
-  2. The skeptic's brief listed what it mends. A correction (a sentence of the
-  report, a citation, a missing assertion, a row of the ledger) it made and
-  committed. A fault of the change it mended test first: the program that had
-  shown the fault became a test, seen to fail on the worker's code before the
-  mend and to pass after it. For this mend it built once and ran the suite that
-  the mend touches. For the checking itself it built nothing, as before. Each
-  mend was a commit of its own.
+  1. The skeptic mends slips itself, such as a wrong citation or a missing
+  assertion.
 
-  3. Each mend was settled or contested. It was settled if the skeptic could
-  cite the sentence that says that it is right, from the rung's section in the
-  batch's plan, from the specification or from a decision. It was contested in
-  three cases: (a) the worker's report had argued for the behaviour that the
-  mend changes; (b) nothing on record decides it, and the skeptic chose among
-  several ways; (c) it touches a file that the plan does not give the rung, or
-  is a kind of change that the curator reviews after the landing. The plan
-  listed these kinds for each rung, such as an edit of the library or a changed
-  line in a test of the original team. A contested mend was made too, and
-  listed with the arguments of both sides.
+  2. A fault of the change it mends test first. The program that showed the
+  fault becomes a test, seen to fail on the worker's code and to pass after the
+  mend. Each mend is a commit of its own.
 
-  4. A judge ran only for a contested mend, and ruled on that alone: to let the
-  mend stand, to revert it, or to order one repair. The skeptic could refuse a
-  rung only if it cannot be mended there, because the approach is wrong or the
-  matter is for the curator. Then too a judge ruled. There was no second
-  skeptic any more, not after a repair either.
+  3. A mend is settled if the skeptic can cite the sentence that makes it
+  right, from the plan, the specification or a decision. It is contested if (a)
+  the worker's report argues for what the mend changes, (b) nothing on record
+  decides it, or (c) it touches a file outside the rung, or a kind of change
+  that the plan lists for the curator to see. A contested mend is made too.
 
-  5. No brief carried whole reports any more. The skeptic called a small
-  program that writes the worker's report from the run's journal onto the
-  branch, and later agents read there what they needed. How to build, test and
-  commit stood in the worker's skill, and no longer in each brief. A judge's
-  brief went from 142K to 18K characters, a worker's from 81K to 28K.
+  4. The skeptic refuses only what cannot be mended there.
 
-  6. How it was made: an Opus worker took one hour, on the curator's order to
-  bring together the ideas on file. It had the six designs for batch 10 that
-  had been made and priced a few days before, and the counts of where the
-  tokens go. It took from each design what the counts supported, and where a
-  design broke a decision of the curator, the decision won. It wrote out the
-  price of each stage before the run, 5.2M for the whole batch, and listed 15
-  decisions of its own for the reviewer to check. No agent was started for a
-  trial. A program played 48 cases through the script, such as a contested
-  mend, a refusal or a usage limit, and compared which agents would start and
-  what their briefs say. Fable, the largest model, reviewed the redesign in
-  place of the curator, who was falling asleep, and mended several points of
-  the script and its manual.
-not_taken: >-
-  To send the repair back to the worker who made the change, as the coordinator
-  had first proposed. A workflow script could not speak again to an agent that
-  had ended, and after five minutes the agent's cache would be gone, so it
-  would write its whole context anew. To do without a judge altogether, as the
-  cheapest design had it: the curator wanted one for contested mends.
-worked: >-
-  Batch 11 wrote 5.03M tokens in 14 agents, against 6.26M in 21 agents for
-  batch 10. The redesign had foretold 5.2M. Batches 12 and 13 wrote 5.4M and
-  7.2M. By rung it was 1.74M in batches 8 to 10 and 1.26M in 11 to 13, 27
-  percent less. The agents after the skeptic took 2.7, 5.4 and 6.3 percent of
-  the batch, and a skeptic wrote 0.4M in place of 0.3M. The skeptics made 57
-  mends in three batches, and the reviews found all of them sound. In batches 8
-  and 9 the review of the merged code had found a fault that held up the batch.
-  In 11 to 13 it found none that did. This does not show that the new rule is
-  better, since it had found none in batch 10 either, which still ran by the
-  old one.
+  5. A judge runs only on a contested mend, on a refusal, or when a worker has
+  stopped. It lets the mend stand, reverts it, or orders one repair. No second
+  skeptic follows.
 
-  What brought it: the end of judge, repair and second skeptic after most
-  checks is the work of the redesign alone, since the script decides which
-  agents start. How much of the rest came from the leaner briefs and how much
-  from the rewritten skill cannot be told apart, since both came in the same
-  hour.
+  6. The reviewer of the merged code reads each mend, and checks in the
+  transcript that its test failed first.
 
-  Condition (c) was too wide. In six rulings a judge reverted nothing, for 0.9M
-  tokens, and five of the six had come about by (c) alone. By the rule such a
-  mend was settled and contested at once, and the rule did not say which wins.
-  In batch 13 the skeptics had cited a sentence that settles the mend, and the
-  mends went to a judge all the same. On 9 October the curator had (c)
-  narrowed, and only (c). A mend was no longer contested merely because it
-  touches a file outside the rung, or is of a kind that the curator reviews:
-  with a cited sentence that settles it, it was to land without a judge, and
-  the file or the change goes on the curator's list. What was left of (c) was a
-  mend in a file outside the rung for which no such sentence is cited. (a) and
-  (b) stayed as they were.
+  7. No brief carries whole reports. The skeptic puts the worker's report on
+  the branch, and later agents read there what they need.
+
+  On 9 October (c) was narrowed. A mend that a cited sentence settles lands
+  without a judge, and the file or the kind of change goes on the curator's
+  list.
+briefings: >-
+  The redesign also cut the briefing, the selection from the record that each
+  worker reads first. A study had found that the workers of batch 10 named none
+  of the 87 decisions and facts in their briefings before they began their fix.
+  It had also found that 24 were named by the end. The redesign meant to leave
+  out only what the skill carries, how work is done and how the tools behave.
+  But the new instruction for making briefings named no facts at all, so most
+  of those about the language went too: from 8.5 facts a rung to 1.8 in all.
+  Fable did not notice this, and in the talk nobody mentioned the cut.
+outcome: >-
+  What follows a skeptic's check fell from 20 to 28 percent of a batch to 3 to
+  6 percent. That is the work of the redesign alone, since the script decides
+  which agents start. Batch 11 wrote 5.0M tokens and batch 13 7.2M, partly
+  because a restart of the machine stopped two skeptics. A rung cost 27 percent
+  less on average than in batches 8 to 10. How much of this came from the
+  rewritten skill cannot be told, since both came in the same hour. The
+  skeptics made 57 mends, and the reviews found all of them sound.
+
+  One part was taken back on 10 October. It had let the batch write into the
+  skill, and so the coordinator's open questions came to stand there, as
+  10-10-agenda-in-skills tells.
 open: >-
-  Whether the narrower rule still brings to a judge what needs one. No batch
-  had run on it yet. Nor was it shown that the quality had stayed the same. The
-  counts showed no loss, but what they count, such as a fault that the review
-  of the merged code finds, came up only once or twice in a batch.
+  Whether the narrower rule still brings to a judge what needs one, since no
+  batch had run on it. Whether the quality stayed the same, since serious
+  faults come up only once or twice in a batch. Whether workers miss the facts
+  that left their briefings.
 from:
-  matter: 3e7eca8c-b9f9.4,5 aacba371-c3b9.1,3,4,5,6
-  wrong: 33b9918c-bc46.4 d2e8a3a3-a668.8,9
-  why: 33b9918c-bc46.1,2 d2e8a3a3-a668.2 bdebe40e-5a6f.9,11
-  method: >-
-    b62e2670-4e50.4,5,6,7,8,9 f033fa0a-e960.6,8,9,10,11 50049fc3-83be.2
-    8fbfef25-622d.6 552f1ab2-e723.3 178f096c-08e2.2,3,4
-  not_taken: 33b9918c-bc46.5 a7c5df17-8f8f.2,3
-  worked: >-
-    6cd763fc-bfa9.3 53bc0494-d393.2,7 2dc32e1c-6a56.1,2,3 37b2e823-66ae.1
-    0f35f879-daf0.1
-  open: 0f35f879-daf0.1
+  matter: 3e7eca8c-b9f9.4,5 aacba371-c3b9.1,3,5,6
+  course: >-
+    33b9918c-bc46.1,2,4 50049fc3-83be.2,3 a7c5df17-8f8f.2 d2e8a3a3-a668.2,8,9
+    bdebe40e-5a6f.9,10,11 b62e2670-4e50.5,6,9 ce069272-5105.21,23
+    fbe62e2a-5af4.2,3,6 e13c7a63-c207.3,4,5 f033fa0a-e960.6,8,9,10,11
+    8fbfef25-622d.6 552f1ab2-e723.3 178f096c-08e2.2,3,4 57de36e4-6b07.1
+    6cd763fc-bfa9.3 53bc0494-d393.10 849a8428-08b5.1 2dc32e1c-6a56.1,2,3
+    37b2e823-66ae.1
+  method: b62e2670-4e50.4,5,6 0f35f879-daf0.1
+  briefings: d0c0f908-ad1b.10 57de36e4-6b07.3 5c97dbbd-ddad.2
+  outcome: >-
+    95e5a1f7-e297.3 53bc0494-d393.7 fc794e09-dbaf.6,7,8 918f3931-408f.2,3
+    d3eff67f-ec0e.1 530605e7-82b4.3
+  open: 0f35f879-daf0.1 918f3931-408f.2
 commits: >-
-  a8ae6b01cd the count of the checking roles, e020159857 the script, 3e4b342b04
-  the reasons for each choice, 83b1cae784 Fable's review, fc21b93c0f the
-  decision, a1902d0d48 the narrowed rule, 66d01a80fc the judgement after three
-  batches
+  a8ae6b01cd the count of the checking roles, a81eb954d9 the study of batch
+  10's workers, a2d29b5b2d the order of the work in POSITIONS, e020159857 the
+  new script, ff4068cd4d its manual, 8c19e8d8fc the briefings of batch 11,
+  3e4b342b04 the synthesis with its reasons, 89b6f73e2f and 83b1cae784 Fable's
+  mends and review, fc21b93c0f the rule in POSITIONS, a1902d0d48 the narrowed
+  rule, 05c254085d no skill text from a batch, 66d01a80fc the judgement after
+  three batches
 workers: >-
-  aa122ba984c79739f the count, aaa2dacc2aafa7d42 the redesign,
-  a42a1fee687547224 Fable's review
-docs: >-
-  coordinator/process-engineering/batch-redesign.md,
+  aa122ba984c79739f the count, a291b83dd2cbf44d4 the study of batch 10's
+  workers, aaa2dacc2aafa7d42 the redesign, a42a1fee687547224 Fable's review
+docs:
+  "coordinator/process-engineering/batch-redesign.md,
   coordinator/process-engineering/checking-roles-cost.md,
   coordinator/process-engineering/labor.md,
+  coordinator/process-engineering/context-study.md,
   coordinator/process-engineering/measures-judgement.md,
-  coordinator/CLIMB-BATCH-11.md, reviews/batch-11-review.md,
-  reviews/batch-13-review.md
-phases: 39
-kind: climb batch, waste of tokens or time
+  coordinator/process-engineering/skill-effect.md,
+  coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/\
+  10-where-the-briefings-lost-the-facts.md, reviews/batch-11-review.md,
+  reviews/batch-12-review.md, reviews/batch-13-review.md"
+phases: 39, 41, 44, 45
+kind: >-
+  climb batch, workers and briefs, waste of tokens or time, new way of working

@@ -20,10 +20,12 @@
     what: >-
       FORTRESS_THREADS=1, set on 21 August for the four parts of testSystem,
       had hidden races from the tests since then. It was set to four threads.
-      The episode 10-08-suites-on-one-thread has this.
+      The episode evidence/before-the-rewrite/10-08-suites-on-one-thread has
+      this.
 
       That a full compile wipes the caches, left open in August, was repaired
-      in the build. The episode 10-08-builds-wipe-caches has this.
+      in the build. The episode
+      evidence/before-the-rewrite/10-08-builds-wipe-caches has this.
     from: 5aca676c-57f0.2,3,4 f87972b4-db70.5,6 f7d948c5-7b22.1
     commits: 4e0f344216
 08-21-wall-of-text:
@@ -427,7 +429,8 @@
       The option left open came with the new practice: a skeptic refuses only
       for the change or its test, and a wrong citation is a correction The
       episode 09-29-batch-practice-replaced has this. In October the skeptic
-      mends such things itself. The episode 10-07-refusal-chain has this.
+      mends such things itself. The episode
+      evidence/before-the-rewrite/10-07-refusal-chain has this.
     from: 3cb3b594-b0aa.9
 09-24-claude-md-timeless:
   2026-10-04:
@@ -486,7 +489,8 @@
       A count over the four rung workers of batch 10 found that of 15 facts
       which the record held whole, 12 were learned again from the tree or git,
       and that none of the decisions in their briefings was named before the
-      first repair edit. The episode 10-08-workers-rediscover has this.
+      first repair edit. The episode
+      evidence/before-the-rewrite/10-08-workers-rediscover has this.
 
       Batch 11's briefings were made about 16K tokens shorter on average, by
       leaving out decisions on process and facts on the test harness.
@@ -687,7 +691,7 @@
       for each backup branch.
     from: 0a039503-103c.1,2,3,4
     commits: 1cb8f6feab ac20ea0b2d
-10-02-probe-p1-cost:
+10-02-probe-p1:
   2026-10-08:
     what: >-
       Fable judged P1's ways, and way 11, which leaves the parameter open, was
@@ -752,12 +756,17 @@
       after another, each timed against its last landing, and from 12 December
       against the base on the same host.
     commits: 190640f2dc f3d5bfd10f 3cf70eb5ee
-10-03-shared-brief-cache:
+10-03-where-the-tokens-go:
   2026-10-08:
     what: >-
       The redesign used no agent types, since a new one counts only after a
       restart of the session's process.
     docs: coordinator/process-engineering/batch-redesign.md
+  2026-10-09:
+    what: >-
+      In climb batch 11 the first calls of the agents wrote 0.62M tokens, after
+      1.47M in batch 10.
+    docs: reviews/batch-11-review.md
   2026-10-10:
     what: >-
       To serve the skill's standing text through a cached agent type was
@@ -778,12 +787,6 @@
       step through the pointer in CLAUDE.md, so the item to name the skill in
       the batch script was dropped.
     from: 015d118c-1d7e.1,2
-10-03-where-the-tokens-go:
-  2026-10-09:
-    what: >-
-      In climb batch 11 the first calls of the agents wrote 0.62M tokens, after
-      1.47M in batch 10.
-    docs: reviews/batch-11-review.md
 10-04-skill-descriptions:
   2026-10-08:
     what: >-
@@ -849,6 +852,15 @@
       12-23-batch-workflow-rebuilt have this.
     commits: 05c254085d
     docs: reviews/workflow-redesign-2026-12-23/REPORT.md
+  2026-12-25:
+    what: >-
+      Only then was it found that the redesign of 8 October had taken the facts
+      out of the briefings, 8.5 a rung before and mostly 0 to 4 since. The
+      curator had refused the same argument on 27 September. The episode
+      evidence/before-the-rewrite/12-25-facts-missing-from-briefings has this.
+    docs:
+      "coordinator/process-engineering/question-walkthrough-2026-12-25/\
+      evidence/10-where-the-briefings-lost-the-facts.md"
 10-08-builds-wipe-caches:
   2026-12-24:
     what: The store of components ended the judging of cache entries by dates.
@@ -914,16 +926,6 @@
       The part had grown from 8K to 74K characters in twelve days and no batch
       worker read it whole. The episode
       evidence/before-the-rewrite/10-21-revival-part-rebuilt has this.
-10-08-workers-rediscover:
-  2026-12-25:
-    what: >-
-      Only then was it found that the redesign of 8 October had taken the facts
-      out of the briefings, 8.5 a rung before and mostly 0 to 4 since. The
-      curator had refused the same argument on 27 September. The episode
-      evidence/before-the-rewrite/12-25-facts-missing-from-briefings has this.
-    docs:
-      "coordinator/process-engineering/question-walkthrough-2026-12-25/\
-      evidence/10-where-the-briefings-lost-the-facts.md"
 10-10-which-rules-to-write:
   2026-10-14:
     what: >-

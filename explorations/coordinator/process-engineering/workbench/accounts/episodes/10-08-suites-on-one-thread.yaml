@@ -1,95 +1,141 @@
 episode: >-
-  FORTRESS_THREADS=1 in both test suites since August and September, so no race
-  could show, though Fortress is parallel by design; at four threads both
-  passed at the first try
+  FORTRESS_THREADS=1 in both test suites, blind to races since August and
+  September, was changed to 4; they passed, until a run from a bare shell
+  showed a stack overflow
 when: 2026-10-08
 matter: >-
-  Fortress runs the parts of a tuple, the arguments of a call and the rounds of
-  a loop in parallel unless told otherwise. The curator, reading the testing
-  part of the worker's skill, met the setting `FORTRESS_THREADS=1` for both
-  test suites, `testFast` and `testSystem`. The curator had wanted to come back
-  to it, and at noon the coordinator had put the question off until the reading
-  would be done.
-wrong: >-
-  A test that runs on one thread cannot show a race, a fault in the locks of
-  the run time, or a reduction of the library that is right only in order. The
-  only check with more threads was a set of 13 small programs in the gate. The
-  team that wrote Fortress had set no number, so its tests ran on half the
-  machine's processors.
-why: >-
-  The revival had set the 1 in two steps. On 21 August `testSystem` was split
-  into four processes at once, and the four interpreters were not to crowd four
-  processors. The second step was a decision, and its price was known. On 19
-  September the curator leaned toward more threads, since they would catch at
-  least some faults. The coordinator advised to stay at one: four threads would
-  bring no speed on this machine, and a race would turn the gate red at random.
-  A reviewer who was asked to attack the decision wrote that this randomness
-  was a fear and not a measurement, and that a correct program loses no update
-  at four threads, so each failure there is a real fault. Still the reviewer
-  let the one thread stand, and asked that a few programs with `atomic` run at
-  four threads in the gate and that the number be written into the build file.
-  This stood as the third of six decisions in one message. The curator had not
-  read the message, said so, and gave the go. In October FACTS said in so many
-  words that no test of the suites sees anything run in parallel, and nobody
-  took it up.
+  Fortress evaluates the parts of a tuple, the arguments of a call and the
+  rounds of a loop in parallel unless told otherwise. The variable
+  `FORTRESS_THREADS` sets how many threads share this work. The team at Sun had
+  set no number for its tests, so they ran on half the machine's processors.
+  The revival had set it to 1 for both suites, `testSystem` (programs under the
+  interpreter) and `testFast` (mostly compiled programs).
 
-  On 8 October the coordinator named to the curator only the crowded processors
-  and the independence from the shell as reasons, and said that the suites had
-  never been measured with more threads. But `testFast` had passed with two
-  threads on 19 September. This result had been moved a day later from FACTS to
-  its history file.
-done: >-
-  The coordinator named three ways: to keep the 1, to change it at once, or to
-  measure once at four threads after the next batch. It recommended the last,
-  since flaky tests might turn a batch red and nobody could explain them. The
-  curator refused the delay and the reason: a test that becomes flaky when it
-  runs in parallel is written wrong, or shows a fault. The run was made at
-  once.
+  At noon the curator, reading that evaluation is parallel by default, wanted
+  the one thread reopened. The coordinator put this off until the reading was
+  done. In the afternoon the curator met the setting in the skill
+  `fortress-repo` and took the matter up.
+course: >-
+  The coordinator looked up where the 1 came from. On 21 August `testSystem`
+  had been split into four processes at once, and the four interpreters were
+  not to compete for four processors. On 19 September the number was also
+  written into the build file for `testFast`, so that a run did not depend on
+  the shell that called it.
 
-  The brief of the run kept the causes apart. The number was changed only in a
-  worktree. Each test that fails was to be run again alone, three times at four
-  threads and once at one. Nothing was to be mended, and each true fault
-  written into the gap ledger.
+  It put three ways to the curator: keep the 1, change it at once, or first
+  measure one run at four threads. It recommended the measurement, but only
+  after climb batch 11 had been launched. Against changing at once it said that
+  a test that fails only sometimes could turn a batch red with nobody able to
+  explain it.
 
-  Then the number was set to four in the build file and not removed. So each
-  run was parallel, and the same on every machine and from every shell.
-worked: >-
-  Both suites passed, 516 and 1,815 tests, with the counts of the last gate.
-  They ended sooner than in that gate, but on another machine with another
-  load, so this says nothing on the threads.
+  The curator refused both the delay and the reasons. Parallelism belongs to
+  the language, so tests on one thread leave a blind spot. A test that becomes
+  flaky in parallel is written wrong, and something in it has to be atomic.
+  That the machine has only four cores is no reason either. The coordinator
+  started the run at once. It wrote the decision into POSITIONS under the title
+  "The suites run Fortress in parallel", and added that such a failure can also
+  show a defect in Fortress.
 
-  The same evening the engineer who changed the build file ran them again, from
-  a shell in which the variable `JAVA_FLAGS` was not set. One compiled test
-  overflowed its stack, in 8 of 12 runs at four threads and in none at one. In
-  the first run the shell had set a larger stack by this variable and so had
-  hidden the fault. The stack size was then set in the build file too, so that
-  the suites pass from any shell. The fault itself, small stacks in the worker
-  threads of the run time, went into the ledger as row 640.
+  The first run was lost with its container. The second passed: 516 and 1,815
+  tests, the same counts in each class as in the gate of batch 10.
+
+  The number could now be set to 4, or left out as the team had done, which
+  gave 2 on this machine. The curator chose 4, as the coordinator had
+  recommended: each run is then parallel, and the same on every machine and
+  from every shell.
+
+  An Opus worker made the change that evening. It ran the suites from a shell
+  without the project's variables, to show that they did not depend on them.
+  `testFast` failed. `TimingRungT`, a compiled test with a recursion 1,000
+  calls deep, overflowed its stack. Run alone, it failed 8 times out of 12 at
+  four threads and never at one. Above one thread a compiled program runs on
+  worker threads, and these had Java's default stack of 1 MB. The shell of the
+  passing run had set 64 MB through `JAVA_FLAGS`, as the project's usual setup
+  does, and the report on that run had not mentioned it. With 64 MB the test
+  passed all 12 times.
+why_it_lasted: >-
+  The coordinator's argument of 8 October had been answered before. On 19
+  September the curator had leaned toward more threads, to catch at least some
+  faults. The coordinator advised against it, since races would turn the gate
+  red at random. A reviewer called this a fear that nobody had measured: a
+  correct program loses no update at four threads, so each failure there is a
+  real fault. The reviewer still kept the suites at one thread. But the gate
+  was to run 13 programs with `atomic` at four threads, and `testFast` was to
+  be tried once without the setting.
+
+  The curator got this as the third of six decisions in one message, and
+  answered "I am not reading this, but go". On 8 October the curator still
+  believed that the runs at four threads could not stop a batch, as the
+  coordinator had proposed before the review.
+
+  Still on 19 September `testFast` was run on two threads, and it passed. The
+  setting stayed all the same, and a day later the result was moved from FACTS
+  to its history file. On 8 October the coordinator told the curator that the
+  suites had never been measured with more threads.
+
+  On 27 September the blind spot had shown itself. Two threads that load the
+  same generated class for the first time could break a compiled program: 5 of
+  5 runs failed at four threads and none at one (ledger row 417). The suites,
+  on one thread, could not catch this. The remedy was one more program beside
+  the 13. Nobody questioned the setting, though FACTS had said since 16
+  September that no test of the gate sees anything run in parallel.
+method: >-
+  1. Change the setting in a worktree only, and check in `/proc/PID/environ`
+  that it has reached the running tests.
+
+  2. Compare the counts with the last gate class by class, so that a test that
+  silently did not run is seen.
+
+  3. Run each test that fails alone, three times at four threads and once at
+  one. This separates what always fails in parallel, what fails sometimes, and
+  what has nothing to do with threads.
+
+  4. Mend nothing in the same run. A defect of Fortress gets a row in the gap
+  ledger, also when a setting makes the test pass.
+
+  5. Run once more from a shell without `FORTRESS_THREADS` and `JAVA_FLAGS`.
+  Only this step found the overflow.
+outcome: >-
+  The build file sets four threads for both suites, and a stack of 64 MB for
+  the compiled programs that `testFast` starts. With this both suites passed
+  twice from the bare shell. The overflow itself went into the ledger as row
+  640, since the larger stack only hides it.
+
+  `harness-one.sh` and `junit.sh`, by which workers run single tests, went to
+  four threads too. A program that a worker starts directly still ran on one
+  thread, because the usual setup of the shell sets 1.
 open: >-
-  One run that passes proves no absence of races. And 112 tests of the
-  interpreter are expected to fail and take any error for the expected one, so
-  a race inside them would read as a pass.
+  A rare race can pass a few runs unseen. And 112 tests of the interpreter are
+  expected to fail and take any exception for the expected one, so a race that
+  throws inside them reads as a pass.
+
+  The curator had not yet answered the page on which the stack size and the
+  four threads of the two scripts stood as defaults.
 from:
-  matter: 91e0d234-60a6.1,2 b2dc35a5-4878.1,2 813e732b-893f.11
-  wrong: 5aca676c-57f0.2,3
-  why: >-
-    5aca676c-57f0.3,4 f6432d59-ab0c.3 ab6d01a4-083d.5,6 653cbf40-4b34.9
-    f7b88309-9b45.10,11,12 893e4b94-e79c.1 34534a08-84a6.1,2
-  done: >-
-    5aca676c-57f0.5,6,7,8 291b1375-3111.5,6,7,8,9 6e74a285-2e55.2,3,4,12
-    044f0fdb-e898.5,6 866be7a7-2be0.2
-  worked: 044f0fdb-e898.1,2 aca638ce-b4ea.3,4 f7d948c5-7b22.8,9
-  open: 044f0fdb-e898.3
+  matter: 5aca676c-57f0.3 4ff6ad33-32f3.1,2,4 b2dc35a5-4878.1 91e0d234-60a6.1,2
+  course: >-
+    5aca676c-57f0.1,3,4,5,6,7,8 291b1375-3111.5,6,7,8,9 6e74a285-2e55.1,4
+    810d810e-0347.3 044f0fdb-e898.1,4,5,6 39653ca0-437a.1,6 866be7a7-2be0.1,2
+    5ebc6b0d-8462.5,12 f7d948c5-7b22.8
+  why_it_lasted: >-
+    4ff6ad33-32f3.3 f6432d59-ab0c.3 ab6d01a4-083d.5,6,7 653cbf40-4b34.9
+    f7b88309-9b45.10,11,12 893e4b94-e79c.1 34534a08-84a6.1,2 0fc13409-b629.1
+    5aca676c-57f0.2 6b7286c1-ef94.1 66746685-6e62.1,3
+  method: 6e74a285-2e55.1,2,3 f7d948c5-7b22.1
+  outcome: f7d948c5-7b22.1,8,9,12
+  open: 044f0fdb-e898.3 f7d948c5-7b22.11,12
 commits: >-
-  e0f550094e the setting of August, a0fcf0a966 that of September and the run
-  with two threads, 8c8ace2110 the decision, 7a12465684 the run, 4e0f344216
-  four threads in the build file, 840368f922 the stack size, 93eda3889f the
-  result of September moved out of FACTS
+  e0f550094e the setting of August, a0fcf0a966 that of September with the run
+  on two threads, 93eda3889f its result moved out of FACTS, e893a3e008 row 417,
+  8765fd78e1 the sentence in FACTS, 8c8ace2110 the decision, 7a12465684 the run
+  that passed, ea0febd214 the choice of four, 4e0f344216 four threads in the
+  build file, 840368f922 the stack, 0c96188d04 row 640
 workers: >-
-  a61080e3cc4d93a4e the run, a994ab7b779358b74 the build file and the overflow
+  a61080e3cc4d93a4e the run at four threads, a994ab7b779358b74 the build file
+  and the overflow
 docs: >-
-  coordinator/process-decisions-review-1.md,
   coordinator/process-engineering/suites-at-four-threads.md,
-  coordinator/process-engineering/build-efficiency.md
-phases: 43
+  coordinator/process-engineering/build-efficiency.md,
+  coordinator/process-decisions-review-1.md, coordinator/FACTS-history.md
+phases: 41, 43
 kind: tests and gate, check that misses the fault

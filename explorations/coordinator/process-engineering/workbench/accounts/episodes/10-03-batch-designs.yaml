@@ -1,99 +1,130 @@
 episode: >-
   Climb batch workflow, one fixed script or a new design for each batch: six
-  designs by fresh workers, priced against batch 10; the number of agents
-  decides the cost, and the question stayed open
+  designs for batch 10 on paper, each shaped by its brief, priced at 4.5M to
+  37M tokens; the question stayed open
 when: 2026-10-03
 matter: >-
-  Batches 8 and 9 had cost 7.7M and 6.9M tokens, and 31 percent of the week's
-  limit was gone on its first day. Each batch ran through the same script,
-  which had been mended after each review. The curator asked whether this fixed
-  form holds the project back, whether the curator's own many corrections of it
-  had spoiled what a model would do by itself, and what a model would design
-  from the goals of a batch alone. The designs were to be made and not run.
-  Token counts in this account are tokens written: new input and what goes into
-  the prompt cache, without cached reads and output.
-wrong: >-
-  The first two designs, one by Fable and one by Opus, were spoiled as an
-  answer. Their brief kept the script from the designers. But it pointed them
-  to the batch's record, whose first section had the last batch's cost by stage
-  and whose texts on the single rungs named the skeptic and the gate. It gave
-  them the project's rule on which model does what, and asked for an estimate
-  of the cost. The Opus designer was not to open the last three sections of
-  that record. But the file viewer gave it the file in two pages, and the
-  second held them. The designer said so, and marked the four numbers that it
-  had used from there. Both designs came out as the existing workflow with a
-  cheaper end. The coordinator had reported them as blind. The curator noticed
-  from the summary that both looked for savings in the landing. A designer who
-  knew nothing of the workflow could not have known that its landing is dear.
+  All climb batches ran by one workflow script: a worker for each change,
+  called a rung, a skeptic who tries to refute it, a judge and a repair where
+  the skeptic refuses, then the merge, a review of the merged code, the test
+  run called the gate, and the landing. It had been mended after each batch by
+  the curator's remarks. Now that batches 8 and 9 had cost 7.7M and 6.9M
+  tokens, the curator asked whether these remarks had kept the models from
+  something better, and whether each batch should get a fresh design, made from
+  its goals alone. So Opus and Fable were each to design a workflow for batch
+  10, which was running just then, and nobody was to run it.
+course: >-
+  1. The first two designers were not to see the script. But their brief sent
+  them to the batch's record for the goals. The record held the cost of batch 9
+  by stage, and named the skeptic and the gate. Both came back with the
+  project's own workflow and a cheaper end. The coordinator had called them
+  blind to it. The curator saw that they were not: both looked for savings in
+  the landing, and only somebody who knows the workflow knows that its landing
+  is dear.
+
+  2. The curator called the experiment spoiled, and a second pair was agreed. A
+  Sonnet worker first wrote down what the batch had to achieve: for each piece
+  of work the fault, the files, the decisions that bind it, and what "done"
+  means. It added five rules of the curator's and the machine's times and
+  prices, but no cost of an earlier batch. Words such as rung, skeptic, judge
+  and gate were forbidden, and the worker and then the coordinator searched for
+  them. Of the project's notes the designers were told to read only this brief,
+  the gap ledger and one note on the repository. One leak stayed: CLAUDE.md,
+  which every agent gets, named the gate.
+
+  3. Now the designs were unlike the project's and unlike each other. Fable cut
+  the work into nine parts, with a checklist by Sonnet after each and a real
+  review only for the three hardest. Opus took six workers, and had reviewers
+  read while the test suites ran. Both gave the hardest work to Fable and
+  everything mechanical to Sonnet. Neither had a judge or a review of the
+  merged code.
+
+  4. Blinding had a price. Both designers asked how a change in the library can
+  start from a failing test, if only the compiler's checker sees the fault.
+  That was already decided: the test is the distance, the number of errors that
+  the checker reports on the library. The decision had been left out of the
+  brief together with the words about the workflow.
+
+  5. The curator asked who had made the estimates of cost in the designs. The
+  designers had, because both briefs asked, so all four were made with an eye
+  on cost. For a third pair the curator wanted cost to be no limit, no estimate
+  asked, and the pricing done by somebody else. So that these designers need
+  not find out anew how to build, test and survive a restart in this
+  repository, the project's first skill, `fortress-repo`, was written before.
+  It says how each thing is done, and leaves out how the project divides a
+  batch among agents.
+
+  6. Both of the third pair spent the freedom on reading and checking. Opus cut
+  the work into 22 units, had critics attack the plan of each before any edit,
+  and let three skeptics rule on each serious finding. Fable had each of 24
+  groups of faults diagnosed twice.
 method: >-
-  1. A second pair, blind. A Sonnet worker first wrote what the batch had to
-  achieve, without a word of the workflow (skeptic, gate, judge, rung) and
-  without past costs: for each piece the fault, the files, the decisions that
-  bind it, and what "done" means. Of the curator's standing rules only five
-  were given: test first and the test kept, the suites green before anything
-  reaches `main`, nothing built or run twice, nothing committed but what `main`
-  should hold, and each change of the language written into the specification.
-  The machine came as a list of facts and prices. First the writer of the brief
-  and then the coordinator searched it for the forbidden words. The designers
-  could open nothing else of the coordinator's files, and chose for themselves
-  which model does what. One leak stayed: CLAUDE.md goes to every agent.
-
-  2. A third pair, since the curator saw that a request for an estimate changes
-  a design. These two designers were told that cost is no limit, and were not
-  asked for an estimate. They also got a first skill on how to build, test and
-  survive restarts in this repository, so that they would not invent that anew.
-
-  3. One Opus worker priced all six by one method, on what each role of batch
-  10 had really written: per agent its start, what it reads before its task,
-  and the task. Where a design splits a rung among several agents, each was
-  priced above its share, because 35 percent of a rung's work, the reading of
-  the area above all, does not shrink. An agent with a third of a rung was thus
-  priced at 57 percent of the whole rung.
+  One Opus worker priced all six designs on what each role of batch 10 had
+  really written. An agent costs its start, what it reads before its task, and
+  the task, taken from the nearest role. Where a design divides a rung, 35
+  percent of the rung's work was charged to every part, since each has to read
+  the same code, build, and write its test first.
 result: >-
-  Batch 10 as run: 6.26M tokens, 21 agents, 5.5 hours. The first pair: 5.3M
-  (Fable) and 5.2M (Opus). The blind pair: 7.5M with 46 agents (Fable) and 4.5M
-  with 18 (Opus). Without a limit: 31M with some 220 agents and 27 hours
-  (Opus), 37M with 211 agents and 36 hours (Fable), 33M of it on Fable's scarce
-  quota.
+  Batch 10 as it ran: 6.3M tokens written, 21 agents, 5.5 hours.
 
-  An agent costs 40K to 95K tokens before it begins, and each part of a split
-  rung reads about a third of the whole again. After the number of agents come
-  the number of checkers for each finding and the rounds of review. What the
-  most expensive designs bought was a check of the brief and the plans before
-  any edit, three agents who try to refute each finding, and a last judge who
-  asks whether everything that "done" means is there.
+  First pair: Fable 5.3M with 18 agents, Opus 5.2M with 15.
 
-  The four designers who were asked for an estimate were poor at it. All four
-  put the time 1.3 to 2 times too high. The two Opus designers put the checking
-  0.7M to 1.2M too low. The estimate of the first Fable designer matched the
-  price only because its errors cancelled out.
-worked: >-
-  The designs gave ideas that could be taken one by one, each with a price: a
-  repair without a second skeptic, a judge only where worker and skeptic
-  disagree, a checker that mends what it finds, briefs cut to what a role uses.
-  And fresh eyes on the content of the batch helped. The blind Opus designer
-  saw that a test asked of rung C needs a type which the compiler's library
-  does not have. The planner had not seen it. The hint came too late for batch
-  10. C's worker had run into the missing type and guarded against it in only
-  one of the places where it matters, and the refusal that followed cost 0.65M
-  tokens.
+  Blind pair: Fable 7.5M with 46 agents, Opus 4.5M with 18.
+
+  Without a limit: Opus 31M with some 220 agents in 27 hours, Fable 37M with
+  some 211 in 36 hours, 33M of it on Fable's scarce quota.
+outcome: >-
+  The number of agents decides the cost. Each costs 40K to 95K tokens before it
+  begins, and each part of a divided rung pays for about a third of the whole
+  again. For five times the tokens, the unlimited Opus design bought checks
+  that batch 10 had lacked: of the brief and the plans before any edit, and at
+  the end of everything that "done" means.
+
+  A designer's own estimate is a poor guide. By the later prices all four put
+  the time 1.3 to 2 times too high, and the Opus designers put the checking
+  0.7M to 1.2M tokens too low.
+
+  The three pairs suggest that a design gives back what its brief holds: the
+  old workflow, a limit of cost, or freedom from it. But each brief was tried
+  only once with each model, and more than one thing changed from pair to pair.
+
+  Single ideas can be had without the whole design: a judge only where worker
+  and skeptic disagree, no second skeptic after a repair, and a log of every
+  build and test run by the state of the code, so that none is repeated.
+
+  Fresh eyes also helped with the content. The blind Opus designer saw that a
+  test asked of one rung needs a type which the compiler's library does not
+  declare, and which the batch's record had missed. The hint came too late: the
+  rung's worker had already guarded against the gap in part only, and the
+  refusal cost 0.65M tokens.
 open: >-
-  The question itself: one fixed script, or a design for each batch. The prices
-  were on the curator's page, and no answer was given. None of the six was run,
-  so their prices are worked out and not measured.
+  Whether to keep one fixed script or design a workflow for each batch was put
+  to the curator with the prices, and no answer came that day. For the second
+  spoke the curator's thought that a brief of content alone could be written
+  for each batch and a workflow designed from it. Against it stood that the
+  script had been shaped by every kind of work met so far, and the blind
+  designs by this one batch.
+
+  No design was run, so the prices are reckoned, and what the workflows would
+  find was not compared. A comparison by Fable and designs for the whole
+  project were agreed and still to come.
 from:
   matter: >-
-    8695d30b-c383.1 e45ae90e-b7d9.7,10,21,25 a4feba64-496e.18,19,24
-    75be9a4d-7e9f.2 e70024c1-9fd7.3
-  wrong: >-
-    649c2e11-4d25.2 f23fa073-31ca.4,5,6 afd759f8-3826.2,8 1fd9843e-efe5.3,4
-    da009f90-ad0e.7
-  method: >-
-    b74fce7a-fb42.1,2 da009f90-ad0e.6,7 dba2fbe5-a8ce.1 f3a95197-a61e.4,5
-    78a02b35-cda0.2,3,5 d62dfbbd-c5d2.3,4,7 96118fdc-1cbc.5 634ebd87-13ec.3
-  result: f141f375-e7f1.2 33efad87-f2e5.2,3,4,5
-  worked: 32d14531-8ff3.4,5 4df0237f-63cd.1
-  open: d62dfbbd-c5d2.5 4df0237f-63cd.3
+    e70024c1-9fd7.3 e45ae90e-b7d9.6,7,10,21,22 a4feba64-496e.18,19,24
+    75be9a4d-7e9f.2 b74fce7a-fb42.1,2
+  course: >-
+    c827c8eb-2956.3 ffa9cbf2-a601.1 649c2e11-4d25.1,2 f23fa073-31ca.4,5,6
+    afd759f8-3826.2,7,8 1fd9843e-efe5.3,4,5 da009f90-ad0e.6,7,8 dba2fbe5-a8ce.1
+    9aedf099-aa3b.1,2,5,6 f3a95197-a61e.4,6 822306f3-ac50.1,2,3
+    32d14531-8ff3.1,2,3 18344254-e55b.2 78a02b35-cda0.2,3,4,5
+    f9eda3cb-3e6e.1,2,3 d62dfbbd-c5d2.2,3,4,7,8 96118fdc-1cbc.3,5
+    3f902948-2a32.1 8bcc0816-399a.2 634ebd87-13ec.1,2
+  method: 634ebd87-13ec.3 33efad87-f2e5.1
+  result: f141f375-e7f1.2 33efad87-f2e5.1,2,5
+  outcome: 33efad87-f2e5.3,4 afd759f8-3826.2 f9eda3cb-3e6e.3 32d14531-8ff3.4
+  open: >-
+    4df0237f-63cd.3 d62dfbbd-c5d2.5 78a02b35-cda0.6,8,9,11 c827c8eb-2956.4,5
+    b74fce7a-fb42.1,3
 commits: >-
   a394c4196b and 57c4004b65 the first pair, 909f5bde4f its brief, a0d85e80f5
   the blind brief, 3095ef978b and f7d66bcd42 the blind pair, 7dc026de4e and
@@ -109,6 +140,8 @@ docs:
   coordinator/process-engineering/evidence/batch-10-designs/\
   design-batch10-brief.md,
   coordinator/process-engineering/evidence/batch-10-designs/blind-brief/\
-  requirements.md, reviews/batch-10-review.md"
-phases: 36
-kind: climb batch, measuring, comparison or trial
+  requirements.md,
+  coordinator/process-engineering/evidence/batch-10-designs/\
+  design-batch10-blind-opus.md, reviews/batch-10-review.md"
+phases: 36, 37
+kind: climb batch, workers and briefs, comparison or trial

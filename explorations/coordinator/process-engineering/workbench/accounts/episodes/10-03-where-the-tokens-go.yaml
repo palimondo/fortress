@@ -1,89 +1,140 @@
 episode: >-
-  Tokens of a climb batch, where they go: a count over the 43 agents of batches
-  8 and 9 by role and by what each call was for; a fifth went into starts, a
-  quarter into thinking, 43 percent into the checking roles
+  Tokens of a climb batch, where they go: counted by role over 43 agents, a
+  fifth of it into their starts; a text that all share is read from the prompt
+  cache only as an agent type
 when: 2026-10-03
 matter: >-
-  Batches 8 and 9 had written 7.7M and 6.9M tokens. The curator had seen only
-  sums for each batch and role, and asked what an agent does inside its role,
-  whether all of it is justified, and whether parts that several agents share
-  could be paid once. Checking and checking again was accepted as the price of
-  quality. The question was whether that is all.
+  In a climb batch several workers each make a change to Fortress, a rung, and
+  a skeptic checks it. After a refusal a judge rules, another agent repairs,
+  and a second skeptic checks again. Then the rungs are merged, the merged code
+  is reviewed, the gate runs all suites, and an agent commits. Batches 8 and 9
+  had written 7.7M and 6.9M tokens, counted without cached reads and output.
+  That was too much for the week's limit, and the curator wanted to know where
+  the waste is.
+course: >-
+  First the obvious suspects fell away. Since batch 9 the worktrees shared one
+  build, which had saved hours but hardly any tokens. Long waits, after which
+  an agent writes its whole context into the cache again, had cost the probe P1
+  6.6M that night, but P1 ran outside the batches. The two batches had one such
+  loss, of 0.46M. What was left was how much the agents read, and how many
+  there are.
+
+  The curator then asked what an agent does inside its role. Checking twice is
+  an accepted price of quality: is that all of it? Why do workers still
+  explore, although the record is handed to them? And could parts that several
+  agents share be paid once? A Sonnet worker made the count in half an hour.
+
+  The count named eight levers. The curator took up the largest, to let the
+  agents share their identical start through the prompt cache, but remembered
+  from the first design of the workflow that only a whole identical message is
+  read from there. So the curator asked for a search of the record and for a
+  way around it.
+
+  The memory was right. A probe on 18 September had shown it, and the plan of
+  the workflow had then judged that a way around was not worth the work. But
+  the shared opening had grown since then from 7K tokens to 11K or more, and
+  over 20 agents wrote it in each batch. A new probe confirmed the rule. The
+  way around it, an agent type, had to wait five hours for a restart of the
+  session's process, and then worked in a small test.
 method: >-
-  1. A Sonnet worker read the transcripts of all 43 agents by script, and
-  nothing was run. It counted what was written to the prompt cache and new
-  input, and left out cached reads and output. "Tokens written" means this
-  here. It counted each message once, by its ID. A usage record repeats for
-  each part of a message, so a plain sum counts too much. The totals agreed
-  with those of the two batch reviews.
+  1. Scripts read the transcripts of all 43 agents, and nothing was run. Each
+  message was counted once, by its ID, since its usage record repeats for each
+  of its parts.
 
-  2. For each role it split off the start: the system prompt with the tools,
-  what the harness adds, and the brief. It sorted every later call by what it
-  was for: the record, the source, searches, edits, builds and tests, reports,
-  git. What a call added to the context beyond its result it took for the
-  agent's own thinking, since the transcripts keep the thinking blocks empty.
+  2. For each role the start was split off: the system prompt with the tools,
+  what the harness adds, and the brief. Later calls were sorted by what they
+  were for. What the context grew by beyond calls and results was taken for
+  thinking, since the transcripts keep the thinking blocks empty.
 
-  3. It compared the lines that agents of one batch had read, to find what
-  several had read alike, and the files that they read with those that their
-  brief, their selection from the record, FACTS or INDEX name, to find what
-  they had explored on their own.
-
-  4. It wrote down levers, each with its saving for a batch, the evidence, and
-  its price or risk. It was told to recommend nothing.
+  3. The lines that agents of one batch had read were compared.
 result: >-
-  By what the tokens went into: 19.5 percent was the start of the agents. Each
-  had 69K to 108K tokens in its context before it did anything, a part of them
-  read from the cache. 27 percent was their own thinking, the largest single
-  part. 40 percent was what their calls brought back, and 10 percent the text
-  of the calls themselves. 3 percent went into a context that was written a
-  second time, nearly all of it by one worker of batch 8, whose cache was gone
-  after a single wait of 289 seconds. By the review of that batch two other
-  workers kept theirs through 292 and 297 seconds, so the five minutes for
-  which a cache lives are no exact limit.
+  Checking is not all of it. The roles that check or judge wrote 43 percent,
+  the workers 37.
 
-  By who wrote them: 43 percent went to the roles that check or judge, 37
-  percent to the workers who make the change, and the rest to those who repair,
-  merge and commit. What follows a refusal (judge, repair, second skeptic) was
-  23 percent, with two refusals in each batch. For the second skeptic, the
-  judge, the gate and the agent that commits, the start alone was a third to
-  more than a half of all that they wrote.
+  The start of the agents took 19.5 percent, 1.4M a batch, and 0.9M of this was
+  the same text for all. For a judge it was a third of all that it wrote, for
+  the gate more than a half. The agents' own thinking was the largest part, 27
+  percent. Whether it was needed, the count cannot say.
 
-  Exploring was small: what a worker read or searched beyond the files that its
-  brief names was 10 percent of its tokens, more than half of it searches. No
-  agent opened INDEX. 29 percent of what agents read had been read by an
-  earlier agent of the same batch. Only 4 percent of what an agent read had it
-  already read itself.
+  What follows a refusal took 23 percent, with two refusals in each batch.
 
-  The dearest levers. To let agents share their identical start through the
-  cache: 0.15M to 0.24M tokens a batch as things stood, up to 0.9M if it could
-  be kept warm. To make several reads in one turn, since 61 percent of the
-  thinking came in turns that follow one read with the next: 0.3M to 0.4M. To
-  let the review of the merged code mend a finding that is only text, in place
-  of a judge and a repair for one sentence: 0.3M. To run the gate as a script,
-  with an agent only when it fails: 0.12M to 0.24M. The four others lay at
-  0.12M or below. The agents after the worker would read only that part of the
-  briefing which the worker had not read. The opening that all briefs share
-  would be cut to what each role needs. The agent who reviews the merged code
-  would get a digest from the one who merged it. And the brief would name the
-  places in the files, to save searches. All eight together came to 1M to 1.5M,
-  15 to 20 percent of a batch.
-worked: >-
-  The first lever was tried the same day, on a small scale, and worked. The
-  count also gave the prices by which designs for the batch workflow were
-  compared that evening.
+  Exploring was small: 10 percent of a worker's tokens went beyond the files
+  that its brief names, more than half of that into searches.
+
+  Of all that agents read, 29 percent had been read by an earlier agent of the
+  batch. Most of that is no waste, since a skeptic has to look at the code in
+  order to check it.
+levers: >-
+  The eight together came to 1M to 1.5M a batch, but they overlap. The main
+  ones, with their savings:
+
+  1. The identical start shared through the cache: 0.15M to 0.24M, and up to
+  0.9M if the cache could be kept warm. Another lever, to cut the shared
+  opening to what each role needs, works against this one.
+
+  2. Several reads in one turn: 0.3M to 0.4M, if the thinking between them
+  falls away, which was not tested.
+
+  3. The review of the merged code mends a finding that is only text: 0.3M.
+  Twice a judge and a repairer had written 0.4M for one sentence. But one of
+  these judges had found two errors in what the review proposed, so the review
+  would have to check it against the code.
+
+  4. The gate as a script, with an agent only when it fails: 0.12M to 0.24M.
+test: >-
+  1. Of three ordinary agents, the second had the first one's message word for
+  word and read all 62K tokens from the cache. The third, with another last
+  line, read only the 35K of system prompt and tools and wrote its whole
+  message anew. The cache can be read only up to the end of the system prompt
+  or the end of a message.
+
+  2. So the shared text has to go into the system prompt. A file in
+  `.claude/agents/` makes an agent type: a head with name, description, model
+  and tools, and below it the system prompt. A workflow script starts such an
+  agent with the option `agentType`. The harness finds a new type only after
+  the session's process has started again.
+
+  3. Three agents of one type, with 40K characters of text and one tool,
+  started within a minute. The first wrote 21K tokens. The others read 17K from
+  the cache and wrote 4K each. Even the first start was smaller than the system
+  prompt and tools of an ordinary agent, which no report of the day remarks on.
+outcome: >-
+  The number of agents turned out to decide the cost most. When new designs for
+  the workflow were priced that evening on what batch 10 had written, an agent
+  cost 40K to 95K tokens before its task began.
+
+  That a type's system prompt is shared went into FACTS. The gain would be less
+  than the 1.5M that the coordinator named, the starts of all agents of batch
+  10, since these hold each agent's own brief too.
 open: >-
-  Whether the thinking was needed: the count cannot say. That fewer turns would
-  bring less thinking was an assumption, and nobody had tested it. None of the
-  levers was built that day.
+  The curator did not answer the result of the test, and the other levers were
+  neither chosen nor refused. Not tried were an agent that only keeps the cache
+  warm, and one identical message for all, after which each fetches its own
+  part from a script. How a brief shapes what a worker does, which the curator
+  had also asked, the count did not measure.
 from:
-  matter: a4feba64-496e.11,12,13,14,15,31,32
-  method: b74fce7a-fb42.1 b1937487-cee7.2
-  result: b1937487-cee7.1,4,5,6,7,8
-  worked: ee34cc83-9f5d.1 634ebd87-13ec.3
-commits: 67497a77ff the count
-workers: a65c4632fd664fceb the count
+  matter: e45ae90e-b7d9.12,13,14 297560f0-870f.6 e70024c1-9fd7.3
+  course: >-
+    ab431e79-44e0.1,3 ce46f356-c974.2,4 a4feba64-496e.11,12,13,14,15,18,31,32
+    8fc0eb90-bd3f.9,10 b74fce7a-fb42.1 c827c8eb-2956.2 88faad29-cff8.1,2,3
+    95d1c220-3150.1,3 25a89329-6e00.1,2,3
+  method: c827c8eb-2956.2 b1937487-cee7.2
+  result: b1937487-cee7.4,5
+  levers: b1937487-cee7.1,6,7,8 25a89329-6e00.5
+  test: 95d1c220-3150.3 25a89329-6e00.1,2 ee34cc83-9f5d.1
+  outcome: ee34cc83-9f5d.1,2 f141f375-e7f1.2 33efad87-f2e5.1
+  open: ee34cc83-9f5d.2 25a89329-6e00.4 95d1c220-3150.4 a4feba64-496e.32
+commits: >-
+  67497a77ff the count, 4262ae72fa the first test in FACTS, 3e0cb7c8b8 the
+  second, 050ee40073 the prices of the designs
+workers: >-
+  a65c4632fd664fceb the count, aff6c4395e6efec0a afb52f5640c17f428
+  a6d1bbf046731ff48 the first test, a50491a4b7bdf1549 a2d9f9b6e2cc923aa
+  af3589a595f745386 the second
 docs: >-
-  coordinator/process-engineering/labor.md, reviews/batch-8-review.md,
-  reviews/batch-9-review.md
+  coordinator/process-engineering/labor.md, coordinator/batched-climb-plan.md,
+  coordinator/process-engineering/evidence/batch-10-designs/design-pricing.md,
+  reviews/batch-8-review.md, reviews/batch-9-review.md,
+  reviews/batch-10-review.md
 phases: 36
 kind: climb batch, measuring, waste of tokens or time

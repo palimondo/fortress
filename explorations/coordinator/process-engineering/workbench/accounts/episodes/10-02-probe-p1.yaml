@@ -1,0 +1,138 @@
+episode: >-
+  Probe P1, a worker outside the batches, wrote 7.0M tokens where 0.5M were
+  expected, since each long wait lost its prompt cache; an accidental stop
+  showed it, and killed five other workers too
+when: 2026-10-02 to 2026-10-03
+matter: >-
+  In the evening of 2 October, when the curator had gone to bed, the planner of
+  climb batch 9 named a question that a trial should settle. A `SUM` that does
+  not name the type of its elements stopped the interpreter, and with it the
+  smoke test and 18 of the team's 21 demos. Which type should the interpreter
+  take? The coordinator at once started an Opus worker on it, the probe P1. It
+  was not in the plan for the night that the curator had approved, and the
+  coordinator went by the curator's standing go for batches. In the morning P1
+  had cost as much as a whole batch, and the curator did not know what it was.
+course: >-
+  P1's brief asked for a trial of each possible way: a changed interpreter, run
+  on small programs, the smoke test, the demos and the whole test suite. It
+  named an expected cost, 0.5M tokens written, and said nothing on how to wait.
+
+  P1 waited for each stage in a single command, for six to ten minutes. A
+  worker's prompt cache lives five minutes, so after each such wait the next
+  call wrote the whole context again, 240,000 to 410,000 tokens. This was
+  known. The review of batch 8, committed 18 minutes before P1 started, told of
+  such a loss, and the batch script got a limit on waits the same evening. But
+  P1's brief was written by hand, and nobody carried the limit over.
+
+  At 23:35 a restart of the machine ended P1, at 3.75M. The coordinator told
+  the curator of the restart without this number, and let P1 rest until batch 9
+  had landed. But batch 9, which had run beside P1, changed the very code that
+  P1 was trying out. So when the coordinator woke P1 at 03:24, everything had
+  to be measured again, and no number of the first run was used. The message
+  that woke it named neither a cost nor a limit on waits, and nobody had looked
+  at what P1 had written. Another 3.2M followed.
+
+  The coordinator's check-ins of the night read only the state of the batch.
+  The curator got status lines, that P1 was running and concerned the smoke
+  test.
+
+  At 04:49 the curator hit by accident the button that stops the coordinator's
+  turn. With it died all six workers that the coordinator had started with the
+  Agent tool: P1, a review by Fable for which batch 10 waited, and four that
+  studied the sharing of build caches. The coordinator sent each a message to
+  go on, as it had woken P1 after the restart. The harness refused all six,
+  since the user had stopped them. Only now did the coordinator count what P1
+  had written.
+
+  It proposed to start only the review again. The curator had all six started
+  again, and would rather have had them go on from where they were.
+
+  The curator then asked what P1 was and what made it worth its cost. A search
+  of the talk showed that until then no message had said what P1 wanted to find
+  out, what it might cost or what it was good for. The coordinator recommended
+  to let it finish. The curator asked why a probe has to run so long. The long
+  waits came from the suite, 13 to 18 minutes for each way, as the coordinator
+  had ordered, though the gate runs it anyway for the way that gets built. So
+  the curator had P1 told to start no further run of the suite. Two ways went
+  without one, and nothing was lost, since both failed on the demos already.
+
+  The coordinator proposed four measures for every worker outside a batch: to
+  ask the curator first, a limit on each wait, a ceiling for the spending, and
+  a look at it at every check-in. The curator refused nearly all of it. To
+  watch what it has started is the coordinator's job, and one instruction to P1
+  would have been enough. The coordinator then wrote a rule that still gave
+  every such worker an estimate and a watch. The curator refused this too: only
+  long runs are meant.
+waiting: >-
+  The new P1 read at the head of its brief that no command may wait longer than
+  some 240 seconds, and why. A long run goes into the background with a log.
+  The worker calls `timeout 230 bash -c 'until grep -q "w2 done" LOG; do sleep
+  15; done'` again and again until the line is there. Each call costs next to
+  nothing and keeps the cache alive. The batch script allowed 270 seconds,
+  which the review of batch 8 called a thin margin: one agent had lost its
+  cache after 289.
+successors: >-
+  Each new worker got the old brief. Before it stood what was finished, what
+  had been cut in the middle, and where it all lay on the disk: worktrees,
+  scripts, drafts, half an edit. So P1 kept the measurements of its first way.
+
+  Four briefs also named the transcript of the predecessor. The new reviewer,
+  on Fable, was ended by a safety filter of the API as it printed the end of
+  that transcript. The three on Opus and Sonnet were not. The reviewer's brief
+  had asked for the "last reasoning or tool steps", the others only for steps
+  and findings. Whether the model or these words mattered is not known. A third
+  reviewer was told to open no transcript, and finished.
+outcome: >-
+  The new P1 was done in two hours, with 0.22M, and never wrote its whole
+  context again. Of the 7.0M before, 6.6M had been such rewrites.
+
+  Three ways make the smoke test and 14 of the 18 demos run: to take the type
+  `Any`, to take the bound without its mention of the parameter, or to leave
+  the parameter open. P1 had also made the base builds of batches 9 and 10.
+
+  POSITIONS got the rule "The coordinator watches what it launches", only for a
+  long or large run outside a batch, such as a probe that runs suites for an
+  hour. Its brief says how to wait. When it passes its estimate, the
+  coordinator sends an instruction or stops it. The curator need not be asked
+  before a probe.
+open: >-
+  Fable was to choose among the three ways before batch 11 is planned.
+
+  The rule does not say what the curator is told of a long run at its start.
+
+  The harness had refused before the curator said a word about the stopped
+  workers. Whether that word would have changed it was not tried.
+from:
+  matter: >-
+    bcce7cd3-7779.1 e48f3c0a-c06b.2 d0be7c75-eebc.1,2 5df04c80-dc76.3,4,5
+    b688e18f-2d09.1,5
+  course: >-
+    e48f3c0a-c06b.4 d1021ec3-3912.4 6704462b-362b.1,3 88075c41-42af.4
+    5df04c80-dc76.1,6,7,9,10,11,12 e70024c1-9fd7.6,17 859eecf8-177f.1,2,3
+    5164e786-269e.1,4,5,6 f7aae04a-7f28.1 120056a7-2120.1 a29eac0e-a16e.2,3
+    68a82327-fd78.1 e04d3a65-85fc.1 b688e18f-2d09.3,6,7,10
+    9cf1b854-6f2e.4,8,9,11 a4feba64-496e.2,3,4,5,6 8fc0eb90-bd3f.2,3,4,5,6
+    329c9103-c8f5.1 b1d28c9f-4e3b.1 29772876-0ac7.1,2 a2303b1a-5c08.2
+    e612b5ad-ef84.5,6,7
+  waiting: 7e1ea50d-0bba.1 75c1be78-e212.1,2,3
+  successors: e612b5ad-ef84.1,4 120056a7-2120.3 a0c1cdf1-d544.1,2
+  outcome: 92435c4f-38f1.1,2 9cf1b854-6f2e.8 a2303b1a-5c08.2 75c1be78-e212.1
+  open: 92435c4f-38f1.3 a2303b1a-5c08.2 a29eac0e-a16e.2
+commits: >-
+  418a619247 batch 9's record, which names the probe, fe8d8e5404 the limit on
+  waits in the batch script, 41477de163, 04dea81ea6 and 6a5196515a the entries
+  in FACTS, b3e03bbc7c the history of P1, e11eb8bb73 and 863b655460 the rule
+  and its narrowing, fd2c6ea107 what P1 found
+workers: >-
+  a97ab1ee45703a9e3 the planner of batch 9, af9b2c3ba93eb9c88 P1,
+  a05404baca0acecfc its successor, a70af2fd08f2ec769 what the curator had been
+  told, a8deca6723d91543c a5df3c849ca811190 a8cca16263bc73847 the three starts
+  of the review, a050c1062f45dc28a and a8170b0f1444839ac the searches anew,
+  a5447174b5cee7965 and a84f7617418c51268 the engineers anew
+docs: >-
+  coordinator/process-engineering/p1-cost.md,
+  compile-ladder/plan-9/probes/P1.md, reviews/batch-8-review.md
+phases: 35, 36
+kind: >-
+  workers and briefs, container and platform, waste of tokens or time, failure
+  without a sign

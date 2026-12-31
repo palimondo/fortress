@@ -1,106 +1,130 @@
 episode: >-
-  Container lost, 8 October: rebuilt empty, since the platform clones the
-  branch from which the session was created and that had been deleted; then two
-  coordinator sessions worked at once
+  Container lost, 8 October: rebuilt empty, since the branch from which the
+  session was created had been deleted; then two coordinator sessions worked at
+  once and their transcript backups collided
 when: 2026-10-08
 matter: >-
-  The coordinator works in a cloud container that the platform can stop,
-  restart or replace. On 8 October the machine restarted at 15:52 UTC with its
-  disk as it had been at 14:10. At 16:50 the container was gone, and the
-  curator read that "the requested branch or commit was not found in the
-  repository".
-wrong: >-
-  The new container had an empty repository, no worktrees, none of the build
-  tools and a short copy of the conversation, 6 MB of 250. The curator took the
-  session for dead, opened a second one and had it restore everything. At 17:17
-  the first came back by itself. So two coordinators ran the setup, wrote notes
-  on the loss, and were about to start the same work. The second noticed
-  foreign commits on `main` before its first commit, and stopped.
+  The coordinator is a session in a cloud container, which the platform can
+  stop, restart or replace. On 8 October the container was lost in the middle
+  of work on the worker's skill and on the test suites, and the curator read
+  that "the requested branch or commit was not found in the repository". Why
+  did the platform find nothing to clone, how is such a machine recovered, and
+  what happens when the lost session comes back beside its replacement?
+course: >-
+  The cause of the empty clone lay six days back. On 2 October the curator had
+  deleted old branches on GitHub, after a check that their content was in
+  `main`. The check asked whether a branch still held something, and not
+  whether something still used it. One of them, `blinded-fable`, was the branch
+  from which the coordinating session had been created, for an earlier
+  experiment. The curator's report named it to the coordinator, which said
+  nothing on it. The record did warn that a container is rebuilt from the
+  branch from which its session was created, since one had been lost that way
+  on 17 September. But the rule on pushes named
+  `claude/worker-brief-fable-vnnuv8`, the branch on which the session works.
 
-  Lost was what had not been pushed: a run of the test suites that was half
-  done, the edits that the writer of the worker's skill was just making, the
-  built worktrees, and the sources of two web pages on which the curator was
-  reviewing the skill, which could be read back from the published pages. Two
-  hours were gone.
-why: >-
-  The platform rebuilds a container from the branch from which the session was
-  created, and not from the one on which it works. For this session that was
-  `blinded-fable`. On 2 October it had been deleted from GitHub with other old
-  branches, on the curator's own computer, after a check that all its content
-  was in `main`. The check asked whether the branch still held something, and
-  not whether something still used it. For the six days until the first rebuild
-  nobody noticed.
+  A first sign came at 15:52 UTC. The machine restarted with its disk as it had
+  been at about 14:10. The coordinator fetched the eleven missing commits from
+  GitHub and told the curator that all was fine. It did not look at the backup
+  of the transcripts, which has a branch of its own, `transcripts-blinded`. No
+  snapshot of that machine reached GitHub after 15:41.
 
-  The trap had been met before. After a loss of 17 September it had been
-  written down that the session's own branch must be kept level with `main`.
-  But the rule in force named another branch,
-  `claude/worker-brief-fable-vnnuv8`, which the platform had given the session
-  to work on. It was pushed faithfully, and it did not help. The first note on
-  the loss named that wrong branch once more.
+  At 16:50 the platform had to build the container anew, for a reason that
+  nobody found out. It looked for `blinded-fable` and failed. The curator
+  opened a new session, created from `main`, and ordered it to restore the
+  machine before any boot, which took five minutes. It then found the cause
+  with `get_session`, which shows for the old session the branch from which it
+  was created, and the last error at its start.
+
+  At 17:17 the old session came back all the same, on a blank machine. It
+  fetched `main`, ran the setup, started the lost work again and pushed two
+  notes on the loss. The new session was about to correct the same notes.
+  Before its commit it looked at `origin/main`, found two commits that were not
+  its own, stopped, and asked the curator to choose. The curator kept the old
+  session, which held the conversation. The new one was to switch off its
+  backup, stop, and stay as a reserve.
+
+  The curator then carried messages between the two, and told the old session
+  to take the other's word as that of an unreliable narrator and to check it.
+  It confirmed the missing branch and, with the curator's consent, made it
+  again at the commit of `main`.
+
+  Each of the two was wrong about its own backup. The old session reported that
+  its first snapshot had replaced its full transcript, 250 MB, by the short
+  copy with which it had come back, 6 MB. It had looked only at its local
+  branch. The new session looked at GitHub: those pushes had all been refused,
+  because its own snapshots had reached the branch first, and GitHub refuses a
+  push that does not build on what is there. So the full transcript was safe by
+  luck. An ordinary merge and push would have replaced it.
+
+  The new session wrote that nothing had left it since 17:29 and that nothing
+  more would. Seconds later two more of its snapshots reached GitHub. The
+  backup's Stop hook stood in two files, the repository's
+  `.claude/settings.json` and the user's `~/.claude/settings.json`, where
+  `setup.sh` had put it a second time. The session had removed only the second.
+  Its machine had restarted at 17:50, and the restarted process ran the first.
 method: >-
-  1. Recover the machine before booting. `main` was fetched and checked out by
-  hand (`git fetch origin main`, `git checkout -b main origin/main`).
-  `explorations/experiment/setup.sh` then installed the tools, built the tree
-  and set up the backup of the transcripts in about four minutes.
+  What was done that evening, or was seen to be needed:
 
-  2. Find the cause in the platform's own record. The second session looked the
-  first one up with `get_session`, which shows the branch a session was created
-  from (`session_context.sources`), the last error of its start, and its time.
+  1. Before any boot, `main` was fetched and checked out. Then
+  `explorations/experiment/setup.sh` installed the tools, built the tree and
+  set up the backup, in four to six minutes.
 
-  3. Let one session go on. The curator chose the first, since it held the
-  conversation. The second switched off its backup before anything else, by
-  taking the backup's Stop hook out of `~/.claude/settings.json`. It left its
-  edits uncommitted, and handed over what it had found through the curator. The
-  curator told the first to take this as the word of an unreliable narrator and
-  to check it. That was right, since both had an error in their account. The
-  first believed that its short transcript had replaced the full one on GitHub.
-  The second wrote at 17:51 that nothing had been pushed from it since 17:29,
-  and that nothing more would be. Seconds later two more of its backups reached
-  GitHub.
+  2. A look at `origin/main` before the first commit showed that another
+  session was alive, and the curator chose one.
 
-  4. `blinded-fable` was made again on GitHub at the commit of `main`, and from
-  then on each push went to it too. This rule was written into the
-  coordinator's protocol, and the same evening into the skill
-  `cloud-container`, with `get_session` as the way to find out a session's
-  branch.
+  3. To silence the session that stops, the hook has to go from both settings
+  files, and GitHub has to show that no snapshot follows.
 
-  5. The backup of the first session was mended in this order: its local copy
-  of the backup branch set back to what GitHub had, the full transcript saved
-  there under a path of its own, and only then one backup made by hand.
-  Otherwise the short transcript would have replaced the full one at the next
-  push.
-worked: >-
-  Nothing that had been pushed was lost. The test run and the writer's edits
-  were made again the same evening, the latter for 185K tokens. The backup was
-  in order at 17:55.
+  4. The session that went on saved its full transcript before its next push.
+  It set its local backup branch to what GitHub had, copied the full transcript
+  there to a path of its own, and pushed. Only then did it run one backup by
+  hand, and saw it end in `push=ok` with the full copy still there. The last
+  stage of `setup.sh` already pushes a snapshot. Had that one gone through, the
+  full transcript would have been left only in the history of the branch.
+outcome: >-
+  Nothing that had been pushed was lost. Lost were a run of both test suites,
+  half done, the uncommitted edits that a writer was making to the skill, the
+  built worktrees, and the sources of two web pages. The writer's edits could
+  not be taken from its transcript, since it had started after the last
+  snapshot. They were made anew for 185,000 tokens, and the test run passed at
+  17:41.
 
-  The pushes of the first session's backup had been refused since 17:25,
-  without any sign in the conversation, since the second session wrote to the
-  same branch and GitHub refuses a push that does not build on what is there.
-  This refusal had by luck also kept the short transcript away from GitHub.
+  Every push now goes to `blinded-fable` too, by the coordinator's protocol,
+  and the script of the climb batches got the same that night. The skill
+  `cloud-container` got the way to find a session's branch, the steps of the
+  restore, and the rule that only one session may back up to a branch.
+  `setup.sh` no longer registers the hook a second time.
+
+  The backup was in order at 17:55. Two hours were gone. The coordinator wrote
+  its boot note anew, was booted again at 18:16, and went on with the work on
+  the skill and the builds.
 open: >-
-  The curator asked why the lost edits of the skill's writer had not been
-  restored from its transcript. The writer was a session of its own, and its
-  transcript lay only on the old disk: the last backup of the old machine was
-  of 15:41, before that writer had started, and after the restart at 15:52 the
-  backup had stopped without anybody noticing. Nothing yet warned when a backup
-  stops. Which restarts keep the disk was not known.
+  Nobody looked into why the old machine's backup had stopped at 15:41. The
+  facts point to the refusal that was met in the evening: the disk had gone
+  back to 14:10, GitHub had snapshots up to 15:41, and the local backup branch
+  was not brought level as `main` was. No warning came when backups failed.
+  Which restarts keep the disk was not known.
 from:
-  matter: 4aad85ca-3522.1 39ac8ceb-ac21.1 36120abb-df25.1
-  wrong: >-
-    810d810e-0347.1,3,4 4ccbe6cf-bead.5,6,7,8,9 5a17d40f-ddd5.1,2
-    4c8133c8-84e4.1 0775f55b-1ea9.4
-  why: 42474533-ddf0.1,3 fb94990c-5aaa.4 1e5aa2c0-4b9e.1,2
+  matter: 39ac8ceb-ac21.1 36120abb-df25.1
+  course: >-
+    42474533-ddf0.1,3 fb94990c-5aaa.4 0b140b15-ff34.7,10 6e74a285-2e55.5
+    4aad85ca-3522.1 39ac8ceb-ac21.2,3 810d810e-0347.1,2 0f18b600-1fe2.1,2
+    5a17d40f-ddd5.1,2,4 22e230e8-dedf.1,2,3,7 4c8133c8-84e4.1,2,3
+    1e5aa2c0-4b9e.1,4 6dcca84e-25f4.1,3 26d62331-0259.1,2 3bfdb6ee-01a0.1,2,3
+    0a039503-103c.2,4 fe680555-221f.1
   method: >-
-    39ac8ceb-ac21.2,3,5 4ccbe6cf-bead.1 22e230e8-dedf.1,2,7
-    90b0bb7e-8bea.3,5,6,7 4c8133c8-84e4.3 26d62331-0259.1,2 3bfdb6ee-01a0.1,4,5
-    0a039503-103c.2,3,4 33e1ef1a-375a.8
-  worked: 810d810e-0347.2 1e5aa2c0-4b9e.5 0a039503-103c.1,2 a7870723-2c99.1
-  open: 67efcc1c-58a7.1 a7870723-2c99.2
+    4ccbe6cf-bead.1 42474533-ddf0.1 5a17d40f-ddd5.1 fe680555-221f.1
+    3bfdb6ee-01a0.4,5 0a039503-103c.3
+  outcome: >-
+    4ccbe6cf-bead.4,6,7,8,9 67efcc1c-58a7.1 a7870723-2c99.1,2 044f0fdb-e898.1
+    0775f55b-1ea9.4 26d62331-0259.1 33e1ef1a-375a.4,8 0a039503-103c.1
+    0775f55b-1ea9.5,7 be60bfdc-fe52.1
+  open: 4ccbe6cf-bead.5 6e74a285-2e55.5
 commits: >-
-  66f7efebe6 the first note on the loss, ac20ea0b2d the cause, 02593c00d0 the
-  rule on pushes, 1cb8f6feab the backup, 5878043c91 the restart before,
-  9a5c09e5d4 the skill
+  5878043c91 the restart at 15:52, 66f7efebe6 the first note on the loss,
+  ac20ea0b2d the cause, 02593c00d0 the rule on pushes, 1cb8f6feab the backup
+  mended, b07cc09cf8 the hook in two files, 9a5c09e5d4 the skill, e020159857
+  the batch script
 docs: coordinator/remote-container.md
 phases: 35, 43
-kind: container and platform, work lost
+kind: container and platform, work lost, failure without a sign
