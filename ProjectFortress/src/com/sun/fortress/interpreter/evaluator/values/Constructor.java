@@ -296,6 +296,18 @@ public class Constructor extends NonPrimitive {
                                  e);
         }
 
+        // A member whose condition fails at this instance stays, to refuse a
+        // call, only where nothing else has its name.
+        Set<String> named = new HashSet<String>();
+        List<SingleFcn> unmet = new ArrayList<SingleFcn>();
+        for (SingleFcn sf : signaturesToTraitsContainingMethods.keySet()) {
+            if (FunctionClosure.isUnmet(sf)) unmet.add(sf);
+            else named.add(sf.asMethodName());
+        }
+        for (SingleFcn sf : unmet) {
+            if (!named.add(sf.asMethodName())) signaturesToTraitsContainingMethods.remove(sf);
+        }
+
         // Check that all methods are defined, also check to see
         // if the object defines any of them.
         boolean objectDefinesAny = false;
@@ -443,7 +455,7 @@ public class Constructor extends NonPrimitive {
      * @return
      */
     private void checkForDef(SingleFcn sf, FTraitOrObject too, boolean declared, Set<SingleFcn> provided) {
-        if (too instanceof FTypeObject) return;
+        if (too instanceof FTypeObject || FunctionClosure.isUnmet(sf)) return;
         if (sf instanceof MethodClosure) {
             MethodClosure pdm = (MethodClosure) sf;
             Applicable a = pdm.getDef();
@@ -1064,16 +1076,16 @@ public class Constructor extends NonPrimitive {
         return declaredIn(t.getMembers());
     }
 
-    /** The method declarations bound in the youngest frame of e. */
+    /** The method declarations bound in the youngest frame of e, less those whose condition fails there. */
     private static List<MethodClosure> declaredIn(Environment e) {
         List<MethodClosure> res = new ArrayList<MethodClosure>();
         for (String s : e.youngestFrame()) {
             FValue fv = e.getLeafValue(s);
             if (fv instanceof OverloadedFunction) {
                 for (Overload ov : ((OverloadedFunction) fv).getOverloads()) {
-                    if (ov.getFn() instanceof MethodClosure) res.add((MethodClosure) ov.getFn());
+                    if (ov.getFn() instanceof MethodClosure && !FunctionClosure.isUnmet(ov.getFn())) res.add((MethodClosure) ov.getFn());
                 }
-            } else if (fv instanceof MethodClosure) {
+            } else if (fv instanceof MethodClosure && !FunctionClosure.isUnmet((MethodClosure) fv)) {
                 res.add((MethodClosure) fv);
             }
         }

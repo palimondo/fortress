@@ -96,6 +96,8 @@ public abstract class SingleFcn extends Fcn implements HasAt {
 
         @Override
         public boolean equiv(SingleFcn x, SingleFcn y) {
+            // a member that its instance does not have has no parameter types to compare
+            if (FunctionClosure.isUnmet(x) || FunctionClosure.isUnmet(y)) return x == y;
             List<FType> dx = x.getNormalizedDomainForTables();
             List<FType> dy = y.getNormalizedDomainForTables();
             if (dx.size() != dy.size()) return false;
@@ -164,8 +166,10 @@ public abstract class SingleFcn extends Fcn implements HasAt {
                                                           Option<WhereClause> wcl,
                                                           Environment ge) throws Error {
         ArrayList<FType> a = new ArrayList<FType>();
+        Set<String> own = new HashSet<String>();
         for (StaticParam tp : tpl) {
             String name = NodeUtil.getName(tp);
+            own.add(name);
             FType t;
             if (NodeUtil.isTypeParam(tp)) {
                 t = new SymbolicInstantiatedType(name, ge, tp);
@@ -195,6 +199,7 @@ public abstract class SingleFcn extends Fcn implements HasAt {
                         // Add name
                         SymbolicInstantiatedType st = new SymbolicInstantiatedType(we_name, ge, we);
                         ge.putType(we_name, st);
+                        own.add(we_name);
                     }
                 }
             }
@@ -228,6 +233,9 @@ public abstract class SingleFcn extends Fcn implements HasAt {
                     WhereExtends we = (WhereExtends) wc;
                     String we_name = we.getName().getText();
                     List<BaseType> we_supers = we.getSupers();
+                    // A constraint on a static parameter of the trait or object that declares
+                    // the method is read at each instance (FunctionClosure.unmetCondition).
+                    if (!own.contains(we_name)) continue;
                     SymbolicInstantiatedType st = (SymbolicInstantiatedType) ge.getLeafType(we_name); // leaf
                     st.addExtends(eval_type.getFTypeListFromList(we_supers));
                 }

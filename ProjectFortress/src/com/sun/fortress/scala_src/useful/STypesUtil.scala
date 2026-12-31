@@ -495,9 +495,7 @@ object STypesUtil {
    * conditions of its conditional extends entries, as the checker reads them.
    */
   def analyzerInside(h: TraitTypeHeader, analyzer: TypeAnalyzer): TypeAnalyzer =
-    analyzer.extend(toListFromImmutable(h.getStaticParams),
-                    staticenv.KindEnv.withExtendsConditions(toOption(h.getWhereClause),
-                                                            toListFromImmutable(h.getExtendsClause)))
+    analyzer.extend(toListFromImmutable(h.getStaticParams), toOption(h.getWhereClause))
 
   /** The type schema with each static parameter that is in scope, its own declaration's, at the bounds that it has there. */
   def atBoundsInScope(t: Type)(implicit analyzer: TypeAnalyzer): Type = {

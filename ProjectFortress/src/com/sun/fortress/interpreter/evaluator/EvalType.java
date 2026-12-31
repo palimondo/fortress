@@ -29,6 +29,7 @@ import com.sun.fortress.nodes_util.SizeConditions;
 import com.sun.fortress.runtimeSystem.Naming;
 import com.sun.fortress.useful.HasAt;
 import com.sun.fortress.useful.NI;
+import com.sun.fortress.useful.Pair;
 import edu.rice.cs.plt.tuple.Option;
 import edu.rice.cs.plt.tuple.OptionVisitor;
 
@@ -231,6 +232,28 @@ public class EvalType extends NodeAbstractVisitor<FType> {
         java.util.Map<String, java.math.BigInteger> vals = sizesOf(env);
         WhereConstraint c = SizeConditions.firstFalse(w, vals);
         if (c != null) error(at, errorMsg(what, SizeConditions.explain(c, vals), "."));
+    }
+
+    /**
+     * The constraint "T extends S" of the where clause that fails at the type
+     * which env binds T to, as that type and S; null where none does.  A constraint
+     * with a symbolic type is left open, and so is a where clause that introduces
+     * variables of its own.
+     */
+    public static Pair<FType, FType> firstUnmetBound(Option<WhereClause> where, Environment env) {
+        if (where.isNone() || !where.unwrap().getBindings().isEmpty()) return null;
+        for (WhereConstraint w : where.unwrap().getConstraints()) {
+            if (!(w instanceof WhereExtends)) continue;
+            WhereExtends we = (WhereExtends) w;
+            FType t = env.getLeafTypeNull(NodeUtil.nameString(we.getName())); // leaf
+            if (t == null || t.isSymbolic()) continue;
+            EvalType et = new EvalType(env);
+            for (BaseType st : we.getSupers()) {
+                FType s = et.evalType(st);
+                if (!s.isSymbolic() && !t.subtypeOf(s)) return new Pair<FType, FType>(t, s);
+            }
+        }
+        return null;
     }
 
     /**
