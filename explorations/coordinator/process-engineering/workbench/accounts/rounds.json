@@ -1,0 +1,4 @@
+[
+  {"id": "11-the-lost-design", "from": "2026-11-08T06:00", "to": "2026-11-10T23:59", "name": "A design of the curator's for numerals that got lost (November)", "documents": ["coordinator/postmortem-2026-11-09-numerals/REPORT.md"]},
+  {"id": "13-late-november", "from": "2026-11-22T06:00", "to": "2026-12-05T23:59", "name": "The record grows back, and gaps are left in the ledger (late November)", "documents": ["reviews/process-dead-ends-2026-11-23.md", "coordinator/postmortem-2026-11-24-record-regrowth/REPORT.md", "coordinator/postmortem-2026-11-24-held-list/", "coordinator/postmortem-2026-11-30-row-932/REPORT.md"]}
+]
