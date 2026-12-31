@@ -1,2 +1,2 @@
-tests=XXXGenericPositionalFixed
+tests=GenericPositionalFixed
 link

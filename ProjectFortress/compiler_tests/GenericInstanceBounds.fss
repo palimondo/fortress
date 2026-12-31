@@ -1,0 +1,80 @@
+(* A generic declaration that a call reaches only at run time applies only where some static argument within every one of its bounds takes the values, and runs at one (overloading.tex, section "Overloading Resolution"). *)
+component GenericInstanceBounds
+export Executable
+
+object Box[\T\](v: Any) end
+
+(* A bound at the type parameter itself: Sub is no Same[\Sub\], and Base above it is a Same[\Base\]. *)
+trait Same[\T extends Same[\T\]\] end
+trait Base extends Same[\Base\] end
+object Sub extends Base end
+object Other extends Base end
+trait Apart extends Same[\Apart\] end
+object Alone extends Apart end
+one[\T extends Same[\T\]\](a: T): Box[\T\] = Box[\T\](a)
+one(a: Any): Any = "any"
+two[\T extends Same[\T\]\](a: T, b: T): String = "same"
+two(a: Any, b: Any): String = "any"
+
+(* Two bounds that no type of a declaration is the meet of. *)
+trait A end
+trait B end
+object C extends {A, B} end
+object D extends A end
+twice[\T extends {A, B}\](x: T): String = "both"
+twice(x: Any): String = "any"
+hold[\T extends {A, B}\](x: T): Box[\T\] = Box[\T\](x)
+hold(x: Any): Any = "any"
+
+(* A bound that is another type parameter. *)
+below[\T extends A, U extends T\](b: Box[\T\], x: U): String = "below"
+below(b: Any, x: Any): String = "any"
+
+(* Beside a generic declaration. *)
+which[\T extends {A, B}\](a: T, k: ZZ32): String = "both"
+which[\T extends A\](a: T, k: Object): String = "one"
+
+oneGeneric[\S\](x: S): Any = one(x)
+twoGeneric[\S\](x: S, y: S): String = two(x, y)
+twiceGeneric[\S\](x: S): String = twice(x)
+belowGeneric[\S extends A\](b: Box[\S\], x: Any): String = below(b, x)
+whichGeneric[\S extends A\](x: S, k: Object): String = which(x, k)
+
+text(r: Any): String = typecase r of
+    Box[\Base\] => "Box[Base]"
+    Box[\Sub\] => "Box[Sub]"
+    String => "any"
+    else => "other"
+  end
+
+run(): () = do
+  s: Any = Sub
+  o: Any = Other
+  e: Any = Alone
+  n: Any = 3
+  k: Object = 3
+  println("REACHED")
+  assert(text(one(s)), "Box[Base]", "a bound at the type parameter itself")
+  assert(text(oneGeneric[\Any\](s)), "Box[Base]", "the same from a generic function")
+  assert(text(one(n)), "any", "a number is within no such bound")
+  assert(two(s, o), "same", "two values below one Same")
+  assert(two(s, e), "any", "two values below two Sames")
+  assert(twoGeneric[\Any\](s, o), "same", "two values below one Same, from a generic function")
+  c: Any = C
+  d: Any = D
+  assert(twice(c), "both", "a value within two bounds")
+  assert(twice(d), "any", "a value within one of the two bounds")
+  assert(twiceGeneric[\Any\](c), "both", "a value within two bounds, from a generic function")
+  assert(text(hold(c)), "other", "a value within two bounds, held")
+  b: Any = Box[\A\](1)
+  assert(below(b, c), "below", "a value below another parameter's static argument")
+  assert(below(Box[\C\](1), d), "any", "a value that is not")
+  assert(belowGeneric[\A\](Box[\A\](1), d), "below", "a value below another parameter's static argument, from a generic function")
+  assert(which(C, k), "both", "a value within two bounds, beside a generic declaration")
+  assert(which(D, k), "one", "a value within one of the two, beside a generic declaration")
+  assert(whichGeneric[\A\](C, k), "both", "a value within two bounds, beside a generic declaration, from a generic function")
+  assert(whichGeneric[\A\](D, k), "one", "a value within one of the two, beside a generic declaration, from a generic function")
+  println("PASS")
+end
+
+end

@@ -1,0 +1,39 @@
+(* A static argument of a parameter type that a declaration writes, beside one that it leaves to the value, is that of the value's type and not one above it: a Pair[\Circle, ZZ32\] is no Pair[\Shape, ZZ32\] (overloading.tex, section "Overloading Resolution"). *)
+component DispatchInvariantArguments
+export Executable
+
+trait Shape end
+object Circle extends Shape end
+object Pair[\A, B\](a: A, b: B) end
+object Box[\T\](v: T) end
+
+kind[\B\](p: Pair[\Shape, B\]): String = "shape"
+kind(p: Any): String = "any"
+inner[\B\](p: Box[\(Shape, B)\]): String = "shape"
+inner(p: Any): String = "any"
+function[\B\](p: Box[\Shape -> B\]): String = "shape"
+function(p: Any): String = "any"
+
+(* Beside a generic declaration. *)
+side[\B\](p: Pair[\Shape, B\]): String = "shape"
+side[\A, B\](p: Pair[\A, B\]): String = "pair"
+
+sideGeneric[\S, T\](p: Pair[\S, T\]): String = side(p)
+kindGeneric[\S\](p: Pair[\S, ZZ32\]): String = kind(p)
+
+run(): () = do
+  z: ZZ32 = 1
+  s: Any = Pair[\Shape, ZZ32\](Circle, z)
+  c: Any = Pair[\Circle, ZZ32\](Circle, z)
+  assert(kind(s), "shape", "a pair at Shape")
+  assert(kind(c), "any", "a pair at Circle")
+  assert(kindGeneric[\Circle\](Pair[\Circle, ZZ32\](Circle, z)), "any", "a pair at Circle, from a generic function")
+  assert(kindGeneric[\Shape\](Pair[\Shape, ZZ32\](Circle, z)), "shape", "a pair at Shape, from a generic function")
+  assert(inner(Box[\(Shape, ZZ32)\]((Circle, z))), "shape", "a box at a tuple type with Shape")
+  assert(inner(Box[\(Circle, ZZ32)\]((Circle, z))), "any", "a box at a tuple type with Circle")
+  assert(sideGeneric[\Shape, ZZ32\](Pair[\Shape, ZZ32\](Circle, z)), "shape", "beside a generic declaration, at Shape")
+  assert(sideGeneric[\Circle, ZZ32\](Pair[\Circle, ZZ32\](Circle, z)), "pair", "beside a generic declaration, at Circle")
+  println("PASS")
+end
+
+end
