@@ -368,6 +368,11 @@ public final class Entry {
         return named(template.pkg, NamingCzar.ownName(template.function, true));
     }
 
+    /** What a call that writes the static arguments of this generic function reaches (Naming.WRITTEN_TAG). */
+    public Entry written() {
+        return named(template.pkg, template.function + Naming.WRITTEN_TAG);
+    }
+
     /** The dispatch method that takes this entry's place under the name function in the class pkg. */
     public Entry named(String pkg, String function) {
         if (template == null)

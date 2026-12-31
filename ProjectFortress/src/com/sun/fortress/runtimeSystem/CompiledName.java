@@ -169,6 +169,11 @@ public final class CompiledName {
         return open == 0 ? this : new CompiledName(stem, open, arguments, new CompiledName("", (char) 0, NONE, null));
     }
 
+    /** This name with the text tag after its stem. */
+    public CompiledName tagged(String tag) {
+        return new CompiledName(stem + tag, open, arguments, rest);
+    }
+
     /** This name at other static arguments. */
     public CompiledName withArguments(List<CompiledName> others) {
         return new CompiledName(stem, open, others, rest);

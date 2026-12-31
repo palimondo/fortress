@@ -84,7 +84,8 @@ import com.sun.fortress.useful.Useful;
  * value's type, and its argument is the least of its upper bounds: those that it declares, and
  * those that the static type of the call places on it through the declaration's result type.
  * Where the static types of the call tell every static argument, the declaration is called at
- * them, and each value is tested against its parameter's type there.
+ * them, and each value is tested against its parameter's type there.  A call that writes the
+ * static arguments gives them itself, and the declaration applies only where it takes them.
  */
 public final class Arm {
 
@@ -149,6 +150,9 @@ public final class Arm {
         public final List<Type> bounds = new ArrayList<Type>();
         /** Its own bounds that name one. */
         public final List<Type> openBounds = new ArrayList<Type>();
+        /** The argument that the call writes, else null, and the place that takes it, which fixes it. */
+        public StaticArg written;
+        public int writtenAt;
         /** The argument, where no value fixes it and the call tells it; else null. */
         public StaticArg given;
         /** Where that is null too: its upper bounds that name no static parameter of the declaration, without those that lie above another. */
@@ -245,13 +249,13 @@ public final class Arm {
      * parameter of f, null where none is known.  at are the static arguments where f is the
      * declaration that the call names, else null.  self is the place of self among f's
      * parameters where the dispatch method takes it as its receiver.  called gives a parameter
-     * the argument that the call has at its place.
+     * the argument that the call has at its place, and written says that the call writes it.
      */
     public Arm(Call call, Functional f, List<StaticParam> statics, List<Type> taken, List<StaticArg> at,
-               int self, SelfTypes selfTypes, F<StaticParam, StaticArg> called) {
+               int self, SelfTypes selfTypes, F<StaticParam, StaticArg> called, boolean written) {
         this.in = call.in;
         this.selfTypes = selfTypes;
-        told = statics == null || at != null ? null : new Told(call, f, statics, taken, called);
+        told = statics == null || at != null ? null : new Told(call, f, statics, taken, called, written);
         instance = told == null ? at : told.all();
         lacksArgument = told != null && told.lacksArgument;
         StaticTypeReplacer there = instance == null || statics == null ? null : new StaticTypeReplacer(statics, instance);
@@ -332,6 +336,8 @@ public final class Arm {
         Collections.reverse(all);
         for (Unknown u : all) boundsLast(u, all);
         for (Unknown u : all) {
+            u.written = u.parameter.getKind() instanceof KindOp ? null : told.written(u.parameter);
+            if (u.written != null) u.exact.add(u.writtenAt = local++);
             Set<TypeStructure> found = places.get(u.name());
             if (found != null) for (TypeStructure t : found) add(u, t);
             if (u.name().equals(Naming.UP_INDEX)) {
@@ -492,6 +498,7 @@ public final class Arm {
         private final Call call;
         private final List<StaticParam> statics;
         private final F<StaticParam, StaticArg> called;
+        private final boolean written;
         private final List<Type> parameters = new ArrayList<Type>(), taken;
         /* By a static parameter's name: the argument that the values' static types fix and that
            the call's fixes, and the upper bounds that the call's places on it. */
@@ -503,10 +510,11 @@ public final class Arm {
         private final Map<String, StaticArg> arguments = new HashMap<String, StaticArg>();
         boolean lacksArgument;
 
-        Told(Call call, Functional f, List<StaticParam> statics, List<Type> taken, F<StaticParam, StaticArg> called) {
+        Told(Call call, Functional f, List<StaticParam> statics, List<Type> taken, F<StaticParam, StaticArg> called, boolean written) {
             this.call = call;
             this.statics = statics;
             this.called = called;
+            this.written = written;
             this.taken = taken;
             Set<String> names = names(statics);
             List<Type> below = new ArrayList<Type>();
@@ -638,8 +646,14 @@ public final class Arm {
             return all;
         }
 
+        /** The argument that the call writes for sp; null where it writes none. */
+        StaticArg written(StaticParam sp) {
+            return written ? called.apply(sp) : null;
+        }
+
         /** The argument of sp where the static types tell it; null where a value does, or where it is chosen at run time. */
         StaticArg argument(StaticParam sp) {
+            if (written(sp) != null) return written(sp);
             String name = sp.getName().getText();
             if (arguments.containsKey(name)) return arguments.get(name);
             arguments.put(name, null); // a bound that comes back to sp leaves its argument to the values

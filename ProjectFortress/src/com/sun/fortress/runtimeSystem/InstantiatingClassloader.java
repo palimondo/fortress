@@ -291,6 +291,10 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes, St
                     classData = instantiateUnion(dename, parameters);
                     break;
                 case GENERIC_FUNCTION:   // also a closure
+                    if (cn.stem().endsWith(Naming.WRITTEN_TAG) && !hasTemplate(this, cn)) {
+                        classData = instantiateWritten(cn);
+                        break;
+                    }
                 case INSTANCE:
                 case INTERSECTION:
                     classData = readAndExpandGenericThing(dename, parameters, xlationFor(cn), templateName(cn));
@@ -418,6 +422,32 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes, St
     /** The class file's name for the template of the class named name. */
     public static String templateName(CompiledName name) {
         return Naming.mangleFortressIdentifier(name.template().text());
+    }
+
+    /*
+     * The class of the function that a call reaches which writes the static arguments of a
+     * generic one (Naming.WRITTEN_TAG).  Such a function has a template of its own only where
+     * several declarations take the static arguments.  Elsewhere it is the declaration's own
+     * function, which stands apart where a dispatch method has its name, and a functional
+     * method's is the one that hands them on as written: the class extends that one's, whose
+     * static members it has so.
+     */
+    private byte[] instantiateWritten(CompiledName name) {
+        String own = null;
+        for (String tag : new String[] { Naming.NON_OVERLOADED_TAG + Naming.WRITTEN_TAG, Naming.NON_OVERLOADED_TAG, "" }) {
+            own = name.text().replace(Naming.WRITTEN_TAG, tag);
+            if (hasTemplate(this, CompiledName.read(own))) break;
+        }
+        ManglingClassWriter cw = new ManglingClassWriter(ClassWriter.COMPUTE_MAXS);
+        cw.visit(JVM_BYTECODE_VERSION, ACC_PUBLIC + ACC_SUPER, name.text(), null, own, null);
+        simpleInitMethod(cw, own);
+        cw.visitEnd();
+        return cw.toByteArray();
+    }
+
+    /** Whether the class loader in finds a template for the class named name. */
+    static boolean hasTemplate(ClassLoader in, CompiledName name) {
+        return in.getResource(Naming.dotToSep(templateName(name)) + ".class") != null;
     }
 
     private static byte[] instantiateClosure(String name) {

@@ -1108,7 +1108,7 @@ members.get(0) + "\n" +
      * principal member; else null.
      */
     protected StaticArg calledWith(TaggedFunctionName f, StaticParam sp) {
-        List<StaticParam> called = templateStaticParams();
+        List<StaticParam> called = argumentsWritten ? writtenParameters() : templateStaticParams();
         int own = ownStaticParams(f), place = -firstOwnStaticParam();
         for (StaticParam p : f.tagF.staticParameters()) {
             if (p.getName().getText().equals(sp.getName().getText())) break;
@@ -1117,6 +1117,50 @@ members.get(0) + "\n" +
         return called != null && called.size() == own && 0 <= place && place < own && sp.getKind().equals(called.get(place).getKind())
             ? STypesUtil.staticParamToArg(called.get(place)) : null;
     }
+
+    /* The static parameters that the principal member declares itself, after its trait's, to which a call can write arguments. */
+    private List<StaticParam> writtenParameters() {
+        List<StaticParam> all = templateStaticParams();
+        return all.subList(all.size() - principalMember.tagF.staticParameters().size(), all.size());
+    }
+
+    /** Whether the calls of this set's dispatch method write the static arguments. */
+    protected boolean argumentsWritten;
+    private OverloadSet writtenSet;
+
+    /**
+     * The set that chooses, for the calls that write the static arguments of this one's generic
+     * principal member, among the declarations that take them, at them: those with static
+     * parameters of the same number and kinds.
+     */
+    protected OverloadSet writtenSet() {
+        if (writtenSet == null) {
+            List<StaticParam> written = writtenParameters();
+            Set<TaggedFunctionName> members = new HashSet<TaggedFunctionName>();
+            for (TaggedFunctionName f : lessSpecificThanSoFar) {
+                List<StaticParam> own = f.tagF.staticParameters();
+                boolean takes = own.size() == written.size();
+                for (int i = 0; takes && i < own.size(); i++) takes = own.get(i).getKind().equals(written.get(i).getKind());
+                if (takes) members.add(f);
+            }
+            writtenSet = among(members, principalMember);
+            writtenSet.argumentsWritten = true;
+        }
+        return writtenSet;
+    }
+
+    /**
+     * What a call that writes the static arguments of this set's generic principal member
+     * reaches, at them.  The first that asks writes its class, beside cv's.
+     */
+    public Entry writtenEntry(List<StaticArg> at, CodeGenClassWriter cv) {
+        if (!writtenSet().isWritten) {
+            writtenSet().isWritten = true;
+            writtenSet().generateAnOverloadDefinitionInner(cv);
+        }
+        return writtenSet().entry(at);
+    }
+    private boolean isWritten;
 
     /* How many of the static parameters of the closure f, from firstOwnStaticParam on, its declaration has. */
     protected int ownStaticParams(TaggedFunctionName f) {
@@ -1145,12 +1189,13 @@ members.get(0) + "\n" +
      * one that this set, or a subset of it, has at the member that is less specific than each
      * other one.  It dispatches among whatever else of this set is more specific than that member
      * too, as a call of the member does.  Null where there is no such member, or nothing below it.
+     * Where the static arguments at are written, it is writtenEntry's, beside cv's class; else cv is null.
      */
-    public Entry entryAmong(java.util.Collection<TaggedFunctionName> members, List<StaticArg> at) {
+    public Entry entryAmong(java.util.Collection<TaggedFunctionName> members, List<StaticArg> at, CodeGenClassWriter cv) {
         for (OverloadSet s : getOverloadSubsets().values())
             if (s.principalMember != null && members.contains(s.principalMember)
                 && s.lessSpecificThanSoFar.containsAll(members))
-                return s.entry(at);
+                return cv == null ? s.entry(at) : s.writtenEntry(at, cv);
         return null;
     }
 
@@ -1159,8 +1204,9 @@ members.get(0) + "\n" +
      * place of the principal member's, under the set's name, in the component that writes it.
      */
     public Entry entry(List<StaticArg> at) {
-        return Entry.of(new FnNameInfo(principalMember.tagF, principalMember.tagA), Entry.Place.FUNCTION, at)
+        Entry entry = Entry.of(new FnNameInfo(principalMember.tagF, principalMember.tagA), Entry.Place.FUNCTION, at)
             .named(NamingCzar.javaPackageClassForApi(ifNone), name.stringName());
+        return argumentsWritten ? entry.written() : entry;
     }
 
     public void generateCall(MethodVisitor mv, int firstArgIndex, int one_if_method_closure) {
@@ -1363,7 +1409,7 @@ members.get(0) + "\n" +
                            public StaticArg apply(StaticParam sp) {
                                return calledWith(run, sp);
                            }
-                       });
+                       }, argumentsWritten);
     }
 
     /*
@@ -1372,6 +1418,11 @@ members.get(0) + "\n" +
      * declaration's types at none.
      */
     private void emitStaticArguments(MethodVisitor mv, Arm arm, Label otherwise) {
+        for (Arm.Unknown u : arm.unknowns)
+            if (u.written != null) {
+                emitDescriptor(mv, u.written, null);
+                mv.visitVarInsn(Opcodes.ASTORE, u.writtenAt);
+            }
         for (Arm.Step step : arm.steps) {
             Arm.Unknown u = step.of;
             if (step.fixed) {
@@ -1775,8 +1826,19 @@ members.get(0) + "\n" +
     }
 
     protected void generateAnOverloadDefinitionInner(CodeGenClassWriter cv) {
-        if (principalMember != null)
+        if (principalMember != null) {
             writeDispatch(entry(null), cv);
+            if (choosesAmongWritten()) writtenEntry(null, cv);
+        }
+    }
+
+    /*
+     * Whether this set, a component's own, writes a class beside its dispatch method's for the
+     * calls that write the static arguments: several of its declarations take them.  Else such a
+     * call reaches the one that does (Naming.WRITTEN_TAG).
+     */
+    protected boolean choosesAmongWritten() {
+        return !argumentsWritten && !principalMember.tagF.staticParameters().isEmpty() && writtenSet().lessSpecificThanSoFar.size() > 1;
     }
 
     /* Writes the static method entry, which dispatches among the members, in cv, or in a class
@@ -1929,15 +1991,20 @@ members.get(0) + "\n" +
      */
     public void generateDispatchAmong(Set<TaggedFunctionName> members, TaggedFunctionName principal,
                                       String methodName, CodeGenClassWriter cv) {
+        OverloadSet among = among(members, principal);
+        Entry entry = among.entry(null);
+        among.writeDispatch(entry.named(entry.owner, methodName), cv);
+    }
+
+    /* The set of members, some of this set's, below principal, in the whole set's order, as split gives its subsets. */
+    private OverloadSet among(Set<TaggedFunctionName> members, TaggedFunctionName principal) {
         OverloadSet among = makeSubset(new HashSet<TaggedFunctionName>(members), principal, this);
         among.overloadSubsets = overloadSubsets;
-        /* The whole set's order, as split gives its subsets. */
         List<TopSortItemImpl<TaggedFunctionName>> order = new ArrayList<TopSortItemImpl<TaggedFunctionName>>();
         for (TaggedFunctionName f : specificDispatchOrder)
             order.add(new POTFN(f));
         among.splitInternal(order);
-        Entry entry = among.entry(null);
-        among.writeDispatch(entry.named(entry.owner, methodName), cv);
+        return among;
     }
 
     protected int firstArg() {
@@ -2146,7 +2213,8 @@ members.get(0) + "\n" +
                 ? Entry.of(info(f), Entry.Place.METHOD, at).on(cnb.className, call)
                 : Entry.of(new FnNameInfo(f, cg.currentTraitObjectDecl, cg.thisApi()), Entry.Place.BODY, at)
                     .named(NamingCzar.javaPackageClassForApi(ifNone),
-                           cnb.stemClassName + Naming.UP_INDEX + NodeUtil.nameSuffixString(name));
+                           cnb.stemClassName + Naming.UP_INDEX + NodeUtil.nameSuffixString(name)
+                           + (argumentsWritten ? Naming.WRITTEN_TAG : ""));
         }
 
         /** The name of the finder of the generic method f in this trait or object. */
@@ -2159,13 +2227,6 @@ members.get(0) + "\n" +
         @Override
         protected void generateAnOverloadDefinitionInner(CodeGenClassWriter cv) {
             if (principalMember != null && !principalMember.tagF.staticParameters().isEmpty()) {
-                CodeGen.GenericMethodBodyMaker gmbm = new CodeGen.GenericMethodBodyMaker () {
-                    @Override
-                    public void generateGenericMethodBody(CodeGen cg, String name, String sig) {
-                        MethodVisitor mv = cg.getCw().visitCGMethod(Opcodes.ACC_PUBLIC + Opcodes.ACC_STATIC, name, sig, null, null);
-                        generateBody(mv, 1);
-                    }
-                };
                 boolean in_a_trait = call == Entry.Call.INTERFACE;
                 /* Two whose bounds alone differ have one template's name, and each a finder of its own. */
                 List<TaggedFunctionName> found = new ArrayList<TaggedFunctionName>(dispatchedToo);
@@ -2175,7 +2236,8 @@ members.get(0) + "\n" +
                 for (TaggedFunctionName f : found)
                     planned |= cg.dispatchesAt(slot(f) + Naming.GENERIC_METHOD_FINDER_SUFFIX_IN_TRAIT, Entry.FINDER_SIGNATURE);
                 if (!planned) return;
-                String template = cg.generateGenericFunctionClass(entry(null), gmbm, cg.traitOrObjectName);
+                String template = writeTemplate(this);
+                writeTemplate(writtenSet());
                 for (TaggedFunctionName f : found) {
                     overloadNames.take(entry(f.tagF, Entry.Place.METHOD).nameAtInstance());
                     cg.generateGenericMethodClosureFinder(slot(f), Naming.cacheTableName(slot(f)), template,
@@ -2193,6 +2255,17 @@ members.get(0) + "\n" +
             }
         }
         
+        /* Writes the class of the dispatch method of the set s, whose principal member is generic. */
+        private String writeTemplate(final OverloadSet s) {
+            return cg.generateGenericFunctionClass(s.entry(null), new CodeGen.GenericMethodBodyMaker() {
+                @Override
+                public void generateGenericMethodBody(CodeGen cg, String name, String sig) {
+                    MethodVisitor mv = cg.getCw().visitCGMethod(Opcodes.ACC_PUBLIC + Opcodes.ACC_STATIC, name, sig, null, null);
+                    s.generateBody(mv, 1);
+                }
+            }, cg.traitOrObjectName);
+        }
+
         /**
          * @param fu
          * @return
@@ -2312,6 +2385,8 @@ members.get(0) + "\n" +
      */
     public interface CallTargets {
         Entry above(TaggedFunctionName f);
+        /** What a call that writes the static arguments of f reaches, at at; at f's own static parameters where at is null. */
+        Entry written(TaggedFunctionName f, List<StaticArg> at);
     }
 
     static public class AmongApis extends OverloadSet {
@@ -2334,9 +2409,23 @@ members.get(0) + "\n" +
 
         @Override
         protected String generateClosureTableName(TaggedFunctionName f) {
-            return tabledByCaller(f) ?
+            String name = tabledByCaller(f) ?
                 Naming.cacheTableName(f.tagA.getText() + "." + f.tagF.unambiguousName().getText()) :
                 super.generateClosureTableName(f);
+            return argumentsWritten && (callTargets != null || f.tagF instanceof FunctionalMethod) ? name + Naming.WRITTEN_TAG : name;
+        }
+
+        @Override
+        protected Entry entry(TaggedFunctionName f, List<StaticArg> at) {
+            if (argumentsWritten && callTargets != null) return callTargets.written(f, at);
+            Entry own = super.entry(f, at);
+            return argumentsWritten && f.tagF instanceof FunctionalMethod ? own.written() : own;
+        }
+
+        /* A caller's set writes one where a call names it (writtenEntry). */
+        @Override
+        protected boolean choosesAmongWritten() {
+            return callTargets == null && super.choosesAmongWritten();
         }
 
         @Override
@@ -2351,6 +2440,9 @@ members.get(0) + "\n" +
             for (TaggedFunctionName f : lessSpecificThanSoFar)
                 if (staticParametersOf(f.tagF) != null && !f.equals(principalMember))
                     names.add(generateClosureTableName(f));
+            if (!argumentsWritten)
+                for (OverloadSet s : getOverloadSubsets().values())
+                    if (s.writtenSet != null) names.addAll(((AmongApis) s.writtenSet).callersTables());
             return names;
         }
 

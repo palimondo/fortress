@@ -73,7 +73,8 @@ public class RTHelpers {
         if (InstantiatingClassloader.LOG_LOADS)
             System.err.println("findGenericMethodClosure("+l+", t, " + tcn +", " + sig +")");
     
-        String class_we_want = atArguments(tcn, CompiledName.read(sig).arguments());
+        CompiledName written = CompiledName.read(sig);
+        String class_we_want = atArguments(asCalled(tcn, written), written.arguments());
         return RTHelpers.loadClosureClass(l, t, class_we_want, sig);
     }
 
@@ -84,15 +85,29 @@ public class RTHelpers {
             System.err.println("findGenericMethodClosure("+l+", t, " + tcn +
                     ", " + sig +", " + trait_sig + ")");
     
-        List<CompiledName> arguments = new ArrayList<CompiledName>(CompiledName.read(sig).arguments());
+        CompiledName written = CompiledName.read(sig);
+        List<CompiledName> arguments = new ArrayList<CompiledName>(written.arguments());
         arguments.addAll(CompiledName.read(trait_sig).arguments());
-        String class_we_want = atArguments(tcn, arguments);
+        String class_we_want = atArguments(asCalled(tcn, written), arguments);
         return RTHelpers.loadClosureClass(l, t, class_we_want, sig);
     }
 
-    /* The class file's name for the class of the template named template at these static arguments. */
-    private static String atArguments(String template, List<CompiledName> arguments) {
-        return Naming.mangleFortressIdentifier(CompiledName.read(template).withArguments(arguments).text());
+    /*
+     * The template that a call reaches through a generic method's finder, which names the
+     * template named template, with the static arguments' text sig: where the call writes them
+     * (Naming.WRITTEN_TAG) and the finder's type chooses among several methods, the one that
+     * chooses for such calls.
+     */
+    private static CompiledName asCalled(String template, CompiledName sig) {
+        CompiledName plain = CompiledName.read(template);
+        if (!sig.stem().equals(Naming.WRITTEN_TAG)) return plain;
+        CompiledName tagged = plain.tagged(Naming.WRITTEN_TAG);
+        return InstantiatingClassloader.hasTemplate(MainWrapper.icl, tagged) ? tagged : plain;
+    }
+
+    /* The class file's name for the class of the template at these static arguments. */
+    private static String atArguments(CompiledName template, List<CompiledName> arguments) {
+        return Naming.mangleFortressIdentifier(template.withArguments(arguments).text());
     }
 
     /**
@@ -168,7 +183,7 @@ public class RTHelpers {
         //otherwise, get new instance by building class to get
         List<CompiledName> arguments = new ArrayList<CompiledName>(params.length);
         for (RTTI param : params) arguments.add(CompiledName.read(param.className()));
-        String class_we_want = Naming.sepToDot(atArguments(stem, arguments));
+        String class_we_want = Naming.sepToDot(atArguments(CompiledName.read(stem), arguments));
         
         //load closure class and save into table, with the serial numbers that it is made for
         long[] serialNumbers = new long[params.length];

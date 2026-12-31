@@ -29,8 +29,8 @@ public class _SyntaxTransformationMethodInvocation extends MethodInvocation impl
      * Constructs a _SyntaxTransformationMethodInvocation.
      * @throws java.lang.IllegalArgumentException  If any parameter to the constructor is null.
      */
-    public _SyntaxTransformationMethodInvocation(Expr in_obj, IdOrOp in_method, List<StaticArg> in_staticArgs, Expr in_arg, Option<Overloading> in_overloading, ExprInfo in_info, java.util.Map<String, Level> in_variables, java.util.List<String> in_syntaxParameters, String in_syntaxTransformer) {
-        super(in_info, in_obj, in_method, in_staticArgs, in_arg, in_overloading);
+    public _SyntaxTransformationMethodInvocation(Expr in_obj, IdOrOp in_method, List<StaticArg> in_staticArgs, Expr in_arg, Option<Overloading> in_overloading, boolean in_staticArgsWritten, ExprInfo in_info, java.util.Map<String, Level> in_variables, java.util.List<String> in_syntaxParameters, String in_syntaxTransformer) {
+        super(in_info, in_obj, in_method, in_staticArgs, in_arg, in_overloading, in_staticArgsWritten);
         if (in_variables == null) {
             throw new java.lang.IllegalArgumentException("Parameter 'variables' to the _SyntaxTransformationMethodInvocation constructor was null");
         }
@@ -48,22 +48,50 @@ public class _SyntaxTransformationMethodInvocation extends MethodInvocation impl
     /**
      * A constructor with some fields provided by default values.
      */
+    public _SyntaxTransformationMethodInvocation(Expr in_obj, IdOrOp in_method, List<StaticArg> in_staticArgs, Expr in_arg, Option<Overloading> in_overloading, boolean in_staticArgsWritten, java.util.Map<String, Level> in_variables, java.util.List<String> in_syntaxParameters, String in_syntaxTransformer) {
+        this(in_obj, in_method, in_staticArgs, in_arg, in_overloading, in_staticArgsWritten, NodeFactory.makeExprInfo(NodeFactory.macroSpan), in_variables, in_syntaxParameters, in_syntaxTransformer);
+    }
+
+    /**
+     * A constructor with some fields provided by default values.
+     */
+    public _SyntaxTransformationMethodInvocation(Expr in_obj, IdOrOp in_method, List<StaticArg> in_staticArgs, Expr in_arg, Option<Overloading> in_overloading, ExprInfo in_info, java.util.Map<String, Level> in_variables, java.util.List<String> in_syntaxParameters, String in_syntaxTransformer) {
+        this(in_obj, in_method, in_staticArgs, in_arg, in_overloading, false, in_info, in_variables, in_syntaxParameters, in_syntaxTransformer);
+    }
+
+    /**
+     * A constructor with some fields provided by default values.
+     */
     public _SyntaxTransformationMethodInvocation(Expr in_obj, IdOrOp in_method, List<StaticArg> in_staticArgs, Expr in_arg, Option<Overloading> in_overloading, java.util.Map<String, Level> in_variables, java.util.List<String> in_syntaxParameters, String in_syntaxTransformer) {
-        this(in_obj, in_method, in_staticArgs, in_arg, in_overloading, NodeFactory.makeExprInfo(NodeFactory.macroSpan), in_variables, in_syntaxParameters, in_syntaxTransformer);
+        this(in_obj, in_method, in_staticArgs, in_arg, in_overloading, false, NodeFactory.makeExprInfo(NodeFactory.macroSpan), in_variables, in_syntaxParameters, in_syntaxTransformer);
+    }
+
+    /**
+     * A constructor with some fields provided by default values.
+     */
+    public _SyntaxTransformationMethodInvocation(Expr in_obj, IdOrOp in_method, List<StaticArg> in_staticArgs, Expr in_arg, boolean in_staticArgsWritten, ExprInfo in_info, java.util.Map<String, Level> in_variables, java.util.List<String> in_syntaxParameters, String in_syntaxTransformer) {
+        this(in_obj, in_method, in_staticArgs, in_arg, Option.<Overloading>none(), in_staticArgsWritten, in_info, in_variables, in_syntaxParameters, in_syntaxTransformer);
+    }
+
+    /**
+     * A constructor with some fields provided by default values.
+     */
+    public _SyntaxTransformationMethodInvocation(Expr in_obj, IdOrOp in_method, List<StaticArg> in_staticArgs, Expr in_arg, boolean in_staticArgsWritten, java.util.Map<String, Level> in_variables, java.util.List<String> in_syntaxParameters, String in_syntaxTransformer) {
+        this(in_obj, in_method, in_staticArgs, in_arg, Option.<Overloading>none(), in_staticArgsWritten, NodeFactory.makeExprInfo(NodeFactory.macroSpan), in_variables, in_syntaxParameters, in_syntaxTransformer);
     }
 
     /**
      * A constructor with some fields provided by default values.
      */
     public _SyntaxTransformationMethodInvocation(Expr in_obj, IdOrOp in_method, List<StaticArg> in_staticArgs, Expr in_arg, ExprInfo in_info, java.util.Map<String, Level> in_variables, java.util.List<String> in_syntaxParameters, String in_syntaxTransformer) {
-        this(in_obj, in_method, in_staticArgs, in_arg, Option.<Overloading>none(), in_info, in_variables, in_syntaxParameters, in_syntaxTransformer);
+        this(in_obj, in_method, in_staticArgs, in_arg, Option.<Overloading>none(), false, in_info, in_variables, in_syntaxParameters, in_syntaxTransformer);
     }
 
     /**
      * A constructor with some fields provided by default values.
      */
     public _SyntaxTransformationMethodInvocation(Expr in_obj, IdOrOp in_method, List<StaticArg> in_staticArgs, Expr in_arg, java.util.Map<String, Level> in_variables, java.util.List<String> in_syntaxParameters, String in_syntaxTransformer) {
-        this(in_obj, in_method, in_staticArgs, in_arg, Option.<Overloading>none(), NodeFactory.makeExprInfo(NodeFactory.macroSpan), in_variables, in_syntaxParameters, in_syntaxTransformer);
+        this(in_obj, in_method, in_staticArgs, in_arg, Option.<Overloading>none(), false, NodeFactory.makeExprInfo(NodeFactory.macroSpan), in_variables, in_syntaxParameters, in_syntaxTransformer);
     }
 
     final public java.util.Map<String, Level> getVariables() { return _variables; }
@@ -120,6 +148,9 @@ public class _SyntaxTransformationMethodInvocation extends MethodInvocation impl
             Option<Overloading> temp_overloading = getOverloading();
             Option<Overloading> casted_overloading = casted.getOverloading();
             if (!(temp_overloading == casted_overloading || temp_overloading.equals(casted_overloading))) return false;
+            boolean temp_staticArgsWritten = isStaticArgsWritten();
+            boolean casted_staticArgsWritten = casted.isStaticArgsWritten();
+            if (!(temp_staticArgsWritten == casted_staticArgsWritten)) return false;
             java.util.Map<String, Level> temp_variables = getVariables();
             java.util.Map<String, Level> casted_variables = casted.getVariables();
             if (!(temp_variables == casted_variables || temp_variables.equals(casted_variables))) return false;
@@ -151,6 +182,8 @@ public class _SyntaxTransformationMethodInvocation extends MethodInvocation impl
         code ^= temp_arg.hashCode();
         Option<Overloading> temp_overloading = getOverloading();
         code ^= NodeHash.of(temp_overloading);
+        boolean temp_staticArgsWritten = isStaticArgsWritten();
+        code ^= temp_staticArgsWritten ? 1231 : 1237;
         java.util.Map<String, Level> temp_variables = getVariables();
         code ^= temp_variables.hashCode();
         java.util.List<String> temp_syntaxParameters = getSyntaxParameters();
@@ -186,7 +219,7 @@ public class _SyntaxTransformationMethodInvocation extends MethodInvocation impl
     }
 
     public void walk(TreeWalker w) {
-        if (w.visitNode(this, "_SyntaxTransformationMethodInvocation", 9)) {
+        if (w.visitNode(this, "_SyntaxTransformationMethodInvocation", 10)) {
             Expr temp_obj = getObj();
             if (w.visitNodeField("obj", temp_obj)) {
                 temp_obj.walk(w);
@@ -234,6 +267,11 @@ public class _SyntaxTransformationMethodInvocation extends MethodInvocation impl
                 }
                 w.endNodeField("overloading", temp_overloading);
             }
+            boolean temp_staticArgsWritten = isStaticArgsWritten();
+            if (w.visitNodeField("staticArgsWritten", temp_staticArgsWritten)) {
+                w.visitBoolean(temp_staticArgsWritten);
+                w.endNodeField("staticArgsWritten", temp_staticArgsWritten);
+            }
             ExprInfo temp_info = getInfo();
             if (w.visitNodeField("info", temp_info)) {
                 temp_info.walk(w);
@@ -266,7 +304,7 @@ public class _SyntaxTransformationMethodInvocation extends MethodInvocation impl
                 w.visitString(temp_syntaxTransformer);
                 w.endNodeField("syntaxTransformer", temp_syntaxTransformer);
             }
-            w.endNode(this, "_SyntaxTransformationMethodInvocation", 9);
+            w.endNode(this, "_SyntaxTransformationMethodInvocation", 10);
         }
     }
 

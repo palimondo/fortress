@@ -29,8 +29,8 @@ public class _SyntaxTransformationFnRef extends FnRef implements _SyntaxTransfor
      * Constructs a _SyntaxTransformationFnRef.
      * @throws java.lang.IllegalArgumentException  If any parameter to the constructor is null.
      */
-    public _SyntaxTransformationFnRef(List<StaticArg> in_staticArgs, int in_lexicalDepth, IdOrOp in_originalName, List<IdOrOp> in_names, List<Overloading> in_interpOverloadings, List<Overloading> in_newOverloadings, Option<Type> in_overloadingType, Option<Type> in_overloadingSchema, ExprInfo in_info, java.util.Map<String, Level> in_variables, java.util.List<String> in_syntaxParameters, String in_syntaxTransformer) {
-        super(in_info, in_staticArgs, in_lexicalDepth, in_originalName, in_names, in_interpOverloadings, in_newOverloadings, in_overloadingType, in_overloadingSchema);
+    public _SyntaxTransformationFnRef(List<StaticArg> in_staticArgs, int in_lexicalDepth, IdOrOp in_originalName, List<IdOrOp> in_names, List<Overloading> in_interpOverloadings, List<Overloading> in_newOverloadings, Option<Type> in_overloadingType, Option<Type> in_overloadingSchema, boolean in_staticArgsWritten, ExprInfo in_info, java.util.Map<String, Level> in_variables, java.util.List<String> in_syntaxParameters, String in_syntaxTransformer) {
+        super(in_info, in_staticArgs, in_lexicalDepth, in_originalName, in_names, in_interpOverloadings, in_newOverloadings, in_overloadingType, in_overloadingSchema, in_staticArgsWritten);
         if (in_variables == null) {
             throw new java.lang.IllegalArgumentException("Parameter 'variables' to the _SyntaxTransformationFnRef constructor was null");
         }
@@ -48,22 +48,50 @@ public class _SyntaxTransformationFnRef extends FnRef implements _SyntaxTransfor
     /**
      * A constructor with some fields provided by default values.
      */
+    public _SyntaxTransformationFnRef(List<StaticArg> in_staticArgs, int in_lexicalDepth, IdOrOp in_originalName, List<IdOrOp> in_names, List<Overloading> in_interpOverloadings, List<Overloading> in_newOverloadings, Option<Type> in_overloadingType, Option<Type> in_overloadingSchema, boolean in_staticArgsWritten, java.util.Map<String, Level> in_variables, java.util.List<String> in_syntaxParameters, String in_syntaxTransformer) {
+        this(in_staticArgs, in_lexicalDepth, in_originalName, in_names, in_interpOverloadings, in_newOverloadings, in_overloadingType, in_overloadingSchema, in_staticArgsWritten, NodeFactory.makeExprInfo(NodeFactory.macroSpan), in_variables, in_syntaxParameters, in_syntaxTransformer);
+    }
+
+    /**
+     * A constructor with some fields provided by default values.
+     */
+    public _SyntaxTransformationFnRef(List<StaticArg> in_staticArgs, int in_lexicalDepth, IdOrOp in_originalName, List<IdOrOp> in_names, List<Overloading> in_interpOverloadings, List<Overloading> in_newOverloadings, Option<Type> in_overloadingType, Option<Type> in_overloadingSchema, ExprInfo in_info, java.util.Map<String, Level> in_variables, java.util.List<String> in_syntaxParameters, String in_syntaxTransformer) {
+        this(in_staticArgs, in_lexicalDepth, in_originalName, in_names, in_interpOverloadings, in_newOverloadings, in_overloadingType, in_overloadingSchema, false, in_info, in_variables, in_syntaxParameters, in_syntaxTransformer);
+    }
+
+    /**
+     * A constructor with some fields provided by default values.
+     */
     public _SyntaxTransformationFnRef(List<StaticArg> in_staticArgs, int in_lexicalDepth, IdOrOp in_originalName, List<IdOrOp> in_names, List<Overloading> in_interpOverloadings, List<Overloading> in_newOverloadings, Option<Type> in_overloadingType, Option<Type> in_overloadingSchema, java.util.Map<String, Level> in_variables, java.util.List<String> in_syntaxParameters, String in_syntaxTransformer) {
-        this(in_staticArgs, in_lexicalDepth, in_originalName, in_names, in_interpOverloadings, in_newOverloadings, in_overloadingType, in_overloadingSchema, NodeFactory.makeExprInfo(NodeFactory.macroSpan), in_variables, in_syntaxParameters, in_syntaxTransformer);
+        this(in_staticArgs, in_lexicalDepth, in_originalName, in_names, in_interpOverloadings, in_newOverloadings, in_overloadingType, in_overloadingSchema, false, NodeFactory.makeExprInfo(NodeFactory.macroSpan), in_variables, in_syntaxParameters, in_syntaxTransformer);
+    }
+
+    /**
+     * A constructor with some fields provided by default values.
+     */
+    public _SyntaxTransformationFnRef(List<StaticArg> in_staticArgs, int in_lexicalDepth, IdOrOp in_originalName, List<IdOrOp> in_names, List<Overloading> in_interpOverloadings, List<Overloading> in_newOverloadings, Option<Type> in_overloadingType, boolean in_staticArgsWritten, ExprInfo in_info, java.util.Map<String, Level> in_variables, java.util.List<String> in_syntaxParameters, String in_syntaxTransformer) {
+        this(in_staticArgs, in_lexicalDepth, in_originalName, in_names, in_interpOverloadings, in_newOverloadings, in_overloadingType, Option.<Type>none(), in_staticArgsWritten, in_info, in_variables, in_syntaxParameters, in_syntaxTransformer);
+    }
+
+    /**
+     * A constructor with some fields provided by default values.
+     */
+    public _SyntaxTransformationFnRef(List<StaticArg> in_staticArgs, int in_lexicalDepth, IdOrOp in_originalName, List<IdOrOp> in_names, List<Overloading> in_interpOverloadings, List<Overloading> in_newOverloadings, Option<Type> in_overloadingType, boolean in_staticArgsWritten, java.util.Map<String, Level> in_variables, java.util.List<String> in_syntaxParameters, String in_syntaxTransformer) {
+        this(in_staticArgs, in_lexicalDepth, in_originalName, in_names, in_interpOverloadings, in_newOverloadings, in_overloadingType, Option.<Type>none(), in_staticArgsWritten, NodeFactory.makeExprInfo(NodeFactory.macroSpan), in_variables, in_syntaxParameters, in_syntaxTransformer);
     }
 
     /**
      * A constructor with some fields provided by default values.
      */
     public _SyntaxTransformationFnRef(List<StaticArg> in_staticArgs, int in_lexicalDepth, IdOrOp in_originalName, List<IdOrOp> in_names, List<Overloading> in_interpOverloadings, List<Overloading> in_newOverloadings, Option<Type> in_overloadingType, ExprInfo in_info, java.util.Map<String, Level> in_variables, java.util.List<String> in_syntaxParameters, String in_syntaxTransformer) {
-        this(in_staticArgs, in_lexicalDepth, in_originalName, in_names, in_interpOverloadings, in_newOverloadings, in_overloadingType, Option.<Type>none(), in_info, in_variables, in_syntaxParameters, in_syntaxTransformer);
+        this(in_staticArgs, in_lexicalDepth, in_originalName, in_names, in_interpOverloadings, in_newOverloadings, in_overloadingType, Option.<Type>none(), false, in_info, in_variables, in_syntaxParameters, in_syntaxTransformer);
     }
 
     /**
      * A constructor with some fields provided by default values.
      */
     public _SyntaxTransformationFnRef(List<StaticArg> in_staticArgs, int in_lexicalDepth, IdOrOp in_originalName, List<IdOrOp> in_names, List<Overloading> in_interpOverloadings, List<Overloading> in_newOverloadings, Option<Type> in_overloadingType, java.util.Map<String, Level> in_variables, java.util.List<String> in_syntaxParameters, String in_syntaxTransformer) {
-        this(in_staticArgs, in_lexicalDepth, in_originalName, in_names, in_interpOverloadings, in_newOverloadings, in_overloadingType, Option.<Type>none(), NodeFactory.makeExprInfo(NodeFactory.macroSpan), in_variables, in_syntaxParameters, in_syntaxTransformer);
+        this(in_staticArgs, in_lexicalDepth, in_originalName, in_names, in_interpOverloadings, in_newOverloadings, in_overloadingType, Option.<Type>none(), false, NodeFactory.makeExprInfo(NodeFactory.macroSpan), in_variables, in_syntaxParameters, in_syntaxTransformer);
     }
 
     final public java.util.Map<String, Level> getVariables() { return _variables; }
@@ -129,6 +157,9 @@ public class _SyntaxTransformationFnRef extends FnRef implements _SyntaxTransfor
             Option<Type> temp_overloadingSchema = getOverloadingSchema();
             Option<Type> casted_overloadingSchema = casted.getOverloadingSchema();
             if (!(temp_overloadingSchema == casted_overloadingSchema || temp_overloadingSchema.equals(casted_overloadingSchema))) return false;
+            boolean temp_staticArgsWritten = isStaticArgsWritten();
+            boolean casted_staticArgsWritten = casted.isStaticArgsWritten();
+            if (!(temp_staticArgsWritten == casted_staticArgsWritten)) return false;
             java.util.Map<String, Level> temp_variables = getVariables();
             java.util.Map<String, Level> casted_variables = casted.getVariables();
             if (!(temp_variables == casted_variables || temp_variables.equals(casted_variables))) return false;
@@ -166,6 +197,8 @@ public class _SyntaxTransformationFnRef extends FnRef implements _SyntaxTransfor
         code ^= NodeHash.of(temp_overloadingType);
         Option<Type> temp_overloadingSchema = getOverloadingSchema();
         code ^= NodeHash.of(temp_overloadingSchema);
+        boolean temp_staticArgsWritten = isStaticArgsWritten();
+        code ^= temp_staticArgsWritten ? 1231 : 1237;
         java.util.Map<String, Level> temp_variables = getVariables();
         code ^= temp_variables.hashCode();
         java.util.List<String> temp_syntaxParameters = getSyntaxParameters();
@@ -201,7 +234,7 @@ public class _SyntaxTransformationFnRef extends FnRef implements _SyntaxTransfor
     }
 
     public void walk(TreeWalker w) {
-        if (w.visitNode(this, "_SyntaxTransformationFnRef", 12)) {
+        if (w.visitNode(this, "_SyntaxTransformationFnRef", 13)) {
             List<StaticArg> temp_staticArgs = getStaticArgs();
             if (w.visitNodeField("staticArgs", temp_staticArgs)) {
                 if (w.visitIterated(temp_staticArgs)) {
@@ -310,6 +343,11 @@ public class _SyntaxTransformationFnRef extends FnRef implements _SyntaxTransfor
                 }
                 w.endNodeField("overloadingSchema", temp_overloadingSchema);
             }
+            boolean temp_staticArgsWritten = isStaticArgsWritten();
+            if (w.visitNodeField("staticArgsWritten", temp_staticArgsWritten)) {
+                w.visitBoolean(temp_staticArgsWritten);
+                w.endNodeField("staticArgsWritten", temp_staticArgsWritten);
+            }
             ExprInfo temp_info = getInfo();
             if (w.visitNodeField("info", temp_info)) {
                 temp_info.walk(w);
@@ -342,7 +380,7 @@ public class _SyntaxTransformationFnRef extends FnRef implements _SyntaxTransfor
                 w.visitString(temp_syntaxTransformer);
                 w.endNodeField("syntaxTransformer", temp_syntaxTransformer);
             }
-            w.endNode(this, "_SyntaxTransformationFnRef", 12);
+            w.endNode(this, "_SyntaxTransformationFnRef", 13);
         }
     }
 
