@@ -49,6 +49,8 @@ object Counter
     countAny(xs: Any...): ZZ32 = |xs|
     each[\T\](xs: T...): ZZ32 = |xs|
     beside(self, xs: Any...): ZZ32 = |xs|
+    besideTwo(self, xs: Any...): String = "Any... " || |xs|
+    besideTwo(self, a: ZZ32, xs: ZZ32...): String = "ZZ32... " || |xs|
 end
 
 var ran: ZZ32 = 0
@@ -98,6 +100,7 @@ run(): () = do
     assert(Counter.countAny(t), 2, "a pair held at Any, a method")
     assert(Counter.each[\Any\](t), 2, "a pair held at Any, a generic method")
     assert(beside(Counter, t), 1, "a pair beside the receiver of a functional method is one value")
+    assert(besideTwo(Counter, t), "Any... 1", "and where another functional method takes its elements")
     p: Any = (n, (n, n))
     f: Any = (n, twice)
     o: Any = (n, Box[\ZZ32\](n))
