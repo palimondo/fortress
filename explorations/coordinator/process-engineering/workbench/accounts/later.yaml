@@ -343,7 +343,7 @@
     what: >-
       By the way of restate and hold each reply had become the whole list, so
       each point of the curator's brought all of them back. The episode
-      09-27-held-list-form has this.
+      evidence/before-the-rewrite/09-27-held-list-form has this.
   2026-10-12:
     what: >-
       The held list moved out of the post-mortem's folder to HELD.md. In
@@ -472,7 +472,14 @@
       its own. The episode 12-08-push-with-an-echo has this.
     from: 1f800441-29d7.1 b2dc0a62-4a01.2,3
     commits: 6955dd6de5
-09-27-batch-questions-lost:
+09-27-mission-briefings:
+  2026-09-30:
+    what: >-
+      The review of batch 7b no longer counted which mistakes were about
+      something in the worker's own briefing, so the count ends with batch
+      6.5b.
+    commits: 046cf42966
+    docs: reviews/batch-7b-review.md
   2026-10-02:
     what: >-
       The curator's open items were spread over several lists, and a worker was
@@ -482,7 +489,24 @@
     what: >-
       With the redesign of the batch the field `forPavol` was renamed
       `forCurator` in the script and its result.
-    docs: coordinator/process-engineering/batch-redesign.md
+
+      A count over the four rung workers of batch 10 found that of 15 facts
+      which the record held whole, 12 were learned again from the tree or git,
+      and that none of the decisions in their briefings was named before the
+      first repair edit. The episode 10-08-workers-rediscover has this.
+
+      Batch 11's briefings were made about 16K tokens shorter on average, by
+      leaving out decisions on process and facts on the test harness.
+    docs: >-
+      coordinator/process-engineering/batch-redesign.md,
+      coordinator/process-engineering/context-study.md,
+      coordinator/process-engineering/batch-redesign.md
+    commits: a81eb954d9
+  2026-12-25:
+    what: >-
+      That redesign had left FACTS out of the list by which a planner writes a
+      briefing, and it was found after eleven weeks. The episode
+      evidence/before-the-rewrite/12-25-facts-missing-from-briefings has this.
 09-27-corpus-run-three-times:
   2026-10-02:
     what: >-
@@ -523,32 +547,6 @@
       were still open. The ledger was taken up on 8 October. The episode
       10-08-ledger-rewrite has this.
     from: 35490e4f-3ab2.1
-09-27-mission-briefings:
-  2026-09-30:
-    what: >-
-      The review of batch 7b no longer counted which mistakes were about
-      something in the worker's own briefing, so the count ends with batch
-      6.5b.
-    commits: 046cf42966
-    docs: reviews/batch-7b-review.md
-  2026-10-08:
-    what: >-
-      A count over the four rung workers of batch 10 found that of 15 facts
-      which the record held whole, 12 were learned again from the tree or git,
-      and that none of the decisions in their briefings was named before the
-      first repair edit. The episode 10-08-workers-rediscover has this.
-
-      Batch 11's briefings were made about 16K tokens shorter on average, by
-      leaving out decisions on process and facts on the test harness.
-    commits: a81eb954d9
-    docs: >-
-      coordinator/process-engineering/context-study.md,
-      coordinator/process-engineering/batch-redesign.md
-  2026-12-25:
-    what: >-
-      That redesign had left FACTS out of the list by which a planner writes a
-      briefing, and it was found after eleven weeks. The episode
-      evidence/before-the-rewrite/12-25-facts-missing-from-briefings has this.
 09-27-keeping-the-record:
   2026-10-10:
     what: >-

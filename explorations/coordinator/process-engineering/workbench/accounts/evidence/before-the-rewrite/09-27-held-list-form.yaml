@@ -1,0 +1,85 @@
+episode: >-
+  The held list while the curator reads ("restate and hold"): replies gave the
+  curator's own message back as eight points; now they name new points only, in
+  three lines at most, and the file gives the time of the curator's message
+when: 2026-09-27
+matter: >-
+  When the curator reads a row of long messages from the top and answers while
+  reading, each full reply adds to what is still to be read. So the coordinator
+  only notes the points, argues nothing, and waits until the curator is done.
+  The noted points are the held list, a file that the coordinator reads again
+  after a compaction. The protocol, the coordinator's rules of work, has had
+  this since 23 September. In the morning of 27 September, after a night of
+  long messages, the curator asked for it once more: hold the decisions, and
+  write no new long replies.
+wrong: >-
+  The curator sent one long message with doubts about the use of the gap
+  ledger. The reply gave this message back as eight numbered points, a line
+  each. The curator asked the coordinator not to repeat the held points in a
+  reply, and only to acknowledge new ones briefly, since long replies are just
+  what makes this kind of reading worse.
+
+  Soon after, with 700K tokens in the context and a compaction ahead, the
+  curator asked what the file holds: only such short lines, or also what the
+  curator had been reacting to, that is, the coordinator's reply on the ledger?
+  It held only the lines.
+why: >-
+  The right form was on file. A note of 23 September, made from earlier cases
+  (`restate-and-hold.md`), says that the reply is the new lines of the list and
+  "Holding", in three lines or fewer. But the text that was made from this note
+  on the same day for the protocol said that the coordinator "says back only
+  that list and that it is holding". The word "new" and the three lines were
+  gone. When the protocol was written anew in the night to 27 September, it
+  became: "the reply is that list and 'holding'". The coordinator followed
+  these words. In that session it had not read the note.
+
+  How a point is kept in the file stood nowhere. Until then it had been a short
+  paragraph in the coordinator's words that named the documents concerned, with
+  nothing that led back to the curator's message.
+done: >-
+  1. The coordinator read the note, and the protocol now says: the reply names
+  each new point in a line and says "holding", three lines at most, and never
+  gives the whole list again. It does not say what becomes of the lines when a
+  message has more than three points.
+
+  2. For the file the coordinator at first copied the curator's sentences and a
+  summary of its own message that they had answered, 3 KB for this one message.
+  The curator asked how it had been done before, and whether there is a better
+  way than to copy so much text. The coordinator then proposed an index in
+  place of the copy, and the curator agreed. The curator had asked for the same
+  on 20 September, for the tables of a post-mortem: they should lead to the
+  place in the transcript, and not give its text again. For each message of the
+  curator's the file now has a head of two or three lines: which reply of the
+  coordinator's it answers, what that reply had said, and the time of the
+  curator's message to the second. Below it stands each point in a line of the
+  coordinator's words. The exact words are in the transcript of the session,
+  which is backed up, and the time finds them. The README of the coordinator
+  (`explorations/coordinator/README.md`) says so since then.
+worked: >-
+  The compaction came a quarter of an hour later. After it the coordinator told
+  the curator that it was still holding the points about the ledger.
+open: >-
+  What brings the points up again. The file said only that they are worked
+  through when the curator says that the reading is done. The curator had not
+  said so before the compaction, and the first report after it left them held.
+from:
+  matter: 93d0dd3d-0be4.1,2,3 809c650d-25e5.1
+  wrong: >-
+    f2167f3e-b6b3.12 d2f27db6-1271.1 af02824a-64d3.1,2 e7f34a28-86d8.2
+    6f7b281d-74b6.1,4 666f1890-c7c4.1,2 a40ca13a-b829.1
+  why: 067907da-5d1b.1,2 35744dfc-728d.1 90d128ec-b13a.1
+  done: >-
+    0818cc8a-8e63.1 35744dfc-728d.2,3 a40ca13a-b829.2 fc275a29-4680.1,3,4
+    90d128ec-b13a.2,3 98e63d39-f36a.1 9c5a2d69-fa77.1,2 3fdb3a17-76e9.3
+  worked: 1616f3cd-fd6e.13
+  open: af02824a-64d3.3 1616f3cd-fd6e.13
+commits: >-
+  4d1e55790c the note, 3cf0773786 the protocol of 23 September, 9e7d12c753 the
+  protocol written anew, 326b8063d6 the reply, ba50277303 the copy, aaa3d77cdd
+  the index
+docs: >-
+  coordinator/postmortem-2026-09-19/evidence/restate-and-hold.md,
+  coordinator/README.md
+phases: 27, 28
+kind: >-
+  talk with the curator, rule followed by its letter, rule lost in a rewrite

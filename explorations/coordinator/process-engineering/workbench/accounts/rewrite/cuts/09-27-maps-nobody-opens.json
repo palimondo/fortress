@@ -1,0 +1,39 @@
+{
+ "pieces": {},
+ "groups": [
+  {
+   "name": "09-27-held-list-form",
+   "topic": "the held list, in which the coordinator notes the curator's points while the curator is still reading: the replies during that time, and what the file keeps of each point",
+   "from": "2026-09-27",
+   "to": "2026-09-27",
+   "phases": [
+    27,
+    28
+   ],
+   "files": [
+    "09-27-held-list-form"
+   ],
+   "why": "It fell into the same morning, but it is about how the coordinator answers and notes while the curator reads, and nothing in the talk about the workers led to it or depended on it."
+  },
+  {
+   "name": "09-27-mission-briefings",
+   "topic": "the workers of the climb batches and the project's record (FACTS, INDEX, the map of the tree, the gap ledger, PLAN): what they take from it before they begin, and what comes back from a batch into it for the curator",
+   "from": "2026-09-27",
+   "to": "2026-09-29",
+   "phases": [
+    27,
+    28
+   ],
+   "files": [
+    "09-27-mission-briefings",
+    "09-27-batch-questions-lost"
+   ],
+   "why": "One study of the workers' past decisions, ordered in the talk about the unread maps, also found that questions for the curator got lost on the way out of a batch; the remedies for both came in one proposal, were decided one after the other on the morning of 27 September, and were checked by the same reviews in the days after."
+  }
+ ],
+ "beside": [
+  "09-27-review-after-each-batch seems to belong to the group 09-27-mission-briefings: the curator asked for these reviews ten minutes after the talk about the unread maps had begun, the same study and the same proposal stand behind both, and the file tells of the briefing, the skeptic's checks and the questions filed in PLAN a second time.",
+  "09-27-keeping-the-record touches the group 09-27-mission-briefings: the worker who searched for why the maps were no longer opened found that the new protocol lacked the rule that a brief points to earlier research, and the audit of the lost rules came from that.",
+  "09-27-keeping-the-record also touches 09-27-held-list-form: the rewriting of the protocol in the night to 27 September, which that account tells, gave the rule on replies while the curator reads the wording that the coordinator then followed."
+ ]
+}

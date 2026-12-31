@@ -1,0 +1,203 @@
+episode: >-
+  Workers who do not use the record (FACTS, INDEX, the map of the tree): now
+  the planner picks out what each rung needs, a mission briefing, and reading
+  it is step 1; a third of the mistakes were still about something in it
+when: 2026-09-27 to 2026-09-29
+matter: >-
+  The project keeps a record so that a worker does not find out anew what is
+  known, and does not decide by the one place in the code that it has before
+  it: FACTS (what is true of the tree), INDEX (a line for each note), the map
+  (notes on which part of the source tree does what), the gap ledger, and
+  POSITIONS (what the curator decided). A climb batch is run by a script, which
+  starts one worker for each rung, that is, for each piece of the work. Another
+  agent, the skeptic, attacks what the worker made, and a third, the judge,
+  rules where the skeptic refuses it. The batches of these days ran in the
+  order 6, 6b, 7, 7R, 7C, 6.5, N, 6.5b. On 27 September the coordinator, the
+  session that plans the batches and talks with the curator, said in passing
+  that 11 of the 18 agents of batch 6 had never opened FACTS. The curator had
+  believed since the first batches that reading the record was enforced.
+wrong: >-
+  The number was false, since the coordinator had counted only agents that read
+  the file whole. Counted with searches, 14 of the 18 had used FACTS, mostly
+  for an entry that their brief cites. The gap was elsewhere. Of the agents of
+  batch 1, 80 percent had opened a file of the map, of batch 2 47 percent, and
+  of batches 5 and 6 only 24 and 33. INDEX had gone from 55 percent in the
+  repair batch, the one before batch 1, to 3 in batch 3 and none in batch 4.
+why: >-
+  A worker went through all versions of the scripts and through what the agents
+  had opened. To read the record had never been a step of their work. An early
+  script said "as needed". The later ones had a section about the map, and it
+  told each agent to read the parts that its task needs and not to go looking.
+  One rule did send them to the map, for the question where a repair belongs,
+  and nobody checked it. What the curator had said with force about reading the
+  record had concerned the coordinator's own start, and was carried out there.
+  What reviews had taught stood in files that only the coordinator reads.
+
+  The curator asked whether the new model had done it, since from batch 3 on
+  the workers ran on Opus 5.5. In part: the use of the map had fallen one batch
+  earlier, and that of INDEX just at the change. But the briefs had grown at
+  the same time and held more of the facts themselves, so the coordinator could
+  not tell the causes apart.
+
+  A second worker examined what it had led to. It read each finding of the
+  skeptics, judges and reviews on the 18 rungs of batches 3 to 6, and counted
+  20 local mistakes: a choice against the plan, the specification, the
+  library's own practice or something on record, or a device of the rung's own
+  where the library has one. Three of them had landed. They did not come from
+  leaving the map unread. Most of the workers concerned had missed how the
+  library already solves this kind of problem, or a row of the ledger, or an
+  earlier judge's ruling, or had contradicted a decision, which in some cases
+  their own brief quoted.
+method: >-
+  1. The first form. The curator asked for a script that gives each worker the
+  part of FACTS that its rung needs, and the coordinator had it built: a tool,
+  `explorations/coordinator/tools/facts-extract.sh`, prints entries of the
+  record whole when it is given their titles. To run it is step 1 in the
+  numbered order of work of every role, since advice had been passed over, and
+  Opus 5.5, by its maker's guide, starts to work quickly and does best when it
+  is told to look through the sources first. Every agent got the same general
+  part (the main sections of the map, the phases of the plan, and
+  `repo-internals.md`, a note on how the repository works) and after it the
+  entries of FACTS for its rung. Together this made 29K tokens, half of them
+  the general part. No batch ran with this form.
+
+  2. The curator then proposed that a worker gets no general part, but a
+  mission briefing with what its own rung needs. The study of the 20 mistakes,
+  which came back after that, showed that what the workers had missed was
+  mostly in neither half of the first form. So the coordinator dropped the
+  general part. The planner, the worker who prepares the batch, now writes a
+  list for each rung into the manifest, the part of the batch script
+  (`climb-batch-workflow.js`) that is new for each batch. The list holds,
+  decisions first: the curator's decisions on which the rung rests; the rows of
+  the ledger that it touches; earlier rulings of judges; the sections of the
+  specification on its subject, whole and not as hits of a search; the notes
+  already written on it, which the planner finds through INDEX; the library's
+  code that already solves this kind of problem; and the entries of FACTS and
+  the rows of the map for its area.
+
+  3. Relevance decides what goes in, and not size. The coordinator had first
+  ordered 10K to 15K tokens for a rung, and the first list, for the one rung of
+  batch 6b, had 15.5K. It held no specification, no notes and no code of the
+  library. The coordinator had these three added when the curator objected to
+  weighing a briefing by its tokens (the first paragraph of `not_taken`), and
+  then the same list had 44K.
+
+  4. The list names each place by the number of its row, a title, a heading or
+  the first words of a declaration, and never by a line number, so it survives
+  changes of the files. Before a launch the tool checks that each name still
+  fits exactly one place. It prints in parts of 28 KB, since one command shows
+  an agent no more than 30,000 characters.
+
+  5. The skeptic, the judge and a worker who repairs read only a part of the
+  list: the decisions, the rows, and the passages of specification and library
+  against which they check. In batches 6b to 7R this was 16K tokens on average
+  for a skeptic.
+
+  6. Step 1 says what the reading is for. The worker was not trained on
+  Fortress, whose design was never finished: "It is not Java or Scala, and
+  habits from them often mislead here." Then come the command and what it
+  prints, and this: "Learn from it how Fortress does things, then do the rung:
+  design in the library's own way, with the ledger and the decisions on record
+  in mind." Where the rung goes past the briefing, the worker is to look in the
+  same places before it chooses.
+
+  7. Whether the worker used it is checked on the result, by the skeptic. If
+  the rung follows none of the ways in which the library already solves such a
+  problem, the skeptic looks for one itself, and if there is one, that is a
+  finding against the rung. The skeptic also searches the ledger with words of
+  its own, and the tree for other places with the same defect. And it compares
+  what the rung wrote with each decision that the briefing printed: does it say
+  the same, no narrower and no broader? These checks and the words of step 1
+  came half an hour after batch 6b had started, and so held from batch 7 on.
+not_taken: >-
+  To judge the briefing by the tokens that it saves the agents in searching. A
+  worker had gone by hand through the searches of eight agents. Of their cost,
+  9 percent had gone to things that FACTS, INDEX or the map already said. The
+  coordinator concluded that the briefing costs more than it saves. The curator
+  read the same number the other way: if their search hardly met what is on
+  record, they had worked without it, and that was the trouble. A briefing is
+  there so that a model learns the language from its context. The number was
+  also too low, since what the agents had found in the ledger and in reports of
+  earlier rungs was counted as "not on record".
+
+  Three questions that each worker answers in its report: which way the library
+  has, with file and line, or where it looked in vain; which rows of the ledger
+  it searched for, and by which words; how its text meets each decision. The
+  coordinator recommended this. The curator refused it: a proof of having
+  searched, for places that the briefing prints anyway, is a side task on which
+  the worker is graded, and takes it away from its rung.
+worked: >-
+  On 28 September a study looked at the next three batches, 6b, 7 and 7R, with
+  17 workers and skeptics. All 17 had run their briefing, and all but one had
+  read every part of it. The map had reached 11 of the 17, mostly through the
+  briefing. In batches 3 to 6 it had reached 25 of 58. The briefing did not
+  take the place of the agents' own searching, which remained a quarter of
+  their cost. The briefing was a cost on top of that: a worker's had 54K tokens
+  on average, and to read it and keep it in the context to the end took a tenth
+  of all that the worker cost.
+
+  What caught mistakes were the skeptic's checks (point 7 of the method). In
+  these three batches 17 local mistakes were found before the landing; that
+  this is also the number of the agents is chance. The skeptics found 12 of the
+  17, all in batches 7 and 7R, and 10 of these 12 by the new checks. Of the 20
+  in batches 3 to 6 they had found 6.
+
+  Whether the briefing had prevented mistakes could not be seen. More were
+  found than before, 2.8 for each rung where it had been 1.1, but the skeptics
+  now searched for these kinds by name. What could be seen: 5 of the 17
+  mistakes were about something that the agent's own briefing had printed. The
+  study of the 20 mistakes had expected this. By its estimate a briefing would
+  have prevented some six of them, and not those where the decision already
+  stood in the brief.
+
+  Against such mistakes, each entry of a list got a line that says why it is
+  there and what the rung does with it. The share of such mistakes did not
+  fall. By the counts of the reviews it was 8 of 24 in batches 6b, 7, 7R and
+  7C, which had no such lines, and 16 of 50 in the next three, batches 6.5, N
+  and 6.5b, which had them. In 5 of these 16 the line itself had misled: it
+  named only the part of the entry to take over, and the mistake lay in the
+  rest, or it said of a function what was not true. Nor did it follow the size:
+  in batch 7C, whose briefings were the smallest with 41K tokens, it was 3 of
+  7.
+open: >-
+  Whether smaller briefings help. On 28 September the coordinator had named
+  them as the next step if the lines did not. But those of batches 6.5, N and
+  6.5b were the largest so far, 62K tokens on average for a worker, although
+  the reviewer of batch N's plan had cut its lists.
+
+  That such a line should also say what to check in the rest of its entry was a
+  proposal of the reviews. It waited in PLAN, the list of what is to be done.
+from:
+  matter: 0e0f1ebc-3265.3,4 3d3e669d-b254.1,2 95f73058-f6ca.3 1de9fcd9-bb02.5
+  wrong: c11448d5-e9a6.1,2 0626b6e2-839b.3 9fac2184-c49b.1
+  why: >-
+    0626b6e2-839b.2,4 c11448d5-e9a6.3 027c3522-2aea.1 589fff88-1527.2
+    9fac2184-c49b.1,2 1ca120e2-9c20.9
+  method: >-
+    37cf5626-61e6.1 59583766-3a7d.2 9e0c8d58-0db7.2 b3cab855-6237.1,3,4
+    4cf7ddcb-0b70.3,4,5,6 571b5ef5-6d37.4,9,10 a290a669-524a.2
+    431f5a05-a92d.3,4 b30573d7-b8f0.2,3 f6681a97-c5c3.2,3 e915d598-06d5.1,2,3,4
+    724053dd-ba28.5,6 a5787969-193d.1 1616f3cd-fd6e.2
+  not_taken: >-
+    571b5ef5-6d37.3,8 84df46e0-265b.1,2 431f5a05-a92d.1,2,4 b30573d7-b8f0.1
+    2c0054d9-8e5b.1,4 30fba54f-bead.1,2,3,6,7
+  worked: 62c5f173-fb8e.4,5,9 1da5e3f1-346e.1,3,6 e748dd3a-b18b.5
+  open: 1da5e3f1-346e.7
+commits: >-
+  125f8ec1d5 the first form, 7feff615de a list for each rung, 2bfe8f0555 the
+  wording of step 1 and the skeptic's checks, b797d80371 batch 6.5 with a line
+  for each entry
+workers: >-
+  a38c883e0c8021627 the history of the rule and what the agents opened,
+  ab15a07ab6597a63a the study of the 20 mistakes, a4d54ffad7ced43cd the cost of
+  searching, a4bef257eb9e36a4a the tool, aaf38030f9da0d74b the lists for each
+  rung, aff4eafbf111a9bc7 the study of batches 6b to 7R
+docs: >-
+  reviews/worker-global-decisions.md, reviews/worker-context-cost.md,
+  reviews/process-review-6b-7-7R.md, reviews/batch-7C-review.md,
+  reviews/batch-6.5-review.md, reviews/batch-N-review.md,
+  reviews/batch-6.5b-review.md, coordinator/climb-batch-N-review-2.md,
+  coordinator/climb-batch-workflow.js, coordinator/climb-batch-workflow.md,
+  coordinator/tools/facts-extract.sh
+phases: 27, 28
+kind: workers and briefs, the record, on file and not used
