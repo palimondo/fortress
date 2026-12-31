@@ -1,0 +1,7 @@
+(* The where clause { n = m } of two sizes.  Neither the checker nor walk reads it: square is printed for a 3 by 4 matrix.  Beside other declarations of its name the compile refuses the declaration. *)
+component RdSizesEqual
+export Executable
+object Mat[\nat n, nat m\](v: ZZ32) end
+sq[\nat n, nat m\](x: Mat[\n, m\]): String where { n = m } = "square"
+run(): () = println(sq(Mat[\3, 4\](0)))
+end

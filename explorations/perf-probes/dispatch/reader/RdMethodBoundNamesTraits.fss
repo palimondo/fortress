@@ -1,0 +1,11 @@
+(* A generic method whose bound is its trait's static parameter, beside another method of its name, called in a generic function.  The compile stops, "K is not in the kind env", and walk, "Missing type K". *)
+component RdMethodBoundNamesTraits
+export Executable
+trait Holder[\K extends Object\]
+  look(x: Any): String = "any"
+  look[\T extends K\](x: T, y: ZZ32): String = "below"
+end
+object Hz extends Holder[\ZZ32\] end
+hold[\K extends Object, X extends K\](h: Holder[\K\], x: X): String = h.look(x, 1)
+run(): () = println(hold[\ZZ32, ZZ32\](Hz, 3))
+end

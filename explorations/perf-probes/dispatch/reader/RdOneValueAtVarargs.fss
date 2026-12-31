@@ -1,0 +1,13 @@
+(* One argument of the static type Any whose value is a tuple or (), at a declaration with a varargs parameter that the call names.  Walk hands over the elements, 2 0 1 2; compiled it is one element, 1 1 0 1. *)
+component RdOneValueAtVarargs
+export Executable
+alone(xs: Any...): ZZ32 = |xs|
+after(x: Any, xs: Any...): ZZ32 = |xs|
+gen[\T\](xs: T...): ZZ32 = |xs|
+run(): () = do
+  z: Any = 3
+  t: Any = (z, z)
+  u: Any = ()
+  println(alone(t) " " alone(u) " " after(t) " " gen[\Any\](t))
+end
+end
