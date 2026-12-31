@@ -1,0 +1,4 @@
+{"type":"launched","inputSha256":"fc98c593d489697daeec4bafe3f68d97d0a314e35f527a18b5cbb3ac2ea24069"}
+{"type":"started","key":"v2:8f68d84fe5c7ded374a2624b4d7946ae059a8a5aa8524f85fa2cd93ca5e5e34d","agentId":"ac16928b199961fec","label":"write 09-19-a-lean-boot","phase":"Write"}
+{"type":"started","key":"v2:2b2e8bb5ebf62dca5099a56bdaa15746f2debb76a8afbcb2e752b31ef0421dc5","agentId":"af49e8a638b4d896a","label":"write 10-19-the-wrong-model","phase":"Write"}
+{"type":"started","key":"v2:ed88c4caae0999f85911e9de1896e54b54c273e26d700f9c6c6b5eef59289bf1","agentId":"ade27862aa93e4a9e","label":"write 11-23-the-record-grew-back","phase":"Write"}
