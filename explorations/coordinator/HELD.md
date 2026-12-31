@@ -37,6 +37,7 @@
   - For the next batch's planning, and before the dispatch rung of the unboxing (C3): 22 open rows let a compiled program run the wrong declaration without an error, 11 of them were on file when `representation-design/00-rungs.md` was last gone over on 22 December, and it names none of these. The list: `process-engineering/ledger-origins-2026-12-28/evidence/chains/what-the-debt-costs.md`. The coordinator proposed them to him for the next batch on 31 December.
   - The rungs' reading lists stand in no batch record since climb batch 43: step 4 of `prompt-layers-2026-12-30/REPORT.md` brings them back beside each section.
   - A question that Fable wrote for him on 29 November and that never went to him, whether another run may leave the open rows of its files unmended: it is part of review-queue item 727 now (who may let a defect wait, on what ground, until when).
+- **To tell him with the next message on the breakdown by part** (he heard the first numbers at 04:28 on 12-30; mended since, `70fb29d099`): the two paths differ in 263 open rows and not 230 (the fault in the compiled path in 152, in the interpreter in 93, in shared parts in 18), both are wrong alike in 155 and not 148, and 122 tell of one path only, not 162. The compiled path has 251 rows, its checker 143 with 70 of ours.
 
 ## Held in chat (2026-12-26)
 
