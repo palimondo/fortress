@@ -25,6 +25,8 @@ twice[\T extends {A, B}\](x: T): String = "both"
 twice(x: Any): String = "any"
 hold[\T extends {A, B}\](x: T): Box[\T\] = Box[\T\](x)
 hold(x: Any): Any = "any"
+none[\T extends {A, B}\](x: ZZ32): String = "both"
+none(x: Any): String = "any"
 
 (* A bound that is another type parameter. *)
 below[\T extends A, U extends T\](b: Box[\T\], x: U): String = "below"
@@ -43,6 +45,7 @@ oneGeneric[\S\](x: S): Any = one(x)
 longGeneric[\S\](x: S): ZZ32 = long(x)
 twoGeneric[\S\](x: S, y: S): String = two(x, y)
 twiceGeneric[\S\](x: S): String = twice(x)
+noneGeneric[\S\](x: S): String = none(x)
 belowGeneric[\S extends A\](b: Box[\S\], x: Any): String = below(b, x)
 whichGeneric[\S extends A\](x: S, k: Object): String = which(x, k)
 
@@ -72,6 +75,8 @@ run(): () = do
   assert(twice(d), "any", "a value within one of the two bounds")
   assert(twiceGeneric[\Any\](c), "both", "a value within two bounds, from a generic function")
   assert(text(hold(c)), "other", "a value within two bounds, held")
+  assert(none(n), "both", "two bounds of a parameter that no value names")
+  assert(noneGeneric[\Any\](n), "both", "two bounds of a parameter that no value names, from a generic function")
   b: Any = Box[\A\](1)
   assert(below(b, c), "below", "a value below another parameter's static argument")
   assert(below(Box[\C\](1), d), "any", "a value that is not")
