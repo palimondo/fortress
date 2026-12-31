@@ -12,22 +12,29 @@ States: design, design stands, building, with the reader, ready.
 
 | branch | state | brings | leaves open |
 |---|---|---|---|
-| `probe/takes` | rungs 1 and 2 built (`f48239fa72`), waiting for a place for their reader; rungs 4 and 3 being built, 31 December, 14:27 UTC | one value that says what a declaration takes: how many values, of which types, under which condition; four rungs, the first of them with no change of a verdict | R-1544, a decision not taken: the team's own tests declare a pair that the rule refuses; 11 of the 32 rows stay, with reasons; a last commit for four rows needs `dispatch` too |
-| `probe/dispatch` | building: the first move and the instance pushed, `takes`' first rung merged in; conditions and the number of values next, 31 December, 13:57 UTC | one answer, made at compile time, to when a declaration may run and at which static arguments | four decisions not taken, one on P-48: what `T` becomes in the library's `APPCOV`; its conditions and numbers of values wait for the code of `takes` |
-| `probe/members` | the methods rung is built (`d944027a41`), with its reader since 13:52 UTC on 31 December; the object expressions being built | one table of the methods that a type has, read by the checks, the calls and the code generator: 15 rows end, 4 of 4,132 class files differ, each explained; then object expressions, a rung of its own | R-773: which members a conditional `extends` scopes, tried one way as a patch in the report, with what it refuses; R-77 and R-78 stay by P-60 |
+| `probe/takes` | rungs 1 and 2 built (`f48239fa72`), waiting for a place for their reader; rungs 4 and 3 being built, 31 December, 14:27 UTC | one value that says what a declaration takes: how many values, of which types, under which condition; four rungs, the first of them with no change of a verdict | R-1544, settled: the pair is refused, a piece of its own; 11 of the 32 rows stay, with reasons; a last commit for four rows needs `dispatch` too |
+| `probe/dispatch` | building: the first move and the instance pushed, `takes`' first rung merged in; conditions and the number of values next, 31 December, 13:57 UTC | one answer, made at compile time, to when a declaration may run and at which static arguments | a size that nothing fixes (review-queue item 35); R-538 stays |
+| `probe/members` | the methods rung is built (`d944027a41`), with its reader since 13:52 UTC on 31 December; the object expressions being built | one table of the methods that a type has, read by the checks, the calls and the code generator: 15 rows end, 4 of 4,132 class files differ, each explained; then object expressions, a rung of its own | R-773: which members a conditional `extends` scopes, tried one way as a patch in the report, a second way to be tried; R-77 and R-78 stay by P-60 |
 | `probe/test-tracks` | **ready** at `b359e15ccb`, read and mended by an agent that did not build it (`READER.md`), 31 December, 13:52 UTC | three rungs: 26 failures that are gone become plain tests; the compiled tracks read the one library, all five green (3,367 cases); a key of a test file that nothing reads fails the test (R-1153, R-1560). `turn.py` takes them on a later `main` | `testFast` lasts about 21 to 25 minutes in place of 18, an estimate. The byte oracle stops with exit code 2 at `CallArgumentsForkCompiled` where its base lies before the turn: expected. `gate_compare`'s sum rises by 74, so it could hide a loss of as many; the counts to reach are in the report, section 5. `XXX6an` and `XXX6m` pin the output of R-1799, which `probe/members` ends: where both land, `compile_out_equals=` comes back. R-462 is settled by the sources, not built. Items 663, 667 and 692 wait for the curator |
 
 ## What the reports have to carry
 
 Found by the designs of 31 December, each to stand in the probe's report or `record.md` before its branch is called ready. I look for each of them there. Until then this is its home.
 
-The curator's word of 31 December: such questions are to be settled from the record, the specification and the papers first. So each of the others below is held against these sources before it goes to him; two clones look since 15:30 UTC.
+The curator's word of 31 December: such questions are to be settled from the record, the specification and the papers. Held against these, 15:20 to 15:40 UTC; I read the passages myself. Each worker has its answer.
 
-For the curator, through the coordinating session, as decisions not taken:
+Settled by the sources, no question any more:
 
-- `dispatch`: P-48 at the library's `APPCOV`, with a list comprehension that was run (on the held list of `main`). **Settled by the sources, 31 December, 15:30 UTC, no question any more:** a type that the call does not write and that nothing fixes takes its bound under the call's static type, not the call's argument at the same place (`Specification/basic/overloading.tex:323-341`; POPL 2019, `Papers/Variance/resolve.tex`, Solve-Step; P-48). P-45 only says which pairs may stand together. Written static arguments go by position (`:157-159`). The probe built the inferred case by position and is told to change it. The declaration that the static call chose, at the checker's instance or at the bound (R-538). A size that nothing fixes (R-446).
-- `members`: which members a conditional `extends` scopes (R-773; on the held list of `main`).
-- `takes`: the pair of methods that the Return Type Rule refuses (R-1544; on the held list of `main`). That a varargs declaration takes a pair as two values before it takes it as one is settled by the specification ("most specific"), and is no decision.
+- `dispatch`, a type that the call does not write and that nothing fixes: its bound under the call's static type, not the call's argument at the same place (`Specification/basic/overloading.tex:323-341`; POPL 2019, `Papers/Variance/resolve.tex`, Solve-Step; P-48). P-45 only says which pairs may stand together. Static arguments that a call writes go by position (`:157-159`).
+- `dispatch`, `T` of the library's `APPCOV`: its bound, `Any`. The same paper names the join as the team's earlier assumption and gives it up (`:1124-1145`). So the library's `CVReduction` is to be repaired, first, and then the rule built. If that does not hold, the probe keeps the join and says why.
+- `dispatch`, the declaration that the static call chose: its bound too. It stays unbuilt, as the open defect R-538. The sentence of the specification is the revival's of December, from P-48 and the paper.
+- `takes`, the pair of methods that the Return Type Rule refuses (R-1544): refused, since a functional has one parameter, which may be a tuple, and methods are no exception (`Specification-1.0-frozen/basic/overloading.tex:125`; P-45). A piece of its own, with the five gated programs changed.
+- `takes`, a varargs declaration takes a pair as two values before it takes it as one ("most specific").
+
+Open, for the curator, through the coordinating session:
+
+- `dispatch`, a size that nothing fixes (R-446): review-queue item 35, refuse the call or a run-time error. The probe leaves it loud.
+- `members`, which members a conditional `extends` scopes (R-773): is a conditional member marked by a `where` clause of its own, the team's form, or inferred from what it redeclares? That all stay (P-151) and that all go (the specification's `List`) are out. The second way is tried already, the first is to be tried; then the question is ready.
 
 Draft rows, the program run first:
 
