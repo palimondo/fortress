@@ -1703,8 +1703,9 @@ members.get(0) + "\n" +
 
     /*
      * Pushes the argument of u, which no value fixes: the one that the call tells, or the least
-     * of the upper bounds.  Where no type is the least of them, so that the argument would be
-     * an intersection, it is the join of the types below it, one of them.
+     * of the upper bounds.  Where no type is the least of them, the argument would be an
+     * intersection, which has no class: it is the join of the types below it, one of them, or
+     * the type of () where no value has a say in it.
      */
     private void emitChosen(MethodVisitor mv, Arm.Unknown u, Arm arm, Label otherwise) {
         if (u.given != null) {
@@ -1736,7 +1737,10 @@ members.get(0) + "\n" +
                 mv.visitJumpInsn(Opcodes.IFNONNULL, have);
                 mv.visitInsn(Opcodes.POP);
             }
-            mv.visitJumpInsn(Opcodes.GOTO, otherwise);
+            if (lowers.isEmpty() && u.above.isEmpty())
+                mv.visitFieldInsn(Opcodes.GETSTATIC, Naming.VOID_RTTI_CONTAINER_TYPE, Naming.RTTI_SINGLETON, Naming.RTTI_CONTAINER_DESC);
+            else
+                mv.visitJumpInsn(Opcodes.GOTO, otherwise);
         }
         mv.visitLabel(have);
     }
