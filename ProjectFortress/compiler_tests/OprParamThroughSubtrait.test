@@ -1,4 +1,5 @@
 tests=OprParamThroughSubtrait
 link
+link_err_does_not_contain=Orphaned
 run
 run_out_contains=PASS
