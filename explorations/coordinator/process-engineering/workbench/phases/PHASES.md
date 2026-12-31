@@ -7,7 +7,7 @@
 - **The whole talk has its phases now,** 18 August to 31 December: 110 phases in 47 rounds, and 384 places where the curator was pleased. They cost 5.06 dollars and seven minutes.
 - **They are sound as a map, and not as a history.** All 20 turns drawn at random hold what is said of them. All sixteen rounds that a worker had found without the lens show in it, each by a trigger that sets a phase off or turns it. But 51 of the 82 phases on the way of working have no end, and a phase that lasts for weeks swallows what lies in it.
 - **Seven questions were answered from the lenses,** in some 25 searches and with one search for words (`../../next-steps-2026-12-31/seven-questions.md`). The lens `way` and the new `pleased` carried furthest, and not the phases.
-- **All of it is on trial,** on this machine alone, until the curator keeps it.
+- **The backup carries what readers made,** `phases`, `pleased`, `way`, `mistakes` and `agreements`, since 31 December, 08:22. `events` stays on this machine: a script makes it anew in four seconds, and a stored copy hides what came after it.
 
 ## All lenses, and what each answers
 
@@ -17,11 +17,12 @@ Beside `conversation/`, in `/home/user/fortress-transcripts-blinded/workbench/`.
 - `runs` (script): which run was which batch or landing.
 - `workers` (script): each worker, the call that launched it, its times and tokens.
 - `annotations`, `glosses` (readers): 62,052 points of 13,379 messages, each with its act, what it goes back to, its topic (39 wide, 1,553 narrow), its episode, and a sentence. Two readers name the same act in 83 to 94 of 100 (`../reading-blocks/OLD-TALK.md`).
-
-On trial:
-- `phases` with its rounds, `pleased`, `events`: below.
+- `phases` with its rounds, `pleased` (readers): below.
 - `way` (4,554 questions and objections of the curator's): what set each off, in twelve kinds of situation, what he saw and asked for, what was found, and what he did then.
 - `mistakes` (2,605, in twelve kinds, with the message that went wrong), `agreements` (902, with what became of each and at which step it fell).
+
+On trial, on this machine alone:
+- `events` (script): below.
 - `across` (reader): ties between weeks for 80 of 261 matters; 66 of 100 right, 29 half (`../reading-blocks/ACROSS.md`).
 - `entries`, `screens` (scripts): the places that name an entry of the record; the usage screens.
 - From the pilots of 24 December, five parts each, of no more use: `failures`, `failure-kinds`, `questions`, `moves`, `kept-back`, `reading-*`.
