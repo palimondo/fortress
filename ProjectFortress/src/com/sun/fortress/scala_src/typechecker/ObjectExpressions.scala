@@ -9,6 +9,7 @@ import com.sun.fortress.nodes_util.{NodeUtil => NU}
 import com.sun.fortress.runtimeSystem.Naming
 import com.sun.fortress.scala_src.disambiguator.SelfParamDisambiguator
 import com.sun.fortress.scala_src.nodes._
+import com.sun.fortress.scala_src.overloading.Signature
 import com.sun.fortress.scala_src.typechecker.staticenv.{KindEnv, STypeEnv}
 import com.sun.fortress.scala_src.useful.ExpressionWalker
 import com.sun.fortress.scala_src.useful.Lists._
@@ -19,12 +20,12 @@ import scala.collection.mutable.{LinkedHashMap, LinkedHashSet}
 /**
  * An object expression (Specification/basic/expressions/object.tex) as the declared object that it
  * becomes. Before the check of its component it gets the header of one (named): a name that no source
- * can write and the static parameters of the declarations around it, so that inside it self has a type
- * of its own, and whatever reads the component's declared objects reads it too (declared). The check
- * writes into the header what the expression takes from the variables, the local functions and the
- * methods around it, as value parameters at their types (captured). After the check it is lifted: the
- * declaration goes to the top level of the component, and the expression becomes a call of its
- * constructor (lifted).
+ * can write and the static parameters of the declarations around it, with the variables of a function's
+ * or a method's where clause, so that inside it self has a type of its own, and whatever reads the
+ * component's declared objects reads it too (declared). The check writes into the header what the
+ * expression takes from the variables, the local functions and the methods around it, as value
+ * parameters at their types (captured). After the check it is lifted: the declaration goes to the top
+ * level of the component, and the expression becomes a call of its constructor (lifted).
  */
 object ObjectExpressions {
 
@@ -92,7 +93,15 @@ object ObjectExpressions {
         case d: TraitObjectDecl =>
           within(toListFromImmutable(NU.getStaticParams(d)),
                  KindEnv.withExtendsConditions(toOption(NU.getWhereClause(d)), toListFromImmutable(NU.getExtendsClause(d))), node)
-        case f: FnDecl => within(toListFromImmutable(NU.getStaticParams(f)), toOption(f.getHeader.getWhereClause), node)
+        case f: FnDecl =>
+          // The variables of its where clause are its last static parameters where it is compiled
+          // (codegen/WhereVariables), so they are among the object's, and no longer in its clause.
+          val variables = toListFromImmutable(Signature.variablesAtCall(f.getHeader))
+          val names = variables.map(_.getName.getText)
+          within(toListFromImmutable(NU.getStaticParams(f)) ++ variables,
+                 toOption(f.getHeader.getWhereClause).map { case SWhereClause(info, bs, cs) =>
+                   SWhereClause(info, bs.filterNot(b => names.contains(b.getName.getText)), cs) },
+                 node)
         case SObjectExpr(info, STraitTypeHeader(_, mods, _, _, throwsC, contract, extendsC, _, decls), _) =>
           val name = fresh(info.getSpan)
           val self = NF.makeSelfType(NF.makeTraitType(name, STypesUtil.staticParamsToArgs(toJavaList(sparams))))
