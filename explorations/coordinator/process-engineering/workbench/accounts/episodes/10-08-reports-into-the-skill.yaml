@@ -1,9 +1,10 @@
 episode: >-
-  Knowledge in reports that workers do not open: 370K characters of notes on
-  the tree, the territory map and `repo-internals.md`, were held against
-  fortress-repo, and 14 pieces went into its parts, with a section "Fortress as
-  a language" against the false ideas that a model brings along; only the
-  curator saw that the picture as a whole was missing
+  Knowledge in reports that workers do not open: `repo-internals.md` and the
+  six notes of the territory map, 370K characters on the Fortress tree, were
+  compared with the skill fortress-repo, and 14 pieces from them went into its
+  parts, with a section "Fortress as a language" against the false ideas that a
+  model brings along; only the curator saw that the picture as a whole was
+  missing
 when: 2026-10-08
 matter: >-
   How the Fortress tree works had been written down in large notes:
@@ -51,8 +52,10 @@ method: >-
 
   4. The writer of the skill put the pieces in, each after a check against the
   tree or the record, since the notes of September were older than most climb
-  batches and some of what they said no longer held. A worker ran the example
-  program that had come with the pieces.
+  batches and some of what they said no longer held. The part on writing tests
+  got an example of a test program, with rules on how one is written. An Opus
+  worker ran the example under walk, and small programs for three of the rules.
+  All of them held, and it found an exception to one, which was then added.
 result: >-
   16 pieces, for example which steps of the translation the interpreter leaves
   out, so that a mend there reaches only the compiled path. 14 went in. One was
@@ -72,9 +75,13 @@ result: >-
   its lines to these three. It takes 950 tokens. It went to the top of the
   skill, where every worker reads it, since nearly every worker writes a test
   program in Fortress, and one who skipped a part of its own would work from
-  the wrong picture. The grading asked what holds in this tree. A list of all
-  that the revival had changed showed the same day that some of what had been
-  graded wrong was the original team's own Fortress.
+  the wrong picture. The grading asked what holds in this tree. The same day a
+  worker listed all that the revival had changed, and compared the grades with
+  this list. Of the seven statements graded wrong, three repeat correctly what
+  the original team's specification says, for example that a program is run
+  with `fortress run Foo.fss`. They are wrong only for the library and the
+  tools of this tree, which had differed from the specification already when
+  the team left.
 missed: >-
   The same evening the curator could not follow the part on building: what
   "compile" builds, what a cache entry is, what is made while a program runs.
@@ -83,9 +90,11 @@ missed: >-
   so neither saw that the frame was missing in which the pieces make sense. The
   skill then got a section "How a program runs", 850 words, at its top. With it
   came a test for the place of a piece. If a worker in any area would go wrong
-  without it, it stands in the top file, and otherwise in a part. A thing said
-  in one sentence can stay at the top, and one that takes a paragraph goes to
-  its part.
+  without it, it stands in the top file, and otherwise in a part. For a detail
+  on one area that somebody wants at the top all the same, its length decides:
+  one sentence can stay there, and a paragraph goes to the part on that area.
+  So the top file kept one sentence on the class loader of the compiled
+  programs, and the rest went into the part on the compiler.
 worked: >-
   The curator accepted both sections. A study of the same day on the four rung
   workers of climb batch 10 showed where the gain lies. The facts that they
@@ -106,21 +115,26 @@ from:
   method: >-
     76632ace-b0cb.5,6 94389008-f490.1,5,7,8 4c13db45-4c19.1,2,3
     44185e7b-b689.1,3
-  result: bb3b3950-f213.1,3,4 9cd997e3-f714.1 29ea375b-49b5.1 662023cf-04bc.2
+  result: >-
+    bb3b3950-f213.1,3,4 9cd997e3-f714.1 29ea375b-49b5.1 662023cf-04bc.2
+    ce069272-5105.3,4
   missed: >-
     93d690b3-7c05.2,4,5,6 ca5938bc-39b2.2,3,4 56a4da69-9eda.5,7
     2e49c7ae-c38d.5,6,7 7feec5dc-79f9.2 57332bd5-b615.1 07ab7ecc-ab42.1
+    6b23ae33-d84b.1,2,6
   worked: 2ed595db-7b2c.1 78a27b6e-2fc9.1 d0c0f908-ad1b.4,9
   open: 35cea84a-e23a.11,12 8f20f72b-bf69.3
 commits: >-
   3d994da56f the list taken out, 91906f99a2 the audit, 2a4a4b2940 to 333351df3e
-  the 14 pieces, dce219dbad the language, 071b8263b5 how a program runs
+  the 14 pieces, dce219dbad the language, 071b8263b5 how a program runs,
+  0e27fc2514 what the run of the example added
 workers: >-
   a070535253981c374 the audit, a96ca5d6f66e68b78 ran the example,
   a291b83dd2cbf44d4 the study of batch 10
 docs: >-
   reviews/fortress-pretraining-quiz.md, reviews/skills-distillation-audit.md,
   coordinator/process-engineering/context-study.md,
-  coordinator/process-engineering/worker-decisions-archaeology.md
+  coordinator/process-engineering/worker-decisions-archaeology.md,
+  coordinator/process-engineering/fortress-changes-chronology.md
 phases: 38, 42
 kind: knowledge in reports that nobody opens, text for workers

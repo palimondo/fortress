@@ -1,9 +1,10 @@
 episode: >-
   Effect of the fortress-repo skill: climb batches 8 to 10, which had run
-  without a skill, were compared with 11 to 13 by the recovered scripts of the
-  earlier studies; workers relearned 70 percent less of what the skill covers,
-  the skill costs two to three times the 0.2M tokens a batch that had been
-  planned for it, and the rest cannot be told apart from the new workflow
+  before there was a skill, were compared with 11 to 13 by the recovered
+  scripts of the earlier studies; workers made 70 percent fewer calls to find
+  out how to run what the skill covers, the skill costs two to three times the
+  0.2M tokens a batch that had been planned for it, and the rest cannot be told
+  apart from the new workflow
 when: 2026-10-09 to 2026-10-10
 matter: >-
   The skill that every worker loads had been rewritten, and the workflow of the
@@ -15,10 +16,11 @@ matter: >-
 wrong: >-
   The totals could not answer it. Both changes had come together, no batch had
   run with one of them alone, and the three later batches did other work than
-  the three earlier ones. Nor was there an old skill to compare with: batches 8
-  to 10 had run without any, with their procedures as a text of 39K to 47K
-  characters at the head of each brief. And the scripts of the earlier studies
-  had lain in a scratch folder and were gone.
+  the three earlier ones. Nor was there an old skill to compare with. Batches 8
+  to 10 had run on 2 and 3 October, before the first version of the skill was
+  committed, and none of their agents had loaded one. Their procedures had
+  stood as a text of 39K to 47K characters at the head of each brief. And the
+  scripts of the earlier studies had lain in a scratch folder and were gone.
 method: >-
   1. The question was made smaller: not whether the batches got better, but
   whether the things shrank for which the skill had been written. Such are the
@@ -51,23 +53,35 @@ method: >-
 result: >-
   Calls to find out how something is run fell from 4.0 to 1.2 for each agent
   where the skill covers it, 70 percent, and from 1.77 to 1.47, 17 percent,
-  where it does not. Two traps that it names went from 28 cases to 2.
+  where it does not. Two traps that the skill names went from 28 cases to 2: a
+  command that runs longer than the 120 seconds after which the Bash tool puts
+  it into the background, and a relative path given as the scratch folder to
+  `harness-one.sh`, the script that runs single tests.
 
   All 51 agents of the three batches loaded the skill. With the parts that they
   read it came to 0.47M to 0.65M tokens written in a batch, about a tenth of
   all. The redesign had planned 0.2M for it. In tokens the skill does not pay
-  for itself: what it saves in relearning is a tenth of what it costs, both
-  counted by the price of the tokens, those read from the cache and the output
-  included. Not counted in this is that the briefs could become shorter. The
-  first call of all agents and the skill together wrote 1.31M a batch, where
-  the first calls alone had written 1.44M.
+  for itself: what it saves by fewer calls to find out how things are run is a
+  tenth of what it costs, both counted by the price of the tokens, those read
+  from the cache and the output included.
+
+  The shorter briefs do not change this. With its first call an agent writes
+  its system prompt and its brief into the cache. These first calls had written
+  1.44M a batch. Since the procedures left the briefs, first calls and skill
+  together wrote 1.31M, 9 percent less. But by the price they cost 17 percent
+  more, since the text of the skill is read from the cache again at every later
+  call. And most of what had left the briefs was not procedure, so that the 9
+  percent are not the skill's either.
 
   Tokens written fell by 15 percent a batch. This saving is owed to the new
-  workflow and not to the skill: in it a skeptic mends what it finds, and so
-  judge, repair and second skeptic after a refusal, before between 20 and 28
-  percent of a batch, took between 3 and 6. The quality did not fall in
-  anything that was counted, but the counts are one or two cases in a batch.
-  Cases in which a worker missed what the record holds did not become fewer.
+  workflow and not to the skill. A skeptic is the agent that checks the change
+  of a rung. In the old workflow, what followed when it refused one, a judge's
+  ruling, a repair and a second skeptic, had taken between 20 and 28 percent of
+  a batch. In the new one the skeptic mends what it finds, and a judge rules
+  only where the mending is contested. This took between 3 and 6 percent. The
+  quality did not fall in anything that was counted, but the counts are one or
+  two cases in a batch. Cases in which a worker missed what the record holds
+  did not become fewer.
 
   The curator had seen the reports become clearer. Measured, the sentences of
   the rungs' reports were shorter, 18 words in place of 21. But no report
@@ -107,8 +121,10 @@ open: >-
   cache by the agents after it, for 0.35M to 0.5M less a batch.
 
   Each worker names the sentences of the skill that its change makes false. The
-  three batches had left six, one and four of them, and by one of the six every
-  agent that followed it had been refused by the permission check.
+  three batches had left six, one and four of them. How far a single wrong
+  sentence reaches had shown in batch 11: the skill said to start long commands
+  with a shell function, `run_bg`, and the permission check refused every call
+  that did so, nine calls by eight agents.
 from:
   matter: 1860a962-f0c5.1,2,3
   wrong: eb5cf01a-0acd.1,2,4 fc794e09-dbaf.7
@@ -127,7 +143,7 @@ workers: >-
 docs: >-
   coordinator/process-engineering/skill-effect.md,
   coordinator/process-engineering/measures-judgement.md,
-  coordinator/tools/transcript-study/README.md
+  coordinator/tools/transcript-study/README.md, reviews/batch-11-review.md
 phases: 45
 kind: >-
   whether a remedy helped, a method recovered from transcripts, cost of a text

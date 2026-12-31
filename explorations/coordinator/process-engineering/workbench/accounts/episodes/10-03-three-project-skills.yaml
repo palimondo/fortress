@@ -8,10 +8,12 @@ when: 2026-10-03 to 2026-10-05
 matter: >-
   How to build, test, wait and recover in this repository was to stand in one
   place, so that an agent without the project's history does not work it out
-  again. The occasion was an experiment. Opus and Fable, the largest model,
-  were each to design a workflow for climb batch 10 without having seen the
-  workflow that the project uses. They needed the know-how, but without the
-  roles and stages of a batch, which would have steered their design.
+  again. The occasion was an experiment. Climb batch 10 had just run. Two
+  models, Opus and the larger Fable, were each to design a workflow for the
+  same work without having seen the one that the project uses, and the designs
+  were then to be compared with what the batch had cost. The designers needed
+  the know-how, but without the roles and stages of a batch, which would have
+  steered their design.
 wrong: >-
   The know-how was spread over FACTS, POSITIONS, CLAUDE.md, the protocol (the
   project's rules of work), the workflow script that runs a climb batch, and
@@ -29,10 +31,12 @@ method: >-
   for example the form of a change of the specification in the part on the
   specification. The skill says only how a thing is done. It names no roles of
   a batch and no past costs. Where a source was out of date or two disagreed,
-  the worker had to say so and not choose silently. Four such places came out,
-  the two lines of CLAUDE.md among them. At the end the worker held the skill
-  against five questions that a new agent would ask, such as what to rebuild
-  after an edit of one library file.
+  the worker had to say so and not choose silently. It named four places that
+  were out of date: the two in CLAUDE.md, on wiping the caches and on the
+  example program, and one each in the manual of the batch script and in the
+  older note on the container. At the end the worker held the skill against
+  five questions that a new agent would ask, such as what to rebuild after an
+  edit of one library file.
 
   2. The brief had also ordered a source at every fact. The curator asked what
   a worker gains from that. Nothing: every load pays for it, and a citation
@@ -57,11 +61,12 @@ method: >-
   with it. They were committed then, and changed further in place.
 
   6. To see whether anything was missing, the coordinator's context was
-  compacted. The coordinator then read the old records whole, as at every
-  start, and after them the skills, and made two lists: what the records hold
-  and the skills lack, and the other way round. After that a fresh Fable worker
-  read the same records, checked every file of the skills against them and
-  against the tree, and mended what was wrong.
+  compacted. The coordinator then read the records whole, as at every start,
+  the protocol, FACTS and POSITIONS among them, and after them the skills, and
+  made two lists: what the records hold and the skills lack, and the other way
+  round. After that a fresh Fable worker read the same records, checked every
+  file of the skills against them and against the tree, and mended what was
+  wrong.
 wrong_split: >-
   On 5 October the container's skill was to be split, since somebody who runs
   the repository on a local machine needs nothing about the cloud. The
@@ -87,20 +92,24 @@ worked: >-
   goes.
 
   Neither check named a rule that went too far, and the curator found it a day
-  later. The skill had taken over from the batch prompts never to wipe the
-  caches, which is more than the measurement had shown, and the curator took it
-  for a dogma. It was narrowed to the cases that had been measured, and it
-  names those in which the caches are deleted.
+  later. "Never wipe the Fortress caches" stood in the batch prompts, and the
+  skill had taken the sentence over. The measurement of 2 October had shown
+  less: if a program runs old code after an edit, or stops with a missing
+  method, a component was not compiled again, and to compile it is the fix. The
+  curator took the word "never" for a dogma. The rule was narrowed to this one
+  case, and beside it the skill now names the three cases in which caches are
+  deleted, for example by the build of the Java and Scala code itself.
 
   Whether workers do better with the skills was not seen yet.
 open: >-
   The script that runs a climb batch still contradicted `fortress-repo` in
   three places: how a worktree is set up, whether a test gets a commit of its
-  own, and whether one cache file is restored after each build. It was to be
-  changed before the next batch. Whether the protocol becomes a mere pointer to
-  the skills was not decided.
+  own, and whether `global.map`, the file in the caches that holds the linker's
+  state, is restored from git after each build. The script was to be brought
+  into line with the skill before the next batch. Whether the protocol becomes
+  a mere pointer to the skills was not decided.
 from:
-  matter: d62dfbbd-c5d2.3,7 96118fdc-1cbc.5 3f902948-2a32.2
+  matter: d62dfbbd-c5d2.3,7 96118fdc-1cbc.1,2,3,5 3f902948-2a32.2
   wrong: >-
     9e2b9571-ac37.1,3 8866c98d-66ce.2 c11b8a20-542b.5 80086793-fd3d.1
     4338ae83-3b26.1
@@ -115,8 +124,8 @@ from:
     669e57dd-d8f2.1,2
   worked: >-
     0c0fa81b-c1c9.3,7 29c62134-6cac.4,5 0e873926-501f.1 d8fa500c-a8d8.1,2
-    4338ae83-3b26.1
-  open: ce1b1e51-d5be.3 0c0fa81b-c1c9.11
+    4338ae83-3b26.1,2
+  open: ce1b1e51-d5be.3 0c0fa81b-c1c9.11 4338ae83-3b26.3,4
 commits: >-
   70736a81d1 the three skills, 9cd56be218 620ddad7b2 8d446a4f72 CLAUDE.md, from
   101 lines, 26cfb123ea what the comparison found, 33902baadf the Fable

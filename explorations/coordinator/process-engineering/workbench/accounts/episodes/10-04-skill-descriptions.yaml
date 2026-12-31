@@ -1,8 +1,9 @@
 episode: >-
   Skill descriptions and their trigger test: whether an agent loads the right
-  project skill was measured with the skill-creator's loop; one round mended
-  fortress-repo from 17 to 20 of 20 requests, and the next cost some 4.3M
-  tokens and gained one request
+  project skill was measured with the skill-creator's loop; a first round
+  mended fortress-repo from 17 to 20 of 20 requests, and a second, after the
+  skills had been cut anew, cost some 4.3M tokens and gained a single request,
+  for the coordinator's skill
 when: 2026-10-04 to 2026-10-05
 matter: >-
   A skill is loaded only if its description, a short text that every agent sees
@@ -34,19 +35,19 @@ method: >-
   and ten near ones that should not. Each is run three times in a fresh
   session, and passes if at least two of the three runs did right. The loop
   lets a model rewrite the description from what failed on 12 of the requests,
-  up to five rounds, and picks the text that does best on the other eight.
+  up to five times over, and picks the text that does best on the other eight.
 
   Three things had to be seen to. First, the script does not test the skill
   itself. For each run it makes a copy of it under a name of its own, and it
   counts the run only if the agent loaded this copy. By default ten runs go at
   once. Then each session saw the copies of the other nine too and often loaded
   one of those: in a trial with requests that should load the skill, one run of
-  nine was counted as right. With one run at a time, nine of nine were. Second,
-  in the first round each skill stood alone, so a request that belongs to
-  another skill had nowhere to go. In the second round the other two stood
-  beside it, and eight of the ten near requests were ones meant for those.
-  Third, the text that the loop returns still needs a reader. The one for
-  `fortress-repo` ended with the sentence that all it is not for, the
+  nine was counted as right. With one run at a time (`--num-workers 1`), nine
+  of nine were. Second, in the first round each skill stood alone, so a request
+  that belongs to another skill had nowhere to go. In the second round the
+  other two stood beside it, and eight of the ten near requests were ones meant
+  for those. Third, the text that the loop returns still needs a reader. The
+  one for `fortress-repo` ended with the sentence that all it is not for, the
   coordinator's notes among it, belongs to the container's skill, which is
   wrong. The worker replaced that sentence and ran all 20 requests again on the
   final text.
@@ -64,11 +65,13 @@ worked: >-
   characters, which the list of skills cut off in the middle, to 897.
 cost: >-
   The first round wrote some 3.3M tokens in about 370 runs, the second some
-  4.3M in 485. Both figures are one measured run, 8.9K tokens, times the number
-  of runs. The coordinator had expected several millions for the first round
-  and wanted to watch it. But its script counts from the transcripts, and these
-  test sessions leave no usage there. At its one look, half an hour after the
-  start, it saw 0.15M and took that for the whole.
+  4.3M in 485. Both figures are the 8.9K tokens that one measured run wrote
+  into the prompt cache, times the number of runs. What a run read from the
+  cache, 24.7K in the one that was measured, is not counted in them. The
+  coordinator had expected several millions for the first round and wanted to
+  watch it. But its script counts from the transcripts, and these test sessions
+  leave no usage there. At its one look, half an hour after the start, it saw
+  0.15M and took that for the whole.
 open: >-
   Whether an agent opens the right parts after it has loaded a skill. Whether a
   worker that only reads and reports loads `fortress-repo`, since the new

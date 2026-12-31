@@ -49,9 +49,11 @@ wrong: >-
   in a cache? What is made only while a program runs? None of the three reads
   had said that the skill does not tell this.
 
-  Another gap was of the brief's own making. The first brief said not to list
-  shorthand on which the reader could act. So the read did not name the slogans
-  and the tone of the rules, which disturbed the curator the same day.
+  Another gap was of the brief's own making. The first one told the reader not
+  to list shorthand that reads well and on which it could act. So the reader
+  did not name sentences that it could follow, but that were clipped, clever or
+  empty. The curator met these the same day in the section of rules, was
+  disturbed by their tone, and held that the read should have named them.
 why: >-
   The coordinator asked the third reader, still at hand, six questions on these
   points without any hint, each to be answered with its source and how sure it
@@ -69,10 +71,12 @@ done: >-
   which would lead to a wrong action. One of them showed a trap that a change
   of the same day had made. Each test command now ran `ant compileAll` first,
   and after an edit of Java or Scala this build empties the caches. The next
-  compiled program then finds no library there and stops with a
+  compiled program then finds no compiled library there and stops with a
   `NoSuchMethodError`, which looks like a defect of the worker's own. The skill
-  had each half of this in another part. Now it says in one place that the
-  library is to be compiled again first.
+  had each half of this in another part. Now it says in one place that after
+  such a build the library is compiled again before the next compiled program
+  runs, with the five `fortress compile` commands that `build-and-caches.md`
+  lists.
 
   A cold read now stands before each reading by the curator. When the rest of
   the skill was rewritten the same night, three readers each took other kinds
