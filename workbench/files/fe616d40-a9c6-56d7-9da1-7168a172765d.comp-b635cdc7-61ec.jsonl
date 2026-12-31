@@ -52,3 +52,7 @@
 {"id": "89375240-0233", "file": "explorations/coordinator/process-engineering/next-steps-2026-12-31/skills-settled.md", "version": "76389afe5ae1", "how": "read"}
 {"id": "89375240-0233", "file": "explorations/coordinator/probes-2026-12-31/README.md", "version": "0c012887405a", "how": "read", "part": "20-28"}
 {"id": "63d88622-d54f", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 1"}
+{"id": "0a175133-dd0d", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 6"}
+{"id": "0a175133-dd0d", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 1"}
+{"id": "0a175133-dd0d", "file": ".claude/skills/cloud-container", "how": "searched", "part": "2026-2026", "words": "proxy is gone"}
+{"id": "5df9e937-fb26", "file": "scripts/backup.sh", "tree": "fortress-transcripts-blinded", "how": "searched", "part": "32-47 101-127 145-160 174-189 194-194", "words": "proxy"}
