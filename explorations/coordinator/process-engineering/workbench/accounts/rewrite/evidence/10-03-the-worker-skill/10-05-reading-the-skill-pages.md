@@ -1,0 +1,62 @@
+# The curator reads the top file of fortress-repo, and who writes the skill's text (5 to 8 October)
+
+## What these days were (written before the accounts were opened)
+
+**What brought it up.** `fortress-repo` was the skill distilled on 3 and 4 October from the project's record. Every worker was to load it, so that batches spend fewer tokens on relearning. The curator read it on a review page, as a person who does not know the record, and commented sentence by sentence. The first file, `SKILL.md`, was 5.3K characters then.
+
+**5 October, morning.** The coordinator, with 600K tokens in its context, answered each comment with a new sentence of its own. "The team" took seven rounds, until the curator dictated the wording (dc158c5a). The sentence on `walk` went through four versions, and three more an hour later, because the third had dropped the point of the comment, that walk is a command of the shell ("I've had it with you", ec436483). After a compaction the curator set the method (6afcef58): a selected sentence marks a problem area, to be fixed at the paragraph or the section with the whole skill in mind; the reader is a novice; if the coordinator fails again, a writer with a clean context does the text. The curator also proposed a fresh reader (f9f4e6ef). That cold read took seven minutes and found about 30 passages a newcomer could not act on, some of which would have led to wrong acts (bf27feb1). A writer fixed them the same morning. While it worked the curator named the deeper fault, the clever shorthand carried over from the record, and set the register halfway to ASD-STE100 (4724358e). Bold slogans that opened the rules went (ab800b78), and the batch's roles stayed out on purpose (19b8cd96).
+
+**6 October, evening.** Over 25 comments in two hours, on the terms and the rules. They were not about style only. "Stop" did not mean stop (17627a62). "Look for its result on record" sent workers on an unbounded search (85fb560a). "Do not ask the curator anything" read as a ban on the very way in which questions reach the curator (5d1b24e8). The specification was called the standard, against the curator's own position (4ca6768a). The coordinator still wrote the fixes itself; the report rule took six versions. When it offered a writer for the rest, the curator said yes and asked for more: how long the rest would take, and what they were in fact doing when they read (417be005). The answer was eight questions (`skills-review-lenses.md`) and an estimate: 4 hours for 8K characters, 133K left, so 60 hours (6e826e3e). A writer applied the eight to the whole skill in 25 minutes. It came out shorter, but two defaults were lost against the brief, and the coordinator put them back after reading the diff (e023802f).
+
+**7 October, night.** A decision left by that writer led to the largest change. The coordinator drafted rules for open questions; the curator called them "spaghetti code", do's and don'ts that nobody can hold in mind (99edf3c4). What was missing were concepts: brief, record, original tree, and two modes, building and exploring. Concepts first, then short steps. The curator then ordered a standing writer, because the coordinator's context is full of text in the wrong register: the coordinator briefs, the writer edits and commits, the coordinator publishes the page (b7397a30). They also refused to be asked the writer's small questions (1d97efcd), and turned the terms into a glossary by their own hand on GitHub (a444e8d3).
+
+**8 October.** Waking that writer for one word cost 323K tokens, 297K of them for reloading (492cc745). A headless session with a one-hour cache replaced it, started with 19K (8b17055f). The day's comments cut a rule about checking every claim, a rule against something that had never happened, and lists of files without a reason to open them. The section "Fortress as a language" went into the opening. A first attempt to extract the curator's way of reading for a rewriter (14 lenses, 12 moves, 34 instructions, by a Sonnet worker) was refused as dangerous, since it made a rule of every incident (1ebfb7fc, 12578c57). A second brief asked which few principles give a text that needs no comment. It gave one page of seven principles, with a trial on one part first (eb2907f7), and the curator found that safe (ce278632). They approved `SKILL.md` ("LGTM", 2ed595db, 78a27b6e) and three testing parts, and let the rest be written without their reading: sixteen writers, three cold readers, a fixer, and a comparison of the approved parts with their approved versions (f38bbd0b, 7b518f0c). It landed at 23:37.
+
+**What came of it.** `SKILL.md` went from 5.3K to 19.8K characters, mostly through concepts, the language and "How a program runs". What a colleague should take over:
+- The coordinator does not write the text. It briefs a writer with a clean context, checks the diff for lost rules, and publishes.
+- Before the curator reads, a cold reader reads, and is also asked what it had to assume. That question found what two earlier cold reads had missed (3738cccb).
+- If a comment comes back a second time on the same place, the fault lies in the structure or in the point that was missed, so another sentence does not help.
+- Comments are turned into a few reasons, not a catalogue of cases, and tried on one part first.
+
+## The accounts held against the days
+
+I read `10-05-skill-writer.yaml` whole, and of `10-05-skill-rewrite.yaml` and `10-05-cold-read-of-skills.yaml` the parts that belong to these days. One count in my page above, the versions of the `walk` sentence, I corrected from the sources after I had read the accounts. I did not open other accounts, so where I say "told in none", I mean none of these three.
+
+### What they lack, the weightiest first
+
+1. **The remedy was agreed on 5 October and not used for the curator's comments until 7 October.** The curator asked for a writer with a clean context at 05:47 on the 5th (6afcef58) and asked again at 06:12 whether it was now needed (567e276b). The coordinator still answered every comment of the 6th itself, among them the report rule with its six versions. Writers did work on the 5th and the 6th, but only on whole passes over the skill. On the 8th, after the standing writer existed, the coordinator again fixed the first comment itself (949c3c53, commit `9e5fca7111`), and the curator had to ask who was writing (e358d3c7). The account says only "From 7 October an Opus worker wrote". So a reader takes the writer for a new idea of that day. They miss the lesson that is nearest to their own work: an agreed remedy did not start by itself, and the coordinator fell back into writing.
+
+2. **What the curator found while reading is told in none of the three.** They count 35 comments and four hours, and name "eight questions" without saying one of them. Yet the comments were mostly about rules that would have misled a worker: a search of the record without bounds (85fb560a), a ban on asking that hid how questions reach the curator (5d1b24e8), the specification called the standard against the curator's own position (4ca6768a), a test demanded for edits that can have none (c6ef401f), and the batch's measurements in a skill that every worker loads (2650f961). The seven principles in the second account give the general form, but no case. Somebody who was there remembers the cases. Somebody who was not there may take the four hours for polishing of style, which the coordinator's own answer denied (6e826e3e).
+
+3. **The turn of 7 October is left out between the files.** The first account says that a draft was refused as "spaghetti code", and later that the writer's first task was "new concepts at the top of the skill". It does not say that the second was the answer to the first. The curator could not hold a chain of do's and don'ts in mind and asked for concepts under them (99edf3c4). The coordinator then proposed two modes, building and exploring, and the curator accepted that frame (0090955a, 6bb0f79b). This was a fault of structure, and no writer with a clean context would have cured it alone.
+
+4. **The question of the cause has evidence that the account does not use.** It says that a full context and the record's shorthand could not be told apart, since both were back on the 6th at some 600K. But the two drafts refused on the 7th were written at 314K to 382K tokens, about half of the 609K to 691K of the 5th. The fault came back in a context half as full, which speaks for the record's shorthand, or for the missing concepts, more than for the size. This is no proof, but it bears on whether a compaction is worth trying as a cure.
+
+5. Smaller: the writer of 5 October, who mended what the first cold read had found, is named only by its commits. Its brief told it to mark which passages hold for a worker in a batch, and the curator stopped that, since the skill was to carry no roles on purpose (19b8cd96). A later writer of a brief could make the same mistake.
+
+### What they have wrong
+
+- Nothing that would mislead badly. I checked the token counts of the coordinator's context, the six versions of the report rule, the 297K and 19K tokens, the measured resume (45K read, 109 written), the sizes 77K, 108K and 126K, and the lines quoted from the briefs. They hold.
+- "35 comments" is the coordinator's estimate. The page shows 52 messages of the curator's on 26 threads in the two sittings. "About 35" would be honest.
+
+### What is not of these days' matter
+
+- The account of the writer keeps to its topic. In the other two, most of the text belongs to the later part of 8 October (principles, outline, the sixteen writers, the second to fourth cold read). That is right for them, but the reading of `SKILL.md` itself is only the short opening of one of them.
+
+### What they have better than my page
+
+- The writer's standing brief is told so that somebody could write one: which entries it reads, that it takes the content and not the wording, the lengths of sentences, that it checks also the coordinator's reasons against the code, and who does which step.
+- The two defaults lost on 6 October: I called this a breach of the brief, as the coordinator did. The account shows that the same brief forbade any statement on who runs the gate or commits. I read the brief, and the account is right.
+- The first cold read's brief told the reader not to list shorthand that reads well, so the tone went unreported. I had not seen this. It is the most useful sentence on 5 October for whoever briefs a cold reader.
+- The definition of "stop" that the writer added after the cold read was itself misread by the curator. It shows that finding a bad word is not yet a good fix.
+- The measured cost of waking a worker, with the reason (a cache of five minutes) and the open question at what size to start afresh.
+
+## Verdict
+
+**Would somebody who was there find the days again?** In part. The mornings with "the team" and `walk`, the cost of waking the writer and the refused catalogue are there and are told truly. The evening of 6 October, the longest sitting, is there only as a number and one rule with six versions. The night of 7 October is there as a quotation without its answer.
+
+**What would somebody with the like work do differently?** They would give text for newcomers to a writer with a clean context and a standing brief, divide the work as described, run that writer as a headless session, check a rewrite for lost defaults, and tell a cold reader to name clever or empty sentences too. They would not learn that they must hand over the first comment already and not only after repeated failure. Nor would they learn to look for a missing concept when a text is refused twice.
+
+**Grade: 3** for the three together on this topic. The account of the writer taken alone is a 4.
+
+**What in the way it is built brought this about.** The talk was cut by remedy: a writer, a rewrite by principles, a cold read. Each file tells the fault only as far as its own remedy needs it. The reading itself, which set off all three, belongs to none, so each opens with a sentence or two on it and leaves the rest to the others. The turn to concepts falls into the same gap. One paragraph in the account of the writer would close most of it: what the comments of 6 October were about, with three or four cases, and how the refused draft led to the two modes. One more sentence should say that the writer had been agreed on the 5th.

@@ -803,18 +803,11 @@
     what: >-
       All 51 agents of batches 11 to 13 loaded fortress-repo, whose name stood
       in their brief, and none loaded another skill. The episode
-      10-09-skill-effect has the count.
+      evidence/before-the-rewrite/10-09-skill-effect has the count.
     from: fc794e09-dbaf.6
     commits: ca14c19526
     docs: coordinator/process-engineering/skill-effect.md
-10-05-cold-read-of-skills:
-  2026-10-10:
-    what: >-
-      The cold reader inside the batch had made the leaked question numbers
-      precise instead of flagging them. The cold read got a standing brief of
-      its own and a lint beside it.
-    from: 662de4ce-bb1c.3,9,11 530605e7-82b4.5
-10-05-skill-rewrite:
+10-05-reading-the-skill:
   2026-10-09:
     what: >-
       Reading the rewritten parts after they had landed, the curator found the
@@ -832,19 +825,22 @@
       reviews/batch-11-review.md
   2026-10-10:
     what: >-
+      The cold reader inside the batch had made the leaked question numbers
+      precise instead of flagging them. The cold read got a standing brief of
+      its own and a lint beside it.
+
       Measured, the rewrite had made the parts 9 percent longer against the
       rule 'never longer', and the parts written from 4 October on had been in
       the new register before it (12.1 words a sentence before, 12.6 after).
-    from: 918f3931-408f.3
-    docs: coordinator/process-engineering/measures-judgement.md
-10-05-skill-writer:
-  2026-10-10:
-    what: >-
+
       The batch workflow had bypassed the writer and pasted the rungs' notes
       into the skill, with the coordinator's question numbers in 19 places.
       Since then only the writer writes skill text, after each landing. The
       episode evidence/before-the-rewrite/10-10-agenda-in-skills has this.
-    from: 3e3db9cc-6f77.1,4 d3eff67f-ec0e.1,2,5 530605e7-82b4.2,3,4
+    from: >-
+      662de4ce-bb1c.3,9,11 530605e7-82b4.5 918f3931-408f.3 3e3db9cc-6f77.1,4
+      d3eff67f-ec0e.1,2,5 530605e7-82b4.2,3,4
+    docs: coordinator/process-engineering/measures-judgement.md
 10-06-worker-open-questions:
   2026-10-10:
     what: >-

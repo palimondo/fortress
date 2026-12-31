@@ -1,0 +1,145 @@
+episode: >-
+  Effect of the fortress-repo skill, climb batches 8 to 10 against 11 to 13: 70
+  percent fewer calls to find out how to run something, at two to three times
+  the planned cost
+when: 2026-10-09 to 2026-10-10
+matter: >-
+  The skill that every worker loads had been rewritten, and the workflow of the
+  climb batches redesigned, in the same hour before batch 11. After three
+  batches the curator asked whether the skill had changed the quality of the
+  work and its cost in tokens, and whether there was a way to measure this
+  again later. With the answer, the studies of the project's own way of
+  working, begun early in October, were to end.
+wrong: >-
+  The totals could not answer it. Both changes had come together, no batch had
+  run with one of them alone, and the three later batches did other work than
+  the three earlier ones. Nor was there an old skill to compare with. Batches 8
+  to 10 had run on 2 and 3 October, before the first version of the skill was
+  committed, and none of their agents had loaded one. Their procedures had
+  stood as a text of 39K to 47K characters at the head of each brief. And the
+  scripts of the earlier studies had lain in a scratch folder and were gone.
+method: >-
+  1. The question was made smaller: not whether the batches got better, but
+  whether the things shrank for which the skill had been written. Such are the
+  calls by which an agent finds out how a test suite or a script is run,
+  scripts that it writes itself for that, and facts on record that it works out
+  again.
+
+  2. The coordinator wanted to have a new tool written. The curator asked for
+  the same method instead: every script had gone through the tool calls of the
+  worker who wrote it, so its text stands in the transcripts. A Sonnet worker
+  took 55 files and 212 short programs from there. To show that they are the
+  same, it ran the authors' own calls again in their order and compared: 313 of
+  353 outputs were equal, and each of the other 40 was explained. The scripts
+  then gave the old figures for batches 8 to 10, and only after that were they
+  run on 11 to 13. One new script counts which parts of the skill each agent
+  loads.
+
+  3. What stood in for a control was something that the skill leaves out. By
+  the curator's decision it said nothing on how to run the two stages of the
+  gate that measure how far the compiler is from accepting the interpreter's
+  library, the checker count and the distance to the switch-over. So the same
+  agents in the same batches had the skill's help for one part of what they had
+  to know, and not for the other.
+
+  4. The worker who counted had also written the judgement. The curator does
+  not trust Sonnet with judgement, so an Opus worker made it again from the
+  figures. It held each measure against its own aim, with the place where that
+  aim is written, said how sure each finding is, and named what the figures
+  cannot tell apart.
+result: >-
+  Calls to find out how something is run fell from 4.0 to 1.2 for each agent
+  where the skill covers it, 70 percent, and from 1.77 to 1.47, 17 percent,
+  where it does not. Two traps that the skill names went from 28 cases to 2: a
+  command that runs longer than the 120 seconds after which the Bash tool puts
+  it into the background, and a relative path given as the scratch folder to
+  `harness-one.sh`, the script that runs single tests.
+
+  All 51 agents of the three batches loaded the skill. With the parts that they
+  read it came to 0.47M to 0.65M tokens written in a batch, about a tenth of
+  all. The redesign had planned 0.2M for it. In tokens the skill does not pay
+  for itself: what it saves by fewer calls to find out how things are run is a
+  tenth of what it costs, both counted by the price of the tokens, those read
+  from the cache and the output included.
+
+  The shorter briefs do not change this. With its first call an agent writes
+  its system prompt and its brief into the cache. These first calls had written
+  1.44M a batch. Since the procedures left the briefs, first calls and skill
+  together wrote 1.31M, 9 percent less. But by the price they cost 17 percent
+  more, since the text of the skill is read from the cache again at every later
+  call. And most of what had left the briefs was not procedure, so that the 9
+  percent are not the skill's either.
+
+  Tokens written fell by 15 percent a batch. This saving is owed to the new
+  workflow and not to the skill. A skeptic is the agent that checks the change
+  of a rung. In the old workflow, what followed when it refused one, a judge's
+  ruling, a repair and a second skeptic, had taken between 20 and 28 percent of
+  a batch. In the new one the skeptic mends what it finds, and a judge rules
+  only where the mending is contested. This took between 3 and 6 percent. The
+  quality did not fall in anything that was counted, but the counts are one or
+  two cases in a batch. Cases in which a worker missed what the record holds
+  did not become fewer.
+
+  The curator had seen the reports become clearer. Measured, the sentences of
+  the rungs' reports were shorter, 18 words in place of 21. But no report
+  explained its terms, and there were as many short names that only the record
+  explains as before.
+why: >-
+  Where the cost lies. For a rung worker 33K tokens of the skill had been
+  planned, and 44K were measured: it reads 11 to 13 of the parts, eight of them
+  whatever its area. But the 14 rung workers make up only 0.62M of the 1.70M
+  that the skill cost in the three batches. The rest went to the 37 agents in
+  the other roles, skeptics above all, since each of them loads it too. The
+  part that was read most is the one on what the revival has changed in
+  Fortress, 138 times in three batches. Only 33 of these were rung workers and
+  skeptics. The other 105 were the roles that wrote each batch's changes into
+  this part, read it cold and reviewed it.
+not_taken: >-
+  A clean comparison, two like rungs with and without the skill. The Opus
+  worker advised against it: one pair says nothing on quality if the faults
+  that count are one or two in a whole batch, and it costs more than a million
+  tokens. It proposed to ask a fresh model what it knows of Fortress, once with
+  the skill and once without, for 0.15M. That would measure the main aim of the
+  skill, to give a worker a true picture of the language, for which there was
+  no figure at all.
+worked: >-
+  The way to measure it again is there. The recovered scripts lie in the
+  repository (`coordinator/tools/transcript-study/`), with a note for each on
+  where it came from and a command that runs them on a later batch. One study
+  could not be recovered, since the transcript of its author was missing.
+open: >-
+  The steps that the Opus worker proposed waited for the curator. Three of them
+  were about the skill:
+
+  The questions to a fresh model, with the skill and without.
+
+  The text of the skill that seldom changes goes into the system prompt of an
+  agent type of the project. That is written once and then read from the prompt
+  cache by the agents after it, for 0.35M to 0.5M less a batch.
+
+  Each worker names the sentences of the skill that its change makes false. The
+  three batches had left six, one and four of them. How far a single wrong
+  sentence reaches had shown in batch 11: the skill said to start long commands
+  with a shell function, `run_bg`, and the permission check refused every call
+  that did so, nine calls by eight agents.
+from:
+  matter: 1860a962-f0c5.1,2,3
+  wrong: eb5cf01a-0acd.1,2,4 fc794e09-dbaf.7
+  method: >-
+    eb5cf01a-0acd.2,5,6 5439f36f-8f39.1,2 0dd5e0be-a9e4.1,2,3
+    02b10bf5-243e.1,2,7 fc794e09-dbaf.2,3,5 ffaef3fc-8564.14,15,16
+    4ab77bce-5082.4,6
+  result: fc794e09-dbaf.5,6,7,8 ffaef3fc-8564.10 918f3931-408f.2,3,4
+  why: 918f3931-408f.3 fc794e09-dbaf.6
+  not_taken: fc794e09-dbaf.12 918f3931-408f.3,10,12
+  worked: fc794e09-dbaf.2,3,4
+  open: 918f3931-408f.7,8,13
+commits: ca14c19526 the scripts and the comparison, 66d01a80fc the judgement
+workers: >-
+  ac15a1a15e91c2944 recovered the scripts and counted, ae6a444eb3ba06e2d judged
+docs: >-
+  coordinator/process-engineering/skill-effect.md,
+  coordinator/process-engineering/measures-judgement.md,
+  coordinator/tools/transcript-study/README.md, reviews/batch-11-review.md
+phases: 45
+kind: skills and rules of work, measuring, comparison or trial

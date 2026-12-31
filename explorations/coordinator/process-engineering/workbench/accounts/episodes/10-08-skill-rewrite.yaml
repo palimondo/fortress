@@ -1,0 +1,159 @@
+episode: >-
+  Skill rewrite of fortress-repo by seven principles, after a catalogue of the
+  curator's comments was refused; cold readers did not see what the text never
+  said, nor which rules the rewrite had changed
+when: 2026-10-08 to 2026-10-09
+matter: >-
+  Every worker loads the skill `fortress-repo`: a top file, `SKILL.md`, and
+  fifteen parts, each read when the work needs it. The curator had commented on
+  `SKILL.md` passage by passage, four hours for 8K characters. 133K characters
+  of skills were left, and the next climb batch waited for them. So the rest
+  was to be written as the curator would want it, without a comment on each
+  line. A first attempt on 6 October, with eight questions to be asked of each
+  sentence, had cut two rules on what a worker does when its brief is silent.
+course: >-
+  On 8 October a Sonnet worker extended the eight questions to a catalogue with
+  34 instructions. The curator refused it as a brief for writers. It made rules
+  of single cases: one remark on the word "stop" had become a rule never to use
+  it. It said what the curator had said and not why. And it was written in
+  labels and fragments, a style that a writer takes on. The fault lay in the
+  coordinator's brief, which had asked for kinds of comment with examples and
+  dates.
+
+  The next brief, for Fable, asked one question: which few principles, applied
+  by a writer, give a text on which the curator would not need to comment? The
+  evidence was the accepted `SKILL.md` and what each comment had changed. "A
+  principle earns its place only when its reason explains several of his
+  comments." The result was seven principles on one page, which the curator
+  found safe for every rewrite.
+
+  They were tried on the part on running tests. The curator could not follow it
+  without the parts on building and on writing tests, so the three were read
+  together. Two questions of the curator's changed the tools and not the text:
+  the test suites were made to build by themselves, so that no sentence has to
+  ask for it, and to run on four threads and not on one.
+
+  The coordinator had left out the cold read, in which an agent that is given
+  only the skill looks for what would mislead a worker. The curator asked for
+  it. It found 12 passages that would send a worker wrong. After the fixes a
+  second reader played four kinds of worker, and all four plans came out right.
+
+  Yet the curator needed an hour for the first section. What does the
+  interpreter do with a program before it runs it? What is an entry in a cache?
+  Neither reader had said that the skill does not tell this. At the curator's
+  wish the second one was asked, without hints. It was unsure, and by its own
+  account three of its four workers would act wrongly or lose time. A reader
+  fills a gap from its own knowledge and does not notice.
+
+  So `SKILL.md` got a section "How a program runs". A third cold reader also
+  had to list what it had assumed: 20 things, nine of them harmful. After these
+  fixes the curator accepted the section and the three parts.
+
+  It was late, and the curator let the rest be written in the night, for the
+  batch to use unread. The three accepted parts went through the same process,
+  and Fable was to join the best of both versions.
+
+  In the morning the curator stopped at two sentences. One, in "How a program
+  runs", told whoever mends the interpreter or the compiler to say whether the
+  other has the same defect. That could send workers searching outside their
+  task. It had stood in the part on the compiler, and the agent that mended the
+  cold readers' findings had moved it into the accepted section. It had led no
+  agent of the batch astray, and was narrowed.
+
+  The other said that the library takes in "an extension that only the model
+  program needs". The curator had refused that in September. The old text had
+  not said it, and the writer had not reported a changed rule.
+method: >-
+  Sixteen writers, one to a file, each read the whole skill first. They had
+  four things to go by.
+
+  1. The standing brief of the skill writer: a style halfway to Simplified
+  Technical English, and nothing of the style of the project's records.
+
+  2. The seven principles, each with its reason and a pair of texts, one marked
+  by the curator and one accepted. Define a term before its use. Give the
+  concepts first, then the steps. Each sentence says what to do or a fact
+  needed for it. State a rule for exactly the cases where it holds. Say what to
+  do, one instruction to a sentence. State a fact once, in no more words than
+  before. Put knowledge into the part that is loaded when it is needed.
+
+  3. An outline: what comes into each part, what moves and what is cut. What a
+  worker in any area would go wrong without stands in `SKILL.md`, all else in a
+  part.
+
+  4. Rules for the run: edit only the own file, hand back text that belongs in
+  another, and list each changed rule for the curator.
+
+  One agent joined the files, three cold readers went through the whole skill,
+  and one agent mended what they found.
+test: >-
+  The cold read in its last form. A fresh agent opens nothing but the skill and
+  runs nothing. For three or four kinds of worker it says step by step what
+  each would do, and by which line. It lists what would send one wrong or make
+  it search, terms that are not defined, and all that it had to assume, with
+  whether a worker would act wrongly without it. The writer checks each finding
+  in the code.
+outcome: >-
+  The principles became the standing order for skill text, and a cold read
+  comes before each reading by the curator.
+
+  The night did not guard the rules. Cold readers have only the new text, so
+  they see what is unclear and not what has changed. Fable compared three files
+  of sixteen with the old text, and `SKILL.md` was not among them. And the
+  lists of changed rules did not all arrive: the mending agent reported seven
+  points, five of them on rules that it had already changed, and the
+  coordinator's note for the curator took over one, on another matter.
+
+  The skill grew from 108K to 126K bytes in that night, against the sixth
+  principle. A new part made 8K of it, and the mending as much, since its brief
+  was to fill every harmful gap. No step had the task to cut.
+open: >-
+  The sentence on extensions still stood in the skill, since the curator had
+  not answered the offer to replace it. Most parts written in the night had no
+  word from the curator yet. Whether the skill makes workers better was being
+  studied.
+from:
+  matter: 6e826e3e-5f8a.5 12578c57-3c21.7,8,13 e023802f-126f.1,3,6
+  course: >-
+    e8ee6970-cc30.11 b25999d6-fd6f.1 12578c57-3c21.1,2,3,14
+    5a048e70-0b4d.2,3,4,5 eb2907f7-8ea8.1,5,6 124a93d4-d6ed.1 6299bbf5-0710.1
+    ce278632-89d7.1,2 291b1375-3111.1,2,5,9 09971008-c0cc.1 db7e650c-df3a.3,4
+    f7d948c5-7b22.4 a3011980-72c5.1,2 072fcf31-f42b.1,3 816e5837-6f89.4
+    4872bdc9-ce14.1 32e00504-375f.1,2 eb415162-f992.1,2 638e7fd3-21b5.2,3,4,5
+    604ac84b-fd22.2,3,5 3738cccb-7816.1,3,4 5855ba7b-9496.2,3 78a27b6e-2fc9.1
+    c30fa7e5-6aaa.1 f35b2233-8649.1 21f1f802-b5a0.1 f033fa0a-e960.2,5
+    01958ba0-6862.3,4 f38bbd0b-02b2.1 caf57d79-d642.1,2,3 6cd763fc-bfa9.4,5
+    7bb68add-78f4.1 e8b4f2c4-ead8.2,3,5 dcc76e6c-7d4c.2 03acfd00-2119.2,3
+  method: >-
+    9c6e8778-9336.3,4 29347461-39f6.5 7feec5dc-79f9.2 7b518f0c-ef01.1,2,3,4,5
+  test: 072fcf31-f42b.3 604ac84b-fd22.5 816e5837-6f89.6
+  outcome: ce278632-89d7.2 9eb1c7fc-089d.1 56a4da69-9eda.6 57de36e4-6b07.2
+  open: >-
+    dcc76e6c-7d4c.3 460e928e-0dbb.12 24dff053-29fb.1 1860a962-f0c5.1
+    02b10bf5-243e.1
+commits: >-
+  e014575b50 the refused catalogue, 7160a4aa65 the principles, 8f307941e5 the
+  trial, aa8f5d879a the outline, fd02879ad2 the parts on building and writing
+  tests, bd8e6bb198 the fixes of the first cold read, 1327c3b0da the two layers
+  of code, 431982226b the fixes of the second, 071b8263b5 how a program runs,
+  c69504e173 the fixes of the third and the versions that the curator accepted,
+  24af7743b6 the night's rewrite, 9a9c30d954 what its cold readers found,
+  cae2a0ad54 Fable's comparison, 7b3226bb29 the sentence on the other path
+  narrowed
+workers: >-
+  a3af67eb0a3f77f76 the refused catalogue, aa4872eff94668688 the principles,
+  a4584c8728f8f866e the outline, a615b4d29fda016f3 the second cold reader and
+  the six questions, aff69c35c85f744f8 the third, a57a60ad959071878 the part on
+  the library, a2d97212af47f260f put the sixteen files together,
+  aac2bef3292c526dd mended, ad1fb2ca4f1545966 compared
+docs: >-
+  reviews/skills-writing-principles.md, reviews/skills-review-style.md,
+  reviews/fortress-repo-outline.md, reviews/skills-cold-read-testing-parts.md,
+  reviews/skills-cold-read-build-layers.md,
+  reviews/skills-cold-read-architecture.md,
+  reviews/fortress-repo-rewrite-points.md, reviews/batch-11-review.md,
+  coordinator/process-engineering/library-extension-rule-archaeology.md
+phases: 38, 42
+kind: >-
+  skills and rules of work, text that its reader cannot use, rule lost in a
+  rewrite

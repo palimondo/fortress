@@ -1,0 +1,162 @@
+episode: >-
+  SKILL.md of fortress-repo, read by the curator as a newcomer: rules that
+  misled, the record's shorthand, and a separate writer with a clean context
+  who took the text over from the coordinator
+when: 2026-10-05 to 2026-10-08
+matter: >-
+  `fortress-repo`, the skill that every worker loads, had just been distilled
+  from the project's record: FACTS, POSITIONS, the protocol and the batch
+  scripts. The curator read its top file, `SKILL.md`, on a web page, as
+  somebody who does not know the record, and commented passage by passage. What
+  makes such a text fail its reader, and who should write it?
+course: >-
+  1. On 5 October the first two sentences took 45 minutes. For one the
+  coordinator wrote six versions, until the curator dictated the wording. For
+  the other it wrote four, and one of them lost what the comment was about. It
+  resolved to keep the curator's sentences and add only a few words.
+
+  2. The curator put this right. A marked passage is not a sentence to patch.
+  It shows where a problem lies, and the paragraph or the section is mended,
+  with the whole skill in mind. The reader is new, as every agent is. And if
+  the coordinator failed again, a writer with a clean context was to do it from
+  the coordinator's brief.
+
+  3. The curator also asked whether a fresh worker could find such passages. An
+  Opus worker got the skill and nothing else, and said of each passage what it
+  could not tell, what it would do then, and what a wrong guess costs. In seven
+  minutes it found some 30, which a second worker mended. It did not report the
+  clipped, clever tone, since its brief had told it to pass over shorthand on
+  which it could act. The curator named that fault, and took it for the tone of
+  the earlier models that had written FACTS and POSITIONS. The skill was to go
+  halfway to Simplified Technical English, a standard for manuals.
+
+  4. On 6 October the curator read the rules. Many comments were not about
+  style, but found rules that would have misled a worker (`found`). The
+  coordinator again wrote each change itself, and the rule on reports took six
+  versions. The curator then asked what this reading consisted of, so that it
+  could be repeated without them. Four hours had gone into 8K characters, and
+  133K were left. The coordinator drew eight questions from the comments, and
+  an Opus writer applied them to the whole skill. Two rules were lost on the
+  way, for a worker whose brief is silent: commit as it goes, and do not run
+  the gate. The writer's brief had forbidden to change what a rule does, but
+  had also said that the skill does not state who commits or runs the gate. The
+  coordinator saw the loss in the difference and put them back.
+
+  5. In the night to 7 October the curator twice refused the coordinator's
+  draft of a new part, on questions that the record does not settle. The second
+  draft had short, plain sentences, and was still a chain of conditions that
+  nobody can hold in mind. What was missing was a picture that makes most of
+  the conditions needless: a worker has a brief, the record and the original
+  tree, and is either building or exploring. Since then a text first says what
+  a thing is, and only then gives the steps.
+
+  6. Now the writer held in reserve was started. It brought every part into
+  that order. On the morning of the 8th the coordinator still answered the
+  first comment itself, and the curator had to ask who was writing. Since then
+  the coordinator's skill says that every change goes through the writer.
+found: >-
+  What the comments found in the rules, and what took its place:
+
+  - "Stop", for a point that the brief wants reported, was read as an order to
+  halt. A writer had defined the word, and it was still misread. Another name
+  helped: "points to report".
+
+  - "Look for its result on record" sent every worker on a search without
+  bounds. Now a worker reuses what its brief cites or what it has run itself.
+
+  - "Do not ask the curator anything" hid how a question does reach the
+  curator: in the report, as a decision not taken.
+
+  - "Check every claim" invited workers to check their brief and the record
+  again. Now they cite a source for each claim that they write.
+method: >-
+  How the writer works, by its standing brief
+  (`coordinator/skill-writer-brief.md`):
+
+  1. It reads of FACTS and POSITIONS only the entries that its task names, and
+  takes their content and not their wording. Before it keeps a sentence, it
+  asks whether a newcomer understands it without the record.
+
+  2. It defines a term before using it, says what to do rather than what to
+  avoid, and writes no more than it replaces, unless new content is asked for.
+
+  3. It does not change what a rule means, but reports the wish with its
+  alternatives. The coordinator settles small ones from the record and does not
+  bring them to the curator.
+
+  4. It checks claims about the code against the code, also those of the
+  coordinator, one of which was wrong at the first comment.
+
+  5. The writer edits and commits. The coordinator writes the task, reads the
+  difference, pushes, and answers the comment.
+cost: >-
+  To wake the first writer for a comment on one word took 323K tokens, of which
+  297K only put its old context into the prompt cache again. The cache of a
+  worker launched with the Agent tool lives five minutes. The curator asked for
+  a fresh writer whose cache lives an hour, and a headless session does this,
+  started by `coordinator/tools/skill-writer.sh`. The start wrote 19K tokens,
+  and a resume after six and a half minutes wrote 109.
+outcome: >-
+  The writer, its brief and its script stayed. The eight questions did not. On
+  the afternoon of the 8th a longer list built on them was refused, since it
+  made rules of single cases and buried the reasons. Seven principles, each
+  with its reason, took their place in the writer's brief
+  (`reviews/skills-writing-principles.md`).
+
+  The curator accepted `SKILL.md` that afternoon. Through the terms, the two
+  modes and a section on Fortress as a language it had grown from 5K to 14K
+  characters. A few hours later the reading of other parts showed that it
+  nowhere said how a program runs. Fresh readers had not named this, since a
+  reader fills such a gap from its own knowledge. The section was added and
+  accepted, and in the night the whole skill was rewritten by the principles.
+open: >-
+  What harmed the coordinator's writing: a context that was too full, or one
+  full of the record's shorthand? The first two sentences were written at 610K
+  to 690K tokens. After a compaction, at 380K, one more version of the second
+  was enough. But the drafts refused on the 7th were written below 400K too.
+  Nor was it tested whether the clean context or the brief made the writer
+  better.
+from:
+  matter: 1b7baf9e-5b2b.1 6afcef58-1c28.6,8,9
+  course: >-
+    55fbbc30-e979.1 dc158c5a-18dc.3 16325471-0d12.2,3 ec436483-bf04.1,3
+    d0c5e3bd-46f5.3 6afcef58-1c28.1,4,5,6,8 f9f4e6ef-a180.1 46924aee-1d2f.3
+    bf27feb1-127b.5,7 4724358e-6e77.3,4,5,8,11,13 428473e8-2898.5,7
+    a9b1ebda-06eb.1 ab07539f-662b.1 417be005-7008.2,3,4,7 6e826e3e-5f8a.3,5,8
+    e023802f-126f.6 e5853c50-b828.1 99edf3c4-42b2.1,2,7 0090955a-a0cb.3,4
+    5dc8ba20-d88f.2,3 6bb0f79b-a25a.1 6b2d1db0-0582.5 b7397a30-8c6e.5
+    d1f5faf6-c0de.2,7 e358d3c7-f5e7.3
+  found: >-
+    17627a62-fffb.1 8f71dd45-0043.2 85fb560a-4c75.1 13c532c6-0180.3,4
+    5d1b24e8-b2b5.2,3 1bebffba-ea63.1,2 949c3c53-bc1b.1 e32c2a3d-eb49.1
+  method: >-
+    b7397a30-8c6e.6,8,9,10,11,14 2bd54612-9689.3,4,15 492cc745-db72.4
+    1d97efcd-a2e1.2,3
+  cost: 492cc745-db72.5 0c04b549-248c.2,3,4 8b17055f-ad9b.1,2 51182be0-4a68.1
+  outcome: >-
+    2ed595db-7b2c.1 cafe0292-3671.1 1ebfb7fc-326b.1 5a048e70-0b4d.2,3
+    ce278632-89d7.1 3738cccb-7816.3 78a27b6e-2fc9.1 7b518f0c-ef01.1
+  open: >-
+    6afcef58-1c28.3 dc158c5a-18dc.2 b7397a30-8c6e.7 567e276b-26fc.1
+    845d3c64-f929.1 e0d7f03c-2f14.1
+commits: >-
+  9b007218f7 the sentence that the curator dictated, 49cb0d208f the fourth
+  version of the next one, 38982759c9 the same after the compaction, 075e55d447
+  to 073d3f6070 the mending after the fresh reader, 1de5eafaf4 to 2ce5db200c
+  the six versions of the report rule, 45aa4b793d the eight questions applied,
+  0e395505f3 the two lost sentences put back, ca492993f7 the writer's first
+  task, ea4d2f1bfb the script and the standing brief, 9003c56965 the measured
+  resume, 3c810ae968 every change through the writer, 98c771ddf0 the principles
+  in the writer's brief
+workers: >-
+  afce7b3ee768da868 the fresh reader, a72f8bffd64f3238d mended what it found,
+  adc7cba08352a278c applied the eight questions, ace4a8e9d58c97b64 the first
+  standing writer
+docs: >-
+  reviews/skills-cold-read-fortress-repo.md, reviews/skills-review-lenses.md,
+  reviews/skills-writing-principles.md, coordinator/skill-writer-brief.md,
+  coordinator/tools/skill-writer.sh
+phases: 38, 42
+kind: >-
+  skills and rules of work, workers and briefs, text that its reader cannot
+  use, new way of working

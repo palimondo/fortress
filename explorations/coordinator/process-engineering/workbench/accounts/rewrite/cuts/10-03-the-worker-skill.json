@@ -1,0 +1,125 @@
+{
+ "pieces": {
+  "10-05-skill-rewrite": {
+   "a": "5 and 6 October: the hours and comments that the reading of SKILL.md took, the list of eight questions drawn from the comments, and the writer who applied it",
+   "b": "8 and 9 October: the extended list, the page of principles, the trial part, the outline, and the writing of all sixteen files in the night"
+  },
+  "10-05-cold-read-of-skills": {
+   "a": "5 October: the curator's idea of a fresh reader, and the first cold read of the whole skill",
+   "b": "8 October: the cold reads of the parts on building and testing, what they had not named, the six questions to the reader, and the reads after that"
+  },
+  "10-08-reports-into-the-skill": {
+   "a": "the list of other files, the large notes held against the skill, the quiz on Fortress, and the section on Fortress as a language",
+   "b": "the evening of 8 October: the curator's reading of the part on building, the section on how a program runs, and the test for what stands in the top file"
+  }
+ },
+ "groups": [
+  {
+   "name": "10-03-three-project-skills",
+   "topic": "the first project skills, fortress-repo, coordinator and the one on the cloud container: what goes into which of them, and what stays in CLAUDE.md",
+   "from": "2026-10-03",
+   "to": "2026-10-05",
+   "phases": [
+    37,
+    38
+   ],
+   "files": [
+    "10-03-three-project-skills"
+   ]
+  },
+  {
+   "name": "10-04-skill-descriptions",
+   "topic": "whether an agent loads the right one of the project skills, and how that is tested",
+   "from": "2026-10-04",
+   "to": "2026-10-05",
+   "phases": [
+    37,
+    38
+   ],
+   "files": [
+    "10-04-skill-descriptions"
+   ],
+   "why": "The test ran beside the making of the skills, and its second round waited until they had been split anew, but it has a question, a procedure and a bill of its own, which would not fit into the account of the split."
+  },
+  {
+   "name": "10-05-reading-the-skill",
+   "topic": "the curator's reading of the top file of fortress-repo, SKILL.md, on the review page, and who writes the text of the skill",
+   "from": "2026-10-05",
+   "to": "2026-10-08",
+   "phases": [
+    38
+   ],
+   "files": [
+    "10-05-skill-writer",
+    "10-05-skill-rewrite/a",
+    "10-05-cold-read-of-skills/a"
+   ],
+   "why": "Within ten minutes on 5 October you asked for a writer in reserve and for a fresh reader, both because of the sentences that you had just worked through; the list of questions of 6 October and the separate writer of 7 October were the next answers to the same trouble, and on the morning of the 8th the talk ended with how that writer is kept at hand."
+  },
+  {
+   "name": "10-06-worker-open-questions",
+   "topic": "what a worker does when the sources of the original team disagree or the record does not settle a question, and how fortress-repo says so",
+   "from": "2026-10-06",
+   "to": "2026-10-07",
+   "phases": [
+    38
+   ],
+   "files": [
+    "10-06-worker-open-questions"
+   ],
+   "why": "It arose from a comment in the same reading, and its refused drafts were what brought the separate writer, but it is about what a worker may decide and not about how the skill is written."
+  },
+  {
+   "name": "10-08-reports-into-the-skill",
+   "topic": "the list of the record's other files in fortress-repo, the large notes on the tree that it names, and what a model already believes about Fortress",
+   "from": "2026-10-08",
+   "to": "2026-10-08",
+   "phases": [
+    38,
+    42
+   ],
+   "files": [
+    "10-08-reports-into-the-skill/a"
+   ],
+   "why": "This began in the morning with your question about one list and ended when you accepted the section on Fortress as a language; what the file tells of the evening belongs to your reading of the part on building."
+  },
+  {
+   "name": "10-08-skill-rewrite",
+   "topic": "the rewriting of the parts of fortress-repo on 8 October and in the night after it: what the writers were given to go by, and the curator's reading of the parts on building and testing; a first attempt had been made on the evening of 6 October",
+   "from": "2026-10-08",
+   "to": "2026-10-09",
+   "phases": [
+    38,
+    42
+   ],
+   "files": [
+    "10-05-skill-rewrite/a",
+    "10-05-skill-rewrite/b",
+    "10-05-cold-read-of-skills/b",
+    "10-08-reports-into-the-skill/b"
+   ],
+   "why": "The part on running tests was the trial of the new principles, your reading of it and of its two neighbours led to the cold reads and to the section on how a program runs, and only when you had accepted these was the rest written; the list of 6 October stands here too, since the refused list of the 8th was to extend it."
+  },
+  {
+   "name": "10-09-skill-effect",
+   "topic": "what the skill fortress-repo has changed in the work of the climb batches and in its cost, and how that can be measured",
+   "from": "2026-10-09",
+   "to": "2026-10-10",
+   "phases": [
+    45
+   ],
+   "files": [
+    "10-09-skill-effect"
+   ]
+  }
+ ],
+ "beside": [
+  "10-03-batch-designs seems to be where 10-03-three-project-skills comes from: the first skill was written so that the designers of a batch workflow had the know-how without the project's own workflow.",
+  "10-08-revival-changes-part seems to go on from 10-08-reports-into-the-skill: the curator's reading about the section on Fortress as a language on the same day led to a part of its own on what the revival has changed.",
+  "10-08-workers-rediscover seems to belong beside 10-08-reports-into-the-skill: both ask on the morning of 8 October how knowledge on file reaches a worker, and the second cites the count of the first.",
+  "10-08-builds-wipe-caches and 10-08-suites-on-one-thread seem to begin in 10-08-skill-rewrite: both came up in the curator's comments on the part on running tests.",
+  "10-08-ledger-rewrite seems to begin in the same reading of the skill as 10-08-reports-into-the-skill: half an hour after the question about the list of files, the curator asked what the gap ledger is.",
+  "10-08-container-lost touches 10-08-skill-rewrite: the writer's fixes after a cold read were lost with the container and made again.",
+  "10-10-agenda-in-skills seems to follow 10-08-skill-rewrite and 10-09-skill-effect: it tells what the climb batches then wrote into the rewritten skill."
+ ]
+}

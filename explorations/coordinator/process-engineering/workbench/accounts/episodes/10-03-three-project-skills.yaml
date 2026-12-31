@@ -1,137 +1,145 @@
 episode: >-
-  Project skills fortress-repo, coordinator and cloud-container: know-how that
-  was spread over CLAUDE.md, the protocol, FACTS and the batch prompts, split
-  by who has to load it
+  Project skills fortress-repo, coordinator and cloud-container, the first
+  three: scattered know-how, divided by who has to load it and not by subject;
+  CLAUDE.md cut from 101 lines to 31
 when: 2026-10-03 to 2026-10-05
 matter: >-
-  How to build, test, wait and recover in this repository was to stand in one
-  place, so that an agent without the project's history does not work it out
-  again. The occasion was an experiment. Climb batch 10 had just run. Two
-  models, Opus and the larger Fable, were each to design a workflow for the
-  same work without having seen the one that the project uses, and the designs
-  were then to be compared with what the batch had cost. The designers needed
-  the know-how, but without the roles and stages of a batch, which would have
-  steered their design.
-wrong: >-
-  The know-how was spread over FACTS, POSITIONS, CLAUDE.md, the protocol (the
-  project's rules of work), the workflow script that runs a climb batch, and
-  the manual of that script. Every agent paid for the 101 lines of CLAUDE.md at
-  its start. That file still told agents to wipe the Fortress caches when an
-  edit of the library seemed to have no effect. A measurement of 2 October had
-  shown that compiling the edited component again is the fix. The example
-  program that it named for a first check had failed since 27 September, and
-  nobody had changed the line.
-method: >-
-  1. An Opus worker wrote `fortress-repo` from a list of sources that its brief
-  named. The brief asked for a short `SKILL.md` that sends the reader on, and
-  for one part for each area of the repository, loaded only when a task touches
-  that area. A rule of work stands in the part on the area for which it holds,
-  for example the form of a change of the specification in the part on the
-  specification. The skill says only how a thing is done. It names no roles of
-  a batch and no past costs. Where a source was out of date or two disagreed,
-  the worker had to say so and not choose silently. It named four places that
-  were out of date: the two in CLAUDE.md, on wiping the caches and on the
-  example program, and one each in the manual of the batch script and in the
-  older note on the container. At the end the worker held the skill against
-  five questions that a new agent would ask, such as what to rebuild after an
-  edit of one library file.
+  The curator wanted Opus and Fable each to design a workflow for climb batch
+  10 without knowing the project's own, and feared that they would invent anew
+  how to build, test and survive a restart in this repository. That know-how
+  was spread over FACTS, POSITIONS and the manual and script of the batch
+  workflow. The coordinator proposed to write a skill first, and the curator
+  agreed. The two designers got it the same day. Within two days the one skill
+  became three, and the question came up what is left for CLAUDE.md, which
+  every agent reads at its start.
+course: >-
+  1. An Opus worker wrote `fortress-repo`: a short `SKILL.md` that says which
+  part to open for which task, and a part for each area of the repository. So
+  that the designers would not be steered, the brief forbade any word on the
+  roles and stages of a batch. It also ordered a source at every fact. The
+  curator asked what a worker gains from that. Nothing: every load pays for it.
+  The sources went into one file, `sources.md`, that no task loads.
 
-  2. The brief had also ordered a source at every fact. The curator asked what
-  a worker gains from that. Nothing: every load pays for it, and a citation
-  invites the worker to open the source again. So the sources of all rules went
-  into one file, `sources.md`, that no task loads.
+  2. The curator commented on the skill on a web page. The cloud container
+  became a skill of its own, `remote-container`, and so did the coordinator's
+  work, `coordinator`. The curator feared that the skills would come to depend
+  on each other, and asked how decisions of agents then reach the curator. The
+  answer was a contract in `fortress-repo`: each report names every defect with
+  the place where it is recorded, every choice with its alternatives and
+  evidence, and every point at which the brief had told the agent to stop. The
+  skill `coordinator` says what of this goes to the curator, and workers don't
+  load it.
 
-  3. When the curator read the skill, they had two subjects taken out of it,
-  each into a skill of its own: the cloud container, and the work of the
-  coordinator. Dependence goes one way. `fortress-repo` says what any agent
-  does with a finding or a choice, and the coordinator's skill says how such
-  reports are read and what of them reaches the curator. Workers never load the
-  coordinator's skill. The skills name the curator by role and not by name.
+  3. The skills lay uncommitted, the first for 18 hours, to wait for the
+  curator's yes. But a skill is live as soon as its folder is on the disk, so
+  the waiting only meant that the text could be lost with the container. They
+  were committed and changed further in place.
 
-  4. Whatever a skill holds left CLAUDE.md. What stayed: what the project is,
-  in which languages a model's training applies and where it misleads (Fortress
-  code), and which skill to load when. These must stand where every agent
-  reads, since a skill is loaded only if its description fits the task.
+  4. Then the curator had CLAUDE.md cut, and asked of each line whether every
+  worker needs it at every start. The history of the repository went into a
+  part of `fortress-repo`. The line that the curator decides what is committed
+  went, since it told no worker what to do. One thing was added: where a
+  model's training helps (Java, Scala, LaTeX) and where it misleads, in all
+  that is written in Fortress. The coordinator named the limit of the cutting:
+  a skill is loaded only if its description fits the task, so what an agent
+  needs that has loaded none must stay.
 
-  5. For 18 hours the skills lay uncommitted, to wait for the curator's
-  reading. But a skill is live as soon as its folder is on the disk, so the
-  waiting had no effect except that a lost container would have taken the text
-  with it. They were committed then, and changed further in place.
+  5. To see whether anything was missing, the coordinator was compacted, read
+  the old records as at every start, and compared them with the skills. Eight
+  things were missing in the skills. One rule stood only there, on which
+  decisions of agents must go to the curator. The coordinator had composed it,
+  and the curator now confirmed it. In three places the two disagreed, and once
+  it was the record that was out of date. A fresh Fable worker with the same
+  records then made twelve corrections. For example, the skill said to commit
+  only when told to, while the curator's rule is that workers commit as they
+  go.
 
-  6. To see whether anything was missing, the coordinator's context was
-  compacted. The coordinator then read the records whole, as at every start,
-  the protocol, FACTS and POSITIONS among them, and after them the skills, and
-  made two lists: what the records hold and the skills lack, and the other way
-  round. After that a fresh Fable worker read the same records, checked every
-  file of the skills against them and against the tree, and mended what was
-  wrong.
-first_try: >-
-  On 5 October the container's skill was to be split, since somebody who runs
-  the repository on a local machine needs nothing about the cloud. The
-  coordinator had two skills made of it: `cloud-container`, on the cloud
-  platform alone, and `claude-session`, on how Claude Code behaves anywhere
-  (long commands, waits, interrupts, running agents). The curator had meant
-  that this second half belongs in `fortress-repo`, which every worker has
-  loaded anyway. The coordinator had sorted the text by its subject, and the
-  split was meant to go by who needs it: each agent loads only what applies to
-  it, and somebody on a local machine drops the cloud skill whole. It took four
-  exchanges to find this out, also because the coordinator asked where
-  `claude-session` should go, under a name of its own making that said nothing
-  to the curator. Then the worker's part went into `fortress-repo`, the part on
-  running agents into the coordinator's skill, and `claude-session` was
-  deleted.
-worked: >-
-  The comparison found that the skills held nearly everything. Eight things
-  that the records say were missing in them, such as that `main` is pushed
-  after each commit, and in three places the two disagreed. The Fable worker
-  found all three skills correct in substance and made twelve corrections. One
-  of them turned a rule around: the part on committing had said to commit only
-  if the task says so, while the curator's rule is that a worker commits as it
-  goes.
+  6. Both readers knew the records, and found the skills nearly complete and
+  right. On 5 October a worker who was given `fortress-repo` alone found some
+  30 passages on which it could not act, twelve of them leading to a wrong or
+  costly step. The curator found that "never wipe the caches" said more than
+  had been measured, and that many rules began with a slogan, the title of a
+  decision in POSITIONS, on which no worker can act. A writer went through the
+  whole skill: every sentence was to say what to do, or to give a fact needed
+  for it.
 
-  Neither check named a rule that went too far, and the curator found it a day
-  later. "Never wipe the Fortress caches" stood in the batch prompts, and the
-  skill had taken the sentence over. The measurement of 2 October had shown
-  less: if a program runs old code after an edit, or stops with a missing
-  method, a component was not compiled again, and to compile it is the fix. The
-  curator took the word "never" for a dogma. The rule was narrowed to this one
-  case, and beside it the skill now names the three cases in which caches are
-  deleted, for example by the build of the Java and Scala code itself.
+  7. That repair nearly brought the roles of a batch back. The reader had asked
+  who runs the gate, and the coordinator told the writer to say which passages
+  hold for which kind of worker. The curator stopped it, since the roles had
+  been left out on purpose. The coordinator had lost this in a compaction, and
+  only now was the reason written into POSITIONS. Instead, the skill says how a
+  step is done, and the brief says which steps an agent does.
 
-  Whether workers do better with the skills was not seen yet.
+  8. The same day a fourth skill was made by mistake. Nobody with a container
+  on their own machine needs the skill on the cloud, the curator had remarked.
+  The coordinator proposed to divide it into what Claude Code does anywhere and
+  what only this cloud does, and the curator said to do it at once. The first
+  became `claude-session`, with long commands, waits and the running of agents,
+  the second `cloud-container`. But the curator had meant that the first half
+  belongs in `fortress-repo`, which every worker loads anyway. The coordinator
+  had divided by subject, the curator by who needs the text, and the yes had
+  not shown the difference. What ended it was the curator's demand to be told
+  what the division into three was for. The answer is the boundary that stands
+  under `outcome`. It was put into words only after the wrong skill had been
+  built. The worker's half went into `fortress-repo`, and the curator gave the
+  running of agents to `coordinator`.
+outcome: >-
+  Three skills, so that each agent loads only what applies to it:
+
+  - `fortress-repo`: all that an agent needs to work in this repository,
+  wherever it runs, also long commands, waits and the permission check.
+
+  - `coordinator`: the coordinating session's own work, which is to delegate,
+  to run agents, to keep the record and to talk to the curator. The other two
+  point to it only for running agents.
+
+  - `cloud-container`: this cloud platform alone, so that somebody on a local
+  machine can leave it out whole.
+
+  CLAUDE.md came to 31 lines, and to 33 with the last pointers: what the
+  project is, where training applies, which skill to load when, and where the
+  coordinator finds its boot order. Every brief was from then on to tell its
+  worker to load `fortress-repo`, since its new description no longer speaks of
+  reports.
 open: >-
-  The script that runs a climb batch still contradicted `fortress-repo` in
-  three places: how a worktree is set up, whether a test gets a commit of its
-  own, and whether `global.map`, the file in the caches that holds the linker's
-  state, is restored from git after each build. The script was to be brought
-  into line with the skill before the next batch. Whether the protocol becomes
-  a mere pointer to the skills was not decided.
+  Whether workers do better with the skills had not been seen. The curator had
+  not yet read the rewritten `fortress-repo`, and the other two waited for the
+  same rewrite. The script of the batch workflow still contradicted
+  `fortress-repo` in three places, and had to be changed before the next batch.
+  Whether the protocol, now covered by the skills, becomes a mere pointer was
+  not decided.
 from:
-  matter: d62dfbbd-c5d2.3,7 96118fdc-1cbc.1,2,3,5 3f902948-2a32.2
-  wrong: >-
-    9e2b9571-ac37.1,3 8866c98d-66ce.2 c11b8a20-542b.5 80086793-fd3d.1
-    4338ae83-3b26.1
-  method: >-
-    8bcc0816-399a.2 c11b8a20-542b.5 0f5f5c56-a527.2,3 e53f7012-c938.1
-    0d73e574-9f0f.1,2 62bb2367-184c.1,2,3 1180e9e9-32f3.1,2 3ed9eb42-d545.2,8
-    c54e32d2-db03.6 9967e253-87f0.1,2 ce1b1e51-d5be.1 0c0fa81b-c1c9.1,3
-    6ba637b6-d810.1,2
-  first_try: >-
-    7ab5969a-c5a1.2 bf27feb1-127b.1 4724358e-6e77.1 2d6fa8ca-a844.1,3
-    fac98a6c-0b03.1,2 717d519b-26bc.1,3 22c40980-77cd.1,2 11ed6a7b-6310.2
-    669e57dd-d8f2.1,2
-  worked: >-
-    0c0fa81b-c1c9.3,7 29c62134-6cac.4,5 0e873926-501f.1 d8fa500c-a8d8.1,2
-    4338ae83-3b26.1,2
-  open: ce1b1e51-d5be.3 0c0fa81b-c1c9.11 4338ae83-3b26.3,4
+  matter: >-
+    d62dfbbd-c5d2.3,7,8 96118fdc-1cbc.3,5 3f902948-2a32.1 c11b8a20-542b.6
+    634ebd87-13ec.1
+  course: >-
+    3f902948-2a32.2 8bcc0816-399a.2 086e2cf1-d464.1 0f5f5c56-a527.2,3
+    e53f7012-c938.1 0d73e574-9f0f.1 5b7f2445-55bb.2,3,4 62bb2367-184c.1,2,3
+    9967e253-87f0.1,2 ce1b1e51-d5be.1,2 1180e9e9-32f3.1,2 8866c98d-66ce.2
+    1541bad6-2315.1,2 53bbe172-8f6f.1,2 3ed9eb42-d545.1,2,13 c54e32d2-db03.6
+    0c0fa81b-c1c9.1,3,4,7 5cab5bcd-166c.1 c53dd5f7-41e1.1 6ba637b6-d810.1
+    29c62134-6cac.4,5 bf27feb1-127b.1,5 0e873926-501f.1 d8fa500c-a8d8.1
+    ab800b78-b6ae.1 895f8a8b-895e.1 428473e8-2898.2,5 19b8cd96-b350.1
+    dce31247-1ab1.2,3,4,5 e5a5858a-2608.5 bdd86ae7-3020.5 7ab5969a-c5a1.2
+    4724358e-6e77.1 2d6fa8ca-a844.1,2,3 fac98a6c-0b03.1,2 22c40980-77cd.2,3,4
+    11ed6a7b-6310.2
+  outcome: fac98a6c-0b03.2 669e57dd-d8f2.1,2,3,7 bdd85a36-51e5.4,5
+  open: >-
+    3badb68b-5bbc.5 9c275254-1bcb.5 ce1b1e51-d5be.3 49051be7-9f08.3,5
+    0c0fa81b-c1c9.11
 commits: >-
-  70736a81d1 the three skills, 9cd56be218 620ddad7b2 8d446a4f72 CLAUDE.md, from
-  101 lines, 26cfb123ea what the comparison found, 33902baadf the Fable
-  worker's corrections, a78e9ac373 the wrong split, 9ac12b7e79 undone
+  70736a81d1 the three skills, 9cd56be218 620ddad7b2 f54b340ab8 8d446a4f72
+  CLAUDE.md from 101 lines to 31, 26cfb123ea what the comparison found,
+  33902baadf the Fable worker's corrections, a78e9ac373 the wrong division,
+  9ac12b7e79 undone, 480c993eda why no roles, 075e55d447 to 073d3f6070
+  fortress-repo rewritten
 workers: >-
   aa167a17515e9cba3 wrote fortress-repo, a5b49717fa327abed the container's
   skill, a0e733dbd759ad2fc the coordinator's, a0dc079936cb5a7ca the Fable
-  review, a8735e27b747dfc4b the wrong split, a3bf84fbba28a4347 undid it
-docs: reviews/skills-review-fable.md
+  review, afce7b3ee768da868 read fortress-repo alone, a72f8bffd64f3238d rewrote
+  it, a8735e27b747dfc4b the wrong division, a3bf84fbba28a4347 undid it
+docs: reviews/skills-review-fable.md, reviews/skills-cold-read-fortress-repo.md
 phases: 37, 38
-kind: skills and rules of work, new way of working
+kind: >-
+  skills and rules of work, workers and briefs, new way of working, check that
+  misses the fault

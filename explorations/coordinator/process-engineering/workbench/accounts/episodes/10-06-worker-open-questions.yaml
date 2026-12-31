@@ -1,118 +1,140 @@
 episode: >-
-  What a worker may decide alone: a remark of the curator's on weighing the
-  team's sources became an order to settle conflicts by the later source; two
-  modes, building and exploring, took its place
+  Conflicts between the original team's sources, and what a worker does on
+  meeting one: the rule to follow the later source was withdrawn, and two
+  modes, building and exploring, took its place in fortress-repo
 when: 2026-10-06 to 2026-10-07
 matter: >-
-  The sources of the original team disagree: the specification, the papers, the
-  library and the two implementations. A worker who meets such a conflict, or a
-  gap, or something that speaks against an earlier decision, has to know
-  whether to decide, to look further, to report or to go on. `fortress-repo`,
-  the skill that every worker loads, was to say so.
-wrong: >-
-  The skill called the specification the standard. The curator remarked that
-  this is tricky: the team learned while it built, so what it did later
-  outweighs what it did earlier, whether specification, implementation or
-  paper. The coordinator made a rule of it for workers: if the sources
-  disagree, follow the later one, and revise the specification to match. So a
-  worker would have settled alone what had always gone to the curator. The part
-  on the specification still said the opposite: leave the text as it is and
-  record the conflict. The writer who worked on the skill that evening saw the
-  contradiction and left it to be decided. The coordinator then proposed to the
-  curator to carry the new rule into that part too.
-why: >-
-  The remark was about how the curator weighs sources, and not about who
-  decides. The coordinator had not asked which of the two it was before it made
-  an instruction of it. The curator said yes to the proposal, but asked to see
-  the wording first, and reminded the coordinator of the usual practice: a
-  contradiction is brought to the curator, who rules on it after research. Only
-  then did the coordinator see that its rule at the top of the skill and its
-  proposal for the part on the specification both broke this practice.
-done: >-
-  1. Before anything was written, a Sonnet worker looked up what workers had
-  been told and had done, in five situations: a decision is carried out, new
-  evidence speaks against it, two sources disagree and no decision settles it,
-  the worker may choose alone, more evidence is needed. It read the script and
-  the record of the batches and the reviews, and took ten real cases from them.
-  No worker had ever been left to pick the later source alone. To note a
-  conflict and go on had worked. In one case that was followed to its end, a
-  day passed from the note to the ruling, and the next briefs cited the ruling.
-  Three things had gone wrong: a decision in the brief was not applied,
-  something was called absent or new without a search of the record, and a
-  choice was not seen as one that belongs to the curator. The test for that
-  last point stood only in the coordinator's skill, which workers never load.
+  The specification, the papers, the library and the two implementations that
+  the original team left disagree in places. The skill `fortress-repo`, written
+  for every worker, was to say what a worker does on meeting such a conflict,
+  or anything else that no decision settles.
 
-  2. The coordinator's first two texts of a new part were refused. They were
-  lists of what to do and not to do under many conditions. The curator could
-  not hold them in mind and missed the concepts that would make most of the
-  conditions needless.
+  It called the specification the standard for what the language means. The
+  curator objected on its review page: the specification is the oldest of the
+  team's documents, the team learned while it built, and so a rule should say
+  that a later work of theirs has priority.
+course: >-
+  1. The coordinator wrote the rule at once, into the skill: if the team's
+  sources disagree, follow the later one, and revise the specification to
+  match. So a way of weighing sources had become a permission for every worker
+  to settle a conflict alone. Nobody had asked who was to act on the rule.
 
-  3. So the concepts came first. A worker has three things: the brief, the
-  record, and the tree that the team left. It is in one of two modes. Building:
-  it stands on the record, takes facts and decisions as given, and works in one
-  area. Exploring: it has met something that the record does not settle,
-  gathers evidence, adds it to the record, and goes back to building. One
-  question tells the two apart: does the record settle this?
+  2. The skill's part on the specification still said to leave the text and
+  record the conflict. When a writer reported the contradiction, the
+  coordinator recommended to carry the new rule into that part too. The curator
+  agreed, but asked for the wording first, and recalled the practice:
+  contradictions are brought up, and the curator rules on them after research.
+  Then the coordinator saw that its rule and its proposal both broke this.
 
-  4. The concepts and the three occasions for exploring (a gap, two sources in
-  conflict, new evidence against a decision) stand at the top of the skill,
-  since nobody loads a part for a situation that they do not recognize. The
-  steps stand in a part of their own, `exploring.md`, loaded only then: search
-  the record first and the tree after it; write a row in the gap ledger, and a
-  test of the behaviour as it is; report each source with its date, each
-  solution with what it changes, and which one keeps things as they are.
+  3. The curator asked to see the matter from the place of a worker. The work
+  must not stop for a question. A decision is not argued again unless something
+  really new speaks against it. And a worker who meets something undecided has
+  a changed task for a while: to gather evidence, in the project's own record
+  before the long search of the team's tree.
 
-  5. The worker got the test for its own choices. A choice is the worker's if
-  it changes only one area, changes no line of microGPT, changes no decision of
-  the curator, and can be undone. Any other choice is reported and not taken.
-  Evidence is new only if the decision and the notes that it names did not use
-  it.
+  4. Before drafting a procedure, the coordinator had a Sonnet worker look up
+  in the reviews of the climb batches what workers had been told and had done
+  when they carried out a decision, met new evidence against one, met a
+  conflict that no decision settles, could choose alone, or needed more
+  evidence.
 
-  6. The rule of the later source went out of the skill. The part on the
-  specification no longer tells a worker what to do with a conflict that no
-  decision settles, but sends it to `exploring.md`, where such a conflict is
-  recorded and reported and never settled by the worker. That the team's later
-  word weighs more stayed in the part on the specification as a description of
-  how the curator weighs, so that a worker can describe the sources in its
-  report.
+  No text of a batch had left it to a worker to pick the later source. To note
+  a conflict and go on had worked. One worker had found that two decisions of
+  the curator could not both hold. It measured both paths, left that part
+  unbuilt, reported four solutions with their costs, and finished the rest.
+  Four things had gone wrong. A decision in the brief was not applied.
+  Something was called absent without a search of the record. A choice was not
+  seen as the curator's, and the test for that stood only in the coordinator's
+  skill, which workers don't load. And some questions that workers had reported
+  were lost on the way to the curator's list.
+
+  These workers had not loaded `fortress-repo` either, which was newer than the
+  last batch.
+
+  5. The curator refused two drafts of a new part. The first was in shorthand.
+  The second had plain sentences, but was a list of conditions that nobody can
+  hold in mind. The curator missed the concepts from which they would follow,
+  and suggested that a worker is in one of several modes.
+
+  6. The coordinator then offered concepts in place of rules. A worker has its
+  brief, the record, and the tree that the team left. While it is building, it
+  carries out its brief and takes the facts and decisions on record as given.
+  If it meets something that the record does not settle, it is exploring: it
+  gathers evidence, adds it to the record, and goes back to building. The
+  curator called this the right frame. From then on all skill text was to
+  describe the concepts first and then give short steps that say what to do.
+
+  7. A worker cannot load a part for a situation that it does not recognize. So
+  the modes and the occasions for exploring stand at the top of the skill, and
+  the steps in a part that is loaded only then. A fresh Opus worker wrote the
+  text, because the coordinator kept falling back into the shorthand of the
+  record.
+outcome: >-
+  The rule of the later source went out. That the team's later word weighs more
+  stayed as a description of how the curator weighs.
+
+  Three occasions call for exploring: a gap that the record does not know; two
+  of the team's sources in conflict, with no decision on it; and evidence
+  against a decision that the decision did not use.
+
+  The steps stand in `exploring.md`: search the record, then the team's tree.
+  Write a row in the gap ledger, and a test of the present behaviour. Report
+  the question as a decision not taken, with each source and its date, each
+  solution and what it changes, and which one keeps the present behaviour.
+
+  The test had been an `XXX` test before, one that is expected to fail, which
+  asserted what the specification says. But whether the specification is right
+  is the open question. The curator confirmed the change: an `XXX` test belongs
+  to repair work, where a wrong behaviour is knowingly tolerated for a time.
+
+  A choice is the worker's own if it changes only one area, no line of the
+  model program microGPT and no decision of the curator, and can be undone. The
+  worker reports it with its alternatives. The coordinator had taken these
+  conditions from its own skill and marked them as perhaps wrong for workers.
+  The curator said nothing on them.
 not_taken: >-
   A rule for what a worker builds on while its question waits. The coordinator
-  had recommended the solution that keeps things as they are. The curator left
-  it unsaid: it depends on the case, and with a choice that can be undone a
-  worker takes the easiest way without being told. The curator also refused to
-  decide three small questions of wording that the writer had left open. The
-  record answered them, and the coordinator was to settle such questions from
-  it. One of the three was whether to keep a rule that a thing is done in the
-  way that the brief or the skill gives for it. The coordinator kept it. The
-  curator had it thrown out: every worker does that anyway, and a rule that
-  changes nothing costs every reader.
-worked: >-
-  The curator called the two modes the right frame, and on 7 October moved
-  their definitions into the glossary at the top by hand. No batch had run with
-  them yet.
-open: Whether workers now see a choice as the curator's when it is one.
+  recommended the solution that keeps the present behaviour. The curator left
+  it unsaid: it depends on the case, and where a choice can be undone, a worker
+  picks a default and goes on without being told.
+
+  A rule that a thing is done in the way that the brief or the skill gives. The
+  writer had asked in which file it belongs, one of three minor questions that
+  the curator handed back, since the record answered them. From then on the
+  coordinator settles such questions, but still asks if a rule would change its
+  meaning or a new one would come in. The coordinator kept the rule, and the
+  curator had it deleted, since a rule that changes nothing costs every reader.
+open: >-
+  No batch had run with the modes. The batch script still named no skill, so
+  the text reached no worker of a batch. The coordinator meant to mend that
+  before the next one. Whether workers now recognize a choice that is the
+  curator's was not seen.
 from:
-  matter: fc804827-0111.2,9,10 85534e94-d2d7.1
-  wrong: 4ca6768a-1aab.1 a58eb559-a6a5.2,3 e023802f-126f.7 cc36a9df-7b1f.2,3
-  why: e36f85c2-f3b6.1,2,3,4 13aa3292-fae5.1,2,3
-  done: >-
-    a543058b-f3ec.7,11,12,13 c17e06ce-8fa7.2,3,4,5 13aa3292-fae5.7
-    e5853c50-b828.1 99edf3c4-42b2.1,2,4,7 0090955a-a0cb.1,3,4,5
-    5dc8ba20-d88f.2,3 6bb0f79b-a25a.3,4,5 6b2d1db0-0582.2 dc393dc9-07f4.1
-    fc804827-0111.7,8,11 13aa3292-fae5.8 d1f5faf6-c0de.10
+  matter: 4ca6768a-1aab.1 fc804827-0111.9,10
+  course: >-
+    a58eb559-a6a5.2,3 cc36a9df-7b1f.2,3 e36f85c2-f3b6.1,2,3,4
+    13aa3292-fae5.1,2,3,5,6 fc804827-0111.7,8,9,10,11,14 85534e94-d2d7.1,2
+    a543058b-f3ec.7,8,11,12,13,14 c17e06ce-8fa7.2,3,4,5,8,10 e5853c50-b828.1
+    5b1d9bca-603f.1,4 99edf3c4-42b2.1,2,4,5,6,7 0090955a-a0cb.1,3,4,5
+    f7b8e2a5-9afa.2 5dc8ba20-d88f.2,4 6bb0f79b-a25a.1,2,3,4,5
+    6b2d1db0-0582.2,3,5 b7397a30-8c6e.3,4,5,7
+  outcome: >-
+    d1f5faf6-c0de.2,4,5,6,10 13aa3292-fae5.7,8 85534e94-d2d7.2
+    bdebe40e-5a6f.4,5 b62e2670-4e50.2 c17e06ce-8fa7.12
   not_taken: >-
-    d1f5faf6-c0de.12,14 bdebe40e-5a6f.2,3 1d97efcd-a2e1.2,3 3903ec71-657f.1,6
-    79d3f415-83dc.1 c137cd91-3d64.1
-  worked: 6bb0f79b-a25a.1
+    d1f5faf6-c0de.12,14 80855826-7124.3,4 bdebe40e-5a6f.2,3 a6d2ced0-b3f9.5
+    1d97efcd-a2e1.2,3 3903ec71-657f.1,3,6 79d3f415-83dc.1,2 c137cd91-3d64.1,2
+  open: c17e06ce-8fa7.7,16 a6d2ced0-b3f9.1
 commits: >-
-  d194de9f5c the rule of the later source, ca492993f7 the two modes and
-  `exploring.md`, 0f2f4ee85d 991eb60051 the small questions, 175e47fe47 the
-  curator's own wording
+  d194de9f5c the rule of the later source, 4ef7316bd9 what workers had been
+  told and done, 05cffc5c19 2694e5305b the rulings in POSITIONS, ca492993f7 the
+  two modes and `exploring.md`, 0f2f4ee85d 991eb60051 the small questions,
+  175e47fe47 the curator's glossary
 workers: >-
   a723d08fcebd22191 looked up the practice, ace4a8e9d58c97b64 wrote the text,
-  with the whole frame in its brief
+  adc7cba08352a278c saw the contradiction
 docs: coordinator/process-engineering/worker-decisions-archaeology.md
 phases: 38
 kind: >-
   skills and rules of work, questions and decisions of the curator, rule from
-  one case
+  one case, new way of working

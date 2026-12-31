@@ -1,137 +1,146 @@
 episode: >-
-  Knowledge in reports that workers do not open: `repo-internals.md` and the
-  territory map were held against the skill fortress-repo, 14 pieces went in,
-  and a section "Fortress as a language" against a model's false ideas
+  Large notes that no worker opens, such as `repo-internals.md`, held against
+  the skill fortress-repo: 14 pieces and "Fortress as a language" went in; how
+  a program runs, left out of the reader's brief, was missed until evening
 when: 2026-10-08
 matter: >-
-  How the Fortress tree works had been written down in large notes:
-  `repo-internals.md`, and six notes of September that together are called the
-  territory map, for example on the phases of the two paths and on where each
-  chapter of the specification is implemented. `fortress-repo`, the skill that
-  every worker loads, named them in a list of "other files" of the record. The
-  curator, reading this list, asked what it does that the index of all notes
-  does not, and doubted that the mention of a file makes a worker open it at
-  the right moment.
-wrong: >-
-  The mention of a file does not bring a worker to open it. The prompts of
-  climb batch 10 had told the workers to look into the index before the tree
-  for what their briefing did not cover, and one of 21 agents had opened it.
-  The notes have 370K characters, so nobody reads them on the way to a fix. And
-  in four places the parts of the skill named such a note without saying when
-  to open it or how to read only the piece that is needed.
-why: >-
-  The skill had been written from these notes in part, and its file of sources
-  cites them 28 times. But nobody had gone through them and asked what the
-  skill still lacked. The curator put it as a rule: knowledge reaches a worker
-  if it stands in the part that is loaded at that moment. If a note stays
-  named, the text says at what occasion to open it, and gives a query that
-  prints the piece.
+  How the Fortress tree works had been written down in large notes, some 370K
+  characters: `repo-internals.md`, and the notes called the territory map, for
+  example on the phases of the interpreter and the compiler. `fortress-repo`,
+  the skill that every worker loads, named them in a list of the record's other
+  files. The curator, reading the skill on its review page, asked why a worker
+  should care about these files.
+course: >-
+  1. The coordinator offered to halve the list. The curator agreed and asked
+  on: what does such an entry do that the index of all notes does not? Being
+  told of a file does not make a worker open it at the right moment. So what
+  daily work needs has to stand in the skill itself. The curator also missed
+  the architecture, both of the language and of how a program is run here.
+
+  2. The coordinator then proposed to drop it, and to have one reader hold the
+  notes against the skill. The curator agreed and added two things. A note that
+  stays named needs an occasion, when to open it, and a cheap way to read the
+  piece that is needed. And since the skill should correct what a model wrongly
+  believes of Fortress from its training, a worker should first be quizzed on
+  what it believes.
+
+  3. For the quiz, a fresh Opus session outside the repository and without
+  tools described the language from memory and marked each statement "sure",
+  "likely" or "guess". An Opus reader then compared notes and skill, graded the
+  quiz, and drafted a section on the language, as told under `method`.
+
+  4. The reader found 16 pieces that the skill lacked, for example which steps
+  of the translation the interpreter leaves out. Two were held back, one
+  because nobody had tried what it said. The writer of the skill checked the
+  others against the tree or the record, since the notes were older than most
+  climb batches, and had to change several details.
+
+  5. Of 67 statements of the quiz, 56 were graded correct and 7 wrong. The
+  model was right, and sure, about the core of the language. Its errors lay in
+  three places: what the revival had changed, where the library is not as the
+  specification has it, and which of the two implementations does what.
+
+  6. The section on the language could stand in a part of its own, loaded
+  before a worker reads or writes Fortress, or at the top of `SKILL.md`, for
+  950 tokens in every worker. The curator chose the top, since nearly every
+  worker writes a test program and needs the right picture for it.
+
+  7. The same morning the curator suspected that part of the model's errors
+  came from the revival's changes to the library. After a worker had traced all
+  changes, the coordinator reported that it was so, and called the flat number
+  types, none a subtype of another, the revival's own. The curator corrected
+  this. The model had learned the specification, which was never what this
+  repository implements. The team had left a contradiction: its interpreter's
+  library nested the number types, and its library for the compiler had them
+  flat, which its own type rules need. The revival had taken over the shape
+  that works. So a model's answer can be right about the specification, about
+  the tree that the team left, or about today's tree. The section had given
+  only the last, as if it were the language. The contradictions, and how the
+  revival resolved them, went into a part of their own, `revival-changes.md`.
+  That part changes with each batch, and `SKILL.md` need not.
+
+  8. In the evening the curator could not follow the skill's part on building.
+  What does the interpreter do with a program before it runs it, and what is an
+  entry in a cache? This was the architecture missed in the morning. The notes
+  had it, and the coordinator's proposal for the comparison had named it, but
+  the reader's brief did not. The brief asked for pieces of one to three
+  sentences, each with its place in a part, and so it got pieces. Two readers
+  who tested the text as newcomers had not named the gap either.
+
+  9. The curator asked whether workers need this too. One of these readers,
+  asked directly and without hints, could only guess, and said that most
+  workers would act wrongly or lose time. So `SKILL.md` got a section "How a
+  program runs": the phases of each path, the run time of compiled programs,
+  the caches, and how parallel code stays free of races.
 method: >-
-  1. The list of files was taken out.
+  The brief had the reader read the skill first and then the notes, change
+  nothing, and write four lists:
 
-  2. A fresh Opus session without tools, outside the repository, was given a
-  quiz: what does it believe about Fortress from its training, topic by topic,
-  with "sure", "likely" or "guess" at each statement, and where would a
-  programmer who knows Java, Scala, Haskell and Julia go wrong? The skill is
-  there to correct what a model brings along, so it had to be known first what
-  that is.
+  1. What daily work needs and the skill lacks: each piece in the words in
+  which it would stand there, with its place, its source, and why a worker
+  needs it at that moment.
 
-  3. An Opus reader, who changed nothing, read the skill first and then the
-  notes. The brief asked for four lists. What daily work needs and the skill
-  lacks: each piece in the words in which it would stand in the skill, with the
-  part and the place, its source, and why a worker needs it at that moment. The
-  statements of the quiz, graded by the record and the specification as
-  correct, wrong, true only of the language of 2012, or missing. The places
-  that name a note without an occasion, each with an occasion and a query, or
-  with the knowledge itself and no pointer. And a draft of a section on
-  Fortress as a language, in which each point corrects a habit from another
-  language.
+  2. The statements of the quiz, each graded with its source: correct, wrong,
+  true only of the language of 2012, or missing.
 
-  4. The writer of the skill put the pieces in, each after a check against the
-  tree or the record, since the notes of September were older than most climb
-  batches and some of what they said no longer held. The part on writing tests
-  got an example of a test program, with rules on how one is written. An Opus
-  worker ran the example under walk, and small programs for three of the rules.
-  All of them held, and it found an exception to one, which was then added.
-result: >-
-  16 pieces, for example which steps of the translation the interpreter leaves
-  out, so that a mend there reaches only the compiled path. 14 went in. One was
-  left out because it spoke of the two measuring stages of the gate, which the
-  curator wanted out of this skill, and one because it had only been read from
-  the code and never run.
+  3. The places in the skill that name a large note without an occasion or a
+  cheap way to read it. Each gets both, or the knowledge moves into the skill
+  and the pointer goes.
 
-  Of the 67 statements of the quiz that matter for the work, 56 were graded
-  correct, 7 wrong, 3 true only of the language of 2012, and one missed the
-  point that matters, how the number types relate to each other. Nine more
-  things that a worker needs did not come up in it at all. The model was right,
-  and sure, about the core of the language. It was wrong, and often called
-  itself sure or likely there too, in three places: what the revival has
-  changed on purpose, where the library of this tree is not as the
-  specification has it, and which of the two implementations does what. So the
-  section "Fortress as a language" states the core briefly and gives most of
-  its lines to these three. It takes 950 tokens. It went to the top of the
-  skill, where every worker reads it, since nearly every worker writes a test
-  program in Fortress, and one who skipped a part of its own would work from
-  the wrong picture. The grading asked what holds in this tree. The same day a
-  worker listed all that the revival had changed, and compared the grades with
-  this list. Of the seven statements graded wrong, three repeat correctly what
-  the original team's specification says, for example that a program is run
-  with `fortress run Foo.fss`. They are wrong only for the library and the
-  tools of this tree, which had differed from the specification already when
-  the team left.
-failed: >-
-  The same evening the curator could not follow the part on building: what
-  "compile" builds, what a cache entry is, what is made while a program runs.
-  The notes had all of it. The reader had looked for single pieces, and the
-  outline by which the skill was then rewritten had spread them over the parts,
-  so neither saw that the frame was missing in which the pieces make sense. The
-  skill then got a section "How a program runs", 850 words, at its top. With it
-  came a test for the place of a piece. If a worker in any area would go wrong
-  without it, it stands in the top file, and otherwise in a part. For a detail
-  on one area that somebody wants at the top all the same, its length decides:
-  one sentence can stay there, and a paragraph goes to the part on that area.
-  So the top file kept one sentence on the class loader of the compiled
-  programs, and the rest went into the part on the compiler.
-worked: >-
-  The curator accepted both sections. A study of the same day on the four rung
-  workers of climb batch 10 showed where the gain lies. The facts that they
-  worked out by themselves although the record held them made up about 1
-  percent of what they read before their first fix. What they learned anew most
-  was how to run the stages of the gate and the tests. So methods are worth
-  more in the skill than facts.
+  4. A draft on Fortress as a language, each point with the habit from another
+  language that it corrects, and two places for it with their price and risk.
+test: >-
+  If a worker in any area would go wrong without a piece, it stands in
+  `SKILL.md`. If only work in one area needs it, it stands in the part on that
+  area. Where a detail of one area is wanted at the top all the same, one
+  sentence can stay, and a paragraph goes to the part.
+outcome: >-
+  The list is gone. 14 pieces stand in seven parts of the skill, and the
+  pointers to large notes have an occasion and a query. The curator accepted
+  both new sections of `SKILL.md` the same day.
+
+  The curator had also asked whether workers rediscover what the record holds.
+  By a count over climb batch 10 this costs little. They mostly relearn how to
+  run things, and the tokens go into wrong decisions and rework.
 open: >-
-  Whether a worker with the skill has fewer false ideas of Fortress: the quiz
-  was not repeated with the skill in hand. Who carries later knowledge into the
-  skill: one new part, on what the revival changes in Fortress, was to be
-  brought up to date after each batch, but nobody had this task for what other
-  reports bring.
+  Whether a worker with the skill has fewer false ideas of Fortress was not
+  tested. The points of "Fortress as a language" did not say where the original
+  sources differ. Only `revival-changes.md` does, which a worker loads when
+  something disagrees with the skill.
 from:
-  matter: dfdb2087-328b.1 b9f73373-69cf.5,6,7,8 76632ace-b0cb.3
-  wrong: 76632ace-b0cb.1,2 35cea84a-e23a.9 94389008-f490.2,3
-  why: 76632ace-b0cb.2,4 94389008-f490.2,3,4
-  method: >-
-    76632ace-b0cb.5,6 94389008-f490.1,5,7,8 4c13db45-4c19.1,2,3
-    44185e7b-b689.1,3
-  result: >-
-    bb3b3950-f213.1,3,4 9cd997e3-f714.1 29ea375b-49b5.1 662023cf-04bc.2
-    ce069272-5105.3,4
-  failed: >-
-    93d690b3-7c05.2,4,5,6 ca5938bc-39b2.2,3,4 56a4da69-9eda.5,7
-    2e49c7ae-c38d.5,6,7 7feec5dc-79f9.2 57332bd5-b615.1 07ab7ecc-ab42.1
-    6b23ae33-d84b.1,2,6
-  worked: 2ed595db-7b2c.1 78a27b6e-2fc9.1 d0c0f908-ad1b.4,9
-  open: 35cea84a-e23a.11,12 8f20f72b-bf69.3
+  matter: dfdb2087-328b.1,4 76632ace-b0cb.3
+  course: >-
+    907b63dc-cdb4.1,3 b9f73373-69cf.1,3,5,6,7 76632ace-b0cb.2,4,5,6
+    94389008-f490.1,2,3,5,7,8 4c13db45-4c19.1,2,3 44185e7b-b689.1,2,3
+    be2bf206-4127.1,2 294668b0-5d7e.1,2 c33704ef-a00b.3,4,5 bb3b3950-f213.2,3,4
+    9cd997e3-f714.1 3d8e05a6-be59.4,5,6 aefe7449-da71.3 662023cf-04bc.2
+    34c750ab-bb65.17,18,19 53c2e1cb-30ee.1,2,3 ce069272-5105.3,4
+    8f20f72b-bf69.3,4,5 87129138-1a52.4,6 93d690b3-7c05.2,4,5 ca5938bc-39b2.3
+    32e00504-375f.1,2 56a4da69-9eda.3,5,7 eb415162-f992.1,2 2e49c7ae-c38d.5,6,7
+    638e7fd3-21b5.2,3,4,5 604ac84b-fd22.2,3,4 3738cccb-7816.3 07bc5d76-7b21.2
+    07ab7ecc-ab42.1,4,5
+  method: 76632ace-b0cb.6 94389008-f490.2,3
+  test: 29347461-39f6.3,5 7feec5dc-79f9.2 57332bd5-b615.1 6b23ae33-d84b.2,3
+  outcome: >-
+    c2153d52-dd70.7 d0c0f908-ad1b.4,9 53c2e1cb-30ee.7 bb3b3950-f213.1
+    a90c6485-d3aa.1 2ed595db-7b2c.1 78a27b6e-2fc9.1
+  open: 87129138-1a52.4,6
 commits: >-
-  3d994da56f the list taken out, 91906f99a2 the audit, 2a4a4b2940 to 333351df3e
-  the 14 pieces, dce219dbad the language, 071b8263b5 how a program runs,
-  0e27fc2514 what the run of the example added
+  3d994da56f the list taken out, 9764aefe10 the quiz, 91906f99a2 the
+  comparison, 2a4a4b2940 to 333351df3e the 14 pieces, 0e27fc2514 two rules made
+  more exact, 3e49c5e929 the rule in POSITIONS, dce219dbad the language,
+  76002b0f89 the revival's changes traced, 24af7743b6 the part on them,
+  071b8263b5 how a program runs, c69504e173 two details moved into a part
 workers: >-
-  a070535253981c374 the audit, a96ca5d6f66e68b78 ran the example,
-  a291b83dd2cbf44d4 the study of batch 10
+  a070535253981c374 the reader, a96ca5d6f66e68b78 ran the example,
+  a5a00db750231ae02 traced the revival's changes, a615b4d29fda016f3 the test
+  reader who was asked directly
 docs: >-
   reviews/fortress-pretraining-quiz.md, reviews/skills-distillation-audit.md,
+  reviews/fortress-repo-outline.md, reviews/skills-cold-read-build-layers.md,
   coordinator/process-engineering/context-study.md,
-  coordinator/process-engineering/worker-decisions-archaeology.md,
   coordinator/process-engineering/fortress-changes-chronology.md
 phases: 38, 42
-kind: skills and rules of work, the record, on file and not used
+kind: >-
+  skills and rules of work, the record, on file and not used, brief that
+  misleads
