@@ -14,22 +14,26 @@ matter: >-
   sweeps with a `while` loop for 40 seconds, and then, in the same JVM process,
   sweeps with a tail recursion for 40 seconds. The second stores its numbers in
   arrays and repeats its sweeps for 45 seconds. One start of a program, so one
-  JVM process, is called a run here. The curator had asked for a size at which
-  the JIT, the JVM's compiler at run time, has time to settle.
+  JVM process, is called a run here. The curator had asked for a serious
+  benchmark: a picture so large, or so many repetitions, that the JIT, the
+  JVM's compiler at run time, has time to settle.
 wrong: >-
   A sample was a pass, the sum of 16 sweeps, about a second long. The result
   was the median of all passes of two runs. After two or three passes the times
   stopped falling, but the passes went on scattering: their standard deviation
   was 6 to 12 percent of their mean, where the coordinator had asked for a few
   percent. The medians of the two runs lay up to 12 percent apart. The worker
-  saw that the collector's pauses took only 1.5 percent of the time and that
-  the host took no CPU time away, and found no cause.
+  looked for the cause in one more run of the first program and did not find
+  it. The collector's pauses took only 1.5 percent of that run, and the steal
+  time was 0, so the host machine had not taken the CPUs away from the virtual
+  machine.
 
   The coordinator's first answer was to pool several runs, and to believe a
-  gain only if it is above 10 to 15 percent, or if the old and the new version
-  were timed in pairs. This limit did not hold. The next day two runs of the
-  same program, which differed only in what they logged, had medians 17 percent
-  apart, and the limit was taken out of FACTS again.
+  gain only if it is above 10 to 15 percent, or if it comes from "paired runs".
+  How such runs are paired, the coordinator did not say. The limit of 10 to 15
+  percent did not hold. The next day two runs of the same program, which
+  differed only in what they logged, had medians 17 percent apart, and the
+  limit was taken out of FACTS again.
 why: >-
   By the analysis of a second worker, the samples are not independent of each
   other. The speed drifts slowly within a run, so each pass resembles the one
@@ -54,9 +58,9 @@ method: >-
   unexplained scatter as the test case. The worker took no new timing. It had
   the printed times of the passes, and an older run in which every sweep had
   been timed by itself. Two figures showed the drift. One is the correlation of
-  each sample with the next. The other is the standard deviation of sums of 16
-  sweeps: it was 5 to 6 percent of the mean, where independent sweeps would
-  have left 2 to 3.
+  each sample with the next. The other, taken from that older run, is the
+  standard deviation of the sums of 16 sweeps: it was 5 to 6 percent of the
+  mean, where independent sweeps would have left 2 to 3.
 
   2. Make every sweep a sample. After this analysis the programs were changed:
   after each sweep, outside the timed span, they print its duration and the
@@ -80,7 +84,7 @@ method: >-
   sweep. Every 100 ms a script read from `/proc` on which CPU the program's
   thread ran and how long it had waited for one. The compilations were printed
   by `-XX:+PrintCompilation`, which writes between the program's own lines and
-  spoilt nine samples. The report names
+  spoilt nine samples. The third worker's report names
   `-Xlog:jit+compilation=debug:file=F:tn,tags` as the way without this fault.
 
   5. Change one factor at a time. The curator had asked whether garbage moves
@@ -95,27 +99,29 @@ method: >-
   CPU, and its moves to another CPU, did not fall together with them at all.
 worked: >-
   Collector, JIT and the scheduling inside the container are ruled out as the
-  cause of the drift, as far as one run for each setting can show it, all on
-  one start of the machine. The seven runs also showed three faults in the way
-  of measuring:
+  cause of the drift, as far as one run for each setting can show it, all of
+  them within one boot of the virtual machine. The seven runs also showed three
+  faults in the way of measuring:
 
   First, the `while` loop and the tail recursion ran in one JVM process. When
   the second began, the JIT threw away library code that it had compiled for
   the first, and compiled it again to fit both. So the baseline of the tail
   recursion, 33.8 ms a sweep, holds only for a run after the other form. The
-  coordinator put down for the next comparison that each form gets a JVM
-  process of its own.
+  coordinator therefore wrote into its boot note, with which its next session
+  starts, that in the next comparison each form must run in a JVM process of
+  its own.
 
   Second, the JIT was still compiling at sweep 777 of 783, mostly the code that
   prints the sample lines, while the measured code had been compiled before the
   first timed sweep. So a fixed number of sweeps to skip says nothing about
-  warm-up. By the report, warm-up is over when the log shows no more
-  compilation of the measured code.
+  warm-up. By the third worker's report, warm-up is over when the log shows no
+  more compilation of the measured code.
 
   Third, a low quantile hides the collector. With arrays, 40 percent of the
   sweeps held a pause of 10 ms. The p10, the time below which the fastest tenth
-  of the sweeps lies, leaves these sweeps out, and with them 5 percent of the
-  time, a part of what the work on boxes is to win.
+  of the sweeps lies, leaves these sweeps out. With arrays the pauses take 5
+  percent of the whole time, against 1.5 in the first program. The work on
+  boxes is to save part of that time too, and the p10 would not show it.
 
   The second worker had proposed the p10 of each run in place of its median,
   since a run comes back to its fastest speed again and again. Between the two
@@ -132,35 +138,42 @@ worked: >-
 not_taken: >-
   To measure with the collector off, which the curator had considered. The
   coordinator had named Epsilon, a collector of the JVM that never collects, as
-  the tool that would isolate this factor. But these programs allocate so much
-  that a heap of 6 GB was full after 13 sweeps, so the two tests of step 5 did
-  what Epsilon was meant to do. It also needs `-XX:+AlwaysPreTouch`: without it
-  a sweep took 195 ms, by the report because each allocation touches new
+  the tool that would isolate this factor. But with Epsilon the `while` loop
+  had filled a heap of 6 GB after 13 sweeps, and the program stopped, while the
+  first 50 sweeps of a run count as warm-up. So Epsilon cannot time a settled
+  sweep of these programs, and it was the two tests of step 5 that isolated the
+  collector. Epsilon also needs `-XX:+AlwaysPreTouch`: without it a sweep took
+  195 ms, by the third worker's report because each allocation touches new
   memory, and with it 47 ms, against 44 with the normal collector. For a
-  baseline the report advised against it, since the collector's time is part of
-  what boxes cost.
+  baseline that report advised against Epsilon, since the collector's time is
+  part of what boxes cost.
 open: >-
   The cause. What is left is the host machine, which cannot be seen from inside
   the container. A fixed loop, timed beside the benchmark on another CPU, would
-  show whether the machine itself slows down (the reports call it a canary). It
-  waited for the curator's word.
+  show whether the machine itself slows down (the reports of the second and the
+  third worker call it a canary). The coordinator left it to the curator when
+  to run it, and in these days it was not run.
 
-  The method. The third worker's report proposes one, and nothing of it was
-  decided. Each form runs in its own JVM process. The log of compilations says
-  when warm-up is over. Then comes a check whether the process kept one speed.
-  Only after that does it give its number, the p10, and beside it the
-  collector's time and the bytes for each sweep. To compare two versions,
-  processes of both run in turn, and the unit of the test is the process and
-  not the sweep. Which test, and how many processes, is left open there.
+  The method. The third worker's report proposes one, and the curator had
+  decided nothing of it. Only its first point was already the coordinator's
+  rule for the next comparison. Each form runs in its own JVM process. The log
+  of compilations says when warm-up is over. Then an analysis of changepoints
+  cuts the series of sweep times wherever its level jumps, and so tells whether
+  the process settled at one speed, became slower, or never settled. Only after
+  that comes the number for the process, its p10, and beside it the collector's
+  time and the bytes for each sweep. To compare two versions, processes of both
+  run in turn, and the unit of the test is the process and not the sweep. Which
+  test, and how many processes, is left open there.
 
   The length of a sample. A sweep takes 25 to 100 ms, longer than the time
   after which the system may interrupt a process, so on a busy machine nearly
   every sweep can be hit. The coordinator had said that the JVM allows no
   samples below a millisecond. The curator doubted it, and the coordinator took
   it back: only the first seconds of a process are spoilt by warm-up, and after
-  them a small slice of the picture can be timed, with a check of its result.
-  The coordinator added that JDK 25 can keep loaded classes and profiles for
-  the next start, which would make a fresh process cheaper. Neither was tried.
+  them a small slice of the picture can be timed by itself, with a checksum for
+  each slice, as each whole sweep already checks its total. The coordinator
+  added that JDK 25 can keep loaded classes and profiles for the next start,
+  which would make a fresh process cheaper. Neither was tried.
 
   The benchmark suite. The curator will design it later, and holds that a
   benchmark on a shared machine is made robust by its design, and neither by a
@@ -180,7 +193,7 @@ from:
   open: >-
     3639108e-d198.3,7 39390279-1f91.2 49bb23ea-1433.8 931591cf-ee20.3
     4401e39d-d924.1 6a2a0f9b-ee0b.1,2,3 ec90392a-74dc.2,3,4 37f357f7-7408.1,2,3
-    e0266fe9-a0f1.1,2
+    e0266fe9-a0f1.1,2 08928430-91ad.2
 commits: >-
   a76ca10937 the baseline, 6c7b36080f the analysis of the scatter, 5b4cb2e5a6 a
   line per sweep and the script, 998a53fbf1 the study of the JVM, dec2285621
