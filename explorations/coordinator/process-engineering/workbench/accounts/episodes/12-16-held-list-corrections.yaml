@@ -6,15 +6,19 @@ episode: >-
   skill, and five fixes
 when: 2026-12-16 to 2026-12-18
 matter: >-
-  The held list keeps what the curator says about the coordinator's work until
-  there is time for it: rules, faults, candidates for principles. The
-  coordinator reads it at each start. From the list a point is to go to the
-  skill writer, a worker who changes the skills, since the coordinator loads
-  its skill at each start and works by it.
+  In the middle of December the held list kept what the curator said about the
+  coordinator's work until there was time for it: rules, faults, and candidates
+  for principles. Such a candidate is a general rule that would help workers to
+  choose right. The coordinator draws it from the talk with the curator, and it
+  goes into POSITIONS once the curator has reviewed it and said yes. The
+  coordinator read the list at each start. From the list a point was to go to
+  the skill writer, a worker who changes the skills, since the coordinator
+  loads its skill at each start and works by it.
 wrong: >-
   The list had grown from 28 points on 7 December to 64 (54K characters) on 16
-  December, and no start had settled one. Of the 13 points marked "for
-  analysis" since 8 December two had been touched.
+  December. The coordinator read all of them at each start, and at no start had
+  it dealt with one and taken it off. Of the 13 points marked "for analysis"
+  since 8 December two had been touched.
 
   In the night to 16 December three faults came back that already stood on the
   list or were ruled out by the skill. The coordinator wrote into the boot note
@@ -24,26 +28,31 @@ wrong: >-
   since 1 December. And it held to the wording of a rule where the rule's
   purpose did not apply, on nine occasions since 7 December.
 
-  One fault came back in the same minute. At 01:24 UTC the curator agreed to a
-  new rule against such tests: before a test goes into a plan, three questions
-  are answered for each change by itself (fix 1 under `done`). In that minute
-  the coordinator told the worker who changed the plan of climb batch 42 to
-  keep the step "test first" for five other pieces of work, with one reason for
-  all five, that they change behaviour. For three of them, a rename and two
-  moves of tests, that was not true.
+  One fault came back in the same minute. At 01:24 UTC the curator agreed to
+  take the step "test first" out of the pieces of work that only clean up code,
+  and to a new rule against such tests: before a test goes into a plan, three
+  questions are answered for each change by itself (fix 1 under `done`). In
+  that minute the coordinator told the worker who changed the plan of climb
+  batch 42 to keep the step for the five other pieces of that batch, with one
+  reason for all five, that they change behaviour. For three of the five, a
+  rename and two moves of tests, that was not true.
 why: >-
   A study by an Opus worker followed some 25 rules on their way from the list
   to a skill, with the time of each step. Twelve had arrived, after about seven
   hours at the median. Each of these had its own occasion: the coordinator gave
-  the writer just that point as a task, or the curator read the page of
-  proposed changes. The other thirteen waited. The skill named "the next
-  opportunity" as their moment, that is, some other task of the skill writer's,
-  and nothing brought one about. Changes that need the curator's yes went to
-  that page, where about 50 items were unread. No step read the points "for
-  analysis". And the list's own heading says that being on it answers nothing,
-  so a rule of the curator's that stood there did not count as being in force.
+  the writer just that point as a task, or the curator read the page of skill
+  drafts, a page that shows the curator each change of the coordinator's skill,
+  whether it has landed or is proposed. The other thirteen waited. The skill
+  named "the next opportunity" as their moment, that is, some other task of the
+  skill writer's, and nothing brought one about. A change that needs the
+  curator's yes waited on the page of skill drafts, where about 50 items were
+  still unread. No step read the points "for analysis". And the list's own
+  heading says that a point is not settled by standing on it, while no text
+  said that a rule of the curator's binds the coordinator at once. So a rule
+  that stood on the list counted as not yet in force.
 
-  A rule that had reached the skill could still lose, for three reasons.
+  Even a rule that had reached the skill was not always followed, for three
+  reasons.
 
   1. When the coordinator writes a brief, it follows the nearest concrete text,
   and that text said the opposite. The decision on tests, P-102, said that
@@ -98,15 +107,19 @@ done: >-
   the coordinator corrects each text that states the old premise, and in the
   same session it gives the skill writer the change. It landed on 18 December.
 
-  5. The list goes back to its first use. It holds what the curator remarks
-  while reading older messages, until the curator says that the reading is
-  done, and the candidates for principles. Points that are done or outdated
-  come off. This rule, too, landed on 18 December.
+  5. The list goes back to its first use. When the curator reads through older
+  messages and remarks on them one by one, the remarks wait on the list until
+  the curator says that this reading is finished. The candidates for principles
+  stay on it too. The curator's rules for the coordinator's work, and the
+  faults that the curator names, no longer wait there, since fix 4 takes them.
+  Points that are done or outdated come off. This rule, too, landed on 18
+  December.
 
   Fixes 1 and 3 needed no yes of the curator's. The skill writer made them, and
   a fresh reader who knew only the skill checked the new text. Fixes 4 and 5
-  had to wait for that yes, until the curator let changes of the skill land
-  with their defaults, to be reviewed afterwards.
+  had to wait for that yes. On 18 December the curator let such changes land
+  without it, in the form that the coordinator held to be right, and was to
+  review them afterwards.
 worked: >-
   After the change of the night, at 02:05 UTC, no commit touched the boot note
   for the rest of 16 December. There were 8 on 17 and 6 on 18 December, and 23
@@ -123,10 +136,10 @@ open: >-
   seen yet. The candidates for principles still waited for the curator, some
   since 14 December.
 from:
-  matter: 614f4579-5c5d.2 41766486-f90a.5
+  matter: 23b705a9-8c39.6,7 614f4579-5c5d.2 41766486-f90a.5
   wrong: >-
-    a8ca08f8-5630.1,2 41766486-f90a.1,2,3,4 164c6c51-636a.1 943382c8-f654.2
-    975a754b-62b1.3 4d969819-b836.2 471b015c-f5bd.1,3
+    a8ca08f8-5630.1,2 41766486-f90a.1,2,3,4 164c6c51-636a.1 943382c8-f654.1,2
+    975a754b-62b1.2,3 4d969819-b836.2 471b015c-f5bd.1,3
   why: 614f4579-5c5d.1,2 2d7d009f-61a2.2,4 164c6c51-636a.2
   method: >-
     5b354c19-2a68.2,3 88694ca5-8349.2,3 74aafbfb-2529.4 0f072c05-5639.1

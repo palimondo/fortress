@@ -15,26 +15,31 @@ matter: >-
   puts the record right and reports only what changes the running work. Later
   the curator asked whether a cheap model could do it.
 wrong: >-
-  The occasion was a run of climb batch 42. Its plan was checked and ready at
-  03:38 UTC, and it was launched only after 06:29, since the coordinator had
-  asked the curator to approve new words for the batch script and waited for
-  the yes. No rule of the curator's asked for such a yes. On 17 December the
-  coordinator had made a standing rule out of one answer of the curator's, that
-  the batch script changes only after the curator has seen the exact words, and
-  had since taken it for a rule of the curator's own.
+  The curator's idea came from a delay of climb batch 42, whose work is done in
+  several runs, one after the other. The plan of the second run was checked and
+  ready at 03:38 UTC, and the run was launched only after 06:29, since the
+  coordinator had asked the curator to approve new words for the batch script
+  and waited for the yes. No rule of the curator's asked for such a yes. In the
+  night to 17 December the coordinator had asked to have two edits made to the
+  script's prompts. The curator hesitated to give so broad a permission, and
+  agreed when the coordinator showed the exact words. Out of this one answer
+  the coordinator had made a standing rule, that nothing in the script changes
+  until the curator has seen the exact words, and had since taken it for a rule
+  of the curator's own.
 
   When the curator asked for the source, the coordinator corrected the rule in
   two places, the held list and a line of PLAN. It still stood in another line
   of PLAN, twice in the record of the batch and in four reports. Three of the
   reports held a question to the curator that rested on it.
 method: >-
-  All three checkers looked for the same three things. Each promise that the
-  coordinator made: is it kept, and does it stand in a file from which the work
-  starts? Each point that the curator stated, such as a rule, a correction or a
-  decision: does the record hold it in the curator's words, with nothing of the
-  coordinator's given as the curator's? And each text of the record that a
-  correction of the curator's had made false: does it still say the false
-  thing?
+  All three checkers had the same stretch of talk, the three hours from the
+  coordinator's start at 07:38 to 10:48 UTC, and looked in it for the same
+  three things. Each promise that the coordinator made: is it kept, and does it
+  stand in a file from which the work starts? Each point that the curator
+  stated, such as a rule, a correction or a decision: does the record hold it
+  in the curator's words, with nothing of the coordinator's given as the
+  curator's? And each text of the record that a correction of the curator's had
+  made false: does it still say the false thing?
 
   1. The coordinator started one copy by hand (the Agent tool, type `fork`),
   before anything was built. A hook cannot start a copy, it can only remind the
@@ -44,9 +49,8 @@ method: >-
   2. Then two fresh readers, Haiku and Sonnet at medium effort, got one short
   brief with these questions, the path of the transcript's file and the names
   of the files of the record, and changed nothing. For a fair comparison they
-  had the same three hours of talk, and read the record as it stood in git
-  before the copy's repairs. They gave a line for each promise and each point,
-  with time, quote, file and line.
+  read the record as it stood in git before the copy's repairs. They gave a
+  line for each promise and each point, with time, quote, file and line.
 
   3. A fresh Opus worker was the judge, and not the coordinator, whose own
   record was in question. It checked each find against the transcript and that
@@ -60,15 +64,18 @@ worked: >-
   and a half minutes.
 
   The copy found 8, all of them among the 11, with no false alarm. In its 95
-  seconds it had also mended five of the 8. It alone saw the passage by which
-  the next run would again have waited for the curator. It missed what the
-  coordinator itself believed done: the other line of PLAN with the false rule,
-  which is read at every start. It also took over a wrong time from the
-  coordinator. Its list was shorter by design, since it reported only repairs.
+  seconds it had also mended five of the 8. It alone saw a passage in the
+  record of the batch by which the next run would have been held up as well:
+  that words of the script still wait until the curator has seen them. It
+  missed what the coordinator itself believed done: the other line of PLAN with
+  the false rule, which is read at every start. It also took over a wrong time
+  from the coordinator. Whether it saw small faults and passed over them is not
+  known, since it was to report only its repairs, what changes the running
+  work, and what it could not settle.
 
   Haiku found 11, with 8 of the 11 that matter. It missed every line of PLAN
-  and of the batch's record on which work would act, and called a missing point
-  held.
+  and of the batch's record on which work would act, and of one point of the
+  curator's that no file held it said that the record has it.
 
   The copy and Sonnet together had 18 of the 19, and all that matter. By list
   prices, as the judge estimated them, a check cost about $1.4 with the copy,
@@ -77,9 +84,9 @@ worked: >-
   stretch of talk.
 
   A worker mended the finds that were still open within the hour. For the false
-  rule it searched all live texts by the claim's words and by its subject, and
-  not only the lines that the judge had named. So it found further lines with
-  it.
+  rule it searched every text that work still goes by, for the rule's words and
+  for its subject, and did not stop at the lines that the judge had named. So
+  it found further lines with it.
 open: >-
   The judge recommended the copy for a check every few turns, with repairs made
   at once, and a fresh Sonnet reader before a compaction or after a landing,

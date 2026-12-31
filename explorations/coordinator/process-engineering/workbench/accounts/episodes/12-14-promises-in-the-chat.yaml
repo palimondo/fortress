@@ -14,50 +14,58 @@ matter: >-
   to wait) or in the review queue (numbered questions for the curator).
 wrong: >-
   "Queued" and "recorded" stood in the chat with nothing behind them. Two test
-  programs that the coordinator had called queued were queued nowhere.
+  programs that the coordinator had called queued for a suite of tests stood in
+  no file.
 
   On 15 December, after three audits, two fresh sessions each listed at their
   start what waited for the curator, and both left out seven questions that the
-  coordinator had promised to put. The questions belong to a condition of the
-  curator's. The compiler has a small library of its own, the prelude, which is
-  to be deleted. A report of 11 December had found 27 designs in it that the
-  standard library lacks or has otherwise. On 14 December the curator let the
-  deletion wait until each of the 27 is carried over, already decided, or
-  declined. For seven of them that was open, and each was a question to the
-  curator. The project calls the whole matter the harvest.
+  coordinator had promised to put. These questions are about the compiler's
+  prelude, the small library that the compiler has of its own. The prelude is
+  to be deleted, and the one library, that of the interpreter, is to take its
+  place. A report of 11 December had found 27 designs in the prelude that the
+  one library lacks or has otherwise. On 14 December the curator did not want
+  the better ones among them lost with the prelude. So the coordinator made it
+  a condition of the deletion that each of the 27 is first carried over, or
+  found to be decided already, or declined by the curator. Seven were still
+  undecided, and the coordinator promised to put these seven to the curator
+  before the deletion. The project calls the whole matter the harvest.
 
   The second of the two sessions also told wrongly which phases of PLAN, the
-  large stages of the work, are done, though PLAN had them right. The curator
-  had to ask for both.
+  large stages of the work, are done, though PLAN had them right. In that
+  session the curator had to bring up both, the phases and the harvest.
 why: >-
   By the finding of a worker who traced each promise afterwards, the fourth
   check under `method`:
 
   1. The seven questions never had an item in the review queue. The
   coordinator's skill had said since 7 December that a question without an item
-  is lost when the boot note changes. The record of climb batch 41, of 12
-  December, named the review queue as their home, and nobody had opened an
-  item. When the curator set the condition, the coordinator wrote it into PLAN
-  alone, with half a sentence on the undecided designs.
+  is lost when the boot note changes. The seven designs had been waiting for
+  the curator's decision since the report of 11 December, before there was any
+  condition. The record of climb batch 41, of 12 December, named the review
+  queue as the home of these questions, and nobody had opened an item. When the
+  condition came on 14 December, the coordinator wrote it into PLAN alone, and
+  the promise to put the undecided designs to the curator was half a sentence
+  of it.
 
-  2. The third audit was the only one that ran after that promise, and it saw
-  the gap. The coordinator's brief had asked it only whether the next batch's
-  planner needs a pointer to the condition. The audit answered that a pointer
-  is cheap, and added in the same finding that no item of the review queue
-  holds the questions that the curator has to answer first. The coordinator's
-  order for the repair passed on the pointer and not the missing item. So the
-  boot note named the questions only under the step "plan the next batch", as a
-  limit for the planner, and not among the questions to the curator.
+  2. The first two audits ran before the coordinator made that promise, around
+  noon on 14 December. The third ran in the evening, and it saw the gap. The
+  coordinator's brief had asked it only whether the next batch's planner needs
+  a pointer to the condition. The audit answered that a pointer is cheap, and
+  added in the same finding that no item of the review queue holds the
+  questions that the curator has to answer first. The coordinator's order for
+  the repair passed on the pointer and not the missing item. So the boot note
+  named the questions only under the step "plan the next batch", as a limit for
+  the planner, and not among the questions to the curator.
 
   3. That night the coordinator rewrote the boot note whole and named in it
   three things that need the curator. The seven questions were not among them.
   The next morning, after the first of the two sessions had left them out, the
-  curator spoke of the harvest. The coordinator repeated the promise to put the
-  undecided designs first, and again opened no item and added no step to the
-  boot note.
+  curator spoke of the harvest. The coordinator repeated the promise that the
+  undecided designs would be put to the curator before the prelude is deleted,
+  and again opened no item and added no step to the boot note.
 
   4. A new rule of the skill, landed on the evening of 14 December after the
-  audits, would have let the case pass. It asked that each promise is written
+  audits, would not have prevented this. It asked that each promise is written
   down in the same turn, and named the boot note, PLAN, a review-queue item and
   a brief as equally good places. For a question to the curator only the item
   is good enough.
@@ -66,12 +74,14 @@ why: >-
   part of PLAN that states them.
 method: >-
   Four checks. The first two the coordinator made itself, on the morning of 14
-  December, out of its own context, each in less than three minutes. After the
-  first it said that nothing was carried only in its head any more. Less than
-  an hour later the curator quoted a sentence of the chat that read like a
-  promise, and asked where it was written. The second look found four more
-  without a place. One was a list of three owed pieces of work, which a rewrite
-  of the boot note between the two checks had dropped.
+  December, out of its own context, each in less than three minutes. The first
+  found the two test programs and a few other things that stood only in the
+  chat, and wrote them into files. After it the coordinator said that nothing
+  was carried only in its head any more. Less than an hour later the curator
+  quoted a sentence of the chat that read like a promise, and asked where it
+  was written. The second look found four more promises that no file held. One
+  was a list of three owed pieces of work, which a rewrite of the boot note
+  between the two checks had dropped.
 
   The third, that evening, went to a fresh Opus worker that was to change
   nothing. With a few lines of Python it took from the session's transcript
@@ -90,12 +100,14 @@ method: >-
   The fourth came after the two sessions had left the questions out, and it set
   a stricter test for the place in which a promise stands. A worker took each
   promise of the past day with its time and words, and sorted it into one of
-  three classes: kept in a lasting place; written but buried, as a clause in
-  something else without a number of its own, so that a fresh session's summary
-  probably drops it; or written nowhere. It also looked where else a question
-  to the curator stood only in prose, and found more of them. The class of the
-  buried was what the audits had lacked: they had asked whether a promise has a
-  place at all, and the seven questions had one.
+  three classes: kept in a lasting place, which for a question is its item in
+  the review queue, and for work, such as the two test programs, the phase of
+  PLAN to which it belongs; written but buried, as a clause in something else
+  without a number of its own, so that a fresh session's summary probably drops
+  it; or written nowhere. It also looked where else a question to the curator
+  stood only in prose, and found more of them. The class of the buried was what
+  the audits had lacked: they had asked whether a promise has a place at all,
+  and the seven questions had one.
 done: >-
   On 15 December fourteen questions got an item in the review queue: the seven
   of the harvest, and seven others that also stood only in prose. An item has a
@@ -107,9 +119,10 @@ done: >-
 
   The curator's condition for the deletion also went, in the curator's own
   words, into P-37, the entry of POSITIONS that decides the deletion. Until
-  then a reader of that decision did not learn of the condition. An eighth
-  design, for which the worker was told to open an item, got none, since the
-  worker found in the record that it had been decided.
+  then a reader of that decision did not learn of the condition. The fourth
+  check had counted an eighth undecided design, the error that a failed cast
+  throws. The worker that opened the items found in the record that this one
+  had been decided, and opened none for it.
 worked: >-
   At the next start, that night, the session told the phases rightly and named
   the seven questions among those for the curator, without being asked. That
@@ -139,21 +152,22 @@ open: >-
   that decision, and not into PLAN alone.
 
   Outside the report of that check these rules stood only in the boot note, in
-  its list of owed things.
+  its list of owed things. A rewrite of the boot note had dropped such a list
+  on 14 December.
 from:
   matter: 0bb7e2b3-74bd.1,2,3 596eb3cc-b344.1,2
   wrong: >-
-    6ee24d08-71a2.1 10d765d1-f91a.1,2 fcfd6d16-ea01.2 f0d4d04f-aceb.4,8,10
+    6ee24d08-71a2.1 10d765d1-f91a.1,2 fcfd6d16-ea01.1,2 f0d4d04f-aceb.4,8,10
     610a7939-1b7c.3,6,7 7bb814f3-5822.3,4 7074ad77-627a.1 e8bb2002-74e6.7,9
   why: >-
-    b186fb83-2d89.2,3,4 bf2ca45f-69c5.2 fcfd6d16-ea01.2 75853145-9c69.8
-    3dd6a78a-15ec.5 f3d469a1-fdec.2 53612ed8-88de.2
+    b186fb83-2d89.2,3,4 10d765d1-f91a.2 bf2ca45f-69c5.2 fcfd6d16-ea01.2
+    75853145-9c69.8 3dd6a78a-15ec.5 f3d469a1-fdec.2 53612ed8-88de.2
   method: >-
-    6ee24d08-71a2.7 70ec11de-9876.1,2 c871f9b9-cd71.1,2,4 34725e5a-1793.2,3
+    6ee24d08-71a2.1,2,7 70ec11de-9876.1,2 c871f9b9-cd71.1,2,4 34725e5a-1793.2,3
     028fdc1a-b9bb.4 12df3c1f-5d4a.3,5
-  done: 205a73b9-3096.1,2,4,5,6
+  done: b186fb83-2d89.6 205a73b9-3096.1,2,3,4,5,6
   worked: ba3cc706-aea3.9
-  open: 205a73b9-3096.7 ba3cc706-aea3.9
+  open: c871f9b9-cd71.4 205a73b9-3096.7 ba3cc706-aea3.9
 commits: >-
   d56566fc4b first check, 2bf8d244a1 second, 89aea0e727 111fbe3d3f repairs of
   the third, e63c936843 the condition in PLAN, 611e372391 the boot note that
