@@ -1491,10 +1491,11 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
 
 object OverloadingChecker {
   /* A functional's static parameters (getStaticParameters), each of its own with all its bounds,
-   * those that its where clause gives it too (Signature). */
+   * those that its where clause gives it too, and after them the variables of that clause, which
+   * are static parameters to the rules, whatever name a declaration gives them (Signature). */
   def boundedStaticParameters(f: JavaFunctional, lifted: Boolean): JavaList[StaticParam] =
     Signature.of(f, STypesUtil.whereClauseRead(f)) match {
-      case Some(s) => toJavaList(if (lifted) s.ofTrait ++ s.own else s.own)
+      case Some(s) => toJavaList(if (lifted) s.ofTrait ++ s.ownAndVariables else s.ownAndVariables)
       case None => getStaticParameters(f, lifted) // a parameter has no type: refused already
     }
 }
