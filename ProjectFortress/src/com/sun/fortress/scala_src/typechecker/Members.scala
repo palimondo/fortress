@@ -195,7 +195,7 @@ class Members private (val tt: TraitType, private val index: TraitIndex, analyze
     paths.values.flatten.toSet.foldLeft(Set(Set[String]()))((rs, c) => rs ++ rs.map(_ ++ c)).
       toList.sortBy(r => (r.size, r.toList.sorted.toString)).map(reading)
 
-  /** What tt has where every condition holds: inside its declaration, and in the class that every instance shares. */
+  /** What tt has where every condition holds: in the class that every instance shares. */
   lazy val inside: Reading = reading(condition.keySet.toSet)
 
   /* What the instance of tt with the static arguments args has, as the analyzer at a use of it reads the conditions. */
@@ -203,9 +203,10 @@ class Members private (val tt: TraitType, private val index: TraitIndex, analyze
     reading(if (condition.isEmpty) Set()
             else condition.collect { case (text, (x, b)) if use.holds(List((args.replaceIn(x), args.replaceIn(b).asInstanceOf[BaseType]))) => text }.toSet)
 
-  /** The dotted methods, getters and setters that tt inherits, which its members' bodies can name. */
+  /** The dotted methods, getters and setters that tt inherits, which its members' bodies can name:
+   *  they are checked with the conditions of tt's own extends entries holding, and no others. */
   def inherited: List[Method] =
-    names.toList.flatMap(inside.named(_).provided).collect { case d@(m: Method, _, owner) if !isOwn(d) =>
+    names.toList.flatMap(reading(entries(self.key).flatMap(_._2).toSet).named(_).provided).collect { case d@(m: Method, _, owner) if !isOwn(d) =>
       STypesUtil.instantiateMethodApart(m, owner.getArgs) }
 
   private val parameterTypes = new HashMap[Functional, Option[Type]]()

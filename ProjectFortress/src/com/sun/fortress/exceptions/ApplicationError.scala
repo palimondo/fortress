@@ -93,6 +93,8 @@ class NoSuchMethod(app: Expr, recvrType: Type)
   override def description = app match {
     case f:MethodInvocation =>
       "No such method %s.%s.".format(recvrType, f.getMethod)
+    case f:FunctionalRef =>
+      "No such method %s.%s.".format(recvrType, f.getOriginalName)
     case o:SubscriptExpr =>
       "No such subscript operator %s.%s.".format(recvrType, o.getOp.unwrap)
   }
