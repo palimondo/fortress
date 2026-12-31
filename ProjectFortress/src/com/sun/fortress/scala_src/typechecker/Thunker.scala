@@ -60,7 +60,7 @@ class Thunker(var typeChecker: STypeChecker)
         case Some(ti:TraitIndex) =>
           // Extend method checker with methods and functions
           // that will now be in scope
-          val inheritedMethods = commonInheritedMethods(extendsC, typeChecker.traits)
+          val inheritedMethods = Members.of(name.asInstanceOf[Id], typeChecker.traits).get.inherited
           val functionalMethods = ti.functionalMethods
           val dottedMethods = toSet(ti.dottedMethods.secondSet)
           val methods = inheritedMethods ++ dottedMethods
@@ -96,7 +96,7 @@ class Thunker(var typeChecker: STypeChecker)
             g.putThunk(SimpleBox.make(lv.getIdType.asInstanceOf[JOption[Type]]))
           // Extend method checker with methods and functions
           // that will now be in scope
-          val inheritedMethods = commonInheritedMethods(extendsC, typeChecker.traits)
+          val inheritedMethods = Members.of(name.asInstanceOf[Id], typeChecker.traits).get.inherited
           val functionalMethods = toSet(to.functionalMethods.secondSet)
           val dottedMethods = toSet(to.dottedMethods.secondSet)
           val methods = inheritedMethods ++ dottedMethods

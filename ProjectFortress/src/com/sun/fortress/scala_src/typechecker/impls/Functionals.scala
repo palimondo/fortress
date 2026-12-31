@@ -2207,7 +2207,10 @@ trait Functionals { self: STypeChecker with Common =>
       def checkOverloading(o: Overloading): Option[Overloading] = Some(check(o).asInstanceOf[Overloading])
       //def checkOverloading(o: Overloading): Overloading = check(o).asInstanceOf[Overloading]
 
-      val justcheckedOverloadings = overloadings.flatMap(checkOverloading)
+      // Name binding lists the inherited methods of the name with those that the type
+      // around the body has replaced, which are not in the body's scope (Members).
+      val inScope = overloadings.filter(o => nameHasBinding(o.getUnambiguousName))
+      val justcheckedOverloadings = (if (inScope.isEmpty) overloadings else inScope).flatMap(checkOverloading)
       val fittingOverloadings = justcheckedOverloadings.flatMap(rewriteOverloading)
 
       // If there are no overloadings, we cannot continue type checking. If any
