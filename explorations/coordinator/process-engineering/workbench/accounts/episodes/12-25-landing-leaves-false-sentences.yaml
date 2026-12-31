@@ -61,11 +61,13 @@ not_taken: >-
   the landings after batches 41 and 44b over again with the changed brief. Each
   worked in a copy of the repository as that landing had left it, with all
   later results taken out, and its message named no fault that was to be found.
-  Four of the known faults should have shown. The readers found none, and the
-  example above got "pass" again: the reader had held that entry against the
-  report of the change alone. 39 other entries it had held only against the
-  rows and facts that they name, and marked "not checked" against their
-  reports. Nobody looked further into why the passage failed. It did not go in.
+  Four of the known faults should have shown. The readers found none. The entry
+  with the warning from the example above got "pass" again. As its ground the
+  reader who had this landing named only the reports of the rung that had
+  changed the entry, and not the fact that says otherwise. For 39 other entries
+  the same reader did not open the reports on which they rest. It compared them
+  only with the rows and facts that they name, and wrote "not checked" for the
+  rest. Nobody looked further into why the passage failed. It did not go in.
   The trial cost 1.2M tokens.
 
   It was the second failure of this kind. On 11 December the sorter had been
@@ -82,9 +84,9 @@ done: >-
   The clarity workflow, as it is, now takes the facts of a batch after its push
   and before the record landing starts, so that the landing and the update of
   the worker skill read corrected text. The first run, in the night after climb
-  batch 46, took the 26 entries that the batch had written new or whole, and
-  three that had come in from probes or reviews. The same night a rule was set
-  for the runs to come, and
+  batch 46, took the 26 entries that the batch had added or had rewritten as a
+  whole, and three that had come in from probes or reviews. The same night a
+  rule was set for the runs to come, and
   `explorations/coordinator/tools/record-clarity/unpassed.py --batch` picks by
   it: each new entry, and each with 40 changed words or more.
 worked: >-

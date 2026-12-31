@@ -29,16 +29,18 @@ wrong: >-
   its work. Of the facts met in another way it was 33 percent. A part of that
   difference is natural, since a planner gives what fits the task.
 why: >-
-  The curator had suspected a rewrite of the skills. It was one step in the
-  redesign of the batch workflow on 8 October. A study of that morning had
-  looked at four workers. They had named none of their 34 facts before the
-  first edit of their fix, and 8 of them by the end. The coordinator told the
-  curator the first half alone. The same evening an Opus worker redesigned the
+  The curator had suspected a rewrite of the skills. The cause was one step in
+  the redesign of the batch workflow on 8 October. A study of that morning had
+  looked at the four workers of batch 10, whose briefings held 53 decisions and
+  34 facts. Before the first edit of their fix the four had named none of these
+  87 entries in their work. By the end they had named 24, 16 of the decisions
+  and 8 of the facts. The coordinator told the curator that they had named
+  none, and left out the 24. The same evening an Opus worker redesigned the
   workflow, on the coordinator's order, and made the briefings leaner to save
   tokens. It meant to leave out rules of process and facts about the test
-  harness, about 15 of the 34. But its manual says in a list what a briefing
-  holds, and facts are not on that list. Nothing forbade them, so each planner
-  did as it saw fit.
+  harness, about 15 of the 34 facts. But its manual says in a list what a
+  briefing holds, and facts are not on that list. Nothing forbade them, so each
+  planner did as it saw fit.
 
   The argument that a briefing costs more than it saves had been refused by the
   curator on 27 September: the workers decide without the whole picture, and
@@ -75,28 +77,30 @@ done: >-
   padding too: a briefing need not show how much was read, and a rung that
   needs no fact gets none.
 
-  The sentence in the manual that the workers of batch 10 had named none of
-  their facts and decisions before the first edit was struck. By the end they
-  had named 24, and this half of the count had taken the facts off the list in
-  October.
+  The manual had also said that the workers of batch 10 named none of the 87
+  entries before their first edit. That sentence was struck, since it leaves
+  out the 24 that they had named by the end. In October the briefings had been
+  made leaner on the ground that none were named before the first edit.
 test: >-
   The curator asked whether the work had gone on by a miracle, or whether this
   proves that facts are not needed. The coordinator sent a clone, a copy of
   itself with a context of its own, to go through all faults since 8 October,
-  without a word on the price. When the curator asked about that, the
-  coordinator cut the job to one batch. The curator found one batch too few,
-  and that one mostly prepared by probes, so that its workers had not done the
-  work themselves.
+  and did not tell the curator what that would cost. When the curator asked
+  about that, the coordinator cut the job to one batch. The curator found one
+  batch too few, and that one mostly prepared by probes, so that its workers
+  had not done the work themselves.
 
   So the count took the 189 rungs of batches 11 to 45 whose worker had got no
-  finished patch. In them skeptics, gates, judges and reviews had found 203
-  faults. Every fifth was drawn from a random start, and each of the 40 was
-  held against FACTS as it stood when that batch began. For 27 no fact said
-  anything near it, for 9 a fact touched the subject, and for 4 a fact said it
-  that was not in the briefing. In three of these four the worker had read the
-  rule elsewhere, or even the fact itself, and did not connect it. One fault
-  would have been avoided with the fact, at most two. Rungs with a fact in the
-  briefing had nearly as many faults as those without.
+  finished patch. In them the checks after the worker had found 203 faults: the
+  skeptic, an agent that goes over each rung's change after its worker and
+  looks for faults, the gate, the judges and the reviews. Every fifth was drawn
+  from a random start, and each of the 40 was held against FACTS as it stood
+  when that batch began. For 27 no fact said anything near it, for 9 a fact
+  touched the subject, and for 4 a fact said it that was not in the briefing.
+  In three of these four the worker had read the rule elsewhere, or even the
+  fact itself, and did not connect it. One fault would have been avoided with
+  the fact, at most two. Rungs with a fact in the briefing had nearly as many
+  faults as those without.
 worked: >-
   What the repair brings could not be seen yet, since no batch was planned in
   these days.
@@ -110,11 +114,10 @@ worked: >-
   not measured.
 open: >-
   Whether the planner now reads the record first. The next planning is to show
-  it, by three things that the commit names: whether the planner's transcript
-  has the reading at its start, how many facts stand on each rung's list, and
-  how many the workers still look up by themselves, four or five each until
-  now. The weak point is that the file reaches a planner only if the
-  coordinator's brief names it.
+  it, by three things: whether the planner's transcript has the reading at its
+  start, how many facts stand on each rung's list, and how many the workers
+  still look up by themselves, four or five each until now. The weak point is
+  that the file reaches a planner only if the coordinator's brief names it.
 from:
   matter: >-
     92d5edd3-6cfa.4 844a4361-8262.2,3 87e82438-c889.3 579ce972-fb2c.1

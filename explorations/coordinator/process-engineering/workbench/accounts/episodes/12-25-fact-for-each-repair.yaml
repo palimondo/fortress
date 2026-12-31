@@ -35,21 +35,24 @@ why: >-
   The sentence in the role file, the instructions for a rung's worker, was the
   coordinator's, from the first batches in mid-September. Its purpose was the
   hand-over: rungs that run side by side would have collided in FACTS, so each
-  hands in its lines and one agent files them. It named no condition. The
-  curator read "earns" as leave to hand in nothing. In the hand-overs of 288
-  rungs nobody had used that leave. The eight that had no new entry rewrote an
-  old one.
+  hands in its lines and one agent files them. It named no condition. When the
+  curator was shown the sentence on 25 December, they read "earns" as a
+  condition: hand in an entry if the work deserves one, and none if it does
+  not. In the hand-overs of 288 rungs since October nobody had read it so. The
+  eight that had no new entry rewrote an old one.
 
   The trace of one bad entry had named this sentence as the cause on 24
-  November. But sorting the findings was then made a task of the landing, and
-  nobody spoke of the sentence again. A rewrite of the role files on 23
-  December carried it over.
+  November. But it was then made the landing's task to sort what a rung hands
+  in, into an entry, a row of the ledger, the history or nothing. Nobody spoke
+  of the sentence again. A rewrite of the role files on 23 December carried it
+  over.
 
   Since 4 December each landing had a rule to remove what changes nothing for
   anybody. It took out four whole facts in three weeks, each because something
-  else held its content. One explanation, which nobody tested: whoever hands in
-  a fact has to say what a later worker would get wrong without it, so the
-  question always finds a yes.
+  else held its content. One explanation, which nobody tested, lies in the
+  worker skill. Also since 4 December, it asks whoever hands in a fact to name
+  "the choice that a later worker would get wrong without it". So an answer
+  stood ready in each case before the landing asked.
 
   A fact could be moved to its history too, by `record.py remove`, but at no
   moment was anybody told to ask whether it should be. When a gap closed, the
@@ -63,14 +66,19 @@ why: >-
   There the rule is written down, "The line goes when the row closes", and the
   report of each landing goes through the named gaps with their status.
 done: >-
-  On 25 December at 21:40 UTC both the worker and the batch's record writer
-  were given one question: what would a later worker or planner do wrong
-  without this fact? The worker was to hand in, and the writer to take in, only
-  what has an answer. If a repair only makes Fortress do what anybody expects,
-  its test and the closed row hold that. When the ledger's row of a gap closes,
-  the writer puts the same question to each entry that names it, and moves one
-  that nobody needs into its history. The writer's report on the batch,
-  `RECORD.md`, names each draft that stayed out and each entry that left.
+  On 25 December at 21:40 UTC the role files of the worker and of the batch's
+  record writer were both given one question: what would a later worker or
+  planner do wrong without this fact? The worker was to hand in, and the writer
+  to take in, only what has an answer. The worker skill had asked the author of
+  a fact nearly the same since 4 December. What was new is that the author may
+  answer "none" in the role file too, and that somebody other than the author
+  asks before the fact goes in. Until then the record writer had only asked
+  which sentences of an entry stay. If a repair only makes Fortress do what
+  anybody expects, its test and the closed row hold that. When the ledger's row
+  of a gap closes, the writer puts the same question to each entry that names
+  it, and moves one that nobody needs into its history. The writer's report on
+  the batch, `RECORD.md`, names each draft that stayed out and each entry that
+  left.
 
   In the night Fable, the largest model, held this against the curator's own
   words of the afternoon: workers write what comes to them naturally, and
@@ -89,13 +97,15 @@ worked: >-
   one entry, as the drafts of a rung had proposed, and only two left by the new
   question.
 
-  Keeping facts out did not work. 1 of 15 drafts was refused, against 1 of 16
-  before. Most drafts were older than the change. And nearly all came with a
-  sentence that begins "The choice that a later worker would get wrong", which
-  answers the question in form only. The reviewer went through the twelve
-  entries that were new: seven are what FACTS is for, one is so by half, and
-  four say what a test's message or a comment in the code tells already. The
-  file grew by 1.6 KB for each rung, against 2.2 KB before.
+  Keeping facts out did not work, though the writer worked by the new text. 1
+  of 15 drafts was refused, against 1 of 16 before. Most drafts had been handed
+  in before 21:40, by the old sentence of the role file. And nearly all entries
+  that the writer let in have a sentence that begins "The choice that a later
+  worker would get wrong", in the words of the worker skill. That answers the
+  question in form only. The reviewer went through the twelve entries that were
+  new: seven are what FACTS is for, one is so by half, and four say what a
+  test's message or a comment in the code tells already. The file grew by 1.6
+  KB for each rung, against 2.2 KB before.
 not_taken: >-
   The limit of a few hundred bytes for a rung's fact, of 2 October. Of the six
   remedies since September it was the only one that acted at the moment when a
@@ -134,7 +144,8 @@ from:
   open: c60274bf-42c7.5,6,8 a45d2cae-0ad0.15 94781862-6aa5.12
 commits: >-
   a5a2c8e23f the first change, a74b8bbc1f the question leaves the worker's
-  file, 2c91720c6b the clarity workflow's rule on closed rows
+  file, 2c91720c6b the clarity workflow's rule on closed rows, 463dc0d44e the
+  worker skill's question to the author of a fact, of 4 December
 workers: >-
   a464f6f975a84b697 what makes the facts grow, aa467f5d348913f43 which facts
   changed work, ad1f1fce1dff0c54b facts without an end, a05f9f17b5c3cde5f where
@@ -151,7 +162,9 @@ docs:
   coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/\
   14-the-entry-that-the-change-earns.md,
   coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/\
-  20-what-he-ordered.md, reviews/batch-46-review.md"
+  20-what-he-ordered.md, reviews/batch-46-review.md,
+  coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/\
+  01-never-worked.md"
 phases: 106, 107
 kind: >-
   record that grows back, an instruction that asks each for one, a missing end

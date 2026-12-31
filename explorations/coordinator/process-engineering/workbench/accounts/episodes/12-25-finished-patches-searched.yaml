@@ -11,16 +11,18 @@ matter: >-
   session, had worked out, built and tested. The curator had ordered on 23
   December what is left to do with such a patch: the worker sees the test fail,
   applies the patch and sees the test pass, and to find faults and mend them is
-  the skeptic's part. Now each worker had taken almost an hour, and the curator
-  asked whether workers were running whole suites again, against orders.
+  the part of the skeptic, the agent that goes over each rung's change after
+  its worker. Now each worker had taken almost an hour, and the curator asked
+  whether workers were running whole suites again, against orders.
 wrong: >-
   Nobody ran a whole suite, and nobody had been told to. The nine workers took
   25 to 89 minutes. To apply the patch and get its tests green took 11 to 19 of
   these, mostly for one build. The other three quarters, 361 minutes for all
   nine together, went mostly into a search for faults with programs of their
   own. Six of the nine mended something, and each mend cost a further build of
-  6 to 11 minutes and another round of tests. Three also ran wide checks, one
-  of them over 612 programs for 31 minutes.
+  6 to 11 minutes and another round of tests. Three also ran many more programs
+  than the tests of their patch, though no whole suite: one ran 612 programs,
+  for 31 minutes.
 why: >-
   The role file for finished patches, `batch-roles/rung-patch.md`, was written
   on the evening of 23 December. It forbade to repeat what the probe had run,
@@ -41,19 +43,22 @@ done: >-
   The role file now says that the worker's job is done when the patch does on
   the batch's code what the probe saw. It is told not to search the patch for
   faults, and why: the skeptic does that afterwards, with fresh eyes, and mends
-  what turns up. A fault that the worker meets on the way goes into the report
-  for the skeptic. The batch's manual now says that where to look for faults in
-  a finished patch is told to the skeptic alone, never in a text that the
-  worker reads too. For batch 46 this came too late.
+  what turns up. A fault that the worker meets on the way, and that none of its
+  own tests shows, goes into its report, and the skeptic is the one to mend it.
+  The batch's manual now says that where to look for faults in a finished patch
+  is told to the skeptic alone, never in a text that the worker reads too. For
+  batch 46 this came too late.
 worked: >-
   The coordinator had called the search double work. The curator asked for a
   study whether skeptics still find anything after so many rounds, and whether
   workers had found what the probe session had missed. A clone, a copy of the
   coordinating session with a context of its own, counted. The probe session's
   trial merge of all pieces had found 4 faults, a full gate and two extra
-  readers before the launch 11, the workers 14, the skeptics 29, of which 21
-  had come with the pieces. All were mended. What each probe worker had found
-  in its own piece was not counted.
+  readers before the launch 11, the workers 14, the skeptics 29. All 43 of the
+  workers and the skeptics were mended. Of the skeptics' 29, 21 had come with
+  the pieces from the probe session, and 8 were older than the pieces or had
+  been left open. Of the workers' 14 it was 7 and 7. What each probe worker had
+  found in its own piece was not counted.
 
   So worker and skeptic had not done the same search twice. In the six rungs
   whose worker had mended something the skeptic found about four more each, and
