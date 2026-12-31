@@ -1,0 +1,6 @@
+component RAliasMethod
+export RAliasMethod
+trait P
+  abstract pick[\U\](x: U): U
+end
+end

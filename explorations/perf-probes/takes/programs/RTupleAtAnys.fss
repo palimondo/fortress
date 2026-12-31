@@ -1,0 +1,16 @@
+component RTupleAtAnys
+export Executable
+
+(* A pair given to a varargs parameter whose type holds a pair: two values, or one? *)
+anys(xs: Any...): ZZ32 = |xs|
+gen[\E\](xs: E...): ZZ32 = |xs|
+one(x: Any): String = "one"
+
+run(): () = do
+  n: ZZ32 = 3
+  p: (String, ZZ32) = ("a", n)
+  println("anys(n,n) " anys(n, n) ", anys(p) " anys(p))
+  println("gen(n,n) " gen(n, n) ", gen(p) " gen(p))
+  println("one() " one() ", one(n,n) " one(n, n))
+end
+end

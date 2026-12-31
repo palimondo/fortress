@@ -1,0 +1,232 @@
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/overloading/OverloadingOracle.scala b/ProjectFortress/src/com/sun/fortress/scala_src/overloading/OverloadingOracle.scala
+index b4f221af14..ddf2ff69f7 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/overloading/OverloadingOracle.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/overloading/OverloadingOracle.scala
+@@ -154,11 +154,14 @@ class OverloadingOracle(implicit ta: TypeAnalyzer) extends PartialOrdering[Funct
+     def isObject(t: Type): Boolean = t match {
+       case tt: TraitType => toOption(ta.traits.typeCons(tt.getName)).exists(_.isInstanceOf[ObjectTraitIndex])
+       case STraitSelfType(_, named, _) => isObject(named)
++      case STupleType(_, es, None, Nil) => es.nonEmpty && es.forall(isObject)
+       case _ => false
+     }
+     val typeParams = kept.filter(_.getKind.isInstanceOf[KindType])
+     if (typeParams.isEmpty) return (t: Type) => t
+     val held: List[(StaticParam, List[Type])] = (positions(d1), positions(d2)) match {
++      case (Some(fs), Some(List(v: VarType))) if fs.size > 1 && isObject(d1) =>
++        typeParams.filter(_.getName.asInstanceOf[Id].getText == v.getName.getText).map(p => (p, List(d1)))
+       case (Some(fs), Some(gs)) if fs.size == gs.size =>
+         typeParams.flatMap { p =>
+           val os = fs.zip(gs).collect { case (o, SVarType(_, id, _)) if id.getText == p.getName.asInstanceOf[Id].getText && isObject(o) => o }.distinct
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/AbstractMethodChecker.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/AbstractMethodChecker.scala
+index 7285cd8fc6..2ae0a74727 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/AbstractMethodChecker.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/AbstractMethodChecker.scala
+@@ -192,7 +192,14 @@ class AbstractMethodChecker(component: ComponentIndex,
+    * A constraint of the method's where clause on its own static parameter bounds it, as a
+    * bound in its header does (P-151), as the overloading checker reads it. */
+   private def domainApart(f: JavaFunctional): Type = {
+-    val a = makeArrowWithoutSelfFromFunctional(f).get
++    // TRIAL takes: self keeps its place, at one type for every declaration
++    val a = f match {
++      case m: JavaFunctionalMethod =>
++        val SArrowType(i, d, r, e, io, mi) = makeArrowFromFunctional(f, true).get
++        SArrowType(i, d match {
++          case STupleType(ti, es, v, k) => STupleType(ti, es.updated(m.selfPosition, com.sun.fortress.compiler.Types.ANY), v, k)
++          case _ => com.sun.fortress.compiler.Types.ANY }, r, e, io, mi)
++      case _ => makeArrowWithoutSelfFromFunctional(f).get }
+     val own = toListFromImmutable(OverloadingChecker.boundedStaticParameters(f, false))
+     val env = typeAnalyzer.env
+     val taken = own.map(_.getName.getText).toSet
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala
+index 10475dbf9a..2a7a447068 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala
+@@ -316,7 +316,7 @@ class CoercionOracle(traits: TraitTable,
+    */
+   def whereHolds(c: Coercion, sargs: List[StaticArg], target: List[StaticArg]): Boolean = {
+     val header = c.ast.getHeader
+-    val (lifted, own) = toListFromImmutable(header.getStaticParams).partition(_.isLifted)
++    val (lifted, own) = toListFromImmutable(makeArrowFromFunctional(c).get.getInfo.getStaticParams).partition(_.isLifted)
+     lazy val sizes = new SizeConditions.Sizes().bind(toJavaList(lifted), toJavaList(target)).
+                                                 bind(toJavaList(own), toJavaList(sargs))
+     toOption(header.getWhereClause).toList.flatMap(w => toListFromImmutable(w.getConstraints)).
+@@ -329,6 +329,9 @@ class CoercionOracle(traits: TraitTable,
+                             u: Type,
+                             expr: Option[Expr])
+                             : Option[Option[CoercionInvocation]] = (t, u) match {
++    case (SUnionType(_, ts@(STupleType(_, es, None, Nil) :: _)), v@STupleType(_, _, Some(_), _))
++        if ts.forall { case STupleType(_, fs, None, Nil) => fs.size == es.size ; case _ => false } =>
++      checkCoercionUnion(t.asInstanceOf[UnionType], TypeAnalyzerUtil.disjunctFromTuple(v, es.size), expr)
+     case (t:UnionType, _) => checkCoercionUnion(t, u, expr)
+     case (_, u:TraitType) => checkCoercionTrait(t, u, expr)
+     case (_, u:TraitSelfType) => checkCoercion(t, u.getNamed, expr)
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/DeclarationChoice.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/DeclarationChoice.scala
+index 218179642b..0acdb27eb9 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/DeclarationChoice.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/DeclarationChoice.scala
+@@ -435,7 +435,7 @@ class DeclarationChoice(rules: CallRules, traits: TraitTable, ties: ErrorLog)
+     // domain holds the other's (P-45), as walk orders the two.
+     private def moreSpecific(a: Ranked, b: Ranked) = {
+       def byInstance(a: Ranked, b: Ranked) =
+-        moreSpecificCandidate(a.candidate, b.candidate, a.generic, b.generic, !counted(a), !counted(b))
++        moreSpecificCandidate(at(a.candidate), at(b.candidate), a.generic.map(readAt(_, values)), b.generic.map(readAt(_, values)), !counted(a), !counted(b))
+       def against(a: Ranked, b: Ranked) =
+         !counted(a) && !counted(b) && ownParams(a.declared).nonEmpty && above(b, a)
+       if (byInstance(a, b)) !against(a, b) else byInstance(b, a) && against(b, a)
+@@ -449,7 +449,15 @@ class DeclarationChoice(rules: CallRules, traits: TraitTable, ties: ErrorLog)
+     // method's receiver among them, a declaration with static parameters on
+     // its declared domain, with no static argument inferred
+     // (overloading.tex, "Overloading Resolution"; P-45).
+-    private def above(a: Ranked, b: Ranked) = coercions.moreSpecificDeclared(a.declared, b.declared)
++    private def above(a: Ranked, b: Ranked) = coercions.moreSpecificDeclared(readAt(a.declared, values), readAt(b.declared, values))
++    // TRIAL takes: how many values the call hands over, a tuple's elements one by one
++    private val values = args match {
++      case List(Left(e)) => getType(e).map(normalize) match {
++        case Some(STupleType(_, es, None, Nil)) => es.size
++        case Some(SUnionType(_, STupleType(_, es, None, Nil) :: _)) => es.size
++        case _ => 1 }
++      case as => as.size }
++    private def at(c: AppCandidate) = AppCandidate(readAt(c.arrow, values), c.sargs, c.args, c.overloading, c.fnl)
+ 
+     private def paramTypes(c: Ranked) = zipWithDomain(c.candidate.args, c.candidate.arrow.getDomain).map(_._2)
+     private def sameTypes(a: List[Type], b: List[Type]) =
+@@ -704,7 +712,7 @@ class DeclarationChoice(rules: CallRules, traits: TraitTable, ties: ErrorLog)
+               case Tried(Left(c), d, p) =>
+                 val r = new Ranked(c, d, p)
+                 counted(r) && onlyNumerals(r) &&
+-                heads.forall(h => coercions.moreSpecificDeclared(declared(r), declared(h)))
++                heads.forall(h => coercions.moreSpecificDeclared(readAt(declared(r), args.size), readAt(declared(h), args.size)))
+               case _ => false
+             }
+             if (below.isEmpty ||
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala
+index 5c1b4eac27..126b651ceb 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala
+@@ -1204,8 +1204,9 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
+         if (grouped(other._1).isEmpty) signatures
+         else declarationsAt(signatures, arityOf(other._1), isMethod).map(atOne)
+       if (!isMethod || first._2.isDefined || second._2.isDefined) (first, second, signatures, false)
+-      else if (takesOneTuple(first)) (first, atOne(second), thirdsFor(second), loneAny(first))
+-      else if (takesOneTuple(second)) (atOne(first), second, thirdsFor(first), loneAny(second))
++      // TRIAL takes: the Return Type Rule reads the pair as it is read here
++      else if (takesOneTuple(first)) (first, atOne(second), thirdsFor(second), true)
++      else if (takesOneTuple(second)) (atOne(first), second, thirdsFor(first), true)
+       else (first, second, signatures, false)
+     }
+ 
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala
+index 9cedb44203..bb83070f0c 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala
+@@ -162,13 +162,48 @@ trait Functionals { self: STypeChecker with Common =>
+    */
+   def checkApplicable(preCandidate: PreAppCandidate,
+                       context: Option[Type],
+-                      args: List[Either[Expr, FnExpr]],
++                      args0: List[Either[Expr, FnExpr]],
+                       mOpName: Option[Op],
+                       coerce: Boolean = false,
+                       promote: Option[List[StaticArg]] = None)
+                      (implicit errorFactory: ApplicationErrorFactory)
+                       : Either[AppCandidate, OverloadingError] = {
++    // TRIAL takes: the expansion at the call's number of values first, and then the one
++    // whose single parameter takes all of them as one tuple
++    def read(pc: PreAppCandidate, as: List[Either[Expr, FnExpr]]) = checkApplicableRead(pc, context, as, mOpName, coerce, promote)
++    read(preCandidate, args0) match {
++      case first@Right(_) => preCandidate.arrow match {
++        case SArrowType(i, STupleType(_, es, Some(v), _), r, e, io, m) if es.size < 2 && args0.nonEmpty && args0.forall(_.isLeft) &&
++             (args0.size > 1 || getType(args0.head.left.get).exists(_.isInstanceOf[TupleType])) =>
++          val whole = if (args0.size == 1) args0 else
++            List(Left(STupleExpr(SExprInfo(NU.spanTwo(args0.head.left.get, args0.last.left.get), false, Some(getArgType(args0))),
++                                 args0.map(_.left.get), None, Nil, true)))
++          read(PreAppCandidate(SArrowType(i, es.headOption.getOrElse(v), r, e, io, m), preCandidate.overloading, preCandidate.fnl), whole) match {
++            case l@Left(_) => l
++            case _ => first }
++        case _ => first }
++      case l => l }
++  }
++
++  private def checkApplicableRead(preCandidate: PreAppCandidate,
++                      context: Option[Type],
++                      args0: List[Either[Expr, FnExpr]],
++                      mOpName: Option[Op],
++                      coerce: Boolean,
++                      promote: Option[List[StaticArg]])
++                     (implicit errorFactory: ApplicationErrorFactory)
++                      : Either[AppCandidate, OverloadingError] = {
+     val arrow = preCandidate.arrow
++    // TRIAL takes: how the declaration reads that many values
++    def whole = List(Left(STupleExpr(SExprInfo(NU.spanTwo(args0.head.fold(e => e, e => e), args0.last.fold(e => e, e => e)), false, Some(getArgType(args0))),
++                                     args0.map(_.left.get), None, Nil, true)))
++    val args: List[Either[Expr, FnExpr]] =
++      if (args0.size < 2) args0
++      else arrow.getDomain match {
++        case STupleType(_, es, None, Nil) => if (es.size == args0.size) args0 else return Right(errorFactory.makeNotApplicableError(arrow, args0))
++        case STupleType(_, es, Some(_), _) => if (es.size <= args0.size) args0 else return Right(errorFactory.makeNotApplicableError(arrow, args0))
++        case _ => if (args0.forall(_.isLeft)) whole else args0
++      }
+ 
+     // Make sure all uncheckable args correspond to arrow type params.
+     zipWithDomain(args, arrow.getDomain).foreach {
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/staticenv/KindEnv.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/staticenv/KindEnv.scala
+index be7f929353..2457b809e7 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/staticenv/KindEnv.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/staticenv/KindEnv.scala
+@@ -200,7 +200,8 @@ object KindEnv extends StaticEnvCompanion[StaticParam] {
+         if (acc.exists(_.getText == n.getText)) acc else acc :+ n)
+       names.flatMap(n => scope.lookup(n) match {
+         case Some(KindBinding(bn, sp, isWhere)) if sp.getKind.isInstanceOf[KindType] =>
+-          val extra = byName.filter(_._1.getText == n.getText).flatMap(_._2)
++          val extra = byName.filter(_._1.getText == n.getText).flatMap(_._2).
++            filterNot { case SVarType(_, id, _) => id.getText == n.getText ; case _ => false } // TRIAL takes
+           val supers = toListFromImmutable(sp.getExtendsClause) ++ extra
+           List(KindBinding(bn, NF.makeStaticParam(sp, sp.getName.asInstanceOf[Id], toJavaList(supers)), isWhere))
+         case _ => Nil
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/types/TypeAnalyzer.scala b/ProjectFortress/src/com/sun/fortress/scala_src/types/TypeAnalyzer.scala
+index 569cc209a2..9b0da2086c 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/types/TypeAnalyzer.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/types/TypeAnalyzer.scala
+@@ -207,6 +207,8 @@ class TypeAnalyzer(val traits: TraitTable, scope: KindEnv) extends BoundedLattic
+         // || sid.asInstanceOf[Id].getText == tid.asInstanceOf[Id].getText
+         ) => True
+             
++    // TRIAL takes: one value of a type parameter's type at a varargs parameter
++    case (s: VarType, t@STupleType(_, _, Some(_), _)) => pSub(s, disjunctFromTuple(t, 1))
+     case (s@SVarType(_, id, _), t) =>
+       val hEntry = (negate, true, s, t)
+       traits.readContext()
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala b/ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala
+index 3492ca2784..df7f233270 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala
+@@ -246,6 +246,7 @@ object STypesUtil {
+         case d: DeclaredFunction => toOption(d.ast.getHeader.getWhereClause)
+         case d: DeclaredMethod => toOption(d.ast.getHeader.getWhereClause)
+         case d: FunctionalMethod => toOption(d.ast.getHeader.getWhereClause)
++        case d: Coercion => toOption(d.ast.getHeader.getWhereClause)
+         case _ => None
+       }
+       // The where clause's own type, nat and int variables are static
+@@ -266,7 +267,7 @@ object STypesUtil {
+         case _ => Nil
+       }
+       val sparamsJava = declWhere match {
+-        case Some(SWhereClause(_, _, cs)) if cs.exists(_.isInstanceOf[WhereExtends]) =>
++        case Some(SWhereClause(_, _, cs)) if whereVars.nonEmpty || cs.exists(_.isInstanceOf[WhereExtends]) =>
+           toJavaList((declared ++ whereVars).map(sp => {
+             val extra = cs.collect { case SWhereExtends(_, n, supers) if n.getText == sp.getName.getText => supers }.flatten
+             if (extra.isEmpty) sp
+@@ -1196,6 +1197,12 @@ object STypesUtil {
+       case _ => false
+     })
+ 
++  /** TRIAL takes: the arrow read at n values, its varargs entry replaced by as many entries as they leave. */
++  def readAt(a: ArrowType, n: Int): ArrowType = (a, a.getDomain) match {
++    case (SArrowType(i, _, r, e, io, m), t@STupleType(_, es, Some(_), _)) if n >= es.size =>
++      SArrowType(i, com.sun.fortress.scala_src.types.TypeAnalyzerUtil.disjunctFromTuple(t, n), r, e, io, m)
++    case _ => a }
++
+   /** Get the nth constituent type of the given type. */
+   def getTypeAt(typ: Type, index: Int): Option[Type] = {
+     if (index < 0) return None

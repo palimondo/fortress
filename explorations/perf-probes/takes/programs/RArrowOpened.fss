@@ -1,0 +1,11 @@
+component RArrowOpened
+export Executable
+trait NatParamT comprises { Nt[\n\] } where [\nat n\]
+end
+object Nt[\nat n\]() extends NatParamT
+end
+two[\nat n\](a: Nt[\n\], b: Nt[\n\]): ZZ32 = n
+apply2[\nat n\](f: ZZ32 -> Nt[\n\]): ZZ32 = two(f(1), f(2))
+g(i: ZZ32): NatParamT = if i = 1 then Nt[\3\]() else Nt[\4\]() end
+run(): () = println(apply2(g))
+end
