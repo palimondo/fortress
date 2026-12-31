@@ -1,0 +1,46 @@
+episode: >-
+  Held list, a rule of the curator's left lying on it while the skill was being
+  changed for something else: nothing made the coordinator look there, and "at
+  the next opportunity" named no moment; now it reads the list before each new
+  task for the skill writer and adds every point that waits
+when: 2026-11-07
+matter: >-
+  The held list takes what the curator says in chat and what still has to go
+  into a skill, so that it survives a compaction. The skill said that such a
+  point goes in "at the next opportunity".
+wrong: >-
+  Before 5:30 in the morning the curator gave a rule on what a climb batch
+  takes on: every well-defined piece of work that conflicts with nothing. It
+  went onto the held list. Half an hour later the skill writer got another task
+  and changed the same skill. The rule was not in it. The curator took it for
+  landed, found it among the coordinator's next steps two hours later, and
+  asked why it had not gone along.
+why: >-
+  The coordinator had handed the writer only the point that had just come up.
+  Nothing in the skill told it to read the list at that moment, and "the next
+  opportunity" did not say what one is.
+done: >-
+  A step at a fixed moment in place of a good intention. Before each task for
+  the skill writer that gets a cold read of its own, the coordinator reads the
+  held list and adds every point that names the skill writer. The one kind of
+  task left out is the mending of what a cold read has just found. Points from
+  a reading that the curator has not finished are left out, and so are points
+  for the worker skill while the workflow after a batch is changing it.
+
+  The curator had asked for this at each change of a skill that the curator
+  sets off. The coordinator proposed every task, as each is a chance and the
+  reading costs little, and the curator approved it that evening.
+worked: >-
+  The rule itself landed within a quarter of an hour of the question, together
+  with two others in one task and one cold read.
+from:
+  matter: 7e5d71b5-f64e.2
+  wrong: 045d5c53-cef0.1,2 539f2bff-164c.1,2 3a5a0b18-c2a2.1,2
+  why: 7e5d71b5-f64e.1,2
+  done: 3a5a0b18-c2a2.3 7e5d71b5-f64e.8,9 fc8ebcc9-fd98.3 51bb6d2f-51be.1
+  worked: 3a5a0b18-c2a2.4,5 fc8ebcc9-fd98.1
+commits: >-
+  eef4072a99 the rule on the held list, 9cb72aca5b the rule in the skill,
+  c612214922 the step before each task
+phases: 68
+kind: rules for the skills, the coordinator's notes

@@ -1,0 +1,63 @@
+episode: >-
+  Slow pushes to GitHub: each request waited 5 to 6 seconds behind the
+  container's proxy, and three pushes in a row made minutes of it; one `git
+  push --atomic` for all three refs took the wait away, while pushing in the
+  background had only woken the coordinator for empty turns
+when: 2026-11-03 to 2026-11-05
+matter: >-
+  After each commit the coordinator pushed three refs with three commands one
+  after the other, in the same turn: `main` and two branches on GitHub that are
+  kept equal to it. While a push runs, the coordinator can't answer.
+wrong: >-
+  On the evening of 3 November these chains took one to four minutes, where
+  they had taken 8 seconds that morning. The curator got no answers and saw a
+  command that did not end.
+why: >-
+  A worker measured it. Listing the remote took 1.4 seconds at one moment and
+  11 five minutes later, so the delay came and went. A request to GitHub's
+  address for git waited 5.7 seconds for the first byte, while the connection
+  to the proxy was instant and other addresses of GitHub answered in a quarter
+  of a second. So the wait lay behind the proxy, in its relay or at GitHub's
+  git servers. Which of the two could not be seen from inside.
+
+  One push makes about four such requests, and three pushes with a closing look
+  at the remote multiply them. The commit, the edits of files and the
+  permission check took next to nothing.
+
+  The loop around the pushes was also wrong. It was written to try again after
+  a failure, but it sent the output of each push through `tail`, and the shell
+  then sees only that `tail` went well. So a failed push would not have been
+  tried again, and would have passed for done.
+done: >-
+  1. One `git push` that names all three refs, so that one connection serves
+  them all. It has the option `--atomic` since 5 November, so that all three
+  move or none does, and it is not piped into anything, since a pipe hides a
+  refusal.
+
+  2. For a day the coordinator also ran the pushes in the background, so that
+  no turn waited for them. But the program wakes the session with a new turn
+  when a background command ends, and the coordinator answered each of these
+  turns with a dot. The curator took the dots for replies to reminders of
+  uncommitted work. The coordinator went back to pushing inside the turn that
+  commits.
+worked: >-
+  With one command a push took some 15 seconds the next day. The atomic form
+  went through at its first use on 5 November.
+open: >-
+  Where the wait came from. The worker had advised to report it to the platform
+  if it lasted, and nothing says that this was done.
+from:
+  matter: 7dead960-8e3b.3
+  wrong: b854791a-e1bf.4,5
+  why: 0fcb72c4-88e9.1
+  done: 0fcb72c4-88e9.2 0de89dd5-2e09.1 0199b33a-fe4b.3,4 7dead960-8e3b.1,2,5
+  worked: 0199b33a-fe4b.4 a0cfc154-e219.2
+  open: 0fcb72c4-88e9.1
+commits: >-
+  d7d81a2f1c one command, 8580e0100a atomic and without a pipe, 9990534051 its
+  first use
+workers: a3a095d461018cec9 the measurements
+phases: 65, 67
+kind: >-
+  a wait that nobody had measured, pushes to GitHub, a failure without a
+  message

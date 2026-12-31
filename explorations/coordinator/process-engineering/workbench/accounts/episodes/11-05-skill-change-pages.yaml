@@ -1,0 +1,97 @@
+episode: >-
+  Skill changes shown to the curator on a page: one-line reports in the chat of
+  what had landed were useless, so each of the two large skills got a page with
+  old and new words and the reason; six rules kept it readable, on what leaves
+  the page, whose comments are read, and that an unread item shows the skill's
+  text of today
+when: 2026-11-05 to 2026-11-08
+matter: >-
+  A change to a skill lands without waiting for the curator, who wants to be
+  able to look at it afterwards and have it reversed. So there has to be a
+  place that shows what was changed, and it has to stay short enough to be
+  read.
+wrong: >-
+  On 5 November the coordinator reported 17 landed changes in chat, each in one
+  line. The curator could not use them. The lines named talks that lay long
+  back, and not what the skill now says. Some of the texts had also changed
+  after the curator's approval, in answer to the cold read, which is the
+  reading of a new text by an agent that knows nothing of its making.
+
+  The page that took their place then failed in small ways, one after the
+  other, each found by the curator while reading.
+method: >-
+  The coordinator's skill and the worker skill each have a page, published on
+  claude.ai, with the links in the boot note. An item shows a passage's old and
+  new words as a diff and beside it the reason in plain words. The chat gets
+  one line and the link. After each landing of a change a worker brings the
+  page up to date. For the worker skill this is part of the workflow that
+  brings the record up to date after a batch, with the brief
+  `explorations/coordinator/tools/record-landing/page.md`. The page is only
+  there to be looked at and changes nothing in how a skill is changed.
+
+  What had to be added within three days:
+
+  1. The page keeps every change that the curator has not read, and not only
+  the last landing's. The cold read of the rule had found that otherwise an
+  unread one could drop out.
+
+  2. What was read leaves the page. At 19 items the curator could not tell new
+  from old. Now the word "read up to here" takes away that item and all before
+  it at the next update. An approved text is not shown again after its landing,
+  unless the landing changed its words.
+
+  3. A reason names the coordinator. The skill addresses the coordinator
+  directly, and reasons copied from it did so too, so the curator could not
+  know who was meant. They hold no numbers of a review's findings either.
+
+  4. Before each update the worker reads every comment on the page. A comment
+  that is not sent to Claude wakes nobody, and so an item with the curator's
+  "LGTM" had come back in the next version. A plain "LGTM" or "read" now counts
+  as the word that the item was read. Every other comment is quoted to the
+  coordinator.
+
+  5. The coordinator acts on a quoted comment before anything else in that
+  turn. On 7 November it had read the worker's report late.
+
+  6. An unread item always shows the text that the skill has now. On 8 November
+  the coordinator had let the worker keep two items as they had landed and add
+  the later corrections as new items, twelve places further down, so that the
+  open comments kept their place. So the curator read a wording that the skill
+  no longer had. Now a later correction goes into the item itself, with its own
+  reason, and a script compares each item with the skill.
+why: >-
+  In the first form the report was made from the coordinator's own list of what
+  it had done, and not from the skill. In the later faults the page was kept as
+  a log of events, one item for each landing, while its reader wants the
+  present state of each passage and what is new in it.
+worked: >-
+  The curator read the page and answered on single items, up to 19 of them in
+  one sitting. The rule on comments was itself cut from a long passage to three
+  sentences when the curator asked whether it had to be so long: what to do
+  stayed in the skill, and how the tool is used went into the brief of the
+  page's worker.
+open: >-
+  The rule that an unread item shows today's text stood only on the held list,
+  the notes that wait for a skill change.
+
+  The comments on a page cannot be deleted, so for the next round of drafts a
+  fresh page with a new link was agreed, and the old one goes then. A session
+  can watch ten pages. On 5 November that list was full of old ones, and a
+  comment of the curator's opened another session that knew nothing.
+from:
+  matter: cfbfec0b-0607.2 a83038d4-aa3c.1,2
+  wrong: fbf9b62a-cc65.2,3,4,5
+  method: >-
+    cfbfec0b-0607.2,3 3b027f7f-90ea.1 a83038d4-aa3c.1,2 ece87e29-bd26.2,3,5,6
+    45a94c5b-de7c.1,2 8ffcaab5-e067.2,3,4 e8e4e231-0483.3,6,8,9 1c2ca63d-97af.1
+    aa15c9d7-0040.1,3 037bceaf-bfba.1,2,4 95b280eb-93fc.3,4 4a485c2d-ca14.2,3
+    851ff306-1479.3 c2a6d912-7fd8.1 298b4d6e-282b.2,3,5 83c76f06-fc8f.1,2
+  why: fbf9b62a-cc65.2 298b4d6e-282b.2
+  worked: 8ffcaab5-e067.1 ddff3da8-ac0a.1 7deb0975-e241.1,2 57ae5632-c95f.1
+  open: 298b4d6e-282b.5 017b40e0-319c.4,5 69c10726-62ac.1 17559c92-5cce.1,2
+commits: >-
+  23f18f0246 the page for the coordinator's skill, e6bc2b83c4 the page for the
+  worker skill, 9449ed5aa4 only what is unread, e95fd785e5 edaa59577d the rule
+  on comments and its short form, 043f31752f the sixth rule on the held list
+phases: 65, 68
+kind: reports to the curator, rules for the skills

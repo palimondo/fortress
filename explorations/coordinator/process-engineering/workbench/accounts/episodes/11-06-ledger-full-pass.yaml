@@ -1,0 +1,140 @@
+episode: >-
+  Gap ledger, full pass over all 498 open rows in two hours, since many were
+  stale or wrong: a script gathered the evidence for each row, Opus agents
+  judged in chunks of twelve, several workflow runs went side by side, and a
+  guarded script landed them; by two samples the share of sound rows rose from
+  47 to 85 percent
+when: 2026-11-06 to 2026-11-07
+matter: >-
+  The gap ledger lists what Fortress does not yet do as it should, 903 rows,
+  498 of them open. A row that has gone stale sends a worker after a gap that
+  is closed, or gives a cause that no longer holds. A health check of 22
+  October had graded 43 open rows by six checks: does the claim reach neither
+  too far nor too short, does it say what is true now, does its evidence hold,
+  can a reader understand it, does it lie in the right place, and do its cells
+  agree with each other and with other rows. 47 percent passed all six. A
+  workflow for rewriting rows was built that day and run on 58 rows, and the
+  rest was put off.
+wrong: >-
+  Before the pass ran, two designs were paid for that nobody needed. The
+  curator had asked that an Opus and a Fable agent design it, each without
+  knowing the curator's ideas. The coordinator launched them before it had read
+  the README of the workflow that already existed. With the agent that merged
+  the designs, that cost 1.1M tokens. The curator noticed it.
+
+  The coordinator also guessed the cost at 2M to 4M tokens, from nothing. The
+  Fable designer took the 44K tokens a row that the run of October had
+  measured, which makes some 20M.
+
+  And it held that no more than two agents can run at once. That is the limit
+  of the Workflow tool for one run, and several runs can go side by side. The
+  curator remembered that this had been done in October. The skill had one
+  sentence on it, "Several such runs can go side by side", and not how.
+method: >-
+  1. Grouping. A script links the rows that probably overlap: they cite the
+  same place in the code, share a reproducer (a program that shows the gap) or
+  two rare names, or name each other. Linked rows go into one chunk of at most
+  twelve, so that whoever judges one has the other in view. 24 rows went into a
+  first small run, and the chunks of the other 474 were dealt to four runs.
+
+  2. Runs side by side. The workflow takes a list of chunks as its argument. So
+  each run is a launch of its own, with its share of the chunks, chunk names
+  that no other run has, and a folder of its own to write into. The arguments
+  of all runs stand in one file, `runs.json`, from which a stopped run is
+  resumed. Eight agents worked at once.
+
+  3. Evidence by script. For each row it writes a file: every cited line of
+  code with its text today and whether it still holds the quoted words, the
+  commits since, the tests, the rows and decisions named, and the output of the
+  reproducer where it can be run. In October the writers had spent most of
+  their calls on searching for this.
+
+  4. Judgement by Opus agents, one after the other for each chunk. A writer
+  gives each row one of keep, rewrite, close, duplicate, or measure. A cold
+  reader who knows Fortress but not the batches reads the new lines. A checker
+  holds them against the code. A judge takes or holds each row once, with no
+  second round. For rows that need a measurement one agent runs the programs at
+  the end.
+
+  5. Landing by script, one run at a time and one commit for each. A guard
+  holds every row that no longer reads as it did when the run read it, since a
+  batch can have changed it in between. The ledger's own checks run on a copy
+  first and then on `main`.
+
+  6. A last run for pairs of rows in different chunks that state one defect:
+  seven pairs.
+
+  7. An audit by an Opus agent that did not see the judges' reasons: 40 of the
+  changed rows, drawn at random and graded by the same six checks as in
+  October.
+
+  The workflow and its scripts lie in
+  `explorations/coordinator/tools/ledger-pass/`, with a README on planning,
+  launching, resuming and landing.
+not_taken: >-
+  Haiku for finding stale rows, as the curator had suggested. What is
+  mechanical in it a script does at no cost. And a cheap verdict could not have
+  taken rows off the list, since 9 of the 23 rows that needed work in October
+  had shown no outward sign.
+
+  A pilot of one and a half hours on 24 rows, whose old and new lines the
+  curator was to read before the rest ran. The curator wanted a check on some
+  three rows and then all runs at once, since what was left of the week's quota
+  would lapse at the reset two hours later. The coordinator read the lines of
+  the pilot's first chunk, 11 minutes after its start, and launched the other
+  four runs. It still meant to give the curator the new lines to read, and the
+  curator refused to read any of them. The audit after the landing took the
+  place of that reading.
+worked: >-
+  The pass changed 372 rows for some 15M tokens, about 30K a row, in two hours.
+  The limit of the week stopped the runs in the middle. They were resumed with
+  all finished chunks kept. The guard held no row.
+
+  Of the 40 rows of the audit 34 passed all six checks, 85 percent. The audit
+  says itself that the two samples were not drawn in the same way, and that the
+  difference is too large for this to explain it. In 241 of the 372 rows only
+  the notes were changed: stale places in the code, and stories of old repairs.
+  In the other 131 it was more, most often the claim, in 86 rows, or the
+  program that shows the gap, in 39. 14 rows got another status, and nine of
+  them were closed by it: five as repaired, two as duplicates, and two as
+  retired, since the gap had never been there and a probe had only called a
+  method the wrong way.
+open: >-
+  What the pass does not see is whether rows agree with each other. One
+  rewritten row pointed to the obstacle that a second row describes, while the
+  same run marked that second row as solved. The audit also found that the
+  notes had grown towards their limit of 700 characters: 219 rows were near it,
+  171 before. On such a row a later correction does not fit as a note any more.
+
+  Far more rows were changed than expected, 19 of the pilot's 24 where the
+  design had expected a third. The curator asked whether this was worth it,
+  together with the full cost. That review was launched again on 7 November and
+  was not there at the end of these days.
+from:
+  matter: 965b58c8-9bf1.1 29d44953-73ad.1
+  wrong: >-
+    b4032ad3-1a26.6,7 72bc3bea-e9f8.1 29d44953-73ad.2 b74c3464-b83e.2
+    a8dfed15-befb.1,2 7766b138-ddbd.5 c3af1fb6-0bab.1,2,4 71548aa1-4710.1,2
+  method: >-
+    b4032ad3-1a26.4,5 7766b138-ddbd.2,7,8 71548aa1-4710.3,4 6772597b-f86e.2,3
+    35d6d34e-e1e5.3,5
+  not_taken: >-
+    b4032ad3-1a26.3 7766b138-ddbd.4 f23cabbb-b583.1,2 094f9cdd-6c28.1,2
+    8a114d6e-6202.1,2 7c7120a3-9bd2.2 6772597b-f86e.1
+  worked: 35d6d34e-e1e5.1,2 8a114d6e-6202.1 07f01e8c-6f00.1 965b58c8-9bf1.1,2
+  open: 75f7218b-73ce.4,5 886f63d1-e39c.1,2 a0a52f97-9242.9
+commits: >-
+  d070554b56 cda4fcdff1 how to run several workflows side by side in the skill,
+  a826817b78 the design and the tool, 36045ec726 4bc7ecb339 4af0c03c60
+  55e38733f2 b13ca2a5fe a2a388df4b the landings, e0c04fb230 the audit
+workers: >-
+  ab7252984f37eb4d6 a1518f24f2e159e87 the two designs, aba95c800148797bb the
+  merged design and the tool, af876b16f2261077d how October's runs were done,
+  a01b479c38051e06c the audit
+docs: >-
+  coordinator/process-engineering/ledger-pass-design-2026-11-06.md,
+  coordinator/tools/ledger-pass/README.md,
+  coordinator/ledger-pass/audit-2026-11-06.md,
+  coordinator/ledger-health-2026-10-22/REPORT.md
+phases: 68
+kind: state of the record, work in parallel runs

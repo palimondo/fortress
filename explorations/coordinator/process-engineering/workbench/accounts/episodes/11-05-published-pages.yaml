@@ -1,0 +1,58 @@
+episode: >-
+  Published pages (artifacts) on claude.ai, over sixty and nobody knew which
+  were still in use: the coordinator offered to delete 59 of them by their
+  kind; the curator wanted each looked at first, since some belong in the
+  permanent record, and a page exists nowhere else once its source in the
+  scratch folder is lost
+when: 2026-11-05 to 2026-11-06
+matter: >-
+  Reports, reviews and plans that the curator reads are published as pages on
+  claude.ai. Each is private to the curator's account. By November there were
+  64 or 65, of which the app on the phone showed 41, and nothing said which of
+  them were still in use.
+wrong: >-
+  The curator asked for a small, stable set of pages that are kept current and
+  linked. The coordinator answered with a list of five to keep and the offer to
+  delete the other 59, whose content, it said, lies in the repository. Deleting
+  cannot be undone. The curator did not take that up: much work had gone into
+  the pages, some document decisions that will come up again, such as those on
+  the number types, and pages well made for human readers could become public.
+why: >-
+  The coordinator had judged the pages by their kind, as reviews, plans or
+  walks through a program, and had not looked at each one. It had also never
+  said where a page lives. A page is an HTML file that is uploaded from the
+  session's scratch folder. The repository holds the Markdown note that most
+  pages were written from, but not the page. The scratch folder is lost with
+  the container, and the sources from before 8 October were gone already. What
+  is left then is the page itself, which can be read back from claude.ai.
+  GitHub shows an HTML file as its source text, so a page that is to be public
+  goes under `docs/`, which GitHub Pages serves.
+done: >-
+  A worker sorted the pages, each with its date, what it is, the note in the
+  repository that holds its content, whether that is current or overtaken, and
+  a proposal with its reason: 6 to keep, 13 to publish under `docs/`, 46 to
+  delete. It read a page itself where neither the session's log of its uploads
+  nor the notes named its source. It also marked which pages hold comments of
+  the curator's, since these are lost with the page.
+worked: >-
+  The look at each page came out otherwise than the first list. 13 pages were
+  found worth a place in the permanent record, and the coordinator had put none
+  of them on its list of five to keep. Among them are explanations written for
+  outside readers, and the plans for the number types.
+open: >-
+  The curator's own look at the sorted list, put off to a later day. Until then
+  no page is deleted. On 6 November 68 pages were published. That the app shows
+  fewer was not explained with certainty. Where the source of a page is to be
+  kept was not decided.
+from:
+  matter: 26770161-b60a.7 61642403-7b4b.4 2d470de6-837f.1
+  wrong: 26770161-b60a.8 61642403-7b4b.5,7 2d470de6-837f.2,3
+  why: 61642403-7b4b.5 2d470de6-837f.4,5 fca18235-7bb9.13,14
+  done: 2d470de6-837f.7,8 fca18235-7bb9.15 700a2bae-ca7f.2
+  worked: 700a2bae-ca7f.2 61642403-7b4b.5
+  open: 2d470de6-837f.2 fca18235-7bb9.17 f5432857-eb54.1,2,3,4
+commits: ae376fd7da the sorted list
+workers: add0694e18d527255 the sort
+docs: coordinator/pages-inventory-2026-11-05.md
+phases: 68
+kind: pages for the curator, what is kept

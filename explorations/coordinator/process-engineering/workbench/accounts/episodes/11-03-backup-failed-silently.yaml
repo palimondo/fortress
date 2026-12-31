@@ -1,0 +1,58 @@
+episode: >-
+  Transcript backup, failed for 18 hours in November without a message: its
+  folder was lost in a restart of the machine, the hook that calls it ignores a
+  failure, and a full boot did not notice; since then each boot compares the
+  time of the last snapshot with the machine's last start
+when: 2026-11-03 to 2026-11-05
+matter: >-
+  The transcripts of all sessions are copied to a branch on GitHub by a hook
+  that runs at the end of each turn of the coordinator. The studies of the past
+  read from that copy, and it is what is left when the container is lost.
+wrong: >-
+  The machine restarted at 01:42 UTC on 3 November. The folder from which the
+  backup works, a second checkout of the repository, was gone after it. The
+  hook went on calling the script in that folder at the end of each turn and
+  failed each time, and nobody saw a message. The coordinator's full boot four
+  hours later did not notice. It came to light only by chance: in the evening
+  the curator asked why pushes took so long, and whether the backup was
+  affected too, and the worker who measured the pushes looked.
+why: >-
+  The hook starts the script and does not look at what comes of it, and the
+  script lay in the very folder that was missing. The boot had no step that
+  asks whether the backup works. Why the restart took this folder, when the
+  project's other checkouts were still there, was not found out.
+done: >-
+  1. A worker re-armed the backup as the skill for the container describes it:
+  fetch the branch, create the folder again, run the script once by hand. The
+  first pass took seven minutes and copied 18 hours, 3.4 GB. The transcripts
+  had stayed on the disk, so nothing was lost.
+
+  2. The time of the failure was corrected. The coordinator had first told the
+  curator that the backup was broken since the restart of 17:40, because the
+  machine had last started then. The last snapshot was of 00:33, and so pointed
+  to the restart before.
+
+  3. A step for each boot and after each restart, in the coordinator's skill
+  since 5 November: read the last line of the backup's log and the time of the
+  last snapshot (`git log -1` in the backup's folder), compare it with the time
+  at which the machine last started (`uptime -s`), and re-arm the backup before
+  any other work if the snapshot is older. The check looks at the result and
+  not at whether the hook is set up, since the hook had been set up all the
+  time.
+worked: >-
+  On 5 November the coordinator made this comparison after two more restarts of
+  the machine, and both times the snapshot was newer than the start.
+open: The hook itself still gives no sign when it fails.
+from:
+  matter: b7140e0f-2881.1,2 7f58cfb9-9942.2
+  wrong: b854791a-e1bf.8 0fcb72c4-88e9.3 64b2b8fd-7de5.1
+  why: 0fcb72c4-88e9.3
+  done: b38f3b1b-9732.1 64b2b8fd-7de5.1,2,3
+  worked: fca18235-7bb9.18
+  open: 64b2b8fd-7de5.3
+commits: >-
+  20944c083f the backup re-armed, 7aefb06acc the step in the skill, 2898421c0c
+  the boot note after the second restart of 5 November
+workers: a3a095d461018cec9 found it and re-armed it
+phases: 65, 67
+kind: a failure without a message, what a boot checks, the container

@@ -1,0 +1,48 @@
+episode: >-
+  Branch deletion on GitHub, which a session in the cloud container is refused:
+  the coordinator asked the curator for one again although this was known,
+  since the fact stood only in its notes; written into two skills it was false
+  for a session on the curator's machine, and it now stands once, in the skill
+  `cloud-container`
+when: 2026-11-03 to 2026-11-07
+matter: >-
+  From the project's cloud container a session cannot delete a branch on
+  GitHub: the permission check refuses it. The curator deletes such branches
+  when it suits. On the curator's own machine a session can.
+wrong: >-
+  On 3 November the coordinator tried it, was refused, and reported this. The
+  curator said that it was known. The coordinator promised not to try again. On
+  6 November it named another leftover branch in its morning report and asked
+  the curator to delete it. The curator ordered that neither the attempt nor
+  the reminder come again, and that this be a standing order in the skill.
+why: >-
+  The coordinator searched the skills and their history: the fact stood in none
+  of them. It was on the held list, the notes that wait for a skill change, and
+  it said only not to try. The boot note, which the coordinator reads after
+  each compaction, held a line of its own of 5 November, to ask the curator for
+  the deletion. So the note brought back what the promise had ruled out.
+first_try: >-
+  The order went into the coordinator's skill and into the worker skill, as a
+  fact about any session: that it cannot delete branches. The curator saw on
+  the page of skill changes that this is false for a session on a machine of
+  the curator's, which loads the same two skills and does delete branches at
+  times.
+done: >-
+  A fact goes into the skill that is loaded where the fact holds, and nowhere
+  else. That a session in a cloud container cannot delete a branch, does not
+  try another tool, and asks nobody to do it, stands in the skill
+  `cloud-container`, under the rules for every agent. The two other skills have
+  a short pointer to it, and nothing that would be false elsewhere. The curator
+  also had "this cloud container" turned into "a cloud container", since a
+  skill does not know where it is being read.
+from:
+  matter: aa4a6f1a-ebc3.2,3 02366cc0-797d.1
+  wrong: 947b6505-82be.15 dbd2fa15-544b.5 27e0d145-87ba.8 aa4a6f1a-ebc3.1,4,5
+  why: 828a09e8-d9f0.1,2
+  first_try: 6412cf45-087c.1 f1841018-f6a6.1 02366cc0-797d.1
+  done: 633bb680-b01a.1 5ec384e4-3763.1 b0d03f0c-ac00.1 d87e7978-6011.4,5
+commits: >-
+  68efa8f06b the order in the coordinator's skill, 1090f1ecf7 85ca6c2721 the
+  fact in the container's skill and the pointers
+phases: 65, 68
+kind: rules for the skills, where a fact stands

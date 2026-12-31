@@ -1,0 +1,54 @@
+episode: >-
+  Held push of climb batch 27: the batch script kept eight finished rungs back
+  for two hours, although the fault that held them had been repaired and the
+  gate was green, since it read what the review inside the batch had found and
+  not what the repair had done
+when: 2026-11-07
+matter: >-
+  At the end of a climb batch a reviewer, started by the batch's script, reads
+  the merged changes. If it finds that something goes against a decision of the
+  curator's, the script does not push, and only the curator can release the
+  push. A second review comes after the batch: the coordinator sends one worker
+  to go over all that landed.
+wrong: >-
+  The new code of rung N made one of the original team's demo programs fail,
+  against the decision that all of them keep running. A repair mended the
+  interpreter, all 52 demos ran again, and the gate after it was green. The
+  push was held nevertheless. The coordinator asked the curator at 12:01
+  whether to lift the hold, waited for the review after the batch, asked again
+  at 13:15, and pushed at about 14:00 on the curator's word. The update of the
+  record and the planning of the next batch waited too.
+why: >-
+  The script asked only whether the review had returned a point that holds the
+  push. It never asked whether the repair had settled it. The coordinator's
+  skill said the right thing already: after the one round of repair, a review
+  that still objects does not hold a batch whose gate is green. The script had
+  not been built to it, and the coordinator followed the script. The curator
+  called this a lawyer's reading: what is repaired should land.
+done: >-
+  1. In the script each finding that would hold the push now says whether what
+  it is about could still be undone after the push. The repair gets these
+  findings and returns for each whether it is settled, with the command and its
+  output from the repaired tree. The script drops those that are settled with
+  evidence. A finding about a step that cannot be undone is never dropped.
+
+  2. For a hold that remains the curator chose a rule. The coordinator pushes
+  without asking again once the review after the batch, in its last line, names
+  no change that must not reach `main`. Only a step that cannot be undone, or a
+  change that still goes against the curator's word, waits for a go.
+test: >-
+  The script's own check was given four new cases for the hold, among them that
+  of this batch, and reported no fault.
+from:
+  matter: ab2d1285-0624.1
+  wrong: ab2d1285-0624.1,2 d5bd2251-3591.1 e641927d-8bc3.1
+  why: 7ccc4dd9-f7d2.1 e6fdf2cf-c15f.1,2
+  done: 1aa59dd5-9e41.1 fe9b7824-ac1c.1 8405e135-8831.1,2 51bb6d2f-51be.1
+  test: 1aa59dd5-9e41.1
+commits: 3ef9a5fc94 the script, c612214922 the rule in the skill
+workers: >-
+  a69f1f6bcea471a78 the change of the script, adc06fa10b8a967ea the review
+  after the batch
+docs: reviews/batch-27-review.md
+phases: 68
+kind: climb batch, waiting for the curator

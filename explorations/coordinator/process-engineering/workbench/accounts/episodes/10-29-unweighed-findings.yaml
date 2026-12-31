@@ -1,0 +1,121 @@
+episode: >-
+  Review findings that nobody weighed: a worker who is asked for faults returns
+  the trivial beside the grave, and the coordinator had them written into
+  POSITIONS or put them to the curator as decisions; by the rule that followed,
+  the coordinator sorts them itself, by what each needs, before anything is
+  done with them
+when: 2026-10-29 to 2026-11-02
+matter: >-
+  The coordinator has workers review texts of the record, above all POSITIONS,
+  which holds the curator's decisions. A worker who is asked to look for faults
+  returns all that it finds. Between such a report and the next step nobody had
+  weighed the findings, so the report became the plan.
+wrong: >-
+  It showed three times in five days.
+
+  A review of the project's foundations had brought 30 findings against 18
+  entries of POSITIONS. In the night to 29 October a workflow wrote 21 of them
+  into the text of the entries. The curator read the new entries in the morning
+  and said that this did what the letter of the task asked and helped no work.
+  Only then was each finding weighed: 11 change what a reader of the entry
+  decides or does, 16 are minor and 3 are nothing. Of the 21 that had been
+  written in, 15 were minor or nothing.
+
+  The same evening the coordinator asked the curator to decide on a sentence in
+  P-42, because the weighing of that morning had counted this finding among the
+  11. The answer changed nothing for the batch that was about to start, and
+  that batch would make the sentence false in any case.
+
+  On 2 November a worker held 55 decisions against a rule that the curator had
+  made that day, on which of two contradicting texts of the original team
+  counts. In the reason that P-156 gives, it found one clause that a landing
+  had made false. The coordinator put this to the curator as a choice between
+  keeping and replacing the decision, and added that the entry did not say why
+  it had been taken. The entry's history said it.
+why: >-
+  On 29 October the curator asked whether a rule was missing. The coordinator
+  found that the principles stood in its skill, and that they lose against a
+  concrete instruction when the context is full, or when a session that starts
+  after a compaction takes over a plan that is marked as already approved.
+
+  After the third case the coordinator found a gap as well. The skill said to
+  search the record before asking, and never to hold up work for a decision
+  already taken. It did not say what to do with a review's findings before they
+  reach the curator. The brief had made it worse: it had asked for each finding
+  "ask-ready", with options and a default, so a clause that was wrong came back
+  in the shape of a decision. And the coordinator had read the entry and not
+  its history.
+done: >-
+  1. For the questions that were still open from the reviews on 29 October, one
+  test took the place of their weight: does the next batch need the answer?
+  Three questions passed. The coordinator put them on a page first. The curator
+  wanted questions in the chat, so there they came, one in each message, with
+  options and a recommendation, and all three were answered within an hour or
+  so. The rest waited until the batch ran.
+
+  2. A rule in the coordinator's skill. The coordinator itself sorts the
+  findings by what each needs, before one of them reaches the curator or goes
+  into the next brief:
+
+  - It would change a decision of the curator's. Then it becomes a question to
+  the curator, and no other finding does.
+
+  - It shows that a reason which the record gives is no longer true. Then the
+  reason is cut, and that needs no approval.
+
+  - It corrects what a decision was based on or how it came about, and a reader
+  of the entry would do nothing else because of it. Then it goes into the
+  entry's history and not into its text.
+
+  - It confirms a decision. Then it is reported in one line.
+
+  3. Two rules go with it. The brief for a review asks the reviewer for the
+  same sort, and for options only on a finding that would change a decision of
+  the curator's. And an entry's history is read before anything is said about
+  its reasons.
+first_try: >-
+  The rule needed three drafts. The first asked the reviewer to say of each
+  finding whether it changes what a reader decides. The curator sent it back,
+  since the coordinator's own step of judgement was missing. The second said in
+  general words that the coordinator judges a worker's result before it becomes
+  the next step. To the curator this went against the heavy delegation of those
+  days, in which workers also summed up and weighed the reports for the
+  coordinator. The third is the one above. It says for each kind of finding
+  what is done with it.
+not_taken: >-
+  A rule that the coordinator doubts the curator's word and checks what was
+  meant, which the curator had thought of on 29 October. The coordinator
+  answered that its fault had been to follow a worker's report to the letter,
+  and not the curator's words.
+open: >-
+  The rule reached the skill in the evening of 2 November. No review had come
+  back since then, so nothing showed whether it holds when the context is full,
+  which had been the first cause.
+
+  The rule names four kinds of findings. Six of the 30 findings of October had
+  been none of these but facts that belonged in FACTS, and of such a finding it
+  says nothing.
+from:
+  matter: 4a6c8b40-932b.1,2 a589ee7a-2d55.3
+  wrong: >-
+    a6e727d9-1780.2,3 2b9bfafe-dab4.2,3 a0bc8862-82f5.6 9222252f-bb81.1,2,3
+    72561045-acdc.5,8 0d09b4ab-9c7a.2,3
+  why: a589ee7a-2d55.4,5 0d09b4ab-9c7a.1,2,3
+  done: >-
+    08f1565f-ff4b.6,7 207a4047-dd5d.5,8 3bde46ae-74f6.1,6 92014af1-6f9b.1
+    0d09b4ab-9c7a.1,2,3 7dc620bc-68da.1 fc6cd424-3072.4
+  first_try: f12a90d9-8b72.2 167fdff0-da1c.2,7 fc6cd424-3072.4
+  not_taken: 4a6c8b40-932b.6,11 a589ee7a-2d55.1,2,6
+  open: 2b9bfafe-dab4.2
+commits: 5114bfeceb the three rules, 4ee3eb38cc the clause cut from P-156
+workers: >-
+  a0dd262a3f4348a8c sorted the 30 findings, aa368222bc3907a36 the review of 2
+  November, a0b59a7ab40acda8c the third draft
+docs: >-
+  coordinator/process-engineering/skill-rules-regrounded-2026-11-01.md,
+  coordinator/process-engineering/skill-drafts-2026-11-02.md,
+  reviews/walk-leaning-decisions.md
+phases: 61, 62
+kind: >-
+  review findings, judgement between a report and the next step, questions to
+  the curator

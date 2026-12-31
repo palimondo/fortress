@@ -1,0 +1,87 @@
+episode: >-
+  Prompt cache of an agent, lost by a wait of 270 seconds although it lives for
+  five minutes: its clock starts with the request, so the model's thinking
+  before the wait counts too; the longest wait allowed (`wait_for`) went to 240
+  seconds, and an hour-long cache was not worth its price
+when: 2026-11-03 to 2026-11-05
+matter: >-
+  An agent's prompt cache lives for five minutes. If the next request comes
+  later, the agent's whole context is written again at full price. An agent
+  that waits for a build or a suite therefore waits in pieces, each shorter
+  than the cache's life. The worker skill had set the longest piece at 270
+  seconds.
+wrong: >-
+  Climb batch 25 lost the cache three times, 1.07M of the 6.03M tokens that it
+  wrote. Batches 20 to 24 had lost none. One loss, 361K, was rung U's, after a
+  wait of 270 seconds as the skill allows. The other two, 708K together, were
+  those of the agent that merges the rungs. It had waited twice for ten minutes
+  in the foreground for the demos, against the skill's rule.
+why: >-
+  The batch's review had measured 284 seconds between rung U's two calls, and
+  could not say why this gap lost the cache while others of 282 to 319 seconds
+  had kept it. The coordinator lowered the limit from the review alone, without
+  the cause. When the curator asked whether the thinking had taken the missing
+  seconds, a scout read the times in the agent's transcript. The request that
+  led to the wait began at 23:39:28. The model thought for some 45 seconds, and
+  the call of the wait stands at 23:40:15. The wait took 271 seconds, and the
+  next request went out 11 seconds after it, at 23:44:57. So 329 seconds lay
+  between the two requests. The cache's clock starts when a request is served,
+  so all that the model writes before the call of the wait counts. The review's
+  number began at the end of the thinking and so hid the cause.
+done: >-
+  The longest wait is 240 seconds, in the worker skill and in the
+  coordinator's. The worker skill's own shell function for it, `wait_for`,
+  stops by itself after that time and is called again. The brief of the agent
+  that merges the rungs now tells it to wait with this function, as the brief
+  of the gate does. The review got the measured times as a correction.
+not_taken: >-
+  With 240 seconds in the place of the 271 the same case would have come to
+  some 299 seconds, a second under the cache's life. So the curator asked
+  whether a lower number is the solution at all. Three other ways were weighed:
+
+  - A limit of 120 seconds. It stands about three minutes of thinking, and
+  doubles the calls of each long wait.
+
+  - A wait function that notes the time of each call and shortens the next
+  wait, so that the whole stays under 285 seconds. It would have cost some 150K
+  tokens once. The curator feared that it confuses the workers.
+
+  - An hour-long cache for all agents, by the setting `subagentPromptCacheTtl`.
+  Each write to the cache then costs 60 percent more, and nearly all that a
+  batch pays for are such writes. For a batch like 25 that is as much as 3.6M
+  tokens more, to save at most 1.07M. Whether the weekly limit counts the
+  higher price was not known.
+
+  The curator kept the 240 seconds, so as not to complicate things.
+worked: >-
+  Reading the exact times of one case, from the start of the request, settled
+  in a few minutes what the review had left open and what the coordinator had
+  decided without. The coordinator also took back a sentence of its own answer:
+  that in an earlier wait, which had kept the cache, the thinking had been
+  short. Nobody had measured that.
+open: >-
+  A thought of more than about 50 seconds before a full wait still loses the
+  cache. The larger loss, the two waits of ten minutes, had nothing to do with
+  the limit, since the agent that merges the rungs did not follow it. By the
+  review, it had read eleven parts of the skill and not the one on waiting, and
+  its brief named no way to wait for the demos, where the brief of the gate
+  does.
+from:
+  matter: c39b737a-7e0f.1 176de79f-dbbc.1
+  wrong: 5e345e37-c01c.1 3b947bfc-cc2c.2
+  why: 5e345e37-c01c.2 c39b737a-7e0f.2 99023364-ffae.1,2 511e3b33-b884.1
+  done: 71046aca-fc76.14,16 557d550e-edc9.2 b4acb3a1-00f5.1
+  not_taken: >-
+    99023364-ffae.3 56fbf4e6-412d.1,2 176de79f-dbbc.2,3,4,5 a08e63b3-4101.1,5
+    3b947bfc-cc2c.1,2,3 b4acb3a1-00f5.1,2
+  worked: 557d550e-edc9.1
+  open: 176de79f-dbbc.3
+commits: >-
+  59cc138815 3e3a5aef69 the limit in the two skills, 888712bb61 the brief of
+  the merging agent, ae53e3fb34 the correction in the review
+workers: >-
+  a5d0de64cab4c44f5 the times in the transcript, a93458b264e75472d the check on
+  the hour-long cache
+docs: reviews/batch-25-review.md
+phases: 65, 68
+kind: tokens of agents, waiting

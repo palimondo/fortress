@@ -1,0 +1,63 @@
+episode: >-
+  Container lost in the evening of 7 November, and with it six hours of a
+  planner's work: it had left its commit for the end, and the transcript backup
+  saves only when a turn of the coordinator's ends; the next planner committed
+  each finished piece, the coordinator's pushes carried the commits, and
+  check-ins gave the backup its turns
+when: 2026-11-07 to 2026-11-08
+matter: >-
+  The cloud platform can take a container away with everything on its disk.
+  What survives is what was pushed, and what the transcript backup has saved to
+  its own branch.
+wrong: >-
+  At 23:09 on 7 November the session came up in a new container. Everything
+  pushed was there. The worker who had been planning climb batch 28 since the
+  afternoon had committed nothing, so all of its work was gone. The scratch
+  folder was gone too, with the sources of the published pages, the tasks for
+  the skill writer and the evidence of a test.
+why: >-
+  The planner's brief said to commit its record and its notes, and not to push.
+  The planner had left the commit for the end. The curator asked whether its
+  work could be won back from the transcripts. It could not: the backup takes a
+  snapshot when a turn of the coordinator's ends, and between 16:55 and the
+  loss there had been none, since the coordinator was waiting for the planner.
+  So the last snapshot held only the planner's first minutes, in which it had
+  read. The longer a single worker runs undisturbed, the older the backup of
+  its work is.
+done: >-
+  The container was rebuilt in twelve minutes: `main`, the Java version, the
+  build, the backup. The planner was sent off again, now with the order to
+  commit each finished piece on `main`, "so that a lost container loses
+  little". It was still told not to push, since the coordinator pushes. A
+  check-in every 45 minutes gives the coordinator a turn, and with that the
+  backup a snapshot. The sources of pages are rebuilt from the published pages,
+  before their next change.
+
+  The backup's first snapshot in the new container wrote the short transcript
+  of the new session over the long one of before. The coordinator saw it and
+  kept the full one on the backup's branch under a name of its own.
+worked: >-
+  The second planner made its first commit 43 minutes after its launch, and
+  three more within the next ten. The coordinator pushed `main` for a change of
+  its own a minute after the fourth, and that push carried all four.
+open: >-
+  Until the coordinator's next push, a commit of a worker that does not push is
+  only on the disk and goes with the container. No rule said how soon the
+  coordinator has to push it.
+
+  That the first snapshot after a rebuild overwrites the full transcript was
+  not mended in the script in these days, as far as is seen.
+from:
+  matter: 28aa3330-9f8e.1
+  wrong: 28aa3330-9f8e.1 e5d12e1c-821d.3
+  why: 55dd6a4e-58cb.1 22d439ef-93c8.1,2
+  done: e5d12e1c-821d.1,2,3,4 22d439ef-93c8.3
+  worked: 272794cc-266c.1
+  open: e5d12e1c-821d.2,4
+commits: >-
+  c0caaf4866 the note after the rebuild, 6c47645fde 6c604e7f98 71a89e8030
+  11a579a104 the second planner's first commits, bcd93660c9 the coordinator's
+  commit whose push carried them
+workers: a0c30bfdb2bd407e5 the first planner, a6b6b03e83a937748 the second
+phases: 63, 68
+kind: loss of work, transcript backup

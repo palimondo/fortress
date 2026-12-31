@@ -1,0 +1,69 @@
+episode: >-
+  Main tree, the checkout in which the coordinator works, during a climb batch:
+  the rule that nobody edits a tracked file there held up skill changes for
+  hours without need, since only the gather, the stage that merges the rungs,
+  and the stages after it use that tree; a cold read's 18 points made a tangle
+  of the loosened rule, and the simple form won
+when: 2026-11-07
+matter: >-
+  While a climb batch runs, its workers build in trees of their own, and the
+  coordinator goes on in the main one. The skill forbade any edit of a tracked
+  file there until the batch had landed. So a rule that the curator gave during
+  a run could not reach the skill for hours.
+wrong: >-
+  The coordinator told the curator that a new rule has to wait for the end of
+  batch 27, because the skill writer edits in the main tree. The curator
+  remembered that skills had been edited during earlier runs without harm, and
+  asked whether only the merging stage, the gather, is sensitive.
+why: >-
+  The coordinator read the batch's script for it. The rungs, their skeptics and
+  their judges never read the main tree. The gather is the first stage that
+  works there. It needs a tree without uncommitted changes, whose history still
+  holds the commit from which the batch started, and so new commits do it no
+  harm. No stage writes the skills or the coordinator's notes. The old wording
+  held for the whole run what is needed only for its last part.
+first_try: >-
+  The loosened rule went through a cold read, which is the reading of a new
+  text by an agent that knows nothing of its making. It had 18 points. One was
+  a real gap: if the skill writer is still editing when the gather starts, the
+  gather finds uncommitted changes and stops, and after a resume it takes them
+  for its own. To close it, the coordinator had the time for edits end when the
+  last rung's worker starts, well before the gather. With that came a clause
+  for the skill writer, a file in the scratch folder for points that come up
+  later, a sentence for commits that must not be pushed, and one on naming them
+  at the landing.
+
+  The curator could not follow the reason for the earlier end, and said that
+  this had never been a problem and that the rule should be as simple as
+  before. The coordinator had still offered three finer ways to divide the
+  time.
+done: >-
+  The rule is two sentences and their reason. Until the gather starts, commit
+  in the main tree as usual, by named paths, and push at once. From the
+  gather's start until the batch's push, change nothing there. The four
+  additions were taken out, without another cold read, since this only went
+  back to the simple form at the curator's request.
+worked: >-
+  The skill writer's three commits of that morning, the notes and the held list
+  went into the main tree while the rungs ran.
+open: >-
+  The gap that the cold read had found is still there, and was left knowingly.
+  A cold read lists what could happen. Nobody had asked of its point whether it
+  had ever happened, and whether it is worth what it adds to the rule. The
+  curator's answer to both was no.
+from:
+  matter: 7e5d71b5-f64e.2 539f2bff-164c.3
+  wrong: 539f2bff-164c.3 3a5a0b18-c2a2.6,7,8
+  why: 7e5d71b5-f64e.3,6
+  first_try: >-
+    56d2f4b5-1ecd.1 fc8ebcc9-fd98.1 7cf1b19c-ee45.2 95ee1f72-2805.1,2,3
+    bf983fad-814a.1,2,3,4,5,6
+  done: 0b9c5fee-c80b.1,2,3,6 817a74f2-cc3e.1,2
+  worked: 7e5d71b5-f64e.7 fc8ebcc9-fd98.4
+  open: 95ee1f72-2805.1,2,3 0b9c5fee-c80b.1
+commits: >-
+  9cb72aca5b the loosened rule, 8937a5af09 after the cold read, bd7efb95b0 the
+  simple form
+workers: a16a8f25d42ced429 the cold read
+phases: 68
+kind: rules for the skills, work beside a climb batch

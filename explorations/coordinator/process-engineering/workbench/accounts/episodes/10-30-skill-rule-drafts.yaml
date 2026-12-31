@@ -1,0 +1,120 @@
+episode: >-
+  Rules for the coordinator's skill, drafted from one-line notes on the held
+  list: the curator sent back nine of 22 drafts, five since they missed what
+  had been meant; they came right by going back to the curator's own words, by
+  a cold reader in the coordinator's role, and by a page with the reason beside
+  each change
+when: 2026-10-30 to 2026-11-03
+matter: >-
+  While the curator reads and talks, rules for the coordinator's work come up.
+  The coordinator keeps each as one line on the held list, a file for points
+  that wait, until a worker called the skill writer puts it into the
+  coordinator's skill. On 30 October 22 such rules were drafted on a branch,
+  and three proposals of the coordinator's. The curator read them on a
+  published page with the drafts beside the old text.
+wrong: >-
+  On 1 November the curator accepted ten of the rules and the three proposals
+  by not commenting on them, and commented on the other twelve. Three of these
+  were about the work on the record after a batch, and went into the design of
+  a workflow for it. Nine went back. Five of the nine drafts had missed what
+  the curator meant. The other four stood in the wrong place, were too narrow,
+  asked for what the coordinator did already, or might ask for what it cannot
+  do. Two examples:
+
+  - One rule was to say that a skill must not become a long series of do-this
+  and if-that. Its draft had cut the very sentence of the skill that forbade a
+  set of many small rules.
+
+  - One was to keep the coordinator's context from growing so much while the
+  curator comments on a page. Two of its four points told the coordinator to
+  change what only the comment tool decides, or what the skill already said.
+
+  The next version, in the morning of 2 November, had two new faults. It also
+  carried changes to the rules that had landed the night before: fixes that a
+  cold reader, a worker who sees the text for the first time, had proposed.
+  Several of these turned a rule around. "Load the part on delegating at every
+  boot, so that the work is not done by the coordinator itself" had become a
+  rule to load whatever the work needs. And the page gave the reasons for these
+  fixes only in a list at its end. The curator had commented on eleven of them
+  one by one before finding there why each had been made.
+why: >-
+  The skill writer had been given the lines of the held list as the curator's
+  words. Such a line holds what came out, in the coordinator's wording, and not
+  what the curator had been looking at when saying it. The cold reader had read
+  as a worker who is new to the repository, and no worker ever loads the
+  coordinator's skill.
+method: >-
+  1. For each rule that had been sent back, a worker went to the transcript,
+  found the curator's messages at the time that the held list gave, and found
+  what they had reacted to: the brief, the review, the turns of that morning.
+  It wrote down the words with their times, what was meant in one or two
+  sentences, the draft, the new text and its place, and a recommendation: a new
+  sentence, a change of a sentence that the skill has, or none at all.
+
+  2. It asked of each rule whether the coordinator can act on it, and whether
+  it does so already. For the comments on a page it had counted, call by call,
+  what was the coordinator's own choice. The rule keeps only that.
+
+  3. The rules became principles with their reason, which the reader applies,
+  and no longer steps. A principle with its reason also reaches the case that
+  it does not name.
+
+  4. On the page each change is one block: the new text with the changed words
+  marked, the old text folded away, and what the change alters and why. The
+  sources stand outside the block, since the curator has the blocks read aloud.
+
+  5. The cold reader's brief
+  (`explorations/coordinator/skill-cold-read-brief.md`) got one addition. It
+  reads as the coordinating session, and judges each passage by what it
+  protects that session against. It does not fault a principle for having no
+  procedure. It proposes no fix that adds a step, a threshold or a case, but a
+  shorter wording of the same principle, or none.
+
+  6. The cold read comes before the curator's reading. In the evening of 2
+  November the page still offered nine of the fixes that the first cold reader
+  had proposed, and nobody had read them in the coordinator's role. The curator
+  asked why they should be read for approval then.
+worked: >-
+  In the new role the cold reader went over the 13 texts that were still open,
+  those nine fixes and four rules drafted anew. It kept seven, changed six and
+  dropped none.
+
+  The rules went into the skill in three landings: 13 on 1 November, seven in
+  the morning of 2 November, and the rest that night, when the curator, to free
+  the next batch, handed over the end of the review and asked only to see what
+  had landed. The page's last version before that had held 33 items: rules,
+  proposals and corrections of single words. By the coordinator's count 13 of
+  these landed as drafted, 15 landed changed and four were left out. What
+  became of the last one it does not say. The price was the curator's reading:
+  35 comments on one version, and 91K characters in the one with the 33 items.
+open: >-
+  The curator had asked why the review was cut into so many small changes, and
+  got no answer. The skills as a whole were found too large for the minimal set
+  that they were meant to be. A pass over them was put off until PLAN had been
+  consolidated.
+from:
+  matter: 922a59ff-c22d.1,3 c0d95676-109d.3
+  wrong: >-
+    17611764-4dc9.2 ad75b82b-2739.1 4cc2dbb6-189f.1,3 16d901b9-ad41.6
+    9ef32d5e-ad53.1,2 938228d8-fad0.1,3
+  why: ad75b82b-2739.1 f12a90d9-8b72.2 9ef32d5e-ad53.2
+  method: >-
+    8534448b-f263.4,9,10 ad351137-c889.2 938228d8-fad0.5 8b0d161d-af01.1,2
+    c18b8360-4826.8 a366e7ef-fb8a.1,2 4d1e1ef3-3e14.2,3
+  worked: >-
+    539cfbcd-93a2.1 8534448b-f263.1 5ca89bc2-cbac.2 fc70e66b-d9ba.1,2,3
+    47085267-dc0c.2 c18b8360-4826.3 4d1e1ef3-3e14.2
+  open: 840788fb-31b1.2 ad351137-c889.3,5,6
+commits: 9311b09678 41213e2d3e 5114bfeceb the three landings
+workers: >-
+  a4beb0743d494d346 back to the curator's words, afb9d35777049c38e the page
+  with one block a change, a7cfd5b17e1a2819d the cold read as a worker,
+  ab70001844f31711a a630b5bf6f23039f9 as the coordinating session
+docs: >-
+  coordinator/process-engineering/skill-rules-regrounded-2026-11-01.md,
+  coordinator/process-engineering/timeline-2026-10-17-to-11-03.md,
+  coordinator/process-engineering/skill-change-rule-context-2026-11-05.md
+phases: 62
+kind: >-
+  rules for a skill, a summary in the place of the words, a cold read, pages
+  for the curator
