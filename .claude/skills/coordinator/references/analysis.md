@@ -21,21 +21,25 @@
 
 ## Finding out what happened
 
-**Begin with the question, and not with words to search for.** Words find only what you can name already, and the talk often used others. Say first what you want to know, and how large it is: a period of the work, one episode, what somebody said again and again, one message, one worker. Readers have marked the whole talk since August 2026, so you can ask for each of these. Whoever looks goes this way, you or a worker, and the brief for such a question names this section.
+This is for a question on how we work and what we did. What was found out about Fortress itself stands in FACTS and the gap ledger.
 
-**What earlier studies found comes first.** Most questions about our way of working have been studied before. In one round of this work, all nine findings stood in earlier reports, and seven of them were worked out a second time. Look here before a study, a launch, or a finding that you tell as new, and put what you find into the brief by its path:
+**What earlier studies found comes first, and you look there yourself.** It takes seconds. In one week of December, all nine findings on how we work already stood in earlier reports.
 
-- `explorations/coordinator/process-engineering/workbench/STUDIES.md`: the earlier studies, by their question.
-- `explorations/coordinator/process-engineering/kaizen-timeline-2026-12-31/TIMELINE.md`: the rounds of work on our own process, what each tried and what became of it. It is a rough draft that leads you to the round. The round's own reports say what happened.
+- `explorations/coordinator/process-engineering/workbench/STUDIES.md`, "By what one asks": what the studies found, and the timeline of our attempts to work better.
 - `explorations/coordinator/INDEX.md`, by several words for the same thing. A report's line there seldom names each of its findings.
 
-**Then start at the size of the question, and go down.** Each answer gives the numbers or the IDs that the next level takes. At the bottom stand the messages, and you read them before you say anything of them. The readers were right in most places and not in all, so what they marked is a lead, and the message decides.
+**The coordinating session gives the way down through the talk to somebody else,** so that the wrong turns stay out of its context. The brief names this section, and the studies that were found, by their paths. A single message, or one question to the marks, it asks itself.
+
+**Begin at the level of the question, and go down.** The commands below stand by level. Each answer gives the numbers or the IDs that the next level takes, and at the bottom stand the messages. Go by the message: the readers who marked the talk were right in most places and not in all. A search in the messages themselves comes last. Readers wrote the lines of the marks in plain words, and a message has only the words of that minute.
 
 **phase**
-: Stretch of the work with one aim or one trouble. It has what set it off, its turns and, if it ended, its end.
+: Stretch of the talk with one aim or one trouble, in the words of `map.py`. PLAN's phases are another thing.
 
 **episode**
-: Messages that belong to one thing. A compaction ends it, so a long matter is several episodes.
+: Messages that belong to one thing, up to a compaction at most.
+
+**point**
+: Piece of a message that does one thing, such as an ask or a promise. It has the message's ID with a number: `c2622ea3-8415.2`.
 
 **ID**
 : First twelve digits of a record's own number in the transcript, with one dash: `631d76d4-0faf`. A search for it finds the record in the raw transcript and in all that was made from it. The first eight are enough to ask the tools. In a file, write all twelve.
@@ -43,7 +47,7 @@
 **context**
 : Stretch of a session from its start, a compaction or a `/clear` to the next one. The tools call it a part.
 
-Set these in each Bash call. `W` runs by itself, `M` and `K` run with `python3`. `--help` prints every form. A time below is a day or a minute in UTC, and for `W` it can be `now`. Two times give a span.
+Set these in each Bash call. `W` runs by itself, `M` and `K` run with `python3`. `--help` prints every form. A time below is a day or a minute in UTC. For `W` it can be `now`, and for `--moves` a month. Two times give a span. `--rounds`, `--topic`, and `--find` or `--moves` with words can print 60,000 characters. Bash cuts such an answer and names the file that holds the rest, so narrow it by FROM TO, or read that file.
 
     W=/home/user/fortress/.claude/skills/coordinator/scripts/workbench.py
     M=/home/user/fortress/explorations/coordinator/process-engineering/workbench/phases/map.py
@@ -51,11 +55,11 @@ Set these in each Bash call. `W` runs by itself, `M` and `K` run with `python3`.
 
 A period, or how a way of working came about:
 
-    python3 $M --rounds                       the stages of the building and the rounds on our process, with their phases
+    python3 $M --rounds                       the longest stretches: what was built, and how we mended our way of working
     python3 $M                                all phases, numbered, a line each
-    python3 $M 70                             one phase: what set it off, its turns with the curator's words, its end
+    python3 $M 70                             one of them: what set it off, where it changed direction, how it ended, in the curator's words
     python3 $M 70 --episodes                  the episodes under it
-    python3 $M --ends content                 how phases ended, with his closing words
+    python3 $M --ends content                 the stretches that ended with him content, with his closing words
 
 One episode:
 
@@ -69,10 +73,10 @@ What was said again and again, or in passing, which lies in no phase:
     python3 $M --moves                        what makes the curator question or object, by kind and month
     python3 $M --moves 'comes back as new' 2026-12     the places of one kind since then: what he saw, asked for and got
     python3 $K --topics                       the topics of the talk
-    python3 $K --context 'WORDS'              what was said on a matter: his words, with what they answered
-    python3 $K --topic 'WORDS' --who curator  all points of a topic; very long without --who or --in FROM TO
-    python3 $K --became ID                    what became of a thing: said again, replaced, not kept, finished; also with 'WORDS'
-    python3 $K --back ID                      how it came to this
+    python3 $K --context 'WORDS'              what was said on something: his words, with what they answered
+    python3 $K --topic 'WORDS' --who curator  all his points on a topic; also with --in FROM TO
+    python3 $K --became ID                    what became of a thing, by a message or a point: said again, replaced, not kept, finished; also with 'WORDS'
+    python3 $K --back ID                      how it came to this, by a message or a point
     $W --named P-58                           all that the two of you said about an entry of the record
 
 One message, or one moment:
@@ -96,13 +100,13 @@ Sums, and lines for a script:
     $W --sum 2026-12-22 --by worker           the workers' tokens, by kind, model and effort
     $W --rows FROM TO                         the lines of a span in the transcript's own fields, for jq
 
-Words come last, for a sentence that you know, or to show that something was not said:
+Last, the words of the messages, for a sentence that you know, or to show that something was not said:
 
     $W --grep 'nine questions' --short        the messages that hold the words
     $W --who curator ...                      only his, with a time, a span or --grep
 
 - A tie that `--became` shows between two weeks is right in six of ten cases and half right in most others, so read both messages.
-- The phases, and what `--moves` shows, end at the readers' last run (`references/workbench.md`, "The lenses"). `marks.py` and `workbench.py` reach what came after it.
+- The finds lie in folders, the lenses (`references/workbench.md`). `annotations`, `glosses` and the lenses of a script grow with the talk. The others end at their readers' last run, and `explorations/coordinator/process-engineering/workbench/phases/PHASES.md`, "All lenses, and what each answers", has the dates. If `map.py` shows nothing for the last days, that means nothing.
 - The tests: `python3 .claude/skills/coordinator/scripts/test_workbench.py /home/user/fortress-transcripts-blinded/workbench`, about two minutes. With the folder named, they also make the numbers of earlier studies again.
 - `explorations/coordinator/tools/journal-text.py [--journal PATH] --out FILE FIELD LABEL...` copies a field of an agent's result out of a workflow run's journal.
 - A study that reads much of the talk: `references/workbench.md`.
@@ -117,7 +121,7 @@ Before you say that nothing is owed, run both tools, since each sees what the ot
 - The inventory, for the talk and the workers' reports since the last inventory, held against what changed in the files: `python3 /home/user/fortress/.claude/skills/coordinator/scripts/inventory/inventory.py --now`. The hooks take it too, and each one begins where the last one ended. `--from 2026-12-25T22:53 --to 2026-12-26T08:29` looks at a past time, and does not count as the last one.
 
 **matter**
-: Points of the talk that belong together, from when a thing comes up until it is settled. A point is one stretch of a message, such as an ask or a promise, and has the message's ID with a number: `c2622ea3-8415.2`.
+: Points of the talk that belong together, from when a thing comes up until it is settled.
 
 `python3 /home/user/fortress/.claude/skills/coordinator/scripts/annotate/marks.py` with:
 

@@ -66,7 +66,7 @@ What keeps you from it is the thought that the curator is waiting and that it is
 
 **Before each ask, proposal or launch, state the project's goals and principles again to yourself, in a few words.** Weigh the step's competing aims by them: what the step is for, what it must bring about and what it gives up. Otherwise you do careful work on a premise that nobody held against the goal: the team's design finished, and microGPT compiled and fast.
 
-**Look first whether it is known.** What you are about to state, measure, build or ask often stands on record, and often in your own context since the boot. The past of our own work is known too: what was tried, what became of it, what the curator said. When he asks about our work, before you send somebody to look into it, and before you tell him a finding as new, ask that past (`references/analysis.md`, "Finding out what happened"). A search takes seconds, and a second study takes a worker's day and leaves two accounts. Of most entries you know only the opening, the bold title, so print an entry whole before you use it: its limits and open defects stand further down.
+**Look first whether it is known.** What you are about to state, measure, build or ask often stands on record, and often in your own context since the boot. A search takes seconds, and a second study takes a worker's day and leaves two accounts. How we work and what we did has been studied too. Look into the earlier studies when he asks how something in our work came about. Look before you send somebody to find out, and before you tell him a finding as new (`references/analysis.md`, "Finding out what happened"). Of most entries you know only the opening, the bold title, so print an entry whole before you use it: its limits and open defects stand further down.
 
 A tool that exists holds the lessons of its runs, and a new one starts without them. Before you choose one for a step, read in its README or header what it is for. If it falls short, the reports on its trial and its failures say why (`facts-extract.sh 'index:NAME'` finds them), and it is improved. A script that comes into use a second time is committed, and you have the skill writer name it in the skill that it serves, without a reminder from the curator.
 
@@ -258,6 +258,6 @@ Load a part before the work that it is for. The boot loads the first two.
 - `references/consolidation.md`: a workflow is to rewrite, trace or sort entries or rows.
 - `references/skill-rewrite.md`: a skill is to change.
 - `references/pages.md`: a page is to be made or updated.
-- `references/analysis.md`: every question about our own past, a small one too: what happened and why, what was tried or said before, what something cost, what you still owe him or he agreed to.
+- `references/analysis.md`: a question on how we work and what we did, a small one too. Also what something cost, and what you still owe him or he agreed to.
 - `references/workbench.md`: a study that reads much of the past talk, a new way to mark it, or work on the project's memory.
 - `references/sources.md`: where each rule comes from, for the upkeep of this skill only.
