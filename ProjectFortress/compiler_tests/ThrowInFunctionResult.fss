@@ -22,6 +22,11 @@ whichPair(x: Any): String = typecase x of
         else => "none"
     end
 
+whichUnit(x: Any): String = typecase x of
+        ZZ32 -> () => "to ()"
+        else => "none"
+    end
+
 caught(f: () -> ()): String = try f(); "no" catch e Stop => "caught" end
 
 run(): () = do
@@ -32,6 +37,7 @@ run(): () = do
   stopping = fn (n: ZZ32) => throw Stop
   assert(caught(fn (): () => stopping(k)), "caught", "a throw alone")
   assert(which(stopping), "from ZZ32", "the type of a function that throws")
+  assert(whichUnit(stopping), "to ()", "its type where () is the result")
   assert(which(hold(stopping)), "from ZZ32", "a generic function and a generic object at its type")
   println("PASS")
 end
