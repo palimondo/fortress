@@ -1,0 +1,37 @@
+(* A method whose boolean condition is false at the static arguments of the receiver's type does not apply to the call, so another method of the name runs (trait-parameters.tex, section "Where Clauses"). *)
+component BoolConditionDispatchCompiled
+export Executable
+
+trait Other end
+trait Holder[\bool b, bool c\]
+  no(x: Object): String = "any"
+  no(x: String): String where { NOT b } = "off"
+  some(x: Object): String = "any"
+  some(x: String): String where { b OR c } = "one on"
+  all(x: Object): String = "any"
+  all(x: String): String where { b AND c } = "both on"
+  implied(x: Object): String = "any"
+  implied(x: String): String where { b IMPLIES c } = "implied"
+  generic[\T extends Object\](x: T, y: Any): String where { NOT b } = "off"
+  generic(x: Any, y: Any): String = "any"
+end
+object H[\bool b, bool c\]() extends { Other, Holder[\b, c\] } end
+object On extends { Other, Holder[\true, true\] } end
+
+answers[\bool p, bool q\](h: Holder[\p, q\], x: Object): String =
+  h.no(x) || "; " || h.some(x) || "; " || h.all(x) || "; " || h.implied(x) || "; " || h.generic(x, x)
+
+run(): () = do
+  println("REACHED")
+  s: Object = "s"
+  assert(H[\true, false\]().no(s), "any", "NOT")
+  assert(H[\false, false\]().no(s), "off", "NOT, the condition holds")
+  assert(On.all(s), "both on", "AND, an object at an instance of the trait")
+  assert(answers[\true, true\](H[\true, true\](), s), "any; one on; both on; implied; any", "from a generic function, at true and true")
+  assert(answers[\true, false\](H[\true, false\](), s), "any; one on; any; any; any", "from a generic function, at true and false")
+  assert(answers[\false, true\](H[\false, true\](), s), "off; one on; any; implied; off", "from a generic function, at false and true")
+  assert(answers[\false, false\](H[\false, false\](), s), "off; any; any; implied; off", "from a generic function, at false and false")
+  println("PASS")
+end
+
+end

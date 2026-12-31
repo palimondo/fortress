@@ -1,0 +1,60 @@
+(* A declaration whose size condition is false at a call's static arguments does not apply to the call, so another declaration of the name runs, also where a reference with written static arguments is passed as a value (trait-parameters.tex, section "Where Clauses"). *)
+component SizeConditionDispatchCompiled
+export Executable
+
+object Vec[\nat n\](v: ZZ32) end
+
+pk[\nat n\](x: Vec[\n\]): ZZ32 where { n > 5 } = 1
+pk(x: Any): ZZ32 = 2
+
+wr[\nat n\](x: ZZ32): ZZ32 where { n > 5 } = 1
+wr[\nat n\](x: Object): ZZ32 = 2
+via(f: Object -> ZZ32, x: Object): ZZ32 = f(x)
+
+pkGeneric[\nat m\](x: Vec[\m\]): ZZ32 = pk(x)
+pkOfAny[\T\](x: T): ZZ32 = pk(x)
+wrGeneric[\nat m\](x: ZZ32): ZZ32 = wr[\m\](x)
+
+(* An equation, operations of sizes, and more than one condition. *)
+object Mat[\nat r, nat c\](v: ZZ32) end
+eq[\nat r, nat c\](x: Mat[\r, c\]): String where { r = 2 c } = "twice"
+eq(x: Any): String = "any"
+su[\nat r, nat c\](x: Mat[\r, c\]): String where { r + c >= 5, r^2 < 100 } = "sum"
+su(x: Any): String = "any"
+eqGeneric[\nat p, nat q\](x: Mat[\p, q\]): String = eq(x)
+
+(* Beside two generic declarations, the condition in the middle one. *)
+mid[\nat n\](x: Vec[\n\], y: ZZ32): String where { n > 5 } = "long, integer"
+mid[\nat n\](x: Vec[\n\], y: Object): String = "a vector"
+mid(x: Any, y: Any): String = "any"
+midGeneric[\nat m, T\](x: Vec[\m\], y: T): String = mid(x, y)
+
+run(): () = do
+  println("REACHED")
+  assert(via(wr[\3\], 0), 2, "a reference with written static arguments, passed as a value")
+  assert(wr[\3\](0), 2, "a call with written static arguments")
+  assert(pk(Vec[\3\](0)), 2, "a call with inferred static arguments")
+  assert(pk(Vec[\7\](0)), 1, "a call with inferred static arguments, the condition holds")
+  assert(wr[\7\](0), 1, "a call with written static arguments, the condition holds")
+  assert(via(wr[\7\], 0), 1, "a reference with written static arguments, the condition holds")
+  assert(pkGeneric(Vec[\3\](0)), 2, "from a generic function, at its own size")
+  assert(pkGeneric(Vec[\7\](0)), 1, "from a generic function, at its own size, the condition holds")
+  assert(pkOfAny(Vec[\3\](0)), 2, "from a generic function, at its own type")
+  assert(pkOfAny(Vec[\7\](0)), 1, "from a generic function, at its own type, the condition holds")
+  assert(wrGeneric[\3\](0), 2, "from a generic function, its size written")
+  assert(wrGeneric[\7\](0), 1, "from a generic function, its size written, the condition holds")
+  a: Any = Mat[\4, 2\](0)
+  b: Any = Mat[\2, 2\](0)
+  c: Any = Mat[\10, 2\](0)
+  assert(eq(a) || " " || eq(b), "twice any", "an equation")
+  assert(eqGeneric(Mat[\4, 2\](0)) || " " || eqGeneric(Mat[\2, 2\](0)), "twice any", "an equation, from a generic function")
+  assert(su(a) || " " || su(b) || " " || su(c), "sum any any", "two conditions with operations of sizes")
+  s: Any = Vec[\3\](0)
+  l: Any = Vec[\7\](0)
+  one: Any = 1
+  assert(mid(s, one) || " " || mid(l, one) || " " || mid(l, "x"), "a vector long, integer a vector", "beside another generic declaration")
+  assert(midGeneric(Vec[\3\](0), 1) || " " || midGeneric(Vec[\7\](0), 1), "a vector long, integer", "beside another generic declaration, from a generic function")
+  println("PASS")
+end
+
+end
