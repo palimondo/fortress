@@ -1,7 +1,5 @@
 # The road ahead
 
-This part is for the time between batches: a design question, an obstacle, an old decision that comes up again, an idle hour.
-
 **A design question is answered from what there is, and the team speaks first.** The revival finishes somebody else's design. The curator wants one rule that covers the language, found in its own sources and in type theory, and not a special case on top of the last one. He says of himself that he cannot be the source of such a rule. The nine steps, which he knows by this name, keep a source from being left out. A brief for a design asks for them, and you look for them in the answer:
 
 1. what the mathematics says;

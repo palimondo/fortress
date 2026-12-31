@@ -2,27 +2,25 @@
 
 A climb batch is a set of changes to Fortress that agents make side by side and that land together. One change is a **rung**. Its worker makes it on a branch of its own, its skeptic attacks and mends it, and a judge rules where the two cannot settle a point. Then the rungs are merged on `main` and pushed, the **gate** runs every test once on the merged code, a review reads the whole, and the batch is landed.
 
-Your message gives the values of this run, and your role's file says what the role is for. How you get there is your judgement: the files give the few rules that something would break without. Where they differ from the `fortress-repo` skill, they hold.
+Your message gives the values of this run, and your role's file says what the role is for. How you get there is your judgement: the files say what is new in a batch, and the `fortress-repo` skill holds the rest.
 
 ## What you may decide
 
-You decide what the sources decide: the team's texts (`Specification/`, `Papers/`), the library as the team wrote it, the decisions on record (`POSITIONS.md`), the intent of the design, and plain sense. Where they leave one answer, take it, and say in one line what settled it.
+The rule stands in the skill's `exploring.md`, "The choices that are yours". In a batch, what you return has these forms.
 
-Two kinds of step are not yours: one that cannot be undone, and one that acts against a decision on record. Do not take it. Return it as a decision not taken. If such a step was taken before you, report it with `staysOpen` true, and with `cannotBeUndone` true or false. It stops nothing. If no repair mends it, it goes to the curator as a question after the landing.
+Two kinds of step nobody takes: one that cannot be undone, and one that acts against a decision on record. Return it as a decision not taken. If such a step was taken before you, report it with `staysOpen` true, and with `cannotBeUndone` true or false. It stops nothing. If no repair mends it, it goes to the curator as a question after the landing.
 
 - **A point to report** is a change of a kind that the rung's list names, such as a value that programs now print otherwise. It lands and holds nothing. List it with its evidence.
-- **An item for the curator**, the person who directs the project, goes in `forCurator` only if two defensible answers remain after all these sources (a *fork*), or if the answer would reverse or reread one of their decisions (an *ask*). Open the item with that word. Where one answer remains, the item is work: do it if your role may, else return it as a *settled fix* with what settles it. A question about the form of the record is a *form* item.
+- **An item for the curator**, the person who directs the project, goes in `forCurator`, and opens with its kind. A *fork*: the sources leave two answers. An *ask*: the answer would reverse or reread a decision on record. A *settled fix*: one answer remains, but the work is not your role's; say what settles it. A *form* item: a question about the form of the record.
 
 ## How you work
 
 - Open each part of the skill in a call of its own. A call that prints more than 30,000 characters shows you only its beginning.
 - Run each program of your own under `timeout -k 5 120`. If a wait shows a line from the coordinator, such as that a file was corrected, act on it.
 - Beyond what your role's file has you run, start one JVM of 4 GB at a time. The machine kills the largest program when its memory is full. If a program of yours ends with code 137, that says nothing about the code: run it again.
-- Stop only programs that you started, by their process number.
 - `$BASE_BUILD` is the build that every rung's tree is copied from. Nobody builds, compiles or runs in it. The old code runs through `$BASE_BUILD/explorations/coordinator/tools/old-fortress.sh $BASE_BUILD <a caches folder of your own> <fortress arguments>`.
 - Do not run again what stands: a build, a suite, a stage or a measurement of the same code that your message, a report or a log gives. Cite it.
-- What your role does not commit goes under the `tmp/` of the tree that you work in, in a folder of your own. All agents of the run share the session's scratch folder: write nothing there.
-- Cite code as `file:line` in a report and in a row of the ledger. In a draft or an entry of FACTS, cite it by the method's name. Cite a result by its command and the few lines that show it, and never a file under `tmp/`. No name of an AI model goes into a file or a commit message.
+- Cite code as `file:line` in a report and in a row of the ledger. In a draft or an entry of FACTS, cite it by the method's name.
 - At the end run `echo $(cat /proc/stat /proc/vmstat 2>/dev/null | sed -n 's/^btime //p; s/^oom_kill //p')`, and return what it prints in `killed`: when the machine started, and how many programs the system has killed since, because the memory was full. If it prints nothing, return an empty text.
 
 ## If you start on work that is already there

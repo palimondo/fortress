@@ -64,7 +64,7 @@ A whole suite is what `ant testFast`, `ant testSystem` or `ant testSpecData` run
 
 The gate runs the suites, once, on the merged tree (`gate.md`). That one run checks every change in the tree. If a change lands on `main` by itself, the gate of the next climb batch checks it. If the change of a probe lands later, the gate of the batch that lands it runs the suites on it. So what landed since the last gate is not yet checked as a whole. A test that fails on your base too is a finding, and not your fault.
 
-**Ask what your own change can have broken.** Which tests can show it is yours to judge. If they fill most of a folder, take those whose assertions depend on your change. Run them after your last edit of code, since an earlier run says nothing about the code that lands. A brief for such a change can name a whole suite by habit. Then ask what the suite would show that the gate won't. If the brief says it, run the suite. Otherwise leave it, and say so in your report. If a suite, or a gate, is what you were sent to run, it is your job, and you run it whole.
+**Ask what your own change can have broken.** Which tests can show it is yours to judge. If they fill most of a folder, take those whose assertions depend on your change. Run them after your last edit of code, since an earlier run says nothing about the code that lands. Run a whole suite only if you were sent to run it, or if your brief says what it would show that the gate won't.
 
 The tests nearest to a change are these:
 

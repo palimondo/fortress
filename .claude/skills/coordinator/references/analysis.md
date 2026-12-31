@@ -21,7 +21,7 @@
 
 ## Finding out what happened
 
-This is for a question on how we work and what we did. What was found out about Fortress itself stands in FACTS and the gap ledger.
+This is for a question on how we work and what we did. What was found out about Fortress itself stands in FACTS and the gap ledger. What we changed in Fortress, when and why, is a third kind of question, with a way of its own (`batches.py`, below).
 
 **What earlier studies found comes first, and you look there yourself.** It takes seconds. In one week of December, all nine findings on how we work already stood in earlier reports.
 
@@ -47,11 +47,12 @@ This is for a question on how we work and what we did. What was found out about 
 **context**
 : Stretch of a session from its start, a compaction or a `/clear` to the next one. The tools call it a part.
 
-Set these in each Bash call. `W` runs by itself, `M` and `K` run with `python3`. `--help` prints every form. A time below is a day or a minute in UTC. For `W` it can be `now`, and for `--moves` a month. Two times give a span. `--rounds`, `--topic`, and `--find` or `--moves` with words can print 60,000 characters. Bash cuts such an answer and names the file that holds the rest, so narrow it by FROM TO, or read that file.
+Set these in each Bash call. `W` runs by itself, `M`, `K` and `B` run with `python3`. `--help` prints every form. A time below is a day or a minute in UTC. For `W` it can be `now`, and for `--moves` a month. Two times give a span. `--rounds`, `--topic`, and `--find` or `--moves` with words can print 60,000 characters. Bash cuts such an answer and names the file that holds the rest, so narrow it by FROM TO, or read that file.
 
     W=/home/user/fortress/.claude/skills/coordinator/scripts/workbench.py
     M=/home/user/fortress/explorations/coordinator/process-engineering/workbench/phases/map.py
     K=/home/user/fortress/.claude/skills/coordinator/scripts/annotate/marks.py
+    B=/home/user/fortress/explorations/coordinator/process-engineering/workbench/batches/batches.py
 
 A period, or how a way of working came about:
 
@@ -95,6 +96,12 @@ One worker, or a batch's run:
     $W --inside a18717b01acbdde99 --short     what a worker, or a run, did, step by step
     $W --brief ID, --report ID                the whole text of what a worker was told, and of what it gave back
 
+What we changed in Fortress, and why. The reports of the batches mix many things, and here each change stands by itself. Begin with `--parts` for a wide question, and with `--file` for a place in the code. An answer speaks of the day of the change, and what holds now stands in FACTS and the ledger:
+
+    python3 $B --parts interpreter --from 2026-10      a part of Fortress, month by month
+    python3 $B --file CodeGen.java --in 'evalArg'      who changed a method, and why each time
+    python3 $B 31/K                           one rung, down to its sources, and what came back to it later; 31 alone is the batch
+
 Where one sentence, report, file or commit came from, and who got it. A sentence in a brief or a skill steers many workers. The curator asks whose it is, and whether he was told. You once called such a sentence your own, and a worker had typed it. Ask here too where a number in a report comes from, by the sentence that holds it. The answer takes 1 to 8 seconds:
 
     $W --origin 'WORDS' or FILE:LINE          the life of one sentence, wording after wording: its earliest typing in the transcripts, the launches above it, its commits and briefs, who took it over, and whether you wrote it to him in the chat
@@ -125,7 +132,6 @@ Last, the words of the messages between the two of you, for a sentence that you 
 - The finds lie in folders, the lenses (`references/workbench.md`). `annotations`, `glosses` and the lenses of a script grow with the talk. The others end at their readers' last run, and `explorations/coordinator/process-engineering/workbench/phases/PHASES.md`, "All lenses, and what each answers", has the dates. If `map.py` shows nothing for the last days, that means nothing.
 - The tests: `python3 .claude/skills/coordinator/scripts/test_workbench.py /home/user/fortress-transcripts-blinded/workbench`, about two minutes. With the folder named, they also make the numbers of earlier studies again.
 - `explorations/coordinator/tools/journal-text.py [--journal PATH] --out FILE FIELD LABEL...` copies a field of an agent's result out of a workflow run's journal.
-- A study that reads much of the talk: `references/workbench.md`.
 
 ## Asking what is owed
 
