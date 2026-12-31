@@ -1,0 +1,69 @@
+episode: >-
+  INDEX read whole at each boot: the coordinator wanted to read only its last
+  60 lines and search the rest, and the curator would not decide without data;
+  a count over 27 boots found that one in ten of the notes used had come from
+  that reading alone, mostly young ones
+when: 2026-10-20
+matter: >-
+  INDEX has a line for each note in the repository. By its skill the
+  coordinator reads it whole at each boot. The curator holds to that as the
+  guard against a repository into which one only writes: what no boot reads,
+  nobody will know to exist. The coordinator had proposed several times since
+  16 October to read only the last 60 lines, where new notes go, and to search
+  the rest. The curator had not answered, for want of data.
+wrong: >-
+  INDEX was the largest file that the boot read, and grew. The coordinator put
+  it at 57K tokens.
+method: >-
+  A Sonnet worker looked through the coordinator's transcript of 13 days with
+  27 boots. For each boot it listed every note that was opened, named in a
+  brief or named to the curator, 587 pairs of a boot and a note. For each it
+  asked what had shown the note's path first since the boot: another file of
+  the record, the summary of the compaction, a worker's report, a search, or
+  INDEX alone.
+
+  For the notes that had come by INDEX alone it noted what they fed, how old
+  they were, whether they stand in the last 60 lines, and whether a search with
+  the words that the coordinator had at that moment would have found them.
+
+  The cost was measured by how much the context grew at the reading and not
+  guessed from the number of characters.
+worked: >-
+  A reading cost 84K tokens and not 57K, close to half of what a boot read. And
+  what is read at a boot is carried along by every call until the next
+  compaction: over the 13 days INDEX made up 13.5 percent of all that the
+  coordinator's calls read.
+
+  Two thirds of the notes used were named by something else too, mostly the
+  rest of the record or the summary. 55 of the 587 pairs, about one in ten, had
+  come by INDEX alone, in 19 of the 27 boots. They fed 31 pieces of work, 21
+  briefs and 10 answers to the curator. None was found that fed a decision or a
+  change of the record.
+
+  Half of these notes were at most five days old, and 28 of the 55 stand in the
+  last 60 lines. For 25 of the 31 pieces of work, those lines and a search
+  together would have brought all the notes, for 5 some of them, and for one
+  none, since the words at hand did not lead to them.
+
+  But the skill had offered such a search all the while, and in the 13 days the
+  coordinator had not used it once. It drew from this that a search has to be
+  tied to the moments that count, before each brief and each ask. The curator
+  had also asked whether old notes should be retired from time to time. By the
+  coordinator's answer this was not needed, since a note that the boot does not
+  read costs nothing.
+open: >-
+  The coordinator meant to propose to the curator that the boot reads only the
+  last 60 lines, and that INDEX is searched before each brief and each ask. It
+  did not put this on that day. The count sees only a note whose path is named.
+  A line that keeps the coordinator from starting the same work twice leaves no
+  trace.
+from:
+  matter: 75038fd4-2d69.3 319f6bdf-5446.4 5e9ef4d4-8bc4.4 205cf687-b552.5,6,7
+  wrong: c3e34b72-4b86.2
+  method: 205cf687-b552.7 a915ef3c-73d5.11,12
+  worked: c3e34b72-4b86.2,3,4,5,6,8 205cf687-b552.10
+  open: c3e34b72-4b86.9,10
+workers: af9a5a8cbec6e4742 the count
+docs: coordinator/process-engineering/index-use-archaeology.md
+phases: 53
+kind: boot, what of the reading is used, a guard that nobody uses

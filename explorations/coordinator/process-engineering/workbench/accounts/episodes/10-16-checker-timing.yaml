@@ -1,0 +1,86 @@
+episode: >-
+  Timing a change of the checker on a busy machine: five probes were held back
+  for the sake of clean times, and a lock with three pairs of runs was
+  prescribed; all of it was withdrawn, the timing became a smoke test of one
+  run each, and probes run beside a batch at the lowest priority
+when: 2026-10-16 to 2026-10-17
+matter: >-
+  A rung that changes the compiled checker has to show that the checker did not
+  become slower. For that it times a run of the checker over the interpreter's
+  library, before and after its change. The rungs of a batch, and probes for
+  the next one, share a machine with 4 CPUs and 15 GB of memory. The skill
+  counted a change as slower from 6 percent on, the difference between two runs
+  on an idle machine, and let a worker wait up to 30 minutes for other builds
+  to end.
+wrong: >-
+  The coordinator told the curator that five probes had to wait for hours until
+  batch 16 had landed, since they would slow the batch and skew its times. The
+  curator doubted that times mattered at all on a machine that mostly waits for
+  a model in the cloud, and wanted to be shown the load.
+
+  In the evening the review of batch 16 found that timed runs of different
+  agents had overlapped, some since both had waited for the same quiet moment
+  and started within a second of each other. The coordinator told the curator
+  in one line of a report that a stricter rule was proposed and stood on the
+  review list, and three minutes later the rule stood in the skill: one lock
+  for all timed runs, three runs of the old checker and three of the new in
+  turn, the median of each. After a cold read of that text the coordinator
+  added that each run starts only after the one before has ended. The curator
+  had not been asked, and refused both.
+why: >-
+  The rule guarded a precision that nobody needed. The review itself said that
+  no conclusion of the batch hung on a time that noise could have turned. The
+  one rung whose aim was speed had made the checker four to five times as fast,
+  and the old code by itself had varied by 45 percent from run to run. Where a
+  change was to make no difference, it was the profile that showed it, with
+  under 1 percent of the samples in the changed code. In the curator's words,
+  the slowdowns that matter are several times or orders of magnitude. The
+  coordinator had read a flaw in the measuring as a reason to measure more
+  strictly, and had not asked what the measurement is for.
+done: >-
+  In the morning the load was measured. The 4 CPUs were 74 to 97 percent busy.
+  And in an earlier gate the checker's run over the whole library had taken 15
+  percent longer beside the test suites than alone. So the machine was not
+  idle, but that did not call for waiting. The first probe started at once
+  under `nice -n 19`, by which Linux gives the CPUs to the batch first. The
+  next one followed within the hour. This went into the skill: beside a batch,
+  everything runs under `nice -n 19`, with one own command at a time that
+  starts a JVM, since a JVM can take 4 GB, and only while 6 GB are free. After
+  30 minutes without that, the worker starts nothing and reports back.
+
+  The next morning the coordinator offered to take back only the order of the
+  runs, then the lock as well, and then the three runs and the 6 percent, each
+  time after the curator had said more plainly what the timing is for. In the
+  end all of it went: no lock, no order, no waiting for other work, no limit in
+  percent. The skill now calls the timing a smoke test. One run of the old and
+  one of the new checker are enough, a change that makes it three times slower
+  must show, and a small difference is no finding and is not analysed. The
+  curator wanted this put vaguely on purpose, so that no worker sweats over it.
+worked: >-
+  The probe that started in the morning had its result two hours later,
+  although a restart of the machine had cut it off, and two more were done
+  before the batch landed. The batch's times served all the same. By its review
+  the checker's shorter timed run had become about four times faster, and the
+  load explained none of that.
+from:
+  matter: 85f98be1-451c.4,7
+  wrong: >-
+    bce59b60-cb49.2,3 60bd29cc-a7f3.2,3,4,7 640306fd-7a39.3,4 c51692e6-0516.3
+    61bce8ab-5b60.1 c0206606-4d9b.1
+  why: 39762a49-53ee.2 9ae06bfb-b7ae.1 640306fd-7a39.2 5301d284-57f6.1
+  done: >-
+    85f98be1-451c.1,2,5,6,7 c51692e6-0516.6 f01107e3-9749.4 4e1a8388-fa89.2
+    d31310e8-d782.1 5301d284-57f6.3 9ae06bfb-b7ae.2 1b279d8b-d20f.1
+  worked: d9f29dbd-5dac.1 23dfe54f-24d1.1 640306fd-7a39.2
+commits: >-
+  6c14730295 the lock and the alternated runs, b6d29965e9 the order of the
+  runs, f78a45dde5 running beside a batch, 9a6a922e57 one run each, ae18fc0103
+  the smoke test
+workers: >-
+  aa1b4abb8779ec2c5 the review of batch 16, a89638e04ae7cb13f the first probe
+  beside it, ab4d20bc0799d8804 the cold read
+docs: reviews/batch-16-review.md
+phases: 50, 51
+kind: >-
+  measuring on a shared machine, a rule stricter than its purpose, work held
+  back without need

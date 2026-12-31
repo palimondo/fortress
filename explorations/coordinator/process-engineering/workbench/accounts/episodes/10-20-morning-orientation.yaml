@@ -1,0 +1,56 @@
+episode: >-
+  Morning report after a night batch: it was short, since the curator wanted no
+  wall of text, but the next answers were numbers and labels without what they
+  count, and the curator no longer knew what the open asks were for; what
+  helped was the goal, the plan, the purpose of each group of asks and the time
+  it takes
+when: 2026-10-20
+matter: >-
+  Batch 19 ran in the night to 20 October. Before going to sleep the curator
+  asked for no wall of text for breakfast and for little running commentary,
+  and had the open asks held until the morning. In the morning the curator had
+  a limited time before driving.
+wrong: >-
+  The first messages kept to that: the batch's result in two numbers, three
+  changes of the skills, and one ask in a message, on the array part of the
+  library. But when the curator had answered it and asked whether this now
+  fixed all that was needed, the coordinator answered with a list headed 1, 6,
+  3 and 1. The numbers counted the errors that would remain in the library,
+  sorted by cause, and nothing said so. One entry named the integer power in
+  one clause, among fixes for arrays. The curator asked whether powers are
+  defined for arrays, whether the asks inform or unblock the next batch, how
+  much time all this would take, and what the plan was.
+why: >-
+  The length had been cut and the context with it. The coordinator took as
+  known what the errors are errors of, that the ten asks came from a review of
+  three days in which the coordinator had run on Haiku, the smallest model, and
+  that none of them held up the next batch. The curator had asked where the
+  asks come from in the night before and had not kept the answer.
+done: >-
+  The coordinator wrote one message in four parts: the goal in two sentences,
+  with what the count of errors counts; the remaining errors by cause, each in
+  words and with who has to act; the plan in two steps, the next batch, which
+  needs nothing more, and the asks, sorted by what they decide; and the time, 5
+  to 10 minutes for each ask and nothing before the drive.
+
+  The curator then doubted one line of it, by which a negative power raises an
+  error. They remembered a decision that splits by case. It did: a whole number
+  to a negative power raises an error unless the result is whole, and a float
+  or rational number gives the fraction. The line had given one case for the
+  whole decision. The coordinator wrote the decision out again with an example
+  for each case. It also sorted the asks by kind, and said what the answers to
+  the first three had changed.
+worked: >-
+  After these two messages the curator wanted to go through the asks, and
+  answered the next one at the first reading. But they asked once more how it
+  had come onto the agenda, since it was not on the way to the goal.
+from:
+  matter: bce62975-77b2.1 d2ff5b39-be7e.1 9e4f334c-7cc9.2 c7164b92-8ecf.14
+  wrong: 59889d6e-e509.1 11ca8b7c-33ef.2 c7164b92-8ecf.4,5,7,12,14,15
+  why: f2e263cc-1966.2,4,10 fc4ffb89-5443.2 ac7dfd03-86a5.2
+  done: f2e263cc-1966.3,6,8,9,10,11 57cee117-923e.1 2642157b-de62.1,2,3,4
+  worked: 573dc146-6b3d.1 c2785166-4201.2,3
+phases: 53
+kind: >-
+  explaining to the curator, reports that are too short, the purpose of a
+  question

@@ -1,0 +1,76 @@
+episode: >-
+  Review queue, the review list with what batches decided by themselves and the
+  curator judges later: it grew to 189 items and faster than it was worked off,
+  since no item said by when it is needed; a worker gave each one the point of
+  the work that needs it, and only seven were due
+when: 2026-10-20
+matter: >-
+  A choice that a batch makes where the record says nothing lands with a
+  default. It goes on the review list of its batch and from there into the
+  review queue, one file for all batches, sorted by theme, for the curator to
+  judge later. The curator was ready to put two open questions off to later,
+  but wanted to know when later is, and wanted no list that nobody looks at.
+wrong: >-
+  The queue held 189 open items. 56 were consequential: they touch a decision
+  of the curator, or the sources do not settle them. 133 were routine, small
+  choices with a default. In 18 days the curator's answers had closed 35 items
+  and later repairs another 35, while each batch added 6 to 18.
+why: >-
+  The coordinator found the cause in the items themselves. Each named its
+  default and none a time, so later came to mean never, unless something forced
+  a question.
+method: >-
+  An Opus worker read each item with its source and the plan and wrote one line
+  under it: by when it is needed, and in a clause which entry of the plan, row
+  of the gap ledger or file shows that. The points to choose from were events
+  of the work and not dates: the batch that runs now, a named later piece of
+  work that builds on the item or would change it, the switch-over, microGPT
+  compiling, microGPT fast, or never, if nothing later builds on it and it can
+  be undone at any time. An item that a later decision, repair or closed row
+  had answered was moved to the settled ones, with what answered it. In doubt
+  it stayed open with the reason. The worker changed no item's text and no
+  decision. If an item stood among the routine ones and was consequential, or
+  the other way round, this was only reported.
+done: >-
+  The coordinator proposed to bring the items by need, and set two other ways
+  beside it, 179 messages or one long page. By need, the items of the running
+  batch come when it has landed, one in a message. An item for a later piece of
+  work comes before that piece. The ones that nothing needs go on one page for
+  each phase, which the curator skims, marking what should be opened again. And
+  at each landing only what changes one of the curator's decisions or microGPT
+  is put to the curator, so that the list grows less.
+
+  The curator took this way for the items of the running batch, and wanted to
+  decide about the rest after that.
+worked: >-
+  Ten items were stale, since later decisions or repairs had answered them. Of
+  the other 179, 7 were needed by the batch that was running, 22 by a named
+  later piece of work, 12 before the switch-over, 9 before microGPT compiles
+  and 1 before it is fast. 128 were needed by nothing. So the list had looked
+  long and overdue, and seven items were due.
+
+  The look at the sources also found two choices that went against a decision
+  of the curator, one on the team's demo programs and one on operations of
+  lists. By the skill such a thing goes to the curator at once and not on a
+  list. The coordinator had just proposed to put the one on lists with those
+  that are never needed.
+open: >-
+  One of the seven was settled by another answer of that day. Of the other six
+  only the first was put to the curator that day, and three attempts did not
+  make it clear what there was to decide. How the other 172 reach the curator
+  was not decided.
+from:
+  matter: 08e339b2-bde5.1,2,10 5991ebcf-a021.3
+  wrong: dd68f4ea-b926.1,2 08e339b2-bde5.3,4,5
+  why: dd68f4ea-b926.3
+  method: dd68f4ea-b926.4 979db37f-b282.1
+  done: >-
+    dd68f4ea-b926.5,6,7 6ce5ba62-0b06.9,10,11,12 a915ef3c-73d5.18,19,20
+    a9e2b8d7-c8d3.1,2
+  worked: 6ce5ba62-0b06.8,13,14 dd68f4ea-b926.9
+  open: 1aa8494d-6884.1,2 85818fdb-9d63.4 a9e2b8d7-c8d3.2
+commits: 4968ba966a the sorted queue
+workers: aa49abd5c9e00bfe9 the sorting
+docs: coordinator/review-queue.md
+phases: 53
+kind: a list that only grows, what reaches the curator and when

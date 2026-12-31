@@ -1,0 +1,117 @@
+episode: >-
+  Asks, the questions put to the curator, and who decides a fork: options that
+  were no real choice, and type-system questions that the curator could only
+  answer by a coin flip; since then the coordinator settles by itself what
+  three principles settle, and an ask weighs its options against each other
+when: 2026-10-13 to 2026-10-14
+matter: >-
+  Climb batch 14 waited for design decisions about Fortress's type system. The
+  coordinator puts such a question to the curator as an ask: the question, its
+  context, numbered options and a recommendation. The curator takes the
+  decisions, knows little of type theory, and wanted to decide on grounds and
+  not by trust in the recommendation.
+wrong: >-
+  Three asks of one evening failed, each in another way.
+
+  The first was about the type of `self` in a trait whose parameter stands for
+  the type that implements it. It described each of three ways by itself and
+  recommended the first. Then it said what a yes would add to the batch and
+  what a no would leave undone. So the only thing weighed was the recommended
+  way against doing nothing, and the curator could not choose among the three.
+
+  The second was about when an object counts as defining an abstract method
+  that it inherits. It offered two ways, and a check by Fable, the largest
+  model, had ruled out one of them four days before. The curator saw a single
+  credible option, and asked why the question had come at all. The coordinator
+  conceded that it should have asked for one yes to a changed sentence of the
+  specification.
+
+  The third was an edge case of the answer to the first. It called one option
+  the rule as the curator had worded it. But the curator had only answered with
+  the number 1, and all words of the rule were the coordinator's. The curator
+  said that these were no informed decisions but the flipping of a coin.
+why: >-
+  Two places of the coordinator's skill produced this. The fourth part of an
+  ask was "What a yes commits the curator to, and what a no costs", although
+  another rule said to offer no option that does nothing. And the list of the
+  decisions that belong to the curator held one that "answers a cross-area
+  question" and one that "chooses among ways that the record does not settle".
+  Besides, by a rule of the record, a change that goes against the wording of
+  the specification was the curator's to decide. The second question came by
+  that rule, although all evidence pointed one way.
+
+  The third ask came from a gap in what the first one had said. The first
+  rested on a ruling by a Fable worker, by which every library type that
+  implements such a trait passes itself as the parameter. The search behind the
+  ruling had missed four declarations that do not. The review of the batch's
+  plan found them, and the third ask was what to do about them.
+done: >-
+  The coordinator wrote the first ask again, with what speaks for and against
+  each option, one beside the other. In two more rounds the curator asked what
+  the team's later texts say, which own earlier decisions bear on the choice,
+  and what follows from it, and then chose.
+
+  Then the coordinator proposed who decides what, and the curator agreed. Three
+  principles settle most forks: the team's later word counts more than its
+  earlier one, the library shows the way as the team wrote it, and peer
+  languages show what works. If those that speak to a fork point the same way,
+  the coordinator decides it and puts it on the review list, which the curator
+  reads later. To the curator comes a fork that touches the goal (microGPT, its
+  speed, its readability), one that would reverse a decision of the curator,
+  and one that the principles do not settle. Such an ask starts with a short
+  primer in plain words with a Fortress example. The three principles were
+  nothing new to the curator, since they are among the nine steps by which
+  forks were already investigated (the skill lists them in
+  `references/road.md`).
+
+  On the same day the skill writer put this into the coordinator's skill, for
+  forks of every kind and not only for type systems. The fourth part of an ask
+  became "How the options weigh against each other: what each gains, and what
+  it gives up, next to the others". "Answers a cross-area question" left the
+  list. A cold read of the changed lines gave 31 remarks, and 29 were followed.
+not_taken: >-
+  A stricter line for the skill: never to give the wording of an entry or a
+  ruling as the curator's words, even where it records the curator's choice.
+  The skill writer had put it in place of an older line. The curator feared
+  that it would lead to dictated ramblings being recorded word for word, and
+  asked whether the skill had not had such a rule already. It had two. So the
+  coordinator called its slip in the third ask a breach of a rule and no gap in
+  the skill, and had the old line put back.
+worked: >-
+  The coordinator settled the third question itself, in favour of the library
+  as the team had written it, and the reviews of the batch's plan caught two
+  faults of that decision before anything was built. One found that it was
+  unsound for objects and limited it to traits. The other found that the part
+  of the checker where the rule would stand had no access to what the rule has
+  to read.
+
+  When batch 14 had landed, the coordinator put 2 of its 20 open items to the
+  curator and settled 18 itself, each with its ground on the report's page. One
+  of the two should not have come either. How to type a parameter of a local
+  function in the library followed from an earlier decision of the curator. The
+  curator did not recall it, and suspected that it was one of the coordinator's
+  defaults that they had once accepted. What was left was engineering, to make
+  the interpreter follow that decision without breaking six tests, and a probe
+  was sent to measure it.
+from:
+  matter: 96d7978e-9745.1,4 7176cccb-1f64.2 7ee153fb-5edf.3
+  wrong: >-
+    96d7978e-9745.4,5,6,7 7176cccb-1f64.1,2 bb789476-6c95.1,2
+    469eef30-5d20.2,3,4 d2fd2a99-3fba.4 9db9f63d-976c.2,3 7ee153fb-5edf.1,3
+  why: a4a61b8b-2a18.1 d2fd2a99-3fba.3 767eb128-17f9.2,3
+  done: >-
+    a4a61b8b-2a18.4 904bb808-9b63.2,3,5 80bd5c6c-5e43.1 6aec2824-daef.1
+    767eb128-17f9.8,9 42d5d100-f3c3.1,2 252353b6-935a.1 2c13ee55-4bc8.1
+    6d122083-c895.1,2,3 4a8043c4-3d57.4
+  not_taken: d3110df7-abbe.1,4 33ea7c12-6997.1,2,4 4a8043c4-3d57.3
+  worked: >-
+    767eb128-17f9.4 58863075-735e.2 a9f440fa-03db.5 b1bedd46-80fc.2,3,4
+    67a25362-71bf.10,11 e366033c-d8c7.4,5,6
+commits: cb9213556b the skill's new rules, c74f01d5a1 the cold read's remarks
+workers: >-
+  a9e576dc85906ec59 the plan's review by Opus, a6f722cae8dfce0e2 the one by
+  Fable, a65fdb4f85b8275df the cold read
+docs: coordinator/climb-batch-14-review.md
+phases: 50
+kind: >-
+  questions to the curator, who decides what, rules of the coordinator's skill

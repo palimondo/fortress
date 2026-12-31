@@ -1,0 +1,123 @@
+episode: >-
+  Unclear ask on the element rule of `Vector` and `Matrix` (P-86), put three
+  times, and a blind test whether the coordinator's long context was to blame:
+  a fresh writer with the same reasoning repeated the mistake, while two that
+  had to check the premise at its source found it false
+when: 2026-10-20 to 2026-10-21
+matter: >-
+  The coordinator put the first item of the review queue to the curator. Since
+  10 October the elements of a `Vector` or a `Matrix` had to be numbers of a
+  type that has plus, minus and times. One rule on the whole type demanded
+  this, also where a function only copies elements. The question was whether it
+  may stay so. After three attempts the curator still could not tell what was
+  to be decided, and held the coordinator's context, 537K tokens at that time,
+  for the cause.
+wrong: >-
+  The first attempt had four options. One kept the rule. Each of the other
+  three would have undone a decision or work that had landed, and nothing said
+  why anybody would choose it. The ask said neither what had landed nor why
+  this was a question. The curator called it a cargo cult: the skill asks for
+  options, so options are made up.
+
+  The second had two options and asked whether the curator accepts the rule
+  although it goes against the words of P-86. P-86 is an entry of POSITIONS,
+  where the curator's decisions stand, and it says that each operation is
+  checked for what it needs itself, with no one rule for all that would shut
+  out arrays of integers. The curator neither recognized the entry as their own
+  words nor understood it, and took the question for one about operators
+  between a matrix and a number.
+
+  The third took the question back in part, since probably nothing was to be
+  decided, and explained it anew. The curator still found it very unclear.
+why: >-
+  P-86 was not the curator's decision. It was the coordinator's summary of a
+  review by Astra, an assistant of another vendor. The curator had once said
+  yes to taking that review's checks into the briefs of one batch. And its
+  reason was out of date. In the draft that Astra had read, the integers had no
+  times of their own, so a rule that asks for times would have shut them out.
+  In the library as it was built they had it, from the day after the review.
+
+  The coordinator saw that the rule shuts out no integers. It did not see that
+  P-86 had never been decided by the curator, since in three attempts it wrote
+  from the record and never looked up what the curator had said. So it
+  explained better and better a conflict that did not exist.
+
+  The length of the context was not shown to be the cause. The writer who had a
+  fresh context and the same premise made the same mistake.
+test: >-
+  The coordinator first gave two fresh workers, one on Opus and one on Fable,
+  the record and its three failed attempts with the curator's reactions. The
+  curator objected that this was no test: it had to be seen whether a fresh
+  writer does better with what the coordinator had had.
+
+  So a third worker on Opus got only the situation, the coordinator's reasoning
+  before the first attempt, and the skill's form for an ask. It got no failed
+  attempt, no reaction, and no order to write more clearly.
+
+  The brief of the first two had something else as well, and that made the
+  difference. They were to find out by themselves what landed, why it is on the
+  list "and whether that is right". For P-86 the brief sent them to the entry's
+  history and to the curator's own words behind it, with the tools for both:
+  `facts-extract.sh 'history:P-86'`, and `curator-profile/show.py`, which
+  prints any message of the curator's by its time. They were to say whether a
+  real decision remains, and to say so plainly if none does. "Do not invent
+  options to fill the form. If only one way makes sense, say so." An option was
+  to be offered only if a person would choose it for a reason that is given.
+
+  A Sonnet worker traced the origin of P-86 at the same time. The curator got
+  all four texts word for word in one file.
+worked: >-
+  The third worker, who had no such order, wrote an ask in good form on the
+  false premise. It named P-86 as something the curator had taken, offered two
+  ways, one of them in two forms, and said that neither path builds `where`
+  clauses, which had not been true since batch 17.
+
+  The two others found that P-86 is not in the curator's words and that its
+  reason is false, and both said that no decision remains. But the one on Fable
+  also wanted the record to say that the curator had decided the rule on 10
+  October. That day the curator had answered another question with "option
+  two", and the worker quoted the text of option one for it. By its proposal
+  the record would have got one more decision that the curator never made.
+
+  The two also listed the places in the record that still called the question
+  open. But only the third, with its false premise, named a real consequence of
+  the rule: two functions of the model programs, `gather` and `ravel`, only
+  copy elements and do not ask for times, so by reading the compiled checker
+  will refuse them.
+
+  The coordinator said at first that two of the drafts agree. The curator had
+  read them as contradicting each other, and did not accept that. After a
+  compaction the coordinator started with the drafts alone, without FACTS,
+  POSITIONS and INDEX. It checked at its source each statement on which the
+  drafts differ, and wrote where the curator's reading was off, what P-86 is,
+  and what each draft had right and wrong. And it named the small decision that
+  does remain: to keep the one rule and have `gather` and `ravel` ask for
+  times, about three lines, or to let each function ask only for what it needs,
+  once the code generator can compile the `where` clauses which that takes. The
+  curator accepted the correction and found this well grounded.
+open: >-
+  Whether the two functions are refused had been read from the code and not
+  measured. How many more entries of POSITIONS are not the curator's was not
+  known. All batches were on hold for that question. What the length of the
+  context does was not settled either: the good explanation came from a fresh
+  context, but also from the drafts and from the sources.
+from:
+  matter: 5991ebcf-a021.3 497656dc-8660.2 85818fdb-9d63.1,2
+  wrong: >-
+    5991ebcf-a021.5,6,7,8 1aa8494d-6884.1,2,3,4 9f0aa7d8-4d18.2,4,6,7
+    795d3fbd-01b6.1,4 c284cf13-aadf.2,6 85818fdb-9d63.4
+  why: 8be4ec00-2526.8,10,11,12 4a24a2fd-ee64.5,6
+  test: 97934f09-e472.2 1b3f4f92-88d7.1,3 c6a8f852-d8ff.1,2 89da600b-c3aa.1
+  worked: >-
+    8be4ec00-2526.1,4,6,8,9 497656dc-8660.5,6 b178bc78-0cf3.11
+    1920fbf4-8b46.7,8,9 4a24a2fd-ee64.1,4,8,9,10,11 94851b1f-9fa9.2,11
+  open: 4a24a2fd-ee64.4,13 b178bc78-0cf3.15 94851b1f-9fa9.16
+workers: >-
+  aec3dd16b5e9e0dac Opus with the failed attempts, a32ae1cc3f4f199f8 Fable with
+  them, addd5f202071da0bf Opus without them, a254b6907c2833ea3 the origin of
+  P-86
+docs: reviews/item31-drafts.md
+phases: 55
+kind: >-
+  explaining to the curator, a false premise in the record, a blind test of
+  writers

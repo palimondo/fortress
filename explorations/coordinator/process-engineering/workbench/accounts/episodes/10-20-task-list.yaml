@@ -1,0 +1,86 @@
+episode: >-
+  Task list shared by the coordinator and all batch agents: 217 old to-dos of
+  finished batches were pasted into their contexts again and again, up to 15
+  percent of the input of a batch's agents; the coordinator wanted to forbid
+  the tool, a study showed that an empty list is hardly used, and each landing
+  now sweeps it
+when: 2026-10-20
+matter: >-
+  Claude Code has a tool in which an agent keeps a list of its steps. The
+  coordinator's session and all agents of its batches share one such list, and
+  Claude Code shows it to each of them again and again as a reminder. The
+  curator had noticed that the coordinator's context fills quickly, and asked
+  whether it delegates too little.
+wrong: >-
+  Since the last compaction, reminders with 217 to-dos had come 22 times. They
+  were steps of agents from six batches that had landed, such as writing a
+  report. The coordinator took them for a third of all that had entered its
+  context, by the size in which they are stored.
+why: >-
+  Nothing takes a finished to-do off the list, neither the tool nor the end of
+  a run. 209 were marked as done. The other 8 were each the last step of an
+  agent, which had returned its result without marking it. The coordinator had
+  seen this a week before, deleted 59 to-dos one by one, and neither looked for
+  the cause nor told anybody.
+method: >-
+  The coordinator proposed to forbid the batch agents the list. The curator
+  objected: if workers use it by instinct, they should keep it, and the landing
+  should sweep it. And a ban needs evidence that the list gives them nothing.
+  So a Sonnet worker answered questions from the transcripts of 158 batch
+  agents: who writes to the list, who gets which reminders, whether anybody
+  reads a to-do back or acts on one, whether agents without a list leave out
+  more steps, what it costs, and whether the last steps marked as open had been
+  done.
+
+  - No text of the project mentions the list. The agents begin by themselves,
+  and the more to-dos the first reminder shows, the more of them do: 2 of 6
+  with an empty list, 24 of 25 with more than 120 entries. Dates and versions
+  changed along with this, so the study called it no proof.
+
+  - 97 percent of the entries that an agent saw were those of other agents.
+
+  - Nobody ever read a to-do back. After a restart of the machine, 4 of 6 new
+  agents ticked off the to-dos of the agent before, but only after they had
+  read its transcript and done the steps again.
+
+  - Agents with and without a list all reached their final steps.
+
+  - The reminders took 1 percent of the agents' input in batch 14, when the
+  list was short, and 15 percent in batch 19. In the coordinator's own context
+  they were a third as large as it had thought, since the stored form is three
+  times as long as the text that the model sees.
+done: >-
+  The agents keep the tool. The coordinator had moved the old to-dos away the
+  same morning, and a small script now removes them as the first step of each
+  landing (`explorations/coordinator/tools/sweep-tasks.py --delete`). The
+  curator thought that a clean list needs no rule. The coordinator disagreed on
+  one point: the sweep has to stand in the steps of the landing, since a
+  compaction makes the coordinator forget it, as after the first clearing. It
+  is a step for the coordinator and no rule for the agents.
+
+  The coordinator asked for a yes to this line in the skill. The answer was
+  "Sure. Go ahead.", under the quote of another question, one that the curator
+  had already answered. The coordinator took it as the yes to the line, said so
+  in its reply, and the curator did not object.
+worked: >-
+  Batch 20 started with an empty list. One of its 8 agents wrote to it, and the
+  reminders took 1.0 percent of the batch's input.
+from:
+  matter: 21608b78-2a34.1,2 5e9ef4d4-8bc4.1,2
+  wrong: 5e9ef4d4-8bc4.2 dd68f4ea-b926.10
+  why: dd68f4ea-b926.11,12,13 6ce5ba62-0b06.7
+  method: >-
+    dd68f4ea-b926.14 979db37f-b282.2,3,4,7,8 e3f07a74-aa57.3,4,5
+    6ce5ba62-0b06.2,3,4
+  done: >-
+    6ce5ba62-0b06.5,6 4f8c05e6-ae76.3,4 c2835993-fe75.5,6,8 205cf687-b552.1
+    a915ef3c-73d5.1
+  worked: c2835993-fe75.5 2b0509c7-475a.2
+commits: 222c9d5fe9 the sweep in the steps of the landing
+workers: ae031c3423f8fd42c the study
+docs: >-
+  coordinator/process-engineering/task-list-archaeology.md,
+  coordinator/tools/sweep-tasks.py
+phases: 53
+kind: >-
+  what fills the context, a ban that needs evidence, leftovers of finished runs

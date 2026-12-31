@@ -1,0 +1,79 @@
+episode: >-
+  Plan review before a batch: an Opus review was put ahead of Fable's for climb
+  batches 14 and 15, by a remark of the curator that was meant for something
+  else; measured, the first review spares the second nothing, and two write
+  about twice as many tokens as one
+when: 2026-10-14 to 2026-10-15
+matter: >-
+  Before a climb batch starts, a reviewer checks its plan against the code and
+  the record. The batch manual gives this to one worker on Fable, the largest
+  model, and batches 9 to 13 had it so. A token of Fable counts against the
+  usage limits three to four times as much as one of Opus.
+wrong: >-
+  Batch 14's plan was reviewed by an Opus worker, who looked at it once more
+  when two answers of the curator had been written into it. It got Fable's
+  review only after the curator had asked whether Fable had seen the plan.
+  Batch 15's plan got both reviews again. The curator noticed it and asked
+  whether that had always been so.
+why: >-
+  On 13 October, about the consolidation of FACTS and POSITIONS, the curator
+  had been dissatisfied with Fable, which wanted to keep everything as it was,
+  and had allowed Opus checks in its place. The coordinator took this for all
+  reviews. As a general line, "An Opus worker is enough for a check", it also
+  stood in the new skill. For batch 15 the coordinator then repeated what it
+  had done for batch 14.
+done: >-
+  Fable reviewed batch 14's plan before the launch. It was told to read the
+  Opus review first, to build on it and to change only what was wrong. In the
+  skill, the line on Opus moved to the part on consolidations, and one Fable
+  review of each batch's plan was written in.
+
+  The curator then thought that two steps might be worth keeping, if the path
+  that Opus scouts makes Fable's review cheaper. A Sonnet worker took from the
+  transcripts, for each plan review since batch 6, the model, the tokens
+  written, the minutes, the number of changes and the size of the plan.
+worked: >-
+  Ten Fable reviews with no other before them wrote 486K tokens in the median
+  and made 11.5 changes. The Opus review of batch 14 wrote 495K and made 12
+  changes, the one of batch 15 wrote 473K and made 10. Fable after Opus wrote
+  385K with 6 changes for batch 14, and 722K for batch 15. So the scouting
+  saved nothing that shows. Against the limits, an Opus review costs about a
+  third of Fable's.
+
+  The second look of the Opus worker at batch 14 wrote another 608K tokens for
+  6 changes. 496K of these went into reading its whole context again, since the
+  cache had run out in a wait of 16 minutes.
+
+  On batch 14 the two found different things. Opus found that a rule which the
+  coordinator had added was unsound for objects, and four declarations that an
+  earlier search had missed. Fable, after it, found that the same rule needs a
+  part of the checker that has no access to what the rule reads, which Opus had
+  passed over twice. What Fable alone would have found of Opus's points cannot
+  be told, since it came second and built on them.
+
+  Batch 16's plan had the one Fable review again: 676K tokens and 13 changes.
+  One of them took out a repair that would have stopped every `SUM` in the
+  interpreter.
+
+  At a question of the curator on 14 October, the work around a batch was
+  counted for the first time. Batch 14 had cost about 9M tokens. The run took
+  4.8M of them, the plan with its reviews 2.7M, and the landing 1.45M.
+open: >-
+  Whether Opus could take over the one review, at a third of the cost against
+  the limits, was left to the curator. The measurement cannot say how good each
+  review is by itself.
+from:
+  matter: a9f440fa-03db.1,2 1f2a63e7-819d.3
+  wrong: 4418bf34-ed69.3 3a4cdab0-5743.2 b50e43b6-0ea1.1,2 a9f440fa-03db.3
+  why: 01df8cd2-4956.1,3,5 3a4cdab0-5743.3 830987d4-c486.1,3 a9f440fa-03db.3
+  done: 830987d4-c486.2 b6e4a5e9-e40b.1,2 14b58ef4-f865.1,2,5 a9f440fa-03db.6
+  worked: 1f2a63e7-819d.2,3 a9f440fa-03db.5 48788e86-5839.1 b80883e7-df6b.7,8
+  open: 1f2a63e7-819d.4,6
+commits: cb9213556b the lines in the skill
+workers: >-
+  a9e576dc85906ec59 batch 14's plan by Opus, a6f722cae8dfce0e2 by Fable,
+  a570fdb6168d041b0 batch 15's by Opus, a0f5ddf83b0698508 by Fable,
+  a10e141cbe0276c4b batch 16's by Fable, aa24fc31680badccd the measurement
+docs: coordinator/climb-batch-14-review.md
+phases: 50
+kind: cost of a batch, a checking role twice, a remark taken for a rule

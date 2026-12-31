@@ -1,0 +1,89 @@
+episode: >-
+  PLAN consolidation, the first: PLAN cut from 519K to 115K characters, since
+  more than half of it was finished work that no step ever took out, and two
+  thirds stood in another file as well; since then each landing moves closed
+  items to PLAN-history
+when: 2026-10-14 to 2026-10-16
+matter: >-
+  PLAN holds the phases of the work, the questions for the curator in the order
+  in which they are needed, and what is parked. The curator noticed its size
+  and asked how anybody works with it. Unlike FACTS and POSITIONS, it had never
+  been consolidated.
+wrong: >-
+  PLAN had 510K characters. The coordinator read its first section of 1K at
+  each boot, and a brief named the sections that a worker needed. Nobody read
+  it whole. The lists of what each of ten batches had left for the curator's
+  review took 197K alone.
+why: >-
+  A Sonnet worker mapped the file line by line. It gave each item a status,
+  with the decision, the commit or the row of the gap ledger that shows it, and
+  named the other places where the item stands. 54 percent of the text was
+  answered, built or outdated. 68 percent stood elsewhere too: in the review
+  queue, into which the lists had been sorted four days before without leaving
+  PLAN, in the gap ledger, or in the records of the batches.
+
+  Nine tenths of the growth had come with landings. At each one three write
+  into PLAN: the gather, which is the batch's worker that merges the changes,
+  the review of the merged batch, and the coordinator, who afterwards files
+  what is left open. Several lines of the coordinator's skill and of the batch
+  manual send text there, and the map found none that takes any out. FACTS and
+  POSITIONS had a history file and a regular pass, and PLAN had neither.
+  Removal was also costly: some 540 references in other files named a line
+  number of PLAN.
+method: >-
+  1. Map first, with a cheap model that only reads, and let the map be the
+  input. It also estimates what would be left, here 60K to 90K.
+
+  2. An Opus worker consolidates by these rules. An open item stays. If its
+  text also stands in another place, PLAN keeps one line with what is asked,
+  its default and a pointer, and anything that only PLAN had moves to that
+  place. A closed item goes word for word into a new file, PLAN-history, under
+  its old heading, and a script extracts it so that nothing is typed anew. A
+  built phase or batch becomes at most one line with its commit. An item that
+  cannot be classified stays as one line, with the reason, in a group "Not
+  classified, to check". The estimate is no cap, since an open item keeps what
+  a reader needs to act on it.
+
+  3. What others hold on to stays: the numbers of the questions, gaps and all,
+  and the headings that the batch script looks up. The review queue's 229
+  references were changed from line numbers to a heading and an item. The 313
+  in other files were left, and the head of PLAN names the commit in which they
+  can be read.
+
+  4. The missing step goes into the rules of a landing: what the batch built or
+  answered, and what is found stale, moves to PLAN-history, and an open item
+  whose text stands elsewhere shrinks to one line. The same worker wrote it
+  into the batch manual (`coordinator/climb-batch-workflow.md`), and the skill
+  writer took it, shortened, into the landing's steps in the coordinator's
+  skill on the same day.
+
+  5. A script checks that every line of the old PLAN stands in PLAN or in its
+  history. The coordinator then looks whether an open item went to the history
+  by mistake.
+worked: >-
+  PLAN went from 519K to 115K characters in one run of about 1M tokens, after a
+  map of 0.45M. PLAN-history took 472K. The review queue grew from 99K to 125K,
+  since a place named by its heading is longer than a line number. PLAN stayed
+  above the estimate because the open items of batch 14 stood nowhere else
+  (15K) and batch 15 had just brought a list of 12.5K. The check found no open
+  item lost. On 16 October PLAN had 117K.
+open: >-
+  About half of PLAN was still lists of items for the curator's review, one for
+  each batch. 17 proposals of earlier reviews, on how batches should run, stood
+  unclassified.
+from:
+  matter: 1ea54a49-d7e6.1,2 3d1df76d-b48f.4
+  wrong: 8dab8264-6eaf.2,3,4
+  why: 0b90cddc-cdeb.3,4 3d1df76d-b48f.3
+  method: 0b90cddc-cdeb.2,3 dc904768-ae2a.1,2
+  worked: dc904768-ae2a.1 f82b3268-efc3.8 ed32d19b-dc80.1
+  open: ed32d19b-dc80.1
+commits: >-
+  6a3e207839 the map, ad56edb62f the consolidation, 401d81de15 the step in the
+  coordinator's skill
+workers: a438e94fca106d105 the map, af7ca90cb0740688f the consolidation
+docs: coordinator/evidence/plan-map.md
+phases: 50
+kind: >-
+  record that has to shrink, a file that is only added to, one thing in several
+  places

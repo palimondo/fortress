@@ -1,0 +1,56 @@
+episode: >-
+  Resident compiler for the tests, not built: the test suites already run in
+  one JVM each, and starting a JVM for each single command took at most 1.8
+  percent of the workers' time, measured from their transcripts
+when: 2026-10-16
+matter: >-
+  The curator supposed that each test program starts the compiler anew, warms
+  it up and throws everything away, and asked whether a compiler that stays
+  running in the background, as Scala once had one, would speed up the test
+  suites.
+wrong: >-
+  Nobody knew what the starts cost. The coordinator could say at once that the
+  suites do not work in this way: each runs in one JVM, which compiles one test
+  after the other, and the library's checked form is read from the disk. Only
+  the commands that a worker types one by one, such as compiling or running a
+  single program, start a fresh JVM each time, and for those there was no
+  number.
+method: >-
+  A Sonnet worker took it from the transcripts of 267 workers of eight days,
+  with nothing run but a few starts of a JVM. Every shell command has a start
+  and an end there.
+
+  Each command was put into a class by what it runs, after a script that it
+  calls had been replaced by its text: a single Fortress command, a build or a
+  test suite, a run of the checker over the whole library, or anything else. A
+  run in the background returns at once, so its time was taken from the later
+  command that waits for its log. Without this, the single commands would have
+  seemed half as costly as they are.
+
+  Then two bounds. The start-up time times the number of starts is what a
+  resident compiler can save. The whole time of the single commands is the most
+  that anything of this kind could save.
+worked: >-
+  The single commands took 7 h 51 min, 17.5 percent of the time in commands and
+  6.4 percent of the workers' time. Running a one-line program with the
+  interpreter takes 3.0 s, starting a bare JVM 0.04 s. So a resident compiler
+  would save at most 2 h 13 min, 1.8 percent of the workers' time. Suites,
+  builds and the checker's runs over the library took 47.8 percent of the time
+  in commands, and there only a faster checker helps, which a batch was already
+  working on.
+
+  The curator wanted the result recorded so that nobody tries it again unless
+  something changes. The number became a fact (F-234) and the refusal a
+  decision with its condition (P-150): it is weighed again if that share grows
+  much, for example when programs are compiled often after the switch-over. No
+  limit was set for "much".
+from:
+  matter: 7c773a1b-6527.1,2,3,4
+  wrong: 1dd549e0-232e.1,4,6,7 ce3e3c57-72fb.1
+  method: 5e10a733-6191.1 1dd549e0-232e.7
+  worked: ac69e567-3b36.2,3,4 db507a11-0b40.2,3 85088a07-97b4.3,4
+workers: a5fd3ee07bd3cf0a3 the measurement
+docs: coordinator/process-engineering/fresh-jvm-commands.md
+phases: 50
+kind: >-
+  speed of tests and commands, measured and not built, a study of transcripts

@@ -1,0 +1,44 @@
+episode: >-
+  Boot after a compaction followed an old copy of the coordinator's skill:
+  Claude Code shows again the skill text that was loaded earlier in the
+  session, and that copy named a file, `references/boot.md`, that the rewritten
+  skill no longer had; the hook that orders the boot now says which file to
+  read
+when: 2026-10-14
+matter: >-
+  After a compaction, when a summary has replaced the long conversation, a hook
+  tells the coordinator to boot by its skill. On the evening before, the skill
+  had been written anew from scratch, and its part `references/boot.md` had
+  become a section of the skill's main file.
+wrong: >-
+  The boot began with an attempt to read `references/boot.md`, and the file
+  does not exist. The curator saw this for the second time and wanted the cause
+  removed. It was the third boot since the rewriting, and all three had begun
+  in this way, as a search of the coordinator's calls shows
+  (`.claude/skills/coordinator/scripts/workbench.py --calls
+  'Read(*boot.md*)'`). Each time the coordinator then listed the skill's files,
+  read the main one and went on.
+why: >-
+  The hook said to load the coordinator skill. But Claude Code shows after a
+  compaction, unasked, the texts of the skills that were loaded earlier in the
+  session. The copy of this skill dated from before the rewriting, and it looks
+  like the skill that is meant.
+done: >-
+  The text of the hook, in `.claude/settings.json`, was changed. It now orders
+  the coordinator to read `.claude/skills/coordinator/SKILL.md` with the Read
+  tool and to follow its section on the boot. And it says not to boot from a
+  copy that is shown from before the compaction, since that can be an older
+  version whose parts no longer exist.
+open: >-
+  Claude Code still showed the old copy after each compaction. The hook only
+  said not to follow it, and whether the coordinator then does so was not yet
+  seen.
+from:
+  matter: 5108864c-f0d4.2
+  wrong: 5108864c-f0d4.2,8
+  why: 1e555569-6dfe.2
+  done: 1e555569-6dfe.2 c1ba142f-caac.2
+  open: 1e555569-6dfe.2
+commits: 860e3c666a the old part removed, d2d12a1ec0 the hook's text
+phases: 50
+kind: boot, a hook of the platform, an outdated copy

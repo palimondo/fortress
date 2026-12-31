@@ -1,0 +1,112 @@
+episode: >-
+  `where` clauses: 13 of the 49 errors before the switch-over were filed under
+  a language feature that the team never finished, because a planner had noted
+  that fix for some of them, and the label was passed on as if the feature had
+  to be built; one probe tried every error both without and with the feature
+when: 2026-10-16
+matter: >-
+  The compiled checker had to report no error on the interpreter's library
+  before the compiled path could take that library over. 49 errors were left,
+  and the plan said of 13 that they wait for `where` clauses. Six of them were
+  in the fusion, a fast path of the library for a sum inside a maximum or a
+  minimum. Four were in `AnyList`, the type for a list whose element type is
+  not known, two in the zero and the one that an empty sum and an empty product
+  answer, and one in the order of lists.
+
+  A `where` clause puts conditions on type parameters. The team had designed it
+  and marked it as not yet supported. The curator is no language designer, did
+  not want the language extended where the team left no guidance, and asked how
+  this feature came to stand on the way to a fast microGPT, which does not use
+  it.
+wrong: >-
+  The coordinator had carried the label through its reports, as 12 or 13 errors
+  that wait on a language feature not built yet, and put `where` clauses on the
+  day's list between the open answers and the arrays. The worker that drafted
+  the day's questions got the feature as one of its three subjects and wrote
+  two questions on the meaning of the specification's text. No error depended
+  on either. The curator asked in five messages why this was on the agenda and
+  whether it was needed, and also took it for a consequence of an earlier,
+  narrow use of such a clause in the array code, which it was not.
+why: >-
+  The plan of batch 10 left the six errors of the fusion out and said that they
+  wait for `where` clauses. An earlier ruling had allowed the fusion to be
+  dropped instead, but the planner did not want to lose the team's fast path,
+  and chose to wait. The other seven joined them later for other reasons: a
+  comment that the team had left at `AnyList`, or a sentence of the
+  specification. So the label named the first fix that somebody had thought of,
+  and it was read as a finding that the feature is needed. Nobody had traced
+  each error to its cause and tried another fix.
+method: >-
+  A single Opus worker measured, with the order to recommend no change of the
+  language. The coordinator had proposed a rule for the choice: where the team
+  left something for a case, such as a comment, a test that runs or a written
+  design, that is followed. Where it left nothing, the library's own means are
+  used and no language is added. The curator decides only what neither covers.
+
+  1. For each error, trace the cause to its line. Then try to clear it by an
+  edit of the library that uses only what both paths already run, the library's
+  own devices first: a declaration moved to where the condition on its type
+  holds, a narrower condition, a checked cast. Build each edit as a patch in
+  the probe's own copy of the tree. Say which errors it clears, which tests and
+  which results of programs change with it, and what it costs. At the end, run
+  all edits together once through the tests and the count of the errors.
+
+  2. Where no edit works, say what the team left for the case and which
+  smallest piece of language it would take.
+
+  3. While this ran, the curator, who now saw the point of the feature, asked
+  for the other half too: build the narrow forms of the clause in a prototype
+  of the checker, tests first. The worker got the order to finish the first
+  half and write it down before it began the second, so that the wish for the
+  feature could not colour the search for other ways. Both halves came back in
+  one report.
+worked: >-
+  Ordinary edits of the library cleared 12 of the 13 errors, and the errors
+  fell from 49 to 37. The thirteenth, the order of lists, needs a condition on
+  what a type extends, and a prototype of that in the checker cleared it.
+
+  The second half showed that the label had not even named a full fix. With the
+  clauses built as the team had written them, the errors fell only to 43: four
+  of the six in the fusion went, one of the four in `AnyList`, and the one in
+  the order of lists.
+
+  The coordinator's message on the report led with the first half and presented
+  one edit as good as done, the removal of the fusion. The curator objected to
+  deleting it and asked where the results of building the clauses were. The
+  coordinator conceded that removal was a poor default.
+
+  With both halves side by side the curator then decided within an hour of
+  talk: build the forms that the team wrote down and nothing beyond them, keep
+  the fusion, and clear the rest by library edits. A further probe tried a
+  version of the fusion's method that the team had left commented out in the
+  library. With one change in its declared result, and with the `where`
+  conditions, it cleared all six errors of the fusion and kept the fast path.
+open: >-
+  With that version, a sum of sums over nested generators stops in the
+  interpreter, which cannot infer the type arguments of a generic method. No
+  test reaches it. Whether the interpreter should learn that first waited for
+  the curator. The code generator refused every `where` clause, also the one in
+  the array code.
+from:
+  matter: 28f6addf-1fef.7,8,10,11 5d1ae9e3-2020.4,6 744b99d4-7183.2,4
+  wrong: >-
+    4c892ac1-7de9.2 a6f1f2d3-5b38.8 991d42e2-970e.3 5d1ae9e3-2020.1
+    91cd6e3f-ad90.2,3 c4652bdc-807a.11,12,13 77804815-cbf7.5,6
+  why: 91cd6e3f-ad90.2 c419729c-9bbc.13,15 e2b2d146-4db5.1,2 9c256577-3ecb.2
+  method: >-
+    744b99d4-7183.7,8,9 00aac398-9192.1 52c822b6-57ea.5,8 742ae3cb-9ea2.1,2,6,7
+  worked: >-
+    80b48486-8a01.2,3,5 bda29f4d-8d5f.1,9,10,12 bb3140a9-b255.2,3,4,5,8,9,16
+    d2a629c1-c4f9.1 23dfe54f-24d1.2
+  open: 23dfe54f-24d1.3,5 bb3140a9-b255.12
+workers: >-
+  a92c449e72e694ae0 the draft of the day's questions, a8298993a636463bf the
+  measurement in two halves, a1926baf248c89567 the team's commented version
+docs: >-
+  perf-probes/where-clauses/REPORT.md,
+  perf-probes/generic-distribute/REPORT.md, coordinator/CLIMB-BATCH-10.md,
+  coordinator/evidence/open-asks-2026-10-16.md
+phases: 50
+kind: >-
+  a label taken for a finding, a probe that tries both ways, how far to extend
+  the language
