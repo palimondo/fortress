@@ -215,7 +215,7 @@ const SCEN = [
       commit: ['return each program in `candidatesRouted`', 'has to run with nothing beside it', ' TESTED=abc9999',  'git push --atomic origin main main:claude/worker-brief-fable-vnnuv8 main:blinded-fable', '## Points that stand open\n\nNone.'],
       gather: ['ant compileAll', 'that row gets its number now', 'tools/expected-failures.sh'],
       record: ['goes in twice', 'ledger.py close N --commit', 'under "Left for the coordinator"', 'grep -n -w -E "R-($N)" explorations/coordinator/PLAN.md explorations/coordinator/review-queue.md', 'A value that walk prints.', '**The gate runs beside you on this same tree,**', '## What the gather returned'],
-      ['skeptic:' + R(0)]: ['You attack rung', 'run `fortress typecheck` on it once', 'What the worker returned'],
+      ['skeptic:' + R(0)]: ['You attack rung', 'run `FORTRESS_LIBRARY=one bin/fortress typecheck` on it once', 'What the worker returned'],
       ['rung:' + R(0)]: ['Expected failure:', 'Why the first.', 'If it warns that the build is the base\'s'] } },
   { name: 'X1 somebody else committed on main while the gather worked: said, and in the result', over: { gather: gatherStub({ foreignCommits: ['fff1111 PLAN: a line'] }) },
     after: 'gather, gate, record, review, commit', landed: true, logHas: 'Commits on main that no agent of the batch made' },
