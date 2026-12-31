@@ -26,7 +26,6 @@ Worked out at each call: `events` (script), below.
 On trial, on this machine alone:
 - `across` (reader): ties between weeks for 80 of 261 matters; 66 of 100 right, 29 half (`../reading-blocks/ACROSS.md`).
 - `entries`, `screens` (scripts): the places that name an entry of the record; the usage screens.
-- `flow` (script): who was told what by whom, read, wrote, committed and gave back what, in the workers' transcripts too. `workbench.py --origin`, `--agent`, `--touched`, `--up` and `--down` ask it (`../DESIGN.md`, sections 4 to 6).
 - From the pilots of 24 December, five parts each, of no more use: `failures`, `failure-kinds`, `questions`, `moves`, `kept-back`, `reading-*`.
 
 **How far each reaches:** `annotations`, `glosses` and the lenses of a script grow with the talk. The others that readers made end at their last run: `across`, `way`, `mistakes` and `agreements` on 25 December, `phases` and `pleased` on 31 December, about 08:00. Whoever runs one again writes the new date here.
@@ -50,7 +49,7 @@ On trial, on this machine alone:
 - `map.py ID`: an episode, by any message in it: his points in full, commits, agreements, mistakes, what he saw and asked, what pleased him. `map.py ID --chain`: the episodes tied to it over all weeks.
 - `map.py --find WORDS`, `map.py --at TIME`. `pleased.py way`: what pleased him in the way of working.
 
-**Where the lens of the workers' flow joins** (branch `wip/flow-lens`): by the ID of the call that launched a worker or a run, which `events` holds as `call` and `workers` as `id`, and by the commit.
+**Where the index of the workers' flow joins** (`../DESIGN.md`, section 6; it is no lens, and `workbench.py --origin`, `--agent`, `--touched`, `--up` and `--down` ask it): by the ID of the call that launched a worker or a run, which `events` holds as `call` and `workers` as `id`, and by the commit.
 
 ## Is it sound?
 

@@ -1057,3 +1057,11 @@ The IDs are the curator's messages, as the coordinator's task quotes them. The w
 - `SKILL.md`, the same list, the sign on microGPT: "a line of its three programs" is struck, since his word names the speed and the readability, `42d5d100-f3c3`. That it holds for all three programs: "The Fable form of C5 as a third model program" above. Proposed by the skill writer, taken by the coordinator.
 - `references/batch.md`, "The go": what the batch is for, and why these rungs. `97a9d8ac-2ab9`; the choice is the coordinator's: `e67483f1-9a5d`. That he hears it when the rungs are chosen, and not in the message that asks for the go: the coordinator, after the cold read.
 - `references/delegating.md`, "The Workflow tool": what the agents are told about the work goes into files beside the script. `7c689500-94b3`, `5d99a077-0a69`. They replace `ac255df2-8712`, as far as it kept the prompts out of his sight. Whether a changed prompt needs his yes, he has never said.
+
+## The way of a sentence from hand to hand, 2026-12-31
+
+The curator's order of 2026-12-31 on lenses for agentic work sessions, as the coordinator's brief to the worker that built `flow.py` quotes it, and the coordinator's brief for this change. The facts: that brief, `workbench/DESIGN.md`, and `trace_flow.py`.
+
+- `references/workbench.md`, "The lenses": what `flow.py` makes is an index and no lens, so it has no line under "On trial", and stands with what is stored in no lens. The curator's question of 2026-12-31 on how the lens is stored, and the coordinator's judgement that followed.
+- `references/analysis.md`, "Finding out what happened": `--agent` at the level of a worker; a level for a sentence, a report, a file or a commit, with what its answer cannot tell; `--raw` for a worker's record. The coordinator. That the level stands under the worker's, that the coordinating session asks for one sentence itself, and that the last level searches the talk of the two alone: the skill writer.
+- Both parts, the same day: the cold read, eleven flags upheld by the coordinator. From it: `--origin` and `--up` told apart, what is always "inferred", and that `--all` prints a shortened answer whole. That the text offers `--touched` for a file, and not `--up`: the skill writer. `--up` and `--down` take a file's path since the same day, and give the answer of `--touched`.

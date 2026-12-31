@@ -131,6 +131,7 @@ About 40 earlier studies are the cases that the design is judged by. Two are wai
 ## What stands today
 
 - **Built and tested:** the filter with all its points, the way that lenses are stored, put on trial and checked, the four lenses of a script (files, commits, runs, workers), the step that appends each turn, and the outputs from 24 to 27, with the shares for readers.
+- **Built as an index, and no lens:** the way of a piece of information from you over the coordinator to the workers and back: who first wrote a sentence, on whose order, what a worker had in hand, and who read it. It lies on this machine alone, and one command makes it anew from the transcripts and git (`DESIGN.md`, section 6).
 - **Switched on:** the step in the hook. It has been broken on purpose, and the backup went on.
 - **In part:** from a moment, the tool says how near a piece of knowledge was. When it was found, and when it got its line in the index, one still looks up in git.
 - **Not built:** the episodes, the topic map and the memory, the way back into the context, and all that is for you while we talk.

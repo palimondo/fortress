@@ -52,7 +52,7 @@ On trial:
 - `entries`, by script: where does the talk name an entry of the record? `workbench.py --named`
 - `screens`, by script: which numbers stood on the usage and context screens that the curator pasted? `workbench.py --week`
 
-What was launched and landed, and which commits changed a text that steers the work, is stored in no lens. `map.py` works it out at each call.
+Two things are stored in no lens. `map.py` works out at each call what was launched and landed, and which commits changed a text that steers the work. The way of a sentence, a report or a commit through the workers is asked from an index: `references/analysis.md`, "Finding out what happened".
 
 When a lens is finished, the skill writer adds its line here, with its command, before its branch lands on `main`. A lens without a line here is not found.
 

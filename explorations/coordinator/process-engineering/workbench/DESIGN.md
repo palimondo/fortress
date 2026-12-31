@@ -1,4 +1,4 @@
-<!-- The design of the workbench for process engineering, 2026-12-24, as built, to REQUIREMENTS.md: the whole in three stages; what a transcript gives us; stage 1, the filter, with the list of the fields that a line keeps and what became of the fields of the first form; stage 2, the lenses, their first line, trial and permanent, the four that a script makes, the lens flow over the workers' transcripts with its index, how a study stores its own; the pass after each backup, which appends what is new, and when it makes a part anew; stage 3, the outputs, each with its command; how near a piece of knowledge was; the levels above, not built; the test of the base; the steps and their state; the practices of a study. The earlier forms are in git before this one. -->
+<!-- The design of the workbench for process engineering, 2026-12-24, as built, to REQUIREMENTS.md: the whole in three stages; what a transcript gives us; stage 1, the filter, with the list of the fields that a line keeps and what became of the fields of the first form; stage 2, the lenses, their first line, trial and permanent, the four that a script makes, how a study stores its own; the pass after each backup, which appends what is new, and when it makes a part anew; stage 3, the outputs, each with its command; the index of what passed from hand to hand, a cache for the questions along the chain; how near a piece of knowledge was; the levels above, not built; the test of the base; the steps and their state; the practices of a study. The earlier forms are in git before this one. -->
 
 # The workbench: the design
 
@@ -10,12 +10,12 @@
 2. **Lenses.** Tools go over the conversation and store what they find in files of their own, one folder for each lens, tied to the conversation by the IDs. A script makes some of them, a model makes others. A lens can be built on other lenses.
 3. **Outputs.** Scripts join the conversation and the lenses into something useful: an answer to a question, a page, the shares for a study's readers, the older parts of our talk that belong to what we are talking about now. An output is not stored, unless it is a report.
 
-Each stage reads only what the stages before it wrote, and changes nothing there. Each has a file: `conversation.py`, `lenses.py`, `workbench.py`. Beside them, `grow.py` appends to the first two stages what a backup brought, `rows.py` reads the lines of the conversation for the stages 2 and 3, and `touched.py` reads a shell command for the lenses `files` and `flow`. `flow.py` makes the lens `flow` with its index, and `trace_flow.py` asks it.
+Each stage reads only what the stages before it wrote, and changes nothing there. Each has a file: `conversation.py`, `lenses.py`, `workbench.py`. Beside them, `grow.py` appends to the first two stages what a backup brought, `rows.py` reads the lines of the conversation for the stages 2 and 3, and `touched.py` reads a shell command for the lens `files`. The questions that go along the chain into the workers' transcripts have an index of their own, which is no lens (section 6): `flow.py` makes it, and `trace_flow.py` asks it.
 
     projects/-home-user-fortress/     the raw transcripts, as Claude Code and the backup name them
     workbench/
       .gitignore                      the list of the permanent lenses
-      .index/                         the index behind the lens flow, on this machine alone
+      .index/                         no stage: the index of what passed from hand to hand, on this machine alone
       conversation/GUID.PART.jsonl    stage 1
       files/ commits/ runs/ workers/  stage 2, the lenses of a script, each GUID.PART.jsonl
       annotations/ glosses/           stage 2, two lenses of readers, for the parts that were read
@@ -119,15 +119,6 @@ One thing is neither a filter nor a view of the conversation, and is stored all 
 - A screen has a fixed form, so a script reads it and no reader. 116 weekly screens, 82 of the context, 4 of credits, and 15 times a percent of the weekly limit told in a sentence, up to 25 December. Of the messages with a weekly screen it cannot read two, `fb19ba5e-6d13` and `cce96178-5c6e`: there the numbers of both limits stand together after both headings.
 - `workbench.py --week` rests on it. `week.py` sets each weekly screen beside what all sessions had spent until then, fits what a percent is, and says how much is used now. `week-points.tsv` holds these sums since September.
 
-**A seventh, on trial: `flow`,** the joints of the chain from the curator over the coordinator to the workers and back, taken from the workers' transcripts too (`flow.py`, whose head lists the fields). The other lenses of a script stop at the coordinator's transcript; `workers` reads the workers' too, but keeps only sums.
-
-    {"id": "ca2a297c-d6f6", "agentId": "a97ab1ee45703a9e3", "timestamp": "2026-10-02T21:14:42.118Z", "how": "wrote", "file": "explorations/compile-ladder/plan-9/manifest/gen9.py"}
-
-- A line is one moment at which something passed from hand to hand: an agent was told its task, launched another, got a report, sent a message, reported; it read a file or a web page, wrote a file, committed, or published a page for the curator. `id` is the record in the agent's own transcript, `about` the record of the other side, such as the call that launched it.
-- What a field of the transcript or git says stands without a word on it. Where only equal words, a title or the time make a link, `sure` says so. Most workers commit with `git commit -q`, which prints no hash: the commit of that second with that title is theirs. So 90 of 100 commits of the revival have their hand (m, 31 December). For the rest, which a script or a background command made, a question names who typed the title, or whose tool printed it first, and 3 of 100 stay without one.
-- **Beside it lies an index, `workbench/.index/`,** on this machine alone, and never in the backup: a database that is filled from the transcripts (42). It holds the same joints, the commits of all branches with the versions of each file, and every passage of text that went through a transcript, each once, with all records in which it stands and which way it went. A passage ends at an empty line. The words are indexed without marks, breaks and capitals. So a sentence is found in a JavaScript string, a brief, a report and a file alike.
-- The questions that it answers stand in section 6. `trace_flow.py` asks it.
-
 **Two that readers made,** permanent by the curator's word of 24 December (22:01 UTC):
 
 - **`annotations`:** a line for each message of the curator's and the coordinator's, with its points: the stretches of it, what the speaker does with each, what it goes back to, its subject and topic. `topics.json` beside the parts has the wide topics, each with its narrow ones.
@@ -185,14 +176,6 @@ If the file then only lacks its end, the rest is appended. The pass looks at the
 
 **The time** (m): a pass after a turn takes 0.6 s. It took 2.1 to 2.7 s when it wrote the open part anew, with its page and three lenses.
 
-**`flow` grows by a step of its own,** and the pass after a backup does not know it while it is on trial. Each question first takes in what came since: it looks at the size of all 14,900 transcripts, reads what is new in them, and appends to the index and to the lens. That takes 0.3 s without news and about 1 s after a turn, and 5 s after half an hour in which 300 workers ran (m). While the backup works, the question is answered from what is there, and says so. Once the lens is permanent, the runner has to call this, after `workbench.py --write` and under the same lock:
-
-    python3 .claude/skills/coordinator/scripts/flow.py --grow held
-
-A new container has the lens from the branch, but not the index. `flow.py --build` makes both anew from all transcripts, in eight minutes, or 17 beside a full machine, and is to run in the background.
-
-**Its size** (m, 31 December): 963,000 joints, 166 MB in the files of the lens and 21 MB packed, as git would keep them. The index takes 1.3 GB, and a copy of the first container's transcripts 0.3 GB, since the index points into files. Three quarters of the lines are what workers read or found by a search.
-
 ## 6. Stage 3: the outputs
 
 | Command | Gives |
@@ -221,6 +204,18 @@ A new container has the lens from the branch, but not the index. `flow.py --buil
 - **Which message of the curator's stood behind a launch.** The last one before it is named, by the time alone. Since 22 December the harness copies his last messages to each new worker, and the answer says when that one was among them.
 - **Who launched a headless session.** No field tells it, so the shell call that ran when it began is named.
 - **What a program wrote or read by itself.** The index has the command, and what the program printed, but not its files.
+
+**The index of what passed from hand to hand** answers these five commands. It is no lens: no study reads it, nothing in it is kept, and it is not in the backup. It is a cache like the conversation (2), made from the raw transcripts and git, in one file, `workbench/.index/flow.db`. A new container makes it by one command, in the background, in eight minutes, or eleven beside other work:
+
+    python3 .claude/skills/coordinator/scripts/flow.py --build
+
+- **Why an index.** The lenses of a script stop at the coordinator's transcript, and `workers` keeps only sums. To search all transcripts for one sentence takes minutes.
+- **What it holds.** The agents; the records in which something passed on; the joints, each a moment at which an agent was told, launched, got, sent, read, wrote, committed or reported something; the commits of all branches with the versions of each file; and the words of every passage that somebody wrote, each passage once, with all records in which it stands. The head of `flow.py` lists the tables.
+- **What it leaves to its sources.** The texts stay in the transcripts, and the index says where. What a tool printed is not indexed: who read a sentence follows from the version of the file that holds it and the lines that were read. The nearest text that a writer had in hand is looked up in the writer's transcript. Searches and test runs are not indexed, nor are the reads of scratch files that only their reader wrote.
+- **Recorded or inferred.** What a field of a transcript or git says stands without a word on it. Most workers commit with `git commit -q`, which prints no hash: the commit of that second with that title is theirs, and the answer says "inferred by time and title". 90 of 100 commits have their hand so (m, 31 December). For the rest, the answer names who typed the title shortly before.
+- **How it grows.** Each question first takes in what came since: it looks at the size of all transcripts and reads what is new. That takes 0.3 s without news, about 1 s after a turn, and 2 s for 300 new workers (m). While the backup works, the question is answered from what is there, and says so. The hook doesn't have to call anything.
+
+**Its size** (m, 31 December, 16,000 transcripts): 362 MB, of which the words take 213. The first form took 1,275 MB, with 294 MB for a copy of the first container's transcripts and 166 MB for a lens that nobody read. It had indexed what tools printed, two thirds of all words, and it wrote each agent, path, hash and time out as text in every line.
 
 **From a file to the contexts that held it:** `grep -l '"file": "explorations/coordinator/POSITIONS.md"' files/*`. The names of the hits are the contexts.
 
@@ -258,7 +253,7 @@ Whether a text that was read was also used, only a reader can say.
 - **How FACTS regrew:** 90,179 and 427,301 characters, from git alone.
 - **The clones of 22 to 24 December:** 46, with 329 answers.
 - **Nothing is lost at a border.** 16 parts cross from one raw file into the next, two of them from an older copy into the next one, and each is whole. No record of ours stands twice or in no raw file, and no message, text or call is missing. In the raw records, 6 name a parent that stands nowhere, all 6 of them compactions; the filter adds no such break.
-- **`test_flow.py`** does the same for the lens `flow`: an invented chain from a message of the curator's over two workers, a clone, a run and a headless session, grown minute by minute, gives the same lens and index as at once. With `--known` it asks the real index what was found by hand in the last week of December 2026.
+- **`test_flow.py`** does the same for the index of section 6: an invented chain from a message of the curator's over two workers, a clone, a run and a headless session, grown minute by minute, gives the same index as at once. With `--known` it asks the real index what was found by hand in the last week of December 2026.
 - **Ten `jq` queries** give the same on the raw records and on ours. For your messages, the raw side needs a test of `origin`, since the harness's words stand there too. The tokens of an answer stand in each of its raw records, so a sum has to take the last one.
 
 ## 10. The steps to build it
