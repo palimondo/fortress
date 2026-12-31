@@ -528,7 +528,7 @@ public final class ClassPlan {
 
         /** Whether a dispatch tries a before b, of which one has a varargs parameter. */
         boolean before(Member a, Member b) {
-            return oracle.before(a.schema, b.schema);
+            return oracle.before(a.owner, a.schema, b.owner, b.schema);
         }
 
         /** Whether the result of a lies strictly below that of b. */
