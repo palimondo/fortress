@@ -47,7 +47,7 @@ Draft rows, the program run first:
 - `takes`: walk dies at `cnt(xs: (String, ZZ32)...)` with one pair (`programs/RPairToVarargs.fss`), unless it is R-1723's half.
 - `takes`: R-1510's sentence on walk is stale.
 
-**Before a branch is called ready, every unit test class (`*JUTest`) runs once on it,** not only the nearest: three were red on branches that I had called ready. `probe/together-2` runs them for `takes`, `members` and `dispatch`. `probe/test-tracks` does not stand there, and its misc track runs since 31 December, 21:50 UTC, by hand (log `tmp/misc.log` in its worktree).
+**Before a branch is called ready, every unit test class (`*JUTest`) runs once on it,** not only the nearest: three were red on branches that I had called ready. `probe/together-2` runs them for `takes`, `members` and `dispatch`. `probe/test-tracks` does not stand there, and its misc track runs since 31 December, 21:42 UTC, by hand (log `tmp/misc.log` in its worktree).
 
 Found since, 31 December, each with its home until a landing takes it:
 
