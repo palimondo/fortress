@@ -1,0 +1,11 @@
+{"lens": "files", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-b635cdc7-61ec", "on": {"conversation": "open"}, "by": "lenses.py@055814f943", "made": "2026-12-31T09:40Z"}
+{"id": "5ab71766-ca34", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 1"}
+{"id": "959cacbd-1886", "file": ".claude/skills/fortress-repo/SKILL.md", "version": "5edb63014090", "how": "loaded"}
+{"id": "aec0f9eb-a3de", "timestamp": "2026-12-31T09:39:10.855Z", "file": ".claude/skills/fortress-repo/SKILL.md", "version": "5edb63014090", "how": "given"}
+{"id": "dde684f6-2433", "file": ".claude/skills/coordinator/SKILL.md", "version": "33289eeb5c50", "how": "loaded"}
+{"id": "9c809a2a-204c", "timestamp": "2026-12-31T09:39:10.885Z", "file": ".claude/skills/coordinator/SKILL.md", "version": "33289eeb5c50", "how": "given"}
+{"id": "62f71b9e-4426", "file": "explorations/coordinator/HELD.md", "version": "0cb3a04cd39e", "how": "searched", "part": "5-5 17-17 53-53 85-85 95-95 123-123 140-140 145-145 151-151 155-155 161-161 169-169 173-173 179-179 183-183 187-187", "words": "^## "}
+{"id": "62f71b9e-4426", "file": "explorations/coordinator/HELD.md", "version": "0cb3a04cd39e", "how": "read", "part": "part"}
+{"id": "62f71b9e-4426", "file": "explorations/coordinator/BOOT.md", "version": "bb36aea3f987", "how": "read", "part": "1-40"}
+{"id": "69fb4795-3ea4", "file": "explorations/coordinator/HELD.md", "version": "0cb3a04cd39e", "how": "read", "part": "17-52, filtered"}
+{"id": "69fb4795-3ea4", "file": ".claude/skills/coordinator/references/analysis.md", "version": "f6fc3fe2ae83", "how": "searched", "part": "127-127", "words": "flow"}
