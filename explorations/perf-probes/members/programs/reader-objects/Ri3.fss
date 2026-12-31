@@ -1,0 +1,47 @@
+(* the arguments of coercions, overloaded calls: one expression visited many times *)
+component Ri3
+export Executable
+trait S
+    str(): String
+end
+trait R
+    rr(): ZZ32
+end
+two(a: S, b: ZZ64): String = a.str() || "64"
+two(a: R, b: S, c: ZZ32): String = "" || a.rr() || b.str()
+two(a: S, b: String): String = a.str() || b
+pick[\T extends Any\](a: T, b: T): T = a
+outer(n: ZZ32): String = do
+    m = n + 1
+    two(object extends S
+          v() = m
+          w() = object extends S
+                 z() = v() + n
+                 str(): String = "" || z()
+               end
+          str(): String = "" || v() || w().str()
+        end, 3) || two(object extends R
+          v() = m
+          rr(): ZZ32 = v() + 1
+        end, object extends S
+          v() = n
+          str(): String = "" || v()
+        end, 7)
+end
+run(): () = do
+    println(outer(5))
+    p = pick[\S\](object extends S
+          str(): String = "p1"
+        end, object extends S
+          str(): String = "p2"
+        end)
+    println(p.str())
+    q = if outer(1) = "x" then object extends S
+          str(): String = "p1"
+        end else object extends { S, R }
+          str(): String = "p2"
+          rr(): ZZ32 = 3
+        end end
+    println(q.str())
+end
+end

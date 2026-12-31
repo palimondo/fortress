@@ -1,0 +1,43 @@
+(* compound assignment through a receiver that holds an object expression; field initial values *)
+component Rf1
+export Executable
+trait S
+    step(k: ZZ32): ZZ32
+end
+trait HasX
+    getter xx(): ZZ32
+    setter xx(k: ZZ32): ()
+end
+object Cnt(var xx: ZZ32) extends HasX end
+var made: ZZ32 = 0
+c: Cnt = Cnt(5)
+pick(s: S): Cnt = do made := made + s.step(1); c end
+object O(n: ZZ32)
+    plus(k: ZZ32): ZZ32 = n + k
+    mk(q: ZZ32): S = object extends S
+          a: ZZ32 = plus(q)
+          b: ZZ32 = a + n
+          f: ZZ32 -> ZZ32 = fn (j: ZZ32): ZZ32 => plus(j) + q
+          step(k: ZZ32): ZZ32 = a + b + f(k)
+       end
+end
+ex(q: ZZ32): ZZ32 = label out
+      o = object extends S
+          a: ZZ32 = if q > 3 then exit out with q else q end
+          step(k: ZZ32): ZZ32 = a + k
+        end
+      1000 + o.step(1)
+    end out
+run(): () = do
+    println(O(1).mk(10).step(100))
+    println(ex(2)); println(ex(5))
+    (pick(object extends S
+          step(k: ZZ32): ZZ32 = 1
+        end)).xx := 7
+    (pick(object extends S
+          step(k: ZZ32): ZZ32 = 1
+        end)).xx += 7
+    println(c.xx)
+    println(made)
+end
+end

@@ -1,0 +1,8 @@
+component We2
+export Executable
+object Vec[\T extends Any, nat n\](t: T)
+    size(): ZZ32 = n
+end
+joined[\T extends Any, nat n, nat m\](a: Vec[\T, n\], b: Vec[\T, m\]): Vec[\T, n + m\] = Vec[\T, n + m\](a.t)
+run(): () = println(joined[\ZZ32, 2, 3\](Vec[\ZZ32, 2\](1), Vec[\ZZ32, 3\](1)).size())
+end

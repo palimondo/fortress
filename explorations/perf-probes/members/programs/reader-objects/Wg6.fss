@@ -1,0 +1,10 @@
+component Wg6
+export Executable
+trait Cell[\X extends Any\]
+  got(): String
+end
+chosen[\bool b\](): String = (object extends Cell[\ZZ32\]
+    got(): String = if b then "yes" else "no" end
+  end).got()
+run(): () = do println(chosen[\true\]()); println(chosen[\false\]()) end
+end

@@ -1,0 +1,74 @@
+(* static parameters: a generic trait's generic method, a bound, a size, a boolean, conditions, nested *)
+component Rd1
+export Executable
+trait Cell[\X extends Any\]
+    got(): X
+end
+trait Named
+    nm(): String
+end
+object P(s: String) extends Named
+    nm(): String = s
+end
+trait Pr[\X extends Any, Y extends Any\]
+    fst(): X
+    snd(): Y
+end
+trait Bag[\T extends Named, nat n\]
+    one(): T
+    cell(): Cell[\T\] = object extends Cell[\T\]
+          got(): T = one()
+        end
+    nested[\U extends Named, nat m\](u: U): Cell[\Pr[\T, U\]\] = object extends Cell[\Pr[\T, U\]\]
+          got(): Pr[\T, U\] = object extends Pr[\T, U\]
+                fst(): T = one()
+                snd(): U = u
+                sizes(): ZZ32 = 10 n + m
+             end
+        end
+    sized[\nat m\](): Cell[\ZZ32\] = object extends Cell[\ZZ32\]
+          var calls: ZZ32 = 0
+          got(): ZZ32 = do calls := calls + 1; 100 calls + 10 n + m end
+        end
+end
+object Bthree(p: P) extends Bag[\P, 3\]
+    one(): P = p
+end
+object Bgen[\T extends Named, nat k\](t: T) extends Bag[\T, k\]
+    one(): T = t
+end
+gen[\A extends Named, C extends Any, nat s\](a: A, c: C): Pr[\A, Cell[\C\]\] = do
+    b = Bgen[\A, s\](a)
+    object extends Pr[\A, Cell[\C\]\]
+        fst(): A = b.nested[\A, s\](a).got().fst()
+        snd(): Cell[\C\] = object extends Cell[\C\] 
+              got(): C = c
+            end
+    end
+end
+twice[\X extends Any\](x: X): Cell[\X\] = object extends Cell[\X\]
+       got(): X = pick[\X\](x, x)
+       pick[\Y extends Any\](y: Y, z: Y): Y = do
+            c = object extends Cell[\Y\]
+                 got(): Y = z
+               end
+            c.got()
+         end
+    end
+run(): () = do
+    p = P("p")
+    b = Bthree(p)
+    println(b.cell().got().nm())
+    q = b.nested[\P, 4\](P("q")).got()
+    println(q.fst().nm() || q.snd().nm())
+    c = b.sized[\7\]()
+    println(c.got())
+    println(c.got())
+    println(b.sized[\8\]().got())
+    g = gen[\P, ZZ32, 5\](p, 42)
+    println(g.fst().nm())
+    println(g.snd().got())
+    println(twice[\String\]("t").got())
+    println(twice[\ZZ32\](8).got())
+end
+end

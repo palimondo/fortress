@@ -1,0 +1,57 @@
+(* sizes, where variables, booleans, at the class loader *)
+component Rk2
+export Executable
+trait S
+    str(): String
+end
+trait Vec[\T extends Any, nat n\]
+    elt(i: ZZ32): T
+    len(): ZZ32 = n
+    more[\nat m\](o: Vec[\T, m\]): Vec[\T, n + m\] = do
+         me = self
+         object extends Vec[\T, n + m\]
+             elt(i: ZZ32): T = if i < n then me.elt(i) else o.elt(i - n) end
+         end
+       end
+    twice(): Vec[\T, 2 n\] = do
+         me = self
+         object extends Vec[\T, 2 n\]
+             elt(i: ZZ32): T = me.elt(i REM n)
+         end
+       end
+end
+one[\T extends Any\](t: T): Vec[\T, 1\] = object extends Vec[\T, 1\]
+        elt(i: ZZ32): T = t
+     end
+object Small[\nat b\](v: ZZ32) extends S where { b <= 4 }
+     str(): String = "small" || b || v
+     mk(): S = object extends S
+          str(): String = "in small" || b || v || Small[\b\](7).str()
+        end
+end
+trait AnyL comprises { L[\E\] } where [\E extends Any\]
+     size4(): ZZ32
+     mkS(): S = do
+         me = self
+         object extends S
+           str(): String = "anyl" || me.size4()
+         end
+       end
+end
+trait L[\E extends Any\] extends AnyL
+     first(): E
+end
+l[\E extends Any\](e: E): L[\E\] = object extends L[\E\]
+     size4(): ZZ32 = 1
+     first(): E = e
+   end
+run(): () = do
+    v = one(3).more(one(4))
+    println(v.len()); println(v.elt(0)); println(v.elt(1))
+    w = v.twice().more(one(9))
+    println(w.len()); println(w.elt(3)); println(w.elt(4))
+    println(Small[\3\](5).mk().str())
+    x = l("e")
+    println(x.first() || x.size4() || x.mkS().str())
+end
+end

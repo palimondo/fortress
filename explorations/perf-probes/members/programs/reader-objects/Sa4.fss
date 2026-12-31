@@ -1,0 +1,43 @@
+(* a function in a field's initial value, over var parameters *)
+component Sa4
+export Executable
+trait Step
+    step(k: ZZ32): ZZ32
+end
+object O[\T extends Any\](var a: ZZ32, var b: T, d: ZZ32)
+    var plain: ZZ32 = a + 1
+    f: ZZ32 -> ZZ32 = fn (x: ZZ32): ZZ32 => do a := a + x; a end
+    g: () -> T = fn (): T => b
+    h: T -> () = fn (x: T): () => b := x
+    deep: ZZ32 -> (ZZ32 -> ZZ32) = fn (x: ZZ32): (ZZ32 -> ZZ32) => fn (y: ZZ32): ZZ32 => do a := a + x + y; plain := plain + 1; a + d + plain end
+    s: Step = object extends Step
+         step(k: ZZ32): ZZ32 = do a := a + k; inc = fn (m: ZZ32): ZZ32 => do a := a + m; a end; inc(1000) end
+       end
+    loc: ZZ32 = do u(x: ZZ32): ZZ32 = x + a; u(5) end
+    now(): ZZ32 = a
+    set(x: ZZ32): () = a := x
+    tt(): T = b
+end
+trait V
+  par(n: ZZ32): ZZ32
+end
+object P(var n: ZZ32) extends V
+    add: ZZ32 -> () = fn (k: ZZ32): () => atomic do n := n + k end
+    par(m: ZZ32): ZZ32 = do
+        for i <- 0#m do add(i) end
+        n
+    end
+end
+run(): () = do
+    o = O[\String\](1, "x", 10)
+    println(o.plain); println(o.loc)
+    println(o.f(2)); println(o.now())
+    o.set(100); println(o.f(1))
+    println(o.g()); o.h("y"); println(o.g() || o.tt())
+    println(o.deep(1)(2)); println(o.now())
+    println(o.s.step(3)); println(o.now()); println(o.f(0))
+    q = O[\String\](7, "z", 0)
+    println(q.f(1)); println(o.now())
+    println(P(5).par(101))
+end
+end

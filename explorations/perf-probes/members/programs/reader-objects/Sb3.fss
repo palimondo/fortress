@@ -1,0 +1,86 @@
+(* exits in generics of other shapes and out of parallel code *)
+component Sb3
+export Executable
+trait S
+    str(): String
+end
+trait C[\T extends Any\]
+    got(k: ZZ32): T
+end
+exTuple[\T extends Any, U extends Any\](t: T, u: U, b: Boolean): (T, U) = label out
+       o = object extends C[\()\]
+              got(k: ZZ32): () = if b then exit out with (t, u) end
+            end
+       o.got(1)
+       (t, u)
+     end out
+exVoid[\T extends Object\](t: T): String = do
+     var s: String = "no"
+     label out
+        o = object extends C[\()\]
+              got(k: ZZ32): () = do s := "in" || t; exit out end
+            end
+        o.got(2)
+        s := "after"
+      end out
+     s
+   end
+trait Finder[\T extends Any\]
+    getter all(): C[\T\]
+    find(p: T -> Boolean, n: ZZ32, dflt: T): T = label found
+        me = self
+        t = object extends C[\()\]
+              got(k: ZZ32): () = if k < n then
+                       if p(me.all.got(k)) then exit found with me.all.got(k) end
+                       self.got(k + 1)
+                    end
+             end
+        t.got(0)
+        dflt
+      end found
+end
+object Sq extends Finder[\ZZ32\]
+    getter all(): C[\ZZ32\] = object extends C[\ZZ32\]
+           got(k: ZZ32): ZZ32 = k k
+         end
+end
+viaFn[\T extends Any\](t: T, u: T): T = label out
+        run1(f: () -> ()): () = f()
+        o = object extends C[\()\]
+              got(k: ZZ32): () = run1(fn (): () => if k > 1 then exit out with t end)
+            end
+        o.got(1)
+        o.got(2)
+        u
+     end out
+two[\T extends Object\](t: T, k: ZZ32): String = do
+     x: String = label a
+        y: T = label b
+           o = object extends C[\String\]
+                  got(j: ZZ32): String = if j = 1 then exit a with "a" || t else exit b with t end
+                end
+           ss: String = o.got(k)
+           t
+         end b
+        "b" || y
+      end a
+     x
+   end
+fromLoop[\T extends Object\](t: T, n: ZZ32): String = label out
+        for i <- seq(0#n) do
+           o = object extends C[\()\]
+                  got(j: ZZ32): () = if i = j then exit out with "at " || i || t end
+                end
+           o.got(7)
+        end
+        "none"
+      end out
+run(): () = do
+    (a, b) = exTuple("s", 2, true); println(a || b)
+    (c, d) = exTuple("s", 2, false); println(c || d)
+    println(exVoid(5))
+    println(Sq.find(fn (z: ZZ32): Boolean => z > 50, 20, -1)); println(Sq.find(fn (z: ZZ32): Boolean => z < 0, 20, -1))
+    println(viaFn(1, 2)); println(two("x", 1)); println(two("x", 2))
+    println(fromLoop("!", 20)); println(fromLoop("!", 5))
+end
+end

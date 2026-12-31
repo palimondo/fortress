@@ -1,0 +1,28 @@
+(* getters' and setters' where clauses: wrong uses *)
+component Sa3
+export Executable
+trait Shows
+    show(): String
+end
+object Word(n: ZZ32) extends Shows
+    show(): String = "word" || n
+end
+object Dull end
+object H[\T extends Object\](y: T)
+    var c: ZZ32 = 0
+    getter shown(): String where { T extends Shows } = y.show()
+    getter count(): ZZ32 where { T extends Shows } = c + 0
+    setter count(k: ZZ32): () where { T extends Shows } = c := k + 100
+end
+a[\Q extends Object\](q: Q): String = H[\Q\](q).shown
+b(): String = H[\Dull\](Dull).shown
+c1(): () = do h = H[\Dull\](Dull); h.count := 5 end
+d(): () = do h = H[\Dull\](Dull); h.count += 5 end
+e[\Q extends Object\](q: Q): Shows = object extends Shows
+       show(): String = H[\Q\](q).shown
+    end
+f[\Q extends Object\](q: Q): Shows = object extends { Shows where { Q extends Shows } }
+       show(): String = H[\Q\](q).shown
+    end
+run(): () = println(b())
+end

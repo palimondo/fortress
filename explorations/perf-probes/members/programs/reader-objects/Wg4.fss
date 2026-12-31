@@ -1,0 +1,12 @@
+component Wg4
+export Executable
+trait Vec[\T extends Any, nat n\]
+    size(): ZZ32
+end
+object Mk
+  mk[\U extends Any\](u: U): Vec[\U, 3\] = object extends Vec[\U, 3\]
+        size(): ZZ32 = 3
+    end
+end
+run(): () = println(Mk.mk[\ZZ32\](1).size())
+end

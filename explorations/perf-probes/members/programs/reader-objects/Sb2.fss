@@ -1,0 +1,56 @@
+(* bool, opr, int parameters through nested generics; the method of a generic trait at an operator *)
+component Sb2
+export Executable
+trait S
+    str(): String
+end
+trait Joins[\T extends Joins[\T, OP\], opr OP\]
+    opr OP(self, other: T): T
+end
+object W(v: ZZ32) extends { Joins[\W, OPLUS\], Joins2[\W, OTIMES\] }
+    opr OPLUS(self, other: W): W = W(v + other.v)
+    opr OTIMES(self, other: W): W = W(v other.v)
+end
+trait Joins2[\T extends Joins2[\T, OQ\], opr OQ\]
+    opr OQ(self, other: T): T
+end
+trait Fl[\bool p\]
+    getter flag(): Boolean
+end
+trait R[\T extends Any\]
+    run2(a: T, b: T): T
+end
+b1[\bool p, int k\](n: ZZ32): S = object extends S
+      str(): String = do
+          i = object extends S
+                 str(): String = "p" || k || n
+               end
+          i.str() || "q"
+        end
+    end
+nest[\T extends { Joins[\T, OP\], Joins2[\T, OQ\] }, opr OP, opr OQ\](z: T): R[\T\] = object extends R[\T\]
+      run2(a: T, b: T): T = do
+          i = object extends R[\T\]
+                 run2(c: T, d: T): T = (c OQ d) OP z
+               end
+          i.run2(a, b) OP i.run2(b, z)
+        end
+    end
+trait G[\T extends Joins[\T, OP\], opr OP\]
+    getter one(): T
+    more(k: ZZ32): R[\T\] = do
+       o = self.one
+       object extends R[\T\]
+          run2(a: T, b: T): T = if k > 0 then more(k - 1).run2(a OP b, o) else a OP b end
+        end
+     end
+end
+object Gw extends G[\W, OPLUS\]
+    getter one(): W = W(1)
+end
+run(): () = do
+    println(b1[\true, 3\](4).str()); println(b1[\false, 7\](5).str())
+    println(nest[\W, OPLUS, OTIMES\](W(3)).run2(W(4), W(5)).v)
+    println(Gw.more(3).run2(W(10), W(20)).v)
+end
+end

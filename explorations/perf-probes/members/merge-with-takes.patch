@@ -1,0 +1,404 @@
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/AbstractMethodChecker.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/AbstractMethodChecker.scala
+index 1e5f12fafd..5125eee141 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/AbstractMethodChecker.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/AbstractMethodChecker.scala
+@@ -32,6 +32,7 @@ import com.sun.fortress.nodes._
+ import com.sun.fortress.nodes_util.{NodeUtil => NU}
+ import com.sun.fortress.nodes_util.Span
+ import com.sun.fortress.scala_src.nodes._
++import com.sun.fortress.scala_src.overloading.Signature
+ import com.sun.fortress.scala_src.overloading.OverloadingOracle
+ import com.sun.fortress.scala_src.typechecker.Formula._
+ import com.sun.fortress.scala_src.types.TypeAnalyzer
+@@ -101,12 +102,20 @@ class AbstractMethodChecker(component: ComponentIndex,
+     val concreteMethods = byPlace.filter(x => x match { case (_, (meth, _, tt)) =>
+       !isAbstractMethod(meth, tt)})
+     // For each abstract method, check to see whether it is covered by one or more concrete definitions.
+-    for ((name, d@(meth, _, tt)) <- byPlace) {
++    for ((name, (meth, str, tt)) <- byPlace) {
+       if (isAbstractMethod(meth, tt) && !checked(meth)) {
+-        val thisDomain = members.parameters(d).get
++        val thisSignature = signatureApart(meth)
++        val thisDomain = str.replaceIn(domainBesideSelf(thisSignature))
++        // A functional method defines only one that takes as many values: its self is one of them
++        // (overloading.tex, "Applicability to Named Functional Calls"), so beside self a pair is
++        // not two values. A dotted call passes its arguments as one tuple.
++        def takesAsMany(s: Signature) = !meth.isInstanceOf[JavaFunctionalMethod] ||
++          (s.plain.size == thisSignature.plain.size && s.varargs.isDefined == thisSignature.varargs.isDefined)
+ 	val relevantConcreteMethods = concreteMethods.filter(x => x match { case (name2, (meth2, _, _)) =>
+             (name2 == name) && (meth.asInstanceOf[HasSelfType].selfPosition == meth2.asInstanceOf[HasSelfType].selfPosition)})
+-        val concreteMethodsAndDomains = relevantConcreteMethods.map(x => (x._2._1, members.parameters(x._2).get))
++        val concreteMethodsAndDomains = relevantConcreteMethods.map(x => x match { case (_, (meth2, str2, _)) =>
++            (meth2, str2, signatureApart(meth2))}).filter(x => takesAsMany(x._3)).map(x => x match { case (meth2, str2, s) =>
++            (meth2, str2.replaceIn(domainBesideSelf(s)))}).toList
+         val moreSpecificConcreteMethodsAndDomains = concreteMethodsAndDomains.filter(x => x match { case (meth2, dom2) => tsa.subtypeED(dom2, thisDomain)})
+         val domainList = moreSpecificConcreteMethodsAndDomains.map(x => x match { case (concMeth, domain) => domain }).toList
+         val domainUnion = domainList.fold(BOTTOM)(tsa.joinED)
+@@ -188,6 +197,20 @@ class AbstractMethodChecker(component: ComponentIndex,
+     all(0, Nil)
+   }
+ 
++  /* What an inherited method takes, over the method's own static parameters, each whose name is
++   * a static parameter of the object being checked renamed apart, so that the arguments the
++   * replacer puts in place of the declaring trait's parameters are not captured, as the
++   * overloading checker's paramsWithoutSelf does; the declaring trait's parameters are left to
++   * the replacer. A where clause that constrains an own static parameter bounds it, as a
++   * bound in its header does (P-151), as the overloading checker reads it. */
++  private def signatureApart(f: JavaFunctional): Signature =
++    Signature.of(f, whereClauseRead(f)).get.apart(typeAnalyzer.env.contains(_))
++
++  /* Its domain beside self, by which several methods that take as many values are held together
++   * against one: a union of them covers a single parameter's type through its comprises clause,
++   * also over the method's own static parameters. */
++  private def domainBesideSelf(s: Signature): Type = insertStaticParams(s.domainWithoutSelf, s.ownAndVariables)
++
+   private def isAbstractMethod(meth: JavaFunctional, tt: TraitType): Boolean = {
+     meth match {
+       case f: JavaFunctionalMethod => isAbstractFnDecl(f.ast, tt)
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala
+index af3bfe8254..97a74b7101 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala
+@@ -809,8 +809,8 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
+                            var index = 1
+                            for ( first <- signatures ) {
+                                signatures.slice(index, signatures.length).foreach(second => {
+-                                       val (f1, s1, thirds, returnAtOne) =
+-                                         if (first.least.isDefined || second.least.isDefined) (first, second, signatures, false)
++                                       val (f1, s1, thirds) =
++                                         if (first.least.isDefined || second.least.isDefined) (first, second, signatures)
+                                          else atOneParameter(first, second, signatures, isMethod)
+                                        val a1 = validOverloading(f1, s1, thirds, isMethod, oracle)
+                                       /* if (false) {
+@@ -844,9 +844,8 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
+                                 	      returnTypeCheck(name, first.returned, second.returned, oracle)
+                                 	      returnTypeCheck(name, second.returned, first.returned, oracle)
+                                        } else {
+-                                	      val (fr, sr) = if (returnAtOne) (f1, s1) else (first, second)
+-                                	      returnTypeCheck(name, fr, sr, oracle)
+-                                	      returnTypeCheck(name, sr, fr, oracle)
++                                	      returnTypeCheck(name, f1, s1, oracle)
++                                	      returnTypeCheck(name, s1, f1, oracle)
+                                        } 
+                                }
+                                  )
+@@ -896,10 +895,10 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
+                                   if p.self.isEmpty && takesOneTuple(p))
+                                (v.least.get to past).filter(_ != p.size).flatMap(v.at(_)).exists(va => {
+                                  val before = errors
+-                                 val (f1, s1, thirds, returnAtOne) = atOneParameter(va, p, signatures, isMethod)
++                                 val (f1, s1, thirds) = atOneParameter(va, p, signatures, isMethod)
+                                  if (!validOverloading(f1, s1, thirds, isMethod, oracle))
+                                    invalidOverloadingError(containingKindAndName, name, va.arrow, p.arrow)
+-                                 else if (returnAtOne) {
++                                 else {
+                                    returnTypeCheck(name, f1, s1, oracle)
+                                    returnTypeCheck(name, s1, f1, oracle)
+                                  }
+@@ -958,22 +957,18 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
+      * that admits no such tuple excludes it, as the count did. A dotted method whose one
+      * parameter has the type Any, which holds every tuple and (), takes every call of the other
+      * too, so that pair is read so as well (overloading.tex, "Applicability to Dotted Method
+-     * Calls"; advanced/overloading.tex, "Subtype Rule"); since Any names no type parameter, the
+-     * Return Type Rule reads it as answered here too, which the fourth element says, where
+-     * beside a type parameter's type it reads the written pair. The third element is what the
+-     * Meet Rule offers for the pair: where the pair is grouped, the declarations at the other's
+-     * number of parameters (declarationsAt), grouped as it is, so that one that declares the
+-     * meet is found; else the signatures. Neither is a varargs declaration's signature: such a
+-     * declaration is given at an expansion of it (the last loop of checkOverloading). */
++     * Calls"; advanced/overloading.tex, "Subtype Rule"). The Return Type Rule reads the pair as
++     * answered here, over the same instances, so that a type parameter that is returned is the
++     * tuple there. The third element is what the Meet Rule offers for the pair: where the pair is
++     * grouped, the declarations at the other's number of parameters (declarationsAt), grouped as
++     * it is, so that one that declares the meet is found; else the signatures. Neither is a
++     * varargs declaration's signature: such a declaration is given at an expansion of it (the
++     * last loop of checkOverloading). */
+     private def atOneParameter(first: Declared,
+                                second: Declared,
+                                signatures: List[Declared],
+                                isMethod: Boolean)
+-                              : (Declared, Declared, List[Declared], Boolean) = {
+-      def loneAny(s: Declared) = s.arrow.getDomain match {
+-        case STupleType(_, List(_, _: AnyType), None, Nil) => true
+-        case _ => false
+-      }
++                              : (Declared, Declared, List[Declared]) = {
+       def grouped(s: Declared): Option[Declared] = s.withDomains(a => a.getDomain match {
+         case STupleType(info, receiver :: elems, None, Nil) if elems.size > 1 =>
+           Some(STupleType(info, List(receiver, NF.makeTupleType(NU.getSpan(a.getDomain), toJavaList(elems))), None, Nil))
+@@ -987,10 +982,10 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
+       def thirdsFor(other: Declared) =
+         if (grouped(other).isEmpty) signatures
+         else declarationsAt(signatures, other.size).map(atOne)
+-      if (!isMethod || first.self.isDefined || second.self.isDefined) (first, second, signatures, false)
+-      else if (takesOneTuple(first)) (first, atOne(second), thirdsFor(second), loneAny(first))
+-      else if (takesOneTuple(second)) (atOne(first), second, thirdsFor(first), loneAny(second))
+-      else (first, second, signatures, false)
++      if (!isMethod || first.self.isDefined || second.self.isDefined) (first, second, signatures)
++      else if (takesOneTuple(first)) (first, atOne(second), thirdsFor(second))
++      else if (takesOneTuple(second)) (atOne(first), second, thirdsFor(first))
++      else (first, second, signatures)
+     }
+ 
+     /* A dotted method, its receiver the first element of its domain, whose one parameter's type,
+@@ -1337,10 +1332,11 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
+ 
+ object OverloadingChecker {
+   /* A functional's static parameters (getStaticParameters), each of its own with all its bounds,
+-   * those that its where clause gives it too (Signature). */
++   * those that its where clause gives it too, and after them the variables of that clause, which
++   * are static parameters to the rules, whatever name a declaration gives them (Signature). */
+   def boundedStaticParameters(f: JavaFunctional, lifted: Boolean): JavaList[StaticParam] =
+     Signature.of(f, STypesUtil.whereClauseRead(f)) match {
+-      case Some(s) => toJavaList(if (lifted) s.ofTrait ++ s.own else s.own)
++      case Some(s) => toJavaList(if (lifted) s.ofTrait ++ s.ownAndVariables else s.ownAndVariables)
+       case None => getStaticParameters(f, lifted) // a parameter has no type: refused already
+     }
+ }
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala b/ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala
+index dccf18c8e8..c5535c2ab1 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala
+@@ -27,6 +27,7 @@ import com.sun.fortress.compiler.Types.OBJECT
+ import com.sun.fortress.compiler.index.{Unit => UnitI , _}
+ import com.sun.fortress.compiler.typechecker.StaticTypeReplacer
+ import com.sun.fortress.exceptions.InterpreterBug.bug
++import com.sun.fortress.exceptions.NoContextError
+ import com.sun.fortress.exceptions.TypeError
+ import com.sun.fortress.nodes._
+ import com.sun.fortress.nodes_util.{ ExprFactory => EF }
+@@ -205,6 +206,7 @@ object STypesUtil {
+             Some(SWhereClause(i, bs, cs.filterNot(SizeConditions.isCondition)))
+           case w => w
+         }
++        case _: Coercion => None // CoercionOracle.whereHolds asks it where the coercion is chosen
+         case _ => Signature.leftOf(declWhere, signature.staticParams)
+       }
+       val info = f match {
+@@ -214,17 +216,11 @@ object STypesUtil {
+           Some(SMethodInfo(fhst.selfType.get, fhst.selfPosition))
+         case _ => None
+       }
+-      // The where clause's variables are inferred at the call, so that a constraint whose bound
+-      // names one is met where some value of it meets every constraint. Where the clause has no
+-      // such constraint, they are not read here yet (R-1756). A constraint on a trait's
+-      // parameter is asked of the receiver as a bound.
+-      val bounding = declWhere.exists(w => toListFromImmutable(w.getConstraints).exists(_.isInstanceOf[WhereExtends]))
++      // A constraint on a trait's parameter is asked of the receiver as a bound.
++      val variables = Signature.variablesAtCall(declWhere, f.parameters).map(_.getName.getText)
+       val sparams = signature.staticParams.filter(p =>
+-        if (p.isLifted) lifted || !f.isInstanceOf[HasSelfType] else bounding || !signature.isWhereVariable(p)).map(p => signature.asked(p) match {
+-          case Nil => p
+-          case bs => NF.makeStaticParam(p, p.getName.asInstanceOf[Id],
+-                                        toJavaList(toListFromImmutable(p.getExtendsClause) ++ bs.map(_.asInstanceOf[BaseType])))
+-        })
++        if (p.isLifted) lifted || !f.isInstanceOf[HasSelfType]
++        else !signature.isWhereVariable(p) || variables.contains(p.getName.getText)).map(signature.withAsked(_))
+       Some(NF.makeArrowType(NF.typeSpan,
+                             false,
+                             argType,
+@@ -235,12 +231,9 @@ object STypesUtil {
+                             info))
+   }
+ 
+-  /**
+-   * The where clause of the declaration, as far as the checker reads it today: not a coercion's,
+-   * none of whose conditions is asked yet (R-1752), nor a constructor's.
+-   */
++  /** The where clause of the declaration, but none for a constructor, whose object's is read where its type is used. */
+   def whereClauseRead(f: Functional): Option[WhereClause] = f match {
+-    case _: Coercion | _: Constructor => None
++    case _: Constructor => None
+     case _ => Signature.whereClauseOf(f)
+   }
+ 
+@@ -762,6 +755,9 @@ object STypesUtil {
+    * @param keepConditions If true, the result keeps the comparisons of sizes
+    *     of body's where clause, read at the static args (clearStaticParams).
+    *     Should always be given as a named arg. Default is false.
++   * @param left Static params that sargs has no arg for and the result keeps,
++   *     the last ones (leftToCall). Should always be given as a named arg.
++   *     Default is none.
+    * @return An option of a type identical to body but with every occurrence of
+    *         one of its declared static parameters replaced by corresponding
+    *         static args. If None, then the instantiation failed.
+@@ -773,7 +769,8 @@ object STypesUtil {
+     applyLifted: Boolean = false,
+     applyUnlifted: Boolean = true,
+     checkBounds: Boolean = false,
+-    keepConditions: Boolean = false)(implicit analyzer: TypeAnalyzer): Option[Type] = {
++    keepConditions: Boolean = false,
++    left: List[StaticParam] = Nil)(implicit analyzer: TypeAnalyzer): Option[Type] = {
+ 
+     val sparams = getStaticParams(body)
+     val sparamsAndSargs = sparams.filter { s =>
+@@ -787,7 +784,7 @@ object STypesUtil {
+ 
+     // Clear the static params.
+ 
+-    val cleared = clearStaticParams(body,sparams.filter { s => (s.isLifted && applyLifted) || (!s.isLifted && applyUnlifted) },
++    val cleared = clearStaticParams(body,sparams.filter { s => (s.isLifted && applyLifted) || (!s.isLifted && applyUnlifted) }.filterNot(left.contains(_)),
+                                     keepConditions)
+ 
+     //    val cleared =
+@@ -800,6 +797,68 @@ object STypesUtil {
+     Some(replaceStaticParams(cleared, sparamsAndSargs))
+   }
+ 
++  /**
++   * The static arguments that a program writes for a declaration with this
++   * arrow type, and after them those of its where clause's variables, its
++   * last static params, which no program writes: the ones at which the written
++   * args meet the bounds that name the variables, and of a variable that no
++   * bound fixes, the one that the call inferred, called. Where there are none,
++   * or a variable is left open, the message that says so. Before the call is
++   * checked, called is None, and the written args alone are the answer where
++   * the bounds leave every variable to the call.
++   */
++  def withWhereArgs(written: List[StaticArg], arrow: ArrowType, variables: Int, called: Option[List[StaticArg]])
++                   (implicit analyzer: TypeAnalyzer): Either[String, List[StaticArg]] = {
++    if (variables == 0) return Right(written)
++    val apart = renameStaticParamsApart(arrow, written).asInstanceOf[ArrowType]
++    val sparams = getStaticParams(apart).filterNot(_.isLifted)
++    val (own, where) = sparams.splitAt(sparams.size - variables)
++    val pairs = own zip written
++    if (written.size != own.size || !staticArgsMatchStaticParams(pairs)) return Right(written)
++    val at = new StaticTypeReplacer(toJavaList(own), toJavaList(written))
++    val asked = pairs.flatMap {
++      case (p, a: TypeArg) => toListFromImmutable(p.getExtendsClause).map(b => (a, at.replaceIn(b)))
++      case _ => Nil
++    }
++    def inferred(asked: List[(TypeArg, Type)]): Option[List[StaticArg]] = {
++      def met(bounds: TupleType, ops: Map[Op, Op]): CFormula =
++        asked.zip(toListFromImmutable(bounds.getElements)).map { case ((a, _), b) => checkSubtype(a.getTypeArg, b) }.
++          foldLeft(True: CFormula)(and(_, _))
++      inferStaticParamsHelper(insertStaticParams(NF.makeTupleType(NF.typeSpan, toJavaList(asked.map(_._2))), where).asInstanceOf[TupleType],
++                              met, toBounds = true).map(_._2)
++    }
++    inferred(asked) match {
++      case Some(args) =>
++        def open(a: StaticArg) = a match { case SIntArg(_, _, _: _InferenceVarInt) => true; case _ => false }
++        val all = called match {
++          case Some(cs) if cs.size == args.size => args.zip(cs).map { case (a, c) => if (open(a)) c else a }
++          case _ => args
++        }
++        where.zip(all).collect { case (p, a) if open(a) => p } match {
++          case Nil => Right(written ++ all)
++          case unfixed if called.isEmpty && unfixed.size == where.size && !leftToCall(written, apart, variables).isEmpty =>
++            Right(written)
++          case unfixed => Left(NoContextError(arrow, unfixed).toString)
++        }
++      case None =>
++        val (arg, bound) = asked.find(a => inferred(List(a)).isEmpty).getOrElse(asked.head)
++        Left(unmetBound(arg, bound))
++    }
++  }
++
++  /**
++   * The variables of a where clause, the last static params of the arrow, that
++   * the call infers beside the args that a program writes: all of them, where
++   * args holds none for them and the types of the parameters name each.
++   */
++  def leftToCall(args: List[StaticArg], arrow: Type, variables: Int): List[StaticParam] = {
++    val sparams = getStaticParams(arrow).filterNot(_.isLifted)
++    if (variables == 0 || args.size != sparams.size - variables) return Nil
++    val named = Signature.mentioned(arrow.asInstanceOf[ArrowType].getDomain)
++    val where = sparams.takeRight(variables)
++    if (where.forall(p => named(p.getName.getText))) where else Nil
++  }
++
+   /**
+    * Instantiates the lifted static params of body at liftedSargs and its
+    * unlifted ones at unliftedSargs, each list as staticInstantiation applies
+@@ -861,7 +920,8 @@ object STypesUtil {
+     def staticInstantiationForApp(sargs: List[StaticArg],
+     body: Type,
+     applyLifted: Boolean = false,
+-    applyUnlifted: Boolean = true)(implicit analyzer: TypeAnalyzer): Option[Type] = {
++    applyUnlifted: Boolean = true,
++    left: List[StaticParam] = Nil)(implicit analyzer: TypeAnalyzer): Option[Type] = {
+ 
+     val sparams = getStaticParams(body)
+     val sparamsAndSargs = sparams.filter { s =>
+@@ -888,7 +948,7 @@ object STypesUtil {
+ 
+     // Clear the static params; the args are written at a method call, whose
+     // size conditions are decided at them (clearStaticParams).
+-    val cleared = clearStaticParams(body, sparams, keepConditions = true)
++    val cleared = clearStaticParams(body, sparams.filterNot(left.contains(_)), keepConditions = true)
+ 
+     // Replaces all the occurrences of static params as variables with args.
+     object staticReplacer extends Walker {
+@@ -1008,6 +1068,10 @@ object STypesUtil {
+     }.nextOption()
+   }
+ 
++  /** What a refusal says of a static arg that does not meet a bound of its param. */
++  def unmetBound(arg: StaticArg, bound: Type): String =
++    "The static argument " + arg + " does not satisfy the corresponding bound " + bound + "."
++
+   /**
+    * Where sargs, written at a call, take body's unlifted static params by
+    * number and kind as staticInstantiation pairs them, the first of them that
+@@ -1109,22 +1173,14 @@ object STypesUtil {
+   }
+ 
+   /**
+-   * Zip the given iterator of elements with the type iterator for the given
+-   * domain type.
++   * Each of the elements with the type that a declaration of that domain asks of it
++   * (Signature.readings): one element with the whole domain, and none where the declaration
++   * does not take so many. Where its one parameter takes them all as one tuple, that is the
++   * first element with the parameter's type.
+    */
+-  def zipWithDomain[T](elts: Iterator[T], dom: Type): Iterator[(T, Type)] = {
+-    val first = elts.next
+-    if (!elts.hasNext)
+-      Iterator.single((first, dom))
+-    else
+-      (Iterator.single(first) ++ elts) zip typeIterator(dom)
+-  }
+-
+-  /** Same as the other zipWithDomain but uses lists. */
+-  def zipWithDomain[T](elts: List[T], dom: Type): List[(T, Type)] = elts match {
+-    case List(elt) => List((elt, dom))
+-    case _ => (elts.iterator zip typeIterator(dom)).toList
+-  }
++  def zipWithDomain[T](elts: List[T], dom: Type): List[(T, Type)] =
++    if (elts.size == 1) List((elts.head, dom))
++    else Signature.readings(dom, elts.size).headOption.toList.flatMap(r => elts.zip(r.types))
+ 
+   /**
+    * Zip the given iterator of elements with the type iterator for the given
+@@ -1811,14 +1867,15 @@ object STypesUtil {
+   }
+ 
+   /** An inherited method instantiated with its declaring trait's static arguments,
+-   * each of its own static parameters whose name the arguments mention renamed apart
+-   * first, so that the arguments are not captured, as the overloading checker's
+-   * ownStaticParamsApart does. */
++   * each of its own static parameters, and of its where clause's variables, whose
++   * name the arguments mention renamed apart first, so that the arguments are not
++   * captured, as the overloading checker's ownStaticParamsApart does. */
+   def instantiateMethodApart(m: Method, as: JList[StaticArg]): Method = {
+     val noParams = toJavaList(List[StaticParam]())
+     val args = toListFromImmutable(as)
+     val mentioned = Signature.mentioned(args)
+-    val own = toListFromImmutable(m.staticParameters)
++    val own = toListFromImmutable(m.staticParameters) ++
++      whereClauseRead(m).toList.flatMap(w => toListFromImmutable(w.getBindings)).filter(Signature.isRead).map(Signature.variable)
+     val clash = own.filter(p => p.getName.isInstanceOf[Id] && mentioned(p.getName.getText))
+     if (clash.isEmpty) return m.instantiateTraitStaticParameters(noParams, as)
+     val subst: List[(String, Id)] = Signature.freshNames(own, n => mentioned(n.getText)).collect {
+@@ -1837,6 +1894,11 @@ object STypesUtil {
+             case _ => updated
+           }
+         }
++        private def fresh(n: Id): Id = subst.collectFirst { case (o, f) if o == n.getText => f }.getOrElse(n)
++        override def forWhereBinding(that: WhereBinding): Node =
++          super.forWhereBinding(that) match { case SWhereBinding(i, n, supers, k) => SWhereBinding(i, fresh(n), supers, k) }
++        override def forWhereExtends(that: WhereExtends): Node =
++          super.forWhereExtends(that) match { case SWhereExtends(i, n, supers) => SWhereExtends(i, fresh(n), supers) }
+       }
+     m.instantiateTraitStaticParameters(noParams, replacer)
+   }

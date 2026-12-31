@@ -1,0 +1,48 @@
+(* a trait's default body: its abstract fields and getters, naked *)
+component Rb3
+export Executable
+
+trait S
+    step(k: ZZ32): ZZ32
+end
+trait Base
+    x: ZZ32
+    getter g(): ZZ32
+    mk(): S = do me = self; object extends S
+          step(k: ZZ32): ZZ32 = me.x + k
+       end end
+    mg(): S = do me = self; object extends S
+          step(k: ZZ32): ZZ32 = me.g + k
+       end end
+    mm(): S = object extends S
+          step(k: ZZ32): ZZ32 = self.inner(k) + plus(k)
+          inner(k: ZZ32): ZZ32 = k
+       end
+    plus(k: ZZ32): ZZ32
+end
+object D(x: ZZ32, var c: ZZ32) extends Base
+    getter g(): ZZ32 = do c := c + 1; c end
+    plus(k: ZZ32): ZZ32 = c + k
+end
+trait BaseV
+    getter v(): ZZ32
+    setter v(n: ZZ32): ()
+    mk(): S = do me = self; object extends S
+          step(k: ZZ32): ZZ32 = do me.v := me.v + k; me.v end
+       end end
+end
+object Dv(var v: ZZ32) extends BaseV
+end
+
+run(): () = do
+    d = D(5, 10)
+    println(d.mk().step(1))
+    s = d.mg()
+    println(s.step(1))
+    println(s.step(1))
+    println(d.mm().step(1))
+    dv = Dv(3)
+    println(dv.mk().step(4))
+    println(dv.v)
+end
+end

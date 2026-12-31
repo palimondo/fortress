@@ -1,0 +1,100 @@
+(* generic variables that change, labels, local functions, types that are intersections *)
+component Rl1
+export Executable
+trait S
+    str(): String
+end
+trait Cell[\X extends Any\]
+    got(): X
+    put(x: X): ()
+end
+trait A
+    a(): ZZ32
+end
+trait B
+    b(): ZZ32
+end
+cell[\T extends Any\](t: T): Cell[\T\] = do
+    var held: T = t
+    object extends Cell[\T\]
+       got(): T = held
+       put(x: T): () = held := x
+     end
+  end
+trait Src[\X extends Any\]
+    val(): X
+    deep[\Y extends Any, nat n\](y: Y): Cell[\(X, Y)\] = do
+        var x1: X = val()
+        var y1: Y = y
+        var pp: (X, Y) = (x1, y1)
+        object extends Cell[\(X, Y)\]
+            got(): (X, Y) = do
+                c = object extends Cell[\Y\]
+                      got(): Y = y1
+                      put(z: Y): () = do y1 := z; pp := (x1, z) end
+                    end
+                c.put(c.got())
+                pp
+              end
+            put(p: (X, Y)): () = do (a, b) = p; x1 := a; y1 := b end
+         end
+      end
+end
+object Src1[\X extends Any\](x: X) extends Src[\X\]
+    val(): X = x
+end
+early[\T extends Any\](t: T, u: T, b: Boolean): T = label out
+        o = object extends S
+              str(): String = if b then exit out with t else "no" end
+           end
+        println(o.str())
+        u
+     end out
+locals[\T extends Any\](t: T, n: ZZ32): Cell[\T\] = do
+     var count: ZZ32 = 0
+     f(k: ZZ32): Cell[\T\] = do
+         count := count + 1
+         object extends Cell[\T\]
+           got(): T = if k = 0 then t else f(k - 1).got() end
+           put(x: T): () = println("count " || count || " k " || k)
+         end
+       end
+     f(n)
+   end
+inter(z: ZZ32): ZZ32 = do
+     var ab: A = object extends { A, B }
+          a(): ZZ32 = z
+          b(): ZZ32 = 20
+        end
+     cc = if z > 3 then object extends { A, B }
+          a(): ZZ32 = 1
+          b(): ZZ32 = 2
+        end else object extends A
+          a(): ZZ32 = 1000
+        end end
+     o = object extends { A, B }
+          a(): ZZ32 = do ab := object extends { A, B }
+                a(): ZZ32 = 300
+                b(): ZZ32 = 4000
+               end
+              ab.a() + cc.a() end
+          b(): ZZ32 = ab.a()
+        end
+     x = o.b()
+     y = o.a()
+     x + 10000 y
+   end
+run(): () = do
+    c = cell[\String\]("s"); println(c.got()); c.put("t"); println(c.got())
+    d = cell[\ZZ32\](3); println(d.got()); d.put(4); println(d.got())
+    e = Src1[\ZZ32\](8).deep[\String, 3\]("y")
+    (p, q) = e.got()
+    println("" || p || q)
+    e.put((9, "z"))
+    (p1, q1) = e.got()
+    println("" || p1 || q1)
+    println(early[\ZZ32\](1, 2, true)); println(early[\String\]("1", "2", false))
+    l = locals[\String\]("loc", 3); println(l.got()); l.put("")
+    println(inter(3)); println(inter(4))
+end
+end

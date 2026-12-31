@@ -1,0 +1,55 @@
+(* names that are declared again *)
+component Rb2
+export Executable
+
+trait S
+    step(k: ZZ32): ZZ32
+end
+trait Sized2
+    getter size2(): ZZ32
+    twice(): ZZ32
+end
+trait Has
+    getter x(): ZZ32 = 100
+    ask(): ZZ32
+end
+trait HasM
+    m(): ZZ32 = 200
+    askm(): ZZ32
+end
+
+(* the getter of the variable's name *)
+sized(size2: ZZ32): Sized2 = object extends Sized2
+        getter size2(): ZZ32 = 7
+        twice(): ZZ32 = 2 self.size2
+    end
+
+(* inherited getter shadows the variable around *)
+has(x: ZZ32): Has = object extends Has
+        ask(): ZZ32 = self.x
+    end
+
+object Around(x: ZZ32, var y: ZZ32)
+    getter yy(): ZZ32 = y
+    mk(): S = object extends S
+          x: ZZ32 = 1000
+          step(k: ZZ32): ZZ32 = x + y + k
+       end
+    mk2(z: ZZ32): S = object extends S
+          var w: ZZ32 = x + y + z
+          step(k: ZZ32): ZZ32 = do w := w + k; y := y + 1; w + x + y end
+       end
+end
+
+run(): () = do
+    println(sized(5).size2)
+    println(sized(5).twice())
+    println(has(5).ask())
+    a = Around(1, 10)
+    println(a.mk().step(1))
+    o = a.mk2(100)
+    println(o.step(1))
+    println(o.step(1))
+    println(a.yy)
+end
+end

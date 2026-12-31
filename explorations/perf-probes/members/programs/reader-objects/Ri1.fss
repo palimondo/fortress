@@ -1,0 +1,54 @@
+(* the object's own type at static parameters; closures over self; a type condition on sizes; coercion; exceptions *)
+component Ri1
+export Executable
+trait S
+    str(): String
+end
+object Box[\T extends Any\](t: T)
+    get(): T = t
+end
+wrap[\T extends Any\](t: T): Box[\T\] = Box[\T\](t)
+own(a: ZZ32): S = object extends S
+       aa(): ZZ32 = a
+       str(): String = do
+           b = wrap(self)
+           f = fn (): ZZ32 => aa() + self.aa()
+           me = self
+           p = (me, 3)
+           (q, r) = p
+           "" || b.get().aa() || f() || q.aa() || r
+         end
+     end
+ownG[\X extends S, nat n\](x: X): S = object extends S
+       aa(): String = x.str() || n
+       me() = self
+       str(): String = do
+           b = wrap(self)
+           c = object extends S
+                  str(): String = b.get().aa() || me().aa()
+                end
+           d = wrap(c)
+           d.get().str()
+         end
+     end
+cond[\nat n\](): S where { n <= 4 } = object extends S
+       str(): String = "n" || n
+     end
+trait Wrapped
+    coerce(x: Boolean) = object extends Wrapped
+           val(): String = if x then "wrapped true" else "wrapped false" end
+         end
+    val(): String
+end
+showW(w: Wrapped): String = w.val()
+run(): () = do
+    println(own(4).str())
+    println(ownG[\S, 5\](own(3)).str())
+    println(cond[\3\]().str())
+    println(showW(true))
+    s = try throw object extends UncheckedException end catch e
+           UncheckedException => "caught"
+         end
+    println(s)
+end
+end
