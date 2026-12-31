@@ -14,7 +14,7 @@ States: design, design stands, building, with the reader, ready.
 |---|---|---|---|
 | `probe/takes` | design, since 10:06 UTC on 31 December |  |  |
 | `probe/dispatch` | design stands, building, since 10:36 UTC on 31 December | one answer, made at compile time, to when a declaration may run and at which static arguments | four decisions not taken, one on P-48: what `T` becomes in the library's `APPCOV`; its conditions and numbers of values wait for the code of `takes` |
-| `probe/members` | design, since 10:06 UTC on 31 December |  |  |
+| `probe/members` | design stands, building the methods, since 10:52 UTC on 31 December | one table of the methods that a type has, read by the checks, the calls and the code generator; then object expressions, a rung of its own | R-773: which members a conditional `extends` scopes, a decision not taken |
 | `probe/test-tracks` | building, since 10:06 UTC on 31 December |  |  |
 
 **Safety copies.** Uncommitted trees go to `wip/second-session-snap-<name>`, for a lost container only. Never merge one.
