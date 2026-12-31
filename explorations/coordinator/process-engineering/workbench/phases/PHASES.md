@@ -21,6 +21,8 @@ Beside `conversation/`, in `/home/user/fortress-transcripts-blinded/workbench/`.
 - `way` (4,554 questions and objections of the curator's): what set each off, in twelve kinds of situation, what he saw and asked for, what was found, and what he did then.
 - `mistakes` (2,605, in twelve kinds, with the message that went wrong), `agreements` (902, with what became of each and at which step it fell).
 
+Kept in the repository, in `../batches/`, and not beside `conversation/`: `batches` (script and readers), what was changed in Fortress, by batch, rung, part, file and method, why, and what came back to it later. `../batches/README.md`.
+
 Worked out at each call: `events` (script), below.
 
 On trial, on this machine alone:

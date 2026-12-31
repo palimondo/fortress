@@ -1,8 +1,8 @@
 # Rewriting entries, a few or all
 
-This part is for work on entries of FACTS or POSITIONS, or on rows of the gap ledger. What a good entry is stands in `references/record.md`.
+This part is for work on entries of FACTS or POSITIONS, or on rows of the gap ledger.
 
-The clarity workflow rewrites the entries that you name by number, and the record landing those that a batch changed or made wrong. Both hold to the same rules of an entry. When they run after a batch: `references/batch.md`, "The landing".
+The clarity workflow rewrites the entries that you name by number, and the record landing those that a batch changed or made wrong.
 
 ## A consolidation
 

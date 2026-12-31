@@ -44,6 +44,10 @@ Kept, by script:
 - `runs`: which run was which batch? `workbench.py --take runs FROM TO`
 - `workers`: which workers ran, when, and what did each take? `workbench.py --workers`
 
+Kept, by readers and a script, in the repository and not beside the conversation, so that every worker has it in its own tree:
+
+- `batches`: what did we change in Fortress, where in the code and why, and what came back to it later? `batches.py`, explained in `explorations/coordinator/process-engineering/workbench/batches/README.md`. It is tied to commits and rungs, and not to the talk.
+
 On trial:
 
 - `across`, by readers: which points of different weeks say the same again, take each other's place, or finish a thing? `marks.py --became`

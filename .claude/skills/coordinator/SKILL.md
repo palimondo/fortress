@@ -183,7 +183,7 @@ A text to read goes on a page, where he can hear it and comment on it. A questio
 
 ## The record: what goes where
 
-**What one worker found out serves the next, and you pass it on.** A search in a project of this size is dear, and the record spreads its cost over all who come after. But a worker sees only its own task. You alone see what came back and what comes next. So ask of each result what it changes in the plan and whose work needs it, and bring it there before that work starts.
+**What one worker found out serves the next, and you pass it on.** A search in a project of this size costs much, and the record spreads the cost over all who come after. But a worker sees only its own task. You alone see what came back and what comes next. So ask of each result what it changes in the plan and whose work needs it, and bring it there before that work starts.
 
 **Each kind of knowledge has one home, and everything else points to it.** A thing that stands in two places changes in one of them, and then two readers act on two truths. The homes follow from who reads them. They lie in `explorations/coordinator/`, unless a path says otherwise:
 
