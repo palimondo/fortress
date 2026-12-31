@@ -353,7 +353,7 @@ public class ComponentStoreJUTest extends TestCaseWrapper {
     public void testACheckWithASwitchTurnedDoesItsWork() throws Throwable {
         forget("CacheSwitched");
         File src = program(folder("switched"), "CacheSwitched", "switched");
-        String[] switches = { null, "fortress.analyzer.answers.cache", "fortress.analyzer.overload.cache", "fortress.disable.contravariance" };
+        String[] switches = { null, "fortress.analyzer.answers.cache", "fortress.analyzer.overload.cache", "fortress.analyzer.reduce.cache" };
         for (int round = 0; round < 2; round++)
             for (int i = 0; i < switches.length; i++) {
                 String when = switches[i] == null ? "as it is" : "without " + switches[i];
@@ -363,20 +363,17 @@ public class ComponentStoreJUTest extends TestCaseWrapper {
             }
     }
 
-    /* The code generator does not infer T over the domain of an arrow type once contravariance counts. */
+    /* The checker takes no chain of comparisons that the desugarer has left. */
     public void testACompileWithASwitchTurnedGivesItsOwnAnswer() throws Throwable {
-        File src = write(folder("arrows"), "CacheArrows.fss", "component CacheArrows", "export Executable",
-            "trait Shape end",
-            "which[\\T extends Shape\\](f: T -> ZZ32): String = \"of a shape\"", "which(f: Any): String = \"any\"",
-            "ofShape(s: Shape): ZZ32 = 1",
-            "run(): () = do", "  g: Shape -> ZZ32 = ofShape", "  x: Any = g", "  println(which(x))", "end", "end");
+        File src = write(folder("chain"), "CacheChain.fss", "component CacheChain", "export Executable",
+            "run(): () = do", "  x: ZZ32 = 2", "  println(1 < x < 3)", "end", "end");
         List<String> compile = Arrays.asList(bin("fortress"), "compile", src.getPath());
-        String turned = "JAVA_FLAGS=-Xmx2g -Xss64m -Djava.io.tmpdir=" + TMP + " -Dfortress.disable.contravariance=false";
+        String turned = "JAVA_FLAGS=-Xmx2g -Xss64m -Djava.io.tmpdir=" + TMP + " -Dfortress.compile.desugar.chainexpr=false";
         compiles("of the program", src);
         String[] after = run(src.getParentFile(), compile, turned);
-        for (File f : store("CacheArrows").keySet()) assertTrue(f.delete());
+        for (File f : store("CacheChain").keySet()) assertTrue(f.delete());
         String[] alone = run(src.getParentFile(), compile, turned);
-        assertEquals("the exit code and messages of a compile with contravariance after one without", String.join(" ", alone), String.join(" ", after));
+        assertEquals("the exit code and messages of a compile that leaves the chain after one that does not", String.join(" ", alone), String.join(" ", after));
     }
 
     public void testASwitchThatNoListHoldsIsRefused() {

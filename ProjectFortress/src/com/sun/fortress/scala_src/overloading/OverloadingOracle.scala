@@ -501,15 +501,6 @@ class OverloadingOracle(implicit ta: TypeAnalyzer) extends PartialOrdering[Funct
    */
   
   
-  // Checks when f is more specific than g in a particular parameter.
-  // drc, trying to figure out Scala
-  def getDomainType(f: Functional): Type = {
-    val fa = makeArrowFromFunctional(f, true).get
-    val fd = sa.makeDomainFromArrow(fa)
-    // Watch out, do we need to strip self type?
-    fd
-  }
-  
   def getNoSelfDomainType(f: Functional): Type = {
     // might be better calling makeArrowWithoutSelfFromFunctional
     val fa = makeArrowFromFunctional(f, true, true, None).get

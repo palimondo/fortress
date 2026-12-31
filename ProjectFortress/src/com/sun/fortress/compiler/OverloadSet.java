@@ -623,13 +623,6 @@ members.get(0) + "\n" +
         return ti;
     }
 
-    private static boolean tweakedSubtypeTest(TypeAnalyzer ta, Type sub_type, Type super_type ) {
-        sub_type = normalizeSelfType(sub_type);
-        super_type = normalizeSelfType(super_type);
-        TypeSchemaAnalyzer tsa = new TypeSchemaAnalyzer(ta);
-        return tsa.subtypeED(sub_type, super_type);
-    }
-
     private String overloadedDomainSig(int param_to_skip) {
         StringBuilder buf = new StringBuilder();
         buf.append("(");
@@ -1096,10 +1089,6 @@ members.get(0) + "\n" +
         return tt;
     }
 
-    public boolean hasPrincipalMember() {
-        return principalMember != null;
-    }
-
     /**
      * The entry of the dispatch method that members, some of this set's, have as one function: the
      * one that this set, or a subset of it, has at the member that is less specific than each
@@ -1266,7 +1255,7 @@ members.get(0) + "\n" +
             }
             // the type of a closure's self is the value's to tell
             if (receiver(closure) != Naming.NO_SELF) values.add(receiver(closure), closure || listed != null ? null : taken.get(selfIndex()));
-            /* The declaration that the static call chose runs at the call's static arguments. */
+            /* The declaration that the static call chose runs at the checker's instance, also where overloading.tex gives a type parameter its bound (R-538). */
             List<StaticArg> at = closure || templateStaticParams() == null || !f.equals(principalMember)
                 ? null : STypesUtil.staticParamsToArgs(templateStaticParams());
             return new Arm(dispatched, run.getF(), signature, staticParametersOf(run.getF()), values, at, closure ? Naming.NO_SELF : selfIndex(),
@@ -1278,7 +1267,7 @@ members.get(0) + "\n" +
                            },
                            new F<StaticParam, StaticArg>() {
                                public StaticArg apply(StaticParam sp) {
-                                   /* A type that a call does not write is an argument of the declaration that the static call chose, and of no other. */
+                                   /* A type that a call does not write is an argument of the declaration that the static call chose (R-538), and of no other. */
                                    boolean leftOpen = !argumentsWritten && !f.equals(principalMember) && sp.getKind() instanceof KindType;
                                    return leftOpen ? null : calledWith(run, sp);
                                }
