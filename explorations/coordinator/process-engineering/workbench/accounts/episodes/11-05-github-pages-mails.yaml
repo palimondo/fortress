@@ -1,52 +1,115 @@
 episode: >-
-  GitHub Pages: every push to `main` started a deployment, with refused ones
-  and mails from GitHub; a GitHub Actions workflow that runs only when `docs/`
-  changes took its place
+  GitHub Pages, the site served from `docs/`: mails about failed deployments,
+  since every push to `main` started one; replaced by a GitHub Actions workflow
+  that runs only when `docs/` changes
 when: 2026-11-05 to 2026-11-06
 matter: >-
-  The HTML of the revival page lies in the repository, but GitHub shows such a
-  file as its source text. So the curator switched on GitHub Pages, which
-  serves the folder `docs/` as a site. The Markdown stays the base, and the
-  page is the richer form.
-wrong: >-
-  From the first day on the curator got mails from GitHub about failed
-  deployments. On 6 November one failed in the afternoon, and from 17:30 on
-  every one did, while the site itself went on serving what it had.
-why: >-
-  The source was "Deploy from a branch". Then each push to `main` starts a
-  deployment, also if nothing under `docs/` has changed, and GitHub sends a
-  mail for each that fails. The coordinator pushes often: twelve times in one
-  half hour that day.
+  The revival page tells readers outside the project what the revival is for
+  and where it stands. The curator wanted it linked near the top of the README,
+  and then asked whether readers could also choose the HTML version, which
+  looks better, with the Markdown kept as the base.
 
-  The coordinator gave a new cause for each round of mails. The first build had
-  run before `docs/` was on `main`. The second had stalled at GitHub for ten
-  minutes. In the third, a deployment that a newer push had cancelled still
-  counted as in progress, and the next two were refused. Twice it said that
-  nothing was to be fixed, since each failure was GitHub's. Only at the third
-  mail did it name what the later ones had in common, that the pushes start
-  deployments of a folder that did not change. After the fourth it read
-  GitHub's list of deployments, and took the refusals for GitHub's limit of
-  about ten builds an hour for a site. That is its reading, and no message from
-  GitHub said it.
-done: >-
-  A workflow file for GitHub Actions, `.github/workflows/pages.yml`, publishes
-  `docs/`, and runs only when a push changes something there or when somebody
-  starts it by hand. The source in the settings is "GitHub Actions". The
-  coordinator could write the file but neither push it nor start its first run,
-  since the access that GitHub gives the container does not cover workflow
-  files. The curator committed the file on GitHub and changed the setting.
+  The HTML lay in the repository, but GitHub shows such a file as source text.
+  The same page on claude.ai is private until the curator shares it, and has to
+  be published again after each change. So the coordinator recommended GitHub
+  Pages, GitHub's service that serves a folder of a repository as a site. The
+  curator switched it on, with the source "Deploy from a branch", the branch
+  `main` and the folder `/docs`.
+course: >-
+  1. A worker extended `update.py`, the script that brings the revival page up
+  to date at each landing. It now also writes the copy for the site,
+  `docs/revival-story/index.html`. The page's own HTML has no `head` or `body`,
+  since claude.ai adds them, so the copy is wrapped into a whole document. The
+  chart lies beside it, an empty `docs/.nojekyll` makes GitHub serve the files
+  as they are, and `docs/index.html` leads on to the page. The README links the
+  site beside the Markdown. The page was served about a minute after the push.
+
+  2. The first mail about a failure came at once. GitHub had started a build
+  when Pages was switched on, two minutes before `docs/` was on `main`. The
+  next build succeeded. The coordinator said that nothing was to be fixed. In
+  the same answer it wrote that every push to `main` now triggers a build, and
+  that GitHub sends a mail only for a failure. It did not put the two together:
+  the coordinator pushes notes and records to `main` all day, so each push was
+  one more chance of a failure, with nothing new to publish.
+
+  3. On the next afternoon a second mail came. The build had passed, and then
+  the deployment waited ten minutes for GitHub's service and ran out of time.
+  No commit since the last good deployment had touched `docs/`. The coordinator
+  called it a stall at GitHub, watched the next run succeed, and said again
+  that nothing was to be fixed.
+
+  4. An hour later there were two more failures. Seven pushes within eight
+  minutes had started seven runs. Five were cancelled, each by the next push.
+  The deployment of one cancelled run still counted as in progress at GitHub,
+  so the last two were refused: cancel it first, or wait. Now the coordinator
+  named what lay under it, that each push deploys a folder that has not
+  changed. It proposed a workflow for GitHub Actions that runs only when
+  something under `docs/` changes, and the curator ordered it.
+
+  5. The coordinator wrote the file and could not push it. GitHub refuses a
+  push from the container that creates or changes a file under
+  `.github/workflows/`, since the Claude GitHub App has no `workflows`
+  permission. The way through GitHub's API was refused too. The coordinator
+  took its local commit back, and gave the curator the text of the file with
+  its path and the setting to change. The curator committed it on GitHub's web
+  page and changed the source to "GitHub Actions". The coordinator could then
+  pull that commit and push it to the two mirror branches. Starting the
+  workflow by hand was refused to it as well.
+
+  6. The first run, started by hand 27 minutes after the last push of that
+  burst, failed. It uploaded `docs/` in seconds, stood in GitHub's queue for
+  about two minutes, and got "Deployment failed, try again later". The curator
+  asked what the workflow was supposed to improve. The coordinator had said
+  that the mails stop once the setting is changed, and not that a run could
+  still fail. Now it answered that the workflow makes deployments rare and not
+  faster: a few in a week, where each push had started one.
+
+  7. The coordinator explained this refusal by a limit of about ten builds an
+  hour for a site, used up by the pushes. It had not looked this up, and the
+  runs of that day speak against it. In the hour before the refused run there
+  were seven, while in one hour of the morning twenty had started and none had
+  failed. No log names a limit. GitHub's status page reported no trouble.
+workflow: >-
+  `.github/workflows/pages.yml`, named "Publish docs", runs on a push to `main`
+  that changes something under `docs/**`, and on `workflow_dispatch`, which is
+  a start by hand. It checks out only `docs/`, uploads it and deploys it. Its
+  `concurrency` group has `cancel-in-progress: false`, so a new run waits for
+  the one before it and does not cancel it halfway, which is what had blocked
+  the deployments in step 4. It needs the source "GitHub Actions" under
+  Settings, Pages, "Build and deployment".
+outcome: >-
+  The site is at https://palimondo.github.io/fortress/revival-story/, and went
+  on serving its last good state through the failures of 6 November. The script
+  keeps the copy in step with the page at each landing. The workflow is on
+  `main` and the source is changed. The next push left `docs/` alone and, as
+  intended, started no deployment.
+
+  Three steps of such a change are the curator's: to commit a workflow file, to
+  change the setting, and to start a run by hand.
 open: >-
-  The first run of the new workflow, minutes after the burst of pushes, was
-  refused too. Whether a run of it succeeded, and whether the mails stopped,
-  was not reported in these days.
+  On the evening of 6 November no run of the new workflow had succeeded yet.
+  The curator could start the failed one again after an hour, or leave it to
+  the next change under `docs/`. Why GitHub refused it was not established.
 from:
-  matter: cc109e01-abd6.2,4,5 8e724fb5-ad55.2,3 63b7e0bc-7f47.1
-  wrong: 0dbe1087-40ce.1 69688aae-eb67.1 cb8fd575-7ac0.5 87465794-7ee8.3
-  why: de3f5620-5588.1 eb7190ea-f1d2.1 3977d281-5042.6 87465794-7ee8.1,2
-  done: >-
-    3977d281-5042.7,8 27a94a97-256e.1 4faed3ba-3a44.1,2,3,5 94bb26c4-4a5c.1
-    28f2eb3c-1f8a.1 92ecf4b7-b4e7.1 87465794-7ee8.2
+  matter: >-
+    3b933ef7-0c49.1,3 5e3e270a-a23f.1,2 cc109e01-abd6.1,2,4,5
+    8e724fb5-ad55.2,3,4,5 63b7e0bc-7f47.1
+  course: >-
+    a83fea74-172e.1,2,3,4 3340dd21-cc0e.3,4 0dbe1087-40ce.1 de3f5620-5588.1
+    69688aae-eb67.1 eb7190ea-f1d2.1,2 4b8a133a-654a.1 cb8fd575-7ac0.5
+    3977d281-5042.6,7,8 27a94a97-256e.1 4faed3ba-3a44.1,2,3,4,5
+    28f2eb3c-1f8a.1,2 f366d990-373c.1 92ecf4b7-b4e7.1 94bb26c4-4a5c.1
+    17a8e530-9a07.1,2 87465794-7ee8.1,2
+  workflow: 3977d281-5042.7 4faed3ba-3a44.1,5,6
+  outcome: >-
+    3340dd21-cc0e.3 87465794-7ee8.2,3 92ecf4b7-b4e7.1 4faed3ba-3a44.2
+    94bb26c4-4a5c.1
   open: 17a8e530-9a07.1 87465794-7ee8.1,4,5
-commits: b8606fc307 the workflow file, committed by the curator
-phases: 65, 68
+commits: >-
+  df2137511c the README's link to the Markdown, e7c27de39e the copy under
+  `docs/` and the script that writes it, 86818369f0 the README's link to the
+  site, b8606fc307 the workflow file, committed by the curator
+workers: ae8bd5a98e24af111 wrote the copy and extended the script
+docs: coordinator/tools/revival-page/README.md
+phases: 65, 67, 68
 kind: public texts, container and platform, waste of tokens or time

@@ -1,62 +1,133 @@
 episode: >-
-  Container lost in the evening of 7 November, and with it six hours of a
-  planner's work that had not been committed; the transcript backup saves only
-  when a turn of the coordinator's ends
+  Container lost while the planner of climb batch 28 ran with no check-in: its
+  uncommitted work was gone, also from the transcripts; then a question on
+  array storage that rested on too narrow a record
 when: 2026-11-07 to 2026-11-08
 matter: >-
-  The cloud platform can take a container away with everything on its disk.
-  What survives is what was pushed, and what the transcript backup has saved to
-  its own branch.
-wrong: >-
-  At 23:09 on 7 November the session came up in a new container. Everything
-  pushed was there. The worker who had been planning climb batch 28 since the
-  afternoon had committed nothing, so all of its work was gone. The scratch
-  folder was gone too, with the sources of the published pages, the tasks for
-  the skill writer and the evidence of a test.
-why: >-
-  The planner's brief said to commit the plan of the batch,
-  `CLIMB-BATCH-28.md`, and the notes on its probes, and not to push. It did not
-  say when, and the planner had left the commit for the end. The curator asked
-  whether its work could be won back from the transcripts. It could not: the
-  backup takes a snapshot when a turn of the coordinator's ends, and between
-  16:55 and the loss there had been none, since the coordinator was waiting for
-  the planner. So the last snapshot held only the planner's first minutes, in
-  which it had read. The longer a single worker runs undisturbed, the older the
-  backup of its work is.
-done: >-
-  The container was rebuilt in twelve minutes: `main`, the Java version, the
-  build, the backup. The planner was sent off again, now with the order to
-  commit each finished piece on `main`, "so that a lost container loses
-  little". The second brief, too, told it not to push, since the coordinator
-  pushes. A check-in every 45 minutes gives the coordinator a turn, and with
-  that the backup a snapshot. The sources of pages are rebuilt from the
-  published pages, before their next change.
+  The project is worked on in a cloud container, a machine that the platform
+  can take away with everything on its disk. What was pushed to GitHub
+  survives, and so does what the transcript backup has saved to its own branch.
 
-  The backup's first snapshot in the new container wrote the short transcript
-  of the new session over the long one of before. The coordinator saw it and
-  kept the full one on the backup's branch under a name of its own.
-worked: >-
-  The second planner made its first commit 43 minutes after its launch, and
-  three more within the next ten. The coordinator pushed `main` for a change of
-  its own a minute after the fourth, and that push carried all four.
+  On 7 November climb batch 27 had landed, and the curator had ordered batch 28
+  to be probed, planned, reviewed and launched without a further question. The
+  planner is a single worker that runs probes and writes the batch's record,
+  from which the batch is built. While it was at work, the container was lost.
+course: >-
+  The coordinator launched the planner, on Opus, at 16:51 UTC. The brief told
+  it to commit the record and the notes on its probes, and not to push. When to
+  commit it did not say. The curator had asked on 26 September that workers
+  commit along the way, as a protection against lost containers, and the worker
+  skill `fortress-repo` said: "Push after every commit, so that a lost
+  container loses nothing". At 16:55 the coordinator ended its last turn. It
+  had armed no check-in, a message that wakes it after a set time.
+
+  At 23:09 a notice said that the container had been restarted and the
+  planner's work was lost. On the new disk was only the clone of the
+  repository, at the last pushed commit. The coordinator followed the part on a
+  lost container in the skill `cloud-container`. Fetching `main` and the script
+  `explorations/experiment/setup.sh`, which restores Java 25, the build and the
+  backup, took about ten minutes.
+
+  After a rebuild the session goes on from a shortened copy of its transcript,
+  and the setup's first backup wrote this copy over the full one. The skill had
+  warned of it. The coordinator took the full transcript from the commit before
+  and put it beside the new one, under a name with "until" and the hour of the
+  loss.
+
+  At 23:21 the planner was relaunched. Its brief now told it to commit along
+  the way, but still not to push, since the coordinator pushes. A check-in was
+  armed for 45 minutes later, to see whether the planner's transcript was still
+  growing, and to relaunch it if it was gone.
+
+  The curator then asked whether the first planner's work could not be
+  recovered from the transcripts. It could not. The backup takes a snapshot
+  when a turn of the coordinator's ends, and not while a worker runs. The last
+  one was from 16:55 and held the planner's first three minutes, in which it
+  had only read. So a check-in does a second service: it ends a turn, and with
+  that the worker's transcript is saved too.
+
+  The scratchpad, a folder outside the repository, was gone as well. It had
+  held the sources of the published pages, and the evidence of a crash to which
+  the first brief had pointed. The words of two drafts that the curator
+  approved that night had to be fetched back from the published page.
+
+  The second planner was done in 55 minutes. It committed the results of its
+  probes first and then the record section by section, ten commits in all. The
+  first eight stayed on the disk until the coordinator pushed a change of its
+  own, the probes for 19 minutes. The check-in had looked at the commits and
+  not pushed them.
+
+  A review by Fable found the record ready. One of two questions left for the
+  curator was how compiled arrays keep their elements. The recommendation
+  assumed that only arrays of the number type that microGPT uses will hold
+  their numbers directly, without a small object (a box) around each. The
+  curator rejected this: decisions are to be made for the general case, and all
+  arrays need the most efficient storage. The coordinator agreed, and asked
+  whether to record that as a decision. For the curator it had never been in
+  question.
+
+  The coordinator then looked for the origin. On 19 September the curator had
+  said of a high-performance language in general that it cannot be boxed. The
+  decision P-84 named only the one number type and kept the general rule as its
+  reason, and P-85 listed the other types as open. The planner, the review and
+  the coordinator had each taken this over. Both entries were widened, and the
+  curator chose the other form of storage. The plan did not have to be redone,
+  because the planner had built and measured both forms, though on one thread
+  only.
+outcome: >-
+  Batch 28 was launched at 02:32 on 8 November, with its check-ins armed.
+  Nothing pushed had been lost, but a plan that took a worker 55 minutes was
+  finished more than seven hours after the first launch.
+
+  When the first planner stopped is not known. It should have reported long
+  before 23:09, since the planners of the two batches before had taken 44 and
+  100 minutes. Nobody asked about this. The skill `cloud-container` said even
+  then that the platform ends the session's process when it goes idle, after a
+  few minutes to a few hours, and that only the curator or a check-in keeps it
+  busy. So the likely course is that the session went idle and took the worker
+  with it. The coordinator named only the missing commits and snapshots.
+
+  There were rules in force against the idle session and against the unsaved
+  work. What served afterwards was to follow them: commits along the way, with
+  the measurements first, since they cost the most; and a check-in for a single
+  worker too, which keeps the session busy, shows a dead worker and saves its
+  transcript. What a brief points to belongs in the repository.
+
+  The question on the arrays showed that an entry of the record can be narrower
+  than what the curator said, and that neither a planner nor a review may
+  notice. A recommendation has to be held against the reason that the entry
+  gives, and against the curator's words behind it, before it is put to the
+  curator.
 open: >-
-  Until the coordinator's next push, a commit of a worker that does not push is
-  only on the disk and goes with the container. No rule said how soon the
-  coordinator has to push it.
+  A commit that is not pushed is lost with the container as well. The second
+  brief still forbade the push, against the worker skill, and nothing said how
+  soon the coordinator has to do it instead.
 
-  That the first snapshot after a rebuild overwrites the full transcript was
-  not mended in the script in these days, as far as is seen.
+  The first backup after a rebuild still wrote over the full transcript, which
+  had to be put back by hand.
 from:
-  matter: 28aa3330-9f8e.1
-  wrong: 28aa3330-9f8e.1 e5d12e1c-821d.3
-  why: 55dd6a4e-58cb.1 22d439ef-93c8.1,2
-  done: e5d12e1c-821d.1,2,3,4 22d439ef-93c8.3
-  worked: 272794cc-266c.1
+  matter: 4efaf6bc-d846.2,3 28aa3330-9f8e.1
+  course: >-
+    f8677d2d-b2a7.1 28aa3330-9f8e.1,2,3 e5d12e1c-821d.1,2,3,4 55dd6a4e-58cb.1
+    22d439ef-93c8.1,2,3 83d10783-b89a.2 bc4018f0-12fa.1,3 a35e2619-2b6b.1,2,4
+    e471e6c7-f6d2.1,5 5710a558-f43a.1 f3d9900f-44ea.2,3,4 bf3992a2-ee85.1,3
+    52c8cfc6-c3b7.4,5,7
+  outcome: f3d9900f-44ea.2,3 563965d2-c34c.1,2 22d439ef-93c8.1,3
   open: e5d12e1c-821d.2,4
 commits: >-
-  c0caaf4866 the note after the rebuild, 6c47645fde 6c604e7f98 71a89e8030
-  11a579a104 the second planner's first commits, bcd93660c9 the coordinator's
-  commit whose push carried them
-workers: a0c30bfdb2bd407e5 the first planner, a6b6b03e83a937748 the second
+  c0caaf4866 the boot note after the rebuild, 5fea714b24 the backup that wrote
+  over the full transcript, d3db6f2b66 the full one put back, dadbcc515e the
+  second planner's first commit with the probes, 11a579a104 its eighth,
+  bcd93660c9 the coordinator's commit whose push carried the eight, d71d8124ec
+  the planner's last, bd1174a2c4 P-84 and P-85 widened, 157323e517 the launch
+  in the boot note
+workers: >-
+  a0c30bfdb2bd407e5 the first planner, a6b6b03e83a937748 the second,
+  a02bb2fa1aff843a2 the drafts' words from the page
+docs: >-
+  coordinator/CLIMB-BATCH-28.md, coordinator/climb-batch-28-review.md,
+  compile-ladder/plan-28/PROBES.md
 phases: 63, 68
-kind: container and platform, work lost
+kind: >-
+  container and platform, workers and briefs, work lost, rule known and not
+  followed

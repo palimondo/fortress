@@ -1,0 +1,147 @@
+episode: >-
+  Climb batch 27, the day of its run: the disk filled up and nobody saw it for
+  two hours, two of ten rungs never started; then the script held the push for
+  a fault already repaired
+when: 2026-11-07
+matter: >-
+  In a climb batch each worker builds one change, a rung, in a worktree of its
+  own. A script launches them and the agents after them: a skeptic checks each
+  rung, the gather merges them on the main tree, the gate runs the tests, a
+  reviewer reads the merged changes, and the commit stage pushes. All share the
+  container's disk, some 37 GB.
+
+  Batch 27 had ten rungs and the curator's go in advance. It was launched at
+  06:35. The disk ran out, and at the end the push was held for a fault that no
+  longer existed.
+course: >-
+  The plan told the coordinator to compare the free space with ten worktrees of
+  "about 206 MB each" before the launch. Nobody looked. The last reading, of
+  the evening before, was 5.3 GB. The figure was wrong too: it is the size of a
+  worktree just made. In the run they grew to between 0.3 and 1.1 GB, by the
+  caches of the test suites and by scratch files.
+
+  At 08:08 some 400 MB were free, and from 08:32 on commands failed for want of
+  space. Two rungs, S and T, never started. The script took this for a failure
+  of their own, and launched skeptics, judges and a repair that had nothing to
+  work on. The skeptic of rung N could do nothing either, and N landed on a
+  judge's reading alone. Rung C landed without its quick tests. The journal,
+  from which a stopped run is resumed, was damaged. The first gate had a check
+  of its own and stopped.
+
+  The coordinator looked in at 08:51, 09:36 and 10:21 and noticed nothing. Its
+  check-ins, messages scheduled to itself, said: check the run, resume it if it
+  stopped, and answer with a dot. So it only looked whether files were
+  changing. They were, since agents that fail write as well. It did not open
+  the results, which said that the disk was full.
+
+  At 10:44 the curator asked whether there was enough to plan the next batch.
+  Only then did the coordinator read the free space, 279 MB. It removed two old
+  worktrees and reported 633 MB. That was too little for the repair and the
+  gate still to come. The curator said so, and remembered that packing git had
+  once freed much. By 10:52 there were 5.6 GB, which was enough.
+
+  The repair was for rung N. Its new declarations of `=` for the number types
+  had stopped one of the original team's 52 demo programs, which run only on
+  the merged tree. The cause was a defect of the interpreter that another rung
+  of this batch had just found. By a decision of the curator every team demo
+  keeps running, so the reviewer let the finding hold the push. A judge had the
+  interpreter mended and not the demo, which is correct Fortress. All 52 demos
+  ran again, and the second gate was green.
+
+  The script held the push all the same. It asked whether the reviewer had
+  returned such a finding, and never whether the repair had settled it. The
+  coordinator's skill said otherwise: after the repair, what the reviewer still
+  objects to does not hold a batch whose gate is green. The coordinator
+  followed the script. At 12:01 it asked the curator whether to push at once,
+  or only when the second review, which follows each batch, had found nothing
+  against it. It recommended the second way.
+
+  There was a reason to wait. The gate had reported two new crashes of the
+  compiled checker, though it was green, since this stage only reports. The
+  second review, by reading alone, suspected rung C. A worker measured it and
+  found another cause, a faulty sort in the checker that the new declarations
+  of rung N had set off. The crashes hid no error, so the fix could wait for
+  the next batch.
+
+  That was known at 13:14. The condition that the coordinator had recommended
+  was met, but it asked for a go again and waited. The curator came back at
+  13:56 and gave it, and by 14:02 the push was out. The curator wanted the
+  script changed: what has been repaired should land.
+clearing: >-
+  What was freed, in this order, without touching anything that ran:
+
+  - Two worktrees left over from a test in October: 354 MB.
+
+  - The download caches of `pip` and `uv` under `/root/.cache`: 3.5 GB.
+
+  - `git repack -a -d` at low priority: 1.6 GB in some three minutes. The
+  transcript backup leaves many loose objects.
+
+  - After the gate, Python packages for turning speech into text, needed once
+  in October: 5.3 GB. The curator remembered them.
+
+  - After the push, the worktrees of the landed rungs: some 5 GB. That made 16
+  GB free.
+outcome: >-
+  Eight of ten rungs landed. S and T were put into the next batch. The script
+  was mended the same afternoon.
+
+  The disk: before any rung starts, the script has an agent run `df -P
+  /home/user` and reads the available space itself. Under 1.5 GB for each rung
+  and 4 GB for the main tree it stops. After clearing, the batch is launched
+  anew, since a resume would take the old reading from the journal.
+
+  The push: each finding that holds it now says whether the thing could still
+  be undone after a push. For each that could, the repair returns whether it is
+  settled, with the command and its output on the repaired tree. The script
+  drops those that are settled with such evidence.
+
+  For a push that is still held, a rule went into the skill that evening, by
+  the curator's choice. If the second review names no change that must not
+  reach `main`, the coordinator pushes without asking. Only a step that cannot
+  be undone, or a change that still goes against a decision of the curator's,
+  waits for the go.
+open: >-
+  The new check looks once, before the first rung. Nobody proposed that a
+  check-in read the free space or the results. The second review had proposed
+  that the script also look before each worktree, and that a worker delete its
+  test caches after its tests. Neither was built that day.
+
+  Packing git stood only in the project's note on the container. The skill's
+  list of what to delete on a full disk had neither it nor the download caches,
+  and was not changed.
+
+  The limit is wide, 19 GB for ten rungs. The coordinator meant to lower it to
+  1 GB a rung if it should block the next launch.
+from:
+  matter: 510b9d50-bb6d.6
+  course: >-
+    1a5093cf-5667 265be1d3-45ac.1,2 858de188-09d7.1,2 d8b0c15d-676d.1,2
+    5ab5081b-1db3.1,2,3 07304a8f-8405.1,2 2bc68245-7b04.1,2,3,5
+    d5bd2251-3591.1,2,3,4,5,6,7,8 41578aee-3882.1,2,3 e641927d-8bc3.1,2,3
+    2e0114a5-1536.1,2 ab2d1285-0624.1,2 e6fdf2cf-c15f.1,2 7ccc4dd9-f7d2.1
+  clearing: >-
+    858de188-09d7.2 5ab5081b-1db3.1,2,3 07304a8f-8405.1,2 e3c9db08-3185.1
+    99b0a517-9d23.2,3 ab2d1285-0624.3
+  outcome: >-
+    d5bd2251-3591.9,10 7ccc4dd9-f7d2.2,4 1aa59dd5-9e41.1,2 fe9b7824-ac1c.1
+    8405e135-8831.1,2,3 761870a5-4a17.1 51bb6d2f-51be.1
+  open: 1aa59dd5-9e41.3,4
+commits: >-
+  4445d848ba the repair of the interpreter, a2f0b5cf27 the record's paragraph
+  on the held push, 209192b671 the review of the batch and the state that was
+  pushed, 3ef9a5fc94 both changes of the script, c612214922 the rule on a held
+  push in the skill
+workers: >-
+  adc06fa10b8a967ea the review after the batch, a5fe8c4253f3153c0 the search
+  for the cause of the crashes, a69f1f6bcea471a78 the change of the script;
+  wf_72601264-7dd the run
+docs: >-
+  reviews/batch-27-review.md, coordinator/CLIMB-BATCH-27.md,
+  compile-ladder/climb-batch-27/RECORD.md,
+  compile-ladder/climb-batch-27/JUDGE-review.md,
+  coordinator/climb-batch-workflow.md
+phases: 63, 68
+kind: >-
+  climb batch, container and platform, failure without a sign, work held up
+  without need

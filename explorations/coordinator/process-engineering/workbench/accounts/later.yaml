@@ -526,8 +526,8 @@
   2026-11-03:
     what: >-
       The limit of a wait went from 270 to 240 seconds, after a rung worker of
-      batch 25 had lost its cache at a wait of 270. The episode 11-03-wait-cap
-      has this.
+      batch 25 had lost its cache at a wait of 270. The episode
+      evidence/before-the-rewrite/11-03-wait-cap has this.
     commits: 59cc138815
   2026-11-23:
     what: >-
@@ -1161,7 +1161,7 @@
       The coordinator's promise of 23 October, to change nothing in its skill
       without asking, had by 1 November become "the curator's rule" in its own
       words, though no message of the curator's says so. The episode
-      11-03-who-approves-skill-changes has this.
+      evidence/before-the-rewrite/11-03-who-approves-skill-changes has this.
     from: 67bacb8d-4bbd.5
     docs: >-
       coordinator/process-engineering/skill-change-rule-context-2026-11-05.md
@@ -1244,7 +1244,12 @@
     docs:
       "coordinator/process-engineering/evidence/revival-page/\
       revival-page-review-2026-11-23.md"
-11-03-who-approves-skill-changes:
+11-03-changes-to-the-skills:
+  2026-11-16:
+    what: >-
+      The page of worker-skill changes had 60 unread items, and the curator
+      called reading it hopeless.
+    from: 9e6bea4a-885e.1
   2026-11-17:
     what: >-
       The curator rejected draft 38, asked whether all changes go into the main
@@ -1257,12 +1262,6 @@
       The coordinator counted on GitHub Pages to rebuild the site after a push
       that changed docs/, so the workflow was in use.
     from: 04815844-5ce7.1
-11-05-skill-change-pages:
-  2026-11-16:
-    what: >-
-      The page of worker-skill changes had 60 unread items, and the curator
-      called reading it hopeless.
-    from: 9e6bea4a-885e.1
 11-06-ledger-full-pass:
   2026-11-08:
     what: >-

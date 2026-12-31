@@ -1,0 +1,124 @@
+episode: >-
+  Transcript backup, dead for 18 hours after the coordinator removed its
+  worktree to free disk and then blamed a restart; found while slow pushes to
+  GitHub were timed; a boot check and one push command followed
+when: 2026-11-03 to 2026-11-05
+matter: >-
+  After each commit on `main` the coordinator pushes it to three branches on
+  GitHub, and while a push runs inside a turn, it can't answer. The transcripts
+  of all sessions are saved separately: at the end of each turn a hook starts a
+  script that copies them into a worktree,
+  `/home/user/fortress-transcripts-blinded`, commits them there and pushes that
+  branch. The script itself lies in this worktree.
+
+  On the evening of 3 November the curator had sent several messages and got no
+  answer, since the coordinator sat in a push for four minutes. The curator
+  asked for a worker who would time the last pushes, and whether the backup of
+  the transcripts was affected too.
+course: >-
+  The worker measured the network path, and took the times of the earlier
+  pushes from the session's transcript. Each request to GitHub's git servers
+  waited 5 to 6 seconds, on and off, while other addresses of GitHub answered
+  at once. So the wait lay in the relay of the container's proxy or at those
+  servers, and from inside the two could not be told apart. The machine itself
+  had little load. One push makes about four requests, and the coordinator's
+  command made three pushes one after the other and a check. That took one to
+  four minutes, against eight seconds in the morning.
+
+  The loop around the push had also never been able to try again. It read `git
+  push ... | tail -1 && break || sleep`, and the shell takes the result from
+  `tail`, which always goes well. So a refused push would have passed for done.
+
+  The backup was not slow, it was dead. Its worktree was gone, so the hook
+  called a script that did not exist, and no message reached anybody. The last
+  snapshot was 18 hours old. The worker set the backup up again by the skill
+  `cloud-container` ("Re-arming the backup"). Nothing was lost, since the
+  transcripts had stayed on the disk.
+
+  The coordinator told the curator a wrong cause, twice: first the restart of
+  the machine at 17:40, then, when the worker pointed out the age of the last
+  snapshot, the restart at 01:42. The worker had written "possibly", and the
+  coordinator passed it on as a fact. In truth the coordinator had removed the
+  worktree itself, at 01:18:59 UTC that day, when climb batch 25 had left only
+  2.1 GB of disk. It had tested the worktrees in two ways: no uncommitted
+  changes, and the branch pushed. Four passed and were removed. For the other
+  three, finished work on the skills, the test was right. The backup's worktree
+  passes it at almost any time, because its script commits and pushes
+  everything at once. The test does not ask whether something still runs from
+  the folder.
+
+  The removal was on file. The boot note named the folder, and the full boot at
+  05:41 read that line and saw nothing in it. Minutes later the note was
+  written anew without it. In the evening nobody searched the older note, or
+  the coordinator's own commands, for the folder's name. Nothing in these days
+  corrects the cause.
+
+  For the pushes the coordinator changed two things that evening. It named all
+  three branches in one `git push`, and it ran the pushes in the background.
+  The second was a mistake: when a background command ends, the program wakes
+  the session with a new turn, and the coordinator answered each of these with
+  a dot. The next evening the curator asked what the dots were, and the
+  coordinator went back to pushing inside the turn that commits.
+
+  On 5 November the skill writer put both lessons into the skills, and a fresh
+  reader checked the texts (a cold read). The first rule for the backup said:
+  at each boot, set it up again if the last snapshot is older than the
+  machine's last start. The cold read found three faults. The script runs only
+  when a turn ends, so right after a restart the snapshot is always older, and
+  a sound backup would be set up again. A pass that commits but cannot push
+  would count as good. And the steps for setting up fail if the worktree
+  exists. The rule was changed the same afternoon.
+
+  That night GitHub refused every push that carried the newest commit, with
+  "remote: fatal error in commit_refs", seven times in a row, while a commit
+  that it already had went through. The coordinator then pushed to a scratch
+  branch with `--no-thin`, which sends whole objects and not differences. That
+  went through, and seconds later so did the normal push. Whether the option
+  helped or the fault had passed was not tested.
+outcome: >-
+  The rule for pushes is in the skill `fortress-repo`
+  (`references/committing.md`): one `git push --atomic` for the three branches,
+  piped into nothing, and the session waits for its end. `--atomic` makes all
+  three move or none, and has nothing to do with speed. One command saves
+  requests, but does not take away the wait on each. On 5 November most calls
+  with a push took 2 to 10 seconds, and some still 40 to 71.
+
+  The rule for the backup is in the coordinator skill, for every boot and after
+  every restart of the machine. If the worktree is missing or not on its
+  branch, set the backup up again before the rest of the boot. Otherwise read
+  the last line of its `.backup.log`. If that says `push=failed`, or is older
+  than the machine's last start (`uptime -s`), run `scripts/backup.sh --run`
+  there by hand and read the new line. Whether the hook is registered says
+  nothing, since it had been all the time. A single `push=failed` is no loss:
+  the next pass pushes what the last one could not.
+open: >-
+  Nothing keeps the backup's worktree from being removed again when the disk is
+  full, and the hook still gives no sign when its script is missing.
+
+  Where the slow requests came from. The worker had advised to report them to
+  the platform if they lasted, and nothing says that this was done.
+
+  The advice to try `--no-thin` stood only in the boot note. The scratch
+  branch, `tmp-push-probe`, stayed on GitHub, since a session in this container
+  cannot delete a branch there.
+from:
+  matter: b854791a-e1bf.4,5,7,8,9 7dead960-8e3b.4
+  course: >-
+    0fcb72c4-88e9.1,3 7f58cfb9-9942.1,2 b38f3b1b-9732.1 64b2b8fd-7de5.1
+    ee6ab440-47d7.3,4,7 b7140e0f-2881.1,2,5 0de89dd5-2e09.1 0199b33a-fe4b.3,4
+    c297a995-4aa5.1,2 7dead960-8e3b.1,2,5 5f08ea3d-9580.10
+  outcome: a0cfc154-e219.1,2 fca18235-7bb9.18
+commits: >-
+  4c831fd8a9 the boot note that names the removed worktree, fac7e1d315 the one
+  from which the line is gone, 2926c1b4dd the cause of the slow pushes,
+  20944c083f the backup set up again, 7aefb06acc the first rule for the backup,
+  adccafbbae the rule after the cold read, d7d81a2f1c one command for the three
+  pushes, 8580e0100a `--atomic` and no pipe, 2898421c0c the pass by hand after
+  the restart, 61f1c6a934 the refused pushes of 5 November and the scratch
+  branch
+workers: >-
+  a3a095d461018cec9 timed the pushes, found the dead backup and set it up
+  again; a63703733c3e8593d the cold read of the rule for the backup;
+  ab145e8636dea5a3f the cold read of the rule for pushes
+phases: 65, 66, 67, 68
+kind: container and platform, failure without a sign, on file and not used

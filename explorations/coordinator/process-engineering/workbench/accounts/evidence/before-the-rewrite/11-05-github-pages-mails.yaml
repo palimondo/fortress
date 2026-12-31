@@ -1,0 +1,52 @@
+episode: >-
+  GitHub Pages: every push to `main` started a deployment, with refused ones
+  and mails from GitHub; a GitHub Actions workflow that runs only when `docs/`
+  changes took its place
+when: 2026-11-05 to 2026-11-06
+matter: >-
+  The HTML of the revival page lies in the repository, but GitHub shows such a
+  file as its source text. So the curator switched on GitHub Pages, which
+  serves the folder `docs/` as a site. The Markdown stays the base, and the
+  page is the richer form.
+wrong: >-
+  From the first day on the curator got mails from GitHub about failed
+  deployments. On 6 November one failed in the afternoon, and from 17:30 on
+  every one did, while the site itself went on serving what it had.
+why: >-
+  The source was "Deploy from a branch". Then each push to `main` starts a
+  deployment, also if nothing under `docs/` has changed, and GitHub sends a
+  mail for each that fails. The coordinator pushes often: twelve times in one
+  half hour that day.
+
+  The coordinator gave a new cause for each round of mails. The first build had
+  run before `docs/` was on `main`. The second had stalled at GitHub for ten
+  minutes. In the third, a deployment that a newer push had cancelled still
+  counted as in progress, and the next two were refused. Twice it said that
+  nothing was to be fixed, since each failure was GitHub's. Only at the third
+  mail did it name what the later ones had in common, that the pushes start
+  deployments of a folder that did not change. After the fourth it read
+  GitHub's list of deployments, and took the refusals for GitHub's limit of
+  about ten builds an hour for a site. That is its reading, and no message from
+  GitHub said it.
+done: >-
+  A workflow file for GitHub Actions, `.github/workflows/pages.yml`, publishes
+  `docs/`, and runs only when a push changes something there or when somebody
+  starts it by hand. The source in the settings is "GitHub Actions". The
+  coordinator could write the file but neither push it nor start its first run,
+  since the access that GitHub gives the container does not cover workflow
+  files. The curator committed the file on GitHub and changed the setting.
+open: >-
+  The first run of the new workflow, minutes after the burst of pushes, was
+  refused too. Whether a run of it succeeded, and whether the mails stopped,
+  was not reported in these days.
+from:
+  matter: cc109e01-abd6.2,4,5 8e724fb5-ad55.2,3 63b7e0bc-7f47.1
+  wrong: 0dbe1087-40ce.1 69688aae-eb67.1 cb8fd575-7ac0.5 87465794-7ee8.3
+  why: de3f5620-5588.1 eb7190ea-f1d2.1 3977d281-5042.6 87465794-7ee8.1,2
+  done: >-
+    3977d281-5042.7,8 27a94a97-256e.1 4faed3ba-3a44.1,2,3,5 94bb26c4-4a5c.1
+    28f2eb3c-1f8a.1 92ecf4b7-b4e7.1 87465794-7ee8.2
+  open: 17a8e530-9a07.1 87465794-7ee8.1,4,5
+commits: b8606fc307 the workflow file, committed by the curator
+phases: 65, 68
+kind: public texts, container and platform, waste of tokens or time

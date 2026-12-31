@@ -1,57 +1,127 @@
 episode: >-
-  Published pages (artifacts) on claude.ai, over sixty and nobody knew which
-  were in use: sorted one by one and not deleted by kind, since some exist
-  nowhere else
+  Published pages (artifacts) on claude.ai, 65 of them: an offer to delete 59
+  unread was not taken up; sorted one by one, 46 may go, 13 are worth
+  publishing, and some exist nowhere else
 when: 2026-11-05 to 2026-11-06
 matter: >-
-  Reports, reviews and plans that the curator reads are published as pages on
-  claude.ai. Each is private to the curator's account. By November there were
-  64 or 65, of which the app on the phone showed 41, and nothing said which of
-  them were still in use.
-wrong: >-
-  The curator asked for a small, stable set of pages that are kept current and
-  linked. The coordinator answered with a list of five to keep and the offer to
-  delete the other 59, whose content, it said, lies in the repository. Deleting
-  cannot be undone. The curator did not take that up: much work had gone into
-  the pages, some document decisions that will come up again, such as those on
-  the number types, and pages well made for human readers could become public.
-why: >-
-  The coordinator had judged the pages by their kind, as reviews, plans or
-  walks through a program, and had not looked at each one. It had also never
-  said where a page lives. A page is an HTML file that is uploaded from the
-  session's scratch folder. The repository holds the Markdown note that most
-  pages were written from, but not the page. The scratch folder is lost with
-  the container, and the sources from before 8 October were gone already. What
-  is left then is the page itself, which can be read back from claude.ai.
-  GitHub shows an HTML file as its source text, so a page that is to be public
-  goes under `docs/`, which GitHub Pages serves.
-done: >-
-  A worker sorted the pages, each with its date, what it is, the note in the
-  repository that holds its content, whether that is current or overtaken, and
-  a proposal with its reason: 6 to keep, 13 to publish under `docs/`, 46 to
-  delete. It read a page itself where neither the session's log of its uploads
-  nor the notes named its source. It also marked which pages hold comments of
-  the curator's, since these are lost with the page.
-worked: >-
-  The look at each page came out otherwise than the first list. The worker
-  found 13 pages worth a place in the permanent record, and the coordinator had
-  put none of them on its list of five to keep. Among them are explanations
-  written for outside readers, and the plans for the number types.
+  Since August the coordinator had published reports, reviews, plans and drafts
+  for the curator as pages on claude.ai, which are also called artifacts. They
+  are private to the curator's account and easy to read on a phone. Only a few
+  had ever been deleted.
+
+  On the morning of 5 November the pile did harm. A session can watch ten pages
+  for comments, and all ten places were taken by old pages. So a comment of the
+  curator's opened a different session, which knew nothing of the matter.
+
+  At noon a new page was being made for the changes to the worker skill,
+  `fortress-repo`. The curator remembered an older page that showed that whole
+  skill, and asked whether both were needed. The coordinator held the page of
+  changes to be enough, since the whole skill can be read on GitHub. From there
+  the talk came to all the pages, of which the app on the phone counted 41. The
+  curator wanted a small, stable set, which is brought up to date after each
+  landing, and the rest cleaned up.
+course: >-
+  The coordinator listed the pages with the Artifact tool, which showed 64. A
+  minute after the curator's message it named five that would stay: the two
+  pages of skill changes, the public story of the revival, a page of landed
+  decisions to learn from, and a page of corrections with open questions. It
+  called the other 59 one-offs whose content lies in the repository, and
+  offered to delete them at a yes to the list, which cannot be undone. It had
+  opened none of the 59 and had not looked for the notes behind them.
+
+  The curator did not say yes. Much work had gone into the pages. Some document
+  decisions of the revival, and those on the number types would be needed
+  again. A page that is well laid out could be moved to `docs/`, the folder
+  that GitHub Pages serves to everybody. So the curator would look through the
+  pages one by one, but not now. Until then the coordinator was to sort them:
+  which are one-offs and which could become a permanent record, which are up to
+  date and which are obsolete. The curator also asked how such a page hangs
+  together with the repository.
+
+  The coordinator withdrew its offer, sent a worker to sort the pages, and
+  explained how they are kept. A page is an HTML file that is uploaded to
+  claude.ai. Most were written from a Markdown note in the repository, but the
+  HTML itself is not there. Its source lies in the session's scratch folder,
+  which is lost with the container. After that the page can only be read back
+  from claude.ai. GitHub shows an HTML file as source text, so a page for the
+  public has to go under `docs/`.
+
+  The sort took 22 minutes and corrected the first offer in three ways.
+  Thirteen of the 59 were worth publishing, among them explanations for outside
+  readers and the plans for the number types. Two more were still in use: the
+  page from which the coordinator's skill takes the style of all pages, and a
+  review of the type decisions with open questions. The boot note had named
+  both in its list of pages. And for some pages the content was not in the
+  repository. No note holds as a whole "The Probe and the Pin", on a fault in
+  the build, or "The Snowman and the Gear", on how the compiler handles generic
+  types. The figures of "A GPT You Can Read" exist only in that page.
+
+  On the next afternoon the app showed only two pages, and the curator asked
+  whether the cleanup had been run without permission. The coordinator listed
+  the pages again, which took seconds. There were 68, and nothing on the sorted
+  list was gone. The coordinator guessed that the app shows only the pages that
+  the session had lately updated. This was not checked.
+method: >-
+  How the worker sorted 65 pages, for 252K tokens by the count in the boot
+  note:
+
+  1. It took the list from the Artifact tool, with title, link and last update.
+
+  2. For each page it looked for the source without opening the page: in the
+  session's log of its uploads, in the boot note and its history, and by title
+  and date among the notes and commits.
+
+  3. It opened a page only where none of these matched. That was so for 11
+  pages, all from August and early September.
+
+  4. It wrote down for each page what it is, which note holds its content,
+  whether later work has overtaken it, and a proposal with the reason: keep,
+  publish or delete.
+
+  5. It marked the pages with comments of the curator's, since a deletion
+  destroys the comments too. For three of the pages to delete, the record may
+  hold them only in summary. They are to be saved first.
+outcome: >-
+  The list `pages-inventory-2026-11-05.md` proposes 6 pages to keep, 13 to
+  publish under `docs/`, two of them only after they are brought up to date,
+  and 46 to delete. It also describes how a page whose source is gone is read
+  back and put under `docs/`. One obstacle stood in the way at that time: the
+  script `update.py` wrote `docs/index.html` anew at each run, as a mere
+  forward to the story of the revival, so no second page could be listed there.
+
+  The tool's count is not the project's. It lists all pages of the account, and
+  two of the 68 were unknown to the repository and to the talk.
+
+  A page stays up to date only if a step of the landing updates it. On the
+  morning of 6 November the story of the revival still announced climb batch
+  26, which had landed in the night. Its script was ready, but no step of the
+  landing workflow called it. The workflow got that step the same morning.
 open: >-
-  The curator's own look at the sorted list, put off to a later day. Until then
-  no page on the list is deleted or moved to `docs/`. On 6 November nothing of
-  the proposal had been carried out, and claude.ai held 68 pages. That the app
-  shows fewer was not explained with certainty. Where the source of a page is
-  to be kept was not decided.
+  Nothing of the proposal was carried out. The curator had not yet looked at
+  the list, and until then nothing was to be deleted. The coordinator said that
+  this look was queued. It stood in the boot note and on the held list, where
+  the curator's wishes are kept, but neither in the review queue nor in PLAN.
+
+  Which pages belong to the stable set was not settled, nor where the source of
+  a page is to be kept.
 from:
-  matter: 26770161-b60a.7 61642403-7b4b.4 2d470de6-837f.1
-  wrong: 26770161-b60a.8 61642403-7b4b.5,7 2d470de6-837f.2,3
-  why: 61642403-7b4b.5 2d470de6-837f.4,5 fca18235-7bb9.13,14
-  done: 2d470de6-837f.7,8 fca18235-7bb9.15 700a2bae-ca7f.2
-  worked: 700a2bae-ca7f.2 61642403-7b4b.5
-  open: 2d470de6-837f.2 fca18235-7bb9.17 f5432857-eb54.1,2,3,4
-commits: ae376fd7da the sorted list
+  matter: >-
+    17559c92-5cce.1 3dd976e6-d0d0.2 26770161-b60a.4,7,8 61642403-7b4b.2
+    2d470de6-837f.1
+  course: >-
+    61642403-7b4b.4,5,7 2d470de6-837f.2,3,4,5,7,8 fca18235-7bb9.13,14,15,17
+    700a2bae-ca7f.2 5b7d5480-3695.1,2,3 f5432857-eb54.1,2
+  method: 2d470de6-837f.7,8 700a2bae-ca7f.1
+  outcome: >-
+    700a2bae-ca7f.2 f5432857-eb54.1 bd5e6f24-324b.1 f00cb6a0-d789.6
+    ddef3a0b-5397.1
+  open: 2d470de6-837f.2 26770161-b60a.8 f5432857-eb54.3,4
+commits: >-
+  ae376fd7da the sorted list; 9cee453e5f the wish for a small set of pages;
+  e59ade9def the order to sort, on the held list; 8da2ad0b70 the offer
+  withdrawn, in the boot note; b88d26f52e the landing workflow updates the
+  story of the revival
 workers: add0694e18d527255 the sort
 docs: coordinator/pages-inventory-2026-11-05.md
 phases: 68
-kind: public texts, store that only fills
+kind: public texts, claim without a look, store that only fills

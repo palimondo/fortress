@@ -1,0 +1,150 @@
+episode: >-
+  Skill changes, who approves them and how the curator sees them: all land
+  after a cold read and stand as diffs on a page; only what governs how curator
+  and coordinator work together waits for a yes
+when: 2026-11-03 to 2026-11-08
+matter: >-
+  The coordinator has a skill writer, a worker that words the rules, change its
+  own skill and the worker skill, `fortress-repo`. Who has to approve a change
+  decides how fast faults are mended, how much the curator reads, and whether a
+  skill can get worse unnoticed. Since 17 October only a change to how the
+  curator and the coordinator work together had waited for the curator's yes.
+  All others were made and reported.
+
+  On 3 November the coordinator asked the curator to settle eight open working
+  rules with the one word "defaults". The curator refused, since that shows
+  neither the wording of a rule nor its effect, nor whether the coordinator had
+  understood.
+course: >-
+  The skill writer then put the eight rules into exact words, on the page where
+  the curator reads and comments on drafts. One of them made every change of a
+  rule in the coordinator's skill wait for a yes. On 5 November the curator did
+  not know where this came from. It seemed to turn round their own rule of 17
+  October. They feared the load of reading as much as uncontrolled drift.
+
+  A note of two pages settled it. A worker gathered what had set the draft off,
+  the curator's own words with their dates, the burden in numbers, and three
+  ways with their risks. Before the refusal of 3 November, a study in October
+  had found the old rule incomplete, and nobody had answered its question. And
+  a promise of the coordinator's to change nothing without a yes had later
+  passed for the curator's rule. A yes for each change would have meant some
+  15K characters to read a day. The curator chose the middle way that stands
+  under `outcome`.
+
+  The first report after a landing was 17 lines in chat, useless to the
+  curator, since they did not show what the skill now said. The curator asked
+  for the text before and after, with the reason, on the page, and then for a
+  second page for the worker skill, kept up by the workflow that runs after a
+  batch has landed.
+
+  Here the coordinator took a wish to see for a wish to approve. Its draft for
+  the second page read as if changes of the worker skill would now wait. The
+  curator approved it with a caveat: the page is only for looking, and the way
+  that skill is changed stays as it is. Then the curator asked that both pages
+  work alike, and the coordinator made the approval alike, with more waits for
+  the worker skill. On 6 November the curator had to say again that the upkeep
+  of the pages was meant, and not the process of change. The fourth version of
+  the draft, without these waits, landed word for word as approved.
+
+  On 7 November a rule that the curator had given in chat was missing from the
+  skill, though the writer had changed it since. The coordinator had handed
+  over only the newest point. Now it reads the held list, where such rules
+  wait, before each new task for the writer.
+
+  On 8 November the page showed what it is for. The curator read what the last
+  batch had brought into the worker skill, and saw one fault in several items:
+  they taught accidents of one implementation as rules of Fortress. Each step
+  of the landing had followed its own rule, and none had asked whether the
+  language gives that answer. The passages came out that afternoon. They had
+  stood in the skill for a day, while the next batch was built.
+method: >-
+  The pages became usable by what the curator stumbled over:
+
+  1. An item shows the old words struck through, the new ones marked, and the
+  reason in plain words, without numbers of findings. It says "the coordinator"
+  and never "you", which the curator took for themselves.
+
+  2. The page holds all that the curator has not read, and not only the last
+  landing. What was read goes off at the next update. At 19 items the curator
+  could no longer tell new from old.
+
+  3. A proposal gets its cold read, by a worker that had no part in it, before
+  the curator sees it. Before, that reading changed approved words, and they
+  came back for a second yes.
+
+  4. Before each update the worker reads all comments. One that is not sent to
+  Claude wakes no session, so an item marked as read had come back. The worker
+  quotes every other comment to the coordinator, who has to act on it at once.
+  On 7 November two lay until the curator asked.
+
+  5. An unread item shows the text that the skill has now, and a later change
+  is folded into it. Two items had stood as they first landed, with their
+  corrections twelve items further down.
+
+  The second and the fifth have one cause: the page was kept as a log of
+  landings, while its reader wants to know what the skill says now and what is
+  new in it.
+
+  A report also says what set a change off. Once the curator took some
+  leftovers for a batch that had started by itself.
+outcome: >-
+  Every change of a skill lands after a cold read and the writer's fixes, and
+  the curator can have it reversed at a word. A yes to the exact words comes
+  first only in the coordinator's skill: for the curator's role and decisions,
+  the questions put to the curator, the held list, the review queue, the manner
+  of writing to the curator, and a whole part written anew. In doubt a change
+  waits. For the worker skill and the container skill nothing waits. When the
+  workflow after a batch lists a new rule, the coordinator judges whether it is
+  worth its cost. Changes of the container skill are told in chat.
+
+  Changes can land without a yes because the curator can see them, and the page
+  is worth its upkeep only if it is read.
+open: >-
+  The coordinator still sorts which changes wait. The note had named that as
+  the risk.
+
+  A rule against the fault of 8 November was promised as a draft and not yet
+  written: what one implementation does, and the language does not say, gets a
+  row in the gap ledger, and stands as a rule in no skill, entry of FACTS or
+  test.
+from:
+  matter: >-
+    01a3b7c4-9021.4,8,9 92b78b94-4bf7.3,4 72359e59-3bfa.7,22 947b6505-82be.5
+    16c88511-1b97.11,12,19,20,21,22
+  course: >-
+    5a8922da-af28.1 2561ce04-86f9.1,4,5,6,7,8 b388414a-97ef.2,3,4,5
+    19be77fd-4354.1 90f7fc94-e427.1,2,3 8d131a68-8f0a.2 291c1e2c-d232.2
+    fbf9b62a-cc65.2,3,5,7 cfbfec0b-0607.2 3b027f7f-90ea.1 a83038d4-aa3c.1,2
+    ece87e29-bd26.4,5,6 603399bd-0d0f.2,5,8 5438ffae-5d63.1,2
+    4e4fba90-d5ff.2,3,4,5,6 2fb7207f-8705.1,2,3 b843890c-ec32.1,2
+    4af358c9-845b.5,6,7 6330babe-a3a9.1 fddea6fa-1f0d.2 3a5a0b18-c2a2.1,2
+    7e5d71b5-f64e.1,2,8 51bb6d2f-51be.1 024ac48b-e28f.1,2,4 b7169812-148e.2,3
+    8b9fd691-58bf.2,3,4 c293d919-e4b0.1
+  method: >-
+    ece87e29-bd26.2,3 1c2ca63d-97af.1 e8e4e231-0483.3,6,8,9 45a94c5b-de7c.1,2
+    8ffcaab5-e067.1,2,3,4 d5d56907-774a.2 aa15c9d7-0040.1,3 037bceaf-bfba.1,2,4
+    4a485c2d-ca14.2,3 851ff306-1479.1,2,3 c2a6d912-7fd8.1 298b4d6e-282b.1,2,3,5
+    b48223a5-8b6b.1,2 494511db-6c04.1 65096576-6f14.1,2,4
+  outcome: >-
+    90f7fc94-e427.2,3 2fb7207f-8705.2 4af358c9-845b.6 cb0a5179-83b6.2
+    7e0910f0-0d9d.1,4 c04797b8-38a5.1
+  open: b388414a-97ef.5 b7169812-148e.13 14550208-a6de.10
+commits: >-
+  f898915bce 8fa68948fb the middle way in the skill, and its cold read's fixes;
+  23f18f0246 e6bc2b83c4 the page for each skill; 6edff99a78 the worker skill
+  and its page in the workflow after a batch; 9449ed5aa4 only what is unread;
+  551b028584 draft 14; e95fd785e5 the rule on comments; c612214922 the held
+  list read before each task; 71272d7484 624b7a79e6 the folded item; 6ec749a8eb
+  the accidents out of the worker skill
+workers: >-
+  ad43f85b6fe4a3924 the note on the history; a512c36dab4c15e78 the cold read
+  that found unread changes dropping out; aa8cfbd502ac0b6a4 the stages of the
+  workflow; ab267ee7fc374be5b abea82615938e04d8 a13a028889dd4236d
+  a95ddb89222c61b08 the cold reads of draft 14
+docs: >-
+  coordinator/process-engineering/skill-change-rule-context-2026-11-05.md,
+  coordinator/tools/record-landing/page.md
+phases: 65, 67, 68
+kind: >-
+  skills and rules of work, questions and decisions of the curator, the
+  curator's word lost or bent, new way of working

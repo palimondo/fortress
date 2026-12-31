@@ -1,90 +1,135 @@
 episode: >-
-  Boot, light or full: a full boot, which reads FACTS, POSITIONS and INDEX
-  whole, filled half of the context; it stayed the rule, light ones came by the
-  curator's order, and the first landing after one reads FACTS and POSITIONS
+  Boot after a compaction, full or light: how much of FACTS, POSITIONS and
+  INDEX the coordinator reads, and when; full to plan a batch, light to run
+  one, both files whole at the landing after a light boot
 when: 2026-11-02 to 2026-11-07
 matter: >-
-  The boot is what the coordinator reads after a compaction, when a summary has
-  replaced the long conversation. The full boot takes in FACTS, POSITIONS and
-  INDEX whole. A light boot, taken at the curator's word, leaves these three
-  unread and searches them. What the coordinator has not read it cannot connect
-  by itself, and what it has read it pays for with every further turn.
-wrong: >-
-  At noon on 2 November the full boot of that morning and the results of two
-  workers had brought the context to 503K tokens, half of what fits. The record
-  had about 640K characters, and INDEX was 45 percent of them. The light boots
-  had their own price. That night, after a light boot, the coordinator named
-  the next steps and left out points that the curator had asked it to bring
-  back. And the light boot of 3 November stood at 195K after 20 minutes, which
-  the curator found no pace to keep up.
-why: >-
-  For the light boot the coordinator counted what lay in the context. Only some
-  42K of the 195K tokens were files that it had read, 32K of them by the rules
-  of the boot. Some 10K were two reports that it had read itself to answer two
-  questions, where a worker would have brought back the same in 3K. Most of the
-  rest comes with every session: the system prompt with the descriptions of the
-  tools, and copies of skills and files that the program carries over a
-  compaction.
+  After a compaction only a summary of the long talk is left, and the
+  coordinator reads the record again. This is the boot. The full boot, the
+  default, took in three files whole: FACTS (what is established about the
+  tree), POSITIONS (what the curator decided) and INDEX (a line for each note).
+  The light boot left these three to be searched. Both read the held list,
+  where points wait that the curator wants to come back to.
 
-  In the full boot some 50K had come from the results of two workers. Most of
-  it was one report that the coordinator had typed out, because the program had
-  not let the worker create the file with its Write tool.
-done: >-
-  1. The rule of the coordinator's skill stayed: a boot is full, and light only
-  at the curator's word. On 3 November the curator asked which of the two suits
-  the work ahead. The coordinator advised a light one, since that work was to
-  start workflows, read their results and decide with the curator, and a full
-  one again before the next batch was planned. Its second reason was that a
-  large context is written anew after each hour of quiet, 560K tokens against
-  some 150K. It booted light that day.
+  On 2 November the curator recalled why the full boot had been kept: a search
+  finds only what the coordinator thinks of asking. Lately the boots had been
+  light, and nobody could tell how much this harmed the planning. The curator
+  also expected the coordinator, then at 546K of its 1M tokens, to say by
+  itself when to compact and which boot to take.
+course: >-
+  The coordinator advised a full boot, since the skill and the record had
+  changed. At noon the context stood at 503K, and the curator objected that
+  half the room was gone. INDEX was 45 percent of what the boot had read. The
+  coordinator proposed to search it instead, and cited a study of October: 84K
+  tokens a boot, and no decision that came from it. INDEX had fed 21 briefs for
+  workers, the study also said, but a search would mostly have found the same
+  notes. The curator did not answer.
 
-  2. INDEX was left out of single boots, and not of the rule. A study of
-  October had found that reading it whole cost 84K tokens a boot and had fed no
-  decision. On 2 November the coordinator proposed to leave it out of every
-  boot, and got no answer. The curator had ordered single boots without INDEX
-  since 27 October, and ordered two more on 5 and 6 November: boot without
-  INDEX, search it when needed.
+  That night the coordinator booted light to launch climb batch 25. Asked for
+  the next moves, it left out what waited on the held list. This was no fault
+  of the light boot, which includes that list. To keep the context small, the
+  coordinator had read only the last 6K of its 53K bytes.
 
-  3. By a rule of 3 November, a landing waits for no boot, and at a landing
-  only what it changed is read. That morning a landing had waited for a full
-  boot for no reason. Since 7 November point 4 is the one exception to this.
+  The batch landed in the same night. With the curator's doubt in mind, the
+  coordinator let the landing of the record wait for a compaction and a full
+  boot, though no file asked for that. The curator asked how the process had
+  come to need them. The wait had been needless: the changes to read were 10K
+  characters, and a tool prints any entry in seconds. The coordinator then
+  proposed four changes at once, and would always have booted full by itself.
+  The curator refused this as too much in the other direction, and gave the
+  measure: the whole record is needed to plan a batch, and at a landing it is
+  enough to read what changed.
 
-  4. By a rule of the curator's of 7 November, the first landing after a light
-  boot has FACTS and POSITIONS read whole. At a landing the coordinator names
-  the decisions that landed, and then it plans the next batch, and both need
-  the whole record. So the expensive reading comes at the moment that needs it.
+  Next came the work of putting the record in order, and the curator asked
+  whether a session of 560K was right for it. The coordinator advised a light
+  boot. The work was to start workflows and read their results, and single
+  entries could be searched. A large context also costs at each long pause:
+  after an hour the prompt cache has expired, and the whole context is written
+  anew, 560K tokens against some 150K.
 
-  5. On 3 November a worker trimmed the boot note and the held list. It took
-  out what another worker's list of all open points, written the night before,
-  had shown to be done.
+  Twenty minutes after that light boot the context stood at 195K, and the
+  curator asked for an account. Most of it was there before any reading, such
+  as the system prompt with the tools. But 10K tokens were two reports that the
+  coordinator had read itself, where a worker would have brought back 3K.
 
-  6. The coordinator's briefs were from then on to tell a worker: if the Write
-  tool refuses the report's file, write it with a shell command. Otherwise the
-  report comes back as text that the coordinator has to type.
-worked: >-
-  The coordinator followed the rule of point 4 at the landing of climb batch
-  27, some hours after it was made. Its first wording was sent back as a
-  tangle, and became a short list of steps.
+  On 5 November the curator ordered a boot without INDEX before climb batch 26
+  was planned, with FACTS and POSITIONS read whole. Ninety minutes later, with
+  the batch launched, a light boot followed for the hours of the run.
+
+  The next morning that light session put a question to the curator that a
+  decision had already settled. The coordinator had named this decision, P-12,
+  in the question itself, and did not see what followed from it. The curator
+  saw it, and had the coordinator read FACTS and POSITIONS whole in the running
+  session. That took three minutes and no compaction. It brought up one fact
+  for the next question, which did not change the options. For the next
+  compaction the coordinator itself advised a full boot, since more questions
+  of design were coming.
+
+  On 7 November the curator saw that a long talk with long pauses had cost much
+  of the week's tokens. They wanted a cheaper way to run climb batch 27: Opus
+  in place of Fable as the coordinator's model, and a light boot. In return, a
+  landing was to set off the reading of FACTS and POSITIONS whole. For light
+  sessions this replaced the measure of 3 November. The coordinator limited it
+  to the first landing after the boot, since the two files then stay in the
+  context. When the batch ended, it read both in a minute, before the first
+  step of the landing.
+measured: >-
+  The context at the end of a boot. Full with INDEX: 446K to 486K. Full without
+  INDEX: 343K to 394K. Light: 169K to 184K. FACTS and POSITIONS read whole in a
+  running session added some 150K.
+outcome: >-
+  In practice the boot now followed the work ahead. FACTS and POSITIONS were
+  read whole before a batch was planned or questions of design went to the
+  curator, and the boot was light when a batch ran or workflows were to be
+  started. The skill did not say so.
+
+  The skill held four rules at the end. The boot is full unless the curator
+  says light. A landing never waits for a boot or a compaction. After a full
+  boot, a landing reads only what it changed. After a light one, the first
+  landing reads both files whole. Each boot, light or full, also loads the part
+  on delegating, so that the coordinator does not slip into doing the work
+  itself.
 open: >-
-  Whether light boots make the coordinator's judgement worse. The curator said
-  on 2 November that it is hard to say, and nobody measured it. Whether INDEX
-  leaves the full boot for good. By the rule a full boot still read it whole.
+  INDEX. The curator had it left out by single orders, on 5 and 6 November, and
+  these went neither into the skill nor onto the held list. After the second
+  compaction that followed, INDEX was read whole again. The boot note told of
+  the order, but the message that the program gives after a compaction names
+  INDEX before the boot note.
+
+  Who decides on a light boot. By the skill it was the curator's word. The boot
+  note also allowed its own recommendation. On 3 November the coordinator told
+  the curator that the note no longer recommended a boot, and an hour later it
+  wrote a recommendation in again. On 5 November, after an automatic
+  compaction, it booted light on that alone.
+
+  What a light boot costs in judgement. Nobody measured it, and these days hold
+  no clear case.
 from:
-  matter: 7463568a-7ac4.1 167fdff0-da1c.4 5cd54925-b20d.1
-  wrong: db0dde70-ac1e.2 9f0266fe-5438.3 a872cdea-1ff7.1 bd86cd2c-5df4.1,3
-  why: 2f7fb63e-cf0e.1,2 9f0266fe-5438.4,5
-  done: >-
-    8ec76c41-8187.5 9ef23508-2e35.9,10 5cd54925-b20d.1 9f0266fe-5438.5,6
-    56103013-9c4c.1 50272c84-bd4d.1 014f343d-2d48.1,2 1b9a90d4-5d40.5,7
-    510b9d50-bb6d.5 2f7fb63e-cf0e.5
-  worked: 0f058e60-9f57.1 b3ba21c0-d32b.1 fc7cfb47-50d4.2
-  open: 167fdff0-da1c.5
+  matter: 167fdff0-da1c.4,5 3a295779-3e30.7,9
+  course: >-
+    c18b8360-4826.11,12 7463568a-7ac4.1 db0dde70-ac1e.2,3 9f0266fe-5438.3,6
+    888a49da-3bfb.2,3 b42bd612-eb4a.1 b7832878-216f.1,2 a872cdea-1ff7.1
+    d53441b2-6e4a.2,3 1eb38cac-611f.6,7,8,12 71046aca-fc76.5,7,8,10,11
+    e87fc993-df15.2,3,6,12 1b9a90d4-5d40.2,5,6,7 0744a359-e47c.4
+    8ec76c41-8187.5 9ef23508-2e35.9,10 bd86cd2c-5df4.1 2f7fb63e-cf0e.1,2
+    50272c84-bd4d.1 1a6870db-6f87.1 a2f78b77-fe24.3 6ef070cb-24f7.1
+    f0c183cb-ddde.4 d70dc988-dd78.5,6,7,9 c2b6d4a7-a4b4.2,3 f8f41c93-bed1.1,3
+    4d1db835-736a.1 f08f24dc-00e2.1,2 a25c5e25-d42d.10 014f343d-2d48.1,2
+    510b9d50-bb6d.2,3,4,5 fc7cfb47-50d4.2 d1acb07d-f3b1.1 0f058e60-9f57.1
+  measured: >-
+    7463568a-7ac4.1 5c241f82-bfaa.1 1f2c1c5e-89ae.1 71a4e484-02d7.1
+    b42bd612-eb4a.1 5cd54925-b20d.1 fca18235-7bb9.1 a0a52f97-9242.1
+    fddbd626-93a9.1 4d1db835-736a.1 f08f24dc-00e2.1 d1acb07d-f3b1.1
+    0f058e60-9f57.1 6c1bc160-6392.1 1a6870db-6f87.1 3026e098-4df7.1
+  outcome: >-
+    e87fc993-df15.2,3 9ef23508-2e35.9,10 510b9d50-bb6d.5 e7ee53b2-bf22.1,2
+  open: >-
+    50272c84-bd4d.1 014f343d-2d48.1,2 1f2c1c5e-89ae.1 fca18235-7bb9.1
+    71a4e484-02d7.1 0744a359-e47c.10 9ef23508-2e35.9,11
 commits: >-
-  9d3ac8badb no landing waits for a boot, bc4ba9c99e the trim, 70900ce671
-  3afa70cfde the rule on the first landing and its plain wording
-workers: >-
-  a18b7546fe14b9a40 the trim, a630b5bf6f23039f9 a brief that names the shell
-  command
+  5114bfeceb the part on delegating at every boot, 9d3ac8badb no landing waits
+  for a boot, 70900ce671 and 34b39a287b the whole reading at the landing,
+  3afa70cfde and 08c60aea89 its plain wording
 docs: coordinator/process-engineering/index-use-archaeology.md
 phases: 62, 64, 65, 68
 kind: boot and context, waste of tokens or time

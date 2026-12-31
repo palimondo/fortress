@@ -1,0 +1,62 @@
+# The drafts of rules for the coordinator's skill, 30 October to 3 November 2026
+
+## The days, written before the account was opened
+
+**What brought it up.** Since 27 October the curator had said, in chat and on pages, how the coordinator should work. Each remark stood as one line on the held list. On 30 October at 09:06 (a6a00f3d-7a5d) he asked for useful autonomous work before the week's quota ran out. The coordinator then had the skill writer draft the held rules on a branch, and a page show them, nothing to land before his yes (9cd8f8de-e454, 922a59ff-c22d). The page was put behind climb batch 24, since it changes how the coordinator works and not what the workers read (e2bfd22d-5e9e). By 31 October it held 22 rules, 3 proposals of the coordinator's and a line on commit trailers.
+
+**First reading, 1 November, 22:19 to 23:35.** What he did not comment on was accepted by default (17611764-4dc9); thirteen items landed at 23:42 (`9311b0967`). The trailer was dropped. His objections had one root: what the page called "his words" was the held list's summary, so the drafts had the remark and not its occasion (ad75b82b-2739, f12a90d9-8b72). Some drafts said the opposite of what he wanted (rule 20, 4cc2dbb6-189f), told the coordinator to do what the tool decides (rule 4, 16d901b9-ad41), or left out the point (rule 12: the judgement between a review's findings and the next step). At rule 19 he was tired of so many small changes (840788fb-31b1). An Opus worker fetched his words and the event behind each of nine rules, and wrote for each what he meant, a new text, and land, fold or drop (`052c96dcd`, `skill-rules-regrounded-2026-11-01.md`). Rules 18, 19 and 21, on the record after a landing, became a workflow of their own.
+
+**Second reading, 2 November, 05:59 to 07:38, version 4.** Four of the regrounded rules got his LGTM (11, 13, 15, 22). The rest of the page went badly, for two reasons:
+
+- It also showed fixes from a cold read of the thirteen landed rules. The cold reader had read as a worker, not as the coordinating session, so several fixes turned a rule's intent around. "Always load the delegating part" had become a general sentence on loading parts (9ef32d5e-ad53, 0af02bda-98f3).
+- The reasons for the fixes stood at the bottom, away from the texts, and one rule came up three times (e7ee53b2-bf22, 938228d8-fad0: "I am not a robot"). The coordinator's own brief had grouped the fixes by file and put the reasons outside the selection.
+
+He also gave the direction for all skills: declarative, goals and principles, no pile of imperatives over which the model must be "a lawyer and a judge" (ad351137-c889). And he put the record and the skill before batch 25, because he must be able to trust the process (3a295779-3e30). Version 5 had one block for each change with its reason in it. Seven items landed (`41213e2d3`), and a new cold read, briefed to read as the coordinator, gave 11 flags.
+
+**Evening of 2 November.** In the afternoon a review's finding on the tuple rule had reached him as a decision to take, though the decision stood and only one clause of its reason was stale. He asked what to correct (12dac846-dac9). The coordinator named the gap: this was rule 12, which was still on the page (0d09b4ab-9c7a). Three drafts came of it, in version 6. He read on from 20:50 to 21:34 and found rule 11, which he had approved that morning, an overcorrection ("no reading list": 507429ba-9f41). He asked for a test. Three workers, one run each: entry numbers alone are enough for the worker to read the entries; the instruction only changes the tool (d1fb0b56-1b00). He refused to read fixes that no reader in the coordinator's role had seen (a366e7ef-fb8a). At 21:50 he handed over the rest: finish without me, show me what landed (fc70e66b-d9ba). `5114bfece` landed it at 22:03. Version 7 showed 13 landed as drafted, 15 changed, 4 left out (47085267-dc0c).
+
+**What was left.** Three decisions of the writer's came to him as snippets without context (ee1e0992-3a87). Version 8 gave them in full. The first, whether a brief may quote a rule that stands only on the held list, he answered on 3 November at 06:10 with anger that it was asked at all (e87fc993-df15).
+
+**3 November.** A docket of open items listed "eight working rules" and the coordinator asked him to say "defaults" (72359e59-3bfa). He thought all skill changes had landed, and refused: the exact words matter, that is what the review is for, and he does not trust the coordinator's taste (631c480a-fe3a, 16c88511-1b97). A timeline showed that these came from the post-mortems, not from the held list. At his word the same page was reused (5a8922da-af28). Twelve drafts in eleven items went up as version 9 at 19:15 (9a39b2e8-db3d), unread when these days end.
+
+**What came of it.** On 5 November he first caught that draft 1 would make him approve every change, against his own rule of 17 October (2561ce04-86f9), and chose the way that is still in the skill: only a change of how the two work together waits for his yes. Then he approved the page whole (8d131a68-8f0a). The page of drafts became the standing way.
+
+**What I would tell a successor.** Draft from his words and their occasion, never from the held line. Put the change, the old text and the reason in one block. Let the cold reader take the role of the skill's reader, and do it before he reads. A rule against a habit easily overshoots, so ask whether the model needs it. Ask him about words, never for "defaults".
+
+## The account held against the days
+
+The account is `10-30-skill-rule-drafts.yaml`. Its core is sound: nine drafts went back since the skill writer had only the held lines, a worker went to the words and their occasion, a cold reader in the wrong role turned rules around, and three landings followed. The first two points below weigh most.
+
+**What it lacks**
+
+1. **3 November, the last of its own days, is missing.** The account names the day in its dates, and stops in the night of 2 November. On the 3rd the coordinator listed "eight working rules" and asked the curator to say "defaults" (72359e59-3bfa). He refused, with the clearest statement in these days of what the review is for: "What is the precise wording that goes into the skill? Does it have the desired effect? Did you understand me correctly?", and he does not trust the coordinator to apply judgement (16c88511-1b97). He also could not tell why rules were open again after three landings (631c480a-fe3a). The timeline gave the answer: these came from the post-mortems and the boot note, not from the held rules on the page. Twelve new drafts then had their cold read before he saw them, and went up on the same page as version 9 (dbd2fa15-544b, 9a39b2e8-db3d). So the account's own sixth step was put to use there, and the account does not say so. If another account tells this, one sentence should point to it.
+2. **Rule 11, on short briefs, is missing with its lesson.** He approved the regrounded text in the morning. In the evening he called it "a bit of an overcorrection", asked whether the model needs so explicit an instruction at all, and asked for a test (507429ba-9f41, 5dea76f6-7426). Three workers showed that entry numbers alone get the entries read (d1fb0b56-1b00). The text was then loosened. This shows that a rule in his own words, regrounded and approved, can still overshoot, and that a rule on a worker's behaviour can be tested in minutes. The account's method ends as if regrounding were enough.
+3. **Rule 12 proved itself on the day, and this is missing.** The rule says that the coordinator judges a review's findings before they go further. While it waited on the page, a stale clause in the reason of a standing decision reached him as a choice between options, and cost him an afternoon (12dac846-dac9, 0d09b4ab-9c7a). Three of the drafts in version 6 came from this. Without it a reader does not learn why the page grew again that evening, nor what a rule left waiting can cost.
+4. **The three decisions that the writer left are missing.** They came to him as snippets without context (ee1e0992-3a87). It is the fault of version 4 a second time, on the same day, after the block form had been found. One of them he answered with "Why are we even discussing this?" (e87fc993-df15).
+5. **The outcome is missing.** Nothing says that the page was approved whole on 5 November and became the standing way to change the skill, or that he first caught a draft on it that would have put every change under his yes. That lies two days past the account's dates, but the account already lists the note about it among its documents. One sentence would do.
+
+**What it has wrong**
+
+1. "35 comments on one version" is not so. The coordinator said "your 35 comments" (c18b8360-4826), but the talk holds 13 page comments on version 3 and 22 on version 4, 35 together. A further 14 came on version 6. The 91K characters for version 6 are right.
+2. "No worker ever loads the coordinator's skill" is false. A worker that does part of the coordinator's work is told to load parts of it, and rule 11 of this same review says so. The worker that regrounded the nine rules loaded it too. The point that holds is that its reader is the coordinating session.
+3. The cold reader's brief "got one addition" reads as if the file that is named got it on 2 November. The addition stood in the task given to that one reader (ab70001844f31711a). The file itself changed on 5 November (`2dc73945eb`), and then only in naming the coordinating session as the reader. Somebody who looks there for the ban on new steps and thresholds as part of these days' work would be misled. Also, the file had named the right reader all along, in its list of who reads each skill, while its opening line said "as a worker new to this repository". The contradiction in the brief is the better cause.
+4. The reasons for version 4's layout are left out of `why`. The coordinator's brief for the page grouped the fixes by file and ordered what a change alters to stand outside the selection. For the second it cited the curator's own words of 29 October (a61f8692eb0d9159a). So this too was an earlier remark followed to the letter. My own page above puts it on the coordinator's brief alone, which is only half of it.
+
+**What it has better than my page**
+
+- The worked method for rule 4: go through the calls, part what the tool forces from what the coordinator chose, and write the rule for the second kind only. I had only the complaint.
+- The question put to each rule, whether the coordinator can act on it and does it already, with the outcome "none at all" allowed.
+- The limits for the cold reader: no fix that adds a step, a threshold or a case.
+- The honest count of 32 among the 33 items, and the two questions left open, on the many small changes and on the size of the skills.
+
+**What is not of these days' matter:** nothing that needs cutting.
+
+## Verdict
+
+**Would somebody who was there find the days again?** The first reading, the second reading and the handover, yes, and exactly. The evening of 2 November only as numbers, and 3 November not at all. The curator's temper on those two days, over a decision that was none and over "defaults", is what somebody who was there would remember first.
+
+**What would somebody with the like work do differently because of it?** They would go to the transcript before drafting from a held line, put change and reason in one block, brief the cold reader in the role of the skill's reader, and run that read before the curator's. That is worth much. They would not learn to doubt a rule that is approved but overshoots, to test it, or to bring the exact words instead of asking for "defaults". They could repeat all three faults with this account in hand.
+
+**Grade: 3.** The method is good and can be used as it stands. A third of the days and two of their lessons are missing, and three statements need correcting.
+
+**What in its build brought this about.** The account is built around one fault and its cure, the lost words, so what did not serve that line fell out: the overcorrection, the test, the afternoon behind rule 12, and the day after. The counts in `worked` took the place of the story of the evening. It also covers phase 62 alone, which the map ends on 2 November, while the refusal of "defaults" lies in phase 65. So the dates promise a day that its material did not hold. The wrong 35 was taken from the coordinator's message and not counted.

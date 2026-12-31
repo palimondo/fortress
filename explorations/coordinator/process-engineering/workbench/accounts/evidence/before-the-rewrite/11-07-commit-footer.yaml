@@ -1,0 +1,46 @@
+episode: >-
+  Commit footer (the co-author line) with a model's name in it, reported to the
+  curator as a slip twice in one day although it does no harm; the worker skill
+  now says that nobody checks for it
+when: 2026-11-01 to 2026-11-07
+matter: >-
+  Every commit ends with a line that names Claude as a co-author. The program
+  that runs the agents suggests a line with the name of the model, and says
+  that the project's own rule wins. The project's rule is the plain line,
+  `Co-Authored-By: Claude <noreply@anthropic.com>`, without a model. It stands
+  in the worker skill's part `committing.md`.
+wrong: >-
+  On 1 November the curator struck a point about the footer from the list of
+  open questions as of no interest. On the morning of 7 November the
+  coordinator reported unasked that its commits of the day before had named a
+  model. Nine hours later it reported the same of one commit of climb batch 27,
+  with the plan that the batch's script should stop such a commit from now on.
+  The curator had to read and answer it each time, the last time in anger.
+why: >-
+  The worker skill had the rule and no word on what a breach is worth. So each
+  agent that noticed one treated it as a fault to be reported, and the
+  coordinator was about to build a check for it. The curator's answer of that
+  morning had been given in chat and had reached no skill: a model's name would
+  even be preferred, but where one model does the work and another commits it,
+  the name would often be false, and then it is better to name no model than a
+  wrong one.
+done: >-
+  The worker skill keeps the plain footer as what an agent writes. A commit
+  that is already made and names a model stays as it is, and no agent checks
+  for it, reports it or lists it. The check in the batch's script was left out,
+  and sentences that policed the footer were cut from the skills. A scout, a
+  worker who only searches the past talk and git, had first fetched the
+  curator's words of the morning, so that the rule rests on them.
+worked: >-
+  The cold read of the new rule limited it to commits that are already made.
+  Without that it would have read as if any footer may be written.
+from:
+  matter: 1cacfdae-20be.1
+  wrong: 83542859-298a.1,3 71a4e484-02d7.9 e641927d-8bc3.5,7 4c754391-09d4.1,3
+  why: 49289d99-ebe2.1 856c865d-461c.1 e641927d-8bc3.7
+  done: 3e109705-3279.1,2,3,4 91ab3051-b5c6.1,2 921ebeb6-58d8.1
+commits: >-
+  da13260edc the rule, b1cdb209d9 after the cold read, 3ef9a5fc94 the batch's
+  script without the check
+phases: 62, 68
+kind: skills and rules of work, talk with the curator, waste of tokens or time

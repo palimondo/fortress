@@ -1,88 +1,119 @@
 episode: >-
-  Prompt cache of an agent, lost by a wait of 270 seconds although it lives for
-  five minutes, since its clock starts with the request; the limit of
-  `wait_for` went to 240 seconds
+  Prompt cache of an agent lost by a wait of 270 seconds, since the text
+  written before the wait counts too; the limit went to 240 seconds, and an
+  hour-long cache was refused for its price
 when: 2026-11-03 to 2026-11-05
 matter: >-
   An agent's prompt cache lives for five minutes. If the next request comes
-  later, the agent's whole context is written again at full price. An agent
-  that waits for a build or a suite therefore waits in pieces, each shorter
-  than the cache's life. The worker skill had set the longest piece at 270
-  seconds.
-wrong: >-
-  Climb batch 25 lost the cache three times, 1.07M of the 6.03M tokens that it
-  wrote. Batches 20 to 24 had lost none. One loss, 361K, was rung U's, after a
-  wait of 270 seconds, as the worker skill allowed. The other two, 708K
+  later, the agent's whole context is written again at full price. Builds and
+  suites here take six or seven minutes and more. So the worker skill,
+  `fortress-repo`, had agents start them in the background and wait in pieces,
+  by a shell function in the skill, `wait_for`, that returned after 270 seconds
+  at most. In climb batch 25, in the night to 3 November, an agent kept to this
+  limit and lost its cache all the same.
+course: >-
+  The review after the batch counted three losses, 1.07M of the 6.03M tokens
+  that the batch wrote. Batches 20 to 24 had lost none. Two of the three, 708K
   together, were those of the agent that merges the rungs. It had waited twice
-  for ten minutes in the foreground for the demos, against that skill's rule.
-why: >-
-  The batch's review had measured 284 seconds between rung U's two calls, and
-  could not say why this gap lost the cache while others of 282 to 319 seconds
-  had kept it. The coordinator lowered the limit from the review alone, without
-  the cause. When the curator asked whether the thinking had taken the missing
-  seconds, a scout, a worker who only searches the past talk and git, read the
-  times in the agent's transcript. The request that led to the wait began at
-  23:39:28. The model thought for some 45 seconds, and the call of the wait
-  stands at 23:40:15. The wait took 271 seconds, and the next request went out
-  11 seconds after it, at 23:44:57. So 329 seconds lay between the two
-  requests. The cache's clock starts when a request is served, so all that the
-  model writes before the call of the wait counts. The review's number began at
-  the end of the thinking and so hid the cause.
-done: >-
-  The longest wait is 240 seconds, in the worker skill and in the
-  coordinator's. The worker skill's own shell function for it, `wait_for`,
-  stops by itself after that time and is called again. The brief of the agent
-  that merges the rungs now tells it to wait with this function, as the brief
-  of the gate does. The review got the measured times as a correction.
+  for ten minutes in the foreground. It had not read the skill's part on
+  waiting, and its brief named no way to wait, where the brief of the gate did.
+  The coordinator had this brief mended on the same morning: every long step is
+  started in the background and waited for with `wait_for`.
+
+  The third loss, 361K, was that of rung U's worker, after a wait of 270
+  seconds. The review measured 284 seconds between its two calls. It could not
+  say why this gap lost the cache while five others of 282 to 319 seconds had
+  kept it, and named 240 seconds as a possible limit. On that alone the
+  coordinator lowered the limit in both skills, and told the curator
+  afterwards, as one of several changes.
+
+  Two days later the curator read the change on the page that shows changes of
+  the skill. Thirty seconds of margin seemed enough, so the curator asked
+  whether the model's thinking had used them up. The coordinator had no cause
+  on record, and sent a worker into the transcript for the exact times. The
+  request that led to the wait had begun at about 23:39:28. The model wrote for
+  some 45 seconds, most of it thinking, before the call of the wait stood
+  there. The wait took 271 seconds. The curator's guess was right: the cache's
+  clock starts when a request is served, so all that the model writes before
+  the wait counts. The review had begun its count at the end of the thinking.
+
+  The coordinator counted 329 seconds from request to request. But the worker
+  had also found that a transcript stamps the end of each block and never the
+  start of a request. The 329 seconds reach to the end of the next answer, and
+  the request for it can have gone out as early as the end of the wait, after
+  318 seconds. That is past five minutes too, so the cause stands. With a limit
+  of 240 seconds the same case comes to between 288 and 299 seconds. So such a
+  gap is best measured from the last tool result before the one request to the
+  last tool result before the next.
+
+  Then the curator asked whether a lower number solves anything, if the
+  thinking can be longer. The coordinator offered to leave the limit, to halve
+  it, or to have the wait function shorten itself, and recommended the last.
+  The curator doubted that this was the right problem, since thinking is part
+  of every answer, and feared that a new way to wait would confuse the workers,
+  but would otherwise have agreed. The doubt led the coordinator to what lay
+  behind it: a cache of five minutes against builds that take longer. So a
+  worker looked up in the documentation whether agents can have a cache that
+  lives longer. Before its answer was read, the curator decided that the limit
+  stays at 240 seconds: an hour-long cache costs more for every write, and
+  things should not be made more complicated than they need be.
 not_taken: >-
-  With 240 seconds in the place of the 271 the same case would have come to
-  some 299 seconds, a second under the cache's life. So the curator asked
-  whether a lower number is the solution at all. Three other ways were weighed:
+  - A limit of 120 seconds. The model could then write for almost three minutes
+  before a wait and keep the cache, but each long wait would take twice the
+  calls.
 
-  - A limit of 120 seconds. With it the model could think for about three
-  minutes before a wait and still keep the cache, but each long wait would take
-  twice the calls.
+  - A wait function that notes in a small file when it ended, reads this at its
+  next start, and shortens the wait so that the whole gap stays under 285
+  seconds. Agents would call it as before. The price was estimated at 150K
+  tokens, once.
 
-  - A wait function that notes the time of each call and shortens the next
-  wait, so that the whole stays under 285 seconds. It would have cost some 150K
-  tokens once. The curator feared that it confuses the workers.
+  - An hour-long cache for all agents, by the project setting
+  `subagentPromptCacheTtl: "1h"`. The figures came just after the decision and
+  bore it out. By the documentation such a write costs 60 percent more, and
+  nearly all that a batch pays for are writes to the cache. For a batch like 25
+  the coordinator reckoned some 3.6M tokens more, to save at most 1.07M. That
+  holds only if the subscription's weekly limit counts the price and not the
+  tokens, which was not known.
+outcome: >-
+  An agent's longest single wait is 240 seconds, in both skills and in
+  `wait_for` itself, also if an agent asks it for more. The review of batch 25
+  carries the cause as a correction, with the 329 seconds. That the other ways
+  were refused was written down only in the held list and the boot note.
 
-  - An hour-long cache for all agents, by the setting `subagentPromptCacheTtl`.
-  Each write to the cache then costs 60 percent more, and nearly all that a
-  batch pays for are such writes. For a batch like 25 that is as much as 3.6M
-  tokens more, to save at most 1.07M. Whether the weekly limit counts the
-  higher price was not known.
-
-  The curator kept the 240 seconds, so as not to complicate things.
-worked: >-
-  Reading the exact times of one case, from the start of the request, settled
-  in a few minutes what the review had left open and what the coordinator had
-  decided without. The coordinator also took back a sentence of its own answer:
-  that in an earlier wait, which had kept the cache, the thinking had been
-  short. Nobody had measured that.
+  Climb batch 26 ran with both changes on the evening of 5 November. Its
+  merging agent waited six times, with 238 to 255 seconds between its calls,
+  and kept its cache each time.
 open: >-
-  A thought of more than about 50 seconds before a full wait still loses the
-  cache. The larger loss, the two waits of ten minutes, had nothing to do with
-  the limit, since the agent that merges the rungs did not follow it. By the
-  review, it had read eleven parts of the worker skill and not the one on
-  waiting, and its brief named no way to wait for the demos, where the brief of
-  the gate does.
+  An answer of more than about 50 seconds before a full wait can still lose the
+  cache. The curator accepted this.
+
+  Why the five other gaps of batch 25 had kept the cache was not looked into by
+  5 November.
+
+  The limit holds for one call and not for one message. The gate of batch 26
+  put two waits into one message. They ran one after the other, 481 seconds
+  passed between its requests, and it wrote 94K tokens again. The same night
+  the rule of one wait to a message went into the brief that all agents of a
+  batch get, but not yet into the skill.
 from:
-  matter: c39b737a-7e0f.1 176de79f-dbbc.1
-  wrong: 5e345e37-c01c.1 3b947bfc-cc2c.2
-  why: 5e345e37-c01c.2 c39b737a-7e0f.2 99023364-ffae.1,2 511e3b33-b884.1
-  done: 71046aca-fc76.14,16 557d550e-edc9.2 b4acb3a1-00f5.1
+  matter: c39b737a-7e0f.1 511e3b33-b884.2 176de79f-dbbc.2
+  course: >-
+    71046aca-fc76.14,16 c39b737a-7e0f.1,2,3,4 5e345e37-c01c.1,2,3,4
+    99023364-ffae.1,2,3 56fbf4e6-412d.1,2,4 176de79f-dbbc.1
+    a08e63b3-4101.1,2,5,6 511e3b33-b884.1,2,3 b4acb3a1-00f5.1,2 3b947bfc-cc2c.1
   not_taken: >-
-    99023364-ffae.3 56fbf4e6-412d.1,2 176de79f-dbbc.2,3,4,5 a08e63b3-4101.1,5
-    3b947bfc-cc2c.1,2,3 b4acb3a1-00f5.1,2
-  worked: 557d550e-edc9.1
-  open: 176de79f-dbbc.3
+    176de79f-dbbc.4,5 511e3b33-b884.5,6 3b947bfc-cc2c.2,3,4 b4acb3a1-00f5.2
+  outcome: 71046aca-fc76.14,16 557d550e-edc9.2 e288a41d-b24b.1
+  open: 176de79f-dbbc.1,3 b4acb3a1-00f5.1
 commits: >-
   59cc138815 3e3a5aef69 the limit in the two skills, 888712bb61 the brief of
-  the merging agent, ae53e3fb34 the correction in the review
+  the merging agent, 7e774ce223 one wait to a message in the brief of all batch
+  agents, 0eb9873506 ae53e3fb34 the cause in the review, corrected once more,
+  f32336cb54 the decision in the held list and the boot note
 workers: >-
-  a5d0de64cab4c44f5 the times in the transcript, a93458b264e75472d the check on
-  the hour-long cache
-docs: reviews/batch-25-review.md
+  a5d0de64cab4c44f5 the times in the transcript, a93458b264e75472d the
+  documentation on the hour-long cache, a9106f2bc83b7d95e the review of batch
+  25
+docs: reviews/batch-25-review.md, reviews/batch-26-review.md
 phases: 65, 68
 kind: workers and briefs, container and platform, waste of tokens or time

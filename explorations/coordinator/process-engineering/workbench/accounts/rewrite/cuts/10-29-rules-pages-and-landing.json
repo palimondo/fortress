@@ -1,0 +1,290 @@
+{
+ "pieces": {},
+ "groups": [
+  {
+   "name": "10-28-worker-briefs",
+   "topic": "the briefs that the coordinator writes for its workers: how long they are and what stands in them",
+   "from": "2026-10-28",
+   "to": "2026-11-02",
+   "phases": [
+    61,
+    62
+   ],
+   "files": [
+    "10-28-worker-briefs"
+   ]
+  },
+  {
+   "name": "10-29-review-queue",
+   "topic": "the review queue, the file of the decisions that wait for the curator's word: what it holds and what it is for",
+   "from": "2026-10-29",
+   "to": "2026-11-05",
+   "phases": [
+    62,
+    65,
+    66,
+    68
+   ],
+   "files": [
+    "10-29-review-queue"
+   ],
+   "why": "It stays apart from the closing docket, though the curator asked about both in one message of 3 November: the queue was worked through two days later by itself, and led to a page to learn from and to two decisions on numbers."
+  },
+  {
+   "name": "10-29-unweighed-findings",
+   "topic": "what happens between the report of a review that a worker has made and the question or the change of the record that follows from it",
+   "from": "2026-10-29",
+   "to": "2026-11-02",
+   "phases": [
+    61,
+    62
+   ],
+   "files": [
+    "10-29-unweighed-findings"
+   ]
+  },
+  {
+   "name": "10-30-closing-docket",
+   "topic": "the points that had been put off, in the two post-mortems of October, on the held list and in PLAN, and how they were taken up again, up to the go for climb batch 26",
+   "from": "2026-10-30",
+   "to": "2026-11-05",
+   "phases": [
+    62,
+    65,
+    66
+   ],
+   "files": [
+    "10-30-closing-docket"
+   ]
+  },
+  {
+   "name": "10-30-skill-rule-drafts",
+   "topic": "the drafts of rules for the coordinator's skill that were made from the held list, and the page on which the curator read them",
+   "from": "2026-10-30",
+   "to": "2026-11-03",
+   "phases": [
+    62
+   ],
+   "files": [
+    "10-30-skill-rule-drafts"
+   ],
+   "why": "In its last evening the rule on briefs and the rule on a review's findings were read on the same page and landed with the others, but each of these two has a question and a story of its own from the days before, and all three would not fit into one account."
+  },
+  {
+   "name": "11-01-record-landing-workflow",
+   "topic": "the work on the record after a climb batch has landed, and who does it",
+   "from": "2026-11-01",
+   "to": "2026-11-07",
+   "phases": [
+    62,
+    64,
+    65,
+    68
+   ],
+   "files": [
+    "11-01-record-landing-workflow"
+   ]
+  },
+  {
+   "name": "11-07-commit-footer",
+   "topic": "the co-author line at the end of each commit",
+   "from": "2026-11-01",
+   "to": "2026-11-07",
+   "phases": [
+    62,
+    68
+   ],
+   "files": [
+    "11-07-commit-footer"
+   ]
+  },
+  {
+   "name": "11-02-light-and-full-boots",
+   "topic": "the coordinator's boot after a compaction: how much of the record it reads, and when",
+   "from": "2026-11-02",
+   "to": "2026-11-07",
+   "phases": [
+    62,
+    64,
+    65,
+    68
+   ],
+   "files": [
+    "11-02-light-and-full-boots"
+   ]
+  },
+  {
+   "name": "11-03-changes-to-the-skills",
+   "topic": "how a change to the coordinator's skill or to the worker skill comes about: who approves it, and how the curator gets to see it",
+   "from": "2026-11-03",
+   "to": "2026-11-08",
+   "phases": [
+    65,
+    67,
+    68
+   ],
+   "files": [
+    "11-03-who-approves-skill-changes",
+    "11-05-skill-change-pages"
+   ],
+   "why": "On the morning of 5 November the curator chose that changes land first and are shown afterwards; an hour later the first such report came, 17 lines in the chat that the curator could not use, and from this came the page, so the second file tells how the decision of the first was made to work."
+  },
+  {
+   "name": "11-03-plan-consolidation",
+   "topic": "PLAN, the file of the open work: what stood in it, and the pass over it",
+   "from": "2026-11-03",
+   "to": "2026-11-03",
+   "phases": [
+    65,
+    66
+   ],
+   "files": [
+    "11-03-plan-consolidation"
+   ]
+  },
+  {
+   "name": "11-03-pushes-and-backup",
+   "topic": "the pushes to GitHub from the cloud container, and the backup of the transcripts",
+   "from": "2026-11-03",
+   "to": "2026-11-05",
+   "phases": [
+    65,
+    67
+   ],
+   "files": [
+    "11-03-slow-pushes",
+    "11-03-backup-failed-silently"
+   ],
+   "why": "The curator asked in one message why the pushes took so long and whether the backup of the transcripts was affected too, and the worker who was sent to measure the first found the state of the second."
+  },
+  {
+   "name": "11-03-revival-page",
+   "topic": "the page \"Fortress Revival So Far\", which tells about the project: its readers, its text and how it is kept up to date",
+   "from": "2026-11-03",
+   "to": "2026-11-07",
+   "phases": [
+    65,
+    67,
+    68
+   ],
+   "files": [
+    "11-03-revival-page"
+   ]
+  },
+  {
+   "name": "11-03-wait-cap",
+   "topic": "how long an agent waits at a time for a build or a test suite, and its prompt cache",
+   "from": "2026-11-03",
+   "to": "2026-11-05",
+   "phases": [
+    65,
+    68
+   ],
+   "files": [
+    "11-03-wait-cap"
+   ]
+  },
+  {
+   "name": "11-06-branch-deletion-fact",
+   "topic": "the deletion of branches on GitHub, and what the skills say about it",
+   "from": "2026-11-03",
+   "to": "2026-11-07",
+   "phases": [
+    65,
+    67,
+    68
+   ],
+   "files": [
+    "11-06-branch-deletion-fact"
+   ]
+  },
+  {
+   "name": "11-05-github-pages-mails",
+   "topic": "the publishing of the folder `docs/` as a site by GitHub Pages",
+   "from": "2026-11-05",
+   "to": "2026-11-06",
+   "phases": [
+    65,
+    67,
+    68
+   ],
+   "files": [
+    "11-05-github-pages-mails"
+   ],
+   "why": "The site was set up for the revival page, but the mails from GitHub that followed are a matter of their own, which the talk on the text of that page never touched."
+  },
+  {
+   "name": "11-05-published-pages",
+   "topic": "the pages that the coordinator has published on claude.ai for the curator",
+   "from": "2026-11-05",
+   "to": "2026-11-06",
+   "phases": [
+    68
+   ],
+   "files": [
+    "11-05-published-pages"
+   ]
+  },
+  {
+   "name": "11-06-ledger-full-pass",
+   "topic": "the gap ledger, the state of its open rows, and the pass over them",
+   "from": "2026-11-06",
+   "to": "2026-11-07",
+   "phases": [
+    68
+   ],
+   "files": [
+    "11-06-ledger-full-pass"
+   ]
+  },
+  {
+   "name": "11-07-batch-27-disk-and-push",
+   "topic": "climb batch 27 on the day on which it ran: the container's disk, the run up to its gate, and the push to `main`",
+   "from": "2026-11-07",
+   "to": "2026-11-07",
+   "phases": [
+    63,
+    68
+   ],
+   "files": [
+    "11-07-disk-ran-out",
+    "11-07-held-push"
+   ],
+   "why": "Both happened to one run within a few hours and hang together: for want of disk rung N was not tested by its skeptic, N then broke a demo of the original team, for that the push was held, and one review and one change of the batch's script dealt with both."
+  },
+  {
+   "name": "11-07-container-lost",
+   "topic": "the change to a new container in the evening of 7 November, and the planning of climb batch 28 that was under way",
+   "from": "2026-11-07",
+   "to": "2026-11-08",
+   "phases": [
+    63,
+    68
+   ],
+   "files": [
+    "11-07-container-lost"
+   ]
+  },
+  {
+   "name": "11-07-skill-edits-during-a-batch",
+   "topic": "the changes of the coordinator's skill on the day on which climb batch 27 ran: what went into them, and when they could be made",
+   "from": "2026-11-07",
+   "to": "2026-11-07",
+   "phases": [
+    68
+   ],
+   "files": [
+    "11-07-held-list-sweep",
+    "11-07-main-tree-rule"
+   ],
+   "why": "The curator asked why one new rule was not yet in the skill, and the answer had two halves, that it had been left on the held list and that nobody may edit the skill while a batch runs; both rules were questioned in one message and changed in one task."
+  }
+ ],
+ "beside": [
+  "10-28-summaries-lose-findings seems to belong with 10-28-worker-briefs: the lighter briefs were agreed in the same messages of 28 October, and the brief of 29 October that the curator called micromanaging is the one of the librarian in that file.",
+  "10-26-corrections-of-positions, the group made of 10-26-positions-rewrite-rejected and 10-28-findings-by-home, overlaps with 10-29-unweighed-findings: the first case of the latter is the same 30 findings and the same talk on the morning of 29 October, and only the evening of that day and the rule of 2 November go beyond it.",
+  "11-07-chat-message-in-every-brief has its beginning in the run of 11-07-batch-27-disk-and-push, and the review of that batch found it, but the curator heard of it only on 16 November, so it is probably not the same talk.",
+  "11-16-boot-with-positions goes on from 11-02-light-and-full-boots and changes what was settled there; nine days lie between them, so it is the same subject and probably not the same talk.",
+  "11-23-review-queue-landed-defaults tells how the queue of 10-29-review-queue had filled again, 18 days after the clean-up: the same subject, and probably not the same talk."
+ ]
+}

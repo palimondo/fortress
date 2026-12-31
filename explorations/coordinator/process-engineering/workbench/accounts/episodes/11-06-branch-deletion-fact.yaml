@@ -1,46 +1,132 @@
 episode: >-
-  Branch deletion on GitHub, which a session in the cloud container is refused:
-  asked of the curator again although known; the fact now stands once, in the
-  skill `cloud-container`
+  Branch deletion on GitHub, which fails from a session in the cloud container:
+  tried, then asked of the curator three times in a morning; became two rules,
+  no attempt from the cloud and no request to the curator
 when: 2026-11-03 to 2026-11-07
 matter: >-
-  From the project's cloud container a session cannot delete a branch on
-  GitHub: the permission check refuses it. The curator deletes such branches
-  when it suits. On the curator's own machine a session can.
-wrong: >-
-  On 3 November the coordinator tried it, was refused, and reported this. The
-  curator said that it was known. The coordinator promised not to try again. On
-  6 November it named another leftover branch in its morning report and asked
-  the curator to delete it. The curator ordered that neither the attempt nor
-  the reminder come again, and that this be a standing order in the skill.
-why: >-
-  The coordinator searched the skills and their history: the fact stood in none
-  of them. It was on the held list, the notes that wait for a skill change, and
-  it said only not to try. The boot note, which the coordinator reads after
-  each compaction, held a line of its own of 5 November, to ask the curator for
-  the deletion. So the note brought back what the promise had ruled out.
-first_try: >-
-  The order went into the coordinator's skill and into the worker skill, as a
-  fact about any session: that it cannot delete branches. The curator saw on
-  the page of skill changes that this is false for a session on a machine of
-  the curator's, which loads the same two skills and does delete branches at
-  times.
-done: >-
-  A fact goes into the skill that is loaded where the fact holds, and nowhere
-  else. That a session in a cloud container cannot delete a branch, does not
-  try another tool, and asks nobody to do it, stands in the skill
-  `cloud-container`, under the rules for every agent. The two other skills have
-  a short pointer to it, and nothing that would be false elsewhere. The curator
-  also had "this cloud container" turned into "a cloud container", since a
-  skill does not know where it is being read.
+  From the project's cloud container a branch on GitHub cannot be deleted. The
+  curator deletes such branches from a session on the curator's own machine,
+  when it suits. This was known since August, but no skill said that the
+  deletion fails.
+
+  That the curator is not reminded of such branches had stood in the
+  coordinator's skill for nine days in October. The curator, reading that line,
+  had suggested to drop it: if no instruction speaks of the branches, perhaps
+  nobody brings them up. The rewrite of the skill left it out.
+
+  On 3 November the coordinator, while it cleared small items, tried to delete
+  the branch of a finished test, `record/landing-24-replay`.
+course: >-
+  Two different things stopped it. First the permission check of Claude Code,
+  which judges each command before it runs, refused the command as destructive.
+  The curator then allowed the deletion in plain words, and the check let it
+  through. But the push that deletes the branch on GitHub broke off twice, with
+  "the remote end hung up unexpectedly". Git then printed "Everything
+  up-to-date", which looks like success. Only a look at the remote showed that
+  the branch was still there. So the curator's permission lifts the first
+  obstacle and not the second.
+
+  The coordinator asked the curator to delete the branch by hand. The curator
+  answered that the limit was known, and pointed to the part of the skill on
+  committing. The coordinator promised not to try again, and noted on the held
+  list, which keeps the curator's words until they are worked in, that this
+  part records the refusal. It did not, and the coordinator had not looked. So
+  no skill got the rule.
+
+  On the night of 5 November a way round a failed push left a scratch branch on
+  GitHub, `tmp-push-probe`. The coordinator wrote "ask him to delete it" into
+  the boot note, which it reads after each compaction of its context. On 6
+  November the request reached the curator three times within eight hours: in
+  the morning message, and in the report after each of two boots.
+
+  The curator gave a standing order for the coordinator's skill: do not try to
+  delete branches, and do not remind the curator of them. Within minutes it
+  stood in that skill and in the worker skill, `fortress-repo`.
+
+  A cold read, by an agent that had no part in the writing, found two serious
+  faults. The text also forbade the deletion of local branches, which works in
+  the container and which two of the project's workflows do. And it left alone
+  the lists from which requests come: the closing docket, a list of open items,
+  still held two entries that ended in the deletion of a branch. The rule was
+  limited to GitHub, it now said to drop such a deletion from every list, and
+  the two entries were changed.
+
+  The curator asked whether the skill `cloud-container` had not held this
+  already. The coordinator answered that no skill ever had. For the refusal
+  that was right. But it had searched the history for phrases such as "delete a
+  branch", and so it missed the line of October, which was worded otherwise.
+
+  On 7 November the curator objected to the place. The two skills are also
+  loaded by a session on the curator's machine, which does delete branches.
+  There the sentence on the refusal was false and would hold the session back.
+  So the refusal moved to `cloud-container`, and the two others point to it.
+
+  A second cold read found faults in the draft of this move. It said "cannot
+  delete" where the text before had said "do not try", and an agent that reads
+  only a fact may try again with another tool. It tied the rule not to ask to
+  the cloud, though that rule holds everywhere. And it said "this cloud
+  container", which is false for a reader elsewhere; the curator objected to
+  the same word. All three were mended before the push.
+outcome: >-
+  One order became two rules, each with its own home. This is how they stood on
+  7 November.
+
+  1. Do not try. `cloud-container` says, under the rules for every agent, that
+  in a cloud container the permission check refuses the deletion of a branch on
+  GitHub, and that a session there neither tries it nor tries again with
+  another tool. The two other skills repeat the instruction in a sentence and
+  point there.
+
+  2. Do not ask. The coordinator's skill says it under "Quiet times": no
+  request and no reminder in chat, in a notification or on a page, and none on
+  any list. A branch that waits is noted in the boot note as a state. This rule
+  is about the curator and not about the machine, so it did not move. Workers
+  are told to ask nobody.
+
+  What the next one can use:
+
+  - When the curator says that something is known or stands in a skill, open
+  that place at once, and have it written if it is missing.
+
+  - Before saying that something never stood in a skill, search the history for
+  the matter in several wordings.
+
+  - A rule of silence that is dropped does not keep the silence. The next
+  leftover branch gave a reason to ask, and nothing spoke against it.
+
+  - A request in the boot note is carried out again at each boot.
+
+  - Before a fact goes into a skill, ask in which sessions the skill is loaded
+  and whether the fact is true in all of them. The instruction stays beside the
+  pointer.
+
+  - Hold a new prohibition against what the workflows already do, and against
+  the lists that still propose the forbidden thing.
+open: >-
+  The skill names only the permission check. That the deletion also failed at
+  the remote, after the curator had allowed it, stood in no skill.
 from:
-  matter: aa4a6f1a-ebc3.2,3 02366cc0-797d.1
-  wrong: 947b6505-82be.15 dbd2fa15-544b.5 27e0d145-87ba.8 aa4a6f1a-ebc3.1,4,5
-  why: 828a09e8-d9f0.1,2
-  first_try: 6412cf45-087c.1 f1841018-f6a6.1 02366cc0-797d.1
-  done: 633bb680-b01a.1 5ec384e4-3763.1 b0d03f0c-ac00.1 d87e7978-6011.4,5
+  matter: >-
+    5955c21e-4cd1.1,2 fb94990c-5aaa.3,4 1a313200-8882.1,2,3 947b6505-82be.14
+  course: >-
+    947b6505-82be.15 b854791a-e1bf.1 caa1483e-82b9.1,2,3 8c7354f6-3788.5,6
+    dbd2fa15-544b.5,6 27e0d145-87ba.8 5c241f82-bfaa.11 1f2c1c5e-89ae.9
+    aa4a6f1a-ebc3.1,2,3,4,5 dcd133c7-c32b.2 6412cf45-087c.1 bc0183c6-98a7.1,2
+    828a09e8-d9f0.1,2,3 f1841018-f6a6.1,2 02366cc0-797d.1 633bb680-b01a.1
+    5ec384e4-3763.1 b0d03f0c-ac00.1
+  outcome: 1a313200-8882.3 828a09e8-d9f0.2,3 02366cc0-797d.1 d87e7978-6011.4
+  open: caa1483e-82b9.2,3 d87e7978-6011.4
 commits: >-
-  68efa8f06b the order in the coordinator's skill, 1090f1ecf7 85ca6c2721 the
-  fact in the container's skill and the pointers
-phases: 65, 68
-kind: skills and rules of work, container and platform, on file and not used
+  26cfb123ea the line of October, 860e3c666a its end in the rewrite, 61f1c6a934
+  the request in the boot note, 68efa8f06b the order in two skills, 730daf06aa
+  limited to GitHub after the cold read, 3c84314ec4 the docket's two entries,
+  1090f1ecf7 the refusal moved to `cloud-container`, 85ca6c2721 the text that
+  was pushed
+workers: >-
+  a0659addc9d3264c6 the cold read of the order, add9e53e9689eea68 the cold read
+  of the move
+docs: coordinator/evidence/closing-docket-2026-11-03.md
+phases: 65, 67, 68
+kind: >-
+  skills and rules of work, container and platform, on file and not used, stale
+  or false text

@@ -1,120 +1,157 @@
 episode: >-
-  Review findings that nobody weighed, trivial beside grave, were written into
-  POSITIONS or put to the curator as decisions; by a rule the coordinator now
-  sorts them itself first
+  Review findings put to the curator as questions although nothing was to be
+  decided, such as P-156, the tuple rule; now the coordinator sorts them first,
+  and only a changed decision is asked
 when: 2026-10-29 to 2026-11-02
 matter: >-
-  The coordinator has workers review texts of the record, above all POSITIONS,
-  which holds the curator's decisions. A worker who is asked to look for faults
-  returns all that it finds. Between such a report and the next step nobody had
-  weighed the findings, so the report became the plan.
-wrong: >-
-  It showed three times in five days.
+  The coordinator has workers review the record, above all POSITIONS, which
+  holds the curator's decisions. Whoever is asked for faults brings large and
+  small ones with the same weight. These days were about what comes between
+  such a report and the next step.
 
-  A review of the project's foundations had brought 30 findings against 18
-  entries of POSITIONS. In the night to 29 October a workflow wrote 21 of them
-  into the text of the entries. The curator read the new entries in the morning
-  and said that this did what the letter of the task asked and helped no work.
-  Only then was each finding weighed: 11 change what a reader of the entry
-  decides or does, 16 are minor and 3 are nothing. Of the 21 that had been
-  written in, 15 were minor or nothing.
+  It came up on the morning of 29 October. A review of the project's basic
+  decisions had brought 30 findings on 18 entries. In the night a workflow had
+  written new texts for the entries, and the curator read them on a page before
+  anything was applied. Many corrections were right but belonged in an entry's
+  history or in FACTS. The workflow can only write the text of an entry, so 21
+  findings had become text. And nobody had judged whether a finding matters.
+course: >-
+  A worker sorted the 30 findings, first by the place where each belongs, then
+  by whether a reader would decide or do something else because of it. For 11
+  that was so. By this sort and the curator's comments, 16 entries were
+  corrected the same day.
 
-  The same evening the coordinator asked the curator to decide on a sentence in
-  P-42, because the weighing of that morning had counted this finding among the
-  11. The answer changed nothing for the batch that was about to start, and
-  that batch would make the sentence false in any case.
+  The curator asked whether the fault was theirs, and whether the coordinator
+  should have a rule to doubt the curator's word. The coordinator said no: it
+  had followed a worker's report to the letter, with no judgement of its own in
+  between. It proposed to set down before each such step what was found, what
+  is recommended and what the goal needs, and to check that a tool fits the
+  job. The curator did not answer that.
 
-  On 2 November a worker compared 55 decisions with a rule that the curator had
-  made that day, on which of two contradicting texts of the original team
-  counts. In the reason that P-156 gives, it found one clause that a landing
-  had made false. The coordinator put this to the curator as a choice between
-  keeping and replacing the decision, and added that the entry did not say why
-  it had been taken. The entry's history said it.
-why: >-
-  On 29 October the curator asked whether a rule was missing. The coordinator
-  found that the principles stood in its skill, and that they lose against a
-  concrete instruction when the context is full, or when a session that starts
-  after a compaction takes over a plan that is marked as already approved.
+  The same evening the coordinator asked for a yes to changes in P-42, on the
+  bound of a type parameter, since the sort had counted a finding on it among
+  the 11. The curator saw nothing to decide, as the next climb batch would
+  settle the point. The sort had not asked whether the work needs an answer
+  now.
 
-  After the third case the coordinator found a gap as well. The skill said to
-  search the record before asking, and never to hold up work for a decision
-  already taken. It did not say what to do with a review's findings before they
-  reach the curator. The brief had made it worse: it had asked for each finding
-  "ask-ready", with options and a default, so a clause that was wrong came back
-  in the shape of a decision. And the coordinator had read the entry and not
-  its history.
-done: >-
-  1. The questions that were still open from the reviews on 29 October were no
-  longer picked by how much each changes in an entry, as that morning, but by
-  one test: does the next batch need the answer? It needed three. The
-  coordinator put them on a page first. The curator wanted questions in the
-  chat, so there they came, one in each message, with options and a
-  recommendation, and all three were answered within an hour or so. The rest
-  waited until the batch ran.
+  So the coordinator chose the open questions by another test: does the next
+  batch need the answer? Three seemed to pass. One was a real question. At the
+  second, on P-158, the curator asked why it was put again. The third was not
+  needed by the batch after all, and the curator's earlier words, once searched
+  for, already favoured the proposed answer. A fourth question, on P-58, had
+  been answered on 10 October. The test told what was urgent, and not what was
+  already answered.
 
-  2. A rule in the coordinator's skill. The coordinator itself sorts the
-  findings by what each needs, before one of them reaches the curator or goes
-  into the next brief:
+  On 31 October the coordinator asked for a yes or no to five corrections, in
+  sentences that two landed batches had made false. The curator turned this
+  down: to bring the record in line with the tree is the coordinator's work and
+  needs no approval. It is enough to tell the curator what changed. The
+  coordinator did so at the next landing, that of batch 24, and one of the
+  entries was P-156.
 
-  - It would change a decision of the curator's. Then it becomes a question to
-  the curator, and no other finding does.
+  P-156 lets a tuple of indices, such as the pair in `m[1, 2]`, count as an
+  index. Another way, a `where` constraint, had been set aside for two reasons.
+  Batch 24 removed one of them, since the code generator now compiles such
+  clauses. The landing put this reason into the past tense and told the
+  curator, who did not take it up.
 
-  - It shows that a reason which the record gives is no longer true. Then the
-  reason is cut, and that needs no approval.
+  On 2 November the curator settled which word of the original team counts when
+  two contradict each other, and had the earlier decisions reviewed by that
+  rule. The coordinator's brief wanted each reopened decision "ask-ready", with
+  a default. The review confirmed 50 and reopened five. For P-156 its own
+  default was to keep the rule, cut the outdated reason, and name the later
+  texts from which the rule departs.
 
-  - It corrects what a decision was based on or how it came about, and a reader
-  of the entry would do nothing else because of it. Then it goes into the
-  entry's history and not into its text.
+  The coordinator put this to the curator as a choice between keeping the rule
+  and replacing it, and recommended to keep it. The curator could not tell what
+  they were to decide. For more than an hour they had tuples, bounds and the
+  team's paper of 2019 explained to them. Then they recognised a decision that
+  had long been made and built, and asked why it had come up at all.
 
-  - It confirms a decision. Then it is reported in one line.
+  The coordinator answered that the entry does not say why it departs from the
+  later texts. The curator sent it to the entry's history. The coordinator gave
+  way at once, and the curator refused that too: it should defend its position.
+  Only then did it look at how the entry had come about. The history gave the
+  reasons. The finding was right that one was outdated, and that clause was
+  cut. The decision stood, and the mistake had been to ask.
+signs: >-
+  By these one could have seen that there was nothing to ask:
 
-  3. Two rules go with it. The brief for a review asks the reviewer for the
-  same sort, and for options only on a finding that would change a decision of
-  the curator's. And an entry's history is read before anything is said about
-  its reasons.
-first_try: >-
-  The rule needed three drafts. The first asked the reviewer to say of each
-  finding whether it changes what a reader decides. The curator sent it back,
-  since the coordinator's own step of judgement was missing. The second said in
-  general words that the coordinator judges a worker's result before it becomes
-  the next step. To the curator this went against the heavy delegation of those
-  days, in which workers also summed up and weighed the reports for the
-  coordinator. The third is the one above. It says for each kind of finding
-  what is done with it.
-not_taken: >-
-  A rule that the coordinator doubts the curator's word and checks what was
-  meant, which the curator had thought of on 29 October. The coordinator
-  answered that its fault had been to follow a worker's report to the letter,
-  and not the curator's words.
+  - The recommended answer left the decision as it was, and changed only the
+  wording of a reason.
+
+  - The entry's history already held the other way, and why it had not been
+  taken.
+
+  - The curator had been told of the point two days before, as a corrected
+  sentence.
+
+  - The brief had wanted every reopened decision ready to be asked, so an
+  outdated reason came back in the shape of a decision.
+outcome: >-
+  The coordinator found a gap in its skill: nothing said what to do with a
+  review's findings before they reach the curator. Three rules went into the
+  skill that evening.
+
+  1. The coordinator itself sorts the findings by what each needs, before one
+  reaches the curator or goes into the next brief. If a finding would change a
+  decision of the curator's, it becomes a question, and no other finding does.
+  A reason that is no longer true is cut without approval. A correction of what
+  an entry rests on, which changes no decision, goes into the entry's history.
+  A confirmation gets one line.
+
+  2. The brief for a review asks for the same sort, and for options only where
+  a decision would change.
+
+  3. An entry's history is read before a question is put, and before anything
+  is said about the entry's reasons.
+
+  A first draft had only asked the reviewer to say what each finding changes.
+  The curator sent it back, because the coordinator's own judgement was
+  missing. They agreed with the meaning of the final rules and wanted plainer
+  words for the first two. These landed reworded, without another reading by
+  the curator, who had handed over the end of the review.
 open: >-
-  The rule reached the skill in the evening of 2 November. No review had come
-  back since then, so nothing showed whether it holds when the context is full,
-  which had been the first cause.
-
-  The rule names four kinds of findings. Six of the 30 findings of October had
-  been none of these but facts that belonged in FACTS, and of such a finding it
-  says nothing.
+  No review had come back since the rule was written, so it was untried. It
+  names no place for a finding that is a new fact, as six of the 30 had been.
+  The other four reopened decisions waited, each to be held against its entry's
+  history before it is asked.
 from:
-  matter: 4a6c8b40-932b.1,2 a589ee7a-2d55.3
-  wrong: >-
-    a6e727d9-1780.2,3 2b9bfafe-dab4.2,3 a0bc8862-82f5.6 9222252f-bb81.1,2,3
-    72561045-acdc.5,8 0d09b4ab-9c7a.2,3
-  why: a589ee7a-2d55.4,5 0d09b4ab-9c7a.1,2,3
-  done: >-
-    08f1565f-ff4b.6,7 207a4047-dd5d.5,8 3bde46ae-74f6.1,6 92014af1-6f9b.1
-    0d09b4ab-9c7a.1,2,3 7dc620bc-68da.1 fc6cd424-3072.4
-  first_try: f12a90d9-8b72.2 167fdff0-da1c.2,7 fc6cd424-3072.4
-  not_taken: 4a6c8b40-932b.6,11 a589ee7a-2d55.1,2,6
-  open: 2b9bfafe-dab4.2
-commits: 5114bfeceb the three rules, 4ee3eb38cc the clause cut from P-156
+  matter: >-
+    55eb9044-d517.2 78a61ddc-d7b1.1,2 b72e9694-0f70.3,4 a6e727d9-1780.2,3
+    2b9bfafe-dab4.3
+  course: >-
+    2b9bfafe-dab4.2 9222252f-bb81.1,2 12cf38b8-88cb.1 4a6c8b40-932b.1,6,11
+    a589ee7a-2d55.1,2,3,6,7,8 c56076d8-cbc9.1 bb252431-f14f.5,9,11
+    72561045-acdc.5,8 08f1565f-ff4b.6,7 6a6b90c1-1a14.1 fcbe7ae9-1853.1,2
+    d99adfb7-1abc.3 d008c40a-b6a3.1,3 19920289-a139.2,3 07866163-bf03.2
+    4dc5d7b5-f20c.2 69782cb6-6a83.1,2 05de98c5-b995.2 e2bfd22d-5e9e.5
+    f4a21c99-393e.1,2,3,5 2559c55a-1403.6,7,8 105347b4-371c.1,2,4
+    0d86853d-d2a7.1,2 3896ece5-e9b9.1,4,5,6 3fca920d-812f.1,4 6d3bdba5-02ed.2
+    a8370672-28e0.1,11 55639d47-4c89.1,3 997a0da8-898a.2,3
+    afa7b8e2-c2e8.1,2,3,4 82f58c97-beeb.1,2,3 03f0090d-e9e3.1,2
+    c0b93f71-34cc.1,2,3,4,5 5d18f702-6e10.1,2
+  signs: 3896ece5-e9b9.5 c0b93f71-34cc.3 2559c55a-1403.8 0d09b4ab-9c7a.2
+  outcome: >-
+    0d09b4ab-9c7a.1,2,3,4,5,6 f4a21c99-393e.2 78a61ddc-d7b1.1 f12a90d9-8b72.1,2
+    c0f076a1-21d9.1,2 06bdc3fe-7cdc.2 ff3b8472-3146.1 fc70e66b-d9ba.1,2
+    fc6cd424-3072.1,3,4
+  open: 2b9bfafe-dab4.2 e4289f58-364d.2 c0b93f71-34cc.6
+commits: >-
+  8c99e258ef the corrections of 29 October, a58b0a2c45 those of 31 October,
+  4ee3eb38cc the clause cut from P-156, 2b44315921 the drafts of the three
+  rules, 5114bfeceb the rules in the skill
 workers: >-
-  a0dd262a3f4348a8c sorted the 30 findings, aa368222bc3907a36 the review of 2
-  November, a0b59a7ab40acda8c the third draft
+  a0dd262a3f4348a8c the sort of the 30 findings, aa368222bc3907a36 the review
+  of 2 November, a0b59a7ab40acda8c the drafts of the three rules,
+  a26669edf00639138 ab7438f61c8ac5b98 aca8dd0de7c63a81e the searches for
+  earlier answers
 docs: >-
-  coordinator/process-engineering/skill-rules-regrounded-2026-11-01.md,
+  reviews/walk-leaning-decisions.md,
   coordinator/process-engineering/skill-drafts-2026-11-02.md,
-  reviews/walk-leaning-decisions.md
-phases: 61, 62
+  coordinator/process-engineering/skill-rules-regrounded-2026-11-01.md,
+  coordinator/postmortem-2026-10-28/evidence/findings-homes.md
+phases: 60, 61, 62
 kind: >-
-  questions and decisions of the curator, the record, text that its reader
-  cannot use
+  questions and decisions of the curator, the record, on file and not used,
+  brief that misleads

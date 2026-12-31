@@ -1,85 +1,113 @@
 episode: >-
-  PLAN consolidation of 3 November, the third: a verdict for every line, a
-  script that moves closed lines word for word to PLAN-history, and two writers
-  for the 77 that need judgement; 251K to 186K characters
-when: 2026-11-03
+  PLAN consolidation of 3 November, the third: 251K to 186K characters and no
+  more, since an inventory of every line found most of the file open; how it
+  was cut, and what the cuts lost at first
+when: 2026-11-02 to 2026-11-03
 matter: >-
-  PLAN is to hold what is still open. It had been consolidated on 15 October,
-  and in part on 30 October, when the lines of the closed phase 3 left it. The
-  rest had grown to 251K characters, with the review list of each batch and
-  answers that the curator had given long ago. The curator had asked for this
-  pass several times, and on 3 November put it before the next batch.
+  PLAN is the file of the open work: the phases, the questions for the curator,
+  what is parked, and for each landed climb batch a list of points for the
+  curator's review. It had been cut to 115K characters on 15 October, and had
+  242K on the 30th, when a second pass rewrote only phases 3 to 6.
+
+  Late on 2 November the curator asked why nothing was heard of matters from
+  the held list, the notes of what the curator has said, such as the
+  consolidation of PLAN. The coordinator had booted light and read only the end
+  of that list. In the morning the curator set the order: the record comes
+  first, and no batch runs before that.
+course: >-
+  In the evening the coordinator began with an inventory that changed nothing.
+  An Opus worker gave each of 504 lines a verdict with its ground, and this
+  changed the picture. The coordinator had told the curator that more than half
+  of PLAN's items were closed or stood in another file. By number that was
+  right, but 243 of these lines were pointers already. Only 44 were closed, and
+  those to be moved held 23K characters. The largest part, 75K, was open and
+  stood nowhere else.
+
+  Most of that was in the review lists. Those of climb batches 14 to 17 and 21
+  to 22 had been written into PLAN and never entered in the review queue, the
+  file of defaults that wait for the curator's word: 49 points with 45K. The
+  inventory reckoned that PLAN would shrink to about 189K, to 154K if these
+  points got a home in the queue, and to 98K if each list then became a single
+  line. It proposed to leave both steps to the clean-up of the queue, which was
+  to come next.
+
+  The inventory left 15 such choices, each with a recommendation. The
+  coordinator took them without putting them to the curator, and dropped the
+  one question to the curator among them. A second worker wrote the script and
+  the briefs, and tried the script on a copy.
+
+  The coordinator had told the curator that the writing could start "as soon as
+  you say so". Then it gave the expected size and cost in one sentence of a
+  long answer, and launched the run without that word and without saying so. By
+  its boot note, the state it keeps for the next session, it took the order of
+  the morning as enough unless the curator said stop.
+
+  A third worker drove the run in 25 minutes and landed it itself. The README
+  of the pass has the coordinator read the whole change before the landing. It
+  read only the new first section and the list of commits, afterwards.
 method: >-
-  1. An inventory before any change. An item of PLAN is one line of the file,
-  however long it is. An Opus worker gave each of the 504 lines a verdict with
-  its ground:
+  1. The verdict for a line is one of these: closed, and it moves out; closed,
+  but one line stays as a summary; a duplicate within PLAN; open with its text
+  in another home; split, where only one part is open and without a home; open
+  and nowhere else, and it stays as written. A home is an item of the review
+  queue, a row of the gap ledger, or an entry of FACTS or POSITIONS. The record
+  of a batch is none, since nobody keeps it current.
 
-  - closed: it moves out word for word;
+  2. A script, `plan-consolidate.py`, moves closed lines and duplicates to
+  `PLAN-history.md`, word for word, under their old heading. It also copies
+  there each line that a writer is to change, so that no old text depends on
+  the writer's care.
 
-  - closed, but one line of summary stays;
+  3. Two writers, side by side, take the other 77 lines. The brief names each
+  line, what becomes of it, and the home. It asks for about 220 characters with
+  the question, its default and the pointer, and for the opening words to stay,
+  since the review queue finds a line by them. The writer reads the home before
+  pointing to it, and what the home lacks stays in the line.
 
-  - a duplicate of another line of PLAN: it moves out;
+  4. The writers do not touch PLAN. Each writes into a file of its own, by line
+  numbers, and the script fills the lines in. So two can work at once.
 
-  - open, but its text stands in the review queue, the gap ledger, FACTS or
-  POSITIONS: a pointer replaces it;
+  5. Scripts check that each line gone from PLAN stands in the history, that
+  each number pointed to exists, that the queue's references still find their
+  line, and that the headings are unchanged, since the batch script reads them.
+  The head of PLAN names the commit at which older references to its line
+  numbers can be read.
+lost_in_the_cuts: >-
+  The scripts could not see whether a cut had kept the sense. For that an Opus
+  checker compared the 77 lines with their old text and their homes. It found
+  13 faults, seven of them serious, and six of these seven in the 15 split
+  lines, where the writer had to separate the open part. Mostly a piece of what
+  was open had gone with the rest. One line had lost half of its question. One
+  had lost the cause of a defect, and so contradicted the ledger row that it
+  named. One had lost a request that stood in no other file. All 13 were mended
+  in one round.
+outcome: >-
+  PLAN went from 251K to 186K characters. The first section, which every boot
+  reads, went from 6.5K to 2.3K. The script, the briefs and the README stayed.
 
-  - split: one part of the line is closed or stands elsewhere, and the other
-  part is open and stands nowhere else, so only that part stays;
-
-  - open and nowhere else: it stays.
-
-  Where the method did not settle how to treat a kind of line, the worker wrote
-  the choice down with a recommendation, 15 in all. The coordinator took all
-  but one as recommended, and nothing was put to the curator.
-
-  2. A script (`plan-consolidate.py`, in
-  `explorations/coordinator/tools/plan-consolidate/`) did what needs no
-  judgement. It took out the closed lines and the duplicates, copied each into
-  `PLAN-history.md` under its old heading, and copied there too each line that
-  a writer was to change. So no old line depended on a writer's care.
-
-  3. The 77 lines for the writers were cut into four groups, for two writers at
-  a time. Most were to be cut to a short text with a pointer, 15 to be split,
-  and some to get one correction. A writer did not touch PLAN. It wrote its
-  lines into a file of its own, each with the number of its place, and the
-  script put them in. So two writers never had one file in their hands, and a
-  round of fixes could be filled in afresh.
-
-  4. The checks: each line that left stands word for word in the history, each
-  number that a pointer names exists, and the headings are the same as before,
-  since the batch script reads them. Then one checker read all four groups. It
-  had 13 findings, seven of which had to be mended, in one round.
-
-  The worker who had written the script and the briefs first tried the script
-  on a copy of the tree, and its counts met those of the inventory in every
-  section.
-worked: >-
-  From the start of the inventory to the push it took an hour and a half, 25
-  minutes of it the pass itself. 49 lines left PLAN, 40 of them closed and nine
-  duplicates. Of the 77 lines that the writers had, 42 were cut to a pointer,
-  15 were split and 12 got one correction. Six went as duplicates, which are
-  among the nine, and two stayed word for word, since they were pointers
-  already. 93K characters moved to the history. All checks passed. The run
-  wrote 509K tokens where 330K had been estimated. The writers took 280K with
-  their round of fixes, where 190K had been estimated.
-wrong: >-
-  Two small things in the run. The briefs held the path of a folder that the
-  run did not use, and were mended first. And the script's own check failed two
-  lines that the fix round had put back unchanged, which nobody had foreseen.
+  The run wrote 509K tokens where 330K had been estimated: the writers, with
+  the fixes and the repair of references, 280K for 190K, the checker 150K for
+  80K. The three workers who made the inventory, prepared the run and drove it
+  are not in this. By the same measure they wrote about 900K more.
 open: >-
-  Why the writers took so much more than estimated was not looked into. The
-  measured cost was only written beside the estimate. PLAN also kept 49 open
-  points from the review lists of climb batches 14 to 17, 21 and 22, which
-  nobody had ever entered in the review queue. The clean-up of the queue was to
-  enter them.
+  The 49 points without a home stayed in PLAN, for the clean-up of the review
+  queue. The boot note had named this step after the inventory. After the run
+  its list of what was left for the clean-up no longer did; it named seven
+  lines with facts that their homes lack. The curator was told of neither. What
+  had made PLAN grow since October was not asked, beyond the finding on the
+  lists.
 from:
-  matter: b7832878-216f.1 a872cdea-1ff7.2 8ec76c41-8187.1,2
+  matter: b7832878-216f.1,2 a872cdea-1ff7.1,2 8ec76c41-8187.1,2
+  course: >-
+    9ef23508-2e35.4 a685194b-8ce3.2 5cd54925-b20d.3,8 947b6505-82be.2,18,19
   method: 5cd54925-b20d.3
-  worked: 76c2b140-1973.1,2
-  open: 76c2b140-1973.2
+  outcome: 76c2b140-1973.1,2
+  open: 76c2b140-1973.1,2
 commits: >-
-  d6bcecd1b0 the script and the briefs, 156ef75b5e the lines moved, 40826f3553
-  the lines rewritten, 7aefb06acc the measured cost
+  0c28557967 the inventory, d6bcecd1b0 the script and the briefs, 156ef75b5e
+  the lines moved, a64e24e6ec two faults of the script mended, 40826f3553 the
+  lines rewritten, ec8c03ae76 and dc355298bc the boot note before and after the
+  run
 workers: >-
   ab9a45b753e29899d the inventory, ab1413ebbcaac3023 the preparation,
   a4e14864dadfda3d7 the run

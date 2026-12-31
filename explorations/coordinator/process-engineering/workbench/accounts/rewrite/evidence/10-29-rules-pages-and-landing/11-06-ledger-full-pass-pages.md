@@ -1,0 +1,58 @@
+# The gap ledger's full pass, 6 to 7 November 2026
+
+## The days, before the account was opened
+
+**What brought it up.** The health check of 22 October (`explorations/coordinator/ledger-health-2026-10-22/REPORT.md`) had read 43 of the open rows and found 20 fit to keep. It recommended a pass over every open row, because 9 of the 23 rows that needed action carried no signal that a script could find. A first workflow (writer, checker, judge, all Opus) rewrote 53 of 58 rows that day. The curator put the rest last, to run if budget was left. On 6 November he asked how to spend the last 18% of a week that reset at 10:00 UTC (1e5c881f-190b). The coordinator put the postponed pass to him as an ask: all rows, only the 60 flagged ones, or none. It guessed 2M to 4M tokens for all rows (b1d1ad1b-c692).
+
+**The design, and the double work.** The curator said the pass had the shape of a workflow: perhaps Haiku or Sonnet for staleness, many runs in parallel, rows grouped by area, two cold designs by Opus and Fable, then reconciled with his ideas (b4032ad3-1a26).
+- The coordinator kept every judgement with Opus and gave the mechanical checks to a script (7766b138-ddbd). It also said that the machine ran only two agents at once. He corrected that from memory: several runs side by side was how it had been scaled in October. He asked for archaeology, and for the technique to go into the coordinator skill so that he need not explain it again (c3af1fb6-0bab). The archaeology bore him out: the cap is per run (a6dd0a8c-7c3e). The skill says so since `d070554b5` and `cda4fcdff`.
+- The Fable designer took the cost from October's measured 44K a row: about 20M, not 2M to 4M (a8dfed15-befb).
+- The curator then asked whether they were redesigning something that was ready to run (72bc3bea-e9f8). Partly yes: the coordinator had launched the designers before it read the old workflow's README (29d44953-73ad). The repeated work came to about 1.1M. New were a scripted evidence step, a cold reader, a prober, and a landing script that holds any row changed since it was read (b74c3464-b83e, `a826817b78`).
+
+**The run.** At 07:50 the coordinator advised that nothing should run before the reset (4e199667-5257). The curator wanted the remaining quota used: check the script quickly, then run massively in parallel (7dc94a74-5637). The coordinator launched only the pilot, 24 rows, and put the rest after the reset and after his reading of the pilot (f23cabbb-b583). He objected to a check of an hour and a half (094f9cdd-6c28). Four runs over the other 474 rows started at 08:22 (8a114d6e-6202). The pilot had in fact needed 20 minutes and 0.89M (5380e9e0-e728).
+- The coordinator had also written that he would read the old and new lines. He refused, with some force (7c7120a3-9bd2). The coordinator then said that nothing waits on his reading: a guard, the ledger's checks and a blind audit stand in its place (6772597b-f86e).
+- He did look at the pilot's page, and asked whether these rows had been refreshed before, since almost only pointers had changed (7399c11f-b7be). 22 of the 24 were untouched since 8 October. 19 changed where the design expected about a third (75f7218b-73ce).
+- He pressed the stop button by accident at about 09:34, and the runs resumed from their journals (a718d3b1-791e, 07f01e8c-6f00). The weekly cap touched the last agents for some minutes, and no run died (a925ac80-3f07).
+
+**What came of it.** All five runs had landed by 10:16: 498 rows read, 377 changes reported, none held at a landing, 15M tokens, about 30K a row, two hours (35d6d34e-e1e5). The audit counted 372 rows changed: 86 claims, 14 statuses, 9 rows closed or retired, 241 rows in their notes alone. Of 40 rewritten rows graded blind, 34 passed all six checks, 85% against 47% in October (965b58c8-9bf1, `e0c04fb230`). The audit warns that the samples differ. It also names what the pass left or added: rows that contradict each other because each was rewritten alone (199 against 219), and notes filled up to their cap. A reconcile run changed 10 more (`a2a388df4b`). The judges' leftovers became review-queue items 368 to 370 and a list of 37 open follow-ups (0409a03a-d600, `46cacb6c0e`).
+
+**What did not come of it.** The curator had asked to be told how the churn turned out, with the full cost, "a review of sorts" (886f63d1-e39c). He got the audit's numbers in chat. The review itself never landed. Its worker's last record is of 10:43. The coordinator called it "still being written" until 11:50 (a3a3ec56-7a06, 1f2c1c5e-89ae). An automatic compaction fell at 11:43. The next day's boot note found the file missing (`50fd4db2f9`), and the boot listed "launched again" as a next move (a0a52f97-9242), but I found no such launch. The same day the coordinator promised no long writing pass like this one before the next reset unless asked (59d9896b-fc07). On 8 November the review stood among the small items (925ca9e2-b12f), and the boot note of 15 November (`5840432186`) dropped it.
+
+**For a colleague.** Look for the tool and its README before you design. Take the cost from the last measured run. Put rows through in parallel runs, and never plan on the curator reading them. When a worker is said to be running, look at whether it is.
+
+---
+
+# The account held against the days
+
+Account: `episodes/11-06-ledger-full-pass.yaml`. The two agree on most of the story. The points come in the order of their weight.
+
+**What it has wrong.**
+
+1. **What stopped the runs.** "The limit of the week stopped the runs in the middle. They were resumed with all finished chunks kept." The runs were stopped by the curator, who pressed the stop button by accident at about 09:34 (a718d3b1-791e). They were resumed at once from their journals, before the reset (07f01e8c-6f00). The weekly limit only touched the last agent of each of three runs for some minutes: "No run died, nothing to resume" (a925ac80-3f07). The curator would see at once that this is not what happened. A later coordinator would learn that a limit kills runs and that a resume is needed after a reset, and the days show neither. The account names 07f01e8c-6f00 as its source, which says only "at the stop", so the writer seems to have filled in the cause from the plan of 08:23 (8a114d6e-6202), which expected the limit to stop them.
+2. **The headline claims more than the audit does.** "Sound rows rose from 47 to 85 percent" reads as the state of the ledger. The 47% is of a sample drawn from all open rows. The 85% is of a sample drawn only from rows that the pass had just rewritten. The body says both halves of this, but the first line is what most readers will carry away or find in a search. "34 of 40 rewritten rows passed all six checks, against 20 of 43 open rows in October" is as short and is true.
+
+**What it lacks.**
+
+3. **Why the pass ran on that day.** The account says that "the rest was put off", and next the design is under way. The curator had put it last, for spare budget. On 6 November he had 18% of a week left, with a reset some hours off, and asked what to spend it on (1e5c881f-190b). The coordinator put the pass to him with three options: all rows, the 60 flagged rows, or none (b1d1ad1b-c692). At 07:50 it advised that nothing should run before the reset (4e199667-5257), and he decided otherwise (7dc94a74-5637). Without this, the haste, the impatience with the pilot and the four parallel runs have no cause. For a later coordinator it is the lesson on timing: a large pass whose runs can be resumed is a good use of quota that is about to lapse.
+4. **What the curator asked for on the way to scale.** He asked that the technique be dug out and recorded in the coordinator skill "so that I don't have to re-explain it again" (c3af1fb6-0bab). That was done the same morning (`d070554b5`, `cda4fcdff`). The account tells the mistake, and says that the skill had one sentence. That the skill was then changed stands only in the list of commits. A reader of the text will think that the gap is still there.
+5. **What was left to do.** The judges left 37 open follow-ups (measurements, bisects, owed tests, rewrites that were too long for the row) and review-queue items 368 to 370 (0409a03a-d600, `46cacb6c0e`). Under "open" the account names none of them, nor the file `explorations/coordinator/ledger-pass/follow-ups-2026-11-06.md`. "The guard had no row to leave out" is true, but some rewrites were held by the judges, for instance rows 20 and 330. Whoever runs the tool again has to plan for this remainder.
+6. **How the review was lost.** The account says that it "never landed". The worker's last record is of 10:43. The coordinator reported it as still being written until 11:50 (a3a3ec56-7a06, 1f2c1c5e-89ae), across an automatic compaction at 11:43. The loss was noticed the next day, by the missing file (`50fd4db2f9`). The curator's question was never answered in the form that he had asked for. The use for a later coordinator is to look at a worker before calling it running. The account's days end on 7 November, so it could not tell that the review was dropped from the boot note on 15 November. My page tells it.
+
+**What it has that is not of these days' matter.** Nothing that weighs. The method is long, about a third of the text, and repeats the tool's README in part, to which it points. For somebody who plans such a pass it is still the most useful part, since it gives the reasons with the steps.
+
+**What it has better than my page.**
+
+- It explains the terms: what an open row is, what the six checks ask, what a reproducer is, what the guard protects against. My page takes them as known.
+- The grouping of linked rows into one chunk, and its reason, is told. I left it out.
+- The rejection of Haiku has its reason, the 9 of 23 rows with no outward sign, at the place where it is needed.
+- The account of the double work is exact, and fair to both sides.
+- The two retired rows have their cause, and the ledger bears it out (rows 188 and 283).
+- The audit's own reservation about the two samples stands beside the figure in the body.
+
+**Would somebody who was there find the days again?** Mostly. The double work, the guess of the cost, the cap on agents, the pilot, the refusal to read and the audit are all there, and in their right relation. The accidental stop is told as something else, and the reason for the hurry is missing.
+
+**What would somebody with the like work do differently because of it?** They would read the existing tool's README before asking for a design, take the cost from the last measured run, deal chunks to several runs, land each run by script under a guard, let a blind audit stand in for the curator's reading, and look for rows that contradict each other. This is much, and it is right. They would wrongly expect the weekly limit to kill runs, and would not learn to use lapsing quota, to plan for the remainder, or to check that a worker still lives.
+
+**Grade: 4.** The account is sound and useful. Point 1 and the headline must be corrected, and one or two sentences each on points 3 to 6 would complete it.
+
+**What in its build brought the faults about.** The account is sorted by kind (matter, wrong, method, not taken, worked, open) and not by time. So no field asks what brought the topic up, and the occasion fell out. For the same reason the stop is one clause under "worked", away from the curator's message, and it lost its true cause there. The correction of the skill belongs to a mistake under "wrong", but its result had no place and went to the commits. The headline must hold a whole result in one line, and the condition under which the two percentages were measured was cut to fit.

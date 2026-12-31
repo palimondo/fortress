@@ -1,0 +1,90 @@
+episode: >-
+  Boot, light or full: a full boot, which reads FACTS, POSITIONS and INDEX
+  whole, filled half of the context; it stayed the rule, light ones came by the
+  curator's order, and the first landing after one reads FACTS and POSITIONS
+when: 2026-11-02 to 2026-11-07
+matter: >-
+  The boot is what the coordinator reads after a compaction, when a summary has
+  replaced the long conversation. The full boot takes in FACTS, POSITIONS and
+  INDEX whole. A light boot, taken at the curator's word, leaves these three
+  unread and searches them. What the coordinator has not read it cannot connect
+  by itself, and what it has read it pays for with every further turn.
+wrong: >-
+  At noon on 2 November the full boot of that morning and the results of two
+  workers had brought the context to 503K tokens, half of what fits. The record
+  had about 640K characters, and INDEX was 45 percent of them. The light boots
+  had their own price. That night, after a light boot, the coordinator named
+  the next steps and left out points that the curator had asked it to bring
+  back. And the light boot of 3 November stood at 195K after 20 minutes, which
+  the curator found no pace to keep up.
+why: >-
+  For the light boot the coordinator counted what lay in the context. Only some
+  42K of the 195K tokens were files that it had read, 32K of them by the rules
+  of the boot. Some 10K were two reports that it had read itself to answer two
+  questions, where a worker would have brought back the same in 3K. Most of the
+  rest comes with every session: the system prompt with the descriptions of the
+  tools, and copies of skills and files that the program carries over a
+  compaction.
+
+  In the full boot some 50K had come from the results of two workers. Most of
+  it was one report that the coordinator had typed out, because the program had
+  not let the worker create the file with its Write tool.
+done: >-
+  1. The rule of the coordinator's skill stayed: a boot is full, and light only
+  at the curator's word. On 3 November the curator asked which of the two suits
+  the work ahead. The coordinator advised a light one, since that work was to
+  start workflows, read their results and decide with the curator, and a full
+  one again before the next batch was planned. Its second reason was that a
+  large context is written anew after each hour of quiet, 560K tokens against
+  some 150K. It booted light that day.
+
+  2. INDEX was left out of single boots, and not of the rule. A study of
+  October had found that reading it whole cost 84K tokens a boot and had fed no
+  decision. On 2 November the coordinator proposed to leave it out of every
+  boot, and got no answer. The curator had ordered single boots without INDEX
+  since 27 October, and ordered two more on 5 and 6 November: boot without
+  INDEX, search it when needed.
+
+  3. By a rule of 3 November, a landing waits for no boot, and at a landing
+  only what it changed is read. That morning a landing had waited for a full
+  boot for no reason. Since 7 November point 4 is the one exception to this.
+
+  4. By a rule of the curator's of 7 November, the first landing after a light
+  boot has FACTS and POSITIONS read whole. At a landing the coordinator names
+  the decisions that landed, and then it plans the next batch, and both need
+  the whole record. So the expensive reading comes at the moment that needs it.
+
+  5. On 3 November a worker trimmed the boot note and the held list. It took
+  out what another worker's list of all open points, written the night before,
+  had shown to be done.
+
+  6. The coordinator's briefs were from then on to tell a worker: if the Write
+  tool refuses the report's file, write it with a shell command. Otherwise the
+  report comes back as text that the coordinator has to type.
+worked: >-
+  The coordinator followed the rule of point 4 at the landing of climb batch
+  27, some hours after it was made. Its first wording was sent back as a
+  tangle, and became a short list of steps.
+open: >-
+  Whether light boots make the coordinator's judgement worse. The curator said
+  on 2 November that it is hard to say, and nobody measured it. Whether INDEX
+  leaves the full boot for good. By the rule a full boot still read it whole.
+from:
+  matter: 7463568a-7ac4.1 167fdff0-da1c.4 5cd54925-b20d.1
+  wrong: db0dde70-ac1e.2 9f0266fe-5438.3 a872cdea-1ff7.1 bd86cd2c-5df4.1,3
+  why: 2f7fb63e-cf0e.1,2 9f0266fe-5438.4,5
+  done: >-
+    8ec76c41-8187.5 9ef23508-2e35.9,10 5cd54925-b20d.1 9f0266fe-5438.5,6
+    56103013-9c4c.1 50272c84-bd4d.1 014f343d-2d48.1,2 1b9a90d4-5d40.5,7
+    510b9d50-bb6d.5 2f7fb63e-cf0e.5
+  worked: 0f058e60-9f57.1 b3ba21c0-d32b.1 fc7cfb47-50d4.2
+  open: 167fdff0-da1c.5
+commits: >-
+  9d3ac8badb no landing waits for a boot, bc4ba9c99e the trim, 70900ce671
+  3afa70cfde the rule on the first landing and its plain wording
+workers: >-
+  a18b7546fe14b9a40 the trim, a630b5bf6f23039f9 a brief that names the shell
+  command
+docs: coordinator/process-engineering/index-use-archaeology.md
+phases: 62, 64, 65, 68
+kind: boot and context, waste of tokens or time

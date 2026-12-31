@@ -1,139 +1,155 @@
 episode: >-
-  Revival page, "Fortress Revival So Far", the project's public account of
-  itself, had drifted into a log for insiders; rebuilt as a story by the goals
-  that a fresh reader of the text had missed
+  Revival page, "Fortress Revival So Far", had become a log for insiders:
+  rebuilt as a story once the curator had said what it is for and a blinded
+  reader had judged it; a script updates its state block
 when: 2026-11-03 to 2026-11-07
 matter: >-
-  The page began on 8 October so that the curator could follow what had
-  happened since the work on the old tree started. Its text lies in the
-  repository, and the page made from it is published on claude.ai, each new
-  version under the same link. The versions named here are counted there. On 13
-  October its version 20, some 32K characters, went to Professor Ryu as an
-  introduction to the project. The README tells about the original language,
-  and this page about its revival. The curator wanted it to be the overview for
-  readers from outside, still useful to the curator too, and kept current under
-  that link.
-wrong: >-
-  Versions 22 to 24, up to 24 October, had grown to 41K characters. After each
-  batch the coordinator had copied in results, lists of tokens spent, the state
-  of the phase and its open questions, and sections about how the agents work.
+  The page tells what the revival has done. It began on 8 October for the
+  curator's own learning, and on 13 October its version 20 went to Professor
+  Ryu, one of the designers of Fortress, as an introduction to the project.
 
-  When the page was to be rebuilt, the coordinator first asked only for a yes
-  to start, "from version 20, with the language changes and the batches added".
-  The curator had wanted another shape, and asked whether the coordinator knew
-  which. It did not: a scout, a worker who only searches the past talk and git,
-  found no wish about the structure in the curator's messages, but two
-  questions of 28 October that nobody had answered.
+  Two updates, on 19 and 24 October, had added results for each batch, lists of
+  tokens spent, open questions of the day, and sections on how the agents work.
+  The text grew from 32K to 41K characters. The curator said on 28 October that
+  it had drifted from the intention, and came back to it on 3 November.
+course: >-
+  The coordinator offered to start at a yes: rebuild from version 20 and add
+  the changes since. The curator stopped that. They had wanted another
+  structure, and the coordinator did not know which.
 
-  Then three outlines and a hybrid of them were put to the curator, who leaned
-  to the hybrid and rejected it when it lay there in the concrete, since it
-  missed what the page is for.
-why: >-
-  The outlines were ways to order the text that was there. Nobody had written
-  down who reads the page and what it has to do for them, so the choice was
-  among orders and not about the purpose. The curator said it once the outlines
-  showed what was missing: an overview for readers from outside, that works as
-  a story, with little of the project's own language, the way of the batches
-  explained, the chart of the record's growth kept, and the page kept up to
-  date.
+  The coordinator then recommended a hybrid from a worker's note: the story,
+  rewritten only when a phase of the project ends, and beside it a short page
+  with today's state, replaced at each landing. With outlines of it before
+  them, the curator rejected it and said what the page is for. The README is
+  about the original language, and this page about the revival. It should give
+  readers from outside an overview, as a story with little of the project's own
+  language, and still serve the curator. And it should stay one page, kept up
+  to date. The coordinator had offered shapes without asking whether the
+  purpose on file was still the right one.
 
-  The brief for the next proposal then described the reader as somebody who
-  knows "a little of Fortress", and the worker added Professor Ryu as the
-  example, who had designed the front end of the original Fortress.
+  A worker proposed a new order. The state of the day became a block inside the
+  story, "Where it stands", that only a script writes. The curator stopped at a
+  sentence that gave Professor Ryu as an example of a reader who knows "a
+  little of Fortress". The loose phrase came from the coordinator's brief, and
+  the worker had put the name to it.
+
+  The structure, too, had been made by those who knew the project, the worker
+  and the coordinator. So the curator had a blinded worker judge the present
+  and the proposed order as a fresh reader. The final order, most of the goals
+  and the later checks came from that review, as `method` tells.
+
+  The curator called the new text an excellent rewrite, and had the glossary
+  moved to the beginning, folded up so that it is not in the way. The text
+  landed on 5 November.
+
+  Then came the script. The curator asked what happens if a landing needs new
+  sentences. The coordinator answered with a division. At a landing the script
+  changes values and writes no prose. When a phase ends, a writer adds text,
+  and the curator reads it before it lands. In a test that the curator had
+  asked for, the script's block matched the writer's word for word.
+
+  In the same talk the coordinator said that the workflow which updates the
+  record after a batch did not call the script yet, and that this was a later
+  task. Nobody took it up. Batch 26 landed that evening, and the next morning
+  the curator found the page out of date. The coordinator ran the script by
+  hand, and a worker made it the last stage of the workflow.
+
+  At batch 27 that stage stopped and wrote nothing. The script finds the landed
+  batch by the fixed form of a sentence in PLAN, and that sentence had been
+  worded a little differently. It also named the wrong commit, which the
+  coordinator had passed on. Both were mended by hand. The test could not have
+  shown this, since it ran on the wording for which the script had been
+  written.
 method: >-
-  1. A fresh reader. The curator asked for a blinded worker to judge the
-  present and the proposed order. It got two files and nothing else: no skill,
-  no repository, no word on what the project is. It was told to say where it
-  lost the thread, which words it met before they were defined, and which parts
-  only a member would need. It found that the page never said what Fortress is,
-  nor who does the work. It used "curator" 22 times without explaining it. The
-  rule by which every change is judged, that the revival is the custodian of
-  the team's work and not its author, came only at line 282. Most changes were
-  told three times, and terms stood before their explanation. The proposed
-  order was better, and had part of the same faults.
+  1. The first fresh reader, an Opus worker, got only the present text and the
+  proposed order, and was told to open nothing else. It had to say where it
+  lost the thread, which words came before their definition, and which parts
+  only a member would need, each with its place.
 
-  2. Goals from what the reader missed. The coordinator turned the findings
-  into goals: one question that the page answers; the people and the rule
-  before any result; each change told once; each term explained before it is
-  used; few numbers; a block of today's state. The curator struck one, that the
-  page should also tell what went wrong and what it had cost, and had most
-  numbers cut, because the reader that the page is for would not care how a
-  measure moved from batch to batch.
+  2. It found that the text never said what Fortress is or who does the work.
+  It used the word "curator" 22 times and never explained it. The rule behind
+  every change, that the revival is the custodian of the team's design and not
+  its author, came near the end. Most changes were told three times.
 
-  3. One writer, an Opus worker, rebuilt the text to the goals and to the
-  reader's order: 28K characters.
+  3. The coordinator made goals of this. The page answers one question: what
+  happened to Fortress after the team stopped, what the revival does about it,
+  and how far it has come. The people and the rule come first, each change is
+  told once with its reason, each term is defined before it is used, and
+  numbers are few. The curator struck a further goal, to tell what had gone
+  wrong and what it had cost. They also had most numbers cut, since no reader
+  from outside cares how a measure moved. A planned chart of the batches went
+  with them.
 
-  4. A second fresh reader got only the goals and the draft, and had to say for
-  each goal whether it is met, and at which place it is not. It found 13
-  changes still told twice or more, terms never explained, and words that meant
-  two things. The writer mended ten points and came to 25K.
+  4. One Opus writer wrote the text. A second fresh reader got only the goals
+  and the draft, and had to list for each goal the places where it is not met.
+  It found thirteen changes still told twice or more. The writer mended the
+  draft and cut it from 28K to 25K.
 
-  5. A third one found three goals still not met in places, and four pairs of
-  sentences that cannot both be true. These were mended too, and only then did
-  the curator read it, as a page and not as a file.
-done: >-
-  The curator called version 25 an excellent rewrite and asked for two changes:
-  the chart brought up to date, and the glossary at the beginning, folded up.
-  The README links the page near its top. Its text is
-  `explorations/coordinator/process-engineering/revival-story.md`, and since 5
-  November readers from outside see the page itself at a public address, which
-  GitHub Pages serves from `docs/revival-story/`.
+  5. A third was also asked for sentences that cannot both be true, and found
+  four such places. After the writer had mended these, no reader checked the
+  text again before the curator read it.
+outcome: >-
+  The text of the page is
+  `explorations/coordinator/process-engineering/revival-story.md`. The README
+  linked it near the top, and also the HTML page, which GitHub Pages serves
+  from `docs/revival-story/`. For the trouble with its deployments see
+  `11-05-github-pages-mails`.
 
-  For keeping it current, the work was split by who can do it. A script,
-  `explorations/coordinator/tools/revival-page/update.py`, writes at each
-  landing only the block "Where it stands", whose sentences have a fixed form,
-  and the chart. It takes the values from PLAN, FACTS and the gate's summary,
-  changes no other sentence, and stops without writing when a source has a form
-  that it does not know. Text is added only when one of the project's phases
-  ends, by a writer, and the curator reads it before it lands.
-test: >-
-  The script was tried before it was used, as the curator had asked: its check
-  mode built the block from the record, and that was compared with the block
-  that the writer had written by hand. The two agreed word for word.
-worked: >-
-  The checks by fresh readers found faults in each round, also in the draft
-  that had been mended, and different ones each time. The curator had no
-  complaint about the content of version 25.
-
-  The page was first not updated when climb batch 26 landed, because the
-  workflow that brings the record up to date after a batch did not call the
-  script. The curator noticed, and the workflow got a stage for it. At the
-  landing of batch 27 that stage stopped, since the coordinator had given it
-  the wrong commit as the landing, and ran after this was corrected.
+  The script, `explorations/coordinator/tools/revival-page/update.py`, writes
+  the block, the chart of the record's growth and the copy for GitHub Pages. It
+  was built to stop rather than guess when a source had another form than it
+  expected.
 open: >-
-  Two claims of the new text rested on the writer's own reading and not on the
-  record. The coordinator named them to the curator, and no check of them is
-  seen in these days.
+  Two claims rest on the writer's reading and not on the record, and no check
+  of them was reported: that the team had left open over which integer types a
+  range goes, and that the rule of the POPL 2019 paper solves what the README
+  calls the hardest problem, generic code at run time.
+
+  No phase ended in these days, so a chapter by a writer at a phase's end was
+  not tried. The date at the top of the page is not written by the script, and
+  still said 5 November after batch 27.
 from:
-  matter: b85d73c9-50fa.2,3,4,7,9 001e41b0-c162.2
-  wrong: >-
-    84ed90cb-eaa2.2 947b6505-82be.21 34cdfe1e-a4e1.1,2,3
-    cb4c79ef-340b.1,2,3,4,5 5b9f3106-2f61.1,2,4 b85d73c9-50fa.1
-  why: b85d73c9-50fa.1,3,5,6,7,8,9,10 26c0c96c-207e.1 81e65516-30a5.1
+  matter: >-
+    b85d73c9-50fa.2 001e41b0-c162.2 84ed90cb-eaa2.1,2 cb4c79ef-340b.1
+    631c480a-fe3a.7
+  course: >-
+    947b6505-82be.21 34cdfe1e-a4e1.1,2,3 cb4c79ef-340b.4 5b9f3106-2f61.1,2,3,4
+    b85d73c9-50fa.1,3,4,5,6,7,8,9,10 69e036d8-148c.2,3,4,6 26c0c96c-207e.1
+    81e65516-30a5.1 3d5f1c66-2e35.1 2a0c7a6e-5919.1,2 9d65b3a9-f130.1,2,3
+    a506cb78-ca84.1 7248dcb3-5a8c.1,2,3,4,5,6 ccddb912-844e.1,2,3
+    630b3075-44d0.2,3 f00cb6a0-d789.3,4,6 5a66dee7-2372.1 bd5e6f24-324b.1
+    be2f99e8-8045.1 ddef3a0b-5397.1 3a933d73-6993.2,3 a4fdce59-8b38.1
   method: >-
-    a506cb78-ca84.1,2 ad3f28b2-b252.2 87dbda6e-5f20.2,3,4,5,6,7,8,9
-    246fe48c-00b1.1,2 ce21c4f6-269f.1 7ac97b5b-a87f.2 5c209c3d-6966.1
-    ae9f6821-d47e.1 f6a8b317-0a29.1
-  done: 7248dcb3-5a8c.1,2,3 3b933ef7-0c49.1,3 f00cb6a0-d789.3 5a66dee7-2372.2
-  test: 630b3075-44d0.2 5a66dee7-2372.1
-  worked: 7248dcb3-5a8c.1 bd5e6f24-324b.1 ddef3a0b-5397.1 3a933d73-6993.2
-  open: f6a8b317-0a29.2,3
+    a506cb78-ca84.1,2 94e808aa-8dde.1,2 2ad18800-c3f0.2,3,4 ad3f28b2-b252.2
+    87dbda6e-5f20.2,3,4,5,6,7,8,9 246fe48c-00b1.1,2 ce21c4f6-269f.1
+    7ac97b5b-a87f.3 5c209c3d-6966.1 c1711a73-dba0.1,2 ae9f6821-d47e.1
+    79ced57b-a0f8.1,2 f6a8b317-0a29.1
+  outcome: >-
+    3b933ef7-0c49.1,3 cc109e01-abd6.2,4,5 8e724fb5-ad55.2,3 3340dd21-cc0e.3,4
+    5a66dee7-2372.2
+  open: f6a8b317-0a29.2,3 f00cb6a0-d789.3
 commits: >-
-  713b16f3f0 the page's version 26, e7c27de39e the public address, 3e4bc89f61
-  the script, b88d26f52e the stage in the landing workflow, 2c3c669f8b the
-  update at batch 27
+  713b16f3f0 the rebuilt page, 3e4bc89f61 the script, e7c27de39e the copy for
+  GitHub Pages, 0868faa519 the update by hand at batch 26, b88d26f52e the stage
+  in the landing workflow, 2c3c669f8b the repair and update at batch 27
 workers: >-
   aacd65a3c46dbd058 the outlines, add19f835d862cbcf the proposal,
-  af8925c36077ac035 the first fresh reader, a4aaf2e495fd33b91 the rebuild,
+  af8925c36077ac035 the first fresh reader, a4aaf2e495fd33b91 the writer,
   a1f6a63c0d0754d11 a1b9530c9dadde7f5 the two checks against the goals,
-  ae8bd5a98e24af111 the script
+  ae8bd5a98e24af111 the script, ad8989de0521d85de the stage in the workflow,
+  a32246674e9ce6d20 the stage that stopped, a0ac8d05d5c67d415 the update at
+  batch 27
 docs:
   "coordinator/process-engineering/evidence/revival-page/\
   revival-page-drift.md,
+  coordinator/process-engineering/evidence/revival-page/\
+  revival-page-outlines.md,
   coordinator/process-engineering/evidence/revival-page/\
   revival-page-proposal-2026-11-03.md,
   coordinator/process-engineering/evidence/revival-page/\
   revival-page-blind-review-2026-11-04.md,
   coordinator/tools/revival-page/README.md"
 phases: 65, 67, 68
-kind: public texts, text that its reader cannot use
+kind: >-
+  public texts, workers and briefs, text that its reader cannot use, new way of
+  working

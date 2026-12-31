@@ -1,132 +1,161 @@
 episode: >-
-  Record landing after a climb batch, the work that makes FACTS, POSITIONS,
-  INDEX, PLAN and the review queue true again: from work by hand to one
-  workflow, replayed first on a landing whose result was known
+  Record landing, which makes FACTS, POSITIONS, PLAN and the review queue true
+  again after a climb batch: from work by hand to one workflow that lands by
+  itself, after its first run had stood waiting for a boot
 when: 2026-11-01 to 2026-11-07
 matter: >-
-  After each climb batch the record has to be made true again: FACTS,
-  POSITIONS, INDEX, PLAN and the review queue, the list of decisions that wait
-  for the curator. The coordinator read the review of the batch, wrote briefs
-  for two workers and read their reports. For climb batch 24 the workers' part
-  cost 0.63M tokens and the coordinator's own 0.17M, counted as tokens written,
-  which is the new text that goes into an agent's context. The coordinator's
-  context grew by 171K. The curator wanted one workflow that the coordinator
-  starts, so that it does not have to read the record and gather the evidence
-  itself.
-wrong: >-
-  The work by hand was also not done in full. The coordinator's skill said that
-  the last stage of a batch brings each new entry into the record's form. But
-  the script of the batch had no such step: its last stage wrote only the
-  figures of the gate. So this was left to the coordinator's hand too. All 17
-  entries that climb batch 24 had added or changed were over the length at
-  which an entry is checked, 600 characters, and only six had been shortened.
-  An earlier try with an existing tool, the clarity workflow, had failed: given
-  the 30 findings of a review on 29 October, it wrote 21 of them into the text
-  of entries, though 13 of the 21 had their place in an entry's history or in
-  FACTS.
+  A climb batch makes sentences of the record false and leaves drafts in it.
+  The coordinator put this right by hand: it briefed two writers, started the
+  update of the orientation (the part of the worker skill that says how revived
+  Fortress differs from the original), and gave the skill writer its tasks.
+
+  On 1 November the curator read drafts of rules that described this work step
+  by step. The answer was that such steps belong into a workflow, which the
+  coordinator starts after a landing. Since an earlier try to use the clarity
+  workflow for such a purpose had gone wrong, the curator asked for a study
+  first.
+course: >-
+  The study found why that had failed. The clarity workflow rewrites entries
+  that are hard to read. It keeps their meaning and writes only into their
+  text. A landing changes the meaning on purpose, and its changes go to nine
+  places. In October 21 findings of a review had gone into entry texts, and
+  only 8 of them belonged there. So a new workflow was designed. The curator
+  said yes to its eight numbered defaults, and it was built and tried in the
+  same night.
+
+  The first real run, after climb batch 25 on 3 November, was done in half an
+  hour. Then its result stood still on a branch. By one of the eight defaults
+  the coordinator was to land it by hand until two landings had needed no
+  correction. The coordinator also let it wait for a compaction and a full
+  boot, and asked the curator to type the words for the boot. Only after that
+  did it start the update of the orientation.
+
+  The curator asked how a landing had come to depend on somebody switching
+  boots. The coordinator proposed four changes, among them that the workflow
+  starts the orientation itself, and lands its own branch after one more trial.
+  The curator refused the list as too much at once, asked what trial it spoke
+  of, and gave one rule: at a landing the coordinator reads what changed, and
+  it reads FACTS and POSITIONS whole to plan a batch.
+
+  When the trial had been explained, the curator dropped it. A workflow that
+  was written to do a job is run as if it were good. Its workers commit to
+  `main`, and the next workflow follows by itself. The coordinator reads the
+  commits afterwards and asks whether it would have done something differently,
+  and when all is well this reading stops.
+
+  The coordinator traced each wait to its source. The workflow's README told it
+  to land by hand. The skill had the orientation as a separate step. The wait
+  for a boot stood only in the coordinator's own boot note. Within ten minutes
+  the script landed and pushed its commits and started the orientation.
+
+  Two more stages came at the curator's word. One was the update of the worker
+  skill, with a page that shows the changes. That page is only for looking, and
+  no change waits for the curator because of it. The other was the public page
+  about the revival, which still announced a batch that had landed.
+
+  The workflow's skill writer also proposes new rules. The curator decided that
+  the coordinator judges each one, by what it protects against what it costs.
 method: >-
-  1. A design before any building, since the curator asked to measure twice.
-  The worker went through the commits of two earlier landings, and sorted each
-  step into one that a script can do, one that needs a writer's judgement, and
-  one that needs the coordinator or the curator.
+  The workflow is started when the review of the batch is committed and the
+  batch is pushed. It gets the batch, its base and its landing commit, which
+  has to be the one with the gate's tables. It takes no text, so that no run
+  can bring rules of its own.
 
-  2. A new workflow and not a mode of the clarity workflow, whose one job is
-  the form of an entry with its meaning kept. The new one first sorts each
-  change that the landing owes by its place and by whether it needs the
-  curator's word, and only then writes. It takes over the clarity workflow's
-  writer, its cold reader and its script that applies the entries. It lies in
-  `explorations/coordinator/tools/record-landing/`, and its README says how it
-  is started.
+  1. A script gathers from git what the batch changed in the record, and every
+  other place that names one of these entries or rows.
 
-  3. The stages: a script gathers the evidence from git, one agent makes the
-  list of what is owed, two writers write through the record's own tool,
-  scripts and a checker and a cold reader check, one round of fixes follows,
-  and a judge applies each change or keeps it out, and gives one line for it.
+  2. One agent lists what is owed before anybody writes: for each change its
+  place, its weight, its ground, and whether it needs the curator's word.
 
-  4. The design went to the curator with eight numbered choices, each with a
-  default that would be taken. The curator said yes to all eight.
+  3. Two writers, one for the entries and one for PLAN and the queue, write
+  only to their own places.
 
-  5. A replay before the first real run. The workflow got climb batch 24's
-  landing from the same commit from which it had been done by hand two days
-  before, and a worker compared the two change by change. The workflow was
-  about as good, and not better. It reached further: it found a stale entry, a
-  fact that a probe had handed over and nobody had filed, and three stale items
-  of the queue. On what both had done it was weaker in four of six entries of
-  FACTS. It also closed a question as answered by the curator that the
-  coordinator had answered. It wrote 2.06M tokens and took 65 minutes, against
-  0.63M and 31. Eight fixes to its briefs and scripts came out of this, among
-  them: where an entry gives something that was measured once, the commit on
-  which it was measured stays in the entry; an answer counts as the curator's
-  only with the curator's words on that question; and a change that makes an
-  entry longer that is already too long is kept out.
-first_try: >-
-  One of the eight defaults said that for the first two landings the workflow
-  stops before `main`, and that the coordinator reads its changes and puts them
-  on `main` by hand. After climb batch 25, on 3 November, the workflow was done
-  with 70 changes, and then stood still. The coordinator, which had been told
-  the day before that light boots may cost it judgement, had let this step wait
-  for a compaction and a full boot. The next workflow, which updates the worker
-  skill, waited behind it. The curator asked how the process had come to need
-  the curator. The coordinator looked for the source of each wait and found
-  three. The README and the design told it to land by hand. The workflow for
-  the worker skill was older, was started by hand, and nobody had joined the
-  two. The wait for a boot stood in no file, the coordinator had added it.
-done: >-
-  The curator turned the check around: the workflow commits to `main` like any
-  other, and the coordinator reads the commits afterwards and asks whether it
-  would have done something differently. The reading ends when the workflow has
-  proved sound. One launch now lands the record, pushes it, and starts the
-  workflow for the worker skill as its child. A workflow can start another one,
-  one level deep.
+  4. Scripts check the form, a checker compares each change with its ground,
+  and a cold reader reads the entries. One round of fixes follows.
 
-  Two stages were missing still. The child had brought only one part of the
-  worker skill up to date, `revival-changes.md`, which says how revived
-  Fortress differs from the original. On 5 November the update of the other
-  parts joined, with its cold read and with the page on which the curator sees
-  the changes. On 6 November the public page about the revival joined, after
-  the curator had found it not updated.
-worked: >-
-  Climb batch 26 was the first whose landing ran through without a step of the
-  coordinator's, in the night to 6 November: 24 agents, 2.51M tokens for the
-  record and the worker skill, in little more than an hour. The judge kept 13
-  changes out, and a worker of the coordinator's had to make five entries true
-  afterwards. Three gaps in the tools were mended the next morning. New rows
-  for the gap ledger, for example, were written by the workflow and entered by
-  no step.
+  5. A judge applies or holds each change. A sentence in POSITIONS that the
+  tree made false changes by the fewest words, and the curator is told of it
+  and need not approve it. A change of what the curator decided is held.
 
-  At climb batch 27 the last stage, the public page, did not run. It takes the
-  commit with the gate's result tables as the landing, and the coordinator had
-  named a later one.
+  6. The landing, the orientation, the worker skill and the two pages follow.
+test: >-
+  Before its first real run the workflow did climb batch 24's landing again,
+  and a worker compared the result with the work by hand, change by change. It
+  was about as good, and not better. It found stale places that the work by
+  hand had missed, but four of the six entries in FACTS that both had changed
+  were weaker. It wrote 2.06M tokens, against 0.63M by hand.
 
-  What it saves is the coordinator's context. It costs more tokens than the
-  work by hand.
+  The faults lay in the briefs. Three of the eight fixes are of use elsewhere:
+
+  1. A rule against commits in an entry had struck the commit that bounds a
+  measurement made once. That commit stays.
+
+  2. An item counts as answered by the curator only with the curator's words on
+  that very question.
+
+  3. An entry that is already too long and grows is held, unless the owed
+  sentence alone explains the growth.
+outcome: >-
+  The workflow stayed in use, in
+  `explorations/coordinator/tools/record-landing/`. After climb batch 26 it ran
+  in the night without a step of the coordinator's. But the judge had held 13
+  changes, most because explanations added for the cold reader had made the
+  entries grow. A held entry keeps its old text, so four of them stayed false
+  until a worker mended them.
+
+  After climb batch 27 nothing was held, but the start had waited two hours.
+  The workflow pushes `main`, so it cannot run while the push of the batch is
+  held, and this one was held over a fault already repaired. The curator
+  decided that a held push goes out once the review finds nothing against it.
+
+  The design had promised to save the coordinator's context. That does not
+  show. From the review to the end of the work the context grew by some 75K
+  tokens by hand and by some 80K with the workflow, most of it from reading the
+  results and dealing with what was left. Other work is mixed into both
+  figures. What was gained is that the coordinator no longer briefs the
+  writers, and that every entry of a batch is worked over. By hand, 11 of 17
+  had been left as they were.
+
+  On 7 November the rule for reading got an exception: at the first landing
+  after a light boot, FACTS and POSITIONS are read whole.
 open: >-
-  When the coordinator's reading after each landing ends. No measure for a
-  sound workflow was set.
+  When the coordinator's reading after each landing ends, since nobody said by
+  what one sees that the workflow is sound. That a held change can leave a
+  false sentence standing, since the judge's brief stayed as it was.
 from:
-  matter: a0bc8862-82f5.1 134755c2-c7b6.6,10
-  wrong: a0bc8862-82f5.4,5,6
+  matter: 2559c55a-1403.2,3,6,9 134755c2-c7b6.4,6,9,10,15 7765db5a-f40d.2,6,8
+  course: >-
+    a0bc8862-82f5.4,5,6,11 b5ffda7f-860b.1 866806ac-0f64.1,2 d53441b2-6e4a.2,3
+    6c1bc160-6392.3 1eb38cac-611f.6,7,8,9 71046aca-fc76.5,7,8,9,10,11,12
+    e87fc993-df15.2,3,6,7 1b9a90d4-5d40.3 daa588c7-4cd3.2,3,4,5,8
+    0744a359-e47c.2,3,4,5,7 ed033e82-399d.1,3 a83038d4-aa3c.1,2 ece87e29-bd26.6
+    bd5e6f24-324b.1 ddef3a0b-5397.1 c04797b8-38a5.1
   method: >-
-    134755c2-c7b6.4,9 a0bc8862-82f5.6,8,13 b5ffda7f-860b.1 86c020db-2f31.4
-  first_try: >-
-    866806ac-0f64.1,2 71046aca-fc76.5,6,7 1eb38cac-611f.8,9,12
-    0744a359-e47c.2,3,4
-  done: >-
-    daa588c7-4cd3.2,3,4,5 0744a359-e47c.6,7 75ea3ce7-de5f.1 bd5e6f24-324b.1
-    ddef3a0b-5397.1
-  worked: e2b6a139-7ee4.1 3a933d73-6993.2 a0bc8862-82f5.14
-  open: daa588c7-4cd3.4
+    a0bc8862-82f5.7,8,9,12 ed033e82-399d.4 7e0910f0-0d9d.1,4 3a933d73-6993.2
+  test: a0bc8862-82f5.13 86c020db-2f31.4
+  outcome: >-
+    e2b6a139-7ee4.1 ab2d1285-0624.1 e6fdf2cf-c15f.1 fe9b7824-ac1c.1
+    a0bc8862-82f5.5,14 510b9d50-bb6d.5
+  open: daa588c7-4cd3.4 0744a359-e47c.13
 commits: >-
-  575d555945 the eight fixes, a1d0d63c69 it lands and pushes itself, 6edff99a78
-  the worker skill, b88d26f52e the revival page, ef750f2a61 the boot note on
-  climb batch 26, 36ce6e303c the three gaps
+  5384a4f35b the design, f44cf4ec28 the first version, b0a2a261c0 the
+  comparison, 575d555945 the eight fixes, d9f2fdfd0a what the replay had found,
+  9342ddbb2a the landing by hand of 3 November, a1d0d63c69 it lands and pushes
+  itself, 9d3ac8badb the skill, 6edff99a78 the worker skill and its page,
+  b88d26f52e the page about the revival, 7ecb207b04 the held changes made true,
+  36ce6e303c the ledger rows, 551b028584 who judges new rules, 70900ce671 the
+  reading after a light boot
 workers: >-
   abf4cd08cb07f7184 the design, ae5d24bd27474d0ab the building,
   a2b96baa55d08aadd the comparison, ad5a802ebe9432f63 the landing,
-  aa8cfbd502ac0b6a4 the worker skill
+  aa8cfbd502ac0b6a4 the worker skill, ad8989de0521d85de the page about the
+  revival, ad293678d5ed5f054 the held changes, ab880f67833a148f0 the ledger
+  rows
 docs: >-
-  coordinator/process-engineering/record-landing-replay-24.md,
   coordinator/tools/record-landing/evidence/record-landing-workflow.md,
-  coordinator/tools/record-landing/README.md
-phases: 62, 64, 68
-kind: the record, climb batch, new way of working
+  coordinator/process-engineering/record-landing-replay-24.md,
+  coordinator/tools/record-landing/README.md, reviews/batch-26-review.md,
+  reviews/batch-27-review.md,
+  compile-ladder/climb-batch-26/record-landing/diff.md
+phases: 62, 64, 65, 68
+kind: the record, climb batch, new way of working, work held up without need

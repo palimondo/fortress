@@ -1,0 +1,90 @@
+episode: >-
+  PLAN consolidation of 3 November, the third: a verdict for every line, a
+  script that moves closed lines word for word to PLAN-history, and two writers
+  for the 77 that need judgement; 251K to 186K characters
+when: 2026-11-03
+matter: >-
+  PLAN is to hold what is still open. It had been consolidated on 15 October,
+  and in part on 30 October, when the lines of the closed phase 3 left it. The
+  rest had grown to 251K characters, with the review list of each batch and
+  answers that the curator had given long ago. The curator had asked for this
+  pass several times, and on 3 November put it before the next batch.
+method: >-
+  1. An inventory before any change. An item of PLAN is one line of the file,
+  however long it is. An Opus worker gave each of the 504 lines a verdict with
+  its ground:
+
+  - closed: it moves out word for word;
+
+  - closed, but one line of summary stays;
+
+  - a duplicate of another line of PLAN: it moves out;
+
+  - open, but its text stands in the review queue, the gap ledger, FACTS or
+  POSITIONS: a pointer replaces it;
+
+  - split: one part of the line is closed or stands elsewhere, and the other
+  part is open and stands nowhere else, so only that part stays;
+
+  - open and nowhere else: it stays.
+
+  Where the method did not settle how to treat a kind of line, the worker wrote
+  the choice down with a recommendation, 15 in all. The coordinator took all
+  but one as recommended, and nothing was put to the curator.
+
+  2. A script (`plan-consolidate.py`, in
+  `explorations/coordinator/tools/plan-consolidate/`) did what needs no
+  judgement. It took out the closed lines and the duplicates, copied each into
+  `PLAN-history.md` under its old heading, and copied there too each line that
+  a writer was to change. So no old line depended on a writer's care.
+
+  3. The 77 lines for the writers were cut into four groups, for two writers at
+  a time. Most were to be cut to a short text with a pointer, 15 to be split,
+  and some to get one correction. A writer did not touch PLAN. It wrote its
+  lines into a file of its own, each with the number of its place, and the
+  script put them in. So two writers never had one file in their hands, and a
+  round of fixes could be filled in afresh.
+
+  4. The checks: each line that left stands word for word in the history, each
+  number that a pointer names exists, and the headings are the same as before,
+  since the batch script reads them. Then one checker read all four groups. It
+  had 13 findings, seven of which had to be mended, in one round.
+
+  The worker who had written the script and the briefs first tried the script
+  on a copy of the tree, and its counts met those of the inventory in every
+  section.
+worked: >-
+  From the start of the inventory to the push it took an hour and a half, 25
+  minutes of it the pass itself. 49 lines left PLAN, 40 of them closed and nine
+  duplicates. Of the 77 lines that the writers had, 42 were cut to a pointer,
+  15 were split and 12 got one correction. Six went as duplicates, which are
+  among the nine, and two stayed word for word, since they were pointers
+  already. 93K characters moved to the history. All checks passed. The run
+  wrote 509K tokens where 330K had been estimated. The writers took 280K with
+  their round of fixes, where 190K had been estimated.
+wrong: >-
+  Two small things in the run. The briefs held the path of a folder that the
+  run did not use, and were mended first. And the script's own check failed two
+  lines that the fix round had put back unchanged, which nobody had foreseen.
+open: >-
+  Why the writers took so much more than estimated was not looked into. The
+  measured cost was only written beside the estimate. PLAN also kept 49 open
+  points from the review lists of climb batches 14 to 17, 21 and 22, which
+  nobody had ever entered in the review queue. The clean-up of the queue was to
+  enter them.
+from:
+  matter: b7832878-216f.1 a872cdea-1ff7.2 8ec76c41-8187.1,2
+  method: 5cd54925-b20d.3
+  worked: 76c2b140-1973.1,2
+  open: 76c2b140-1973.2
+commits: >-
+  d6bcecd1b0 the script and the briefs, 156ef75b5e the lines moved, 40826f3553
+  the lines rewritten, 7aefb06acc the measured cost
+workers: >-
+  ab9a45b753e29899d the inventory, ab1413ebbcaac3023 the preparation,
+  a4e14864dadfda3d7 the run
+docs: >-
+  coordinator/process-engineering/plan-consolidation-2026-11-03/inventory.md,
+  coordinator/tools/plan-consolidate/README.md
+phases: 65, 66
+kind: the record, store that only fills

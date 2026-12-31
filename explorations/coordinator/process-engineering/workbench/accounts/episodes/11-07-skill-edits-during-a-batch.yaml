@@ -1,0 +1,127 @@
+episode: >-
+  Coordinator's skill changed while climb batch 27 ran: a rule forgotten on the
+  held list, a ban on edits in the main tree that was wider than its reason,
+  and a loosened rule that a cold read had overloaded
+when: 2026-11-07
+matter: >-
+  Two rules of the curator's for the coordinator's skill came on the morning of
+  climb batch 27, and only one got into it. The search for the reason raised
+  two more questions: what makes sure that a rule reaches the skill from the
+  held list, the file in which the coordinator keeps what the curator says
+  until it has its place, and when the skill may be changed while a batch runs.
+  The skill writer, a session of its own, changes it by a written task, in the
+  main tree, the checkout that the coordinator uses too. In a cold read, an
+  agent that knows nothing of the change then looks for what could mislead.
+course: >-
+  The first rule came at 05:29 UTC, about two pieces of work that the plan had
+  left for batch 28. A batch takes all work that is well defined, in conflict
+  with nothing and a step forward, and a piece waits only for a risk to the
+  merge. The coordinator had both pieces added to batch 27 and put the rule on
+  the held list for the skill writer.
+
+  The second rule came at 05:53, on what a landing reads after a light boot.
+  The coordinator wrote a task for this rule alone and started the skill writer
+  at once. The skill said that a rule on the held list goes in "at the next
+  opportunity", but nothing made the coordinator look at the list at that
+  moment. When the curator asked at 06:43 whether the skill was fully updated
+  to the approved wording, the answer was yes. It left out the rule that still
+  waited.
+
+  Batch 27 was running by then. After a compaction the curator saw the first
+  rule among the coordinator's next steps, having believed it landed. The
+  coordinator answered that it had to wait for the end of the batch, some seven
+  hours, since the skill forbade any edit of a tracked file in the main tree
+  while a batch runs.
+
+  The curator did not accept that. The forgotten rule was to go in now, and a
+  skill update that the curator sets off was also to bring, as a proposal,
+  every skill change that waits on the held list. The ban was to be checked as
+  well: skills had been edited during runs before, and as far as the curator
+  knew, only the gather is sensitive, the stage that merges the finished
+  pieces.
+
+  The batch's script showed that the curator was right. The agents that build
+  and check the pieces work in worktrees of their own and never read the main
+  tree. The gather is the first stage there. It needs a tree without
+  uncommitted changes, and commits made before it do no harm. The ban came from
+  an accident of 20 October. The coordinator had committed the boot note while
+  a gather ran, and the commit took along a change to the library that the
+  gather had staged, and was pushed before the gate. The coordinator's remedy
+  had closed the tree from the launch on, although this harm can arise only
+  once the gather has begun.
+
+  The skill writer now got all three changes in one task. The rule on a batch's
+  scope and the loosened rule on the main tree were pushed a quarter of an hour
+  later, after their cold read. The third, reading the held list, touches a
+  part of the skill that changes only when the curator approves the exact
+  words, so it became a draft. The coordinator had widened it to every task of
+  the skill writer and said so.
+
+  The cold read had raised 18 flags, and the coordinator took up all of them,
+  most with more text. The weightiest was a real gap: if the skill writer is in
+  the middle of an edit when the gather starts, the gather finds uncommitted
+  changes and stops, and a resumed run would take them for its own. So the time
+  for edits was to end earlier, when the builder of the last piece starts. With
+  that came clauses on workers, on later remarks, on a held push and on the
+  landing, and a simple rule had become a dozen sentences. The same had
+  happened an hour earlier to the rule on the light boot, which the curator had
+  sent back as a tangle.
+
+  At 10:34 the curator read of the earlier end and found that it made no sense.
+  The skill writer that the curator had in mind runs after the landing and
+  never meets a gather. The text meant the one that the coordinator starts
+  during a run. The coordinator explained this and offered finer distinctions.
+  The curator refused them: the gap was theoretical and had never been a
+  problem, and the rule should be simple again. In its last form it says that
+  until the gather starts, the coordinator commits in the main tree as usual,
+  by named paths, and pushes at once. From the gather's start until the batch's
+  push, nothing is changed there.
+
+  By then the gather had begun, so this change itself fell into the closed
+  time. The curator ordered it at once, and wrote 28 seconds later to wait,
+  having understood that the batch was landing. The coordinator saw the second
+  message only after the commit, which then went out with the batch's push. No
+  harm from it is known.
+outcome: >-
+  The rule on a batch's scope and the simple rule on the main tree went into
+  the skill. The first had grown in the cold read too, and the curator let that
+  stand. It says that "well defined" means that the decisions are taken.
+
+  The curator approved the draft in the evening, and with it a rule on held
+  pushes that had come out of the landing. Before each task for the skill
+  writer that gets a cold read of its own, the coordinator reads the held list
+  and adds every point meant for the skill writer. Points from a reading that
+  the curator has not finished stay out.
+open: >-
+  The gap that the cold read had found was left open knowingly. A cold read
+  names what could happen. The coordinator had not asked of this flag whether
+  it had ever happened, and whether closing it was worth the words that it adds
+  to a rule.
+
+  A rule on the held list still waits until the skill writer gets a next task.
+from:
+  matter: 510b9d50-bb6d.5 3c021a8b-fdec.4 045d5c53-cef0.1,2
+  course: >-
+    b922d577-e452.2,3 3c021a8b-fdec.1,2,4 510b9d50-bb6d.5 d1d42d0e-bed4.3
+    e6171a28-6e74.1 3aa4143b-4fc9.1 a0a52f97-9242.8 045d5c53-cef0.1,2
+    539f2bff-164c.1,3 3a5a0b18-c2a2.2,3,4,5,6,7,8 7e5d71b5-f64e.1,2,3,5,6,7,8,9
+    d561c919-fb12.4,7,8 56d2f4b5-1ecd.1 b3ba21c0-d32b.1,2 7cf1b19c-ee45.1,2,3
+    bf983fad-814a.2,3,4,5,6 95ee1f72-2805.1,2,3 0b9c5fee-c80b.1,2,3,4,6
+    a874fe6b-b014.1 0b61aabc-56e0.1,2 817a74f2-cc3e.1,2 7e376b65-bd8f.1,2
+  outcome: >-
+    fc8ebcc9-fd98.1,2,3 6f093185-631e.1 761870a5-4a17.1 51bb6d2f-51be.1
+    fe9b7824-ac1c.1
+  open: 95ee1f72-2805.1,2 0b9c5fee-c80b.1
+commits: >-
+  eef4072a99 the first rule on the held list, 70900ce671 and 34b39a287b the
+  landing rule and its cold read's fixes, 3afa70cfde the same said plainly,
+  9cb72aca5b what a batch takes and the loosened main-tree rule, 8937a5af09
+  both after the cold read, bd7efb95b0 the plain form, c612214922 the reading
+  of the held list and the rule on held pushes, e487cec2d3 the commit of 20
+  October that took a staged change along, 1130effc70 the ban that followed
+workers: a16a8f25d42ced429 the cold read with its 18 flags
+docs: coordinator/skill-cold-read-brief.md, coordinator/CLIMB-BATCH-27.md
+phases: 68
+kind: >-
+  skills and rules of work, climb batch, work held up without need, on file and
+  not used

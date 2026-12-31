@@ -1,0 +1,132 @@
+episode: >-
+  Record landing after a climb batch, the work that makes FACTS, POSITIONS,
+  INDEX, PLAN and the review queue true again: from work by hand to one
+  workflow, replayed first on a landing whose result was known
+when: 2026-11-01 to 2026-11-07
+matter: >-
+  After each climb batch the record has to be made true again: FACTS,
+  POSITIONS, INDEX, PLAN and the review queue, the list of decisions that wait
+  for the curator. The coordinator read the review of the batch, wrote briefs
+  for two workers and read their reports. For climb batch 24 the workers' part
+  cost 0.63M tokens and the coordinator's own 0.17M, counted as tokens written,
+  which is the new text that goes into an agent's context. The coordinator's
+  context grew by 171K. The curator wanted one workflow that the coordinator
+  starts, so that it does not have to read the record and gather the evidence
+  itself.
+wrong: >-
+  The work by hand was also not done in full. The coordinator's skill said that
+  the last stage of a batch brings each new entry into the record's form. But
+  the script of the batch had no such step: its last stage wrote only the
+  figures of the gate. So this was left to the coordinator's hand too. All 17
+  entries that climb batch 24 had added or changed were over the length at
+  which an entry is checked, 600 characters, and only six had been shortened.
+  An earlier try with an existing tool, the clarity workflow, had failed: given
+  the 30 findings of a review on 29 October, it wrote 21 of them into the text
+  of entries, though 13 of the 21 had their place in an entry's history or in
+  FACTS.
+method: >-
+  1. A design before any building, since the curator asked to measure twice.
+  The worker went through the commits of two earlier landings, and sorted each
+  step into one that a script can do, one that needs a writer's judgement, and
+  one that needs the coordinator or the curator.
+
+  2. A new workflow and not a mode of the clarity workflow, whose one job is
+  the form of an entry with its meaning kept. The new one first sorts each
+  change that the landing owes by its place and by whether it needs the
+  curator's word, and only then writes. It takes over the clarity workflow's
+  writer, its cold reader and its script that applies the entries. It lies in
+  `explorations/coordinator/tools/record-landing/`, and its README says how it
+  is started.
+
+  3. The stages: a script gathers the evidence from git, one agent makes the
+  list of what is owed, two writers write through the record's own tool,
+  scripts and a checker and a cold reader check, one round of fixes follows,
+  and a judge applies each change or keeps it out, and gives one line for it.
+
+  4. The design went to the curator with eight numbered choices, each with a
+  default that would be taken. The curator said yes to all eight.
+
+  5. A replay before the first real run. The workflow got climb batch 24's
+  landing from the same commit from which it had been done by hand two days
+  before, and a worker compared the two change by change. The workflow was
+  about as good, and not better. It reached further: it found a stale entry, a
+  fact that a probe had handed over and nobody had filed, and three stale items
+  of the queue. On what both had done it was weaker in four of six entries of
+  FACTS. It also closed a question as answered by the curator that the
+  coordinator had answered. It wrote 2.06M tokens and took 65 minutes, against
+  0.63M and 31. Eight fixes to its briefs and scripts came out of this, among
+  them: where an entry gives something that was measured once, the commit on
+  which it was measured stays in the entry; an answer counts as the curator's
+  only with the curator's words on that question; and a change that makes an
+  entry longer that is already too long is kept out.
+first_try: >-
+  One of the eight defaults said that for the first two landings the workflow
+  stops before `main`, and that the coordinator reads its changes and puts them
+  on `main` by hand. After climb batch 25, on 3 November, the workflow was done
+  with 70 changes, and then stood still. The coordinator, which had been told
+  the day before that light boots may cost it judgement, had let this step wait
+  for a compaction and a full boot. The next workflow, which updates the worker
+  skill, waited behind it. The curator asked how the process had come to need
+  the curator. The coordinator looked for the source of each wait and found
+  three. The README and the design told it to land by hand. The workflow for
+  the worker skill was older, was started by hand, and nobody had joined the
+  two. The wait for a boot stood in no file, the coordinator had added it.
+done: >-
+  The curator turned the check around: the workflow commits to `main` like any
+  other, and the coordinator reads the commits afterwards and asks whether it
+  would have done something differently. The reading ends when the workflow has
+  proved sound. One launch now lands the record, pushes it, and starts the
+  workflow for the worker skill as its child. A workflow can start another one,
+  one level deep.
+
+  Two stages were missing still. The child had brought only one part of the
+  worker skill up to date, `revival-changes.md`, which says how revived
+  Fortress differs from the original. On 5 November the update of the other
+  parts joined, with its cold read and with the page on which the curator sees
+  the changes. On 6 November the public page about the revival joined, after
+  the curator had found it not updated.
+worked: >-
+  Climb batch 26 was the first whose landing ran through without a step of the
+  coordinator's, in the night to 6 November: 24 agents, 2.51M tokens for the
+  record and the worker skill, in little more than an hour. The judge kept 13
+  changes out, and a worker of the coordinator's had to make five entries true
+  afterwards. Three gaps in the tools were mended the next morning. New rows
+  for the gap ledger, for example, were written by the workflow and entered by
+  no step.
+
+  At climb batch 27 the last stage, the public page, did not run. It takes the
+  commit with the gate's result tables as the landing, and the coordinator had
+  named a later one.
+
+  What it saves is the coordinator's context. It costs more tokens than the
+  work by hand.
+open: >-
+  When the coordinator's reading after each landing ends. No measure for a
+  sound workflow was set.
+from:
+  matter: a0bc8862-82f5.1 134755c2-c7b6.6,10
+  wrong: a0bc8862-82f5.4,5,6
+  method: >-
+    134755c2-c7b6.4,9 a0bc8862-82f5.6,8,13 b5ffda7f-860b.1 86c020db-2f31.4
+  first_try: >-
+    866806ac-0f64.1,2 71046aca-fc76.5,6,7 1eb38cac-611f.8,9,12
+    0744a359-e47c.2,3,4
+  done: >-
+    daa588c7-4cd3.2,3,4,5 0744a359-e47c.6,7 75ea3ce7-de5f.1 bd5e6f24-324b.1
+    ddef3a0b-5397.1
+  worked: e2b6a139-7ee4.1 3a933d73-6993.2 a0bc8862-82f5.14
+  open: daa588c7-4cd3.4
+commits: >-
+  575d555945 the eight fixes, a1d0d63c69 it lands and pushes itself, 6edff99a78
+  the worker skill, b88d26f52e the revival page, ef750f2a61 the boot note on
+  climb batch 26, 36ce6e303c the three gaps
+workers: >-
+  abf4cd08cb07f7184 the design, ae5d24bd27474d0ab the building,
+  a2b96baa55d08aadd the comparison, ad5a802ebe9432f63 the landing,
+  aa8cfbd502ac0b6a4 the worker skill
+docs: >-
+  coordinator/process-engineering/record-landing-replay-24.md,
+  coordinator/tools/record-landing/evidence/record-landing-workflow.md,
+  coordinator/tools/record-landing/README.md
+phases: 62, 64, 68
+kind: the record, climb batch, new way of working

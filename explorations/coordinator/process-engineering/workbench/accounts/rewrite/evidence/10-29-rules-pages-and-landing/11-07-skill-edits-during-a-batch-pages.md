@@ -1,0 +1,61 @@
+# 7 November 2026: the changes of the coordinator's skill on the day on which climb batch 27 ran
+
+## The days, read before the accounts
+
+**What brought it up.** At 05:29 UTC the curator gave a rule for what a batch takes: "if they were well defined and not in conflict, why not include all work that moves us forward in a batch? But if there would be a risk to merge, I'd delay it" (`b922d577-e452`). It was about two pieces of the code generator that the plan had left for batch 28. The coordinator took them into batch 27, wrote the rule on the held list "for the skill writer", and told him so (`3c021a8b-fdec`). At 05:53 he gave a second rule: after a light boot, a landing reads FACTS and POSITIONS whole (`510b9d50-bb6d.2`). For this one a skill writer was started at once. It landed within the hour, and was rewritten at his comment. Nobody looked on the held list on that occasion, so the first rule stayed there. At 06:44 he asked whether the skill was "fully updated to the approved wording". The answer was yes (`3aa4143b-4fc9`): true of the two items on the page, and silent on the rule that still waited.
+
+**How he found out.** The batch started at 06:35, and the context was compacted. The picture after the light boot named the batch-scope rule as work still to come (`a0a52f97-9242`). He had thought that it was in (`045d5c53-cef0`, 07:07). The coordinator said that it was not, and that it could not land before the batch had: the skill writer edits in the main tree, and the skill forbade every edit there from the launch to the end of the run (`539f2bff-164c`).
+
+**His answer, 07:17** (`3a5a0b18-c2a2`), had three parts. A skill update that he triggers should also bring, as a proposal, all the skill changes that wait on the held list. The batch-scope rule should be done now, as a quick win. And skills had been edited during a run before: only the gather is sensitive to changes in the main tree, as far as he knows, so if the skill ties our hands more than that, mend it too.
+
+**What the coordinator did.** It read the batch script and found him right: rungs, skeptics and judges work in worktrees of their own, and the gather is the first stage in the main tree (`7e5d71b5-f64e`). The ban came from 20 October, when a boot-note commit during a gather had taken a rung's staged change with it and pushed it before the gate (`222c9d5fe9`, and `sources.md` on `e487cec2d`). It gave one writer all three changes. The scope rule and the main-tree rule were committed at 07:21 (`9cb72aca5b`). The sweep of the held list became a draft for his yes, since it touches a protected section; the coordinator widened it from "curator triggered" to every writer task, and said so.
+
+**Where it went wrong.** The cold read brought 18 flags, one of them high: a writer's task can be in the middle of an edit when the gather starts. All 18 were answered with more text (`8937a5af09`). The main-tree bullet now ended the window at the start of the last rung's worker, had a clause on workers, a scratch file for held points, a clause on held pushes and a duty to list commits at the landing. He read the report at 10:34 and found that it made no sense (`7cf1b19c-ee45`). The coordinator explained the race and offered three options, recommending one more distinction (`bf983fad-814a`). He refused all of it: "mountain of a molehole", "It was never a problem", "Simplify the thing as it was before" (`95ee1f72-2805`). The bullet became four sentences: commit as usual until the gather starts, by named paths, and push at once; from the gather's start to the batch's push, change nothing (`bd7efb95b0`).
+
+**One more slip, on the same rule.** By then the gather had begun (09:35), so the coordinator wanted to wait for the push (`0b9c5fee-c80b`). He said "Fix it now" (10:38:30), and 28 seconds later, "Oh, you're saying the landing of the gate is right now. Then wait" (`0b61aabc-56e0`). The coordinator read the second message only at 10:40:22, after the commit. So the new rule was committed in the closed tree, while a repair of the batch had just begun there. It left the commit alone and unpushed, and the batch's push carried it at 14:00. I found no harm from it.
+
+**How it ended.** He read the two landed items at 23:20, and approved the sweep's words at 23:24, together with a rule on held pushes ("Read all. LGTM", `761870a5-4a17`). The sweep landed at 23:29 (`c612214922`): before each writer task that has a cold read of its own, read the held list and add every point that names the skill writer.
+
+**What came of it.** The simple main-tree rule still stands in the skill, in other words: closed from the gather's start to its push, about 40 minutes. The coordinator stretched it over a whole run again on 8 December ("We aren't in gather phase of climb yet, are we?", `375c2b82-2b59`) and on 24 December (`1145cb83-2e5a`). The sweep's sentences are gone from today's skill. In their place it says that the held list is no store for what can be done now, because most of his corrections once ended there and never reached the text.
+
+**What I would tell a colleague.** A rule of his that is only on the held list is not done, so say so when he asks whether the skill is up to date. Before you say that a rule keeps you from working, look in the script at what it protects. A cold read's flag on a rare race is a thing to weigh, not to write a clause for. And when he sends two messages in half a minute, look for the second before you act in the main tree.
+
+## The two accounts, held against the days
+
+I mean by "the sweep account" `11-07-held-list-sweep.yaml`, and by "the main-tree account" `11-07-main-tree-rule.yaml`. An addition to my own page first: the ban of 20 October was wider than its cause from the start. The slip was a commit during a gather. The remedy, "while a batch runs, I change nothing in the main tree", was the coordinator's own proposal (`d561c919-fb12`).
+
+**What they lack or have wrong, the weightiest first**
+
+1. **The main-tree account does not say why the tree is closed during the gather.** It gives the rule, "From the gather's start until the batch's push, change nothing there", but its reasons are only that the gather needs a clean tree at its start and that new commits do it no harm. The case behind the rule is missing: on 20 October a commit of the boot note, made while the gather ran, took a rung's staged library change with it and was pushed before the gate (`e487cec2d3`). The account tells how a rule was loosened because its danger was never real. Somebody who reads it before the next loosening could take the rest of the rule for the same kind of caution. The rest is the part that has a real case.
+
+2. **The main-tree account leaves out that the new rule was broken by its own commit.** The gather had begun at 09:35. The curator ordered the mending at 10:38:30 and took it back 28 seconds later, "Then wait" (`0b61aabc-56e0`). The coordinator saw that only after the commit of 10:39:49, which therefore lies in the closed tree, between the judge's ruling and the repair. "Worked" names only the three commits of the morning, and "commits" lists `bd7efb95b0` without a word. Somebody who was there remembers these two minutes well. Somebody who was not could learn to look for a second message before acting in that tree. No harm came of it.
+
+3. **The sweep account says that the rule landed "together with two others in one task and one cold read". Only one other landed.** The third change was the sweep itself. It was a draft until the curator's yes at 23:24, and landed at 23:29 (`c612214922`). The account's own "done" says that he approved it in the evening, so it contradicts itself.
+
+4. **The sweep account leaves out the wrong assurance.** Forty minutes after the rule was missed, the curator asked whether the skill was "fully updated to the approved wording", and heard "Yes" (`e6171a28-6e74`, `3aa4143b-4fc9`). That was true of the page's two items and silent on the third rule. It is probably part of why he "took it for landed", which the account states without a cause. The lesson for the next one is plain: when he asks whether a skill is up to date, name what still waits on the list. That moment comes more often than a writer's task.
+
+5. **What stood between the two files is told in neither.** The coordinator first answered that the forgotten rule had to wait for the end of the batch, and the curator overturned both things in one message (`3a5a0b18-c2a2`). In the sweep account the rule lands "within a quarter of an hour", with no sign that a ban had to fall first. In the main-tree account the rule that was held up has no name and no history. So its title, "held up skill changes for hours", misleads. The rule had lain for an hour and a half because it was forgotten. The ban was overturned nine minutes after the coordinator first pleaded it. It would have cost hours, and did not.
+
+6. **The rule on what a batch takes has no account in these two files beyond half a sentence.** The cold read turned his one sentence into six there too (`8937a5af09`), and he read that and let it pass. So the same task shows one case in which the added text was accepted and one in which it was refused. The main-tree account draws its lesson from the second alone.
+
+7. **A smaller mistake:** the coordinator did not offer "three finer ways to divide the time". The first of the three options was to keep the text as it was (`bf983fad-814a`).
+
+Beyond the days, a reader of today should know one more thing. The sweep account's title says that the coordinator "now" reads the list before each task. That sentence was taken out of the skill on 18 December (`ee2e802658`). Today's skill says instead that the held list is no store for what can be done now. The episode's step was thus not the last word, and the title presents it as the rule in force.
+
+**What they have that is not of these days' matter.** Nothing that disturbs.
+
+**What they have better than my page**
+
+- The main-tree account explains why commits before the gather are harmless: the base only has to be an ancestor. I had left that out.
+- Its "open" is the best part of the two: the gap is still there and was left knowingly, and nobody had asked of the flag whether it had ever happened and whether it was worth its words. That is a lesson one can use, and it holds for every cold read.
+- The sweep account names the cause exactly: "the next opportunity" did not say what one is. It also keeps apart what the curator asked for and what the coordinator widened.
+
+## The three things at the end
+
+**Would somebody who was there find the days again?** Mostly. The forgotten rule, the overbuilt bullet and its return to the simple form are all there and in the right order. Missing are the "Yes" of 06:44, the refusal to change the skill before the batch had landed as the hinge between the two stories, and the "Fix it now" and "Then wait". The curator's anger has become "said that this had never been a problem", which is true and much milder than the moment.
+
+**What would somebody with the like work do differently?** They would read the held list before briefing the skill writer. They would commit in the main tree while rungs run, and leave it alone from the gather on. And they would ask of a cold read's flag whether the case has ever happened, before writing a clause for it. They would not learn why the gather's part of the rule must stay, nor to name what still waits when the curator asks whether all is in, nor that a step at the next writer's task was later judged too late.
+
+**Grade: 3**, for each of the two and for both together. The main-tree account is the better one, and items 1 and 2 are what keep it from a 4.
+
+**What in the way they are built brought this about.** One talk of three and a half hours was cut by its results, one rule to a file. What joined the two, the ban as the reason for the delay, then belonged to neither. The fields ask for a fault, a cause and a remedy, and each is filled from the coordinator's explanation at the time. So the origin of the ban, which the coordinator looked up and did not tell the curator, is absent, and so is everything after the remedy was found: the slip at the commit, and what became of the step.

@@ -1,109 +1,141 @@
 episode: >-
-  Review queue cleaned up: 312 open items, most of them landed defaults, read
-  as a backlog to overturn; 65 stayed as questions, and 117 became a page to
-  learn from
+  Review queue cleaned up: of 312 open items 65 stayed as questions, and 117
+  became a page to learn from; two of these were real questions, filed there
+  only because no work waited for them
 when: 2026-10-29 to 2026-11-05
 matter: >-
-  The review queue is the file in which each decision that a batch or the
-  coordinator took by default waits for the curator's word. The default stands
-  until then. Each landed batch adds its list. An item counts as consequential
-  if it touches a decision of the curator's or if the sources do not settle it,
-  and otherwise as routine.
-wrong: >-
-  On 29 October the curator opened the file, scrolled and closed it: a backlog
-  for ten years. It had 290 items then, and 312 with 483K characters on 3
-  November. The first offer to clean it up was that a worker proposes to close
-  or to keep each item and the curator answers by groups. The curator refused,
-  since the fault lay in what the list was for. It read as a full history of
-  what the workers had changed, put as things to review and overturn. That
-  helps nobody who wants to understand the changes, and the curator did want
-  to, seeing little of the code.
-why: >-
-  Each item had been put on the list because some rule asked for it, and items
-  that a later landing or decision had settled stayed on it, 77 by the count of
-  the clean-up. To the complaint that nobody can read through such a list, the
-  coordinator answered with what the list was for: the curator can overturn a
-  default there, and does not have to read each one.
+  The review queue, `review-queue.md`, is the file of what waits for the
+  curator's word. Most items are choices that a climb batch took by default.
+  The code does what the default says until the curator answers, but nobody has
+  decided it, and a contradiction in the specification stays. Items are marked
+  consequential or routine. Consequential are those that touch a decision of
+  the curator's or the model program microGPT, that the record does not settle,
+  or that cannot be undone.
+
+  On 29 October the curator could not follow a question of the coordinator's,
+  and asked where the decisions that wait are kept. The curator opened the
+  file, scrolled and closed it. It held 269 open items. The clean-up was put
+  off.
+course: >-
+  1. By the coordinator's skill every default went onto the queue, and the
+  consequential ones were to be put to the curator later, one at a time. The
+  brief for the work after a landing kept each item open until the curator had
+  spoken on it. So the file grew to 312 open items and 483K characters by 3
+  November. For 230 of them it said itself that no work needs the answer.
+
+  2. Meanwhile the coordinator tried two ways of asking. On 30 October it began
+  to go through the defaults of the night one by one, and the curator stopped
+  it, since other work mattered more. What worked was the test which answers
+  the next batch needs. On 29 October it left three questions, and on 31
+  October four defaults, which the curator confirmed in one line. That day the
+  curator also ruled that bringing the record in line with the tree needs no
+  approval.
+
+  3. On 3 November the coordinator had a list of 63 points put off, the closing
+  docket, and the curator asked why such items come to the curator at all. The
+  coordinator admitted that it had followed its rules to the letter and passed
+  on whatever any rule touched, and that the queue was so long for the same
+  reason. The list, it said, is there so that a default can be overturned, and
+  not so that each one is read. It offered that the curator answers by groups,
+  to close or to keep. The curator corrected the purpose. For somebody who
+  seldom sees the code, a decision is also the chance to learn what the workers
+  change, and a list of things to overturn is the wrong form for that. That
+  questions come before the batch that needs them was to stay.
+
+  4. On 4 November the coordinator proposed to divide the items by what each is
+  for: close what is settled, make a page of what is only to be known, and ask
+  what the work needs. It left the decision on this to the curator, who did not
+  come back to it, and on 5 November said only to take up the queue next. The
+  coordinator then had it sorted that way.
+
+  5. Three workers sorted by one brief, and a fourth judged their verdicts and
+  rewrote the queue. Another writer made the page, "What Was Decided": for each
+  item one to three plain sentences on what was decided and why, and often a
+  short Fortress program. It was to say that nothing on it waits for the
+  curator.
+
+  6. The curator read it the same afternoon, and at once found two items that
+  should not have landed unseen. By the first, a program cannot declare a
+  number type of its own below the library's trait `Number`. The original team
+  had closed `Number` in one of its two libraries and left it open in the
+  other. By the second, a comparison with NaN answers false, and on this two
+  chapters of the specification contradict each other. The coordinator said
+  that the first should have been a question.
+
+  7. In that first moment the curator had said that a comparison with NaN must
+  of course raise the error. The coordinator offered to record this as the
+  decision. The curator refused to give a go before the design was worked out
+  and shown. Two workers wrote reviews with the options and their costs. With
+  these in hand the curator decided both that evening, and on NaN the other
+  way: the answer stays false. `Number` is to be opened.
 method: >-
-  1. The purpose was agreed before anybody sorted: close what is settled, turn
-  into something to read what is only to be known, and ask only what the work
-  needs.
+  The four verdicts of the brief:
 
-  2. Three workers sorted, one the 107 consequential items and two the routine
-  ones, all by one brief with four verdicts:
-
-  - Settled: a later landing, a decision or an entry has overtaken it. The
-  ground, a commit or an entry, is named and has been looked up, not guessed.
+  - Settled: a later landing, a decision or an entry has overtaken the item.
+  The worker has looked it up and names it.
 
   - To learn: it landed by default, PLAN names no work that needs the curator's
-  word on it, and it changed what a program does or how the language reads. The
-  worker writes for it one to three plain sentences on what was decided and
-  why, with a short Fortress example.
+  word on it again, and it changed what a program does or how the language
+  reads. The worker writes the sentences for the page at once.
 
-  - A question: PLAN names the work that needs the answer first, or the item
-  goes against a decision of the curator's.
+  - A question: PLAN names work that needs the answer first, or the item
+  reverses a decision of the curator's.
 
-  - The coordinator's own work: a line to fix, a pointer that leads nowhere, a
-  check to run.
+  - The coordinator's own work: a line to correct, a stale pointer, a check to
+  run.
 
-  Each worker also listed the items that it could not settle, with the reason.
+  The judge looked again at each verdict whose ground was weak, and settled 20
+  more items, most of them since the gap ledger already had a row for the
+  defect.
 
-  3. A fourth worker read the three lists. It looked again at each verdict
-  whose ground the sorter itself had called weak, decided the items that had
-  been left open, and rewrote the queue. It found 20 more items settled, most
-  of them because the gap ledger already had a row for the matter. The
-  questions now stand under the work that needs each answer, in the order of
-  PLAN. Every number stays, so that older references hold.
-
-  4. A writer made the 117 items into a page, from which the curator can learn
-  what had been decided. It goes by 14 themes, and has no item numbers and no
-  names from the inside of the project.
-worked: >-
-  In a day 312 open items became 65, and 483K characters 228K. 77 were settled,
-  117 to learn, and 53 the coordinator's own.
-
-  The curator read the page the same afternoon and took offence at two items in
-  the theme of numbers. By the first, a program may not declare a number type
-  of its own below the library's trait `Number`. The original team had left
-  `Number` open in the compiler's own library and closed it in the
-  interpreter's, and the specification does not close it. By the second, a
-  comparison with NaN answers false, where one chapter of the specification
-  says that it raises an error. The coordinator agreed that both had landed
-  without the curator, and that the first should have been a question. Both
-  defaults went against a sentence of the specification or chose between the
-  team's two libraries, and the brief for the sorting had not asked for that.
-  It asked only whether PLAN waits for the answer, or a decision of the
-  curator's is touched.
-
-  The coordinator then asked for a word on NaN at once. The curator refused to
-  decide without seeing the design worked out. A review of each question was
-  written, and both were decided that evening: a comparison with NaN stays
-  false and the specification is revised, and `Number` is opened in two steps,
-  the first of them in the next batch. So the page that asked for nothing found
-  what the sorting had missed.
+  The two items slipped through the test for "to learn". Both stood in the
+  queue as consequential, with the sources that contradict each other, and with
+  the note that no work needs them. The brief did not ask for the mark
+  "consequential", so the note decided, and 40 of the 107 consequential items
+  went to the page. That no work waits for an answer says when a question has
+  to be put, and not that there is none.
+outcome: >-
+  Of the 312 items 77 were settled, 117 went to the page, 53 to a list of the
+  coordinator's own work, and 65 stayed as questions, in 228K characters. They
+  stand under the work that needs each one, in the order of PLAN. The same
+  evening the coordinator read from this which parts climb batch 26 could take
+  without an answer. Every number stays in the file, with a line on where its
+  item went.
 open: >-
-  Seven questions on the wording of the curator's own entries stayed open, each
-  standing as it reads until answered. The clean-up changed the queue, and no
-  rule on what a batch puts there.
+  Seven questions whether a sentence in POSITIONS is the curator's own were not
+  yet put.
+
+  Nobody was set to go through the other 38 consequential items on the page.
+
+  Nothing was changed in what a landing puts on the queue: each batch goes on
+  adding all its defaults.
 from:
-  matter: 72561045-acdc.9 08f1565f-ff4b.3
-  wrong: 822f1227-f09b.1,3 72359e59-3bfa.18,24 16c88511-1b97.4,6,7
-  why: 72359e59-3bfa.17,19
-  method: 5f08ea3d-9580.3 d90f6d74-72b9.4,5,6
-  worked: >-
-    ab70248d-aa64.1,2 1b8bdba4-d950.1,2 01b7e670-08ab.1,2,4,11,12
-    ff81cc0d-1d1a.1,2 2c52af93-fae9.1,3,4 23608b68-5742.2,4 b35d040b-b395.3,4
-    1e406f31-b8bb.7
-  open: ab70248d-aa64.4,5
+  matter: >-
+    72561045-acdc.9 822f1227-f09b.1,3,5,15 08f1565f-ff4b.3,4 f0171a59-f678.1,2
+  course: >-
+    08f1565f-ff4b.7 a6a00f3d-7a5d.3,8 f4a21c99-393e.2 97a9d8ac-2ab9.1
+    d7bc3ed6-f90a.3,7,8 9ef23508-2e35.5 72359e59-3bfa.17,18,19,24
+    631c480a-fe3a.1,2,3 16c88511-1b97.3,5,6,7,10 5f08ea3d-9580.3
+    94007e53-c02a.1 d90f6d74-72b9.4,5,6 fca18235-7bb9.9 1b8bdba4-d950.1,2,7
+    01b7e670-08ab.1,2,4,11,12 ff81cc0d-1d1a.1,2 2c52af93-fae9.1,3,4
+    2d42fe7e-08ae.3,5,6 23608b68-5742.2,4 b35d040b-b395.3,4
+  method: d90f6d74-72b9.4,5
+  outcome: ab70248d-aa64.1,2 d7aa7591-d2af.3
+  open: ab70248d-aa64.4,5 cc10b352-6baf.7
 commits: >-
-  bd06be5b80 the queue rewritten, and the counts; 258905f576 the two decisions
-  of that evening
+  40826f3553 the queue before the clean-up, with the head that counts the
+  "never", and beside it the skill and the brief for a landing as they stood;
+  bd06be5b80 the clean-up; 258905f576 the two decisions, P-159 and P-160
 workers: >-
-  a590c76757dc0bfcd a6b5cd9eff9b673d1 acd9f5e8830a07717 the three who sorted,
-  a375b98625d36a2f7 the judge, ae0c50efd6a55a537 the page
+  a590c76757dc0bfcd the consequential items, a6b5cd9eff9b673d1 and
+  acd9f5e8830a07717 the routine ones, a375b98625d36a2f7 the judge,
+  ae0c50efd6a55a537 the page, af5cb4a812bbf605e and a7381b9119d9a8480 the two
+  reviews
 docs: >-
-  coordinator/review-queue-learning-2026-11-05.md,
+  coordinator/review-queue.md, coordinator/review-queue-learning-2026-11-05.md,
   coordinator/coordinator-work-2026-11-05.md,
   reviews/number-closure-2026-11-05.md, reviews/nan-comparison-2026-11-05.md
-phases: 62, 65, 68
-kind: questions and decisions of the curator, store that only fills
+phases: 62, 65, 66, 68
+kind: >-
+  questions and decisions of the curator, the record, store that only fills,
+  rule followed by its letter

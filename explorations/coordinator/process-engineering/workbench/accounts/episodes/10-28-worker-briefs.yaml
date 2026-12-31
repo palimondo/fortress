@@ -1,95 +1,134 @@
 episode: >-
-  Worker briefs, how to write one: the coordinator micromanaged its workers
-  with reading lists and steps; a rule limits the brief to what only the
-  coordinator knows, and its first wording forbade too much
+  Worker briefs with reading lists and steps, called micromanaging: a brief
+  tells what only the coordinator knows and leaves the worker what it can find;
+  a first rule missed this, a second forbade too much
 when: 2026-10-28 to 2026-11-02
 matter: >-
-  The coordinator writes each brief itself, and every line that it writes stays
-  in its own context and fills it. A worker loads the skill `fortress-repo` by
-  itself, and that skill sends it to the parts and to the entries of the record
-  that the work touches. So the curator wanted lighter briefs, to save context,
-  and because a worker that is held at each step gets no room for what it does
-  well. That a worker does as good a job with a lighter brief the curator
-  assumed, and said that it was an assumption.
-wrong: >-
-  On 28 October the curator read the briefs of that morning: long, with orders
-  to do this and that, to look here and not there. Lighter briefs were agreed.
-  A day later the coordinator needed an Opus worker to find out what the
-  curator had once said about one question, and to sum it up. Its brief had 625
-  words: the question in one paragraph, then nine files, four steps of reading,
-  six windows of time in the transcripts, and the sections of the answer. The
-  curator called it micromanaging again.
-why: >-
-  What had been agreed stood only in the summary into which a compaction turns
-  the conversation, and on the held list, the file of points that wait for a
-  change of the coordinator's skill. The skill itself still asked for entries
-  "quoted word for word". Of 56 briefs from 26 to 29 October none did that, but
-  17 told the worker to load a part of `fortress-repo`, which it loads without
-  being told.
-done: >-
-  1. A Sonnet worker gathered 29 occasions from 27 to 29 October on which the
-  curator had said something about briefs, each with the brief or message that
-  it was about, in outline. It added the briefs that the curator had praised
-  and those that had passed without a remark. The praised ones had 230 to 400
-  words.
+  The coordinator writes the brief of each worker itself, and every line of it
+  stays in its context and fills it. On 28 October the curator sent it to find
+  out through workers why a rewriting of the record had failed. They added that
+  its briefs had been getting long: do this, do that, look here, don't look
+  there. They were not sure that workers can be led in another way, and asked
+  for a lighter touch.
+course: >-
+  The failed rewriting itself was traced to a brief that morning. The
+  coordinator had written it for a proven workflow, with the sentence "Where
+  they differ, this brief wins", and so had set aside the workflow's own rule
+  to keep the meaning.
 
-  2. From this came the rule. A brief holds what only the coordinator knows:
-  the problem, the question, what the answer is for, and where the sources are.
-  Entries of the record stand in it by number. Only a rule of the curator's
-  that no entry holds yet is quoted whole, with its limit and its example.
-  Which parts of `fortress-repo` to load is left to the worker. If a worker
-  does a part of the coordinator's own work, such as an analysis, the brief
-  names the parts of the coordinator's skill for it, since a worker does not
-  load that skill.
+  The next four briefs were half as long as those of the day before, but still
+  named six to twelve files each. The curator found that the coordinator was
+  choosing the reading for its workers, although it had not read INDEX, FACTS
+  and POSITIONS that day, by the curator's order, and so could not know what
+  there was to choose from.
 
-  3. The first wording went too far: "give no reading list, reading order or
-  steps". It landed in the morning of 2 November with the curator's approval,
-  and in the evening the curator found it an overcorrection. The wording that
-  stayed: "Give the readings that the task needs and no more, and an order or
-  steps only where they matter."
+  Three points came out of this. A brief does not quote the skill
+  `fortress-repo`, since each worker loads it and is led by it to the record. A
+  brief gives no reading list, but names an entry of the record by its number.
+  And if a worker does a part of the coordinator's own work, such as an
+  analysis, the brief names the parts of the coordinator's skill for it, since
+  no worker loads that skill by itself.
+
+  On the evening of 29 October the coordinator needed an Opus worker to find
+  out what the curator had once said on a question. Its brief had 625 words:
+  the question in a paragraph, then an order of reading in four steps, with
+  nine files, six queries to the record and six windows of time in the
+  transcripts. The first of the files already said where the passages were. The
+  curator called this micromanaging. The three points had not been lost: they
+  stood in the summary with which the coordinator's context had begun at
+  midday. Why it fell back was not asked. The worker's account settled the
+  question, so what the long brief cost was the coordinator's thinking and
+  context.
+
+  A scout then gathered 29 occasions on which the curator had spoken about
+  briefs or delegating. The coordinator read from them that the praised briefs
+  had 230 to 400 words, but the curator had praised no single brief. The
+  scout's file also shows that length is not the measure. A brief of 604 words
+  stood behind texts that the curator called a good product. It told the
+  writer, entry by entry, what the curator had said about each text. That a
+  writer has to be told. The brief of 625 words held a way through files, which
+  the worker could have found.
+
+  The first draft of a rule for the coordinator's skill was made from short
+  notes on the held list, the file of points that wait for a change of the
+  skill. It said that a brief is short and lists no files to read. On 1
+  November the curator answered that it missed the point, which was how much of
+  the coordinator's effort went into a brief. They assumed that a worker with
+  its trained habits and the skill would do as well with a few pointers, and
+  with the number of an entry in place of its text.
+
+  The second draft was made from the curator's full words. It struck the
+  skill's old line that asked for entries "quoted word for word", which the
+  first draft had left in place, and began with the reason: a brief holds what
+  only the coordinator knows. But it also forbade every reading list, order of
+  reading and step, and naming any part of `fortress-repo`. The curator
+  approved it, and it landed in the morning of 2 November.
+
+  That evening the curator found the ban an overcorrection. Some tasks need
+  certain readings, or an order. The fault had been to overdo it. The wording
+  was changed the same night.
 test: >-
-  The curator asked whether a worker reads an entry that is only named by its
-  number. Three Opus workers got the same question on the library's native
-  bindings, in briefs of about a hundred words. Each told the worker to load
-  `fortress-repo` and only to read, and gave the question and how long the
-  answer may be. One brief then named three entries by number ("The entries
-  that bear on it: P-58, F-180, F-299"), one named them with the command that
+  The curator also asked whether a worker looks up an entry of which it has
+  only the number. Three Opus workers got the same small question, in short
+  briefs. One named three entries by number, one also gave the command that
   prints them, and one said only that the record holds the answer.
 
-  All three gave the same answer and rested it on the same three entries. The
-  first worker found them with grep, in five calls of its tools. The second
-  used the command, in four. The third searched for words, in six. So the
-  numbers are enough. The command is worth its line only if the entries that an
-  entry links to, or its history, are needed, since it prints them too. It was
-  one run for each brief.
-worked: >-
-  The rule is in the coordinator's skill since the evening of 2 November. On
-  readings, order and steps it has the sentence that step 3 quotes. On the
-  entries it has what the test supports: the brief names them by number, and it
-  names the command only if the task needs the entries linked to one, or its
-  history.
+  All three read these three entries, and their answers agreed. The first found
+  them with grep, the second used the command, and the third searched by words
+  and read the most besides. So a number is enough. The command is worth its
+  line if the task needs what it prints besides, the linked entries and the
+  history. It was one run of each brief.
+outcome: >-
+  At the end of 2 November the coordinator's skill said, in `delegating.md`:
+
+  - A brief holds what only the coordinator knows: the problem, the question,
+  what the answer is for, and where the sources are.
+
+  - "Give the readings that the task needs and no more, and an order or steps
+  only where they matter." Which parts of `fortress-repo` to load is left to
+  the worker.
+
+  - Entries stand in it by number. Only a rule of the curator's that no entry
+  holds yet is quoted whole.
+
+  - Parts of the coordinator's skill are named for a worker that does the
+  coordinator's work.
+
+  The habit was not gone with that. Half of the briefs of 26 October had more
+  than 860 words, and half of those from 28 to 30 October less than 370. Of 14
+  briefs that went out on 2 November after the second wording had landed, eight
+  had more than 600. Some of that only the coordinator could know, such as a
+  decision of that day and the worry behind it. But nine of the 14 also spelled
+  out how to commit, which `fortress-repo` tells every worker.
 open: >-
-  The curator had also wanted to see the rule's wording tested on a
-  coordinator, whether it then writes lighter briefs. That was not run, and the
-  length of the briefs that came after was not measured in these days.
+  The curator had asked whether a habit from the coordinator's training needs
+  so explicit an order against it, and got no answer. They had also wanted the
+  wording tried on a coordinator, to see whether it then writes such briefs.
+  This was not done. That a worker does as well with a lighter brief on a large
+  task stayed an assumption.
 from:
-  matter: 9a2ff971-c2a5.16,17 9686bda3-dd3a.4,5,6 a95523f1-97d8.2
-  wrong: 9a2ff971-c2a5.25 fef6b5f2-8f09.1 a95523f1-97d8.2
-  why: 08f1565f-ff4b.13 a95523f1-97d8.3
-  done: a95523f1-97d8.2 9686bda3-dd3a.6,7 507429ba-9f41.1,3,4 fc6cd424-3072.5
-  test: 5dea76f6-7426.1,2 65e584d9-5896.1 d1fb0b56-1b00.4,5
-  worked: fc6cd424-3072.5
-  open: f26d3031-e021.1 65e584d9-5896.1
+  matter: 9a2ff971-c2a5.8,15,16,17,24
+  course: >-
+    2b786d67-cbda.4 9752535a-b667.2 cc6a0fca-a678.2,3,4,7 7027b983-8ffd.2,3,4,6
+    d93bdd24-1431.4,5,6 953410de-d033.3 b6c2c632-3587.1,2,3 fef6b5f2-8f09.1,2,3
+    668ab7cb-8985.1,3 07866163-bf03.1,2 92014af1-6f9b.1 a95523f1-97d8.1,2,3
+    8c822302-73d7.12 689d4109-6674.8,9 9686bda3-dd3a.1,2,3,4,5,6,7,8
+    0bd608de-0c76.1 507429ba-9f41.1,2,3,4
+  test: 5dea76f6-7426.1,2 65e584d9-5896.1 7f20faff-d9c6.1,2 d1fb0b56-1b00.4,5
+  outcome: fc6cd424-3072.5
+  open: 507429ba-9f41.2 f26d3031-e021.1,3 9686bda3-dd3a.5
 commits: >-
-  e4ea7bcece the 29 occasions, 41213e2d3e the first wording, 5114bfeceb the one
-  that stayed
+  e4ea7bcece the 29 occasions, 6b195aa28f the first draft, 052c96dcd8 the
+  second, 41213e2d3e the second landed, 5114bfeceb the third landed
 workers: >-
-  ab7438f61c8ac5b98 the brief that was too long, a5b270a009752af62 the 29
-  occasions, a4c1739836c46ba24 ab0c80797d79b50e8 a5eba9a8935635ceb the test
+  ab7438f61c8ac5b98 the brief called micromanaged, a2f00f10c940fe7d5 the brief
+  with the curator's comments entry by entry, a5b270a009752af62 the 29
+  occasions, a4beb0743d494d346 back to the full words, a4c1739836c46ba24
+  ab0c80797d79b50e8 a5eba9a8935635ceb the test
 docs: >-
   coordinator/postmortem-2026-10-28/evidence/briefing-practice.md,
   coordinator/process-engineering/skill-rules-regrounded-2026-11-01.md
 phases: 61, 62
 kind: >-
-  workers and briefs, skills and rules of work, brief that misleads, rule from
-  one case
+  workers and briefs, skills and rules of work, rule known and not followed,
+  waste of tokens or time
