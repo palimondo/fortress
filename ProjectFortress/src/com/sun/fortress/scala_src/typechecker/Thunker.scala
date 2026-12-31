@@ -15,6 +15,7 @@ import _root_.java.util.{Set => JavaSet}
 import com.sun.fortress.compiler.index.{Unit=>JUnit,_}
 import com.sun.fortress.exceptions.InterpreterBug.bug
 import com.sun.fortress.nodes._
+import com.sun.fortress.nodes_util.{NodeUtil => NU}
 import com.sun.fortress.scala_src.nodes._
 import com.sun.fortress.scala_src.useful.Options._
 import com.sun.fortress.scala_src.useful.ErrorLog
@@ -151,6 +152,19 @@ object Thunker {
       c = c.extend(names)
       names
     }
+  }
+
+  /**
+   * Primes the members of an object expression that give no type, at the types that the names
+   * around it have for the checker. A member keeps no type of an earlier visit: the checker can
+   * visit one expression more than once, with other types around it.
+   */
+  def primeObjectExpression(checker: STypeChecker, decl: ObjectDecl)
+                           (implicit cycleChecker: CyclicReferenceChecker): Unit = {
+    for (oi <- toOption(checker.traits.typeCons(NU.getName(decl).asInstanceOf[Id])).collect { case oi: ObjectTraitIndex => oi })
+      (toSet(oi.dottedMethods.secondSet) ++ toSet(oi.functionalMethods.secondSet) ++
+       toSet(CollectUtil.asSet(oi.getters.values))).foreach((f: Functional) => f.clearThunk())
+    new Thunker(checker).walk(decl)
   }
 
   /** For each index in the set, construct and insert its thunk. */

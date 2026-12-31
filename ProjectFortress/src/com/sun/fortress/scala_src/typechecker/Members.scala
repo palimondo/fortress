@@ -258,10 +258,6 @@ object Members {
     }
   }
 
-  /** The answer for the object expression with the index oi (IndexBuilder.buildObjectExprIndex), as analyzer reads the types around it. */
-  def ofExpression(oi: ObjectTraitIndex, analyzer: TypeAnalyzer): Members =
-    new Members(STypesUtil.declToTraitType(oi.ast), oi, analyzer)
-
   /* The methods that a type declares, getters and setters among them. TraitIndex holds an
    * exported functional method under its unambiguous name too. */
   private def declared(ti: TraitIndex): List[Functional] =
@@ -348,8 +344,7 @@ object Members {
    * order in which t names them. An intersection has those of all its parts, a type variable
    * those of its bounds, and self its trait's and those that every type has which the trait
    * comprises (basic/traits.tex, "Method Declarations"; P-60). A union has those of the nearest
-   * types above all its arms. An object expression has only its supertypes'
-   * (basic/expressions/object.tex).
+   * types above all its arms.
    */
   def types(t: Type, analyzer: TypeAnalyzer): List[TraitType] = types(t, analyzer, Set())
 
@@ -362,7 +357,6 @@ object Members {
       val named = types(s.getNamed, analyzer, seen)
       if (listed.isEmpty) named
       else lowest(named ++ types(NF.makeMaybeUnionType(toJavaList(listed)), analyzer, seen), analyzer)
-    case SObjectExprType(_, extended) => lowest(extended.flatMap(types(_, analyzer, seen)), analyzer)
     case t: TraitType => List(t)
     case i: IntersectionType => lowest(toListFromImmutable(i.getElements).flatMap(types(_, analyzer, seen)), analyzer)
     case SVarType(_, n, _) if !seen(n.getText) =>

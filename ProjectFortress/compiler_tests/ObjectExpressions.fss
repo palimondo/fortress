@@ -117,7 +117,7 @@ trait Maker[\A extends Any\]
     make[\B extends Any\](b: B, name: String): Two[\A, B\] = object extends Two[\A, B\]
             left(): A = a()
             right(): B = b
-            both(): String = name "!"
+            both(): String = name || "!"
         end
 end
 

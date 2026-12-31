@@ -2303,11 +2303,7 @@ trait Functionals { self: STypeChecker with Common =>
 
       newFn match {
         // Detect FnApp that is really method application with implicit self,
-        // and rewrite it to a MethodInvocation.  We do this *after* typechecking
-        // to work around a certain amount of bogosity in the treatment of self
-        // in object expressions [self refers to the intersection of supertypes,
-        // and therefore doesn't include any locally-defined methods unless they
-        // implement or override superclass methods].
+        // and rewrite it to a MethodInvocation, on the self whose method it is.
         // TODO: is method overloading going to cause this pattern match to fail?
       case SFnRef(exprInfo@
               SExprInfo(span, paren,
@@ -2315,7 +2311,6 @@ trait Functionals { self: STypeChecker with Common =>
                               Some(mi@SMethodInfo(selfType, selfPos))))),
                               staticArgs, _, origName: Id,
                               names, iOverloadings, newOverloadings, overloadingType, overloadingSchema) if selfPos == -1 =>
-        val selfRef = checkExpr(EF.makeVarRef(span, "self"))
         if (opt_overloading.isSome()) {
             val ov = opt_overloading.get.getUnambiguousName()
             val xxx = env.lookup(ov).get.fnIndices
@@ -2331,6 +2326,7 @@ trait Functionals { self: STypeChecker with Common =>
         }
 
         val declaredMethod = env.lookup(opt_overloading.get.getUnambiguousName()).get.fnIndices.head.asInstanceOf[Method]
+        val selfRef = checkExpr(EF.makeVarRef(span, env.selfOf(opt_overloading.get.getUnambiguousName, NF.makeId(span, "self"))))
         
         val res : MethodInvocation =
           SMethodInvocation(info, selfRef, origName, staticArgs, bestArg,

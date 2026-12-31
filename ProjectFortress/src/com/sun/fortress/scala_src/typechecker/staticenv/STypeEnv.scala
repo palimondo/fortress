@@ -27,6 +27,7 @@ import com.sun.fortress.nodes_util.{NodeFactory => NF}
 import com.sun.fortress.nodes_util.{NodeUtil => NU}
 import com.sun.fortress.nodes_util.UIDObject
 import com.sun.fortress.scala_src.nodes._
+import com.sun.fortress.scala_src.typechecker.ObjectExpressions
 import com.sun.fortress.scala_src.useful.Lists._
 import com.sun.fortress.scala_src.useful.Maps._
 import com.sun.fortress.scala_src.useful.Options._
@@ -119,6 +120,20 @@ abstract sealed class STypeEnv extends StaticEnv[Type] {
   /** Get the functional indices for this name, if any. */
   def getFnIndices(x: Name): Option[List[Functional]] =
     lookup(x).map(_.fnIndices)
+
+  /** Same as `lookup`, but for the bindings of the top level. */
+  def lookupLocal(x: Name): Option[TypeBinding] = lookup(x)
+
+  /** Whether the name is that of a local variable, a value parameter, a field
+   *  of the object around or a local function, and not of a method. */
+  def isLocalVariable(x: Name): Boolean =
+    lookupLocal(x).exists(_.fnIndices.forall(_.isInstanceOf[DeclaredFunction]))
+
+  /** The name of the self that a method so named is called on where the call
+   *  names no receiver: self, or, where the method is bound around an object
+   *  expression, the name there of the self around that expression, `inner`
+   *  being the one met on the way out. */
+  def selfOf(method: Name, inner: Id): Id = inner
 }
 
 /** The single empty type environment. */
@@ -137,6 +152,18 @@ class NestedSTypeEnv (protected val parent: STypeEnv,
   /** Internal representation of `bindings` is a map. */
   val bindings: Map[Name, TypeBinding] =
     Map(_bindings.map(b => (b.name, b)).toSeq:_*)
+
+  override def lookupLocal(x: Name): Option[TypeBinding] =
+    bindings.get(stripApi(x)).orElse(parent.lookupLocal(x))
+
+  override def selfOf(method: Name, inner: Id): Id =
+    if (bindings.contains(stripApi(method))) inner
+    else parent.selfOf(method, bindings.keys.collectFirst { case x: Id if ObjectExpressions.isOuterSelf(x) => x }.getOrElse(inner))
+}
+
+/** The type environment of a unit's top level. */
+private class TopSTypeEnv(unit: STypeEnv) extends NestedSTypeEnv(unit, Nil) {
+  override def lookupLocal(x: Name): Option[TypeBinding] = None
 }
 
 /** Companion module for STypeEnv. */
@@ -160,9 +187,9 @@ object STypeEnv extends StaticEnvCompanion[Type] {
    */
   def make(comp: CompilationUnitIndex): STypeEnv = {
     val api = if (comp.isInstanceOf[ApiIndex]) Some(comp.ast.getName) else None
-    EmptySTypeEnv.extendWithFunctions(comp.functions, api)
-                 .extendWithVariables(comp.variables, api)
-                 .extendWithTypeConses(comp.typeConses, api)
+    new TopSTypeEnv(EmptySTypeEnv.extendWithFunctions(comp.functions, api)
+                                 .extendWithVariables(comp.variables, api)
+                                 .extendWithTypeConses(comp.typeConses, api))
   }
 
   /** Create a binding with the given information. */
@@ -401,4 +428,9 @@ class ConcealingSTypeEnv(protected val parent: STypeEnv,
     else
       parent.lookup(x)
   }
+
+  override def lookupLocal(x: Name): Option[TypeBinding] =
+    lookup(x).flatMap(_ => parent.lookupLocal(x))
+
+  override def selfOf(method: Name, inner: Id): Id = parent.selfOf(method, inner)
 }

@@ -160,7 +160,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
       set.toList.sortWith(providedBefore).collect { case d@(f, replacer, _)
           if isDeclaredMethod(f) || ((isGetter(f) || isSetter(f)) && f.getReturnType.isSome) =>
         val (sparams, apart) = ownStaticParamsApart(f)
-        declared(f, sparams, t => replacer.replaceIn(apart(t)), Some(receiverOf(d))) }
+        declared(f, sparams, t => replacer.replaceIn(apart(t)), Some(d._3)) }
 
     /* A declaration as the overloading rules read it in the unit, trait or object being checked:
      * its arrow type, a dotted method's receiver before its parameters in the domain, and the
@@ -268,19 +268,6 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
     private def lowerByReceiver(a: Declared, b: Declared, oracle: OverloadingOracle): Boolean =
       a.byReceiver.isDefined && b.byReceiver.isDefined && oracle.equiv(a.arrow, b.arrow) &&
       oracle.lteq(a.byReceiver.get, b.byReceiver.get) != oracle.lteq(b.byReceiver.get, a.byReceiver.get)
-
-    // the object expression being checked, under the name of its index, which the trait table
-    // does not know (IndexBuilder.buildObjectExprIndex)
-    private var objectExprChecked: Option[TraitType] = None
-
-    // the type that declares d, its receiver; for an object expression's own declaration, the
-    // object expression's type, its methods' self type
-    private def receiverOf(d: (JavaFunctional, StaticTypeReplacer, TraitType)): Type = d match {
-      case (m: JavaMethod, _, owner) if m.selfType.isSome &&
-           objectExprChecked.exists(t => NU.nameString(t.getName) == NU.nameString(owner.getName)) =>
-        m.selfType.unwrap
-      case _ => d._3
-    }
 
     /* A functional's static parameters, each of its own bounded also by its where clause's
      * constraints (OverloadingChecker.boundedStaticParameters, below). */
@@ -472,7 +459,9 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
         val typesInComp = compilation_unit.typeConses
         for ( t <- toSet(typesInComp.keySet) ; if NU.isTraitOrObject(typesInComp.get(t)) ) {
             val traitOrObject = typesInComp.get(t).asInstanceOf[TraitIndex]
-            val traitKindAndName = (traitOrObject match { case _:ObjectTraitIndex => "object "; case _ => "trait " }) + NU.getName(traitOrObject.ast)
+            val traitKindAndName = traitOrObject match {
+              case _: ObjectTraitIndex => ObjectExpressions.kindAndName(NU.getName(traitOrObject.ast))
+              case _ => "trait " + NU.getName(traitOrObject.ast) }
             // Extend the type analyzer with the collected static parameters
             val oldTypeAnalyzer = typeAnalyzer
             // Add static parameters of the enclosing trait or object
@@ -480,29 +469,11 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                                                None)
             staticParamsInScope = toListFromImmutable(traitOrObject.staticParameters)
             checkSetters(traitOrObject)
-            checkFieldAccessors(traitOrObject, Nil)
+            checkFieldAccessors(traitOrObject)
             checkProvider(traitKindAndName, Members.of(t, typeAnalyzer.traits).get)
             typeAnalyzer = oldTypeAnalyzer
             staticParamsInScope = Nil
         }
-
-        // Each object expression of a component provides methods as a named object does, read
-        // at the static parameters of the declarations that enclose it.
-        if ( compilation_unit.isInstanceOf[ComponentIndex] )
-          for ((oe, sparams, wheres) <- objectExpressions(compilation_unit.ast)) {
-            val oldTypeAnalyzer = typeAnalyzer
-            typeAnalyzer = typeAnalyzer.extend(sparams, None)
-            staticParamsInScope = sparams
-            val oi = IndexBuilder.buildObjectExprIndex(oe)
-            checkSetters(oi)
-            checkFieldAccessors(oi, wheres)
-            val members = Members.ofExpression(oi, wheres.foldLeft(typeAnalyzer)((a, w) => a.extend(Nil, Some(w))))
-            objectExprChecked = Some(members.tt)
-            checkProvider("object expression", members)
-            objectExprChecked = None
-            typeAnalyzer = oldTypeAnalyzer
-            staticParamsInScope = Nil
-          }
 
         // what each instance of a type with opr parameters passes, and each opr-parameter
         // method beside the unit's operators (trait-parameters.tex, "Operator Parameters")
@@ -535,12 +506,11 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
      * parameter type of an explicit setter (declarations.tex, "Reach and Scope of
      * Declarations"); an implicit one has the field's type. A setter that its getter's type
      * refuses is reported by checkSetters alone. The types are read as ti's members are
-     * checked, under its where clause and those around it (wheres, the outermost first).
+     * checked, under its where clause.
      */
-    private def checkFieldAccessors(ti: TraitIndex, wheres: List[WhereClause]): Unit = {
+    private def checkFieldAccessors(ti: TraitIndex): Unit = {
             val decl = ti.ast.asInstanceOf[TraitObjectDecl]
-            lazy val analyzer = (wheres ++ memberWhere(decl)).foldLeft(typeAnalyzer)((a, w) =>
-                                  a.extend(Nil, Some(w)))
+            lazy val analyzer = memberWhere(decl).foldLeft(typeAnalyzer)((a, w) => a.extend(Nil, Some(w)))
             val fields: List[Binding] =
               toOption(NU.getParams(decl)).map(toListFromImmutable(_)).getOrElse(Nil) ++
               toListFromImmutable(NU.getDecls(decl)).flatMap {
@@ -616,34 +586,6 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
     private def memberWhere(d: TraitObjectDecl): Option[WhereClause] =
       KindEnv.withExtendsConditions(toOption(NU.getWhereClause(d)),
                                     toListFromImmutable(NU.getExtendsClause(d)))
-
-    /* The object expressions of the unit, each with the static parameters of the trait, object
-     * and function declarations that enclose it, as TypeHierarchyChecker's finders read them,
-     * and with their where clauses, the outermost first. */
-    private def objectExpressions(ast: Node): List[(ObjectExpr, List[StaticParam], List[WhereClause])] = {
-      var found = List[(ObjectExpr, List[StaticParam], List[WhereClause])]()
-      object finder extends ExpressionWalker {
-        var scope = List[StaticParam]()
-        var wheres = List[WhereClause]()
-        private def within(sparams: JavaList[StaticParam], where: Option[WhereClause], node: Any): Any = {
-          val outer = (scope, wheres)
-          scope = scope ++ toListFromImmutable(sparams)
-          wheres = wheres ++ where
-          super.walk(node)
-          scope = outer._1
-          wheres = outer._2
-          node
-        }
-        override def walk(node: Any): Any = node match {
-          case d: TraitObjectDecl => within(NU.getStaticParams(d), memberWhere(d), node)
-          case f: FnDecl => within(NU.getStaticParams(f), toOption(f.getHeader.getWhereClause), node)
-          case o: ObjectExpr => found = (o, scope, wheres) :: found ; super.walk(node)
-          case _ => super.walk(node)
-        }
-      }
-      finder(ast)
-      found.reverse
-    }
 
     /* Each instance of a trait or object with an opr static parameter that the unit makes: an
      * entry of the extends clause of a trait, an object or an object expression, and a reference

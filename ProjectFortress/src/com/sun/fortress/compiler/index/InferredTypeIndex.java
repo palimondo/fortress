@@ -40,6 +40,11 @@ abstract public class InferredTypeIndex { /* comprises {Functional, Variable} */
         _thunk = Option.some(thunk);
     }
 
+    /** Forgets the type, which is to be inferred again. */
+    public void clearThunk() {
+        _thunk = Option.none();
+    }
+
     /**
      * This index might have built up some visitors to apply to the inferred
      * type. Apply all of these in order when accessing the inferred type.
