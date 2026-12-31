@@ -32,6 +32,7 @@ import com.sun.fortress.compiler.Types.OBJECT
 import com.sun.fortress.compiler.index.{Unit => UnitI , _}
 import com.sun.fortress.compiler.typechecker.StaticTypeReplacer
 import com.sun.fortress.exceptions.InterpreterBug.bug
+import com.sun.fortress.exceptions.NoContextError
 import com.sun.fortress.exceptions.TypeError
 import com.sun.fortress.nodes._
 import com.sun.fortress.nodes_util.{ ExprFactory => EF }
@@ -227,13 +228,11 @@ object STypesUtil {
           Some(SMethodInfo(fhst.selfType.get, fhst.selfPosition))
         case _ => None
       }
-      // The where clause's variables are inferred at the call, so that a constraint whose bound
-      // names one is met where some value of it meets every constraint. Where the clause has no
-      // such constraint, they are not read here yet (R-1756). A constraint on a trait's
-      // parameter is asked of the receiver as a bound.
-      val bounding = declWhere.exists(w => toListFromImmutable(w.getConstraints).exists(_.isInstanceOf[WhereExtends]))
+      // A constraint on a trait's parameter is asked of the receiver as a bound.
+      val variables = Signature.variablesAtCall(declWhere).map(_.getName.getText)
       val sparams = signature.staticParams.filter(p =>
-        if (p.isLifted) lifted || !f.isInstanceOf[HasSelfType] else bounding || !signature.isWhereVariable(p)).map(p => signature.asked(p) match {
+        if (p.isLifted) lifted || !f.isInstanceOf[HasSelfType]
+        else !signature.isWhereVariable(p) || variables.contains(p.getName.getText)).map(p => signature.asked(p) match {
           case Nil => p
           case bs => NF.makeStaticParam(p, p.getName.asInstanceOf[Id],
                                         toJavaList(toListFromImmutable(p.getExtendsClause) ++ bs.map(_.asInstanceOf[BaseType])))
@@ -814,6 +813,43 @@ object STypesUtil {
   }
 
   /**
+   * The static arguments that a program writes for a declaration with this
+   * arrow type, and after them those of its where clause's variables, its
+   * last static params, which no program writes: the ones at which the written
+   * args meet the bounds that name the variables. Where there are none, or a
+   * variable is left open, the message that says so.
+   */
+  def withWhereArgs(written: List[StaticArg], arrow: ArrowType, variables: Int)
+                   (implicit analyzer: TypeAnalyzer): Either[String, List[StaticArg]] = {
+    if (variables == 0) return Right(written)
+    val sparams = getStaticParams(renameStaticParamsApart(arrow, written)).filterNot(_.isLifted)
+    val (own, where) = sparams.splitAt(sparams.size - variables)
+    val pairs = own zip written
+    if (written.size != own.size || !staticArgsMatchStaticParams(pairs)) return Right(written)
+    val at = new StaticTypeReplacer(toJavaList(own), toJavaList(written))
+    val asked = pairs.flatMap {
+      case (p, a: TypeArg) => toListFromImmutable(p.getExtendsClause).map(b => (a, at.replaceIn(b)))
+      case _ => Nil
+    }
+    def inferred(asked: List[(TypeArg, Type)]): Option[List[StaticArg]] = {
+      def met(bounds: TupleType, ops: Map[Op, Op]): CFormula =
+        asked.zip(toListFromImmutable(bounds.getElements)).map { case ((a, _), b) => checkSubtype(a.getTypeArg, b) }.
+          foldLeft(True: CFormula)(and(_, _))
+      inferStaticParamsHelper(insertStaticParams(NF.makeTupleType(NF.typeSpan, toJavaList(asked.map(_._2))), where).asInstanceOf[TupleType],
+                              met, toBounds = true).map(_._2)
+    }
+    inferred(asked) match {
+      case Some(args) => where.zip(args).collect { case (p, SIntArg(_, _, _: _InferenceVarInt)) => p } match {
+        case Nil => Right(written ++ args)
+        case open => Left(NoContextError(arrow, open).toString)
+      }
+      case None =>
+        val (arg, bound) = asked.find(a => inferred(List(a)).isEmpty).getOrElse(asked.head)
+        Left(unmetBound(arg, bound))
+    }
+  }
+
+  /**
    * Instantiates the lifted static params of body at liftedSargs and its
    * unlifted ones at unliftedSargs, each list as staticInstantiation applies
    * it, in one substitution: an arg of one list that names a static param of
@@ -1020,6 +1056,10 @@ object STypesUtil {
       case _ => None
     }.nextOption()
   }
+
+  /** What a refusal says of a static arg that does not meet a bound of its param. */
+  def unmetBound(arg: StaticArg, bound: Type): String =
+    "The static argument " + arg + " does not satisfy the corresponding bound " + bound + "."
 
   /**
    * Where sargs, written at a call, take body's unlifted static params by
@@ -2366,14 +2406,15 @@ object STypesUtil {
   }
 
   /* An inherited method instantiated with its declaring trait's static arguments,
-   * each of its own static parameters whose name the arguments mention renamed apart
-   * first, so that the arguments are not captured, as the overloading checker's
-   * ownStaticParamsApart does. */
+   * each of its own static parameters, and of its where clause's variables, whose
+   * name the arguments mention renamed apart first, so that the arguments are not
+   * captured, as the overloading checker's ownStaticParamsApart does. */
   private def instantiateMethodApart(m: Method, as: JList[StaticArg]): Method = {
     val noParams = toJavaList(List[StaticParam]())
     val args = toListFromImmutable(as)
     val mentioned = Signature.mentioned(args)
-    val own = toListFromImmutable(m.staticParameters)
+    val own = toListFromImmutable(m.staticParameters) ++
+      whereClauseRead(m).toList.flatMap(w => toListFromImmutable(w.getBindings)).filter(Signature.isRead).map(Signature.variable)
     val clash = own.filter(p => p.getName.isInstanceOf[Id] && mentioned(p.getName.getText))
     if (clash.isEmpty) return m.instantiateTraitStaticParameters(noParams, as)
     val subst: List[(String, Id)] = Signature.freshNames(own, n => mentioned(n.getText)).collect {
@@ -2392,6 +2433,11 @@ object STypesUtil {
             case _ => updated
           }
         }
+        private def fresh(n: Id): Id = subst.collectFirst { case (o, f) if o == n.getText => f }.getOrElse(n)
+        override def forWhereBinding(that: WhereBinding): Node =
+          super.forWhereBinding(that) match { case SWhereBinding(i, n, supers, k) => SWhereBinding(i, fresh(n), supers, k) }
+        override def forWhereExtends(that: WhereExtends): Node =
+          super.forWhereExtends(that) match { case SWhereExtends(i, n, supers) => SWhereExtends(i, fresh(n), supers) }
       }
     m.instantiateTraitStaticParameters(noParams, replacer)
   }

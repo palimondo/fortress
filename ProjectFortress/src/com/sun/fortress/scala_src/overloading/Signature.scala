@@ -140,6 +140,9 @@ final class Signature private (val staticParams: List[StaticParam],
   /** The declaration's own static parameters. */
   def own: List[StaticParam] = staticParams.filter(p => !p.isLifted && !isWhereVariable(p))
 
+  /** The declaration's own static parameters and the variables of its where clause. */
+  def ownAndVariables: List[StaticParam] = staticParams.filter(!_.isLifted)
+
   /** Whether the static parameter is a variable of the where clause. */
   def isWhereVariable(p: StaticParam): Boolean = !p.isLifted && whereNames(p.getName.getText)
 
@@ -376,6 +379,25 @@ object Signature {
     case _: KindType | _: KindNat | _: KindInt => true
     case _ => false
   }
+
+  /**
+   * The variables of a function's or a method's where clause for which a call has static
+   * arguments, after those of the declaration's own static parameters: they are inferred at the
+   * call, so that a constraint whose bound names one is met where some value of it meets every
+   * constraint. Where the clause has no constraint `T extends U`, they are not read yet (R-1756).
+   */
+  def variablesAtCall(where: Option[WhereClause]): List[StaticParam] = where match {
+    case Some(SWhereClause(_, bs, cs)) if cs.exists(_.isInstanceOf[WhereExtends]) => bs.filter(isRead).map(variable)
+    case _ => Nil
+  }
+
+  /** The same, for Java. */
+  def variablesAtCall(header: FnHeader): JList[StaticParam] =
+    toJavaList(variablesAtCall(toOption(header.getWhereClause)))
+
+  /** Whether the static parameter stands for a variable of the declaration's where clause. */
+  def isVariableOf(f: Functional, p: StaticParam): Boolean =
+    whereClauseOf(f).exists(w => toListFromImmutable(w.getBindings).exists(_.getName.getText == p.getName.getText))
 
   /** The where clause's variable as a static parameter. */
   def variable(b: WhereBinding): StaticParam = variable(b, NU.getSpan(b))

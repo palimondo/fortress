@@ -4184,22 +4184,19 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         List<StaticArg> sargs = x.getStaticArgs();
         IdOrOp n = x.getNames().get(0);
         OverloadSet.TaggedFunctionName f = declared(x);
-        boolean whereArgument = f != null && sargs.size() > new FnNameInfo(f.getF(), f.getA()).statics(Entry.Place.FUNCTION).size();
         if (rewrittenSets.containsKey(n.getText())) {
             overloadedValue(x, sargs, taken);
             return Left.at(null);
         }
         String arrow = NamingCzar.jvmTypeDesc(exprType(x), thisApi(), Flatten.Role.CLASS);
-        if (f != null && !whereArgument) {
+        if (f != null) {
             TraitType receiver = receiverOfTemplate(x, x.getOverloadingType().unwrap(null), sargs);
             Entry entry = calledEntry(f, receiver == null ? sargs : templateStaticArgs(x, receiver, sargs));
             entry.pushClosure(mv);
             if (!entry.isClosureOf(arrow)) return Left.at(null);
         } else {
-            /* A Java function, which has no declaration; a coercion, whose name its type's other
-               coercions have too; or a function whose where clause introduces a variable: the
-               call has an argument for it, and the template no static parameter, so no class
-               that the run makes has the name. */
+            /* A Java function, which has no declaration, or a coercion, whose name its type's other
+               coercions have too. */
             Pair<String, String> named = functionalRefToPackageClassAndMethod(x);
             String decoration = NamingCzar.instantiatedGenericDecoration(sargs, thisApi());
             mv.visitFieldInsn(GETSTATIC, decoration.isEmpty() ? named.first() + "$" + named.second() + Naming.ENVELOPE + "$" + arrow
