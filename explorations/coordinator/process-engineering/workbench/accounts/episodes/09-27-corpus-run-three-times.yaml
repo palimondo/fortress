@@ -1,0 +1,122 @@
+episode: >-
+  Cost of a rung in the climb batches: rungs ran all interpreter tests three
+  times to compare what they print, a practice that found no defect, and each
+  wait of over five minutes emptied the prompt cache, so that the worker paid
+  for its whole context again; without both, batch 7b wrote 1.5M tokens a rung
+  where batch 6.5b had written 8.6M
+when: 2026-09-27 to 2026-09-30
+matter: >-
+  The curator asked on 27 September why one small rung took hours, and on the
+  29th why batch 6.5b, with two rungs, had taken millions of tokens for 280
+  lines of code. Both rungs had run the whole interpreter suite, some 440
+  tests, three times, as rungs had done since batch 4: twice on the unchanged
+  tree and once after their edits, 25 to 75 minutes a run. Then they had
+  compared all that the tests print. The second run on the unchanged tree was
+  there because 18 tests print something else each time.
+wrong: >-
+  - The comparison found no defect that the tests had missed. A reviewer looked
+  for one in the reports of eleven rungs. In batch 4 an edit had changed the
+  output of eleven tests, and all eleven also failed, which the gate sees. The
+  18 tests are the team's own. They use random input or measure time, and pass
+  or fail rightly whatever they print.
+
+  - The waiting was the largest cost. The prompt cache holds an agent's context
+  for five minutes. If one call takes longer, the agent's next call writes the
+  whole context into the cache again, 350K to 650K tokens for a rung worker. Of
+  all the tokens that the agents of the batches had written into the cache, 45
+  percent came right after such a wait, and of those written by rung workers,
+  70 percent.
+
+  - The usual number for a run did not show this. It adds up the size of each
+  agent's context at its last call, however often that context had been
+  written. For batch 6.5b it said 6.2M tokens, and 17.1M had been written.
+why: >-
+  - The team's suite passes or fails, and the team never compared outputs. The
+  comparison was the coordinator's own. On 21 and 24 September the curator had
+  agreed, each time for one certain change, to count once how many tests would
+  then print something else. The worker who planned batch 4 made of this a
+  standing order: every test before and after the edit, a second run on the
+  unchanged tree, and a stop for the curator's word if any output had changed.
+  Each later plan copied the last one. Two reviews of these plans by Fable let
+  it pass, and the curator was never asked.
+
+  - When asked about the runs, the coordinator offered to make them cheaper,
+  once on the 27th and three times on the 29th: the two runs on the unchanged
+  tree could be made once for all rungs of a batch. The curator asked instead
+  what a run before the change is for at all. The tree is green at the start,
+  or it would not have been committed, and a value that matters belongs into
+  the test as a check. Only then did the coordinator say that the comparison
+  was no part of the team's design.
+method: >-
+  How the cost was found. One worker added up from the transcripts of all
+  batches what each call of each agent had written into the cache, and marked
+  the calls that came five minutes or more after the one before. A reviewer
+  then looked up for each marked call what the agent had been waiting for, by
+  the name of the file on which it had waited. So the comparison got its price:
+  27M tokens over all batches, and half of what batch 6.5b had written.
+done: >-
+  - No rung compares output any more. A value that matters is checked inside a
+  test. If a decision needs to know how many tests a change reaches, that is
+  counted once, for this decision. The microGPT program runs once for each
+  batch, in the background after the landing, and no longer in the rungs.
+
+  - A rung runs its own new test before and after the edit, its skeptic runs
+  that test on the old and the new code, and the whole suites are left to the
+  gate.
+
+  - No call outlasts the cache. A long run goes into the background, and
+  `wait_for`, the shell function by which a worker waits for it, returns after
+  270 seconds in place of 480 and is called again until the run is done.
+
+  - An agent reads its own part of the batch's plan and not the whole, which
+  had taken 120K tokens.
+
+  - The comparisons were also struck from the plan of the next batch, 7b, which
+  had copied them from the last plan.
+
+  - On 30 September the curator changed how tokens are counted. Only what is
+  written counts, that is cache writes and new input, since reading from the
+  cache costs next to nothing beside it.
+worked: >-
+  Batch 7b ran by these rules in the night to 30 September. By its review
+  (`reviews/batch-7b-review.md`) it wrote 6.0M tokens for four rungs, all its
+  stages from the rung workers to the landing included. That is 1.5M a rung,
+  where batch 6.5b had written 17.1M for two rungs, 8.6M a rung. Another 1.2M
+  was lost to a restart and to the weekly limit. Rungs differ in size, so this
+  is no exact comparison. No call waited longer than 292 seconds, and no agent
+  lost its cache. One habit lived on: the worker, the skeptics and the repair
+  of one rung ran the whole compiler and library suites five times in all, 8
+  minutes each, and found nothing by it.
+open: >-
+  That no rung compares output stood as a default until the curator had looked
+  at it.
+from:
+  matter: >-
+    e8320ded-4136.1 7a41d61a-7d0f.2 ce9db3a6-be39.10,11 a7847b47-7b31.4
+    66b37fe5-7c52.3 60d212cd-391b.1
+  wrong: >-
+    3cb3b594-b0aa.2,3 acd3f87d-db0a.1 ba075e76-e3dd.1 03740c35-3d8b.2
+    2bcce168-c37a.7
+  why: >-
+    ac8a77bd-7ab1.2,3,4,5 136cac02-aefc.4,5 cfada37c-3d72.6,8 ce9db3a6-be39.13
+    60d212cd-391b.4 60822d0e-07fb.2,4 594245d3-9457.3,4 365a7f70-0a65.4,7,9
+    5682cd2d-708f.5
+  method: ef2e86bf-20de.3 3cb3b594-b0aa.2
+  done: 6aa71558-34c1.1,2 ca793f4f-5f77.1 5fd6f9c1-d032.1
+  worked: 55904ac4-c41e.3,4,6
+  open: 1ff72d2b-d31b.2 ee9701c9-cfef.9
+commits: >-
+  f846c5fd9a the new practice, 3a4aabdd3b 05212ab07f 2063e815cf script and
+  manual, 811053f157 batch 7b
+workers: >-
+  a51d5be2c7cd89297 tokens by stage, a9d01448b78f18223 who brought in the
+  comparison, a350397c7af26655f the review that priced the waits,
+  a5add9947e6abffee the review of batch 7b
+docs: >-
+  coordinator/postmortem-2026-09-29/characterization.md,
+  coordinator/postmortem-2026-09-29/evidence/review-opus.md,
+  coordinator/postmortem-2026-09-29/evidence/synthesis.md,
+  coordinator/postmortem-2026-09-29/evidence/archaeology.md,
+  reviews/batch-7b-review.md
+phases: 29, 33
+kind: cost of a batch, practice that nobody decided, waiting and the cache

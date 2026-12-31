@@ -1,0 +1,122 @@
+episode: >-
+  Post-mortem of 29 September, how the practice of the climb batches was
+  replaced in one evening: measured facts first, two reviews that did not know
+  each other, one text that names every sentence of the batch script to change,
+  a trial of the new script on stubs, and the next batch's plan rewritten too,
+  since planners copy the last one
+when: 2026-09-29 to 2026-09-30
+matter: >-
+  In the evening of 29 September the curator stopped all batches. The last one,
+  6.5b, had written 17M tokens for 280 lines of code and committed 866 files
+  beside them. Two customs lay behind this that nobody had decided: a rung ran
+  the whole interpreter suite three times to compare what the tests print, and
+  it committed its scratch, all the captured output, logs and trial programs of
+  its work. The curator wanted to know what the tokens buy and how it had come
+  to this, and then a better practice. The curator also asked whether new
+  instructions would be enough, since nobody could say how much a new batch
+  copies from the old ones.
+method: >-
+  1. Facts first, by workers whose brief said "Report what is there, measured.
+  Do not recommend." It named two reviews as the readers, and gave all workers
+  the same categories, so that their tables line up. Eight Opus readers took
+  two batches each, and wrote down from git what each batch had changed in
+  Fortress and what it had committed beside that. A ninth counted the tokens by
+  stage, and a tenth held the revival's tests against the team's. Nobody read
+  the scratch files one by one, and nothing was run again. Two Sonnet workers
+  traced in git and in the talk who had brought in which rule, when, for what
+  reason, and what the curator had said to it.
+
+  2. Two reviews of the practice with the same brief, one by Opus and one by
+  Fable, neither allowed to read the other's. The brief had them take each
+  stage of a batch and each kind of file that it commits, and say what it is
+  for, whether it delivers that, what it costs, and what would be lost without
+  it. The curator's own view was to be weighed "as his, not assumed right or
+  wrong". Each review had to end with the options for the curator and with the
+  sentences to change. The two agreed on nearly all, and differed on two
+  points: where the scratch goes, and which reviews inside a batch stay. The
+  curator decided the first against both of them: scratch is committed nowhere.
+
+  3. Fable made one text of the two reviews
+  (`coordinator/postmortem-2026-09-29/evidence/synthesis.md`). It had to hold
+  each point against the curator's decisions. A point that would reverse one
+  was not taken, and waited for the curator. For the rest its recommendation
+  was in force as a default, with a list for the curator to review in the
+  morning. And it had to name each passage of the batch script and its manual
+  that changes, by a few quoted words, with what replaces it, "exact enough to
+  implement without deciding".
+
+  4. An Opus worker built it. Another reviewed the new script by running it
+  through 21 courses of a batch, with stubs in place of the agents, and ran
+  some of the same courses on the old script. This found two faults, which were
+  mended before the launch. The second review inside a batch had been removed,
+  and it had been the only stage that read what the repair of the merged change
+  reports. So a question reserved for the curator that this repair ran into
+  would no longer have held back the push. And a rung that only edits the text
+  of the specification would have been refused for want of a test that can
+  fail.
+
+  5. The plan of the next batch, 7b, was rewritten as well. It still ordered
+  the old customs in the briefs of its rungs, since its planner had copied them
+  from the last plan. The new script alone would not have ended them.
+done: >-
+  Beside the end of the comparison and of the committed scratch, the reviews
+  inside a batch became fewer. A skeptic, who checks one rung, refuses only for
+  the change or its test, and a wrong citation is a correction. The merged
+  change is reviewed once and no second time. Only a fault in the code brings a
+  judge, a repair and a new gate, and missing tests go to the next batch.
+not_taken: >-
+  To drop the review of the merged change inside a batch as well, as the Opus
+  reviewer proposed. The curator had said yes to it on 24 September, so it
+  stayed until the curator could be asked.
+worked: >-
+  From the first reader to the launch of batch 7b it took four hours. By their
+  usage records the 18 workers wrote 6.1M tokens, about as much as batch 7b
+  itself.
+
+  Batch 7b held to the new practice in its first run
+  (`reviews/batch-7b-review.md`): no scratch committed, no output compared,
+  each rung's test seen to fail before a repair, the gate green at once, and
+  1.5M tokens written a rung in place of 8.6M. What the trial on stubs could
+  not show came out in this batch. The new script no longer handed a rung's
+  report to its skeptic, in the belief that the worker's `REPORT.md` lies on
+  the branch, and the platform had refused most workers to write that file. And
+  an instruction to a worker who takes over after a restart, to run all checks
+  again, had whole suites run twice on the same code. Both were mended in the
+  script on 30 September.
+open: >-
+  Four defaults waited for the curator's review: no comparison of output, one
+  review of the merged change and no second one, new tests named after what
+  they check, and what a cleaning of the old files keeps.
+from:
+  matter: >-
+    3dace6c8-399e.27 f4ef557a-349b.1,3,4,7,10 03740c35-3d8b.1,2
+    966c4d7d-94a3.3,4 802a249f-3756.5,6
+  method: >-
+    ef2e86bf-20de.2,3,4,5,9,10 f4ef557a-349b.5,6,7,12 3cb3b594-b0aa.11,12
+    df0ea447-86ad.7,9 06a15ffe-ed97.9,10 c6fbca71-c015.3,4,5 1ff72d2b-d31b.2
+    00493b24-dcd4.2,3,4,5 92887705-bb17.1,2,3
+  done: 3cb3b594-b0aa.9 6aa71558-34c1.1,2,3
+  not_taken: 3cb3b594-b0aa.8 ee9701c9-cfef.10
+  worked: 55904ac4-c41e.2,3,4,6 8896587f-891f.7 7fa00ded-fc97.2
+  open: ee9701c9-cfef.9
+commits: >-
+  f846c5fd9a the one text, 3a4aabdd3b 05212ab07f 2063e815cf script and manual,
+  c005271263 the review of the script, ce3d0be9f7 its faults mended, 811053f157
+  batch 7b, 2a9c75b30b e32af006d7 the two later mendings
+workers: >-
+  a51d5be2c7cd89297 tokens by stage, adaae6c6ef56a2999 the tests against the
+  team's, a9d01448b78f18223 a85a6e49701dd8142 who brought in which rule,
+  a350397c7af26655f the review by Opus, abc5f8bff9c5389c6 the review by Fable,
+  aad3999bc6f869014 made one text of the two, adc7bf61a782e3d40 built it,
+  a0616440c55315f8b reviewed the script, adced1dd52760188c the plan of batch
+  7b, a5add9947e6abffee the review of batch 7b
+docs: >-
+  coordinator/postmortem-2026-09-29/REPORT.md,
+  coordinator/postmortem-2026-09-29/characterization.md,
+  coordinator/postmortem-2026-09-29/evidence/review-opus.md,
+  coordinator/postmortem-2026-09-29/evidence/review-fable.md,
+  coordinator/postmortem-2026-09-29/evidence/synthesis.md,
+  coordinator/postmortem-2026-09-29/evidence/script-review.md,
+  reviews/batch-7b-review.md
+phases: 33
+kind: post-mortem, change of the batch script, practice that nobody decided

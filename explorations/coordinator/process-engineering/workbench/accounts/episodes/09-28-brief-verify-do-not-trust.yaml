@@ -1,0 +1,105 @@
+episode: >-
+  Worker brief with the words "verify, do not trust": a worker with a question
+  of type theory measured again what the record held, for nearly three hours
+  and 6.1M tokens written; since then a brief names what is on record as
+  findings to cite and the one new thing to measure, and a rung takes the last
+  gate's tables as its state before the edit
+when: 2026-09-28
+matter: >-
+  The curator had one decision to make, whether the type checker should accept
+  the clause that closes the trait `AnyIntegral`, and had asked for the usual
+  briefing, the nine steps: what the specification says, what both paths do
+  today, which ways there are, what others do, and the history. A clean Opus
+  worker, one that is not told which way the coordinator prefers, was to
+  prepare it. After more than two hours and some 240 calls the curator found
+  this excessive for a question that the type rules and a few declarations
+  should answer, and asked what in the brief had set it off.
+why: >-
+  The coordinator read its brief again and found four instructions that added
+  up:
+
+  - What the record already held was listed under "verify, do not trust". So
+  the worker checked each finding again instead of citing it. The brief also
+  said that one claim on record had proved wrong, which fed the distrust.
+
+  - What each path does today was to be "measured", with the long tools named:
+  the run that counts the errors still in the way of the switch-over to one
+  library, 14 to 24 minutes each time, the interpreter tests, and both checks
+  of microGPT.
+
+  - Each way that a rung had measured a few hours before was to be "measured
+  again on today's tree".
+
+  - For each way found, the brief asked for all these measurements on both
+  paths. This multiplied the rest.
+
+  The brief had been written from the pattern of earlier ones. There the ways
+  were changes that nobody had measured, and measuring each was the evidence.
+  Here they had been measured, and only one thing was new: a change of the
+  checker that had been put off a week before.
+
+  On the same day a review found the same in the batches. Four rungs had run
+  the stages that count the checker's errors on the unchanged library, though
+  the last gate had done so on the same bytes: 87 minutes of machine time, and
+  every total the same. The reason was a rule, that a rung records its failure
+  before its edit.
+done: >-
+  1. The coordinator steered the running worker by a message, without waiting
+  for a summary of its work. It was to cite the earlier findings, to end each
+  long run that would not finish within some five minutes, to start no new one,
+  to measure only the change of the checker, in its two forms and with the
+  short tools, and then to write the note with the type question first.
+
+  2. A Sonnet worker sorted the first 295 calls from the transcript into kinds.
+  Two thirds of the time, 90 minutes, had gone into waiting for its own long
+  runs, most of which repeated what was on record. The reading, the history,
+  the look at other languages and small pairs of nearly equal programs that
+  test one rule had been cheap. By the coordinator's judgement these, with the
+  short runs on the change of the checker, were all that the question needed.
+
+  3. The curator asked whether the repeated measurements could be of use after
+  all. The worker added a last section to its note
+  (`reviews/anyintegral-comprises-ways.md`), with one line for each: its
+  number, the number on record, and whether they agree.
+
+  4. The protocol got the rule: what the record has measured is handed over "as
+  findings to cite, with their sources, never as claims to verify by running
+  them again". The brief names the one thing that is new to measure and asks
+  only for that. Something is measured again only when the tree has changed
+  under it, and the brief says what changed. A clean worker is kept clean of
+  the coordinator's preferences and not of the measurements.
+
+  5. A rung that has to show the count of errors before its edit takes the
+  tables of the last landed gate. The gate now also commits its list of all
+  error sites, so that this state is complete.
+worked: >-
+  The steered worker finished 14 minutes after the message. All its repeated
+  numbers agreed with the record but one, and that one was explained by two
+  rungs that had landed in between. By its usage record it had written 6.1M
+  tokens into the cache.
+
+  Three more clean workers got such questions later that day. Their briefs had
+  a part "On record, to cite and not re-measure" or the like, allowed small
+  programs only where no record gives an answer, and forbade or bounded the
+  heavy runs. They wrote 0.33M, 0.37M and 0.46M, and took 26 to 40 minutes. The
+  questions differ, so this is no exact comparison.
+open: >-
+  The rule for the rungs stood in the briefs of batch N, which was launched
+  that night. It was not seen yet whether the rungs kept to it.
+from:
+  matter: 038e8b28-60da.2,3,5,6,7
+  why: 2503c678-183f.1,2,3,4 cb6d5a20-42e8.5 62c5f173-fb8e.6 cd24532d-1ede.2
+  done: >-
+    de918828-5c79.1,2,3,4 a35f6b8e-ef89.1,2,3 cb6d5a20-42e8.1,2,3,4
+    6fb36d1f-263d.1,2 d671c904-cf64.1,2 cd24532d-1ede.4 1da5e3f1-346e.2,5,9
+  worked: 56a34427-4b38.1,2,3
+commits: >-
+  75b87fee39 the rule in the protocol, 96c0bbf6ac the gate's list of error
+  sites
+workers: >-
+  a58f58406d1ea6d72 the worker and its brief, ab4c1675be740f8e5 sorted its
+  calls, a7f91bcf3bdd190c4 a33de6d0a62fa0c93 a6ad2787fd9cbb5ed the three later
+  ones, aff4eafbf111a9bc7 the review of the batches
+docs: reviews/anyintegral-comprises-ways.md, reviews/process-review-6b-7-7R.md
+phases: 28
+kind: brief that sends a worker too far, measured again what is on record

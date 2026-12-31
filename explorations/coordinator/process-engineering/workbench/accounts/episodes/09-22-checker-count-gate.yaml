@@ -1,0 +1,114 @@
+episode: >-
+  Checker count as a stage of the gate, a numeric target that stopped climb
+  batch 3: 103 errors where 102 had been declared before the launch; the count
+  rises with real progress, so the stage now only reports it, and the review of
+  the merged change traces each new error to an edit
+when: 2026-09-22 to 2026-09-23
+matter: >-
+  From 22 September the gate of each climb batch also counted the errors that
+  the compiler's type checker finds in the interpreter's library. There were 93
+  at that time, and zero would mean that both paths can use one library. A
+  smaller number than at the last landing was green. A larger one was red,
+  unless it was exactly the total that one of the batch's rungs had declared
+  for its own change. These declared totals stood in the batch's plan and were
+  fixed before the launch.
+wrong: >-
+  Climb batch 3 ended on 23 September after six and a half hours without
+  landing. All tests had passed. The one red line in the gate was the count,
+  103 where 102 was declared. One worker found out why the run had stopped, and
+  another finished the batch by hand. Together they took 0.6M tokens (the size
+  of each one's context at its last call, as tokens were counted then). From
+  the end of the run to the landing 186 minutes passed, 139 of them waiting for
+  the curator's word.
+
+  The run had ended before anybody in it dealt with the red count. The review
+  of the merged change had refused for the second time, over tests and records
+  that were owed, and the script allowed only one repair. The coordinator first
+  named this as the cause. A study a few hours later
+  (`coordinator/climb-batch-3-redesign.md`) showed that more rounds of repair
+  and review would not have landed the batch either, since the red count would
+  still have stopped it.
+why: >-
+  By the review of the stage (`coordinator/checker-gate-review.md`):
+
+  1. The number does not tell progress from harm. When the checker finds errors
+  in an api file of the library, it stops checking that file there. Whoever
+  repairs these errors lets the later checks run on the file for the first
+  time, and they find new ones. The rung in question had repaired the 30
+  defects that it was made for, and the count went up from 93 to 103. Nor can
+  the changes of two rungs be added up. One rung's change, measured alone, left
+  33 errors of the 93, and another's, alone, left 102. By addition the two
+  together would leave 42. Measured together, they had left 23 or 41, depending
+  on where in the checker the first change was made.
+
+  2. The declared 102 had been measured on a copy of the library, an hour
+  before the rung made its own edit. The rung then had to write one clause
+  otherwise, as the specification demands, and this leaves one known error in
+  place.
+
+  3. Nobody compared in time. The rung had committed its own table of the
+  count, with 103 as the total, five and a half hours before the gate ran. And
+  no ruling inside the run could have changed the declared number, since the
+  script read it once, at the launch.
+
+  4. The curator had asked about exactly this. Nine minutes after the go for
+  the batch came the question whether numeric targets in the briefs could halt
+  it. The coordinator answered within half a minute, without opening the
+  script, that they could not. At worst a judge would declare the measured
+  number, and the gate would run once more. In fact no judge could change the
+  declared number, the second gate would have been red as well, and after a
+  second red gate the script ends the run.
+
+  5. The curator had doubted the count when it was first proposed, on 20
+  September, since it does not say how much work is left. The coordinator had
+  promised to bring the stage back as a plan of its own. It came back as half a
+  sentence in a list of things to prepare, and the curator's yes was to the
+  list.
+method: >-
+  The curator remembered having been against the stage, and asked that this
+  memory be doubted too. So one Opus worker got both tasks, and needed nine
+  minutes. First it looked up every sentence of the curator's about the stage,
+  with its time, and set beside them what the coordinator had claimed and what
+  then happened. Then it described what the stage is for, what it stops in
+  fact, and six ways to change it, each with what it costs and what it would
+  let through.
+done: >-
+  The stage now only reports. The gate still counts, commits its table, which
+  has a row for each api file and the total, and prints the change beside the
+  declared number. That number is now a prediction. The work of the red line
+  has gone to the worker who reviews the merged change. Its brief says that
+  every row which is new or has risen "must be explained as the consequence of
+  a named rung edit", with file and line. A row that cannot be explained so
+  goes to a judge and a repair. The skeptic, the agent that checks a single
+  rung, compares the total in the rung's table with the one in its report. Only
+  what is plainly wrong and can be mended within a run is still red: the
+  checker crashes at a new place, the stage ran on an old copy of the checker,
+  or the table has no total.
+not_taken: >-
+  Red only above the sum of what the rungs measured, or above the highest total
+  that one rung measured: both can still stop a batch for a joint effect that
+  nobody caused. No stage at all: then nobody has the number for the merged
+  tree. A count of the declarations that have errors, in place of the errors:
+  it gives a better picture, but it rises in the same way.
+open: >-
+  No batch had run with the changed stage yet. The curator's first objection
+  stood as well: the number does not say how much work lies behind it.
+from:
+  matter: 37e8ab35-ad24.1 a3192848-6697.1,2
+  wrong: 55f9d292-d907.1,4 59b617e1-5add.2,4 ce999514-902a.6,7,8
+  why: >-
+    b3a520fe-0601.1 37e8ab35-ad24.1 8cf60847-1a39.1,2 cbe8cdf4-8cac.4,5
+    447d92ba-0258.5 80e33a92-b410.11,12 9c350319-9b75.2 711f7a61-3c52.2
+  method: f6a0ce6e-7f3f.4,6,8,9,10
+  done: 711f7a61-3c52.3,4 3d7df377-f4a0.5 f3728d9b-c788.1 f14339fc-a9af.1,2
+commits: >-
+  7b93130a97 the stage, a8320da7b its review, a2b4809a52 the change, with the
+  sentence of the reviewer's brief
+workers: >-
+  ae1ba537f9fcd8f76 the review of the stage, aa56d713829d432dc the change of
+  the script, a50efdf3f5a5b5e1b finished batch 3 by hand
+docs: coordinator/checker-gate-review.md, coordinator/climb-batch-3-redesign.md
+phases: 23
+kind: >-
+  gate that stops a good batch, a number made a target, an answer given without
+  a look at the script

@@ -1,0 +1,86 @@
+episode: >-
+  Workflow run killed by a restart, resume or relaunch: FACTS said for nine
+  days that a run is "relaunched, never resumed", a rule made from one case
+  with nothing to resume and never tried; at the first try the results of all
+  finished agents came back
+when: 2026-09-27
+matter: >-
+  The platform restarted the process of the coordinating session at 12:09 UTC.
+  This killed climb batch 6b, whose rung worker, skeptic and judge had already
+  finished and whose repair had just begun. The coordinator launched the batch
+  anew from the start. The curator stopped this: the run had been past the
+  skeptic and the judge, so why was the implementation running again?
+wrong: >-
+  The relaunch would have done some three hours of finished work a second time.
+  It cost seven minutes, since the curator saw it. The coordinator had called
+  the event a restart of the container without checking. The machine had never
+  stopped, the session lived on, and everything on the disk was there.
+why: >-
+  FACTS and the manual of the container both said that a run is relaunched and
+  never resumed. A worker traced the rule through git and the talk
+  (`coordinator/resume-rule-archaeology.md`):
+
+  - On 17 September a container was lost. The note of the next day said what is
+  true: a run can be resumed only from the session that launched it, and that
+  session was gone.
+
+  - On 18 September, at 23:22, a restart of the machine killed a run in a
+  session that lived on. Eight minutes later the coordinator wrote into FACTS
+  that a run is never resumed. In this run no agent had finished, so there was
+  nothing to bring back.
+
+  - Nine minutes after that the curator asked why, since the replay of finished
+  work had seemed to be the use of such scripts. The coordinator now read the
+  journal of the run and answered rightly in the talk: every finished agent
+  comes back, and the rest runs anew. The answer never reached FACTS. The
+  sentence stayed.
+
+  - The next day a batch died because a turn of the coordinator's was
+  interrupted, and the sentence was copied to that kind of death too. All later
+  clean-ups of FACTS carried it on. So did a careful study of what kills a run,
+  on 26 September, which had been asked another question and took the rule as
+  given.
+
+  Nobody had ever tried it. The Workflow tool prints the call for resuming at
+  each launch, and the coordinator had read past it.
+done: >-
+  The relaunch was stopped, and the old run was resumed. For this the Workflow
+  tool is called with the script and the arguments of the launch and with
+  `resumeFromRunId`, the ID of the dead run. What has finished stands in the
+  run's `journal.jsonl`, below the folder of the session's transcripts in
+  `subagents/workflows/`, with one result line for each finished agent. A look
+  at it takes a minute. The tool finds a stored result by the agent's prompt,
+  so an agent whose prompt has changed runs anew. The batch script had been
+  changed since the launch, for the next batch, and so the run was resumed with
+  a copy of the script as it stood at the launch, taken from git.
+
+  FACTS now says when which holds. If the session that launched the run lives
+  on and the journal holds a finished agent, the run is resumed. If the session
+  is gone, or no agent had finished, it is launched anew. The curator asked
+  whether the old rule was gone for good. It still stood in three other places,
+  and these were changed after the batch had landed.
+worked: >-
+  At the first try the worker, the skeptic and the judge came back from the
+  journal in seconds, and only the repair ran again. Lost were the first four
+  minutes of the repair and the seven of the relaunch.
+from:
+  matter: 4a8cc544-6a58.1,2 7a41d61a-7d0f.4,5,7
+  wrong: ce9db3a6-be39.2,7,8,9 9217e3f9-8dd2.3
+  why: >-
+    ce9db3a6-be39.3,4 9217e3f9-8dd2.1,2 2504aebe-a3c0.1 d2ca515a-cf25.1
+    78db2f7b-8466.3 13d22a0f-e910.1,2 c36dde48-4ba2.1,2
+  done: >-
+    114a83f5-6018.1,2 ce9db3a6-be39.5,6 9217e3f9-8dd2.4 6be42ee4-4bbe.3,4
+    ae2d6423-8451.3,5,6
+  worked: ce9db3a6-be39.1,2
+commits: >-
+  e6db75e8e5 the sentence of 18 September, ce846a5cb8 FACTS corrected, with how
+  the run was resumed, 3ae7c4d840 the other places
+workers: aa066dd4794697f7f traced the rule
+docs: >-
+  coordinator/resume-rule-archaeology.md,
+  coordinator/interrupt-archaeology/judgement.md
+phases: 29
+kind: >-
+  rule made from one case, false entry in the record, run stopped by the
+  platform

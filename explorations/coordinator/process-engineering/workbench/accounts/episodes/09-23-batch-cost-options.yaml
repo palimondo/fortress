@@ -1,0 +1,123 @@
+episode: >-
+  Batch cost, where the tokens of climb batch 3 went: a third into four
+  refusals by skeptics, half of that over a phrase and a line number; more
+  rounds of repair were priced and would not have helped, a judge's first
+  ruling moved from Fable to Opus, and eight priced options in one message got
+  no decision
+when: 2026-09-23 to 2026-09-24
+matter: >-
+  Climb batch 3 took 30 agents and 8.2M tokens. That is 1.6M for each of the
+  five rungs that landed, where batch 1 had taken 0.8M for each of its four.
+  Tokens stand here as the project then counted them: the size of each agent's
+  context at its last call, added up over the agents. The curator wanted to
+  know where they went, and whether more rounds of repair would be cheaper than
+  a run that stops without landing. The tokens of the week were running short,
+  also those of Fable, the largest model, on which the coordinator ran.
+wrong: >-
+  By the measurement of the run (`coordinator/climb-batch-3-cost.md`):
+
+  - The rung workers and the first skeptics, for whose work the batch exists,
+  took 42 percent of the tokens. (A skeptic checks one rung and can refuse it.)
+  The rest went to judges, repairs, second skeptics, the merging, the review of
+  the merged change and the gate.
+
+  - Four refusals by skeptics cost 2.7M, a third of the batch, and held the
+  merging back by 80 minutes. Two were worth it: one rung had broken an output
+  that worked, and one had moved an answer away from the specification. Each
+  was found by a probe that the rung had not thought of. The other two, 1.3M
+  together, were over a false phrase in a comment and a citation off by one
+  line. In both the skeptic had already written down the right text. But a
+  refusal always brought a judge, a repair and a second skeptic who reviewed
+  the whole rung again, and for a wrong line number the script left the skeptic
+  no choice but to refuse.
+
+  - The six judges ran on Fable, since a judge took the model of the session:
+  1.1M tokens.
+method: >-
+  1. The first study measured the run by role: tokens, calls, minutes, and what
+  each refusal was about. The curator asked at once whether the worker had been
+  told enough, so that its numbers show what a change of the process would
+  save, for example more rounds of repair. It had not. The study ended with the
+  run, and what the stop had cost after it was missing.
+
+  2. A second worker (`coordinator/climb-batch-3-redesign.md`) priced two
+  courses. One is what was done after the stop, the coordinator's own turns
+  included. The other is what a script with more rounds would have done in its
+  place, at the prices that the same roles had in the same run. The stop had
+  cost 0.6M tokens of workers and 45 minutes of work. One more round of repair,
+  review and gate, with the landing, would have cost 0.85M to 1.05M and 64 to
+  76 minutes. And it would not have landed the batch: the gate was red because
+  the checker had counted one error more than the plan had declared, and no
+  repair could change the declared number. More rounds of skeptics would have
+  changed nothing either, since in four batches no second skeptic had refused.
+
+  3. The same worker listed nine changes in the order of saving against risk,
+  each with its tokens, its minutes, what it could let through, and the lines
+  of the script.
+done: >-
+  The coordinator sent eight of the nine in one message and recommended six.
+  The curator read it all and understood almost nothing, perhaps for the many
+  numbers, and approved none. A part of the first one, that the skeptic
+  compares a rung's error count with its report, was built the same morning
+  together with a repair of the gate. The others lay for a day. On 24 September
+  three of them were taken within half an hour. For the first, the curator said
+  in own words what it would mean, and the coordinator checked this against the
+  second worker's note before building it. For the other two the coordinator
+  told, when asked, where the script waits or writes today, what would change,
+  what that saves and what could go wrong.
+
+  1. The first ruling of a judge on a rung, or on the merged change, runs on
+  Opus. Only a second ruling on the same thing goes to Fable.
+
+  2. When the review of the merged change refuses, its judge begins at once and
+  no longer waits for the gate, which runs beside the review.
+
+  3. The gate writes its output under the ignored `tmp/`, and the last stage
+  copies it into the record. Before, a stopped run left untracked files behind.
+  A hook of the platform then asked the coordinator after each turn to commit
+  them, seven times after batch 3, and each time the coordinator's whole
+  context was read again.
+not_taken: >-
+  To move the text that all agents share into the system prompt, so that it is
+  cached once. The first study had put this on top. The second found that it
+  saves almost nothing: each agent writes that text into the cache once and
+  reads it from there at every later call, wherever it stands. Only a shorter
+  text saves reads.
+worked: >-
+  The three changes had not run by the end of these days, since the next batch
+  waited for the new week of tokens. The second one saves less than was said.
+  Its five to eight minutes had been measured on batches 2 and 3. Since then
+  the review itself had been made to wait for the table of checker errors,
+  which the gate writes last. The coordinator found this while building the
+  change, and said so.
+open: >-
+  The option with the largest saving, some 1.3M tokens in a batch like this
+  one: a skeptic who has written down the right text approves, and names the
+  corrections that are to be made. The coordinator had put it on record as
+  declined. When the record was held against the list of open points, it turned
+  out that nobody had ever explained it to the curator, and the record was
+  corrected. The question was still to be put.
+from:
+  matter: >-
+    fc5f6880-1918.1 b450ce33-95ed.1,2,3 24107031-128e.2 5decadf0-8c49.1
+    f78f7eac-2a3a.5
+  wrong: 24107031-128e.2,3,4,6
+  method: b450ce33-95ed.1,3,4 58d9eae4-8712.1,2 ce999514-902a.7,8,9
+  done: >-
+    ce999514-902a.10,11,12,13,14,15,16,17,19 f6a0ce6e-7f3f.11 2b807337-9609.5,6
+    711f7a61-3c52.4 abf33c81-2a33.3,4 bbdf8502-cc10.3,4,5 b6ab13a5-48ac.1
+    ab85eabc-7b5e.1,2,3 0882c8f4-7b8d.1
+  not_taken: 24107031-128e.5 ce999514-902a.17
+  worked: f86e592e-df51.1,3
+  open: b90e2fca-b5ae.4,5,6 18ddcc33-4542.9
+commits: >-
+  343ad91df0 the judges, 9ed2a2109e the other two, a2b4809a52 the skeptic's
+  comparison, 87ad36c6ea the record corrected
+workers: >-
+  a7037170f1bbece85 the cost of the run, af33a9f33a20fe82f the cost of the stop
+  and the options
+docs: coordinator/climb-batch-3-cost.md, coordinator/climb-batch-3-redesign.md
+phases: 23
+kind: >-
+  cost of a batch, refusals over small things, options that the curator cannot
+  decide on

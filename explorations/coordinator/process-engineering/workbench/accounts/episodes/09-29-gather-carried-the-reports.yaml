@@ -1,0 +1,72 @@
+episode: >-
+  The gather, the agent that merges a batch's rungs, filled its context to 785K
+  tokens and was compacted: 195K were the rungs' reports pasted into its
+  prompt; it now takes them from the run's journal by a script, and neither
+  fewer rungs nor a split of the merging was needed
+when: 2026-09-29 to 2026-09-30
+matter: >-
+  In climb batch N, a batch of four rungs, the curator watched the agent that
+  merges the rungs reach some 700K tokens and fall back to 200K. Was this a
+  compaction, had it done harm, and should a run carry fewer rungs, or the
+  merging be cut up? The curator called this only a suspicion, wanted nothing
+  changed for it alone, and gave the question to the review after the batch.
+  That review was to find out first what had filled the context, since without
+  this nobody would know how to split the work.
+wrong: >-
+  By that review (`reviews/batch-N-review.md`, questions 1 to 3), the
+  compaction itself cost little, three minutes and 70K tokens, and no mistake
+  came from it. But much of the context had not been needed. When it was
+  compacted it stood at 785K:
+
+  - 280K had been there before the agent did anything. The largest part of
+  this, 195K, was the reports of the four rungs, the skeptics' verdicts and the
+  rungs' notes for the record, which the script had pasted into its prompt.
+  Most of these texts also lay as files on the rungs' branches.
+
+  - 504K came from its work. In 88K of this it copied five of the texts out of
+  its own prompt into files, word for word, which took ten minutes.
+
+  - After the compaction it read the coordinator's rules and FACTS, since
+  CLAUDE.md told everybody to do so after a compaction, and it searched the
+  coordinator's transcript for its own task.
+why: >-
+  Each call of an agent reads its whole context again. So a text that stands in
+  the prompt is read at every call, some 300 times here, also when it is needed
+  once. The texts had been put there because the platform refuses to let a
+  worker write a file named `REPORT.md`, so that some reports existed only in
+  the results of the run.
+done: >-
+  The script no longer hands over the texts. It names each missing file and
+  gives one command for it, with a small tool,
+  `coordinator/tools/journal-text.py`. The tool takes the text from the
+  journal, the file in which the Workflow tool keeps each agent's result, and
+  writes it to the file without passing it through the agent's context:
+  `journal-text.py --out FILE FIELD LABEL`, where FIELD is the part of the
+  result, such as `reportText`, and LABEL the agent, such as `rung:T`. One
+  sentence for all agents says what to do after a compaction of their own: read
+  the own brief and the own files again, and not the coordinator's.
+not_taken: >-
+  By the prices of the review: fewer rungs in a run, since each further run
+  brings its own gate, review and landing, 0.8M to 1.8M tokens and up to 100
+  minutes. One merging agent for each rung, which costs 0.2M to 0.7M more and
+  pays only from five rungs on. (Both by the size of each agent's context at
+  its last call, as tokens were counted then.)
+worked: >-
+  The next batch with four rungs, 7b, by the usage records of the two agents:
+  the one of batch N began at 279K tokens, wrote 1.02M into the cache in 75
+  minutes, and was compacted. The one of batch 7b began at 84K, wrote 0.60M in
+  53 minutes, and was not compacted. But from batch 7b on the rungs also
+  committed no captured output any more that had to be brought over, so it is
+  not known how much of the difference is due to the script.
+from:
+  matter: 7faa58d1-5c9c.1 22df2096-335f.1,2,4 f36716cd-8823.1,2
+  wrong: 4951416f-84ac.3,4
+  done: 4951416f-84ac.5,7
+  not_taken: 4951416f-84ac.5
+commits: 3c36c7ba19 the change of the script
+workers: >-
+  a368e1e3b5dc1fb4a the merging of batch N, a8eb388c58d1dabd6 the merging of
+  batch 7b, aa251e29999af30bf the review, ac7b70cb024c34ffe built the change
+docs: reviews/batch-N-review.md
+phases: 31
+kind: context of a worker, prompt that carries what a file holds

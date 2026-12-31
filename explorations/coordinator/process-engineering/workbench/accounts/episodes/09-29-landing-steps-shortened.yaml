@@ -1,0 +1,50 @@
+episode: >-
+  Steps after a landing: the consolidation of FACTS was skipped before the next
+  batch, because the coordinator followed a shorter list in its own boot note
+  and not the rule; the steps now stand in order in the manual of the batch
+  workflow
+when: 2026-09-29
+matter: >-
+  After each landing the coordinator brings FACTS up to date before the next
+  batch starts, since the workers of that batch read it. What the landed change
+  has made false is rewritten, and the old text goes to the history. The
+  curator had asked for this on 27 September, and the README of the coordinator
+  said so.
+wrong: >-
+  Batch N landed at 09:45, and batch 6.5b was launched seven minutes later.
+  FACTS had got new entries for what batch N had established. But the old
+  entries that batch N had made false had not been rewritten. The merging had
+  only put a sentence about the new state at their end, so they still began
+  with the old one, and the title of one said the opposite of what now held.
+  The curator noticed that no message about the consolidation had come, and
+  asked.
+why: >-
+  Before a compaction in the middle of the landing the coordinator had written
+  the next steps into the boot note, in short form, and for FACTS it had named
+  three new facts to add. After the compaction it carried out this list and did
+  not hold it against the README. It had also hurried: the launch came as soon
+  as the plan of the next batch was back. By its own account it was not for
+  want of room in its context.
+done: >-
+  A worker did the consolidation while the batch ran. It rewrote twenty entries
+  in some twenty minutes. The manual of the batch workflow,
+  `coordinator/climb-batch-workflow.md`, now holds the steps after a landing in
+  their order, "each done whole": the report to the curator, the open points
+  into PLAN, the whole consolidation of FACTS, then the next launch, with the
+  review of the landed batch beside it. It also says that a shorter list in a
+  boot note does not replace them.
+worked: >-
+  Not by itself. After the next landing, on the same afternoon, the
+  coordinator's message named the next steps without FACTS. The curator asked
+  for the regular process, and then the coordinator said that the next batch
+  would wait for it.
+from:
+  matter: d5feaa59-3e1a.1,3 28941d07-4071.2
+  wrong: a4fce18a-b262.1 fb2353d6-2bd9.1,4
+  why: 28941d07-4071.3,4
+  done: fb2353d6-2bd9.3 28941d07-4071.1,5 05d01c67-a27e.1
+  worked: 573d59c0-9382.5,6,7 23c47f58-ec87.3 fa36ec63-e6fc.5
+commits: dd263128a8 the steps in the manual, d3350baed5 the consolidation
+workers: a0c1454fee83f9d35 the consolidation
+phases: 31
+kind: standing step skipped, short list in the boot note in place of the rule

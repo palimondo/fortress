@@ -1,0 +1,106 @@
+episode: >-
+  Landing batch N: a green batch lay unlanded for 91 minutes because a second
+  review asked for two missing tests and the script reran the whole gate after
+  a repair that only added tests; since then a rule of the batch is weighed by
+  what it costs against what it protects
+when: 2026-09-29
+matter: >-
+  Climb batch N had four rungs, all approved, and its gate was green at 07:20
+  UTC. At 08:14 the run ended without landing. The batch landed at 09:45, 91
+  minutes later. The rest of the project's queue waited for it.
+wrong: >-
+  Two rules of the script held it up.
+
+  A second refusal ends the batch. The review of the merged change had refused
+  over missing tests and records. The judge could only order a repair, drop a
+  rung or stop, and so ordered a repair of tests and records. The second review
+  refused again, over two expected-failure tests for programs that compile and
+  then crash. By the script this ended the run at 08:14. The coordinator
+  offered the curator to go on with a second ruling by Fable, another repair
+  and a new gate, 1.5M to 2.5M tokens and up to two hours. The curator chose to
+  land at once and to give the two tests to the next run.
+
+  Any repair makes the gate stale. When the run was resumed at 08:46 to land,
+  the script started the whole gate again, since the first repair had added six
+  test files. The curator asked why one added test needs all the others run
+  again, and the coordinator stopped the second gate after six minutes. The
+  batch then landed on its first gate.
+why: >-
+  Both rules had been made for another case, a repair that changes code, or a
+  review that finds a fault in it, and neither asked what kind of finding it
+  had before it. By the review of the batch (`reviews/batch-N-review.md`), the
+  new gate protected one thing only: that the new tests also pass when they run
+  in one JVM with the others, and the next gate tests this anyway. The refusal
+  over the owed tests protected what a line in the next batch's plan protects
+  as well.
+done: >-
+  1. A review that still refuses after its one repair no longer holds a batch
+  whose gate is green. Its findings go to the next batch and onto the curator's
+  list. A gate that is red after its repair still stops a batch.
+
+  2. After a repair the script looks at the changed paths. If they are only
+  tests and records, the first gate stands. The repair runs the tests that it
+  added or changed on the merged tree, and the last stage writes these runs
+  beside the gate's numbers, so that the next gate knows why its counts rise.
+  Every other changed path starts the gate again.
+
+  3. The curator asked for the same weighing of the other rules. The reviewer
+  of batch N was told to look in this run for each rule that was applied where
+  its purpose did not hold, and to give its cost, what it protected, and the
+  smallest change. The review found five more. The largest: beside repair, drop
+  and stop, the judge can now also rule that the batch lands and the findings
+  go to the next one. This would have saved 54 minutes and 1.0M tokens here.
+  The second review now runs beside the last stage and no longer before it,
+  since it can hold nothing any more: 17 minutes and 0.35M. A rung is not asked
+  for the checker count if its edit cannot move it.
+
+  Each change was tried on a copy of the script with stubs in place of the
+  agents. Three of the six cases written for the second change failed on the
+  old script and passed on the new one.
+worked: >-
+  The second rule held at its first use, in batch 6.5b on the same afternoon,
+  and saved one full gate of 42 minutes. But in that batch another step of the
+  same kind cost 42 minutes, 30 of them waiting at a permission prompt: the
+  repair of the review had already mended what the gate was red over, and the
+  script still sent the red gate to a second judge. This was changed in the
+  evening.
+permission_check: >-
+  The curator's go was not enough. To land on the first gate, its output had to
+  be moved back to where the last stage reads it (`mv
+  tmp/gate-batch-N.prev-0653 tmp/gate-batch-N`), and the run resumed with a
+  copy of the script that skips the gate. The automatic permission check of the
+  session refused this, before and after the curator had said to land on that
+  gate, and it also refused a change of the scheduled check-in for this. It
+  gave no reason. The coordinator supposed that the step looks like an exchange
+  of test results, and tried no way round it. It named the two commands that it
+  needed, and the curator switched the session to manual approval for some
+  minutes. Then both went through, each on a prompt.
+open: >-
+  The changes of the third point lay on a branch until batch 6.5b had landed,
+  and no batch had run with them by the end of the day.
+from:
+  matter: 74cb54eb-008f.7,10 936bcba6-24ab.1
+  wrong: >-
+    74cb54eb-008f.5,7,9,11 5b86db56-5aab.5,6,7,8 c6c417ca-8b73.1,2
+    1fbd6c60-e736.1,2 4180b1f5-3f0a.1,2
+  why: 55c66f69-41c3.2,3 4180b1f5-3f0a.1,2 4951416f-84ac.6
+  done: >-
+    1fbd6c60-e736.4,5 55c66f69-41c3.2,3 87248c53-c7ce.2,4 936bcba6-24ab.16
+    4951416f-84ac.6,8,9,10 9df24065-bd99.1
+  worked: 2bcce168-c37a.5,8
+  permission_check: >-
+    aea8f469-8b45.1,5,6 5f29bc3d-bfb8.1 3d0880d3-2aef.1,2,3
+    78c04560-9e56.1,2,4,5,6 886ffa08-dd9f.1 f47f74e5-7b41.1 1b0901e7-7be9.1
+  open: 4951416f-84ac.11
+commits: >-
+  12d5525d50 the first rule, 9caac07dac the second, 3c36c7ba19 the others,
+  3428426bc2 the second judge, 3fb0cd8c18 the landing
+workers: >-
+  aa251e29999af30bf the review of batch N, a3fb454215dedd6cb built the second
+  rule, ac7b70cb024c34ffe built the others, a0be70c2548c9f1da the review of
+  batch 6.5b
+docs: reviews/batch-N-review.md, reviews/batch-6.5b-review.md
+phases: 31
+kind: >-
+  gate that stops a good batch, rule applied where its purpose does not hold,
+  permission check
