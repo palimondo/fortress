@@ -2,7 +2,7 @@
 component UnsignedLongToStringHelperCompiled
 export Executable
 
-n64ToString(a:ZZ64):JavaString = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedLongArith.unsignedLongToString")
+n64ToString(a:ZZ64):String = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedLongArith.unsignedLongToString")
 
 run():() = do
   n0: ZZ64 = 0

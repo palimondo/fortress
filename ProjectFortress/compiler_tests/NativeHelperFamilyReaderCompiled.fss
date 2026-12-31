@@ -1,13 +1,19 @@
 (* On the compiled path, the fileOps helpers of the reader side, the standard input's among them, compile and run when bound over the JavaBufferedReader that the compile reads: 0 with eof set at the end, readk, and consume. *)
 component NativeHelperFamilyReaderCompiled
+import FlatString.FlatString
 export Executable
 
-rOpen(name:JavaString):JavaBufferedReader = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbrOpen")
+flat(s: String): FlatString = typecase s.asFlatString of
+    f: FlatString => f
+    f: String => fail("no flat string")
+  end
+
+rOpen(name:FlatString):JavaBufferedReader = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbrOpen")
 rStdIn():JavaBufferedReader = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbrStdIn")
-rAsString(r:JavaBufferedReader):JavaString = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbrAsString")
+rAsString(r:JavaBufferedReader):String = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbrAsString")
 rRead(r:JavaBufferedReader):ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbrRead")
-rReadLine(r:JavaBufferedReader):JavaString = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbrReadLine")
-rReadk(r:JavaBufferedReader, k:ZZ32):JavaString = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbrReadk")
+rReadLine(r:JavaBufferedReader):String = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbrReadLine")
+rReadk(r:JavaBufferedReader, k:ZZ32):String = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbrReadk")
 rEof(r:JavaBufferedReader):Boolean = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbrEof")
 rReady(r:JavaBufferedReader):Boolean = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbrReady")
 rClose(r:JavaBufferedReader):() = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbrClose")
@@ -16,10 +22,10 @@ rConsume(r:JavaBufferedReader):() = builtinPrimitive("com.sun.fortress.nativeHel
 
 run():() = do
   name = "NativeHelperFamilyReaderCompiled.out"
-  w = makeJavaBufferedWriter(name)
+  w = makeJavaBufferedWriter(flat(name))
   w.write("alpha\nbeta\nxy")
   w.close()
-  r = rOpen(name.asJavaString)
+  r = rOpen(flat(name))
   assert(rAsString(r) = "[buffered reader [Buffered reader NativeHelperFamilyReaderCompiled.out]]", "jbrAsString names the file")
   assert(NOT rEof(r), "eof at the start")
   assert(rReady(r), "ready at the start")
@@ -34,7 +40,7 @@ run():() = do
   assert(rReadLine(r) = "", "jbrReadLine at the end")
   assert(rReadk(r, 4) = "", "jbrReadk at the end")
   rClose(r)
-  c = rOpen(name.asJavaString)
+  c = rOpen(flat(name))
   rWhenUnconsumed(c)
   rConsume(c)
   assert(rReadLine(c) = "alpha", "jbrReadLine after consume")

@@ -3,7 +3,7 @@ component NativeHelperProgramArgsCompiled
 export Executable
 
 argCount():ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.programArgs.count")
-argAt(i:ZZ32):JavaString = builtinPrimitive("com.sun.fortress.nativeHelpers.programArgs.at")
+argAt(i:ZZ32):String = builtinPrimitive("com.sun.fortress.nativeHelpers.programArgs.at")
 
 run():() = do
   n = argCount()

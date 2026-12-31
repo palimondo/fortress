@@ -99,7 +99,7 @@ trait Holder[\T extends Object\]
           for i <- 0#count() do
               if same(item(i), e) then exit found with Just[\ZZ32\](i) end
           end
-          NothingObject[\ZZ32\]
+          Nothing[\ZZ32\]
       end found
 end
 

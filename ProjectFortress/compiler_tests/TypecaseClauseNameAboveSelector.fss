@@ -76,7 +76,7 @@ tried[\T\](a: T, b: T): T =
 truth[\T\](a: T): String =
   typecase a of
     b: Boolean => if b then "true" else "false" end
-    c: Character => "" || c
+    c: Char => "" || c
     else => "else"
   end
 

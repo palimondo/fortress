@@ -1,0 +1,13 @@
+(* An imported api exports a variable under a name that the library declares too, its function shared: two declarations of one name in one namespace, which is a static error (declarations.tex, section "Reach and Scope of Declarations"); instead a use of the name finds none. *)
+component XXXExportVarRungX
+import XXXExportVarRungXApi.{...}
+export Executable
+
+run(): () = do
+    assert(shared, 7, "a variable exported through an api reads its initial value")
+    shared := 23
+    assert(shared, 23, "it is assignable through the api")
+    println("PASS")
+  end
+
+end

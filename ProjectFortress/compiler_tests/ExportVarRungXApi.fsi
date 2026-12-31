@@ -2,7 +2,7 @@
 
 api ExportVarRungXApi
 
-var shared: ZZ32
+var held: ZZ32
 fixed: ZZ32
 
 end

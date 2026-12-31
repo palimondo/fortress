@@ -9,7 +9,7 @@
 
  ******************************************************************************)
 
-import CompilerSystem.args
+import System.args
 export { Executable }
 
 (* What on earth is this supposed to be testing? *)

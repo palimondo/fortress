@@ -12,7 +12,6 @@
 (* Test apparent failure of the singleton object mechanism.
  *)
 component MaybeTest16
-import CompilerAlgebra.{ ... }
 export Executable
 
 object Baz
@@ -24,6 +23,7 @@ object Quux
 end
 
 value object TestNothingObject[\T\] extends Equality[\TestNothingObject[\T\]\]
+  opr =(self, other: TestNothingObject[\T\]): Boolean = self SEQV other
 end
 
 run(): () = do

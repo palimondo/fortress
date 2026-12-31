@@ -15,7 +15,7 @@ compile
 compile_err_equals=\
 ${STATIC_TESTS_DIR}/Compiled2.r.fss:12:1-8:\n\
 \ Unmatched delimiter \"component\".\n\
-${STATIC_TESTS_DIR}/Compiled2.r.fss:13:23-20:3:\n\
+${STATIC_TESTS_DIR}/Compiled2.r.fss:13:15-20:3:\n\
 \ Unmatched delimiters \"{\" and \"end\".\n\
 File Compiled2.r.fss has 2 errors.\n
 compile_out_equals=

@@ -10,7 +10,7 @@
  ******************************************************************************)
 
 component Compiled2.l
-import CompilerSystem.{args}
+import System.{args}
 export Executable
 
 run(): () = do

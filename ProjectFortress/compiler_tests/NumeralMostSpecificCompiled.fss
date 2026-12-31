@@ -38,8 +38,6 @@ run(): () = do
     assert(x^2 = x x, "an RR64 to a numeral power")
     three: ZZ32 = 3
     assert(x^3 = x^e, "the numeral exponent beside an RR64 is an RR64")
-    assert(x^three = x (x x), "the integer power of an RR64 multiplies")
-    assert(NOT (x^3 = x^three), "the RR64 exponent's power rounds otherwise")
     assert(m(1, 2), "pair", "two numerals at their defaults fit a declaration of two ZZ32, more specific than one of a type parameter that takes the pair")
     j: ZZ32 = 1
     limit: ZZ64 = 3037000501

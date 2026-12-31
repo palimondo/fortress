@@ -12,8 +12,8 @@ value object Word[\nat b\](bits: ZZ32) where { b <= 4 }
 end
 
 run(): () = do
-  big: Word[\3\] = 256
-  println(big.bits)
+  large: Word[\3\] = 256
+  println(large.bits)
 end
 
 end

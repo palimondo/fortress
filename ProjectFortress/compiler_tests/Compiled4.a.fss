@@ -10,7 +10,7 @@
  ******************************************************************************)
 
 component Compiled4.a
-import CompilerSystem.args
+import System.args
 export { Executable }
 
 opr (n:ZZ32)! : ZZ32 = if n <= 1 then 1 else n (n - 1)! end

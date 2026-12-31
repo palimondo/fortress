@@ -10,9 +10,9 @@ var flag: ZZ32 = 0
 var bad: ZZ32 = 0
 
 pause(nanos: RR64): () = do
-  t0: RR64 = nanoTime()
+  t0: ZZ64 = nanoTime()
   var spins: ZZ32 := 0
-  while nanoTime() - t0 < nanos do
+  while (nanoTime() - t0).asRR64 < nanos do
     spins := spins + 1
   end
 end

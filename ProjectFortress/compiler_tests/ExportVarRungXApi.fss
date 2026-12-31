@@ -3,7 +3,7 @@
 component ExportVarRungXApi
 export ExportVarRungXApi
 
-var shared: ZZ32 = 7
+var held: ZZ32 = 7
 fixed: ZZ32 = 11
 
 end

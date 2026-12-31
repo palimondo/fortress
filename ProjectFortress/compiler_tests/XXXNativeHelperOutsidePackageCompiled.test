@@ -1,3 +1,4 @@
 tests=XXXNativeHelperOutsidePackageCompiled
-compile
-compile_err_contains=Variable builtinPrimitive is not defined.
+run
+run_out_contains=REACHED
+run_err_contains=Implementation should not invoke builtinPrimitive java.lang.Math.abs

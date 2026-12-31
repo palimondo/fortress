@@ -3,7 +3,7 @@ export Executable
 
 (*) Both cases are chosen at run time, so a body that returned a constant or
 (*) returned its own argument would not pass.
-pick(b: Boolean): Maybe[\ZZ32\] = if b then Just[\ZZ32\](7) else NothingObject[\ZZ32\] end
+pick(b: Boolean): Maybe[\ZZ32\] = if b then Just[\ZZ32\](7) else Nothing[\ZZ32\] end
 
 run():() = do
     full = pick(true)
@@ -12,7 +12,7 @@ run():() = do
     (*) The empty case written as the unparameterised singleton and coerced
     (*) into Maybe, which is how Specification/basic/exceptions.tex, section "Information of Exceptions" says
     (*) the Working Draft spelled the default of a Maybe field.
-    coerced: Maybe[\ZZ32\] = Nothing
+    coerced: Maybe[\ZZ32\] = Nothing[\ZZ32\]
 
     assert(full.holds, "Just(7).holds")
     deny(empty.holds, "NothingObject[ZZ32].holds")
@@ -52,9 +52,9 @@ run():() = do
 
     (*) A Maybe is a generator: the empty case yields nothing, the full case
     (*) yields its one element.
-    for x <- empty do fail("NothingObject[ZZ32] generated an element") end
+    for x <- empty do fail[\()\]("NothingObject[ZZ32] generated an element") end
     for x <- full do assert(x, 7, "for over Just(7)") end
-    for x <- coerced do fail("coerced Nothing generated an element") end
+    for x <- coerced do fail[\()\]("coerced Nothing generated an element") end
 
     assert(full.reduce(fn (a:ZZ32, b:ZZ32):ZZ32 => a + b, 0), 7, "reduce over Just(7)")
     assert(empty.reduce(fn (a:ZZ32, b:ZZ32):ZZ32 => a + b, 0), 0, "reduce over NothingObject")

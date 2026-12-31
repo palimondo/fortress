@@ -9,7 +9,7 @@
 
  ******************************************************************************)
 
-import CompilerBuiltin.{...} except Boolean
+import FortressBuiltin.{...} except Boolean
 export Executable
 
 trait Boolean

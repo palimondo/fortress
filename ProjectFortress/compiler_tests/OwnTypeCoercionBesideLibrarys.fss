@@ -1,6 +1,6 @@
 (* A program's own type that has the name of a library's type, with that type left out of the import, declares its own coercions, also from types that the library's type converts from: a type that an except clause leaves out leaves out its coercions (conversions-coercions.tex, section "Coercion Declarations"; components/source-code.tex, section "Import Statements"). *)
 component OwnTypeCoercionBesideLibrarys
-import CompilerBuiltin.{...} except { ZZ64 }
+import FortressLibrary.{...} except { ZZ64 }
 export Executable
 
 object ZZ64(n: ZZ32)

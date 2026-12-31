@@ -4,6 +4,9 @@ export Executable
 
 absOf(n:ZZ32):ZZ32 = builtinPrimitive("java.lang.Math.abs")
 
-run():() = println(absOf(-3))
+run():() = do
+    println("REACHED")
+    println(absOf(-3))
+  end
 
 end

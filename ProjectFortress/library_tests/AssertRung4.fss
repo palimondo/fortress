@@ -41,7 +41,7 @@ twice(s: String): String = s || s
 run(): () = do
     four: ZZ32 = bump(3)
     abab: String = twice("ab")
-    second: Character = abab[1]
+    second: Char = abab[1]
 
     (*) assert(ZZ32, ZZ32), with the literal coerced on either side
     assert(four, 4)

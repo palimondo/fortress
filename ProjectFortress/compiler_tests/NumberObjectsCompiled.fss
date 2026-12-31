@@ -87,7 +87,7 @@ run(): () = do
   assert((r r + 0.25) = 2.5, "RR64 juxtaposition and +")
   assert(r < 2.0, "RR64 <")
   assert(NOT r.isNaN, "RR64 isNaN")
-  assert((k.asRR64() + r) = 4.5, "ZZ32 asRR64")
+  assert((k.asRR64 + r) = 4.5, "ZZ32 asRR64")
   assert(arm(r), "RR64", "typecase arm at RR64")
   assert(kind(r), "RR64", "overloaded call at RR64")
   assert(unbox(Box[\RR64\](r)) = r, "Box of RR64")

@@ -1,0 +1,5 @@
+# The prelude's << and >>, which the one library does not declare (review-queue item 663).
+tests=ShiftTest ShiftTest2
+link
+run
+run_out_WIcontains=PASS

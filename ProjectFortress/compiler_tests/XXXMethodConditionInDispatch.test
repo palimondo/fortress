@@ -2,4 +2,4 @@
 tests=XXXMethodConditionInDispatch
 run
 run_out_contains=REACHED
-run_err_contains=shape =/= any
+run_err_WImatches=(?s).*shape =/= \\S*any.*

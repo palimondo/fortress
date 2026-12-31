@@ -1,4 +1,4 @@
 tests=XXXPairAtAnyTwoParameters
 run
 run_out_contains=REACHED
-run_err_contains=one value =/= two values
+run_err_WImatches=(?s).*one value =/= \\S*two values.*

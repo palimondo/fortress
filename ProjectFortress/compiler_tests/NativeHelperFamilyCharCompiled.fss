@@ -2,8 +2,8 @@
 component NativeHelperFamilyCharCompiled
 export Executable
 
-cToString(x:ZZ32):JavaString = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleChar.charToString")
-cToExprString(x:ZZ32):JavaString = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleChar.charToExprString")
+cToString(x:ZZ32):String = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleChar.charToString")
+cToExprString(x:ZZ32):String = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleChar.charToExprString")
 cEq(x:ZZ32, y:ZZ32):Boolean = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleChar.charEQ")
 cLt(x:ZZ32, y:ZZ32):Boolean = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleChar.charLT")
 cSimEq(x:ZZ32, y:ZZ32):Boolean = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleChar.charSimEq")

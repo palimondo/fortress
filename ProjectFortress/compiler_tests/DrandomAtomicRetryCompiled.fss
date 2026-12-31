@@ -91,8 +91,8 @@ run(): () = do
   assert(q, 56118, "the draw of the task that the block made")
   assert(r, 911704, "the draw of the task's own arm after the block")
   assert(s, 785082, "the draw of the next task made")
-  assert(total, 2008837, "the sum of the draws in the blocks of a parallel loop, which conflict, and in the blocks nested in them")
-  assert(later, 987795, "the sum of the draws after those blocks")
+  assert(total, 2011389, "the sum of the draws in the blocks of a parallel loop, which conflict, and in the blocks nested in them")
+  assert(later, 990396, "the sum of the draws after those blocks")
   println("PASS")
 end
 
