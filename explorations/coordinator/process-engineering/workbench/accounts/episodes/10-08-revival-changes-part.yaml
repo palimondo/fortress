@@ -1,0 +1,140 @@
+episode: >-
+  Revival changes in the worker skill, `revival-changes.md`: the section
+  "Fortress as a language" gave choices of the revival, such as flat number
+  types, as if they were the language, and so corrected a model where it
+  remembered the original team's Fortress rightly; the changes were traced
+  commit by commit and got a part of their own, each as contradiction,
+  resolution and reason
+when: 2026-10-08
+matter: >-
+  The worker skill is to correct what a model wrongly expects of Fortress from
+  its training. To find out what that is, at the curator's idea, a fresh Opus
+  session outside the repository and without tools was asked what it knows of
+  the language, each statement with its confidence. This was called the quiz.
+  An Opus reader then graded the statements against the record and drafted a
+  text. From this came "Fortress as a language", a section of eleven points in
+  `SKILL.md`, the file that every worker loads.
+wrong: >-
+  The section gave what holds in the revival's tree as the language itself. The
+  number types, it said, are siblings, and none is a subtype of another, unlike
+  in Haskell or Java. But the original team's library for the interpreter had
+  nested them, `ZZ32` below `ZZ64` below `ZZ`. The revival had made them flat,
+  as the team's library for the compiler already had them. It was the same with
+  other points. An integer overflow is an error under the interpreter only
+  since the revival; the team's interpreter had wrapped around. And a type
+  parameter that has no bound written is bounded by `Any` in the revival, and
+  by `Object` in the team's specification.
+
+  The grading had also called two statements wrong that stand in the team's own
+  specification: algebraic traits over an operator, such as `Monoid[\T, ⊕\]`,
+  and the command `fortress run Foo.fss`. So a worker could not tell a rule of
+  the language from a decision that can be changed, and was told nothing of why
+  an old source, or its own memory, says otherwise.
+why: >-
+  The difference had been known, and was lost on the way into the text. For the
+  grading, the reader's brief had asked for it: "A quiz claim can be right
+  about the 2012 language and wrong about this tree. Say which." For the draft
+  of the section, the same brief asked only that each point name "the
+  assumption from another language that it corrects". The reader did both as it
+  was told. Its note puts the revival's deliberate changes first among the
+  things that a model gets wrong. The draft, a few lines below, sets the points
+  against Java, Scala, Haskell and Julia, and calls none of them a change of
+  the revival. It went into `SKILL.md` nearly as it stood.
+
+  The curator suspected it the same morning, from memory: the flat number types
+  had been a decision of the revival, so a part of the model's supposed errors
+  might come from the revival's own changes to the library.
+
+  Beneath this lies that the team had not left one Fortress. Its specification,
+  its interpreter with one library and its compiler with another contradict
+  each other in places. In the curator's view a model has learned the
+  specification, which was never the whole truth of the tree.
+method: >-
+  1. A Sonnet worker went through all 122 commits that had changed the team's
+  files since the team's last commit. It wrote down 70 changes in eight areas:
+  what the team left, what stands there now, the commits, the decision behind
+  it, and whether somebody who writes Fortress would notice.
+
+  2. The same worker then judged the eleven points, and those statements of the
+  quiz that had been graded wrong or outdated: is this the team's Fortress, the
+  revival's, or both? Where it said that something is the team's, it named a
+  file and a line of the team's last commit or of the unrevised specification,
+  which it had read itself. It did not rely on the earlier grade. Five of the
+  eleven points were the team's, one was the team's with a small change, and
+  five mixed both.
+
+  3. An Opus writer wrote this up in plain words, as the sixth section of
+  `revival-story.md`, a page on which the curator could comment. As the
+  coordinator's brief had asked, this section had the title "The team's
+  Fortress or ours" and sorted the points so. To the curator this read as if
+  somebody who knew nothing had changed things at will. For the numbers the
+  coordinator also found it wrong, since the team's compiler library had been
+  flat already. The form that held takes no side. It gives first the
+  contradiction that the original sources left, then how the revival resolved
+  it, then why. The why has to be a full sentence. The coordinator had first
+  written lines such as "Reason: specification", which the curator could not
+  understand.
+
+  4. Before the changes stands the principle: the revival changes the language
+  only where two of the original sources contradict each other or where a
+  program fails, and then it follows the latest of the team's sources whose
+  rule works.
+not_taken: >-
+  A mark at each point of the section in `SKILL.md`, saying in one clause
+  whether it is the original or a change, with the full list in a part of the
+  skill. The coordinator had proposed this. The curator found it too much for
+  text that every worker reads, and wanted no text in `SKILL.md` that has to be
+  written anew after each batch.
+done: >-
+  From this section of the page an Opus writer made
+  `references/revival-changes.md`, a part of the skill that a worker loads only
+  when needed. The first version, that evening, had 15 of the 70 changes in
+  8.1K characters: those that qualify a point of the section and have a
+  contradiction or a failing program behind them. Each stands under the point
+  that it qualifies.
+
+  By its line in the `SKILL.md` of that evening, a worker loads it when a
+  source of the team, an old note or its own training disagrees with the skill.
+  If the disagreement is explained there, the worker follows the skill, since
+  that describes the tree. If not, it does what `SKILL.md` says under "When to
+  explore". The part also names three things that an old note or a model's
+  training has right about the team's interpreter: nested number types,
+  wrapping on overflow, and no conversion of arguments. The skill's file
+  `sources.md` says where each entry comes from.
+
+  To keep the part current, the script that runs a batch now asks each worker
+  for an entry if its change makes Fortress differ from one of the team's
+  sources, or else for the line "Revival change: none" with the reason. The
+  worker who puts the batch together enters it. After that a cold reader, an
+  agent that is given only the skill, reads the new entries and mends what
+  cannot be understood.
+open: >-
+  No batch had run with the part yet. The points in `SKILL.md` still did not
+  say that some of them are choices of the revival. Whether a worker loads the
+  part rests on its noticing that something disagrees with the skill.
+from:
+  matter: 94389008-f490.5,7,8 288b48ca-e304.1 9cd997e3-f714.1
+  wrong: aefe7449-da71.3 ce069272-5105.3,4 662023cf-04bc.2
+  why: 3d8e05a6-be59.5,6 34c750ab-bb65.17,18,19 53c2e1cb-30ee.1,3
+  method: >-
+    aefe7449-da71.5,6 ce069272-5105.4 3e0bfaff-16ca.1,2,4 5efaa739-3592.2
+    f2e5ad02-8adc.1,2 00ecc7fc-9e96.3 ae9c6470-84c1.1,2 e27e1ccc-3cf9.1,2
+  not_taken: 13684109-580f.2,3 5729896e-20ec.1,5,9
+  done: 5729896e-20ec.2,3,4,6 8f20f72b-bf69.3,4,5,6 87129138-1a52.3,4,5,6
+commits: >-
+  dce219dbad the section, 76002b0f89 the changes traced, 9c6b3faf98 the first
+  page, c7df1b453b its new form, 360c1190c2 the reasons as sentences,
+  bb4dc760f9 the decision, 24af7743b6 the part, e020159857 the batch script
+workers: >-
+  a070535253981c374 the reader who graded the quiz and drafted the section,
+  a5a00db750231ae02 the changes traced, a3f8f72b56ade5d66 the page,
+  a1082084421d2ce7e the part
+docs: >-
+  reviews/fortress-pretraining-quiz.md, reviews/skills-distillation-audit.md,
+  coordinator/process-engineering/fortress-changes-chronology.md,
+  coordinator/process-engineering/revival-story.md,
+  reviews/fortress-repo-outline.md
+phases: 40
+kind: >-
+  what a model brings from its training, a distinction lost between a finding
+  and its text, a part of the skill that changes with each batch
