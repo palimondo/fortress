@@ -35,6 +35,19 @@ named(): Shape = object extends Shape
         getter name(): String = "mine"
     end
 
+trait Pile
+    size(self): ZZ32
+    grown(k: ZZ32, self): Pile
+    opr -(self): Pile
+end
+
+pile(n: ZZ32): Pile = object extends Pile
+        size(self): ZZ32 = n
+        size(self, k: ZZ32): ZZ32 = k + size(self)
+        grown(k: ZZ32, self): Pile = pile(size(self, k))
+        opr -(self): Pile = pile(-size(self))
+    end
+
 (* What it uses of the declarations around it. *)
 
 top: ZZ32 = 40
@@ -117,7 +130,7 @@ trait Maker[\A extends Any\]
     make[\B extends Any\](b: B, name: String): Two[\A, B\] = object extends Two[\A, B\]
             left(): A = a()
             right(): B = b
-            both(): String = name "!"
+            both(): String = name || "!"
         end
 end
 
@@ -170,6 +183,10 @@ run(): () = do
     assert(yes(alone() SEQV alone()), "no", "two evaluations are two objects")
     assert(yes(o SEQV o), "yes", "an object is itself")
     assert(yes(ofValues(1) SEQV ofValues(1)), "no", "two evaluations at the same values are two objects")
+
+    assert(size(pile(5)), 5, "its functional method")
+    assert(size(grown(3, pile(5))), 8, "a functional method that calls others of the expression, one of them its own alone")
+    assert(size(-pile(5)), -5, "its operator")
 
     assert(ofTopLevel().step(2), 43, "variables of the top level")
     assert(changed, 3, "a write of a variable of the top level")
