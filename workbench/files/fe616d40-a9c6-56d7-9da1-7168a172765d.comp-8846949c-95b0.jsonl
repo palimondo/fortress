@@ -128,3 +128,13 @@
 {"id": "0fe4f8af-e2da", "file": "explorations/coordinator/process-engineering/workbench/DESIGN.md", "version": "0ee44697a2e5", "how": "searched", "part": "28-28 36-36 89-89 128-128 136-136 162-162 188-188 261-261, filtered", "words": "prefix|shared|once"}
 {"id": "cf173351-11fd", "file": "explorations/coordinator/process-engineering/workbench/DESIGN.md", "version": "0ee44697a2e5", "how": "read", "part": "part, filtered"}
 {"id": "94a0f4a6-d6e1", "file": ".claude/skills/coordinator/scripts/trace_flow.py", "version": "ebfa3575ab88", "how": "searched", "part": "2-2 89-89 91-92 95-95 123-123 140-140 630-630 889-890 893-893 895-895", "words": "index"}
+{"id": "4db5490d-4d7c", "file": "explorations/coordinator/process-engineering/workbench/accounts/episodes/11-24-october-method-retold.yaml", "version": "bc125911de9a", "how": "read"}
+{"id": "4db5490d-4d7c", "file": "explorations/coordinator/process-engineering/workbench/accounts/episodes/10-16-haiku-as-coordinator.yaml", "version": "9eb4ad0a9fbb", "how": "read"}
+{"id": "b340f854-afe4", "file": "explorations/coordinator/process-engineering/workbench/accounts/episodes/09-19-boot-size.yaml", "version": "cfdbcc41aa41", "how": "read", "part": "part"}
+{"id": "b340f854-afe4", "file": "explorations/coordinator/process-engineering/workbench/accounts/episodes/09-19-git-check-hook.yaml", "version": "6332930cc9fb", "how": "read", "part": "part"}
+{"id": "b340f854-afe4", "file": "explorations/coordinator/process-engineering/workbench/accounts/episodes/09-19-own-reading.yaml", "version": "cd9aadc3cd23", "how": "read", "part": "part"}
+{"id": "b340f854-afe4", "file": "explorations/coordinator/process-engineering/workbench/accounts/episodes/09-20-notes-missing-from-index.yaml", "version": "071167849bd5", "how": "read", "part": "part"}
+{"id": "b340f854-afe4", "file": "explorations/coordinator/process-engineering/workbench/accounts/episodes/09-26-boot-skipped.yaml", "version": "4acee5d52f23", "how": "read", "part": "part"}
+{"id": "b340f854-afe4", "file": "explorations/coordinator/process-engineering/workbench/accounts/episodes/09-26-refused-pushes.yaml", "version": "8b65da12ee64", "how": "read", "part": "part"}
+{"id": "b340f854-afe4", "file": "explorations/coordinator/process-engineering/workbench/accounts/episodes/09-27-remarks-into-the-record.yaml", "version": "4d6a9148855f", "how": "read", "part": "part"}
+{"id": "b340f854-afe4", "file": "explorations/coordinator/process-engineering/workbench/accounts/episodes/09-27-rules-lost-in-rewrites.yaml", "version": "cee70bec77b5", "how": "read", "part": "part"}
