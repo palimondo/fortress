@@ -1,0 +1,40 @@
+component UnionMore
+export Executable
+trait Fruit end
+trait Citrus extends Fruit end
+object Lemon extends Citrus end
+object Apple extends Fruit end
+trait Named[\T extends Object\]
+  cell: ZZ32
+  setter cell(z: ZZ32): ()
+  getter tag(): T
+  name(x: T): String = "Named"
+  gen[\S extends Object\](x: S): String = "gen"
+end
+trait Red extends Named[\String\]
+  name(x: String): String = "Red " x
+end
+object A(var cell: ZZ32) extends Red
+  getter tag(): String = "a"
+end
+object B(var cell: ZZ32) extends Named[\String\]
+  getter tag(): String = "b"
+  override name(x: Object): String = "B " x
+  override gen[\S\](x: S): String = "B gen"
+end
+pick(b: Boolean) = if b then A(1) else B(2) end
+run(): () = do
+  u = pick(true)
+  v = pick(false)
+  println(u.name("x"))
+  println(v.name("x"))
+  println(v.gen(3))
+  println(u.gen(3))
+  v.cell := 7
+  u.cell := v.cell + 1
+  println(v.cell)
+  println(u.cell)
+  println(u.tag v.tag)
+  println("PASS")
+end
+end

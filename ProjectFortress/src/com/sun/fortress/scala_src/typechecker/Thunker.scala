@@ -17,6 +17,7 @@ import com.sun.fortress.exceptions.InterpreterBug.bug
 import com.sun.fortress.nodes._
 import com.sun.fortress.nodes_util.{NodeUtil => NU}
 import com.sun.fortress.scala_src.nodes._
+import com.sun.fortress.scala_src.typechecker.staticenv.KindEnv
 import com.sun.fortress.scala_src.useful.Options._
 import com.sun.fortress.scala_src.useful.ErrorLog
 import com.sun.fortress.scala_src.useful.Sets._
@@ -51,7 +52,8 @@ class Thunker(var typeChecker: STypeChecker)
     case t@STraitDecl(info,
                       STraitTypeHeader(sparams, mods, name, where, throwsC, contract, extendsC, params, decls),
                       selfType, excludes, comprises, hasEllipses) => {
-      typeChecker = typeChecker.extend(sparams, params, where)
+      // A conditional extension's conditions hold in the members' bodies (Decls).
+      typeChecker = typeChecker.extend(sparams, params, KindEnv.withExtendsConditions(where, extendsC))
       // Add field declarations (getters/setters?) to method_checker
       typeChecker = decls.foldRight(typeChecker)
                                       {(d:Decl, c:STypeChecker) => d match {
@@ -83,7 +85,8 @@ class Thunker(var typeChecker: STypeChecker)
     case o@SObjectDecl(info,
                        STraitTypeHeader(sparams, mods, name, where, throwsC, contract, extendsC, params, decls),
                        selfType) => {
-      typeChecker = typeChecker.extend(sparams, params, where)
+      // A conditional extension's conditions hold in the members' bodies (Decls).
+      typeChecker = typeChecker.extend(sparams, params, KindEnv.withExtendsConditions(where, extendsC))
       // Add field declarations (getters/setters?) to method_checker; a field
       // without a type takes its initializer's
       val fields = Thunker.typedFields(typeChecker, decls)

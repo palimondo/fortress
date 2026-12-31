@@ -1,0 +1,48 @@
+component CondMany
+export Executable
+trait Fruit end
+trait Citrus extends Fruit end
+object Lemon extends Citrus end
+trait Show
+  show(x: Citrus): String = "Show"
+  tell(): String = "Show tell"
+  bare(self): String = "Show bare"
+end
+trait Count
+  count(): ZZ32 = 1
+  tellCount(): String = "Count tell"
+end
+object Str extends { Show, Count } end
+object Num extends { Count } end
+object Plain end
+trait Base
+  tell2(): String = "Base"
+end
+trait Box[\T extends Object\] extends { Base, Show where { T extends Show }, Count where { T extends Count } }
+  override show(x: Object): String = "Box"
+  mine(): String = tell2()
+end
+object Bx[\T extends Object\](v: T) extends Box[\T\] end
+trait Sub[\T extends Object\] extends Box[\T\]
+  tell(): String = "Sub tell"
+end
+object Sb[\T extends Object\](v: T) extends Sub[\T\] end
+a[\T extends Show\](z: Bx[\T\]): String = z.tell() z.show(Lemon) bare(z)
+b[\T extends Count\](z: Bx[\T\]): String = z.tellCount() z.show("x")
+c[\T extends { Show, Count }\](z: Bx[\T\]): String = z.tellCount() z.tell()
+d[\U extends Bx[\Str\]\](u: U): String = u.tell() u.tellCount()
+e[\T extends Show, U extends Sub[\T\]\](u: U): String = u.tell() bare(u)
+run(): () = do
+  println(a(Bx[\Str\](Str)))
+  println(b(Bx[\Num\](Num)))
+  println(b(Bx[\Str\](Str)))
+  println(c(Bx[\Str\](Str)))
+  println(d(Bx[\Str\](Str)))
+  println(e[\Str, Sb[\Str\]\](Sb[\Str\](Str)))
+  println(Bx[\Plain\](Plain).show("x") Bx[\Plain\](Plain).mine())
+  println(Bx[\Num\](Num).tellCount())
+  s: Show = Sb[\Str\](Str)
+  println(s.show(Lemon) s.tell())
+  println("PASS")
+end
+end

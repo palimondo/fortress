@@ -29,10 +29,11 @@ import com.sun.fortress.scala_src.useful.Sets._
 import com.sun.fortress.scala_src.useful.STypesUtil
 
 /**
- * Which methods the trait, object or object expression tt has (Specification/basic/traits.tex,
- * "Method Declarations"): the one answer that the checks, the calls and the code generator read.
- * It is made once for a declared type, at the type's own static parameters and under its where
- * clause (Members.of), and once for an object expression, at those around it.
+ * Which methods the trait or object tt has (Specification/basic/traits.tex, "Method
+ * Declarations"): the one answer that the checks, the calls and the code generator read. It is
+ * made once for a declared type, at the type's own static parameters and under its where clause
+ * (Members.of). An object expression is an object of its own there, with the static parameters
+ * and the where clauses around it (ObjectExpressions).
  *
  * A type provides the methods that it declares, and those that it inherits: that its immediate
  * supertypes provide, except one that a declaration of its own with the modifier override
@@ -71,13 +72,6 @@ class Members private (val tt: TraitType, private val index: TraitIndex, analyze
   private val gathered: Map[IdOrOp, List[Declaration]] =
     above.values.toList.flatMap(a => declared(a.index).map(f => (a.name(f), (f, a.replacer, a.owner)))).
       groupMap(_._1)(_._2)
-
-  /* The name of each declaration in tt. */
-  private lazy val nameOf: java.util.IdentityHashMap[Functional, IdOrOp] = {
-    val made = new java.util.IdentityHashMap[Functional, IdOrOp]()
-    for ((n, ds) <- gathered ; (f, _, _) <- ds) made.put(f, n)
-    made
-  }
 
   def names: Iterable[IdOrOp] = gathered.keys
   def all: JavaList[Declaration] = toJavaList(gathered.values.flatten.toList)
@@ -136,12 +130,24 @@ class Members private (val tt: TraitType, private val index: TraitIndex, analyze
 
     /* The names of the types that the type named k extends here. */
     private val lines: Map[String, List[String]] = entries.map { case (k, es) =>
-      (k, es.collect { case (s, cs) if cs.forall(c => held(c) || analyzer.holds(List(condition(c)))) => s }) }
+      (k, es.collect { case (s, cs) if holdHere(cs) => s }) }
+    private def holdHere(cs: Set[String]) = cs.forall(c => held(c) || analyzer.holds(List(condition(c))))
     private val reached: Set[String] = {
       def walk(found: Set[String], k: String): Set[String] =
         if (found(k)) found else lines(k).foldLeft(found + k)(walk)
       walk(Set(), self.key)
     }
+    /* The names of the types whose declaration of the name tt does not provide here, less those that
+     * one of tt's own has replaced, which tt has along no entry. */
+    private[Members] def lacked(name: IdOrOp): Set[String] = {
+      val has = named(name)
+      all(name).filterNot(d => has.provided.exists(_._1 eq d._1) ||
+                               has.replaced.exists { case (o, p, _) => (p._1 eq d._1) && isOwn(o) }).
+        map(d => keyOf(d._3.getName)).toSet
+    }
+    /* The extends entries of the types reached whose conditions do not hold here. */
+    private[Members] lazy val shut: List[(String, Set[String])] =
+      reached.toList.flatMap(entries(_)).filterNot(e => holdHere(e._2))
 
     private val answers = new HashMap[IdOrOp, Named]()
     /** What tt has of the name. */
@@ -189,26 +195,40 @@ class Members private (val tt: TraitType, private val index: TraitIndex, analyze
       toJavaList(names.toList.flatMap { n =>
         named(n).replaced.filter { case (_, p, equal) => !equal && !named(n).provided.exists(_._1 eq p._1) } })
 
-    private[Members] def provides(f: Functional): Boolean =
-      Option(nameOf.get(f)).exists(named(_).provided.exists(_._1 eq f))
-    /* Whether one of the declarations by has replaced f, itself or through others. */
-    private[Members] def isReplaced(f: Functional, by: List[Functional]): Boolean = Option(nameOf.get(f)).exists { n =>
-      val pairs = named(n).replaced
-      def over(g: Functional, seen: List[Functional]): Boolean =
-        pairs.exists { case (o, p, _) => (p._1 eq g) && !seen.exists(_ eq o._1) &&
-                                         (by.exists(_ eq o._1) || over(o._1, o._1 :: seen)) }
-      over(f, List(f)) }
+    private[Members] def reaches(i: TraitIndex): Boolean = above.values.exists(a => (a.index eq i) && reached(a.key))
+    private[Members] def provides(f: Functional, i: TraitIndex): Boolean =
+      above.values.exists(a => (a.index eq i) && named(a.name(f)).provided.exists(_._1 eq f))
+    private[Members] def inPlaceOf(f: Functional, i: TraitIndex): List[Functional] =
+      above.values.toList.filter(_.index eq i).flatMap(a => named(a.name(f)).inPlaceOf(f))
   }
 
   private val readingsMade = new HashMap[Set[String], Reading]()
   private def reading(held: Set[String]): Reading = readingsMade.getOrElseUpdate(held, new Reading(held))
 
-  /** The readings in which tt can have other methods than in any before: the first is under no condition. */
-  lazy val readings: List[Reading] =
-    paths.values.flatten.toSet.foldLeft(Set(Set[String]()))((rs, c) => rs ++ rs.map(_ ++ c)).
-      toList.sortBy(r => (r.size, r.toList.sorted.toString)).map(reading)
+  /* The names of the types from which extends entries lead to one of those named ks, and these. */
+  private def leadingTo(ks: Set[String]): Set[String] = {
+    val more = ks ++ entries.collect { case (k, es) if es.exists(e => ks(e._1)) => k }
+    if (more.size == ks.size) ks else leadingTo(more)
+  }
 
-  /** What tt has where every condition holds: inside its declaration, and in the class that every instance shares. */
+  private val readingsMadeOf = new HashMap[IdOrOp, List[Reading]]()
+  /** The readings in which tt can have other methods of the name than in any before: the first is
+   *  under no condition, and each other one takes in, beside those of one before it, the conditions of
+   *  an extends entry that leads to a declaration of the name which tt does not have there. */
+  def readingsOf(name: IdOrOp): List[Reading] = readingsMadeOf.getOrElseUpdate(name, {
+    def grow(found: Set[Set[String]], last: Set[Set[String]]): Set[Set[String]] =
+      if (last.isEmpty || condition.isEmpty) found
+      else {
+        val next = last.flatMap { held =>
+          val leading = leadingTo(reading(held).lacked(name))
+          reading(held).shut.collect { case (s, cs) if leading(s) => held ++ cs } } -- found
+        grow(found ++ next, next) }
+    inOrder(grow(Set(Set()), Set(Set()))) })
+  /** Those of every name. */
+  lazy val readings: List[Reading] = inOrder(names.flatMap(readingsOf(_)).map(_.conditions).toSet)
+  private def inOrder(rs: Set[Set[String]]) = rs.toList.sortBy(r => (r.size, r.toList.sorted.toString)).map(reading)
+
+  /** What tt has where every condition holds: in the class that every instance shares. */
   lazy val inside: Reading = reading(condition.keySet.toSet)
 
   /* What the instance of tt with the static arguments args has, as the analyzer at a use of it reads the conditions. */
@@ -216,9 +236,10 @@ class Members private (val tt: TraitType, private val index: TraitIndex, analyze
     reading(if (condition.isEmpty) Set()
             else condition.collect { case (text, (x, b)) if use.holds(List((args.replaceIn(x), args.replaceIn(b).asInstanceOf[BaseType]))) => text }.toSet)
 
-  /** The dotted methods, getters and setters that tt inherits, which its members' bodies can name. */
+  /** The dotted methods, getters and setters that tt inherits, which its members' bodies can name:
+   *  they are checked with the conditions of tt's own extends entries holding, and no others. */
   def inherited: List[Method] =
-    names.toList.flatMap(inside.named(_).provided).collect { case d@(m: Method, _, owner) if !isOwn(d) =>
+    names.toList.flatMap(reading(entries(self.key).flatMap(_._2).toSet).named(_).provided).collect { case d@(m: Method, _, owner) if !isOwn(d) =>
       STypesUtil.instantiateMethodApart(m, owner.getArgs) }
 
   private val parameterTypes = new HashMap[Functional, Option[Type]]()
@@ -246,8 +267,13 @@ object Members {
    * their parameter types are the same).
    */
   final class Named(val provided: List[Declaration], val replaced: List[(Declaration, Declaration, Boolean)]) {
-    /** Whether a declaration of a lower type takes the arguments of d in its place. */
-    def isBehind(d: Declaration): Boolean = replaced.exists { case (_, p, equal) => equal && (p._1 eq d._1) }
+    /** Whether a declaration of a lower type takes the arguments of d in its place: one that the
+     *  type provides, or that itself is behind such a one. */
+    def isBehind(d: Declaration): Boolean = replaced.exists { case (o, p, equal) =>
+      equal && (p._1 eq d._1) && (provided.exists(_._1 eq o._1) || isBehind(o)) }
+    /** The declarations that replaced f, and those that replaced one of them. */
+    def inPlaceOf(f: Functional): List[Functional] =
+      replaced.collect { case (o, p, _) if p._1 eq f => o._1 }.flatMap(o => o :: inPlaceOf(o))
     /** The provided declarations that a call can run. */
     def running: List[Declaration] = provided.filterNot(isBehind)
   }
@@ -339,11 +365,21 @@ object Members {
     types(t, analyzer).flatMap(provided(_, name, analyzer)).distinctBy(d => (d._1, d._3)).collect {
       case (m: Method, _, owner) => STypesUtil.instantiateMethodApart(m, owner.getArgs) }
 
-  /** Whether a value of type t has one of the declarations by in place of the functional method f. */
-  def isReplaced(t: Type, f: Functional, by: List[Functional], analyzer: TypeAnalyzer): Boolean = {
-    val has = types(t, analyzer).flatMap(tt => of(tt.getName, analyzer.traits).map(m => m.at(argsOf(tt, m), analyzer)))
-    !has.exists(_.provides(f)) && has.exists(_.isReplaced(f, by))
-  }
+  /**
+   * Whether a call with a self of type t can name the functional method f of the trait or object
+   * named owner: t has it, or no declaration that t has in its place is one that the call offers.
+   * An importer that leaves out the method of a lower type calls that one by f. A type that is
+   * not known to lie below owner says nothing against f.
+   */
+  def isNamed(t: Type, f: Functional, owner: Id, offers: Functional => Boolean, analyzer: TypeAnalyzer): Boolean =
+    toOption(analyzer.traits.typeCons(owner)) match {
+      case Some(declarer: TraitIndex) =>
+        val below = types(t, analyzer).flatMap(tt => of(tt.getName, analyzer.traits).map(m => (m, m.at(argsOf(tt, m), analyzer)))).
+                      filter { case (_, r) => r.reaches(declarer) }
+        below.exists { case (m, r) => (m.index eq declarer) || r.provides(f, declarer) } ||
+        !below.exists { case (_, r) => r.inPlaceOf(f, declarer).exists(offers) }
+      case _ => true
+    }
 
   /**
    * The declared types whose methods a value of type t has, none of them above another, in the

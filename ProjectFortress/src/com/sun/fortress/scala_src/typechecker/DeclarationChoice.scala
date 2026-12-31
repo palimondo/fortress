@@ -275,6 +275,11 @@ class DeclarationChoice(rules: CallRules, traits: TraitTable, ties: ErrorLog)
   private def schema(c: AppCandidate): ArrowType =
     c.overloading.flatMap(o => toOption(o.getSchema)).getOrElse(c.arrow)
 
+  // The span of the declaration that a call offers with the index entry fnl and
+  // the overloading.
+  private def spanOf(fnl: Option[Functional], overloading: Option[Overloading]): Option[Span] =
+    fnl.flatMap(f => Option(f.getSpan)).orElse(overloading.map(o => NU.getSpan(o.getUnambiguousName)))
+
   /**
    * A candidate as it is ranked: with its declaration's arrow where it is
    * compared on its declared domain, and whether the promotion instantiated it.
@@ -284,8 +289,7 @@ class DeclarationChoice(rules: CallRules, traits: TraitTable, ties: ErrorLog)
     // The span of a candidate's declaration: its index entry's, or that of
     // its overloading's unambiguous name, which the declaration's span makes.
     // A candidate with neither, as an arrow of a variable's type, has none.
-    lazy val span: Option[Span] =
-      candidate.fnl.flatMap(f => Option(f.getSpan)).orElse(candidate.overloading.map(o => NU.getSpan(o.getUnambiguousName)))
+    lazy val span: Option[Span] = spanOf(candidate.fnl, candidate.overloading)
 
     // Whether the candidate comes before b: by its declaration's place
     // (Span.comparePlaces), then, where files of one name, as those of the
@@ -408,21 +412,23 @@ class DeclarationChoice(rules: CallRules, traits: TraitTable, ties: ErrorLog)
     }
     private def isGeneric(pc: PreAppCandidate) = getStaticParams(pc.arrow).exists(!_.isLifted)
 
-    // The candidates of an attempt, less each functional method that another of
-    // them has replaced in the type of the call's argument at self (Members). A
-    // dotted call's candidates are the methods that its receiver has.
-    private def candidatesOf(es: Attempt): List[Ranked] = {
-      val found = es.collect { case Tried(Left(c), d, p) => new Ranked(c, d, p) }
-      val methods = if (found.size < 2) Nil
-                    else for (c <- found ; if !c.isDotted ; (f, i) <- selfDeclaration(c)) yield (c, f, i)
-      val behind = for ((c, f, i) <- methods ; t <- typeAt(c, i) ;
-                        if Members.isReplaced(t, f, methods.map(_._2), analyzer)) yield c
-      found.filterNot(c => behind.exists(_ eq c)).sortWith(_ before _)
-    }
-    private def typeAt(c: Ranked, i: Int): Option[Type] = c.candidate.args match {
-      case List(a) => getType(a).flatMap(getTypeAt(_, i))
-      case as => as.lift(i).flatMap(getType)
-    }
+    private def candidatesOf(es: Attempt): List[Ranked] =
+      es.collect { case Tried(Left(c), d, p) => new Ranked(c, d, p) }.filter(isThere).sortWith(_ before _)
+
+    // Whether the call at its argument for self can name the candidate, a
+    // functional method: not where the argument's type has another of the
+    // call's declarations in its place (Members). A dotted call's candidates
+    // are the methods that its receiver has.
+    private def isThere(c: Ranked): Boolean = c.isDotted || (selfDeclaration(c) match {
+      case Some((f, owner, i)) =>
+        (c.candidate.args match {
+          case List(a) => getType(a).flatMap(getTypeAt(_, i))
+          case as => as.lift(i).flatMap(getType)
+        }).forall(Members.isNamed(_, f, owner, offered, analyzer))
+      case None => true
+    })
+    private lazy val offeredAt = q.declarations.flatMap(d => spanOf(d.fnl, d.overloading)).toSet
+    private def offered(f: Functional): Boolean = offeredAt(f.getSpan)
 
     // A coercion the call needs, not one the promotion introduced, nor the
     // one that gave an arg of the call its type, a numeral beside a value.
@@ -519,12 +525,12 @@ class DeclarationChoice(rules: CallRules, traits: TraitTable, ties: ErrorLog)
         case (t, p) => within.definitelyExcludes(t, p) }
     }
 
-    // A candidate's declaration as a functional method, with self's position:
-    // its index entry, or, for a call of
+    // A candidate's declaration as a method or functional method, with its
+    // declaring trait and self's position: its index entry, or, for a call of
     // a functional method, the entry of the trait that its arrow's self type
     // names whose span is the candidate's declaration's.
-    private def selfDeclaration(c: Ranked): Option[(Functional, Int)] = c.candidate.fnl match {
-      case Some(f: HasSelfType) => Some((f.asInstanceOf[Functional], f.selfPosition))
+    private def selfDeclaration(c: Ranked): Option[(Functional, Id, Int)] = c.candidate.fnl match {
+      case Some(f: HasSelfType) => Some((f.asInstanceOf[Functional], f.declaringTrait, f.selfPosition))
       case _ =>
         toOption(c.candidate.arrow.getMethodInfo).flatMap { mi =>
           (mi.getSelfType match {
@@ -534,7 +540,7 @@ class DeclarationChoice(rules: CallRules, traits: TraitTable, ties: ErrorLog)
             case tt: TraitType => toOption(traits.typeCons(tt.getName)) match {
               case Some(ti: TraitIndex) =>
                 com.sun.fortress.scala_src.useful.Sets.toSet(ti.functionalMethods.secondSet).find(m => c.span.exists(_ == m.getSpan)).
-                  map(m => (m.asInstanceOf[Functional], m.selfPosition))
+                  map(m => (m.asInstanceOf[Functional], tt.getName, m.selfPosition))
               case _ => None
             }
             case _ => None

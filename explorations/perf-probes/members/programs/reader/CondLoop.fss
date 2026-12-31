@@ -1,0 +1,14 @@
+component CondLoop
+export Executable
+trait Shown
+  tell(): String = "tell"
+end
+trait Celled[\E\] extends { Shown where { E extends Shown } }
+  too(): String = self.tell()
+end
+object InCell extends { Shown, Celled[\InCell\] } end
+run(): () = do
+  println(InCell.too())
+  println("PASS")
+end
+end

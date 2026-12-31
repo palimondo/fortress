@@ -1,0 +1,43 @@
+component FmOwn
+export Executable
+trait Fruit end
+trait Citrus extends Fruit end
+object Lemon extends Citrus end
+trait Sum
+  adds(self, x: NN32, y: NN32): Any = "inh"
+  kinds(self, x: Citrus): Any = "inh"
+  gens[\U extends Object\](self, x: Citrus, u: U): Any = "inh"
+end
+trait Wider extends Sum
+  override adds(self, x: Number, y: NN32): String = "over"
+  override kinds(self, x: Object): String = "over"
+  override gens[\U extends Object\](self, x: Object, u: U): String = "over"
+end
+trait SumOf[\S extends Object\]
+  addsTo(self, s: S, x: NN32): Any = "inh"
+end
+trait WiderOf[\S extends Object\] extends SumOf[\S\]
+  override addsTo(self, s: Object, x: NN32): String = "over"
+end
+object Obj extends Wider end
+object ObjOf[\S extends Object\] extends WiderOf[\S\] end
+object Mine extends Wider end
+object MineOf[\S extends Object\] extends WiderOf[\S\] end
+f[\W extends Wider\](w: W): String = do
+  a: String = adds(w, 3, 4)
+  k: String = kinds(w, Lemon)
+  g: String = gens(w, Lemon, "a")
+  a k g
+end
+h[\S extends Object, W extends WiderOf[\S\]\](w: W, s: S): String = addsTo(w, s, 4)
+run(): () = do
+  println(f(Mine) f(Obj))
+  println(h[\ZZ32, MineOf[\ZZ32\]\](MineOf[\ZZ32\], 3) h[\String, ObjOf[\String\]\](ObjOf[\String\], "a"))
+  s: String = adds(Mine, 3, 4)
+  t: String = adds(Obj, 3, 4)
+  u: String = gens(Mine, Lemon, 3)
+  v: String = addsTo(MineOf[\String\], "a", 4)
+  println(s t u v)
+  println("PASS")
+end
+end

@@ -2208,8 +2208,13 @@ trait Functionals { self: STypeChecker with Common =>
       //def checkOverloading(o: Overloading): Overloading = check(o).asInstanceOf[Overloading]
 
       // Name binding lists the inherited methods of the name with those that the type
-      // around the body has replaced, which are not in the body's scope (Members).
+      // around the body has replaced, and those that it does not have, as one that a supertype
+      // has only under a condition. They are not in the body's scope (Members).
       val inScope = overloadings.filter(o => nameHasBinding(o.getUnambiguousName))
+      if (inScope.isEmpty && !overloadings.isEmpty)
+        getTypeFromName(NF.makeId(NU.getSpan(fn), "self")) match {
+          case Some(selfType) => signal(new NoSuchMethod(fn, selfType)); return expr
+          case None => }
       val justcheckedOverloadings = (if (inScope.isEmpty) overloadings else inScope).flatMap(checkOverloading)
       val fittingOverloadings = justcheckedOverloadings.flatMap(rewriteOverloading)
 

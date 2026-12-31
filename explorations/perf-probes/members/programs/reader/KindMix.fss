@@ -1,0 +1,29 @@
+component KindMix
+export Executable
+(* a dotted and a functional method of one name on two lines; a setter beside a getter; an override of a getter's name *)
+trait T
+  getter size(): ZZ32 = 1
+  setter size(z: ZZ32): () = println("T set " z)
+  len(): ZZ32 = 10
+end
+trait U extends T
+  getter size(): ZZ32 = 2
+end
+object O extends U
+  setter size(z: ZZ32): () = println("O set " z)
+  len(): ZZ32 = 20
+end
+object P(size: ZZ32) extends T end
+object Q(var size: ZZ32) extends U
+end
+upd[\X extends T\](x: X): ZZ32 = do x.size := 5; x.size + x.len() end
+run(): () = do
+  println(upd(O))
+  println(upd(P(7)))
+  println(upd(Q(8)))
+  o: U = O
+  o.size := 6
+  println(o.size + o.len())
+  println("PASS")
+end
+end

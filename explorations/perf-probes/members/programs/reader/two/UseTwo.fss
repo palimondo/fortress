@@ -1,0 +1,12 @@
+component UseTwo
+import PotApi.{ Pot, Lemon, puts }
+import ExtraApi.{ Extra }
+export Executable
+object Z extends Extra end
+gen[\E extends Extra\](e: E): String = puts(e, Lemon)
+run(): () = do
+  println(puts(Z, Lemon))
+  println(gen(Z))
+  println("PASS")
+end
+end

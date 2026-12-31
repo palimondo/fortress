@@ -1,0 +1,15 @@
+component BehindOne
+export Executable
+trait Fruit end
+trait Citrus extends Fruit end
+object Lemon extends Citrus end
+trait A  m(x: Citrus): String = "A" end
+trait B extends A  m(x: Citrus): String = "B" end
+trait B2 extends B  override m(x: Object): String = "B2" end
+trait C extends A end
+object O extends { B2, C } end
+run(): () = do
+  println(O.m(Lemon))
+  println("PASS")
+end
+end

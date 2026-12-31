@@ -1,0 +1,13 @@
+component WBelow
+import WApi.{...}
+export WBelow
+trait Quil extends Pen
+  override inks(self, x: Shape): String = "over"
+  override num(self, x: Number): String = "over"
+  override gen[\U extends Object\](self, x: Shape, u: U): String = "over"
+end
+object Ob extends Quil end
+object ObOf[\S extends Shape\] extends PenOf[\S\]
+  override ofs(self, x: Shape): String = "over"
+end
+end

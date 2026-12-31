@@ -1,0 +1,43 @@
+component FmTop
+export Executable
+trait Fruit end
+trait Citrus extends Fruit end
+object Lemon extends Citrus end
+object Apple extends Fruit end
+trait A[\T extends Object\] excludes { String }
+  mix(self, x: Citrus, y: T): String = "A"
+  back(x: Citrus, self): String = "back A"
+end
+trait B[\T extends Object\] extends A[\T\]
+  override mix(self, x: Fruit, y: T): String = "B"
+  override back(x: Fruit, self): String = "back B"
+end
+object C[\T extends Object\] extends B[\T\] end
+object D extends B[\String\]
+  override mix(self, x: Object, y: String): String = "D"
+end
+object F extends B[\ZZ32\]
+  override back(x: Object, self): String = "back F"
+end
+mix(x: String, y: String, z: ZZ32): String = "top"
+g[\T extends Object, U extends B[\T\]\](u: U, t: T): String = mix(u, Lemon, t) back(Lemon, u)
+h[\U extends B[\ZZ32\]\](u: U): String = back(Lemon, u)
+run(): () = do
+  println(mix(C[\String\], Lemon, "a"))
+  println(mix(C[\String\], Apple, "a"))
+  println(mix(D, Lemon, "a"))
+  println(mix(D, 3, "a"))
+  println(mix(F, Lemon, 3))
+  println(back("s", F) back(Lemon, F) back(Lemon, D) back(Lemon, C[\ZZ32\]))
+  println(mix("D", "s", 3))
+  println(g[\String, D\](D, "s"))
+  println(g[\String, C[\String\]\](C[\String\], "s"))
+  println(g[\ZZ32, F\](F, 3))
+  println(h(F) h(C[\ZZ32\]))
+  b: B[\String\] = D
+  println(mix(b, Lemon, "a"))
+  a: A[\String\] = D
+  println(mix(a, Lemon, "a") back(Lemon, a))
+  println("PASS")
+end
+end

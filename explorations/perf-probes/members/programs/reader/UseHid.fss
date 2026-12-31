@@ -1,0 +1,31 @@
+component UseHid
+import Hid.{...}
+export Executable
+object Plain extends Pot end
+object Mine extends Big end
+object Yours extends Bigger
+  put(x: Citrus): String = "Yours"
+end
+object Ours extends Bigger
+  override put(x: Object): String = "Ours"
+  override puts(self, x: Object): String = "Ours s"
+end
+show(p: Pot): String = p.put(Lemon) " " puts(p, Lemon) " " p.size " " p.stir()
+showT[\P extends Big\](p: P): String = p.put(Lemon) " " puts(p, Lemon) " " p.size " " p.stir()
+run(): () = do
+  println(show(Plain)) 
+  println(show(Mine))
+  println(show(Yours))
+  println(show(Ours))
+  println(show(Jar))
+  println(showT(Mine))
+  println(showT(Yours))
+  println(showT(Ours))
+  println(showT(Jar))
+  println(Mine.put(Lemon) puts(Mine, Lemon) Mine.size)
+  println(ask(Mine))
+  println(ask(Yours))
+  println(ask(Ours))
+  println("PASS")
+end
+end

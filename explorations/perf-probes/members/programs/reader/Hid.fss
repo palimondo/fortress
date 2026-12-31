@@ -1,0 +1,23 @@
+component Hid
+export Hid
+trait Fruit end
+trait Citrus extends Fruit end
+object Lemon extends Citrus end
+object Apple extends Fruit end
+trait Pot
+  getter size(): ZZ32 = 1
+  put(x: Citrus): String = "Pot"
+  puts(self, x: Citrus): String = "Pot s"
+  stir(): String = "stir " self.secret()
+  secret(): String = "Pot secret"
+end
+trait Big extends Pot
+  getter size(): ZZ32 = 2
+  override put(x: Fruit): String = "Big"
+  override puts(self, x: Fruit): String = "Big s"
+  secret(): String = "Big secret"
+end
+trait Bigger extends Big end
+object Jar extends Big end
+ask(p: Pot): String = p.put(Lemon) " " puts(p, Lemon) " " p.size " " p.stir()
+end

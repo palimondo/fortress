@@ -7290,12 +7290,19 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         Type receiverType = sanitizePossibleStupidIntersectionType(exprType(obj));
         /* An intersection that none of its conjuncts lies below, and a union: the call goes to
            the method's owner among the types whose methods the value has.  So does a call of a
-           method that self's trait has only from the types that it comprises. */
+           declaration that self's trait has only from the types that it comprises, whether
+           or not the trait has another of the name. */
         if (receiverType instanceof IntersectionType || receiverType instanceof UnionType)
             receiverType = methodOwner(x, receiverType, method, chosen);
-        else if (receiverType instanceof TraitType && obj.getInfo().getExprType().unwrap() instanceof TraitSelfType &&
-                 methodsNamed((TraitType) receiverType, method, Naming.NO_SELF).isEmpty())
-            receiverType = methodOwner(x, obj.getInfo().getExprType().unwrap(), method, chosen);
+        else if (receiverType instanceof TraitType && !(obj.getInfo().getExprType().unwrap() instanceof TraitType) &&
+                 methodOwner(Collections.singletonList((TraitType) receiverType), method, chosen) == null) {
+            Type held = obj.getInfo().getExprType().unwrap();
+            TraitType owner = methodOwner(Members.typesOf(held, typeAnalyzer), method, chosen);
+            if (owner != null)
+                receiverType = owner;
+            else if (methodsNamed((TraitType) receiverType, method, Naming.NO_SELF).isEmpty())
+                receiverType = methodOwner(x, held, method, chosen);
+        }
         /* A type variable: the call goes to the method's owner among the variable's
            bounds.  Where only a trait that names a
            where-clause variable has the method, no class has the owner's name: the call goes

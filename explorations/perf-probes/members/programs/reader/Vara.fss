@@ -1,0 +1,30 @@
+component Vara
+export Executable
+trait V
+  two(a: ZZ32, b: ZZ32): String = "V two"
+  pair(p: (ZZ32, ZZ32)): String = "V pair"
+end
+object A extends V
+  override two(a: Any): String = "A any"
+end
+object B extends V
+  override two(a: Object, b: Object): String = "B two"
+  override pair(p: Any): String = "B pair"
+end
+object C extends V
+  two(p: (ZZ32, ZZ32)): String = "C pair"
+  pair(a: ZZ32, b: ZZ32): String = "C two"
+end
+g[\X extends V\](x: X): String = x.two(1, 2) x.pair((1, 2)) x.pair(1, 2)
+run(): () = do
+  println(A.two(1, 2) A.pair(1, 2))
+  println(B.two(1, 2) B.pair(1, 2))
+  println(C.two(1, 2) C.pair(1, 2))
+  println(g(A))
+  println(g(B))
+  println(g(C))
+  v: V = A
+  println(v.two(1, 2))
+  println("PASS")
+end
+end

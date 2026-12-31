@@ -545,12 +545,12 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
         typeAnalyzer = reading.analyzer
         staticParamsInScope = outerParams.map(p => typeAnalyzer.env.staticParam(p.getName).getOrElse(p))
         val oracle = new OverloadingOracle()(typeAnalyzer)
-        val names = members.names.toList.filter(isCheckedName(_))
+        val names = members.names.toList.filter(f => isCheckedName(f) && members.readingsOf(f).contains(reading))
         for (f <- names) {
           val named = reading.named(f)
           // a reading is skipped where an earlier one, whose conditions it holds, provides the same declarations
           def same(r: members.Reading) = r.isWithin(reading) && r.named(f).provided.map(_._1).toSet == named.provided.map(_._1).toSet
-          if (!members.readings.takeWhile(_ ne reading).exists(same)) {
+          if (!members.readingsOf(f).takeWhile(_ ne reading).exists(same)) {
             val dottedMethods = named.provided.filter(x => x match { case (m, str, tt) => m.isInstanceOf[JavaMethod] &&
                                   m.asInstanceOf[JavaMethod].selfType.isSome })  // unsure why this second condition
             // getters, setters and the other dotted methods of the name, each kind as its own

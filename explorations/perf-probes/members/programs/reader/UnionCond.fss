@@ -1,0 +1,22 @@
+component UnionCond
+export Executable
+trait Show
+  tell(): String = "tell"
+  shows(self): String = "shows"
+end
+object Str extends Show
+  tell(): String = "Str"
+end
+object Bx[\T extends Object\](v: T) extends { Show where { T extends Show } }
+end
+f[\T extends Show\](b: Boolean, x: T): String = do
+  u = if b then x else Str end
+  w = if b then Bx[\T\](x) else x end
+  u.tell() w.tell() shows(u) shows(w)
+end
+run(): () = do
+  println(f(true, Str))
+  println(f(false, Bx[\Str\](Str)))
+  println("PASS")
+end
+end

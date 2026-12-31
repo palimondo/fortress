@@ -1,0 +1,27 @@
+component NakedApi
+import Orchard.{ Fruit, Citrus, Lemon, Apple, Big, Quiet, Gen, Crate, fill, puts }
+export Executable
+object Mine extends Big
+  g(): String = put(Lemon) put(Apple) puts(self, Lemon)
+end
+object Silent extends Quiet
+  g(): String = put(Lemon)
+end
+object G[\T extends Object\](v: T) extends Gen[\T\]
+  g(): String = put(Lemon) only(v)
+end
+object H extends { Big, Quiet }
+  override put(x: Object): String = "H"
+  override puts(self, x: Object): String = "Hs"
+  g(): String = put(Lemon) put("a")
+end
+put(x: ZZ32): String = "top"
+run(): () = do
+  println(Mine.g())
+  println(Silent.g())
+  println(G[\String\]("v").g())
+  println(H.g())
+  println(put(3))
+  println("PASS")
+end
+end

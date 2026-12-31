@@ -1,0 +1,24 @@
+component CondDeep
+export Executable
+trait Weak
+  weak(): String = "weak"
+end
+trait Show extends Weak
+  tell(): String = "tell"
+end
+object Str extends Show end
+trait Mid[\U extends Object\] extends { Weak where { U extends Weak } }
+  mid(): String = "mid"
+end
+object By[\T extends Object\](v: T) extends { Mid[\T\] where { T extends Show } }
+  his(): String = weak() mid() self.weak()
+end
+object Bw[\T\](v: T) extends Mid[\T\] where { T extends Show }
+  his(): String = weak() mid() self.weak()
+end
+run(): () = do
+  println(By[\Str\](Str).his())
+  println(Bw[\Str\](Str).his())
+  println("PASS")
+end
+end

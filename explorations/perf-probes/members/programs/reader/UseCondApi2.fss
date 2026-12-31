@@ -1,0 +1,15 @@
+component UseCondApi2
+import CondApi.{ Show, Box, Str }
+export Executable
+object Bx[\T extends Object\](v: T) extends Box[\T\]
+  his(): String = mine() tell()
+end
+object By[\T extends Object\](v: T) extends { Show where { T extends Show } }
+  his(): String = tell() self.tell()
+end
+run(): () = do
+  println(Bx[\Str\](Str).mine() Bx[\Str\](Str).his() Bx[\Str\](Str).tell())
+  println(By[\Str\](Str).his())
+  println("PASS")
+end
+end

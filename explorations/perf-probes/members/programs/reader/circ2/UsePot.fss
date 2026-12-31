@@ -1,0 +1,10 @@
+component UsePot
+import PotApi.{ Pot, Lemon, puts, tried }
+import ExtraApi.{ Extra }
+export Executable
+object Y extends Extra end
+run(): () = do
+  println(tried() puts(Y, Lemon))
+  println("PASS")
+end
+end
