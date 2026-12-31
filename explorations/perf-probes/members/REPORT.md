@@ -238,6 +238,8 @@ I called the branch ready before I had run the unit test classes that read the c
 
 **Run on `probe/members`,** so with the third rung beside them: every unit test class under `repository`, `compiler`, `nodes_util`, `runtimeSystem`, `scala_src`, `syntax_abstractions` and `interpreter`, and `MethodSizeJUTest`, `EmptyCompilerInvocationJUTest`, `ConstructorsJUTest`, `ASTJUTest`, `TransactionJUTest` and the class on native types. After the first repair only the two classes of the second point were red, and `TopLevelEnvGenJUTest`, which `build.xml` leaves out of the suites as broken. After the last repair I ran again `ComponentStoreJUTest` (30 tests), `NeighbourCompilesJUTest` (14), `EntryJUTest` (9), `ChosenDeclarationJUTest` and `GenericFinderOrderJUTest`: all pass.
 
+**Run on `12e7179e89` alone,** without the third rung: both libraries compile, and their class files differ from those of `d1bbbfa4ca` in the same five of the one library. The unit test classes under `repository`, `compiler` and `scala_src` pass, but for `TopLevelEnvGenJUTest`. Every expected failure of `compiler_tests/` and `one_library_tests/`, with the link tests that they need, is as expected: 710 and 47 runs. The nearest compiled tests I did not run again there: the three commits change the caches' names and tests, and nothing of the checker.
+
 ## How each test fails before it
 
 On `d944027a41`, or on the tree named:
@@ -401,6 +403,7 @@ On the checker's and walk's final code:
 - **Under walk:** all 195 expected failures of `tests/`, the new test, and the 109 tests nearest to the change, with an empty cache.
 - **The programs of this part,** at four threads and at one, and under walk. The two paths answer alike, but for the two defects named below (`programs/SizeRepl.fss`, `programs/SizeReplOwn.fss`).
 - **The specification** builds without a new warning, and the section's web page too.
+- **After that, only the caches changed** (the merge of `12e7179e89`). On the merged branch I ran the unit test classes, the comparison of the class files and this part's programs, and not the suites' tests again.
 - **Not run:** the other compiled tests and the rest of walk's suites, the count stage, the checker's time.
 
 ## The rows
