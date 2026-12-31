@@ -2448,6 +2448,93 @@ object STypesUtil {
     }
   }
 
+  // ---- TRIAL of the probe members: one answer to "which methods does this type have" ----
+
+  /** The declarations of one name that the trait or object tn provides, by identity, read at
+   *  its own static parameters (providedAndOverridden), and kept with the trait table. */
+  private def providedDeclarations(tn: Id, name: IdOrOp, analyzer: TypeAnalyzer): java.util.Set[Functional] = {
+    val question = ("provided", NU.nameString(tn), name)
+    analyzer.traits.sharedAnswer(question) match {
+      case null =>
+        val result = Collections.newSetFromMap(new java.util.IdentityHashMap[Functional, java.lang.Boolean]())
+        toOption(analyzer.traits.typeCons(tn)) match {
+          case Some(ti: TraitIndex) =>
+            val params = toListFromImmutable(ti.staticParameters)
+            val inside = TypeAnalyzer.make(analyzer.traits).extend(params, toOption(ti.ast.getHeader.getWhereClause))
+            val tt = NF.makeTraitTypeForScala(tn, staticParamsToArgs(ti.staticParameters))
+            val taken = params.map(p => NU.nameString(p.getName)).toSet
+            val named = new IndexedRelation[IdOrOpOrAnonymousName, (Functional, StaticTypeReplacer, TraitType)](false)
+            for (d <- toSet(allMethods(tt, inside).matchFirst(name))) named.add(name, d)
+            for (d <- toSet(providedAndOverridden(tt, named, inside,
+                              d => paramsWithoutSelfApart(d._1, d._2, taken))._1.secondSet)) result.add(d._1)
+          case _ =>
+        }
+        analyzer.traits.shareAnswer(question, result)
+        result
+      case kept => kept.asInstanceOf[java.util.Set[Functional]]
+    }
+  }
+
+  /** The named types whose members a value of type t has. */
+  def memberTypes(t: Type, analyzer: TypeAnalyzer, seen: Set[String] = Set()): Set[TraitType] =
+    memberTypesInOrder(t, analyzer, seen).toSet
+
+  /** The same in the order in which t names them. */
+  private def memberTypesInOrder(t: Type, analyzer: TypeAnalyzer, seen: Set[String]): List[TraitType] = t match {
+    case s: TraitSelfType => analyzer.selfComprised(s) match {
+      case Nil => memberTypesInOrder(s.getNamed, analyzer, seen)
+      case listed => memberTypesInOrder(s.getNamed, analyzer, seen) ++
+                     memberTypesInOrder(NF.makeMaybeUnionType(toJavaList(listed)), analyzer, seen)
+    }
+    case SObjectExprType(_, extended) => extended.flatMap(memberTypesInOrder(_, analyzer, seen))
+    case t: TraitType => List(t)
+    case i: IntersectionType => toListFromImmutable(i.getElements).flatMap(memberTypesInOrder(_, analyzer, seen))
+    case SVarType(_, n, _) if !seen(NU.nameString(n)) => toOption(analyzer.env.staticParam(n)) match {
+      case Some(p) => toListFromImmutable(p.getExtendsClause).flatMap(memberTypesInOrder(_, analyzer, seen + NU.nameString(n)))
+      case None => Nil
+    }
+    case SUnionType(_, ts) =>
+      val above = memberTypesInOrder(ts.head, analyzer, seen).flatMap(a =>
+                    (analyzer.ancestors(a).collect { case b: TraitType => b } + a).toList).
+                    filter(a => ts.forall(analyzer.lteq(_, a)))
+      above.filter(a => !above.exists(b => !(b eq a) && analyzer.lteq(b, a) && !analyzer.lteq(a, b)))
+    case _ => Nil
+  }
+
+  /** memberTypes for the code generator, in the order in which t names them. */
+  def memberTypesJ(t: Type, analyzer: TypeAnalyzer): JList[TraitType] =
+    toJavaList(memberTypesInOrder(t, analyzer, Set()).distinct)
+
+  /** Whether the trait or object tn provides f, for the comparison with ClassPlan. */
+  def providesDeclaration(tn: Id, f: Functional, analyzer: TypeAnalyzer): Boolean = f.name match {
+    case n: IdOrOp => providedDeclarations(tn, n, analyzer).contains(f)
+    case _ => false }
+
+  /** The dotted methods, getters and setters of one name that a value of type t has. */
+  def membersNamed(t: Type, name: IdOrOp, analyzer: TypeAnalyzer): Set[Method] =
+    memberTypes(t, analyzer).flatMap { tt =>
+      val provided = providedDeclarations(tt.getName, name, analyzer)
+      (analyzer.ancestors(tt).collect { case a: TraitType => a } + tt).flatMap { a =>
+        toOption(analyzer.traits.typeCons(a.getName)) match {
+          case Some(ti: TraitIndex) =>
+            (ti.getters.values.toList ++ ti.setters.values.toList ++ toSet(ti.dottedMethods.secondSet).toList).
+              collect { case m: Method if m.name == name && provided.contains(m) => instantiateMethodApart(m, a.getArgs) }
+          case _ => Nil
+        }
+      }
+    }
+
+  /** Whether a value of type t has the functional method f, which owner declares: true too where t is not below owner. */
+  def hasFunctional(t: Type, f: Functional, owner: Id, name: IdOrOp, analyzer: TypeAnalyzer): Boolean = {
+    def index(n: Id): Option[AnyRef] = toOption(analyzer.traits.typeCons(n))
+    val declarer = index(owner)
+    def isDeclarer(t: BaseType) = t match {
+      case a: TraitType => index(a.getName).exists(i => declarer.exists(_ eq i))
+      case _ => false }
+    val below = memberTypes(t, analyzer).filter(tt => !isDeclarer(tt) && analyzer.ancestors(tt).exists(isDeclarer))
+    below.isEmpty || below.exists(tt => providedDeclarations(tt.getName, name, analyzer).contains(f))
+  }
+
   /* An inherited method instantiated with its declaring trait's static arguments,
    * each of its own static parameters whose name the arguments mention renamed apart
    * first, so that the arguments are not captured, as the overloading checker's

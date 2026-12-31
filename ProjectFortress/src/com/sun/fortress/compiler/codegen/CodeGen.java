@@ -7303,6 +7303,18 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         }
 
         Type receiverType = exprType(obj);
+        // TRIAL: a union's owner among the types whose members it has; and where self's listed
+        // type alone has the method, that type, which the checker's choice names
+        if (receiverType instanceof UnionType) {
+            TraitType o = methodOwner(STypesUtil.memberTypesJ(receiverType, typeAnalyzer), method, chosen);
+            if (o != null) receiverType = o;
+        } else if (receiverType instanceof TraitType && chosen.isSome() &&
+                   chosen.unwrap().getType().unwrap().getMethodInfo().isSome() &&
+                   methodOwner(Collections.singletonList((TraitType) receiverType), method, chosen) == null) {
+            Type self = chosen.unwrap().getType().unwrap().getMethodInfo().unwrap().getSelfType();
+            if (self instanceof TraitSelfType) self = ((TraitSelfType) self).getNamed();
+            if (self instanceof TraitType && typeAnalyzer.lteq(self, receiverType)) receiverType = self;
+        }
         receiverType = sanitizePossibleStupidIntersectionType(receiverType);
         /* An intersection that none of its conjuncts lies below: the call goes to the
            method's owner among the conjuncts. */
@@ -7568,9 +7580,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      */
     private TraitType intersectionMethodOwner(ASTNode x, IntersectionType it, IdOrOp method,
                                               Option<Overloading> chosen) {
-        List<TraitType> conjuncts = new ArrayList<TraitType>();
-        traitConjuncts(it, conjuncts);
-        TraitType owner = methodOwner(conjuncts, method, chosen);
+        TraitType owner = methodOwner(STypesUtil.memberTypesJ(it, typeAnalyzer), method, chosen); // TRIAL
         if (owner == null)
             throw sayWhat(x, "Can't find the owner of " + method.getText() + " among the conjuncts of " + it);
         return owner;
@@ -7618,10 +7628,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      */
     private TraitType typeVariableMethodOwner(ASTNode x, VarType v, IdOrOp method,
                                               Option<Overloading> chosen) {
-        scala.Option<StaticParam> sp = typeAnalyzer.env().staticParam(v.getName());
-        List<TraitType> bounds = new ArrayList<TraitType>();
-        if (sp.isDefined())
-            for (BaseType b : sp.get().getExtendsClause()) traitConjuncts(b, bounds);
+        List<TraitType> bounds = STypesUtil.memberTypesJ(v, typeAnalyzer); // TRIAL
         if (bounds.isEmpty())
             throw sayWhat(x, "Can't find a trait among the bounds of " + v + " that has " + method.getText());
         List<TraitType> named = new ArrayList<TraitType>();
