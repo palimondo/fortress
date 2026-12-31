@@ -1,4 +1,4 @@
-# Writes and checks episodes: python3 episode.py FILE... writes each file anew in the one form, every line under 80 characters, and says what is wrong with the fields, the IDs, the commits and the paths. It exits 1 on any. Without FILE, it takes all of episodes/.
+# Writes and checks episodes: python3 episode.py FILE... writes each file anew in the one form, every line under 80 characters, and says what is wrong with the fields, the IDs, the commits and the paths. It exits 1 on any. Without FILE, it takes all of episodes/. --list prints the first line of each, the one by which an episode is found.
 # A writer (write.md) types the fields as YAML with lines of any length. No word changes: the new text is read back and compared before the file is written.
 import glob, json, os, re, subprocess, sys
 import yaml
@@ -75,6 +75,7 @@ def check(f):
         if not os.path.exists(os.path.join(ROOT, 'explorations', p)): bad.append('no such file below explorations/: ' + p)
     return bad
 if __name__ == '__main__':
+    if sys.argv[1:] == ['--list']: [print('%s  %s' % (os.path.basename(f)[:-5], read(open(f, encoding='utf-8').read())['episode'])) for f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'episodes/*.yaml')))]; sys.exit()
     any_bad = 0
     for f in sys.argv[1:] or sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'episodes/*.yaml'))):
         b = check(f); any_bad |= bool(b); print(os.path.basename(f), 'sound' if not b else ''); [print('  -', x) for x in b]

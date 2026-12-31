@@ -1,4 +1,6 @@
-episode: R-932, a design of the team's repaired as a defect
+episode: >-
+  R-932, native arrays without a bounds check on the index: a design of the
+  original team was filed in the gap ledger as a defect and repaired away
 when: 2026-11-30 to 2026-12-28
 matter: >-
   The library's native arrays, the lowest arrays under vectors and lists, read

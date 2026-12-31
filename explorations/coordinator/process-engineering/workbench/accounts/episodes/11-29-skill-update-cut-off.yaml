@@ -1,4 +1,6 @@
-episode: The worker skill was no longer updated after a landing
+episode: >-
+  The landing workflow left out the update of the worker skill `fortress-repo`
+  for three climb batches, by an order that the curator had not given
 when: 2026-11-29 to 2026-12-05
 matter: >-
   After each landing a workflow brings the record in line with what changed,

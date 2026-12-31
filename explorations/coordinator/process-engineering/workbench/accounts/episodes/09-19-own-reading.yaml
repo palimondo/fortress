@@ -1,4 +1,6 @@
-episode: The coordinator fills its context with its own searches and listings
+episode: >-
+  The coordinator's context fills with its own searches and folder listings, a
+  look that belongs to a worker or a clone
 when: 2026-09-19 to 2026-09-20
 matter: >-
   The coordinator decides with the curator, who holds that the model works

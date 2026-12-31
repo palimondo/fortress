@@ -1,4 +1,6 @@
-episode: The boot skipped after a compaction, and the hooks that call for it
+episode: >-
+  The boot after a compaction: the coordinator skipped it three times and
+  worked on without the record, and hooks now call for it
 when: 2026-09-26 to 2026-10-25
 matter: >-
   After each compaction the coordinator is to read the record again before it

@@ -1,4 +1,6 @@
-episode: The boot note, rewritten after every step
+episode: >-
+  The boot note: the coordinator rewrote it after every step instead of at the
+  compaction, by rules of its own skill
 when: 2026-11-24 to 2026-12-26
 matter: >-
   The boot note carries the state of the work across a compaction. The curator

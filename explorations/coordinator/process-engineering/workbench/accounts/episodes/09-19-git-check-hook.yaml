@@ -1,4 +1,6 @@
-episode: The platform's reminder to commit, and how it was switched off
+episode: >-
+  The cloud platform's Stop hook: its git check told the session 779 times to
+  commit and push, until a hook of the project switched it off
 when: 2026-09-19 to 2026-10-19
 matter: >-
   The cloud platform puts a program of its own into the session,

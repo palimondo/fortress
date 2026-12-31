@@ -1,4 +1,6 @@
-episode: The size of the boot, and why FACTS grew back after each cut
+episode: >-
+  Boot size: FACTS, cut three times in September, grew back, as each rung wrote
+  its findings into it
 when: 2026-09-19 to 2026-10-02
 matter: >-
   The boot is what the coordinator reads after each compaction: the protocol,

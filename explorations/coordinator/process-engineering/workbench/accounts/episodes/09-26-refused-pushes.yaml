@@ -1,4 +1,6 @@
-episode: Pushes refused by the platform's permission check
+episode: >-
+  The automatic permission check refused pushes to `main` against the curator's
+  standing order, and allow rules were added
 when: 2026-09-26 to 2026-12-08
 matter: >-
   The sessions run in Claude Code's auto mode: a second model judges each call
