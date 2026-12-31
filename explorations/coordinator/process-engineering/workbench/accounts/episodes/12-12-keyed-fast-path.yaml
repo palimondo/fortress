@@ -1,10 +1,10 @@
 episode: >-
   Fast paths for named library functions (P-190), such as "the checker's list":
   a build that a probe had keyed to library names only to measure a gain came
-  to the curator as the recommended design of the compiler, over a plan, a
-  probe, a review and the coordinator, since no stage asked whether a build is
-  a measurement or a design. The curator refused it as a hack, and the rule had
-  to be written twice
+  to the curator as the recommended design of the compiler. A plan, a probe, a
+  review and the coordinator had each passed it on, and none of them had asked
+  whether a build is a measurement or a design. The curator refused the design
+  as a hack, and the rule had to be written twice
 when: 2026-12-11 to 2026-12-13
 matter: >-
   The compiled microGPT was to get its unboxed arrays, and probes measured the
@@ -40,8 +40,10 @@ why: >-
   open questions for the curator, took them over.
 
   - The probe of the bounds checks, by Fable 5.2, offered the checker's list as
-  one of three ways, recommended none, and did not say what is wrong with this
-  one.
+  one of three ways, recommended none of the three, and did not say what is
+  wrong with this one. What its report did recommend was another build, the
+  matrix product as a Java loop, which the class loader likewise found by its
+  name.
 
   - The review that made the options for the curator out of that probe's
   report, by Opus, had been asked for each option's gain, what it touches and
@@ -66,35 +68,38 @@ done: >-
   rule means for each open option was kept out of its text, at the curator's
   word, and went to the review queue.
 
-  2. The texts that still taught the shape. A worker searched all that work
-  still reads, by words and by subject: the facts, the plan, the review queue,
-  the skills, the briefs of the workflows, and the sources of the pages that
-  the curator reads. A measured prototype stays a fact. Its entry now says too
-  that the build names library code, that P-190 rules this out as a design, and
-  which general form there is, or that none is known. Finished reports stayed
-  as they were.
+  2. The texts that still taught the shape. A worker searched every text that
+  later work still reads and acts on, by words and by subject: the facts, the
+  plan, the review queue, the skills, the briefs of the workflows, and the
+  sources of the pages that the curator reads. A measured prototype stays a
+  fact. Its entry now says too that the build names library code, that P-190
+  rules this out as a design, and which general form there is, or that none is
+  known. Finished reports stayed as they were.
 
   3. The two questions, in the skills. The brief of a probe asks the report
   which of its builds treats named library code otherwise than a program's own,
-  and which general change would give every program the same. Before the
-  coordinator passes on a recommendation, it checks it against P-190 and the
-  decisions on the subject, beside gain and cost.
+  and which general change would give every program the same. And any worker
+  who hands over a fact that rests on such a build has to say so. Before the
+  coordinator passes on a recommendation of a probe or a review, it checks it
+  against P-190 and the decisions on the subject, beside gain and cost. The
+  rules for briefing a planner or a reviewer got no such question.
 worked: >-
   All options were weighed again by the rule, and the recommendation for the
   arrays held only general forms.
 
-  What took the cost of the check away was a question that the bounds probe had
-  skipped: why a check of two indices costs 15 ns. A review of its report by
-  Fable 5.1 asked it, and a further probe answered. The comparison `0 <= c < s`
-  became a chain of library calls, each with a boxed Boolean, and at the
-  busiest place that went over the limits of the JVM's optimizer. The library's
-  three functions that make the check were rewritten with plain `<` tests in
-  the probe's copy of the tree. For C5, one of the three microGPT programs,
-  this took as much off a training step as leaving the check out altogether,
-  about a fifth where arithmetic was already unboxed. A wrong index still
-  raised the library's error. For C4 the check had cost nothing that could be
-  measured. By the estimate the rewriting is half a rung in place of two or
-  three, it serves every program, and no proof is needed.
+  The bounds check could stay, since it was made cheap. That came from a
+  question that the bounds probe had skipped: why does a check of two indices
+  cost 15 ns? A review of its report by Fable 5.1 asked it, and a further probe
+  answered. The comparison `0 <= c < s` became a chain of library calls, each
+  with a boxed Boolean, and at the busiest place that went over the limits of
+  the JVM's optimizer. The library's three functions that make the check were
+  rewritten with plain `<` tests in the probe's copy of the tree. For C5, one
+  of the three microGPT programs, this took as much off a training step as
+  leaving the check out altogether, about a fifth where arithmetic was already
+  unboxed. A wrong index still raised the library's error. For C4 the check had
+  cost nothing that could be measured. By the estimate the rewriting is half a
+  rung in place of two or three, it serves every program, and no proof is
+  needed.
 open: >-
   The rewritten check had only been measured, and was not yet in the library.
   Most of the questions on the arrays were still before the curator.
@@ -105,7 +110,7 @@ from:
     1b71bdad-b719.1 da023e06-bb4b.1,3,4,5
   why: >-
     93b53fb7-10bf.1,2,3 e67cf1b5-2583.1,2 803499d0-64aa.1 da023e06-bb4b.1
-    f5a61a29-a2bd.1,3,4
+    f5a61a29-a2bd.1,3,4 1db1b5f9-5806.1
   done: >-
     a2559bc2-ef4e.4 03db95f9-fa79.1,8,9,10 bf011934-d80f.1 7a355c43-3784.2,3,4
     7dcb7b75-c69e.2,3 b6ac31a8-b77b.1,2 0fd84d1b-d40b.3 93b53fb7-10bf.4

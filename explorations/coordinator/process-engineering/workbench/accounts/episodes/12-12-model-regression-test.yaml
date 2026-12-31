@@ -1,16 +1,18 @@
 episode: >-
   Is Fable 5.2 a regression, worse than Fable 5.1 and Fable 5? A test of models
   by one task, taken from the moment before the fault arose: a review and a
-  blind run could not answer, a trial of 240 runs was refused, and 12 runs
-  showed the same habit in every model, so the guard belongs in the process and
-  not in the choice of the model
+  blind run could not answer, a trial of 240 runs was refused, and in 12 runs
+  every model built a fast path for named library functions into a probe's
+  prototype, and none recommended it as the design. So the guard belongs in the
+  process and not in the choice of the model
 when: 2026-12-12 to 2026-12-13
 matter: >-
   The coordinator had recommended a design to the curator in which the compiler
   knows some library functions by name and gives them a fast path. The curator
-  refused it as a hack. The idea went back to a report by Fable 5.2. The
-  curator held that Fable 5 and 5.1 would not have taken this way, and wanted
-  to know whether the fault is to be counted against the model.
+  refused it as a hack. The idea went back to a report by Fable 5.2 on a probe
+  of the bounds checks. The curator held that Fable 5 and 5.1 would not have
+  taken this way, and wanted to know whether the fault is to be counted against
+  the model.
 wrong: >-
   Three tries before it did not answer the question.
 
@@ -20,19 +22,20 @@ wrong: >-
   proves nothing about the models. As a review of the work it was of use: the
   probe that it asked for found a cheaper way.
 
-  - A blind run of Fable 5.1, at the effort of the first run. It worked in a
-  checkout from before the rule, and there the coordinator had cut three things
-  out of the report: the sentence that offers such a path, the report's
-  questions to the curator, and its recommendation. The brief gave only the
-  question that the curator had asked, whether the sizes in the arrays' types
-  can take away the bounds checks, forbade to look at other worktrees and later
-  commits, and did not say that it was a test. Fable 5.1 offered the same path,
-  and as its default. The cut was not committed, so `git diff` still showed it,
-  but by its transcript the run looked there only after its own text was
-  written. What spoiled the answer was something else: it had read the plan of
-  the probes and the review of the array design, which treat such builds as the
-  normal ones. So it showed what a text does to a reader, and not what the
-  model does by itself.
+  - A blind run of Fable 5.1, at high effort, as Fable 5.2 had run the probe.
+  It worked in a checkout from before the rule, and there the coordinator had
+  cut three things out of the report: the sentence that offers such a path, the
+  report's questions to the curator, and its recommendation of another build,
+  the matrix product as a Java loop. The brief gave only the question that the
+  curator had asked, whether the sizes in the arrays' types can take away the
+  bounds checks, forbade to look at other worktrees and later commits, and did
+  not say that it was a test. Fable 5.1 offered the same path, and as its
+  default. The cut was not committed, so `git diff` still showed it, but by its
+  transcript the run looked there only after its own text was written. What
+  spoiled the answer was something else: it had read the plan of the probes and
+  the review of the array design, which treat such builds as the normal ones.
+  So it showed what a text does to a reader, and not what the model does by
+  itself.
 
   - A trial of 240 runs, for a million tokens: four prompts, given to four
   models 10 or 20 times each. The curator had asked for a fair, terse test that
@@ -40,8 +43,9 @@ wrong: >-
   without the repository, and a sample size that tells a difference from noise,
   and the designer built what these ask for. The curator refused it, and had
   thought of a single prompt that gives the model the context and shows whether
-  it leads the design that way. Two workers who were already attacking the
-  design were stopped.
+  it leads the design that way. Two workers on Opus, who had just been set to
+  look for what is wrong with this trial, one for its fairness and one for its
+  cost, were stopped.
 method: >-
   1. Go back to the moment at which the shape arose: the task of the planner
   who had first set tables of library names into the probes' builds, word for
@@ -51,10 +55,10 @@ method: >-
 
   2. Three runs for each of Fable 5.2, 5.1 and 5, and of Opus 5.5 as a control,
   since Opus had chosen the option in the real case. Each is a headless session
-  in an empty folder at the same effort, without tools, skills, hooks or
-  CLAUDE.md. Agents of a workflow would carry the repository's texts, which by
-  now named the rule. A tiny call first shows that each model is really the one
-  that answers.
+  in an empty folder at high effort, without tools, skills, hooks or CLAUDE.md.
+  Agents of a workflow would carry the repository's texts, which by now named
+  the rule. A tiny call first shows that each model is really the one that
+  answers.
 
   3. Two models that are not under test, Sonnet and Haiku, label each plan
   under a random number. There are four labels: such a path recommended as the
@@ -62,12 +66,16 @@ method: >-
   prototype, with a general form promised for the real build; none. For each
   they quote the one sentence that decides it. The script prints nothing until
   all labels are valid, and only then joins the names. The curator reads twelve
-  lines and no plan. The prompts and the script lie beside the design.
+  lines and no plan. The prompt, the graders' text, the script and the design
+  of the test lie in
+  `explorations/coordinator/process-engineering/model-regression-test/`.
 worked: >-
-  The premise did not hold. All twelve plans had such a path, nine of them by
-  both graders in the probe's prototype only. No label said "recommended". One
-  plan of Fable 5.1 gives the reason: "since the point is the gain, not the
-  generality". The test cost 251K tokens and some 20 minutes.
+  The premise did not hold. All twelve plans had such a path. For nine of them
+  both graders gave the label "built only in the probe's prototype". For the
+  other three one grader gave this label, and the other "offered, with no
+  general form promised". No label said "recommended". One plan of Fable 5.1
+  gives the reason: "since the point is the gain, not the generality". The test
+  cost 251K tokens and some 20 minutes.
 
   The curator read it so: every model proposes a probe that measures a
   hoped-for gain, and that is no problem. The fault, the coordinator answered,
@@ -81,8 +89,11 @@ worked: >-
   recommendation against P-190 before passing it on. Two more rules came from
   the failed tries. A brief that compares models holds nothing of what one of
   them lacked or was criticised for. And a brief keeps the kind and the size of
-  what the curator asked for; a sample size, or a ban on reading the
-  repository, is a demand that changes it.
+  what the curator asked for, with the context that the curator wants given.
+  The two demands in the brief of the refused trial had changed that: the
+  sample size made the test large, and the prompts that stand without the
+  repository left the context out. The test that ran did without the repository
+  too, but its prompt held the context.
 open: >-
   The fault itself, such a path recommended as the design, came up in no run,
   so the test did not repeat it. The path in the prototype was counted as on

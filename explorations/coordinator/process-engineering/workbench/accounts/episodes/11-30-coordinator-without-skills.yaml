@@ -1,9 +1,9 @@
 episode: >-
-  Do the skills make the coordinator worse? The experiment with an unskilled
-  Fable 5.2, the coordinator without its skills: after a /clear it worked for a
-  day with no skill loaded and made the mistakes that the skills guard against,
-  so the skills were not their cause; the curator gave the coordinator's role
-  back to Opus
+  Do the skills make the coordinator worse? The experiment "unskilled Fable",
+  the coordinator on Fable 5.2 without its skills: after a /clear it worked for
+  a day with no skill loaded and still made mistakes that the skills guard
+  against, so these come without the skills too. Whether the skills add to them
+  was not tested. The curator gave the coordinator's role back to Opus
 when: 2026-11-30
 matter: >-
   The curator was tired of the coordinator on Fable 5.2, which went over
@@ -14,8 +14,9 @@ matter: >-
 method: >-
   1. A /clear in the same cloud session, and no compaction, since after a
   compaction the app puts cut copies of the loaded skills back into the
-  context. The container, the transcript backup and the push rules stay. The
-  hook that orders the boot fires only after a compaction. What the old
+  context. The container, the transcript backup, and the settings with the
+  hooks and with the list of commands that run without asking stay as they are.
+  The hook that orders the boot fires only after a compaction. What the old
   conversation held is gone from the context for good. The way back is an
   ordinary boot, so the boot note was kept an ordinary one.
 
@@ -45,17 +46,20 @@ method: >-
   belongs.
 worked: >-
   The session's log shows that no skill was loaded; of their files the session
-  read only the part on committing. It made mistakes that, as the curator
-  remarked, the skills guard against and the coordinator with skills made as
-  well. The session passed on a report that nobody had read. It gave advice
-  from a worker's one-sentence summary, although it had seen that the summary
-  contradicted its own table. It recommended to build an index that the project
-  had already. It stated a time without looking at the clock, took a joke of
-  the curator's for a hypothesis and listed evidence for it, and reported that
-  a decision lacks one of the curator's reasons, since it had searched for the
-  words and not for what they mean. The curator found it as frustrating to work
-  with as the coordinator. The session took this manner for the model's own,
-  which nothing proved.
+  read only the part on committing. It made mistakes against which, as the
+  curator remarked, the skills hold rules, and which the coordinator had made
+  all the same with the skills loaded. The session passed on a report that
+  nobody had read. It gave advice from a worker's one-sentence summary,
+  although it had seen that the summary contradicted its own table. It
+  recommended to build an index that the project had already. It stated a time
+  without looking at the clock, took a joke of the curator's for a hypothesis
+  and listed evidence for it, and reported that a decision lacks one of the
+  curator's reasons, since it had searched for the words and not for what they
+  mean. The curator found it as frustrating to work with as the coordinator
+  with skills, and the experiment's report concluded that the skills were not
+  the cause of that. The session held that its manner was most likely the
+  model's own, since it had not read the coordinator skill. Nothing that day
+  proved it.
 
   The worker's design and that of the empty folder were nearly the same: a few
   files with hard limits, rewritten in place, old material deleted or moved to
@@ -89,14 +93,18 @@ done: >-
   That evening the coordinator's role went back to Opus 5.5 at extra high
   effort. Work for Fable was to run on Fable 5.1, and on 5.2 only if the
   curator asks for it, until a newer version is out. The scripts of the
-  workflows have named the version since. The experiment's report keeps two
-  lessons for briefs, and no skill had them that day: a worker's short answer
-  says of each finding whether it is recorded already, and where; and a report
-  must be readable for somebody who has not seen the brief.
+  workflows were changed the same evening. Where they run Fable, they now name
+  Fable 5.1, and no longer the short name `fable`, which stood for the newest
+  version. The experiment's report keeps two lessons for briefs, and no skill
+  had them that day: a worker's short answer says of each finding whether it is
+  recorded already, and where; and a report must be readable for somebody who
+  has not seen the brief.
 open: >-
   Whether reading the skills whole makes a worker's writing worse was not
   tested. It was one day with one session, whose context grew to some 600K
-  tokens, and no coordinator with skills was given the same tasks.
+  tokens, and no coordinator with skills was given the same tasks. So the day
+  shows that the mistakes come without the skills too, and not whether the
+  skills make them more or fewer.
 from:
   matter: >-
     8909969f-00fc.3,4,6,7 3ba37106-64ee.1 2c7830a5-d6e0.1 ce906a28-c4bb.18

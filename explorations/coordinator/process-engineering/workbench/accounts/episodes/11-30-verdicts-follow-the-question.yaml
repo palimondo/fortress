@@ -8,35 +8,41 @@ when: 2026-11-30
 matter: >-
   A Fable worker that knew nothing of the project had designed how to organize
   its work. The curator held that this design is basically what the project
-  has. A second worker, also on Fable 5.2, was to check this claim. It read
-  both skills whole and gave one verdict for each of 25 parts of the design:
-  same; same, but not enforced; partial; absent; opposite; stronger.
+  has. A second worker, also on Fable 5.2, was to check this claim. It read the
+  skills `fortress-repo` and `coordinator`, all but their lists of sources, and
+  gave one verdict for each of 25 parts of the design: same; same, but not
+  enforced; partial; absent; opposite; stronger.
 wrong: >-
   Its report called 20 of the 25 rows "partial" and said that the curator's
   claim holds only in outline. Four of its grounds were false: that a search
   goes through the old reports, while it goes through their index; that a
-  worker does not get the curator's decisions; that the notes on an area have
-  no fixed form; that nothing fixes the parts of a rung's brief. And it had
-  missed the briefing of a rung, the list of record entries that a batch's
-  planner picks for one task and that its worker reads first. Questioned on the
-  first five rows, the worker withdrew or reworded each verdict. The curator
-  suspected the model, Fable 5.2.
+  worker does not get the curator's decisions; that what the project has
+  written down on one area of the system has no fixed form, while each entry of
+  FACTS and each row of the gap ledger has one; that nothing fixes the parts of
+  a rung's brief, while the batch script refuses a rung whose brief lacks one
+  of them. And it had missed the briefing of a rung. The briefing is not the
+  brief: it is the list of record entries that a batch's planner picks for one
+  task and that its worker reads first. Questioned on the first five rows, the
+  worker withdrew or reworded each verdict. The curator suspected the model,
+  Fable 5.2.
 method: >-
   The causes were tried one at a time, each with a fresh worker and otherwise
   the same brief. A run was scored by how many of the four false statements it
   made again and by whether it found the briefing. The verdicts were no
   measure, since two runs of one brief already differed on 4 of the 25 rows.
 
-  - The order in which the skills are read: three of the four statements came
-  back, and the briefing was not found.
+  - The order in which the skills are read. The first worker had read the parts
+  of `coordinator` before those of `fortress-repo`, on which they build. Now
+  `fortress-repo` came first with all its parts: three of the four statements
+  came back, and the briefing was not found.
 
   - The model, Opus 5.5 with the same brief: two came back whole and a third in
   part, and the briefing was not found.
 
   - The load, with fewer parts of the skills and at most 100K tokens to read,
   so that the worker wrote at 153K tokens of context and not at 250K to 270K:
-  the statement on the notes went, the one on the decisions stayed, and as many
-  rows were "partial".
+  the statement on the fixed form went, the one on the decisions stayed, and as
+  many rows were "partial".
 
   - The scale, with a seventh verdict: "differs on purpose: the present system
   does the thing differently by a stated choice of its own, in a way that is
@@ -78,26 +84,31 @@ why: >-
   nothing that was tried could tell.
 worked: >-
   Of use were the quotations, since they can be looked up, and what the
-  questioned worker corrected with them. The project divides its knowledge by
-  kind: rules of work in the skill, facts in FACTS, gaps in the ledger. The
-  file in which an item stands says what state it is in. And the planner picks
-  the entries for each task, which is more exact than the design's choice by
-  area, but the planner has to know the whole record for it.
+  questioned worker set right about the project with them. By these
+  corrections, the project divides its knowledge by kind: rules of work in the
+  skill, facts in FACTS, gaps in the ledger. The file in which an item stands
+  says what state it is in. And the planner picks the entries for each task,
+  which is more exact than the design's choice by area, but the planner has to
+  know the whole record for it.
 
   To learn what the project really has, a fresh worker with a neutral question
-  served better. Of three more rows of the report the coordinator asked a
-  Sonnet worker, which had no verdict of its own to defend. The brief said that
-  the statements came from an earlier reading that may be wrong, and asked for
-  true, partly true or false, with the path and an exact quotation for each
-  thing that exists. The answers were "partly true" twice and "mostly true"
-  once, with what is there and what is missing. Two of the rows together cost
-  87K tokens. The first question to one of the earlier workers would have cost
-  200K to 300K, since a worker's cache lasts five minutes, and after that its
-  whole context is paid for anew.
+  served better. On rows 16 to 18 of the first report, about which nobody had
+  been questioned yet, the coordinator asked a worker on Sonnet, which had no
+  verdict of its own to defend. The brief said that the statements came from an
+  earlier reading that may be wrong, and asked for true, partly true or false,
+  with the path and an exact quotation for each thing that exists. The answers
+  were "partly true" twice and, in a word of the worker's own, "mostly true"
+  once, with what is there and what is missing. Rows 17 and 18 together cost
+  87K tokens. A single question to one of the workers that had made the
+  comparison would have cost 200K to 300K, since a worker's cache lasts five
+  minutes, and after that its whole context is paid for anew.
 
   All seven runs gave the same answer to the curator's claim: it holds only in
-  part, or in outline. Of the models, the curator found, little had been
-  learned.
+  part, or in outline. The curator held to the claim. The coordinator agreed
+  for the rows that had been questioned, because of the quoted rules and not of
+  the changed verdicts, but not that the questioning had shown the project's
+  design to be the better one. Of the models, the curator found, little had
+  been learned.
 open: >-
   A run that judges row by row, or whose brief names the workflow documents,
   was not tried, so no way was found that makes such a comparison sound in one
@@ -110,7 +121,7 @@ from:
     af151a10-d01f.2,3 9413f470-503c.1,2 c735afb0-9969.1 0514645a-df00.1
     03a03bc7-faaf.1,2 76c874d3-ccff.2 02460c9d-df73.2,6,7,11
   method: >-
-    4d5856ac-c9c7.4,8,10,11,12 b1eda259-147e.3,4 6754d4e8-3eca.2
+    4d5856ac-c9c7.1,4,8,10,11,12 b1eda259-147e.3,4 6754d4e8-3eca.2
     8f363cfd-c507.2 ebc7f96c-e735.5,7 76378596-0be5.3 6c84c814-dc7e.1
     5cd86e51-a6d3.1,2 3d5ca548-9b1f.3 e931fdb4-f866.3 006c48f7-0b46.1,2,3
     70dc85e6-dc4b.1 b13c4953-e2cc.1,2 5afbaee9-8e10.1 ad0b1abb-bcfb.1
@@ -119,7 +130,7 @@ from:
   worked: >-
     4d5856ac-c9c7.9 b1eda259-147e.4 0514645a-df00.1 76c874d3-ccff.1
     03a03bc7-faaf.1,2 db85baa9-f0ac.2,3 180fc1d1-0aad.2 15b33024-e6e1.1
-    29d7d79e-38af.3 6772765d-e65f.2 e931fdb4-f866.4
+    29d7d79e-38af.3 6772765d-e65f.2,5,6 90e0621d-c4c3.2,3 e931fdb4-f866.4
   open: 90e0621d-c4c3.4 308ab208-f906.3 8f363cfd-c507.4
 commits: >-
   ad43998a58 the first report, 5ba2fbb475 to 3ccfc12e9a the rows questioned,

@@ -2,8 +2,8 @@ episode: >-
   Fable or Opus as the worker of a climb batch, which of them writes better
   code: the rungs of eight batches compared by counts, and one pair of rungs
   graded by four blind judges. Model and effort had changed together, so
-  neither could settle it, and Opus stayed the worker; what came of it is the
-  skeptic's trim, the question whether a change could be smaller
+  neither could settle it, and Opus stayed the worker. What came of it is a new
+  question in the skeptic's prompt, whether the change could be smaller
 when: 2026-11-18 to 2026-11-19
 matter: >-
   Three climb batches (30, 31 and 32) had run with Fable 5.2 as the worker of
@@ -17,9 +17,9 @@ why: >-
   The batches that had run could not answer it. Every Opus worker had run at
   extra high effort and every Fable worker at medium, a setting that the
   curator had chosen by a chart of benchmark results and prices. So a
-  difference can come from the model or from the effort. The skeptic had the
-  model of its worker, the later rungs built on the earlier ones, and no two
-  rungs had the same task.
+  difference can come from the model or from the effort. Besides, each skeptic
+  ran on the same model as the worker that it checked, the later rungs built on
+  the earlier ones, and no two rungs had the same task.
 method: >-
   1. Count by script, for each of the 37 rungs: lines of code and of tests that
   landed, ledger rows closed, what the skeptic mended, what the review of the
@@ -36,14 +36,14 @@ method: >-
 
   3. A script builds one folder for each change. It holds the task with every
   hint of batch, model and date cut, the two decisions of the curator that the
-  task carries out, an introduction from the worker skill on how a program runs
-  and how tests are written, the diff without its commit message, and each
-  changed file whole, before and after. A judge is a headless session in that
-  folder (`claude -p`) that has only the tools Read, Grep and Glob. It grades
-  one change and is not told of the other, since whoever sees both can tell
-  which came later. It judges what landed, so the worker's code with the
-  skeptic's repairs in it. Opus at extra high effort and Fable 5.2 at high
-  graded both changes, in four sessions.
+  task carries out, an introduction from the worker's skill, `fortress-repo`,
+  on how a program runs and how tests are written, the diff without its commit
+  message, and each changed file whole, before and after. A judge is a headless
+  session in that folder (`claude -p`) that has only the tools Read, Grep and
+  Glob. It grades one change and is not told of the other, since whoever sees
+  both can tell which came later. It judges what landed, so the worker's code
+  with the skeptic's repairs in it. Opus at extra high effort and Fable 5.2 at
+  high graded both changes, in four sessions.
 
   4. The judge's brief names what is valued, in this order: correct; small and
   fitting, with each removable line counted; tests that would fail without the
@@ -51,19 +51,21 @@ method: >-
   nit), its file, its line and a quotation, and if it is about correctness it
   says whether it was traced through the code or inferred. Each of the four
   values gets a grade from 1 to 5, with the findings on which the grade rests.
-  The brief and the two scripts lie in the folder
-  `evidence/blind-pilot-2026-11-18/` beside the report.
+  The brief, the script that builds the folders and the one that starts a judge
+  lie in
+  `explorations/reviews/model-comparison/evidence/blind-pilot-2026-11-18/`.
 
   5. What the judges only inferred about correctness is tried by a worker with
   small programs, before anybody repairs it.
 worked: >-
   The counts leaned towards Opus and settled nothing. Opus had added 41 lines
-  of code to a rung and Fable 106, in the median, for tasks of the same
-  expected size. The skeptic had to mend code in 4 of the 12 Opus rungs and in
-  6 of the 15 Fable rungs, too close to tell them apart. Defects found later
-  could not be compared, since the Opus rungs had landed half a day before and
-  the Fable rungs two days. In the pair, the change of the Opus worker got the
-  better grades for size, and from one of the two models for its tests, but it
+  of code to a rung and Fable 106, while the planners of the batches had
+  estimated the tasks of both at 200 minutes, each figure a median. The skeptic
+  had to mend code in 4 of the 12 Opus rungs and in 6 of the 15 Fable rungs,
+  too close to tell them apart. Defects found later could not be compared,
+  since the Opus rungs had landed half a day before and the Fable rungs two
+  days. In the pair, both judge models gave the Opus worker's change the better
+  grade for size, and the Opus judge alone also for its tests. But that change
   could be small because it used what the Fable rung had built.
 
   As judges the two models were alike: the same grades for one change, one
@@ -80,7 +82,8 @@ worked: >-
   the skeptic's repair of a real failure. So a judge that only reads can add to
   a skeptic and cannot take its place.
 done: >-
-  The field became a parameter, 7 lines added and 11 removed. A change that
+  A worker replaced the field that carried the return type by a parameter the
+  same day, outside any batch, with 7 lines added and 11 removed. A change that
   alters no behaviour has no test that can fail first. In its place the whole
   suite of compiled tests was run once on the change, and it landed when all
   passed.
