@@ -244,7 +244,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     private final ParallelismAnalyzer pa;
     private final FreeVariables fv;
     private final FreeVarTypes fvt;
-    private final Map<IdOrOpOrAnonymousName, MultiMap<Integer, Functional>> topLevelOverloads;
+    private final Map<IdOrOpOrAnonymousName, Set<Functional>> topLevelOverloads;
     private final MultiMap<String, Function> exportedToUnambiguous;
     /**
      * Name+sigs that have been "taken" by overloaded functions already emitted.
@@ -625,7 +625,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         }
         
         this.topLevelOverloads =
-            sizePartitionedOverloads(augmentedFunctions);
+            overloads(augmentedFunctions);
 
         this.topLevelOverloadedNamesAndSigs = new NamingCzar.OverloadNames();
         this.lexEnv = new BATree<String,VarCodeGen>(StringHashComparer.V);
@@ -902,7 +902,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             if (e.apart()) {
                 Set<Functional> among = new HashSet<Functional>();
                 for (ClassPlan.Member m : e.among()) among.add(atInstance(m));
-                OverloadSet os = choice.make(thisApi(), e.asked.instance.replaceIn(e.asked.functional.name()), typeAnalyzer, among, e.asked.functional.parameters().size());
+                OverloadSet os = choice.make(thisApi(), e.asked.instance.replaceIn(e.asked.functional.name()), typeAnalyzer, among);
                 os.takeNamesIn(typeLevelOverloadedNamesAndSigs);
                 os.generateDefinitionFor(atInstance(e.asked), cw);
             }
@@ -1056,52 +1056,22 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     }
 
     /*
-     * Stops where the bridge from the declaration p, at its instance inst, to the declaration
-     * o that overrides it cannot be compiled yet: where either has a varargs parameter, one
-     * JVM parameter that holds the array of its arguments, and the other not the same
-     * (sameVarargs), since the bridge hands each JVM parameter on as it is.
+     * Of chosen, the declarations among which the component's dispatch methods choose, those whose
+     * instances a closure table caches, a generic one or a functional method of a generic trait,
+     * in the order in which the component class declares the tables and its static initializer
+     * makes them: by name, then by the declaration's place (Span.comparePlaces).  chosen iterates in the order of
+     * the Functionals' identity hashes, so that two compiles of one source wrote the fields in
+     * two orders (R-996).  The sort is stable, and reads no identity hash and no absolute path.
      */
-    private void checkOverrideCompilable(Functional p, StaticTypeReplacer inst, Functional o) {
-        if (!sameVarargs(p, inst, o))
-            throw sayWhat(o.name(), "Can't compile an override of or by a varargs method yet, " +
-                          "where the two do not have the same varargs parameter.");
-    }
-
-    /*
-     * Neither p, at its instance inst, nor o has a varargs parameter, or both have as many
-     * parameters and their varargs parameters one type.
-     */
-    private boolean sameVarargs(Functional p, StaticTypeReplacer inst, Functional o) {
-        List<Param> ps = p.parameters();
-        List<Param> os = o.parameters();
-        boolean pv = !ps.isEmpty() && NodeUtil.isVarargsParam(ps.get(ps.size() - 1));
-        boolean ov = !os.isEmpty() && NodeUtil.isVarargsParam(os.get(os.size() - 1));
-        if (!pv && !ov) return true;
-        return pv && ov && ps.size() == os.size() &&
-            typeAnalyzer.equiv(inst.replaceIn(ps.get(ps.size() - 1).getVarargsType().unwrap()),
-                               os.get(os.size() - 1).getVarargsType().unwrap());
-    }
-
-    /*
-     * The declarations of the component's overloaded names whose instances a closure table
-     * caches, a generic one or a functional method of a generic trait, in the order in which
-     * the component class declares the tables and its static initializer makes them: by name,
-     * then by the declaration's place (Span.comparePlaces).  topLevelOverloads holds each
-     * name's declarations in sets that iterate in the order of the Functionals' identity
-     * hashes, so that two compiles of one source wrote the fields in two orders (R-996).  The
-     * sort is stable, and reads no identity hash and no absolute path.
-     */
-    private static List<Functional> tabledInWrittenOrder(Map<IdOrOpOrAnonymousName, MultiMap<Integer, Functional>> overloads) {
+    private static List<Functional> tabledInWrittenOrder(Set<Functional> chosen) {
         final List<edu.rice.cs.plt.tuple.Pair<String, Functional>> out =
             new ArrayList<edu.rice.cs.plt.tuple.Pair<String, Functional>>();
-        for (Map.Entry<IdOrOpOrAnonymousName, MultiMap<Integer, Functional>> e : overloads.entrySet())
-            for (Set<Functional> paramDefns : e.getValue().values())
-                for (Functional def : paramDefns)
-                    if (def.staticParameters().size() > 0 ||                              //if method generic
-                            ( def instanceof FunctionalMethod &&                          //or if it is a functional method
-                              ((FunctionalMethod) def).traitStaticParameters().size() > 0 //and the defining trait is generic
-                            ))                                                            //then need a cache for instantiations
-                        out.add(new edu.rice.cs.plt.tuple.Pair<String, Functional>(NodeUtil.nameString(e.getKey()), def));
+        for (Functional def : chosen)
+            if (def.staticParameters().size() > 0 ||                              //if method generic
+                    ( def instanceof FunctionalMethod &&                          //or if it is a functional method
+                      ((FunctionalMethod) def).traitStaticParameters().size() > 0 //and the defining trait is generic
+                    ))                                                            //then need a cache for instantiations
+                out.add(new edu.rice.cs.plt.tuple.Pair<String, Functional>(NodeUtil.nameString(def.name()), def));
         Collections.sort(out, new Comparator<edu.rice.cs.plt.tuple.Pair<String, Functional>>() {
             public int compare(edu.rice.cs.plt.tuple.Pair<String, Functional> a,
                                edu.rice.cs.plt.tuple.Pair<String, Functional> b) {
@@ -1136,28 +1106,6 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             return c;
         }
     };
-
-    /*
-     * Stops at an override that keeps a declaration from the type of plan and that cannot be
-     * compiled yet (checkOverrideCompilable): the type's own, or one that it inherits through
-     * another than its first supertrait, whose class has been checked.  Stops too at a varargs
-     * method beside another between which the class would have to choose.
-     */
-    private void checkCompilable(ClassPlan plan) {
-        List<TraitTypeWhere> extendsClause = NodeUtil.getExtendsClause(currentTraitObjectDecl);
-        Set<Functional> viaFirst = Collections.newSetFromMap(new java.util.IdentityHashMap<Functional, Boolean>());
-        if (payloadObjectSuper == null && !extendsClause.isEmpty() && extendsClause.get(0).getBaseType() instanceof TraitType)
-            for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> f :
-                     STypesUtil.allMethods((TraitType) extendsClause.get(0).getBaseType(), typeAnalyzer).secondSet())
-                viaFirst.add(f._1());
-        for (scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType> h :
-                 hiddenByPlace(STypesUtil.overriddenNotProvided(plan.type, typeAnalyzer)))
-            if (!viaFirst.contains(h._4())) checkOverrideCompilable(h._1(), h._2(), h._4());
-        ClassPlan.Member varargs = plan.varargsBesideAnother(viaFirst);
-        if (varargs != null)
-            throw sayWhat((ASTNode) varargs.functional().name(), "Can't compile a varargs method beside another of its name with as many parameters yet, " +
-                          "where some arguments can fit both.");
-    }
 
     /* The inherited declarations that stand in dispatches of the current trait or object, by their instances there. */
     private final Map<Functional, ClassPlan.Member> inheritedMembers = new java.util.IdentityHashMap<Functional, ClassPlan.Member>();
@@ -1199,10 +1147,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
     /**
      * The declarations among which the dispatch methods of the current trait or object choose, by
-     * name and number of parameters, from the choices of its plan.
+     * name, from the choices of its plan.
      */
-    private Map<IdOrOpOrAnonymousName, MultiMap<Integer, Functional>> dispatched(Map<String, ClassPlan.Entry> entries) {
-        Map<IdOrOpOrAnonymousName, MultiMap<Integer, Functional>> out = new HashMap<IdOrOpOrAnonymousName, MultiMap<Integer, Functional>>();
+    private Map<IdOrOpOrAnonymousName, Set<Functional>> dispatched(Map<String, ClassPlan.Entry> entries) {
+        Map<IdOrOpOrAnonymousName, Set<Functional>> out = new HashMap<IdOrOpOrAnonymousName, Set<Functional>>();
         dispatchSlots.clear();
         for (ClassPlan.Entry e : entries.values()) {
             if (e.kind != ClassPlan.Kind.DISPATCH || e.inherited) continue;
@@ -1211,9 +1159,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             for (ClassPlan.Member m : e.among()) {
                 Functional f = atInstance(m);
                 IdOrOpOrAnonymousName name = m.instance.replaceIn(m.functional.name());
-                MultiMap<Integer, Functional> byCount = out.get(name);
-                if (byCount == null) out.put(name, byCount = new MultiMap<Integer, Functional>(DefaultComparator.<Integer>normal()));
-                byCount.putItem(f.parameters().size(), f);
+                Set<Functional> named = out.get(name);
+                if (named == null) out.put(name, named = new HashSet<Functional>());
+                named.add(f);
             }
         }
         return out;
@@ -2176,7 +2124,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         // of this component, and, for the arms of its calls' overload sets, of an api's
         // or of this component's where the name has no other declaration here
         Set<String> tables = new java.util.LinkedHashSet<String>();
-        for (Functional def : tabledInWrittenOrder(this.topLevelOverloads))
+        for (Functional def : tabledInWrittenOrder(topLevelOverloadedNamesAndSigs.chosen()))
             //table name built off the unambiguous name for the function definition (includes line numbers)
         {
             tables.add(Naming.cacheTableName(def.unambiguousName().getText()));
@@ -2185,8 +2133,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         }
         Set<String> callersTables = new java.util.TreeSet<String>();
         for (RewrittenSet named : rewrittenSets.values())
-            for (OverloadSet.AmongApis os : named.sets.values())
-                callersTables.addAll(os.callersTables());
+            if (named.set != null) callersTables.addAll(named.set.callersTables());
         tables.addAll(callersTables);
         for (String tableName : tables) {
             
@@ -4009,8 +3956,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * declarations' arrow types at the static arguments sargs.  A parameter of an arrow type that
      * receives the value takes the closure of the declaration that a call at that type would
      * choose (declarationReceivedAt).  Else the value is the overloaded function: at each number
-     * of arguments, the closure of the one declaration that takes it, or of the dispatch among
-     * them; for more numbers than one, one function made of these closures (OverloadedFunction).
+     * of JVM parameters, the closure of the one declaration that takes them, or of the dispatch
+     * among them; for more numbers than one, one function made of these closures
+     * (OverloadedFunction).
      */
     private void overloadedValue(FnRef x, List<StaticArg> sargs, Type received) {
         RewrittenSet named = rewrittenSets.get(x.getNames().get(0).getText());
@@ -4026,35 +3974,32 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             open = open || !a.getInfo().getStaticParams().isEmpty() ||
                 a.getDomain() instanceof TupleType && ((TupleType) a.getDomain()).getVarargs().isSome();
         }
-        Map<Integer, Entry> functions = new TreeMap<Integer, Entry>();
-        for (int count : new TreeSet<Integer>(named.members.keySet())) {
-            List<OverloadSet.TaggedFunctionName> members = new ArrayList<OverloadSet.TaggedFunctionName>();
-            for (OverloadSet.TaggedFunctionName f : named.members.get(count))
-                if (STypesUtil.staticArgsMatchStaticParams(Lists.toList(sargs), Lists.toList(f.getF().staticParameters()), typeAnalyzer)
-                    && sigs.contains(entryAt(f, sargs).signature()))
-                    members.add(f);
-            OverloadSet among = named.sets.get(count);
-            List<OverloadSet.TaggedFunctionName> takers = new ArrayList<OverloadSet.TaggedFunctionName>();
-            for (OverloadSet.TaggedFunctionName f : members)
-                if (entryAt(f, sargs).signature().equals(takenSig)) takers.add(f);
-            if (!takers.isEmpty()) {
-                memberValue(x, among, takers, sargs).pushClosure(mv);
-                return;
-            }
-            /* The declaration taken can stand among those of another number of arguments. */
-            if (taken != null || members.isEmpty() || open) continue;
-            Entry function = memberValue(x, among, members, sargs);
-            if (function == null)
-                throw sayWhat(x, "Can't compile this reference to an overloaded function yet: no parameter of an arrow type receives it, " +
-                              "and no declaration of " + count + " parameters is less specific than each other one");
-            if (functions.put(function.parameters.size(), function) != null)
-                throw sayWhat(x, "Can't compile this reference to an overloaded function yet: no parameter of an arrow type receives it, " +
-                              "and one declaration takes a tuple and another its elements");
+        /* By their numbers of JVM parameters, those that take sargs; and those of them that have the signature taken. */
+        Map<Integer, List<OverloadSet.TaggedFunctionName>> members = new TreeMap<Integer, List<OverloadSet.TaggedFunctionName>>();
+        List<OverloadSet.TaggedFunctionName> takers = new ArrayList<OverloadSet.TaggedFunctionName>();
+        for (OverloadSet.TaggedFunctionName f : named.members) {
+            if (!STypesUtil.staticArgsMatchStaticParams(Lists.toList(sargs), Lists.toList(f.getF().staticParameters()), typeAnalyzer)) continue;
+            Entry e = entryAt(f, sargs);
+            if (!sigs.contains(e.signature())) continue;
+            members.computeIfAbsent(e.parameters.size(), n -> new ArrayList<OverloadSet.TaggedFunctionName>()).add(f);
+            if (e.signature().equals(takenSig)) takers.add(f);
+        }
+        if (!takers.isEmpty()) {
+            memberValue(x, named.set, takers, sargs).pushClosure(mv);
+            return;
         }
         if (open)
             throw sayWhat(x, "Can't compile this reference to an overloaded function yet: no parameter of an arrow type receives it, " +
                           "and a declaration has static parameters or varargs");
-        if (functions.isEmpty()) throw sayWhat(x, "Can't find the declarations of the overloaded name at its type");
+        if (taken != null || members.isEmpty()) throw sayWhat(x, "Can't find the declarations of the overloaded name at its type");
+        Map<Integer, Entry> functions = new TreeMap<Integer, Entry>();
+        for (Map.Entry<Integer, List<OverloadSet.TaggedFunctionName>> m : members.entrySet()) {
+            Entry function = memberValue(x, named.set, m.getValue(), sargs);
+            if (function == null)
+                throw sayWhat(x, "Can't compile this reference to an overloaded function yet: no parameter of an arrow type receives it, " +
+                              "and no declaration of " + m.getKey() + " parameters is less specific than each other one");
+            functions.put(m.getKey(), function);
+        }
         if (functions.size() == 1)
             functions.values().iterator().next().pushClosure(mv);
         else
@@ -4063,7 +4008,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
     /*
      * The function that the declarations members of the reference x are at the static arguments sargs: the dispatch
-     * among them, which the set among of their number of parameters writes, else the one member's
+     * among them, which the set among writes, else the one member's
      * entry.  Of members that take the same arguments there, as generic declarations that only
      * their static parameters' bounds tell apart, a call runs the most specific, so it is that
      * one's.  Null where members of different signatures have no dispatch method.
@@ -4284,9 +4229,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     /*
      * The one reading of the template class that a call of x with static arguments names: its
      * class at the decoration given, the function fn of pkgClass.  Where x names an overload set
-     * of this component whose principal member at x's number of parameters is generic, the set
-     * gives it from its principal member, as it writes its template; where one generic member
-     * alone has that number, x names that member's own template.  Otherwise x names its
+     * of this component whose principal member is generic, the set gives it from its principal
+     * member, as it writes its template; where one generic member alone takes as many JVM
+     * parameters as x, x names that member's own template (templateInSet).  Otherwise x names its
      * declaration's own template, at x's overloading schema, or at arrow where x has none or has
      * Any.  Where x writes its static arguments, it is the template that they reach (writtenEntry).
      */
@@ -4311,19 +4256,22 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
     /*
      * The template's entry, at the static arguments at, that this component's overload set gives
-     * a call of x: the dispatch method of the principal member at x's number of parameters, or
-     * the one generic member of that number.  Null where x names no such set or a plain member's
-     * method, and where at holds an argument for a variable of a where clause, which no template has.
+     * a call of x: the dispatch method of the principal member, of the whole set or of those that
+     * take as many JVM parameters as x, or the one generic member that does.  Null where x names no
+     * such set or a plain member's method, and where at holds an argument for a variable of a where
+     * clause, which no template has.
      */
     private Entry templateInSet(FunctionalRef x, List<StaticArg> at) {
         IdOrOp n = x.getNames().get(0);
         RewrittenSet named = n.getApiName().isSome() ? null : rewrittenSets.get(n.getText());
         if (named == null) return null;
-        for (int count : parameterCounts(x.getInfo().getExprType().unwrap(null))) {
-            OverloadSet set = named.sets.get(count);
-            OverloadSet.TaggedFunctionName g = named.alone(count);
-            List<StaticParam> statics = set != null && set.hasPrincipalMember() ? set.templateStaticParams()
-                : g != null ? g.getF().staticParameters() : null;
+        List<List<OverloadSet.TaggedFunctionName>> asked = new ArrayList<List<OverloadSet.TaggedFunctionName>>();
+        asked.add(new ArrayList<OverloadSet.TaggedFunctionName>(named.members));
+        for (int count : parameterCounts(x.getInfo().getExprType().unwrap(null))) asked.add(named.taking(count));
+        for (List<OverloadSet.TaggedFunctionName> members : asked) {
+            OverloadSet set = named.set == null ? null : named.set.setAmong(members);
+            OverloadSet.TaggedFunctionName g = set != null || members.size() != 1 ? null : members.get(0);
+            List<StaticParam> statics = set != null ? set.templateStaticParams() : g != null ? g.getF().staticParameters() : null;
             if (statics == null || statics.isEmpty()) continue;
             if (at != null && at.size() != statics.size()) return null;
             if (g == null) return x.isStaticArgsWritten() ? set.writtenEntry(at, cw) : set.entry(at);
@@ -4333,13 +4281,14 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         return null;
     }
 
-    /* The numbers of parameters that a declaration of the arrow type t can have: the
-       elements of its domain, and one, a parameter of the domain's own type. */
+    /* The numbers of JVM parameters that a declaration of the arrow type t can have: the
+       elements of its domain, with the array of a varargs one, and one, a parameter of the
+       domain's own type. */
     private static int[] parameterCounts(Type t) {
         if (!(t instanceof ArrowType)) return new int[0];
         Type d = ((ArrowType) t).getDomain();
-        return d instanceof TupleType && ((TupleType) d).getVarargs().isNone() ?
-            new int[] { ((TupleType) d).getElements().size(), 1 } : new int[] { 1 };
+        return d instanceof TupleType
+            ? new int[] { ((TupleType) d).getElements().size() + (((TupleType) d).getVarargs().isSome() ? 1 : 0), 1 } : new int[] { 1 };
     }
 
     /*
@@ -5179,10 +5128,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         amongMembers = plan.underItsConditions();
         Map<String, ClassPlan.Entry> planned =
             plan.classEntries(payload != null ? null : ClassPlan.ofFirstSupertrait(extendsC, typeAnalyzer, thisApi()), exportedTraits());
-        checkCompilable(plan);
         cw.atInstance(plan.atInstance(planned));
         cw.startBridges();
-        Map<IdOrOpOrAnonymousName, MultiMap<Integer, Functional>> overloads = dispatched(planned);
+        Map<IdOrOpOrAnonymousName, Set<Functional>> overloads = dispatched(planned);
         OverloadSet.Factory choice = new OverloadSet.TraitOrObjectFactory(Entry.Call.CLASS, cnb, this);
         if (OVERLOADED_METHODS)
             typeLevelOverloadedNamesAndSigs =
@@ -5898,10 +5846,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         /* The bridges from inherited declarations and the dispatch methods among them, each
          * where the trait's own methods leave its name and descriptor free (CodeGenClassWriter). */
         Map<String, ClassPlan.Entry> planned = plan.classEntries(ClassPlan.ofFirstSupertrait(extendsC, typeAnalyzer, thisApi()), exportedTraits());
-        newcg.checkCompilable(plan);
         newcg.cw.atInstance(plan.atInstance(planned));
         newcg.cw.startBridges();
-        Map<IdOrOpOrAnonymousName, MultiMap<Integer, Functional>> overloads = newcg.dispatched(planned);
+        Map<IdOrOpOrAnonymousName, Set<Functional>> overloads = newcg.dispatched(planned);
         
         if (OVERLOADED_METHODS)
             newcg.typeLevelOverloadedNamesAndSigs =
@@ -7276,7 +7223,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      */
     private void partiallyAssumedCall(FunctionalRef x, String pkgClass, String mname, String ownMname,
                                       String sig, List<Expr> args) {
-        OverloadSet os = topLevelOverloadSet(mname, args.size());
+        OverloadSet os = topLevelOverloadSet(mname);
         OverloadSet.TaggedFunctionName resolved = os == null ? null : os.memberWithSignature(sig);
         if (resolved == null) throw sayWhat(x, ASSUMPTION_PARTIAL_CALL);
         List<Type> assumed = new ArrayList<Type>();
@@ -7316,13 +7263,11 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         }
     }
 
-    /* This component's overload set of the name mname at n parameters, split, or null where it has none. */
-    private OverloadSet topLevelOverloadSet(String mname, int n) {
-        for (Map.Entry<IdOrOpOrAnonymousName, MultiMap<Integer, Functional>> e : topLevelOverloads.entrySet()) {
+    /* This component's overload set of the name mname, split, or null where it has none. */
+    private OverloadSet topLevelOverloadSet(String mname) {
+        for (Map.Entry<IdOrOpOrAnonymousName, Set<Functional>> e : topLevelOverloads.entrySet()) {
             if (!e.getKey().stringName().equals(mname)) continue;
-            Set<Functional> fs = e.getValue().get(n);
-            if (fs == null) return null;
-            OverloadSet os = OverloadSet.localFactory.make(thisApi(), e.getKey(), typeAnalyzer, fs, n);
+            OverloadSet os = OverloadSet.localFactory.make(thisApi(), e.getKey(), typeAnalyzer, e.getValue());
             os.split(true);
             return os;
         }
@@ -7434,10 +7379,11 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             
             boolean anySymbolic = Useful.orReduction(prepended_method_sargs, isSymbolic);
             
-            boolean one_parameter = genericMethodTakesOneParameter(receiverType, method,
+            TupleType varargs = domain_type instanceof TupleType && ((TupleType) domain_type).getVarargs().isSome() ? (TupleType) domain_type : null;
+            boolean one_parameter = varargs == null && genericMethodTakesOneParameter(receiverType, method,
                     method_sargs.size(), domain_type);
             Type prepended_domain = receiverPrependedDomainType(
-                    receiverType, domain_type, one_parameter);
+                    receiverType, varargs == null ? domain_type : NamingCzar.varargsDomainAsArray(varargs), one_parameter);
             
             // DRC-WIP
             
@@ -7822,8 +7768,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * The one evaluator of a call's arguments.  args is the one argument of the call x of a
      * function or a method, or an operator's operands, and at says what the called method's
      * parameters take.  It leaves on the stack one value for each JVM parameter, in order, as
-     * the parameter takes it, and answers what it left: at, but of a varargs declaration what
-     * the method that the call reaches takes (evalVarargs).  A tuple expression at a tuple
+     * the parameter takes it, and answers what it left: at, but of a varargs declaration the
+     * array in place of its values (evalVarargs).  A tuple expression at a tuple
      * type, or at a varargs part, gives its elements, which run beside each other as an
      * operator's operands do; any other value of a tuple type is taken apart there.
      */
@@ -7911,12 +7857,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * holds: the plain arguments, then those that no plain parameter takes,
      * each at the varargs type, as the expansion rule reads the declaration at
      * the call's number of arguments (overloading.tex, section "Applicability for
-     * Functionals with Varargs and Keyword Parameters").  The array is made where
-     * the declaration is chosen: here, from the further arguments, in order
-     * (functions.tex, section "Function Applications"); or, where the call's name
-     * has a dispatch method at that number of arguments, in its branch for the
-     * declaration (OverloadSet.armCallsVarargsDeclaration), which takes them
-     * one by one.
+     * Functionals with Varargs and Keyword Parameters"), in one array, in order
+     * (functions.tex, section "Function Applications").
      */
     private Taken evalVarargs(ASTNode x, ASTNode beside, List<Expr> args, Taken at) {
         TupleType vt = (TupleType) at.domain;
@@ -7940,11 +7882,6 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             evalApart(args.get(0), ts);
         else
             evalBeside(args, ts, pa.worthParallelizing(beside), STAYS);
-        if (varargsCallDispatches(x, n)) {
-            Span span = NodeUtil.getSpan(vt);
-            return n == 0 ? Taken.at(NodeFactory.makeVoidType(span))
-                : n == 1 ? Taken.whole(ts.get(0)) : Taken.at(NodeFactory.makeTupleType(span, ts));
-        }
         int[] slots = new int[n - p];
         String elemDesc = NamingCzar.jvmTypeDesc(elem, thisApi(), Flatten.Role.ELEMENT);
         for (int j = slots.length - 1; j >= 0; j--) {
@@ -7972,37 +7909,6 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     }
 
     /*
-     * Whether the call x of n arguments, of a function or operator whose chosen
-     * declaration has a varargs parameter, goes to a dispatch method of n
-     * parameters: one that the declaring component writes where another
-     * declaration of the name takes n arguments (partitionByArgCount).  A call of
-     * a closure or of a generic declaration calls the declaration itself.
-     */
-    private boolean varargsCallDispatches(ASTNode x, int n) {
-        FunctionalRef fn = null;
-        if (x instanceof _RewriteFnApp && ((_RewriteFnApp) x).getFunction() instanceof FunctionalRef)
-            fn = (FunctionalRef) ((_RewriteFnApp) x).getFunction();
-        else if (x instanceof OpExpr)
-            fn = ((OpExpr) x).getOp();
-        if (fn == null || fn.getNames().size() != 1 || !fn.getStaticArgs().isEmpty()) return false;
-        if (fn instanceof FnRef && localFunctionOrNull((FnRef) fn) != null) return false;
-        IdOrOp name = fn.getNames().get(0);
-        IdOrOp local = NodeFactory.makeLocalIdOrOp(fn.getOriginalName());
-        Option<APIName> oapi = name.getApiName();
-        Set<? extends Functional> defs;
-        if (oapi.isSome() && !oapi.unwrap().equals(thisApi())) {
-            ApiIndex ai = env.api(oapi.unwrap());
-            if (ai == null) return false;
-            defs = ai.functions().matchFirst(local);
-        } else {
-            defs = ci.functions().matchFirst(local);
-        }
-        for (Functional d : defs)
-            if (!d.staticParameters().isEmpty()) return false;
-        return partitionByArgCount(defs).containsKey(n);
-    }
-
-    /*
      * The array of a varargs parameter, of the values in the JVM locals slots,
      * in order, made as walk makes it (NonPrimitive.buildEnvFromParams): the
      * library's factory __immutableFactory1[\T, 0, k\]() makes an
@@ -8017,23 +7923,12 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     public static void emitVarargsArray(MethodVisitor mv, Type elem, int[] slots, APIName api) {
         Span span = NodeUtil.getSpan(elem);
         TraitType varargsType = (TraitType) NamingCzar.varargsParamType(elem);
-        APIName lib = varargsType.getName().getApiName().unwrap();
         Type zz32 = ((TypeArg) varargsType.getArgs().get(1)).getTypeArg();
-        Id array1 = NodeFactory.makeId(span, lib, "ImmutableArray1");
-        Type schemaRange = NodeFactory.makeTraitType(span, false, array1,
-            Useful.<StaticArg>list(NodeFactory.makeTypeArg(NodeFactory.makeVarType(span, "T")),
-                                   NodeFactory.makeIntArg(span, "b0"), NodeFactory.makeIntArg(span, "s0")),
-            Collections.<StaticParam>emptyList());
         List<StaticArg> sargs = Useful.<StaticArg>list(NodeFactory.makeTypeArg(elem),
             NodeFactory.makeIntArgVal(span, "0"), NodeFactory.makeIntArgVal(span, String.valueOf(slots.length)));
-        Type range = NodeFactory.makeTraitType(span, false, array1, sargs, Collections.<StaticParam>emptyList());
-        ArrowType schema = NodeFactory.makeArrowType(span, NodeFactory.makeVoidType(span), schemaRange);
-        ArrowType instance = NodeFactory.makeArrowType(span, NodeFactory.makeVoidType(span), range);
-        Pair<String, String> pcm = NamingCzar.idToPackageClassAndName(
-            NodeFactory.makeId(span, lib, WellKnownNames.varargsFactoryName), api);
-        String PCN = Naming.genericFunctionPkgClass(pcm.first(), pcm.second(),
-            NamingCzar.instantiatedGenericDecoration(sargs, api), NamingCzar.jvmTypeDesc(schema, api, Flatten.Role.CLASS));
-        mv.visitFieldInsn(GETSTATIC, PCN, Naming.CLOSURE_FIELD_NAME, NamingCzar.jvmTypeDesc(instance, api, Flatten.Role.FIELD));
+        ArrowType instance = makerOfArrays(varargsType, sargs);
+        mv.visitFieldInsn(GETSTATIC, varargsFactory(varargsType, NamingCzar.instantiatedGenericDecoration(sargs, api), api),
+                          Naming.CLOSURE_FIELD_NAME, NamingCzar.jvmTypeDesc(instance, api, Flatten.Role.FIELD));
         mv.visitMethodInsn(INVOKEINTERFACE, NamingCzar.makeArrowDescriptor(instance, api),
                            Naming.APPLY_METHOD, NamingCzar.jvmTypeDesc(instance, api, Flatten.Role.METHOD));
         String owner = NamingCzar.jvmTypeDesc(varargsType, api, Flatten.Role.CLASS);
@@ -8050,6 +7945,77 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             mv.visitMethodInsn(INVOKEINTERFACE, owner, WellKnownNames.arrayPutter, initSig);
             mv.visitInsn(POP);
         }
+    }
+
+    /* The type of the library's factory of the arrays of the type varargsType at the static arguments sargs. */
+    private static ArrowType makerOfArrays(TraitType varargsType, List<StaticArg> sargs) {
+        Span span = NodeUtil.getSpan(varargsType);
+        Id array1 = NodeFactory.makeId(span, varargsType.getName().getApiName().unwrap(), "ImmutableArray1");
+        return NodeFactory.makeArrowType(span, NodeFactory.makeVoidType(span),
+                                         NodeFactory.makeTraitType(span, false, array1, sargs, Collections.<StaticParam>emptyList()));
+    }
+
+    /* The class of that factory at the decoration that names its static arguments. */
+    private static String varargsFactory(TraitType varargsType, String decoration, APIName api) {
+        Span span = NodeUtil.getSpan(varargsType);
+        ArrowType schema = makerOfArrays(varargsType,
+            Useful.<StaticArg>list(NodeFactory.makeTypeArg(NodeFactory.makeVarType(span, "T")),
+                                   NodeFactory.makeIntArg(span, "b0"), NodeFactory.makeIntArg(span, "s0")));
+        Pair<String, String> pcm = NamingCzar.idToPackageClassAndName(
+            NodeFactory.makeId(span, varargsType.getName().getApiName().unwrap(), WellKnownNames.varargsFactoryName), api);
+        return Naming.genericFunctionPkgClass(pcm.first(), pcm.second(), decoration, NamingCzar.jvmTypeDesc(schema, api, Flatten.Role.CLASS));
+    }
+
+    /** The name of the template of the factory of a varargs parameter's array, with elements of the type elem (RTHelpers.varargsArray). */
+    public static String varargsFactory(APIName api, Type elem) {
+        return varargsFactory((TraitType) NamingCzar.varargsParamType(elem), CompiledName.TEMPLATE_ARGUMENTS, api);
+    }
+
+    /**
+     * Makes one Java array of the values in the locals from first on, plain of them, and those
+     * of the varargs array in the local after them, with elements of the type elem, and puts it
+     * into the local list.  counter is a free local.
+     */
+    public static void emitValuesOfArray(MethodVisitor mv, Type elem, int first, int plain, int list, int counter, APIName api) {
+        Span span = NodeUtil.getSpan(elem);
+        TraitType varargsType = (TraitType) NamingCzar.varargsParamType(elem);
+        Type zz32 = ((TypeArg) varargsType.getArgs().get(1)).getTypeArg();
+        String owner = NamingCzar.jvmTypeDesc(varargsType, api, Flatten.Role.CLASS);
+        String object = Naming.internalToDesc(NamingCzar.internalObject);
+        mv.visitLdcInsn(plain);
+        mv.visitVarInsn(ALOAD, first + plain);
+        mv.visitMethodInsn(INVOKEINTERFACE, owner, "size", Naming.makeMethodDesc("", NamingCzar.descFortressZZ32));
+        mv.visitMethodInsn(INVOKEVIRTUAL, NamingCzar.internalFortressZZ32, "getValue", Naming.makeMethodDesc("", NamingCzar.descInt));
+        mv.visitInsn(IADD);
+        mv.visitTypeInsn(ANEWARRAY, NamingCzar.internalObject);
+        mv.visitVarInsn(ASTORE, list);
+        for (int j = 0; j < plain; j++) {
+            mv.visitVarInsn(ALOAD, list);
+            mv.visitLdcInsn(j);
+            mv.visitVarInsn(ALOAD, first + j);
+            mv.visitInsn(AASTORE);
+        }
+        org.objectweb.asm.Label next = new org.objectweb.asm.Label(), done = new org.objectweb.asm.Label();
+        mv.visitLdcInsn(plain);
+        mv.visitVarInsn(ISTORE, counter);
+        mv.visitLabel(next);
+        mv.visitVarInsn(ILOAD, counter);
+        mv.visitVarInsn(ALOAD, list);
+        mv.visitInsn(ARRAYLENGTH);
+        mv.visitJumpInsn(IF_ICMPGE, done);
+        mv.visitVarInsn(ALOAD, list);
+        mv.visitVarInsn(ILOAD, counter);
+        mv.visitVarInsn(ALOAD, first + plain);
+        mv.visitVarInsn(ILOAD, counter);
+        mv.visitLdcInsn(plain);
+        mv.visitInsn(ISUB);
+        mv.visitMethodInsn(INVOKESTATIC, NamingCzar.internalFortressZZ32, NamingCzar.make,
+                           Naming.makeMethodDesc(NamingCzar.descInt, NamingCzar.descFortressZZ32));
+        mv.visitMethodInsn(INVOKEINTERFACE, owner, WellKnownNames.arrayGetter, NamingCzar.jvmSignatureFor(zz32, elem, api));
+        mv.visitInsn(AASTORE);
+        mv.visitIincInsn(counter, 1);
+        mv.visitJumpInsn(GOTO, next);
+        mv.visitLabel(done);
     }
 
     private void generateHigherOrderCall(Type t) {
@@ -8905,39 +8871,30 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         String nm = name.stringName();
         boolean setWritten = !rewrittenOverloadsWritten.add(nm);
 
-        for (Map.Entry<Integer, Set<OverloadSet.TaggedFunctionName>> entry :
-                 named.members.entrySet()) {
-            Set<OverloadSet.TaggedFunctionName> fs = entry.getValue();
-            if (fs.size() > 1) {
-                OverloadSet os = named.sets.get(entry.getKey());
-                if (!setWritten) {
-                    os.generateAnOverloadDefinition(cw);
-                    rewrittenOverloadsWritten.addAll(os.getOverloadSubsets().keySet());
-                }
-                if (ty instanceof ArrowType)
-                    forwardToPrincipal(nm, (ArrowType) ty, os);
-            } else if (named.members.size() > 1 && !setWritten) {
-                forwardToMember(nm, fs.iterator().next());
-            }
+        if (named.set == null) return;
+        if (!setWritten) {
+            named.set.generateAnOverloadDefinition(cw);
+            rewrittenOverloadsWritten.addAll(named.set.getOverloadSubsets().keySet());
         }
-
+        if (ty instanceof ArrowType) forwardFrom((ArrowType) ty, nm, named);
     }
 
     /*
      * An overload set that the overload rewrite declares (_RewriteFnOverloadDecl): its
-     * members, by their number of parameters; for each number that two or more members take,
-     * the OverloadSet, split, so that its principal member is found, the declaration than
-     * which each other is more specific, at whose signature the set's method is written.
+     * members, and, of two or more, the OverloadSet, split, so that its principal member is
+     * found, the declaration than which each other is more specific, at whose signature the
+     * set's method is written.
      */
-    private static final class RewrittenSet {
-        final MultiMap<Integer, OverloadSet.TaggedFunctionName> members =
-            new MultiMap<Integer, OverloadSet.TaggedFunctionName>();
-        final Map<Integer, OverloadSet.AmongApis> sets = new HashMap<Integer, OverloadSet.AmongApis>();
+    private final class RewrittenSet {
+        final Set<OverloadSet.TaggedFunctionName> members = new LinkedHashSet<OverloadSet.TaggedFunctionName>();
+        OverloadSet.AmongApis set;
 
-        /* The one member of n parameters; null where there are more or none. */
-        OverloadSet.TaggedFunctionName alone(int n) {
-            Set<OverloadSet.TaggedFunctionName> ms = members.get(n);
-            return ms == null || ms.size() != 1 ? null : ms.iterator().next();
+        /* The members whose methods take n JVM parameters. */
+        List<OverloadSet.TaggedFunctionName> taking(int n) {
+            List<OverloadSet.TaggedFunctionName> those = new ArrayList<OverloadSet.TaggedFunctionName>();
+            for (OverloadSet.TaggedFunctionName f : members)
+                if (entryAt(f, Collections.<StaticArg>emptyList()).parameters.size() == n) those.add(f);
+            return those;
         }
     }
 
@@ -8963,12 +8920,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             Set<Function> set_of_f = fnapi.isNone() ? ci.functions().matchFirst(fn)
                 : env.api(apiname).functions().matchFirst(NodeFactory.makeLocalIdOrOp(fn));
             for (Function f : set_of_f)
-                named.members.putItem(f.parameters().size(), new OverloadSet.TaggedFunctionName(apiname, f));
+                named.members.add(new OverloadSet.TaggedFunctionName(apiname, f));
         }
-        for (Map.Entry<Integer, Set<OverloadSet.TaggedFunctionName>> entry : named.members.entrySet()) {
-            if (entry.getValue().size() < 2) continue;
-            OverloadSet.AmongApis os = new OverloadSet.AmongApis(thisApi(), x.getName(),
-                                                       typeAnalyzer, entry.getValue(), entry.getKey());
+        if (named.members.size() > 1) {
+            OverloadSet.AmongApis os = new OverloadSet.AmongApis(thisApi(), x.getName(), typeAnalyzer, named.members);
             os.setCallTargets(new OverloadSet.CallTargets() {
                 public Entry above(OverloadSet.TaggedFunctionName f) {
                     return entryAboveCovered(f);
@@ -8978,35 +8933,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 }
             });
             os.split(true);
-            named.sets.put(entry.getKey(), os);
+            named.set = os;
         }
         rewrittenSets.put(x.getName().getText(), named);
         return named;
-    }
-
-    /*
-     * Where the members of a caller's overload set differ in their number of parameters, a
-     * number that one member alone has gets no overload method from the split, and a call
-     * that chose that member names the method at its signature: the method nm there calls the
-     * member's plain method, or the api's uncovered declaration above a covered one
-     * (apiDeclarationAbove, genericCoverAbove), as a direct call does.  A generic member needs none: the call
-     * names its own template (genericTemplate).
-     */
-    private void forwardToMember(String nm, OverloadSet.TaggedFunctionName f) {
-        if (!f.getF().staticParameters().isEmpty()) return;
-        String sig = NamingCzar.jvmSignatureFor(f.getF(), f.getA());
-        List<String> args = NamingCzar.parseArgs(Naming.mangleMethodSignature(sig));
-        for (String a : args)
-            if (a.charAt(0) != 'L') return;
-        if (!rewrittenOverloadsWritten.add(nm + sig)) return;
-        MethodVisitor fmv = cw.visitMethod(ACC_PUBLIC + ACC_STATIC, nm, sig, null, null);
-        fmv.visitCode();
-        Slots.ofStatic(sig).loadFrom(fmv, 0);
-        Entry above = entryAboveCovered(f);
-        callAbove(fmv, above != null ? above : entryAt(f, Collections.<StaticArg>emptyList()), sig, f.getReturnType(), f.getA());
-        fmv.visitInsn(ARETURN);
-        fmv.visitMaxs(Naming.ignoredMaxsParameter, Naming.ignoredMaxsParameter);
-        fmv.visitEnd();
     }
 
     /* The names of the overload methods that for_RewriteFnOverloadDecl has written, each
@@ -9014,33 +8944,36 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     private final Set<String> rewrittenOverloadsWritten = new HashSet<String>();
 
     /*
-     * The overload method nm at the signature of the call's arrow ty, where that is not the
-     * principal member's: it passes its arguments to the method at the principal member's
-     * signature.  The call names the method at the arrow of the declaration that the checker
-     * chose, and where a trait's functional method and that of an object that the trait's
-     * comprises clause lists tie, the checker chooses either, so the call can name it at the
-     * object's narrower parameter types.  No method is written where the set has no principal
-     * member, or a generic one, or where the two signatures differ in their number of
-     * parameters.
+     * The overload method nm of the set named at the signature of the call's arrow ty, where
+     * the set writes none there.  The call names the method at the arrow of the declaration
+     * that the checker chose.  Where a trait's functional method and that of an object that the
+     * trait's comprises clause lists tie, the checker chooses either, so the call can name it at
+     * the object's narrower parameter types: the method passes its arguments to the one of the
+     * member that is less specific than each other of as many parameters.  And a member than
+     * which no other is more specific has no overload method: the method calls that member's
+     * plain method, or the api's uncovered declaration above a covered one (entryAboveCovered),
+     * as a direct call does.  A call of a generic declaration names its template
+     * (genericTemplate).
      */
-    private void forwardToPrincipal(String nm, ArrowType ty, OverloadSet os) {
-        String principalSig = os.getSignature();
-        if (!os.getOverloadSubsets().containsKey(nm + principalSig)) return;
+    private void forwardFrom(ArrowType ty, String nm, RewrittenSet named) {
         String callSig = NamingCzar.jvmTypeDesc(ty, component.getName(), Flatten.Role.METHOD);
-        if (callSig.equals(principalSig) || rewrittenOverloadsWritten.contains(nm + callSig)) return;
+        if (rewrittenOverloadsWritten.contains(nm + callSig)) return;
         /* Each argument is a reference, as every Fortress value is. */
         List<String> callArgs = NamingCzar.parseArgs(Naming.mangleMethodSignature(callSig));
-        if (callArgs.size() != NamingCzar.parseArgs(Naming.mangleMethodSignature(principalSig)).size())
-            return;
         for (String a : callArgs)
             if (a.charAt(0) != 'L') return;
+        Entry principal = named.set.entryAmong(named.taking(callArgs.size()), null, null);
+        OverloadSet.TaggedFunctionName member = principal != null ? null : named.set.memberWithSignature(callSig);
+        if (principal == null ? member == null || !member.getF().staticParameters().isEmpty() : principal.isTemplate()) return;
         rewrittenOverloadsWritten.add(nm + callSig);
         MethodVisitor fmv = cw.visitMethod(ACC_PUBLIC + ACC_STATIC, nm, callSig, null, null);
         fmv.visitCode();
         Slots.ofStatic(callSig).loadFrom(fmv, 0);
-        fmv.visitMethodInsn(INVOKESTATIC, packageAndClassName, nm, principalSig);
-        if (!callSig.substring(callSig.indexOf(')')).equals(principalSig.substring(principalSig.indexOf(')'))))
-            InstantiatingClassloader.generalizedCastTo(fmv, NamingCzar.jvmTypeDesc(ty.getRange(), thisApi(), Flatten.Role.CAST_TARGET));
+        if (principal == null) {
+            Entry above = entryAboveCovered(member);
+            callAbove(fmv, above != null ? above : entryAt(member, Collections.<StaticArg>emptyList()), callSig, member.getReturnType(), member.getA());
+        } else
+            callAbove(fmv, principal, callSig, ty.getRange(), thisApi());
         fmv.visitInsn(ARETURN);
         fmv.visitMaxs(Naming.ignoredMaxsParameter, Naming.ignoredMaxsParameter);
         fmv.visitEnd();
@@ -9062,7 +8995,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * and generated in the normal visits.
      */
     public static NamingCzar.OverloadNames generateTopLevelOverloads(APIName api_name,
-            Map<IdOrOpOrAnonymousName,MultiMap<Integer, Functional>> size_partitioned_overloads,
+            Map<IdOrOpOrAnonymousName, Set<Functional>> overloads,
             TypeAnalyzer ta,
             CodeGenClassWriter cw,
             CodeGen cg,
@@ -9072,20 +9005,11 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         /* The scope's names, which each of its overload sets takes as it splits. */
         NamingCzar.OverloadNames overloaded_names_and_sigs = new NamingCzar.OverloadNames();
 
-        for (Map.Entry<IdOrOpOrAnonymousName, MultiMap<Integer, Functional>> entry1 :
-                 size_partitioned_overloads.entrySet()) {
-            IdOrOpOrAnonymousName  name = entry1.getKey();
-            MultiMap<Integer, Functional> partitionedByArgCount = entry1.getValue();
-
-            for (Map.Entry<Integer, Set<Functional>> entry :
-                partitionedByArgCount.entrySet()) {
-                int i = entry.getKey();
+        for (Map.Entry<IdOrOpOrAnonymousName, Set<Functional>> entry : overloads.entrySet()) {
                 Set<Functional> fs = entry.getValue();
-                Functional one_f = fs.iterator().next();
 
                 try {
-                    OverloadSet os = overload_factory.make(api_name, name,
-                                ta, fs, i);
+                    OverloadSet os = overload_factory.make(api_name, entry.getKey(), ta, fs);
                     os.takeNamesIn(overloaded_names_and_sigs);
                     os.declareTemplates();
 
@@ -9109,8 +9033,6 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                      * ????
                      */
                 }
-
-           }
         }
         // StringBuilder sb = new StringBuilder("api ");
         // sb.append(api_name);
@@ -9124,58 +9046,15 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         return overloaded_names_and_sigs;
     }
 
-    public static Map<IdOrOpOrAnonymousName, MultiMap<Integer, Functional>>
-       sizePartitionedOverloads(Relation<IdOrOpOrAnonymousName, ? extends Functional> fns) {
-
-        Map<IdOrOpOrAnonymousName, MultiMap<Integer, Functional>> result =
-            new BATree<IdOrOpOrAnonymousName,
-            MultiMap<Integer, Functional>>(NodeComparator.IoooanComparer);
-            // new HashMap<IdOrOpOrAnonymousName, MultiMap<Integer, Functional>>();
-
+    /** The declarations of each name that has more than one, by name. */
+    public static Map<IdOrOpOrAnonymousName, Set<Functional>> overloads(Relation<IdOrOpOrAnonymousName, ? extends Functional> fns) {
+        Map<IdOrOpOrAnonymousName, Set<Functional>> result =
+            new BATree<IdOrOpOrAnonymousName, Set<Functional>>(NodeComparator.IoooanComparer);
         for (IdOrOpOrAnonymousName name : fns.firstSet()) {
             Set<? extends Functional> defs = fns.matchFirst(name);
-            if (defs.size() <= 1) continue;
-
-            MultiMap<Integer, Functional> partitionedByArgCount = partitionByArgCount(defs);
-            if (partitionedByArgCount.size() > 0)
-                result.put(name, partitionedByArgCount);
+            if (defs.size() > 1) result.put(name, new HashSet<Functional>(defs));
         }
-
         return result;
-    }
-
-
-    /**
-     * @param defs
-     * @return
-     */
-    public static MultiMap<Integer,  Functional> partitionByArgCount(
-            Set<? extends Functional> defs) {
-        MultiMap<Integer, Functional> partitionedByArgCount =
-            new MultiMap<Integer, Functional>(DefaultComparator.<Integer>normal());
-
-        /* A declaration with a varargs parameter is a member at each number of
-         * arguments from its plain parameters' to the most that another member
-         * takes, read there by the expansion rule (overloading.tex, section
-         * "Applicability for Functionals with Varargs and Keyword Parameters").
-         * Beyond, it is alone, and a call makes its array (evalVarargs). */
-        int most = -1;
-        for (Functional d : defs)
-            most = Math.max(most, d.parameters().size() - (OverloadSet.VarargsExpansion.expands(d) ? 1 : 0));
-        for (Functional d : defs) {
-            if (OverloadSet.VarargsExpansion.expands(d)) {
-                for (int k = d.parameters().size() - 1; k <= most; k++)
-                    partitionedByArgCount.putItem(k, new OverloadSet.VarargsExpansion((DeclaredFunction) d, k));
-            } else
-                partitionedByArgCount.putItem(d.parameters().size(), d);
-        }
-
-        for (Integer k : new ArrayList<Integer>(partitionedByArgCount.keySet())) {
-            Set<Functional> sf = partitionedByArgCount.get(k);
-            if (sf != null && sf.size() <= 1)
-                partitionedByArgCount.remove(k);
-        }
-        return partitionedByArgCount;
     }
 
     private List<Decl> topSortDeclsByDependencies(List<Decl> decls) {

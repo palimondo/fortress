@@ -71,6 +71,40 @@ class OverloadingOracle(implicit ta: TypeAnalyzer) extends PartialOrdering[Funct
     sa.subtypeED(fd, gd)
   }
 
+  /**
+   * Whether a dispatch among f and g tries f before g: f is the more specific at some number of
+   * values that both take, or, where neither is at any, the two take the same values at one and
+   * f takes fewer numbers of values, as a declaration beside the expansion of one with a varargs
+   * parameter (overloading.tex, sections "Applicability for Functionals with Varargs and Keyword
+   * Parameters" and "Overloading Resolution").
+   */
+  def before(f: Functional, g: Functional): Boolean = {
+    val fa = makeArrowFromFunctional(f, true).get
+    val ga = makeArrowFromFunctional(g, true).get
+    if (Signature.of(fa).varargs.isEmpty && Signature.of(ga).varargs.isEmpty) lteq(f, g) else before(fa, ga)
+  }
+
+  def before(fa: ArrowType, ga: ArrowType): Boolean = {
+    val (f, g) = (Signature.of(fa), Signature.of(ga))
+    if (f.varargs.isEmpty && g.varargs.isEmpty) lteq(fa, ga)
+    else {
+      def at(a: ArrowType, s: Signature, n: Int) =
+        s.readings(n).headOption.map(r => makeArrowType(NU.getSpan(a), false, r.domain, a.getRange, a.getEffect,
+                                                        a.getInfo.getStaticParams, a.getInfo.getWhereClause, a.getMethodInfo))
+      val answers = (0 to (f.plain.size max g.plain.size) + 1).toList.flatMap(n =>
+        for (x <- at(fa, f, n); y <- at(ga, g, n)) yield (lteq(x, y), lteq(y, x)))
+      if (answers.exists(a => a._1 != a._2)) answers.contains((true, false))
+      else answers.contains((true, true)) &&
+        (f.varargs.isEmpty || g.varargs.isDefined && f.plain.size > g.plain.size)
+    }
+  }
+
+  /** The same of what two declarations take, each a type schema. */
+  def before(fd: Type, gd: Type): Boolean = {
+    def arrow(d: Type) = makeArrowType(NU.getSpan(d), clearStaticParams(d), ANY, toJavaList(getStaticParams(d)))
+    before(arrow(fd), arrow(gd))
+  }
+
   // An answer below a domain without static parameters needs no inference, so it is asked first.
   def equiv(fa: ArrowType, ga: ArrowType): Boolean =
     if (getStaticParams(ga).isEmpty) lteq(fa, ga) && lteq(ga, fa) else lteq(ga, fa) && lteq(fa, ga)
@@ -466,15 +500,6 @@ class OverloadingOracle(implicit ta: TypeAnalyzer) extends PartialOrdering[Funct
    * They are currently being used by the code generator in a very undisciplined way
    */
   
-  
-  // drc, trying to figure out Scala
-  def getParamType(f: Functional, i:Int): Type = {
-    val fa = makeArrowFromFunctional(f, true).get
-    val fd = sa.makeDomainFromArrow(fa)
-    val fp = sa.makeParamFromDomain(fd, i)
-    // Watch out, do we need to strip self type?
-    fp
-  }
   
   // Checks when f is more specific than g in a particular parameter.
   // drc, trying to figure out Scala

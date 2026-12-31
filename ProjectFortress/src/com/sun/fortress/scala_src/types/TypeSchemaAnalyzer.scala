@@ -81,13 +81,6 @@ class TypeSchemaAnalyzer(implicit val ta: TypeAnalyzer) {
     insertStaticParams(a.getRange, getStaticParams(a))
   }
   
-  def makeParamFromDomain(t: Type, i:Int): Type = t match {
-      case (u:TupleType) =>
-          insertStaticParams(u.getElements.get(i), getStaticParams(t));
-      case _ =>
-          t
-  }
-
   def subtypeUA(x: ArrowType, y: ArrowType): Boolean = {
      val rval = if (x == y)
            true
