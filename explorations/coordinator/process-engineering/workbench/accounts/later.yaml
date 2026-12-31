@@ -255,7 +255,8 @@
   2026-12-25:
     what: >-
       A boot took 350K tokens, since the decisions and the facts under them had
-      grown. The episode 12-25-why-the-boot-is-large has this.
+      grown. The episode
+      evidence/before-the-rewrite/12-25-why-the-boot-is-large has this.
     docs:
       "coordinator/process-engineering/kaizen-timeline-2026-12-31/evidence/\
       the-boot-since-summer.md"
@@ -1654,7 +1655,8 @@
   2026-12-25:
     what: >-
       A boot took about 350K tokens, since the decisions and the facts under
-      them had grown. The episode 12-25-why-the-boot-is-large has this.
+      them had grown. The episode
+      evidence/before-the-rewrite/12-25-why-the-boot-is-large has this.
     docs:
       "coordinator/process-engineering/kaizen-timeline-2026-12-31/evidence/\
       the-boot-since-summer.md"
@@ -2090,7 +2092,7 @@
     what: >-
       The trace of why the coordinator starts with a large boot: the start
       alone takes 330K, and nobody has shown that it needs to be this big. The
-      episode 12-25-why-the-boot-is-large has this.
+      episode evidence/before-the-rewrite/12-25-why-the-boot-is-large has this.
     from: 4b6ff496-db11.5,6
 12-18-p102-test-first-reworded:
   2026-12-23:
@@ -2220,7 +2222,8 @@
     what: >-
       A worker who only had to apply a finished patch searched it for faults as
       the skeptic did after it, and the role's text now leaves the search to
-      the skeptic. The episode 12-25-finished-patches-searched has this.
+      the skeptic. The episode
+      evidence/before-the-rewrite/12-25-finished-patches-searched has this.
     commits: 4cf165b7bc e7db51e6c0
 12-23-gate-judge-no-fault:
   2026-12-25:
@@ -2432,14 +2435,6 @@
       evidence/before-the-rewrite/12-25-landing-leaves-false-sentences has
       this.
     commits: 2c91720c6b a74b8bbc1f
-12-25-why-the-boot-is-large:
-  2026-12-26:
-    what: >-
-      The boot was set to the order that the curator had described three times,
-      the facts under the decisions whole, then POSITIONS, then the openings of
-      the other facts. The episode 12-26-boot-order has it.
-    from: 8ebca51b-09a6.2,3,4,5 75fbecb2-65c7.3
-    commits: abc171fa94 ae7138bb2c
 12-28-reviewer-without-the-rules:
   2026-12-29:
     what: >-

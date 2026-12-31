@@ -1,0 +1,36 @@
+{
+ "groups": [
+  {
+   "name": "12-25-finished-patches-searched",
+   "topic": "the workers of climb batch 46, whose rungs came with finished patches from the probe session, and the rounds of checks that these patches went through",
+   "from": "2026-12-25",
+   "to": "2026-12-25",
+   "phases": [
+    106
+   ],
+   "files": [
+    "12-25-finished-patches-searched"
+   ]
+  },
+  {
+   "name": "12-25-why-the-boot-is-large",
+   "topic": "the size of the coordinator's boot, what it reads of the record, and how this way of working came about",
+   "from": "2026-12-25",
+   "to": "2026-12-25",
+   "phases": [
+    106
+   ],
+   "files": [
+    "12-25-why-the-boot-is-large"
+   ]
+  }
+ ],
+ "beside": [
+  "12-25-question-walkthrough, already written anew, is the main talk of the same evening, and 12-25-why-the-boot-is-large branched off from it: the curator asked for the trace of the way of working as a matter apart from the questions about FACTS, but the count of what the boot reads came out of those questions.",
+  "12-26-boot-order goes on from the last part of 12-25-why-the-boot-is-large: both tell of the same messages of 25 December, 22:54 to 23:23 UTC, on the 70 facts that the boot reads whole, and the first goes on to the order in which they are read, until the morning of 26 December.",
+  "12-26-privacy-caveat tells of the filing of the report that the trace in 12-25-why-the-boot-is-large had brought, late on 25 December.",
+  "12-25-full-context tells of a count from the night before, 00:15 to 00:32 UTC on 25 December, on which 12-25-why-the-boot-is-large relies for its finding on full contexts.",
+  "12-23-finished-patches tells of the talk of 23 December in which the curator settled what a worker does with a finished patch, the order against which 12-25-finished-patches-searched measures climb batch 46.",
+  "12-24-probe-session tells how the patches of 12-25-finished-patches-searched were built, and gives the same count of the faults that later checks found in them."
+ ]
+}

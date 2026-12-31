@@ -1,114 +1,160 @@
 episode: >-
-  Boot size, why it is kept large at 330K tokens: because the coordinator
-  promises to look things up and does not, and not because it is shown to give
-  better plans; a smaller start was dropped
-when: 2026-12-25
+  Boot size: why the coordinator starts with so much of the record, which
+  reasons for it hold, and why reading fewer facts whole was dropped; the
+  context stood at 330K tokens after the boot of 25 December
+when: 2026-12-25 to 2026-12-26
 matter: >-
-  The curator loads the coordinator at each start with more of the record than
-  it needs at once, so that it acts from the whole picture and does not search
-  in a dark room. But the context fills, the curator would like to talk to a
-  fresher one, and newer versions of Claude Code compact an Opus session near
-  400K tokens by default. So the curator asked for a trace through the
-  annotations, in which models have noted for each passage of the whole
-  conversation what it says, what it answers and what it is about: how did this
-  way of working come about, on which premises does it rest, and which of these
-  were never confirmed, or refuted?
-wrong: >-
-  The start ended at 330K tokens on 25 December. What it reads of the record
-  had grown by some 55K tokens since the 5th. The facts that a decision cites,
-  and that are therefore read whole, had gone from 49 to 70, and from 27K to
-  54K tokens. The openings of all other facts, their bold first sentences, had
-  gone from 15K to 27K, the decisions in POSITIONS from 42K to 58K. Two thirds
-  of the growth in the facts read whole was 17 new ones that a decision cites,
-  2.8K characters each on average. The size of the file FACTS, which had
-  started the talk, hardly counts here: only a fifth of its growth reached the
-  start.
-why: >-
-  By the trace, a chain in which each remedy answered the harm of the one
-  before. In August the curator had the context compacted at 200K tokens, in
-  the belief that a model thinks worse in a full context. With that agreements
-  got lost, so the limit went to 1M. In September workers decided without the
-  whole picture, so the record was written and loaded whole. In October and
-  November that load became too large. Four times the coordinator offered to
-  look things up instead, and each time it admitted later that it had not. In
-  December came the start with the decisions whole, the facts by their openings
-  and the cited facts whole, and then clones, copies of the coordinating
-  session that do the searching in a context of their own.
+  At the boot, after each compaction or /clear, the coordinator reads the
+  skills, the plan and three parts of the record: the decisions in POSITIONS
+  whole, each entry of FACTS that a decision cites whole, and of every other
+  fact its opening, the bold first sentence.
+
+  Newer versions of Claude Code compact near 400K tokens by default, and after
+  such a boot that leaves little room to talk. The curator wished for a smaller
+  context, but did not know how. They load the coordinator with more than it
+  needs at once, because in several earlier designs it had promised to search
+  before it answers, and never did. So in the afternoon they asked for a trace:
+  how did this way of working come about, and which of its premises were
+  refuted or never confirmed?
+course: >-
+  A clone, a copy of the coordinating session with a context of its own,
+  followed the curator's points since August through the annotations of the
+  talk, and set each premise beside the studies on file. Its findings stand
+  below.
+
+  Next the curator asked what makes the boot grow. By a count, it had grown by
+  some 55K tokens since 5 December. Half of that was the facts read whole, now
+  70 with 54K tokens, and mostly 17 long new ones. Of the growth of FACTS
+  itself only a fifth reached the boot. So what counts is not the size of
+  FACTS, but how many facts the decisions cite and how long these are. To
+  rewrite the cited facts, which the coordinator had proposed at midday, would
+  have made the boot only some 3 percent smaller.
+
+  In the evening the curator asked whether something should be done about it,
+  and the coordinator had a clone sort the 70 facts. By that one reading 29 are
+  the ground of a decision, and 36 only tell how it was carried out. To read
+  the 36 by their openings would save 31K tokens at each boot. But the
+  coordinator told this as if the curator had ordered only the 29 to be read
+  whole. The curator then feared that the boot did not run as agreed, and
+  described it: first the facts that the decisions refer to, whole, then the
+  others by their openings. The coordinator answered that it runs exactly so.
+  Two questions later it said plainly that the smaller boot was its own idea.
+
+  It dropped the idea. The reason against it, which it had named itself: a fact
+  that is not read has to be looked up when it is needed, and that is what it
+  announces and does not do.
+
+  The answer that the boot runs exactly so was wrong in one point, the order.
+  For the night the curator had their old orders held against what stands
+  today, and there a clone found that the script printed whole facts and
+  openings mixed, and that POSITIONS came after all of it. In November the
+  curator had given the order, with the reason: the grounds come first, since
+  otherwise a decision cannot be tied to what it means. In the morning the
+  coordinator still asked which order they wanted, though they had said it
+  three times, and then took it from the old messages.
+history: >-
+  By the trace, each remedy answered the harm of the one before.
+
+  - August: the curator had the context compacted at 200K tokens, in the belief
+  that a model thinks worse in a full one. Agreements got lost, so the limit
+  went to 1M, and the digging to workers.
+
+  - September: workers decided without the whole picture. So the record was
+  written, and loaded whole.
+
+  - October and November: that load became too large. Four times the
+  coordinator offered to look things up instead. Three times it did not do it,
+  and the fourth was the same promise again.
+
+  - December: the present boot, then clones and hooks.
 result: >-
-  A clone followed the curator's points since August, some 400 of them read in
-  their words, and set each premise beside the studies on file.
+  What holds.
 
-  What holds. Without the record in its context the coordinator answers without
-  looking. By a study of November, corrections that a look would have prevented
-  came 19 times in 398 messages of the curator's without FACTS and POSITIONS in
-  the context, and 2 times in 202 with them. A rule to look is not followed:
-  the sentence "load a part when its work begins" was met in 33 of 192 cases. A
-  step that the start names was done in 22 of 25, and what a hook asks in 41 of
-  41. A search finds only what one thinks of. And a compaction loses what was
-  worked out before it: a reader went through eight compactions of December and
-  named 29 such things, and 23 of them stood in no file.
+  - Without the record in its context the coordinator answers without looking.
+  Corrections that a look would have prevented came 19 times in 398 messages of
+  the curator's without FACTS and POSITIONS in the context, and 2 times in 202
+  with them. This is one month, with three models and different work.
 
-  What does not hold, or not as thought. First, that a full context makes more
-  mistakes: between 250K and 785K tokens the share of answers with a mistake
-  that somebody named stays at one in three. Second, the curator's claim that
-  the project stays close to the habits which the model brings from its
-  training. In its form it does. On 30 November a Fable worker that had seen
-  nothing of the repository was asked how it would organize such work, and
-  designed nearly the same layers and decision records. But in its design a
-  session starts at 25K to 40K tokens and at 250K hands over to a fresh one. So
-  the large start is no habit of the model. It is the curator's correction of
-  one.
+  - A rule to look is not followed, and a fixed step is. "Load a part when its
+  work begins" was met in 33 of 192 cases. A part that a step of the boot names
+  was loaded in 22 of 25, and what a hook asks for in 41 of 41.
 
-  What nobody knows. Which part of the load does the work, the decisions, the
-  facts or the skills. Of the 70 facts read whole at starts since 14 December
-  42 were never named afterwards, which does not prove that they are useless.
-  Whether the load makes better plans, which is the reason that the curator
-  gives most often. Whether a context under 250K thinks better, since no
-  session starts there. Whether the coordinator would do as well without the
-  skills.
-not_taken: >-
-  To read whole only the facts on which a decision rests. By a clone's sorting
-  29 of the 70 cited facts are the ground of a decision, 36 say how a decision
-  was carried out, and 5 define a term. To read the 36 by their openings would
-  save about 31K tokens at each start. The coordinator dropped the idea,
-  because a fact not read has to be looked up when it is needed, and that is
-  just what it announces and does not do.
+  What does not hold, or only in part.
 
-  The way in which it had brought the idea up did harm. It had written that the
-  curator had said to read whole only those on which decisions rest, as if the
-  start departed from what was agreed. The curator had ordered on 5 December
-  what the script does: whole what the decisions refer to, and the rest by
-  openings. They took the sentence as news that this was not happening. Only
-  after three replies was it clear that the start does run so, and that the
-  coordinator had presented its own idea as the curator's word.
+  - That a full context makes more mistakes. From 250K to 785K tokens the share
+  of answers with a mistake that somebody named stays at about one in three.
+  Shallow thinking that nobody named does not show in this.
+
+  - That the project stays close to the model's own habits, as the curator
+  thought. In its shape it does. But when a Fable worker that knew nothing of
+  the repository designed such an organization, a session started at 25K to 40K
+  tokens. So the large boot corrects a habit.
+
+  What nobody has measured.
+
+  - Which part of the load does the work. Of the 70 facts read whole, 42 were
+  never named afterwards.
+
+  - Whether the load makes better plans, the curator's main reason for it, and
+  whether a context under 250K thinks better.
+outcome: >-
+  The large boot stayed. It is the best measured remedy for a coordinator that
+  promises to look and does not. That it has to be this large is not shown.
+
+  Every fact that a decision cites is still read whole, and the order is now
+  the curator's: `positions-facts.sh --grounds` prints these facts, then
+  POSITIONS is read, then `--openings` prints the rest.
+
+  Room was saved after the boot, by leaving the digging to clones. Over 65
+  messages of the curator's the context grew by 4.2K tokens for each, against
+  11.1K in the 19 contexts before. An earlier count had found no such gain.
+
+  Whoever is asked whether the boot runs as agreed reads what the script
+  prints, and in which order, before saying yes.
 open: >-
-  The four questions that nobody has measured. Why the newer version of Claude
-  Code did not compact this session near 400K tokens, as it does by default:
-  the session ran on that version and had stood at 659K without a compaction.
-  Fable, the largest model, saw the fault elsewhere than in the start: entries
-  of POSITIONS cite facts that only tell how a decision was carried out, and
-  POSITIONS is not meant to hold that. It left this to an audit of POSITIONS,
-  if the curator wants one.
+  The wish for a smaller context after the boot stood on the held list, without
+  a way to it.
+
+  The three parts of the record make 139K of the 330K tokens, the openings 27K
+  and POSITIONS 58K of them. Some 60K were there before the first step, and the
+  rest was not broken down.
+
+  A Fable worker saw the fault not in the boot but in POSITIONS, which cites
+  facts that only tell how a decision was carried out. It left that to an audit
+  of POSITIONS, if the curator wants one.
 from:
-  matter: 97663946-e9f2.2,3,4,5,6,7,10,11 10b4674a-d510.1,3 b0bcfd81-4b4f.3
-  wrong: 4b6ff496-db11.5 c6820c45-bf82.1,2 e2de225a-fd5d.1,2
-  why: 4b6ff496-db11.2 97663946-e9f2.8,9
-  result: 4b6ff496-db11.1,3,4 97663946-e9f2.13
-  not_taken: >-
-    327e2158-2471.3,4,5 d1a71bac-90bc.14 6418241e-0df6.3 cd7109a6-022d.2,3
-    53bbd632-3ac8.2,3,4,5,6 3d2534df-2b30.1 5c44c288-9653.1,2,3
-    34dde990-15d5.2,3
-  open: 4b6ff496-db11.4,5,6
+  matter: >-
+    dde175db-f87b.3,4 fae7e2f1-4c9a.3 97663946-e9f2.2,3,4,5,6,7,8,9,10,11,17
+  course: >-
+    97663946-e9f2.16,18 27479ff4-80a2.1,2 552e0dd2-adc4.2 4b6ff496-db11.1
+    10b4674a-d510.1,3 c6820c45-bf82.1,2,3 e2de225a-fd5d.1,2,3 bae8880f-b073.3
+    327e2158-2471.3,4 d1a71bac-90bc.14 cd7109a6-022d.1,2,3,4,5,6
+    53bbd632-3ac8.1,2,3,5 3d2534df-2b30.1,2 5c44c288-9653.1,2,3
+    34dde990-15d5.2,3 93341bbe-4f38.14,23 9c46904f-df00.2 8ebca51b-09a6.2,3,4,5
+  history: 4b6ff496-db11.2 97663946-e9f2.8,9
+  result: 4b6ff496-db11.3,4 97663946-e9f2.13 87343478-9e5f.1,4
+  outcome: >-
+    4b6ff496-db11.3 5c44c288-9653.3 8ebca51b-09a6.5 75fbecb2-65c7.3
+    a45d2cae-0ad0.6,7,8
+  open: dde175db-f87b.3,4 351de2c7-b911.1 27479ff4-80a2.4
+commits: >-
+  abc171fa94 the script in two halves, ae7138bb2c the skill and the planner's
+  role
 workers: >-
-  a3f65d19f5e32aebb the trace, a833a10b59c680c33 the parts of the start,
-  ada25daff017261c2 why decisions cite facts
+  a3f65d19f5e32aebb the trace, a833a10b59c680c33 the parts of the boot,
+  ada25daff017261c2 why decisions cite facts, acbfd905a1febb7e7 the orders held
+  against the texts, a95d6c4056278c907 the order mended
 docs:
   "coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/\
   15-why-we-work-this-way.md,
   coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/\
   05-openings-against-whole-facts.md,
   coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/\
+  20-what-he-ordered.md,
+  coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/\
   21-fables-reading.md,
-  coordinator/process-engineering/full-context-2026-12-25/REPORT.md"
-phases: 106
-kind: boot and context, studies of the past work, claim without a look
+  coordinator/postmortem-2026-11-16-light-boot/ANALYSIS.md"
+phases: 106, 107
+kind: >-
+  boot and context, studies of the past work, claim without a look, the
+  curator's word lost or bent
