@@ -31,7 +31,7 @@ called on it.
 
 ## New text
 
-`Specification/basic/trait-parameters.tex:448-486`. The entry alone is checked with its constraints holding, and the members are in the list of what is checked without them. One paragraph after it says for a trait constraint and for a size condition alike what a member's own clause means: the member is checked with it, and does not exist at an instance where it is false. The sentence on sizes and its example moved there. It says two things that the sentence on sizes left out: such a member neither implements nor overrides a method at that instance.
+`Specification/basic/trait-parameters.tex:448-485`. The entry alone is checked with its constraints holding, and the members are in the list of what is checked without them. One paragraph after it says for a trait constraint and for a size condition alike what a member's own clause means: the member is checked with it, and does not exist at an instance where it is false. The sentence on sizes and its example moved there. It says two things that the sentence on sizes left out: such a member neither implements nor overrides a method at that instance.
 
 ## What was wrong
 
