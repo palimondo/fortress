@@ -1,8 +1,8 @@
 episode: >-
-  The boot after a compaction was skipped twice in two days, both times when
-  the curator had not written "boot up": the coordinator went on by the summary
-  and broke rules that were on record; since then a SessionStart hook orders
-  the boot first
+  The boot after a compaction was skipped twice in two days, both times when no
+  "boot up" of the curator's had come with it: the coordinator went on by the
+  summary and broke rules that were on record; since then a SessionStart hook
+  orders the boot first
 when: 2026-09-26 to 2026-09-27
 matter: >-
   After a compaction the coordinator has only a summary of the long
@@ -12,14 +12,15 @@ matter: >-
   nearly every compaction, though the rule itself stood in the coordinator's
   README and in CLAUDE.md.
 wrong: >-
-  On 26 September the curator compacted at 07:52 UTC and wrote nothing. The
-  coordinator took up the report of a worker that had finished. It checked the
-  report, corrected it, filed it, and sent new material to a Fable worker that
-  was running. It then asked the curator to decide a question. Only then did it
-  read a message in which the curator told it to boot if it had not yet done
-  so, and booted. The boot showed two things. By a rule of the curator's, a
-  Fable worker gets no further work without a yes. And a decision of 23
-  September had already settled the question.
+  On 26 September the curator compacted at 07:52 UTC and sent no message with
+  it. The coordinator took up the report of a worker that had finished. It
+  checked the report, corrected it, filed it, and sent new material to a Fable
+  worker that was running. It then asked the curator to decide a question.
+  Meanwhile, at 07:55, the curator had sent a message that told it to boot if
+  it had not yet done so. The message waited until the turn was over. Then the
+  coordinator read it and booted. The boot showed two things. By a rule of the
+  curator's, a Fable worker gets no further work without a yes. And a decision
+  of 23 September had already settled the question.
 
   On 27 September the context was full, and Claude Code compacted it by itself
   at 12:11 UTC. The climb batch that had been running was dead. The coordinator
@@ -45,14 +46,19 @@ done: >-
   After the first time the coordinator only named the fault, and advised the
   curator to write "boot up" after a compaction.
 
-  After the second time it proposed a hook, and the curator said yes. A
-  `SessionStart` hook with the matcher `compact` puts a text into the context
-  after each compaction, whoever set it off. The text says: before anything
-  else, boot, and it names the files in their order; only then go on with what
-  the summary describes, and say that the boot was done. So the order no longer
-  stands in a file that has to be opened first. The hook is in the settings of
-  the container and in the repository's `.claude/settings.json`, so that a new
-  container has it too.
+  The second time it stopped the run that it had started anew, and resumed the
+  old one from the saved results. For this the Workflow tool gets the same
+  script text and the argument `resumeFromRunId`. FACTS was corrected the same
+  day: a run is resumed if the session still exists, and started anew only if
+  none of its agents had finished.
+
+  Then it proposed a hook, and the curator said yes. A `SessionStart` hook with
+  the matcher `compact` puts a text into the context after each compaction,
+  whoever set it off. The text says: before anything else, boot, and it names
+  the files in their order; only then go on with what the summary describes,
+  and say that the boot was done. So the order no longer stands in a file that
+  has to be opened first. The hook is in the settings of the container and in
+  the repository's `.claude/settings.json`, so that a new container has it too.
 worked: >-
   Not seen in these days. At the one compaction that followed on 27 September
   the curator wrote "Boot up" again.
@@ -66,10 +72,14 @@ from:
     fb0c704d-5228.2,3,4,5 31a7044a-c249.1,2 6128b85d-3530.1,2 b76bfde7-d85b.3
     ce9db3a6-be39.1,2,3,4
   why: fb0c704d-5228.3 c34d18fc-050e.1 9217e3f9-8dd2.1 8c546e20-42ce.2
-  done: fb0c704d-5228.8 c34d18fc-050e.5 6be42ee4-4bbe.1 ae2d6423-8451.1,2
+  done: >-
+    fb0c704d-5228.8 ce9db3a6-be39.1,5 9217e3f9-8dd2.4 c34d18fc-050e.5
+    6be42ee4-4bbe.1 ae2d6423-8451.1,2
   worked: 53e3853b-8bb9.1
   open: 8c546e20-42ce.3
-commits: 3ae7c4d840 the hook in the repository
+commits: >-
+  ce846a5cb8 the entry on resuming in FACTS, 3ae7c4d840 the hook in the
+  repository
 workers: a88f6e85f4400325a the count of the context
 docs: reviews/coordinator-context-2026-09-27.md
 phases: 22, 28

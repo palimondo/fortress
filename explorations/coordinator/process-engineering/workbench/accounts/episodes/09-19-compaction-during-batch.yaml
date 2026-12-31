@@ -26,8 +26,9 @@ why: >-
   mechanism and did not look for an earlier case. That there had been one came
   from the curator's memory.
 method: >-
-  The question went to an Opus worker as a search with a verdict, and not as a
-  question on how Claude Code works. The brief said:
+  The curator proposed that a worker look for the evidence. The coordinator
+  gave this to an Opus worker as a search with a verdict, and not as a question
+  on how Claude Code works. The brief said:
 
   - which run and which day the curator remembered, and where the transcript of
   that session lies: on the branch `transcripts`, where the sessions are backed
@@ -52,10 +53,13 @@ done: >-
   The rule went at once into FACTS and into `remote-container.md`, the manual
   of the container: the curator may compact at any time while a batch runs, if
   the coordinator is not in the middle of a turn. A run dies when a turn is
-  broken off. The coordinator held that a message sent during a turn breaks it
-  off, so the rule also told the curator to send none then. Before the
+  broken off, as on that morning. The coordinator took it that a message of the
+  curator's had broken that turn off, a conclusion from this one case, and so
+  the rule also told the curator to send none during a turn. Before the
   compaction the coordinator put off the next turn that a timer would start,
-  from 09:59 to 10:29, so that no turn could begin during it.
+  from 09:59 to 10:29, so that no turn could begin during it: it deleted the
+  message that was scheduled (`delete_trigger`) and scheduled it anew
+  (`send_later`).
 worked: >-
   Yes. The curator compacted at 09:47 UTC. Climb batch 1 ran on, passed its
   gate two hours later and landed.

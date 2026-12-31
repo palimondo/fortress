@@ -38,8 +38,8 @@ done: >-
 worked: >-
   On a trial before the commit: the script was run on the transcript, cut off
   at the end of the turn that had skipped the boot. It fired there, and passed
-  on the whole transcript as it stood. In real use it was not seen in these two
-  days.
+  on the whole transcript as it stood. That it fires in real use was not seen
+  in these two days.
 open: >-
   The check comes at the end of the first turn, so what that turn does without
   the record is done by then. And it sees that the skills were loaded, not that

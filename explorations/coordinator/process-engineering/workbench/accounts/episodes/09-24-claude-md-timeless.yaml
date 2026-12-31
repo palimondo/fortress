@@ -5,11 +5,12 @@ episode: >-
   history file
 when: 2026-09-24
 matter: >-
-  Some files are read at each start of a session and are not meant to change
-  with the work: CLAUDE.md, which Claude Code loads by itself, the protocol
-  with the coordinator's rules of work, and the first section of the handover
-  (`explorations/microgpt-run-c-handover.md`), which says where the work
-  stands. How are they kept true without an edit after each batch?
+  Some files are read at each start of a session: CLAUDE.md, which Claude Code
+  loads by itself, the protocol with the coordinator's rules of work, and the
+  first section of the handover (`explorations/microgpt-run-c-handover.md`),
+  which says where the work stands. The first two are not meant to change with
+  the work. The third has to change with it, but is to hold the present state
+  only. How does each stay true without growing and without needless edits?
 wrong: >-
   CLAUDE.md gave the date and the counts of the test suite, the versions of the
   tools with the day on which they had been checked, and six goals, of which
@@ -25,10 +26,10 @@ wrong: >-
   been lost on 18 September.
 why: >-
   A value had been written where somebody needed it, and not where it is
-  renewed. In the handover the script of the climb batch itself asked for the
-  paragraphs: it has each batch write its landing into that section, and
-  nothing took an older one out. The boot notes grew in the same way, by one at
-  each compaction.
+  renewed. In the handover the paragraphs came from the script of the climb
+  batch: it tells the agents of each batch to write its landing into that
+  section, and nothing took an older one out. The boot notes grew in the same
+  way, by one at each compaction.
 method: >-
   1. Go through the file, and ask of each passage whether the work will make it
   false one day. If not, it stays word for word: the traps that somebody meets
@@ -36,9 +37,10 @@ method: >-
 
   2. If yes, find the file that is renewed as part of the work, and point to
   it. The counts of the suite are in the summary of the last gate, the versions
-  in the modernization plan, the order of the work in PLAN. The sentence that
-  stays in CLAUDE.md says what does not change: the suite is green, and it is
-  the gate for every change.
+  in `explorations/modernization-plan.md`, the order of the work in
+  `explorations/coordinator/PLAN.md`. The sentence that stays in CLAUDE.md says
+  what does not change: the suite is green, and it is the gate for every
+  change.
 
   3. Replace a list of goals by the goal itself, as the curator decided it,
   with pointers to the plan, the handover and the gap ledger. Six points became
@@ -53,8 +55,9 @@ method: >-
   decided, what comes next, the last landing. In the handover that made five
   short paragraphs, each claim with its source. Older landings go word for word
   into a history file, `microgpt-run-c-handover-history.md`, and older boot
-  notes to the end of their own file. A small script takes each paragraph that
-  was removed and looks for it there.
+  notes to the end of their own file. The brief of the worker who moved them
+  wanted a script that takes each paragraph that was removed and looks for it
+  there. This script was not committed.
 
   6. The coordinator first told the curator, section by section, what it would
   change in CLAUDE.md and what stays, and made the change after a yes. The

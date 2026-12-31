@@ -7,7 +7,7 @@ when: 2026-09-19 to 2026-09-20
 matter: >-
   Workers do their experiments in a scratch folder outside the repository. What
   proves a finding is copied into the repository and committed. What goes in,
-  how, and who looks at it?
+  how, and what does one look at before the commit?
 wrong: >-
   On 19 September a worker had investigated why the microGPT program C4 fails
   when Fortress's caches are empty. To keep its evidence the coordinator copied
@@ -15,14 +15,16 @@ wrong: >-
   worker had made four caches for its experiments and named them `cA` to `cD`.
   So the commit had 127 files, 206,000 lines and 85 MB, and it was pushed.
 
-  On 20 September a worker's index for a post-mortem of the day before was
-  committed: 25 files, 1.5 MB. Four of them, 692K, held all messages of the
+  On 20 September a worker's index of the coordinator's transcript was
+  committed, made for a post-mortem of the day before: a script, tables and
+  analyses, 25 files with 1.5 MB. Four of them, 692K, held all messages of the
   curator's and the coordinator's from two stretches, word for word, though the
   transcript is backed up on a branch of its own.
 
-  The same morning the coordinator held back two other things because a batch
-  was running and had staged files in the main folder: an edit of the record,
-  and a finished report, which it put on a side branch.
+  The same morning the coordinator kept two other things out of main because a
+  batch was running. An edit of the record was at first to wait until the batch
+  had landed. A finished report went onto a side branch, since the batch had
+  staged files in the main folder.
 why: >-
   For the caches the coordinator named two faults of its own. It had copied a
   folder and not the files that it needed. And the summary of the staged change
@@ -36,7 +38,14 @@ why: >-
   nothing is withheld, and asked whether the doubled data was the concern. The
   coordinator said that there was no concern, neither space nor duplication,
   and committed them. What the files were for came up only after that, when the
-  curator said that an index should point to the record and not repeat it.
+  curator said that an index should point to the transcript and not repeat it.
+
+  The other two things the coordinator kept out of main for fear of disturbing
+  the batch: a commit, it thought, would take the batch's staged files along.
+  Then the batch's script showed that a committed edit does no harm if no rung
+  touches the file, while an edit left uncommitted would have stopped the merge
+  of the rungs. And a commit that named only the report left the staged files
+  as they were.
 done: >-
   1. A worker's evidence enters by a list of file names, never by a copied
   folder. If a staged change has more than a few hundred lines, `git diff
@@ -48,20 +57,22 @@ done: >-
   the batch commits them.
 
   3. An index points into the transcript and does not copy it. Each line of its
-  tables has the time of the record that it is about. The worker's script
-  `parse.py` takes a transcript and a span of time and writes the full messages
-  out whenever somebody needs them. The four files were deleted from the
-  repository. The script, the tables and the analyses stayed.
+  tables has the time of the message or the call that it is about. The worker's
+  script `parse.py`, which lies beside the tables, takes a transcript and a
+  span of time and writes the full messages out whenever somebody needs them.
+  The four files were deleted from the repository. The script, the tables and
+  the analyses stayed.
 
   The caches also had to leave the history. A commit that deleted them left
   some 22 MB in it. The permission check refused the coordinator's own forced
-  push. When the curator had ordered it, it went through. The branch then held
-  three new commits: the one with the caches, the one that deleted them, and
-  one on top. The coordinator made the first and the third anew with `git
-  commit-tree`, the first from the files as they were after the deletion, and
-  moved the branch there with `git reset --soft`. This touches no file on disk,
-  and another worker had unfinished changes in the same folder. Then it pushed
-  with `--force-with-lease` and the old tip.
+  push. The coordinator held that this was right and left the decision to the
+  curator. When the curator had ordered the push, it went through. The branch
+  then held three new commits: the one with the caches, the one that deleted
+  them, and one on top. The coordinator made the first and the third anew with
+  `git commit-tree`, the first from the files as they were after the deletion,
+  and moved the branch there with `git reset --soft`. This touches no file on
+  disk, and another worker had unfinished changes in the same folder. Then it
+  pushed with `--force-with-lease` and the old tip.
 worked: >-
   For the caches, yes: nothing of them can be reached from main. The four files
   are gone from the present state only. The curator had asked to take them out
@@ -77,11 +88,11 @@ from:
     ab10d11d-cd88.1 f62a5bb0-2994.1,3 74e8071d-4d78.4 57a08b59-f43b.4,5
     e412894d-3eb6.2 06de4440-0e11.2
   why: >-
-    f62a5bb0-2994.2,3 e412894d-3eb6.6 c0e5f85d-da05.4,5,6 4d8488c2-e7a7.3,4,5
-    3fdb3a17-76e9.3
+    f62a5bb0-2994.2,3 06de4440-0e11.2 68d65ecc-fd84.1 e412894d-3eb6.2,3
+    e412894d-3eb6.6 c0e5f85d-da05.4,5,6 4d8488c2-e7a7.3,4,5 3fdb3a17-76e9.3
   done: >-
     f62a5bb0-2994.4 e412894d-3eb6.1 57a08b59-f43b.3,4,6 cd380371-b090.1
-    5942b71f-944a.3,4 c632aafb-5610.1 2fce1bf3-f88f.1
+    5942b71f-944a.3,4,6 c632aafb-5610.1 2fce1bf3-f88f.1
   worked: 2fce1bf3-f88f.1 cd380371-b090.2 b1adf835-91ba.5,6,7
   open: cd380371-b090.3 b1adf835-91ba.7
 commits: >-

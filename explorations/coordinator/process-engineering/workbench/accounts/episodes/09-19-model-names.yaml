@@ -25,24 +25,28 @@ wrong: >-
   the evening before, which had seemed settled.
 why: >-
   The protocol, the coordinator's rules of work, had a line that model
-  identifiers are never committed. It did not say where it came from. The rules
-  that the curator had given bear a mark there, and this one had none. The
-  worker, and then the coordinator, took it by its letter as an order to clean
-  what stands. Only when the curator objected did the coordinator look the line
-  up in the history of the file (`git log -S` with its words). It had come in
-  on 23 August, in a commit on another subject. It passed on Claude Code's
-  instruction, which is about what the model writes itself. It was not the
-  curator's word.
+  identifiers are never committed. It did not say where it came from. In the
+  protocol a rule that comes from the curator is marked with a (P), and this
+  one had no mark. The worker, and then the coordinator, took it by its letter
+  as an order to clean what stands. Only when the curator objected did the
+  coordinator look the line up in the history of the file (`git log -S` with
+  its words). It had come in on 23 August, in a commit on another subject. It
+  passed on Claude Code's instruction, which is about what the model writes
+  itself. It was not the curator's word.
 
-  The ruling of the evening was not on record. The coordinator had tried to put
-  it into the protocol. The automatic permission check refused the edit and
-  then the commit, since it saw a session that rewrites its own rules. The
-  coordinator restored the line and told the curator so.
+  The ruling of the evening was not on record. It was what the coordinator had
+  concluded after the curator's objection: the line is about what the model
+  writes itself, and the records stay as they are. The coordinator had tried to
+  put this into the protocol. The automatic permission check refused a script
+  that would have changed the line, since it saw a session that rewrites its
+  own rules. A second try, with the Edit tool, changed the line, and then the
+  check refused the commit. So the coordinator put the old wording back and
+  told the curator so.
 done: >-
   The coordinator dropped the clean-up. What stands in a record stays, since it
   says which model made which run, and the project keeps such attributions. The
-  rule is about what Claude writes itself: there a model has its short name,
-  Fable or Opus.
+  rule is about what Claude writes itself: there a model has its short name
+  without the version, Fable or Opus.
 
   On the second morning the coordinator changed nothing until a worker had
   brought the exchange of the evening before, word for word, with the refused

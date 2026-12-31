@@ -17,7 +17,7 @@ wrong: >-
   had seen the file in its folder by chance, and asked. On the 21st the
   coordinator told the curator that nobody had yet looked into the type checker
   to see how large the work on sizes is. The same plan, written because the
-  curator had asked, says it: some 24 functions in five files.
+  curator had asked, says how large it is: some 24 functions in five files.
 
   On 24 September the coordinator had left INDEX out at the boot to save
   tokens, and offered to make this the rule: INDEX is searched when needed, and
@@ -50,12 +50,15 @@ done: >-
   3. The coordinator ran the script whenever it filed a note, and from 24
   September also at the boot.
 
-  4. The curator had INDEX read whole at the boot. The coordinator should know
-  at all times what is on file, and not only when somebody asks. On 30
-  September the coordinator advised to take INDEX out of the boot, since it had
-  grown from 30 to 122 KB and cost 45K tokens each time. The curator kept it
-  in.
+  4. INDEX stays in the boot and is read whole. The curator decided this on 24
+  September: the coordinator should know at all times what is on file, and not
+  only when somebody asks.
 not_taken: >-
+  To take INDEX out of the boot, as the coordinator advised on 30 September,
+  since INDEX had grown from 30 to 122 KB and cost 45K tokens each time. It
+  would have been read before a worker is briefed and before something is
+  called absent. The curator wanted it in the context from the boot on.
+
   To shorten INDEX from 42K to 10K tokens, which the coordinator proposed on 29
   September. The curator asked what was wrong with it. Nothing was: the
   proposal came from the size alone, and the sentences that it would have cut
@@ -91,8 +94,10 @@ from:
   why: 52938544-ceaa.1 9d813fe8-8b97.10,11 47ef656f-d5f0.5 fc505129-0d91.3
   done: >-
     80df247a-81c1.4 9d813fe8-8b97.12,13 8fd686b2-2933.1 434d9474-c017.3,7
-    bc8fa1ec-f822.2,7,11 0eda9ce1-8134.3,4 b88eb4b5-6647.1,4
-  not_taken: 91f936b9-bb16.4 0999afdc-f9e6.4,9 e9160067-3474.7,8,10
+    bc8fa1ec-f822.2,7,11
+  not_taken: >-
+    0eda9ce1-8134.3,4 b88eb4b5-6647.1,4 91f936b9-bb16.4 0999afdc-f9e6.4,9
+    e9160067-3474.7,8,10
   worked: 434d9474-c017.2,3,4 7e03a02a-1d6e.1,2,3,4 b90e2fca-b5ae.2
   open: 52938544-ceaa.3 0626b6e2-839b.2 80df247a-81c1.3,6 b90e2fca-b5ae.3
 commits: >-

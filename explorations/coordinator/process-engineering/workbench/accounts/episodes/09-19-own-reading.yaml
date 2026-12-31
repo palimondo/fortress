@@ -1,8 +1,8 @@
 episode: >-
-  The coordinator's context filled by its own reading: 260K tokens in the 22
-  minutes in which it prepared climb batch 1, and folder listings at a boot;
-  since then exploring the repository is delegated to a worker, and a boot
-  lists no folder
+  The coordinator's context filled by its own reading and writing: it grew by
+  260K tokens in the 22 minutes in which climb batch 1 was prepared, and at a
+  boot whole folders were listed into it; since then exploring the repository
+  is delegated to a worker, and a boot lists no folder
 when: 2026-09-19 to 2026-09-20
 matter: >-
   The curator held that a model works worse as its context fills, and wanted
@@ -13,12 +13,13 @@ matter: >-
   it, and how does it see at a boot whether a worker still runs?
 wrong: >-
   On the morning of 19 September the coordinator prepared climb batch 1 and
-  answered a long message of the curator's, all in one turn. Its context went
-  from 74K to 334K tokens. Some 154K of these came in through its 55 calls: the
-  plan, the survey of the changes that the batch could take up, the script of
-  the batch in pieces, passages of the gap ledger, FACTS in parts, and INDEX.
-  Most of the rest was what the coordinator wrote: the record of the batch, the
-  new script and the answer. For the answer it had also searched the code, the
+  answered a long message of the curator's, all in one turn. Its context, which
+  the compaction of 06:38 UTC had brought down to 74K tokens, grew by 260K to
+  334K. Some 154K of the growth came in through its 55 calls: the plan, the
+  survey of the changes that the batch could take up, the script of the batch
+  in pieces, passages of the gap ledger, FACTS in parts, and INDEX. Most of the
+  rest was what the coordinator wrote: the record of the batch, the new script
+  and the answer. For the answer it had also searched the code, the
   specification and the papers for where the transactional memory and the
   number types come from.
 
@@ -31,8 +32,8 @@ why: >-
   work, said since August that bulk reading and big searches go to workers, and
   named compacting in the place of delegating as a fault. It did not say what
   counts as a big search. For the boot there was a rule only since that
-  morning. It kept reports, transcripts, ledger rows and source from the
-  coordinator, and did not mention folders.
+  morning. It said that the coordinator leaves reports, transcripts, ledger
+  rows and source to a worker, and did not mention folders.
 
   The curator suspected that the listings had spoiled the coordinator's answers
   of the next hour, and the coordinator denied it. A worker counted the boot
@@ -45,11 +46,12 @@ method: >-
   holds. The coordinator keeps for itself the journal of the running batch, the
   branches of its rungs, the files of the record and the answer to the curator.
 
-  2. The boot reads a fixed list and nothing else: the protocol, FACTS whole,
-  POSITIONS, INDEX, and the first section of the handover, a note that says
-  where the work stands. If a batch runs, its record comes next, and then the
-  run's `journal.jsonl` and the time of the last entry in the transcript of
-  each agent, before the coordinator says anything about the run.
+  2. By the rule written at 09:44 the same day, the boot reads a fixed list and
+  nothing else: the protocol, FACTS whole, POSITIONS, INDEX, and the first
+  section of the handover, a note that says where the work stands. If a batch
+  runs, its record comes next, and then the run's `journal.jsonl` and the time
+  of the last entry in the transcript of each agent, before the coordinator
+  says anything about the run.
 
   3. Whether a worker still runs, the coordinator takes from the notice that
   Claude Code puts at the top of the turn, and from `test -f` on the one output
@@ -59,25 +61,27 @@ method: >-
   command that could print more than a screen goes to a worker.
 
   5. Before a compaction the coordinator gives the curator a line to send as
-  the first message after it: boot by the README, what is running, and what not
-  to read again. The curator sent such a line at both boots of 19 September.
-  The one of the afternoon forbade to read again what the two workers had been
-  given, and said nothing of folders.
+  the first message after it: to boot by the coordinator's README, which gives
+  the order of the boot, then what is running, and what not to read again. The
+  curator sent such a line at both boots of 19 September. The one of the
+  afternoon forbade to read again what the two workers had been given, and said
+  nothing of folders.
 worked: >-
   For the boot, yes: the next one, on 20 September, listed no folder. It read
   the end of the run's journal and the times of the six newest transcripts. But
   the curator's first message had also warned of large listings, so it can't be
   said whether the rule or the warning did it.
 
-  For the reading, in part. Rule 1 was in force when the coordinator started
-  again with 74K tokens after the compaction of 09:47 on 19 September. By the
-  next compaction, at 17:06, it had launched eleven workers by hand, and its
-  own calls had brought in 104K tokens, more than half of them at the boot. Its
-  context stood at 416K all the same, by the talk, by the reports of the
-  workers and by what it wrote itself. One worker alone had sent 16 interim
-  notices, and each cost the coordinator a turn. The search that had set off
-  the rule had been a small part of the morning: 6 of the 55 calls, with 22K of
-  their 378K characters.
+  For the reading, in part. The next compaction, at 09:47 on 19 September,
+  brought the context down to 74K tokens again, and now rule 1 was in force. By
+  the one after it, at 17:06, the coordinator had launched eleven workers by
+  hand, and its own calls had brought in 104K tokens, more than half of them at
+  the boot. Its context stood at 416K all the same, by the talk, by the reports
+  of the workers and by what it wrote itself. One worker alone had sent 16
+  interim notices, and each cost the coordinator a turn. The search for where
+  the transactional memory and the number types come from, after which the
+  curator had asked for rule 1, had been a small part of the morning: 6 of the
+  55 calls, with 22K of their 378K characters.
 open: >-
   What holds down the larger part of the growth. The rules of these two days
   say nothing of the length of a worker's report, of interim notices or of the

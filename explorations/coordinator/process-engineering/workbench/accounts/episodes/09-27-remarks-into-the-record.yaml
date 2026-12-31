@@ -23,26 +23,26 @@ why: >-
   other. The README of the record said that entries are never deleted and that
   a replaced one gets a note. An entry of 24 September in POSITIONS had the
   curator's wish that the files read at the boot, after each compaction, hold a
-  clean current state. A Fable worker compared the two times from git and the
-  transcript. Both models had written down about as much, one decision for six
-  to ten messages. They differed in what they did with a line that was wrong or
-  old. Fable had served the purpose of both rules: it wrote the line anew and
-  moved the old text to a history file. Opus followed the letter of the first
-  rule.
+  clean current state. A Fable worker compared, from git and the transcript,
+  how each of the two models had kept the record. Both had written down about
+  as much, one decision for six to ten messages. They differed in what they did
+  with a line that was wrong or old. Fable had served the purpose of both
+  rules: it wrote the line anew and moved the old text to a history file. Opus
+  followed the letter of the first rule.
 
   The curator held that the protocol had too many and too narrow rules.
 method: >-
   1. Before any proposal, a Sonnet worker looked up when and how the files had
-  been cleaned up before. The coordinator, then on Fable, had designed each
-  clean-up, Opus workers had made the edits, and each file had grown back
-  beyond its old size.
+  been cleaned up before. Each of those earlier clean-ups had been designed by
+  the coordinator, which still ran on Fable at the time, and Opus workers had
+  made the edits. Since then each file had grown beyond its old size.
 
-  2. A fresh Fable worker wrote a proposal, and the coordinator went over it
-  with this worker in several rounds, and passed on at once what the curator
-  said in between. The first version cut the boot from 125K to 25K tokens. The
-  curator refused this: the full boot spares the curator from being the
-  project's memory. After that the aim was a record that is true and clean, and
-  not a small one.
+  2. At the curator's word the coordinator, now on Opus, had a fresh Fable
+  worker write a proposal. It went over the proposal with this worker in
+  several rounds, and passed on at once what the curator said in between. The
+  first version cut the boot from 125K to 25K tokens. The curator refused this:
+  the full boot spares the curator from being the project's memory. After that
+  the aim was a record that is true and clean, and not a small one.
 
   3. The new protocol in this proposal answered each fault of the night with
   one more specific line. When the curator asked whether anything in it would
@@ -58,9 +58,11 @@ method: >-
   question gets an answer, a yes sets something going, a remark on manner
   changes the next reply, and none of the three becomes an entry. From this
   follows how the record is kept. A wrong line is corrected where it stands,
-  since git keeps the old one. A decision is written once. Edits of the record
-  are not reported. The boot note says only what is in flight, and is written
-  whole each time.
+  since git keeps the old one. What goes to a history file, word for word, is
+  the story of a rung that has landed and, from later that night on, the full
+  text of a decision that is shortened or replaced. A decision is written once.
+  Edits of the record are not reported. The boot note says only what is in
+  flight, and is written whole each time.
 
   5. The new protocol had 7 KB in place of 16. It begins: follow the purpose of
   a rule and not its wording, and where the two conflict do the better thing,
@@ -69,17 +71,20 @@ method: >-
   gate. The six principles: the project finishes the designers' language and
   does not redesign it; a design question is answered from the evidence before
   it reaches the curator; the curator's attention is scarce, so one question a
-  message; every open issue is held for the curator, in the order in which it
-  needs deciding; the coordinator delegates and keeps its context for
-  judgement; the record says what is true now, and each thing once.
+  message; every open issue stands on a list in the order in which it needs
+  deciding, and is brought to the curator one at a time; the coordinator
+  delegates and keeps its context for judgement, with Opus for the workers,
+  Sonnet for searches in the project's past, and Fable only after the curator's
+  yes; the record says what is true now, and each thing once.
 
-  6. Another fresh Fable worker held the text against the prompting guides for
-  the two models. They describe opposite habits: Opus acts too fast, Fable asks
-  too often. One protocol serves both, since a rule that states its purpose
-  meets both faults. One line came in for a fault of that night, when the
-  coordinator had invented a way to look after a running batch although a good
-  one was on record: before something is done a new way, look up in the record
-  how it was done last time.
+  6. The curator then wanted the text reviewed against the prompting guides
+  that Anthropic publishes for the two models, together with Fable. Another
+  fresh Fable worker did this. The guides describe opposite habits: Opus acts
+  too fast, Fable asks too often. One protocol serves both, since a rule that
+  states its purpose meets both faults. One line came in for a fault of that
+  night, when the coordinator had invented a way to look after a running batch
+  although a good one was on record: before something is done a new way, look
+  up in the record how it was done last time.
 not_taken: >-
   A test of the new text. The coordinator offered to give eight to ten real
   situations of that night and of Fable's time to fresh workers who have only
@@ -119,8 +124,8 @@ from:
     3995ede5-294f.1
 commits: >-
   9e7d12c753 the protocol and the README, efaf0fb851 the changes after the
-  guides, 2152f74451 the boot note, f0958b4db1 the clauses in FACTS, 22e5784f25
-  the page
+  guides, 2152f74451 the boot note, 886a06e1d5 the history file of the
+  decisions, f0958b4db1 the clauses in FACTS, 22e5784f25 the page
 workers: >-
   a810c7cc5107730c7 the earlier clean-ups, ac5210473f23d448f the comparison and
   the protocol, a43fff88f3ef53063 the guides

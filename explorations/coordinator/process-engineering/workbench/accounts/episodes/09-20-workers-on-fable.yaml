@@ -31,11 +31,13 @@ done: >-
   and a fresh Opus worker answered the four questions from the files.
 
   The rule went into the protocol, the coordinator's rules of work, and into
-  POSITIONS, the curator's decisions, at once and not with the landing of the
-  running batch, since both are read after each compaction before anything can
-  be launched. It says that Opus workers need no question, and that a Fable
-  worker runs only after the curator has been asked and has said yes, each
-  time.
+  POSITIONS, the curator's decisions. The coordinator had first meant to commit
+  it only when the batch that was running had landed. It did so at once, since
+  both files are read after each compaction before anything can be launched,
+  and since the batch's script showed that a committed edit does no harm if no
+  rung touches the file. The rule says that Opus workers need no question, and
+  that a Fable worker runs only after the curator has been asked and has said
+  yes, each time.
 
   The first wording said that every worker runs on "the cheaper tier by its
   alias, always". The curator found it legalistic and wrong: if the session
@@ -43,18 +45,18 @@ done: >-
   workers down to Sonnet, which was never to happen. The word "alias" had come
   from an older remark, which meant only that the batch script need not be
   changed when a newer Opus comes out. The wording that replaced it says the
-  purpose: workers run on the best model that the curator can afford, today
-  Opus, and never on a lower one.
+  purpose: workers run on the best model that the curator can afford, at that
+  time Opus, and never on a model below it.
 
-  A second rule says what Fable is for. Some decisions touch two of the three,
-  the specification, the interpreter and the compiler, or have to infer what
-  the original team intended. Such a decision is made in two steps. Opus
-  workers gather the evidence into a short brief with its sources. Fable then
-  judges on this brief, and its judgement reaches the curator as a decision
-  with alternatives, before anything is built. The curator's worry behind it
-  was that Opus workers who saw only their own part had decided such things
-  alone. For the arrays the transcripts showed something else: Fable workers
-  had made the designs, and nobody had reviewed them.
+  A second rule says what Fable is for. Some decisions touch at least two of
+  these: the specification, the interpreter and the compiler. Others have to
+  infer what the original team intended. Such a decision is made in two steps.
+  Opus workers gather the evidence into a short brief with its sources. Fable
+  then judges on this brief, and its judgement reaches the curator as a
+  decision with alternatives, before anything is built. The curator's worry
+  behind it was that Opus workers who saw only their own part had decided such
+  things alone. For the arrays the transcripts showed something else: Fable
+  workers had made the designs, and nobody had reviewed them.
 worked: >-
   For that day, yes. After the curator's word the coordinator launched 18
   workers by hand. Sixteen ran on Opus, and two on Fable with the curator's
@@ -65,7 +67,7 @@ from:
   wrong: ef451e47-0431.1 ac7ca03a-17e5.1 97bcd7d4-d75f.1
   why: ef451e47-0431.1,2,4 b1d6eeda-29e2.1
   done: >-
-    ef451e47-0431.4,5 b1d6eeda-29e2.4,5 68d65ecc-fd84.1,2
+    ef451e47-0431.4,5 b1d6eeda-29e2.3,4,5 68d65ecc-fd84.1,2
     5eb04423-9728.3,4,11,12 3a6040fd-001c.3,4,5,6 35825f76-3f7f.3
     c5edd376-9418.1,3,4
   worked: 2a152b1c-39be.1 6b7a61d1-3d3d.1
