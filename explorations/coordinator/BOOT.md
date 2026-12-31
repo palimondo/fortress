@@ -17,8 +17,8 @@
 ## 1. What runs (written at 10:07 UTC on 31 December; the rest of this note is of the 29th, and `HELD.md`, 2026-12-29, has all that came since)
 
 - **The probe session,** `session_01DVPMEiwBWTwQy19cfnL7dd`, woken at 10:00 UTC on 31 December for the four probes of `probes-2026-12-31/README.md`. Its state: `git show origin/probe/session:explorations/coordinator/PROBE-STATUS.md`.
-- **Nothing else.** The skills are settled (`process-engineering/next-steps-2026-12-31/skills-settled.md`, for his later review), and the lens on the batches stands (`process-engineering/workbench/batches/README.md`).
-- **He is looking at the twenty trial episodes** (`process-engineering/workbench/accounts/episodes/`). The full run waits for his word.
+- **The episodes, a first wave of three stretches:** run `wf_6a85672b-b41`, launched at about 16:00 UTC on 31 December, args `{"ids": ["09-19-a-lean-boot", "10-19-the-wrong-model", "11-23-the-record-grew-back"]}`, script `process-engineering/workbench/accounts/episodes.js`; estimate 4M to 5M tokens written. The curator accepted the form on the two samples (`10-12-record-consolidation`, `09-19-boot-size`). When it ends: the coordinator looks at the files for faults of the briefs, mends these, and tells him the real cost. The other 29 ids of `rounds.json` start at his go, for which he was told about 45M tokens and eleven points of the week. At the end: `later.yaml` names episodes that no longer exist, and matters told twice are joined.
+- The skills are settled (`process-engineering/next-steps-2026-12-31/skills-settled.md`, for his later review), and the lens on the batches stands (`process-engineering/workbench/batches/README.md`).
 - **Waits for his yes:** the workflows of our process move beside the coordinator skill, their prompts into files, the shared ones once (his order of 31 December, reflected back at about 08:30 UTC).
 - **Held back by him:** `process-engineering/next-steps-2026-12-31/DRAFT.md`, what comes next. The meta goal in his account: `next-steps-2026-12-31/his-account.md`.
 
