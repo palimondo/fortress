@@ -12,7 +12,7 @@ Three rungs. Each lands without the next.
 |---|---|---|
 | G, the failures that are gone | 26 expected failures that the prelude alone causes are plain tests in `one_library_tests/` | `e765f38b9d`, tests only |
 | T, the tracks turn | the compiler, othercompiler and library tracks compile against the one library; `prelude_tests/`, with a track of its own, holds the 12 test files that need the prelude | `c963ab5822` tests, `bd019de8d7` code |
-| H, the harness reads what a test says | a key of a `.test` file that nothing reads is a failing test; a program that `tests=` names by a path is run (R-1153, R-1560) | `e4e761b280` tests, `63c7fb2c28` code |
+| H, the harness reads what a test says | a key of a `.test` file that nothing reads is a failing test, a check of a step that the file does not ask for too; a program that `tests=` names by a path is run (R-1153, R-1560) | `e4e761b280` tests, `63c7fb2c28` code |
 
 H is no part of the design. The two rows' fault lies in `FileTests.java`, which T edits, so they were repaired with it.
 
@@ -20,9 +20,9 @@ H is no part of the design. The two rows' fault lies in `FileTests.java`, which 
 
 ## 2. How a rung takes it
 
-In a built worktree of the later `main`, on a branch of its own:
+In a built worktree of the later `main`, on a branch of its own. The script starts only where nothing is uncommitted, so it runs from another worktree that has the branch, on the tree in which it is called:
 
-    python3 explorations/perf-probes/test-tracks/turn.py
+    cd <worktree of the later main> && python3 <worktree of this branch>/explorations/perf-probes/test-tracks/turn.py
 
 It takes the commits of `commits.txt` by `git cherry-pick -x`, respells the test files that `main` has added or changed since `d1bbbfa4ca`, prints what it cannot decide, builds, and runs the tests that these files reach, in one JVM. For one rung: `turn.py take G`, then `T`, then `H`. For each test that fails it names one of four cases, and its head says what to do with each. For the commonest, a failure that is gone, `turn.py promote XXXname.test` does it.
 
@@ -45,10 +45,18 @@ What a person does besides: `record.md` into the record.
 
 Each is green in the tracks' runs, but for 188 programs that no test file names, at the start commit as now. The twelfth test file of `prelude_tests/` is new: `Shift.test` takes the two shift programs out of `library_tests/Integer.test`.
 
-**Respelled** means names that only the prelude has (`JavaString`, `Character`, `CompilerSystem`, `makeCharacter`), columns and lists of candidates that a refusal pins, and the way the one library's `assert` prints a string. Five assertions went, with nothing in their place:
+**The team's tests.** 59 of the 116 respelled files are the team's, by their copyright header. PLAN.md makes each changed line of them a point to report:
+
+- 27 programs: `import CompilerSystem` is `import System`; in two of them, `Compiled7` and `IntegrationStats`, two clock readings with `.asRR64` besides.
+- 9 programs, `Compiled0` and the eight `SimpleOverload…`: `.asJavaString` went, since a string passes to the Java helper as it is.
+- 7 programs, a line or two each: `Compiled6.u`, `Compiled7.Comprehensions1`, `Compiled9.ah`, `patternMatching1`, `Char3`, `MaybeTest9`, `MaybeTest16`, whose diff says it best.
+- 16 `.test` files: the message that a refusal prints; three keys that nothing read; `Integer.test` without the shifts; and `GenMet`, `GenMet567` and `TreapAndTest`, whose output has no space where two strings stand side by side ("b cat" is `bcat`, R-76).
+
+**Respelled** means names that only the prelude has (`JavaString`, `Character`, `CompilerSystem`, `makeCharacter`), columns and lists of candidates that a refusal pins, and the way the one library's `assert` prints a string. Eleven assertions went, with nothing in their place:
 
 - `DefaultRenderRungS`: the printed names of `None`, `StringVector` and the bare `Nothing`. The first two only the prelude has, and the third meets R-1239.
 - `NumeralMostSpecificCompiled`: two on `x^three` for an `RR64` `x`. The prelude's power multiplies, the one library's is `Math.pow` (P-162).
+- `IntegralOpsRungN`: six on `LSHIFT` against `<<` and `RSHIFT` against `>>`, which only the prelude has. The values stay asserted.
 
 **Three departures from the design's table,** each because the tree has moved on since 25 December:
 
@@ -106,7 +114,7 @@ What each expected failure said on the start commit against the prelude was comp
 | `gate_compare` | batch 46's summary against one with a `fast-prelude` row and 14 cases fewer in the compiler track | the sum is compared, exit 0 |
 | `expected-failures.sh` | whole | section 5 |
 
-**Not run after their change:** the byte oracle, the tree check and the class plan's `compare.sh`. Their change is a few lines that name the folders or the caches, and I only parsed them, and ran the tree check's list of programs: 9 for the prelude, 1,857 for the one library. Also not run: `testFast`, `testQuick`, `testUntil` and `testCruiseControl` as wholes.
+The reader ran two more, each on a small set (READER.md, "The tools"): the byte oracle and the tree check. **Not run after its change:** the class plan's `compare.sh`; its change is the two lists of programs, 6 and 2,101. Also not run: `testFast`, `testQuick`, `testUntil` and `testCruiseControl` as wholes.
 
 ## 7. The time of testFast
 

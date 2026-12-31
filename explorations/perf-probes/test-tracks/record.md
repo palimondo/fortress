@@ -57,6 +57,7 @@ R-624 is FIXED; its note cites the prelude's refusals, `XXXVarargsCodeGeneration
 - F-173: `compiler_tests/XXXInferPromoteNN32` is `one_library_tests/InferPromoteNN32`. With it the sentence "The compiled path departs from the chapter where its prelude lacks the coercion of `NN32` into `ZZ64`" has no test any more; it holds of the prelude.
 - F-183: `compiler_tests/XXXVecCtorLoad` is in `prelude_tests/`. F-106 and F-666: so is `JavaImportArrayCompiled`; F-642 and F-666: so are `XXXNativeHelperOwnCharCompiled` and `ComponentOfUnreadLibraryName`.
 - F-263: `compiler_tests/XXXIntegerPowerContractCompiled` is `one_library_tests/IntegerPowerContractCompiled`, a plain test: "The compiled path's own library does not follow these rules" holds of the prelude alone.
+- F-293: "compiled tests import it by name" and the 28 programs are false after T: one program of the test folders imports `CompilerSystem`, `other_compiler_tests/Compiled2PreTest3.fss`, which no test reaches, and `ProjectFortress/hello.fss` beside it. The others import `System`.
 - F-331: `compiler_tests/XXXZZNarrowRungP` is `one_library_tests/ZZNarrowRungP`. F-390: the prelude's two refusals are the plain tests above, so no test shows the prelude's 'Can't compile VarArgs yet'.
 - F-496, F-522: measured the tracks before they turned; history now. What holds: each of the 1,419 `.test` files passes on the one library, moved to it, or is one of the 11 that went to `prelude_tests/` (`table.tsv`), but for 14 that only linked a program.
 - F-565: the first sentence stands, but the folder is no longer the one place of the one library's tests: `compiler_tests/`, `parser_tests/`, `library_tests/` and `other_compiler_tests/` compile against it too.
@@ -67,6 +68,9 @@ R-624 is FIXED; its note cites the prelude's refusals, `XXXVarargsCodeGeneration
 ## The plan, the decisions, the held list
 
 - PLAN.md `:80` names `XXXShiftDeclRungI`, `:92` `XXXNumeralEqualsRR32Compiled` and `XXXNumeralNotEqualsFloatCompiled`: plain tests of `one_library_tests/` without `XXX`.
+- PLAN.md `:114`, the settled fixes "for the tests' move's next rung": T ends them, since the tests that stayed for a citation read the one library where they are, and `R-1560`'s fix is H. Left of them: `Compiled5.ax.A1.fss`, which no test names. `:194`, "The tests' move, its next rungs": T is the turn that it plans.
+- PLAN.md `:89`, "each changed line of a team test a point to report": REPORT.md, section 3, "The team's tests".
+- `coordinator/tools/orientation/regression/key.md:126`, `:130` cite `XXXZZNarrowRungP`: `one_library_tests/ZZNarrowRungP`.
 - PLAN.md `:261` (item 663, the shifts): the tests that hang on it are `prelude_tests/Shift.test` with `ShiftTest` and `ShiftTest2`.
 - P-38 and P-161 cite `XXXShiftDeclRungI` and `XXXZZNarrowRungP` as the prelude's gaps. The decisions stand; the names are the plain tests'.
 
@@ -78,6 +82,7 @@ R-624 is FIXED; its note cites the prelude's refusals, `XXXVarargsCodeGeneration
 - `:13` to `:17`, the list. The compiler, library, othercompiler and onelibrary tracks read the one library, each compiling its fourteen components first; new: "prelude: `PreludeJUTest` over `prelude_tests/`, against the compiler's prelude"; misc leaves `PreludeJUTest` out too.
 - `:48`, "`CompilerJUTest` and `LibraryJUTest` keep their caches folder": each class of the compiled tracks does.
 - `:117`, "They link with the library's jars in the tree's `default_repository/caches` … run the library order first": they link with those of `default_repository/caches-one`, and `junit.sh` chooses the library by the folder: the prelude for `prelude_tests/`, else the one library. A `FORTRESS_LIBRARY` that is set wins, but for `prelude_tests/`.
+- `:131` to `:133`, the same list without the script: `FORTRESS_LIBRARY=one` before `../bin/fortress junit`. Without it the command runs the tests against the prelude and says nothing of it: `CompiledSuite` guards ant's tracks alone.
 - `:141`: `NightlyCompilerJUTest` "repeats the compiler track": under `testOnly` it stops, since no one selected the one library, as `CompilerJUTest` does.
 - `:145` to `:149`: `ant testQuick` runs four tracks; new: `ant testPrelude`, and `ant testCodegen`, the compiler track alone.
 
@@ -95,7 +100,15 @@ R-624 is FIXED; its note cites the prelude's refusals, `XXXVarargsCodeGeneration
 
 `gate.md` `:51`, the atomic runs: "They need the library's jars in the tree's caches": in `caches-one`.
 
-`build-and-caches.md`, `library.md`: nothing of it names a folder of tests.
+`build-and-caches.md`, what compiled tests need after an edit: they read `caches-one`, so `library-build.sh` where it says the library order.
+
+- `:65` and `:68`, the table's last column, "the library order": `library-build.sh`. `:67` and `:70`: an edit of a file of the one library's fourteen components needs `library-build.sh` for compiled tests, with no "with `FORTRESS_LIBRARY=one`" before it.
+- `:95`, "Compiled tests need the library order instead of `link`, since `link` compiles CompilerSystem only for a program that imports it": they need `library-build.sh`; the tests of `prelude_tests/` alone need the library order.
+- `:133`, "For compiled tests, run the library order": `library-build.sh`.
+
+`worktrees.md` `:60`, a compiled test seen to fail on the old code: `FORTRESS_LIBRARY=one $OLD <base-build> <worktree>/tmp/old-caches-one junit ...`. Without it the old code runs the test against the prelude, where it can fail for a name that only the one library has, and look like the failure that was wanted.
+
+`library.md`: nothing of it names a folder of tests.
 
 ## Pieces of the team's
 
