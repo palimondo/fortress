@@ -1,0 +1,48 @@
+(* A call that writes static arguments runs an imported generic declaration that takes them, not a plain one that its api shows beside it (overloading.tex, sections "Applicability to Named Functional Calls" and "Applicability to Dotted Method Calls"). *)
+component StaticArgsWrittenImported
+import StaticArgsWrittenApi.{ ... }
+export Executable
+
+fWritten[\S\](x: S): String = f[\S\](x)
+fInferred[\S\](x: S): String = f(x)
+uWritten[\S\](x: S): String = u[\S\](x)
+uInferred[\S\](x: S): String = u(x)
+wWritten[\S extends Object\](x: S): String = w[\S\](x)
+kWritten[\E, S\](h: Holder[\E\], x: S): String = k[\S\](h, x)
+kInferred[\E, S\](h: Holder[\E\], x: S): String = k(h, x)
+mWritten[\E, S\](h: Holder[\E\], x: S): String = h.m[\S\](x)
+mInferred[\E, S\](h: Holder[\E\], x: S): String = h.m(x)
+
+run(): () = do
+  println("REACHED")
+  n: ZZ32 = 3
+  h: Holder[\String\] = Hold[\String\]
+  assert(f[\ZZ32\](n), "generic", "f[\\ZZ32\\](n)")
+  assert(f(n), "plain", "f(n)")
+  assert(fWritten[\ZZ32\](n), "generic", "f in a generic function, written")
+  assert(fInferred[\ZZ32\](n), "plain", "f in a generic function, inferred")
+  g: ZZ32 -> String = f[\ZZ32\]
+  assert(g(n), "generic", "the function f[\\ZZ32\\] as a value")
+  assert(c[\ZZ32\](n), "generic", "c[\\ZZ32\\](n), whose component has the generic declaration alone")
+  assert(c(n), "generic", "c(n)")
+  assert(u[\ZZ32\](n), "generic", "u[\\ZZ32\\](n), whose component has a plain declaration that the api does not show")
+  assert(u(n), "plain", "u(n)")
+  assert(uWritten[\ZZ32\](n), "generic", "u in a generic function, written")
+  assert(uInferred[\ZZ32\](n), "plain", "u in a generic function, inferred")
+  assert(w[\Object\](Circle), "wide", "w[\\Object\\](Circle)")
+  assert(w[\Circle\](Circle), "narrow", "w[\\Circle\\](Circle)")
+  assert(w(Circle), "narrow", "w(Circle)")
+  assert(wWritten[\Object\](Circle), "wide", "w in a generic function, written at Object")
+  assert(wWritten[\Circle\](Circle), "narrow", "w in a generic function, written at Circle")
+  assert(k[\ZZ32\](h, n), "generic", "k[\\ZZ32\\](h, n), a functional method")
+  assert(k(h, n), "plain", "k(h, n)")
+  assert(kWritten[\String, ZZ32\](h, n), "generic", "k in a generic function, written")
+  assert(kInferred[\String, ZZ32\](h, n), "plain", "k in a generic function, inferred")
+  assert(h.m[\ZZ32\](n), "generic", "h.m[\\ZZ32\\](n)")
+  assert(h.m(n), "plain", "h.m(n)")
+  assert(mWritten[\String, ZZ32\](h, n), "generic", "h.m in a generic function, written")
+  assert(mInferred[\String, ZZ32\](h, n), "plain", "h.m in a generic function, inferred")
+  println("PASS")
+end
+
+end

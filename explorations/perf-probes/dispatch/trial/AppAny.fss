@@ -1,0 +1,28 @@
+component AppAny
+import CovariantCollection.{...}
+export Executable
+
+run(): () = do
+  a: CovariantCollection[\ZZ32\] = Singleton[\ZZ32\](1)
+  b: CovariantCollection[\ZZ32\] = Singleton[\ZZ32\](2)
+  c: CovariantCollection[\Any\] = a APPCOV b
+  println("appended " |c|)
+  d: AnyCovColl = c
+  typecase d of
+    CovariantCollection[\ZZ32\] => println("at ZZ32")
+    CovariantCollection[\Any\] => println("at Any")
+    else => println("neither")
+  end
+  e: AnyCovColl = a
+  f: AnyCovColl = b
+  g: AnyCovColl = e APPCOV f
+  typecase g of
+    CovariantCollection[\ZZ32\] => println("dispatched at ZZ32")
+    CovariantCollection[\Any\] => println("dispatched at Any")
+    else => println("dispatched neither")
+  end
+  h: CovariantCollection[\ZZ32\] = cast[\CovariantCollection[\ZZ32\]\](d)
+  println("cast")
+end
+
+end

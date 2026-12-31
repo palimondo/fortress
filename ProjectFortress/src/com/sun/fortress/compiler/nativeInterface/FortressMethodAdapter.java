@@ -28,7 +28,6 @@ import com.sun.fortress.nodes.APIName;
 import com.sun.fortress.nodes.IdOrOpOrAnonymousName;
 import com.sun.fortress.runtimeSystem.Naming;
 import com.sun.fortress.useful.Debug;
-import com.sun.fortress.useful.MultiMap;
 
 public class FortressMethodAdapter extends ClassVisitor {
 
@@ -36,7 +35,7 @@ public class FortressMethodAdapter extends ClassVisitor {
     String outputClassName;
 
     private APIName apiName;
-    private Map<IdOrOpOrAnonymousName,MultiMap<Integer, Functional>> sizePartitionedOverloads;
+    private Map<IdOrOpOrAnonymousName,Set<Functional>> overloadsByName;
     private TypeAnalyzer ta;
     private CodeGenClassWriter cw;
     private NamingCzar.OverloadNames overloadedNamesAndSigs;
@@ -63,14 +62,14 @@ public class FortressMethodAdapter extends ClassVisitor {
             String inputClassName,
             String outputClassName,
             APIName api_name,
-            Map<IdOrOpOrAnonymousName,MultiMap<Integer, Functional>> size_partitioned_overloads,
+            Map<IdOrOpOrAnonymousName,Set<Functional>> overloads_by_name,
             TypeAnalyzer ta) {
         super(Opcodes.ASM9, cv);
         this.cw = cv;
         this.inputClassName = inputClassName.replace('.','/');
         this.outputClassName = outputClassName.replace('.','/');
         this.apiName = api_name;
-        this.sizePartitionedOverloads = size_partitioned_overloads;
+        this.overloadsByName = overloads_by_name;
         this.ta = ta;
     }
 
@@ -89,7 +88,7 @@ public class FortressMethodAdapter extends ClassVisitor {
          */
 
         overloadedNamesAndSigs = CodeGen.generateTopLevelOverloads(apiName,
-                sizePartitionedOverloads, ta, cw, /* cg= */null,
+                overloadsByName, ta, cw, /* cg= */null,
                 OverloadSet.localFactory);
     }
 

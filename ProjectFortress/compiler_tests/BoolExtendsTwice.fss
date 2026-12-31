@@ -1,0 +1,9 @@
+(* Two instances of a trait at different booleans exclude each other, as two at different sizes do: no object extends both, and two declarations that take one of them each are a valid overloading (traits.tex, section "Trait Declarations"). *)
+component BoolExtendsTwice
+export Executable
+trait Flag[\bool b\]
+end
+object F extends { Flag[\true\], Flag[\false\] }
+end
+run(): () = println(F)
+end

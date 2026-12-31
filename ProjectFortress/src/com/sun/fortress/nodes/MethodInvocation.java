@@ -26,12 +26,13 @@ public class MethodInvocation extends Primary {
     private final List<StaticArg> _staticArgs;
     private final Expr _arg;
     private final Option<Overloading> _overloading;
+    private final boolean _staticArgsWritten;
 
     /**
      * Constructs a MethodInvocation.
      * @throws java.lang.IllegalArgumentException  If any parameter to the constructor is null.
      */
-    public MethodInvocation(ExprInfo in_info, Expr in_obj, IdOrOp in_method, List<StaticArg> in_staticArgs, Expr in_arg, Option<Overloading> in_overloading) {
+    public MethodInvocation(ExprInfo in_info, Expr in_obj, IdOrOp in_method, List<StaticArg> in_staticArgs, Expr in_arg, Option<Overloading> in_overloading, boolean in_staticArgsWritten) {
         super(in_info);
         if (in_obj == null) {
             throw new java.lang.IllegalArgumentException("Parameter 'obj' to the MethodInvocation constructor was null");
@@ -53,13 +54,28 @@ public class MethodInvocation extends Primary {
             throw new java.lang.IllegalArgumentException("Parameter 'overloading' to the MethodInvocation constructor was null");
         }
         _overloading = in_overloading;
+        _staticArgsWritten = in_staticArgsWritten;
+    }
+
+    /**
+     * A constructor with some fields provided by default values.
+     */
+    public MethodInvocation(ExprInfo in_info, Expr in_obj, IdOrOp in_method, List<StaticArg> in_staticArgs, Expr in_arg, Option<Overloading> in_overloading) {
+        this(in_info, in_obj, in_method, in_staticArgs, in_arg, in_overloading, false);
+    }
+
+    /**
+     * A constructor with some fields provided by default values.
+     */
+    public MethodInvocation(ExprInfo in_info, Expr in_obj, IdOrOp in_method, List<StaticArg> in_staticArgs, Expr in_arg, boolean in_staticArgsWritten) {
+        this(in_info, in_obj, in_method, in_staticArgs, in_arg, Option.<Overloading>none(), in_staticArgsWritten);
     }
 
     /**
      * A constructor with some fields provided by default values.
      */
     public MethodInvocation(ExprInfo in_info, Expr in_obj, IdOrOp in_method, List<StaticArg> in_staticArgs, Expr in_arg) {
-        this(in_info, in_obj, in_method, in_staticArgs, in_arg, Option.<Overloading>none());
+        this(in_info, in_obj, in_method, in_staticArgs, in_arg, Option.<Overloading>none(), false);
     }
 
     final public Expr getObj() { return _obj; }
@@ -67,6 +83,7 @@ public class MethodInvocation extends Primary {
     final public List<StaticArg> getStaticArgs() { return _staticArgs; }
     final public Expr getArg() { return _arg; }
     final public Option<Overloading> getOverloading() { return _overloading; }
+    final public boolean isStaticArgsWritten() { return _staticArgsWritten; }
 
     public <RetType> RetType accept(ExprVisitor<RetType> visitor) {
         return visitor.forMethodInvocation(this);
@@ -121,6 +138,9 @@ public class MethodInvocation extends Primary {
             Option<Overloading> temp_overloading = getOverloading();
             Option<Overloading> casted_overloading = casted.getOverloading();
             if (!(temp_overloading == casted_overloading || temp_overloading.equals(casted_overloading))) return false;
+            boolean temp_staticArgsWritten = isStaticArgsWritten();
+            boolean casted_staticArgsWritten = casted.isStaticArgsWritten();
+            if (!(temp_staticArgsWritten == casted_staticArgsWritten)) return false;
             return true;
         }
     }
@@ -145,6 +165,8 @@ public class MethodInvocation extends Primary {
         code ^= temp_arg.hashCode();
         Option<Overloading> temp_overloading = getOverloading();
         code ^= NodeHash.of(temp_overloading);
+        boolean temp_staticArgsWritten = isStaticArgsWritten();
+        code ^= temp_staticArgsWritten ? 1231 : 1237;
         return code;
     }
 
@@ -158,6 +180,7 @@ public class MethodInvocation extends Primary {
         _staticArgs = null;
         _arg = null;
         _overloading = null;
+        _staticArgsWritten = false;
     }
 
     /**
@@ -172,10 +195,11 @@ public class MethodInvocation extends Primary {
         _staticArgs = null;
         _arg = null;
         _overloading = null;
+        _staticArgsWritten = false;
     }
 
     public void walk(TreeWalker w) {
-        if (w.visitNode(this, "MethodInvocation", 6)) {
+        if (w.visitNode(this, "MethodInvocation", 7)) {
             ExprInfo temp_info = getInfo();
             if (w.visitNodeField("info", temp_info)) {
                 temp_info.walk(w);
@@ -228,7 +252,12 @@ public class MethodInvocation extends Primary {
                 }
                 w.endNodeField("overloading", temp_overloading);
             }
-            w.endNode(this, "MethodInvocation", 6);
+            boolean temp_staticArgsWritten = isStaticArgsWritten();
+            if (w.visitNodeField("staticArgsWritten", temp_staticArgsWritten)) {
+                w.visitBoolean(temp_staticArgsWritten);
+                w.endNodeField("staticArgsWritten", temp_staticArgsWritten);
+            }
+            w.endNode(this, "MethodInvocation", 7);
         }
     }
 

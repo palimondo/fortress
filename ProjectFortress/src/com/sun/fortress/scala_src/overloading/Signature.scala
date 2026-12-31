@@ -159,11 +159,26 @@ final class Signature private (val staticParams: List[StaticParam],
   }
 
   /**
+<<<<<<< HEAD
    * Of two methods, both dotted or both functional, whether this one takes each number of values
    * that the other takes. A dotted call passes its arguments as one tuple, which one parameter
    * may hold. A functional method's parameter type holds self in its place (basic/overloading.tex,
    * "Applicability to Named Functional Calls"), so beside self a pair is not two values: x: Any
    * holds no tuple of a: ZZ32, b: ZZ32. A varargs parameter stands for any number.
+=======
+   * What a call hands over beside the receiver: the domain, with a functional method's self in
+   * its place at Object. Its other parameters take their values beside self, so none of them
+   * takes the tuple of all, and Object, which names no static parameter, holds none either.
+   */
+  def besideSelf: Type = self match {
+    case Some((_, i)) if i >= 0 => Signature.domainOf(plain.updated(i, Types.OBJECT), varargs, keywords)
+    case _ => domain
+  }
+
+  /**
+   * The domain without self, a varargs parameter read as one parameter of its type: one of the
+   * expansions of a varargs declaration, by which some checks still know it.
+>>>>>>> origin/probe/dispatch
    */
   def takesAsMany(o: Signature): Boolean = self match {
     case Some((_, i)) if i >= 0 =>
@@ -376,6 +391,17 @@ object Signature {
     case bs => param(p, p.getName, toListFromImmutable(p.getExtendsClause) ++ bs)
   }
 
+  /** The static parameters in their order, each of the declaration's own with the bounds that the where clause gives it too. For Java. */
+  def bounded(ps: JList[StaticParam], where: JavaOption[WhereClause]): JList[StaticParam] =
+    if (where.isNone || where.unwrap.getConstraints.isEmpty) ps
+    else {
+      val constraints = toListFromImmutable(where.unwrap.getConstraints)
+      toJavaList(toListFromImmutable(ps).map(p => if (p.isLifted) p else bounded(p, constraints)))
+    }
+
+  /** The same of the static parameters that f gives. For Java. */
+  def boundedParameters(f: Functional): JList[StaticParam] = bounded(f.staticParameters, toJavaOption(whereClauseOf(f)))
+
   /** Whether the where clause's variable is one that is built: of a type, a nat or an int. */
   def isRead(b: WhereBinding): Boolean = b.getKind match {
     case _: KindType | _: KindNat | _: KindInt => true
@@ -453,12 +479,17 @@ object Signature {
                     p.isAbsorbsParam, p.getKind, true)
 
   /** Whether some tuple of n values, () for none, can be of the type. A type parameter's bound may still refuse it. */
-  private def canHoldTuple(t: Type, n: Int): Boolean = t match {
-    case STupleType(_, es, varargs, _) => if (varargs.isDefined) n >= es.size else n == es.size
+  private def canHoldTuple(t: Type, n: Int): Boolean = canHoldTuple(t, Some(n))
+
+  /** Whether some value of the type can be a tuple, or (). */
+  def canHoldTuple(t: Type): Boolean = canHoldTuple(t, None)
+
+  private def canHoldTuple(t: Type, n: Option[Int]): Boolean = t match {
+    case STupleType(_, es, varargs, _) => n.forall(k => if (varargs.isDefined) k >= es.size else k == es.size)
     case SIntersectionType(_, es) => es.forall(canHoldTuple(_, n))
     case SUnionType(_, es) => es.exists(canHoldTuple(_, n))
     // the library's Index holds the tuples of indices (P-156)
-    case STraitType(_, name, _, _) => n > 0 && name.getText == WellKnownNames.indexTypeName
+    case STraitType(_, name, _, _) => n.forall(_ > 0) && name.getText == WellKnownNames.indexTypeName
     case _: AnyType | _: TypeVariable | _: UnknownType => true
     case _ => false
   }

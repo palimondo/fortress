@@ -1,12 +1,22 @@
-(* A compiled call of an api's plain cv of two parameters, which its component meets by a generic cv, runs the generic body where another component declares a cv of one tuple parameter. *)
+(* A compiled call of an api's plain cv of two parameters, which its component meets by a generic cv, runs the generic body where the cv of one tuple parameter that another component declares does not take the arguments, and that one where it does, the more specific one (overloading.tex, section "Overloading Resolution"). *)
 component CrossComponentDispatchGenericCover
 import CrossDispFnTraits.{...}
 import CrossDispCoverA.{ cv }
 import CrossDispCoverT.{ cv }
 export Executable
+
+object So extends S end
+
+cvWithin[\X extends S\](x: X): String = cv(x, x)
+
 run(): () = do
   a: S = Vo
-  assert(cv(a, a), "generic", "cv(a, a) at a: S = Vo")
+  b: S = So
+  assert(cv(b, b), "generic", "cv(b, b) at b: S = So")
+  assert(cv(a, b), "generic", "cv(a, b) at a: S = Vo, b: S = So")
+  assert(cvWithin[\S\](b), "generic", "within a generic function at So")
+  assert(cv(a, a), "tuple", "cv(a, a) at a: S = Vo")
+  assert(cvWithin[\S\](a), "tuple", "within a generic function at Vo")
   println("PASS")
 end
 end

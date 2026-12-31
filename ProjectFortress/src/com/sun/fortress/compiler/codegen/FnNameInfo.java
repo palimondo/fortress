@@ -42,6 +42,7 @@ import com.sun.fortress.nodes_util.NodeFactory;
 import com.sun.fortress.nodes_util.NodeUtil;
 import com.sun.fortress.nodes_util.Span;
 import com.sun.fortress.runtimeSystem.Naming;
+import com.sun.fortress.scala_src.overloading.Signature;
 import com.sun.fortress.scala_src.useful.STypesUtil;
 import com.sun.fortress.useful.ConcatenatedList;
 import com.sun.fortress.useful.DeletedList;
@@ -104,7 +105,8 @@ public class FnNameInfo {
 
     /** A declaration in the tree: of the type declarer, or at the top level, where declarer is null. */
     public FnNameInfo(FnDecl x, TraitObjectDecl declarer, APIName ifNone) {
-        this(x.getHeader().getStaticParams(), staticParamsOf(declarer), x.getHeader().getReturnType().unwrap(),
+        this(Signature.bounded(x.getHeader().getStaticParams(), x.getHeader().getWhereClause()), staticParamsOf(declarer),
+             x.getHeader().getReturnType().unwrap(),
              NodeUtil.getParamType(x), x.getHeader().getParams().size(),
              NodeUtil.selfParameterIndex(x.getHeader().getParams()),
              declarer == null ? null : STypesUtil.declToTraitType(declarer), declarer instanceof ObjectDecl,
@@ -155,7 +157,7 @@ public class FnNameInfo {
 
     private FnNameInfo(Functional x, List<StaticParam> trait_static_params, TraitType type, boolean typeIsObject,
                        APIName ifNone) {
-        this(x instanceof Constructor ? Collections.<StaticParam>emptyList() : x.staticParameters(),
+        this(x instanceof Constructor ? Collections.<StaticParam>emptyList() : Signature.boundedParameters(x),
              x instanceof Constructor ? x.staticParameters() : trait_static_params,
              x.getReturnType().unwrap(), fndeclToType(x, Naming.NO_SELF).getDomain(), x.parameters().size(),
              x instanceof HasSelfType ? ((HasSelfType) x).selfPosition() : Naming.NO_SELF,
@@ -164,6 +166,11 @@ public class FnNameInfo {
 
     private static List<StaticParam> staticParamsOf(TraitObjectDecl d) {
         return d == null ? Collections.<StaticParam>emptyList() : d.getHeader().getStaticParams();
+    }
+
+    /** Where the declaration stands in its file, after the type that has it, if one does. */
+    String place() {
+        return (type == null ? "" : type.getName().getText() + "-") + span.begin.getLine() + "-" + span.begin.column();
     }
 
     /**
@@ -189,12 +196,20 @@ public class FnNameInfo {
 
     /**
      * The function that a method with static parameters is the closure of: self is its first
-     * parameter, at the type that the call gives it, its first static parameter.
+     * parameter, at the type that the call gives it, its first static parameter, and a varargs
+     * parameter its last, at the type of the array that it takes.
      */
     FnNameInfo convertGenericMethodToClosureDecl() {
+<<<<<<< HEAD
         boolean varargs = paramType instanceof TupleType && ((TupleType) paramType).getVarargs().isSome();
         List<Type> param_types = parameterCount == 1 && !varargs ? Useful.list(paramType)
             : NodeUtil.isVoidType(paramType) ? Collections.<Type>emptyList() : ((TupleType) paramType).getElements();
+=======
+        Type taken = paramType instanceof TupleType && ((TupleType) paramType).getVarargs().isSome()
+            ? NamingCzar.varargsDomainAsArray((TupleType) paramType) : paramType;
+        List<Type> param_types = parameterCount == 1 ? Useful.list(taken)
+            : NodeUtil.isVoidType(taken) ? Collections.<Type>emptyList() : ((TupleType) taken).getElements();
+>>>>>>> origin/probe/dispatch
         if (self != Naming.NO_SELF)
             param_types = new DeletedList<Type>(param_types, self);
         param_types = new InsertedList<Type>(param_types, 0,

@@ -1,7 +1,18 @@
-(* Under the one library's selection, APPCOV of two covariant collections passed at AnyCovColl, as CVReduction's join passes them, appends them: the result has size 2 and holds 1, then 2. *)
+(* Under the one library's selection, APPCOV of two covariant collections passed at AnyCovColl, as CVReduction's join passes them, appends them: the result has size 2 and holds 1, then 2. The reduction at a type gives a collection of that type, also of pieces at narrower ones, and a comprehension puts its elements together with it. *)
 component OneLibraryRunCovariantAppend
 import CovariantCollection.{...}
+import List.{...}
 export Executable
+
+elements(c: AnyCovColl): String = typecase c of
+    c': CovariantCollection[\Number\] => "Number " |c'|
+    c': CovariantCollection[\ZZ32\] => "ZZ32 " |c'|
+    c': CovariantCollection[\Any\] => "Any " |c'|
+    else => "other"
+  end
+
+joined[\T\](x: AnyCovColl, y: AnyCovColl): AnyCovColl = CVReduction[\T\].join(x, y)
+same[\T\](xs: List[\T\]): List[\T\] = <|[\T\] x | x <- xs |>
 
 run(): () = do
   a: AnyCovColl = Singleton[\ZZ32\](1)
@@ -11,6 +22,18 @@ run(): () = do
   assert(|cc| = 2, "the append's size")
   s = cc.cata[\String\]("", fn (x: ZZ32): String => "<" x ">", fn (n: ZZ32, l: String, r: String): String => l r)
   assert(s = "<1><2>", "the append's elements, in order")
+  assert(elements(c), "ZZ32 2", "at the type of its pieces")
+  assert(elements(CVReduction[\Number\].join(a, b)), "Number 2", "of pieces at a narrower type")
+  f: AnyCovColl = Singleton[\RR64\](2.5)
+  assert(elements(CVReduction[\Number\].join(a, f)), "Number 2", "of pieces at two narrower types")
+  assert(elements(joined[\Number\](a, f)), "Number 2", "of pieces at two narrower types, in a generic function")
+  assert(elements(joined[\Number\](c, f)), "Number 3", "of an append and a piece")
+  assert(elements(CVReduction[\Number\].join(Empty[\ZZ32\], Empty[\ZZ32\])), "Number 0", "of two empty ones")
+  l: List[\ZZ32\] = <|[\ZZ32\] x x | x <- 1:5 |>
+  assert("" || l, "<|1, 4, 9, 16, 25|>", "a comprehension of five elements")
+  m: List[\Any\] = <|[\Any\] if x > 2 then "s" else x end | x <- 1:5 |>
+  assert("" || m, "<|1, 2, s, s, s|>", "a comprehension of elements of two types")
+  assert("" || same[\Any\](m), "<|1, 2, s, s, s|>", "a comprehension in a generic function")
   println("PASS")
 end
 

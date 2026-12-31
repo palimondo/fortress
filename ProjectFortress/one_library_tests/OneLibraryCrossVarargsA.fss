@@ -1,5 +1,7 @@
-(* The body of f with a varargs parameter. *)
+(* The bodies of f, g and e with a varargs parameter. *)
 component OneLibraryCrossVarargsA
 export OneLibraryCrossVarargsA
 f(xs: Object...): String = "varargs"
+g(xs: ZZ32...): String = "varargs " || |xs|
+e[\T extends Object\](xs: T...): String = "generic varargs " || |xs|
 end

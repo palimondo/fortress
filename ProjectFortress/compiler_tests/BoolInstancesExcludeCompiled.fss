@@ -1,0 +1,28 @@
+(* Two instances of a trait at different booleans exclude each other, so a declaration at each is a valid overloading; traits.tex, section "Trait Declarations". *)
+component BoolInstancesExcludeCompiled
+export Executable
+
+trait Lamp end
+trait Lit[\bool b\] extends Lamp end
+object Up extends Lit[\true\] end
+object Down extends Lit[\false\] end
+object Off extends Lamp end
+side(x: Lamp): String = "a lamp"
+side(x: Lit[\true\]): String = "at true"
+side(x: Lit[\false\]): String = "at false"
+sideGeneric[\S extends Lamp\](x: S): String = side(x)
+
+run(): () = do
+    println("REACHED")
+    u: Lamp = Up
+    d: Lamp = Down
+    o: Lamp = Off
+    assert(side(u), "at true", "a value at true")
+    assert(side(d), "at false", "a value at false")
+    assert(side(o), "a lamp", "a value at neither")
+    assert(sideGeneric[\Lamp\](u), "at true", "a value at true, from a generic function")
+    assert(sideGeneric[\Lamp\](d), "at false", "a value at false, from a generic function")
+    println("PASS")
+  end
+
+end

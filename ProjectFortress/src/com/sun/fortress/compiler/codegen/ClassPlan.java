@@ -24,6 +24,8 @@ import com.sun.fortress.nodes_util.Span;
 import com.sun.fortress.runtimeSystem.Flatten;
 import com.sun.fortress.runtimeSystem.Instantiater;
 import com.sun.fortress.runtimeSystem.Naming;
+import com.sun.fortress.scala_src.overloading.OverloadingOracle;
+import com.sun.fortress.scala_src.overloading.Signature;
 import com.sun.fortress.scala_src.types.TypeAnalyzer;
 import com.sun.fortress.scala_src.types.TypeSchemaAnalyzer;
 import com.sun.fortress.scala_src.typechecker.Members;
@@ -106,20 +108,20 @@ public final class ClassPlan {
             this(name, desc, kind, null, null, null, arms, answer, asked);
         }
 
-        /** The declarations that DISPATCH chooses among: those more specific than the answer, and the one that has the slot. */
+        /** The declarations that DISPATCH chooses among: those more specific than the answer, and the answer. */
         List<Member> among() {
             List<Member> among = new ArrayList<Member>(answer.below);
-            among.add(answer.top.slot().equals(name + desc) || answer.top.generic() || apart() ? answer.top : asked);
+            among.add(answer.top);
             return among;
         }
 
         /**
-         * Whether DISPATCH stands at the slot of a declaration that is not among them, a generic one
-         * where they answer it with a plain one, or the other way: no call of one name reaches the
-         * other, so the choice is written here, also among one alone.
+         * Whether DISPATCH stands at the slot of a declaration that is not among them, and to
+         * which no bridge can lead (Member.apartFrom): the choice is written here, also among one
+         * alone.
          */
         boolean apart() {
-            return kind == Kind.DISPATCH && asked.generic() != answer.top.generic();
+            return kind == Kind.DISPATCH && asked.apartFrom(answer.top);
         }
 
         String key() {
@@ -184,10 +186,14 @@ public final class ClassPlan {
         final String overloadName;
         /** Its static parameters, renamed by their places, with their bounds at the instance. */
         final List<StaticParam> places;
-        /** The type of its parameters without self at the instance, its static parameters renamed by their places. */
+        /** The type of its parameters at the instance, its static parameters renamed by their places (Signature.besideSelf). */
         final Type domain;
         /** The same as a schema over its own static parameters, or null where a parameter has no type. */
         final Type schema;
+        /** How many parameters it has beside a varargs one, self among a functional method's. */
+        final int plain;
+        /** The type of each value that its varargs parameter takes at the instance, or null. */
+        final Type varargs;
         final boolean hasBody;
 
         Member(scala.Tuple3<Functional, StaticTypeReplacer, TraitType> declaration, boolean own) {
@@ -200,7 +206,7 @@ public final class ClassPlan {
             this.overloadName = NodeUtil.nameString(instance.replaceIn(f.name())) + (f instanceof FunctionalMethod ? " self " + self : "");
             this.hasBody = CodeGen.hasBodyInItsTrait(f, owner);
             Span span = NodeUtil.getSpan(f.name());
-            List<StaticParam> sps = f.staticParameters();
+            List<StaticParam> sps = Signature.boundedParameters(f);
             StaticTypeReplacer byPlace = byPlace(sps, span);
             List<StaticParam> renamed = new ArrayList<StaticParam>();
             for (int i = 0; i < sps.size(); i++) {
@@ -215,9 +221,18 @@ public final class ClassPlan {
                                                 : new StaticParam(sp.getInfo(), sp.getVariance(), place, bounds, sp.getDominatesClause(), sp.getDimParam(), sp.isAbsorbsParam(), sp.getKind()));
             }
             this.places = renamed;
+<<<<<<< HEAD
             this.domain = instance.replaceIn(byPlace.replaceIn(withoutSelf()));
             scala.Option<Type> s = has.parameters(declaration);
             this.schema = s.isDefined() ? s.get() : null;
+=======
+            Signature signature = Signature.of(f).get();
+            this.domain = instance.replaceIn(byPlace.replaceIn(signature.besideSelf()));
+            this.schema = STypesUtil.paramsBesideSelfApart(f, instance, taken(taken)).get();
+            this.plain = signature.parameterTypes().size();
+            Type v = signature.varargsType().unwrap(null);
+            this.varargs = v == null ? null : instance.replaceIn(byPlace.replaceIn(v));
+>>>>>>> origin/probe/dispatch
         }
 
         /** Whether it has static parameters of its own: its slots hold finders, which give its closure at an instance. */
@@ -225,27 +240,29 @@ public final class ClassPlan {
             return !places.isEmpty();
         }
 
-        private Type withoutSelf() {
-            List<Param> ps = new ArrayList<Param>(functional.parameters());
-            if (functional instanceof FunctionalMethod) ps.remove(self);
-            return NodeUtil.getParamType(ps, NodeUtil.getSpan(functional.name()));
+        /**
+         * Whether no bridge leads from its slot to that of o, which answers there: one is generic
+         * and the other plain, whose names no call has in common; one takes an array of its
+         * further arguments, and the other not an array of that type of as many; or both are
+         * generic, whose closures take one value each parameter, and they have not as many.
+         */
+        boolean apartFrom(Member o) {
+            if (generic() != o.generic() || (varargs == null) != (o.varargs == null)) return true;
+            if (varargs != null) return plain != o.plain || !analyzer.equiv(varargs, o.varargs);
+            return generic() && plain != o.plain;
         }
 
-        boolean varargs() {
-            List<Param> ps = functional.parameters();
-            return !ps.isEmpty() && NodeUtil.isVarargsParam(ps.get(ps.size() - 1));
+        /** Whether some call hands over a number of values that both it and o take. */
+        boolean meets(Member o) {
+            int n = least(), its = o.least();
+            return n == ANY || its == ANY || (n < its ? varargs != null : n == its || o.varargs != null);
         }
 
-        /** The type of its parameters without self at the instance, a varargs one taken for one argument. */
-        private Type expanded() {
-            Span span = NodeUtil.getSpan(functional.name());
-            List<Param> ps = new ArrayList<Param>(functional.parameters());
-            if (functional instanceof FunctionalMethod) ps.remove(self);
-            List<Type> types = new ArrayList<Type>();
-            for (Param p : ps)
-                types.add(NodeUtil.isVarargsParam(p) ? p.getVarargsType().unwrap() : NodeUtil.getParamType(Useful.list(p), span));
-            return instance.replaceIn(types.size() == 1 ? types.get(0) : NodeFactory.makeTupleType(span, types));
+        /** The least number of values that it takes, or ANY where its one parameter can hold the tuple of them all. */
+        private int least() {
+            return domain instanceof TupleType ? ((TupleType) domain).getElements().size() : Signature.canHoldTuple(domain) ? ANY : 1;
         }
+        private static final int ANY = -1;
 
         /* The names and descriptors of its slots: where a declaration's code stands, and by
          * which method a caller reaches it.  The methods from here to staticDesc are the one
@@ -307,6 +324,10 @@ public final class ClassPlan {
             if (generic()) return CodeGen.genericMethodClosureFinderSig;
             String s = NamingCzar.jvmSignatureFor(parameterType(), resultDesc(), 0, owner, api);
             return functional instanceof FunctionalMethod ? Naming.removeNthSigParameter(s, self + 1) : s;
+        }
+
+        public TraitType owner() {
+            return owner;
         }
 
         public Functional functional() {
@@ -419,12 +440,14 @@ public final class ClassPlan {
     private static final class View {
         final TypeAnalyzer analyzer;
         final TypeSchemaAnalyzer schemas;
+        private final OverloadingOracle oracle;
         private final Map<Member, TypeAnalyzer> inside = new IdentityHashMap<Member, TypeAnalyzer>();
         final Map<Member, Member> provided = new IdentityHashMap<Member, Member>();
 
         View(TypeAnalyzer analyzer) {
             this.analyzer = analyzer;
             this.schemas = new TypeSchemaAnalyzer(analyzer);
+            this.oracle = new OverloadingOracle(analyzer);
         }
 
         /** The analyzer inside m, its static parameters named by their places. */
@@ -439,7 +462,7 @@ public final class ClassPlan {
          * Whether b takes each argument list that a takes: a's parameter types lie below b's.  Two
          * declarations with as many static parameters of their own are compared place by place, as
          * a call hands its static arguments to whichever declaration it reaches; else some
-         * instance of b takes them.
+         * instance of b takes them.  Of a varargs declaration each number of values counts.
          */
         boolean takesAll(Member b, Member a) {
             if (a.places.size() == b.places.size()) return inside(a).lteq(a.domain, b.domain);
@@ -448,7 +471,7 @@ public final class ClassPlan {
 
         /** Whether for each argument list that a takes, at its bounds, some instance of b within b's bounds takes it. */
         private boolean instancesTakeAll(Member b, Member a) {
-            return a.schema != null && b.schema != null && schemas.subtypeED(a.schema, b.schema);
+            return schemas.subtypeED(a.schema, b.schema);
         }
 
         /**
@@ -475,9 +498,13 @@ public final class ClassPlan {
         }
 
         boolean sameParameters(Member a, Member b) {
-            /* A dotted method's one parameter can take the tuple of another's; a functional method's, beside self, takes none. */
-            return (a.functional.parameters().size() == b.functional.parameters().size() || !(a.functional instanceof FunctionalMethod)) &&
+            return (a.varargs == null) == (b.varargs == null) && (a.varargs == null || a.plain == b.plain) &&
                 takesAll(a, b) && takesAll(b, a);
+        }
+
+        /** Whether a dispatch tries a before b, of which one has a varargs parameter. */
+        boolean before(Member a, Member b) {
+            return oracle.before(a.schema, b.schema);
         }
 
         /** Whether the result of a lies strictly below that of b. */
@@ -566,24 +593,9 @@ public final class ClassPlan {
     }
 
     /**
-     * A varargs declaration that the type provides beside another of its name with as many
-     * parameters, where some arguments can fit both, which no dispatch chooses among yet; or
-     * null where it has none but among those of checked.
-     */
-    Member varargsBesideAnother(Set<Functional> checked) {
-        for (Member v : members) {
-            if (!v.varargs() || !provided(v)) continue;
-            for (Member o : byName.get(v.overloadName))
-                if (o != v && o.functional.parameters().size() == v.functional.parameters().size() && provided(o) &&
-                    !(checked.contains(v.functional) && checked.contains(o.functional)) &&
-                    (v.generic() || o.generic() || !analyzer.definitelyExcludes(v.expanded(), o.expanded()))) return v;
-        }
-        return null;
-    }
-
-    /**
      * What runs at the slot that m asks for: of the provided declarations that take each call of
-     * m, the most specific one, and those more specific than it that a call of m can reach.
+     * m, the most specific one, and those more specific than it, of whatever numbers of
+     * parameters, that a call of m can reach.
      */
     Answer answer(Member m) {
         Answer a = answers.get(m);
@@ -595,7 +607,7 @@ public final class ClassPlan {
                 if (o != top && providedFor(o, v) == o && v.takesAll(o, m) && v.boundsWithin(m, o) && v.takesMore(top, o)) top = o;
             List<Member> below = new ArrayList<Member>();
             for (Member o : group)
-                if (o != top && providedFor(o, v) == o && o.functional.parameters().size() == m.functional.parameters().size() && moreSpecific(o, top, v)) below.add(o);
+                if (o != top && providedFor(o, v) == o && m.meets(o) && moreSpecific(o, top, v)) below.add(o);
             a = new Answer(top, below);
             answers.put(m, a);
         }
@@ -603,12 +615,14 @@ public final class ClassPlan {
     }
 
     /**
-     * Whether a call that top takes can run o in top's place.  At parameter types that are
+     * Whether a call that top takes can run o in top's place: o is the more specific one, or of
+     * two of which one has a varargs parameter the one that a dispatch tries first
+     * (OverloadingOracle.before).  At parameter types that are
      * equal place by place, a declaration below top does so too whose bounds leave out some of
      * top's static arguments: one that takes them all replaces top.
      */
     private boolean moreSpecific(Member o, Member top, View v) {
-        return v.takesMore(top, o) ||
+        return (o.varargs == null && top.varargs == null ? v.takesMore(top, o) : v.before(o, top)) ||
             v.takesAll(top, o) && v.takesAll(o, top) && declaredBelow(o, top) && !v.boundsWithin(top, o);
     }
 
@@ -787,32 +801,21 @@ public final class ClassPlan {
 
     /**
      * Whether m's slot, where a answers, only calls the slot of the declaration that answers,
-     * one of m's own kind: that slot chooses among those more specific than it that have as
-     * many parameters.
+     * which chooses among those more specific than it.
      */
     private static boolean passesOn(Member m, Answer a) {
-        return !a.top.slot().equals(m.slot()) && m.generic() == a.top.generic() &&
-            (a.below.isEmpty() || m.functional.parameters().size() == a.top.functional.parameters().size());
+        return !a.top.slot().equals(m.slot()) && !m.apartFrom(a.top);
     }
 
     private void slots(Member m, ClassPlan first, Map<String, Entry> out) {
         Answer a = answer(m);
         Member top = a.top;
         Entry e = null;
-        boolean apart = m.generic() != top.generic();
+        boolean apart = m.apartFrom(top);
         if (passesOn(m, a))
             e = joined(new Entry(m.methodName(), m.desc(), Kind.BRIDGE, null, top.methodName(), top.desc(), null, a, m), top);
         else if (apart || !a.below.isEmpty()) {
-            List<String> arms = new ArrayList<String>();
-            if (apart || top.slot().equals(m.slot())) arms.add(arm(top));
-            else {
-                /* The answer has another number of parameters than those more specific than it that
-                 * a call of m can reach: the choice among them ends at m's own name, which calls it. */
-                String own = NamingCzar.ownName(m.methodName(), true);
-                arms.add(own + m.desc());
-                put(out, joined(new Entry(own, m.desc(), Kind.BRIDGE, null, top.methodName(), top.desc(), null,
-                                          new Answer(top, Collections.<Member>emptyList()), m), top));
-            }
+            List<String> arms = new ArrayList<String>(Useful.list(arm(top)));
             for (Member o : a.below) arms.add(arm(o));
             if (isTrait && m.generic()) {
                 /* A trait's finder is a static method, and the slot's instance method calls it.

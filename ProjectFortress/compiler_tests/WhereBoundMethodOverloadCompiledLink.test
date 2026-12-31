@@ -1,2 +1,3 @@
-tests=XXXWhereBoundMethodOverloadCompiled
+# The link half of WhereBoundMethodOverloadCompiled.
+tests=WhereBoundMethodOverloadCompiled
 link

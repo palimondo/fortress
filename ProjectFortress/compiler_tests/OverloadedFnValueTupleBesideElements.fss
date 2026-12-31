@@ -1,0 +1,35 @@
+(* An overloaded name bound to a variable that no arrow type receives is the overloaded function, also where one of its declarations takes a tuple and another as many parameters as the tuple has elements: a call runs the most specific declaration at its arguments (functions.tex, section "Function Applications"). *)
+component OverloadedFnValueTupleBesideElements
+export Executable
+
+pair(p: (ZZ32, ZZ32)): String = "a pair"
+pair(x: Any, y: Any): String = "two"
+
+any(x: Any): String = "one"
+any(x: ZZ32, y: ZZ32): String = "two ZZ32"
+
+within[\T\](x: T, y: T): String = do
+    f = pair
+    f(x, y)
+  end
+anyWithin[\T\](x: T): String = do
+    f = any
+    f(x)
+  end
+
+run(): () = do
+    f = pair
+    assert(f("a", 2), "two", "a call at a String and a ZZ32")
+    assert(f(1, 2), "a pair", "a call at two ZZ32")
+    n: ZZ32 = 3
+    assert(within[\ZZ32\](n, n), "a pair", "within a generic function, at two ZZ32")
+    assert(within[\Any\](n, "s"), "two", "and at Any")
+    g = any
+    p: Any = (n, n)
+    assert(g("a"), "one", "one value")
+    assert(g(p), "two ZZ32", "a pair at Any")
+    assert(anyWithin[\Any\](p), "two ZZ32", "and within a generic function")
+    println("PASS")
+  end
+
+end

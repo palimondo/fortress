@@ -452,7 +452,7 @@ class TypeWellFormedChecker(compilation_unit: CompilationUnitIndex,
       case _:DimBase => // OK
       case a:IntArg =>
         sizeOutOfRange(a, Nil).foreach(m => error("Ill-formed static argument: " + a + "\n    " + m, a))
-      case fn@SFunctionalRef(_, args, _, name, _, _, newOverloadings, _, schema) if !args.isEmpty =>
+      case fn@SFunctionalRef(_, args, _, name, _, _, newOverloadings, _, schema, _) if !args.isEmpty =>
         val schemas = newOverloadings.flatMap(o => toOption(o.getSchema).toList) ++ schema.toList
         // A coercion generic over a numeral's four numbers takes them at any size (P-174).
         val numeral = schemas.exists { case a: ArrowType => Types.isNumeralType(a.getDomain); case _ => false }
@@ -462,7 +462,7 @@ class TypeWellFormedChecker(compilation_unit: CompilationUnitIndex,
         // A constructor's reference is a use of its object's type, also where
         // it is passed as a value.
         STypesUtil.constructedTypes(fn.asInstanceOf[FunctionalRef])(analyzer).foreach(walk)
-      case SFunctionalRef(_, args, _, _, _, _, _, _, _) =>
+      case SFunctionalRef(_, args, _, _, _, _, _, _, _, _) =>
         // Only the static arguments are written at the reference site.  The two
         // overloading lists and the overloading type are assembled by overload
         // resolution out of the declared types of every functional of this name in
@@ -471,7 +471,7 @@ class TypeWellFormedChecker(compilation_unit: CompilationUnitIndex,
         // so checking them here either reports them unbound or fails the kind-env
         // lookup outright.  Each declaration is checked where it is declared.
         walk(args)
-      case SMethodInvocation(_, getObj, getMethod, getStaticArgs, getArg, getOverloading) =>
+      case SMethodInvocation(_, getObj, getMethod, getStaticArgs, getArg, getOverloading, _) =>
         walk(getObj)
         walk(getMethod)
         walkStaticArgs(getStaticArgs, kindsAt(getOverloading.flatMap(o => toOption(o.getSchema)).toList, getStaticArgs.size))

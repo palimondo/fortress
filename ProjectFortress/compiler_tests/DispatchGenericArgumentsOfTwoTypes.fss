@@ -1,0 +1,71 @@
+(* A generic declaration whose type parameter types two arguments, or a pair's two elements, applies at dispatch to values of two types below its bound (overloading.tex, section "Overloading Resolution"). *)
+component DispatchGenericArgumentsOfTwoTypes
+export Executable
+
+trait Shape end
+object Circle extends Shape end
+object Square extends Shape end
+object Box[\T\](v: Any) end
+
+both[\T extends Object\](a: T, b: T): String = "generic"
+both(a: Any, b: Any): String = "any"
+shapes[\T extends Shape\](a: T, b: T): String = "generic"
+shapes(a: Any, b: Any): String = "any"
+pairOf[\T extends Object\](p: (T, T)): String = "generic pair"
+pairOf(x: Any): String = "any"
+nested[\T extends Any\](x: (ZZ32, (T, ZZ32))): String = "generic"
+nested(x: Any): String = "any"
+
+(* One place fixes the type parameter, the element of a pair is below it. *)
+within[\T\](x: (Box[\T\], T)): String = "generic"
+within(x: Any): String = "any"
+
+(* Beside a generic declaration. *)
+two[\T extends Shape\](a: T, b: T): String = "shapes"
+two[\T extends Object\](a: T, b: Object): String = "objects"
+
+object Shop
+  both[\T extends Object\](a: T, b: T): String = "generic"
+  both(a: Any, b: Any): String = "any"
+end
+
+bothGeneric[\S\](a: S, b: S): String = both(a, b)
+pairGeneric[\S\](a: S): String = pairOf(a)
+twoGeneric[\S extends Object\](a: S, b: S): String = two(a, b)
+
+run(): () = do
+  n: Any = 1
+  m: Any = 2
+  s: Any = "s"
+  c: Any = Circle
+  q: Any = Square
+  z: ZZ32 = 1
+  ns: Any = (1, "s")
+  heldAtAny: (Any, Any) = (1, "s")
+  held: Any = heldAtAny
+  nest: (ZZ32, Any) = (z, (2, z))
+  nn: Any = nest
+  boxed: (Any, Any) = (Box[\ZZ32\](z), z)
+  bb: Any = boxed
+  other: (Any, Any) = (Box[\ZZ32\](z), "s")
+  oo: Any = other
+  assert(both(n, m), "generic", "two numbers run the generic declaration")
+  println("REACHED")
+  assert(both(n, s), "generic", "a number and a string run the generic declaration, at an instance that holds both")
+  assert(bothGeneric[\Any\](n, s), "generic", "a number and a string from a generic function")
+  assert(shapes(c, q), "generic", "two shapes")
+  assert(shapes(c, n), "any", "a shape and a number")
+  assert(pairOf(ns), "generic pair", "a pair of a number and a string runs the generic declaration, at an instance that holds both")
+  assert(pairOf(held), "generic pair", "a pair made at (Any, Any)")
+  assert(pairGeneric[\Any\](ns), "generic pair", "a pair from a generic function")
+  assert(nested(nn), "generic", "a pair within a pair")
+  assert(within(bb), "generic", "a pair made at (Any, Any), whose first element fixes the type parameter")
+  assert(within(oo), "any", "a pair made at (Any, Any), whose second element does not fit the first")
+  assert(two(Circle, Square), "shapes", "beside a generic declaration, two shapes")
+  assert(twoGeneric[\Object\](Circle, Square), "shapes", "beside a generic declaration, from a generic function")
+  assert(twoGeneric[\Object\](Circle, "s"), "objects", "beside a generic declaration, a shape and a string")
+  assert(Shop.both(n, s), "generic", "a method, a number and a string")
+  println("PASS")
+end
+
+end

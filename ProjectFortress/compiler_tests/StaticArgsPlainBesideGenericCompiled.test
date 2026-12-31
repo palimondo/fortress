@@ -1,0 +1,4 @@
+tests=StaticArgsPlainBesideGenericCompiled
+link
+run
+run_out_contains=PASS

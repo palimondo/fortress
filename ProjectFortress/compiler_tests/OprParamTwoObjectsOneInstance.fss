@@ -1,13 +1,20 @@
+<<<<<<< HEAD
 (* Two types that take the operator of one trait's operator parameter at one instance each answer it, compiled: each inherits the trait's method under the operator's name (Specification/basic/trait-parameters.tex, section "Operator Parameters"). So does an object that inherits the method through two traits, and so do two generic objects. *)
 component OprParamTwoObjectsOneInstance
 export Executable
 
+=======
+(* Two objects that take the operator of one trait's operator parameter at one instance each answer it, compiled: each inherits the trait's method under the operator's name (Specification/basic/trait-parameters.tex, section "Operator Parameters"). *)
+component OprParamTwoObjectsOneInstance
+export Executable
+>>>>>>> origin/probe/dispatch
 trait Baz[\opr OP\]
   opr OP(self, y: ZZ32): ZZ32 = y
 end
 object One extends Baz[\OCIRC\] end
 object Two extends Baz[\OCIRC\] end
 
+<<<<<<< HEAD
 trait L extends Baz[\BOXTIMES\] end
 trait R extends Baz[\BOXTIMES\] end
 object Both extends { L, R } end
@@ -20,10 +27,28 @@ object TwoOf[\S extends Any\]() extends Keep[\S, BOXPLUS\] end
 inOne[\S extends Any\](s: S): S = OneOf[\S\]() BOXPLUS s
 inTwo[\S extends Any\](s: S): S = TwoOf[\S\]() BOXPLUS s
 inBound[\S extends Any, K extends Keep[\S, BOXPLUS\]\](k: K, s: S): S = k BOXPLUS s
+=======
+(* Beside a type parameter. *)
+trait Holds[\T extends Object, opr OP\]
+  opr OP(self, y: T): T = y
+end
+object Three extends Holds[\String, OPLUS\] end
+object Four extends Holds[\String, OPLUS\] end
+object Five[\T extends Object\]() extends Holds[\T, OTIMES\] end
+object Six[\T extends Object\]() extends Holds[\T, OTIMES\] end
+
+(* One object that has the method through two traits. *)
+trait Left extends Baz[\ODOT\] end
+trait Right extends Baz[\ODOT\] end
+object Both extends {Left, Right} end
+
+five[\S extends Object\](x: S): S = Five[\S\]() OTIMES x
+>>>>>>> origin/probe/dispatch
 
 run(): () = do
   assert(One OCIRC 5, 5, "One OCIRC 5")
   assert(Two OCIRC 6, 6, "Two OCIRC 6")
+<<<<<<< HEAD
   assert(Both BOXTIMES 7, 7, "through two traits")
   assert(inOne[\ZZ32\](8), 8, "a generic object, called from inside a generic function")
   assert(inTwo[\String\]("s"), "s", "another generic object at the same instance")
@@ -31,4 +56,15 @@ run(): () = do
   println("PASS")
 end
 
+=======
+  b: Baz[\OCIRC\] = Two
+  assert(b OCIRC 7, 7, "through the trait")
+  assert(Three OPLUS "s", "s", "Three OPLUS \"s\"")
+  assert(Four OPLUS "t", "t", "Four OPLUS \"t\"")
+  assert(five[\String\]("u"), "u", "a generic object's, from a generic function")
+  assert(Six[\ZZ32\]() OTIMES 8, 8, "a second generic object's")
+  assert(Both ODOT 9, 9, "through two traits")
+  println("PASS")
+end
+>>>>>>> origin/probe/dispatch
 end

@@ -1,0 +1,62 @@
+(** An override whose one parameter has the type of its static parameter takes
+    all the arguments of the method that it overrides as one value, whatever
+    their number, at a call through the trait (Specification/basic/traits.tex,
+    "Method Declarations"; Specification/basic/overloading.tex, "Applicability
+    to Dotted Method Calls"). *)
+component OverrideByOneGenericParameterCompiled
+export Executable
+
+shown(x: Any): String = typecase x of
+    a: ZZ32 => "one"
+    p: (ZZ32, ZZ32) => "two"
+    p: (ZZ32, String, ZZ32) => "three"
+    u: () => "none"
+    else => "other"
+  end
+
+trait T
+    none(): String = "T"
+    one(a: ZZ32): String = "T"
+    two(a: ZZ32, b: ZZ32): String = "T"
+    three(a: ZZ32, b: String, c: ZZ32): String = "T"
+    generic[\X extends Object\](a: X, b: X): String = "T"
+end
+
+object O extends T
+    override none[\Y\](x: Y): String = shown(x)
+    override one[\Y\](x: Y): String = shown(x)
+    override two[\Y\](x: Y): String = shown(x)
+    override three[\Y\](x: Y): String = shown(x)
+    override generic[\Y\](x: Y): String = shown(x)
+end
+
+trait G[\E extends Object\]
+    pair(a: E, b: E): String = "G"
+end
+
+object P[\E extends Object\] extends G[\E\]
+    override pair[\Y\](x: Y): String = shown(x)
+end
+
+genericWithin[\X extends Object\](t: T, x: X): String = t.generic(x, x)
+pairWithin[\E extends Object\](g: G[\E\], x: E): String = g.pair(x, x)
+
+check(is: String, should: String, what: String): () =
+    if is =/= should then fail("" || is || " =/= " || should || "; " || what) end
+
+run(): () = do
+    t: T = O
+    n: ZZ32 = 3
+    check(t.none(), "none", "no argument")
+    check(t.one(n), "one", "one")
+    check(t.two(n, n), "two", "two")
+    check(t.three(n, "s", n), "three", "three")
+    check(t.generic(n, n), "two", "a generic method of two parameters")
+    check(genericWithin[\ZZ32\](t, n), "two", "and within a generic function")
+    g: G[\ZZ32\] = P[\ZZ32\]
+    check(g.pair(n, n), "two", "a generic trait's method")
+    check(pairWithin[\ZZ32\](g, n), "two", "and within a generic function")
+    println("PASS")
+end
+
+end

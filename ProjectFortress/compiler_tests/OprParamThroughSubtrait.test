@@ -1,5 +1,8 @@
 tests=OprParamThroughSubtrait
 link
+<<<<<<< HEAD
 link_err_does_not_contain=Orphaned
+=======
+>>>>>>> origin/probe/dispatch
 run
 run_out_contains=PASS

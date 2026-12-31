@@ -687,25 +687,25 @@ public class ForeignJava {
      */
     public void generateWrappersForApi(APIName name,
             Set<OverloadSet> overloads, Map<IdOrOpOrAnonymousName,
-            MultiMap<Integer, Functional>> size_partitioned_overloads,
+            Set<Functional>> overloads_by_name,
             TypeAnalyzer ta) {
         foreignApisNeedingCompilation.remove(name);
 
         Set<Type> classes = classesIncludedInForeignAPI.get(name);
 
-        MapOfMap<String, IdOrOpOrAnonymousName, MultiMap<Integer, Functional>>
-            class_size_partitioned_overloads =
-                new MapOfMap<String, IdOrOpOrAnonymousName, MultiMap<Integer, Functional>>();
+        MapOfMap<String, IdOrOpOrAnonymousName, Set<Functional>>
+            class_overloads_by_name =
+                new MapOfMap<String, IdOrOpOrAnonymousName, Set<Functional>>();
 
        for(Map.Entry<IdOrOpOrAnonymousName,
-            MultiMap<Integer, Functional>> entry : size_partitioned_overloads.entrySet()) {
+            Set<Functional>> entry : overloads_by_name.entrySet()) {
            String n = entry.getKey().stringName();
            int i = n.indexOf('.');
            if (i == -1)
                throw new Error("Cannot happen; all foreign names should contain a dot: " + n);
            String pfx = n.substring(0,i+1);
 
-           class_size_partitioned_overloads.putItem(pfx, entry.getKey(), entry.getValue());
+           class_overloads_by_name.putItem(pfx, entry.getKey(), entry.getValue());
        }
 
         // Need to generate wrappers for all these classes,
@@ -732,10 +732,10 @@ public class ForeignJava {
 //                                                                    });
 
 
-            size_partitioned_overloads = class_size_partitioned_overloads.get(starts_with);
-            if (size_partitioned_overloads == null)
-                size_partitioned_overloads = Collections.emptyMap();
-            FortressTransformer.transform(t.getClassName(), name, size_partitioned_overloads, ta);
+            overloads_by_name = class_overloads_by_name.get(starts_with);
+            if (overloads_by_name == null)
+                overloads_by_name = Collections.emptyMap();
+            FortressTransformer.transform(t.getClassName(), name, overloads_by_name, ta);
             try {
                 NativeWrappers.made(t.getInternalName(), subsetHash(t, findClass(t.getClassName())));
             } catch (IOException e) {

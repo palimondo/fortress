@@ -1,0 +1,20 @@
+(** A call gets to a sized declaration at run time, and neither its arguments
+    nor its type give the size. No other declaration answers in its place: the
+    run ends with an error that names the declaration and the size. *)
+component SizeNotGivenCompiled
+export Executable
+
+ev[\nat n\](x: ZZ32): ZZ32 = n
+ev(x: Any): ZZ32 = 2
+
+evOf[\S\](x: S): ZZ32 = ev(x)
+
+run(): () = do
+    z: Any = 5
+    s: Any = "s"
+    println("" || ev(s) || " " || evOf[\Any\](s))
+    println("REACHED")
+    println(evOf[\Any\](z))
+end
+
+end

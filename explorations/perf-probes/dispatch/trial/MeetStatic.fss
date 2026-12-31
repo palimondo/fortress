@@ -1,0 +1,22 @@
+component MeetStatic
+export Executable
+(* The static argument of a call is the meet of two bounds: does the compiled path have it? *)
+trait A end
+trait B end
+object C extends {A, B} end
+object Box[\T\](v: Any) end
+f[\T extends {A, B}\](x: Any): Box[\T\] = Box[\T\](x)
+g[\T extends {A, B}\](x: T): String = "generic"
+g(x: Any): String = "any"
+h[\T extends {A, B}\](x: T): Box[\T\] = Box[\T\](x)
+h(x: Any): Any = "any"
+run(): () = do
+  c: Any = C
+  println("REACHED")
+  println(g(c))
+  r: Any = h(c)
+  println(typecase r of Box[\C\] => "Box C"; Box[\A\] => "Box A"; else => "another" end)
+  q = f(c)
+  println("f ran")
+end
+end

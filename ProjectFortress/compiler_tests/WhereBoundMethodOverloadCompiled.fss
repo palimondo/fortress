@@ -1,0 +1,38 @@
+component WhereBoundMethodOverloadCompiled
+export Executable
+
+(* Two generic dotted methods of an object whose where conditions bound their own static parameters by excluding traits are a valid overloading, as with the bounds in their headers, and each runs where its condition holds. *)
+
+trait A excludes { B } end
+trait B end
+object Oa extends A end
+object Ob extends B end
+
+object Q
+    h[\U\](u: U): String where { U extends A } = "A"
+    h[\V\](v: V): String where { V extends B } = "B"
+end
+
+(* A method whose condition bounds its own static parameter beside one without, inherited. *)
+trait Holder[\T extends Object\]
+    k[\U extends Object\](x: U): String = "any"
+    k[\V extends Object\](x: V): String where { V extends A } = "A"
+end
+object H[\T extends Object\]() extends Holder[\T\] end
+kGeneric[\T extends Object, S extends Object\](h: Holder[\T\], x: S): String = h.k(x)
+hGeneric[\S extends A\](x: S): String = Q.h(x)
+
+run(): () = do
+    println("REACHED")
+    assert(Q.h(Oa), "A", "an A runs the method bounded by A")
+    assert(Q.h(Ob), "B", "a B runs the method bounded by B")
+    assert(hGeneric(Oa), "A", "from a generic function")
+    a: Object = Oa
+    b: Object = Ob
+    h = H[\String\]()
+    assert(h.k(a) || " " || h.k(b), "A any", "an inherited method, beside one without a condition")
+    assert(kGeneric[\String, Object\](h, a) || " " || kGeneric[\String, Object\](h, b), "A any", "an inherited method, from a generic function")
+    println("PASS")
+  end
+
+end

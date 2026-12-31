@@ -1,13 +1,15 @@
-(* The comparisons <= and >= of a where clause parse and hold at their boundaries (concrete-syntax.tex, IntConstraint). *)
+(* The comparisons <= and >= of a where clause parse and hold at their boundaries, and IMPLIES holds as in logic (concrete-syntax.tex, IntConstraint and BoolConstraint). *)
 component SizeConditionComparisonsCompiled
 export Executable
 
 atMost4[\nat k\](): ZZ32 where { k <= 4 } = k
 atLeast2[\nat k\](): ZZ32 where { k >= 2 } = k
+implied[\nat k\](): ZZ32 where { false IMPLIES false, true IMPLIES true } = k
 
 run(): () = do
   assert(atMost4[\4\](), 4, "k <= 4 at its boundary")
   assert(atLeast2[\2\](), 2, "k >= 2 at its boundary")
+  assert(implied[\1\](), 1, "IMPLIES between two booleans")
   println("PASS")
 end
 

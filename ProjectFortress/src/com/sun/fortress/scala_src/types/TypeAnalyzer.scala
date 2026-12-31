@@ -390,8 +390,8 @@ class TypeAnalyzer(val traits: TraitTable, scope: KindEnv) extends BoundedLattic
     case (STypeArg(_, _, s), STypeArg(_, _, t)) => pEqv(s, t)
     case (SOpArg(_, _, o), SOpArg(_, _, p)) => pEqv(o, p)
     case (SIntArg(_, _, m), SIntArg(_, _, n)) => pEqv(m, n)
+    case (SBoolArg(_, _, m), SBoolArg(_, _, n)) => pEqv(m, n)
     // Not handling all static args properly yet
-    case (_: BoolArg, _: BoolArg) => pTrue()
     case (_: DimArg, _: DimArg) => pTrue()
     case (_: UnitArg, _: UnitArg) => pTrue()
     case _ => pFalse()
@@ -422,6 +422,13 @@ class TypeAnalyzer(val traits: TraitTable, scope: KindEnv) extends BoundedLattic
     case _ => False
   }
   
+  // Booleans are equal when their written forms are; true and false differ; otherwise neither is known
+  protected def pEqv(x: BoolExpr, y: BoolExpr)(implicit negate: Boolean): CFormula = (x, y) match {
+    case (a, b) if (a==b) => pTrue()
+    case (_: BoolBase, _: BoolBase) => pFalse()
+    case _ => False
+  }
+
   def excludes(x: Type, y: Type): CFormula =
     exc(normalize(removeSelf(x)), normalize(removeSelf(y)))(Set())
     
@@ -601,10 +608,10 @@ class TypeAnalyzer(val traits: TraitTable, scope: KindEnv) extends BoundedLattic
       def checkP(s: TraitType, t: TraitType): CFormula = {
         def cP(s: BaseType, t: BaseType): CFormula = (s, t) match {
           case (s@STraitType(_, n1, a1, _), t@STraitType(_, n2, a2, _)) if (n1 == n2) =>
-            //Todo: Handle bool args
             pOr((a1, a2).zipped.map{
               case (STypeArg(_, _, t1), STypeArg(_, _, t2)) => pEqv(t1, t2)(!negate, history)
               case (SIntArg(_, _, i1: IntBase), SIntArg(_, _, i2: IntBase)) => pEqv(i1, i2)(!negate)
+              case (SBoolArg(_, _, b1: BoolBase), SBoolArg(_, _, b2: BoolBase)) => pEqv(b1, b2)(!negate)
               case _ => pFalse()
             })
           case _ => pFalse()
@@ -1071,6 +1078,12 @@ class TypeAnalyzer(val traits: TraitTable, scope: KindEnv) extends BoundedLattic
    * relation reads them. */
   def heldConditionalParents(t: TraitType): List[BaseType] =
     conditionalParents(t).collect { case (p, conds) if holds(conds) => p }
+
+  /* The instance of the trait of the name given that every value of t belongs to, t itself
+   * where it is one; null where t's declaration gives none. */
+  def instanceAbove(t: TraitType, name: Id): TraitType =
+    if (t.getName == name) t
+    else parents(t).toList.collect { case p: TraitType => instanceAbove(p, name) }.find(_ != null).orNull
 
   /* t's ancestors: its parents and its conditional parents whose conditions hold at t,
    * and their ancestors. */

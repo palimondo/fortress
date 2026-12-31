@@ -146,7 +146,16 @@ end
 object CVReduction[\T\] extends MonoidReduction[\AnyCovColl\]
     getter asString():String = "CV Reduction"
     empty(): AnyCovColl = Empty[\T\]
-    join(a:AnyCovColl, b:AnyCovColl): AnyCovColl = a APPCOV b
+    join(a:AnyCovColl, b:AnyCovColl): AnyCovColl = do
+        ab: CovariantCollection[\T\] = ofT(a) APPCOV ofT(b)
+        ab
+      end
+    (* The collection a itself where it is one of T, else the same elements at T. *)
+    private ofT(a:AnyCovColl): CovariantCollection[\T\] =
+        typecase a of
+            a':CovariantCollection[\T\] => a'
+            else => upward(Empty[\T\],a)
+        end
 end
 
 CVSingleton(a:Any): AnyCovColl = Singleton(a)
