@@ -34,8 +34,49 @@ import junit.framework.TestSuite;
 
 import java.io.*;
 import java.util.*;
+import java.util.regex.Pattern;
 
 public class FileTests {
+
+    /** What a compiled test asks for: commands that run in the suite's JVM, and the others. */
+    private static final List<String> COMMANDS = Arrays.asList(
+            "compile", "desugar", "link", "api", "parse", "disambiguate", "grammar", "typecheck", "unparse",
+            "compare", "build");
+    private static final List<String> SUPPORTED = Arrays.asList("run", "fss", "fsi");
+
+    /**
+     * The keys that are read of a compiled test's .test file, and of one beside a program that walk runs.  A compiled
+     * test's name in capitals is a text that the file's other values use, as ${STATIC_TESTS_DIR}.
+     */
+    private static final String CHECK =
+            "_(out|err|exception)_(contains|WIcontains|does_not_contain|matches|WImatches|WCIequals|equals)";
+    private static final Pattern COMPILED_KEY = Pattern.compile(
+            "[A-Z_]+|tests|arg[1-9][0-9]*|run_exits_nonzero|" +
+            "(" + String.join("|", COMMANDS) + "|" + String.join("|", SUPPORTED) + ")(" + CHECK + ")?");
+    private static final Pattern WALK_KEY = Pattern.compile("load" + CHECK);
+
+    private static Properties readTestFile(File testFile) {
+        Properties p = new Properties();
+        try (InputStream in = new BufferedInputStream(new FileInputStream(testFile))) {
+            p.load(in);
+        }
+        catch (IOException ex) {
+            throw new RuntimeException("Cannot read " + testFile, ex);
+        }
+        return p;
+    }
+
+    /** A test that fails for the keys of a .test file that nothing reads, or null: the check of a misspelt one is never made. */
+    private static Test unreadKeys(File testFile, Pattern read) {
+        Set<String> unread = new TreeSet<String>(readTestFile(testFile).stringPropertyNames());
+        unread.removeIf(read.asMatchPredicate());
+        return unread.isEmpty() ? null : new TestCase(testFile.toString()) {
+            @Override
+            protected void runTest() {
+                fail(testFile + ": nothing reads " + String.join(", ", unread));
+            }
+        };
+    }
 
     private static String join(String dir, String file) {
         if (dir.length() == 0) return file;
@@ -552,7 +593,8 @@ public class FileTests {
             ArrayList<String> commandAndArgs = new ArrayList<String>();
             commandAndArgs.add(scriptName);
             commandAndArgs.add("run");
-            commandAndArgs.add(name);
+            // A program that the .test file names by a path is run by its name, as fortress link P leaves it.
+            commandAndArgs.add(name.substring(name.lastIndexOf('/') + 1));
             for (int i = 1; i < Integer.MAX_VALUE; i++) {
                 String s = props.get("arg" + String.valueOf(i));
                 if (s == null) {
@@ -846,19 +888,7 @@ public class FileTests {
         protected StringMap loadRefusalKeys() {
             File keyFile = new File(path, name + ".test");
             if (!keyFile.isFile()) return null;
-            Properties p = new Properties();
-            try {
-                InputStream in = new BufferedInputStream(new FileInputStream(keyFile));
-                try {
-                    p.load(in);
-                }
-                finally {
-                    in.close();
-                }
-            }
-            catch (IOException ex) {
-                throw new RuntimeException("Cannot read " + keyFile, ex);
-            }
+            Properties p = readTestFile(keyFile);
             Map<String, String> keys = new HashMap<String, String>();
             for (String k : p.stringPropertyNames()) {
                 if (k.startsWith("load_")) keys.put(k, p.getProperty(k));
@@ -957,6 +987,9 @@ public class FileTests {
                                                       testname,
                                                       failsOnly,
                                                       expect_failure));
+                    File keyFile = new File(dir, testname + ".test");
+                    Test unread = keyFile.isFile() ? unreadKeys(keyFile, WALK_KEY) : null;
+                    if (unread != null) suite.addTest(unread);
                 } else if (s.endsWith(".sh")) {
                     int l = s.lastIndexOf(".sh");
                     String testname = s.substring(0, l);
@@ -1083,6 +1116,8 @@ public class FileTests {
 
                     int l = s.lastIndexOf(".test");
                     String testname = s.substring(0, l);
+                    Test unread = unreadKeys(new File(propFileName), COMPILED_KEY);
+                    if (unread != null) commandTests.add(unread);
 
                     String testNames = props.get("tests");
                     if (testNames == null) testNames = "";
@@ -1171,13 +1206,8 @@ public class FileTests {
                                               boolean failsOnly,
                                               List<Test> commandTests,
                                               List<Test> runTests) throws IOException {
-        String[] commands = new String[]{
-                "compile", "desugar", "link", "api", "parse", "disambiguate", "grammar", "typecheck", "unparse",
-                "compare", "build"
-        };
-        String[] supported = new String[]{"run", "fss", "fsi"};
         boolean found = false;
-        for (String c : new ArrayList<String>(java.util.Arrays.asList(commands))) {
+        for (String c : COMMANDS) {
             if (props.get(c) != null) {
                 commandTests.add(new CommandTest(c,
                                                  props,
@@ -1197,7 +1227,7 @@ public class FileTests {
                                                                 failsOnly,
                                                                 expect_not_passing,
                                                                 shouldFail));
-        for (String c : new ArrayList<String>(java.util.Arrays.asList(supported))) {
+        for (String c : SUPPORTED) {
             if (props.get(c) != null) found = true;
         }
         if (!found) {
