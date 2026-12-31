@@ -180,7 +180,7 @@ public final class Arm {
     /** What is left of the condition once the bounds are taken out and what the static types tell of it: each has to hold. */
     public final List<Condition> conditions = new ArrayList<Condition>();
 
-    /** Whether the declaration applies to no call, since the static types break its condition. */
+    /** Whether the declaration applies to no call, since the static types break its condition or a bound. */
     public final boolean never;
 
     /**
@@ -357,7 +357,7 @@ public final class Arm {
             next = tests[j].successorIndex;
         }
         if (statics != null) infer(statics, places, next);
-        boolean broken = false;
+        boolean broken = told != null && told.breaksABound;
         if (at == null) // else the checker has found that the condition holds
             for (Condition c : signature.conditions()) broken |= isBroken(c);
         never = broken;
@@ -739,13 +739,17 @@ public final class Arm {
         /** Every argument, in the parameters' order; null where one is not known, or where it is not known to meet its bounds. */
         List<StaticArg> all() {
             List<StaticArg> all = new ArrayList<StaticArg>();
+            boolean known = true;
             for (StaticParam sp : statics) {
                 StaticArg a = argument(sp);
-                if (a == null || !withinBounds(sp, a)) return null;
+                known &= a != null && withinBounds(sp, a);
                 all.add(a);
             }
-            return all;
+            return known ? all : null;
         }
+
+        /** Whether an argument that the values' static types fix does not meet a bound; known after all(). */
+        boolean breaksABound;
 
         /** The argument that the call writes for sp; null where it writes none. */
         StaticArg written(StaticParam sp) {
@@ -774,7 +778,11 @@ public final class Arm {
         private boolean withinBounds(StaticParam sp, StaticArg a) {
             for (BaseType b : sp.getExtendsClause()) {
                 Type bound = there(b, sp, a);
-                if (bound == null || !(a instanceof TypeArg) || !call.scope.lteq(((TypeArg) a).getTypeArg(), bound)) return false;
+                if (bound == null || !(a instanceof TypeArg)) return false;
+                Type t = ((TypeArg) a).getTypeArg();
+                if (call.scope.lteq(t, bound)) continue;
+                breaksABound |= a == byValues.get(sp.getName().getText()) && !namesParameter(t) && !namesParameter(bound);
+                return false;
             }
             return true;
         }
