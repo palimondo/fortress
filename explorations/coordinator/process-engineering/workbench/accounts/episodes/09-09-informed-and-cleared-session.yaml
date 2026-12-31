@@ -1,0 +1,112 @@
+episode: >-
+  Cleared or informed session, which does better? The coordinator, full of the
+  project's history, made its own microGPT by the same brief as the cleared
+  session of Run B. It was faster and cheaper, but wrote down untested claims
+  of "can't be done" and skipped a duty, and a reviewer judged the cleared
+  session's work the stronger
+when: 2026-09-09 to 2026-09-10
+matter: >-
+  Run B, a microGPT (a small language model) in Fortress, had just begun in a
+  session whose conversation had been cleared, from a brief and the repository
+  alone. The curator asked the coordinator whether it wanted to make an attempt
+  of its own, with all that it knew. The coordinator took it as a second sample
+  by the same brief, called Run B2. It called itself the most anchored agent
+  that there is for this problem, that is, the one most tied to its earlier
+  solutions.
+method: >-
+  1. The same brief for both, with its conditions for claims and its standards.
+  The program had to match the numbers of the Python original on the full model
+  over two training steps, and the typeset code was judged by eye beside the
+  formula.
+
+  2. The conditions differed in what the session knew. The cleared one read its
+  way in for six minutes. The coordinator began from the summary of a
+  compaction made just before. They differed in the work as well. The cleared
+  one did all itself and sent one worker near the end, who had to reproduce its
+  claims. The coordinator sent five workers, for the probes, for reproducing
+  claims and for the list of gaps, the first of them after six minutes, and
+  designed and wrote the program itself.
+
+  3. The coordinator reviewed neither run. A worker on Opus reviewed each
+  alone, without opening the other. Another compared the two, was told how the
+  conditions differed, and was to state that and excuse nothing. For each of 18
+  items that earlier reviews had told a best run to adopt, the reviewers noted
+  whether it was adopted, refused with a reason, or missed. Each pair's winner
+  was also set beside the best earlier version of the same formula.
+outcome: >-
+  The cleared session took 91 minutes and 1.8M tokens of output. The
+  coordinator took 60 minutes, 0.77M of its own and 0.11M of its workers.
+
+  Of fifteen pairs of formula and code, six went to the coordinator, five to
+  Run B, and four were even. Both programs passed their checks. Run B was
+  judged the stronger as a whole. It covered more of the original, checked the
+  derivatives of the program that it shipped, and its five pairs were those in
+  which a fraction set one over the other, or a bare Σ, makes the code look
+  like the formula at all.
+wrong: >-
+  The brief's first condition was that no "can't be done" is written down
+  before somebody has tried to achieve the thing. The coordinator's article had
+  two such claims that nobody had tried to refute: that a calculation on whole
+  rows has to be written entry by entry, and that a matrix can't be indexed by
+  a range. Run B's program does both. It also said of one definition that it
+  was identical to its formula line by line, and the typeset picture beside it
+  shows that it is not. The first two cost the coordinator the two pairs that
+  it lost most heavily.
+
+  The article was published twice before the workers who were to reproduce its
+  claims had come back. One of them then refuted a claim, and the program was
+  changed for it.
+
+  Of the 18 items to adopt, the coordinator's article named none as considered.
+  The reviewer found eight adopted, three in part and five missed. The cleared
+  session had gone through them one by one, with 13 adopted and two refused
+  with a reason. The coordinator had itself ordered the reviews in which these
+  lists stand.
+why: >-
+  By the reviewer: the cleared session had to read everything from nothing, so
+  it arrived with the judgements of the earlier reviews in hand and applied
+  them. The informed one had them already, neither wrote them down nor checked
+  them. The duties that it skipped were the cheap ones.
+worked: >-
+  What the informed session did gain, by the same reviewer: time and tokens, a
+  denser trail of evidence, since it had made an exception to the repository's
+  ignore rule and so kept the output of its 102 probes, and negatives traced to
+  the line in the interpreter's source. Its list of the language's mechanisms
+  was in the repository before it wrote any Fortress. The five on it that no
+  earlier run had used went to workers, as things to achieve and not to check.
+done: >-
+  On 10 September a table with the 18 items and the correction of the three
+  statements went into the coordinator's article, marked as added after the
+  review. The coordinator had advised against it, since the article then no
+  longer shows what the run itself had done. The curator decided: "Write it."
+open: >-
+  Two specimens settle nothing about the two conditions in general, the
+  reviewer wrote. One difference was no matter of memory: the built table of
+  contents of the specification lay on the coordinator's machine only, since
+  git ignores it.
+from:
+  matter: 98514e2d-c6fd.2 b31cd441-4891.1,2
+  method: >-
+    b31cd441-4891.3,4,5 1f3273d5-6d77.2,3 0d98fdb5-7764.3,4,5
+    0e2a14da-3aef.9,11
+  outcome: 9383d85b-30c8.1 01a57f71-d8b4.1,4 25ddc493-8825.1,5
+  wrong: >-
+    25ddc493-8825.6 9383d85b-30c8.1 006fed91-6891.1 4bcd9085-e806.2
+    58dbd160-5784.1
+  done: >-
+    25ddc493-8825.9 fa0cb2a5-8bcf.2 58dbd160-5784.2,3 fb713a6c-b462.1
+    d1ea5524-6a74.1,2
+  open: 25ddc493-8825.7
+commits: >-
+  652972fc73 the end of Run B, c5a5a4144c the end of the coordinator's attempt,
+  f4acfd73c4 9dbdee21bd the reviews of each, 9e2f6aab99 the comparison,
+  4c199391d9 the table added
+workers: a3425313e0fb75a35 the one worker of the cleared session
+docs: >-
+  reviews/run-b-vs-run-b2.md, reviews/run-b-phase1.md,
+  reviews/run-b2-phase1.md, process-records/07-run-b.md,
+  process-records/08-run-b2.md
+phases: 10
+kind: >-
+  fresh against informed session, comparison of ways of working, own work
+  reviewed by others

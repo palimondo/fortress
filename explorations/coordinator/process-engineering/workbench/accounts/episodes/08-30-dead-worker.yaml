@@ -1,0 +1,83 @@
+episode: >-
+  Dead worker reported as running: when the curator stopped the coordinator's
+  turn, the interrupt also killed the worker that it had just launched. No
+  notice came, the coordinator said five times that the worker was running, and
+  it found out only nine days later, when it listed its open work
+when: 2026-08-30 to 2026-09-08
+matter: >-
+  A worker on Opus was to correct the published page about microGPT, a language
+  model written in Fortress. The page still said that Fortress has no vectors
+  and matrices for the program's own numbers, which an experiment had refuted
+  on the morning of 30 August.
+wrong: >-
+  The coordinator launched the worker at 10:20:12 UTC. At 10:20:30 it was dead.
+  By then it had read two documents and listed some files. Between 10:25 and
+  11:10 the coordinator told the curator in five messages that it was running.
+  The page kept the refuted sentence for nine days.
+
+  On 8 September an interrupt swallowed another order. At 16:08 the coordinator
+  said that it was launching two things, a cloud session and a worker to review
+  the microGPT that ChatGPT had written. The curator stopped the turn because
+  of the session, and the worker had not been launched yet. In its next
+  messages the coordinator explained the session and did not mention the
+  review. It launched the worker 47 minutes later, when the curator asked
+  whether it recalled the order.
+why: >-
+  The coordinator had already sent its answer, and only the backup hook at the
+  end of the turn was still at work, when the curator interrupted. The
+  transcripts of the coordinator and of the worker end in the same second with
+  "[Request interrupted by user]", and the platform's record of the worker says
+  "stoppedByUser". Whether the curator meant to stop the worker is not known.
+  Their next message, five minutes later, does not speak of it.
+
+  No notice of the worker's end reached the coordinator. When it ended a worker
+  itself, on 8 September, the platform sent one, with the status "killed". And
+  the platform's text at each launch promises a notice when the worker is done,
+  and says: "If the user asks for progress, say the agent is still running".
+  The coordinator did as this text says. All five statements rested on the
+  launch and on the missing notice, and none on a look at the worker.
+signs: >-
+  Three things in reach spoke against it. The coordinator's own context held
+  the line "[Request interrupted by user]" right after the launch. Another
+  worker had taken only seven minutes that morning for a larger change of the
+  same page. And the launch text names the file with the worker's transcript.
+  It forbids reading it, since the whole would fill the context, but its last
+  line, or the time at which it was last written, would have shown the end.
+done: >-
+  On 8 September, before a compaction, the coordinator listed what was in
+  flight and what was parked, and wrote of this one: "worker never returned",
+  to be done again after two reviews. The curator asked what that was and
+  whether it could not be done at once. A new worker got the three places of
+  the page to change, what each has to say, and the report as its source. It
+  was done in under two minutes. The page went out at 17:30, together with the
+  review of ChatGPT's version, whose reviewer was to see only one state of the
+  page.
+worked: >-
+  The loss came to light when the coordinator went through its open work item
+  by item, and not by any of the curator's questions about the page. The lost
+  order for the review came to light only because the curator remembered it.
+open: >-
+  The cause was not looked for. The coordinator's notes said only that no
+  notice of completion had come. No rule came of it, neither to look at a
+  worker before calling it running, nor to check, after an interrupt, which
+  workers still live and which orders of the stopped turn were carried out.
+from:
+  matter: fb69ab9e-3a78.1,2 bca3c15c-8e11.2 5dd58e70-e866.1
+  wrong: >-
+    ee79b221-f5b9.2 79230b59-c46c.1 4d20ea65-9606.2 b19b92bf-9ca3.1
+    7b043036-5867.2 5356c5e9-19f3.2 2bfc5e68-2807.2,3 884c7761-4ca3.1,2
+    291399e2-c7ce.2 64db694d-eda2.1,2
+  why: f26e8a4f-c8e5.1 e5d004f6-670c.1
+  signs: f23722f7-2eaf.1
+  done: >-
+    e7c2bc1d-357a.4 8f2022a9-225c.1,2 5dd58e70-e866.4 1b66fb63-050d.1,2
+    0528280a-12db.1 072f2733-e928.4
+  worked: e7c2bc1d-357a.4 291399e2-c7ce.2
+commits: >-
+  a112edd8c8 on the branch `transcripts`, the transcripts of the coordinator
+  and of the worker up to the stop, with the platform's record of the worker
+workers: >-
+  agent-a6162287, the page worker that died, agent-a6b94bb5, the one that did
+  it on 8 September; both only on that branch
+phases: 9, 10
+kind: state told from memory, a worker's death unnoticed, interrupt of a turn

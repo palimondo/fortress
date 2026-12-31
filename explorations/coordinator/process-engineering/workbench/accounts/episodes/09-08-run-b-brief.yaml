@@ -1,0 +1,146 @@
+episode: >-
+  Run B's brief, too long and too prescriptive: 2,300 words with orders on
+  workers and notes and sixteen requirements were cut to conditions for claims
+  and standards by which the result is judged. An adversarial reviewer who held
+  the brief against the repository then found four faults that would have
+  spoiled the run, and brought in two smaller ones of its own
+when: 2026-09-08 to 2026-09-09
+matter: >-
+  After two runs that had been kept from the project's earlier work came Run B:
+  the best microGPT, a small language model, in Fortress that a session can
+  write when it is given all that the earlier runs had learned. Its session was
+  to be cleared first, so the brief had to bring this knowledge, without doing
+  the run's thinking for it.
+wrong: >-
+  The first draft had a method in five steps, a reading list in order, and
+  sixteen requirements for the program, the article and the record. It ordered
+  to "delegate by default", to keep a log of commands, notes at each milestone
+  and hashed snapshots of the source, and to report each stage of the setup as
+  it passed. The curator found it "nowhere brief" and feared that it steered
+  too much. They pointed out that the best run so far had chosen its own way
+  and had worked alone.
+
+  And the five steps in the draft were not the ones that the curator meant. In
+  the afternoon of 8 September the coordinator had proposed a way of working
+  for this run: first write the ideal line for each formula, from the
+  mathematics alone, and then make the language meet it, by five steps. They
+  were: list the mechanisms of the language, try the library's own types before
+  making any, admit "impossible" only after an attempt to achieve it, typeset
+  within the design loop, probe and build in fresh contexts. This stood in the
+  conversation only. The summary of a compaction an hour later kept the words
+  "five methods" and explained them by five older rules, on how claims are
+  checked. In the evening the curator missed the "five step approach" in the
+  plan and asked for it. The coordinator put the older rules in, and from there
+  they came into the draft. The ideal lines and the library's own types were
+  gone. Nobody remarked on it.
+why: >-
+  By the coordinator's own review, its working rule of delegating had leaked
+  into the brief. And it had turned the lists of what each earlier run should
+  adopt from the others into requirements. Several of those settled design
+  questions that the run was there to answer, and some belonged to a design
+  that had been dropped in the meantime. A long brief buries the mission, so a
+  model satisfies the points and no longer pursues the goal.
+method: >-
+  1. What stays a requirement is how the result is judged: which numbers it has
+  to match, on the full model, and what makes the comparison by eye fair, such
+  as formula and code typeset at the same size. What only prescribes a design
+  goes out. The lists of the reviews become evidence, and the run adopts each
+  item or says why not.
+
+  2. The rules about claims become "gates": conditions that a claim or a choice
+  has to meet, and not work of their own. No "impossible" without a failed
+  attempt to achieve it. One pass through the specification's table of contents
+  before a representation is chosen. At least two different designs built as
+  working skeletons before one is picked.
+
+  3. The brief asks for a worker in two cases only, where a second mind is
+  needed: to try what the run holds to be impossible, and to reproduce a new
+  claim without seeing the run's reasoning. In all else the run decides whether
+  it uses workers.
+
+  4. No log and no notes. The transcript is the record, and somebody else can
+  draw on it later.
+
+  5. The setup takes three sentences: run the script, go on if it passes, stop
+  with the end of the log if it fails.
+
+  6. A decision that is already taken stands there with the reasons in the
+  words of whoever took it. Here it was the curator's, to compute the
+  derivatives on whole matrices.
+
+  7. Then a worker on Opus, who was no part of the writing, reviews the brief
+  cold. It gets only pointers: the brief, the earlier brief that had worked,
+  the setup script, the reports that the brief names, and the curator's wishes
+  as limits to its proposals. It checks each path, number and claim against the
+  repository. It looks for contradictions, also with the files and rules that
+  the session will load by itself, for sentences that can be read in two ways,
+  for orders that will predictably lead to bad behaviour, and for what the
+  earlier brief had and this one lost. Each finding has the sentence, the
+  evidence and a new wording.
+worked: >-
+  The cut brought the brief to 1,600 words. The review took 8 minutes, had 17
+  findings, and brought it to 1,964. Four findings would have spoiled the run.
+  First, CLAUDE.md and `explorations/protocol.md`, which a session loads by
+  itself, order it to ask before it acts, though nobody would be there to
+  answer, and to push to `main`; now the brief said that it goes before them.
+  Second, nothing kept the run from simply taking over the notation of the
+  three finished programs. Now stood there: "The prior programs' notation is a
+  result to beat, not a starting point", with the order to derive each line
+  from the formula first. So the reviewer brought back the ideal lines that the
+  compaction had lost, without knowing of them. Third, the brief said that
+  three ways to compute the derivatives were known to work, and only one had
+  been tried. Fourth, the path to the reference numbers was wrong.
+
+  Run B needed no word from the curator after the one that started it, and took
+  91 minutes. The order to build two skeletons decided its design. The run
+  timed both on a chain of ten steps: 198 ms for the one, and 6,950 for the
+  other, which the coordinator had recommended in its plan, since that one goes
+  back through all earlier steps again for each use of a value. Its one worker
+  refuted two of its claims, and both were corrected in the article. It went
+  through the 18 items to adopt one by one, took 13 and refused two with a
+  reason.
+
+  A second run by the same brief was made by the coordinator itself. A reviewer
+  set the better of the two, formula by formula, beside the best earlier
+  version. It won on 12 of 15.
+open: >-
+  Two things that the review had brought into the brief failed on another
+  machine, since git ignores such files. The reviewer had asked that the output
+  of each probe be kept beside it in a `.out` file, and git left all 115 of
+  them out of the run's commits. And it had pointed to the built table of
+  contents of the specification, which lay on the coordinator's machine only,
+  so the run had to gather it from the sources. The reviewer had checked the
+  paths in the coordinator's working copy, and nobody checked them in a fresh
+  clone.
+
+  For each formula the run was to compare its own line with those of the
+  earlier runs. It did so for 6 of 15.
+from:
+  matter: 8ebd03e4-fee4.4,9 a96a24f4-413a.6,9 6da5ac42-a729.1,2
+  wrong: >-
+    46fd8cc1-dac1.1,2,10 78d20d96-7dbc.1 bc830393-55f2.1,2,3,4,5,6
+    8ebd03e4-fee4.10 476eb4f7-223e.2 45f7b9a4-da7d.1 de6a6acb-d0b7.1
+    704894cd-a27a.2
+  why: 668f10ff-8ef5.1,4,11
+  method: >-
+    668f10ff-8ef5.2,3,5,6,10 b2631f51-e6e8.1,2 bf7a1d00-b7fd.1
+    78d20d96-7dbc.4,6 492842c8-adc5.1,2 de6a6acb-d0b7.2,4 2c86527e-54ed.1
+    010f81e4-6cf9.1
+  worked: >-
+    aa3dd7e1-e9f2.1 a0a59e3e-9433.1 0a2279cf-dd6c.3,4,5 7294fe7c-48e9.2
+    01a57f71-d8b4.1,6,9 25ddc493-8825.5
+  open: 87407cf2-4c95.3 25ddc493-8825.7
+commits: >-
+  7353ec1f22 the plan, 744188b178 the plan with the wrong list, 848dfd9f20 the
+  brief as it was used, 652972fc73 the end of the run, 9e2f6aab99 the
+  comparison
+workers: >-
+  agent-a9c7c3b1 the reviewer of the brief, whose brief and review lie only on
+  the branch `transcripts`; a3425313e0fb75a35 the one worker of Run B
+docs: >-
+  microgpt-run-b-handover.md, experiment/RUN_B_BRIEF.md,
+  process-records/07-run-b.md, reviews/run-b-phase1.md,
+  reviews/run-b-vs-run-b2.md
+phases: 10
+kind: >-
+  brief that steers too much, review of a brief, a plan lost at a compaction

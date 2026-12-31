@@ -1,0 +1,170 @@
+episode: >-
+  "Impossible in Fortress", said falsely: the published page called Σ closed to
+  a user's own type, and said that no library vectors exist for it. Two blinded
+  workers, each given the goal and not the claim, corrected this in about half
+  an hour each, and a look back at why such claims go wrong set five rules,
+  which stayed in a report
+when: 2026-08-30
+matter: >-
+  The coordinator had written microGPT, Karpathy's small language model, in
+  Fortress, so that the typeset code reads like the formulas of a paper. The
+  numbers in it are objects of a type of its own, Value, which also keeps how
+  each number was computed, since the derivatives are found from that. Where
+  the papers write Σ, the program called a function `sum`, and for vectors and
+  matrices it had types of its own, Vec and Mat. The published page said that
+  the language forces both. The curator contested the first at 06:04 and the
+  second at 08:43: everything in Fortress can be extended, since Guy Steele,
+  its designer, wanted a language that its users grow.
+wrong: >-
+  Σ was called "sealed" by three barriers. The library declares it for kinds of
+  Number only, and Number admits no other kind than RR64. The specification
+  forbids a second declaration of an operator that differs only in its type
+  parameters. And the interpreter rejects a second Σ beside the library's. The
+  barriers are real, but they only stop a program that adds to the library's Σ.
+  A program that leaves it out and declares its own has a Σ over its own type,
+  with no change to the library.
+
+  Of vectors and matrices the page said that "none of this exists in Fortress"
+  for Value. The library's Vector and Matrix do carry it: building, indexing,
+  products, transposing and sums all ran. But for this the program has to
+  declare Value as a kind of Number. The library's line `comprises { RR64 }`
+  forbids that, and it runs only because the interpreter never checks such
+  lines. Without that declaration, adding, subtracting and scaling work, while
+  the dot product, the matrix products and Σ fail. Asked by the curator, the
+  coordinator said that nobody had ever tried the library's types. In fact a
+  worker of 27 August had, and had stopped when their operators failed.
+why: >-
+  The coordinator had made the claim about Σ on 24 August, after three attempts
+  in two minutes. It had looked at the library and at the errors of the
+  interpreter, and not at the specification, and wrote "Definitive negative".
+  Two days later a worker who had been told to attack the program's design
+  found better reasons for the claim and confirmed it. It, too, checked only
+  the mechanisms that it thought of. From there the claim went into the plan
+  for the next version under "Verified facts (do not re-derive)", and each
+  later worker got it as settled.
+
+  At the curator's wish the coordinator looked back at the four errors on
+  record (`explorations/navigation-retrospective.md`). By its conclusion each
+  was a claim that something can't be done, or a forecast. No claim that
+  something runs had ever fallen, since each of those had to pass a check
+  against the numbers of the Python original. A claim of "impossible" had to
+  pass nothing.
+
+  How such a claim arises, by the same report: the model tries the mechanisms
+  that other languages have, and when those are used up, it says "impossible"
+  with its usual assurance. What opened Σ stands in the specification's chapter
+  on components, an import that leaves a name out. Nothing in the better known
+  languages points there.
+method: >-
+  The curator asked for a new worker that is not biased by the conclusion. The
+  coordinator sent one for Σ and later that morning one for the vectors, both
+  on Opus. They were not told what had been concluded before. What their briefs
+  said:
+
+  1. The goal, as something to be made to run: `SUM[x <- xs] f(x)` over a type
+  like `object V(data: RR64)`. It was put as a test of the designers' own
+  promise that users can extend what the language ships. There was no "check
+  whether Σ is sealed". For the vectors it was an open question, with a list of
+  operations to get working.
+
+  2. The sources: the specification, the library, the interpreter's code and
+  the worker's own probes. Nothing below `explorations/`, where the project's
+  reports lie.
+
+  3. Some avenues to begin with, marked as not complete, and the order to find
+  others.
+
+  4. "Never stop at the first error." Each avenue is pushed until it runs, or
+  until the worker can name exactly what stops it, with the wording of the
+  error and the place in the specification or the library.
+
+  5. If it works, it is shown on named cases, such as an empty sum, or the
+  numeric Σ in the same program. If not, the evidence has to hold against a
+  reviewer who believes that it should work.
+
+  6. For the vectors also: first run the same list with plain numbers, so that
+  "does not work for this type" is kept apart from "does not work at all".
+
+  The second probe on Σ failed with the same error that had begun the
+  "definitive negative" of 24 August. The worker went on, through explicit type
+  arguments, a local declaration, Value as a kind of Number and others, and
+  noted for each what stops it. After a dozen probes it looked up the grammar
+  of imports, and the next one ran, with `import FortressLibrary.{...} except {
+  opr BIG + }` and a sum of its own.
+unasked: >-
+  The coordinator had put a second task into the brief on Σ: if user code is
+  not enough, find the smallest change to the library, build it and measure it.
+  The curator had not asked for this and objected within minutes, but wanted
+  the running worker left alone. The coordinator first defended the task, then
+  granted that it should have been proposed and not added. A first sum over the
+  worker's own type ran after 15 minutes, and after 19 all twelve test cases
+  passed, which answered the curator's question. The worker then spent 12 of
+  its 37 minutes on the second task, although user code had been enough. Its
+  changes to the library were never used.
+done: >-
+  The program now wrote Σ at the five places where the papers do, and nowhere
+  else. It passed its check against the Python numbers as before and took 25
+  percent longer per step. The page said that it had been wrong on Σ, and how
+  that was found out.
+
+  The look back set five rules. No "impossible", "sealed" or "needed" goes into
+  a document before a blinded worker with the task of achieving the thing has
+  failed, with citations. A worker goes once through the specification's table
+  of contents and lists all mechanisms, and each claim of "impossible" is
+  argued against that list. The lists of verified facts that workers get mark
+  what ran apart from what was not found, and name what was tried. A claim
+  about the language is reproduced blind before it goes on the page. The cost
+  of a design is told from a written skeleton, and not from a count of what it
+  saves.
+worked: >-
+  In 37 and 28 minutes the two workers settled what the coordinator and two
+  earlier workers had got wrong or left open, and named the exact limit of what
+  works, with its place in the specification or the library. On Σ the
+  difference to 24 August was the goal in place of the claim, and the order to
+  go on after an error. The error itself had been the same.
+
+  At the curator's question the coordinator confirmed that each of the
+  curator's corrections, these two included, had led away from something that
+  the coordinator had made up, and to a mechanism that Fortress already had.
+not_taken: >-
+  To open Number in the library, by three dots in its line `comprises { RR64
+  }`, so that Value may be a kind of Number. The coordinator put this forward
+  four times in two hours, the last time as a yes or no. The curator refused:
+  nothing gets unsealed, and this was once more a claim of "impossible", from
+  constraints that the coordinator had imposed on itself. Which ones, they did
+  not say. The coordinator took from it that the library stays as its designers
+  left it, and that the search goes on in user code.
+open: >-
+  The five rules stood only in the report. Neither CLAUDE.md nor
+  `explorations/protocol.md`, the rules of work that a session read at its
+  start, had them, and nobody was sent to make the list of mechanisms. The
+  program kept Vec and Mat, and the page still said that nothing else exists.
+from:
+  matter: aea648a4-a86a.1,2,3 e02db798-846c.1,2
+  wrong: >-
+    2c927a15-1ce9.2,3,4 fb69ab9e-3a78.2,3 5dd58e70-e866.1 c50f1768-4ac4.1,2
+  why: 843ac8ab-a84e 8e9b5772-8efd.2,3,4 14129622-b88b.2,6,7
+  method: aea648a4-a86a.3 b163b1b2-d026.1 c50f1768-4ac4.3 2c927a15-1ce9.3,4
+  unasked: >-
+    d3531adc-3826.1 9608c073-e822.2 985e2db4-6f36.1 2c765b25-bb8b.1
+    925d7219-69cf.1,2 2c927a15-1ce9.7
+  done: >-
+    99379ccc-7d6a.2,3 53e670bf-3fe0.2 f23722f7-2eaf.1,3
+    8e9b5772-8efd.8,9,10,11,12,13
+  worked: 2c927a15-1ce9.3 fb69ab9e-3a78.2 b981b2af-d9ab.2 f8669dbc-fcf8.2
+  not_taken: >-
+    fb69ab9e-3a78.7,8 79230b59-c46c.2 7b043036-5867.4 5356c5e9-19f3.3
+    19fa6c34-c55e.1,2 b30d92d4-8696.2
+commits: >-
+  3f374674b6 the first claim, 24 August; abacb89289 the experiment on Σ,
+  3e90082a83 Σ in the program, 130fadf72e the look back, f0994160f9 the
+  experiment on Vector and Matrix
+workers: >-
+  agent-a57c5c71 on Σ, agent-a03b77f2 on Vector and Matrix; their briefs and
+  transcripts lie only on the branch `transcripts`
+docs: >-
+  navigation-retrospective.md, sum-experiment-report.md, libvector-report.md,
+  microgpt2-sigma.md, process-audit.md, expressiveness-review.md,
+  microgpt-iteration2-plan.md, process-records/04-microgpt2.md
+phases: 9
+kind: false claim of impossibility, blinded worker, how to brief an experiment

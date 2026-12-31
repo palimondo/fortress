@@ -1,0 +1,134 @@
+episode: >-
+  Blinded run: a second microGPT, by Claude Fable, kept from all earlier
+  solutions so that it can be compared fairly with that of ChatGPT 6 Astra. It
+  was launched under wrong conditions twice before a cloud session, a branch
+  without the earlier work and a tested setup stood; then it ran for 82 minutes
+  without help
+when: 2026-09-08
+matter: >-
+  The curator had let ChatGPT 6 Astra write Karpathy's microGPT, a small
+  language model, in Fortress, by a brief that kept it from the project's own
+  solution. They wanted Claude Fable to do the same under the same conditions,
+  "the same fair baseline for both", as one more way through the repository
+  that owes nothing to the coordinator's. The transcript of the run was to be
+  kept, so that its course can be studied.
+wrong: >-
+  The coordinator launched the run twice before the conditions were right.
+  First it sent a worker, on Opus, though the run was meant for Fable. A worker
+  can't call workers of its own, and Astra had been allowed to. The curator
+  asked about this within seconds, and the worker was stopped. The coordinator
+  then asked which model it should be and who launches. The answer named only
+  the model, and the coordinator opened a cloud session itself. Its brief told
+  the model to copy its own transcripts at each milestone. The curator, who
+  wanted to start the session themselves and to be sure of the transcripts
+  first, stopped that too.
+
+  When the curator had started the right session, it still could not begin. The
+  setup script had passed all its stages on the coordinator's machine, where
+  the packages had been installed since August. On the new machine it failed,
+  since Emacs, which the typesetting needs, was not in its list. And the brief
+  named one branch to push to, while the platform had given the session
+  another. The session stopped and reported both. The coordinator wrote the
+  answer, the curator passed it on, and the second try of the setup passed.
+why: >-
+  Nobody named a cause in those days. As the talk shows it, the coordinator
+  settled the text of the brief and launched. What a run can do, on which
+  machine it runs, who starts it and what is kept of it were settled only
+  afterwards, one by one, and mostly by a question of the curator's.
+method: >-
+  How the run stood in the end:
+
+  1. The same task. The brief keeps the mission, the standard and the limits of
+  Astra's, largely word for word, and changes only what the other machine
+  requires. The coordinator had proposed a better way of working that same
+  afternoon: write down the ideal line for each formula first, then make the
+  language meet it. That was kept out, for a later run that would not be blind.
+
+  2. Blinding by absence. The branch for the run does not contain
+  `explorations/`, `research/` and CLAUDE.md. For what can still be reached
+  there are rules: no git history, no other branch, nothing published. A worker
+  that the run sends gets the same rules word for word, and an accidental sight
+  of earlier work is to be reported.
+
+  3. The same means. A cloud session of its own can call workers. The curator
+  chose the model.
+
+  4. The transcript is saved by a hook at the end of each turn, on a branch of
+  its own. On the branch that the coordinator's session used, two machines
+  would block each other's pushes, and the coordinator's transcripts, which lie
+  there, would break the blinding. The coordinator had foreseen saving by hand
+  in case the hook failed. The curator refused: the run must not be spoiled "by
+  the model thinking about backing up the session". If the hook does not work,
+  the run does not begin.
+
+  5. Setup is one script in five stages, which can be run again: packages,
+  build, caches, one line typeset from end to end, one transcript pushed. The
+  first turn does only this, reports pass or fail for each stage, and stops. It
+  repairs nothing by itself. The proof that the hook works lies outside the
+  model: after the turn a second transcript, which the script did not push, has
+  to be on the branch.
+
+  6. A reviewer who had no part in any run judges the new one alone first and
+  writes that down before opening the other. It runs the program, computes the
+  reference numbers again from the original Python, compares each figure with
+  the source, and tries each claimed gap in Fortress. Then it sets the two side
+  by side, formula by formula: a winner for each with one sentence why, one way
+  of counting lines for both, and a list of what each should take from the
+  other. Where the two disagree on what Fortress can do, the specification and
+  a probe decide.
+worked: >-
+  From the first launch to the go took 57 minutes. After that the run needed
+  nobody. In 82 minutes it wrote three complete versions, and each passed the
+  same checks against numbers derived from the original Python. It chose to
+  work alone although it could call workers. It reported the one thing that it
+  had seen of earlier work, a link in the README.
+
+  The reviewer compared twelve pairs of formula and typeset code, and gave the
+  Claude run seven, Astra two, and called three even. The Claude run had
+  checked the full model with its 4,192 parameters, and the reviewer, who
+  derived the reference numbers anew, found the same ones to the last bit.
+  Astra had checked a made-up model of 228 parameters. The curator then passed
+  on what Astra said about this: it had been told to avoid long runs, and the
+  small model was its own choice. The Claude run's brief had the same limit, so
+  a note under the comparison says that the difference is one of decision and
+  not of instruction.
+
+  Both blinded runs found by themselves the way to a Σ over their own type,
+  which the coordinator's documents had called impossible until 30 August. Both
+  briefs had the sentence: "Neither a first interpreter error nor a
+  self-imposed representation proves impossibility; investigate alternatives."
+open: >-
+  It was one run on each side, and the reviewer was Claude Fable too, the model
+  whose run it judged. The curator mentioned that Astra had run out of credit
+  again and again and had to be started anew every four or five hours. The
+  comparison does not say so.
+from:
+  matter: 30cc8dbf-6879.2,3 8ebd03e4-fee4.1,3,5,7,8 46646ca3-44bc.2
+  wrong: >-
+    9a3bb0c6-68d0.3 fcff0846-b45f.1 49dc87d3-6321.1,2 04f06924-8cb8.2,3,4,5
+    46646ca3-44bc.3 2bfc5e68-2807.2 e6b05f00-3c8f.1,3,4 5ddcf219-630d.2
+    f542c41a-3b51.3,5 b09639c6-bb68.2 49866cd9-ea22.1
+  why: fcff0846-b45f.1 e6b05f00-3c8f.2 112f617c-a0be.4,7
+  method: >-
+    4ddd38dd-87e7.1,2 04f06924-8cb8.1 30f48d47-a04f.1,3,4 94e9230b-4436.3,6
+    437d4c1d-6cc6.1,2,4 3201b2ce-306a.1,2,4 5ddcf219-630d.4 f81a0558-a74b.1
+    e16f05ff-fdf5.2 ae6f5a21-2052.3
+  worked: >-
+    52ee15f8-0f54.2 02130995-14d5.3,4,11 fed8f302-068a.2 abc04f91-d8b9.2
+    e10747b2-4411.1,2 46e0a1e9-cec4.1,2
+  open: ae6f5a21-2052.3 fc0ac720-7f15.7
+commits: >-
+  da4c0ba5ce the brief, 39f1a985dc the brief with the transcripts copied by the
+  model, 0f4b99fcc9 the branch without the earlier work, 49eb9d9140 the brief
+  as it was used (the one in `explorations/experiment/` is that of the first
+  launch), the setup script and the hook, af4acf0a13 the result, e80af0c7d0 the
+  reviews, 8be87655c7 the note on fairness
+workers: >-
+  agent-a5ec78ab the worker that was stopped, agent-a1bcbb24 the reviewer;
+  their briefs lie only on the branch `transcripts`
+docs: >-
+  process-records/06-blinded-fable.md, process-records/05-astra.md,
+  reviews/blinded-fable-phase1.md, reviews/blinded-fable-vs-astra.md,
+  astra/WORKER_BRIEF_DRAFT.md
+phases: 10
+kind: fair comparison of models, blinding, setup of a run, transcripts kept

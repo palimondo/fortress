@@ -1,0 +1,96 @@
+episode: >-
+  Gap ledger, first merge: what five microGPT runs had found that Fortress can
+  and cannot do was brought into one list, 83 rows and the next day 139, by
+  workers who had to run each claim again and check it in the specification
+  before it got a row; this found false claims and faults that no run had
+  noticed
+when: 2026-09-08 to 2026-09-09
+matter: >-
+  Each run that wrote microGPT, a small language model, in Fortress met gaps in
+  the language, the library, the interpreter and the typesetter, and noted them
+  in its own way. The curator wanted this knowledge taken out of the two runs
+  that had been kept from the project's earlier work, one by Claude and one by
+  ChatGPT 6 Astra, and joined with the project's own, for later repairs. The
+  next day two more runs came to it, Run B and the coordinator's own, Run B2.
+wrong: >-
+  The knowledge lay in eight reports of the project's own, a table of 15 rows
+  from the blinded Claude run, and Astra's article and archive of command logs.
+  The same finding, that `m[i][j]` fails, was called a limit of the design in
+  one and a fault of the interpreter in another. Some claims were false.
+method: >-
+  1. One worker, on Opus, gets all sources and the rule: no row enters on
+  hearsay. It has itself checked each claim against the specification and by a
+  program that shows it. The program shows what happens. Whether that is right
+  is decided by the specification first, then by the library, then by the
+  interpreter's source.
+
+  2. A row has the claim in one exact sentence, a status, a class, the place in
+  the specification, the program that shows it, who found it, and a way around
+  it.
+
+  3. The status says what is known and how well: it works and ran; it fails,
+  and the specification says whether it should; it fails, with the list of what
+  was tried, so that it stays open; the sources disagree and the worker could
+  not settle it. A claim that turns out false keeps its row as retired, with
+  what refuted it, so that nobody derives it again.
+
+  4. The class says whose fault it is: the interpreter, the library, a limit of
+  the design, the typesetter, or a choice of the run.
+
+  5. A program of the sources is used again if it shows this one claim and
+  nothing else. Otherwise the worker writes a small one. Each command and its
+  whole output goes into one log.
+
+  6. At the end stand the disagreements with what settled each, and a list of
+  repairs, ordered by how many rows each would close.
+
+  7. For the two later runs another worker, by the same rule, first searched
+  the old rows. A finding that was there already sharpened its row and got none
+  of its own. A second table says for each row and each run whether the run met
+  the gap, avoided it by its design, or never came near it.
+worked: >-
+  The first merge took 24 minutes and gave 83 rows, the second 36 minutes and
+  56 more.
+
+  Running each claim again brought out what no source had. `m[3,7]^2` gives a
+  wrong number and no error, where the runs had only seen the same fault stop
+  with an error. And the interpreter reports two overloads that clash only when
+  it runs a version of a program for the first time, since it keeps the parsed
+  form in a cache. On every later run the same program passes. So "it runs
+  here" proves little, and the later programs were run with that cache emptied.
+  Two claims were retired in the first merge, one of them from an experiment of
+  the project's own, nine days old.
+
+  The curator had a doubt about one finding: does `x[i]^2` perhaps fail because
+  Fortress leaves the order of some operators open on purpose and asks for
+  parentheses? The coordinator had an answer from the grammar, but wrote the
+  doubt into the brief as a question, to be settled by grammar, parser and
+  program. The answer split it. `x[i]^2` and `x[i][j]` are a fault of the
+  interpreter, traced to one line (`Evaluator.java:1052`), which drops the
+  first subscript. `f()[i]` is forbidden by the specification.
+
+  Only 2 of the 139 rows had been met by all five runs, where the project's own
+  rounds count as one. The two later runs, with one brief and one interpreter,
+  shared 10 of the 55 new ones that they found.
+open: >-
+  One claim stayed contested, since the run had kept no program that shows it
+  and the worker could not find one. Nothing was repaired. All of it was found
+  on the interpreter, which does not run the type checker, apart from twelve
+  rows on the compiler.
+from:
+  matter: fc0ac720-7f15.2,9,10 f6a01c8c-e251.2 4eb3d498-e321.6,7
+  wrong: fed8f302-068a.1,3,5 f1e538f1-6587.1 072f2733-e928.3
+  method: fed8f302-068a.6 f1e538f1-6587.3,4,6 623bede1-2eac.9
+  worked: >-
+    f6a01c8c-e251.6,7 f1e538f1-6587.5 b206501a-5b21.1,2,3,4 590634c4-84fb.1
+    25ddc493-8825.3,4
+  open: b206501a-5b21.5
+commits: >-
+  b9c8ee33e5 the first merge, 6f97fe3af0 the second with the table of runs and
+  gaps
+workers: >-
+  agent-a4226513 the first merge, agent-a18d9984 the second; their briefs lie
+  only on the branch `transcripts`
+docs: fortress-gap-ledger.md, gap-cross-run.md
+phases: 10
+kind: ledger of gaps, merging findings, claims checked before they are recorded

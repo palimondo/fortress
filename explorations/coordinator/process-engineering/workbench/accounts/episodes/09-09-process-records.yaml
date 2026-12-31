@@ -1,0 +1,115 @@
+episode: >-
+  Process records: how eight microGPT runs had found their way, with what they
+  tried and dropped, was recovered from the transcripts in one common format.
+  The coordinator had twice planned to check the results once more, where the
+  curator wanted the course of the exploration kept
+when: 2026-09-09
+matter: >-
+  Two more runs that wrote microGPT, a small language model, in Fortress were
+  finished, one in a session of its own, called Run B, and one by the
+  coordinator itself, called Run B2. The curator wanted them brought into the
+  main branch and asked the coordinator to describe the task back before
+  starting.
+wrong: >-
+  The coordinator described an import, two independent reviews, a comparison,
+  and new rows for the gap ledger, the list of what Fortress can and cannot do.
+  The curator doubted that this was the right shape. They had a worker find out
+  from the transcript how the two runs before, ChatGPT 6 Astra's and a blinded
+  one by Claude, had been brought in, since a compaction lay in between. It
+  came back with a list of eleven steps, most of them for checking the results
+  again, and the coordinator proposed to take them all. The curator was not
+  interested in that. They wanted the "breadcrumbs" of the exploration: what
+  was tried, what failed and why, and what each worker had found out.
+
+  Nothing had been started by then. The right shape came out of the next four
+  exchanges, in which the coordinator said back each time what it had
+  understood, before it did anything, and what lay in the repository already.
+why: >-
+  Both runs had been told not to keep notes, since the transcript has it all.
+  The curator had wanted this so that the runs would not be distracted. So
+  nothing lay there of what the curator now looked for. The earlier runs had
+  brought it along, the blinded one because its brief asked for notes, and
+  Astra in a timeline written afterwards.
+
+  The curator's own question had also pointed the other way. They had asked
+  whether the checks that workers had made on the earlier runs now had to be
+  made for the new ones too, "the same level of integration", and the
+  coordinator went by that. Only later did they say what they thought of those
+  checks: they had been so strict because Astra's run had left no transcript,
+  and they had hardly paid.
+method: >-
+  1. Name the uses first. The gaps that a run met go into the ledger, to be
+  repaired one day. The course of the run is for comparing ways of working
+  later, such as one long context against a coordinator with workers, by effort
+  and by quality. What a record has to hold follows from that.
+
+  2. One format for all runs, committed before the first record is written
+  (`explorations/process-records/FORMAT.md`). A table at the head: strategy,
+  models, delegations, tokens of the main thread and of the workers, time, the
+  conditions that the brief set, outcome, sources. Then the timeline, in
+  phases, where "a phase is a change of goal, not a change of file" and dead
+  ends are phases too. Then a table of the dead ends with the reason and the
+  evidence, the delegations, the gaps, and five to ten sentences on how the run
+  went about it. It records and does not judge.
+
+  3. Only numbers that the transcript gives for free. No tokenizer, no counting
+  of calls. The curator wanted orders of magnitude, by the same measure for
+  each run.
+
+  4. The four earlier rounds in the coordinator's own session get a record as
+  well, so that all eight stand on the same ground.
+
+  5. Five workers on Opus at once, for one or two runs each, and none for a run
+  that it had taken part in. The brief names the transcript, how its lines are
+  built, the span of time, and "never read a file whole": a script takes out
+  the texts and calls in order, and the worker reads them in slices. Each also
+  saves the final report of every worker of that run, word for word, beside the
+  probes that it speaks of.
+
+  6. The results are compared by a shorter way than all runs with all. The two
+  last runs had been told to take the best from the others, so only these two
+  are set against each other, with one short section that sets the winner of
+  each formula beside the best earlier version. So the curator doesn't read the
+  same thing twice.
+worked: >-
+  From the go to the eighth record it took 26 minutes. Ten reports of workers
+  that had never been committed came into the repository.
+
+  The records also brought out a loss. Run B had kept the output of each probe
+  in a `.out` file, its article and its table of gaps cite them, and an ignore
+  rule at the root of the repository had kept all 115 from its branch. A worker
+  took them from the results of the calls in the transcript. 74 of them are
+  incomplete, since the run had looked at its output only through filters such
+  as `tail`. So the transcript could stand in for notes, but not for files.
+open: >-
+  The later comparison for which the records were made, that of the ways of
+  working by effort and quality, was not begun. The curator had read none of
+  the reviews of the earlier runs by then. The worker's proposal to write down
+  how a run is brought in, so that a compaction can't lose it again, was not
+  carried out, and only the plan for these two runs went into the handover note
+  (`explorations/microgpt-run-b-handover.md`).
+from:
+  matter: bf5f5fd0-7646.1,2,3,4
+  wrong: >-
+    4c3fa1ed-2a40.1 647feed0-a1a0.1,2 f9b49701-4ebd.1,5 0e2a14da-3aef.2,3,5
+  why: >-
+    b2631f51-e6e8.1,2 0e2a14da-3aef.7,10,12 647feed0-a1a0.4,5
+    651ba2b5-dab7.1,3,4
+  method: >-
+    4eb3d498-e321.2,3,6,8,9,11 623bede1-2eac.1,5,6,7 82637075-89d7.1,3
+    a6c617e9-7577.3,4 de910c19-7ac9.3,4,11,12 0d98fdb5-7764.1,2,4,5
+  worked: 6a170d92-3177.1 87407cf2-4c95.1,2,3 25ddc493-8825.2
+  open: 4eb3d498-e321.9 de910c19-7ac9.9 f9b49701-4ebd.6 8104b683-e4de.3
+commits: >-
+  fcc3cae0ed the format, 237cf5ef09 all eight records, fc29135380 the recovered
+  outputs, 32daa275ef the plan in the handover note
+workers: >-
+  agent-a7a26c42 the worker that looked up the earlier process, agent-a699b5f3
+  the records of Run B and the blinded run; both only on the branch
+  `transcripts`
+docs: >-
+  process-records/FORMAT.md, process-records/07-run-b.md,
+  run-b/probes/RECOVERED-OUTPUTS.md
+phases: 10
+kind: >-
+  record of how work was done, transcripts as a source, a task described back

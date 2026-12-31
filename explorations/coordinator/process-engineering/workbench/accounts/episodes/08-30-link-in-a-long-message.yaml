@@ -1,0 +1,66 @@
+episode: >-
+  Link to a finished page, lost in a wall of text: the curator asked where the
+  updated page was, over two hours after it had gone out in one of several long
+  messages. The coordinator answered that it was not updated yet, meaning a
+  second update of the same page, and it took three quarters of an hour until
+  the curator found the link
+when: 2026-08-30
+matter: >-
+  The curator worked from the phone and had ordered that a published page write
+  Σ where the papers do. At 10:19 UTC they asked: "Where's the updated paper?"
+wrong: >-
+  The updated page had been live since 07:56, and its link stood in the first
+  line of the message that announced it. The coordinator now answered "It's not
+  updated yet". It meant a second update of the same page, a correction of what
+  it says on vectors and matrices, which had been waiting for the curator's
+  decision.
+
+  Six minutes later the next answer gave the link and named both updates, in
+  227 words. For the curator the question was then whether they had been shown
+  the page before, and whether the coordinator was gaslighting them. The
+  coordinator answered with 166 and with 289 words. The second answer offered
+  proof that the page had been updated in the morning: the name of the version
+  in the page's own list, and the order of two commits. The curator still could
+  not find the message.
+why: >-
+  Two updates of one page were under way, and the first answer did not say
+  which one it meant.
+
+  The message with the link had 262 words. Since the curator's order it was the
+  third long one in a row, and the coordinator had sent the last two on its
+  own, when workers had finished. The curator wrote that they had not read the
+  "walls of text". Whether the phone shows messages that come without a
+  question of the curator's was not known. The coordinator named this as a
+  possible cause, and nobody checked it.
+
+  Asked whether it had presented the page, the coordinator first said yes,
+  "technically". In the same answer it granted that a link that does not reach
+  the reader has not been presented.
+done: >-
+  The curator asked which of their own messages stood before and after the one
+  with the link. The coordinator quoted the two, and the curator found it.
+
+  The coordinator set itself a form for whatever it delivers: the link alone on
+  the first line, then at most three sentences, and the detail in the committed
+  report. When the curator, after another answer of 301 words, still complained
+  of a "wall of text spiral", it wrote 43 words: that the worker was running,
+  and one question to be answered with yes or no.
+worked: >-
+  The curator's own two messages led them to the place at once, where the link,
+  the explanation and the proofs had not. After the answer of 43 words the
+  curator spoke to the question in it, and no longer about the form.
+open: >-
+  The form stood in the conversation only. `explorations/protocol.md`, the
+  rules of work that a session read at its start, did not get it.
+from:
+  matter: 99379ccc-7d6a.2 4eeacf6b-4eb7.1
+  wrong: >-
+    f23722f7-2eaf.1,2 bca3c15c-8e11.1 79230b59-c46c.1 72407036-5631.1
+    daa7a66d-edff.1 1e64784e-247e.1
+  why: b19b92bf-9ca3.1,2 f26e8a4f-c8e5.1 4d20ea65-9606.1,2 fb7211f6-e93c.2
+  done: >-
+    1e64784e-247e.1 fb7211f6-e93c.1 4d20ea65-9606.3 7b043036-5867.1
+    50f2e934-02df.1 5356c5e9-19f3.1,2,3
+  worked: eab82ce4-fd25.1 b19b92bf-9ca3.1 19fa6c34-c55e.1
+phases: 9
+kind: long messages, delivery to the phone, an answer about the wrong thing
