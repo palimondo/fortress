@@ -6,7 +6,7 @@ Session `session_01DVPMEiwBWTwQy19cfnL7dd`. The brief: `probes-2026-12-31/README
 
 Begun on 31 December 2026, 10:00 UTC, at the curator's word of 09:21 UTC: "we can let it probe multiple things as we did before. So I'd like this probing work to continue in parallel with our process consolidation here."
 
-**Done to begin:** nothing lay uncommitted in the container. Two local scratch branches of December are pushed as `wip/second-session-scratch-together-batch45` and `wip/second-session-scratch-together-with-run1`; never merge one. `main` at `1afb4f6bcc` is merged into `probe/session`. The December worktrees are removed, each clean and pushed.
+**Done to begin:** nothing lay uncommitted in the container. Two local scratch branches of December are pushed as `wip/second-session-scratch-together-batch45` and `wip/second-session-scratch-together-with-run1`; never merge one. `main` at `af50d1038c` is merged into `probe/session`. The December worktrees are removed, each clean and pushed.
 
 States: design, design stands, building, with the reader, ready.
 
@@ -16,5 +16,22 @@ States: design, design stands, building, with the reader, ready.
 | `probe/dispatch` | design stands, building, since 10:36 UTC on 31 December | one answer, made at compile time, to when a declaration may run and at which static arguments | four decisions not taken, one on P-48: what `T` becomes in the library's `APPCOV`; its conditions and numbers of values wait for the code of `takes` |
 | `probe/members` | design stands, building the methods, since 10:52 UTC on 31 December | one table of the methods that a type has, read by the checks, the calls and the code generator; then object expressions, a rung of its own | R-773: which members a conditional `extends` scopes, a decision not taken |
 | `probe/test-tracks` | building, since 10:06 UTC on 31 December |  |  |
+
+## What the reports have to carry
+
+Found by the designs of 31 December, each to stand in the probe's report or `record.md` before its branch is called ready. I look for each of them there. Until then this is its home.
+
+For the curator, through the coordinating session, as decisions not taken:
+
+- `dispatch`: P-48 at the library's `APPCOV`, with a list comprehension that was run (on the held list of `main`). A generic arm with as many static parameters as the call, of which nothing fixes one: by position as P-45 lines them up, or the bound by P-48; built by position, as today. The declaration that the static call chose, at the checker's instance or at the bound (R-538). A size that nothing fixes (R-446).
+- `members`: which members a conditional `extends` scopes (R-773; on the held list of `main`).
+- `takes`: the pair of methods that the Return Type Rule refuses (R-1544; on the held list of `main`). Which reading of a varargs declaration goes first where a pair fits as two values and as one, unless the specification settles it by "most specific"; built one by one.
+
+Draft rows, the program run first:
+
+- `dispatch`: a generic function runs at a type that does not satisfy its own bound, on both paths, without an error (`trial/FBound.fss`). Walk's half stays open after the probe.
+- `dispatch`: walk is the wrong one at edge case V5, `DeVarargsBesideGenericOne`, unless a row has it.
+- `takes`: walk dies at `cnt(xs: (String, ZZ32)...)` with one pair (`programs/RPairToVarargs.fss`), unless it is R-1723's half.
+- `takes`: R-1510's sentence on walk is stale.
 
 **Safety copies.** Uncommitted trees go to `wip/second-session-snap-<name>`, for a lost container only. Never merge one.
