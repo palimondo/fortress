@@ -36,6 +36,7 @@ import com.sun.fortress.nodes_util.Span
 import com.sun.fortress.nodes_util.SizeConditions
 import _root_.edu.rice.cs.plt.tuple.{Option => JavaOption}
 import com.sun.fortress.scala_src.overloading.OverloadingOracle
+import com.sun.fortress.scala_src.overloading.Signature
 import com.sun.fortress.scala_src.nodes._
 import com.sun.fortress.scala_src.typechecker.CoercionOracle
 import com.sun.fortress.scala_src.typechecker.Formula._
@@ -133,13 +134,6 @@ object STypesUtil {
       case _ => f.staticParameters()
   }
   
-  /** The size conditions of a where clause, as a where clause of their own; none where it has none. */
-  def conditionsOf(w: JavaOption[WhereClause]): JavaOption[WhereClause] = toOption(w) match {
-    case Some(SWhereClause(i, _, cs)) if cs.exists(SizeConditions.isCondition) =>
-      some[WhereClause](SWhereClause(i, Nil, cs.filter(SizeConditions.isCondition)))
-    case _ => none[WhereClause]
-  }
-
   def makeArrowFromFunctional(f: Functional): Option[ArrowType] = f match {
     case _: FunctionalMethod => makeArrowFromFunctional(f, true)
     case _ => makeArrowFromFunctional(f, false)
@@ -189,38 +183,29 @@ object STypesUtil {
     case f: DummyVariableFunction => Some(f.getArrowType())
     case _ =>
       val returnType = toOption(f.getReturnType).getOrElse(return None)
-      val originalParams = toListFromImmutable(f.parameters)
-      val keptParams = if (omitSelf)
-                     f match { case fhst: HasSelfType =>
-                                 if (fhst.selfPosition >= 0)
-                                   (originalParams.take(fhst.selfPosition) ++
-				    originalParams.drop(fhst.selfPosition + 1))
-				 else originalParams }
-                   else originalParams
-      val params = keptParams.filterNot(p => NU.isVarargsParam(p)).map(p => NU.getParamType(p))
-      val plainTypes = declarer match { case Some(x) => params :+ x; case None => params }
-      // A varargs parameter is the domain's varargs type, after its plain types.
-      val argType = keptParams.find(p => NU.isVarargsParam(p)) match {
-        case Some(v) => NF.makeTupleType(NF.typeSpan, false, toJavaList(plainTypes), v.getVarargsType,
-                                         toJavaList(List[KeywordType]()))
-        case None => makeArgumentType(plainTypes)
+      val declWhere = whereClauseRead(f)
+      val signature = Signature.of(f, declWhere).getOrElse {
+        f.parameters.foreach(p => NU.getParamType(p)) // names the parameter that has no type
+        return None
       }
-      val effect = NF.makeEffect(f.thrownTypes)
-      // The arrow of a function or a method carries its declaration's size
-      // conditions, decided at each call (Functionals.unmetCondition). A
-      // constructor's carries its object's where clause without them: the
-      // object's conditions are decided where its type is used, at numerals
-      // (TypeWellFormedChecker), and where the type is made.
+      val domain = if (omitSelf) signature.domainWithoutSelf else signature.domain
+      val argType = declarer match {
+        // the declarer after the plain types
+        case Some(x) => Signature.domainOf(signature.plain :+ x, signature.varargs, signature.keywords)
+        case None => domain
+      }
+      // The arrow of a function or a method carries what is left of its declaration's
+      // condition, whose size conditions are decided at each call (Functionals.unmetCondition).
+      // A constructor's carries its object's where clause without them: the object's conditions
+      // are decided where its type is used, at numerals (TypeWellFormedChecker), and where the
+      // type is made.
       val where = f match {
         case f: Constructor => toOption(f.where) match {
           case Some(SWhereClause(i, bs, cs)) if cs.exists(SizeConditions.isCondition) =>
-            some[WhereClause](SWhereClause(i, bs, cs.filterNot(SizeConditions.isCondition)))
-          case w => toJavaOption(w)
+            Some(SWhereClause(i, bs, cs.filterNot(SizeConditions.isCondition)))
+          case w => w
         }
-        case d: DeclaredFunction => conditionsOf(d.ast.getHeader.getWhereClause)
-        case d: DeclaredMethod => conditionsOf(d.ast.getHeader.getWhereClause)
-        case d: FunctionalMethod => conditionsOf(d.ast.getHeader.getWhereClause)
-        case _ => none[WhereClause]
+        case _ => Signature.leftOf(declWhere, signature.staticParams)
       }
       val info = f match {
         case fhst: HasSelfType if fhst.selfType.isNone =>
@@ -229,60 +214,40 @@ object STypesUtil {
           Some(SMethodInfo(fhst.selfType.get, fhst.selfPosition))
         case _ => None
       }
-      val declWhere: Option[WhereClause] = f match {
-        case d: DeclaredFunction => toOption(d.ast.getHeader.getWhereClause)
-        case d: DeclaredMethod => toOption(d.ast.getHeader.getWhereClause)
-        case d: FunctionalMethod => toOption(d.ast.getHeader.getWhereClause)
-        case _ => None
-      }
-      // The where clause's own type, nat and int variables are static
-      // parameters of the arrow after the declared ones, inferred at the call,
-      // so that a constraint whose bound names one is met where some value of
-      // it meets every constraint.
-      val declared = toListFromImmutable(getStaticParameters(f, lifted))
-      val whereVars: List[StaticParam] = declWhere match {
-        case Some(SWhereClause(_, bs, _)) => bs.filter(b => !declared.exists(_.getName.getText == b.getName.getText)).collect {
-          case b if b.getKind.isInstanceOf[KindType] =>
-            NF.makeTypeParam(NU.getSpan(b), b.getName, b.getSupers, none[Type], false)
-          case b if b.getKind.isInstanceOf[KindNat] || b.getKind.isInstanceOf[KindInt] =>
-            NF.makeStaticParam(NU.getSpan(b), null, b.getName,
-                               java.util.Collections.emptyList[BaseType],
-                               java.util.Collections.emptyList[BaseType],
-                               none[Type], false, b.getKind)
-        }
-        case _ => Nil
-      }
-      val sparamsJava = declWhere match {
-        case Some(SWhereClause(_, _, cs)) if cs.exists(_.isInstanceOf[WhereExtends]) =>
-          toJavaList((declared ++ whereVars).map(sp => {
-            val extra = cs.collect { case SWhereExtends(_, n, supers) if n.getText == sp.getName.getText => supers }.flatten
-            if (extra.isEmpty) sp
-            else NF.makeStaticParam(sp, sp.getName.asInstanceOf[Id],
-                                    toJavaList(toListFromImmutable(sp.getExtendsClause) ++ extra))
-          }))
-        case _ => getStaticParameters(f, lifted)
-      }
+      // The where clause's variables are inferred at the call, so that a constraint whose bound
+      // names one is met where some value of it meets every constraint. Where the clause has no
+      // such constraint, they are not read here yet (R-1756). A constraint on a trait's
+      // parameter is asked of the receiver as a bound.
+      val bounding = declWhere.exists(w => toListFromImmutable(w.getConstraints).exists(_.isInstanceOf[WhereExtends]))
+      val sparams = signature.staticParams.filter(p =>
+        if (p.isLifted) lifted || !f.isInstanceOf[HasSelfType] else bounding || !signature.isWhereVariable(p)).map(p => signature.asked(p) match {
+          case Nil => p
+          case bs => NF.makeStaticParam(p, p.getName.asInstanceOf[Id],
+                                        toJavaList(toListFromImmutable(p.getExtendsClause) ++ bs.map(_.asInstanceOf[BaseType])))
+        })
       Some(NF.makeArrowType(NF.typeSpan,
                             false,
                             argType,
                             returnType,
-                            effect,
-                            sparamsJava,
-                            where,
+                            NF.makeEffect(f.thrownTypes),
+                            toJavaList(sparams),
+                            toJavaOption(where),
                             info))
+  }
+
+  /**
+   * The where clause of the declaration, as far as the checker reads it today: not a coercion's,
+   * none of whose conditions is asked yet (R-1752), nor a constructor's.
+   */
+  def whereClauseRead(f: Functional): Option[WhereClause] = f match {
+    case _: Coercion | _: Constructor => None
+    case _ => Signature.whereClauseOf(f)
   }
 
   /**
    * Make a single argument type from a list of types.
    */
-  def makeArgumentType(ts: List[Type]): Type = ts match {
-    case Nil => Types.VOID
-    case t :: Nil => t
-    case _ =>
-      val span1 = NU.getSpan(ts.head)
-      val span2 = NU.getSpan(ts.last)
-      NF.makeTupleType(NU.spanTwo(span1, span2), toJavaList(ts))
-  }
+  def makeArgumentType(ts: List[Type]): Type = Signature.domainOf(ts, None, Nil)
 
   /**
    * Make a domain type from a list of parameters, including varargs and
@@ -1376,28 +1341,13 @@ object STypesUtil {
    */
   def renameStaticParamsApart(typ: Type, args: List[StaticArg],
                               renamed: StaticParam => Boolean = _ => true): Type = {
-    val mentioned = MSet[String]()
-    object collect extends Walker {
-      override def walk(x: Any): Any = x match {
-        case t: VarType => mentioned += t.getName.getText; t
-        case r: IntRef => mentioned += r.getName.getText; r
-        case r: BoolRef => mentioned += r.getName.getText; r
-        case r: DimRef => mentioned += r.getName.getText; r
-        case r: UnitRef => mentioned += r.getName.getText; r
-        case _ => super.walk(x)
-      }
-    }
-    args.foreach(collect(_))
+    val mentioned = Signature.mentioned(args)
     val sparams = getStaticParams(typ)
-    val clash = sparams.filter(p => renamed(p) && p.getName.isInstanceOf[Id] && mentioned.contains(p.getName.getText))
+    val clash = sparams.filter(p => renamed(p) && p.getName.isInstanceOf[Id] && mentioned(p.getName.getText))
     if (clash.isEmpty) return typ
-    val taken = MSet[String]() ++ sparams.map(_.getName.getText) ++ mentioned
-    val fresh: Map[String, Id] = Map(clash.map { p =>
-      val n = p.getName.asInstanceOf[Id]
-      val f = Iterator.from(1).map(i => NF.makeId(NU.getSpan(n), n.getText + "$" + i))
-                      .find(f => !taken.contains(f.getText)).get
-      taken += f.getText
-      (n.getText, f) }: _*)
+    val clashing = clash.map(_.getName.getText).toSet
+    val fresh: Map[String, Id] = Signature.freshNames(sparams, n => mentioned(n.getText)).collect {
+      case (n, f: Id) if clashing(n.getText) => (n.getText, f) }.toMap
     // Each occurrence, in the type and in the params' bounds, then each binder.
     val renamedOccurrences = replaceStaticParams(typ,
       clash.map(p => (p, staticParamToArg(NF.makeStaticParam(p, fresh(p.getName.getText), p.getExtendsClause)))))
@@ -1806,35 +1756,6 @@ object STypesUtil {
   }
 
 
-  /**
-   * The own static parameters of the method f, each bounded by its where clause's constraints
-   * too (OverloadingChecker.boundedStaticParameters), and each whose name is taken where f is
-   * read renamed apart, so that a static argument put in place of a parameter of the declaring
-   * trait there is not captured; and what renames them in a type of f's signature.
-   */
-  def ownStaticParamsApart(f: Functional, taken: IdOrOp => Boolean): (JList[StaticParam], Type => Type) = {
-    val own = toListFromImmutable(OverloadingChecker.boundedStaticParameters(f, false))
-    val ownNames = own.map(_.getName.getText).toSet
-    val clash = own.filter(p => taken(p.getName))
-    if (clash.isEmpty) return (toJavaList(own), (t: Type) => t)
-    val subst: List[(IdOrOp, IdOrOp)] = clash.map { p =>
-      val n = p.getName
-      val fresh = Iterator.from(1).map(i => NF.makeId(NU.getSpan(n), n.getText + "$" + i))
-                          .find(m => !taken(m) && !ownNames.contains(m.getText)).get
-      (n, fresh) }
-    def apart(t: Type): Type = SNodeUtil.alphaRename(subst, t).asInstanceOf[Type]
-    // every own parameter's bounds are renamed, so that a bound naming a renamed parameter names it still
-    val renamed = own.map(p => {
-      def bounds = toJavaList(toListFromImmutable(p.getExtendsClause).map(b => SNodeUtil.alphaRename(subst, b).asInstanceOf[BaseType]))
-      subst.find(_._1 == p.getName) match {
-        case Some((_, m)) => NF.makeStaticParam(p, m.asInstanceOf[Id], bounds)
-        case None => p.getName match {
-          case n: Id if !p.getExtendsClause.isEmpty => NF.makeStaticParam(p, n, bounds)
-          case _ => p }
-      } })
-    (toJavaList(renamed), apart)
-  }
-
   type FnAndSArgs = (Functional, Option[JList[StaticArg]])
   type GSDF = (Boolean, Boolean, Boolean, Boolean)
   type GetIndex = Id => Option[TypeConsIndex]
@@ -1896,28 +1817,12 @@ object STypesUtil {
   def instantiateMethodApart(m: Method, as: JList[StaticArg]): Method = {
     val noParams = toJavaList(List[StaticParam]())
     val args = toListFromImmutable(as)
-    // The names of the static parameters that the arguments mention.
-    val mentioned = scala.collection.mutable.Set[String]()
-    object collect extends Walker {
-      override def walk(x: Any): Any = x match {
-        case t: VarType => mentioned += t.getName.getText; t
-        case r: IntRef => mentioned += r.getName.getText; r
-        case r: BoolRef => mentioned += r.getName.getText; r
-        case r: DimRef => mentioned += r.getName.getText; r
-        case r: UnitRef => mentioned += r.getName.getText; r
-        case _ => super.walk(x)
-      }
-    }
-    args.foreach(collect(_))
+    val mentioned = Signature.mentioned(args)
     val own = toListFromImmutable(m.staticParameters)
-    val clash = own.filter(p => p.getName.isInstanceOf[Id] && mentioned.contains(p.getName.getText))
+    val clash = own.filter(p => p.getName.isInstanceOf[Id] && mentioned(p.getName.getText))
     if (clash.isEmpty) return m.instantiateTraitStaticParameters(noParams, as)
-    val taken = own.map(_.getName.getText).toSet ++ mentioned
-    val subst: List[(String, Id)] = clash.map { p =>
-      val n = p.getName.asInstanceOf[Id]
-      val fresh = Iterator.from(1).map(i => NF.makeId(NU.getSpan(n), n.getText + "$" + i))
-                          .find(f => !taken.contains(f.getText)).get
-      (n.getText, fresh) }
+    val subst: List[(String, Id)] = Signature.freshNames(own, n => mentioned(n.getText)).collect {
+      case (n, f: Id) => (n.getText, f) }
     val renamed = clash.zip(subst).map { case (p, (_, f)) => NF.makeStaticParam(p, f, p.getExtendsClause) }
     // The arguments replace the trait's parameters, and the new names the clashing
     // parameters, in the method's types and in its own parameters' declarations.

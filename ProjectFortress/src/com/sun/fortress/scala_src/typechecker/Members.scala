@@ -19,6 +19,7 @@ import com.sun.fortress.nodes._
 import com.sun.fortress.nodes_util.{NodeFactory => NF}
 import com.sun.fortress.nodes_util.{NodeUtil => NU}
 import com.sun.fortress.scala_src.nodes._
+import com.sun.fortress.scala_src.overloading.Signature
 import com.sun.fortress.scala_src.typechecker.staticenv.KindEnv
 import com.sun.fortress.scala_src.types.TypeAnalyzer
 import com.sun.fortress.scala_src.types.TypeSchemaAnalyzer
@@ -211,22 +212,13 @@ class Members private (val tt: TraitType, private val index: TraitIndex, analyze
   /**
    * The parameter types of a declaration without self, as tt has them: a type schema over the
    * declaration's own static parameters, or None where a parameter has no type. An own static
-   * parameter whose name is one of tt's is renamed apart first, so that an argument that the
-   * replacer puts in place is not captured.
+   * parameter whose name is one of tt's is renamed apart first (Signature.apart), so that an
+   * argument that the replacer puts in place is not captured.
    */
   def parameters(d: Declaration): Option[Type] = parameterTypes.getOrElseUpdate(d._1, {
     val (f, replacer, _) = d
-    val ps = toListFromImmutable(f.parameters)
-    val (varargs, plain) = (f match {
-      case m: FunctionalMethod => ps.patch(m.selfPosition, Nil, 1)
-      case _ => ps }).partition(NU.isVarargsParam(_))
-    STypesUtil.paramsToType(plain, f.getSpan).map { t =>
-      val whole = varargs.headOption match {
-        case None => t
-        case Some(v) => NF.makeTupleType(NU.getSpan(v), false, toJavaList(plain.flatMap(STypesUtil.paramToType(_))),
-                                         v.getVarargsType, toJavaList(List[KeywordType]())) }
-      val (sparams, apart) = STypesUtil.ownStaticParamsApart(f, analyzer.env.contains(_))
-      replacer.replaceIn(STypesUtil.insertStaticParams(apart(whole), sparams)) }
+    Signature.of(f, STypesUtil.whereClauseRead(f)).map(_.apart(analyzer.env.contains(_))).map(s =>
+      replacer.replaceIn(STypesUtil.insertStaticParams(s.domainWithoutSelf, s.own)))
   })
 }
 

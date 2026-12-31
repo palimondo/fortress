@@ -1,0 +1,13 @@
+component RPairToVarargs
+export Executable
+
+(* One pair given to a varargs parameter over pairs is its one element. *)
+cnt(xs: (String, ZZ32)...): ZZ32 = |xs|
+
+run(): () = do
+  n: ZZ32 = 3
+  p: (String, ZZ32) = ("a", n)
+  println("cnt(p, p) " cnt(p, p))
+  println("cnt(p) " cnt(p))
+end
+end

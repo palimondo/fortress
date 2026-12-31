@@ -1,0 +1,12 @@
+component RIndexTuple
+export Executable
+takesIndex(x: Index): ZZ32 = 7
+run(): () = do
+  i: ZZ32 = 1
+  j: ZZ32 = 2
+  p: (ZZ32, ZZ32) = (i, j)
+  println(takesIndex(p))
+  println(takesIndex((i, j)))
+  println(takesIndex(i, j))
+end
+end
