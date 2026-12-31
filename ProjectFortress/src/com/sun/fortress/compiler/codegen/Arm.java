@@ -17,6 +17,7 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -49,6 +50,7 @@ import com.sun.fortress.nodes.KindInt;
 import com.sun.fortress.nodes.KindNat;
 import com.sun.fortress.nodes.KindOp;
 import com.sun.fortress.nodes.KindType;
+import com.sun.fortress.nodes.Node;
 import com.sun.fortress.nodes.NodeDepthFirstVisitor_void;
 import com.sun.fortress.nodes.Op;
 import com.sun.fortress.nodes.OpArg;
@@ -178,11 +180,15 @@ public final class Arm {
     /** What is left of the condition once the bounds are taken out and what the static types tell of it: each has to hold. */
     public final List<Condition> conditions = new ArrayList<Condition>();
 
-    /**
-     * Whether the declaration applies to no call: it needs a static argument that neither a
-     * value nor the call tells, as a size, or the static types break its condition.
-     */
+    /** Whether the declaration applies to no call, since the static types break its condition. */
     public final boolean never;
+
+    /**
+     * A static parameter that has no bound to be its argument, as a size, and whose argument
+     * neither a value nor the call tells; null where there is none.  A call that gets to the
+     * declaration fails, and no other declaration answers it.
+     */
+    public final StaticParam missing;
 
     /**
      * A static parameter of the declaration, and what gives its argument.  A place is the local
@@ -291,7 +297,7 @@ public final class Arm {
     private final TypeAnalyzer scope;
     private final Told told;
     private int firstArgument;
-    private boolean untold;
+    private StaticParam untold;
 
     /**
      * What the declaration f, which takes what signature says, asks of a call.  statics are f's
@@ -331,7 +337,6 @@ public final class Arm {
         told = statics == null || at != null ? null : new Told(call, f, statics, asked, taken, called, written);
         List<StaticArg> args = told == null ? at : told.all();
         instance = args == null || declared == 0 ? null : args.subList(0, declared);
-        untold = told != null && told.lacksArgument;
         if (args != null && statics != null) {
             StaticTypeReplacer there = new StaticTypeReplacer(statics, args);
             List<Type> instances = new ArrayList<Type>();
@@ -351,11 +356,17 @@ public final class Arm {
             tests[j] = makeTypeStructure(asked.get(j), places, 1, next, statics, f);
             next = tests[j].successorIndex;
         }
-        if (statics != null && !untold) infer(statics, places, next);
+        if (statics != null) infer(statics, places, next);
         boolean broken = false;
         if (at == null) // else the checker has found that the condition holds
             for (Condition c : signature.conditions()) broken |= isBroken(c);
-        never = untold || broken;
+        never = broken;
+        missing = untold;
+        if (missing != null)
+            for (Unknown u : unknowns)
+                if (!u.isFixed())
+                    for (Iterator<Condition> c = conditions.iterator(); c.hasNext();)
+                        if (names(c.next(), Collections.singleton(u.name()))) c.remove();
     }
 
     /*
@@ -448,7 +459,7 @@ public final class Arm {
             if (u.isFixed()) continue;
             u.given = told.argument(u.parameter);
             if (u.given == null && !(u.parameter.getKind() instanceof KindType)) {
-                untold = true; // no bound tells it either
+                if (untold == null) untold = u.parameter;
                 continue;
             }
             chosen.add(0, u);
@@ -522,8 +533,8 @@ public final class Arm {
         return names;
     }
 
-    /** Whether the type t names a static parameter whose name is one of names. */
-    public static boolean names(Type t, final Set<String> names) {
+    /** Whether t, a type or a condition, names a static parameter whose name is one of names. */
+    public static boolean names(Node t, final Set<String> names) {
         final boolean[] found = { false };
         t.accept(new NodeDepthFirstVisitor_void() {
             private void see(IdOrOp name) {
@@ -535,6 +546,11 @@ public final class Arm {
             @Override public void forOpArg(OpArg a) { see(a.getId()); }
         });
         return found[0];
+    }
+
+    private static boolean names(Condition c, Set<String> names) {
+        return c instanceof SizeCondition ? names(((SizeCondition) c).constraint(), names)
+            : names(((ExtendsCondition) c).tested(), names) || names(((ExtendsCondition) c).bound(), names);
     }
 
     /* Whether the type t names a static parameter, of the declaration's or of the dispatch method's, or an operator, which can be one. */
@@ -596,7 +612,6 @@ public final class Arm {
         private final Set<String> inValues = new HashSet<String>();
         private final Set<Type> capped = new HashSet<Type>();
         private final Map<String, StaticArg> arguments = new HashMap<String, StaticArg>();
-        boolean lacksArgument;
 
         Told(Call call, Functional f, List<StaticParam> statics, List<Type> asked, List<Type> taken, F<StaticParam, StaticArg> called, boolean written) {
             this.call = call;
@@ -747,25 +762,13 @@ public final class Arm {
             if (a == null && !inValues.contains(name)) {
                 a = byResult.get(name);
                 if (a == null) a = called.apply(sp);
-                if (a == null) {
-                    if (sp.getKind() instanceof KindType) {
-                        List<Type> least = upper(sp, true);
-                        if (least != null && least.size() == 1) a = NodeFactory.makeTypeArg(least.get(0));
-                    } else if (!inABound(name)) {
-                        lacksArgument = true;
-                    }
+                if (a == null && sp.getKind() instanceof KindType) {
+                    List<Type> least = upper(sp, true);
+                    if (least != null && least.size() == 1) a = NodeFactory.makeTypeArg(least.get(0));
                 }
             }
             arguments.put(name, a);
             return a;
-        }
-
-        /* Whether a bound names the parameter, so that the type of a value can tell its argument. */
-        private boolean inABound(String name) {
-            for (StaticParam p : statics)
-                for (BaseType b : p.getExtendsClause())
-                    if (names(b, Collections.singleton(name))) return true;
-            return false;
         }
 
         private boolean withinBounds(StaticParam sp, StaticArg a) {

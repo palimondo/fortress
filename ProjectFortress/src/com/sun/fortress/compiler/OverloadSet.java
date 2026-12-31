@@ -1376,6 +1376,17 @@ members.get(0) + "\n" +
                 mv.visitJumpInsn(Opcodes.IF_ICMPLT, again);
             }
 
+            if (arm.missing != null) {
+                mv.visitLdcInsn(NodeUtil.nameString(declaration.tagF.name()));
+                mv.visitLdcInsn(declaration.tagA + ", " + declaration.tagF.getSpan().toStringWithoutFiles());
+                mv.visitLdcInsn(arm.missing.getName().getText());
+                mv.visitMethodInsn(Opcodes.INVOKESTATIC, NamingCzar.miscCodegen, NamingCzar.missingStaticArgument,
+                                   Naming.makeMethodDesc(NamingCzar.descString + NamingCzar.descString + NamingCzar.descString, Naming.internalToDesc("java/lang/Error")));
+                mv.visitInsn(Opcodes.ATHROW);
+                mv.visitLabel(lookahead);
+                return;
+            }
+
             //Runtime inference for some cases
             List<StaticParam> staticParams = arm.isInferred() ? staticParametersOf(f.getF()) : null;
             if (staticParams != null) {
@@ -1654,10 +1665,11 @@ members.get(0) + "\n" +
                 mv.visitVarInsn(Opcodes.ASTORE, u.local);
             }
         }
-        for (Arm.Unknown u : arm.chosen) {
-            emitChosen(mv, u, arm, otherwise);
-            mv.visitVarInsn(Opcodes.ASTORE, u.local);
-        }
+        if (arm.missing == null)
+            for (Arm.Unknown u : arm.chosen) {
+                emitChosen(mv, u, arm, otherwise);
+                mv.visitVarInsn(Opcodes.ASTORE, u.local);
+            }
         for (Arm.Cap cap : arm.caps) {
             mv.visitVarInsn(Opcodes.ALOAD, cap.place);
             emitDescriptor(mv, cap.type, arm);
