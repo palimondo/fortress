@@ -427,3 +427,4 @@
 {"id": "37b58f49-c79c", "file": "explorations/coordinator/PROBE-STATUS.md", "version": "424606cb8a81", "at": "origin/probe/session", "how": "read", "part": "part"}
 {"id": "4135aa1d-6b93", "file": "explorations/coordinator/BOOT.md", "version": "f6bbf33589c2", "how": "read", "part": "26-30, filtered"}
 {"id": "4135aa1d-6b93", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 1"}
+{"id": "7ed8bbae-5db9", "file": "explorations/coordinator/BOOT.md", "version": "e1d01ca1582a", "how": "searched", "part": "26-26, filtered", "words": "a method of September is missing"}
