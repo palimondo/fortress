@@ -1,0 +1,12 @@
+(* A function with a varargs parameter called with three arguments runs (functions.tex, section "Function Applications"). *)
+component VarargsCodeGeneration
+export Executable
+
+g(x: Any, y: Any, rest: Any...): ZZ32 = 1
+
+run(): () = do
+    assert(g("a", "b", "c"), 1, "one argument passed for the varargs parameter")
+    println("PASS")
+  end
+
+end

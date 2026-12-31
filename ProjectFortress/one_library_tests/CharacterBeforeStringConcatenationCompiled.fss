@@ -1,0 +1,12 @@
+(* On the compiled path a character value joined by || with a string concatenates, as the library's opr ||(a: Any, b: String) does. *)
+component CharacterBeforeStringConcatenationCompiled
+export Executable
+
+run(): () = do
+  c: Char = 'a'
+  s: String = "bc"
+  assert(c || s, "abc", "a character before a string")
+  println("PASS")
+end
+
+end

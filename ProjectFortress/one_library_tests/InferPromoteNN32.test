@@ -1,0 +1,4 @@
+tests=InferPromoteNN32
+link
+run
+run_out_contains=PASS

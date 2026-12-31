@@ -1,0 +1,17 @@
+(* A trait method with a varargs parameter called with none, one and six varargs arguments runs (functions.tex, section "Function Applications"). *)
+component VarargsMethodCodeGeneration
+export Executable
+
+trait Tagger
+    tag(x: String, rest: ZZ32...): String = x
+end
+
+object T extends Tagger end
+
+run(): () = do
+    z: ZZ32 = 1
+    assert(T.tag("a") || T.tag("b", z) || T.tag("c", z, z, z, z, z, z), "abc", "none, one and six varargs arguments")
+    println("PASS")
+  end
+
+end

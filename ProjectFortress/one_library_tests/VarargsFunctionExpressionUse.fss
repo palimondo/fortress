@@ -1,0 +1,18 @@
+(* A function expression passes its varargs parameter, a sequence of the arguments passed for it (functions.tex, section "Function Declarations"), to a function of a generator. *)
+component VarargsFunctionExpressionUse
+export Executable
+
+total(g: Generator[\ZZ32\]): ZZ32 = do
+    n: ZZ32 := 0
+    for y <- g do atomic n += y end
+    n
+  end
+
+run(): () = do
+    f = fn (rest: ZZ32...): ZZ32 => total(rest)
+    z: ZZ32 = 2
+    assert(f(z, z, z), 6, "the sum of the three arguments passed for the varargs parameter")
+    println("PASS")
+  end
+
+end

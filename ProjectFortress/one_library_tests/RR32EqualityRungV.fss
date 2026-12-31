@@ -1,0 +1,17 @@
+component RR32EqualityRungV
+export Executable
+
+(*) explorations/compile-ladder/rung-rr32-sibling/REPORT.md
+
+run(): () = do
+    a: RR32 = 1.5
+    b: RR32 = 2.5
+    f: RR64 = 1.5
+    println("REACHED")
+    assert(a = a, "an RR32 equals itself")
+    deny(a = b, "RR32 1.5 = RR32 2.5 is false")
+    assert(a = 1.5, "conversions-coercions.tex, section \"Automatic Widening\": the numeral converts to RR32 and equals it")
+    assert(a = f, "conversions-coercions.tex, section \"Automatic Widening\": RR32 = RR64 by RR64's = after the coercion")
+    println("PASS")
+  end
+end

@@ -1,3 +1,0 @@
-# A numeral compared by = with an RR32 value compiles: it stands at RR32.
-tests=XXXNumeralEqualsRR32Compiled
-link

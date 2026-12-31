@@ -1,0 +1,4 @@
+tests=NNGcdLcmRungP
+link
+run
+run_out_contains=PASS

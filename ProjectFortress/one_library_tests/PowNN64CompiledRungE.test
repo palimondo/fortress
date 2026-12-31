@@ -1,0 +1,4 @@
+tests=PowNN64CompiledRungE
+link
+run
+run_out_contains=PASS
