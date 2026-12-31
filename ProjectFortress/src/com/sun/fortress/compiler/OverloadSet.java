@@ -1191,7 +1191,9 @@ members.get(0) + "\n" +
             } else
                 taken = domain;
             array = principalMember != null && varargsOf(principalMember.tagF) != null ? count - 1 : -1;
-            oneIsMore = array == 0 && Signature.canHoldTuple(varargsOf(principalMember.tagF)) || array == 1 && Signature.canHoldTuple(taken.get(0));
+            /* Beside self a value is one of two, and hands over itself. */
+            oneIsMore = (array == 0 || array == 1) && selfIndex() == Naming.NO_SELF &&
+                Signature.canHoldTuple(array == 1 ? taken.get(0) : varargsOf(principalMember.tagF));
             callsPrincipal = array >= 0 && lessSpecificThanSoFar.contains(principalMember);
             list = parameters + 1;
             counter = list + 1;
