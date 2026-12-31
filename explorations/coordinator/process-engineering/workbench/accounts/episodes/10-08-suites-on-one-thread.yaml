@@ -30,10 +30,10 @@ why: >-
   at four threads, so each failure there is a real fault. Still the reviewer
   let the one thread stand, and asked that a few programs with `atomic` run at
   four threads in the gate and that the number be written into the build file.
-  This stood as the third of six decisions in one message. The curator answered
-  that the message had not been read, and gave the go. In October FACTS said in
-  so many words that no test of the suites sees anything run in parallel, and
-  nobody took it up.
+  This stood as the third of six decisions in one message. The curator had not
+  read the message, said so, and gave the go. In October FACTS said in so many
+  words that no test of the suites sees anything run in parallel, and nobody
+  took it up.
 
   On 8 October the coordinator named to the curator only the crowded processors
   and the independence from the shell as reasons, and said that the suites had

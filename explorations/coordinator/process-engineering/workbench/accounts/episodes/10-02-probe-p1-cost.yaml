@@ -7,21 +7,24 @@ when: 2026-10-02 to 2026-10-03
 matter: >-
   In the evening of 2 October the curator approved the plan for the night and
   went to bed. An hour later the planner of climb batch 9 named an open
-  question that somebody should settle by trying: what the interpreter should
-  do with a `SUM` whose type nobody wrote. The coordinator started an Opus
-  worker on it, P1, 54 seconds after the planner's report. In the morning the
-  curator read that a P1 had cost as much as a whole batch, and did not know
-  what it was.
+  question that somebody should settle by trying: which type the interpreter
+  should take for a `SUM` when the program does not write it, as in `SUM[i <-
+  1#100] i`. Programs with such a `SUM` stopped with an error then. The
+  coordinator started an Opus worker on it, P1, 54 seconds after the planner's
+  report. In the morning the curator read that a P1 had cost as much as a whole
+  batch, and did not know what it was.
 wrong: >-
   P1 wrote 7.0M tokens before an accidental stop ended it. 6.6M of them were 19
   calls that each wrote its whole context of some 300K again. The probing
-  itself took 0.39M. The night's plan had not named the probe. Until the
-  curator asked, no message said what it was for or what it cost, only that it
-  was running. When a restart of the machine interrupted it after two hours, it
-  stood at 3.75M, and the coordinator reported the interruption without the
-  number. In the morning the coordinator asked for the usage figures in order
-  to share out what was left of the week, named P1 among the running workers,
-  and again left out what it had written.
+  itself took 0.39M. Token counts in this account are tokens written: new input
+  and what goes into the prompt cache, without cached reads and output. The
+  night's plan had not named the probe. Until the curator asked, no message
+  said what it was for or what it cost, only that it was running. When a
+  restart of the machine interrupted it after two hours, it stood at 3.75M, and
+  the coordinator reported the interruption without the number. In the morning
+  the coordinator asked for the usage figures in order to share out what was
+  left of the week, named P1 among the running workers, and again left out what
+  it had written.
 why: >-
   The prompt cache of a worker lived five minutes, that of the coordinator's
   session one hour. The API's usage records name the lifetime for each write.
@@ -29,13 +32,14 @@ why: >-
   so each time its cache was gone, and the next call wrote everything anew.
 
   For the agents of a batch this was known and prevented. In batch 8 one agent
-  had paid 0.46M for a single wait of 289 seconds, and that evening the
-  script's command for waiting was changed so that it cuts every wait at 270
-  seconds. P1 ran outside the batch script. The coordinator wrote its brief by
-  hand and put no limit on a wait into it. The estimate stood in the brief and
-  in the batch's record. But the coordinator's check-ins of the night read only
-  the state of the batch, and nobody looked at what P1 had written until it was
-  dead.
+  had lost its cache by a single wait of 289 seconds and paid 0.46M for it,
+  although two others of that batch kept theirs through 292 and 297 seconds. So
+  the five minutes are no exact limit. That evening the script's command for
+  waiting was changed so that it cuts every wait at 270 seconds. P1 ran outside
+  the batch script. The coordinator wrote its brief by hand and put no limit on
+  a wait into it. The estimate stood in the brief and in the batch's record.
+  But the coordinator's check-ins of the night read only the state of the
+  batch, and nobody looked at what P1 had written until it was dead.
 
   The long waits themselves came from the brief too. It asked for a run of the
   interpreter's whole suite after each of the ways that were tried, 13 to 18
@@ -91,6 +95,7 @@ workers: >-
   the curator had been told
 docs: >-
   coordinator/process-engineering/p1-cost.md,
-  coordinator/build-cache-exploration.md, reviews/batch-9-review.md
+  coordinator/build-cache-exploration.md, reviews/batch-8-review.md,
+  reviews/batch-9-review.md
 phases: 36
 kind: prompt cache, a worker that runs away, a cost that is not reported

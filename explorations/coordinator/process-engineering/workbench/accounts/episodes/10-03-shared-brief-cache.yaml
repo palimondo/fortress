@@ -11,17 +11,17 @@ matter: >-
   the identical start of all agents as the largest saving still to be had, if
   the harness lets agents share it: 0.15M to 0.24M tokens a batch as things
   stood, and up to 0.9M if it could be kept in the cache through the whole
-  batch. The curator remembered that this had been tried after the first climb
-  and found impossible, and wanted that looked up, and then a try to get around
-  it.
+  batch. The curator remembered that this had been looked into early, when the
+  batch workflow was being designed, and found impossible. The curator wanted
+  that looked up, and then a try to get around it.
 wrong: >-
-  In each of batches 8 and 9 the agents together wrote some 0.9M tokens of text
-  that was the same for all of them: the system prompt with the tools, what the
-  harness adds, and the opening of the brief. The system prompt with the tools,
-  36K tokens, was read from the cache by only 19 of the 43 agents. The other 24
-  wrote even that anew, since the agent before them had started more than five
-  minutes earlier and the cache was gone. The opening of the brief was read
-  from the cache by none.
+  In each of batches 8 and 9 the agents together wrote some 0.9M tokens into
+  the prompt cache for text that was the same for all of them: the system
+  prompt with the tools, what the harness adds, and the opening of the brief.
+  The system prompt with the tools, 36K tokens, was read from the cache by only
+  19 of the 43 agents. The other 24 wrote even that anew, since the agent
+  before them had started more than five minutes earlier and the cache was
+  gone. The opening of the brief was read from the cache by none.
 why: >-
   The record had the earlier finding, of 17 and 18 September, and the curator
   had it right. A cache could be read only up to certain points: the end of the
@@ -57,10 +57,10 @@ not_taken: >-
   in case the agent type fails.
 worked: >-
   In the test, yes. No batch had run with it. What it could save in a batch was
-  not measured. The coordinator named as the frame what the first calls of
-  batch 10's 21 agents had cost, 1.5M of 6.3M tokens. This counts the whole
-  briefs, also the part that belongs to one agent alone, so the saving would be
-  smaller.
+  not measured. As the sum from which a saving could come, the coordinator
+  named what the first calls of batch 10's 21 agents had written, 1.5M of the
+  batch's 6.3M tokens. The saving would be smaller, since this sum counts the
+  whole briefs, also the part that belongs to one agent alone.
 open: >-
   Nothing of it was built into the batch script. The cache still lived five
   minutes, so only agents that start close to one another would gain. An agent

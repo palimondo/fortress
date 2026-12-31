@@ -35,12 +35,17 @@ method: >-
   P1 the limit on its waits.
 failed: >-
   Four of the briefs also named the transcript of the predecessor, so that the
-  new worker could see where it had ended. For the review on Fable this set off
-  a safety filter of the API ("reasoning_extraction"), by the coordinator's
-  account a known false alarm, and the new worker was cut off after two
-  minutes. The review was started once more, with the order to open no
-  transcript and to go on from the edit that lay in the tree. This one came
-  through.
+  new worker could see where it had ended. The new reviewer, on Fable, was cut
+  off after 50 seconds, at the step that was to print the end of that
+  transcript. A safety filter of the API had flagged the message, under the
+  name "reasoning_extraction". The coordinator called this a known false alarm
+  and put it down to the reading of the transcript. The review was started once
+  more, with the order to open no transcript and to go on from the edit that
+  lay in the tree. This one came through. The other three, on Opus and Sonnet,
+  were not stopped. The brief of the reviewer had asked for the "last reasoning
+  or tool steps" of the predecessor, and the briefs of the three only for its
+  last steps and results. Whether this made the difference, or the model, is
+  not known.
 
   The two engineers could not start clean. The permission check refused the
   deletion of what the first two had left. So the Opus engineer found in the
@@ -48,11 +53,11 @@ failed: >-
   both were no longer clean. Their briefs told them to account for what they
   found.
 worked: >-
-  All were done within half an hour of the new start, but for P1, which took
-  two hours. P1 went on at the second of its five ways and did not repeat the
-  first. The two who searched the transcripts went on from the extracts and
-  scripts of the first try. To finish, the new workers wrote 0.15M to 0.35M
-  tokens each.
+  All but P1 were done within half an hour of the new start. P1 took two hours.
+  P1 went on at the second of its five ways and did not repeat the first. The
+  two who searched the transcripts went on from the extracts and scripts of the
+  first try. To finish, the new workers each wrote 0.15M to 0.35M tokens (new
+  input and what goes into the prompt cache).
 open: >-
   An accident of this kind could happen again at any time. The coordinator
   pointed the curator to `/feedback`, since only the makers of the harness

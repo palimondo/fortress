@@ -11,18 +11,21 @@ matter: >-
   form holds the project back, whether the curator's own many corrections of it
   had spoiled what a model would do by itself, and what a model would design
   from the goals of a batch alone. The designs were to be made and not run.
+  Token counts in this account are tokens written: new input and what goes into
+  the prompt cache, without cached reads and output.
 wrong: >-
   The first two designs, one by Fable and one by Opus, were spoiled as an
   answer. Their brief kept the script from the designers. But it pointed them
   to the batch's record, whose first section had the last batch's cost by stage
   and whose texts on the single rungs named the skeptic and the gate. It gave
   them the project's rule on which model does what, and asked for an estimate
-  of the cost. The Opus designer also got to see, by a slip of the file viewer,
-  sections of the record that it was not to open, and said so. Both designs
-  came out as the existing workflow with a cheaper end. The coordinator had
-  reported them as blind. The curator noticed from the summary that both looked
-  for savings in the landing. A designer who knew nothing of the workflow could
-  not have known that its landing is dear.
+  of the cost. The Opus designer was not to open the last three sections of
+  that record. But the file viewer gave it the file in two pages, and the
+  second held them. The designer said so, and marked the four numbers that it
+  had used from there. Both designs came out as the existing workflow with a
+  cheaper end. The coordinator had reported them as blind. The curator noticed
+  from the summary that both looked for savings in the landing. A designer who
+  knew nothing of the workflow could not have known that its landing is dear.
 method: >-
   1. A second pair, blind. A Sonnet worker first wrote what the batch had to
   achieve, without a word of the workflow (skeptic, gate, judge, rung) and
@@ -36,10 +39,10 @@ method: >-
   could open nothing else of the coordinator's files, and chose for themselves
   which model does what. One leak stayed: CLAUDE.md goes to every agent.
 
-  2. A third pair for the curator, who saw that a request for an estimate
-  changes a design. It was told that cost is no limit, and no estimate was
-  asked for. It also got a first skill on how to build, test and survive
-  restarts in this repository, so that it would not invent that anew.
+  2. A third pair, since the curator saw that a request for an estimate changes
+  a design. These two designers were told that cost is no limit, and were not
+  asked for an estimate. They also got a first skill on how to build, test and
+  survive restarts in this repository, so that they would not invent that anew.
 
   3. One Opus worker priced all six by one method, on what each role of batch
   10 had really written: per agent its start, what it reads before its task,

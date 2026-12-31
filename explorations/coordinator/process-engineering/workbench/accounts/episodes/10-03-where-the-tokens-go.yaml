@@ -12,10 +12,11 @@ matter: >-
   quality. The question was whether that is all.
 method: >-
   1. A Sonnet worker read the transcripts of all 43 agents by script, and
-  nothing was run. It counted what was written to the cache and new input, each
-  message once by its ID. A usage record repeats for each part of a message, so
-  a plain sum counts too much. The totals agreed with those of the two batch
-  reviews.
+  nothing was run. It counted what was written to the prompt cache and new
+  input, and left out cached reads and output. "Tokens written" means this
+  here. It counted each message once, by its ID. A usage record repeats for
+  each part of a message, so a plain sum counts too much. The totals agreed
+  with those of the two batch reviews.
 
   2. For each role it split off the start: the system prompt with the tools,
   what the harness adds, and the brief. It sorted every later call by what it
@@ -36,18 +37,23 @@ result: >-
   read from the cache. 27 percent was their own thinking, the largest single
   part. 40 percent was what their calls brought back, and 10 percent the text
   of the calls themselves. 3 percent went into a context that was written a
-  second time, nearly all of it after one single wait of 289 seconds.
+  second time, nearly all of it by one worker of batch 8, whose cache was gone
+  after a single wait of 289 seconds. By the review of that batch two other
+  workers kept theirs through 292 and 297 seconds, so the five minutes for
+  which a cache lives are no exact limit.
 
   By who wrote them: 43 percent went to the roles that check or judge, 37
-  percent to the workers who make the change. What follows a refusal (judge,
-  repair, second skeptic) was 23 percent, with two refusals in each batch. For
-  the second skeptic, the judge, the gate and the agent that commits, the start
-  alone was a third to more than a half of all that they wrote.
+  percent to the workers who make the change, and the rest to those who repair,
+  merge and commit. What follows a refusal (judge, repair, second skeptic) was
+  23 percent, with two refusals in each batch. For the second skeptic, the
+  judge, the gate and the agent that commits, the start alone was a third to
+  more than a half of all that they wrote.
 
   Exploring was small: what a worker read or searched beyond the files that its
   brief names was 10 percent of its tokens, more than half of it searches. No
   agent opened INDEX. 29 percent of what agents read had been read by an
-  earlier agent of the same batch. Within one agent it was 4 percent.
+  earlier agent of the same batch. Only 4 percent of what an agent read had it
+  already read itself.
 
   The dearest levers. To let agents share their identical start through the
   cache: 0.15M to 0.24M tokens a batch as things stood, up to 0.9M if it could
@@ -56,8 +62,12 @@ result: >-
   let the review of the merged code mend a finding that is only text, in place
   of a judge and a repair for one sentence: 0.3M. To run the gate as a script,
   with an agent only when it fails: 0.12M to 0.24M. The four others lay at
-  0.12M or below. All eight together came to 1M to 1.5M, 15 to 20 percent of a
-  batch.
+  0.12M or below. The agents after the worker would read only that part of the
+  briefing which the worker had not read. The opening that all briefs share
+  would be cut to what each role needs. The agent who reviews the merged code
+  would get a digest from the one who merged it. And the brief would name the
+  places in the files, to save searches. All eight together came to 1M to 1.5M,
+  15 to 20 percent of a batch.
 worked: >-
   The first lever was tried the same day, on a small scale, and worked. The
   count also gave the prices by which designs for the batch workflow were

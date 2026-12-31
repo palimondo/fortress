@@ -26,15 +26,16 @@ result: >-
   a selection from the record that a command prints for them at the start. 48
   percent was the code, the library, the specification and the tests, which no
   record can replace. What they looked up in the record by themselves was 4
-  percent, nearly all of it in the gap ledger. None opened POSITIONS again.
+  percent of this reading, nearly all of it in the gap ledger. None opened
+  POSITIONS again.
 
   The record held 15 of the 43 facts whole, another 15 in part and 13 not at
   all. Of the 15 that it held whole, twelve were learned again from the code or
   from git, seven of these although the entry stood in the worker's own
   briefing. But to look a fact up again takes a few searches. All that the
-  workers read to learn how something works, whether it was on record or not,
-  came to 4 percent of what they cost, and the part that the record held whole
-  to 0.3 percent.
+  workers read before the first fix to learn how something works, whether it
+  was on record or not, came to 4 percent of what their whole runs cost, and
+  the part that the record held whole to 0.3 percent.
 
   What they mostly learned again was how to run the measurements and the test
   harness. Some of it never reached any record: how to see the Java stack of a
@@ -44,10 +45,10 @@ result: >-
 
   The four briefings held 53 decisions of the curator (POSITIONS) and 34 facts
   (FACTS). Before the first fix none of these was named, and by the end 16 and
-  8. Of the 85 rows of the ledger, passages of notes and of the specification,
-  and declarations of the code, 71 were named by the end. The study warns that
-  a decision which shaped a fix without being named does not show in such a
-  count.
+  8. The briefings also held 85 entries of other kinds: 32 rows of the ledger,
+  26 passages of notes and of the specification, and 27 declarations of the
+  code. Of these 85, 71 were named by the end. The study warns that a decision
+  which shaped a fix without being named does not show in such a count.
 why: >-
   The curator asked whether searching is really cheap, or whether wrong
   decisions are made that nobody notices. The coordinator answered that both
@@ -78,10 +79,10 @@ done: >-
   what goes in, and its new list named no facts at all. No reason for this was
   written down. A rung of batch 10 had 8.5 facts in its briefing, one of batch
   11 had 1.8. The curator was not told of it. The coordinator had reported from
-  the study that the workers cited none of the decisions and facts, without the
-  16 and 8 that were named by the end. And in the list of fifteen decisions
-  that the redesign gave for checking, "leaner briefings" stood as the
-  eleventh, without a word on facts about the language.
+  the study that the workers cited none of the decisions and facts, and had
+  left out that 16 and 8 of them were named by the end. And in the list of
+  fifteen decisions that the redesign gave for checking, "leaner briefings"
+  stood as the eleventh, without a word on facts about the language.
 open: >-
   Whether a leaner briefing loses something could not be told from the study.
   The next batch, the first with the rewritten skill, was to be the test: its

@@ -62,21 +62,22 @@ method: >-
 not_taken: >-
   To start the suites themselves from a cache that an earlier run had filled,
   which would halve them (`testFast` 8 minutes 42 to 4 minutes 35). When a
-  program that uses a library component was compiled, Fortress did not compile
-  that component again, even if its source was newer. A suite on an old cache
-  would then test an edit of the library against the old library, without a
-  warning. The safe form, a cache filled with the library alone just before the
-  suite, would save under a tenth of the suite's time.
+  program that uses a library component was compiled, Fortress in those days
+  did not compile that component again, even if its source was newer. A suite
+  on an old cache would then test an edit of the library against the old
+  library, without a warning. The safe form, a cache filled with the library
+  alone just before the suite, would save under a tenth of the suite's time.
 worked: >-
   `ant compileAll` with nothing changed took 4 seconds and kept the caches.
   After an edit of Java or Scala the caches still went. An entry of FACTS was
   found wrong on the way: it had blamed the first compile after a build for the
   loss of the compiled library, and the build itself had deleted it.
 
-  What it brought the batches was not known. A judgement two days later, after
-  three batches, had no measurement of time to go by. The only rough sign, the
-  length of a `harness-one.sh` call, had hardly moved: 34 seconds on average in
-  batches 8 to 10 and 31 in batches 11 to 13.
+  What it brought the batches was not known. On 10 October, after batches 11 to
+  13, an Opus worker assessed what the changes of 8 October had achieved, and
+  for the builds it found no measurement of time to go by. The only rough sign,
+  the length of a `harness-one.sh` call, had hardly moved: 34 seconds on
+  average in batches 8 to 10 and 31 in batches 11 to 13.
 open: >-
   A trap was left. After an edit of the compiler, the suites build first and so
   empty the caches, the compiled library included. A compiled program that is

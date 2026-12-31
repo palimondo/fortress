@@ -15,8 +15,9 @@ wrong: >-
   They did. In the 18 batch runs from 18 September to 2 October, 245 of 425
   builds of the compiler or the library could have been a copy. They took 7.3
   hours of the agents' time, and some 3.7 hours of it held the batches up. In
-  tokens this was little, 0.87M in all, since an agent that waits less than
-  five minutes keeps its prompt cache.
+  tokens written (new input and what goes into the prompt cache, without cached
+  reads and output) it was little, 0.87M in all, since an agent keeps its
+  prompt cache through a wait of less than about five minutes.
 why: >-
   In those days Fortress named each cache file by a hash of the full path of
   its source, so the files of a copy in another folder had the wrong names, and
@@ -70,12 +71,14 @@ test: >-
   Would a model have found it in September? An Opus and a Fable engineer each
   got the repository as it was on 17 September before the review, the facts
   known then and the goal that no build is repeated. Both found the renaming
-  within some 15 minutes. With a first start that had been cut off, each wrote
-  0.24M tokens. Their brief gave them the fact of the hash and the goal, so
-  this does not show that they would have asked by themselves.
+  within some 15 minutes. Each wrote 0.24M tokens, its first start included,
+  which an accidental stop had cut off. Their brief gave them the fact of the
+  hash and the goal, so this does not show that they would have asked by
+  themselves.
 
-  They also found two improvements, which were built the same morning, for the
-  batches after batch 10. First, old code was run straight from the one
+  They also found two improvements. Another engineer built them the same
+  morning, while batch 10 was already running without them, so batch 11 was to
+  be the first to use them. First, old code was run straight from the one
   starting build, with a private copy of its caches. This took 0.04 seconds and
   36 MB. Until then each rung had a second worktree copied for the old code, 3
   seconds and 206 MB. Second, a new worktree took over the file dates of the
@@ -93,8 +96,9 @@ not_taken: >-
 worked: >-
   Batch 9 made nine such copies, eight of them in 2 to 6 seconds. No worker
   built the starting code, which had taken each worker of batch 8 four to seven
-  minutes before its first edit. Of 16 builds one repeated another, after 22 of
-  35 in batch 8. The gain was time, and hardly any tokens.
+  minutes before its first edit. Of the 16 builds of batch 9 one repeated
+  another, against 22 of 35 in batch 8. The gain was time, and hardly any
+  tokens.
 open: >-
   The curator wanted a rule for the coordinator from it. The coordinator's
   draft: before an obstacle is accepted as impossible, somebody tries to

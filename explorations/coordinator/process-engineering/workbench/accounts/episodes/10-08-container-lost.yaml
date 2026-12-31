@@ -56,8 +56,9 @@ method: >-
   curator told the first to take this as the word of an unreliable narrator and
   to check it. That was right, since both had an error in their account. The
   first believed that its short transcript had replaced the full one on GitHub.
-  The second said that nothing had left it for twenty minutes, but at the end
-  of that time two more of its backups reached GitHub.
+  The second wrote at 17:51 that nothing had been pushed from it since 17:29,
+  and that nothing more would be. Seconds later two more of its backups reached
+  GitHub.
 
   4. `blinded-fable` was made again on GitHub at the commit of `main`, and from
   then on each push went to it too. This rule was written into the

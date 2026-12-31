@@ -9,7 +9,9 @@ matter: >-
   checks it. Until batch 10 the skeptic could only approve or refuse. After a
   refusal a judge ruled, another agent made the repair, and a second skeptic
   checked again. The curator could not see why the mending of one small thing
-  costs as much as the work itself.
+  costs as much as the work itself. Token counts in this account are tokens
+  written: new input and what goes into the prompt cache, without cached reads
+  and output.
 wrong: >-
   In batches 8 to 10 the seven refusals cost 5.1M tokens, 25, 20 and 28 percent
   of each batch. In batch 10 three of four rungs were refused. One of these
@@ -21,8 +23,9 @@ why: >-
   The mending was cheap: edits of code and tests were under 2 percent of all
   that was written. The price lay in the new agents. Each paid 70K to 100K
   tokens before it did anything. Its brief carried the reports of the agents
-  before it, whole: the harness mostly refuses it when an agent of a workflow
-  writes a report as a file, so the script pasted the texts from the agents'
+  before it, whole: the harness usually refused it when an agent of a workflow
+  wanted to write a report as a file, as it did with all workers and all
+  repairers of batch 10, so the script pasted the texts from the agents'
   results into the next brief. A judge's brief had 142K characters, two thirds
   of them such copies, and the judge used some 30 percent of these. And of what
   the agents after the worker read, 42 percent had been read by an agent before
@@ -49,10 +52,13 @@ method: >-
   3. Each mend was settled or contested. It was settled if the skeptic could
   cite the sentence that says that it is right, from the rung's section in the
   batch's plan, from the specification or from a decision. It was contested in
-  three cases: (a) the worker's report argued for what the mend changes; (b)
-  nothing on record decides it; (c) it touches a file that the plan does not
-  give the rung, or something that is to be reported to the curator. A
-  contested mend was made too, and listed with the arguments of both sides.
+  three cases: (a) the worker's report had argued for the behaviour that the
+  mend changes; (b) nothing on record decides it, and the skeptic chose among
+  several ways; (c) it touches a file that the plan does not give the rung, or
+  is a kind of change that the curator reviews after the landing. The plan
+  listed these kinds for each rung, such as an edit of the library or a changed
+  line in a test of the original team. A contested mend was made too, and
+  listed with the arguments of both sides.
 
   4. A judge ran only for a contested mend, and ruled on that alone: to let the
   mend stand, to revert it, or to order one repair. The skeptic could refuse a
@@ -85,14 +91,16 @@ not_taken: >-
   would write its whole context anew. To do without a judge altogether, as the
   cheapest design had it: the curator wanted one for contested mends.
 worked: >-
-  Batch 11 wrote 5.03M tokens in 14 agents, after 6.26M in 21 for batch 10, and
-  5.2M had been foretold. Batches 12 and 13 wrote 5.4M and 7.2M. By rung it was
-  1.74M in batches 8 to 10 and 1.26M in 11 to 13, 27 percent less. The agents
-  after the skeptic took 2.7, 5.4 and 6.3 percent of the batch, and a skeptic
-  wrote 0.4M in place of 0.3M. The skeptics made 57 mends in three batches, and
-  the reviews found all of them sound. The review of the merged code had held
-  up batches 8 and 9 with a fault that it found. It held up none of 11 to 13,
-  but not batch 10 either, which still ran by the old rule.
+  Batch 11 wrote 5.03M tokens in 14 agents, against 6.26M in 21 agents for
+  batch 10. The redesign had foretold 5.2M. Batches 12 and 13 wrote 5.4M and
+  7.2M. By rung it was 1.74M in batches 8 to 10 and 1.26M in 11 to 13, 27
+  percent less. The agents after the skeptic took 2.7, 5.4 and 6.3 percent of
+  the batch, and a skeptic wrote 0.4M in place of 0.3M. The skeptics made 57
+  mends in three batches, and the reviews found all of them sound. In batches 8
+  and 9 the review of the merged code had found a fault that held up the batch.
+  In 11 to 13 it found none that did. This does not show that the new rule is
+  better, since it had found none in batch 10 either, which still ran by the
+  old one.
 
   What brought it: the end of judge, repair and second skeptic after most
   checks is the work of the redesign alone, since the script decides which
@@ -101,18 +109,21 @@ worked: >-
   hour.
 
   Condition (c) was too wide. In six rulings a judge reverted nothing, for 0.9M
-  tokens, and five of the six had come about by (c) alone. In batch 13 the
-  skeptic had each time cited a sentence that settles the mend, and it went to
-  a judge all the same. On 9 October the curator had (c) narrowed. From then on
-  a mend for which such a sentence is cited was to land without a judge, also
-  if it touches a file outside the rung or something for the curator, and that
-  file or point goes on the curator's list. What was left of (c): a mend is
-  contested if it touches a file outside the rung and no cited sentence settles
-  it.
+  tokens, and five of the six had come about by (c) alone. By the rule such a
+  mend was settled and contested at once, and the rule did not say which wins.
+  In batch 13 the skeptics had cited a sentence that settles the mend, and the
+  mends went to a judge all the same. On 9 October the curator had (c)
+  narrowed, and only (c). A mend was no longer contested merely because it
+  touches a file outside the rung, or is of a kind that the curator reviews:
+  with a cited sentence that settles it, it was to land without a judge, and
+  the file or the change goes on the curator's list. What was left of (c) was a
+  mend in a file outside the rung for which no such sentence is cited. (a) and
+  (b) stayed as they were.
 open: >-
   Whether the narrower rule still brings to a judge what needs one. No batch
-  had run on it yet. With one or two events in each batch, "no loss of quality"
-  was as much as the counts could say.
+  had run on it yet. Nor was it shown that the quality had stayed the same. The
+  counts showed no loss, but what they count, such as a fault that the review
+  of the merged code finds, came up only once or twice in a batch.
 from:
   matter: 3e7eca8c-b9f9.4,5 aacba371-c3b9.1,3,4,5,6
   wrong: 33b9918c-bc46.4 d2e8a3a3-a668.8,9
@@ -138,6 +149,7 @@ docs: >-
   coordinator/process-engineering/checking-roles-cost.md,
   coordinator/process-engineering/labor.md,
   coordinator/process-engineering/measures-judgement.md,
-  reviews/batch-11-review.md, reviews/batch-13-review.md
+  coordinator/CLIMB-BATCH-11.md, reviews/batch-11-review.md,
+  reviews/batch-13-review.md
 phases: 39
 kind: checking role, cost of a batch, a chain of agents for a small repair

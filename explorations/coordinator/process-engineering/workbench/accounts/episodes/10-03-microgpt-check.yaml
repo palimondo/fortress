@@ -51,10 +51,10 @@ done: >-
   starts the quick check, waits for it, and lists it for the coordinator if not
   all comparisons pass. No batch had run with this yet.
 worked: >-
-  The full check passed all 40 comparisons in both programs, so batch 10 had
-  not broken the model. The quick pair, run side by side from empty caches,
-  took 56 seconds in all. Of this the loading of the library took each program
-  25 to 36 seconds, and each pass some 5.5.
+  In the full check each of the two programs passed all its 40 comparisons, so
+  batch 10 had not broken the model. The quick pair, run side by side from
+  empty caches, took 56 seconds in all. Of this the loading of the library took
+  each program 25 to 36 seconds, and each pass some 5.5.
 open: >-
   The quick check sees less than the full one, which nothing starts by itself
   any more.
