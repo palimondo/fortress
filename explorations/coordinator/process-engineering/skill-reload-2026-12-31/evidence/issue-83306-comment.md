@@ -1,4 +1,4 @@
-<!-- Draft of a comment for https://github.com/anthropics/claude-code/issues/83306, which the curator posts himself. Held against the issue and its comments as they stood on 31 December. Only what the issue is about: the cost in tokens. The counts: REPORT.md beside it; the tokens: the sizes of the copies, 1.43M characters of outdated text since 14 December, at the 0.335 tokens a character that the two loads of 31 December took. -->
+<!-- Draft of a comment for https://github.com/anthropics/claude-code/issues/83306, which the curator posts himself. Held against the issue and its comments as they stood on 31 December. Only what the issue is about: the cost in tokens. The counts: `../REPORT.md`; the tokens: the sizes of the copies, 1.43M characters of outdated text since 14 December, at the 0.335 tokens a character that the two loads of 31 December took. -->
 
 Still happens in 2.1.358. Here's what it costs, counted over 28 compactions of one long session with two large project skills (now about 11K and 14K tokens) that are edited often:
 
