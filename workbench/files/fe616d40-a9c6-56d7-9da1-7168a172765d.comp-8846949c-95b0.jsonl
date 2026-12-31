@@ -98,3 +98,4 @@
 {"id": "240a52aa-b6fa", "file": "explorations/coordinator/process-engineering/workbench/accounts/tell.js", "version": "20f1e6cedcb2", "how": "read", "part": "part"}
 {"id": "a5eb6601-bedb", "file": "/tmp/claude-0/s/942566632896/scratchpad/wbskill/test-task.md", "how": "read"}
 {"id": "a5eb6601-bedb", "file": "/tmp/claude-0/s/942566632896/scratchpad/wbskill/cold-read-task.md", "how": "read"}
+{"id": "bdbe559a-c9fe", "file": "explorations/coordinator/postmortem-2026-11-09-numerals/REPORT.md", "version": "52757310ece7", "how": "read", "part": "1-60, filtered"}
