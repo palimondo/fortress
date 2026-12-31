@@ -57,3 +57,4 @@
 {"id": "0a175133-dd0d", "file": ".claude/skills/cloud-container", "how": "searched", "part": "2026-2026", "words": "proxy is gone"}
 {"id": "5df9e937-fb26", "file": "scripts/backup.sh", "tree": "fortress-transcripts-blinded", "how": "searched", "part": "32-47 101-127 145-160 174-189 194-194", "words": "proxy"}
 {"id": "9486af02-20f2", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 1"}
+{"id": "35f0beaf-4da4", "file": "explorations/coordinator/process-engineering/workbench/accounts/episodes/11-24-october-method-retold.yaml", "version": "20f2abd2d566", "how": "read", "part": "1-5"}
