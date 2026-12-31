@@ -1,0 +1,2 @@
+{"prompt": "Read your brief and follow it: /tmp/rewrite-test-nleu9g_5/explorations/coordinator/process-engineering/workbench/accounts/rewrite/read.md\n\nTopic: x\nDays: 2026-11-07 to 2026-11-16\nPhases of the talk that touch it: 1\nYour file: /tmp/rewrite-test-nleu9g_5/tmp/rewrite/second/11-07-joined-7.md\nThe account, for later: /tmp/rewrite-test-nleu9g_5/tmp/rewrite/account/11-07-joined-7.yaml"}
+{"message": {"id": "m0", "usage": {"input_tokens": 10, "cache_creation_input_tokens": 90000}}}
