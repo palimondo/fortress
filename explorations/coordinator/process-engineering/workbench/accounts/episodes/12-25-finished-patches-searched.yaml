@@ -1,0 +1,102 @@
+episode: >-
+  Finished patches in climb batch 46: workers who only had to apply a tested
+  patch took 54 minutes on average, since they searched it for faults as the
+  skeptic does after them, and the batch's plan had told them where to look.
+  Their role file now leaves the search to the skeptic. A count of the rounds
+  of checks then showed that each round had found other faults, at about the
+  same price, so whether the change is right stayed open
+when: 2026-12-25
+matter: >-
+  The nine rungs of climb batch 46 got patches that another session, the probe
+  session, had worked out, built and tested. The curator had ordered on 23
+  December what is left to do with such a patch: the worker sees the test fail,
+  applies the patch and sees the test pass, and to find faults and mend them is
+  the skeptic's part. Now each worker had taken almost an hour, and the curator
+  asked whether workers were running whole suites again, against orders.
+wrong: >-
+  Nobody ran a whole suite, and nobody had been told to. The nine workers took
+  25 to 89 minutes. To apply the patch and get its tests green took 11 to 19 of
+  these, mostly for one build. The other three quarters, 361 minutes for all
+  nine together, went mostly into a search for faults with programs of their
+  own. Six of the nine mended something, and each mend cost a further build of
+  6 to 11 minutes and another round of tests. Three also ran wide checks, one
+  of them over 612 programs for 31 minutes.
+why: >-
+  The role file for finished patches, `batch-roles/rung-patch.md`, was written
+  on the evening of 23 December. It forbade to repeat what the probe had run,
+  since such repeats had been the fault in an earlier batch. But it did not say
+  that the search is the skeptic's.
+
+  The plan of the batch then sent the workers looking. A paragraph "Where to
+  look" stood in the part that every agent reads first, and one in the section
+  of each rung, which worker and skeptic both read. One worker named it as the
+  reason. Two gave the rule of the worker skill that a defect which one meets
+  is mended as the work goes (P-180).
+
+  The warning was there before the launch. The review of the plan by Fable, the
+  largest model, had said of five of the rungs that their workers' job is to
+  apply, see fail, see pass and report. The coordinator had read this and
+  launched the plan as it was.
+done: >-
+  The role file now says that the worker's job is done when the patch does on
+  the batch's code what the probe saw. It is told not to search the patch for
+  faults, and why: the skeptic does that afterwards, with fresh eyes, and mends
+  what turns up. A fault that the worker meets on the way goes into the report
+  for the skeptic. The batch's manual now says that where to look for faults in
+  a finished patch is told to the skeptic alone, never in a text that the
+  worker reads too. For batch 46 this came too late.
+worked: >-
+  The coordinator had called the search double work. The curator asked for a
+  study whether skeptics still find anything after so many rounds, and whether
+  workers had found what the probe session had missed. A clone, a copy of the
+  coordinating session with a context of its own, counted. The probe session's
+  trial merge of all pieces had found 4 faults, a full gate and two extra
+  readers before the launch 11, the workers 14, the skeptics 29, of which 21
+  had come with the pieces. All were mended. What each probe worker had found
+  in its own piece was not counted.
+
+  So worker and skeptic had not done the same search twice. In the six rungs
+  whose worker had mended something the skeptic found about four more each, and
+  in the other three about two each. Three of the skeptics' finds lay right
+  beside a worker's mend, which had covered one shape and missed the next. A
+  fault had cost a worker 26 minutes and 129K tokens, and a skeptic 33 minutes
+  and 188K. If only the faults that had come with the patches are counted, one
+  cost about 260K tokens at either stage.
+
+  What got through each time were mostly rare combinations that no test of the
+  suites has, such as a program that defines a type of its own named `ZZ8`, or
+  a component that is compiled anew while the program that uses it is starting.
+  The skeptics found many of them with programs made at random, and by
+  comparing the old code, the new code and the interpreter.
+open: >-
+  By these numbers the coordinator doubted its own change. It stayed, since it
+  is what the curator had ordered. Whether skeptics alone also find what the
+  workers had found, only the next batch with finished patches can show, since
+  its workers no longer search.
+
+  Why the pieces left the probe session with so many faults: until the trial
+  merge nobody but its builder had looked at a piece. Two sentences of the
+  curator's from 23 December say different things on that. By the first, a
+  piece can be checked and double checked by the probe before it goes into the
+  batch. By the second, half an hour later, the attack on it happens in the
+  batch, as before. Which holds was noted as a question for the curator.
+from:
+  matter: 4e2a4a5d-c089.1,2,3,4 fb5b4c77-42bb.1,2
+  wrong: 0fc9149c-ee37.1,2,3
+  why: 0fc9149c-ee37.4,5 892e6ddd-6449.2,3
+  done: 0fc9149c-ee37.6,7,8
+  worked: 2536cfad-1009.1,2,3 d8316158-c962.1,2,3,4,5
+  open: d8316158-c962.6,7,8 037815e4-fb1a.1 fb5b4c77-42bb.1,2
+commits: 4cf165b7bc the role file and the manual
+workers: >-
+  a6f2f00f635280fd0 where the hour went, a21815e773503926b the rounds of checks
+docs:
+  "coordinator/CLIMB-BATCH-46.md,
+  coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/\
+  20-what-he-ordered.md,
+  coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/\
+  21-fables-reading.md"
+phases: 106
+kind: >-
+  who searches for faults, an order that does not reach the text, a remedy that
+  a count puts in doubt

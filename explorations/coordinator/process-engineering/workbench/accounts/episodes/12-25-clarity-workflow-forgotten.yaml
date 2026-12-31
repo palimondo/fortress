@@ -1,0 +1,151 @@
+episode: >-
+  Clarity workflow forgotten (`record-clarity`, which rewrites entries of FACTS
+  by number): facts from probes and reviews had never been cleaned up, and
+  nobody thought of the tool that does it, since the coordinator's skill held
+  the duty, the tool and the occasion in three places. 46 such facts went
+  through it and became truer and lasting, but not shorter
+when: 2026-12-25
+matter: >-
+  Workers write facts as they come to them, and the record landing, a workflow
+  that runs after each climb batch, is to bring them into form. The curator
+  learned on 25 December that part of the new facts does not come by a batch at
+  all. They asked what brings these in, what is wrong with them, and whether
+  they can go through the same process. They recalled that this process had
+  been meant as a part of its own, which can be called without a landing.
+wrong: >-
+  85 of the 231 facts that came in since 4 December were from probes, reviews
+  and the coordinator's own work, 35 percent of the growth of the file. The
+  landing takes only what changed on `main` between a batch's base and its
+  landing. 48 of the 85 had been filed between two batches and so stood on no
+  list. 46 had never been rewritten by any landing. When a single worker
+  outside a batch had handed in facts, it was the coordinator's duty to bring
+  them into form. It had done so late or not at all.
+
+  A clone, a copy of the coordinating session, read the 46. They were not too
+  many and not too long, and none stood there twice. But several answered one
+  question, five of them the cost of the bounds check and five the noise of one
+  benchmark. 13 carried a date in their text (32, with the dates in the paths
+  of reports), 13 named the processor or the load of the machine, and three
+  were overtaken.
+
+  The coordinator told the curator that the landing would not even take these
+  facts, and that a clean-up would save little. It did not name the clarity
+  workflow, which was made for just this, and whose name it had read at the
+  start of its session.
+why: >-
+  By the trace of a clone the thing was written down in the wrong places, and
+  what would have mended that was promised and dropped. The workflow is from 22
+  October. The duty after a single worker stood in the skill's part on the
+  record, with no tool. The tool stood in a list of the part on sending
+  workers, with no occasion. How it is used stood in a part that is loaded only
+  when a large consolidation is planned. A rewrite on 5 November had struck the
+  one sentence that said when to run it.
+
+  On 24 November the coordinator had put 21 adjustments of the two workflows
+  and their instructions to the curator. The last was to name in the skill the
+  process for the facts and its two modes, a small one after each batch and a
+  full one. Fifteen were made that night, and the other six were on no list
+  from then on. On 22 December the coordinator noted the gap for the skill
+  writer, and three words came of it.
+
+  Why it did not come to mind on 25 December is an inference: all talk was of
+  the landing, so the coordinator asked only what the landing does.
+method: >-
+  1. A script, `unpassed.py` beside the workflow in
+  `explorations/coordinator/tools/record-clarity/`, lists the facts that no
+  rewriting workflow has had in hand, from the history of each entry. Nobody
+  has to remember them.
+
+  2. The 46 were split by subject into five groups, such as microGPT's step,
+  benchmarks, or the JVM. Each group got a `plan.md`. It names the entries that
+  answer one question and are likely to be merged, those to split and those
+  likely to go. And it says what "lasting" asks for: the processor, the load,
+  flags, exact counts and line numbers stand in the report that the entry
+  names. The entry keeps the claim, its limits, and one size of an effect where
+  a decision turns on it. A measurement stays as the measurement of the commit
+  at which it was taken.
+
+  3. Three runs of the workflow went side by side, each with one Opus writer.
+  Within a group an assessor holds each entry against its cited sources, claim
+  by claim. The writer writes the group anew. A cold reader with nothing but
+  the worker skill says what each entry tells it. A checker compares both with
+  the sources, the writer mends, and a second cold read follows. A judge then
+  applies or holds each entry, once, so that nothing loops. The README beside
+  the workflow has the call.
+
+  4. Each group went to `main` as soon as it was judged, beside the running
+  climb batch. The coordinator had wanted the results to wait on a branch until
+  the batch and its landing were through, because all of them write FACTS. The
+  curator asked why. It looked: only one of the 46 stood in a briefing of the
+  batch, and that one waited. The time was looked up as well. The coordinator
+  had guessed one to two hours, and earlier runs of this size had taken 34 to
+  54 minutes. The five groups were on `main` some 40 minutes after the start.
+done: >-
+  In the coordinator's skill the run is now a numbered step of what follows a
+  batch, with the script that lists the facts. The sentence on the duty after a
+  single worker names the workflow. "Evergreen" stands there as a rule, with
+  its reason: whoever makes a change elsewhere does not think of the entry, so
+  a change elsewhere must not make it false. The curator had asked for that on
+  24 November, and the sentence then offered had never gone in.
+worked: >-
+  45 facts became 35: six were merged into others and four removed. Facts with
+  a line number of the code went from 12 to 0, with data on the machine from 13
+  to 3, with a date in their text from 13 to 1.
+
+  The size stayed: 69.5K characters became 68.4K. The clone that had read the
+  facts had estimated that 25K would be left. Dates and measuring details went,
+  but the writers put in conditions that had been missing, since several facts
+  claimed more than their source shows. So the workflow makes facts true and
+  lasting. Whoever wants a smaller file has to take whole facts out.
+
+  The cost was 5.2M tokens for the agents, some 115K for a fact, and the
+  writers' own sessions on top.
+
+  Nearly four hours went by for a question that was already answered. At 17:24
+  UTC the curator had said that these facts definitely have to go through the
+  process. The coordinator then asked for a go to a first step, with a plan and
+  four facts, old beside new, and waited. The question used the name "clarity
+  workflow". At 21:09 the curator, who had met that name again in a prompt that
+  the app suggested, wrote that they did not know what it was and did not want
+  it started. Told what it does, they wanted it run at once, with no page and
+  no sample, since the process was a known one. It ran at 21:17.
+open: >-
+  Whether a process whose form the curator has approved needs a pilot each time
+  it is used. The coordinator had drafted a sentence for its skill that it does
+  not, and the curator had not answered. Whether facts about the JVM alone and
+  not about Fortress, 11 of the 46, belong in FACTS. The worker skill asks for
+  the commit and the machine with each measurement that a worker hands over,
+  and that is how machine data gets into the facts.
+from:
+  matter: a33c4f22-7f5d.1,2,3 9bc79a86-bfd5.1,9 46d938b4-fd28.1,3,5
+  wrong: 9c6bf1ad-bb50.2,3,4 da25b3bb-219c.2,3,4,6,8,9,10,12 90237d07-cdb7.2
+  why: 48e6c034-2f21.1,2 340b8265-0550.2 90237d07-cdb7.4 91e03a8b-5621.4
+  method: >-
+    38e08c63-a5ad.1 26a4f595-bc7e.4 d278bc26-d7ba.2 196c6187-a8b5.1,3,4
+    591c9e1d-9d86.1,2 1320538f-71e4.1
+  done: 48e6c034-2f21.3,4,5 90237d07-cdb7.6
+  worked: >-
+    1320538f-71e4.1,3,4 46d938b4-fd28.1 90237d07-cdb7.9 b3816426-dad4.1,2
+    9bab7123-ae61.2 bc72b5e7-8232.1,3,4
+  open: 48e6c034-2f21.7 da25b3bb-219c.14 90237d07-cdb7.7
+commits: >-
+  88fd3eee27 the script, d046d134bb aa7e09ec8f the skill, 617b7d1891 686e65dc2a
+  0d397cfe10 the rewritten facts
+workers: >-
+  a717c5f19d3dce918 what passes by the landing, ac93f70399b6cd7f5 the 46 read,
+  aac85287d94550963 the plans, a597430f9148c8c8f how the workflow was lost,
+  ab675b697206255ae the landing of the groups
+docs:
+  "coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/\
+  04-facts-beside-the-landing.md,
+  coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/\
+  06-what-is-wrong-with-them.md,
+  coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/\
+  09-the-reusable-process.md,
+  coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/\
+  13-why-the-clarity-workflow-was-forgotten.md,
+  coordinator/process-engineering/side-loaded-facts-2026-12-25/README.md,
+  coordinator/tools/record-clarity/README.md"
+phases: 106
+kind: >-
+  a tool that nobody calls, record that has to be true, a duty without a moment

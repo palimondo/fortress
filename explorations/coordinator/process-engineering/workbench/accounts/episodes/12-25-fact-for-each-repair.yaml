@@ -1,0 +1,157 @@
+episode: >-
+  Why FACTS grows: the role file of the climb batch asked each rung for "the
+  FACTS entry that the change earns", every one of 288 rungs since October
+  handed something in for it, and nobody asked whether a fact is still needed
+  once its gap is closed. Now the batch's record writer asks. At climb batch 46
+  more entries were taken out than before, but only 1 of 15 new drafts was
+  refused
+when: 2026-12-25 to 2026-12-26
+matter: >-
+  FACTS holds what is true of the tree and changes what a later worker or the
+  coordinator does. It had 332 entries on 4 December and 533 on the 25th, 958K
+  characters. In a climb batch a rung hands its facts in as drafts, the batch's
+  record writer files them, and after the batch a workflow of its own, the
+  record landing, brings the record in line. The curator asked what brings
+  facts in, how fast, and what they are for. A gap of the ledger that is
+  repaired gets closed, and its text moves to a history file. Did facts lack
+  such an end?
+wrong: >-
+  About twice as much work landed each day as in autumn, but the file grew four
+  times as fast, by 25K characters a day. 57 percent of the growth came with
+  the batches, 35 percent from probes and reviews beside them, 7 percent from
+  the record landing.
+
+  Of 35 facts drawn at random from those born between 4 and 14 December, 12 had
+  shaped later work, 4 were only cited, and 19 left no trace. One reader sorted
+  them, and saw a use only where a worker wrote the fact's number.
+
+  110 facts had come in with batches since 4 December and still stood. 63 of
+  them were filed at most two and a half days before or after the repair of a
+  gap that they name. So the fact records the repair and not the defect. One
+  says that a whole array prints. Anybody expects that, a test holds it, and
+  the entry had been rewritten eight times, six of them because line numbers
+  had moved.
+why: >-
+  The sentence in the role file, the instructions for a rung's worker, was the
+  coordinator's, from the first batches in mid-September. Its purpose was the
+  hand-over: rungs that run side by side would have collided in FACTS, so each
+  hands in its lines and one agent files them. It named no condition. The
+  curator read "earns" as leave to hand in nothing. In the hand-overs of 288
+  rungs nobody had used that leave. The eight that had no new entry rewrote an
+  old one.
+
+  The trace of one bad entry had named this sentence as the cause on 24
+  November. But sorting the findings was then made a task of the landing, and
+  nobody spoke of the sentence again. A rewrite of the role files on 23
+  December carried it over.
+
+  Since 4 December each landing had a rule to remove what changes nothing for
+  anybody. It took out four whole facts in three weeks, each because something
+  else held its content. One explanation, which nobody tested: whoever hands in
+  a fact has to say what a later worker would get wrong without it, so the
+  question always finds a yes.
+
+  A fact could be moved to its history too, by `record.py remove`, but at no
+  moment was anybody told to ask whether it should be. When a gap closed, the
+  landing asked whether the facts that name it are still true, and not whether
+  they are still needed. The rules of the clarity workflow, which rewrites
+  entries, even said that what a closed gap was about stays in FACTS as a
+  property of the tree.
+
+  The worker skill `fortress-repo` shows the difference. All of its 139
+  warnings that named a gap which was closed later were gone within six days.
+  There the rule is written down, "The line goes when the row closes", and the
+  report of each landing goes through the named gaps with their status.
+done: >-
+  On 25 December at 21:40 UTC both the worker and the batch's record writer
+  were given one question: what would a later worker or planner do wrong
+  without this fact? The worker was to hand in, and the writer to take in, only
+  what has an answer. If a repair only makes Fortress do what anybody expects,
+  its test and the closed row hold that. When the ledger's row of a gap closes,
+  the writer puts the same question to each entry that names it, and moves one
+  that nobody needs into its history. The writer's report on the batch,
+  `RECORD.md`, names each draft that stayed out and each entry that left.
+
+  In the night Fable, the largest model, held this against the curator's own
+  words of the afternoon: workers write what comes to them naturally, and
+  somebody else cuts it, so that they think of nothing but their task. So the
+  question left the worker's file two hours after it had come in. A worker now
+  hands in each thing that it found out, as it comes, may still say "none", and
+  the record writer judges.
+
+  A second source of rewriting was turned round as well. The writer had been
+  told to bring the line numbers that FACTS cites up to date, about 150 times
+  in seven landings. Now the name of the method or class takes the place of a
+  number that has moved.
+worked: >-
+  By the review of climb batch 46, taking facts out worked in part. Six entries
+  left FACTS, where at the batch before none had. Four of them were merged into
+  one entry, as the drafts of a rung had proposed, and only two left by the new
+  question.
+
+  Keeping facts out did not work. 1 of 15 drafts was refused, against 1 of 16
+  before. Most drafts were older than the change. And nearly all came with a
+  sentence that begins "The choice that a later worker would get wrong", which
+  answers the question in form only. The reviewer went through the twelve
+  entries that were new: seven are what FACTS is for, one is so by half, and
+  four say what a test's message or a comment in the code tells already. The
+  file grew by 1.6 KB for each rung, against 2.2 KB before.
+not_taken: >-
+  The limit of a few hundred bytes for a rung's fact, of 2 October. Of the six
+  remedies since September it was the only one that acted at the moment when a
+  fact comes in. The others worked on the wording, or on what stood in the file
+  already. The limit had dropped out of the batch script after six days, and
+  the file, which had grown by about 19K characters in the five days before,
+  grew by 46K in the next two. That fits, and proves no cause. It was not
+  brought back, since the curator had said in November that nothing is to be
+  cut for cutting, and that a limit is soft.
+
+  Another consolidation of the whole file: it would grow back as after the one
+  of October.
+open: >-
+  Whether the writer keeps more out at the next batch, whose workers start with
+  the new text. The reviewer proposed another form of the question: for each
+  draft the writer says what a worker would see if the entry were missing, a
+  test's message, a comment at the place, or nothing, and only "nothing" goes
+  in. It was not tried.
+
+  Who judges that a fact has done its work. That the record writer does was the
+  coordinator's choice. It told the curator so, and they had not answered.
+
+  How much this can bring. By their titles only some 33 facts, 5 percent of the
+  file, say no more than that something works now.
+from:
+  matter: 1e7cf5ba-faea.2,3,5,6 66575f8d-8a66.2,3,4 5b0f3224-7694.2
+  wrong: f2748de8-a532.2,3 9c6bf1ad-bb50.1 92d5edd3-6cfa.2 c60274bf-42c7.2,3
+  why: >-
+    97044892-6ca5.1,2,3 fa7b5a91-ed12.1 dd4efa73-b675.5 a84a483b-6e56.2
+    e13c73c5-571e.2 a434c1ab-e084.1 7d1f8a29-f016.3,4 c60274bf-42c7.1,4
+    e79f2594-ade2.1,2
+  done: 97044892-6ca5.5,6 a33c4f22-7f5d.2 93341bbe-4f38.6,7
+  worked: 94781862-6aa5.5,6,12
+  not_taken: >-
+    f2748de8-a532.4,6 8debdaa8-109a.5 41d5414f-5012.10,11 5713c0ea-260e.4
+  open: c60274bf-42c7.5,6,8 a45d2cae-0ad0.15 94781862-6aa5.12
+commits: >-
+  a5a2c8e23f the first change, a74b8bbc1f the question leaves the worker's
+  file, 2c91720c6b the clarity workflow's rule on closed rows
+workers: >-
+  a464f6f975a84b697 what makes the facts grow, aa467f5d348913f43 which facts
+  changed work, ad1f1fce1dff0c54b facts without an end, a05f9f17b5c3cde5f where
+  the sentence came from, a9c4cec5d536b3440 the review of batch 46
+docs:
+  "coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/\
+  02-what-makes-facts-grow.md,
+  coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/\
+  03-which-facts-changed-work.md,
+  coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/\
+  11-no-end-state-for-a-fact.md,
+  coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/\
+  12-do-repaired-traps-leave-the-skill.md,
+  coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/\
+  14-the-entry-that-the-change-earns.md,
+  coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/\
+  20-what-he-ordered.md, reviews/batch-46-review.md"
+phases: 106, 107
+kind: >-
+  record that grows back, an instruction that asks each for one, a missing end

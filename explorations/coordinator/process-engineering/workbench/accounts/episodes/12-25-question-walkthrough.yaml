@@ -1,0 +1,171 @@
+episode: >-
+  Questioning a matter the curator's way (question walkthrough, Socratic
+  method), worked through on why FACTS keeps growing: start from the words that
+  clash with what a thing is for, ask what one must know to judge an answer,
+  then put one question at a time and let a clone look it up. Four tries before
+  that, two of them with long lists of questions, had missed what the curator
+  was after
+when: 2026-12-25 to 2026-12-26
+matter: >-
+  The record landing is the workflow that brings the project's record in line
+  after each climb batch. On 25 December the coordinator reported on it: the
+  record should be true and stay small, and "the second half never worked: the
+  facts file grew from 277K characters in early November to 955K today". The
+  curator answered: "is another record consolidation due?!" The reply to that
+  did not hold. The curator saw many false premises in it, and wanted the
+  coordinator to question it in the way in which they themselves question
+  things, before it proposed anything anew. A study that had just been finished
+  described that way.
+wrong: >-
+  1. The first reply came after one minute and proposed three remedies with
+  their costs. The lookup for it had taken a clone 32 seconds, in four looks,
+  and rested on one study. (A clone is a copy of the coordinating session that
+  works in a context of its own and brings back only its answer.)
+
+  2. A fresh Opus worker was told to take that reply sentence by sentence, and
+  to ask of each the questions that the curator would ask, by the study. It
+  found many false premises. From these the coordinator made a new proposal:
+  one writer reads all facts, the decisions and the specification, and from
+  them writes anew the chapter of the worker skill on how the revived Fortress
+  differs from the team's. The curator called the worker's part weak. It had
+  searched the old talk by words, and not by the annotations, the marks that
+  models have put on each point of the whole conversation. And it had read a
+  list of the coordinator's own doubts, left in its folder, before it looked at
+  the talk, so its findings were not independent.
+
+  3. A second worker started from the annotations. It had to write down what
+  the curator wants of the project's memory, and save that, before it was shown
+  the proposal. So it saw that the proposal answered another question than the
+  curator's. But then the coordinator passed on the last section of the
+  worker's report as if it were a new proposal of its own. The curator asked
+  which questions had been put and what was open. The coordinator listed twelve
+  that the worker had asked and seven that were open. The curator found that
+  nobody had filtered them by whether they bear on this case.
+
+  4. After a `/clear` the coordinator asked what harm had come from the state
+  of the facts file, found that its size did little, and wanted to go on with
+  the question how one would notice if the size did hurt.
+why: >-
+  By the coordinator's own finding, its brief had turned a way of thinking into
+  a checklist: each question got an answer, whether or not anything hung on it.
+  And the coordinator had taken the number in its own report for what set the
+  curator off, and kept talking about size.
+
+  The same fault came back within the walkthrough. The curator asked what one
+  would need to know to judge an answer, and gave examples of such questions.
+  The coordinator took the examples for a list and answered them one by one,
+  and then sent a clone after a question of its own. From 15:47 to 16:35 UTC it
+  needed eight replies to reach the question that had been put. By a case study
+  of the next night, 14 of the curator's 80 messages in that session correct
+  the coordinator for putting its own question in the place of theirs.
+method: >-
+  As far as the curator's words and the course of that day show it:
+
+  1. Find what set the matter off. It is the words that clash with what the
+  thing was made for, and not the number beside them. Here it was "never
+  worked" in the report, and the curator's own "another": the file is cleaned
+  again and again and grows back, while the step that should prevent this runs
+  after every batch.
+
+  2. Before a question that asks for a verdict, ask what one would need to know
+  to judge its answer. The coordinator wanted to ask whether the rule for
+  removing facts had let through what it should have stopped. That question
+  fell by this test. Nobody can judge a yes without knowing what a fact is for,
+  what brings facts in, at what rate and size, what was tried before, what was
+  expected of it and whether it worked.
+
+  3. What stands in one's own context already is no question. What FACTS is for
+  stood in both skills, which the coordinator had loaded.
+
+  4. Put one question. Look up only what it needs. A clone does that: it has
+  the talk in its context, so its brief is that one question, and it brings
+  back the answer, the ground and how sure it is. The answer picks the next
+  question.
+
+  5. Questions that led on here: What does not take the way for which the
+  design was made? Is the number that was counted the one that matters (the
+  whole file, or what a start loads of it)? What is wrong with the things
+  themselves, seen on a few that are followed from their birth? Two numbers do
+  not fit each other, so which change lies between them? Where does the
+  instruction stand, how does it work, what was it for, and whose words are
+  they? What does a like thing have that this one lacks (a gap of the ledger
+  has an end, a fact had none)? Has the project met this before, and what did
+  it do or build for it then?
+
+  6. Before a remedy, ask whether it is a problem at all, and what else would
+  explain what was seen. A remedy is due when the questions have led to a place
+  that can be changed, such as one sentence of an instruction. There the
+  curator asked what should be done about it now, and it was changed the same
+  evening.
+worked: >-
+  In seven hours the questions led to an instruction that had every rung hand
+  in a fact; to facts that no clean-up ever reached, and to the forgotten tool
+  for them; to the redesign that had taken the facts out of the workers'
+  briefings; to planners who had never seen the record; and to false sentences
+  that the record landing leaves. Several of these had stood in earlier
+  studies, where nobody acted on them.
+
+  By a clone's reading two messages of the curator's turned the matter most.
+  One said that the coordinator misunderstood what a fact is for. The
+  coordinator had counted how seldom a worker goes from the bold first sentence
+  of a fact to its body, and nobody had ever meant workers to take that step.
+  The other sent the coordinator for the history: the project had consolidated
+  its record before, so what did it have for that?
+
+  The digging stayed out of the coordinator's context. 31 clones read and wrote
+  some 1.9M tokens, and about 30K of that came back. The context grew by 4.2K
+  tokens for each message of the curator's, against 11.1K in the 19 contexts
+  before, and it lasted 65 messages without a compaction. These counts do not
+  show whether the answers were better.
+
+  It ended badly. The answers had shown the curator that processes which they
+  had designed for the coordinator's work had not been running, and that nobody
+  had told them. Late in the evening the curator was reading back through the
+  talk, and in the quarter of an hour before the end the coordinator sent four
+  reports, two of them with the next question at the end. Asked whether that
+  was the question to put next, the curator answered that they were asking no
+  more questions, and that their steering was connected to nothing.
+open: >-
+  Whether the coordinator can question like this by itself. By the update that
+  a clone made to the study on 26 December, some of the questions need nothing
+  but the files and one's own last message: what set the matter off, what is
+  known already, which change lies between two numbers, whose words an
+  instruction has. To ask what one must know, and whether it is a problem at
+  all, one has to stop before the verdict. To ask what goes past a design one
+  needs its purpose in the curator's own words, and that was missing here.
+from:
+  matter: >-
+    661caa70-2381.4 767c4f86-a7a9.1 7e81fced-b705.3,4,5 7818b29a-b977.1
+    100f5bf3-34b1.1
+  wrong: >-
+    3c8f66c9-fbc6.1,5,6,8 5721c9cd-2f1b.1,10,13 69e1e244-98ac.2,3
+    5fccf9f0-910b.1,2 61ec941f-cf54.2,3 0acb26f8-ab41.2,5 ff82b013-8851.4,5,7,8
+    33936c89-05c3.1,2,3 c71ce45d-18ca.1 7fa85d55-7cd6.6,11 6bdf4440-c674.2,4
+  why: >-
+    2164ff1e-9522.2,3 100f5bf3-34b1.2 226f8321-8eaa.2 61c71b26-4201.1,2
+    807a8c24-3a58.1,2 ab10f9f4-e2db.1,3
+  method: >-
+    ddcda620-b3d8.1 100f5bf3-34b1.1,3 97439ce5-a291.1 7f487e70-071a.1,2,7
+    1e7cf5ba-faea.1,2,3,4,7,8 aabaf3c7-a9f1.1 a33c4f22-7f5d.2,3
+    10b4674a-d510.1,3 9bc79a86-bfd5.1 66575f8d-8a66.1,2 f8040664-4f1f.1,2
+    5cc2ac9a-a203.7 03908f40-5177.1,3,4,5 46d938b4-fd28.6,7 e2de225a-fd5d.2
+    5e463ac8-e6fb.1
+  worked: >-
+    a45d2cae-0ad0.3,6,7,8 844a4361-8262.2 87e82438-c889.3 46d938b4-fd28.7
+    a84a483b-6e56.2 dd18473b-f20b.8 cabfc859-0949.1,2,3
+workers: >-
+  a6fe2ab964e8d11e6 the look of 32 seconds, a7a1385ce0a5a43c0 the reply
+  sentence by sentence, ac3d69339cb0acff8 from the annotations,
+  ae976999bb387f7e3 the counts of the run, a61e0bb230606bbe4 the case study and
+  the update of the study
+docs:
+  "coordinator/process-engineering/question-walkthrough-2026-12-25/\
+  WALKTHROUGH.md,
+  coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/\
+  22-where-his-word-gets-lost.md,
+  coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/\
+  23-how-he-asks-update.md"
+phases: 105, 106, 107
+kind: >-
+  a way of finding causes, proposals before questions, context of the
+  coordinator

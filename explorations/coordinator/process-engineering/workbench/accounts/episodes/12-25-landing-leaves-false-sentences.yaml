@@ -1,0 +1,147 @@
+episode: >-
+  Record landing left false sentences in FACTS: 11 of 16 facts that decisions
+  cite would have misled a reader, since no role of it holds a standing
+  sentence against its source. A sharper sentence in its checker's brief caught
+  none of four known faults when it was replayed on old landings. So the
+  clarity workflow now goes over a batch's own facts before the landing, and
+  found 14 of 26 misleading
+when: 2026-12-25 to 2026-12-26
+matter: >-
+  Two workflows rewrite entries of FACTS. The record landing runs after each
+  climb batch and brings the entries that the batch touched in line: a sorter
+  lists what each of them needs, a writer writes it, a checker compares, a
+  judge decides. The clarity workflow takes entries by number, and its first
+  role, the assessor, holds each against its sources before anything is
+  written.
+
+  The coordinator reads 70 facts whole at each start, because a decision cites
+  them. 54 of them had been through the clarity workflow, and 16 had only ever
+  had the landing's pass. The curator had the clarity workflow run on these 16
+  as a test of the landing: what it changes in them shows what the landing
+  leaves.
+test: >-
+  The result was sorted by a fresh Opus worker and not by a clone, a copy of
+  the coordinating session, since the coordinator had an opinion on it already.
+  The brief told the worker that the workflow rewrites nearly everything that
+  it is given, so that the number of changes proves nothing. What counts is a
+  change without which a reader would act or decide wrongly, or which removes
+  what goes out of date, and it had to be checked at the source. For each one
+  the worker was to find when the fault came in, which landing had the entry in
+  hand after that, whether it could have seen it, and which question its briefs
+  do not ask.
+wrong: >-
+  In 11 of the 16 facts there were 12 sentences by which a reader would act or
+  decide wrongly. The landings could have seen 10 of them, and for five the
+  proof stood in the evidence that the landing itself had gathered. One fact
+  warned workers off a comparison in the type checker as costly for plain
+  declarations. Another says that it is cheap for these and costly for the
+  generic ones. The landing after climb batch 44b had printed both and noted
+  "agrees".
+why: >-
+  By the worker's report no role of the landing sets a sentence that already
+  stands in an entry beside its source. The sorter's brief leaves the sections
+  that an entry cites to the writer. The writer changes the words that the
+  sorter names. The checker compares the new line with the old one, so an old
+  fault passes. An entry for which the sorter noted that it needs nothing, the
+  checker looks at for its subject, its form and its pointers, and not for
+  truth.
+
+  One question was asked and had become a phrase: whether entries that name
+  each other agree. At two landings a script had filled in the answer "agrees"
+  or one like it. The share of entries that were said to need nothing rose from
+  26 percent at batch 41 to 80 percent at batch 45, while the evidence that the
+  sorter had to read grew from 0.4M to 1.4M characters.
+not_taken: >-
+  The smallest repair that the report proposed, a passage in the checker's
+  brief: check also the entries that need nothing for truth; set each sentence
+  that the batch wrote beside the passage of its source; quote both; and call a
+  sentence that nobody looked up "not checked", never "pass".
+
+  The report asked for a trial first. Two fresh Opus readers did the check of
+  the landings after batches 41 and 44b over again with the changed brief. Each
+  worked in a copy of the repository as that landing had left it, with all
+  later results taken out, and its message named no fault that was to be found.
+  Four of the known faults should have shown. The readers found none, and the
+  example above got "pass" again: the reader had held that entry against the
+  report of the change alone. 39 other entries it had held only against the
+  rows and facts that they name, and marked "not checked" against their
+  reports. Nobody looked further into why the passage failed. It did not go in.
+  The trial cost 1.2M tokens.
+
+  It was the second failure of this kind. On 11 December the sorter had been
+  told to read each entry against those that it names, and missed the known
+  case in two trials of two. It found it in two of two once the script that
+  gathers the landing's evidence printed each claim that a cost is not measured
+  beside the measured figures in the entries that it names, and the brief said
+  what follows from such a pair. A script finds such pairs only by fixed words
+  such as "not measured".
+
+  The trial still paid. The readers named 48 other faults which those two
+  landings had left. In 19 entries such a fault still stood, and was corrected.
+done: >-
+  The clarity workflow, as it is, now takes the facts of a batch after its push
+  and before the record landing starts, so that the landing and the update of
+  the worker skill read corrected text. The first run, in the night after climb
+  batch 46, took the 26 entries that the batch had written new or whole, and
+  three that had come in from probes or reviews. The same night a rule was set
+  for the runs to come, and
+  `explorations/coordinator/tools/record-clarity/unpassed.py --batch` picks by
+  it: each new entry, and each with 40 changed words or more.
+worked: >-
+  14 of the 26 held a sentence that would have misled, 19 sentences in all. For
+  nine of the 14, another fact or a row of the gap ledger said the opposite or
+  gave the exception, and the batch's record writer had not noticed. Others
+  wrote down as the code's behaviour what a design had only intended, or gave a
+  list that reads as if it were complete. Three of the 29 left the file, since
+  each said only that something works now and its test says so too.
+
+  The assessor named all 19 before anything was written, for 1.4M of the 5.9M
+  tokens. The new texts brought five faults of their own. The judges found
+  these by running small programs and not by reading, and they were mended.
+
+  It does not find everything. The reviewer of the batch read five of the
+  finished entries against the code and found a sentence in two of them that
+  does not hold. The record landing that followed changed four of the 26, two
+  of them for these sentences.
+
+  The price: some 200K tokens for an entry, and the landing waited for the
+  longest of three runs side by side, 68 minutes. The entries became longer by
+  a fifth. No worker is known whom one of these sentences had misled.
+open: >-
+  Whether the landing's own writer and checker are needed once the clarity
+  workflow runs before it. The curator had ordered one process on 24 November,
+  and there are still two, one after the other. Whether every batch can pay for
+  it: by the new rule 47 entries of batch 46 would have gone through, some 9M
+  tokens. What the assessor's step alone would bring was not tried.
+from:
+  matter: 34a2c9ec-fda9.1,2 327e2158-2471.1 428cf20d-5785.1,2,4
+  test: f9f284c8-4372.2,3,5
+  wrong: 48d5aad5-6b0f.1,2 961bb505-17cd.1
+  not_taken: 48d5aad5-6b0f.3,4 38411436-db6c.1,2,3,4
+  done: 94781862-6aa5.9 93341bbe-4f38.3 8ebca51b-09a6.1
+  worked: 93341bbe-4f38.4
+  open: 2a0efcef-38d4.1
+commits: >-
+  680e900510 the 16 facts and the faults of two landings, 2c91720c6b the
+  workflow before the landing, 0718d9c3b0 the rule which entries, 661ef5f6a3
+  ead13210a2 the batch's facts, 5ee16e1d0f the record landing after them
+workers: >-
+  ada25daff017261c2 which facts had had which pass, ad59748d995fc456e the
+  report on the landing, a3abce870af46ded9 a264d7c3d569baa46 the two readers of
+  the replay, a47692f64ac8a12d7 the batch's facts, a9c4cec5d536b3440 the review
+  of batch 46
+docs:
+  "coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/\
+  18-what-the-landing-leaves.md,
+  coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/\
+  18-replay/check-44b.md,
+  coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/\
+  19-the-batchs-own-facts.md,
+  coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/\
+  20-what-he-ordered.md,
+  coordinator/tools/record-landing/evidence/\
+  contradicted-entries-2026-12-11.md, reviews/batch-46-review.md"
+phases: 106, 107
+kind: >-
+  record that has to be true, a check that passes everything, a repair tested
+  on past runs
