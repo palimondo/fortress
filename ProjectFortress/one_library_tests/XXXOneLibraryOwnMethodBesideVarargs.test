@@ -1,4 +1,0 @@
-# The code generator refuses an object's own method of one parameter beside an inherited varargs one that takes the same argument; the dispatch between the two is not built.
-tests=XXXOneLibraryOwnMethodBesideVarargs
-compile
-compile_exception_contains=Can't compile a varargs method beside another of its name with as many parameters yet

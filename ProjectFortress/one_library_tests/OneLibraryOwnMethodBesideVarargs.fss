@@ -1,0 +1,41 @@
+(* An object's own m(x: ZZ32) is a method beside the inherited m(xs: ZZ32...), whose parameter types are others at every number of arguments but one, so the object inherits it, and a call of two arguments runs it (basic/traits.tex, section "Method Declarations"; basic/overloading.tex, section "Applicability for Functionals with Varargs and Keyword Parameters"). *)
+component OneLibraryOwnMethodBesideVarargs
+export Executable
+
+trait T
+  m(xs: ZZ32...): String = "T"
+end
+
+object O extends T
+  m(x: ZZ32): String = "O"
+end
+
+trait G[\E\]
+  m(xs: E...): String = "G"
+end
+
+object P[\E\] extends G[\E\]
+  m(x: E): String = "P"
+end
+
+one[\E\](g: G[\E\], x: E): String = g.m(x)
+two[\E\](g: G[\E\], x: E): String = g.m(x, x)
+
+run(): () = do
+    println("REACHED")
+    n: ZZ32 = 3
+    assert(O.m(n), "O", "one argument")
+    assert(O.m(n, n), "T", "two arguments")
+    t: T = O
+    assert(t.m(n), "O", "one argument, through the trait")
+    assert(t.m(n, n), "T", "two arguments, through the trait")
+    assert(t.m(), "T", "no argument")
+    p: G[\ZZ32\] = P[\ZZ32\]()
+    assert(p.m(n), "P", "a generic trait's, one argument")
+    assert(p.m(n, n), "G", "and two")
+    assert(one[\ZZ32\](p, n), "P", "within a generic function, one argument")
+    assert(two[\ZZ32\](p, n), "G", "and two")
+    println("PASS")
+  end
+
+end

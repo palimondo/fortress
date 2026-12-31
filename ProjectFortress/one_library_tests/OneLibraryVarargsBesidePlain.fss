@@ -1,0 +1,69 @@
+(* A varargs function beside plain ones: at each number of arguments the varargs one is read at its expansion there, and the most specific declaration runs, also where the arguments are one value of type Any that is a tuple or () (overloading.tex, sections "Applicability to Named Functional Calls" and "Applicability for Functionals with Varargs and Keyword Parameters"). *)
+component OneLibraryVarargsBesidePlain
+export Executable
+
+(* The varargs declaration is the more specific at two arguments. *)
+f(xs: ZZ32...): String = "varargs " || |xs|
+f(a: Any, b: Any): String = "two Any"
+
+(* It is the more specific at one argument. *)
+g(xs: ZZ32...): String = "varargs " || |xs|
+g(x: Any): String = "Any"
+
+(* It is the less specific. *)
+h(xs: Object...): String = "varargs " || |xs|
+h(a: ZZ32, b: ZZ32): String = "two ZZ32"
+h(): String = "none"
+
+(* It is generic. *)
+object Box[\T extends Object\](v: T) end
+e[\T extends Object\](xs: Box[\T\]...): String = "boxes " || |xs|
+e(a: Any, b: Any): String = "two Any"
+e(x: Any): String = "Any"
+
+fWithin[\T\](x: T, y: T): String = f(x, y)
+gWithin[\T\](x: T): String = g(x)
+eWithin[\T\](x: T): String = e(x)
+
+run(): () = do
+    a: ZZ32 = 3
+    s: String = "s"
+    x: Any = a
+    println("REACHED")
+    assert(f(a, a), "varargs 2", "two ZZ32")
+    assert(f(a, s), "two Any", "a ZZ32 and a String")
+    assert(f(x, x), "varargs 2", "two ZZ32, held at Any")
+    assert(f(a), "varargs 1", "one")
+    assert(f(), "varargs 0", "none")
+    assert(f(a, a, a), "varargs 3", "three")
+    assert(fWithin[\Any\](x, x), "varargs 2", "within a generic function")
+    assert(g(a), "varargs 1", "one ZZ32 beside a parameter of type Any")
+    assert(g(x), "varargs 1", "one, held at Any")
+    assert(g(s), "Any", "a string")
+    pair: Any = (a, a)
+    empty: Any = ()
+    mixed: Any = (a, a, a, s)
+    assert(g(pair), "varargs 2", "a pair at Any")
+    assert(g(empty), "varargs 0", "() at Any")
+    assert(g(mixed), "Any", "a tuple that the varargs one does not take")
+    assert(gWithin[\Any\](pair), "varargs 2", "a pair within a generic function")
+    assert(h(a, a), "two ZZ32", "two ZZ32 beside a varargs one above")
+    o: Object = a
+    assert(h(o, o), "two ZZ32", "two ZZ32, held as Objects")
+    assert(h(o, s), "varargs 2", "one of them a string")
+    assert(h(), "none", "none beside a varargs one")
+    assert(h(o, o, o), "varargs 3", "three")
+    i: Any = Box[\ZZ32\](a)
+    j: Any = Box[\String\](s)
+    assert(e(i, i), "boxes 2", "a generic varargs declaration at two boxes")
+    assert(e(i, j), "two Any", "at two boxes of two types")
+    assert(e(i), "boxes 1", "at one")
+    boxes: Any = (i, i, i)
+    others: Any = (i, i, j)
+    assert(e(boxes), "boxes 3", "at three, in a tuple")
+    assert(e(others), "Any", "at three of two types, in a tuple")
+    assert(eWithin[\Any\](boxes), "boxes 3", "and within a generic function")
+    println("PASS")
+  end
+
+end

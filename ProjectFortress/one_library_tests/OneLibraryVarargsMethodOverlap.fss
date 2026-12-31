@@ -1,0 +1,59 @@
+(* A varargs method and another method of its name that one argument list can fit both: the call runs the more specific one at the arguments' run-time types, whatever number of parameters the two have (overloading.tex, sections "Applicability for Functionals with Varargs and Keyword Parameters" and "Overloading Resolution"). *)
+component OneLibraryVarargsMethodOverlap
+export Executable
+
+trait Tagger
+    tag(x: Object, y: Object): String = "plain"
+    tag(x: Object, rest: String...): String = "varargs " || |rest|
+end
+
+object T extends Tagger end
+
+(* The plain one has more parameters. *)
+trait More
+    tag(x: Object, y: Object, z: Object): String = "plain"
+    tag(x: Object, rest: String...): String = "varargs " || |rest|
+end
+
+object M extends More end
+
+(* The plain one is declared below. *)
+trait Above
+    tag(rest: Object...): String = "varargs " || |rest|
+end
+
+object Below extends Above
+    tag(x: Object, y: String): String = "plain"
+end
+
+trait Of[\E extends Object\]
+    tag(rest: Object...): String = "varargs " || |rest|
+    tag(x: Object, y: E): String = "plain"
+end
+
+object OfString extends Of[\String\] end
+
+within[\V extends Object\](t: Tagger, x: Object, y: V): String = t.tag(x, y)
+
+run(): () = do
+    y: Object = "s"
+    z: Object = 3
+    assert(T.tag("a", y), "varargs 1", "a string, held as an Object")
+    assert(T.tag("a", z), "plain", "a number, held as an Object")
+    assert(T.tag("a"), "varargs 0", "one argument")
+    assert(within[\Object\](T, "a", y), "varargs 1", "within a generic function")
+    assert(within[\Object\](T, "a", z), "plain", "and a number there")
+    assert(M.tag("a", z, y), "plain", "three arguments, a number among them")
+    assert(M.tag("a", y, y), "varargs 2", "three arguments, strings alone")
+    assert(M.tag("a"), "varargs 0", "one argument beside a declaration of three")
+    a: Above = Below
+    assert(a.tag(z, y), "plain", "through the trait of the varargs one")
+    assert(a.tag(y, z), "varargs 2", "where the plain one does not apply")
+    assert(a.tag(y, z, z), "varargs 3", "and at three arguments")
+    o: Of[\String\] = OfString
+    assert(o.tag(z, y), "plain", "in a generic trait")
+    assert(o.tag(y, z), "varargs 2", "and where the plain one does not apply")
+    println("PASS")
+end
+
+end
