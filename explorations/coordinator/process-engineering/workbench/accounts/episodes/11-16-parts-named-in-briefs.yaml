@@ -1,0 +1,79 @@
+episode: >-
+  Briefs that name parts of the worker skill `fortress-repo`: do they keep a
+  worker from reading the other parts that its work needs? In part, by a count
+  over 1,689 workers: a named part is read in 68 of 100 cases, a needed one
+  beside it in 21, and in 30 when the brief names none; most is read where each
+  step of the brief names its part, as in climb batches
+when: 2026-11-16
+matter: >-
+  The worker skill has a core and parts, a file for each kind of work, with a
+  list of which part belongs to which work. Since 2 November the coordinator's
+  skill had said to leave the choice of parts to the worker. Its reason: each
+  further reading costs the coordinator context, and the worker chooses well
+  without it.
+wrong: >-
+  The coordinator's briefs of 15 and 16 November named parts all the same, such
+  as "with its `records.md` and `committing.md`". The curator asked whether
+  such a brief overrides the skill's own list, so that a worker does not load
+  what else it needs.
+why: >-
+  The rule of 2 November had not changed how briefs are written. Of those that
+  name the skill at all, 60 to 94 percent a week named parts, before it as
+  after it.
+method: >-
+  A script (`coordinator/postmortem-2026-11-16-light-boot/scripts/workers.py`)
+  went through the transcripts of all workers since 13 October. What a worker
+  needed was read from its own calls, by the skill's list: a commit needs the
+  part on commits, a build the part on builds, and so on. That was set against
+  the parts that its brief named and those that it read.
+found: >-
+  Workers launched one by one, with a brief that names parts: they read 226 of
+  the 330 parts that were named, 68 percent. Of the parts that they needed and
+  that the brief did not name, they read 101 of 467, 21 percent.
+
+  Workers launched one by one, with a brief that names no part: they read 286
+  of the 940 parts that they needed, 30 percent.
+
+  Workers of climb batches, whose briefs name ten or eleven parts, each in the
+  step that needs it, as in "as the skill's `tests-writing.md` says": they read
+  529 of 849 that they needed, 62 percent, and since 8 November 137 of 149, 91
+  percent. The sources give no reason for the rise.
+
+  So the curator was right in part. A brief that names some parts gets these
+  read, and the worker then reads somewhat fewer of the others. With Opus 5.5
+  the difference was small, 21 against 25 percent, with Fable 5.2 large, 17
+  against 49, on a few cases. But the reason in the coordinator's skill does
+  not hold either: a worker that is left to choose reads less than a third of
+  what its work needs.
+
+  It is no clean test: briefs with and without named parts were not for the
+  same tasks. "Needed" is wide as well, since any look into the original team's
+  code counted as a need for the part on how the revival differs.
+done: >-
+  From 05:40 on 16 November, hours before the count was there, the
+  coordinator's briefs for single workers named no part of this skill and told
+  the worker to choose its parts as the task needs. That held for seven hours,
+  until the next compaction of the coordinator's context. From 12:30 on some
+  briefs named parts again, now in one sentence with the free choice: the
+  worker is to choose the parts that its task needs, "`references/records.md`
+  and `references/committing.md` among them". Others told the worker to read
+  one part whole and to choose the rest.
+
+  The finding came two hours later and went to the curator with the analysis of
+  that night's faults. Neither the rule nor the way in which briefs are written
+  was changed on it.
+open: >-
+  Whether briefs for single workers should name each part in the step that
+  needs it, as those of the climb batches do, was not asked.
+from:
+  matter: 62828528-c321.2
+  wrong: 51976f3f-56f4.2 62828528-c321.2,3
+  found: 6f3d05db-2fb7.9
+  done: 5e6ccbdb-80a9 285b855a-d500 5365cbff-846a 6f3d05db-2fb7.9
+commits: 5114bfeceb the rule of 2 November
+workers: >-
+  ac6fc9597d5a1fc46 the study, ab0e78911d72a41ed a brief with parts named,
+  ad6f06810130b71f9 one of the morning of 16 November without
+docs: coordinator/postmortem-2026-11-16-light-boot/ANALYSIS.md
+phases: 72
+kind: what a brief makes a worker read, a count over transcripts

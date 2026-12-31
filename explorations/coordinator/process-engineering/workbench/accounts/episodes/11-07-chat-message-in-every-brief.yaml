@@ -1,0 +1,94 @@
+episode: >-
+  Workflow tool: it puts the curator's last chat message in front of every
+  agent's brief, as a request that wins over the task, unless the run is
+  launched from a turn that a worker's notice or a check-in started; two batch
+  reviews had reported this with the remedy before it reached climb batch 32
+when: 2026-11-07 to 2026-11-17
+matter: >-
+  The coordinator launches a climb batch, some ten to thirty agents, by one
+  call of the Workflow tool of Claude Code, the program in which the
+  coordinator runs. The record landing, the workflow that brings the record up
+  to date after a batch, is launched in the same way. One launch of a workflow
+  is a run. Each agent of it gets its brief from the workflow's script.
+wrong: >-
+  In climb batch 27, on 7 November, the first thing that 29 of 31 agents read
+  was not their brief but a message that the curator had just sent to the
+  coordinator, on one word in a rule about branches. Claude Code puts it there
+  as "the only user voice in this task" and says that it wins where the task
+  conflicts with it. Nine agents searched the repository for the quoted words.
+  Eleven named them in their results as a point to be settled, and read them in
+  three ways. One of the batch's judges, agents that rule on such points, ruled
+  on it, and the review of the merged code changed the coordinator's list of
+  the curator's points because of it.
+
+  The record landing of the same day had such a message in all 25 agents. Climb
+  batch 28 on 8 November had "Boot light." in all 20. In climb batch 32 on 15
+  November it was a question about the colours of a picture, and five agents
+  had it before a restart of the machine: two wrote that they could not answer
+  it, two looked for it in the tree. No work was spoiled. But an instruction
+  such as "stop" would have stood above every brief in the same way. By the
+  count of 16 November, 594 agents in 40 runs had started so.
+why: >-
+  The review of climb batch 27 found the rule by comparing launches. The tool
+  relays the latest message that a person typed in the turn in which the
+  coordinator calls it, also one that comes in while the turn runs. If the turn
+  was started by a worker's notice, or by a check-in, a message that the
+  coordinator has scheduled to itself, there is nothing to relay. The
+  coordinator cannot change the wording, only the turn in which it launches. A
+  run that is resumed goes by the turn of the resuming. The sixteen agents of
+  climb batch 32 that started after it, in a turn that the notice of the
+  restart had started, had no message. A record landing of 10 November had
+  started clean, and was resumed on 13 November in the turn of a chat message:
+  the 14 agents that started after that all had it.
+
+  The review named two remedies and a place for each: the launch from such a
+  turn, in the skill's part on batches, and a sentence in the batch's script.
+  The review of climb batch 28 saw that neither the skill nor the script nor
+  the manual beside it (`coordinator/climb-batch-workflow.md`) spoke of the
+  matter, and proposed both again. Why nobody had acted, no source says. What
+  had reached the review queue from climb batch 27 was the question how the
+  quoted words are to be read, and not that every agent had got them. In the
+  chat the coordinator told the curator of it only on 16 November.
+done: >-
+  The review of climb batch 32 proposed the remedies a third time. The
+  coordinator checked an agent's transcript, told the curator, and gave the
+  matter to the analysis of its own faults that ran that day, which brought the
+  count. From the evening of 16 November the boot note, the coordinator's note
+  on the work in flight, said beside the launch command that a run is launched
+  from a turn that no chat message started. In the morning of 17 November the
+  curator had just written, and a record landing was due. The coordinator set
+  itself a check-in two minutes ahead, ended its turn, and launched from the
+  turn that the check-in started.
+not_taken: >-
+  A hook that shows at the launch which message the tool would relay. The
+  curator wanted no new hooks. The sentence in the script, that a relayed
+  message which does not name the batch is none of the agent's business, was
+  not written, and no reason is on record.
+worked: >-
+  None of the six runs that were launched on 17 November, three of climb
+  batches and three record landings, had the message in any agent. One was
+  launched from the check-in and the others from the notices of workers.
+open: >-
+  The remedy stood only in the boot note, which is written anew again and
+  again. When that happened in the morning of 17 November the sentence was
+  lost, and neither the skill nor the script had it.
+from:
+  wrong: fb7ee75d-8355.20
+  done: fb7ee75d-8355.20,21 572bee4b-6027.7
+  not_taken: 6f3d05db-2fb7.13 806253a9-ca86.5
+commits: >-
+  2e639b3314 the boot note of 16 November with the way to launch, 0f3b702fb5
+  the one that says it beside the command, c3b16ef2d1 the one without it
+workers: >-
+  the first records of all agents of the runs wf_72601264-7dd (climb batch 27),
+  wf_7c0f91a7-62c (its record landing), wf_e14c1b80-a93 (climb batch 28),
+  wf_bba18fa4-883 (the record landing resumed on 13 November), wf_16f35394-635
+  (climb batch 32), and of 17 November wf_dbc6b8c2-529, wf_0ba70a19-5f8,
+  wf_8ca4b98b-7c0, wf_f428fe5b-2d0, wf_6339efde-563 and wf_d55ec738-a36
+docs: >-
+  reviews/batch-27-review.md, reviews/batch-28-review.md,
+  reviews/batch-32-review.md, reviews/batch-31-review.md,
+  reviews/batch-31b-review.md,
+  coordinator/postmortem-2026-11-16-light-boot/ANALYSIS.md
+phases: 63, 71, 72
+kind: a fault of Claude Code, a finding of a review that nobody takes up

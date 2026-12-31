@@ -1,0 +1,112 @@
+episode: >-
+  Boot, light but with POSITIONS whole, the default since 16 November: after a
+  light boot that read none of the record the coordinator put settled matters
+  to the curator as open for two hours, and a full boot took 430K tokens; the
+  facts that POSITIONS cites came into the boot the next day
+when: 2026-11-16 to 2026-11-17
+matter: >-
+  After each compaction of its context the coordinator reads its skills and the
+  record again, the boot. The full boot read three files of the record whole:
+  FACTS (what is true of the tree), POSITIONS (what the curator decided) and
+  INDEX (a line for each note on file). The light boot, taken at the curator's
+  word, left the three out, with the rule to search them before each statement.
+wrong: >-
+  In the night to 16 November, after a light boot, the curator corrected the
+  coordinator, then on Fable 5.2, one time after another for almost two hours.
+  It put to them as open what they had decided. It passed on a worker's word
+  that the types of file streams and array stores were undecided, though
+  POSITIONS had both decisions. It wrote into the plan that a probe was to find
+  out how compiled code should represent strings, though six reports on INDEX
+  had done that work.
+
+  At noon the coordinator advised the full boot instead. It took 430K tokens,
+  more than twice what the coordinator had guessed, and filled the context to
+  563K of 1M. An hour later the next compaction was due.
+why: >-
+  The coordinator said that night that it had taken its own notes for the
+  record, the summary of the compaction and the boot note, and that it had
+  searched only after each objection. An analysis of the transcripts the next
+  afternoon corrected this in part. A search would have spared seven of the
+  night's corrections, and in four of the seven the coordinator had searched
+  for the very answer that was then corrected, in the wrong place or not far
+  enough.
+
+  By the counts such corrections were rarer with the record in the context.
+  From 28 October to 16 November there were 21 of them: 19 in the 398 messages
+  that the curator sent while FACTS and POSITIONS had not been read whole since
+  the last compaction, and 2 in the 202 that they sent when they had been. Of
+  the full boot's 430K tokens, FACTS took 145K, INDEX 134K, the held list,
+  where the curator's points wait, 45K, and POSITIONS 41K. All that a full boot
+  reads had grown from 0.4M bytes on 14 October to 1.1M.
+done: >-
+  In the evening of 16 November the curator ordered the next boot in a new
+  form: POSITIONS whole, FACTS and INDEX only searched, and three parts of the
+  skills loaded, those on the record and on delegating. The coordinator then
+  put three forms to them, each with its cost and with the counts above: this
+  one, some 140K tokens; the light boot without POSITIONS, 104K; the full boot,
+  430K. They took the first as the default. FACTS is read whole at the first
+  landing of a batch after a boot, since naming what was decided and planning
+  the next batch need it. A full boot is taken only at the curator's word.
+
+  The curator read the change to the skill the next morning. They agreed with
+  it, and found the decisions now without the facts on which they rest. At
+  their word the boot first runs a script,
+  `coordinator/tools/positions-facts.sh`, which prints the facts that POSITIONS
+  cites, 47 of them in 29K tokens, and reads POSITIONS after that.
+not_taken: >-
+  The full boot as the default. Beside its cost, the curator had sent a median
+  of 8 messages between a full boot and the next compaction, and 17 after a
+  light one.
+
+  A check at the end of each turn that stops a claim about the record without a
+  search. Tried on 600 past exchanges, it would have caught 3 of the 21
+  corrections, and one of that night's seven.
+
+  A light boot, but none while the curator's decisions are under discussion.
+  The analysis named it as an option, and that it needs a judgement of what is
+  under discussion. It was not put to the curator.
+worked: >-
+  The four boots of 17 November were taken in this form, the last three with
+  the script. POSITIONS in the context did not end the fault. In the morning
+  the coordinator told the curator that they still had to decide how compiled
+  code represents `Boolean`, `Char` and strings. The item in the review queue
+  said that this was not open. The coordinator had the claim from PLAN's first
+  section, which the boot reads and which was out of date, and it had not
+  opened the item. In the evening it launched a review of a matter that a
+  review of 8 November had largely covered. It had searched INDEX first, and
+  had seen only the first dozen hits.
+
+  At the first landing under the new rule, in the night to 17 November, the
+  coordinator put off the reading of FACTS, since it takes 95K tokens and a
+  compaction was near. It read the file after the next boot, before the record
+  was brought up to date.
+open: >-
+  How many corrections POSITIONS alone spares was not known, since the count
+  had set boots with FACTS and POSITIONS against boots without both. No remedy
+  was found for a worker's claim that the coordinator passes on unchecked. That
+  is a statement and no act, so there is no moment at which a check could
+  stand.
+from:
+  matter: 960b44ec-2369.2 7157ed32-34e9.3
+  wrong: >-
+    be51bbf9-bce3.3 b6a12182-2dda.1,2,3 04bf2911-6140.2,3,4 1e793b9c-7113.6
+    9f7f0ced-8587.2,3 c5778954-2a17.1
+  why: 3be592a4-11ab.3 6f3d05db-2fb7.8
+  done: >-
+    4398634f-0793.1,2,3 a48daa38-fcc4.3,11,12,13,14 e94cf1b6-3b62.1
+    d6c8d9a7-1b08.1,2,3,4 55bc63be-4c19.8 d35e764c-3cfb.1
+  not_taken: a48daa38-fcc4.13
+  worked: >-
+    572bee4b-6027.2 b749863a-ab73.9 441e68d1-31d7.4,6 43633a0b-9cb1.2,3,5,6
+    cdf9c298-25cf.1 8a39973e-c0a7.5,6 ede7812b-105f.10,11
+commits: >-
+  8b16560989 the new boot, a0535eb9a8 its order of steps, 7546299f04 the facts
+  that POSITIONS cites
+workers: ac6fc9597d5a1fc46 the analysis
+docs: >-
+  coordinator/postmortem-2026-11-16-light-boot/ANALYSIS.md,
+  coordinator/tools/positions-facts.sh
+phases: 72
+kind: >-
+  the size of the boot, a settled matter put as open, a rule to look things up
+  that is not followed

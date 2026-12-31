@@ -1,0 +1,96 @@
+episode: >-
+  Tests of climb batch 32, suspected of padding: the gate had 84 more than
+  before, and the curator feared useless tests since the workers had moved to
+  Fable 5.2; an audit put four questions to each of the 50 new tests, and to 20
+  of an Opus batch, and found 48 needed, 2 repeats, and seven with a false
+  Oracle copyright notice
+when: 2026-11-16
+matter: >-
+  Workers and skeptics, the agents that check them, add tests with every climb
+  batch. A fault that they find and don't repair becomes an expected failure: a
+  test that asserts the right answer, fails today and has a row in the gap
+  ledger.
+wrong: >-
+  The gate, the full check after the merge, had counted 3,422 tests. The
+  curator found that suspiciously high. They asked whether the growth was in
+  line with the batches before the change of model, or whether the workers had
+  left the procedure and now wrote useless tests.
+
+  The coordinator's first answer came from a quick count and was wrong. It said
+  that the batch had added 70 tests, which the gate counts as 84, and that 38
+  of the 70 were expected failures, far more than in the batches before. It had
+  counted from the last gate and not from the commit on which the batch was
+  built, so that tests from between two batches came in. And it had taken each
+  name that begins with `XXX` for an expected failure, though tests of a
+  correct refusal have such names too. By the audit the batch had added 50
+  tests, which the gate counts as 73, and 20 of the 50 were expected failures.
+method: >-
+  1. One worker did the audit, on Fable 5.2, in eight minutes and with 47K
+  tokens. It only read. The brief said what a useless test would be: one that
+  repeats a case of another test, asserts nothing that matters, or was written
+  for the number.
+
+  2. For each new test it looked into the reports of the rung that had added
+  it, the builder's and the skeptic's, and into the gap ledger. A rung is one
+  task of the batch. It asked four questions. Which change or which row of the
+  ledger does it hold? What does it assert, and does that matter for the
+  change? Does another test, of the batch or from before, assert the same case?
+  Is there a run on record in which it failed before the change?
+
+  3. Each test got one of four verdicts: needed; repeats another, with its
+  name; asserts too little; wrong.
+
+  4. The same questions went to 20 tests of climb batch 29, whose workers had
+  run on Opus, taking every third by name. So the practice could be compared,
+  and not only the number.
+
+  5. The worker had to say what reading alone cannot settle. The main point was
+  whether each expected failure fails for the reason that its row gives. The
+  worker had only compared the messages.
+found: >-
+  48 were needed and 2 repeated another test. In the sample all 20 were needed.
+  For each of the seven rungs a run was on record in which its tests had failed
+  before the change. So no test had been written for the number. The number
+  came from the procedure itself: 20 expected failures, each with its own row,
+  7 tests that ask compiled code the same as a test of the interpreter, 5 for a
+  correct refusal, and the gate's way of counting, by which one compiled test
+  is up to three: compile, link and run.
+
+  One repeat had a test of the original team's beside it, which the builder's
+  report does not mention. The other had arisen since two builders side by side
+  met the same defect and could not see each other's test. The agent that
+  merges the rungs saw that they were akin and kept both.
+
+  Two faults lay in the form. In six of the seven rungs the skeptic had to cut
+  the comments of tests down to one line, which is all that the worker skill
+  allows. And seven programs of one rung bore the notice "Copyright 2012,
+  Oracle", since the builder had taken a test of the team's as a pattern. Its
+  skeptic had not flagged that. The fault was an old one. On 21 September such
+  notices had been taken out of 55 files of the revival's, and the note on
+  that, `coordinator/oracle-headers.md`, has the command that finds new ones.
+  No stage of a batch ran it.
+done: >-
+  The curator had the notice taken out at once. A worker cut it from the seven,
+  and searched all 1,866 test files that the revival had added, and the 39
+  files that it had added to the library, the source code and the
+  specification. It found no more. It ran the seven again, since some expect a
+  message with a line number, and that changes when lines above it go.
+open: >-
+  The coordinator proposed that the merge of a batch refuses a new file with
+  such a notice, and got no answer. The two repeats were still there. The
+  coordinator had said that it would have the first removed, and would keep the
+  second until its defect is repaired. No test was run to see whether each
+  expected failure fails for the reason in its row.
+from:
+  wrong: 5d677f81-585f.4,5 0d572c84-c4ad.2,3 217b3a9e-85ef.2,3 d509a59f-8225
+  method: 0d572c84-c4ad.4 d509a59f-8225
+  found: 217b3a9e-85ef.1,4,5,6,7 5dac1eaf-b986.4
+  done: b3ef1d52-3aaf.4 5dac1eaf-b986.1,2 fb54a8fa-ad0d.1,2
+  open: 5dac1eaf-b986.5 217b3a9e-85ef.8,9,11
+commits: ec60964581 the notice taken out, b7a00e5698 the audit
+workers: ad6f06810130b71f9 the audit, a00081aa91ecaef7d the notice
+docs: >-
+  reviews/test-audit-batch-32-2026-11-16.md, coordinator/oracle-headers.md,
+  reviews/batch-32-review.md
+phases: 71, 72
+kind: a number that looks like padding, an audit of tests by reading
