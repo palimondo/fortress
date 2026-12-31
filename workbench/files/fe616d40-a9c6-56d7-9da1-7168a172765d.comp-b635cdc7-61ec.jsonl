@@ -395,3 +395,7 @@
 {"id": "4fb8c716-914c", "file": "explorations/coordinator/process-engineering/workbench/accounts/episodes/12-31-who-decides-what.yaml", "version": "366f31ef4487", "how": "read", "part": "part"}
 {"id": "4fb8c716-914c", "file": "/tmp/claude-0/s/942566632896/scratchpad/eplist.txt", "how": "read", "part": "last 2, filtered"}
 {"id": "5e7fc5d3-d7ae", "file": "explorations/coordinator/BOOT.md", "version": "19c5b77e3b8b", "how": "read", "part": "16-40, filtered"}
+{"id": "0e2468e2-2738", "file": "explorations/coordinator/process-engineering/workbench/accounts/episodes/12-23-launch-without-go.yaml", "version": "6d849536e5b2", "how": "read", "part": "part"}
+{"id": "0e2468e2-2738", "file": "explorations/coordinator/process-engineering/workbench/accounts/episodes/09-24-diagonal-third-way.yaml", "version": "e77c0a17b18c", "how": "read", "part": "part"}
+{"id": "0e2468e2-2738", "file": "explorations/coordinator/process-engineering/workbench/accounts/episodes/10-02-shared-base-build.yaml", "version": "a2adb4df882a", "how": "read", "part": "part"}
+{"id": "0e2468e2-2738", "file": "explorations/coordinator/process-engineering/workbench/accounts/episodes/08-21-wall-of-text.yaml", "version": "8b3fd5ba3b48", "how": "read", "part": "part"}
