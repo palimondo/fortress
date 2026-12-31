@@ -16,6 +16,7 @@ import com.sun.fortress.compiler.WellKnownNames
 import com.sun.fortress.nodes._
 import com.sun.fortress.nodes_util.{NodeFactory => NF}
 import com.sun.fortress.scala_src.nodes._
+import com.sun.fortress.scala_src.overloading.Signature
 import com.sun.fortress.scala_src.typechecker.Formula
 import com.sun.fortress.scala_src.typechecker.TraitTable
 import com.sun.fortress.scala_src.useful.Lists._
@@ -195,14 +196,11 @@ object KindEnv extends StaticEnvCompanion[StaticParam] {
                        where: Option[WhereClause]): Iterable[KindBinding] = where match {
     case Some(SWhereClause(_, _, constraints)) =>
       val scope = new NestedKindEnv(outer, declared)
-      val byName = constraints.collect { case SWhereExtends(_, name, supers) => (name, supers) }
-      val names = byName.map(_._1).foldLeft(List[Id]())((acc, n) =>
+      val names = constraints.collect { case SWhereExtends(_, name, _) => name }.foldLeft(List[Id]())((acc, n) =>
         if (acc.exists(_.getText == n.getText)) acc else acc :+ n)
       names.flatMap(n => scope.lookup(n) match {
         case Some(KindBinding(bn, sp, isWhere)) if sp.getKind.isInstanceOf[KindType] =>
-          val extra = byName.filter(_._1.getText == n.getText).flatMap(_._2)
-          val supers = toListFromImmutable(sp.getExtendsClause) ++ extra
-          List(KindBinding(bn, NF.makeStaticParam(sp, sp.getName.asInstanceOf[Id], toJavaList(supers)), isWhere))
+          List(KindBinding(bn, Signature.bounded(sp, constraints), isWhere))
         case _ => Nil
       })
     case _ => Nil
@@ -222,18 +220,7 @@ object KindEnv extends StaticEnvCompanion[StaticParam] {
       // Extract where clause bindings.
       case SWhereClause(info, bindings, _) => bindings.map {
         
-        // If a type binding, create a new TypeParam.
-        case b:WhereBinding if b.getKind.isInstanceOf[KindType] =>
-          val sp = NF.makeTypeParam(info.getSpan, b.getName, b.getSupers, none[Type], false)
-          KindBinding(b.getName, sp, true)
-
-        // A nat or int binding is a size, as a nat or int static parameter is.
-        case b:WhereBinding if b.getKind.isInstanceOf[KindNat] || b.getKind.isInstanceOf[KindInt] =>
-          val sp = NF.makeStaticParam(info.getSpan, null, b.getName,
-                                      java.util.Collections.emptyList[BaseType],
-                                      java.util.Collections.emptyList[BaseType],
-                                      none[Type], false, b.getKind)
-          KindBinding(b.getName, sp, true)
+        case b:WhereBinding if Signature.isRead(b) => KindBinding(b.getName, Signature.variable(b, info.getSpan), true)
 
         // Other kinds not supported yet.
         case _ => NI.nyi("non-type where clause bindings")

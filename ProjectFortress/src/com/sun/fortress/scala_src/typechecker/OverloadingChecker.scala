@@ -52,6 +52,7 @@ import com.sun.fortress.nodes_util.TypeInstances
 import com.sun.fortress.parser_util.IdentifierUtil
 import com.sun.fortress.repository.ProjectProperties
 import com.sun.fortress.scala_src.overloading.OverloadingOracle
+import com.sun.fortress.scala_src.overloading.Signature
 import com.sun.fortress.scala_src.typechecker.Formula._
 import com.sun.fortress.scala_src.typechecker.staticenv.KindEnv
 import com.sun.fortress.scala_src.types.TypeAnalyzer
@@ -324,26 +325,9 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
      * replacer puts in place of the declaring trait's parameters are not captured. */
     private def ownStaticParamsApart(f: JavaFunctional): (JavaList[StaticParam], Type => Type) = {
       val own = toListFromImmutable(boundedStaticParameters(f, false))
-      val env = typeAnalyzer.env
-      val taken = own.map(_.getName.getText).toSet
-      val clash = own.filter(p => env.contains(p.getName))
-      if (clash.isEmpty) return (toJavaList(own), (t: Type) => t)
-      val subst: List[(IdOrOp, IdOrOp)] = clash.map { p =>
-        val n = p.getName
-        val fresh = Iterator.from(1).map(i => NF.makeId(NU.getSpan(n), n.getText + "$" + i))
-                            .find(m => !env.contains(m) && !taken.contains(m.getText)).get
-        (n, fresh) }
-      def apart(t: Type): Type = alphaRename(subst, t).asInstanceOf[Type]
-      // every own parameter's bounds are renamed, so that a bound naming a renamed parameter names it still
-      val renamed = own.map(p => {
-        def bounds = toJavaList(toListFromImmutable(p.getExtendsClause).map(b => alphaRename(subst, b).asInstanceOf[BaseType]))
-        subst.find(_._1 == p.getName) match {
-          case Some((_, m)) => NF.makeStaticParam(p, m.asInstanceOf[Id], bounds)
-          case None => p.getName match {
-            case n: Id if !p.getExtendsClause.isEmpty => NF.makeStaticParam(p, n, bounds)
-            case _ => p }
-        } })
-      (toJavaList(renamed), apart)
+      val fresh = Signature.freshNames(own, typeAnalyzer.env.contains(_))
+      (toJavaList(Signature.renamed(own, fresh)),
+       if (fresh.isEmpty) (t: Type) => t else (t: Type) => alphaRename(fresh, t).asInstanceOf[Type])
     }
 
 
@@ -1600,28 +1584,11 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
 }
 
 object OverloadingChecker {
-  /* A functional's static parameters (getStaticParameters), each of its own bounded also by
-   * the bounds that a constraint of its where clause gives it, as by a bound in its header: a
-   * where condition on a function's or a method's own static parameters bounds them (P-151);
-   * a constraint on a trait's parameter, or on a where clause's own variable, is not read; the
-   * abstract-method check reads them so too (AbstractMethodChecker.domainApart). */
-  def boundedStaticParameters(f: JavaFunctional, lifted: Boolean): JavaList[StaticParam] = {
-    val all = getStaticParameters(f, lifted)
-    val where = f match {
-      case d: DeclaredFunction => toOption(d.ast.getHeader.getWhereClause)
-      case d: com.sun.fortress.compiler.index.DeclaredMethod => toOption(d.ast.getHeader.getWhereClause)
-      case d: JavaFunctionalMethod => toOption(d.ast.getHeader.getWhereClause)
-      case _ => None
+  /* A functional's static parameters (getStaticParameters), each of its own with all its bounds,
+   * those that its where clause gives it too (Signature). */
+  def boundedStaticParameters(f: JavaFunctional, lifted: Boolean): JavaList[StaticParam] =
+    Signature.of(f, STypesUtil.whereClauseRead(f)) match {
+      case Some(s) => toJavaList(if (lifted) s.ofTrait ++ s.own else s.own)
+      case None => getStaticParameters(f, lifted) // a parameter has no type: refused already
     }
-    val bounds = where.toList.flatMap(w => toListFromImmutable(w.getConstraints)).collect {
-      case SWhereExtends(_, n, supers) => (n.getText, supers) }
-    if (bounds.isEmpty) return all
-    val params = toListFromImmutable(all)
-    val ownFrom = params.size - toListFromImmutable(getStaticParameters(f, false)).size
-    toJavaList(params.zipWithIndex.map { case (sp, i) =>
-      val extra = if (i < ownFrom) Nil else bounds.collect { case (n, b) if n == sp.getName.getText => b }.flatten
-      if (extra.isEmpty) sp
-      else NF.makeStaticParam(sp, sp.getName.asInstanceOf[Id], toJavaList(toListFromImmutable(sp.getExtendsClause) ++ extra))
-    })
-  }
 }

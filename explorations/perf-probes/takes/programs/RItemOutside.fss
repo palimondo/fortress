@@ -1,0 +1,9 @@
+component RItemOutside
+export Executable
+trait AnyBox comprises { Box[\E\] } where [\E extends Object\]
+  getter item(): E
+end
+object Box[\E extends Object\](item: E) extends AnyBox end
+mk(): AnyBox = Box[\ZZ32\](3)
+run(): () = println(mk().item)
+end

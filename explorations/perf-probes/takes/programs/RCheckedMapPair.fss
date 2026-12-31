@@ -1,0 +1,6 @@
+component RCheckedMapPair
+import Map.{...}
+export Executable
+f(k: String, v: ZZ32): ZZ32 = do m = { k |-> v }; |m| end
+run(): () = println(f("a", 3))
+end
