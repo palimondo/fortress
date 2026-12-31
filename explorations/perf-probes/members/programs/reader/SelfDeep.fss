@@ -1,0 +1,32 @@
+component SelfDeep
+export Executable
+trait Fruit end
+trait Citrus extends Fruit end
+object Lemon extends Citrus end
+object Apple extends Fruit end
+(* the method of the name comes from above the closed trait, and the call has static arguments *)
+trait Top
+  getter kind(): Object = "Top kind"
+  eat(x: Citrus): String = "Top"
+  id[\U extends Citrus\](u: U): String = "Top id"
+end
+trait Q[\T extends Object\] extends Top comprises { P[\T\] }
+  askEat(): String = self.eat(Apple) self.eat(Lemon)
+  askId(): String = self.id[\Fruit\](Apple) self.id[\Lemon\](Lemon)
+  askKind(): String = self.kind
+end
+trait P[\T extends Object\] extends Q[\T\] comprises { R[\T\] }
+  override eat(x: Fruit): String = "P"
+end
+object R[\T extends Object\](v: T) extends P[\T\]
+  getter kind(): String = "R kind"
+  override id[\U extends Fruit\](u: U): String = "R id"
+end
+run(): () = do
+  r = R[\ZZ32\](1)
+  println(r.askEat())
+  println(r.askId())
+  println(r.askKind())
+  println("PASS")
+end
+end

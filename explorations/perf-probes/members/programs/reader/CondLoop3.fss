@@ -1,0 +1,16 @@
+component CondLoop3
+export Executable
+trait Shown
+  tell(): String = "tell"
+end
+trait Celled[\E\] extends { Shown where { E extends Shown } }
+  too(): String = "too"
+end
+object Str extends { Shown, Celled[\Str\] } end
+object Only extends { Celled[\Only\] } end
+run(): () = do
+  println(Str.too())
+  println(Only.too())
+  println("PASS")
+end
+end

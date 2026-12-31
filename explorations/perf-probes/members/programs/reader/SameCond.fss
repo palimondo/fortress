@@ -1,0 +1,59 @@
+component SameCond
+export Executable
+trait P0 end
+object O0 end
+trait A0
+  mm(x: O0): String = "A0"
+end
+trait P1 end
+object O1 end
+trait A1
+  mm(x: O1): String = "A1"
+end
+trait P2 end
+object O2 end
+trait A2
+  mm(x: O2): String = "A2"
+end
+trait P3 end
+object O3 end
+trait A3
+  mm(x: O3): String = "A3"
+end
+trait P4 end
+object O4 end
+trait A4
+  mm(x: O4): String = "A4"
+end
+trait P5 end
+object O5 end
+trait A5
+  mm(x: O5): String = "A5"
+end
+trait P6 end
+object O6 end
+trait A6
+  mm(x: O6): String = "A6"
+end
+trait P7 end
+object O7 end
+trait A7
+  mm(x: O7): String = "A7"
+end
+trait P8 end
+object O8 end
+trait A8
+  mm(x: O8): String = "A8"
+end
+trait P9 end
+object O9 end
+trait A9
+  mm(x: O9): String = "A9"
+end
+object All extends { P0, P1, P2, P3, P4, P5, P6, P7, P8, P9 } end
+object X[\T extends Object\](t: T) extends { A0 where { T extends P0 }, A1 where { T extends P1 }, A2 where { T extends P2 }, A3 where { T extends P3 }, A4 where { T extends P4 }, A5 where { T extends P5 }, A6 where { T extends P6 }, A7 where { T extends P7 }, A8 where { T extends P8 }, A9 where { T extends P9 } } end
+run(): () = do
+  println(X[\All\](All).mm(O3))
+  println("PASS")
+end
+end

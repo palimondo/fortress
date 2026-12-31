@@ -1,0 +1,31 @@
+component OneInst
+export Executable
+(* equal only at an instance; a trait's parameter named as the method's own *)
+trait Box[\T extends Object\]
+  put(x: T): String = "Box"
+  gen[\U extends Object\](x: T, y: U): String = "Box gen"
+end
+trait Sub[\U extends Object\] extends Box[\U\]
+  gen[\T extends Object\](x: U, y: T): String = "Sub gen"
+end
+object StrBox extends Box[\String\]
+  put(x: String): String = "StrBox"
+end
+object SubBox[\T extends Object\](v: T) extends Sub[\T\]
+  put(x: T): String = "SubBox"
+end
+object Wide extends Sub[\String\]
+  override put(x: Object): String = "Wide"
+  override gen[\V extends Object\](x: Object, y: V): String = "Wide gen"
+end
+ask[\T extends Object, B extends Box[\T\]\](b: B, t: T): String = b.put(t) b.gen(t, 3) b.gen[\Boolean\](t, true)
+run(): () = do
+  println(StrBox.put("a") StrBox.gen("a", 3))
+  println(SubBox[\ZZ32\](3).put(3) SubBox[\ZZ32\](3).gen(3, "a"))
+  println(Wide.put("a") Wide.put(3) Wide.gen("a", 3) Wide.gen(3, "a"))
+  println(ask[\String, StrBox\](StrBox, "a"))
+  println(ask[\String, Wide\](Wide, "a"))
+  println(ask[\ZZ32, SubBox[\ZZ32\]\](SubBox[\ZZ32\](3), 3))
+  println("PASS")
+end
+end

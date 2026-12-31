@@ -1,0 +1,10 @@
+component CondApi
+export CondApi
+trait Show
+  tell(): String = "tell"
+end
+trait Box[\T extends Object\] extends { Show where { T extends Show } }
+  mine(): String = tell()
+end
+object Str extends Show end
+end

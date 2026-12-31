@@ -1,0 +1,17 @@
+component WhereOverRet
+export Executable
+trait Fruit end
+trait Citrus extends Fruit end
+object Lemon extends Citrus end
+object Crate[\T extends Object\](v: T) where { T extends Citrus }
+  m(x: T): Object = "T"
+  m(x: Fruit): String = "fruit"
+end
+run(): () = do
+  c = Crate[\Lemon\](Lemon)
+  l: Fruit = Lemon
+  s: String = c.m(l)
+  println(s)
+  println("PASS")
+end
+end

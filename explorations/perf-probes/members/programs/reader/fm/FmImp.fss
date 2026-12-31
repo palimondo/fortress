@@ -1,0 +1,23 @@
+component FmImp
+import FmApi.{...}
+export Executable
+object Mine extends Wider end
+object MineOf[\S extends Object\] extends WiderOf[\S\] end
+f[\W extends Wider\](w: W): String = do
+  a: String = adds(w, 3, 4)
+  k: String = kinds(w, Lemon)
+  g: String = gens(w, Lemon, "a")
+  a k g
+end
+h[\S extends Object, W extends WiderOf[\S\]\](w: W, s: S): String = addsTo(w, s, 4)
+run(): () = do
+  println(f(Mine) f(Obj))
+  println(h[\ZZ32, MineOf[\ZZ32\]\](MineOf[\ZZ32\], 3) h[\String, ObjOf[\String\]\](ObjOf[\String\], "a"))
+  s: String = adds(Mine, 3, 4)
+  t: String = adds(Obj, 3, 4)
+  u: String = gens(Mine, Lemon, 3)
+  v: String = addsTo(MineOf[\String\], "a", 4)
+  println(s t u v)
+  println("PASS")
+end
+end

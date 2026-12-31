@@ -1,0 +1,23 @@
+component CondBody
+export Executable
+trait Show
+  tell(): String = "tell"
+end
+object Str extends Show end
+object Plain end
+trait Box[\T extends Object\] extends { Show where { T extends Show } }
+  mine(): String = tell()
+end
+object Bx[\T extends Object\](v: T) extends Box[\T\]
+  his(): String = tell()
+end
+object By[\T extends Object\](v: T) extends { Show where { T extends Show } }
+  his(): String = tell()
+end
+run(): () = do
+  println(Bx[\Str\](Str).mine())
+  println(Bx[\Str\](Str).his())
+  println(By[\Str\](Str).his())
+  println("PASS")
+end
+end

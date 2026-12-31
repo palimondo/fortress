@@ -1,0 +1,16 @@
+component CondBodySelf
+export Executable
+trait Show
+  tell(): String = "tell"
+end
+object Str extends Show end
+trait Box[\T extends Object\] extends { Show where { T extends Show } }
+end
+object Bx[\T extends Object\](v: T) extends Box[\T\]
+  his(): String = self.tell()
+end
+run(): () = do
+  println(Bx[\Str\](Str).his())
+  println("PASS")
+end
+end

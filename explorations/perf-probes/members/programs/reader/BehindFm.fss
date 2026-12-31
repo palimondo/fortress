@@ -1,0 +1,18 @@
+component BehindFm
+export Executable
+trait Fruit end
+trait Citrus extends Fruit end
+object Lemon extends Citrus end
+trait A  eats(self, x: Citrus): String end
+trait B extends A  eats(self, x: Citrus): String = "B" end
+trait B2 extends B  override eats(self, x: Object): String = "B2" end
+trait C extends A end
+trait O extends { B2, C } end
+object P extends { O }
+  eats(self, x: Citrus): String = "P"
+end
+run(): () = do
+  println(eats(P, Lemon))
+  println("PASS")
+end
+end

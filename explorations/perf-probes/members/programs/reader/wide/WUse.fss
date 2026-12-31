@@ -1,0 +1,22 @@
+component WUse
+import WApi.{...}
+import WBelow.{ Quil, Ob, ObOf }
+export Executable
+object Mine extends Quil end
+f[\Q extends Quil\](q: Q): () = do
+  println(inks(q, Tile))
+  println(num(q, 3))
+  println(gen(q, Tile, "a"))
+end
+g[\S extends Shape\](s: S): Object = ofs(ObOf[\S\], s)
+run(): () = do
+  println(inks(Ob, Tile))
+  println(num(Ob, 3))
+  println(gen(Ob, Tile, 3))
+  f[\Ob\](Ob)
+  f[\Mine\](Mine)
+  println(g[\Square\](Tile))
+  println(ofs(ObOf[\Square\], Tile))
+  println("PASS")
+end
+end

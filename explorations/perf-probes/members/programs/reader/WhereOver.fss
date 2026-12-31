@@ -1,0 +1,26 @@
+component WhereOver
+export Executable
+trait Fruit end
+trait Citrus extends Fruit end
+object Lemon extends Citrus end
+object Orange extends Citrus end
+object Apple extends Fruit end
+trait Holder[\T\]  what(): String = "holder" end
+object Crate[\T extends Object\](v: T) where { T extends Citrus }
+  m(x: T): String = "T"
+  m(x: Fruit): String = "fruit"
+  ask(x: T): String = m(x)
+  askSelf(x: T): String = self.m(x)
+end
+run(): () = do
+  c = Crate[\Lemon\](Lemon)
+  println(c.m(Lemon))
+  println(c.m(Orange))
+  println(c.m(Apple))
+  println(c.ask(Lemon))
+  println(c.askSelf(Lemon))
+  l: Fruit = Lemon
+  println(c.m(l))
+  println("PASS")
+end
+end

@@ -1,0 +1,26 @@
+component CondKept
+export Executable
+trait Show
+  show(): String = "show"
+  disp(self): String = "disp"
+end
+object Str extends Show end
+object Plain end
+trait Base
+  disp(self): String = "base"
+end
+trait Box[\T extends Object\] extends { Base, Show where { T extends Show } }
+  disp(self): String = "box"
+end
+object Bx[\T extends Object\](v: T) extends Box[\T\] end
+g[\T extends Show\](b: Bx[\T\]): String = b.show()
+f[\T extends Object\](b: Bx[\T\]): String = disp(b)
+f2[\T extends Show\](b: Bx[\T\]): String = disp(b)
+run(): () = do
+  println(g(Bx[\Str\](Str)))
+  println(f(Bx[\Str\](Str)))
+  println(f2(Bx[\Str\](Str)))
+  println(f(Bx[\Plain\](Plain)))
+  println("PASS")
+end
+end

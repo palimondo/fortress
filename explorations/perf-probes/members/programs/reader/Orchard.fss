@@ -1,0 +1,25 @@
+component Orchard
+export Orchard
+trait Fruit end
+trait Citrus extends Fruit end
+object Lemon extends Citrus end
+object Apple extends Fruit end
+trait Basket
+  put(x: Citrus): String = "Basket"
+  puts(self, x: Citrus): String = "Basket s"
+end
+trait Big extends Basket
+  override put(x: Fruit): String = "Big"
+  override puts(self, x: Fruit): String = "Big s"
+end
+trait Quiet extends Basket
+  put(x: Citrus): String = "Quiet hidden"
+  puts(self, x: Citrus): String = "Quiet hidden s"
+end
+trait Gen[\T extends Object\] extends Big
+  put(x: Fruit): String = "Gen"
+  only(x: T): String = "only"
+end
+object Crate extends Big end
+fill(b: Basket): String = b.put(Lemon) puts(b, Lemon)
+end

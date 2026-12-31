@@ -1,0 +1,27 @@
+component Asif
+export Executable
+trait Fruit end
+trait Citrus extends Fruit end
+object Lemon extends Citrus end
+trait A
+  m(x: Citrus): String = "A"
+  fm(self, x: Citrus): String = "fA"
+end
+trait B extends A
+  override m(x: Fruit): String = "B"
+  override fm(self, x: Fruit): String = "fB"
+end
+object O extends B
+  override m(x: Object): String = "O"
+  override fm(self, x: Object): String = "fO"
+  up(): String = (self asif A).m(Lemon) (self asif B).m(Lemon)
+end
+run(): () = do
+  println((O asif A).m(Lemon))
+  println((O asif B).m(Lemon))
+  println(O.up())
+  println(fm(O asif A, Lemon asif Citrus))
+  println(fm(O asif B, Lemon asif Fruit))
+  println("PASS")
+end
+end

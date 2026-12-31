@@ -1,0 +1,44 @@
+component Opers
+export Executable
+trait V excludes { String }
+  opr -(self): String = "V neg"
+  opr -(self, other: V): String = "V minus"
+  opr [i: ZZ32]: String = "V sub"
+  opr |self| : String = "V bars"
+  opr OPLUS(self, other: V): String = "V oplus"
+  opr OPLUS(self, other: String): String = "V oplus string"
+end
+trait V2 extends V
+  override opr OPLUS(self, other: Object): String = "V2 oplus"
+  override opr [i: Object]: String = "V2 sub"
+end
+object W extends V2
+  opr -(self): String = "W neg"
+end
+object X extends { V, V2 }
+  opr -(self, other: V): String = "X minus"
+  opr |self| : String = "X bars"
+  override opr [i: Object]: String = "X sub"
+  override opr OPLUS(self, other: Object): String = "X oplus"
+end
+sub[\T extends V\](v: T): String = v[3]
+sub2[\T extends V2\](v: T): String = v["k"]
+run(): () = do
+  println(-W)
+  println(W - W)
+  println(W[1])
+  println(W["a"])
+  println(|W|)
+  println(W OPLUS W)
+  println(W OPLUS "a")
+  println(-X)
+  println(X - W)
+  println(X[1])
+  println(|X|)
+  println(X OPLUS X)
+  println(sub(W) sub(X) sub2(W) sub2(X))
+  v: V = X
+  println(v OPLUS "a")
+  println("PASS")
+end
+end

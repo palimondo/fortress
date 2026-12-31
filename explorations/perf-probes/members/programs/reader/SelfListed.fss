@@ -1,0 +1,26 @@
+component SelfListed
+export Executable
+
+trait Fruit end
+trait Citrus extends Fruit end
+object Lemon extends Citrus end
+object Apple extends Fruit end
+
+(* the listed type gives a narrower result, and takes more *)
+trait Q comprises { R }
+  val(): Object = "q"
+  eat(x: Citrus): String = "Q citrus"
+  askVal(): Object = self.val()
+  askEat(): String = self.eat(Apple)
+end
+object R extends Q
+  val(): String = "r"
+  eat(x: Fruit): String = "R fruit"
+end
+
+run(): () = do
+  println(R.askEat())
+  println(R.askVal())
+  println("PASS")
+end
+end

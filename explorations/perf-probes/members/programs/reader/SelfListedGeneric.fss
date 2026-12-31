@@ -1,0 +1,36 @@
+component SelfListedGeneric
+export Executable
+
+trait Fruit end
+trait Citrus extends Fruit end
+object Lemon extends Citrus end
+object Apple extends Fruit end
+
+trait Q[\T extends Object\] comprises { R[\T\], S[\T\] }
+  eat(x: Citrus): String = "Q citrus"
+  askEat(): String = self.eat(Apple)
+  askD(): Object = self.d
+end
+trait Mid[\T extends Object\]
+  getter d(): T
+  eat(x: Fruit): String = "Mid fruit"
+end
+object R[\T extends Object\](d: T) extends { Q[\T\], Mid[\T\] }
+  override eat(x: Object): String = "R object"
+end
+object S[\T extends Object\](d: T) extends { Q[\T\], Mid[\T\] }
+  eat(x: Citrus): String = "S citrus"
+end
+
+run(): () = do
+  r = R[\String\]("one")
+  s = S[\String\]("two")
+  println(r.askEat())
+  println(s.askEat())
+  println(r.askD())
+  println(s.askD())
+  println(s.eat(Lemon))
+  println(r.eat(Lemon))
+  println("PASS")
+end
+end

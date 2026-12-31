@@ -1,0 +1,28 @@
+component CondInfer
+export Executable
+trait Show
+  getter mark(): String = "!"
+  tell(): String = "tell"
+  shows(self): String = "shows"
+end
+object Str extends Show end
+object By[\T extends Object\](v: T) extends { Show where { T extends Show } }
+  bare() = tell()
+  dotted() = self.tell()
+  func() = shows(self)
+  got() = self.mark
+end
+trait Tr[\T extends Object\] extends { Show where { T extends Show } }
+  tbare() = tell()
+  tdotted() = self.tell()
+  tfunc() = shows(self)
+  tgot() = self.mark
+end
+object Tro extends Tr[\Str\] end
+run(): () = do
+  b = By[\Str\](Str)
+  println(b.bare() b.dotted() b.func() b.got())
+  println(Tro.tbare() Tro.tdotted() Tro.tfunc() Tro.tgot())
+  println("PASS")
+end
+end

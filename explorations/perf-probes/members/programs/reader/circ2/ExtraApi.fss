@@ -1,0 +1,7 @@
+component ExtraApi
+import PotApi.{...}
+export ExtraApi
+trait Extra extends Pot
+  puts(self, x: Fruit): String = "Extra"
+end
+end
