@@ -1,0 +1,127 @@
+episode: >-
+  Committing a worker's evidence: a copied scratch folder brought 85 MB of
+  interpreter caches into main, since copy, summary, commit and push were one
+  command; how the history was rewritten
+when: 2026-09-19
+matter: >-
+  C4, the microGPT program in Fortress, ran only when Fortress's caches were
+  already filled. A worker found out why in a scratch folder outside the
+  repository: C4's own `MAX` is an illegal overloading, and a filled cache
+  hides that. The coordinator committed its evidence, and 85 MB of caches
+  reached main with it. What had let them in, how do they leave a history that
+  is already pushed, and how does evidence enter the repository from then on?
+course: >-
+  The caches lay among the evidence from the start. The worker's brief named
+  one output folder and asked that every run use a private cache in it,
+  `<out>/caches`, a fresh one for each experiment. The worker gave them
+  numbers, such as `caches1`. For its smallest example, in the subfolder `p4`,
+  it copied a filled cache four times, as `cA` to `cD`, and deleted a different
+  part of each. At the end the folder held more than 200 MB, nearly all of it
+  caches.
+
+  The curator had just asked whether to compact the coordinator's session, and
+  the coordinator wanted to commit first. It copied the whole folder and left
+  out what was named `caches`. That try failed, since `rsync` is not installed
+  in the container. Its output showed the folders with numbers in their names.
+  So the second try, with `tar`, left out `caches*`. The listing of the folder
+  had been cut after 30 lines, before `p4`, and `cA` to `cD` came along.
+
+  The second try was one command. It copied, printed the size, edited the
+  records, staged the folder, printed the end of `git diff --cached --stat`,
+  committed, and pushed to main and to the container branch. All its output
+  came back together: 85 MB, 127 files, 206,239 lines, pushed. So the size
+  could first be read when the push was done.
+
+  The coordinator saw the size at once and found the four folders. It tried to
+  amend the commit and to push both branches by force. Claude Code's permission
+  check refused the command as destructive, and with it the amending. The
+  coordinator then deleted the folders in a second, ordinary commit. Some 22 MB
+  stayed in the history. It told the curator so, held the refusal to be right,
+  and offered two ways: leave it, or rewrite the commits.
+
+  The curator asked how this had happened, and whether the caches were not in
+  `.gitignore`. They were not, for this place: `.gitignore` names the paths of
+  the project's own caches below `default_repository/caches/`, and a cache in
+  any other folder is a file like others. The coordinator named two errors of
+  its own: it had copied a folder where it needed certain files, and it had
+  committed although the summary said 127 files. But it could not have read
+  that summary in time, since the commit was in the same command. It wrote a
+  rule into the protocol and pushed it as a third commit.
+
+  The curator ordered the two commits rewritten and pushed by force, since the
+  caches were not to stay in the repository. With this order the push went
+  through. The rewriting took a minute and left the unfinished edits of another
+  worker in the same folder as they were.
+method: >-
+  Taking files out of the last pushed commits, while somebody else has
+  unfinished edits in the same folder. The curator's order comes first, since
+  this replaces what is already public:
+
+  1. Check that main still stands at the tip that is to be replaced, and note
+  this tip.
+
+  2. Make each commit anew with `git commit-tree`, from a file tree that
+  already exists. The commit with the evidence got the tree of the commit that
+  had deleted the caches, the old message, and the last good commit as its
+  parent. The commit with the rule got its own old tree, on top of the new
+  first one. The commit that only deleted falls away.
+
+  3. Move main there with `git reset --soft`. This touches no file on disk.
+
+  4. Look for large files in the commits that main now reaches, and compare
+  `git status` with the state before.
+
+  5. Push each branch that had the old commits, here main and the container
+  branch, with `--force-with-lease=BRANCH:OLD_TIP`. The push fails if somebody
+  has pushed in between.
+outcome: >-
+  Main holds the evidence without the caches, 59 files with 679 lines in place
+  of 127 files with 206,239, and none of these caches can be reached from it.
+
+  The rule in the protocol: a worker's evidence enters by an explicit list of
+  files, never by copying a folder, and a staged change of more than a few
+  hundred lines is looked at with `git diff --cached --stat` before it is
+  committed. The script of the climb batches got it the same evening, for the
+  agent that gathers the work of a batch into one commit.
+
+  The coordinator used the rule twice within the hour. The first time it staged
+  seven files by name, read the summary, and committed with a command of its
+  own. The second time it followed the rule in part. A review had left a folder
+  of 540 MB. A short script copied 95 files from a written list, 57 KB in all,
+  printed the number and the size, and searched the copy for cache files. But
+  the command that committed staged the new folder as a whole, and again held
+  the summary, the commit and the push together. What kept caches out this time
+  was the list and the look at the copy, not the summary.
+open: >-
+  The rule does not say that the summary and the commit must be two commands.
+  Nor did anybody speak of the brief, which had put the caches into the folder
+  of the evidence.
+
+  The coordinator said that GitHub drops the files that no branch reaches any
+  more on a schedule of its own. Nobody checked whether it did.
+from:
+  matter: 5e110840-2224.7,8 0c9dda4f-e353.1 5942b71f-944a.2
+  course: >-
+    2798a895-d1f3.1 fcd30d43-89b4.1 0c9dda4f-e353.1 3ca1dd1b-cb0e
+    ab10d11d-cd88.1 5942b71f-944a.1,2,3,6 83aff0f5-401c.2,3 f62a5bb0-2994.1,2,3
+    a129250f-3c2c.1 c632aafb-5610.1 2fce1bf3-f88f.1
+  method: c632aafb-5610.1 9a284d84-5aa1 2fce1bf3-f88f.1
+  outcome: >-
+    2fce1bf3-f88f.1 a129250f-3c2c.1 f62a5bb0-2994.3 0fc13409-b629.5
+    42452398-678a 006b0bd0-2597.1 801c732c-40af f0ff2fdb-c0f6
+  open: 2fce1bf3-f88f.1
+commits: >-
+  f4dc020099 the evidence and the ledger rows without the caches, 85a1454d29
+  the rule in the protocol, a0fcf0a966 the rule in the script of the climb
+  batches, 3cda0c60f1 and 88cf9833af the two commits made after it, the second
+  only partly by it
+workers: >-
+  ae128157dd84e195c the investigation of C4, with the brief that placed the
+  caches
+docs: >-
+  run-c4/cold-cache/CAPTURES.md, run-c4/cold-cache/ROWS.md,
+  reviews/c4-flatarrays-review.md
+phases: 19
+kind: >-
+  workers and briefs, the record, claim without a look, check that misses the
+  fault

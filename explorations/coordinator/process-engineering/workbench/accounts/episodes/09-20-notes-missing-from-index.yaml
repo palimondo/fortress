@@ -1,109 +1,125 @@
 episode: >-
-  INDEX.md, the list of the notes on file, lacked 42 of 118 notes, so a review
-  was briefed without a plan that existed; since then check-index.sh finds the
-  gaps, and INDEX is read whole at each boot
-when: 2026-09-20 to 2026-09-30
+  INDEX.md, the list of the notes, lacked 42 of 118, and a script now finds the
+  gaps; the plan that was overlooked on the 21st stood by its path in the
+  coordinator's own boot note, unopened
+when: 2026-09-20 to 2026-09-21
 matter: >-
-  INDEX.md, in `explorations/coordinator/`, has a line for each note under
-  `explorations/`: its path, and in a sentence what it is and what it found.
-  The coordinator reads INDEX at the boot, the reading that it does after each
-  compaction, and briefs workers from it, so that nobody works out again what
-  is on file. That fails if a note has no line, or if nobody looks into INDEX.
-wrong: >-
-  On 20 September a worker was sent to review the design of the arrays, and its
-  brief did not name the plan for checking sizes in types
-  (`nat-checking-plan.md`), on which a part of that design rests. The curator
-  had seen the file in its folder by chance, and asked. On the 21st the
-  coordinator told the curator that nobody had yet looked into the type checker
-  to see how large the work on sizes is. The same plan, written because the
-  curator had asked, says how large it is: some 24 functions in five files.
+  How do the coordinator and its workers find what an earlier worker has
+  already found out? INDEX.md in `explorations/coordinator/` has a line for
+  each note under `explorations/`: its path and a sentence on what it is. The
+  rule was to search it before calling anything absent. The lines were written
+  by hand.
 
-  On 24 September the coordinator had left INDEX out at the boot to save
-  tokens, and offered to make this the rule: INDEX is searched when needed, and
-  not read.
-why: >-
-  The lines were written by hand, and nothing checked them. On 20 September 42
-  of 118 notes had none, and a day later it was 48, among them every design
-  document of the last three days. Whole folders were missing, not only single
-  notes.
+  On 20 September a worker was reviewing the design of the arrays. The curator,
+  looking into the folder of the reviews, saw a plan there for teaching the
+  type checker the sizes in types (`nat-checking-plan.md`, 677 lines, of 16
+  September) and hoped that the reviewer had it. The brief had not named it,
+  and INDEX had no line for it. The curator asked for a remedy for the general
+  fault, that the project does not know what it already knows.
+course: >-
+  The coordinator sent the plan to the reviewer and proposed two remedies: a
+  script that compares INDEX with the folder, and a sentence in every brief for
+  a plan or a review, to search INDEX and the reviews for earlier work first.
+  In fact the reviewer had already found the plan, since the design under
+  review cites it four times.
 
-  There was a rule to search INDEX before something is called absent. The
-  coordinator had not followed it on the 21st. It would not have helped either,
-  since the plan had no line. The coordinator found a further cause in itself:
-  it had booted from summaries, and had opened none of the design documents on
-  which it asked the curator to decide.
-done: >-
-  1. A script, `explorations/coordinator/check-index.sh`, compares INDEX with
-  the folder. Its hard part was to say what a note is: every `.md` under
-  `explorations/`, except in the folders of the runs, which have a README of
-  their own, and in folders of evidence. The two lists of such folders stand at
-  the top of the script. It names the notes without a line, the lines whose
-  file is gone, and the paths in the text of a line that lead nowhere. On the
-  first two it fails.
+  The curator suspected that the same kind of thing was stored in several ways
+  under `explorations/`, and ordered the preparation of one clean-up, with
+  nothing moved yet. A worker delivered an inventory and the script in ten
+  minutes. 42 of 118 notes had no line. Eight jobs were done in two or three
+  places at once: plans, for one, had three homes. The proposal was nine rules
+  and ten moves, which would break 139 mentions of paths.
 
-  2. A worker wrote the 48 missing lines in five minutes. It was told to read
-  only the head of each note, up to 15 lines, and to write one sentence that
-  does not retell the note. This could work because each note begins with a
-  comment that says what it is.
+  The coordinator told the curator that the inventory had landed, but not the
+  number, and put the index near the end of the order of work, as housekeeping.
+  Six more notes landed that day without a line. The difference lay in the
+  briefs: where a brief told the worker to add a line for its note, the line
+  was there, and the briefs of these six had not said it.
 
-  3. The coordinator ran the script whenever it filed a note, and from 24
-  September also at the boot.
+  Late in the evening the session was compacted. An hour and a quarter after
+  its boot the coordinator told the curator that nobody had yet looked into the
+  type checker to see how large the work on sizes is, and asked for a go for
+  four workers, one of them for this. The curator remembered documents with
+  `nat-` in their names, refused the go, and was losing trust in the
+  coordinator's judgement. The coordinator then read the plan. It gave the
+  size: some 24 functions in five Scala files, 200 to 300 lines. What was
+  missing was a trial, not a study.
 
-  4. INDEX stays in the boot and is read whole. The curator decided this on 24
-  September: the coordinator should know at all times what is on file, and not
-  only when somebody asks.
-not_taken: >-
-  To take INDEX out of the boot, as the coordinator advised on 30 September,
-  since INDEX had grown from 30 to 122 KB and cost 45K tokens each time. It
-  would have been read before a worker is briefed and before something is
-  called absent. The curator wanted it in the context from the boot on.
+  The curator asked whether the map, the survey of the source tree, was out of
+  date, since the coordinator did not use it. The knowledge had to be brought
+  into an order in which it is at hand for decisions, and more workers were
+  welcome if they did not repeat what was on record. The coordinator found the
+  map sound, and 48 notes missing from INDEX by now. A worker wrote the 48
+  lines in five minutes.
+cause: >-
+  The coordinator gave the gaps in INDEX as the cause: it had not searched
+  there, and a search would not have found the plan. It did not say that its
+  boot had left INDEX out, though the order of the boot names it.
 
-  To shorten INDEX from 42K to 10K tokens, which the coordinator proposed on 29
-  September. The curator asked what was wrong with it. Nothing was: the
-  proposal came from the size alone, and the sentences that it would have cut
-  are what tells a reader where to look.
-worked: >-
-  The script, yes, as long as it was run. That it runs at the boot was agreed
-  on 24 September, but it was written only into a boot note, the coordinator's
-  own note of what is in flight, and not into the README that gives the order
-  of the boot. At the next ten boots it was run. In the night of 27 September
-  the boot note was cleaned up, and the old note with the agreement went to a
-  part that is not read at a boot. At the ten boots from then to the 29th the
-  script was run once. When the curator asked about it on the 29th, 14 notes
-  had no line. The check now stands in the README as a step of the boot. The
-  next boot ran it and found nothing missing.
+  The plan had also been in its hands by other ways. Before the compaction it
+  had pointed the curator to the plan by its path. At the boot it read its own
+  note of held matters, which names the path as the example of this very fault,
+  and the lines of PLAN.md that name it for the step on sizes. And 46 minutes
+  before the false sentence it had passed on, from a worker who had read the
+  plan, that the change goes through five Scala files. Nobody remarked on this
+  in these days. The coordinator said only that it had booted from summaries
+  and never opened the design documents.
 
-  When the coordinator read INDEX whole on 24 September, it found four notes
-  that it had not had in mind. One of them, an inventory of the folders, seemed
-  to bear on a clean-up that the coordinator had just proposed. When it had
-  read the note, it did not.
+  So a complete INDEX helps where nobody has a pointer. Here it would have
+  helped to open the document that its own note names, or to search the file
+  names for `nat`, before saying that nobody had looked.
+method: >-
+  1. The script, `explorations/coordinator/check-index.sh`, takes as a note
+  every `.md` under `explorations/` except in the folders of the runs, which
+  have a README of their own, in folders of evidence, and in any folder whose
+  name ends in `-probes` or `-pairs`. The lists of the first two kinds stand at
+  its top. It fails if a note has no line or if the file of a line is gone.
+
+  2. For the missing lines the worker read only the head of each note, up to 15
+  lines, and wrote one sentence that says what the note is and does not retell
+  it. This went fast because the notes begin with a comment that says what they
+  are.
+outcome: >-
+  By the script's count INDEX was complete on the 21st. The coordinator ran the
+  script that day when it recorded reports, and it found one more note whose
+  brief had not asked for a line. The sentence to search INDEX stood in four
+  briefs of the two days and was missing from others, among them the judgement
+  on which library to keep.
+
+  A count of zero does not mean that every report has a line. The trace of the
+  checker's errors, on which the curator decided a question the same day, lies
+  in `perf-probes/`, which the script leaves out, and had none.
 open: >-
-  Whether the workers search INDEX. The coordinator had meant to tell each
-  worker who plans or reviews to search it first. By a count of 27 September,
-  none of the workers of climb batch 4 had opened it.
+  The coordinator had said that the script must pass before any brief goes out.
+  By the end of the 21st neither this nor the sentence for the briefs stood in
+  a rule, only in the note of held matters.
 
-  An order for the folders. The worker that wrote the script had also proposed
-  ten moves, which break 139 citations. The proposal waited for the curator to
-  read it.
+  The clean-up of the folders waited for the curator to read the inventory. A
+  session to bring the knowledge into order was to follow the post-mortem of 19
+  September.
 from:
-  matter: 52938544-ceaa.1 e9160067-3474.9 9d813fe8-8b97.11
-  wrong: >-
-    d03fa6ff-5750.2 f037003a-dee9.1,3 fed1cf37-f8a8.1 47ef656f-d5f0.1,2,3
-    e69aa7fe-ebf9.11 83593f08-6a5c.5
-  why: 52938544-ceaa.1 9d813fe8-8b97.10,11 47ef656f-d5f0.5 fc505129-0d91.3
-  done: >-
-    80df247a-81c1.4 9d813fe8-8b97.12,13 8fd686b2-2933.1 434d9474-c017.3,7
-    bc8fa1ec-f822.2,7,11
-  not_taken: >-
-    0eda9ce1-8134.3,4 b88eb4b5-6647.1,4 91f936b9-bb16.4 0999afdc-f9e6.4,9
-    e9160067-3474.7,8,10
-  worked: 434d9474-c017.2,3,4 7e03a02a-1d6e.1,2,3,4 b90e2fca-b5ae.2
-  open: 52938544-ceaa.3 0626b6e2-839b.2 80df247a-81c1.3,6 b90e2fca-b5ae.3
+  matter: d03fa6ff-5750.2 867914f5-fb2a.1,2 52938544-ceaa.1
+  course: >-
+    f037003a-dee9.1,2 52938544-ceaa.2,3 0a8e286f-8cdb.1,2,4,7
+    80df247a-81c1.3,4,5 7d1517c4-c49a.11,12 36c9422f-e9d4.15 20aae468-daf1.2,11
+    fed1cf37-f8a8.1,2,4,6 47ef656f-d5f0.1,2,3 e69aa7fe-ebf9.4,5,7,10
+    9d813fe8-8b97.9,10,11,12 8fd686b2-2933.1
+  cause: >-
+    9d813fe8-8b97.10,11 0c6d4e08-44ef.1 17d5f2ab-6fec.1 84d62563-991a.4,5
+    47ef656f-d5f0.5
+  method: 80df247a-81c1.4 9d813fe8-8b97.12
+  outcome: 8fd686b2-2933.1 3a40535d-6ac9.1 02514bbc-02cc.1
+  open: 9d813fe8-8b97.13,14 80df247a-81c1.6 f9bb04da-961b.6
 commits: >-
-  29a8278774 the script and the inventory, 2c837b175b the 48 lines, 3eacc03150
-  the note with the agreement moved away, 9acc5ce338 the check in the order of
-  the boot
-workers: aae8f5c23d40eea1b the script, ae3dc06f62cceee2f the 48 lines
-docs: coordinator/explorations-inventory.md, coordinator/check-index.sh
-phases: 19, 24, 34
-kind: the record, on file and not used
+  29a8278774 the script and the inventory, 050ae4f4c0 the note of held matters
+  that names the plan, 2c837b175b the 48 lines, 3e2006681b the note that the
+  script found on the 21st
+workers: >-
+  ad528d4eff2734c99 the reviewer of the array design, aae8f5c23d40eea1b the
+  inventory and the script, ae3dc06f62cceee2f the 48 lines
+docs: >-
+  coordinator/explorations-inventory.md, coordinator/check-index.sh,
+  reviews/nat-checking-plan.md
+phases: 19, 20, 21
+kind: >-
+  the record, workers and briefs, on file and not used, claim without a look

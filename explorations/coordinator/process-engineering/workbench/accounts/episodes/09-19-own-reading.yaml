@@ -1,106 +1,147 @@
 episode: >-
-  The coordinator's context filled by its own reading and writing, 260K tokens
-  in the 22 minutes before climb batch 1; since then exploring the repository
-  goes to a worker, and a boot lists no folder
-when: 2026-09-19 to 2026-09-20
+  Compaction of the coordinator: safe between turns while a batch runs; the
+  boot after it got a fixed list, FACTS was pruned twice, and the curator's
+  objections were lost since no file held them
+when: 2026-09-19 to 2026-09-21
 matter: >-
-  The curator held that a model works worse as its context fills, and wanted
-  the coordinator's kept in the low hundreds of thousands of tokens. After each
-  compaction, when a summary has replaced the long conversation, the
-  coordinator reads the project's record again before it goes on. This is the
-  boot. So what does the coordinator read itself, what does a worker read for
-  it, and how does it see at a boot whether a worker still runs?
-wrong: >-
-  On the morning of 19 September the coordinator prepared climb batch 1 and
-  answered a long message of the curator's, all in one turn. Its context, which
-  the compaction of 06:38 UTC had brought down to 74K tokens, grew by 260K to
-  334K. Some 154K of the growth came in through its 55 calls: the plan, the
-  survey of the changes that the batch could take up, the script of the batch
-  in pieces, passages of the gap ledger, FACTS in parts, and INDEX. Most of the
-  rest was what the coordinator wrote: the record of the batch, the new script
-  and the answer. For the answer it had also searched the code, the
-  specification and the papers for where the transactional memory and the
-  number types come from.
+  A compaction replaces the coordinator's long context by a summary, and the
+  curator orders it by hand. In the boot after it the coordinator reads the
+  project's record again. The curator held that a model's judgement gets worse
+  long before its window is full.
 
-  In the afternoon of the same day, at the boot after the compaction of 17:06
-  UTC, it listed two folders to see whether two workers had finished: the one
-  in which Claude Code keeps the output of running workers, and the scratch
-  folder of one of the two. This put some 150 file names into its context.
-why: >-
-  For the morning there was a rule. The protocol, the coordinator's rules of
-  work, said since August that bulk reading and big searches go to workers, and
-  named compacting in the place of delegating as a fault. It did not say what
-  counts as a big search. For the boot there was a rule only since that
-  morning. It said that the coordinator leaves reports, transcripts, ledger
-  rows and source to a worker, and did not mention folders.
+  On the morning of 19 September the coordinator prepared a batch and answered
+  many questions, all by its own reading. In one turn of 22 minutes its context
+  went from 74K to 335K tokens. So it had to be settled what it reads itself,
+  when it may be compacted, what it reads afterwards, and what must be on file
+  before.
+course: >-
+  The curator asked that searches of the repository go to a worker, which gives
+  back a summary. The coordinator ran on Fable, whose weekly limit is short,
+  and its tokens were meant for high-level work. The protocol had said since
+  August that big searches are delegated. Now it names them: where a mechanism
+  lives, where code came from, what a set of files holds.
 
-  The curator suspected that the listings had spoiled the coordinator's answers
-  of the next hour, and the coordinator denied it. A worker counted the boot
-  call by call the next day. The listings were some 6.5K tokens, four percent
-  of the context at that moment. The whole boot had added 72K, 33K of it FACTS.
+  Climb batch 1 was running when the curator wanted to compact. The coordinator
+  advised against it, since it did not know what a compaction does to a run in
+  the background. The curator remembered one during the climb of 17 September,
+  and proposed that a worker look for it. The brief named the day, the run, the
+  branch with the old transcripts, and the marks by which a compaction is found
+  in files too large to read: `isCompactSummary`, `compact_boundary` and
+  `/compact`. Five minutes later it was clear that the run had lived through
+  two compactions, both between turns.
+
+  Before compacting, the curator asked for a boot that loads only what is
+  relevant, and neither old failures nor what workers should read. The
+  coordinator wrote a fixed list into the README of its folder, and moved its
+  next timed check, so that no turn could start during the compaction. The
+  batch ran on and landed.
+
+  Then FACTS, the file of what is established about the tree, was pruned. The
+  curator had asked whether facts about a state that is gone should go on
+  confusing the coordinator and the workers. This waited for the landing, since
+  the batch wrote into FACTS. A worker moved 19 entries, word for word, into
+  `FACTS-history.md`, which no boot reads: states before a repair, measurements
+  that a later one replaced, the course of finished rungs. In doubt an entry
+  stayed. FACTS went from 102 to 71 KB.
+
+  At the boot of 17:06 the coordinator listed the folder in which Claude Code
+  keeps the output of workers, to see whether two of them were done. The
+  curator later blamed these 127 entries for unreadable answers, and wanted the
+  design of the arrays written by a worker with a clean context. A measurement
+  the next day showed that the listing was 6,500 tokens. The whole boot had
+  added 72K, and FACTS was 33K of these.
+
+  On 20 September the curator asked whether to compact before batch 2 or during
+  it. The coordinator advised to launch first, since compacting first would
+  only cost a second boot. It wrote the run's ID into the handover, the note on
+  where the work stands, and ended its turn. This batch lived through the
+  compaction too.
+
+  By that evening the context stood at 432K. The curator did not trust it with
+  the next large decision, which of two libraries to keep, and asked for all
+  open matters to be written down, with a message for the boot. The coordinator
+  wrote `held-list.md`: the next step, and each open decision with its
+  evidence, alternatives and default. A worker pruned FACTS again, this time
+  for size, since it had grown back to 108 KB in a day and a half. The brief
+  set 100 lines as the goal, and kept whatever an open decision rests on. 53 KB
+  were left. The curator pointed out that the note was now out of date, and it
+  was corrected.
+
+  Soon after the boot this preparation showed a hole. The curator asked what
+  their own concerns about a new stage of the gate had been. The coordinator
+  answered out of the summary, and the curator was confused. No file held these
+  concerns: the held list had the arguments for the stage, but not what the
+  curator had said against it. A worker found the statements in the transcript
+  within five minutes, and they went into POSITIONS, the file of the curator's
+  decisions and views.
 method: >-
-  1. Exploring the repository goes to a worker that returns a summary. The
-  rule, written at 07:17 UTC on 19 September, names the kinds of question and
-  no size: where a mechanism lives, where code came from, what a set of files
-  holds. The coordinator keeps for itself the journal of the running batch, the
-  branches of its rungs, the files of the record and the answer to the curator.
+  What these days came to, as steps:
 
-  2. By the rule written at 09:44 the same day, the boot reads a fixed list and
-  nothing else: the protocol, FACTS whole, POSITIONS, INDEX, and the first
-  section of the handover, a note that says where the work stands. If a batch
-  runs, its record comes next, and then the run's `journal.jsonl` and the time
-  of the last entry in the transcript of each agent, before the coordinator
-  says anything about the run.
+  1. Before the compaction, write down the ID of each run, the output path of
+  each worker, and each open decision with what the curator has said on it,
+  objections too. Correct this after the last change. Move a timed check out of
+  the way, and end the turn.
 
-  3. Whether a worker still runs, the coordinator takes from the notice that
-  Claude Code puts at the top of the turn, and from `test -f` on the one output
-  path that the worker was given. It never lists a folder for this.
+  2. The curator compacts and sends a line: boot by the README, what is
+  running, what not to read again.
 
-  4. Each command at a boot limits its output (`head`, `wc -l`, `--stat`). A
-  command that could print more than a screen goes to a worker.
+  3. The boot reads the protocol, FACTS, POSITIONS, INDEX and the first section
+  of the handover. If a batch runs, it reads the batch's record, the end of the
+  run's `journal.jsonl` and the time of the last entry in each agent's
+  transcript. All else goes to a worker. The tools cut off a long file, so
+  FACTS is read in pieces to its end.
 
-  5. Before a compaction the coordinator gives the curator a line to send as
-  the first message after it: to boot by the coordinator's README, which gives
-  the order of the boot, then what is running, and what not to read again. The
-  curator sent such a line at both boots of 19 September. The one of the
-  afternoon forbade to read again what the two workers had been given, and said
-  nothing of folders.
-worked: >-
-  For the boot, yes: the next one, on 20 September, listed no folder. It read
-  the end of the run's journal and the times of the six newest transcripts. But
-  the curator's first message had also warned of large listings, so it can't be
-  said whether the rule or the warning did it.
+  4. Whether a worker still runs is seen from Claude Code's notice and by `test
+  -f` on its output path. No folder is listed.
 
-  For the reading, in part. The next compaction, at 09:47 on 19 September,
-  brought the context down to 74K tokens again, and now rule 1 was in force. By
-  the one after it, at 17:06, the coordinator had launched eleven workers by
-  hand, and its own calls had brought in 104K tokens, more than half of them at
-  the boot. Its context stood at 416K all the same, by the talk, by the reports
-  of the workers and by what it wrote itself. One worker alone had sent 16
-  interim notices, and each cost the coordinator a turn. The search for where
-  the transactional memory and the number types come from, after which the
-  curator had asked for rule 1, had been a small part of the morning: 6 of the
-  55 calls, with 22K of their 378K characters.
+  5. What the curator thinks is told from a file or the transcript, and not
+  from the summary.
+outcome: >-
+  The last boot left the context at 124K tokens, against 136K to 140K after the
+  three before it. Some 54K of that are the system prompt and the tools.
+
+  Delegating did not keep the context small. Between two compactions on the
+  19th the coordinator started eleven workers, and its own calls brought in
+  104K tokens, but the context reached 416K. The rest was the talk, the
+  workers' reports and its own writing. The curator asked for short answers,
+  and for briefs that point to a document and do not retell it. The next day
+  the context still reached 454K.
 open: >-
-  What holds down the larger part of the growth. The rules of these two days
-  say nothing of the length of a worker's report, of interim notices or of the
-  coordinator's own writing. Whether the listings had spoiled any answer was
-  not judged either.
+  How to hold down that larger part. The coordinator proposed that a worker sum
+  up long reports.
+
+  Whether the listing had spoiled any answer.
 from:
-  matter: be40d9ec-41a1.1 39adc1a3-5802.2 c3eb2c8b-4c19.2
-  wrong: 7352f70c-5e7e.3 39adc1a3-5802.1,2 36abc42f-f9cb.2
-  why: 78a34778-6120.7,8 bdae94ab-f609.4 92e1e4d1-6085.1,2 7352f70c-5e7e.4
+  matter: f6432d59-ab0c.24 be40d9ec-41a1.1 c3eb2c8b-4c19.2 7352f70c-5e7e.3
+  course: >-
+    39adc1a3-5802.1,2 bc371fb7-b0d2.1,2,3 97206c31-9eb8.1 b20a4e2a-5707.1,2
+    be40d9ec-41a1.1 f285af47-0905.1,2,3 49736f0c-3d9f.1,2 5e00ff73-1a6e.1,2
+    7d274d97-5f26.2,3,4 9f3f9f0f-df24.1,2,3,4 073624e4-c3be.1,2 df223602-b4d8.1
+    cf8610ca-10df.2,4,5,6,7 7880d618-b90e.1 6e3e8cd6-ed2f.1 fb8e1e6f-470f.7,9
+    12f97f8d-6ee9.1,2 282b1272-05a6.1,4,7 36abc42f-f9cb.2,3 bdae94ab-f609.1,4
+    7352f70c-5e7e.4 700bed63-a99d.1 c7b79077-d736.1,2,3 dc83dfd1-f5cd.1,2,4
+    2774c60b-8730.2 f0f84d59-4bba.1 92f492b1-3103.1,2 17d5f2ab-6fec.1,2
+    da62083f-4076.1,2 c0db3334-7eff.1,3 ec63aa4c-4daf.1,2 551a26bf-880e.1
+    b7287502-928b.1,2 83f3a074-d886.1,2 173ac179-f9c3.7 40ab641b-84b6.2
+    039c3761-98c3.1 cbe8cdf4-8cac.1,2
   method: >-
-    39adc1a3-5802.1,2 bc371fb7-b0d2.2,3 7d274d97-5f26.3,4 9f3f9f0f-df24.3,4
-    3170872c-7a52.1,2,4 282b1272-05a6.1,2,4 8a980272-b864.1
-  worked: f0f84d59-4bba.1 2774c60b-8730.2 7352f70c-5e7e.3
-  open: 7352f70c-5e7e.5
+    9f3f9f0f-df24.2,3,4 c7b79077-d736.1,2,3 8a980272-b864.1 17d5f2ab-6fec.1,2
+    551a26bf-880e.1,2 039c3761-98c3.1
+  outcome: 3ffa2fb4-3208.1 7352f70c-5e7e.3 701065ba-0458.5,9,10
+  open: 3ffa2fb4-3208.2 7352f70c-5e7e.5
 commits: >-
-  8a00ca6e64 exploration to workers, 9d053586b7 what a boot reads, 3e8061c04e
-  no listings
-workers: a77a4638b6b0dac50 the counts of each boot and of the context
+  8a00ca6e64 searches go to a worker, 02d0833662 compaction during a run,
+  9d053586b7 what the boot reads, ea1b769928 and 93eda3889f the two prunings of
+  FACTS, 3e8061c04e no listings, e8059a7654 the run's ID in the handover,
+  050ae4f4c0 the held list with the boot note, 6e05427291 the note corrected,
+  2821d720b4 the curator's statements recovered
+workers: >-
+  ace70f7a9b4f0097c the search for a compaction during a run, a64cc91b1675bec45
+  the first pruning, a7cf542dd3ba6505c the second, a77a4638b6b0dac50 the
+  measured boots, a0a5a478930badf48 the search for the curator's statements
 docs: >-
   coordinator/postmortem-2026-09-19/evidence/boots.md,
-  coordinator/postmortem-2026-09-19/evidence/compactions.md
-phases: 19
-kind: boot and context, rule known and not followed
+  coordinator/postmortem-2026-09-19/evidence/compactions.md,
+  coordinator/remote-container.md
+phases: 18, 19
+kind: boot and context, the record, new way of working, claim without a look

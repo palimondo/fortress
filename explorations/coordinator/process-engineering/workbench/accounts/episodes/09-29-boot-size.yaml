@@ -1,0 +1,154 @@
+episode: >-
+  FACTS and the size of the boot: two consolidations helped little; a count by
+  commit showed that the batches' workers wrote the growth, and short entries
+  cut the boot from 285K to 250K tokens
+when: 2026-09-29 to 2026-10-02
+matter: >-
+  The boot is what the coordinator reads after each compaction: its rules of
+  work, FACTS (what is established about Fortress and its tree), POSITIONS (the
+  curator's decisions) and INDEX (a line for each note on file). The curator
+  was ready to pay much for it, so that the coordinator has the whole picture
+  and need not search in the dark. But on the evening of 29 September the
+  context stood at 323K tokens right after a boot, and the curator asked why.
+  The largest part was FACTS, with 333 KB and some 130K tokens.
+course: >-
+  The coordinator proposed to cut to a size that same night: FACTS to 40K
+  tokens, and INDEX from 42K to 10K. The curator asked first whether FACTS and
+  POSITIONS had been consolidated by the rules on file at all. They had not.
+  The passes over FACTS before a batch had worked new findings in and taken
+  hardly anything out. The curator wanted both consolidated, by the process on
+  file and by what is relevant and true, not by a number. INDEX was to keep the
+  sentences that tell a reader where to look. The coordinator withdrew both
+  sizes.
+
+  The script that checks such a pass lay only in the session's scratch folder.
+  It came into the repository as `coordinator/tools/check-verbatim.py`, and
+  demanded that each old entry stood word for word in the new file or in its
+  history file. INDEX had a check too, `coordinator/check-index.sh`, meant for
+  every boot. But the README's order of the boot did not name it, so it had not
+  been run, and 14 notes had no line. That night it came into the README.
+
+  Two Opus workers made the first pass. The brief for FACTS said: "When unsure
+  whether a detail is still relevant, keep it." 17 of 160 entries changed, and
+  FACTS went from 333 to 326 KB, POSITIONS from 106 to 98. A Fable worker read
+  the changed entries beside their old text and found six small gaps, such as a
+  paid debt that still stood as open. They were mended.
+
+  From the sizes the curator saw that nearly nothing had been removed, and gave
+  the test that had been lacking. The history files are like the debug build of
+  a program, with all origins, dates and corrections. FACTS and POSITIONS are
+  the optimized build: only what is true now. The Fable worker got this message
+  word for word and rewrote both files. POSITIONS went from 99 to 63 KB, but
+  FACTS only from 328 to 284. The brief wanted every current fact kept in full,
+  and nearly all were current. So the question was no longer what is old, but
+  which detail belongs in FACTS and which in the report that it came from. The
+  coordinator said so, but nothing followed yet. Batch 7b, which landed
+  meanwhile, brought FACTS back to 308 KB.
+
+  After the next boot the curator saw no decrease, and had a Sonnet worker look
+  into it. The transcript gives the size of the prompt at each call, and so the
+  cost of each file that was read. Like for like the boot had gone from 310K to
+  284K tokens. FACTS took 120K of it, INDEX 45K and POSITIONS 21K. The
+  coordinator found this good enough. The curator did not, and asked for the
+  size at every commit, to see whether the growth came from the batches or from
+  the talks between them.
+
+  On 2 October the worker had this for 212 commits of FACTS, sorted by who had
+  made them. Since 15 September batches had added 244 KB, other workers 98, and
+  the coordinator 44. Each landed batch brought about 14 KB. The workers of its
+  rungs wrote their whole finding into FACTS, and once more into their report.
+  The README had asked for it: a fact is written "at the length it takes".
+
+  The coordinator offered three ways: new entries of rungs are held to a few
+  lines; this, and the old ones are shortened too; or all stays. It recommended
+  the first. The curator chose the second, to be done before batch 8 started.
+  One Opus worker shortened 65 entries, and FACTS went from 311 to 219 KB. The
+  curator then had the coordinator compacted, to measure the boot: about 250K
+  tokens.
+method: >-
+  How the entries were shortened on 2 October:
+
+  1. Only entries that come from the report of a rung or a batch are touched,
+  since the detail stands there already.
+
+  2. What stays: the title, what is true now, the file and line where one would
+  change it, the tests that hold it, the open rows of the gap ledger, and the
+  report it comes from.
+
+  3. What goes: how it was measured, the numbers of the run, what the reviewers
+  had tried, and all else that the report holds.
+
+  4. What somebody who changes the tree needs, and no cited report holds,
+  stays.
+
+  5. The size is set for an entry and not for the file. The brief said a few
+  hundred bytes, and it came to about 1 KB each, less than half of before.
+
+  6. The old text goes word for word into `FACTS-history.md`. Then two checks
+  run: `check-verbatim.py`, and whether the briefings of the coming batch still
+  find every entry that they cite.
+outcome: >-
+  FACTS cost 88K tokens at the boot in place of 120K. The first pass had taken
+  2 percent off the file, the rewrite 13, and the short entries 30. No pass was
+  tested for whether work done with the shorter file is as good.
+
+  The new length went as a rule into the README, the protocol, POSITIONS and
+  the batch script. At its first use, in batch 8 that evening, it was only half
+  kept. The four rungs brought 7 KB together, half of what was usual. But each
+  entry had 1.1 to 1.7 KB, and the stage that merges the rungs did not shorten
+  them, though its brief said so.
+
+  A passed `check-verbatim.py` showed that no text was lost. Whether the file
+  still held what is needed, only somebody who read old beside new could tell.
+  And that the first pass had achieved little, only the sizes showed.
+not_taken: >-
+  INDEX out of the boot, to be searched or read when needed. The curator
+  brought it up and the coordinator recommended it. Then the curator decided
+  that it would not help, and that all three files stay.
+
+  A second agent that holds the record and answers questions, the curator's
+  idea. The coordinator argued that it answers only what somebody thinks of
+  asking, while earlier mistakes had come from questions that nobody knew to
+  ask.
+open: >-
+  Some 13 titles in FACTS that no longer held, or named a date or a batch.
+  Briefings find an entry by its title, so no worker changed one. The
+  coordinator had asked the curator for a rule.
+
+  INDEX, with 45K tokens. The coordinator offered to shorten its lines, and the
+  curator did not answer.
+from:
+  matter: 82e915af-ba38.1 91f936b9-bb16.1 71e1948e-7063.6,7 b2588646-72aa.3
+  course: >-
+    91f936b9-bb16.2,3,4 7c3b6c11-a95c.1,2 552efed8-7925.1,2
+    71621760-4ce5.1,3,7,8,9 45abbf89-326d.1,2,3 0999afdc-f9e6.4,5,9
+    e9160067-3474.4,5,7,8 e56cdcd5-a24b.1,2 7e03a02a-1d6e.1,2,3,4
+    3548537f-c263.1,4 04bb438f-1516.1 2ce384e0-0165.1 4f9bf410-2f0c.2
+    92a34f6c-9895.1 ed364142-01a2.1,2 71e1948e-7063.1,5,9,10,12
+    e84cb7b4-8665.1,2 6022233b-f92d.4,5,9 ee9701c9-cfef.1,3 e7e9979e-32a3.1,3,4
+    0917d606-bad7.2,3,5,6 b2588646-72aa.3 0eda9ce1-8134.2 b88eb4b5-6647.2,3
+    083ff15d-78fe.1,3,5,6,7 f21f9ac0-a4b9.1,2 acd0f5d6-228a.1,2 3d75655e-a58d.1
+    887a3ea4-fbe8.2
+  method: acd0f5d6-228a.1,2 083ff15d-78fe.6
+  outcome: >-
+    083ff15d-78fe.5 887a3ea4-fbe8.2 ed364142-01a2.1 6022233b-f92d.5
+    2ce384e0-0165.1
+  not_taken: >-
+    b2588646-72aa.4,7 0eda9ce1-8134.4 b88eb4b5-6647.1,4 f302b58e-8f82.3,4
+  open: >-
+    3548537f-c263.5 6022233b-f92d.3 2ce384e0-0165.2 ee9701c9-cfef.11
+    887a3ea4-fbe8.4
+commits: >-
+  9355a1d79a check-verbatim.py, 9acc5ce338 check-index.sh in the order of the
+  boot, 18f5482346 and 4bdcb9d204 the first pass, a38c1e746d the six gaps,
+  bc8902f474 and 77f194180b the rewrite, 7626dd56c7 its rules, d11dfaf43b the
+  merge, d820087bae the boot measured, 6a9661477e the rule on length,
+  d4ddb06c4e the 65 entries, 549526d503 the boot measured again, f3032eed83
+  9d2e4c8563 70d5486f99 0ae526b31a the four rungs of batch 8
+workers: >-
+  a0925d5d7932e6f85 FACTS in the first pass, a45e114f8b1b8e954 POSITIONS,
+  ac140f68118358f88 the review and the rewrite, a1e26eae7a1e4cb22 the boot
+  measured and the growth by commit, a7e710d0fa314ac70 the 65 entries
+docs: coordinator/postmortem-2026-09-29/evidence/consolidation-review.md
+phases: 34
+kind: boot and context, the record, store that only fills

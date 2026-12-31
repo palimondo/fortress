@@ -1,0 +1,176 @@
+{
+ "pieces": {
+  "09-19-boot-size": {
+   "a": "19 and 20 September: the outdated entries of FACTS go to a history file, before the next batch and before a compaction",
+   "b": "24 September: FACTS is condensed and its sections put in a new order",
+   "c": "27 September: a boot of 245K tokens, and the refused proposal of a size of 25K",
+   "d": "29 September to 2 October: three passes over FACTS, where its growth comes from, and the limit on new entries"
+  },
+  "09-19-evidence-into-the-repository": {
+   "a": "19 September: 85 MB of interpreter caches committed with a worker's evidence, and taken out of the history",
+   "b": "20 September: the index of the transcript with the copied messages, the report on a side branch, and what is committed when"
+  },
+  "09-20-notes-missing-from-index": {
+   "a": "20 and 21 September: a plan on file that nobody found, the script check-index.sh and the 48 missing lines",
+   "b": "24 September: INDEX left out at the boot, and the decision that it is read whole",
+   "c": "29 and 30 September: the script not run at the boots, and the proposals to shorten INDEX or take it out of the boot"
+  },
+  "09-27-rules-lost-in-rewrites": {
+   "a": "27 September: the rules lost from POSITIONS and from the protocol, and the audit that brought them back",
+   "b": "29 and 30 September: the known way to consolidate FACTS and POSITIONS, the script check-verbatim.py, and the review by Fable"
+  }
+ },
+ "groups": [
+  {
+   "name": "09-19-caches-in-a-commit",
+   "topic": "the commit of 19 September with the evidence of the worker that had investigated the cold cache of the microGPT program C4",
+   "from": "2026-09-19",
+   "to": "2026-09-19",
+   "phases": [
+    19
+   ],
+   "files": [
+    "09-19-evidence-into-the-repository/a"
+   ],
+   "why": "This was over within ten minutes on 19 September; the talk of the next morning about the files of the post-mortem began from another question and did not come back to it."
+  },
+  {
+   "name": "09-19-model-names",
+   "topic": "what the repository takes in from the coordinator's process records: the names of models in them, and the files of the post-mortem of 19 September",
+   "from": "2026-09-19",
+   "to": "2026-09-20",
+   "phases": [
+    19,
+    20
+   ],
+   "files": [
+    "09-19-model-names",
+    "09-19-evidence-into-the-repository/b"
+   ],
+   "why": "On the morning of 20 September the coordinator asked in one message about the copied messages and about the model names in the same set of files, and the curator answered both together and recalled the talk about model names of the evening before."
+  },
+  {
+   "name": "09-19-own-reading",
+   "topic": "the context of the coordinator on 19 and 20 September: what it reads itself, when it is compacted, and what it reads at the boot after that",
+   "from": "2026-09-19",
+   "to": "2026-09-20",
+   "phases": [
+    18,
+    19
+   ],
+   "files": [
+    "09-19-own-reading",
+    "09-19-compaction-during-batch",
+    "09-19-boot-size/a"
+   ],
+   "why": "In one hour of the morning of 19 September the question whether to compact during a batch led to the pruning of FACTS and to the rules for the next boot, and the boots of the following day, with a second pruning before the last compaction, came out of these."
+  },
+  {
+   "name": "09-20-notes-missing-from-index",
+   "topic": "how the coordinator finds what is already on file: INDEX.md, the list of the notes, and the order of the folder explorations/",
+   "from": "2026-09-20",
+   "to": "2026-09-21",
+   "phases": [
+    19,
+    20,
+    21
+   ],
+   "files": [
+    "09-20-notes-missing-from-index/a"
+   ],
+   "why": "The search for a plan that nobody had found ended on 21 September with a complete INDEX; whether INDEX is read at the boot came up later, in two other talks, and is told there."
+  },
+  {
+   "name": "09-20-workers-on-fable",
+   "topic": "which model the workers run on that the coordinator launches by hand, and which work goes to Fable",
+   "from": "2026-09-20",
+   "to": "2026-09-20",
+   "phases": [
+    19,
+    20
+   ],
+   "files": [
+    "09-20-workers-on-fable"
+   ]
+  },
+  {
+   "name": "09-24-claude-md-timeless",
+   "topic": "the files that are read at the start of a session, gone through one after the other on 24 September: CLAUDE.md, FACTS, the handover, the boot notes, the protocol and INDEX",
+   "from": "2026-09-24",
+   "to": "2026-09-24",
+   "phases": [
+    24
+   ],
+   "files": [
+    "09-24-claude-md-timeless",
+    "09-19-boot-size/b",
+    "09-20-notes-missing-from-index/b"
+   ],
+   "why": "It was one hour's talk: from CLAUDE.md the curator went on to FACTS and then to the other files read at the boot, and the coordinator's answer to that brought up that it had not read INDEX."
+  },
+  {
+   "name": "09-27-keeping-the-record",
+   "topic": "how the coordinator keeps the record after its change from Fable to Opus, and the work on the protocol and on POSITIONS in the night of 27 September",
+   "from": "2026-09-25",
+   "to": "2026-09-27",
+   "phases": [
+    26
+   ],
+   "files": [
+    "09-27-remarks-into-the-record",
+    "09-27-rules-lost-in-rewrites/a",
+    "09-19-boot-size/c"
+   ],
+   "why": "The rules were lost in the very rewrite and clean-up that the curator's criticism of the record had set going, and this was found out and repaired in the same night and morning; the size of the boot was a question in the middle of it."
+  },
+  {
+   "name": "09-26-boot-skipped",
+   "topic": "what the coordinator does first after a compaction, on 26 and 27 September",
+   "from": "2026-09-26",
+   "to": "2026-09-27",
+   "phases": [
+    22,
+    28
+   ],
+   "files": [
+    "09-26-boot-skipped"
+   ]
+  },
+  {
+   "name": "09-29-boot-size",
+   "topic": "the size of the boot and the consolidation of FACTS, POSITIONS and INDEX, from 29 September to 2 October",
+   "from": "2026-09-29",
+   "to": "2026-10-02",
+   "phases": [
+    34
+   ],
+   "files": [
+    "09-19-boot-size/d",
+    "09-27-rules-lost-in-rewrites/b",
+    "09-20-notes-missing-from-index/c"
+   ],
+   "why": "The curator's question why the context stood at 323K tokens after a boot led from one pass over FACTS to the next, to the script that checks such a pass and to the question about INDEX, and after a pause for the usage limit to the last pass on 2 October."
+  },
+  {
+   "name": "10-24-boot-skipped-again",
+   "topic": "the boot after the compaction of 24 October, and the hooks that have to do with it",
+   "from": "2026-10-24",
+   "to": "2026-10-25",
+   "phases": [
+    60
+   ],
+   "files": [
+    "10-24-boot-skipped-again"
+   ],
+   "why": "The same thing had happened in September, but four weeks lie between, and this talk began anew from a compaction of its own."
+  }
+ ],
+ "beside": [
+  "09-19-batch-killed-by-an-interrupt seems to belong beside the group 09-19-own-reading: the batch that died in the morning of 19 September was the reason why the coordinator advised against a compaction (09-19-compaction-during-batch).",
+  "09-19-decisions-without-a-yes tells of the post-mortem of 19 September, whose files are what the group 09-19-model-names is about, and whose first two workers are those of 09-20-workers-on-fable.",
+  "09-20-wall-of-text-spiral seems to touch 09-20-workers-on-fable: the curator's criticism of the first wording of the rule about models was the start of that spiral.",
+  "09-20-anyintegral-closure seems to touch the group 09-20-notes-missing-from-index: the message of the curator's of 21 September that led to the 48 missing lines was about that closure.",
+  "09-27-run-resumed-not-relaunched tells of the same hour of 27 September as the second half of 09-26-boot-skipped: the run that was started anew without a boot.",
+  "09-27-mission-briefings seems to touch the group 09-27-keeping-the-record: the search for why workers no longer opened the maps brought to light that the new protocol lacked a rule (09-27-rules-lost-in-rewrites)."
+ ]
+}

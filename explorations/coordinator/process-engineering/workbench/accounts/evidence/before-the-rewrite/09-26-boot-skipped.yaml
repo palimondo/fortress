@@ -1,0 +1,85 @@
+episode: >-
+  The boot after a compaction skipped twice in two days, both times when no
+  "boot up" of the curator's had come with it; since then a SessionStart hook
+  orders the boot
+when: 2026-09-26 to 2026-09-27
+matter: >-
+  After a compaction the coordinator has only a summary of the long
+  conversation. Before it does anything else, it is to read the project's
+  record again: its rules of work, FACTS, POSITIONS and the note on what is in
+  flight. This is the boot. Until then the curator had written "Boot up" at
+  nearly every compaction, though the rule itself stood in the coordinator's
+  README and in CLAUDE.md.
+wrong: >-
+  On 26 September the curator compacted at 07:52 UTC and sent no message with
+  it. The coordinator took up the report of a worker that had finished. It
+  checked the report, corrected it, filed it, and sent new material to a Fable
+  worker that was running. It then asked the curator to decide a question.
+  Meanwhile, at 07:55, the curator had sent a message that told it to boot if
+  it had not yet done so. The message waited until the turn was over. Then the
+  coordinator read it and booted. The boot showed two things. By a rule of the
+  curator's, a Fable worker gets no further work without a yes. And a decision
+  of 23 September had already settled the question.
+
+  On 27 September the context was full, and Claude Code compacted it by itself
+  at 12:11 UTC. The climb batch that had been running was dead. The coordinator
+  started it anew from the beginning, without a boot, although the results of
+  the agents that had finished were saved and could have been used. The curator
+  noticed both within some minutes.
+why: >-
+  Both times the text that Claude Code puts at the head of the new context said
+  to go on with the last task, and the coordinator put that above the rule. The
+  rule itself stood in a file that is read at the boot. CLAUDE.md, which is
+  loaded without a boot, only said that the coordinator's files are read after
+  every compaction.
+
+  For the batch the boot alone would not have been enough, since FACTS itself
+  said, wrongly, that a stopped run is started anew and never resumed.
+
+  Nobody had expected the compaction of the 27th. Two minutes before it, the
+  platform had restarted the process of the session. The context stood at 421K
+  tokens before the restart and at 802K after it. By the token counts in the
+  transcript, the new process had built the conversation up as if the curator's
+  compaction of 08:40 had never taken place.
+done: >-
+  After the first time the coordinator only named the fault, and advised the
+  curator to write "boot up" after a compaction.
+
+  The second time it stopped the run that it had started anew, and resumed the
+  old one from the saved results. For this the Workflow tool gets the same
+  script text and the argument `resumeFromRunId`. FACTS was corrected the same
+  day: a run is resumed if the session still exists, and started anew only if
+  none of its agents had finished.
+
+  Then it proposed a hook, and the curator said yes. A `SessionStart` hook with
+  the matcher `compact` puts a text into the context after each compaction,
+  whoever set it off. The text says: before anything else, boot, and it names
+  the files in their order; only then go on with what the summary describes,
+  and say that the boot was done. So the order no longer stands in a file that
+  has to be opened first. The hook is in the settings of the container and in
+  the repository's `.claude/settings.json`, so that a new container has it too.
+worked: >-
+  Not seen in these days. At the one compaction that followed on 27 September
+  the curator wrote "Boot up" again.
+open: >-
+  After a restart of the session's process, the context may be much fuller than
+  before. The coordinator noted that `/context` shows it, and not what to do
+  then.
+from:
+  matter: 6be42ee4-4bbe.1 fb0c704d-5228.3,8
+  wrong: >-
+    fb0c704d-5228.2,3,4,5 31a7044a-c249.1,2 6128b85d-3530.1,2 b76bfde7-d85b.3
+    ce9db3a6-be39.1,2,3,4
+  why: fb0c704d-5228.3 c34d18fc-050e.1 9217e3f9-8dd2.1 8c546e20-42ce.2
+  done: >-
+    fb0c704d-5228.8 ce9db3a6-be39.1,5 9217e3f9-8dd2.4 c34d18fc-050e.5
+    6be42ee4-4bbe.1 ae2d6423-8451.1,2
+  worked: 53e3853b-8bb9.1
+  open: 8c546e20-42ce.3
+commits: >-
+  ce846a5cb8 the entry on resuming in FACTS, 3ae7c4d840 the hook in the
+  repository
+workers: a88f6e85f4400325a the count of the context
+docs: reviews/coordinator-context-2026-09-27.md
+phases: 22, 28
+kind: boot and context, rule known and not followed

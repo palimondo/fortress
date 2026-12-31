@@ -1,84 +1,142 @@
 episode: >-
-  Model names and identifiers in committed files: a clean-up that nobody had
-  asked for would have struck from the process records which model made which
-  run; it was withdrawn, and the same question came back
+  Model names and transcript copies in committed files: a clean-up of names
+  nobody had ordered was dropped, came back in the post-mortem's index against
+  the curator's objection, and the index lost its verbatim copies
 when: 2026-09-19 to 2026-09-20
 matter: >-
-  Claude Code instructs the model not to write a model's identifier, such as
-  the full name of the version, into anything that it pushes. The process
-  records of microGPT tell how several agents each wrote the program, and they
-  name the model of each on purpose. Does the instruction reach records that
-  are there already, and how does a new report name a model?
-wrong: >-
-  A worker that listed the open decisions before climb batch 2 searched the
-  tree for model identifiers and found them in seven committed files, six of
-  them process records. It proposed one commit that replaces them. The
-  coordinator put this to the curator as a question. Twenty minutes later, when
-  the curator could make nothing of the list of questions, it declared the
-  clean-up its own business, to be done without an answer. Then the curator
-  noticed it and objected.
+  What of the process records goes into the public repository, and in what
+  form? One question was the names of models. Claude Code instructs the model
+  not to write a model identifier, the name by which the API calls a version,
+  into anything that it pushes. But the process records of microGPT say on
+  purpose which model ran which experiment. The other question was the index of
+  the coordinator's transcript, made for the post-mortem of 19 September, which
+  held part of the transcript word for word.
+course: >-
+  The protocol, the coordinator's rules of work, forbade "model identifiers in
+  any committed artifact". The line lacked the mark (P) that the curator's
+  rules carry there. Two handover notes made an exception for the process
+  records, which the curator had yet to confirm. Nobody brought it up in these
+  days.
 
-  The next morning a worker had made a table of all agents of the day before,
-  with the identifier of each one's model. The coordinator announced that it
-  would put short names in their place. The curator recognized the matter of
-  the evening before, which had seemed settled.
-why: >-
-  The protocol, the coordinator's rules of work, had a line that model
-  identifiers are never committed. It did not say where it came from. In the
-  protocol a rule that comes from the curator is marked with a (P), and this
-  one had no mark. The worker, and then the coordinator, took it by its letter
-  as an order to clean what stands. Only when the curator objected did the
-  coordinator look the line up in the history of the file (`git log -S` with
-  its words). It had come in on 23 August, in a commit on another subject. It
-  passed on Claude Code's instruction, which is about what the model writes
-  itself. It was not the curator's word.
+  At midday on 19 September a worker came upon an identifier in FACTS, the list
+  of what is established, and pointed to the protocol. The coordinator struck
+  it out there, and offered the same clean-up for two older files. The curator
+  did not answer the offer. In the afternoon the coordinator had a worker list
+  the decisions that were open before climb batch 2, the clean-up among them,
+  and passed the list on. The curator could make nothing of it. So the
+  coordinator cut it down to three questions and declared the rest its own
+  business, the clean-up included. In about five hours an offer without an
+  answer had become a task.
 
-  The ruling of the evening was not on record. It was what the coordinator had
-  concluded after the curator's objection: the line is about what the model
-  writes itself, and the records stay as they are. The coordinator had tried to
-  put this into the protocol. The automatic permission check refused a script
-  that would have changed the line, since it saw a session that rewrites its
-  own rules. A second try, with the Edit tool, changed the line, and then the
-  check refused the commit. So the coordinator put the old wording back and
-  told the curator so.
-done: >-
-  The coordinator dropped the clean-up. What stands in a record stays, since it
-  says which model made which run, and the project keeps such attributions. The
-  rule is about what Claude writes itself: there a model has its short name
-  without the version, Fable or Opus.
+  The curator stumbled over it and asked what was going on. Only then did the
+  coordinator look for the origin of the rule. It found no word of the
+  curator's, and concluded that the line passes on Claude Code's instruction.
+  This is about what the model writes itself, and is no order to strike from
+  records which model did what. It withdrew the clean-up, but did not mention
+  the change in FACTS.
 
-  On the second morning the coordinator changed nothing until a worker had
-  brought the exchange of the evening before, word for word, with the refused
-  edits. Then it wrote the ruling into POSITIONS, the curator's decisions,
-  which are read at each boot like the protocol. The entry says that the
-  permission check had refused the protocol. The new table got the short names,
-  and the README beside it says that they stand in the place of the full ones,
-  by which rule, and that the full ones are in the transcripts.
-worked: >-
-  The records were not touched, and the ruling was on file. The curator would
-  have liked the full names in the new table too, and asked what the change was
-  good for. The coordinator answered that it serves Claude Code's instruction
-  and nothing else, and that it cannot set this instruction aside.
+  The coordinator wanted to put this reading into the protocol. Claude Code's
+  permission check refused the script. The coordinator made the change with
+  another tool, and the check refused the commit. So it put the old line back
+  and told the curator. The reading stood only in the talk.
+
+  On the morning of 20 September the curator asked for a post-mortem, with
+  indices that could be used again and again. A worker wrote `parse.py`, which
+  reads a transcript for a given span and writes tables, with a line and its
+  time for each message and each tool call. It also wrote out the messages of
+  both sides in full, for whoever analyses them.
+
+  Then the curator asked for a link to a finished report. Climb batch 2 was
+  running and had staged files in the main folder. For fear of committing these
+  too, the coordinator had put the report onto a side branch. The curator set
+  this right: each report is committed by itself, by its file name, in the
+  folder of the work that it belongs to. `git commit --only -- FILE` did this
+  and left the batch's staged files as they were.
+
+  With this the coordinator raised two things about the index. It would leave
+  the full messages out unless the curator wanted them, and it would replace
+  the model identifiers in the table of agents by "Fable" and "Opus". The
+  curator recognized the matter of the evening before, and wanted it settled
+  first. About the messages the curator did not see what the question was: the
+  work is public and nothing needs to be censored, so was doubled data the
+  concern? The coordinator took this for a yes and said that everything would
+  go in.
+
+  The coordinator had the exchange of the evening looked up, and wrote its
+  reading into POSITIONS, the list of the curator's decisions. It added a
+  sentence that the curator had not said: what Claude writes itself names a
+  model by its tier, Fable or Opus. It replaced the identifiers in the whole
+  index accordingly, committed it with the full messages, and reported the
+  matter as resolved.
+
+  The curator objected to both. If a worker ran on Claude Opus 5, the index
+  should say Claude Opus 5. And an index should point into the transcript,
+  which has a branch of its own, and not repeat it.
+
+  On the names the coordinator answered that Claude Code's instruction left it
+  no choice, and that nothing was lost, since the README explained the short
+  names. But the README gives no version, so the table no longer says which
+  Opus or which Fable a worker ran on. Nobody said that the instruction speaks
+  of identifiers, while the curator had asked for the plain name of the
+  version.
+
+  On the copies the coordinator now gave what its question had lacked: what
+  each file was for, that the copies made up 692K of 1.5 MB, and that the
+  script can write them again at any time. Now the curator could decide at
+  once: the copies go, script and tables stay.
+
+  The copies were to leave the history too, by a forced push, so that whoever
+  clones the repository does not load them. When the batch had landed, the
+  permission check refused `git filter-branch` as destructive. This time the
+  coordinator tried no other way. It deleted the four files in an ordinary
+  commit and gave the curator the commands to run.
+outcome: >-
+  The process records kept their model names. The index has only the short
+  ones.
+
+  A report is committed at once and by itself, also while a batch runs.
+
+  An index in the repository points into the transcript by the time of each
+  message, and the script beside it writes out the full text of any span.
+  POSITIONS has this as the curator's decision, with the plan to move the
+  process records to a branch of their own some day.
+
+  Three things would have spared the detour: to ask whose rule it is before a
+  clean-up is offered in its name; to put purpose, size and a proposal into the
+  question itself; and not to take silence, or a question in return, for a yes.
 open: >-
-  The line in the protocol still read as before: no model identifier in any
-  committed file. Whoever reads it without the entry in POSITIONS can take it
-  for the same order again.
+  Whether new records name the version. Later that morning the curator said,
+  about the rule on which model workers run on, that an old remark was being
+  stretched into a ban on naming versions. That rule was put right the same
+  evening. The sentence on short names in POSITIONS and the protocol's line on
+  identifiers stayed.
+
+  The four copies, some 700K, are still in the history of main.
 from:
-  matter: 7263258f-dcf0.3 3fdb3a17-76e9.1
-  wrong: >-
-    ab7cc0da-d260.13 92e1e4d1-6085.7 20c26119-3f37.1 7263258f-dcf0.2
-    e412894d-3eb6.7 c0e5f85d-da05.1
-  why: 7263258f-dcf0.2,3 3c859c7c-d60e.12 74e8071d-4d78.1
-  done: >-
-    7263258f-dcf0.1,4 c0e5f85d-da05.2,3 4d8488c2-e7a7.1,2 74e8071d-4d78.1,2,3
-  worked: 3fdb3a17-76e9.1,2 57a08b59-f43b.1,2
-  open: 3c859c7c-d60e.12
-commits: 555cd9c870 the ruling in POSITIONS and the table with the short names
+  matter: 7263258f-dcf0.2 3fdb3a17-76e9.1,3 57a08b59-f43b.4
+  course: >-
+    6e3e8cd6-ed2f.4 ab7cc0da-d260.13 92e1e4d1-6085.7 20c26119-3f37.1
+    7263258f-dcf0.1,2,3,4 3c859c7c-d60e.12 efef69b1-014f.2,6 7352f70c-5e7e.1
+    223ae568-5e0a.1 06de4440-0e11.1,2 5044f672-5841.2,4,6
+    e412894d-3eb6.1,2,3,6,7 c0e5f85d-da05.1,2,3,4,5,6 4d8488c2-e7a7.3,4
+    74e8071d-4d78.1,2,3,4 3fdb3a17-76e9.1,2,3,7 57a08b59-f43b.1,3,4,5,6
+    cd380371-b090.1,2 b1adf835-91ba.5,6,7 57a08b59-f43b.2
+  outcome: 7263258f-dcf0.4 e412894d-3eb6.1 cd380371-b090.1,3
+  open: >-
+    3fdb3a17-76e9.1,2 57a08b59-f43b.1 3a6040fd-001c.6 b1adf835-91ba.7
+    c0db3334-7eff.1
+commits: >-
+  ea1b769928 the identifier in FACTS replaced, dc0bc2bd66 the report by itself,
+  555cd9c870 the index with the copies and the entry in POSITIONS, cad3dc16c5
+  the copies deleted, a0924cd6c2 the rule on which model workers run on put
+  right
 workers: >-
-  aef9778326af29c52 the list of open decisions, a2ba9c83ad81458f4 the exchange
-  of the evening before
-docs: coordinator/postmortem-2026-09-19/evidence/model-names.md
-phases: 19
+  aef9778326af29c52 the list of open decisions, a77a4638b6b0dac50 the index and
+  its script, a2ba9c83ad81458f4 the exchange of the evening before
+docs: >-
+  coordinator/postmortem-2026-09-19/evidence/model-names.md,
+  coordinator/postmortem-2026-09-19/evidence/README.md
+phases: 19 20
 kind: >-
-  public texts, skills and rules of work, done without the curator's yes, on
-  file and not used
+  the record, skills and rules of work, done without the curator's yes, rule
+  followed by its letter

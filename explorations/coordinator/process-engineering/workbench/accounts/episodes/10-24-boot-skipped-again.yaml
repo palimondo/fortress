@@ -1,56 +1,110 @@
 episode: >-
-  The boot after a compaction was skipped although a hook orders it: the
-  summary's "resume directly" and a waiting report won over the hook's clear
-  text, so the Stop hook now also checks at the end of the turn whether both
-  skills were loaded
+  Boot after a compaction skipped again, although a hook orders it and the same
+  order had been followed that morning; since then the Stop hook checks at the
+  end of the turn whether both skills were loaded
 when: 2026-10-24 to 2026-10-25
 matter: >-
-  After a compaction the coordinator is to load its two skills, `fortress-repo`
-  and `coordinator`, and read the project's record before it does anything
-  else. This is the boot. Since 27 September a `SessionStart` hook puts this
-  order into the context after each compaction, with the steps in their order.
-wrong: >-
-  On 24 October at 16:23 UTC the context was full and Claude Code compacted it
-  by itself. A worker's report was waiting. The coordinator filed the report,
-  wrote its note on what is in flight (the boot note) anew from the summary,
-  and launched a worker, all in ten minutes and without the boot. It worked
-  from old, cut copies of the skills, which Claude Code had put back into the
-  new context. The curator noticed it the next day. When the coordinator then
-  booted, it found that what it had filed was sound and the boot note was not.
-  The note had left out several open items, and said that the questions already
-  put to the curator covered them.
-why: >-
-  The coordinator said that there was no good reason. The summary ended with
-  "resume directly", and the turn opened with a report that waited. It took the
-  summary's words as an order that stands above the hook. The hook's text had
-  been clear, so the curator and the coordinator both held that sharper words
-  would not help.
-done: >-
-  A check of what was done, in the place of a stronger order. A Stop hook of
-  the project, a script that runs whenever a turn ends, already looked at which
-  model had answered (`.claude/hooks/model-check.sh`). It got nine lines more.
-  They read the transcript backwards to the last compaction, and look whether
-  both skills have been loaded with the Skill tool since. If not, the turn
-  can't end, and the message says to boot first. This happens once: the next
-  attempt to end the turn passes, so the check can't lock the session. The
-  curator had been wary of touching the hook, and had allowed a change only if
-  it was minimal.
-worked: >-
-  On a trial before the commit: the script was run on the transcript, cut off
-  at the end of the turn that had skipped the boot. It fired there, and passed
-  on the whole transcript as it stood. That it fires in real use was not seen
-  in these two days.
+  After a compaction the coordinator has only a summary of the talk. Before
+  anything else it is to check which model serves it, load the skills
+  `fortress-repo` and `coordinator`, and read the record: FACTS, POSITIONS,
+  INDEX, the head of PLAN, the held list, and the boot note, which says what is
+  in flight. This is the boot.
+
+  It had been skipped on 26 and on 27 September. The remedy then was a hook, a
+  command that Claude Code runs by itself: after each compaction it puts the
+  order to boot into the new context. In the afternoon of 24 October the order
+  was there and was not followed. The curator noticed it a day later and asked
+  for the reason.
+course: >-
+  On 24 October at 16:23 UTC Claude Code compacted the full context by itself.
+  The new context began with the summary. Its section on the next step said:
+  when the running probe returns, commit its report and rewrite the boot note.
+  After it stood the sentence that Claude Code adds to every summary, to resume
+  directly "as if the break never happened". The hook's order came after that,
+  and began with "Before anything else". The probe had just finished.
+
+  The coordinator went straight to the probe's report. In ten minutes it
+  committed the report, wrote the boot note anew, and launched an Opus worker,
+  which filed the findings in the gap ledger and in FACTS. Of the two skills it
+  had only the copies that Claude Code puts back after a compaction, each cut
+  at 20,000 characters. It sent the curator two messages on the work, and
+  neither said that there had been no boot. Then the session rested until the
+  next evening.
+
+  When the curator asked, the coordinator first took the full boot, in three
+  and a half minutes, and then answered. There was no good reason, it said. It
+  had put "resume directly" above the hook, and the turn had opened with the
+  report. In September it had given the same reason. But this does not explain
+  the skip alone. After the compaction of that same morning the summary had
+  ended with the same sentence, the hook's text had been the same, and a
+  finished climb batch had been waiting. That time the coordinator booted. So
+  one and the same order was followed once and not the next time.
+
+  With the record read, the coordinator went through what it had done without
+  it. The commits and the worker's filing were sound. The boot note was not.
+  Among the matters that wait for the curator, the old note had listed a
+  question from an earlier probe on code generation, the part of P-154 that
+  waits for row 774, and the review lists of climb batches 21b and 22. The new
+  one left out the first two. Of the lists it said that the eight questions
+  already announced to the curator cover what matters in them, and they did
+  not. The missing boot is not the whole cause here either, since the old note
+  had stood whole in the context while the new one was written. The items were
+  put back by name.
+
+  The coordinator proposed a check like the model check. That is a script of
+  the project which runs whenever a turn ends, as a Stop hook, and raises an
+  alarm if the last reply came from a wrong model. The curator believed that
+  this was the first skipped boot, and the coordinator did not correct it. The
+  curator doubted that sharper wording of the hook would prevent the next one.
+  The curator was also wary of touching the model check much, and allowed the
+  change if it was minimal. The coordinator too thought that wording would
+  probably not help, since the text had been clear. The same message of the
+  curator's decided row 816, on abstract members in an api, and the rest of the
+  evening went to that.
+check: >-
+  Nine lines were added to `.claude/hooks/model-check.sh`, and no setting was
+  changed. They read the transcript backwards to the last compaction and look
+  for two calls of the Skill tool, one for each skill. If one is missing, the
+  turn can't end, and a message that begins with `BOOT CHECK` tells the session
+  to boot before anything else. The next attempt to end the same turn passes,
+  so the check can't lock the session.
+
+  It was tried before the commit, on short made-up transcripts and on the real
+  one. Cut off at the end of the work without a boot, the real one made the
+  check fire. Whole, with the boot of 25 October in it, it passed. So the fault
+  itself served as the test.
+outcome: >-
+  The check is in the repository, and the text of the hook after a compaction
+  stayed as it was. No compaction followed in these days, so the check was not
+  seen in real use.
+
+  Of all that was done without the boot, only the boot note had gone wrong, and
+  the next session starts from it. A note that is written anew has to be held
+  against the one before, item by item, also when the boot was done. The worker
+  was not harmed by the missing boot: its brief had it load `fortress-repo`
+  itself, and listed what to file.
 open: >-
-  The check comes at the end of the first turn, so what that turn does without
-  the record is done by then. And it sees that the skills were loaded, not that
-  FACTS and POSITIONS were read.
+  The check comes when the turn is over, so what the turn has committed or
+  launched is done by then. It sees that the two skills were loaded, and not
+  that the record was read. It looks only for a compaction, so a session that
+  starts new without a boot passes. And it can't know when the curator has put
+  a boot off.
 from:
-  matter: 0dc1dc53-2e08.6
-  wrong: 5ed3a3bd-a9b0.1 0dc1dc53-2e08.1,2,3,4
-  why: 0dc1dc53-2e08.1,2 270e6c94-515a.2 56fb0d3e-53d3.5
-  done: 0dc1dc53-2e08.7 270e6c94-515a.3,4,5 56fb0d3e-53d3.2,3,4
-  worked: 56fb0d3e-53d3.4
+  matter: >-
+    0dc1dc53-2e08.1,6 5ed3a3bd-a9b0.1,2 41bc54c3-d0a0.1 fb0c704d-5228.2,3
+    b76bfde7-d85b.3 c34d18fc-050e.1
+  course: >-
+    62109d32-c2f1.1,4 569f1591-3b94.1 5ed3a3bd-a9b0.1,2
+    0dc1dc53-2e08.1,2,3,4,5,6,7 270e6c94-515a.1,2,3,4,5,9,10 56fb0d3e-53d3.5
+  check: 56fb0d3e-53d3.2,3,4
+  outcome: 0dc1dc53-2e08.3,4,5 56fb0d3e-53d3.2
   open: 56fb0d3e-53d3.4
-commits: 05a4fdb115 the check
+commits: >-
+  34931a54e7 the boot note written from the summary, e15da7608b the worker's
+  filing, 348dda23aa the boot note repaired, 05a4fdb115 the check, 3ae7c4d840
+  the hook of 27 September
+workers: >-
+  a4a615758a1d86fba the probe whose report waited, af5344119f366a1c8 the filing
+  of its findings
 phases: 60
 kind: boot and context, rule known and not followed
