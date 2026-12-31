@@ -1,0 +1,2 @@
+{"prompt": "Read your brief and follow it: /tmp/rewrite-test-pl88itx2/explorations/coordinator/process-engineering/workbench/accounts/rewrite/join.md\n\nStretch: 12-14-how-to-measure\nPhases: 90\nOld files, in /tmp/rewrite-test-pl88itx2/explorations/coordinator/process-engineering/workbench/accounts/episodes/: 12-13-jvm-benchmark-scatter.yaml, 12-14-ten-process-rule.yaml\nYour file: /tmp/rewrite-test-pl88itx2/tmp/rewrite/cuts/12-14-how-to-measure.json"}
+{"message": {"id": "m0", "usage": {"input_tokens": 10, "cache_creation_input_tokens": 90000}}}
