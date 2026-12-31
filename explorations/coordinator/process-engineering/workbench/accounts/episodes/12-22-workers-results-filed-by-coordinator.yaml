@@ -7,29 +7,34 @@ episode: >-
 when: 2026-12-22
 matter: >-
   When a worker outside a batch has finished, its report, the rows of the gap
-  ledger, the facts for FACTS and the lines in PLAN and INDEX have to come into
-  the repository. The coordinator, the session that talks with the curator and
-  gives out the work, has a rule for this in its skill: "Do not tell the worker
-  to commit nothing. The worker commits and pushes its own report and work".
-  The reason stands beside it: when the coordinator does this itself, it wastes
-  its context.
+  ledger, the facts for FACTS and the lines in PLAN (what is to be done) and
+  INDEX have to come into the repository. The coordinator, the session that
+  talks with the curator and gives out the work, has a rule for this in its
+  skill: "Do not tell the worker to commit nothing. The worker commits and
+  pushes its own report and work". The reason stands beside it: when the
+  coordinator does this itself, it wastes its context.
 wrong: >-
-  Between a boot at 08:01 UTC and 10:38 the coordinator's context grew by 74K
-  tokens, 57K of them by taking three workers' results into the record. One
-  worker had pushed its own work, and cost 13K all the same, since the
-  coordinator read its entries again. The brief of the second, a probe of the
-  slow checker, had said: "Do not push, and do not commit to main: the
-  coordinator brings it to main." The brief of the third, a review of the disk
-  caches, had said nearly the same. For these two the coordinator read parts of
-  the reports again and wrote two facts and the lines for PLAN and INDEX, for
-  18K and 26K. Only then did it send the worker on the caches back to write its
-  ledger rows and facts itself.
+  At 08:01 UTC the coordinator had booted, which means that after a compaction
+  it read the record and the skills anew. From then to 10:38 its context grew
+  by 74K tokens, 57K of them by taking three workers' results into the record:
+  13K for the first worker's, and 44K for those of the two others. The first
+  had pushed its own work, and cost its 13K all the same, since the coordinator
+  read its entries again. The brief of the second, a probe of the slow checker,
+  had said: "Do not push, and do not commit to main: the coordinator brings it
+  to main." The brief of the third, a review of the caches that the compiler
+  keeps on disk, had said nearly the same. For these two the coordinator read
+  parts of the reports again and wrote two facts and the lines for PLAN and
+  INDEX, for 18K and 26K. Only then did it send the third worker back to write
+  its ledger rows and facts itself.
 
-  The coordinator first concluded that a copy of itself should do such filing.
-  Then it offered as a new way of working that the worker files everything. The
-  curator doubted that this was new, and it was not. The coordinator found it
-  in the skills, and in the same answer said that no skill names who writes
-  PLAN's line for a result. The curator bet a dollar that one does, and won.
+  The coordinator first concluded that a copy of itself, which starts with its
+  whole conversation, should do such filing. Then it offered as a new way of
+  working that the worker files everything. The curator doubted that this was
+  new, and it was not. The coordinator found it in the skills, and in the same
+  answer said that no skill names who writes PLAN's line for a result. The
+  curator doubted this too, and was right. By the coordinator's own skill PLAN
+  is the coordinator's to keep: it writes the change itself, or has a worker
+  write it, before another batch is planned.
 why: >-
   The ban in the briefs was to keep `main` still while a batch merged. But the
   batch was on hold all that time. And between the two briefs the coordinator
@@ -44,11 +49,12 @@ why: >-
   a search that had left out the main file of the coordinator's skill. The
   coordinator believed the empty result over the text in its context.
 done: >-
-  No new rule. The boot note was corrected twice, until it said that the rules
-  exist and the briefs had broken them. The case went to the held list for a
-  later study of why loaded rules are not followed: the times, the size of the
-  context at each step, which text had been loaded when, and eight earlier
-  cases of the same kind.
+  No new rule. The boot note, which the coordinator writes for itself before a
+  compaction, was corrected twice, until it said that the rules exist and the
+  briefs had broken them. The case went to the held list (points not yet worked
+  into the skills) for a later study of why loaded rules are not followed: the
+  times, the size of the context at each step, which text had been loaded when,
+  and eight earlier cases of the same kind.
 
   The next briefs held a condition in place of the ban, and its reason: the
   agent that merges a batch needs a clean main checkout. So the worker writes
@@ -56,18 +62,21 @@ done: >-
   in one quick step. First it runs `grep -c '"label":"gather'
   .../subagents/workflows/<run>/journal.jsonl`, which counts the starts of the
   merging agent in the journal of the running batch; the brief gave the whole
-  path. If this prints 0, the worker copies its files in, commits them by their
-  paths and pushes. If it prints more, the worker leaves the main checkout
-  alone, writes the exact steps of the commit into a file `LAND.md` beside its
-  drafts, and says in its last message that the commit is still to be made. Who
-  would carry these out, the brief did not say. It also gave the worker INDEX's
-  line and the ledger rows, and allowed it to write FACTS.
+  path. (The dots stand here for the session's folder below
+  `~/.claude/projects/`, and `<run>` for the ID of the batch's run, `wf_...`.)
+  If this prints 0, the worker copies its files in, commits them by their paths
+  and pushes. If it prints more, the worker leaves the main checkout alone,
+  writes the exact steps of the commit into a file `LAND.md` beside its drafts,
+  and says in its last message that the commit is still to be made. Who would
+  carry these out, the brief did not say. By the same brief INDEX's line, new
+  ledger rows and entries in FACTS were the worker's to write.
 worked: >-
   The three workers that were sent off with this condition within minutes of
   the next boot, while the batch ran again, all pushed their own results within
   35 minutes, each with its line in INDEX and its fact. No merge had begun, so
-  `LAND.md` was never needed. PLAN's lines had not been in the briefs: two of
-  the workers got them with one further message each, and pushed them too.
+  `LAND.md` was never needed. The briefs had not asked for PLAN's lines. Two of
+  the workers were told by one further message each to write them, and pushed
+  them too.
 not_taken: >-
   A copy of the coordinator for the filing: the worker who did the research
   knows the material already.

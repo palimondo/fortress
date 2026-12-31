@@ -25,35 +25,39 @@ method: >-
   time, 47 minutes after the first. The boot note, which the coordinator writes
   for itself before a compaction, now told it to read nothing that the boot
   does not name until the curator had read the size off the app. That was
-  290.2K. The curator remembered about 250K from earlier boots.
+  290.2K. The curator remembered about 250K from earlier boots. The first boot
+  of that night had ended higher, at 317K: by the second scout below, some 20K
+  of it had come from reading beyond what the boot names.
 
   2. Two Sonnet scouts at the same time, small workers that only read and
   answer. They were back after four minutes. Each brief held the question, the
   place to look and what to hand back, and no steps. The first scout made the
   series of the sizes after each boot since 6 December. It took the size of the
-  context from the token counts that the transcript keeps with each answer
-  (input and cached tokens together), and the size of each file that the boot
-  reads from git, as the file stood at that boot. So it could say which file
-  had grown, and by which entries. The second compared the two stretches before
-  this last compaction, each from the end of a boot to the next compaction. For
-  each call it shared out the growth of the context among the texts that had
-  come in, by their length. It also named each place in the later stretch where
-  the coordinator had done a worker's job, with its cost.
+  context from the token counts that the transcript keeps with each answer (in
+  the `usage` of the answer: input, cache read and cache creation, added up),
+  and the size of each file that the boot reads from git, as the file stood at
+  that boot. So it could say which file had grown, and by which entries. The
+  second compared the two stretches before this last compaction, each from the
+  end of a boot to the next compaction. For each call it shared out the growth
+  of the context among the texts that had come in, by their length. It also
+  named each place in the later stretch where the coordinator had done a
+  worker's job, with its cost.
 why: >-
   The boot. Of the 290K, FACTS took some 62K, POSITIONS 53K, the skills 42K,
-  the held list 21K, and PLAN with the boot note 5K. The other 105K were the
-  system prompt, the tool list, the summary and the coordinator's own turns.
-  Since 6 December, when a boot had ended at 256K, FACTS had brought 22K more,
-  the held list 15K and POSITIONS 11K. A smaller context at the start of the
-  boot (system prompt, tool list and summary) and fewer parts of the skills
-  took back some 13K. The script that prints FACTS for the boot
-  (`positions-facts.sh --boot`) gives a fact by its opening sentence alone. But
-  a fact that a decision in POSITIONS cites it gives whole, which costs about
-  14 times as much. The cited facts had gone from 49 to 63, the new ones had
-  2.3K bytes each on average, and rewriting had made the old ones longer. So a
-  new decision with a new fact under it costs twice at each boot, once for the
-  decision and once for the whole fact. The held list was now read whole, and
-  before only in part.
+  the held list 21K, and the first section of PLAN (what is to be done) with
+  the boot note 5K. The other 105K were the system prompt, the tool list, the
+  summary and the coordinator's own turns. Since 6 December, when a boot had
+  ended at 256K, FACTS had brought 22K more, the held list 15K and POSITIONS
+  11K. Two other parts had become smaller since then, by some 13K together:
+  what stands in the context before the boot reads anything (system prompt,
+  tool list and summary), and what the boot reads of the skills. The script
+  that prints FACTS for the boot (`positions-facts.sh --boot`) gives a fact by
+  its opening sentence alone. But a fact that a decision in POSITIONS cites it
+  gives whole, which costs about 14 times as much. The cited facts had gone
+  from 49 to 63, the new ones had 2.3K bytes each on average, and rewriting had
+  made the old ones longer. So a new decision with a new fact under it costs
+  twice at each boot, once for the decision and once for the whole fact. The
+  held list was now read whole, and before only in part.
 
   After the boot. The later stretch, of which the curator had complained, went
   from 317K to 468K in 47 minutes, with 16 messages of the curator's. The
@@ -63,14 +67,15 @@ why: >-
   growth was in both the coordinator's hidden reasoning, 36 percent in the
   later stretch and 42 in the earlier.
 
-  What a worker should have done in the later stretch, by the scout: four
-  searches of the transcript for an earlier answer of the curator's, 16K;
-  counting the runs of old batches, 15K; reading during the boot for a question
-  that nobody had asked yet, 15K to 20K; reading the Java source, 10K. For the
-  earlier answer the coordinator did send a scout in the end, after the curator
-  had interrupted, but 15K came back where 3K to 4K would have done. The brief
-  had told the scout how to parse a transcript, and had asked for every message
-  on the subject in full, up to 7,000 words.
+  In the later stretch the coordinator had itself done jobs that, by the second
+  scout, were a worker's: four searches of the transcript for an earlier answer
+  of the curator's, 16K; counting the runs of old batches, 15K; reading the
+  Java source, 10K; and, during the boot, reading for a question that nobody
+  had asked yet, 15K to 20K. For the earlier answer the coordinator did send a
+  scout in the end, after the curator had interrupted, but 15K came back where
+  3K to 4K would have done. The brief had told the scout how to parse a
+  transcript, and had asked for every message on the subject in full, up to
+  7,000 words.
 not_taken: >-
   Another form of the boot. The coordinator had put four to the curator: as it
   is, 290K; every fact by its title alone, 250K, which it recommended; no
@@ -92,8 +97,8 @@ worked: >-
 
   The counts did not change the habit at once. Within minutes of sending off
   the comparison the coordinator had searched the transcript for old messages
-  itself again, for about 10K, and put a question to the curator on that
-  ground.
+  itself again, for about 10K, and had built its next question to the curator
+  on what it found there.
 open: >-
   What makes the boot grow went on as before: each new decision that cites a
   fact brings it in whole, and the held list is read whole. The rule that

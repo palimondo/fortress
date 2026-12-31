@@ -28,15 +28,16 @@ wrong: >-
 first_try: >-
   In all its forms this hook stops a turn once at most. The same call made
   again passes, and so does the rest of the turn. (A turn is all that the
-  coordinator does on one message.) The boot, and calls that launch a clone or
-  a worker, are left alone. Within 35 minutes after it had been switched on, at
-  11:43 UTC, it went through five forms. A script replayed each on the same 292
-  turns since the evening of 22 December, and counted a stop as right if the
-  turn read 3K tokens or more after it.
+  coordinator does on one message.) The boot, when the coordinator reads the
+  record and the skills anew after a compaction, and calls that launch a clone
+  or a worker, are left alone. Within 35 minutes after it had been switched on,
+  at 11:43 UTC, it went through five forms. A script replayed each on the same
+  292 turns since the evening of 22 December, and counted a stop as right if
+  the turn read 3K tokens or more after it.
 
   1. The second tool call, whatever it is: 171 of the 292 turns stopped, 33 of
-  them rightly. The curator found this too aggressive, after it had stopped the
-  script that counts the coordinator's tokens.
+  them rightly. The curator found this too aggressive. The hook had just
+  stopped the coordinator at the script that counts its tokens.
 
   2. The second call, but some calls pass and do not count: the project's own
   short tools, commits, all that writes, and a file of the record opened with
@@ -46,14 +47,15 @@ first_try: >-
   in the replay alone. At a limit of 2K tokens 38 stopped, 14 rightly; at 4K 18
   and 7; at 8K 9 and 2.
 
-  4. The limit of 2K, or a single file of 4K and more, and the record free at
-  any size, by whatever command it is read. 7 stopped, 2 rightly, since more
-  than half of all that was read was the record.
+  4. A stop as soon as the turn has read 2K tokens, or before a single file of
+  4K tokens or more. The record is free at any size, by whatever command it is
+  read. What counts as record is the coordinator's folder, the skills, and
+  every `.md` file below `explorations/`, which takes in every report. 7
+  stopped, 2 rightly, since more than half of all that was read was the record.
 
-  5. The second call again, as in form 2, with the wide free pass for the
-  record of form 4: also shell commands that name one of its files, all reports
-  and the skills pass and do not count. 40 stopped, 7 rightly. This form
-  stayed.
+  5. The second call again, as in form 2. What passes and does not count is all
+  that passed in form 2, and besides it each read of the record as form 4 had
+  it. 40 stopped, 7 rightly. This form stayed.
 
   Why form 4 came and went. The coordinator had called it a risk that a whole
   file of the record passes. The curator objected, and the coordinator took the
@@ -61,14 +63,15 @@ first_try: >-
   too. A minute later the curator put it right: the record is what the
   coordinator decides by, and reading it is never the waste. The clone then
   freed the record and kept the limit by amount. When this hardly stopped
-  anything, a scout set the curator's own words on the clones beside the skill.
-  The coordinator had taken them for a way to spend less, and so it had
-  measured tokens. The curator's reason was another: one mind that splits, so
-  that only the answer settles in a context that has to stay clear, because by
-  the curator's experience the coordinator follows instructions worse deep in a
-  full one. So the hook went back to the second call. The skill lost the limits
-  on reading that the coordinator had added, and now said to split when the ask
-  arrives, and not when one notices that one is digging.
+  anything, a scout, a small worker that only reads and answers, set the
+  curator's own words on the clones beside the skill. The coordinator had taken
+  them for a way to spend less, and so it had measured tokens. The curator's
+  reason was another: one mind that splits, so that only the answer settles in
+  a context that has to stay clear, because by the curator's experience the
+  coordinator follows instructions worse deep in a full one. So the hook went
+  back to the second call. The skill lost the limits on reading that the
+  coordinator had added, and now said to split when the ask arrives, and not
+  when one notices that one is digging.
 
   The curator also asked for a keyword by which the coordinator can pass the
   hook knowingly. It is written into a shell command, `# no-clone:` with a
@@ -100,10 +103,12 @@ why: >-
 
   The second call is also late, since the first may have brought most of the
   reading. And seven tenths of what was read by shell passed uncounted: a part
-  of it was the record, as wanted, but every other report below `explorations/`
-  passed as record too, and every program written into a command passed as
-  writing. A stricter form, without the label and with only the main files of
-  the record free, would have caught 6 of the 9 misses, with 30 other stops.
+  of it was the record, as the curator wanted. But since form 4 every report
+  below `explorations/` counted as record, which by the study went beyond what
+  the curator had meant, and every program written into a command counted as
+  writing, also when it read. A stricter form, without the label and with only
+  the main files of the record free, would have caught 6 of the 9 misses, with
+  30 other stops.
 done: >-
   A second hook (`.claude/hooks/clone-at-arrival.py`), live from 25 December,
   10:03 UTC, on trial in place of the first (`clone-question.sh`). It speaks
@@ -112,15 +117,20 @@ done: >-
   nothing, the coordinator is just to answer. If only the result matters, it is
   to launch a clone before its first look.
 
-  The brief to its builder named as the real problem that such a question wears
-  off, as the label had. So there is no label, and nothing to answer: what the
+  The brief to its builder named as the real problem how the question stays
+  alive. The coordinator had come to write the old label without a thought, and
+  one text at every message could in the same way become something that it no
+  longer sees. So the new hook has no label and asks for no answer: what the
   coordinator does next is the answer, and the hook reads it from the
-  transcript. If a clone did the last look of two calls and 4K tokens or more,
-  the text is one line. If the coordinator did it itself, the text says how
-  many calls it took and how much of it stays in the context. For the builder
-  had found that a miss mostly follows a miss: of 36 messages at which a clone
-  was due and none came, 23 came after a look of the coordinator's own, and 7
-  after a clone's.
+  transcript.
+
+  Its text goes by who did the last longer look since the boot. A look of the
+  coordinator's own counts as longer if it took at least two calls and also
+  brought at least 4K tokens; a clone's counts always. After a clone's, the
+  text is one line. After one of its own, the text says how many calls it took
+  and how much of it stays in the context. For the builder had found that a
+  miss mostly follows a miss: of 36 messages at which a clone was due and none
+  came, 23 came after a look of the coordinator's own, and 7 after a clone's.
 
   It never holds a message back, also when it fails. It is silent at a message
   without a question or an order in it, and during a boot. In a replay on the
