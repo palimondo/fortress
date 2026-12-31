@@ -108,17 +108,29 @@ Eleven rungs were followed, the source of half of those that were judged.
 
 Of the 617 open rows:
 
-- **The interpreter has 161:** 64 bugs of ours, 89 of the team's.
-- **The compiled path has 250:** 94 of ours, 121 of the team's, 35 missing things. Its checker alone has 142, with 69 of ours.
-- **The front end that both share has 68:** 11 of ours, 47 of the team's.
-- **The library has 61:** 8 of ours, 34 of the team's, 17 missing things.
-- The rest: 34 in the compiler's old library, which goes, 36 in tests and tools, 7 in the specification.
+- **The interpreter has 161:** 64 bugs of ours, 89 of the team's, 8 things that were never built.
+- **The compiled path has 250:** 94 bugs of ours, 121 of the team's, 35 things never built. More than half of them, 142, lie in its type checker, with 69 of our bugs.
+- **The steps that both share have 68:** the parser, the binding of names, and the rewriting of a program into simpler forms. 11 are bugs of ours, 47 the team's.
+- **The library has 61:** 8 bugs of ours, 34 of the team's, 17 things never built.
+- **The rest:** 34 in the compiler's old library, which will be deleted, 36 in tests and tools, 7 mistakes in the text of the specification.
 
-**Three of four open bugs of ours are in the checker and the interpreter.** Counting the closed ones too, we made about 16 for each 1,000 lines that we wrote in the checker, 11 in the interpreter and 6 in the code generator.
+**Three of four open bugs of ours are in the type checker and the interpreter.** With the closed bugs, by an estimate from a sample, we made about 16 for each 1,000 lines that we wrote in the checker, 11 in the interpreter and 6 in the code generator. The first two numbers are too rough to tell them apart.
 
-**Where do the two paths answer differently?** In 230 rows. In 141 of them the compiled path has the fault, in 80 the interpreter, and on each side about half is ours. In 148 rows both are wrong alike, mostly by the team's hand. In 162 the row tells of one path, and nobody wrote down what the other does. In six rows two of the team's own sources contradict each other.
+**Where do the two paths answer differently?** The question fits 540 of the rows.
 
-**What it means for the clean-up:** the checker first. It has the most bugs of ours, and the interpreter is to run it too. Some 60 of the interpreter's rows are about its own checks before a run, and may answer themselves then. ([by-part](evidence/by-part.md))
+- **In at least 230 they do.** In 141 of these the fault is on the compiled path, 62 times ours. In 80 it is in the interpreter, 41 times ours. In 9 it is in what both share.
+- **In 148 both are wrong alike.** 84 of these are bugs of the team's, 28 are ours, and 34 are things never built.
+- **In 162 the count found word of one path only.** A second reader found the other path's answer in about 40 of them, and mostly it differs. For some 120 neither the row nor the judge says it.
+
+In six rows two of the team's own sources contradict each other, and nobody has settled yet which one holds.
+
+**What it means for the clean-up:**
+
+- **By the number of our bugs, the checker comes first,** if only just before the interpreter. And every compiled program goes through it.
+- **By the harm, the code generator belongs beside it.** In 22 rows a compiled program runs the wrong function and says nothing. 15 of them lie in the code generator and the run time, 7 in the checker.
+- **Some of the interpreter's rows may answer themselves, but not in this clean-up.** You decided that the interpreter will run the checker too. 64 of its rows are about what it checks before a run. By the second reader's sorting, some 30 of them are then answered, since the checker refuses what the interpreter lets through. In some 20 the interpreter refuses a valid program, so its own check has to go as well. The others stay. By today's plan that step comes only when the compiler's old library is gone, and so after the unboxing, which stores numbers without a box.
+
+([by-part](evidence/by-part.md); what the second reader found is not in it yet.)
 
 ## What the debt costs from now on
 
@@ -151,6 +163,7 @@ They take the place of the three constraints that I put to you on 29 December. T
 
 - **Exact:** the counts of rows opened, mended and still open, and what the plan and the prompts say.
 - **One reader's sorting:** the grounds under 4 and 6, and the rows that run a wrong function.
+- **By script from the judges' answers:** in which part a gap lies, and how the two paths compare. A second reader checked 20 rows drawn by lot. The part and the side with the fault held in all of them, one part with a doubt. What the row says of the other path was missed or misread in five.
 - **One judge's word for each row:** that it waits for nothing. Nobody ran the 364 again, and some will be gone.
 - **My reading:** that the two habits are the root. Where no ground was given, nobody knows what the finder thought.
 - **Not known:** if the climb needed its price, or if a hole ever held it up, apart from single cases; why I dropped the ledger from the briefs from batch 42 on; and why our plans don't ask where a rule holds.
