@@ -1,0 +1,39 @@
+(* A call that writes the static arguments of a functional method runs a generic one of the receiver's, not the plain one beside it that the receiver's type or a type below it declares (overloading.tex, section "Applicability to Named Functional Calls"). *)
+component StaticArgsWrittenFunctionalMethodCompiled
+export Executable
+
+trait Tr
+  m[\U\](self, x: U): String = "generic"
+end
+object Ob extends Tr
+  m(self, x: ZZ32): String = "plain"
+end
+
+(* A generic type, whose static argument the call does not write. *)
+trait Box[\E\]
+  p[\U\](self, x: U): String = "generic"
+  p(self, x: ZZ32): String = "plain"
+end
+object Full[\E\](e: E) extends Box[\E\] end
+
+written[\S\](t: Tr, x: S): String = m[\S\](t, x)
+inferred[\S\](t: Tr, x: S): String = m(t, x)
+pWritten[\E, S\](b: Box[\E\], x: S): String = p[\S\](b, x)
+
+run(): () = do
+  println("REACHED")
+  n: ZZ32 = 3
+  t: Tr = Ob
+  assert(m[\ZZ32\](Ob, n), "generic", "m[\\ZZ32\\](Ob, n)")
+  assert(m[\ZZ32\](t, n), "generic", "m[\\ZZ32\\](t, n), t: Tr")
+  assert(m(Ob, n), "plain", "m(Ob, n)")
+  assert(m(t, n), "plain", "m(t, n), t: Tr")
+  assert(written[\ZZ32\](Ob, n), "generic", "a generic function's static parameter, written")
+  assert(inferred[\ZZ32\](Ob, n), "plain", "a generic function's static parameter, inferred")
+  assert(p[\ZZ32\](Full[\String\]("s"), n), "generic", "a generic type's, written")
+  assert(p(Full[\String\]("s"), n), "plain", "a generic type's, inferred")
+  assert(pWritten[\String, ZZ32\](Full[\String\]("s"), n), "generic", "a generic type's in a generic function, written")
+  println("PASS")
+end
+
+end

@@ -6,15 +6,22 @@ trait Shape end
 trait Round extends Shape end
 object Circle extends Round end
 object Square extends Shape end
+trait Wheel extends Round end
+object Hub extends Wheel end
 
 name[\T extends Shape\](x: T): String = "shape"
 name[\T extends Round\](x: T): String = "round"
+name[\T extends Wheel\](x: T): String = "wheel"
 
 nameGeneric[\S extends Shape\](x: S): String = name(x)
 
 run(): () = do
   assert(name(Circle), "round", "a Circle gets the declaration bounded by Round")
   assert(name(Square), "shape", "a Square gets the declaration bounded by Shape")
+  assert(name(Hub), "wheel", "a Hub gets the declaration bounded by Wheel")
+  r: Round = Hub
+  assert(name(r), "wheel", "a Hub whose static type is Round")
+  assert(nameGeneric[\Shape\](Hub), "wheel", "a Hub from a generic function")
   assert(nameGeneric[\Shape\](Circle), "round", "a Circle from a generic function")
   assert(nameGeneric[\Shape\](Square), "shape", "a Square from a generic function")
   println("PASS")

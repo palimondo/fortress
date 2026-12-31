@@ -23,7 +23,9 @@ end
 object First extends { C, Other } end
 object Second extends { Other, C } end
 
-show(a: A): String = a.g(3) || " " || k(a, "s") || " " || a.h[\Object\]("s") || " " || a.h[\ZZ32\](3)
+show(a: A): String = a.g(3) || " " || k(a, "s") || " " || a.h("s") || " " || a.h(3)
+
+wide(a: A): String = a.h[\Object\]("s")
 
 run(): () = do
     println("REACHED")
@@ -31,6 +33,7 @@ run(): () = do
     assert(show(First), "C.g C.k C.h A.h", "in a trait listed first")
     assert(show(Second), "C.g C.k C.h A.h", "in a trait listed second")
     assert(B.g(3) || Second.g(3) || Second.g("s"), "B.gC.gC.g", "at the objects' own types")
+    assert(wide(First) || " " || wide(Second), "A.h A.h", "the static argument written, which the plain one cannot take")
     println("PASS")
 end
 
