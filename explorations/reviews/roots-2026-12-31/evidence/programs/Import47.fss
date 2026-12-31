@@ -1,0 +1,6 @@
+component Import47
+export Executable
+trait Reduction end
+object Mine extends Reduction end
+run(): () = println("ran")
+end

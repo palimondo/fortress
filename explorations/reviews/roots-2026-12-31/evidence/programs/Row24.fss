@@ -1,0 +1,5 @@
+component Row24
+export Executable
+f(a: RR64^3): RR64 = a[0]
+run(): () = println("got " f(vector[\RR64,3\](1.5)))
+end

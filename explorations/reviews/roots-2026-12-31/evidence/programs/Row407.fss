@@ -1,0 +1,7 @@
+component Row407
+export Executable
+trait BinPred[\T, opr OP\] comprises T end
+trait Sample extends BinPred[\Sample, SQCAP\] end
+object S extends Sample end
+run(): () = println("loaded")
+end

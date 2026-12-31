@@ -11,6 +11,15 @@
 - **What earlier rounds of improvement found and tried,** and whether it worked. "I feel like each post-mortem placates my immediate worry but ultimately results in partial solution to poorly understood problem."
 - **His own account** of how things came to be, and of the whole work process as he sees it. He is about to give it.
 
+## What has come in since, for the revision
+
+- **How the next batches are chosen** is decided (P-213, 31 December): a rung starts at a place in the code that is the root of several open rows, and pulls it into one; debt and gaps drive together. That takes the place of point 2 below, which sorted the rows alone.
+- **The roots,** `../../../reviews/roots-2026-12-31/REPORT.md`: seven of them hold 196 of the 617 open rows. The first is how many values a call hands over, decided in 16 places, 39 rows, 7 of them silently wrong. About half of all rows come from a decision made in several places or built twice, and 26 of the 43 compiled rows that are wrong without an error.
+- **The switch-over is two steps.** The old library's end is worth taking early for its tests: 1,235 test files still read it, and the unboxing is planned on the new library. The interpreter on the compiler's checker comes later: in 70 rows the checker refuses programs that the interpreter runs, and four of the roots have to go first. Open with him: where that step stands (P-12, P-33), and if the 75 rows that would end with it may wait for it.
+- **Who decides what,** from his words: `who-decides-what.md`, with seven places where our texts say something else.
+- **Why orders get lost,** `../kaizen-timeline-2026-12-31/evidence/lost-orders.md`: a text written anew is held against the text before it and not against what he ordered.
+- **His account and the principle in it,** `his-account.md`: what a session learns is left behind, so that the next one starts from it.
+
 ## The proposal as it stood
 
 1. **The prompts** (`../prompt-layers-2026-12-30/REPORT.md`, "The way there"): first the five places are settled where prompt and skill contradict each other; then the two sentences go that put the prompt above the skill; the 70 standing paragraphs are sorted (30 go, 17 into the skill, 23 stay); sections, reading lists and typed briefs become files; before each launch he gets a list of what the workers are newly told and no longer told, which a reader goes through, since the trial of the script was circular. What the rewrites of 23 and 25 December dropped comes back in the same pass (his order of 29 December).

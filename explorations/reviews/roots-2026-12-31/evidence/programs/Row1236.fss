@@ -1,0 +1,7 @@
+component Row1236
+export Executable
+run(): () = do
+  kind[\T\](v: Any): String = typecase v of T => "yes"; else => "no" end
+  println(kind[\ZZ32\](3))
+end
+end

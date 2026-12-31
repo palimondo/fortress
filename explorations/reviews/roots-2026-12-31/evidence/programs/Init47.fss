@@ -1,0 +1,19 @@
+component Init47
+export Executable
+say(s: String, n: ZZ32): ZZ32 = do println(s); n end
+var log: String = "nothing"
+note(): ZZ32 = do log := "set"; 1 end
+unread: ZZ32 = say("unread is made", 1)
+read: ZZ32 = say("read is made", 2)
+noted: ZZ32 = note()
+(_, _) = (say("pair is made", 3), 4)
+object P
+  ff: ZZ32 = say("P.ff is made", 5)
+end
+run(): () = do
+  println("run starts")
+  println("log is " log)
+  println("read is " read)
+  println("P.ff is " P.ff)
+end
+end

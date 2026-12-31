@@ -1,0 +1,15 @@
+component Kind47
+export Executable
+trait Shape end
+object OpBox[\opr ODOT\]() extends Shape end
+object Ty[\T extends Object\]() extends Shape end
+object Sz[\nat n\]() extends Shape end
+pick(x: Shape): String = "a shape"
+pick[\opr ODOT\](x: OpBox[\ODOT\]): String = "a box of an operator"
+pick[\T extends Object\](x: Ty[\T\]): String = "a box of a type"
+pick[\nat n\](x: Sz[\n\]): String = "a box of a size"
+run(): () = do
+  a: Shape = OpBox[\+\](); b: Shape = Ty[\String\](); c: Shape = Sz[\3\]()
+  println("type     " pick(b)); println("size     " pick(c)); println("operator " pick(a))
+end
+end

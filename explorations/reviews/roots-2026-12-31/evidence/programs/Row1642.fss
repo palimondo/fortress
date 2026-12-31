@@ -1,0 +1,9 @@
+component Row1642
+export Executable
+trait Baz[\opr OP\] excludes { String, Number, HasRank }
+  opr OP(self, y: ZZ32): ZZ32 = 1
+end
+object Qux extends Baz[\OTIMES\] end
+opr OTIMES(a: Any, b: ZZ32): String = "s"
+run(): () = println("loaded")
+end

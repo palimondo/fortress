@@ -1,0 +1,48 @@
+The seven programs named *47 are those of ../../REPORT.md, run on 31 December 2026 with the build of main (climb batch 46, 3602d96624; no Java, Scala or library file has
+changed since), FORTRESS_THREADS=1. "compiled" is FORTRESS_LIBRARY=one fortress compile and run, "walk" is the interpreter.
+The programs Row<N> are small forms of the rows without a program of their own; their verdicts are in ../runs.tsv.
+
+                          compiled                  walk
+Arity47
+f(3, 4)                   two numbers               two numbers
+f(t)                      anything                  two numbers
+g(a, b)                   two objects               a pair of numbers
+tag(a, y, y)              one and strings           one and strings
+k(n, n)                   numbers                   numbers
+k(n, n, n)                anything goes             numbers
+Num47
+show(2)                   a ZZ64                    a ZZ64
+show(if b then 2 else 3)  a ZZ64                    a ZZ64
+show(do j = 1; 2 end)     a ZZ64                    a ZZ64
+gen(s, 2)                 a ZZ64                    a ZZ64
+gen(s, if)                anything                  a ZZ64
+g(1, 2)                   anything                  anything
+k(1.5)                    RR64                      RR64
+k(7/2)                    anything                  RR64
+k IN l                    true                      stops, 'Ambiguous coercion' (R-1682)
+Arm47
+both(n, m)                the generic one           the generic one
+both(n, s)                anything                  the generic one
+Kind47
+type                      a box of a type           a box of a type
+size                      a box of a size           a box of a size
+operator                  a shape                   a shape
+Kind47b
+bool                      refused: 'Only handling   a flag
+                          some static args of generic types'
+Where47
+pk(Vec 3)                 a long one                anything
+First.kind(s)             a shape                   a shape
+Init47                    run starts                unread is made
+                          log is nothing            read is made
+                          read is made              pair is made
+                          read is 2                 P.ff is made
+                          P.ff is made              run starts
+                          P.ff is 5                 log is set
+                                                    read is 2
+                                                    P.ff is 5
+Members47
+kind(Lemon)               refused: 'Ambiguous       a fruit
+                          method invocation'
+Import47                  refused: 'Type name may   (R-1659: refused too)
+                          refer to: Reduction, FortressLibrary.Reduction'
