@@ -1,0 +1,135 @@
+episode: >-
+  Week review of the conversation against the record, before climb batch 42:
+  six workers held a week of the curator's and the coordinator's messages
+  against PLAN, POSITIONS and the review queue and found 107 dropped promises,
+  bent decisions and misplaced pieces of work; they missed a fault in the
+  coordinator's own list of steps for that morning, which their briefs did not
+  name
+when: 2026-12-18
+matter: >-
+  Climb batch 42 was planned and not yet launched. The curator wanted all of
+  the past week's work in it, unless it had been put off by name, and then a
+  plan that hangs together.
+wrong: >-
+  In the night to 18 December the coordinator put a point to the curator as new
+  that the curator had decided the day before: that the 8- and 16-bit integer
+  types are built now. A worker sent to search the transcript found the words.
+  The plan had never got them. The curator took it as a sign that more was
+  lost, and ordered a review of the past week: a worker gathers only what the
+  two had said, without tool calls, and compares it with the record.
+why: >-
+  By the review's report, the coordinator took its own summary for the source
+  and did not go back to the message. Most of the lost promises had been said
+  in the chat alone, or written into the boot note alone, which is rewritten
+  whole before each compaction or clear, and went with its next rewrite. Among
+  them were six rules that were to come to the curator for a yes, and three
+  owed pieces of work that a check on 14 December had already brought back
+  once. A sentence of the coordinator's that the curator had left unanswered
+  stood in POSITIONS as a decision, and where the curator had objected to a
+  default, the record called it unobjected.
+method: >-
+  1. A script took the messages of the two from the transcript, with their
+  times, and cut seven days into six windows of 150K to 310K characters. It
+  missed what the curator had sent while the coordinator was working, since the
+  transcript keeps such messages as entries of another kind, `queued_command`.
+  The reviewer of the last window noticed it and read the two of that window in
+  the transcript. The coordinator then searched the whole week for such entries
+  and sent the only others, seven of 14 December, to the reviewer of that day.
+  One of them gave a further finding.
+
+  2. Six Opus reviewers, one for each window, worked side by side for about
+  twenty minutes and changed nothing. Each looked for four things: promises
+  that no file carries, or that were kept otherwise; decisions, rules and
+  corrections of the curator's that the record has otherwise or not at all;
+  work that stands in the wrong place of the plan; and places where the
+  coordinator's account of the curator's words differs from the words. For each
+  finding they gave the time, the exact words, the place in the record with
+  what it says now, and the correction. A later message may have settled a
+  point, so they read the present text before they called something dropped.
+  They sorted by what a finding needs: a correction, a place in the plan, or a
+  question, and a question only where the curator had decided nothing.
+
+  3. Two workers made the corrections in about 35 minutes, each with files of
+  its own: one the review queue and PLAN, the other the rest of the record.
+  They checked each quote in the transcript before they wrote it. A sentence of
+  the coordinator's in a decision went into the decision's history, with the
+  reason, and nothing was put in its place. A correction that would have
+  changed a decision of the curator's was not made but listed. Each finding
+  stands in their reports with what was done, or why it was left.
+
+  The eight workers together took in some 3.3M new tokens and put out 1.0M.
+done: >-
+  The 107 findings by kind: 35 promises, 28 decisions, 23 pieces of work, 21
+  accounts of the curator's words. Four sentences of the coordinator's left
+  POSITIONS. 24 questions that had stood only in the boot note or in the chat
+  got an item in the review queue. PLAN got one list of what batch 42 holds,
+  and the batch's planner worked from it. When both workers were done, the
+  coordinator told the curator what had been found, and gave each change in
+  POSITIONS.
+
+  The same day the coordinator's skill took up what the findings had in common.
+  Only words that the curator said are given as the curator's, and other words
+  get their author's name. A promised question gets its item in the same turn.
+  Whoever acts on a finding carries out each of its clauses or tells which one
+  was left. The report after a start takes the state of the phases from PLAN.
+worked: >-
+  Because each change in POSITIONS was named to the curator, the curator could
+  correct it at once. One of the four sentences came back within half an hour,
+  now with the curator's yes, and another in a shorter form.
+failed: >-
+  The review missed the text that ordered the work of that very morning. In the
+  night the coordinator had stored a message to itself that would start the
+  session again when the week's usage limit was reset, with nine steps. The
+  curator had wanted the link between the integer types and the binary words
+  "built now". A probe was to try it out. The stored message had the probe as
+  its last step, after the launch of the batch: the coordinator had turned
+  "now" into "beside the batch's run" and never held it against the curator's
+  words. So the probe started only when the curator asked for it, two and a
+  half hours after the first workers of the morning, and by then the batch's
+  planner had placed the work that rests on it without its result.
+
+  The briefs of the six named the record and PLAN, and not the stored message.
+  Two reviewers opened it all the same, and neither noticed the place of the
+  probe. One of them found that the probe would build a design that the curator
+  had called backwards. The coordinator had the design rewritten and did not
+  ask why the probe waited.
+
+  One of the new items of the review queue brought back a question that the
+  curator had put off a few hours before the review. The coordinator put it to
+  the curator from the item alone. After that a worker had to search the
+  transcript three times for what the curator had said, and the coordinator
+  withdrew the question.
+open: >-
+  Four points waited for the curator, since each would change a decision of the
+  curator's. The review had been made once, on order, and no rule of the skill
+  said when it comes again.
+from:
+  matter: 651e9868-5226.1,3,5
+  wrong: f6a13426-a0ea.1 7931f486-afff.1,2,3 651e9868-5226.4
+  why: 62357f96-8ba3.3,9,11
+  method: c776fedd-2a6e.3,4 e0b758ab-2db0.1 62357f96-8ba3.2
+  done: 62357f96-8ba3.5,6,7,8,10,14,16,22,23,24 926786aa-443e.3 f6b36330-6d10.1
+  worked: 58ea5e18-435a.2 3def736b-1af4.2 5844cbeb-4ec4.1
+  failed: >-
+    c91ba1fd-5a0f.1,4 38d4a997-8a31.2 66bc6ac4-b50f.2,3,4 75f1663c-6aa6.1,2
+    fc5993e5-faf2.18 efa81e41-234f.1,3
+  open: 62357f96-8ba3.27,28,29,30
+commits: >-
+  d659d77ff9 the first window's findings, aa688f3214 POSITIONS and FACTS,
+  37c466b0bf the held list, e19fb7229a the review queue, 354a5f752a PLAN,
+  3c2718950e the skill
+workers: >-
+  a12532aa6641d036a one of the six reviewers, a89452764cfd5d083 the corrections
+  of the record, a8e913eed05b503a7 those of the queue and PLAN
+docs:
+  "coordinator/process-engineering/week-review-2026-12-18/REPORT.md,
+  coordinator/process-engineering/week-review-2026-12-18/evidence/w3.md,
+  coordinator/process-engineering/week-review-2026-12-18/evidence/w4.md,
+  coordinator/process-engineering/week-review-2026-12-18/evidence/\
+  CORRECTIONS-record.md,
+  coordinator/process-engineering/week-review-2026-12-18/evidence/\
+  CORRECTIONS-plan.md"
+phases: 91
+kind: >-
+  the conversation held against the record, the coordinator's reading recorded
+  as the curator's word

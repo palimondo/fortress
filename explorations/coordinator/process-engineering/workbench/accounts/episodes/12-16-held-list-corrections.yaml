@@ -1,0 +1,153 @@
+episode: >-
+  Held list, why the curator's corrections did not stick: the same faults came
+  back within hours, since a correction waited on the list for a next task of
+  the skill writer that nobody started, while the skill, POSITIONS and the
+  plans went on teaching the fault; a study of the way from the list into the
+  skill, and five fixes
+when: 2026-12-16 to 2026-12-18
+matter: >-
+  The held list keeps what the curator says about the coordinator's work until
+  there is time for it: rules, faults, candidates for principles. The
+  coordinator reads it at each start. From the list a point is to go to the
+  skill writer, a worker who changes the skills, since the coordinator loads
+  its skill at each start and works by it.
+wrong: >-
+  The list had grown from 28 points on 7 December to 64 (54K characters) on 16
+  December, and no start had settled one. Of the 13 points marked "for
+  analysis" since 8 December two had been touched.
+
+  In the night to 16 December three faults came back that already stood on the
+  list or were ruled out by the skill. The coordinator wrote into the boot note
+  after nearly every step, eight times after the curator had forbidden it at
+  16:57 UTC. It proposed tests and checks that could not have caught anything.
+  By the count of the study that followed, it had done so on seven occasions
+  since 1 December. And it held to the wording of a rule where the rule's
+  purpose did not apply, on nine occasions since 7 December.
+
+  One fault came back in the same minute. At 01:24 UTC the curator agreed to a
+  new rule against such tests: before a test goes into a plan, three questions
+  are answered for each change by itself (fix 1 under `done`). In that minute
+  the coordinator told the worker who changed the plan of climb batch 42 to
+  keep the step "test first" for five other pieces of work, with one reason for
+  all five, that they change behaviour. For three of them, a rename and two
+  moves of tests, that was not true.
+why: >-
+  A study by an Opus worker followed some 25 rules on their way from the list
+  to a skill, with the time of each step. Twelve had arrived, after about seven
+  hours at the median. Each of these had its own occasion: the coordinator gave
+  the writer just that point as a task, or the curator read the page of
+  proposed changes. The other thirteen waited. The skill named "the next
+  opportunity" as their moment, that is, some other task of the skill writer's,
+  and nothing brought one about. Changes that need the curator's yes went to
+  that page, where about 50 items were unread. No step read the points "for
+  analysis". And the list's own heading says that being on it answers nothing,
+  so a rule of the curator's that stood there did not count as being in force.
+
+  A rule that had reached the skill could still lose, for three reasons.
+
+  1. When the coordinator writes a brief, it follows the nearest concrete text,
+  and that text said the opposite. The decision on tests, P-102, said that
+  every edit starts from a failing test. The skill's rule on promises named the
+  boot note as the first place to write to.
+
+  2. A general principle, such as weighing a rule by what it protects, has no
+  moment at which it asks a question.
+
+  3. After a correction the coordinator agreed in words, while the plan, the
+  table of the batch's pieces and the brief kept the fault, and the next
+  message was written from them.
+method: >-
+  The brief of the study asked four things: which faults return, grouped by the
+  shape of the fault and not by its subject, with dates; the way of a
+  correction from the list to the skill, with the time of each step, and where
+  it stops; a few fixes, each with the text that it changes, the wrong outcome
+  that it prevents, and why nothing that is there already prevents it; and what
+  is to happen to each of the 64 points. It warned against new rituals and
+  standing steps. The worker read the list's history in git, and of the
+  transcript only what the curator and the coordinator had said. It took
+  fourteen minutes.
+
+  What pointed to the remedy were two corrections of the same night, set beside
+  each other. A rule about the compiler's own library, which the curator
+  corrected at 01:36, stood 16 minutes later in its new form in POSITIONS and
+  in the batch's plan, which every worker reads. The rule of the three
+  questions, agreed at 01:24, went on the list "for the skill writer", and was
+  broken at once.
+done: >-
+  The study proposed five fixes, the most useful for its cost first.
+
+  1. Before a test, a check or a measurement goes into a brief or a plan, the
+  coordinator answers three questions, for each change by itself and never for
+  a group: which wrong outcome would it catch, does something that already runs
+  catch it, and what is the smallest thing that would. This gives the principle
+  a moment. It landed the same night.
+
+  2. P-102 is stated by its reason. On 18 December the curator refused the
+  study's wording, a list of the kinds of change that need no test, since the
+  rule has to start from the goal. A worker gathered what the curator had said
+  on testing and brought three other wordings, and the one that the curator
+  chose landed that day. By it work starts from its goal. Where a program can
+  observe the goal, the test that observes it comes first. Where none can, no
+  test is made up, and the worker says what shows the goal met.
+
+  3. A promise is written into the file from which its work will start, and no
+  longer into the boot note, which is written only before a compaction or a
+  clear. It landed the same night.
+
+  4. A rule of the curator's binds from the moment it is said. In the same turn
+  the coordinator corrects each text that states the old premise, and in the
+  same session it gives the skill writer the change. It landed on 18 December.
+
+  5. The list goes back to its first use. It holds what the curator remarks
+  while reading older messages, until the curator says that the reading is
+  done, and the candidates for principles. Points that are done or outdated
+  come off. This rule, too, landed on 18 December.
+
+  Fixes 1 and 3 needed no yes of the curator's. The skill writer made them, and
+  a fresh reader who knew only the skill checked the new text. Fixes 4 and 5
+  had to wait for that yes, until the curator let changes of the skill land
+  with their defaults, to be reviewed afterwards.
+worked: >-
+  After the change of the night, at 02:05 UTC, no commit touched the boot note
+  for the rest of 16 December. There were 8 on 17 and 6 on 18 December, and 23
+  to 37 on each of the three days before the change. An hour before it the
+  curator had objected to the habit once more, so which of the two did it
+  cannot be told.
+
+  The list did not get shorter: it had 73 points and 64K characters on 18
+  December. In the night of the study the coordinator had said that the 15
+  points which the study found done or outdated come off now. Two days later a
+  review of the week's talk found them still there, and then 12 of them went.
+open: >-
+  Whether a correction now reaches the skill in the same session had not been
+  seen yet. The candidates for principles still waited for the curator, some
+  since 14 December.
+from:
+  matter: 614f4579-5c5d.2 41766486-f90a.5
+  wrong: >-
+    a8ca08f8-5630.1,2 41766486-f90a.1,2,3,4 164c6c51-636a.1 943382c8-f654.2
+    975a754b-62b1.3 4d969819-b836.2 471b015c-f5bd.1,3
+  why: 614f4579-5c5d.1,2 2d7d009f-61a2.2,4 164c6c51-636a.2
+  method: >-
+    5b354c19-2a68.2,3 88694ca5-8349.2,3 74aafbfb-2529.4 0f072c05-5639.1
+    975a754b-62b1.1
+  done: >-
+    2d7d009f-61a2.5,6,7,8,9,10 fc5993e5-faf2.25,26 f6b36330-6d10.2
+    b5a979b5-8df8.1,2,4 427c6612-896a.1
+  worked: 2d7d009f-61a2.9 62357f96-8ba3.4
+  open: 926786aa-443e.10,15,16
+commits: >-
+  961ace7cb9 53c689dc43 the two fixes of the night, ee2e802658 the two of 18
+  December, 7c67a775f1 P-102, 422b23a683 the rule about the compiler's library,
+  37c466b0bf the points off the list
+workers: >-
+  a11d195407167e6bf the study, aa10c6e22567f53eb the skill writer of that
+  night, ab4c2fabcb097614d the wordings for P-102
+docs: >-
+  coordinator/process-engineering/held-list-loop-2026-12-16.md,
+  coordinator/process-engineering/week-review-2026-12-18/evidence/w4.md,
+  reviews/p102-test-first-2026-12-18.md
+phases: 91, 92
+kind: >-
+  corrections that do not change behaviour, a store that only fills, a rule
+  that loses to an older text
