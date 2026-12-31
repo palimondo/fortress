@@ -54,7 +54,7 @@ To look into a finding later, use what the gate keeps:
     $C $L/class-check/step7-one                                # the programs of the interpreter's suite that step 7 compiled, and the one library
     ( cd $L/microgpt-compiled/run-MicroGptQuick-*/c5/w/src && $OLDPWD/$C -run MicroGptQuick ../../../caches )      # a model program
 
-Outside a gate, `ant testCompiler`, `testLibrary` and `testOneLibrary` leave their programs' jars in `ProjectFortress/test-caches/`. A folder there can lack some of the library's jars, which are then given as more arguments: `$C ProjectFortress/test-caches/<folder> default_repository/caches/bytecode_cache/*.jar`.
+Outside a gate, `ant testCompiler`, `testLibrary`, `testOneLibrary` and `testPrelude` leave their programs' jars in `ProjectFortress/test-caches/`. A folder there can lack some of the library's jars, which are then given as more arguments: `$C ProjectFortress/test-caches/<folder> default_repository/caches-one/bytecode_cache/*.jar`, with `caches` in place of `caches-one` for the folder of `testPrelude`.
 
 ## What it does not see
 
