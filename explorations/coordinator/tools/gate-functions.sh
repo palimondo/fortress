@@ -8,10 +8,10 @@
 #   gate_compare <last-landed-summary> <this-summary>
 #                         prints the red lines (RED, EMPTY, COUNT DOWN, SUITE GONE), exit 1 if any;
 #                         the system-<i> rows are one suite split by sorted index, compared by their sum;
-#                         the four compiled tracks' rows (fast-compiler, fast-othercompiler, fast-library,
-#                         fast-onelibrary) are compared by their sum too, as "compiled-tracks", since a test
+#                         the five compiled tracks' rows (fast-compiler, fast-othercompiler, fast-library,
+#                         fast-onelibrary, fast-prelude) are compared by their sum too, as "compiled-tracks", since a test
 #                         moved between corpora moves its count between tracks (CLIMB-BATCH-42.md, "The merge");
-#                         failures and empty suites still count per row, and where any of the four tracks'
+#                         failures and empty suites still count per row, and where any of the five tracks'
 #                         own counts changed, one line, COUNT SUMMED (not red) or COUNT DOWN, gives the sum
 #                         and each track's count, before -> after; a line "# tests-after-gate<TAB>row<TAB>n<TAB>why" of the
 #                         last landed summary, a test that a repair added or took away after its gate, counts to that row.
@@ -70,9 +70,9 @@ gate_summary () {
 gate_compare () {
     awk -F'\t' '
       function key(s) { sub("^system-[0-9]+/", "system/", s)
-                        if (s ~ /^fast-(compiler|othercompiler|library|onelibrary)\//) s = "compiled-tracks"
+                        if (s ~ /^fast-(compiler|othercompiler|library|onelibrary|prelude)\//) s = "compiled-tracks"
                         return s }
-      function tracks(  i, n, p, t, out) { out = "" ; n = split("compiler othercompiler library onelibrary", p, " ")
+      function tracks(  i, n, p, t, out) { out = "" ; n = split("compiler othercompiler library onelibrary prelude", p, " ")
           for (i = 1; i <= n; i++) for (t in trk) if (index(t, "fast-" p[i] "/") == 1)
               out = out (out == "" ? "" : ", ") t " " ((t in tb) ? tb[t] : "absent") " -> " ((t in tc) ? tc[t] : "absent")
           return out }

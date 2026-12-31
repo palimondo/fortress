@@ -53,10 +53,11 @@ KNOWN = 'R-1\tNO BODY: area of T$Shape\tT$Square has no area(): int\tT$Square : 
 
 def tracks():
     folder(C + 'fast-onelibrary', ONE, 'OneTest')
-    folder(C + 'fast-compiler', PRELUDE, 'Compiled1')
-    folder(C + 'fast-othercompiler', PRELUDE, 'Other1')
+    folder(C + 'fast-compiler', ONE, 'Compiled1')
+    folder(C + 'fast-othercompiler', ONE, 'Other1')
     folder(C + 'fast-library', 'Library1')
-    put(C + 'fast-compiler/bytecode_cache/%s.jar' % PRELUDE, 'its own')
+    folder(C + 'fast-prelude', 'Prelude1')
+    put(C + 'fast-compiler/bytecode_cache/%s.jar' % ONE, 'its own')
 
 
 shutil.copytree(os.path.join(HERE, 'link-check'), at(T + 'link-check'))
@@ -74,13 +75,15 @@ echo "1,234 classes read, objects can be made of 5; 6 calls" ; cp "$1/nativewrap
 ''' % at('args'))
 args = lambda: open(at('args')).read()
 
-folder(L + 'onelib-jars', ONE)
+folder(L + 'onelib-jars', ONE, 'fortress.FlatString')
 folder(L + 'suite-compiled/prelude/root/pristine', PRELUDE, 'fortress.AnyType')
 tracks()
 rc, out = step('suites')
-check(rc == 0 and out.count('CHECKED\t') == 6 and 'NEW' not in out and out.count('1,234 classes\tnew 0\tknown none') == 6, 'the two libraries and the four tracks are read, and with nothing new it is green', rc, out)
-check(open(at(L + 'class-check/fast-library/bytecode_cache/fortress.AnyType.jar')).read() == 'fortress.AnyType' and open(at(L + 'class-check/fast-compiler/bytecode_cache/fortress.CompilerBuiltin.jar')).read() == 'its own',
-      'what a track did not compile of its library comes from the gate\'s, and what it did is its own', os.listdir(at(L + 'class-check/fast-library/bytecode_cache')))
+check(rc == 0 and out.count('CHECKED\t') == 7 and 'NEW' not in out and out.count('1,234 classes\tnew 0\tknown none') == 7, 'the two libraries and the five tracks are read, and with nothing new it is green', rc, out)
+check(sorted(os.listdir(at(L + 'class-check/fast-library/bytecode_cache'))) == ['Library1.jar', 'fortress.FlatString.jar', ONE + '.jar']
+      and sorted(os.listdir(at(L + 'class-check/fast-prelude/bytecode_cache'))) == ['Prelude1.jar', 'fortress.AnyType.jar', PRELUDE + '.jar']
+      and open(at(L + 'class-check/fast-compiler/bytecode_cache/%s.jar' % ONE)).read() == 'its own',
+      'what a track did not compile of its library comes from the gate\'s, the prelude for the prelude\'s track alone, and what it did is its own', os.listdir(at(L + 'class-check/fast-library/bytecode_cache')))
 check(os.path.exists(at(L + 'class-check/fast-compiler/bytecode_cache/Compiled1.jar')) and os.path.exists(at(C + 'fast-compiler/bytecode_cache/Compiled1.jar')), 'the tracks\' jars stand with the gate\'s logs too', os.listdir(at(C)))
 
 shutil.rmtree(at(C))
@@ -90,7 +93,7 @@ check(rc == 0 and 'CHECKED\tfast-compiler\t1,234 classes\tnew 0\tknown R-1 2\n' 
 
 tracks()
 shutil.rmtree(at(C + 'fast-compiler'))
-folder(C + 'fast-compiler', PRELUDE, 'Compiled2', answer=KNOWN + GONE + GONE)
+folder(C + 'fast-compiler', ONE, 'Compiled2', answer=KNOWN + GONE + GONE)
 put(L + 'onelib-jars/nativewrapper_cache/answer', GONE)
 rc, out = step('suites')
 check(rc == 1 and out.count('NEW\t') == 1 and 'NEW\tNO METHOD: help of T$Helper\tone-library 1, fast-compiler 2\thelp(): void of T$Helper, in run of T\n' in out, 'a new finding is red, named once, with each folder that has it', rc, out)
@@ -183,13 +186,13 @@ if os.path.isdir(BUILT + '/ProjectFortress/build/com'):
     def by_hand(*case):
         shutil.rmtree(at(L), ignore_errors=True)
         shutil.rmtree(at(C), ignore_errors=True)
-        for p, library in [(L + 'onelib-jars', ONE), (L + 'suite-compiled/prelude/root/pristine', PRELUDE), (C + 'fast-onelibrary', ONE)] + [(C + t, PRELUDE) for t in ('fast-compiler', 'fast-othercompiler', 'fast-library')]:
+        for p, library in [(L + 'onelib-jars', ONE), (L + 'suite-compiled/prelude/root/pristine', PRELUDE), (C + 'fast-prelude', PRELUDE)] + [(C + t, ONE) for t in ('fast-onelibrary', 'fast-compiler', 'fast-othercompiler', 'fast-library')]:
             subprocess.run([java, '-cp', asm, HERE + '/link-check/HandMade.java', at(p)] + (list(case) if p.endswith('fast-library') else ['NONE', 'mended']), check=True, env=env, stderr=subprocess.DEVNULL)
             (shutil.copy if p.startswith(C) else os.rename)(at(p, 'bytecode_cache/T.jar'), at(p, 'bytecode_cache/%s.jar' % library))      # a track's is read after T.jar, whose classes count
         return step('suites', LINK_TREE=BUILT)
 
     rc, out = by_hand('NO METHOD', 'mended')
-    check(rc == 0 and out.count('CHECKED\t') == 6 and 'NEW' not in out, 'classes made by hand, each in order: green', rc, out)
+    check(rc == 0 and out.count('CHECKED\t') == 7 and 'NEW' not in out, 'classes made by hand, each in order: green', rc, out)
     rc, out = by_hand('NO METHOD')
     check(rc == 1 and out.count('NEW\t') == 1 and 'NEW\tNO METHOD: help of T$Helper\tfast-library 1\thelp(): void of T$Helper, in run of T\n' in out, 'the same with a call of a method that is not there: red, and it is named', rc, out)
 else:

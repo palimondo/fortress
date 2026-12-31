@@ -236,7 +236,8 @@ test             - run all tests.  Includes compile
 testOnly         - together with -DtestPattern='SomeTestName' runs
                    only the junit test in class (not package) SomeTestName,
                    e.g., -DtestPattern='SyntaxAbstractionJUTest'
-testQuick        - only compiler tests, other compiler tests, library tests
+testQuick        - only compiler tests, other compiler tests, library tests,
+                   prelude tests
 testOneLibrary   - the compiled tests of one_library_tests, against the one
                    library (FORTRESS_LIBRARY=one); testFast runs them too
 testFast         - a subset of tests, excluding (some) slower ones
@@ -1134,21 +1135,34 @@ testOtherCompiler, testCruiseControl
     <mkdir dir="${test.results}"/>
     <mkdir dir="${PF}/test-tmp" />
     <delete quiet="true" dir="${test.caches}/fast-onelibrary"/>
-    <fastTrack id="onelibrary" library="one" classesFirst="${buildOne}">
+    <fastTrack id="onelibrary">
       <include name="**/OneLibraryJUTest.class"/>
     </fastTrack>
     <delete dir="${PF}/test-tmp" />
     <fail message="Tests expected to pass are failing!" if="tests.failed"/>
   </target>
 
+  <target name ="testPrelude" depends="compileAll"
+          description="Test the compiler's prelude: testFast's prelude track">
+    <mkdir dir="${test.results}"/>
+    <mkdir dir="${PF}/test-tmp" />
+    <delete quiet="true" dir="${test.caches}/fast-prelude"/>
+    <fastTrack id="prelude" library="" classesFirst="">
+      <include name="**/PreludeJUTest.class"/>
+    </fastTrack>
+    <delete dir="${PF}/test-tmp" />
+    <fail message="Tests expected to pass are failing!" if="tests.failed"/>
+  </target>
+
   <target name ="testQuick" depends="compileAll"
-          description="Test the native code generator: testFast's compiler, othercompiler and library tracks">
+          description="Test the native code generator: testFast's compiler, othercompiler, library and prelude tracks">
     <mkdir dir="${test.results}"/>
     <mkdir dir="${PF}/test-tmp" />
     <delete quiet="true" dir="${test.caches}/fast-compiler"/>
     <delete quiet="true" dir="${test.caches}/fast-othercompiler"/>
     <delete quiet="true" dir="${test.caches}/fast-library"/>
-    <parallel threadcount="3">
+    <delete quiet="true" dir="${test.caches}/fast-prelude"/>
+    <parallel threadcount="4">
       <fastTrack id="compiler">
         <include name="**/CompilerJUTest.class"/>
       </fastTrack>
@@ -1157,6 +1171,9 @@ testOtherCompiler, testCruiseControl
       </fastTrack>
       <fastTrack id="library">
         <include name="**/LibraryJUTest.class"/>
+      </fastTrack>
+      <fastTrack id="prelude" library="" classesFirst="">
+        <include name="**/PreludeJUTest.class"/>
       </fastTrack>
     </parallel>
     <delete dir="${PF}/test-tmp" />
@@ -1185,15 +1202,15 @@ testOtherCompiler, testCruiseControl
        12 runs at four threads, and in none of 12 with this value, the
        heap and stack that explorations/experiment/env.sh exports.
        FORTRESS_LIBRARY is pinned too, to the track's library attribute:
-       "one" where the track compiles against the one library, as the
-       onelibrary track does, and empty, the compiler's prelude, for the
-       others, whatever the shell that called ant exports. -->
+       "one", the one library, where the track does not say otherwise, and
+       empty, the compiler's prelude, for the prelude and misc tracks,
+       whatever the shell that called ant exports. -->
   <macrodef name="fastTrack">
     <attribute name="id"/>
-    <attribute name="library" default=""/>
+    <attribute name="library" default="one"/>
     <!-- Classes put before the build's, as bin/fortress_classpath puts the
          second set for the one library. -->
-    <attribute name="classesFirst" default=""/>
+    <attribute name="classesFirst" default="${buildOne}"/>
     <element name="tests" implicit="yes"/>
     <sequential>
       <mkdir dir="${test.results}/fast-@{id}"/>
@@ -1232,15 +1249,15 @@ testOtherCompiler, testCruiseControl
     <mkdir dir="${test.results}"/>
     <mkdir dir="${PF}/test-tmp" />
     <delete quiet="true" dir="${test.caches}"/>
-    <!-- The four big suites each dominate a track; everything else shares
-         the fifth, which starts when one of the four above it ends: parallel
-         starts its tracks in the order below. So the longest track, the one
-         library's, stands first, and the wall clock is that suite, not the
-         sum. No track reads another's caches or results, so the order
-         changes no result. -->
+    <!-- Each folder of compiled tests has a track; everything else shares
+         the last. Four run at once, and parallel starts its tracks in the
+         order below, the next when one ends. So the two longest stand
+         first, and the wall clock is the longer of them, not the sum. No
+         track reads another's caches or results, so the order changes no
+         result. -->
     <parallel threadcount="4">
       <!-- The compiled path against the one library, under its selection. -->
-      <fastTrack id="onelibrary" library="one" classesFirst="${buildOne}">
+      <fastTrack id="onelibrary">
         <include name="**/OneLibraryJUTest.class"/>
       </fastTrack>
       <fastTrack id="compiler">
@@ -1252,13 +1269,18 @@ testOtherCompiler, testCruiseControl
       <fastTrack id="othercompiler">
         <include name="**/OtherCompilerJUTest.class"/>
       </fastTrack>
-      <fastTrack id="misc">
+      <!-- What tests the compiler's prelude itself. -->
+      <fastTrack id="prelude" library="" classesFirst="">
+        <include name="**/PreludeJUTest.class"/>
+      </fastTrack>
+      <fastTrack id="misc" library="" classesFirst="">
         <include name="**/*JUTest.class"/>
         <include name="**/*JUTests.class"/>
         <exclude name="**/CompilerJUTest.class"/>
         <exclude name="**/LibraryJUTest.class"/>
         <exclude name="**/OtherCompilerJUTest.class"/>
         <exclude name="**/OneLibraryJUTest.class"/>
+        <exclude name="**/PreludeJUTest.class"/>
 
         <!-- Do not run the interpreter tests here. Only run the interpreter
              tests during nightly and CruiseControl testing. -->
@@ -1277,7 +1299,7 @@ testOtherCompiler, testCruiseControl
   </target>
 
   <target name="testUntil"
-          depends="compileAll"
+          depends="compileAll, testQuick"
           description="Run all unit and system tests expected to pass, halting on any errors or failures.">
     <mkdir dir="${test.results}"/>
     <mkdir dir="${PF}/test-tmp" />
@@ -1301,8 +1323,11 @@ testOtherCompiler, testCruiseControl
           <!-- Do not run the interpreter tests here. Only run the interpreter
                tests during nightly and CruiseControl testing. -->
           <exclude name="**/TopLevelEnvGenJUTest.class"/>
-          <exclude name="**/NightlyCompilerJUTest.class"/>
           <exclude name="**/OneLibraryJUTest.class"/>
+          <!-- testQuick has run these, each against its library. -->
+          <exclude name="**/*CompilerJUTest.class"/>
+          <exclude name="**/LibraryJUTest.class"/>
+          <exclude name="**/PreludeJUTest.class"/>
 
           <exclude name="**/*$*.class"/>
           <exclude name="**/SyntaxAbstractionJUTestAll.class"/>
@@ -1352,7 +1377,7 @@ testOtherCompiler, testCruiseControl
     <fail message="Tests expected to pass are failing!" if="tests.failed"/>
   </target>
 
-  <target name="testCruiseControl" depends="compileAll"
+  <target name="testCruiseControl" depends="compileAll, testQuick"
           description="Run all unit and system tests expected to pass.">
     <mkdir dir="${test.results}"/>
     <mkdir dir="${PF}/test-tmp" />
@@ -1374,12 +1399,11 @@ testOtherCompiler, testCruiseControl
         <fileset dir="${build}">
           <include name="**/*JUTest.class"/>
           <include name="**/*JUTests.class"/>
-          <include name="**/NightlyCompilerJUTest.class"/>
 
-          <!-- Because we are running both compiler tests and interpreter tests in CruiseControl,
-               we run NightlyCompilerJUTest instead of CompilerJUTest, to keep the cache consistent
-               between runs of the interpreter and compiler. -->
-          <exclude name="**/CompilerJUTest.class"/>
+          <!-- testQuick has run the compiler tests, each track in a cache of its own. -->
+          <exclude name="**/*CompilerJUTest.class"/>
+          <exclude name="**/LibraryJUTest.class"/>
+          <exclude name="**/PreludeJUTest.class"/>
 
           <!-- TopLevelEnvGen tests are broken, comment out for now -->
           <exclude name="**/TopLevelEnvGenJUTest.class"/>
@@ -1503,27 +1527,13 @@ testOtherCompiler, testCruiseControl
   </target>
 
   <target name="testCodegen" depends="compileAll"
-          description="Run CompilerJUTest.">
+          description="Run CompilerJUTest: testFast's compiler track.">
     <mkdir dir="${test.results}"/>
     <mkdir dir="${PF}/test-tmp" />
-    <junit printsummary="on"
-           haltonerror="off"
-           haltonfailure="off"
-           showoutput="yes"
-           fork="true"
-           maxmemory="${junitMem}"
-           errorProperty="tests.failed"
-           failureProperty="tests.failed">
-      <classpath refid="compile.classpath"/>
-      <jvmarg value="-Djava.io.tmpdir=${PF}/test-tmp" />
-      <jvmarg line="${fortressJvmFlags}" />
-      <formatter type="plain" usefile="true"/>
-      <batchtest fork="true" todir="${test.results}">
-        <fileset dir="${build}">
-          <include name="**/CompilerJUTest.class"/>
-        </fileset>
-      </batchtest>
-    </junit>
+    <delete quiet="true" dir="${test.caches}/fast-compiler"/>
+    <fastTrack id="compiler">
+      <include name="**/CompilerJUTest.class"/>
+    </fastTrack>
     <delete dir="${PF}/test-tmp" />
     <fail message="Tests expected to pass are failing!" if="tests.failed"/>
   </target>

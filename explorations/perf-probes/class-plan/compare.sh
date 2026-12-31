@@ -52,7 +52,7 @@ suites() {
     for lib in "" one ; do
         c=$W/caches-suite ; caches "$lib" "$c" ; rm -f "$W/plan-suites-${lib:-prelude}.txt"
         ( cd "$T/ProjectFortress"
-          if [ -z "$lib" ] ; then ls {compiler,other_compiler,library,parser}_tests/*.fss ; else ls one_library_tests/*.fss ; fi > "$W/suites-${lib:-prelude}.list"
+          if [ -z "$lib" ] ; then ls prelude_tests/*.fss ; else ls {compiler,other_compiler,library,parser,one_library}_tests/*.fss ; fi > "$W/suites-${lib:-prelude}.list"
           shell "$lib" "$c" "$W/plan-suites-${lib:-prelude}.txt" AllPrograms "$W/suites-${lib:-prelude}.list" ) > "$W/suites-${lib:-prelude}.log" 2>&1
         tail -n 1 "$W/suites-${lib:-prelude}.log"
     done
