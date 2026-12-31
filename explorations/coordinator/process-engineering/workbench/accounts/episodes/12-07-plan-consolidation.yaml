@@ -1,0 +1,101 @@
+episode: >-
+  PLAN consolidation at every landing: PLAN had grown from 186K to 293K
+  characters in five weeks, mostly finished work, since a landing was told to
+  keep the lines of landed batches and its check only pointed at stale ones; it
+  was cut to 151K, and a finished line left in it now fails the landing
+when: 2026-12-07 to 2026-12-08
+matter: >-
+  PLAN is the project's working plan, with its phases, the curator's answers
+  that the work waits for, and the parked items. After each batch a workflow,
+  the record landing, brings it in line with what landed. On 7 December the
+  curator saw the headings of PLAN pass by and said that they looked like past
+  work only. The curator had it consolidated at once, and wanted every landing
+  to do this from then on.
+wrong: >-
+  Phase 4 opened with 23 lines on batches that had landed, and many of its open
+  lines told mostly what had been built. The parked items took 189K characters.
+  The coordinator found it slow to say what comes next.
+why: >-
+  By the report of the worker that did the work, from the workflow's files and
+  the 190 commits to PLAN since the consolidation of 3 November:
+
+  The landing's brief ordered each landed batch's line to be kept, because a
+  script reads the batches from PLAN for the revival page, the project's public
+  account of itself. What a batch left for later was listed under its line, and
+  later landings rewrote the list there and did not move it.
+
+  The checking script, `plan-moves.py`, named a finished line as one to look
+  at, and the landing passed all the same. Since November the script also
+  skipped each line that a cleanup of the review queue had marked as closed,
+  since moving those was thought to be a consolidation's work and not a
+  landing's. The next cleanup of the queue settled 178 more items, and no
+  consolidation followed.
+
+  A landing touched only what its own batch had touched. Only at batch 35 did
+  the script show the landing the whole stale list, 139 lines, and that landing
+  took 175 lines out of PLAN, more than any other. The report concludes that a
+  landing moves what it is shown.
+
+  The coordinator's skill did not say when PLAN is to be consolidated.
+method: >-
+  1. One Opus worker did it in a worktree of its own while a batch ran, in 33
+  minutes and with 0.58M tokens, by the method of the consolidations before,
+  which the comment at the top of `PLAN.md` describes. Each closed line moves
+  word for word to PLAN-history, under one heading. Each open line whose text
+  has another home, such as a review-queue item or a ledger row, is cut to what
+  is asked, its default and a pointer to that home.
+
+  2. A list beside the report gives the ground for each of the 332 lines that
+  left, and a script checks that each stands in PLAN-history. 52 of them the
+  worker closed by its own judgement, most of them defaults of no great
+  consequence that had landed, which by a rule of the curator need no further
+  yes. The coordinator told the curator of these, since any of them can come
+  back from PLAN-history.
+
+  3. The same worker changed the landing. Its brief said to find out first,
+  from the files of the runs, why finished lines stay, then to improve the
+  workflow and not to design a new one, and to show what the changed check
+  would have found at the last landing. The line on a landed batch now goes
+  into PLAN-history, and the page's script reads it there. What a batch leaves
+  for later joins the step of the phase to which that work belongs.
+
+  4. `plan-moves.py` now fails on three kinds of finished line, also where the
+  batch did not touch the line: a landed batch, a line whose review-queue item
+  is settled, and a heading with nothing under it. A fourth kind, a line whose
+  ledger rows are all closed, was tried as a failure. It named seven lines that
+  cite a closed row and still owe a step, so it stayed a hint.
+not_taken: >-
+  That the review after each batch names the lines that the batch has finished,
+  as the curator had suggested. It had done so all along, and naming them had
+  moved nothing, since the landing's brief told its writer to keep them.
+worked: >-
+  Run on the state after the last landing before it, the new check would have
+  failed on 196 lines. The next two landings, on 8 December, ended with no
+  finished line in PLAN. The second took out 122 lines, most of them because a
+  triage of the review queue had settled 76 items that morning, and PLAN stood
+  at 130K characters after it.
+open: >-
+  The check knows a finished line only by its form or by its review-queue item.
+  Any other is still for the landing's workers to find. 25 lines of PLAN ask a
+  question or owe a step that no review-queue item holds, and 19 lines hold
+  findings of reviews on the way batches are run, most from October, and
+  nothing tells whether these were ever dealt with. They stayed as they were.
+from:
+  matter: 912826f9-6c9b.1,2 a83d47e3-b85e.1,4,5
+  wrong: 2ca59526-1bab.1,2
+  why: 2ca59526-1bab.2 08fd9238-276c.2 b0282a80-090b.9
+  method: 08fd9238-276c.3,4,5 4dd9cdfa-13c6.1,3,6
+  not_taken: a83d47e3-b85e.1 4dd9cdfa-13c6.4
+commits: >-
+  1ddbaf8706 the landing, 394fac7795 the consolidation, fa091c673e 65b0cace4e
+  the two landings after it
+workers: a9a8c1893502e4c0d the consolidation and the landing
+docs:
+  "coordinator/process-engineering/plan-consolidation-2026-12-07/REPORT.md,
+  coordinator/process-engineering/plan-consolidation-2026-12-07/evidence/\
+  moves.md, compile-ladder/climb-batch-38b/record-landing/mech-final.md,
+  compile-ladder/climb-batch-38c/record-landing/mech-final.md"
+phases: 83
+kind: >-
+  record that has to shrink, a check that only informs, a rule kept for a
+  script

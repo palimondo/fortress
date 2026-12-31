@@ -1,0 +1,91 @@
+episode: >-
+  /clear while a batch runs: the run goes on, but its agents write their
+  transcripts into the new session's folder; the coordinator watched the old
+  folder, took the run for hung, stopped two working agents, and put the wrong
+  diagnosis into two skills as a rule, until the review after the batch found
+  it
+when: 2026-12-07 to 2026-12-08
+matter: >-
+  A /clear empties the coordinator's context. Climb batch 38b was running as a
+  run of the Workflow tool when the curator wanted to try one, since the
+  coordinator had said that it did not know whether such a run outlasts it. The
+  coordinator prepared the boot note, which it reads first in a new context,
+  for both cases. After the /clear it was to find out which had happened.
+wrong: >-
+  A minute after the /clear the coordinator saw that the transcripts of the two
+  running agents had stopped changing, and called the run killed. It tried to
+  resume the run, and Claude Code refused, since the run was still running. The
+  coordinator then waited some eight minutes for a change in the same files,
+  called the run hung, stopped it with TaskStop and resumed it. The two agents
+  had been working all the time. The stop cost 0.59M tokens and 13 minutes of
+  their work. The agents that the resume started took over what the first two
+  had committed or left in their folders.
+why: >-
+  By the review after the batch: a /clear starts a new session in the same
+  process, with a new folder for transcripts. The agents went on writing there,
+  within 15 seconds of the /clear. The coordinator watched the folder of the
+  old session, whose path stood in the boot note.
+
+  Two signs that the run was alive were explained away. Claude Code said that
+  it was running, and refused a second start for that reason. And the
+  coordinator had looked with `ps` for Java and Ant alone, while one of the
+  agents was editing a file. Between its commands an agent is no process that
+  `ps` shows, so an empty list proves nothing.
+first_try: >-
+  Within 20 minutes of the stop the lesson stood in two skills: a /clear hangs
+  a run, so stop its task and resume it. This had been seen once, and the line
+  on the rule's source said so. The task for the skill writer gave the
+  diagnosis as a fact. The cold reader, who reads a changed skill without other
+  knowledge, set ten minutes of silence as the sign for the stop, and the
+  coordinator told the curator that a shorter wait could stop a live run. The
+  curator found the wait wasteful, and it became one minute without a change,
+  with no process of the agents in `ps`. A second cold read and the curator's
+  look at the page passed this too. All of them could judge whether the rule
+  can be followed. Nobody was asked whether the diagnosis was true, and the
+  shorter wait would have stopped a live run sooner.
+done: >-
+  The worker that reviewed the landed batch read the transcripts of all its
+  agents, to count what the run had cost. So it came upon those of the two
+  agents in the new folder, up to the second of the stop. The coordinator had
+  both skills corrected the same night, before the next run, and told the
+  curator that the diagnosis had been wrong.
+
+  The corrected rule is for the moment at which the coordinator would resume a
+  run: the boot note names one as running, and Claude Code's own notice does
+  not list it. A coordinator with an empty context cannot tell that there was a
+  /clear, so the rule does not begin with one. It says to look at the run's
+  folder, `subagents/workflows/<run>/`, which can lie under more than one
+  session folder of the project. If a file there changed in the last few
+  minutes, the run is alive. It is not stopped, which kills its agents in the
+  middle of their work, and not resumed, which starts them a second time. It is
+  resumed only when no file there has changed for some minutes and `ps` shows
+  no process of its agents either.
+worked: >-
+  The check-ins, timed messages that wake the session, had been armed before
+  the /clear and still came after it. The next run went on through a compaction
+  at 06:45. The corrected rule was not tried on a /clear.
+open: >-
+  What a /clear does to a worker that was started with the Agent tool is not
+  known. The rule does not say either what to do with a run that Claude Code
+  lists as running while its files do not change.
+from:
+  matter: 7081ca69-3de0.3 2e4b5ffc-049b.1,2 7baf2129-f368.3,4
+  wrong: 2dc4958b-8a36.1,2 0376ccec-e72b.2,4 b2b2d457-3a40.9,10
+  first_try: >-
+    16163b07-d73b.2 22b8dd9c-2bbf.2,4 a83d47e3-b85e.6,7 08fd9238-276c.7
+    48fd41f1-1f81.1
+  done: b2b2d457-3a40.9,11 7bab72a6-9a26.4
+  worked: 8e52c5df-d5b2.1 7bab72a6-9a26.1
+  open: 7bab72a6-9a26.5
+commits: >-
+  295757d7ad the wrong rule, abbb4aa1ce its shorter wait, e50d5d012d 0f849efd26
+  the correction, 416067aa4f after its cold read
+workers: >-
+  a6cf1e9aa77b67cc8 the review after the batch, a063f933724b3e8a3
+  aea40fb97592a84d2 the cold reads of the wrong rule, a6f22aca3b9e826d5 that of
+  the right one
+docs: reviews/batch-38b-review.md, reviews/batch-38c-review.md
+phases: 82
+kind: >-
+  a wrong diagnosis made a rule, a check that looks in the wrong place, a
+  lesson seen once

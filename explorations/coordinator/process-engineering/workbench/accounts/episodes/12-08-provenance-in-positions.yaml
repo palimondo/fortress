@@ -1,0 +1,69 @@
+episode: >-
+  POSITIONS, provenance in the curator's decisions: clauses on how a decision
+  came about were cut from ten entries, by one short scan in place of a
+  rewriting of all 108; two clauses that say whose words a decision holds were
+  cut too, since the scout's brief named them wrongly, and were put back
+when: 2026-12-08
+matter: >-
+  An entry of POSITIONS states what the curator decided, why and where it
+  holds. How it came about belongs in the history file. In a decision that the
+  coordinator had written down that morning, the curator found the
+  half-sentence "as R-1151's and R-1296's numerals did after climb batch 38b",
+  and asked what anybody who reads the decision again should do with it. The
+  curator then had the other entries checked for the like.
+wrong: >-
+  The clause broke a rule that the coordinator had read at its start. By its
+  own account it wrote one entry after the other in a hurry and tied the rule
+  to the case at hand. It left out a step that the same part of the skill
+  gives: for each sentence that is added, say which question of a reader it
+  answers, and take it out if there is none.
+first_try: >-
+  The coordinator set an Opus worker to rewrite all 108 entries in a worktree.
+  The curator asked whether that was worth it, since the record had been
+  consolidated under these rules only days before, and whether a scan would not
+  be enough. The worker was stopped after three minutes and had changed
+  nothing.
+method: >-
+  A Sonnet scout read the file and edited nothing. Its brief said what an entry
+  is to hold, gave the clause above as an example, and asked for each clause
+  that says only when, by whom, in which batch or on whose recommendation, or
+  how the decision came about, and that no reader would act on. It also said
+  what is no provenance: the reason of a decision, a pointer that a reader
+  follows, a clause on how decisions are made. The scout was to quote each
+  clause with a few words on why no reader acts on it, and to keep apart those
+  of which it was unsure. That took less than a minute and 110K tokens. It
+  listed 6 clear cases and 10 doubtful ones. The coordinator judged them, cut
+  the 6 and 5 of the doubtful ones itself, and kept 5. The history file has the
+  old text of each.
+correction: >-
+  The curator asked at once whether some provenance is not warranted, and what
+  the instructions say. By them, the words that say whose decision something is
+  stay in the entry. When the curator answers a long proposal with a short yes,
+  the yes takes on the gist and not each sentence, so what the coordinator had
+  proposed stays marked as its own. Two of the cuts had taken such words: "the
+  coordinator's proposal, to which the curator answered 'OK'", and "The curator
+  took it on the coordinator's recommendation". Both were put back within the
+  minute.
+
+  The scout had listed both as clear cases, since its brief named "on whose
+  recommendation" among the things to cut. The coordinator had written the
+  brief so, and had itself told the curator before the scan that it expected
+  both to be found.
+worked: >-
+  Ten entries lost a clause for good, the one that the curator had found among
+  them.
+from:
+  matter: 13011933-5d54.1,2 74ae6846-8b58.1
+  wrong: 97499b5e-b4a4.1 aa710656-1981.1,2,3
+  first_try: f799b37f-997d.1 f13eabd7-f5f0.1,2,3,4 3208d2ce-5b9f.1,2
+  method: 3208d2ce-5b9f.3,4 5e212281-2277.1,2
+  correction: fede24b5-a148.1,3 211f2fc0-d0c4.1,2,3,4
+  worked: 5e212281-2277.1 97499b5e-b4a4.1
+commits: >-
+  3b169b71d3 the first clause, 4df930d355 the eleven cuts, 686063c379 the two
+  put back
+workers: a63ece4eaba658b77 the stopped rewriting, a23ec7eb66cfdc885 the scan
+phases: 84
+kind: >-
+  how it came about inside a decision, a scan in place of a rewriting, a brief
+  that names the wrong thing to cut

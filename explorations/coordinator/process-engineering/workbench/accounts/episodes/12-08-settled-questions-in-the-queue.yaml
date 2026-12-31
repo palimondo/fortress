@@ -1,0 +1,121 @@
+episode: >-
+  Review queue triage: 77 of the 102 questions that waited for the curator were
+  settled or stale, and behind 33 of them a wrong default had landed, since
+  every role asked whether the record names an answer, and none whether two
+  defensible answers are left; that test now stands in the brief of each batch
+  role
+when: 2026-12-08
+matter: >-
+  The review queue holds the questions that wait for the curator's word.
+  Meanwhile a batch builds a default. On 8 December the coordinator told the
+  curator what climb batch 38b had landed on three of them. One of these asked
+  whether `g: RR64[3] = [0 1 3]`, a list of whole numbers at a declared array
+  type, holds `RR64` values.
+wrong: >-
+  The compiled checker refused this program, the batch had left it so, and the
+  row in the gap ledger said that the reading is the curator's. The curator
+  called the answer obvious, since the declared type of the array gives the
+  type of its numbers. Six stations had passed the question on as open: the
+  review inside batch 36b, which filed the row; the planner of batch 38; Fable,
+  the largest model, which checked that plan; the rung's worker with its
+  skeptic, the second worker who tries to refute the change; the review after
+  batch 38b; and the coordinator.
+why: >-
+  By the coordinator's account:
+
+  The curator's decision on numerals, as POSITIONS has it, lacked a condition
+  from its first wording on. A rule for several numerals together holds only
+  where no declared type fixes them. The revised specification had said so
+  since the day after the decision. The entry in POSITIONS was never brought in
+  line, and workers read the entry.
+
+  The worker read the decision as a list of places, did not find the elements
+  of an array on it, and stopped there. Its brief had told it to leave the case
+  open, since the plan had named it as an open question.
+
+  From then on each role checked whether the question was described rightly,
+  and carried it on as a fact. Fable looked for questions that the plan did not
+  name. This one was named, so Fable only found it described too narrowly,
+  widened it, and left it open.
+
+  Under all this lay a sentence of the skills, to send the curator any choice
+  that the record does not settle. In the coordinator's words, which the
+  curator called a good framing: agents read it literally, so every gap in the
+  text becomes a question for the curator, and nothing tells them to reason
+  first from the design's intent and plain sense.
+method: >-
+  1. The test, in the brief of every worker that judged a question: it is open
+  only where two defensible answers remain after the team's text, the library
+  as the team wrote it, the curator's decisions, the design's intent and plain
+  sense. Each brief opened with the one case above as the fault to be mended.
+
+  2. The queue. Three Sonnet scouts took a third each and gave every item one
+  verdict, with its source, in one line: settled and landed right, settled and
+  landed wrong, stale, open, or unsure. That took four minutes. An Opus judge
+  then read all 102 items itself, in 22 minutes. It was told to take the
+  scouts' verdicts as leads and not as findings, and that calling a settled
+  thing open is the very fault. An answer that would bend a decision of the
+  curator was to go to the curator as a question, and never to land as a
+  repair. Scouts and judge together took 0.8M tokens.
+
+  3. The record. Sentences such as "which the curator has not decided", in
+  FACTS and in the ledger, send a question to every worker whose brief cites
+  them. One Opus worker found 63 of them and judged each by the same test,
+  taking the verdict of the triage where there was one. Another rewrote 40
+  entries and 30 rows so that they state the rule.
+
+  4. The batch script. The head of every brief states the test once. Each item
+  that a role sends on opens with its kind: open question, a question that
+  would change a decision, settled and to be fixed, or a matter of form. Only
+  the first two go to the curator, and the stage that merges the rungs applies
+  the test again. The planner applies it to the open questions of its own plan.
+
+  5. The curator's order, now in the decision on cleaning up defects as the
+  work goes (P-180): an obvious error that a landing's review finds needs no go
+  of its own. It goes into the next batch beside its target.
+worked: >-
+  Of the 102 items, 25 stayed for the curator, 11 of them open questions and 14
+  that touch a decision. 41 had landed right, 3 were stale, and 33 wrong
+  defaults went into batch 39 as repairs. The judge did what the scouts alone
+  would not have done: of the items that the scouts had left open or unsure, it
+  settled 16.
+
+  Of the 63 sentences 44 were settled, and 13 were small choices that the
+  coordinator could keep. The 6 open ones all stood in the queue already.
+
+  All five items that batches 38b and 38c had sent to the curator failed the
+  test. By the review of 38c, settling what had been carried as the curator's
+  questions cost 2.47M tokens in the hours of that batch, the triage included.
+open: >-
+  The sentence in the coordinator's skill still stood, since a change of what
+  reaches the curator needs the curator's yes to its words. The first run with
+  the new test in its briefs, that of climb batch 39, had only started at
+  23:04.
+from:
+  matter: ff03a45f-30d8.2 da61a3ad-de28.1
+  wrong: 8fbf52db-7adc.1,5 3d8e78b9-abb8.2 32007f35-2bce.2 0ea5d32f-8672.1,2
+  why: >-
+    3219f792-a198.1 29338b62-9f5d.3,4,5 e95b41cd-7882.2 0ea5d32f-8672.1,2,3
+    32007f35-2bce.5 de4863eb-c632.2
+  method: >-
+    1657e14b-b0c5.2 d124502b-5de7.1,4 79a4676f-99da.1,3 b396096c-f098.1
+    262053c2-82bc.1,2 3259407e-b79d.2,3 e0c4d167-507a.1
+  worked: >-
+    20e19bce-dd91.2,3,4 5f451731-0f8c.1,3,4 b1fc873a-abb9.2 d3cab338-fc35.5,8
+  open: e60fda77-acb3.4 100c38ef-2749.1
+commits: >-
+  71832ba12d the row filed, 4978a9b16e the condition in the specification,
+  cd0cbc25bf the condition in the decision, 7514cd1961 the two rows, 5fd44d1779
+  the order on obvious errors, 1edad3218a the batch script
+workers: >-
+  a50b5c51591f9c560 ae2134739c3427d09 a97ee1304b65d8ebb the scouts,
+  ae5353d963c61acef the judge, abfc943b934cdd3ae the sentences,
+  aa44b68ce993fdae5 their rewriting, a72c472a2fc1767e1 the batch script
+docs: >-
+  reviews/review-queue-triage-2026-12-08.md,
+  reviews/open-markers-sweep-2026-12-08.md, reviews/batch-36b-review.md,
+  reviews/batch-38c-review.md
+phases: 84
+kind: >-
+  questions that are none, a rule read by the letter, a test for what reaches
+  the curator

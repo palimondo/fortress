@@ -1,0 +1,82 @@
+episode: >-
+  Quiet times, the rule to say nothing about a running batch, hid that work had
+  stopped: a batch landed while the curator slept, the next run waited for a
+  go, and four hours passed without a message; since then a chat message goes
+  out when a landing ends and when work comes to wait for a go
+when: 2026-12-07 to 2026-12-08
+matter: >-
+  In the night to 7 December the curator gave the launch of climb batch 38 with
+  "Go for next climb batch!", added "OK run autonomously", and went to sleep.
+  By its plan the batch was three runs, one after the other. The coordinator's
+  skill told it to say nothing about a running batch until it lands or fails,
+  and to answer a check-in, a timed message that wakes the session, with "."
+  alone.
+wrong: >-
+  Run 1 landed at 10:41 UTC, and by about 13:30 its landing work was done and
+  run 2 was ready to launch. The coordinator held run 2 back for a go of its
+  own and told nobody. At the next check-in it wrote ".", and nothing else. The
+  one notification to the phone, sent at the landing, had said that nothing
+  waited on the curator. At 17:28 the curator asked why nothing was running
+  anymore. Having heard nothing, the curator had not known either whether the
+  session could be compacted. After the idle hours its whole context, 528K
+  tokens, had to be loaded again.
+why: >-
+  By the coordinator's own account it took the go to be for run 1 alone, since
+  the plan calls each run a batch, and did not ask how far the go reached
+  before the curator went to sleep. Then it took the stop for routine progress,
+  about which the rule says to keep quiet. The rule had been written for a
+  batch that runs. It did not mention work that has stopped and waits.
+done: >-
+  The curator gave a go for all runs of batch 38, for as long as the weekly
+  quota lasted. With that, run 3 needed no go of its own. It was to start once
+  run 2 had landed and had been reviewed, and its landing work was done.
+
+  The skill now says that one chat message goes out when the record landing,
+  the last work after a batch, ends, or when work comes to wait on a go. It
+  holds the result and the go that is needed, and nothing else. The skill says
+  that this goes before the other rules on quiet times, also before the "." at
+  a check-in, and gives the reason: without the message the work waits, and the
+  curator does not know it. A notification to the phone goes out for such a
+  wait too, and names the go.
+second_case: >-
+  The next morning the same rule did harm in another place. After a compaction
+  the coordinator tells the curator where it thinks the work stands, and the
+  skill told it to leave out a running batch there. The curator read that climb
+  batch 39 waited for a go, and asked how that could be while a run was going.
+  The coordinator changed nothing at first, and offered to propose a new rule.
+  The curator called it common sense, to be fixed at once. This account now
+  names a running batch, by the stage that it is in and by whether its run has
+  stopped.
+worked: >-
+  Runs 2 and 3 were launched without a wait. Each landing after that got its
+  message when its landing work ended, the first at 04:54 while the curator
+  slept, with the words that nothing waited. In the evening of 8 December the
+  curator, before going to sleep, gave a go for all runs of climb batch 39 at
+  once, and the coordinator wrote into the boot note what this go covers: each
+  run to its end, its review, its landing, and the launch of the next.
+open: >-
+  What the coordinator answers at a check-in while the curator is watching. The
+  curator had asked about a row of "." and half-sentences whether that is good
+  communication. The coordinator proposed to write one line when something has
+  changed, and nothing otherwise, and got no answer. The skill kept the ".".
+from:
+  matter: cb835945-31bd.1 be9da13b-9384.1 08884eec-859f.3
+  wrong: >-
+    45ee2ca8-7df0.1,3,6 9aee0227-9026.1,2,3 524872c0-e886.1 0f0bcb4c-2e83.1
+    7081ca69-3de0.1
+  why: 45ee2ca8-7df0.2 9aee0227-9026.3
+  done: >-
+    68b4f120-ad7a.1 00b968ce-ae7b.2 9aee0227-9026.4,6 192f445c-e6cf.2
+    72265392-7f9d.1
+  second_case: >-
+    2bcf878b-ecd3.1 68a10434-3263.1 108a061d-1ff8.7,8 946e23c9-2e59.1
+    5c570b74-04a8.1
+  worked: >-
+    b2b2d457-3a40.1,3 c9592cf1-9ed5.1 46669513-0167.1,3 30d7932f-975d.1,3,4
+  open: 8d006fec-8e85.1 08884eec-859f.4,6
+commits: >-
+  793ed1d85f the message in the skill, fc8f639476 cc4ccf7a97 the running batch
+  in the summary
+docs: reviews/batch-38b-review.md
+phases: 82, 84
+kind: a rule applied past its reason, the curator left without news

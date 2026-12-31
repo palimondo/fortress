@@ -1,0 +1,70 @@
+episode: >-
+  Boot note: the curator's wish to be told what had landed, items 636 to 638,
+  was written down as three questions to prepare, right beside the quoted
+  words, and after the compaction the coordinator followed the note and not the
+  words, with three workers for questions that nobody had asked for
+when: 2026-12-08
+matter: >-
+  Before a compaction the curator said: "Let's compact and then review landed
+  defaults 636-638, one-by-one, while run 3 is climbing." A landed default is a
+  question that a batch met and built one way while the curator had not decided
+  it. The curator wanted to learn what had been built.
+wrong: >-
+  After the compaction the coordinator started two workers on the history of
+  the three points and one on test programs, in order to put three open
+  questions to the curator. It announced later that the third needed no
+  question any more. Twenty minutes after the compaction the curator stopped
+  this, and asked where the thread had been lost. The three workers cost 1.1M
+  tokens.
+why: >-
+  The boot note is what the coordinator reads first after a compaction. The
+  coordinator had quoted the curator's words at its head. Below them, in the
+  list of what to do, it wrote "the asks of review-queue items 636, 637 and
+  638", and "Run the ask's probes and archaeology first". That is the procedure
+  of its skill for an ask, a question that the curator is to decide. After the
+  compaction it followed the list and not the quoted words. By its own account
+  the thread had broken when it wrote the note.
+
+  A first correction, before the compaction, had missed this. The coordinator
+  had read "one-by-one" as an order never to put two of the three together, and
+  told the curator so. The curator answered that nothing of the kind had been
+  suggested. The coordinator then changed in the note which of the three go
+  together, and left them as questions to prepare.
+done: >-
+  The note was corrected with the curator's own sentence, "Not reviewing these
+  as open decisions before next climb, but learning of what landed". It now
+  says what the curator is told on each of the three: what was built, a small
+  program that shows it, why it was built so, and what it means in the tree.
+  The decision stands unless the curator reverses it. The test programs were
+  stopped. The two histories were done by then and gave the reasons for the new
+  form.
+
+  For the third point the coordinator still pointed back to its earlier
+  message, in which it had treated the point as a question. The curator asked
+  whether the correction changes nothing about how to present it. Then the
+  coordinator told the second and the third together once more, since one rule
+  decides both.
+worked: >-
+  The second point, told in this way with a program of one line, showed the
+  curator an error at once. Six steps of review had passed it as an open
+  question.
+open: >-
+  That a landed default is told to the curator as something built, and not put
+  as a question, stood in the boot note only, and in no skill.
+from:
+  matter: ff03a45f-30d8.1,2
+  wrong: 70ce46d7-6c14.2,3,4,5 1d9b3fc6-0161.1,5 941314d9-8639.1,5
+  why: >-
+    7bab72a6-9a26.2,3 36d3561b-6fa1.1,2 a3074c93-ec33.1,4 cb636d1e-f498.2,3,4
+  done: cb636d1e-f498.5,6,7 a508e637-5730.2 7304f933-233c.1,2,3
+  worked: 8fbf52db-7adc.1 32007f35-2bce.2
+commits: >-
+  c6d69a9f90 the note as first written, 1011ad7cc2 the correction of the form,
+  f10c8d2222 that of the frame
+workers: >-
+  adae07ebdf2c11a59 a9f2714df6d697cbd the histories, a050446766f4ac323 the test
+  programs
+phases: 84
+kind: >-
+  an order changed by its paraphrase, a boot note followed in place of the
+  words

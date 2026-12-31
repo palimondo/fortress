@@ -1,0 +1,78 @@
+episode: >-
+  Stale evidence in the record: ledger row R-1323 was filed from a run on a
+  tree older than its repair, and a failure that the test script itself had
+  caused went into PLAN as a wall, since its message resembled a known row's;
+  since then a drafted row is run again before it is filed, and a failure is
+  reduced to its cause before it goes into PLAN
+when: 2026-12-08
+matter: >-
+  A probe closed a row of the gap ledger on the day on which it had been filed.
+  It also struck one of the targets proposed for climb batch 39, since there
+  was no defect behind it. The curator asked how something can be checked and
+  then found done already, and whether a step that repairs things fails to
+  update the record.
+wrong: >-
+  The row, R-1323. The defect was real. An audit ran a program under the
+  interpreter at 07:47, on the tree from which batch 38c had started, and
+  drafted a row for its failure. At 08:20 a rung of that batch repaired it. It
+  closed no row, since there was none yet. At 09:30 the batch landed. At 09:48
+  a worker filed the audit's drafts on the landed tree as they stood.
+
+  The wall, a failure said to stop microGPT, was no defect at all. The compiled
+  ladder is a set of 53 small programs that show in order what stops microGPT
+  on the compiled path. On 30 November one of them died with a message that a
+  known row, R-537, holds as well. The note on the ladder called it that row's
+  kind. PLAN took it over from there on 7 December, the ladder's second run on
+  the next day repeated it, and the coordinator proposed it as a target and
+  promised it a row. Nobody had checked it in eight days.
+why: >-
+  Nobody asked on which commit the drafted rows had been seen. The worker that
+  filed them was told to add each one, and to change a draft only where the
+  ledger's tool refuses it. The rung's skeptic had run the very same program on
+  the old and the new code that morning. The writer who updated FACTS after the
+  batch saw from the skeptic's report that the row was probably stale, and
+  since a row is closed only on a run, a probe was noted as owed.
+
+  Nobody had reduced the ladder's failure to its cause. Its message says that
+  something could not be read and advises to link again. That was literally
+  true. The ladder's script compiled the program, and never the component
+  behind the interface that the program imports. With that component compiled
+  the program ran as under the interpreter, up to another wall that was known.
+  The boot note and PLAN had repeated the ladder's note faithfully, and no step
+  between a probe's note and PLAN asked for a program that shows the cause.
+done: >-
+  The probe that was owed ran both on the landed tree and wrote a smallest
+  program for the wall. The row was closed and the wall went out of PLAN. The
+  ladder's script now links each program with what it imports.
+
+  Two rules went into the skills after a cold read. Whoever files a drafted row
+  runs its program first on the tree as it stands, unless the report shows that
+  run. The result decides whether the row is added, narrowed or dropped. And
+  before a failure goes into PLAN as a wall, or into a batch's target, a probe
+  reduces it to its cause. The cause can be a defect that gets a row of its
+  own. It can be the gap of a known row, if the smallest program shows it. Or
+  it is a fault in the way the program was run, such as a step that the script
+  left out, and then there is no wall. That a message is like a known row's
+  message says nothing about the cause.
+worked: >-
+  That evening three drafts of another worker were run again on the tree before
+  they were filed. All three still failed. One belonged to an older row, which
+  was rewritten with the run, and two became rows.
+from:
+  matter: f03c8ca9-1365.2,3,4 fd681e6e-d667.1,2,3
+  wrong: d0a7bc8c-d71d.1,2,4
+  why: d0a7bc8c-d71d.3,5
+  done: d0a7bc8c-d71d.6,7,8 33914d0a-fe53.2 41a66589-d4bf.1
+  worked: c13f14f7-a766.3 7e18487c-7e32.5
+commits: >-
+  a0cfc66722 06a75965cd 979ac74797 the two rules, 1a06e1754e the ladder's
+  script
+workers: >-
+  a3f89d056780b0a83 the probe, ab0281cf88c98b672 the audit, af02c6392d8ae3106
+  the filing of its drafts, a93feb34ce7e2175c the drafts run again
+docs: >-
+  compile-ladder/plan-39/probes/owed-rows/REPORT.md,
+  compile-ladder/plan-38/probes/ladder.md,
+  compile-ladder/climb-batch-38c/record-landing/entries-report.md
+phases: 84, 85
+kind: record filed from an old run, a cause taken from a likeness
