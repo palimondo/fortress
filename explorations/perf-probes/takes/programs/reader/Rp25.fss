@@ -1,0 +1,11 @@
+component Rp25
+export Executable
+object Bx[\T\](v: T) end
+trait Tt
+end
+object Ob extends Tt
+  m[\U\](x: U): U throws ForbiddenException = x
+  m(a: ZZ32, b: ZZ32): (ZZ32, ZZ32) = (a, b)
+end
+run(): () = println("valid")
+end

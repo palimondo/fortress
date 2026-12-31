@@ -1,0 +1,12 @@
+component Rq03f
+export Executable
+object Bx[\T\](v: T) end
+m[\U\](x: U): Bx[\U\] = Bx[\U\](x)
+m[\A, B\](a: A, b: B): Bx[\(A, B)\] = Bx[\(A, B)\]((a, b))
+run(): () = do
+  n: ZZ32 = 3
+  println(m(n).v)
+  (p, q) = m(n, "s").v
+  println(q)
+end
+end

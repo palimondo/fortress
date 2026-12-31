@@ -1,0 +1,11 @@
+component Rp13
+export Executable
+object Bx[\T\](v: T) end
+trait Tt
+end
+object Ob extends Tt
+  m[\U extends Any\](x: U): U = x
+  m(): () = ()
+end
+run(): () = println("valid")
+end

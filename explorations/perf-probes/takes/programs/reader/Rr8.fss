@@ -1,0 +1,16 @@
+component Rr8
+export Executable
+trait X[\nat n\] end
+object O1 extends X[\1\] end
+trait Up
+  f[\U\](u: U): String where [\nat n\]{U extends {X[\n\]}} = "up"
+end
+object Ob extends Up
+  f[\U\](u: U): ZZ32 where [\nat k\]{U extends {X[\k\]}} = 3
+end
+run(): () = do
+  u: Up = Ob
+  s: String = u.f(O1)
+  println(s)
+end
+end

@@ -1,0 +1,11 @@
+component Rp07
+export Executable
+object Bx[\T\](v: T) end
+trait Tt
+  m(a: ZZ32, b: ZZ32): ZZ32 = a
+end
+object Ob extends Tt
+  m[\U\](x: U): U = x
+end
+run(): () = println("invalid-no-meet")
+end

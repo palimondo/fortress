@@ -1,0 +1,15 @@
+component Ro3
+export Executable
+trait X[\nat n\] end
+object O1 extends {X[\1\]} end
+trait T
+  f[\nat n, U extends X[\n\]\](u: U): String = "T"
+end
+object S extends T
+  override f[\U extends Object\](u: U): String = "S"
+end
+run(): () = do
+  t: T = S
+  println(t.f(O1))
+end
+end

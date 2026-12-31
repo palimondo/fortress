@@ -1,0 +1,17 @@
+component RwOrd3
+export Executable
+trait X[\nat n\] end
+object O1 extends X[\1\] end
+sx[\nat k\](x: X[\k\]): ZZ32 = k
+trait Ab
+  a[\nat n, U extends X[\n\]\](u: U): String = "Ab " n
+end
+object Oa extends Ab
+  a[\U\](u: U): String where [\nat n\]{U extends {X[\n\]}} = do x: X[\n\] = u; "Oa " sx(x) end
+end
+run(): () = do
+  o: Ab = Oa
+  println(Oa.a(O1))
+  println(o.a(O1))
+end
+end

@@ -1,0 +1,11 @@
+component Rp04
+export Executable
+object Bx[\T\](v: T) end
+trait Tt
+end
+object Ob extends Tt
+  m[\U\](x: U): Bx[\U\] = Bx[\U\](x)
+  m[\A\](a: A, b: A): Bx[\(A, A)\] = Bx[\(A, A)\]((a, b))
+end
+run(): () = println("valid")
+end

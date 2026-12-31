@@ -1,0 +1,11 @@
+component Rq22f
+export Executable
+m[\U\](x: U): U = x
+m[\A extends Object, B extends Object\](a: A, b: B): (A, B) = (a, b)
+run(): () = do
+  n: ZZ32 = 3
+  println(m(n))
+  (p, q) = m(n, "s")
+  println(q)
+end
+end

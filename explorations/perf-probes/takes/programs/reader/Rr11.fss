@@ -1,0 +1,7 @@
+component Rr11
+export Executable
+object Tg[\nat n\](v: ZZ32) end
+f(x: Tg[\n\]): Any where [\nat n\] = "one"
+f(x: Tg[\k\]): Any where [\nat k\] = "two"
+run(): () = println(f(Tg[\3\](1)))
+end

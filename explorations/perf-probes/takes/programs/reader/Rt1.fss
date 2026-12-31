@@ -1,0 +1,9 @@
+component Rt1
+export Executable
+trait In
+  low[\U\](x: U): U where { U extends Object } = x
+  low(a: ZZ32, b: ZZ32): ZZ32 = b
+end
+object W extends In end
+run(): () = println(W.low(3))
+end

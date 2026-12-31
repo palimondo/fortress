@@ -1,0 +1,16 @@
+component RwOrd
+export Executable
+object Tg[\nat n\](v: ZZ32) end
+trait Ab
+  a[\T\](x: Tg[\n\], t: T): String where [\nat n\]
+  af[\T\](self, x: Tg[\n\], t: T): String where [\nat n\]
+end
+object Oa extends Ab
+  a[\nat n, T\](x: Tg[\n\], t: T): String = "a " n " " t
+  af[\nat n, T\](self, x: Tg[\n\], t: T): String = "af " n " " t
+end
+run(): () = do
+  o: Ab = Oa
+  println(o.a(Tg[\3\](1), "s") " " af(o, Tg[\3\](1), "s"))
+end
+end

@@ -1,0 +1,37 @@
+component RwB
+export Executable
+trait X[\nat n\] end
+object O1 extends X[\1\] end
+object O2 extends X[\2\] end
+sx[\nat k\](x: X[\k\]): ZZ32 = k
+fnOf[\U\](u: U): (() -> String) where [\nat n\]{U extends {X[\n\]}} = do
+  x: X[\n\] = u
+  fn () => "fn " sx(x)
+end
+loopOf[\U\](u: U, k: ZZ32): ZZ32 where [\nat n\]{U extends {X[\n\]}} = do
+  x: X[\n\] = u
+  SUM[i <- 0#k] (1 + sx(x))
+end
+rec[\U\](u: U, k: ZZ32): ZZ32 where [\nat n\]{U extends {X[\n\]}} = if k = 0 then do x: X[\n\] = u; sx(x) end else 10 + rec(u, k - 1) end
+tyc[\U\](u: U, a: Any): String where [\nat n\]{U extends {X[\n\]}} =
+  typecase a of
+    X[\n\] => "same"
+    else => "other"
+  end
+hof[\U\](u: U, f: X[\n\] -> ZZ32): ZZ32 where [\nat n\]{U extends {X[\n\]}} = f(u)
+inGen[\S extends X[\2\]\](s: S): String = (fnOf(s))() " " loopOf(s, 3) " " rec(s, 2) " " tyc(s, O2) " " hof(s, fn (x: X[\2\]): ZZ32 => 5 sx(x))
+trait M
+  dfn[\U\](self, u: U): (() -> String) where [\nat n\]{U extends {X[\n\]}} = do x: X[\n\] = u; fn () => "mfn " sx(x) end
+  dd[\U\](u: U, k: ZZ32): ZZ32 where [\nat n\]{U extends {X[\n\]}} = if k = 0 then do x: X[\n\] = u; sx(x) end else 10 + self.dd(u, k - 1) end
+end
+object Mo extends M end
+run(): () = do
+  println((fnOf(O1))() " " (fnOf(O2))())
+  println(loopOf(O1, 4) " " loopOf(O2, 4))
+  println(rec(O1, 3) " " rec(O2, 3))
+  println(tyc(O1, O1) " " tyc(O1, O2))
+  println(hof(O1, fn (x: X[\1\]): ZZ32 => 7))
+  println(inGen(O2))
+  println((dfn(Mo, O2))() " " Mo.dd(O2, 2))
+end
+end
