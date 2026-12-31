@@ -1,4 +1,4 @@
-(* On the compiled path, an NN32 above 2^31 and an NN64 above 2^63 print their unsigned values through the prelude's asString, println and string concatenation. *)
+(* On the compiled path, an NN32 above 2^31 and an NN64 above 2^63 print their unsigned values through the library's asString, println and string concatenation. *)
 component UnsignedPrintingCompiled
 export Executable
 

@@ -1,4 +1,4 @@
-(* Compiled against the compiler's prelude, the run time's grain knob, read through the helper nativeHelpers runtime.loopChunk, is 16 where FORTRESS_LOOP_CHUNK is unset. *)
+(* On the compiled path, the run time's grain knob, read through the helper nativeHelpers runtime.loopChunk, is 16 where FORTRESS_LOOP_CHUNK is unset. *)
 component GrainKnobDefaultCompiled
 export Executable
 

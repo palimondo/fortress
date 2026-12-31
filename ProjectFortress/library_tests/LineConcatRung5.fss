@@ -24,7 +24,7 @@ export Executable
 (*) longer than its two halves, each half comes back out of a substring, the
 (*) whole equals its halves joined by the character with code point 10, and
 (*) the space and the empty separator are denied.  The newline is built with
-(*) makeCharacter(10) (CompilerBuiltin.fsi:481) rather than written as a
+(*) char(10) rather than written as a
 (*) string escape, so that the test pins the operator and not the lexer.
 (*)
 (*) The four blocked programs write the left operand as a juxtaposition,
