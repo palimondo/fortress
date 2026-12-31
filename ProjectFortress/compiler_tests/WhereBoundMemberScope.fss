@@ -1,0 +1,39 @@
+(* In the body of a member, a call by the name alone finds what the type has where the member's own where clause holds: a method that states the same condition, and not the inherited one that it overrides there; in a member without a clause the inherited one (basic/trait-parameters.tex, section "Where Clauses"). *)
+component WhereBoundMemberScope
+export Executable
+
+trait Shown
+  tell(): String
+end
+object Word extends Shown
+  tell(): String = "word"
+end
+trait Sized[\E\]
+  size(): String = "sized"
+  told(e: E): String where { E extends Shown } = e.tell()
+end
+object Bag[\E\](e: E) extends Sized[\E\]
+  size(): String where { E extends Shown } = "bag " || told(e)
+  size(n: ZZ32): String = "of " || n
+  states(): String where { E extends Shown } = size() || ", " || size(1)
+  other(): String = size(2)
+end
+object Bits[\nat b\](n: ZZ32) extends Sized[\String\]
+  size(): String where { b > 0 } = "bits"
+  low(): Bits[\b-1\] where { b > 0 } = Bits[\b-1\](n - 1)
+  states(): String where { b > 0 } = size() || " " || low().n
+end
+object Plain[\E\](e: E) extends Sized[\E\]
+  without(): String = size()
+end
+
+run(): () = do
+  b = Bag[\Word\](Word)
+  assert(b.states(), "bag word, of 1", "a member that states the condition")
+  assert(b.other(), "of 2", "an overload without a clause, in a member without one")
+  assert(Bits[\1\](7).states(), "bits 6", "a size condition")
+  assert(Plain[\String\]("").without(), "sized", "an inherited method")
+  println("PASS")
+end
+
+end

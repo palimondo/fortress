@@ -1,4 +1,4 @@
-(* An object's generic method whose where clause bounds its static parameter implements the abstract method that has the same bound in its header, and a call through the trait runs it. An object's method whose where clause bounds the object's static parameter implements an abstract method that the object has under the same condition or a narrower one. An object that has an abstract method at no instance, since the condition fails at the type that it writes, implements none. *)
+(* An object's generic method whose where clause bounds its static parameter implements the abstract method that has the same bound in its header, and a call through the trait runs it. An object's method whose where clause bounds the object's static parameter implements an abstract method that the object has under the same condition or a narrower one. An object that has an abstract method at no instance, since the condition fails at the type or the size that it writes, implements none. *)
 component WhereBoundImplementsAbstract
 export Executable
 
@@ -39,6 +39,15 @@ trait Told[\E\] extends { Sized where { E extends A } }
 end
 object Untold extends Told[\String\] end
 object Halves[\E\](e: E) extends Told[\String\] end
+trait Halved[\nat b\]
+  half(): ZZ32 where { b > 0 }
+  name(): String = "halved"
+end
+object Halving[\nat b\]() extends Halved[\b\]
+  half(): ZZ32 where { b > 0 } = b DIV 2
+end
+object Zero extends Halved[\0\] end
+halfOf[\nat k\](h: Halved[\k\]): ZZ32 where { k > 0 } = h.half()
 sizes(s: Sized): ZZ32 = s.size() + mag(s)
 ofSame[\E extends A\](e: E): ZZ32 = sizes(Same[\E\](e))
 
@@ -51,6 +60,8 @@ run(): () = do
   assert(ofSame(B()), 11, "inside a generic function whose bound gives the condition")
   assert(Untold.name(), "told", "an object that has neither the entry nor the abstract method with a clause")
   assert(Halves[\B\](B()).name(), "told", "a generic object, at a type that it writes")
+  assert(halfOf(Halving[\6\]()), 3, "a method whose where clause states a size condition")
+  assert(Zero.name(), "halved", "an object at a size at which the abstract method is not there")
   println("PASS")
 end
 

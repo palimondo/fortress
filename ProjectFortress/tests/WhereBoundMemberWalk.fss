@@ -1,4 +1,4 @@
-(* A member whose where clause constrains a static parameter of its trait or object is missing from an instance at which the constraint fails, so an overload beside it, or the method that it overrides, runs there, and an abstract one asks for nothing; at any other instance it runs (trait-parameters.tex, section "Where Clauses"). *)
+(* A member whose where clause constrains a static parameter of its trait or object, a type or a size, is missing from an instance at which the constraint fails, so an overload beside it, or the method that it overrides, runs there, and an abstract one asks for nothing; at any other instance it runs (trait-parameters.tex, section "Where Clauses"). *)
 component WhereBoundMemberWalk
 export Executable
 
@@ -38,6 +38,9 @@ object Lst[\E\](a: E) extends { Ord[\Lst[\E\]\] where { E extends Ord[\E\] } }
   lt(o: Lst[\E\]): Boolean where { E extends Ord[\E\] } = a.lt(o.a)
   size(): ZZ32 = 1
 end
+object Bits[\nat b\]() extends Teller[\Plain\]
+  size(): ZZ32 where { b > 0 } = 2
+end
 
 run(): () = do
     w = Holder[\Word\](Word)
@@ -51,6 +54,8 @@ run(): () = do
     assert(p.told(Plain), "any", "and where it fails")
     assert(w.size(), 1, "a method that overrides an inherited one, where its constraint holds")
     assert(p.size(), 0, "and the inherited one, where it fails")
+    assert(Bits[\1\]().size(), 2, "and where a size condition holds")
+    assert(Bits[\0\]().size(), 0, "and where it fails")
     assert(w.asked(), "asked", "a method that implements an abstract one under the same constraint")
     assert(Silent.told(Plain), "any", "an object that does not have the abstract method")
     assert(w.mixed(Word, 1), "word", "a generic method, where its constraint holds")
