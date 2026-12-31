@@ -1,8 +1,8 @@
-<!-- Report of the probe members, 31 December 2026: its methods rung, and in a part of its own, at the end, its second rung, the object expressions. For each: what the branch brings and how a rung takes it, how each test fails before it, what was run and compared, and what is left open; also what the curator has to decide on R-773. Beside it: DESIGN.md, the design; record.md, what the record takes over; plan-versus-table.sh, the check of the class plan; way-a.patch and way-d.patch, the two trials for R-773; READER.md, what the reader of the methods rung found. trial-members.patch is the design's trial, and the code replaces it. By an Opus worker. -->
+<!-- Report of the probe members, 31 December 2026: its methods rung, and in parts of their own its second rung, the object expressions, and its third, a member that states its condition itself. For each: what the branch brings and how a rung takes it, how each test fails before it, what was run and compared, and what is left open; Beside it: DESIGN.md, the design; record.md, what the record takes over; plan-versus-table.sh, the check of the class plan; way-a.patch, the trial of the way not taken for R-773; decision-record.md, the reasoning behind the specification's change; READER.md, what the reader of the methods rung found. trial-members.patch is the design's trial, and the code replaces it. By an Opus worker. -->
 
 # Members: which methods a type has
 
-The branch is `probe/members`, from `d1bbbfa4ca`. This is its first rung, the methods. The second has its own part at the end, "The second rung: object expressions".
+The branch is `probe/members`, from `d1bbbfa4ca`. This is its first rung, the methods. The second and the third have parts of their own: "The second rung: object expressions" and "The third rung: a member states its condition itself".
 
 ## What the branch brings
 
@@ -111,66 +111,9 @@ The count stage, one run each, on `d1bbbfa4ca` and then on `c9aba6ece8`, with th
 
 The tables are equal, 0 errors, and so are the two outputs but for their seconds. In a profile the table holds about 5% of the samples, nearly all in comparing parameter types, which it does once for each pair. There was nothing to gain. The answers it reuses were audited in a copy that computes each again: 83,137 reused, none different. `PureList` and `Generator2`, which have many calls on their own types, take as long as before (23 and 1 s, before 22 and 1 s, one run each). `MethodSizeJUTest` passes.
 
-## R-773: what the curator has to decide
+## R-773: decided
 
-**The question.** A type extends another only under a condition, as `object Bag[\E\](e: E) extends { Sized where { E extends Num } }`. Which of its own members does it have where the condition fails? Today it has them all, and each body is checked as if the condition held. So `lt` of a list of functions can be called, and the program dies (R-773).
-
-**Two ways are left, and with both the call that dies is refused:**
-
-- **Way (a):** a member that redeclares only what comes in under the condition is there only under it, and is checked under it. Every other member is always there, and is checked without the condition.
-- **Way (d):** every member is always there, and is checked without the condition, unless its own `where` clause states the condition. Then it is there, and is checked, exactly where the clause holds:
-
-```
-object Lst[\E\](a: E, b: E) extends { Ord[\Lst[\E\]\] where { E extends Ord[\E\] } }
-  size(): ZZ32 = 2
-  lt(o: Lst[\E\]): Boolean where { E extends Ord[\E\] } = a.lt(o.a)
-end
-```
-
-As today, (c), is out by P-151. That every member is there only under the condition, (b), is out by the specification's `List`, whose `=` stands outside the condition.
-
-**I would take (d).** It is the team's form: `Specification-1.0-frozen/appendices/internal-document.tex`, "`where` Clauses on Methods", has a square root of `IntegerValue` `where { NOT negative }`, and a coercion of `LinearSequence[\T, n\]` `where { T extends BinaryWord[\b\] }`, each on a parameter of its trait. And the specification has the rule for sizes already: "A member of a trait or object whose own size condition is false at an instance does not exist at that instance" (`basic/trait-parameters.tex`, "Where Clauses"). What a type has can be read off its declaration. For (a) I know no source, and it takes members away that need no condition (`WayA1`, `WayA2`). The price of (d) is 23 clauses in the tests. The libraries need none.
-
-I tried both as patches on this branch's end, `way-a.patch` and `way-d.patch`, over one set of tests: the 28 of `compiler_tests/` and the 5 of `one_library_tests/` that have to do with a conditional extension.
-
-| what | (a) | (d) |
-|---|---|---|
-| both libraries | compile, and no line changes. One class differs, the closure in the body of `List`'s `=` | the same |
-| `one_library_tests/XXXOneLibraryRunListOfPairsEquality`, which dies today, with the library compiled so | right, `PASS` | the same |
-| members of gated programs that need a clause | 12, in 3 programs | 23, in 8 programs, and a field that has to become a getter |
-| `lt` of a list of functions (`programs/R773.fss`) | the call is refused, 'No such method Lst[\Fn\].lt.' | the body is refused until `lt` has its clause; then the call, 'its where clause requires Fn to extend Ord[\Fn\]' |
-| `size(): ZZ32 = 1` in `Bag`, where `Sized` declares `size` (`WayA1`) | `Bag[\Fn\](…).size()` is refused | runs |
-| `isEmpty(): Boolean = size() = 0` beside it (`WayA2`) | refused, also where the condition holds, since `isEmpty` is always there and `size` is not | runs |
-| `tag(): String = "of " a.name()`, which redeclares nothing (`WayA3`) | needs the clause | needs the clause, and so does `lt` |
-| six bodies that use the condition in an argument or a result (`CondArg`) | five are refused | four are refused |
-| a field whose initial value uses the condition (`programs/FieldCond.fss`) | compiles, and dies at run time: the patch does not close this | refused. A field takes no clause, a getter does |
-| a method added to the conditional supertype | takes that method from the subtypes where the condition fails | takes nothing from them |
-
-**The 23 members of (d):** `CondExtendChecker` (`lt`, `plus`), `CondExtendDottedMemberCall` (`lt`, `bare`, `dotted`, `functional`, `read`, `dottedToo`), `TypeClauseBoundMemberCall` (`size` twice, `cdot`, `cfun`, `odot`, `ogen`, `ofun`, `clo`; the field `kept`), `CondExtendValueParamsCompiled` (`lt`), `XXXCondExtendRefuseChecker` (`lt`, `plus`), `AccessorTypeWhereBound` (`x`), `CondExtendInheritedMember` (`lt`), and `ObjectExpressions` (`load`, `onto`). For (a) it is those of `CondExtendDottedMemberCall` without `lt`, those of `TypeClauseBoundMemberCall` without `size`, and `x`. With the clauses written, each of these programs does under (d) what its test asks. In `TypeClauseBoundMemberCall` two calls also have to leave out a static argument, for the second defect below.
-
-**What the trial of (d) showed besides:**
-
-- **A member with a clause counts as the body of an abstract method that comes in under the condition,** exactly where its clause holds. The same clause or a wider one is accepted, and a narrower one refused, 'has no concrete implementation': also through a trait, and for functional methods (`programs/ImplGen.fss`, `ImplNarrow.fss`).
-- **In a generic function,** the bounds of the function give the condition: `f[\T extends Num\](b: Bag[\T\]) = b.size()` runs, and without the bound the call is refused (`ImplGen`, `FnRefuse.fss`).
-- **An object expression** reads its clauses in the same way, and one inside a member with a clause has that clause too (`ObjClause.fss`).
-- **The two accessors:** a getter's or a setter's own clause was not read at all. That is a defect without (d) as well, so `9cb7b06ed8` mends it on this branch.
-- **Among overloads at run time,** R-1821 stood in the way, and `0b50f0b812` of `dispatch` ends it. With that commit, (d) needs one line more, since the code generator reads a member under the conditions of the type's entries (`STypesUtil.analyzerInside`; it is in the patch). Then `OverD.fss` runs right.
-
-**Defects near it, on today's code as well,** each with an expected failure in `compiler_tests/` and a draft row in `record.md`:
-
-- **A member whose clause fails counts as an implementation.** `object Bag[\T\](t: T) extends Sized  size(): ZZ32 where { T extends Shown } = 1 end` is accepted, and `Bag[\Plain\]` runs `size` as a `Sized` (`WhereClauseMemberImplementsAbstract.test`). (d) ends this, and (a) leaves it open.
-- **A generic functional method with a clause on its type's parameter** is refused where a call writes its static argument (`XXXFunctionalMethodWhereStaticArgument`). Without the written argument it runs. With `takes` the call is accepted, and the test is promoted there. Beside it stands `XXXFunctionalMethodTypeConditionCompiled` on `probe/dispatch`: a clause that names one of two parameters of the type. Both would be mended with (d).
-
-Walk does not read a member's clause at a dotted call (R-777), so it runs `ImplNarrow`. After the switch-over the checker refuses that on both paths.
-
-**What the specification says after it.** The paragraph on conditional extension (`basic/trait-parameters.tex`, "Where Clauses") has the sentence "The constraints hold while the entry itself and the declaration's members are checked, as if they were in the declaration's own `where` clause."
-
-- With (d): "The constraints hold while the entry itself is checked. The declaration's members are checked without them. A member whose own `where` clause states a constraint on a static parameter of its trait or object is checked with it, and does not exist at an instance where it is false: a call of it there is a static error, and it implements no abstract method there." The paragraph on size conditions then says the same of sizes, and the two can become one.
-- With (a): "The constraints hold while the entry itself is checked, and while a member is checked that redeclares only members inherited through conditional entries. Such a member does not exist at an instance where the entry's constraints are false. The other members are checked without the constraints."
-
-Both change P-151's sentence that "its members are checked with the condition holding".
-
-**Both patches are trials,** with no tests of their own. Some messages are poor: with (a) for a bare name ('Variable '_|…' not found.'), with (d) for a getter, a setter or an inherited method whose clause fails ('has no getter called shown'). An earlier state of this report said that no gated test changes with (a). That was wrong: the set that I ran left out `TypeClauseBoundMemberCall` and `AccessorTypeWhereBound`, and `CondExtendDottedMemberCall` had fewer members then.
+Which of its own members a type has where the condition of an `extends` entry fails was the curator's question. He decided it on 31 December 2026: every member is always there, unless its own `where` clause states the condition. That is the third rung, "The third rung: a member states its condition itself", at the end.
 
 ## What stays, and why
 
@@ -179,7 +122,7 @@ Of the brief's rows:
 - **R-77, R-78:** P-60 keeps cover out of the general subtype test. The programs of the two rows are refused as before.
 - **R-1852:** the table has the listed type's method on `self`. The choice of the declaration then refuses the call at a size. `takes` tries it.
 - **R-1513:** open for walk.
-- **R-773:** the curator's, above.
+- **R-773:** the third rung.
 - **R-1303, R-1846, R-375, R-597, R-1312:** the object expressions.
 
 Of the open rows in the files that I edited, these are near and not mended:
@@ -188,7 +131,7 @@ Of the open rows in the files that I edited, these are near and not mended:
 |---|---|
 | R-1438, R-1582 | an order by receiver or by specificity, not membership: `dispatch`, `takes` |
 | R-725, R-545 | whether several bodies cover an abstract method; the table gives the bodies |
-| R-1776, R-1716, R-1308, R-1764, R-1085, R-604 | counting of parameters and conversions: `takes` |
+| R-1776, R-1308, R-1764, R-1085, R-604 | counting of parameters and conversions: `takes` |
 | R-1742, R-751, R-752, R-756 | a type that names a variable of a `where` clause. The table finds the method; no compiled class carries the variable |
 | R-1634 | the value of a reference keeps the trait's own static parameter; nothing about which declaration it is |
 | R-918, R-1544, R-835, R-813, R-814 | the rules between components, and imports |
@@ -350,3 +293,116 @@ On `1b706049d2`, three other workers beside (load 8 to 12):
 - **Walk stops at an operator that a function has as a static parameter,** '** bug! Expect all oprefs to be top level ODOT', with an object expression and without: `sq[\T extends Joins[\T, ODOT\], opr ODOT\](t: T): T = t ODOT t`. It is the place that R-1519 names, `Evaluator.getOp`. So of `ObjectExpressions` all but `folded` and `grown` runs under walk.
 - **Walk counts an overridden functional method where a coercion decides,** 'Ambiguous coercion': a new expected failure, `tests/XXXOverrideBesideCoercionWalk.fss`, and a draft row in `record.md`.
 - **A compile that ends with an error of no text prints nothing and exits 0,** and makes no jar. I met it when a call had no candidate left and no reason for it. The reader's find 2 is the same, with a program, and `0d1eb9099e` mends that program. The hole itself is open: an error without a text is not counted.
+
+# The third rung: a member states its condition itself
+
+## What it brings
+
+**The curator's decision on R-773, on both paths.** Every member of a type is there at each instance, and its body is checked without the conditions of the `extends` entries. A member whose own `where` clause states a condition on its type's static parameter is there, and is checked, exactly where that holds:
+
+```
+object Lst[\E\](a: E, b: E) extends { Ord[\Lst[\E\]\] where { E extends Ord[\E\] } }
+  size(): ZZ32 = 2
+  lt(o: Lst[\E\]): Boolean where { E extends Ord[\E\] } = a.lt(o.a)
+end
+```
+
+- **One place says which condition a member has:** `Members.stated`, read from `Signature`, beside the conditions of the entries. So the checks, the calls, the scope of a body and the class plan have it from the table that they read already.
+- **A size condition is read there too,** since the specification says the same of both. Before, a call alone read it. So `size(): ZZ32 where { b > 0 }` counted as the body of an abstract `size` also at `b` 0, and a call at 0 was refused where an inherited `size` is there.
+- **What nobody asks any more is gone:** `KindEnv.withExtendsConditions`, which laid the entries' conditions over all members, its copies in `OverloadingChecker` and `TypeWellFormedChecker`, the 45 lines of `unmetWhere` in `Functionals`, and walk's `FGenericFunction.checkWhere`. All of them were the revival's.
+- **A member with a clause is the body of an abstract method** exactly where its clause holds. The same clause as the entry's or a wider one is accepted, and a narrower one is refused, 'has no concrete implementation'.
+- **The message names the condition** for a method, a getter, a setter, an inherited member, and a call by the name alone: 'Method Holder[\String\].shown is not applicable: its where clause requires String to extend Shows.'
+- **A condition that a type can never meet asks for nothing.** `object Untold extends Told[\String\] end` was refused for the abstract methods that `Told[\E\]` has only where `E extends A`. This was so on `d1bbbfa4ca` for a conditional entry too.
+- **Walk reads a member's clause** in the place where it read a member's size condition: a call is refused, an overload beside it or the method that it overrides runs, and an abstract one asks for no body. R-777, R-1313 and R-870 end, and what is left for walk is under "What stays".
+- **The libraries need no clause.** One class of the one library changes, the closure in the body of `List`'s `=`, and with it a list of pairs is compared compiled as under walk.
+
+## How a rung takes it
+
+| commit | what |
+|---|---|
+| `5da53d7511` | the tests of the checker, and the clauses in the gated programs |
+| `458360afa3` | the tests of walk; a type that never meets a condition; the coercion; an expected failure |
+| `1dbb6f3c03` | walk's code |
+| CHECKERCOMMIT | the checker's code, with the deletions |
+| SPECCOMMIT | the specification |
+
+It stands on the two rungs before it, which end at `a52f6e2279`. In the merge with them, `08aa324956`, only a comment in `compiler_tests/ObjectExpressions.fss` met.
+
+## Why this way
+
+`decision-record.md` has the reasoning. The four ways, with (a) and (d) tried as patches over one set of 33 tests:
+
+| what | (a): a member that redeclares only what the entry brings is there under its condition | (d): a member states the condition itself |
+|---|---|---|
+| members of gated programs that need a clause | 12, in 3 programs | 23, in 8 programs, and a field that becomes a getter |
+| `size(): ZZ32 = 1` in `Bag`, where `Sized` declares `size` (`programs/WayA1.fss`) | refused where the condition fails | runs |
+| `isEmpty(): Boolean = size() = 0` beside it (`WayA2`) | refused everywhere | runs |
+| a field whose initial value uses the condition (`FieldCond`) | compiles, and dies at run time | refused |
+| a method added to the conditional supertype | takes that method from the subtypes where the condition fails | takes nothing from them |
+| a source | none | the team's internal notes, "`where` Clauses on Methods", and the rule on sizes |
+
+(b), every member under the condition, is out by the specification's `List`, whose `=` stands outside it, and (c), as it was, by P-151. `way-a.patch` shows (a), and what was `way-d.patch` is the code now.
+
+## The clauses in the gated programs
+
+Each program asks what it asked. The clause stands before the `=`; nothing else of the line changes, but for `kept` and the two calls below.
+
+| program | members | clause added |
+|---|---|---|
+| `CondExtendChecker` | `lt`, `plus` | `where { E extends Ord[\E\] }`, `where { E extends Add[\E\] }` |
+| `XXXCondExtendRefuseChecker` | `lt`, `plus` | the same two |
+| `CondExtendDottedMemberCall` | `lt` | `where { E extends Ord[\E\] }` |
+| | `bare`, `dotted`, `functional`, `read`, `dottedToo` | `where { E extends Shown }` |
+| `CondExtendValueParamsCompiled` | `lt` | `where { E extends Ord[\E\] }` |
+| `one_library_tests/CondExtendInheritedMember` | `lt` | `where { E extends Ord[\E\] }` |
+| `AccessorTypeWhereBound` | the getter `x` | `where { T extends Marked }` |
+| `ObjectExpressions` | `load`, `onto` | `where { T extends Heavy }` |
+| `TypeClauseBoundMemberCall` | `size`, `cdot`, `cfun`; `size`, `odot`, `ogen`, `ofun`, `clo` | `where { T extends Shape }` |
+
+- **The field:** `kept: ZZ32 = x.side` is `getter kept(): ZZ32 where { T extends Shape } = x.side`. The same file keeps a field `kept` in the object whose own `where` clause gives the bound.
+- **Two calls** in that file leave out a written static argument: `cfun[\String\](c, "a")` is `cfun(c, "a")`, and `ofun[\String\](o, "a")` is `ofun(o, "a")`. `XXXFunctionalMethodWhereStaticArgument` shows why, and `takes` ends it.
+
+## How each test fails before it
+
+| test | before |
+|---|---|
+| `XXXCondExtendRefuseChecker`, 11 errors now | 4 errors. The call that died, a field, and bodies that use the condition in a call, in an argument, as a result or in a coercion are accepted |
+| `XXXWhereClauseMemberImplementsAbstract`, 3 errors, a plain test of the defect until now | compiles |
+| `one_library_tests/OneLibraryRunListOfPairsEquality`, an expected failure until now | dies at its run, `ClassCastException` |
+| `WhereBoundImplementsAbstract` | 'has no concrete implementation in the object Untold', in `Halves`, and in `Zero` |
+| `XXXWhereBoundDottedCallChecker`, 14 errors now | 9. With my own first code the call `own()` by the name alone still passed; the test found it |
+| `tests/WhereBoundMemberWalk` | 'its own =/= any' at the first instance that breaks a clause |
+| `tests/WhereBoundDottedCallWalk`, `tests/WhereBoundOwnParamMethodCallWalk`, expected failures until now | the refused call runs |
+| `tests/GenericMethodTraitWhereWalk`, one too | `ClassCastException` |
+| `XXXWhereBoundFunctionCall`, `CondExtendDottedMemberCall`, `CondExtendCoercionCompiled`, `WhereBoundMemberScope` | pass before too: they hold what the change must keep |
+
+## What was run
+
+RUNS
+
+## The rows
+
+- **R-773 ends,** `XXXCondExtendRefuseChecker`.
+- **R-1716 ends.** Its program is rightly refused: the coercion uses the condition and does not state it. It stands in `XXXCondExtendRefuseChecker` now. With the clause the coercion runs, on both paths (`CondExtendCoercionCompiled`, was `XXXCondExtendCoercionCompiled`). That such a coercion is refused where its clause fails is `takes`' third rung: on this branch `CoercionStatesConditionRefused` of `probe/takes` still compiles, and dies when it runs.
+- **R-777, R-1313, R-870 end,** walk's.
+- **The draft row** on `WhereClauseMemberImplementsAbstract` is not to be opened.
+- **R-774 stays,** below.
+
+## For `probe/together-2`
+
+- **`programs/OverD.fss` as a test,** once this rung and `0b50f0b812` of `dispatch` stand together: a member with a clause among overloads that a call chooses at run time. The line that it needs, in `STypesUtil.analyzerInside`, is in this rung: it was the last reader of `KindEnv.withExtendsConditions`, and without it the code generator would read a member under conditions that the checker no longer gives it. So nothing but the test is left to add there.
+- **`XXXWhereBoundOverrideCompiled` can be mended there.** Compiled, a member whose clause fails runs in place of the method that it overrides: the class of the object holds its own method for every instance. So `Bag[\Plain\](Plain).size()` gives `bag` and not `sized`, without a word. It is so on `d1bbbfa4ca` too, and walk was wrong as well until this rung. `dispatch`'s arms test a clause, so what is missing is that the class plan offers both declarations: `Members.Named.running` would have to keep a declaration that another replaces, where that other one has a condition which it does not have. Read, not tried.
+- **`cfun[\String\]` and `ofun[\String\]`** in `TypeClauseBoundMemberCall` get their static argument back.
+
+## What stays
+
+- **R-774:** walk, and the compiled run time in a type test, take a conditional `extends` entry as holding at every instance. That is the entry's condition and not a member's, and it is not small: walk builds a type's supertypes before it knows whether the condition's types are finished, and its rules at load rest on them. So under walk `object Silent extends Mid[\Plain\] end` is still asked for the abstract methods of an entry that `Plain` does not meet. After the switch-over the checker decides these.
+- **Under walk, among generic functional methods of one name** the choice does not read their clauses: `tests/XXXGenericFunctionalMethodWhereAtCallWalk` stops now with the condition that fails, where it stopped in the body before.
+- **R-342** gives `tests/TraitConditionBesideGenericOperatorWalk` another verdict on a second run, from walk's cache, on `d1bbbfa4ca` too. It is judged with an empty cache.
+
+## For the reader
+
+- **A condition that names a static parameter of the member itself,** as the team's `coercion[\nat b\] … where {T extends BinaryWord[\b\]}`, is left to the call (`Members.stated`).
+- **`Members.never`:** a condition that names no variable at all and does not hold. One that names a parameter but can hold at no instance still counts as possible, and an object is then asked for what it brings.
+- **`FTypeGeneric.reset`** is one line beside the task. After a program that walk refused inside an instantiation, each later program in the same JVM left its functional methods unfinished, and an expected failure passed by that. More of walk's refusals come from inside an instantiation now.
+- **An object that inherits a member with a clause and is itself without parameters** (`Ob extends Tr[\String\]`) is decided once for all, at its declaration.

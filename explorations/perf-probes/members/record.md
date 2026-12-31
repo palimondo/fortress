@@ -25,7 +25,7 @@
 ## Rows that change
 
 - **R-1513** stays open for walk, by P-209. Compiled, `O.x` is refused, 'O has no getter called x' (`XXXMemberNotProvided`, with a generic object, a type variable, and a member that only one arm of a union has). Walk runs all four and prints 2.
-- **R-773** stays, for the curator's choice. The report has the evidence for the ways (a) and (d).
+- **R-773:** the third rung ends it, below.
 - **R-1852** stays. It is no question of membership: `self` has the listed type's functional method in the table, and the choice of the declaration refuses the call. It belongs to `takes`.
 - **R-77, R-78** stay, by P-60.
 - **R-1303, R-1846, R-375, R-597, R-1312**: the object expressions, the second rung.
@@ -39,7 +39,7 @@
 
 - a type that extends a conditional trait at itself overflows the stack in the checker: `trait Celled[\E extends Object\] extends { Shown where { E extends Shown } }`, `object InCell extends { Shown, Celled[\InCell\] }`. Whether `InCell` extends `Shown` asks the condition, and that asks the same again | implementation gap (checker) | `basic/trait-parameters.tex`, "Where Clauses" | `ProjectFortress/compiler_tests/XXXCondExtendAtItselfCompiled.fss` | siblings: R-1825, which ended only the loops through type variables. On `d1bbbfa4ca` too; walk runs it. The repair would be in `TypeAnalyzer.condition`, where a condition that is asked already answers no; its cost has to be measured, since the open questions are part of the memo's key (`READER.md`).
 
-- a method whose own `where` clause does not hold at an instance counts there as the body of an inherited abstract method: `object Bag[\T extends Object\](t: T) extends Sized size(): ZZ32 where { T extends Shown } = 1 end` is accepted, and `Bag[\Plain\](Plain)`, given as a `Sized`, runs `size` | implementation gap (checker) | `basic/traits.tex`, "Method Declarations"; `basic/trait-parameters.tex`, "Where Clauses" | `ProjectFortress/compiler_tests/WhereClauseMemberImplementsAbstract.test` | siblings: R-773, R-777. On `d1bbbfa4ca` too; walk runs it. Way (d) of R-773 ends it (`way-d.patch`).
+- (The draft on `WhereClauseMemberImplementsAbstract` is not to be opened: the third rung ends the defect.)
 
 ## Facts whose text changes
 
@@ -142,3 +142,52 @@ All of `scala_src/useful/STypesUtil.scala`, but for the last two.
 | `AbstractMethodChecker.checkObjectExpression`, `traceObjectExprMethods` | the check of the inherited abstract methods, switched off since "the typechecker needs for object expression types to have names" | `checkObjectDeclaration`, which reads it as an object |
 | the comment in `Functionals` on the "bogosity" of `self` in an object expression | a naked method call is rewritten after the check, to work around `self` having the type of the supertraits alone | not needed: `self` has the expression's own type |
 | `compiler/desugarer/ObjectExpressionVisitor.java`, gone since `9e6082f875` | the lifting | `ObjectExpressions.lifted`. Their container for a mutable variable lives on in the code generator's cell |
+
+# The rung of a member's own condition: what the record takes over
+
+"Before" is `a52f6e2279`, the two rungs above. The code is `1dbb6f3c03`, walk's, and CHECKERCOMMIT, the checker's.
+
+## Rows that end
+
+| row | what holds now | test |
+|---|---|---|
+| R-773 | A member is checked without the conditions of the `extends` entries, unless its own `where` clause states them, and then it is there only where they hold. `lt` without a clause is refused at its body, 'No such method E.lt.' | `XXXCondExtendRefuseChecker`, 11 errors |
+| R-1716 | The row's program is rightly refused: its coercion uses the condition and does not state it. With the clause it runs, on both paths, on `d1bbbfa4ca` too. That such a coercion does not apply where its clause fails comes with `takes`' third rung. | `XXXCondExtendRefuseChecker`; `CondExtendCoercionCompiled`, was `XXX…` |
+| R-777 | Walk refuses the call, 'Method showIt is not applicable: its where clause requires String to extend Shows.' Beside the member an overload, or the method that it overrides, runs. | `tests/WhereBoundDottedCallWalk`, was `XXX…`; `tests/WhereBoundMemberWalk` |
+| R-870 | The symbolic instance of a generic method leaves out a constraint on the trait's parameter, which the instance decides. | `tests/GenericMethodTraitWhereWalk`, was `XXX…` |
+| R-1313 | A dotted generic method's own trait constraint is read, as a generic function's is. | `tests/WhereBoundOwnParamMethodCallWalk`, was `XXX…` |
+
+## Rows that change
+
+- **R-774** stays, on both paths. New for its notes: walk asks `object Silent extends Mid[\Plain\] end` for the abstract methods that `Mid[\E\]` has from a conditional entry which `Plain` does not meet ('does not define an abstract method declared in type Sized'). The compiled checker accepts it now. Its sibling R-773 has ended.
+- **R-1393** (generic functional methods under walk): the call stops now with the condition, 'Method hf is not applicable: its where clause requires Ob to extend A.', where it stopped in the body before. Its test expects that (`tests/XXXGenericFunctionalMethodWhereAtCallWalk`).
+- **R-342:** it also decides whether `tests/TraitConditionBesideGenericOperatorWalk` sees its refusal: on `d1bbbfa4ca` too, only the first run with an empty cache refuses.
+
+## New rows, drafts
+
+- compiled, a member whose own `where` clause does not hold at an instance runs there in place of the method that it overrides: `Bag[\Plain\](Plain).size()` gives `bag`, not `sized`, for `size(): String where { T extends Shows } = "bag"` in `object Bag[\T\](x: T) extends Sized[\T\]`; the same with a size condition | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/trait-parameters.tex`, "Where Clauses" | `ProjectFortress/compiler_tests/XXXWhereBoundOverrideCompiled.fss` | the class of the object holds its own method for every instance. `0b50f0b812` of `probe/dispatch` tests a clause in a dispatch method; what is missing is that the class plan offers both declarations (`Members.Named.running`). Walk is right
+- an object was asked for the abstract methods of a trait that it extends at a type which breaks the condition of the trait's own `extends` entry: `object Untold extends Told[\String\]` for `trait Told[\E\] extends { Sized where { E extends A } }` | FIXED, CHECKERCOMMIT | implementation gap (checker) | `basic/trait-parameters.tex`, "Where Clauses" | `ProjectFortress/compiler_tests/WhereBoundImplementsAbstract.fss`
+- a member with a size condition counted as the body of an inherited abstract method at every size, and an inherited method was not found where the size condition of the one that overrides it fails | FIXED, CHECKERCOMMIT | implementation gap (checker) | the same | `ProjectFortress/compiler_tests/XXXWhereClauseMemberImplementsAbstract.fss`, `WhereBoundImplementsAbstract.fss`
+- under walk, a member whose own clause does not hold at an instance took the place of the inherited method there: a call was refused, or ran the member | FIXED, `1dbb6f3c03` | implementation gap (walk) | the same | `ProjectFortress/tests/WhereBoundMemberWalk.fss`
+- under walk, a program refused inside an instantiation left `FTypeGeneric.instantiationDepth` raised, so later programs in the same JVM did not finish their functional methods | FIXED, `1dbb6f3c03` | test infrastructure | | none: `tests/XXXObjectExpressionImportedTraitWalk.fss` passed after such a program and fails alone
+
+## Decisions whose text changes
+
+- **P-151:** its words "its members are checked with the condition holding", by the curator's decision on R-773.
+
+## Facts whose text changes
+
+- **F-255:** "The `extends` entry itself and every member are checked with the constraints holding" becomes "The `extends` entry itself is checked with the constraints holding. A member is checked without them, unless its own `where` clause states them (F-256)." The limit R-773 goes. "Inside a type the code generator reads the constraints as holding too" becomes "Inside a type the code generator reads the type's own `where` clause alone, as the checker does; the class that all instances share holds what the type has where every condition that can hold does (`Members.inside`)."
+- **F-256:** new at its start: "A declaration whose `where` clause states a trait constraint or a size condition on its type's static parameter is there only where that holds: a call finds none elsewhere, and it neither implements nor overrides there (`Members.stated`)." Its sentence "Walk runs a dotted call that breaks a method's condition (R-777)" goes. The limit stays for a condition that names a static parameter or a variable of the method itself.
+- **F-446:** `checkWhere` is `EvalType.firstUnmetBound` now, which a dotted generic method's instance and a member's closure (`FunctionClosure.unmetCondition`) read too. The limits R-1313 and R-777 go.
+- **F-547:** a member's size condition is read in `Members` too, not at the call alone.
+- **F-392:** in its list of the bounds that the checker read the calling member with, "the conditions of its conditional `extends` entries" goes.
+
+## Sentences of the skills that change
+
+- `references/revival-changes.md`, "Static parameters, `where` clauses and sizes": the point on conditional extension ends "The type extends the parent only where the constraints hold." New after it: "a member is there at each instantiation, and is checked without the entry's condition. One that needs the condition states it in its own `where` clause, and is there only where it holds: `lt(o: Lst[\E\]): Boolean where { E extends Ord[\E\] } = a.lt(o.a)`. A field takes no clause: write a getter;". The point on R-777 and R-1313 goes.
+- `references/sources.md`: the lines on these.
+
+## The team's pieces that go
+
+None. What goes is the revival's: `KindEnv.withExtendsConditions` (climb batch 18, rung X), `OverloadingChecker.memberWhere`, `Functionals.unmetWhere`, and walk's `FGenericFunction.checkWhere` (`compile-ladder/rung-walk-evaluator-where`).
