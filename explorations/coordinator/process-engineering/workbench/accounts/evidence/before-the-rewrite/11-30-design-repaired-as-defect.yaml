@@ -1,0 +1,121 @@
+episode: >-
+  R-932, native arrays without a bounds check: a design of the original team
+  was filed in the gap ledger as a defect together with its repair, six later
+  stages took that repair as their task, and none asked whether the team had
+  meant the behaviour
+when: 2026-11-30 to 2026-12-03
+matter: >-
+  The library's native arrays, the lowest arrays under vectors and lists, read
+  and write without checking the index. The team left the check out on purpose:
+  the library above checks, and the speed of all arrays rests on these. A wrong
+  index gives a raw Java exception.
+wrong: >-
+  On 8 November a worker moved these arrays into a new store, saw that a wrong
+  index ends there otherwise than in a vector, filed the difference as a
+  defect, and wrote a repair into the row. On 30 November climb batch 37 landed
+  that repair, a check at each access. The curator found it in the list of what
+  had landed. The coordinator defended the check twice. When the curator
+  ordered it out, the coordinator had it taken out, but told the same worker to
+  change the store under the arrays as well, so that a wrong index gives an
+  error of Fortress there. The curator found this too, and stopped it before it
+  landed: the raw exception was never an error.
+why: >-
+  By the post-mortem each of the later stages had the signs in front of it. The
+  repair changed four lines, those by which a native array reads or writes the
+  element at an index, and all four were the team's own. An array inherits a
+  subscript that checks the index first. In these four lines the team had put
+  another in its place, which calls the array's `get` or `put` without a check.
+  And the team's interface describes `get` as "0-based non-bounds-checked
+  indexing", in the very line that the row cites. But the worker who sorted the
+  rows by size, the planner, the Fable check before the launch, the worker who
+  built the repair, the skeptic and the post-batch review had briefs that asked
+  whether the repair is small, whether it is as the row says, and whether it
+  needs a decision. None asked whose behaviour this was and whether it was
+  meant.
+
+  The row looked settled. It named its own repair, and each brief passed that
+  on as the task. It had the status of a confirmed defect, though the ledger's
+  own rule allows that only where the specification settles the matter, and
+  here it is silent. 76 open rows also had this status although the
+  specification is silent on what they tell. And on 23 November a clean-up of
+  the review queue had closed the question on this row by the curator's
+  decision that a defect is repaired as the work goes (P-180), with the row's
+  own repair as the answer. That decision says neither how to repair nor what
+  is a defect.
+
+  The coordinator first read the row after it had defended the repair twice. In
+  each of its four answers in 40 minutes it took the raw exception for a fault,
+  and so moved between keeping the check and turning the exception into another
+  error. The brief of its reviewer had asked for ways to get the right error,
+  which assumes that there is a wrong one.
+done: >-
+  The check, its test and its entry in FACTS were taken out and nothing was put
+  in their place. R-932 and its double R-939 were retired as no gap, with the
+  curator's ruling in the notes. The ledger's tool refused that at first, since
+  it keeps a closed row closed, and a one-time script did it.
+
+  Two auditors had sorted all repairs of the batch shortly before the curator's
+  ruling, those of the second run while it was still running: whose defect is
+  it, is it repaired where it was made, and does the repair change lines of the
+  team's against a sign of what the team meant? Of the first run's 27 repairs
+  24 were sound: 20 repaired a defect of the team's and 4 one of the revival's.
+  One, R-824, stayed unsettled. R-932 and a harmless one were put down as
+  defects that the revival had made in its own code, and had then hidden by a
+  change in a file of the team's. So even this audit took R-932 for a defect:
+  its brief had said so, which was the coordinator's view at that hour. The
+  review of the second run then got the question first on its list, for each
+  row: does the repair change the team's lines, and is there a sign that the
+  team meant the behaviour?
+
+  One repair of the second run, R-1006, went against such a sign: it deleted a
+  refusal that the team had written in 2008, with a comment that states the
+  rule. The dates decided it: the specification of 2009, the team's checker of
+  2011 and the new specification that it began in 2012 all have a narrower
+  rule, which allows what was refused. So the later word of the team stands and
+  the repair stayed.
+
+  The same question went into the rules for sorting FACTS, drafted on 1
+  December and built into the tool for it on the 3rd: before a sentence is
+  treated as a defect, look whether the team built that on purpose.
+worked: >-
+  Where the question was asked it could be answered, from the author of each
+  line, the comment beside it, a sister function or a test of the team's, and
+  the dates. In the second run the reviewer did so for all 26 closed rows and
+  left none open.
+open: >-
+  The curator's ruling stood in the ledger's row and not among the decisions,
+  since its wording was not settled. It says that a wrong index can't come this
+  far if the checks above are right. But in three cases the library hands such
+  an array to a program itself, and then nothing checks before: an array that
+  it makes for elements other than numbers, the program's arguments, and the
+  arguments of a function that takes any number of them. The coordinator had
+  asked whether the ruling covers these too.
+
+  The two proposals of the post-mortem had not been acted on: a line in the
+  briefs for the sorting of rows and for the check before a launch, by which
+  behaviour that the team wrote on purpose needs a decision, and a tool that
+  refuses the status of a confirmed defect where the specification is silent.
+from:
+  matter: 78215e26-488f.4,5
+  wrong: >-
+    25fab124-1b94.1 2c0db7dc-b15b.2 85c858d3-1527.3,6 78215e26-488f.2,3
+    c598f068-197b.1,2
+  why: 246f3753-2833.2,3,4 7d7bd79c-f6c2.1
+  done: >-
+    44af7d2e-4fbd.1,4 e81baed1-fd6e.1 c598f068-197b.1 b5909d29-5ed3.1,2
+    1922e32d-5c20.10 853c1241-f7a7.9
+  worked: d516b249-fc13.4
+  open: 246f3753-2833.7,8,9,10 b5909d29-5ed3.4
+commits: >-
+  b465ba04ab the check, a2fdc0b4be its removal, 50783cea9b the rows retired,
+  588160287c the rule for sorting FACTS
+workers: >-
+  af88613b684d236a0 the post-mortem, a1198b5a0b83720d1 a38f92383920f03cd the
+  audits, ae19e629bd4eaccc5 the dates for R-1006, a35a9b685d26583df the removal
+docs: >-
+  coordinator/postmortem-2026-11-30-row-932/REPORT.md,
+  coordinator/postmortem-2026-11-30-row-932/evidence/audit-run1.md,
+  coordinator/postmortem-2026-11-30-row-932/evidence/audit-run2.md,
+  reviews/batch-37b-review.md
+phases: 73
+kind: gap ledger, Fortress itself, claim without a look

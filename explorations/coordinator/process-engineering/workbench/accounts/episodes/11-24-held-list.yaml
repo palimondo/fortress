@@ -1,87 +1,138 @@
 episode: >-
-  Held list grown to 84K characters, with 88 of 119 points settled and 12
-  questions unseen, since no rule said when a point leaves it; cleared to 13K
-  by a verdict with opened evidence for each point
+  Held list, where the curator's points wait: 84K characters, 88 of 119 points
+  long settled and 31 owed; cleared to 13K by a verdict with evidence for each,
+  and what does not belong on it
 when: 2026-11-24
 matter: >-
-  The held list keeps points of the curator's that have to wait, so that they
-  outlast a compaction. It began on 20 September as a way out of a spiral: the
-  curator answered long messages while still reading them, and each answer
-  brought the next long message. So a point was only noted, and all of them
-  were to be worked through together afterwards. The coordinator reads the list
-  at each boot.
-wrong: >-
-  It held 119 points on 241 lines, 84K characters. 88 of the points were
-  settled. But 12 were questions that waited for the curator's word and had
-  never been put, 12 were work that the curator had ordered and nobody had
-  done, and 4 were rules of the curator's that no skill held. The other 3 were
-  faults of the coordinator's that were to be looked into later, and nobody
-  had. The curator had feared that important remarks lay under the list unread,
-  and that was so.
-why: >-
-  A scout went through the list's history. No rule had ever said when a point
-  leaves. Points had left only at three large clean-ups, and between them the
-  list went from 14K characters on 12 October to 143K on 16 November. In the
-  skill it was a place for each point and each new rule, and nothing named a
-  moment at which the points are taken up.
-method: >-
-  1. Three workers, each with a third of the list, gave every point one of five
-  verdicts: settled; needs the curator's word; needs work; waits for the skill
-  writer; kept for an analysis. For "settled" the brief asked for evidence that
-  the worker had opened, a line of a skill, a decision, a commit or a later
-  word of the curator's. What the list itself says of the point does not count.
+  The held list, `explorations/coordinator/HELD.md`, keeps points of the
+  curator's that have to wait. It began on 20 September as a way out of a
+  spiral: the curator answered long messages while still reading them, and each
+  answer brought the next long message. So the coordinator only notes a point,
+  in a line with the time of the curator's message, and all are worked through
+  later. The list also carries them over a compaction, in which a summary
+  replaces the talk.
 
-  2. The coordinator put the open points before the curator, the most pressing
-  first.
+  A review of the day before had led to three drafts for the coordinator's
+  skill, on how a line leaves the list. The reason given with one of them said
+  that the list had 81,000 characters. That alarmed the curator. The list was
+  meant to be almost ephemeral, and to make the coordinator come back with each
+  point. Under so many lines there might be important ones that had never been
+  answered.
+course: >-
+  The curator wanted a scout to find out what the list had been made for, and
+  every line looked at for what was still unresolved. Three workers did that
+  side by side in some eight minutes. Of 119 points 88 were settled. Twelve
+  needed the curator's word, twelve were work that the curator had ordered and
+  nobody had done, four were rules that no skill held, and three waited for an
+  analysis. So the fear was right.
 
-  3. A fourth worker made the change. Before it took a point off, it looked
-  whether the verdict named its evidence. For four of the 88 there was none,
-  only words such as "answered in chat", and it kept them. A question went into
-  the review queue, the one place for questions, with the time of the curator's
-  message, and with no default of the worker's own.
+  The scout confirmed the purpose, and showed why the list had grown. The skill
+  said when a rule leaves, namely when a skill holds it. For any other point it
+  said nothing, so most lines went only in three large clean-ups. The list had
+  also taken in other things, such as the coordinator's own proposals and work
+  that was running.
 
-  4. The coordinator had told the curator that 88 points were settled, and had
-  not looked whether each verdict named its evidence. A scout looked the four
-  up in the transcript, and they were settled too. The curator found that a
-  waste for two of them, an order to boot and a question that had been answered
-  on the spot: those the coordinator could judge itself.
-done: >-
-  84K characters became 13K, with 19 open points. The twelve questions stand in
-  the review queue. The skill got one sentence: a point's line goes only when
-  the point is addressed, with the evidence checked, and a question may move to
-  the queue.
-not_taken: >-
-  That each line names the event that ends it. The curator refused it: the
-  point of the list is that the words outlast a compaction, and the time of the
-  message, which leads to them in the transcript, is there already.
+  By the drafts each line was to name its exit, the event that settles it. If
+  that had not come after two landings, the line was to be put to the curator
+  or dropped. The coordinator asked whether to cut "or dropped". The curator
+  refused the whole: the coordinator deletes no open point on its own, but may
+  move a question to the review queue, the list of questions for the curator.
+  And a line needs no exit but the way back to the words in the talk, which the
+  time of the message gives.
 
-  That the coordinator drops a line itself if its event has not come after two
-  landings. The curator puts points there to come back to them, so none may go
-  without them.
-worked: >-
-  For the questions. They now stood where questions are put one at a time, and
-  the first was put the same afternoon. The rules and the ordered work stayed
-  on the list as before.
+  Now the coordinator went too far the other way, and wanted to keep the 88
+  settled lines as well. The curator corrected this at once: what has been
+  shown to be settled can go.
+
+  The worker who made the change took out only 84. For the other four the
+  verdict named no evidence, and the coordinator had passed on the number 88
+  without looking. A scout found all four settled, at a cost of 94K tokens. Two
+  of them were an order to boot, long carried out, and a question answered on
+  the spot, and the curator found it absurd to send a worker for these.
+
+  Meanwhile the coordinator was about to put a new rule of the curator's on the
+  list, as the skill says for each such rule. But the skill was being changed
+  in that very hour, and the curator wanted the rule in it now, not on a list
+  where it waits. The curator's plan to compact the session came off the list
+  too, since it was in the context. The order of the work went into PLAN, its
+  one home.
+
+  In the afternoon, with workers busy on the record, the coordinator told the
+  curator that nothing waited on them. The curator asked why it had not brought
+  the questions from the held list, since this was the time for them. The
+  coordinator put the first at once, which open defects a batch has to repair,
+  and within the hour the answer stood in POSITIONS (P-180). The second was
+  whether a batch starts at the planner's defaults without asking. The skill
+  and the curator's own words already answered that. It was open only because
+  the coordinator had once narrowed the curator's rule by itself. It withdrew
+  the question, and struck the sentence of the skill that said otherwise.
+clearing: >-
+  1. Each worker took a third of the list. For each point it wrote what the
+  curator had raised, a verdict, and what exactly is still owed. The verdicts
+  were: settled, needs the curator's word, needs work, waits for the skill
+  writer, for analysis, unclear.
+
+  2. "Settled" needed evidence that the worker had opened and read: a line of a
+  skill, an entry of the record, a commit, or a later word of the curator's.
+  What the line itself says was done is no evidence.
+
+  3. Another worker made the change. It kept each settled line whose verdict
+  named no evidence. A question went into the queue with the time of the
+  curator's message and the work that needs the answer, and with no default of
+  the worker's own.
+
+  The day showed what was missing. The coordinator strikes the obvious lines
+  itself, and sends a scout only for one that may still hide something owed. It
+  holds each question against the skill and the curator's words before it goes
+  into the queue. And it then brings the questions to the curator, one at a
+  time, while workers are busy.
+outcome: >-
+  The list went from 84K to 13K characters, with 19 open points. Twelve
+  questions stood in the review queue. One was answered that day and one
+  withdrawn.
+
+  The skill got one rule: a line goes only when its point is addressed, with
+  the evidence checked, and a question may move to the review queue.
 open: >-
-  For what is no question the skill still named no moment at which it is worked
-  through.
+  The other ten questions were not put on that day. The coordinator had said
+  that the ordered work would go into PLAN and the rules to the skill writer.
+  Apart from the rule on the planner's defaults this did not happen, and the
+  lines stayed on the list.
+
+  The skill said that the list is worked through when a reading is done, and
+  read before each task for the skill writer. Ordered work falls under neither,
+  so nothing brings it up. The sentence that sends each new rule to the list
+  first was left as it was, also for a time in which the skill is open.
 from:
-  matter: 8a37dcd0-43e7.4,11 6add8570-19f7.2
-  wrong: 720a4b36-cc4f.11 b624d798-d8b8.2 8a37dcd0-43e7.10
-  why: 6add8570-19f7.3
-  method: >-
-    9c06f5c1-2ba3.3,4 b624d798-d8b8.1,2 720a4b36-cc4f.2 c081e972-66e7.1,2,3
-    3cee4fec-31fc.1,2 7c3d301c-9b18.1,2
-  done: d16dda40-2c69.1 ae74e18a-26de.1,3 3d8a85ee-2c77.3,6 53241b1c-ee3f.2,3
-  not_taken: 6add8570-19f7.4 b734ea38-9e79.2,4,7 60cda857-6bb1.1,2
-  worked: 22b103a7-b8e2.5,6 720a4b36-cc4f.5
-commits: 62860f0871 the lines out, 13d7a32cf2 the sentence in the skill
+  matter: 8a37dcd0-43e7.1,4,5,10,11 6add8570-19f7.2 d78c1bc2-e6e5.5
+  course: >-
+    8a37dcd0-43e7.3,8,9,13 b624d798-d8b8.1,2,3,4 6add8570-19f7.2,3,4
+    b734ea38-9e79.1,2,3,4,7,8 60cda857-6bb1.1,2,3 53241b1c-ee3f.1,2,3
+    720a4b36-cc4f.1,2,3,7 6c7c2d5b-50f6.2,3 c081e972-66e7.1,2,3
+    ae74e18a-26de.1,2,4 d16dda40-2c69.1 3cee4fec-31fc.1,2 7c3d301c-9b18.1,2
+    bdeeae8b-ee78.1,2 a542a4bb-7ee1.2,6 384eae8d-547a.2,4,7,8 e0565ce7-0d08.6
+    d152b069-4293.4,5 22b103a7-b8e2.3,4,6 e9282f80-7367.2 ec7d1661-54c1.3,4
+    95740eef-0426.1,2 f2de9084-64b2.1 e3d0d0c5-3b7d.3 8c64d2cb-70f7.1
+  clearing: >-
+    9c06f5c1-2ba3.1 b624d798-d8b8.1,2 c081e972-66e7.1,3 7c3d301c-9b18.2
+    3cee4fec-31fc.2 f2de9084-64b2.6 d152b069-4293.4,5
+  outcome: >-
+    720a4b36-cc4f.3,11 d16dda40-2c69.1 3d8a85ee-2c77.3,6 e9282f80-7367.2
+    f2de9084-64b2.1
+  open: b624d798-d8b8.17,18,19 720a4b36-cc4f.5,7
+commits: >-
+  1b5fad7969 the verdicts, 62860f0871 the lines out and the questions moved,
+  61de5ec8ba the twelfth question, 13d7a32cf2 the sentence in the skill,
+  24e3299ab8 the order of the work into PLAN, 09c760c837 the last four lines,
+  23d4c2eed7 the question withdrawn, bf8e946daa the sentence on waiting struck
 workers: >-
   a098b7e75f0b27ba7 a36ddecc515f40720 a857cf11ed013b473 the verdicts,
   ab380024667f7ffd8 the list's history, ac9ec716d2d806a6f the change,
   ae07f2a674bcbf77b the four lines
 docs: >-
   coordinator/postmortem-2026-11-24-held-list/evidence/held-list-origin.md,
-  coordinator/postmortem-2026-11-24-held-list/evidence/held-lines-001-074.md
-phases: 77
-kind: the record, store that only fills
+  coordinator/postmortem-2026-11-24-held-list/evidence/held-lines-001-074.md,
+  coordinator/postmortem-2026-11-24-held-list/evidence/held-lines-075-150.md,
+  coordinator/postmortem-2026-11-24-held-list/evidence/held-lines-151-241.md
+phases: 77, 76
+kind: the record, questions and decisions of the curator, store that only fills

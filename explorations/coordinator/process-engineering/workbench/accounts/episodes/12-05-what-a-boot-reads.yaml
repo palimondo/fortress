@@ -1,0 +1,138 @@
+episode: >-
+  Boot of the coordinator at 260K tokens: FACTS now read by all its openings,
+  the entries under the decisions whole, after a wrong cut was taken back; the
+  held list, which every boot reads, cut by half
+when: 2026-12-05 to 2026-12-07
+matter: >-
+  At a boot, after each compaction or /clear, the coordinator reads the
+  project's record again. Two orders of the curator's stood on FACTS. Since 17
+  November the entries that POSITIONS cites, 49 by now, were read whole before
+  POSITIONS, since a decision is not grounded without the facts under it. And
+  on 30 November the curator had decided that the openings of all entries, the
+  first sentences in bold, become an index that the coordinator loads. The plan
+  of the record consolidation had this as its last step, in place of the
+  reading of all of FACTS at a batch landing, which took more than 110K tokens.
+
+  On 4 December the openings had been rewritten for that, and nobody took the
+  last step. On the 5th the curator saw 285K tokens in the context, and asked
+  whether FACTS was not being loaded by its openings.
+course: >-
+  The coordinator did not go back to the plan. It proposed to read only the
+  openings of the 49 cited entries, 2K tokens in place of 35K. So it cut the
+  one part that was to be read whole, and the 281 other entries were still not
+  read. The boot itself had ended at 237K, eleven hours earlier, which it did
+  not say.
+
+  It held that the change needs no yes, and landed it in six minutes. A cold
+  read, in which a worker without other knowledge follows the new text, had no
+  flags. Its brief named neither of the two orders.
+
+  Two hours later the curator recalled an argument that the limits stated in
+  these facts are needed to understand the decisions. Only now did the
+  coordinator look up where the rule came from. It took the change back, and
+  told the curator that nothing uses the openings now, and that to read FACTS
+  whole means the full text of every entry. The curator had to state the
+  purpose again: every boot reads all openings, and in full only the entries
+  under the decisions. Where the skill says to read FACTS whole, it means all
+  openings.
+
+  This landed within eight minutes. The brief of its cold read quoted the rule
+  and had the worker run the new step, and that saved it. The script printed
+  slices of 40,000 bytes, but the shell tool shows at most 30,000 characters of
+  an output. The coordinator would have seen 7K of 119K characters and taken
+  the step for done. And the boot note, which is read at each boot, still
+  ordered a short boot without this step. Both were put right before the next
+  compaction.
+
+  After the first boot in the new form, on the evening of the 6th, the curator
+  asked why the context was at 260K again. On the 5th the coordinator had
+  answered from an estimate. Now it measured, from the transcript. FACTS was
+  not the cause, and a large part lay outside the boot. It named two cuts: to
+  take the settled points off the held list, and to load three parts of the
+  skills only when the work begins that needs them. It began with the first,
+  which needed no new rule.
+
+  The held list keeps points of the curator's that have to wait. It had been
+  cleared to 14.5K characters on 24 November and stood at 39K again. More than
+  half came from two days on which the curator read through long messages and
+  each remark was held for later. Many of the points had been carried out
+  since, but that work did not touch the list.
+measured: >-
+  The context after the boot of 6 December, in tokens. 108K were there before
+  the first step: the system prompt, the definitions of the tools, the summary
+  of the compaction, and files that it attaches again. It had been about as
+  much after every compaction for a week, and no cut in the record reaches it.
+  The boot itself took some 150K: POSITIONS 43K, FACTS 42K, the two skills 19K,
+  three parts of them 19K, the held list 12K, and smaller things 11K.
+method: >-
+  How the held list was cleared. One Opus worker judged each of the 71 points
+  as addressed, addressed in part, or open, and changed nothing itself. The
+  brief asked for evidence by the kind of point. For a rule it was the passage
+  of a skill that now holds it, and whether that holds "the rule's meaning, not
+  only its topic". For a question it was the place in the record that has it
+  now, or the report that answered it. For a task it was the commit that did
+  it. Without such evidence the line stays.
+
+  37 points were addressed, 22 in part, and 12 were open. The coordinator took
+  off the lines of the 37.
+not_taken: >-
+  A test of whether the openings of the cited entries are enough, which the
+  curator had asked about. By the coordinator's estimate it would have cost 1M
+  tokens to save 33K at each boot. There was a finding already, of 30 November:
+  in 19 of 30 long entries the text after the opening changes what a reader
+  does. So an opening tells when an entry is needed, and does not replace it.
+
+  To shorten the 22 lines that were addressed in part, since they record words
+  of the curator's.
+outcome: >-
+  The boot's first step became one script, `positions-facts.sh --boot`, in five
+  slices. It printed all of FACTS in the order of the file, the cited entries
+  whole and the others by their openings, and POSITIONS was read after it. So
+  the cited facts stood scattered among the openings, and no longer right
+  before the decisions, as the curator had asked in November. Nobody remarked
+  on it. The coordinator prints an entry whole before it uses it.
+
+  The boot did not get smaller. It reads 7K tokens more of FACTS than before,
+  and shows the main claim of every entry. The gain lies at the landing, where
+  the reading of every entry in full fell away.
+
+  The held list went from 39K to 18K characters. That saves some 5K tokens at
+  each boot, half of what the coordinator had expected. The next boot came
+  after a /clear, which leaves no summary behind, and ended at 236K.
+
+  Before a change of the boot, the source of the present rule and any step
+  already decided have to be looked up, and given to the cold reader. Without
+  them it finds only whether the text can be followed.
+open: >-
+  The curator had not answered on the three parts of the skills, and the boot
+  still read them.
+
+  Nothing took a line off the held list when its point was carried out.
+from:
+  matter: >-
+    d6c8d9a7-1b08.2,3,4 bc4dfa5c-8516.2,5,6 15c192df-793c.1,2 76b7a96d-fbc8.1
+  course: >-
+    31855eb7-8a03.1 cca6f58c-3f8d.1,2,3,4 549861b2-8d39.1 af85e8c2-94c8.1,3
+    2cd376aa-cc0d.1,2 9eb4de7f-cf1c.1 76b7a96d-fbc8.1 6418241e-0df6.1,2,3,4
+    cd3e4161-dd19.1,2 7410c301-575c.1 ebf95d65-f6bd.4,5,6 47be1c9d-3ce7.1,2
+  measured: ebf95d65-f6bd.1,2,3
+  method: ae163f4e-930e.7,8 abddb888-cfbd.1,2
+  not_taken: 2cd376aa-cc0d.4 27d52bcc-e92b.6,7 abddb888-cfbd.5
+  outcome: cd3e4161-dd19.1,2 abddb888-cfbd.1,3,4 c45bbd39-da84.1
+  open: ebf95d65-f6bd.5
+commits: >-
+  5e335f6f88 the cited entries by openings, fff9c360b8 taken back, c3e01466ef
+  the boot as it stands, 9c3c9299e7 the smaller slices, 34bc27841c the boot
+  note put right, 64d9dda55c the audit, 9a6d8e5807 the lines out
+workers: >-
+  a110ade0fbb7a8102 the cold read without flags, acedc7119b54daa34 the cold
+  read that ran the step, a9b695ce25d8abb24 the audit of the held list
+docs:
+  "coordinator/record-consolidation-plan.md,
+  coordinator/evidence/held-audit-2026-12-07.md,
+  coordinator/experiment-2026-11-30-unskilled-fable/evidence/\
+  9-what-facts-entries-are-made-of.md"
+phases: 79, 80
+kind: >-
+  boot and context, the record, the curator's word lost or bent, store that
+  only fills

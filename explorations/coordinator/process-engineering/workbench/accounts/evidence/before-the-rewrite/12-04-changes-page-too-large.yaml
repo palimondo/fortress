@@ -1,0 +1,48 @@
+episode: >-
+  Page of changes to the worker skill, "Worker skill changes", grown to 790 KB,
+  too large for any worker to load and so to update, since an item left it only
+  when the curator said that it had been read; it was frozen and a new page
+  begun
+when: 2026-12-04 to 2026-12-05
+matter: >-
+  Each change of the worker skill `fortress-repo` lands without waiting for the
+  curator and is then shown on a page, with the new text of the whole section,
+  the old words struck through, and the reason. There the curator can read it
+  when there is time, and object.
+wrong: >-
+  On 4 December four changes were to go on the page, and it could not be
+  updated. It held 221 items, some 280K tokens, and a worker has to read a page
+  whole before it changes it.
+why: >-
+  An item left only when the curator said how far they had read, last on 22 and
+  23 November. 217 had come since, among them those of three batches' landings
+  and of two nights. Each carried a whole section, and not only the sentences
+  that changed.
+done: >-
+  The old page stays as it is under its link, and a new one goes on with the
+  numbers from there. That cost one small page. The workflow that fills it did
+  not change, only the line of the boot note that names the page. The source of
+  the new page lies in the repository
+  (`coordinator/pages/fortress-repo-changes.html`), where that of the old one
+  had lain in a scratch folder.
+not_taken: >-
+  To count all as read up to some item, so that they leave the page. That would
+  have marked as read what the curator had not read.
+
+  Items that show only the changed sentences with a line around them. The page
+  would have had to be built anew as a whole for that, and at its smaller size
+  it would still have gone on growing.
+worked: >-
+  The four waiting changes went on the new page on 5 December, and after them
+  those of three landings whose update of the skill was made up on that
+  evening.
+open: Nothing keeps the new page from growing in the same way.
+from:
+  matter: 2cd376aa-cc0d.6
+  wrong: ae14f8c2-732c.3 2cd376aa-cc0d.6
+  why: 2cd376aa-cc0d.6,8,9
+  done: af37499d-1e5a.1 a5144ce3-7710.1,2,3
+  not_taken: 2cd376aa-cc0d.8,9
+  worked: a5144ce3-7710.1 8b65b687-b615.1
+phases: 79, 80
+kind: talk with the curator, skills and rules of work, store that only fills

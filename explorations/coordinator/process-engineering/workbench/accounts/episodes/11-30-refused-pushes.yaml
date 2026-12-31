@@ -1,0 +1,124 @@
+episode: >-
+  Refused pushes of workers, though an allow rule in the settings names the
+  push command: the rule holds one exact command, and the workers added an echo
+  of the exit code, a pipe or a `cd` to it
+when: 2026-11-30
+matter: >-
+  The session runs in Claude Code's auto mode. In it a second model of the
+  platform, the permission check, judges each call that no allow rule in the
+  settings covers, and can refuse it. A worker commits its report and pushes it
+  itself, with the one command that the worker skill gives: `git push --atomic
+  origin main main:claude/worker-brief-fable-vnnuv8 main:blinded-fable`. It
+  moves `main` and its two copies on GitHub together.
+
+  The check had refused this push to a worker on 29 November, and it refused it
+  to another at 04:01 on 30 November. By the skill, a worker whose push is
+  refused pushes nothing more and reports it. Until somebody pushes its commit,
+  others on `main` have to wait. Both times the coordinator pushed. Then the
+  curator said in passing that workers should commit and the coordinator push,
+  and asked what the skills teach.
+course: >-
+  The skills taught that a worker pushes for itself. The coordinator took the
+  remark for a new rule, noted it for the skill's writer and put it into the
+  next briefs. But the curator had only misremembered the skills, and wanted no
+  rule before the cause was known. If the refusals were sporadic, the
+  coordinator could make up for them without raising each one. If not, the
+  skill's text on committing had to change. The coordinator took the rule back
+  and sent a Sonnet scout to count the refusals in all transcripts.
+
+  Before the count was in, the curator came back to an allow rule for the push,
+  which the coordinator had named and called unnecessary. Had they not talked
+  about it before? They had. Since 19 October `.claude/settings.json` had held
+  six rules, for the three separate pushes that the skill then taught. On 5
+  November the skill went over to the one atomic push, and nobody changed the
+  rules with it. The coordinator called this the cause, and with the curator's
+  yes it added a rule for exactly the new command.
+
+  The count, a few minutes later, contradicted that cause. From 15 to 28
+  November none of 530 pushes by workers had been refused, though no rule
+  matched them either. On 29 and 30 November it was 2 of 138. So the outdated
+  rules explained why a push came before the check at all, and not why it was
+  refused. The refusal itself names only a category. The coordinator corrected
+  itself, called the refusals sporadic, and left the rule in place. The scout
+  had also seen that both refused commands ended in `; echo` with the exit
+  code, and that others with the same ending had passed. Whether the rule
+  covers such a command the coordinator did not know, and it left that open.
+
+  At 09:09 and 10:36 the check refused two more workers, with the rule in
+  place. After the first the coordinator promised to look at the exact command,
+  but it did so only when the curator asked after the second. It laid the push
+  calls of seven workers of the day beside the rule, which took half a minute.
+  None had typed the bare command. Most added `; echo rc=$?` to see the exit
+  code, and some a pipe into `tail`, a `cd` or a `timeout`. The rule names one
+  exact command, so the coordinator concluded that it covered only its own
+  pushes, which were bare.
+
+  It wanted to put a sentence on this into every brief. The curator asked
+  instead whether the skill gives the command in the form that the settings
+  allow. And if workers needed the exit code, that form was to be allowed and
+  taught. The skill did give the bare command. But two sentences later it said
+  that a refusal shows as a line that begins with `!` "and as a non-zero exit".
+  The coordinator took this for what made workers ask for the exit code. It
+  judged that they don't need it, since the Bash tool reports a failure by
+  itself. But it kept the mention of the exit code, and added what may not
+  stand before or after the command: no `cd`, no `timeout`, no pipe, no echo.
+  The curator rejected this. Each prohibition made the instruction longer, and
+  it was enough to take out the sentence that prompted the additions. So the
+  old text came back without that sentence.
+method: >-
+  To see why a call is refused although a rule should cover it, take the calls
+  as they were typed, from the transcripts, refused ones and passed ones, and
+  lay them beside the rule word for word. The workers' reports do not show the
+  difference: all four refused workers named the skill's command there, and
+  only the transcripts have the echo. Then look in the skill for what makes
+  workers add something, and take that out, rather than forbid the additions
+  one by one.
+outcome: >-
+  A worker went on to commit and push for itself. The settings now held a rule
+  for the atomic push beside the six older ones, and the skill's push step was
+  one sentence shorter.
+
+  In the evening four workers read the changed text and pushed `main`. Three
+  typed the bare command, which no worker had done that morning, and got
+  through. The fourth still added the echo, and passed three times. Nobody
+  reported this to the curator.
+open: >-
+  Why the check refused these four pushes and passed others with the same
+  ending was not found.
+
+  Nor was it known whether the rule reaches workers at all. By Claude Code's
+  documentation a call is split at `;` and `|`, each part is judged by itself,
+  and `echo` and `tail` need no rule. Then the refused calls should have passed
+  under the rule. The coordinator could not explain this. The three bare pushes
+  of the evening don't settle it, since most pushes passed without a rule too.
+
+  The rule and the skill's command have to be changed together, and no text
+  said so. The coordinator had noted it for the skill's writer, and dropped it
+  when the curator doubted its use.
+from:
+  matter: >-
+    11ff2585-0713.11 eace8608-5523.5 46a161ff-5ec1.4,5,6 7b04c16a-077a.4,5
+  course: >-
+    7b04c16a-077a.6,7 7924793d-e1e5.4 0aad5785-2b40.1,2,3,4,7,8,9,10
+    7f1ab7d4-097d.1,2 073c5e98-fe37.1,2,3 0f54a6e4-39af.1,2 f4251a26-37ab.8
+    9ddb4881-0844.1,2 9b102abc-baf0.1 e09a13dd-ea39.1 724d9184-c646.10,11,12
+    44af7d2e-4fbd.2,3 9814636f-8469.7,8 392709ee-5301.1 a7830001-915e.1,2,3
+    c80191bc-5fcd.1,2,3 d26a8553-1a3e.1,2,3 845934da-9392.1,2 ff574666-f8a9.1,2
+  method: a7830001-915e.1
+  outcome: e09a13dd-ea39.1,2 ff574666-f8a9.2
+  open: d26a8553-1a3e.5 e09a13dd-ea39.3 9d8d983a-57e4.1 724d9184-c646.7,8
+commits: >-
+  100e40b7b4 the six rules of 19 October, 8580e0100a the atomic push in the
+  skill, c455506e49 the rule for it, 9abf185712 the prohibitions in the skill,
+  d4a0405705 taken out again together with the sentence on the exit code
+workers: >-
+  ad858c8c581a00b2b the scout's count, a39feb049b4c1cbdc the refused push of 29
+  November, afb4a1770e50dd263 a35a9b685d26583df a34d209dd669d9f8c the refused
+  pushes of 30 November, aa25db40a3200c4ff what the documentation says on
+  rules, a88cb62c3295bc9e5 ab4caaf131c122f4c aeb55fdf9fa270d61 the bare pushes
+  of the evening, a0a46a640f5f1c392 the echo that passed
+docs: coordinator/process-engineering/push-refusals-2026-11-30.md
+phases: 73
+kind: >-
+  container and platform, skills and rules of work, claim without a look, one
+  thing in several places

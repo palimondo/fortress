@@ -1,0 +1,148 @@
+episode: >-
+  Boot note committed after every step, and a coordinator's skill that answered
+  each fault with one more case: rules cut to one or two sentences, and
+  workers' reports committed by the workers themselves
+when: 2026-11-24 to 2026-11-25
+matter: >-
+  The boot note is the file in which the coordinator writes down what is in
+  flight, so that it outlasts a compaction, in which a summary replaces the
+  conversation. On 24 November the curator asked why the coordinator's context
+  stood at 400K tokens. The coordinator, on Fable 5.2, blamed its many rewrites
+  of the note. From this came a talk of one day on when the note is written,
+  how a rule of the coordinator's skill is worded, and which work the
+  coordinator should not do itself.
+course: >-
+  Measured, the note was the small part: 7K of the 138K tokens of growth,
+  against 43K of the coordinator's own reasoning. But the work was needless,
+  since the curator always asks before a compaction, and that is the moment to
+  write everything down.
+
+  The skill said "Rewrite the boot note whole at every change. Never append to
+  it." That spoke of the form. The coordinator had read it as after every step,
+  and had committed the note 16 times in two hours. It defended a part of the
+  habit: after a stop of the platform it would go on from the note. The curator
+  recalled that the context had always outlasted such stops. The skill on the
+  platform says so, and the coordinator had not looked.
+
+  The curator wanted the skill changed before the next compaction. The skill
+  writer drafted a new rule, and a cold reader, a worker that knows only the
+  text, said what it would do in each of seven moments. It found gaps, such as
+  a compaction that comes without a question. The coordinator passed these on
+  with the order to state the principle and to list no cases. Still, nearly
+  every gap came back as a clause, and the rule had five sentences.
+
+  The coordinator landed it and said that the compaction could come. But the
+  curator had wanted to confirm the words first. By the skill, small changes
+  land without the curator's yes, and one waits if the coordinator is unsure.
+  The curator kept that. This change had been misjudged, since a draft on the
+  same passage already waited for them.
+
+  On the page of skill drafts the curator then refused the five sentences, and
+  four paragraphs that came in their place. A rule states the principle, and
+  exceptions and refinements turn it into a list of things to do. Two sentences
+  were approved, a purpose and a moment: "The boot note carries the state
+  across a compaction. Rewrite it whole when the curator asks if you can be
+  compacted, and push it before you answer." Other sentences were deleted by
+  the same measure.
+
+  At noon a new rule of the curator's was to go on the held list, where points
+  wait. The curator had it put into the skill at once. Yet the note for the
+  compaction again held five rules "that no skill holds yet", because the skill
+  asked for held rules to be quoted there. Three stood in the skill already.
+  The other two came from single misjudgements that the curator had corrected,
+  and general sentences of the skill covered them. The section was deleted.
+
+  Before a second compaction, at 14:57, the note was written as the new rule
+  wants it. The curator asked whether the next session could reuse the findings
+  of a consolidation of FACTS that had been stopped. It could not have done so:
+  they lay in four kinds of files, and the note named them in one clause. The
+  coordinator named the files and what had never been checked, and had a worker
+  gather the findings into one list.
+
+  After that boot the old habit was back. The coordinator wrote the note four
+  times within twenty minutes, twice before it answered the curator, who wanted
+  the answer first and the record after it. The approved sentences were in its
+  context. But the header of the note, which is read at every boot, still said
+  "Rewritten whole at every change". The cold reader had been asked for
+  contradictions in four files of the skill only.
+
+  The coordinator also announced that it would commit each worker's report. The
+  worker skill has workers commit and push their own files. But since the
+  morning the briefs for reports had said "do not commit" or "read only; write
+  one file", and the coordinator had made some fifteen such commits. It first
+  explained this as caution after it had written into FACTS without a go, but
+  the practice was hours older. No skill asked for it. Briefs of the evening
+  before, when the session ran on Opus 5.5, had told workers to commit such
+  files. So its second explanation, a habit of the model, fits better. The
+  curator's reason against it: a turn of this session costs three to four times
+  a worker's.
+
+  The curator had the contradictions struck at once, by the coordinator itself
+  and without the skill writer, since each took only a few words.
+method: >-
+  Asked of each sentence of a skill: What would the coordinator do otherwise if
+  it went? Does the model do it by itself? Does another sentence say it? Is it
+  the principle, or a list of cases? If nothing would change, it goes and is
+  not reworded.
+
+  For a rule that stands in several places, here in five: keep the one that is
+  the rule and the step at which it is carried out, and cut the others. Then a
+  cold reader says for each case what it would do now. Here the sentence that
+  stayed began with "Every other decision" and left out decisions on which a
+  question was still open. One sentence for all cases mended it.
+outcome: >-
+  The note's rule is two sentences, and its header agrees. What is in flight is
+  in the context, and the note only carries it over a compaction. The order of
+  work stands in PLAN.
+
+  From 15:10 on, workers committed and pushed their own reports. The
+  coordinator had also promised to write nothing into FACTS and POSITIONS
+  without a go. The curator refused that: they are changed as the skill says,
+  and only a consolidation of whole sections waits until the curator has judged
+  a trial.
+open: >-
+  The approved sentences leave out a compaction that nobody asks for. One came
+  that same night, at 22:58. The plan had just changed, and the note held the
+  change only because the coordinator had written it twice more, outside the
+  rule.
+
+  The skill still asked for held rules to be quoted into the note, and the
+  notes of the night began with such a list. The sentence that workers commit
+  their reports waited for the skill writer. The curator wanted the skills as a
+  whole turned into principles, and that was not begun.
+from:
+  matter: 470ff9ec-7a34.1 f144e66b-4781.3
+  course: >-
+    7272038d-f58f.1,2 29579e88-a9b8.1,2,3 48714952-1e49.1,2,4 3a3081f8-af30.1,4
+    b65d1fce-f0c6.1 bebbe18f-9957.1,2 922acec8-f977.1,4 1b837b7b-f872.1,2
+    dc884357-e957.1,2,3 8be2d06a-7ea7.2,3,4 0f9485f6-6ded.1 d36ca352-69b8.1
+    7117da46-d15f.1,2,4 36f8507d-d5da.1 764f211a-55fd.1 d39801f8-266f.1,2
+    a7851b68-e9dd.1,2 8bd8d744-eaac.1 720a4b36-cc4f.1,7 bdeeae8b-ee78.1,2
+    2b06d2ff-d484.2,3,4,5 c33725ba-b031.1,4,5 f751506c-a869.1 1656909c-4ad0.1
+    fa5c7737-0c85.1 6cffefeb-8fea.1,2,4,5 b8b04a83-dbd5.2,8,11,13
+    e3d0d0c5-3b7d.1,5,6,8,10 ef75006a-f6cc.1,3 ffe5008b-dfe8.8
+    9bc592b8-97bc.3,4 2e92c03e-d5c7.1,2,4 a0d0cb5b-ec88.1,5 8c64d2cb-70f7.1,2,3
+  method: >-
+    a7851b68-e9dd.2 d39801f8-266f.1 7117da46-d15f.2 9dd6a2d6-a191.1,2
+    523f3d88-4366.1,2 5ab9c6b6-7c9a.2 505a6213-81bf.1
+  outcome: >-
+    384eae8d-547a.3,4 2e92c03e-d5c7.5 11b6e0ba-55b3.1 9da6d778-03dc.8
+    c2719a88-052a.1,2 40680088-299a.4,5,8
+  open: >-
+    5758701b-c4e3.5 d4e3342f-a6ec.3 720a4b36-cc4f.7 8c64d2cb-70f7.5,6
+    70d26edc-742e.2
+commits: >-
+  906bf0c81a and 74420aa895 the first new rule and its fixes, e514909ea4 the
+  approved sentences, bc90e68e32 and 16772155a9 the rule from five places,
+  b9f1cb04dc the bullet, e24fb504ba the sentence on branches, 13d7a32cf2 the
+  new rules put into the skill at once, fcccf1fe21 the section deleted from the
+  note, bf8e946daa the three contradictions, a193b934e5 to fc0f91049d the notes
+  of the night
+workers: >-
+  aa77d1cbebd4e8947 the cold read of the first new rule, a6d7aea7c6c11dd6b the
+  cold read of the cut from five places, aea1c54ca3930be1f the curator's words
+  beside the skill's
+phases: 77, 76
+kind: >-
+  boot and context, skills and rules of work, rule followed by its letter, one
+  thing in several places

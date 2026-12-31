@@ -1,112 +1,153 @@
 episode: >-
-  Gap ledger rows that held several defects split into one defect a row, and
-  78K citations of rows brought to the form R-307 that a search finds, in one
-  night
+  Gap ledger rows that held several defects, so that a pointer to one did not
+  say which was meant: some 50 were split, one defect a row, and 78K citations
+  brought to the form R-307, which a search finds
 when: 2026-11-30 to 2026-12-04
 matter: >-
-  The gap ledger has a numbered row for each thing that is broken. FACTS, the
-  worker skill and the tests point to it by that number and say no more. If a
-  row holds two defects, a pointer does not say which is meant. The repair of
-  one can't close the row, and nobody sees which sentences it made false.
-wrong: >-
-  R-307 held two defects with nothing in common. A sample of 50 open rows had 7
-  with several, so that some 90 of the 650 open rows were expected to hold
-  several. The length of a row did not predict it. Rows were cited as "row
-  307", "rows 306 and 307", "rows 523 to 525", and no search found all of
-  these. 117 of the 650 open rows told of something that works.
-why: >-
-  No rule asked for one defect a row. The pass over the ledger of 6 November
-  let its workers keep, rewrite, close or merge a row, and not split one. Most
-  rows on working things were from before FACTS, when there was no other place
-  for them.
+  The gap ledger has a numbered row for each thing in the tree that is not as
+  it should be. FACTS, the skills and the tests point to a row by its number
+  and say little more. If a row holds two defects, a pointer does not say which
+  is meant. The repair of one can't close the row, and nobody sees which
+  sentences elsewhere it made false.
+
+  It came up on 30 November, when the curator had the new row 1173 checked
+  against row 307. They were different defects, but row 307 held a second one,
+  and that was the same as 1173's.
+course: >-
+  The curator made a rule of it: each defect has its own row, and to correct
+  every reference is part of the split. The curator also asked how common such
+  rows were. An Opus worker read 50 of the 650 open rows and found several
+  defects in seven, so some 90 were expected.
+
+  The coordinator advised to split a row only when a batch takes it up, and to
+  go on with FACTS. The curator turned the order round, since an entry of FACTS
+  can't be put right while its pointer leaves open which defect it means. So
+  the ledger came first.
+
+  A split needs a search for everything that cites the row. For entries of
+  FACTS there was one, since F-87 is a string that means nothing else. Rows
+  were cited as "row 307", "rows 306 and 307" or "rows 523 to 525", and no
+  search found all of these. The curator proposed numbers of the same kind for
+  rows, and a script that rewrites the old citations. A short form, R-523-525,
+  was refused, since a search for R-524 would miss it.
+
+  On the evening of 1 December the coordinator wanted to hold back the
+  rewriting and most splits for the curator's review. The curator asked what
+  there was in it that workers could not check themselves, and there was
+  nothing. Both were done that night.
+citations: >-
+  The script rewrote 90K citations on a local branch, and Sonnet workers read
+  the git diff. It left out the history files, program text outside comments,
+  and the specification, which is not to cite the ledger at all and was to be
+  cleaned of it separately.
+
+  But "row" also means a line of a table, or an item of another list. A second
+  script picked out the 10K places with a sign of that, and only these were
+  read. For data files the coordinator then made one ruling: what a program
+  reads, or what quotes an older state, is put back whole. A sample of the
+  places kept found three wrong, all of one kind. Before there was one ledger,
+  single runs had kept lists of their own, and "row 160" could mean an item of
+  these. All places near such a list were read again, and a last sample had no
+  fault. In all 12K places went back to the old form. A second run of the
+  script would undo this.
 method: >-
-  The coordinator wanted to split a row only when a batch takes it. The curator
-  set the order by what rests on what: first the ledger, then FACTS, then the
-  first sentences of its entries, since an entry that points to a row with two
-  defects cannot be summed up in one sentence. The curator had also asked why
-  such work should wait for their review at all, if it can be checked. The
-  coordinator found no reason.
+  1. The search. 26 Sonnet workers read 25 rows each. By the first brief,
+  several cases of one cause were one defect. They marked 25 rows, and passed
+  over five of the sample's seven. The new brief asks: could a change repair
+  the one, and a test of it pass, while the other still fails its own test? It
+  was tried on the sample first and then marked 178 rows. Too many was
+  accepted, since a wrong mark costs a look, and a missed row stays mixed.
 
-  The citations. A script found 90K of them in the tree, in every form, and
-  wrote each row out as R-N on a branch that stayed on the machine. It left the
-  history files, the specification and all program text outside comments alone.
-  The result was a git diff. The word "row" also means a line of a table or a
-  matrix, or an item of another list. So a second script sorted out the 10K
-  places with a sign of that, and Sonnet workers said for each of them keep,
-  put back or unsure. Where they differed over places in one data file, the
-  coordinator ruled once for all such files: what a program reads, or what
-  quotes an older state, is put back whole. That was 10K places in 455 files. A
-  sample of the result then found three wrong ones, all of one kind: before the
-  ledger was one list, single runs had kept lists of their own, and "row 160"
-  meant the item of such a list. All 325 places near such a list were read
-  again, and 110 put back. A new sample of 200 had none wrong. In all nearly
-  12K places went back to the old form.
+  2. The new rows. Opus workers wrote them, or rejected the split. The old
+  number stays with the defect that the row's test shows.
 
-  Finding the rows. 26 Sonnet workers each read 25 rows, and nothing beside
-  them. In a first run they marked 25 of 650 as holding several defects. Of the
-  seven rows in which the sample of 50 had found several, they called five one
-  defect. An Opus worker settled the seven and agreed with the sample on five
-  of them. It found the fault mainly in the brief, by which several cases of
-  one cause are one defect. The test that replaced it: could a change repair
-  the one, and a test of it pass, while the other still fails its own test? The
-  second run marked 178. Too many was meant: a row marked in error costs a
-  look, and a row that is missed stays as it is.
+  3. The references. `ledger.py split` lists every citation of the row, and
+  writes nothing until a file says for each which row it means. Sonnet workers
+  filled that file. Only texts that describe the present are changed. A
+  finished report keeps the old number.
 
-  Splitting. Opus workers wrote the new lines, or rejected the split. They add
-  no claim and drop none, and the old number stays with the defect that the
-  row's test shows. The first seven were checked before the rest ran: one had
-  made a defect of a remark that the row itself called a mere reading, and the
-  brief got a sentence on that. A second look rejected 20 more. A command,
-  `ledger.py split`, does the split in one step, and refuses until a file says
-  for every citation of the row which of the new rows it means. Sonnet workers
-  filled that file.
-done: >-
-  With R-30, which came from the sample of 50, there were 179 candidates. 51
-  were split and 128 kept as one defect. The split of R-30 was then undone. The
-  rule of one defect a row stands in the worker skill. The night took 14.5M
-  tokens against an estimate of 6M, since the numbers of citations and of
-  candidates had been guessed too low.
-worked: >-
-  Yes. Two days later the curator asked whether the splits had been forgotten,
-  and a worker read 200 of the 723 open rows. Seven of these still held several
-  defects, about 2 percent for the whole. One of them was younger than the
-  rule: it came from the tool that sorts FACTS, whose instructions lacked the
-  sentence. Four entries of FACTS and the decisions pointed to such rows
-  without saying which defect they mean. Four of these seven rows were split,
-  the pointers corrected, and the tool got the rule.
+  4. The trial. Seven rows went through all steps and were checked by Opus
+  before the rest. One split was wrong: it had made a defect of a remark that
+  the row itself called a mere reading. The brief was mended, and a second look
+  at the other splits rejected 20 of 67.
+
+  Of 179 candidates 50 were split for good. Of the sample's seven rows it was
+  only three. Reading the text of the rows alone had counted too many.
+check: >-
+  On 4 December, after all of FACTS had been sorted anew, the curator asked
+  whether the splits had been forgotten. An Opus worker read 200 of the 723
+  open rows and found seven clearly mixed, about 2 percent of the whole. One
+  was new: the sorting had written it that night. The worker skill held the
+  rule by then, but the brief of the sorting did not. Four of the seven were
+  split, and that brief got the rule.
+
+  The pass itself had left two faults. False sentences in three rows had been
+  noticed while a split was rejected, but a rejection had no place to say so,
+  and they stayed for two days. And a part that is split off can be known only
+  from reading the code. The curator decided that day that a program has to
+  show a defect before it gets a row.
+
+  The other three rows, R-908, R-442 and R-463, are gaps in the compiler's own
+  small library, which go all at once at the switch-over to the interpreter's
+  library. The curator wanted the least work, and asked for the risk. They stay
+  whole, without an exception in the rule. The risk lay in R-442: about four of
+  its eight gaps have no test, and one that outlives the switch-over could be
+  closed unseen. A note now says that the row closes part by part, each with a
+  test that passes.
+outcome: >-
+  The worker skill says that a row holds one gap, that a worker splits a mixed
+  row if the brief gives it and otherwise reports it, and that rows are cited
+  as R-307, with lists written out. `facts-extract.sh 'R-307+'` prints all that
+  cites a row.
 open: >-
-  The 117 rows on things that work stayed. A study had sorted them, 114 could
-  close, but the ledger had no status for them. Of the seven rows that the
-  reading of 4 December had found, three were not split. They waited for the
-  curator's answer whether defects that will go together at the switch-over
-  count as one.
+  Two questions of the last report were not put to the curator: whether a
+  behaviour that fails on both paths in separate code is one defect or two, and
+  the same for one fault at several places. The curator's idea to keep
+  neighbouring defects in one row, to repair them together, was not discussed.
+
+  117 open rows told of something that works, most from before FACTS. A study
+  found that 114 could close, but the ledger had no status for that, and they
+  stayed.
 from:
-  matter: da2fc9f3-6b51.5 bf13257e-5606.4
-  wrong: >-
-    4a507dfd-e89e.5 f968c3f5-4976.2,3 da2fc9f3-6b51.4 b72b21e6-3dde.2
-    cfcaecfd-7cb2.2,3
-  why: 4a507dfd-e89e.8
-  method: >-
-    e021c160-280f.2 7c28cf63-e88d.2 c1c8e2c3-103c.2,3,4 6b263263-e459.1,2,4,5,6
-    b8f191d0-d3f4.2 f968c3f5-4976.6,8 db1993b9-c261.29,30 da2fc9f3-6b51.5
-    bbb92ba4-1a72.1,2,3
-  done: b8f191d0-d3f4.3,5,17 1b43fb27-0490.1
-  worked: 1b43fb27-0490.1,2,3,4,5 ab4a8238-fffd.1,3
-  open: b8f191d0-d3f4.15 1b43fb27-0490.10
+  matter: f4eff432-73b7.2 e74982ef-36c6.2,5 bf13257e-5606.4
+  course: >-
+    c3372759-b594.1,2,3,6 d267c22f-e5ca.3,4,7 4a507dfd-e89e.3,4,5,8
+    f968c3f5-4976.2,3,4,5,6,7,8 db1993b9-c261.29,30,44 da2fc9f3-6b51.5
+    09bd3b9f-c331.1 b72b21e6-3dde.1,2 cfcaecfd-7cb2.2,3,4,5 74b51057-6045.1,2
+    0eecc011-4573.1 7a1c0ccb-2516.1 24c747d8-2962.1 9a1da8fd-0ec6.4
+    b3ad513e-b64a.8,10 bbb92ba4-1a72.1,2,3,4 6b263263-e459.1,2,3
+    e021c160-280f.2 7c28cf63-e88d.2 a88920a5-b652.1 c1c8e2c3-103c.2,3
+  citations: b8f191d0-d3f4.2 6b263263-e459.4,5,6
+  method: b8f191d0-d3f4.3,4 c1c8e2c3-103c.3,4 1b43fb27-0490.1
+  check: >-
+    8598b5aa-7e02.1,3 1b43fb27-0490.2,3,4,5,7,10 ab4a8238-fffd.1,2,3
+    016f2b7f-c78c.1,2,3 2cb50185-8e49.1,2 cf39315a-aa79.1,3 c4f4f397-169d.3
+    4575b42c-7682.1 aed04ca5-18f3.2,3,4 777b9bdd-7fa6.7 63022caa-eeec.2
+    f2eb1485-bce2.1
+  outcome: b8f191d0-d3f4.5
+  open: db1993b9-c261.7 789f8bac-834b.6 b8f191d0-d3f4.15
 commits: >-
-  3f67b6e21e the commands, a02c7396a4 the citations, 38a6ea0d13 the last split,
-  9b01c52ca1 the rule in the skill
+  b4ebc0adf3 row 307 split by hand, 3f67b6e21e the commands, a02c7396a4 the
+  citations rewritten, 7fb5e256db and 3878c04e21 the places put back,
+  4608c665b9 the new definition in the brief, 84fd29ef57 the check of the first
+  seven, 38a6ea0d13 the last splits, 9b01c52ca1 and 1344d9042a the rules in the
+  worker skill, 6e77e16582 the rule in the brief of the sorting, dde6ea931c the
+  note on R-442
 workers: >-
+  a0a46a640f5f1c392 rows 1173 and 307, a8f73b30c2305b264 the sample of 50,
   a5bd576a53441befd the commands and the script, a47608c510004aea1 the fault in
-  the first brief, afc3a9d805208b4b6 the check of the first seven,
-  a4fbc8b7127b33277 the places put back
+  the first brief, a4fbc8b7127b33277 the places put back, afc3a9d805208b4b6 the
+  check of the first seven, ac7750b0aeec67bb6 the reading of 4 December,
+  af8a24b6d40dc45f3 the four later splits
 docs: >-
   coordinator/process-engineering/row-citations/REPORT.md,
   coordinator/process-engineering/row-citations/review/REVIEW.md,
   coordinator/overnight-2026-12-02/evidence/briefs/01-find-several-defects.md,
   coordinator/overnight-2026-12-02/evidence/briefs/14-split-texts.md,
+  coordinator/overnight-2026-12-02/evidence/briefs/18-repoint.md,
   coordinator/row-splits-2026-12-02/CHECK.md,
   coordinator/process-engineering/ledger-splits-coverage-2026-12-04.md,
+  coordinator/process-engineering/ledger-splits-followup-2026-12-04.md,
   coordinator/process-engineering/positive-rows-2026-12-02.md
-phases: 79, 73
-kind: gap ledger, new way of working
+phases: 73, 79, 80
+kind: gap ledger, new way of working, one thing in several places

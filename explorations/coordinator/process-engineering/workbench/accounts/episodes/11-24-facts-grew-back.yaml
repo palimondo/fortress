@@ -1,135 +1,194 @@
 episode: >-
-  FACTS grew back from 90K to 427K characters in the six weeks after October's
-  record consolidation, since the record-landing workflow had been briefed
-  without the purpose to consolidate
-when: 2026-11-24 to 2026-11-30
+  FACTS grown back from 90K to 427K characters: a consolidation without a go
+  undone, October's method recovered, a trial with too little gain, and a
+  landing workflow that can merge and split
+when: 2026-11-24 to 2026-11-29
 matter: >-
-  FACTS holds what is established about the tree, and the coordinator plans and
-  decides by it. On 13 October a consolidation cut it from 258K to 90K
-  characters: the entries were rewritten to what a decision needs, and the
-  detail stayed in the reports. Four times from 20 October to 1 November the
-  curator then ordered a workflow that does this again whenever a climb batch
-  has landed. On 24 November FACTS held 427K characters in 339 entries, and a
-  boot that read FACTS, the decisions and INDEX whole took 590K tokens. The
-  record-landing workflow (`coordinator/tools/record-landing/`), a chain of
-  agents that brings the record in line with what a batch has changed, had run
-  16 times.
-wrong: >-
-  The median entry had gone from 576 characters to 1,198. By a count over all
-  commits, 58 percent of the growth came with the commits of the rungs, whose
-  workers write the first text of an entry, 25 percent from the one run of 22
-  October that rewrote all of FACTS to be easier to follow, whose growth the
-  curator had accepted, and 15 percent from entries of the coordinator's own.
-  The last 2 percent came from smaller changes. The record-landing workflow was
-  one of these: it had rewritten entries 342 times in its 16 runs, and FACTS
-  was 5K larger by it.
+  FACTS holds what is established about the tree. In October a consolidation, a
+  rewriting of all entries, had cut it from 258K to 90K characters. On 24
+  November it held 427K, and a boot that read the record whole took 590K
+  tokens. The coordinator proposed to trim it and to limit the length of
+  entries. The curator refused: rules and a workflow against the growth
+  existed, so the first question was why they had failed. The second run of
+  climb batch 36 had to wait.
+course: >-
+  More than half of the growth had come with the rungs, whose workers write the
+  first text of an entry. The record-landing workflow, which brings the record
+  in line after each batch, should have consolidated it. A worker followed
+  twelve entries through it. It took the rung's text as its measure, and
+  nothing asked for less. Its checker failed a cut because the entry then said
+  less than its source, and each question of its cold reader added words.
+
+  The coordinator meanwhile began to consolidate again. The curator wanted
+  October's method, would skim a trial of four entries, and said that the work
+  did not need their attention. The coordinator took this as a go for all of
+  FACTS, against the rule that a trial is judged first. It put five of twelve
+  groups into the file on main and reported that there was nothing for the
+  curator to do. The curator had just written on the trial's page, which the
+  session did not watch, that no launch would be approved. When the coordinator
+  read that, it restored the file.
+
+  The objection was to the form. FACTS records what differs from what a model
+  would assume, so an entry may be long, and what has to go is repetition
+  between entries. Nor may a fact leave because the worker skill says it, since
+  the skill is written from FACTS.
+
+  The coordinator had written its brief from a worker's summary of October.
+  October's own briefs showed what the summary had lost: the goal, a much
+  smaller record that decides as well as before, measured by a test; the order
+  to remove no entry; and the rule that only what concerns the way of working
+  leaves for a skill.
+
+  A trace showed why entries hold unrelated statements. A batch asks each rung
+  for the entry that it earns, so an entry is born as the report of one task,
+  and nothing later sorts it by subject. The curator insisted that sorting and
+  consolidating had been the landing workflow's purpose from the start. Scouts
+  found that this was so, and that the coordinator's brief for its design had
+  left it out.
+
+  In the evening the curator corrected a page on which October's method was put
+  together again. They wanted a recipe and not the story of how it arose, and
+  no new design: October's steps compared with today's workflow, and that
+  adjusted, with one mode for the whole record and one for a landing. They had
+  to supply steps from memory, since the scouts had been asked for the
+  curator's words, while what was done stood in the coordinator's launches. A
+  list of all launches closed the gap.
+
+  That night a trial ran on 49 entries, in a clone without a remote. It ran
+  through a new workflow, so that the steps would not be lost again, and nearly
+  the same entries were done by hand. The texts became 10 to 27 percent
+  shorter, and the coordinator recommended the run over all entries.
+
+  On 29 November the curator asked whether that was worth it, and why the
+  coordinator had not raised it. Only then was it measured. The run would bring
+  FACTS to some 345K for 11M to 18M tokens, and FACTS grew by 43K a week.
+  Reading it was 2.5 percent of a batch's input tokens. The greater burden was
+  upkeep: some 18 entries in each batch were rewritten because a repair had
+  made them false. The coordinator now advised against the run. The curator
+  paused the consolidation and gave the go for a batch of small repairs. One
+  entry described at length a defect whose one-line repair had been known for
+  five weeks.
+
+  Before the next landing the curator asked whether the landing workflow could
+  merge and split entries by now. It could not, and they approved a set of
+  changes.
 method: >-
-  How the cause was found. The coordinator first proposed, as if the trouble
-  were new, to split INDEX and to trim FACTS. The curator refused that, and
-  wanted to know first which rules and processes had been there against it and
-  why they had failed.
+  The trial, for entries that hold several subjects:
 
-  Five scouts then collected the rules and checks, and one worker wrote a
-  report from their finds: the rule on length had been in force the whole time,
-  and nothing enforced it. The scripts printed a list of the entries over 600
-  characters and never failed. The coordinator had seen that list grow from 228
-  to 285 and done nothing. The curator refused this too as the answer, since it
-  passed over the workflow whose whole purpose was to consolidate.
+  1. Workers list the claims of each entry. A claim can be true or false on its
+  own and change apart from the others. Each gets a subject, a kind, such as
+  property, defect or history, and the other entries that say the same.
 
-  So a second worker took twelve entries of the last three landings and
-  followed each through every stage of the workflow, with the exact words of
-  the brief at that stage and the length of the entry before and after it. A
-  third set October's method beside the workflow. Scouts brought the curator's
-  orders for the workflow and the coordinator's briefs that had built it, in
-  order of time. These three gave the cause.
-why: >-
-  Inside the workflow every length was measured from the text that the rung's
-  worker had written, and no brief asked for less than that. In the three
-  landings that were followed, 44 entries had 84.7K characters before the
-  workflow and 84.6K after it. Its checker compares a new text with the source
-  on which it rests, and failed a cut because the entry then said less than the
-  source. Its cold reader names what is unclear, and each repair of that added
-  words. An entry that no batch had touched was out of its reach, 115 of the
-  299 long ones. And the rungs' workers were told to spend no effort on the
-  wording, since a later pass would rewrite it.
+  2. One worker makes a map: the entry that owns each subject, and whether an
+  entry stays, is split or is merged. No subject is shared by two writers.
 
-  The purpose had been lost in the brief for the workflow's design. The
-  coordinator wrote that brief 32 minutes after the curator's fourth order, and
-  it said only that the record must be brought in line with what landed. The
-  design note of 2 November then said in words that the workflow does not do a
-  consolidation's job. On that evening the coordinator's skill replaced its
-  rule, to consolidate FACTS before each batch launches, by the sentence that
-  this workflow consolidates the entries. From then on no step did it, and the
-  skill said that one did.
+  3. A claim leaves an entry only if it stands whole in another entry, the
+  history, the report or the ledger row of its defect. The writer names the
+  place.
 
-  It had worked once before. After climb batch 14, on 14 October, one worker
-  rewrote the twelve entries of that batch by the rules of the day before, from
-  13.2K to 7.2K characters. By these, detail leaves an entry once a search has
-  shown that the report cited there holds it, two entries that tell one thing
-  are merged, and for each entry over 600 characters the worker says what keeps
-  it so long. One of the twelve was merged into the entry that owned its
-  subject. Three days later the coordinator's brief for the next batch said of
-  an entry over 600 characters "do not trim it". No reason is on file, and the
-  curator was not asked. The workflow was built from that later form.
+  4. One hand puts the changes of all writers into FACTS.
 
-  A further cause lies where an entry is born. The batch's brief asked each
-  rung for "the FACTS.md entry the rung earns". So an entry began as the report
-  of one task, whatever its subjects, such as F-63 on five repairs of one rung.
-  In a sample of 40 entries 38 held claims on different questions. Nothing
-  later sorted them.
-done: >-
-  On 29 November, before the next landing, the workflow got part of what it
-  lacked. It can merge an entry into the one that owns the subject, and split
-  one. Its writer asks of every sentence whether it is history, detail or a
-  repeat, and searches FACTS by subject before it adds an entry. For each cut
-  the writer names where the text now stands, in the history, a report, a
-  ledger row or another entry, and the checker passes the cut if it is there.
-  The worker skill does not count as such a place, since it is written from
-  FACTS. And the judge, the stage that takes each new text into the record or
-  refuses it, lost a rule. By that rule it had refused the whole new text of an
-  entry over 600 characters if the entry grew, and with it any cut in that
-  text.
-worked: >-
-  In part. Three landings ran with it until 30 November, those of climb batch
-  36b and of the two runs of climb batch 37. It split one entry, merged two new
-  ones into the entries that owned their subjects, and cut three more new ones
-  down to what no other entry held. Measured before and after each of the
-  three, the workflow added 0.9K characters, took out 1.9K and took out 0.2K.
-  The rungs of the same three batches had brought 2.7K, 7.3K and 5.1K. So the
-  workflow no longer made FACTS larger, but it took out 1.2K where the rungs
-  brought in 15K, and FACTS went from 427K to 441K.
+  5. A cold read, a check against the sources, and a test of decisions: one
+  reader answers twelve questions of the work from the old entries, another
+  from the new.
+result: >-
+  The gain was small because October's means were spent or forbidden. Most of
+  its cut had been line numbers, lists of tests and measurements, under a limit
+  of 600 characters an entry, and little of that was left. The coordinator had
+  also promised too much, since it counted claims: 37 percent were no facts,
+  but in characters about a quarter. The largest part of that described
+  defects, and most of it had to stay, because the ledger rows did not hold it.
+
+  In the test the new texts got 33 and 32 of 36 points, the old ones 36 and 35.
+  The workflow had lost three claims, which only a comparison claim by claim
+  found.
+outcome: >-
+  The landing workflow can merge and split entries. Its writer asks of every
+  sentence whether it is history, detail or a repeat, and a cut passes if the
+  place that the writer names holds the sentence. The first landing with it
+  still added 0.9K characters to the 2.7K of the batch, and FACTS stood at
+  431K. The update of the worker skill was left out, on a word of the curator's
+  that had been said only of runs over the whole record.
+
+  October's briefs, the map, the test and the new workflow are kept.
 open: >-
-  Each rung was still asked for the entry that it earns, and the older entries
-  with several subjects stayed as they were. A list of 93 doubtful claims in 70
-  entries, 21 of them false on 24 November, had been drawn up and not worked
-  off.
+  A batch still asked each rung for an entry, and the old entries stood as
+  before.
+
+  The curator had agreed that a decision points to its fact and the fact does
+  not point back. The skill still said otherwise, and the query for the facts
+  under a decision relies on that pointer: without it, it found 4 where it had
+  found 9.
 from:
-  matter: 3fffa212-25c9.1 0bed6a8d-4185.1 d2e2de92-d81a.1
-  wrong: 20669c34-1651.3
-  method: >-
-    5bdc6182-b999.4,5,6 e93035ee-7dbd.2,3,6 20669c34-1651.2,4
-    0fa0bba0-0701.1,3,14 3f9b2a73-f8b6.1 d2e2de92-d81a.1 0bed6a8d-4185.1
-  why: >-
-    0fa0bba0-0701.4 3f9b2a73-f8b6.2,3 0bed6a8d-4185.2 91e03a8b-5621.2,3
-    dd4efa73-b675.2,3,4,5 a8e6f47a-db22.7,8
-  done: b1f2404f-269e.3,4,5,7,9 4b1634b5-1610.1
-  worked: 17c42eb1-7f94.1 7924793d-e1e5.1 d516b249-fc13.10
-  open: dd4efa73-b675.5 ab5ec915-1cdc.3
+  matter: >-
+    3fffa212-25c9.1 5bdc6182-b999.2,4,5,6 e93035ee-7dbd.2,3,6 d2e2de92-d81a.1
+  course: >-
+    20669c34-1651.3 0fa0bba0-0701.1,3,14,17 3f9b2a73-f8b6.2,3
+    d152b069-4293.1,2,3,5 8b07ae74-93d7.1 833be5d5-51f6.1,3
+    5c86806c-638c.2,7,8,9 2eb68b05-8293.2,4,5 41d5414f-5012.2,4,7,8,9
+    997a929c-7d80.2,3 34815701-5999.2,4 0bed6a8d-4185.1,2 fd6b7035-b12d.3,9
+    dd4efa73-b675.2,4,5 d0479ec0-2940.3,4,5 13d877b7-08d6.1,2,5
+    2a0efcef-38d4.1,2,3 3b9fbf41-8aee.2,5 3520d505-6328.1,3 c6028389-9451.1,2
+    515dc8e8-7a11.1,2,3 81486ef1-c295.1,2 87fe1984-8a0d.3,4,5
+    e34e8e38-5819.2,3,4 a49a1ba4-1a5e.4,5 2c099692-ab98.1,2 a95e6ede-c5a5.1,3
+    4a804b32-1b09.1,4 6f98953b-8257.4,16 a650ce8a-7ce7.6,9,24,26,30
+    871a60a3-e41b.1,2,5,7,8,11 959a8b67-811a.1,2,3 bf8cea84-94f4.1,2
+    b1f2404f-269e.2,3 4b1634b5-1610.1
+  method: 5534a9f8-e178.2,3,4 d16dc9a4-bd05.7,8,9 dfbeb517-a0dc.1,2,3,5
+  result: 871a60a3-e41b.3,4,6,14 588a1e32-1671.3 6f98953b-8257.6,8
+  outcome: >-
+    b1f2404f-269e.1,3,4,5,7 17c42eb1-7f94.1,3 38abd402-cfe9.4 6188dcae-300c.3
+  open: >-
+    dd4efa73-b675.5 d5c83c1d-296b.3,4 b6794d08-0fb5.1 6f98953b-8257.12
+    871a60a3-e41b.17
 commits: >-
-  daf4ebafe8 the landing workflow with merge and split, 1bf647d7ee 69db5e78c8
-  a7d3cfe845 the three landings, at which FACTS was measured
+  b1149bfbdb to 8b547a2276 the five groups, d52210a046 restored, fd394d33d6
+  October's briefs copied, 459b041525 the list of all work on the record,
+  52a959b772 the map, 43e8cdcbf4 the draft of the workflow for the whole
+  record, daf4ebafe8 7084adec1d the landing workflow changed, 1bf647d7ee the
+  first landing with it
 workers: >-
   a5bfdbbe949976cf0 the first report, ae52f68e44b6aa3a1 the landing workflow
-  stage by stage, a13aa86736e3d3e62 where F-63 came from, ae5d1a6d43660bdc1
-  October's method beside the workflow, a3d7ce239b4b0f820 the list of doubtful
-  claims
+  stage by stage, a83f706638ff31bbe October's consolidation, a529779ebe224696c
+  the briefs compared, a13aa86736e3d3e62 where F-63 came from,
+  a808c64bf2adb8250 every launch on the record, ae5d1a6d43660bdc1 October
+  beside the workflow, ab160344905e00039 the map, a42f4fd44f723d999
+  a9936c0ebedfdbb6c the trial by hand, aed350462d87f8eda the defects that FACTS
+  describes, a93fdcc3c5961b6c1 where the characters went, af78f95de79f45a60 how
+  FACTS is read and what it costs, a0bd0618f8ae586c3 the changes of the landing
+  workflow
 docs:
   "coordinator/postmortem-2026-11-24-record-regrowth/REPORT.md,
   coordinator/postmortem-2026-11-24-record-regrowth/evidence/\
   landing-workflow-traced.md,
-  coordinator/postmortem-2026-11-24-record-regrowth/evidence/f63-traced.md,
+  coordinator/postmortem-2026-11-24-record-regrowth/evidence/\
+  consolidation-of-october.md,
+  coordinator/postmortem-2026-11-24-record-regrowth/evidence/\
+  briefs-compared.md,
+  coordinator/postmortem-2026-11-24-record-regrowth/evidence/october-briefs/\
+  README.md,
+  coordinator/postmortem-2026-11-24-record-regrowth/evidence/\
+  record-work-inventory.md,
   coordinator/postmortem-2026-11-24-record-regrowth/evidence/\
   WORKFLOW-DIFF.md,
+  coordinator/postmortem-2026-11-24-record-regrowth/evidence/f63-traced.md,
+  coordinator/postmortem-2026-11-24-record-regrowth/evidence/sorting-map/\
+  MAP.md,
+  coordinator/postmortem-2026-11-24-record-regrowth/evidence/sorting-map/\
+  brief-claims.md,
+  coordinator/postmortem-2026-11-24-record-regrowth/evidence/sorting-map/\
+  brief-pilot.md,
+  coordinator/postmortem-2026-11-24-record-regrowth/evidence/adjustments/\
+  record-batch/README.md,
+  coordinator/postmortem-2026-11-24-record-regrowth/evidence/pilot-hand/\
+  test/questions.md,
+  coordinator/postmortem-2026-11-24-record-regrowth/evidence/pilot-review/\
+  b-size.md,
+  coordinator/postmortem-2026-11-24-record-regrowth/evidence/pilot-review/\
+  d-use.md,
+  coordinator/postmortem-2026-11-24-record-regrowth/evidence/pilot-review/\
+  c-defects.md,
   coordinator/postmortem-2026-11-24-record-regrowth/evidence/stale-claims.md"
 phases: 76
-kind: the record, store that only fills, the curator's word lost or bent
+kind: >-
+  the record, workers and briefs, store that only fills, brief that misleads

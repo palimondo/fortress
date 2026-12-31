@@ -1,0 +1,101 @@
+episode: >-
+  Specification cited rows of the gap ledger in 223 places, one worker's
+  makeshift of September that the worker skill had made a rule; forbidden on 1
+  December and removed on the 24th
+when: 2026-12-01 to 2026-12-24
+matter: >-
+  The specification says what Fortress is, and lasts. The gap ledger lists
+  where the tree departs from it, and a row changes and closes. So a row points
+  to the specification as its ground, and never the other way.
+wrong: >-
+  On 1 December 223 places of the specification named 173 different rows, most
+  of them in the appendix that tells the changes which the revival has made to
+  the text (`changes.tex`). So the text reported defects of an implementation.
+  62 of the places named rows that were already closed. The curator learned of
+  it in passing, from a count of all citations of rows that had been made for
+  another purpose.
+why: >-
+  By the study of 2 December the first mention came in climb batch 5, on 26
+  September. One worker changed the text while another changed the checker in
+  the same batch. The sentence on what the checker does had to stay true
+  whichever of them landed first, so the worker pointed to the row in place of
+  saying it. That solved the order of two landings and put something that
+  changes into the text that lasts. The next brief copied the form.
+
+  In October the writer of the worker skill found the form in the text and
+  wrote it down as the rule: name each departure with its ledger row. The
+  skill's own list of sources names these passages of the text as the ground.
+  Nobody put the rule to the curator.
+
+  When a repair made such a sentence false, a review found it, and the answer
+  was a new duty, a section in each report on sentences of the specification
+  that the work makes false. Nobody asked whether the sentence belonged there.
+  No rule said which file may point to which. The mentions were there so that
+  each place is known where the tree departs from the text. But the ledger
+  shows that without them, since each of its rows cites the passage from which
+  the tree departs.
+done: >-
+  The curator forbade it on 1 December, and asked for an analysis, for a rule
+  on which of the project's texts may point to which, such as the ledger, the
+  specification, FACTS and the skills, for a guard, and for a clean-up.
+
+  The analysis came the next night, with a question: does the clean-up cut the
+  numbers only, or every sentence that tells of a departure? In four messages
+  from 2 to 6 December the coordinator named this question as one that it was
+  going to put, and no message that puts it was found. Meanwhile the skill went
+  on asking for the rows, and by 24 December the text named 205 different ones.
+
+  On that day the coordinator offered the clean-up among other work for spare
+  tokens, and the curator said to do it at once. One worker did it on a branch
+  within half an hour. It answered the question from the curator's words of 1
+  December, that there are no bug mentions in the specification, and took the
+  wider way. Each sentence that told of a departure was held against the row
+  that it named, and cut if the row holds the fact. Some sentences told of a
+  departure and named no row. The worker looked for each of these in FACTS and
+  the ledger, and cut it too. Its report lists each with the entry or row that
+  holds it (`reviews/specification-without-ledger-2026-12-24.md`). Two gaps
+  that stood nowhere were run and got a row. Three passages that a decision of
+  the curator's asks for stayed, such as the one that the interpreter chooses a
+  conversion by the value. An entry of that appendix has a part on the effect
+  of its change. That part had listed what walk and the compiler don't do yet,
+  and now says what the change means for programs.
+
+  The rule in the skill and in the roles of a batch was turned round in the
+  same landing, and a check at each landing, `ledger.py landing-check`, refuses
+  a specification that names the ledger. The section in each report on
+  sentences that the work makes false stayed, since some passages still say
+  what an implementation does.
+worked: >-
+  Yes. The check found 305 lines in the text before and none after. When a
+  second run of climb batch 44 landed before the clean-up did, nine of its
+  entries had brought new mentions, since its workers still had the old rule,
+  and the check showed these too.
+open: >-
+  The study of 2 December had drafted the wider rule as a table, with a line
+  for each kind of text and what it may point to. The skills did not have that
+  table. They had single sentences, such as that a row points to the
+  specification and never the other way, and that a fact points to no skill.
+
+  About 70 lines said that an implementation follows the text. They were kept,
+  since they report no defect, and the curator was offered to have them cut.
+from:
+  matter: db1993b9-c261.20,42
+  wrong: db1993b9-c261.18 f968c3f5-4976.5
+  why: 6e763309-75a5.6
+  done: >-
+    db1993b9-c261.19,20,21,22,23 b8f191d0-d3f4.14,20 777b9bdd-7fa6.6
+    b0ca7545-b22e.8 c5c80e0f-f04a.11 9cc2bc03-a8bb.11 9b67a38f-1e86.23
+    6e763309-75a5.1,3,5,7,8
+  worked: f8d98fcd-5a9b.3
+  open: 6e763309-75a5.9,10
+commits: >-
+  3924e7ec3a the first mention, 09d9dfa079 the rule and the check, 0d38731f18
+  the clean-up
+workers: >-
+  a377c56f6c49d0025 the study of 2 December, ae22f501565e33b6b the clean-up of
+  24 December
+docs: >-
+  coordinator/process-engineering/row-mentions-2026-12-02/spec.md,
+  reviews/specification-without-ledger-2026-12-24.md
+phases: 79, 99
+kind: Fortress itself, gap ledger, rule from one case

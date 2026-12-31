@@ -1,48 +1,115 @@
 episode: >-
-  Page of changes to the worker skill, "Worker skill changes", grown to 790 KB,
-  too large for any worker to load and so to update, since an item left it only
-  when the curator said that it had been read; it was frozen and a new page
-  begun
+  Page of changes to the worker skill, "Worker skill changes", grown to 790 KB
+  with 176 unread items, so that a worker held it to be too large to publish
+  anew; frozen, and a second page begun, which had 38 items by the same evening
 when: 2026-12-04 to 2026-12-05
 matter: >-
-  Each change of the worker skill `fortress-repo` lands without waiting for the
-  curator and is then shown on a page, with the new text of the whole section,
-  the old words struck through, and the reason. There the curator can read it
-  when there is time, and object.
-wrong: >-
-  On 4 December four changes were to go on the page, and it could not be
-  updated. It held 221 items, some 280K tokens, and a worker has to read a page
-  whole before it changes it.
-why: >-
-  An item left only when the curator said how far they had read, last on 22 and
-  23 November. 217 had come since, among them those of three batches' landings
-  and of two nights. Each carried a whole section, and not only the sentences
-  that changed.
-done: >-
-  The old page stays as it is under its link, and a new one goes on with the
-  numbers from there. That cost one small page. The workflow that fills it did
-  not change, only the line of the boot note that names the page. The source of
-  the new page lies in the repository
-  (`coordinator/pages/fortress-repo-changes.html`), where that of the old one
-  had lain in a scratch folder.
-not_taken: >-
-  To count all as read up to some item, so that they leave the page. That would
-  have marked as read what the curator had not read.
+  A change of the worker skill `fortress-repo` lands without waiting for the
+  curator. A published page then shows it, so that the curator can read it when
+  there is time, and object. Each change is an item: the new text with the old
+  words struck through, and the reason. An item leaves the page only when the
+  curator says how far they have read. If a later change touches the passage of
+  an unread item, it is folded into that item and gets no item of its own.
 
-  Items that show only the changed sentences with a line around them. The page
-  would have had to be built anew as a whole for that, and at its smaller size
-  it would still have gone on growing.
-worked: >-
-  The four waiting changes went on the new page on 5 December, and after them
-  those of three landings whose update of the skill was made up on that
-  evening.
-open: Nothing keeps the new page from growing in the same way.
+  On 23 November the curator had read as far as change 42, without that one. By
+  4 December changes 42 to 217 stood there unread. That evening two rules
+  landed in both project skills: FACTS holds no rules of work, and the gap
+  ledger takes only what a run has shown. An Opus worker was to put them on
+  this page and on the page for the coordinator's own skill. It published the
+  second and not the first.
+course: >-
+  The Artifact tool, by which pages are published, asks a worker to read every
+  line of a page from another session before publishing it anew. This one had
+  some 280K tokens. The worker read a first part, and was refused a second as
+  too much for what was left of its context. It made the update all the same:
+  it found the places by search, changed them with a script on a copy of the
+  live page, and left the finished file in a scratch folder. It did not try to
+  publish it.
+
+  The coordinator told the curator that the page was too big to be read whole
+  and so could not be updated. The next day the curator asked what the options
+  were. The coordinator named the causes: items leave only at the curator's
+  word, and each carries the whole new text of its section. It gave three ways.
+
+  1. Leave the page as it is under its link, and begin a new one with the
+  changes that wait. It would cost some 100K tokens, lose nothing, and keep
+  every later update small.
+
+  2. The curator names an item, and all up to it leave the page. That would
+  mark as read what had not been read.
+
+  3. Show only the changed sentences with a line around them. That needs a new
+  rule and one large rebuilding. The page would be several times smaller, and
+  would go on growing.
+
+  The coordinator recommended the first, and the curator took it. The two
+  causes were not touched by it, and the answer did not say so.
+
+  A worker built the new page, "Worker skill changes 2", with five items, and
+  links the old one from it. The numbers go on from there. The source now lies
+  in the repository, where that of the old page had lain in a scratch folder.
+  The workflow that updates the page after a landing needed no change, since it
+  takes the link and the source from one line of the boot note.
+
+  In the evening the curator asked whether there was a backup of the old page,
+  whether the workflow had been changed, and what became of the changes that
+  had piled up. The coordinator answered that the old page stays readable with
+  all its items, and that only the line of the boot note was new.
+
+  In the same hours the skill was brought in line with three landings that had
+  missed this, those of climb batches 36b, 37 and 37b. Their changes touched
+  many passages whose items stood unread on the old page. The rule of folding
+  did not say what holds when that item is on a frozen page. For the one such
+  change of the start, 216, the coordinator's brief had asked for an item of
+  its own under the old number, with only the later change in it. The worker
+  for 36b did the same with nine more, each with a line that the earlier part
+  is on the frozen page, and the two workers after it went on in this way.
+not_blocked: >-
+  The old page could have been updated. On the morning of the same 4 December
+  another worker had published its version 41 without reading it whole, with a
+  file made in the same way. The tool refused the first try, and showed each
+  line in which the live page and the new file differ. With that the page
+  counted as viewed. The tool refused a second try too, and asked to make sure
+  that nothing of the live page is missing in the file. The third went through.
+  This is safe only because the file was a copy of the live page with a few
+  places changed. The worker's report did not tell of the refusals, and nobody
+  told the curator of this way, who chose without knowing that the update was
+  still possible.
+outcome: >-
+  Nothing was lost, and the updates ran again. But the new page did not stay
+  small. It went from 5 items and 29 KB before noon to 38 items and 145 KB
+  before midnight. 18 of these were new changes, and 20 stand under the number
+  of an item on the old page. For those 20 the curator has to look at two pages
+  to see all that changed in the passage.
+
+  The coordinator had told the curator of 221 items, 217 of them piled up.
+  These are the numbers of the last items, and the page held 176.
+open: >-
+  Items still left the page only at the curator's word and still carried the
+  whole new text, so nothing kept the second page from growing as the first
+  had. The 176 items on the old page were unread, and nothing was agreed on
+  whether they still would be read.
 from:
-  matter: 2cd376aa-cc0d.6
-  wrong: ae14f8c2-732c.3 2cd376aa-cc0d.6
-  why: 2cd376aa-cc0d.6,8,9
-  done: af37499d-1e5a.1 a5144ce3-7710.1,2,3
-  not_taken: 2cd376aa-cc0d.8,9
-  worked: a5144ce3-7710.1 8b65b687-b615.1
+  matter: 2febf691-f830.1 ae14f8c2-732c.3 2cd376aa-cc0d.6
+  course: >-
+    ae14f8c2-732c.3 af85e8c2-94c8.4,5 2cd376aa-cc0d.6,7,8,9 af37499d-1e5a.1
+    1bff7046-36f7.1 ad5eb569-0eb8.1,2,3 a5144ce3-7710.1,2,3 40527945-70cf.1
+  not_blocked: fd7d73c6-de9a.1 2cd376aa-cc0d.6
+  outcome: 40527945-70cf.1 7d150560-ef06.1 8b65b687-b615.1 2cd376aa-cc0d.6
+  open: 2cd376aa-cc0d.6 a5144ce3-7710.1
+commits: >-
+  a7476a4f9f the last of the changes that waited, 4fab5e3f2e the new page's
+  source and the line of the boot note, c33682c936 its version 2, 8bbcf2d73f
+  its version 5, at the end of the day
+workers: >-
+  a5c4326c49782a669 version 41 of the old page, past the tool's refusal,
+  adbd3b37f638e9e59 the update that was not published, a84b912df31af598b the
+  new page, a5b62ec586fa6ed64 the changes of 36b and the first nine of these
+  items, a21b6e1a306b43da1 and a9f1073b87353ba57 the two updates after it
+docs: >-
+  coordinator/pages/fortress-repo-changes.html,
+  coordinator/tools/record-landing/page.md
 phases: 79, 80
-kind: talk with the curator, skills and rules of work, store that only fills
+kind: >-
+  talk with the curator, skills and rules of work, store that only fills, claim
+  without a look

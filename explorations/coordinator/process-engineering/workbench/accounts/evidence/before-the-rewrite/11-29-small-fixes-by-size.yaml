@@ -1,0 +1,99 @@
+episode: >-
+  Climb batch 37 took its repairs from the gap ledger by their size and not by
+  their use: 52 small defects were repaired cheaply, and FACTS and the worker
+  skill, which the batch was to make shorter, did not shrink
+when: 2026-11-29 to 2026-11-30
+matter: >-
+  The curator had paused the consolidation of FACTS and wanted a batch that
+  clears small defects instead, so that they stop filling FACTS, the gap ledger
+  and the worker skill. The example was R-808: a slice of a 2-D array that
+  `shift` has moved to another origin starts in the wrong place. The repair is
+  four characters on one line, and it had passed its test on the day on which
+  the defect was found, 23 October.
+wrong: >-
+  The batch ran in two runs. The first took 27 rows, the second 27 more. Each
+  closed 26 and repaired one row in part, and FACTS grew by about 5K characters
+  in each. Of the 26 rows that the first run closed 12 were named neither in
+  FACTS nor in the skill, and of the 27 that the second took 19. So for more
+  than half the only gain was a closed row. One repair made walk accept the
+  declaration of a dimension that names no default unit, and the coordinator
+  said itself that this had bought nothing. Another, R-932, undid a design of
+  the original team's.
+why: >-
+  By the coordinator's own account it had the rows sorted by the size of the
+  repair and by whether they need a decision, took every small one, and never
+  asked what each repair would remove or make possible. The aim stood in the
+  planner's brief, but only for the order of the runs: rows that shorten a text
+  elsewhere come first. Since the two runs took 54 of the 65 small rows, the
+  order decided nothing. The rows themselves don't say what they matter for.
+
+  The hope behind the batch was also too high. A study of the same day had
+  estimated that all small repairs together, some 75, would take 18K of 426K
+  characters out of FACTS, about 4 percent. What FACTS says of defects is
+  mostly about medium and large ones. The gain of a small repair is the upkeep
+  that ends: the FACTS entry on R-808 had been rewritten seven times only to
+  correct its line numbers.
+
+  And the skill could not get shorter at all, since its update after a landing
+  had been cut off on 29 November.
+
+  Why R-808 had stayed for five weeks, by the same study. The brief of the rung
+  that found it named its files and put "every other array body" outside, so
+  the worker filed the row and wrote down the repair that it had tried. The
+  review of that batch asked which batch should take the repair, and named no
+  default, an answer that is carried out if the curator gives none. In a
+  clean-up of PLAN, the file with the work to come, that question was dropped
+  as a repeat of a line in its list of parked things, which says that nothing
+  waits for it. No planner reads that list: a batch was planned from the last
+  review. 32 later commits edited the library file that holds the faulty line,
+  and none of them repaired it. The curator's rule that a defect is repaired as
+  the work goes was in no manual.
+method: >-
+  Six workers sorted all 569 open rows into small, medium, large, waits for a
+  decision, goes with the compiler's old library, and no longer true. A row was
+  small only if the worker had opened the place in the code, found the line
+  that changes there today, and named the tests that would answer otherwise.
+  That left 65. The planner grouped them by the file that the repair edits, six
+  to eight rows to a rung. A rung took one row at a time, the failing test
+  first, with a commit for each, and reported a row that proved not small in
+  place of widening the repair.
+worked: >-
+  The repairs as such, and their price. In the first run none proved larger
+  than the sorting had said. The runs cost 3.0M and 3.1M tokens. In the first,
+  a row cost its worker and the skeptic who checks it 75K tokens, and 115K if
+  the whole run is shared out over the closed rows. In the two runs before,
+  whose rows were not small, it was 268K and 295K, and 382K and 437K with the
+  whole run. The open rows went from 569 to 527. The aim was missed.
+done: >-
+  The curator asked whether the repairs had shortened anything or only cost
+  tokens. The coordinator proposed to stop such batches and to rank the next
+  list by what a repair is good for. A worker then wrote 53 small programs in
+  the order in which microGPT needs their parts, and ran each compiled. 8 ran.
+  For each obstacle it noted the lines of the model behind it. The largest,
+  that no program with a matrix loads, was an old row of the ledger that no
+  plan had tied to the model.
+open: >-
+  The sorting by size stayed in the files of the batch. A row still did not say
+  how large its repair is, what it waits for or what it is good for.
+from:
+  matter: 959a8b67-811a.2,3,7 871a60a3-e41b.11 a650ce8a-7ce7.27,29,30
+  wrong: >-
+    0b0bb97f-aef2.7,8,9 841ce0d6-5055.7,8 d516b249-fc13.4,7,10,11
+    0a9121ab-5383.3 eace8608-5523.2
+  why: 0b0bb97f-aef2.10 841ce0d6-5055.8 386a188f-2440.5 871a60a3-e41b.11,13
+  method: 11ff2585-0713.5,6
+  worked: eace8608-5523.2,4 d516b249-fc13.7,12
+  done: >-
+    25fab124-1b94.3,4,5 0b0bb97f-aef2.12 0a9121ab-5383.7,9,11 9814636f-8469.2,3
+workers: >-
+  aed350462d87f8eda the study of defects carried as text, a1c8bb1ad966d86a7 the
+  planner, a34d209dd669d9f8c the 53 programs
+commits: b465ba04ab R-808 repaired
+docs:
+  "coordinator/postmortem-2026-11-24-record-regrowth/evidence/pilot-review/\
+  c-defects.md, compile-ladder/plan-37/triage/brief.md,
+  compile-ladder/plan-37/planner-brief.md, coordinator/CLIMB-BATCH-37.md,
+  reviews/batch-37-review.md, reviews/batch-37b-review.md,
+  compile-ladder/plan-38/probes/ladder.md"
+phases: 76, 73
+kind: climb batch, gap ledger, wrong measure for the goal

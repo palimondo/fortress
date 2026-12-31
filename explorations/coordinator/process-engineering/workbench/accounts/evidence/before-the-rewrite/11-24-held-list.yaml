@@ -1,0 +1,87 @@
+episode: >-
+  Held list grown to 84K characters, with 88 of 119 points settled and 12
+  questions unseen, since no rule said when a point leaves it; cleared to 13K
+  by a verdict with opened evidence for each point
+when: 2026-11-24
+matter: >-
+  The held list keeps points of the curator's that have to wait, so that they
+  outlast a compaction. It began on 20 September as a way out of a spiral: the
+  curator answered long messages while still reading them, and each answer
+  brought the next long message. So a point was only noted, and all of them
+  were to be worked through together afterwards. The coordinator reads the list
+  at each boot.
+wrong: >-
+  It held 119 points on 241 lines, 84K characters. 88 of the points were
+  settled. But 12 were questions that waited for the curator's word and had
+  never been put, 12 were work that the curator had ordered and nobody had
+  done, and 4 were rules of the curator's that no skill held. The other 3 were
+  faults of the coordinator's that were to be looked into later, and nobody
+  had. The curator had feared that important remarks lay under the list unread,
+  and that was so.
+why: >-
+  A scout went through the list's history. No rule had ever said when a point
+  leaves. Points had left only at three large clean-ups, and between them the
+  list went from 14K characters on 12 October to 143K on 16 November. In the
+  skill it was a place for each point and each new rule, and nothing named a
+  moment at which the points are taken up.
+method: >-
+  1. Three workers, each with a third of the list, gave every point one of five
+  verdicts: settled; needs the curator's word; needs work; waits for the skill
+  writer; kept for an analysis. For "settled" the brief asked for evidence that
+  the worker had opened, a line of a skill, a decision, a commit or a later
+  word of the curator's. What the list itself says of the point does not count.
+
+  2. The coordinator put the open points before the curator, the most pressing
+  first.
+
+  3. A fourth worker made the change. Before it took a point off, it looked
+  whether the verdict named its evidence. For four of the 88 there was none,
+  only words such as "answered in chat", and it kept them. A question went into
+  the review queue, the one place for questions, with the time of the curator's
+  message, and with no default of the worker's own.
+
+  4. The coordinator had told the curator that 88 points were settled, and had
+  not looked whether each verdict named its evidence. A scout looked the four
+  up in the transcript, and they were settled too. The curator found that a
+  waste for two of them, an order to boot and a question that had been answered
+  on the spot: those the coordinator could judge itself.
+done: >-
+  84K characters became 13K, with 19 open points. The twelve questions stand in
+  the review queue. The skill got one sentence: a point's line goes only when
+  the point is addressed, with the evidence checked, and a question may move to
+  the queue.
+not_taken: >-
+  That each line names the event that ends it. The curator refused it: the
+  point of the list is that the words outlast a compaction, and the time of the
+  message, which leads to them in the transcript, is there already.
+
+  That the coordinator drops a line itself if its event has not come after two
+  landings. The curator puts points there to come back to them, so none may go
+  without them.
+worked: >-
+  For the questions. They now stood where questions are put one at a time, and
+  the first was put the same afternoon. The rules and the ordered work stayed
+  on the list as before.
+open: >-
+  For what is no question the skill still named no moment at which it is worked
+  through.
+from:
+  matter: 8a37dcd0-43e7.4,11 6add8570-19f7.2
+  wrong: 720a4b36-cc4f.11 b624d798-d8b8.2 8a37dcd0-43e7.10
+  why: 6add8570-19f7.3
+  method: >-
+    9c06f5c1-2ba3.3,4 b624d798-d8b8.1,2 720a4b36-cc4f.2 c081e972-66e7.1,2,3
+    3cee4fec-31fc.1,2 7c3d301c-9b18.1,2
+  done: d16dda40-2c69.1 ae74e18a-26de.1,3 3d8a85ee-2c77.3,6 53241b1c-ee3f.2,3
+  not_taken: 6add8570-19f7.4 b734ea38-9e79.2,4,7 60cda857-6bb1.1,2
+  worked: 22b103a7-b8e2.5,6 720a4b36-cc4f.5
+commits: 62860f0871 the lines out, 13d7a32cf2 the sentence in the skill
+workers: >-
+  a098b7e75f0b27ba7 a36ddecc515f40720 a857cf11ed013b473 the verdicts,
+  ab380024667f7ffd8 the list's history, ac9ec716d2d806a6f the change,
+  ae07f2a674bcbf77b the four lines
+docs: >-
+  coordinator/postmortem-2026-11-24-held-list/evidence/held-list-origin.md,
+  coordinator/postmortem-2026-11-24-held-list/evidence/held-lines-001-074.md
+phases: 77
+kind: the record, store that only fills

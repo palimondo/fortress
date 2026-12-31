@@ -1,0 +1,211 @@
+{
+ "pieces": {
+  "11-24-evidence-marks-unreadable": {
+   "a": "24 November: the draft brief and the collected words on the record, made into one page of goals and problems, and how October's method was told on that page",
+   "b": "30 November: the report on the native arrays (R-932), its marks on each statement, and how it was written again"
+  },
+  "11-24-workers-commit-reports": {
+   "a": "24 November: who commits and pushes a worker's report, and the rule that came of it for the coordinator's briefs",
+   "b": "30 November: pushes of two workers that the platform's permission check refused, and the list of allowed commands"
+  },
+  "11-30-facts-by-openings": {
+   "a": "30 November to 4 December: the first sentence of an entry as an index of FACTS, what such a sentence has to say, and the trials of it",
+   "b": "5 and 6 December: what the boot reads of FACTS, and how large a boot is"
+  }
+ },
+ "groups": [
+  {
+   "name": "11-24-boot-note-and-skill-text",
+   "topic": "the coordinator's boot note, the text of the coordinator's skill, and who commits the reports of the workers",
+   "from": "2026-11-24",
+   "to": "2026-11-25",
+   "phases": [
+    76,
+    77
+   ],
+   "files": [
+    "11-24-boot-note-each-step",
+    "11-24-rules-as-lists-of-cases",
+    "11-24-workers-commit-reports/a"
+   ],
+   "why": "Your question why the boot note was written again and again led to a new rule in the skill, its wording to your review of the skill's other rules on the same page, and in the afternoon the same messages took up the note once more and the coordinator's commits for its workers."
+  },
+  {
+   "name": "11-24-facts-grew-back",
+   "topic": "the size of FACTS, the file of what is established about the tree, and the work on consolidating it",
+   "from": "2026-11-24",
+   "to": "2026-11-29",
+   "phases": [
+    76
+   ],
+   "files": [
+    "11-24-facts-grew-back",
+    "11-24-october-method-retold",
+    "11-24-evidence-marks-unreadable/a",
+    "11-24-facts-trial-by-claims"
+   ],
+   "why": "One talk from the full boot of 24 November to the pause of 29 November: the question why FACTS had grown led to October's method, to a start that you stopped, to the page on which you corrected the goals, and to the trial by whose result you decided."
+  },
+  {
+   "name": "11-24-held-list",
+   "topic": "the held list, on which the coordinator keeps points of the curator's that have to wait",
+   "from": "2026-11-24",
+   "to": "2026-11-24",
+   "phases": [
+    77
+   ],
+   "files": [
+    "11-24-held-list"
+   ]
+  },
+  {
+   "name": "11-29-skill-update-cut-off",
+   "topic": "the update of the worker skill after the landings of climb batches 36b, 37 and 37b",
+   "from": "2026-11-29",
+   "to": "2026-12-05",
+   "phases": [
+    73,
+    76,
+    80,
+    81
+   ],
+   "files": [
+    "11-29-skill-update-cut-off"
+   ]
+  },
+  {
+   "name": "11-29-small-fixes-by-size",
+   "topic": "climb batch 37, the batch of small repairs from the gap ledger, and what was to come after it",
+   "from": "2026-11-29",
+   "to": "2026-11-30",
+   "phases": [
+    73,
+    76
+   ],
+   "files": [
+    "11-29-small-fixes-by-size"
+   ]
+  },
+  {
+   "name": "11-30-design-repaired-as-defect",
+   "topic": "the bounds check of the library's native arrays, row R-932 of the gap ledger, and the report on it",
+   "from": "2026-11-30",
+   "to": "2026-12-01",
+   "phases": [
+    73
+   ],
+   "files": [
+    "11-30-design-repaired-as-defect",
+    "11-24-evidence-marks-unreadable/b"
+   ],
+   "why": "The report that you could not read was the one on this very repair, and you said so on the same morning, an hour after it had come; the other half of that file belongs to 24 November."
+  },
+  {
+   "name": "11-30-facts-by-openings",
+   "topic": "the first sentences of the entries of FACTS, and the sorting of its entries by subject",
+   "from": "2026-11-30",
+   "to": "2026-12-04",
+   "phases": [
+    78,
+    79,
+    80
+   ],
+   "files": [
+    "11-30-facts-by-openings/a",
+    "12-03-facts-sorted-by-subject"
+   ],
+   "why": "The plan of 30 November, that the coordinator reads FACTS by the first sentence of each entry, needed entries with one subject each, and the night of 4 December sorted the entries and wrote these sentences in one pass."
+  },
+  {
+   "name": "11-30-one-defect-a-row",
+   "topic": "the rows of the gap ledger that tell of several things, and the form in which rows are cited",
+   "from": "2026-11-30",
+   "to": "2026-12-04",
+   "phases": [
+    73,
+    79,
+    80
+   ],
+   "files": [
+    "11-30-one-defect-a-row"
+   ]
+  },
+  {
+   "name": "11-30-orientation-outgrows-budget",
+   "topic": "`revival-changes.md`, the orientation of the worker skill that nearly every worker reads whole",
+   "from": "2026-11-30",
+   "to": "2026-12-07",
+   "phases": [
+    79,
+    80
+   ],
+   "files": [
+    "11-30-orientation-outgrows-budget"
+   ]
+  },
+  {
+   "name": "11-30-refused-pushes",
+   "topic": "the workers' pushes to GitHub and the platform's automatic permission check",
+   "from": "2026-11-30",
+   "to": "2026-11-30",
+   "phases": [
+    73
+   ],
+   "files": [
+    "11-24-workers-commit-reports/b"
+   ],
+   "why": "This is another talk than that of 24 November: it began six days later with two pushes that the platform had refused, and it was about the exact command that the settings allow and the skill teaches."
+  },
+  {
+   "name": "12-01-specification-names-ledger-rows",
+   "topic": "the places in the specification that name rows of the gap ledger",
+   "from": "2026-12-01",
+   "to": "2026-12-24",
+   "phases": [
+    73,
+    79,
+    99
+   ],
+   "files": [
+    "12-01-specification-names-ledger-rows"
+   ]
+  },
+  {
+   "name": "12-04-changes-page-too-large",
+   "topic": "the page \"Worker skill changes\", on which the curator is shown each change of the worker skill",
+   "from": "2026-12-04",
+   "to": "2026-12-05",
+   "phases": [
+    79,
+    80
+   ],
+   "files": [
+    "12-04-changes-page-too-large"
+   ]
+  },
+  {
+   "name": "12-05-what-a-boot-reads",
+   "topic": "the size of the coordinator's boot, and what it reads of FACTS and of the held list",
+   "from": "2026-12-05",
+   "to": "2026-12-07",
+   "phases": [
+    79,
+    80
+   ],
+   "files": [
+    "11-30-facts-by-openings/b",
+    "12-06-held-list-again"
+   ],
+   "why": "You asked twice in two days why a boot takes over 260K tokens: the first answer changed what it reads of FACTS, and the second led to the audit of the held list."
+  }
+ ],
+ "beside": [
+  "12-01-landing-workflow-corrected tells of the correction by which the split of the landing workflow in 11-29-skill-update-cut-off was undone, and the talk of 1 December on 11-30-orientation-outgrows-budget passed straight into it.",
+  "12-04-rules-of-work-in-facts goes on from the night of 11-30-facts-by-openings: the curator saw on the evening of 4 December which entries the sorting had kept.",
+  "12-04-rows-known-by-reading came up on the same evening of 4 December as the last three rows of 11-30-one-defect-a-row, as the next decision on the ledger.",
+  "11-30-coordinator-without-skills and 11-30-verdicts-follow-the-question tell of the experiment of 30 November out of which the idea of 11-30-facts-by-openings came.",
+  "11-30-corrected-claim-comes-back begins with an answer of 30 November, 09:08 UTC, on what comes after climb batch 37, which is part of the talk of 11-29-small-fixes-by-size.",
+  "12-08-push-with-an-echo tells of the same addition to the push command that 11-30-refused-pushes found, eight days later.",
+  "12-07-items-on-the-skill-pages tells of the length of the items on the pages of skill changes, two days after 12-04-changes-page-too-large."
+ ]
+}

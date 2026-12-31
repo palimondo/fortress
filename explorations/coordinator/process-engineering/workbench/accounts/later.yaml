@@ -236,12 +236,12 @@
     commits: 8b16560989
   2026-11-24:
     what: >-
-      FACTS stood at 427K characters again. The episode 11-24-facts-grew-back
-      goes on from there.
+      FACTS stood at 427K characters again. The episode
+      evidence/before-the-rewrite/11-24-facts-grew-back goes on from there.
   2026-12-05:
     what: >-
       The boot reads most of FACTS by the first sentences of its entries. The
-      episode 11-30-facts-by-openings has this.
+      episode evidence/before-the-rewrite/11-30-facts-by-openings has this.
   2026-12-24:
     what: >-
       The coordinator's own searching had come back. Since 22 December copies
@@ -348,7 +348,7 @@
     what: >-
       The held list moved out of the post-mortem's folder to HELD.md. In
       November it had grown to 84K characters, which the episode
-      11-24-held-list has.
+      evidence/before-the-rewrite/11-24-held-list has.
     commits: cc3e59618
   2026-12-23:
     what: >-
@@ -577,7 +577,8 @@
     what: >-
       The habit came back. The coordinator wrote briefs for a consolidation
       from its own summary of the earlier ones, and lost their rule to remove
-      no entry. The episode 11-24-october-method-retold has this.
+      no entry. The episode
+      evidence/before-the-rewrite/11-24-october-method-retold has this.
     from: 34815701-5999.4
   2026-12-16:
     what: >-
@@ -981,13 +982,15 @@
       FACTS stood at 427K characters, mostly by new entries at the length at
       which they were first written, 339 in place of 157. The rule for a good
       entry had reached the coordinator's skill and never the batch script. The
-      episode 11-24-facts-grew-back goes on from there.
+      episode evidence/before-the-rewrite/11-24-facts-grew-back goes on from
+      there.
 
       The curator ordered a second post-mortem on the static numerals, on all
       the places that had led the work astray. It was never made.
 
       October's method was retold from a summary again, and entries were lost
-      by it. The episode 11-24-october-method-retold has this.
+      by it. The episode
+      evidence/before-the-rewrite/11-24-october-method-retold has this.
     docs:
       "coordinator/postmortem-2026-11-24-record-regrowth/evidence/\
       pilot-review/b-size.md,
@@ -1293,7 +1296,7 @@
   2026-12-05:
     what: >-
       The boot's step on facts changed to the openings of all FACTS entries.
-      The episode 11-30-facts-by-openings has this.
+      The episode evidence/before-the-rewrite/11-30-facts-by-openings has this.
     from: cd3e4161-dd19.1
   2026-12-18:
     what: >-
@@ -1304,7 +1307,8 @@
   2026-11-17:
     what: >-
       The list stood at 73K characters again after one day, and at 84K on 24
-      November, from where the episode 11-24-held-list goes on.
+      November, from where the episode
+      evidence/before-the-rewrite/11-24-held-list goes on.
 
       The draft on the default of an ask got the curator's yes and landed.
     from: 55bc63be-4c19.4
@@ -1326,7 +1330,7 @@
   2026-12-05:
     what: >-
       The boot's step on facts changed to the openings of all FACTS entries.
-      The episode 11-30-facts-by-openings has this.
+      The episode evidence/before-the-rewrite/11-30-facts-by-openings has this.
     from: cd3e4161-dd19.1
   2026-12-18:
     what: >-
@@ -1453,14 +1457,20 @@
     what: >-
       Climb batch 37 took small defects by their size, and its plan first had
       to settle how P-180's sentence on the rung's files is meant. The episodes
-      11-29-small-fixes-by-size and 12-28-open-rows-order-lost go on from
-      there.
+      evidence/before-the-rewrite/11-29-small-fixes-by-size and
+      12-28-open-rows-order-lost go on from there.
     commits: 0c1ee941ec
   2026-12-16:
     what: >-
       The worker skill had 239K characters without its file of sources, after
       234K on 23 November.
-11-24-boot-note-each-step:
+11-24-boot-note-and-skill-text:
+  2026-12-02:
+    what: >-
+      The coordinator's skill got the rule that the flag of a cold read is met
+      by a principle and not by a further case.
+    from: b8f191d0-d3f4.5
+    commits: 2a46ab298d
   2026-12-05:
     what: >-
       The habit came back, with 23 commits of the boot note on 5 December, 28
@@ -1481,13 +1491,30 @@
   2026-12-31:
     what: Since 27 December there were 1 to 6 writes a day.
 11-24-facts-grew-back:
+  2026-12-01:
+    what: >-
+      The coordinator designed parts anew that existing workflows had, until it
+      was told to read them.
+    from: b4bc5d41-b37a.7 c054b884-6130.2
   2026-12-04:
     what: >-
       Since then every landing asks of each sentence which decision would go
       otherwise without it, and removes those that change none. The episode
       12-01-landing-workflow-corrected has this.
-    from: 6555607d-cfac.1,2 a434c1ab-e084.1
+
+      The map of the trial, brought up to date, and its twelve questions were
+      used for the whole of FACTS. There the few words that say whose a
+      decision is, cut in the trial from F-141 and ruled costless by its trace,
+      proved to be the cause of lost points. The episode
+      evidence/before-the-rewrite/12-03-facts-sorted-by-subject has this.
+
+      The run over all of FACTS went through the clarity workflow, after a
+      trial that Fable judged.
+    from: >-
+      6555607d-cfac.1,2 a434c1ab-e084.1 cf68d271-1bd3.1,2 32274a5c-807f.2
+      785dc0aa-2fc6.3 97fd0b86-b23a.1
     commits: a30f08e8e7
+    docs: coordinator/overnight-2026-12-04/evidence/judge/R07-pilot-2.md
   2026-12-23:
     what: >-
       The growth had gone on faster. Since 4 December 53 percent of it came
@@ -1512,46 +1539,13 @@
     what: >-
       FACTS had 992K characters, after 434K on 5 December. No batch had run
       since the change of 25 December, so nothing showed that the growth slows.
-11-24-facts-trial-by-claims:
-  2026-12-04:
-    what: >-
-      The map of the trial, brought up to date, and its twelve questions were
-      used for the whole of FACTS. There the few words that say whose a
-      decision is, cut in the trial from F-141 and ruled costless by its trace,
-      proved to be the cause of lost points. The episode
-      12-03-facts-sorted-by-subject has this.
-    from: cf68d271-1bd3.1,2 32274a5c-807f.2 785dc0aa-2fc6.3
-    docs: coordinator/overnight-2026-12-04/evidence/judge/R07-pilot-2.md
 11-24-held-list:
   2026-12-06:
     what: >-
       The list had grown to 38K characters again and was cut to 18K. The
-      episode 12-06-held-list-again has this.
+      episode evidence/before-the-rewrite/12-06-held-list-again has this.
     from: abddb888-cfbd.1
     commits: 9a6d8e5807
-11-24-october-method-retold:
-  2026-11-29:
-    what: >-
-      The coordinator counted the worker skill as a home of facts again, in a
-      message to the curator.
-    from: 4b5e2847-9fc3.1 baff7ff9-52c7.1
-  2026-12-01:
-    what: >-
-      The coordinator designed parts anew that existing workflows had, until it
-      was told to read them.
-    from: b4bc5d41-b37a.7 c054b884-6130.2
-  2026-12-04:
-    what: >-
-      The run over all of FACTS went through the clarity workflow, after a
-      trial that Fable judged.
-    from: 97fd0b86-b23a.1
-11-24-rules-as-lists-of-cases:
-  2026-12-02:
-    what: >-
-      The coordinator's skill got the rule that the flag of a cold read is met
-      by a principle and not by a further case.
-    from: b8f191d0-d3f4.5
-    commits: 2a46ab298d
 11-29-skill-update-cut-off:
   2026-12-24:
     what: >-
@@ -1644,11 +1638,25 @@
       No batch had run since, so nothing showed whether the question helps
       there. The curator's ruling still stood only in the ledger row.
 11-30-facts-by-openings:
+  2026-12-06:
+    what: >-
+      The removed parts of FACTS were checked against the skills, and no
+      passage of a skill had to be cut for them.
+    from: 23ffe2f9-bc71.1
   2026-12-18:
     what: >-
       The curator asked why the boot had grown to about 280K tokens, and more
       and longer cited entries were the cause. The episode 12-18-boot-at-290k
       has this.
+    docs:
+      "coordinator/process-engineering/record-consolidations-2026-12-23/\
+      REPORT.md"
+  2026-12-23:
+    what: >-
+      FACTS had doubled in 19 days, from 433K to 865K characters, and its
+      openings had grown from 47K to 77K, only by their number. 104 entries
+      held line numbers again, where 2 had held one after 4 December, and
+      F-124, F-125 and F-261 still stood in the old text.
     docs:
       "coordinator/process-engineering/record-consolidations-2026-12-23/\
       REPORT.md"
@@ -1702,7 +1710,8 @@
       keeps it.
 
       The orientation, left at 34K characters, was consolidated in the night to
-      7 December. The episode 11-30-orientation-outgrows-budget has this.
+      7 December. The episode
+      evidence/before-the-rewrite/11-30-orientation-outgrows-budget has this.
 
       The workflow's check also got the job of keeping PLAN consolidated, and
       fails on a finished line. The episode 12-07-plan-consolidation has this.
@@ -1718,21 +1727,6 @@
 12-01-specification-names-ledger-rows:
   2026-12-31:
     what: The specification names no row since, and the check reports none.
-12-03-facts-sorted-by-subject:
-  2026-12-06:
-    what: >-
-      The removed parts of FACTS were checked against the skills, and no
-      passage of a skill had to be cut for them.
-    from: 23ffe2f9-bc71.1
-  2026-12-23:
-    what: >-
-      FACTS had doubled in 19 days, from 433K to 865K characters, and its
-      openings had grown from 47K to 77K, only by their number. 104 entries
-      held line numbers again, where 2 had held one after 4 December, and
-      F-124, F-125 and F-261 still stood in the old text.
-    docs:
-      "coordinator/process-engineering/record-consolidations-2026-12-23/\
-      REPORT.md"
 12-04-rows-known-by-reading:
   2026-12-06:
     what: >-
@@ -1749,7 +1743,7 @@
       entries that name a skill were still waiting.
     from: 23ffe2f9-bc71.1,3 d0ace501-ac2c.5
     docs: coordinator/process-engineering/skills-residue-2026-12-06.md
-12-06-held-list-again:
+12-05-what-a-boot-reads:
   2026-12-16:
     what: >-
       A study found that most corrections put on the list never reached the
