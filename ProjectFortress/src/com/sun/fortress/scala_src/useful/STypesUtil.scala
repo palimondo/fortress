@@ -1510,9 +1510,7 @@ object STypesUtil {
    * where it lies below a member that does not run it and that the other is not
    * below: that member's arm would take its arguments first.  A written static
    * argument has already left out of fn each declaration that it does not
-   * instantiate.  Not added: a declaration with a varargs parameter, and any
-   * declaration at a call of a dotted method or where an applicable one has a
-   * varargs parameter.
+   * instantiate.  None is added at a call of a dotted method.
    */
   def reachedOverloadings(fn: FunctionalRef,
                           applicable: List[Overloading],
@@ -1523,9 +1521,7 @@ object STypesUtil {
     }
     // The place of self among a functional method's parameters; -1 for a dotted method.
     def selfPlace(ty: ArrowType) = toOption(ty.getMethodInfo).map(_.getSelfPosition)
-    if (applicable.isEmpty || selfPlace(bestArrow) == Some(-1) ||
-        applicable.exists { case SOverloading(_, _, _, Some(ty), _) => varargs(ty); case _ => false })
-      return applicable
+    if (applicable.isEmpty || selfPlace(bestArrow) == Some(-1)) return applicable
     def key(o: Overloading) = {
       val n = o.getUnambiguousName
       toOption(n.getApiName).map(_.getText).getOrElse("") + "." + n.getText
@@ -1538,7 +1534,7 @@ object STypesUtil {
       val self = selfPlace(arrow)
       private val compared = scala.collection.mutable.Map[Visible, Boolean]()
       def atOrBelow(m: Visible): Boolean = compared.getOrElseUpdate(m,
-        if (hasStaticParams(arrow) || hasStaticParams(m.arrow)) oracle.lteq(arrow, m.arrow)
+        if (List(arrow, m.arrow).exists(a => hasStaticParams(a) || varargs(a))) oracle.before(arrow, m.arrow)
         else isSubtype(arrow.getDomain, m.arrow.getDomain))
       def mayMeet(ty: ArrowType) = {
         val sps = getStaticParams(arrow)
@@ -1554,7 +1550,7 @@ object STypesUtil {
                              toOption(applicable.head.getSchema).filter(hasStaticParams(_)).getOrElse(bestArrow))
     val held = applicable.map(key).toSet
     val others = toListFromImmutable(fn.getNewOverloadings).filterNot(o => held(key(o))).collect {
-      case o@SOverloading(_, _, _, Some(ty), _) if !varargs(ty) && selfPlace(ty) != Some(-1) => new Visible(o, ty)
+      case o@SOverloading(_, _, _, Some(ty), _) if selfPlace(ty) != Some(-1) => new Visible(o, ty)
     }
     def reached(d: Visible) = d.atOrBelow(chosen) && d.mayMeet(bestArrow)
     // The common call, decided without comparing the others among themselves: the chosen
@@ -2228,6 +2224,13 @@ object STypesUtil {
   def paramsWithoutSelfApart(f: Functional, replacer: StaticTypeReplacer, taken: Set[String]): Option[Type] =
     Signature.of(f).map(_.apart(n => taken(NU.nameString(n)))).map(s =>
       replacer.replaceIn(insertStaticParams(s.atOneVararg, s.own)))
+
+  /**
+   * The same of all that a call of f hands over (Signature.besideSelf).
+   */
+  def paramsBesideSelfApart(f: Functional, replacer: StaticTypeReplacer, taken: Set[String]): Option[Type] =
+    Signature.of(f).map(_.apart(n => taken(NU.nameString(n)))).map(s =>
+      replacer.replaceIn(insertStaticParams(s.besideSelf, s.own)))
 
    private val nullStaticTypeReplacer = new StaticTypeReplacer(new java.util.LinkedList[StaticParam](), new java.util.LinkedList[StaticArg]())
 

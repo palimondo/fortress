@@ -59,7 +59,7 @@ run(): () = do
     assert(same(other), "any", "a box of another type")
     assert(countWithin[\Any\](pair), "two ZZ32", "within a generic function, at Any")
     assert(countWithin[\(ZZ32, ZZ32)\](n, n), "two ZZ32", "within a generic function, at a tuple type")
-    assert(countWithin[\()\](()), "none", "within a generic function, at ()")
+    assert(countWithin[\Any\](empty), "none", "within a generic function, () at Any")
     assert(countWithin[\String\]("s"), "one", "within a generic function, at String")
     assert(sameWithin[\Any\](boxed), "a value and its box", "a generic one within a generic function")
     assert(sameAtBox[\String\]("s"), "a value and its box", "a pair made within a generic function")

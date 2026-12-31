@@ -20,6 +20,7 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.IdentityHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
@@ -773,6 +774,18 @@ public class NamingCzar {
             taken.add(nameAtInstance);
         }
 
+        private final Set<Functional> chosen = Collections.newSetFromMap(new IdentityHashMap<Functional, Boolean>());
+
+        /** A dispatch method or class of the scope chooses among f and others. */
+        public void choosesAmong(Functional f) {
+            chosen.add(f);
+        }
+
+        /** The declarations among which the scope's dispatch methods and classes choose. */
+        public Set<Functional> chosen() {
+            return chosen;
+        }
+
         /**
          * Whether a declaration's own method or class, whose name at its instance is
          * nameAtInstance, carries the pawn (ownName): whether a dispatch method or class of
@@ -975,7 +988,7 @@ public class NamingCzar {
         return NodeUtil.optTypeOrPatternToType(p.getIdType()).unwrap();
     }
 
-    /* The dispatch method of a set and the forwarders to its members (CodeGen.forwardToMember). */
+    /* The dispatch method of a set and the forwarders to its members (CodeGen.forwardFrom). */
     public static String jvmSignatureFor(Functional f, APIName ifNone) {
         return jvmSignatureFor(NodeUtil.getParamType(f.parameters(), f.getSpan()), f.getReturnType().unwrap(), ifNone);
     }

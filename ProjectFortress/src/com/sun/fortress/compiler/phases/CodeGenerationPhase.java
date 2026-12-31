@@ -43,7 +43,6 @@ import com.sun.fortress.scala_src.typechecker.TraitTable;
 import com.sun.fortress.useful.BASet;
 import com.sun.fortress.useful.Debug;
 import com.sun.fortress.useful.DefaultComparator;
-import com.sun.fortress.useful.MultiMap;
 
 import edu.rice.cs.plt.collect.CollectUtil;
 import edu.rice.cs.plt.collect.PredicateSet;
@@ -54,6 +53,7 @@ import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.Iterator;
@@ -112,8 +112,7 @@ public class CodeGenerationPhase extends Phase {
                 TypeAnalyzer ta = newTypeAnalyzer(new TraitTable(ai, apiEnv));
 
                 Relation<IdOrOpOrAnonymousName, Function> fns = ai.functions();
-                Map<IdOrOpOrAnonymousName, MultiMap<Integer, Functional>>
-                size_partitioned_overloads = CodeGen.sizePartitionedOverloads(fns);
+                Map<IdOrOpOrAnonymousName, Set<Functional>> overloads_by_name = CodeGen.overloads(fns);
                 Set<OverloadSet> overloads = new BASet<OverloadSet>(DefaultComparator.<OverloadSet>normal());
 
                 for (IdOrOpOrAnonymousName name : fns.firstSet()) {
@@ -122,7 +121,7 @@ public class CodeGenerationPhase extends Phase {
                         foundAnOverLoadedForeignFunction(ai, ta, name, defs, overloads);
                     }
                 }
-                ForeignJava.only.generateWrappersForApi(api, overloads, size_partitioned_overloads, ta);
+                ForeignJava.only.generateWrappersForApi(api, overloads, overloads_by_name, ta);
                 // Need to generate overloaded functions -- where?
             }
             
@@ -264,24 +263,11 @@ public class CodeGenerationPhase extends Phase {
         // Woo-hoo, an overloaded function.
         if (debugOverloading >= 2) System.err.println("Found an overloaded foreign function " + name);
 
-        MultiMap<Integer, Functional> partitionedByArgCount = new MultiMap<Integer, Functional>();
+        OverloadSet os = new OverloadSet.Local(ai.ast().getName(), name, ta, new HashSet<Functional>(defs));
 
-        for (Function d : defs) {
-            partitionedByArgCount.putItem(d.parameters().size(), d);
-        }
-
-        for (Map.Entry<Integer, Set<Functional>> entry : partitionedByArgCount.entrySet()) {
-            int i = entry.getKey();
-            Set<Functional> fs = entry.getValue();
-            if (fs.size() > 1) {
-                OverloadSet os = new OverloadSet.Local(ai.ast().getName(), name, ta, fs, i);
-
-                os.split(true);
-                // String s = os.toString();
-                overloads.add(os);
-            }
-        }
-
+        os.split(true);
+        // String s = os.toString();
+        overloads.add(os);
     }
 
 }
