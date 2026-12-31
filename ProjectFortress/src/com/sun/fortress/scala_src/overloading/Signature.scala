@@ -88,23 +88,7 @@ final class Signature private (val staticParams: List[StaticParam],
    * One value whose type is not known to be a tuple's, and that can be one when it runs, is
    * not counted: it is held against domain.
    */
-  def readings(n: Int): List[Reading] = {
-    val oneByOne = domain match {
-      case t: TupleType if (t.getVarargs.isSome && n >= t.getElements.size) || t.getElements.size == n =>
-        List(new Reading(n, disjunctFromTuple(t, n), false, onlyParameter, if (t.getVarargs.isSome) t.getElements.size else n))
-      case _: TupleType => Nil
-      case t if n == 1 => List(new Reading(n, t, false, false, n))
-      case _ => Nil
-    }
-    val one = domain match {
-      case _ if n == 1 || !keywords.isEmpty => None
-      case STupleType(_, Nil, Some(v), _) => Some(v)
-      case STupleType(_, List(t), Some(_), _) => Some(t)
-      case _: TupleType => None
-      case t => Some(t)
-    }
-    oneByOne ++ one.filter(Signature.canHoldTuple(_, n)).map(new Reading(n, _, true, false, n))
-  }
+  def readings(n: Int): List[Reading] = Signature.readings(domain, onlyParameter, n)
 
   /**
    * The same declaration at static arguments, for some or all of its static parameters. Those
@@ -163,6 +147,16 @@ final class Signature private (val staticParams: List[StaticParam],
   def asked(p: StaticParam): List[Type] = condition.collect {
     case c: ExtendsCondition if (c.tested match { case SVarType(_, n, _) => n.getText == p.getName.getText; case _ => false }) =>
       c.bound
+  }
+
+  /**
+   * The domain with a functional method's self in its place at one type for every declaration:
+   * by it two of them are compared apart from the types that declare them. Its self is one of
+   * the values that it takes (basic/overloading.tex, "Applicability to Named Functional Calls").
+   */
+  def domainAtAnySelf: Type = self match {
+    case Some((_, i)) if i >= 0 => Signature.domainOf(plain.updated(i, Types.ANY), varargs, keywords)
+    case _ => domain
   }
 
   /** The domain without a functional method's self. */
@@ -252,6 +246,41 @@ final class UnreadCondition(val node: Node) extends Condition {
 }
 
 object Signature {
+
+  /**
+   * How many values an argument of the type hands over: a tuple its elements, also where it is
+   * held as one value or is one of several tuples of one size, and () none; else one, also where
+   * the value can be a tuple when it runs.
+   */
+  def valuesOf(t: Type): Int = t match {
+    case STupleType(_, es, None, _) => es.size
+    case SUnionType(_, es) => es.map(valuesOf).distinct match {
+      case List(n) => n
+      case _ => 1
+    }
+    case _ => 1
+  }
+
+  /** How a declaration whose parameter list has that type takes n values (Signature.readings). */
+  def readings(domain: Type, n: Int): List[Reading] = readings(domain, false, n)
+
+  private def readings(domain: Type, onlyParameter: Boolean, n: Int): List[Reading] = {
+    val oneByOne = domain match {
+      case t: TupleType if (t.getVarargs.isSome && n >= t.getElements.size) || t.getElements.size == n =>
+        List(new Reading(n, disjunctFromTuple(t, n), false, onlyParameter, if (t.getVarargs.isSome) t.getElements.size else n))
+      case _: TupleType => Nil
+      case t if n == 1 => List(new Reading(n, t, false, false, n))
+      case _ => Nil
+    }
+    val one = domain match {
+      case _ if n == 1 => None
+      case STupleType(_, Nil, Some(v), Nil) => Some(v)
+      case STupleType(_, List(t), Some(_), Nil) => Some(t)
+      case _: TupleType => None
+      case t => Some(t)
+    }
+    oneByOne ++ one.filter(canHoldTuple(_, n)).map(new Reading(n, _, true, false, n))
+  }
 
   /** What the declaration takes; none where a parameter has no type, of which the checker tells. */
   def of(f: Functional): Option[Signature] = f match {
