@@ -202,7 +202,7 @@ public class TypeAliasExpander extends NodeUpdateVisitor {
     private TraitTypeHeader headerInWhere(TraitTypeHeader h, List<StaticParam> sparams,
                                           List<TraitTypeWhere> extendsClause) {
         return (TraitTypeHeader) forTraitTypeHeaderOnly(h, sparams, h.getName(),
-                                                        headerWhereClause(h.getWhereClause()),
+                                                        recurOnOptionOfWhereClause(h.getWhereClause()),
                                                         recurOnOptionOfListOfType(h.getThrowsClause()),
                                                         recurOnOptionOfContract(h.getContract()),
                                                         extendsClause,
@@ -211,40 +211,28 @@ public class TypeAliasExpander extends NodeUpdateVisitor {
     }
 
     /**
-     * A trait's or object's own where clause, each alias that it declares kept as the
-     * expansion of its declaration, at the declaration's place: an exported trait or
-     * object is satisfied only by one with the same header (components/source-code.tex,
-     * "Export Statements"), its where clause too, whose aliases the export check
-     * compares by their text, which the place gives (ExportChecker.equalTraitTypeHeaders).
+     * A where clause, each alias that it declares kept as the expansion of its
+     * declaration, at the declaration's place: an exported trait, object or abstract
+     * method is satisfied only by one with the same header (components/source-code.tex,
+     * "Export Statements"), its where clauses too, whose aliases the export check
+     * compares by their text, which the place gives (ExportChecker.equalOptWhereClauses).
      * Walk and the checker read no alias of a where clause; each use is expanded.
-     */
-    private Option<WhereClause> headerWhereClause(Option<WhereClause> that) {
-        if (that.isNone()) return that;
-        WhereClause w = that.unwrap();
-        List<WhereConstraint> constraints = new ArrayList<WhereConstraint>();
-        for (WhereConstraint c : w.getConstraints())
-            constraints.add(c instanceof WhereTypeAlias
-                            ? new WhereTypeAlias(c.getInfo(), expandedDeclaration(((WhereTypeAlias) c).getAlias()))
-                            : (WhereConstraint) recur(c));
-        return Option.some(new WhereClause(w.getInfo(), recurOnListOfWhereBinding(w.getBindings()), constraints));
-    }
-
-    /**
-     * A where clause, its aliases dropped once their uses are expanded: but for a
-     * trait's or object's own (headerWhereClause), a where clause declares no type
-     * alias after this phase.  The aliases are expanded all the same,
-     * for the errors that the expansion finds; a clause left empty goes.
      */
     @Override
     public Option<WhereClause> recurOnOptionOfWhereClause(Option<WhereClause> that) {
         if (that.isNone()) return that;
-        WhereClause w = (WhereClause) recur(that.unwrap());
-        List<WhereConstraint> kept = new ArrayList<WhereConstraint>();
-        for (WhereConstraint c : w.getConstraints())
-            if (!(c instanceof WhereTypeAlias)) kept.add(c);
-        if (kept.size() == w.getConstraints().size()) return (w == that.unwrap()) ? that : Option.some(w);
-        if (kept.isEmpty() && w.getBindings().isEmpty()) return Option.<WhereClause>none();
-        return Option.some(new WhereClause(w.getInfo(), w.getBindings(), kept));
+        WhereClause w = that.unwrap();
+        List<WhereBinding> bindings = recurOnListOfWhereBinding(w.getBindings());
+        List<WhereConstraint> constraints = new ArrayList<WhereConstraint>();
+        boolean unchanged = bindings == w.getBindings();
+        for (WhereConstraint c : w.getConstraints()) {
+            WhereConstraint e = c instanceof WhereTypeAlias
+                                ? new WhereTypeAlias(c.getInfo(), expandedDeclaration(((WhereTypeAlias) c).getAlias()))
+                                : (WhereConstraint) recur(c);
+            unchanged &= (e == c);
+            constraints.add(e);
+        }
+        return unchanged ? that : Option.some(new WhereClause(w.getInfo(), bindings, constraints));
     }
 
     /**

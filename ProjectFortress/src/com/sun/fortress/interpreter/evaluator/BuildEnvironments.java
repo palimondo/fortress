@@ -1094,8 +1094,8 @@ public class BuildEnvironments extends NodeAbstractVisitor<Boolean> {
                     }
                 } else if (!SizeConditions.isCondition(w) && !(w instanceof WhereTypeAlias)) {
                     // A size condition is decided at each instance (EvalType.checkConditions);
-                    // a type alias of a trait's or object's own where clause is expanded where
-                    // it is used, and stays only for the export check (TypeAliasExpander).
+                    // a type alias is expanded where it is used, and stays only for the
+                    // export check (TypeAliasExpander).
                     bug(w, errorMsg("Where clause ", w));
                 }
             }
@@ -1128,8 +1128,8 @@ public class BuildEnvironments extends NodeAbstractVisitor<Boolean> {
                     }
                 } else if (!SizeConditions.isCondition(w) && !(w instanceof WhereTypeAlias)) {
                     // A size condition is decided at each instance (EvalType.checkConditions);
-                    // a type alias of a trait's or object's own where clause is expanded where
-                    // it is used, and stays only for the export check (TypeAliasExpander).
+                    // a type alias is expanded where it is used, and stays only for the
+                    // export check (TypeAliasExpander).
                     bug(w, errorMsg("Where clause ", w));
                 }
             }

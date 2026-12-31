@@ -152,7 +152,8 @@ object Formula{
   // KindEnv.startOpened and giveBackOpened alone, with the bounds of the names.
   private[typechecker] def countOpenedSizesFrom(count: Int): Unit = openedSizes.set(count)
   /* Whether x is a name that openedSizeName made, a size's or a type's. */
-  def isOpenedName(x: Id): Boolean = x.getApiName.isNone && x.getText.contains(openedSizeMark)
+  def isOpenedName(x: Id): Boolean = x.getApiName.isNone && isOpenedName(x.getText)
+  def isOpenedName(text: String): Boolean = text.contains(openedSizeMark)
   def isOpenedSize(e: IntExpr): Boolean = e match {
     case r: IntRef => isOpenedName(r.getName)
     case _ => false
@@ -593,9 +594,16 @@ object Formula{
 //	  println("nc: " + nc0)
           // Operators only have equality constraints so they should always be solved by unification
           assert(os.isEmpty)
-          // So do sizes: an equality left over has no solution, and a size
+          // So do sizes, but for the equalities that the unified types bring: with U = O the bound
+          // of U extends X[\n\] is O extends X[\n\], which fixes n. They are unified in turn, each time
+          // with fewer type variables. An equality left over without them has no solution, and a size
           // with only disequalities left is left unsolved
-          if (ns.exists{case (_, NPrimitive(pe, _)) => !pe.isEmpty}) return None
+          if (ns.exists{case (_, NPrimitive(pe, _)) => !pe.isEmpty})
+            return c match {
+              case And(all, _, _) if ts.size < all.size =>
+                slv(nc0, toBounds).map { case (t2, o2, n2) => (t2 compose tUnifier, o2 compose oUnifier, n2 compose nUnifier) }
+              case _ => None
+            }
           val nc = And(ts, os)
           def boundOnly(p: TPrimitive) =
             toBounds && p.pl.forall(l => TU.hasInferenceVars(l) || l.isInstanceOf[BottomType])

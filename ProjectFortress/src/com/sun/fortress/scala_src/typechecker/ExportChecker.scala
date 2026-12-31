@@ -93,9 +93,9 @@ class ExportError(component: APIName, before: String, entries: List[(ASTNode,Str
  *     UnitArg
  *
  * The where clause of a trait's or object's header, of an entry of its extends
- * clause, of a function's and of a method's is compared.  A type alias that a
- * trait's or object's own declares is compared by its text, as every alias is;
- * one that any other declares is not, since TypeAliasExpander has dropped it.
+ * clause, of a function's and of a method's is compared.  A type alias that one
+ * declares is compared by its text, as every alias is, but not that of a function
+ * or a concrete method, which the parameter types satisfy, its aliases expanded.
  * Contracts and default expressions are ignored for now.
  */
 
@@ -958,7 +958,8 @@ object ExportChecker {
    * can stand in another order, but for an abstract method of an API, which
    * asks for the same header: from the spec (source-code.tex, "Export
    * Statements"), any other function or method is satisfied by its parameter
-   * types, which the constraints limit alike in any order.
+   * types, which the constraints limit alike in any order, and in which the
+   * type aliases that the clause declares are expanded.
    */
   private def equalFnHeaders(left: FnHeader, right: FnHeader,
                              ignoreAbstract: Boolean)(implicit env: GlobalEnvironment): Boolean = (left, right) match {
@@ -971,7 +972,8 @@ object ExportChecker {
           ( if (ignoreAbstract)
               modsL.remove(Modifiers.Abstract).equals(modsR.remove(Modifiers.Abstract))
             else modsL.equals(modsR) ) &&
-        equalOptWhereClauses(whereL, whereR, modsL.isAbstract) &&
+        ( if (modsL.isAbstract) equalOptWhereClauses(whereL, whereR, true)
+          else equalOptWhereClauses(withoutAliases(whereL), withoutAliases(whereR), false) ) &&
         equalOptListTypes(throwsL, throwsR) &&
         equalListParams(paramsL, paramsR) && equalOptTypes(retTyL, retTyR))
   }
@@ -1100,6 +1102,16 @@ object ExportChecker {
           cause = addMessage(cause, abstractOK._2)  
         (cause.equals(""), cause)
     }
+
+  /* A where clause without the type aliases that it declares; none where nothing else is in it. */
+  private def withoutAliases(where: Option[WhereClause]): Option[WhereClause] = where match {
+    case Some(SWhereClause(info, bindings, constraints)) =>
+      constraints.filterNot(_.isInstanceOf[WhereTypeAlias]) match {
+        case Nil if bindings.isEmpty => None
+        case kept => Some(SWhereClause(info, bindings, kept))
+      }
+    case None => None
+  }
 
   /* Returns true if two optional where clauses are same: their bindings, in order,
    * and their constraints, in order where ordered says so, each compared as the rest

@@ -13,6 +13,7 @@ package com.sun.fortress.scala_src.typechecker
 
 import com.sun.fortress.compiler.index._
 import com.sun.fortress.compiler.Types
+import com.sun.fortress.compiler.typechecker.StaticTypeReplacer
 import com.sun.fortress.nodes_util.NumeralNumbers
 import com.sun.fortress.nodes_util.SizeConditions
 import com.sun.fortress.nodes_util.Span
@@ -24,7 +25,11 @@ import com.sun.fortress.nodes_util.{ExprFactory => EF}
 import com.sun.fortress.nodes_util.{NodeFactory => NF}
 import com.sun.fortress.nodes_util.{NodeUtil => NU}
 import com.sun.fortress.scala_src.nodes._
+import com.sun.fortress.scala_src.overloading.ExtendsCondition
 import com.sun.fortress.scala_src.overloading.OverloadingOracle
+import com.sun.fortress.scala_src.overloading.Signature
+import com.sun.fortress.scala_src.overloading.SizeCondition
+import com.sun.fortress.scala_src.overloading.UnreadCondition
 import com.sun.fortress.scala_src.typechecker.Formula._
 import com.sun.fortress.scala_src.typechecker.staticenv.KindEnv
 import com.sun.fortress.scala_src.types.TypeAnalyzer
@@ -309,19 +314,26 @@ class CoercionOracle(traits: TraitTable,
   }
 
   /**
-   * Whether each size condition of the coercion's where clause, as v < 256
-   * or v < 2^(2^b), is met at the coercion's own static arguments and at
-   * those of its type, the target's (SizeConditions.Sizes.standing). Any
-   * other constraint is left to the checks that read it.
+   * Whether the coercion's condition is met at its own static arguments, with those of its
+   * where clause's variables, and at those of its type, the target's: each comparison of
+   * sizes, as v < 256 or v < 2^(2^b) (SizeConditions.Sizes.standing), and each constraint on
+   * a static parameter of the type. One on a parameter of its own bounds it, and a
+   * constraint that is not built is not asked, as at a function.
    */
   def whereHolds(c: Coercion, sargs: List[StaticArg], target: List[StaticArg]): Boolean = {
-    val header = c.ast.getHeader
-    val (lifted, own) = toListFromImmutable(header.getStaticParams).partition(_.isLifted)
-    lazy val sizes = new SizeConditions.Sizes().bind(toJavaList(lifted), toJavaList(target)).
-                                                bind(toJavaList(own), toJavaList(sargs))
-    toOption(header.getWhereClause).toList.flatMap(w => toListFromImmutable(w.getConstraints)).
-      filter(SizeConditions.isCondition).
-      forall(k => sizes.standing(k, () => toJavaList(analyzer.env.conditions)) == SizeConditions.Standing.MET)
+    val where = whereClauseRead(c)
+    if (where.isEmpty) return true
+    val signature = Signature.of(c, where).get
+    val params = toJavaList(signature.ofTrait ++ signature.own ++ Signature.variablesAtCall(where, c.parameters))
+    val args = toJavaList(target ++ sargs)
+    lazy val sizes = new SizeConditions.Sizes().bind(params, args)
+    lazy val at = new StaticTypeReplacer(params, args)
+    signature.condition.forall {
+      case k: SizeCondition =>
+        sizes.standing(k.constraint, () => toJavaList(analyzer.env.conditions)) == SizeConditions.Standing.MET
+      case e: ExtendsCondition => isTrue(analyzer.subtype(at.replaceIn(e.tested), at.replaceIn(e.bound)))
+      case _: UnreadCondition => true
+    }
   }
 
   /** Determines if T ~~> U and possibly builds a coercion. */
