@@ -10,7 +10,7 @@
 #
 # It compiles a copy of ClassPlan.java with the questions put in, into FOLDER/classes, which stands before the tree's build
 # on the class path, and compiles the libraries from nothing into caches of its own, FOLDER/pre and FOLDER/one. So the tree
-# and its caches stay as they are. It needs the tree's build (ant compileAll), and takes about 8 minutes of one processor.
+# and its caches stay as they are. It needs the tree's build (ant compileAll), and takes about 6 minutes.
 set -eu
 OUT=$(mkdir -p "$1" && cd "$1" && pwd) ; shift
 ROOT=$(cd "$(dirname "$0")/../../.." && pwd)

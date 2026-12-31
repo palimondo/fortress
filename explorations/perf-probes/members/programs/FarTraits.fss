@@ -1,0 +1,14 @@
+component FarTraits
+export FarTraits
+trait FarNamed
+  name(): String
+  loud(): String = name() "!"
+  held[\V extends Any\](v: V): V = v
+end
+object FarOne extends FarNamed
+  name(): String = "far"
+end
+trait FarCell[\T extends Any\]
+  item(): T
+end
+end

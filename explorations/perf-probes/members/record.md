@@ -41,7 +41,7 @@
 
 - **F-88:** for `STypesUtil.providedAndOverridden` read `Members`, for `STypesUtil.takesAsMany` `Members.takesAsMany`. New: this one answer is read by the checks, by the calls and by the code generator.
 - **F-226:** for `commonInheritedMethods` read `Members.dotted`, at a call, and `Members.inherited`, for what a trait's body sees. The latter leaves out the methods that the trait has replaced.
-- **F-250:** for `AbstractMethodChecker.domainApart` read `Members.parameters`, through `STypesUtil.ownStaticParamsApart`.
+- **F-250:** for `AbstractMethodChecker.domainApart` read `Members.parameters`, which renames through `Signature.apart` once `takes` is in, and through `STypesUtil.ownStaticParamsApart` until then.
 - **F-255:** for `STypesUtil.providedAndOverridden` read `Members`, for the sets of constraints in `OverloadingChecker.checkProvider` `Members.readings`. The limit R-1407 goes. New: `AbstractMethodChecker` reads the same sets.
 - **F-267** goes. An object that defines the method under the actual operator's name implements it (R-1243).
 - **F-386, F-377, F-392, F-553:** the limits R-1072, R-1071 and R-1093 go. For `CodeGen.intersectionMethodOwner` read `CodeGen.methodOwner` over `Members.types`.

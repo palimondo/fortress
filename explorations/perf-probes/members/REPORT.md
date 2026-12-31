@@ -39,7 +39,7 @@ These commits, in this order:
 | `5e9fe1925a`, `c9aba6ece8` | R-1825: its test, and one argument in `TypeAnalyzer.pExcInner`. Kept as they are, since `takes` takes them too |
 | `ebb277e719`, `ab98b56e49` | a line that the code generator printed at each inherited operator method, a sibling of R-1799: the key of the test, and the code |
 
-Each pair is the tests alone, then the code. The rung lands so without `takes`. The commit after the report fits it onto `takes` (last section).
+Each pair is the tests alone, then the code. The rung lands so without `takes`. `9a77f54ee1`, a merge commit, fits it onto the first rung of `takes` ("On top of `takes`", below).
 
 ## How each test fails before it
 
@@ -86,7 +86,17 @@ Compared with the build of `d1bbbfa4ca` (`explorations/coordinator/tools/library
   - `RangeInternals`, the three local functions at the lines 1401, 1587 and 1609: a call of the receiver's own generic `generate` names the finder of that declaration, not that of the replaced one of `Generator`. The class has both finders, and both lead to the same code.
   - `List$AnyList$DefaultTraitMethods`: one fresh name has another number, `E#25` for `E#22`.
 
-**The plan of the classes.** `plan-versus-table.sh` holds the plan of each compiled class against the table. On the design's trial they disagreed on 1295 of 19,218 declarations, of 430 types: the plan called replaced what the table still provided along another line. Now they agree on all 32,954, of 891 types (run on `c9aba6ece8`; the two commits after it change one printed line). The order by receiver in `ClassPlan.providedFor` is as it was, for `dispatch`.
+**The plan of the classes.** `plan-versus-table.sh` holds the plan of each compiled class of both libraries against the table. On the design's trial they disagreed on 1295 of 19,218 declarations, of 430 types: the plan called replaced what the table still provided along another line. Now they agree on all 32,954, of 891 types (run on `c9aba6ece8`; the two commits after it change one printed line). The order by receiver in `ClassPlan.providedFor` is as it was, for `dispatch`.
+
+## On top of `takes`
+
+`9a77f54ee1` merges `c99bc08940`, the first rung of `takes`. Three files met, `OverloadingChecker`, `AbstractMethodChecker` and `STypesUtil`, and the conflicts were small enough to solve here:
+
+- `Members.parameters` asks `Signature` (`apart`, `domainWithoutSelf`, `own`). It was the one place of this rung that read a parameter list.
+- `OverloadingChecker` keeps the readings of `takes` (`Declared`), made from the declarations that `Members` gives.
+- `STypesUtil.ownStaticParamsApart` goes, since `Signature.apart` does the same. So the row on `domainApart` in `record.md` names the new place.
+
+On this commit I ran again what the section above names, and `plan-versus-table.sh`, `SignatureJUTest`, `OverloadingJUTest` and `MethodSizeJUTest`. Both libraries compile, the same four class files differ from the base, all 1132 runs are as expected, and the plan and the table agree on all 32,954 declarations. The count stage I did not run again. `way-a.patch` still applies; I did not build it on this commit.
 
 ## The checker's time
 
@@ -156,7 +166,7 @@ The other rows that cite these files are about inference, coercions, sizes, or f
 - **The checks read under the type's own `where` clause now,** as its body does. Before, the overloading check read a declaration without it. No gated program shows a difference.
 - **`Members.has` says yes where it does not know** that the argument's type lies below the declaring trait. So a functional method that a conversion or a wider bound brings stays a candidate.
 - **`Members` compares parameters once for a declared type, not at each instance.** Two declarations that become equal only at an instance are both provided, as before.
-- **What I tried least:** a union or an intersection whose types stand in different components. A type that reaches one trait along three lines under different conditions I tried with one program; it answers as on the base and under walk.
+- **What I tried with one program each:** a union, an intersection and a type variable over an imported trait and one of the program's own (`programs/NearUnion.fss` with `FarTraits`), and a type that reaches one trait along three lines under different conditions. Both paths answer alike. No gated test holds them.
 
 ## For FACTS, the skills, the specification
 
