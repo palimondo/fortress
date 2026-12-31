@@ -1,10 +1,13 @@
-# Writes and checks episodes: python3 episode.py FILE... writes each file anew in the one form, every line under 80 characters, and says what is wrong with the fields, the IDs, the commits and the paths. It exits 1 on any. Over 5000 characters it asks whether a file holds two matters, which is no fault. Without FILE, it takes all of episodes/, and later.yaml, what was found about the days after them. --list prints the first line of each, the one by which an episode is found, and the fields that some have of their own. --text FILE... prints each without its sources, for a cold reader.
+# Writes and checks episodes: python3 episode.py FILE... writes each file anew in the one form, every line under 80 characters, and says what is wrong with the fields, the IDs, the commits and the paths. It exits 1 on any. Over 5000 characters it asks whether a file holds two matters, which is no fault. Without FILE, it takes all of episodes/, and later.yaml, what was found about the days after them. --list prints the first line of each, the one by which an episode is found, then the fields that some have of their own and how many there are of each kind; --kind NAME prints the first lines of one kind. --text FILE... prints each without its sources, for a cold reader.
 # A writer (write.md) types the fields as YAML with lines of any length. No word changes: the new text is read back and compared before the file is written.
 import glob, json, os, re, subprocess, sys
 import yaml
 WIDTH = 79                                 # the curator reads the files on a phone
 ROOT = '/home/user/fortress'; STORE = '/home/user/fortress-transcripts-blinded/workbench/'
 FIELDS = ['episode', 'when', 'matter', 'wrong', 'why', 'done', 'worked', 'open', 'from', 'commits', 'workers', 'docs', 'phases', 'kind']
+# what `kind` can say: first what the matter was about, then what was the matter with it, or what was made. One or two of each, with commas
+ABOUT = ['boot and context', 'the record', 'gap ledger', 'skills and rules of work', 'climb batch', 'tests and gate', 'workers and briefs', 'models and effort', 'questions and decisions of the curator', 'talk with the curator', 'public texts', 'container and platform', 'Fortress itself', 'measuring', 'studies of the past work']
+SORT = ["done without the curator's yes", "the curator's word lost or bent", 'rule lost in a rewrite', 'rule known and not followed', 'rule followed by its letter', 'rule from one case', 'practice that nobody decided', 'claim without a look', 'on file and not used', 'stale or false text', 'failure without a sign', 'store that only fills', 'check that misses the fault', 'brief that misleads', 'work lost', 'wrong measure for the goal', 'one thing in several places', 'text that its reader cannot use', 'waste of tokens or time', 'work held up without need', 'new way of working', 'comparison or trial']
 NEED = ['episode', 'when', 'matter', 'from', 'phases', 'kind']
 ID = re.compile(r'^[0-9a-f]{8}-[0-9a-f]{4}(\.\d+(,\d+)*)?$')
 def read(s): return yaml.load(s, Loader=yaml.BaseLoader)      # every value as the text that stands there: a day stays a day, phase 69 stays 69
@@ -84,6 +87,8 @@ def check(f):
     except yaml.YAMLError as e: return ['no YAML: %s' % str(e).replace('\n', ' ')]
     if not isinstance(d, dict) or any(not isinstance(v, str) for k, v in d.items() if k != 'from'): return ['a field holds one text, and only from holds fields of its own']
     bad += ['field missing: ' + k for k in NEED if not d.get(k)]
+    kinds = [k.strip() for k in d.get('kind', '').split(',')]
+    bad += ['kind: not in the lists ABOUT and SORT of this script: ' + k for k in kinds if k not in ABOUT + SORT]
     size = len(' '.join(s.split()))        # the breaks and the indentation don't count
     if size > 5000: print('%s: %d characters. A question, no fault: are these two matters, each with a file of its own?' % (os.path.basename(f), size))
     src = d.get('from') or {}
@@ -95,14 +100,21 @@ def check(f):
     text = ' '.join(str(d.get(k) or '') for k in d if k not in ('from', 'commits', 'docs', 'phases'))
     return bad + speaks(text) + sources_bad(d) + workers_bad(d.get('workers') or '')
 if __name__ == '__main__':
+    if sys.argv[1:2] == ['--kind'] and len(sys.argv) == 3:
+        for f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'episodes/*.yaml'))):
+            d = read(open(f, encoding='utf-8').read())
+            if sys.argv[2] in [k.strip() for k in d['kind'].split(',')]: print('%s  %s' % (os.path.basename(f)[:-5], d['episode']))
+        sys.exit()
     if sys.argv[1:] == ['--list']:
-        own = {}
+        own, kinds = {}, {}
         for f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'episodes/*.yaml'))):
             d = read(open(f, encoding='utf-8').read())
             print('%s  %s' % (os.path.basename(f)[:-5], d['episode']))
             for k in d:
                 if k not in FIELDS: own.setdefault(k, []).append(os.path.basename(f)[:-5])
-        print('\nFields of their own:', '; '.join('%s (%s)' % (k, ', '.join(v)) for k, v in sorted(own.items())) or 'none')
+            for k in d['kind'].split(','): kinds[k.strip()] = kinds.get(k.strip(), 0) + 1
+        print('\nFields of their own, in how many episodes, with one for example:', '; '.join('%s (%d, %s)' % (k, len(v), v[0]) for k, v in sorted(own.items(), key=lambda x: -len(x[1]))) or 'none')
+        print('\nKinds, in how many episodes:', '; '.join('%s (%d)' % (k, kinds.get(k, 0)) for k in ABOUT + SORT))
         sys.exit()
     if sys.argv[1:2] == ['--text']:
         for f in sys.argv[2:]:                 # a path, or the name alone
