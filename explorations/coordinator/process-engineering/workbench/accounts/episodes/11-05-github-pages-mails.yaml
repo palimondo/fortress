@@ -1,8 +1,7 @@
 episode: >-
-  GitHub Pages: while the site was built from a branch, every push to `main`
-  started a deployment, so a day of record commits brought refused deployments
+  GitHub Pages: every push to `main` started a deployment, with refused ones
   and mails from GitHub; a GitHub Actions workflow that runs only when `docs/`
-  changes took its place, and only the curator can commit that file
+  changes took its place
 when: 2026-11-05 to 2026-11-06
 matter: >-
   The HTML of the revival page lies in the repository, but GitHub shows such a
@@ -50,4 +49,4 @@ from:
   open: 17a8e530-9a07.1 87465794-7ee8.1,4,5
 commits: b8606fc307 the workflow file, committed by the curator
 phases: 65, 68
-kind: tools around the repository, noise for the curator
+kind: public texts, container and platform, waste of tokens or time

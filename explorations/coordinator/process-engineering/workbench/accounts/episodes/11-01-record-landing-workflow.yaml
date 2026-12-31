@@ -1,9 +1,7 @@
 episode: >-
   Record landing after a climb batch, the work that makes FACTS, POSITIONS,
-  INDEX, PLAN and the review queue true again: the coordinator had done it by
-  hand, and it became one workflow, tried first on a landing whose result by
-  hand was known; at its first real run it stood still, waiting for a step of
-  the coordinator's that nobody needed
+  INDEX, PLAN and the review queue true again: from work by hand to one
+  workflow, replayed first on a landing whose result was known
 when: 2026-11-01 to 2026-11-07
 matter: >-
   After each climb batch the record has to be made true again: FACTS,
@@ -131,6 +129,4 @@ docs: >-
   coordinator/tools/record-landing/evidence/record-landing-workflow.md,
   coordinator/tools/record-landing/README.md
 phases: 62, 64, 68
-kind: >-
-  a workflow in the place of work by hand, a replay against known work, a step
-  that waits for a person
+kind: the record, climb batch, new way of working

@@ -1,9 +1,7 @@
 episode: >-
   Boot, light or full: a full boot, which reads FACTS, POSITIONS and INDEX
-  whole, filled half of the coordinator's context; the full boot stayed the
-  rule, the curator ordered light boots, which read none of the three, and
-  single boots without INDEX, and by a new rule the first landing after a light
-  boot reads FACTS and POSITIONS whole
+  whole, filled half of the context; it stayed the rule, light ones came by the
+  curator's order, and the first landing after one reads FACTS and POSITIONS
 when: 2026-11-02 to 2026-11-07
 matter: >-
   The boot is what the coordinator reads after a compaction, when a summary has
@@ -89,4 +87,4 @@ workers: >-
   command
 docs: coordinator/process-engineering/index-use-archaeology.md
 phases: 62, 64, 65, 68
-kind: context of the coordinator, what a boot reads
+kind: boot and context, waste of tokens or time

@@ -1,9 +1,7 @@
 episode: >-
-  Test first and the "Expected failure:" line: a test had counted as failing
-  first however it failed. The new rule, that a worker states the failure
-  before the first run, was kept by nobody in climb batch 34, where the
-  statement was to stand in a message, and each time in batch 34b, where it is
-  a line in the shell command that runs the test
+  Test first and the "Expected failure:" line, which states how a test will
+  fail: kept by nobody as a message in climb batch 34, and each time in batch
+  34b as a line in the shell command
 when: 2026-11-18 to 2026-11-21
 matter: >-
   By the rule "test first" a worker writes the test, sees it fail on the old
@@ -103,6 +101,4 @@ docs: >-
   reviews/batch-34-review.md, reviews/batch-34b-review.md,
   compile-ladder/rung-comprises-cast/REPORT.md
 phases: 73, 74
-kind: >-
-  a rule that is kept in name only, a rule that asks for what workers do not
-  do, rules that grow into lists
+kind: tests and gate, skills and rules of work, rule known and not followed

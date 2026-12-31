@@ -1,8 +1,6 @@
 episode: >-
-  Held list cut from 143K to 63K characters on 16 November, when it was almost
-  half of what a light boot took: a worker looked for each line whether its
-  point had reached its home, a skill, POSITIONS or a commit, and what had was
-  taken off the list; an offer to do so had waited six days for a yes
+  Held list cut from 143K to 63K characters on 16 November, by looking for each
+  line whether its point had reached its home, a skill, POSITIONS or a commit
 when: 2026-11-16
 matter: >-
   The held list takes the points that the curator raises while reading, until
@@ -89,4 +87,4 @@ commits: >-
   6750ab873a the boot note with the cost of the next boot
 workers: a63562aeda760fda3 the sorting
 phases: 72
-kind: a store that only fills, a cut by whether the point has reached its home
+kind: the record, boot and context, store that only fills

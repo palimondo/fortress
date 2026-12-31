@@ -1,8 +1,7 @@
 episode: >-
   Boot reads all of FACTS by its openings, the bold first sentence of each
-  entry, as an index, and the coordinator prints an entry whole before it acts
-  on it: how that was found, when shorter entries had not worked, and how it
-  was almost lost in the change of the boot
+  entry, as an index, since shorter entries had not worked; the coordinator
+  prints an entry whole before it acts on it
 when: 2026-11-30 to 2026-12-06
 matter: >-
   The coordinator needs the facts in view when it plans a batch and decides,
@@ -58,7 +57,7 @@ method: >-
   The decisions stay whole at the boot, since their reasons are what a new
   question is weighed against, and the entries of FACTS that they cite are read
   whole before them.
-wrong_turn: >-
+first_try: >-
   The rewritten openings landed on 4 December, and nothing read them. On the
   5th the curator asked why a boot takes 285K tokens. The coordinator then
   changed the boot, but not so that it read the openings of all entries. It cut
@@ -99,7 +98,7 @@ from:
   method: >-
     27d52bcc-e92b.6,7 bc4dfa5c-8516.1,2,6 4ecca5ef-83ad.2,3,4
     db1993b9-c261.29,30 e6f81c46-2a63.5 4298fd40-2af2.1
-  wrong_turn: >-
+  first_try: >-
     15c192df-793c.1 cca6f58c-3f8d.3 af85e8c2-94c8.1 2cd376aa-cc0d.1,2
     76b7a96d-fbc8.1 6418241e-0df6.1,2,3
   done: cd3e4161-dd19.1,2
@@ -117,4 +116,4 @@ docs: >-
   coordinator/overnight-2026-12-04/evidence/judge/R03-reader.md,
   coordinator/overnight-2026-12-04/REPORT.md
 phases: 79, 78, 80
-kind: a boot that fills the context, reading less instead of writing shorter
+kind: boot and context, the record, new way of working

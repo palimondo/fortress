@@ -1,8 +1,7 @@
 episode: >-
-  Who commits and pushes a worker's report: the coordinator did it itself,
-  since its briefs told the workers to commit nothing, an order that no skill
-  gives and that costs a turn of the most expensive context for each report;
-  since then each worker does it
+  Who commits and pushes a worker's report: the coordinator did, since its
+  briefs told the workers to commit nothing, at a turn of the most expensive
+  context for each; since then each worker does it
 when: 2026-11-24 to 2026-12-02
 matter: >-
   A worker ends with a report file and a short message. By the worker skill it
@@ -53,4 +52,4 @@ commits: >-
   2a46ab298d the rule in the coordinator's skill, c455506e49 the push in the
   list of allowed commands
 phases: 76, 73
-kind: a habit of the model that no rule corrected, context of the coordinator
+kind: workers and briefs, boot and context, practice that nobody decided

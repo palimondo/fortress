@@ -1,9 +1,7 @@
 episode: >-
-  Main tree, the checkout in which the coordinator works, during a climb batch:
-  the rule that nobody edits a tracked file there held up skill changes for
-  hours without need, since only the gather, the stage that merges the rungs,
-  and the stages after it use that tree; a cold read's 18 points made a tangle
-  of the loosened rule, and the simple form won
+  Main tree during a climb batch: the rule that nobody edits a tracked file
+  there held up skill changes for hours, though only the gather and the stages
+  after it use that tree
 when: 2026-11-07
 matter: >-
   While a climb batch runs, its workers build in trees of their own, and the
@@ -67,4 +65,6 @@ commits: >-
   simple form
 workers: a16a8f25d42ced429 the cold read
 phases: 68
-kind: rules for the skills, work beside a climb batch
+kind: >-
+  skills and rules of work, climb batch, rule followed by its letter, work held
+  up without need

@@ -1,9 +1,7 @@
 episode: >-
   Do the skills make the coordinator worse? The experiment "unskilled Fable",
-  the coordinator on Fable 5.2 without its skills: after a /clear it worked for
-  a day with no skill loaded and still made mistakes that the skills guard
-  against, so these come without the skills too. Whether the skills add to them
-  was not tested. The curator gave the coordinator's role back to Opus
+  Fable 5.2 without its skills for a day: it still made mistakes that the
+  skills guard against
 when: 2026-11-30
 matter: >-
   The curator was tired of the coordinator on Fable 5.2, which went over
@@ -138,6 +136,4 @@ docs:
   coordinator/experiment-2026-11-30-unskilled-fable/evidence/\
   3-clean-run-followup-answer.md"
 phases: 78
-kind: >-
-  comparing models, whether skills help, an outside design of the way of
-  working
+kind: models and effort, skills and rules of work, comparison or trial

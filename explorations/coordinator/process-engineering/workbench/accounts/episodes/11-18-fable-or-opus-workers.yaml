@@ -1,9 +1,7 @@
 episode: >-
-  Fable or Opus as the worker of a climb batch, which of them writes better
-  code: the rungs of eight batches compared by counts, and one pair of rungs
-  graded by four blind judges. Model and effort had changed together, so
-  neither could settle it, and Opus stayed the worker. What came of it is a new
-  question in the skeptic's prompt, whether the change could be smaller
+  Fable or Opus as the worker of a climb batch, which writes better code? Eight
+  batches by counts and one pair by four blind judges could not settle it,
+  since model and effort had changed together
 when: 2026-11-18 to 2026-11-19
 matter: >-
   Three climb batches (30, 31 and 32) had run with Fable 5.2 as the worker of
@@ -145,4 +143,4 @@ docs: >-
   reviews/model-comparison/probe-2026-11-18.md,
   compile-ladder/rung-comprises-cast/SKEPTIC.md
 phases: 74
-kind: comparing models, a blind grading of code, a brief that does not ask
+kind: models and effort, climb batch, comparison or trial

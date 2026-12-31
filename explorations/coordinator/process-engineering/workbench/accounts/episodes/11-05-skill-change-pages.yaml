@@ -1,9 +1,7 @@
 episode: >-
-  Skill changes shown to the curator on a page: one-line reports in the chat of
-  what had landed were useless, so each of the two large skills got a page with
-  old and new words and the reason; six rules kept it readable, on what leaves
-  the page, whose comments are read, and that an unread item shows the skill's
-  text of today
+  Skill changes shown to the curator on a page with old and new words and the
+  reason, since one-line reports in the chat were useless; six rules kept the
+  page readable
 when: 2026-11-05 to 2026-11-08
 matter: >-
   A change to a skill lands without waiting for the curator, who wants to be
@@ -100,4 +98,6 @@ commits: >-
   worker skill, 9449ed5aa4 only what is unread, e95fd785e5 edaa59577d the rule
   on comments and its short form, 043f31752f the sixth rule on the held list
 phases: 65, 68
-kind: reports to the curator, rules for the skills
+kind: >-
+  talk with the curator, skills and rules of work, text that its reader cannot
+  use

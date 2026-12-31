@@ -1,9 +1,7 @@
 episode: >-
-  Skill changes, who approves them: a draft by which every change of the
-  coordinator's skill waits for the curator's yes was turned back, since drafts
-  would lie unread and faults stay unmended; since then every change lands
-  after a cold read and is shown with its old and new words, and only what
-  governs how the curator and the coordinator work together waits for a yes
+  Skill changes, who approves them: a draft by which every change waits for the
+  curator's yes was turned back; every change lands after a cold read and is
+  shown, and only what governs how the two work together waits
 when: 2026-11-03 to 2026-11-06
 matter: >-
   The coordinator's skill is changed by the coordinator itself, through a skill
@@ -107,4 +105,6 @@ workers: >-
   draft
 docs: coordinator/process-engineering/skill-change-rule-context-2026-11-05.md
 phases: 65, 68
-kind: rules for the skills, who decides
+kind: >-
+  skills and rules of work, questions and decisions of the curator, rule from
+  one case

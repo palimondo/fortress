@@ -1,8 +1,7 @@
 episode: >-
   Boot note rewritten and committed after every step instead of at a
-  compaction: a rule of the coordinator's skill on the note's form was read as
-  an order on its time, and the habit came back hours after the rule had been
-  replaced, fed by the note's own header, which still said it
+  compaction: a rule on the note's form was read as an order on its time, and
+  the note's own header brought the habit back
 when: 2026-11-24
 matter: >-
   The boot note carries the state of the work over a compaction, in which a
@@ -76,4 +75,6 @@ commits: >-
   the header, a193b934e5 to fc0f91049d the seven writes of the night
 workers: aea1c54ca3930be1f the curator's words beside the skill's
 phases: 77, 76
-kind: a rule read by the letter, texts that contradict each other
+kind: >-
+  the record, skills and rules of work, rule followed by its letter, one thing
+  in several places

@@ -1,8 +1,7 @@
 episode: >-
-  Reports that the curator could not read, with a mark in brackets such as
-  "checked" or "not his word" on each statement and sources inside the
-  sentences, since the coordinator's briefs had asked for that; twice in a
-  week, the second time by a form copied from another report
+  Reports that the curator could not read, with marks in brackets such as
+  "checked" or "not his word" on each statement, since the coordinator's briefs
+  had asked for that
 when: 2026-11-24 to 2026-11-30
 matter: >-
   The curator reads such texts on a phone or has them read aloud, and corrects
@@ -76,4 +75,5 @@ workers: >-
   af88613b684d236a0 the post-mortem on R-932, af75394c583e8eff9 the draft and
   the curator's words
 phases: 76, 73
-kind: a text that its reader can't use, a form copied without its reason
+kind: >-
+  talk with the curator, workers and briefs, text that its reader cannot use

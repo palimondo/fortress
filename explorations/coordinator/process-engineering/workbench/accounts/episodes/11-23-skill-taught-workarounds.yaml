@@ -1,8 +1,7 @@
 episode: >-
   Workarounds in the worker skill `fortress-repo`: 98 passages taught workers
-  to live with defects that nobody repaired, since the landing workflow added a
-  sentence for each new trap and no plan took up the gap ledger; from this came
-  P-180, that a defect is repaired as the work goes
+  to live with defects that nobody repaired; from this came P-180, that a
+  defect is repaired as the work goes
 when: 2026-11-22 to 2026-11-24
 matter: >-
   On the page that shows changes of the worker skill, the curator read a
@@ -103,4 +102,4 @@ docs: >-
   reviews/process-dead-ends-2026-11-23.md, coordinator/CLIMB-BATCH-35.md,
   reviews/batch-35-review.md, reviews/batch-35b-review.md
 phases: 73, 75
-kind: a fault that is taught and not repaired, a store that only fills
+kind: skills and rules of work, gap ledger, store that only fills

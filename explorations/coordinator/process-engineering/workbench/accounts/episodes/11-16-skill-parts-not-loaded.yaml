@@ -1,9 +1,7 @@
 episode: >-
-  Skill parts not loaded: after a boot the coordinator worked without the parts
-  of its skills for that work, though the rule to load them stood in its
-  context; by counts over 59 boots, a part that a step of the boot names gets
-  read, and what a general rule asks for seldom; so the boot now names three
-  parts, and sharper words and new hooks were refused
+  Skill parts not loaded when their work begins, though the rule stood in the
+  coordinator's context: over 59 boots a part that a step names was read, and
+  what a general rule asks for seldom
 when: 2026-11-16 to 2026-11-17
 matter: >-
   A skill has a core and parts, a file for each kind of work. The core ends
@@ -163,6 +161,4 @@ workers: >-
   boot
 docs: coordinator/postmortem-2026-11-16-light-boot/ANALYSIS.md
 phases: 72
-kind: >-
-  a rule in the context that is not followed, a named step in place of a
-  general rule, a count over transcripts
+kind: boot and context, skills and rules of work, rule known and not followed

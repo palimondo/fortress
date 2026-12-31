@@ -1,9 +1,7 @@
 episode: >-
   Published pages (artifacts) on claude.ai, over sixty and nobody knew which
-  were still in use: the coordinator offered to delete 59 of them by their
-  kind; the curator wanted each looked at first, since some belong in the
-  permanent record, and a page exists nowhere else once its source in the
-  scratch folder is lost
+  were in use: sorted one by one and not deleted by kind, since some exist
+  nowhere else
 when: 2026-11-05 to 2026-11-06
 matter: >-
   Reports, reviews and plans that the curator reads are published as pages on
@@ -56,4 +54,4 @@ commits: ae376fd7da the sorted list
 workers: add0694e18d527255 the sort
 docs: coordinator/pages-inventory-2026-11-05.md
 phases: 68
-kind: pages for the curator, what is kept
+kind: public texts, store that only fills

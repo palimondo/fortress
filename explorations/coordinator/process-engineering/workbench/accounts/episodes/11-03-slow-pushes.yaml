@@ -1,8 +1,7 @@
 episode: >-
   Slow pushes to GitHub: each request waited 5 to 6 seconds behind the
-  container's proxy, and three pushes in a row made minutes of it; one `git
-  push --atomic` for all three refs took the wait away, while pushing in the
-  background had only woken the coordinator for empty turns
+  container's proxy; one `git push --atomic` for all three refs took the wait
+  away
 when: 2026-11-03 to 2026-11-05
 matter: >-
   After each commit the coordinator pushed three refs with three commands one
@@ -58,6 +57,4 @@ commits: >-
   first use
 workers: a3a095d461018cec9 the measurements
 phases: 65, 67
-kind: >-
-  a wait that nobody had measured, pushes to GitHub, a failure without a
-  message
+kind: container and platform, waste of tokens or time

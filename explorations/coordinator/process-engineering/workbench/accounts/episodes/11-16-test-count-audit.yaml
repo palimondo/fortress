@@ -1,9 +1,6 @@
 episode: >-
-  Tests of climb batch 32, suspected of padding: the gate had 84 more than
-  before, and the curator feared useless tests since the workers had moved to
-  Fable 5.2; an audit put four questions to each of the 50 new tests, and to 20
-  of an Opus batch, and found 48 needed and 2 repeats; seven of the 50 bore a
-  false Oracle copyright notice
+  Tests of climb batch 32, suspected of padding under Fable 5.2: an audit of
+  the 50 new tests by four questions found 48 needed and 2 repeats
 when: 2026-11-16
 matter: >-
   Workers and skeptics, the agents that check them, add tests with every climb
@@ -47,7 +44,7 @@ method: >-
   5. The worker had to say what reading alone cannot settle. The main point was
   whether each expected failure fails for the reason that its row gives. The
   worker had only compared the messages.
-found: >-
+result: >-
   48 were needed and 2 repeated another test. In the sample all 20 were needed.
   The report of each of the seven rungs quotes the run in which its tests had
   failed before the change. Of the tests that are to pass, only three had no
@@ -87,7 +84,7 @@ open: >-
 from:
   wrong: 5d677f81-585f.4,5 0d572c84-c4ad.2,3 217b3a9e-85ef.2,3 d509a59f-8225
   method: 0d572c84-c4ad.4 d509a59f-8225
-  found: 217b3a9e-85ef.1,4,5,6,7 5dac1eaf-b986.4
+  result: 217b3a9e-85ef.1,4,5,6,7 5dac1eaf-b986.4
   done: b3ef1d52-3aaf.4 5dac1eaf-b986.1,2 fb54a8fa-ad0d.1,2
   open: 5dac1eaf-b986.5 217b3a9e-85ef.8,9,11
 commits: ec60964581 the notice taken out, b7a00e5698 the audit
@@ -96,4 +93,4 @@ docs: >-
   reviews/test-audit-batch-32-2026-11-16.md, coordinator/oracle-headers.md,
   reviews/batch-32-review.md
 phases: 71, 72
-kind: a number that looks like padding, an audit of tests by reading
+kind: tests and gate, models and effort, check that misses the fault

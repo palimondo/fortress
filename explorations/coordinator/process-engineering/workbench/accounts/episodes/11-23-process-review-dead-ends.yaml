@@ -1,8 +1,7 @@
 episode: >-
   Process review by Fable for dead ends in the flow of information and
-  decisions: in six minutes it found nine stores that fill faster than anybody
-  empties them; the fixes that went into a workflow's instructions held, and
-  those that were only noted as owed work were not made
+  decisions: nine stores that fill faster than anybody empties them; fixes in a
+  workflow's instructions held, noted ones were not made
 when: 2026-11-23 to 2026-11-24
 matter: >-
   The curator had found 270 open items in the review queue, the list of
@@ -127,4 +126,6 @@ commits: >-
 workers: ab17b1add1f911d63 the review, a737e123feb8a1e5b PLAN's first section
 docs: reviews/process-dead-ends-2026-11-23.md
 phases: 75
-kind: a study of the way of working, proposals that nobody carries out
+kind: >-
+  studies of the past work, questions and decisions of the curator, store that
+  only fills

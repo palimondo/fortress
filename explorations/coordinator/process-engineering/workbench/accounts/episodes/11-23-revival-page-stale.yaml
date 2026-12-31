@@ -1,8 +1,7 @@
 episode: >-
-  Revival page, the project's public account of itself, out of date: 15 stale
-  statements and a chart whose lines ran off its panels, since a script renews
-  one block and the chart after each landing and the rest waits for a phase to
-  end; brought up to date once, with that rule kept
+  Revival page, the project's public account of itself, out of date with 15
+  stale statements, since a script renews only one block and the chart after
+  each landing
 when: 2026-11-23 to 2026-11-24
 matter: >-
   The page, `revival-story.html` in
@@ -83,4 +82,4 @@ docs:
   "coordinator/process-engineering/evidence/revival-page/\
   revival-page-review-2026-11-23.md, coordinator/tools/revival-page/README.md"
 phases: 75
-kind: a text that goes stale, a script that fails without an error
+kind: public texts, stale or false text

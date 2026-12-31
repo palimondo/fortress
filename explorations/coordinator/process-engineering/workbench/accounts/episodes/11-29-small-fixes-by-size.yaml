@@ -36,7 +36,7 @@ why: >-
 
   And the skill could not get shorter at all, since its update after a landing
   had been cut off on 29 November.
-why_left: >-
+
   Why R-808 had stayed for five weeks, by the same study. The brief of the rung
   that found it named its files and put "every other array body" outside, so
   the worker filed the row and wrote down the repair that it had tried. The
@@ -80,8 +80,7 @@ from:
   wrong: >-
     0b0bb97f-aef2.7,8,9 841ce0d6-5055.7,8 d516b249-fc13.4,7,10,11
     0a9121ab-5383.3 eace8608-5523.2
-  why: 0b0bb97f-aef2.10 841ce0d6-5055.8 386a188f-2440.5
-  why_left: 871a60a3-e41b.11,13
+  why: 0b0bb97f-aef2.10 841ce0d6-5055.8 386a188f-2440.5 871a60a3-e41b.11,13
   method: 11ff2585-0713.5,6
   worked: eace8608-5523.2,4 d516b249-fc13.7,12
   done: >-
@@ -97,4 +96,4 @@ docs:
   reviews/batch-37-review.md, reviews/batch-37b-review.md,
   compile-ladder/plan-38/probes/ladder.md"
 phases: 76, 73
-kind: work chosen by the wrong measure, small repairs that stay undone
+kind: climb batch, gap ledger, wrong measure for the goal

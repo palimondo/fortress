@@ -1,8 +1,7 @@
 episode: >-
   Held push of climb batch 27: the batch script kept eight finished rungs back
-  for two hours, although the fault that held them had been repaired and the
-  gate was green, since it read what the review inside the batch had found and
-  not what the repair had done
+  for two hours, since it read what the review had found and not that the
+  repair had mended it
 when: 2026-11-07
 matter: >-
   At the end of a climb batch a reviewer, started by the batch's script, reads
@@ -54,4 +53,4 @@ workers: >-
   after the batch
 docs: reviews/batch-27-review.md
 phases: 68
-kind: climb batch, waiting for the curator
+kind: climb batch, work held up without need

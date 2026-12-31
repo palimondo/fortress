@@ -1,8 +1,7 @@
 episode: >-
-  Workflow tool: it puts the curator's last chat message in front of every
-  agent's brief, as a request that wins over the task, unless the run is
-  launched from a turn that a worker's notice or a check-in started; two batch
-  reviews had reported this with the remedy before it reached climb batch 32
+  Workflow tool puts the curator's last chat message in front of every agent's
+  brief, as a request that wins over the task, unless the run is launched from
+  a turn that a notice or a check-in started
 when: 2026-11-07 to 2026-11-17
 matter: >-
   The coordinator launches a climb batch, some ten to thirty agents, by one
@@ -97,4 +96,4 @@ docs: >-
   reviews/batch-31b-review.md,
   coordinator/postmortem-2026-11-16-light-boot/ANALYSIS.md
 phases: 63, 71, 72
-kind: a fault of Claude Code, a finding of a review that nobody takes up
+kind: container and platform, workers and briefs, failure without a sign

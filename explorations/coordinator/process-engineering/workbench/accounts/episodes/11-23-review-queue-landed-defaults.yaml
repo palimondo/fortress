@@ -1,8 +1,7 @@
 episode: >-
-  Review queue, the list of questions that wait for the curator: 270 open items
-  18 days after a clean-up had left 65, since each default that a batch landed
-  was filed there for a later review; a triage left 92, and since then only
-  consequential questions go in
+  Review queue, the list of questions that wait for the curator, back at 270
+  items 18 days after a clean-up, since each landed default was filed there;
+  since then only consequential questions go in
 when: 2026-11-23 to 2026-11-24
 matter: >-
   The review queue is the list of what waits for the curator's word. In a plan
@@ -130,4 +129,4 @@ docs: >-
   coordinator/evidence/queue-triage-2026-11-23.md,
   reviews/process-dead-ends-2026-11-23.md
 phases: 75
-kind: a store that only fills, a clean-up that leaves the rule as it was
+kind: questions and decisions of the curator, store that only fills

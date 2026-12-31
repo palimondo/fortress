@@ -1,8 +1,7 @@
 episode: >-
-  Gap ledger rows that held several defects were split into one defect a row,
-  and 78K citations of rows took the form R-307 that a search finds: two
-  changes over the whole tree, done in one night by a script, a git diff that
-  workers judge, and a second reading, without the curator's review
+  Gap ledger rows that held several defects split into one defect a row, and
+  78K citations of rows brought to the form R-307 that a search finds, in one
+  night
 when: 2026-11-30 to 2026-12-04
 matter: >-
   The gap ledger has a numbered row for each thing that is broken. FACTS, the
@@ -20,14 +19,14 @@ why: >-
   let its workers keep, rewrite, close or merge a row, and not split one. Most
   rows on working things were from before FACTS, when there was no other place
   for them.
-order: >-
+method: >-
   The coordinator wanted to split a row only when a batch takes it. The curator
   set the order by what rests on what: first the ledger, then FACTS, then the
   first sentences of its entries, since an entry that points to a row with two
   defects cannot be summed up in one sentence. The curator had also asked why
   such work should wait for their review at all, if it can be checked. The
   coordinator found no reason.
-method: >-
+
   The citations. A script found 90K of them in the tree, in every form, and
   wrote each row out as R-N on a branch that stayed on the machine. It left the
   history files, the specification and all program text outside comments alone.
@@ -87,12 +86,10 @@ from:
     4a507dfd-e89e.5 f968c3f5-4976.2,3 da2fc9f3-6b51.4 b72b21e6-3dde.2
     cfcaecfd-7cb2.2,3
   why: 4a507dfd-e89e.8
-  order: >-
-    f968c3f5-4976.6,8 db1993b9-c261.29,30 da2fc9f3-6b51.5 bbb92ba4-1a72.1,2,3
-    6b263263-e459.1,2
   method: >-
-    e021c160-280f.2 7c28cf63-e88d.2 c1c8e2c3-103c.2,3,4 6b263263-e459.4,5,6
-    b8f191d0-d3f4.2
+    e021c160-280f.2 7c28cf63-e88d.2 c1c8e2c3-103c.2,3,4 6b263263-e459.1,2,4,5,6
+    b8f191d0-d3f4.2 f968c3f5-4976.6,8 db1993b9-c261.29,30 da2fc9f3-6b51.5
+    bbb92ba4-1a72.1,2,3
   done: b8f191d0-d3f4.3,5,17 1b43fb27-0490.1
   worked: 1b43fb27-0490.1,2,3,4,5 ab4a8238-fffd.1,3
   open: b8f191d0-d3f4.15 1b43fb27-0490.10
@@ -112,6 +109,4 @@ docs: >-
   coordinator/process-engineering/ledger-splits-coverage-2026-12-04.md,
   coordinator/process-engineering/positive-rows-2026-12-02.md
 phases: 79, 73
-kind: >-
-  one thing in one place, pointers that can be searched, a change over the
-  whole tree
+kind: gap ledger, new way of working

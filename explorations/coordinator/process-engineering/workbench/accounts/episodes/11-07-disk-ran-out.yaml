@@ -1,9 +1,7 @@
 episode: >-
-  Disk full during climb batch 27 (no space left on device): nobody had looked
-  at the free space before the launch, and the plan of the batch had reckoned
-  with 206 MB a rung, where a rung took up to 1.1 GB; two of ten rungs never
-  started and two landed with checks missing; the batch script now reads the
-  free space first
+  Disk full during climb batch 27 (no space left on device): the plan had
+  reckoned with 206 MB a rung where one took up to 1.1 GB; the batch script now
+  reads the free space first
 when: 2026-11-07
 matter: >-
   Each rung of a climb batch builds in a worktree of its own, and all of them
@@ -77,4 +75,4 @@ workers: >-
   the script
 docs: reviews/batch-27-review.md, coordinator/CLIMB-BATCH-27.md
 phases: 68
-kind: climb batch, the container's disk
+kind: container and platform, climb batch, work lost

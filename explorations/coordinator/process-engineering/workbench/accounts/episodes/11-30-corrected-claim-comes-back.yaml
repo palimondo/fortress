@@ -1,9 +1,7 @@
 episode: >-
-  Stale claim in FACTS and PLAN: "boxing explains 6 to 7 times, the rest has no
-  measured share" came back twice after the curator had corrected it (the cost
-  was STM), since each correction reached only the text at hand; by a rule of
-  the coordinator's skill a corrected premise is now searched for in every live
-  text, by its words and by its subject
+  Stale claim in FACTS and PLAN, "boxing explains 6 to 7 times, the rest has no
+  measured share", came back twice after the curator's correction (STM); a
+  corrected premise is now searched for in every live text
 when: 2026-11-30 to 2026-12-11
 matter: >-
   FACTS holds what is true of the tree, and PLAN what is to be done and in
@@ -139,4 +137,4 @@ docs: >-
   coordinator/tools/record-landing/evidence/contradicted-entries-2026-12-11.md,
   coordinator/tools/record-landing/evidence/record-sweep-2026-12-11.md
 phases: 73, 86
-kind: a correction that reaches one place, stale claim in the record
+kind: the record, Fortress itself, stale or false text

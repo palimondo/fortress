@@ -1,9 +1,7 @@
 episode: >-
-  Record consolidation started by briefs that the coordinator had written from
-  a summary of October's method and not from October's briefs: they let a fact
-  leave because the worker skill says it, and five groups of FACTS were
-  rewritten on main before the curator had judged the trial; undone the same
-  day, and October's method recovered from what had been launched
+  Record consolidation started by briefs written from a summary of October's
+  method and not from October's briefs, on main before the curator had judged
+  the trial; undone the same day
 when: 2026-11-24
 matter: >-
   FACTS was to be consolidated again, that is rewritten so that it is shorter
@@ -131,4 +129,6 @@ docs:
   coordinator/postmortem-2026-11-24-record-regrowth/evidence/adjustments/\
   record-batch/README.md"
 phases: 76
-kind: a method retold instead of reread, a step without a go
+kind: >-
+  the record, workers and briefs, on file and not used, done without the
+  curator's yes

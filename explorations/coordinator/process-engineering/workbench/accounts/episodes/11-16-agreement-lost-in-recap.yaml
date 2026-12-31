@@ -1,9 +1,7 @@
 episode: >-
-  Question put to the curator again ten days after it had been talked through:
-  whether the second names of the built-in number types go (`Int` beside
-  `ZZ32`); the coordinator's recap had weakened its own proposal, so the record
-  never held it; a scout found it only when it looked for assents and read each
-  answer with the message that it answers
+  Question put to the curator again ten days after it had been settled, whether
+  the second names of the number types go (`Int` beside `ZZ32`): the
+  coordinator's recap had weakened its own proposal
 when: 2026-11-16
 matter: >-
   The interpreter's library gives five built-in number types two names each: a
@@ -131,5 +129,5 @@ docs: >-
   coordinator/postmortem-2026-11-16-light-boot/ANALYSIS.md
 phases: 72
 kind: >-
-  a decision that the record lost, a search that looks only at one side of the
-  talk
+  questions and decisions of the curator, the record, the curator's word lost
+  or bent, on file and not used

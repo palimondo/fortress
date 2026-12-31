@@ -1,8 +1,7 @@
 episode: >-
-  Coordinator's skill full of text that changes nothing: rules written as lists
-  of cases and not as principles, one rule in five places, and each correction
-  of the curator's turned into a new rule; cut on 24 November, sentence by
-  sentence, by asking what the coordinator would do otherwise without it
+  Coordinator's skill full of text that changes nothing, rules as lists of
+  cases and one rule in five places; cut on 24 November by asking of each
+  sentence what would be done otherwise without it
 when: 2026-11-24
 matter: >-
   By the curator's rule the coordinator's skill holds only what changes the
@@ -82,5 +81,4 @@ commits: >-
   b9f1cb04dc the bullet, e24fb504ba the sentence on branches
 workers: a6d7aea7c6c11dd6b the cold read of the cut
 phases: 77
-kind: >-
-  text that changes nothing, a rule for each case, one thing in several places
+kind: skills and rules of work, rule from one case, one thing in several places

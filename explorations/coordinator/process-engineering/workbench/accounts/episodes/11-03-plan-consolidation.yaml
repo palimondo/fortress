@@ -1,8 +1,7 @@
 episode: >-
-  PLAN consolidation of 3 November, the third: every line got a verdict first,
-  a script then moved the closed ones word for word to PLAN-history, and two
-  writers rewrote only the 77 lines that need judgement; PLAN fell from 251K to
-  186K characters in one evening, for half as many tokens again as estimated
+  PLAN consolidation of 3 November, the third: a verdict for every line, a
+  script that moves closed lines word for word to PLAN-history, and two writers
+  for the 77 that need judgement; 251K to 186K characters
 when: 2026-11-03
 matter: >-
   PLAN is to hold what is still open. It had been consolidated on 15 October,
@@ -88,4 +87,4 @@ docs: >-
   coordinator/process-engineering/plan-consolidation-2026-11-03/inventory.md,
   coordinator/tools/plan-consolidate/README.md
 phases: 65, 66
-kind: record that has to shrink, a script for what needs no judgement
+kind: the record, store that only fills

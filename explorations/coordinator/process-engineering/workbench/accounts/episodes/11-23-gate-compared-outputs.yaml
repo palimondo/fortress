@@ -1,9 +1,7 @@
 episode: >-
-  The gate compared test output with an earlier run: its step 7, the "ladder
-  regression", held what 85 programs print against a baseline of 19 September,
-  for eight weeks after the curator's rule that a test's own asserts are the
-  check (P-103); now a growing list of the interpreter's test programs runs
-  compiled there, each judged by its asserts
+  The gate compared test output with an earlier run (step 7, the "ladder
+  regression") for eight weeks after the curator's rule that a test's own
+  asserts are the check (P-103); now it runs a growing list by their asserts
 when: 2026-11-23 to 2026-11-24
 matter: >-
   The gate is the set of checks that a merged batch has to pass. On a page of
@@ -133,4 +131,5 @@ docs: >-
   compile-ladder/suite-compiled-2026-11-24/REPORT.md,
   coordinator/tools/suite-compiled/README.md, reviews/batch-36-review.md
 phases: 75
-kind: a check that nobody questioned, a rule that did not reach the skill
+kind: >-
+  tests and gate, practice that nobody decided, the curator's word lost or bent

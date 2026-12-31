@@ -1,9 +1,7 @@
 episode: >-
   Branch deletion on GitHub, which a session in the cloud container is refused:
-  the coordinator asked the curator for one again although this was known,
-  since the fact stood only in its notes; written into two skills it was false
-  for a session on the curator's machine, and it now stands once, in the skill
-  `cloud-container`
+  asked of the curator again although known; the fact now stands once, in the
+  skill `cloud-container`
 when: 2026-11-03 to 2026-11-07
 matter: >-
   From the project's cloud container a session cannot delete a branch on
@@ -45,4 +43,4 @@ commits: >-
   68efa8f06b the order in the coordinator's skill, 1090f1ecf7 85ca6c2721 the
   fact in the container's skill and the pointers
 phases: 65, 68
-kind: rules for the skills, where a fact stands
+kind: skills and rules of work, container and platform, on file and not used

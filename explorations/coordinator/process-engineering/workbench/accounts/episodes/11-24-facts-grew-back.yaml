@@ -1,8 +1,7 @@
 episode: >-
   FACTS grew back from 90K to 427K characters in the six weeks after October's
-  record consolidation: the record-landing workflow, which the curator had
-  ordered to consolidate FACTS after each climb batch, had been briefed without
-  that purpose, and no stage of it asked an entry to become shorter
+  record consolidation, since the record-landing workflow had been briefed
+  without the purpose to consolidate
 when: 2026-11-24 to 2026-11-30
 matter: >-
   FACTS holds what is established about the tree, and the coordinator plans and
@@ -133,6 +132,4 @@ docs:
   WORKFLOW-DIFF.md,
   coordinator/postmortem-2026-11-24-record-regrowth/evidence/stale-claims.md"
 phases: 76
-kind: >-
-  record that grows back, a purpose lost in a brief, a measure that nothing
-  enforces
+kind: the record, store that only fills, the curator's word lost or bent

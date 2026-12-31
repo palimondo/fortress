@@ -1,9 +1,7 @@
 episode: >-
   Prompt cache of an agent, lost by a wait of 270 seconds although it lives for
-  five minutes: its clock starts with the request, so the model's thinking
-  before the wait counts too; the longest single wait that a worker may make,
-  by the shell function `wait_for`, went from 270 to 240 seconds, and an
-  hour-long cache was not worth its price
+  five minutes, since its clock starts with the request; the limit of
+  `wait_for` went to 240 seconds
 when: 2026-11-03 to 2026-11-05
 matter: >-
   An agent's prompt cache lives for five minutes. If the next request comes
@@ -87,4 +85,4 @@ workers: >-
   the hour-long cache
 docs: reviews/batch-25-review.md
 phases: 65, 68
-kind: tokens of agents, waiting
+kind: workers and briefs, container and platform, waste of tokens or time

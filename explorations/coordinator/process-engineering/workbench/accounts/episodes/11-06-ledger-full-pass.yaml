@@ -1,9 +1,7 @@
 episode: >-
   Gap ledger, full pass over all 498 open rows in two hours, since many were
-  stale or wrong: a script gathered the evidence for each row, Opus agents
-  judged in chunks of twelve, several workflow runs went side by side, and a
-  guarded script landed them; by two samples the share of sound rows rose from
-  47 to 85 percent
+  stale or wrong: evidence by a script, Opus judges in chunks of twelve; sound
+  rows rose from 47 to 85 percent
 when: 2026-11-06 to 2026-11-07
 matter: >-
   The gap ledger lists what Fortress does not yet do as it should, 903 rows,
@@ -144,4 +142,4 @@ docs: >-
   coordinator/ledger-pass/audit-2026-11-06.md,
   coordinator/ledger-health-2026-10-22/REPORT.md
 phases: 68
-kind: state of the record, work in parallel runs
+kind: gap ledger, stale or false text

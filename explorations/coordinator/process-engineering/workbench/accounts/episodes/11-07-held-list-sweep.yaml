@@ -1,8 +1,7 @@
 episode: >-
-  Held list, a rule of the curator's left lying on it while the coordinator's
-  skill was being changed for something else: nothing made the coordinator look
-  there, and "at the next opportunity" named no moment; now it reads the list
-  before each new task for the skill writer and adds every point that waits
+  Held list, a rule of the curator's left lying on it while the skill was being
+  changed for something else; now the coordinator reads the list before each
+  new task for the skill writer
 when: 2026-11-07
 matter: >-
   The held list takes what the curator says in chat and what still has to go
@@ -45,4 +44,6 @@ commits: >-
   eef4072a99 the rule on the held list, 9cb72aca5b the rule in the skill,
   c612214922 the step before each task
 phases: 68
-kind: rules for the skills, the coordinator's notes
+kind: >-
+  skills and rules of work, talk with the curator, the curator's word lost or
+  bent

@@ -1,8 +1,7 @@
 episode: >-
   Transcript backup, failed for 18 hours in November without a message: its
-  folder was lost in a restart of the machine, the hook that calls it ignores a
-  failure, and a full boot did not notice; since then each boot compares the
-  time of the last snapshot with the machine's last start
+  folder was lost in a restart, and the hook ignores a failure; since then each
+  boot compares the last snapshot with the machine's last start
 when: 2026-11-03 to 2026-11-05
 matter: >-
   The transcripts of all sessions are copied to a branch on GitHub by a hook
@@ -55,4 +54,4 @@ commits: >-
   the boot note after the second restart of 5 November
 workers: a3a095d461018cec9 found it and re-armed it
 phases: 65, 67
-kind: a failure without a message, what a boot checks, the container
+kind: container and platform, failure without a sign

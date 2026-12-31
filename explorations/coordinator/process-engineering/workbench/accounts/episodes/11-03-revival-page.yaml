@@ -1,9 +1,7 @@
 episode: >-
   Revival page, "Fortress Revival So Far", the project's public account of
-  itself, rebuilt: it had drifted into a log for insiders; what made a story of
-  it was a fresh reader who got nothing but the text, goals taken from what
-  that reader missed, and two more such readers for the drafts; a script now
-  writes only its block of current facts
+  itself, had drifted into a log for insiders; rebuilt as a story by the goals
+  that a fresh reader of the text had missed
 when: 2026-11-03 to 2026-11-07
 matter: >-
   The page began on 8 October so that the curator could follow what had
@@ -138,4 +136,4 @@ docs:
   revival-page-blind-review-2026-11-04.md,
   coordinator/tools/revival-page/README.md"
 phases: 65, 67, 68
-kind: text for outside readers, a page kept current by a script
+kind: public texts, text that its reader cannot use

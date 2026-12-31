@@ -1,8 +1,7 @@
 episode: >-
   Boot, light but with POSITIONS whole, the default since 16 November: after a
-  light boot that read none of the record the coordinator put settled matters
-  to the curator as open for two hours, and a full boot took 430K tokens; the
-  facts that POSITIONS cites came into the boot the next day
+  light boot without the record settled matters were put to the curator as
+  open, and a full boot took 430K tokens
 when: 2026-11-16 to 2026-11-17
 matter: >-
   After each compaction of its context the coordinator reads its skills and the
@@ -116,6 +115,4 @@ docs: >-
   coordinator/postmortem-2026-11-16-light-boot/ANALYSIS.md,
   coordinator/tools/positions-facts.sh
 phases: 72
-kind: >-
-  the size of the boot, a settled matter put as open, a rule to look things up
-  that is not followed
+kind: boot and context, on file and not used

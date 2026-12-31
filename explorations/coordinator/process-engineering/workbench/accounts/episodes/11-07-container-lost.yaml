@@ -1,9 +1,7 @@
 episode: >-
   Container lost in the evening of 7 November, and with it six hours of a
-  planner's work: it had left its commit for the end, and the transcript backup
-  saves only when a turn of the coordinator's ends; the next planner committed
-  each finished piece, the coordinator's pushes carried the commits, and
-  check-ins gave the backup its turns
+  planner's work that had not been committed; the transcript backup saves only
+  when a turn of the coordinator's ends
 when: 2026-11-07 to 2026-11-08
 matter: >-
   The cloud platform can take a container away with everything on its disk.
@@ -61,4 +59,4 @@ commits: >-
   commit whose push carried them
 workers: a0c30bfdb2bd407e5 the first planner, a6b6b03e83a937748 the second
 phases: 63, 68
-kind: loss of work, transcript backup
+kind: container and platform, work lost

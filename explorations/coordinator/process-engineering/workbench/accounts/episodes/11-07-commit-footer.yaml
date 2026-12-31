@@ -1,8 +1,7 @@
 episode: >-
-  Commit footer (the co-author line) with a model's name in it: reported to the
-  curator as a slip twice in one day, although such a footer does no harm and
-  had been waved off a week before; the worker skill now says that nobody
-  checks for it, reports it or rewords a commit for it
+  Commit footer (the co-author line) with a model's name in it, reported to the
+  curator as a slip twice in one day although it does no harm; the worker skill
+  now says that nobody checks for it
 when: 2026-11-01 to 2026-11-07
 matter: >-
   Every commit ends with a line that names Claude as a co-author. The program
@@ -44,4 +43,4 @@ commits: >-
   da13260edc the rule, b1cdb209d9 after the cold read, 3ef9a5fc94 the batch's
   script without the check
 phases: 62, 68
-kind: rules for the skills, noise for the curator
+kind: skills and rules of work, talk with the curator, waste of tokens or time

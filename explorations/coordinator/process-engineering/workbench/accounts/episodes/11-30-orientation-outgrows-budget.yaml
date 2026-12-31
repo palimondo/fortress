@@ -1,9 +1,7 @@
 episode: >-
   Orientation of the worker skill, `revival-changes.md`, grown from 15.8K to
-  34.5K characters against a budget of 8K to 12K, since a workaround passed its
-  test for admission and nothing ever took a text out; what gets in and what
-  goes out was then settled by cause and not by a limit, and a consolidation
-  brought it to 17.6K
+  34.5K characters against a budget of 8K to 12K, since workarounds passed the
+  test for admission; consolidated to 17.6K
 when: 2026-11-30 to 2026-12-07
 matter: >-
   The orientation tells where revived Fortress differs from what a model
@@ -136,5 +134,4 @@ docs: >-
   coordinator/tools/orientation/admission.md
 phases: 80, 79
 kind: >-
-  a text that grows back, a limit that nothing enforces, a test for admission
-  that lets the wrong thing in
+  skills and rules of work, store that only fills, check that misses the fault
