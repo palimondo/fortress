@@ -20,7 +20,7 @@ import com.sun.fortress.repository.ProjectProperties;
 import com.sun.fortress.runtimeSystem.Naming;
 import com.sun.fortress.useful.TestCaseWrapper;
 
-/** A dotted call of a generic method that the receiver inherits and declares again names one finder on every compile: the finder of the declaration first by place, whatever the identity hashes. */
+/** A dotted call of a generic method that the receiver inherits and declares again names one finder on every compile: that of the receiver's own declaration, which has replaced the inherited one, whatever the identity hashes. */
 public class GenericFinderOrderJUTest extends TestCaseWrapper {
 
     private static final String COMPONENT = "GenericFinderOrder";
@@ -92,7 +92,7 @@ public class GenericFinderOrderJUTest extends TestCaseWrapper {
         return called;
     }
 
-    public void testEachCallNamesTheFinderOfTheTraitsDeclaration() throws Throwable {
+    public void testEachCallNamesTheFinderOfTheReceiversDeclaration() throws Throwable {
         TreeMap<String, TreeSet<String>> seen = findersCalled();
         assertEquals("the five generic methods called", "[g1, g2, g3, g4, g5]", seen.keySet().toString());
         List<String> names = new ArrayList<String>();
@@ -100,6 +100,6 @@ public class GenericFinderOrderJUTest extends TestCaseWrapper {
         String first = names.get(0);
         for (int k = 1; k < names.size(); k++)
             assertEquals("g" + (k + 1) + " calls the finder that g1 calls, by the same declaration", first, names.get(k));
-        assertTrue("each call names the trait's declaration, which takes E: " + first, !first.contains("FZZ32"));
+        assertTrue("each call names the object's declaration, which takes ZZ32: " + first, first.contains("FZZ32"));
     }
 }

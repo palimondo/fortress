@@ -12,6 +12,7 @@ import java.util.jar.JarFile;
 
 import com.sun.fortress.nodes_util.NodeFactory;
 import com.sun.fortress.repository.ProjectProperties;
+import com.sun.fortress.useful.Debug;
 import com.sun.fortress.useful.TestCaseWrapper;
 
 /** A compile gives what it gives in a JVM of its own, whatever the JVM compiled before it: the same exit code, messages and class files. */
@@ -59,6 +60,16 @@ public class NeighbourCompilesJUTest extends TestCaseWrapper {
 
     private static String compile(File src) throws Throwable {
         return command("compile", src.getPath());
+    }
+
+    /** The same with the checker's notes, which it prints where it is debugged. */
+    private static String compileWithNotes(File src) throws Throwable {
+        Debug.matchOption("checker", 1);
+        try {
+            return compile(src);
+        } finally {
+            Debug.matchOption("checker", 0);
+        }
     }
 
     private static File jar(String component) {
@@ -142,8 +153,8 @@ public class NeighbourCompilesJUTest extends TestCaseWrapper {
 
     public void testTheNotesOfARefusedObject() throws Throwable {
         String source = program("NAME", "trait Named\n  named(): String\nend\nobject NbNameless extends Named end\n" + RUN);
-        compile(write("NbNotedFirst.fss", source.replace("NAME", "NbNotedFirst")));
-        String said = compile(write("NbNoted.fss", source.replace("NAME", "NbNoted")));
+        compileWithNotes(write("NbNotedFirst.fss", source.replace("NAME", "NbNotedFirst")));
+        String said = compileWithNotes(write("NbNoted.fss", source.replace("NAME", "NbNoted")));
         assertTrue("the refusal: " + said, said.contains("has no concrete implementation in the object NbNameless"));
         assertTrue("the notes before it: " + said, said.contains("This domain: ()"));
     }
@@ -155,10 +166,11 @@ public class NeighbourCompilesJUTest extends TestCaseWrapper {
             "trait Joins\n  g(self, x: Side, y: Side): ZZ32\nend\n" +
             "object Joiner extends Joins\n  g[\\T extends Side\\](self, x: Ping, y: T): ZZ32 = 1\n  g(self, x: Pong, y: Ping): ZZ32 = 2\n" +
             "  h(self, x: Ping): ZZ32 = 3\nend\n" + RUN));
-        compile(src);
-        String said = compile(src);
+        compileWithNotes(src);
+        String said = compileWithNotes(src);
         assertTrue("the refusal: " + said, said.contains("has no concrete implementation in the object Joiner"));
-        for (int k = 0; k < 6; k++) assertEquals("the same compile again", said, compile(src));
+        assertTrue("the notes before it: " + said, said.contains("This domain: "));
+        for (int k = 0; k < 6; k++) assertEquals("the same compile again", said, compileWithNotes(src));
     }
 
     /** The code generator refuses two declarations of one operator at the same parameter types, and names both. */
