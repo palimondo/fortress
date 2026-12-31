@@ -61,3 +61,6 @@
 {"id": "4dba8e4d-0821", "file": "explorations/coordinator/process-engineering/skill-reload-2026-12-31/issue-83306-comment.md", "version": "240455a3504b", "how": "read", "part": "1-12"}
 {"id": "4dba8e4d-0821", "file": "explorations/coordinator/process-engineering/skill-reload-2026-12-31/issue-83306-comment.md", "version": "240455a3504b", "how": "read", "part": "part"}
 {"id": "d9324f01-7fbd", "file": "explorations/coordinator/process-engineering/skill-reload-2026-12-31/issue-83306-comment.md", "version": "8ab5dd35f329", "how": "read", "part": "1-1"}
+{"id": "71484e01-3b51", "file": "explorations/coordinator/tools/skills-put-back.py", "version": "cd1ba13034da", "how": "read", "part": "1-40"}
+{"id": "71484e01-3b51", "file": "/tmp/claude-0/s/942566632896/scratchpad/spb.txt", "how": "read", "part": "last 30"}
+{"id": "71484e01-3b51", "file": "explorations/coordinator/process-engineering/skill-reload-2026-12-31/REPORT.md", "version": "706072349cb3", "how": "searched", "part": "17-17 25-25, filtered", "words": "token"}
