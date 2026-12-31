@@ -1,0 +1,10 @@
+component TakesWhereVariable
+export Executable
+
+object Y[\nat n\] end
+valueOf(x: Y[\n\]): String where [\nat n\] { n >= 1 } = "at least one"
+
+run(): () = do
+  println("valueOf  " valueOf(Y[\1\]))
+end
+end

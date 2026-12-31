@@ -1,0 +1,9 @@
+component OldLibraryAnswers
+export Executable
+
+run(): () = do
+  x: NN64 = 3
+  println("3^2          " (x^2))
+  println("4 IN (2:6)   " (4 IN (2:6)))
+end
+end

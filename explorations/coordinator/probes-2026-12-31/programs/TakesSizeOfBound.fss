@@ -1,0 +1,13 @@
+component TakesSizeOfBound
+export Executable
+
+trait X[\nat n\] end
+object O extends { X[\1\] } end
+object Tag[\U\](u: U) end
+
+sizeOf[\nat n, U extends X[\n\]\](x: Tag[\U\]): ZZ32 = n
+
+run(): () = do
+  println("sizeOf  " sizeOf(Tag[\O\](O)))
+end
+end
