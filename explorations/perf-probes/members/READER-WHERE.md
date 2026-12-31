@@ -66,7 +66,7 @@ The tests `XXXAsIfConditionalMemberCompiled`, `XXXAsIfConditionalOperatorCompile
 
 `programs/reader-where/together-2/class-plan-condition.patch` compares the two where both are there. It is 13 lines in `ClassPlan` and 3 in `Members`, over `8525138d31`.
 
-**Tried** on a copy of `8525138d31`: both libraries compile, `NewlyWrong2`, `NewlyWrong4` and `NewlyWrong6` print what they should, and the 153 runs of its nearest compiled tests (clauses, conditions, conditional extension, `override`, `asif`) are as before. **Then my branch up to `28621ab9fd` merged into that copy, with the patch:** both libraries compile, and of 165 runs one is red, `XXXWhereBoundMemberOrderCompiled`, which the patch mends. With the patch it is a plain test of a link and a run, and `WhereBoundMemberOrderCompiledLink` goes.
+**Tried** on a copy of `8525138d31`: both libraries compile, `NewlyWrong2`, `NewlyWrong4` and `NewlyWrong6` print what they should, and the 153 runs of its nearest compiled tests (clauses, conditions, conditional extension, `override`, `asif`) are as before. **Then my branch up to `28621ab9fd` merged into that copy, with the patch:** both libraries compile, and of 165 runs one is red, `XXXWhereBoundMemberOrderCompiled`, which the patch mends. With my last code, `d2f64ac30f`, added, the 61 runs on `asif` and clauses give the same single one. With the patch it is a plain test of a link and a run, and `WhereBoundMemberOrderCompiledLink` goes.
 
 **The merge meets in three places,** all small:
 
