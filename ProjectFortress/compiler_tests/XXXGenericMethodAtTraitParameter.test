@@ -1,0 +1,4 @@
+tests=XXXGenericMethodAtTraitParameter
+run
+run_out_contains=REACHED
+run_err_contains=ClassFormatError: Duplicate field name
