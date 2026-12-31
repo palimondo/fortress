@@ -1,0 +1,38 @@
+episode: FACTS grew back to 427K characters, and no step had the task of cutting it
+when: 2026-11-24 to 2026-12-26
+matter: >-
+  FACTS, the file of what is established about the tree, was cut from 258K to 90K characters on 13 October. Six weeks later it
+  held 427K, and a full boot took 590K tokens. Four times since 20 October the curator had ordered a workflow that consolidates
+  it after each landing.
+wrong: >-
+  By the post-mortem, 58 percent of the growth came with the climb batches, whose workers drafted entries of 1.2K characters, 25
+  percent from the rewrite for clarity of 22 October, 15 percent from the coordinator. In a sample of 40 entries 38 held claims
+  on different questions.
+why: >-
+  The skill named 600 characters as the measure, but the checks only printed lists. The workers were told to leave the wording
+  to a later step. That step, the landing workflow, did not cut: the coordinator's brief had left the consolidation out, and its
+  checker took a cut for a loss. Each rung was asked for the entry that it "earns", and nothing sorted entries by subject.
+done: >-
+  A trial on 49 entries made them 10 to 27 percent shorter. A run over all would have bought back two weeks of growth for 11M to
+  18M tokens. The curator paused it on 29 November. On 4 December FACTS was sorted instead, one subject to an entry, for about
+  68M tokens in all. A text under which readers lost a decision was held back. The landing workflow can now merge and split
+  entries, and takes out sentences that change no decision.
+worked: >-
+  The sorted text served its readers, 34 points of 36 against 35. The growth went on faster, from 434K on 5 December to 992K on
+  31 December. By a study of 23 December 53 percent came with changes of the code, 41 percent from probes and reviews filed
+  between landings, 6 percent from the landing workflow, which adds more than it removes.
+open: >-
+  Since 25 December workers hand in what they found, the record's writer judges what is needed, and a batch's own facts pass
+  through the clarity workflow before the record landing. It ran so once: of 26 new facts 14 would have misled a reader, and the
+  mended ones are a fifth longer. No batch has run since, so nothing shows that the growth slows.
+from:
+  matter: d2e2de92-d81a.1 3fffa212-25c9.1 0bed6a8d-4185.1
+  wrong: 20669c34-1651.3 dd4efa73-b675.4
+  why: 20669c34-1651.2 3f9b2a73-f8b6.3 0bed6a8d-4185.2 dd4efa73-b675.5
+  done: 6f98953b-8257.4 871a60a3-e41b.5 959a8b67-811a.3 cf68d271-1bd3.1 cc3bdb25-3890.1 a434c1ab-e084.1
+  worked: 32274a5c-807f.2
+  open: 97044892-6ca5.5 93341bbe-4f38.3,4,6
+commits: daf4ebafe8 merge and split, a30f08e8e7 landing workflow, 2c91720c6b and a74b8bbc1f the change of 25 December
+docs: coordinator/postmortem-2026-11-24-record-regrowth/REPORT.md, coordinator/overnight-2026-12-04/REPORT.md, coordinator/process-engineering/record-consolidations-2026-12-23/REPORT.md
+phases: 76, 79, 81, 106
+kind: a store that grows back, a measure that nothing enforces
