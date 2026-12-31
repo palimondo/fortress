@@ -95,3 +95,7 @@
 {"id": "492b0112-8312", "file": "episode.py", "how": "read", "part": "67-96, filtered"}
 {"id": "3f324b19-0b39", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 2"}
 {"id": "61768ffe-cada", "file": "explorations/coordinator/BOOT.md", "version": "e2e34eff31b5", "how": "searched", "part": "27-27, filtered", "words": "his order in the same message"}
+{"id": "c2b8f4a6-c44c", "file": "/tmp/claude-0/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d/tasks/bq0gif8wo.output", "how": "read"}
+{"id": "f79e1349-11a9", "file": "12-14-ten-process-rule.yaml", "how": "read", "part": "part"}
+{"id": "f79e1349-11a9", "file": "09-29-decisions-audit.yaml", "how": "read", "part": "part"}
+{"id": "f79e1349-11a9", "file": "12-22-workers-results-filed-by-coordinator.yaml", "how": "read", "part": "part"}
