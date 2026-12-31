@@ -1,0 +1,30 @@
+(* The overloading rules read a variable of a where clause as the static variable that it is, whatever name each declaration gives it, so each of these pairs is refused: an override, dotted or functional, and a more specific function whose return type is no subtype of the other's; two declarations of the same parameter type; and two whose static parameters, the variable last, stand in different orders (trait-parameters.tex, section "Where Clauses"; advanced/overloading.tex, section "Declarations with Static Parameters"). *)
+component XXXWhereVariableOverloadRules
+export Executable
+
+trait X[\nat n\] end
+object O extends {X[\1\]} end
+object Tag[\nat n\](v: ZZ32) end
+
+function(x: Tag[\n\], y: Object): String where [\nat n\] = "wide"
+function(x: Tag[\k\], y: O): ZZ32 where [\nat k\] = 3
+
+twice(x: Tag[\n\]): String where [\nat n\] = "one"
+twice(x: Tag[\k\]): String where [\nat k\] = "two"
+
+trait Up
+  dotted(x: Tag[\n\]): String where [\nat n\] = "up"
+  bounded[\U\](u: U): String where [\nat n\]{U extends {X[\n\]}} = "up"
+  functional(self, x: Tag[\n\]): String where [\nat n\] = "up"
+  ordered[\T\](x: Tag[\n\], t: T): String where [\nat n\]
+end
+object Down extends Up
+  dotted(x: Tag[\k\]): ZZ32 where [\nat k\] = 3
+  bounded[\V\](u: V): ZZ32 where [\nat k\]{V extends {X[\k\]}} = 3
+  functional(self, x: Tag[\k\]): ZZ32 where [\nat k\] = 3
+  ordered[\nat k, T\](x: Tag[\k\], t: T): String = "down"
+end
+
+run(): () = println("accepted")
+
+end

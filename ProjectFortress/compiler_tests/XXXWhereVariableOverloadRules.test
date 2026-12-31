@@ -1,0 +1,3 @@
+tests=XXXWhereVariableOverloadRules
+compile
+compile_err_matches=(?s)(?=.*For function,\\s)(?=.*multiple declarations of twice\\s)(?=.*For dotted,\\s)(?=.*For bounded,\\s)(?=.*For functional,\\s)(?=.*For ordered,\\s+the static parameters of).*
