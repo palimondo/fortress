@@ -4,7 +4,7 @@ import yaml
 ROOT = '/home/user/fortress'; STORE = '/home/user/fortress-transcripts-blinded/workbench/'
 FIELDS = ['episode', 'when', 'matter', 'wrong', 'why', 'done', 'worked', 'open', 'from', 'commits', 'docs', 'phases', 'kind']
 NEED = ['episode', 'when', 'matter', 'from', 'phases', 'kind']
-ID = re.compile(r'^[0-9a-f]{8}-[0-9a-f]{4}(\.\d+)?$')
+ID = re.compile(r'^[0-9a-f]{8}-[0-9a-f]{4}(\.\d+(,\d+)*)?$')
 def points(prefixes):                      # the points that the annotations have for these messages, and the messages that the conversation has
     if not prefixes: return {}, set()
     pat = '|'.join(sorted(prefixes)); found, seen = {}, set()
@@ -30,7 +30,7 @@ def check(f):
     for m, l in ids.items():
         if m not in seen: bad.append('no such message: ' + m); continue
         for i in l:
-            if '.' in i and m in found and i.split('.')[1] not in found[m]: bad.append('the message has no such point: ' + i)
+            if '.' in i and m in found and set(i.split('.')[1].split(',')) - found[m]: bad.append('the message has no such point: ' + i)
             if '.' not in i and m in found: bad.append('name the point, its message has %s: %s' % (', '.join(sorted(found[m], key=int)), i))
             if '.' in i and m not in found: bad.append('no annotation of this message yet, so no point either: ' + i)
     text = ' '.join(str(d.get(k) or '') for k in d if k not in ('from', 'commits', 'docs', 'phases'))
