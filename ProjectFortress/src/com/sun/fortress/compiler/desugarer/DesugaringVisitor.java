@@ -50,7 +50,7 @@ import com.sun.fortress.scala_src.typechecker.STypeCheckerFactory;
 /* For each object expression,
  * 1) extends the scope of an existing DesugaringVisitor
  *    with fields declared in the object;
- * 2) mangles field names;
+ * 2) mangles field names, and each parameter that names a field around the expression;
  * 3) makes getter/setter declarations for the removed abstract fields;
  * 4) adds the generated getter/setter declarations to the trait.
  */
@@ -119,10 +119,12 @@ public class DesugaringVisitor extends NodeUpdateVisitor {
         return NodeFactory.makeId(fieldName, "$" + fieldName.getText());
     }
 
-    private static Option<List<Param>> mangleParams(Option<List<Param>> params) {
+    /* The parameters with mangled names; of an object expression's, which the names around it
+       are, those that name a field. */
+    private static Option<List<Param>> mangleParams(Option<List<Param>> params, final Option<List<Id>> fields) {
         return new NodeUpdateVisitor() {
             public Node forParam(Param that) {
-                if ( ! NodeUtil.isVarargsParam(that) )
+                if ( ! NodeUtil.isVarargsParam(that) && (fields.isNone() || fields.unwrap().contains(that.getName())) )
                     return NodeFactory.makeParam(that, mangleName(that.getName()));
                 else
                     return that;
@@ -499,9 +501,10 @@ public class DesugaringVisitor extends NodeUpdateVisitor {
         for (int i = decls_result.size() - 1; i >= 0; i--) {
             gettersAndDecls.addFirst(decls_result.get(i));
         }
-        TraitTypeHeader header = NodeFactory.makeTraitTypeHeader(NodeFactory.makeId(span,"_"),
-                                                                 NodeUtil.getExtendsClause(that),
-                                                                 gettersAndDecls);
+        TraitTypeHeader header = NodeFactory.makeTraitTypeHeader(that.getHeader(), gettersAndDecls,
+                                                                 newVisitor.recurOnOptionOfContract(that.getHeader().getContract()),
+                                                                 mangleParams(that.getHeader().getParams(),
+                                                                              Option.some(fieldsInScope)));
         return forObjectExprOnly(that, that.getInfo(), header, that.getSelfType());
     }
 
@@ -509,7 +512,8 @@ public class DesugaringVisitor extends NodeUpdateVisitor {
     public Node forObjectDecl(ObjectDecl that) {
         DesugaringVisitor newVisitor = extend(NodeUtil.getParams(that), NodeUtil.getDecls(that));
 
-        Option<List<Param>> params_result = mangleParams(newVisitor.recurOnOptionOfListOfParam(NodeUtil.getParams(that)));
+        Option<List<Param>> params_result = mangleParams(newVisitor.recurOnOptionOfListOfParam(NodeUtil.getParams(that)),
+                                                          Option.<List<Id>>none());
         Option<Contract> contract_result = newVisitor.recurOnOptionOfContract(NodeUtil.getContract(that));
         List<Decl> decls_result = mangleDecls(newVisitor.recurOnListOfDecl(NodeUtil.getDecls(that)));
 

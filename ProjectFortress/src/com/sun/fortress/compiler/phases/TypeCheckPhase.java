@@ -11,15 +11,21 @@
 
 package com.sun.fortress.compiler.phases;
 
+import com.sun.fortress.Shell;
 import com.sun.fortress.compiler.AnalyzeResult;
 import com.sun.fortress.compiler.GlobalEnvironment;
 import com.sun.fortress.compiler.StaticChecker;
 import com.sun.fortress.exceptions.StaticError;
+import com.sun.fortress.nodes.Component;
 import com.sun.fortress.scala_src.typechecker.IndexBuilder;
+import com.sun.fortress.scala_src.typechecker.ObjectExpressions;
 import com.sun.fortress.useful.Debug;
 import edu.rice.cs.plt.collect.CollectUtil;
 import edu.rice.cs.plt.iter.IterUtil;
 import edu.rice.cs.plt.tuple.Option;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class TypeCheckPhase extends Phase {
 
@@ -35,8 +41,10 @@ public class TypeCheckPhase extends Phase {
 
         IndexBuilder.ApiResult apiIndex = IndexBuilder.buildApis(previous.apiIterator(), this.env, lastModified);
 
-        IndexBuilder.ComponentResult componentIndex = IndexBuilder.buildComponents(previous.componentIterator(),
-                                                                                   lastModified);
+        List<Component> components = new ArrayList<Component>();
+        for (Component c : previous.componentIterator())
+            components.add(Shell.getTypeChecking() ? ObjectExpressions.named(c) : c);
+        IndexBuilder.ComponentResult componentIndex = IndexBuilder.buildComponents(components, lastModified);
 
         GlobalEnvironment apiEnv = new GlobalEnvironment.FromMap(CollectUtil.union(env.apis(), apiIndex.apis()));
 

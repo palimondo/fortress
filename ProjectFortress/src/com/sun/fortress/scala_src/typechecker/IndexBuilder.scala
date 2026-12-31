@@ -198,6 +198,13 @@ object IndexBuilder {
       }
     }
 
+    // An object expression that has its header is an object of the component too.
+    ast match {
+      case c: Component => for (d <- ObjectExpressions.declaredIn(c))
+        buildObject(d, apiName, typeConses, functions, parametricOperators, variables, errors)
+      case _ =>
+    }
+
     // Add lifted coercions that were found.
     addLiftedCoercions(typeConses, liftedCoercions)
     if (isApi)
@@ -207,28 +214,6 @@ object IndexBuilder {
       new ComponentIndex(ast.asInstanceOf[Component], variables, initializers,
                          functions, parametricOperators,
                          typeConses, dimensions, units, modifiedDate)
-  }
-
-  /**
-   * One doesn't generally store ObjectIndices for Object expressions because they cannot
-   * really be referred to on their own as types. However, there are some circumstances where
-   * having an index for one can be helpful.
-   */
-  def buildObjectExprIndex(obj: ObjectExpr): ObjectTraitIndex = {
-    val span = NU.getSpan(obj)
-    val fake_object_name = NF.makeId(span, "<object expression>")
-    // Make fake object
-    val decl = NF.makeObjectDecl(span, fake_object_name,
-                                 NU.getExtendsClause(obj),
-                                 NU.getDecls(obj), obj.getSelfType)
-    val index_holder: JavaMap[Id,TypeConsIndex] = new JavaHashMap[Id,TypeConsIndex]()
-    // TODO: Fix this so that the global function map and parametricOperator set are
-    // threaded through to here.
-    buildObject(decl, None, index_holder,
-                new IndexedRelation[IdOrOpOrAnonymousName,JavaFunction](),
-                new JavaHashSet[ParametricOperator](), new JavaHashMap[Id,Variable](),
-                new LinkedList[StaticError]())
-    index_holder.get(fake_object_name).asInstanceOf[ObjectTraitIndex]
   }
 
   private def checkTraitClauses(typeConses: JavaMap[Id, TypeConsIndex],

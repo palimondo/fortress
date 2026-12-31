@@ -72,6 +72,13 @@ class Members private (val tt: TraitType, private val index: TraitIndex, analyze
     above.values.toList.flatMap(a => declared(a.index).map(f => (a.name(f), (f, a.replacer, a.owner)))).
       groupMap(_._1)(_._2)
 
+  /* The name of each declaration in tt. */
+  private lazy val nameOf: java.util.IdentityHashMap[Functional, IdOrOp] = {
+    val made = new java.util.IdentityHashMap[Functional, IdOrOp]()
+    for ((n, ds) <- gathered ; (f, _, _) <- ds) made.put(f, n)
+    made
+  }
+
   def names: Iterable[IdOrOp] = gathered.keys
   def all: JavaList[Declaration] = toJavaList(gathered.values.flatten.toList)
   def all(name: IdOrOp): List[Declaration] = gathered.getOrElse(name, Nil)
@@ -182,9 +189,15 @@ class Members private (val tt: TraitType, private val index: TraitIndex, analyze
       toJavaList(names.toList.flatMap { n =>
         named(n).replaced.filter { case (_, p, equal) => !equal && !named(n).provided.exists(_._1 eq p._1) } })
 
-    private[Members] def reaches(i: TraitIndex): Boolean = above.values.exists(a => (a.index eq i) && reached(a.key))
-    private[Members] def provides(f: Functional, i: TraitIndex): Boolean =
-      above.values.exists(a => (a.index eq i) && named(a.name(f)).provided.exists(_._1 eq f))
+    private[Members] def provides(f: Functional): Boolean =
+      Option(nameOf.get(f)).exists(named(_).provided.exists(_._1 eq f))
+    /* Whether a declaration of by has replaced f, itself or through others. */
+    private[Members] def isReplaced(f: Functional, by: List[Functional]): Boolean = Option(nameOf.get(f)).exists { n =>
+      val pairs = named(n).replaced
+      def over(g: Functional, seen: List[Functional]): Boolean =
+        pairs.exists { case (o, p, _) => (p._1 eq g) && !seen.exists(_ eq o._1) &&
+                                         (by.exists(_ eq o._1) || over(o._1, o._1 :: seen)) }
+      over(f, List(f)) }
   }
 
   private val readingsMade = new HashMap[Set[String], Reading]()
@@ -258,10 +271,6 @@ object Members {
     }
   }
 
-  /** The answer for the object expression with the index oi (IndexBuilder.buildObjectExprIndex), as analyzer reads the types around it. */
-  def ofExpression(oi: ObjectTraitIndex, analyzer: TypeAnalyzer): Members =
-    new Members(STypesUtil.declToTraitType(oi.ast), oi, analyzer)
-
   /* The methods that a type declares, getters and setters among them. TraitIndex holds an
    * exported functional method under its unambiguous name too. */
   private def declared(ti: TraitIndex): List[Functional] =
@@ -330,26 +339,18 @@ object Members {
     types(t, analyzer).flatMap(provided(_, name, analyzer)).distinctBy(d => (d._1, d._3)).collect {
       case (m: Method, _, owner) => STypesUtil.instantiateMethodApart(m, owner.getArgs) }
 
-  /**
-   * Whether a value of type t has the functional method f of the trait or object named owner. A
-   * type that is not known to lie below owner says nothing against it.
-   */
-  def has(t: Type, f: Functional, owner: Id, analyzer: TypeAnalyzer): Boolean =
-    toOption(analyzer.traits.typeCons(owner)) match {
-      case Some(declarer: TraitIndex) =>
-        val below = types(t, analyzer).flatMap(tt => of(tt.getName, analyzer.traits).map(m => (m, m.at(argsOf(tt, m), analyzer)))).
-                      filter { case (_, r) => r.reaches(declarer) }
-        below.isEmpty || below.exists { case (m, r) => (m.index eq declarer) || r.provides(f, declarer) }
-      case _ => true
-    }
+  /** Whether a value of type t has a declaration of by in place of the functional method f. */
+  def isReplaced(t: Type, f: Functional, by: List[Functional], analyzer: TypeAnalyzer): Boolean = {
+    val has = types(t, analyzer).flatMap(tt => of(tt.getName, analyzer.traits).map(m => m.at(argsOf(tt, m), analyzer)))
+    !has.exists(_.provides(f)) && has.exists(_.isReplaced(f, by))
+  }
 
   /**
    * The declared types whose methods a value of type t has, none of them above another, in the
    * order in which t names them. An intersection has those of all its parts, a type variable
    * those of its bounds, and self its trait's and those that every type has which the trait
    * comprises (basic/traits.tex, "Method Declarations"; P-60). A union has those of the nearest
-   * types above all its arms. An object expression has only its supertypes'
-   * (basic/expressions/object.tex).
+   * types above all its arms.
    */
   def types(t: Type, analyzer: TypeAnalyzer): List[TraitType] = types(t, analyzer, Set())
 
@@ -362,7 +363,6 @@ object Members {
       val named = types(s.getNamed, analyzer, seen)
       if (listed.isEmpty) named
       else lowest(named ++ types(NF.makeMaybeUnionType(toJavaList(listed)), analyzer, seen), analyzer)
-    case SObjectExprType(_, extended) => lowest(extended.flatMap(types(_, analyzer, seen)), analyzer)
     case t: TraitType => List(t)
     case i: IntersectionType => lowest(toListFromImmutable(i.getElements).flatMap(types(_, analyzer, seen)), analyzer)
     case SVarType(_, n, _) if !seen(n.getText) =>
