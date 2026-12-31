@@ -20,6 +20,10 @@ object O
   method(a: String, b: String): String = a
 end
 
+(* The varargs one takes two numbers one by one, and is the more specific then. The other one returns the pair there. *)
+generic[\U\](x: U): U = x
+generic(xs: ZZ32...): ZZ32 = |xs|
+
 (* These three are valid: the more specific one returns a subtype, a third one takes the meet, and no pair is a ZZ32. *)
 ordered(x: Any, ys: ZZ32...): Any = x
 ordered(a: String, b: String): String = a
