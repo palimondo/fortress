@@ -3,8 +3,10 @@
 no word for the other side, so "when did it work?" and "what made you say go on?" had no answer by script.
 
   pleased.py --plan FROM TO                    how many points and questions
-  pleased.py --read OUT READER EFFORT FROM TO  asks. The answer: OUT/pleased.jsonl, for: workbench.py --put pleased OUT/pleased.jsonl
-  pleased.py [FROM TO]                         the lens, in order of time, with the episode of each
+  pleased.py --read OUT READER EFFORT FROM TO  asks. The answer: OUT/pleased.jsonl
+  pleased.py --store OUT                       puts it beside the other lenses, on trial, without the part of the talk that still goes on
+  pleased.py [way|work] [FROM TO]              the lens, in order of time, with the episode of each; or only what was said of the way of working,
+                                               or of the building
 A line: {"id": message, "n": point, "words": the curator's, "with": what pleased them, at most ten words}. A script leaves out what finds fault or refuses.
 """
 import glob, json, os, sys
@@ -33,7 +35,20 @@ def lines(M, a, b):
     return [x for x in sorted(out, key=lambda x: M.ts(x[0])) if not (x[0]['id'] in seen or seen.add(x[0]['id']))]
 
 
+def store(out):
+    import subprocess
+    parts = phases.A.B.W.everything()[0]
+    goes_on = {t.id for t in phases.A.B.texts() if parts[t.part].open}
+    L = [l for l in open(out + '/pleased.jsonl') if json.loads(l)['id'] not in goes_on]
+    log = open(out + '/log.tsv').readline().split('\t')
+    subprocess.run([sys.executable, events.REPO + '/.claude/skills/coordinator/scripts/workbench.py', '--put', 'pleased', '-', '--on', 'annotations', '--by', '%s at %s, workbench/phases/pleased.py@%s' % (
+        log[2].capitalize(), log[3], events.git('log', '-1', '--format=%h', '--', os.path.abspath(__file__)).strip())], input=''.join(L), text=True)
+
+
 def main(*a):
+    if a[:1] == ('--store',):
+        return store(a[1])
+    track, a = (a[0], a[1:]) if a[:1] in (('way',), ('work',)) else (None, a)
     if a and a[0] in ('-h', '--help') or a and a[0] not in ('--plan', '--read') and len(a) != 2:
         return print(__doc__)
     M = Marks(A.lens())
@@ -42,6 +57,8 @@ def main(*a):
         R = [r for f in glob.glob(events.LENSES + 'pleased/*.jsonl') for r in map(json.loads, list(open(f))[1:])]
         for r in sorted(R, key=lambda r: M.text[r['id']].ts):
             t, i = M.text[r['id']].ts, '%s.%s' % (r['id'], r['n'])
+            if track and (M.points.get(i, {}).get('topic', ('',))[0] in events.WAY) != (track == 'way'):
+                continue
             if not a or a[0] <= t[:len(a[0])] and t[:len(a[1])] <= a[1]:
                 print('%s %s with %s: "%s"%s' % (t[5:16].replace('T', ' '), i, r['with'], ' '.join(r['words'].split())[:200], ' | episode %s %s' % (E[i]['id'], E[i]['subject']) if i in E else ''))
         return

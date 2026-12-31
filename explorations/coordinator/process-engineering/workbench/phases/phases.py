@@ -8,7 +8,7 @@ sees these and never the talk. map.py leads down from a phase to its episodes, t
   phases.py --read OUT READER EFFORT FROM TO     asks, by sessions without tools; READER is a model's name. The answer: OUT/phases.json
   phases.py --rounds OUT READER EFFORT           the level above, over OUT/phases.json: which phases are one stage or round. OUT/rounds.json
   phases.py --score OUT KEY          an answer against a key
-  phases.py --store OUT              puts the answer beside the other lenses, on trial
+  phases.py --store OUT              puts the answer, with the rounds if there are any, beside the other lenses, on trial
 
 FROM and TO are days. A span of more than SIZE episodes is asked in pieces, each with the phases found so far before it, so that a phase
 goes on over the cut. The lens: phases/phases.json, a list: {"track", "name", "from", "to", "began", "open", "off": what set it off, "found": aim
@@ -179,11 +179,12 @@ def score(M, E, L, key):
 
     def held(track, i):
         """How a message of the key stands in the answer: it set something off or is a turn, it closes, it lies within a phase, or nowhere."""
-        best = (0, 'nowhere', '')
+        best = (0, 'nowhere' if where[i] else 'in no episode', '')
         for p in (p for p in L if p['track'] == track):
             for w in where[i]:
                 r = 3 if w in p['off'] or w in {t['episode'] for t in p['turns']} else 2 if p['closed'] and p['closed']['episode'] == w else 1 if n[p['from']] <= n[w] <= n[p['to']] else 0
-                best = max(best, (r, ('nowhere', 'within', 'closes', 'set off or turned')[r], p['name']))
+                if r > best[0]:
+                    best = (r, ('', 'within', 'closes', 'set off or turned')[r], p['name'])
         return best
     got = collections.Counter()
     for track, items in (('way', [(r['name'] + ', trigger', i) for r in key['way'] for i in r['triggers']] + [(r['name'] + ', came back', i) for r in key['way'] for i in r['came back']]), ('work', [(t['turn'], t['message']) for t in key['work']])):
@@ -192,14 +193,26 @@ def score(M, E, L, key):
             got[track, how] += 1
             print('%s  %-18s %s %s -> %s' % (track, how, i, what[:64], name))
     print(dict(got))
+    said = {}                                                             # what a message that nobody picked would reach
+    for e in E:
+        for p in e['mine']:
+            i = p['id'].split('.')[0]
+            said[i] = max(said.get(i, 0), len(M.text[i].text))
+    for size in (0, 200, 800):
+        L_ = [i for i, k in said.items() if k >= size]
+        hit = [(held('way', i)[0] == 3, held('work', i)[0] == 3) for i in L_]
+        print("of the curator's %d messages of %d characters and more, %d in 100 set off or turned a phase of either track; way %d, work %d" % (len(L_), size, *(100 * sum(x) // len(L_) for x in (map(any, hit), (a for a, b in hit), (b for a, b in hit)))))
 
 
 def store(out):
-    L = json.load(open(out + '/phases.json'))
+    """The phases, in order of time, and the rounds where they were asked for: these name a phase by its place in that order, from 1."""
+    at = {e['id']: e['ts'] for e in episodes(Marks(A.lens()))}
+    L = sorted(json.load(open(out + '/phases.json')), key=lambda p: at[p['from']])
+    R = json.load(open(out + '/rounds.json')) if os.path.exists(out + '/rounds.json') else None
     os.makedirs(os.path.dirname(LENS), exist_ok=True)
     log = open(out + '/log.tsv').read().split('\n')[0].split('\t')
-    json.dump({'lens': 'phases', 'on': ['annotations', 'events'], 'by': '%s at %s, workbench/phases/phases.py@%s' % (log[2], log[3], events.git('log', '-1', '--format=%h', '--', HERE).strip()), 'phases': L}, open(LENS, 'w'), ensure_ascii=False, indent=1)
-    print(len(L), 'phases in', LENS)
+    json.dump({'lens': 'phases', 'on': ['annotations', 'events'], 'by': '%s at %s, workbench/phases/phases.py@%s' % (log[2], log[3], events.git('log', '-1', '--format=%h', '--', os.path.abspath(__file__)).strip()), 'phases': L, 'rounds': R}, open(LENS, 'w'), ensure_ascii=False, indent=1)
+    print(len(L), 'phases and', sum(map(len, R.values())) if R else 'no', 'rounds in', LENS)
 
 
 def main(*a):
