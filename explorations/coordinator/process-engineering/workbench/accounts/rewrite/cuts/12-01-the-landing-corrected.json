@@ -1,0 +1,43 @@
+{
+ "pieces": {},
+ "groups": [
+  {
+   "name": "12-01-landing-workflow-corrected",
+   "topic": "the record landing, the workflow that updates FACTS, the gap ledger, PLAN and the worker skill after each climb batch, and the review of it",
+   "from": "2026-12-01",
+   "to": "2026-12-05",
+   "phases": [
+    79,
+    80,
+    81
+   ],
+   "files": [
+    "12-01-landing-workflow-corrected"
+   ]
+  },
+  {
+   "name": "12-04-what-goes-into-the-record",
+   "topic": "what may stand in FACTS and what may be filed as a row of the gap ledger: the coordinator's questions on the evening of 4 December about the entries F-112 and F-162 and about the status of new rows, and the wording of the answers in the skills and in the briefs of the landing workflow",
+   "from": "2026-12-04",
+   "to": "2026-12-05",
+   "phases": [
+    79,
+    80,
+    81
+   ],
+   "files": [
+    "12-04-rows-known-by-reading",
+    "12-04-rules-of-work-in-facts"
+   ],
+   "why": "The coordinator put both questions to you within some twenty minutes, both had come out of the night's work on FACTS, and your two answers then went as a pair into the skills and into one draft for the landing workflow, which you found too long that evening and accepted in a short form the next morning."
+  }
+ ],
+ "beside": [
+  "11-29-skill-update-cut-off tells of the same three late runs of 5 December for climb batches 36b, 37 and 37b with which 12-01-landing-workflow-corrected ends, and of the split of the workflow that this correction undid.",
+  "11-30-orientation-outgrows-budget shares the talk of the morning of 1 December with 12-01-landing-workflow-corrected: the question how the orientation can be kept small led within half an hour to the curator's order to find out why the existing workflow fails.",
+  "11-24-facts-grew-back seems to hold the post-mortem of 24 November, whose 15 proposed changes 12-01-landing-workflow-corrected starts from; a week lies between them.",
+  "12-03-facts-sorted-by-subject tells of the consolidation of FACTS in the night to 4 December, which ran side by side with the trials of 12-01-landing-workflow-corrected and shared its rule on what a sentence must change to stay.",
+  "12-03-facts-sorted-by-subject is also where both questions of 12-04-what-goes-into-the-record come from: its writers had taken out F-112 and F-162, and had filed the ledger rows that no program had shown.",
+  "11-30-one-defect-a-row has the next question of the same evening, on the rows R-908, R-442 and R-463, which came right after the two of 12-04-what-goes-into-the-record."
+ ]
+}

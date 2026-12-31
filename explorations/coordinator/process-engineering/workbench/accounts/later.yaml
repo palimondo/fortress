@@ -1500,7 +1500,7 @@
     what: >-
       Since then every landing asks of each sentence which decision would go
       otherwise without it, and removes those that change none. The episode
-      12-01-landing-workflow-corrected has this.
+      evidence/before-the-rewrite/12-01-landing-workflow-corrected has this.
 
       The map of the trial, brought up to date, and its twelve questions were
       used for the whole of FACTS. There the few words that say whose a
@@ -1727,21 +1727,18 @@
 12-01-specification-names-ledger-rows:
   2026-12-31:
     what: The specification names no row since, and the check reports none.
-12-04-rows-known-by-reading:
+12-04-what-goes-into-the-record:
   2026-12-06:
     what: >-
       Five more claims known only by reading were run. Three gave new rows
       (R-1260, where the skill's line was wrong, R-1261, R-1262), one held as a
       defect on both paths, and one was no defect.
-    from: 0d73839b-5d81.1
-12-04-rules-of-work-in-facts:
-  2026-12-06:
-    what: >-
+
       A cross-check of the skills against the entries removed from FACTS found
       no passage to cut. 11 passages rest on rules of work that had moved out
       of FACTS, and stay, since the skill is now their only home. The 17
       entries that name a skill were still waiting.
-    from: 23ffe2f9-bc71.1,3 d0ace501-ac2c.5
+    from: 0d73839b-5d81.1 23ffe2f9-bc71.1,3 d0ace501-ac2c.5
     docs: coordinator/process-engineering/skills-residue-2026-12-06.md
 12-05-what-a-boot-reads:
   2026-12-16:

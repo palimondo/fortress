@@ -1,207 +1,159 @@
 episode: >-
-  Record landing workflow corrected, since FACTS and the worker skill had grown
-  while it ran as designed: each fault was traced to its stage, and the new
-  briefs were replayed on past batches
+  Record landing workflow, under which FACTS and the worker skill had grown for
+  weeks, corrected and not designed anew: known failures traced to their
+  stages, the new briefs replayed on past batches
 when: 2026-12-01 to 2026-12-05
 matter: >-
-  When a climb batch has been committed to `main`, one workflow of some 30
-  agents, the record landing (`coordinator/tools/record-landing/`), brings the
-  project's texts in line with the change. Its first half updates the record:
-  FACTS (what is true of the tree), POSITIONS (what the curator decided), the
-  gap ledger and PLAN. A sort lists what has to change, writers write it, a
-  checker and a cold reader read it, and a judge applies each change or holds
-  it back. The second half updates the worker skill, and first its orientation,
-  the part that every worker reads whole. What a consolidation of FACTS has
-  made short stays short only if each run of this workflow writes by the same
-  rules.
-wrong: >-
-  Between 13 October and 24 November FACTS had grown from 90K to 427K
-  characters, and since 22 October the orientation from 16K to 34K. The skill
-  kept sentences that a repair or a corrected fact had made false.
+  After each climb batch one workflow of some 30 agents, the record landing
+  (`coordinator/tools/record-landing/`), brings the project's texts in line
+  with the change. Its first half updates FACTS, POSITIONS, the gap ledger and
+  PLAN: a sort lists what has to change, writers write it, a checker and a cold
+  reader read it, and a judge applies or holds each change. The second half
+  updates the worker skill, and first its orientation, which every worker reads
+  whole.
 
-  On 1 December the coordinator designed new parts against this, among them a
-  table with the sources of each passage of the orientation, and a script that
-  finds by this table what a change has made false. The curator stopped it: the
-  workflow already had stages for these jobs, so the work was to find out why
-  they fail, and to correct them. The coordinator had not read what the stages
-  do.
+  By 24 November FACTS had grown in six weeks from 90K to 427K characters. A
+  post-mortem proposed adjustments and a trial. On the 29th some went in
+  without the trial. One of them, meant to save time, made the second half a
+  run of its own, and nobody started it for the next three batches. On 1
+  December the question came up how to keep the orientation small, which had
+  grown from 16K to 34K.
+course: >-
+  The coordinator designed new machinery: a table with the sources of each
+  passage of the orientation, a script that finds by it what has become false,
+  and a test with six readers for each passage. The curator objected that the
+  sources are on file in the skill's `sources.md`, and that the workflow should
+  have stages for this. Why did they fail? The coordinator had not read what
+  the stages do. The curator set the order of the work: find the part that
+  should have done the job, and why it did not. Correct that part, prove it in
+  a pilot, and run the same pieces over the whole record and after each batch.
+  The machinery was dropped.
 
-  A post-mortem of 24 November had already compared the workflow step by step
-  with the way in which FACTS had been made short in October, and proposed 15
-  changes. Eight had gone in on 29 November, untested. A test run had been
-  prepared for them and never started.
-why: >-
-  The coordinator's first answer was that the second half of the workflow had
-  not run since 29 November. That explained four false passages. As the curator
-  pointed out, two days don't explain a growth of weeks.
+  The coordinator then blamed the skipped second half. But two days don't
+  explain a month of growth, as the curator said, and the post-mortem had the
+  main cause: no stage had the task of cutting, and the pass that was to
+  shorten the workers' drafts had made FACTS larger. In the night one worker
+  drew up a map. For each step of the orientation's update it compared what had
+  been decided with what the brief says, and it followed three known cases of
+  false passages to the stage that should have caught them. The curator had
+  kept these cases as the test of any remedy.
 
-  By the post-mortem no stage of the first half had the task of cutting. The
-  workers of a batch write long entries, since they are told that a later pass
-  rewrites them. That pass, a stage of this workflow, rewrote entries 342 times
-  in 16 runs, and FACTS became 5K larger by it. The judge could hold back an
-  entry of more than 600 characters that had grown, and it let 140 of 155 such
-  cases through.
+  On 3 December the curator gave the night to the consolidation of FACTS and to
+  this workflow, and added a rule for the consolidation: claims that change
+  nothing for the coordinator or a worker can go. The workflow became one run
+  again and was tested. Fable judged the results and wrote principles for each
+  stage, which went into the briefs, and all was tested again.
+causes: >-
+  1. Climb batch 36b had replaced `asFloat`, a conversion of numbers, and the
+  orientation still taught it. The review after the batch had found the
+  passages, but the second half, which mends them, was not started.
 
-  No stage searched the skill for passages that rest on a changed fact or on a
-  closed row of the ledger. The skill has a file with the source of each
-  passage, `sources.md`, and no stage went from a changed fact through it to
-  the passage.
+  2. The defect R-1052 had been repaired, and the update of the orientation
+  knew it. It still wrote a clause on a case that no test covered. The cold
+  reader objected that the clause gives no action, so the next stage added one:
+  "write a compiled test of it." Every worker was now told to guard against a
+  repaired defect.
 
-  And the second half wrote such passages itself. In November the defect R-1052
-  was repaired, by which some compiled programs died when a class was loaded.
-  In the run after the repair, the stage that decides what enters the
-  orientation advised a clause on one case that no test had covered: in a
-  generic object that lists a self-typed trait first in its `extends` clause, a
-  method body that it takes over from that trait might still fail when the
-  class is loaded. The cold reader, who has only the text, objected that the
-  clause gives no action. The stage that answers the cold reader then added
-  one: "Before a compiled program relies on one", that is on such a method
-  body, "write a compiled test of it." So the orientation told every worker to
-  guard against a defect that was repaired.
-method: >-
-  1. A map, and no change yet, by one Opus worker. It got the post-mortem with
-  the order to build on it and not to repeat it, and held the 15 proposed
-  changes against what the curator had decided since. The post-mortem had left
-  out the update of the orientation. For each step of that update the worker
-  set side by side what the step had been decided to do, what its brief says,
-  why it failed, and the smallest change. It was to propose a new tool, table,
-  script or test only if a step that the workflow already had could take it
-  over. And it followed three known cases of false passages through all stages,
-  to the one that should have caught them. The three had three different
-  causes. In the first, the passages had been found, and the second half never
-  ran. The second was R-1052. In the third, somebody had corrected a fact by
-  hand between two runs, and no run looks at such a change.
+  3. The ledger row R-307 had been corrected by hand between two landings. A
+  run looks only at the commits since the base of its batch, so no run saw it.
 
-  2. Five changes, those that the map put first. One Opus worker drafted them,
-  each as a commit on a branch that stayed off `main`, with old and new wording
-  on one page, and a second worker checked them against the map. (a) The script
-  that collects the evidence for the sort now searches the skill and its
-  `sources.md` too. (b) The sort reads what the script finds, and hands each
-  false passage to the agent that writes the skill. (c) The orientation takes
-  in only what corrects a wrong picture of Fortress that a model has from its
-  training, and that concerns workers in every area. A correction for one area
-  goes to the skill's part for that area, and a defect to its ledger row. Only
-  a defect that any worker can hit and that fails without a message keeps one
-  line in the orientation, until it is repaired. (d) The stage that answers the
-  cold reader adds no way around a defect, and deletes one that stands there.
-  (e) The briefs no longer say that a sentence cut from an entry of FACTS moves
-  to the report that the entry names. That report is the entry's source and has
-  the detail already, and `FACTS-history.md` keeps each earlier text of an
-  entry, so a cut loses nothing.
+  And no stage searched the skill for passages that rest on a changed fact or a
+  closed row.
+changes: >-
+  1. A script searches the skill and `sources.md` for what names a changed
+  entry or row or shares terms with it, and the sort hands on each false
+  passage.
 
-  3. In the night to 4 December the limit of 600 characters went out of the
-  briefs too, since the curator had dropped it. Since 29 November a sentence
-  past this limit had stayed only if a reader would act otherwise, or misread
-  another one, without it. Then came the tests, and a judgement of their output
-  by Fable, the largest model. It gave for each stage rules on what the brief
-  has to make the agent do, and added no stage. An Opus worker worded the rules
-  into the briefs. All tests ran again, and a second judgement by Fable asked
-  for five small corrections.
+  2. The orientation takes only what corrects a model's picture of Fortress for
+  workers of every area. A passage that rests on a closed row or teaches to
+  live with a defect is removed, and the answer to a cold reader adds no way
+  around a defect.
+
+  3. A sentence stays in FACTS, also one that the sort asked for, only if
+  somebody would decide otherwise without it. For each entry that grew, the
+  checker names that decision, and each run reports the size of FACTS before
+  and after.
+
+  4. An entry with several subjects is split at once, and an entry may not
+  point to the skill, which is written from the entries.
+
+  5. One start runs both halves. With `late: true` the second runs alone, for a
+  landing that still lacks it.
 test: >-
-  The three cases of the map became three tests. Each runs only the stages
-  concerned, with the new briefs, in a copy of the tree as it stood on the day
-  of the case. What counts as passed was written down first, in a file that no
-  agent of the tests was told of. An example in a new brief that happened to
-  name one of the passages was exchanged. A further worker then ruled by the
-  lines of the output. All three passed at the first try. For the third, on the
-  correction by hand, the coordinator had let the range of commits begin where
-  the run before had ended, so that the correction lay in it. In a real run the
-  range begins at the base of the batch.
+  Each case ran through the stages concerned, in a copy of the tree of that
+  day. What counts as passed was written down before, unseen by the agents of
+  the test. All three passed at once.
 
-  At the same time the first half was replayed as a whole, for climb batch 37b,
-  with the new briefs. The workflow's script has a mode for this, by its
-  argument `at`: it is given an old commit, works in a copy of the tree at that
-  commit, and stops after the judge, so that nothing reaches `main` or the
-  skill. The result was compared with what the real run of 30 November had put
-  into the record. This found what the three tests could not. FACTS became
-  1,485 characters larger, where the real run, with the briefs of 29 November,
-  had made it 186 smaller. Each stage had let each new sentence pass because
-  the sort's list asked for it, and the post-mortem had already named this as
-  the way in which FACTS grows. With the limit of 600 characters gone, no stage
-  asked any more whether a sentence is needed. Two entries held several
-  subjects, and the writer reported their split as a decision not taken.
-  Another entry pointed to the skill. The skill is written from the entries, so
-  a pointer may only run from the skill to an entry. The sort had proposed this
-  one, and writer, checker and judge let it pass.
+  Then the first half was replayed whole for climb batch 37b, and the result
+  held against what the real run had written. This showed what the cases could
+  not: FACTS grew by 1,485 characters, where the real run had cut 186. The
+  limit of 600 characters for an entry had been taken out of the briefs, and
+  nothing stood in its place. Each stage let a new sentence pass because the
+  sort had asked for it. With the third change above, the same replay made
+  FACTS 356 characters smaller, and the three cases passed again.
+outcome: >-
+  On 4 December the curator took the corrected workflow, kept the clause that
+  its briefs change only with the curator's yes, and extended the rule on
+  claims that change nothing to every landing. Two rules followed: a rule of
+  work does not belong in FACTS, and a defect only read in the code stays
+  there, marked so, and a worker writes a reproducer for it. The first draft of
+  these edits was far too long, since it repeated definitions that the agents
+  read in the skill anyway.
 
-  From this Fable drew the rules that then went into the briefs. A sentence
-  stays, also one that the sort has asked for, only if a worker or the
-  coordinator would decide something otherwise without it. The checker names
-  this decision for each sentence by which an entry grew. The curator had given
-  this rule the evening before, for the consolidation of FACTS. An entry with
-  several subjects is split, and not passed with a remark. The checker fails an
-  entry that has a second subject or points to a skill. The writer deals with
-  every point of the cold reader, and puts none off to a later consolidation.
-done: >-
-  The curator took the corrected workflow on 4 December, and decided that every
-  run, and not only a consolidation, removes what changes no decision. The
-  briefs still change only with the curator's yes. One start now runs both
-  halves. Since 29 November the second half had been a run of its own, which
-  nobody started. It can also be started alone, and so it ran on 5 December for
-  the three batches that had missed it.
-not_taken: >-
-  The table and the script, since agents judge the found passages anyway, and
-  the script that collects the evidence could search the skill with little
-  change. A check of the skill's passages by a stage on Sonnet, a smaller
-  model. The curator thought it good enough for this, and believed that one of
-  the workflow's stages on Sonnet could do it besides its own job. The map
-  found that none of these reads content, since they only run commands, push or
-  publish. The nearest stage that does was the sort, on Opus, and it took the
-  check over.
-worked: >-
-  With Fable's rules in the briefs the same replay made FACTS 356 characters
-  smaller, with seven splits and merges where the first had none, and the three
-  tests passed again. On 5 December the sentence on R-1052 and its advice went
-  from the orientation. The orientation itself hardly shrank: the three runs of
-  the second half on 5 December brought it from 34.4K to 34.2K characters.
-
-  By a count made for this account, of input tokens and tokens written to the
-  prompt cache, without cached reads and without output, the three tests
-  together took 1.5M the first time and 1.7M the second, the replay 1.6M and
-  1.9M, and all work of that night on the workflow some 9M.
+  On 5 December the coordinator named two batches whose landing was owed. The
+  curator remembered three, and a check of the commits confirmed it: all three
+  lacked the second half. It ran for them one after another, for 7M tokens. The
+  passages of the skill that cite a closed row fell from 14 to one, which tells
+  history. The orientation stayed at 34K, since the new rules act only on what
+  a landing touches.
 open: >-
-  The workflow had not yet run for a new batch from the first stage to the
-  last, and no test covered the way from the record to the skill in one run.
-  The last changes to the briefs of the first half were made after the second
-  replay, Fable's five corrections among them, and no agent had worked with
-  them. By its instructions a run still looked only at the changes since the
-  base of its batch. The third test had looked further back, to the end of the
-  run before. So a correction made by hand between these two is still missed.
+  No new batch had yet gone through the whole workflow, and no agent had worked
+  with the last changes to the briefs of the first half.
 
-  The curator had also asked why a run takes so long: 133 minutes on average
-  for climb batches 26 to 36, by the post-mortem, 72 of them for the second
-  half. The one thing done against it was the split of 29 November, which made
-  the second half a run of its own. The coordinator gave the split up in this
-  correction, so that no second run can be forgotten.
+  A correction by hand between two landings is still missed. The third case
+  passed because the range of its commits had been set by hand.
+
+  After one or two clean landings the coordinator was to ask again whether
+  tested changes of the briefs need the curator's yes.
+
+  A run took 133 minutes on average, 72 of them for the second half, and the
+  curator had asked for a hard look at that. The split, the one measure against
+  it, was undone here.
 from:
-  matter: b4bc5d41-b37a.6,11
-  wrong: >-
-    18bc95d3-0fab.3,4,5,6 fbb7aec4-abcd.3,5 b4bc5d41-b37a.7,8 c054b884-6130.2
-  why: eb436c07-3bfb.5,8 ccf08208-98a6.1,2 18bc95d3-0fab.1,2,3 a129bea9-7752.3
-  method: 18bc95d3-0fab.8,9 cdc572d8-fe18.2,3,4,5 b247175e-0d65.2,3
-  test: 250fbafe-7bab.1 ccefe68e-7cf7.1 1c318c5a-96f6.2 04bc8f90-0936.1
-  done: >-
-    2c962c13-2a38.3 f67353dc-0cb5.1,2 0ab891ba-de43.1 a434c1ab-e084.1
-    e8bf7e65-7be3.1,2 8b65b687-b615.1
-  not_taken: 2a62a948-9afa.3 45edbd74-45c8.2 ba27766b-b02d.1,3
-  worked: 6555607d-cfac.2 7d150560-ef06.1
-  open: 2c962c13-2a38.2 4ac5c394-55f3.1,2 ca342855-a155.1,2
+  matter: >-
+    b4bc5d41-b37a.3,6,11 18bc95d3-0fab.3,5,6 ca342855-a155.4 0e39f2b8-71df.1
+  course: >-
+    b247175e-0d65.4 fbb7aec4-abcd.3,5,11,14,16 372fe73f-dd59.1,2,3,4
+    eb436c07-3bfb.4,5,18 b4bc5d41-b37a.1,2,5,7,8,9,10,11 c054b884-6130.2
+    d98ab605-56e9.1 2a62a948-9afa.3 ccf08208-98a6.1,2 18bc95d3-0fab.1,2,3
+    94d7eb3d-cea8.1,2 250fbafe-7bab.1 cdc572d8-fe18.2,3,4,5 34c0ea93-d565.1,4
+    04bc8f90-0936.1 1606a858-df79.15,16
+  causes: eb436c07-3bfb.5,8 b49b1791-7a86.2
+  changes: e629dc12-38d0.1 f14ad248-d73b.15
+  test: 9ad0298e-ac66.4,5 6555607d-cfac.2
+  outcome: >-
+    2c962c13-2a38.3 f67353dc-0cb5.1 0ab891ba-de43.1 a434c1ab-e084.1
+    5f804d7d-e039.2 9b06491f-9859.1 a640137c-43c5.1,2 81c18265-73ad.4
+    e8bf7e65-7be3.1 8a5a4053-03da.1 0e5f7f4a-0cea.1 8b65b687-b615.1,2
+    e9990a54-da6e.1
+  open: >-
+    2c962c13-2a38.2 b247175e-0d65.5,6 f67353dc-0cb5.2 4ac5c394-55f3.1,2
+    ca342855-a155.2
 commits: >-
-  e41ed33a6 the map, b306813edd the five drafts, 3c6a58624b one run again,
-  4b162aa015 what the first judgement asked for, a30f08e8e7 the five last
-  corrections and the state that landed, 9869238916 the orientation after climb
-  batch 37
+  bed763c17c the map, b306813edd five changes drafted from it, 3c6a58624b one
+  run again, 4b162aa015 what the first ruling asked for, a30f08e8e7 the five
+  last corrections and the state that landed, f178729d73 the three edits of 5
+  December, 9869238916 the text on R-1052 out of the orientation
 workers: >-
   a7db00877f191c9d3 the map, a83db4ca7ce30b1c6 the drafts, a8374a237a34a73f9
-  one run and the tests built, a83346ee33e2914b1 the first judgement,
-  a97bef756f77dcdf1 its wording, a34453f337052346f the second judgement
+  one run and the tests built, a83346ee33e2914b1 the first ruling,
+  a97bef756f77dcdf1 its wording, a34453f337052346f the second ruling
 docs:
   "coordinator/tools/record-landing/README.md,
   coordinator/tools/record-landing/evidence/\
   workflow-correction-map-2026-12-02.md,
   coordinator/tools/record-landing/evidence/\
   workflow-correction-drafts-2026-12-02.md,
-  coordinator/overnight-2026-12-02/evidence/QUESTIONS.md,
   coordinator/overnight-2026-12-04/evidence/trial/expected.md,
   coordinator/overnight-2026-12-04/evidence/reports/L01-landing.md,
   coordinator/overnight-2026-12-04/evidence/reports/L09-land.md,

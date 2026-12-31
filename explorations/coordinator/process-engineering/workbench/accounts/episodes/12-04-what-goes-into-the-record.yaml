@@ -1,0 +1,140 @@
+episode: >-
+  FACTS and the gap ledger, what may stand in them: rules of work left FACTS
+  for the skills, and 15 ledger rows filed from reading the code alone were
+  run, of which 12 held
+when: 2026-12-04 to 2026-12-05
+matter: >-
+  In the night to 4 December workers rewrote FACTS, the file of what is
+  established about Fortress. The next evening the coordinator put to the
+  curator what was left open, and three of the questions were about what
+  belongs into the record at all.
+
+  The first was about two entries. F-112 said that the tests cite the
+  specification by section and never by line. F-162 said that the build
+  generates the specification's listings of the library, so that a worker cites
+  the library's own file instead. The writers had taken both out, since the
+  worker skill has these rules, and a judge on Fable, the largest model, had
+  refused the removal.
+
+  The second was about six new rows of the gap ledger, the list of known
+  defects. Most had the status `NEGATIVE-VERIFIED`, by which a program, the
+  reproducer, shows the defect. No program had been run. The third was whether
+  rows with several defects are to be split if one coming step removes them
+  all.
+course: >-
+  The coordinator recommended to keep the two entries. It followed the judge,
+  who had gone by the curator's rule of 24 November: that a skill says
+  something is no reason to cut it from FACTS. The curator asked whether these
+  are facts about the language and its implementation at all, or the way of
+  working put into words, and how they had come into FACTS. Then the
+  coordinator looked, and changed its recommendation. FACTS had held rules of
+  work beside facts until October. They were copied into the worker skill, and
+  nobody took the entries out. The rule of 24 November, as the coordinator now
+  read it, protects facts of the tree only.
+
+  The curator let the two entries go, had the others like them sorted, and
+  asked where else the decision had to be written down. That was in the two
+  skills, in the brief by which FACTS is consolidated, and in the briefs of the
+  landing workflow, which updates the record after each climb batch.
+
+  For the six rows the curator chose to have a program run for each, and for
+  later ones too. A note in the row would hide the doubt from a search by
+  status, and in a new status "read, not run" a row could stay for good. The
+  rows had come from the brief of the night. It told the writers to file a row
+  for each defect that had none, and to settle doubts by reading and "run
+  nothing".
+
+  The third question was about three rows on the prelude, the compiler's own
+  small library, which is to be deleted with all its gaps. The coordinator
+  recommended to split them, by the rule of one defect a row. The curator asked
+  what was less work, so they stayed whole, and the rule got no exception. The
+  curator had also asked for the risk, but mistyped the word, and the
+  coordinator read "rush". Only when this was put right did it look for a risk.
+  It found one in R-442, which lists about eight missing operations. About four
+  had no test, so a gap that outlived the prelude would have been closed unseen
+  with the row. The coordinator announced a note, that the row closes part by
+  part, each gap by a passing test. The curator did not answer, and it was
+  added.
+
+  The briefs of the landing workflow change only with the curator's yes. The
+  first draft gave the definitions again in each brief, and the curator found
+  it far too long. The agents there read them in the coordinator's skill
+  anyway, so three short edits were enough. One old sentence had to change in
+  any case: that no claim is cut because the skill holds it. It would have kept
+  every rule of work in FACTS.
+
+  One edit said that a defect known only by reading "gets no row". The next
+  morning the curator took this for an order to keep such a defect out of
+  FACTS, and said what the rule is for: to get a reproducer written as a test.
+  With that sentence reworded the curator agreed.
+method: >-
+  One Opus worker sorted FACTS in 8 minutes. It read the openings of all 332
+  entries, and some 80 whole, those that sounded like a rule or held words such
+  as must, worker or skill. A rule of work leaves FACTS if a skill states it,
+  and otherwise stays until one does. An entry with both keeps the fact and
+  loses the rule. By the worker's own reading three kinds of sentence look like
+  a rule and are facts: a "must" that follows from the mechanism, since the
+  code fails otherwise; a sentence on how to read the entry's own measurement;
+  and a design choice in the tree that is marked as a worker's.
+
+  Another Opus worker ran the rows, in 18 minutes and with 0.3M tokens. It
+  found nine more of the kind, and wrote for each row the smallest program that
+  shows the claim. Where a refusal could have another cause, a second program
+  differed in one thing only and went through. A program that shows the defect
+  becomes a test that is expected to fail until the repair.
+outcome: >-
+  Of the 15 rows 12 held. Two could not be observed, since every program that
+  was tried is refused before it reaches the code in question. One was partly
+  wrong. Three new defects came to light, and four sentences of FACTS were
+  corrected.
+
+  F-112 and F-162 are gone, and eight entries lost a sentence. With F-162 went
+  also the one fact in it, that the build generates the listings. It now stands
+  only in the worker skill, although by the method it would have stayed.
+
+  The coordinator's skill now draws the line. A rule of work is a rule of how
+  to do a task, and holds whatever the facts are. What a fact means for the
+  work, such as what it blocks, stays in the entry. By a ruling of the
+  coordinator's, facts about the cloud platform or the project's own tools and
+  workflows belong in a skill too.
+
+  By the worker skill a new row, also one in a report, is only for a gap that a
+  run shows. A defect that was only read goes into the report with the words
+  "no run shows it". In a landing it stays in its entry of FACTS, marked as
+  read in the code, and goes to the coordinator too. A worker writes the test,
+  and the row is filed with it.
+open: >-
+  No landing had yet run with the new briefs.
+
+  F-234 stayed. It measures how little of the workers' time goes into starting
+  the JVM, and grounds a decision of the curator's (P-150). So it is about the
+  work, and whether it leaves FACTS was not decided.
+from:
+  matter: 0b662de9-f501.2,3 63022caa-eeec.1,2 016f2b7f-c78c.1
+  course: >-
+    0b662de9-f501.2,4,5 0466d550-9bcc.1,2,3,4 2cd9b7df-480c.1,2,3,5,6,7
+    5f804d7d-e039.1,2 1d399106-b751.1,2,3,4,5 f8966276-6d53.1
+    63022caa-eeec.2,3,4,5 f2eb1485-bce2.1 016f2b7f-c78c.2,3 2cb50185-8e49.1,2,3
+    cf39315a-aa79.1,2,3 4575b42c-7682.1 aed04ca5-18f3.1,2,3,4 0f4c0177-d326.1
+    777b9bdd-7fa6.7 c4f4f397-169d.3 9b06491f-9859.1,2 88fca0dc-0fa1.1,2,3,4
+    a640137c-43c5.1,2 013412cb-371f.1,2,3,4 8a5a4053-03da.1
+  method: 559b0977-e33d.2 72615e89-036e.1 63022caa-eeec.4
+  outcome: >-
+    72615e89-036e.1,2,3 559b0977-e33d.1,2 cf39315a-aa79.4 2cd9b7df-480c.2
+    ae14f8c2-732c.1 013412cb-371f.1,2
+  open: 559b0977-e33d.3
+commits: >-
+  4d09ee58b3 the two entries, 5c2a79bbc7 the eight, f69dbb49e2 and a7476a4f9f
+  the skills and the brief of the consolidation, 588160287c that brief before,
+  3b4d8cfefb the runs with their tests and rows, cc6425f4ce the sentences of
+  FACTS, dde6ea931c the note on R-442, 3edc901147 the first draft for the
+  landing, f178729d73 the three edits
+workers: a2b38e5c696e905a8 the sorting, ad65f8838a798ea08 the runs
+docs:
+  "coordinator/process-engineering/facts-rules-of-work-2026-12-04.md,
+  coordinator/process-engineering/rows-by-reading-run-2026-12-04.md,
+  coordinator/tools/record-landing/evidence/\
+  landing-rules-of-work-draft-2026-12-04.md,
+  coordinator/overnight-2026-12-04/evidence/judge/FJ-harness.md"
+phases: 79, 80, 81
+kind: the record, gap ledger, claim without a look, one thing in several places
