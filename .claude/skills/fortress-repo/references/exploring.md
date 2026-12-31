@@ -13,9 +13,9 @@ For a while your task is to find what the sources say, to write it down, and to 
 
 ## Weighing the sources
 
-**The team's intent comes first, and its later word knows more.** The first specification was written before anybody had made the language run. Then the type group, the part of the team that built the type checker and the compiler from 2009 to 2012, learned what is possible. The revival knows less than either. So the team's later decision wins over its earlier one, where the team made it the language's rule (P-26), and `revival-changes.md` says where that is settled. What stays open the curator settles. For that, a report on the team's sources says which of them is a late one. On a type rule, it also names the later works that you looked at, so that a gap can be seen: two judgements on the arrays once left out the paper of 2019, and only the curator noticed.
+**The team's intent comes first, and its later word knows more.** The first specification was written before anybody had made the language run. Then the type group, the part of the team that built the type checker and the compiler from 2009 to 2012, learned what is possible. The revival knows less than either. So the team's later decision wins over its earlier one, where the team made it the language's rule (P-26), and `revival-changes.md` says where that is settled. What stays open the curator settles. For that, a report that sets the team's sources side by side says which of them is a late one. On a type rule, it also names the later works that you looked at, so that a gap can be seen: two judgements on the arrays once left out the paper of 2019, and only the curator noticed.
 
-These late positions of the type group weigh more than the specification's earlier text:
+Where the type group's late positions disagree with the specification's earlier text, the late positions weigh more. These positions are:
 
 - the exclusion rule;
 - compiled code specialised to each instantiation of a generic, which they kept;
@@ -38,20 +38,20 @@ Then open the sources that the row names. Among them are the `\note{}` boxes and
 
 ## The choices that are yours
 
-**The work does not stop for a question, and no choice stays hidden.** The specification, the library and the two paths have to agree in the end, and you see one of them. Such local choices were a great fault of the early runs. So weigh a conflict by all the team's sources ("Weighing the sources"). Where they leave one answer, that is the decision, and you report it with its evidence, so that a second reader can check it. Where two defensible answers remain, or the answer goes against a decision of the curator, the curator decides. Any other choice is yours if it meets all four of these conditions:
+**The work does not stop for a question, and no choice stays hidden.** What you choose can bind others: the specification, the library and the two paths have to agree in the end, and you see one of them. Choices made with such a local view were a great fault of the early runs. So weigh a conflict by all the team's sources. Where they leave one answer, that is the decision, and you report it with its evidence, so that a second reader can check it. The curator decides where two defensible answers remain, or where the answer goes against a decision of the curator or cannot be undone. Any other choice is yours if it meets all four of these conditions:
 
 - It changes only one area: nobody who works in another has to follow it.
 - It makes the model program read no worse and run no slower.
 - It changes no decision of the curator.
 - It can be undone.
 
-If the choice is yours, take the way that lets the work go on and that is easiest to take back, and report it as a decision.
+If the choice is yours, make it. Take the way that lets the work go on and that is easiest to take back, and report it as a decision, so that somebody can still see it.
 
-If it is the curator's, leave it open. The curator has not read what you have read, so your report holds all that the decision needs. The form of a decision not taken:
+If it is the curator's, leave it open, and make it ready to be decided. The curator has not read the passages that you have read, so your report has to hold all that the decision needs. The form of a decision not taken:
 
 - the question;
 - each source, and its date ("Weighing the sources" says what else to note);
 - each possible solution, and what it changes;
 - which solution keeps the current behaviour.
 
-Say which evidence you could not get, and how somebody can get it.
+If you could not get some piece of evidence, say which one, and how somebody can get it.

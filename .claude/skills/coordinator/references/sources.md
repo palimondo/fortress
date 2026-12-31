@@ -1054,6 +1054,7 @@ The IDs are the curator's messages, as the coordinator's task quotes them. The w
 - `SKILL.md`, "A launch waits": a large run or a study outside a batch waits for his go, and its pilots do not. `223d9ff8-9c40`, `125b7eef-5e28`; single Opus workers: `5eb04423-9728`. It settles what "A launch waits" above calls not decided. From which size a run is large, he has never said.
 - `SKILL.md`, the same list: "a new deliverable" is struck, since no word of his asks for it. The coordinator.
 - `SKILL.md`, "What matters reaches the curator": the sign on going beyond the specification or bending it. `a2f0c60b-4dfb`, `8b9fd691-58bf`.
+- `SKILL.md`, the same list, the sign on microGPT: "a line of its three programs" is struck, since his word names the speed and the readability, `42d5d100-f3c3`. That it holds for all three programs: "The Fable form of C5 as a third model program" above. Proposed by the skill writer, taken by the coordinator.
 - `references/batch.md`, "The go": what the batch is for, and why these rungs. `97a9d8ac-2ab9`; the choice is the coordinator's: `e67483f1-9a5d`.
 - `references/delegating.md`, "The Workflow tool": what a prompt says about the work stands in a file beside the script. `7c689500-94b3`, `5d99a077-0a69`. They replace `ac255df2-8712`, as far as it kept the prompts out of his sight. That he hears of a change in one line: the coordinator. Whether a changed prompt needs his yes is open.
-- `SKILL.md`, `references/batch.md` and `references/delegating.md`: shorter words beside these places, to pay for them. The skill writer.
+- `SKILL.md`, "A launch waits": "pilot" for "trial" in the sentence on the cost, the word that the passage now has. The skill writer.

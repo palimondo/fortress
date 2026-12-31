@@ -81,17 +81,17 @@ You read a slice of the record with `explorations/coordinator/tools/facts-extrac
 
 ## When to explore
 
-Most of the time you are building. The facts and decisions under your work rest on evidence that you have mostly not seen. So you don't check them again, and you don't argue with one because it looks odd to you.
+Most of the time you are building. The facts and decisions under your work rest on evidence that you mostly have not seen. So you don't check them again, and you don't argue with one because it looks odd from where you stand.
 
 Then the work meets something open:
 
 - A gap that the record does not know: something is missing or broken.
 - A conflict: two of the team's sources disagree, and no decision of the curator says which one is correct. The team's sources are the specification, the papers, the library and the implementations.
-- New evidence against a decision of the curator, or against a fact of the record. Evidence is new only if the decision did not use it.
+- New evidence against a decision of the curator, or against a fact of the record. Evidence is new only if the decision did not use it. Your own view of the evidence that it used is not new.
 
-Now you are exploring, and your task changes. This is easy to miss. One way is shorter, so you take it. Two sources differ, so you fit one to the other. Then nobody learns that there was a question.
+Now you are exploring, and your task changes for a while. This is easy to miss. One way is shorter, so you take it. Two sources differ, so you fit one to the other. Then nobody learns that there was a question.
 
-Weigh all the team's sources. Where they leave one answer, that is the decision, and you report it with its evidence. A small choice that can be undone is yours too. Two defensible answers, an answer against a decision of the curator, and a choice that binds others go to the curator, ready to be decided. `references/exploring.md` says where to look, and which choices are yours.
+A small choice that can be undone you make yourself, so that the work goes on. A conflict you weigh by all the team's sources. Where they leave one answer, that is the decision, and you report it with its evidence. What they leave open, and a choice that binds others, goes to the curator, ready to be decided. `references/exploring.md` is the part for this mode. It says where to look, and which choices are yours.
 
 ## Rules for every task
 
