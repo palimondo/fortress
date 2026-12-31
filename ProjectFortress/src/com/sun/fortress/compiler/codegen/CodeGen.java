@@ -71,6 +71,9 @@ import com.sun.fortress.nodes.ArrowType;
 import com.sun.fortress.nodes.BaseType;
 import com.sun.fortress.nodes.Block;
 import com.sun.fortress.nodes.BoolArg;
+import com.sun.fortress.nodes.BoolBase;
+import com.sun.fortress.nodes.BoolExpr;
+import com.sun.fortress.nodes.BoolRef;
 import com.sun.fortress.nodes.BooleanLiteralExpr;
 import com.sun.fortress.nodes.BottomType;
 import com.sun.fortress.nodes.CaseClause;
@@ -6548,7 +6551,15 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                     throw new CompilerError("Only handling some static args of generic types in extends clause");
 
                 } else if (sta instanceof BoolArg) {
-                    
+                    BoolExpr be = ((BoolArg) sta).getBoolArg();
+                    if (be instanceof BoolRef && spns.contains(((BoolRef) be).getName().getText())) {
+                        mv2.visitVarInsn(ALOAD, 0);
+                        mv2.visitFieldInsn(GETFIELD, rttiClassName, ((BoolRef) be).getName().getText(), Naming.RTTI_CONTAINER_DESC);
+                        continue;
+                    } else if (be instanceof BoolBase) {
+                        MethodInstantiater.sizeReference(mv2, sta.accept(NamingCzar.spkTagger(null)).getB());
+                        continue;
+                    }
                 } else if (sta instanceof DimArg) {
                     
                 } else if (sta instanceof IntArg) {

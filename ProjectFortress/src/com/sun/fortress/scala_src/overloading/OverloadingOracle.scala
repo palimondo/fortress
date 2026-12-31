@@ -183,7 +183,7 @@ class OverloadingOracle(implicit ta: TypeAnalyzer) extends PartialOrdering[Funct
     val fd1 = if (getStaticParams(fd).isEmpty) fd else clearStaticParams(fd)
     val nta = ta1.extend(getStaticParams(gd), getWhere(gd))
     val sparams = getStaticParams(gd)
-    val sargs = sparams.map(makeInferenceArg)
+    val sargs = sparams.zip(newargs).map { case (p, a) => if (p.getKind.isInstanceOf[KindBool]) a else makeInferenceArg(p) }
     val infTyp = staticInstantiation(sargs, gd, true, true)(ta1).getOrElse(return sparams.map(_ => true))
     val c0 = nta.subtype(fd1, infTyp)
     val ubs: List[CFormula] = sparams.zip(sargs).flatMap { case (p, a) => (a, staticParamBoundType(p)) match {

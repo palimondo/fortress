@@ -12,6 +12,7 @@
 package com.sun.fortress.scala_src.types
 
 import com.sun.fortress.compiler.index._
+import com.sun.fortress.compiler.typechecker.StaticTypeReplacer
 import com.sun.fortress.compiler.Types.ANY
 import com.sun.fortress.compiler.Types.BOTTOM
 import com.sun.fortress.compiler.Types.OBJECT
@@ -172,6 +173,17 @@ class TypeSchemaAnalyzer(implicit val ta: TypeAnalyzer) {
       val tsa = extend(getStaticParams(s), getWhere(s))
       val ss = clearStaticParams(s)
       tsa.subEDsolution(ss, t)
+    // t has a boolean static parameter, for which there is no inference variable: its
+    // argument is a boolean that s names, or any where t names the parameter nowhere
+    case (s, t) if getStaticParams(t).exists(_.getKind.isInstanceOf[KindBool]) =>
+      val i = getStaticParams(t).indexWhere(_.getKind.isInstanceOf[KindBool])
+      val (before, p :: after) = getStaticParams(t).splitAt(i)
+      booleansIn(s).view.map(b => {
+        val arg = NF.makeBoolArg(NU.getSpan(p), b, p.isLifted)
+        val at = new StaticTypeReplacer(toJavaList(List(p)), toJavaList(List[StaticArg](arg)))
+        val rest = insertStaticParams(at.replaceIn(clearStaticParams(t)), (before ++ after).map(at.replaceStaticParam(_)))
+        subEDsolution(s, rest).map { case (u, args) => (u, args.patch(i, List(arg), 0)) }
+      }).find(_.isDefined).flatten
     // s has static parameters and t does not
     case (s, t) if !t.getInfo.getStaticParams.isEmpty =>
       /* Try and infer an instantiation sigma of t such that 
@@ -187,6 +199,19 @@ class TypeSchemaAnalyzer(implicit val ta: TypeAnalyzer) {
 //  println("subED returns " + result)
   result }
   
+  /** The boolean static arguments that t holds; true where it holds none. */
+  private def booleansIn(t: Type): List[BoolExpr] = {
+    val found = new scala.collection.mutable.LinkedHashSet[BoolExpr]()
+    object booleans extends Walker {
+      override def walk(node: Any): Any = node match {
+        case SBoolArg(_, _, b) => found += b; node
+        case _ => super.walk(node)
+      }
+    }
+    booleans(t)
+    if (found.isEmpty) List(NF.makeBoolBase(NU.getSpan(t), false, true)) else found.toList
+  }
+
   def equivalentED(s: Type, t: Type) = {
     val sr = alphaRenameTypeSchema(s, ta.env)
     val tr = alphaRenameTypeSchema(t, ta.env)
@@ -620,10 +645,10 @@ class TypeSchemaAnalyzer(implicit val ta: TypeAnalyzer) {
     // Verify that the image environment can prove that each variable's image
     // is a subtype of all its bounds' images, one bound at a time. An image
     // variable is a subtype of each bound it was given above without a proof.
-    // Sizes have no bounds; a nat or int parameter is kept as it is, and so is an
-    // opr parameter, which names an operator and is read as no inference variable.
+    // Sizes have no bounds; a nat or int parameter is kept as it is, and so are a bool
+    // parameter and an opr parameter, which names an operator and is read as no inference variable.
     val sizeSparams = sparams.filter(sp => sp.getKind.isInstanceOf[KindNat] || sp.getKind.isInstanceOf[KindInt] ||
-                                           sp.getKind.isInstanceOf[KindOp])
+                                           sp.getKind.isInstanceOf[KindOp] || sp.getKind.isInstanceOf[KindBool])
     def declared(y: Type, b: Type) = rimageSparams.exists {
       case SStaticParam(_, _, n, bds, _, _, _, _:KindType, _) =>
         y.isInstanceOf[VarType] && y.asInstanceOf[VarType].getName == n && bds.contains(b)
