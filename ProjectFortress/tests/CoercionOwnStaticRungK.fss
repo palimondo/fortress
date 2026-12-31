@@ -1,0 +1,51 @@
+component CoercionOwnStaticRungK
+export Executable
+
+(*) explorations/compile-ladder/rung-inference-walk/REPORT.md
+
+trait TagO[\S\]
+  getter s(): String
+end
+object TagOOf[\S\](s0: String) extends TagO[\S\]
+  getter s(): String = s0
+end
+trait WideO[\T\]
+  coerce[\S\](x: TagO[\S\]) = WideOOf[\T\](x.s)
+  getter s(): String
+end
+object WideOOf[\T\](s0: String) extends WideO[\T\]
+  getter s(): String = s0
+end
+
+fO(x: WideO[\ZZ32\]): String = x.s
+
+(* A type without static parameters. Two of its coercions apply to a TagO that is a Mark: the
+   narrower one is taken. *)
+trait Mark[\S\] extends TagO[\S\] end
+object MarkOf[\S\](s0: String) extends Mark[\S\]
+  getter s(): String = s0
+end
+trait PlainO
+  coerce[\S\](x: TagO[\S\]) = PlainOOf(x.s)
+  coerce[\S\](x: Mark[\S\]) = PlainOOf("mark " x.s)
+  getter s(): String
+end
+object PlainOOf(s0: String) extends PlainO
+  getter s(): String = s0
+end
+
+fP(x: PlainO): String = x.s
+fG[\T\](x: WideO[\T\], y: T): String = x.s
+viaG[\V\](y: V): String = fG[\V\](TagOOf[\String\]("in a generic"), y)
+
+run(): () = do
+    println("REACHED")
+    assert(fO(WideOOf[\ZZ32\]("direct")), "direct", "control: a WideO where a WideO is declared")
+    assert(fO(TagOOf[\String\]("coerced")), "coerced", "a generic trait's coercion with its own static parameter converts; conversions-coercions.tex, sections \"Principles of Coercion\" and \"Coercion Declarations\"")
+    assert(fP(TagOOf[\String\]("plain")), "plain", "a coercion with a static parameter of its own, to a type without any")
+    assert(fP(MarkOf[\ZZ32\]("narrow")), "mark narrow", "of two such coercions the more specific one converts")
+    assert(viaG[\ZZ32\](3), "in a generic", "the trait's static argument is the caller's own static parameter")
+    println("PASS")
+  end
+
+end

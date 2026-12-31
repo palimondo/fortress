@@ -1,0 +1,24 @@
+(* A call that opens a value to its size compiles and runs as an operand of juxtaposition, as it does bound to a variable (trait-parameters.tex, section "Nat and Int Parameters"). *)
+component OneLibraryOpenedSizeAsOperand
+export Executable
+import NatReflect.{...}
+
+grown(k: ZZ32): ZZ32 = k + 1
+sizePlus[\nat k\](x: ZZ32, v: N[\k\]): ZZ32 = k + x
+sizeBeside[\T, nat k\](x: T, v: N[\k\]): ZZ32 = k
+named[\nat k\](x: ZZ32, v: N[\k\]): String = "a number, " k
+named[\nat k\](x: Any, v: N[\k\]): String = "any, " k
+anyOf(): Any = 3
+inGeneric[\T, nat m\](x: T, v: N[\m\], open: NatParam): String = "" sizeBeside(x, open) " " sizeBeside(x, v)
+
+run(): () = do
+  n = grown(4)
+  assert(("size " sizePlus(1, reflect(n))) = "size 6", "the operand's call opens reflect(n)")
+  assert(("size " sizePlus(sizePlus(1, reflect(n)), reflect(n + 1))) = "size 12", "a call that opens a value among its arguments")
+  assert(("size " sizeBeside("s", reflect(n))) = "size 5", "a type parameter beside the size")
+  assert(("" named(anyOf(), reflect(n))) = "a number, 5", "of two declarations, the one that the arguments fit when the call runs")
+  assert(inGeneric("s", reflect(n), reflect(n + 2)) = "7 5", "in a generic function, whose own size is not opened")
+  println("PASS")
+end
+
+end

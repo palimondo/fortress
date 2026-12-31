@@ -1,0 +1,34 @@
+(* A size that only a type parameter's bound names is fixed where an argument fixes the type parameter: n = 1 for a Tag[\O\], since O extends X[\1\] (inference.tex, section "The Static Arguments of a Call"). So is a variable of the where clause, in a method, and at the static parameter of the generic function that calls. *)
+component SizeFixedThroughBound
+export Executable
+
+trait X[\nat n\] end
+trait Y[\nat n\] end
+object O extends {X[\1\]} end
+object P extends {X[\3\], Y[\5\]} end
+object Tag[\T\](v: ZZ32) end
+
+sizeOf[\nat n, U extends X[\n\]\](x: Tag[\U\]): ZZ32 = n
+sizes[\nat n, nat m, U extends X[\n\], V extends Y[\m\]\](x: Tag[\U\], y: Tag[\V\]): ZZ32 = 10 n + m
+sizeOfX[\nat k\](x: X[\k\]): ZZ32 = k
+whereSize[\U\](x: Tag[\U\], u: U): ZZ32 where [\nat n\] { U extends X[\n\] } = do y: X[\n\] = u; sizeOfX(y) end
+trait In[\A\]
+  dotted[\nat n, U extends X[\n\]\](x: Tag[\U\], a: A): ZZ32 = n
+  functional[\nat n, U extends X[\n\]\](self, x: Tag[\U\]): ZZ32 = n
+end
+object Within[\A\] extends In[\A\] end
+inGeneric[\nat m, S extends X[\m\], A\](t: Tag[\S\], a: A, w: Within[\A\]): ZZ32 =
+  100 sizeOf(t) + 10 w.dotted(t, a) + functional(w, t)
+
+run(): () = do
+  assert(sizeOf(Tag[\O\](5)), 1, "the instance at n = 1 and U = O is applicable")
+  assert(sizes(Tag[\O\](5), Tag[\P\](5)), 15, "two sizes, each in the bound of another type parameter")
+  assert(whereSize(Tag[\P\](5), P), 3, "a variable of the where clause")
+  w = Within[\String\]
+  assert(w.dotted(Tag[\P\](5), "a"), 3, "a dotted method")
+  assert(functional(w, Tag[\P\](5)), 3, "a functional method")
+  assert(inGeneric(Tag[\P\](5), "a", w), 333, "at a static parameter")
+  println("PASS")
+end
+
+end

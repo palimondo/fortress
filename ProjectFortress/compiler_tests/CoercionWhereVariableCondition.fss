@@ -1,0 +1,49 @@
+(* A coercion applies where its size condition holds at the value that the argument's type fixes for the where-clause variable, as a function under the same clause does. The variable is read in the coercion's body, fixed by a constraint or by the parameter's type, in a coercion of a generic type, and at the static parameter of the generic function that converts (trait-parameters.tex, section "Where Clauses"). *)
+component CoercionWhereVariableCondition
+export Executable
+
+trait X[\nat n\] end
+object O extends {X[\1\]} end
+object P extends {X[\3\]} end
+object Tag[\nat n\](v: ZZ32) end
+sizeOfX[\nat k\](x: X[\k\]): ZZ32 = k
+sizeOfTag[\nat k\](t: Tag[\k\]): ZZ32 = k
+
+value object Word(bits: ZZ32)
+  coerce[\U\](x: U) where [\nat n\] { U extends {X[\n\]}, n >= 1 } = Word(do y: X[\n\] = x; 5 sizeOfX(y) end)
+end
+value object Large(bits: ZZ32)
+  coerce[\U\](x: U) where [\nat n\] { U extends {X[\n\]}, n >= 2 } = Large(2)
+end
+value object Small(bits: ZZ32)
+  coerce[\U\](x: U) where [\nat n\] { U extends {X[\n\]}, n < 2 } = Small(1)
+end
+take(w: Large): ZZ32 = w.bits
+take(w: Small): ZZ32 = w.bits
+
+value object Read(bits: ZZ32)
+  coerce(x: Tag[\n\]) where [\nat n\] { n >= 1 } = Read(x.v + sizeOfTag(x))
+end
+value object Of[\T\](item: ZZ32)
+  coerce(x: Tag[\n\]) where [\nat n\] = Of[\T\](x.v + sizeOfTag(x))
+end
+inGeneric[\nat m, T\](t: Tag[\m\], u: T): ZZ32 where { m >= 1 } = do
+    r: Read = t
+    o: Of[\T\] = t
+    r.bits + o.item
+  end
+
+run(): () = do
+  w: Word = O
+  assert(w.bits, 5, "the condition n >= 1 holds at n = 1")
+  assert(take(P), 2, "of two conditions, the one that holds at n = 3")
+  assert(take(O), 1, "of two conditions, the one that holds at n = 1")
+  r: Read = Tag[\2\](5)
+  assert(r.bits, 7, "the parameter's type fixes the variable")
+  o: Of[\String\] = Tag[\2\](5)
+  assert(o.item, 7, "in a generic type")
+  assert(inGeneric(Tag[\2\](5), "s"), 14, "at a static parameter")
+  println("PASS")
+end
+
+end

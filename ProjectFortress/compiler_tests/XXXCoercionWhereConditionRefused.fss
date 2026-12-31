@@ -1,0 +1,27 @@
+(* A coercion does not apply where a constraint of its where clause fails: on a static parameter of its own, on one of its type's, or on a size that the argument's type fixes for a variable of the clause (trait-parameters.tex, section "Where Clauses"). *)
+component XXXCoercionWhereConditionRefused
+export Executable
+
+trait Shape end
+object Octet end
+object Tag[\T\](n: ZZ32) end
+value object Word(bits: ZZ32)
+  coerce[\U\](x: Tag[\U\]) where { U extends Shape } = Word(x.n)
+end
+value object Held[\T\](bits: ZZ32)
+  coerce(x: Tag[\T\]) where { T extends Shape } = Held[\T\](x.n)
+end
+trait X[\nat n\] end
+object O extends {X[\1\]} end
+value object Large(bits: ZZ32)
+  coerce[\U\](x: U) where [\nat n\] { U extends {X[\n\]}, n >= 2 } = Large(2)
+end
+
+run(): () = do
+  own: Word = Tag[\Octet\](5)
+  ofType: Held[\Octet\] = Tag[\Octet\](5)
+  size: Large = O
+  println(own.bits + ofType.bits + size.bits)
+end
+
+end

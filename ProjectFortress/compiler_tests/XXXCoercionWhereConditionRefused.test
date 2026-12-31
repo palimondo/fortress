@@ -1,0 +1,3 @@
+tests=XXXCoercionWhereConditionRefused
+compile
+compile_err_matches=(?s).*Right-hand side has type Tag\\[\\\\Octet\\\\\\], but declared type is Word.*Right-hand side has type Tag\\[\\\\Octet\\\\\\], but declared type is Held\\[\\\\Octet\\\\\\].*Right-hand side has type O, but declared type is Large.*
