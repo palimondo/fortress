@@ -1,9 +1,20 @@
-(* A tuple expression passed at a type parameter bounded by Object is a static error, since a tuple is no Object (types-vals-vars.tex, section "Relationships between Types"). *)
+(* A tuple passed at a type parameter bounded by Object is a static error, since a tuple is no Object: written as one argument or as two, at a function, a functional method and a dotted method of a generic trait, and in a generic declaration at its own type parameter (types-vals-vars.tex, section "Relationships between Types"). *)
 component XXXGenericBoundObjectTupleCompiled
 export Executable
 
 k[\T extends Object\](x: T): ZZ32 = 1
+
+trait Holds[\S\]
+  dotted[\T extends Object\](x: T): ZZ32 = 2
+  functional[\T extends Object\](self, x: T): ZZ32 = 3
+end
+object Holder[\S\]() extends Holds[\S\] end
+
 pick(a: ZZ32, s: String): ZZ32 = k((a, s))
+pickTwo(a: ZZ32, s: String): ZZ32 = k(a, s)
+inGeneric[\S extends Object\](h: Holder[\S\], s: S): ZZ32 = k((s, s))
+atDotted[\S extends Object\](h: Holder[\S\], s: S): ZZ32 = h.dotted(s, s)
+atFunctional[\S extends Object\](h: Holder[\S\], s: S): ZZ32 = functional(h, (s, s))
 
 run(): () = println(pick(1, "s"))
 

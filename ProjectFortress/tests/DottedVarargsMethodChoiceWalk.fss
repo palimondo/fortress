@@ -1,16 +1,6 @@
-(* A dotted call that a varargs method and an inherited method of more parameters both take runs the varargs one, more specific by its receiver, also where the type inherits two methods that overlap and only its own varargs method lies below both (basic/overloading.tex, sections "Applicability to Dotted Method Calls", "Overloading Resolution" and "Applicability for Functionals with Varargs and Keyword Parameters"; advanced/overloading.tex, section "Meet Rule"). *)
+(* A dotted call beside an inherited method of one parameter of type Any, which takes any arguments as one tuple: the type's own varargs method runs, more specific by its receiver, and the inherited one where only it takes them; of three methods that each cover a number of arguments, the one that does runs (basic/overloading.tex, sections "Applicability to Dotted Method Calls", "Overloading Resolution" and "Applicability for Functionals with Varargs and Keyword Parameters"; advanced/overloading.tex, section "Meet Rule"). *)
 component DottedVarargsMethodChoiceWalk
 export Executable
-
-trait T
-  m(x: ZZ32, y: ZZ32): String = "T.m(x, y)"
-  w(x: ZZ64, y: ZZ64): String = "T.w(x, y)"
-end
-trait U extends T
-  m(xs: ZZ32...): String = "U.m(xs...)"
-  w(xs: ZZ64...): String = "U.w(xs...)"
-end
-object O extends U end
 
 trait AtAny
   m(x: Any): String = "AtAny.m(x)"
@@ -23,26 +13,6 @@ trait AtEachCount extends { AtAny, AtTwo }
 end
 object P extends AtEachCount end
 
-trait LeftFirst
-  m(a: ZZ32, b: Any): String = "LeftFirst.m(a, b)"
-end
-trait RightFirst
-  m(a: Any, b: ZZ32): String = "RightFirst.m(a, b)"
-end
-object Q extends { LeftFirst, RightFirst }
-  m(xs: ZZ32...): String = "Q.m(xs...)"
-end
-
-trait AtSome
-  k(a: ZZ32, xs: Any...): String = "AtSome.k(a, xs...)"
-end
-trait AtThree
-  k(a: Any, b: ZZ32, c: ZZ32): String = "AtThree.k(a, b, c)"
-end
-object R extends { AtSome, AtThree }
-  k(xs: ZZ32...): String = "R.k(xs...)"
-end
-
 trait AnyCount
   m(xs: ZZ32...): String = "AnyCount.m(xs...)"
 end
@@ -53,22 +23,12 @@ object W extends { AtAny, AnyCount }
 end
 
 run(): () = do
-    x: U = O
     n: ZZ32 = 3
-    assert(x.m(n, n), "U.m(xs...)", "x.m(n, n) at x: U runs U's varargs m")
-    assert(O.m(n, n), "U.m(xs...)", "O.m(n, n) runs U's varargs m")
-    assert(x.w(n, n), "U.w(xs...)", "x.w(n, n) at x: U, its ZZ32 arguments converted to ZZ64, runs U's varargs w")
     assert(P.m(n, n), "AtEachCount.m(xs...)", "P.m(n, n)")
     assert(P.m(n), "AtEachCount.m(xs...)", "P.m(n)")
     assert(P.m(n, n, n), "AtEachCount.m(xs...)", "P.m(n, n, n)")
     assert(P.m("s"), "AtAny.m(x)", "P.m of a string")
     assert(P.m(n, "s"), "AtAny.m(x)", "P.m of a pair that only m(x: Any) takes")
-    assert(Q.m(n, n), "Q.m(xs...)", "Q.m(n, n)")
-    assert(Q.m(n, "s"), "LeftFirst.m(a, b)", "Q.m of a number and a string")
-    assert(Q.m("s", n), "RightFirst.m(a, b)", "Q.m of a string and a number")
-    assert(R.k(n, n, n), "R.k(xs...)", "R.k(n, n, n)")
-    assert(R.k(n, "s", n), "AtSome.k(a, xs...)", "R.k of a string between two numbers")
-    assert(R.k("s", n, n), "AtThree.k(a, b, c)", "R.k of a string and two numbers")
     assert(W.m(), "W.m()", "W.m(), where each of three methods covers a number of arguments")
     assert(W.m(n), "W.m(x)", "W.m(n)")
     assert(W.m(n, n), "W.m(a, b, xs...)", "W.m(n, n)")

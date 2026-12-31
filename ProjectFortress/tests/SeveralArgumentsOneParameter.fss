@@ -1,0 +1,65 @@
+(* A declaration of one parameter takes several arguments as one tuple where the parameter's type holds it: Any, Index, a type parameter or a tuple type, for functions, functional and dotted methods, also in a generic declaration at its own type parameter, and where another declaration would take them only converted (basic/overloading.tex, section "Applicability to Named Functional Calls"; basic/types-vals-vars.tex, section "Tuple Types"). *)
+component SeveralArgumentsOneParameter
+export Executable
+
+atIndex(x: Index): String = "index " x
+atAny(x: Any): String = "any " x
+atParam[\T\](x: T): String = "param " x
+atPair(x: (ZZ64, ZZ64)): String = "pair " x
+
+trait Takes[\E\]
+  dottedIndex(x: Index): String = "index " x
+  dottedAny(x: Any): String = "any " x
+  dottedParam[\T\](x: T): String = "param " x
+  dottedPair(x: (E, E)): String = "pair " x
+  functionalIndex(self, x: Index): String = "index " x
+  functionalAny(self, x: Any): String = "any " x
+  functionalParam[\T\](self, x: T): String = "param " x
+  functionalPair(self, x: (E, E)): String = "pair " x
+end
+object Taker[\E\]() extends Takes[\E\] end
+
+indexIn[\S extends Index\](t: Taker[\S\], s: S): String = atIndex(s, s) || t.dottedIndex(s, s) || functionalIndex(t, (s, s))
+othersIn[\S\](t: Taker[\S\], s: S): String =
+  atAny(s, s) || atParam(s, s) || t.dottedAny(s, s) || t.dottedParam(s, s) || t.dottedPair(s, s) || functionalPair(t, (s, s))
+
+either(x: Any): String = "one value"
+either(a: ZZ64, b: ZZ64): String = "two numbers"
+either[\T\](k: String, x: T): String = "a string and a value"
+
+trait Chooses
+  choose(x: Any): String = "one value"
+  choose(a: ZZ64, b: ZZ64): String = "two numbers"
+end
+object Chooser extends Chooses end
+
+run(): () = do
+    n: ZZ32 = 3
+    k: ZZ64 = widen(4)
+    p = (n, n)
+    assert(atIndex(n, n), "index (3,3)", "two arguments at Index")
+    assert(atIndex((n, n)), "index (3,3)", "a tuple expression at Index")
+    assert(atIndex(p), "index (3,3)", "a pair's name at Index")
+    assert(atAny(n, n), "any (3,3)", "two arguments at Any")
+    assert(atParam(n, n), "param (3,3)", "two arguments at a type parameter")
+    assert(atPair(n, k), "pair (3,4)", "two arguments at a pair type, the first converted")
+    t = Taker[\ZZ32\]()
+    assert(t.dottedIndex(n, n), "index (3,3)", "two arguments at a dotted method's Index")
+    assert(t.dottedAny(n, n), "any (3,3)", "two arguments at a dotted method's Any")
+    assert(t.dottedParam(n, n), "param (3,3)", "two arguments at a dotted method's type parameter")
+    assert(t.dottedPair(n, n), "pair (3,3)", "two arguments at a dotted method's pair type")
+    assert(functionalIndex(t, (n, n)), "index (3,3)", "a pair beside self at Index")
+    assert(functionalAny(t, (n, n)), "any (3,3)", "a pair beside self at Any")
+    assert(functionalParam(t, (n, n)), "param (3,3)", "a pair beside self at a type parameter")
+    assert(functionalPair(t, (n, n)), "pair (3,3)", "a pair beside self at a pair type")
+    assert(indexIn(t, n), "index (3,3)index (3,3)index (3,3)", "Index in a generic function")
+    assert(othersIn(t, n), "any (3,3)param (3,3)any (3,3)param (3,3)pair (3,3)pair (3,3)", "the others in a generic function")
+    assert(either(n, n), "one value", "two arguments that would convert at the other declaration")
+    assert(either(k, n), "one value", "two arguments of which one would convert")
+    assert(either(k, k), "two numbers", "two arguments that fit it as they are")
+    assert(either("s", n), "a string and a value", "a string and a number")
+    assert(Chooser.choose(n, k), "one value", "two arguments of which one would convert at a dotted method")
+    assert(Chooser.choose(k, k), "two numbers", "two arguments that fit it as they are at a dotted method")
+  end
+
+end
