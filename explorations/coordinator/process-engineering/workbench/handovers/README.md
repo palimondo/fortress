@@ -1,4 +1,4 @@
-<!-- The lens `handovers`, planned and not built: the level above the episodes. One file for each handover of our work, told through all the months, as the input for the rewrite of the skills before the next climb batch. The curator approved the principle, the six handovers and this summary on 31 December 2026, 22:17 to 22:30 UTC. -->
+<!-- The lens `handovers`, planned and not built: the level above the episodes. One file for each handover of our work, told through all the months, as the input for the rewrite of the skills before the next climb batch. The curator approved the principle, the six handovers and this summary on 31 December 2026, between 22:16 and 22:19 UTC. -->
 
 # The handover lens
 
