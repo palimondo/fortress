@@ -1,0 +1,15 @@
+component We4
+export Executable
+object Two(a: ZZ32, b: ZZ32) end
+opr +(x: (ZZ32, ZZ32), y: (ZZ32, ZZ32)): (ZZ32, ZZ32) = do
+    (a, b) = x
+    (c, d) = y
+    (a + d, b + c)
+  end
+run(): () = do
+    var a: ZZ32 = 1
+    var b: ZZ32 = 2
+    (a, b) += (10, 20)
+    println(a); println(b)
+end
+end

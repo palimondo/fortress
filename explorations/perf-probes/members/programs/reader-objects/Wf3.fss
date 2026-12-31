@@ -1,0 +1,13 @@
+component Wf3
+export Executable
+trait Vec[\T extends Any, nat n\]
+    size(): ZZ32
+    more[\nat m\](o: Vec[\T, m\]): Vec[\T, n + m\] = object extends Vec[\T, n + m\]
+            size(): ZZ32 = 7
+        end
+end
+object One[\T extends Any\](t: T) extends Vec[\T, 1\]
+    size(): ZZ32 = 1
+end
+run(): () = println(One[\ZZ32\](1).more[\1\](One[\ZZ32\](1)).size())
+end

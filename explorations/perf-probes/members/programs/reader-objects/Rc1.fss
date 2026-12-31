@@ -1,0 +1,78 @@
+(* names declared again: refused, or the nearer one *)
+component Rc1
+export Executable
+trait S
+    step(k: ZZ32): ZZ32
+end
+trait Has
+    getter x(): ZZ32 = 100
+    ask(): ZZ32
+end
+trait HasM
+    m(): ZZ32 = 200
+    askm(): ZZ32
+end
+(* the parameter k of the method is the variable around *)
+a1(): ZZ32 = do
+    var k: ZZ32 = 1
+    o = object extends S
+          step(k: ZZ32): ZZ32 = k + 1
+        end
+    o.step(50)
+end
+a2(): ZZ32 = do
+    var j: ZZ32 = 1
+    o = object extends S
+          step(k: ZZ32): ZZ32 = do f = fn (j: ZZ32): ZZ32 => j + k; f(500) end
+        end
+    o.step(50)
+end
+a3(): ZZ32 = do
+    var j: ZZ32 = 1
+    o = object extends S
+          step(k: ZZ32): ZZ32 = do j: ZZ32 = 700; j + k end
+        end
+    o.step(50)
+end
+a4(): ZZ32 = do
+    var j: ZZ32 = 1
+    o = object extends S
+          step(k: ZZ32): ZZ32 = SUM[j <- 0#4] (j + k)
+        end
+    o.step(50)
+end
+a5(): ZZ32 = do
+    var j: ZZ32 = 1
+    o = object extends S
+          step(k: ZZ32): ZZ32 = do g(j: ZZ32): ZZ32 = j + 1; g(k) end
+        end
+    o.step(50)
+end
+a6(x: ZZ32): Has = object extends Has
+        ask(): ZZ32 = x
+    end
+a7(): ZZ32 = do
+    m(): ZZ32 = 3
+    o = object extends HasM
+          askm(): ZZ32 = m()
+        end
+    o.askm()
+end
+a8(x: ZZ32): ZZ32 = do
+    o = object extends S
+          x: ZZ32 = x + 1
+          step(k: ZZ32): ZZ32 = x
+        end
+    o.step(50)
+end
+run(): () = do
+    println(a1())
+    println(a2())
+    println(a3())
+    println(a4())
+    println(a5())
+    println(a6(1).ask())
+    println(a7())
+    println(a8(1))
+end
+end

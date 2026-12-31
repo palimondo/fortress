@@ -1,4 +1,4 @@
-(* A generic functional method of a trait with static parameters overridden in a subtrait and inherited by an object: the program is valid and the call runs the subtrait's declaration. *)
+(* A generic functional method of a trait overridden below it: the program is valid and the call runs the overriding declaration, also where the two types have other static parameters, or have them in another order. *)
 component GenericTraitFunctionalMethodOverride
 export Executable
 
@@ -11,9 +11,27 @@ end
 object P(y: ZZ32) extends Cond[\ZZ32\]
 end
 
+trait Tag
+    tag[\T extends Any\](self, t: T): T
+end
+object Tagged[\E extends Any\](e: E) extends Tag
+    tag[\U extends Any\](self, u: U): U = u
+end
+
+trait Two[\A extends Any, B extends Any\]
+    pick[\T extends Any\](self, t: T): (A, T)
+end
+object Turned[\C extends Any, D extends Any\](c: C, d: D) extends Two[\D, C\]
+    pick[\U extends Any\](self, u: U): (D, U) = (d, u)
+end
+
 run(): () = do
     p = P(3)
     assert(gen[\String\](p, 3, fn (q: ZZ32): String => "gen"), "gen", "the subtrait's generic functional method runs")
+    assert(tag[\String\](Tagged[\ZZ32\](1), "t"), "t", "a generic object's below a trait without static parameters")
+    (d, u) = pick[\ZZ32\](Turned[\ZZ32, String\](1, "d"), 2)
+    assert(d, "d", "an object's below a trait whose static parameters it gives in another order")
+    assert(u, 2, "the method's own static parameter there")
     println("PASS")
 end
 end

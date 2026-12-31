@@ -1,0 +1,84 @@
+(* conditional supertypes: two conditions, nested, in a generic method of a generic trait, condition around, method where, capture of values at the condition *)
+component Sa1
+export Executable
+trait Shape
+    getter nm(): String = "shape"
+end
+trait Heavy
+    weighs(): ZZ32
+end
+trait Red
+    red(): String
+end
+object Stone extends { Heavy, Red }
+    weighs(): ZZ32 = 3
+    red(): String = "r"
+end
+object Lead extends Heavy
+    weighs(): ZZ32 = 9
+end
+object Rose extends Red
+    red(): String = "rr"
+end
+object Air end
+trait HasW
+    w(): ZZ32
+end
+trait HasR
+    r(): String
+end
+(* two conditions *)
+two[\T extends Object\](x: T): Shape = object extends { Shape, HasW where { T extends Heavy }, HasR where { T extends Red } }
+       w(): ZZ32 = 2
+       r(): String = "two"
+    end
+tell(s: Shape): String = do
+    a = typecase s of
+        h: HasW => "w" || h.w()
+        else => "-"
+      end
+    b = typecase s of
+        h: HasR => "r" || h.r()
+        else => "-"
+      end
+    a || b
+  end
+(* the condition of a generic trait's method *)
+trait Box[\T extends Object\]
+    getter v(): T
+    asLoad(k: ZZ32): Shape = do
+        me = self
+        object extends { Shape, HasW where { T extends Heavy } }
+          var calls: ZZ32 = 0
+          w(): ZZ32 = do calls := calls + 1; k + calls + inner().w() end
+          inner(): HasW = object extends HasW
+               w(): ZZ32 = do calls := calls + 10; 1000 + calls end
+            end
+        end
+      end
+    whenHeavy(k: ZZ32): HasW where { T extends Heavy } = do
+        me = self
+        object extends HasW
+           w(): ZZ32 = me.v.weighs() + k
+        end
+      end
+end
+object B[\T extends Object\](x: T) extends Box[\T\]
+    getter v(): T = x
+end
+(* nested: an expression inside a conditional one, itself conditional over another parameter *)
+nest[\T extends Object, U extends Object\](t: T, u: U): Shape = object extends { Shape, HasW where { T extends Heavy } }
+      getter nm(): String = tell(object extends { Shape, HasR where { U extends Red } }
+                 r(): String = "in" 
+              end)
+      w(): ZZ32 = t.weighs()
+    end
+run(): () = do
+    println(tell(two[\Stone\](Stone)) || " " || tell(two[\Lead\](Lead)) || " " || tell(two[\Rose\](Rose)) || " " || tell(two[\Air\](Air)))
+    s = B[\Stone\](Stone).asLoad(5)
+    println(tell(s)); println(tell(s))
+    println(tell(B[\Air\](Air).asLoad(5)))
+    println(B[\Lead\](Lead).whenHeavy(1).w())
+    println(tell(nest(Stone, Rose)) || nest(Stone, Rose).nm)
+end
+end

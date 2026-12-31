@@ -1,0 +1,11 @@
+component We3
+export Executable
+trait Sized[\T extends Any, nat n\]
+    size(): ZZ32
+end
+object Vec[\T extends Any, nat n\](t: T) extends Sized[\T, n\]
+    size(): ZZ32 = n
+    plus[\nat m\](v: Vec[\T, m\]): Vec[\T, n + m\] = Vec[\T, n + m\](t)
+end
+run(): () = println(Vec[\ZZ32, 2\](1).plus[\3\](Vec[\ZZ32, 3\](1)).size())
+end

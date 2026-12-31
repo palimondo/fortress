@@ -203,9 +203,10 @@ class OverloadingOracle(implicit ta: TypeAnalyzer) extends PartialOrdering[Funct
   // static parameters of their own, those are of the same kinds, position by position,
   // and x's return type is a subtype of y's when y's own static parameters are read as
   // x's, position by position, as a call that writes its static arguments hands them to
-  // whichever declaration of that many parameters dispatch reaches.  Declarations with
-  // different numbers of static parameters are not handed each other's.  The caller
-  // checks that x is more specific than y.
+  // whichever declaration of that many parameters dispatch reaches.  The static parameters
+  // of the type that declares y are read as they are at x's domain, for no call writes them.
+  // Declarations with different numbers of static parameters are not handed each other's.
+  // The caller checks that x is more specific than y.
   def satisfiesPositionalRule(x: ArrowType, y: ArrowType): Boolean = {
     def own(a: ArrowType) = toList(a.getInfo.getStaticParams).filter(!_.isLifted)
     val (xo, yo) = (own(x), own(y))
@@ -213,13 +214,32 @@ class OverloadingOracle(implicit ta: TypeAnalyzer) extends PartialOrdering[Funct
     if (xo.zip(yo).exists { case (p, q) => p.getKind.getClass != q.getKind.getClass }) return false
     (alphaRenameTypeSchema(x, ta.extend(toList(x.getInfo.getStaticParams), None).env),
      alphaRenameTypeSchema(y, ta.extend(toList(y.getInfo.getStaticParams), None).env)) match {
-      case (SArrowType(STypeInfo(_, _, sp1, _), _, r1, _, _, _),
-            SArrowType(STypeInfo(_, _, sp2, _), _, r2, _, _, _)) =>
-        val nta = ta.extend(sp1 ++ sp2.filter(_.isLifted), None)
-        val str = new StaticTypeReplacer(sp2.filter(!_.isLifted),
-                                          sp1.filter(!_.isLifted).map(p => staticParamToArg(p)))
+      case (fa@SArrowType(STypeInfo(_, _, sp1, _), _, r1, _, _, _),
+            ga@SArrowType(STypeInfo(_, _, sp2, _), _, r2, _, _, _)) =>
+        // The renaming keeps the static parameters' order, and not which of them are lifted.
+        def split(a: ArrowType, renamed: List[StaticParam]) = {
+          val (lifted, own) = toList(a.getInfo.getStaticParams).zip(renamed).partition(_._1.isLifted)
+          (lifted.map(_._2), own.map(_._2))
+        }
+        val own1 = split(x, sp1)._2
+        val (lifted2, own2) = split(y, sp2)
+        val atDomain: List[(StaticParam, StaticArg)] =
+          if (lifted2.isEmpty) Nil
+          else sa.subEDsolution(sa.makeDomainWithSelfFromArrow(fa), sa.makeDomainWithSelfFromArrow(ga)) match {
+            case Some((_, args)) => sp2.zip(args).filter { case (p, a) => lifted2.contains(p) && !isUnsolved(a) }
+            case None => Nil
+          }
+        val nta = ta.extend(sp1 ++ lifted2.filterNot(p => atDomain.exists(_._1 eq p)), None)
+        val str = new StaticTypeReplacer(own2 ++ atDomain.map(_._1),
+                                         own1.map(p => staticParamToArg(p)) ++ atDomain.map(_._2))
         isTrue(nta.subtype(r1, str.replaceIn(r2)))(nta)
     }
+  }
+
+  // A size that the relation of two domains leaves unsolved.
+  private def isUnsolved(a: StaticArg): Boolean = a match {
+    case SIntArg(_, _, _: _InferenceVarInt) => true
+    case _ => false
   }
 
   // The Meet Rule's closed-trait case, for fa and ga without static parameters, whose

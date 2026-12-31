@@ -1,0 +1,29 @@
+(* an exit that names no label *)
+component Rh1
+export Executable
+trait T
+  m(val: ZZ32): ZZ32
+end
+func(x: ZZ32): ZZ32 =
+   label inner
+      t = object extends T
+             m(val: ZZ32): ZZ32 = exit with (val + x)
+          end
+      t.m(3) + 1000
+   end inner
+func2(x: ZZ32): ZZ32 =
+   label outer
+     y = label inner
+      t = object extends T
+             m(val: ZZ32): ZZ32 = if val > 0 then exit with (val + x) else 0 end
+          end
+      t.m(x) + 1000
+     end inner
+     y + 1
+   end outer
+run(): () = do
+   println(func(3))
+   println(func2(3))
+   println(func2(0))
+end
+end

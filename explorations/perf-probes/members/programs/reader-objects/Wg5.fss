@@ -1,0 +1,13 @@
+component Wg5
+export Executable
+trait Cell[\X extends Any\]
+    got(): String
+end
+mk[\T extends Any\](): String = (object extends Cell[\T\]
+        got(): String = "T"
+    end).got()
+sz[\nat m\](): ZZ32 = (object extends Object
+        got(): ZZ32 = m
+    end).got()
+run(): () = do println(mk[\ZZ32\]()); println(sz[\4\]()) end
+end

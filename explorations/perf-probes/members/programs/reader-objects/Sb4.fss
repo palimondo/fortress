@@ -1,0 +1,38 @@
+(* also do, spawn, local generic function, parallel loop with expressions of their own *)
+component Sb4
+export Executable
+trait Ctr
+    up(k: ZZ32): ()
+    now(): ZZ32
+end
+mk[\T extends Any\](t: T, start: ZZ32): Ctr = do
+    var n: ZZ32 = start
+    object extends Ctr
+       up(k: ZZ32): () = atomic do n += k end
+       now(): ZZ32 = atomic do n end
+     end
+  end
+run(): () = do
+    c = mk[\String\]("x", 10)
+    do c.up(1) also do c.up(2) also do c.up(3) end
+    println(c.now())
+    for i <- 0#200 do
+       d = mk[\ZZ32\](i, 0)
+       for j <- 0#20 do d.up(j) end
+       if d.now() =/= 190 then println("lost " || d.now()) end
+       c.up(d.now())
+    end
+    println(c.now())
+    var m: ZZ32 = 0
+    o = object extends Ctr
+       up(k: ZZ32): () = do atomic do m := m + k end; inner = object extends Ctr
+                  up(l: ZZ32): () = atomic do m := m + l end
+                  now(): ZZ32 = m
+                end
+              do inner.up(1) also do inner.up(1) end end
+       now(): ZZ32 = m
+     end
+    for i <- 0#300 do o.up(i) end
+    println(o.now()); println(m)
+end
+end

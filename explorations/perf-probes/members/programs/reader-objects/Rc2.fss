@@ -1,0 +1,45 @@
+(* self around, at depth; methods of an outer object by naked call; nested *)
+component Rc2
+export Executable
+trait S
+    step(k: ZZ32): ZZ32
+end
+trait M
+    mk(): S
+end
+object O(n: ZZ32, var c: ZZ32) extends S
+    step(k: ZZ32): ZZ32 = n + k
+    other(k: ZZ32): ZZ32 = do c := c + 1; 1000 + n + c + k end
+    deep(): M = object extends M
+          mine(k: ZZ32): ZZ32 = 10 k
+          mk(): S = object extends S
+               step(k: ZZ32): ZZ32 = other(k) + mine(k)
+             end
+       end
+    deeper(): M = object extends M
+          mk(): S = object extends S
+               step(k: ZZ32): ZZ32 = do
+                   i = object extends M
+                        other(kk: ZZ32): ZZ32 = 1
+                        mk(): S = object extends S
+                            step(j: ZZ32): ZZ32 = other(j) + c
+                         end
+                     end
+                   do rr = i.mk().step(k); rr + other(k) end
+                 end
+             end
+       end
+    passed(): S = object extends S
+          step(k: ZZ32): ZZ32 = use(self, k)
+          both(): ZZ32 = 5
+       end
+    use(s: S, k: ZZ32): ZZ32 = if k > 0 then s.step(k - 1) + n else 0 end
+end
+run(): () = do
+    o = O(5, 0)
+    println(o.deep().mk().step(2))
+    println(o.deep().mk().step(2))
+    println(o.deeper().mk().step(2))
+    println(o.passed().step(3))
+end
+end

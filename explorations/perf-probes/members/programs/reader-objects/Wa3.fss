@@ -1,0 +1,20 @@
+component Wa3
+export Executable
+trait S
+    getter xx(): ZZ32
+    setter xx(k: ZZ32): ()
+end
+pick(s: S): S = s
+object Held(var y: ZZ32) extends S
+    getter xx(): ZZ32 = y
+    setter xx(k: ZZ32): () = y := k
+end
+run(): () = do
+    var n: ZZ32 = 7
+    (pick(object extends S
+        getter xx(): ZZ32 = n
+        setter xx(k: ZZ32): () = n := k
+      end)).xx += 7
+    println(n)
+end
+end

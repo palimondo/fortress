@@ -1,0 +1,17 @@
+(* a static parameter of the function's name on a method of the expression *)
+component Sb5
+export Executable
+trait M
+    gen[\T extends Any\](t: T): String
+end
+f[\T extends Any\](t: T): M = object extends M
+       gen[\T extends Any\](u: T): String = "gen" || u
+    end
+object D[\T extends Any\](t: T) extends M
+       gen[\T extends Any\](u: T): String = "gen" || u
+    end
+run(): () = do
+    println(f(1).gen("s"))
+    println(D(1).gen("s"))
+end
+end

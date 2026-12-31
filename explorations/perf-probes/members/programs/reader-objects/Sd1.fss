@@ -1,0 +1,28 @@
+(* two mended places meet: a generic functional method, inherited in between, own opr method generic, in nested expression *)
+component Sd1
+export Executable
+trait Tag[\A extends Any\]
+    tag[\T extends Any\](self, t: T): (A, T)
+    opr <<[\T extends Any\](self, t: T): T
+end
+trait Mid[\B extends Any, C extends Any\] extends Tag[\C\]
+    tag[\X extends Any\](self, x: X): (C, X)
+end
+f[\P extends Any, Q extends Any\](p: P, q: Q): Tag[\Q\] = object extends Mid[\P, Q\]
+        tag[\U extends Any\](self, u: U): (Q, U) = (q, u)
+        opr <<[\V extends Any\](self, v: V): V = do
+            i = object extends Tag[\V\]
+                   tag[\W extends Any\](self, w: W): (V, W) = (v, w)
+                   opr <<[\W extends Any\](self, w: W): W = w
+                 end
+            (a, b) = tag[\ZZ32\](i, 7)
+            i << a
+          end
+    end
+run(): () = do
+    t = f[\ZZ32, String\](1, "q")
+    (a, b) = tag[\ZZ32\](t, 5)
+    println(a || b)
+    println(t << "v")
+end
+end

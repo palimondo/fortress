@@ -1,0 +1,74 @@
+(* exits, tuples, closures *)
+component Rc3
+export Executable
+trait S
+    step(k: ZZ32): ZZ32
+end
+trait Go
+    go(k: ZZ32): ()
+end
+e1(kk: ZZ32): String = do
+    (a, b) = label out
+        o = object extends Go
+             go(k: ZZ32): () = if k > 3 then exit out with (k, "big") else () end
+          end
+        o.go(kk)
+        (0, "small")
+      end out
+    "" || a || b
+end
+e2(kk: ZZ32): String = do
+    var s: String = "a"
+    label out
+        o = object extends Go
+             go(k: ZZ32): () = do s := s || "b"; if k > 3 then exit out end; s := s || "c" end
+          end
+        o.go(kk)
+        s := s || "d"
+      end out
+    s
+end
+e3(kk: ZZ32): ZZ32 = label out
+        o = object extends S
+             step(k: ZZ32): ZZ32 = do
+                 f = fn (j: ZZ32): ZZ32 => if j > 3 then exit out with j else j end
+                 100 + f(k)
+               end
+          end
+        o.step(kk) + 1000
+      end out
+e4(kk: ZZ32): ZZ32 = label out
+        o = object extends S
+             step(k: ZZ32): ZZ32 = label out2
+                   p = object extends S
+                       step(j: ZZ32): ZZ32 = if j > 9 then exit out with j else exit out2 with 2 j end
+                     end
+                   p.step(k) + 100000
+                 end out2
+          end
+        o.step(kk) + 1000
+      end out
+cl(): String = do
+    var n: ZZ32 = 0
+    o = object extends Go
+         go(k: ZZ32): () = do
+             f = fn (j: ZZ32): () => do n := n + j end
+             f(k)
+             f(k)
+             h(j: ZZ32): () = do n := n + 100 j end
+             h(k)
+          end
+      end
+    o.go(1)
+    n := n + 1000
+    o.go(1)
+    "" || n
+end
+run(): () = do
+    println(e1(3)); println(e1(4))
+    println(e2(3)); println(e2(4))
+    println(e3(3)); println(e3(4))
+    println(e4(3)); println(e4(14))
+    println(cl())
+end
+end

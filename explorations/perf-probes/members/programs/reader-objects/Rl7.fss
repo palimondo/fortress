@@ -1,0 +1,12 @@
+component Rl7
+export Executable
+trait M
+    fg[\T extends Any\](self, t: T): T
+end
+object D[\Q extends Any\](q: Q) extends M
+       fg[\U extends Any\](self, t: U): U = t
+    end
+run(): () = do
+    println(fg[\ZZ32\](D(5), 4))
+end
+end

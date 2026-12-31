@@ -1,0 +1,42 @@
+component Sb1
+export Executable
+trait Shape end
+trait Heavy end
+object Stone extends Heavy end
+object Air end
+trait HasW
+    w(): ZZ32
+end
+trait Load[\E extends Heavy\]
+    getter e(): E
+end
+object Two[\T extends Object\](x: T) extends { Shape, HasW where { T extends Heavy } }
+       w(): ZZ32 = 2
+end
+expr[\T extends Object\](x: T): Shape = object extends { Shape, HasW where { T extends Heavy } }
+       w(): ZZ32 = 2
+    end
+object LoadD[\T extends Object\](x: T) extends { Shape, Load[\T\] where { T extends Heavy } }
+       getter e(): T = x
+end
+load[\T extends Object\](x: T): Shape = object extends { Shape, Load[\T\] where { T extends Heavy } }
+       getter e(): T = x
+    end
+tell(s: Object): String = typecase s of
+        h: HasW => "w" || h.w()
+        else => "-"
+      end
+tellL(s: Object): String = typecase s of
+        h: Load[\Stone\] => "stone"
+        h: Load[\Heavy\] => "heavy"
+        else => "-"
+      end
+f(s: HasW): String = "HasW"
+f(s: Object): String = "Object"
+run(): () = do
+    println("declared " || tell(Two[\Stone\](Stone)) || " " || tell(Two[\Air\](Air)) || " " || f(Two[\Air\](Air)))
+    println("expression " || tell(expr[\Stone\](Stone)) || " " || tell(expr[\Air\](Air)) || " " || f(expr[\Air\](Air)))
+    println("declared " || tellL(LoadD[\Stone\](Stone)) || " " || tellL(LoadD[\Air\](Air)))
+    println("expression " || tellL(load[\Stone\](Stone)) || " " || tellL(load[\Air\](Air)))
+end
+end

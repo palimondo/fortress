@@ -1,0 +1,13 @@
+component Rm1
+export Executable
+trait Two[\A extends Any, B extends Any\]
+    pick[\T extends Any\](self, t: T): (A, T)
+end
+object Turned[\C extends Any, D extends Any\](c: C, d: D) extends Two[\D, C\]
+    pick[\U extends Any\](self, u: U): (D, U) = (d, u)
+end
+run(): () = do
+    (d, u) = pick[\ZZ32\](Turned[\ZZ32, String\](1, "d"), 2)
+    println(d || u)
+end
+end

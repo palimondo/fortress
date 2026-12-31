@@ -1424,7 +1424,7 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes, St
 
 		final String final_name = name;
 		ArrayList<InitializedStaticField> isf_list = new ArrayList<InitializedStaticField>();
-		if (!parameters.contains("java/lang/Object")) {
+		if (!is_all_objects) {
 
 		    isf_list.add(new InitializedStaticField.StaticForUsualRttiField(final_name, this));
         } else {

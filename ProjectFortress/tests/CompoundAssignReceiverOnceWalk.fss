@@ -1,0 +1,41 @@
+(* A compound assignment to a field evaluates the receiver once: a call that has an effect, a getter, a call in a generic function, and one that takes an object expression; expressions/bindings.tex, section "Assignments". *)
+component CompoundAssignReceiverOnceWalk
+export Executable
+
+trait Step
+  step(k: ZZ32): ZZ32
+end
+object Cell(var v: ZZ32) end
+object Holder(cell: Cell)
+  var reads: ZZ32 = 0
+  getter inner(): Cell = do reads := reads + 1; cell end
+end
+
+c: Cell = Cell(5)
+var calls: ZZ32 = 0
+pick(): Cell = do calls := calls + 1; c end
+stepped(s: Step): Cell = do calls := calls + s.step(1); c end
+twice[\T extends Object\](t: T, f: T -> Cell): () = (f(t)).v += 2
+
+run(): () = do
+  (pick()).v += 7
+  assert(c.v, 12, "a call as receiver")
+  assert(calls, 1, "the evaluations of a call as receiver")
+  h = Holder(c)
+  h.inner.v += 1
+  assert(c.v, 13, "a getter as receiver")
+  assert(h.reads, 1, "the evaluations of a getter as receiver")
+  calls := 0
+  twice[\String\]("s", fn (s: String): Cell => pick())
+  assert(c.v, 15, "in a generic function")
+  assert(calls, 1, "the evaluations in a generic function")
+  calls := 0
+  (stepped(object extends Step
+      step(j: ZZ32): ZZ32 = j + 1
+    end)).v += 3
+  assert(c.v, 18, "a call on an object expression as receiver")
+  assert(calls, 2, "the evaluations of a call on an object expression")
+  println("PASS")
+end
+
+end

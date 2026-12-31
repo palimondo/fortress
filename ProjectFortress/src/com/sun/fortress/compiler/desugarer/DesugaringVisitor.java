@@ -377,9 +377,15 @@ public class DesugaringVisitor extends NodeUpdateVisitor {
                                                           that.getAssignOp(), rhs_result, that.getAssignmentInfos());
                     }
                     public Node forFieldRef(FieldRef lhs_that) {
-                        Expr obj = (Expr) lhs_that.getObj().accept(DesugaringVisitor.this);
+                        Expr receiver = (Expr) lhs_that.getObj().accept(DesugaringVisitor.this);
+                        Expr obj = receiver;
                         Expr rhs = rhs_result;
+                        Id once = null;
                         if ( that.getAssignOp().isSome() ) {
+                            // the receiver is evaluated once, and named for its getter and its setter
+                            Span objSpan = NodeUtil.getSpan(receiver);
+                            once = DesugarerUtil.gensymId(objSpan, "o");
+                            obj = ExprFactory.makeVarRef(objSpan, NodeUtil.getExprType(receiver), once);
                             // the read of a compound assignment: the lhs holds the setter
                             Expr _lhs = ExprFactory.makeMethodInvocation(lhs_that, obj, lhs_that.getField(),
                                             ExprFactory.makeVoidLiteralExpr(NodeUtil.getSpan(lhs_that)));
@@ -398,11 +404,14 @@ public class DesugaringVisitor extends NodeUpdateVisitor {
                                                          op,
                                                          Arrays.asList(_lhs, rhs));
                         }
-                        return ExprFactory.makeMethodInvocation(span, NodeUtil.isParenthesized(that),
-                                                                voidType, obj,
-                                                                lhs_that.getField(),
-                                                                Collections.<StaticArg>emptyList(),
-                                                                rhs, lhs_that.getOverloading());
+                        Expr set = ExprFactory.makeMethodInvocation(span, NodeUtil.isParenthesized(that),
+                                                                    voidType, obj,
+                                                                    lhs_that.getField(),
+                                                                    Collections.<StaticArg>emptyList(),
+                                                                    rhs, lhs_that.getOverloading());
+                        if ( once == null ) return set;
+                        return ExprFactory.makeDo(span, voidType,
+                                                  ExprFactory.makeLocalVarDecl(span, once, receiver, set));
                     }
                 });
     }

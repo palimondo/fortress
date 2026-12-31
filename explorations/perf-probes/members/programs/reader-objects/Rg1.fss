@@ -1,0 +1,71 @@
+component Rg1
+export Executable
+trait S
+    str(): String
+    num(x: ZZ32): ZZ32
+end
+trait G[\X extends Any\]
+    got(): X
+end
+trait Fld
+    getter x(): ZZ32
+    setter x(v: ZZ32): ()
+end
+trait E1 excludes { E2 }
+end
+trait E2 end
+trait Ov
+    m(x: ZZ32): String = "z"
+end
+object Ob end
+
+(* 1 *) r1(p: ZZ32): S = object extends S
+       str() = p
+       num(x: ZZ32): ZZ32 = x
+     end
+(* 2 *) r2(p: String): Fld = object extends Fld
+       var x: String = p
+     end
+(* 3 *) r3(): G[\ZZ32\] = object extends { G[\ZZ32\], G[\String\] }
+       got() = 3
+     end
+(* 4 *) r4(): E1 = object extends { E1, E2 } end
+(* 5 *) r5(): Ov = object extends Ov
+       override n(x: ZZ32): String = "n"
+     end
+(* 6 *) r6(): Ov = object extends Ov
+       k(x: Object, y: ZZ32): String = "1"
+       k(x: ZZ32, y: Object): String = "2"
+     end
+(* 7 *) r7(): Object = object extends Ob end
+(* 8 *) r8(): Object = object
+       size(self): ZZ32 = 3
+     end
+(* 9 *) r9(): ZZ32 = do
+     o = object extends Ov
+        foo(): ZZ32 = 3
+      end
+     o.foo()
+   end
+(* 10 *) r10(): Ov = object extends Ov
+       m(x: ZZ32): ZZ32 = 1
+     end
+(* 11 *) r11(): Ov = object extends Ov
+       q(): ZZ32 = "s"
+     end
+(* 12 *) r12[\T extends Any\](t: T): G[\T\] = object extends G[\T\]
+       got(): ZZ32 = 1
+     end
+(* 13 *) r13[\T extends Any\](t: T): G[\T\] = object extends G[\T\]
+       got() = r12[\T\](t)
+     end
+(* 15 *) r15(): Ov = object extends Ov
+       dup(): ZZ32 = 1
+       dup(): ZZ32 = 2
+     end
+(* 16 *) r16(): Ov = object extends Ov
+       f1() = f2()
+       f2() = f1()
+     end
+run(): () = println("PASS")
+end
