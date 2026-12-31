@@ -1,5 +1,5 @@
 (* Three functional methods in a chain, pick(self, x: Object), pick(self, x: T) and pick(self, x: S), of which an instance makes two alike: the more specific one of the two runs, as for dotted methods. *)
-component XXXFunctionalMethodChainMeetsAtInstance
+component FunctionalMethodChainMeetsAtInstance
 export Executable
 
 trait Fruit end
@@ -11,13 +11,18 @@ object Shelf[\T extends Object, S extends T\]()
     pick(self, x: S): String = "S"
 end
 
+(* The same calls from a generic function. *)
+picked[\A extends Object, B extends A\](s: Shelf[\A, B\], x: Object): String = pick(s, x)
+
 run(): () = do
     s: Object = "s"
     a: Object = Apple
     assert(pick(Shelf[\Fruit, Apple\](), s), "Object", "no two alike, a string")
-    println("REACHED")
     assert(pick(Shelf[\Object, Apple\](), s), "T", "a string")
     assert(pick(Shelf[\Object, Apple\](), a), "S", "an apple")
+    assert(picked[\Fruit, Apple\](Shelf[\Fruit, Apple\](), s), "Object", "no two alike, from a generic function")
+    assert(picked[\Object, Apple\](Shelf[\Object, Apple\](), s), "T", "a string, from a generic function")
+    assert(picked[\Object, Apple\](Shelf[\Object, Apple\](), a), "S", "an apple, from a generic function")
     println("PASS")
 end
 
