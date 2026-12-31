@@ -1,0 +1,17 @@
+component WhereDottedRunTime
+export Executable
+trait X end
+object O extends X end
+trait T
+  p[\U\](u: U, k: Any): String where {U extends X} = "bounded"
+  p(u: Any, k: Any): String = "plain"
+end
+object K extends T end
+f[\U\](u: U, k: Any): String where {U extends X} = "bounded"
+f(u: Any, k: Any): String = "plain"
+run(): () = do
+  o: Any = O
+  println("function " f(o, 1))
+  println("dotted " K.p(o, 1))
+end
+end
