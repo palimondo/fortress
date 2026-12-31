@@ -24,6 +24,7 @@ import com.sun.fortress.nodes_util.Span;
 import com.sun.fortress.runtimeSystem.Flatten;
 import com.sun.fortress.runtimeSystem.Instantiater;
 import com.sun.fortress.runtimeSystem.Naming;
+import com.sun.fortress.scala_src.overloading.Signature;
 import com.sun.fortress.scala_src.types.TypeAnalyzer;
 import com.sun.fortress.scala_src.types.TypeSchemaAnalyzer;
 import com.sun.fortress.scala_src.useful.Lists;
@@ -200,7 +201,7 @@ public final class ClassPlan {
             this.overloadName = NodeUtil.nameString(instance.replaceIn(f.name())) + (f instanceof FunctionalMethod ? " self " + self : "");
             this.hasBody = CodeGen.hasBodyInItsTrait(f, owner);
             Span span = NodeUtil.getSpan(f.name());
-            List<StaticParam> sps = f.staticParameters();
+            List<StaticParam> sps = Signature.boundedParameters(f);
             StaticTypeReplacer byPlace = byPlace(sps, span);
             List<StaticParam> renamed = new ArrayList<StaticParam>();
             for (int i = 0; i < sps.size(); i++) {
@@ -307,6 +308,10 @@ public final class ClassPlan {
             if (generic()) return CodeGen.genericMethodClosureFinderSig;
             String s = NamingCzar.jvmSignatureFor(parameterType(), resultDesc(), 0, owner, api);
             return functional instanceof FunctionalMethod ? Naming.removeNthSigParameter(s, self + 1) : s;
+        }
+
+        public TraitType owner() {
+            return owner;
         }
 
         public Functional functional() {

@@ -5,6 +5,7 @@
 package com.sun.fortress.runtimeSystem;
 
 import java.lang.reflect.Method;
+import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -240,6 +241,26 @@ public class RTHelpers {
     public static RTTI join(RTTI a, RTTI b) {
         if (a == null || b == null) return null;
         return a.runtimeSupertypeOf(b) ? a : b.runtimeSupertypeOf(a) ? b : null;
+    }
+
+    /** The number that the static argument of a size's descriptor is. */
+    public static BigInteger size(RTTI size) {
+        return ((RTTIsize) size).value();
+    }
+
+    /** The size that op makes of l and r, null where it is not computed (Naming.sizeOp). */
+    public static BigInteger size(BigInteger l, BigInteger r, String op) {
+        return l == null || r == null ? null : Naming.sizeOp(op, l, r);
+    }
+
+    /** Whether the condition l op r holds; a size that is not computed meets none. */
+    public static boolean sizesHold(BigInteger l, BigInteger r, String op) {
+        return l != null && r != null && Naming.sizeCompare(op, l, r);
+    }
+
+    /** Whether the static argument of a boolean's descriptor is true. */
+    public static boolean isTrue(RTTI bool) {
+        return bool.className().equals("true");
     }
 
     /* argumentsOf's answers, by the type and then by the stem; NONE where there is none. */

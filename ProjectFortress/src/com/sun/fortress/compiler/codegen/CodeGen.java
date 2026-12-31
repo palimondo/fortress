@@ -187,6 +187,7 @@ import com.sun.fortress.runtimeSystem.Naming;
 import com.sun.fortress.runtimeSystem.Slots;
 import com.sun.fortress.runtimeSystem.RTHelpers;
 import com.sun.fortress.scala_src.overloading.OverloadingOracle;
+import com.sun.fortress.scala_src.overloading.Signature;
 import com.sun.fortress.scala_src.typechecker.CFormula;
 import com.sun.fortress.scala_src.typechecker.ExportChecker;
 import com.sun.fortress.scala_src.typechecker.Formula;
@@ -2910,7 +2911,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             if (declared.equals(schemaName)) return declared;
             ArrowType atInstance =
                 (ArrowType) decl._2().replaceIn(FnNameInfo.fndeclToType(f, self_index));
-            ArrowType schema = new FnNameInfo(f.staticParameters(), Collections.<StaticParam>emptyList(),
+            ArrowType schema = new FnNameInfo(Signature.boundedParameters(f), Collections.<StaticParam>emptyList(),
                     atInstance.getRange(), atInstance.getDomain(), thisApi(), method, f.getSpan())
                 .normalizedSchema(atInstance);
             if (NamingCzar.genericMethodName(method, schema, thisApi()).equals(schemaName)) return declared;

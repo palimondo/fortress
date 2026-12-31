@@ -2226,9 +2226,7 @@ object STypesUtil {
    * puts in place of a parameter of the declaring trait is not captured.
    */
   def paramsWithoutSelfApart(f: Functional, replacer: StaticTypeReplacer, taken: Set[String]): Option[Type] =
-    // The bounds that the where clause gives an own static parameter are not read here yet,
-    // though the checker's own table reads them.
-    Signature.of(f, None).map(_.apart(n => taken(NU.nameString(n)))).map(s =>
+    Signature.of(f).map(_.apart(n => taken(NU.nameString(n)))).map(s =>
       replacer.replaceIn(insertStaticParams(s.atOneVararg, s.own)))
 
    private val nullStaticTypeReplacer = new StaticTypeReplacer(new java.util.LinkedList[StaticParam](), new java.util.LinkedList[StaticArg]())

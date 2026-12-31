@@ -68,7 +68,7 @@ public final class SizeConditions {
                 return l == null || r == null ? null : false;
             }
             if (l == null || r == null) return null;
-            if (op.equals("IMPLIES") || op.equals("\u2192")) return !l || r;
+            if (op.equals("->")) return !l || r; // IMPLIES
             if (op.equals("=")) return l.equals(r);
             return null;
         }

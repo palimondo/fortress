@@ -342,6 +342,17 @@ object Signature {
     case bs => param(p, p.getName, toListFromImmutable(p.getExtendsClause) ++ bs)
   }
 
+  /** The static parameters in their order, each of the declaration's own with the bounds that the where clause gives it too. For Java. */
+  def bounded(ps: JList[StaticParam], where: JavaOption[WhereClause]): JList[StaticParam] =
+    if (where.isNone || where.unwrap.getConstraints.isEmpty) ps
+    else {
+      val constraints = toListFromImmutable(where.unwrap.getConstraints)
+      toJavaList(toListFromImmutable(ps).map(p => if (p.isLifted) p else bounded(p, constraints)))
+    }
+
+  /** The same of the static parameters that f gives. For Java. */
+  def boundedParameters(f: Functional): JList[StaticParam] = bounded(f.staticParameters, toJavaOption(whereClauseOf(f)))
+
   /** Whether the where clause's variable is one that is built: of a type, a nat or an int. */
   def isRead(b: WhereBinding): Boolean = b.getKind match {
     case _: KindType | _: KindNat | _: KindInt => true
