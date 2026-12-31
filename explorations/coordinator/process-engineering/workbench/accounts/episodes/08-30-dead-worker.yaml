@@ -41,17 +41,20 @@ signs: >-
   the line "[Request interrupted by user]" right after the launch. Another
   worker had taken only seven minutes that morning for a larger change of the
   same page. And the launch text names the file with the worker's transcript.
-  It forbids reading it, since the whole would fill the context, but its last
-  line, or the time at which it was last written, would have shown the end.
+  It forbids reading that file or printing its last lines, since a transcript
+  would overflow the context. It does not forbid asking for the time at which
+  the file was last written, and this would have shown that nothing had been
+  added since 10:20:30.
 done: >-
   On 8 September, before a compaction, the coordinator listed what was in
   flight and what was parked, and wrote of this one: "worker never returned",
   to be done again after two reviews. The curator asked what that was and
   whether it could not be done at once. A new worker got the three places of
   the page to change, what each has to say, and the report as its source. It
-  was done in under two minutes. The page went out at 17:30, together with the
-  review of ChatGPT's version, whose reviewer was to see only one state of the
-  page.
+  was done in under two minutes. The coordinator then held the corrected page
+  back until the review of ChatGPT's version was finished, since that reviewer
+  was comparing it with this page, and the page was not to change in the middle
+  of it. Both went out at 17:30.
 worked: >-
   The loss came to light when the coordinator went through its open work item
   by item, and not by any of the curator's questions about the page. The lost

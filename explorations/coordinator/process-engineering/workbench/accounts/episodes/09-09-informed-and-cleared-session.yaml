@@ -15,9 +15,10 @@ matter: >-
   solutions.
 method: >-
   1. The same brief for both, with its conditions for claims and its standards.
-  The program had to match the numbers of the Python original on the full model
-  over two training steps, and the typeset code was judged by eye beside the
-  formula.
+  Each run had to deliver a program, and an article that sets each formula
+  beside the typeset code. The program had to match the numbers of the Python
+  original on the full model over two training steps, and the typeset code was
+  judged by eye beside the formula.
 
   2. The conditions differed in what the session knew. The cleared one read its
   way in for six minutes. The coordinator began from the summary of a
@@ -39,10 +40,13 @@ outcome: >-
 
   Of fifteen pairs of formula and code, six went to the coordinator, five to
   Run B, and four were even. Both programs passed their checks. Run B was
-  judged the stronger as a whole. It covered more of the original, checked the
-  derivatives of the program that it shipped, and its five pairs were those in
-  which a fraction set one over the other, or a bare Σ, makes the code look
-  like the formula at all.
+  judged the stronger as a whole. It covered more of the original. It had
+  checked the derivatives of its finished program by finite differences too,
+  where the coordinator had done this only for its three trial designs. And the
+  five pairs that it won were, by the reviewer, the ones in which the way of
+  writing decides whether an expression looks like a formula at all: with a
+  real fraction bar, for example, or with a Σ that stands directly before its
+  vector and has no index.
 wrong: >-
   The brief's first condition was that no "can't be done" is written down
   before somebody has tried to achieve the thing. The coordinator's article had
@@ -58,10 +62,10 @@ wrong: >-
   changed for it.
 
   Of the 18 items to adopt, the coordinator's article named none as considered.
-  The reviewer found eight adopted, three in part and five missed. The cleared
-  session had gone through them one by one, with 13 adopted and two refused
-  with a reason. The coordinator had itself ordered the reviews in which these
-  lists stand.
+  The reviewer found eight adopted, three in part and five missed, and two that
+  did not apply. The cleared session had gone through them one by one, with 13
+  adopted, two refused with a reason, two missed and one that did not apply.
+  The coordinator had itself ordered the reviews in which these lists stand.
 why: >-
   By the reviewer: the cleared session had to read everything from nothing, so
   it arrived with the judgements of the earlier reviews in hand and applied

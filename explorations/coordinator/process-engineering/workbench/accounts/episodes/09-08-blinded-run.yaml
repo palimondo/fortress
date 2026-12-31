@@ -9,9 +9,10 @@ matter: >-
   The curator had let ChatGPT 6 Astra write Karpathy's microGPT, a small
   language model, in Fortress, by a brief that kept it from the project's own
   solution. They wanted Claude Fable to do the same under the same conditions,
-  "the same fair baseline for both", as one more way through the repository
-  that owes nothing to the coordinator's. The transcript of the run was to be
-  kept, so that its course can be studied.
+  "the same fair baseline for both". Such a run would also show once more how a
+  model finds its way through the repository, independent of the paths that the
+  coordinator's own work had taken. The transcript of the run was to be kept,
+  so that its course can be studied.
 wrong: >-
   The coordinator launched the run twice before the conditions were right.
   First it sent a worker, on Opus, though the run was meant for Fable. A worker
@@ -29,7 +30,9 @@ wrong: >-
   since Emacs, which the typesetting needs, was not in its list. And the brief
   named one branch to push to, while the platform had given the session
   another. The session stopped and reported both. The coordinator wrote the
-  answer, the curator passed it on, and the second try of the setup passed.
+  answer: install Emacs, run the setup again, and push to the branch that the
+  platform had given, which then holds the results. The curator passed it on,
+  and the second try of the setup passed.
 why: >-
   Nobody named a cause in those days. As the talk shows it, the coordinator
   settled the text of the brief and launched. What a run can do, on which
@@ -53,20 +56,22 @@ method: >-
   3. The same means. A cloud session of its own can call workers. The curator
   chose the model.
 
-  4. The transcript is saved by a hook at the end of each turn, on a branch of
-  its own. On the branch that the coordinator's session used, two machines
-  would block each other's pushes, and the coordinator's transcripts, which lie
-  there, would break the blinding. The coordinator had foreseen saving by hand
-  in case the hook failed. The curator refused: the run must not be spoiled "by
-  the model thinking about backing up the session". If the hook does not work,
-  the run does not begin.
+  4. The transcript is saved by a hook at the end of each turn, on a branch
+  made for the transcripts of this run alone. The branch on which the
+  coordinator's session saved its own transcripts was ruled out for two
+  reasons. Two machines that push to one branch block each other. And the
+  coordinator's transcripts lie on that branch, so the run would have had them
+  within reach. The coordinator had foreseen saving by hand in case the hook
+  failed. The curator refused: the run must not be spoiled "by the model
+  thinking about backing up the session". If the hook does not work, the run
+  does not begin.
 
   5. Setup is one script in five stages, which can be run again: packages,
   build, caches, one line typeset from end to end, one transcript pushed. The
   first turn does only this, reports pass or fail for each stage, and stops. It
   repairs nothing by itself. The proof that the hook works lies outside the
-  model: after the turn a second transcript, which the script did not push, has
-  to be on the branch.
+  model: the script pushes to the branch of the transcripts once, so after the
+  turn a second push has to be there, which only the hook can have made.
 
   6. A reviewer who had no part in any run judges the new one alone first and
   writes that down before opening the other. It runs the program, computes the

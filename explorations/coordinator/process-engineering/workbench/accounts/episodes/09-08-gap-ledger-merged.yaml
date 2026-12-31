@@ -29,10 +29,11 @@ method: >-
   it.
 
   3. The status says what is known and how well: it works and ran; it fails,
-  and the specification says whether it should; it fails, with the list of what
-  was tried, so that it stays open; the sources disagree and the worker could
-  not settle it. A claim that turns out false keeps its row as retired, with
-  what refuted it, so that nobody derives it again.
+  and the specification settles whether it should; it fails in each way that
+  was tried, and the row names these ways, but another way may still work; the
+  sources disagree and the worker could not settle it. A claim that turns out
+  false keeps its row as retired, with what refuted it, so that nobody derives
+  it again.
 
   4. The class says whose fault it is: the interpreter, the library, a limit of
   the design, the typesetter, or a choice of the run.
@@ -49,25 +50,31 @@ method: >-
   of its own. A second table says for each row and each run whether the run met
   the gap, avoided it by its design, or never came near it.
 worked: >-
-  The first merge took 24 minutes and gave 83 rows, the second 36 minutes and
-  56 more.
+  The first merge took 24 minutes and gave 83 rows. The second took 36 minutes
+  and gave 56 more: 55 that the two later runs had found, and one that the
+  worker itself came upon while running their claims again.
 
   Running each claim again brought out what no source had. `m[3,7]^2` gives a
   wrong number and no error, where the runs had only seen the same fault stop
-  with an error. And the interpreter reports two overloads that clash only when
-  it runs a version of a program for the first time, since it keeps the parsed
-  form in a cache. On every later run the same program passes. So "it runs
-  here" proves little, and the later programs were run with that cache emptied.
-  Two claims were retired in the first merge, one of them from an experiment of
-  the project's own, nine days old.
+  with an error. The other thing is that one row of the second merge: an error
+  message that vanishes. Where two overloads clash, the interpreter says so
+  only the first time that it runs a version of a program. From then on it has
+  the parsed program in a cache (`interpreter_parsed_cache`) and skips the
+  check, so on every later run the same program passes. So "it runs here"
+  proves little. From then on the worker deleted a program's entry in that
+  cache before each run, and it ran the programs that had already passed once
+  more in that way. Two claims were retired in the first merge, one of them
+  from an experiment of the project's own, nine days old.
 
   The curator had a doubt about one finding: does `x[i]^2` perhaps fail because
   Fortress leaves the order of some operators open on purpose and asks for
   parentheses? The coordinator had an answer from the grammar, but wrote the
   doubt into the brief as a question, to be settled by grammar, parser and
   program. The answer split it. `x[i]^2` and `x[i][j]` are a fault of the
-  interpreter, traced to one line (`Evaluator.java:1052`), which drops the
-  first subscript. `f()[i]` is forbidden by the specification.
+  interpreter, traced to one line (`Evaluator.java:1052`). It drops the first
+  index inside the brackets, so `x[i]^2` looks up `x` with no index at all and
+  stops, and `m[3,7]^2` gives the square of `m[7]`. `f()[i]` is forbidden by
+  the specification.
 
   Only 2 of the 139 rows had been met by all five runs, where the project's own
   rounds count as one. The two later runs, with one brief and one interpreter,

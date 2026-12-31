@@ -3,7 +3,8 @@ episode: >-
   workers and notes and sixteen requirements were cut to conditions for claims
   and standards by which the result is judged. An adversarial reviewer who held
   the brief against the repository then found four faults that would have
-  spoiled the run, and brought in two smaller ones of its own
+  spoiled the run, while two things that the reviewer had added to the brief
+  failed on the machine of the run
 when: 2026-09-08 to 2026-09-09
 matter: >-
   After two runs that had been kept from the project's earlier work came Run B:
@@ -58,8 +59,9 @@ method: >-
   claim without seeing the run's reasoning. In all else the run decides whether
   it uses workers.
 
-  4. No log and no notes. The transcript is the record, and somebody else can
-  draw on it later.
+  4. This run is asked for no log and no notes, since they would distract it
+  from its search. Its whole transcript is kept, and somebody else can draw the
+  course of the run from it later.
 
   5. The setup takes three sentences: run the script, go on if it passes, stop
   with the end of the log if it fails.
@@ -92,17 +94,23 @@ worked: >-
   been tried. Fourth, the path to the reference numbers was wrong.
 
   Run B needed no word from the curator after the one that started it, and took
-  91 minutes. The order to build two skeletons decided its design. The run
-  timed both on a chain of ten steps: 198 ms for the one, and 6,950 for the
-  other, which the coordinator had recommended in its plan, since that one goes
-  back through all earlier steps again for each use of a value. Its one worker
-  refuted two of its claims, and both were corrected in the article. It went
-  through the 18 items to adopt one by one, took 13 and refused two with a
-  reason.
+  91 minutes. The order to build two skeletons decided its design. The two
+  differ in how they find the derivatives. In the first, each value has a slot
+  in which its derivative is added up. In the second, each value carries a
+  function that computes from its derivative those of the parameters, and
+  nothing is changed in place. The coordinator had recommended the second in
+  its plan. But there a value that is used twice has its function called twice,
+  and each call goes back through all earlier steps again. On a chain of ten
+  steps the run measured 198 ms for the first and 6,950 ms for the second, and
+  it built its program on the first. Its one worker refuted two of its claims,
+  and both were corrected in the article. It went through the 18 items to adopt
+  one by one. By a reviewer's count it took 13, refused two with a reason, and
+  missed two, and one did not apply.
 
-  A second run by the same brief was made by the coordinator itself. A reviewer
-  set the better of the two, formula by formula, beside the best earlier
-  version. It won on 12 of 15.
+  A second run by the same brief was made by the coordinator itself. For each
+  of 15 formulas a reviewer took the better one of the two runs' versions and
+  set it beside the best version that any earlier run had written. The new
+  version was better in 12, equal in two and worse in one.
 open: >-
   Two things that the review had brought into the brief failed on another
   machine, since git ignores such files. The reviewer had asked that the output

@@ -34,9 +34,9 @@ why: >-
   The curator's own question had also pointed the other way. They had asked
   whether the checks that workers had made on the earlier runs now had to be
   made for the new ones too, "the same level of integration", and the
-  coordinator went by that. Only later did they say what they thought of those
-  checks: they had been so strict because Astra's run had left no transcript,
-  and they had hardly paid.
+  coordinator went by that. Only later did the curator say that those checks
+  had been so strict because Astra's run had left no transcript, and that they
+  had hardly paid.
 method: >-
   1. Name the uses first. The gaps that a run met go into the ledger, to be
   repaired one day. The course of the run is for comparing ways of working
@@ -59,12 +59,12 @@ method: >-
   4. The four earlier rounds in the coordinator's own session get a record as
   well, so that all eight stand on the same ground.
 
-  5. Five workers on Opus at once, for one or two runs each, and none for a run
-  that it had taken part in. The brief names the transcript, how its lines are
-  built, the span of time, and "never read a file whole": a script takes out
-  the texts and calls in order, and the worker reads them in slices. Each also
-  saves the final report of every worker of that run, word for word, beside the
-  probes that it speaks of.
+  5. Five new workers on Opus at once, for one or two runs each. None of the
+  five had taken part in a run. The brief names the transcript, how its lines
+  are built, the span of time, and "never read a file whole": a script takes
+  out the texts and calls in order, and the worker reads them in slices. Each
+  also saves the final report of every worker of that run, word for word,
+  beside the probes that it speaks of.
 
   6. The results are compared by a shorter way than all runs with all. The two
   last runs had been told to take the best from the others, so only these two
@@ -84,10 +84,11 @@ worked: >-
 open: >-
   The later comparison for which the records were made, that of the ways of
   working by effort and quality, was not begun. The curator had read none of
-  the reviews of the earlier runs by then. The worker's proposal to write down
-  how a run is brought in, so that a compaction can't lose it again, was not
-  carried out, and only the plan for these two runs went into the handover note
-  (`explorations/microgpt-run-b-handover.md`).
+  the reviews of the earlier runs by then. The worker that had looked up the
+  earlier process had also proposed to write this process down in the
+  repository, step by step with its commands, so that a compaction can't lose
+  it again. That was not carried out, and only the plan for these two runs went
+  into the handover note (`explorations/microgpt-run-b-handover.md`).
 from:
   matter: bf5f5fd0-7646.1,2,3,4
   wrong: >-

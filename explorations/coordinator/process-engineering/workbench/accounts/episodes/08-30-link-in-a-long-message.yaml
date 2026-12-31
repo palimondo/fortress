@@ -7,7 +7,8 @@ episode: >-
 when: 2026-08-30
 matter: >-
   The curator worked from the phone and had ordered that a published page write
-  Σ where the papers do. At 10:19 UTC they asked: "Where's the updated paper?"
+  Σ where the papers do. At 10:19 UTC they asked: "Where's the updated paper?",
+  and meant this page.
 wrong: >-
   The updated page had been live since 07:56, and its link stood in the first
   line of the message that announced it. The coordinator now answered "It's not
@@ -19,9 +20,9 @@ wrong: >-
   227 words. For the curator the question was then whether they had been shown
   the page before, and whether the coordinator was gaslighting them. The
   coordinator answered with 166 and with 289 words. The second answer offered
-  proof that the page had been updated in the morning: the name of the version
-  in the page's own list, and the order of two commits. The curator still could
-  not find the message.
+  proof that the page had been updated in the morning: the label
+  `sigma-regained` in the list of versions that the page itself offers, and the
+  order of two commits. The curator still could not find the message.
 why: >-
   Two updates of one page were under way, and the first answer did not say
   which one it meant.
