@@ -189,11 +189,14 @@ abstract public class OverloadSet implements Comparable<OverloadSet> {
             for (int j = 0; j < p.size(); j++) {
                 Param pp = p.get(j);
                 Param qq = q.get(j);
-                if (! (pp.getIdType().unwrap() instanceof Type &&
-                       qq.getIdType().unwrap() instanceof Type) )
+                boolean varargs = pp.getVarargsType().isSome();
+                if (varargs != qq.getVarargsType().isSome())
+                    return varargs ? 1 : -1;
+                if (!varargs && ! (pp.getIdType().unwrap() instanceof Type &&
+                                   qq.getIdType().unwrap() instanceof Type) )
                     throw new CompilerError("Types are expected.");
-                Type tp = (Type)pp.getIdType().unwrap();
-                Type tq = (Type)qq.getIdType().unwrap();
+                Type tp = varargs ? pp.getVarargsType().unwrap() : (Type)pp.getIdType().unwrap();
+                Type tq = varargs ? qq.getVarargsType().unwrap() : (Type)qq.getIdType().unwrap();
                 Class cp = tp.getClass();
                 Class cq = tq.getClass();
                 if (cp.equals(cq)) {
