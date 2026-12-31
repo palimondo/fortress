@@ -1,0 +1,5 @@
+component FewerWritten
+export Executable
+f[\T, U\](t: T, u: U): String = "f"
+run(): () = println("" f[\ZZ32\](3, "s"))
+end

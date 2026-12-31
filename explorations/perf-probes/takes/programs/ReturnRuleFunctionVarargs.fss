@@ -1,0 +1,12 @@
+component ReturnRuleFunctionVarargs
+export Executable
+
+(* At two arguments f(xs: ZZ32...) is f(a: ZZ32, b: ZZ32), below f[\U\] at U = (ZZ32, ZZ32), which returns the pair. *)
+f[\U\](x: U): U = x
+f(xs: ZZ32...): ZZ32 = |xs|
+
+run(): () = do
+  n: ZZ32 = 3
+  println("f " f(n, n))
+end
+end

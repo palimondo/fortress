@@ -31,7 +31,7 @@ The order of two declarations stays with `OverloadingOracle`. It gets the number
 6. **Peers.** Swift keeps one `GenericSignature` for each declaration, parameters and requirements together. Julia's method signature is one tuple type with `Vararg`, but its order has rules beyond subtyping. Ours is subtyping at n, as the specification says.
 7. **Commits.** Four rungs changed `makeArrowFromFunctional`, each for one thing that it had forgotten, and eight changed `checkApplicableWithCoercion`. `zipWithDomain`, where the fourth value is dropped, is still as the team wrote it.
 8. **Decisions.** P-151 says which `where` forms count, and that they bound. P-198 asks for the keyword slot, P-210 for the team's idea.
-9. **Decision.** The place above. One question stays open, below.
+9. **Decision.** The place above.
 
 **What it carries of the team's.** `TypeAnalyzerUtil.disjunctFromTuple`, their union, becomes the only arithmetic on varargs, and `Types.extractKeywords` the way to the keyword slot. They complain in `TypeSchemaAnalyzer` that types and type schemas are not told apart. Here the `Signature` is the schema, and `domain` a type.
 
@@ -59,14 +59,15 @@ Numbers as in `places.md`, "How many values a call hands over".
 
 ## The rungs
 
-They are built in the order 1, 2, 4, 3: with the names of rung 4 in place, rung 3 can accept a call whose `where` variable is inferred, and it runs.
+They are built in the order 1, 2, 4, 3, 5: with the names of rung 4 in place, rung 3 can accept a call whose `where` variable is inferred, and it runs.
 
 1. **Gather.** The place, the builders, the renamers, place 7. A place that answers wrongly today keeps its answer and is named. No verdict changes, so equal class files are the proof. The checker's time is compared here and after each later rung (P-148).
 2. **The number of values.** Ends R-691, R-805, R-1048, R-1315, R-1553, R-1776, and the checker's half of R-1724 and, for a list display of one value, of R-1331.
-3. **The condition.** Ends R-1752, R-1825, R-1716, R-1732. To be tried: R-831, R-1370, R-1755, R-1852.
+3. **The condition.** Ends R-1752, R-1825, R-1732, and what was to be tried: R-831, R-1370, R-1755. R-1852 and R-1716 stay (REPORT.md).
 4. **`where` variables in class names.** `FnNameInfo` leaves them out, while the call names them. It takes them from the place: R-867, R-1753, R-1756.
 
-5. **The last commit, on top of `dispatch`'s third group**, on `probe/together-2`: what the checker may accept only once the code generator calls the reading that the checker chose. It holds the order of functions at the call's number of values (R-1510, R-1581), the whole tuple at a varargs declaration (R-1723, `{k |-> v}` of R-1331), and the tie of two readings. The report says it line by line.
+5. **R-1544**, a piece of its own ("Settled since", below).
+6. **The last commit, on top of `dispatch`'s third group**, on `probe/together-2`: what the checker may accept only once the code generator calls the reading that the checker chose. It holds the order of functions at the call's number of values (R-1510, R-1581), the whole tuple at a varargs declaration (R-1723, `{k |-> v}` of R-1331), and the tie of two readings. The report says it line by line.
 
 No rung accepts a program that then dies when it runs: R-1753 and R-1756 come with rung 3, after the names of rung 4, and the four rows of the last commit stay refused, or as they are today, until then.
 
@@ -76,9 +77,9 @@ No rung accepts a program that then dies when it runs: R-1753 and R-1756 come wi
 
 At `xs: Any...` a pair can be two values or one, and the specification says which. A varargs declaration is to be thought of "as though it were (possibly infinitely) many declarations" (`basic/overloading.tex`, "Applicability for Functionals with Varargs and Keyword Parameters"), and the call runs one "such that no other applicable declaration is more specific than them" ("Overloading Resolution"). `(Any, Any)` is a subtype of `Any`, so the expansion to two parameters is the more specific one. At `f(x: (Any, String), ys: Any...)` neither expansion lies below the other: a tie like any other, and the call is refused.
 
-## Decisions not taken
+## Settled since
 
-1. **R-1544: `g[\T\](t: T): T` beside `g[\T\](a: T, b: T): T`, as methods.** The Return Type Rule of the paper and the specification refuses it: at a pair, the first returns a pair. But the team's own `tests/genericMethod4.fss` declares such a pair, and so do four more gated programs. The checker accepts the five today, and refused them all in the trial. (a) Refuse, and rewrite the five. (b) Accept, and say so in the specification. I would take (a). It gets a commit of its own, and nothing waits for it.
+**R-1544: `g[\T\](t: T): T` beside `g[\T\](a: T, b: T): T`, as methods.** The design left it open, since the team's own `tests/genericMethod4.fss` declares such a pair. The coordinator settled it from the sources: such a pair is refused. A functional "has a single parameter, which may be a tuple" (`basic/overloading.tex`), so methods get no exception, and the Return Type Rule holds over every instance of the less specific declaration (`advanced/overloading.tex`). It is a piece of its own on the branch, after the third rung, and needs the first two alone.
 
 ## The trial
 

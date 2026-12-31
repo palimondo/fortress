@@ -2,6 +2,8 @@
 
 # The rows, as measured
 
+This is the state before the first rung. What became of each row is in `record.md`, and in `REPORT.md` for those that stay.
+
 Rungs: 1 gather, 2 number of values, 3 condition, 4 `where` variables in class names. "Right" means that the program does what the row asks. A dash means that the trial does not touch the row, so its program was not looked at again. Programs without a folder are the ones that the row names; `programs/` holds those that had none.
 
 ## The number of values
@@ -14,7 +16,7 @@ Rungs: 1 gather, 2 number of values, 3 condition, 4 `where` variables in class n
 | R-1315 | `XXXGenericBoundObjectTupleCompiled` | refuses | runs | refuses, right | 2 |
 | R-1331 | `NpSideListTC`; the pair: `programs/RCheckedMapPair` | runs both | refuses both | the first runs, right; the pair passes the checker | 2; the pair also needs `evalVarargs`, which always splits a tuple |
 | R-1510 | `DeNumeralVarargs` | varargs body (the row says otherwise: R-1509's fix came after it) | the wrong body | the checker chooses right, then `NoSuchMethodError` | 2, with R-1507 |
-| R-1544 | `GenericDottedTupleInstanceReturnRule` | runs | runs | refuses, right; and refuses five gated programs | DESIGN.md, decision 2 |
+| R-1544 | `GenericDottedTupleInstanceReturnRule` | runs | runs | refuses, right; and refuses five gated programs | DESIGN.md, "Settled since" |
 | R-1553 | `DottedVarargsTwoArgumentCall` | `U.var` twice | ambiguous | `U.var` twice, right | 2 |
 | R-1581 | `CoercedVarargsExpansionMoreSpecific`, `TakesPairOrMany` | varargs body | ambiguous | the checker chooses right, then `NoSuchMethodError` | 2, with R-1507 |
 | R-1776 | `XXXAbstractFunctionalTwoByPair` | refuses | `AbstractMethodError` | refuses, right | 2 |
