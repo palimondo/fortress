@@ -1,0 +1,29 @@
+(* An imported declaration whose condition is false at a call's static arguments does not apply to the call (trait-parameters.tex, section "Where Clauses"). *)
+component ConditionInDispatchImported
+import ConditionInDispatchApi.{ ... }
+export Executable
+
+ws(x: Any): String = "any"
+len(x: Any): String = "any"
+trait Other end
+object H[\T extends Object, nat n\]() extends { Other, Holder[\T, n\] } end
+
+wsGeneric[\nat m\](x: Vec[\m\]): String = ws(x)
+bothGeneric[\nat m\](x: Vec[\m\]): String = both(x)
+kindGeneric[\T extends Object, nat m\](h: Holder[\T, m\], x: Object): String = h.kind(x)
+
+run(): () = do
+  println("REACHED")
+  assert(ws(Vec[\7\](0)) || " " || ws(Vec[\3\](0)), "any short", "beside a declaration of this component")
+  assert(wsGeneric(Vec[\7\](0)) || " " || wsGeneric(Vec[\3\](0)), "any short", "beside a declaration of this component, from a generic function")
+  assert(both(Vec[\7\](0)) || " " || both(Vec[\3\](0)), "any short", "both in the api")
+  assert(bothGeneric(Vec[\7\](0)) || " " || bothGeneric(Vec[\3\](0)), "any short", "both in the api, from a generic function")
+  s: Object = "s"
+  sq: Object = Sq
+  assert(H[\String, 3\]().kind(s) || " " || H[\Sq, 3\]().kind(sq), "any shape", "an inherited method")
+  assert(kindGeneric(H[\String, 3\](), s) || " " || kindGeneric(H[\Sq, 3\](), sq), "any shape", "an inherited method, from a generic function")
+  assert(len(H[\Sq, 3\]()) || " " || len(H[\Sq, 7\]()), "any long", "a functional method, beside a declaration of this component")
+  println("PASS")
+end
+
+end

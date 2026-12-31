@@ -184,6 +184,7 @@ import com.sun.fortress.runtimeSystem.Naming;
 import com.sun.fortress.runtimeSystem.Slots;
 import com.sun.fortress.runtimeSystem.RTHelpers;
 import com.sun.fortress.scala_src.overloading.OverloadingOracle;
+import com.sun.fortress.scala_src.overloading.Signature;
 import com.sun.fortress.scala_src.typechecker.CFormula;
 import com.sun.fortress.scala_src.typechecker.ExportChecker;
 import com.sun.fortress.scala_src.typechecker.Formula;
@@ -2907,7 +2908,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             if (declared.equals(schemaName)) return declared;
             ArrowType atInstance =
                 (ArrowType) decl._2().replaceIn(FnNameInfo.fndeclToType(f, self_index));
-            ArrowType schema = new FnNameInfo(f.staticParameters(), Collections.<StaticParam>emptyList(),
+            ArrowType schema = new FnNameInfo(Signature.boundedParameters(f), Collections.<StaticParam>emptyList(),
                     atInstance.getRange(), atInstance.getDomain(), thisApi(), method, f.getSpan())
                 .normalizedSchema(atInstance);
             if (NamingCzar.genericMethodName(method, schema, thisApi()).equals(schemaName)) return declared;
@@ -6548,7 +6549,15 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                     throw new CompilerError("Only handling some static args of generic types in extends clause");
 
                 } else if (sta instanceof BoolArg) {
-                    
+                    BoolExpr be = ((BoolArg) sta).getBoolArg();
+                    if (be instanceof BoolRef && spns.contains(((BoolRef) be).getName().getText())) {
+                        mv2.visitVarInsn(ALOAD, 0);
+                        mv2.visitFieldInsn(GETFIELD, rttiClassName, ((BoolRef) be).getName().getText(), Naming.RTTI_CONTAINER_DESC);
+                        continue;
+                    } else if (be instanceof BoolBase) {
+                        MethodInstantiater.sizeReference(mv2, sta.accept(NamingCzar.spkTagger(null)).getB());
+                        continue;
+                    }
                 } else if (sta instanceof DimArg) {
                     
                 } else if (sta instanceof IntArg) {

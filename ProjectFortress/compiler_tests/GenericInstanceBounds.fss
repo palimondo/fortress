@@ -34,7 +34,13 @@ below(b: Any, x: Any): String = "any"
 which[\T extends {A, B}\](a: T, k: ZZ32): String = "both"
 which[\T extends A\](a: T, k: Object): String = "one"
 
+(* A bound that names a size, which no parameter's type names. *)
+object Vec[\nat n\](v: ZZ32) end
+long[\nat n, V extends Vec[\n\]\](x: V): ZZ32 = n
+long(x: Any): ZZ32 = 0
+
 oneGeneric[\S\](x: S): Any = one(x)
+longGeneric[\S\](x: S): ZZ32 = long(x)
 twoGeneric[\S\](x: S, y: S): String = two(x, y)
 twiceGeneric[\S\](x: S): String = twice(x)
 belowGeneric[\S extends A\](b: Box[\S\], x: Any): String = below(b, x)
@@ -74,6 +80,10 @@ run(): () = do
   assert(which(D, k), "one", "a value within one of the two, beside a generic declaration")
   assert(whichGeneric[\A\](C, k), "both", "a value within two bounds, beside a generic declaration, from a generic function")
   assert(whichGeneric[\A\](D, k), "one", "a value within one of the two, beside a generic declaration, from a generic function")
+  v: Any = Vec[\3\](1)
+  assert(long(v), 3, "a size that only a bound names")
+  assert(long(d), 0, "a value of no such type")
+  assert(longGeneric[\Any\](v), 3, "a size that only a bound names, from a generic function")
   println("PASS")
 end
 

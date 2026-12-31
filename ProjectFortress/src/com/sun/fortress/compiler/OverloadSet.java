@@ -42,6 +42,7 @@ import com.sun.fortress.compiler.index.DeclaredMethod;
 import com.sun.fortress.compiler.index.FieldGetterOrSetterMethod;
 import com.sun.fortress.compiler.index.Functional;
 import com.sun.fortress.compiler.index.FunctionalMethod;
+import com.sun.fortress.compiler.index.HasSelfType;
 import com.sun.fortress.compiler.index.HasTraitStaticParameters;
 import com.sun.fortress.compiler.index.Method;
 import com.sun.fortress.compiler.phases.CodeGenerationPhase;
@@ -54,7 +55,11 @@ import com.sun.fortress.nodes.ArrowType;
 import com.sun.fortress.nodes.BaseType;
 import com.sun.fortress.nodes.BoolArg;
 import com.sun.fortress.nodes.BoolBase;
+import com.sun.fortress.nodes.BoolBinaryOp;
+import com.sun.fortress.nodes.BoolConstraintExpr;
+import com.sun.fortress.nodes.BoolExpr;
 import com.sun.fortress.nodes.BoolRef;
+import com.sun.fortress.nodes.BoolUnaryOp;
 import com.sun.fortress.nodes.BottomType;
 import com.sun.fortress.nodes.FnDecl;
 import com.sun.fortress.nodes.Id;
@@ -62,6 +67,9 @@ import com.sun.fortress.nodes.IdOrOp;
 import com.sun.fortress.nodes.IdOrOpOrAnonymousName;
 import com.sun.fortress.nodes.IntArg;
 import com.sun.fortress.nodes.IntBase;
+import com.sun.fortress.nodes.IntBinaryOp;
+import com.sun.fortress.nodes.IntConstraint;
+import com.sun.fortress.nodes.IntExpr;
 import com.sun.fortress.nodes.IntRef;
 import com.sun.fortress.nodes.KindType;
 import com.sun.fortress.nodes.KindOp;
@@ -78,6 +86,7 @@ import com.sun.fortress.nodes.TypeArg;
 import com.sun.fortress.nodes.TypeOrPattern;
 import com.sun.fortress.nodes.UnionType;
 import com.sun.fortress.nodes.VarType;
+import com.sun.fortress.nodes.WhereConstraint;
 import com.sun.fortress.nodes_util.NodeFactory;
 import com.sun.fortress.nodes_util.NodeUtil;
 import com.sun.fortress.nodes_util.Span;
@@ -87,8 +96,12 @@ import com.sun.fortress.runtimeSystem.Flatten;
 import com.sun.fortress.runtimeSystem.InstantiatingClassloader;
 import com.sun.fortress.runtimeSystem.MethodInstantiater;
 import com.sun.fortress.runtimeSystem.Naming;
+import com.sun.fortress.scala_src.overloading.Condition;
+import com.sun.fortress.scala_src.overloading.ExtendsCondition;
 import com.sun.fortress.scala_src.overloading.MemberOracle;
 import com.sun.fortress.scala_src.overloading.OverloadingOracle;
+import com.sun.fortress.scala_src.overloading.Signature;
+import com.sun.fortress.scala_src.overloading.SizeCondition;
 import com.sun.fortress.scala_src.types.TypeAnalyzer;
 import com.sun.fortress.scala_src.types.TypeSchemaAnalyzer;
 import com.sun.fortress.scala_src.useful.STypesUtil;
@@ -1236,7 +1249,7 @@ members.get(0) + "\n" +
         for (int i = 0; i < l; i++) {
             TaggedFunctionName f = functionsToCall[i];
             Arm arm = arms[i];
-            if (arm.lacksArgument) continue;
+            if (arm.never) continue;
 
             boolean last_case = i == l-1;
 
@@ -1267,12 +1280,12 @@ members.get(0) + "\n" +
                 }
 
             
+            if (arm.isInferred()) emitStaticArguments(mv, arm, lookahead);
+            if (arm.isInferred() || !last_case) emitConditions(mv, arm, lookahead);
+
             //Runtime inference for some cases
-            if (arm.isInferred()) {
-                List<StaticParam> staticParams = staticParametersOf(f.getF());
-
-                emitStaticArguments(mv, arm, lookahead);
-
+            List<StaticParam> staticParams = arm.isInferred() ? staticParametersOf(f.getF()) : null;
+            if (staticParams != null) {
                 //load instance cache table to avoid classloader when possible
                 String tableName = this.generateClosureTableName(specificDispatchOrder[i]); //use original function for table name
                 String tableOwner = this.generateClosureTableOwner(specificDispatchOrder[i]);
@@ -1398,7 +1411,7 @@ members.get(0) + "\n" +
         /* The declaration that the static call chose runs at the call's static arguments. */
         List<StaticArg> at = closure || templateStaticParams() == null || !f.equals(principalMember)
             ? null : STypesUtil.staticParamsToArgs(templateStaticParams());
-        return new Arm(dispatched, run.getF(), staticParametersOf(run.getF()), taken, at, closure ? Naming.NO_SELF : selfIndex(),
+        return new Arm(dispatched, run.getF(), signature(run, f), staticParametersOf(run.getF()), taken, at, closure ? Naming.NO_SELF : selfIndex(),
                        new Arm.SelfTypes() {
                            public TraitType selfType(Method closure) {
                                return atItsOperators(closure, NodeFactory.makeTraitTypeFromParams(declaringTrait(closure),
@@ -1410,6 +1423,74 @@ members.get(0) + "\n" +
                                return calledWith(run, sp);
                            }
                        }, argumentsWritten);
+    }
+
+    /** What the member f of this set takes, over the static parameters of run, which is f, or the closure of a generic method. */
+    protected Signature signature(TaggedFunctionName run, TaggedFunctionName f) {
+        Functional declared = run.tagF instanceof VarargsExpansion ? ((VarargsExpansion) run.tagF).declared() : run.tagF;
+        return Signature.of(declared).get();
+    }
+
+    /* Goes to otherwise where a condition of the arm's where clause does not hold at the static arguments found. */
+    private void emitConditions(MethodVisitor mv, Arm arm, Label otherwise) {
+        for (Condition c : arm.conditions) {
+            if (c instanceof ExtendsCondition) {
+                emitDescriptor(mv, ((ExtendsCondition) c).bound(), arm);
+                emitDescriptor(mv, ((ExtendsCondition) c).tested(), arm);
+                mv.visitMethodInsn(Opcodes.INVOKEVIRTUAL, Naming.RTTI_CONTAINER_TYPE, Naming.RTTI_SUBTYPE_METHOD_NAME, Naming.RTTI_SUBTYPE_METHOD_SIG);
+            } else {
+                WhereConstraint asked = ((SizeCondition) c).constraint();
+                if (asked instanceof IntConstraint) {
+                    IntConstraint ic = (IntConstraint) asked;
+                    emitSize(mv, ic.getLeft(), arm);
+                    emitSize(mv, ic.getRight(), arm);
+                    mv.visitLdcInsn(ic.getOp().getText());
+                    mv.visitMethodInsn(Opcodes.INVOKESTATIC, Naming.RT_HELPERS, "sizesHold", "(" + SIZE_DESC + SIZE_DESC + NamingCzar.descString + ")Z");
+                } else {
+                    emitTruth(mv, ((BoolConstraintExpr) asked).getConstraint(), arm);
+                }
+            }
+            mv.visitJumpInsn(Opcodes.IFEQ, otherwise);
+        }
+    }
+
+    private static final String SIZE_DESC = "Ljava/math/BigInteger;";
+
+    /* Pushes the number that the size is, null where an operation of it is not computed. */
+    private void emitSize(MethodVisitor mv, IntExpr size, Arm arm) {
+        if (size instanceof IntBinaryOp) {
+            emitSize(mv, ((IntBinaryOp) size).getLeft(), arm);
+            emitSize(mv, ((IntBinaryOp) size).getRight(), arm);
+            mv.visitLdcInsn(((IntBinaryOp) size).getOp().getText());
+            mv.visitMethodInsn(Opcodes.INVOKESTATIC, Naming.RT_HELPERS, "size", "(" + SIZE_DESC + SIZE_DESC + NamingCzar.descString + ")" + SIZE_DESC);
+        } else {
+            emitDescriptor(mv, NodeFactory.makeIntArg(NodeUtil.getSpan(size), size), arm);
+            mv.visitMethodInsn(Opcodes.INVOKESTATIC, Naming.RT_HELPERS, "size", "(" + Naming.RTTI_CONTAINER_DESC + ")" + SIZE_DESC);
+        }
+    }
+
+    /* Pushes 1 where the boolean static expression holds, else 0. */
+    private void emitTruth(MethodVisitor mv, BoolExpr e, Arm arm) {
+        if (e instanceof BoolBase) {
+            mv.visitInsn(((BoolBase) e).isBoolVal() ? Opcodes.ICONST_1 : Opcodes.ICONST_0);
+        } else if (e instanceof BoolUnaryOp) {
+            emitTruth(mv, ((BoolUnaryOp) e).getBoolVal(), arm);
+            emitNot(mv);
+        } else if (e instanceof BoolBinaryOp) {
+            String op = ((BoolBinaryOp) e).getOp().getText();
+            emitTruth(mv, ((BoolBinaryOp) e).getLeft(), arm);
+            if (op.equals("IMPLIES") || op.equals("\u2192") || op.equals("=")) emitNot(mv);
+            emitTruth(mv, ((BoolBinaryOp) e).getRight(), arm);
+            mv.visitInsn(op.equals("AND") || op.equals("\u2227") ? Opcodes.IAND : op.equals("=") ? Opcodes.IXOR : Opcodes.IOR);
+        } else {
+            emitDescriptor(mv, NodeFactory.makeBoolArg(NodeUtil.getSpan(e), e), arm);
+            mv.visitMethodInsn(Opcodes.INVOKESTATIC, Naming.RT_HELPERS, "isTrue", "(" + Naming.RTTI_CONTAINER_DESC + ")Z");
+        }
+    }
+
+    private static void emitNot(MethodVisitor mv) {
+        mv.visitInsn(Opcodes.ICONST_1);
+        mv.visitInsn(Opcodes.IXOR);
     }
 
     /*
@@ -1765,7 +1846,7 @@ members.get(0) + "\n" +
             if (lsp.size() > 0)
                 params = lsp;
         } else if (fu instanceof DeclaredMethod) {
-            List<StaticParam> lsp = fu.staticParameters();
+            List<StaticParam> lsp = Signature.boundedParameters(fu);
             if (lsp.size() > 0)
                 params = lsp;
         } else if (fu instanceof FieldGetterOrSetterMethod) {
@@ -2266,6 +2347,15 @@ members.get(0) + "\n" +
             }, cg.traitOrObjectName);
         }
 
+        /* An inherited method at the static arguments of its type, as this set's trait or object has it. */
+        @Override
+        protected Signature signature(TaggedFunctionName run, TaggedFunctionName f) {
+            ClassPlan.Member inherited = run == f ? cg.inheritedMember(f.tagF) : null;
+            if (inherited == null) return super.signature(run, f);
+            Signature declared = Signature.of(inherited.functional()).get();
+            return declared.at(((HasSelfType) inherited.functional()).traitStaticParameters(), inherited.owner().getArgs());
+        }
+
         /**
          * @param fu
          * @return
@@ -2273,7 +2363,7 @@ members.get(0) + "\n" +
         protected List<StaticParam> staticParametersOf(Functional fu) {
             // unlike top-level functional methods only "have" their own 
             // static parameters (i.e., trait static parameters are ignored).
-            List<StaticParam> params = fu.staticParameters();
+            List<StaticParam> params = Signature.boundedParameters(fu);
             if (params.size() == 0)
                 params = null;
 //            List<StaticParam> params = null;

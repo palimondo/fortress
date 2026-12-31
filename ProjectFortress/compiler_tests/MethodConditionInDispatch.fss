@@ -1,0 +1,69 @@
+(* A trait's method whose where clause does not hold at the instance is not among those that a call of its name can run (trait-parameters.tex, section "Where Clauses"). *)
+component MethodConditionInDispatch
+export Executable
+
+trait Shape end
+object Sq extends Shape end
+trait Other end
+trait Holder[\T extends Object\]
+    kind(x: Object): String = "any"
+    kind(x: T): String where { T extends Shape } = "shape"
+end
+object First[\T extends Object\]() extends Holder[\T\] end
+object Later[\T extends Object\]() extends { Other, Holder[\T\] } end
+object AtString extends Holder[\String\] end
+object AtSq extends { Other, Holder[\Sq\] } end
+
+kindGeneric[\T extends Object\](h: Holder[\T\], x: Object): String = h.kind(x)
+
+(* Conditions on a size and on a type of the trait, of a generic dotted method and of a functional one. *)
+object Vec[\nat n\](v: ZZ32) end
+trait Sized[\T extends Object, nat n\]
+    on(x: Object): String = "any"
+    on(x: ZZ32): String where { n > 5 } = "long"
+    pick[\nat m\](x: Vec[\m\]): String where { m > n } = "longer"
+    pick(x: Any): String = "any"
+    wr[\nat m\](x: ZZ32): String where { m > n } = "longer"
+    wr[\nat m\](x: Object): String = "any"
+    held[\W extends Object\](x: W): String where { T extends Shape } = "shape"
+    held(x: Any): String = "any"
+    fun(self, x: Object): String = "any"
+    fun(self, x: T): String where { T extends Shape } = "shape"
+    len(self): String where { n > 5 } = "long"
+end
+object S[\T extends Object, nat n\]() extends { Other, Sized[\T, n\] } end
+len(x: Any): String = "any"
+
+atGeneric[\nat p\](h: Sized[\Sq, p\], x: Object): String = h.on(x)
+ofGeneric[\nat p, nat q\](h: Sized[\Sq, p\], x: Vec[\q\]): String = h.pick(x)
+wrGeneric[\nat p, nat q\](h: Sized[\Sq, p\], x: ZZ32): String = h.wr[\q\](x)
+heldGeneric[\T extends Object\](h: Sized[\T, 3\], x: Object): String = h.held(x)
+lenGeneric[\nat p\](h: Sized[\Sq, p\]): String = len(h)
+
+run(): () = do
+    sq: Object = Sq
+    s: Object = "s"
+    assert(First[\Sq\]().kind(sq), "shape", "the trait first, the condition holds")
+    assert(Later[\Sq\]().kind(sq), "shape", "the trait later, the condition holds")
+    println("REACHED")
+    assert(First[\String\]().kind(s), "any", "the trait first, the condition does not hold")
+    assert(Later[\String\]().kind(s), "any", "the trait later, the condition does not hold")
+    assert(AtString.kind(s) || " " || AtSq.kind(sq), "any shape", "objects at an instance of the trait")
+    assert(kindGeneric[\String\](First[\String\](), s) || " " || kindGeneric[\Sq\](Later[\Sq\](), sq), "any shape", "from a generic function")
+    k: Object = 1
+    v: Any = Vec[\4\](0)
+    assert(S[\Sq, 3\]().on(k) || " " || S[\Sq, 7\]().on(k), "any long", "a condition on the trait's size")
+    assert(atGeneric(S[\Sq, 3\](), k) || " " || atGeneric(S[\Sq, 7\](), k), "any long", "a condition on the trait's size, from a generic function")
+    assert(S[\Sq, 3\]().pick(v) || " " || S[\Sq, 7\]().pick(v), "longer any", "a condition on two sizes")
+    assert(ofGeneric(S[\Sq, 3\](), Vec[\4\](0)) || " " || ofGeneric(S[\Sq, 7\](), Vec[\4\](0)), "longer any", "a condition on two sizes, from a generic function")
+    assert(S[\Sq, 3\]().wr[\4\](1) || " " || S[\Sq, 7\]().wr[\4\](1), "longer any", "a condition on two sizes, the static argument written")
+    assert(wrGeneric[\3, 4\](S[\Sq, 3\](), 1) || " " || wrGeneric[\7, 4\](S[\Sq, 7\](), 1), "longer any", "the same from a generic function")
+    assert(S[\Sq, 3\]().held(k) || " " || S[\String, 3\]().held(k), "shape any", "a generic method with a condition on the trait's type")
+    assert(heldGeneric[\Sq\](S[\Sq, 3\](), k) || " " || heldGeneric[\String\](S[\String, 3\](), k), "shape any", "the same from a generic function")
+    assert(fun(S[\Sq, 3\](), sq) || " " || fun(S[\String, 3\](), s), "shape any", "a functional method with a condition on the trait's type")
+    assert(len(S[\Sq, 3\]()) || " " || len(S[\Sq, 7\]()), "any long", "a functional method with a condition on the trait's size")
+    assert(lenGeneric(S[\Sq, 3\]()) || " " || lenGeneric(S[\Sq, 7\]()), "any long", "the same from a generic function")
+    println("PASS")
+end
+
+end

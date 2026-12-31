@@ -1,0 +1,18 @@
+component ConditionInDispatchApi
+export ConditionInDispatchApi
+
+object Vec[\nat n\](v: ZZ32) end
+trait Shape end
+object Sq extends Shape end
+
+ws[\nat n\](x: Vec[\n\]): String where { n <= 4 } = "short"
+both[\nat n\](x: Vec[\n\]): String where { n <= 4 } = "short"
+both(x: Any): String = "any"
+
+trait Holder[\T extends Object, nat n\]
+  kind(x: Object): String = "any"
+  kind(x: T): String where { T extends Shape } = "shape"
+  len(self): String where { n > 5 } = "long"
+end
+
+end
