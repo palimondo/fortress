@@ -1,15 +1,10 @@
-<!-- Draft of a comment for https://github.com/anthropics/claude-code/issues/83306, which the curator posts himself. Held against the issue and its comments as they stood on 31 December. The numbers: REPORT.md beside it. -->
+<!-- Draft of a comment for https://github.com/anthropics/claude-code/issues/83306, which the curator posts himself. Held against the issue and its comments as they stood on 31 December. Only what the issue is about: the cost in tokens. The counts: REPORT.md beside it; the tokens: the sizes of the copies, 1.43M characters of outdated text since 14 December, at the 0.335 tokens a character that the two loads of 31 December took. -->
 
-Still the case in 2.1.358. I can add numbers from a long-running project: its working rules are in two project skills that change often, so every copy that was re-attached after a compaction can be compared with the versions of `SKILL.md` in git.
+Still happens in 2.1.358. Here's what it costs, counted over 28 compactions of one long session with two large project skills (now about 11K and 14K tokens) that are edited often:
 
-One session, December 2026:
+- **How often:** 39 of the 56 re-attached copies were out of date, in 25 of the 28 compactions.
+- **Each stale copy is paid for twice:** once for the old text, and once more to invoke the skill again and get the current one. After the last compaction that was about 25K tokens of outdated instructions plus 25K to replace them. That would be a quarter of a 200K window, gone before any work starts.
+- **In total:** about 480K tokens of outdated instructions went into that session, and about as much again to replace them.
+- **The old copy can't be removed.** Both versions stay in the context until the next compaction, and the old one stands under a reminder to continue applying its guidelines. If nobody notices and invokes the skill again, the session simply works by the old rules.
 
-- **Outdated:** 28 compactions on 2.1.347 to 2.1.358 re-attached the two skills, 56 copies in all. 39 copies were older than the file on disk, in 25 of the 28 compactions. 15 were older even than the version last loaded with the Skill tool.
-- **Missing:** at 8 more compactions, on 2.1.348 to 2.1.353, neither skill came back, although both had been loaded.
-- **Cut:** on 2.1.339 to 2.1.346, all 18 copies ended at 20,000 characters. Since 2.1.347 none was cut, up to 47,000 characters. The docs still say that the first 5,000 tokens of each skill are kept.
-
-**The check already exists.** When a skill is invoked again, the Skill tool compares the copy in the context with the file. For these 56 copies it sent a short "was loaded earlier" note for the 17 that were current, and the full new text for the 39 that weren't. The re-attachment doesn't use that check. So the workaround above, invoking the skill again, works, but both versions then stand in the context.
-
-**What would help:** make the same comparison when re-attaching, and attach the current text. If the snapshot is intended, the reminder could say that it is one, and whether the file has changed since.
-
-**To measure it yourself:** in the session's `.jsonl`, each compaction is followed by an attachment of type `invoked_skills` with the text of each re-attached skill. Strip the "Base directory for this skill" line and compare the rest with `git show <commit>:.claude/skills/<name>/SKILL.md`, without its front matter.
+Re-attaching the current text of the file would avoid all of this.
