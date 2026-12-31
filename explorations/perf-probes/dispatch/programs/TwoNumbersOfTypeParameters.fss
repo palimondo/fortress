@@ -1,0 +1,11 @@
+(* Two generic functions with other numbers of type parameters and as many parameters: the checker stops, walk runs the second. *)
+component TwoNumbersOfTypeParameters
+export Executable
+two[\T extends Shape\](a: T, b: T): String = "one"
+two[\T extends Object, U extends Object\](a: T, b: U): String = "two"
+trait Shape end
+object Circle extends Shape end
+run(): () = do
+  println(two(Circle, Circle))
+end
+end

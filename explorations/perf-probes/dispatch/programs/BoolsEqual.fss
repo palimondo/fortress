@@ -1,0 +1,13 @@
+(* A where clause that asks two bool parameters to be equal, beside another declaration of its name: the compiler refuses it, and walk does not read it. *)
+component BoolsEqual
+export Executable
+object H[\bool b, bool c\]()
+  e(x: Object): String = "any"
+  e(x: String): String where { b = c } = "equal"
+end
+run(): () = do
+  s: Object = "s"
+  println(H[\true, true\]().e(s))
+  println(H[\true, false\]().e(s))
+end
+end

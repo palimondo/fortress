@@ -1,0 +1,17 @@
+(* Walk refuses the program at load: 'fails because of ambiguity in overlapping rest (...) parameters'.  Compiled, both calls run Some's f.  At two arguments the two declarations take the same values, and Some's is the more specific by its receiver (Specification/basic/overloading.tex, "Applicability for Functionals with Varargs and Keyword Parameters", "Overloading Resolution").  With dotted methods in their place, walk loads the program and runs Some's. *)
+component VarargsFunctionalMethodBelowPair
+export Executable
+trait Pair
+  f(self, x: ZZ32, y: ZZ32): String = "Pair"
+end
+trait Some extends Pair
+  f(self, xs: ZZ32...): String = "Some"
+end
+object O extends Some end
+run(): () = do
+  n: ZZ32 = 3
+  p: Pair = O
+  println(f(p, n, n))
+  println(f(O, n, n, n))
+end
+end
