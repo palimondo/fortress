@@ -1,0 +1,5 @@
+# A program that the tests key names by a path is compiled, linked and run.
+tests=../library_tests/Integer1
+link
+run
+run_out_WIcontains=PASS
