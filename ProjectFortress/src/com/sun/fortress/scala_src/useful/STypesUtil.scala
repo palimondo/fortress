@@ -219,6 +219,7 @@ object STypesUtil {
             Some(SWhereClause(i, bs, cs.filterNot(SizeConditions.isCondition)))
           case w => w
         }
+        case _: Coercion => None // CoercionOracle.whereHolds asks it where the coercion is chosen
         case _ => Signature.leftOf(declWhere, signature.staticParams)
       }
       val info = f match {
@@ -229,14 +230,10 @@ object STypesUtil {
         case _ => None
       }
       // A constraint on a trait's parameter is asked of the receiver as a bound.
-      val variables = Signature.variablesAtCall(declWhere).map(_.getName.getText)
+      val variables = Signature.variablesAtCall(declWhere, f.parameters).map(_.getName.getText)
       val sparams = signature.staticParams.filter(p =>
         if (p.isLifted) lifted || !f.isInstanceOf[HasSelfType]
-        else !signature.isWhereVariable(p) || variables.contains(p.getName.getText)).map(p => signature.asked(p) match {
-          case Nil => p
-          case bs => NF.makeStaticParam(p, p.getName.asInstanceOf[Id],
-                                        toJavaList(toListFromImmutable(p.getExtendsClause) ++ bs.map(_.asInstanceOf[BaseType])))
-        })
+        else !signature.isWhereVariable(p) || variables.contains(p.getName.getText)).map(signature.withAsked(_))
       Some(NF.makeArrowType(NF.typeSpan,
                             false,
                             argType,
@@ -247,12 +244,9 @@ object STypesUtil {
                             info))
   }
 
-  /**
-   * The where clause of the declaration, as far as the checker reads it today: not a coercion's,
-   * none of whose conditions is asked yet (R-1752), nor a constructor's.
-   */
+  /** The where clause of the declaration, but none for a constructor, whose object's is read where its type is used. */
   def whereClauseRead(f: Functional): Option[WhereClause] = f match {
-    case _: Coercion | _: Constructor => None
+    case _: Constructor => None
     case _ => Signature.whereClauseOf(f)
   }
 
@@ -774,6 +768,9 @@ object STypesUtil {
    * @param keepConditions If true, the result keeps the comparisons of sizes
    *     of body's where clause, read at the static args (clearStaticParams).
    *     Should always be given as a named arg. Default is false.
+   * @param left Static params that sargs has no arg for and the result keeps,
+   *     the last ones (leftToCall). Should always be given as a named arg.
+   *     Default is none.
    * @return An option of a type identical to body but with every occurrence of
    *         one of its declared static parameters replaced by corresponding
    *         static args. If None, then the instantiation failed.
@@ -785,7 +782,8 @@ object STypesUtil {
     applyLifted: Boolean = false,
     applyUnlifted: Boolean = true,
     checkBounds: Boolean = false,
-    keepConditions: Boolean = false)(implicit analyzer: TypeAnalyzer): Option[Type] = {
+    keepConditions: Boolean = false,
+    left: List[StaticParam] = Nil)(implicit analyzer: TypeAnalyzer): Option[Type] = {
 
     val sparams = getStaticParams(body)
     val sparamsAndSargs = sparams.filter { s =>
@@ -799,7 +797,7 @@ object STypesUtil {
 
     // Clear the static params.
 
-    val cleared = clearStaticParams(body,sparams.filter { s => (s.isLifted && applyLifted) || (!s.isLifted && applyUnlifted) },
+    val cleared = clearStaticParams(body,sparams.filter { s => (s.isLifted && applyLifted) || (!s.isLifted && applyUnlifted) }.filterNot(left.contains(_)),
                                     keepConditions)
 
     //    val cleared =
@@ -816,13 +814,17 @@ object STypesUtil {
    * The static arguments that a program writes for a declaration with this
    * arrow type, and after them those of its where clause's variables, its
    * last static params, which no program writes: the ones at which the written
-   * args meet the bounds that name the variables. Where there are none, or a
-   * variable is left open, the message that says so.
+   * args meet the bounds that name the variables, and of a variable that no
+   * bound fixes, the one that the call inferred, called. Where there are none,
+   * or a variable is left open, the message that says so. Before the call is
+   * checked, called is None, and the written args alone are the answer where
+   * the bounds leave every variable to the call.
    */
-  def withWhereArgs(written: List[StaticArg], arrow: ArrowType, variables: Int)
+  def withWhereArgs(written: List[StaticArg], arrow: ArrowType, variables: Int, called: Option[List[StaticArg]])
                    (implicit analyzer: TypeAnalyzer): Either[String, List[StaticArg]] = {
     if (variables == 0) return Right(written)
-    val sparams = getStaticParams(renameStaticParamsApart(arrow, written)).filterNot(_.isLifted)
+    val apart = renameStaticParamsApart(arrow, written).asInstanceOf[ArrowType]
+    val sparams = getStaticParams(apart).filterNot(_.isLifted)
     val (own, where) = sparams.splitAt(sparams.size - variables)
     val pairs = own zip written
     if (written.size != own.size || !staticArgsMatchStaticParams(pairs)) return Right(written)
@@ -839,14 +841,35 @@ object STypesUtil {
                               met, toBounds = true).map(_._2)
     }
     inferred(asked) match {
-      case Some(args) => where.zip(args).collect { case (p, SIntArg(_, _, _: _InferenceVarInt)) => p } match {
-        case Nil => Right(written ++ args)
-        case open => Left(NoContextError(arrow, open).toString)
-      }
+      case Some(args) =>
+        def open(a: StaticArg) = a match { case SIntArg(_, _, _: _InferenceVarInt) => true; case _ => false }
+        val all = called match {
+          case Some(cs) if cs.size == args.size => args.zip(cs).map { case (a, c) => if (open(a)) c else a }
+          case _ => args
+        }
+        where.zip(all).collect { case (p, a) if open(a) => p } match {
+          case Nil => Right(written ++ all)
+          case unfixed if called.isEmpty && unfixed.size == where.size && !leftToCall(written, apart, variables).isEmpty =>
+            Right(written)
+          case unfixed => Left(NoContextError(arrow, unfixed).toString)
+        }
       case None =>
         val (arg, bound) = asked.find(a => inferred(List(a)).isEmpty).getOrElse(asked.head)
         Left(unmetBound(arg, bound))
     }
+  }
+
+  /**
+   * The variables of a where clause, the last static params of the arrow, that
+   * the call infers beside the args that a program writes: all of them, where
+   * args holds none for them and the types of the parameters name each.
+   */
+  def leftToCall(args: List[StaticArg], arrow: Type, variables: Int): List[StaticParam] = {
+    val sparams = getStaticParams(arrow).filterNot(_.isLifted)
+    if (variables == 0 || args.size != sparams.size - variables) return Nil
+    val named = Signature.mentioned(arrow.asInstanceOf[ArrowType].getDomain)
+    val where = sparams.takeRight(variables)
+    if (where.forall(p => named(p.getName.getText))) where else Nil
   }
 
   /**
@@ -910,7 +933,8 @@ object STypesUtil {
     def staticInstantiationForApp(sargs: List[StaticArg],
     body: Type,
     applyLifted: Boolean = false,
-    applyUnlifted: Boolean = true)(implicit analyzer: TypeAnalyzer): Option[Type] = {
+    applyUnlifted: Boolean = true,
+    left: List[StaticParam] = Nil)(implicit analyzer: TypeAnalyzer): Option[Type] = {
 
     val sparams = getStaticParams(body)
     val sparamsAndSargs = sparams.filter { s =>
@@ -937,7 +961,7 @@ object STypesUtil {
 
     // Clear the static params; the args are written at a method call, whose
     // size conditions are decided at them (clearStaticParams).
-    val cleared = clearStaticParams(body, sparams, keepConditions = true)
+    val cleared = clearStaticParams(body, sparams.filterNot(left.contains(_)), keepConditions = true)
 
     // Replaces all the occurrences of static params as variables with args.
     object staticReplacer extends Walker {

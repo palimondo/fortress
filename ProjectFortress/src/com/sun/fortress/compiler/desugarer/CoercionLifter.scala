@@ -152,8 +152,13 @@ object CoercionLifter {
     val liftedSparams = toListFromImmutable(NU.getStaticParams(t)).map(liftStaticParam)
     val sparams = liftedSparams ++ fnSparams
 
-    // Create the return type.
-    val returnType = t.getSelfType.getOrElse(bug("No self type on trait "+t))
+    // The return type is the trait's type: its self type names the types of the comprises
+    // clause too, which can name variables that only the trait's where clause binds.
+    val returnType = toOption(t.getSelfType) match {
+      case Some(s: TraitSelfType) => s.getNamed
+      case Some(s) => s
+      case None => bug("No self type on trait "+t)
+    }
 
     // Create a new FnHeader with the new info.
     // TODO: Worry about `implementsUnambiguousName` field?

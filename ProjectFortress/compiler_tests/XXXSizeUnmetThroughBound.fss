@@ -1,0 +1,15 @@
+(* A size that only bounds name is fixed where the type parameters are, so no instance is applicable where the bound does not hold: Q extends no X, and O and P extend X at two sizes (inference.tex, section "The Static Arguments of a Call"). *)
+component XXXSizeUnmetThroughBound
+export Executable
+trait X[\nat n\] end
+object O extends {X[\1\]} end
+object P extends {X[\2\]} end
+object Q end
+object Tag[\T\](v: ZZ32) end
+sizeOf[\nat n, U extends X[\n\]\](x: Tag[\U\]): ZZ32 = n
+two[\nat n, U extends X[\n\], V extends X[\n\]\](x: Tag[\U\], y: Tag[\V\]): ZZ32 = n
+run(): () = do
+  println(sizeOf(Tag[\Q\](5)))
+  println(two(Tag[\O\](5), Tag[\P\](5)))
+end
+end
