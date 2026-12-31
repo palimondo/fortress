@@ -21,9 +21,11 @@ States: design, design stands, building, with the reader, ready.
 
 Found by the designs of 31 December, each to stand in the probe's report or `record.md` before its branch is called ready. I look for each of them there. Until then this is its home.
 
+The curator's word of 31 December: such questions are to be settled from the record, the specification and the papers first. So each of the others below is held against these sources before it goes to him; two clones look since 15:30 UTC.
+
 For the curator, through the coordinating session, as decisions not taken:
 
-- `dispatch`: P-48 at the library's `APPCOV`, with a list comprehension that was run (on the held list of `main`). A generic arm with as many static parameters as the call, of which nothing fixes one: by position as P-45 lines them up, or the bound by P-48; built by position, as today. The declaration that the static call chose, at the checker's instance or at the bound (R-538). A size that nothing fixes (R-446).
+- `dispatch`: P-48 at the library's `APPCOV`, with a list comprehension that was run (on the held list of `main`). **Settled by the sources, 31 December, 15:30 UTC, no question any more:** a type that the call does not write and that nothing fixes takes its bound under the call's static type, not the call's argument at the same place (`Specification/basic/overloading.tex:323-341`; POPL 2019, `Papers/Variance/resolve.tex`, Solve-Step; P-48). P-45 only says which pairs may stand together. Written static arguments go by position (`:157-159`). The probe built the inferred case by position and is told to change it. The declaration that the static call chose, at the checker's instance or at the bound (R-538). A size that nothing fixes (R-446).
 - `members`: which members a conditional `extends` scopes (R-773; on the held list of `main`).
 - `takes`: the pair of methods that the Return Type Rule refuses (R-1544; on the held list of `main`). That a varargs declaration takes a pair as two values before it takes it as one is settled by the specification ("most specific"), and is no decision.
 
