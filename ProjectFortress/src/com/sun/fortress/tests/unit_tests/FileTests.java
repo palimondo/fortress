@@ -34,6 +34,8 @@ import junit.framework.TestSuite;
 
 import java.io.*;
 import java.util.*;
+import java.util.function.BiPredicate;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class FileTests {
@@ -46,13 +48,14 @@ public class FileTests {
 
     /**
      * The keys that are read of a compiled test's .test file, and of one beside a program that walk runs.  A compiled
-     * test's name in capitals is a text that the file's other values use, as ${STATIC_TESTS_DIR}.
+     * test's name in capitals is a text that the file's other values use, as ${STATIC_TESTS_DIR}.  A check is read, and
+     * an argument, where the file asks for its step.
      */
     private static final String CHECK =
             "_(out|err|exception)_(contains|WIcontains|does_not_contain|matches|WImatches|WCIequals|equals)";
     private static final Pattern COMPILED_KEY = Pattern.compile(
-            "[A-Z_]+|tests|arg[1-9][0-9]*|run_exits_nonzero|" +
-            "(" + String.join("|", COMMANDS) + "|" + String.join("|", SUPPORTED) + ")(" + CHECK + ")?");
+            "[A-Z_]+|tests|" + String.join("|", COMMANDS) + "|" + String.join("|", SUPPORTED) + "|" +
+            "(?<step>" + String.join("|", COMMANDS) + "|run)" + CHECK + "|(?<run>arg[1-9][0-9]*|run_exits_nonzero)");
     private static final Pattern WALK_KEY = Pattern.compile("load" + CHECK);
 
     private static Properties readTestFile(File testFile) {
@@ -66,10 +69,18 @@ public class FileTests {
         return p;
     }
 
+    private static boolean readOfCompiled(Properties p, String key) {
+        Matcher m = COMPILED_KEY.matcher(key);
+        if (!m.matches()) return false;
+        String step = m.group("run") != null ? "run" : m.group("step");
+        return step == null || p.getProperty(step) != null || p.getProperty(key).isEmpty();
+    }
+
     /** A test that fails for the keys of a .test file that nothing reads, or null: the check of a misspelt one is never made. */
-    private static Test unreadKeys(File testFile, Pattern read) {
-        Set<String> unread = new TreeSet<String>(readTestFile(testFile).stringPropertyNames());
-        unread.removeIf(read.asMatchPredicate());
+    private static Test unreadKeys(File testFile, BiPredicate<Properties, String> read) {
+        Properties p = readTestFile(testFile);
+        Set<String> unread = new TreeSet<String>(p.stringPropertyNames());
+        unread.removeIf(key -> read.test(p, key));
         return unread.isEmpty() ? null : new TestCase(testFile.toString()) {
             @Override
             protected void runTest() {
@@ -988,7 +999,7 @@ public class FileTests {
                                                       failsOnly,
                                                       expect_failure));
                     File keyFile = new File(dir, testname + ".test");
-                    Test unread = keyFile.isFile() ? unreadKeys(keyFile, WALK_KEY) : null;
+                    Test unread = keyFile.isFile() ? unreadKeys(keyFile, (p, key) -> WALK_KEY.matcher(key).matches()) : null;
                     if (unread != null) suite.addTest(unread);
                 } else if (s.endsWith(".sh")) {
                     int l = s.lastIndexOf(".sh");
@@ -1116,7 +1127,7 @@ public class FileTests {
 
                     int l = s.lastIndexOf(".test");
                     String testname = s.substring(0, l);
-                    Test unread = unreadKeys(new File(propFileName), COMPILED_KEY);
+                    Test unread = unreadKeys(new File(propFileName), FileTests::readOfCompiled);
                     if (unread != null) commandTests.add(unread);
 
                     String testNames = props.get("tests");
