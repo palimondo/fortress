@@ -1,0 +1,16 @@
+(* One argument held at Any that is a pair, where the varargs declaration that the call names does not take its two elements and another declaration does, which is neither more nor less specific than the whole varargs one, but more specific than its expansion with the one parameter x (Specification/basic/overloading.tex, "Applicability for Functionals with Varargs and Keyword Parameters").  Walk prints "String, String" and "String, Box[T]"; compiled, "Any, ZZ32..." and "Any, Box[ZZ32]...", since the dispatch method of the varargs declaration holds only the declarations that are more specific than it at every number of values. *)
+component OneValueAnotherTakes
+export Executable
+object Box[\T\](v: T) end
+two(x: Any, xs: ZZ32...): String = "Any, ZZ32..."
+two(a: String, b: String): String = "String, String"
+held(x: Any, xs: Box[\ZZ32\]...): String = "Any, Box[ZZ32]..."
+held(a: String, b: Box[\ZZ32\]): String = "String, Box[ZZ32]"
+held[\T\](a: String, b: Box[\T\]): String = "String, Box[T]"
+run(): () = do
+  w: Any = ("a", "b")
+  println(two(w))
+  v: Any = ("a", Box[\String\]("b"))
+  println(held(v))
+end
+end
