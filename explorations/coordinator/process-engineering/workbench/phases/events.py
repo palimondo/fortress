@@ -11,7 +11,7 @@ the first ten digits, "subject": of the commit, "runId": the run}. "landed" is t
 record where there was no such summary yet. "changed" is a commit on what steers: a skill, a hook, the batch's script, manual or roles, CLAUDE.md.
 Launches come from the lens "runs". Nothing here is judged.
 """
-import bisect, collections, glob, json, os, re, subprocess, sys
+import bisect, collections, glob, json, os, re, subprocess, sys, functools
 REPO = os.path.abspath(__file__).split('/explorations/')[0]
 sys.path.insert(0, REPO + '/.claude/skills/coordinator/scripts/annotate')
 import blocks as B                                                        # noqa: E402
@@ -29,6 +29,7 @@ def git(*a):
     return subprocess.run(['git', '-C', REPO, *a], capture_output=True, text=True).stdout
 
 
+@functools.lru_cache(None)
 def found():
     T = sorted(B.texts(), key=lambda t: t.ts)
     when = [t.ts for t in T]

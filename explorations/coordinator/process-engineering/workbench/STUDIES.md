@@ -1,8 +1,46 @@
-<!-- The earlier studies of the revival's own way of working, 2026-08-26 to 2026-12-24, that read transcripts, journals or the process's git history: for each its question, what it took out and with which script, what cost effort or went wrong, and what it needed and could not get. The ground of DESIGN.md beside it. -->
+<!-- The earlier studies of the revival's own way of working, August to 31 December 2026: first by what one asks, with what was found and where it stands, for whoever has a question on how we work and must not study it a second time; then a table of the studies up to 24 December that read transcripts, journals or the process's git history, with what each took out, by which script, what went wrong and what it lacked. The ground of DESIGN.md beside it. -->
 
 # The earlier studies, and what each needed
 
-Read from the reports and scripts, 2026-12-24. `pe/` is `explorations/coordinator/process-engineering/`, `co/` is `explorations/coordinator/`, `re/` is `explorations/reviews/`. "Needs" uses these letters:
+**Whoever ends a study adds its line here,** under the question that it answers, with what it found. A study can answer several questions, and then it stands under each. Its script and its lens are named in its own report. `pe/` is `explorations/coordinator/process-engineering/`, `co/` is `explorations/coordinator/`, `re/` is `explorations/reviews/`.
+
+## By what one asks
+
+**How the work gets chosen, and why gaps stay**
+- Is the gap ledger planned from? No, and nothing in a planner's brief sent anybody there: `re/process-dead-ends-2026-11-23.md`, point 4 and C1, with a remedy; again in `pe/ledger-origins-2026-12-28/SUMMARY.md`, with `evidence/chains/the-unused-inventory.md`.
+- What does a row or a piece of work lack so that one can rank it? What it matters for and what it waits for: `re/project-memory-2026-12-24/HISTORY.md`, section 3; the ledger's rows by period, by part and by whose fault: `pe/ledger-origins-2026-12-28/`.
+- What went into each batch, from where, and who chose? `pe/kaizen-timeline-2026-12-31/evidence/what-went-into-each-batch.md`, a line for each of 374 rungs beside it.
+- What is still open or lost from the plan? `pe/week-review-2026-12-18`, `pe/boot-gap-2026-12-15.md`, `pe/plan-consolidation-2026-12-07`.
+
+**What the workers are told**
+- Does a prompt win over the skill, and who may see a change of it? `re/process-map-2026-12-19.md`, `pe/test-rules-map-2026-12-19.md`; since when and how it grew: `pe/ledger-origins-2026-12-28/evidence/prompts-over-time.md`; what to do: `pe/prompt-layers-2026-12-30/REPORT.md`.
+- Do the facts reach the planner and the workers? Hardly since 8 October: `pe/question-walkthrough-2026-12-25/WALKTHROUGH.md`, question 7 and `evidence/10`, `evidence/16`; would they have prevented faults? Hardly: `evidence/17`.
+- Did finished patches make rungs shorter? `re/prebuilt-rungs-2026-12-23/REPORT.md`. What do the checking roles cost and find? `pe/checking-roles-cost.md`, `re/workflow-redesign-2026-12-23`.
+
+**The record**
+- Why does FACTS grow back after each cut? `co/postmortem-2026-11-24-record-regrowth`, `pe/record-consolidations-2026-12-23`, `pe/question-walkthrough-2026-12-25/WALKTHROUGH.md`. Facts from beside the batches: `pe/side-loaded-facts-2026-12-25`.
+- What does the record landing cost, and what of it pays? `pe/record-landing-2026-12-25/REPORT.md`.
+- One thing in several places, and the copies drift: `re/process-dead-ends-2026-11-23.md`, point 3; `re/project-memory-2026-12-24/HISTORY.md`, section 3.
+- Is INDEX used, and does it find things? `pe/index-use-archaeology.md`, `pe/index-consolidation-2026-12-23`, `pe/kaizen-timeline-2026-12-31/evidence/reuse-in-this-round.md`.
+- Every earlier try at a memory of the project: `re/project-memory-2026-12-24/HISTORY.md`.
+
+**The curator's word and the coordinator's conduct**
+- Where do his orders and decisions get lost or bent? `co/postmortem-2026-09-19`, `co/positions-audit`, `co/postmortem-2026-11-09-numerals`, `co/postmortem-2026-11-30-row-932`, `pe/week-review-2026-12-18`, `pe/question-walkthrough-2026-12-25/evidence/20-what-he-ordered.md` and `22-where-his-word-gets-lost.md`; the whole course since August: `pe/kaizen-timeline-2026-12-31/evidence/lost-orders.md`.
+- Which mistakes come back, and does a new rule help? `pe/held-list-loop-2026-12-16.md`, `co/postmortem-2026-11-16-light-boot`; the lens `mistakes`. Are remedies looked at again? `pe/ledger-origins-2026-12-28/evidence/chains/remedies-unchecked.md`, `re/project-memory-2026-12-24/HISTORY.md`, section 3, point 8.
+- How does he ask, and what sets him off? `pe/workbench/evidence/index-2026-12-24/WAY.md`, `pe/question-walkthrough-2026-12-25/evidence/23-how-he-asks-update.md` and `24-the-method.md`; the lens `way`.
+- What was said and ruled on committing and pushing? `pe/commit-and-push-2026-12-26/REPORT.md`.
+- What did he say about the cycle of learning, the facts, his own place, and what made him say go on? `pe/next-steps-2026-12-31/seven-questions.md`.
+
+**Context, clones and boots**
+- What was tried against a boot that fills the context, and what helped? `pe/kaizen-timeline-2026-12-31/evidence/the-boot-since-summer.md`.
+- What fills the context, and do clones save it? `re/coordinator-context-2026-09-27.md`, `pe/context-study.md`, `re/copy-practice-2026-12-24.md`, `re/clone-hook-2026-12-25.md`. Does a full context bring more mistakes? Not shown: `pe/full-context-2026-12-25/REPORT.md`.
+- Why is a loaded rule not followed? `co/postmortem-2026-11-16-light-boot`.
+
+**The rounds of work on our process, one after another:** `pe/kaizen-timeline-2026-12-31/TIMELINE.md`, a rough draft, with `evidence/phases.md`.
+
+## The studies up to 24 December, and what each needed
+
+Read from the reports and scripts, 2026-12-24. "Needs" uses these letters:
 
 - **C** the words of the curator and the coordinator. **P** comments on pages.
 - **T** tokens and context of the coordinating session. **K** its tool calls.
@@ -13,7 +51,7 @@ Read from the reports and scripts, 2026-12-24. `pe/` is `explorations/coordinato
 
 59 scripts in the tree, not counting the inline ones, parse transcripts.
 
-## The conversation
+### The conversation
 
 | Study | Question | Took out, by which script | What cost effort or went wrong | Needed and could not get | Needs |
 |---|---|---|---|---|---|
@@ -39,7 +77,7 @@ Read from the reports and scripts, 2026-12-24. `pe/` is `explorations/coordinato
 | `re/copy-practice-2026-12-24.md` | Did copies save context | 46 copies, growth by source; `count.py` | Split by characters, about 10% off | Reasoning; the cause of a turn | T K W M |
 | `re/coordinator-failures-2026-12-24` (branch) | Which mistakes come back | Conversation, facts of a moment, case format | Its own numbering, `C0001` | Documents that a script printed | C T K G M |
 
-## The workers and the batches
+### The workers and the batches
 
 | Study | Question | Took out, by which script | What cost effort or went wrong | Needed and could not get | Needs |
 |---|---|---|---|---|---|
@@ -61,7 +99,7 @@ Read from the reports and scripts, 2026-12-24. `pe/` is `explorations/coordinato
 | The same, 08 | Tokens lost to waits | 1,252 agents, 156,000 pairs of requests; `lapses.py` | The clock must run from sending to sending | - | w T J |
 | `re/prebuilt-rungs-2026-12-23` | Did finished patches help | 91 rungs, minutes by kind; `classify.py` | Took the readers of 05, the only reuse | - | w W B G M |
 
-## The record and the texts, from git alone
+### The record and the texts, from git alone
 
 | Study | Question | Took out, by which script | What cost effort or went wrong | Needed and could not get | Needs |
 |---|---|---|---|---|---|
