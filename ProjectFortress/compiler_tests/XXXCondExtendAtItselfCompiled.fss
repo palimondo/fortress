@@ -1,0 +1,18 @@
+(* A type that extends a trait at itself, where that trait extends another under a condition on its static parameter: the condition holds, since the type extends that other trait on its own, and the type has what the condition brings (trait-parameters.tex, section "Where Clauses"). *)
+component XXXCondExtendAtItselfCompiled
+export Executable
+
+trait Shown
+    tell(): String = "tell"
+end
+trait Celled[\E extends Object\] extends { Shown where { E extends Shown } }
+    shown(): String = "also"
+end
+object InCell extends { Shown, Celled[\InCell\] } end
+
+run(): () = do
+    println(InCell.shown() " " InCell.tell())
+    println("PASS")
+end
+
+end
