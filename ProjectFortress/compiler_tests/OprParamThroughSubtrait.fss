@@ -1,5 +1,5 @@
 (* An object that takes the operator of a trait's operator parameter through a trait below it answers it, compiled (Specification/basic/trait-parameters.tex, section "Operator Parameters"). *)
-component XXXOprParamThroughSubtrait
+component OprParamThroughSubtrait
 export Executable
 
 trait Baz[\opr OP\]

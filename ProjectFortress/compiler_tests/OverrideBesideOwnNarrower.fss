@@ -1,4 +1,4 @@
-(* A type has an override in place of the declaration that it overrides, so a call that both would take is a call of the override, or of a more specific declaration of the type's own beside it: at arguments of declared types and at numerals, which convert; in a generic trait; and on a type variable (traits.tex, section "Method Declarations"). *)
+(* A type has an override in place of the declaration that it overrides, so a call that both would take is a call of the override, or of a more specific declaration of the type's own beside it: at arguments of declared types and at numerals, which convert; in a generic trait; on a type variable; and by its name alone in a body of the type (traits.tex, section "Method Declarations"). *)
 component OverrideBesideOwnNarrower
 export Executable
 
@@ -7,11 +7,12 @@ trait Citrus extends Fruit end
 object Lemon extends Citrus end
 
 trait Wide
-    kind(x: Citrus): String = "inherited"
+    kind(x: Citrus): Any = "inherited"
 end
 object Narrow extends Wide
     override kind(x: Object): String = "override"
     kind(x: Fruit): String = "narrower"
+    named(x: Citrus): String = kind(x)
 end
 
 trait Sum
@@ -28,25 +29,29 @@ object WiderOf[\S extends Any\] extends SumOf[\S\]
 end
 
 trait WideOf[\T extends Fruit\]
-    kind(x: T): String = "inherited"
+    kind(x: T): Any = "inherited"
 end
 trait NarrowOf[\S extends Fruit, T extends S\] extends WideOf[\T\]
     override kind(x: Object): String = "override"
     kind(x: S): String = "narrower"
+    named(x: T): String = kind(x)
 end
 object NarrowOne[\S extends Fruit, T extends S\] extends NarrowOf[\S, T\] end
 
 ofTrait[\S extends Fruit, T extends S\](n: NarrowOf[\S, T\], x: T): String = n.kind(x)
 ofVariable[\N extends NarrowOf[\Fruit, Citrus\]\](n: N, x: Citrus): String = n.kind(x)
 caller[\S extends Fruit, T extends S\](x: T): String = ofTrait[\S, T\](NarrowOne[\S, T\], x)
+inBody[\S extends Fruit, T extends S\](x: T): String = NarrowOne[\S, T\].named(x)
 added[\S extends Any\](s: S): String = WiderOf[\S\].addTo(s, 4)
 
 run(): () = do
     assert(Narrow.kind(Lemon), "narrower", "a lemon")
+    assert(Narrow.named(Lemon), "narrower", "a lemon, in a body of the object")
     s: String = Wider.add(3, 4)
     assert(s, "override", "two numerals")
     assert(added[\ZZ32\](3), "override", "a numeral, in a generic object")
     assert(caller[\Fruit, Citrus\](Lemon), "narrower", "a generic trait, from inside another generic function")
+    assert(inBody[\Fruit, Citrus\](Lemon), "narrower", "in a body of the generic trait")
     assert(ofVariable[\NarrowOne[\Fruit, Citrus\]\](NarrowOne[\Fruit, Citrus\], Lemon), "narrower", "a type variable")
     println("PASS")
 end

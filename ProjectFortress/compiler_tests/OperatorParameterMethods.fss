@@ -1,4 +1,4 @@
-(* The methods of a type below a trait with an operator parameter: one that the parameter names, dispatched and inherited under the operator of the instance, and a generic one beside another, which gets that operator; and those of two types, each at an operator of its own. *)
+(* The methods of a type below a trait with an operator parameter: one that the parameter names, dispatched and inherited under the operator of the instance, and a generic one beside another, which gets that operator; those of two types, each at an operator of its own; and a body for one that the trait leaves abstract. *)
 component OperatorParameterMethods
 export Executable
 
@@ -52,6 +52,18 @@ object Both extends { Left[\BOXPLUS\], Right[\BOXTIMES\] } end
 trait BothOf[\opr OPLUS, opr OTIMES\] extends { Left[\OPLUS\], Right[\OTIMES\] } end
 object BothBelow extends BothOf[\BOXPLUS, BOXTIMES\] end
 
+(* A body for the method that the parameter names and the trait leaves abstract, under the operator that is passed. *)
+trait Needs[\opr ODOT\]
+    opr ODOT(self, y: Fruit): String
+end
+object Given extends Needs[\ODOT\]
+    opr ODOT(self, y: Fruit): String = "Given"
+end
+object GivenOf[\T extends Any\](t: T) extends { Other, Needs[\OSLASH\] }
+    opr OSLASH(self, y: Fruit): String = "GivenOf"
+end
+needed[\T extends Any\](t: T): String = GivenOf[\T\](t) OSLASH Apple
+
 run(): () = do
     s: Object = "s"
     a: Object = Apple
@@ -84,6 +96,9 @@ run(): () = do
     assert(Both BOXTIMES 3, "Right", "the second's")
     assert(BothBelow BOXPLUS 3, 4, "the same through a trait's two operator parameters, the first's")
     assert(BothBelow BOXTIMES 3, "Right", "the second's")
+    needs: Needs[\ODOT\] = Given
+    assert(needs ODOT Apple, "Given", "an abstract method's body under the operator")
+    assert(needed[\ZZ32\](3), "GivenOf", "in a generic object, called from inside a generic function")
     println("PASS")
 end
 
