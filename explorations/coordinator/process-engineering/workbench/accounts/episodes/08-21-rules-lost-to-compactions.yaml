@@ -14,20 +14,23 @@ matter: >-
   conversation and in these summaries, and apart from a few lines in a plan
   nowhere else.
 wrong: >-
-  On 21 August the coordinator called it a standing order of the curator's that
-  generated files are never committed. The curator did not recall it. It was a
-  rule of the coordinator's own, which it had written into a plan that the
-  curator had approved as a whole.
+  On 21 August it came out that the coordinator no longer knew whose a rule
+  was. It spoke of a standing order of the curator's that generated files are
+  never committed. The curator did not recall such an order. When the
+  coordinator looked into its plan and the transcript, it turned out to be a
+  rule of its own, which it had written into a plan that the curator had
+  approved as a whole.
 
   Shortly after midnight the curator put the many compactions down to too
   little delegation, and told the coordinator to have the rules of the
   collaboration recovered by a worker if it no longer knew them. The
   coordinator answered that this was not needed, since they had survived. The
-  curator had to order it a second time. By the worker's report the coordinator
-  then named four rules that it had lost: options are put into the chat and not
-  into the tool for questions, an explanation teaches and does not gloss over,
-  no order is ascribed to the curator without the curator's words, and a
-  worker's brief points to earlier research.
+  curator had to order it a second time. The coordinator compared the worker's
+  report with what it still knew, and named four rules that it had lost:
+  options are put into the chat and not into the tool for questions, an
+  explanation teaches and does not gloss over, no order is ascribed to the
+  curator without the curator's words, and a worker's brief points to earlier
+  research.
 why: >-
   The coordinator had looked only at its own summary, and what is missing there
   cannot be seen there. The 41 summaries of these days, laid side by side for
@@ -53,9 +56,10 @@ method: >-
 
   3. It named two places that a compaction does not reach: CLAUDE.md itself,
   which every context loads, or a file to which CLAUDE.md points. The curator
-  chose the file. It has 128 lines. Most rules have one of two marks: the
-  curator's word, which includes the handover, or inferred. Where an inferred
-  rule conflicts with what the curator says, the curator's word wins.
+  chose the file, `explorations/protocol.md`. It has 128 lines. Most rules have
+  one of two marks: the curator's word, which includes the handover, or
+  inferred. Where an inferred rule conflicts with what the curator says, the
+  curator's word wins.
 worked: >-
   The recovery by a worker worked, both times. On the 23rd the coordinator
   asked three times within twelve minutes whether to bring `main` up to date,
@@ -67,37 +71,45 @@ worked: >-
   had not opened the file before it asked.
 
   The pointer in CLAUDE.md did not work. It said to read the file at the start
-  of a session, and a compaction is no start of a session. In the 37 hours
-  after the commit there were 23 compactions, and the coordinator read the file
-  whole twice: once to amend it, and once when the curator ordered it. The
-  summaries now named the file, and carried only some of its rules. That `main`
-  follows every push stood for the last time in the summary of 22 August,
-  11:52. That a text for approval is shown as a page stood in the summary of 23
-  August, 06:08, and in none of the seven after it. At 11:55 the coordinator
-  gave the curator, who reads on a phone, only a path in the repository.
+  of a session, and a compaction is no start of a session. The file was
+  committed on 22 August, 01:21. In the 37 hours after that there were 23
+  compactions, and the coordinator read the file whole twice: once to amend it,
+  and once when the curator ordered it. The summaries now named the file, and
+  carried only some of its rules. That `main` follows every push stood for the
+  last time in the summary of 22 August, 11:52. That a text for approval is
+  shown as a page stood in the summary of 23 August, 06:08, and in none of the
+  seven after it. At 11:55 the coordinator gave the curator, who reads on a
+  phone, only a path in the repository.
 
   What held was what stood in the plan of the work at hand, since the
   coordinator had to open the plan for the next step. The plan by which the
   upgrade of the toolchain was redone on the 23rd was opened in each of the six
-  contexts in which this work ran. What was missing in it was forgotten all the
-  same: that the steps get tags had been decided and written into another plan,
-  and the coordinator reported the work as finished without the tags, until the
-  curator asked for them.
+  contexts in which this work ran. A decision that this plan did not hold was
+  forgotten all the same: that the steps get tags had been written into another
+  plan, and the coordinator reported the work as finished without the tags,
+  until the curator asked for them.
 
-  At nine on the 23rd the generated files had been taken out of the new series
-  of commits by the curator's decision. At 14:11, six compactions later, the
-  coordinator told the curator that they have to stay in the repository. It
-  said that it had looked into the old checkout, where they still were.
+  And a decision that the plan did hold was forgotten once the coordinator no
+  longer opened the plan. At nine on the 23rd the curator had decided that the
+  new series of commits leaves the generated files out, and this was written
+  into the plan. The upgrade was finished before noon, and after 11:54 the plan
+  stayed closed for some hours. At 14:11, six compactions after the decision,
+  the coordinator told the curator that these files have to stay in the
+  repository. When the curator protested, it said that it had looked into the
+  old checkout, where they still were.
 done: >-
-  After this the curator raised the limit of the coordinator's context from
-  200K tokens to a million. They had kept it low because they held that a model
-  works worse in a full context. The coordinator wrote what had been decided so
-  far in the review that was under way into the document that was being
-  reviewed, so that it no longer hung on a summary.
+  A quarter of an hour later, at 14:29 on the 23rd, the curator ordered the
+  coordinator to read the protocol again, and raised the limit of its context
+  from 200K tokens to a million. The curator had kept it low in the belief that
+  a model works worse in a full context. In those hours the curator was
+  reviewing the new commit messages for the upgrade. The coordinator now wrote
+  what had been decided in this review so far into the document with the
+  messages, `c2-proposal.md`, so that it no longer hung on a summary.
 open: >-
-  Nothing made the coordinator open the protocol after a compaction. The
-  curator had ordered its commit before it was written, and nothing shows that
-  they read it.
+  Nothing made the coordinator open the protocol after a compaction. Nor does
+  anything show that the curator read it. The order to commit it came before it
+  was written. Four minutes later the coordinator had written and committed it,
+  and told the curator only what its sections are about.
 from:
   matter: 78a34778-6120.7 c5213672-17a7.6
   wrong: >-
@@ -115,8 +127,9 @@ from:
   done: 15184110-dba4.2,3,4 0400fcb7-ac1b.1,2
   open: 2df9b708-e5ef.1 7a5cb976-7928.1
 commits: >-
-  505d3ba480 the protocol, 9eafef956b the rule on `main`, 29c8a4d25f the
-  decisions of the review into its document
+  505d3ba480 the protocol, 9eafef956b the rule on `main`, 81a060579f the plan
+  with the decision on the generated files, 29c8a4d25f the decisions of the
+  review into its document
 workers: >-
   agent-ad90f3bc recovered the rules, agent-a76c849a the rule on `main`. Their
   transcripts lie only on the branch `transcripts`, under

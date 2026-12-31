@@ -24,13 +24,17 @@ method: >-
   checklist.
 
   2. The plan was attacked before it was used. A reviewer was told that the
-  curator would not read it, so that anything missed ships, and that each claim
-  is checked against the repository and not against the plan. It found nine
-  faults in a quarter of an hour. Two would have broken the build: the plan
-  deleted a library that the tree of 2012 never had, and dropped a path to the
-  Java tools while it was still needed. The riskiest step was tried the same
-  evening in a branch of its own, at the curator's wish, and shrank from some
-  twenty changed files to five.
+  curator would not read the plan, so that anything missed ships. It had to
+  check each claim of the plan by looking into the repository itself, with git
+  and in the files, and not to take the plan's word for it. It found nine
+  faults in a quarter of an hour. Two would have broken the build. The plan
+  took it that the tree of 2012 holds a library, BCEL, which only a later
+  migration had brought: one step took over a source file that needs it, but
+  not the library. And the plan dropped a path to the Java tools while it was
+  still needed. The step with the most risk, the change to a newer Scala with
+  which the tree of 2012 builds on JDK 8 at all, was tried the same evening in
+  a branch of its own, at the curator's wish, and shrank from some twenty
+  changed files to five.
 
   3. One worker for a step, and one after the other, since all work in the same
   tree. The coordinator wanted to copy the section of the plan into each brief
@@ -46,9 +50,9 @@ method: >-
   commit, the numbers and the deviations.
 
   5. Between two workers the coordinator checks with a few git commands that
-  the commit is there, that the tree is equal to the old one where the plan
-  says so, and that the numbers and the tick are right. The six commits without
-  a build it made itself.
+  the commit is there, that the files are the same as after the matching commit
+  of the first upgrade where the plan says so, and that the numbers and the
+  tick are right. The six commits without a build it made itself.
 wrong: >-
   A worker that waits for a run in the background ends its turn, of which the
   coordinator gets a notice, and is woken when the run is done. That morning
@@ -56,8 +60,9 @@ wrong: >-
   it took the worker of the fourth step for dead and sent a second one to
   finish it. The first woke up and finished it too, and both had written into
   the same scratch file. From then on the coordinator let such a notice pass
-  and waited for the report, but at the eighth step it took a worker for dead
-  again.
+  and waited for the report, but at the eighth step, again a minute after a
+  compaction, it took another worker for dead and began to do the rest of its
+  work. Then the report came: the worker had done all of it.
 
   Claude Code's permission check blocked two launches, because the briefs told
   the workers to push `main` too. After that the workers pushed only the new
@@ -86,12 +91,15 @@ why: >-
   was among them. The rest was the talk and the notices.
 worked: >-
   All sixteen steps passed their runs, from 06:27 to 11:38. A missing line of
-  the first step was found two steps later. It took 20 workers: three steps got
-  a second one, after an interrupt, after the mistake above and after a change
-  of the earlier commits, and one worker repeated the build and both test runs
-  after another such change. The 20 took in and wrote some 750K tokens that the
-  coordinator's context did not have to hold. Most of the time went into the
-  runs, 11 to 12 minutes for each step at the end.
+  the first step was found two steps later. It took 20 workers. Three steps got
+  a second one: the first step, since an interrupt of the session had ended its
+  worker before it did anything; the fourth, by the mistake above; and the
+  fifth, since the curator had two of the earlier commits joined and one
+  dropped while its worker was busy, so that the branch was written anew under
+  it. One more worker repeated the build and both test runs when the curator
+  had the generated files taken out of the series. The 20 took in and wrote
+  some 750K tokens that the coordinator's context did not have to hold. Most of
+  the time went into the runs, 11 to 12 minutes for each step at the end.
 
   Against the compactions it did not help. They ended when the curator raised
   the limit to a million tokens, at 14:29. The next context lasted 30 hours,
@@ -99,9 +107,10 @@ worked: >-
 open: >-
   Whether a full context makes the model worse. The curator had set the limit
   at 200K for that reason and did not know which was worse, a dull coordinator
-  or one that forgets. On the evening of the 24th, at some 740K, they feared
-  the first again, and had it write a brief with references, by which a fresh
-  context was to do the next piece of work.
+  or one that forgets. On the evening of the 24th, with some 740K tokens in the
+  context, the curator feared again that this dulls the coordinator, and had it
+  write a brief with references, by which a fresh context was to do the next
+  piece of work.
 from:
   matter: 78a34778-6120.7,8 77cec7f0-5fc4.1,2,3
   method: >-
@@ -112,7 +121,9 @@ from:
     75b6f786-c595.1 80d2e5cb-cdac.5,6,8,9 dc782185-07f1.8 4054ddb5-b112.1,2
     0c29e6aa-611a.2,3 bc74bfd1-4d30.1 3601fdfa-76b1.1,2
   why: 246daf09-9d3e.1,2 c8ffc340-64df.1,2,4 4ca27b95-d8f1.1
-  worked: e32968a9-c8f6.1 5a869570-6f36.5 15184110-dba4.3
+  worked: >-
+    7d800bca-c57f.3 a50117ba-e9b3.1 3b7dde28-8c18.2 04c5ef80-1955.1
+    e32968a9-c8f6.1 5a869570-6f36.5 15184110-dba4.3
   open: 15184110-dba4.4 54395b4a-1c08.1,2 16cf1d54-e1e2.1,5
 commits: >-
   ae2f5132ae the plan after its review, d9ee1a3ddb how the work is shared,

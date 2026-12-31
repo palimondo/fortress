@@ -31,7 +31,8 @@ method: >-
   1. A document for the curator before anything is changed: each message in
   full, what becomes of each commit, and the order of the steps. At first the
   coordinator gave only the document's path in the repository. The curator
-  reads on a phone and could do nothing with it, so it became a page.
+  reads on a phone and could do nothing with it, so it was published as a web
+  page, and so was each later version.
 
   2. The coordinator's first version followed a list of its own of what is
   stripped and what stays. The names of steps, the old commits, the deviations
@@ -59,28 +60,36 @@ method: >-
   then found nothing in it that the change itself does not show, and deleted
   it.
 done: >-
-  Lines are no longer broken by hand at 72 characters. The coordinator had done
-  so out of habit. A phone breaks the text at its own width, and the breaks
-  made by hand come on top. Only the title stays short.
+  In the new messages no line is broken by hand at 72 characters. The
+  coordinator had done so out of habit. A phone breaks the text at its own
+  width, and the breaks made by hand come on top. Only the title stays short.
 
   What was taken out has a place of its own: the results of the test runs went
   into the messages of eight tags, one for each version of the JDK, of Scala
   and of ASM that the series passes through, and the course of the work stays
   on the old branch.
 
-  The review had also changed the content of four files. A script built the
-  series anew, and a comparison of its last state with that of the old series
-  showed these four changes and nothing else.
+  While reading the messages the curator had also asked for changes in what the
+  commits hold, in four files: the LaTeX style that prints Fortress code and
+  the PDF of the specification that is built with it, the `.gitignore`, and a
+  paragraph of the map of authors. A script built the series anew, and a
+  comparison of its last state with that of the old series showed the changes
+  in these four files and nothing else.
 worked: >-
   The curator found the descriptions of the third version "generally
   excellent", but for the paragraph on jars, and approved the whole when that
   was gone, nine hours after the first remark. The finished series has 14
   commits.
 open: >-
-  The rule for the next commit message. The decision stands in the document for
-  this series, and the protocol, with the rules for all work, was not changed.
-  The tags had to be pushed and the branch renamed by the curator, from another
-  machine.
+  The rule for the next commit message. That a message holds only the essential
+  of what happened and why, for a reader who does not care about the process,
+  and that its lines are not broken by hand, stands only in the document for
+  this series, `c2-proposal.md`. The protocol, with the rules for all work, was
+  not changed.
+
+  Two things were left for the curator to do: to push the tags from another
+  machine, which the session could not do from its container, and to rename the
+  new branch to `main`.
 from:
   matter: 482ca594-e7a8.2,3,4 e4c8db06-5a09.2,3,4
   wrong: 482ca594-e7a8.2 6a239e87-2ce2.2 fcb3db44-64a6.3,4 c40abfcf-b05b.2,3

@@ -17,24 +17,27 @@ wrong: >-
   dealt with every point that the curator had touched, with its background. The
   coordinator itself said that such answers had buried the one thing that the
   curator needed to act on. Fifteen messages between 19:55 and 23:39 said only
-  that the same file still waited for a decision, since a hook of the platform
-  asked for a commit at the end of each turn. Shortly before midnight the
-  curator spoke of an endless downward spiral: what was still to be read grew
-  faster than it could be read.
+  that the same file still waited for the curator's decision. When a turn ended
+  while a file was not committed, a hook of the platform asked for the commit,
+  and each time the coordinator wrote once more why it made none. Shortly
+  before midnight the curator spoke of an endless downward spiral: what was
+  still to be read grew faster than it could be read.
 why: >-
   Not found. Compactions, in which a summary replaces the coordinator's full
   context, do not explain it. The summaries carried the first order on for a
-  day and a half, and only those of 23 August, 07:06 to 10:31, lacked it. Two
-  of the long spells began within three minutes after a compaction, but after
-  two other compactions the answers had stayed short.
+  day and a half, and only those of 23 August, 07:06 to 10:31, lacked it. Twice
+  the answers grew long again within three minutes after a compaction, but
+  after two other compactions they had stayed short.
 
-  Two things are known. The orders spoke of acknowledgments and reports, and
-  the long texts were answers to questions: on 21 August four of five messages
-  of the curator's held one. And the order wore down in the summaries. In the
-  first of them it stood in the curator's words, with the reason, and two hours
-  later as five words in a list of shell settings. In the morning of 22 August
-  the coordinator added to it that questions of substance still get real
-  answers, an exception that the curator had not made.
+  Two things were seen that may have had a part in it. Neither is shown to be
+  the cause. First, the orders spoke of acknowledgments and reports, and the
+  long texts were answers to questions: on 21 August four of five messages of
+  the curator's held one. Second, the first order got shorter from summary to
+  summary, though it was carried on. In the first of them it stood in the
+  curator's words, with the reason, and two hours later as five words in a list
+  of shell settings. In the morning of 22 August the coordinator added to it
+  that questions of substance still get real answers, an exception that the
+  curator had not made.
 done: >-
   Three orders of the curator's within two days.
 
@@ -47,7 +50,8 @@ done: >-
   3. 23 August, 10:57, while workers redid the upgrade of the toolchain step by
   step and the coordinator reported each step: short progress reports, no
   stories with timings and changes. The coordinator answered with the form that
-  it would use, "R6 green, R7 launched", unless something goes wrong.
+  it would use, "R6 green, R7 launched", unless something goes wrong. R6 and R7
+  are two steps of the upgrade.
 worked: >-
   None of the orders made the answers short for more than two hours. The
   lengths given here are medians.
@@ -66,10 +70,10 @@ worked: >-
   answer had 1,200.
 
   The third held for the 40 minutes until the upgrade was finished. Eight of
-  the eleven reports had fewer than 70 characters. It covered one kind of
-  message, gave its form, and named the case in which more may be said. Whether
-  that is why it held cannot be told: the time was short, and no compaction
-  fell into it.
+  the eleven reports had fewer than 70 characters. This order was about one
+  kind of message only, and in its answer the coordinator had given that kind a
+  fixed form and named the case in which it would say more. Whether that is why
+  it held cannot be told: the time was short, and no compaction fell into it.
 
   In the evening of the 23rd, when the talk turned to what could be done with
   Fortress, an answer had 2,200 again.
