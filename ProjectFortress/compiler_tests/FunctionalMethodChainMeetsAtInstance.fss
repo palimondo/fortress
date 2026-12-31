@@ -1,0 +1,40 @@
+(* Three functional methods in a chain, pick(self, x: Object), pick(self, x: T) and pick(self, x: S), of which an instance makes two alike: the more specific one of the two runs, as for dotted methods. *)
+component FunctionalMethodChainMeetsAtInstance
+export Executable
+
+trait Fruit end
+object Apple extends Fruit end
+
+object Shelf[\T extends Object, S extends T\]()
+    pick(self, x: Object): String = "Object"
+    pick(self, x: T): String = "T"
+    pick(self, x: S): String = "S"
+end
+
+(* From a generic function, and a generic method beside the three. *)
+picked[\A extends Object, B extends A\](s: Shelf[\A, B\], x: Object): String = pick(s, x)
+
+object Rack[\T extends Object, S extends T\]()
+    take[\X\](self, k: X, x: Object): String = "Object"
+    take[\X\](self, k: X, x: T): String = "T"
+    take[\X\](self, k: X, x: S): String = "S"
+end
+taken[\A extends Object, B extends A, K\](s: Rack[\A, B\], k: K, x: Object): String = take(s, k, x)
+
+run(): () = do
+    s: Object = "s"
+    a: Object = Apple
+    assert(pick(Shelf[\Fruit, Apple\](), s), "Object", "no two alike, a string")
+    assert(pick(Shelf[\Object, Apple\](), s), "T", "a string")
+    assert(pick(Shelf[\Object, Apple\](), a), "S", "an apple")
+    assert(picked[\Fruit, Apple\](Shelf[\Fruit, Apple\](), s), "Object", "no two alike, from a generic function")
+    assert(picked[\Object, Apple\](Shelf[\Object, Apple\](), s), "T", "a string, from a generic function")
+    assert(picked[\Object, Apple\](Shelf[\Object, Apple\](), a), "S", "an apple, from a generic function")
+    assert(take(Rack[\Object, Apple\](), 1, s), "T", "a string, generic methods")
+    assert(take(Rack[\Object, Apple\](), 1, a), "S", "an apple, generic methods")
+    assert(taken[\Fruit, Apple, ZZ32\](Rack[\Fruit, Apple\](), 1, s), "Object", "generic methods, no two alike")
+    assert(taken[\Object, Apple, ZZ32\](Rack[\Object, Apple\](), 1, s), "T", "a string, generic methods, from a generic function")
+    println("PASS")
+end
+
+end
