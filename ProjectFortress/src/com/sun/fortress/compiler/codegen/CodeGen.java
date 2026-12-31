@@ -4989,7 +4989,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         // 1) add field to the class
         // 2) add field along with initializer to list of instance fields to put in the constructor
         // 3) add field to scope for use in methods
-        // The init method's own scope holds the parameters already (initializeInitMethod).
+        // The init method's own scope holds the parameters already (initializeInitMethod), a var
+        // parameter in its field's cell.
         for (int i = 0; i < params.size(); i++) {
         	Param p = params.get(i);
         	
@@ -5016,7 +5017,15 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                null /* for non-generic */, null /* instance has no value */);
    		   	
    		   	//2) add field with initializer as a refernce to the parameter
-   		   	initCodeGen.instanceFields.put(inCell ? cellVcg.firstWrite() : vcg, ExprFactory.makeVarRef(id));
+   		   	Id given = id;
+   		   	if (inCell) {
+   		   	    // A function in a declared field's initial value reads and writes the cell, as a
+   		   	    // method does; the parameter itself, the cell's first value, has a name of its own.
+   		   	    given = NodeFactory.makeId(id, paramName + Naming.GENERATED);
+   		   	    initCodeGen.lexEnv.put(given.getText(), initCodeGen.getLocalVarOrNull(id));
+   		   	    initCodeGen.addStaticVar(cellVcg);
+   		   	}
+   		   	initCodeGen.instanceFields.put(inCell ? cellVcg.firstWrite() : vcg, ExprFactory.makeVarRef(given));
    		   	
    		   	//3) add field to scope for method codegen
    		   	addStaticVar(vcg);
