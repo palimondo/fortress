@@ -1,7 +1,7 @@
 component AbstractMethodCoveredPairs
 export Executable
 
-(* An object defines an inherited abstract method of two parameters by bodies that cover it only through the combinations of the types a comprises clause lists, so the program compiles and runs (traits.tex, section "Method Declarations"). *)
+(* An object defines an inherited abstract method of two parameters by bodies that cover it only through the combinations of the types a comprises clause lists, so the program compiles and runs (traits.tex, section "Method Declarations"). So does one of a single parameter beside self that has static parameters of its own, in an object and in a generic one. *)
 
 trait Side comprises { Ping, Pong } end
 object Ping extends Side end
@@ -16,11 +16,39 @@ object Joiner extends Pairer
   g(self, x: Pong, y: Side): ZZ32 = 13
 end
 
+trait Holder[\E\] comprises { Full[\E\], Empty[\E\] } end
+object Full[\E\]() extends Holder[\E\] end
+object Empty[\E\]() extends Holder[\E\] end
+
+trait Taker
+  h[\U\](self, x: Side): String
+  k[\U\](self, x: Holder[\U\]): String
+end
+object Catcher extends Taker
+  h[\U\](self, x: Ping): String = "ping"
+  h[\U\](self, x: Pong): String = "pong"
+  k[\U\](self, x: Full[\U\]): String = "full"
+  k[\U\](self, x: Empty[\U\]): String = "empty"
+end
+trait TakerOf[\E\]
+  j[\U\](self, x: Holder[\E\]): String
+end
+object CatcherOf[\E\]() extends TakerOf[\E\]
+  j[\U\](self, x: Full[\E\]): String = "full"
+  j[\U\](self, x: Empty[\E\]): String = "empty"
+end
+taken[\V\](t: Taker, x: Holder[\V\]): String = k(t, x)
+
 run(): () = do
     assert(g(Joiner, Ping, Ping), 11, "g over Ping and Ping")
     assert(g(Joiner, Ping, Pong), 12, "g over Ping and Pong")
     assert(g(Joiner, Pong, Ping), 13, "g over Pong and Ping")
     assert(g(Joiner, Pong, Pong), 13, "g over Pong and Pong")
+    s: Side = Pong
+    assert(h[\ZZ32\](Catcher, Ping), "ping", "h over Ping")
+    assert(h[\ZZ32\](Catcher, s), "pong", "h over Pong as a Side")
+    assert(taken(Catcher, Full[\ZZ32\]()), "full", "k over Full")
+    assert(j(CatcherOf[\ZZ32\](), Empty[\ZZ32\]()), "empty", "j over Empty, in a generic object")
     println("PASS")
   end
 
