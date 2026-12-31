@@ -1,0 +1,53 @@
+(* An object expression in a function, a method or a coercion whose where clause introduces a variable names the variable, as it names the static parameters around it (expressions/object.tex; trait-parameters.tex, section "Where Clauses"). *)
+component ObjectExpressionWhereVariable
+export Executable
+
+trait X[\nat n\] end
+object O extends { X[\3\] } end
+object Tag[\nat n\](v: ZZ32) end
+sizeOfX[\nat k\](x: X[\k\]): ZZ32 = k
+sizeOfTag[\nat k\](t: Tag[\k\]): ZZ32 = k
+
+trait Says
+  say(): ZZ32
+end
+
+fromBound[\U\](u: U): Says where [\nat n\] { U extends {X[\n\]} } =
+  object extends Says
+    say(): ZZ32 = do y: X[\n\] = u; sizeOfX(y) end
+  end
+fromParameter(t: Tag[\n\]): Says where [\nat n\] =
+  object extends Says
+    say(): ZZ32 = do s: Tag[\n\] = t; 10 sizeOfTag(s) end
+  end
+
+trait Within[\A\]
+  made[\U\](u: U, a: A): Says where [\nat n\] { U extends {X[\n\]} } =
+    object extends Says
+      say(): ZZ32 = do y: X[\n\] = u; 100 sizeOfX(y) end
+    end
+end
+object In[\A\] extends Within[\A\] end
+
+value object Word(bits: ZZ32)
+  coerce(t: Tag[\n\]) where [\nat n\] = Word(do
+      o = object extends Says
+          say(): ZZ32 = do s: Tag[\n\] = t; sizeOfTag(s) + 1 end
+        end
+      o.say()
+    end)
+end
+
+inGeneric[\S extends X[\3\], A\](s: S, a: A, w: Within[\A\]): ZZ32 = fromBound(s).say() + w.made(s, a).say()
+
+run(): () = do
+  assert(fromBound(O).say(), 3, "a variable that a bound fixes")
+  assert(fromParameter(Tag[\4\](1)).say(), 40, "a variable that a parameter's type fixes")
+  assert(In[\String\].made(O, "a").say(), 300, "in a generic trait's method")
+  assert(inGeneric(O, "a", In[\String\]), 303, "called from a generic function")
+  w: Word = Tag[\5\](1)
+  assert(w.bits, 6, "in a coercion")
+  println("PASS")
+end
+
+end
