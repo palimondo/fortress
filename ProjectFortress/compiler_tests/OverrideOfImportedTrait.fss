@@ -1,6 +1,7 @@
-(* A call that an override and the method of an imported trait that it overrides both take: it names the override, which the object has in place of the other. *)
+(* A call that an override and the method of an imported trait that it overrides both take: it names the override, which the object has in place of the other, a functional method's too; but where the program has not imported the functional method that a trait has in place of another, the call names that other, and runs the one in its place (traits.tex, section "Method Declarations"; components/source-code.tex, section "Import Statements"). *)
 component OverrideOfImportedTrait
 import OverrideOfImportedTraitApi.{...}
+import OverrideOfImportedTraitBelow.{ Brush }
 export Executable
 
 object Quill extends Pen
@@ -10,15 +11,32 @@ object QuillOf[\S extends Shape\] extends PenOf[\S\]
     override draw(x: Shape): String = "override"
 end
 
+object Goose extends Quilled end
+object GooseOf[\S extends Shape\] extends QuilledOf[\S\] end
+object Sable extends Brush end
+
 sketch(x: Square): String = Quill.draw(x)
 sketchOf[\S extends Shape\](x: S): String = QuillOf[\S\].draw(x)
 sketchBy[\P extends Pen\](p: P, x: Square): String = p.draw(x)
 sketchFrom[\S extends Shape\](x: S): String = sketchOf[\S\](x)
 
+inksBy[\P extends Quilled\](p: P, x: Square): String = inks(p, x, 4)
+inksOfBy[\S extends Shape\](x: S): String = inksOf(GooseOf[\S\], x, 4)
+tipOf[\B extends Brush\](b: B): Object = tip(b)
+
 run(): () = do
     assert(sketch(Tile), "override", "an object's override")
     assert(sketchFrom[\Square\](Tile), "override", "a generic object's, from inside another generic function")
     assert(sketchBy[\Quill\](Quill, Tile), "override", "on a type variable")
+    s: String = inks(Goose, Tile, 4)
+    assert(s, "override", "a functional method, at a numeral")
+    assert(inksBy[\Goose\](Goose, Tile), "override", "on a type variable")
+    assert(inksOfBy[\Square\](Tile), "override", "of a generic trait")
+    f: String = fills(Goose, Tile, 3)
+    assert(f, "override", "with a static parameter of its own")
+    println(tip(Sable))
+    println(tipOf[\Sable\](Sable))
+    println(brushed())
     println("PASS")
 end
 
