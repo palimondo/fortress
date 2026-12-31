@@ -3,6 +3,216 @@
 # It is material for the level above the episodes, which is not built
 # (README.md, "The level above"). Written and checked by episode.py like the
 # episodes.
+08-21-rules-lost-to-compactions:
+  2026-09-27:
+    what: >-
+      The curator said that they had never read the original protocol, and only
+      knew that it had worked with Fable. On the same day it came out that the
+      rewrite of the protocol had dropped one of the rules recovered on 22
+      August, that a worker's brief points to earlier research. The episode
+      09-27-rules-lost-in-rewrites has this.
+    from: 5d4d317f-4b52.1 1bdb649e-5e70.1
+  2026-10-13:
+    what: The protocol was retired to a pointer.
+    commits: fe4dcc1e4e
+08-21-test-run-time:
+  2026-10-08:
+    what: >-
+      FORTRESS_THREADS=1, set on 21 August for the four parts of testSystem,
+      had hidden races from the tests since then. It was set to four threads.
+      The episode 10-08-suites-on-one-thread has this.
+
+      That a full compile wipes the caches, left open in August, was repaired
+      in the build. The episode 10-08-builds-wipe-caches has this.
+    from: 5aca676c-57f0.2,3,4 f87972b4-db70.5,6 f7d948c5-7b22.1
+    commits: 4e0f344216
+08-21-wall-of-text:
+  2026-08-30:
+    what: >-
+      The curator called it the wall-of-text spiral again and was extremely
+      frustrated.
+    from: 50f2e934-02df.1
+  2026-09-23:
+    what: >-
+      Gather now and answer later, which the curator had asked for on 21
+      August, was recovered from the transcripts and written into the protocol
+      as "restate and hold".
+    from: 39ef02d4-0a2d.1,2
+    commits: 3cf0773786 c754a305ba
+08-22-builds-to-workers:
+  2026-12-25:
+    what: >-
+      A count found no more mistakes at 785K tokens of context than at 250K,
+      and can say nothing about less than 250K, so whether the limit of 200K
+      was right stays open. The episode 12-25-full-context has the count.
+    docs: coordinator/process-engineering/full-context-2026-12-25/REPORT.md
+08-23-commit-messages:
+  2026-09-23:
+    what: >-
+      The curator said that they had never got to renaming the clean series to
+      `main`. All work since then had been built on the old branch. Not checked
+      a second time.
+    from: c209edf3-e064.1,4
+  2026-10-02:
+    what: >-
+      The curator pushed the eight modernization tags from their own machine.
+    from: fb94990c-5aaa.1,6
+    commits: 7266ed23c4
+08-30-claims-of-impossible:
+  2026-09-08:
+    what: >-
+      The curator asked why the graph of the derivatives has to hang on the
+      numbers and not on the computation. With that, plain matrices of the
+      library are enough, and the question of opening Number no longer arose
+      for the program. It became the design of Run B.
+
+      The merge of the gap ledger retired one sentence of the Σ report, that
+      the library cannot call the user's `opr +` at all. It holds for an
+      operator declared at the top level and not for a functional method.
+    from: db4b49a9-ebc0.8,9 6bdfb03e-4e68.2,3 e7dbb3bd-7a08.2
+    commits: 30b081851d b9c8ee33e5
+    docs: matrix-ad-probes/REPORT.md
+  2026-09-09:
+    what: >-
+      The five rules went into Run B's brief as gates, and the coordinator's
+      own article broke the first of them with two claims that a running
+      spelling refuted. The list of mechanisms, which nobody had made on 30
+      August, was made by both runs, each for itself.
+    from: 25ddc493-8825.6
+    docs: reviews/run-b-vs-run-b2.md, run-b/mechanisms.md, run-b2/inventory.md
+  2026-09-12:
+    what: >-
+      The curator asked the coordinator to explain why it had designed the APL
+      library without thinking in Fortress.
+    from: 4fe13874-9e81.1,2
+  2026-09-14:
+    what: >-
+      In the comparison of Runs C2 and C3 three rulings of C3, the
+      coordinator's own run, were wrong or incomplete, all on the side of
+      'Fortress cannot'. The reviewer named the retrospective of August.
+    docs: reviews/run-c2-vs-run-c3.md
+  2026-11-05:
+    what: >-
+      A review found that only the team's interpreter library closes Number and
+      that the specification gives it no such clause. The curator decided to
+      open Number in two steps.
+    from: 23608b68-5742.2,4 b35d040b-b395.4
+    docs: reviews/number-closure-2026-11-05.md
+  2026-11-07:
+    what: Number declares nothing any more in the one library.
+    commits: a97d60dc60
+08-30-dead-worker:
+  2026-09-19:
+    what: >-
+      An interrupt of the coordinator's turn again killed what ran in the
+      background, this time climb batch 1, and the coordinator again reported
+      it as healthy. The episode 09-19-batch-killed-by-an-interrupt has this.
+    from: 206400f5-a99a.1 a22a3e04-2c62.1,2,3
+08-30-link-in-a-long-message:
+  2026-09-08:
+    what: >-
+      The form with the link alone on the first line was used for both review
+      pages, since the compaction summary carried it. The curator still got
+      lost in the paragraph under the first link, and on the phone wanted the
+      files themselves and not their paths.
+    from: 072f2733-e928.1 abc04f91-d8b9.1 b2398b2d-f55c.1 8ff36487-6364.1,4
+09-08-blinded-run:
+  2026-09-09:
+    what: >-
+      The same session, cleared, did Run B. By an earlier account the
+      coordinator itself has worked in that session since 18 September. Not
+      checked a second time.
+    from: 7294fe7c-48e9.2 01a57f71-d8b4.1
+09-08-gap-ledger-merged:
+  2026-09-15:
+    what: >-
+      The ledger grew by the same rule beyond 300 rows, and gap-cross-run.md to
+      nine ports and the APL side quest.
+  2026-12-28:
+    what: >-
+      The rows on what works, which had come in on the first day by the
+      coordinator's second purpose, were closed, and the tool refuses new ones.
+    from: 94df3e10-4eee.1 aa51b9fb-69a1.1,4
+    commits: 34dca5443f bdc9ec3713
+09-08-run-b-brief:
+  2026-09-14:
+    what: >-
+      Runs C and C2 went the same way, with a brief in the repository and the
+      session cleared.
+    commits: cd291a7f6b
+    docs: process-records/09-run-c.md
+09-09-process-records:
+  2026-09-14:
+    what: >-
+      The records in the common format went on to number 14. Of the planned
+      comparison of strategies only tables of time and tokens were found. Not
+      checked a second time.
+    docs: process-records/09-run-c.md
+09-14-transcript-backup-silent:
+  2026-09-29:
+    what: >-
+      The hook has run in the background since then and writes a log line with
+      the result of the push for each pass, so a refused push can be seen. The
+      episode 09-29-slow-transcript-backup has this change.
+    docs: coordinator/remote-container.md
+09-17-climb-targets-by-count:
+  2026-09-20:
+    what: >-
+      The curator asked whether the climb had been busy work, climbing a local
+      minimum.
+    from: a8f646c0-386d.8
+09-17-lost-container:
+  2026-09-30:
+    what: >-
+      Since that day each rung's worker makes its own worktree, by a command in
+      the shared prefix.
+    docs: coordinator/remote-container.md
+  2026-12-07:
+    what: >-
+      A container was rebuilt in the middle of climb batch 38b. What agents had
+      pushed was taken over in under two hours, and the new machine started
+      from a branch that had not been pushed for six hours. The episode
+      12-07-container-rebuild has this.
+09-17-one-gate-per-batch:
+  2026-10-02:
+    what: >-
+      The curator found that skeptics rebuilt everything again and again and
+      wanted them to review the code instead. The episode 10-02-skeptic-builds
+      has this.
+    from: 003fae5d-b50f.1,2 fbc4de1e-9197.1,5
+  2026-10-03:
+    what: >-
+      The curator recalled the question about the slow first climb as the
+      origin of parallel work with one merge, and asked whether such
+      interventions had caused the workflow's inefficiencies.
+    from: e45ae90e-b7d9.4,7
+09-19-batch-killed-by-an-interrupt:
+  2026-09-20:
+    what: >-
+      The curator asked for the times of the check-ins, so as not to write
+      during one, and the wrong explanation went into POSITIONS.
+    from: 701065ba-0458.3,4
+    commits: 238a61fc89
+  2026-09-22:
+    what: >-
+      An interrupt at 07:18:51 ended two workers that the coordinator had
+      started outside a workflow, which answers one of the open points.
+    docs: coordinator/interrupt-archaeology/judgement.md
+  2026-09-25:
+    what: >-
+      The curator stopped a turn by accident at 22:31:59, and one background
+      worker died.
+    from: abd64777-f055.1
+    docs: coordinator/interrupt-archaeology/judgement.md
+  2026-09-26:
+    what: >-
+      A batch died of an interrupt at 12:07:47, very likely the stop button of
+      the phone app. A study then found that stopping a turn kills every
+      background agent and that a message kills none, and FACTS, POSITIONS and
+      the container manual were corrected.
+    from: 3d965ed9-7fe8.1,2 bbf20ebd-f868.1 ad659030-49fa.1
+    commits: cd99b80e70
+    docs: coordinator/interrupt-archaeology/judgement.md
 09-19-boot-size:
   2026-10-08:
     what: >-
@@ -30,12 +240,42 @@
   2026-12-25:
     what: >-
       A boot took 350K tokens, since the decisions and the facts under them had
-      grown.
+      grown. The episode 12-25-why-the-boot-is-large has this.
     docs:
       "coordinator/process-engineering/kaizen-timeline-2026-12-31/evidence/\
       the-boot-since-summer.md"
   2026-12-31:
     what: FACTS had 992K characters.
+09-19-compaction-during-batch:
+  2026-10-02:
+    what: >-
+      A compaction did not disturb climb batch 8, whose rungs went on. Runs
+      have outlasted compactions since.
+    from: 887a3ea4-fbe8.3
+09-19-decisions-without-a-yes:
+  2026-09-27:
+    what: >-
+      A decision without the curator again. The coordinator had put an
+      automatic review behind every batch, and the curator said that nobody had
+      asked for it. The episode 09-27-review-after-each-batch has this.
+    from: 1de9fcd9-bb02.1,2,6
+  2026-10-07:
+    what: >-
+      A worker traced what workers had been told about questions of design and
+      what they did with them. Not checked a second time.
+    commits: 4ef7316bd9
+  2026-10-08:
+    what: >-
+      The sentence that a silent specification is no reason to stop is no
+      longer in the batch script since its redesign. Not checked a second time.
+    commits: e020159857
+09-19-defects-without-a-test:
+  2026-09-20:
+    what: >-
+      Batch 2 was the first run on the new script. The new comparison of test
+      counts gave a false alarm, since it compared the four shards of one suite
+      one by one, and it now sums them.
+    commits: c766f6cc5a
 09-19-git-check-hook:
   2026-11-04:
     what: No such reminder had come since.
@@ -45,12 +285,13 @@
       The coordinator's transcripts since 19 October hold no such reminder. The
       platform's script now skips its check by itself while a worker or a
       workflow runs, so the switch may no longer be needed.
-09-19-own-reading:
-  2026-10-02:
+09-19-model-names:
+  2026-09-27:
     what: >-
-      A compaction did not disturb climb batch 8, whose rungs went on. Runs
-      have outlasted compactions since.
-    from: 887a3ea4-fbe8.3
+      The rewritten protocol says that a committed text names a model by its
+      tier, Fable, Opus or Sonnet, so the line that had been misread was gone.
+    commits: 9e7d12c753
+09-19-own-reading:
   2026-12-24:
     what: >-
       The coordinator's own searching had come back. Since 22 December copies
@@ -58,13 +299,27 @@
       first two days 46 of them did 2.2M tokens of work and put 0.11M into its
       context. But more was looked up for each question than before, the
       coordinator's own reading went up as well, and its context grew as fast
-      as in the week before.
+      as in the week before. The episode 12-19-coordinator-copies-itself has
+      this.
     docs: reviews/copy-practice-2026-12-24.md
+09-20-anyintegral-closure:
+  2026-09-23:
+    what: >-
+      Rung C of climb batch 3 put the comment on the closure, and three others,
+      into the library.
+    commits: c2b4e2c959
+  2026-12-31:
+    what: >-
+      The line no longer stands in this form. In the library of this day
+      `AnyIntegral` is directly below `Number` and lists nine types, since the
+      tower was flattened. Seen in Library/FortressLibrary.fss; the day of the
+      change was not looked up.
 09-20-notes-missing-from-index:
   2026-10-20:
     what: >-
       The whole reading of INDEX paid little: over 27 boots since 8 October, 55
-      of 587 uses of a note came from it alone.
+      of 587 uses of a note came from it alone. The episode
+      10-20-index-read-whole has this.
     docs: coordinator/process-engineering/index-use-archaeology.md
   2026-11-16:
     what: INDEX is searched since, and no longer read at the boot.
@@ -74,33 +329,243 @@
       The step at the boot had fed the opposite fault. It named every note
       without a line, and the coordinator had caused 226 of 242 lines for
       reports that only feed another report. Since that day the check names
-      such studies first.
+      such studies first. The episode 12-23-index-scattered-reports has this.
     docs: >-
       coordinator/process-engineering/index-consolidation-2026-12-23/REPORT.md
-09-26-boot-skipped:
-  2026-11-16:
-    what: >-
-      By a count of that day a step that the boot names gets done, while parts
-      of the skills that it does not name are mostly not loaded when their work
-      begins.
-    docs: coordinator/postmortem-2026-11-16-light-boot/ANALYSIS.md
-  2026-12-29:
-    what: >-
-      Since the check of 25 October both skills were loaded after 104 of 105
-      compactions. In the one left, on 15 December, the curator had said not to
-      boot yet. That is also the only time that the check is known to have
-      fired, so nothing shows that it was the check that helped.
-    from: 2e673d1a-7b27.1
-09-26-refused-pushes:
   2026-12-31:
     what: >-
-      The refusals ended. From 8 December, 13:09 UTC, none of about 1,480 such
-      calls was refused, by a count over all transcripts. Which measure did it
-      is not known: two thirds of them still have something before or after the
-      push. On 23 December the coordinator named the rule and the explanation,
-      and could not tell how much came from each.
-    from: 184fa910-d313.3
+      Of 55 agents sent for process work since 26 December four asked INDEX for
+      something, and ten of sixteen test searches for findings on file gave no
+      line.
+    from: 2d4fe543-2360.3
+    commits: 97d913a94e
+09-20-wall-of-text-spiral:
+  2026-09-27:
+    what: >-
+      By the way of restate and hold each reply had become the whole list, so
+      each point of the curator's brought all of them back. The episode
+      09-27-held-list-form has this.
+  2026-10-12:
+    what: >-
+      The held list moved out of the post-mortem's folder to HELD.md. In
+      November it had grown to 84K characters, which the episode
+      11-24-held-list has.
+    commits: cc3e59618
+  2026-12-23:
+    what: >-
+      A study of what feeds a wall of text was made, so the spiral had come
+      back. The episode 12-23-wall-of-text-spiral has this.
+    docs: coordinator/process-engineering/text-spirals-2026-12-23
+09-20-workers-on-fable:
+  2026-09-24:
+    what: >-
+      Sonnet became the model for searches in the past, after three such tasks
+      had gone well, so 'never on a lower one' no longer held without
+      exception.
+    from: 2a1e8399-eb95.2
+    commits: 201834fa83
+  2026-09-29:
+    what: >-
+      A judgement on the design of the language may run on Fable without
+      asking, sparingly.
+    commits: e9b6b32e0d
+09-20-yes-on-a-label:
+  2026-09-25:
+    what: >-
+      An ask in the full form, for two trials on sizes, got a yes within five
+      minutes. Not checked a second time.
+    from: 3122bf4b-22bf.4 4713ac1d-9837.1 4dbcb129-c3ad.1
+  2026-09-27:
+    what: >-
+      The form of an ask was searched out of the transcripts and written into
+      the protocol. Not checked a second time.
+    commits: 33abdb5964
+    docs: coordinator/answer-form-archaeology.md
+09-21-reapproval-one-by-one:
+  2026-09-29:
+    what: >-
+      The curator reversed the decision on `floor`: on a floating-point number
+      it returns a floating-point number, P-68 since. The episode
+      09-29-decisions-audit has the matter.
+    from: 73a037c8-fa65.4
+  2026-10-02:
+    what: >-
+      By the post-mortem's final report the other decisions of the docket and
+      the four of climb batch 3 (R-374 to R-377) were settled, one still
+      waiting for the switch-over (R-320). Not checked a second time.
+    docs: coordinator/postmortem-2026-09-19/REPORT.md
+09-22-checker-count-gate:
+  2026-09-26:
+    what: >-
+      Batch 4's rung N removed a crash of the checker, 22 errors behind it
+      appeared, and the count rose from 103 to 125. The gate reported it and
+      the batch landed.
+    from: a1afc599-540a.3
+    docs: compile-ladder/climb-batch-4/RECORD.md
+  2026-09-27:
+    what: >-
+      A measurement that forced the checker past its stops found about 1.7K
+      errors where the gate's count showed 62, some 4 percent. This is the
+      curator's first objection in numbers. The full count was to become a
+      number that each batch reports and that is never red.
+    from: ec9bd90d-3e45.1,2,5 a1afc599-540a.4
+09-22-nine-steps:
+  2026-09-26:
+    what: >-
+      Workers took five more questions through the nine steps, after a list
+      made from the sources alone. Not checked a second time.
+  2026-12-31:
+    what: >-
+      The nine steps stand in the coordinator's skill, in `references/road.md`,
+      with the team's own word first.
+09-22-result-never-shown:
+  2026-12-31:
+    what: >-
+      The coordinator's skill still says that the text between tool calls is
+      folded away and that what the curator has to see stands in the last text
+      of the turn (SKILL.md, line 241). Its `references/sources.md` gives as
+      its ground the failure of 23 September, whose explanation the raw records
+      do not bear out. Whether later cases bear it out was not looked up.
+
+      By the post-mortem's final report of 29 October the rule that a result
+      goes into the turn's final text stands in the coordinator's skill.
+    docs: coordinator/postmortem-2026-09-19/REPORT.md
+09-23-batch-cost-options:
+  2026-09-29:
+    what: >-
+      The option left open came with the new practice: a skeptic refuses only
+      for the change or its test, and a wrong citation is a correction The
+      episode 09-29-batch-practice-replaced has this. In October the skeptic
+      mends such things itself. The episode 10-07-refusal-chain has this.
+    from: 3cb3b594-b0aa.9
+09-24-claude-md-timeless:
+  2026-10-04:
+    what: >-
+      From 24 September to 3 October CLAUDE.md was changed twice, both times
+      because a decision changed the wording of the goal. On 4 October most of
+      it went into the skills.
+    commits: 7c6330f9a6 dd81491fd2 9cd56be218 f54b340ab8
+09-26-boot-skipped:
+  2026-09-28:
+    what: >-
+      The first boots came by the hook alone, without a word from the curator:
+      on 28 September at 04:52 UTC after a compaction by hand, and on 29
+      September at 16:35 after an automatic one.
+  2026-10-22:
+    what: >-
+      The hook's text also has both skills loaded with the Skill tool, so that
+      the copies put back after a compaction are current.
+    commits: 4f22574857
+09-26-refused-pushes:
+  2026-11-30:
+    what: >-
+      The allow rules of 19 October had gone stale, since the skill's push had
+      become one atomic command on 5 November and the rules had not been
+      changed with it. A rule for the new command was added. Workers were
+      refused again since they had added something to the command, and the
+      curator wanted the form with the exit code allowed if workers need it.
+    from: 9ddb4881-0844.1 e09a13dd-ea39.1 a7830001-915e.1 c80191bc-5fcd.3
+    commits: c455506e49
+    docs: coordinator/process-engineering/push-refusals-2026-11-30.md
+  2026-12-08:
+    what: >-
+      The same trouble came again. The form with the exit code got a rule of
+      its own. The episode 12-08-push-with-an-echo has this.
+    from: 1f800441-29d7.1 b2dc0a62-4a01.2,3
+    commits: 6955dd6de5
+09-27-batch-questions-lost:
+  2026-10-02:
+    what: >-
+      The curator's open items were spread over several lists, and a worker was
+      set to merge them into one ordered list.
+    from: 642e2215-3d77.1 35490e4f-3ab2.2
+  2026-10-08:
+    what: >-
+      With the redesign of the batch the field `forPavol` was renamed
+      `forCurator` in the script and its result.
+    docs: coordinator/process-engineering/batch-redesign.md
+09-27-corpus-run-three-times:
+  2026-10-02:
+    what: >-
+      The comparison with earlier outputs was put to the curator once more, as
+      expected-output files in the suite, although the curator had decided it
+      in the post-mortem. It became P-103.
+
+      The new practice had each skeptic build the old and the new code to see
+      the test fail, although the curator had said on 29 September that the
+      skeptic reads this in the worker's transcript. The episode
+      10-02-skeptic-builds has this.
+    from: >-
+      ce56a148-5bd6.1,2 72eac291-b52d.1 0090f771-3097.2,4,5 d0267110-533d.1
+      076eb294-68cb.1,2 8ce7c488-4731.2,3 244a72e8-fe8e.1,4
+    commits: d39d6fe75c
+  2026-11-03:
+    what: >-
+      The limit of a wait went from 270 to 240 seconds, after a rung worker of
+      batch 25 had lost its cache at a wait of 270. The episode 11-03-wait-cap
+      has this.
+    commits: 59cc138815
+  2026-11-23:
+    what: >-
+      The curator ordered out the comparisons with earlier runs that were left,
+      among them the gate's ladder regression. The episode
+      11-23-gate-compared-outputs has this.
+    docs: coordinator/process-engineering/output-comparisons-2026-11-23.md
+09-27-held-list-form:
+  2026-09-29:
+    what: >-
+      The form was used again for the next long reading, one timed line for
+      each point. The word 'holding' had become a ritual that the coordinator
+      added to its replies, and it promised to stop.
+    from: ec3a7783-cbd7.1,2 cc9a4853-75d5.1,5
+  2026-10-02:
+    what: >-
+      The points of 27 September on who writes, sorts and groups the gap ledger
+      were still open. The ledger was taken up on 8 October. The episode
+      10-08-ledger-rewrite has this.
+    from: 35490e4f-3ab2.1
+09-27-mission-briefings:
+  2026-09-30:
+    what: >-
+      The review of batch 7b no longer counted which mistakes were about
+      something in the worker's own briefing, so the count ends with batch
+      6.5b.
+    commits: 046cf42966
+    docs: reviews/batch-7b-review.md
+  2026-10-08:
+    what: >-
+      A count over the four rung workers of batch 10 found that of 15 facts
+      which the record held whole, 12 were learned again from the tree or git,
+      and that none of the decisions in their briefings was named before the
+      first repair edit. The episode 10-08-workers-rediscover has this.
+
+      Batch 11's briefings were made about 16K tokens shorter on average, by
+      leaving out decisions on process and facts on the test harness.
+    commits: a81eb954d9
+    docs: >-
+      coordinator/process-engineering/context-study.md,
+      coordinator/process-engineering/batch-redesign.md
+  2026-12-25:
+    what: >-
+      That redesign had left FACTS out of the list by which a planner writes a
+      briefing, and it was found after eleven weeks. The episode
+      12-25-facts-missing-from-briefings has this.
 09-27-remarks-into-the-record:
+  2026-10-11:
+    what: >-
+      The curator called the trial of Opus as the coordinator successful. Its
+      main aim had been to escape the essayist register, and token economy came
+      second.
+    from: 4e8a0e16-7fc9.8,9
+    docs: coordinator/postmortem-2026-09-27-record-keeping-REPORT.md
+  2026-10-13:
+    what: >-
+      The opposite fault came up, what the curator had said had not reached the
+      record. The protocol was retired on the same day and its rules went into
+      the skills.
+    from: 51196cfd-8c29.1
+    commits: fe4dcc1e4
+    docs: coordinator/postmortem-2026-09-27-record-keeping-REPORT.md
   2026-12-16:
     what: >-
       Reading by the letter came back. The coordinator, on Opus 5.5, wanted to
@@ -113,6 +578,11 @@
       The second wording was filed as settled, since the brief of a batch's
       skeptic says so.
     commits: 2b9c451657
+  2026-10-13:
+    what: >-
+      `check-verbatim.py` was retired. `record.py` writes each earlier text to
+      the history, and its own check replaces the script.
+    commits: e78ed16b00
   2026-11-24:
     what: >-
       The habit came back. The coordinator wrote briefs for a consolidation
@@ -129,6 +599,359 @@
     what: >-
       `record.py check` compares the old and the new text of FACTS and
       POSITIONS before each commit.
+09-27-run-resumed-not-relaunched:
+  2026-09-29:
+    what: >-
+      Batch N was resumed three times, each time with all finished stages from
+      the journal.
+    from: 1fbd6c60-e736.1,2 1b0901e7-7be9.1 67c079e2-f9bc.1,2
+  2026-09-30:
+    what: >-
+      Batch 7b was resumed after a restart of the machine and after the weekly
+      limit, and lost no finished agent.
+    from: 075c3ef7-34ef.1,2 6a735f52-e216.1
+  2026-12-07:
+    what: >-
+      A /clear did not kill batch 38b but hung it, and a resume set it going
+      again.
+    from: 2dc4958b-8a36.1,2,3
+09-28-brief-verify-do-not-trust:
+  2026-09-30:
+    what: >-
+      The rule for the rungs held in batch 7b: no rung ran the count or the
+      distance stage on its unchanged base.
+    docs: reviews/batch-7b-review.md
+09-29-batch-practice-replaced:
+  2026-10-02:
+    what: >-
+      Three of the four 'defaults' had been settled by the curator's own words,
+      which no record quoted, and the synthesis had turned them into an offer.
+      The review of the merged change stayed by the curator's word.
+
+      The new practice had each skeptic build the old and the new code to see
+      the test fail, although the curator had said on 29 September that the
+      skeptic reads this in the worker's transcript. The coordinator traced it
+      to a line of the synthesis. The episode 10-02-skeptic-builds has this.
+    from: >-
+      0090f771-3097.2,4 d0267110-533d.1 076eb294-68cb.1,2 8ce7c488-4731.2,3
+      244a72e8-fe8e.1,4
+09-29-cleaning-by-kind:
+  2026-10-02:
+    what: >-
+      Two check programs of microGPT could not run, since the cleaning had
+      taken their input files for captured output. Batch 8's last stage found
+      it, and the files were restored (R-576).
+    from: 7f5a625b-7cee.3,4
+    commits: 1ee3b0bc54 8caa42acde
+09-29-committed-scratch:
+  2026-10-02:
+    what: >-
+      The specification's line numbers in the older tests' messages were
+      replaced by section names in one pass, and the rule to renumber them
+      went.
+    commits: dc0eee2fe7 2040cd0560
+09-29-decisions-audit:
+  2026-10-12:
+    what: >-
+      Two statements of the judgement about history proved wrong and were
+      corrected at the curator's wish. The compiler's own library was not flat
+      from the start but went flat in 2009, and it was not Steele who flattened
+      it.
+    from: 0dbdcb7f-c788.1
+    commits: 799e9dfc9d e2c9551e2c
+09-29-green-batch-held-by-owed-tests:
+  2026-09-30:
+    what: >-
+      In batch 7b the review passed two findings on to the next batch, with no
+      judge, no second review and no new gate, so the changed rules held at
+      their first use.
+    docs: reviews/batch-7b-review.md
+09-29-popl-paper-at-second-hand:
+  2026-10-08:
+    what: >-
+      The container was replaced, and the PDF and its text, which lay only in
+      the ignored folder `research/decks/`, were lost with it.
+    from: 6f193450-c096.2
+    docs: reviews/popl2019-provenance.md
+  2026-10-10:
+    what: >-
+      The same gap came back. Two Fable judgements on the arrays did not use
+      the paper, since the coordinator's briefs had not named the group's
+      latest papers. A check against the paper let both stand, and the works
+      after the repository were added to the map of design sources.
+
+      The curator uploaded the PDF again, and paper and text were committed
+      beside the summary, as an exception for open access that the protocol
+      names since.
+    from: >-
+      57135116-8254.1,2 ffe6c875-4f73.1,4 9fa3bf4f-77ac.1 13e656b6-12e3.2,3
+      4be3a695-a8e4.2 88ec26eb-d806.6,7 6f193450-c096.3,4
+    commits: afc1d8c392
+    docs: >-
+      reviews/array-judgements-popl-check.md, reviews/popl2019-provenance.md
+09-29-slow-transcript-backup:
+  2026-10-08:
+    what: >-
+      When the container was replaced, the transcript came back short, and two
+      sessions could push to the same backup branch. The full transcript on
+      GitHub had not been overwritten. Since then the record says one writer
+      for each backup branch.
+    from: 0a039503-103c.1,2,3,4
+    commits: 1cb8f6feab ac20ea0b2d
+10-02-probe-p1-cost:
+  2026-10-08:
+    what: >-
+      Fable judged P1's ways, and way 11, which leaves the parameter open, was
+      taken. It was built in climb batch 11, which landed on 9 October.
+    commits: 460a34b665
+10-02-shared-base-build:
+  2026-10-08:
+    what: >-
+      Old code runs from the one base build with a private caches folder, by
+      old-fortress.sh, in the batch script from the redesign on.
+    docs: coordinator/process-engineering/batch-redesign.md
+  2026-11-05:
+    what: >-
+      The proposed rule, that somebody tries to engineer around an obstacle
+      before it is accepted as impossible, was still open as item 46.
+    docs: coordinator/coordinator-work-2026-11-05.md
+  2026-12-24:
+    what: >-
+      Since climb batch 44 a store of components replaces the caches. An entry
+      is no longer judged by dates, and a copy needs no new names.
+    commits: 7ab68ae34c
+    docs: coordinator/process-engineering/cache-sharing.md
+10-02-skeptic-builds:
+  2026-10-08:
+    what: >-
+      The skeptic builds and tests its own mend, and the second skeptic is
+      gone.
+    from: f033fa0a-e960.8
+    commits: e020159857 fc21b93c0f
+    docs: coordinator/process-engineering/batch-redesign.md
+  2026-12-30:
+    what: >-
+      A remedy of 2 October against skeptics who read the whole plan had become
+      the sentence that a rung's section is the whole of what is asked. The
+      episode 12-30-prompt-above-the-skill has this.
+    from: 77805097-158f.3
+    commits: 256df07e50
+10-03-batch-designs:
+  2026-10-08:
+    what: >-
+      The six designs were the input of the redesign, which names what it took
+      from each and what it did not.
+    commits: 3e4b342b04
+    docs: coordinator/process-engineering/batch-redesign.md
+  2026-10-10:
+    what: >-
+      The Opus judge of the measures of 8 October held the question of a new
+      workflow design for each batch as settled by the evidence. The fixed
+      workflow, redesigned, had written 5M to 7M tokens in batches 11 to 13,
+      against 31M and 37M for the two designs without a limit on cost.
+    from: 918f3931-408f.11
+    docs: coordinator/process-engineering/measures-judgement.md
+10-03-microgpt-check:
+  2026-10-09:
+    what: >-
+      The quick check ran in the commit stage of climb batch 11, and both
+      programs passed, in 52 s and 44 s.
+    docs: reviews/batch-11-review.md
+  2026-12-09:
+    what: >-
+      The quick check had grown to three programs and took 71.9 seconds on a
+      quiet machine, over the bound of a minute. From 10 December they run one
+      after another, each timed against its last landing, and from 12 December
+      against the base on the same host.
+    commits: 190640f2dc f3d5bfd10f 3cf70eb5ee
+10-03-shared-brief-cache:
+  2026-10-08:
+    what: >-
+      The redesign used no agent types, since a new one counts only after a
+      restart of the session's process.
+    docs: coordinator/process-engineering/batch-redesign.md
+  2026-10-10:
+    what: >-
+      To serve the skill's standing text through a cached agent type was
+      proposed again, with a probe of 0.1M tokens and a saving of 0.35M to 0.5M
+      a batch. On 5 November an agent type for each role was still open as item
+      163.
+    from: 918f3931-408f.7
+    docs: coordinator/coordinator-work-2026-11-05.md
+  2026-12-23:
+    what: >-
+      The redesign of the workflow puts the instructions of all agent types
+      into files of their own.
+    docs: reviews/workflow-redesign-2026-12-23/REPORT.md
+10-03-three-project-skills:
+  2026-10-08:
+    what: >-
+      All five workers launched that day loaded fortress-repo as their first
+      step through the pointer in CLAUDE.md, so the item to name the skill in
+      the batch script was dropped.
+    from: 015d118c-1d7e.1,2
+10-03-where-the-tokens-go:
+  2026-10-09:
+    what: >-
+      In climb batch 11 the first calls of the agents wrote 0.62M tokens, after
+      1.47M in batch 10.
+    docs: reviews/batch-11-review.md
+10-04-skill-descriptions:
+  2026-10-08:
+    what: >-
+      All five workers launched that day loaded fortress-repo, which answers in
+      part what stood open, whether a worker that only reads and reports loads
+      the skill.
+    from: 015d118c-1d7e.1
+  2026-10-10:
+    what: >-
+      All 51 agents of batches 11 to 13 loaded fortress-repo, whose name stood
+      in their brief, and none loaded another skill. The episode
+      10-09-skill-effect has the count.
+    from: fc794e09-dbaf.6
+    commits: ca14c19526
+    docs: coordinator/process-engineering/skill-effect.md
+10-05-cold-read-of-skills:
+  2026-10-10:
+    what: >-
+      The cold reader inside the batch had made the leaked question numbers
+      precise instead of flagging them. The cold read got a standing brief of
+      its own and a lint beside it.
+    from: 662de4ce-bb1c.3,9,11 530605e7-82b4.5
+10-05-skill-rewrite:
+  2026-10-09:
+    what: >-
+      Reading the rewritten parts after they had landed, the curator found the
+      sentence on checking the other path likely to send workers out of their
+      task, and the rule on extensions of the library strangely worded, and
+      approved library.md with three held points.
+
+      Batches 11, 12 and 13 left six, one and four sentences of the skill
+      false, each needing a task for the writer. The skill's run_bg was refused
+      at each use in batch 11, nine calls in eight agents.
+    from: caf57d79-d642.1,2,3 7bb68add-78f4.1,2 d7172e60-accc.1
+    commits: 7b3226bb29 38def33a91 6c021c983f
+    docs: >-
+      coordinator/process-engineering/measures-judgement.md,
+      reviews/batch-11-review.md
+  2026-10-10:
+    what: >-
+      Measured, the rewrite had made the parts 9 percent longer against the
+      rule 'never longer', and the parts written from 4 October on had been in
+      the new register before it (12.1 words a sentence before, 12.6 after).
+    from: 918f3931-408f.3
+    docs: coordinator/process-engineering/measures-judgement.md
+10-05-skill-writer:
+  2026-10-10:
+    what: >-
+      The batch workflow had bypassed the writer and pasted the rungs' notes
+      into the skill, with the coordinator's question numbers in 19 places.
+      Since then only the writer writes skill text, after each landing. The
+      episode 10-10-agenda-in-skills has this.
+    from: 3e3db9cc-6f77.1,4 d3eff67f-ec0e.1,2,5 530605e7-82b4.2,3,4
+10-06-worker-open-questions:
+  2026-10-10:
+    what: >-
+      A judge on a rule of types had not found the POPL 2019 paper, since
+      'Weighing the sources' stood in the part on the specification, which only
+      an editor of the specification loads. The section moved to exploring.md.
+    from: 13e656b6-12e3.2,4 25560889-e7d0.6
+    commits: be000aa078
+10-07-refusal-chain:
+  2026-12-22:
+    what: >-
+      On 22 and 23 December the batch workflow was studied and redesigned
+      again. The episodes 12-23-batch-workflow-study and
+      12-23-batch-workflow-rebuilt have this.
+    commits: 05c254085d
+    docs: reviews/workflow-redesign-2026-12-23/REPORT.md
+10-08-builds-wipe-caches:
+  2026-12-24:
+    what: The store of components ended the judging of cache entries by dates.
+    commits: 7ab68ae34c
+10-08-container-lost:
+  2026-12-07:
+    what: >-
+      The container was rebuilt again during climb batch 38b, from a branch
+      that had not been pushed for six hours. The episode
+      12-07-container-rebuild has this.
+10-08-ledger-rewrite:
+  2026-10-09:
+    what: >-
+      Climb batch 11 landed as the first with the new form, its repaired rows
+      closed in a commit of their own. The tool refused two notes of the
+      follow-up as too long, and the coordinator put them off to its next pass
+      over the record.
+    from: 8c59cf88-b59d.3,9
+    commits: b9e4a39fd3
+  2026-10-10:
+    what: >-
+      After batches 11 to 13 the ledger had 694 rows and 581K characters,
+      against 638 rows and 541K right after the rewrite. A judgement of the
+      measures of 8 October said that the form with a history file had worked
+      for the ledger alone, while FACTS grew again.
+    from: b5b3dcb3-1599.1 918f3931-408f.5
+    commits: ee4082488c
+  2026-10-22:
+    what: >-
+      Some 180 of 439 open rows no longer said what the tree lacks, since the
+      limits refused notes to full rows and no command could rewrite one. The
+      builder of the tool had asked for that command on 8 October. The episode
+      10-22-ledger-stale-rows has this.
+  2026-11-06:
+    what: >-
+      Row 102, which a rewriter had found without its defect on 8 October, was
+      closed by a pass over the ledger.
+    commits: 55e38733f2
+  2026-11-29:
+    what: >-
+      Row 44, found the same way on 8 October, was closed when batch 37 was
+      planned, seven weeks later.
+    commits: 5657631793
+10-08-reports-into-the-skill:
+  2026-10-10:
+    what: >-
+      The main aim, a true picture of Fortress, had still not been measured. An
+      Opus judge proposed to repeat the quiz with and without the skill, for
+      0.15M tokens.
+    from: 918f3931-408f.10
+    docs: coordinator/process-engineering/measures-judgement.md
+10-08-revival-changes-part:
+  2026-10-10:
+    what: >-
+      The batch no longer writes into the skill. The workers' entries had been
+      pasted into revival-changes.md past the skill's writer and carried
+      question numbers and matters of the plan. Since then they go into the
+      batch's RECORD.md, and the writer takes them from there.
+    from: d3eff67f-ec0e.1,5
+    commits: 05c254085d
+  2026-10-21:
+    what: >-
+      The part had grown from 8K to 74K characters in twelve days and no batch
+      worker read it whole. The episode 10-21-revival-part-rebuilt has this.
+10-08-workers-rediscover:
+  2026-12-25:
+    what: >-
+      Only then was it found that the redesign of 8 October had taken the facts
+      out of the briefings, 8.5 a rung before and mostly 0 to 4 since. The
+      curator had refused the same argument on 27 September. The episode
+      12-25-facts-missing-from-briefings has this.
+    docs:
+      "coordinator/process-engineering/question-walkthrough-2026-12-25/\
+      evidence/10-where-the-briefings-lost-the-facts.md"
+10-10-coordinator-skill-rewrite:
+  2026-10-14:
+    what: >-
+      The curator's held remarks went into the new skill, among them the form
+      of a question to the curator, whose yes and no clashed with the rule
+      against options that do nothing.
+    from: 7176cccb-1f64.1
+    commits: cb9213556b c74f01d5a1 e019c094dc
+  2026-10-16:
+    what: >-
+      The profile of what the curator knows was made. The episode
+      10-16-curator-profile has this.
+    commits: 43dea0a6f1 77467c2c52
 10-12-record-consolidation:
   2026-10-22:
     what: >-
@@ -136,7 +959,8 @@
       needed the talk that they came from to be understood. A rewrite for
       clarity took FACTS from 139K to 222K characters, with no bound for a
       group, and the curator accepted the growth as the price of clarity. The
-      test of decisions was not run on it.
+      test of decisions was not run on it. The episode 10-22-clarity-rewrite
+      has this.
     docs:
       "coordinator/process-engineering/record-consolidations-2026-12-23/\
       REPORT.md"
@@ -151,12 +975,95 @@
       pilot-review/b-size.md,
       coordinator/process-engineering/record-consolidations-2026-12-23/\
       REPORT.md"
+10-12-rule-weakened-by-retelling:
+  2026-11-09:
+    what: >-
+      A post-mortem on the static numerals missed its matter twice, since its
+      readers had been given the coordinator's paraphrase. Not checked a second
+      time.
+    docs: coordinator/postmortem-2026-11-09-numerals
+  2026-11-16:
+    what: >-
+      The kind of error of the static numerals, a wording of the coordinator's
+      in the place of the curator's, came back, and again on 23 November.
+    from: efd2d247-3050.1 9a1f8aec-1d65.2
+  2026-11-24:
+    what: >-
+      The curator ordered a second post-mortem on the static numerals, on all
+      the places that had led the work astray. It was never made.
+
+      October's method was retold from a summary again, and entries were lost
+      by it. The episode 11-24-october-method-retold has this.
+    from: 82d5bce8-40f0.4
+10-12-rules-loaded-and-broken:
+  2026-11-16:
+    what: >-
+      A post-mortem took up why a loaded rule is not followed. The episode
+      11-16-skill-parts-not-loaded has this.
+    docs: coordinator/postmortem-2026-11-16-light-boot/ANALYSIS.md
+10-13-asks-without-a-choice:
+  2026-10-16:
+    what: >-
+      The third of the three principles was narrowed. What peer languages do
+      weighs only where the team's earlier and later word conflict, or where
+      the team left no word. The episode 10-15-ask-before-the-deciding-fact has
+      this.
+    from: 266bed8b-84cf.2 e4270b2f-303b.1
+    commits: 5192089718
+  2026-10-20:
+    what: >-
+      Options made up to fill the form came back, in the first item of the
+      review queue. The episode 10-20-unclear-ask-three-writers has this.
+    from: 5991ebcf-a021.5,6,7,8 1aa8494d-6884.2
+10-13-record-store:
+  2026-10-22:
+    what: >-
+      `record.py` got a command `note`, which adds to an entry's history
+      without changing the entry.
+    commits: a0a30ffe35
+10-14-old-skill-copy:
+  2026-10-16:
+    what: >-
+      The hook's new text did not hold. By 19 October three more boots had
+      tried to read `references/boot.md`, two of them after reading SKILL.md
+      itself.
+  2026-10-22:
+    what: >-
+      The cause was found. After a compaction Claude Code puts back each skill
+      as the Skill tool last loaded it, and reading the file with the Read tool
+      does not renew that copy. The hook now has both skills loaded with the
+      Skill tool. The episode 10-22-stale-skill-copy has this.
+    from: 1915a740-1e1c.1,2 fdcde563-76a8.1,3,4
+    commits: 4f22574857
+10-14-plan-consolidation:
+  2026-12-07:
+    what: >-
+      PLAN had grown again, from 186K to 293K characters in five weeks, mostly
+      finished work, although the landing step of October stood in the skill.
+      The episode 12-07-plan-consolidation has this.
+10-16-checker-timing:
+  2026-10-20:
+    what: >-
+      The coordinator again held work back beside a batch, by a limit of two
+      agents that holds only inside one workflow run. The curator asked for a
+      reason and there was none.
+    from: defc3134-97cd.1,2 7f3986d9-e4b2.1,2,3
+  2026-12-20:
+    what: >-
+      POSITIONS P-201 to P-206 were written. P-206 says that a measurement
+      becomes robust by its design and never by a quiet machine or a long run.
+    commits: 29b0caac07
 10-16-haiku-as-coordinator:
   2026-10-23:
     what: >-
       The boot asks for the serving model by a script of its own, which reads
       the transcript.
     commits: db2b751b12
+  2026-10-25:
+    what: >-
+      The hook of the model check got a boot check as well, which after a
+      compaction looks whether the session has loaded its skills.
+    commits: 05a4fdb115
   2026-12-08:
     what: >-
       The alarm met a small test session on Sonnet, started without
@@ -179,25 +1086,397 @@
     docs: coordinator/process-engineering/opus48-review-2026-12-13.md
   2026-12-31:
     what: No smaller model has answered as the coordinator again.
-11-08-static-numerals:
+10-16-own-skill-changes:
+  2026-10-20:
+    what: >-
+      The review of the days on Haiku left an ask with two reworded texts for
+      the rule on changes to the coordinator's own skill. How it ended was not
+      followed.
+    from: fc4ffb89-5443.11
+10-16-where-clauses-label:
+  2026-10-17:
+    what: >-
+      The curator asked why the interpreter's gap could not be repaired in the
+      same batch as the library change. The coordinator agreed, and a probe was
+      reawakened to size the repair.
+    from: edea684d-9803.1,2 0749fb56-78e5.1,2,3 d0b1b0d3-7c7e.1
+  2026-10-20:
+    what: >-
+      The operations of AnyList had been rewritten in place and not moved into
+      List, against the option that the curator had chosen. The sorting of the
+      review queue brought it out.
+    from: fc4ffb89-5443.12 6ce5ba62-0b06.13,14
+10-19-review-of-haiku-window:
+  2026-10-24:
+    what: >-
+      The page on the revival, whose version 22 Haiku had made, was published
+      again as version 23.
+    commits: ef425379e5
+    docs: coordinator/postmortem-2026-10-19-haiku/REPORT.md
+  2026-10-28:
+    what: >-
+      A study found that the weakened export check had not come from the Haiku
+      window. It landed later, under Opus, from an Opus worker's reading of one
+      sentence of the specification. Three questions of the redo plan were
+      still owed.
+    from: b165c2b1-fcbd.2,3,5
+  2026-10-29:
+    what: >-
+      The final report says where each part of the redo plan landed, and that
+      questions 6 to 10 were still open.
+    docs: coordinator/postmortem-2026-10-19-haiku/REPORT.md
+  2026-11-02:
+    what: >-
+      Questions 6, 9 and 10 still had the boot note as their only home. A
+      worker began a closing docket of open post-mortem items that day.
+    from: a872cdea-1ff7.1,4
+10-20-index-read-whole:
+  2026-10-23:
+    what: >-
+      The question of the last 60 lines was still undecided, and the boot still
+      read INDEX whole.
+    commits: 8b16560989
   2026-11-16:
-    what: The same kind of error came back, and again on 23 November.
-    from: efd2d247-3050.1 9a1f8aec-1d65.2
+    what: INDEX is no longer read at the boot, only searched.
+    commits: 8b16560989
+10-21-revival-part-rebuilt:
+  2026-11-30:
+    what: >-
+      The orientation had grown again from 15.8K to 34.5K characters in 48
+      commits over 22 landings, 98 percent of it before 23 November, when new
+      traps were routed to the coordinator and not to the skill. The cold reads
+      had added a quarter.
+    commits: 403a0e60c
+    docs: coordinator/process-engineering/orientation-growth-2026-11-30.md
+10-22-clarity-rewrite:
   2026-11-24:
     what: >-
-      The curator ordered a second post-mortem, on all the places that had led
-      the work astray. It was never made.
-    from: 82d5bce8-40f0.4
+      FACTS stood at 427K characters, after 223K at the end of this rewriting.
+    docs:
+      "coordinator/process-engineering/record-consolidations-2026-12-23/\
+      REPORT.md"
+10-22-drafts-shown-unsorted:
+  2026-11-02:
+    what: >-
+      The coordinator's skill got the rule that the coordinator sorts a
+      review's findings itself before one of them reaches the curator or a
+      brief.
+    commits: 5114bfeceb
+10-22-rule-for-own-habit:
+  2026-11-05:
+    what: >-
+      The coordinator's promise of 23 October, to change nothing in its skill
+      without asking, had by 1 November become "the curator's rule" in its own
+      words, though no message of the curator's says so. The episode
+      11-03-who-approves-skill-changes has this.
+    from: 67bacb8d-4bbd.5
+    docs: >-
+      coordinator/process-engineering/skill-change-rule-context-2026-11-05.md
+10-22-stale-skill-copy:
+  2026-11-16:
+    what: The boot no longer reads INDEX, which is only searched since.
+    commits: 8b16560989
+  2026-12-31:
+    what: >-
+      Claude Code puts the copies back whole since 14 December, but still as
+      they were last loaded: 39 of 56 were older than the file. The Skill tool
+      holds the file against the copy and sends the text only if they differ,
+      so the boot goes on loading both skills.
+    docs: coordinator/process-engineering/skill-reload-2026-12-31/REPORT.md
+10-24-boot-skipped-again:
+  2026-11-16:
+    what: >-
+      By a count of that day a step that the boot names gets done, while parts
+      of the skills that it does not name are mostly not loaded when their work
+      begins.
+    docs: coordinator/postmortem-2026-11-16-light-boot/ANALYSIS.md
+  2026-12-29:
+    what: >-
+      Since the check of 25 October both skills were loaded after 104 of 105
+      compactions. In the one left, on 15 December, the curator had said not to
+      boot yet. That is also the only time that the check is known to have
+      fired, so nothing shows that it was the check that helped.
+    from: 2e673d1a-7b27.1
+10-28-findings-by-home:
+  2026-11-02:
+    what: >-
+      The coordinator's skill got the rule that a finding which corrects the
+      ground of an entry and changes no decision goes into the entry's history.
+    commits: 5114bfeceb
+10-28-summaries-lose-findings:
+  2026-11-02:
+    what: The rule on what a brief holds landed in the coordinator's skill.
+    commits: 41213e2d3e 5114bfeceb
+10-29-review-queue:
+  2026-11-15:
+    what: >-
+      Some 200 items were open again and were sorted anew into bins. Eight
+      questions were left that mattered then, and 147 of the 200 could be
+      dropped.
+    from: 3ab69884-73fb.4 d0fc1aa3-b34f.20,21
+11-01-record-landing-workflow:
+  2026-12-25:
+    what: >-
+      The record landing was studied for what it costs. The episode
+      12-25-record-landing-cost has this.
+    docs: coordinator/process-engineering/record-landing-2026-12-25/REPORT.md
+11-02-light-and-full-boots:
+  2026-11-16:
+    what: >-
+      The boot no longer reads INDEX, by a rule and not by the curator's word
+      for each boot.
+    commits: 8b16560989
+11-03-plan-consolidation:
+  2026-12-07:
+    what: >-
+      PLAN was consolidated again. The episode 12-07-plan-consolidation has
+      this.
+    docs: >-
+      coordinator/process-engineering/plan-consolidation-2026-12-07/REPORT.md,
+      coordinator/process-engineering/plan-consolidation-2026-12-07
+11-03-revival-page:
+  2026-11-08:
+    what: >-
+      The page's script stopped at the landing of climb batch 28, and a worker
+      had to mend the chart script. Three stops were named: a capital letter in
+      F-299's new wording, the shallow clone of the rebuilt container, and a
+      missing charting library. Not checked a second time.
+    from: 980791e0-4e3f.3
+    commits: 48d7f1fb86
+  2026-11-23:
+    what: >-
+      A review of the page, and the page brought up to date once, at climb
+      batch 35b. The episode 11-23-revival-page-stale has this.
+    commits: 0a02c78480
+    docs:
+      "coordinator/process-engineering/evidence/revival-page/\
+      revival-page-review-2026-11-23.md"
+11-03-who-approves-skill-changes:
+  2026-11-17:
+    what: >-
+      The curator rejected draft 38, asked whether all changes go into the main
+      skill file and make it oversized, and had a review of how instructions
+      are spread over the skill's files put on the held list.
+    from: 60a155c0-1e09.1 16dc25c8-106b.4,5,6,7
+11-05-github-pages-mails:
+  2026-11-15:
+    what: >-
+      The coordinator counted on GitHub Pages to rebuild the site after a push
+      that changed docs/, so the workflow was in use.
+    from: 04815844-5ce7.1
+11-05-skill-change-pages:
+  2026-11-16:
+    what: >-
+      The page of worker-skill changes had 60 unread items, and the curator
+      called reading it hopeless.
+    from: 9e6bea4a-885e.1
+11-06-ledger-full-pass:
+  2026-11-08:
+    what: >-
+      The review of the pass, with the churn and the full cost, was still named
+      among the smaller things that wait.
+    from: 925ca9e2-b12f.6
+11-07-chat-message-in-every-brief:
+  2026-12-04:
+    what: >-
+      The relayed chat message came back. None of the runs from 18 November to
+      3 December had it, and nine runs from 4 to 8 December did. By another
+      count 20 of the 164 runs since 18 November had it, the last on 24
+      December.
+  2026-12-31:
+    what: >-
+      Five runs of the workflow that writes these episodes were launched from a
+      turn of the curator's, and their agents had that chat message in front of
+      their task. Not checked a second time.
+11-16-agreement-lost-in-recap:
+  2026-11-17:
+    what: >-
+      The merge of the names landed with run 2 of climb batch 31 in the
+      interpreter's library and in walk, the half for the compiler's prelude
+      had no design.
+    from: 9d61a4e3-e485.1,2
+    commits: 00dd16a891
+11-16-boot-with-positions:
+  2026-12-05:
+    what: >-
+      The boot's step on facts changed to the openings of all FACTS entries.
+      The episode 11-30-facts-by-openings has this.
+    from: cd3e4161-dd19.1
+  2026-12-18:
+    what: >-
+      A boot took about 290K tokens, and four smaller forms were put to the
+      curator. The episode 12-18-boot-at-290k has this.
+    from: 80592ffb-5337.1,2,3,4,5
+11-16-held-list-cut:
+  2026-11-17:
+    what: >-
+      The list stood at 73K characters again after one day, and at 84K on 24
+      November, from where the episode 11-24-held-list goes on.
+
+      The draft on the default of an ask got the curator's yes and landed.
+    from: 55bc63be-4c19.4
+    commits: eabcd484dd 749a9ac758
+11-16-parts-named-in-briefs:
+  2026-11-17:
+    what: >-
+      Briefs for single workers went on naming parts, such as the one for the
+      base build at 06:41 with three parts and the reviewer's of the same
+      minute with `references/revival-changes.md` whole, while others of that
+      day named none.
+11-16-skill-parts-not-loaded:
+  2026-11-24:
+    what: >-
+      The coordinator skipped the boot's first step, the facts that POSITIONS
+      cites, since its own summary before the compaction described a light boot
+      and it followed that over the skill.
+    from: a2649160-16e8.2,4
+  2026-12-05:
+    what: >-
+      The boot's step on facts changed to the openings of all FACTS entries.
+      The episode 11-30-facts-by-openings has this.
+    from: cd3e4161-dd19.1
+  2026-12-18:
+    what: >-
+      A boot took about 290K tokens, and four smaller forms were put to the
+      curator. The episode 12-18-boot-at-290k has this.
+    from: 80592ffb-5337.1,2,3,4,5
   2026-12-23:
     what: >-
-      For the hook nothing shows an effect. It fired 116 times in six days, and
-      the curator's words were read again after 6 of them.
+      For the hook that asks at each write to the record to read the curator's
+      words again nothing shows an effect. It had fired 116 times in six days,
+      and they were read again after 6 of them.
     docs: >-
       coordinator/process-engineering/index-consolidation-2026-12-23/REPORT.md,
       coordinator/process-engineering/kaizen-timeline-2026-12-31/TIMELINE.md
+11-16-test-count-audit:
+  2026-11-17:
+    what: >-
+      The boot note still listed the check of the merge for a Sun or Oracle
+      notice and the audit's two changes of tests as open.
+    commits: c1e79529c6
   2026-12-31:
-    what: The design stands.
+    what: >-
+      Git log shows no change of either repeat,
+      XXXSuperscriptAfterCallRefusedCompiled.test and
+      XXXInitializerCallReadsLaterMutableWalk.fss, since they were added on 16
+      November.
+11-18-expected-failure:
+  2026-12-25:
+    what: >-
+      The sentence that a test's program runs through the harness before it is
+      run in any other way stood in the skill word for word until the rewrite
+      of 25 December, and stands there in other words since. The limit to the
+      path that the test checks never came.
+    commits: 272357f603 91fccf8516
+  2026-12-31:
+    what: >-
+      The line echoed in the Bash call that first runs the test is still the
+      rule, in the worker skill (tests-writing.md, 'The order', step 2).
+11-18-fable-or-opus-workers:
+  2026-11-20:
+    what: Climb batch 34 had one skeptic's trim (rung P, 16 lines).
+    commits: 6a56a39123
+    docs: >-
+      reviews/batch-34-review.md, reviews/batch-35-review.md,
+      reviews/batch-36-review.md
+  2026-12-23:
+    what: The roles' texts of the batch moved into files and were written anew.
+    commits: b85d964e26 e26f6a9bd4
+11-23-gate-compared-outputs:
+  2026-11-29:
+    what: >-
+      The gate lists each tried program that failed, and the review of the
+      merged code gives each one a known row, a new row or a difference that a
+      row holds.
+    commits: 5521aca6db
+  2026-12-23:
+    what: >-
+      With 501 programs the step had taken 48 minutes; compiled in one JVM for
+      each library it takes about 15. The episode 12-23-gate-last-step has
+      this.
+    docs: coordinator/tools/suite-compiled/README.md
+  2026-12-25:
+    what: >-
+      The step no longer clears the caches between two programs, since the name
+      of an entry holds the hash of all it was made from (P-211). So the defect
+      that the step had shown on 24 November is repaired and no longer steered
+      around.
+    commits: 5246a31dd3
+    docs: coordinator/tools/suite-compiled/README.md
+  2026-12-29:
+    what: >-
+      The step's list held 589 programs, 588 of them under the one library,
+      after 197 on 24 November. Not checked a second time.
+    commits: 4053504473
+11-23-process-review-dead-ends:
+  2026-11-30:
+    what: >-
+      The boot note's line with the review's fixes still owed fell out when the
+      note was written anew, with none of them done (it still stood on 25
+      November).
+    commits: 92d540309d
+  2026-12-28:
+    what: >-
+      Its remedy, that the planner gives each rung the open rows of its files,
+      had been put to the curator without the planner's half. That half came
+      into the role files on 28 December. On the 29th it was put to the curator
+      as a new result of the ledger study, and nobody had opened the review.
+      The episode 12-28-open-rows-order-lost has this.
+    from: 7e839703-7c95.3 2d4fe543-2360.4,7
+    commits: f0a9679df2 af119126ac
+  2026-12-31:
+    what: >-
+      The source notes of the worker skill had 584K characters, after 366K on
+      23 November, and closing a ledger row still named no lines of the skill.
+11-23-review-queue-landed-defaults:
+  2026-11-30:
+    what: >-
+      98 open items in the queue, so the new rule held the inflow over two
+      landings.
+    docs: coordinator/review-queue.md
+  2026-12-08:
+    what: >-
+      A second triage found 77 of 102 items settled or stale. The episode
+      12-08-settled-questions-in-the-queue has this.
+  2026-12-25:
+    what: >-
+      The queue holds its open items alone, 56 of them in 155K characters in
+      place of 446K; the settled ones went to review-queue-history.md.
+    commits: 9563161726
+  2026-12-31:
+    what: 58 open items in 162K characters.
+    docs: coordinator/review-queue.md
+11-23-revival-page-stale:
+  2026-12-15:
+    what: >-
+      The page's text was brought up to date a second time in the middle of a
+      phase.
+    commits: 562aed7ec9
+    docs:
+      "coordinator/process-engineering/evidence/revival-page/\
+      revival-page-phases-2026-12-15.md"
+11-23-skill-taught-workarounds:
+  2026-11-29:
+    what: >-
+      Climb batch 37 took small defects by their size, and its plan first had
+      to settle how P-180's sentence on the rung's files is meant. The episodes
+      11-29-small-fixes-by-size and 12-28-open-rows-order-lost go on from
+      there.
+    commits: 0c1ee941ec
+  2026-12-16:
+    what: >-
+      The worker skill had 239K characters without its file of sources, after
+      234K on 23 November.
 11-24-boot-note-each-step:
+  2026-12-05:
+    what: >-
+      The habit came back, with 23 commits of the boot note on 5 December, 28
+      on the 7th, 95 on the 8th, and 32 and 37 on the 13th and 14th. By the
+      coordinator's explanation a rule on promises, landed on 14 December, had
+      named the boot note first. On the 16th the note was taken out of it.
+    from: 164c6c51-636a.1,2 32ed02e2-3045.1 8914822c-ba87.1
+    commits: dd2603e332 961ace7cb9
+    docs: coordinator/process-engineering/held-list-loop-2026-12-16.md
   2026-12-21:
     what: >-
       With the rule on promises mended there were 1 to 8 writes a day since 16
@@ -209,6 +1488,13 @@
   2026-12-31:
     what: Since 27 December there were 1 to 6 writes a day.
 11-24-facts-grew-back:
+  2026-12-04:
+    what: >-
+      Since then every landing asks of each sentence which decision would go
+      otherwise without it, and removes those that change none. The episode
+      12-01-landing-workflow-corrected has this.
+    from: 6555607d-cfac.1,2 a434c1ab-e084.1
+    commits: a30f08e8e7
   2026-12-23:
     what: >-
       The growth had gone on faster. Since 4 December 53 percent of it came
@@ -223,33 +1509,55 @@
       Workers hand in what they found, the record's writer judges what is
       needed, and a batch's own facts pass through the clarity workflow before
       the record landing. It ran so once: of 26 new facts 14 would have misled
-      a reader, and the mended ones are a fifth longer.
+      a reader, and the mended ones are a fifth longer. The episodes
+      12-25-fact-for-each-repair and 12-25-landing-leaves-false-sentences have
+      this.
     from: 97044892-6ca5.5 93341bbe-4f38.3,4,6
     commits: 2c91720c6b a74b8bbc1f
   2026-12-31:
     what: >-
       FACTS had 992K characters, after 434K on 5 December. No batch had run
       since the change of 25 December, so nothing showed that the growth slows.
+11-24-facts-trial-by-claims:
+  2026-12-04:
+    what: >-
+      The map of the trial, brought up to date, and its twelve questions were
+      used for the whole of FACTS. There the few words that say whose a
+      decision is, cut in the trial from F-141 and ruled costless by its trace,
+      proved to be the cause of lost points. The episode
+      12-03-facts-sorted-by-subject has this.
+    from: cf68d271-1bd3.1,2 32274a5c-807f.2 785dc0aa-2fc6.3
+    docs: coordinator/overnight-2026-12-04/evidence/judge/R07-pilot-2.md
 11-24-held-list:
-  2026-12-16:
+  2026-12-06:
     what: >-
-      A study found that most corrections put on the list never reached the
-      text by which the coordinator acts. The coordinator said that nothing
-      schedules the work on the points: a batch or a new problem always came
-      first.
-    from: 614f4579-5c5d.1
-    docs: coordinator/process-engineering/held-list-loop-2026-12-16.md
-  2026-12-25:
+      The list had grown to 38K characters again and was cut to 18K. The
+      episode 12-06-held-list-again has this.
+    from: abddb888-cfbd.1
+    commits: 9a6d8e5807
+11-24-october-method-retold:
+  2026-11-29:
     what: >-
-      The list stood at 87K characters, and at 20K after a third clean-up. The
-      skill says since then that it is no store for what can be done now: a
-      correction holds at once, and its wording goes to the skill writer before
-      the next compaction.
-    commits: 7a4a04440f 91fccf8516
-  2026-12-31:
+      The coordinator counted the worker skill as a home of facts again, in a
+      message to the curator.
+    from: 4b5e2847-9fc3.1 baff7ff9-52c7.1
+  2026-12-01:
     what: >-
-      The list stood at 48K characters. For what is neither a rule nor a
-      question the skill still names no moment.
+      The coordinator designed parts anew that existing workflows had, until it
+      was told to read them.
+    from: b4bc5d41-b37a.7 c054b884-6130.2
+  2026-12-04:
+    what: >-
+      The run over all of FACTS went through the clarity workflow, after a
+      trial that Fable judged.
+    from: 97fd0b86-b23a.1
+11-24-rules-as-lists-of-cases:
+  2026-12-02:
+    what: >-
+      The coordinator's skill got the rule that the flag of a cold read is met
+      by a principle and not by a further case.
+    from: b8f191d0-d3f4.5
+    commits: 2a46ab298d
 11-29-skill-update-cut-off:
   2026-12-24:
     what: >-
@@ -273,11 +1581,64 @@
       By the ledger study a row still did not say how large its repair is, what
       it waits for or what it matters for, and of batches 35 to 46 none but
       batch 37 was planned from the ledger.
+
+      By a trace the plan of climb batch 37 is the origin of "fixes no row
+      beyond its section's", which had a ground there and was copied without
+      it. The seed stood in the coordinator's own brief for the planner. The
+      episode 12-28-open-rows-order-lost has this.
+    from: 113d02c0-0907.3 c60d7ad8-11e6.2
     docs: coordinator/process-engineering/ledger-origins-2026-12-28/SUMMARY.md
   2026-12-31:
     what: >-
       By P-213 a consolidation starts where several rows have one root in the
       code.
+11-30-coordinator-without-skills:
+  2026-12-02:
+    what: >-
+      The rule that Fable runs as version 5.1 came into the coordinator's
+      skill, sharpened on 8 December.
+    commits: 2a46ab298d bfbc8cf6a3 11643ce2ee e19881c037
+  2026-12-12:
+    what: Fable 5.2 was used again for a probe, at the curator's own word.
+    from: eec1ba79-29e6.2
+  2026-12-31:
+    what: >-
+      A search for a few wordings found neither lesson for briefs in the
+      coordinator's skill: that the reader learns what is recorded already, and
+      that a report can be read alone.
+11-30-corrected-claim-comes-back:
+  2026-12-12:
+    what: >-
+      Climb batch 41's record landing was the first to run with the new check,
+      and F-358 was rewritten again there.
+    commits: 3328cc255b
+    docs: compile-ladder/climb-batch-41/record-landing
+  2026-12-16:
+    what: >-
+      A study found that the rule for a corrected premise was not applied to
+      corrections that had been filed as held points. The plan, the rung table
+      and the brief kept the fault, and the next message was written from them.
+    docs: coordinator/process-engineering/held-list-loop-2026-12-16.md
+  2026-12-18:
+    what: >-
+      A review of the week found a live design text that had taken over an
+      inference which F-513 and F-514 contradict, one of them added the same
+      evening.
+    docs: >-
+      representation-design/02-loader-pass.md,
+      coordinator/process-engineering/week-review-2026-12-18/evidence/w1.md
+  2026-12-23:
+    what: >-
+      The consolidation of the index judges the guard 'a corrected premise is
+      corrected in every live text' as held in part.
+    docs: >-
+      coordinator/process-engineering/index-consolidation-2026-12-23/REPORT.md
+  2026-12-25:
+    what: >-
+      The study of what a landing costs takes F-358 as its example of a false
+      sentence that the landing left, and proposes one writer with a fresh
+      context who searches for the facts that the new ones contradict.
+    docs: coordinator/process-engineering/record-landing-2026-12-25/REPORT.md
 11-30-design-repaired-as-defect:
   2026-12-28:
     what: >-
@@ -289,10 +1650,18 @@
       No batch had run since, so nothing showed whether the question helps
       there. The curator's ruling still stood only in the ledger row.
 11-30-facts-by-openings:
+  2026-12-18:
+    what: >-
+      The curator asked why the boot had grown to about 280K tokens, and more
+      and longer cited entries were the cause. The episode 12-18-boot-at-290k
+      has this.
+    docs:
+      "coordinator/process-engineering/record-consolidations-2026-12-23/\
+      REPORT.md"
   2026-12-25:
     what: >-
       A boot took about 350K tokens, since the decisions and the facts under
-      them had grown.
+      them had grown. The episode 12-25-why-the-boot-is-large has this.
     docs:
       "coordinator/process-engineering/kaizen-timeline-2026-12-31/evidence/\
       the-boot-since-summer.md"
@@ -328,6 +1697,808 @@
       The value for the alarm was never set, and no script measures the size.
       The held list names the decision of 30 November as not met, and owes a
       second consolidation.
+12-01-landing-workflow-corrected:
+  2026-12-07:
+    what: >-
+      The first run with the new briefs from the first stage to the skill was
+      that for climb batch 38. FACTS became 1,764 characters larger (444,673 to
+      446,437), the entries stayed at 335, the openings shrank by 78
+      characters, and the judge names for each added sentence the question that
+      keeps it.
+
+      The orientation, left at 34K characters, was consolidated in the night to
+      7 December. The episode 11-30-orientation-outgrows-budget has this.
+
+      The workflow's check also got the job of keeping PLAN consolidated, and
+      fails on a finished line. The episode 12-07-plan-consolidation has this.
+    commits: ed4eb8bf8b 07d09044f2 6bfd6a166a 42a8627827 1ddbaf8706
+    docs: compile-ladder/climb-batch-38/record-landing/diff.md
+  2026-12-25:
+    what: >-
+      By a study, the eleven whole landings from 8 to 24 December took 146
+      minutes on average and wrote 5.9M tokens each. It says that the landing
+      never kept the record small: FACTS had 955K characters then, of which the
+      landings themselves had added 35K.
+    docs: coordinator/process-engineering/record-landing-2026-12-25/REPORT.md
 12-01-specification-names-ledger-rows:
   2026-12-31:
     what: The specification names no row since, and the check reports none.
+12-03-facts-sorted-by-subject:
+  2026-12-06:
+    what: >-
+      The removed parts of FACTS were checked against the skills, and no
+      passage of a skill had to be cut for them.
+    from: 23ffe2f9-bc71.1
+  2026-12-23:
+    what: >-
+      FACTS had doubled in 19 days, from 433K to 865K characters, and its
+      openings had grown from 47K to 77K, only by their number. 104 entries
+      held line numbers again, where 2 had held one after 4 December, and
+      F-124, F-125 and F-261 still stood in the old text.
+    docs:
+      "coordinator/process-engineering/record-consolidations-2026-12-23/\
+      REPORT.md"
+12-04-rows-known-by-reading:
+  2026-12-06:
+    what: >-
+      Five more claims known only by reading were run. Three gave new rows
+      (R-1260, where the skill's line was wrong, R-1261, R-1262), one held as a
+      defect on both paths, and one was no defect.
+    from: 0d73839b-5d81.1
+12-04-rules-of-work-in-facts:
+  2026-12-06:
+    what: >-
+      A cross-check of the skills against the entries removed from FACTS found
+      no passage to cut. 11 passages rest on rules of work that had moved out
+      of FACTS, and stay, since the skill is now their only home. The 17
+      entries that name a skill were still waiting.
+    from: 23ffe2f9-bc71.1,3 d0ace501-ac2c.5
+    docs: coordinator/process-engineering/skills-residue-2026-12-06.md
+12-06-held-list-again:
+  2026-12-16:
+    what: >-
+      A study found that most corrections put on the list never reached the
+      text by which the coordinator acts. The coordinator said that nothing
+      schedules the work on the points: a batch or a new problem always came
+      first.
+    from: 614f4579-5c5d.1
+    docs: coordinator/process-engineering/held-list-loop-2026-12-16.md
+  2026-12-25:
+    what: >-
+      The list stood at 87K characters, and at 20K after a third clean-up. The
+      skill says since then that it is no store for what can be done now: a
+      correction holds at once, and its wording goes to the skill writer before
+      the next compaction.
+    commits: 7a4a04440f 91fccf8516
+  2026-12-31:
+    what: >-
+      The list stood at 48K characters. For what is neither a rule nor a
+      question the skill still names no moment.
+12-07-clear-during-a-batch:
+  2026-12-25:
+    what: >-
+      The wrong diagnosis lives on in a test case of the coordinator's skill,
+      `evals/hung-run-or-slow-run`, which expects the answer that the /clear
+      left the run "listed but no longer working", and still did on 31
+      December. The new text of the skill has it right: a compaction or a
+      /clear leaves a workflow run going.
+    commits: 29f768694a b02f4ce441 91fccf8516
+12-07-container-rebuild:
+  2026-12-26:
+    what: >-
+      A report traced the ban on pushing during a landing and found that it had
+      cost more than it can be shown to have saved, with the 393K tokens of 7
+      December as one case.
+    docs: coordinator/process-engineering/commit-and-push-2026-12-26/REPORT.md
+  2026-12-28:
+    what: >-
+      Both habits were ended by rule. Whoever commits pushes at once, no brief
+      says 'do not push', the skill writer pushes its own commits, and the main
+      tree is closed only while the gather merges.
+    commits: 9507654c8f
+12-07-decision-missing-from-plan:
+  2026-12-15:
+    what: >-
+      PLAN's phases were restated as completion states that interleave, at the
+      curator's framing of that day.
+    commits: 6dc827d857
+12-07-items-on-the-skill-pages:
+  2026-12-13:
+    what: >-
+      The short form became the rule at the curator's yes: a fixed title,
+      legend and place, a reason of at most three sentences, and code font only
+      for code.
+    commits: 0fbc0e06f1 372e0c85bd e5648d01e9
+12-07-plan-consolidation:
+  2026-12-18:
+    what: >-
+      PLAN was consolidated again at a rule of the curator of 05:21 UTC, from
+      the week's review.
+    commits: 354a5f752a
+  2026-12-31:
+    what: >-
+      PLAN stood at 296K characters again, after 167K on 10 December, 186K on
+      the 16th and 286K on the 20th, although each landing's check fails on
+      finished lines. Why was not looked into.
+12-07-quiet-while-work-waits:
+  2026-12-25:
+    what: >-
+      The rewritten coordinator skill keeps the rule as 'Silence ends when the
+      work needs him', and keeps the '.' as the reply at a check-in.
+    commits: 91fccf8516
+12-08-boot-note-turns-an-order:
+  2026-12-25:
+    what: >-
+      The coordinator's skill now says to put a decision that has landed as
+      what it is, taken, by whom, and open to the curator's objection.
+    commits: 91fccf8516
+12-08-numerals-row-by-row:
+  2026-12-31:
+    what: >-
+      By P-213 a consolidation starts at a place in the code that is the root
+      of several ledger rows. The curator's design for numerals of November, a
+      type of its own that exists only in the compiler, stood.
+12-08-push-with-an-echo:
+  2026-12-31:
+    what: >-
+      The refusals ended. From 8 December, 13:09 UTC, none of about 1,480 such
+      calls was refused, by a count over all transcripts. Which measure did it
+      is not known: two thirds of them still have something before or after the
+      push. On 23 December the coordinator named the rule and the explanation,
+      and could not tell how much came from each.
+    from: 184fa910-d313.3
+12-08-report-file-refusal:
+  2026-12-25:
+    what: >-
+      The coordinator's skill now says that it is always plain whose words
+      these are, and that a sentence wrongly put into the curator's mouth can
+      lie in half a sentence.
+    commits: 91fccf8516
+12-08-settled-questions-in-the-queue:
+  2026-12-16:
+    what: >-
+      Settled questions went to the curator again. The episode
+      12-16-questions-the-sources-settle has this.
+  2026-12-25:
+    what: >-
+      The sentence on ways 'that the record does not settle' still stands in
+      the rewritten coordinator skill, now followed by the order to settle such
+      a question by evidence, have the answer reviewed, and tell the curator
+      the result in one line.
+    commits: 91fccf8516
+  2026-12-31:
+    what: >-
+      The worker skill now says to build a decision "as far as its words reach,
+      no further and no less. What it does not say is not decided". Read alone,
+      this pulls against the test of 8 December, by which a case that the words
+      do not name is first settled from the other sources. A cold reader met
+      the two side by side and could not tell which one a worker follows.
+    commits: 56a1c1221a
+12-08-skill-register:
+  2026-12-31:
+    what: >-
+      The landing's skill task still says 'Change it by the fewest words that
+      make it true'. Both skills were rewritten as principles on 24 and 25
+      December, which the episode 12-24-skills-as-principles has.
+    docs: coordinator/tools/record-landing/skill-task.md
+12-10-contradicted-entry-passed:
+  2026-12-12:
+    what: >-
+      Climb batch 41's record landing was the first run with the new check. It
+      pairs F-12, F-302 and F-358 with figures. The sort listed the corrected
+      sentences of F-358, "No share of this loop was measured", and of F-12 as
+      made false, though the first was true of its loop. So the check also asks
+      for longer text around true sentences.
+    commits: 3328cc255b
+    docs: compile-ladder/climb-batch-41/record-landing/cites.md
+  2026-12-25:
+    what: >-
+      The study of what a record landing costs takes F-358 as its example of a
+      false sentence that the workflow left, and proposes one writer with a
+      fresh context who searches for the facts that the new ones contradict.
+    from: c08f99f8-7a48.1 f8880921-dc7b.3
+    docs: coordinator/process-engineering/record-landing-2026-12-25/REPORT.md
+12-11-forecast-by-workarounds:
+  2026-12-12:
+    what: >-
+      Climb batch 41 landed with the new step of the gate, which only reports,
+      and all three quick checks ran compiled, 7 of 7 each, 143 seconds
+      together.
+    commits: 3328cc255b
+    docs: compile-ladder/climb-batch-41/gate/summary.txt
+12-11-speed-plan-from-models:
+  2026-12-12:
+    what: >-
+      By the gate's lines the second step of a quick check took 83 to 104 ms
+      compiled, a cold step and no steady timing. The unboxing probes' results
+      went into the record the same day.
+    commits: 7b7266ba84 3328cc255b cd39fb5733
+  2026-12-13:
+    what: >-
+      The direction for unboxing was recorded as P-191 and tied to the array
+      design, and phases 5 and 6 of PLAN were rewritten.
+    from: 7a7ca35f-80ea.1 355d3b36-6ca7.4
+  2026-12-14:
+    what: A method for timing on the JVM was worked out and written down.
+    docs: reviews/jvm-benchmarking-method-2026-12-14.md
+12-12-effort-below-xhigh:
+  2026-12-24:
+    what: >-
+      Whether xhigh pays for the workers at all was looked into. The episode
+      12-24-worker-effort has this.
+  2026-12-25:
+    what: >-
+      The rewritten coordinator's skill has the effort chosen for the job and
+      named in the launch. It still says that a worker that gets none runs at
+      the session's effort, which 35 workers of 13 to 15 December contradict.
+      It still stood on 31 December.
+    commits: 91fccf8516
+12-12-keyed-fast-path:
+  2026-12-18:
+    what: >-
+      P-190's reason was replaced by one that points to P-198, at the curator's
+      answer.
+    from: 3def736b-1af4.5,6 e1296dcc-8fca.1
+    commits: cb69d4a3d8
+    docs: coordinator/process-engineering/week-review-2026-12-18
+  2026-12-31:
+    what: >-
+      The check for two indices still has its old form in the library, `if NOT
+      (0 <= c0 < s0)` (Library/FortressLibrary.fss, `offset`), so the rewriting
+      that was measured on 12 December is not built.
+12-12-model-regression-test:
+  2026-12-25:
+    what: >-
+      Both skills were written anew as principles. A search by words did not
+      find the two rules for briefs of 13 December in the new text.
+    commits: 91fccf8516
+12-13-jvm-benchmark-scatter:
+  2026-12-15:
+    what: >-
+      The curator put the benchmark suite off to a later batch, since it needs
+      probes and prototypes first.
+
+      Compact object headers were turned on for every Fortress JVM, so every
+      timing on record before that day ran without them; the baselines are to
+      be measured again with the suite's own batch.
+    from: 17921e32-956f.1 d3c2f095-0df7.1,2,3 f0a7affa-6c52.1,2
+  2026-12-20:
+    what: >-
+      The curator approved the principle that measuring is made robust by its
+      design (candidate 7). The pinning of the path by benchmark programs with
+      asserted values (candidate 4) was rejected as it stood, and is held with
+      candidates 8 and 9 until the suite is designed between batches.
+    from: e16375b5-253d.6,8,11,12,15 7dfc82a8-1972.1,2
+  2026-12-22:
+    what: >-
+      The curator wanted no roadmap for optimizing yet, because the benchmark
+      suite was not designed.
+    from: ba744b4a-85d7.1
+12-14-promises-in-the-chat:
+  2026-12-16:
+    what: >-
+      The skill's rule on promises no longer names the boot note as a place,
+      but the file that the work starts from: PLAN, a review-queue item or a
+      brief.
+    from: 2d7d009f-61a2.7
+    commits: 961ace7cb9
+  2026-12-17:
+    what: >-
+      The rewrite of the boot note at 03:49 UTC dropped the six proposed skill
+      rules, and with it the rest of the three owed pieces of work that the
+      second check of 14 December had restored. No other carrier had them.
+    commits: 8eded01a47 4a96a8c367
+    docs: coordinator/process-engineering/week-review-2026-12-18/evidence/w3.md
+  2026-12-18:
+    what: >-
+      Four of the six rules entered the coordinator's skill (rules 1, 3, 4 and
+      5 of the report), after the week's review had found them lost; the same
+      review opened 24 more items for questions that stood only in the boot
+      note or the chat.
+    from: 62357f96-8ba3.3 926786aa-443e.3
+    commits: 3c2718950e e19fb7229a
+12-14-ten-process-rule:
+  2026-12-15:
+    what: >-
+      The coordinator put the strike of 14 December to the curator as a
+      standing principle: no timing rules for workers, and every method of
+      benchmarking goes to the curator first. What became of it was not
+      followed.
+    from: 2ae04f90-ae6e.16
+12-16-held-list-corrections:
+  2026-12-19:
+    what: >-
+      A line that the coordinator had written on the held list on 17 December
+      as the curator's standing rule (nothing in the batch script changes
+      before the curator has seen the exact words) turned out to be the
+      coordinator's own reading of one answer, and had held up a run of climb
+      batch 42.
+
+      Two rules that the curator gave between 10:01 and 10:45 UTC were in the
+      skill at 11:18 UTC and past their cold read at 11:44, so that day a
+      correction did reach the skill in the same session.
+
+      The held list had grown again, to 82 points and 76K characters at 11:50
+      UTC, from 73 points and 64K the day before.
+    from: 512305b8-a7ae.2,4 893f552d-a661.1 e8550a78-836e.14,15
+    commits: d3d4ebf6bf 399a56f11f 4e796e4987 39f19b538f
+  2026-12-20:
+    what: >-
+      The curator went through the candidates for principles; six became P-201
+      to P-206, and three wait for the design of the benchmark suite.
+    commits: 4de1ba95bb
+12-16-prelude-rule-by-letter:
+  2026-12-19:
+    what: >-
+      The task landed with climb batch 42's second run: the prelude's box
+      operators saturate and its dotted ones wrap, and 89 test lines in nine
+      programs were rewritten, where the plan had counted some 65 in eleven.
+    commits: 6fbe7d22d1
+    docs: reviews/batch-42b-review.md
+12-16-questions-the-sources-settle:
+  2026-12-23:
+    what: >-
+      The numeral rule of item 712 and the removal of the 82 mixed `=` landed
+      with climb batch 43.
+    commits: 82a6177fb4
+    docs: reviews/numerals-beside-typed-values-2026-12-22.md
+  2026-12-25:
+    what: >-
+      The held-list line of 17 December, that an ask goes to the curator only
+      after the team's rules and papers are worked through, left the held list
+      only when the list was cleared. Not checked a second time.
+    commits: 7a4a04440f
+  2026-12-31:
+    what: >-
+      The workers' skill had still sent every conflict between sources to the
+      curator. Since that day a conflict that leaves one answer is settled and
+      reported.
+    from: dbeeaf0d-3a47.4
+    commits: d1bbbfa4ca
+12-16-test-first-by-rote:
+  2026-12-18:
+    what: >-
+      P-102 and the worker skill were reworded. The episode
+      12-18-p102-test-first-reworded has this.
+  2026-12-23:
+    what: >-
+      Ten of the fourteen confirmed findings on colliding JVM names were
+      repaired by climb batch 42, and four were open.
+    docs: reviews/jvm-name-collisions-2026-12-17/RANKED.md
+12-17-one-question-asked-eight-times:
+  2026-12-20:
+    what: >-
+      The curator approved as a goal, and not as an ultimatum, that a
+      conversion of the integer family exists at every width with the same
+      meaning or at none.
+    from: e16375b5-253d.2,3
+  2026-12-22:
+    what: >-
+      Whether narrow and widen exist at every width or at none was still open.
+      It stood fourth among the seven questions that a copy of the coordinator
+      picked out for the curator.
+    from: 0b2c9d6b-a167.13
+12-18-boot-at-290k:
+  2026-12-22:
+    what: >-
+      A boot added 206K to 209K tokens to a start of some 120K, so about 325K
+      stood before the first question. By the coordinator's count FACTS took
+      70K, POSITIONS 57K, the held list 26K.
+
+      The coordinator called the record in the boot barely used, by how often
+      it had looked at it in 20 minutes, and the curator refused that measure.
+    from: 663d7271-5f7b.1 111180be-46c7.4 93f59531-6940.9,10 fd4070f2-61f0.2,3
+  2026-12-24:
+    what: >-
+      The boot added 244K, and its largest single piece was the held list, most
+      of it old notes on the coordinator's mistakes.
+    from: 8ae69fb3-d5ca.3,6,7
+  2026-12-25:
+    what: >-
+      The trace of why the coordinator starts with a large boot: the start
+      alone takes 330K, and nobody has shown that it needs to be this big. The
+      episode 12-25-why-the-boot-is-large has this.
+    from: 4b6ff496-db11.5,6
+12-18-p102-test-first-reworded:
+  2026-12-23:
+    what: >-
+      The instructions of the batch's roles moved out of the script into a file
+      for each role; whether work that keeps behaviour gets a guard test was
+      still open as review-queue item 705.
+    docs: coordinator/process-engineering/test-rules-map-2026-12-19.md
+  2026-12-25:
+    what: >-
+      With the rewrite of the worker skill it says what the failing run tells:
+      a failure for another reason means that something is not understood yet.
+    commits: 91fccf8516
+  2026-12-31:
+    what: >-
+      Whether work that leaves every program as it was gets a guard test is
+      still open as review-queue item 705, with the default that a guard is
+      added only where a brief asks for one.
+    docs: coordinator/review-queue.md
+12-18-prompts-repeat-the-skill:
+  2026-12-22:
+    what: >-
+      The worker skill had to say outright that its rule on whole test suites
+      holds over a brief that still asks for one, since the running script
+      could not be changed; the same day the coordinator proposed a file for
+      each role.
+    from: a2b63c5f-f15d.4,5
+    commits: 281a4e34d1 d63af182e9
+  2026-12-23:
+    what: >-
+      The instructions of the batch roles moved out of the script into a file
+      for each role, explorations/coordinator/batch-roles/, so that a role can
+      be corrected during a run.
+    docs: >-
+      coordinator/batch-roles, reviews/workflow-redesign-2026-12-23/REPORT.md,
+      reviews/process-map-2026-12-19.md
+  2026-12-30:
+    what: >-
+      The two sentences that put the prompt above the skill were traced, and 70
+      standing paragraphs sorted, 30 of which repeat the skill. On 31 December
+      the ranking sentences went. The episode 12-30-prompt-above-the-skill has
+      this.
+
+      The curator found that the prompts still put themselves above the skill.
+      The episode 12-30-prompt-above-the-skill has this.
+    from: 77805097-158f.2,3,4 952b2329-54cd.12 36368c81-6b2b.1
+    commits: d431442f39
+12-18-week-review:
+  2026-12-19:
+    what: >-
+      The curator wanted such a check to come by itself and in small pieces,
+      and which reader can make it was tried.
+    from: ac255df2-8712.13 2fc9b2cc-4752.8,9,10,11
+  2026-12-23:
+    what: >-
+      Of the 24 questions that the review opened, most still stood in the
+      review queue. The report lists them by number.
+    docs: coordinator/process-engineering/week-review-2026-12-18/REPORT.md
+12-19-coordinator-copies-itself:
+  2026-12-25:
+    what: >-
+      A count over the marked conversation found no rise of noticed mistakes
+      between about 250K and 785K tokens of context, which was the reason given
+      for the copies. The episode 12-25-full-context has this.
+
+      The coordinator chose a fresh worker and not a clone, since a clone would
+      share its mistaken memory. The hook's text leaves out the fresh worker,
+      and the judge of the trial is to count one as right where it fits better.
+    from: 7a944587-ccee.2 4b6ff496-db11.3 6805a8ed-0c18.2,5,7
+    docs: coordinator/process-engineering/full-context-2026-12-25/REPORT.md
+12-19-self-check-readers:
+  2026-12-22:
+    what: >-
+      The coordinator said that forking had been researched and tested on 19
+      December and then never built into how it works. The rule on copies for
+      the coordinator's own reading went into the skill that day, the
+      self-check did not.
+    from: 22c0567c-467c.2,5 1f8172a2-21ef.5
+  2026-12-23:
+    what: >-
+      A copy read six hours of talk and found nine promises that stood in no
+      file. The coordinator admitted that it had said on 19 December the
+      recommendation waits with the held points, and had never written it
+      there.
+    from: c695d03c-93d6.1,11,12
+12-19-unreadable-drafts:
+  2026-12-25:
+    what: >-
+      The standing brief of the cold read was written anew. It now asks what
+      the reader would do because of a passage that they would not have done,
+      says that the passage may go if the answer is nothing, and lets a remark
+      propose no further case.
+    commits: b53df74da4
+12-22-whole-suites-in-rungs:
+  2026-12-24:
+    what: >-
+      A worker tried on this rule whether transcripts show that a rule is
+      followed. Since the rule of 22 December 49 workers and skeptics had
+      started, and none had run a whole suite.
+    from: 86a84450-6b31.6
+12-22-workers-results-filed-by-coordinator:
+  2026-12-25:
+    what: >-
+      The study of matters over the weeks shows the same fault as older. The
+      coordinator had reversed the curator's rule that workers commit their own
+      verified steps.
+
+      In the study of the coordinator's mistakes the missed instruction was in
+      the context about half the time.
+    from: 0bf2203c-eac7.4 82556351-38aa.7
+  2026-12-28:
+    what: >-
+      By the report on pushing the ban during a landing was the coordinator's
+      own, and on 28 December the curator's rule went back into the skills, the
+      batch's instructions and the script. The episode 12-26-push-ban has this.
+    from: 211302d8-fcef.1,2,5
+    docs: coordinator/process-engineering/commit-and-push-2026-12-26/REPORT.md
+12-23-batch-workflow-rebuilt:
+  2026-12-25:
+    what: >-
+      After climb batch 45 the rule on what runs again after a repair was
+      mended once more, since a repair of code with one test had run the whole
+      gate. The episode 12-24-gate-after-a-repair has this.
+    commits: 90d118d8c4
+12-23-finished-patches:
+  2026-12-25:
+    what: >-
+      A worker who only had to apply a finished patch searched it for faults as
+      the skeptic did after it, and the role's text now leaves the search to
+      the skeptic. The episode 12-25-finished-patches-searched has this.
+    commits: 4cf165b7bc e7db51e6c0
+12-23-gate-judge-no-fault:
+  2026-12-25:
+    what: >-
+      The declaring of losses that the curator had refused on 23 December came
+      back into the batch script as the field expectedCounts.
+    from: 95bddde2-18ce.1
+    commits: f98d2a3329
+  2026-12-26:
+    what: >-
+      The field was taken out again, with the curator's words of 23 December as
+      the ground. The commits name a test for the next batch in which a rung
+      takes a test away.
+    commits: f195625d36 0bb2a38eca
+12-23-guards-against-repeated-faults:
+  2026-12-31:
+    what: >-
+      The gap in the check of the serving model was still there:
+      `.claude/hooks/model-check.sh` accepts every Opus and was last changed on
+      25 October.
+    commits: 05a4fdb115
+12-23-index-scattered-reports:
+  2026-12-31:
+    what: >-
+      INDEX had 810 lines, after 738 on the evening of 23 December, so it grew
+      again by about nine a day. `check-index.sh` named six studies with three
+      new notes or more. No trace was found that the test set for 30 December
+      was made.
+    commits: cdaa3ae300 c38a2e2608
+12-23-launch-without-go:
+  2026-12-25:
+    what: >-
+      The rewritten skill has a paragraph of its own, that a launch waits until
+      the curator knows what is agreed to. As it stands on 31 December it tells
+      the coordinator to find words that name this very thing or answer the
+      question about it, and it lists a large run or study outside a batch
+      among what waits for a go.
+
+      The coordinator's skill, written anew, says under "When he reads back"
+      that a held point is no yes and settles nothing.
+    commits: 91fccf8516
+12-23-lost-points-inventory:
+  2026-12-26:
+    what: >-
+      The check became a hook, by which a fresh Sonnet reader lists at each
+      compaction what no file holds. The episode 12-24-inventory has this.
+    commits: 1704ef805f
+12-23-role-texts-cut:
+  2026-12-25:
+    what: >-
+      The line that every wait shows was used for the first time that is known,
+      at 22:22 UTC in climb batch 46: the coordinator wrote into
+      `tmp/to-the-agents.txt` that a commit in the main tree was its own and
+      had been pushed by mistake. The review of batch 46 said on 26 December
+      that the file can go.
+    commits: 2109f3d16f
+    docs: reviews/batch-46-review.md
+12-23-wall-of-text-spiral:
+  2026-12-25:
+    what: >-
+      The skill, written anew, has the name of the spiral, the curator's sign
+      for it, and that what the curator sets right or stops takes effect at
+      once and is not held.
+    commits: 91fccf8516
+  2026-12-31:
+    what: >-
+      The curator said again that they were caught in too much text and that
+      too many pieces of work ran at once. The four decisions of the study
+      still stood open on the held list, and no hook for quotes had been built.
+    from: acbf201b-35de.1,2,3 3d637d92-a077.1,2,4 e15306c8-3fa4.1,2,3
+12-24-clone-hook:
+  2026-12-31:
+    what: >-
+      The count of the second hook's trial was still owed, and no result was
+      found in the talk. The last commit on `.claude/hooks` is of 25 December,
+      11:27 UTC.
+    commits: e1260eda92
+    docs: reviews/clone-hook-2026-12-25/evidence/trial.py
+12-24-foreseeing-the-curator:
+  2026-12-31:
+    what: >-
+      The lens `way` had lain in a scratch folder for six days without anybody
+      knowing, and became permanent on that day, on the backup branch.
+    commits: 44551c8048
+12-24-inventory:
+  2026-12-31:
+    what: >-
+      The hook had gone on firing; ~/.claude/inventory/ holds nine more lists
+      after the first of 28 December, up to 09:37 UTC on 31 December.
+12-24-probe-session:
+  2026-12-31:
+    what: The second session was at work again, on open choices of its designs.
+    commits: dcf640fc53 3a57f5c3bf 11cadcb8e1
+12-24-project-memory-designs:
+  2026-12-25:
+    what: >-
+      The coordinator advised against a small page without the decisions, and
+      proposed that one writer write the orientation chapter anew from the
+      whole, tested blind on past moments against today's reading.
+    from: 5721c9cd-2f1b.5,8,10,12,13,15,17
+  2026-12-31:
+    what: >-
+      Layers of phases and episodes over the past talk are being built on the
+      workbench.
+    docs: coordinator/process-engineering/workbench/accounts/README.md
+12-24-recurring-mistakes:
+  2026-12-31:
+    what: >-
+      The lenses `mistakes` and `agreements` had lain in a scratch folder for
+      six days without anybody knowing, and became permanent on that day, on
+      the backup branch.
+    commits: 44551c8048
+12-24-skills-as-principles:
+  2026-12-28:
+    what: >-
+      One sentence that the rewrite had dropped, that every task needs
+      records.md, was counted. Workers who opened the part without being told
+      fell from 61 to 45 percent.
+
+      One more loss of the rewrite came out, the sentence that sent every
+      worker to `records.md`. The page of 25 December had listed it. The
+      episode 12-28-reviewer-without-the-rules has this.
+    from: 47c64684-033d.1,2,3 194eb9fb-6208.1,2
+    commits: 29551f0ec3 b992e10d64
+  2026-12-31:
+    what: >-
+      Four of the eight lost rules still stood in no text. They came back as
+      cases of a sharpened principle. The episode
+      12-29-dropped-rules-by-principle has this.
+    from: 8a0d8f99-2430.3 3c57dfcc-c62d.2 36368c81-6b2b.3
+    commits: d431442f39
+12-24-workbench:
+  2026-12-31:
+    what: >-
+      The list of studies, `STUDIES.md`, got an order by what one asks. What
+      passed from hand to hand between the curator, the coordinator and the
+      workers became an index by script. The lens `phases` with its map came.
+    commits: 665afb809b 50730da551 6b34be8d36 055814f943 fdf27302bd
+12-25-fact-for-each-repair:
+  2026-12-31:
+    what: >-
+      No batch had run since climb batch 46, so the remedy had not had its test
+      at a next batch.
+12-25-facts-missing-from-briefings:
+  2026-12-28:
+    what: >-
+      The planner's file now has the planner read the open rows of the gap
+      ledger too, and gives the reading at the start as about 200K tokens.
+    commits: af119126ac
+  2026-12-31:
+    what: >-
+      No batch had run since climb batch 46, so the remedy had not had its test
+      at a next batch.
+12-25-finished-patches-searched:
+  2026-12-28:
+    what: >-
+      The role file for finished patches first told the worker that the open
+      ledger rows of the patch's files are not theirs, and three days later
+      gave a row that the probe's report leaves out back to the worker.
+    commits: af119126ac effca517b8
+  2026-12-31:
+    what: >-
+      No batch had run since climb batch 46, so the remedy had not had its test
+      at a next batch.
+12-25-landing-leaves-false-sentences:
+  2026-12-31:
+    what: >-
+      No batch had run since climb batch 46, so the remedy had not had its test
+      at a next batch.
+12-25-orders-lost-from-the-texts:
+  2026-12-28:
+    what: >-
+      The inventory of that day named what the night had left without a home:
+      no remedy for orders lost in the talk, no moment at which the lens runs,
+      and two commits on the process without a line Remedy-test. They went on
+      the held list.
+    from: 6835ff80-a2aa.10
+    commits: 688d00f327
+  2026-12-30:
+    what: >-
+      The line on the open rows that stay had dropped out of the plan of climb
+      batch 43, and nobody had noticed for days. The episode
+      12-28-open-rows-order-lost has this.
+    from: f54e276b-81d9.1,5
+  2026-12-31:
+    what: >-
+      Two fresh sessions found 13 rounds and 20 times since 22 August in which
+      orders got lost, and named the same cause, a text written anew that is
+      held against the text before it and not against what was ordered.
+    commits: 0968c05080
+    docs:
+      "coordinator/process-engineering/kaizen-timeline-2026-12-31/evidence/\
+      lost-orders.md"
+12-25-question-walkthrough:
+  2026-12-30:
+    what: >-
+      A clone found that the questioning had left a method, but in three
+      unconnected notes that no skill names, so that nothing led the
+      coordinator to it. It wrote the method down in eight steps and named what
+      is missing: one text, more than one trigger, the big picture as a step,
+      fixed terms. The method was then used on a whole report, with collecting
+      and ranking of the triggers as a new step. The episode 12-28-ledger-study
+      has this.
+    commits: 404cf4c0a3
+    docs:
+      "coordinator/process-engineering/question-walkthrough-2026-12-25/\
+      evidence/24-the-method.md"
+12-25-record-landing-cost:
+  2026-12-26:
+    what: >-
+      The landing stayed as it was, but a batch's own new facts pass through
+      the clarity workflow before it, since the landing leaves false sentences
+      in facts. The episode 12-25-landing-leaves-false-sentences has this.
+    commits: 2c91720c6b a74b8bbc1f
+12-25-why-the-boot-is-large:
+  2026-12-26:
+    what: >-
+      The boot was set to the order that the curator had described three times,
+      the facts under the decisions whole, then POSITIONS, then the openings of
+      the other facts. The episode 12-26-boot-order has it.
+    from: 8ebca51b-09a6.2,3,4,5 75fbecb2-65c7.3
+    commits: abc171fa94 ae7138bb2c
+12-28-reviewer-without-the-rules:
+  2026-12-29:
+    what: >-
+      The measure that the second review had mended, whose lines hold the
+      fault, was refused all the same. The curator's plain rule took its place,
+      and what had been taken of the review is marked as overtaken in part.
+    from: d51aa533-a6d7.2,3 75a7fb4d-55bf.1,2
+    docs:
+      "coordinator/process-engineering/ledger-origins-2026-12-28/evidence/\
+      what-was-taken.md"
+  2026-12-31:
+    what: >-
+      No batch had run since, so nobody had counted whether more agents open
+      records.md. The next count is due after the next batch's review.
+    commits: 29551f0ec3 90d2c807b3
+12-28-rows-judged-by-sonnet:
+  2026-12-31:
+    what: >-
+      A reader drew 20 of the judged rows for the breakdown by part. The side
+      with the fault held in all 20, the part held with one doubt, and what the
+      row says of the other path had been missed or misread in five.
+
+      The judged rows were used again to lay the 617 open rows over the map of
+      the technical debt. Seven roots hold 196 of them.
+    from: 9e4695bd-067e.1 14bbbfcc-7d26.1,2,3
+    commits: 47215da2ed 70fb29d099 0a85602cce
+    docs:
+      "coordinator/process-engineering/ledger-origins-2026-12-28/evidence/\
+      by-part.md, reviews/roots-2026-12-31/REPORT.md"
+12-28-what-a-gap-is:
+  2026-12-30:
+    what: >-
+      A row that is divided has each part run before it is filed, and a part
+      whose gap is gone gets no line. Not checked a second time.
+
+      The coordinator took back that its rewrite of the role files had dropped
+      the order on open rows. The order had never stood there. The episode
+      12-28-open-rows-order-lost has this.
+    from: f54e276b-81d9.2,3
+    commits: 37df4e149c 179fc08cdd
+  2026-12-31:
+    what: >-
+      The ledger as an inventory for the planning got its rule. A change starts
+      at a place in the code that is the root of several open rows (P-213). The
+      episode 12-28-ledger-study has this.
+
+      The order to look for other dropped parts of the process was carried out
+      without the curator's answer to how it had been understood, at the
+      curator's order to settle it from their words. The episode
+      12-29-dropped-rules-by-principle has this.
+    from: 03e68d48-e1e4.6 36368c81-6b2b.1,6 2492abf6-17f6.2
+    commits: ede55345c2 d431442f39
