@@ -205,7 +205,7 @@ If the file then only lacks its end, the rest is appended. The pass looks at the
 - **Who launched a headless session.** No field tells it, so the shell call that ran when it began is named.
 - **What a program wrote or read by itself.** The index has the command, and what the program printed, but not its files.
 
-**The index of what passed from hand to hand** answers these five commands. It is no lens: no study reads it, nothing in it is kept, and it is not in the backup. It is a cache like the conversation (2), made from the raw transcripts and git, in one file, `workbench/.index/flow.db`. A new container makes it by one command, in eight minutes and in the background:
+**The index of what passed from hand to hand** answers these five commands. It is no lens: no study reads it, nothing in it is kept, and it is not in the backup. It is a cache like the conversation (2), made from the raw transcripts and git, in one file, `workbench/.index/flow.db`. A new container makes it by one command, in the background, in eight minutes, or eleven beside other work:
 
     python3 .claude/skills/coordinator/scripts/flow.py --build
 
@@ -215,7 +215,7 @@ If the file then only lacks its end, the rest is appended. The pass looks at the
 - **Recorded or inferred.** What a field of a transcript or git says stands without a word on it. Most workers commit with `git commit -q`, which prints no hash: the commit of that second with that title is theirs, and the answer says "inferred by time and title". 90 of 100 commits have their hand so (m, 31 December). For the rest, the answer names who typed the title shortly before.
 - **How it grows.** Each question first takes in what came since: it looks at the size of all transcripts and reads what is new. That takes 0.3 s without news, about 1 s after a turn, and 2 s for 300 new workers (m). While the backup works, the question is answered from what is there, and says so. The hook doesn't have to call anything.
 
-**Its size** (m, 31 December, 15,700 transcripts): SIZE MB, of which the words take WORDS. The first form took 1,275 MB, with 294 MB for a copy of the first container's transcripts and 166 MB for a lens that nobody read. It had indexed what tools printed, two thirds of all words, and it wrote each agent, path, hash and time out as text in every line.
+**Its size** (m, 31 December, 16,000 transcripts): 362 MB, of which the words take 213. The first form took 1,275 MB, with 294 MB for a copy of the first container's transcripts and 166 MB for a lens that nobody read. It had indexed what tools printed, two thirds of all words, and it wrote each agent, path, hash and time out as text in every line.
 
 **From a file to the contexts that held it:** `grep -l '"file": "explorations/coordinator/POSITIONS.md"' files/*`. The names of the hits are the contexts.
 
