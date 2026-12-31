@@ -1,0 +1,160 @@
+747 705 same 647 differ 56 only old 44 only new 2
+only old [('compile', 'compiler_tests/NumeralNotEqualsFloatCompiled'), ('compile', 'compiler_tests/XXXCharacterBeforeStringConcatenationCompiled'), ('compile', 'compiler_tests/XXXIfGeneratorClause'), ('compile', 'compiler_tests/XXXNNGcdLcmRungP'), ('compile', 'compiler_tests/XXXNNShiftRungP'), ('compile', 'compiler_tests/XXXNativeHelperOutsidePackageCompiled'), ('compile', 'compiler_tests/XXXNativeHelperOwnCharCompiled'), ('compile', 'compiler_tests/XXXShiftDeclRungI'), ('compile', 'compiler_tests/XXXVarargsBodyIterates'), ('compile', 'compiler_tests/XXXVarargsCodeGeneration'), ('compile', 'compiler_tests/XXXVarargsFunctionExpressionUse'), ('compile', 'compiler_tests/XXXVarargsMethodCodeGeneration'), ('compile', 'compiler_tests/XXXWhileGeneratorClause'), ('compile', 'compiler_tests/XXXZZNarrowRungP'), ('link', 'compiler_tests/XXXFortToStringRungS'), ('link', 'compiler_tests/XXXInferPromoteNN32'), ('link', 'compiler_tests/XXXIntegerPowerContractCompiled'), ('link', 'compiler_tests/XXXJuxtConcatRungS'), ('link', 'compiler_tests/XXXMaxNN32IntoZZ64RungM'), ('link', 'compiler_tests/XXXNumeralEqualsRR32Compiled'), ('link', 'compiler_tests/XXXPowNN32CompiledRungE'), ('link', 'compiler_tests/XXXPowNN64CompiledRungE'), ('link', 'compiler_tests/XXXPowZZ32CompiledRungE'), ('link', 'compiler_tests/XXXRangeEqRungJ'), ('link', 'compiler_tests/XXXRangeInRungJ'), ('link', 'compiler_tests/XXXSeqHashBoundsRungO'), ('link', 'compiler_tests/XXXSeqMidpointRungO'), ('link', 'compiler_tests/XXXVecCtorLoad'), ('link', 'library_tests/XXXRR32EqualityRungV'), ('run', 'compiler_tests/XXXFortToStringRungS'), ('run', 'compiler_tests/XXXInferPromoteNN32'), ('run', 'compiler_tests/XXXIntegerPowerContractCompiled'), ('run', 'compiler_tests/XXXJuxtConcatRungS'), ('run', 'compiler_tests/XXXMaxNN32IntoZZ64RungM'), ('run', 'compiler_tests/XXXNumeralEqualsRR32Compiled'), ('run', 'compiler_tests/XXXPowNN32CompiledRungE'), ('run', 'compiler_tests/XXXPowNN64CompiledRungE'), ('run', 'compiler_tests/XXXPowZZ32CompiledRungE'), ('run', 'compiler_tests/XXXRangeEqRungJ'), ('run', 'compiler_tests/XXXRangeInRungJ'), ('run', 'compiler_tests/XXXSeqHashBoundsRungO'), ('run', 'compiler_tests/XXXSeqMidpointRungO'), ('run', 'compiler_tests/XXXVecCtorLoad'), ('run', 'library_tests/XXXRR32EqualityRungV')]
+only new [('link', 'compiler_tests/XXXNativeHelperOutsidePackageCompiled'), ('run', 'compiler_tests/XXXNativeHelperOutsidePackageCompiled')]
+positions only 4
+## compile compiler_tests/Compiled3.u
+  old: ProjectFortress/compiler_tests/Compiled3.u.fss:15:46-52: Could not check call to operator + - (NN32, NN32)->NN32 is not applicable to an argument of type (String, String). - (NN64, NN64)->NN64 is not applicable to an argument of type (String, String). - (RR64, RR64)->RR64 is not applicable to an arg
+  new: ProjectFortress/compiler_tests/Compiled3.u.fss:15:46-52: Could not check call to operator + - (AdditiveGroup[\T\], T)->T is not applicable to an argument of type (String, String). - (Integral[\I\], I)->I is not applicable to an argument of type (String, String). - (Matrix[\T,s0,s1\], Matrix[\T,s0,s1
+## compile compiler_tests/Compiled6.at
+  old: ProjectFortress/compiler_tests/Compiled6.at.fss:24:5-8: O has no getter called foo ProjectFortress/compiler_tests/Compiled6.at.fss:25:5-12: Could not check call to operator + - (NN32, NN32)->NN32 is not applicable to an argument of type (String, NaturalNumeral[\1,10,5\]). - (NN64, NN64)->NN64 is not
+  new: ProjectFortress/compiler_tests/Compiled6.at.fss:24:5-8: O has no getter called foo ProjectFortress/compiler_tests/Compiled6.at.fss:25:5-12: Could not check call to operator + - (AdditiveGroup[\T\], T)->T is not applicable to an argument of type (String, NaturalNumeral[\1,10,5\]). - (Integral[\I\], I
+## compile compiler_tests/Compiled6.bi
+  old: ProjectFortress/compiler_tests/Compiled6.bi.fss:20:5-12: Could not check call to operator + - (NN32, NN32)->NN32 is not applicable to an argument of type (String, String). - (NN64, NN64)->NN64 is not applicable to an argument of type (String, String). - (RR64, RR64)->RR64 is not applicable to an arg
+  new: ProjectFortress/compiler_tests/Compiled6.bi.fss:20:5-12: Could not check call to operator + - (AdditiveGroup[\T\], T)->T is not applicable to an argument of type (String, String). - (Integral[\I\], I)->I is not applicable to an argument of type (String, String). - (Matrix[\T,s0,s1\], Matrix[\T,s0,s1
+## compile compiler_tests/Compiled7.e
+  old: ProjectFortress/test_library/Foo.fsi:13:3-18: ProjectFortress/compiler_tests/Compiled7.e.fss:16:1-19: There are multiple declarations of g with the same parameter type: ZZ32 File Compiled7.e.fss has 1 error.
+  new: ProjectFortress/compiler_tests/Compiled7.e.fss:16:1-19: ProjectFortress/test_library/Foo.fsi:13:3-18: There are multiple declarations of g with the same parameter type: ZZ32 File Compiled7.e.fss has 1 error.
+## compile compiler_tests/Compiled9.ad.fss
+  old: ProjectFortress/compiler_tests/Compiled9.ad.fss:14:3-16:4: Invalid comprises clause: CompilerBuiltin.Exception has a comprises clause but its immediate subtype FooExn is not eligible to extend it. ProjectFortress/compiler_tests/Compiled9.ad.fss:14:25-34: Type FooExn excludes CompilerBuiltin.Exceptio
+  new: ProjectFortress/compiler_tests/Compiled9.ad.fss:14:3-16:4: Invalid comprises clause: FortressLibrary.Exception has a comprises clause but its immediate subtype FooExn is not eligible to extend it. ProjectFortress/compiler_tests/Compiled9.ad.fss:14:25-34: Type FooExn excludes FortressLibrary.Exceptio
+## compile compiler_tests/Compiled9.ae.fss
+  old: ProjectFortress/compiler_tests/Compiled9.ae.fss:15:3-43: Invalid comprises clause: CompilerBuiltin.Exception has a comprises clause but its immediate subtype SomethingElse is not eligible to extend it. ProjectFortress/compiler_tests/Compiled9.ae.fss:15:32-39: Type SomethingElse excludes CompilerBuil
+  new: ProjectFortress/compiler_tests/Compiled9.ae.fss:15:3-43: Invalid comprises clause: FortressLibrary.Exception has a comprises clause but its immediate subtype SomethingElse is not eligible to extend it. ProjectFortress/compiler_tests/Compiled9.ae.fss:15:32-39: Type SomethingElse excludes FortressLibr
+## compile compiler_tests/Compiled9.af.fss
+  old: ProjectFortress/compiler_tests/Compiled9.af.fss:15:3-36: Invalid comprises clause: CompilerBuiltin.Exception has a comprises clause but its immediate subtype FooExn is not eligible to extend it. ProjectFortress/compiler_tests/Compiled9.af.fss:15:25-32: Type FooExn excludes CompilerBuiltin.Exception 
+  new: ProjectFortress/compiler_tests/Compiled9.af.fss:15:3-36: Invalid comprises clause: FortressLibrary.Exception has a comprises clause but its immediate subtype FooExn is not eligible to extend it. ProjectFortress/compiler_tests/Compiled9.af.fss:15:25-32: Type FooExn excludes FortressLibrary.Exception 
+## compile compiler_tests/Compiled9.ag.fss
+  old: ProjectFortress/compiler_tests/Compiled9.ag.fss:15:3-43: Invalid comprises clause: CompilerBuiltin.Exception has a comprises clause but its immediate subtype SomethingElse is not eligible to extend it. ProjectFortress/compiler_tests/Compiled9.ag.fss:15:32-39: Type SomethingElse excludes CompilerBuil
+  new: ProjectFortress/compiler_tests/Compiled9.ag.fss:15:3-43: Invalid comprises clause: FortressLibrary.Exception has a comprises clause but its immediate subtype SomethingElse is not eligible to extend it. ProjectFortress/compiler_tests/Compiled9.ag.fss:15:32-39: Type SomethingElse excludes FortressLibr
+## compile compiler_tests/AnyValueApplied
+  old: ProjectFortress/compiler_tests/AnyValueApplied.fss:5:25-27: Could not check call to operator juxtaposition - (NN32, NN32)->NN32 is not applicable to an argument of type (Any, NaturalNumeral[\1,10,3\]). - (NN64, NN64)->NN64 is not applicable to an argument of type (Any, NaturalNumeral[\1,10,3\]). - (
+  new: ProjectFortress/compiler_tests/AnyValueApplied.fss:5:25-27: Could not check call to operator juxtaposition - (Any, String)->String is not applicable to an argument of type (Any, NaturalNumeral[\1,10,3\]). - (Integral[\I\], I)->I is not applicable to an argument of type (Any, NaturalNumeral[\1,10,3\]
+## compile compiler_tests/ArrayLiteralElementFailsCompiled
+  old: ProjectFortress/compiler_tests/ArrayLiteralElementFailsCompiled.fss:8:11-13: Could not check call to function g - ZZ32->ZZ32 is not applicable to an argument of type String. ProjectFortress/compiler_tests/ArrayLiteralElementFailsCompiled.fss:8:11-15: Type CompilerLibrary.Array is not available. File
+  new: ProjectFortress/compiler_tests/ArrayLiteralElementFailsCompiled.fss:8:11-13: Could not check call to function g - ZZ32->ZZ32 is not applicable to an argument of type String. File ArrayLiteralElementFailsCompiled.fss has 1 error.
+## compile compiler_tests/XXXCaseArmTypes
+  old: ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:210:14-16: T is not in the kind env [][] File XXXCaseArmTypes.fss has 1 error.
+  new: Library/FortressLibrary.fsi:614:14-16: T is not in the kind env [][] File XXXCaseArmTypes.fss has 1 error.
+## compile compiler_tests/XXXCaseOfTypeParameters
+  old: ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:210:14-16: U is not in the kind env [][] File XXXCaseOfTypeParameters.fss has 1 error.
+  new: Library/FortressLibrary.fsi:614:14-16: U is not in the kind env [][] File XXXCaseOfTypeParameters.fss has 1 error.
+## typecheck compiler_tests/FunctionExpressionParameterMisuseRefused
+  old: ProjectFortress/compiler_tests/FunctionExpressionParameterMisuseRefused.fss:7:5: Could not check call to operator - - (NN32, NN32)->NN32 is not applicable to an argument of type (String, NaturalNumeral[\1,10,1\]). - (NN64, NN64)->NN64 is not applicable to an argument of type (String, NaturalNumeral[
+  new: ProjectFortress/compiler_tests/FunctionExpressionParameterMisuseRefused.fss:7:5: Could not check call to operator - - (AdditiveGroup[\T\], T)->T is not applicable to an argument of type (String, NaturalNumeral[\1,10,1\]). - (Integral[\I\], I)->I is not applicable to an argument of type (String, Natu
+## compile compiler_tests/XXXGenericBoundsSharedNameCompiled
+  old: java.lang.RuntimeException: java.util.zip.ZipException: duplicate entry: XXXGenericBoundsSharedNameCompiled?$name????$\=?Arrow?T,fortress\|CompilerBuiltin\%String?.class
+  new: java.lang.RuntimeException: java.util.zip.ZipException: duplicate entry: XXXGenericBoundsSharedNameCompiled?$name????$\=?Arrow?T,fortress\|FortressLibrary\%String?.class
+## compile compiler_tests/NumeralBeyondZZ32Range
+  old: ProjectFortress/compiler_tests/NumeralBeyondZZ32Range.fss:6:13-21: The numeral 4294967295 is out of range for ZZ32, whose values are -2147483648 to 2147483647. ProjectFortress/compiler_tests/NumeralBeyondZZ32Range.fss:7:16-24: Could not check call to operator # - (ZZ32, ZZ32)->Range is not applicabl
+  new: ProjectFortress/compiler_tests/NumeralBeyondZZ32Range.fss:6:13-21: The numeral 4294967295 is out of range for ZZ32, whose values are -2147483648 to 2147483647. ProjectFortress/compiler_tests/NumeralBeyondZZ32Range.fss:7:16-24: Could not check call to operator # - ((ZZ32, ZZ32), (ZZ32, ZZ32))->Compac
+## compile compiler_tests/XXXNumeralJoinAtOverloadedFunction
+  old: ProjectFortress/compiler_tests/XXXNumeralJoinAtOverloadedFunction.fss:13:12-40: Ambiguous call to function one: of the declarations applicable to an argument of type OR(NaturalNumeral[\1,10,3\],NaturalNumeral[\1,10,1\]), none is more specific than every other: ZZ32->String; RR64->String. ProjectFort
+  new: ProjectFortress/compiler_tests/XXXNumeralJoinAtOverloadedFunction.fss:13:12-40: Ambiguous call to function one: of the declarations applicable to an argument of type OR(NaturalNumeral[\1,10,3\],NaturalNumeral[\1,10,1\]), none is more specific than every other: ZZ32->String; NN32->String. ProjectFort
+## compile compiler_tests/XXXOprParamTwoObjectsOneInstance
+  old: com.sun.fortress.exceptions.CompilerError: Two arms of a dispatch method that their order cannot tell apart: XXXOprParamTwoObjectsOneInstance..One.OCIRC(self:Baz[\OCIRC\], y:ZZ32):ZZ32 and XXXOprParamTwoObjectsOneInstance..Two.OCIRC(self:Baz[\OCIRC\], y:ZZ32):ZZ32
+  new: com.sun.fortress.exceptions.CompilerError: Two arms of a dispatch method that their order cannot tell apart: XXXOprParamTwoObjectsOneInstance..Two.OCIRC(self:Baz[\OCIRC\], y:ZZ32):ZZ32 and XXXOprParamTwoObjectsOneInstance..One.OCIRC(self:Baz[\OCIRC\], y:ZZ32):ZZ32
+## compile compiler_tests/XXXOverloadedNameBesideRefusedField
+  old: Did not satisfy compile_exception_equals; expected com.sun.fortress.exceptions.CompilerError: ProjectFortress/compiler_tests/XXXOverloadedNameBesideRefusedField.fss:10:18-34: Can't compile TryAtomicExpr at ProjectFortress/compiler_tests/XXXOverloadedNameBesideRefusedField.fss:10.18 com.sun.fortress.
+  new: com.sun.fortress.exceptions.CompilerError:
+## compile compiler_tests/OverrideReturnTypeTieNoValueCall
+  old: ProjectFortress/compiler_tests/OverrideReturnTypeTieNoValueCall.fss:10:3-43: ProjectFortress/compiler_tests/OverrideReturnTypeTieNoValueCall.fss:6:3-36: For f, the return type of the overriding declaration (B, Number)->ZZ32 @ ProjectFortress/compiler_tests/OverrideReturnTypeTieNoValueCall.fss:10:3-4
+  new: ProjectFortress/compiler_tests/OverrideReturnTypeTieNoValueCall.fss:10:3-43: ProjectFortress/compiler_tests/OverrideReturnTypeTieNoValueCall.fss:6:3-36: For f, the return type of the overriding declaration (B, Number)->ZZ32 @ ProjectFortress/compiler_tests/OverrideReturnTypeTieNoValueCall.fss:10:3-4
+## compile compiler_tests/OwnOperatorAtLibraryTypes
+  old: ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:463:3-38: ProjectFortress/compiler_tests/OwnOperatorAtLibraryTypes.fss:5:1-49: There are multiple declarations of XOR with the same parameter type: (Boolean, Boolean) File OwnOperatorAtLibraryTypes.fss has 1 error.
+  new: Library/FortressLibrary.fsi:2927:1-37: ProjectFortress/compiler_tests/OwnOperatorAtLibraryTypes.fss:5:1-49: There are multiple declarations of XOR with the same parameter type: (Boolean, Boolean) File OwnOperatorAtLibraryTypes.fss has 1 error.
+## compile compiler_tests/XXXRefusedDeclarationsAllReported
+  old: Did not satisfy compile_exception_equals; expected com.sun.fortress.exceptions.CompilerError: ProjectFortress/compiler_tests/XXXRefusedDeclarationsAllReported.fss:7:21-41: Can't compile TryAtomicExpr at ProjectFortress/compiler_tests/XXXRefusedDeclarationsAllReported.fss:7.21 ProjectFortress/compile
+  new: com.sun.fortress.exceptions.CompilerError:
+## link compiler_tests/XXXRefusedInBothComponents
+  old: Did not satisfy link_exception_equals; expected com.sun.fortress.exceptions.CompilerError: ProjectFortress/compiler_tests/RefusedCodeLib.fss:4:23-43: Can't compile TryAtomicExpr at ProjectFortress/compiler_tests/RefusedCodeLib.fss:4.23 ProjectFortress/compiler_tests/XXXRefusedInBothComponents.fss:6:
+  new: com.sun.fortress.exceptions.CompilerError:
+## compile compiler_tests/XXXTypecaseNarrowsToIntersection
+  old: ProjectFortress/compiler_tests/XXXTypecaseNarrowsToIntersection.fss:17:34-40: No such method Shape.mark. ProjectFortress/compiler_tests/XXXTypecaseNarrowsToIntersection.fss:23:14: Could not check call to operator + - (NN32, NN32)->NN32 is not applicable to an argument of type (X, NaturalNumeral[\1,1
+  new: ProjectFortress/compiler_tests/XXXTypecaseNarrowsToIntersection.fss:17:34-40: No such method Shape.mark. ProjectFortress/compiler_tests/XXXTypecaseNarrowsToIntersection.fss:23:14: Could not check call to operator + - (AdditiveGroup[\T\], T)->T is not applicable to an argument of type (X, NaturalNume
+## compile compiler_tests/XXXVarargsParamNotItsElement
+  old: ProjectFortress/compiler_tests/XXXVarargsParamNotItsElement.fss:5:30-32: The varargs parameter rest is used, whose type ImmutableArray[\String,ZZ32\] the libraries do not declare. File XXXVarargsParamNotItsElement.fss has 1 error.
+  new: ProjectFortress/compiler_tests/XXXVarargsParamNotItsElement.fss:5:30-32: Function body has type ImmutableArray[\String,ZZ32\], but declared return type is String. File XXXVarargsParamNotItsElement.fss has 1 error.
+## link compiler_tests/XXXOperatorParameterMethodRedeclared
+  old: Orphaned functional method, trait Plus, fmethod Plus.+(self:Mon[\String,+\], x:String):String
+  new: 
+## run compiler_tests/XXXAbstractFunctionalTwoByPair
+  old: REACHED java.lang.AbstractMethodError Caused by: java.lang.AbstractMethodError: Receiver class XXXAbstractFunctionalTwoByPair$O does not define or inherit an implementation of the resolved method 'abstract fortress.CompilerBuiltin$String m?0(com.sun.fortress.compiler.runtimeValues.FZZ32, com.sun.for
+  new: REACHED java.lang.AbstractMethodError Caused by: java.lang.AbstractMethodError: Receiver class XXXAbstractFunctionalTwoByPair$O does not define or inherit an implementation of the resolved method 'abstract fortress.FortressLibrary$String m?0(com.sun.fortress.compiler.runtimeValues.FZZ32, com.sun.for
+## run compiler_tests/XXXArrowDomainInferenceCompiled
+  old: REACHED FAIL: 2 =/= 1; a Shape -> ZZ32 beside a Box[\Circle\] FortressException: class fortress.CompilerLibrary$FailCalled with string FAIL: 2 =/= 1; a Shape -> ZZ32 beside a Box[\Circle\]
+  new: REACHED FAIL: ZZ32: 2 =/= ZZ32: 1; a Shape -> ZZ32 beside a Box[\Circle\] FortressException: class fortress.FortressLibrary$FailCalled with string FAIL: ZZ32: 2 =/= ZZ32: 1; a Shape -> ZZ32 beside a Box[\Circle\]
+## run compiler_tests/XXXCrossComponentDispatchTupleParam
+  old: REACHED FAIL: two Objects =/= tuple of ZZ32; g(a: Object = 3, b: Object = 4) FortressException: class fortress.CompilerLibrary$FailCalled with string FAIL: two Objects =/= tuple of ZZ32; g(a: Object = 3, b: Object = 4)
+  new: REACHED FAIL: J11/0:two Objects =/= J13/0:tuple of ZZ32; g(a: Object = 3, b: Object = 4) FortressException: class fortress.FortressLibrary$FailCalled with string FAIL: J11/0:two Objects =/= J13/0:tuple of ZZ32; g(a: Object = 3, b: Object = 4)
+## run compiler_tests/XXXDispatchGenericArgumentsOfTwoTypes
+  old: REACHED FAIL: any =/= generic; a number and a string run the generic declaration, at an instance that holds both FortressException: class fortress.CompilerLibrary$FailCalled with string FAIL: any =/= generic; a number and a string run the generic declaration, at an instance that holds both
+  new: REACHED FAIL: J3/0:any =/= J7/0:generic; a number and a string run the generic declaration, at an instance that holds both FortressException: class fortress.FortressLibrary$FailCalled with string FAIL: J3/0:any =/= J7/0:generic; a number and a string run the generic declaration, at an instance that 
+## run compiler_tests/XXXDottedStaticArgsPlainBesideGenericCompiled
+  old: REACHED FAIL: plain =/= generic; Ob.m[\ZZ32\](n) FortressException: class fortress.CompilerLibrary$FailCalled with string FAIL: plain =/= generic; Ob.m[\ZZ32\](n)
+  new: REACHED FAIL: J5/0:plain =/= J7/0:generic; Ob.m[\ZZ32\](n) FortressException: class fortress.FortressLibrary$FailCalled with string FAIL: J5/0:plain =/= J7/0:generic; Ob.m[\ZZ32\](n)
+## run compiler_tests/XXXFunctionOverAnyAtPairArrowCompiled
+  old: REACHED java.lang.ClassCastException Caused by: java.lang.ClassCastException: class XXXFunctionOverAnyAtPairArrowCompiled$show?$\=Arrow?fortress\|AnyType\%Any,fortress\|CompilerBuiltin\%String? cannot be cast to class \=Arrow?Tuple?java\|lang\|Object,java\|lang\|Object?,java\|lang\|Object? (XXXFunct
+  new: REACHED java.lang.ClassCastException Caused by: java.lang.ClassCastException: class XXXFunctionOverAnyAtPairArrowCompiled$show?$\=Arrow?fortress\|AnyType\%Any,fortress\|FortressLibrary\%String? cannot be cast to class \=Arrow?Tuple?java\|lang\|Object,java\|lang\|Object?,java\|lang\|Object? (XXXFunct
+## run compiler_tests/XXXFunctionalMethodMeetsNarrowerResult
+  old: REACHED java.lang.NoSuchMethodError Caused by: java.lang.NoSuchMethodError: 'fortress.CompilerBuiltin$String XXXFunctionalMethodMeetsNarrowerResult?$\=name{XXXFunctionalMethodMeetsNarrowerResult?fss\!9\!5-44?XXXFunctionalMethodMeetsNarrowerResult?fss\!10\!5-34}?fortress\|CompilerBuiltin\%Object??$\=
+  new: REACHED java.lang.NoSuchMethodError Caused by: java.lang.NoSuchMethodError: 'fortress.FortressLibrary$String XXXFunctionalMethodMeetsNarrowerResult?$\=name{XXXFunctionalMethodMeetsNarrowerResult?fss\!9\!5-44?XXXFunctionalMethodMeetsNarrowerResult?fss\!10\!5-34}?fortress\|FortressBuiltin\%Object??$\=
+## run compiler_tests/XXXGenericInstanceUnfixed
+  old: REACHED FAIL: Box[ZZ32] =/= Box[Number]; the generic declaration runs, its parameter at the bound Number FortressException: class fortress.CompilerLibrary$FailCalled with string FAIL: Box[ZZ32] =/= Box[Number]; the generic declaration runs, its parameter at the bound Number
+  new: REACHED FAIL: J9/0:Box[ZZ32] =/= J11/0:Box[Number]; the generic declaration runs, its parameter at the bound Number FortressException: class fortress.FortressLibrary$FailCalled with string FAIL: J9/0:Box[ZZ32] =/= J11/0:Box[Number]; the generic declaration runs, its parameter at the bound Number
+## run compiler_tests/XXXGenericPositionalBox
+  old: REACHED FAIL: any =/= box; a Box[Blue] through the generic caller gets the declaration on Box FortressException: class fortress.CompilerLibrary$FailCalled with string FAIL: any =/= box; a Box[Blue] through the generic caller gets the declaration on Box
+  new: REACHED FAIL: J3/0:any =/= J3/0:box; a Box[Blue] through the generic caller gets the declaration on Box FortressException: class fortress.FortressLibrary$FailCalled with string FAIL: J3/0:any =/= J3/0:box; a Box[Blue] through the generic caller gets the declaration on Box
+## run compiler_tests/XXXGenericPositionalFixed
+  old: REACHED FAIL: tag =/= fixed; a FixedRed held as a Tag[Blue] gets the declaration on Fixed FortressException: class fortress.CompilerLibrary$FailCalled with string FAIL: tag =/= fixed; a FixedRed held as a Tag[Blue] gets the declaration on Fixed
+  new: REACHED FAIL: J3/0:tag =/= J5/0:fixed; a FixedRed held as a Tag[Blue] gets the declaration on Fixed FortressException: class fortress.FortressLibrary$FailCalled with string FAIL: J3/0:tag =/= J5/0:fixed; a FixedRed held as a Tag[Blue] gets the declaration on Fixed
+## run compiler_tests/XXXInitialiserInAtomicThatThrows
+  old: REACHED FAIL: 0 =/= 1; what its initialiser wrote FortressException: class fortress.CompilerLibrary$FailCalled with string FAIL: 0 =/= 1; what its initialiser wrote
+  new: REACHED FAIL: ZZ32: 0 =/= ZZ32: 1; what its initialiser wrote FortressException: class fortress.FortressLibrary$FailCalled with string FAIL: ZZ32: 0 =/= ZZ32: 1; what its initialiser wrote
+## run compiler_tests/XXXMethodConditionInDispatch
+  old: REACHED FAIL: shape =/= any; the trait first, the condition does not hold FortressException: class fortress.CompilerLibrary$FailCalled with string FAIL: shape =/= any; the trait first, the condition does not hold
+  new: REACHED FAIL: J5/0:shape =/= J3/0:any; the trait first, the condition does not hold FortressException: class fortress.FortressLibrary$FailCalled with string FAIL: J5/0:shape =/= J3/0:any; the trait first, the condition does not hold
+## run compiler_tests/XXXNumeralCoercionNumberAtCallCompiled
+  old: REACHED FAIL: 1 =/= 2; v at tag runs tag(ZZ32), which its conversion reaches, below tag(Number) FortressException: class fortress.CompilerLibrary$FailCalled with string FAIL: 1 =/= 2; v at tag runs tag(ZZ32), which its conversion reaches, below tag(Number)
+  new: REACHED FAIL: ZZ32: 1 =/= ZZ32: 2; v at tag runs tag(ZZ32), which its conversion reaches, below tag(Number) FortressException: class fortress.FortressLibrary$FailCalled with string FAIL: ZZ32: 1 =/= ZZ32: 2; v at tag runs tag(ZZ32), which its conversion reaches, below tag(Number)
+## run compiler_tests/XXXNumeralCoercionNumberInfinityImported
+  old: REACHED FAIL: a number that rounds to infinity at RR64 was accepted at Approx's parameter FortressException: class fortress.CompilerLibrary$FailCalled with string FAIL: a number that rounds to infinity at RR64 was accepted at Approx's parameter
+  new: REACHED FAIL: a number that rounds to infinity at RR64 was accepted at Approx's parameter FortressException: class fortress.FortressLibrary$FailCalled with string FAIL: a number that rounds to infinity at RR64 was accepted at Approx's parameter
+## run compiler_tests/XXXNumeralCoercionNumberRangeImported
+  old: Exception in thread "main" FortressException: class fortress.CompilerBuiltin$IntegerOverflow with string Integer overflow
+  new: Exception in thread "main" FortressException: class fortress.FortressLibrary$IntegerOverflow with string Integer Overflow
+## run compiler_tests/XXXNumeralJoinBesideGenericCompiled
+  old: REACHED FAIL: any =/= generic; an if of numerals at a bounded static parameter FortressException: class fortress.CompilerLibrary$FailCalled with string FAIL: any =/= generic; an if of numerals at a bounded static parameter
+  new: REACHED FAIL: J3/0:any =/= J7/0:generic; an if of numerals at a bounded static parameter FortressException: class fortress.FortressLibrary$FailCalled with string FAIL: J3/0:any =/= J7/0:generic; an if of numerals at a bounded static parameter
+## run compiler_tests/XXXNumeralPairBesideAnyCompiled
+  old: REACHED FAIL: any =/= pair; two numerals beside a declaration of one pair parameter FortressException: class fortress.CompilerLibrary$FailCalled with string FAIL: any =/= pair; two numerals beside a declaration of one pair parameter
+  new: REACHED FAIL: J3/0:any =/= J4/0:pair; two numerals beside a declaration of one pair parameter FortressException: class fortress.FortressLibrary$FailCalled with string FAIL: J3/0:any =/= J4/0:pair; two numerals beside a declaration of one pair parameter
+## run compiler_tests/XXXOperatorParameterMethodRedeclared
+  old: REACHED java.lang.ClassCastException Caused by: java.lang.ClassCastException: class XXXOperatorParameterMethodRedeclared$Plus cannot be cast to class XXXOperatorParameterMethodRedeclared$\=Mon?fortress\|CompilerBuiltin\%String,?? (XXXOperatorParameterMethodRedeclared$Plus and XXXOperatorParameterMet
+  new: REACHED java.lang.ClassCastException Caused by: java.lang.ClassCastException: class XXXOperatorParameterMethodRedeclared$Plus cannot be cast to class XXXOperatorParameterMethodRedeclared$\=Mon?fortress\|FortressLibrary\%String,?? (XXXOperatorParameterMethodRedeclared$Plus and XXXOperatorParameterMet
+## run compiler_tests/OprArmDispatch
+  old: REACHED FAIL: 1 =/= 2; overloading.tex, section "Overloading Resolution": the generic arm takes an OpBox FortressException: class fortress.CompilerLibrary$FailCalled with string FAIL: 1 =/= 2; overloading.tex, section "Overloading Resolution": the generic arm takes an OpBox
+  new: REACHED FAIL: ZZ32: 1 =/= ZZ32: 2; overloading.tex, section "Overloading Resolution": the generic arm takes an OpBox FortressException: class fortress.FortressLibrary$FailCalled with string FAIL: ZZ32: 1 =/= ZZ32: 2; overloading.tex, section "Overloading Resolution": the generic arm takes an OpBox
+## run compiler_tests/XXXPairAtAnyTwoParameters
+  old: REACHED FAIL: one value =/= two values; a pair at Any FortressException: class fortress.CompilerLibrary$FailCalled with string FAIL: one value =/= two values; a pair at Any
+  new: REACHED FAIL: J9/0:one value =/= J10/0:two values; a pair at Any FortressException: class fortress.FortressLibrary$FailCalled with string FAIL: J9/0:one value =/= J10/0:two values; a pair at Any
+## run compiler_tests/XXXSizeConditionDispatchCompiled
+  old: REACHED FAIL: 1 =/= 2; a reference with written static arguments, passed as a value FortressException: class fortress.CompilerLibrary$FailCalled with string FAIL: 1 =/= 2; a reference with written static arguments, passed as a value
+  new: REACHED FAIL: ZZ32: 1 =/= ZZ32: 2; a reference with written static arguments, passed as a value FortressException: class fortress.FortressLibrary$FailCalled with string FAIL: ZZ32: 1 =/= ZZ32: 2; a reference with written static arguments, passed as a value
+## run compiler_tests/XXXStaticArgBeyondNarrowedBound
+  old: REACHED FAIL: narrow =/= wide; a function, the static argument written FortressException: class fortress.CompilerLibrary$FailCalled with string FAIL: narrow =/= wide; a function, the static argument written
+  new: REACHED FAIL: J6/0:narrow =/= J4/0:wide; a function, the static argument written FortressException: class fortress.FortressLibrary$FailCalled with string FAIL: J6/0:narrow =/= J4/0:wide; a function, the static argument written
+## run compiler_tests/XXXStaticArgsPlainBesideGenericCompiled
+  old: REACHED FAIL: plain =/= generic; f[\ZZ32\](n) FortressException: class fortress.CompilerLibrary$FailCalled with string FAIL: plain =/= generic; f[\ZZ32\](n)
+  new: REACHED FAIL: J5/0:plain =/= J7/0:generic; f[\ZZ32\](n) FortressException: class fortress.FortressLibrary$FailCalled with string FAIL: J5/0:plain =/= J7/0:generic; f[\ZZ32\](n)
+## run compiler_tests/XXXUnexportedMethodName
+  old: REACHED FAIL: mine, veiled, times =/= any, veiled, times; the trait's method, called by its component FortressException: class fortress.CompilerLibrary$FailCalled with string FAIL: mine, veiled, times =/= any, veiled, times; the trait's method, called by its component
+  new: REACHED FAIL: J19/0:mine, veiled, times =/= J18/0:any, veiled, times; the trait's method, called by its component FortressException: class fortress.FortressLibrary$FailCalled with string FAIL: J19/0:mine, veiled, times =/= J18/0:any, veiled, times; the trait's method, called by its component
+## run compiler_tests/XXXUnionStaticArgument
+  old: REACHED FAIL: Any =/= a cell of String; a cell of String or String FortressException: class fortress.CompilerLibrary$FailCalled with string FAIL: Any =/= a cell of String; a cell of String or String
+  new: REACHED FAIL: J3/0:Any =/= J16/0:a cell of String; a cell of String or String FortressException: class fortress.FortressLibrary$FailCalled with string FAIL: J3/0:Any =/= J16/0:a cell of String; a cell of String or String
+## run compiler_tests/XXXWhereBoundMethodOverloadCompiled
+  old: REACHED java.lang.ClassFormatError: Duplicate field name "\=h??Arrow?fortress\|CompilerBuiltin\%Object,fortress\|CompilerBuiltin\%String??table" with signature "Lcom.sun.fortress.runtimeSystem.BAlongTree;" in class file XXXWhereBoundMethodOverloadCompiled$Q java.lang.NoClassDefFoundError Caused by: 
+  new: REACHED java.lang.ClassFormatError: Duplicate field name "\=h??Arrow?fortress\|FortressBuiltin\%Object,fortress\|FortressLibrary\%String??table" with signature "Lcom.sun.fortress.runtimeSystem.BAlongTree;" in class file XXXWhereBoundMethodOverloadCompiled$Q java.lang.NoClassDefFoundError Caused by: 
+## run compiler_tests/XXXWhereVariableCallCompiled
+  old: REACHED java.lang.NoClassDefFoundError Caused by: java.lang.NoClassDefFoundError: XXXWhereVariableCallCompiled?$\=g?XXXWhereVariableCallCompiled\%O,XXXWhereVariableCallCompiled\%P,1??$\=?Arrow?Tuple?U,V?,fortress\|CompilerBuiltin\%String? (wrong name: XXXWhereVariableCallCompiled?$\=g?XXXWhereVariab
+  new: REACHED java.lang.NoClassDefFoundError Caused by: java.lang.NoClassDefFoundError: XXXWhereVariableCallCompiled?$\=g?XXXWhereVariableCallCompiled\%O,XXXWhereVariableCallCompiled\%P,1??$\=?Arrow?Tuple?U,V?,fortress\|FortressLibrary\%String? (wrong name: XXXWhereVariableCallCompiled?$\=g?XXXWhereVariab

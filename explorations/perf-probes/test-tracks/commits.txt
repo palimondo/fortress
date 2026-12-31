@@ -1,0 +1,7 @@
+# The commits of the branch probe/test-tracks that turn.py takes, by rung, in the order in which they go.
+start     d1bbbfa4ca
+G         e765f38b9d
+T         c963ab5822 bd019de8d7
+H         e4e761b280 63c7fb2c28
+# The state on which the tracks ran, each once whole.
+verified  63c7fb2c28

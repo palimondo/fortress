@@ -1,0 +1,103 @@
+The respelled test files of rung T against the prelude, on the code of the start commit: for each case that fails, the first line of what the harness printed.
+149 of 256 cases fail. Not listed: the runs of programs that did not link, "Could not load".
+
+link      compiler_tests/AlsoArmThrowsJoinsCompiled                    Right-hand side has type RR64, but declared type is ZZ64.
+link      compiler_tests/AnyNativesIntrinsicCompiled                   ImmutableArray is undefined.
+link      compiler_tests/CallArgumentsForkCompiled                     Right-hand side has type RR64, but declared type is ZZ64.
+link      compiler_tests/CharAsStringSupplementaryCompiled             Variable char is not defined.
+link      compiler_tests/CharCodePointOutOfRangeCompiled               Char is undefined.
+compile   compiler_tests/Compiled0                                     Could not check call to function jPrintln
+link      compiler_tests/Compiled0                                     Could not check call to function jPrintln
+compile   compiler_tests/Compiled2                                     DelegatedIndexed is undefined.
+link      compiler_tests/Compiled2                                     ImmutableArray is undefined.
+compile   compiler_tests/Compiled2.i                                   DelegatedIndexed is undefined.
+compile   compiler_tests/Compiled2.j                                   DelegatedIndexed is undefined.
+compile   compiler_tests/Compiled2.k                                   DelegatedIndexed is undefined.
+compile   compiler_tests/Compiled2.l                                   DelegatedIndexed is undefined.
+compile   compiler_tests/Compiled2.m                                   DelegatedIndexed is undefined.
+compile   compiler_tests/Compiled2.n                                   DelegatedIndexed is undefined.
+compile   compiler_tests/Compiled2.o                                   DelegatedIndexed is undefined.
+compile   compiler_tests/Compiled2.p                                   DelegatedIndexed is undefined.
+compile   compiler_tests/Compiled260                                   DelegatedIndexed is undefined.
+link      compiler_tests/Compiled260                                   ImmutableArray is undefined.
+compile   compiler_tests/Compiled3.u                                   Could not check call to operator +
+compile   compiler_tests/Compiled4                                     DelegatedIndexed is undefined.
+link      compiler_tests/Compiled4                                     ImmutableArray is undefined.
+compile   compiler_tests/Compiled4.a                                   DelegatedIndexed is undefined.
+compile   compiler_tests/Compiled4.b                                   DelegatedIndexed is undefined.
+compile   compiler_tests/Compiled4.c                                   DelegatedIndexed is undefined.
+compile   compiler_tests/Compiled5.f                                   DelegatedIndexed is undefined.
+compile   compiler_tests/Compiled5.h                                   DelegatedIndexed is undefined.
+link      compiler_tests/Compiled5.h                                   ImmutableArray is undefined.
+compile   compiler_tests/Compiled5.j                                   DelegatedIndexed is undefined.
+compile   compiler_tests/Compiled6.at                                  O has no getter called foo
+compile   compiler_tests/Compiled6.bi                                  Could not check call to operator +
+compile   compiler_tests/Compiled7                                     DelegatedIndexed is undefined.
+link      compiler_tests/Compiled7                                     ImmutableArray is undefined.
+compile   compiler_tests/Compiled7.Comprehensions1                     Operator BIG || is not defined.
+link      compiler_tests/Compiled7.Comprehensions1                     Operator BIG || is not defined.
+compile   compiler_tests/Compiled9.ad.fss                              Invalid comprises clause: CompilerBuiltin.Exception has a comprises clause
+compile   compiler_tests/Compiled9.ae.fss                              Invalid comprises clause: CompilerBuiltin.Exception has a comprises clause
+compile   compiler_tests/Compiled9.af.fss                              Invalid comprises clause: CompilerBuiltin.Exception has a comprises clause
+compile   compiler_tests/Compiled9.ag.fss                              Invalid comprises clause: CompilerBuiltin.Exception has a comprises clause
+link      compiler_tests/ConcatenateCharSupplementaryCompiled          Variable char is not defined.
+run       compiler_tests/DrandomAtomicRetryCompiled                    FAIL:  2008837 =/= 2011389; the sum of the draws in the blocks of a parallel loop, which conflict, and in the blocks nested in them
+link      compiler_tests/FileOpsRaiseCaughtCompiled                    ImmutableArray is undefined.
+link      compiler_tests/GroupJoinsOnJvmErrorCompiled                  Right-hand side has type RR64, but declared type is ZZ64.
+link      compiler_tests/HelperRaiseMessageCompiled                    ImmutableArray is undefined.
+compile   compiler_tests/InferBigOperatorExpectedType                  Could not check call to function seq
+link      compiler_tests/InferBigOperatorExpectedType                  Could not check call to function seq
+compile   compiler_tests/InferBigOperatorUnwritten                     Could not check call to function seq
+link      compiler_tests/InferBigOperatorUnwritten                     Could not check call to function seq
+compile   compiler_tests/IntegrationStats                              DelegatedIndexed is undefined.
+link      compiler_tests/IntegrationStats                              ImmutableArray is undefined.
+link      compiler_tests/LabelExitCompiled                             Unexpected type for a singleton object reference.
+compile   compiler_tests/NYI.Compiled5.n                               DelegatedIndexed is undefined.
+link      compiler_tests/NativeHelperBindingCompiled                   ImmutableArray is undefined.
+link      compiler_tests/NativeHelperFamilyFloatMixedCompiled          ImmutableArray is undefined.
+link      compiler_tests/NativeHelperFamilyReaderCompiled              ImmutableArray is undefined.
+link      compiler_tests/NativeHelperFamilySmallCompiled               Char is undefined.
+link      compiler_tests/NativeHelperFamilyStringCompiled              ImmutableArray is undefined.
+link      compiler_tests/NativeHelperFamilyWriterCompiled              ImmutableArray is undefined.
+link      compiler_tests/NativeHelperOverloadedNN32Compiled            ImmutableArray is undefined.
+link      compiler_tests/NativeHelperTransferCompiled                  Char is undefined.
+link      compiler_tests/NumberObjectsCompiled                         ZZ32 has no getter called asRR64
+link      compiler_tests/NumeralStaticDesignCompiled                   Could not check method invocation String._[_]
+link      compiler_tests/OwnTraitBoolean                               Type name may refer to: FortressBuiltin.Object, CompilerBuiltin.Object
+link      compiler_tests/OwnTypeCoercionBesideLibrarys                 ImmutableArray is undefined.
+run       compiler_tests/TreapAndTest                                  {0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}
+link      compiler_tests/TypecaseClauseNameAboveSelector               Char is undefined.
+link      compiler_tests/WriterCharSupplementaryCompiled               ImmutableArray is undefined.
+run       compiler_tests/XXXMethodConditionInDispatch                  The parts of XXXMethodConditionInDispatch do not fit together, so it is not run.
+link      compiler_tests/XXXNativeHelperOutsidePackageCompiled         Variable builtinPrimitive is not defined.
+run       compiler_tests/XXXPairAtAnyTwoParameters                     The parts of XXXPairAtAnyTwoParameters do not fit together, so it is not run.
+run       compiler_tests/XXXUnionStaticArgument                        The parts of XXXUnionStaticArgument do not fit together, so it is not run.
+compile   compiler_tests/XXXVarargsParamNotItsElement                  The varargs parameter rest is used, whose type ImmutableArray[\String,ZZ32\] the libraries do not declare.
+link      library_tests/AssertRung4                                    Char is undefined.
+link      library_tests/LineConcatRung5                                Variable char is not defined.
+link      library_tests/MaybeRungM                                     Unexpected type for a singleton object reference.
+compile   other_compiler_tests/Char3                                   Variable digit is not defined.
+link      other_compiler_tests/Char3                                   Variable digit is not defined.
+run       other_compiler_tests/GenMet0                                 b cat
+run       other_compiler_tests/GenMet1                                 b cat
+run       other_compiler_tests/GenMet2                                 b cat
+run       other_compiler_tests/GenMet3                                 b cat
+run       other_compiler_tests/GenMet4                                 b cat
+run       other_compiler_tests/GenMet5                                 b cat
+run       other_compiler_tests/GenMet6                                 b cat
+run       other_compiler_tests/GenMet8                                 b cat
+run       other_compiler_tests/GenMet9                                 b cat
+compile   other_compiler_tests/SimpleOverload                          Could not check call to function jBaz
+link      other_compiler_tests/SimpleOverload                          Could not check call to function jBaz
+compile   other_compiler_tests/SimpleOverload2                         Could not check call to function jDuo
+link      other_compiler_tests/SimpleOverload2                         Could not check call to function jDuo
+compile   other_compiler_tests/SimpleOverload3                         Could not check call to function jDuo
+link      other_compiler_tests/SimpleOverload3                         Could not check call to function jDuo
+compile   other_compiler_tests/SimpleOverload4                         Could not check call to function jDuo
+link      other_compiler_tests/SimpleOverload4                         Could not check call to function jDuo
+compile   other_compiler_tests/SimpleOverload5                         Could not check call to function jDuo
+link      other_compiler_tests/SimpleOverload5                         Could not check call to function jDuo
+compile   other_compiler_tests/SimpleOverload6                         Could not check call to function jDuo
+link      other_compiler_tests/SimpleOverload6                         Could not check call to function jDuo
+compile   other_compiler_tests/SimpleOverload7                         Could not check call to function jDuo
+link      other_compiler_tests/SimpleOverload7                         Could not check call to function jDuo
