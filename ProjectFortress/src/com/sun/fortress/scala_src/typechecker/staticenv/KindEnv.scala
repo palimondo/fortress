@@ -273,21 +273,6 @@ object KindEnv extends StaticEnvCompanion[StaticParam] {
     }
     case _ => Nil
   }
-
-  /* The where clause under which a declaration with the where clause where and the
-   * extends clause extendsC is checked: where, with the conditions of its conditional
-   * extends entries added, so that they hold while its members are checked and
-   * constraintBounds reads them as bounds. */
-  def withExtendsConditions(where: Option[WhereClause], extendsC: List[TraitTypeWhere]): Option[WhereClause] =
-    extendsC.flatMap(extendsConditions) match {
-      case Nil => where
-      case conds => where match {
-        case Some(SWhereClause(info, bs, cs)) => Some(SWhereClause(info, bs, cs ++ conds))
-        case None => Some(NF.makeWhereClause(conds.head.getInfo.getSpan,
-                                             toJavaList(List[WhereBinding]()),
-                                             toJavaList(conds: List[WhereConstraint])))
-      }
-    }
 }
 
 /**

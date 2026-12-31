@@ -444,6 +444,7 @@ public final class Shell {
             case "test-coercion":
                 useCompilerLibraries();
                 setTypeChecking(true);
+                setObjExprDesugaring(true);     // as at compile: the store's entries are named by the switches, and the two share trees
                 setPhaseOrder( PhaseOrder.typecheckPhaseOrder );
                 break;
             case "typecheck-old":
@@ -998,6 +999,7 @@ public final class Shell {
         APIName name = null;
         try {
             bcr = specificRepository(path);
+            if (out.isSome()) bcr.writesTree();
             name = cuName(file);
 
             if (isApi(file)) {

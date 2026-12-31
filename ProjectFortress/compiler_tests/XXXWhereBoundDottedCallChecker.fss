@@ -1,4 +1,4 @@
-(* A dotted call of a method, or a use of a getter or a setter, whose where clause constrains its object's or trait's static parameter is refused where the receiver's static argument breaks the constraint: a String does not extend Shows, nor does a type variable without a bound. So is one of a conditional type's own method; trait-parameters.tex, section "Where Clauses". *)
+(* A dotted call of a method, or a use of a getter or a setter, whose where clause constrains its object's or trait's static parameter is refused where the receiver's static argument breaks the constraint: a String does not extend Shows, nor does a type variable without a bound, and a size that nothing states to be above 0 breaks b > 0. So is one of a conditional type's own method, and a call by the name alone in a member that does not state the constraint; trait-parameters.tex, section "Where Clauses". *)
 component XXXWhereBoundDottedCallChecker
 export Executable
 
@@ -20,6 +20,17 @@ object Ob extends Tr[\String\] end
 object Cond[\T\](x: T) extends { Shows where { T extends Shows } }
   show(): String where { T extends Shows } = x.show()
 end
+object Below[\T\](x: T) extends Tr[\T\]
+  own(): String where { T extends Shows } = x.show()
+  callsOwn(): String = own()
+  callsInherited(): String = showOf(x)
+end
+object Bits[\nat b\](n: ZZ32)
+  low(): Bits[\b-1\] where { b > 0 } = Bits[\b-1\](n)
+  callsLow(): ZZ32 = low().n
+  callsLowOnSelf(): ZZ32 = self.low().n
+end
+low[\nat k\](x: Bits[\k\]): ZZ32 = x.low().n
 method[\U\](h: Holder[\U\]): String = h.showIt()
 read[\U\](h: Holder[\U\]): String = h.shown
 write[\U\](h: Holder[\U\]): () = h.shown := "s"

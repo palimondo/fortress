@@ -92,9 +92,8 @@ trait Decls { self: STypeChecker with Common =>
                       STraitTypeHeader(sparams, mods, name, where,
                                        throwsC, contract, extendsC, params, decls),
                       selfType, excludes, comprises, hasEllipses) => {
-      // A conditional extension's conditions hold while the members are checked.
-      val checkerWSparams: STypeChecker =
-        this.extend(sparams, params, staticenv.KindEnv.withExtendsConditions(where, extendsC))
+      // A conditional extension's conditions hold in the members whose where clauses state them.
+      val checkerWSparams: STypeChecker = this.extend(sparams, params, where)
       var method_checker = checkerWSparams
       var field_checker = checkerWSparams
       // Add field declarations (getters/setters?) to method_checker
@@ -107,19 +106,17 @@ trait Decls { self: STypeChecker with Common =>
         case Some(ti) =>
           // Extend method checker with methods and functions
           // that will now be in scope
-          val inheritedMethods = Members.of(name.asInstanceOf[Id], traits).get.inherited
-          val dottedMethods = toSet(ti.asInstanceOf[TraitIndex].dottedMethods.secondSet)
-          val methods = inheritedMethods ++ dottedMethods
-          method_checker = method_checker.extendWithListOfFunctions(methods)
+          val has = Members.of(name.asInstanceOf[Id], traits).get
+          method_checker = method_checker.extendWithListOfFunctions(has.inScope)
           // Extend method checker with self
           selfType match {
             case Some(ty) =>
               method_checker = method_checker.addSelf(ty)
               // Check declarations
               val newDecls = decls.map( (d:Decl) => d match {
-                                        case SFnDecl(_,_,_,_,_) =>
+                                        case f@SFnDecl(_,_,_,_,_) =>
                                           // methods see extra variables in scope
-                                          method_checker.checkDecl(d)
+                                          method_checker.inMember(has, toOption(f.getHeader.getWhereClause)).checkDecl(d)
                                         case SVarDecl(_,lhs,_) =>
                                           // fields see other fields
                                           val newD = field_checker.checkDecl(d)
@@ -139,9 +136,8 @@ trait Decls { self: STypeChecker with Common =>
                        STraitTypeHeader(sparams, mods, name, where,
                                         throwsC, contract, extendsC, params, decls),
                        selfType) => {
-      // A conditional extension's conditions hold while the members are checked.
-      val checkerWSparams: STypeChecker =
-        this.extend(sparams, params, staticenv.KindEnv.withExtendsConditions(where, extendsC))
+      // A conditional extension's conditions hold in the members whose where clauses state them.
+      val checkerWSparams: STypeChecker = this.extend(sparams, params, where)
       var method_checker = checkerWSparams
       var field_checker = checkerWSparams
       val newContract = contract match {
@@ -154,10 +150,8 @@ trait Decls { self: STypeChecker with Common =>
         case Some(oi) =>
           // Extend type checker with methods and functions
           // that will now be in scope as regular functions
-          val dottedMethods = toSet(oi.asInstanceOf[TraitIndex].dottedMethods.secondSet)
-          val inheritedMethods = Members.of(name.asInstanceOf[Id], traits).get.inherited
-          val methods = inheritedMethods ++ dottedMethods
-          method_checker = method_checker.extendWithListOfFunctions(methods)
+          val has = Members.of(name.asInstanceOf[Id], traits).get
+          method_checker = method_checker.extendWithListOfFunctions(has.inScope)
           // Extend method checker with fields, over the methods: a naked
           // reference to a field reads the field, not a getter of its name;
           // a field without a type has its initializer's
@@ -170,9 +164,9 @@ trait Decls { self: STypeChecker with Common =>
               method_checker = method_checker.addSelf(ty)
               // Check declarations, storing them in the same order
               val newDecls = decls.map( (d:Decl) => d match {
-                                        case SFnDecl(_,_,_,_,_) =>
+                                        case f@SFnDecl(_,_,_,_,_) =>
                                           // Methods get some extra vars in their declarations
-                                          method_checker.checkDecl(d)
+                                          method_checker.inMember(has, toOption(f.getHeader.getWhereClause)).checkDecl(d)
                                         case SVarDecl(_,lhs,_) =>
                                           // Fields get to see earlier fields, each with
                                           // the type that its check gives it

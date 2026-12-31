@@ -26,7 +26,9 @@ import com.sun.fortress.useful.Useful;
 import edu.rice.cs.plt.tuple.Option;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public abstract class SingleFcn extends Fcn implements HasAt {
 
@@ -96,6 +98,8 @@ public abstract class SingleFcn extends Fcn implements HasAt {
 
         @Override
         public boolean equiv(SingleFcn x, SingleFcn y) {
+            // a member that its instance does not have has no parameter types to compare
+            if (FunctionClosure.isUnmet(x) || FunctionClosure.isUnmet(y)) return x == y;
             List<FType> dx = x.getNormalizedDomainForTables();
             List<FType> dy = y.getNormalizedDomainForTables();
             if (dx.size() != dy.size()) return false;
@@ -164,8 +168,10 @@ public abstract class SingleFcn extends Fcn implements HasAt {
                                                           Option<WhereClause> wcl,
                                                           Environment ge) throws Error {
         ArrayList<FType> a = new ArrayList<FType>();
+        Set<String> own = new HashSet<String>();
         for (StaticParam tp : tpl) {
             String name = NodeUtil.getName(tp);
+            own.add(name);
             FType t;
             if (NodeUtil.isTypeParam(tp)) {
                 t = new SymbolicInstantiatedType(name, ge, tp);
@@ -183,20 +189,23 @@ public abstract class SingleFcn extends Fcn implements HasAt {
         }
 
         // Expect that where clauses will add names and constraints.
+        List<WhereExtends> constraints = new ArrayList<WhereExtends>();
         if (wcl.isSome()) {
+            for (WhereBinding wb : wcl.unwrap().getBindings()) own.add(NodeUtil.nameString(wb.getName()));
             for (WhereConstraint wc : wcl.unwrap().getConstraints()) {
-                if (wc instanceof WhereExtends) {
-                    WhereExtends we = (WhereExtends) wc;
-                    String we_name = we.getName().getText();
-                    // List<Type> we_supers = we.getSupers();
-                    if (ge.getLeafTypeNull(we_name) == null) { // leaf
-                        // The we_name is in the static parameters environment
-                        // thus it is a leaf reference.
-                        // Add name
-                        SymbolicInstantiatedType st = new SymbolicInstantiatedType(we_name, ge, we);
-                        ge.putType(we_name, st);
-                    }
-                }
+                // A constraint on a static parameter of the trait or object that declares
+                // the method is read at each instance (FunctionClosure.unmetCondition).
+                if (wc instanceof WhereExtends && own.contains(((WhereExtends) wc).getName().getText()))
+                    constraints.add((WhereExtends) wc);
+            }
+        }
+        for (WhereExtends we : constraints) {
+            String we_name = we.getName().getText();
+            if (ge.getLeafTypeNull(we_name) == null) { // leaf
+                // The we_name is in the static parameters environment
+                // thus it is a leaf reference.
+                // Add name
+                ge.putType(we_name, new SymbolicInstantiatedType(we_name, ge, we));
             }
         }
 
@@ -221,17 +230,9 @@ public abstract class SingleFcn extends Fcn implements HasAt {
             }
         }
 
-        // Expect that where clauses will add names and constraints.
-        if (wcl.isSome()) {
-            for (WhereConstraint wc : wcl.unwrap().getConstraints()) {
-                if (wc instanceof WhereExtends) {
-                    WhereExtends we = (WhereExtends) wc;
-                    String we_name = we.getName().getText();
-                    List<BaseType> we_supers = we.getSupers();
-                    SymbolicInstantiatedType st = (SymbolicInstantiatedType) ge.getLeafType(we_name); // leaf
-                    st.addExtends(eval_type.getFTypeListFromList(we_supers));
-                }
-            }
+        for (WhereExtends we : constraints) {
+            SymbolicInstantiatedType st = (SymbolicInstantiatedType) ge.getLeafType(we.getName().getText()); // leaf
+            st.addExtends(eval_type.getFTypeListFromList(we.getSupers()));
         }
 
         return a;

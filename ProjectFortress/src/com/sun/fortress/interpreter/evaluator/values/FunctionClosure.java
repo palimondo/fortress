@@ -29,6 +29,7 @@ import com.sun.fortress.nodes_util.NodeUtil;
 import com.sun.fortress.nodes_util.SizeConditions;
 import com.sun.fortress.useful.HasAt;
 import com.sun.fortress.useful.NI;
+import com.sun.fortress.useful.Pair;
 import com.sun.fortress.useful.Useful;
 import edu.rice.cs.plt.tuple.Option;
 
@@ -262,18 +263,33 @@ public class FunctionClosure extends NonPrimitive implements Scope {
     }
 
     /**
-     * The size condition of the declaration's where clause that is false at
-     * this instance, as it reads there; null where none is. A member whose
-     * condition fails is not formed: its declared types are not evaluated,
-     * and a call of it is refused.
+     * The condition of the declaration's where clause that is false at this
+     * instance, a size condition or a bound of a type, as it reads there; null
+     * where none is. A member whose condition fails is not formed: its
+     * declared types are not evaluated, and a call of it is refused.
      */
     protected String unmetCondition;
 
-    /** Refuses a call of a member whose size condition fails at this instance. */
+    /** f is a member whose condition fails at this instance, which does not have it. */
+    static boolean isUnmet(SingleFcn f) {
+        return f instanceof FunctionClosure && ((FunctionClosure) f).unmetCondition != null;
+    }
+
+    /** Refuses a call of a member whose condition fails at this instance. */
     protected void refuseUnmet() {
         if (unmetCondition != null)
             error(getDef(), errorMsg("Method ", NodeUtil.nameString(NodeUtil.getName(getDef())),
                                      " is not applicable: its where clause requires ", unmetCondition, "."));
+    }
+
+    private static String unmetAt(Option<WhereClause> where, Environment env) {
+        if (SizeConditions.hasConditions(where)) {
+            java.util.Map<String, java.math.BigInteger> vals = EvalType.sizesOf(env);
+            WhereConstraint c = SizeConditions.firstFalse(where, vals);
+            if (c != null) return SizeConditions.explain(c, vals);
+        }
+        Pair<FType, FType> bound = EvalType.firstUnmetBound(where, env);
+        return bound == null ? null : errorMsg("", bound.getA(), " to extend ", bound.getB());
     }
 
     public void finishInitializing() {
@@ -283,11 +299,9 @@ public class FunctionClosure extends NonPrimitive implements Scope {
         Option<Type> rt = NodeUtil.getReturnType(x);
         Environment env = getEvalEnv(); // should need this for types,
         // below.
-        if (x instanceof FnDecl && SizeConditions.hasConditions(((FnDecl) x).getHeader().getWhereClause())) {
-            java.util.Map<String, java.math.BigInteger> vals = EvalType.sizesOf(env);
-            WhereConstraint c = SizeConditions.firstFalse(((FnDecl) x).getHeader().getWhereClause(), vals);
-            if (c != null) {
-                unmetCondition = SizeConditions.explain(c, vals);
+        if (x instanceof FnDecl) {
+            unmetCondition = unmetAt(((FnDecl) x).getHeader().getWhereClause(), env);
+            if (unmetCondition != null) {
                 setParamsAndReturnType(java.util.Collections.<Parameter>emptyList(), BottomType.ONLY);
                 return;
             }

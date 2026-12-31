@@ -339,6 +339,27 @@ public class ComponentStoreJUTest extends TestCaseWrapper {
         assertFalse("a typecheck of another text, with an undefined name, exits 0", fortress("typecheck", src) == 0);
     }
 
+    /** The tree that the command writes, which stops before a compile does. */
+    private static String treeOut(String command, File src) throws Throwable {
+        File out = new File(src.getParentFile(), command + ".tfs");
+        Files.deleteIfExists(out.toPath());
+        Shell.useCompilerLibraries();
+        assertEquals("the exit code of " + command, 0, Shell.subMain(new String[] { command, "-out", out.getPath(), src.getPath() }));
+        return new String(Files.readAllBytes(out.toPath()), StandardCharsets.UTF_8);
+    }
+
+    public void testATreeThatACommandWritesIsItsOwnAfterACompileToo() throws Throwable {
+        forget("CacheWritten");
+        File src = write(folder("written"), "CacheWritten.fss", "component CacheWritten", "export Executable", "f(x: ZZ32): String = \"n\"",
+                         "f(x: String): String = x", "run(): () = println(f(\"s\"))", "end");
+        String checked = treeOut("typecheck", src), desugared = treeOut("desugar", src);
+        assertTrue("the overloadings of the calls in the desugared tree", desugared.contains("_newOverloadings"));
+        compiles("between", src);
+        assertEquals("the tree of a typecheck after a compile", checked, treeOut("typecheck", src));
+        compiles("after it", src);
+        assertEquals("the tree of a desugaring after a compile", desugared, treeOut("desugar", src));
+    }
+
     /** The exit code of the command with this switch off, where one is named. */
     private static int without(String property, String command, File src) throws Throwable {
         if (property == null) return fortress(command, src);

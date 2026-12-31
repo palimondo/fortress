@@ -1,5 +1,5 @@
 (* A dotted call of an object's generic method is refused where its argument breaks the method's own where clause: Ob does not extend A; trait-parameters.tex, section "Where Clauses". *)
-component XXXWhereBoundOwnParamMethodCallWalk
+component WhereBoundOwnParamMethodCallWalk
 export Executable
 
 trait A end

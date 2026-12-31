@@ -154,35 +154,57 @@ infinitely many instantiations of one trait.
 \begin{description}
 \item[Affected sections] \secref{where-clauses}; \secref{partial-total-orders};
 the overview of operators in \chapref{operators}.
-\item[Change] A paragraph and an example are added, with a box: where the
+\item[Change] Two paragraphs and an example are added, with a box. Where the
 \KWD{where} clause of an entry of an \KWD{extends} clause introduces no
 \KWD{where}-clause variable and all its constraints are trait constraints,
 the declared trait or object extends the entry's type exactly where the
-constraints hold, and the constraints hold while the entry itself and
-the declaration's members are checked, and not
+constraints hold, and the constraints hold while the entry itself is
+checked, and not
 while the rest of the declaration is, which holds at every instance: its
 static parameters, an object's value parameters, its own \KWD{where}
 clause, its \KWD{throws} clause
-and contract, its \KWD{excludes} and \KWD{comprises} clauses and the
-other entries of its \KWD{extends} clause;
+and contract, its \KWD{excludes} and \KWD{comprises} clauses, the
+other entries of its \KWD{extends} clause and its members;
 the example is
 \library's list, totally ordered exactly where its elements are.
+A member whose own \KWD{where} clause states a trait constraint or a size
+condition on a static parameter of its trait or object is checked with it
+holding, and does not exist at an instance where it is false: a call of it
+there is a static error, and it neither implements nor overrides a method
+there.
 Callouts at the lexicographic order of \secref{partial-total-orders} and at
 the comparison of lists in the overview of operators say that a list is
 ordered only where its element type is totally ordered.
 \item[Rationale] This change does not follow from route~A; the revival
 decided on 16~October 2026 to build the forms of \KWD{where} clause the team
 wrote down, among them that a trait that extends another under a
-\KWD{where} condition is that type only where the condition holds and that
-its members are checked under the condition, as Haskell checks an
-instance's context, Rust a conditional implementation and Swift a
-conditional conformance.
+\KWD{where} condition is that type only where the condition holds.
 An amendment of 10~December 2026 checks an object's value parameters
 without the condition, and follows the revival's decision of 8~December 2026
 that they are checked with the declaration's header: the object's
 constructor is a function whose type holds at every instance
 (\secref{object-decls}), and a field cannot be absent where the condition
 fails; until then the text checked them with the condition holding.
+An amendment of 31~December 2026 does the same for the members, and follows
+a decision of the curator of the revival: the author of a member states the
+condition at the member.
+Until then the text checked every member with the condition holding, as
+Haskell checks an instance's context, and every member was there at each
+instance, so that the comparison of two lists of functions was a legal call
+whose body compared two functions.
+A member's own clause is the form of the team's internal notes, whose
+subsection ``\KWD{where} Clauses on Methods''
+(\nolinkurl{Specification-1.0-frozen/appendices/internal-document.tex},
+lines 418--480) gives a linear sequence a coercion from binary words
+\KWD{where} its elements are binary words, and an integer value a square
+root \KWD{where} it is not negative; the revival's size conditions
+(\secref{revival-size-conditions}) read a member's clause so already.
+The alternatives not taken read the entry's condition for the member: each
+member exists only where the condition holds, which takes from \library's
+list the element-wise \EXP{=} that it keeps outside the condition; or each
+member that redeclares only what the entry brings does, for which the
+team's texts have no source, and by which a method that is added to the
+entry's type takes away the declared type's own.
 The grammar gives each entry of an \KWD{extends} clause its own optional
 \KWD{where} clause, and the text orders lists ``whose elements support these
 same comparison operators''
@@ -208,11 +230,17 @@ extension holding at every instance, under which the clause has no effect
 and the list's order needs another construct.
 The full reasoning is in
 \nolinkurl{explorations/compile-ladder/rung-checker-conditional-extension/REPORT.md}
-in the revival's repository, and for the two callouts in
+in the revival's repository, for the members in
+\nolinkurl{explorations/perf-probes/members/decision-record.md}, and for the
+two callouts in
 \nolinkurl{explorations/compile-ladder/rung-slices-list-equality/REPORT.md}.
 \item[Effect] A value of an instance whose static arguments satisfy the
 constraints is of the entry's type, and one whose static arguments do not is
 refused where that type is expected.
+A member that uses the entry's condition without stating it is refused, and
+one that needs no condition can be called at every instance.
+A field takes no \KWD{where} clause, so that one whose initial value needs
+the condition is written as a getter.
 \library's \TYP{LexicographicOrder} bounds its element type by
 \TYP{StandardTotalOrder}, and its list extends it under the constraint
 that its element type does, so a list is ordered exactly where its elements
@@ -6443,11 +6471,13 @@ type and a coercion at which a size condition is false, or not computed
 where its sizes are numerals, are static errors, a coercion not applying;
 that at a call or a coercion a condition that names a static parameter of
 the code around it holds only where a \KWD{where} clause around it states
-it alike; that at a use of a type such a condition is decided where the
-instance is made, which is not made where the condition is false; and that a
+it alike; and that at a use of a type such a condition is decided where the
+instance is made, which is not made where the condition is false.
+That a
 member whose own size condition is false at an instance does not exist
 there, so that \EXP{W\llbracket{}0\rrbracket} is made though its method
-\VAR{low} declares the type \EXP{W\llbracket{}b-1\rrbracket}.
+\VAR{low} declares the type \EXP{W\llbracket{}b-1\rrbracket}, stands with
+the same rule for trait constraints (\secref{revival-conditional}).
 It also says that the exponent of a power in a size is any size in
 parentheses, beside a numeral or a name.
 The rule \emph{IntExpr} of the simplified grammar of

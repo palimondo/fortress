@@ -1,0 +1,41 @@
+(* A member whose where clause fails at an instance is not there, so the method that it overrides elsewhere is the one that a call runs: by the object's own type, by the trait that declares it, and inside a generic function (trait-parameters.tex, section "Where Clauses"). *)
+component XXXWhereBoundOverrideCompiled
+export Executable
+
+trait Shows
+  show(): String
+end
+object Word extends Shows
+  show(): String = "word"
+end
+object Plain end
+
+trait Sized[\T\]
+  getter mark(): String = "sized"
+  size(): String = "sized"
+  shown(self): String = "sized"
+end
+object Bag[\T\](x: T) extends Sized[\T\]
+  getter mark(): String where { T extends Shows } = "bag"
+  size(): String where { T extends Shows } = "bag"
+  shown(self): String where { T extends Shows } = "bag"
+end
+by[\T\](s: Sized[\T\]): String = s.mark || " " || s.size() || " " || shown(s)
+object Bits[\nat b\]() extends Sized[\String\]
+  size(): String where { b > 0 } = "bits"
+end
+
+run(): () = do
+  b = Bag[\Word\](Word)
+  p = Bag[\Plain\](Plain)
+  assert(b.mark || " " || b.size() || " " || shown(b), "bag bag bag", "the object's members, where their clause holds")
+  assert(by(b), "bag bag bag", "and by the trait, inside a generic function")
+  assert(Bits[\1\]().size(), "bits", "the object's method, where its size condition holds")
+  println("REACHED")
+  assert(p.mark || " " || p.size() || " " || shown(p), "sized sized sized", "the inherited members, where the clause fails")
+  assert(by(p), "sized sized sized", "and by the trait, inside a generic function")
+  assert(Bits[\0\]().size(), "sized", "the inherited method, where a size condition fails")
+  println("PASS")
+end
+
+end

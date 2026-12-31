@@ -1,0 +1,1 @@
+load_exception_matches=(?s).*Method m is not applicable: its where clause requires Ob to extend A.*

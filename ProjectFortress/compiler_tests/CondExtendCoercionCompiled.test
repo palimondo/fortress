@@ -1,0 +1,4 @@
+tests=CondExtendCoercionCompiled
+link
+run
+run_out_contains=PASS

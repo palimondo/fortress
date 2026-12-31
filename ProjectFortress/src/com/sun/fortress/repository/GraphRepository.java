@@ -106,6 +106,9 @@ public class GraphRepository extends StubRepository implements FortressRepositor
     /* The phases that this repository runs, where they are not the command's: a check for facts makes no code. */
     private PhaseOrder[] phases = null;
 
+    /* Whether the command writes out the tree that it makes. */
+    private boolean writesTree = false;
+
     /* What each component that is made here publishes, and what its code asks of other components. */
     private final Map<String, ComponentFacts> published = new HashMap<String, ComponentFacts>();
     private final Map<String, SortedSet<String>> asked = new HashMap<String, SortedSet<String>>();
@@ -124,6 +127,11 @@ public class GraphRepository extends StubRepository implements FortressRepositor
 
     private GraphRepository(Path p, String cacheDir) throws IOException {
         this(p, new CacheBasedRepository(cacheDir));
+    }
+
+    /** The command writes its component's tree out: it makes that tree itself, where it stops before the last phase, and takes no finished one. */
+    public void writesTree() {
+        writesTree = true;
     }
 
     public boolean isForeign(APIName name) {
@@ -518,7 +526,7 @@ public class GraphRepository extends StubRepository implements FortressRepositor
             boolean made = makesCode() ? code != null && ComponentCode.has(code)
                          : order() != PhaseOrder.factsPhaseOrder || cache.getFacts(name) != null;
             ComponentIndex component = made ? cache.getComponent(name) : null;
-            if (component == null && !finishes()) component = cache.getComponent(nameOfFinished(node));
+            if (component == null && !finishes() && !writesTree) component = cache.getComponent(nameOfFinished(node));
             if (component != null) {
                 ((ComponentGraphNode) node).setComponent(component);
                 if (makesCode()) {
@@ -577,7 +585,7 @@ public class GraphRepository extends StubRepository implements FortressRepositor
         return treeFingerprint(node).name(node.getName());
     }
 
-    /* A finished tree serves also a command that stops before. */
+    /* A finished tree serves also a command that stops before, unless it writes its tree out. */
     private TaggedApiName nameOfFinished(GraphNode node) throws IOException {
         return finishedFingerprint(node).name(node.getName());
     }
