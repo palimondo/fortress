@@ -99,3 +99,14 @@
 {"id": "f79e1349-11a9", "file": "12-14-ten-process-rule.yaml", "how": "read", "part": "part"}
 {"id": "f79e1349-11a9", "file": "09-29-decisions-audit.yaml", "how": "read", "part": "part"}
 {"id": "f79e1349-11a9", "file": "12-22-workers-results-filed-by-coordinator.yaml", "how": "read", "part": "part"}
+{"id": "182f9f08-5731", "file": "explorations/perf-probes/members/REPORT.md", "version": "3b741658b7c4", "at": "origin/probe/members", "how": "read", "part": "part"}
+{"id": "182f9f08-5731", "file": "explorations/coordinator/review-queue.md", "version": "416a48a5e33f", "how": "read", "part": "1-40, filtered", "entries_cut": ["Q-676", "Q-710", "Q-711", "Q-716", "Q-717", "Q-718", "Q-722", "Q-724", "Q-726", "Q-727"]}
+{"id": "182f9f08-5731", "file": "explorations/coordinator/review-queue.md", "version": "416a48a5e33f", "how": "searched", "part": "1-1 3-3 5-5 7-15 17-29 31-32 34-35 37-38 40-40 145-145 186-186 193-193 295-295 302-302 311-311 478-478 561-561, filtered", "words": "^- \\*\\*7[12][0-9]\\|^7[12][0-9]\\.\\|^### 7"}
+{"id": "182f9f08-5731", "file": "explorations/coordinator/POSITIONS.md", "version": "c1db270b1267", "how": "read", "part": "P-151", "entries": ["P-151"]}
+{"id": "182f9f08-5731", "file": "explorations/fortress-gap-ledger.md", "version": "29d497dd1c17", "how": "read", "part": "R-773", "entries": ["R-773"]}
+{"id": "f7770000-9a13", "file": "explorations/coordinator/review-queue.md", "version": "416a48a5e33f", "how": "searched", "part": "1-1 18-18 32-32 69-69 100-101 103-105 107-109 111-126 128-131 133-133 135-135 137-143 145-154 156-156 158-160 186-191, filtered", "words": "727\\|728", "entries": ["Q-339", "Q-717", "Q-727"], "entries_cut": ["Q-212", "Q-215", "Q-219", "Q-224", "Q-236", "Q-403", "Q-524", "Q-552", "Q-621", "Q-625", "Q-627", "Q-654", "Q-655", "Q-686", "Q-687", "Q-688", "Q-695", "Q-696", "Q-697", "Q-701", "Q-703", "Q-705", "Q-716", "Q-724", "Q-726"]}
+{"id": "f7770000-9a13", "file": "explorations/coordinator/review-queue-history.md", "version": "2e2109ca1e51", "how": "searched", "part": "298-298 686-686, filtered", "words": "727\\|728"}
+{"id": "f7770000-9a13", "file": "explorations/coordinator/review-queue.md", "version": "416a48a5e33f", "how": "read", "part": "100-160, filtered"}
+{"id": "f7770000-9a13", "file": "explorations/coordinator/review-queue.md", "version": "416a48a5e33f", "how": "searched", "part": "1-1 18-18 32-32 69-69 100-101 103-105 107-109 111-126 128-131 133-133 135-135 137-143 145-154 156-156 158-160 186-191, filtered", "words": "Before the repair of R-1713"}
+{"id": "f7770000-9a13", "file": "explorations/coordinator/review-queue-history.md", "version": "2e2109ca1e51", "how": "searched", "part": "298-298 686-686, filtered", "words": "Before the repair of R-1713"}
+{"id": "f7770000-9a13", "file": "explorations/coordinator/review-queue.md", "version": "416a48a5e33f", "how": "read", "part": "186-192, filtered"}
