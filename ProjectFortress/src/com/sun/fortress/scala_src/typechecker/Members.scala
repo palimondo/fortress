@@ -178,7 +178,7 @@ class Members private (val tt: TraitType, private val index: TraitIndex, analyze
      * override and p's lie below o's. A declaration whose parameter types cannot be read
      * replaces nothing, and nothing replaces it. */
     private def replaces(o: Declaration, p: Declaration): Option[Boolean] =
-      if (!sameKind(o._1, p._1) || !takesAsMany(o._1, p._1)) None
+      if (!sameKind(o._1, p._1) || !takesAsMany(o, p)) None
       else (parameters(o), parameters(p)) match {
         case (Some(od), Some(pd)) =>
           if (schemas.equivalentED(pd, od)) Some(true)
@@ -242,18 +242,26 @@ class Members private (val tt: TraitType, private val index: TraitIndex, analyze
     names.toList.flatMap(reading(entries(self.key).flatMap(_._2).toSet).named(_).provided).collect { case d@(m: Method, _, owner) if !isOwn(d) =>
       STypesUtil.instantiateMethodApart(m, owner.getArgs) }
 
+  /* What a declaration takes, or None where a parameter has no type. An own static parameter, or
+   * variable of its where clause, whose name is one of tt's is renamed apart (Signature.apart),
+   * so that an argument that the replacer puts in place is not captured. */
+  private val signatures = new HashMap[Functional, Option[Signature]]()
+  private def signature(d: Declaration): Option[Signature] = signatures.getOrElseUpdate(d._1,
+    Signature.of(d._1, STypesUtil.whereClauseRead(d._1)).map(_.apart(analyzer.env.contains(_))))
+
   private val parameterTypes = new HashMap[Functional, Option[Type]]()
   /**
    * The parameter types of a declaration without self, as tt has them: a type schema over the
-   * declaration's own static parameters, or None where a parameter has no type. An own static
-   * parameter whose name is one of tt's is renamed apart first (Signature.apart), so that an
-   * argument that the replacer puts in place is not captured.
+   * declaration's own static parameters and its where clause's variables, or None where a
+   * parameter has no type. Two functional methods are to be compared by them only where one
+   * takes as many values as the other (takesAsMany).
    */
-  def parameters(d: Declaration): Option[Type] = parameterTypes.getOrElseUpdate(d._1, {
-    val (f, replacer, _) = d
-    Signature.of(f, STypesUtil.whereClauseRead(f)).map(_.apart(analyzer.env.contains(_))).map(s =>
-      replacer.replaceIn(STypesUtil.insertStaticParams(s.domainWithoutSelf, s.own)))
-  })
+  def parameters(d: Declaration): Option[Type] = parameterTypes.getOrElseUpdate(d._1,
+    signature(d).map(s => d._2.replaceIn(STypesUtil.insertStaticParams(s.domainWithoutSelf, s.ownAndVariables))))
+
+  /** Whether o, of two methods of one kind, takes each number of values that p takes (Signature.takesAsMany). */
+  def takesAsMany(o: Declaration, p: Declaration): Boolean =
+    signature(o).exists(s => signature(p).exists(s.takesAsMany(_)))
 }
 
 object Members {
@@ -308,18 +316,6 @@ object Members {
   /** Whether two methods are both functional, with self in one place, or both dotted. */
   def sameKind(f: Functional, g: Functional): Boolean =
     f.isInstanceOf[FunctionalMethod] == g.isInstanceOf[FunctionalMethod] && selfAt(f) == selfAt(g)
-
-  /* Of two methods of one kind, o takes each number of arguments that p takes. A dotted call
-   * passes its arguments as one tuple, which one parameter of o may hold. A functional method's
-   * parameter type holds self in its place (overloading.tex, "Applicability to Named Functional
-   * Calls"), so the types without self compare only where the parameters are as many: x: Any
-   * beside self holds no tuple of a: ZZ32, b: ZZ32. A varargs parameter stands for any number. */
-  private def takesAsMany(o: Functional, p: Functional): Boolean = {
-    def varargs(f: Functional) = !f.parameters.isEmpty && NU.isVarargsParam(f.parameters.get(f.parameters.size - 1))
-    if (!o.isInstanceOf[FunctionalMethod]) true
-    else if (varargs(o)) p.parameters.size - (if (varargs(p)) 1 else 0) >= o.parameters.size - 1
-    else !varargs(p) && o.parameters.size == p.parameters.size
-  }
 
   /* o, of one parameter, is a setter and p, of none, the getter of its name, which a setter does
    * not override (traits.tex, "Method Declarations"). The desugarer makes both declared methods,

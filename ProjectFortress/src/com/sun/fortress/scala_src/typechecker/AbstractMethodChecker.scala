@@ -105,7 +105,8 @@ class AbstractMethodChecker(component: ComponentIndex,
       if (isAbstractMethod(meth, tt) && !checked(meth)) {
         val thisDomain = members.parameters(d).get
 	val relevantConcreteMethods = concreteMethods.filter(x => x match { case (name2, (meth2, _, _)) =>
-            (name2 == name) && (meth.asInstanceOf[HasSelfType].selfPosition == meth2.asInstanceOf[HasSelfType].selfPosition)})
+            (name2 == name) && (meth.asInstanceOf[HasSelfType].selfPosition == meth2.asInstanceOf[HasSelfType].selfPosition)}).
+          filter(x => members.takesAsMany(x._2, d))
         val concreteMethodsAndDomains = relevantConcreteMethods.map(x => (x._2._1, members.parameters(x._2).get))
         val moreSpecificConcreteMethodsAndDomains = concreteMethodsAndDomains.filter(x => x match { case (meth2, dom2) => tsa.subtypeED(dom2, thisDomain)})
         val domainList = moreSpecificConcreteMethodsAndDomains.map(x => x match { case (concMeth, domain) => domain }).toList

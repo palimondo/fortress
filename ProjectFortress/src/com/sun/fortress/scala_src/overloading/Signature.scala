@@ -159,16 +159,20 @@ final class Signature private (val staticParams: List[StaticParam],
   }
 
   /**
-   * The domain with a functional method's self in its place at one type for every declaration:
-   * by it two of them are compared apart from the types that declare them. Its self is one of
-   * the values that it takes (basic/overloading.tex, "Applicability to Named Functional Calls").
+   * Of two methods, both dotted or both functional, whether this one takes each number of values
+   * that the other takes. A dotted call passes its arguments as one tuple, which one parameter
+   * may hold. A functional method's parameter type holds self in its place (basic/overloading.tex,
+   * "Applicability to Named Functional Calls"), so beside self a pair is not two values: x: Any
+   * holds no tuple of a: ZZ32, b: ZZ32. A varargs parameter stands for any number.
    */
-  def domainAtAnySelf: Type = self match {
-    case Some((_, i)) if i >= 0 => Signature.domainOf(plain.updated(i, Types.ANY), varargs, keywords)
-    case _ => domain
+  def takesAsMany(o: Signature): Boolean = self match {
+    case Some((_, i)) if i >= 0 =>
+      if (varargs.isDefined) o.plain.size >= plain.size
+      else o.varargs.isEmpty && o.plain.size == plain.size
+    case _ => true
   }
 
-  /** The domain without a functional method's self. */
+  /** The domain without a functional method's self. By it two of them compare where they take as many values. */
   def domainWithoutSelf: Type = self match {
     case Some((_, i)) if i >= 0 => Signature.domainOf(plain.take(i) ++ plain.drop(i + 1), varargs, keywords)
     case _ => domain
