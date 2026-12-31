@@ -1,38 +1,55 @@
 episode: Haiku served as the coordinator for three days, unnoticed
 when: 2026-10-16 to 2026-10-19, and Opus 4.8 on 2026-12-13
 matter: >-
-  The curator picks the model of the coordinating session, Opus or Fable. On 16 October at 20:09 UTC the session changed to Haiku,
-  the smallest model. It gave 683 replies on it, until the curator, who had not meant the change, saw the name in the app on 19
-  October.
+  The curator picks the model of the coordinating session, Opus or Fable. On 16
+  October at 20:09 UTC the session changed to Haiku, the smallest model. It
+  gave 683 replies on it, until the curator, who had not meant the change, saw
+  the name in the app on 19 October.
 wrong: >-
-  The code of climb batches 17 and 18 was sound: each launch of a worker names its model, so Opus wrote and checked it. The
-  coordinator's own work was not: a question on the integer power with false facts, requests for a go already given, two shortened
-  probe reports filed as the workers' text, no review after batch 18, the record no longer pushed to `main`.
+  The code of climb batches 17 and 18 was sound: each launch of a worker names
+  its model, so Opus wrote and checked it. The coordinator's own work was not:
+  a question on the integer power with false facts, requests for a go already
+  given, two shortened probe reports filed as the workers' text, no review
+  after batch 18, the record no longer pushed to `main`.
 why: >-
-  The phone app sent the command `/model` for Haiku along with a message of the curator's (a slip or a fault of the app, not
-  settled). The platform told the session, which told nobody. Its boot note kept the line "runs on Opus 5.5", and nothing compared
-  that line with the model that served, neither at two boots nor after a turn.
+  The phone app sent the command `/model` for Haiku along with a message of the
+  curator's (a slip or a fault of the app, not settled). The platform told the
+  session, which told nobody. Its boot note kept the line "runs on Opus 5.5",
+  and nothing compared that line with the model that served, neither at two
+  boots nor after a turn.
 done: >-
-  Three Opus reviewers judged 86 acts, then Fable the doubtful ones, also where the curator had agreed. The record was corrected the
-  same night; no code was redone. The hook `.claude/hooks/model-check.sh` reads the last reply's model after each turn and raises an
-  alarm if it is neither Opus nor Fable; the boot looks too. A hook that also blocks the tool calls was offered and not chosen, so
-  the session itself has to obey.
+  Three Opus reviewers judged 86 acts, then Fable the doubtful ones, also where
+  the curator had agreed. The record was corrected the same night; no code was
+  redone. The hook `.claude/hooks/model-check.sh` reads the last reply's model
+  after each turn and raises an alarm if it is neither Opus nor Fable; the boot
+  looks too. A hook that also blocks the tool calls was offered and not chosen,
+  so the session itself has to obey.
 worked: >-
-  Half. To 31 December no smaller model has answered as the coordinator again. Twice the alarm met a small test session on Sonnet,
-  started without `FORTRESS_HEADLESS=1`, and Sonnet obeyed: it sent the alarm to the curator's phone and stopped (backup, sessions
-  9eb6d216 and e42dd49f). On 13 December a safety filter flagged a message, and the platform itself moved the session from Fable 5
-  to Opus 4.8. The check let that pass, the coordinator saw the notice and said nothing, and the curator noticed after 82 minutes.
-  Reviews found false claims in the record and in two questions to the curator.
+  Half. To 31 December no smaller model has answered as the coordinator again.
+  Twice the alarm met a small test session on Sonnet, started without
+  `FORTRESS_HEADLESS=1`, and Sonnet obeyed: it sent the alarm to the curator's
+  phone and stopped (backup, sessions 9eb6d216 and e42dd49f). On 13 December a
+  safety filter flagged a message, and the platform itself moved the session
+  from Fable 5 to Opus 4.8. The check let that pass, the coordinator saw the
+  notice and said nothing, and the curator noticed after 82 minutes. Reviews
+  found false claims in the record and in two questions to the curator.
 open: >-
-  Should the check also alarm when the model is not the one that the curator set? Item 696 of the review queue, not yet put.
+  Should the check also alarm when the model is not the one that the curator
+  set? Item 696 of the review queue, not yet put.
 from:
   matter: 83521cda-ad18.1 92cc2e40-28db.3 ab0187ab-6e71.1
   wrong: 83521cda-ad18.3 e85122dc-0bf3.6 1072d688-2228.3,4,5,6 991193b6-0e6d.4
   why: e85122dc-0bf3.1,2,3 83521cda-ad18.4 b165c2b1-fcbd.4
-  done: 53952482-c78d.1,3 02020f03-2a1b.1 ae4bec26-e6d8.4,5 cafb1de5-9197.1 f66e1451-a551.2
-  worked: 108a061d-1ff8.1 2a70d5d5-7288.1 9ff12ffe-37d2.1,2 3f7b6890-c8d9.1,2,3 84155a20-1bee.9 9f8a79b1-18aa.2,5
+  done: >-
+    53952482-c78d.1,3 02020f03-2a1b.1 ae4bec26-e6d8.4,5 cafb1de5-9197.1
+    f66e1451-a551.2
+  worked: >-
+    108a061d-1ff8.1 2a70d5d5-7288.1 9ff12ffe-37d2.1,2 3f7b6890-c8d9.1,2,3
+    84155a20-1bee.9 9f8a79b1-18aa.2,5
   open: 3f7b6890-c8d9.4
 commits: 1569092661 the check, db2b751b12 at the boot
-docs: coordinator/postmortem-2026-10-19-haiku/REPORT.md, coordinator/process-engineering/opus48-review-2026-12-13.md
+docs: >-
+  coordinator/postmortem-2026-10-19-haiku/REPORT.md,
+  coordinator/process-engineering/opus48-review-2026-12-13.md
 phases: 52
 kind: a change of model unnoticed, a check that looks for too little

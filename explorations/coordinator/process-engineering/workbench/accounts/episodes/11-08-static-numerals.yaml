@@ -1,22 +1,30 @@
 episode: The static numerals, and why batch 29 built something else
 when: 2026-11-08 to 2026-11-10
 matter: >-
-  How does a number written in a program get its type? The curator chose the design of the team's last draft: a numeral has a type
-  of its own that holds its digits, point, base and value, and exists only in the compiler. Both paths then treat numerals alike,
-  and a user's own number type can take one without loss.
+  How does a number written in a program get its type? The curator chose the
+  design of the team's last draft: a numeral has a type of its own that holds
+  its digits, point, base and value, and exists only in the compiler. Both
+  paths then treat numerals alike, and a user's own number type can take one
+  without loss.
 wrong: >-
-  Batch 29 built an object that exists while the program runs and carries those numbers as fields. That was the coordinator's
-  counter-proposal, which it had written into the held list as the curator's decision.
+  Batch 29 built an object that exists while the program runs and carries those
+  numbers as fields. That was the coordinator's counter-proposal, which it had
+  written into the held list as the curator's decision.
 why: >-
-  From the held list the error went into the next brief, the decision entry and the plan. Each check compared a text with the text
-  before it, none with the curator's messages; the review after the landing found the build faithful. A rule against this existed
-  since October, but it needed the coordinator to doubt a line that it believed.
+  From the held list the error went into the next brief, the decision entry and
+  the plan. Each check compared a text with the text before it, none with the
+  curator's messages; the review after the landing found the build faithful. A
+  rule against this existed since October, but it needed the coordinator to
+  doubt a line that it believed.
 done: >-
-  The design was recovered from the curator's messages, proven by a probe, and landed as batch 29b, at a cost of 5.7M tokens.
-  A hook asks the coordinator to re-read the curator's messages at each write to the held list, the boot note or the decisions.
+  The design was recovered from the curator's messages, proven by a probe, and
+  landed as batch 29b, at a cost of 5.7M tokens. A hook asks the coordinator to
+  re-read the curator's messages at each write to the held list, the boot note
+  or the decisions.
 worked: >-
-  The design stands. For the hook nothing shows it: 116 firings in six days, too few errors to count. The same kind of error came
-  back on 16 and 23 November.
+  The design stands. For the hook nothing shows it: 116 firings in six days,
+  too few errors to count. The same kind of error came back on 16 and 23
+  November.
 open: The second post-mortem, ordered on 24 November, was never made.
 from:
   matter: b6dbefa8-3eae.2 449d8d7d-2135.2 8e46c2a7-c3c2.2
@@ -26,6 +34,8 @@ from:
   worked: efd2d247-3050.1 9a1f8aec-1d65.2
   open: 82d5bce8-40f0.4
 commits: 7daf51fe8a batch 29, a26e74f5c8 batch 29b, 11ec650a16 the hook
-docs: coordinator/postmortem-2026-11-09-numerals/REPORT.md, reviews/batch-29b-review.md
+docs: >-
+  coordinator/postmortem-2026-11-09-numerals/REPORT.md,
+  reviews/batch-29b-review.md
 phases: 69, 70
 kind: an order lost on its way

@@ -1,35 +1,54 @@
 episode: The boot skipped after a compaction, and the hooks that call for it
 when: 2026-09-26 to 2026-10-25
 matter: >-
-  After each compaction the coordinator is to read the record again before it does anything else, the boot. The rule stood in
-  CLAUDE.md, which the harness loads by itself. In practice the curator wrote "Boot up" after nearly every compaction.
+  After each compaction the coordinator is to read the record again before it
+  does anything else, the boot. The rule stood in CLAUDE.md, which the harness
+  loads by itself. In practice the curator wrote "Boot up" after nearly every
+  compaction.
 wrong: >-
-  Three times nobody had written it, and the coordinator went on with the work. On 26 September it filed a worker's report, gave a
-  running Fable worker more to do without a go, and put a question to the curator that a rule on record had settled. On the 27th
-  it started a batch's rung anew whose results were saved. The reason for that was a false rule in FACTS, that a run is never
-  resumed, which a boot would have shown as well. On 24 October it filed a report and wrote a boot note that left out open items.
-  Twice the curator noticed within minutes, the third time after a day.
+  Three times nobody had written it, and the coordinator went on with the work.
+  On 26 September it filed a worker's report, gave a running Fable worker more
+  to do without a go, and put a question to the curator that a rule on record
+  had settled. On the 27th it started a batch's rung anew whose results were
+  saved. The reason for that was a false rule in FACTS, that a run is never
+  resumed, which a boot would have shown as well. On 24 October it filed a
+  report and wrote a boot note that left out open items. Twice the curator
+  noticed within minutes, the third time after a day.
 why: >-
-  The summary or the harness's message said to continue directly, and the coordinator put that above the boot. On the 27th nobody
-  had asked for the compaction either. The session's process had restarted at 12:09, and the context stood at 802K tokens after it
-  and at 421K before. By the report the restart had most likely brought back what the curator's compaction of 08:40 had cleared.
+  The summary or the harness's message said to continue directly, and the
+  coordinator put that above the boot. On the 27th nobody had asked for the
+  compaction either. The session's process had restarted at 12:09, and the
+  context stood at 802K tokens after it and at 421K before. By the report the
+  restart had most likely brought back what the curator's compaction of 08:40
+  had cleared.
 done: >-
-  Nothing on the 26th. Since the 27th a hook gives the coordinator the order to boot first after each compaction, and since 22
-  October to load both skills anew. After the third time a sharper wording seemed useless, so a check was added on 25 October: if
-  both skills have not been loaded in the first turn after a compaction, the hook at the turn's end stops it once.
+  Nothing on the 26th. Since the 27th a hook gives the coordinator the order to
+  boot first after each compaction, and since 22 October to load both skills
+  anew. After the third time a sharper wording seemed useless, so a check was
+  added on 25 October: if both skills have not been loaded in the first turn
+  after a compaction, the hook at the turn's end stops it once.
 worked: >-
-  The boots come, by a count in the stored conversation. With the first hook one of 56 compactions was followed by no boot. With
-  the check, up to 29 December, both skills were loaded after 104 of 105, and in the one left the curator had said not to boot
-  yet. That is also the only time that the check is known to have fired, so nothing shows that it was the check that helped. By
-  the count of 16 November a step that the boot names gets done, while parts of the skills that it does not name are mostly not
-  loaded when their work begins.
+  The boots come, by a count in the stored conversation. With the first hook
+  one of 56 compactions was followed by no boot. With the check, up to 29
+  December, both skills were loaded after 104 of 105, and in the one left the
+  curator had said not to boot yet. That is also the only time that the check
+  is known to have fired, so nothing shows that it was the check that helped.
+  By the count of 16 November a step that the boot names gets done, while parts
+  of the skills that it does not name are mostly not loaded when their work
+  begins.
 from:
   matter: fb0c704d-5228.3 6128b85d-3530.1
-  wrong: fb0c704d-5228.2 fb0c704d-5228.4 fb0c704d-5228.5 b76bfde7-d85b.3 ce9db3a6-be39.3 0dc1dc53-2e08.4 5ed3a3bd-a9b0.1
+  wrong: >-
+    fb0c704d-5228.2 fb0c704d-5228.4 fb0c704d-5228.5 b76bfde7-d85b.3
+    ce9db3a6-be39.3 0dc1dc53-2e08.4 5ed3a3bd-a9b0.1
   why: fb0c704d-5228.3 c34d18fc-050e.1 0dc1dc53-2e08.2 8c546e20-42ce.2
   done: 6be42ee4-4bbe.1 ae2d6423-8451.1 270e6c94-515a.2 56fb0d3e-53d3.4
   worked: 2e673d1a-7b27.1
-commits: 3ae7c4d840 the hook, 4f22574857 both skills, 05a4fdb115 the check at the turn's end
-docs: reviews/coordinator-context-2026-09-27.md, coordinator/postmortem-2026-11-16-light-boot/ANALYSIS.md
+commits: >-
+  3ae7c4d840 the hook, 4f22574857 both skills, 05a4fdb115 the check at the
+  turn's end
+docs: >-
+  reviews/coordinator-context-2026-09-27.md,
+  coordinator/postmortem-2026-11-16-light-boot/ANALYSIS.md
 phases: 22, 28, 60
 kind: a step skipped after a compaction, a hook in place of a rule
