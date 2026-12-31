@@ -1,0 +1,19 @@
+component UnionCommon
+export Executable
+trait Named
+  name(): String
+end
+object P extends Named
+  name(): String = "p"
+  only(): String = "p's"
+end
+object Q extends Named
+  name(): String = "q"
+  only(): String = "q's"
+end
+pick(b: Boolean): String = (if b then P else Q end).name()
+run(): () = do
+  println(pick(true))
+  println(pick(false))
+end
+end

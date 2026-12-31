@@ -1,0 +1,10 @@
+component R1312
+export Executable
+value trait T
+  getter f(): ZZ32
+end
+mk(n: ZZ32): T = object extends T
+    getter f(): ZZ32 = n
+  end
+run(): () = println(mk(3).f)
+end

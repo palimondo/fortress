@@ -1,0 +1,250 @@
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/ClassPlan.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/ClassPlan.java
+index 2511a1ada7..08337a9cca 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/ClassPlan.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/ClassPlan.java
+@@ -418,6 +418,23 @@ public final class ClassPlan {
+         for (scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType> h :
+                  CodeGen.hiddenByPlace(STypesUtil.overriddenNotProvided(type, inside)))
+             if (!overriddenBy.containsKey(h._1())) overriddenBy.put(h._1(), h._4());
++        // TRIAL: what the plan says is provided beside what the checker's table says
++        String into = System.getenv("TRIAL_PLAN");
++        if (into != null) {
++            StringBuilder b = new StringBuilder();
++            int n = 0;
++            for (Member m : members) {
++                n++;
++                boolean plan = provided(m), table = STypesUtil.providesDeclaration(type.getName(), m.functional, inside);
++                if (!STypesUtil.providesDeclaration(type.getName(), providedFor(m, at(m)).functional, inside))
++                    b.append("WRONG ").append(type).append(' ').append(m.functional.name()).append(" of ").append(m.owner).append(" runs that of ").append(providedFor(m, at(m)).owner).append('\n');
++                if (plan != table) b.append("DIFFER ").append(type).append(' ').append(m.functional.name()).append(" of ").append(m.owner).append(" plan ").append(plan).append(" table ").append(table)
++                    .append(" for ").append(plan ? "" : String.valueOf(providedFor(m, at(m)).owner)).append('\n');
++            }
++            b.append("TYPE ").append(type).append(" members ").append(n).append('\n');
++            try (java.io.FileOutputStream f = new java.io.FileOutputStream(into, true)) { f.write(b.toString().getBytes()); }
++            catch (java.io.IOException e) { throw new RuntimeException(e); }
++        }
+     }
+ 
+     /* The relations between two declarations of one name. */
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
+index ea68d0dafb..56dc2e9f40 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
+@@ -7303,6 +7303,18 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+         }
+ 
+         Type receiverType = exprType(obj);
++        // TRIAL: a union's owner among the types whose members it has; and where self's listed
++        // type alone has the method, that type, which the checker's choice names
++        if (receiverType instanceof UnionType) {
++            TraitType o = methodOwner(STypesUtil.memberTypesJ(receiverType, typeAnalyzer), method, chosen);
++            if (o != null) receiverType = o;
++        } else if (receiverType instanceof TraitType && chosen.isSome() &&
++                   chosen.unwrap().getType().unwrap().getMethodInfo().isSome() &&
++                   methodOwner(Collections.singletonList((TraitType) receiverType), method, chosen) == null) {
++            Type self = chosen.unwrap().getType().unwrap().getMethodInfo().unwrap().getSelfType();
++            if (self instanceof TraitSelfType) self = ((TraitSelfType) self).getNamed();
++            if (self instanceof TraitType && typeAnalyzer.lteq(self, receiverType)) receiverType = self;
++        }
+         receiverType = sanitizePossibleStupidIntersectionType(receiverType);
+         /* An intersection that none of its conjuncts lies below: the call goes to the
+            method's owner among the conjuncts. */
+@@ -7568,9 +7580,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+      */
+     private TraitType intersectionMethodOwner(ASTNode x, IntersectionType it, IdOrOp method,
+                                               Option<Overloading> chosen) {
+-        List<TraitType> conjuncts = new ArrayList<TraitType>();
+-        traitConjuncts(it, conjuncts);
+-        TraitType owner = methodOwner(conjuncts, method, chosen);
++        TraitType owner = methodOwner(STypesUtil.memberTypesJ(it, typeAnalyzer), method, chosen); // TRIAL
+         if (owner == null)
+             throw sayWhat(x, "Can't find the owner of " + method.getText() + " among the conjuncts of " + it);
+         return owner;
+@@ -7618,10 +7628,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+      */
+     private TraitType typeVariableMethodOwner(ASTNode x, VarType v, IdOrOp method,
+                                               Option<Overloading> chosen) {
+-        scala.Option<StaticParam> sp = typeAnalyzer.env().staticParam(v.getName());
+-        List<TraitType> bounds = new ArrayList<TraitType>();
+-        if (sp.isDefined())
+-            for (BaseType b : sp.get().getExtendsClause()) traitConjuncts(b, bounds);
++        List<TraitType> bounds = STypesUtil.memberTypesJ(v, typeAnalyzer); // TRIAL
+         if (bounds.isEmpty())
+             throw sayWhat(x, "Can't find a trait among the bounds of " + v + " that has " + method.getText());
+         List<TraitType> named = new ArrayList<TraitType>();
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/DeclarationChoice.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/DeclarationChoice.scala
+index 218179642b..505dfe088a 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/DeclarationChoice.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/DeclarationChoice.scala
+@@ -409,7 +409,14 @@ class DeclarationChoice(rules: CallRules, traits: TraitTable, ties: ErrorLog)
+     private def isGeneric(pc: PreAppCandidate) = getStaticParams(pc.arrow).exists(!_.isLifted)
+ 
+     private def candidatesOf(es: Attempt): List[Ranked] =
+-      es.collect { case Tried(Left(c), d, p) => new Ranked(c, d, p) }.sortWith(_ before _)
++      es.collect { case Tried(Left(c), d, p) => new Ranked(c, d, p) }.filter(isThere).sortWith(_ before _)
++
++    // TRIAL: whether the value at self has the functional method, by its members
++    private def isThere(c: Ranked): Boolean = c.isDotted || (selfDeclaration(c) match {
++      case Some((f, owner, i)) if i >= 0 && c.candidate.args.isDefinedAt(i) =>
++        getType(c.candidate.args(i)).forall(t => hasFunctional(t, f, owner, f.asInstanceOf[Functional].name.asInstanceOf[IdOrOp], analyzer))
++      case _ => true
++    })
+ 
+     // A coercion the call needs, not one the promotion introduced, nor the
+     // one that gave an arg of the call its type, a numeral beside a value.
+@@ -509,9 +516,11 @@ class DeclarationChoice(rules: CallRules, traits: TraitTable, ties: ErrorLog)
+     // A tie that the rules leave, which an override decides: of the tied
+     // declarations without the ones that another of them overrides, the one
+     // that the rules order above every other.
+-    private def decideByOverride(distinct: List[Ranked]): Option[Ranked] = {
++    private def decideByOverride(distinct: List[Ranked]): Option[Ranked] =
++      if (!java.lang.Boolean.getBoolean("trial.override")) None else {
+       val unhidden = distinct.filterNot(d => distinct.exists(c => !(c eq d) && overrides(c, d)))
+-      if (unhidden.size < distinct.size) decide(unhidden) else None
++      if (unhidden.size < distinct.size) { val r = decide(unhidden)
++        if (r.isDefined) System.err.println("TRIAL decideByOverride still decides at " + distinct.flatMap(_.span)); r } else None
+     }
+ 
+     // Whether a's declaration, with the modifier override, overrides b's: a
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Common.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Common.scala
+index 53f18bd5ab..07b42fd41f 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Common.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Common.scala
+@@ -47,38 +47,7 @@ trait Common { self: STypeChecker =>
+                                             receiverType: Type)
+                                             : Set[Method] = {
+ 
+-    val traitTypes = traitTypesCallable(receiverType)
+-    val ttAsWheres = traitTypes.map(NodeFactory.makeTraitTypeWhere)
+-    val allMethods = commonInheritedMethods(ttAsWheres, analyzer.traits).groupBy(_.name)
+-    allMethods.getOrElse(methodName, List[Method]()).toSet
+-  }
+-
+-  /**
+-   * Given a type, which could be a VarType, Intersection or Union, return the TraitTypes
+-   * that this type could be used as for the purposes of calling methods and fields.
+-   */
+-  protected def traitTypesCallable(typ: Type): Set[TraitType] = typ match {
+-    case t:TraitSelfType => traitTypesCallable(t.getNamed)
+-    case t@SObjectExprType(_, extended) => Set(extended.flatMap(traitTypesCallable):_*)
+-    case t:TraitType => Set(t)
+-
+-    // Combine all the trait types callable from constituents.
+-    case typ:IntersectionType =>
+-      conjuncts(typ).filter(NodeUtil.isTraitType).flatMap(traitTypesCallable)
+-
+-    // Get the trait types callable from the upper bounds of this parameter.
+-    case SVarType(_, name, _) => toOption(analyzer.env.staticParam(name)) match {
+-      case Some(s@SStaticParam(_, _, _, ts, _, _, _, SKindType(_), _)) =>      // TODO: variance needs to be addressed
+-        Set(ts:_*).filter(NodeUtil.isTraitType).flatMap(traitTypesCallable)
+-      case _ => Set.empty[TraitType]
+-    }
+-
+-    case SUnionType(_, ts) =>
+-      NI.nyi("You should be able to call methods on this type," + typ +
+-                           "but this is not yet implemented.")
+-      Set.empty[TraitType]
+-
+-    case _ => Set.empty[TraitType]
++    membersNamed(receiverType, methodName, analyzer)   // TRIAL
+   }
+ 
+ }
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala b/ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala
+index 3492ca2784..fd520192e9 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala
+@@ -2448,6 +2448,93 @@ object STypesUtil {
+     }
+   }
+ 
++  // ---- TRIAL of the probe members: one answer to "which methods does this type have" ----
++
++  /** The declarations of one name that the trait or object tn provides, by identity, read at
++   *  its own static parameters (providedAndOverridden), and kept with the trait table. */
++  private def providedDeclarations(tn: Id, name: IdOrOp, analyzer: TypeAnalyzer): java.util.Set[Functional] = {
++    val question = ("provided", NU.nameString(tn), name)
++    analyzer.traits.sharedAnswer(question) match {
++      case null =>
++        val result = Collections.newSetFromMap(new java.util.IdentityHashMap[Functional, java.lang.Boolean]())
++        toOption(analyzer.traits.typeCons(tn)) match {
++          case Some(ti: TraitIndex) =>
++            val params = toListFromImmutable(ti.staticParameters)
++            val inside = TypeAnalyzer.make(analyzer.traits).extend(params, toOption(ti.ast.getHeader.getWhereClause))
++            val tt = NF.makeTraitTypeForScala(tn, staticParamsToArgs(ti.staticParameters))
++            val taken = params.map(p => NU.nameString(p.getName)).toSet
++            val named = new IndexedRelation[IdOrOpOrAnonymousName, (Functional, StaticTypeReplacer, TraitType)](false)
++            for (d <- toSet(allMethods(tt, inside).matchFirst(name))) named.add(name, d)
++            for (d <- toSet(providedAndOverridden(tt, named, inside,
++                              d => paramsWithoutSelfApart(d._1, d._2, taken))._1.secondSet)) result.add(d._1)
++          case _ =>
++        }
++        analyzer.traits.shareAnswer(question, result)
++        result
++      case kept => kept.asInstanceOf[java.util.Set[Functional]]
++    }
++  }
++
++  /** The named types whose members a value of type t has. */
++  def memberTypes(t: Type, analyzer: TypeAnalyzer, seen: Set[String] = Set()): Set[TraitType] =
++    memberTypesInOrder(t, analyzer, seen).toSet
++
++  /** The same in the order in which t names them. */
++  private def memberTypesInOrder(t: Type, analyzer: TypeAnalyzer, seen: Set[String]): List[TraitType] = t match {
++    case s: TraitSelfType => analyzer.selfComprised(s) match {
++      case Nil => memberTypesInOrder(s.getNamed, analyzer, seen)
++      case listed => memberTypesInOrder(s.getNamed, analyzer, seen) ++
++                     memberTypesInOrder(NF.makeMaybeUnionType(toJavaList(listed)), analyzer, seen)
++    }
++    case SObjectExprType(_, extended) => extended.flatMap(memberTypesInOrder(_, analyzer, seen))
++    case t: TraitType => List(t)
++    case i: IntersectionType => toListFromImmutable(i.getElements).flatMap(memberTypesInOrder(_, analyzer, seen))
++    case SVarType(_, n, _) if !seen(NU.nameString(n)) => toOption(analyzer.env.staticParam(n)) match {
++      case Some(p) => toListFromImmutable(p.getExtendsClause).flatMap(memberTypesInOrder(_, analyzer, seen + NU.nameString(n)))
++      case None => Nil
++    }
++    case SUnionType(_, ts) =>
++      val above = memberTypesInOrder(ts.head, analyzer, seen).flatMap(a =>
++                    (analyzer.ancestors(a).collect { case b: TraitType => b } + a).toList).
++                    filter(a => ts.forall(analyzer.lteq(_, a)))
++      above.filter(a => !above.exists(b => !(b eq a) && analyzer.lteq(b, a) && !analyzer.lteq(a, b)))
++    case _ => Nil
++  }
++
++  /** memberTypes for the code generator, in the order in which t names them. */
++  def memberTypesJ(t: Type, analyzer: TypeAnalyzer): JList[TraitType] =
++    toJavaList(memberTypesInOrder(t, analyzer, Set()).distinct)
++
++  /** Whether the trait or object tn provides f, for the comparison with ClassPlan. */
++  def providesDeclaration(tn: Id, f: Functional, analyzer: TypeAnalyzer): Boolean = f.name match {
++    case n: IdOrOp => providedDeclarations(tn, n, analyzer).contains(f)
++    case _ => false }
++
++  /** The dotted methods, getters and setters of one name that a value of type t has. */
++  def membersNamed(t: Type, name: IdOrOp, analyzer: TypeAnalyzer): Set[Method] =
++    memberTypes(t, analyzer).flatMap { tt =>
++      val provided = providedDeclarations(tt.getName, name, analyzer)
++      (analyzer.ancestors(tt).collect { case a: TraitType => a } + tt).flatMap { a =>
++        toOption(analyzer.traits.typeCons(a.getName)) match {
++          case Some(ti: TraitIndex) =>
++            (ti.getters.values.toList ++ ti.setters.values.toList ++ toSet(ti.dottedMethods.secondSet).toList).
++              collect { case m: Method if m.name == name && provided.contains(m) => instantiateMethodApart(m, a.getArgs) }
++          case _ => Nil
++        }
++      }
++    }
++
++  /** Whether a value of type t has the functional method f, which owner declares: true too where t is not below owner. */
++  def hasFunctional(t: Type, f: Functional, owner: Id, name: IdOrOp, analyzer: TypeAnalyzer): Boolean = {
++    def index(n: Id): Option[AnyRef] = toOption(analyzer.traits.typeCons(n))
++    val declarer = index(owner)
++    def isDeclarer(t: BaseType) = t match {
++      case a: TraitType => index(a.getName).exists(i => declarer.exists(_ eq i))
++      case _ => false }
++    val below = memberTypes(t, analyzer).filter(tt => !isDeclarer(tt) && analyzer.ancestors(tt).exists(isDeclarer))
++    below.isEmpty || below.exists(tt => providedDeclarations(tt.getName, name, analyzer).contains(f))
++  }
++
+   /* An inherited method instantiated with its declaring trait's static arguments,
+    * each of its own static parameters whose name the arguments mention renamed apart
+    * first, so that the arguments are not captured, as the overloading checker's

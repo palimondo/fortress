@@ -1,0 +1,10 @@
+component Lifted
+export Executable
+trait Speaker abstract say(): String end
+object Obj1[\T extends Any\](x: T, n: String) extends Speaker
+  word(): String = n
+  say(): String = word()
+end
+mk[\T extends Any\](x: T, n: String): Speaker = Obj1[\T\](x, n)
+run(): () = println(mk[\ZZ32\](3, "hello").say())
+end
