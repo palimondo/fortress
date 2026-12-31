@@ -1,0 +1,4 @@
+# The call writes one body into the code that every instance shares; the expected failure turns red when it tests the clause where it runs.
+tests=XXXAsIfSizeConditionMemberCompiled
+compile
+compile_exception_contains=yet: another declaration of it is there if n > 0

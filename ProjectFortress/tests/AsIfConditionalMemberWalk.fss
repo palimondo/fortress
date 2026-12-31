@@ -1,0 +1,51 @@
+(* A call at a type assumption runs the body that the assumed type has at its static arguments: the member that the type declares with a where clause where the clause holds there, and the inherited one where it does not (type-annotation.tex, section "Type Assumption"; trait-parameters.tex, section "Where Clauses"). *)
+component AsIfConditionalMemberWalk
+export Executable
+
+trait Shown end
+object Word extends Shown end
+object Plain end
+trait Sized[\T\]
+  getter tag(): String = "sized"
+  size(): String = "sized"
+  told(self): String = "sized"
+  opr OPLUS(self, other: Any): String = "sized"
+end
+trait Bag[\T\] extends Sized[\T\]
+  getter tag(): String where { T extends Shown } = "bag"
+  size(): String where { T extends Shown } = "bag"
+  told(self): String where { T extends Shown } = "bag"
+  opr OPLUS(self, other: Any): String where { T extends Shown } = "bag"
+end
+object Mine[\T\](x: T) extends Bag[\T\]
+  getter tag(): String = "mine " (self asif Bag[\T\]).tag
+  size(): String = "mine " (self asif Bag[\T\]).size()
+  told(self): String = "mine " told(self asif Bag[\T\])
+  opr OPLUS(self, other: Any): String = "mine " ((self asif Bag[\T\]) OPLUS (other asif Any))
+end
+trait Bits[\nat n\]
+  pick(a: Shown): String = "any"
+  pick(a: Word): String where { n > 0 } = "word"
+end
+object B[\nat n\]() extends Bits[\n\] end
+within[\T\](b: Bag[\T\]): String = (b asif Bag[\T\]).size()
+picked[\nat n\](b: Bits[\n\]): String = (b asif Bits[\n\]).pick(Word asif Word)
+
+run(): () = do
+  w = Mine[\Word\](Word)
+  p = Mine[\Plain\](Plain)
+  assert(w.size(), "mine bag", "a method, where the clause holds")
+  assert(p.size(), "mine sized", "and where it does not")
+  assert(w.tag, "mine bag", "a getter, where the clause holds")
+  assert(p.tag, "mine sized", "and where it does not")
+  assert(told(w), "mine bag", "a functional method, where the clause holds")
+  assert(told(p), "mine sized", "and where it does not")
+  assert(w OPLUS 1, "mine bag", "an operator, where the clause holds")
+  assert(p OPLUS 1, "mine sized", "and where it does not")
+  assert(within(w), "bag", "in a function, where the clause holds")
+  assert(within(p), "sized", "and where it does not")
+  assert(picked(B[\1\]()), "word", "an overload, where the size condition holds")
+  assert(picked(B[\0\]()), "any", "and where it does not")
+end
+
+end

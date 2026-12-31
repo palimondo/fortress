@@ -1,0 +1,31 @@
+(* A call at a type assumption, in code that does not decide the where clause of the member that the assumed type declares: it runs that member at an instance where the clause holds, and the inherited one at an instance where it does not (type-annotation.tex, section "Type Assumption"; trait-parameters.tex, section "Where Clauses"). *)
+component XXXAsIfConditionalMemberCompiled
+export Executable
+
+trait Shown end
+object Word extends Shown end
+object Plain end
+trait Sized[\T\]
+  getter tag(): String = "sized"
+  size(): String = "sized"
+end
+trait Bag[\T\] extends Sized[\T\]
+  getter tag(): String where { T extends Shown } = "bag"
+  size(): String where { T extends Shown } = "bag"
+end
+object Mine[\T\](x: T) extends Bag[\T\]
+  getter tag(): String = "mine " || (self asif Bag[\T\]).tag
+  size(): String = "mine " || (self asif Bag[\T\]).size()
+end
+within[\T\](b: Bag[\T\]): String = (b asif Bag[\T\]).size()
+
+run(): () = do
+  w = Mine[\Word\](Word)
+  p = Mine[\Plain\](Plain)
+  assert(w.size() || ", " || p.size(), "mine bag, mine sized", "a method")
+  assert(w.tag || ", " || p.tag, "mine bag, mine sized", "a getter")
+  assert(within(w) || ", " || within(p), "bag, sized", "in a function")
+  println("PASS")
+end
+
+end

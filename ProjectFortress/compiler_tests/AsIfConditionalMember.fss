@@ -1,0 +1,51 @@
+(* A call at a type assumption runs the body that the assumed type has at its static arguments: a member's own where clause that holds there, or that the code around states, has it in the place of the inherited one, and one that fails there does not (type-annotation.tex, section "Type Assumption"; trait-parameters.tex, section "Where Clauses"). *)
+component AsIfConditionalMember
+export Executable
+
+trait Shown end
+object Word extends Shown end
+object Plain end
+trait Sized[\T\]
+  size(): String = "sized"
+  pick(a: ZZ32): String = "sized"
+end
+trait Bag[\T\] extends Sized[\T\]
+  size(): String where { T extends Shown } = "bag"
+  pick(a: Shown): String where { T extends Shown } = "bag"
+end
+trait Bits[\nat n\] extends Sized[\Plain\]
+  size(): String where { n > 0 } = "bits"
+end
+object OfWord extends Bag[\Word\]
+  size(): String = "of " || (self asif Bag[\Word\]).size()
+end
+object OfPlain extends Bag[\Plain\]
+  size(): String = "of " || (self asif Bag[\Plain\]).size()
+end
+object One extends Bits[\1\]
+  size(): String = "one " || (self asif Bits[\1\]).size()
+end
+object Zero extends Bits[\0\]
+  size(): String = "zero " || (self asif Bits[\0\]).size()
+end
+object Stated[\T\](x: T) extends Bag[\T\]
+  size(): String where { T extends Shown } = "stated " || (self asif Bag[\T\]).size()
+end
+object Wide[\nat n\]() extends Bits[\n\]
+  size(): String where { n > 0 } = "wide " || (self asif Bits[\n\]).size()
+end
+bounded[\T extends Shown\](b: Bag[\T\]): String = (b asif Bag[\T\]).size()
+apart[\T\](b: Bag[\T\]): String = (b asif Bag[\T\]).pick(1 asif ZZ32)
+
+run(): () = do
+  assert(OfWord.size(), "of bag", "where the clause holds at the type")
+  assert(OfPlain.size(), "of sized", "and where it does not")
+  assert(One.size() || ", " || Zero.size(), "one bits, zero sized", "a size condition")
+  assert(Stated[\Word\](Word).size(), "stated bag", "where the member around states the clause")
+  assert(Wide[\1\]().size(), "wide bits", "and a size condition")
+  assert(bounded(OfWord), "bag", "where a bound gives it")
+  assert(apart(OfWord) || ", " || apart(OfPlain), "sized, sized", "where the member with the clause does not take the argument")
+  println("PASS")
+end
+
+end

@@ -1,0 +1,29 @@
+(* A functional method and an operator called at type assumptions, in code that does not decide the where clause of the one that the assumed type declares: the call runs that one at an instance where the clause holds, and the inherited one at an instance where it does not (type-annotation.tex, section "Type Assumption"; trait-parameters.tex, section "Where Clauses"). *)
+component XXXAsIfConditionalOperatorCompiled
+export Executable
+
+trait Shown end
+object Word extends Shown end
+object Plain end
+trait Sized[\T\]
+  told(self): String = "sized"
+  opr OPLUS(self, other: Any): String = "sized"
+end
+trait Bag[\T\] extends Sized[\T\]
+  told(self): String where { T extends Shown } = "bag"
+  opr OPLUS(self, other: Any): String where { T extends Shown } = "bag"
+end
+object Mine[\T\](x: T) extends Bag[\T\]
+  opr OPLUS(self, other: Any): String = "mine " || ((self asif Bag[\T\]) OPLUS (other asif Any))
+  told(self): String = "mine " || told(self asif Bag[\T\])
+end
+
+run(): () = do
+  w = Mine[\Word\](Word)
+  p = Mine[\Plain\](Plain)
+  assert((w OPLUS 1) || ", " || (p OPLUS 1), "mine bag, mine sized", "an operator")
+  assert(told(w) || ", " || told(p), "mine bag, mine sized", "a functional method")
+  println("PASS")
+end
+
+end

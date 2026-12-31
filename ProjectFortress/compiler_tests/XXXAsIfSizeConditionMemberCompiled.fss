@@ -1,0 +1,19 @@
+(* A call at a type assumption, in code that does not decide the size condition of the member that the assumed type declares: it runs that member at a size where the condition holds, and otherwise what the type has without it, here a less specific overload (type-annotation.tex, section "Type Assumption"; trait-parameters.tex, section "Where Clauses"). *)
+component XXXAsIfSizeConditionMemberCompiled
+export Executable
+
+trait Shown end
+object Word extends Shown end
+trait Bits[\nat n\]
+  pick(a: Shown): String = "any"
+  pick(a: Word): String where { n > 0 } = "word"
+end
+object B[\nat n\]() extends Bits[\n\] end
+picked[\nat n\](b: Bits[\n\]): String = (b asif Bits[\n\]).pick(Word asif Word)
+
+run(): () = do
+  assert(picked(B[\1\]()) || ", " || picked(B[\0\]()), "word, any", "an overload")
+  println("PASS")
+end
+
+end
