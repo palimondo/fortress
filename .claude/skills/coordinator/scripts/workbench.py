@@ -886,7 +886,7 @@ def raw_record(one, more, limit):
             found = [('%s, the first session' % lenses.FIRST, x) for x in lenses.first_lines()[n:n + more + 1]] if n is not None else []
         if found:
             break
-    if not found and is_id(one):       # a worker's: the index of the lens flow knows where it stands
+    if not found:       # a worker's: the index of the lens flow knows where it stands
         import flow
         import trace_flow
         there = trace_flow.Trace(flow.Index().open()).place_of(one.partition('.')[0]) if os.path.exists(flow.Index().path) else None
