@@ -1,4 +1,4 @@
-(* A pair of functions is not ordered and a vector of strings does not add: a conditional extension does not hold where its condition fails. *)
+(* A pair of functions is not ordered and a vector of strings does not add: a conditional extension does not hold where its condition fails, nor where nothing says that it holds, as in the members of a type that extends the conditional one, which can name no method that comes under the condition (trait-parameters.tex, section "Where Clauses"). *)
 component XXXCondExtendRefuseChecker
 export Executable
 
@@ -11,6 +11,14 @@ end
 object Fn(f: ZZ32 -> ZZ32) end
 object Lst[\E\](a: E, b: E) extends { Ord[\Lst[\E\]\] where { E extends Ord[\E\] } }
   lt(o: Lst[\E\]): Boolean = a.lt(o.a)
+end
+object Sub[\E\](a: E) extends Par[\E\]
+  bare(o: Lst[\E\]): Boolean = below(o)
+  onSelf(o: Lst[\E\]): Boolean = self.below(o)
+end
+trait Par[\E\] extends { Below[\E\] where { E extends Ord[\E\] } } end
+trait Below[\E extends Ord[\E\]\]
+  below(o: Lst[\E\]): Boolean = o.lt(o)
 end
 object Vec[\E\](x: E) extends { Add[\Vec[\E\]\] where { E extends Add[\E\] } }
   plus(o: Vec[\E\]): Vec[\E\] = Vec[\E\](x.plus(o.x))
