@@ -6,9 +6,9 @@ episode: >-
 when: 2026-12-23
 matter: >-
   A climb batch lands several changes of the code together. When the last of
-  them is done, the stages stand in one row: the merge, the writing of the
-  record (facts, known defects, plans), the full test run that is called the
-  gate, the review, and the landing, which pushes everything to `main`. In
+  them is done, the stages follow one after another: the merge, the writing of
+  the record (facts, known defects, plans), the full test run that is called
+  the gate, the review, and the landing, which pushes everything to `main`. In
   climb batch 42d this end took 168 minutes, and the processors stood partly
   idle. The curator asked whether independent parts could run side by side.
 wrong: >-
@@ -50,40 +50,49 @@ method: >-
   of the workflow with their sources, the rules of the gate and the builds with
   theirs, and the existing reports, with the ten to read first. 4. One writer
   made one report out of seven, the six of the diggers and the one on the five
-  changes. Its brief took the seven as evidence and not as truth. A claim on
-  which something rests and that only one of them makes is checked at its
-  source, and where two differ, that is settled there. Five claims did not
-  hold. Joining them also brought two hazards that none had stated. The first
-  page can be read alone on a phone. Headings for the decisions stood empty at
-  first and were filled as the redesign was decided. 5. The seven went into the
-  study's `evidence` folder, and the index has one line for all.
+  changes. The lists of the three collectors were not among the seven. They had
+  been made to help the six, and they lie in the study's folder
+  `evidence/00-start`. The writer's brief took the seven as evidence and not as
+  truth. A claim on which something rests and that only one of them makes is
+  checked at its source, and where two differ, that is settled there. Five
+  claims did not hold. Joining them also brought out two hazards that none of
+  the seven had named as such: the list of programs for the gate's last step
+  must not change while that step runs, and a repair of a script under `bin/`
+  did not make the gate run again. The report's first page can be read alone on
+  a phone. Its headings for the decisions stood empty at first and were filled
+  as the redesign was decided. 5. The seven went into the study's `evidence`
+  folder, and the index has one line for all.
 worked: >-
-  No text gave a reason for the row as a whole. The coordinator had written it
-  so on 18 and 19 September. Only one place had a written ground: `testFast`
-  and `testSystem`, the two large test suites, cannot overlap, since each
-  deletes the same folder, `ProjectFortress/test-caches`, when it starts. Three
-  hazards lay where the quick changes or their successors would have gone.
-  First, a repair of the compiler in the middle of a batch brings a second
-  gate, and its last step found the library that the old compiler had made and
-  tested on that. So far the agent had cleared it away by its own care. One of
-  the five changes was to let that step take its library ready-made from an
-  earlier step, and it would have made such reuse normal. Second, an agent that
-  starts again after a stop takes every unfinished change in the main copy of
-  the repository for its own, so a second writer beside it loses work. Third,
-  two programs that read the same faulty test file at once can delete each
-  other's error message, and nothing shows it. The study also set the goal
-  right. In the last five runs the order alone cost 67 to 112 minutes, about a
-  tenth of the working time. Three quarters went to making and checking the
-  changes. Safeguards that were only a sentence had failed again, and those
-  that a tool enforces had held. It took a good hour, from order to report, and
-  some 7M tokens written. Two things went wrong. The worker on the curator's
-  words had never seen the talks, and listed as unmet some wishes that had long
-  been settled. The coordinator read one page of that report, checked a few
-  quotes, and passed the list on without asking whether the wishes still stood.
-  The curator refused it. The writer's brief then said not to bring back an old
-  wish as an open request. And the nine workers, six that dug and three that
-  collected, took processor time from the last checks of the batch that was to
-  be launched.
+  No text gave a reason why all the stages have to follow one after another.
+  The coordinator had written it so on 18 and 19 September. Only one place had
+  a written ground: `testFast` and `testSystem`, the two large test suites,
+  cannot overlap, since each deletes the same folder,
+  `ProjectFortress/test-caches`, when it starts. Three other hazards, which the
+  seven reports did name, lay where the quick changes or their successors would
+  have gone. First, a repair of the compiler in the middle of a batch brings a
+  second gate, which works in the folder of the first. Its last step finds the
+  library there that the old compiler had made, and so it tests the repaired
+  compiler on an old library. So far only the care of the gate's agent had
+  prevented that: three times it had cleared the library away, and no
+  instruction told it to. One of the five changes was to let that step take its
+  library ready-made from an earlier step, and it would have made such reuse
+  normal. Second, an agent that a stop has cut starts again with its first
+  instructions, and takes every unfinished change in the main copy of the
+  repository for its own, so a second writer beside it loses work. Third, two
+  programs that read the same faulty test file at once can delete each other's
+  error message, and nothing shows it. The study also showed how much a better
+  order can bring at most. In the last five runs the order alone cost 67 to 112
+  minutes, about a tenth of the working time. Three quarters went to making and
+  checking the changes. Safeguards that were only a sentence had failed again,
+  and those that a tool enforces had held. It took a good hour, from order to
+  report, and some 7M tokens written. Two things went wrong. The worker on the
+  curator's words had never seen the talks, and listed as unmet some wishes
+  that had long been settled. The coordinator read one page of that report,
+  checked a few quotes, and passed the list on without asking whether the
+  wishes still stood. The curator refused it. The writer's brief then said not
+  to bring back an old wish as an open request. And the nine workers, six that
+  dug and three that collected, took processor time from the last checks of the
+  batch that was to be launched.
 open: >-
   What the study had not looked at: what a worker's minutes go to, within the
   three quarters, and which of the constraints live only in the texts of the

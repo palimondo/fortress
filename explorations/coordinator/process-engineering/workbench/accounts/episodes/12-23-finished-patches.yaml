@@ -17,8 +17,8 @@ method: >-
   patch for the whole change, for a part or none, and each minute of the
   workers by its work: reading, building, own tests, whole suites, reports.
   That the finished patches do not simply sit with the small changes, it
-  checked inside one batch, where four large changes with a patch had taken 11
-  to 28 minutes and the two other large ones 31 and 89.
+  checked inside one batch, where four large changes with a finished patch had
+  taken 11 to 28 minutes, and the two large ones without one 31 and 89.
 why: >-
   The impression was half right. With a finished patch for the whole change, 12
   cases, the worker took 27 minutes at the median, without any patch 77. With a
@@ -49,11 +49,11 @@ done: >-
   record lists as "Checks left". The section also names the patches and the
   probe's report, and the script refuses one that lacks any of this, before any
   agent starts. 3. Where pieces can meet, all patches are put on one tree
-  before the launch, the rehearsal. The coordinator had said that they change
-  different files. The curator did not trust that, and it proved a weak answer:
-  it says that patches can be merged, not that they get along. The rehearsal
-  for batch 44 named the three places where they could meet and wrote a test
-  for each.
+  before the launch and tested there together. This is the rehearsal. The
+  coordinator had said that they change different files. The curator did not
+  trust that, and it proved a weak answer: it says that patches can be merged,
+  not that they get along. The rehearsal for batch 44 named the three places
+  where they could meet and wrote a test for each.
 worked: >-
   The rehearsal found one fault where two pieces met, a counter that one of
   them resets while the other's compile is under way. No test of either piece
@@ -62,16 +62,19 @@ worked: >-
   compiler remembers, and workers and skeptics found thirteen faults in them.
   The next run, on 24 December, showed the other side of the short text. One
   patch changed how a method is called on a value whose type is a type
-  variable, and took the compiler's old way for such calls out. That broke two
-  kinds of valid program. The probe had concluded from reading the code that no
-  program needs the old way, and its report said that it had run no whole
-  suite. "Checks left" listed three checks and "nothing else". So the worker
-  chose the tests to run by the case that the patch was made for, and the
-  skeptic did too, and neither looked for the programs that use the changed
-  construct. By the review of that batch 32 test programs hold the word
-  `where`, by which such a variable gets its bounds, and to find them and run
-  them takes about two minutes. The two broken ones are among them. The gate
-  found them, and that cost three and a half hours.
+  variable, such as `x` in `f[\T\](x: T)`, and took the compiler's old way for
+  such calls out. The new way goes by the bound of the variable. That broke two
+  kinds of valid program that give the variable its bound in a `where` clause:
+  in one the compiler did not know the bound and stopped, and in the other no
+  class has the bound's name, so the compiled program died. The probe had
+  concluded from reading the code that no program needs the old way, and its
+  report said that it had run no whole suite. "Checks left" listed three checks
+  and "nothing else". So the worker chose the tests to run by the case that the
+  patch was made for, and the skeptic did too, and neither looked for the
+  programs that use the changed construct. The review of that batch counted 32
+  test programs with a `where` clause, and to find them and run them takes
+  about two minutes. The two broken ones are among them. The gate found them,
+  and that cost three and a half hours.
 open: >-
   Whether a patch that changes what the compiler does at a construct has to
   name the search for the programs that hold it, run or still to run. The

@@ -33,61 +33,65 @@ why: >-
   by the model Fable had approved this in the curator's stead. Nobody told the
   curator. The curator asked whether the new model, Opus 5.6, was ignoring the
   rule. It was not. The skeptics followed the text that they had. Outside a
-  batch the orders for suites had come from the project's own reviews and from
-  cold reads of its instructions, between October and December. Only one of
-  them rested on a word of the curator's. On 17 September the curator had said
-  that after a change of the type checker the whole suite has to run again. The
-  gate does that, so no worker has to. The correction of 22 December stopped
-  halfway. The copy of the coordinator that had traced the rule wrote that a
-  worker outside a batch has no gate and so keeps the old rule, and the
+  batch the orders for suites had come, between October and December, from the
+  project's own reviews and from cold reads of the skill, in which an agent
+  that does not know a text reads it and says what is unclear or missing. Only
+  one of them rested on a word of the curator's. On 17 September the curator
+  had said that after a change of the type checker the whole suite has to run
+  again. The gate does that, so no worker has to. The correction of 22 December
+  stopped halfway. A copy of the coordinator, an agent that starts with the
+  coordinator's whole conversation, had traced the rule. It wrote that a worker
+  outside a batch has no gate behind it, and so has to go on running the whole
+  suites that its change reaches, as the skill had ordered until then. The
   coordinator took that over into the brief for the correction. But the gate of
   the next batch runs over everything that has landed. Seven hours later the
   coordinator ordered two whole suites in a probe's brief, although it had just
   agreed that the whole runs only at the end.
 done: >-
-  1. Before anything was changed, a copy of the coordinator, an agent that
-  starts with the coordinator's whole conversation, traced the rule: each
-  commit that had changed it, on whose word, and how many agents had run suites
-  before and after each. This took five minutes. It turned a complaint about a
-  model into one about a text. 2. The script of a running batch cannot be
-  changed without making finished agents work again. So the rule went into the
-  workers' skill, `fortress-repo`, which each agent loads when it starts. It
-  stood there ten minutes after the curator's question. But the head of every
-  brief of that run said that the brief holds where it differs from the skill,
-  and the briefs still asked for suites. So the skill names this case: if the
-  brief asks for a suite, the skill's rule holds over that sentence, and the
-  agent runs its own tests and those that use the mechanism that it changed,
-  and reports that the suites are left to the gate. And a suite that a worker
-  did not run is no finding of its skeptic. The script's own sentences were
-  changed after the batch had landed. 3. On 23 December a scout listed for each
-  probe since 11 December whether its brief had ordered, limited or forbidden a
-  suite or said nothing, and which model had written the brief. It also traced
-  each sentence of the rule for work outside a batch to its origin. Then the
-  two halves of the rule became one principle, shorter than before: the gate
-  runs the suites, in a batch and outside one. A change that lands by itself is
-  checked by the gate of the next batch. A worker outside the gate runs a whole
-  suite only if its brief names the suite and the wrong result that no smaller
-  test would show. If the brief gives no such result, the worker leaves the
-  suite out and says so. 4. One of the orders that fell was the one that had
-  sent the worker with the article through its 45 minutes: after an edit of any
-  of the 14 compiled components of the interpreter's library, run the suite
-  `testOneLibrary`. It stood there since November, because a declaration that
-  the code generator refuses turns that suite red. One test,
-  `one_library_tests/OneLibraryComponents.test`, compiles all 14 and shows the
-  same, and it alone took the place of the suite.
+  1. Before anything was changed, that copy of the coordinator traced the rule:
+  each commit that had changed it, on whose word, and how many agents had run
+  suites before and after each. This took five minutes. It turned a complaint
+  about a model into one about a text. 2. The script of a running batch cannot
+  be changed without making finished agents work again. So the rule went into
+  the workers' skill, `fortress-repo`, which each agent loads when it starts.
+  It was in there within ten minutes of the curator's question. But the head of
+  every brief of that run said that the brief holds where it differs from the
+  skill, and the briefs still asked for suites. So the skill names this case:
+  if the brief asks for a suite, the skill's rule holds over that sentence, and
+  the agent runs its own tests and those that use the mechanism that it
+  changed, and reports that the suites are left to the gate. And if a worker
+  has run no suite, its skeptic does not report that as a fault. The script's
+  own sentences were changed after the batch had landed. 3. On 23 December a
+  scout listed for each probe since 11 December whether its brief had ordered,
+  limited or forbidden a suite or said nothing, and which model had written the
+  brief. It also traced each sentence of the rule for work outside a batch to
+  its origin. Then the two halves of the rule became one principle, shorter
+  than before: the gate runs the suites, in a batch and outside one. A change
+  that lands by itself is checked by the gate of the next batch. An agent that
+  does not run the gate itself starts a whole suite only if its brief names the
+  suite and the wrong result that no smaller test would show. If the brief
+  gives no such result, the agent leaves the suite out and says so. 4. One of
+  the orders that fell was the one that had sent the worker with the article
+  through its 45 minutes: after an edit of any of the 14 compiled components of
+  the interpreter's library, run the suite `testOneLibrary`. It stood there
+  since November, because a declaration that the code generator refuses turns
+  that suite red. One test, `one_library_tests/OneLibraryComponents.test`,
+  compiles all 14 and shows the same, and it alone took the place of the suite.
 worked: >-
   None of the six skeptics of batch 42d that started after the correction ran a
   suite. One that was already at work ran them a second time. Two hours later
   the same waste showed under another name. The last skeptic ran the team's 52
   demo programs one at a time for 27 minutes and held up the batch, though the
   stage that merges the rungs runs them all again. The correction had looked
-  for suites only, and the skill still sent each worker to the demos. This was
-  changed after the landing. And the agent that merges the rungs no longer runs
-  the rungs' own tests, which it had done right before the gate ran the same
-  ones. The scout found no sign that Opus 5.6 orders suites more often. It had
-  done so in 1 of 9 briefs, Opus 5.5 in 4 of 18, Fable 5 in 2 of 6. Nine of the
-  24 probes before batch 42 had run whole suites, five of them by order of
-  their first brief.
+  for suites only, and the skill still sent each worker to the demos. After the
+  landing the skill was changed: in a batch only the agent that merges the
+  rungs runs all the demos, and the worker or skeptic of a rung runs only a
+  demo that it edits or picks to check the change. And the agent that merges
+  the rungs no longer runs the rungs' own tests, which it had done right before
+  the gate ran the same ones. The scout found no sign that Opus 5.6 orders
+  suites more often. It had done so in 1 of 9 briefs, Opus 5.5 in 4 of 18,
+  Fable 5 in 2 of 6. Nine of the 24 probes before batch 42 had run whole
+  suites, five of them by order of their first brief.
 open: >-
   A break that a skeptic's suite would have found before the merge is now found
   in the gate, at the price of a repair and a second gate. Agents that had

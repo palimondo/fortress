@@ -14,10 +14,10 @@ wrong: >-
   place of 1,122. A worker had moved one assertion into another test and
   deleted its file, as the batch's record had foreseen. The judge found all of
   this out, showed the assertion at its new place, and wrote that no code was
-  at fault. Then it ordered a repair all the same, a new test for another
-  defect, which the batch still owed. That raised the count by one, and the
-  gate ran the suite and all 500 programs of its last step again. The compiler
-  and the library had not changed.
+  at fault. Then it ordered a repair all the same: a new test, which the batch
+  still owed for another defect. That raised the count by one, and the gate ran
+  the suite and all 500 programs of its last step again. The compiler and the
+  library had not changed.
 why: >-
   The judge had three rulings to choose from: a repair, to drop a change, or to
   stop the batch. The judge of the review had a fourth, to land. The comparison
@@ -41,28 +41,31 @@ done: >-
   never orders a change whose only use is to turn the gate green. The text
   gives two examples of a line that may be cleared: a count that fell because
   an assertion moved, once the judge has seen it at its new place, and a
-  compile that met its time limit on a full machine, if it had time to spare at
-  the last gates. 3. A repair repeats only what it can change. If only test
-  files changed, these run again with the tests that import them. After any
-  other change the whole gate runs, and also where the script is not sure.
+  compile that was stopped at its time limit while other work filled the
+  machine, if it had kept well within that limit at the gates of the batches
+  before. 3. A repair repeats only what it can change. If only test files
+  changed, these run again with the tests that import them. After any other
+  change the whole gate runs, and also where the script is not sure.
 not_taken: >-
   To declare in the plan which tests a batch takes away, so that the comparison
   expects them. The coordinator had proposed it first. The curator refused it:
   the reason stands in the reports of the worker and the skeptic already, and a
   judge can read it there.
 worked: >-
-  In the next run, the first of batch 44, a demo program met its time limit
-  twice. The judge compared the new code with the old, found both equally slow,
-  and cleared the line. The batch landed without a change, and nothing ran
-  again but the judge's own comparison, 42 minutes on a machine whose speed
+  In the next run, the first of batch 44, a demo program was stopped at its
+  time limit, and once more when the gate's agent ran it again. The judge
+  compared the new code with the old, found both equally slow, and cleared the
+  line. The batch landed without a change, and after the ruling nothing ran
+  again. The judge's comparison had taken 42 minutes, on a machine whose speed
   swung by almost a factor of two.
 open: >-
   Two things were left as they had been. After a repair the judge could not
   order a second one, only land or stop. And a repair of code still ran the
   whole gate again, also those steps that it cannot reach. The second run of
   batch 44 met both on 24 December. Its judge had the second repair written
-  down and had to stop the batch. The same day the limit was struck, and the
-  judge was given the ruling which steps run again.
+  down and had to stop the batch. The same day the limit of one repair was
+  struck, and the judge was given the power to name the steps that run again
+  after a repair.
 from:
   matter: 2e499346-f445.2
   wrong: 2e499346-f445.1,2,3 74138e1e-a518.6 8cad7ffe-593d.3,5

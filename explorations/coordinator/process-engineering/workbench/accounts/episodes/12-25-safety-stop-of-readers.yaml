@@ -1,39 +1,42 @@
 episode: >-
-  Readers of the project's own talk stopped by a safety check: two of 35
-  requests on Opus 5.6 were cut off in mid-answer with the stop reason
-  "refusal" and no ground given, the coordinator did not run them again on
-  another model, and the request IDs made a report to Anthropic possible
+  Readers of the project's own talk stopped by a safety check: two of 35, on
+  Opus 5.6, were cut off in mid-answer with the stop reason "refusal" and no
+  ground given, the coordinator did not run them again on another model, and
+  the IDs of the stopped requests made a report to Anthropic possible
 when: 2026-12-25
 matter: >-
   For a study of how the curator asks questions, 35 headless readers (`claude
-  -p`) on Opus 5.6 each went through some 230,000 characters of the talk and
-  wrote one line for each question.
+  -p`) on Opus 5.6 each got some 230,000 characters of the talk in one request,
+  and answered with one line for each question.
 wrong: >-
   Two of them were cut off after 44K tokens of answer each, at the talk of 8
   November and at that of 15 and 16 November. The answer ended with the stop
-  reason "refusal". A third stop hit the first of the two once more, in a short
-  note in which it only explained how to use its unfinished answer. The notice
-  told the model not to write that part again, not in other words either.
+  reason "refusal". A third stop hit the next answer of the first of the two, a
+  short note that only explained how to use the unfinished one. The notice of
+  the stop told the model not to write that part again, not in other words
+  either.
 why: >-
   No ground was given. The two passages that were at work are ordinary talk
   about the project: one on unboxed numbers and fast programs, and one in which
-  the phone had written "souls instructions" for "skills instructions". That
-  the check took them for work on making AI systems faster and for a request
-  for hidden instructions is a guess of the coordinator's. It is not known
-  either whether the passage or something earlier in the answer set it off.
+  the curator's phone had turned "skills instructions" into "souls
+  instructions". That the check took them for work on making AI systems faster
+  and for a request for hidden instructions is a guess of the coordinator's. It
+  is not known either whether the passage or something earlier in the answer
+  set it off.
 done: >-
   1. What the two readers had written before the stop was used, and the page of
   the study says which matters are missing: 19 of more than 3,300 messages. The
   brief of a later reader named the stretches, to leave them out and say so. 2.
-  The curator wanted the reading repeated, then on Opus 5.5, and ordered it.
-  The coordinator refused: a stop that says not to write the part again is not
-  answered by a model that might let it through, and neither the curator's
-  order nor the coordinator's own view that the stop was a mistake can lift it.
-  Only Anthropic can. It offered to write a report to Anthropic instead. 3. The
-  report went out as issue 120489 of Claude Code on GitHub. The curator filed
-  it, since the coordinator's access to GitHub did not reach there. It names
-  the model, the effort, the version, the time, the job, the number of requests
-  that went through and the IDs of the three that were stopped. It asks for the
+  The curator asked for the two readings to be repeated, then for Opus 5.5 to
+  do it, and at last ordered that. The coordinator refused each time: a stop
+  that says not to write the part again is not answered by a model that might
+  let it through, and neither the curator's order nor the coordinator's own
+  view that the stop was a mistake can lift it. Only Anthropic can. It offered
+  to write a report to Anthropic instead. 3. The report went out as issue
+  120489 of Claude Code on GitHub. The curator filed it, since the
+  coordinator's access to GitHub did not reach there. It names the model, the
+  effort, the version, the time, the job, how many of the 35 requests went
+  through, 33, and the IDs of the three that were stopped. It asks for the
   ground and for a way to appeal. 4. For the exact place the coordinator took
   the last line of each unfinished answer, which named the message that the
   reader was at. It sent the curator the task and both passages word for word,
@@ -42,9 +45,9 @@ worked: >-
   What the report needed stood in the transcripts that Claude Code keeps of
   each session, the files below `/root/.claude/projects`, found by the
   session's ID: for each request its ID (`req_...`), the reason of its end, the
-  notice and the unfinished answer. One statement had to be taken back. The
-  coordinator had said that the check runs beside every model, and the notice
-  named Opus 5.6's own.
+  notice and the unfinished answer. The coordinator had to take one statement
+  back. It had said that the check runs beside every model, but the notice said
+  that "Opus 5.6's safeguards" had stopped the answer.
 open: >-
   No answer had come. How to cut the shares, or what to tell a reader
   beforehand, so that such a stop does not end the whole share, was not looked
@@ -54,8 +57,9 @@ from:
   wrong: 79691d83-0772.1,3 6c5b6355-de43.6 ef6911ee-51e6.1
   why: 79691d83-0772.3 ef6911ee-51e6.1,2
   done: >-
-    88e9d58a-fc08.1,2 79691d83-0772.2 cce3a52c-806d.2,3 e2e04dd2-cae4.1,2
-    6c5b6355-de43.1,2,3 8b3b3275-2c2e.1 839b4977-3118.1 14cf72c7-6e54.1,2
+    88e9d58a-fc08.1,2 567871d0-50cb.3 79691d83-0772.2 0bc79743-fdb1.2
+    cce3a52c-806d.2,3 bef34f4f-9b0d.1 e2e04dd2-cae4.1,2 6c5b6355-de43.1,2,3
+    8b3b3275-2c2e.1 839b4977-3118.1 14cf72c7-6e54.1,2
   worked: 6c5b6355-de43.4
 workers: ac3d69339cb0acff8 a later reader who was told of the gap
 phases: 105

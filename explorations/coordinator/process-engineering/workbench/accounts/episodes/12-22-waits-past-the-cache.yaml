@@ -26,13 +26,13 @@ why: >-
   brief since 6 November had said, with the reason, that a wait stands alone in
   its message. Four of the eleven skeptics of 42d broke it. Under Opus 5.5 two
   waits had stood together in 2 of 4,449 messages with a wait, under Opus 5.6
-  in 43 of 328. The new model puts several commands of any kind into 45 of 100
-  messages that hold one, the old one did in 3. With searches that saves turns.
-  Claude Code, the program in which the agents run, had got a new version on
-  the same day as the model, so the model as the cause is likely and not shown.
-  And the wait was no program. It was a function that stood as text in the
-  skill, and each agent copied the text into its own commands. Ten of the
-  twelve agents of batch 43 that did so left parts of it out.
+  in 43 of 328. Of 100 messages with a command, the new model puts several
+  commands, of any kind, into 45. The old one did so in 3. With searches that
+  saves turns. Claude Code, the program in which the agents run, had got a new
+  version on the same day as the model, so the model as the cause is likely and
+  not shown. And the wait was no program. It was a function that stood as text
+  in the skill, and each agent copied the text into its own commands. Ten of
+  the twelve agents of batch 43 that did so left parts of it out.
 method: >-
   1. The sentence once more, now in the workers' skill too, with the addition
   that it holds even where an agent is told to send independent calls together.
@@ -51,28 +51,32 @@ method: >-
   asked it for a longer one, it cut that down to its limit. The rule of
   November was only a sentence, and it had never been tested, since Opus 5.5
   hardly ever sent two calls together anyway. 3. An agent inside a running
-  workflow gets no message, and one that is stopped begins anew. But the
-  reviewer read its waiting function afresh from a file at each call. So the
-  coordinator changed that file: a wait that begins within two seconds of the
-  end of another returns at once and says why. The reviewer met this once and
-  then waited singly to its end. 4. Out of that came one script for all,
+  workflow gets no message, and by what was held that morning, one that is
+  stopped begins its work anew. But the reviewer had copied the waiting
+  function out of the skill into a file of its own, and each of its waits
+  loaded the function afresh from there. So the coordinator changed that file:
+  a wait that begins within two seconds of the end of another returns at once
+  and says why. The reviewer met this once and then waited singly to its end.
+  4. Out of that came one script for all,
   `explorations/coordinator/tools/wait.sh`, which agents call and do not copy:
   `wait.sh LOG [OTHER-LOG] [SECONDS] [-g PATTERN]`. The command that starts the
   program writes a last line `EXIT=<status>` into LOG, and the script returns
   when that line is there. The guard against a second wait is inside, and no
   wait lasts longer than 240 seconds, whatever is asked. Before it was written,
-  the waits of the past were read. In 3,160 of them the second wait of a
-  message had begun at most 0.8 seconds after the first had ended, and the wait
-  of a next message never sooner than 2.3 seconds, so two seconds tell them
-  apart. Of 133 waits of that morning only 42 had been plain, and the others
-  had a `tail`, `grep` or `ls` behind them. So the script prints the end of the
-  log itself and puts up with whatever is added, in place of a rule against it.
-  Each worktree keeps its own time of the last wait, so that agents do not
-  hinder each other. 5. Who waits was changed too. The reviewer, with the
-  largest context of the run, up to 690K tokens, had waited up to 86 minutes
-  for the last step of the gate, the full test run. Now it ends when it has
-  read the change. The gate's agent waits, with a context of 136K, and the
-  landing, the last stage of the batch, reads the gate's result.
+  3,160 waits of past batches were read in the transcripts. Where one message
+  held two waits, the second had begun at most 0.8 seconds after the first had
+  ended. A wait in the next message had never begun sooner than 2.3 seconds
+  after the last one. So two seconds tell them apart. Of 133 waits of that
+  morning only 42 had been plain, and the others had a `tail`, `grep` or `ls`
+  behind them. So the script itself prints the end of LOG, the last line of
+  OTHER-LOG and the lines of LOG that match PATTERN, and it puts up with
+  whatever is added, in place of a rule against it. Each worktree keeps its own
+  time of the last wait, so that agents do not hinder each other. 5. Who waits
+  was changed too. The gate is the full test run at the end of a batch. The
+  reviewer, with the largest context of the run, up to 690K tokens, had waited
+  up to 86 minutes for the last of its steps. Now it ends when it has read the
+  change. The gate's agent waits, with a context of 136K, and the landing, the
+  last stage of the batch, reads the gate's result.
 not_taken: >-
   A cache that lives an hour for agents too: the curator had ruled it out in
   November, since each write costs more. A worker on the old model under the
@@ -89,11 +93,15 @@ worked: >-
   and had left it to a sentence.
 open: >-
   Whether the script can learn when its message began, and so see another long
-  command before the wait. An answer that takes the model five minutes, some
-  35K tokens, outlasts the cache too, and in the workflow that brings the
-  record in line after a batch that was the cause of 36 of 38 losses. To
-  correct an agent at work through a file that it reads at each call was held
-  as a technique for a later talk.
+  command before the wait. An answer of some 35K tokens takes the model five
+  minutes to write, and so outlasts the cache too. The workflow that brings the
+  project's record in line after each batch had lost a context 38 times, and 36
+  of these losses came from such long answers. The curator wanted the way in
+  which the reviewer had been corrected, through a file that an agent at work
+  reads at each call, made into a technique of the skill, and put the talk
+  about it off. The same evening `wait.sh` got a first form of it: each wait
+  prints what the coordinator has written into `tmp/to-the-agents.txt` of the
+  main tree.
 from:
   wrong: b1992f93-ec6e.4 fb660cbd-dfa6.1 7a39d352-8130.2,3
   why: b38d6784-bb75.3,5 22f33f9d-05e5.1,2,3,4 7a39d352-8130.1
@@ -106,8 +114,9 @@ from:
   open: 7ecbfcdb-e87a.1,2,3
 commits: >-
   e126371c8c the sentence in the skill, be94621276 the script with its guard,
-  1eb4543dab two agents of the main tree kept apart; the guards of the autumn:
-  3a4aabdd3b fe8d8e5404 7e774ce223
+  a66fc09e30 each wait prints the coordinator's word, 1eb4543dab two agents of
+  the main tree kept apart; the guards of the autumn: 3a4aabdd3b fe8d8e5404
+  7e774ce223
 workers: >-
   ae579c2fbc71733e4 the sentence in the skill, a094bc9bf5d63bf1f the count over
   all runs, a94ade28458cc851c what agents append to a wait, ac7a3651bcab55185

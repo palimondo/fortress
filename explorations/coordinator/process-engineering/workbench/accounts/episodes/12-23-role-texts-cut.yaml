@@ -46,23 +46,25 @@ method: >-
   transcript of the worker. Then each restored sentence was weighed by one
   question: which wrong outcome does it stop, and does the workers' skill or
   another file that the same agent reads stop it already? Of 2.9K characters
-  1.2K stayed. One that stayed: a slowdown that correctness needs is no fault,
-  since without it a correct change is trimmed for speed. One that went: an
-  order to think harder, written into three files, since the file that all
-  agents read says it. 5. Of the curator's own rules four were to leave the
-  texts. The coordinator showed these with what does the work of each now: two
-  stand in the skill, one in the build file, one had lost its object. Its first
-  try was the link to the page, and the curator did not know what to look at
-  there. The second was five lines in the chat, and brought a yes.
+  1.2K stayed. One that stayed, in the skeptic's text: a slowdown that
+  correctness needs is no fault, since without it a correct change is trimmed
+  for speed. One that went: an order to think harder, written into three files,
+  since the file that all agents read says it. 5. Apart from what had been lost
+  by mistake, four of the curator's own rules were to leave the texts on
+  purpose. The coordinator showed these with what does the work of each now:
+  two stand in the skill, one in the build file, one had lost its object. Its
+  first try was the link to the page, and the curator did not know what to look
+  at there. The second was five lines in the chat, and brought a yes.
 worked: >-
   What an agent reads as its instructions went from 26.4K characters to 15.7K
   for a worker and from 27.9K to 13.8K for a skeptic. The judges' texts did not
   shrink, since they had been short. A corrected file reaches each agent that
   starts later, also in a run in progress. The shortening saves little by
   itself, about 3K tokens an agent by an estimate, where an agent writes 100K
-  to 200K before its first own step. What had made the batches slow and dear
-  lay elsewhere: waits that lost the context, whole suites run by workers, a
-  second gate for one test. Its gain is a text that says what a role is for.
+  to 200K tokens of context before the first step of its own work. What had
+  made the batches slow and dear lay elsewhere: waits that lost the context,
+  whole suites run by workers, a second gate for one test. Its gain is a text
+  that says what a role is for.
 not_taken: >-
   Agents that report which version of a file they had read. The curator struck
   it: in the rare case where it matters, git has the times.

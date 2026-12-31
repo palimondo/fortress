@@ -11,25 +11,29 @@ matter: >-
   follows. The curator had believed that this stage only merges finished work,
   and asked what takes 54 minutes in it.
 method: >-
-  A copy of the coordinator read the agent's transcript and gave each stretch
-  of time to the job whose log the agent was waiting for. It took two minutes.
-  It also held each job against the brief. The brief had asked for all of them
-  but one, the boot that is told of below. So the stage was slow by order and
-  not by a worker's fault.
+  A copy of the coordinator, an agent that starts with the coordinator's whole
+  conversation, read the merging agent's transcript and gave each stretch of
+  time to the job whose log the agent was waiting for. It took two minutes. It
+  also held each job against the brief. The brief had asked for all of them but
+  one, the boot that is told of below. So the stage was slow by order and not
+  by a worker's fault.
 wrong: >-
-  The 11 merges took seconds and had no conflict. Of the 53 minutes measured,
-  14.5 went into rows of the ledger, facts and sentences of the specification
-  for the rungs, and 7.5 into the report on the batch. 13 went by with nothing
-  but waiting for the team's 52 demo programs, which ran one at a time. 11 went
-  into the build and the rungs' own tests, which the gate runs again on the
-  same code minutes later. Batch 42d was no exception. In the twelve runs
-  before it, since 8 December, the stage had taken from 38 to 68 minutes. 3
-  minutes and 250K tokens went into a boot that was not the agent's. The boot
-  is the reading of skills and record with which the coordinating session
-  starts. The agent's context had filled and was compacted, and the hook that
-  speaks after a compaction told it to do this boot. The hook did not know a
-  worker from the coordinator. The batch's manual said that the boot is not the
-  agents', and the agent followed the hook.
+  The 11 merges took seconds and had no conflict. The transcript gave 53
+  minutes where the curator had asked about 54. Of these, 14.5 went into rows
+  of the ledger, facts and sentences of the specification for the rungs, and
+  7.5 into the report on the batch. 13 went by with nothing but waiting for the
+  team's 52 demo programs, which ran one at a time. 11 went into the build and
+  the rungs' own tests, which the gate runs again on the same code minutes
+  later. Batch 42d was no exception. In the twelve runs before it, since 8
+  December, the stage had taken from 38 to 68 minutes. 3 minutes and 250K
+  tokens went into a boot that was not the agent's. The boot is the reading of
+  skills and record with which the coordinating session starts. The agent's
+  context had filled and was compacted, and the hook that speaks after a
+  compaction told it to do this boot. The hook did not know a worker from the
+  coordinator. The manual of the batch workflow,
+  `explorations/coordinator/climb-batch-workflow.md`, said that after a
+  compaction an agent reads its brief again and that the coordinator's boot is
+  not for it. The agent followed the hook.
 why: >-
   Each part had come in for a reason and nobody had added them up. Closing a
   row of the ledger asked for its test to pass on the merged code, so the
