@@ -1,0 +1,86 @@
+episode: >-
+  A worker's result that never reached the curator's phone, and the question in
+  it was counted as unanswered: the transcript shows what was written and not
+  what a screen showed. The coordinator blamed that it had written the result
+  between two tool calls and made a rule of this (a result counts as delivered
+  only as the last text of a turn), though the picture of the screen shows that
+  three hours of its turns were missing
+when: 2026-09-22 to 2026-09-23
+matter: >-
+  When a worker finishes while the curator is away, the coordinator writes the
+  result into the conversation, and the curator reads it later on a phone. What
+  is written there is not always shown there. How does one notice, and what
+  helps against it?
+wrong: >-
+  On the evening of 22 September, at 22:28, a trial by a worker changed the
+  question on which the way to one library depended: how a compiled program
+  picks among generic functions at run time. The coordinator wrote the result
+  into the conversation and proposed the next worker, whom the curator was to
+  release with the word "scope". No answer came.
+
+  The next morning the curator, who had read back in the conversation, asked
+  for a check that no decision had been forgotten. A Sonnet worker went through
+  every question of that evening in the raw transcript and listed this one as
+  open. The coordinator reported that the result had been put to the curator,
+  who had never replied. The curator answered that no such result was to be
+  seen at that place. Told again that it had gone out at 22:28, the curator
+  sent a picture of the screen.
+why: >-
+  The coordinator looked at the picture and explained it so: the result had
+  been written as a text in the middle of a turn, before a command that
+  recorded it; the turn had ended with a dot, the coordinator's usual answer
+  when the platform reminds it of files that are not committed; and the phone
+  folds what stands before a turn's last text under a line such as "Used 2
+  tools, ran a command".
+
+  The raw transcript of that evening, its records from 21:50 to 00:51, does not
+  bear this out, and nobody held the picture against it. The turn of 22:28
+  ended with a text in words, which said that the coordinator was waiting for
+  the word "scope". No reminder came, and no dot. The picture shows neither
+  this last text nor the two short turns at 22:51 and 23:51. After the answer
+  of 21:51 it goes on with the check-in of 00:49. So everything of three hours
+  was missing, and all these turns had been set off by a notice or a timer and
+  not by a message of the curator's. What hid them is not known. It is not
+  enough that a text stands in the middle of a turn, or that a notice has set
+  the turn off: on the morning of the 22nd the curator had quoted a text of
+  which both are true.
+
+  The search could not find any of this out, since the transcript does not say
+  what a screen showed.
+done: >-
+  The coordinator put the result again, in plain words, in its answer to the
+  curator. The worker's note was corrected from "unanswered" to "never
+  delivered". The protocol got a line in its list of recurring mistakes: a
+  result counts as delivered only if it is the last text of a turn.
+worked: >-
+  What cleared it up was the curator's picture of the screen, after the
+  coordinator had said twice that the result had been sent. What got through
+  was the result once it stood in the answer to a message of the curator's. The
+  curator could now reply, named the two reports to be read, and gave the go
+  for the next worker a quarter of an hour later. The question had stood still
+  for eight and a half hours.
+open: >-
+  The new rule rests on the coordinator's explanation. The result of 22:28
+  would have been lost under it too, since the last text of that turn was lost
+  with the rest. Which other results of these days never showed up on the
+  phone, nobody looked up.
+from:
+  matter: ebff84da-1ce9.1 9f2a985e-c984.13
+  wrong: >-
+    ebff84da-1ce9.2,7 9f2a985e-c984.3,15 fbc828d2-3d46.1,4 c7bdb789-f52c.1
+    3a0855e5-25c3.2
+  why: e468cec7-c1b7.1 ec16d771-5d10.1 7e0b3719-8c86.3 a71b1035-dc39.1
+  done: 3a0855e5-25c3.3,10 e468cec7-c1b7.2,3 fa510e3f-9f48.1,2
+  worked: e468cec7-c1b7.1 d6340dfe-b5de.3,4,6
+  open: e468cec7-c1b7.3 ec16d771-5d10.1
+commits: >-
+  5c1defe400 the result, 4aa55b2c37 the note of the search, 20ceefd5eb the note
+  corrected and the line in the protocol
+workers: a338fd7cf2dd10375 the trial, a0f178da7d0aa5821 the search
+docs: >-
+  coordinator/postmortem-2026-09-19/evidence/open-at-compaction-2026-09-23.md,
+  reviews/mie-probes/dispatch-and-route-c.md
+phases: 20
+kind: >-
+  delivery to the phone, a silence taken for no answer, what a transcript
+  cannot show, a rule made from an explanation that nobody checked

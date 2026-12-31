@@ -1,0 +1,114 @@
+episode: >-
+  Wall-of-text spiral: the curator reads older answers one after another and
+  remarks on each, and each remark brings a long new answer, faster than
+  anybody can read; the way out, to restate each point on one list and hold
+  ("restate and hold"), had been found before and lost again, and since 23
+  September the protocol describes it step by step
+when: 2026-09-20 to 2026-09-23
+matter: >-
+  The curator often reads the coordinator's turns some time later, on a phone,
+  and dictates a remark to each. If every remark gets a full answer, text grows
+  faster than it can be read, and each answer opens new threads. How can the
+  coordinator take the remarks in without adding to the pile?
+wrong: >-
+  On the morning of 20 September the curator read the first results of the
+  post-mortem in this way. After some answers the curator stopped it, said that
+  it is the coordinator's job to protect the curator from this spiral, and
+  asked for a list and for very short acknowledgements until the reading was
+  done. On 21 and 22 September it began again, and on the 23rd the curator
+  asked that it be prevented for good.
+why: >-
+  The protocol had held a rule since August: hold the edits, acknowledge
+  briefly, work through the remarks as a batch when told. It did not say what
+  the coordinator does with a single remark, nor how one sees that this kind of
+  reading has begun. The way that had worked on 20 September stood only in the
+  boot note, which is written anew at each compaction. So the curator had to
+  describe it from memory.
+method: >-
+  Two Sonnet workers dug it out of the transcripts. The first looked for the
+  cases, with the curator's words, the length of the answers before and after,
+  what then helped, and whether a rule on file had been kept. The second looked
+  for the way itself: how points had been restated, how the list was worked
+  through afterwards, and what went wrong where the way had been skipped. Its
+  brief gave the curator's description only as the shape to search for.
+
+  The rule was written twice within a quarter of an hour. The first wording,
+  from the first worker's note, let the list begin at the word "hold". The
+  second worker found that two of the good runs had begun without this word, so
+  the second wording begins at the kind of reading:
+
+  1. The sign is a remark to an older turn, and then another. The coordinator
+  does not wait for the word "hold".
+
+  2. Each point goes on one running list, in the curator's order, in a few
+  plain words of the coordinator's own: what was meant, not the sentence, and
+  no argument about it.
+
+  3. The answer is the new lines of the list and that the coordinator is
+  holding.
+
+  4. A point is named by a short phrase later, never by its number alone. On 20
+  September a plan that spoke of items 18 and 13 had meant nothing to the
+  curator.
+
+  5. Work that comes in meanwhile is reported in a line.
+
+  6. When the curator has finished reading, the list is worked through, one
+  point a message.
+
+  A direct question among the remarks stands only in the first wording, which
+  allowed a longer answer to it. In practice it got its full answer at once, on
+  both days.
+worked: >-
+  On 20 September the curator read down to the end within two hours of holding.
+  18 points stood on the list, and by the coordinator's check none was lost. It
+  was not a quiet stretch: a worker counted eleven answers of 365 to 2,145
+  characters in one hour of it. Most of them answered direct questions or
+  reported results.
+
+  On the 23rd the way was used at once. A remark got one to eight lines and the
+  word that the coordinator is holding. Saying a point back also corrected the
+  coordinator's own list. There a proposal stood as waiting for a yes, the
+  first six of nine options for the batch script. The curator, coming to that
+  line, said that these options had never been understood, and the proposal was
+  struck.
+
+  The list has two dangers, and both showed on 21 September. A point on it can
+  serve as a reason not to look at it: the coordinator had carried one matter
+  along, and brought it up, without having read the review behind it. And what
+  is said outside the list gets lost: the coordinator had mentioned some errors
+  in slicing arrays, which microGPT needs, only beside other things, and nobody
+  came back to them until the curator asked. So whatever is said in this kind
+  of reading goes on the list, and a point that stands there is not yet
+  answered.
+
+  The curator had wanted to try whether Sonnet, a cheaper model, is good enough
+  for searches of the transcripts. It was. The first of the two workers used
+  some 180K tokens, as many as an Opus worker for a search of the same kind,
+  and the next such search went to Sonnet as well.
+open: >-
+  Each time it was the curator, and not the coordinator, who noticed that the
+  spiral had begun.
+from:
+  matter: 02cef57f-f705.19 3a6040fd-001c.1,2
+  wrong: >-
+    3a6040fd-001c.1,2,13,14 05096164-1591.1 a71b1035-dc39.4 02cef57f-f705.19,29
+  why: 61e14581-a6d4.8,9,10 02cef57f-f705.22
+  method: >-
+    02cef57f-f705.22,23 61e14581-a6d4.7,8,9 ca7a0e8b-61d1.1,2 39ef02d4-0a2d.1,2
+    3d439130-1603.1,2 87f19cde-9678.10,11 26ef5fc7-3e17.1,2 c937eda8-25e9.1
+  worked: >-
+    a8f646c0-386d.1,2 36c9422f-e9d4.7 5850283b-50eb.1,8 2b807337-9609.5,6
+    5214f2d2-8d7b.1,3 34d38110-db45.2 c4ddb9ab-afed.1 47ef656f-d5f0.4
+    e69aa7fe-ebf9.1 4e0ecf91-c256.5 80e33a92-b410.2,3 ca7a0e8b-61d1.3,4
+    02cef57f-f705.23
+  open: 3a6040fd-001c.1 05096164-1591.1 02cef57f-f705.19
+commits: >-
+  050ae4f4c0 the boot note of 20 September, c754a305ba the first wording in the
+  protocol, 3cf0773786 the steps
+workers: a64276c9c04083c66 the cases, a9979e7d31b2cf9d7 the way itself
+docs: >-
+  coordinator/postmortem-2026-09-19/evidence/wall-of-text-spiral.md,
+  coordinator/postmortem-2026-09-19/evidence/restate-and-hold.md
+phases: 21, 20
+kind: walls of text, a way that worked and was lost, remarks that need a place

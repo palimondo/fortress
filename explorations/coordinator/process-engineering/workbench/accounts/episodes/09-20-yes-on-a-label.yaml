@@ -1,0 +1,112 @@
+episode: >-
+  Asks, how the curator is asked for a go: the coordinator asked for a yes to
+  names such as "decision F", so that work could run overnight, and did not say
+  what the work does, what it touches and what a yes commits to; the curator
+  gave none. Since then an ask holds all this in the message itself, one ask a
+  message, and a hard matter is first taught in short lessons in which nothing
+  is asked
+when: 2026-09-20 to 2026-09-22
+matter: >-
+  Workers and batches that need the curator's go stand still until it comes. On
+  the evening of 20 September the curator asked which decisions have to be
+  taken so that a batch can run through the night. What must an ask contain so
+  that the curator can decide from it?
+wrong: >-
+  The coordinator, just booted after a compaction, asked for three things at
+  once: a yes to one library for interpreter and compiler, the acceptance of a
+  new stage of the gate in the place of a failing test, and the go for a batch.
+  Beside them stood the question whether one line in the library's tower of
+  number types is kept or not. Some twenty minutes later came the request for a
+  yes to "decision F". The curator asked what decision F is, could not see what
+  the work would do nor what follows from a yes, and gave no yes at all. The
+  curator wanted to say yes, and called this a pressure to approve without
+  understanding, another failure than the decisions that had been taken without
+  a yes the day before.
+
+  The answers were wrong besides. The coordinator said that nobody had yet
+  looked into the type checker to see how much work the sizes in types are,
+  while a plan of 677 lines on exactly this lay on file. It also described
+  decision F wrongly.
+why: >-
+  By the coordinator's own account the length of the messages was not the
+  trouble. It had booted from summaries and had not opened the design documents
+  behind them. The note that it had written for itself before the compaction
+  said that the next turn is the curator's yes, and so it worked at getting the
+  yes, where understanding was missing. The names came from its own shorthand
+  and from a review that had lettered its six questions A to F, a list that the
+  curator did not have at hand.
+
+  A rule on file did not prevent it. The same note said that decisions are put
+  one at a time, each with what it changes, and that no point is named by its
+  number alone. The first message after the boot put three.
+
+  Nor did the coordinator know what the curator had already said on the matter.
+  Asked for the curator's own earlier doubts about the new stage of the gate,
+  it gave them from the summary of the compaction, since no file held them, and
+  a worker had to dig them out of the transcript.
+done: >-
+  1. A rule in POSITIONS. An ask says in the message itself what the worker
+  would do, what comes out, what it touches in the tree, what it costs, what a
+  yes commits the curator to and what a no costs. One ask a message. No name
+  stands in the place of an explanation, and a new name is explained in the
+  sentence that uses it. The recommendation comes last, in one line, after an
+  explanation that stands without it.
+
+  2. No batch ran that night. One worker ran, on the curator's word, which
+  gathered evidence and changed nothing in the tree.
+
+  3. For the sizes in types the coordinator read the plan whole and gave three
+  lessons, a message each: what a size in a type is and why the checker crashes
+  on it; what the plan would change, with the two choices that it leaves open;
+  what a trial built beside the tree would answer, and what not. Each lesson
+  ended with the subject of the next, and the curator said when to go on. The
+  second named both choices with their options and said that neither was asked
+  yet.
+
+  4. The library's tower of number types the curator had once understood from
+  the coordinator and now did not. A worker was sent to find the earlier
+  explanation in the transcript, with its direction, and the words that the
+  curator had used back. It had begun with the smallest type and gone up. The
+  new one had gone from the top down and used a new word for the matter. The
+  coordinator went back to the old order and the old words.
+worked: >-
+  After the second lesson the curator took one of the two choices without
+  having been asked, what the checker does with a size parameter that a
+  declaration names and never uses. The curator said that the other choice was
+  not clear, and ordered the trial. This trial was what "decision F" had stood
+  for. The third lesson explained the other choice again. It turned out to be
+  one inside the checker's code, and the coordinator took it over.
+
+  The rule did not hold everywhere. On 22 September three of the letters, A, B
+  and D, stood in two messages again. The curator said that they tell nothing,
+  and only then did the coordinator write out in words what each of the six
+  letters stands for.
+open: >-
+  Nothing but the coordinator's own attention keeps a name of its shorthand out
+  of an ask.
+from:
+  matter: de5b201f-f56e.4 8cb4ca03-843e.4,7
+  wrong: >-
+    8cb4ca03-843e.8,10,11,16 7bb245db-21d3.7 f59e4e2c-15db.2,3,9,10,11
+    05096164-1591.3,4,5,6,10 20aae468-daf1.2,5 fed1cf37-f8a8.1,2
+    47ef656f-d5f0.1,2,10
+  why: >-
+    a35a8058-222b.1,2 47ef656f-d5f0.4,5 173ac179-f9c3.7 039c3761-98c3.1
+    cbe8cdf4-8cac.1 1466dc59-a1e0.9 8cb4ca03-843e.7
+  done: >-
+    a35a8058-222b.4,5,6,7,9 58995c15-4abc.1 47ef656f-d5f0.6,7,8,9
+    9d34c0a8-10cc.1 3f30b9da-c1a3.2 f40549c2-72f9.1,5,6,7,10 c22650b0-bb35.7,8
+    130c4b91-5493.1,2
+  worked: >-
+    66d11883-ded2.2,3,4 d716ec8f-5c5c.1,4,5,6 5a1c12d0-e736.3 c95d99f3-2ca1.6
+    1466dc59-a1e0.9
+  open: 5a1c12d0-e736.3 c95d99f3-2ca1.6
+commits: >-
+  050ae4f4c0 the note of the evening of 20 September, 43d4607a76 the rule,
+  7519fe376c what came of the lessons
+workers: a798ad88c4084e234 the earlier explanation of the number types
+docs: reviews/nat-checking-plan.md
+phases: 20, 21
+kind: >-
+  how a go is asked for, shorthand in place of an explanation, summaries taken
+  for knowledge

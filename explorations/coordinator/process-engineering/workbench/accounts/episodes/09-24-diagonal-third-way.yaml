@@ -1,0 +1,135 @@
+episode: >-
+  The diagonal matrix of microGPT (`Diag`), or how a choice stays between the
+  two ways that somebody wrote down first: for nine days every worker and the
+  coordinator chose between a fast special object and a slow true matrix; the
+  library's own way, a method that a subtype overrides, gives both and was
+  found only through the curator's questions. Three rules for briefs and design
+  choices came of it
+when: 2026-09-24 to 2026-09-26
+matter: >-
+  microGPT scales each row of a matrix by a number of its own, which it writes
+  as the product with a diagonal matrix. The library has no diagonal. The
+  product is fast if the operation knows that all other entries are zero. How
+  is the diagonal to be declared so that it is a matrix like others and fast as
+  well? The question lay in one of the 25 decisions that the curator was to
+  approve afterwards.
+wrong: >-
+  On 15 September a first review had measured two ways for the diagonal, a
+  small object with a fast operator of its own and a matrix that answers zero
+  for most entries. The first went into the code. On 19 September a worker
+  turned it into the second, which was 13 to 54 times slower on this line, in
+  the same commit that took six operators out of microGPT's code.
+
+  On the 24th the coordinator put this commit to the curator as a consequence
+  of an approved change, named the slower product as "the one trade inside it",
+  and advised to approve it. The curator did not understand it and asked to be
+  taught from the multiplication of matrices on. Only while teaching did the
+  coordinator say that this was not one decision but two. The six operators had
+  to go, since they clashed with the library's new ones. The product with the
+  diagonal clashed with nothing, by the coordinator's reading, and a measured
+  choice had been reversed.
+
+  Now the coordinator advised to go back to the first way. The curator asked
+  whether a diagonal should not be a kind of matrix. The coordinator answered
+  with the rule that forbids it: beside the library's matrix product the
+  interpreter refuses a second operator for a type that is itself a matrix. The
+  curator asked once more why it cannot be a matrix with a fast product of its
+  own. Then the coordinator saw a third way, which nobody had tried. The
+  library's operator only calls the method `mul` of its left operand, and a
+  subtype can override that method.
+why: >-
+  By the coordinator's account all had reasoned within a frame that the first
+  review had set. It had measured two ways and written the winner into a
+  comment in the source, and each later reader took these two for all there
+  are. The coordinator had also passed over a step of its own method for such
+  questions, to look how the library itself does the same thing.
+
+  What the coordinator told the curator, that the worker of 19 September had
+  turned the measured choice round, is only half of it. The worker's brief had
+  ordered it. The order came from a review of that day, which had listed the
+  speed as the only reason for the fast operator, called this reason
+  irrelevant, since the curator had just said that the speed of the interpreter
+  decides nothing, and proposed the slow matrix as part of the smallest repair.
+  But this slowness was not the interpreter's: the same needless
+  multiplications would have been done in a compiled program. After the change
+  one of the two programs ran twice as long. The coordinator reported this on
+  the same evening as a number that the curator should see and not judge.
+done: >-
+  A worker tried the third way in both programs that were being kept up, C4 and
+  the APL version. Its brief named the override first and the old operator as
+  the way back if the interpreter refused.
+
+  Three rules in the protocol:
+
+  1. A brief describes the problem and not the solution expected. "The product
+  of the diagonal is too slow, restore a fast one" is good. "Drop what the
+  library serves" is not, since it tells the worker where to stop looking.
+
+  2. Before a choice of design comes to the curator, a worker who has not read
+  the revival's earlier notes gets only the problem and the sources, and lists
+  every way that the language and the library offer. The choice is built from
+  this list.
+
+  3. If a rule blocks a way, the brief or the answer also says how the library
+  itself gets along under this rule. Here the interpreter refuses a second
+  operator, and the library gets along by overriding methods.
+not_taken: >-
+  To write the three rules anew, each with what triggers it, what it asks for
+  and who checks it. The coordinator advised this after another model had
+  judged its first draft of them to be slogans. The curator left the plain
+  wording as it stood. Also not taken: a check in the script of the climb batch
+  that refuses a brief which names a solution, since telling the two apart
+  needs judgement.
+worked: >-
+  The override ran at the first attempt. In each of the two programs all 40
+  checks passed. On the line in question it takes 14 milliseconds, the old
+  operator 13, and the plain matrix some 210.
+
+  The second rule was first used in the night to 26 September, on two questions
+  that held up a rung of climb batch 4, which was to revise the specification.
+  For each the plan of the batch had offered four ways. Two workers, one for
+  each question, were forbidden to read the plan and told to list the ways from
+  the sources first.
+
+  The first question was how the revised specification marks a passage that the
+  revival has changed. The plan had set a chapter of changes, a note at the
+  passage and others against each other. The worker found that the original
+  team had used several of them together, and that a note made with the
+  specification's own command for notes would be read as one of the team's.
+
+  The second was what becomes of the examples in the specification that the
+  type checker will refuse. The plan had named three. The worker found more, in
+  the chapters on the language, on the library and in an appendix.
+open: >-
+  Nobody but the coordinator, while it writes, sees whether a brief names a
+  solution. How large a choice has to be for the second rule was not said.
+from:
+  matter: 40222faf-cd95.1,2,8 cf1f05a1-adb4.3 228236e2-ddf9.3
+  wrong: >-
+    49b6bfa3-4881.7 1157d593-f13e.1,3,6 09643e55-74d8.4,9
+    40222faf-cd95.6,7,8,10 cf1f05a1-adb4.3,6 d4c3815c-4a83.4,6
+    228236e2-ddf9.1,3 2da0360a-6fa8.1,2
+  why: >-
+    6c2d6300-c228.2 677a39ec-29ba.4,5,6,7 2584127e-2f8f.6 6620d095-7f3f.3
+    006b0bd0-2597.7 40222faf-cd95.6 9f7b988c-2fdb.3
+  done: >-
+    2da0360a-6fa8.5,6 56c84274-2880.1,3,4 5ce69c9d-b17c.4,5,6 5eccd10c-9325.1
+    1413e8ce-f5ef.1
+  not_taken: 0db9e7b5-32d1.2 2584127e-2f8f.2,10,11,12 c741bb1e-d10b.1
+  worked: >-
+    f1227d90-6d0e.1 191441f3-8afe.1 e5cc7c57-cbf9.3,4,5,6,7,8 20907372-e80c.1
+    530fedb9-1e92.2 5c85a39c-6909.1,5 46818c0b-13a2.6,7
+  open: 2584127e-2f8f.3
+commits: >-
+  8590d7a9e8 the change of 19 September, 0b4568a3d5 the first rule, 38829a6368
+  the three rules, 405a31b0ed the override, 9e288c508d the first list
+workers: >-
+  a49e1ecbcab1606ad the change of 19 September, a19bab3367a0d0ee6 the override,
+  ae8b08ad9d6070dbd aff924743a512c5fa the two lists
+docs: >-
+  run-c4/probes/vocabulary/diag-override.md, reviews/c4-flatarrays-review.md,
+  reviews/spec-change-form.md, reviews/spec-refused-examples.md
+phases: 20, 22
+kind: >-
+  a choice between the ways that somebody wrote down first, the library's own
+  practice overlooked, a brief that names the solution
