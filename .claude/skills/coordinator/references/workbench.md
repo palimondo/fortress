@@ -25,8 +25,6 @@ The workbench is one ground for every study of how the revival works. A memory o
 
 **A study ends in something that is done differently, and the next one can find it.** What it found goes into a skill or a tool, and the held points that it settles leave their list. A line in PLAN says when somebody looks whether it helped. Its finds lie on the workbench as a lens. `STUDIES.md` has a line on it under each question that it answers, and its report has a line in INDEX.
 
-What you owe him, or what he agreed to, is asked from the lenses that hold the readers' marks: `references/analysis.md`, "Asking what is owed".
-
 ## The lenses
 
 Pick a lens by the question that it answers. `references/analysis.md`, "Finding out what happened", has the paths of the programs, and says how far the lenses reach.
