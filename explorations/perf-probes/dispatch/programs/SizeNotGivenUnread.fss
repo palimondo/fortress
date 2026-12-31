@@ -1,0 +1,24 @@
+(* Declarations whose size or operator nothing at the call gives, and whose bodies do not read it: compiled they ran before, and now they stop with a message. *)
+component SizeNotGivenUnread
+export Executable
+ee[\nat n\](x: ZZ32): ZZ32 = 1
+ee(x: Any): ZZ32 = 2
+object Ob
+  m[\nat n\](x: ZZ32): ZZ32 = 1
+  m(x: Any): ZZ32 = 2
+end
+trait Tr
+  k[\nat n\](self, x: ZZ32): ZZ32 = 1
+  k(self, x: Any): ZZ32 = 2
+end
+object To extends Tr end
+op[\opr ODOT\](x: ZZ32): ZZ32 = 1
+op(x: Any): ZZ32 = 2
+run(): () = do
+    z: Any = 5
+    println("" || ee(z))
+    println("" || Ob.m(z))
+    println("" || k(To, z))
+    println("" || op(z))
+end
+end

@@ -1,0 +1,10 @@
+(* A generic varargs functional method beside a plain one of two parameters: walk answers differently from run to run. *)
+component WalkChoiceVaries
+export Executable
+trait Tally
+    tally[\T extends Object\](self, xs: T...): String = "generic " || |xs|
+    tally(self, a: ZZ32, b: ZZ32): String = "two ZZ32"
+end
+object One extends Tally end
+run(): () = println(tally(One, 1, 2))
+end

@@ -1,0 +1,14 @@
+(* The checker refuses override on a generic method that has the very header of the one that it overrides. *)
+component OverrideOfSameHeader
+export Executable
+trait Tally
+    over[\T extends Object\](a: T, b: T): String = "Tally"
+end
+object One extends Tally
+    override over[\T extends Object\](a: T, b: T): String = "One"
+end
+run(): () = do
+    t: Tally = One
+    println(t.over("a", "b"))
+  end
+end

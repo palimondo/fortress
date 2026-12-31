@@ -1,0 +1,32 @@
+(* A generic override whose one parameter takes the two values of the method that it overrides, called with a written static argument that takes the values one by one. *)
+component OverrideAtWrittenArgument
+export Executable
+
+shown(x: Any): String = typecase x of
+    a: ZZ32 => "one"
+    p: (ZZ32, ZZ32) => "two"
+    else => "other"
+  end
+
+trait T
+    plain(a: ZZ32, b: ZZ32): String = "T"
+    generic[\X extends Object\](a: X, b: X): String = "T"
+end
+
+object O extends T
+    override plain[\Y\](x: Y): String = "generic " || shown(x)
+    override generic[\Y\](x: Y): String = "generic " || shown(x)
+end
+
+within[\X extends Object\](t: T, x: X): String = t.generic(x, x)
+
+run(): () = do
+    t: T = O
+    n: ZZ32 = 3
+    println(t.plain(n, n))
+    println(t.generic(n, n))
+    println(t.generic[\ZZ32\](n, n))
+    println(within[\ZZ32\](t, n))
+end
+
+end
