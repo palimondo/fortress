@@ -1,8 +1,7 @@
 episode: >-
-  Does a full context make the coordinator worse (the "dumb zone"), and should
-  it be compacted earlier for that? Its mistakes were counted against the size
-  of the context at each turn: about one turn in three held a mistake that
-  somebody named, from 250K tokens up to the compaction at 785K, with no rise
+  Does a full context make the coordinator worse (the "dumb zone")? About one
+  turn in three held a mistake that somebody named, from 250K tokens up to the
+  compaction at 785K, with no rise
 when: 2026-12-25
 matter: >-
   The curator held that the coordinator gets worse as its context fills, and
@@ -72,4 +71,4 @@ commits: 5502269118 the report
 workers: a0942f23e1140db15 the count
 docs: coordinator/process-engineering/full-context-2026-12-25/REPORT.md
 phases: 104
-kind: context of the coordinator, a belief put to the count
+kind: boot and context, studies of the past work, claim without a look

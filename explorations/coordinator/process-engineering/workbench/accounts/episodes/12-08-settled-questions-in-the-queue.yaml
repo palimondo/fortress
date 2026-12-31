@@ -1,9 +1,7 @@
 episode: >-
   Review queue triage: 77 of the 102 questions that waited for the curator were
-  settled or stale, and behind 33 of them a wrong default had landed, since
-  every role asked whether the record names an answer, and none whether two
-  defensible answers are left; that test now stands in the brief of each batch
-  role
+  settled or stale, behind 33 of them a wrong default had landed; a test
+  whether two defensible answers are left now stands in each brief
 when: 2026-12-08
 matter: >-
   The review queue holds the questions that wait for the curator's word.
@@ -120,5 +118,5 @@ docs: >-
   reviews/batch-38c-review.md
 phases: 84
 kind: >-
-  questions that are none, a rule read by the letter, a test for what reaches
-  the curator
+  questions and decisions of the curator, rule followed by its letter, on file
+  and not used

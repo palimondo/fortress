@@ -1,8 +1,7 @@
 episode: >-
   The coordinator's recurring mistakes and broken agreements counted over the
   whole conversation: 53 noticed mistakes for 100 messages of the curator's,
-  about level since August in spite of all rules; where agreements get lost,
-  and which mistakes a reminder can and cannot reach
+  about level since August in spite of all rules
 when: 2026-12-24 to 2026-12-25
 matter: >-
   The held list, where the coordinator keeps the curator's points for later,
@@ -121,6 +120,4 @@ docs:
   coordinator/process-engineering/workbench/evidence/index-2026-12-24/\
   fable-studies-review.md"
 phases: 103, 104
-kind: >-
-  mistakes that come back, does a rule help, agreements lost on the way into
-  the work, a study that loses its last step
+kind: studies of the past work, rule known and not followed

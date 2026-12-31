@@ -1,10 +1,7 @@
 episode: >-
   Why FACTS grows: the role file of the climb batch asked each rung for "the
-  FACTS entry that the change earns", every one of 288 rungs since October
-  handed something in for it, and nobody asked whether a fact is still needed
-  once its gap is closed. Now the batch's record writer asks. At climb batch 46
-  more entries were taken out than before, but only 1 of 15 new drafts was
-  refused
+  FACTS entry that the change earns", and all 288 handed something in; now the
+  record writer asks whether a fact is needed
 when: 2026-12-25 to 2026-12-26
 matter: >-
   FACTS holds what is true of the tree and changes what a later worker or the
@@ -166,5 +163,4 @@ docs:
   coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/\
   01-never-worked.md"
 phases: 106, 107
-kind: >-
-  record that grows back, an instruction that asks each for one, a missing end
+kind: the record, climb batch, store that only fills

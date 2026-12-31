@@ -1,8 +1,7 @@
 episode: >-
   Gather, the stage that merges the rungs of a climb batch, took 54 minutes
   though the merges took seconds: demos one at a time, tests that the gate
-  repeats right after, record work, and a compaction hook that sent the worker
-  through the coordinator's boot
+  repeats, record work, and a hook that sent the worker through a boot
 when: 2026-12-22 to 2026-12-23
 matter: >-
   When all changes of a climb batch, the rungs, are done, one agent merges
@@ -79,6 +78,4 @@ workers: >-
   changes
 docs: reviews/batch-43-review.md, coordinator/CLIMB-BATCH-43.md
 phases: 98
-kind: >-
-  time of a batch, test runs that repeat each other, a hook that speaks to the
-  wrong agent
+kind: climb batch, waste of tokens or time

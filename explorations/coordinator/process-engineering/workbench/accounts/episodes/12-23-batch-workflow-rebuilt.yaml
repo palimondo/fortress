@@ -1,8 +1,7 @@
 episode: >-
   Batch workflow rebuilt in one day: the record written beside the gate, small
   jobs beside the test suites, a repair that repeats only what it can change;
-  each layer of trials found faults that the one before had missed, and the
-  first real run met two old time limits that nobody had looked at
+  each layer of trials found new faults
 when: 2026-12-23 to 2026-12-24
 matter: >-
   The workflow that lands a climb batch is one script that sends agents out:
@@ -119,6 +118,4 @@ docs: >-
   reviews/workflow-redesign-2026-12-23/evidence/10-build/NOTES.md,
   coordinator/evidence/climb-batch-44-rehearsal.md, reviews/batch-44-review.md
 phases: 98
-kind: >-
-  redesign of a grown process, trials of a workflow before its first run, time
-  of a batch
+kind: climb batch, new way of working, waste of tokens or time

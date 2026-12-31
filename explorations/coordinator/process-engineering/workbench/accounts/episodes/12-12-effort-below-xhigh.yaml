@@ -1,7 +1,6 @@
 episode: >-
   Effort level of the coordinator and its workers: after a change of model the
-  session ran at `high` and not at `xhigh` for four and a half days, and each
-  Opus worker whose launch named no effort ran at `medium` or `high`; nobody
+  session ran at `high` and not at `xhigh` for four and a half days, and nobody
   noticed until the curator asked
 when: 2026-12-12 to 2026-12-18
 matter: >-
@@ -71,4 +70,4 @@ commits: >-
   1f136335f2 the check before the launch, 4d309329e0 the check in the skill,
   dd8b529769 the curator's reading of the cause
 phases: 92
-kind: a setting that slips without a sign
+kind: models and effort, failure without a sign

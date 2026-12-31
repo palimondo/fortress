@@ -1,9 +1,7 @@
 episode: >-
   Clarity workflow forgotten (`record-clarity`, which rewrites entries of FACTS
-  by number): facts from probes and reviews had never been cleaned up, and
-  nobody thought of the tool that does it, since the coordinator's skill held
-  the duty, the tool and the occasion in three places. Then 46 such facts were
-  sent through it. They became truer and lasting, but not shorter
+  by number): facts from probes and reviews had never been cleaned up; 46 sent
+  through it became truer, but not shorter
 when: 2026-12-25
 matter: >-
   Workers write facts as they come to them, and the record landing, a workflow
@@ -157,5 +155,4 @@ docs:
   coordinator/tools/record-clarity/README.md,
   coordinator/postmortem-2026-11-24-record-regrowth/evidence/WORKFLOW-DIFF.md"
 phases: 106
-kind: >-
-  a tool that nobody calls, record that has to be true, a duty without a moment
+kind: the record, on file and not used

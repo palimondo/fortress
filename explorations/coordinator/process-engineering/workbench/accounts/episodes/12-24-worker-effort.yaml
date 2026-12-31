@@ -1,9 +1,7 @@
 episode: >-
   Reasoning effort of the workers: every Opus worker ran at `xhigh` by the
   project's own rule, two levels above the start that Anthropic names for Opus
-  5.6, and nobody had tested whether it pays; what the documentation and the
-  system card say, what the reading trials measured, and why a lowered session
-  lowers a whole batch
+  5.6, and nobody had tested whether it pays
 when: 2026-12-24 to 2026-12-25
 matter: >-
   The curator wanted two large studies run with a model and an effort that fit
@@ -78,6 +76,4 @@ docs: >-
   reviews/opus-5-6-system-card-2026-12-24.md,
   coordinator/process-engineering/workbench/failures/README.md
 phases: 103, 104
-kind: >-
-  choice of model and effort, a rule that nobody had tested, a setting that is
-  inherited unseen
+kind: models and effort, workers and briefs, practice that nobody decided

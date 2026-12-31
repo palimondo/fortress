@@ -1,8 +1,7 @@
 episode: >-
-  Ban on pushing while a climb batch is merged and tested: it was the
-  coordinator's own and went against the curator's rule since August, that
-  whoever makes a thing commits it by name and pushes it at once; a study of
-  523 messages settled where it came from, and it left all texts on 28 December
+  Ban on pushing while a climb batch is merged and tested, the coordinator's
+  own and against the curator's rule since August that whoever makes a thing
+  pushes it at once; it left all texts on 28 December
 when: 2026-12-25 to 2026-12-28
 matter: >-
   A climb batch is merged in the main folder, then tested there for an hour or
@@ -130,5 +129,5 @@ workers: a7cf6aed591f7152b the study, a147e1c602dc8d766 the change of the texts
 docs: coordinator/process-engineering/commit-and-push-2026-12-26/REPORT.md
 phases: 107
 kind: >-
-  a rule of the coordinator's given as the curator's, a dispute settled from
-  the sources, a refusal that was not told
+  container and platform, skills and rules of work, the curator's word lost or
+  bent

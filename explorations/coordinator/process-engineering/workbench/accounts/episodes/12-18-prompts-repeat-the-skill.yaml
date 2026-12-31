@@ -1,10 +1,7 @@
 episode: >-
   Role prompts of the batch script that repeat the worker skill
-  `fortress-repo`: one changed rule, test first (P-102), had to be changed
-  again in 31 passages and reached them 15 hours late. A count of the rules in
-  the prompts and a map of some twenty processes showed that, by the script's
-  own rule of those days, the texts with the least review won over the skill;
-  since then a prompt is to hold only what belongs to the role
+  `fortress-repo`: test first (P-102) had to be changed again in 31 passages,
+  15 hours late; since then a prompt holds only what belongs to the role
 when: 2026-12-18 to 2026-12-19
 matter: >-
   An agent of a climb batch works by three kinds of text: the skill
@@ -176,6 +173,4 @@ docs: >-
   reviews/batch-42b-review.md,
   coordinator/process-engineering/held-list-loop-2026-12-16.md
 phases: 93, 96
-kind: >-
-  one rule in many texts, rule that the curator never gave, map of the
-  processes
+kind: climb batch, skills and rules of work, one thing in several places

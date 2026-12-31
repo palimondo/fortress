@@ -1,9 +1,7 @@
 episode: >-
   P-180, fix known gaps as the work goes: the order that a change also mends
-  the open gap ledger rows of the files it edits did not steer the batches. It
-  had been written down with a way out, the plan of climb batch 37 made that a
-  ban, and the rest stood in one copied line that a shorter plan for climb
-  batch 43 lost without anybody seeing it
+  the open gap ledger rows of the files it edits was written with a way out,
+  turned into a ban, and lost in a shorter plan
 when: 2026-12-28 to 2026-12-31
 matter: >-
   On 24 November the curator had made it a standing rule that defects are fixed
@@ -153,6 +151,4 @@ docs:
   coordinator/process-engineering/next-steps-2026-12-31/skills-settled.md,
   reviews/process-dead-ends-2026-11-23.md"
 phases: 108, 110
-kind: >-
-  an order lost on its way, a rule that lives in a copied line, a wrong cause
-  corrected
+kind: gap ledger, climb batch, the curator's word lost or bent

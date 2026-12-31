@@ -1,10 +1,7 @@
 episode: >-
   How much of the subscription's week is used, the weekly limit: the
-  coordinator's estimates were off by up to half until a script read every
-  usage screen that the curator had pasted and fitted them against what all
-  sessions had spent; since then `workbench.py --week` gives the percent; it
-  was right at the next screen that night and two points too high the next
-  morning
+  coordinator's estimates were off by up to half, until a script was fitted to
+  the usage screens that the curator had pasted (`workbench.py --week`)
 when: 2026-12-24 to 2026-12-25
 matter: >-
   The week's tokens lapse at its reset, and the curator wanted them spent on
@@ -81,6 +78,4 @@ workers: >-
   session
 docs: coordinator/process-engineering/workbench/DESIGN.md
 phases: 103, 104
-kind: >-
-  cost of the work, an estimate that has to be calibrated, script made on the
-  spot
+kind: container and platform, measuring, claim without a look

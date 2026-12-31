@@ -1,8 +1,7 @@
 episode: >-
-  Test first as a ritual, which the curator called cargo cult: a failing test
-  was demanded for the compiler's unstable output, for clean-ups, a rename and
-  moved tests, where no program behaves wrongly; since then three questions
-  stand before each test or check that goes into a brief or a plan
+  Test first as a ritual (cargo cult): a failing test demanded for unstable
+  compiler output, clean-ups, a rename and moved tests, where no program
+  behaves wrongly; now three questions stand before each test
 when: 2026-12-16 to 2026-12-17
 matter: >-
   The compiler wrote different class files from one compile of the same source
@@ -135,4 +134,4 @@ docs:
   compile-ladder/fix-deterministic-compile/REPORT.md,
   reviews/jvm-name-collisions-2026-12-17/RANKED.md"
 phases: 92
-kind: a check with nothing to catch, a rule applied without its reason
+kind: tests and gate, skills and rules of work, rule followed by its letter

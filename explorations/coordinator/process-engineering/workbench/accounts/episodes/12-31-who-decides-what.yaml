@@ -1,9 +1,7 @@
 episode: >-
   Who decides what, the decisions that the curator keeps and those that go on
-  without them: the coordinator had asked the curator, although the answer
-  stood on record; a worker gathered it kind by kind from the curator's own
-  words, found seven places where the skills and decisions said more or less
-  than that, and the seven were corrected
+  without them: gathered kind by kind from the curator's own words, with seven
+  places where skills and decisions departed from them
 when: 2026-12-31
 matter: >-
   After a round of work on the process the coordinator put three questions to
@@ -49,7 +47,7 @@ method: >-
   4. It searched by the phases of the talk that deal with decisions, then by
   the marked agreements, and by words last. A script checked each quotation
   against its message.
-found: >-
+result: >-
   Waits for the curator: the order of the work; the go for a batch, one for all
   its runs; what the evidence leaves open in the language; what reverses a
   decision of the curator's; what touches microGPT's speed or readability; when
@@ -98,7 +96,7 @@ from:
   matter: 5fb96fd3-7963.12 03e68d48-e1e4.1,2
   wrong: 5fb96fd3-7963.8 821d339e-8331.1,2,3
   method: ab5a6139-5951.10,12
-  found: 821d339e-8331.1,4 ab5a6139-5951.11
+  result: 821d339e-8331.1,4 ab5a6139-5951.11
   done: ffec0ad4-8e19.5,6,7 952e91ba-95bd.5,6 dbeeaf0d-3a47.1,2,3,4,5,6,7
   worked: ab5a6139-5951.11
   open: 821d339e-8331.4
@@ -113,4 +111,5 @@ docs:
   coordinator/process-engineering/next-steps-2026-12-31/seven-questions.md"
 phases: 110
 kind: >-
-  a question that the record answers, texts that drift from the curator's words
+  questions and decisions of the curator, skills and rules of work, the
+  curator's word lost or bent, on file and not used

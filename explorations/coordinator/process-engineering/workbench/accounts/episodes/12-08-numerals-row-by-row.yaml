@@ -1,9 +1,7 @@
 episode: >-
-  Numerals, the numbers written in a program: how they get their types was
-  repaired one ledger row at a time, and new gaps kept showing; an audit of
-  every kind of expression on both paths, 215 cases, found that neither path
-  has one rule, and that one mechanism in each would close most of the wrong
-  cases, where the three rows planned for the next rung would have left 55 open
+  Numerals, the numbers written in a program, repaired one ledger row at a
+  time: an audit of every kind of expression on both paths, 215 cases, found
+  that one mechanism in each would close most of the wrong ones
 when: 2026-12-08
 matter: >-
   In revived Fortress a number written in a program takes its type from the
@@ -84,4 +82,4 @@ commits: acc43285f3 the three rungs into PLAN's list for batch 39
 workers: ab0281cf88c98b672 the audit
 docs: reviews/numeral-places-audit-2026-12-08.md
 phases: 84
-kind: defects with one root repaired one by one, an audit over all cases
+kind: Fortress itself, gap ledger, wrong measure for the goal

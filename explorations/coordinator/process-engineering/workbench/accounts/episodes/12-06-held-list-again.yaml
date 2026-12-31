@@ -1,8 +1,7 @@
 episode: >-
   Held list grown again from 13K to 38K characters within two weeks of its
-  clean-up, though more than half of it was settled: points were carried out,
-  and nobody took their lines off; an audit of each line, with evidence for the
-  meaning and not only the topic, cut it to 18K
+  clean-up, since points were carried out and nobody took their lines off; an
+  audit of each line cut it to 18K
 when: 2026-12-06 to 2026-12-07
 matter: >-
   The held list keeps points of the curator's that have to wait. The
@@ -59,4 +58,4 @@ commits: 9a6d8e5807 the lines out
 workers: a9b695ce25d8abb24 the audit
 docs: coordinator/evidence/held-audit-2026-12-07.md
 phases: 80
-kind: a store that only fills, a clean-up with evidence for each line
+kind: the record, store that only fills

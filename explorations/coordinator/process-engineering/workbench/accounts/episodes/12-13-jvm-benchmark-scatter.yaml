@@ -1,9 +1,7 @@
 episode: >-
-  Benchmark timings on the JVM: the compiled Mandelbrot programs on CC64, the
-  baseline for the unboxing work, scattered by 10 percent, since the speed
-  drifts within a run. Garbage collector and JIT were ruled out as the cause of
-  the drift, one factor at a time; what does cause it was not found, and how to
-  measure instead stayed a proposal
+  Benchmark timings on the JVM scattered by 10 percent (the compiled Mandelbrot
+  programs on CC64), since the speed drifts within a run; garbage collector and
+  JIT were ruled out, and the cause was not found
 when: 2026-12-13 to 2026-12-14
 matter: >-
   The next batches were to take the numbers of compiled Fortress out of their
@@ -207,6 +205,4 @@ docs: >-
   cc64-stress/REPORT.md, reviews/swift-benchmarking-method-2026-12-14.md,
   reviews/jvm-benchmarking-method-2026-12-14.md, perf-probes/bench-stats.py
 phases: 87, 90
-kind: >-
-  measurements that cannot be trusted, factors isolated one at a time,
-  benchmarks
+kind: measuring, Fortress itself, claim without a look

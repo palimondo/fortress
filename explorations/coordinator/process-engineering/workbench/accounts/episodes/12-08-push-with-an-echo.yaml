@@ -1,9 +1,7 @@
 episode: >-
-  Refused push, `; echo rc=$?`: a worker added this echo of the exit code to
-  the one push command that the settings allow word for word, and the
-  permission check refused it, a week after the curator had settled just this;
-  other parts of the worker skill were found to teach the additions, and the
-  skill now says to run the command exactly as written, as a call of its own
+  Refused push, `; echo rc=$?`: a worker added this to the one push command
+  that the settings allow word for word; the skill, which had taught such
+  additions, now says to run it exactly as written
 when: 2026-12-08
 matter: >-
   The sessions run in Claude Code's auto mode, in which a second model, the
@@ -91,6 +89,4 @@ workers: >-
   a93feb34ce7e2175c pushes that went through
 docs: coordinator/process-engineering/push-refusals-2026-11-30.md
 phases: 84
-kind: >-
-  a tool against a standing order, a settled matter lost with the boot note, an
-  instruction undone by another part of the skill
+kind: container and platform, on file and not used

@@ -1,9 +1,7 @@
 episode: >-
   Reports refused by the automatic permission check as a possible leak: the
   likely cause was the coordinator's own caveat in the task, to leave out
-  health, home and family, though nothing of the kind stood in them; the caveat
-  left the skill, and in its place stands that everything in this project is
-  public
+  health, home and family
 when: 2026-12-25 to 2026-12-26
 matter: >-
   The curator had ordered that reports on the way of working go into the
@@ -70,6 +68,4 @@ commits: >-
   90f3a66372 the rule struck, 4634d42f45 the sentence on the public project,
   5ac6e5be71 the first report, be696d3e2b the four others
 phases: 106, 107
-kind: >-
-  refusal by the permission check, a rule of the coordinator's own, a ban in
-  the place of a fact
+kind: container and platform, workers and briefs, brief that misleads

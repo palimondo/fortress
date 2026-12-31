@@ -1,9 +1,7 @@
 episode: >-
   Report files of workers: Claude Code's Write tool refuses every subagent a
-  file named REPORT.md, 186 times since September, which the project had taken
-  for single cases; a rule made from two cases forbade workers to write
-  reports, and was changed twice in one evening; by its last form they write
-  them with Bash and commit them
+  file named REPORT.md, 186 times since September; after a wrong rule from two
+  cases, workers write them with Bash and commit them
 when: 2026-12-08
 matter: >-
   Workers write their findings into a file and commit it. On 8 December two
@@ -109,6 +107,4 @@ docs: >-
   coordinator/process-engineering/evidence/report-file-refusal-2026-12-08.md,
   coordinator/process-engineering/batch-fallback-removal-2026-12-08.md
 phases: 85
-kind: >-
-  a rule from two cases, a limit of the tool worked around unseen, words put
-  into the curator's mouth
+kind: container and platform, workers and briefs, rule from one case

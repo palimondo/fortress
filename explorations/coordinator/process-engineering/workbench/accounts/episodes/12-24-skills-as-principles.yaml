@@ -1,8 +1,7 @@
 episode: >-
-  Both skills rewritten as principles, `coordinator` and `fortress-repo`: a
-  writer who gets each rule's purpose and never the old text, a test on real
-  moments in which the old text did no better than no skill, eight rules lost,
-  and the first mends that turned back into clauses within a day
+  Both skills rewritten as principles, `coordinator` and `fortress-repo`, by a
+  writer who gets each rule's purpose and not the old text, with a test on real
+  moments; eight rules were lost
 when: 2026-12-24 to 2026-12-26
 matter: >-
   The coordinator's skill told in many places what to do in which case, with
@@ -131,6 +130,4 @@ docs: >-
   coordinator/process-engineering/skill-principles/MEASURES.md,
   reviews/batch-46-review.md, reviews/skills-writing-principles.md
 phases: 104
-kind: >-
-  rewriting of a skill, a rule for each case, test against no skill, rules lost
-  in a rewrite
+kind: skills and rules of work, rule lost in a rewrite, comparison or trial

@@ -1,8 +1,7 @@
 episode: >-
   A second cloud session (the probe session, a second container) that only
-  builds probes beside the climb batches: set up in ten minutes by a brief on a
-  branch of its own, it handed over ten finished patches in a day, which landed
-  as climb batch 46 after three later rounds of checks had found 54 more faults
+  builds probes beside the climb batches: ten finished patches in a day, landed
+  as climb batch 46 after later checks had found 54 more faults
 when: 2026-12-24 to 2026-12-26
 matter: >-
   Half of the week's tokens were left, 20 hours before they lapsed. One
@@ -104,6 +103,4 @@ docs: >-
   reviews/cleanup-batch-candidates-2026-12-24.md,
   reviews/prebuilt-rungs-2026-12-23/REPORT.md
 phases: 103, 104
-kind: >-
-  two sessions side by side, finished patches from a probe, checking before the
-  hand-over
+kind: climb batch, workers and briefs, new way of working

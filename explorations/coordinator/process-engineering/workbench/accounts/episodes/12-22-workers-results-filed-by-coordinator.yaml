@@ -1,9 +1,7 @@
 episode: >-
-  Workers' results filed by the coordinator: its briefs had forbidden two
-  workers to commit to `main` and push, so it put their results into the record
-  itself, for 44K tokens of its context, and then twice called a rule missing
-  that stood in its skill; the next briefs let the worker find out by one
-  command whether a batch is being merged, and push
+  Workers' results filed by the coordinator, for 44K tokens of its context,
+  since its briefs had forbidden the workers to commit and push; the next
+  briefs let the worker check whether a batch is being merged
 when: 2026-12-22
 matter: >-
   When a worker outside a batch has finished, its report, the rows of the gap
@@ -113,6 +111,4 @@ workers: >-
   a7721c3f5998bf02a the three with the condition
 docs: reviews/copy-practice-2026-12-24.md
 phases: 97
-kind: >-
-  a rule that is loaded and not followed, brief of a worker, context of the
-  coordinator
+kind: workers and briefs, boot and context, rule known and not followed

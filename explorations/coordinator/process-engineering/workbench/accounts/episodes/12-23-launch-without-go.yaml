@@ -1,11 +1,7 @@
 episode: >-
   Launch without the curator's go, twice in two days: climb batch 43 on a
-  remark about an older message, and a trial of designs for the project's
-  memory on a "Sure!", 6.8M tokens until it was stopped. The first ask had held
-  two questions in one, and the sentence that got the "Sure!" named no cost.
-  After the first case the coordinator undertook to wait for a go that names
-  the launch; after the second its skill got the rule that a yes to the idea is
-  no go until the cost is known
+  remark about an older message, and a trial of memory designs on a "Sure!",
+  6.8M tokens; a yes to the idea is no go until the cost is known
 when: 2026-12-23 to 2026-12-24
 matter: >-
   A climb batch is several hours of work by many agents and ends on `main`. By
@@ -122,5 +118,5 @@ docs: >-
   reviews/batch-43-review.md
 phases: 98, 100, 102
 kind: >-
-  launch without the curator's yes, an ask that can be read two ways, cost not
-  told
+  questions and decisions of the curator, climb batch, done without the
+  curator's yes

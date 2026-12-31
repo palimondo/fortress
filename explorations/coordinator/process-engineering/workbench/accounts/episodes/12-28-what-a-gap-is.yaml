@@ -1,9 +1,7 @@
 episode: >-
-  Gap ledger, what a gap is and what gets a row: the texts by which everybody
-  works had drifted from the curator's words in eight places, so that a defect
-  with a test needed no row and 129 rows told of what works; one definition was
-  put together from the curator's messages, and the rules were brought in line
-  with it
+  Gap ledger, what a gap is and what gets a row: the texts had drifted from the
+  curator's words in eight places, so that a defect with a test needed no row
+  and 129 rows told of what works
 when: 2026-12-28 to 2026-12-29
 matter: >-
   The gap ledger lists what is broken or missing in Fortress, one numbered row
@@ -57,7 +55,7 @@ method: >-
 
   5. A fresh reader read the changed texts. The curator got the definition word
   for word, with the request to name any sentence that was not meant so.
-definition: >-
+result: >-
   "A gap is a place where the Fortress in this tree is not what it is meant to
   be. What it is meant to be, the specification says first, then the team's
   papers and library, and the decisions of the curator. One of these is that
@@ -107,7 +105,7 @@ from:
   why: 2a5d8ef7-bffb.1
   method: >-
     edb167b4-064d.1,5 f1a1b120-65a6.1,2 2a5d8ef7-bffb.5,6,7 1ba746ec-cdde.1,2,4
-  definition: 1ba746ec-cdde.3
+  result: 1ba746ec-cdde.3
   done: >-
     1ba746ec-cdde.5,6 94df3e10-4eee.1 aa51b9fb-69a1.1,2,4 4a814875-fdac.1
     526db359-6bb5.2 b9b5cc94-baeb.1,3,4
@@ -126,6 +124,4 @@ docs:
   how-the-ledger-came-about.md,
   coordinator/process-engineering/positive-rows-2026-12-02.md"
 phases: 108, 99
-kind: >-
-  texts that drift from the curator's words, a term without a definition, a
-  rule lost in a rewrite
+kind: gap ledger, skills and rules of work, the curator's word lost or bent

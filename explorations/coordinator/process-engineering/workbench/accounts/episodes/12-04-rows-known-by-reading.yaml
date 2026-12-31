@@ -1,9 +1,6 @@
 episode: >-
   Gap ledger rows filed from reading the code, though their status claims a
-  run: 15 were run, 12 held, two describe code that no program reached, one was
-  partly wrong; since then a row needs a reproducer, a program that shows the
-  defect, and a defect that was only read is marked so in FACTS or in the
-  report
+  run: 12 of 15 held when they were run; since then a row needs a reproducer
 when: 2026-12-04 to 2026-12-05
 matter: >-
   A row of the gap ledger names a defect, and its status says how sure that is.
@@ -107,6 +104,4 @@ docs:
   landing-rules-of-work-draft-2026-12-04.md,
   coordinator/tools/record-clarity/writer-stream.sh"
 phases: 81
-kind: >-
-  a status that claims more than was done, a brief that asks for what its
-  reader cannot do
+kind: gap ledger, claim without a look

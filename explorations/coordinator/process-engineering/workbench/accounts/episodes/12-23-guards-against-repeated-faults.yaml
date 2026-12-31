@@ -1,10 +1,7 @@
 episode: >-
   Rules, reminders, hooks: which of them stops a repeated fault of the
-  coordinator's? Fourteen faults that the curator had named since September,
-  each held against what had been done about it. The five with a tool, a hook
-  or a script against them stopped, but only what the tool names, and nothing
-  that lies beside it; the nine with sentences in a skill or reminders came
-  back
+  coordinator's? Of fourteen faults the five with a tool, hook or script
+  against them stopped, and the nine with sentences came back
 when: 2026-12-23 to 2026-12-24
 matter: >-
   Each post-mortem on a fault of the coordinator's had ended in a rule, and the
@@ -23,7 +20,7 @@ method: >-
   named it, and each guard with its date. Its brief said: "Judge by the
   evidence whether a guard held, not by its text." So "did not hold" is sure,
   and "held" means that no return was found.
-found: >-
+result: >-
   Five faults had a tool, a hook or a script against them, and all five
   stopped:
 
@@ -140,4 +137,6 @@ docs:
   reviews/workflow-redesign-2026-12-23/evidence/04-what-went-wrong.md,
   reviews/workflow-redesign-2026-12-23/evidence/08-tokens-and-waits.md"
 phases: 100
-kind: a rule that was read and not followed, which remedies hold
+kind: >-
+  studies of the past work, skills and rules of work, rule known and not
+  followed

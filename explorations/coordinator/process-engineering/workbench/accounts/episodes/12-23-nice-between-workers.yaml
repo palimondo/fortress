@@ -57,4 +57,4 @@ docs:
   nice-between-commands.md,
   reviews/workflow-redesign-2026-12-23/evidence/04/nice-was-no-guard.md"
 phases: 98
-kind: rule without a measurement, machine shared by many workers
+kind: container and platform, measuring, claim without a look

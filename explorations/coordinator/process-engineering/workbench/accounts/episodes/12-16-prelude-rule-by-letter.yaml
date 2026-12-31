@@ -1,9 +1,7 @@
 episode: >-
   P-38, no repairs in the compiler's prelude, followed by its letter, would
   have left the saturating and wrapping operators, ⊞ and ∔, with opposite
-  meanings in the two libraries; the curator asked for the rule's purpose, and
-  it was rewritten in 16 minutes. The next night P-26, the team's later word
-  wins, nearly turned the specification round in the same way
+  meanings in the two libraries; P-26 nearly did the same
 when: 2026-12-16 to 2026-12-17
 matter: >-
   The compiled path still had a library of its own, the prelude. It is to be
@@ -46,7 +44,7 @@ method: >-
   tests to the one library. The search stays, and a test that it finds is now
   simply rewritten. A second worker corrected PLAN, the plan of the whole
   project, and the row of the gap ledger, which both still said the old thing.
-second_rule: >-
+second_case: >-
   The next night, late on 16 December, a scout found where the swap came from.
   Guy Steele, of the original team, had written the two so in September 2011,
   for every integer type and with a test, seven months after the
@@ -86,7 +84,7 @@ from:
   method: >-
     dbe15dbc-a6d3.1 74aafbfb-2529.2,3 e433947e-e5d3.2 f61a5f52-c52a.1,2
     0f072c05-5639.1,2,5 e969d925-775c.2
-  second_rule: >-
+  second_case: >-
     43ca9264-51bb.1,2,3 0b9a4d9a-235a.1,2,3,4 d90c07cd-d7b2.1,2,3
     43022128-5d1c.2,3
   worked: 24eec936-8384.1,2
@@ -97,4 +95,6 @@ workers: >-
   a7318be0ab142a4c6 P-38, a88a7344dee3db381 the texts that still said the old
   thing, ac1d0065271b4921c who wrote the swap, a93ea16dcf6caec47 P-73
 phases: 92
-kind: a rule followed by its letter
+kind: >-
+  Fortress itself, questions and decisions of the curator, rule followed by its
+  letter

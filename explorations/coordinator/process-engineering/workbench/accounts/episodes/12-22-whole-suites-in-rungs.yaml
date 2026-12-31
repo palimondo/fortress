@@ -1,9 +1,7 @@
 episode: >-
   Whole test suites (`testFast`, `testSystem`) run by rung workers, skeptics
-  and probes, though the gate runs them all once at the end: the ban of
-  September had dropped out of the batch script in October unnoticed, and when
-  it came back on 22 December it covered batch workers alone, so a probe's
-  brief ordered two suites the same evening
+  and probes, though the gate runs them all: the ban of September had dropped
+  out of the batch script in October unnoticed
 when: 2026-12-22 to 2026-12-23
 matter: >-
   In a climb batch several agents change the code side by side. Each change,
@@ -121,5 +119,4 @@ docs:
   reviews/workflow-redesign-2026-12-23/evidence/01-words-and-choices.md"
 phases: 98
 kind: >-
-  rule lost in a rewrite, a correction of half a rule, test runs that repeat
-  each other
+  tests and gate, climb batch, rule lost in a rewrite, waste of tokens or time

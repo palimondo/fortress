@@ -1,9 +1,7 @@
 episode: >-
-  "Ten-process protocol", a benchmarking rule of at least ten JVM processes for
-  each timing, which the curator refused as performance cargo cult: it had been
-  ascribed to the curator's own work on Swift, from the message of a commit
-  whose code nobody had read. The code showed a loop's limit for giving up.
-  Remains of the rule were still found after the record had been called clean
+  "Ten-process protocol", at least ten JVM processes for each timing, refused
+  by the curator as cargo cult: it had been ascribed to the curator's work on
+  Swift from a commit message, and the code said otherwise
 when: 2026-12-14
 matter: >-
   From 2017 to 2020 the curator had built the way in which Swift's benchmark
@@ -158,6 +156,4 @@ docs: >-
   reviews/jvm-benchmarking-method-2026-12-14.md,
   coordinator/curator-profile/public-work.md
 phases: 90
-kind: >-
-  source misread, number taken over from another setting, correction that left
-  copies standing, benchmarks
+kind: measuring, the record, rule from one case, stale or false text

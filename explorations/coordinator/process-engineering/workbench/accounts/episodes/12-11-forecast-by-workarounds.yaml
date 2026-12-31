@@ -1,10 +1,7 @@
 episode: >-
   Forecast that microGPT's programs C4 and C5 would run compiled after climb
-  batch 40, and neither did: it rested on trials in which a changed line of the
-  program went round a known defect and, unnoticed, round a second one; no
-  stage of a batch has to show that microGPT compiles and runs, and three
-  probes, one for each program, then went from defect to defect until the
-  checks passed
+  batch 40, and neither did: the trials behind it went round a known defect
+  and, unnoticed, round a second one
 when: 2026-12-11
 matter: >-
   microGPT, the program by which the project is measured, is written three
@@ -114,6 +111,4 @@ docs: >-
   compile-ladder/plan-41/probes/apl-compiled/REPORT.md,
   compile-ladder/plan-41/planner-brief.md
 phases: 73, 86
-kind: >-
-  a forecast that no run had shown, a workaround that hides a second defect,
-  probes before a batch
+kind: Fortress itself, climb batch, claim without a look

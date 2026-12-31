@@ -1,10 +1,7 @@
 episode: >-
-  Reading by many models at once, what it costs and how many run side by side:
-  an agent with tools begins with some 65,000 tokens before its own work, a
-  `claude -p` session without tools with some 3,600, which cut the reckoned
-  price of two studies from 40M to about 25M tokens; and a dry run in which 24
-  agents that only waited ran at once beside a batch, where the coordinator had
-  named 15 as the limit
+  Reading by many models at once, what it costs: an agent with tools begins
+  with some 65,000 tokens, a `claude -p` session without tools with some 3,600;
+  and how many run side by side, 24 in a dry run
 when: 2026-12-24
 matter: >-
   Two studies were to have some 200 stretches of the conversation read by
@@ -98,6 +95,4 @@ docs: >-
   coordinator/process-engineering/workbench/failures/README.md,
   coordinator/process-engineering/workbench/reading-blocks/TRIAL.md
 phases: 103, 104
-kind: >-
-  cost of agents, how many at once, an order carried out in another way and not
-  said
+kind: workers and briefs, studies of the past work, waste of tokens or time

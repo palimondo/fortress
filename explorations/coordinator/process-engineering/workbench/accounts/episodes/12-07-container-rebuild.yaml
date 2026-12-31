@@ -1,8 +1,7 @@
 episode: >-
-  Container rebuilt in the middle of climb batch 38b: the work that agents had
-  pushed was taken over by a new launch, the merge and other work that was held
-  back unpushed on purpose was lost, and the new machine started from a branch
-  that nobody had pushed for six hours
+  Container rebuilt in the middle of climb batch 38b: what agents had pushed
+  was taken over, but the merge and work held back unpushed were lost, and the
+  new machine started from a branch six hours old
 when: 2026-12-07 to 2026-12-08
 matter: >-
   The coordinating session runs in a cloud container that the platform can
@@ -105,4 +104,4 @@ docs: >-
   coordinator/process-engineering/rebuild-cost-2026-12-08/REPORT.md,
   reviews/batch-38b-review.md
 phases: 82
-kind: work lost with the machine, work held back unpushed
+kind: container and platform, climb batch, work lost

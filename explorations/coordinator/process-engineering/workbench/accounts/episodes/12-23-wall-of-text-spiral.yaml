@@ -1,9 +1,7 @@
 episode: >-
-  Wall of text spiral, studied over ten days: the curator answers older
-  messages one by one, and each remark draws a page of new text below. The
-  skill's rule, to hold everything until the reading is done, fits one remark
-  in five. Most need an act with one line or an answer of up to five lines, and
-  the distance of a quote fails as a switch for silence
+  Wall of text spiral, studied over ten days: the skill's rule, to hold
+  everything until the reading is done, fits one remark in five; most need an
+  act with one line or an answer of up to five lines
 when: 2026-12-23 to 2026-12-24
 matter: >-
   The curator reads on a phone, often some messages behind, and answers
@@ -195,5 +193,5 @@ docs:
   coordinator/process-engineering/text-spirals-2026-12-23/evidence/KINDS.md"
 phases: 98, 100, 102
 kind: >-
-  talk between curator and coordinator, a rule that does not fit most cases, a
-  remedy tested before it is built
+  talk with the curator, studies of the past work, text that its reader cannot
+  use

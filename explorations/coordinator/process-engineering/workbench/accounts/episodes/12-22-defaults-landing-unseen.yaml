@@ -1,9 +1,7 @@
 episode: >-
-  Defaults that land unseen: the review queue was put to the curator in the
-  order of the work that waits for an answer, so a question that shapes the
-  project and blocks nothing never came up; on 22 December a copy of the
-  coordinator ranked the queue by what rests on each answer and how hard it is
-  to undo, and named seven to press on the curator
+  Defaults that land unseen: the review queue went by the work that waits, so a
+  question that shapes the project and blocks nothing never came up; a copy of
+  the coordinator picked seven to press on the curator
 when: 2026-12-22
 matter: >-
   A decision that can be undone lands with a default, an answer that stands
@@ -103,4 +101,4 @@ workers: >-
   ac536d37d97d144d1 the copy that ranked the queue, a5d8a8e0c1b10f91b whose
   count shows 53 items still open an hour later
 phases: 93, 96
-kind: default that lands unseen, order in which questions reach the curator
+kind: questions and decisions of the curator, done without the curator's yes

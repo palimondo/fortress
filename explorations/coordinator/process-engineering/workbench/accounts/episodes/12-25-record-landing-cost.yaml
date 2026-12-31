@@ -1,9 +1,7 @@
 episode: >-
-  Record landing, the workflow that brings the record in line after a batch:
-  its price of 146 minutes and 5.9M tokens was split by phase and held against
-  who used the result; by the report, correcting what a batch had made false
-  paid, and polishing facts a second time and a run for one chapter did not;
-  the curator cut nothing yet
+  Record landing, its price of 146 minutes and 5.9M tokens split by phase:
+  correcting what a batch had made false paid, polishing facts a second time
+  and a run for one chapter did not
 when: 2026-12-25
 matter: >-
   The record landing is a workflow of its own that runs after a climb batch has
@@ -103,6 +101,4 @@ docs: >-
   coordinator/process-engineering/record-landing-2026-12-25/REPORT.md,
   coordinator/tools/record-landing/evidence/record-landing-workflow.md
 phases: 105
-kind: >-
-  price of a workflow held against its use, premise that no longer holds,
-  record that has to shrink
+kind: the record, climb batch, waste of tokens or time

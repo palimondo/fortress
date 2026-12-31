@@ -1,9 +1,7 @@
 episode: >-
   POSITIONS, provenance in the curator's decisions: clauses on how a decision
-  came about were cut from ten entries, nine of them found by one short scan in
-  place of a rewriting of all 108; two clauses that say whose words a decision
-  holds were cut too, since the scout's brief named them wrongly, and were put
-  back
+  came about were cut from ten entries, found by one short scan in place of a
+  rewriting of all 108
 when: 2026-12-08
 matter: >-
   An entry of POSITIONS states what the curator decided, why and where it
@@ -36,7 +34,7 @@ method: >-
   listed 6 clear cases and 10 doubtful ones. The coordinator judged them, cut
   the 6 and 5 of the doubtful ones itself, and kept 5. The history file has the
   old text of each.
-correction: >-
+done: >-
   The curator asked at once whether some provenance is not warranted, and what
   the instructions say. By them, the words that say whose decision something is
   stay in the entry. When the curator answers a long proposal with a short yes,
@@ -58,13 +56,11 @@ from:
   wrong: 97499b5e-b4a4.1 aa710656-1981.1,2,3
   first_try: f799b37f-997d.1 f13eabd7-f5f0.1,2,3,4 3208d2ce-5b9f.1,2
   method: 3208d2ce-5b9f.3,4 5e212281-2277.1,2
-  correction: fede24b5-a148.1,3 211f2fc0-d0c4.1,2,3,4
+  done: fede24b5-a148.1,3 211f2fc0-d0c4.1,2,3,4
   worked: 5e212281-2277.1 97499b5e-b4a4.1
 commits: >-
   3b169b71d3 the first clause, 4df930d355 the eleven cuts, 686063c379 the two
   put back
 workers: a63ece4eaba658b77 the stopped rewriting, a23ec7eb66cfdc885 the scan
 phases: 84
-kind: >-
-  how it came about inside a decision, a scan in place of a rewriting, a brief
-  that names the wrong thing to cut
+kind: the record, the curator's word lost or bent

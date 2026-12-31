@@ -1,8 +1,6 @@
 episode: >-
-  Boot size in December: a boot after a compaction had grown from 256K to 290K
-  tokens in 12 days, since each new decision brings the facts that it cites
-  into the boot whole; and why the context, at 317K after another boot, stood
-  at 450K some 40 minutes later
+  Boot size in December: a boot had grown from 256K to 290K tokens in 12 days,
+  since each new decision brings the facts that it cites into the boot whole
 when: 2026-12-18
 matter: >-
   The coordinator is the session that talks with the curator and gives out the
@@ -130,6 +128,4 @@ docs:
   "coordinator/process-engineering/week-review-2026-12-18/evidence/\
   context-scouts-2026-12-18.md"
 phases: 95
-kind: >-
-  context of the coordinator, size of a boot, brief of a scout, an answer that
-  proposes a change nobody asked for
+kind: boot and context, store that only fills

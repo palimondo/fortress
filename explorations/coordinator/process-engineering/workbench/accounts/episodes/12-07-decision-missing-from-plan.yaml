@@ -1,9 +1,7 @@
 episode: >-
   A decision that did not reach PLAN: "microGPT's slice first", the order of
-  the switch-over, stood in POSITIONS, but PLAN's phases kept the old order,
-  and for two weeks each batch was planned from the leftovers of the last
-  review; since then PLAN's phases are rewritten when the curator decides an
-  order, and a planner's brief names the next target
+  the switch-over, stood in POSITIONS, while each batch was planned from the
+  leftovers of the last review for two weeks
 when: 2026-12-07 to 2026-12-08
 matter: >-
   POSITIONS holds what the curator decided, and PLAN is the project's working
@@ -130,5 +128,5 @@ docs: >-
   coordinator/CLIMB-BATCH-39.md
 phases: 83, 84
 kind: >-
-  a decision that did not reach the plan, work that follows leftovers, a
-  question lost with the boot note
+  the record, questions and decisions of the curator, the curator's word lost
+  or bent

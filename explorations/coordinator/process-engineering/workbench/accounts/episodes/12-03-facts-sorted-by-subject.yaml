@@ -1,9 +1,7 @@
 episode: >-
   Record consolidation of 4 December: all of FACTS sorted to one subject an
-  entry, with one sentence as its opening, in twelve groups that each had to
-  meet seven conditions, a test of decisions among them, before they landed;
-  readers of the new entries decided as well as before, once a rule had been
-  found on words that must not be cut
+  entry, with one sentence as its opening, in twelve groups under seven
+  conditions, a test of decisions among them
 when: 2026-12-03 to 2026-12-04
 matter: >-
   The coordinator was to read FACTS by the openings of its entries. That needs
@@ -12,7 +10,7 @@ matter: >-
   it, and wanted Fable, the largest model, to judge the trial. Until then the
   curator had meant to read the trial on a page. Long reports did not serve
   them, so the score of a test took the place of that reading.
-goal: >-
+
   The aim was no longer a small file. A planner wrote it as seven conditions,
   which the project called gates. A group of entries landed only if it met them
   all:
@@ -75,7 +73,7 @@ method: >-
   The group ran a second time by that form, and the judge then ruled the form
   proven. To use the night the other groups ran by it at the same time, and two
   of them landed some minutes before that ruling.
-caught: >-
+test: >-
   In the first run of the trial both readers of the new text missed what work
   was open to them. The judges called it a slip, since one old reader had
   missed it too. In the second run both new readers missed it again and both
@@ -120,12 +118,13 @@ open: >-
   pointed to a skill. By the curator's rule no fact points to one, since the
   skill is written from the facts.
 from:
-  matter: bc4dfa5c-8516.6 34c0ea93-d565.1,3,4 db1993b9-c261.30 3253e3f6-15a6.10
-  goal: 1606a858-df79.2,3,4,5,6,7,8
+  matter: >-
+    bc4dfa5c-8516.6 34c0ea93-d565.1,3,4 db1993b9-c261.30 3253e3f6-15a6.10
+    1606a858-df79.2,3,4,5,6,7,8
   method: >-
     8c5c4b77-07d6.3,4,5 3253e3f6-15a6.3,4,5 04bc8f90-0936.1 5dc43fe3-6291.2,3
     1606a858-df79.12,13,14 eae2fd14-1276.1,2,3 97fd0b86-b23a.1
-  caught: 9ad0298e-ac66.2 bf39cd0b-d01f.1 785dc0aa-2fc6.3
+  test: 9ad0298e-ac66.2 bf39cd0b-d01f.1 785dc0aa-2fc6.3
   worked: >-
     cf68d271-1bd3.1,2 32274a5c-807f.2,3 cc3bdb25-3890.1,2,3,5 d4705f9d-4d77.1
   cost: 47b6cf52-c356.6,7 cc3bdb25-3890.1
@@ -147,4 +146,4 @@ docs: >-
   coordinator/tools/record-clarity/resort.md,
   coordinator/process-engineering/record-consolidations-2026-12-23/REPORT.md
 phases: 79
-kind: one thing in one place, a test of decisions, a run with gates
+kind: the record, store that only fills, new way of working

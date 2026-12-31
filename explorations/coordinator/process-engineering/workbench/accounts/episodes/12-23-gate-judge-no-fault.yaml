@@ -1,8 +1,7 @@
 episode: >-
   Gate judge without the ruling "no fault": a planned drop of one in the count
-  of tests turned the gate red, the judge proved that nothing was wrong and
-  still ordered a repair, and 55 minutes of tests ran again; its new text says
-  what the gate is for and lets it clear a line that it can show to be no fault
+  of tests cost a needless repair and 55 minutes of tests; its new text lets it
+  clear a line that it can show to be no fault
 when: 2026-12-23 to 2026-12-24
 matter: >-
   The gate is the full test run on the merged code of a climb batch. A script
@@ -87,5 +86,5 @@ docs: >-
   coordinator/batch-roles/judge-tree.md
 phases: 98
 kind: >-
-  agent bound by the form of its instructions, gate red for no fault, test runs
-  that repeat each other
+  tests and gate, climb batch, rule followed by its letter, waste of tokens or
+  time

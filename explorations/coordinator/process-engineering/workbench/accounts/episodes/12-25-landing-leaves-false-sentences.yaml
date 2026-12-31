@@ -1,10 +1,7 @@
 episode: >-
-  Record landing left false sentences in FACTS: 11 of 16 facts that decisions
-  cite would have misled a reader, since no role of it holds a standing
-  sentence against its source. A sharper sentence in its checker's brief caught
-  none of four known faults when it was replayed on old landings. So the
-  clarity workflow now goes over a batch's own facts before the landing, and
-  found 14 of 26 misleading
+  Record landing left false sentences in FACTS, 11 of 16 facts that decisions
+  cite, since no role holds a standing sentence against its source; the clarity
+  workflow now goes over a batch's facts before it
 when: 2026-12-25 to 2026-12-26
 matter: >-
   Two workflows rewrite entries of FACTS. The record landing runs after each
@@ -144,6 +141,4 @@ docs:
   coordinator/tools/record-landing/evidence/\
   contradicted-entries-2026-12-11.md, reviews/batch-46-review.md"
 phases: 106, 107
-kind: >-
-  record that has to be true, a check that passes everything, a repair tested
-  on past runs
+kind: the record, check that misses the fault, stale or false text

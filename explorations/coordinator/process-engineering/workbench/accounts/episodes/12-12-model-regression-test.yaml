@@ -1,10 +1,7 @@
 episode: >-
-  Is Fable 5.2 a regression, worse than Fable 5.1 and Fable 5? A test of models
-  by one task, taken from the moment before the fault arose: a review and a
-  blind run could not answer, a trial of 240 runs was refused, and in 12 runs
-  every model built a fast path for named library functions into a probe's
-  prototype, and none recommended it as the design. So the guard belongs in the
-  process and not in the choice of the model
+  Is Fable 5.2 a regression, worse than Fable 5.1 and Fable 5? In 12 runs of
+  one task every model built a fast path into a probe's prototype and none
+  recommended it, so the guard belongs in the process
 when: 2026-12-12 to 2026-12-13
 matter: >-
   The coordinator had recommended a design to the curator in which the compiler
@@ -129,6 +126,4 @@ docs: >-
   reviews/sized-bounds-review-2026-12-12.md,
   reviews/sized-bounds-blind-2026-12-12.md
 phases: 88
-kind: >-
-  comparing models, a brief that gives the answer away, a test larger than the
-  question
+kind: models and effort, measuring, comparison or trial

@@ -1,10 +1,7 @@
 episode: >-
-  Record landing, the workflow that updates FACTS after each climb batch, let
-  F-358 stand, though a measurement contradicted it (it said "no measured
-  share" of the STM checks), since it judged only what the batch had changed in
-  the entry; in trials on that run a general order to compare entries missed it
-  again, and a script that prints such a claim beside the figures brought it
-  out
+  Record landing let F-358 stand though a measurement contradicted it ("no
+  measured share" of the STM checks), since it judged only what the batch had
+  changed; a script now prints such a claim beside the figures
 when: 2026-12-10 to 2026-12-11
 matter: >-
   When a climb batch has landed, a workflow, the record landing
@@ -134,6 +131,4 @@ docs: >-
   coordinator/tools/record-landing/evidence/record-sweep-2026-12-11.md,
   compile-ladder/climb-batch-39c/record-landing/owed.md
 phases: 86
-kind: >-
-  stale claim in the record, a workflow that judges only what changed, a check
-  tried on the case that it missed
+kind: the record, check that misses the fault, stale or false text

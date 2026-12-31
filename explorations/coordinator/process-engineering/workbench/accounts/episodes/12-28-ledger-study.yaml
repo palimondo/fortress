@@ -1,9 +1,7 @@
 episode: >-
   Gap ledger study, why the ledger grows and whether the way of working is too
-  loose: a first report gave one verdict over times with different aims, and
-  remedies read off the same rows that they were to prevent; a second one
-  traced the sentences of the first that clash with a purpose, and found two
-  habits and 364 of 617 open rows left over from the climb to microGPT
+  loose: a first report gave one verdict over times with different aims; a
+  second found two habits and 364 old open rows
 when: 2026-12-28 to 2026-12-31
 matter: >-
   The gap ledger is the numbered list of what is broken or missing in Fortress.
@@ -167,6 +165,4 @@ docs:
   coordinator/process-engineering/ledger-origins-2026-12-28/evidence/\
   by-part.md, reviews/architecture-debt-2026-12-22/RANKED.md"
 phases: 108, 109, 110
-kind: >-
-  a study of the way of working, one verdict over several aims, remedies before
-  the cause
+kind: gap ledger, studies of the past work, brief that misleads

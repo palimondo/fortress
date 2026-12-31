@@ -1,8 +1,7 @@
 episode: >-
   P-102, "test first", reworded to start from the goal of a change: a draft
-  that listed the kinds of change that need no test was refused, a worker went
-  back to all that the curator had said on testing since September, and of
-  three wordings the curator took the shortest
+  that listed the kinds of change that need no test was refused, and the
+  shortest of three wordings was taken
 when: 2026-12-18 to 2026-12-19
 matter: >-
   P-102 said that every edit of source code in the original tree starts from a
@@ -92,4 +91,6 @@ docs: >-
   reviews/p102-test-first-2026-12-18.md, reviews/batch-42b-review.md,
   coordinator/process-engineering/test-rules-map-2026-12-19.md
 phases: 92
-kind: a rule that lists cases, a rule that lost its purpose
+kind: >-
+  skills and rules of work, tests and gate, rule from one case, the curator's
+  word lost or bent

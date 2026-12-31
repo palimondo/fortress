@@ -1,10 +1,7 @@
 episode: >-
   Workers' briefings with hardly any facts: the redesign of the climb batch on
-  8 October left FACTS off the list by which the planner writes a briefing, and
-  no planner had the record in view. Found after eleven weeks and mended by a
-  role file for the planner that begins with reading the record. Of forty
-  faults drawn at random, one would have been avoided if the briefing had held
-  the fact
+  8 October left FACTS off the planner's list, found after eleven weeks; a
+  planner now begins with reading the record
 when: 2026-12-25 to 2026-12-26
 matter: >-
   A fact serves two readers. The coordinator reads the openings, the bold first
@@ -152,6 +149,4 @@ docs:
   21-fables-reading.md, coordinator/process-engineering/batch-redesign.md,
   coordinator/process-engineering/context-study.md"
 phases: 106, 107
-kind: >-
-  something approved that a rewrite drops, a job handed over without its
-  knowledge, half a result reported
+kind: workers and briefs, the record, rule lost in a rewrite

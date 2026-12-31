@@ -1,9 +1,7 @@
 episode: >-
   Fable's review of the plan for the gap ledger study proposed to file fewer
-  gaps, since it had not read `records.md`, the part of the workers' skill with
-  the ledger's rules: the brief did not name it, and the rewrite of the skill
-  had dropped the sentence that sent every worker there; the review was undone,
-  and repeated with the rules read first
+  gaps, since it had not read `records.md`; the brief did not name it, and the
+  rewrite of the skill had dropped the sentence that sends workers there
 when: 2026-12-28
 matter: >-
   The curator had ordered a study of why the gap ledger, the numbered list of
@@ -110,5 +108,4 @@ docs:
   coordinator/process-engineering/skill-principles/evidence/router-2026-12-28"
 phases: 108
 kind: >-
-  a reviewer without the rules, a rule lost in a rewrite, an advice taken over
-  unchecked
+  workers and briefs, gap ledger, brief that misleads, rule lost in a rewrite

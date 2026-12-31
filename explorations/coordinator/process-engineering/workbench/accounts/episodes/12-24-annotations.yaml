@@ -1,9 +1,7 @@
 episode: >-
   Annotations of the whole conversation: one reading by models that splits
-  every message into points and leaves marks which scripts can query, so that
-  no later study reads the talk again; how the marks were chosen from nineteen
-  questions, why Sonnet at medium effort reads the talk and Haiku gets only
-  small questions over the points, and why the pilot failed its first test
+  every message into points with marks that scripts can query; how the marks
+  and the models (Sonnet, Haiku) were chosen
 when: 2026-12-24 to 2026-12-25
 matter: >-
   To have every message between the curator and the coordinator read by a model
@@ -156,6 +154,4 @@ docs:
   PLAN-OF-THE-INDEX.md,
   coordinator/process-engineering/workbench/reading-blocks/SCHEME.md"
 phases: 104
-kind: >-
-  reading by many models, choice of model by trial, proof on unseen cases, a
-  claim of the coordinator's taken for the fact
+kind: studies of the past work, new way of working

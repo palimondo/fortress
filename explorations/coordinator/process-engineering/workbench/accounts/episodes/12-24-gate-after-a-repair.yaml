@@ -1,8 +1,7 @@
 episode: >-
-  Gate of a climb batch after a repair: the batch stopped because only one
-  repair was allowed, and each repair brought the whole gate again; now it
-  repairs round after round until the gate is green, and a judge names the
-  steps that a repair can reach
+  Gate of a climb batch after a repair: the batch stopped at one allowed
+  repair, and each repair brought the whole gate again; now it repairs until
+  the gate is green, and a judge names the steps that run again
 when: 2026-12-24 to 2026-12-25
 matter: >-
   The second run of climb batch 44 stood merged and ended at its last check
@@ -83,5 +82,5 @@ workers: >-
 docs: reviews/batch-45-review.md, coordinator/climb-batch-workflow.md
 phases: 103, 104
 kind: >-
-  length of a gate, a limit of the script's own, an order carried out in part,
-  a stand-in that hid the fault
+  tests and gate, climb batch, work held up without need, waste of tokens or
+  time

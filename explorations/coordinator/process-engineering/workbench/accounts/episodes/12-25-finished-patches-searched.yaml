@@ -1,10 +1,7 @@
 episode: >-
-  Finished patches in climb batch 46: workers who only had to apply a tested
-  patch took 54 minutes on average, since they searched it for faults as the
-  skeptic does after them, and the batch's plan had told them where to look.
-  Their role file now leaves the search to the skeptic. A count of the rounds
-  of checks then showed that each round had found other faults, at about the
-  same price, so whether the change is right stayed open
+  Finished patches in climb batch 46 took a worker 54 minutes on average, since
+  workers searched them for faults as the skeptic does after them; their role
+  file now leaves the search to the skeptic
 when: 2026-12-25
 matter: >-
   The nine rungs of climb batch 46 got patches that another session, the probe
@@ -102,6 +99,4 @@ docs:
   coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/\
   21-fables-reading.md"
 phases: 106
-kind: >-
-  who searches for faults, an order that does not reach the text, a remedy that
-  a count puts in doubt
+kind: climb batch, workers and briefs, brief that misleads

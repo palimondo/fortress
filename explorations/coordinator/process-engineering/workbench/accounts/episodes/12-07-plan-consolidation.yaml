@@ -1,8 +1,7 @@
 episode: >-
   PLAN consolidation at every landing: PLAN had grown from 186K to 293K
-  characters in five weeks, mostly finished work, since a landing was told to
-  keep the lines of landed batches and its check only pointed at stale ones; it
-  was cut to 151K, and a finished line left in it now fails the landing
+  characters, since a landing was told to keep the lines of landed batches; cut
+  to 151K, and a finished line left in it now fails the landing
 when: 2026-12-07 to 2026-12-08
 matter: >-
   PLAN is the project's working plan, with its phases, the curator's answers
@@ -100,6 +99,4 @@ docs:
   moves.md, compile-ladder/climb-batch-38b/record-landing/mech-final.md,
   compile-ladder/climb-batch-38c/record-landing/mech-final.md"
 phases: 83
-kind: >-
-  record that has to shrink, a check that only informs, a rule kept for a
-  script
+kind: the record, store that only fills, check that misses the fault

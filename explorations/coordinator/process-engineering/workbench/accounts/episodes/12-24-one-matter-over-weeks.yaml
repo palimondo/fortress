@@ -1,9 +1,7 @@
 episode: >-
   One matter followed over months of conversation (the lens `across`): a reader
-  ties what was said again, replaced, not kept or finished across all
-  compactions, from one sentence for each point; of 100 ties 62 are right and
-  33 half right, so they lead to a case and count nothing; and the trace of one
-  piece of work back to its first cause
+  ties what was said again, replaced, not kept or finished; of 100 ties 62 are
+  right and 33 half right
 when: 2026-12-24 to 2026-12-25
 matter: >-
   Models had read the whole conversation and marked each point in it. The marks
@@ -107,6 +105,4 @@ commits: 35b17e849a the trial, 8d650422d6 the run over 80 matters
 workers: a5548e28bf1641199 the pass over a matter, a27b70466da72a3e5 the trace
 docs: coordinator/process-engineering/workbench/reading-blocks/ACROSS.md
 phases: 104
-kind: >-
-  search in the past by matter, why a piece of work exists, memory against the
-  sources
+kind: studies of the past work, new way of working

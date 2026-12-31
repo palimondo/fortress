@@ -1,9 +1,7 @@
 episode: >-
-  Stale evidence in the record: ledger row R-1323 was filed from a run on a
-  tree older than its repair, and a failure that the test script itself had
-  caused went into PLAN as a wall, since its message resembled a known row's;
-  since then a drafted row is run again before it is filed, and a failure is
-  reduced to its cause before it goes into PLAN
+  Stale evidence in the record: ledger row R-1323 filed from a run on an old
+  tree, and a fault of the test script taken for a wall; since then a drafted
+  row is run again before it is filed
 when: 2026-12-08
 matter: >-
   A probe closed a row of the gap ledger on the day on which it had been filed.
@@ -75,4 +73,4 @@ docs: >-
   compile-ladder/plan-38/probes/ladder.md,
   compile-ladder/climb-batch-38c/record-landing/entries-report.md
 phases: 84, 85
-kind: record filed from an old run, a cause taken from a likeness
+kind: gap ledger, the record, claim without a look, stale or false text

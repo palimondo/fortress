@@ -1,8 +1,7 @@
 episode: >-
-  Batch workflow studied before its redesign for speed: the first five changes
-  were under way within minutes and were stopped, then workers listed each
-  constraint of the workflow with the failure behind it, and showed that one of
-  the five would have made a wrong green gate normal
+  Batch workflow studied before its redesign for speed: each constraint listed
+  with the failure behind it, by which one of the first five changes would have
+  made a wrong green gate normal
 when: 2026-12-23
 matter: >-
   A climb batch lands several changes of the code together. When the last of
@@ -123,6 +122,4 @@ docs: >-
   reviews/workflow-redesign-2026-12-23/evidence/00-start/brief-common.md,
   reviews/workflow-redesign-2026-12-23/evidence/06-first-changes-held.md
 phases: 98
-kind: >-
-  redesign of a grown process, study of constraints before a change, many
-  workers on one question
+kind: climb batch, studies of the past work, new way of working

@@ -1,9 +1,7 @@
 episode: >-
-  Pages of skill changes: the items on which the curator reviews each change of
-  a skill had become too verbose to review, first by quoting whole sections,
-  then by labels, titles and reasons that each later change made longer; a rule
-  now asks for the place and the changed sentences alone, and a shorter form
-  for the rest was drafted on change 59
+  Pages of skill changes: items too verbose to review, whole sections quoted
+  and labels, titles and reasons that grew with each change; a rule now asks
+  for the place and the changed sentences alone
 when: 2026-12-07 to 2026-12-08
 matter: >-
   The curator reviews the changes of the two project skills on two published
@@ -64,7 +62,7 @@ method: >-
   needs another one to be understood, that one is shown too, unmarked.
 
   The coordinator put this to the curator as the rule.
-detour: >-
+first_try: >-
   The coordinator needed three answers to hear what was wrong with change 59.
   The curator had asked whether it is the font, since so much is set in a code
   font, and whether the item had grown by its folds. The coordinator answered
@@ -89,7 +87,7 @@ from:
   why: 92470411-a4b5.3 603d8a4f-78f5.5 43c9fecb-4445.1
   done: 92470411-a4b5.1 3c776682-81dd.1,3 fe7bc030-3908.1
   method: 43c9fecb-4445.1,2,3
-  detour: >-
+  first_try: >-
     603d8a4f-78f5.1,4,6 1072966e-2a34.1 ef694631-67cb.1 4401af7e-3e92.1,2
     75120dd3-9579.2,3
   worked: f20e7810-8ef9.1 b792eb8a-b2c5.1
@@ -102,5 +100,5 @@ workers: >-
   look at change 59
 phases: 82, 85
 kind: >-
-  text for the curator that grows with each change, a complaint heard at the
-  wrong place
+  talk with the curator, skills and rules of work, text that its reader cannot
+  use

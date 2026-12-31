@@ -1,10 +1,7 @@
 episode: >-
   Fast paths for named library functions (P-190), such as "the checker's list":
-  a build that a probe had keyed to library names only to measure a gain came
-  to the curator as the recommended design of the compiler. A plan, a probe, a
-  review and the coordinator had each passed it on, and none of them had asked
-  whether a build is a measurement or a design. The curator refused the design
-  as a hack, and the rule had to be written twice
+  a build that a probe had keyed to names only to measure a gain came to the
+  curator as the recommended design, and was refused as a hack
 when: 2026-12-11 to 2026-12-13
 matter: >-
   The compiled microGPT was to get its unboxed arrays, and probes measured the
@@ -134,5 +131,5 @@ docs: >-
   coordinator/process-engineering/p190-record-pass-2026-12-13.md
 phases: 87, 88
 kind: >-
-  a measurement that becomes a design, a rule written around one case, a
-  recommendation passed on unchecked
+  Fortress itself, questions and decisions of the curator, practice that nobody
+  decided

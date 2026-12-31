@@ -1,9 +1,7 @@
 episode: >-
   Register of the skills: the plain English of October (ASD-STE100) had slipped
-  back into Claudisms, not in the week on Fable but by the skill updates after
-  each batch, which graft a new fact into an old sentence; the skills' lint now
-  checks each new sentence, and the cold reader has examples of what no script
-  finds
+  back into Claudisms by the skill updates after each batch; the skills' lint
+  now checks each new sentence
 when: 2026-12-08
 matter: >-
   In October both project skills had been rewritten halfway to ASD-STE100, a
@@ -111,6 +109,4 @@ docs: >-
   reviews/register-regression-2026-12-08.md,
   coordinator/skill-cold-read-brief.md
 phases: 85
-kind: >-
-  a style that slips with small edits, a lint from rejected examples, a rewrite
-  by a fresh worker
+kind: skills and rules of work, text that its reader cannot use

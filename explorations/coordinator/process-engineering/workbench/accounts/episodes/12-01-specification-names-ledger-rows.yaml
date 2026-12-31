@@ -1,9 +1,7 @@
 episode: >-
-  Specification cited rows of the gap ledger in 223 places, and so told of
-  defects of the implementation: one worker's makeshift of September, which the
-  worker skill had copied from the text and made a rule; forbidden by the
-  curator on 1 December and removed on the 24th, after the order had waited
-  behind a question that was never put
+  Specification cited rows of the gap ledger in 223 places, one worker's
+  makeshift of September that the worker skill had made a rule; forbidden on 1
+  December and removed on the 24th
 when: 2026-12-01 to 2026-12-24
 matter: >-
   The specification says what Fortress is, and lasts. The gap ledger lists
@@ -100,6 +98,4 @@ docs: >-
   coordinator/process-engineering/row-mentions-2026-12-02/spec.md,
   reviews/specification-without-ledger-2026-12-24.md
 phases: 79, 99
-kind: >-
-  a makeshift that became a rule, which file may point to which, an order that
-  waited behind a question
+kind: Fortress itself, gap ledger, rule from one case

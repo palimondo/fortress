@@ -1,10 +1,7 @@
 episode: >-
   The gate's last step, step 7, which compiles and runs some 500 test programs,
-  had grown from 8 to 59 minutes without being named a problem. More programs
-  at a time would have saved a third by measurement; one Java for all compiles
-  brought it to 10 minutes. What one compile leaves behind for the next was not
-  cleared away between two programs but repaired as a bug of the compiler, in
-  sixteen places, four of them found only while climb batch 44 ran
+  had grown from 8 to 59 minutes; one Java for all compiles brought it to 10,
+  once sixteen leaks between two compiles were repaired
 when: 2026-12-23 to 2026-12-24
 matter: >-
   The gate is the full check of a batch before it lands. Its last step, step 7
@@ -185,6 +182,4 @@ docs:
   compile-ladder/rung-one-compile-after-another/SKEPTIC.md,
   reviews/batch-44-review.md"
 phases: 98, 99, 100
-kind: >-
-  gate that takes too long, a guess in place of a measurement, a bug worked
-  around
+kind: tests and gate, Fortress itself, waste of tokens or time

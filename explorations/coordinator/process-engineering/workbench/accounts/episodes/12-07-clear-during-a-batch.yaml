@@ -1,9 +1,7 @@
 episode: >-
-  /clear while a batch runs: the run goes on, but its agents write their
-  transcripts into the new session's folder; the coordinator watched the old
-  folder, took the run for hung, stopped two working agents, and put the wrong
-  diagnosis into two skills as a rule, until the review after the batch found
-  it
+  /clear while a batch runs: the run goes on, but its agents write into the new
+  session's folder; the coordinator watched the old one, stopped two working
+  agents, and made the wrong diagnosis a rule
 when: 2026-12-07 to 2026-12-08
 matter: >-
   A /clear empties the coordinator's context. Climb batch 38b was running as a
@@ -91,5 +89,4 @@ workers: >-
 docs: reviews/batch-38b-review.md, reviews/batch-38c-review.md
 phases: 82
 kind: >-
-  a wrong diagnosis made a rule, a check that looks in the wrong place, a
-  lesson seen once
+  container and platform, climb batch, claim without a look, rule from one case

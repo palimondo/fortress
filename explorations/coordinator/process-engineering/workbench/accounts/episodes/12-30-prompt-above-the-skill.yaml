@@ -1,11 +1,8 @@
 episode: >-
-  Batch prompts overrode the worker skill `fortress-repo`: long detailed plans
-  in place of terse briefs, with two sentences that put them above the skill,
-  "the whole of what is asked" and "where they differ from the skill, they
-  hold"; workers had typed these and the coordinator had landed them without
-  the curator's knowledge. The prompts of all 343 rungs were measured, both
-  sentences traced to their first writers, and the skill now says that no brief
-  stands above it
+  Batch prompts overrode the worker skill `fortress-repo`: detailed plans in
+  place of terse briefs, and the sentences "the whole of what is asked" and
+  "they hold", traced to their first writers; no brief stands above the skill
+  now
 when: 2026-12-30 to 2026-12-31
 matter: >-
   The curator's picture of a climb batch: the coordinator picks the work from
@@ -160,5 +157,5 @@ docs:
   coordinator/process-engineering/next-steps-2026-12-31/skills-settled.md"
 phases: 110, 108
 kind: >-
-  a prompt that overrides the skill, a brief that steers too closely, the
-  curator's words bent on their way
+  climb batch, workers and briefs, the curator's word lost or bent, practice
+  that nobody decided

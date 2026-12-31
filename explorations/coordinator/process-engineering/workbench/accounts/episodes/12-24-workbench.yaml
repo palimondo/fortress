@@ -1,9 +1,7 @@
 episode: >-
   The workbench (`workbench.py`): one filtered copy of the conversation with
   files of findings (lenses) beside it, as the base for every study of the way
-  of working, since each study had written transcript scripts of its own; its
-  form, how it was tested, and why its requirements had to be written four
-  times
+  of working, since each study had written its own scripts
 when: 2026-12-24
 matter: >-
   Two studies of the way of working were to start, one on the coordinator's
@@ -157,6 +155,4 @@ docs: >-
   coordinator/process-engineering/workbench/STUDIES.md,
   coordinator/process-engineering/workbench/evidence/fable-review.md
 phases: 103
-kind: >-
-  tool made anew by each study, requirements written from a digest, form that
-  grew beyond its purpose
+kind: studies of the past work, new way of working

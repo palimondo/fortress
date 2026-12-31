@@ -1,8 +1,7 @@
 episode: >-
-  Sonnet as the judge of 745 gap ledger rows: whose bug is it, the revival's or
-  the original team's? Seven letters gave way to one plain question; in a trial
-  beside Opus all of Sonnet's six errors came from one unclear line of the
-  brief, and with the line mended both models agreed on 40 of 40 new rows
+  Sonnet as the judge of 745 gap ledger rows, whose bug is it, the revival's or
+  the original team's? With one unclear line of the brief mended it agreed with
+  Opus on 40 of 40 rows
 when: 2026-12-28 to 2026-12-29
 matter: >-
   The gap ledger is the numbered list of what is broken or missing in Fortress.
@@ -127,6 +126,4 @@ docs:
   coordinator/process-engineering/ledger-origins-2026-12-28/evidence/\
   first-report.md"
 phases: 108
-kind: >-
-  a model tried for a job, a brief that allows the error, a measure with too
-  many cases
+kind: gap ledger, models and effort, comparison or trial

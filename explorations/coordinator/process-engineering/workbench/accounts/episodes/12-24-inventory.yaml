@@ -1,9 +1,7 @@
 episode: >-
-  Inventory of open points: after each compaction a fresh Sonnet reader now
-  lists every question, order, promise and named trouble of the talk that has
-  no home, no place in the files from which somebody works; how it came from
-  checks by hand to a hook, what the reader is asked, and which other hooks
-  were replayed on old talk and dropped
+  Inventory of open points: after each compaction a hook starts a fresh Sonnet
+  reader, which lists every question, order, promise and named trouble of the
+  talk that has no home in a file
 when: 2026-12-24 to 2026-12-28
 matter: >-
   What the curator says and the coordinator promises stands in the chat and is
@@ -108,5 +106,5 @@ workers: >-
   hand, a1d5f99e985868c46 the program
 phases: 103, 107
 kind: >-
-  points lost at a compaction, a hook that lasts, a trouble told without its
-  place
+  studies of the past work, the record, the curator's word lost or bent, new
+  way of working

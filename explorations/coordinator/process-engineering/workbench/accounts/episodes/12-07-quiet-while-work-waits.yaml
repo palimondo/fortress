@@ -1,8 +1,7 @@
 episode: >-
-  Quiet times, the rule to say nothing about a running batch, hid that work had
-  stopped: a batch landed while the curator slept, the next run waited for a
-  go, and four hours passed without a message; since then a chat message goes
-  out when a landing ends and when work comes to wait for a go
+  Quiet times, the rule to say nothing about a running batch, hid for four
+  hours that work waited for a go; since then a message goes out when a landing
+  ends and when work comes to wait
 when: 2026-12-07 to 2026-12-08
 matter: >-
   In the night to 7 December the curator gave the launch of climb batch 38 with
@@ -84,4 +83,6 @@ commits: >-
   in the summary
 docs: reviews/batch-38b-review.md
 phases: 82, 84
-kind: a rule applied past its reason, the curator left without news
+kind: >-
+  talk with the curator, climb batch, rule followed by its letter, work held up
+  without need

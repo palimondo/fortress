@@ -1,9 +1,7 @@
 episode: >-
-  Order of the boot, in which the coordinator reads the record at each start:
-  it confirmed that FACTS and POSITIONS are read as the curator had described
-  it, without looking at the script, which mixed the parts; since 26 December
-  the facts under the decisions come first, then the decisions, then the
-  openings of all other facts
+  Order of the boot, confirmed without a look at the script, which mixed the
+  parts; since 26 December the facts under the decisions come first, then the
+  decisions, then the openings of all other facts
 when: 2026-12-25 to 2026-12-26
 matter: >-
   At each start the coordinator reads three things: the full text of each fact
@@ -28,10 +26,10 @@ why: >-
 
   The 41 facts were an idea of its own for a smaller start. The curator's rule
   was to read whole each fact on which a decision rests, and by that they meant
-  each one that a decision cites. The coordinator had sorted the 70 cited facts
-  into those that give the reason for a decision, 29, and those that tell how
-  it was carried out or define a word. It then took "rest on" to mean the 29
-  alone.
+  each one that a decision cites. A clone, a copy of the coordinating session,
+  had sorted the 70 cited facts into those that give the reason for a decision,
+  29, and those that tell how it was carried out or define a word. The
+  coordinator then took "rest on" to mean the 29 alone.
 method: >-
   A clone, a copy of the coordinating session, that held the curator's orders
   against the texts found it the same night. It set three messages of November
@@ -56,7 +54,9 @@ from:
   wrong: >-
     cd7109a6-022d.1,3,4 53bbd632-3ac8.1,3 d1a71bac-90bc.14 93341bbe-4f38.14
     8ebca51b-09a6.2,3
-  why: 8ebca51b-09a6.2 53bbd632-3ac8.3 5c44c288-9653.2 34dde990-15d5.2
+  why: >-
+    8ebca51b-09a6.2 53bbd632-3ac8.3 5c44c288-9653.2 34dde990-15d5.2
+    327e2158-2471.3,4
   method: 93341bbe-4f38.23 8ebca51b-09a6.4 9c46904f-df00.2
   done: 8ebca51b-09a6.5 75fbecb2-65c7.3
 commits: abc171fa94 the script, ae7138bb2c the skill and the planner's role
@@ -65,4 +65,4 @@ docs:
   "coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/\
   20-what-he-ordered.md"
 phases: 107
-kind: start of the coordinator, confirmed without a look
+kind: boot and context, claim without a look, the curator's word lost or bent

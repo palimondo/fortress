@@ -1,8 +1,7 @@
 episode: >-
-  Waits past the prompt cache: skeptics and a reviewer on Opus 5.6 put two or
-  three waits into one message and wrote over 20M tokens of context again, with
-  the rule against it in their briefs; a guard inside a script for waiting,
-  `wait.sh`, held where the sentence had not
+  Waits past the prompt cache: skeptics and a reviewer put two or three waits
+  into one message and wrote over 20M tokens again, against a rule in their
+  briefs; a guard inside `wait.sh` held
 when: 2026-12-22 to 2026-12-24
 matter: >-
   With each request of an agent its whole conversation goes to the server,
@@ -127,5 +126,5 @@ docs: >-
   reviews/batch-44-review.md, reviews/batch-44b-review.md
 phases: 98
 kind: >-
-  tokens lost to waiting, a sentence that a new model does not keep, a rule
-  moved into a tool
+  workers and briefs, container and platform, rule known and not followed,
+  waste of tokens or time

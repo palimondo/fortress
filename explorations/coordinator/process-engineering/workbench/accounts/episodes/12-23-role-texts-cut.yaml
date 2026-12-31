@@ -1,8 +1,7 @@
 episode: >-
   Role texts of the batch workflow, moved out of the script into files and cut
   from 175K to 56K characters: some twenty conditions vanished while long
-  sentences were shortened, though a list said that each had its place, and
-  half of them were not needed back
+  sentences were shortened
 when: 2026-12-22 to 2026-12-23
 matter: >-
   Each agent of the batch workflow gets instructions for its role: worker,
@@ -97,6 +96,4 @@ docs: >-
   reviews/workflow-redesign-2026-12-23/evidence/10-build/NOTES.md,
   reviews/workflow-redesign-2026-12-23/REPORT.md
 phases: 98
-kind: >-
-  instructions that have to shrink, rules lost in a rewrite, texts outside a
-  script
+kind: climb batch, rule lost in a rewrite

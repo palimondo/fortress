@@ -1,8 +1,7 @@
 episode: >-
   Clones, copies of the coordinator that do its searching (`fork`), so that
-  only the answer stays in its context: tried on 19 December, forgotten for
-  three days, then a rule that held for some hours after each reminder and did
-  not slow the growth of the context
+  only the answer stays in its context: tried on 19 December and forgotten,
+  then a rule that held for some hours after each reminder
 when: 2026-12-19 to 2026-12-24
 matter: >-
   The coordinator, the session that talks with the curator and gives out the
@@ -178,6 +177,4 @@ docs: >-
   reviews/coordinator-fork-join-2026-12-19.md,
   reviews/self-check-readers-2026-12-19.md, reviews/copy-practice-2026-12-24.md
 phases: 97, 101
-kind: >-
-  context of the coordinator, work that belongs to a worker, a rule that is
-  loaded and not followed
+kind: boot and context, rule known and not followed, new way of working

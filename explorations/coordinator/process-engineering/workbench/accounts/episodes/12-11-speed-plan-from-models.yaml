@@ -1,9 +1,7 @@
 episode: >-
-  Speed plan for compiled microGPT: PLAN began with unboxing, by Java models of
-  single loops, until the first profile of the real programs (C4 and C5),
-  rough, ready in 45 minutes and with a workaround for a defect in each, found
-  two thirds of the time in the matrix product, which splits its work down to
-  single elements, since it has no grain, a size at which the splitting stops
+  Speed plan for compiled microGPT began with unboxing, by Java models of
+  single loops, until the first profile of the real programs (C4 and C5) found
+  two thirds of the time in the matrix product, split without a grain
 when: 2026-12-11
 matter: >-
   The project is measured by one program, microGPT, compiled and fast. PLAN's
@@ -183,4 +181,4 @@ docs: >-
   java-baseline/REPORT.md, reviews/batch-40b-review.md,
   reviews/plan-review-2026-11-10.md
 phases: 73, 86, 87
-kind: a plan ordered by models, measure the real program first
+kind: Fortress itself, measuring, claim without a look

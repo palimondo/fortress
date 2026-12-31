@@ -1,9 +1,7 @@
 episode: >-
   An ask put eight times in 13 hours with four different recommendations
-  (`narrow` and `widen`, the low bits of an integer): it was written from the
-  record's account of an earlier decision, and the exchange in the transcript
-  and the team's own texts were read only after each try; a scout who replayed
-  the exchange ended it
+  (`narrow` and `widen`, the low bits of an integer), since it was written from
+  the record's account of an earlier decision and not from its words
 when: 2026-12-17 to 2026-12-18
 matter: >-
   On 17 December the curator had decided that the 8- and 16-bit integer types
@@ -171,5 +169,5 @@ docs: >-
   perf-probes/frames-probe/REPORT.md
 phases: 93
 kind: >-
-  question put to the curator before its sources were read, the curator's words
-  taken from the record
+  questions and decisions of the curator, Fortress itself, claim without a
+  look, on file and not used

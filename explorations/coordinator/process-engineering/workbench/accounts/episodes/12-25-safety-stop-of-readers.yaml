@@ -1,8 +1,7 @@
 episode: >-
   Readers of the project's own talk stopped by a safety check: two of 35, on
-  Opus 5.6, were cut off in mid-answer with the stop reason "refusal" and no
-  ground given, the coordinator did not run them again on another model, and
-  the IDs of the stopped requests made a report to Anthropic possible
+  Opus 5.6, were cut off with the stop reason "refusal"; the IDs of the
+  requests made a report to Anthropic possible
 when: 2026-12-25
 matter: >-
   For a study of how the curator asks questions, 35 headless readers (`claude
@@ -63,4 +62,4 @@ from:
   worked: 6c5b6355-de43.4
 workers: ac3d69339cb0acff8 a later reader who was told of the gap
 phases: 105
-kind: agent stopped by a safety check, gap in a study said openly
+kind: container and platform, studies of the past work, work lost

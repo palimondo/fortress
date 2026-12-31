@@ -1,9 +1,7 @@
 episode: >-
-  Workflow prompts that change without the curator seeing it: the skills have a
-  page of changes, but the batch's role files, the reading list of a rung and
-  the briefs that the coordinator types have none; a report proposed layers of
-  prompts in files, and a script that lists before each launch what the workers
-  are newly told, whose trial was circular
+  Workflow prompts that change without the curator seeing it, the batch's role
+  files, a rung's reading list and typed briefs; a report proposed layers of
+  prompts in files and a list of changes before each launch
 when: 2026-12-30 to 2026-12-31
 matter: >-
   The curator reviews the workers' skill by its diffs. The prompts that drive
@@ -145,6 +143,4 @@ docs:
   coordinator/process-engineering/next-steps-2026-12-31/\
   who-decides-what-old-and-new.md"
 phases: 110
-kind: >-
-  a text changed without the curator's knowledge, copies that drift apart, a
-  trial that knew its answer
+kind: climb batch, skills and rules of work, done without the curator's yes

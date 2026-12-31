@@ -1,9 +1,7 @@
 episode: >-
   Self-check of the record against the conversation, for dropped promises and
-  false lines: who can make it often and cheaply? A copy of the coordinator (a
-  fork), a fresh Sonnet reader and a fresh Haiku reader were tried on the same
-  three hours; Sonnet found 17 of 19 real faults, the copy 8 and Haiku 11, and
-  nothing was built
+  false lines: a copy of the coordinator, Sonnet and Haiku on the same three
+  hours; Sonnet found 17 of 19 real faults, and nothing was built
 when: 2026-12-19
 matter: >-
   What the coordinator promises and what the curator decides in the chat has to
@@ -115,6 +113,4 @@ docs: >-
   reviews/self-check-readers-2026-12-19.md,
   reviews/coordinator-fork-join-2026-12-19.md
 phases: 91, 97
-kind: >-
-  the conversation held against the record, a comparison of models, a checker
-  that shares the beliefs of the checked
+kind: studies of the past work, the record, comparison or trial

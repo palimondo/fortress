@@ -1,9 +1,7 @@
 episode: >-
   Clone hook: a hook at the coordinator's second tool call that asks for a
-  clone went through five forms in its first hour; clones went out as long as
-  the curator was talking of them, and after the next compaction the
-  coordinator passed the hook by habit with the label no-clone; a second hook,
-  on trial since, asks when the curator's message arrives
+  clone went through five forms, and was passed by habit with the label
+  no-clone; a second one, on trial, asks when the curator's message arrives
 when: 2026-12-24 to 2026-12-25
 matter: >-
   The coordinator, the session that talks with the curator and gives out the
@@ -176,4 +174,4 @@ workers: >-
   a928fea9586c2f5bc the second hook
 docs: reviews/clone-hook-2026-12-25.md, reviews/copy-practice-2026-12-24.md
 phases: 101
-kind: hook, context of the coordinator, a rule that is loaded and not followed
+kind: boot and context, container and platform, rule known and not followed

@@ -1,10 +1,7 @@
 episode: >-
   Questioning a matter the curator's way (question walkthrough, Socratic
-  method), worked through on why FACTS keeps growing: start from the words that
-  clash with what a thing is for, ask what one must know to judge an answer,
-  then put one question at a time and let a clone look it up. Four tries before
-  that had missed what the curator was after, two of them by going through the
-  curator's questions as a checklist
+  method), worked through on why FACTS keeps growing: one question at a time,
+  from the words that clash with what a thing is for
 when: 2026-12-25 to 2026-12-26
 matter: >-
   The record landing is the workflow that brings the project's record in line
@@ -184,6 +181,4 @@ docs:
   coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/\
   23-how-he-asks-update.md"
 phases: 105, 106, 107
-kind: >-
-  a way of finding causes, proposals before questions, context of the
-  coordinator
+kind: studies of the past work, talk with the curator, new way of working

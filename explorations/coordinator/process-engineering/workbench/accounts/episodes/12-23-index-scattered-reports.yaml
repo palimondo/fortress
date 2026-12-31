@@ -1,9 +1,7 @@
 episode: >-
   INDEX and scattered reports: 242 of its 928 lines stood for reports that only
-  feed another report. The coordinator had caused 226 of them. From
-  mid-November on it had nearly always read the rule against such lines, but
-  the check at each boot asked for a line for every note. The check,
-  `check-index.sh`, now asks for one line for each study
+  feed another report, since the check at each boot asked for a line for every
+  note; `check-index.sh` now asks for one for each study
 when: 2026-12-23
 matter: >-
   INDEX (`explorations/coordinator/INDEX.md`) has one line for each note of the
@@ -192,6 +190,4 @@ docs:
   coordinator/process-engineering/index-consolidation-2026-12-23/evidence/\
   growth.md"
 phases: 100
-kind: >-
-  record that has to shrink, a rule that was read and not followed, a check
-  that asks for the wrong thing
+kind: the record, store that only fills, rule known and not followed
