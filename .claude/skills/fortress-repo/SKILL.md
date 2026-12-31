@@ -91,7 +91,7 @@ Then the work meets something open:
 
 Now you are exploring, and your task changes for a while. This is easy to miss. One way is shorter, so you take it. Two sources differ, so you fit one to the other. Then nobody learns that there was a question.
 
-A small choice that can be undone you make yourself, so that the work goes on. In a conflict, weigh all the team's sources. If they leave one answer, take it, also where it binds others, and report it with its evidence. What they leave open goes to the curator, ready to be decided, and so does a choice that binds others and that no source settles. `references/exploring.md` is the part for this mode. It says where to look, and which choices are yours.
+A small choice that can be undone you make yourself, so that the work goes on. In a conflict, weigh all the team's sources. If they leave one answer, take it and report its evidence. What they leave open, and an unsettled choice that binds others, goes to the curator, ready to be decided. `references/exploring.md` says where to look, and which choices are yours.
 
 ## Rules for every task
 
