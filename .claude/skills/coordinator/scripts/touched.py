@@ -334,7 +334,7 @@ def touches(call):
     """What a call touched: (a list as at the top of this file, the words that this reader could not read)."""
     name, i, out, unread = call['tool'], call.get('input') or {}, [], []
     if name == 'Bash':
-        out, unread = shell(i.get('command') or '')
+        out, unread = shell(i.get('command') or '', call.get('here') or ROOT)
     elif name == 'Read':
         entry, first = dict(how='read', path=relative(i.get('file_path') or '')), 0
         if call.get('lines'):
@@ -347,7 +347,7 @@ def touches(call):
     elif name in ('Write', 'Edit', 'NotebookEdit'):
         out = [dict(how='written', path=relative(i.get('file_path') or i.get('notebook_path') or ''))]
     elif name in ('Grep', 'Glob'):
-        out = [dict(how='searched', words=i.get('pattern') or '', places=[relative(i.get('path') or ROOT) or '.'])]
+        out = [dict(how='searched', words=i.get('pattern') or '', places=[relative(i.get('path') or call.get('here') or ROOT) or '.'])]
     elif name == 'Skill':
         out = [dict(how='loaded', path='.claude/skills/%s/SKILL.md' % i.get('skill'))]
     seen, unique = set(), []

@@ -51,6 +51,17 @@ post-mortem or one question. It joins the conversation and the lenses, and store
   workbench.py --file-at explorations/coordinator/PLAN.md 2026-12-22T08:01        a file as main held it then
   workbench.py --raw 16e74bff --next 2       the raw record of an ID, and the two after it, in --limit characters (20000)
 
+  Along the chain from the curator over the coordinator to the workers and back, by the lens "flow" (flow.py, trace_flow.py):
+  workbench.py --origin 'words of a sentence'   who first typed it, by whose order, out of which words, and each later place that
+                                             took it over, changed or dropped it; also --origin FILE:LINE, a line on main
+  workbench.py --agent a18717b01acbdde99     what a worker was told and by whom, had in hand, wrote, and where that went; of a
+                                             run (wf_...), a line for each agent
+  workbench.py --touched FILE|COMMIT         the agents that wrote it, and those that read it afterwards
+  workbench.py --up X, --down X              from words, an ID, an agent, a run, a file or a commit: up to the curator's
+                                             message at the top of the chain, or on to those who received it
+                                             All five are short, and --all leaves nothing out. "inferred" marks a link that
+                                             rests on equal words or on the time; any other is recorded
+
   For a study, stage by stage:
   workbench.py --share 12bcb268              a context, or a stretch ID..ID, for a reader who is not to know its date,
                                              model, effort or size; it warns of words that tell them
@@ -907,6 +918,7 @@ SHOWN = {'who', 'grep', 'calls', 'final', 'last', 'first', 'around', 'after', 'b
 TAKES = dict(parts={'session', 'base'}, at={'session', 'base'}, sum={'by', 'session', 'base'}, rows={'session', 'base'}, workers={'base'}, raw={'next', 'limit'},
              take={'session', 'base'}, named=SHOWN - {'calls', 'state'} | {'points'}, share={'base'}, page={'base'}, hand={'grep', 'session', 'base'}, commit={'base'}, brief=set(), report=set(), file_at=set(),
              put={'by', 'on', 'again', 'base'}, check={'base'}, stale={'base'}, dates=set(), write=set(),
+             origin={'all', 'base'}, agent={'all', 'base'}, touched={'all', 'base'}, up={'all', 'base'}, down={'all', 'base'},
              inside=SHOWN - {'session', 'base'}, read=SHOWN - {'session', 'base'}, week={'hours', 'fit', 'meter'})
 
 
@@ -921,7 +933,7 @@ def main():
         p.add_argument(name, metavar=meta)
     p.add_argument('--hours', type=float, metavar='N')
     p.add_argument('--meter', nargs='+', metavar='COST')
-    for name in ('--final', '--short', '--state', '--again', '--fit'):
+    for name in ('--final', '--short', '--state', '--again', '--fit', '--all'):
         p.add_argument(name, action='store_true')
     for flags in (('--last',), ('--first',), ('-C', '--around'), ('-A', '--after'), ('-B', '--before'), ('--next',), ('--limit',)):
         p.add_argument(*flags, type=int, metavar='N')
@@ -946,7 +958,11 @@ def main():
     here = o.base or os.path.join(BACKUP, 'workbench')
     if command and not o.what and command not in ('parts', 'stale', 'week'):
         p.error('--%s needs a TIME, an ID or a FILE' % command.replace('_', '-'))
-    if o.week:
+    if command in ('origin', 'agent', 'touched', 'up', 'down'):
+        import trace_flow
+        for x in o.what:
+            print('\n'.join(trace_flow.ask(command, x, o.base, o.all)))
+    elif o.week:
         week.main(sys.modules[__name__], o.hours or 1, o.fit, o.meter or ())
     elif o.write:
         grow.write(o.what[0])

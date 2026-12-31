@@ -1,5 +1,5 @@
 """lenses.py: stage 2 of the workbench. A lens is a folder beside conversation/, with a file of the same name for each part
-that it says something about. This file holds what all lenses share, and what the six that a script makes find. grow.py
+that it says something about. This file holds what all lenses share, and what those that a script makes find. grow.py
 keeps the files up to date. The commands are workbench.py's: --put, --check, --stale, --dates and --write.
 
 The first line of a lens's file says what it is. "on" holds the lenses that it was built on, each with the first twelve
@@ -45,6 +45,9 @@ lens has its lines in the order in which they could first be known, and what is 
            answers together; start, end, answers, calls; first and last (the size of the context at its first and last
            answer), spent_first and spent_most (new input of the first answer and of the largest), output_last
 
+  flow     the joints of the chain from the curator over the coordinator to the workers and back, in the workers' transcripts too: who was
+           told what by whom, read, wrote, committed, sent and gave back what. flow.py makes it, on trial, and lists its fields
+
 Two that readers made are permanent as well. annotate/ makes, joins and asks them; a pass here leaves them alone:
 
   annotations  a line for each message of the two, with its points: the stretches of it, what the speaker does with each, what it
@@ -81,6 +84,7 @@ STAMP = re.compile(rb'"timestamp":"(\d{4}-\d\d-\d\dT[\d:.]+Z)"')
 RECORD = dict(F='explorations/coordinator/FACTS.md', P='explorations/coordinator/POSITIONS.md', R='explorations/fortress-gap-ledger.md',
               Q='explorations/coordinator/review-queue.md')
 SCRIPTS = ('conversation', 'files', 'commits', 'runs', 'workers', 'entries', 'screens')
+ITS_OWN = ('flow',)      # flow.py makes it, and keeps an index beside it
 ON_TRIAL = ('entries', 'screens')      # not in the first .gitignore of a base: the curator has not made them permanent
 READERS = ('annotations', 'glosses')        # stored by annotate/annotations.py
 PROGRAM = re.compile(r'python[\d.]*|node|perl|jq|pdftotext|bash|sh|syntax')
@@ -403,7 +407,7 @@ def put(base, lens, found, by, on=('conversation',), read=(), again=False):
     parts, faults = {p.name: p for p in chronology(base)}, []
     if not re.fullmatch(r'[a-z0-9]+(-[a-z0-9]+)*', lens):
         return ['the name of a lens is one word or several with "-", not ' + lens], []
-    if lens in SCRIPTS:
+    if lens in SCRIPTS + ITS_OWN:
         return ['a script makes the lens %s; take another name' % lens], []
     if lens in READERS:
         return ['annotate/annotations.py stores the lens %s; take another name' % lens], []
