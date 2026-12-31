@@ -7096,6 +7096,33 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         return true;
     }
 
+    /*
+     * Refuses a call of the method named name at a type assumption of trait t where another
+     * declaration that takes args, the arguments besides self, runs in the place of the one that
+     * is found here, or is more specific, if a condition holds that names a static parameter in
+     * scope (trait-parameters.tex, section "Where Clauses"): the call writes one body.
+     */
+    private void refuseUndecided(ASTNode x, TraitType t, IdOrOp name, int selfIndex, List<Expr> args) {
+        for (scala.Tuple2<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>, String> u : Members.undecided(t, name, typeAnalyzer))
+            if (((HasSelfType) u._1()._1()).selfPosition() == selfIndex && mayTake(u._1(), selfIndex, args))
+                throw sayWhat(x, "Can't compile a call of " + name.getText() + " at the type assumption " + t +
+                              " yet: another declaration of it is there if " + u._2());
+    }
+
+    /* Whether the method m may take args, the arguments besides self: false only where the static type of one excludes its parameter's. */
+    private boolean mayTake(scala.Tuple3<Functional, StaticTypeReplacer, TraitType> m, int selfIndex, List<Expr> args) {
+        List<Param> params = new ArrayList<Param>(m._1().parameters());
+        if (selfIndex != Naming.NO_SELF) params.remove(selfIndex);
+        if (!params.isEmpty() && NodeUtil.isVarargsParam(params.get(params.size() - 1))) return true;
+        if (params.size() != args.size()) return params.size() == 1 || args.size() == 1;
+        for (int i = 0; i < args.size(); i++) {
+            Option<Type> given = args.get(i).getInfo().getExprType();
+            Option<Type> taken = NodeUtil.optTypeOrPatternToType(params.get(i).getIdType());
+            if (given.isSome() && taken.isSome() && typeAnalyzer.definitelyExcludes(given.unwrap(), m._2().replaceIn(taken.unwrap()))) return false;
+        }
+        return true;
+    }
+
     /* Whether trait t has more than one method named name at self position selfIndex. */
     private boolean methodIsOverloaded(TraitType t, IdOrOp name, int selfIndex) {
         return methodsNamed(t, name, selfIndex).size() > 1;
@@ -7110,6 +7137,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         if (t == null) return false;
         IdOrOp method = x.getMethod();
         List<Expr> args = callArgList(x.getArg());
+        refuseUndecided(x, t, method, Naming.NO_SELF, args);
         if (assumptionCount(args) != args.size() && methodIsOverloaded(t, method, Naming.NO_SELF))
             throw sayWhat(x, ASSUMPTION_PARTIAL_CALL);
         String callParams = sigParams(NamingCzar.jvmSignatureFor(domain_type, range_type, thisApi()));
@@ -7140,6 +7168,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 throw sayWhat(x, "Can't compile a type assumption at a functional method whose self is not its first parameter yet");
             TraitType t = assumedTrait((AsIfExpr) args.get(0));
             if (t == null) return false;
+            refuseUndecided(x, t, x.getOriginalName(), selfIndex, args.subList(1, args.size()));
             String sig = NamingCzar.jvmSignatureFor(arrow.getDomain(), arrow.getRange(), thisApi());
             String callParams = sigParams(Naming.removeNthSigParameter(sig, selfIndex));
             return emitBodyGivenBy(x, t, x.getOriginalName(), selfIndex, callParams);
