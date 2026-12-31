@@ -1,0 +1,109 @@
+episode: >-
+  Inventory of open points: after each compaction a fresh Sonnet reader now
+  lists every question, order, promise and named trouble of the talk that has
+  no home, no place in the files from which somebody works; how it came from
+  checks by hand to a hook, what the reader is asked, and which other hooks
+  were replayed on old talk and dropped
+when: 2026-12-24 to 2026-12-28
+matter: >-
+  What the curator says and the coordinator promises stands in the chat and is
+  lost when the context is compacted, unless somebody writes it into a file.
+  Checks by a fresh reader had shown this before, each time at the curator's
+  request, by one count seven times in December. An advice of 19 December to do
+  it before every compaction had itself been lost.
+wrong: >-
+  On 24 December a Sonnet worker checked four hours of talk: of 81 points 22
+  had no place or a wrong one, among them two promises that the coordinator had
+  made the same morning. A second one the same afternoon went through the
+  curator's points on one piece of work. Both results came as text, and the
+  coordinator carried them on by hand.
+
+  On 26 December the coordinator told the curator in a morning message that
+  compiled programs of one rare kind now gave a wrong answer where they used to
+  crash. It did not say that this stood in the gap ledger. The curator objected
+  that a trouble told without its place makes them the keeper of the process.
+method: >-
+  1. The moment has to be one that a program sees for certain and at which
+  something is really lost. A compaction and a `/clear` are such moments, about
+  twice a day. A break of three hours in the talk was added at the curator's
+  wish.
+
+  2. The hook brings a finding and not a question. Two hooks that asked the
+  coordinator to judge itself had worn off. One reminded it to read the
+  curator's words again: of 323 times that it had not looked before, it looked
+  after 23.
+
+  3. A fresh reader without tools gets the talk since the last inventory, the
+  workers' reports, what came into the files in that time, the held list, where
+  the curator's points for later stand, and the boot note, which carries the
+  coordinator over a compaction. It lists four kinds of open things: a
+  question, an order, a promise, a trouble. For each it names the home.
+
+  4. A home is only a place from which somebody works: a row of the gap ledger,
+  an item of the review queue, a line of PLAN or of the held list, and during a
+  batch a line of its log. By the reader's brief nothing else is one, so an
+  order that only stands among the decisions in POSITIONS and is not carried
+  out has none. Nobody comes back to a test, a report, a commit message or a
+  scratch file. The boot note is written anew each time, so it counts only for
+  a rule on the coordinator's own work that no skill holds yet. If the reader
+  sees no home it writes "none" and does not guess.
+
+  5. A script looks each home up. What has none comes back at the next
+  inventory until a file holds it.
+
+  6. It stops nothing, and the curator does not wait for it.
+
+  The program, the reader's brief and the text for the coordinator lie in the
+  coordinator skill's `scripts/inventory/`. `inventory.py --now` takes one by
+  hand, `--log` shows the last.
+test: >-
+  Before it was built it was replayed. At eight cuts of December that nobody
+  had checked it named 29 things. 23 stood in no file, and 12 of these had come
+  back later, missed, asked for again or written down late. At four stretches
+  that had been checked by hand it found about half of what the hand had found,
+  and about as many things more.
+not_taken: >-
+  A reader for each brief before a launch: it spoke at 10 of 50 faulty briefs,
+  and hit the known fault in about four. A check of statements against the
+  evidence: it spoke at 17 of 29 texts with a mistake, and at 15 of 30 without
+  one. A cold reader who says what the curator cannot follow: at 31 of 40 such
+  texts, and at 28 of 40 others. A reader that holds an answer against the
+  curator's last five messages did better: it spoke at 17 of 60 texts that were
+  known to go against one of these messages, and at 4 of 60 others. It would
+  have sent the curator five or six second messages a day, half of them for
+  nothing, and was to run in silence first.
+worked: >-
+  Over the night to 26 December the program found 25 open things, 20 of them
+  without a home, in 45 seconds and for a quarter of a dollar. A worker had
+  found 12 without a home by hand the same morning. After the next compaction,
+  on 28 December, it ran by itself for the first time and named ten things that
+  no file held. One was a false statement to the curator, which it took back.
+  One was a study that no index named. The other eight went on the held list,
+  among them a question of the coordinator's on the rules for pushing, two days
+  old, which it then put to the curator again.
+open: >-
+  About one thing in five that it calls homeless has a home, since the reader
+  sees only what changed in the files. That the coordinator writes down what
+  the list names had been seen once, and whether it goes on was not known. Two
+  sentences for the skill waited for the curator's yes: to name the home of a
+  trouble when telling the curator of it, and to give the reason when one is
+  set aside.
+from:
+  matter: 9eaafb46-816c.1 9c46904f-df00.7
+  wrong: >-
+    b2ada917-9212.3,4,5 e9a84856-7904.1 27a99000-8b1e.2 93341bbe-4f38.17
+    9c46904f-df00.6,7
+  method: >-
+    9c46904f-df00.9,10,11,12 4c0282d9-c0be.8 75fbecb2-65c7.10 d9547b25-2349.2
+  worked: 75fbecb2-65c7.5 90600607-f53d.7 6835ff80-a2aa.9,10
+commits: >-
+  97a28668dc the program, 1704ef805f the skill, ed3430569a on main, 203fe8a939
+  the first finds on the held list, 688d00f327 the finds of 28 December
+workers: >-
+  a693f43686e95eca0 the check of 24 December, a3f139f56562e2460 the second one,
+  a12345d0ee45e13b5 the study of the hooks, ae35b724439887e36 the inventory by
+  hand, a1d5f99e985868c46 the program
+phases: 103, 107
+kind: >-
+  points lost at a compaction, a hook that lasts, a trouble told without its
+  place

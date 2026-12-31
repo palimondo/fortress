@@ -1,0 +1,159 @@
+episode: >-
+  The workbench (`workbench.py`): one filtered copy of the conversation with
+  files of findings (lenses) beside it, as the base for every study of the way
+  of working, since each study had written transcript scripts of its own; its
+  form, how it was tested, and why its requirements had to be written four
+  times
+when: 2026-12-24
+matter: >-
+  Two studies of the way of working were to start, one on the coordinator's
+  mistakes and one on how the curator decides. Both had to read the whole
+  conversation between the curator and the coordinator. The curator remembered
+  that scripts for this existed already. There were at least five, each written
+  by an earlier study and left in its evidence folder. No skill named one, so
+  the coordinator had just written another. The curator wanted one base on
+  which every such study can start, checked against what the earlier studies
+  had needed.
+wrong: >-
+  Three things went wrong on the way.
+
+  The format grew into a product of its own. The first form was text, with
+  messages numbered by counting, so that one message found later would have
+  shifted every reference after it. The second was JSONL with field names of
+  its own, separate tables for calls and tokens, and readable pages stored
+  beside the data: 74 MB in all, where the conversation itself had 21.
+
+  The curator listened to the requirements, read aloud, and stopped at the
+  requirement numbered W-13. What they heard was a list made for the builders,
+  full of codes, with scraps of the curator's own dictation as quotations. The
+  coordinator had called it ready to read. It wrote the document three more
+  times that day. All of it took 55K tokens of its context, half of what the
+  context had grown by since the boot.
+
+  The builder, the worker who wrote the scripts, was started before the curator
+  had agreed to the design, although the coordinator had promised to wait.
+why: >-
+  By its own account the coordinator had written the first two versions from
+  the builders' list and not from the curator's messages. So it wrote down
+  features, and the ideas behind them were buried or put off to "later". It had
+  also taken the conversation for the product. What the curator wanted was a
+  filter over the transcript whose result is only kept on disk, and beside it
+  files that any study can add.
+method: >-
+  What the form came to, each point set by a remark or a question of the
+  curator's:
+
+  1. Three stages. A script, `conversation.py`, filters the transcript into the
+  conversation. Tools, some of them scripts and some models, write what they
+  find into files of their own, the lenses. `workbench.py` joins both into an
+  answer. A stage reads only what the ones before it wrote, and changes nothing
+  there. The scripts lie in the coordinator skill's `scripts/`, the data in the
+  folder `workbench/` of the transcripts' backup.
+
+  2. The filter only leaves out. The lines keep the transcript's own field
+  names, so a query written for a transcript works on both. The words of the
+  curator and the coordinator stay whole. Of a tool call its description stays,
+  and the few inputs that say what it touched. Commands, results and everything
+  that the platform wrote go. Whoever needs those goes to the transcript by the
+  ID. A morning of 6,250 KB became 229.
+
+  3. The reference is the record's own ID in the transcript. The time is no
+  reference, since records share times. The length of the short form was
+  measured and not guessed: over 1.68 million records 11 digits never repeat,
+  so 12 were taken, the exact beginning of the full ID.
+
+  4. The files are cut where the context was lost, at a start, a clear or a
+  compaction, and not by days. Each lens is a folder beside the conversation,
+  and in every folder the same stretch has the same file name.
+
+  5. What a script can make again is a cache and can be thrown away. What a
+  model judged can't be made a second time, so it is kept like a source.
+
+  6. A new lens is on trial: git ignores it, and it lies on one machine only.
+  One line in the `.gitignore` of the folder makes it permanent, and then the
+  transcript backup takes it along. The step that adds each new turn,
+  `grow.py`, runs after the backup and not inside it, so that a fault in it
+  can't stop the backup. It only appends.
+test: >-
+  The design was held against some forty earlier studies: what each had to take
+  out of the raw material, by which script, and what it could not get. From the
+  base a worker made the main numbers of three of them again, and they matched.
+  A Sonnet worker that got only the script's help text answered three questions
+  rightly without opening the code.
+
+  Fable, the largest model, found what the coordinator had missed. A reader who
+  judges a case is not to know the model, its effort or the size of its
+  context, and the files told all three. And the step for new turns was to run
+  inside the transcript backup, where a fault in it would have hit the one
+  thing that must never break.
+
+  When the builder was nearly done, a Sonnet worker went through the curator's
+  messages of the day one by one. For each point about the workbench it asked
+  four things: is it in the requirements, in the design, did the builder get
+  it, is it built? It also looked for what the texts said against the curator's
+  word. It found 42 points. Not each of the four questions applies to each of
+  them, so the totals differ: 35 of 38 had reached the builder and 32 of 37
+  were built, but only 17 of 40 stood in the requirements. Nobody had been
+  given the task to switch on the step for new turns. The builder got the list
+  and had to tick it off line by line. By the afternoon all was done but what
+  was not due yet.
+worked: >-
+  By the afternoon the curator said "This is the substrate". The first question
+  that it answered was one of the evening before. The coordinator had put a
+  question about the language to the curator as open, what `=` does between
+  numbers, although it was decided and built. One call showed that the decision
+  had stood in the coordinator's context for almost an hour, and that a file of
+  which it had read a single line seconds before said a few lines further that
+  the change had landed. So it had known and not looked. By the coordinator's
+  word no post-mortem before had been able to tell this from missing knowledge.
+
+  The pilots of the two studies ran on the base the same afternoon. It landed
+  on `main` once the second run of climb batch 44 was through, and the step
+  after each backup was switched on.
+
+  The fourth version of the requirements is the one that the curator went on to
+  build on. It began with six ideas behind the curator's words, each put so
+  that the curator could say that it was wrong.
+open: >-
+  From the first hour the curator had wanted more on top of the lenses: the
+  talk divided into episodes, a map of its topics, and a short memory of the
+  project made from both. None of it was built by the evening. The workers' own
+  transcripts have no such files either. 37 earlier studies of workers showed
+  what those would need above all: the commands, since of 252 workers on Opus
+  5.6 144 had written no description of theirs.
+from:
+  matter: 3340b106-cd6e.1 8059c543-ff50.1 166cb8c1-c7e4.1,2 557e683b-e01a.1,3
+  wrong: >-
+    f371f887-24cb.3 f58b80b9-c1c2.1,2 75fbf4fe-ecee.1 325c07c8-7f40.7
+    c452eb28-c406.1,2 b16d334b-2cfe.1 54f46a98-5570.1 da489415-dcf0.2
+    bfae5a55-601a.8
+  why: >-
+    82ed8c1f-bb5c.2 07a97c77-18e6.1 da489415-dcf0.4 3d1984a3-2fb2.6
+    5c1734a3-b1f9.1,2
+  method: >-
+    ba413221-03de.1,2 fceef7ea-973c.2,7 4205b4fa-469c.1 f58b80b9-c1c2.3
+    6c9288f3-102a.2,3,5,8 0b3a295b-9a67.3 d9918a92-7fed.4 40af3ebc-973f.3,4
+    806c0bd8-ab6a.1 db20e10a-a8fd.2,3 4fdea5a2-8af2.2,7 c0bc903d-7511.5
+    fb5d5dd9-c9df.2 92e903b7-46a2.2 0bfde9f9-b27d.2
+  test: >-
+    c0bc903d-7511.3,4 8448bdc1-4674.3 6224d3e8-8fea.2,3 16aa0675-1f08.3
+    bfae5a55-601a.2,9 d5a43e8d-03af.1
+  worked: a6be0257-6c18.3 2602ad18-f040.2 07a97c77-18e6.8 9b8ec110-9c9d.1,2
+  open: 82ed8c1f-bb5c.3 86a84450-6b31.1,3
+commits: >-
+  481afd36d3 the first requirements, 4204543b09 their fourth form, 0ab904f1a0
+  the folders, cb6735c084 the filter, 1117e30dcb the three stages, f9d50939e3
+  the step that appends
+workers: >-
+  a8173f220543fd557 the first script, aea5eb9b8c3f5975d the design held against
+  the studies, a95360e1c0ceba300 the builder, a3f139f56562e2460 the check of
+  the curator's points, aeac9a7279be84092 the studies of workers
+docs: >-
+  coordinator/process-engineering/workbench/REQUIREMENTS.md,
+  coordinator/process-engineering/workbench/DESIGN.md,
+  coordinator/process-engineering/workbench/STUDIES.md,
+  coordinator/process-engineering/workbench/evidence/fable-review.md
+phases: 103
+kind: >-
+  tool made anew by each study, requirements written from a digest, form that
+  grew beyond its purpose

@@ -1,0 +1,155 @@
+episode: >-
+  Annotations of the whole conversation: one reading by models that splits
+  every message into points and leaves marks which scripts can query, so that
+  no later study reads the talk again; how the marks were chosen from nineteen
+  questions, why Sonnet at medium effort reads the talk and Haiku gets only
+  small questions over the points, and why the pilot failed its first test
+when: 2026-12-24 to 2026-12-25
+matter: >-
+  To have every message between the curator and the coordinator read by a model
+  is the dear part of any study of the way of working. Two studies were about
+  to do it, each for its own question. The curator wanted one reading that
+  leaves building blocks for all of them, for a map of topics and for a memory
+  as well.
+wrong: >-
+  As planned, the readers would have written "this is a correction, this is a
+  question", and the next study would have had to read everything again.
+
+  The first workflow for a better reading ran four workers one after another.
+  The curator had wanted work that runs in parallel and uses up the week's
+  tokens overnight.
+
+  Two studies that were to stand on the marks then drifted. By their plan,
+  readers would have written out each case once more, with what was corrected
+  and which options there had been, although the marks hold all that. Fable,
+  the largest model, reviewed the plan with the curator's words in hand and did
+  not see it. A worker whose only task was to hold the design against the
+  curator's messages did.
+
+  The pilot failed its own test. From the marks on the talk of 19 December a
+  script was to list what the coordinator still owed the curator. 19 such
+  things were known from a check by hand. The bar was 17, and the script listed
+  11.
+why: >-
+  The plan of the two studies was written in haste before a compaction, from
+  what each study needs and not from the marks. After the compaction the
+  coordinator worked from that page and repeated the fault.
+
+  The test failed by a rule of the script and not by the reading alone. A line
+  went off the list when the coordinator had said that the thing was done, or
+  had admitted the fault. The curator had confirmed the opposite rule the same
+  afternoon: a line stays open until a commit or the curator's word closes it.
+method: >-
+  1. The unit is the point and not the message, since one message often holds
+  five things. Each point says what the speaker does with it (asks, orders,
+  promises, corrects) and which earlier point it answers. Topics are made
+  afterwards from the free words on all points. A fixed list of topics at the
+  start was dropped, since nobody can know them before the reading.
+
+  2. Start from the questions. Nineteen questions that the marks have to answer
+  were collected from the curator's messages and from moments at which
+  something had been needed and not found, such as "what does the coordinator
+  still owe" or "was this decided already". A mark stays only if one of them
+  needs it, if two different models set it alike, and if its name comes from a
+  published standard wherever there is one. The standard's text was fetched for
+  that. The first names had been made up from memory, and the coordinator had
+  not said so until the curator asked. The questions and the marks stand in
+  `reading-blocks/SCHEME.md`.
+
+  3. A model never counts and never writes an ID. The talk comes to it with its
+  lines numbered. It names the line and quotes the first and last words of a
+  passage. A script finds the words, works out the range, gives the point its
+  number, and refuses what does not stand there. In one of the parts into which
+  the talk was cut for the reading, with 7,215 points, it refused 25 in the
+  end.
+
+  4. The talk is read once, in stretches of 30,000 to 45,000 characters, with
+  one question. What needs only the points is asked later over the points, by
+  smaller models in small questions: how a point is meant, which one repeats or
+  replaces an earlier one.
+
+  5. Nothing is closed by a model's guess or by the coordinator's word.
+
+  The marks are the lens `annotations` of the workbench, and
+  `annotate/marks.py` in the coordinator skill's `scripts/` asks them.
+test: >-
+  Against points that were known before, on the same stretches. Sonnet at
+  medium effort found 95 of 100 of the curator's points, at three fifths of the
+  price of Opus at low effort, which found 97. But Sonnet often put two points
+  into one, so that only 84 had a line of their own. Then its instruction was
+  changed to ask one question: could the one be settled while the other still
+  waits? With that it was 92 to 94. More effort brought Sonnet nothing. The
+  same reading done twice found no further point of the curator's. Pieces of
+  8,000 characters cost at least 1.7 times as much as the long stretches and
+  found no more. When one question asked for all marks at once, the reader
+  passed over the finer ones. Haiku was nearly as good at marking one short
+  turn. But when it had to say which of 150 open points a turn settles, it made
+  some 40 right ties and 40 to 187 wrong ones, where Sonnet made 2 wrong ones.
+
+  The mended scripts were then tried on days that nobody of the makers had
+  looked at. Somebody wrote down the right answers from the talk before a
+  script ran. What a day showed was mended on invented examples and not on that
+  day. On four such days all 29 things that were owed were found, one of them
+  only among those that the list counts without naming them. One line was
+  closed wrongly, and the rule behind it was changed.
+not_taken: >-
+  A second reading of everything, which the coordinator had promised as a use
+  for the tokens that were left. Marking each turn as it is said: a reader who
+  sees less finds less, at twice the price. New talk is therefore read when
+  38,000 characters have gathered, or at a compaction. To leave out the
+  sentence in which the reader says what each point means, a third of a point's
+  size: without it nothing was saved, since the models thought longer. The
+  sentences went into files of their own, the lens `glosses`, which a script
+  opens where the words alone say too little.
+worked: >-
+  Some 13,000 messages from 18 August on held 59,500 marks by 00:58 UTC on 25
+  December. Joined into one line for each message, and without the readers'
+  sentences, they take no more room than the talk. In the files that the
+  reading had left behind they had taken nearly three times as much, which came
+  out only when the curator asked how large they were.
+
+  In a trial, studies got nothing but the passages that a script had cut out of
+  the talk by the marks. The one on the coordinator's mistakes found 56 of 67
+  known ones, the one on broken agreements 13 of 24. What they missed had
+  nearly always been marked. The script had cut the passage down to a line, or
+  had not joined a fault to the agreement that it broke. A hook reads new talk
+  since then.
+open: >-
+  The list of what is owed stays too long: on one day 20 of 29 lines were done,
+  and no commit names the line that it settles. Points on one matter in
+  different months were tied only by their topic.
+from:
+  matter: 882b9a2e-7f1e.1,3 14e11dbe-456f.1,3
+  wrong: >-
+    5b2da8a0-eca6.5,9,11 0f211e1a-79b3.1 3336bec6-2a8e.2,4,5 e3f80ba2-9373.1,3
+  why: 3336bec6-2a8e.3 d52eb977-398a.9 468829d7-df35.1 e3f80ba2-9373.3
+  method: >-
+    10646962-2024.2,3,4 1f009bb9-f887.1,2 5ae0c7d4-06e3.4,5 1b383514-4b4c.1
+    3991c938-2c10.4,5,7 474c6777-edc1.1,2 a2f1b151-11b5.3,4 27a99000-8b1e.4
+  test: 4c28389c-03b2.6 c91883ad-209f.1,2 e3f80ba2-9373.2,10 cdd9da24-578d.1
+  not_taken: >-
+    2a708db8-4067.4 e3f80ba2-9373.10 cdd9da24-578d.3,4 73da11f0-1244.2
+    4378750e-19a2.1,2,3
+  worked: 8f1178ca-f5b8.1 96f54962-6340.1,2 71287615-325a.1,6 402d2ef7-795e.6
+  open: c19524af-eaab.3,4 a2f1b151-11b5.5
+commits: >-
+  5927bb072e the first design, b670a912f4 the marks made from the nineteen
+  questions, 6c6f92b3f8 the pilot, 4147e9cf10 the rule on what closes a line,
+  8ace23a13e the stored form, 8ebe0df152 into the workbench, db5110c7c5 the
+  hook for new talk
+workers: >-
+  a4a59c78d32fd364c the scripts and their proofs, a5b1a9623aa4ad2d5 the trial
+  of the reader's sentence, a5059d1aa102f8067 the hook for new talk
+docs:
+  "coordinator/process-engineering/workbench/reading-blocks/READING.md,
+  coordinator/process-engineering/workbench/reading-blocks/TRIAL.md,
+  coordinator/process-engineering/workbench/reading-blocks/PILOT.md,
+  coordinator/process-engineering/workbench/reading-blocks/OLD-TALK.md,
+  coordinator/process-engineering/workbench/reading-blocks/NEW-TALK.md,
+  coordinator/process-engineering/workbench/evidence/index-2026-12-24/\
+  PLAN-OF-THE-INDEX.md,
+  coordinator/process-engineering/workbench/reading-blocks/SCHEME.md"
+phases: 104
+kind: >-
+  reading by many models, choice of model by trial, proof on unseen cases, a
+  claim of the coordinator's taken for the fact

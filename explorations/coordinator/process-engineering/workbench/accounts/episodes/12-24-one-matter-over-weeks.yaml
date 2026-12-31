@@ -1,0 +1,110 @@
+episode: >-
+  One matter followed over months of conversation (the lens `across`): a reader
+  ties what was said again, replaced, not kept or finished across all
+  compactions, from one sentence for each point; of 100 ties 62 are right and
+  33 half right, so they lead to a case and count nothing; and the trace of one
+  piece of work back to its first cause
+when: 2026-12-24 to 2026-12-25
+matter: >-
+  Models had read the whole conversation and marked each point in it. The marks
+  led from an answer to its question, but only within the talk between two
+  compactions. A wish from October and the same wish in December shared a topic
+  at best. So no script could say what holds today on a matter, how often the
+  curator had to repeat a thing, or what had been agreed and not kept.
+method: >-
+  1. Put the topics together that are one matter. The clones, copies of the
+  coordinator that do its searching, lay in several topics, and the three
+  widest held less than half of what was said on them. One Opus session made
+  261 matters out of 1,494 topics.
+
+  2. A script gathers the points of a matter in the order in which they were
+  said. It adds points of other topics that hold enough of the words that are
+  the matter's own.
+
+  3. A reader gets the list with one sentence for each point, and never the
+  talk. It answers with pairs of numbers: this one says that one again, takes
+  its place, shows that it was not kept, or finishes it. A script refuses a
+  pair within one stretch between two compactions, since those are known.
+
+  4. What is broken in another matter than the one in which it was agreed shows
+  nowhere. So a second step holds each complaint that is left against all rules
+  of the curator's.
+
+  5. A judge that sees the words of both sides calls each tie right, half right
+  or wrong, and the verdict stays with the tie.
+
+  6. Fable, the largest model, looked at the plan before the large run. It cut
+  the run from 261 matters to the 80 that hold 91 of 100 of the curator's
+  complaints and rules and of the coordinator's admissions.
+
+  The program is `annotate/across.py` in the coordinator skill's `scripts/`.
+  `marks.py --became ID` beside it prints for one point all that is tied to it,
+  before and after, with dates.
+test: >-
+  For two matters somebody wrote down the answers from other sources before the
+  program ran. On the first, the clones, it found 28 of 34 repetitions and 8 of
+  10 breaks. On the second, the types of numerals, it found all 3 breaks and
+  only 5 of 12 repetitions. On nineteen broken agreements that it had never
+  seen it led to the agreement in 12, to another message of the same case in 3,
+  and missed 4, whose two sides lay in different matters.
+
+  Opus at low effort was the better reader. It cost no more than Sonnet at
+  medium, since Sonnet thought three times as long. It was twice as fast and
+  wrong about half as often. Whether a reader saw the sentences or the full
+  words made no difference that could be measured.
+worked: >-
+  The 80 matters took 26 minutes and gave some 4,500 ties. Of 100, 62 were
+  right, 33 half right, mostly wishes that are alike and not the same, and 5
+  wrong. The second step gave 2,400 more, of which only half were right.
+
+  What it showed at once, each checked at the messages: no rule was broken as
+  often as the one of 13 October that the coordinator marks its proposals as
+  its own, some 25 times. "Talk to me in tokens" of September had to be said
+  again 88 days later. In August the curator had said that workers commit their
+  own work, and within a month the coordinator had taken the commits away from
+  them.
+
+  The curator then asked for the causes of one piece of work, a patch that a
+  second cloud session had just finished. The coordinator wrote down its own
+  version first and did not tell the worker of it. In eleven minutes the worker
+  went back over ten steps, from the brief for the patch to a message of 23
+  August. At each step it read the words, said whether the link was told or
+  inferred, and looked for who had chosen and what had been dropped. The
+  coordinator's version had begun four months too late, and had left out two of
+  the curator's questions that started the piece. It had also said that the
+  coordinator itself put the piece on that session's list, and a clone had done
+  that. The curator had never been asked whether it should be built now.
+why: >-
+  In the trace the marks led right where the curator and the coordinator had
+  spoken of the matter: one question gave four right steps back. They had
+  nothing on what a clone had chosen alone, or on what nobody had told the
+  curator. A message with several matters misled them. For these steps git, the
+  reports and the raw transcripts of the workers were needed.
+not_taken: >-
+  To let a script pick the earlier points by their words and a reader judge the
+  pairs. The curator called the same thing a fork, a copy and a clone, which
+  share no word. Where a thing had been replaced or not kept, the right earlier
+  point was among the ten nearest in only 30 of 100 cases. The remaining 181
+  matters were not read either: one can be read when somebody asks, in a minute
+  or two.
+open: >-
+  The list of what was agreed and never came may not be shown unchecked: of 14
+  such lines 6 had come after all, since a landing is told under another
+  matter. A thing that is wrongly called replaced would do most harm, since
+  somebody would leave it out of a brief. The ties lay on one machine only,
+  until the curator says whether they stay.
+from:
+  matter: c3d89051-1f2b.4,5 a2f1b151-11b5.5,6 2d3625ff-105f.1
+  method: 02f23963-042c.1 80902874-d4ec.1,2 48be7c73-80e4.2,4
+  worked: >-
+    0bf2203c-eac7.1,2,3,4,5 1b4d2c0d-c5ca.1,2,3 8d5ab915-135b.2
+    29a95479-72a5.1,3,4
+  why: 29a95479-72a5.5
+  not_taken: 80902874-d4ec.1
+commits: 35b17e849a the trial, 8d650422d6 the run over 80 matters
+workers: a5548e28bf1641199 the pass over a matter, a27b70466da72a3e5 the trace
+docs: coordinator/process-engineering/workbench/reading-blocks/ACROSS.md
+phases: 104
+kind: >-
+  search in the past by matter, why a piece of work exists, memory against the
+  sources

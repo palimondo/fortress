@@ -1,0 +1,107 @@
+episode: >-
+  A second cloud session (the probe session, a second container) that only
+  builds probes beside the climb batches: set up in ten minutes by a brief on a
+  branch of its own, it handed over ten finished patches in a day, which landed
+  as climb batch 46 after three later rounds of checks had found 54 more faults
+when: 2026-12-24 to 2026-12-26
+matter: >-
+  Half of the week's tokens were left, 20 hours before they lapsed. One
+  container runs at most four agents that build or run programs, and a climb
+  batch took them. A probe tries out a design and, at its best, leaves a
+  finished patch. Several pieces of the next batch waited for theirs. The
+  curator had an old cloud session from October and wanted it to do the probes
+  while the batches went on in the first.
+method: >-
+  1. A clone, a copy of the coordinating session, wrote a brief on a branch
+  that is never merged, `probe/session` (`coordinator/PROBE-SESSION.md`). The
+  curator typed `/clear` in the old session, set the model and pasted one text:
+  who it is now, how to fetch the branch, which file to read. The text also
+  said to commit old edits to a branch first and to throw nothing away.
+
+  2. The brief begins with what the session is not: it does not coordinate,
+  launches no batch, never pushes `main` and writes no line of the record,
+  since two sessions that number entries would give one number twice. New
+  entries stand in its reports as drafts without numbers.
+
+  3. Its transcripts go to a backup branch of their own. It may start work only
+  when one backup has reached GitHub and it has seen that it is on its own
+  branch.
+
+  4. A list of pieces with their order and what each needs first. Each piece
+  gets a branch, and that holds the whole patch with tests written first, or a
+  design with every decision taken, since an earlier count had shown that half
+  a patch saves nothing. It runs no whole suite. A decision that is the
+  curator's goes into the report with its options.
+
+  5. It keeps one status file with a line for each branch, and the first
+  session reads it at its check-ins. For what could not wait the second session
+  found a tool of the platform that puts a message into another session's chat.
+  The first session had no such tool and reached the second by a scheduled task
+  that fires once.
+
+  6. At the end it merged its finished branches one on another and tested the
+  result, a trial that did not go to `main`. So each piece could be taken over
+  as one commit.
+worked: >-
+  The first four probes were at work eleven minutes after the brief was ready.
+  By the next morning ten pieces stood finished on the code of climb batch 45.
+  Before anything was merged, the session had held the first five beside the
+  batch's run by reading. That showed two conflicts which git does not show,
+  and one of them would have refused valid programs. The curator did not have
+  to carry messages between the two sessions. When the second session said that
+  the curator had agreed to something, the first looked up the curator's own
+  words in its transcript, since a message from another session is never a yes.
+
+  The ten pieces ran alone as climb batch 46, with everything else moved behind
+  them so that the patches kept fitting. Nine were its rungs. The tenth, a new
+  check for the gate, went in before the start. All landed, 60 known gaps were
+  closed and 49 new ones opened. Of the 54 minutes that a worker took on
+  average, putting the patch on and getting its tests green took 11 to 19.
+wrong: >-
+  Until the trial merge only the worker who had built a piece had checked it.
+  Then every round found more. The trial merge itself found 4 faults. After it,
+  one run of the whole gate and two extra readers before the launch found 11,
+  the batch's workers 14, and its skeptics, the agents who try to break each
+  rung, 29, at least one in every rung. Of these 54 faults 36 had come with the
+  pieces, and the others were older. They were mostly rare combinations that no
+  test held, and many turned up only with programs that a generator had made.
+
+  An order that the coordinator had put on the list asked for a patch that
+  removes unused code of the original team. The curator had said the day before
+  that it is for the curator to judge such code, piece by piece. They noticed
+  the order by the name of the piece, before it had started. It was changed to
+  ask for a report and to delete nothing.
+why: >-
+  The brief asked each worker to read its own diff as a skeptic would. Nobody
+  else looked, and no text asked for a second reader.
+open: >-
+  Whether a piece should be checked by somebody else before it leaves the
+  second session. The curator had said on one day that a finished patch can be
+  checked first, and also that the search for faults happens in the batch's
+  run. The session was to lie dormant once its pieces had landed. One thing
+  speaks for using it again: four more building agents could work on its
+  machine beside a batch. Against it: it needs a second coordinator, and a part
+  of the curator's talk then lies in another transcript.
+from:
+  matter: 8881daa4-a7c4.1,2,6,7
+  method: >-
+    a1c8b205-fe49.1,2,3,6,7,9 fa4e8bc3-e2f2.3 12d9825a-89b4.1 3e5ccf6e-773d.1
+    41d37d55-2bc7.1,2,4 23f27930-3c4c.2 ea856ea7-2610.3
+  worked: >-
+    46c3e9e8-f2f9.1 cbf022ab-d233.1 edf7de36-85b6.1,2 23f27930-3c4c.1
+    41d37d55-2bc7.3 fc962b65-7e95.1,2 94781862-6aa5.1 0fc9149c-ee37.1
+  wrong: d8316158-c962.1,2 716bb096-aef1.2 8836ad8d-822f.1,2,4,5
+  why: d8316158-c962.8
+  open: ac596712-618f.9,10 bbbc61cc-481a.12
+commits: a390230655 climb batch 46
+workers: >-
+  afe8af9a6cd9ac790 the brief and the setup, a21815e773503926b the count of the
+  rounds
+docs: >-
+  reviews/batch-46-review.md, coordinator/CLIMB-BATCH-46.md,
+  reviews/cleanup-batch-candidates-2026-12-24.md,
+  reviews/prebuilt-rungs-2026-12-23/REPORT.md
+phases: 103, 104
+kind: >-
+  two sessions side by side, finished patches from a probe, checking before the
+  hand-over

@@ -1,0 +1,119 @@
+episode: >-
+  Foreseeing the curator's questions (the study Understudy): a text of the
+  curator's typical questions, a reader that looks over what is about to go
+  out, the marks of 4,000 of their moves, and older talk laid beside a message
+  were each tried, and none let a fresh reader ask what the curator would ask
+  or object to
+when: 2026-12-24 to 2026-12-25
+matter: >-
+  Before the curator decides, they ask: is the premise true, was this tried
+  before, what is it for? For design questions about the language the
+  coordinator's skill has nine steps with such questions
+  (`references/road.md`). For the work on the process nobody had written them
+  down. The curator wanted them drawn out of the whole conversation, so that
+  the coordinator asks them itself and does the work that they lead to before a
+  thing reaches the curator.
+wrong: >-
+  The coordinator turned this into a test of prediction: can a worker with the
+  text guess the curator's next message? That was not what had been asked for.
+  After the first failure it said so itself.
+
+  The first sorting named ten kinds of single questions, such as state, reason
+  and meaning. The curator had wanted the pattern in which the questions come
+  over a whole matter, as in the nine steps.
+method: >-
+  1. Understudy. Readers marked the messages in which the curator questions or
+  weighs. A script kept two whole stretches of the talk back, so that no writer
+  saw them. From the rest three writers made drafts, by the order of the
+  questions, by their occasions, and by what the curator refuses. Judges and a
+  reviser made one text of eleven questions from these
+  (`understudy/pilot/MODEL.md`). Then a worker saw a stretch that had been kept
+  back, up to a hidden message, and guessed three times what the curator would
+  say. It had the text, or what the coordinator has today, or nothing.
+
+  2. The look-over. A worker gets a text of the coordinator's that is about to
+  go out and says what the curator will object to.
+
+  3. Whole matters. A script wrote out six matters of design and six of
+  troubleshooting, each as the list of the curator's moves in order. Two
+  readers read the first six and two others the second, and a step counted only
+  if both readers of a group had it. Two more workers tried to break the result
+  on matters that nobody had read.
+
+  4. The way of working, on the marks of the whole talk from August on: 4,269
+  places at which the curator questions, objects or redirects, each with what
+  set it off, what it brought to light and what changed. The questions that led
+  nowhere were counted too. At Fable's wish a fresh reader then got 260 of the
+  coordinator's texts without the curator's reply, 110 that the curator had
+  questioned and 150 that had passed, and said what they would ask.
+
+  5. The same readers with the past at hand: a script laid older talk and
+  entries of the record beside each text.
+worked: >-
+  Of 1: 4 of 20 guesses met the curator's message with the text, 4 with today's
+  skill, 5 with nothing. The text is true to the curator's words. But what they
+  ask next depends on the subject, and a list of questions does not hold that.
+
+  Of 2: 3 of 10 known mistakes were named, with any text or none. So the fresh
+  look did it. How often it speaks for nothing was not counted.
+
+  Of 3: nine moves, and no fixed order. What is actually there? What is the
+  simplest way? What is it for? Where does each claim come from? What does the
+  original say, all of it? Which act let the fault through? What exists already
+  that does this? Is the idea understood? Where will it stay in force? On new
+  matters of design and troubleshooting 15 of 24 of the curator's moves fitted,
+  in ordinary talk 10 of 24.
+
+  Of 4: the reader asked the curator's question at 10 of 110 texts, and found
+  fault with 138 of the 150 that had passed. A program that reads only the
+  draft would cry wolf.
+
+  Of 5: again 10 of 110. A script had found a piece with the curator's point
+  for 38 of the 110 texts, and the reader mostly did not use it. The
+  best-looking find was false: a text named something as decided by the
+  curator, an older piece said that the yes had never been given, and it had
+  been given three minutes after that piece. Only a second look into the talk
+  showed it.
+
+  What the study of 4,269 places did give is where the curator's questions
+  point: outside the text that they read. Whose word is this, what did this job
+  before, what was it for, did it achieve that? The most frequent was that the
+  curator could not judge the thing at all as it was put, 600 times. To ask the
+  coordinator why it lapsed brought mostly an admission. To ask which
+  instruction made it do so brought a line that could be changed.
+why: >-
+  By the last trial's report the older talk seldom holds what the curator asks.
+  Mostly they bring a judgement of their own, such as that the aim is out of
+  sight or that a change lacks what hangs on it. The past helps in a few
+  situations: when something that was tried or settled comes back as new, when
+  a decided matter is put to the curator again, or when a rule or a fact has no
+  source.
+not_taken: >-
+  To run Understudy over the whole conversation, 4.3M tokens. The coordinator
+  advised against it after the pilot. A reader for every outgoing text: the
+  coordinator told the curator that no program will stand in for the curator,
+  and that what may work is a check at a certain moment, such as a launch.
+open: >-
+  Whether it is worth the curator's time to be told where a text goes against
+  the past. A reader that may speak only of that spoke at 22 of 155 texts that
+  had been questioned and at 12 of 105 that had passed. The curator was to mark
+  these 34 remarks first.
+from:
+  matter: 34a56dea-7037.1,2 3489dcb2-e868.1 16e74bff-e921.1
+  wrong: f7a12a5b-25fa.5 409e5837-0563.1,3,4 9d82e258-0302.3
+  method: f2236d16-8ce4.7 03a723e2-a6df.2,4,6 823503c3-5700.2
+  worked: >-
+    062e0e01-c3ce.6,7 745cea2f-7912.4,5 5d015f86-6d6e.3,4,5 82556351-38aa.8
+  not_taken: 062e0e01-c3ce.8 82556351-38aa.8,9
+commits: d12010adb7 the pilots
+workers: >-
+  a212ce7f5193902c2 the pilots, a48c172423d84aafe the way of working,
+  aa4bc24ae1a9817d9 the trial with the past at hand
+docs: >-
+  coordinator/process-engineering/workbench/understudy/PILOT.md,
+  coordinator/process-engineering/workbench/understudy/pilot/MODEL.md,
+  coordinator/process-engineering/workbench/evidence/index-2026-12-24/WAY.md
+phases: 103, 104
+kind: >-
+  a model of a person, test on cases kept back, a remedy tried and dropped,
+  another question than the one asked

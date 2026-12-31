@@ -1,0 +1,131 @@
+episode: >-
+  Both skills rewritten as principles, `coordinator` and `fortress-repo`: a
+  writer who gets each rule's purpose and never the old text, a test on real
+  moments in which the old text did no better than no skill, eight rules lost,
+  and the first mends that turned back into clauses within a day
+when: 2026-12-24 to 2026-12-26
+matter: >-
+  The coordinator's skill told in many places what to do in which case, with
+  exemptions and with rules on which rule wins. The curator had wanted
+  principles since November, a goal and its reason, by which a model decides a
+  case that nobody foresaw. The skill said so itself, and had still grown by 45
+  percent in seven weeks, since each complaint of a test reader became one more
+  clause. The curator wanted a workflow that rewrites the skills in this form,
+  and a test of whether it helps.
+wrong: >-
+  The part on sending workers, `delegating.md`, was taken apart sentence by
+  sentence. Of its 245 sentences 28 were principles, 101 single cases and 92
+  facts. The other 24 were things that a model does anyway or steps that
+  belonged elsewhere. 79 of the 245 rested on the coordinator's own word and
+  not on the curator's.
+method: >-
+  1. Readers take a part apart: what each rule protects, by whose words, and
+  which sentences are facts. For the coordinator's skill the writer gets these
+  purposes, the facts and the curator's messages, and never the old text, since
+  a text made from the coordinator's text keeps the example and drops the
+  reason. In `fortress-repo` most of the text is commands, paths and limits.
+  There the writer gets the facts word for word and a mark where a rule had
+  stood.
+
+  2. One writer for each skill. Checkers then hold old against new: which fact
+  is gone, which reader would now do the wrong thing. A script compares the
+  commands, paths and entry numbers of both.
+
+  3. A cold reader, who has only the new text, asks of each paragraph at which
+  moment it comes to mind and what it makes one do that one would not have
+  done. No flag and no failed test may ever add a case or an exemption. It is
+  met by a clearer purpose or by a cut.
+test: >-
+  24 moments from the talk, bad ones and good ones, each cut so that a fresh
+  agent stood where the coordinator had stood. What a good answer is came from
+  the curator's words afterwards and not from the skill. At least half were
+  moments that no rule of the old text names, since on its own cases the old
+  text would always win. Eight of the 24 were kept back from the writer. By the
+  plan each moment is answered twice with the old text, twice with the new and
+  twice without any skill. A judge who does not know which is which marks for
+  each answer which of the statements on a good answer it meets. The bar was
+  fixed before: on the moments that no rule names, the new text had to meet at
+  least three statements more than the old, and the eight that were kept back
+  had to point the same way.
+worked: >-
+  The first round took the 16 moments that had not been kept back. Where no
+  rule names the case, the old text met 51 of 64 statements, no skill 52, the
+  new text 57. Where a rule names it, 61, 56 and 61. So the first half of the
+  bar was met, by six. The gain came from three moments. Both texts made the
+  coordinator send somebody where the right act was to stop something or to
+  send nobody. One moment rested on a misreading, and all versions got full
+  marks there for stopping two workers that were at work. The curator had found
+  the test cases odd. The eight that had been kept back were not run in these
+  days: the week's tokens ran out, and the curator put the rewriting before the
+  test.
+
+  About 45 facts were lost in the coordinator's skill at first and came back by
+  the checkers, and eight sentences that would have led to a wrong act were
+  mended. The coordinator's skill shrank from 139K to 128K characters.
+  `fortress-repo` grew from 244K to 267K.
+
+  The curator let both land unread, on the promise of a page with old against
+  new. The worker who made that page found eight more rules lost that nobody
+  had decided to drop, five of them from the part whose final form no reader
+  had held against the old text.
+
+  Climb batch 46 was the first whose agents read the new `fortress-repo`.
+  Before it started, six questions on the agents' conduct had been written
+  down, such as whether they ask the record before they search (`MEASURES.md`).
+  The review afterwards answered them for this batch and the one before.
+  Nothing was worse, and nothing showed that it was better.
+why: >-
+  What went wrong after the rewriting came from the coordinator's order and not
+  from the writer. It told the skill writer to put the eight lost rules back
+  "mostly as a clause or a sentence". A minute earlier it had read the skill's
+  own page on rewriting (`skill-rewrite.md`, "What a skill holds"), which says
+  that a chain of conditions does not work and that a fault is met by a clearer
+  purpose or a cut. The curator saw the clauses in passing. Fable, the largest
+  model, had been asked for gaps, and each gap that it named became one more
+  clause.
+done: >-
+  A fresh writer, and not a clone that thinks as the coordinator does, went
+  through all that had come in since the rewriting. True facts stayed. For
+  everything else it looked for the principle that should have led the reader
+  right, and sharpened that one or struck the addition, with no more text at
+  the end than before. Fable then compared the two texts and was not asked for
+  gaps. So the clauses about the original team's code became one sentence: what
+  is kept is the idea and not each line, so their code is repaired without a
+  question, and between a whole design of theirs and another idea the curator
+  chooses.
+open: >-
+  Whether a principle comes to mind in a full context, where most mistakes
+  happen. In the test the text had just been read. `fortress-repo` was never
+  put to such a test. Three texts had been named as what makes a skill grow.
+  The standing briefs of the skill writer and of its cold reader were changed
+  on 25 December. The third is one of the seven principles in
+  `reviews/skills-writing-principles.md`, "State a rule for exactly the cases
+  where it holds", which asks for exemptions. The curator had accepted it in
+  October, and it waited for their word.
+from:
+  matter: e16cfa15-048f.1,4 b87c8dd4-7feb.2,3 94f5b940-27e9.1
+  wrong: a8df5166-0206.4
+  method: 07fd62d2-9e4b.7 04adebf8-b457.6,7,8 b87c8dd4-7feb.7
+  test: b87c8dd4-7feb.4,5,6 07fd62d2-9e4b.6 ded303f3-0d7f.5,6,8
+  worked: >-
+    acaf5f91-f828.2,4,6 2c34af32-fda4.2 5e7a5c91-bb81.1 fc0c1916-7fb0.8
+    f74e6609-ef74.2 5c26b273-57d3.1,2 d31a0a21-af37.2 ac596712-618f.2,3
+  why: f9ab9616-7180.1 63156bf5-835f.1,2,3 9596f86a-8f06.7
+  done: 9596f86a-8f06.3,4 8064954e-afc7.1,2 5f2009f3-785a.4,5
+  open: ded303f3-0d7f.11 ac596712-618f.7
+commits: >-
+  099848f6ec the plan, fda0def18b the trial part, 91fccf8516 both skills,
+  b53df74da4 the writer's brief, e3ddbf0aab the lost rules back as clauses,
+  78f22cf704 the sharpened principles
+workers: >-
+  ade555a06790ffd11 the run's preparation, a885c1af94b79f454 the page of old
+  against new, a4f5595a82879056f the cold read of the clauses
+docs: >-
+  coordinator/process-engineering/skill-principles/PLAN.md,
+  coordinator/process-engineering/skill-principles/evidence/round-1.md,
+  coordinator/process-engineering/skill-principles/MEASURES.md,
+  reviews/batch-46-review.md, reviews/skills-writing-principles.md
+phases: 104
+kind: >-
+  rewriting of a skill, a rule for each case, test against no skill, rules lost
+  in a rewrite

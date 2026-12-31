@@ -1,0 +1,75 @@
+episode: >-
+  Does a full context make the coordinator worse (the "dumb zone"), and should
+  it be compacted earlier for that? Its mistakes were counted against the size
+  of the context at each turn: about one turn in three held a mistake that
+  somebody named, from 250K tokens up to the compaction at 785K, with no rise
+when: 2026-12-25
+matter: >-
+  The curator held that the coordinator gets worse as its context fills, and
+  compacted for that reason. A newer version of Claude Code compacts near 400K
+  tokens by itself. The curator took that as a sign that they had been right,
+  and wanted the documentation read for the reason. It names the cost of long
+  sessions, and says only that the setting is tuned for the best cost and
+  performance. So the coordinator had its own mistakes counted.
+method: >-
+  1. A turn is all that the coordinator did from a message of the curator's to
+  the text that ended it. Only turns that answer the curator count, since
+  hardly anybody finds fault with the others. The turn of the boot stands
+  apart.
+
+  2. The mistakes were there already: 400 of 15 to 24 December that had been
+  judged, and as a second look 2,453 of the three months before, which a script
+  cut from marks that readers had set on the whole talk. The workbench gives
+  the size of the context at each message.
+
+  3. The mistake is placed where it was made and not where the curator noticed
+  it. For 33 cases the place had to be found by reading, and that reader did
+  not see how full the context was.
+
+  4. The share of turns with a mistake is then compared within the same day,
+  the same context, the same hour and the same subject, since late in a context
+  the hour, the length of the talk and the work differ too. The answers just
+  before a compaction were set beside those just after it.
+
+  5. A fresh worker did this and not a copy of the coordinating session, and
+  its brief took no side: a clear no is as good an answer as a clear yes, and
+  so is "the data can't tell".
+worked: >-
+  From 300K to over 700K tokens the share lay between 28 and 39 of 100 turns,
+  without a direction. The older talk has 3,443 turns that answer the curator,
+  and a rise of more than 8 points between 350K and 750K does not fit them. The
+  nine days alone, 588 turns, are too few to exclude a middling rise, and so
+  are the turns of Opus 5.6 alone, the model of these days. After a compaction
+  the next answers were not better. The turn of the boot was the worst, with a
+  mistake in 44 to 49 of 100.
+
+  Rules that stood in the context and were not used became no more frequent
+  when it was fuller. A first look at the judged cases had seen that acting
+  without a clear yes gathers in full contexts. Over the older talk that did
+  not hold up.
+
+  The coordinator told the curator that it saw no reason in this to compact
+  near 400K for the sake of quality.
+open: >-
+  Counted is only what somebody named. If the curator reads less closely late
+  in a context, a rise can be hidden. Under 250K nothing can be said, since the
+  boot fills that much. So the count does not say whether a much smaller boot
+  would do better.
+
+  One sign pointed the curator's way. Of the turns since 15 December to which
+  they answered with a complaint or an approval, 67 of 100 got a complaint
+  under 400K, and 94 of 100 over 700K. The older talk does not show this, and
+  among several dozen comparisons one or two such come by chance.
+
+  A test that puts the same questions to copies of one session at three sizes
+  was described and not planned.
+from:
+  matter: 5b2593c6-0111.1,2 b0bcfd81-4b4f.3,4 fae7e2f1-4c9a.3
+  method: b0bcfd81-4b4f.4,9
+  worked: 87343478-9e5f.1,2,3
+  open: 87343478-9e5f.4,6
+commits: 5502269118 the report
+workers: a0942f23e1140db15 the count
+docs: coordinator/process-engineering/full-context-2026-12-25/REPORT.md
+phases: 104
+kind: context of the coordinator, a belief put to the count

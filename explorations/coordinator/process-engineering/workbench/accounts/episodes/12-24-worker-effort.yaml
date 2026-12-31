@@ -1,0 +1,83 @@
+episode: >-
+  Reasoning effort of the workers: every Opus worker ran at `xhigh` by the
+  project's own rule, two levels above the start that Anthropic names for Opus
+  5.6, and nobody had tested whether it pays; what the documentation and the
+  system card say, what the reading trials measured, and why a lowered session
+  lowers a whole batch
+when: 2026-12-24 to 2026-12-25
+matter: >-
+  The curator wanted two large studies run with a model and an effort that fit
+  each job, and the documentation of the newly released Opus 5.6 and Sonnet 5.6
+  read for that, since the recommended efforts had changed. They also asked
+  whether the coordinator itself could run at medium effort and its clones, the
+  copies of it that do part of its work, at `xhigh`.
+wrong: >-
+  The rule in the coordinator's skill set `xhigh` for all Opus workers,
+  whatever the job, and had never been held against a lower one.
+
+  Two things take over the effort of the session that starts them. A clone
+  does: the tool that starts it ignores any other setting. So the clones could
+  not run higher than the coordinator, as the curator had it in mind. Only a
+  fresh worker, which does not know the talk, can get an effort of its own. And
+  the scripts of three workflows do, for the climb batch, for the landing that
+  brings the record up to date after it, and for `tools/orientation/`, which
+  renews a part of the workers' skill. They name no effort for their Opus
+  agents, but for one check of the disk. So with the session at medium a whole
+  batch would have run at medium.
+
+  The coordinator told the curator the first of these and recommended medium
+  for a trial. It did not say the second. A check of its promises found the gap
+  within half an hour.
+method: >-
+  A worker read the system card, a PDF of 276 pages. The brief said what the
+  answer was for and what to look for: whether the gains for long programming
+  work are more than noise, what the higher efforts bought, what the model does
+  wrong that costs the project most, and that a thin place in the card is to be
+  called thin. The coordinator had the documentation's pages on effort fetched
+  and gave them to the clone that designed the studies. There each role got its
+  model and effort with the sentence on which the choice rests.
+worked: >-
+  By the documentation, Opus 5.6 and Sonnet 5.6 start at medium, and the levels
+  mean something else than in the version before. By the card, on repairs of
+  real repositories Opus scores about the same at its lowest and its highest
+  effort, for a tenth of the price, and only the search for bugs gained from
+  more. At its lowest it beat Sonnet at its best on code. For Sonnet the effort
+  counts much more: in the card's programming test FrontierCode it scored 42 at
+  low and 52 at `xhigh`. The card has no test on Java or Scala, and none on a
+  day of talk with one person.
+
+  By the project's own trials on reading: Sonnet found 45 of 48 known mistakes
+  at medium and at high, and at low it marked single turns as well as at
+  medium. Haiku gained clearly from low to medium.
+done: >-
+  The rewritten skill of 25 December says to choose the effort for the job, as
+  one chooses the model, and to name it at the launch. Work that is all
+  thinking, such as a plan, runs at `xhigh`. The scripts were left as they
+  were, and the skill says that a lowered session lowers the whole run. The
+  first version of the rewrite had lost the check before a batch, and it came
+  back as one sentence: the curator hears of a lowered effort before they give
+  their go. `workbench.py --at now` shows the session's effort.
+open: >-
+  The comparison that would tell, changes of one kind built at medium and at
+  `xhigh` in the next batch, was announced on 24 December and not made. The
+  Opus agents of climb batches 45 and 46 ran at `xhigh`, but for the check of
+  the disk. So whether `xhigh` pays for work on Java and Scala was still not
+  known.
+from:
+  matter: c8c7139d-b367.1,2,3 4033a1e2-e68d.1,2
+  wrong: 249325f1-48c0.4 6471cdc8-cced.2,4 b2ada917-9212.1,2
+  method: 249325f1-48c0.2 c4baa15c-ece3.4
+  worked: >-
+    249325f1-48c0.3 baa045fa-7c45.4 9b01ecdf-59be.4 c91883ad-209f.1
+    4c28389c-03b2.6
+  done: d31a0a21-af37.2 8064954e-afc7.4,5
+  open: baa045fa-7c45.8
+commits: 91fccf8516 the skill, 78f22cf704 the sentence on a lowered effort
+workers: a9a6ecf7c3b938103 the system card
+docs: >-
+  reviews/opus-5-6-system-card-2026-12-24.md,
+  coordinator/process-engineering/workbench/failures/README.md
+phases: 103, 104
+kind: >-
+  choice of model and effort, a rule that nobody had tested, a setting that is
+  inherited unseen

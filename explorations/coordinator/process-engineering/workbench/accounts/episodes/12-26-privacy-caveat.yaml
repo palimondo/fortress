@@ -1,0 +1,75 @@
+episode: >-
+  Reports refused by the automatic permission check as a possible leak: the
+  likely cause was the coordinator's own caveat in the task, to leave out
+  health, home and family, though nothing of the kind stood in them; the caveat
+  left the skill, and in its place stands that everything in this project is
+  public
+when: 2026-12-25 to 2026-12-26
+matter: >-
+  The curator had ordered that reports on the way of working go into the
+  repository beside the others. Claude Code runs an automatic check over calls
+  that nobody is asked about, and it refused twice to have such reports filed,
+  since sensitive information might leak.
+wrong: >-
+  The coordinator had first held one report back by itself, as a portrait of
+  the curator that a public repository should not hold. It had not read it.
+  When the curator asked whether health, home or family came up in it, the
+  coordinator read it for the first time: nothing of the kind, and it was
+  mostly about the coordinator.
+
+  The curator guessed that the caveat itself had caused the refusal, and the
+  coordinator agreed. Ten hours later it wrote the same sentence into the next
+  task, which was to file four further reports and to mend the order of the
+  boot. The whole task was refused, and the second half had to be given to
+  another clone.
+why: >-
+  The curator and the coordinator both took the caveat for the cause, and no
+  source proves it. Both times the coordinator had told a clone, a copy of
+  itself, to file the reports, and had written into the task that nothing on
+  health, home or family may stand in them. The check sees the task and not the
+  reports, and there the sentence reads as if such things stood in them.
+
+  The sentence came each time from a rule in the coordinator's skill and in its
+  boot note, the page that carries it over a compaction. The coordinator had
+  put it there itself, in the rewriting of the skill, and the skill's own list
+  of sources said that it was not the curator's word.
+done: >-
+  Each time the coordinator tried no other way. It told the curator what had
+  been refused and asked, with the name of the file and the place. After the
+  plain yes it filed the reports itself, with a small script, and sent no
+  clone. The first report went in on the evening of 25 December, the four
+  others the next morning.
+
+  The rule was struck from the skill. The coordinator first put another in its
+  place, that a task names no worry which nobody has seen in the material. The
+  curator refused that too: a ban keeps the thought of the forbidden thing
+  alive. What was missing was a piece of knowledge. So `CLAUDE.md`, which every
+  agent reads, and the head of the coordinator's skill now say that this is
+  agentic coding research done fully in public, with all transcripts, and no
+  caution stands beside it.
+worked: >-
+  Neither filing was refused, and nothing in the reports had to be left out.
+open: >-
+  Whether the caveat had set the check off. The filing that went through
+  differed from the refused one in three things: there was a fresh yes, there
+  was no caveat, and the coordinator did it itself in place of launching a
+  clone. The commit that put the sentence into `CLAUDE.md` names a test: in
+  January no launch, report or publication is held back or refused over a worry
+  that the material could be private.
+from:
+  matter: ddfcc5b1-3d32.1 a5d2500f-ce6d.4 8ebca51b-09a6.15
+  wrong: >-
+    a7036d6f-1132.1 c780566a-44f0.1,2,3 6e52e871-1a8e.2 9eb689ad-577c.2
+    90600607-f53d.1
+  why: 17d30b93-7c57.4 90600607-f53d.2
+  done: >-
+    a5d2500f-ce6d.4 17d30b93-7c57.5,6 6e52e871-1a8e.1 ed8dbfc5-8430.1,2
+    90600607-f53d.4,5 2ed7cac2-5ac0.1,2 d74b2bd9-e011.1,3,4
+  worked: 9eb689ad-577c.1 3ec13b74-815d.1
+commits: >-
+  90f3a66372 the rule struck, 4634d42f45 the sentence on the public project,
+  5ac6e5be71 the first report, be696d3e2b the four others
+phases: 106, 107
+kind: >-
+  refusal by the permission check, a rule of the coordinator's own, a ban in
+  the place of a fact

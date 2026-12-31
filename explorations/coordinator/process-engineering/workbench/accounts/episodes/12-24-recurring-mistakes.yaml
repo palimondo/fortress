@@ -1,0 +1,122 @@
+episode: >-
+  The coordinator's recurring mistakes and broken agreements counted over the
+  whole conversation: 53 noticed mistakes for 100 messages of the curator's,
+  about level since August in spite of all rules; where agreements get lost,
+  and which mistakes a reminder can and cannot reach
+when: 2026-12-24 to 2026-12-25
+matter: >-
+  The held list, where the coordinator keeps the curator's points for later,
+  had 31 entries on its own failures that waited for an analysis. At least
+  eight post-mortems since September had each explained one incident and mostly
+  ended in a new rule. None had tested whether the explanation was right or
+  whether the rule helped. The curator wanted a thorough study. Later that day
+  they added a second question: why an agreement that is perfect in the chat
+  falls apart when it is carried out.
+method: >-
+  1. The cases come from the curator's messages and not from the held list,
+  since that list is in the coordinator's words. What the coordinator says
+  about its own conduct counts as a claim. It wrote the brief for the first
+  worker itself, and told that worker to take nothing of this kind as evidence,
+  the brief included.
+
+  2. A pilot on five stretches in which 80 cases were known, 48 mistakes and 32
+  decisions, and one stretch was calm. No reader was told that the cases were
+  known. Three readers were compared, Sonnet at two efforts and Opus at low.
+  Each found 45 or 46 of the 48. Those that were missed showed only in a polite
+  question. The marks beyond the known cases were read one by one: one in
+  sixteen was no mistake, the rest were mistakes that the list of known cases
+  lacked.
+
+  3. In the pilot the cases were then sorted into kinds by two sessions apart
+  from each other. Neither saw a date or a model, and neither was given the
+  earlier studies.
+
+  4. For the whole talk nobody read it a second time. Models had just marked
+  every point in it. By these marks a script cut out each place where the
+  curator objects or the coordinator admits something, 2,949 for the mistakes,
+  2,592 for the agreements, and handed them out in 25 and 34 shares. For a
+  mistake the reader named its kind, the earlier message or rule that it went
+  against, and whether that stood in the same context. For an agreement it
+  named where it was first lost.
+
+  5. Another session read 60 lines of each study again without the first
+  verdict, and others attacked the conclusions.
+worked: >-
+  Readers found 2,605 mistakes. For 100 messages of the curator's it was 52,
+  49, 53, 55 and 56 from August to December, and for 100 texts of the
+  coordinator's it rose from 14 to 24. The study says itself that this does not
+  show that the rules did nothing. The most common: something wrong or
+  unchecked told as a fact, 577, and a text that the curator could not follow,
+  467. Next came work badly divided or badly instructed, 279, and a rule or a
+  record that was skipped, 268. No kind had become lastingly rarer.
+
+  Of 590 agreements that slipped, 246 were first lost in the coordinator's own
+  work or at a cut of its context. 200 were lost before the work began: the
+  reply missed them, nobody wrote them down, or the note had lost their point.
+  129 were lost on the way into a brief or a launch. Of the slipped agreements
+  that the coordinator had proposed and the curator had accepted, 34 of 100
+  were lost on the way into a brief or a launch. Of those that the curator had
+  put in their own words it was 14.
+
+  The curator had complained that things go on the held list and never come
+  back. All 646 lines that ever stood on it were followed through git, and 227
+  things that had been put off were drawn from there and from the talk. 24 of
+  them looked forgotten, and 21 still stood on the list although they were
+  done. A worker then looked up in git and the files the 62 things that seemed
+  forgotten, half done or on the list by mistake: 42 were done, 6 overtaken by
+  later events, 12 open, and 2 for the curator to decide. Of the 24 that had
+  looked forgotten 6 were. Mostly the work had been done and the answer had not
+  reached the curator.
+why: >-
+  For 731 mistakes a reader could name the earlier instruction. In 54 of 100 of
+  these it stood in the same context, so showing it once more may not have
+  helped. It would have had to be held against the draft or the act. Rules and
+  records that were skipped are the exception: there it stood in the context in
+  only 29 of 100, and bringing it in could help. A mistake went against the
+  curator's very last message in 155 cases.
+
+  Agreements lost their meaning when the coordinator wrote the next text out of
+  the chat. The curator's reason dropped out and the example stayed, or one
+  remark became a rule.
+
+  The study names six patterns behind the kinds: to answer from a part or a
+  summary, to write for a reader who knows already, to answer a correction with
+  one more clause, to misjudge whether a step needs a yes, to lack something
+  that was needed in the context, and to do work that others could do. It calls
+  them likely, since they rest on chosen cases.
+not_taken: >-
+  To put fresh sessions back into the moment before a costly mistake and change
+  one thing, such as a shorter context or a rule less. It was in the first
+  design as the only step that tests a cause. When the study was planned anew
+  on the marks, this step and the change of the skill at its end dropped out,
+  and nobody had decided that. Fable, the largest model, found it in its
+  review. The plan then put the replays off as a run of their own, some 6M
+  tokens.
+open: >-
+  How often the coordinator does the same things rightly is not counted, so
+  there is no rate of failure. Two sessions that each read a mistake without
+  the other's verdict gave it the same kind in only 38 of 58 cases, so the
+  total is firmer than the split. Every reader and judge was a model, and no
+  person had checked the counts. No remedy had been tested.
+from:
+  matter: 223d9ff8-9c40.1 07c87ff2-7538.2 ef5c212a-3f73.10,11,12
+  method: 07c87ff2-7538.4 062e0e01-c3ce.2 3a5d3afd-d147.4,5
+  worked: 82556351-38aa.2,3,4,6,7,10 c5c0b8cd-e7ce.2,3
+  why: 82556351-38aa.7 71287615-325a.4
+  not_taken: 07c87ff2-7538.1,3 508a7769-b32b.3 186543b6-2c49.4
+commits: >-
+  22d3809d38 the two studies' plan, d12010adb7 the pilots, 7a4a04440f the held
+  list cleared
+workers: >-
+  a636d5ec7d9255714 the first worker, a212ce7f5193902c2 the pilots,
+  a48c172423d84aafe both studies over the whole talk, aae64cad5f8d6f7e4 the
+  held list held against git
+docs:
+  "coordinator/process-engineering/workbench/failures/README.md,
+  coordinator/process-engineering/workbench/failures/PILOT.md,
+  coordinator/process-engineering/workbench/evidence/index-2026-12-24/\
+  fable-studies-review.md"
+phases: 103, 104
+kind: >-
+  mistakes that come back, does a rule help, agreements lost on the way into
+  the work, a study that loses its last step

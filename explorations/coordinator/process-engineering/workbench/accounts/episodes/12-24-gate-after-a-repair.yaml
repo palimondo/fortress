@@ -1,0 +1,87 @@
+episode: >-
+  Gate of a climb batch after a repair: the batch stopped because only one
+  repair was allowed, and each repair brought the whole gate again; now it
+  repairs round after round until the gate is green, and a judge names the
+  steps that a repair can reach
+when: 2026-12-24 to 2026-12-25
+matter: >-
+  The second run of climb batch 44 stood merged and ended at its last check
+  without landing, although each fault had a known repair. The gate is the run
+  of all tests on the merged code. In this run it took 60 to 72 minutes each
+  time, and it was needed three times.
+wrong: >-
+  The first gate was red in two programs. The judge, the agent that rules on a
+  red gate, was asked about one of them. So one was repaired, and the second
+  gate failed on the other, as was to be expected. The script allowed one
+  repair for a batch. So the judge, who had written down the second repair step
+  by step, had to stop the run and call for the curator. The coordinator wanted
+  to send a worker for that repair, and Claude Code's automatic permission
+  check refused it, since the judge's stop said that it waits for the curator.
+
+  The third gate waited 29 minutes for the 52 demonstration programs of the
+  original team. They run on the interpreter alone, and the repair had touched
+  only the compiler.
+why: >-
+  The limit of one repair was the script's own. The curator had not set it.
+
+  The day before, the curator had decided that after a repair only those checks
+  run again whose result the repair can change. It had been built for changed
+  test files alone. For any other change everything ran again, and nobody had
+  said that the rest was missing.
+done: >-
+  1. At the curator's word, "everything broken needs to be repaired": a red
+  gate goes to a judge, then to a repair, then to the next gate, until it is
+  green. It ends without landing only if a judge finds a decision that is the
+  curator's, if a piece would have to be dropped, or after eight rounds. A
+  repair takes on every red line and not only the one that the reviewer had
+  found. This stands in `climb-batch-workflow.js` and
+  `batch-roles/judge-tree.md`.
+
+  2. The stopped run went on under the changed script. An agent whose message
+  is the same as before comes back from the run's journal and does not work
+  again. So a tool, `tools/workflow-replay.js`, first rendered all 29 messages
+  of the run without starting an agent, and showed that each was the same. 28
+  finished agents came back, and only the judge worked again.
+
+  3. The judge now rules on each of the ten steps of the gate, with a reason,
+  whether the repair can reach it. A step without a ruling runs. If the
+  record's writer or the review has changed code too, the whole gate runs.
+
+  4. The demonstration programs run up to four at a time when processors are
+  idle.
+worked: >-
+  The run landed the same afternoon after one more repair, without the curator.
+
+  The narrower gate failed its first real use. In climb batch 45 the repair
+  changed code and one test, and the whole gate ran again for 59 minutes where
+  two steps would have done. A tool, `tests-reached.py`, names the tests that a
+  changed file reaches. It had printed two lines that say "no test here", and
+  the script read them as tests that still had to run. The script's own tests,
+  `tools/workflow-scenarios.js`, had passed all the same. They use a stand-in
+  for the repair, and it did not write such lines. The stand-in now writes what
+  the tool writes, and with it the old script fails five of the scenarios.
+open: >-
+  Most of a gate's time went into two parts that the rebuilding of these days
+  had left as they were. The longest group of the fast tests runs as one queue
+  of 927 tests, and the jobs beside the tests run one after another. No plan
+  stood for either.
+from:
+  matter: c1975aba-12b1.1 ee7a19e2-556f.1,2
+  wrong: c1975aba-12b1.2 ee7a19e2-556f.1,3
+  why: ab69670a-8ff0.2,3 8f9fb423-d47b.6
+  done: >-
+    ab69670a-8ff0.2,3 a60813bc-abea.1,4,6 240dab92-966a.2,3,4,5 5603c546-d1d8.4
+    d93d95ec-efb0.1
+  worked: 7f485438-e188.1
+  open: 8f9fb423-d47b.4,5
+commits: >-
+  2117e98153 the rounds, 4f72c3fb33 the steps that a repair reaches, 90d118d8c4
+  the mend after climb batch 45
+workers: >-
+  acb41880515e65a24 the rounds, afc5d9bf1e6f72693 where the 72 minutes went,
+  ae165c7813f0d5a78 the narrower gate, ae6f5eebb2bfe3b44 its mend
+docs: reviews/batch-45-review.md, coordinator/climb-batch-workflow.md
+phases: 103, 104
+kind: >-
+  length of a gate, a limit of the script's own, an order carried out in part,
+  a stand-in that hid the fault

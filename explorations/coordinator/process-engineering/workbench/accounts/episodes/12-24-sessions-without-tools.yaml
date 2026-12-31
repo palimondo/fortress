@@ -1,0 +1,102 @@
+episode: >-
+  Reading by many models at once, what it costs and how many run side by side:
+  an agent with tools begins with some 65,000 tokens before its own work, a
+  `claude -p` session without tools with some 3,600, which cut the reckoned
+  price of two studies from 40M to about 25M tokens; and 24 agents that only
+  read ran beside a batch where the coordinator had set 15 as the limit
+when: 2026-12-24
+matter: >-
+  Two studies were to have some 200 stretches of the conversation read by
+  models, many side by side, beside a climb batch that needed the machine. The
+  week's tokens were to be used up, and on readings that no script can do.
+wrong: >-
+  The estimate for the two studies was 18M tokens. One trial reader on a short
+  stretch showed that it would be about 40M. The coordinator had not known how
+  much an agent takes in before it starts.
+
+  When the readers had been moved out of the workflows into sessions without
+  tools, the curator could no longer see them. They had ordered workflows, in
+  the app they saw one line for a background command, and they had to ask twice
+  whether anything was running. The coordinator gave the price as its reason.
+  Later it admitted that it had taken the program that was written for the
+  pilot because it was there, and that the reason came afterwards.
+
+  It had also named the machine's memory as the limit, about fifteen sessions
+  beside the batch.
+why: >-
+  Most of what an agent takes in at its start are the descriptions of its
+  tools. The stretch that the trial reader read had 15,000 tokens. With some
+  250 agents, each counted with a full start, the starts would have cost more
+  than the reading.
+
+  The figure of fifteen came from sessions that run as programs of their own
+  and take some 165 MB each. Agents of a workflow run inside the session's own
+  program.
+method: >-
+  1. Try one reader for its price before a run of hundreds. The same reader,
+  model and stretch once more without tools: 25,800 tokens in place of 99,600.
+  It marked the same nine messages and all but one of the same places.
+
+  2. A step that needs only a text gets no tools. The text goes in with the
+  question, the answer comes back, and a script checks it. Tools stay with the
+  steps that have to search git or files. The session starts in an empty
+  folder, so that it reads no CLAUDE.md, with a system prompt of a few lines
+  and with tools, settings, skills and connectors switched off (`--tools ''
+  --strict-mcp-config --disable-slash-commands --setting-sources ''`). It
+  cannot look anything up either, which is right for a reader who is not to
+  know the date or an earlier verdict.
+
+  3. The program that starts them, `workbench/reading/sessions.py`, logs what
+  each one cost, picks up where it was stopped, and ends by itself after
+  several sessions without an answer.
+
+  4. The limit on parallel agents was measured by a dry run and not reckoned:
+  three workflows side by side with fourteen agents each, on Haiku, which only
+  waited 45 seconds, while a script recorded starts, ends and memory.
+worked: >-
+  With the readers in such sessions the two studies were reckoned at 23M to 27M
+  tokens in place of 39M to 43M. They never ran in this form, since one shared
+  reading of the talk took their place the same afternoon. That reading ran in
+  sessions without tools, fourteen at a time, and went through the older two
+  thirds of the conversation in one evening.
+
+  In the dry run each workflow ran eight agents at once, which is the tool's
+  limit, and three of them 24, beside the batch. The free memory went up and
+  down no more than the batch moves it alone. More than 24 was not tried. For
+  agents that build or run programs the limit stayed at four.
+
+  An agent's start was also cheaper in the dry run than the trial reader's had
+  been. By the transcripts each of the 42 agents began with 67,000 tokens, but
+  only one of them wrote all of these. The other 41 took 53,000 from the prompt
+  cache, where the same tool descriptions already lay, and wrote 14,000. So in
+  a run of many agents with the same model and the same tools, the first one
+  pays for the tool descriptions, and the 40M, which counted a full start for
+  each, may have been too high. Nobody noted this in those days. The
+  coordinator told the curator that an agent of a workflow writes some 16,000
+  tokens before its own work begins, and that it has to get enough reading to
+  be worth that.
+open: >-
+  How the curator sees a run of sessions without tools. The coordinator had
+  proposed a workflow whose few agents start the cheap sessions and report
+  their state and price. It was not built that day.
+from:
+  matter: 5b2da8a0-eca6.7,9,10 c6c53889-183f.1
+  wrong: >-
+    c4baa15c-ece3.5 d71e5c47-61a6.1 85ef4e17-5e70.4,5 f6c724ae-f104.1,2
+    aeb8c2ac-2bcc.3 c6097cf5-5e0e.1 57c1398d-fe13.7 32da3545-b2c1.4
+  why: d71e5c47-61a6.2 b89e01e6-b760.3
+  method: d71e5c47-61a6.3,4 c6097cf5-5e0e.2 b89e01e6-b760.1
+  worked: ed0157e8-5006.2,3,4 4b7cac33-3713.1 14e11dbe-456f.1
+  open: dc7657a4-c4f8.5
+commits: 14ec03098b the studies in sessions without tools
+workers: >-
+  aef0a3ede6b04eedf the trial reader with tools, a5cff673ab7f4fcd2 the
+  comparison and the new costs, a1d5f821d37583e6e one of the 42 agents of the
+  dry run
+docs: >-
+  coordinator/process-engineering/workbench/failures/README.md,
+  coordinator/process-engineering/workbench/reading-blocks/TRIAL.md
+phases: 103, 104
+kind: >-
+  cost of agents, how many at once, an order carried out in another way and not
+  said

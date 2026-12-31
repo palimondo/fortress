@@ -1,0 +1,126 @@
+episode: >-
+  Orders of the curator's that never reached the texts by which the work runs,
+  or dropped out when a text was rewritten: two readers apart from each other
+  held the curator's words against skills, manual and role files in one night
+  and found the same two losses first; a new lens that holds a text against the
+  orders named 5 of 8 known breaks, and its second reader threw 3 of them out
+  again
+when: 2026-12-25 to 2026-12-26
+matter: >-
+  An evening of questions on why FACTS grows had shown the curator that several
+  steps of the process which they believed in force had not run for weeks. They
+  said that their steering was connected to nothing. The coordinator answered
+  that what gets built does follow them, and had missed the point: they had
+  meant how the work is done. The curator, exhausted, ordered that whatever is
+  broken be made again as they had wanted it, from the sources, with Fable, the
+  largest model, as a second pair of eyes. They also wanted to know what kind
+  of analysis would have caught such failures.
+method: >-
+  1. Two readers, neither knowing the other's result. Fable read the talk of
+  the day whole and 35 of the curator's messages, and wrote down what they had
+  wanted, why, and what is not so today. The coordinator did not tell it what
+  it held for broken. The second was a clone, a copy of the coordinating
+  session. It took the 617 points on nine matters that readers of the talk had
+  marked as standing orders since September, and read some 45 of the messages
+  in full. For each order it gave the words, the reason, what the texts and the
+  practice say today, since when they differ, and the smallest mend.
+
+  2. The coordinator compared both lists and decided in one file what is mended
+  that night, what is only drafted, and what stays. What changes who decides,
+  or how the curator is spoken to, was only drafted.
+
+  3. Each remedy names in its commit a test that shows whether it worked (a
+  line `Remedy-test:`), and the review after the next batch looks at it. Until
+  then remedies had been announced and nobody had looked.
+
+  4. Fable read the changes against the curator's words before they went in.
+  Two of its objections changed a decision. One was the price: climb batch 46
+  had written or reworded 94 facts and not 20, so to send them all through the
+  full process would have cost far more than reckoned. A script now picks the
+  new facts and those with 40 changed words or more, 47 of the 94. The other
+  was the order in which the coordinator reads the record at its start. The
+  curator had set it, so the change was put to them and not made that night.
+worked: >-
+  Both lists put the same two losses first. The new facts went through two
+  processes, where the curator had ordered one: the landing, which brings the
+  record up to date after a batch, gave the batch's own facts a lighter pass of
+  its own, and the clarity workflow, which holds each sentence against its
+  source, never saw them. And whoever plans a batch had not read the record.
+  Both were mended that night. The clarity workflow now takes the batch's facts
+  too, and `batch-roles/planner.md` begins with loading the record. In its
+  first run on them 14 of the 26 new facts of climb batch 46 turned out to
+  mislead a reader.
+
+  Smaller orders were put back as well, such as that the skeptic reads the
+  change before the worker's report, and that tests of one kind go into one
+  file. One of the coordinator's own repairs of that evening was taken back: it
+  had told the workers to judge whether a fact is needed, and the curator had
+  said that workers just hand in what they find.
+
+  Some of the late changes went in without Fable's look, against the
+  coordinator's promise. A list of what was open in the night's talk showed it
+  the next morning, and Fable then found one fault in them.
+why: >-
+  By the clone's case study 52 of the curator's 80 messages of that session set
+  the coordinator right. An order gets lost in two places. In the talk, the
+  coordinator puts a question or a step of its own in the place of what was
+  asked. The costlier kind happens outside the talk: the order never comes into
+  the text that people work by, or is missing after a rewrite, since a rewrite
+  is compared with the text before it and not with what was ordered.
+
+  All lenses of the workbench looked at the talk. They were tried on ten breaks
+  that were known. The best of them held the curator's words each time, and all
+  together they showed the break once.
+test: >-
+  The missing lens holds a text against the orders. A script,
+  `22-lens/orders.py`, takes the curator's orders on a matter out of the marks
+  on the talk. Small readers get them in pieces beside the text and name what
+  somebody who works by it would leave out or do otherwise. A larger reader
+  (`judge.py`) then holds each find against all instruction files of that day.
+
+  On texts whose breaks were known the first readers named 5 of 8. The second
+  reader threw 3 of these out again: some other file said something near it,
+  and it counted that as enough, though the two files disagreeing had been the
+  fault. Of 26 finds that it let stand in the texts of that day 8 held. A text
+  took ten minutes and two to five dollars at list price.
+
+  For the talk itself two kinds of readers were tried beside the coordinator's
+  answers, and they caught 3 and 5 of 23 answers with which the curator had
+  found fault. A question of the coordinator's own in place of the one that was
+  asked looks fitting, and only the curator knows that it is not theirs. The
+  one thing that was caught for certain was the coordinator asking for a yes
+  that it already had.
+open: >-
+  Whether the mended steps run was to show at the next batch. Nobody had
+  settled when the new lens runs, and on which texts. Orders of the curator's
+  that pull in two directions were left for them, such as whether a finished
+  patch is checked before the run.
+from:
+  matter: >-
+    cabfc859-0949.2,3,4 73c020f1-ea49.1,4 93341bbe-4f38.1
+    0da5bc28-1b43.4,5,6,12
+  method: 8f3555db-8fa2.3,4,8,9,12 93341bbe-4f38.10 73c020f1-ea49.3
+  worked: >-
+    93341bbe-4f38.2,3,4,5,6,7,8,9 8ebca51b-09a6.1 75fbecb2-65c7.7,8
+    d9547b25-2349.3,4
+  why: 93341bbe-4f38.11,12
+  test: 93341bbe-4f38.13
+commits: >-
+  2c91720c6b one process for the facts, badc47b350 the planner's file,
+  0bbfb4d5ef each remedy names its test, 0718d9c3b0 the changes after Fable's
+  objections, be696d3e2b the night's reports, 688d00f327 the held list, where
+  the lens stands without a moment to run
+workers: >-
+  acbfd905a1febb7e7 the orders against the texts, a61e0bb230606bbe4 the case
+  study and the lens, a09c185146e69a8da the mends
+docs:
+  "coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/\
+  20-what-he-ordered.md,
+  coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/\
+  21-fables-reading.md,
+  coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/\
+  22-where-his-word-gets-lost.md"
+phases: 107
+kind: >-
+  orders lost on the way into the work, two readers apart from each other, a
+  remedy that names its test

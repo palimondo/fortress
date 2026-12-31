@@ -1,0 +1,65 @@
+episode: >-
+  Order of the boot, in which the coordinator reads the record at each start:
+  it confirmed that FACTS and POSITIONS are read as the curator had described
+  it, without looking at the script, which mixed the parts; since 26 December
+  the facts under the decisions come first, then the decisions, then the
+  openings of all other facts
+when: 2026-12-25 to 2026-12-26
+matter: >-
+  At each start the coordinator reads the facts that a decision cites whole,
+  the decisions (POSITIONS), and of all other facts only the opening. The
+  curator had given the order in November, with the reason: the grounds first,
+  since otherwise a decision cannot be tied to what it means.
+wrong: >-
+  In a remark on its own start the coordinator called 41 of the 70 facts that
+  it reads whole superfluous, and wrote that the curator had said so. They had
+  not. They asked whether the boot ran as agreed, and wanted it traced in the
+  old talk if not. The coordinator answered that it ran exactly as described
+  and that there was nothing to trace.
+
+  What was read was right, but not the order. The script, `positions-facts.sh
+  --boot`, went through FACTS from top to bottom and printed whole facts and
+  openings mixed, and POSITIONS came after all of it. It had done so since 5
+  December, when two reads were made into one call.
+why: >-
+  The coordinator had answered from what the script reads and had not checked
+  the order.
+
+  The 41 facts were an idea of its own for a smaller start. The curator's rule
+  was to read whole each fact on which a decision rests, and by that they meant
+  each one that a decision cites. The coordinator had sorted the 70 cited facts
+  into those that give the reason for a decision, 29, and those that tell how
+  it was carried out or define a word. It then took "rest on" to mean the 29
+  alone.
+method: >-
+  A clone, a copy of the coordinating session, that held the curator's orders
+  against the texts found it the same night. It set three messages of November
+  and December beside what the script prints, and named the commit that had
+  changed the order. The next morning the coordinator put the choice to the
+  curator once more, whether POSITIONS stands before or after the openings. The
+  curator had said it three times already, so it was settled from their words.
+done: >-
+  The script has two halves now, `--grounds` for the facts under the decisions
+  and `--openings` for the rest, and POSITIONS is read between them. The old
+  call, `--boot`, prints these three steps and fails, so that nobody goes on
+  using it out of habit. That both halves together hold the same 529 entries,
+  word for word, was checked. The role of the batch's planner loads the record
+  in the same order.
+open: >-
+  Whether the order changes anything in the coordinator's answers was not
+  tested.
+from:
+  matter: cd7109a6-022d.2,5
+  wrong: >-
+    cd7109a6-022d.1,3,4 53bbd632-3ac8.1,3 d1a71bac-90bc.14 93341bbe-4f38.14
+    8ebca51b-09a6.2,3
+  why: 8ebca51b-09a6.2 53bbd632-3ac8.3 5c44c288-9653.2 34dde990-15d5.2
+  method: 93341bbe-4f38.23 8ebca51b-09a6.4
+  done: 8ebca51b-09a6.5 75fbecb2-65c7.3
+commits: abc171fa94 the script, ae7138bb2c the skill and the planner's role
+workers: acbfd905a1febb7e7 who found it, a95d6c4056278c907 who mended it
+docs:
+  "coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/\
+  20-what-he-ordered.md"
+phases: 107
+kind: start of the coordinator, confirmed without a look
