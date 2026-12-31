@@ -42,6 +42,10 @@ atAny(x: Any, ys: ZZ32...): String = "Any, ZZ32..."
 atAny(a: ZZ32, b: ZZ32): String = "ZZ32, ZZ32"
 atAnys(xs: Any...): String = "Any..."
 atAnys(a: ZZ32, b: ZZ32): String = "ZZ32, ZZ32"
+object Box[\T\](v: T) end
+boxAtAny(x: Any, ys: Box[\ZZ32\]...): String = "Any, Box[ZZ32]..."
+boxAtAny(a: String, b: Box[\ZZ32\]): String = "String, Box[ZZ32]"
+boxAtAny[\T extends Object\](a: String, b: Box[\T\]): String = "String, Box[T]"
 
 afterWithin[\T, U\](a: T, b: U): String = after(a, b)
 besideWithin[\T extends Object, U extends Object\](a: T, b: U): String = beside(a, b)
@@ -91,6 +95,10 @@ run(): () = do
     assert(atAny(q), "Any, ZZ32...", "one value")
     assert(atAnys(two), "ZZ32, ZZ32", "a pair held at Any, beside Any...")
     assert(atAnys(mixed), "Any...", "another pair")
+    number: Any = ("s", Box[\ZZ32\](3))
+    word: Any = ("s", Box[\String\]("t"))
+    assert(boxAtAny(number), "String, Box[ZZ32]", "a pair of a generic type, held at Any")
+    assert(boxAtAny(word), "String, Box[T]", "of another instance, which the varargs parameter does not take")
     assert(besideSelf(H, two), "Any... 1", "beside self a pair is one value")
     println("PASS")
   end
