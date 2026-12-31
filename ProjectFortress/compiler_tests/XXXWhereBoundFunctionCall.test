@@ -1,3 +1,4 @@
 tests=XXXWhereBoundFunctionCall
 compile
-compile_err_contains=is not applicable to an argument of type String
+compile_err_matches=(?s).*Could not check call to function told.* is not applicable to an argument of type Holder..V.*Could not check call to function g.* is not applicable to an argument of type String.*Could not check call to function told.* is not applicable to an argument of type Holder..String.*Could not check call to operator OPLUS.* is not applicable to an argument of type .Holder..String.*
+compile_err_WIcontains=File XXXWhereBoundFunctionCall.fss has 4 errors.

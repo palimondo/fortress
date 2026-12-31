@@ -1,4 +1,4 @@
-(* A method whose where clause does not hold at an instance gives that instance no body for an inherited abstract method, so an object that inherits the abstract method in any case is refused (basic/traits.tex, section "Method Declarations"; basic/trait-parameters.tex, section "Where Clauses"). *)
+(* A method whose where clause does not hold at an instance gives that instance no body for an inherited abstract method, so an object that inherits the abstract method in any case, or under a wider condition, is refused (basic/traits.tex, section "Method Declarations"; basic/trait-parameters.tex, section "Where Clauses"). *)
 component XXXWhereClauseMemberImplementsAbstract
 export Executable
 
@@ -10,6 +10,10 @@ end
 object Bag[\T extends Object\](t: T) extends Sized
     size(): ZZ32 where { T extends Shown } = 1
 end
+object Under[\T extends Object\](t: T) extends { Sized where { T extends Shown } }
+    size(): ZZ32 where { T extends Bright } = 1
+end
+trait Bright extends Shown end
 
 sizeOf(s: Sized): ZZ32 = s.size()
 

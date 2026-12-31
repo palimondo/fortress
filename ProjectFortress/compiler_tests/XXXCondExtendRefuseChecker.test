@@ -1,4 +1,4 @@
 tests=XXXCondExtendRefuseChecker
 compile
-compile_err_contains=File XXXCondExtendRefuseChecker.fss has 4 errors.
-compile_err_matches=(?s).*No such method Sub\\[\\\\E\\\\\\]\\.below\\..*No such method Sub\\[\\\\E\\\\\\]\\.below\\..*Could not check call to function less.*argument of type .Lst..Fn...?, Lst..Fn.*Could not check call to function sum.*argument of type .Vec..String...?, Vec..String.*
+compile_err_contains=File XXXCondExtendRefuseChecker.fss has 10 errors.
+compile_err_matches=(?s).*No such method Sub\\[\\\\E\\\\\\]\\.below\\..*No such method Sub\\[\\\\E\\\\\\]\\.below\\..*No such method E\\.lt\\..*No such method E\\.lt\\..*Could not check call to function needs.*argument of type E.*Could not check method invocation Taker\\.takes.*argument of type E.*Function body has type E, but declared return type is Shows.*Could not check call to function tagged.*argument of type E.*Could not check call to function less.*argument of type .Lst..Fn...?, Lst..Fn.*Could not check call to function sum.*argument of type .Vec..String...?, Vec..String.*

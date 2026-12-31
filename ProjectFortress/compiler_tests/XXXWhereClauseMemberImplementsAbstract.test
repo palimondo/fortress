@@ -1,0 +1,4 @@
+tests=XXXWhereClauseMemberImplementsAbstract
+compile
+compile_err_matches=(?s).*The inherited abstract method size\\(\\):ZZ32 from the trait Sized\\s+has no concrete implementation in the object Bag .*The inherited abstract method size\\(\\):ZZ32 from the trait Sized\\s+has no concrete implementation in the object Under .*
+compile_err_WIcontains=File XXXWhereClauseMemberImplementsAbstract.fss has 2 errors.

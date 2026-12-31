@@ -1,4 +1,4 @@
-(* A dotted call of a method, or a use of a getter or a setter, whose where clause constrains its object's or trait's static parameter is refused where the receiver's static argument breaks the constraint: a String does not extend Shows; trait-parameters.tex, section "Where Clauses". *)
+(* A dotted call of a method, or a use of a getter or a setter, whose where clause constrains its object's or trait's static parameter is refused where the receiver's static argument breaks the constraint: a String does not extend Shows, nor does a type variable without a bound. So is one of a conditional type's own method; trait-parameters.tex, section "Where Clauses". *)
 component XXXWhereBoundDottedCallChecker
 export Executable
 
@@ -17,6 +17,13 @@ trait Tr[\T\]
   showOf(t: T): String where { T extends Shows } = t.show()
 end
 object Ob extends Tr[\String\] end
+object Cond[\T\](x: T) extends { Shows where { T extends Shows } }
+  show(): String where { T extends Shows } = x.show()
+end
+method[\U\](h: Holder[\U\]): String = h.showIt()
+read[\U\](h: Holder[\U\]): String = h.shown
+write[\U\](h: Holder[\U\]): () = h.shown := "s"
+inherited[\U\](t: Tr[\U\], u: U): String = t.showOf(u)
 
 run(): () = do
     println(Holder[\String\]("s").showIt())
@@ -27,6 +34,7 @@ run(): () = do
     println(h.shown)
     h.shown := "s"
     println(Ob.showOf("s"))
+    println(Cond[\String\]("s").show())
   end
 
 end

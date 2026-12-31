@@ -10,7 +10,7 @@ object Num(v: ZZ32) extends Ord[\Num\]
 end
 trait Seq[\E\] extends { Ord[\Seq[\E\]\] where { E extends Ord[\E\] } }
   hd(): E
-  lt(o: Seq[\E\]): Boolean = hd().lt(o.hd())
+  lt(o: Seq[\E\]): Boolean where { E extends Ord[\E\] } = hd().lt(o.hd())
 end
 object One[\E\](h: E) extends Seq[\E\]
   hd(): E = h

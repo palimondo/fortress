@@ -209,7 +209,7 @@ out(x: ZZ32): ZZ32 = label outer
         y + 1000
     end outer
 
-(* It has a type that it extends under a condition where the condition holds (basic/trait-parameters.tex, section "Where Clauses"). *)
+(* It has a type that it extends under a condition where the condition holds, and so a member that states it (basic/trait-parameters.tex, section "Where Clauses"). *)
 
 trait Heavy
     weighs(): ZZ32
@@ -226,8 +226,8 @@ trait Load[\E extends Heavy\]
 end
 
 loaded[\T extends Object\](x: T): Shape = object extends { Shape, Load[\T\] where { T extends Heavy } }
-        load(): ZZ32 = x.weighs() + 1
-        onto(): Step = object extends Step
+        load(): ZZ32 where { T extends Heavy } = x.weighs() + 1
+        onto(): Step where { T extends Heavy } = object extends Step
                 step(k: ZZ32): ZZ32 = x.weighs() + load() + k
             end
     end

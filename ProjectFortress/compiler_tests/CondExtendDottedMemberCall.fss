@@ -1,4 +1,4 @@
-(* At an instance where a conditional extends entry's condition holds, a dotted call of the object's method that implements the entry's abstract method runs that method, as at an unconditional entry; one that the entry alone gives is there too, and inside a generic function the caller's bound gives the condition; the object's own members see the methods of the entry, also one whose return type its body gives (trait-parameters.tex, section "Where Clauses"). *)
+(* At an instance where a conditional extends entry's condition holds, a dotted call of the object's method that implements the entry's abstract method runs that method, as at an unconditional entry; one that the entry alone gives is there too, and inside a generic function the caller's bound gives the condition; the object's own members see the methods of the entry, also one whose return type its body gives (trait-parameters.tex, section "Where Clauses"). A member that states the entry's condition in a where clause of its own is there where it holds, and is checked with it; every other member is there at each instance. *)
 component CondExtendDottedMemberCall
 export Executable
 
@@ -15,19 +15,45 @@ trait Shown
   shows(self): String = "shows"
 end
 object Lst[\E\](a: E) extends { Ord[\Lst[\E\]\] where { E extends Ord[\E\] } }
-  lt(o: Lst[\E\]): Boolean = a.lt(o.a)
+  lt(o: Lst[\E\]): Boolean where { E extends Ord[\E\] } = a.lt(o.a)
 end
 object Cell[\E\](a: E) extends { Shown where { E extends Shown } }
-  bare() = tell()
-  dotted() = self.tell()
-  functional() = shows(self)
-  read() = self.mark
+  bare() where { E extends Shown } = tell()
+  dotted() where { E extends Shown } = self.tell()
+  functional() where { E extends Shown } = shows(self)
+  read() where { E extends Shown } = self.mark
 end
 trait Celled[\E\] extends { Shown where { E extends Shown } }
-  dottedToo() = self.tell()
+  dottedToo() where { E extends Shown } = self.tell()
 end
 object InCell extends Shown end
 object Held extends Celled[\InCell\] end
+
+object Plain end
+trait Sized
+  size(): ZZ32
+end
+object Bag[\E\](e: E) extends { Sized where { E extends Shown } }
+  size(): ZZ32 = 1
+  isEmpty(): Boolean = size() = 0
+end
+sizeOf[\E\](b: Bag[\E\]): ZZ32 = b.size()
+
+trait Telling[\E\]
+  told(e: E): String where { E extends Shown } = e.tell()
+end
+object Box[\E\](var v: E) extends { Telling[\E\], Shown where { E extends Shown } }
+  getter inside(): String where { E extends Shown } = self.v.mark
+  setter inside(s: String): () where { E extends Shown } = last := s || self.v.mark
+  shown(self): String where { E extends Shown } = shows(self.v)
+  opr OPLUS(self, o: Box[\E\]): String where { E extends Shown } = self.v.tell() || o.v.mark
+end
+var last: String = ""
+set[\E extends Shown\](b: Box[\E\]): String = do b.inside := "set"; last end
+read[\E extends Shown\](b: Box[\E\]): String = b.inside
+function[\E extends Shown\](b: Box[\E\]): String = shown(b)
+operator[\E extends Shown\](b: Box[\E\]): String = b OPLUS b
+inherited[\E extends Shown\](b: Box[\E\], e: E): String = b.told(e)
 
 less[\E extends Ord[\E\]\](a: E, b: E): Boolean = Lst[\E\](a).lt(Lst[\E\](b))
 lessByVariable[\L extends Ord[\L\]\](a: L, b: L): Boolean = a.lt(b)
@@ -45,6 +71,15 @@ run(): () = do
   assert(c.functional(), "shows", "the entry's functional method")
   assert(c.read(), "!", "the entry's getter")
   assert(Held.dottedToo(), "tell", "a trait's member")
+  assert(Bag[\Plain\](Plain).size(), 1, "a member without a clause, where the entry's condition fails")
+  assert(NOT Bag[\Plain\](Plain).isEmpty(), "and one that calls it")
+  assert(sizeOf(Bag[\Plain\](Plain)), 1, "from inside a generic function without a bound")
+  b = Box[\InCell\](InCell)
+  assert(read(b), "!", "a getter with a clause, from inside a generic function whose bound gives the condition")
+  assert(set(b), "set!", "a setter")
+  assert(function(b), "shows", "a functional method")
+  assert(operator(b), "tell!", "an operator")
+  assert(inherited(b, InCell), "tell", "an inherited method")
   println("PASS")
 end
 
