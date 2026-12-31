@@ -1,0 +1,127 @@
+episode: >-
+  Questions for the curator out of a climb batch were lost on the way to PLAN:
+  seven of batch 6 stood only in the ledger and the handover. Now each agent
+  hands them in by a field, `forPavol`, and the gather files them in PLAN. What
+  stood outside the field was lost as before, and in three batches running a
+  question was filed as open that the record had already answered
+when: 2026-09-27 to 2026-09-29
+matter: >-
+  PLAN, `explorations/coordinator/PLAN.md`, says what is to be done. One of its
+  sections lists the answers that the curator still owes, in the order in which
+  the work needs them, and the curator decides from this list. In a climb batch
+  every agent can come upon something for it: the worker of a rung, the skeptic
+  who attacks the rung, the judge who rules between them, the reviewer of the
+  merged batch. It is a choice that belongs to the curator, or a defect that
+  lands without repair.
+wrong: >-
+  Reviews made on 27 September found the losses. From batch 5 three defects
+  that lay on the way to the switch-over, rows 417, 419 and 420 of the ledger,
+  were nowhere in PLAN. Nor had the curator heard that a judge had set the
+  range of sizes, the numbers in a type such as the length of a vector,
+  otherwise than the specification does. Told of it, the curator decided at
+  once for the specification. Of the eight questions of batch 6, PLAN held one.
+  The other seven stood in the ledger and in the handover, the coordinator's
+  note on where the work stands.
+why: >-
+  A study of all findings so far
+  (`explorations/reviews/worker-global-decisions.md`) saw where they had
+  stopped. The judge wrote a section for the curator into its own file, and the
+  worker a list into its report. No stage of the batch script took them from
+  there to PLAN. So it was left to the coordinator to collect them by hand
+  after each landing.
+method: >-
+  1. In the result that it hands back, each of these agents has a field,
+  `forPavol`, named after the curator: one entry for each point, with file and
+  line of the evidence. Before, only the judge had such a field, for a single
+  text.
+
+  2. The script numbers the entries. The gather, the agent that merges the
+  rungs, writes each into PLAN in the commit of its rung: among the answers
+  owed, before the phase of the work that needs it, or else in the section of
+  parked points. It says in a sentence or two what the curator is asked, gives
+  the default "on record if there is one", that is, what holds until the
+  curator answers, and names the evidence. It hands back for each number the
+  section and the first words of the entry, and the numbers that it could not
+  place.
+
+  3. The review of the merged batch compares that list with PLAN and files what
+  is missing. What is missing even then is logged for the coordinator. Nothing
+  waits for it.
+
+  4. Since 28 September the manual of the batch script
+  (`climb-batch-workflow.md`, "After the landing") gives the coordinator the
+  rest: at each landing each ledger row that the batch opened or left open,
+  each default that the batch's plan had set, and each list that a rung made
+  for the curator gets a batch or a line among the parked points. And before a
+  new question counts as open, it is held against POSITIONS, where the
+  curator's decisions stand, and against the notes that INDEX lists.
+not_taken: >-
+  That a batch cannot land while a point has no line in PLAN. The coordinator
+  had ordered it in this form, together with other changes of the script. The
+  curator objected to one of these changes, a review after each batch, since
+  the coordinator may propose changes of the process and not decide them. So
+  the coordinator made this one a proposal too, in which nothing waits for a
+  missing line, and the curator said yes to that.
+worked: >-
+  For the field, yes. Batch 6b had started before the change, and its points
+  were lost in the old way. From batch 7 to batch 6.5b, by the review after
+  each batch, every point handed in through the field had its entry in PLAN. In
+  batch N these were 54, and the agents themselves had filed 53.
+
+  Not for what stands outside the field. The plan of a batch asks each rung for
+  certain lists for the curator, such as the programs whose output has changed.
+  The prompt excepted these lists from the field: "they reach him with the
+  landing". But the coordinator's report to the curator on the landing did not
+  carry them, neither for batch 7R nor for 7C, 6.5, N and 6.5b. For 7C, PLAN
+  said wrongly that they had come with the landing. For 6.5, N and 6.5b it said
+  nothing, although step 4 asked for a line. Each time the review after the
+  batch found this, and the line was written then. Defaults of a batch's plan
+  were lost in the same way, and in batch 6.5 a point that its plan had
+  reserved for the curator's word: by the record of the landing PLAN named it,
+  and it did not.
+
+  The place and the default that the gather gave were not always right. In
+  batch 7R it filed a question to be answered before the switch-over, though
+  batch N, long before that, was to settle it in its code. In batch 6.5 it
+  wrote that a question had no default on record, less than an hour after the
+  curator had mostly answered it. The coordinator believed the entry, and a
+  worker and a judgement by Fable, the largest model, cost 0.7M tokens before
+  the curator noticed. So the comparison in step 4 came about. But in batches N
+  and 6.5b, after that, an entry again said that no default was on record where
+  POSITIONS gives one. In batch 6.5b the decision was of 21 September, and the
+  skeptic, the gather, both reviews and both judges had let the entry through.
+  The review after the batch found both. The instruction to the gather asked
+  for a default on record and did not say to search POSITIONS for it, and this
+  was still so on 29 September.
+open: >-
+  The lists of the rungs. The review of batch 7C had proposed that PLAN says of
+  each list whether it was sent to the curator or only lies on file. By the
+  review of batch 6.5b, on 29 September, this was still not built.
+from:
+  matter: 0a8f1f3f-9044.1 35d265fb-0204.3
+  wrong: >-
+    b49291df-2884.2,3,7 39b79439-cae3.1,3 d839366d-48d9.1 1f497118-b8c4.3
+    f3a08848-7a02.3
+  why: 1ca120e2-9c20.11
+  method: >-
+    1f497118-b8c4.4 86561999-e72c.1 8295de03-e780.1 62c5f173-fb8e.7
+    9c0c0759-4dbc.8,10
+  not_taken: >-
+    1ca120e2-9c20.4 1de9fcd9-bb02.6 3995ede5-294f.2,3 a290a669-524a.4
+    5156fdbd-2b02.3,6,12 86561999-e72c.1
+  worked: e748dd3a-b18b.7 73e56c95-6632.2,5 9c0c0759-4dbc.2,3,4
+commits: >-
+  e840949598 the field and the filing, 832f1c004e the seven questions filed by
+  hand, 6016fac3f8 the coordinator's step at the landing, 795765ab15 the lines
+  after batch 6.5b, 811053f157 the instruction as it stood on 29 September
+workers: >-
+  ab15a07ab6597a63a the study of all findings, aaf38030f9da0d74b the proposal,
+  a04896a88fac71699 its second half brought into the script
+docs: >-
+  reviews/worker-global-decisions.md, reviews/batch-5-conformance.md,
+  reviews/batch-6-conformance.md, reviews/process-review-6b-7-7R.md,
+  reviews/batch-7R-conformance.md, reviews/batch-7C-review.md,
+  reviews/batch-6.5-review.md, reviews/batch-N-review.md,
+  reviews/batch-6.5b-review.md, coordinator/climb-batch-workflow.md
+phases: 27, 28
+kind: a result that no step carries on, a settled question asked again
