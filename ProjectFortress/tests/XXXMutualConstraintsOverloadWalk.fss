@@ -1,0 +1,20 @@
+(* Two static parameters whose constraints name each other, as a where clause allows (trait-parameters.tex, section "Where Clauses"), and two overloads that the bound of one of them tells apart. *)
+component XXXMutualConstraintsOverloadWalk
+export Executable
+
+trait Fruit excludes { Stone } end
+object Lemon extends Fruit end
+trait Stone end
+object Flint extends Stone end
+
+object Scale[\T extends Fruit, S extends T\](t: T, s: S) where { T extends S }
+  kind(x: T): String = "fruit"
+  kind(x: Stone): String = "stone"
+end
+
+run(): () = do
+  scale = Scale[\Lemon, Lemon\](Lemon, Lemon)
+  assert(scale.kind(Lemon) || " " || scale.kind(Flint), "fruit stone", "each overload runs")
+end
+
+end
