@@ -1,0 +1,133 @@
+episode: >-
+  Build and caches of a worktree: for two weeks each worktree rebuilt the
+  compiler and the library, since the measured fact that a plain copy of the
+  caches does not work had been written down as "cannot be warmed"; a script,
+  seed-worktree.sh, that renames the copied files made a built worktree in 3
+  seconds
+when: 2026-10-02 to 2026-10-03
+matter: >-
+  Each worker of a batch has a git worktree of its own. Before it could run a
+  Fortress program, it needed the compiled compiler (some 80 seconds) and the
+  compiled library in a cache folder (some 145 seconds). Since August the
+  curator had asked again and again whether the workers build all of this anew
+  each time.
+wrong: >-
+  They did. In the 18 batch runs from 18 September to 2 October, 245 of 425
+  builds of the compiler or the library could have been a copy. They took 7.3
+  hours of the agents' time, and some 3.7 hours of it held the batches up. In
+  tokens this was little, 0.87M in all, since an agent that waits less than
+  five minutes keeps its prompt cache.
+why: >-
+  In those days Fortress named each cache file by a hash of the full path of
+  its source, so the files of a copy in another folder had the wrong names, and
+  nothing in the copy was found. A review worker measured this on 17 September
+  and wrote that the cache "cannot be copied into a worktree". Its coordinator
+  told the curator that a worktree cannot be given a warm cache "at all", and
+  the batch script told every worker that the cache "cannot be warmed from the
+  main tree". Nobody had copied a cache and renamed its files, although the
+  reason that they gave is just what renaming removes.
+
+  Several things kept the sentence alive. The review had been asked what
+  seeding by a copy would cost, and not how to make it work. The 145 seconds
+  were set against one run, and never against every worktree of all batches to
+  come. The curator had ordered a probe of the cache that day. It was cut off
+  after 56 seconds by an interrupt. The coordinator first reported that it was
+  running, an hour later that it was dead, and never started it again. The
+  sentence went into the batch script and into INDEX with its reason beside it,
+  which made it look checked. 18 workers on Fable, the largest model, had it in
+  their reading, and none was asked about it. On 30 September the coordinator
+  answered the curator from the record that the idea "was tried".
+
+  It ended when the curator named the way on 2 October: a script that copies
+  the cache and adjusts whatever has the path in it.
+method: >-
+  1. One Opus engineer got the curator's two messages word for word, the facts
+  on file, and a list of what nobody had measured. The brief also asked for a
+  second way in case the first fails, all worktrees built in parallel at the
+  start, with its price. It took 32 minutes.
+
+  2. The script, `coordinator/tools/seed-worktree.sh`, copied the build and the
+  caches of one finished worktree, renamed each cache file by the hash of its
+  new path, and replaced the old path inside the files. The dates mattered as
+  much: Fortress used an entry only if it was not older than its source, and a
+  new checkout dates all sources anew. So the copies got a date after the
+  checkout.
+
+  3. It was proven and not assumed. The library was compiled in the copy, and
+  no file of its cache was written anew. Compiled programs, the interpreter and
+  single tests gave the same results as in the original. A trace of all file
+  accesses showed none to the folder of the original.
+
+  4. The same worker tried out what goes stale after which edit, so that nobody
+  has to wipe a cache. To compile a program never compiled a library component
+  again: after an edit of the library the edited component had to be compiled
+  by itself, or the old code ran without a warning. The worker also listed
+  every build and run of batch 8 that had repeated another.
+
+  5. For batch 9 the coordinator made one build of the batch's starting code
+  before the launch, some 200 seconds. Each worktree was copied from it.
+test: >-
+  Would a model have found it in September? An Opus and a Fable engineer each
+  got the repository as it was on 17 September before the review, the facts
+  known then and the goal that no build is repeated. Both found the renaming
+  within some 15 minutes. With a first start that had been cut off, each wrote
+  0.24M tokens. Their brief gave them the fact of the hash and the goal, so
+  this does not show that they would have asked by themselves.
+
+  They also found two improvements, which were built the same morning, for the
+  batches after batch 10. First, old code was run straight from the one
+  starting build, with a private copy of its caches. This took 0.04 seconds and
+  36 MB. Until then each rung had a second worktree copied for the old code, 3
+  seconds and 206 MB. Second, a new worktree took over the file dates of the
+  original. Without this the first rebuild after an edit of a Java file
+  generated and compiled a thousand files anew. With it that rebuild went from
+  143 to 77 seconds. This also repaired a fault of the first script: on a
+  branch that already held changes of Java files, the rebuild left out just
+  these files, and their old classes ran on.
+not_taken: >-
+  A link to the main tree's build in place of a copy: Fortress then took the
+  main tree for its home and compiled the main tree's sources without a
+  warning. A switch, found by Fable, that keeps the caches through a rebuild of
+  the compiler: the library would have stayed as the old compiler had made it,
+  and nothing would have shown it.
+worked: >-
+  Batch 9 made nine such copies, eight of them in 2 to 6 seconds. No worker
+  built the starting code, which had taken each worker of batch 8 four to seven
+  minutes before its first edit. Of 16 builds one repeated another, after 22 of
+  35 in batch 8. The gain was time, and hardly any tokens.
+open: >-
+  The curator wanted a rule for the coordinator from it. The coordinator's
+  draft: before an obstacle is accepted as impossible, somebody tries to
+  engineer around it, and works out what it will cost each time that it comes
+  back. The curator had not seen it yet, so it was no rule.
+from:
+  matter: fbc4de1e-9197.2,3 f9a8e576-77aa.1
+  wrong: 0bb1bb35-af0e.5,6 ce46f356-c974.2,4
+  why: >-
+    0bb1bb35-af0e.8,14 aebe6674-bbd4.7,8 f9a8e576-77aa.3,6
+    42ba5abc-3086.2,3,4,5,7 a99ffc34-00ef.10,11,12 fbc4de1e-9197.4,5
+  method: >-
+    0e7a05a9-48b6.1,2,6,7 76533aca-ecc3.4,5,6,7,9 0a019a17-2722.2
+    a01019cd-d5d3.2,3 5d123d66-6d0d.5
+  test: >-
+    aebe6674-bbd4.11,12,13 e45ae90e-b7d9.1 95b6948e-8a61.1,2
+    a36cfad8-3a7e.1,2,3 42ba5abc-3086.6 a4feba64-496e.8,10 946c5dcf-a9fa.1,2
+  not_taken: 946c5dcf-a9fa.3
+  worked: 2bf44c2c-930c.2 ce46f356-c974.2,4
+  open: 0bb1bb35-af0e.9 aebe6674-bbd4.5 42ba5abc-3086.8
+commits: >-
+  fc81949e82 the script and its report, c5d3bd401a the batch script, fa511cf53e
+  how it came about and the blinded test, 2555b39e89 the price of the rebuilds,
+  5b0a82d97e the two improvements
+workers: >-
+  ab49c85b3478b4dec the engineer, a050c1062f45dc28a who had called it
+  impossible, a8170b0f1444839ac the price, a5447174b5cee7965 and
+  a84f7617418c51268 the blinded test, a21170f90aa3f07d7 the improvements
+docs: >-
+  coordinator/build-cache-exploration.md,
+  coordinator/process-engineering/cache-sharing.md,
+  coordinator/batched-climb-review.md, reviews/batch-9-review.md
+phases: 35, 36
+kind: >-
+  a measured fact taken for an impossibility, builds, a blinded test of the
+  models

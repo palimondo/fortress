@@ -1,0 +1,80 @@
+episode: >-
+  microGPT check under the interpreter after each batch: after climb batch 10
+  it did not run for five days, since the permission check refuses a script
+  with `rm -rf`, and then it took eleven minutes; a script that deletes nothing
+  and a small pair of programs brought it to 56 seconds
+when: 2026-10-03 to 2026-10-08
+matter: >-
+  After a batch has landed, two programs run pieces of microGPT, the project's
+  model, under the interpreter and compare them with reference values from
+  Python. They show whether a change of the library broke the model. Batch 9
+  had passed all 40 comparisons of each.
+wrong: >-
+  In batch 10, which changed numbers, orders and reductions of the library, the
+  check never ran. The agent of the last stage was refused the command and said
+  so in its result. The review of the batch reported it, and the coordinator
+  told the curator on the same day that the run needs an approval or a
+  permission rule, and that it would come back to this after another question
+  had been answered. It did not. On 8 October the check stood on two of its
+  lists as something that waits for the curator. When it ran at last on that
+  day, it took eleven minutes, and after five the curator asked how many
+  iterations it was computing.
+why: >-
+  The automatic permission check refused every command that runs `rm -rf`, and
+  the script `mg-run.sh` deleted its two private cache folders before each run.
+  The check does not see what the folders are. So no approval was needed, only
+  a script that does not delete. Nobody had looked at it that way until the
+  curator asked what was stopping the run.
+
+  The length had been there all along. Each program made some 30 passes forward
+  and backward through the model, and the interpreter needed some ten seconds
+  for one. When the curator agreed to the run on 8 October, it was on the
+  condition that the programs do only a few iterations. The coordinator
+  answered that nothing needs to be changed, since they do not train the model,
+  and did not say how long they take.
+done: >-
+  1. The script was changed: it made a new empty folder for each run and
+  deleted nothing. No permission was changed. The old folders stayed under
+  `tmp/`, which git ignores, to be cleared by hand now and then.
+
+  2. The curator set the bound: under a minute, two passes, enough to see that
+  the mathematics holds and the library did not break. A worker wrote a small
+  twin of each program with the same parts and reference values: one pass, one
+  step of the optimizer, one more pass, seven comparisons each. From then on
+  `mg-run.sh` ran the small pair unless it was given the word `full`.
+
+  3. The worker made one comparison wrong in each and saw that it reports the
+  failure and ends with an error. So a quick check that always passes was ruled
+  out.
+
+  4. The script of the batch was changed the same evening: its last stage
+  starts the quick check, waits for it, and lists it for the coordinator if not
+  all comparisons pass. No batch had run with this yet.
+worked: >-
+  The full check passed all 40 comparisons in both programs, so batch 10 had
+  not broken the model. The quick pair, run side by side from empty caches,
+  took 56 seconds in all. Of this the loading of the library took each program
+  25 to 36 seconds, and each pass some 5.5.
+open: >-
+  The quick check sees less than the full one, which nothing starts by itself
+  any more.
+from:
+  matter: d2e9b937-2912.2,3
+  wrong: f141f375-e7f1.3,4 84b05923-335c.1,2
+  why: >-
+    d2e9b937-2912.1 85b76a49-9b6a.1,2,3 367df0ef-ab18.2 f04a3074-0b39.2
+    d62f24c3-74ee.1
+  done: >-
+    d2e9b937-2912.4,5 367df0ef-ab18.1,2 d0e6fb45-efe2.1,2 a700f3b9-6e97.1
+    39653ca0-437a.5
+  worked: 6b814b1d-aa08.1 39653ca0-437a.4
+commits: >-
+  98ed1f5c1f the script, 7e3fe5b7b9 the quick programs, cba1664bb3 the bound,
+  e020159857 the last stage of the batch
+workers: >-
+  a58158d8bc565342a the review of batch 10, ac130c848adc96955 the quick
+  programs
+docs: >-
+  reviews/batch-10-review.md, coordinator/process-engineering/batch-redesign.md
+phases: 36, 43
+kind: a check that did not run, permissions, a bound for time

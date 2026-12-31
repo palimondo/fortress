@@ -1,0 +1,96 @@
+episode: >-
+  Probe P1, a worker outside a batch, wrote 7.0M tokens against an estimate of
+  0.5M: after each wait of ten minutes its prompt cache was gone and it wrote
+  its whole context again, and nobody looked at its spending; its successor,
+  told to wait in steps under four minutes, needed 0.22M
+when: 2026-10-02 to 2026-10-03
+matter: >-
+  In the evening of 2 October the curator approved the plan for the night and
+  went to bed. An hour later the planner of climb batch 9 named an open
+  question that somebody should settle by trying: what the interpreter should
+  do with a `SUM` whose type nobody wrote. The coordinator started an Opus
+  worker on it, P1, 54 seconds after the planner's report. In the morning the
+  curator read that a P1 had cost as much as a whole batch, and did not know
+  what it was.
+wrong: >-
+  P1 wrote 7.0M tokens before an accidental stop ended it. 6.6M of them were 19
+  calls that each wrote its whole context of some 300K again. The probing
+  itself took 0.39M. The night's plan had not named the probe. Until the
+  curator asked, no message said what it was for or what it cost, only that it
+  was running. When a restart of the machine interrupted it after two hours, it
+  stood at 3.75M, and the coordinator reported the interruption without the
+  number. In the morning the coordinator asked for the usage figures in order
+  to share out what was left of the week, named P1 among the running workers,
+  and again left out what it had written.
+why: >-
+  The prompt cache of a worker lived five minutes, that of the coordinator's
+  session one hour. The API's usage records name the lifetime for each write.
+  P1 waited for test suites in single commands that lasted about ten minutes,
+  so each time its cache was gone, and the next call wrote everything anew.
+
+  For the agents of a batch this was known and prevented. In batch 8 one agent
+  had paid 0.46M for a single wait of 289 seconds, and that evening the
+  script's command for waiting was changed so that it cuts every wait at 270
+  seconds. P1 ran outside the batch script. The coordinator wrote its brief by
+  hand and put no limit on a wait into it. The estimate stood in the brief and
+  in the batch's record. But the coordinator's check-ins of the night read only
+  the state of the batch, and nobody looked at what P1 had written until it was
+  dead.
+
+  The long waits themselves came from the brief too. It asked for a run of the
+  interpreter's whole suite after each of the ways that were tried, 13 to 18
+  minutes each. The gate runs that suite anyway for the one way that gets
+  built.
+method: >-
+  The successor's brief opened with the wait: no command was to wait longer
+  than some 240 seconds. A long run went into the background with a log, and
+  the worker looked at the log in calls that each return within that time, such
+  as `timeout 230 bash -c 'until grep -q "done" LOG; do sleep 15; done'`,
+  repeated until the line is there. Each look read the cache and so kept it
+  alive, for a few hundred tokens. The brief gave the reason as well, with the
+  numbers of the worker before. It also listed what was finished and what had
+  been cut off, so that nothing was done twice. Shortly before the end the
+  curator had the worker told to start no further run of the whole suite.
+rule: >-
+  The coordinator first proposed four measures for every worker outside a
+  batch: to ask the curator before it, a cap for each wait, a ceiling for its
+  spending, and a look at its spending at every check-in. The curator refused
+  nearly all of it. It was the coordinator's job to watch what it had started
+  and to react when the estimate is passed. One instruction to the worker would
+  have been enough, since the worker, as the curator saw it, knew how to wait.
+  A first wording of the rule that held for all workers was refused too, as
+  procedure for its own sake. What then stood in POSITIONS held only for a long
+  or large run outside a batch, such as a probe that builds and runs suites for
+  an hour or more. The brief of such a run says how to wait. The run is
+  measured against its estimate, and when it passes the estimate, the
+  coordinator sends an instruction or stops it. The curator does not have to be
+  asked before a probe.
+worked: >-
+  The successor finished in two hours with 0.22M tokens, against 0.5M
+  estimated, and never wrote its whole context anew. It found three ways that
+  work, and the choice went to Fable, the largest model. In batches 8 and 9,
+  whose script limited the wait, only that one agent of batch 8 lost its cache
+  by a wait.
+open: Nothing showed yet whether the coordinator looks at such a run in time.
+from:
+  matter: bcce7cd3-7779.1 5df04c80-dc76.3,4 b688e18f-2d09.3,7,10
+  wrong: 9cf1b854-6f2e.4,5,8 5df04c80-dc76.1,6 6704462b-362b.3 5164e786-269e.4
+  why: >-
+    75c1be78-e212.1,2 9cf1b854-6f2e.8,9 5df04c80-dc76.5,7 8fc0eb90-bd3f.4,5,6
+  method: 75c1be78-e212.3 7e1ea50d-0bba.1 329c9103-c8f5.1 b1d28c9f-4e3b.1
+  rule: >-
+    5df04c80-dc76.9,10,11,12 a4feba64-496e.2,3,4 29772876-0ac7.1,2
+    a2303b1a-5c08.2
+  worked: 92435c4f-38f1.1,2,3
+commits: >-
+  41477de163 the finding, b3e03bbc7c the history of P1, e11eb8bb73 and
+  863b655460 the rule and its narrowing, fe8d8e5404 the limit in the batch
+  script, fd2c6ea107 what P1 found
+workers: >-
+  af9b2c3ba93eb9c88 P1, a05404baca0acecfc its successor, a70af2fd08f2ec769 what
+  the curator had been told
+docs: >-
+  coordinator/process-engineering/p1-cost.md,
+  coordinator/build-cache-exploration.md, reviews/batch-9-review.md
+phases: 36
+kind: prompt cache, a worker that runs away, a cost that is not reported

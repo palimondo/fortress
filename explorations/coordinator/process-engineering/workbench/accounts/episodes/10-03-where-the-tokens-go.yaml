@@ -1,0 +1,80 @@
+episode: >-
+  Tokens of a climb batch, where they go: a count over the 43 agents of batches
+  8 and 9 by role and by what each call was for; a fifth went into the start of
+  the agents, a quarter into their own thinking, 43 percent into the checking
+  roles, and little into searching; eight levers were priced
+when: 2026-10-03
+matter: >-
+  Batches 8 and 9 had written 7.7M and 6.9M tokens. The curator had seen only
+  sums for each batch and role, and asked what an agent does inside its role,
+  whether all of it is justified, and whether parts that several agents share
+  could be paid once. Checking and checking again was accepted as the price of
+  quality. The question was whether that is all.
+method: >-
+  1. A Sonnet worker read the transcripts of all 43 agents by script, and
+  nothing was run. It counted what was written to the cache and new input, each
+  message once by its ID. A usage record repeats for each part of a message, so
+  a plain sum counts too much. The totals agreed with those of the two batch
+  reviews.
+
+  2. For each role it split off the start: the system prompt with the tools,
+  what the harness adds, and the brief. It sorted every later call by what it
+  was for: the record, the source, searches, edits, builds and tests, reports,
+  git. What a call added to the context beyond its result it took for the
+  agent's own thinking, since the transcripts keep the thinking blocks empty.
+
+  3. It compared the lines that agents of one batch had read, to find what
+  several had read alike, and the files that they read with those that their
+  brief, their selection from the record, FACTS or INDEX name, to find what
+  they had explored on their own.
+
+  4. It wrote down levers, each with its saving for a batch, the evidence, and
+  its price or risk. It was told to recommend nothing.
+result: >-
+  By what the tokens went into: 19.5 percent was the start of the agents. Each
+  had 69K to 108K tokens in its context before it did anything, a part of them
+  read from the cache. 27 percent was their own thinking, the largest single
+  part. 40 percent was what their calls brought back, and 10 percent the text
+  of the calls themselves. 3 percent went into a context that was written a
+  second time, nearly all of it after one single wait of 289 seconds.
+
+  By who wrote them: 43 percent went to the roles that check or judge, 37
+  percent to the workers who make the change. What follows a refusal (judge,
+  repair, second skeptic) was 23 percent, with two refusals in each batch. For
+  the second skeptic, the judge, the gate and the agent that commits, the start
+  alone was a third to more than a half of all that they wrote.
+
+  Exploring was small: what a worker read or searched beyond the files that its
+  brief names was 10 percent of its tokens, more than half of it searches. No
+  agent opened INDEX. 29 percent of what agents read had been read by an
+  earlier agent of the same batch. Within one agent it was 4 percent.
+
+  The dearest levers. To let agents share their identical start through the
+  cache: 0.15M to 0.24M tokens a batch as things stood, up to 0.9M if it could
+  be kept warm. To make several reads in one turn, since 61 percent of the
+  thinking came in turns that follow one read with the next: 0.3M to 0.4M. To
+  let the review of the merged code mend a finding that is only text, in place
+  of a judge and a repair for one sentence: 0.3M. To run the gate as a script,
+  with an agent only when it fails: 0.12M to 0.24M. The four others lay at
+  0.12M or below. All eight together came to 1M to 1.5M, 15 to 20 percent of a
+  batch.
+worked: >-
+  The first lever was tried the same day, on a small scale, and worked. The
+  count also gave the prices by which designs for the batch workflow were
+  compared that evening.
+open: >-
+  Whether the thinking was needed: the count cannot say. That fewer turns would
+  bring less thinking was an assumption, and nobody had tested it. None of the
+  levers was built that day.
+from:
+  matter: a4feba64-496e.11,12,13,14,15,31,32
+  method: b74fce7a-fb42.1 b1937487-cee7.2
+  result: b1937487-cee7.1,4,5,6,7,8
+  worked: ee34cc83-9f5d.1 634ebd87-13ec.3
+commits: 67497a77ff the count
+workers: a65c4632fd664fceb the count
+docs: >-
+  coordinator/process-engineering/labor.md, reviews/batch-8-review.md,
+  reviews/batch-9-review.md
+phases: 36
+kind: cost of a batch, a measurement of the workers

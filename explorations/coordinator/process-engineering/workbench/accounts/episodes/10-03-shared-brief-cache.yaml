@@ -1,0 +1,88 @@
+episode: >-
+  Prompt cache between the agents of a batch: the text that opens every brief
+  was written anew by each agent, since a message is read from the cache only
+  if all of it is identical; shared text in the file of an agent type,
+  `.claude/agents/`, was read from the cache in a test, and not yet used in a
+  batch
+when: 2026-10-03
+matter: >-
+  All 21 agents or so of a climb batch got a brief that opened with the same
+  40K characters. A count of where the tokens of batches 8 and 9 had gone named
+  the identical start of all agents as the largest saving still to be had, if
+  the harness lets agents share it: 0.15M to 0.24M tokens a batch as things
+  stood, and up to 0.9M if it could be kept in the cache through the whole
+  batch. The curator remembered that this had been tried after the first climb
+  and found impossible, and wanted that looked up, and then a try to get around
+  it.
+wrong: >-
+  In each of batches 8 and 9 the agents together wrote some 0.9M tokens of text
+  that was the same for all of them: the system prompt with the tools, what the
+  harness adds, and the opening of the brief. The system prompt with the tools,
+  36K tokens, was read from the cache by only 19 of the 43 agents. The other 24
+  wrote even that anew, since the agent before them had started more than five
+  minutes earlier and the cache was gone. The opening of the brief was read
+  from the cache by none.
+why: >-
+  The record had the earlier finding, of 17 and 18 September, and the curator
+  had it right. A cache could be read only up to certain points: the end of the
+  system prompt with the tools, and the end of a whole message. A place in the
+  middle of a message is no such point, however much of the text before it is
+  the same. So a brief that shares its first 40K characters with another and
+  ends with its own rung is written whole.
+method: >-
+  1. Measure again, with three agents in one run, each with a one-line task and
+  a long message. The second had the message of the first word for word, read
+  all 62K tokens from the cache and wrote nothing. The third had the same
+  message with another last line. It read the 35K of system prompt and tools
+  and wrote its whole message of 27K.
+
+  2. Put the shared text before one of the points up to which the cache can be
+  read. An agent type of the project is a file in `.claude/agents/`: a head
+  with a name, a description, the model and the tools that the type may use,
+  and then a text, which becomes the system prompt of every agent of that type.
+  A workflow script starts such an agent with the option `agentType`. The
+  harness read these files only when the session's process started, so the test
+  had to wait five hours for the platform's next restart.
+
+  3. Three agents of one type were started one after another within a minute.
+  The file held some 40K characters of text and allowed one tool, Bash. The
+  first agent wrote 21K tokens, its whole start. The second and the third read
+  17K of it from the cache and wrote 4K each, their own message. This whole
+  start was smaller than the 35K of an ordinary agent's system prompt and tools
+  alone, although it held the long text. Nobody looked into that. The type had
+  a system prompt of its own and one tool.
+not_taken: >-
+  To give every agent the same message word for word, and have each fetch its
+  own part from a small script as its first step. It was named as a second way
+  in case the agent type fails.
+worked: >-
+  In the test, yes. No batch had run with it. What it could save in a batch was
+  not measured. The coordinator named as the frame what the first calls of
+  batch 10's 21 agents had cost, 1.5M of 6.3M tokens. This counts the whole
+  briefs, also the part that belongs to one agent alone, so the saving would be
+  smaller.
+open: >-
+  Nothing of it was built into the batch script. The cache still lived five
+  minutes, so only agents that start close to one another would gain. An agent
+  of the type that does nothing but keep the cache warm all through a batch was
+  an idea, and nobody had tried it. A new or changed agent type also needs a
+  restart of the session's process before it counts.
+from:
+  matter: 88faad29-cff8.1,2,3 b1937487-cee7.1,4 25a89329-6e00.5
+  wrong: 95d1c220-3150.2
+  why: 95d1c220-3150.1 88faad29-cff8.1
+  method: 25a89329-6e00.1,2 95d1c220-3150.3 ee34cc83-9f5d.1
+  not_taken: 25a89329-6e00.4
+  worked: ee34cc83-9f5d.1,2 f141f375-e7f1.2
+  open: ee34cc83-9f5d.2 95d1c220-3150.4
+commits: >-
+  67497a77ff where the tokens go, 3e0cb7c8b8 the result of the test in FACTS
+workers: >-
+  a65c4632fd664fceb the count of the tokens, aff6c4395e6efec0a
+  afb52f5640c17f428 a6d1bbf046731ff48 the first test, a50491a4b7bdf1549
+  a2d9f9b6e2cc923aa af3589a595f745386 the second
+docs: >-
+  coordinator/process-engineering/labor.md, coordinator/batched-climb-plan.md,
+  reviews/batch-10-review.md
+phases: 36
+kind: prompt cache, cost of a batch, a limit that was tried again

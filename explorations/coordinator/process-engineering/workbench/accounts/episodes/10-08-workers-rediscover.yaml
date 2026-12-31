@@ -1,0 +1,112 @@
+episode: >-
+  Do workers rediscover what the record already holds? A count over the four
+  rung workers of climb batch 10: often, but it costs little; what they learn
+  again is mostly how to run things, and none named a decision or a fact of the
+  briefing before the first fix; the briefings of batch 11 then left out most
+  facts, partly without a reason given
+when: 2026-10-08
+matter: >-
+  The curator suspected that the record is written and hardly read, and that
+  workers find out anew what is on file. `explorations/` held 729 notes with
+  24M characters. If the suspicion was right, a "librarian" should carry what
+  the reports have learned into FACTS and the skills after each batch. The
+  coordinator proposed to count first.
+method: >-
+  A Sonnet worker read the transcripts of the four rung workers by script. It
+  sorted every read before the first edit that was part of the fix, and not
+  only of a test, by its source: the worker's briefing, the code and the
+  specification, the record, reports, tools. Then it took 43 facts that the
+  workers had established for themselves and looked up each in the record as it
+  had stood at the start of the batch. It held each entry of the briefing
+  against what the worker named in its calls before the fix and in its report.
+  The study's own brief named five earlier studies, whose results were to be
+  cited and not measured again.
+result: >-
+  Of what the workers read before the first fix, 25 percent was their briefing,
+  a selection from the record that a command prints for them at the start. 48
+  percent was the code, the library, the specification and the tests, which no
+  record can replace. What they looked up in the record by themselves was 4
+  percent, nearly all of it in the gap ledger. None opened POSITIONS again.
+
+  The record held 15 of the 43 facts whole, another 15 in part and 13 not at
+  all. Of the 15 that it held whole, twelve were learned again from the code or
+  from git, seven of these although the entry stood in the worker's own
+  briefing. But to look a fact up again takes a few searches. All that the
+  workers read to learn how something works, whether it was on record or not,
+  came to 4 percent of what they cost, and the part that the record held whole
+  to 0.3 percent.
+
+  What they mostly learned again was how to run the measurements and the test
+  harness. Some of it never reached any record: how to see the Java stack of a
+  crash of the checker, how to run the long measurement of the checker's errors
+  on one component alone, and, for 40 decisions that the workers took, the ways
+  that they had tried or weighed and rejected.
+
+  The four briefings held 53 decisions of the curator (POSITIONS) and 34 facts
+  (FACTS). Before the first fix none of these was named, and by the end 16 and
+  8. Of the 85 rows of the ledger, passages of notes and of the specification,
+  and declarations of the code, 71 were named by the end. The study warns that
+  a decision which shaped a fix without being named does not show in such a
+  count.
+why: >-
+  The curator asked whether searching is really cheap, or whether wrong
+  decisions are made that nobody notices. The coordinator answered that both
+  are true, and that the second is what costs. Three of batch 10's four rungs
+  had been refused, for 1.75M tokens, 28 percent of the batch. One worker had
+  looked for a precedent only in the library, while the right one stood in the
+  specification. One had relied on an entry of the record that was wrong. One
+  had not compared old and new behaviour at each place that its change touches.
+  In the coordinator's reading the remedy is not a cheaper search. Such
+  knowledge and such habits have to stand in the text that a worker has loaded
+  at the moment when it decides.
+not_taken: >-
+  The librarian. By the study it would cost 0.7M to 0.9M a batch, in tokens
+  weighted by their price, and save some 0.4M of lookups. It pays only if it
+  also turns the causes of refusals into rules. The curator did not want one
+  more front opened, and the coordinator let it go.
+done: >-
+  A second count, over batches 8 to 10, took each practice of building and
+  testing by itself and asked whether it belongs into the skill or into a tool,
+  or needs nothing. Its answers went into the testing parts of the worker's
+  skill. All relearning of this kind came to 2.8 percent of the three batches.
+
+  The redesign of the batch workflow on the same evening made the briefings
+  leaner. It left out the decisions on how the work is done and the facts about
+  the tools, and gave as its ground that nobody had named them before a fix.
+  That covers some 15 of the 34 facts of batch 10. But the manual by which
+  briefings are made had until then listed the facts of a rung's area among
+  what goes in, and its new list named no facts at all. No reason for this was
+  written down. A rung of batch 10 had 8.5 facts in its briefing, one of batch
+  11 had 1.8. The curator was not told of it. The coordinator had reported from
+  the study that the workers cited none of the decisions and facts, without the
+  16 and 8 that were named by the end. And in the list of fifteen decisions
+  that the redesign gave for checking, "leaner briefings" stood as the
+  eleventh, without a word on facts about the language.
+open: >-
+  Whether a leaner briefing loses something could not be told from the study.
+  The next batch, the first with the rewritten skill, was to be the test: its
+  refusals, and what slips past every check, against batch 10.
+from:
+  matter: c2153d52-dd70.7,8,9,10,11 35cea84a-e23a.7,9,13,14
+  method: 35cea84a-e23a.13 ef193a7b-b224.3
+  result: d0c0f908-ad1b.4,8,9,10
+  why: d8c77935-1274.7,8 2974daed-8d41.4,5,6,7
+  not_taken: d0c0f908-ad1b.11,13 d8c77935-1274.1,3 2974daed-8d41.1
+  done: 34c750ab-bb65.8,9,10 53c2e1cb-30ee.11 bb41e465-f24a.1 d0c0f908-ad1b.10
+  open: 2974daed-8d41.9
+commits: >-
+  a81eb954d9 the study, 9dd86ee7a6 the practices of building and testing,
+  8c19e8d8fc the briefings of batch 11, e020159857 and ff4068cd4d the script
+  and the manual
+workers: >-
+  a291b83dd2cbf44d4 the study, af6381052a41159c8 the practices of building and
+  testing, aaa2dacc2aafa7d42 the redesign
+docs:
+  "coordinator/process-engineering/context-study.md,
+  coordinator/process-engineering/testing-practices.md,
+  coordinator/process-engineering/checking-roles-cost.md,
+  coordinator/process-engineering/batch-redesign.md,
+  coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/\
+  10-where-the-briefings-lost-the-facts.md"
+phases: 39
+kind: use of the record, a suspicion that is counted, briefings of workers

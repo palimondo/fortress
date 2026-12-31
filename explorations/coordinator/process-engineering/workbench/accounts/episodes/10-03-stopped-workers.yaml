@@ -1,0 +1,74 @@
+episode: >-
+  Stopped workers: the stop button killed six workers at once, and a worker
+  that was stopped so cannot be resumed; each was started anew from what its
+  predecessor had left on the disk, and a hint to read the predecessor's
+  transcript set off a safety filter
+when: 2026-10-03
+matter: >-
+  At 04:49 UTC the curator hit by accident the button that stops the
+  coordinator's turn, probably while starting or ending a dictation. Six
+  workers that the coordinator had started with the Agent tool were running
+  then: a review by Fable, the largest model, that climb batch 10 waited for;
+  the probe P1; two workers who searched the old transcripts, one for how the
+  sharing of caches had come to be given up, one for what the rebuilds had
+  cost; and two engineers, one Opus and one Fable, who were given an old
+  problem of the project again without being told that it had been solved.
+wrong: >-
+  All six died. The curator wanted them to go on where they had been. The
+  coordinator sent each a message to continue. The harness refused all six: the
+  worker "was stopped by the user and won't be resumed", and a new agent is to
+  be started only if the user asks for it explicitly. The curator then wrote
+  that all interrupted workers be started again. A new worker has nothing in
+  its context of what the old one had read. The coordinator put this loss at a
+  few hundred thousand tokens for each of the larger ones.
+why: >-
+  The harness could resume a worker after a restart of its process, but not one
+  that had been ended by the stop button. This was a rule of the harness, which
+  no permission changed.
+method: >-
+  Each new worker got the brief of the old one, and before it three things:
+  that the work had been cut off from outside and not by a fault, which parts
+  were finished and which had been cut in the middle, and the paths of
+  everything that lay on the disk (worktrees, scripts, extracts, drafts, half
+  an edit). A finished run was to be used, and one that had been cut off made
+  again. Whatever had caused trouble before went to the front of the brief, for
+  P1 the limit on its waits.
+failed: >-
+  Four of the briefs also named the transcript of the predecessor, so that the
+  new worker could see where it had ended. For the review on Fable this set off
+  a safety filter of the API ("reasoning_extraction"), by the coordinator's
+  account a known false alarm, and the new worker was cut off after two
+  minutes. The review was started once more, with the order to open no
+  transcript and to go on from the edit that lay in the tree. This one came
+  through.
+
+  The two engineers could not start clean. The permission check refused the
+  deletion of what the first two had left. So the Opus engineer found in the
+  folder the solution to which its predecessor had come, and the build times of
+  both were no longer clean. Their briefs told them to account for what they
+  found.
+worked: >-
+  All were done within half an hour of the new start, but for P1, which took
+  two hours. P1 went on at the second of its five ways and did not repeat the
+  first. The two who searched the transcripts went on from the extracts and
+  scripts of the first try. To finish, the new workers wrote 0.15M to 0.35M
+  tokens each.
+open: >-
+  An accident of this kind could happen again at any time. The coordinator
+  pointed the curator to `/feedback`, since only the makers of the harness
+  could make such a stop resumable.
+from:
+  matter: 5164e786-269e.1 859eecf8-177f.1
+  wrong: 859eecf8-177f.2,3 120056a7-2120.1,2 f7aae04a-7f28.1
+  why: a29eac0e-a16e.2
+  method: 7e1ea50d-0bba.1 e612b5ad-ef84.1,4,5,6
+  failed: 120056a7-2120.3 a0c1cdf1-d544.1,2 e612b5ad-ef84.8 a36cfad8-3a7e.1
+  worked: 42ba5abc-3086.1 ce46f356-c974.1 68a82327-fd78.1 92435c4f-38f1.1
+  open: a29eac0e-a16e.4
+commits: 41477de163 the rule of the harness in FACTS
+workers: >-
+  a8deca6723d91543c a5df3c849ca811190 a8cca16263bc73847 the three starts of the
+  review, a05404baca0acecfc P1, a050c1062f45dc28a and a8170b0f1444839ac the
+  transcripts, a5447174b5cee7965 and a84f7617418c51268 the engineers
+phases: 36
+kind: workers that die, resuming, briefs for a second start

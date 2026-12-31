@@ -1,0 +1,126 @@
+episode: >-
+  Skeptic, what it builds and what it checks again: in climb batch 8 skeptics
+  rebuilt code that the worker had built, and the second skeptic did the whole
+  check anew for one repair; in batch 9 they built nothing, read in the
+  worker's transcript whether the test came first, and the second skeptic
+  checked only the repair
+when: 2026-10-02 to 2026-10-03
+matter: >-
+  In a climb batch a worker makes one change to Fortress, called a rung. A
+  skeptic, a fresh agent, checks it. If it refuses, a judge rules, a further
+  agent makes one repair, and a second skeptic checks again. While climb batch
+  8 ran, the curator asked why each skeptic wrote almost 400K tokens and took
+  half an hour, and whether the coordinator had made their task wider than what
+  had been asked for.
+wrong: >-
+  Batch 8, with four rungs, made 35 full builds, 22 of them of code that had
+  been built in the same batch already. The skeptic's brief told it to see the
+  test fail on the old code and pass on the new. So three of the four first
+  skeptics put the old code into the rung's worktree, where the worker's
+  finished build lay, rebuilt the whole compiler, put the new code back and
+  rebuilt again. One of them did this twice, the second time only to run its
+  own small programs on the old code.
+
+  The second skeptic had the brief of the first with one paragraph changed. One
+  of them read everything again, built three states of the code and wrote nine
+  new test programs, all to check one repair. It wrote 345K tokens, as much as
+  a first skeptic.
+why: >-
+  On 29 September the curator had said that the skeptic can read in the
+  worker's transcript whether the test was seen to fail first, and POSITIONS
+  held this. The same night a post-mortem was written, and the note that
+  brought its findings together, the synthesis, said the opposite: the skeptic
+  runs the test on the old code and sees it fail, then on the new code and sees
+  it pass. The curator never answered that sentence, and the coordinator built
+  the batch script by it.
+
+  The first two answers to the curator's question passed over the rebuilds. The
+  coordinator blamed four checks that it had added to the brief on its own, and
+  its proposal still had the skeptic run the test on both codes. Then Fable,
+  the largest model, was asked to judge. It measured the four checks at 8 to 12
+  percent of a skeptic's tokens and found them useful. The two rebuilds, 18
+  percent, it counted as part of the job, since it took the sentence of the
+  synthesis for the curator's word, on the ground that the curator had let it
+  stand. The curator saw the rebuilds in Fable's list and asked why there were
+  any. Only then did the coordinator hold the brief against POSITIONS.
+method: >-
+  1. For batch 9 the skeptic's brief got a section on building. It said that
+  the worker has built this code and run its test, and that the gate will build
+  the merged code of all rungs and run every suite on it. So the skeptic
+  started no build, ran neither the worker's test nor a measurement again, and
+  never checked out other code in the rung's worktree.
+
+  2. Whether the test had come first, the skeptic read in the worker's
+  transcript, by two commands that the brief gave. One listed the worker's
+  edits, commits, builds and test runs with their times, 30 to 60 lines. The
+  other printed one of them with its output. The skeptic looked for a commit
+  that holds the test alone, for a run in which the test fails before the
+  change was built, and for a run in which it passes after the last commit that
+  changes code. A rung without the failing run was to be refused.
+
+  3. The skeptic still wrote and ran small programs of its own: on the new code
+  with the worker's build, on the old code with a copy of one build that the
+  coordinator had made once before the launch. This part, 13 percent of the
+  tokens, was kept on purpose. Both refusals of batch 8 had come from these
+  programs, and none from the twelve checks on the brief's list.
+
+  4. The second skeptic got a short brief of its own, with the refusal, the
+  judge's ruling, the repair's diff and one question: does the repair do each
+  step that the judge ordered and answer each finding that the judge upheld,
+  without breaking what the first skeptic had approved?
+
+  5. Three smaller repeats went too. The skeptic no longer ran the measurement
+  of the checker's errors, 13 to 24 minutes, which the gate makes anyway. It no
+  longer read back its own report to send it a second time. It was given the
+  one paragraph that the batch's plan has for it, and did not have to search
+  the plan.
+
+  6. A program tested the batch script without starting an agent, by looking at
+  the briefs that the script would send. It now failed if a skeptic's brief
+  asks for a build or a checkout.
+not_taken: >-
+  To take the four added checks out of the brief, as the coordinator had first
+  proposed. The curator found them harmless, and the measurement agreed. Only
+  one of them moved: the check of the entries that a worker proposes for FACTS
+  and the gap ledger. The review of the merged code already made it.
+worked: >-
+  In batch 9, the first with the new brief, 16 builds were made, after 35, and
+  only one of them was of code already built. None was made by a skeptic. The
+  two second skeptics wrote 0.19M and 0.20M tokens, after 0.35M each, and took
+  8 and 10 minutes, after some 35 and 47. The first skeptics took 19 to 26
+  minutes, after 29 to 36, but their tokens fell only from 334K to 309K on
+  average. Their check did not get weaker: one of the two refusals of batch 9
+  kept a wrong value out of the library. The whole batch wrote 6.9M tokens,
+  after 7.7M.
+open: >-
+  What a refusal costs. The two of batch 9 cost 0.67M and 0.73M tokens, each
+  for a judge, a repair and a second skeptic. In the second case the skeptic
+  itself had written that the repair needs no change of the code. Before batch
+  10 the brief therefore got the rule that a skeptic refuses only if the repair
+  touches code. Anything else was to be a correction, made by the agent that
+  merges the rungs.
+from:
+  matter: 3a4d69a9-b9d7.5,6,7 0d10af73-f90a.4
+  wrong: 9bb0d5a7-4f82.1 c23c86c4-2d78.1 68ab8387-2f5b.4
+  why: >-
+    0d10af73-f90a.2 50940962-57f5.1,3 68ab8387-2f5b.2,3 076eb294-68cb.1,2
+    8ce7c488-4731.1,3 244a72e8-fe8e.1,4
+  method: >-
+    8ce7c488-4731.4,7,8,9 d4aef4b6-3318.1 c23c86c4-2d78.2,3 5a2e8925-2378.3
+    9bb0d5a7-4f82.2,3
+  not_taken: 0d10af73-f90a.5 50940962-57f5.1 68ab8387-2f5b.2
+  worked: d1021ec3-3912.2 2bf44c2c-930c.2
+  open: e70024c1-9fd7.3
+commits: >-
+  7266ed23c4 the decision, c5d3bd401a the batch script and the program that
+  tests it, fe8d8e5404 the moved check, 2360baf6c0 when a skeptic may refuse
+workers: >-
+  a07cf961766c0d9bb Fable's judgement, ae24bf77c30415ee8 the batch script,
+  a747ff247b09276b2 the review of batch 8, a921b3d618d422dcb the review of
+  batch 9, a80fb83729a479482 a9f6fefa03b6b94f0 a3a8810afab71c32e
+  a8af7ce100b4857c3 the four second skeptics
+docs: >-
+  coordinator/skeptic-scope-judgement.md, reviews/batch-8-review.md,
+  reviews/batch-9-review.md, coordinator/build-cache-exploration.md
+phases: 35
+kind: checking role, work done twice, a decision turned round in a synthesis
