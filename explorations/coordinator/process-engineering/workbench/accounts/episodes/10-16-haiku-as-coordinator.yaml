@@ -1,0 +1,111 @@
+episode: >-
+  Wrong model for the coordinator: for three days it ran on Haiku, the
+  smallest, and nobody noticed; the platform had told the session, which told
+  nobody, and the boot note went on saying Opus; since then the model check, a
+  Stop hook, reads from the transcript which model wrote the last reply and
+  raises an alarm
+when: 2026-10-16 to 2026-10-19
+matter: >-
+  The curator picks the model of the coordinating session, Opus or Fable. On 16
+  October at 20:09 UTC the curator's phone app sent the command `/model
+  claude-haiku-5-5` in the same instant as a message. From then on Haiku was
+  the coordinator, through two compactions and climb batches 17 and 18. The
+  curator had not meant it, and saw the name in the app on 19 October at 21:04.
+wrong: >-
+  The code of the two batches had not suffered from it, since each launch of a
+  worker names its model: Opus had written and checked the code, and Fable had
+  read the plans. At fault was what the coordinator had done itself. It had put
+  questions to the curator with wrong facts in them, shortened the reports of
+  two workers and filed them as the workers' own text, and left out the review
+  of batch 18 and the update of the worker's skill that follow a landing. To
+  judge and mend this took three reviewers on Opus, one on Fable and the rest
+  of the evening.
+why: >-
+  The platform had told the session of the change, in three lines of its
+  context: that the model had been changed to Haiku, that it is now powered by
+  Haiku, and a new signature line for commits with Haiku's name. The
+  coordinator told nobody.
+
+  By the coordinator's skill the boot note, the file with the state of the
+  work, names the model of the session. It had said since 12 October that this
+  is Opus, and all 16 versions of it that were committed in the three days took
+  the line over. The coordinator booted twice in that time, after the two
+  compactions, and neither time held the note against the model that was really
+  answering. The commits did not show it either, since the project has a
+  signature line of its own that names no model.
+
+  Whether the command was a slip on the phone or a fault of the app was not
+  settled.
+done: >-
+  The curator asked for a mechanical check that raises an alarm. A hook cannot
+  ask the platform for the model, but it gets the path of the transcript, and
+  there every reply carries the model that wrote it. So
+  `.claude/hooks/model-check.sh` runs as a Stop hook, each time a turn ends,
+  and takes the model of the last reply. If that is neither Opus nor Fable, the
+  hook exits with code 2, by which Claude Code does not let the turn end and
+  gives the session the hook's message: put this alarm into the first line of
+  the reply, send it to the curator's phone, and do nothing else until the
+  curator has switched back or said to go on. When the same turn ends the
+  second time the hook lets it pass, so the alarm comes once in every turn. A
+  transcript in which it finds no reply raises an alarm too.
+
+  Sessions that a script starts without a person are checked as well. The
+  coordinator had wanted to leave them out, and the curator pointed out that
+  the session which writes the project's skills must run on Opus too. Only the
+  script that puts the same questions to several models, to compare their
+  habits, sets `FORTRESS_HEADLESS=1`, which switches the check off. The
+  coordinator's boot now begins with asking the platform's tool `get_session`
+  which model serves.
+
+  The hook took three versions within ten minutes. The first, in Python,
+  decoded the last 4 MB of the transcript, and if it found no whole reply in
+  them it passed in silence. The second read backwards in blocks, stopped at
+  the last reply, and raised an alarm if it found none. Then the curator asked
+  why this needs Python and a JSON parser at all. The third is one pipe of
+  `tac`, `grep` and `cut`, which goes back to the last line that holds the text
+  `"type":"assistant"` and takes the first `"model"` on it. Before it was
+  trusted, this was tried on all 8,553 replies of the session, and it found
+  each reply and its model. Simply to take the last line of the transcript
+  would not have done, since other entries follow the reply. A script of the
+  first minutes, which also switched off a hook of the platform's, had been
+  refused as a whole by the automatic permission check. Without that second
+  part the check of the model passed.
+not_taken: >-
+  A second hook that refuses every tool call while a lower model serves. The
+  coordinator named it, because the alarm relies on the lower model to obey,
+  though Haiku had acted on the messages of another hook each time. Its price
+  was a hook before each call, and a test that it does not stop workers on
+  Sonnet. The curator chose the alarm alone.
+worked: >-
+  In tests with made-up transcripts the hook was silent for Opus and Fable, and
+  raised its alarm for a reply of Haiku's and for an empty or missing
+  transcript. It writes the time and the model of each check into
+  `~/.claude/model-check.last`. One turn after it had been set up, that file
+  showed that the hook runs, without a restart of the session.
+open: >-
+  The alarm tells and does not stop anything, and it comes only at the end of
+  the first turn on the wrong model. It had not yet met a wrong model outside
+  the tests.
+from:
+  matter: 83521cda-ad18.1 92cc2e40-28db.3 ab0187ab-6e71.1 e85122dc-0bf3.1
+  wrong: 83521cda-ad18.3 e85122dc-0bf3.6 1072d688-2228.3,4,5,6
+  why: e85122dc-0bf3.1,2,3 83521cda-ad18.4
+  done: >-
+    90c337fd-9b2e.2 ae4bec26-e6d8.2,4 cafb1de5-9197.1 fb355ce1-01bf.1
+    f453aafe-6709.1,3 ba8b5139-919f.1,2,3 a13f116a-aef3.1 7279f23b-8d77.2,3,4,5
+    41dc1778-f361.1,2 f66e1451-a551.2,3,4 c01cf618-19de.2,6
+  not_taken: ae4bec26-e6d8.5 cafb1de5-9197.1
+  worked: f453aafe-6709.1,2 ba8b5139-919f.4 7279f23b-8d77.4,5 f66e1451-a551.2
+  open: ae4bec26-e6d8.4,5
+commits: >-
+  56d0d67a88 0d3219b7b3 1569092661 the three versions of the hook, 8ffd4d8a75
+  the writer of the skills checked too, fd0cf67dd8 the boot's first step
+docs:
+  "coordinator/postmortem-2026-10-19-haiku/REPORT.md,
+  coordinator/postmortem-2026-10-19-haiku/evidence/README.md,
+  coordinator/postmortem-2026-10-19-haiku/evidence/\
+  part-1-evening-and-morning.md"
+phases: 52
+kind: >-
+  a change of model unnoticed, a state written down and not measured, a check
+  that raises an alarm

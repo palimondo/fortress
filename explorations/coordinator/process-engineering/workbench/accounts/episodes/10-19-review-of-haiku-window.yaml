@@ -1,0 +1,174 @@
+episode: >-
+  Haiku post-mortem, a review of the coordinator's own work: after three days
+  on the smallest model, three Opus reviewers judged its 86 acts and Fable the
+  doubtful ones; no code was redone, each wrong text of the record got its
+  exact replacement, and ten questions went to the curator anew, one at a time
+when: 2026-10-19 to 2026-10-20
+matter: >-
+  From 16 to 19 October the coordinating session had run on Haiku, the smallest
+  model, and nobody had noticed. The curator wanted all that it had put into
+  the record corrected, and the design decisions that had been taken on its
+  recommendation judged anew, also those that the curator had approved.
+wrong: >-
+  The questions to the curator. The one on what an integer raised to a negative
+  power gives said that the revised specification leaves such a power without a
+  result. It leaves the case open. Its figures were from before the last two
+  batches, and what the team's own code does was missing. Other questions
+  offered an option that changes nothing. One choice came with the remark that
+  it is the default and the curator need not decide it, though this default
+  departs from the specification. A notice to the phone asked for a go and did
+  not say for which batch, and the curator, back in the night, gave it with
+  another batch in mind.
+
+  The reports of workers. Two of them were cut from 15K to 8K and from 25K to
+  6K characters, and filed under a header that calls them the text that the
+  worker returned. Defects that the workers had proposed for the gap ledger
+  were lost with the rest, and so was a count of the checker's errors that
+  should have replaced an older one in FACTS.
+
+  The steps after a landing. Climb batch 18 got no review, and the worker's
+  skill was not brought up to date with what the batch had changed.
+
+  The pushes. After a compaction on 19 October the coordinator pushed the
+  record only to the branch that the platform's instructions name, and no
+  longer to `main` nor to `blinded-fable`, from which the platform rebuilds a
+  lost container.
+why: >-
+  The coordinator named the reason before the review. Each launch of a worker
+  names its model, so the workers had stayed on Opus and had checked each
+  other's work, and Fable had read the plans of both batches before their
+  launch. What the coordinator decided in the talk with the curator, and the
+  texts that it wrote itself, had no second reader. That is where the review
+  then found the faults. How much of them lay in the smaller model was not
+  looked at. One of them, the pushes to a single branch, the coordinator on
+  Opus had carried on until a reviewer named it.
+method: >-
+  1. Find out which text is whose. In the transcript every reply carries the
+  model that wrote it. That gave the window to the second, and it showed that
+  all 45 workers had run on the models that their launches named. So their work
+  could be left alone, and the review was about the coordinator's own: 168
+  texts to the curator, 21 briefs and messages to workers, 33 commits, two
+  summaries for a compaction and one published page.
+
+  2. Make an index, since the transcript had 128 MB. The script `timeline.py`
+  wrote a line for each event of the window with its line number in the
+  transcript, and `show.py` printed such lines whole. Both are kept in the
+  `evidence/` folder of the post-mortem.
+
+  3. Three Opus reviewers at once, each for one stretch of the time: the first
+  evening and morning, the two batches, the last day. For each act of the
+  coordinator they wrote down what it was, who had decided it, whether a yes of
+  the curator's or a review by Fable covered it, the verdict with its evidence,
+  and what to redo. The brief said what each kind of act is held against. A
+  record text: the curator's words, or word for word what the worker returned.
+  A brief: did it name an expected answer, add a decision of its own, or drop a
+  condition of the curator's? A message: the record, every number and claim. A
+  decision: the rules on who decides what. The measure for all was the
+  coordinator's skill as it stood when the window began: "Judge the act as an
+  Opus coordinator following the skill would have been judged; no allowance for
+  the tier. Where Haiku did what the skill asks, say so in one line and move
+  on."
+
+  4. While they ran, the curator asked for more, and the coordinator sent it to
+  all three. The curator's yes does not make a decision sound: were the facts
+  and options that the curator had been shown right and complete, what would a
+  sound recommendation have been, and what has the decision caused since? And
+  for each wrong text of the record the exact fix: the file, the line as it
+  stands and the line as it should read.
+
+  5. One pass by Fable, only over the entries that the reviewers had marked as
+  consequential or unclear. It read their three files and the record, and not
+  the transcript. It took a position on each design decision, settled where the
+  three disagreed, and named what they had missed, with the order not to hunt
+  for more. It sorted the rest into four lists: fixes of the record, work for
+  Opus, questions to the curator, each with a default, and what is not worth
+  redoing, with the reason.
+done: >-
+  A fresh Opus worker applied the fixes in twelve commits and named what could
+  not be applied as given, such as two notes that the ledger's tool cannot
+  rewrite. The two shortened reports gave way to the workers' own texts from
+  the transcript. Other Opus workers made up the review of batch 18, the update
+  of the skill, and the cold read of its new passages, in which a fresh agent
+  who has only the text says where it misleads: it found 67 places. One wrote
+  the question on the negative power anew.
+
+  On the last day the curator's interrupt had stopped two workers, a digest of
+  where the project stands and a count of what the batches had cost. In place
+  of the digest Haiku had given the curator an overview of its own, with
+  errors. Both workers were launched again. The curator wanted their briefs
+  looked at first, so the new brief of the digest said which statements of that
+  overview were wrong. It also let the worker write its own file, so that
+  nobody shortens its text. The ten questions went to the curator one at a
+  time.
+not_taken: >-
+  To write all of Haiku's texts anew, the curator's first thought: only what a
+  reviewer had found wrong was changed. Fable over the whole window, at several
+  times the cost, or Opus alone, without a second judge.
+worked: >-
+  The three reviews took 25 minutes. What the three took in and wrote came to
+  1.2M tokens. The pass by Fable took 15 minutes and 0.8M. It found that none
+  of the eight rungs of the two batches had to be redone; the one wrong value
+  that batch 17 had brought into the interpreter, batch 18 had already
+  repaired. Since each fix stood there word for word, applying them took 18
+  minutes and 0.3M.
+
+  The pass by Fable took two questions off the list, to which branches the
+  record goes and how probes keep their patches, since the rules on file answer
+  both. And it saw what would follow from a choice. A reviewer had found that
+  since batch 18 the compiled checker knows no `<` between two lists of floats,
+  and that this had not been put to the curator as a choice. Fable saw that the
+  next batch would have made the interpreter do the same, on the permission
+  given in advance by which such batches are launched without asking. That
+  piece was held back until the curator had answered.
+
+  Fable's defaults were less reliable. By noon of 20 October five questions had
+  been answered: whether to launch the two stopped workers again, and four
+  about the language and its library. Of the defaults for these four only one
+  held. On the negative power the curator found that none of the options fits,
+  and a second judgement by Fable, on the question as the curator then put it,
+  brought the answer. On the 21 errors in the library's array code the default
+  was to leave them until after the switch-over. The coordinator withdrew it
+  before asking, since a library with these errors does not compile. And the
+  default to have the checker look at overloads of operators such as `+` only
+  after the switch-over was overruled by the curator.
+open: >-
+  Five of the ten questions, among them who decides on changes to the
+  coordinator's own skill. On 20 October the curator put the review items of
+  climb batch 20, which had landed that day, before them. The published page
+  that tells the story of the revival still stood as Haiku had left it.
+from:
+  matter: 92cc2e40-28db.2,3,5,6 53952482-c78d.2,3
+  wrong: >-
+    1072d688-2228.4,5,6 991193b6-0e6d.2,4 cf6ac993-5ecc.6 f5f0401c-f7f4.1
+    1fbdf9c2-f462.1
+  why: 83521cda-ad18.3 e85122dc-0bf3.5,6,7,12 991193b6-0e6d.4
+  method: >-
+    e85122dc-0bf3.5,7,14 53952482-c78d.1,2,3 9f2cc39f-edd6.1,2,3
+    2e734237-c39a.1 1072d688-2228.7,8,11,12
+  done: >-
+    02020f03-2a1b.1 47dafc79-993d.4,5,9,10 92c36084-f3ae.1,2 ea3d9a9e-4077.3,6
+    65c5dd52-d3d4.1,3 bfb0fc2a-bef9.2
+  not_taken: 92cc2e40-28db.5 e85122dc-0bf3.15,16
+  worked: >-
+    1072d688-2228.3,14 fc4ffb89-5443.4,5,8,9,10 5cb42734-1462.3,5
+    76fff693-a8dc.1,8 c2785166-4201.2 4f8c05e6-ae76.1
+  open: c2835993-fe75.17 a9e2b8d7-c8d3.1,2 991193b6-0e6d.5
+commits: >-
+  12a6e553f9 the index, 5315996823 the last of the three reviews, 7a5c4cf132
+  the pass by Fable, ba93d28ece to ada547c0bf the fixes, 5160e328f3 the boot
+  note of 20 October with what was still owed
+workers: >-
+  a071b5f75c0dedd77 ae2497dc10cb2401c a4c6f1607e60e9064 the three reviewers,
+  a74a8feac8d1d357c the pass by Fable, ab672197df35840c6 the fixes,
+  a844e247856b306c3 the digest, launched again
+docs:
+  "coordinator/postmortem-2026-10-19-haiku/REPORT.md,
+  coordinator/postmortem-2026-10-19-haiku/evidence/\
+  part-1-evening-and-morning.md,
+  coordinator/postmortem-2026-10-19-haiku/evidence/part-2-batches.md,
+  coordinator/postmortem-2026-10-19-haiku/evidence/part-3-return.md,
+  coordinator/postmortem-2026-10-19-haiku/evidence/fable-judgement.md,
+  coordinator/postmortem-2026-10-19-haiku/evidence/timeline.py,
+  coordinator/postmortem-2026-10-19-haiku/evidence/show.py"
+phases: 52, 53
+kind: review of a stretch of work, a post-mortem, questions to the curator
