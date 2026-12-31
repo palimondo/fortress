@@ -12,7 +12,7 @@ States: design, design stands, building, with the reader, ready.
 
 | branch | state | brings | leaves open |
 |---|---|---|---|
-| `probe/takes` | design, since 10:06 UTC on 31 December |  |  |
+| `probe/takes` | design stands, building, since 11:00 UTC on 31 December | one value that says what a declaration takes: how many values, of which types, under which condition; four rungs, the first of them with no change of a verdict | R-1544, a decision not taken: the team's own tests declare a pair that the rule refuses; 11 of the 32 rows stay, with reasons; a last commit for four rows needs `dispatch` too |
 | `probe/dispatch` | design stands, building, since 10:36 UTC on 31 December | one answer, made at compile time, to when a declaration may run and at which static arguments | four decisions not taken, one on P-48: what `T` becomes in the library's `APPCOV`; its conditions and numbers of values wait for the code of `takes` |
 | `probe/members` | design stands, building the methods, since 10:52 UTC on 31 December | one table of the methods that a type has, read by the checks, the calls and the code generator; then object expressions, a rung of its own | R-773: which members a conditional `extends` scopes, a decision not taken |
 | `probe/test-tracks` | building, since 10:06 UTC on 31 December |  |  |
