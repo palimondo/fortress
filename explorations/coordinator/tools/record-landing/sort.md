@@ -8,7 +8,7 @@ A batch has landed: its merged work went to `main` at its landing commit. Its po
 
 ## The problem
 
-After a landing the record owes work. The landing made some of its sentences false. The rungs wrote their entries as drafts, as the worker skill tells them: "Spend no effort on the entry's wording: it is rewritten to the record's form after your work." PLAN holds lines that the batch built or answered. Items for the curator wait in PLAN, or in no file. Two writers do this work after you, and each writes only its own homes. A home is the file and the place where a change goes. In an earlier run with no sort, one tool wrote 21 findings into the text of entries, and only 8 of them belonged there. So the sort comes first, before anything is written.
+After a landing the record owes work. The landing made some of its sentences false. The rungs handed their facts over as drafts. By the worker skill, somebody else judges whether the record needs them, and words the entries. PLAN holds lines that the batch built or answered. Items for the curator wait in PLAN, or in no file. Two writers do this work after you, and each writes only its own homes. A home is the file and the place where a change goes. In an earlier run with no sort, one tool wrote 21 findings into the text of entries, and only 8 of them belonged there. So the sort comes first, before anything is written.
 
 ## The question
 
