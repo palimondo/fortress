@@ -138,3 +138,5 @@
 {"id": "b340f854-afe4", "file": "explorations/coordinator/process-engineering/workbench/accounts/episodes/09-26-refused-pushes.yaml", "version": "8b65da12ee64", "how": "read", "part": "part"}
 {"id": "b340f854-afe4", "file": "explorations/coordinator/process-engineering/workbench/accounts/episodes/09-27-remarks-into-the-record.yaml", "version": "4d6a9148855f", "how": "read", "part": "part"}
 {"id": "b340f854-afe4", "file": "explorations/coordinator/process-engineering/workbench/accounts/episodes/09-27-rules-lost-in-rewrites.yaml", "version": "cee70bec77b5", "how": "read", "part": "part"}
+{"id": "a71a4f81-8d02", "file": "explorations/coordinator/HELD.md", "version": "0cb3a04cd39e", "how": "searched", "part": "89-89 91-91, filtered", "words": "probe session"}
+{"id": "a71a4f81-8d02", "file": "explorations/coordinator/PLAN.md", "version": "a6dc923a69a6", "how": "searched", "part": "17-17, filtered", "words": "probe session"}
