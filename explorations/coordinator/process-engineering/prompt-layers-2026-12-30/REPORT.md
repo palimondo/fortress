@@ -65,7 +65,7 @@ And he should be able to steer. He reads what changes in the skill. When one of 
 
 **Held against today's texts:**
 - **They repeat.** That a worker runs no whole test suite stands in five places. On 22 December I put this rule back into the skill. The script of the running batch still asked for whole suites, and four skeptics had started by it.
-- **One asks for less, and does it half right.** Some rungs only apply a finished patch. Their role tells them to leave the open gaps of its files alone, since the rung's section says what became of these. But the script doesn't check that the section says it.
+- **One asks for less, and does it half right.** Some rungs only apply a finished patch. Their role tells them to leave the open gaps of its files alone, since the rung's section says what became of these. But the role doesn't name the skill's rule, and the script doesn't check that the section says it. So as it stands, it contradicts the skill.
 - **One role has four texts:** the planner has a file, a part of the manual, a part of my own skill, and the brief that I type.
 
 Another study sorts the 70 standing paragraphs of the worker and the skeptic: 30 can go, mostly since the skill says the same, 17 belong into the skill, and 23 are really the batch's. It names five contradictions between prompt and skill (`evidence/standing-paragraphs.md`).

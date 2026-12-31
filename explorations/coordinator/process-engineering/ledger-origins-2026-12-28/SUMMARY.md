@@ -109,8 +109,8 @@ Eleven rungs were followed, the source of half of those that were judged.
 Of the 617 open rows:
 
 - **The interpreter has 161:** 64 bugs of ours, 89 of the team's, 8 things that were never built.
-- **The compiled path has 250:** 94 bugs of ours, 121 of the team's, 35 things never built. More than half of them, 142, lie in its type checker, with 69 of our bugs.
-- **The steps that both share have 68:** the parser, the binding of names, and the rewriting of a program into simpler forms. 11 are bugs of ours, 47 the team's.
+- **The compiled path has 251:** 95 bugs of ours, 121 of the team's, 35 things never built. More than half of them, 143, lie in its type checker, with 70 of our bugs.
+- **The steps that both share have 67:** the parser, the binding of names, and the rewriting of a program into simpler forms. 10 are bugs of ours, 47 the team's.
 - **The library has 61:** 8 bugs of ours, 34 of the team's, 17 things never built.
 - **The rest:** 34 in the compiler's old library, which will be deleted, 36 in tests and tools, 7 mistakes in the text of the specification.
 
@@ -118,9 +118,9 @@ Of the 617 open rows:
 
 **Where do the two paths answer differently?** The question fits 540 of the rows.
 
-- **In at least 230 they do.** In 141 of these the fault is on the compiled path, 62 times ours. In 80 it is in the interpreter, 41 times ours. In 9 it is in what both share.
-- **In 148 both are wrong alike.** 84 of these are bugs of the team's, 28 are ours, and 34 are things never built.
-- **In 162 the count found word of one path only.** A second reader found the other path's answer in about 40 of them, and mostly it differs. For some 120 neither the row nor the judge says it.
+- **In 263 they do.** In 152 of these the fault is on the compiled path, 63 times ours. In 93 it is in the interpreter, 48 times ours. In 18 it is in what both share.
+- **In 155 both are wrong alike.** 88 of these are bugs of the team's, 29 are ours, and 36 are things never built.
+- **In 122 neither the row nor the judge says what the other path does.**
 
 In six rows two of the team's own sources contradict each other, and nobody has settled yet which one holds.
 
@@ -130,7 +130,7 @@ In six rows two of the team's own sources contradict each other, and nobody has 
 - **By the harm, the code generator belongs beside it.** In 22 rows a compiled program runs the wrong function and says nothing. 15 of them lie in the code generator and the run time, 7 in the checker.
 - **Some of the interpreter's rows may answer themselves, but not in this clean-up.** You decided that the interpreter will run the checker too. 64 of its rows are about what it checks before a run. By the second reader's sorting, some 30 of them are then answered, since the checker refuses what the interpreter lets through. In some 20 the interpreter refuses a valid program, so its own check has to go as well. The others stay. By today's plan that step comes only when the compiler's old library is gone, and so after the unboxing, which stores numbers without a box.
 
-([by-part](evidence/by-part.md); what the second reader found is not in it yet.)
+([by-part](evidence/by-part.md))
 
 ## What the debt costs from now on
 

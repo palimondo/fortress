@@ -10,7 +10,9 @@ part          one for each row: where its fault lies. By the area in the row's c
 whose         the judge's verdict: a bug of ours, a bug of the team's, missing, or a wrong test, tool or text
 both paths    ALIKE: the row says that the other path has the same gap, or fails at the same program too. APART: it says that the other path is right,
               or does something else. NOT SAID: it names one path alone. By patterns on the claim and the notes; then I read the claims of all 437 rows
-              of the four parts that one path alone has, and SAME, OTHER and OPEN hold what the patterns got wrong. The front end and the one library
+              of the four parts that one path alone has, and SAME, OTHER and OPEN hold what the patterns got wrong. A second reader
+              then found 40 rows whose text or judge's answer names the other path though they had come out as not said; they stand there too, with
+              R-725, and R-1395 by a run of the compiled checker on its program (31 December). The front end and the one library
               serve both paths, so a row there that names no path is alike, one that names both is apart, and one that names one path is not said.
 Open rows are all judged. Of the closed ones from R-310 on, 200 of 903 are, so what rests on them has Wilson's range at 95 %.
 """
@@ -49,9 +51,11 @@ def named(n):
         c = ({'interpreter'} if 'interpreter/' in m.group(1) else base.get(m.group(2), ())) if m.group(2) else stem.get(m.group(3), ())
         if len(c) == 1 and not {'tests and tools', 'specification'} & set(c): out += c
     return out
+BY_HAND = {1375: 'checker'}  # the judge names the fold of numerals, but the half that is open is the checker's tuple assignment (impls/Operators.scala)
 ONE_PATH = ('interpreter', 'checker', 'code generator', 'run time'); moved, clash = [], []
 def part(n):
     m = re.search(r'\((.+?)\)', cur[n][3] if n in cur else ''); a = CELL.get(m.group(1), 'tests and tools') if m else None; e = named(n)
+    if n in BY_HAND: return BY_HAND[n]
     if a is None: return e[0] if e else 'tests and tools'
     if a in ONE_PATH and e and e[0] == 'front end' and a not in e: moved.append(n); return 'front end'
     if e and a not in e and a not in ('specification', 'tests and tools', 'front end'): clash.append((n, a, e[0]))
@@ -69,9 +73,9 @@ print('\nmoved to the front end by the judge\'s evidence', len([n for n in set(m
 print('the judge names files of other parts only', len({c for c in clash if c[0] in O}), dict(collections.Counter((a, b) for n, a, b in set(clash) if n in O).most_common()))
 
 # Do the two paths answer alike?
-SAME = {24, 112, 404, 406, 414, 466, 539, 774, 779, 868, 892, 896, 904, 922, 931, 1077, 1228, 1237, 1246, 1290, 1291, 1356, 1367, 1393, 1418, 1465, 1486, 1510, 1558, 1568, 1571, 1572, 1649, 1705, 1743, 1756, 1763, 1806, 1809, 1814, 1815, 1822}
-OTHER = {343, 441, 524, 728, 1008, 1027, 1318, 1389, 1443, 1498, 1507, 1569, 1624, 1670, 1693, 1737, 1751}
-OPEN = {164, 487, 833, 851, 853, 854, 1087}
+SAME = {24, 112, 122, 304, 320, 404, 406, 414, 466, 539, 725, 774, 779, 807, 868, 880, 892, 896, 904, 912, 913, 922, 931, 1077, 1228, 1237, 1246, 1290, 1291, 1356, 1367, 1393, 1418, 1465, 1486, 1510, 1558, 1568, 1571, 1572, 1649, 1705, 1743, 1756, 1763, 1806, 1809, 1814, 1815, 1822}
+OTHER = {29, 237, 307, 339, 343, 369, 441, 524, 587, 705, 728, 841, 851, 853, 854, 984, 1000, 1008, 1027, 1159, 1233, 1245, 1273, 1283, 1287, 1318, 1389, 1395, 1437, 1438, 1443, 1449, 1462, 1480, 1498, 1505, 1507, 1569, 1579, 1622, 1624, 1666, 1670, 1693, 1698, 1736, 1737, 1751, 1757, 1840}
+OPEN = {101, 164, 487, 833, 1087}
 BOTH = re.compile(r"\b(both|either) paths?\b|\bneither path\b|walk (too|also|alike|as well|does the same|answers the same|dies too)|(under|on|and) walk,? too\b|also (under|on) walk|(compiled|compiled path) (too|as well|alike)\b|(also|too) on the compiled path|alike on both|walk and the compiled path (refuse|accept)", re.I)
 VERB = r"(prints?|answers?|gives?|runs?|accepts?|refuses?|stops?|loads?|keeps?|takes?|reads?|finds?|picks?|chooses?|calls?|raises?|throws?|passes|returns?|dies|fails|converts?|binds?|checks?|does|has|is|writes?|tests?|dispatches|types?|compiles?|lets?|treats?|folds?|ran|gave|printed|orders)"
 SEEN = {True: re.compile(r"\b(compiled path|compiled checker|compiled code|compiler|checker|code generator|compiled program|compiled)('s [a-z ]{3,30})?,? ((also|still|then|itself|rightly|correctly|alone) )?" + VERB + r"\b|\bcompiled[,:]|on the compiled path|compiled runs? ", re.I),

@@ -78,7 +78,7 @@ A **standing paragraph** is one that each rung gets, whatever it changes. What t
 ## A finished patch (`rung-patch.md`)
 
 47. **Do not design it again, do not search it for faults.** 23 December, his word. **Stays.**
-48. **The open rows of the patch's files are not yours.** 28 December, our wording. **Goes** (contradiction B).
+48. **The open rows of the patch's files are not yours.** 28 December, our wording. **Goes** as it is worded (contradiction B). It could come back in the full form in which a role may ask for less than the skill: the rule named, the reason given, and a check that the section says what became of each row.
 49. **The test's patch first, alone; if other patches lie there already, see it fail on the base build.** Climb batch 44b. **Stays,** one line. The way to do it is in `worktrees.md`.
 50. **What to do when a hunk does not fit.** **Stays.**
 51. **Search the gated programs that hold the construct.** Climb batch 44b: the gate's two red lines were two of 32 programs that nobody had run, three and a half hours. `tests-running.md` names this search. **Goes.**
@@ -108,7 +108,7 @@ A **standing paragraph** is one that each rung gets, whatever it changes. What t
 ## Where prompt and skill contradict each other
 
 - **A. Who decides (3).** The role: where the sources leave one answer, take it. The skill: the curator settles every conflict. A worker outside a batch asks what one inside it may settle. Which one is his can be read from his messages of 26 September to 20 December.
-- **B. Open rows of a patch's files (48).** The role: not yours. The skill, by his order: whoever edits the file mends them or says why not. All nine rungs of climb batch 46 were patches.
+- **B. Open rows of a patch's files (48).** The role: not yours. The skill, by his order: whoever edits the file mends them or says why not. All nine rungs of climb batch 46 were patches. A role may ask for less, if it names the rule and the reason and says who does the work instead (`../REPORT.md`, "The layers"). This one says only the last, "your section says what became of them", and nothing checks that the section does. So as it stands it takes the duty away, and nobody has it.
 - **C. The checker's time (65).** The skill: a reviewer runs the count again on both trees, since "the curator wants its numbers seen by somebody other than its author". The role: do not. His word behind the skill's sentence is of 14 October; the role's sentence is ours, of 25 December.
 - **D. `fortress typecheck` on a walk test (44).** The role gives the command as it is. By `interpreter.md` it then checks against the compiler's old library, which says nothing about a walk program. It needs `FORTRESS_LIBRARY=one`.
 - **E. Facts (28).** The skill has a finding handed over under "For FACTS" in the report, the role in a file `record.md`. The content is the same. The role should say only the place.
