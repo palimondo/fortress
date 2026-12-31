@@ -1169,6 +1169,8 @@ members.get(0) + "\n" +
         private final List<Type> taken;
         /* The place of the principal member's varargs array among the count parameters; -1 where it has none. */
         final int array;
+        /* Whether the first value, where a call gives no other, can be a tuple or (): it hands over its elements, and () none. */
+        private final boolean oneIsMore;
         /* Whether the method ends with the call of that member, which takes what the method took. */
         final boolean callsPrincipal;
         /* Locals: the values as one array, where their number is only known at a run, a counter, and the first free one. */
@@ -1189,6 +1191,7 @@ members.get(0) + "\n" +
             } else
                 taken = domain;
             array = principalMember != null && varargsOf(principalMember.tagF) != null ? count - 1 : -1;
+            oneIsMore = array == 0 && Signature.canHoldTuple(varargsOf(principalMember.tagF)) || array == 1 && Signature.canHoldTuple(taken.get(0));
             callsPrincipal = array >= 0 && lessSpecificThanSoFar.contains(principalMember);
             list = parameters + 1;
             counter = list + 1;
@@ -1222,12 +1225,12 @@ members.get(0) + "\n" +
                 boolean overrides = !lessSpecificThanSoFar.contains(principalMember) && (array >= 0 || count != 1);
                 if (overrides && only != null && !(only instanceof TupleType) && Signature.canHoldTuple(only))
                     arms.add(arm(run, f, signature, dispatched, Arm.Listed.together()));
-                else if (n >= array)
+                else if (n >= array || oneIsMore)
                     arms.add(arm(run, f, signature, dispatched, new Arm.Listed(n, false)));
                 return arms;
             }
             /* Of the further values each finds the static arguments that the first one has found. */
-            int n = Math.max(array, least);
+            int n = Math.max(oneIsMore ? 0 : array, least);
             boolean generic = staticParametersOf(run.tagF) != null;
             for (int more = 0; more < (generic ? 2 : 1); more++)
                 arms.add(arm(run, f, signature, dispatched, new Arm.Listed(n + more, false)));
@@ -1303,10 +1306,28 @@ members.get(0) + "\n" +
                 mv.visitVarInsn(Opcodes.ASTORE, list);
             } else if (array < 0) {
                 mv.visitVarInsn(Opcodes.ALOAD, first);
-                mv.visitMethodInsn(Opcodes.INVOKESTATIC, Naming.RT_HELPERS, "values", "(" + Naming.internalToDesc(NamingCzar.internalObject) + ")" + LIST_DESC);
-                mv.visitVarInsn(Opcodes.ASTORE, list);
-            } else
+                emitValuesOfOne();
+            } else {
                 CodeGen.emitValuesOfArray(mv, varargsOf(principalMember.tagF), first, array, list, counter, principalMember.tagA);
+                if (oneIsMore) {
+                    Label several = new Label();
+                    mv.visitVarInsn(Opcodes.ALOAD, list);
+                    mv.visitInsn(Opcodes.ARRAYLENGTH);
+                    mv.visitInsn(Opcodes.ICONST_1);
+                    mv.visitJumpInsn(Opcodes.IF_ICMPNE, several);
+                    mv.visitVarInsn(Opcodes.ALOAD, list);
+                    mv.visitInsn(Opcodes.ICONST_0);
+                    mv.visitInsn(Opcodes.AALOAD);
+                    emitValuesOfOne();
+                    mv.visitLabel(several);
+                }
+            }
+        }
+
+        /* Puts the values that the one on the stack hands over into the list. */
+        private void emitValuesOfOne() {
+            mv.visitMethodInsn(Opcodes.INVOKESTATIC, Naming.RT_HELPERS, "values", "(" + Naming.internalToDesc(NamingCzar.internalObject) + ")" + LIST_DESC);
+            mv.visitVarInsn(Opcodes.ASTORE, list);
         }
 
         /* The local of the value that the arm's test j is of. */
