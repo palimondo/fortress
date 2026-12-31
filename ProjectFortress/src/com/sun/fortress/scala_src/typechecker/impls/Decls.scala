@@ -75,6 +75,10 @@ trait Decls { self: STypeChecker with Common =>
   // ---------------------------------------------------------------------------
   // CHECK IMPLEMENTATION ------------------------------------------------------
 
+  /* TRIAL, R-773 (a): whether d is a member that its type has only under the conditions of a conditional extends entry. */
+  private def underCondition(has: Members, d: FnDecl): Boolean =
+    has.ownUnderCondition.exists(f => f.getSpan == NU.getSpan(d))
+
   def checkDecls(node: Node): Node = node match {
 
     case SComponent(info, name, imports, decls, comprises, isNative, exports) =>
@@ -111,15 +115,21 @@ trait Decls { self: STypeChecker with Common =>
           val dottedMethods = toSet(ti.asInstanceOf[TraitIndex].dottedMethods.secondSet)
           val methods = inheritedMethods ++ dottedMethods
           method_checker = method_checker.extendWithListOfFunctions(methods)
+          val has = Members.of(name.asInstanceOf[Id], traits).get
+          var anyCase = decls.foldRight(this.extend(sparams, params, where): STypeChecker)((d: Decl, c: STypeChecker) => d match {
+                                        case SVarDecl(_,lhs,_) => c.extend(lhs)
+                                        case _ => c }).
+            extendWithListOfFunctions(has.inheritedInAnyCase ++ dottedMethods.filterNot(m => has.ownUnderCondition.exists(_ eq m)))
           // Extend method checker with self
           selfType match {
             case Some(ty) =>
               method_checker = method_checker.addSelf(ty)
+              anyCase = anyCase.addSelf(ty)
               // Check declarations
               val newDecls = decls.map( (d:Decl) => d match {
                                         case SFnDecl(_,_,_,_,_) =>
                                           // methods see extra variables in scope
-                                          method_checker.checkDecl(d)
+                                          (if (underCondition(has, d.asInstanceOf[FnDecl])) method_checker else anyCase).checkDecl(d)
                                         case SVarDecl(_,lhs,_) =>
                                           // fields see other fields
                                           val newD = field_checker.checkDecl(d)
@@ -158,6 +168,11 @@ trait Decls { self: STypeChecker with Common =>
           val inheritedMethods = Members.of(name.asInstanceOf[Id], traits).get.inherited
           val methods = inheritedMethods ++ dottedMethods
           method_checker = method_checker.extendWithListOfFunctions(methods)
+          val has = Members.of(name.asInstanceOf[Id], traits).get
+          var anyCase = Thunker.typedFields(field_checker, decls).foldRight(
+            this.extend(sparams, params, where).
+              extendWithListOfFunctions(has.inheritedInAnyCase ++ dottedMethods.filterNot(m => has.ownUnderCondition.exists(_ eq m))).
+              extend(List[StaticParam](), params, None): STypeChecker)((lhs: List[LValue], c: STypeChecker) => c.extend(lhs))
           // Extend method checker with fields, over the methods: a naked
           // reference to a field reads the field, not a getter of its name;
           // a field without a type has its initializer's
@@ -168,11 +183,12 @@ trait Decls { self: STypeChecker with Common =>
           selfType match {
             case Some(ty) =>
               method_checker = method_checker.addSelf(ty)
+              anyCase = anyCase.addSelf(ty)
               // Check declarations, storing them in the same order
               val newDecls = decls.map( (d:Decl) => d match {
                                         case SFnDecl(_,_,_,_,_) =>
                                           // Methods get some extra vars in their declarations
-                                          method_checker.checkDecl(d)
+                                          (if (underCondition(has, d.asInstanceOf[FnDecl])) method_checker else anyCase).checkDecl(d)
                                         case SVarDecl(_,lhs,_) =>
                                           // Fields get to see earlier fields, each with
                                           // the type that its check gives it

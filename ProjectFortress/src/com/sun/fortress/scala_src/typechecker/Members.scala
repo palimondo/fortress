@@ -144,11 +144,26 @@ class Members private (val tt: TraitType, private val index: TraitIndex, analyze
       else {
         var replaced = List[(Declaration, Declaration, Boolean)]()
         val memo = new HashMap[String, List[Declaration]]()
+        // TRIAL, R-773 (a): what each type of above inherits where every condition holds. A declaration
+        // of its own that replaces some of it, but nothing of what it inherits here, is not here.
+        val ever = new HashMap[String, List[Declaration]]()
+        def everProvidedBy(k: String, path: Set[String]): List[Declaration] =
+          if (path(k)) Nil
+          else ever.getOrElse(k, {
+            val own = byOwner.getOrElse(k, Nil)
+            val found = own ++ everInherited(k, path).filter(p => !own.exists(replaces(_, p).isDefined))
+            ever(k) = found
+            found })
+        def everInherited(k: String, path: Set[String]) =
+          entries(k).flatMap(e => everProvidedBy(e._1, path + k)).distinctBy(_._1)
         def providedBy(k: String, path: Set[String]): List[Declaration] =
           if (path(k)) Nil
           else memo.getOrElse(k, {
-            val own = byOwner.getOrElse(k, Nil)
-            val inherited = lines(k).flatMap(providedBy(_, path + k)).distinctBy(_._1).filter { p =>
+            val inheritedHere = lines(k).flatMap(providedBy(_, path + k)).distinctBy(_._1)
+            val own = byOwner.getOrElse(k, Nil).filter { o =>
+              val redeclared = everInherited(k, path).filter(replaces(o, _).isDefined)
+              redeclared.isEmpty || redeclared.exists(p => inheritedHere.exists(_._1 eq p._1)) }
+            val inherited = inheritedHere.filter { p =>
               val by = own.flatMap(o => replaces(o, p).map(equal => (o, p, equal)))
               replaced = replaced ++ by
               by.isEmpty }
@@ -203,9 +218,16 @@ class Members private (val tt: TraitType, private val index: TraitIndex, analyze
             else condition.collect { case (text, (x, b)) if use.holds(List((args.replaceIn(x), args.replaceIn(b).asInstanceOf[BaseType]))) => text }.toSet)
 
   /** The dotted methods, getters and setters that tt inherits, which its members' bodies can name. */
-  def inherited: List[Method] =
-    names.toList.flatMap(inside.named(_).provided).collect { case d@(m: Method, _, owner) if !isOwn(d) =>
+  def inherited: List[Method] = inherited(inside)
+  /** TRIAL, R-773 (a): those that a body can name which is checked without the conditions. */
+  def inheritedInAnyCase: List[Method] = inherited(readings.head)
+  private def inherited(in: Reading): List[Method] =
+    names.toList.flatMap(in.named(_).provided).collect { case d@(m: Method, _, owner) if !isOwn(d) =>
       STypesUtil.instantiateMethodApart(m, owner.getArgs) }
+  /** TRIAL, R-773 (a): the declarations of its own that tt has only under a condition. */
+  lazy val ownUnderCondition: List[Functional] =
+    if (condition.isEmpty) Nil
+    else for (n <- names.toList ; d <- inside.named(n).provided ; if isOwn(d) && !readings.head.named(n).provided.exists(_._1 eq d._1)) yield d._1
 
   private val parameterTypes = new HashMap[Functional, Option[Type]]()
   /**
@@ -347,7 +369,7 @@ object Members {
       case Some(declarer: TraitIndex) =>
         val below = types(t, analyzer).flatMap(tt => of(tt.getName, analyzer.traits).map(m => (m, m.at(argsOf(tt, m), analyzer)))).
                       filter { case (_, r) => r.reaches(declarer) }
-        below.isEmpty || below.exists { case (m, r) => (m.index eq declarer) || r.provides(f, declarer) }
+        below.isEmpty || below.exists { case (m, r) => ((m.index eq declarer) && m.condition.isEmpty) || r.provides(f, declarer) }
       case _ => true
     }
 
