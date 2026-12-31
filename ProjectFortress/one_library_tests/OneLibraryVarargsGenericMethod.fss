@@ -1,0 +1,30 @@
+(* A dotted method with static parameters of its own takes its arguments at a varargs parameter, compiled against the one library, also behind other parameters, in a generic trait and called from a generic function (functions.tex, section "Function Applications"; expressions/method-invocation.tex, section "Dotted Method Invocations"). *)
+component OneLibraryVarargsGenericMethod
+export Executable
+
+object Counter
+  count[\T\](xs: ZZ32...): ZZ32 = |xs|
+  countAny[\T\](xs: T...): ZZ32 = |xs|
+end
+
+trait Counts[\E\]
+  behind[\T\](e: E, xs: T...): ZZ32 = |xs|
+  behindTwo[\T, U\](t: T, u: U, xs: E...): ZZ32 = |xs|
+end
+object CountsAt[\E\]() extends Counts[\E\] end
+
+inGeneric[\S\](c: Counts[\S\], x: S): ZZ32 = c.behind(x, x, x)
+
+run(): () = do
+  assert(Counter.count[\String\](4), 1, "one argument at a generic method's varargs parameter")
+  assert(Counter.count[\String\](4, 5), 2, "two arguments at a generic method's varargs parameter")
+  assert(Counter.count[\String\](), 0, "no argument at a generic method's varargs parameter")
+  assert(Counter.countAny("s", "t", "u"), 3, "at a varargs parameter of the static parameter's type")
+  c = CountsAt[\String\]()
+  assert(c.behind("s", 4, 5), 2, "behind a plain parameter, in a generic trait")
+  assert(c.behindTwo[\ZZ32, String\](4, "s", "t"), 1, "behind two plain parameters")
+  assert(inGeneric(c, "s"), 2, "called from a generic function")
+  println("PASS")
+end
+
+end
