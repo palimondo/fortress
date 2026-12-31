@@ -17,6 +17,7 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.IdentityHashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
@@ -30,6 +31,7 @@ import com.sun.fortress.compiler.OverloadSet.SizeLiteralStructure;
 import com.sun.fortress.compiler.OverloadSet.TypeStructure;
 import com.sun.fortress.compiler.index.Functional;
 import com.sun.fortress.compiler.index.Method;
+import com.sun.fortress.compiler.index.ObjectTraitIndex;
 import com.sun.fortress.compiler.typechecker.StaticTypeReplacer;
 import com.sun.fortress.exceptions.CompilerError;
 import com.sun.fortress.nodes.APIName;
@@ -277,7 +279,7 @@ public final class Arm {
 
     /**
      * Where the type t names static parameters of the declaration in the parameter type of an
-     * arrow, and other places fix them: the type at the place lies above t at their arguments.
+     * arrow: the type at the place lies above t at their arguments.
      */
     public static final class Cap {
         public final int place;
@@ -290,6 +292,14 @@ public final class Arm {
     }
 
     public final List<Cap> caps = new ArrayList<Cap>();
+
+    /**
+     * The ways of the arm after this one for the same values, null where this is the last.  The
+     * type of an arrow's parameter lies above the one that the declaration asks there.  So where
+     * the latter names static parameters, a value fixes them if its own type is an instance of
+     * that type or of one that it extends, and otherwise not, and an arm is made for each.
+     */
+    public final List<Integer> nextWays;
 
     /** Names the type of self in the closure of a generic method, at its declaring type's static parameters. */
     public interface SelfTypes {
@@ -314,9 +324,10 @@ public final class Arm {
      * at its place, or null, which leaves it to its bounds, and written says that the call
      * writes it.  listed is null, or says for how many values this arm is.  free is the first
      * local that the arm can use; one that is listed takes its values to the first ones there.
+     * ways are none for the first arm, and then each one's nextWays.
      */
     public Arm(Call call, Functional f, Signature signature, List<StaticParam> statics, List<Type> taken, List<StaticArg> at,
-               int self, SelfTypes selfTypes, F<StaticParam, StaticArg> called, boolean written, Listed listed, int free) {
+               int self, SelfTypes selfTypes, F<StaticParam, StaticArg> called, boolean written, Listed listed, int free, List<Integer> ways) {
         this.in = call.in;
         this.scope = call.scope;
         this.selfTypes = selfTypes;
@@ -340,7 +351,8 @@ public final class Arm {
             for (StaticParam sp : signature.staticParameters())
                 if (signature.isWhereVariable(sp)) variables.add(sp);
         if (!variables.isEmpty()) statics = statics == null ? variables : Useful.concat(statics, variables);
-        told = statics == null || at != null ? null : new Told(call, f, statics, asked, taken, called, written);
+        told = statics == null || at != null ? null : new Told(call, f, statics, asked, taken, called, written, ways);
+        nextWays = told == null ? null : told.nextWays();
         List<StaticArg> args = told == null ? at : told.all();
         instance = args == null || declared == 0 ? null : args.subList(0, declared);
         if (args != null && statics != null) {
@@ -366,6 +378,8 @@ public final class Arm {
         boolean broken = told != null && told.breaksABound;
         if (at == null) // else the checker has found that the condition holds
             for (Condition c : signature.conditions()) broken |= isBroken(c);
+        for (Cap cap : caps)
+            broken |= untold != null && names(cap.type, Collections.singleton(untold.getName().getText()));
         never = broken;
         missing = untold;
         if (missing != null)
@@ -619,12 +633,18 @@ public final class Arm {
            the call's fixes, and the upper bounds that the call's places on it. */
         private final Map<String, StaticArg> byValues = new HashMap<String, StaticArg>(), byResult = new HashMap<String, StaticArg>();
         private final Map<String, List<Type>> aboveByResult = new HashMap<String, List<Type>>();
-        /* The static parameters that a value's type fixes or places below a type. */
+        /* The static parameters that a value's type fixes, and those that it fixes or places below a type. */
+        private final Set<String> fixed = new HashSet<String>();
         private final Set<String> inValues = new HashSet<String>();
-        private final Set<Type> capped = new HashSet<Type>();
+        /* For the parameter type of an arrow that names some, by its node: the type of which the
+           value's is an instance there, that one or one that it extends; null where the value's
+           type tells no argument. */
+        private final Map<Type, Type> patterns = new IdentityHashMap<Type, Type>();
+        /* At each choice of a pattern: the one taken, and the number of them. */
+        private final List<Integer> ways = new ArrayList<Integer>(), waysThere = new ArrayList<Integer>();
         private final Map<String, StaticArg> arguments = new HashMap<String, StaticArg>();
 
-        Told(Call call, Functional f, List<StaticParam> statics, List<Type> asked, List<Type> taken, F<StaticParam, StaticArg> called, boolean written) {
+        Told(Call call, Functional f, List<StaticParam> statics, List<Type> asked, List<Type> taken, F<StaticParam, StaticArg> called, boolean written, List<Integer> ways) {
             this.call = call;
             this.statics = statics;
             this.called = called;
@@ -641,15 +661,49 @@ public final class Arm {
                 inValues.add(Naming.UP_INDEX);
                 for (StaticParam sp : ((Method) f).traitStaticParameters())
                     if (!(sp.getKind() instanceof KindOp)) inValues.add(sp.getName().getText());
+                fixed.addAll(inValues);
             }
+            fixed.addAll(byValues.keySet());
+            for (StaticParam sp : statics) if (written(sp) != null) fixed.add(sp.getName().getText());
             for (Type t : below) {
-                Set<String> named = new HashSet<String>();
-                for (String name : names)
-                    if (names(t, Collections.singleton(name))) named.add(name);
-                if (inValues.containsAll(named)) capped.add(t); else inValues.addAll(named);
+                List<Type> patternsOf = new ArrayList<Type>();
+                if (!fixed.containsAll(named(t, names))) {
+                    patternsOf.add(t);
+                    for (TraitType s : call.scope.ancestorsInOrder((TraitType) t))
+                        if (!named(s, names).isEmpty() && !namesOperator(s)) patternsOf.add(s);
+                }
+                patternsOf.add(null);
+                int way = this.ways.size() < ways.size() ? ways.get(this.ways.size()) : 0;
+                this.ways.add(way);
+                waysThere.add(patternsOf.size());
+                Type pattern = patternsOf.get(way);
+                patterns.put(t, pattern);
+                if (pattern != null) {
+                    fixed.addAll(named(pattern, names));
+                    inValues.addAll(named(pattern, names));
+                }
             }
             match(declared(call.types.getRangeType(f)), declared(call.result), byResult, aboveByResult);
             for (StaticParam sp : statics) argument(sp);
+        }
+
+        private static Set<String> named(Type t, Set<String> names) {
+            Set<String> named = new HashSet<String>();
+            for (String name : names)
+                if (names(t, Collections.singleton(name))) named.add(name);
+            return named;
+        }
+
+        private static boolean namesOperator(TraitType t) {
+            for (StaticArg a : t.getArgs()) if (a instanceof OpArg) return true;
+            return false;
+        }
+
+        List<Integer> nextWays() {
+            for (int i = ways.size() - 1; i >= 0; i--)
+                if (ways.get(i) + 1 < waysThere.get(i))
+                    return Useful.concat(ways.subList(0, i), Useful.list(ways.get(i) + 1));
+            return null;
         }
 
         private static Type declared(Type t) {
@@ -662,22 +716,28 @@ public final class Arm {
             if (t instanceof VarType) {
                 String name = ((VarType) t).getName().getText();
                 if (names.contains(name) && variance != TypeStructure.COVARIANT) inValues.add(name);
+                if (names.contains(name) && variance == TypeStructure.INVARIANT) fixed.add(name);
+            } else if (variance == TypeStructure.CONTRAVARIANT && t instanceof TraitType) {
+                if (names(t, names)) below.add(t);
             } else if (t instanceof TupleType) {
                 for (Type e : ((TupleType) t).getElements()) see(e, variance, names, below);
             } else if (t instanceof ArrowType) {
                 see(((ArrowType) t).getDomain(), -variance, names, below);
                 see(((ArrowType) t).getRange(), variance, names, below);
-            } else if (variance == TypeStructure.CONTRAVARIANT && t instanceof TraitType && names(t, names)) {
-                below.add(t);
             } else {
-                for (String name : names)
-                    if (names(t, Collections.singleton(name))) inValues.add(name);
+                fixed.addAll(named(t, names));
+                inValues.addAll(named(t, names));
             }
         }
 
-        /** Whether other places fix the static parameters that the type t names, where a value's type lies above t. */
-        boolean capped(Type t) {
-            return capped.contains(t);
+        /** The type of which a value's is an instance at the place of t, t itself but in an arrow's parameter type; null where it only lies above t. */
+        Type pattern(Type t) {
+            return patterns.containsKey(t) ? patterns.get(t) : t;
+        }
+
+        /** Whether an instance of t at a place where a value's type lies above t can be of a type below t. */
+        boolean hasSubtypes(TraitType t) {
+            return patterns.containsKey(t) && !namesOperator(t) && !(call.scope.typeCons(t.getName()) instanceof ObjectTraitIndex);
         }
 
         /* The static parameter that the type t is, else null. */
@@ -863,6 +923,12 @@ public final class Arm {
         boolean isVarType = false;
         boolean isObject = false;
         
+        if (staticParams != null && variance == TypeStructure.CONTRAVARIANT && t instanceof TraitType) {
+            Type pattern = told.pattern(t);
+            if (pattern != t || told.hasSubtypes((TraitType) t)) caps.add(new Cap(storeAtIndex, t));
+            if (pattern == null) return new CapStructure(fullname, storeAtIndex);
+            if (pattern != t) return makeTypeStructure(pattern, spmap, variance, storeAtIndex, staticParams, eff);
+        }
         if (t instanceof TupleType) {
             type_elements = ((TupleType) t).getElements();
             int numStaticArgs = type_elements.size();
@@ -891,10 +957,6 @@ public final class Arm {
         } else if (t instanceof TraitType) {
             // Would love to inquire if this is an object type
             TraitType tt = (TraitType) t;
-            if (staticParams != null && variance == TypeStructure.CONTRAVARIANT && told.capped(tt)) {
-                caps.add(new Cap(storeAtIndex, tt));
-                return new CapStructure(fullname, storeAtIndex);
-            }
             List<StaticArg> tt_sa = tt.getArgs();
             Id tt_id = tt.getName();
             List<String> tt_sa_oprs = new ArrayList<String>();

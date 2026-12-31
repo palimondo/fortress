@@ -207,7 +207,7 @@ public class StaticChoiceJUTest extends TestCaseWrapper {
         if (taken.contains(null)) return null;
         List<StaticParam> statics = f.staticParameters().isEmpty() ? null : Signature.boundedParameters(f);
         Arm arm = new Arm(new Arm.Call(component, new OverloadingOracle(types), types, result), f, s, statics, taken, null, Naming.NO_SELF, null,
-                          new F<StaticParam, StaticArg>() { public StaticArg apply(StaticParam sp) { return null; } }, false, null, taken.size());
+                          new F<StaticParam, StaticArg>() { public StaticArg apply(StaticParam sp) { return null; } }, false, null, taken.size(), Collections.<Integer>emptyList());
         if (arm.instance != null) s = s.at(statics, arm.instance);
         if (s.readingsOf(values.size()).isEmpty()) return null; // a bound that holds no tuple
         return new Asked(arm, types(s, values.size()), s.resultType().unwrap());

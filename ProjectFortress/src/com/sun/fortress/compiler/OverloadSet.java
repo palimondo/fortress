@@ -1216,31 +1216,43 @@ members.get(0) + "\n" +
          */
         List<Arm> arms(TaggedFunctionName run, TaggedFunctionName f, Arm.Call dispatched) {
             Signature signature = signature(run, f);
-            if (array < 0 && takesAsGiven(run, f))
-                return Useful.list(arm(run, f, signature, dispatched, null));
+            List<Arm> arms = new ArrayList<Arm>();
+            if (array < 0 && takesAsGiven(run, f)) {
+                add(arms, run, f, signature, dispatched, null);
+                return arms;
+            }
             Type varargs = signature.varargsType().unwrap(null);
             List<Type> asked = ownTypes(run, f, signature);
             int least = asked.size();
             Type only = varargs == null && least == 1 ? asked.get(0) : null;
             /* The values stand in a list: those of a varargs array, or of one value that can be a tuple. */
-            List<Arm> arms = new ArrayList<Arm>();
             if (varargs == null) {
                 int n = only instanceof TupleType ? ((TupleType) only).getElements().size() : least;
                 /* One that answers a declaration which it overrides takes each call of it. */
                 boolean overrides = !lessSpecificThanSoFar.contains(principalMember) && (array >= 0 || count != 1);
                 if (overrides && only != null && !(only instanceof TupleType) && Signature.canHoldTuple(only))
-                    arms.add(arm(run, f, signature, dispatched, Arm.Listed.together()));
+                    add(arms, run, f, signature, dispatched, Arm.Listed.together());
                 else if (n >= array || oneIsMore)
-                    arms.add(arm(run, f, signature, dispatched, new Arm.Listed(n, false)));
+                    add(arms, run, f, signature, dispatched, new Arm.Listed(n, false));
                 return arms;
             }
             /* Of the further values each finds the static arguments that the first one has found. */
             int n = Math.max(oneIsMore ? 0 : array, least);
             boolean generic = staticParametersOf(run.tagF) != null;
             for (int more = 0; more < (generic ? 2 : 1); more++)
-                arms.add(arm(run, f, signature, dispatched, new Arm.Listed(n + more, false)));
-            arms.add(arm(run, f, signature, dispatched, new Arm.Listed(n + (generic ? 2 : 1), true)));
+                add(arms, run, f, signature, dispatched, new Arm.Listed(n + more, false));
+            add(arms, run, f, signature, dispatched, new Arm.Listed(n + (generic ? 2 : 1), true));
             return arms;
+        }
+
+        /* Adds the arms for one way of having the values, those after the first where they can apply to a call. */
+        private void add(List<Arm> arms, TaggedFunctionName run, TaggedFunctionName f, Signature signature, Arm.Call dispatched, Arm.Listed listed) {
+            Arm arm = arm(run, f, signature, dispatched, listed, Collections.<Integer>emptyList());
+            arms.add(arm);
+            while (arm.nextWays != null) {
+                arm = arm(run, f, signature, dispatched, listed, arm.nextWays);
+                if (!arm.never) arms.add(arm);
+            }
         }
 
         /* The types of the parameters of run beside its receiver. */
@@ -1266,7 +1278,7 @@ members.get(0) + "\n" +
         }
 
         /* What the member f of this set asks of a call. */
-        private Arm arm(final TaggedFunctionName run, final TaggedFunctionName f, Signature signature, Arm.Call dispatched, Arm.Listed listed) {
+        private Arm arm(final TaggedFunctionName run, final TaggedFunctionName f, Signature signature, Arm.Call dispatched, Arm.Listed listed, List<Integer> ways) {
             boolean closure = run != f;
             List<Type> values = new ArrayList<Type>(taken);
             if (selfIndex() != Naming.NO_SELF) values.remove(selfIndex());
@@ -1294,7 +1306,7 @@ members.get(0) + "\n" +
                                    boolean leftOpen = !argumentsWritten && !f.equals(principalMember) && sp.getKind() instanceof KindType;
                                    return leftOpen ? null : calledWith(run, sp);
                                }
-                           }, argumentsWritten, listed, free);
+                           }, argumentsWritten, listed, free, ways);
         }
 
         /* Makes the array of the values from the varargs array and the values before it, from the one value, or from each. */
@@ -1713,6 +1725,7 @@ members.get(0) + "\n" +
             }
         for (Arm.Cap cap : arm.caps) {
             mv.visitVarInsn(Opcodes.ALOAD, cap.place);
+            mv.visitTypeInsn(Opcodes.CHECKCAST, Naming.RTTI_CONTAINER_TYPE); // the local can hold it at its descriptor's interface
             emitDescriptor(mv, cap.type, arm);
             mv.visitMethodInsn(Opcodes.INVOKEVIRTUAL, Naming.RTTI_CONTAINER_TYPE, Naming.RTTI_SUBTYPE_METHOD_NAME, Naming.RTTI_SUBTYPE_METHOD_SIG);
             mv.visitJumpInsn(Opcodes.IFEQ, otherwise);
