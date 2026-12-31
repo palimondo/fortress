@@ -1,0 +1,124 @@
+episode: >-
+  Record store: entries of FACTS and POSITIONS were cited by title, so each new
+  title cut an entry off from its history; they got permanent numbers, such as
+  F-87 and P-48, and one tool, record.py
+when: 2026-10-13
+matter: >-
+  FACTS (what is true of the tree) and POSITIONS (what the curator decided) are
+  read whole at each start of the coordinator. Each has a history file with the
+  earlier texts of its entries. Both were about to be cut down by several
+  workers. Before that the curator asked how one gets from an entry to its
+  history, or from a fact to the decisions on it. The curator also found it
+  wasteful that the same thing is written twice, once in short and once with
+  its origin.
+wrong: >-
+  An entry had no key but its bold title. Each new title broke the way into the
+  history, and the rewriting of FACTS in the night to 13 October had changed
+  the titles of 56 of its 209 entries. Of the 959 old texts in the history of
+  FACTS, 334 had a title that did not even resemble a present one. Sixteen
+  titles that had become false had long been kept for that reason, since
+  citations hung on them. The history of FACTS, 2.2M characters, was filed by
+  date and not by entry. No tool listed what points to an entry, and none
+  checked that a pointer leads anywhere. Whoever changed an entry copied the
+  old text into the history by hand, and a script then looked whether anything
+  was missing. One such copying, when the history of POSITIONS was split off,
+  had at first left out the text of 20 entries.
+why: >-
+  In the curator's view the history had grown by itself as a place to copy to,
+  and nobody had ever said what it is to tell. So it held every old text and
+  seldom why, or from which report, an entry had changed.
+method: >-
+  1. Ask for the ways first. An Opus worker got the curator's dictated remarks
+  word for word, and the order to start from what the project already had, to
+  recommend a design "as small as does the job", and to say what it would not
+  build. It compared six ways.
+
+  2. Take the one that is there. The gap ledger, the list of all known defects,
+  had numbered rows and one tool that alone writes it. The curator chose the
+  same for the record, to have one system everywhere.
+
+  3. An entry is one line with its number in front, F-87 or P-48, so that a
+  plain search returns it whole. Numbers are never changed or used again. Title
+  and text may now be rewritten freely.
+
+  4. One call of `explorations/coordinator/tools/record.py` changes the entry
+  and adds a block to its history: `record.py set F-53 FILE --from
+  'REPORT#SECTION' --note WHY`. The writer gives the source, the reason or
+  both, and the tool adds the time and copies the old line. A call that gives
+  neither of the two is refused, and so is one that leaves a pointer to
+  nothing. `record.py apply FILE` does the same for many entries, all of them
+  or none, and `record.py add` writes a new entry. The head of the script says
+  what FILE holds in each case. An entry of more than 600 characters is
+  reported and not refused.
+
+  5. A pointer is the other entry's number, in the sentence that needs it. The
+  first words of that entry's title can stand beside it in quotes, for the
+  reader, and the tool renews them when the title changes. The number is the
+  key. A link is written on one side only: `facts-extract.sh 'F-87+'`, in the
+  same folder, prints an entry with all that it points to and all that points
+  to it, and `'history:F-87'` its history. There are no tags and no stored
+  index, since a copy of the links would go stale.
+
+  6. Have the design checked against the files. A Fable reviewer got it with
+  the curator's eight remarks and the order to answer each. It took out three
+  queries and two checks that nobody would need. It also saw that the search by
+  title would find nothing any more once a number stood before the title, so
+  the search script was first taught to skip the number. One of its points was
+  not taken: it wanted no words beside the number that the tool has to renew,
+  but the curator had approved them.
+
+  7. The design had wanted to freeze the old history. The curator had it
+  rebuilt: one block for each entry, with the titles that it once had. The old
+  files are in git, and the new ones name the commit. About a thousand lines in
+  dated notes still cite an entry by its title. They were not touched, and a
+  search for an old title leads to the present entry.
+
+  8. Build on a copy, with tests. Then number everything in one commit, by
+  script and before any other change. An entry's first number was its line in
+  the file at that moment, since a draft and a test already cited entries by
+  their lines.
+not_taken: >-
+  A database, or one file for each entry: a second form of the record that must
+  be kept in step, and its changes can't be read in git. A history that says of
+  each change only where it came from, and leaves the old text to git: a new
+  session's copy of the repository has only the last 50 commits unless it is
+  told otherwise, and git can't find by number the texts from before the
+  numbers. YAML for the history: it needs a parser and breaks the search by
+  line.
+worked: >-
+  A script proved that all 1,681 citations by title that had led to an entry
+  before still led to the same one. The same evening nine groups of entries,
+  written by different workers, went through the tool one after another, and
+  then 62 entries left the record, each with a note on where its rule now
+  stands. The script that had looked for missing texts was retired. Of the old
+  texts, 572 of 959 in FACTS and 62 of 328 in POSITIONS were tied to an entry,
+  by the same title or by one that begins with the same 60 characters. A title
+  that was only similar was not enough, so 53 texts of FACTS stayed out besides
+  the 334. All that were not tied are found only by a search in git.
+open: >-
+  Nothing in the tool keeps an entry short. That stayed with whoever writes it.
+from:
+  matter: >-
+    5c4fc203-c475.1,2,4 7a17d545-f9cc.1,2,3 cd40be8f-ae51.3 58d92596-c740.3
+  wrong: 01235e9c-c5a2.1,2 1e3cf8c9-0671.1,2 74e154d0-1ec3.1
+  why: cd40be8f-ae51.1,2
+  method: >-
+    cd40be8f-ae51.7,11 e9edb659-13be.12,13,14,16 7e446739-11b9.7,8,9
+    52ba404a-2eab.1,2 2a7656cd-f8be.1,4 7fc23343-a0c6.6,7 1e3cf8c9-0671.3
+    748b8810-bfa2.3 01df8cd2-4956.5 22351a50-800b.1,2 7f00a43c-9313.1
+    cc435238-0e88.4,5 e7de1fb5-5d10.1
+  not_taken: 55bf9b6b-319a.1 0f866f27-ea0a.2,3
+  worked: 72ea489f-b248.1 3f075a05-9da7 204f5775-e1ed
+commits: >-
+  92827fca83 the design, cc9424c2ae its review, a74f5a2b73 the tool, a88e52bf78
+  the numbering, 1632b5dfa7 the entries that left, e78ed16b00 the old script
+  retired
+workers: >-
+  a86db3e35d8498de3 the design, ae27b57f0bbf7606b its review, a0b2a84eb0706911a
+  the tool and the numbering, a2cc5d7714e8ca943 the entries that left
+docs: >-
+  coordinator/process-engineering/record-store-design.md,
+  coordinator/process-engineering/record-store-review.md,
+  coordinator/tools/record.py
+phases: 47, 48
+kind: the record, new way of working

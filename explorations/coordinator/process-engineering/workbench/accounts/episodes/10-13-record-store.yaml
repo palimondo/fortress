@@ -1,124 +1,133 @@
 episode: >-
-  Record store: entries of FACTS and POSITIONS were cited by title, so each new
-  title cut an entry off from its history; they got permanent numbers, such as
-  F-87 and P-48, and one tool, record.py
+  FACTS and POSITIONS cited by title, so each new title cut an entry off from
+  its history: permanent numbers such as F-87 and one tool, record.py; removed
+  entries still left 66 dead citations in other files
 when: 2026-10-13
 matter: >-
   FACTS (what is true of the tree) and POSITIONS (what the curator decided) are
-  read whole at each start of the coordinator. Each has a history file with the
-  earlier texts of its entries. Both were about to be cut down by several
-  workers. Before that the curator asked how one gets from an entry to its
-  history, or from a fact to the decisions on it. The curator also found it
-  wasteful that the same thing is written twice, once in short and once with
-  its origin.
-wrong: >-
-  An entry had no key but its bold title. Each new title broke the way into the
-  history, and the rewriting of FACTS in the night to 13 October had changed
-  the titles of 56 of its 209 entries. Of the 959 old texts in the history of
-  FACTS, 334 had a title that did not even resemble a present one. Sixteen
-  titles that had become false had long been kept for that reason, since
-  citations hung on them. The history of FACTS, 2.2M characters, was filed by
-  date and not by entry. No tool listed what points to an entry, and none
-  checked that a pointer leads anywhere. Whoever changed an entry copied the
-  old text into the history by hand, and a script then looked whether anything
-  was missing. One such copying, when the history of POSITIONS was split off,
-  had at first left out the text of 20 entries.
-why: >-
-  In the curator's view the history had grown by itself as a place to copy to,
-  and nobody had ever said what it is to tell. So it held every old text and
-  seldom why, or from which report, an entry had changed.
+  read whole at each start of the coordinator. Beside each stood a history file
+  with the earlier texts. The two were about to be cut down, and a trial on ten
+  entries was running. For it the curator asked that each thing has one home,
+  and that the other file only points there. In the trial this did as well as
+  the old way, whose copies had gone stale. So much now hung on the pointers.
+  The curator asked whether they are keys or mere text, and how one gets from
+  an entry to its history, or from a fact to the decisions on it.
+course: >-
+  One hardly could. The only key of an entry was its bold title. Nothing
+  checked the pointers as a whole, and nothing listed what points to an entry.
+  The history was filed by date, and the way into it broke when an entry was
+  retitled, merged or split. A rewriting the night before had changed 56 of 209
+  titles in FACTS. Until then, 16 entries had kept false titles, because
+  citations hung on the words.
+
+  The gap ledger, the list of known defects, had solved this: each row has a
+  number for good, and one script alone writes it and files the old text. The
+  coordinator proposed the same for the record, and the curator agreed. The
+  curator then asked for more. The history held every old text and seldom why
+  an entry had changed, and whoever changed one wrote the same thing twice. One
+  call should write the entry and its origin together, and one search should
+  bring a fact with its decisions.
+
+  An Opus worker designed it. The brief told it to start from the ledger's
+  tool, to compare several ways, to recommend one "as small as does the job",
+  and to say what not to build. The curator took the ledger's way, so that the
+  same system serves everywhere, and refused one point. The brief had said that
+  nothing in the history may be lost, and the design left the old files as they
+  were and wrote below them. The curator wanted the history built anew, since
+  nothing in use read the old texts.
+
+  A Fable reviewer checked the design against the files. It agreed on the new
+  history, and it saw that the search by title would fail once a number stood
+  before the title, so the search script had to change in the same step. The
+  coordinator refused one of its points, a bare number as pointer, since the
+  curator had approved a number with the first words of the title.
+
+  An Opus worker built the tool on a copy, with tests. Then a script numbered
+  all 308 entries in one commit, before anybody changed a text. The first
+  number of an entry was its line in the file, because a draft and a test
+  already cited entries by line. The script also turned the citations by title
+  into numbers, in the two files and in four others. Dated notes still cite by
+  title, since a search for an old title leads to the present entry.
+
+  The same evening nine groups of rewritten entries went through the tool. Then
+  65 entries that were rules of work left for the skills, each only after a
+  search had found its rule there. A note in the history names the new home.
+
+  About three hours later, before it had climb batch 14 planned, the
+  coordinator counted 66 citations of removed entries in the manual for the
+  batches, PLAN and the review queue. The tool refuses to remove an entry while
+  another entry points to it, but it looks only into FACTS and POSITIONS.
+  Neither the design nor the review nor the brief for the removal had provided
+  for a removed entry that another file still cites. A worker repaired it in
+  seven minutes, because the history named each new home. 59 citations now name
+  a section of a skill, and seven the entry's history, since no skill holds
+  what they cite. Five more citations were by title alone, which a search for
+  numbers passes over.
 method: >-
-  1. Ask for the ways first. An Opus worker got the curator's dictated remarks
-  word for word, and the order to start from what the project already had, to
-  recommend a design "as small as does the job", and to say what it would not
-  build. It compared six ways.
+  1. An entry is one line with its number in front, so that a plain search
+  returns it whole. A number is never changed or used again.
 
-  2. Take the one that is there. The gap ledger, the list of all known defects,
-  had numbered rows and one tool that alone writes it. The curator chose the
-  same for the record, to have one system everywhere.
+  2. Only `explorations/coordinator/tools/record.py` writes. `record.py set
+  F-53 FILE --from 'REPORT#SECTION' --note WHY` changes the entry. The writer
+  gives the source or the reason, and the tool adds the time and copies the old
+  line into the history. `add`, `merge` and `remove` work alike, and `apply`
+  makes many changes from one file, all or none.
 
-  3. An entry is one line with its number in front, F-87 or P-48, so that a
-  plain search returns it whole. Numbers are never changed or used again. Title
-  and text may now be rewritten freely.
+  3. A pointer is the number of the other entry, in the sentence that needs it.
+  The first words of the title can follow in quotes, and the tool renews them
+  when the title changes.
 
-  4. One call of `explorations/coordinator/tools/record.py` changes the entry
-  and adds a block to its history: `record.py set F-53 FILE --from
-  'REPORT#SECTION' --note WHY`. The writer gives the source, the reason or
-  both, and the tool adds the time and copies the old line. A call that gives
-  neither of the two is refused, and so is one that leaves a pointer to
-  nothing. `record.py apply FILE` does the same for many entries, all of them
-  or none, and `record.py add` writes a new entry. The head of the script says
-  what FILE holds in each case. An entry of more than 600 characters is
-  reported and not refused.
+  4. A link is written on one side only. `facts-extract.sh 'F-87+'` prints an
+  entry with those linked to it in either direction, and `'history:F-87'`
+  prints its history.
 
-  5. A pointer is the other entry's number, in the sentence that needs it. The
-  first words of that entry's title can stand beside it in quotes, for the
-  reader, and the tool renews them when the title changes. The number is the
-  key. A link is written on one side only: `facts-extract.sh 'F-87+'`, in the
-  same folder, prints an entry with all that it points to and all that points
-  to it, and `'history:F-87'` its history. There are no tags and no stored
-  index, since a copy of the links would go stale.
+  5. `record.py check --base COMMIT` shows that no entry of that commit was
+  lost.
 
-  6. Have the design checked against the files. A Fable reviewer got it with
-  the curator's eight remarks and the order to answer each. It took out three
-  queries and two checks that nobody would need. It also saw that the search by
-  title would find nothing any more once a number stood before the title, so
-  the search script was first taught to skip the number. One of its points was
-  not taken: it wanted no words beside the number that the tool has to renew,
-  but the curator had approved them.
-
-  7. The design had wanted to freeze the old history. The curator had it
-  rebuilt: one block for each entry, with the titles that it once had. The old
-  files are in git, and the new ones name the commit. About a thousand lines in
-  dated notes still cite an entry by its title. They were not touched, and a
-  search for an old title leads to the present entry.
-
-  8. Build on a copy, with tests. Then number everything in one commit, by
-  script and before any other change. An entry's first number was its line in
-  the file at that moment, since a draft and a test already cited entries by
-  their lines.
+  6. Before an entry is removed or merged, somebody searches all other files
+  for its number and its title. The tool of that day did not do this.
 not_taken: >-
-  A database, or one file for each entry: a second form of the record that must
-  be kept in step, and its changes can't be read in git. A history that says of
-  each change only where it came from, and leaves the old text to git: a new
-  session's copy of the repository has only the last 50 commits unless it is
-  told otherwise, and git can't find by number the texts from before the
-  numbers. YAML for the history: it needs a parser and breaks the search by
-  line.
-worked: >-
-  A script proved that all 1,681 citations by title that had led to an entry
-  before still led to the same one. The same evening nine groups of entries,
-  written by different workers, went through the tool one after another, and
-  then 62 entries left the record, each with a note on where its rule now
-  stands. The script that had looked for missing texts was retired. Of the old
-  texts, 572 of 959 in FACTS and 62 of 328 in POSITIONS were tied to an entry,
-  by the same title or by one that begins with the same 60 characters. A title
-  that was only similar was not enough, so 53 texts of FACTS stayed out besides
-  the 334. All that were not tied are found only by a search in git.
+  A database, or one file for each entry: a second form of the record to keep
+  in step. A history of the origins alone, with the old texts left to git: it
+  saves only disk. A stored list of links, or tags: a copy goes stale. A limit
+  on length that the tool enforces: it only reports entries over 600
+  characters, since the writer has to judge.
+outcome: >-
+  The record has permanent numbers, one writer and one reader, and both skills
+  say how to cite and write. All 1,681 citations by title that had led to an
+  entry before the numbering led to the same one after it. The curator approved
+  the result. The history says why only from this day on. Of the older texts,
+  572 of 959 in FACTS and 62 of 328 in POSITIONS could be tied to an entry. All
+  are in git, at the commit that the new files name.
 open: >-
-  Nothing in the tool keeps an entry short. That stayed with whoever writes it.
+  Nothing yet warned when an entry was removed that another file cites. The
+  curator wanted small clean-ups after each batch from then on, and those had
+  not begun.
 from:
   matter: >-
-    5c4fc203-c475.1,2,4 7a17d545-f9cc.1,2,3 cd40be8f-ae51.3 58d92596-c740.3
-  wrong: 01235e9c-c5a2.1,2 1e3cf8c9-0671.1,2 74e154d0-1ec3.1
-  why: cd40be8f-ae51.1,2
-  method: >-
-    cd40be8f-ae51.7,11 e9edb659-13be.12,13,14,16 7e446739-11b9.7,8,9
-    52ba404a-2eab.1,2 2a7656cd-f8be.1,4 7fc23343-a0c6.6,7 1e3cf8c9-0671.3
-    748b8810-bfa2.3 01df8cd2-4956.5 22351a50-800b.1,2 7f00a43c-9313.1
-    cc435238-0e88.4,5 e7de1fb5-5d10.1
-  not_taken: 55bf9b6b-319a.1 0f866f27-ea0a.2,3
-  worked: 72ea489f-b248.1 3f075a05-9da7 204f5775-e1ed
+    792e8543-fbec.2,4 5c4fc203-c475.1,4 7a17d545-f9cc.1,2,3 0922c872-d528.1,5
+  course: >-
+    01235e9c-c5a2.1,2 1e3cf8c9-0671.1,2,3 0e0378da-7128.1 74e154d0-1ec3.1
+    cd40be8f-ae51.1,2,3,7 58d92596-c740.3 e9edb659-13be.12,13,14,16,17
+    7e446739-11b9.7,8,9 52ba404a-2eab.1,2 2a7656cd-f8be.1,4 7f00a43c-9313.1
+    0f866f27-ea0a.1,2 01df8cd2-4956.1,4,5 cc435238-0e88.5 22351a50-800b.1,2
+    e7de1fb5-5d10.1 72ea489f-b248.1 70c32684-0eca.2 ab72cd79-96bb.1,2
+  method: 7fc23343-a0c6.7 1e3cf8c9-0671.3 7e446739-11b9.7,8,9
+  not_taken: 2a7656cd-f8be.4 cd40be8f-ae51.4,7
+  outcome: 97c408c6-d85c.3,4 d2fd2a99-3fba.1
+  open: d246d8f0-844f.2
 commits: >-
   92827fca83 the design, cc9424c2ae its review, a74f5a2b73 the tool, a88e52bf78
-  the numbering, 1632b5dfa7 the entries that left, e78ed16b00 the old script
-  retired
+  the numbering, 1632b5dfa7 9dd34a1f22 b67abe3d26 the entries that left,
+  e78ed16b00 the old script retired, 5794791ce6 the citations repaired,
+  fe7051d7a7 b4fa3cd478 the first new entries
 workers: >-
   a86db3e35d8498de3 the design, ae27b57f0bbf7606b its review, a0b2a84eb0706911a
-  the tool and the numbering, a2cc5d7714e8ca943 the entries that left
+  the tool and the numbering, a2cc5d7714e8ca943 the entries that left,
+  a86c13df6e7373f4d the citations
 docs: >-
   coordinator/process-engineering/record-store-design.md,
   coordinator/process-engineering/record-store-review.md,
   coordinator/tools/record.py
 phases: 47, 48
-kind: the record, new way of working
+kind: the record, new way of working, check that misses the fault

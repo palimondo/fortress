@@ -1,0 +1,127 @@
+{
+ "pieces": {
+  "10-10-coordinator-skill-rewrite": {
+   "a": "the goals, the count of the rules and their copies, the two lists of rules to keep and to drop, and the curator's comments on them",
+   "b": "the writing of the new skill: outline, its review, the writer's task, the checks, the old homes cleared, the first start with it"
+  }
+ },
+ "groups": [
+  {
+   "name": "10-10-agenda-in-skills",
+   "topic": "what the climb batches write into the workers' skill fortress-repo, and who keeps that skill up to date",
+   "from": "2026-10-10",
+   "to": "2026-10-10",
+   "phases": [
+    47
+   ],
+   "files": [
+    "10-10-agenda-in-skills"
+   ]
+  },
+  {
+   "name": "10-10-boot-note-and-held-list",
+   "topic": "where the coordinator writes down the state of a session and the curator's open remarks",
+   "from": "2026-10-10",
+   "to": "2026-10-13",
+   "phases": [
+    47,
+    48
+   ],
+   "files": [
+    "10-10-boot-note-own-file"
+   ]
+  },
+  {
+   "name": "10-10-which-rules-to-write",
+   "topic": "the rules by which the coordinator works: where they stand, how they came there, and which of them its skill needs",
+   "from": "2026-10-10",
+   "to": "2026-10-13",
+   "phases": [
+    47,
+    48
+   ],
+   "files": [
+    "10-10-coordinator-skill-rewrite/a",
+    "10-12-rules-loaded-and-broken"
+   ],
+   "why": "On 12 October the curator asked why the most copied rules stand in so many places, commented on the list of rules to drop, and an hour later met two of these very rules broken although they were loaded; the coordinator explained that by the same count of copies and the same interview, so it is one talk about what a written rule does."
+  },
+  {
+   "name": "10-11-model-baseline",
+   "topic": "how Fable 5.1 and Opus 5.5 keep a large project's memory by themselves, and how to find that out",
+   "from": "2026-10-11",
+   "to": "2026-10-12",
+   "phases": [
+    47,
+    48
+   ],
+   "files": [
+    "10-11-model-baseline"
+   ],
+   "why": "The trial and the interview are one question asked in two ways; the sorting of the rules by the answers is told in 10-10-which-rules-to-write, since both together would not fit into one account."
+  },
+  {
+   "name": "10-11-register-of-replies",
+   "topic": "the way in which the coordinator writes its replies to the curator",
+   "from": "2026-10-11",
+   "to": "2026-10-12",
+   "phases": [
+    47,
+    48
+   ],
+   "files": [
+    "10-11-register-of-replies"
+   ]
+  },
+  {
+   "name": "10-12-coordinator-skill-written",
+   "topic": "the writing of the coordinator's new skill, from the wish to have it written from scratch to the first start with it; its goals were named on the morning of 10 October",
+   "from": "2026-10-12",
+   "to": "2026-10-13",
+   "phases": [
+    47,
+    48
+   ],
+   "files": [
+    "10-10-coordinator-skill-rewrite/b"
+   ],
+   "why": "The old file told two pieces of work, first the dispute over which rules to keep and then the writing of the text by outline, writer and checks; each fills an account of its own."
+  },
+  {
+   "name": "10-12-record-consolidation",
+   "topic": "the size of FACTS and POSITIONS, and what an entry in them is to hold",
+   "from": "2026-10-12",
+   "to": "2026-10-13",
+   "phases": [
+    47,
+    48
+   ],
+   "files": [
+    "10-12-record-consolidation",
+    "10-12-rule-weakened-by-retelling"
+   ],
+   "why": "Both files tell of the same night's work on FACTS: on the morning after it the curator asked where the agreed principle had got lost, and the answer to that shaped the second attempt on the same day."
+  },
+  {
+   "name": "10-13-record-store",
+   "topic": "how an entry of FACTS or POSITIONS is cited, changed and followed to its history",
+   "from": "2026-10-13",
+   "to": "2026-10-13",
+   "phases": [
+    47,
+    48
+   ],
+   "files": [
+    "10-13-record-store"
+   ],
+   "why": "It ran beside the consolidation of the same day and served it, but it is a talk about a tool and its design, with its own question, its own page and its own comments by the curator."
+  }
+ ],
+ "beside": [
+  "10-13-asks-without-a-choice seems to go on from 10-12-coordinator-skill-written: the curator's remark late on 13 October, that two rules of the new skill on how to put a question do not fit together, is the end of the one and the beginning of the other.",
+  "10-14-old-skill-copy seems to belong to 10-12-coordinator-skill-written: the boots after the rewriting looked for a file that the new skill no longer had.",
+  "10-16-curator-profile seems to have its origin in 10-10-which-rules-to-write: the curator asked for the profile on 12 October, in a comment on the list of rules to drop.",
+  "10-08-revival-changes-part seems to lead to 10-10-agenda-in-skills: it tells how the part of the skill came about into which the batches then wrote their notes.",
+  "10-14-plan-consolidation seems to follow 10-12-record-consolidation: a day after FACTS and POSITIONS had been cut, the curator asked the same about PLAN."
+ ]
+}

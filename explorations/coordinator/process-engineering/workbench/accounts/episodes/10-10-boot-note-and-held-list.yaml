@@ -1,0 +1,149 @@
+episode: >-
+  Boot note and held list, the state of a session and the curator's open
+  remarks: both got files of their own, BOOT.md and HELD.md, and the list was
+  cleared by finding a home for each remark
+when: 2026-10-10 to 2026-10-13
+matter: >-
+  Two small texts carry a session over a compaction, in which a summary
+  replaces the talk. The boot note tells the next start what is in flight. The
+  held list has the curator's remarks made while reading: the coordinator
+  writes each down in a line and answers none until the reading is done, since
+  answers one by one bury the curator in text.
+
+  On 10 October the curator read a map of all the coordinator's records, made
+  before its skill was to be written anew. One text read at each start, the
+  first section of `explorations/microgpt-run-c-handover.md`, had become an
+  informal store of all kinds of things. The curator wanted a single home for
+  each thing.
+course: >-
+  The state of the work stood in five places. The boot note and the held list
+  shared a file of the post-mortem of September, since the coordinator had put
+  them where it was working that day. The handover's section, the review queue
+  and PLAN overlapped with them.
+
+  On 12 October the curator asked where the two texts live, and wanted light
+  things kept apart from heavy ones. The coordinator proposed to sort by how
+  often a thing changes. The state of the session changes every hour, and
+  belongs in one small file apart from the knowledge of the project. "Persist"
+  then means to rewrite this file and push it.
+
+  Four times in three hours the coordinator asked for a yes or no to this
+  "light file", and got no answer. Then the curator asked what there was to
+  approve, and the coordinator concluded that nothing was. The curator
+  disagreed: how the homes are organized does need the curator's yes. They
+  belong at the top level, beside FACTS, POSITIONS, INDEX and PLAN, not in the
+  folder of one occasion, and the held list is a thing of its own.
+
+  Now the coordinator named each file, what it holds, what is retired, and the
+  new order of reading, and announced that it was starting. The curator's next
+  message began with "Yes, but" and turned to another matter. The moves were
+  not made, and the boot note written before the next compaction called them
+  not yet approved. So the coordinator asked again, with options that mostly
+  left things as they were. The curator called such options useless and agreed
+  to the two files, and six minutes later the move was made.
+
+  One commit changed the files, the README's order of reading and the hook that
+  fires after a compaction, so that the next start went by the new places. The
+  handover's section went into a history file. PLAN's own section on the state,
+  long out of date, was written anew as the only one.
+
+  The same evening the boot note did harm. It held a rule that the coordinator
+  had proposed for what an entry of FACTS keeps, and called it unanswered. The
+  version written after the next compaction called it the curator's own and had
+  lost the words that made it strict. The night's work ran on that and hardly
+  cut FACTS. The coordinator traced the wording: not the compaction by itself
+  but each restating had weakened it.
+
+  On the morning of 13 October the curator also found that things said about
+  how the two work together had not reached the record. Nothing carried a
+  remark on from the held list. The coordinator proposed to write such remarks
+  into POSITIONS, and the curator refused: FACTS and POSITIONS are about the
+  project, and workers are briefed from them. How the two work together belongs
+  in the coordinator's skill, and until the skill has it, the held list and the
+  boot note are the scratch for it.
+
+  In the afternoon the curator wrote nine long comments on a page. The
+  coordinator put them on the held list and summed them up in three groups,
+  from which the curator could not tell whether something had been dropped. The
+  next reply listed all nine, each with what the coordinator had understood and
+  where it goes.
+clearing: >-
+  That night the new skill was written, and the held list was emptied into it.
+
+  1. The worker who made the skill's outline put each point on how the two work
+  together under the section where it belongs, with a status: a rule to write,
+  an open question, settled, done, or owed. The writer's task named these
+  points for each section.
+
+  2. A point was closed when the finished skill held it, or when it was done or
+  settled, and the commit says why. Of 96 points 22 stayed.
+
+  The review of the outline had asked that no point leave before the curator
+  had seen the list. The coordinator closed them all the same, said so in the
+  morning and offered to bring them back. The curator approved the night's work
+  as a whole and did not mention the list.
+outcome: >-
+  Both files stayed in use, and the skill names them in its order of the boot.
+  It also has the coordinator keep a proposal marked as its own until the
+  curator says yes.
+
+  That the note is written anew at every change, and never added to, had been a
+  rule since September, and was mostly not followed. The note was patched while
+  work ran, and grew from 6K to 16K bytes by noon of 13 October. Six commits
+  that day said "rewritten whole" and changed one or two paragraphs. Real
+  rewriting brought it down to 7K, and later to 4K. A fresh reader who started
+  by the new skill as a trial found two times for the next stop of the
+  session's process, and no word on whether a check-in was set to look after
+  the running work. So the skill now lists what the note holds: each run with
+  its ID and estimate, what to do when it ends, a question that waits on the
+  curator, the model, one next stop, the check-ins by name, and the addresses
+  of live pages.
+
+  The coordinator had expected the held list to fill and empty within a day. It
+  grew until it was cleared on purpose.
+
+  Moving a state does not make it true. PLAN's new section said that a check of
+  microGPT was still owed, but it had passed at each of the last landings. The
+  fact-check of another text found this three hours later.
+open: >-
+  Whether the top of PLAN is the right place for the state of the project. The
+  curator doubted it, since PLAN then holds two levels of information, and did
+  not come back to it. A name for the files that only the coordinator uses was
+  not found either.
+from:
+  matter: 86956080-1d45.1,2,3 7d40ab26-fe37.2,3 f75b99c4-9f5e.2 981ab1f6-4fec.1
+  course: >-
+    3d7f139a-7c07.1,2,3,4 249f157c-379a.2,3,4,5,6 561030f5-4717.3
+    873d59e8-b27d.3 dfbf310c-82d5.8 6929a091-e254.4,5 026b5c00-f071.1
+    2ca4de62-553f.1,2,3,7 aa666b40-3798.2,3,4,5,6 f75b99c4-9f5e.1,2
+    d3ad4aff-37d2.5,6 710e8ff3-2c12.1 83ad477f-495a.3,4,5,6,7,8
+    07935988-bc61.1,2,3,4 a1dfea0a-77a1.1,2,3,13 6703adb7-72f2.9
+    7cdb30de-3b22.1,2,3 51196cfd-8c29.1 de8dddac-d401.1,2,4
+    04810d95-7af0.1,2,3,6 ee0e38a2-c0a4.8,13 3bf39b6c-568f.3,5 e9edb659-13be.7
+    185a309d-01cf.5,10 f8211026-26fb.2
+  clearing: >-
+    ee0e38a2-c0a4.13 e47206d1-1408 3f075a05-9da7 d9db7058-7a3c
+    97c408c6-d85c.3,4
+  outcome: ee0e38a2-c0a4.13 ec40a8cc-1b03.1,3 aa666b40-3798.3 0f2b475d-cdaa
+  open: 07935988-bc61.5,6,7,8 a1dfea0a-77a1.2,3,4,5
+commits: >-
+  cc3e59618a the move, e8be8fa592 the note that made the proposal the
+  curator's, 3e48ac019a the false line in PLAN, e4a21fd445 8b3c3b40f6 the note
+  really written anew, 4b35eec652 7d4461f366 c4329aa62b fde994a84a 053a25d843
+  e717d8185c the six that were not, 0528e963bb the clearing, f6bc1aa753 the
+  skill on what the note holds, 86ec86f7cf the hook, 050ae4f4c0 the note and
+  the list of 20 September
+workers: >-
+  a826f7eb7afd0ed87 the map, a5ba5847976de8d6a the origins of the places,
+  a9b6051344f4acd5d the outline, ac10d07077cfb9726 the trial start
+docs: >-
+  coordinator/process-engineering/coordinator-shape.md,
+  coordinator/process-engineering/record-origins-evidence.md,
+  coordinator/process-engineering/coordinator-skill-outline.md,
+  coordinator/process-engineering/coordinator-skill-outline-review.md,
+  coordinator/process-engineering/coordinator-writer-task.md,
+  coordinator/postmortem-2026-09-19/evidence/restate-and-hold.md
+phases: 47, 48
+kind: >-
+  boot and context, the record, one thing in several places, store that only
+  fills

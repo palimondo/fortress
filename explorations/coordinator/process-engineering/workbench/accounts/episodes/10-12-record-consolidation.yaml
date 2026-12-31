@@ -1,145 +1,151 @@
 episode: >-
-  Record consolidation: FACTS and POSITIONS cut from 361K to 124K characters,
-  by a definition of a good entry, a default to cut and a test of decisions,
-  after a brief that only guarded against loss had failed
+  FACTS and POSITIONS cut to 124K characters: a first night hardly shrank
+  FACTS, since the measure was lost on the way into the brief; then a size, a
+  definition of an entry and a test of decisions did it
 when: 2026-10-12 to 2026-10-13
 matter: >-
-  The coordinator reads FACTS (what is true of the tree) and POSITIONS (what
-  the curator decided) whole at each start. The curator asked that what can
-  influence a decision stays in them, and that for the rest a pointer leads to
-  the report where it can be looked up.
-wrong: >-
-  A first try, in the night to 13 October, took FACTS from 303K to 258K
-  characters. The median entry stayed at 1.15K. Reading the file took 18K
-  tokens less, some 6 percent of what the coordinator reads at a start. Seven
-  Opus workers had each rewritten a slice of the file. They had taken out some
-  118K characters and written some 78K new ones, by a count that takes each
-  reworded sentence on both sides.
-why: >-
-  The coordinator took the request for a cut of history: dates, commits,
-  superseded numbers. But most of an entry was detail that still held, and that
-  its report held as well. The afternoon before, the coordinator had put the
-  curator's wish into a measure, in a reply: an entry keeps only the one number
-  on which a decision rests. As an example, the reply cut an entry of 9K
-  characters to four lines. Nobody wrote this into the record. Each later note
-  about it left something out, first the example, then the word "one". So the
-  brief for the night had no example and no size. It told the workers to keep
-  paths, line numbers, ledger rows, test names and all that a decision could
-  rest on, and said that working evenly through all entries mattered more than
-  the size. After a check of the first slice by Fable, the largest model, the
-  workers of the other six also had to compare each line number with the tree.
-  Every check asked whether something was lost, and none whether enough was
-  cut.
+  The coordinator reads two files whole at each start: FACTS, what is true of
+  the tree, and POSITIONS, what the curator has decided. Together they had 404K
+  characters. Ten days earlier FACTS had been cut from 309K to 218K, and it was
+  back at 300K. The curator wanted both cleaned up before a new skill for the
+  coordinator was written, and asked for a principle: an entry has to be able
+  to influence a decision, and measured numbers stay in a report, behind a
+  pointer.
+course: >-
+  The coordinator, then on Fable, proposed a principle that could be measured.
+  An entry keeps "the one number a decision rests on now", the test and a
+  pointer, and a sentence that changes no decision goes out. Its example was an
+  entry of 9K characters of which a worker needs four lines. The curator never
+  answered it.
+
+  In the next nine hours the coordinator retold this in its notes, in a
+  question to the curator and in the workers' brief. The example fell away,
+  "the one number" became "the number", "goes out" was lost, and the proposal
+  was now called the curator's own. A planned script that reports too long
+  entries was dropped, since the curator had doubted its use. The brief told
+  the workers to keep paths, line numbers and test names, and said that working
+  evenly matters more than any size.
+
+  Seven Opus workers rewrote FACTS in the night. A Fable worker checked them in
+  the curator's place, and its brief asked whether anything needed was lost and
+  named no size. FACTS went from 303K to 258K characters, and the median entry
+  stayed at 1.15K. Dates were gone, but most of an entry was detail that was
+  still true and stood in its report too.
+
+  In the morning the coordinator reported that the method had worked. Only when
+  the curator asked what the goal had been, and whether it was met, did it see
+  that it had cut the history and not the detail, and trace the wording through
+  its notes. The principle had stood in no lasting file, and every check had
+  looked for loss and none for the cut. In its own reading, a model also tends
+  to keep things: asked whether a decision could rest on a detail, it nearly
+  always says yes.
+
+  The curator now wanted a written rule, tried first on the largest entries.
+  The brief for this trial quoted the curator's words and the principle with
+  its example. It set about 600 characters for an entry, and said: "Your
+  default is to cut. A check that nothing is lost is not your goal; the history
+  file and the reports already keep everything." Ten entries went from 36K to
+  6K characters.
+
+  For the curator, success meant that a reader still takes good decisions, and
+  follows the pointer when the entry is not enough. In a test of this,
+  described below, the short entries did as well as the old ones. They lost
+  once, where an entry still said that 14 errors remain and no longer which
+  ones. One sentence repaired that, and 600 became a check and not a limit. The
+  test also found false sentences in texts that stood in both files. So each
+  matter got one home, and the other file a pointer.
+
+  A worker drew nine principles from the trial, but the curator could not see
+  from them how to decide about a given sentence, and asked for questions with
+  a few examples. That became the definition below. Entries got permanent
+  numbers, so that a title could change without losing its history. Rules of
+  work got a home in the outline of the new skill, since both files were to
+  hold the project only.
+
+  In the evening the curator let the coordinator go on alone, with the goal of
+  much smaller files and no loss in reasoning. The coordinator put it into each
+  writer's brief as two numbers, at most 145K characters and at least 27 of 30
+  points in the test.
 method: >-
-  1. Turn the brief around: the default is to cut, to about 600 characters an
-  entry, and nobody has to show any more that nothing was lost, since the
-  history file and the reports keep everything. This was tried first on ten of
-  the largest entries. Together they went from 36K to 6K characters, and the
-  curator read each old text beside the new one.
+  1. The definition, "What an entry is", asks of each sentence: Would the
+  reader act otherwise without it, or misread another one? Then it stays. Does
+  it tell how the fact came about? It goes to the history. Is it needed only
+  while doing the work, such as a line number or a list of places? It stays in
+  the report, and the entry names the section. Does another entry or a skill
+  say it already? A pointer takes its place. Can a newcomer follow every word
+  and number? Five worked examples follow.
 
-  2. Define on one page what a good entry is
-  (`coordinator/process-engineering/record-rule-draft.md`, Part 2), with worked
-  examples and with questions that a writer asks of each sentence. A first
-  draft had nine principles in their place, and the curator could not see from
-  them how to decide about a given sentence. The questions: Would a reader who
-  has only the entry act otherwise without this sentence, or misread another
-  one? Then it stays. Does it tell how the fact came about? It goes to the
-  history file. Is it needed only while doing the work, such as a line number,
-  a list of places, a timing? It stays in the report, and the entry names the
-  section there. Does another entry or a skill say it already? A pointer to it
-  takes the place of the sentence. Is there a word that a newcomer cannot
-  follow, or a number that does not say what it counts? The sentence says it in
-  plain words.
+  2. The size follows from the goal: 145K characters for some 240 entries are
+  600 for each. It holds for a group, so an entry may be longer if others are
+  shorter and the writer names the decision that needs it.
 
-  3. Find first the entries that are rules of work. The coordinator's skill was
-  to be written anew the same evening, and its outline named for each of these
-  a home in a skill. They were left out of the rewriting. Split the rest into
-  nine groups of 19 to 42 entries, six of FACTS and three of POSITIONS. For
-  each group a Sonnet scout listed the sources of each entry, whether they
-  still exist, and the section that has the detail. An Opus writer got this
-  list, the goal in the curator's words, and the order to follow the definition
-  "exactly". It rewrote the group and noted under each entry where the text
-  that it had cut now stands.
+  3. For each of nine groups, a Sonnet scout listed the sources of every entry
+  and the section that has the detail. From this list an Opus writer rewrote
+  the group, and noted where each cut text now stands.
 
-  4. Set the size for the group and not for the entry: 600 characters times the
-  number of its entries, since both files together were to end at 145K
-  characters with some 240 entries. An entry can be longer if others of the
-  group are shorter, and if the writer names the decision for which a reader
-  needs the longer text.
+  4. Two groups went through the test first.
 
-  5. Put two rewritten groups into the record and test them. The other seven
-  writers were to wait for the result, but the coordinator started them before
-  it, to save time. The test passed, so this did no harm. A script,
-  `record.py`, keeps the old text of each entry word for word in the history
-  file.
-
-  6. At the end take out the rules of work, each only after a search has found
-  it in the skill. Those that were not there yet stayed until they were.
+  5. Rules of work left last, each only after a search had found it in a skill.
 test: >-
-  It asks whether decisions stay as good, and not whether text was lost. Fable
-  wrote ten situations from the old entries, in which a worker or the
-  coordinator has to decide something. One fresh Opus reader had the old
-  entries and another the new ones, and both could open the reports. A grader
-  who did not know which reader had which gave up to three points for each
-  situation. With the ten entries of step 1, both readers got 27 of 30. The new
-  entries did better in two situations and worse in one: an entry gave a count
-  of 14 errors and no longer said which errors they were. One sentence repaired
-  that. The kit is `coordinator/tools/record-test/`.
-not_taken: >-
-  A further review by Fable, beyond the one of the plans for the skill and for
-  the numbering of the entries, which was already running. The curator refused
-  it: Fable always wants to keep everything as it was, and in the night before
-  nothing had got smaller by its advice.
-worked: >-
-  FACTS went from 258K to 90K characters, POSITIONS from 103K to 34K, and the
-  median fact from 1,149 to 576. Of the text that left FACTS, 83 percent went
-  by the rewriting, and two thirds of that part was line numbers, lists of
-  tests and measurements. The other 17 percent was 27 entries that went to the
-  skills as rules of work. In POSITIONS the rewriting took out 22K, and 38
-  entries that went to the skills 47K. Four of the six groups of FACTS ended
-  within one percent of the size that was set for them.
+  A Fable worker wrote ten situations in which somebody has to decide something
+  about the work. One fresh Opus reader had the old entries and one the new,
+  and both could open the reports. A grader who did not know which was which
+  gave up to three points for each. In the trial both got 27 of 30. The
+  finished files got 30, against 28 for the same old answers graded anew. The
+  test touches only 14 of 308 entries, with one reader on each side.
+outcome: >-
+  The rewriting brought both files from 361K to 201K characters, and the move
+  of 65 entries to the skills to 124K. The median entry of FACTS now had 576.
+  By a rough count, two thirds of what the rewriting took out of FACTS was line
+  numbers, lists of tests and measurements. The next start took 238K tokens,
+  97K less than before. From the afternoon on, the work cost 11.5M, the new
+  skills included.
 
-  The test was run twice more with the same ten situations. The new record got
-  29 of 30 with the first two groups in place, and 30 with all nine. The
-  answers from the old entries, graded again each time, got 28. The rules of
-  work were still in the record then. After they had left, only the one
-  situation that rested on such a rule was tried again, with full points. The
-  ten situations touch only 14 of the 308 entries that the two files had at
-  first, and there was one reader on each side.
-
-  The next start took 238K tokens, some 97K less than it would have taken with
-  the old files. The test on the ten entries, in the morning of 13 October,
-  cost 2.5M tokens written. All that came after it, from the afternoon on, cost
-  some 11.5M, the new skills included.
+  The definition went into the coordinator's skill. So did two rules from the
+  failed night: a brief quotes a rule of the curator's whole, with its limit
+  and its example, and a proposal of the coordinator's stays marked as one
+  until the curator says yes.
 open: >-
-  Nothing kept new entries short yet. The coordinator's skill now said that the
-  last stage of each batch brings the batch's new facts into this form. But the
-  script that runs the batch did not say so. It asked the workers, as before,
-  for "a few lines".
+  One lesson did not get into the skill: a new kind of work starts with a
+  sample and a measure, and the checker gets the measure too. The script that
+  runs a climb batch still asked its workers for new facts in "a few lines",
+  and named no size. INDEX, the list of all notes, was now the largest file
+  read at a start.
 from:
-  matter: 710e8ff3-2c12.1 b54ec207-0063.6,8,10
-  wrong: 7add3c26-4246.3 83025a87-55bf.2 417c2979-3f7f.1
-  why: ac2f712d-fba6.1,4,5 83025a87-55bf.3 f1cb2c2d-63e8.1,2 7cdb30de-3b22.1,2
-  method: >-
-    839ac6a2-9fa1.7 9abe6bd1-de08.2,3 57ad6e7e-0639.1,3 f8211026-26fb.1
-    5e57259e-7cc0.1,6,10 14654070-22c8.1,2 9380cce9-c699.2,4 f8acbb4f-5347.2
-  test: bccefaef-e138.3,7 394bdf60-8f96.3 f1700565-d84d.1
-  worked: ff2e8c8e-795d.1 72ea489f-b248.2 b6679f2e-77c4.1,2 97c408c6-d85c.4
-  not_taken: 01df8cd2-4956.1,5
+  matter: efe954b9-12d2.4,5 710e8ff3-2c12.1 b54ec207-0063.6,8,10,16
+  course: >-
+    c71862a3-57c1.7,9 7208044a-70d5.2,4 07935988-bc61.9,10 a1dfea0a-77a1.13
+    6703adb7-72f2.9,10 f0ff3d17-0364.3 131e91dc-e01a.1,2,3 740dab2e-0009.1
+    83025a87-55bf.2,3 ec24a465-a869.2,3 ac2f712d-fba6.1,3,4 f1cb2c2d-63e8.1,2,3
+    7cdb30de-3b22.1,2,3,4 839ac6a2-9fa1.1,7 8049506e-a484.7,9 752eb5fe-00f9.2
+    bccefaef-e138.4,7 0922c872-d528.1,2,3,5 f1700565-d84d.1,4 792e8543-fbec.2,4
+    6b2aac5b-2158.1,2 b3169386-4a09.1 9abe6bd1-de08.1,2,3 04810d95-7af0.2
+    e0cadaf4-325d.2 7e446739-11b9.7,13 748b8810-bfa2.5 14654070-22c8.1,2
+    9380cce9-c699.1,2,4
+  method: 5e57259e-7cc0.1,6 764c03a8-c9cb.5 114ea4a6-a536.2 f8acbb4f-5347.1,2
+  test: 394bdf60-8f96.3 0922c872-d528.1 a3f9e71b-5a08.3
+  outcome: 72ea489f-b248.1,2 b6679f2e-77c4.2
+  open: 7cdb30de-3b22.9 b6679f2e-77c4.1
 commits: >-
-  3072a043a3 to 1558a22ede the night, 7bb5114b26 the trial, 8cde9406c1 the
-  definition, 55f1a1352d the first two groups, ab933086b8 the last, 1632b5dfa7
-  b67abe3d26 out to the skills, f6bc1aa753 the rule in the skill
+  6a9661477e the earlier cut's rule, e8be8fa592 the boot note with the weakened
+  principle, 3072a043a3 to 1558a22ede the first night, 7bb5114b26 the trial,
+  23f2369112 its test, 8cde9406c1 the definition, 55f1a1352d the first two
+  groups, ab933086b8 the last, 1632b5dfa7 b67abe3d26 out to the skills,
+  7b434aae52 f6bc1aa753 the rules in the skill
 workers: >-
-  a94630f916fe0b92a the first slice of the night, a9b6051344f4acd5d the
-  outline, ab0700b18c9ab108c a writer, a2cc5d7714e8ca943 the move to the skills
+  a94630f916fe0b92a the first piece of the night, a37d628c43d000e03 its check
+  by Fable, a90a875dfd3414069 the trial, ad7059ded7762a6f2 the definition,
+  ada61874277efc4b1 a writer of the first two groups, ad3ceea4c474e1b3c its
+  scout, a2cc5d7714e8ca943 the move to the skills
 docs:
   "coordinator/process-engineering/record-rule-draft.md,
+  coordinator/process-engineering/facts-consolidation-check.md,
+  coordinator/tools/record-test/README.md,
   coordinator/postmortem-2026-11-24-record-regrowth/evidence/\
   consolidation-of-october.md,
   coordinator/postmortem-2026-11-24-record-regrowth/evidence/october-briefs/\
-  README.md,
-  coordinator/process-engineering/record-consolidations-2026-12-23/REPORT.md,
-  coordinator/tools/record-test/README.md"
-phases: 48
-kind: the record, store that only fills, brief that misleads
+  README.md"
+phases: 47, 48
+kind: >-
+  the record, workers and briefs, brief that misleads, the curator's word lost
+  or bent

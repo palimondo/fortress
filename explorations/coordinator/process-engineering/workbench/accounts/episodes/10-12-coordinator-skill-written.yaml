@@ -1,0 +1,148 @@
+episode: >-
+  Coordinator skill written from scratch, the protocol retired: an outline with
+  a home for every rule, a writer who never saw the old skill, and a check
+  against the old texts and not only a list
+when: 2026-10-12 to 2026-10-13
+matter: >-
+  How the coordinator works stood in 73 rules at 249 places: in the protocol
+  (`explorations/protocol.md`), in POSITIONS (what the curator decided), in
+  FACTS (what is true of the tree), in a README and in the skill `coordinator`.
+  Each new home had been added without clearing an old one. On 10 October the
+  curator had named the goals: the skill takes in the whole protocol, which is
+  then retired, a start costs less than 300K tokens, and nothing that works is
+  lost.
+
+  On 12 October, while the rules were being sorted into kept and dropped, the
+  curator said that an Opus worker should write the skill from scratch and not
+  work over the old one. The coordinator added that the writer should not even
+  open it.
+course: >-
+  At first the writer was to work from the sort. But the sort showed only short
+  names of the rules, and the curator knew a reason for nearly every rule that
+  was to be dropped. So it was settled anew that the writer gets the full
+  texts, and that a rule stays if the failure that it guards against is on
+  record. What makes the skill lighter is one home for each rule.
+
+  In the night to 13 October an Opus worker made a plan, with 25 decisions for
+  the curator. The curator skipped them, because they were so many, and in the
+  evening they were taken at the plan's defaults.
+
+  On 13 October the curator ruled that FACTS and POSITIONS hold the project
+  only, and that everything about how curator and coordinator work together
+  goes into the skill. So many entries had to move, and the plan did not say
+  where to. The curator asked for an outline of the skill first, so that
+  nothing is lost on the way. An Opus worker went through every entry of both
+  files, and through the held list, the curator's open remarks. Its outline had
+  a core that is always loaded and six parts, each loaded for one kind of work,
+  and it named the section to which each entry goes.
+
+  The curator was to read the writer's task before it ran, but in the evening
+  approved the outline and let the coordinator do the rest alone overnight. A
+  Fable review of the outline was already running. The curator wanted its ideas
+  weighed and not obeyed, since Fable's last review had kept everything as it
+  was. But it found real faults, which the writer's task then corrected. Three
+  rules had no home, because they stood in the protocol and in no entry. Three
+  decisions about the project would have left with the rules of work. And the
+  entries would have left the record before the new skill was in use, so that
+  for a while no file read at a start would have held them.
+
+  The writer had a draft in ten minutes. An hour later it was mended and the
+  old homes were cleared.
+method: >-
+  1. The writer is a fresh Opus session. The folder of the old skill is emptied
+  first, and the old text in git is forbidden as well.
+
+  2. The task gives sources and no retelling. For each section it names the
+  entries and the lines of the protocol to read. It lists the rules to keep and
+  the failures behind them.
+
+  3. It sets a size: no longer than the old skill, 41K characters, with a core
+  of about 10K. The whole kept to it. The core ended at 15K, since 10K would
+  have cost rules.
+
+  4. An entry leaves its old home last, and only after a search has found its
+  rule in the skill. Of 65 entries, three stayed until the writer had added
+  what was missing. The protocol became a page that says where each of its
+  rules went.
+test: >-
+  Three Opus workers read the draft at the same time, and the writer got all
+  their results together.
+
+  One held it against the old texts, and said of each rule where it stands,
+  whether it is lost, and how its meaning changed. Its brief said: "a rule kept
+  in name but without the part that cuts is a loss". The writer's list had 40
+  rules, and all 40 were in the draft. Against the full texts, seven clauses
+  were gone, and ten had changed in meaning, because an example was dropped,
+  for instance, or a condition made wider. Nearly all of this was put right.
+
+  One started as the coordinator by the new skill alone and answered twelve
+  questions, such as what to reply to "start batch 14". By the coordinator's
+  own grading all were right. It found four gaps, such as how to look an entry
+  up.
+
+  One read it cold, knowing nothing but the skill, and flagged 90 passages.
+  Most were terms that nobody had defined, or one word for several things, such
+  as "stop" with four meanings.
+outcome: >-
+  How the coordinator works has one home, and it is no longer than the old
+  skill. The first start by it, late on 13 October, filled 238K tokens. By the
+  coordinator's count that was 97K less than before, nearly all of it because
+  FACTS and POSITIONS had been shortened the same evening. The curator skimmed
+  the skill and approved it.
+
+  Two faults had passed all three checks. Both had come in with the writer's
+  task, and no check was asked to look for faults in the task itself.
+
+  The first is two rules that do not fit together. An ask, a question put to
+  the curator, says what a yes commits to and what a no costs. A few lines
+  below, no option may be to do nothing, and such a no is just that. The second
+  rule was new, from a complaint of the curator's the evening before, and
+  nothing shows that it was held against the others. The curator met the clash
+  within the hour.
+
+  The second is a rule that reaches further than the word behind it. The
+  curator had allowed Opus checks in place of Fable for the designs of this
+  evening. The coordinator's reply still said "tonight". The held list left
+  that out, the task passed the point on, and the skill says of any check that
+  an Opus worker is enough.
+open: >-
+  The clash went on the held list, for a later tuning of the skill. The line on
+  Opus checks stood as it was.
+
+  The coordinator closed the held points that the skill now covers, although
+  the review of the outline had asked that the curator see that list first. It
+  told the curator so afterwards.
+from:
+  matter: >-
+    981ab1f6-4fec.3 d8e01500-eff2.3 b262eef1-0187.1,2,4,9,13 f6e9b448-ce0c.1
+    31696bc0-729e.1,4 763071ad-6ce9.1,2
+  course: >-
+    dfbf310c-82d5.2,3,4,6 168b2bd4-643b.3,6 131e91dc-e01a.4,5 9c452731-780b.1
+    7add3c26-4246.9,10 04810d95-7af0.2,7 839ac6a2-9fa1.1,7 ee0e38a2-c0a4.9,12
+    e0cadaf4-325d.1,2 7e446739-11b9.5,12,13,14 748b8810-bfa2.2,4,6,7
+    01df8cd2-4956.1,4,5 d43b8d89-678e.1,4 7e95fd48-a011.1
+  method: cae31a85-cf26.1,2 763071ad-6ce9.2 cc435238-0e88.11,15 3f075a05-9da7
+  test: 1659b617-5257.1,2 ec40a8cc-1b03.1,2,3 1ba69788-1604.1,2 0c16df32-b986.1
+  outcome: >-
+    d9db7058-7a3c b6679f2e-77c4.1,2 97c408c6-d85c.3,4 7176cccb-1f64.1
+    a4a61b8b-2a18.1 07935988-bc61.1,2 01df8cd2-4956.1,3 d43b8d89-678e.5
+  open: 7176cccb-1f64.3 a4a61b8b-2a18.2 d9db7058-7a3c
+commits: >-
+  6f89ced1e8 the plan, d84be672f0 the outline, 65ef2e72b2 its review,
+  912228df2f the writer's task, 860e3c666a the old skill emptied, 7b434aae52
+  the draft, f6bc1aa753 the mended text, 1632b5dfa7 b67abe3d26 the entries out
+  of FACTS and POSITIONS, fe4dcc1e4e the protocol, 0528e963bb the held points
+  closed, e019c094dc the two rules held
+workers: >-
+  a31368baf41291624 the plan, a9b6051344f4acd5d the outline, adc905e38f70ae9f1
+  its review, a3c03ff009e2a3a88 the writer's task, a3b680abef7bedc00 the check
+  against the old texts, ac10d07077cfb9726 the trial start, a2a96fa6831366238
+  the cold read, a2cc5d7714e8ca943 the old homes
+docs: >-
+  coordinator/process-engineering/coordinator-rewrite-plan.md,
+  coordinator/process-engineering/coordinator-skill-outline.md,
+  coordinator/process-engineering/coordinator-skill-outline-review.md,
+  coordinator/process-engineering/coordinator-writer-task.md,
+  coordinator/skill-writer-brief.md, coordinator/skill-cold-read-brief.md
+phases: 47, 48
+kind: skills and rules of work, new way of working, rule lost in a rewrite

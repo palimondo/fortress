@@ -1,117 +1,143 @@
 episode: >-
-  Skills for workers with the coordinator's agenda in them, question numbers
-  such as Q49 in 19 places, since the climb batch pasted its notes into
-  fortress-repo; now only the skill writer writes there, and skills-lint.py
-  checks
+  Skill text for workers with the coordinator's agenda in it, such as "Q49, his
+  answer is pending", in 19 places; since then a climb batch writes no skill
+  text, and the skill writer does so after it
 when: 2026-10-10
 matter: >-
   The skill `fortress-repo` tells every worker how the language and the tree
-  work. One of its parts lists what the revival has changed in the original
-  language. Since a new script of 8 October, each climb batch (a run in which
-  several workers each build one task, a rung) kept this part current by
-  itself. All other text of the skills comes from one session, the skill
-  writer, which works by a standing brief.
-wrong: >-
-  On 10 October the coordinator mentioned to the curator that the skill still
-  said of question Q49, one of the numbered questions that the coordinator puts
-  to the curator, that it had no answer, although the curator had given one.
-  The curator objected at once: open questions are the coordinator's agenda and
-  have no place in a text for workers. A worker cannot act on such a sentence,
-  and it goes false as soon as the answer comes. An audit found 19 places where
-  something of the coordinator's process stood in a skill, 18 of them in
-  `fortress-repo`. In six of them a question's number, its status or who had
-  decided it stood in the place of the rule or of its reason.
-why: >-
-  By the audit, four steps let it through. The brief of a rung opens with the
-  answers that the rung follows, by number and status, and nothing told the
-  worker to leave these out of the note on its change. The step that merges the
-  rungs then pasted the note into the skill word for word, without the skill
-  writer and its brief. After that a cold reader, an agent who gets only the
-  skill, checked whether a worker could follow the new text. It flagged that
-  Q49 cannot be found, and mended this by adding the path of the batch's
-  record: a check for clarity made a wrong sentence more exact. Last, on the
-  morning of 10 October, the skill writer noticed that Q49 had been answered
-  meanwhile, and the coordinator had the writer bring the sentence up to date.
-  "Not answered" became "the curator's decision", which still says who decided
-  and not what holds. A quarter of an hour later the curator objected. The
-  writing principles for the skills
-  (`explorations/reviews/skills-writing-principles.md`) already forbade such
-  words, but nothing checked it.
+  work. One of its parts, `references/revival-changes.md`, lists what the
+  revival has changed in the language. The curator wanted it renewed after
+  every climb batch, a run in which several workers build one task each, a
+  rung, and another merges them. Since the batch script of 8 October the batch
+  wrote this part itself. All other skill text was the work of the skill
+  writer, a session with a standing brief.
+
+  On the morning of 10 October the skill writer came upon a sentence there
+  which said that the curator had not answered Q49, one of the numbered
+  questions that the coordinator puts to the curator. The answer had come the
+  afternoon before. The coordinator had the sentence brought up to date, and
+  mentioned it to the curator in passing.
+course: >-
+  To the curator the sentence was not out of date but out of place: which
+  questions are open is the coordinator's agenda. The batch was to keep the
+  workers' knowledge of the tree current. But skill text has a writer of its
+  own, and cold readers, who get only the skill, to verify it. The curator
+  asked how this could happen, and wanted it mended before anything else.
+
+  The coordinator traced the sentence through git. The worker of the rung had
+  written: "This is Q49's default, and his answer is pending." The merging
+  worker pasted it into the skill, as the script asked. The batch's cold reader
+  flagged that nobody can find Q49, and added the path of the batch's record.
+  The skill writer, told that morning to state the present, made of it: "This
+  is the curator's decision", with the title of its entry in POSITIONS. That
+  still told a worker who had decided, and not what holds.
+
+  Then an Opus worker audited all three skills, and had to read each file whole
+  and not rely on a search. Its brief named five kinds of sentence: a number or
+  name from the process; who decided, or whether it is answered; a record of
+  the coordinator as the authority for a rule; text that goes stale; and the
+  steps of a batch. For each find it had to name the commit that had brought it
+  in, and who had made that commit, and give the new wording. It found 19
+  places. In six, such words stood as the rule itself or its reason.
+
+  The question of the author showed two causes. Five of the six worst had come
+  through batches. The brief of a rung opens with the answers that the rung
+  follows, by number and status, and nothing told the worker to leave these out
+  of the note for the skill. The cold reader was allowed to make a reference
+  exact, but not to change a reason. So it could only make such a sentence
+  clearer, and not remove it.
+
+  The other 14, most of them small, came from the skill writer, other writing
+  agents and the coordinator. Among them were counts that go stale. The
+  writer's brief already kept provenance out of the text, but no step checked
+  for it, and the coordinator's own task on Q49 had asked for a status. To take
+  the writing away from the batch was not enough.
+
+  So one worker changed the batch script, and wrote a search script and a brief
+  for the cold reader, while the skill writer mended the sentences. Of the six
+  worst, four simply went, since the rule was complete without them. "Reason:
+  the curator kept the declared integer result" became "Reason: the declared
+  result type is ℤ, and a division by zero whose result is an integer throws
+  `DivisionByZero`". A count of files became the command that lists them. Who
+  had decided a rule went with its date into `references/sources.md`, the file
+  for whoever maintains the skill.
+
+  A cold reader flagged 17 passages in the changed parts, none of the old kind.
+  The weightiest were in the new routine, which the writer had just put into
+  the coordinator's skill. It did not say what the cold reader has to be given.
+  And it relied on a list of the sentences that a batch had made false, which
+  the reviews after a batch did make, but the skill did not say so. The writer
+  mended all 17.
 method: >-
-  1. Audit first. An Opus worker read every file of the three skills whole,
-  with the order not to rely on a search alone. The brief named five kinds of
-  sentence: a number or name from the process; who decided, or whether it is
-  answered; a record of the coordinator as the authority for a rule; text that
-  goes stale when a batch lands; the steps of the batch itself. For each find
-  it asked for the new wording, the commit that had brought it in, and whether
-  a batch, the skill writer or somebody else had made that commit. The last
-  question showed how wide the way in was: 17 of the 58 commits to the skills
-  since 8 October came from a stage of a batch.
+  The routine that was set up that day says:
 
-  2. Close the way in. The batch no longer writes into a skill. A worker writes
-  its note in two parts, the change and where it came from, and is told: "Name
-  no question, item, batch, rung or record file in the change, and give no
-  decision's status there". Both parts go into `RECORD.md`, the file in the
-  batch's own folder below `explorations/compile-ladder/` that says what the
-  batch did. The last stage of the batch looks by `git diff` whether a file of
-  a skill was changed all the same, and lists it for the coordinator.
+  1. Each worker of a batch writes a section in two parts: the change, with its
+  evidence, and its provenance. The script tells the worker: "Name no question,
+  item, batch, rung or record file in the change, and give no decision's status
+  there".
 
-  3. After each landing, and before the next batch starts, the skill writer
-  turns these notes into rules. A cold reader reads the changed parts, the
-  writer mends what was flagged, and then it is pushed. The mended passages get
-  no second read. A correction of a sentence or a paragraph needs no cold read
-  at all, only the script of step 5.
+  2. The merging worker copies both parts into the batch's `RECORD.md`. The
+  last stage reports a changed skill file to the coordinator, but does not hold
+  the push.
 
-  4. The cold reader got a standing brief,
-  `explorations/coordinator/skill-cold-read-brief.md`. A number from the
-  process or a decision's status is flagged for deletion, "never for making it
-  exact". The writer's brief, `skill-writer-brief.md` beside it, got the same
-  rule from the other side: when a question is answered, a skill changes only
-  if the tree changes.
+  3. After the landing, and before another batch, the skill writer gets one
+  task: these sections, and the sentences of the skill that the batch made
+  false.
 
-  5. A script, `explorations/coordinator/tools/skills-lint.py`, searches for
-  words of the kinds that the audit had found, such as "Q49", "batch 12",
-  "pending" or "the curator decided". It counted as done when it reported all
-  19 places in the old text and nothing else there. Six more places there match
-  a pattern although they are right, by the audit's judgement. The list `ALLOW`
-  in the script lets these through, by file and wording and not by line number,
-  since lines move. The skill writer runs the script before each commit.
+  4. A cold reader gets its brief, the name of the skill, the commit before the
+  writer's task and the list of changed parts, and nothing of the record. For a
+  process number or a decision's status the brief says: "propose deletion.
+  Never propose to make the name exact."
 
-  6. Mend each sentence so that it says what the tree does. Of the six
-  sentences in which a number, a status or the decider stood in the place of
-  the rule or its reason, four simply went, since the rule stood complete
-  without them. "Reason: the curator kept the declared integer result" became
-  "Reason: the declared result type is ℤ, and a division by zero whose result
-  is an integer throws `DivisionByZero`". A count of files became the command
-  that lists them. Who had decided what, and in which batch, went with its date
-  into the skill's `references/sources.md`, which no worker loads.
-worked: >-
-  At the end the script found nothing more in the skills. The cold read of the
-  changed parts flagged 17 unclear sentences, none of them of this kind. One of
-  them showed that the new routine did not say what to hand to the cold reader.
-  From the curator's objection to the push it took 45 minutes.
+  5. The writer mends what was flagged, without a second cold read. The search
+  script has to find nothing, and the coordinator pushes. The correction of a
+  single sentence or paragraph needs only the script.
+
+  6. An answer of the curator that confirms what has landed changes nothing in
+  a skill. One that reverses it goes into the code first, by a later batch, and
+  then into the skill.
+outcome: >-
+  All 19 places were mended and pushed within 45 minutes. The routine went into
+  the coordinator's skill and the manual of the batch, and one rule into the
+  writer's brief: "A part states each rule as the tree holds it."
+
+  The search script, `explorations/coordinator/tools/skills-lint.py`, looks for
+  words such as "Q49", "batch 12", "pending" or "the curator decided". It was
+  tested on the old text, where it reported all 19 places and nothing else. Six
+  places that match and are right pass by a list, which names them by file and
+  wording, since line numbers move. The writer's brief asks for it before each
+  commit.
 open: >-
-  The changed batch script had been tried only with `workflow-scenarios.js`, a
-  program that runs it with invented answers in place of real workers, since no
-  batch ran that day. The search script knows the patterns that were found, and
-  no others.
+  The changed batch script had run only on invented answers in place of
+  workers. The search script knew only the kinds of words that the audit had
+  found. The curator had ordered the repair, and said nothing on the routine
+  that came out of it.
 from:
-  matter: 3e3db9cc-6f77.3,4,5 d3eff67f-ec0e.1
-  wrong: 3e3db9cc-6f77.1,2,6 662de4ce-bb1c.2
-  why: d3eff67f-ec0e.1,2 662de4ce-bb1c.3,4 25560889-e7d0.9
-  method: 662de4ce-bb1c.6,7,8,9,10,11 bda03645-d8ca.2,3 530605e7-82b4.2,3,4,5
-  worked: bda03645-d8ca.1 530605e7-82b4.1,2,6
+  matter: 8f20f72b-bf69.4 a3cbbcfa-2d05.1 25560889-e7d0.9 3e3db9cc-6f77.3
+  course: >-
+    3e3db9cc-6f77.1,2,3,4,5,7 d3eff67f-ec0e.1,2,3 662de4ce-bb1c.2,3,4,7,9,10,11
+    06f2c20e-a8b0.1,2 bda03645-d8ca.1,4
+  method: >-
+    d3eff67f-ec0e.5,6 662de4ce-bb1c.6,8 bda03645-d8ca.2,3,4 530605e7-82b4.3,4
+  outcome: eff738d1-2fd2.1 530605e7-82b4.1,2,5,6,7
+  open: 3e3db9cc-6f77.7 530605e7-82b4.1,4 b262eef1-0187.1
 commits: >-
-  e020159857 the script of 8 October, abe8b0342 the sentence on Q49, 1794398ebe
-  the same brought up to date, a1eb4a1eef the sentences mended, 05c254085d the
-  batch script, 581effd2ad the writer's brief, d250837a6b the search script,
-  55005e7ca8 the cold reader's brief
+  e020159857 the batch script of 8 October, abe8b03427 the sentence on Q49
+  enters the skill, 3711db6818 the cold reader makes it exact, 1794398ebe the
+  writer brings it up to date, 4098211a68 the audit, 581effd2ad the writer's
+  brief, a1eb4a1eef the sentences mended, 98af7d5ff0 the routine in the
+  coordinator's skill, d250837a6b the search script, 05c254085d the batch
+  script changed, 24e220b592 its manual, 55005e7ca8 the cold reader's brief,
+  0f1b9e000f the functions of the gate, 915411a6a7 the flags of the cold read
+  mended
 workers: >-
-  a395b606853766a20 the audit, a1fad45c86206e2f2 the script and the briefs,
-  a0d368e0ad1cfd370 the cold read
+  a395b606853766a20 the audit, a1fad45c86206e2f2 the scripts, the manual and
+  the cold reader's brief, a0d368e0ad1cfd370 the cold read
 docs: >-
   reviews/skills-agenda-audit.md, reviews/skills-writing-principles.md,
   coordinator/skill-cold-read-brief.md, coordinator/skill-writer-brief.md,
-  coordinator/tools/skills-lint.py
+  coordinator/tools/skills-lint.py, coordinator/climb-batch-workflow.md
 phases: 47
-kind: skills and rules of work, check that misses the fault
+kind: >-
+  skills and rules of work, climb batch, check that misses the fault, text that
+  its reader cannot use

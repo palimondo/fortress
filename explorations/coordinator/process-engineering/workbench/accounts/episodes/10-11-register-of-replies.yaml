@@ -1,79 +1,136 @@
 episode: >-
-  Register of the coordinator's replies under Fable, verbose and with noun
-  phrases strung together; ASD-STE100 made them longer, and a comparison with
-  replies that the curator had liked helped for some hours
+  Register of the coordinator's replies on Fable, too long and too stiff, also
+  under an order to write by ASD-STE100; seeing what liked replies did
+  differently helped for three hours, then Opus took over
 when: 2026-10-11 to 2026-10-12
 matter: >-
-  On 11 October the curator moved the coordinator from Opus 5.5 to Fable 5.1.
-  In September the curator had taken the coordinator off Fable, above all for
-  its way of talking, that of an essayist. So soon after the change the curator
-  asked that the replies follow ASD-STE100, a standard for simple technical
-  English, about halfway and not to the letter. The skill of the workers is
-  written in this way, and that had done their reports good.
-wrong: >-
-  A day later the curator called the replies very verbose and disliked them
-  against those of Opus. They were in the style of the record: noun phrases
-  strung together with commas, a sentence for each small point, and a short
-  remark hung on after a semicolon, such as "by his decision", "the way through
-  is his" or "a session cannot wake itself otherwise".
-why: >-
-  By the coordinator's account the standard had made it worse. It was on file
-  as "one instruction per sentence", and that multiplied the sentences. The
-  curator had also told the session at its start to read all messages between
-  the curator and Opus. The coordinator had read them, but for what they said
-  and not for how.
-done: >-
-  1. The coordinator looked at the same messages again for their form and named
-  the difference: natural sentences with contractions, a bold label only where
-  it helps, and an end when the point is made. Two sentences of the
-  coordinator's on the same matter, written twelve minutes apart, show the
-  change. Before: "one short current-state file, read whole every time and
-  rewritten whole, never appended: what is in flight, what each worker is on".
+  How the coordinator has to write to the curator, who reads on a phone, often
+  has the text read aloud, and answers by dictation.
+
+  The coordinator had run on Opus 5.5 since September, above all to get away
+  from the way in which Fable talks, like a clever essayist. On the morning of
+  11 October the curator put Fable 5.1 back into the seat, because Opus had
+  started a badly designed experiment. The question of the register came back
+  with it.
+course: >-
+  The order. After twenty minutes with Fable the curator asked for ASD-STE100,
+  a standard for simple technical English, "halfway" as before. The workers'
+  skill was written that way, and it had made the workers' reports clearer. The
+  coordinator put the order into POSITIONS, the file of the curator's
+  decisions, in words from the entry on how skills are written: one instruction
+  per sentence, short sentences, no shorthand. It left out that entry's limit
+  on length.
+
+  The model replies, read for the wrong thing. On the same morning the curator
+  twice told Fable to read the talk between the curator and Opus, first to say
+  what had gone wrong, then to "do the work right". That it was also meant as a
+  pattern for how to speak came out only a day later. The coordinator read all
+  of it, and took from it only what had been said.
+
+  The complaint. After a day of long replies in lists the curator called the
+  style very verbose, and asked whether the note on ASD-STE100 had caused it.
+  In part, said the coordinator, since one instruction per sentence had made
+  many sentences. It promised to match the short replies of Opus. The next
+  brief was shorter, but made of clipped fragments in two numbered lists, and
+  the curator liked it no better.
+
+  The comparison. The curator asked whether the coordinator had read the
+  replies of Opus as told. It had, and they were still in its context. Now it
+  looked at their form and said what differed. Opus wrote natural sentences
+  with contractions, used a bold label where it helped, and stopped. Its own
+  replies were dense noun phrases strung together with commas, and by its
+  account the standard had made that worse. It wrote the same report on the
+  state of the work again at once, and this one was "better". What still
+  disturbed was a header over every paragraph, and most headers went too.
+
+  The longer texts. The curator then ordered that Opus write the longer
+  reports. A page that the coordinator was just writing, a sorting of its rules
+  of work, showed another habit: a remark hung on after a semicolon, such as
+  "by his decision" or "the way through is his". An Opus worker sorted the
+  rules again without seeing that page. Its brief turned the dislikes into an
+  instruction: write as one explains something to a colleague, in short
+  paragraphs, with few headings, and avoid the things named here, with
+  examples. The annoying register seemed to be gone. But the curator could not
+  judge the rules on either page, because both named each rule only by a short
+  handle. The brief had given the worker the handles and not the texts, and a
+  better writer could not make up for that.
+
+  The slide back. Three hours after the better reply two long ones came within
+  a minute. The first held two choices without numbers inside a paragraph, so
+  that the curator could not answer with "3B". The second was a procedure in
+  seven steps, and the curator did not read it then. The curator hoped that the
+  overfull context was the reason, at 760K tokens, and ordered a compaction.
+
+  After it the choices had numbers and letters. But in three of the four, b was
+  to leave things as they were, and the curator asked whether that was useful
+  in an assistant. The curator also missed help in bringing the plan into
+  shape, remembered Opus as much better, and soon proposed the switch. The
+  coordinator agreed, because the work ahead was mostly writing.
+before_and_after: >-
+  Two sentences of the coordinator's on the same matter, twelve minutes apart,
+  before and after the comparison:
+
+  Before: "one short current-state file, read whole every time and rewritten
+  whole, never appended: what is in flight, what each worker is on ..."
+
   After: "Left to themselves, both models keep a short status file, a decisions
-  log, and a separate history, in the repo." When the curator still found it
-  heavier than Opus, it also dropped most headers.
+  log, and a separate history, in the repo."
 
-  2. It became a standing rule that an Opus worker writes the longer reports
-  and pages for the curator for as long as the coordinator runs on Fable. The
-  first such worker's brief asks for the way in which one explains something to
-  a colleague, and names what the curator dislikes: the remark after a
-  semicolon with the three phrases above as examples, dense noun phrases strung
-  with commas, and headers on every paragraph.
+  Contractions show the change best. Opus had used some 24 in 1,000 words on
+  the first morning. Fable used 4 in its first 900 words, before the order, and
+  then a single one in 4,100 words until the complaint. After the comparison it
+  was 17 in 1,000. Length alone was not the difference, since Opus had written
+  long replies too.
+outcome: >-
+  In POSITIONS: a longer report or page for the curator is written by an Opus
+  worker as long as the coordinator runs on Fable. And no remark is hung on
+  after a semicolon; a sentence ends where its point ends.
 
-  3. POSITIONS, the file of the curator's decisions, at that time also held the
-  rules on how the coordinator talks to the curator. The remark after a
-  semicolon went in there, with the same three examples, and with the rule that
-  a sentence ends where its point ends.
+  Only in the boot note, which the coordinator writes anew at every change for
+  its next start: "plain natural sentences with contractions, short, few
+  headers, no coda after a semicolon, no handles", and choices as numbered
+  options of one line each. So the description that had helped did not get a
+  lasting place.
 
-  4. In the evening of 12 October the curator moved the session back to Opus,
-  on the coordinator's advice too: briefs, texts for the curator and the
-  reading of pages lay ahead, and in these the curator had found Opus better.
-worked: >-
-  The curator called the first reply after step 1 better. Three hours later
-  there were two long replies again, with choices that had no number by which
-  to answer, and the curator did not read the second.
+  From the evening of 12 October the coordinator ran on Opus again. In the rest
+  of that evening the curator said nothing against the way in which its replies
+  were written.
 open: >-
-  What had made it slide back. The context held 759K tokens by then, and the
-  curator hoped that this was the reason. But after a compaction, at some 400K,
-  the curator found the replies overwhelming again, and then changed the model.
-  Whether it was the model, the full context or the standard was not settled.
-  The coordinator's new skill, written on 13 October, kept the standard
-  halfway, now with contractions and without remarks after a semicolon.
+  How much the order had to do with the stiff replies. That it made them worse
+  is the coordinator's own view. The model had changed only twenty minutes
+  before the order, and Fable wrote long lists with few contractions before it
+  too. The curator had asked about the standard but did not take the order
+  back, and it stayed in POSITIONS.
+
+  What had brought the slide back. A full context alone does not explain it:
+  the better replies were written at some 620K tokens, and the curator was
+  dissatisfied again at 404K. The one evening on Opus is too short to prove
+  that it was the model.
 from:
-  matter: 4e8a0e16-7fc9.9 5d736d17-2790.1,2 f94b213c-f8b4.1
-  wrong: >-
-    838e46df-f90f.2,4 bbee6003-c883.1 c2edd323-c8b8.3 814b58ad-5575.2
-    3ec96a53-42e4.3,4
-  why: 838e46df-f90f.3 561030f5-4717.1 c2edd323-c8b8.4,5 8bf3a2bf-6fa0.4,5
-  done: >-
-    8bf3a2bf-6fa0.6 3d7f139a-7c07.4 d6f18d3f-a3c0.2 814b58ad-5575.2
-    7bfd8f1c-6dca.1 b6a3b2c9-bd3b.1 0f915587-941c.1 539af113-b3d1.3
-    10721e09-1616.2 e669384e-d298.1
-  worked: 814b58ad-5575.1 6349b0c7-5835.1,3,13
-  open: 6349b0c7-5835.14 07935988-bc61.15,16
+  matter: 4e8a0e16-7fc9.8,9 ea6beabc-b6da.1 7845fa92-1acb.9
+  course: >-
+    5d736d17-2790.1,2 f94b213c-f8b4.1 d32cdc62-12e6.1,2 37bd052a-e01b.2,3
+    7bc3f372-88d9.2 838e46df-f90f.2,3,5 561030f5-4717.1,2 bbee6003-c883.1
+    76cbf159-301b.1 eeedf40d-012e.6 3767db71-092d.4 c2edd323-c8b8.3,4,5
+    8bf3a2bf-6fa0.4,5,6 287780df-875a.2 814b58ad-5575.1,2 7bfd8f1c-6dca.1
+    b6a3b2c9-bd3b.1 3ec96a53-42e4.1,3,4 539af113-b3d1.1 1e37a130-9abf.1
+    558ae364-4189.1 e1a1e35e-5f62.4,5,6,7 7208044a-70d5.3 6349b0c7-5835.1,3,14
+    83ad477f-495a.3,4,5,6,7,8 07935988-bc61.1,2,13,15,16 10721e09-1616.2
+    e669384e-d298.1,2
+  before_and_after: 3d7f139a-7c07.4 d6f18d3f-a3c0.2
+  outcome: 0f915587-941c.1 539af113-b3d1.3 6703adb7-72f2.1
+  open: >-
+    838e46df-f90f.5 561030f5-4717.1 8bf3a2bf-6fa0.5 7845fa92-1acb.9
+    6349b0c7-5835.14 07935988-bc61.16
 commits: >-
   0d7865f72d the standard for the replies, 51bf086211 who writes long texts,
-  93c24b8b2e the remark after a semicolon, f6bc1aa753 the new skill
-workers: a461696f9c27c6cde the brief that names what the curator dislikes
+  93c24b8b2e the remark after a semicolon, 5094ded2d9 the boot note with the
+  lesson
+workers: >-
+  a461696f9c27c6cde the Opus worker that sorted the rules again, with the brief
+  that names the dislikes
+docs: >-
+  coordinator/process-engineering/rule-sort.md,
+  coordinator/process-engineering/rule-sort-b.md
 phases: 47, 48
 kind: talk with the curator, models and effort, text that its reader cannot use

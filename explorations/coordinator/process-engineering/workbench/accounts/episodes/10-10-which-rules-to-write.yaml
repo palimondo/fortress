@@ -1,0 +1,145 @@
+episode: >-
+  Coordinator's rules of work, 73 in 249 places, sorted for a new skill:
+  leaving out what a model says it does by itself failed; a rule stayed if the
+  failure it guards against was on record
+when: 2026-10-10 to 2026-10-13
+matter: >-
+  How the coordinator works stood in many files: the protocol
+  (`explorations/protocol.md`), POSITIONS (the curator's decisions), FACTS
+  (what is true of the tree), a README, the boot note (what is in flight) and
+  the skill `coordinator`. On 10 October, when notes of the coordinator's had
+  been cleared out of the workers' skill, it offered to rewrite its own. The
+  curator wanted one home for these rules, the protocol retired, a lighter
+  start, and nothing lost that worked. The new text was to be a few principles
+  that lean on the model's habits, not hundreds of little rules. So which rules
+  have to be written down at all?
+course: >-
+  An Opus worker first made a map: 73 rules in 249 places. 71 had two homes or
+  more, and three said different things in different files. The skill had been
+  drawn from the older files, and none of these had been closed.
+
+  At the curator's wish the coordinator then listed its kinds of work, eleven
+  of them, and assigned them to its roles. The curator found the roles
+  over-engineered and set a principle instead: the skill holds only what the
+  model would not do without it. What it does by itself was to be found by
+  asking fresh sessions of Fable 5.1 and Opus 5.5 (`10-11-model-baseline`).
+
+  By their answers the coordinator, then on Fable, sorted the 73 rules and
+  dropped 14 as habits. An Opus worker, asked to sort them afresh, dropped 15.
+
+  The curator wondered why habits should stand in so many places, and supposed
+  that a rule is copied when it has been broken. A Sonnet scout, a worker who
+  only searches the past talk and git, traced ten of the rules. Of 46 copies 9
+  followed a failure and 13 a request. 23 were moves: the protocol was
+  rewritten or a skill drawn from it, and the old text stayed. In four of the
+  nine failures the broken rule already stood in a file read at each start.
+
+  The curator commented on the coordinator's list in 19 places and hardly
+  recognised a rule. Both lists showed only the handles, the short names that
+  the map had given the rules. "He decides what is committed; a batch run waits
+  for his yes; a bare go starts background work only" stood for about five
+  sentences, and the curator took it to mean being asked about every commit.
+  The second sorter had noted that it knew nothing but the handles. The
+  coordinator had not passed this on.
+
+  The comments also gave reasons that stood in neither the handles nor the
+  interview. Tables are forbidden because the phone shows them as one line that
+  scrolls sideways. The dialog tool is forbidden only because it times out
+  there after about a minute, so that rule ends when this is mended. The
+  curator's remarks are held while they read, because a model by itself answers
+  each at length.
+
+  When the curator objected that its reply passed over these reasons, the
+  coordinator withdrew the drops. The interview tells what a model says it
+  would do, the record what it did, and the two differ on the rules that
+  matter. By the new test a rule stays if the failure it guards against is on
+  record. The skill was to get lighter by one home for each rule, and to be
+  written from the full texts. The curator did not answer to this test, and the
+  work went on by it.
+
+  Half an hour later the coordinator broke two rules that had been on the list
+  to drop. Asked how long the entries of FACTS are, it measured them, though it
+  had read three minutes before that the map holds these numbers. The wish had
+  looked like an order to measure, and not like a question to the record. Then
+  it wrote "an hour before" for the three minutes, with the rule to read the
+  clock loaded from four files. Nine more times from feel followed within 18
+  hours, four of them in the very command that read the clock.
+
+  In the night to 13 October an Opus worker drew up the plan: 40 rules to keep,
+  the failures behind them, and facts that spare other rules, such as that the
+  curator reads on a phone. That day the curator settled what stands where.
+  FACTS and POSITIONS hold the project only, and stay because workers' briefs
+  quote them. How the two work together goes into the coordinator's skill. How
+  workers use the record stays in theirs, `fortress-repo`. An outline came
+  first, so that each entry that moved had a section waiting.
+outcome: >-
+  The skill was written that evening (`10-12-coordinator-skill-written`). It is
+  arranged by kinds of work after all: a core that is always loaded, and six
+  parts, each loaded for its work. This time the old homes were closed: 62
+  entries left FACTS and POSITIONS once the skills held them, and the protocol
+  became a pointer. The curator skimmed the skill and approved it.
+
+  The method stands in the skill's part on rewriting skills: keep a rule if its
+  failure is on record, interview each new model, and drop nothing on the
+  interview alone. The interview did show where a rule is needed, since both
+  models would put dates on every line of the record and run all tests before a
+  change.
+
+  The two broken rules are now tied to the act before which they are needed:
+  search the record before asking the curator or measuring anything, and read
+  the clock in a call of its own before writing a time.
+
+  The wish for a few principles was not met. The first sort had promised 10K
+  characters, and the skill has 41K, as many as the old one, though it took in
+  the protocol too.
+open: >-
+  The test sees only failures that somebody has written down. The rule not to
+  ask again for what a yes already covers was left out, since the scout had
+  found no failure. Hours after the plan was written, the coordinator reported
+  having broken this rule in the night. It stayed out all the same.
+
+  The 40 rules held two that clash: no option may be to do nothing, and a
+  question says what a no costs. The curator met this on the first evening with
+  the skill and had it held for later.
+
+  Whether the new wording is followed was not yet seen.
+
+  A file on what the curator knows and where the gaps are, wished for in the
+  comments, was not begun.
+from:
+  matter: >-
+    530605e7-82b4.1,8 b262eef1-0187.2,4,9 f6e9b448-ce0c.1 4e8a0e16-7fc9.12,13
+  course: >-
+    d8e01500-eff2.1,3,7 981ab1f6-4fec.3,4 0feda601-14b8.3,4 7bc3f372-88d9.11
+    b75197b1-729d.3,4,6,9,12,15 6ab52783-1c75.2 3ec96a53-42e4.1 77bbcb09-5a8d.1
+    69a5bd89-cdb5.1,2 252b47a0-6032.1,2 b06809a1-2552.2 16ea13e4-054e.1,3
+    bb6e1e70-08f8.1,3,4 4151ba49-8883.1,2,3,4 558ae364-4189.1 650a271c-f9ef.1
+    44a6443b-8af6.1,3 2e407593-3649.1,3 168b2bd4-643b.6 dfbf310c-82d5.1,2,3,4
+    b54ec207-0063.2 5144ca2a-b7fd.1,2 a94d86d0-e0f3.2 90e02ef3-8013.1,2
+    c1eecf08-1441.1,2 e669384e-d298.5 04810d95-7af0.2,3 c3fb8bcd-ce73.1,2,3
+    e0cadaf4-325d.1,2
+  outcome: >-
+    7e446739-11b9.5,14 97c408c6-d85c.3,4 c12a3ee9-54a2.2,5 44bb17d4-42e2.5
+    6ab52783-1c75.2
+  open: 83025a87-55bf.9,10 7176cccb-1f64.1,3 529d2359-b1d3.2,6
+commits: >-
+  c8f0e20af6 the count, da0de32821 4eb2cbe614 the two lists, 7f72067527 the
+  copies traced, 5094ded2d9 the new test in POSITIONS, 6f89ced1e8 the plan with
+  the 40 rules, 45c6412258 44972dd061 5d93ab1225 wrong times put right,
+  912228df2f the writer's task, 7b434aae52 f6bc1aa753 the new skill, 1632b5dfa7
+  fe4dcc1e4e the old homes closed
+workers: >-
+  a826f7eb7afd0ed87 the count, a461696f9c27c6cde the second list,
+  ae2692ef967693f90 the copies, a31368baf41291624 the plan, a3b680abef7bedc00
+  the check of the skill against the list
+docs: >-
+  coordinator/process-engineering/coordinator-shape.md,
+  coordinator/process-engineering/rule-sort.md,
+  coordinator/process-engineering/rule-sort-b.md,
+  coordinator/process-engineering/duplicated-rules-evidence.md,
+  coordinator/process-engineering/coordinator-rewrite-plan.md,
+  coordinator/process-engineering/coordinator-writer-task.md
+phases: 47, 48
+kind: >-
+  skills and rules of work, one thing in several places, rule known and not
+  followed

@@ -230,7 +230,7 @@
   2026-10-13:
     what: >-
       FACTS was cut from 258K to 90K characters. The episode
-      10-12-record-consolidation has this.
+      evidence/before-the-rewrite/10-12-record-consolidation has this.
   2026-11-16:
     what: The boot no longer reads INDEX, which is only searched since.
     commits: 8b16560989
@@ -842,7 +842,7 @@
       The batch workflow had bypassed the writer and pasted the rungs' notes
       into the skill, with the coordinator's question numbers in 19 places.
       Since then only the writer writes skill text, after each landing. The
-      episode 10-10-agenda-in-skills has this.
+      episode evidence/before-the-rewrite/10-10-agenda-in-skills has this.
     from: 3e3db9cc-6f77.1,4 d3eff67f-ec0e.1,2,5 530605e7-82b4.2,3,4
 10-06-worker-open-questions:
   2026-10-10:
@@ -934,7 +934,7 @@
     docs:
       "coordinator/process-engineering/question-walkthrough-2026-12-25/\
       evidence/10-where-the-briefings-lost-the-facts.md"
-10-10-coordinator-skill-rewrite:
+10-10-which-rules-to-write:
   2026-10-14:
     what: >-
       The curator's held remarks went into the new skill, among them the form
@@ -947,6 +947,11 @@
       The profile of what the curator knows was made. The episode
       10-16-curator-profile has this.
     commits: 43dea0a6f1 77467c2c52
+  2026-11-16:
+    what: >-
+      A post-mortem took up why a loaded rule is not followed. The episode
+      11-16-skill-parts-not-loaded has this.
+    docs: coordinator/postmortem-2026-11-16-light-boot/ANALYSIS.md
 10-12-record-consolidation:
   2026-10-22:
     what: >-
@@ -959,18 +964,6 @@
     docs:
       "coordinator/process-engineering/record-consolidations-2026-12-23/\
       REPORT.md"
-  2026-11-24:
-    what: >-
-      FACTS stood at 427K characters, mostly by new entries at the length at
-      which they were first written, 339 in place of 157. The rule for a good
-      entry had reached the coordinator's skill and never the batch script. The
-      episode 11-24-facts-grew-back goes on from there.
-    docs:
-      "coordinator/postmortem-2026-11-24-record-regrowth/evidence/\
-      pilot-review/b-size.md,
-      coordinator/process-engineering/record-consolidations-2026-12-23/\
-      REPORT.md"
-10-12-rule-weakened-by-retelling:
   2026-11-09:
     what: >-
       A post-mortem on the static numerals missed its matter twice, since its
@@ -984,18 +977,22 @@
     from: efd2d247-3050.1 9a1f8aec-1d65.2
   2026-11-24:
     what: >-
+      FACTS stood at 427K characters, mostly by new entries at the length at
+      which they were first written, 339 in place of 157. The rule for a good
+      entry had reached the coordinator's skill and never the batch script. The
+      episode 11-24-facts-grew-back goes on from there.
+
       The curator ordered a second post-mortem on the static numerals, on all
       the places that had led the work astray. It was never made.
 
       October's method was retold from a summary again, and entries were lost
       by it. The episode 11-24-october-method-retold has this.
+    docs:
+      "coordinator/postmortem-2026-11-24-record-regrowth/evidence/\
+      pilot-review/b-size.md,
+      coordinator/process-engineering/record-consolidations-2026-12-23/\
+      REPORT.md"
     from: 82d5bce8-40f0.4
-10-12-rules-loaded-and-broken:
-  2026-11-16:
-    what: >-
-      A post-mortem took up why a loaded rule is not followed. The episode
-      11-16-skill-parts-not-loaded has this.
-    docs: coordinator/postmortem-2026-11-16-light-boot/ANALYSIS.md
 10-13-asks-without-a-choice:
   2026-10-16:
     what: >-

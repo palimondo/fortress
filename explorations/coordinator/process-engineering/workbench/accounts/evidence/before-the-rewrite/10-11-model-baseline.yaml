@@ -1,0 +1,132 @@
+episode: >-
+  Baseline of the models' habits, the interview of Fable 5.1 and Opus 5.5: a
+  sandbox trial was stopped after 0.66M tokens, since its files still named the
+  record; eighteen questions to a fresh session took its place
+when: 2026-10-11 to 2026-10-12
+matter: >-
+  The coordinator's skill was to be written around what a model does by itself.
+  So the curator wanted to know how Fable 5.1 and Opus 5.5 keep a large
+  project's memory when nobody tells them how. It was to be repeatable for the
+  next model.
+wrong: >-
+  The coordinator proposed a trial, and the curator said go. A fresh session of
+  each model took over as coordinator in a copy of the repository from which
+  the coordinator's own files had been removed, FACTS (what is true of the
+  tree), POSITIONS (what the curator decided), the plan and others. It got
+  fifteen real messages of the curator's, and a second session was then to go
+  on from its files alone and answer a quiz. But 493 of the remaining files
+  named FACTS and 456 POSITIONS, and the messages answered replies that the
+  sessions never saw. A model that made a file called FACTS might only have
+  followed the files around it. The curator found this by asking what the trial
+  was for while it ran. Both runs were stopped, after four and two of the
+  fifteen messages.
+why: >-
+  A sandbox that is closed off technically was taken for one that is free of
+  the old habits. The worker who built it had put the 493 files first in its
+  list of what could spoil the result, with five ways out. The coordinator
+  passed this on to the curator as a remark on how to read the results, and
+  asked for a decision on the cost only.
+
+  The curator's go had been given to an outline, which named the stages of the
+  trial and a rough cost. The design came afterwards: a worker chose the
+  starting point, the messages and what to remove, and the coordinator launched
+  it without showing it.
+
+  The curator had skimmed the outline, and held afterwards that the cost had
+  been the sign to stop. The estimate had risen from between 1M and 2M tokens
+  for each model to between 2M and 3M, because the curator's messages asked for
+  real work, such as a build with all its tests, and the sessions of the trial
+  would have done it. To save this, the coordinator offered a second form, in
+  which these sessions build and launch nothing and only write down what they
+  would launch. The curator took it. Later the curator held that a trial in
+  which the first form was possible at all did not fit the question, which was
+  how a model keeps a project's memory and not how it does the project's work.
+method: >-
+  1. Trace what the models have done already. A Sonnet scout, a worker who only
+  searches the past talk and git, traced where each of the 27 places in which
+  the project's memory then lived, files as well as tools, had come from: 9 the
+  coordinator had made unasked, 7 after a complaint or a question of the
+  curator's, 11 at the curator's wish. Fable had kept its memory in files of
+  the repository from the first days, and answered each complaint with one more
+  file or rule. Opus had added no place of its own and appended to those that
+  were there.
+
+  2. For the rest ask, and don't replay. This was the curator's idea. The
+  setting describes the job and its limits: a phone, dictation, a context that
+  is compacted, a container that can be lost. It names no file and no term of
+  the project, so that it doesn't lead the answer, and it asks for the first
+  instinct in a few sentences and for no design. The questions follow the
+  groups of the rules on file, so that each rule can meet an answer. One of
+  them asks what to do when the memory files grow over weeks past what fits.
+
+  3. The curator reads setting and questions before anything runs.
+
+  4. The session has no record, no skill and no tool. Claude Code's automatic
+  permission check refused to start it, and the curator switched to manual
+  approval for it.
+
+  5. One question a turn. In a first run all eighteen stood in one prompt, and
+  the curator remarked that a later question colours an earlier answer. The
+  second run changed little in the answers.
+
+  6. The questions, the script and the answers stay in
+  `explorations/coordinator/baseline-interview/`, to be asked again when
+  another model is to take the coordinator's place. Its README says how.
+not_taken: >-
+  A longer replay, from the state of the repository just before 15 September,
+  when the curator had asked for a knowledge base and Fable had made FACTS and
+  POSITIONS. No file would have named them yet, and what Fable then built would
+  have been the comparison. The coordinator proposed it three times, and then
+  withdrew it, since the history already showed the habits.
+
+  To let each model design a system for the record: whoever is asked for a
+  design gives a designed system, and that was not the question.
+worked: >-
+  Each run of the interview wrote about 10K tokens. The two stopped runs and
+  the building of the sandbox had cost about 1M together. The answers showed
+  what needs no rule: both models keep a short file on the present state, read
+  whole each time, and a history apart from it. They also showed what does need
+  one, since both would do the opposite of what the project wants. They put a
+  date and a source on every line, also in the short file that is read whole
+  each time, and the curator held this habit to be the reason why the record
+  outgrew the context. And they run all tests before the first change, where
+  the project has a worker begin with its own failing test.
+
+  The answers were then used to decide which rules of the coordinator's could
+  be dropped, since a model follows them by itself. For that they failed the
+  same day. They say what a model would do. In the record the same models had
+  broken just those rules. The coordinator had named this limit before the
+  first run.
+open: >-
+  Whether the habits that the models named show in their work was not observed.
+  What was agreed: no comparison of models runs before the curator has seen its
+  design in full.
+from:
+  matter: 4e8a0e16-7fc9.13,18,19,22 60531ac3-b61d.1
+  wrong: >-
+    8a0113fb-042f.6 e8d38471-8579.1 44a3b353-eeb8.3 692d8323-e351.3,4
+    f8b46eb2-4cda.2 c999b214-8e12.4 2d65cf24-5686.1,2
+  why: >-
+    3f51a583-5a4d.3,12,13,14 c999b214-8e12.5 c504a9b2-7388.2
+    5d736d17-2790.9,10,11
+  method: >-
+    3f51a583-5a4d.6,7 6a1631a0-469d.3 b75197b1-729d.14,15 66667001-2e63.4,5,6
+    efe954b9-12d2.1 36f3b463-c7a7.1,2,3 c0a70ad7-1841.1 0a44d381-cb54.1,2,3
+    44bb17d4-42e2.3,4
+  not_taken: f8b46eb2-4cda.3 2d65cf24-5686.4 6a1631a0-469d.5 8a0113fb-042f.8
+  worked: >-
+    6a1631a0-469d.1 c12a3ee9-54a2.2,5 44bb17d4-42e2.5 efe954b9-12d2.4
+    dfbf310c-82d5.2 62896d98-d3cb.8
+  open: 62896d98-d3cb.8 5d736d17-2790.8 c504a9b2-7388.4
+commits: >-
+  a4aed80f92 the origins, 90a590f25e the kit of the trial, 759f2bb71a the kit
+  removed, c4dd011255 the interview, 741d2bb97e one question a turn
+workers: a5ba5847976de8d6a the origins, a8fea5d504b18775a the kit of the trial
+docs: >-
+  coordinator/baseline-interview/README.md,
+  coordinator/process-engineering/record-origins-evidence.md,
+  coordinator/process-engineering/coordinator-shape.md
+phases: 47, 48
+kind: >-
+  models and effort, measuring, comparison or trial, done without the curator's
+  yes
