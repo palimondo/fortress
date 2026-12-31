@@ -1,0 +1,39 @@
+(* A method with static parameters of its own, under a clause on the type's: where the clause fails, the inherited one runs, and one beside it. *)
+component GenMeth
+export Executable
+trait Shows end
+object Word extends Shows end
+object Plain end
+trait Base
+  gen[\U\](u: U): String = "base"
+  fun[\U\](self, u: U): String = "base"
+end
+trait Mid[\T, nat n\] extends Base
+  gen[\U\](u: U): String where { T extends Shows } = "mid"
+end
+object Bag[\T, nat n\](t: T) extends Mid[\T, n\]
+  gen[\U\](u: U): String where { n > 0 } = "own"
+  fun[\U\](self, u: U): String where { n > 0 } = "own"
+end
+object Typed[\T\](t: T) extends Base
+  gen[\U\](u: U): String where { T extends Shows } = "own"
+  fun[\U\](self, u: U): String where { T extends Shows } = "own"
+end
+object Alone[\T, nat n\](t: T)
+  two[\U\](u: U): String where { T extends Shows } = "type"
+  two(u: String): String where { n > 0 } = "size"
+  two(u: ZZ32): String = "any"
+end
+asBase(b: Base): String = b.gen(1) || " " || fun(b, 1)
+run(): () = do
+  a = Bag[\Word, 1\](Word)
+  println(a.gen(1) || " " || fun(a, 1) || " " || asBase(a))
+  b = Typed[\Plain\](Plain)
+  println(b.gen(1) || " " || fun(b, 1) || " " || asBase(b))
+  c = Bag[\Word, 0\](Word)
+  println(c.gen(1) || " " || fun(c, 1) || " " || asBase(c))
+  d = Bag[\Plain, 0\](Plain)
+  println(d.gen(1) || " " || fun(d, 1) || " " || asBase(d))
+  println(Alone[\Word, 1\](Word).two(1) || " " || Alone[\Word, 1\](Word).two("s") || " " || Alone[\Word, 0\](Word).two("s"))
+end
+end

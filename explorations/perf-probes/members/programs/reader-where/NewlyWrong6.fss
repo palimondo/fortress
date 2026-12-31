@@ -1,0 +1,31 @@
+(* An inherited method and an own one that is more specific only under its clause, called with an argument of the wider static type: by the object, in a generic function, by the supertrait; and at sizes and with another number of conditions. *)
+component NewlyWrong6
+export Executable
+trait Shape end
+object Ring extends Shape end
+object Sq extends Shape end
+trait Base
+  kind(a: Shape): String = "base"
+end
+object Bag[\V\](v: V) extends Base
+  kind(a: V): String where { V extends Shape } = "own"
+end
+trait Mid[\V\] extends Base
+  kind(a: V): String where { V extends Shape } = "own"
+end
+object Leaf[\V\](v: V) extends Mid[\V\] end
+object LeafRing extends Mid[\Ring\] end
+gen[\U\](h: Bag[\U\], s: Shape): String = h.kind(s)
+mid[\U\](h: Mid[\U\], s: Shape): String = h.kind(s)
+base(h: Base, s: Shape): String = h.kind(s)
+bound[\U extends Shape\](h: Bag[\U\], s: Shape): String = h.kind(s)
+run(): () = do
+  r: Shape = Ring
+  s: Shape = Sq
+  b = Bag[\Ring\](Ring)
+  println(b.kind(r) || " " || gen(b, r) || " " || bound(b, r) || " " || base(b, r) || " " || mid(Leaf[\Ring\](Ring), r) || " " || base(LeafRing, r) || " " || LeafRing.kind(r))
+  println(b.kind(s) || " " || gen(b, s) || " " || bound(b, s) || " " || base(b, s) || " " || mid(Leaf[\Ring\](Ring), s) || " " || base(LeafRing, s) || " " || LeafRing.kind(s))
+  c = Bag[\Object\](Ring)
+  println(c.kind(r) || " " || gen(c, r) || " " || base(c, r) || " " || mid(Leaf[\Object\](Ring), r))
+end
+end
