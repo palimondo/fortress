@@ -1,0 +1,33 @@
+episode: The coordinator reads FACTS by the first sentences
+when: 2026-11-30 to 2026-12-31
+matter: >-
+  The coordinator needs the facts in view when it plans and decides. A boot that read FACTS, the decisions and the index of
+  notes whole took 590K tokens on 24 November. The shorter boot in use read, beside the decisions, only the 49 facts that they
+  cite.
+why: >-
+  Shorter entries were not the way. In 30 long entries that a worker labelled sentence by sentence only about 5 percent was
+  history, and the rest was claims, conditions, mechanisms and evidence. But every entry began with a sentence in bold. The
+  project memory of Claude Code works in that way: an index is loaded at the start, and a text is read when it is needed.
+done: >-
+  The curator decided on 30 November that the coordinator reads these openings and fetches an entry whole before it acts on it.
+  In the same 30 entries the opening told in 26 at least partly when the rest is needed, and in 19 the rest changes what a
+  reader does. So the opening is an index and no substitute. The entries were first sorted to one subject each, since an opening
+  cannot stand for four, and the openings rewritten, from 62K to 47K characters. Since 5 December the boot reads every opening,
+  and whole only the facts that the decisions cite. That morning the coordinator had cut it to the openings of the cited facts
+  alone, against an order of 17 November, and took it back.
+worked: >-
+  In part. Every fact is in view at each boot. But the boot did not get smaller, since the openings came on top of the decisions
+  and of the facts under them, and these grew: 260K tokens on 6 December, about 350K by Christmas. A boot of 29 December that
+  took only the openings, and the decisions by their titles, ended at 242K.
+open: >-
+  Whether that short boot becomes the rule. Its risk is a decision missed because only its title was read, and nobody has
+  counted that. In the two days after it the coordinator printed one decision whole.
+from:
+  matter: 3fffa212-25c9.1 566e1f6e-2cfd.2 cca6f58c-3f8d.1
+  why: 27d52bcc-e92b.2,8 0d7ba7f5-29e4.3
+  done: bc4dfa5c-8516.2,6 27d52bcc-e92b.6,7 db1993b9-c261.29 2cd376aa-cc0d.1 6418241e-0df6.3 cd3e4161-dd19.1
+  worked: ebf95d65-f6bd.1,3 a9765526-469f.3 4d046b3e-3719.2
+commits: 001b9f1876 openings printed, 5e335f6f88 cited facts by openings, fff9c360b8 reverted, c3e01466ef the boot as it stands
+docs: coordinator/experiment-2026-11-30-unskilled-fable/REPORT.md, coordinator/overnight-2026-12-04/REPORT.md, coordinator/process-engineering/kaizen-timeline-2026-12-31/evidence/the-boot-since-summer.md
+phases: 78, 79, 80, 108
+kind: a boot that fills the context, reading less instead of writing shorter
