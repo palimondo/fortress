@@ -1,10 +1,7 @@
 episode: >-
-  Questions for the curator out of a climb batch were lost on the way to PLAN:
-  seven of batch 6 stood only in the ledger and the handover. Now each agent
-  hands them in by a field, `forPavol`, and the gather, the agent that merges
-  the rungs, files them in PLAN. What stood outside the field was lost as
-  before, and in batches 6.5, N and 6.5b a question was filed as open that the
-  record had already answered
+  Questions for the curator lost on the way from a climb batch to PLAN; now
+  each agent hands them in by the field `forPavol`, and the gather files them
+  in PLAN. What stood outside the field was lost as before
 when: 2026-09-27 to 2026-09-29
 matter: >-
   PLAN, `explorations/coordinator/PLAN.md`, says what is to be done. One of its
@@ -136,4 +133,6 @@ docs: >-
   reviews/batch-6.5-review.md, reviews/batch-N-review.md,
   reviews/batch-6.5b-review.md, coordinator/climb-batch-workflow.md
 phases: 27, 28
-kind: a result that no step carries on, a settled question asked again
+kind: >-
+  climb batch, questions and decisions of the curator, the curator's word lost
+  or bent

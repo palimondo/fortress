@@ -1,8 +1,7 @@
 episode: >-
-  Model of a worker launched by hand: two ran on Fable, whose weekly limit is
-  short, since a launch without a `model` argument takes the model of the
-  session; since then a Fable worker needs the curator's yes each time, and a
-  first wording that could have sent workers down to Sonnet was mended
+  Model of a worker launched by hand: without a `model` argument it takes the
+  session's, so two ran on Fable, whose weekly limit is short; since then a
+  Fable worker needs the curator's yes
 when: 2026-09-20
 matter: >-
   The coordinator ran on Fable, the largest model, for which the curator's
@@ -78,6 +77,4 @@ workers: >-
   a77a4638b6b0dac50 the index on Fable, abbf3d9b2056f8de8 the brief on Fable,
   a2ba9c83ad81458f4 the follow-up on Opus
 phases: 19
-kind: >-
-  a default that nobody had set, a rule worded by its letter, which model does
-  what
+kind: models and effort, workers and briefs, practice that nobody decided

@@ -1,9 +1,7 @@
 episode: >-
-  POPL 2019 paper, the last word of Fortress's designers on the type system: a
-  worker had searched it for one question and the record knew it only by that
-  note, so a rule that the paper gives up as unproven was decided from older
-  texts and judged faithful; read whole, it replaced three answers of the
-  curator's
+  POPL 2019 paper, the last word of Fortress's designers on the type system,
+  known to the record only by a worker's note; read whole, it replaced three
+  answers of the curator's
 when: 2026-09-29
 matter: >-
   "Polymorphic Symmetric Multiple Dispatch with Variance" by Park, Hong, Steele
@@ -158,5 +156,4 @@ docs: >-
   reviews/plain-beside-generic-judgement.md, reviews/mie-probes/literature.md,
   reviews/popl2019-provenance.md
 phases: 32
-kind: >-
-  a source known only at second hand, decisions checked against their sources
+kind: Fortress itself, the record, claim without a look

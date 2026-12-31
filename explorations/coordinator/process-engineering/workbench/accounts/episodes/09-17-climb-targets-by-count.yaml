@@ -1,8 +1,7 @@
 episode: >-
-  Climb targets: rungs were chosen by the first missing name at which most test
-  programs stop, a count that does not say what a rung unblocks; a recount of
-  all missing names in each program, and then of the names that microGPT itself
-  uses, showed that the small rungs do not lead to microGPT
+  Climb targets chosen by a wrong count, the first missing name at which a test
+  program stops; a count of all missing names showed that the small rungs do
+  not lead to microGPT
 when: 2026-09-17 to 2026-09-19
 matter: >-
   The compiler's library lacks many names that the interpreter's library has.
@@ -95,4 +94,4 @@ docs: >-
   coordinator/next-climb.md, coordinator/next-climb/candidates.md,
   coordinator/CLIMB-BATCH-1.md, compile-ladder/CLIMB.md
 phases: 14, 15, 18
-kind: how work gets chosen, a count that measures something else than the goal
+kind: climb batch, wrong measure for the goal

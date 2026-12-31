@@ -1,11 +1,7 @@
 episode: >-
-  The held list while the curator reads ("restate and hold"): a reply gave the
-  curator's own message back as eight points, since the protocol had lost the
-  limit of three lines, and the file held the points without the reply of the
-  coordinator's that they answered, so that a compaction would have lost this.
-  Now a reply names new points only, in three lines at most, and the file gives
-  with the points the time of the curator's message, by which the transcript
-  has the exact words
+  The held list while the curator reads ("restate and hold"): replies gave the
+  curator's own message back as eight points; now they name new points only, in
+  three lines at most, and the file gives the time of the curator's message
 when: 2026-09-27
 matter: >-
   When the curator reads a row of long messages from the top and answers while
@@ -86,5 +82,4 @@ docs: >-
   coordinator/README.md
 phases: 27, 28
 kind: >-
-  a rule followed by its letter, a word lost when a rule was retold, what a
-  compaction loses
+  talk with the curator, rule followed by its letter, rule lost in a rewrite

@@ -1,8 +1,7 @@
 episode: >-
-  The boot after a compaction was skipped twice in two days, both times when no
-  "boot up" of the curator's had come with it: the coordinator went on by the
-  summary and broke rules that were on record; since then a SessionStart hook
-  orders the boot first
+  The boot after a compaction skipped twice in two days, both times when no
+  "boot up" of the curator's had come with it; since then a SessionStart hook
+  orders the boot
 when: 2026-09-26 to 2026-09-27
 matter: >-
   After a compaction the coordinator has only a summary of the long
@@ -83,4 +82,4 @@ commits: >-
 workers: a88f6e85f4400325a the count of the context
 docs: reviews/coordinator-context-2026-09-27.md
 phases: 22, 28
-kind: a step skipped after a compaction, a hook in place of a rule
+kind: boot and context, rule known and not followed

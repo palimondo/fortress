@@ -1,10 +1,7 @@
 episode: >-
   The diagonal matrix of microGPT (`Diag`), or how a choice stays between the
-  two ways that somebody wrote down first: for nine days every worker and the
-  coordinator chose between a fast special object and a slow true matrix; the
-  library's own way, a method that a subtype overrides, gives both and was
-  found only through the curator's questions. Three rules for briefs and design
-  choices came of it
+  two ways that somebody wrote down first: the library's own way, a method that
+  a subtype overrides, was overlooked for nine days
 when: 2026-09-24 to 2026-09-26
 matter: >-
   microGPT scales each row of a matrix by a number of its own, which it writes
@@ -135,6 +132,4 @@ docs: >-
   run-c4/probes/vocabulary/diag-override.md, reviews/c4-flatarrays-review.md,
   reviews/spec-change-form.md, reviews/spec-refused-examples.md
 phases: 20, 22
-kind: >-
-  a choice between the ways that somebody wrote down first, the library's own
-  practice overlooked, a brief that names the solution
+kind: Fortress itself, workers and briefs, brief that misleads

@@ -1,8 +1,6 @@
 episode: >-
   Process records: how eight microGPT runs had found their way, with what they
-  tried and dropped, was recovered from the transcripts in one common format.
-  The coordinator had twice planned to check the results once more, where the
-  curator wanted the course of the exploration kept
+  tried and dropped, recovered from the transcripts in one common format
 when: 2026-09-09
 matter: >-
   Two more runs that wrote microGPT, a small language model, in Fortress were
@@ -112,5 +110,4 @@ docs: >-
   process-records/FORMAT.md, process-records/07-run-b.md,
   run-b/probes/RECOVERED-OUTPUTS.md
 phases: 10
-kind: >-
-  record of how work was done, transcripts as a source, a task described back
+kind: studies of the past work, new way of working

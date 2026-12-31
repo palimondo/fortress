@@ -1,8 +1,7 @@
 episode: >-
   Committing a worker's evidence: a copied scratch folder brought 85 MB of
-  interpreter caches into main and had to be taken out of its history, and the
-  index of a post-mortem held 692K of the transcript once more; since then
-  files enter by name, and an index points and does not copy
+  interpreter caches into main, and an index held 692K of the transcript once
+  more; since then files enter by name, and an index points and does not copy
 when: 2026-09-19 to 2026-09-20
 matter: >-
   Workers do their experiments in a scratch folder outside the repository. What
@@ -103,4 +102,4 @@ workers: >-
   its script
 docs: coordinator/postmortem-2026-09-19/evidence/README.md
 phases: 19
-kind: what is committed, a copy in place of a pointer
+kind: the record, store that only fills

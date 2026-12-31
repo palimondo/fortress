@@ -1,9 +1,7 @@
 episode: >-
-  Workers who do not use the record (FACTS, INDEX, the map of the tree): the
-  batch script only advised it, and ever fewer did so. Since climb batch 6b the
-  planner picks out of the record what each rung needs, a mission briefing, and
-  reading it is step 1. Nearly all read it whole, yet a third of the mistakes
-  found afterwards were about something that stood in the agent's own briefing
+  Workers who do not use the record (FACTS, INDEX, the map of the tree): now
+  the planner picks out what each rung needs, a mission briefing, and reading
+  it is step 1; a third of the mistakes were still about something in it
 when: 2026-09-27 to 2026-09-29
 matter: >-
   The project keeps a record so that a worker does not find out anew what is
@@ -202,6 +200,4 @@ docs: >-
   coordinator/climb-batch-workflow.js, coordinator/climb-batch-workflow.md,
   coordinator/tools/facts-extract.sh
 phases: 27, 28
-kind: >-
-  a rule written where no step reads it, knowledge on file that is not used, a
-  remedy that was measured
+kind: workers and briefs, the record, on file and not used

@@ -1,10 +1,7 @@
 episode: >-
   Nine steps for a question of what the language should mean (the examination
-  method): what the shift operators `LSHIFT` and `RSHIFT` give for a count that
-  is too large or negative had been decided by a rung from a look at two
-  programs and a search for the operators' names; the specification, the
-  library's family, other languages and the history, gathered before the
-  choice, gave another answer, and the steps went into the protocol
+  method), made after `LSHIFT` and `RSHIFT` had been decided from a look at two
+  programs
 when: 2026-09-22
 matter: >-
   Climbs and reviews keep meeting questions that the specification does not
@@ -65,7 +62,7 @@ method: >-
   what the rung had left out. By the coordinator's word it had only the
   measurements, and a search of the specification that ended at the operators'
   names.
-first_answer: >-
+first_try: >-
   The first choice broke this order, and it was replaced on the same day. It
   was made while the worker on the history, step 7, was still out, and step 6
   had listed what other languages do without asking why. By this choice every
@@ -119,7 +116,7 @@ from:
   method: >-
     60a134a4-f030.1,4,5 d895cfd7-7b35.1,2 e18892cf-585d.1 0fa61415-f6aa.2,3,4,8
     4b465c8f-eb4f.2,3 ed8fcc6c-21e5.4,6 e267e88e-3c5b.1,2
-  first_answer: >-
+  first_try: >-
     2082dd2c-4451.3,4 60a134a4-f030.2 d895cfd7-7b35.3 eef21261-fd90.1,2,4
     adfd1ba5-440c.1,2,3 56c1004f-211f.1 ed8fcc6c-21e5.2
   worked: >-
@@ -138,5 +135,5 @@ docs: >-
   compile-ladder/rung-integral-ops/shift-history.md
 phases: 20
 kind: >-
-  how a question of the language is examined, a decision before the reading was
-  done
+  Fortress itself, questions and decisions of the curator, claim without a
+  look, new way of working

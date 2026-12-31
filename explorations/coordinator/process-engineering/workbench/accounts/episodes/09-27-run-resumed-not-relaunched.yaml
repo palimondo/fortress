@@ -1,8 +1,7 @@
 episode: >-
   Workflow run killed by a restart, resume or relaunch: FACTS said for nine
-  days that a run is "relaunched, never resumed", a rule made from one case
-  with nothing to resume and never tried; at the first try the results of all
-  finished agents came back
+  days "relaunched, never resumed", a rule from one case; at the first try the
+  results of all finished agents came back
 when: 2026-09-27
 matter: >-
   The platform restarted the process of the coordinating session at 12:09 UTC.
@@ -85,5 +84,4 @@ docs: >-
   coordinator/interrupt-archaeology/judgement.md
 phases: 29
 kind: >-
-  rule made from one case, false entry in the record, run stopped by the
-  platform
+  container and platform, the record, rule from one case, stale or false text

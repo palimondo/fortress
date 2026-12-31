@@ -1,10 +1,7 @@
 episode: >-
-  Run B's brief, too long and too prescriptive: 2,300 words with orders on
-  workers and notes and sixteen requirements were cut to conditions for claims
-  and standards by which the result is judged. An adversarial reviewer who held
-  the brief against the repository then found four faults that would have
-  spoiled the run, while two things that the reviewer had added to the brief
-  failed on the machine of the run
+  Run B's brief, too long and too prescriptive: cut from steps and requirements
+  to conditions for claims and standards for the result, then attacked by a
+  reviewer who found four faults that would have spoiled the run
 when: 2026-09-08 to 2026-09-09
 matter: >-
   After two runs that had been kept from the project's earlier work came Run B:
@@ -150,5 +147,4 @@ docs: >-
   process-records/07-run-b.md, reviews/run-b-phase1.md,
   reviews/run-b-vs-run-b2.md
 phases: 10
-kind: >-
-  brief that steers too much, review of a brief, a plan lost at a compaction
+kind: workers and briefs, brief that misleads

@@ -1,8 +1,7 @@
 episode: >-
-  Rules in force were lost when the protocol was rewritten as principles and
-  POSITIONS was cleaned up in one night: both changes were approved from a
-  summary of what goes, and nobody started from the old text; an audit rule by
-  rule found nine more that were gone
+  Rules in force lost when the protocol was rewritten as principles and
+  POSITIONS was cleaned up: both changes were approved from a summary of what
+  goes; an audit rule by rule found nine more
 when: 2026-09-27 to 2026-09-30
 matter: >-
   Two texts that steer the coordinator were made shorter in the night of 27
@@ -129,6 +128,4 @@ docs: >-
   coordinator/record-keeping-proposal.md,
   coordinator/postmortem-2026-09-29/evidence/consolidation-review.md
 phases: 26, 34
-kind: >-
-  a rule lost in a rewrite, a change approved from its summary, a brief that
-  asks for less text
+kind: skills and rules of work, the record, rule lost in a rewrite

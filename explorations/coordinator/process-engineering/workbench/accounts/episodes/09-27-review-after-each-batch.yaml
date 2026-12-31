@@ -1,8 +1,7 @@
 episode: >-
-  Post-batch review (conformance review) after every climb batch: skeptics,
-  judges and the review inside a batch see one rung or one merged change, so
-  what lies between batches reached no plan; one worker who only reads now
-  checks each landed batch, and finds mostly open points that no batch holds
+  Post-batch review (conformance review) after every climb batch: the review
+  from above had been lost when the batches got a script; it finds mostly open
+  points that no batch holds
 when: 2026-09-27 to 2026-09-28
 matter: >-
   On 27 September it came out that the workers of the batches hardly used the
@@ -149,6 +148,4 @@ docs: >-
   reviews/process-review-6b-7-7R.md, reviews/worker-global-decisions.md,
   reviews/batch-5-conformance.md, reviews/batch-7C-review.md
 phases: 28
-kind: >-
-  review lost when a process was rebuilt, open points without a home, change of
-  process on the coordinator's own decision
+kind: climb batch, rule lost in a rewrite, done without the curator's yes

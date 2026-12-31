@@ -1,8 +1,7 @@
 episode: >-
   Model names and identifiers in committed files: a clean-up that nobody had
   asked for would have struck from the process records which model made which
-  run; it was withdrawn, but the ruling could not be written into the protocol,
-  and the same question came back the next morning
+  run; it was withdrawn, and the same question came back
 when: 2026-09-19 to 2026-09-20
 matter: >-
   Claude Code instructs the model not to write a model's identifier, such as
@@ -81,5 +80,5 @@ workers: >-
 docs: coordinator/postmortem-2026-09-19/evidence/model-names.md
 phases: 19
 kind: >-
-  a rule without its origin, a ruling that is not on record, a clean-up that
-  nobody asked for
+  public texts, skills and rules of work, done without the curator's yes, on
+  file and not used

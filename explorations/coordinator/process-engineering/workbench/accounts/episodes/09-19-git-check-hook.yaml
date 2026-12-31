@@ -1,9 +1,7 @@
 episode: >-
   The cloud platform's git check, a Stop hook that is not the project's: 779
-  times it told the session to commit and push what a running batch must not
-  push, and each time cost a turn; neither explaining, nor silence, nor
-  emptying its script by hand ended it, until a hook of the project emptied it
-  at each start
+  times it told the session to push what a running batch must not push, until a
+  hook of the project emptied it at each start
 when: 2026-09-19 to 2026-10-19
 matter: >-
   The platform puts a program of its own into each session,
@@ -27,7 +25,7 @@ why: >-
   machine. In automatic mode, where a check decides on permissions in the place
   of the curator, this check also refused each step by which the coordinator
   would have turned the hook off by itself.
-tries: >-
+first_try: >-
   1. Explaining. The coordinator answered each reminder with the reason why it
   does not comply. On 19 September the curator did not want to hear this any
   more.
@@ -78,7 +76,7 @@ from:
   matter: 2d6cfcc7-73e2.1
   wrong: 7250ab52-4103.1 65870b0d-c302.1 27471c05-e42c.2 1512a282-90af.1
   why: 2d6cfcc7-73e2.1 9bff78aa-f0a4.2 e71333e6-6dfc.1 f453aafe-6709.3
-  tries: >-
+  first_try: >-
     7250ab52-4103.1 65870b0d-c302.1 1512a282-90af.1,2 e97c830c-57f1.2
     010d4a42-4544.1,2 9bff78aa-f0a4.1,2,4 e71333e6-6dfc.1,2 8bcd1e48-7171.1,2
     eb7e26aa-f791.1,2 130774ef-d123.1 0536d42a-720e.2 5d14813e-86a4.1,2
@@ -88,6 +86,4 @@ from:
   open: 47dafc79-993d.1,2
 commits: 16448f2d64 the rule of silence, 02ac0fb152 the hook
 phases: 18, 52
-kind: >-
-  the platform's tool against the project's way of working, a remedy that needs
-  a person each time
+kind: container and platform, waste of tokens or time

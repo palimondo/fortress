@@ -1,8 +1,7 @@
 episode: >-
   Cleaning committed scratch out of explorations/: the first rule kept each
-  file that a record cites, with every file of a cited folder, and removed far
-  less than expected; the second went by kind, kept only what people read or a
-  program opens, and removed 9,923 of 11,006 files
+  cited file and folder and removed far too little; the second went by kind and
+  removed 9,923 of 11,006 files
 when: 2026-09-29 to 2026-09-30
 matter: >-
   The climb batches had committed thousands of files of captured output, logs
@@ -33,7 +32,7 @@ why: >-
   and that the transcripts hold the rest. The coordinator's rule kept scratch
   all the same as soon as a record named it, and nobody noticed that the two
   did not agree until the curator did.
-brief_that_bent_the_point: >-
+first_try: >-
   The curator asked for a better strategy by a Fable worker. It took three
   messages until this worker had the curator's point. The coordinator put its
   own question at the head of the brief, whether a citation needs the file in
@@ -86,7 +85,7 @@ from:
   matter: 3dace6c8-399e.18 802a249f-3756.3,4 06a15ffe-ed97.7,8
   wrong: e3c18de6-769a.1,2 638782c9-5ca7.4 7de28828-5ed3.1,2
   why: f6fbc2db-421f.1,2 06a15ffe-ed97.7 362fe9f9-962b.1,2 df0ea447-86ad.9
-  brief_that_bent_the_point: >-
+  first_try: >-
     7de28828-5ed3.3 52549c9c-5850.1,2 cd35a5bb-fac0.1,2,4
     638782c9-5ca7.1,2,5,6,7 ee36e2da-763f.2,3,4 362fe9f9-962b.3,4
     a1900036-9a2f.1,2
@@ -106,6 +105,4 @@ docs: >-
   coordinator/postmortem-2026-09-29/evidence/synthesis.md,
   coordinator/postmortem-2026-09-29/evidence/README.md
 phases: 33, 34
-kind: >-
-  cleaning by a rule, citation taken for use, the curator's point lost in a
-  brief
+kind: the record, store that only fills

@@ -1,8 +1,7 @@
 episode: >-
   Test report that sounded green, "The suite is nearly all green", over a run
-  with seven failures: four days later the curator remembered only green runs,
-  and test runs of 25 minutes, which had been the coordinator's estimate and
-  never a measured time; two workers settled both from the transcript
+  with seven failures, and an estimate of 25 minutes for a test run that was
+  taken for a measured time
 when: 2026-08-23
 matter: >-
   The curator remembered that testSystem, one of the two test runs, had taken
@@ -82,4 +81,5 @@ workers: >-
 docs: test-baseline-jdk8.md, test-suite-speedup.md
 phases: 1, 5
 kind: >-
-  a report whose headline hides a failure, an estimate taken for a measurement
+  talk with the curator, tests and gate, claim without a look, text that its
+  reader cannot use

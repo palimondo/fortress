@@ -1,8 +1,7 @@
 episode: >-
-  The coordinator's context filled by its own reading and writing: it grew by
-  260K tokens in the 22 minutes in which climb batch 1 was prepared, and at a
-  boot whole folders were listed into it; since then exploring the repository
-  is delegated to a worker, and a boot lists no folder
+  The coordinator's context filled by its own reading and writing, 260K tokens
+  in the 22 minutes before climb batch 1; since then exploring the repository
+  goes to a worker, and a boot lists no folder
 when: 2026-09-19 to 2026-09-20
 matter: >-
   The curator held that a model works worse as its context fills, and wanted
@@ -104,4 +103,4 @@ docs: >-
   coordinator/postmortem-2026-09-19/evidence/boots.md,
   coordinator/postmortem-2026-09-19/evidence/compactions.md
 phases: 19
-kind: context of the coordinator, work that belongs to a worker
+kind: boot and context, rule known and not followed

@@ -1,9 +1,7 @@
 episode: >-
   Batch cost, where the tokens of climb batch 3 went: a third into four
-  refusals by skeptics, half of that over a phrase and a line number; more
-  rounds of repair were priced and would not have helped, a judge's first
-  ruling moved from Fable to Opus, and eight priced options in one message got
-  no decision
+  refusals by skeptics, half of that over a phrase and a line number; eight
+  priced options in one message got no decision
 when: 2026-09-23 to 2026-09-24
 matter: >-
   Climb batch 3 took 30 agents and 8.2M tokens. That is 1.6M for each of the
@@ -121,6 +119,4 @@ workers: >-
   and the options
 docs: coordinator/climb-batch-3-cost.md, coordinator/climb-batch-3-redesign.md
 phases: 23
-kind: >-
-  cost of a batch, refusals over small things, options that the curator cannot
-  decide on
+kind: climb batch, waste of tokens or time, text that its reader cannot use

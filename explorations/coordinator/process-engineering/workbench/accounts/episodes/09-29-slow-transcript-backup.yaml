@@ -1,8 +1,7 @@
 episode: >-
-  Transcript backup too slow: the Stop hook held back the end of every answer,
-  and the button to hear it, for a median of 26 seconds, until it ran in the
-  background; the first two explanations of why its copying was slow were
-  wrong, and a profile found the cause
+  Transcript backup too slow: the Stop hook held back the end of every answer
+  for a median of 26 seconds, until it ran in the background; the cause was
+  found by a profile, after two wrong explanations
 when: 2026-09-29
 matter: >-
   The curator has answers read aloud, with a button that the app shows only
@@ -147,6 +146,4 @@ workers: >-
   profile, the tests and the switch
 docs: coordinator/remote-container.md, coordinator/transcript-backup/README.md
 phases: 32
-kind: >-
-  the project's own tool too slow, a cause found by measuring, a change to a
-  live tool
+kind: container and platform, waste of tokens or time, claim without a look

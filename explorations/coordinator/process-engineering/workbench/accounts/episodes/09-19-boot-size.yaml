@@ -23,7 +23,7 @@ why: >-
   and the coordinator 44. FACTS was also consolidated before each batch, but
   that meant working the new text in. Of ten such passes from 27 to 29
   September eight left the file larger, one of them by 28 KB.
-cuts: >-
+method: >-
   Each with the size of FACTS before and after it. Between two cuts the file
   grew again.
 
@@ -96,7 +96,7 @@ from:
   matter: 7d274d97-5f26.3 be47e002-1d40.4,5 3f5f3a3a-865d.3
   wrong: b7287502-928b.1 be47e002-1d40.1 fcf5e1f2-158c.3 0eda9ce1-8134.2
   why: 083ff15d-78fe.1,5 91f936b9-bb16.2
-  cuts: >-
+  method: >-
     cf8610ca-10df.4 71e1948e-7063.1,10,12 71621760-4ce5.8 6022233b-f92d.5,9
     acd0f5d6-228a.2
   done: 083ff15d-78fe.5,6 f21f9ac0-a4b9.1,2
@@ -115,4 +115,4 @@ docs:
   coordinator/process-engineering/kaizen-timeline-2026-12-31/evidence/\
   the-boot-since-summer.md"
 phases: 19, 24, 26, 34
-kind: record that grows back, context of the coordinator
+kind: boot and context, the record, store that only fills

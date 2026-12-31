@@ -1,10 +1,7 @@
 episode: >-
-  The tower closure, `AnyIntegral comprises { ZZ }`: one line of the library's
-  tower of number types is false by the letter of the specification, and eight
-  operators load only with it. It was kept, after the advice had changed
-  several times: the coordinator advised first, and only when the curator asked
-  did it read the review, look up how the team had treated the same case, and
-  have the other way tried on a copy
+  The tower closure, `AnyIntegral comprises { ZZ }`, false by the letter of the
+  specification: kept since eight operators load only with it, after the
+  coordinator had advised before it read the sources
 when: 2026-09-20 to 2026-09-22
 matter: >-
   In the interpreter's library of those days the number types stood in a chain,
@@ -117,5 +114,4 @@ docs: >-
   perf-probes/prelude/exclusion-trace.md
 phases: 20, 21
 kind: >-
-  advice given before the sources were read, the team's own practice as the
-  measure, an approval that was not recorded
+  Fortress itself, questions and decisions of the curator, claim without a look

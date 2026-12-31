@@ -1,10 +1,7 @@
 episode: >-
-  Pushes to `main` and its two copies refused by the automatic permission check
-  (auto mode), 26 September to 19 October: once a worker's and once a batch
-  planner's, which their briefs had not named, and once the coordinator's own;
-  a refused launch passed once the curator's permission was quoted in its
-  brief, and the exact push commands became allow rules in the project's
-  settings
+  Pushes to `main` refused by the automatic permission check (auto mode), 26
+  September to 19 October, to workers and to the coordinator, until the exact
+  push commands became allow rules in the settings
 when: 2026-09-26 to 2026-10-19
 matter: >-
   In auto mode a second model of the platform judges each call of the
@@ -137,4 +134,4 @@ docs: >-
   coordinator/process-engineering/push-refusals-2026-11-30.md,
   coordinator/postmortem-2026-10-19-haiku/evidence/part-3-return.md
 phases: 25, 52
-kind: a tool against a standing order, permissions
+kind: container and platform, work held up without need

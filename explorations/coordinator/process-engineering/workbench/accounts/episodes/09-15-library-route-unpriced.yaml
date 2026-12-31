@@ -1,10 +1,7 @@
 episode: >-
-  Library route, one library or two: from 17 to 20 September the rungs built up
-  the compiler's own small library (the compiler prelude), although the only
-  measurement spoke for using the interpreter's; the choice stood on record as
-  "the curator's, not needed yet" while each rung carried out one side of it;
-  it was decided once a worker had priced the ways side by side in the same
-  units
+  Library route, one library or two: the rungs built up the compiler prelude
+  although the only measurement spoke for the interpreter's library, until a
+  worker priced both ways in the same units
 when: 2026-09-15 to 2026-09-21
 matter: >-
   The interpreter runs on a library of 4,518 lines, which the specification
@@ -91,7 +88,7 @@ worked: >-
   1,200 lines for the arrays alone, the algebra besides, at least three
   batches, the same work on sizes in types, and the checker never works for the
   interpreter's programs. Nothing on record spoke for keeping two libraries.
-detour: >-
+failed: >-
   The yes was then asked for again and again. On the afternoon of 20 September,
   before the judge had begun, the curator had said that the question was hardly
   worth deliberating. The coordinator noted this as a leaning, and asked for
@@ -121,7 +118,7 @@ from:
     42e9cea1-01c0.2,3,7 a97589dc-3c8d.5,6 7a132146-d288.1,2
   done: 447d92ba-0258.2,3 4a25574f-762d.1
   worked: 42e9cea1-01c0.2,7 b1a153c4-1dbf.2 42e9cea1-01c0.5
-  detour: >-
+  failed: >-
     6b7a61d1-3d3d.2,3 7d1517c4-c49a.10 42e9cea1-01c0.3 68e5ad08-55f4.2,5
     b1a153c4-1dbf.4 8cb4ca03-843e.8 1b0f2bc2-f33a.1 447d92ba-0258.1,2
     a3cc649b-023a.1 b6504c91-a180.1,2 5066758c-cfc1.1,4 4a25574f-762d.1
@@ -142,5 +139,5 @@ docs: >-
   perf-probes/prelude/desugar-codegen.md
 phases: 20, 22
 kind: >-
-  a choice reserved and never put, evidence turned round, the measure at hand
-  in place of the goal
+  Fortress itself, questions and decisions of the curator, wrong measure for
+  the goal

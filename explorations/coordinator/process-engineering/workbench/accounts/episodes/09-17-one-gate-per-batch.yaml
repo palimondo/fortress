@@ -1,9 +1,7 @@
 episode: >-
   Climb batches, why several rungs share one gate: eight rungs one after
   another, a gate in each, had taken 8 hours 37 minutes; now rungs are built
-  side by side and gated once after the merge, by a plan that was attacked
-  before its first use; the gate's share of the time fell from 25 to 5 percent,
-  but whether a rung lands sooner stayed open
+  side by side and gated once after the merge
 when: 2026-09-17 to 2026-09-19
 matter: >-
   In a climb the compiler learns to compile more of the test programs, one
@@ -172,5 +170,4 @@ docs: >-
   coordinator/process-decisions-review-1.md,
   coordinator/repair-batch-workflow.js
 phases: 14, 18
-kind: >-
-  slow work, a plan attacked before its first use, checks that run too often
+kind: climb batch, tests and gate, waste of tokens or time, new way of working

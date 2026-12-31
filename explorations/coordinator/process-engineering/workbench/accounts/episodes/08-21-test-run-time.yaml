@@ -1,9 +1,7 @@
 episode: >-
-  Test suite speedup in August: testFast and testSystem, both run for each
-  change to the toolchain, cut from 13 to 7.5 minutes; an old log showed where
-  the time went, the compiled library was wiped and built twice in one run for
-  nothing, and then the big suites ran at the same time, each with a cache of
-  its own
+  Test suite speedup in August: testFast and testSystem cut from 13 to 7.5
+  minutes, since the compiled library was wiped and built twice in one run, and
+  the big suites then ran at the same time, each with a cache of its own
 when: 2026-08-21 to 2026-08-23
 matter: >-
   For each change to the build or the toolchain two test runs had to pass:
@@ -125,4 +123,4 @@ workers: >-
   bdff267d-67dc-5bb9-b970-8c3dfaa634b6/subagents/.
 docs: test-suite-speedup.md, rebuild-plan.md
 phases: 2, 5
-kind: test runs that take too long, finding where time goes
+kind: tests and gate, waste of tokens or time

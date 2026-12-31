@@ -1,8 +1,7 @@
 episode: >-
   Committed scratch, what a climb batch may commit: batch 6.5b brought 866
-  files of captured output, logs and probes to main beside 280 lines of code, a
-  practice that nobody had decided; now a batch commits its change, tests,
-  report, record lines and reusable tools, and nothing else on any branch
+  files of output, logs and probes to main beside 280 lines of code, a practice
+  that nobody had decided
 when: 2026-09-29 to 2026-09-30
 matter: >-
   The curator asked what climb batch 6.5b had changed in Fortress. It was 280
@@ -128,5 +127,4 @@ docs: >-
   reviews/batch-7b-review.md
 phases: 33
 kind: >-
-  practice that nobody decided, record that grows, an answer that kept back a
-  part
+  climb batch, the record, practice that nobody decided, store that only fills

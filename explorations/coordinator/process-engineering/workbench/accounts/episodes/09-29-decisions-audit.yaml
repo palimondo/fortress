@@ -1,9 +1,7 @@
 episode: >-
-  Decisions audit: a Fable review of whether the curator's decisions on the
-  language since 16 September stay true to the spirit of Fortress and to what
-  its designers intended; none was gravely wrong, but the one on `floor` rested
-  on a reason that a later decision had removed, and three parts of the goal
-  had no design
+  Decisions audit: do the curator's decisions on the language stay true to the
+  spirit of Fortress? None was gravely wrong, but the one on `floor` rested on
+  a reason that a later decision had removed
 when: 2026-09-29
 matter: >-
   The curator decides questions of Fortress's type system without having read
@@ -188,5 +186,4 @@ docs: >-
   reviews/array-design-ways.md
 phases: 32
 kind: >-
-  decisions checked against their sources, a decision that outlived its reason,
-  questions put to the curator
+  Fortress itself, questions and decisions of the curator, stale or false text

@@ -1,8 +1,7 @@
 episode: >-
-  Landing batch N: a green batch lay unlanded for 91 minutes because a second
-  review asked for two missing tests and the script reran the whole gate after
-  a repair that only added tests; since then a rule of the batch is weighed by
-  what it costs against what it protects
+  Landing batch N: a green batch lay unlanded for 91 minutes, since two missing
+  tests brought the whole gate again; since then a rule of the batch is weighed
+  by its cost against what it protects
 when: 2026-09-29
 matter: >-
   Climb batch N had four rungs, all approved, and its gate was green at 07:20
@@ -69,7 +68,7 @@ worked: >-
   that the review of the merged change had led to had already mended this test,
   and the script still sent the red gate to a second judge and a second repair.
   This was changed in the evening.
-permission_check: >-
+permission: >-
   The curator's go was not enough. To land on the first gate, its output had to
   be moved back to where the last stage reads it (`mv
   tmp/gate-batch-N.prev-0653 tmp/gate-batch-N`), and the run resumed with a
@@ -97,7 +96,7 @@ from:
     1fbd6c60-e736.4,5 55c66f69-41c3.2,3 87248c53-c7ce.2,4 936bcba6-24ab.16
     4951416f-84ac.6,8,9,10 9df24065-bd99.1
   worked: 2bcce168-c37a.5,8
-  permission_check: >-
+  permission: >-
     aea8f469-8b45.1,5,6 5f29bc3d-bfb8.1 3d0880d3-2aef.1,2,3
     78c04560-9e56.1,2,4,5,6 886ffa08-dd9f.1 f47f74e5-7b41.1 1b0901e7-7be9.1
   open: 4951416f-84ac.11 6aa71558-34c1.1
@@ -112,5 +111,5 @@ workers: >-
 docs: reviews/batch-N-review.md, reviews/batch-6.5b-review.md
 phases: 31
 kind: >-
-  gate that stops a good batch, rule applied where its purpose does not hold,
-  permission check
+  climb batch, tests and gate, rule followed by its letter, work held up
+  without need

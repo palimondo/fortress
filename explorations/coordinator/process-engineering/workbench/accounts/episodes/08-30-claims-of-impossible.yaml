@@ -1,9 +1,7 @@
 episode: >-
-  "Impossible in Fortress", said falsely: the published page called Σ closed to
-  a user's own type, which was wrong, and said that no library vectors exist
-  for it, which was half wrong. Two blinded workers, each given the goal and
-  not the claim, found this out in about half an hour each, and a look back at
-  why such claims go wrong set five rules, which stayed in a report
+  "Impossible in Fortress", said falsely of Σ over a user's own type and half
+  wrongly of vectors from the library: blinded workers who got the goal and not
+  the claim found it out, and five rules came of it
 when: 2026-08-30
 matter: >-
   The coordinator had written microGPT, Karpathy's small language model, in
@@ -36,6 +34,16 @@ wrong: >-
   and Mat, for those products. Asked by the curator, the coordinator said that
   nobody had ever tried the library's types. In fact a worker of 27 August had,
   and had stopped when their operators failed.
+
+  The coordinator had put a second task into the brief on Σ: if user code is
+  not enough, find the smallest change to the library, build it and measure it.
+  The curator had not asked for this and objected within minutes, but wanted
+  the running worker left alone. The coordinator first defended the task, then
+  granted that it should have been proposed and not added. A first sum over the
+  worker's own type ran after 15 minutes, and after 19 all twelve test cases
+  passed, which answered the curator's question. The worker then spent 12 of
+  its 37 minutes on the second task, although user code had been enough. Its
+  changes to the library were never used.
 why: >-
   The coordinator had made the claim about Σ on 24 August, after three attempts
   in two minutes. It had looked at the library and at the errors of the
@@ -97,16 +105,6 @@ method: >-
   and others, and noted for each what stops it. After a dozen test programs it
   looked up the grammar of imports, and the next one ran, with `import
   FortressLibrary.{...} except { opr BIG + }` and a sum of its own.
-unasked: >-
-  The coordinator had put a second task into the brief on Σ: if user code is
-  not enough, find the smallest change to the library, build it and measure it.
-  The curator had not asked for this and objected within minutes, but wanted
-  the running worker left alone. The coordinator first defended the task, then
-  granted that it should have been proposed and not added. A first sum over the
-  worker's own type ran after 15 minutes, and after 19 all twelve test cases
-  passed, which answered the curator's question. The worker then spent 12 of
-  its 37 minutes on the second task, although user code had been enough. Its
-  changes to the library were never used.
 done: >-
   The program now wrote Σ at the five places where the papers do, and nowhere
   else. It passed its check against the Python numbers as before and took 25
@@ -153,12 +151,11 @@ open: >-
 from:
   matter: aea648a4-a86a.1,2,3 e02db798-846c.1,2
   wrong: >-
-    2c927a15-1ce9.2,3,4 fb69ab9e-3a78.2,3 5dd58e70-e866.1 c50f1768-4ac4.1,2
+    2c927a15-1ce9.2,3,4,7 fb69ab9e-3a78.2,3 5dd58e70-e866.1 c50f1768-4ac4.1,2
+    d3531adc-3826.1 9608c073-e822.2 985e2db4-6f36.1 2c765b25-bb8b.1
+    925d7219-69cf.1,2
   why: 843ac8ab-a84e 8e9b5772-8efd.2,3,4 14129622-b88b.2,6,7
   method: aea648a4-a86a.3 b163b1b2-d026.1 c50f1768-4ac4.3 2c927a15-1ce9.3,4
-  unasked: >-
-    d3531adc-3826.1 9608c073-e822.2 985e2db4-6f36.1 2c765b25-bb8b.1
-    925d7219-69cf.1,2 2c927a15-1ce9.7
   done: >-
     99379ccc-7d6a.2,3 53e670bf-3fe0.2 f23722f7-2eaf.1,3
     8e9b5772-8efd.8,9,10,11,12,13
@@ -178,4 +175,4 @@ docs: >-
   microgpt2-sigma.md, process-audit.md, expressiveness-review.md,
   microgpt-iteration2-plan.md, process-records/04-microgpt2.md
 phases: 9
-kind: false claim of impossibility, blinded worker, how to brief an experiment
+kind: Fortress itself, claim without a look

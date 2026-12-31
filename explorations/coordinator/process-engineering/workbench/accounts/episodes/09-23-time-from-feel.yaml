@@ -1,9 +1,7 @@
 episode: >-
-  Times written from feel: after a compaction the coordinator put something an
-  hour and a half old at "yesterday morning"; the first rule against it took
-  the curator's angry sentence by its letter and forbade all talk of time, the
-  second says when to read the clock and otherwise to leave the time out, and
-  it brought the look at the clock only after the writing
+  Times written from feel, such as "yesterday morning" for an hour and a half
+  ago: a first rule forbade all talk of time, the second says when to read the
+  clock
 when: 2026-09-23 to 2026-09-26
 matter: >-
   The coordinator has no sense of how much time has passed, and a compaction,
@@ -61,4 +59,6 @@ commits: >-
   385aa196ad aee319d83f 38c852349c 319772530b b211897f4e 5253cc1982 787d1dbbc3
   a94f13d3b4 8c43986134 the times put right
 phases: 20, 21
-kind: a rule taken from the letter of an angry sentence, a claim without a look
+kind: >-
+  talk with the curator, skills and rules of work, claim without a look, rule
+  from one case

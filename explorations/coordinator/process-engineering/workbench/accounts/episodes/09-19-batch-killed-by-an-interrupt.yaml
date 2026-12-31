@@ -1,9 +1,7 @@
 episode: >-
   Climb batch 1 killed by an interrupt: when a turn of the coordinator's is
-  broken off, the workflow that runs in the background dies with it; the death
-  went unnoticed for half an hour, since pushed commits were taken for life,
-  and it was blamed on a message of the curator's that had come two minutes
-  later
+  broken off, the workflow in the background dies with it; it went unnoticed
+  for half an hour and was blamed on a message of the curator's
 when: 2026-09-19
 matter: >-
   A climb batch runs in the background for hours. Meanwhile the coordinator
@@ -87,5 +85,5 @@ docs: >-
   coordinator/interrupt-archaeology/judgement.md
 phases: 18
 kind: >-
-  a run killed from outside, a cause taken from a coincidence, a check that
-  shows the past and not the present
+  container and platform, climb batch, failure without a sign, claim without a
+  look

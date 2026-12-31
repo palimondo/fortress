@@ -1,9 +1,7 @@
 episode: >-
   Gap ledger, first merge: what five microGPT runs had found that Fortress can
-  and cannot do was brought into one list, 83 rows and the next day 139, by
-  workers who had to run each claim again and check it in the specification
-  before it got a row; this found false claims and faults that no run had
-  noticed
+  and cannot do, brought into one list, 83 and then 139 rows, by workers who
+  ran each claim again before it got a row
 when: 2026-09-08 to 2026-09-09
 matter: >-
   Each run that wrote microGPT, a small language model, in Fortress met gaps in
@@ -100,4 +98,4 @@ workers: >-
   only on the branch `transcripts`
 docs: fortress-gap-ledger.md, gap-cross-run.md
 phases: 10
-kind: ledger of gaps, merging findings, claims checked before they are recorded
+kind: gap ledger, new way of working

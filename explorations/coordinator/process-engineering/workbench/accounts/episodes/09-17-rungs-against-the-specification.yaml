@@ -1,8 +1,7 @@
 episode: >-
   Rungs against the specification: a climb landed with every test green and one
-  of its eight rungs in violation, since the brief sent the workers to the
-  interpreter's library; the next brief asked for answers out of the
-  specification and got them, and what it only named stayed unread
+  of eight rungs in violation, since the brief sent the workers to the
+  interpreter's library and not to the specification
 when: 2026-09-17 to 2026-09-19
 matter: >-
   A rung closes one gap of the compiler. The curator wants the gaps closed as
@@ -168,5 +167,5 @@ docs: >-
   coordinator/repair-batch-review.md, coordinator/map/README.md
 phases: 15, 18
 kind: >-
-  a brief that sets what gets read, green tests that prove little, the
-  specification as judge
+  climb batch, Fortress itself, brief that misleads, check that misses the
+  fault

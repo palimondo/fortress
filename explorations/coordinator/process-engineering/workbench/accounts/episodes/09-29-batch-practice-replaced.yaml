@@ -1,9 +1,7 @@
 episode: >-
   Post-mortem of 29 September, how the practice of the climb batches was
-  replaced in one evening: measured facts first, two reviews that did not know
-  each other, one text that names every sentence of the batch script to change,
-  a trial of the new script on stubs, and the next batch's plan rewritten too,
-  since planners copy the last one
+  replaced in one evening: measured facts first, two independent reviews, one
+  text of changes to the script, a trial on stubs
 when: 2026-09-29 to 2026-09-30
 matter: >-
   In the evening of 29 September the curator stopped all batches. The last one,
@@ -126,4 +124,4 @@ docs: >-
   coordinator/postmortem-2026-09-29/evidence/script-review.md,
   reviews/batch-7b-review.md
 phases: 33
-kind: post-mortem, change of the batch script, practice that nobody decided
+kind: climb batch, practice that nobody decided

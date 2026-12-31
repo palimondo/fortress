@@ -1,9 +1,7 @@
 episode: >-
-  Re-approval of the 25 decisions that had been taken without the curator (the
-  docket of the post-mortem of 19 September): a table with a line of advice
-  each, to be answered "all as recommended", was refused; one decision a
-  message, explained in five parts, closed 19 in six days, and two of the eight
-  that had stood in the table came out otherwise than its line had advised
+  Re-approval of the 25 decisions taken without the curator (the docket of 19
+  September): a table to be answered "all as recommended" was refused; one
+  decision a message, explained in five parts, closed 19 in six days
 when: 2026-09-21 to 2026-09-26
 matter: >-
   After the post-mortem of 19 September a docket named 25 decisions that had
@@ -139,5 +137,5 @@ docs: >-
   compile-ladder/rung-rr64-functions/round-history.md
 phases: 20, 21
 kind: >-
-  how a decision is put to the curator, a review after the fact and what it
-  pays
+  questions and decisions of the curator, done without the curator's yes, text
+  that its reader cannot use

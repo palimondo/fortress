@@ -1,9 +1,7 @@
 episode: >-
-  Container lost with the repair batch in it: four agents' work of 800,000
-  tokens was gone, since the workers had been forbidden to commit; since then
-  each rung's agents commit to a `wip/` branch and push at every milestone, and
-  after a restart of the machine the next night the batch went on from there
-  within six minutes
+  Container lost with the repair batch in it, 800,000 tokens of uncommitted
+  work, since the workers had been forbidden to commit; since then each rung
+  commits to a `wip/` branch and pushes at every milestone
 when: 2026-09-17 to 2026-09-19
 matter: >-
   The coordinator's session and its workers run in a cloud container that can
@@ -114,4 +112,4 @@ docs: >-
   coordinator/remote-container.md, coordinator/REPAIR-BATCH.md,
   coordinator/batched-climb-plan.md, coordinator/repair-batch-review.md
 phases: 16, 17
-kind: work lost with a machine, a rule whose reason did not hold
+kind: container and platform, climb batch, work lost

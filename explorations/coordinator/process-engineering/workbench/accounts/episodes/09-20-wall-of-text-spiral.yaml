@@ -1,9 +1,7 @@
 episode: >-
-  Wall-of-text spiral: the curator reads older answers one after another and
-  remarks on each, and each remark brings a long new answer, faster than
-  anybody can read; the way out, to restate each point on one list and hold
-  ("restate and hold"), had been found before and lost again, and since 23
-  September the protocol describes it step by step
+  Wall-of-text spiral: the curator reads older answers and remarks on each, and
+  each remark brings a long new answer; the way out, one list and hold
+  ("restate and hold"), had been found before and lost
 when: 2026-09-20 to 2026-09-23
 matter: >-
   The curator often reads the coordinator's turns some time later, on a phone,
@@ -114,4 +112,5 @@ docs: >-
   coordinator/postmortem-2026-09-19/evidence/wall-of-text-spiral.md,
   coordinator/postmortem-2026-09-19/evidence/restate-and-hold.md
 phases: 21, 20
-kind: walls of text, a way that worked and was lost, remarks that need a place
+kind: >-
+  talk with the curator, text that its reader cannot use, on file and not used

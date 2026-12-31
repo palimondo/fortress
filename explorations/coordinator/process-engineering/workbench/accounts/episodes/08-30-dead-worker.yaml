@@ -1,8 +1,7 @@
 episode: >-
-  Dead worker reported as running: when the curator stopped the coordinator's
-  turn, the interrupt also killed the worker that it had just launched. No
-  notice came, the coordinator said five times that the worker was running, and
-  it found out only nine days later, when it listed its open work
+  Dead worker reported as running: an interrupt of the coordinator's turn had
+  killed the worker that it had just launched, no notice came, and it was found
+  out nine days later
 when: 2026-08-30 to 2026-09-08
 matter: >-
   A worker on Opus was to correct the published page about microGPT, a language
@@ -36,7 +35,7 @@ why: >-
   and says: "If the user asks for progress, say the agent is still running".
   The coordinator did as this text says. All five statements rested on the
   launch and on the missing notice, and none on a look at the worker.
-signs: >-
+
   Three things in reach spoke against it. The coordinator's own context held
   the line "[Request interrupted by user]" right after the launch. Another
   worker had taken only seven minutes that morning for a larger change of the
@@ -70,8 +69,7 @@ from:
     ee79b221-f5b9.2 79230b59-c46c.1 4d20ea65-9606.2 b19b92bf-9ca3.1
     7b043036-5867.2 5356c5e9-19f3.2 2bfc5e68-2807.2,3 884c7761-4ca3.1,2
     291399e2-c7ce.2 64db694d-eda2.1,2
-  why: f26e8a4f-c8e5.1 e5d004f6-670c.1
-  signs: f23722f7-2eaf.1
+  why: f26e8a4f-c8e5.1 e5d004f6-670c.1 f23722f7-2eaf.1
   done: >-
     e7c2bc1d-357a.4 8f2022a9-225c.1,2 5dd58e70-e866.4 1b66fb63-050d.1,2
     0528280a-12db.1 072f2733-e928.4
@@ -83,4 +81,6 @@ workers: >-
   agent-a6162287, the page worker that died, agent-a6b94bb5, the one that did
   it on 8 September; both only on that branch
 phases: 9, 10
-kind: state told from memory, a worker's death unnoticed, interrupt of a turn
+kind: >-
+  container and platform, workers and briefs, failure without a sign, claim
+  without a look

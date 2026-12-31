@@ -88,4 +88,5 @@ commits: >-
   and the heading in the script
 workers: abfe8b449064864fd the handover and the boot notes
 phases: 24
-kind: text that goes out of date, one thing in several places
+kind: >-
+  skills and rules of work, stale or false text, one thing in several places

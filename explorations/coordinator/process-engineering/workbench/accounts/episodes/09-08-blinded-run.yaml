@@ -1,9 +1,7 @@
 episode: >-
-  Blinded run: a second microGPT, by Claude Fable, kept from all earlier
-  solutions so that it can be compared fairly with that of ChatGPT 6 Astra. It
-  was launched under wrong conditions twice before a cloud session, a branch
-  without the earlier work and a tested setup stood; then it ran for 82 minutes
-  without help
+  Blinded run: a microGPT by Claude Fable, kept from all earlier solutions, for
+  a fair comparison with that of ChatGPT 6 Astra; launched under wrong
+  conditions twice before session, branch and setup were right
 when: 2026-09-08
 matter: >-
   The curator had let ChatGPT 6 Astra write Karpathy's microGPT, a small
@@ -136,4 +134,4 @@ docs: >-
   reviews/blinded-fable-phase1.md, reviews/blinded-fable-vs-astra.md,
   astra/WORKER_BRIEF_DRAFT.md
 phases: 10
-kind: fair comparison of models, blinding, setup of a run, transcripts kept
+kind: models and effort, measuring, comparison or trial, brief that misleads

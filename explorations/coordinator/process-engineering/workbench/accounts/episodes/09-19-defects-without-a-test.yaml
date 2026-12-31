@@ -1,8 +1,7 @@
 episode: >-
   Tests from the climbs that stay in the gate: of 22 defects that skeptics had
-  found only two had a test, since no brief asked for one; four remedies were
-  attacked by a reviewer before the decision, and by the new rule a repaired
-  defect gets an assertion and an open one a test that is expected to fail
+  found only two had a test; now a repaired defect gets an assertion and an
+  open one a test that is expected to fail
 when: 2026-09-19
 matter: >-
   On 17 September the curator had set the rule that work begins with a failing
@@ -157,6 +156,4 @@ docs: >-
   coordinator/climb-batch-workflow.md, coordinator/climb-batch-workflow.js,
   compile-ladder/baseline-2026-09-19/REPORT.md
 phases: 18
-kind: >-
-  tests that do not stay, decisions attacked before they are taken, a rule that
-  no brief carried
+kind: tests and gate, check that misses the fault

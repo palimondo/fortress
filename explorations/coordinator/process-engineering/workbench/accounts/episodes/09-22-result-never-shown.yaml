@@ -1,10 +1,8 @@
 episode: >-
-  A worker's result that never reached the curator's phone, and the question in
-  it was counted as unanswered: the transcript shows what was written and not
-  what a screen showed. The coordinator blamed that it had written the result
-  between two tool calls and made a rule of this (a result counts as delivered
-  only as the last text of a turn), though the picture of the screen shows that
-  three hours of its turns were missing
+  A worker's result that never reached the curator's phone, and its question
+  counted as unanswered; the rule made of it, that only the last text of a turn
+  is delivered, rests on a cause that the picture of the screen does not bear
+  out
 when: 2026-09-22 to 2026-09-23
 matter: >-
   When a worker finishes while the curator is away, the coordinator writes the
@@ -85,5 +83,5 @@ docs: >-
   reviews/mie-probes/dispatch-and-route-c.md
 phases: 20
 kind: >-
-  delivery to the phone, a silence taken for no answer, what a transcript
-  cannot show, a rule made from an explanation that nobody checked
+  talk with the curator, container and platform, claim without a look, rule
+  from one case

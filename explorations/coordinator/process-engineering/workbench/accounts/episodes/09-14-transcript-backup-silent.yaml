@@ -1,8 +1,7 @@
 episode: >-
-  Transcript backup, two faults of September that nobody saw: no push to GitHub
-  for three days since one file had passed 100 MiB, and no transcript of a
-  workflow agent ever saved; `backup.sh` hides every error, and nobody had
-  compared what it saved with what was there
+  Transcript backup, two faults of September that nobody saw: no push for three
+  days since a file had passed 100 MiB, and no transcript of a workflow agent
+  ever saved; `backup.sh` hides every error
 when: 2026-09-14 to 2026-09-18
 matter: >-
   The backup is two scripts, which lie on the backup branch, and a git worktree
@@ -119,4 +118,4 @@ commits: >-
   067f3386ef the first workflow that was saved
 docs: coordinator/remote-container.md, coordinator/transcript-backup/README.md
 phases: 14, 17
-kind: a tool that fails without a sign, a backup that nobody compared
+kind: container and platform, failure without a sign

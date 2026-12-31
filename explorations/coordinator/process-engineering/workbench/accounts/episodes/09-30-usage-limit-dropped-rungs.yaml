@@ -1,8 +1,7 @@
 episode: >-
   Weekly usage limit in the middle of a batch: the script took agents that the
   limit had killed for refusals and dropped three finished rungs of batch 7b;
-  since then a limit, or a worker, skeptic or judge that returns nothing, stops
-  the run without a decision, and resuming it brings the finished work back
+  now a limit stops the run without a decision
 when: 2026-09-30
 matter: >-
   At 02:16 UTC the account reached its weekly limit while climb batch 7b ran.
@@ -62,6 +61,4 @@ workers: >-
   a5add9947e6abffee the review that found it, ab7e7adf4fc2aff73 mended it
 docs: reviews/batch-7b-review.md
 phases: 34
-kind: >-
-  usage limit, run stopped by the platform, remedy for one case that harms in
-  another
+kind: container and platform, climb batch, failure without a sign

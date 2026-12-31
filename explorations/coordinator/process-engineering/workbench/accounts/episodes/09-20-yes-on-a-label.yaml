@@ -1,10 +1,7 @@
 episode: >-
-  Asking the curator for a go: the coordinator asked for a yes to names such as
-  "decision F", so that work could run overnight, and did not say what the work
-  does, what it touches and what a yes commits to; the curator gave none. Since
-  then a request for a yes holds all this in the message itself, one request a
-  message, and a hard matter is first taught in short lessons in which nothing
-  is asked
+  Asking the curator for a go by a label such as "decision F", without what the
+  work does, touches and commits to; since then a request for a yes holds all
+  this itself, one request a message
 when: 2026-09-20 to 2026-09-22
 matter: >-
   Workers and batches that need the curator's go stand still until it comes. On
@@ -111,6 +108,4 @@ commits: >-
 workers: a798ad88c4084e234 the earlier explanation of the number types
 docs: reviews/nat-checking-plan.md
 phases: 20, 21
-kind: >-
-  how a go is asked for, shorthand in place of an explanation, summaries taken
-  for knowledge
+kind: questions and decisions of the curator, text that its reader cannot use

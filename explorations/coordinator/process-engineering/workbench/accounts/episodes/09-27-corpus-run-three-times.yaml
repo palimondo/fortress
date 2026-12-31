@@ -1,9 +1,7 @@
 episode: >-
-  Cost of a rung in the climb batches: rungs ran all interpreter tests three
-  times to compare what they print, a practice that found no defect, and each
-  wait of over five minutes emptied the prompt cache, so that the worker paid
-  for its whole context again; without both, batch 7b wrote 1.5M tokens a rung
-  where batch 6.5b had written 8.6M
+  Cost of a rung in the climb batches: all interpreter tests run three times to
+  compare what they print, and waits that emptied the prompt cache; without
+  both, a rung wrote 1.5M tokens in place of 8.6M
 when: 2026-09-27 to 2026-09-30
 matter: >-
   The curator asked on 27 September why one small rung took hours, and on the
@@ -122,4 +120,6 @@ docs: >-
   coordinator/postmortem-2026-09-29/evidence/archaeology.md,
   reviews/batch-7b-review.md
 phases: 29, 33
-kind: cost of a batch, practice that nobody decided, waiting and the cache
+kind: >-
+  climb batch, tests and gate, practice that nobody decided, waste of tokens or
+  time

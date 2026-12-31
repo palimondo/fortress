@@ -1,8 +1,7 @@
 episode: >-
-  Opus as the coordinator followed the protocol by its letter: it wrote each
-  remark of the curator's into the record and put corrections beside wrong
-  lines; two rules contradicted each other, and the protocol was rewritten as
-  six principles with their purpose
+  Opus as the coordinator followed the protocol by its letter: each remark of
+  the curator's went into the record, and corrections beside wrong lines; the
+  protocol was rewritten as six principles with their purpose
 when: 2026-09-25 to 2026-09-27
 matter: >-
   On 25 September the session of the coordinator went from Fable to Opus, on
@@ -135,6 +134,4 @@ docs: >-
   coordinator/evidence/postmortem-2026-09-27-record-keeping.md,
   coordinator/postmortem-2026-09-27-record-keeping-REPORT.md
 phases: 26
-kind: >-
-  a rule followed by its letter, texts that contradict each other, difference
-  between models
+kind: the record, models and effort, rule followed by its letter

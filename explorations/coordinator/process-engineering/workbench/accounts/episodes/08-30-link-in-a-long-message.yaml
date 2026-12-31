@@ -1,9 +1,7 @@
 episode: >-
-  Link to a finished page, lost in a wall of text: the curator asked where the
-  updated page was, over two hours after it had gone out in one of several long
-  messages. The coordinator answered that it was not updated yet, meaning a
-  second update of the same page, and it took three quarters of an hour until
-  the curator found the link
+  Link to a finished page lost in a wall of text: the curator asked where the
+  updated page was, two hours after it had gone out, and was told that it was
+  not updated yet
 when: 2026-08-30
 matter: >-
   The curator worked from the phone and had ordered that a published page write
@@ -64,4 +62,4 @@ from:
     50f2e934-02df.1 5356c5e9-19f3.1,2,3
   worked: eab82ce4-fd25.1 b19b92bf-9ca3.1 19fa6c34-c55e.1
 phases: 9
-kind: long messages, delivery to the phone, an answer about the wrong thing
+kind: talk with the curator, text that its reader cannot use

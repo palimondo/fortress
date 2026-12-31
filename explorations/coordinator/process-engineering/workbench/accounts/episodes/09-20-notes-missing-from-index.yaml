@@ -1,8 +1,7 @@
 episode: >-
-  INDEX.md, the list of the notes on file: 42 of 118 notes had no line in it,
-  so a review was briefed without a plan that existed, and the curator was told
-  that nobody had looked at a question which that plan answers; since then the
-  script check-index.sh finds the gaps, and INDEX is read whole at each boot
+  INDEX.md, the list of the notes on file, lacked 42 of 118 notes, so a review
+  was briefed without a plan that existed; since then check-index.sh finds the
+  gaps, and INDEX is read whole at each boot
 when: 2026-09-20 to 2026-09-30
 matter: >-
   INDEX.md, in `explorations/coordinator/`, has a line for each note under
@@ -107,5 +106,4 @@ commits: >-
 workers: aae8f5c23d40eea1b the script, ae3dc06f62cceee2f the 48 lines
 docs: coordinator/explorations-inventory.md, coordinator/check-index.sh
 phases: 19, 24, 34
-kind: >-
-  knowledge on file that is not found, a rule written where no step reads it
+kind: the record, on file and not used

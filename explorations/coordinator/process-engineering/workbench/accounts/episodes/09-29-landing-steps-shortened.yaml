@@ -1,8 +1,7 @@
 episode: >-
-  Steps after a landing: the consolidation of FACTS was skipped before the next
-  batch, because the coordinator followed a shorter list in its own boot note
-  and not the rule; the steps now stand in order in the manual of the batch
-  workflow
+  Steps after a landing: the consolidation of FACTS was skipped, because the
+  coordinator followed a shorter list in its own boot note; the steps now stand
+  in the manual of the batch workflow
 when: 2026-09-29
 matter: >-
   After each landing the coordinator brings FACTS up to date before the next
@@ -47,4 +46,4 @@ from:
 commits: dd263128a8 the steps in the manual, d3350baed5 the consolidation
 workers: a0c1454fee83f9d35 the consolidation
 phases: 31
-kind: standing step skipped, short list in the boot note in place of the rule
+kind: climb batch, the record, rule known and not followed

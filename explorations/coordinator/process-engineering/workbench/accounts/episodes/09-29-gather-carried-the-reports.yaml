@@ -1,8 +1,7 @@
 episode: >-
   The gather, the agent that merges a batch's rungs, filled its context to 785K
-  tokens and was compacted: 195K were the rungs' reports pasted into its
-  prompt; it now takes them from the run's journal by a script, and neither
-  fewer rungs nor a split of the merging was needed
+  tokens, 195K of them the rungs' reports pasted into its prompt; now it takes
+  them from the run's journal by a script
 when: 2026-09-29 to 2026-09-30
 matter: >-
   In climb batch N, a batch of four rungs, the curator watched the agent that
@@ -71,4 +70,4 @@ workers: >-
   batch 7b, aa251e29999af30bf the review, ac7b70cb024c34ffe built the change
 docs: reviews/batch-N-review.md
 phases: 31
-kind: context of a worker, prompt that carries what a file holds
+kind: climb batch, waste of tokens or time

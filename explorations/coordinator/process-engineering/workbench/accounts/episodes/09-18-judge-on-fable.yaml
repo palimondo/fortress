@@ -1,9 +1,7 @@
 episode: >-
   The judge of a climb batch: the costly model Fable is called only when a
-  skeptic refuses, a worker stops or the merged tree is red; it gets its
-  reading ready-made and writes numbered steps that an Opus worker carries out;
-  every other agent is set to Opus by name, since an agent without a model
-  takes the coordinator's
+  skeptic refuses, a worker stops or the merged tree is red, gets its reading
+  ready-made and writes steps for an Opus worker
 when: 2026-09-18 to 2026-09-19
 matter: >-
   Fable is the largest model, and its share of the weekly limit runs out first.
@@ -97,4 +95,4 @@ docs: >-
   compile-ladder/repair-r1-atomic-static/JUDGE.md,
   compile-ladder/rung-integral-ops/JUDGE.md
 phases: 16, 18
-kind: which model does what, sparing use of the costly model
+kind: climb batch, models and effort, new way of working

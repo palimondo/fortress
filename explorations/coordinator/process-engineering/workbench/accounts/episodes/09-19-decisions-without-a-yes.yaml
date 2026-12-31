@@ -1,10 +1,7 @@
 episode: >-
   Post-mortem of 19 September: 25 decisions taken without the curator's yes
-  (the re-approval docket). An edit of the standard library landed because a
-  general wish was taken for a go and the worker's brief ran through to the
-  push; rungs chose what the language means where the specification is silent,
-  as their brief told them to; how the decisions were dug out of the transcript
-  and the reports into one list, each with the price of taking it back
+  (the re-approval docket), an edit of the standard library among them; why,
+  and how they were dug out of the transcript into one list
 when: 2026-09-19 to 2026-09-20
 matter: >-
   What the language means, what stands in the standard library and in the text
@@ -161,5 +158,5 @@ docs: >-
   coordinator/CLIMB-BATCH-2.md
 phases: 20
 kind: >-
-  a decision taken without the curator, a general instruction taken for a go, a
-  brief that tells the worker to decide
+  questions and decisions of the curator, Fortress itself, done without the
+  curator's yes

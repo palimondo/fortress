@@ -1,9 +1,8 @@
 episode: >-
-  Protocol, the file with the rules of collaboration: compactions had eaten
-  some of the rules, and a worker recovered them from the transcript into
-  `protocol.md`; but CLAUDE.md asked only to read it at the start of a session,
-  so in 23 compactions the coordinator read it whole twice, and rules went on
-  dropping out of its summaries
+  Protocol, the file with the rules of collaboration: rules lost through
+  compactions were recovered from the transcript into `protocol.md`, but
+  CLAUDE.md asked to read it only at the start of a session, so rules went on
+  dropping out
 when: 2026-08-21 to 2026-08-23
 matter: >-
   When the coordinator's context is full, it is compacted: a summary takes the
@@ -137,4 +136,6 @@ workers: >-
   transcript of that session.
 docs: rebuild-plan.md, readme-plan.md, c2-proposal.md
 phases: 4, 7
-kind: rules lost through compaction, a file that nobody opens
+kind: >-
+  skills and rules of work, boot and context, the curator's word lost or bent,
+  rule known and not followed

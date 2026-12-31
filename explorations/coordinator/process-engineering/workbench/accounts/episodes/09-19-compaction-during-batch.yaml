@@ -79,6 +79,4 @@ from:
 commits: 02d0833662 the rule in FACTS and in the manual of the container
 workers: ace70f7a9b4f0097c the search in the old transcript
 phases: 19
-kind: >-
-  context of the coordinator, an experience that is not on record, evidence in
-  place of a guess
+kind: boot and context, container and platform, claim without a look

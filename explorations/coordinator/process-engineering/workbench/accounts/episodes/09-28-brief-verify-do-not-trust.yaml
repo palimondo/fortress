@@ -1,9 +1,7 @@
 episode: >-
-  Worker brief with the words "verify, do not trust": a worker with a question
-  of type theory measured again what the record held, for nearly three hours
-  and 6.1M tokens written; since then a brief names what is on record as
-  findings to cite and the one new thing to measure, and a rung takes the last
-  gate's tables as its state before the edit
+  Worker brief with the words "verify, do not trust": a worker measured again
+  for 6.1M tokens what the record held; since then a brief names findings to
+  cite and the one new thing to measure
 when: 2026-09-28
 matter: >-
   The curator had one decision to make: should the type checker accept the
@@ -107,4 +105,4 @@ workers: >-
   ones, aff4eafbf111a9bc7 the review of the batches
 docs: reviews/anyintegral-comprises-ways.md, reviews/process-review-6b-7-7R.md
 phases: 28
-kind: brief that sends a worker too far, measured again what is on record
+kind: workers and briefs, brief that misleads, waste of tokens or time

@@ -1,9 +1,7 @@
 episode: >-
-  Batch workflow not run as designed: at the first launch of the repair batch
-  the coordinator had just read the design and still started one worker by
-  hand, then a script without the last four stages; the record gave it a design
-  in prose and no script, and with script and launch command in the repository
-  the batch ran as designed a day later
+  Batch workflow not run as designed: the coordinator started one worker by
+  hand and then a script without the last four stages, since the record held
+  the design as prose and no script
 when: 2026-09-17 to 2026-09-19
 matter: >-
   The curator and the coordinator had spent an afternoon on the design of the
@@ -122,6 +120,4 @@ docs: >-
   coordinator/repair-batch-workflow.js, coordinator/remote-container.md,
   microgpt-run-c-handover.md
 phases: 16
-kind: >-
-  a design that is not carried out, a default of the model against the
-  project's plan, a handover that leaves room
+kind: climb batch, rule known and not followed

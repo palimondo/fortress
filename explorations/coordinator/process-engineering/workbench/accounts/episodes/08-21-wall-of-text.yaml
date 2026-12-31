@@ -1,9 +1,6 @@
 episode: >-
   Wall of text in August: the coordinator wrote more in a day than the curator
-  could read; two orders for short acknowledgments held for 45 minutes and for
-  two hours, though the summaries after compactions carried them on, and a
-  third, with a fixed form for progress reports, for the 40 minutes that the
-  work still took
+  could read, and three orders for short answers held for two hours at most
 when: 2026-08-21 to 2026-08-23
 matter: >-
   The curator reads the conversation on a phone, often hours behind, and
@@ -100,4 +97,6 @@ workers: >-
   the 41 summaries were read in the transcript of the first session, on the
   branch `transcripts`.
 phases: 3, 4, 5, 6
-kind: talk too long to read, a rule that does not hold
+kind: >-
+  talk with the curator, text that its reader cannot use, rule known and not
+  followed

@@ -1,9 +1,7 @@
 episode: >-
-  Delegation of a long plan to workers, one for each step, to spare the
-  coordinator's context: the upgrade of the toolchain was redone in five hours,
-  but the coordinator was compacted as often as before, since half of the room
-  was taken each time a new context opened, and what filled the rest was its
-  own writing, briefs and checks, not builds
+  Delegation of a long plan, the redone upgrade of the toolchain, to one worker
+  for each step: it was done in five hours, but the coordinator was compacted
+  as often as before, by its own writing and not by builds
 when: 2026-08-22 to 2026-08-24
 matter: >-
   The coordinator's context held 200K tokens at most, and when it was full it
@@ -135,4 +133,4 @@ workers: >-
   branch `transcripts`, under bdff267d-67dc-5bb9-b970-8c3dfaa634b6/subagents/.
 docs: rebuild-plan.md, microgpt-native-brief.md
 phases: 4, 5, 6, 7
-kind: context of the coordinator, work given to workers, a plan as contract
+kind: workers and briefs, boot and context, new way of working

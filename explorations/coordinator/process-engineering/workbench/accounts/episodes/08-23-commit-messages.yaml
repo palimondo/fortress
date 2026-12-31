@@ -1,9 +1,7 @@
 episode: >-
-  Commit messages: 21 of them, full of test counts, timings and mishaps since
-  the plan and the briefs had asked for that as the project's log, were
-  rewritten in three rounds to what changed and why; a list of what to strip
-  took out little, a named reader took out the process, and only a limit halved
-  the length
+  Commit messages full of test counts, timings and mishaps, since the plan had
+  asked for a log: 21 were rewritten to what changed and why, and only a limit
+  on the length halved them
 when: 2026-08-23
 matter: >-
   The upgrade of the toolchain was being done again as a clean series of
@@ -115,6 +113,4 @@ workers: >-
   `transcripts`, under bdff267d-67dc-5bb9-b970-8c3dfaa634b6/subagents/.
 docs: modernization-plan.md, rebuild-plan.md, c2-proposal.md
 phases: 7
-kind: >-
-  text for a reader, a rule carried on from other work, deleting instead of
-  rewording
+kind: public texts, text that its reader cannot use
