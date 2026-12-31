@@ -13,10 +13,12 @@ wrong: >-
   Since 12 December, 23:44 UTC. The transcript records the effort of each
   answer. It changed within seconds after the curator had typed a change of
   model, from Opus to Fable, right after a compaction, and it stayed `high`
-  when the session was back on Opus. By the coordinator's count 49 workers ran
-  below `xhigh` in that time, 30 at `medium` and 19 at `high`. They wrote
-  records, ran probes, and repaired the compiler and checked the repairs. No
-  message tells the effort, so nobody saw it.
+  when the session was back on Opus. In that time 54 workers ran below `xhigh`,
+  35 at `medium` and 19 at `high`, by the count that `why` gives. The
+  coordinator had told the curator of 49, with 30 at `medium`, and it is not
+  known why its count was lower. The workers wrote records, ran probes, and
+  repaired the compiler and checked the repairs. No message tells the effort,
+  so nobody saw it.
 why: >-
   What lowered the session's effort is not settled. The coordinator inferred
   that the command for the model sets the effort back to that model's default.
@@ -30,26 +32,29 @@ why: >-
   whose launch named `xhigh` ran at it. 41 launches named no effort. The 35 of
   these that fell into the time when the session ran on Fable gave workers at
   `medium`, and the 6 after it was back on Opus gave workers at `high`. The
-  other 13 the coordinator had itself sent at `high`, against the practice.
+  other 13 the coordinator had itself sent at `high`, against the practice. For
+  one of them it said why, to save quota, and for the others no reason is
+  known. Its skill named `xhigh` only for workers that write long reports.
 done: >-
   The curator set the session back to `xhigh`. The coordinator had noted the
   practice for the coordinator's skill as if it were new, and had planned to
-  write the effort into each launch of the two workflow scripts. The curator
-  found the note needless, since this is the standing practice and should have
-  been the case already. The coordinator then dropped the change of the scripts
-  too. What stayed is a check, which the coordinator's skill holds since 18
-  December: before a batch is launched, and after each change of the session's
-  model, the coordinator looks at the session's effort, and tells the curator
-  if it is below `xhigh`. Only the curator sets it. The effort of a worker can
-  be named at its launch.
+  name the effort for each Opus agent in two scripts, that of the batch
+  workflow and that of the landing workflow, which brings the record up to date
+  after a batch. The curator found the note needless, since this is the
+  standing practice and should have been the case already. The coordinator then
+  dropped the change of the two scripts too. What stayed is a check, which the
+  coordinator's skill holds since 18 December: before a batch is launched, and
+  after each change of the session's model, the coordinator looks at the
+  session's effort, and tells the curator if it is below `xhigh`. Only the
+  curator sets it. The effort of a worker can be named at its launch.
 worked: >-
   The check was made on 18 December before climb batch 42 was launched, and the
   session was at `xhigh`.
 open: >-
   The skill now said that a worker whose launch names no effort takes over the
-  session's. The 35 workers at `medium`, under a session at `high`, had not,
-  and nobody asked why. The workflow scripts still named no effort for their
-  Opus agents.
+  session's. The 35 workers at `medium` speak against that, since the session
+  itself ran at `high` when they were launched. Nobody asked how that came
+  about. The two scripts still named no effort for their Opus agents.
 
   Nobody looked at whether the work of these days is worse for it. The
   coordinator said only that nothing shows it.

@@ -39,34 +39,43 @@ method: >-
   had named the rule. P-38 now says that the prelude's text "is not repaired,
   since the switch-over deletes it; but a piece of the prelude that moves into
   the one library must be correct, so its defect is fixed in the prelude". The
-  task in the plan now repairs both operators in the prelude and writes the
-  test lines anew. And a step before the launch had been invented to keep every
-  test with one of these operators away from the tasks that move tests to the
-  one library. Now such a test is simply rewritten. A second worker corrected
-  PLAN and the row of the gap ledger, which still said the old thing.
+  task in the plan of climb batch 42 now repairs both operators in the prelude
+  and writes the test lines anew. The third change was to a step of the same
+  plan. By it the coordinator was to search, before the launch, for every test
+  with one of these operators, and to keep it away from the tasks that move
+  tests to the one library. The search stays, and a test that it finds is now
+  simply rewritten. A second worker corrected PLAN, the plan of the whole
+  project, and the row of the gap ledger, which both still said the old thing.
 second_rule: >-
-  In the evening of 16 December a scout found where the swap came from. Guy
-  Steele, of the original team, had written the two so in September 2011, for
-  every integer type and with a test, seven months after the specification's
-  last draft. P-26 lets the team's later word decide. So the coordinator
-  recommended to give ⊞ and ∔ the opposite meaning in the one library, and to
-  change the specification.
+  The next night, late on 16 December, a scout found where the swap came from.
+  Guy Steele, of the original team, had written the two so in September 2011,
+  for every integer type and with a test, seven months after the
+  specification's last draft. P-26 lets the team's later word decide. So the
+  coordinator recommended to give ⊞ and ∔ the opposite meaning in the one
+  library, and to change the specification.
 
-  Before that it had sent a second scout, to date the team's text of 2012 and
-  to look for one that chooses between the two meanings. Steele's commit gives
-  no reason. The team's text of 2012 has the specification's old paragraphs
-  word for word, but as a copy. No text of the team's notices the conflict. The
-  curator did not count dates, and asked which of the two makes sense as a
-  whole. A number held in a box does not go over, and a dot shows it leaking
-  out. For multiplication the specification takes the sign ×, which exists both
-  in a box and with a dot. Steele had taken the name of another product, the
-  cross product of vectors, which has neither. And the copy of 2012 had left
-  the old meaning in force. So Steele's code was taken as a mistake and not as
-  the team's word.
+  Before that it had sent a second scout, to date the paragraphs on these
+  operators in the specification that the team had begun anew in 2012 and left
+  unfinished, and to look for a text of the team's that chooses between the two
+  meanings. Steele's commit gives no reason. The paragraphs of 2012 are the
+  specification's old ones word for word, in a file that was copied as a whole.
+  No text of the team's notices the conflict.
+
+  The curator did not decide by which text came last, but by which of the two
+  meanings makes sense as a whole. A number held in a box does not go over, and
+  a dot shows it leaking out. That speaks for the specification's meaning. The
+  names of the multiplications made Steele's set look like a slip besides,
+  since his commit had made the operators for plus, minus and multiplication in
+  one go. The specification forms its names from the ordinary sign ×, and there
+  is a symbol for × in a box and for × with a dot. Steele formed his from the
+  name of the cross product of vectors, and for these two names there is no
+  symbol. And the team's text of 2012 had left the old meaning in force. So
+  Steele's code was taken as a mistake, for ⊞ and ∔ too, and not as the team's
+  later word.
 worked: >-
-  Both decisions, P-38 and P-73, which is the one on these operators, hold
-  their reasons since then and not only the order. The plan has one meaning for
-  each operator in both libraries.
+  Both decisions, P-38 and P-73, which is the one on these operators, say since
+  then why they hold, and not only what is to be done. The plan of climb batch
+  42 gives each operator one meaning in both libraries.
 open: >-
   The task waited for the launch of climb batch 42, so nothing of this was
   built yet.

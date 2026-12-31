@@ -27,32 +27,50 @@ method: >-
   4. It measured from git alone. A loop over the commits that changed a file
   gives the file's size and the number of its open items at each of them, so
   what came in and what went out became numbers a day. The commands stand in
-  the report, under "The measurements".
+  the review's report, `explorations/reviews/process-dead-ends-2026-11-23.md`,
+  under "The measurements".
 
   5. It sorted its findings by whose word each one needs. One would change a
   decision of the curator's, and came with options. Four change how the curator
   and the coordinator work together, and need the curator's yes to the exact
   words. The rest are the coordinator's own to make.
 wrong: >-
-  Some 17 items a day went into the review queue, and 11 onto the page that
-  shows the curator each change of the worker skill. From each of the two about
-  3 items a day went out. One question was copied into up to six files. A
-  defect became a sentence in the worker skill on how to get around it, and was
-  not repaired. Sorts and reviews ended as a file of proposals, since carrying
-  them out is a second task that nobody starts. The boot note, which hands the
-  state of the work to the coordinator's next session, also held lists of owed
-  work, with lines up to 30 days old.
+  The review counted nine dead ends, in the order of what they cost the
+  curator:
 
-  The other three were the held list, where the coordinator notes points of the
-  curator's to come back to, a file of 117 landed decisions that the curator
-  was to read and never saw, and files that only cost tokens at each reading.
+  1. The review queue. Some 17 items a day went in, and about 3 out.
+
+  2. The page that shows the curator each change of the worker skill. 11 items
+  a day went in, and about 3 out.
+
+  3. One question, copied into up to six files.
+
+  4. A defect that became a sentence in the worker skill on how to get around
+  it, and was not repaired.
+
+  5. A file of 117 landed decisions that the curator was to read and never saw.
+
+  6. Sorts and reviews that ended as a file of proposals, since carrying them
+  out is a second task that nobody starts.
+
+  7. The boot note, which hands the state of the work to the coordinator's next
+  session. It also held lists of owed work, with lines up to 30 days old.
+
+  8. The held list, where the coordinator notes points of the curator's to come
+  back to. A line left it only when the list was trimmed.
+
+  9. Files that only cost tokens at each reading, such as `sources.md`, which
+  says where each sentence of the worker skill comes from and was larger than
+  the skill.
 why: >-
-  By the review, one cause stands behind most of them. The workflow that brings
-  the record up to date after each landing writes into six stores by itself.
-  Each of them lets an item go only at a word of the curator's, who works on a
-  phone, one message at a time. No rule sets a size at which the inflow stops.
-  The review also gave the price: the record work after climb batch 34 wrote
-  4.1M tokens, and the whole run of the next batch, 34b, 2.0M.
+  By the review, one cause stands behind most of the nine. The workflow that
+  brings the record up to date after each landing writes by itself into the
+  review queue, PLAN (the project's plan), the worker skill, the page of its
+  changes, FACTS and INDEX. Each of these lets an item go only at a word of the
+  curator's, who works on a phone, one message at a time. No rule sets a size
+  at which the inflow stops. The review also gave the price: the record work
+  after climb batch 34 wrote 4.1M tokens, and the whole run of the next batch,
+  34b, 2.0M.
 done: >-
   Of the four that needed a yes the curator took two. First, the review queue
   holds only questions, and a decision that is not consequential is closed when
@@ -85,13 +103,13 @@ worked: >-
   coordinator.
 open: >-
   The rest of the coordinator's own was not carried out: one list for owed work
-  that a worker empties at each landing, the sources of the worker skill's
-  sentences in commit messages and not in a file that grows, a script that
-  names the lines of the skill to delete when a ledger row is closed, and the
-  rule that a worker who sorts a store also changes it. The coordinator had
-  noted them on the day of the review as a line in the boot note's list of owed
-  work. That list was one of the nine dead ends which the review had just
-  found.
+  that a worker empties at each landing, the source of a new sentence of the
+  worker skill written into the message of its commit and no longer into the
+  growing `sources.md`, a script that names the lines of the skill to delete
+  when a ledger row is closed, and the rule that a worker who sorts a store
+  also changes it. The coordinator had noted them on the day of the review as a
+  line in the boot note's list of owed work. That list was one of the nine dead
+  ends which the review had just found.
 from:
   matter: 9a2478d3-0f7f.2 cf00e603-a8b7.4
   method: 9a2478d3-0f7f.2 d78c1bc2-e6e5.6

@@ -6,18 +6,20 @@ episode: >-
 when: 2026-11-22 to 2026-11-24
 matter: >-
   On the page that shows changes of the worker skill, the curator read a
-  sentence telling workers that the numeral `00.5` is counted with two digits
-  where it has three. The curator asked why such things are pushed along and
+  sentence telling workers of a defect of the parser: it drops one of the two
+  leading zeros of the numeral `00.5`, so a program is told that it has two
+  digits and not three. The curator asked why such things are pushed along and
   swell the skill, when they could be repaired. It was the third time. On 8
   November it had been another defect of the interpreter, and on 22 November
   its comparison of tuples, which works only up to three elements.
 wrong: >-
   From 5 to 23 November the skill grew from 185K to 234K characters, not
   counting the file of its sources, and the open defects in the gap ledger from
-  489 to 553. An inventory of the skill found 98 passages that teach a way
-  around a defect whose repair needs no decision, 23 whose repair needs one
-  first, 50 that planned work would remove, and 18 that were no defect. 17 of
-  the 98 named a defect that had no row in the ledger.
+  489 to 553. An inventory sorted the skill's passages on defects into four
+  groups: 98 teach a way around a defect whose repair needs no decision, 23 one
+  whose repair needs a decision first, 50 one that planned work would remove,
+  and 18 were about no defect. 17 of the 98 named a defect that had no row in
+  the ledger.
 why: >-
   By the review of the way of working that Fable wrote that day, two
   instructions did it. The landing workflow told the worker who updates the
@@ -25,9 +27,9 @@ why: >-
   a cold reader, who reads a changed text without knowing its story, remarked
   that something would have to be searched for, the answer was another
   sentence. And nothing told a planner to take up a defect. A batch was planned
-  from the lines of the running phase in PLAN and from the list that the last
-  batch's review had made, so a defect beside that path stayed. The phases did
-  not forbid a repair. They never asked for one.
+  from the lines of the running phase in PLAN, the project's plan, and from the
+  list that the last batch's review had made, so a defect beside that path
+  stayed. The phases did not forbid a repair. They never asked for one.
 method: >-
   1. The inventory. One Opus worker read the whole skill. For each such passage
   it noted the words, the ledger row and its state, whether a decision of the
@@ -58,23 +60,27 @@ not_taken: >-
   end, but leaves the 400 and more open rows that no passage names.
 
   To let no batch open more rows than it closes. That punishes a batch for
-  finding defects, so the balance was only to be reported.
+  finding defects. So the numbers of rows opened and closed were to be reported
+  at each landing, and nothing was to depend on them.
 worked: >-
   Climb batch 35 ran in two parts on 23 November, five rungs and then three,
   and all eight landed. They closed 15 rows and made 14 passages of the skill
   needless. They also opened 18 rows, and 12 of these were older defects, or
   remaining forms of a repaired one, that the workers' probes had met. So the
-  balance of a batch says as much about finding as about repairing.
+  numbers of rows that a batch opens and closes say as much about finding as
+  about repairing.
 open: >-
   At least 84 of the 98 passages stood as before. The comparison of longer
   tuples was not repaired, since the specification does not define it and so
   the curator had to decide first.
 
-  On 24 November the coordinator announced two more changes. The planner's
-  manual was to have a plan list the open rows of each rung's files, and the
-  script that closes a row was to name the lines of the skill that can go.
-  Neither was made in these days. So the rule of point 5 stood in POSITIONS,
-  and in no instruction that a planner or a worker is given.
+  On 24 November the coordinator announced two more changes. The manual of the
+  batch workflow (`coordinator/climb-batch-workflow.md`), by which a planner
+  works, was to have a plan list the open rows of each rung's files. And
+  `ledger.py`, the script that closes a row, was to name the lines of the skill
+  that can then go. Neither was made in these days. So the rule of point 5
+  stood in POSITIONS, and in no instruction that a planner or a worker is
+  given.
 from:
   matter: 5100b548-f69c.1,2 9a236b21-1677.2,3,4
   wrong: 833127c6-ed3d.4,5

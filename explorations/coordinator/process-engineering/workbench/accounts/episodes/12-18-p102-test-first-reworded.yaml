@@ -23,13 +23,13 @@ wrong: >-
   starts with the goal, with a test that observes it where one is needed, and
   uses sense where that does not fit.
 why: >-
-  By the worker who looked into it, the draft came from another reader's
-  summary, that every defect must leave behind a permanent check. That
-  describes the test as what a repair leaves behind. The curator had set the
-  rule in September for each change or addition, with the test before the work,
-  driving it. So a new feature had no place in the draft. Its last sentence
-  would even have forbidden the first test of a feature, which fails only
-  because the feature does not exist yet.
+  By the worker who looked into it, the draft came from a summary that a Fable
+  reader had written of the curator's rule on 16 December: every defect must
+  leave behind a permanent check. That describes the test as what a repair
+  leaves behind. The curator had set the rule in September for each change or
+  addition, with the test before the work, driving it. So a new feature had no
+  place in the draft. Its last sentence would even have forbidden the first
+  test of a feature, which fails only because the feature does not exist yet.
 
   The draft also turned the curator's rulings into a list of exempt kinds. Then
   a worker asks which item of the list a change is, and not what the change is
@@ -69,8 +69,10 @@ worked: >-
 
   The run of climb batch 42 on 19 December had the new text in its
   instructions. All four tasks in it that wrote a test for a goal wrote it
-  before their first edit. Two other tasks had a test that passes before the
-  change as well as after it, and no skeptic counted that as a defect.
+  before their first edit. Two other tasks had a test of another sort. It
+  guards something that the change must leave as it was, so it passes before
+  the change as well as after it, by design. No skeptic counted that as a
+  defect.
 open: >-
   On 19 December neither P-102 nor the worker skill said why the worker has to
   see the test fail: it shows that the test observes a goal that is not met

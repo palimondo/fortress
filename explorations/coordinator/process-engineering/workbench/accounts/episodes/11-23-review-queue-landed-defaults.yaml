@@ -10,8 +10,9 @@ matter: >-
   item 501 of the queue. The curator asked whether there were over 500 open
   questions, and by what procedure they are worked off.
 wrong: >-
-  There was no procedure. The queue had 270 open items in 624K characters, and
-  planned work needed the answers to only some 34 of them.
+  There was no procedure. The queue had 270 open items in 624K characters. By
+  the coordinator's count planned work needed the answers to only some 34 of
+  them, 22 before the switch-over and 12 before microGPT compiles.
 
   A planner gives each design question of a batch a default, which is built
   unless the curator picks another way. Each default that had landed went into
@@ -32,21 +33,22 @@ why: >-
   message. By the coordinator's own account it should have changed this rule
   then.
 
-  Fable, which reviewed the way of working on 23 November at the curator's
-  order, gave the general form. The landing workflow, the agents that bring the
-  record up to date after each batch, fills the queue by itself, and only a
-  person's word empties it.
+  The model Fable, which reviewed the way of working on 23 November at the
+  curator's order, stated the cause in general. The landing workflow, the
+  agents that bring the record up to date after each batch, fills the queue by
+  itself, and only a person's word empties it.
 method: >-
   1. A triage, which is one verdict for each item. One Opus worker checked all
   270 on the tree as it stood and called each settled or stale (111), not
   consequential (67), or consequential and open (92). For a settled one it
   named the decision, the commit or the ledger row that had settled it. An item
-  is not consequential if four things hold: it bends no decision of the
-  curator's, it touches neither the text nor the speed of microGPT, the program
-  that the project is measured by, it follows from principles on record, and it
-  can be undone. The old labels did not count. Of the 92 that stayed 18 had
-  been marked routine, and 6 marked consequential went. Each item that stayed
-  got a line that names the planned work that needs its answer.
+  is not consequential if four things hold: it neither goes against a decision
+  of the curator's nor stretches or reinterprets one, it touches neither the
+  text nor the speed of microGPT, the program that the project is measured by,
+  it follows from principles on record, and it can be undone. The old labels
+  did not count. Of the 92 that stayed 18 had been marked routine, and 6 marked
+  consequential went. Each item that stayed got a line that names the planned
+  work that needs its answer.
 
   2. The worker changed the queue itself, on a branch, and the coordinator
   merged it. That took 22 minutes. The sorts before it had ended as lists of
@@ -82,11 +84,16 @@ not_taken: >-
   curator asked what it improves and whether it pays for itself. It did not,
   since the review of each batch already ends with a section that tells the
   curator just this. What had to be mended was one step in the coordinator's
-  skill. It told the coordinator to name each landed decision and to put the
-  items for the curator on a list, and its second half was struck.
+  skill, the one that filled the queue. It told the coordinator, after each
+  landing, to name each landed decision in one line, and to put the items for
+  the curator on the review list, a list in the project's plan whose items then
+  went into the queue. The second half was struck, and nothing came in its
+  place.
 worked: >-
-  92 items in 369K characters stayed, 41 of them needed by planned work. At the
-  next landing, on the morning of 24 November, the coordinator named twelve
+  92 items in 369K characters stayed, 41 of them needed by planned work. The 34
+  of before had counted two steps of the plan, for which 29 stayed. The other
+  12 of the 41 are for further steps, such as microGPT's speed. At the next
+  landing, on the morning of 24 November, the coordinator named twelve
   decisions in one line each, and only one of them went into the queue as a
   question.
 

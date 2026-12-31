@@ -2,8 +2,8 @@ episode: >-
   The gate compared test output with an earlier run: its step 7, the "ladder
   regression", held what 85 programs print against a baseline of 19 September,
   for eight weeks after the curator's rule that a test's own asserts are the
-  check (P-103); now the interpreter's suite runs compiled there, judged by its
-  asserts
+  check (P-103); now a growing list of the interpreter's test programs runs
+  compiled there, each judged by its asserts
 when: 2026-11-23 to 2026-11-24
 matter: >-
   The gate is the set of checks that a merged batch has to pass. On a page of
@@ -28,19 +28,24 @@ wrong: >-
   more of the suite compiled by now.
 why: >-
   The step was the coordinator's own idea. It came on 19 September as the fifth
-  of six points in a message that the curator answered with a go, saying that
-  it stayed unread. The hiding came from one stop of a batch on 26 September,
-  at three tests that differed only in line numbers and hashes. The curator let
-  that batch be pushed. The record of the next one made a default of this
-  answer, and later it became a rule. On 13 October one commit wrote the
-  curator's rule into the coordinator's skill, and a few lines below it a
-  sentence that takes the comparisons for granted.
+  of six points in a message to the curator, who gave a go for all of them and
+  said in the same answer that the message was not being read. The hiding came
+  from one stop of a batch on 26 September, at three tests that differed only
+  in line numbers and hashes. The curator let that one batch be pushed. The
+  plan of the next one, climb batch 5, made of this single permission the
+  default for its own comparison: line numbers and hashes are hidden, and each
+  hidden difference is listed for the curator. Later that became a rule of the
+  record for every batch. On 13 October one commit wrote the curator's rule
+  into the coordinator's skill, and a few lines below it a sentence that takes
+  the comparisons for granted.
 
   The step's name hid it further. The record called it the ladder regression,
-  and the coordinator gave the curator the same three options for the 85
-  programs twice before it said what they are: programs of the team's own test
-  suite for the interpreter, each with asserts, run a second time, compiled.
-  With that said, there was nothing left to choose.
+  after the compile ladder, a survey of September that had noted for each test
+  program how far the compiler gets with it. And the coordinator gave the
+  curator the same three options for the 85 programs twice before it said what
+  they are: programs of the team's own test suite for the interpreter, each
+  with asserts, run a second time, compiled. With that said, there was nothing
+  left to choose.
 method: >-
   1. Two Sonnet scouts fetched evidence and judged nothing. One brought all
   that the curator had said on testing from the transcripts, whole, each
@@ -49,14 +54,15 @@ method: >-
   had remembered them as the team's demos, which are to be kept running. That
   is another decision, about other programs.
 
-  2. The curator asked what the tools had been built for, before anything
-  useful went out with them. So an Opus worker listed every place in the
-  skills, the scripts and the record that runs, describes or reads such a
-  comparison. Of the 73 places 12 were to be deleted, 42 reworded and 19 kept.
-  The worker was also asked who reads each result, and whether another test
-  covers each of the 85. It found that step 7 was the only check of 79 of them
-  on the compiled path. The other thing that the step measured, how far the
-  compiler gets with each program, was read by no skill and no script.
+  2. The curator agreed to the cut, but asked first what the comparing tools
+  had been built for, so that nothing useful would be deleted along with the
+  comparison. So an Opus worker listed every place in the skills, the scripts
+  and the record that runs, describes or reads such a comparison. Of the 73
+  places 12 were to be deleted, 42 reworded and 19 kept. The worker was also
+  asked who reads each result, and whether another test covers each of the 85.
+  It found that step 7 was the only check of 79 of them on the compiled path.
+  The other thing that the step measured, how far the compiler gets with each
+  program, was read by no skill and no script.
 
   3. So the check stayed, and only the comparison went. The coordinator had
   wanted a new test for each of the 79. The curator refused that, since the
@@ -69,12 +75,12 @@ method: >-
   only the rest needed a count.
 
   5. The new step 7 runs the programs of a list,
-  `compile-ladder/gate/suite-compiled.tsv`. Each stands there once, under the
-  interpreter's library if it passes there and else under the compiler's. At
-  first there were 197. The step judges a program as the interpreter's test
-  runner does, by its asserts, its exit code and the refusal that its `.test`
-  file may expect. A listed program that fails makes the gate red, unless the
-  batch had declared beforehand that it leaves the list.
+  `explorations/compile-ladder/gate/suite-compiled.tsv`. Each stands there
+  once, under the interpreter's library if it passes there and else under the
+  compiler's. At first there were 197. The step judges a program as the
+  interpreter's test runner does, by its asserts, its exit code and the refusal
+  that its `.test` file may expect. A listed program that fails makes the gate
+  red, unless the batch had declared beforehand that it leaves the list.
 
   6. The list grows in two ways. Each gate also tries the test programs that
   the batch added or changed, and those that pass join. And a worker whose

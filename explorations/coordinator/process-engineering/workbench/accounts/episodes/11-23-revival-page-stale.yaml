@@ -5,28 +5,34 @@ episode: >-
   end; brought up to date once, with that rule kept
 when: 2026-11-23 to 2026-11-24
 matter: >-
-  The page tells an outside reader, and the curator, what the revival has done
-  and where it stands. The curator found it out of date again and its chart in
-  need of care.
+  The page, `revival-story.html` in
+  `explorations/coordinator/process-engineering/`, tells an outside reader, and
+  the curator, what the revival has done and where it stands. The curator found
+  it out of date again and its chart in need of care.
 wrong: >-
   Nine statements were false or out of date, and six more were true but no
   longer the best account. The date at the top said 5 November. The text on the
   running phase told 3 of its 18 batches. One section said that the curator had
-  still to decide something that the block above it called landed. The line on
-  what comes next had said "no batch is planned yet" at seven landings, while
-  batches ran. In the chart two lines had left their panels, on 16 and on 21
-  November, and on a phone its writing was 6 pixels high.
+  still to decide something that the block "Where it stands" above it called
+  landed. The line on what comes next had said "no batch is planned yet" at
+  seven landings, while batches ran. In the chart two lines had left their
+  panels, on 16 and on 21 November, and on a phone its writing was 6 pixels
+  high.
 why: >-
-  By the design of 5 November a script rewrites only one block of seven points
-  and the chart after each landing, and the other text changes when a phase
-  ends. An earlier way, a writer after every landing, had made the page grow
-  out of hand. But the running phase had gone on for 18 batches.
+  By the design of 5 November a script, `update.py` in
+  `explorations/coordinator/tools/revival-page/`, rewrites only two parts of
+  the page after each landing. One is the block "Where it stands", seven
+  bullets from the running phase to the next batch. The other is the chart,
+  which shows how the gap ledger, FACTS, POSITIONS and INDEX have grown since
+  September. The other text changes when a phase ends. An earlier way, a writer
+  after every landing, had made the page grow out of hand. But the running
+  phase had gone on for 18 batches.
 
   The rest was in the scripts. The one for the block took a planned batch from
-  PLAN only if its line named the phase's first subject, the native bindings,
-  and since 17 November no line did. The chart had fixed limits for its axes
-  and fixed texts. Neither fails with an error. Each goes on writing something
-  that was once true.
+  PLAN, the project's plan, only if its line named the phase's first subject,
+  the native bindings, and since 17 November no line did. The chart had fixed
+  limits for its axes and fixed texts. Neither fails with an error. Each goes
+  on writing something that was once true.
 method: >-
   1. An Opus worker checked every statement of fact on the page against the
   tree and the record. For each stale one it noted the place, what is true, the
@@ -34,15 +40,17 @@ method: >-
   listed for each part of the page who updates it. That list gave the cause at
   a glance: a script for one block and the chart, nobody for the rest.
 
-  2. The coordinator put three choices to the curator, on when the text is
-  updated, on the form of the block and on the chart, and recommended a larger
-  way in each: a writer after each landing, a new form for the block, two new
-  charts. The curator took the smallest of the three offered for the text and
-  for the chart. On the block the curator asked back what problem a new form
-  would solve, and why the page had been designed as it is. The coordinator had
-  not looked at the page's history. So it had recommended for the text the very
-  way that had failed before, and in the block nothing was wrong but the line
-  on what comes next.
+  2. The coordinator put three questions to the curator, each with three
+  options: when the text is updated, what form the block has, and what becomes
+  of the chart. It recommended a larger way in each: a writer after each
+  landing, a new form for the block, two new charts. For the text the curator
+  chose to have it brought up to date once, and after that only when a phase
+  ends, as before. For the chart the curator chose the repair of the old one.
+  On the block the curator asked back what problem a new form would solve, and
+  why the page had been designed as it is. The coordinator had not looked at
+  the page's history. So it had recommended for the text the very way that had
+  failed before, and in the block nothing was wrong but the line on what comes
+  next.
 
   3. A second Opus worker mended the page. Its brief gave the curator's three
   choices with their reasons, and a limit: the text may grow by a tenth at
