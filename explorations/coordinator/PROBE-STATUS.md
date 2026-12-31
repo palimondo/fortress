@@ -39,6 +39,6 @@ Found since, 31 December, each with its home until a landing takes it:
 - `takes`: its report says that a `Signature` is made about 11 times for each declaration, half a second in all, where `DESIGN.md` says once.
 - `test-tracks`, ready: what a batch has to allow for (`gate_compare`'s sum, the byte oracle's exit code 2) stands in its row above and in its `REPORT.md`, section 5. The optimizer's `NullPointerException` at `Compiled3`, `5` and `7` needs a row of the ledger; its program is in `READER.md`, "Open". That `bin/fortress junit` by hand reads the prelude stands in its `record.md`, for the skill.
 - `members`: its rows, facts and skill sentences stand in its `record.md`, for the landing.
-- The curator's question of 31 December, 15:20 UTC: why a compiled program takes about 1.6 s on the one library and 0.5 s on the prelude. A clone looks for the cause; the answer goes to the curator, and to the coordinating session if it asks for work.
+- The curator's question of 31 December, 15:20 UTC, why a compiled program starts more slowly on the one library: answered, `explorations/perf-probes/start-one-library/NOTES.md`. Its three remedies are untried and belong to no probe; the coordinating session has them for PLAN.
 
 **Safety copies.** Uncommitted trees go to `wip/second-session-snap-<name>`, for a lost container only. Never merge one.
