@@ -1049,8 +1049,8 @@ The curator, `5d99a077-0a69`, 2026-12-31, 08:24 UTC, as the coordinator's task q
 
 ## The way of a sentence from hand to hand, 2026-12-31
 
-The curator's order of 2026-12-31 on lenses for agentic work sessions, as the coordinator's brief to the worker that built the lens `flow` quotes it, and the coordinator's brief for this change. The facts: that brief, `workbench/DESIGN.md`, sections 4 to 6, and `trace_flow.py`.
+The curator's order of 2026-12-31 on lenses for agentic work sessions, as the coordinator's brief to the worker that built `flow.py` quotes it, and the coordinator's brief for this change. The facts: that brief, `workbench/DESIGN.md`, and `trace_flow.py`.
 
-- `references/workbench.md`, "The lenses": the line of `flow`, on trial. The coordinator. That launches and commits are "stored in no lens" is cut, since `flow` stores them: the skill writer.
+- `references/workbench.md`, "The lenses": what `flow.py` makes is an index and no lens, so it has no line under "On trial", and stands with what is stored in no lens. The curator's question of 2026-12-31 on how the lens is stored, and the coordinator's judgement that followed.
 - `references/analysis.md`, "Finding out what happened": `--agent` at the level of a worker; a level for a sentence, a report, a file or a commit, with what its answer cannot tell; `--raw` for a worker's record. The coordinator. That the level stands under the worker's, that the coordinating session asks for one sentence itself, and that the last level searches the talk of the two alone: the skill writer.
-- Both parts, the same day: the cold read, eleven flags upheld by the coordinator. From it: `--origin` and `--up` told apart, what is always "inferred", and that `--all` prints a shortened answer whole. That `--up` is not offered for a file: the skill writer, from `up` in `trace_flow.py`.
+- Both parts, the same day: the cold read, eleven flags upheld by the coordinator. From it: `--origin` and `--up` told apart, what is always "inferred", and that `--all` prints a shortened answer whole. That the text offers `--touched` for a file, and not `--up`: the skill writer. `--up` and `--down` take a file's path since the same day, and give the answer of `--touched`.

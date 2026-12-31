@@ -51,9 +51,8 @@ On trial:
 - `across`, by readers: which points of different weeks say the same again, take each other's place, or finish a thing? `marks.py --became`
 - `entries`, by script: where does the talk name an entry of the record? `workbench.py --named`
 - `screens`, by script: which numbers stood on the usage and context screens that the curator pasted? `workbench.py --week`
-- `flow`, by script: who told, read, wrote and gave back what, from the curator to the workers and back? `workbench.py --origin`, `--agent`, `--touched`, `--up`, `--down`
 
-`map.py` works out at each call what was launched and landed, and which commits changed a text that steers the work.
+Two things are stored in no lens. `map.py` works out at each call what was launched and landed, and which commits changed a text that steers the work. The way of a sentence, a report or a commit through the workers is asked from an index: `references/analysis.md`, "Finding out what happened".
 
 When a lens is finished, the skill writer adds its line here, with its command, before its branch lands on `main`. A lens without a line here is not found.
 
