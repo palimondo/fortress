@@ -89,37 +89,37 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
 
     private def getFunctionsFromCompilationUnit(index: CompilationUnitIndex,
                                                 f: IdOrOpOrAnonymousName)
-        : List[(ArrowType,Option[Int],Option[JavaFunctional])] =
+        : List[Declared] =
       getFunctions(index, f, compilation_unit.isInstanceOf[ComponentIndex])
 
     private def getFunctions(index: CompilationUnitIndex,
                              f: IdOrOpOrAnonymousName)
-        : List[(ArrowType,Option[Int],Option[JavaFunctional])] =
+        : List[Declared] =
       getFunctions(index, f, false)
 
     private def getFunctions(index: CompilationUnitIndex,
                              f: IdOrOpOrAnonymousName,
                              onlyConcrete: Boolean)
-        : List[(ArrowType,Option[Int],Option[JavaFunctional])] = {
+        : List[Declared] = {
       val fndecls = toSet(index.functions.matchFirst(f)).asInstanceOf[Set[JavaFunctional]]
       val fns = toFunctionArrows(fndecls, onlyConcrete)
       if ( index.variables.keySet.contains(f) )
         index.variables.get(f) match {
           case SDeclaredVariable(lvalue)
                if lvalue.getIdType.unwrap.isInstanceOf[ArrowType] =>
-            fns :+ ((lvalue.getIdType.unwrap.asInstanceOf[ArrowType], None, None))
+            fns :+ asDeclared(lvalue.getIdType.unwrap.asInstanceOf[ArrowType])
           case _ => fns
         }
       else fns
     }
 
-    private def getFunctionalMethods(index: CompilationUnitIndex, f: IdOrOpOrAnonymousName): List[(ArrowType,Option[Int],Option[JavaFunctional])] = {
+    private def getFunctionalMethods(index: CompilationUnitIndex, f: IdOrOpOrAnonymousName): List[Declared] = {
         val fndecls = toSet(index.functions.matchFirst(f)).asInstanceOf[Set[JavaFunctional]]
         val fndeclsfiltered = fndecls.filter(f => f.isInstanceOf[JavaFunctionalMethod])
         toFunctionArrows(fndeclsfiltered, false)
     }
     
-    private def getDeclaredFunctions(index: CompilationUnitIndex, f: IdOrOpOrAnonymousName): List[(ArrowType,Option[Int],Option[JavaFunctional])] = {
+    private def getDeclaredFunctions(index: CompilationUnitIndex, f: IdOrOpOrAnonymousName): List[Declared] = {
         val fndecls = toSet(index.functions.matchFirst(f)).asInstanceOf[Set[JavaFunctional]]
         val fndeclsfiltered = fndecls.filter(f => f.isInstanceOf[DeclaredFunction])
         toFunctionArrows(fndeclsfiltered, false)
@@ -134,21 +134,11 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
     // but an abstract one implemented by a declaration of a subtype with the same parameter
     // types, as toFunctionalMethodArrows reads them
     private def toFunctionArrows(set: Set[JavaFunctional], onlyConcrete: Boolean):
-        List[(ArrowType,Option[Int],Option[JavaFunctional])] = {
+        List[Declared] = {
       val arrows = set.filter(s => isFunction(s) &&
                       (!onlyConcrete || isFunctionalMethod(s) || s.asInstanceOf[JavaFunctional].body.isSome))
-         .toList.sortWith(declaredBefore).map(f => (selfTyped(NF.makeArrowType(f.getSpan,
-				     paramsToType(f.parameters, f.getSpan),
-				     f.getReturnType.unwrap,
-				     boundedStaticParameters(f, true)), f,
-				     (ps: JavaList[Param]) => NF.makeArrowType(f.getSpan, paramsToType(ps, f.getSpan),
-				       f.getReturnType.unwrap, boundedStaticParameters(f, true))),
-		           if (isFunctionalMethod(f))
-			     Some(f.asInstanceOf[JavaFunctionalMethod].selfPosition)
-			   else None,
-			   Some(f)))
-      def isAbstract(a: (ArrowType,Option[Int],Option[JavaFunctional])) =
-        a._3.exists(f => isFunctionalMethod(f) && f.body.isNone)
+         .toList.sortWith(declaredBefore).map(f => declared(f, boundedStaticParameters(f, true), t => t))
+      def isAbstract(a: Declared) = a.functional.exists(f => isFunctionalMethod(f) && f.body.isNone)
       if (!onlyConcrete || !arrows.exists(isAbstract)) return arrows
       // each functional method's declaring trait or object, and the traits that it extends
       // at any depth, read on the declarations themselves, with no instance of their
@@ -162,17 +152,17 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
             case at: TraitType => toOption(typeAnalyzer.traits.typeCons(at.getName)).toList
             case _ => Nil }
         case _ => Nil }
-      val declared = arrows.map(a => {
-        val d = a._3.filter(isFunctionalMethod).flatMap(declarer)
+      val placed = arrows.map(a => {
+        val d = a.functional.filter(isFunctionalMethod).flatMap(declarer)
         (a, d, d.map(above).getOrElse(Nil)) })
       // an abstract one that a functional method of a trait or object extending its
       // declarer implements with the same parameter types
-      def implemented(a: (ArrowType,Option[Int],Option[JavaFunctional]), ad: Option[TypeConsIndex]) =
+      def implemented(a: Declared, ad: Option[TypeConsIndex]) =
         isAbstract(a) && ad.isDefined &&
-        declared.exists { case (c, cd, cabove) =>
-          !(c._1 eq a._1) && c._2 == a._2 && cd.isDefined && !(cd.get eq ad.get) &&
-          cabove.exists(_ eq ad.get) && globalOracle.equiv(a._1, c._1) }
-      declared.filter { case (a, ad, _) => !implemented(a, ad) }.map(_._1)
+        placed.exists { case (c, cd, cabove) =>
+          !(c eq a) && c.self == a.self && cd.isDefined && !(cd.get eq ad.get) &&
+          cabove.exists(_ eq ad.get) && globalOracle.equiv(a.arrow, c.arrow) }
+      placed.filter { case (a, ad, _) => !implemented(a, ad) }.map(_._1)
     }
 
     // for functional methods: every one the type provides, abstract ones included, as
@@ -180,26 +170,17 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
     // of a subtype with the same parameter types
     private def toFunctionalMethodArrows(set: Set[(JavaFunctional, StaticTypeReplacer, TraitType)],
                                          oracle: OverloadingOracle):
-        List[(ArrowType,Option[Int],Option[JavaFunctional])] = {
+        List[Declared] = {
       val arrows = set.filter(p => p match { case (f, _, _) => isFunctionalMethod(f)})
          .toList.sortWith(providedBefore).map(p => p match { case (f, replacer, tt) =>
               //TODO: Figure out whether I should get the lifted parameters or not. The original code DID.  I think the answer is NO. 2/21/2012
               val (sparams, apart) = ownStaticParamsApart(f)
-              ((selfTyped(NF.makeArrowType(f.getSpan,
-                                replacer.replaceIn(apart(paramsToType(f.parameters, f.getSpan))),
-                                replacer.replaceIn(apart(f.getReturnType.unwrap)),
-				sparams), f,
-                  (ps: JavaList[Param]) => NF.makeArrowType(f.getSpan,
-                                replacer.replaceIn(apart(paramsToType(ps, f.getSpan))),
-                                replacer.replaceIn(apart(f.getReturnType.unwrap)),
-                                sparams)),
-               Some(f.asInstanceOf[JavaFunctionalMethod].selfPosition),
-	       Some(f)), tt)})
-      def implemented(a: (ArrowType,Option[Int],Option[JavaFunctional]), tt: TraitType) =
-        a._3.get.asInstanceOf[JavaFunction].body.isNone &&
+              (declared(f, sparams, t => replacer.replaceIn(apart(t))), tt)})
+      def implemented(a: Declared, tt: TraitType) =
+        a.functional.get.asInstanceOf[JavaFunction].body.isNone &&
         arrows.exists(p => p match { case (c, ctt) =>
-          !(c._1 eq a._1) && c._2 == a._2 && typeAnalyzer.lteq(ctt, tt) && !typeAnalyzer.lteq(tt, ctt) &&
-          oracle.equiv(a._1, c._1) })
+          !(c eq a) && c.self == a.self && typeAnalyzer.lteq(ctt, tt) && !typeAnalyzer.lteq(tt, ctt) &&
+          oracle.equiv(a.arrow, c.arrow) })
       arrows.filter(p => !implemented(p._1, p._2)).map(_._1)
     }
 
@@ -208,42 +189,103 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
      * what STypesUtil.providedMethods compares. */
     private def paramsWithoutSelf(d: (JavaFunctional, StaticTypeReplacer, TraitType)): Option[Type] = d match {
       case (f, replacer, _) =>
-        val ps = toListFromImmutable(f.parameters)
-        val kept = f match {
-          case m: JavaFunctionalMethod => ps.zipWithIndex.filter(_._2 != m.selfPosition).map(_._1)
-          case _ => ps }
-        STypesUtil.paramsToType(kept, f.getSpan).map { t =>
-          val (sparams, apart) = ownStaticParamsApart(f)
-          replacer.replaceIn(insertStaticParams(apart(t), sparams)) }
+        Signature.of(f, STypesUtil.whereClauseRead(f)).map(_.apart(typeAnalyzer.env.contains(_))).map(s =>
+          replacer.replaceIn(insertStaticParams(s.atOneVararg, s.own)))
     }
 
     // for dotted methods
     // a getter or setter is a dotted method too (traits.tex, "Method Declarations"): its
     // receiver and, for a setter, its one parameter, as a declared method's are read
-    private def toMethodArrows(set: Set[(JavaFunctional, StaticTypeReplacer, TraitType)])
-                           : List[(ArrowType,Option[Int],Option[JavaFunctional])] =
-      set.filter(p => p match { case (f, _, _) =>
-                   isDeclaredMethod(f) || ((isGetter(f) || isSetter(f)) && f.getReturnType.isSome) })
-         .toList.map(p => p match { case (f, replacer, _) =>
-              val (sparams, apart) = ownStaticParamsApart(f)
-              def arrow(receiver: Type) =
-                NF.makeArrowType(f.getSpan,
-	                         tupleParamSpread(replacer.replaceIn(apart(paramsToType(receiver, f.parameters, f.getSpan))), f),
-                		 replacer.replaceIn(apart(f.getReturnType.unwrap)),
-				 sparams)
-              val self = f.asInstanceOf[JavaMethod].selfType.unwrap
-              val plain = plainReceiver(self)
-              val a = arrow(plain)
-              if (!(plain eq self)) exclusionArrows.put(a, arrow(self))
-              (a,
-               None,
-	       Some(f))})
+    private def toMethodArrows(set: Set[(JavaFunctional, StaticTypeReplacer, TraitType)]): List[Declared] =
+      set.toList.sortWith(providedBefore).collect { case d@(f, replacer, _)
+          if isDeclaredMethod(f) || ((isGetter(f) || isSetter(f)) && f.getReturnType.isSome) =>
+        val (sparams, apart) = ownStaticParamsApart(f)
+        declared(f, sparams, t => replacer.replaceIn(apart(t)), Some(receiverOf(d))) }
+
+    /* A declaration as the overloading rules read it in the unit, trait or object being checked:
+     * its arrow type, a dotted method's receiver before its parameters in the domain, and the
+     * position of a functional method's self. A varargs parameter is read as one parameter of its
+     * type; at reads it at another number of arguments. Two rules read the receiver, or self, at
+     * another type than the others:
+     * - the exclusion test, at the trait met with its self type, C[\X\] & X, where that comes from
+     *   the trait's F-bound: every extender is of that type, since it must be a subtype of the
+     *   static argument that it gives (P-157): forExclusion;
+     * - the Return Type Rule, for a dotted method, at the plain type that declares it, as the
+     *   checked type reaches it (traits.tex, "Method Declarations"): byReceiver. Two dotted
+     *   methods whose arrows are equivalent and whose plain receivers are strictly ordered are no
+     *   duplicates: the object inherits both, and the one declared lower is the more specific by
+     *   its receiver, as where the traits have no self type (lowerByReceiver).
+     * least is the least number of arguments that a varargs one takes, the receiver counted, and
+     * each the declaration with the varargs type in its domain; none where a dotted method's one
+     * parameter has a tuple type, whose elements are read as parameters (tupleParamSpread). */
+    private final case class Declared(arrow: ArrowType, self: Option[Int], functional: Option[JavaFunctional],
+                                      forExclusion: ArrowType, byReceiver: Option[ArrowType],
+                                      least: Option[Int], each: Option[Declared]) {
+
+      /* Its arrow types with other domains; none where there is none for arrow. */
+      def withDomains(f: ArrowType => Option[Type]): Option[Declared] = {
+        def change(a: ArrowType) = f(a).map(d =>
+          NF.makeArrowType(NU.getSpan(a), d, a.getRange, a.getInfo.getStaticParams))
+        change(arrow).map(a => copy(arrow = a, byReceiver = byReceiver.flatMap(change),
+                                    forExclusion = if (forExclusion eq arrow) a else change(forExclusion).getOrElse(a)))
+      }
+
+      /* The number of its parameters. */
+      lazy val size: Int = Signature.of(arrow).plain.size
+
+      /* Each of its arguments given to a parameter of its own, as a call of n reads it
+       * (overloading.tex, "Applicability for Functionals with Varargs and Keyword Parameters"). */
+      def oneByOne(n: Int): Option[Declared] =
+        withDomains(Signature.of(_).readings(n).find(!_.whole).map(_.domain))
+
+      /* A varargs one at n arguments; one without a varargs parameter as it is. */
+      def at(n: Int): Option[Declared] =
+        if (least.forall(_ + 1 == n)) Some(this)
+        else each.flatMap(_.oneByOne(n)).map(_.copy(least = least, each = each))
+
+      /* As the Return Type Rule reads it. */
+      def returned: Declared = copy(arrow = byReceiver.getOrElse(arrow))
+    }
+
+    /* A declaration of which only the arrow type is known. */
+    private def asDeclared(a: ArrowType, self: Option[Int] = None, functional: Option[JavaFunctional] = None): Declared =
+      Declared(a, self, functional, a, None, None, None)
+
+    /* f as the rules read it: over the static parameters sparams, its types as place gives them,
+     * and for a dotted method the type that declares it. */
+    private def declared(f: JavaFunctional, sparams: JavaList[StaticParam], place: Type => Type,
+                         declarer: Option[Type] = None): Declared = {
+      def arrow(receiver: Option[Type], params: JavaList[Param]) =
+        NF.makeArrowType(f.getSpan, place(domainOf(receiver, params)), place(f.getReturnType.unwrap), sparams)
+      val receiver = declarer.map(_ => f.asInstanceOf[JavaMethod].selfType.unwrap)
+      val plain = arrow(receiver.map(plainReceiver), f.parameters)
+      val met = f match {
+        // the declaration's own parameters keep the self type, which parameters() reads plain
+        case m: JavaFunctionalMethod =>
+          if (NU.getParams(m.ast).equals(m.parameters)) plain else arrow(None, NU.getParams(m.ast))
+        case _ => if (receiver.forall(r => plainReceiver(r) eq r)) plain else arrow(receiver, f.parameters)
+      }
+      val self = f match { case m: JavaFunctionalMethod => Some(m.selfPosition); case _ => None }
+      val each = Declared(plain, self, Some(f), met, None, None, None)
+      val whole = declarer match {
+        case None => each
+        case Some(d) => each.copy(byReceiver = each.withDomains(a => { val s = Signature.of(a)
+                                    Some(Signature.domainOf(d :: s.plain.drop(1), s.varargs, s.keywords)) }).map(_.arrow))
+      }
+      def spread(d: Declared) = if (declarer.isEmpty || f.parameters.size != 1) d else d.withDomains(a => Some(tupleParamSpread(a.getDomain, f))).get
+      if (!toListFromImmutable(f.parameters).exists(NU.isVarargsParam(_))) spread(whole)
+      else {
+        val one = whole.oneByOne(whole.size + 1).getOrElse(whole) // whole where a parameter has no type, which is refused
+        val read = spread(one)
+        read.copy(least = Some(whole.size), each = if (read.size == one.size) Some(whole) else None)
+      }
+    }
 
     /* A dotted method's receiver as specificity, the Meet Rule and the Return Type Rule read it:
      * where the declaring trait's self type comes from its F-bound, its self-type parameter the
      * one type it lists, the plain trait type, as a functional method's self parameter is read
      * (FunctionalMethod.parameters); the exclusion test alone reads the trait met with that
-     * parameter, through exclusionArrows (P-157). */
+     * parameter (P-157). */
     private def plainReceiver(self: Type): Type = self match {
       case s@STraitSelfType(_, named, List(SVarType(_, _, _))) =>
         new TraitSelfType(s.getInfo, named, java.util.Collections.emptyList[NamedType]())
@@ -263,44 +305,9 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
       case _ => dom
     }
 
-    // a dotted method, getters and setters among them, as toMethodArrows reads it, but its
-    // receiver the plain type that declares it, at the instance that the checked type reaches: the
-    // Return Type Rule reads a self-typed or comprising trait's signature at the plain trait
-    // type (traits.tex, "Method Declarations"), while the exclusion test keeps the self type
-    private def declaredReceiverArrow(d: (JavaFunctional, StaticTypeReplacer, TraitType))
-                                     : Option[(ArrowType,Option[Int],Option[JavaFunctional])] =
-      toMethodArrows(Set(d)).headOption.map(withDeclaredReceiver(_, d))
-
-    private def withDeclaredReceiver(m: (ArrowType,Option[Int],Option[JavaFunctional]),
-                                     d: (JavaFunctional, StaticTypeReplacer, TraitType))
-                                    : (ArrowType,Option[Int],Option[JavaFunctional]) = m match {
-      case (a, sp, f) =>
-        val dom = a.getDomain match {
-          // no parameters, or one of type () (tupleParamSpread): the receiver alone
-          case t if !t.isInstanceOf[TupleType] => receiverOf(d)
-          case STupleType(info, _ :: rest, varargs, keywords) => STupleType(info, receiverOf(d) :: rest, varargs, keywords)
-          case t => t
-        }
-        (NF.makeArrowType(d._1.getSpan, dom, a.getRange, a.getInfo.getStaticParams), sp, f)
-    }
-
-    /* The dotted methods that a trait or object provides, as toMethodArrows reads them, each
-     * arrow's declaredReceiverArrow kept beside it, keyed by its identity. Two dotted methods
-     * whose arrows are equivalent, their receivers read as their self types, and whose plain
-     * receivers are strictly ordered, are no duplicates: the object inherits both, and the one
-     * declared lower is the more specific by its receiver, as where the traits have no self
-     * type (traits.tex, "Method Declarations"); their return types are read so too
-     * (lowerByReceiver). */
-    private val declaredArrows = new java.util.IdentityHashMap[ArrowType, (ArrowType,Option[Int],Option[JavaFunctional])]()
-    private def toMethodArrowsWithReceivers(set: Set[(JavaFunctional, StaticTypeReplacer, TraitType)])
-                                           : List[(ArrowType,Option[Int],Option[JavaFunctional])] =
-      set.toList.sortWith(providedBefore).flatMap(d => toMethodArrows(Set(d)).headOption.map { m =>
-        declaredArrows.put(m._1, withDeclaredReceiver(m, d))
-        m })
-    private def lowerByReceiver(a: ArrowType, b: ArrowType, oracle: OverloadingOracle): Boolean = {
-      val (da, db) = (declaredArrows.get(a), declaredArrows.get(b))
-      da != null && db != null && oracle.equiv(a, b) && oracle.lteq(da._1, db._1) != oracle.lteq(db._1, da._1)
-    }
+    private def lowerByReceiver(a: Declared, b: Declared, oracle: OverloadingOracle): Boolean =
+      a.byReceiver.isDefined && b.byReceiver.isDefined && oracle.equiv(a.arrow, b.arrow) &&
+      oracle.lteq(a.byReceiver.get, b.byReceiver.get) != oracle.lteq(b.byReceiver.get, a.byReceiver.get)
 
     // the object expression being checked, under the name of its index, which the trait table
     // does not know (IndexBuilder.buildObjectExprIndex)
@@ -365,9 +372,9 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
      * declares or imports must satisfy the overloading rules (source-code.tex, "Import
      * Statements"). */
     private def checkDuplicatesBesideLibrary(name: IdOrOpOrAnonymousName,
-                                             own: List[(ArrowType,Option[Int],Option[JavaFunctional])]): Unit =
-      for ( lib <- implicitLibrary ; (la, _, _) <- getFunctions(lib, name) ;
-            (oa, _, _) <- own ; if globalOracle.equiv(oa, la) )
+                                             own: List[Declared]): Unit =
+      for ( lib <- implicitLibrary ; la <- getFunctions(lib, name).map(_.arrow) ;
+            oa <- own.map(_.arrow) ; if globalOracle.equiv(oa, la) )
         error(mergeSpan(oa, la),
               "There are multiple declarations of " + name + " with the same parameter type: " +
               globalOracle.sa.makeDomainFromArrow(oa, false))
@@ -674,7 +681,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
 	                                   dottedMethods.filter(d => isSetter(d._1)),
 	                                   dottedMethods.filter(d => !isGetter(d._1) && !isSetter(d._1)))
 	                   if kindSet.nonEmpty)
-	                checkMethodOverloading(kindAndName, f, toMethodArrowsWithReceivers(kindSet), o)
+	                checkMethodOverloading(kindAndName, f, toMethodArrows(kindSet), o)
 	              val functionalMethods = mset.filter(x => x match { case (m, str, tt) => m.isInstanceOf[JavaFunction]})
 	              checkMethodOverloading(kindAndName, f, toFunctionalMethodArrows(functionalMethods, o), o)
                     typeAnalyzer = outerAnalyzer
@@ -812,12 +819,13 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
            owner <- toOption(typeAnalyzer.traits.typeCons(m.declaringTrait)).toList.collect { case ti: TraitIndex => ti }) {
         val param = toListFromImmutable(m.traitStaticParameters).find(p =>
                       p.getKind.isInstanceOf[KindOp] && p.getName.getText == m.name.getText).get
-        val (a, sp, f) = toFunctionArrows(Set[JavaFunctional](m), false).head
+        val method = toFunctionArrows(Set[JavaFunctional](m), false).head
+        val a = method.arrow
         val ownerParams = toListFromImmutable(owner.staticParameters)
         // the method at the static arguments args of an instance, the parameter's own given by op,
         // over the static parameters of the declarations around the instance and its own; or,
         // where there is no instance, over its type's static parameters too
-        def at(op: Op, instance: Option[(List[StaticArg], List[StaticParam])]): (ArrowType,Option[Int],Option[JavaFunctional]) = {
+        def at(op: Op, instance: Option[(List[StaticArg], List[StaticParam])]): Declared = {
           val opArg: StaticArg = NF.makeOpArg(NU.getSpan(a), op)
           val (sub, kept) = instance match {
             case Some((args, around)) =>
@@ -833,7 +841,8 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
           val sparams = kept.map {
             case SStaticParam(i, v, x, e, d, dim, abs, k, l) =>
               SStaticParam(i, v, x, e.map(b => sub.replaceIn(b).asInstanceOf[BaseType]), d, dim, abs, k, l) }
-          (NF.makeArrowType(NU.getSpan(a), sub.replaceIn(a.getDomain), sub.replaceIn(a.getRange), toJavaList(sparams)), sp, f)
+          asDeclared(NF.makeArrowType(NU.getSpan(a), sub.replaceIn(a.getDomain), sub.replaceIn(a.getRange), toJavaList(sparams)),
+                     method.self, method.functional)
         }
         val instances = oprInstances.filter(_._1 eq owner)
         val readings: List[(Option[(List[StaticArg], List[StaticParam])], List[String])] =
@@ -843,7 +852,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
         lazy val own = providedBy(owner).map(d => key(d._1)).toSet
         for ((instance, names) <- readings ; n <- names) {
           val op = NF.makeOp(m.name.asInstanceOf[Op], n)
-          val others = getFunctionsFromCompilationUnit(compilation_unit, op).filter(_._3.forall(g =>
+          val others = getFunctionsFromCompilationUnit(compilation_unit, op).filter(_.functional.forall(g =>
                          !g.isInstanceOf[ParametricOperator] && !own(key(g))))
           if (!others.isEmpty) {
             val before = errors
@@ -890,13 +899,13 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
     }
 
     private def checkFancyRule(name: IdOrOpOrAnonymousName,
-    	    		       dFunctions: List[(ArrowType,Option[Int],Option[JavaFunctional])],
-			       fMethods: List[(ArrowType,Option[Int],Option[JavaFunctional])],
+    	    		       dFunctions: List[Declared],
+			       fMethods: List[Declared],
 			       oracle: OverloadingOracle) = {
       // These variables are used to improve the error message
       var x: ArrowType = null 
       var y: ArrowType = null  
-      if (!dFunctions.forall(f => fMethods.forall( m => if (!(oracle.lteq(f._1,m._1))) true else { x = f._1; y = m._1; false } )))
+      if (!dFunctions.forall(f => fMethods.forall( m => if (!(oracle.lteq(f.arrow,m.arrow))) true else { x = f.arrow; y = m.arrow; false } )))
         error(x.getInfo().getSpan(),"Overload violation: the declaration of top-level function " + name + " on line " + 
              x.getInfo().getSpan() + " is more specific than the declaration of the functional method " + name + " on line " + 
              y.getInfo().getSpan())
@@ -905,7 +914,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
     /* Checks the validity of the overloaded method declarations. */
     private def checkMethodOverloading(containingKindAndName: String,
     	    			       name: IdOrOpOrAnonymousName,
-                                       triples: List[(ArrowType,Option[Int],Option[JavaFunctional])],
+                                       triples: List[Declared],
 				       oracle: OverloadingOracle)
                                       : Unit =
       checkOverloading(containingKindAndName, name, triples, true, oracle)
@@ -913,7 +922,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
     /* Checks the validity of the overloaded function declarations. */
     private def checkFunctionOverloading(containingKindAndName: String,
     	    			         name: IdOrOpOrAnonymousName,
-                                         triples: List[(ArrowType,Option[Int],Option[JavaFunctional])],
+                                         triples: List[Declared],
 					 oracle: OverloadingOracle)
                                         : Unit =
       checkOverloading(containingKindAndName, name, triples, false, oracle)
@@ -921,23 +930,24 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
     /* Checks the validity of the overloaded function declarations. */
     private def checkOverloading(containingKindAndName: String,
     	    			 name: IdOrOpOrAnonymousName,
-                                 triples: List[(ArrowType,Option[Int],Option[JavaFunctional])],
+                                 triples: List[Declared],
                                  isMethod: Boolean,
 				 oracle: OverloadingOracle)
                                 : Unit = 
         triples.size match {
                 case 0 =>
                 case 1 =>
-                case _ => var signatures = List[(ArrowType,Option[Int],Option[JavaFunctional])]()
-                          for ( sig@(at, sp, fnal) <- triples ) {
+                case _ => var signatures = List[Declared]()
+                          for ( sig <- triples ) {
+                                  val at = sig.arrow
                                   // two functional methods are duplicates wherever their self parameters stand
-                        	  signatures.find(p => p match { case (at2, sp2, _) => oracle.equiv(at, at2) && (sp == sp2 || (sp.isDefined && sp2.isDefined)) &&
-                                                                 !lowerByReceiver(at, at2, oracle) }) match {
-                                	case Some((at2: ArrowType,sp2,_)) => duplicateError(name, at, sp, at2, sp2, isMethod)
+                        	  signatures.find(p => oracle.equiv(at, p.arrow) && (sig.self == p.self || (sig.self.isDefined && p.self.isDefined)) &&
+                                                       !lowerByReceiver(sig, p, oracle)) match {
+                                	case Some(p) => duplicateError(name, sig, p, isMethod)
                                 	case None =>
-                              }	
+                              }
                               // a dotted method's parameters are those after its receiver
-                              val params = if (isMethod && sp.isEmpty) dropReceiver(at.getDomain) else at.getDomain
+                              val params = if (isMethod && sig.self.isEmpty) dropReceiver(at.getDomain) else at.getDomain
                               if ( checkBoundAny(params, toListFromImmutable(at.getInfo.getStaticParams)) ) {
                                 		error(NU.getSpan(at), "A functional which takes a single parameter " +
                                 				"of a parametric type bound by Any\n    cannot be overloaded.")
@@ -948,7 +958,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                            for ( first <- signatures ) {
                                signatures.slice(index, signatures.length).foreach(second => {
                                        val (f1, s1, thirds, returnAtOne) =
-                                         if (varargsArity(first, isMethod) > 0 || varargsArity(second, isMethod) > 0) (first, second, signatures, false)
+                                         if (first.least.isDefined || second.least.isDefined) (first, second, signatures, false)
                                          else atOneParameter(first, second, signatures, isMethod)
                                        val a1 = validOverloading(f1, s1, thirds, isMethod, oracle)
                                       /* if (false) {
@@ -977,10 +987,10 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                                            }
                                        }*/
                                        if (! a1 ) {
-                                	      invalidOverloadingError(containingKindAndName, name, first._1, second._1)
-                                       } else if (lowerByReceiver(first._1, second._1, oracle)) {
-                                	      returnTypeCheck(name, declaredArrows.get(first._1), declaredArrows.get(second._1), oracle)
-                                	      returnTypeCheck(name, declaredArrows.get(second._1), declaredArrows.get(first._1), oracle)
+                                	      invalidOverloadingError(containingKindAndName, name, first.arrow, second.arrow)
+                                       } else if (lowerByReceiver(first, second, oracle)) {
+                                	      returnTypeCheck(name, first.returned, second.returned, oracle)
+                                	      returnTypeCheck(name, second.returned, first.returned, oracle)
                                        } else {
                                 	      val (fr, sr) = if (returnAtOne) (f1, s1) else (first, second)
                                 	      returnTypeCheck(name, fr, sr, oracle)
@@ -999,24 +1009,25 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                            // with Varargs and Keyword Parameters"). Each number past one more than
                            // the most elements that a signature of the set has is read as that one is,
                            // so the numbers up to it stand for every number.
-                           val past = signatures.map(s => arityOf(s._1)).max + 1
+                           val past = signatures.map(_.size).max + 1
                            for ((v, i) <- signatures.zipWithIndex; p <- signatures.drop(i + 1);
-                                dv = varargsArity(v, isMethod); dp = varargsArity(p, isMethod); if dv > 0 || dp > 0;
-                                n <- (if (dv > 0 && dp > 0) (math.max(dv, dp) - 1 to past).filter(n => n != dv || n != dp)
-                                      else if (dv > 0) List(arityOf(p._1)).filter(n => n >= dv - 1 && n != dv)
-                                      else List(arityOf(v._1)).filter(n => n >= dp - 1 && n != dp));
-                                va <- readAt(v, dv, n); pa <- readAt(p, dp, n)) {
+                                n <- ((v.least, p.least) match {
+                                        case (Some(l), Some(m)) => (math.max(l, m) to past).filter(n => n != l + 1 || n != m + 1)
+                                        case (Some(l), None) => List(p.size).filter(n => n >= l && n != l + 1)
+                                        case (None, Some(m)) => List(v.size).filter(n => n >= m && n != m + 1)
+                                        case _ => Nil });
+                                va <- v.at(n); pa <- p.at(n)) {
                              // the one declared lower is the more specific by its receiver, as above
-                             lazy val lower = lowerByReceiver(va._1, pa._1, oracle)
-                             if (oracle.equiv(va._1, pa._1) && (va._2 == pa._2 || (va._2.isDefined && pa._2.isDefined)) && !lower)
-                               duplicateError(name, va._1, va._2, pa._1, pa._2, isMethod)
+                             lazy val lower = lowerByReceiver(va, pa, oracle)
+                             if (oracle.equiv(va.arrow, pa.arrow) && (va.self == pa.self || (va.self.isDefined && pa.self.isDefined)) && !lower)
+                               duplicateError(name, va, pa, isMethod)
                              // the Meet Rule's third can be a varargs declaration read at n (meetRule)
                              else if (!validOverloading(va, pa, signatures, isMethod, oracle))
-                               invalidOverloadingError(containingKindAndName, name, va._1, pa._1)
+                               invalidOverloadingError(containingKindAndName, name, va.arrow, pa.arrow)
                              // where the signatures are ordered, as a varargs type Any holds a tuple,
                              // the loop above checked their return types
-                             else if (!oracle.lteq(p._1, v._1) && !oracle.lteq(v._1, p._1)) {
-                               val (fa, ga) = if (lower) (declaredArrows.get(va._1), declaredArrows.get(pa._1)) else (va, pa)
+                             else if (!oracle.lteq(p.arrow, v.arrow) && !oracle.lteq(v.arrow, p.arrow)) {
+                               val (fa, ga) = if (lower) (va.returned, pa.returned) else (va, pa)
                                returnTypeCheck(name, fa, ga, oracle)
                                returnTypeCheck(name, ga, fa, oracle)
                              }
@@ -1028,14 +1039,14 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                            // (atOneParameter). The first number that refuses the pair reports it.
                            if (isMethod)
                              for ((a, i) <- signatures.zipWithIndex; b <- signatures.drop(i + 1);
-                                  da = varargsArity(a, isMethod); db = varargsArity(b, isMethod); if (da > 0) != (db > 0);
-                                  (v, d, p) = if (da > 0) (a, da, b) else (b, db, a);
-                                  if p._2.isEmpty && takesOneTuple(p))
-                               (d - 1 to past).filter(_ != arityOf(p._1)).flatMap(readAt(v, d, _)).exists(va => {
+                                  if a.least.isDefined != b.least.isDefined;
+                                  (v, p) = if (a.least.isDefined) (a, b) else (b, a);
+                                  if p.self.isEmpty && takesOneTuple(p))
+                               (v.least.get to past).filter(_ != p.size).flatMap(v.at(_)).exists(va => {
                                  val before = errors
                                  val (f1, s1, thirds, returnAtOne) = atOneParameter(va, p, signatures, isMethod)
                                  if (!validOverloading(f1, s1, thirds, isMethod, oracle))
-                                   invalidOverloadingError(containingKindAndName, name, va._1, p._1)
+                                   invalidOverloadingError(containingKindAndName, name, va.arrow, p.arrow)
                                  else if (returnAtOne) {
                                    returnTypeCheck(name, f1, s1, oracle)
                                    returnTypeCheck(name, s1, f1, oracle)
@@ -1044,43 +1055,17 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                                })
     }
 
-    /* The number of elements of a signature's domain: of a tuple, its elements; of any other
-     * type, one. */
-    private def arityOf(a: ArrowType): Int = a.getDomain match {
-      case STupleType(_, es, None, Nil) => es.size
-      case _ => 1
-    }
-
-    /* A declaration as a call of n arguments reads it: one without a varargs parameter (d = 0),
-     * or a varargs one at its signature's d elements, as its signature; a varargs one at another
-     * number, as its expansion there, its arrows for the exclusion test and with its declaring
-     * receiver (declaredArrows) expanded beside it. */
-    private def readAt(s: (ArrowType,Option[Int],Option[JavaFunctional]), d: Int, n: Int)
-                      : Option[(ArrowType,Option[Int],Option[JavaFunctional])] =
-      if (d == 0 || n == d) Some(s)
-      else expandedAt(s._1, d, n).map { a =>
-        val e = exclusionArrows.get(s._1)
-        if (e != null) expandedAt(e, d, n).foreach(exclusionArrows.put(a, _))
-        val r = declaredArrows.get(s._1)
-        if (r != null) expandedAt(r._1, d, n).foreach(x => declaredArrows.put(a, (x, r._2, r._3)))
-        (a, s._2, s._3)
-      }
-
     /* The declarations of a set as the Meet Rule offers them for a pair of n arguments: each
      * signature, and each varargs declaration's expansion at n, where its signature has another
-     * number of elements. */
-    private def declarationsAt(signatures: List[(ArrowType,Option[Int],Option[JavaFunctional])],
-                               n: Int, isMethod: Boolean)
-                              : List[(ArrowType,Option[Int],Option[JavaFunctional])] =
-      signatures ++ signatures.flatMap(s => {
-        val k = varargsArity(s, isMethod)
-        if (k > 0 && n >= k - 1 && n != k) expandedAt(s._1, k, n).map((_, s._2, s._3)) else None })
+     * number of parameters. */
+    private def declarationsAt(signatures: List[Declared], n: Int): List[Declared] =
+      signatures ++ signatures.filter(_.least.exists(l => n >= l && n != l + 1)).flatMap(_.at(n))
 
-    private def duplicateError(name: IdOrOpOrAnonymousName, at: ArrowType, sp: Option[Int],
-                               at2: ArrowType, sp2: Option[Int], isMethod: Boolean): Unit = {
+    private def duplicateError(name: IdOrOpOrAnonymousName, first: Declared, second: Declared, isMethod: Boolean): Unit = {
       // the domain of the pair's declaration written first, whatever the order of the set
-      val (shown, shownSp) = if (Span.comparePlaces(NU.getSpan(at2), NU.getSpan(at)) < 0) (at2, sp2) else (at, sp)
-      error(mergeSpan(at, at2),
+      val Declared(shown, shownSp, _, _, _, _, _) =
+        if (Span.comparePlaces(NU.getSpan(second.arrow), NU.getSpan(first.arrow)) < 0) second else first
+      error(mergeSpan(first.arrow, second.arrow),
             "There are multiple declarations of " +
             name + " with the same parameter type: " + (shownSp match {
               // a functional method's domain without self, wherever it sits
@@ -1097,31 +1082,6 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
       error(mergeSpan(fa, ga),
             "Invalid overloading of " + name + " in " + containingKindAndName +
             ":\n     " + mismatch)
-    }
-
-    /* The number of elements of a varargs declaration's signature, its varargs parameter read
-     * as one argument, a dotted method's receiver counted; 0 for a declaration without a varargs
-     * parameter. */
-    private def varargsArity(s: (ArrowType,Option[Int],Option[JavaFunctional]), isMethod: Boolean): Int =
-      s._3 match {
-        case Some(f) if !f.parameters.isEmpty && NU.isVarargsParam(f.parameters.get(f.parameters.size - 1)) =>
-          f.parameters.size + (if (isMethod && s._2.isEmpty) 1 else 0)
-        case _ => 0
-      }
-
-    /* A varargs declaration's signature of d elements read at n arguments: its plain parameter
-     * types, then its varargs type n - d + 1 times. None where the signature has not d elements,
-     * as where a dotted method's one tuple parameter is spread (tupleParamSpread). */
-    private def expandedAt(a: ArrowType, d: Int, n: Int): Option[ArrowType] = {
-      val es = a.getDomain match {
-        case STupleType(_, es, None, Nil) if es.size == d => es
-        case t if d == 1 => List(t)
-        case _ => Nil
-      }
-      if (es.isEmpty) None
-      else Some(NF.makeArrowType(NU.getSpan(a),
-                                 NF.makeTupleTypeOrType(NU.getSpan(a.getDomain), toJavaList(es.init ++ List.fill(n - d + 1)(es.last))),
-                                 a.getRange, a.getInfo.getStaticParams))
     }
 
     /* A functional which takes a single parameter of a parametric type
@@ -1153,41 +1113,29 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
      * number of parameters (declarationsAt), grouped as it is, so that one that declares the
      * meet is found; else the signatures. Neither is a varargs declaration's signature: such a
      * declaration is given at an expansion of it (the last loop of checkOverloading). */
-    private def atOneParameter(first: (ArrowType,Option[Int],Option[JavaFunctional]),
-                               second: (ArrowType,Option[Int],Option[JavaFunctional]),
-                               signatures: List[(ArrowType,Option[Int],Option[JavaFunctional])],
+    private def atOneParameter(first: Declared,
+                               second: Declared,
+                               signatures: List[Declared],
                                isMethod: Boolean)
-                              : ((ArrowType,Option[Int],Option[JavaFunctional]),
-                                 (ArrowType,Option[Int],Option[JavaFunctional]),
-                                 List[(ArrowType,Option[Int],Option[JavaFunctional])],
-                                 Boolean) = {
-      def loneAny(s: (ArrowType,Option[Int],Option[JavaFunctional])) = s._1.getDomain match {
+                              : (Declared, Declared, List[Declared], Boolean) = {
+      def loneAny(s: Declared) = s.arrow.getDomain match {
         case STupleType(_, List(_, _: AnyType), None, Nil) => true
         case _ => false
       }
-      def grouped(a: ArrowType): Option[ArrowType] = a.getDomain match {
+      def grouped(s: Declared): Option[Declared] = s.withDomains(a => a.getDomain match {
         case STupleType(info, receiver :: elems, None, Nil) if elems.size > 1 =>
-          Some(NF.makeArrowType(NU.getSpan(a),
-                                STupleType(info, List(receiver, NF.makeTupleType(NU.getSpan(a.getDomain), toJavaList(elems))), None, Nil),
-                                a.getRange, a.getInfo.getStaticParams))
+          Some(STupleType(info, List(receiver, NF.makeTupleType(NU.getSpan(a.getDomain), toJavaList(elems))), None, Nil))
         // no parameters: the receiver alone
         case receiver if !receiver.isInstanceOf[TupleType] =>
-          Some(NF.makeArrowType(NU.getSpan(a),
-                                NF.makeTupleType(NU.getSpan(a.getDomain), toJavaList(List(receiver, NF.makeVoidType(NU.getSpan(a.getDomain))))),
-                                a.getRange, a.getInfo.getStaticParams))
+          Some(NF.makeTupleType(NU.getSpan(receiver), toJavaList(List(receiver, NF.makeVoidType(NU.getSpan(receiver))))))
         case _ => None
-      }
-      def atOne(s: (ArrowType,Option[Int],Option[JavaFunctional])) = grouped(s._1) match {
-        case Some(g) =>
-          val e = exclusionArrows.get(s._1)
-          if (e != null) grouped(e).foreach(exclusionArrows.put(g, _))
-          (g, s._2, s._3)
-        case None => s
-      }
-      def thirdsFor(other: (ArrowType,Option[Int],Option[JavaFunctional])) =
-        if (grouped(other._1).isEmpty) signatures
-        else declarationsAt(signatures, arityOf(other._1), isMethod).map(atOne)
-      if (!isMethod || first._2.isDefined || second._2.isDefined) (first, second, signatures, false)
+      })
+      // at its own number of parameters alone
+      def atOne(s: Declared) = grouped(s).getOrElse(s).copy(least = None, each = None)
+      def thirdsFor(other: Declared) =
+        if (grouped(other).isEmpty) signatures
+        else declarationsAt(signatures, other.size).map(atOne)
+      if (!isMethod || first.self.isDefined || second.self.isDefined) (first, second, signatures, false)
       else if (takesOneTuple(first)) (first, atOne(second), thirdsFor(second), loneAny(first))
       else if (takesOneTuple(second)) (atOne(first), second, thirdsFor(first), loneAny(second))
       else (first, second, signatures, false)
@@ -1195,7 +1143,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
 
     /* A dotted method, its receiver the first element of its domain, whose one parameter's type,
      * a type parameter or Any, may be or holds the tuple that a dotted call passes. */
-    private def takesOneTuple(s: (ArrowType,Option[Int],Option[JavaFunctional])): Boolean = s._1.getDomain match {
+    private def takesOneTuple(s: Declared): Boolean = s.arrow.getDomain match {
       case STupleType(_, List(_, _: VarType), None, Nil) => true
       case STupleType(_, List(_, _: AnyType), None, Nil) => true
       case _ => false
@@ -1208,42 +1156,18 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
      * where all of these are equal. */
     private var staticParamsInScope: List[StaticParam] = Nil
 
-    /* The exclusion test alone reads the self of a trait whose self type comes from its
-     * F-bound as the trait met with that self type, C[\X\] & X, which every extender is,
-     * since it must be a subtype of the static argument that it gives. For a functional
-     * method of such a trait, parameters() keeps self at the plain trait type, which
-     * specificity, the Meet Rule, the coverage rule and the Return Type Rule read; the
-     * declaration's own parameters (FunctionalMethod.ast) keep its TraitSelfType. An arrow
-     * made from those by the same steps as the plain arrow is kept beside it, keyed by the
-     * plain arrow's identity, and validOverloadingInner's exclusion test reads it. */
-    private val exclusionArrows = new java.util.IdentityHashMap[ArrowType, ArrowType]()
-    private def selfTyped(a: ArrowType, f: JavaFunctional, mk: JavaList[Param] => ArrowType): ArrowType = {
-      f match {
-        case fm: JavaFunctionalMethod =>
-          val own = NU.getParams(fm.ast)
-          if (!own.equals(fm.parameters)) exclusionArrows.put(a, mk(own))
-        case _ =>
-      }
-      a
-    }
-    private def forExclusion(a: ArrowType): ArrowType = {
-      val e = exclusionArrows.get(a)
-      if (e == null) a else e
-    }
     private val validOverloadingMemo = new scala.collection.mutable.HashMap[
-        (ArrowType, Option[Int], ArrowType, Option[Int], Set[(ArrowType, Option[Int], Int)], Boolean, List[StaticParam]), Boolean]()
+        (ArrowType, Option[Int], ArrowType, Option[Int], Set[(ArrowType, Option[Int], Option[Int])], Boolean, List[StaticParam]), Boolean]()
 
-    private def validOverloading(first: (ArrowType,Option[Int],Option[JavaFunctional]),
-				 second: (ArrowType,Option[Int],Option[JavaFunctional]),
-				 signatures: List[(ArrowType,Option[Int],Option[JavaFunctional])],
+    private def validOverloading(first: Declared,
+				 second: Declared,
+				 signatures: List[Declared],
 				 isMethod: Boolean,
 				 oa: OverloadingOracle,
 				 debug:Boolean=false): Boolean = {
-        val fnal1 = first._3
-        val fnal2 = second._3
-        if (cacheOverloadChecks && !fnal1.isEmpty && !fnal2.isEmpty) {
-            val key = (first._1, first._2, second._1, second._2,
-                       signatures.map(s => (s._1, s._2, varargsArity(s, isMethod))).toSet, isMethod, staticParamsInScope)
+        if (cacheOverloadChecks && first.functional.isDefined && second.functional.isDefined) {
+            val key = (first.arrow, first.self, second.arrow, second.self,
+                       signatures.map(s => (s.arrow, s.self, s.least)).toSet, isMethod, staticParamsInScope)
             val cv = validOverloadingMemo.get(key)
             if (!cv.isEmpty && cv.get)
 	        true
@@ -1256,14 +1180,13 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
     }
 
     /* Checks the overloading rules: subtype / exclusion / meet */
-    private def validOverloadingInner(first: (ArrowType,Option[Int],Option[JavaFunctional]),
-				      second: (ArrowType,Option[Int],Option[JavaFunctional]),
-				      signatures: List[(ArrowType,Option[Int],Option[JavaFunctional])],
+    private def validOverloadingInner(first: Declared,
+				      second: Declared,
+				      signatures: List[Declared],
 				      isMethod: Boolean,
 				      oa: OverloadingOracle,
 				      debug:Boolean=false): Boolean = {
-      val (fa, fsp, _) = first
-      val (ga, gsp, _) = second
+      val (fa, ga) = (first.arrow, second.arrow)
       true
       
       // the one test that reads no type, first
@@ -1271,7 +1194,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
       else if (oa.lteq(fa, ga)) { true }
       else if (oa.lteq(ga, fa)) { true }
       else if (meetRule(first, second, signatures, isMethod, oa, debug)) { true }
-      else if (oa.excludes(forExclusion(fa), forExclusion(ga))) { true }
+      else if (oa.excludes(first.forExclusion, second.forExclusion)) { true }
       else { coverageRule(first, second, signatures, isMethod, oa) }
     
       
@@ -1298,25 +1221,25 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
      * parameters at one position are a valid overloading among the top-level functionals;
      * the meet the rule asks of a trait or object that provides both is checked for that
      * trait or object (checkOverloading's loop over them). */
-    private def functionalMethodsAtOnePosition(first: (ArrowType,Option[Int],Option[JavaFunctional]),
-                                               second: (ArrowType,Option[Int],Option[JavaFunctional]),
+    private def functionalMethodsAtOnePosition(first: Declared,
+                                               second: Declared,
                                                isMethod: Boolean): Boolean =
-      !isMethod && first._2.isDefined && first._2 == second._2 &&
-      first._3.exists(isFunctionalMethod) && second._3.exists(isFunctionalMethod)
+      !isMethod && first.self.isDefined && first.self == second.self &&
+      first.functional.exists(isFunctionalMethod) && second.functional.exists(isFunctionalMethod)
 
-    private def meetRule(first: (ArrowType,Option[Int],Option[JavaFunctional]),
-    	                 second: (ArrowType,Option[Int],Option[JavaFunctional]),
-			 signatures: List[(ArrowType,Option[Int],Option[JavaFunctional])],
+    private def meetRule(first: Declared,
+    	                 second: Declared,
+			 signatures: List[Declared],
 			 isMethod: Boolean,
 			 oa: OverloadingOracle,
 			 debug : Boolean = false): Boolean = {
-      val (fa, fsp, _) = first
-      val (ga, gsp, _) = second
+      val (fa, fsp) = (first.arrow, first.self)
+      val (ga, gsp) = (second.arrow, second.self)
       val b1 = fsp == gsp
       // a varargs declaration offers its expansion at the pair's number of arguments
       val b2 = (fsp == gsp) &&
-      declarationsAt(signatures, arityOf(fa), isMethod).exists(third => third match {
-           case (ha, hsp, _) => {
+      declarationsAt(signatures, first.size).exists(third => {
+              val (ha, hsp) = (third.arrow, third.self)
               val a1 = (hsp == fsp) 
               val a2 = a1 && oa.lteq(ha, fa) 
               val a3 = a2 && oa.lteq(ha, ga) 
@@ -1326,7 +1249,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
      //         if (debug)
      //             println("" + ha + " " + a1 + a2 + a3 + a4)
                    
-              a4}})
+              a4})
       b2
     }
 
@@ -1345,17 +1268,17 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
      * their overlap, as the comprises clauses show (OverloadingOracle.coversOverlap).
      * For functional methods of a trait or object that provides them, the overlap is
      * read without the self parameter, as meetRule reads the meet. */
-    private def coverageRule(first: (ArrowType,Option[Int],Option[JavaFunctional]),
-                             second: (ArrowType,Option[Int],Option[JavaFunctional]),
-                             signatures: List[(ArrowType,Option[Int],Option[JavaFunctional])],
+    private def coverageRule(first: Declared,
+                             second: Declared,
+                             signatures: List[Declared],
                              isMethod: Boolean,
                              oa: OverloadingOracle): Boolean = {
-      val (fa, fsp, _) = first
-      val (ga, gsp, _) = second
+      val (fa, fsp) = (first.arrow, first.self)
+      val (ga, gsp) = (second.arrow, second.self)
       if (fsp != gsp || (isMethod && fsp.isEmpty)) false
       else {
-        val hs = declarationsAt(signatures, arityOf(fa), isMethod).collect {
-          case (ha, hsp, _) if hsp == fsp && !(ha eq fa) && !(ha eq ga) &&
+        val hs = declarationsAt(signatures, first.size).collect {
+          case Declared(ha, hsp, _, _, _, _, _) if hsp == fsp && !(ha eq fa) && !(ha eq ga) &&
                                oa.lteq(ha, fa) && oa.lteq(ha, ga) => ha }
         if (isMethod) {
           val i = fsp.get
@@ -1369,7 +1292,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
      * declaring it from inheriting (STypesUtil.providedAndOverridden). Where their parameter
      * types are the same, the two are checked as the pair of an overloading was, o being the
      * more specific, two getters among them, a dotted method's receiver read as the type that
-     * declares it (declaredReceiverArrow) (overloading.tex, "Declarations with Static
+     * declares it (Declared.returned) (overloading.tex, "Declarations with Static
      * Parameters", the Return Type Rule); where o has the modifier override and widens p's,
      * o's return type must be a subtype of p's (traits.tex, "Method Declarations"): with static
      * parameters, at every instance of p, and where both declare as many of their own, also
@@ -1381,7 +1304,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                                           oracle: OverloadingOracle): Unit = {
       def arrow(d: (JavaFunctional, StaticTypeReplacer, TraitType)) =
         if (isFunctionalMethod(d._1)) toFunctionalMethodArrows(Set(d), oracle).headOption
-        else declaredReceiverArrow(d)
+        else toMethodArrows(Set(d)).headOption.map(_.returned)
       (arrow(o), arrow(p)) match {
         case (Some(oa), Some(pa)) =>
           if (equal) {
@@ -1390,16 +1313,16 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
           } else {
             def own(a: ArrowType) = toListFromImmutable(a.getInfo.getStaticParams).filter(!_.isLifted)
             // the self parameter, or a dotted method's receiver, apart
-            val at = oa._2.getOrElse(0)
+            val at = oa.self.getOrElse(0)
             val holds =
-              if (own(oa._1).isEmpty && own(pa._1).isEmpty)
-                isTrue(typeAnalyzer.subtype(oa._1.getRange, pa._1.getRange))(typeAnalyzer)
-              else oracle.sa.subtypeUA(withoutSelf(oa._1, at), withoutSelf(pa._1, at)) &&
-                   oracle.satisfiesPositionalRule(oa._1, pa._1)
+              if (own(oa.arrow).isEmpty && own(pa.arrow).isEmpty)
+                isTrue(typeAnalyzer.subtype(oa.arrow.getRange, pa.arrow.getRange))(typeAnalyzer)
+              else oracle.sa.subtypeUA(withoutSelf(oa.arrow, at), withoutSelf(pa.arrow, at)) &&
+                   oracle.satisfiesPositionalRule(oa.arrow, pa.arrow)
             if (!holds)
-              returnTypeError(mergeSpan(oa._1, pa._1),
-                    "For " + name + ",\nthe return type of the overriding declaration " + typeAndSpanToString(oa._1) +
-                    " should be a subtype of the\n    return type of the declaration it overrides " + typeAndSpanToString(pa._1))
+              returnTypeError(mergeSpan(oa.arrow, pa.arrow),
+                    "For " + name + ",\nthe return type of the overriding declaration " + typeAndSpanToString(oa.arrow) +
+                    " should be a subtype of the\n    return type of the declaration it overrides " + typeAndSpanToString(pa.arrow))
           }
         case _ =>
       }
@@ -1432,7 +1355,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
         val shown =
           (if (isFunctionalMethod(o)) toFunctionalMethodArrows(Set(d), oracle).headOption
            else toMethodArrows(Set(d)).headOption) match {
-            case Some((a, _, _)) => typeAndSpanToString(a)
+            case Some(a) => typeAndSpanToString(a.arrow)
             case None => o.toString }
         error(o.getSpan,
               "Invalid override of " + o.name + " in " + kindAndName + ":\n    " + shown +
@@ -1441,11 +1364,11 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
     }
 
     private def returnTypeCheck(name: IdOrOpOrAnonymousName,
-    	    			first: (ArrowType,Option[Int],Option[JavaFunctional]),
-                                second: (ArrowType,Option[Int],Option[JavaFunctional]),
+    	    			first: Declared,
+                                second: Declared,
 			        oa: OverloadingOracle) = {
-      val (fa, fsp, _) = first
-      val (ga, gsp, _) = second
+      val (fa, fsp) = (first.arrow, first.self)
+      val (ga, gsp) = (second.arrow, second.self)
 //          println("Satisfies return type rule?\n   " + typeAndSpanToString(fa) + "\n   " + typeAndSpanToString(ga))
       if (!oa.satisfiesReturnTypeRule(fa, ga)) {
 //        println("For " + name + ",\nthe return type of " + typeAndSpanToString(fa) + " should be a subtype of the\n    return type of " + typeAndSpanToString(ga))
@@ -1519,27 +1442,14 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
 
     private def mergeSpan(first: Span, second: Span): Span = new MultiSpan(first, second)
 
-    /* Returns the type of the given list of parameters. */
-    private def paramsToType(params: JavaList[Param], span: Span): Type =
-      STypesUtil.paramsToType(toListFromImmutable(params), span) match {
-        case Some(ty) => ty
-        case _ =>
-          val span = NU.spanAll(params)
-          error(span,
-                "Type checking couldn't infer the type of " + params)
-          NodeFactory.makeVoidType(span)
-      }
-
-    /* Returns the type of the given self type and a list of parameters. */
-    private def paramsToType(self: Type, params: JavaList[Param], span: Span): Type = {
-      val span = params.size match {
-        case 0 => NU.getSpan(self)
-        case _ => NU.spanAll(params)
-      }
-      val elems = toListFromImmutable(params).map(paramToType)
-      if (elems.forall(_.isDefined))
-        NodeFactory.makeTupleTypeOrType(span, toJavaList(List(self) ++ elems.map(_.get)))
-      else {
+    /* The domain of a declaration with these parameters, after the receiver of a dotted method. */
+    private def domainOf(receiver: Option[Type], params: JavaList[Param]): Type = {
+      val types = toListFromImmutable(params).map(p => (NU.isVarargsParam(p), paramToType(p)))
+      if (types.forall(_._2.isDefined)) {
+        val (varargs, plain) = types.partition(_._1)
+        Signature.domainOf(receiver.toList ++ plain.map(_._2.get), varargs.headOption.flatMap(_._2), Nil)
+      } else {
+        val span = NU.spanAll(params)
         error(span,
               "Type checking couldn't infer the type of " + params)
         NodeFactory.makeVoidType(span)

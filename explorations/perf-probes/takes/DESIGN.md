@@ -4,7 +4,7 @@
 
 ## The one place
 
-`Signature`, an immutable value in `scala_src/overloading/`, made from a `Functional` of the index or from an `Overloading`'s arrow. Both give the same value. Java can read it, it throws nothing, and it is made once for each declaration. It holds:
+`Signature`, an immutable value in `scala_src/overloading/`, made from a `Functional` of the index or from an `Overloading`'s arrow. Both give the same value. Java can read it, and it throws nothing. It is made each time that it is asked for, some eleven times for each declaration of the one library, half a second of the check in all. It holds:
 
 - **the static parameters** in order: each with its kind, its origin (own, the trait's, the `where` clause's) and all its bounds in one list, from the header and from `where { T extends U }`;
 - **the parameters**: the plain types, `self` in its place among them, the varargs type if there is one, and a slot for keyword parameters (name, type, default), empty today;
@@ -14,7 +14,7 @@
 It answers three questions:
 
 1. `domain`: the one type of the whole parameter list, varargs kept.
-2. `readings(n)`: how it takes n values. A reading gives for each value the type asked of it, and where it goes: a parameter of its own, an element of a lone tuple parameter, the varargs array, or all n as one tuple into one parameter. No reading: it takes no n values. Two readings: a varargs declaration with at most one plain parameter takes n values one by one, and also all of them as one tuple. The first one that fits holds.
+2. `readings(n)`: how it takes n values. A reading gives for each value the type asked of it, and where it goes: a parameter of its own, an element of a lone tuple parameter, the varargs array, or all n as one tuple into one parameter. No reading: it takes no n values. Two readings: a varargs declaration with at most one plain parameter takes n values one by one, and also all of them as one tuple. One by one stands first ("The order of two readings", below).
 3. `at(static arguments)`: the same, for some or all of them. It always renames apart, so nobody else has to.
 
 Beside it stands `valuesOf(type)`: how many values an argument hands over. A tuple counts as its elements, also when it is held as one value.
@@ -31,7 +31,7 @@ The order of two declarations stays with `OverloadingOracle`. It gets the number
 6. **Peers.** Swift keeps one `GenericSignature` for each declaration, parameters and requirements together. Julia's method signature is one tuple type with `Vararg`, but its order has rules beyond subtyping. Ours is subtyping at n, as the specification says.
 7. **Commits.** Four rungs changed `makeArrowFromFunctional`, each for one thing that it had forgotten, and eight changed `checkApplicableWithCoercion`. `zipWithDomain`, where the fourth value is dropped, is still as the team wrote it.
 8. **Decisions.** P-151 says which `where` forms count, and that they bound. P-198 asks for the keyword slot, P-210 for the team's idea.
-9. **Decision.** The place above. Two questions stay open, below.
+9. **Decision.** The place above. One question stays open, below.
 
 **What it carries of the team's.** `TypeAnalyzerUtil.disjunctFromTuple`, their union, becomes the only arithmetic on varargs, and `Types.extractKeywords` the way to the keyword slot. They complain in `TypeSchemaAnalyzer` that types and type schemas are not told apart. Here the `Signature` is the schema, and `domain` a type.
 
@@ -59,19 +59,26 @@ Numbers as in `places.md`, "How many values a call hands over".
 
 ## The rungs
 
+They are built in the order 1, 2, 4, 3: with the names of rung 4 in place, rung 3 can accept a call whose `where` variable is inferred, and it runs.
+
 1. **Gather.** The place, the builders, the renamers, place 7. A place that answers wrongly today keeps its answer and is named. No verdict changes, so equal class files are the proof. The checker's time is compared here and after each later rung (P-148).
-2. **The number of values.** Ends R-691, R-805, R-1048, R-1315, R-1553, R-1776, and the checker's half of R-1331, R-1723 and R-1724.
+2. **The number of values.** Ends R-691, R-805, R-1048, R-1315, R-1553, R-1776, and the checker's half of R-1724 and, for a list display of one value, of R-1331.
 3. **The condition.** Ends R-1752, R-1825, R-1716, R-1732. To be tried: R-831, R-1370, R-1755, R-1852.
 4. **`where` variables in class names.** `FnNameInfo` leaves them out, while the call names them. It takes them from the place: R-867, R-1753, R-1756.
 
-**Four rows need both halves at once**, or the program is accepted and then dies when it runs: R-1510 and R-1581 wait for R-1507, which is `dispatch`'s, and R-1753 and R-1756 land with rung 4.
+5. **The last commit, on top of `dispatch`'s third group**, on `probe/together-2`: what the checker may accept only once the code generator calls the reading that the checker chose. It holds the order of functions at the call's number of values (R-1510, R-1581), the whole tuple at a varargs declaration (R-1723, `{k |-> v}` of R-1331), and the tie of two readings. The report says it line by line.
+
+No rung accepts a program that then dies when it runs: R-1753 and R-1756 come with rung 3, after the names of rung 4, and the four rows of the last commit stay refused, or as they are today, until then.
 
 **Rows that stay**, reasons in `rows.md`: R-682, R-751, R-756, R-1238, R-1369, R-1430, R-1689, R-1742, R-1743, R-1849, R-1851. Walk decides for itself and is not touched.
 
+## The order of two readings
+
+At `xs: Any...` a pair can be two values or one, and the specification says which. A varargs declaration is to be thought of "as though it were (possibly infinitely) many declarations" (`basic/overloading.tex`, "Applicability for Functionals with Varargs and Keyword Parameters"), and the call runs one "such that no other applicable declaration is more specific than them" ("Overloading Resolution"). `(Any, Any)` is a subtype of `Any`, so the expansion to two parameters is the more specific one. At `f(x: (Any, String), ys: Any...)` neither expansion lies below the other: a tie like any other, and the call is refused.
+
 ## Decisions not taken
 
-1. **Which of two readings first?** At `xs: Any...` a pair can be two values or one, and the specification gives no order. (a) One by one first. Both paths do that today, and I build it. (b) Refuse where both fit. (c) Never as one tuple, against "any one of the expanded declarations". Then `{k |-> v}` stays refused.
-2. **R-1544: `g[\T\](t: T): T` beside `g[\T\](a: T, b: T): T`, as methods.** The Return Type Rule of the paper and the specification refuses it: at a pair, the first returns a pair. But the team's own `tests/genericMethod4.fss` declares such a pair, and so do four more gated programs. The checker accepts the five today, and refused them all in the trial. (a) Refuse, and rewrite the five. (b) Accept, and say so in the specification. I would take (a). It gets a commit of its own, and nothing waits for it.
+1. **R-1544: `g[\T\](t: T): T` beside `g[\T\](a: T, b: T): T`, as methods.** The Return Type Rule of the paper and the specification refuses it: at a pair, the first returns a pair. But the team's own `tests/genericMethod4.fss` declares such a pair, and so do four more gated programs. The checker accepts the five today, and refused them all in the trial. (a) Refuse, and rewrite the five. (b) Accept, and say so in the specification. I would take (a). It gets a commit of its own, and nothing waits for it.
 
 ## The trial
 
