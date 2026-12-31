@@ -1,0 +1,38 @@
+(* The checker reads the condition that a member's where clause states on its object's static parameter: where it holds the member's return type against that of the inherited method, dotted or functional, that the member overrides; and a call at an instance that has the member finds it more or less specific than its overloads by the parameter types alone, also where it has static parameters of its own (trait-parameters.tex, section "Where Clauses"; overloading.tex, section "Overloading Resolution"). *)
+component WhereBoundMemberOverloads
+export Executable
+
+trait Shown
+  tell(): String
+end
+object Word extends Shown
+  tell(): String = "word"
+end
+object Other extends Shown
+  tell(): String = "other"
+end
+trait Kept
+  item(): Shown = Other
+  held(self): Shown = Other
+end
+object Bag[\E\](e: E) extends Kept
+  item(): E where { E extends Shown } = e
+  held(self): E where { E extends Shown } = e
+  pick[\U\](u: U, n: ZZ32): String where { E extends Shown } = "any " || e.tell()
+  pick(u: ZZ32, n: ZZ32): String = "int"
+  told[\U\](self, u: U, n: ZZ32): String where { E extends Shown } = "any " || e.tell()
+  told(self, u: ZZ32, n: ZZ32): String = "int"
+end
+ofWord(w: Word): String = "Word: " || w.tell()
+
+run(): () = do
+  b = Bag[\Word\](Word)
+  assert(ofWord(b.item()), "Word: word", "a method of a narrower return type")
+  assert(ofWord(held(b)), "Word: word", "a functional method of one")
+  assert(b.pick("s", 1) || ", " || b.pick(1, 1), "any word, int", "a method with static parameters of its own, and a more specific one")
+  assert(told(b, "s", 1) || ", " || told(b, 1, 1), "any word, int", "the functional ones")
+  assert(Bag[\ZZ32\](1).pick(1, 1), "int", "the one without a clause, where the clause does not hold")
+  println("PASS")
+end
+
+end
