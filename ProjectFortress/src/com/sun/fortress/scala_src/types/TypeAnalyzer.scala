@@ -39,6 +39,7 @@ import com.sun.fortress.nodes_util.{NodeUtil => NU}
 import com.sun.fortress.repository.ProjectProperties
 
 import com.sun.fortress.scala_src.nodes._
+import com.sun.fortress.scala_src.overloading.Signature
 import com.sun.fortress.scala_src.typechecker._
 import com.sun.fortress.scala_src.typechecker.Formula._
 import com.sun.fortress.scala_src.typechecker.staticenv.KindEnv
@@ -955,19 +956,8 @@ class TypeAnalyzer(val traits: TraitTable, scope: KindEnv) extends BoundedLattic
     if (ti.comprisesTypes.isEmpty) Nil
     else ti.ast match {
       case d: TraitObjectDecl => toOption(NU.getWhereClause(d)) match {
-        case Some(w) => toListFromImmutable(w.getBindings).filter(b =>
-            b.getKind.isInstanceOf[KindNat] || b.getKind.isInstanceOf[KindInt] ||
-            b.getKind.isInstanceOf[KindType]).map(b =>
-            if (b.getKind.isInstanceOf[KindType]) {
-              val constraints = toListFromImmutable(w.getConstraints).collect {
-                case SWhereExtends(_, n, supers) if n.getText == b.getName.getText => supers }.flatten
-              NF.makeTypeParam(NU.getSpan(b), b.getName,
-                               toJavaList(toListFromImmutable(b.getSupers) ++ constraints), none[Type], false)
-            } else
-            NF.makeStaticParam(NU.getSpan(b), null, b.getName,
-                               _root_.java.util.Collections.emptyList[BaseType],
-                               _root_.java.util.Collections.emptyList[BaseType],
-                               none[Type], false, b.getKind))
+        case Some(w) => toListFromImmutable(w.getBindings).filter(Signature.isRead).map(b =>
+          Signature.bounded(Signature.variable(b), toListFromImmutable(w.getConstraints)))
         case None => Nil
       }
       case _ => Nil

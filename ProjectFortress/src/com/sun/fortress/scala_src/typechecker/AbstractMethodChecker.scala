@@ -37,6 +37,7 @@ import com.sun.fortress.nodes_util.{NodeFactory => NF}
 import com.sun.fortress.nodes_util.Span
 import com.sun.fortress.scala_src.nodes._
 import com.sun.fortress.scala_src.overloading.OverloadingOracle
+import com.sun.fortress.scala_src.overloading.Signature
 import com.sun.fortress.scala_src.typechecker.Formula._
 import com.sun.fortress.scala_src.types.TypeAnalyzer
 import com.sun.fortress.scala_src.types.TypeSchemaAnalyzer
@@ -192,27 +193,8 @@ class AbstractMethodChecker(component: ComponentIndex,
    * A constraint of the method's where clause on its own static parameter bounds it, as a
    * bound in its header does (P-151), as the overloading checker reads it. */
   private def domainApart(f: JavaFunctional): Type = {
-    val a = makeArrowWithoutSelfFromFunctional(f).get
-    val own = toListFromImmutable(OverloadingChecker.boundedStaticParameters(f, false))
-    val env = typeAnalyzer.env
-    val taken = own.map(_.getName.getText).toSet
-    val clash = own.filter(p => env.contains(p.getName))
-    if (clash.isEmpty) return insertStaticParams(a.getDomain, own)
-    val subst: List[(IdOrOp, IdOrOp)] = clash.map { p =>
-      val n = p.getName
-      val fresh = Iterator.from(1).map(i => NF.makeId(NU.getSpan(n), n.getText + "$" + i))
-                          .find(m => !env.contains(m) && !taken.contains(m.getText)).get
-      (n, fresh) }
-    // every own parameter's bounds are renamed, so that a bound naming a renamed parameter names it still
-    val renamed = own.map(p => {
-      def bounds = toJavaList(toListFromImmutable(p.getExtendsClause).map(b => alphaRename(subst, b).asInstanceOf[BaseType]))
-      subst.find(_._1 == p.getName) match {
-        case Some((_, m)) => NF.makeStaticParam(p, m.asInstanceOf[Id], bounds)
-        case None => p.getName match {
-          case n: Id if !p.getExtendsClause.isEmpty => NF.makeStaticParam(p, n, bounds)
-          case _ => p }
-      } })
-    insertStaticParams(alphaRename(subst, a.getDomain).asInstanceOf[Type], renamed)
+    val s = Signature.of(f, whereClauseRead(f)).get.apart(typeAnalyzer.env.contains(_))
+    insertStaticParams(s.domainWithoutSelf, s.own)
   }
 
   private def traceObjectExprMethods(o: ObjectExpr, ms: Relation[IdOrOpOrAnonymousName, (JavaFunctional, StaticTypeReplacer, TraitType)]) = {
