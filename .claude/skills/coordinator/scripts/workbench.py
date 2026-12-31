@@ -49,7 +49,8 @@ post-mortem or one question. It joins the conversation and the lenses, and store
                                              words around it. Where readers have marked the talk (the lens "annotations"),
                                              each place says in which point it stands; --points takes another lens of theirs
   workbench.py --file-at explorations/coordinator/PLAN.md 2026-12-22T08:01        a file as main held it then
-  workbench.py --raw 16e74bff --next 2       the raw record of an ID, and the two after it, in --limit characters (20000)
+  workbench.py --raw 16e74bff --next 2       the raw record of an ID, a worker's too, and the two after it, in --limit characters
+                                             (20000)
 
   Along the chain from the curator over the coordinator to the workers and back, by the lens "flow" (flow.py, trace_flow.py).
   "inferred" marks a link that rests on equal words or on the time; any other is recorded. --all leaves nothing out:
@@ -885,6 +886,14 @@ def raw_record(one, more, limit):
             found = [('%s, the first session' % lenses.FIRST, x) for x in lenses.first_lines()[n:n + more + 1]] if n is not None else []
         if found:
             break
+    if not found and is_id(one):       # a worker's: the index of the lens flow knows where it stands
+        import flow
+        import trace_flow
+        there = trace_flow.Trace(flow.Index().open()).place_of(one.partition('.')[0]) if os.path.exists(flow.Index().path) else None
+        if there:
+            with open(there[0], 'rb') as f:
+                f.seek(there[1])
+                found = [(there[0], x) for x, _ in zip(f, range(more + 1))]
     for path, line in found:
         if limit <= 0:
             break

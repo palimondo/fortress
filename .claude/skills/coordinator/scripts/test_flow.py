@@ -251,6 +251,10 @@ def main():
         os.rename('%s/b/workbench/flow/%s.start.jsonl' % (root, CLOUD), '%s/b/workbench/flow/%s.start.jsonl' % (root, CLOUD.replace('1', '2')))
         grown.export()
         check('the lines of a part that moved to another session go with it', (lens(root + '/b') == lens(root + '/a'), len(os.listdir(root + '/b/workbench/flow'))), (True, 1))
+        path, place = trace_flow.Trace(grown).place_of(rec(204)[:8])
+        with open(path) as f:
+            f.seek(place)
+            check('a worker\'s record is found in its raw transcript', json.loads(f.readline())['uuid'], uid(204))
         home = root + '/b/projects/-home-user-fortress/' + CLOUD
         os.makedirs(home + '.jsonl.parts')
         with open(home + '.jsonl') as f:

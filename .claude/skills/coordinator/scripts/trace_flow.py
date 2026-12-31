@@ -773,6 +773,14 @@ class Trace:
         found = self.x.rows('select r.n, r.agent, r.rec, r.ts from records r join agents a on a.n = r.agent where r.rec >= ? and r.rec < ? order by a.kind != ?, r.n', one, one + 'g', 'coordinator')
         return found[0] if found else None
 
+    def place_of(self, one):
+        """Where a record stands in the raw transcripts: (file, the place of its line)."""
+        row = self.record(one)
+        for path, in self.x.rows('select path from files where agent = ?', row[1]) if row else ():
+            at = lenses.find(path, b'"uuid":"%s' % row[2].encode()) if os.path.exists(path) else -1
+            if at >= 0:
+                return path, at
+
     def text_of(self, what):
         """The words that a FILE:LINE of the tree, or of main, names; else the words as they were given."""
         m = re.fullmatch(r'(\S+?):(\d+)', what)
