@@ -1,0 +1,8 @@
+{"type":"launched","inputSha256":"2c06fdffaa2e4d1246dc6f608347e724bd4883a39bce8b95831d056a0733762c"}
+{"type":"started","key":"v2:0ccf2f888a02262d311301d190e084910e657eb0c4330d7134d9cff3b5122219","agentId":"afbb21f71cc4602ed","label":"write 12-16-settled-from-the-sources","phase":"Write"}
+{"type":"started","key":"v2:cc35cd4172dd1a50e53ca3510f4bfcb87cbb707bb3e7ed859e6169839138f1a6","agentId":"a14e738981bd8465b","label":"write 12-18-context-and-copies","phase":"Write"}
+{"type":"started","key":"v2:66510b3df87e2a4f596b56c8667dbb88a00ce0808109ac431ebd3bfcb6edb59a","agentId":"ad2442e9ba97cc898","label":"write 12-22-the-batch-rebuilt","phase":"Write"}
+{"type":"started","key":"v2:b9708859747ca14199c73a665fc18c9321075bcf24fccd9c56b67bc6c71d39ec","agentId":"a6eeaa4bb74604a7e","label":"write 12-23-a-project-memory","phase":"Write"}
+{"type":"started","key":"v2:11386052bf200c49e5ea84b6b938c5877fdd17309e492ce3afdfa12f8cc9b462","agentId":"a67359cd708962a96","label":"write 12-24-the-workbench","phase":"Write"}
+{"type":"started","key":"v2:ab660129e83c6f631ea337059297a83939adf2ff3cdec925375a8db651ee0664","agentId":"a7f6a96cb4d49ee58","label":"write 12-25-what-facts-are-for","phase":"Write"}
+{"type":"started","key":"v2:10b67ae73b7d62123519624cf8dd56f0b2147bef33f4d962897b1ccd87456649","agentId":"a1bd419c8956e9339","label":"write 12-28-why-the-ledger-grows","phase":"Write"}

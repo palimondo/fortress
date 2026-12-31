@@ -1,0 +1,9 @@
+{"type":"launched","inputSha256":"7c5e10d11da84fe3ec85382d320f8f8dbb0b1d5fef5ddec9be9f834f5f3d1b14"}
+{"type":"started","key":"v2:f1b6ac75c51aff88a7a5e9b97303cc621604357dbc13a4e6239f533062d60285","agentId":"a33c4714514249c6f","label":"write 11-16-rules-loaded-not-followed","phase":"Write"}
+{"type":"started","key":"v2:396725ef8f010d0b1fc6e30dc7d34b05fa0ab28145f31dddd913039a8b2351bf","agentId":"a78491be7deb589b8","label":"write 11-18-is-it-the-model","phase":"Write"}
+{"type":"started","key":"v2:a6bc8d58e41488de7766998a92312a69bcf6cd899e3ffb20c6c9782fdaedcca4","agentId":"ac6aee0a0dc486dd6","label":"write 11-23-dead-ends-and-ritual","phase":"Write"}
+{"type":"started","key":"v2:bf4b999213cbf8edce92264e28abdc3b7f8aa6fca688c3b56de6b657b08b4a5c","agentId":"aaf91b53d1bbee491","label":"write 12-01-the-landing-corrected","phase":"Write"}
+{"type":"started","key":"v2:52daef052c45061e129c859c53f57b566f614f391a6d4350adfa6aaf6c720a6e","agentId":"a819fe0afed91644e","label":"write 12-07-a-lost-decision","phase":"Write"}
+{"type":"started","key":"v2:3a347c99306b224bd8ad5491aaa92d71aadd1a171f4d2d83df7c1bb70d8f2aa2","agentId":"a2dfe71be2657f17c","label":"write 12-11-claims-that-come-back","phase":"Write"}
+{"type":"started","key":"v2:697f5d0a1b3f568a817f6091e2dd5977d297d36ff8e981c328a6db3a926fdc14","agentId":"acc25e42c4f8f590c","label":"write 12-14-how-to-measure","phase":"Write"}
+{"type":"started","key":"v2:a067ebd3d460d625db4fecd88d9ca8046e4e9fcb443f82d73371387b97aaef65","agentId":"a95c96020768521f4","label":"write 12-14-promises-in-the-chat","phase":"Write"}

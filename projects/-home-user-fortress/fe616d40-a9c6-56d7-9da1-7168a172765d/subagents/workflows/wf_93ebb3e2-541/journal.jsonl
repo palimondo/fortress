@@ -1,0 +1,8 @@
+{"type":"launched","inputSha256":"8d137485e9c9c4fc55ab9fee220da748c0e540cb12713128aa7cf29a58014538"}
+{"type":"started","key":"v2:d5ceb0a54f1c25add3995d9be10aa5f121b65c6eda549203e64df3239296c0df","agentId":"a3704a50d276ada7c","label":"write 10-02-the-leaner-batch","phase":"Write"}
+{"type":"started","key":"v2:93fc65cb819435d027c0f8ae7bd6716572e2e929a1402455717554ad8e135d1d","agentId":"a36bc1ab63eafccd0","label":"write 10-03-the-worker-skill","phase":"Write"}
+{"type":"started","key":"v2:3c6f25ac78f7377d8f26df672f10e8af5fe0d354e6139360eda899f3af97aa30","agentId":"a5c091263b5843905","label":"write 10-08-the-ledger-made-safe","phase":"Write"}
+{"type":"started","key":"v2:904da3ad2cd15c55055b46780fe817f7200f9c9c374b00288c0bd1d3344bcc72","agentId":"a3e4d2f0a7b4a4892","label":"write 10-10-the-great-cut","phase":"Write"}
+{"type":"started","key":"v2:729ddfc860c5e8cdf66230975750cd9b550b47f40e5a061f167be48427c07fc5","agentId":"a24f2fed6e7f0aee9","label":"write 10-13-questions-they-can-decide","phase":"Write"}
+{"type":"started","key":"v2:78e598f9299535cb8bfc791b94623c9a906fb1e1f202ae4c28e4ce9dde71124f","agentId":"a9a2c42cf32184441","label":"write 10-20-whose-decisions","phase":"Write"}
+{"type":"started","key":"v2:52b15d50b7f3650607d3b964a2528d9d51cb52d45720b756c853e675a5a0d62a","agentId":"ac3ff603476eecc1f","label":"write 10-29-rules-pages-and-landing","phase":"Write"}

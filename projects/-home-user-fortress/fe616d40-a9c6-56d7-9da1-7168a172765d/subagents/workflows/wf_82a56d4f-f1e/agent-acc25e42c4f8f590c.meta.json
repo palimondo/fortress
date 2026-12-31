@@ -1,0 +1,1 @@
+{"agentType":"workflow-subagent","isBuiltIn":true,"description":"write 12-14-how-to-measure","workflowPhase":"Write","spawnDepth":1,"requestShape":"foreground","requestNonInteractive":true,"model":"claude-opus-5-6","modelNotNamed":true,"pickedEffortModel":"claude-opus-5-6","inWorkflowRun":true}

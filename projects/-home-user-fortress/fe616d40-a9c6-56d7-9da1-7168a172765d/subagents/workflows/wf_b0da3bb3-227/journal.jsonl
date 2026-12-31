@@ -1,0 +1,8 @@
+{"type":"launched","inputSha256":"d687ca235af7e1ef804f01b7ffd50cf194fc95a66034fef356bbe162426790f3"}
+{"type":"started","key":"v2:c62e81ac715354492f55b9f21bdcf58be70797cde37a2992d9a919c11873e562","agentId":"a1e67e5038334daf0","label":"write 08-21-first-rules","phase":"Write"}
+{"type":"started","key":"v2:cd0bfa61333c753d19f784ec8c59371b6029a92d828bf0d82c5777f64ba68a08","agentId":"a03a83d0c9ddaf062","label":"write 08-30-claims-and-fair-runs","phase":"Write"}
+{"type":"started","key":"v2:c9dda6a9e2802c15191702557b7268f329eff94aee1243ad83506a6811330dd8","agentId":"a50295f28a0b1230f","label":"write 09-17-the-first-batches","phase":"Write"}
+{"type":"started","key":"v2:86df5876fe7e760045e263e48c343401970234fbd10a6e05662644421c61cc53","agentId":"a9d31d87b6b2779f9","label":"write 09-20-decided-without-them","phase":"Write"}
+{"type":"started","key":"v2:31b6c2e466e1e422eaeff456ed6e89d0675c518e69fee6afbd7809c935cb7fa6","agentId":"a45ba2d8a354dfb94","label":"write 09-23-what-a-batch-costs","phase":"Write"}
+{"type":"started","key":"v2:2a8d51fe95a405f0b82edee328301802d45a2cfe60e69159ebf42f0766bae433","agentId":"ac535e74ba63f1905","label":"write 09-27-maps-nobody-opens","phase":"Write"}
+{"type":"started","key":"v2:9ad8cb65cd0e01a285099449015153014b3d5dd83047cf718c2ec3015edfd7aa","agentId":"a92c8f447ea3f0675","label":"write 09-29-true-to-the-spirit","phase":"Write"}
