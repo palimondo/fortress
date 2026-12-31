@@ -90,11 +90,27 @@ public final class DottedMethodApplication extends Fcn {
                 cl = null;
                 selfEnv = null;
                 FTypeTrait tr = (FTypeTrait) rtype;
+                // A trait does not have a method whose condition fails at its static
+                // arguments: a type above it may have the name.  Where none does, the
+                // call is refused by the first such method.
+                FValue unmet = null;
+                Environment unmetEnv = null;
                 for (FType t : tr.getTransitiveExtends()) {
                     if (!(t instanceof FTypeTrait)) continue;
                     selfEnv = ((FTypeTrait) t).getMembers();
                     cl = selfEnv.getLeafValueNull(mname); // leaf
+                    if (cl != null && isUnmet(cl)) {
+                        if (unmet == null) {
+                            unmet = cl;
+                            unmetEnv = selfEnv;
+                        }
+                        cl = null;
+                    }
                     if (cl != null) break;
+                }
+                if (cl == null && unmet != null) {
+                    cl = unmet;
+                    selfEnv = unmetEnv;
                 }
                 if (cl == null) {
                     // We're going to fail; set selfEnv to root of search.
@@ -120,6 +136,15 @@ public final class DottedMethodApplication extends Fcn {
         }
         // Step 4: package it all up into a DottedMethodApplication.
         return new DottedMethodApplication(self, ((Method) cl), selfEnv);
+    }
+
+    /** The condition of the method that a trait's members hold as cl, or of each of its overloads, fails at the trait. */
+    private static boolean isUnmet(FValue cl) {
+        if (cl instanceof OverloadedFunction) {
+            ((OverloadedFunction) cl).finishInitializing();
+            return ((OverloadedFunction) cl).getOverloads().isEmpty();
+        }
+        return cl instanceof SingleFcn && FunctionClosure.isUnmet((SingleFcn) cl);
     }
 
     /**
