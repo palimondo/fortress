@@ -175,7 +175,7 @@ coerce(y: Tag[\T\]) = Box[\T\](y.n)
 
 **This works on this branch, on both paths.** `programs/CoercionStatesCondition.fss`: the first coercion is checked under its clause, so it can call `area`, and it converts where the clause holds, also in a generic function whose bound gives it. The second converts for `Box[\Plain\]` too, where the condition fails. `programs/CoercionStatesConditionRefused.fss` asks the first one of a `Holder[\Plain\]`, and is refused: 'Right-hand side has type Holder[\Plain\], but declared type is Box[\Plain\].' On `d1bbbfa4ca` it compiled and died, `IncompatibleClassChangeError`. The third rung mends that (R-1752).
 
-So under (d) the program of R-1716 stays refused, and rightly: its coercion lacks the clause. Under (a) the row stays open, since a coercion redeclares nothing.
+So under (d) the program of R-1716 stays refused, and rightly: its coercion lacks the clause. Under way (a) of that report the same holds, since there only a member that redeclares an inherited one gets the condition of itself, and a coercion redeclares nothing.
 
 ### Rows of the 32 that stay
 
