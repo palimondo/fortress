@@ -1,0 +1,36 @@
+(* Two overloads of a type, of which one is more specific, or excludes the other, only where its where clause holds: the clause holds while the declaration is checked, and where it does not hold the declaration is not there, so the overloading is valid (trait-parameters.tex, section "Where Clauses"; overloading.tex, section "Meet Rule"). *)
+component XXXWhereBoundMemberOrderWalk
+export Executable
+
+trait Shape end
+object Ring extends Shape end
+object Plain end
+trait Holder[\T\]
+  how(self, a: Shape): String = "shape"
+  how(self, a: T): String where { T extends Shape } = "own"
+end
+object Bag[\T\](t: T) extends Holder[\T\]
+  pick(a: Shape): String = "shape"
+  pick(a: T): String where { T extends Shape } = "own"
+end
+trait Shows excludes { Plain }
+  show(): String
+end
+object Word extends Shows
+  show(): String = "word"
+end
+object Told[\T\](t: T)
+  told(a: Plain): String = "plain"
+  told(a: T): String where { T extends Shows } = a.show()
+end
+
+run(): () = do
+  assert(how(Bag[\Ring\](Ring), Ring), "own", "a functional method, where the clause holds")
+  assert(how(Bag[\Plain\](Plain), Ring), "shape", "and where it does not")
+  assert(Bag[\Ring\](Ring).pick(Ring), "own", "a dotted method, where the clause holds")
+  assert(Bag[\Plain\](Plain).pick(Ring), "shape", "and where it does not")
+  assert(Told[\Word\](Word).told(Word), "word", "overloads that exclude each other, where the clause holds")
+  assert(Told[\Plain\](Plain).told(Plain), "plain", "and where it does not")
+end
+
+end
