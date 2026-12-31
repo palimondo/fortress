@@ -45,10 +45,10 @@ why: >-
   had been a decision of the revival, so a part of the model's supposed errors
   might come from the revival's own changes to the library.
 
-  Beneath this lies that the team had not left one Fortress. Its specification,
-  its interpreter with one library and its compiler with another contradict
-  each other in places. In the curator's view a model has learned the
-  specification, which was never the whole truth of the tree.
+  There was a deeper cause: the team had left not one Fortress, but several.
+  Its specification, its interpreter with one library and its compiler with
+  another contradict each other in places. In the curator's view a model has
+  learned the specification, which was never the whole truth of the tree.
 method: >-
   1. A Sonnet worker went through all 122 commits that had changed the team's
   files since the team's last commit. It wrote down 70 changes in eight areas:
@@ -58,10 +58,10 @@ method: >-
   2. The same worker then judged the eleven points, and those statements of the
   quiz that had been graded wrong or outdated: is this the team's Fortress, the
   revival's, or both? Where it said that something is the team's, it named a
-  file and a line of the team's last commit or of the unrevised specification,
-  which it had read itself. It did not rely on the earlier grade. Five of the
-  eleven points were the team's, one was the team's with a small change, and
-  five mixed both.
+  file and a line that it had read itself, in the team's last commit or in the
+  copy of the specification as the team left it, `Specification-1.0-frozen/`.
+  It did not rely on the earlier grade. Five of the eleven points were the
+  team's, one was the team's with a small change, and five mixed both.
 
   3. An Opus writer wrote this up in plain words, as the sixth section of
   `revival-story.md`, a page on which the curator could comment. As the
@@ -69,16 +69,22 @@ method: >-
   Fortress or ours" and sorted the points so. To the curator this read as if
   somebody who knew nothing had changed things at will. For the numbers the
   coordinator also found it wrong, since the team's compiler library had been
-  flat already. The form that held takes no side. It gives first the
-  contradiction that the original sources left, then how the revival resolved
-  it, then why. The why has to be a full sentence. The coordinator had first
-  written lines such as "Reason: specification", which the curator could not
-  understand.
+  flat already. The curator then asked for another form, and this one stayed.
+  It takes no side. It gives first the contradiction that the original sources
+  left, then how the revival resolved it, then why. The why has to be a full
+  sentence. The coordinator had first written lines such as "Reason:
+  specification", which the curator could not understand.
 
-  4. Before the changes stands the principle: the revival changes the language
-  only where two of the original sources contradict each other or where a
-  program fails, and then it follows the latest of the team's sources whose
-  rule works.
+  4. When the curator had asked why the changes were made and how they stay
+  true to what the team intended, the coordinator wrote down a principle and
+  put it before the changes. The curator commented on the text around it and
+  did not object to it. By this principle, the revival changes the language
+  only where two of the original sources contradict each other, or where the
+  language as the team left it fails on a program. Then it follows the latest
+  of the team's sources that works: the compiler's library, the later papers or
+  the specification. For the clause `comprises`, for instance, it follows a
+  later chapter by the team, since the older passages are false for some
+  programs that the specification itself allows.
 not_taken: >-
   A mark at each point of the section in `SKILL.md`, saying in one clause
   whether it is the original or a change, with the full list in a part of the
@@ -86,32 +92,35 @@ not_taken: >-
   text that every worker reads, and wanted no text in `SKILL.md` that has to be
   written anew after each batch.
 done: >-
-  From this section of the page an Opus writer made
+  From the sixth section of `revival-story.md` an Opus writer made
   `references/revival-changes.md`, a part of the skill that a worker loads only
   when needed. The first version, that evening, had 15 of the 70 changes in
-  8.1K characters: those that qualify a point of the section and have a
-  contradiction or a failing program behind them. Each stands under the point
-  that it qualifies.
+  8.1K characters: those that qualify a point of "Fortress as a language" and
+  have a contradiction or a failing program behind them. Each stands under the
+  point that it qualifies.
 
   By its line in the `SKILL.md` of that evening, a worker loads it when a
   source of the team, an old note or its own training disagrees with the skill.
   If the disagreement is explained there, the worker follows the skill, since
   that describes the tree. If not, it does what `SKILL.md` says under "When to
   explore". The part also names three things that an old note or a model's
-  training has right about the team's interpreter: nested number types,
-  wrapping on overflow, and no conversion of arguments. The skill's file
+  training has right about the team's interpreter: its number types were
+  nested, its arithmetic wrapped on overflow, and it did not convert the
+  arguments of a call to the types of the parameters. The skill's file
   `sources.md` says where each entry comes from.
 
   To keep the part current, the script that runs a batch now asks each worker
   for an entry if its change makes Fortress differ from one of the team's
   sources, or else for the line "Revival change: none" with the reason. The
   worker who puts the batch together enters it. After that a cold reader, an
-  agent that is given only the skill, reads the new entries and mends what
-  cannot be understood.
+  agent that is given only the skill, reads the new entries. It mends wording
+  that cannot be understood, and hands back to the coordinator what could be
+  mended only by changing what an entry claims.
 open: >-
-  No batch had run with the part yet. The points in `SKILL.md` still did not
-  say that some of them are choices of the revival. Whether a worker loads the
-  part rests on its noticing that something disagrees with the skill.
+  That evening no batch had run with the part yet. The points in `SKILL.md`
+  still did not say that some of them are choices of the revival. By its line
+  of that evening, a worker loads the part only if it notices by itself that
+  something disagrees with the skill.
 from:
   matter: 94389008-f490.5,7,8 288b48ca-e304.1 9cd997e3-f714.1
   wrong: aefe7449-da71.3 ce069272-5105.3,4 662023cf-04bc.2
@@ -123,8 +132,9 @@ from:
   done: 5729896e-20ec.2,3,4,6 8f20f72b-bf69.3,4,5,6 87129138-1a52.3,4,5,6
 commits: >-
   dce219dbad the section, 76002b0f89 the changes traced, 9c6b3faf98 the first
-  page, c7df1b453b its new form, 360c1190c2 the reasons as sentences,
-  bb4dc760f9 the decision, 24af7743b6 the part, e020159857 the batch script
+  page, dc5e61ec8c the principle, c7df1b453b the new form, 360c1190c2 the
+  reasons as sentences, bb4dc760f9 the decision, 24af7743b6 the part,
+  e020159857 the batch script
 workers: >-
   a070535253981c374 the reader who graded the quiz and drafted the section,
   a5a00db750231ae02 the changes traced, a3f8f72b56ade5d66 the page,
