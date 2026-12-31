@@ -1,0 +1,7 @@
+tests=SizeNotGivenCompiled
+compile
+link
+run
+run_exits_nonzero=true
+run_out_contains=2 2\nREACHED
+run_err_contains=A call runs ev (SizeNotGivenCompiled, 10:1-31), and neither its arguments nor its type give the static argument n

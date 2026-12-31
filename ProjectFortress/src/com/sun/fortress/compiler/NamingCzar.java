@@ -165,6 +165,7 @@ public class NamingCzar {
     // Base class for misc RTS routines
     public static final String miscCodegen = "com/sun/fortress/runtimeSystem/MiscCodegenFunctions";
     public static final String matchFailure = "overloadMatchFailure";
+    public static final String missingStaticArgument = "missingStaticArgument";
     public static final String errorReturn = "()Ljava/lang/Error;";
 
     // Base class for non-executable Fortress Components
