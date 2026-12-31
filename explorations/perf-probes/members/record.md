@@ -7,8 +7,8 @@
 | row | what holds now | test |
 |---|---|---|
 | R-367 | A union has the methods of the nearest types above all its arms. Its call compiles and runs. | `UnionReceiverMember`, was `XXXUnionMethodRungS` |
-| R-694 | A declaration that the receiver has replaced is no candidate, also where numerals convert. | `OverrideBesideOwnNarrower`, `Wider.add(3, 4)` and `WiderOf[\S\].addTo(s, 4)` |
-| R-1071 | `self` has the methods of the types that its trait comprises. The code generator casts to the listed type only where the trait has no method of the name. | `ComprisesSelfGetterCompiled`, was `XXX…` |
+| R-694 | A declaration that the receiver has replaced is no candidate, also where numerals convert. For a functional method of an imported trait it holds since `0d1eb9099e`, the reader's; so do R-1760 and R-1817. | `OverrideBesideOwnNarrower`, `Wider.add(3, 4)` and `WiderOf[\S\].addTo(s, 4)`; `OverrideOfImportedTrait`, `inks(Goose, Tile, 4)` |
+| R-1071 | `self` has the methods of the types that its trait comprises. The code generator casts to the type that has the declaration which the call chose, also where the trait has another of the name (`d3713011e9`). | `ComprisesSelfGetterCompiled`, was `XXX…` |
 | R-1072 | An intersection has the methods of all its parts, a type variable among them. | `TypecaseBinderParameterBound`, was `XXX…` |
 | R-1093 | A type variable has the methods of its bounds, through other type variables too. | `MethodThroughTypeVariableBound`, was `XXX…` |
 | R-1243 | A method that an operator parameter names has the passed operator's name in each type below, so a body under that operator implements it. | `OperatorParameterMethods`, `Given` and `GivenOf` |
@@ -37,17 +37,19 @@
 
 - under walk, a type whose two static parameters bound each other, as `object Scale[\T extends Fruit, S extends T\](t: T, s: S) where { T extends S }`, overflows the stack at load where the bound has to tell two overloads apart: `FType.computeTransitiveExcludes` and `getExcludes` call each other without end | implementation gap (walk) | `basic/trait-parameters.tex`, "Where Clauses" | `ProjectFortress/tests/XXXMutualConstraintsOverloadWalk.fss` | siblings: R-1825. Compiled it runs.
 
+- a type that extends a conditional trait at itself overflows the stack in the checker: `trait Celled[\E extends Object\] extends { Shown where { E extends Shown } }`, `object InCell extends { Shown, Celled[\InCell\] }`. Whether `InCell` extends `Shown` asks the condition, and that asks the same again | implementation gap (checker) | `basic/trait-parameters.tex`, "Where Clauses" | `ProjectFortress/compiler_tests/XXXCondExtendAtItselfCompiled.fss` | siblings: R-1825, which ended only the loops through type variables. On `d1bbbfa4ca` too; walk runs it. The repair would be in `TypeAnalyzer.condition`, where a condition that is asked already answers no; its cost has to be measured, since the open questions are part of the memo's key (`READER.md`).
+
 ## Facts whose text changes
 
 - **F-88:** for `STypesUtil.providedAndOverridden` read `Members`, for `STypesUtil.takesAsMany` `Members.takesAsMany`. New: this one answer is read by the checks, by the calls and by the code generator.
-- **F-226:** for `commonInheritedMethods` read `Members.dotted`, at a call, and `Members.inherited`, for what a trait's body sees. The latter leaves out the methods that the trait has replaced.
+- **F-226:** for `commonInheritedMethods` read `Members.dotted`, at a call, and `Members.inherited`, for what a trait's body sees. The latter leaves out the methods that the trait has replaced, and those that a supertype has only under a condition of its own.
 - **F-250:** for `AbstractMethodChecker.domainApart` read `Members.parameters`, which renames through `Signature.apart` once `takes` is in, and through `STypesUtil.ownStaticParamsApart` until then.
 - **F-255:** for `STypesUtil.providedAndOverridden` read `Members`, for the sets of constraints in `OverloadingChecker.checkProvider` `Members.readings`. The limit R-1407 goes. New: `AbstractMethodChecker` reads the same sets.
 - **F-267** goes. An object that defines the method under the actual operator's name implements it (R-1243).
 - **F-386, F-377, F-392, F-553:** the limits R-1072, R-1071 and R-1093 go. For `CodeGen.intersectionMethodOwner` read `CodeGen.methodOwner` over `Members.types`.
 - **F-391:** for `STypesUtil.gatherMethods` read `Members.of`.
-- **F-408:** the third of the four steps goes, an `override` that decides a tie: a declaration that the receiver has replaced is not among the candidates (`DeclarationChoice.isThere` for a functional method, `Members.dotted` for a dotted one). So the limits R-1760 and R-1583 and the clause about "strictly narrower" go, and so does the last limit on `XXXOverrideReturnTypeTieNoValueCall`, which has one error now. `decideByOverride` is gone.
-- **F-442:** for `STypesUtil.allMethodsOfObjectExpr` read `Members.ofExpression`.
+- **F-408:** the third of the four steps goes, an `override` that decides a tie: a declaration that the receiver has replaced is not among the candidates (`DeclarationChoice.isThere` over `Members.isNamed` for a functional method, `Members.dotted` for a dotted one). So the limits R-1760 and R-1583 and the clause about "strictly narrower" go, and so does the last limit on `XXXOverrideReturnTypeTieNoValueCall`, which has one error now. `decideByOverride` is gone.
+- **F-442:** for `STypesUtil.allMethodsOfObjectExpr` read `Members.ofExpression`; the second rung replaces that too.
 - **F-455:** for `STypesUtil.overriddenNotProvided` read `Members.Reading.overridden`; the conditions of a supertype come from `Members.conditionsTo`.
 - **F-573, F-614:** the limits R-1569 and R-1486 go.
 
@@ -95,6 +97,8 @@ All of `scala_src/useful/STypesUtil.scala`, but for the last two.
 
 - a function in the initial value of an object's field that writes the object's `var` parameter stopped at run time, `IllegalAccessError`: `object Around(var w: ZZ32) add: ZZ32 -> () = fn (k) => w := w + k end` | FIXED, `b397f87364` | implementation gap (codegen) | `basic/objects.tex`, "Object Declarations" | `ProjectFortress/one_library_tests/VarFieldCapturedCompiled.fss`
 - under walk, a call that only a coercion makes fit counts a functional method that the object's `override` has replaced: 'Ambiguous coercion' at `m(O, k)`, for `T` with `m(self, x: Deg)` and `O extends T` with `override m(self, x: W)`, where `Deg extends W` and both take a `ZZ32` by coercion | implementation gap (walk) | `basic/traits.tex`, "Method Declarations" | `ProjectFortress/tests/XXXOverrideBesideCoercionWalk.fss` | siblings: R-694, R-1760. Compiled it runs (`compiler_tests/OverrideOfImportedTrait`).
+- under walk, an object expression in a generic function lacks the functional methods of a generic trait that another component declares: 'Missing value: gtag in environment' at the call, for `taggedAt[\T extends Object\](t: T, k: String): G[\T\] = object extends G[\T\] gtag(self, n: ZZ32): String = k || n end` | implementation gap (walk) | `basic/expressions/object.tex`, "Object Expressions" | `ProjectFortress/tests/XXXObjectExpressionImportedTraitWalk.fss` | siblings: R-648. It runs in a function without static parameters, with a trait of the same component, and compiled. Read, not tried: `FTraitOrObjectOrGeneric.finishFunctionalMethods` looks for the name at the component's top level, where only a declaration or an expression without static parameters has put it.
+- under walk, an object expression's functional method of an inherited name, at other parameters than the trait's, is not found by the expression's own methods: 'Failed to find any matching overload' at `size(self, k)`, for `object extends Pile size(self): ZZ32 = n; size(self, k: ZZ32): ZZ32 = k + n; grown(self, k: ZZ32): ZZ32 = size(self, k) end` | implementation gap (walk) | `basic/expressions/object.tex`, "Object Expressions" ("only with a name that is already declared by one of its supertraits") | `ProjectFortress/tests/XXXObjectExpressionFunctionalOverloadWalk.fss` | the row above. A declared object's runs, and so does this one compiled.
 
 ## Facts whose text changes
 
@@ -103,7 +107,6 @@ All of `scala_src/useful/STypesUtil.scala`, but for the last two.
 - **F-469:** the types that a method leaves out, compiled: an object expression's method too. The sentence "a method with static parameters of its own, an object expression's method (R-405) and a local function are not read" loses its second item, and its test is `ObjectExpressionMethodTypesFromImplemented`.
 - **The fact on value traits** (`traits.tex`, "Value Traits"; its limit names R-1312): the limit goes.
 - **The fact on the glue classes** (its sentence "No object expression compiles (R-375)"): the sentence goes.
-- **F-408:** a functional method leaves the candidates where another candidate replaces it in the type of the argument at `self` (`DeclarationChoice.candidatesOf`, `Members.isReplaced`), whichever component declares the two.
 
 ## Sentences of the skills that change
 

@@ -1,4 +1,4 @@
-<!-- Report of the probe members, 31 December 2026: its methods rung, and in a part of its own, at the end, its second rung, the object expressions. For each: what the branch brings and how a rung takes it, how each test fails before it, what was run and compared, and what is left open; also what the curator has to decide on R-773. Beside it: DESIGN.md, the design; record.md, what the record takes over; plan-versus-table.sh, the check of the class plan; way-a.patch, the trial for R-773. trial-members.patch is the design's trial, and the code replaces it. By an Opus worker. -->
+<!-- Report of the probe members, 31 December 2026: its methods rung, and in a part of its own, at the end, its second rung, the object expressions. For each: what the branch brings and how a rung takes it, how each test fails before it, what was run and compared, and what is left open; also what the curator has to decide on R-773. Beside it: DESIGN.md, the design; record.md, what the record takes over; plan-versus-table.sh, the check of the class plan; way-a.patch, the trial for R-773; READER.md, what the reader of the methods rung found. trial-members.patch is the design's trial, and the code replaces it. By an Opus worker. -->
 
 # Members: which methods a type has
 
@@ -12,11 +12,11 @@ The branch is `probe/members`, from `d1bbbfa4ca`. This is its first rung, the me
 
 | who | what it asks |
 |---|---|
-| `OverloadingChecker`: overloads, return types, `override`, the names of operator methods | `readings`, `named`, `all` |
+| `OverloadingChecker`: overloads, return types, `override`, the names of operator methods | `readings`, `readingsOf`, `named`, `all` |
 | `AbstractMethodChecker` | the same, and `parameters` |
 | a dotted call, a field access, an assignment (`Common`, `Misc`) | `Members.dotted` |
-| a call of a functional method (`DeclarationChoice.candidatesOf`) | `Members.isReplaced`, for the argument at `self` |
-| the methods that a body can name (`Decls`, `Thunker`, `Misc`) | `inherited` |
+| a call of a functional method (`DeclarationChoice.isThere`) | `Members.isNamed`, for the argument at `self` |
+| the methods that a body can name (`Decls`, `Thunker`) | `inherited`, which leaves out what comes under the condition of another type's entry |
 | `ClassPlan`, for the class of a trait or an object | `all`, `inside`, `conditionsTo`, `parameters` |
 | `CodeGen`, for the owner of a call and the finder of a generic method | `typesOf`, `running`, `providedOf` |
 
@@ -39,7 +39,9 @@ These commits, in this order:
 | `5e9fe1925a`, `c9aba6ece8` | R-1825: its test, and one argument in `TypeAnalyzer.pExcInner`. Kept as they are, since `takes` takes them too |
 | `ebb277e719`, `ab98b56e49` | a line that the code generator printed at each inherited operator method, a sibling of R-1799: the key of the test, and the code |
 
-Each pair is the tests alone, then the code. The rung lands so without `takes`. `9a77f54ee1`, a merge commit, fits it onto the first rung of `takes` ("On top of `takes`", below).
+| `67e206f599` to `9557a9ab24`, on `wip/read-members` | the reader's: eight finds, mended, with their tests, and `READER.md` |
+
+Each pair is the tests alone, then the code. **The rung ends at `9557a9ab24`,** the end of `wip/read-members`. I changed nothing in it, so a batch can take it there without the object expressions. Without the reader's commits it is not ready: a call on `self` in a closed trait died at run time. The rung lands so without `takes`. `9a77f54ee1`, a merge commit, fits it onto the first rung of `takes` ("On top of `takes`", below).
 
 ## How each test fails before it
 
@@ -82,7 +84,8 @@ On the end of the rung, `ab98b56e49`:
 Compared with the build of `d1bbbfa4ca` (`explorations/coordinator/tools/library-same.py`):
 
 - **The prelude:** 588 compared, none differs.
-- **The one library:** 3544 compared, 4 differ.
+- **The one library:** 3544 compared, 5 differ with the reader's commits, 4 before them.
+  - `FortressLibrary$QQ$DefaultTraitMethods`, by the reader's first find: it calls `isNaN` at `Ratio`, which declares it, and not at `QQ`.
   - `RangeInternals`, the three local functions at the lines 1401, 1587 and 1609: a call of the receiver's own generic `generate` names the finder of that declaration, not that of the replaced one of `Generator`. The class has both finders, and both lead to the same code.
   - `List$AnyList$DefaultTraitMethods`: one fresh name has another number, `E#25` for `E#22`.
 
@@ -164,7 +167,7 @@ The other rows that cite these files are about inference, coercions, sizes, or f
 ## For the reader
 
 - **The checks read under the type's own `where` clause now,** as its body does. Before, the overloading check read a declaration without it. No gated program shows a difference.
-- **A functional method leaves the candidates only for another candidate that replaces it.** Until `c7c4e325e9` it left them where the argument's type had replaced it. But that was asked of a trait of the program's own component alone, since the declaration names its trait without an api. So a call that only a coercion makes fit was refused where the trait was imported, 'Ambiguous coercion in call to function dip' (`53bc58634c`, in `OverrideOfImportedTrait`). The other way round, a call can name the trait's declaration alone, where the object that replaces it is not imported. Then it stays.
+- **A functional method leaves the candidates where the type at `self` has another of the call's declarations in its place** (`0d1eb9099e`, the reader's). An importer that leaves the replacing one out of its scope still calls it by the replaced one. The reader and I met this at the same time. My own way, `c7c4e325e9`, dropped the replaced declaration only for another one that fits the call too, and it went with the merge. The two differ where the replacing one is offered but does not fit: "The two ways at a replaced declaration", in the second part.
 - **`Members` compares parameters once for a declared type, not at each instance.** Two declarations that become equal only at an instance are both provided, as before.
 - **What I tried with one program each:** a union, an intersection and a type variable over an imported trait and one of the program's own (`programs/NearUnion.fss` with `FarTraits`), and a type that reaches one trait along three lines under different conditions (`programs/CondLines.fss`). Both paths answer alike. No gated test holds them.
 
@@ -193,11 +196,14 @@ The other rows that cite these files are about inference, coercions, sizes, or f
 | commit | what |
 |---|---|
 | `c631338c5e`, `b397f87364` | a defect of declared objects that the rung met: a function in a field's initial value that writes a `var` parameter stopped at run time, `IllegalAccessError`. Test, then code |
-| `53bc58634c`, `c7c4e325e9` | the methods rung's mend, above ("For the reader"). Test, then code |
+| `53bc58634c`, `c7c4e325e9` | a mend of the methods rung that the reader made too. Its test stays, and its code went with the merge, below |
 | `8795f41870`, `b06a30d23e` | the tests |
 | `1b706049d2` | the code, with the deletions |
 
-**What it leans on.** On the methods rung: `AbstractMethodChecker`, `OverloadingChecker` and `Thunker` read the table there, and so they need no word on object expressions. Without that rung it would be written over the older listing of a declared object's methods, which knows an object by its name too. I did not try that. On `takes` it does not lean: of its changes only one line of `OverloadingChecker.toMethodArrows` meets a line of `takes`, the receiver of a declaration. On `ab98b56e49`, the methods rung before `takes`, `git merge-tree` gives that one conflict in the code, and that side's lines are right as they stand. I did not build it there.
+| `dab0b900fa` | the merge of `wip/read-members`, the methods rung as its reader left it |
+| `5e29d095b0` | tests of what the reader asked to be tried, and two expected failures of walk |
+
+**What it leans on.** On the methods rung, with the reader's commits: `AbstractMethodChecker`, `OverloadingChecker` and `Thunker` read the table there, and so they need no word on object expressions. Without that rung it would be written over the older listing of a declared object's methods, which knows an object by its name too. I did not try that. On `takes` it does not lean: of its changes only one line of `OverloadingChecker.toMethodArrows` meets a line of `takes`, the receiver of a declaration. On `ab98b56e49`, the methods rung before `takes`, `git merge-tree` gives that one conflict in the code, and that side's lines are right as they stand. I did not build it there.
 
 ## The early trials
 
@@ -218,6 +224,16 @@ The tests are in `compiler_tests/ObjectExpressions.fss`.
 **A decision, by P-210: the cell in place of their container.** Their idea is that a variable which an object shares lives in a cell of its own. The code generator has that cell by now (`MutableFValue`), for closures. So their container would be a second one, and the rest of the scope would have to be rewritten for it. I took the cell. The cost: a read of such a variable inside the expression is a call of a function.
 
 **Tried too, one program each, all as under walk:** an expression in the initial value of a field and of a top-level variable; as an argument, an operand and both arms of an `if`; in a comprehension and a parallel loop; in a trait with a self parameter; one that extends two traits; one that extends nothing; a `typecase` that names a captured variable again; a captured varargs parameter, tuple binding and local function, also one that calls itself through the expression; a thrown exception; and two components whose expressions stand at the same line and column.
+
+## After the reader
+
+**The merge.** Four places met. In `Members` and `DeclarationChoice` the reader's code stands, line for line, less what only the older way of object expressions needed. `OverrideOfImportedTrait` holds the cases of both sides. The rung asks nothing of `Members` that it did not ask before: an object expression is an object of the table, so `isNamed` and `readingsOf` serve it through the checks that call them.
+
+**The two ways at a replaced declaration.** Both take a functional method out of a call if the type at `self` has another in its place. Mine asked that the other one fits the call, the reader's that the call offers it. So they part where the replacing one is offered and does not fit. That needs a condition of its own on it, since its parameter types take whatever the replaced one takes. In three programs of that kind (a condition on the type's size, on the method's own size, on the method's own type) both ways compile to the same class: a call does not read such a condition there. A fourth, with `override`, both refuse in the same words. So the choice was free, and I took the reader's: it stands by itself in the methods rung, and the specification says that what a type has replaced it does not have (`basic/traits.tex`, "Method Declarations"). What a type has where the condition of the replacing member fails is a part of R-773's question, below.
+
+**The reader's first find, inside an object expression.** In a trait that lists the types below it, an object expression that takes the trait's `self` along, as `me = self`, calls the listed type's methods on it: also through a `typecase`, in a generic trait, and from an expression inside another. Right on both paths; it is in `ObjectExpressions` now (`Beast`). The `self` of the expression itself has no such trait behind it, since no expression can be listed.
+
+**An object expression over traits of another component:** generic ones, with an abstract method, a getter, a functional method with an override, and a supertrait under a condition. It compiles and runs with both libraries, at four threads and at one, and it is in `OverrideOfImportedTrait` now (`reed`, `reedOf`). Walk stops at one of these programs, below.
 
 ## How each test fails before it
 
@@ -274,6 +290,9 @@ On `1b706049d2`, three other workers beside (load 8 to 12):
 
 ## Found beside it
 
-- **Walk stops at an operator that a function has as a static parameter,** '** bug! Expect all oprefs to be top level ODOT', with an object expression and without: `sq[\T extends Joins[\T, ODOT\], opr ODOT\](t: T): T = t ODOT t`. It is the place that R-1519 names, `Evaluator.getOp`. So of `ObjectExpressions` only `folded` does not run under walk.
+- **Under walk, an object expression lacks functional methods at two places,** on the old code as here, and a declared object has them. Compiled, both programs run. Each has an expected failure and a draft row in `record.md`:
+  - in a generic function, over a generic trait of another component: 'Missing value: gtag in environment' (`tests/XXXObjectExpressionImportedTraitWalk.fss`);
+  - at other parameters than the trait's declarations of the name, called from its own methods: 'Failed to find any matching overload' (`tests/XXXObjectExpressionFunctionalOverloadWalk.fss`). `ObjectExpressions` has one such call, `grown`.
+- **Walk stops at an operator that a function has as a static parameter,** '** bug! Expect all oprefs to be top level ODOT', with an object expression and without: `sq[\T extends Joins[\T, ODOT\], opr ODOT\](t: T): T = t ODOT t`. It is the place that R-1519 names, `Evaluator.getOp`. So of `ObjectExpressions` all but `folded` and `grown` runs under walk.
 - **Walk counts an overridden functional method where a coercion decides,** 'Ambiguous coercion': a new expected failure, `tests/XXXOverrideBesideCoercionWalk.fss`, and a draft row in `record.md`.
-- **A compile that ends with an error of no text prints nothing and exits 0,** and makes no jar. I met it when a call had no candidate left and no reason for it. Since `c7c4e325e9` no program that I know of gets there.
+- **A compile that ends with an error of no text prints nothing and exits 0,** and makes no jar. I met it when a call had no candidate left and no reason for it. The reader's find 2 is the same, with a program, and `0d1eb9099e` mends that program. The hole itself is open: an error without a text is not counted.
