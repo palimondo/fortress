@@ -1,0 +1,1 @@
+{"agentType":"general-purpose","isBuiltIn":true,"launchedOnNamedModel":true,"description":"Run the phase lens, answer the seven questions","toolUseId":"toolu_01M1bHdU8ocUgA1u8wian47J","spawnDepth":1,"requestShape":"background","requestNonInteractive":true,"model":"opus","pickedEffortModel":"claude-opus-5-6"}
