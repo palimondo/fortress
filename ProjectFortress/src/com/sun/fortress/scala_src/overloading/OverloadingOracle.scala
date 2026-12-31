@@ -154,11 +154,14 @@ class OverloadingOracle(implicit ta: TypeAnalyzer) extends PartialOrdering[Funct
     def isObject(t: Type): Boolean = t match {
       case tt: TraitType => toOption(ta.traits.typeCons(tt.getName)).exists(_.isInstanceOf[ObjectTraitIndex])
       case STraitSelfType(_, named, _) => isObject(named)
+      case STupleType(_, es, None, Nil) => es.nonEmpty && es.forall(isObject)
       case _ => false
     }
     val typeParams = kept.filter(_.getKind.isInstanceOf[KindType])
     if (typeParams.isEmpty) return (t: Type) => t
     val held: List[(StaticParam, List[Type])] = (positions(d1), positions(d2)) match {
+      case (Some(fs), Some(List(v: VarType))) if fs.size > 1 && isObject(d1) =>
+        typeParams.filter(_.getName.asInstanceOf[Id].getText == v.getName.getText).map(p => (p, List(d1)))
       case (Some(fs), Some(gs)) if fs.size == gs.size =>
         typeParams.flatMap { p =>
           val os = fs.zip(gs).collect { case (o, SVarType(_, id, _)) if id.getText == p.getName.asInstanceOf[Id].getText && isObject(o) => o }.distinct

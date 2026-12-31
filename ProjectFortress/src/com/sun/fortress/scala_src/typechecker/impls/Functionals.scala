@@ -162,13 +162,23 @@ trait Functionals { self: STypeChecker with Common =>
    */
   def checkApplicable(preCandidate: PreAppCandidate,
                       context: Option[Type],
-                      args: List[Either[Expr, FnExpr]],
+                      args0: List[Either[Expr, FnExpr]],
                       mOpName: Option[Op],
                       coerce: Boolean = false,
                       promote: Option[List[StaticArg]] = None)
                      (implicit errorFactory: ApplicationErrorFactory)
                       : Either[AppCandidate, OverloadingError] = {
     val arrow = preCandidate.arrow
+    // TRIAL takes: how the declaration reads that many values
+    def whole = List(Left(STupleExpr(SExprInfo(NU.spanTwo(args0.head.fold(e => e, e => e), args0.last.fold(e => e, e => e)), false, Some(getArgType(args0))),
+                                     args0.map(_.left.get), None, Nil, true)))
+    val args: List[Either[Expr, FnExpr]] =
+      if (args0.size < 2) args0
+      else arrow.getDomain match {
+        case STupleType(_, es, None, Nil) => if (es.size == args0.size) args0 else return Right(errorFactory.makeNotApplicableError(arrow, args0))
+        case STupleType(_, es, Some(_), _) => if (es.size <= args0.size) args0 else return Right(errorFactory.makeNotApplicableError(arrow, args0))
+        case _ => if (args0.forall(_.isLeft)) whole else args0
+      }
 
     // Make sure all uncheckable args correspond to arrow type params.
     zipWithDomain(args, arrow.getDomain).foreach {

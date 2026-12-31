@@ -435,7 +435,7 @@ class DeclarationChoice(rules: CallRules, traits: TraitTable, ties: ErrorLog)
     // domain holds the other's (P-45), as walk orders the two.
     private def moreSpecific(a: Ranked, b: Ranked) = {
       def byInstance(a: Ranked, b: Ranked) =
-        moreSpecificCandidate(a.candidate, b.candidate, a.generic, b.generic, !counted(a), !counted(b))
+        moreSpecificCandidate(at(a.candidate), at(b.candidate), a.generic.map(readAt(_, values)), b.generic.map(readAt(_, values)), !counted(a), !counted(b))
       def against(a: Ranked, b: Ranked) =
         !counted(a) && !counted(b) && ownParams(a.declared).nonEmpty && above(b, a)
       if (byInstance(a, b)) !against(a, b) else byInstance(b, a) && against(b, a)
@@ -449,7 +449,15 @@ class DeclarationChoice(rules: CallRules, traits: TraitTable, ties: ErrorLog)
     // method's receiver among them, a declaration with static parameters on
     // its declared domain, with no static argument inferred
     // (overloading.tex, "Overloading Resolution"; P-45).
-    private def above(a: Ranked, b: Ranked) = coercions.moreSpecificDeclared(a.declared, b.declared)
+    private def above(a: Ranked, b: Ranked) = coercions.moreSpecificDeclared(readAt(a.declared, values), readAt(b.declared, values))
+    // TRIAL takes: how many values the call hands over, a tuple's elements one by one
+    private val values = args match {
+      case List(Left(e)) => getType(e).map(normalize) match {
+        case Some(STupleType(_, es, None, Nil)) => es.size
+        case Some(SUnionType(_, STupleType(_, es, None, Nil) :: _)) => es.size
+        case _ => 1 }
+      case as => as.size }
+    private def at(c: AppCandidate) = AppCandidate(readAt(c.arrow, values), c.sargs, c.args, c.overloading, c.fnl)
 
     private def paramTypes(c: Ranked) = zipWithDomain(c.candidate.args, c.candidate.arrow.getDomain).map(_._2)
     private def sameTypes(a: List[Type], b: List[Type]) =
@@ -704,7 +712,7 @@ class DeclarationChoice(rules: CallRules, traits: TraitTable, ties: ErrorLog)
               case Tried(Left(c), d, p) =>
                 val r = new Ranked(c, d, p)
                 counted(r) && onlyNumerals(r) &&
-                heads.forall(h => coercions.moreSpecificDeclared(declared(r), declared(h)))
+                heads.forall(h => coercions.moreSpecificDeclared(readAt(declared(r), args.size), readAt(declared(h), args.size)))
               case _ => false
             }
             if (below.isEmpty ||
