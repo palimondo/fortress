@@ -1,0 +1,129 @@
+{
+ "pieces": {},
+ "groups": [
+  {
+   "name": "10-20-provenance-audit",
+   "topic": "the entries of POSITIONS, the file of the curator's decisions, and where each of them comes from",
+   "from": "2026-10-20",
+   "to": "2026-10-22",
+   "phases": [
+    55,
+    57
+   ],
+   "files": [
+    "10-20-provenance-audit"
+   ]
+  },
+  {
+   "name": "10-21-revival-part-rebuilt",
+   "topic": "`revival-changes.md`, the part of the worker skill `fortress-repo` on how revived Fortress differs from the old one, and how the workers use it",
+   "from": "2026-10-21",
+   "to": "2026-10-22",
+   "phases": [
+    57,
+    58
+   ],
+   "files": [
+    "10-21-revival-part-rebuilt"
+   ]
+  },
+  {
+   "name": "10-22-ledger-stale-rows",
+   "topic": "the gap ledger, the state of its rows and the tool that writes them",
+   "from": "2026-10-22",
+   "to": "2026-10-22",
+   "phases": [
+    58
+   ],
+   "files": [
+    "10-22-ledger-stale-rows"
+   ]
+  },
+  {
+   "name": "10-22-positions-and-facts-reworded",
+   "topic": "the wording of the entries in POSITIONS and FACTS, and what belongs in an entry of each",
+   "from": "2026-10-22",
+   "to": "2026-10-22",
+   "phases": [
+    57,
+    58
+   ],
+   "files": [
+    "10-22-clarity-rewrite",
+    "10-22-status-out-of-the-record",
+    "10-22-drafts-shown-unsorted"
+   ],
+   "why": "This is one day of work on the same texts, each step set off by the one before: the rewriting for clarity made the entries longer, that raised the question whether plan and status belong in them at all, and a fresh reader of the result brought the 24 drafts, over which the question of what may point to what came up again; the audit before it stays apart, since it asked whose words the entries are and has a long story of its own."
+  },
+  {
+   "name": "10-22-rule-for-own-habit",
+   "topic": "the briefs and other files of workers' runs that the coordinator commits, and the changes of its own skill in that night",
+   "from": "2026-10-22",
+   "to": "2026-10-23",
+   "phases": [
+    59
+   ],
+   "files": [
+    "10-22-rule-for-own-habit"
+   ]
+  },
+  {
+   "name": "10-22-stale-skill-copy",
+   "topic": "the coordinator's boot after a compaction: which skills and files it loads, in which order, and what Claude Code adds by itself",
+   "from": "2026-10-22",
+   "to": "2026-10-23",
+   "phases": [
+    59
+   ],
+   "files": [
+    "10-22-stale-skill-copy"
+   ]
+  },
+  {
+   "name": "10-26-corrections-of-positions",
+   "topic": "the corrections to entries of POSITIONS that followed from the review of the project's basic decisions before the switch-over",
+   "from": "2026-10-26",
+   "to": "2026-10-29",
+   "phases": [
+    60,
+    61
+   ],
+   "files": [
+    "10-26-positions-rewrite-rejected",
+    "10-28-findings-by-home"
+   ],
+   "why": "Both tell of one job, to bring the results of one review into the curator's decisions: the search for what had spoiled the first attempt led straight to the choice of the tool for the second, and at the end the curator and the coordinator looked for one cause behind both."
+  },
+  {
+   "name": "10-28-summaries-lose-findings",
+   "topic": "what reaches the coordinator from the scouts and workers that search the past talk and the record for it, and how they are briefed",
+   "from": "2026-10-28",
+   "to": "2026-10-29",
+   "phases": [
+    60,
+    61
+   ],
+   "files": [
+    "10-28-summaries-lose-findings"
+   ]
+  },
+  {
+   "name": "10-29-context-spend",
+   "topic": "what fills the coordinator's context in the course of a session",
+   "from": "2026-10-29",
+   "to": "2026-10-29",
+   "phases": [
+    61
+   ],
+   "files": [
+    "10-29-context-spend"
+   ]
+  }
+ ],
+ "beside": [
+  "10-20-unclear-ask-three-writers seems to be the beginning of 10-20-provenance-audit: the question about `Vector` and `Matrix` that it tells of brought up P-86, and the doubt about P-86 stopped the batches and set off the audit.",
+  "10-29-unweighed-findings overlaps with 10-26-corrections-of-positions: its first case is the same 30 findings and the same talk on the morning of 29 October, and only its later cases and the rule of 2 November go beyond it.",
+  "10-28-worker-briefs seems to belong with 10-28-summaries-lose-findings: the lighter briefs were agreed in the same messages of 28 October, and the brief that the curator called micromanaged on 29 October is the one of the librarian in that file.",
+  "10-14-old-skill-copy tells of an earlier repair of the fault in 10-22-stale-skill-copy, the search for the deleted `boot.md`; eight days lie between them, so it is the same subject and probably not the same talk."
+ ]
+}

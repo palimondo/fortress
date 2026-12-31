@@ -1,168 +1,134 @@
 episode: >-
-  Provenance audit of POSITIONS: P-86, which the curator had never decided, had
-  steered the work for three weeks, so all 85 entries were traced to the
-  curator's words by the mining workflow
+  POSITIONS and whose decisions its entries are: P-86, taken for the curator's
+  rule, was the coordinator's summary of a yes to one task; so all 85 entries
+  were traced to the curator's words
 when: 2026-10-20 to 2026-10-22
 matter: >-
-  POSITIONS holds what the curator decided, and the coordinator and every
-  worker take an entry as the curator's word. On 20 October the coordinator
-  asked whether a bound that had landed for arrays may stay: only a type that
-  has a multiplication can be the element type of a `Vector` or a `Matrix`.
-  P-86 spoke against it. It said that each array function is checked for what
-  it needs itself, with no one bound for all of them. The curator did not know
-  P-86, neither as their words nor by its sense, and stopped all batches until
-  the record was checked.
-wrong: >-
-  P-86 was the coordinator's short version of a review by Astra, an assistant
-  of another vendor. The curator's only word behind it was a yes to putting the
-  checks that this review proposed for the array work into the briefs of one
-  batch. The short version kept one reason of the review, that such a bound
-  would shut out arrays of integers. That had not been true any more since 27
-  September, a day after the entry was written. It left out the reason that
-  still held: a function that only copies elements needs less than one that
-  computes with them.
+  POSITIONS holds what the curator has decided, and every worker takes an entry
+  as the curator's word. On 20 October the coordinator asked whether a rule for
+  arrays that had landed may stay: the elements of a `Vector` or a `Matrix`
+  must be of a type that has a multiplication. This went against P-86, by which
+  each array function is checked for what it needs itself. The curator did not
+  know P-86 as their own words, and asked for a scout, a worker that only
+  searches the past, to find its origin.
+course: >-
+  Behind P-86 stood only a "Yes." of the curator's, of 26 September, to
+  carrying the checks of a review into the briefs of one batch. The coordinator
+  had at once written its own summary of them into POSITIONS. Three days later
+  the entry went to the history as carried out, and the next day a worker that
+  rewrote the whole file put it back as a standing rule. The summary had kept a
+  reason of the review that was soon false, and dropped the one that still
+  held: a function that only copies elements needs no multiplication.
 
-  It was not the only entry of that kind.
-  `explorations/coordinator/POSITIONS-history.md` keeps the old texts of each
-  entry and says where they came from. Of its 121 blocks that add or rewrite an
-  entry, 61 named a document as the source, and only 43 the curator's words.
-why: >-
-  P-86 began as an approval for one task that was written down as a standing
-  decision, a minute after it was given. Three days later it was rightly moved
-  to the history as carried out. The next day a worker that rewrote all of
-  POSITIONS put it back, and no reason for that was found.
+  Of three fresh workers who put the question about the arrays anew, the one
+  that had only the coordinator's reasoning also took P-86 for the curator's
+  rule. The two that knew of the doubt looked it up. The curator stopped all
+  batches until the record was verified, by a process to be tried out first.
 
-  The coordinator saw the main lesson in the rewriting, and not in the hasty
-  note before it: an entry goes wrong where one worker rewrites many at once
-  and no word of the curator's stands behind the change. The first ten entries
-  that were traced bore this out. Six of them had their last wording from a
-  second rewriting of the whole file, on 13 October, which cited only the
-  curator's general go for that night.
+  The brief of the scout that had just succeeded became, at the curator's hint,
+  the brief for every entry. The coordinator took out that the entry was in
+  doubt, since a brief that says so cannot show whether scouts raise false
+  alarms on sound entries. That one search was put at half a million tokens, so
+  a Sonnet worker studied which of its calls had found something, and from this
+  an Opus worker wrote scripts.
+
+  Ten entries came first: P-86, three that were held to be surely the
+  curator's, and suspects. P-86 was caught, and in seven of the ten a part had
+  no message of the curator's behind it. The curator then wanted to see whether
+  such findings are enough to correct an entry. For six of the ten they were
+  not: the writer had also needed the whole message that the curator had
+  answered, the place where an agent's choice was already listed for review,
+  and all pointers to the entry. From then on the scripts fetched these.
+
+  Some faults only the curator saw. When the coordinator mentioned the "1.8 %"
+  of P-150, they asked where it came from. It was one measurement, and no
+  reader had said that it does not belong in a decision. P-148, too, lacked a
+  later word of theirs, though its scout had reported it. The curator had to
+  ask for the texts before and after. Reading these, they kept two entries that
+  the writer had wanted to strike or shorten, and gave what became the first
+  rule: "If the wording as it stood is also correct, then don't touch it." P-86
+  was struck, after its live reason had been moved to the open question about
+  the arrays.
+
+  The other 75 entries were traced in one night, also those on which the
+  scripts had put no warning mark, since two of the "sure" entries had none and
+  still held a mistake. In the morning the curator came upon "answer 9", a
+  number from a past conversation. Such numbers were struck from 19 entries.
 method: >-
-  1. Study a search that worked before scripting it. The first scout on P-86, a
-  worker who only searches the past talk and the history, had found the whole
-  chain, in 148 calls. A Sonnet worker went through that scout's transcript. 53
-  of the calls served the three questions of step 3, and 43 of these had found
-  something. It returned search instructions with the dead ends, and from them
-  an Opus worker wrote the scripts and tested them on what was known of P-86.
-  One trap: a search in git for the phrases of an entry misses a commit that
-  only dropped lines, so the whole entry has to be compared from commit to
-  commit.
+  1. `leads.py N` gathers an entry's texts, the commits that changed it, the
+  curator's messages around each with the whole message that they answered,
+  their later messages on the subject, and the pointers to the entry.
 
-  2. Let a script fetch all that needs no judgement. One command, `leads.py`,
-  writes a file for an entry in about two seconds: its text and history, each
-  commit that changed it, the curator's messages before that commit with the
-  whole message that each answered, their later messages on the subject and
-  comments on pages, and all places that point to the entry. The message that
-  the curator answered is found by the reply chain of the transcript. A first
-  version had taken the one before it in time, and in three of ten reports that
-  was the wrong one.
+  2. A Sonnet scout for each entry finds its origin, what its words meant then
+  and whether that still holds, and each change of the text. "You retrieve and
+  quote. You judge nothing." A script compares the quotes with the transcript,
+  which proves that the words were said, and not that they mean what the entry
+  says.
 
-  3. One Sonnet scout for each entry finds three things: where the entry comes
-  from, what its words meant then and whether the tree bears them out today,
-  and each change of the text. All scouts get the same brief, and the launch
-  names only the entry's number. The brief says that a scout judges nothing,
-  and does not say that an entry is under suspicion. The scout writes its own
-  report and revises it. The report ends with the curator's quotes in a fixed
-  form, which a script compares with the transcript.
+  3. An Opus reader sorts each part of an entry: the curator's decision; a yes
+  to a question that the entry states fairly; a choice that an agent landed; an
+  approval for one task, carried out; a summary that changed the meaning; a
+  remark; no source found.
 
-  4. An Opus reader for some ten entries puts each part of an entry into a
-  class: a decision of the curator's; a yes to a question that the entry states
-  fairly; a default that an agent chose; an approval for one task, carried out;
-  a summary that changed the meaning; a remark or the state of one day; no
-  source found.
+  4. An Opus writer changes a copy of the record. An agent's choice goes to the
+  review queue, the list of what waits for the curator. A spent approval and a
+  remark are struck. A changed meaning is put right by a fair rewording. A
+  sentence without a source stays and becomes a question. A measured number
+  goes to FACTS, and a later word of the curator's updates the entry.
 
-  5. An Opus writer turns the class into a change, on a copy of the record.
-  Rule 0 stands above all others: what is the curator's and correct stays word
-  for word, even where the writer would word it otherwise. Only where a part is
-  wrong, not the curator's, or out of date does one of these apply. A default
-  goes to the review queue, the list of what waits for the curator's word. A
-  carried-out approval and a remark are struck. A changed meaning is put right
-  from the curator's words, as a fair rewording and not as a quote, since the
-  curator speaks the messages into a dictation program and they hold misheard
-  words. If their words give no wording, it becomes a question. A sentence
-  without a source keeps its text and becomes a question. A premise that is
-  false today is corrected, a measured number goes to FACTS, and a later word
-  of the curator's on the subject updates the entry.
+  5. A reader who has only the new texts says what each asks of a worker, and
+  another compares that with the curator's words. The curator then gets each
+  entry before and after, grouped by the kind of change, so that one yes covers
+  a group.
+outcome: >-
+  For 50 of the 75 a change was proposed. Of these, 12 stated something false,
+  10 had drifted from the curator's meaning, and 8 held an agent's choice. The
+  coordinator took a general yes of the curator's as one to all of them, and
+  said so. POSITIONS went from 85 entries to 81.
 
-  6. A cold reader, who gets only the new texts, says what each asks of a
-  worker, and another reader compares that with the curator's words.
-
-  7. The web page on which the curator reads the changes groups them by type,
-  so that one yes covers a group. The entries without a change stand at the
-  end.
+  Such entries had come about in three ways. Rewritings of the whole file on a
+  general go had made standing rules of requests for one day. The coordinator
+  had added to a decision while writing it down: a number, an example, a reason
+  without one of the curator's conditions. And its rule for the record had it
+  write into each decision what was built of it, so choices of the batches came
+  to stand there. On the evening of the 22nd the curator approved a new rule: a
+  choice that a worker landed is a fact in FACTS, with an item in the review
+  queue, and not a part of a decision.
 
   The scripts, the briefs and the workflow lie in
   `explorations/coordinator/positions-audit/`, and its README says how to run
-  them on other entries.
-test: >-
-  Ten entries came first: P-86, some that surely were the curator's, and
-  suspects. The curator asked to try the correcting too, and not only the
-  search, before more was gathered. It turned out that the scouts' reports were
-  enough to class every part, but to write the new text for only four of the
-  ten. The writer had also needed the whole message that the curator had
-  answered, the place where a default already stood, and the pointers to the
-  entry. The scripts fetch these since then.
-
-  Rule 0 came out of the trial. The curator read the ten texts beside the old
-  ones and found the writer too eager: "If the wording as it stood is also
-  correct, then don't touch it." They also took back the strike of one entry,
-  once they had read it whole and not only its title.
-
-  The scripts had put a warning mark on an entry if its history named only
-  documents, if it had been made only in rewritings of many entries, if its
-  text spoke of a default or a pending answer, or if it had no source at all.
-  Two entries without a mark turned out to have a mistake too. So all of the
-  other 75 were traced, and not only the 46 with a mark.
-worked: >-
-  The audit caught P-86, though its scout had not been told that it was
-  suspect. All 1,100 quotes of the curator's in the reports on the 75 were
-  exact. 50 of the 75 needed a change: 12 stated something false, 10 had
-  drifted from the curator's meaning, 8 held a default, 8 told what was built
-  so far or gave a count, 6 held an approval for one task or a remark, 2 were
-  struck, and 4 waited for an answer. The other 25 stayed as they were. In the
-  morning the curator called the changes a good first pass, and later gave a
-  general yes to the plan for the day. The coordinator took that as a yes to
-  all groups, said so, and put the changes into the record. With the trial,
-  POSITIONS went from 85 entries to 81.
-  `explorations/coordinator/tools/record.py`, the tool that writes the record,
-  got a command that adds a source to the history of an entry whose text does
-  not change.
-
-  The run over the 75 took three hours of a night, with four runs of the
-  Workflow tool side by side, since one run has at most two agents at work on
-  this machine. It cost 19.3M tokens, where 16M to 17M had been estimated, and
-  the whole audit 25.8M. That counts what the agents took in for the first
-  time, and neither what they read again from the prompt cache nor what they
-  put out.
+  them again. The night's run cost 19.3M tokens.
 open: >-
-  The curator's yes was to the changes as a whole, and not to the text of each
-  entry. What each corrected entry says they could not approve again, since the
-  wording was too compressed to follow without the talk behind it. 16 questions
-  waited for an answer in the review queue. FACTS was not audited, at the
-  curator's word. For new entries there were only the rules that an approval
-  for one task is written nowhere, and a proposal of the coordinator's only at
-  a yes. No script checks new entries against them.
+  All this traces old entries. P-86 was written within a minute of a yes, and
+  nothing checked a new entry against the curator's words at that moment. The
+  curator found the entries too compressed to approve their meaning again, and
+  a rewriting for clarity began the same morning. 16 questions and the rule for
+  arrays stayed open. FACTS had not been traced.
 from:
-  matter: 795d3fbd-01b6.4,5 b178bc78-0cf3.7,15 b1c214fd-a587.5
-  wrong: 94851b1f-9fa9.3 497656dc-8660.7 11039611-0eab.7 b70b0755-1769.3
-  why: 11039611-0eab.4 2d57393b-eaf6.8
+  matter: 5991ebcf-a021.3 795d3fbd-01b6.4,5 b1c214fd-a587.5 8be4ec00-2526.8
+  course: >-
+    8be4ec00-2526.8,10,11 4a24a2fd-ee64.5,6 1b3f4f92-88d7.1 b178bc78-0cf3.15
+    1920fbf4-8b46.3 065d401b-9c3d.2,3 eebde708-c9a1.2,4,6,7 b1c214fd-a587.7,8
+    21569cc7-a0c5.2,3 2a25051c-bc30.2,4 0c4d1faa-506f.7 2d57393b-eaf6.2,3,6
+    792a7013-9031.1,3 054c8010-10ca.3,4 a99eaa82-10d3.2,4,5 47eb1a9d-e0b8.1,2,6
+    d9817389-b01c.1,2,3,4 c5624340-392f.1 5e770d66-13f4.1,2 ecaa21a8-b17a.1,2
+    061a51b0-d098.5 4f0e379c-e149.1 b70b0755-1769.1,4 5d2bcdb3-9dab.2
+    b81f7bb4-a6f7.7,8 b0c6ee31-8255.1,3 d149cc81-5390.1,3 541bfa56-e676.1
   method: >-
-    b1c214fd-a587.1,7,8 21569cc7-a0c5.2,3 2a25051c-bc30.2,3 eebde708-c9a1.6,7
-    470a5278-5041.1,4 6d96cdfc-ef49.3,8 87923983-0904.1
-    d987450d-3d01.3,4,5,6,8,9,10 3da710c6-ef7d.2 d9817389-b01c.5,6
-    061a51b0-d098.5 b207b289-a84e.3 054c8010-10ca.1 b9400a62-8fe6.1,2
-    94851b1f-9fa9.1
-  test: >-
-    792a7013-9031.1,2,3 054c8010-10ca.3,4 a99eaa82-10d3.2,4,5 061a51b0-d098.5
-    ecaa21a8-b17a.2 5e770d66-13f4.1,2 2d57393b-eaf6.2,3 b81f7bb4-a6f7.7,8
-  worked: >-
-    896f479f-3f57.3,7,8 0a72914e-d43c.1 b81f7bb4-a6f7.2 1526530d-0cd0.4
-    541bfa56-e676.3 5a89c027-142a.8
-  open: 541bfa56-e676.4,6 896f479f-3f57.5 9d9f8b81-359e.1 b1c214fd-a587.4
+    6d96cdfc-ef49.3,8 eebde708-c9a1.3,4 506e2fde-c068.3 a99eaa82-10d3.6
+    d987450d-3d01.3,4,5,6,8,9,10 f84e809f-b5e0.3 3da710c6-ef7d.2
+    b207b289-a84e.3 d9817389-b01c.5,6 cee68979-f56c.8 a9b00ee4-965f.2
+    b9400a62-8fe6.1
+  outcome: >-
+    896f479f-3f57.3,8 541bfa56-e676.3 5a89c027-142a.8 1526530d-0cd0.4
+    c67b8c1b-68c4.4,6 2d57393b-eaf6.7 c8b10362-a8d7.2 0a72914e-d43c.1
+    d182959d-df6a.2
+  open: 541bfa56-e676.4,6 9d9f8b81-359e.1 b70b0755-1769.11 b1c214fd-a587.4
 commits: >-
-  4543f9bf4 the scripts, 93b7c921e P-86 struck, d9a11f134 the results of the
-  75, 6b560762f the corrections, a0a30ffe3 the history command
+  4543f9bf4 the scripts, 93b7c921e P-86 struck, eda1dd5e3 the trial's
+  corrections, d9a11f134 the results of the 75, a0a30ffe3 the command note,
+  6b560762f the corrections of the 75, 9c17b3975 the sources in the history,
+  caaf4f13f the rule of the evening
 workers: >-
   a254b6907c2833ea3 the first scout on P-86, a1178d366eb0e589e the study of its
   search, a6f9909e1f4242b00 the scripts, a17502b623f6f517d the classing of the
@@ -172,9 +138,10 @@ docs: >-
   coordinator/positions-audit/trial/evidence/RESULTS.md,
   coordinator/positions-audit/full/RESULTS.md,
   coordinator/positions-audit/evidence/scout-search-study.md,
+  coordinator/positions-audit/full/evidence/briefs/scout.md,
   coordinator/positions-audit/full/evidence/briefs/writer.md,
   coordinator/postmortem-2026-10-20-record/REPORT.md, reviews/item31-drafts.md
-phases: 57
+phases: 55, 57
 kind: >-
   the record, questions and decisions of the curator, the curator's word lost
-  or bent
+  or bent, new way of working

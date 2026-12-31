@@ -1,0 +1,56 @@
+# What reaches the coordinator from its scouts and workers, 28 to 29 October
+
+## The days, written before the account was opened
+
+**What brought it up.** On 26 October a rewrite of thirteen entries of POSITIONS had failed. On the morning of 28 October the curator set a fresh coordinator (Fable) to find out why, and told it how to get at the past: Sonnet only fetches exact words, Opus makes a report of them, the coordinator acts on the report and keeps its context for decisions (fd5cf032). An hour later the curator added that its briefs were too long, "Do this, do that, look here, don't look there", and asked whether a lighter touch would do (9a2ff971).
+
+**Three times a report did not match the curator's memory.**
+
+- *The scope.* The account of the failure blamed the coordinator for widening the run without asking. The curator remembered it otherwise. The first scout had filtered the curator's messages by keywords, so a second one read the same hours whole (9d17b48f). It showed that the wider scope had been stated and that the curator had agreed to the plan (d8042367). The facts were now right, but the coordinator had asked "was the widening approved", and the curator wanted to know what had bent the brief (2b786d67, 215ca1a8).
+- *Row 816, the weakened export check.* An Opus worker's summary named one misread sentence as the cause and said nothing of anybody raising the matter (b165c2b1). The curator remembered that a worker or judge had raised it, and named the worry: "the lossy compression of information" between archaeologists, Opus and coordinator (93a00a58). The recheck proved the memory right in part. Two skeptics had raised it, and the question was never sent. It was not meant for the held list, and no mining task had studied it. The cause that the summary gave had already been withdrawn in the record. The worker had not opened the review and the skeptics' reports that held the chain (3327497e).
+- *The other 38 library components*, on the evening of the 29th. The curator refused to answer until their earlier words were found (d008c40a). The coordinator relayed a Sonnet scout's thirteen quotes with its own reading (19920289). The curator asked whether a librarian had stood between (953410de). None had (b6c2c632). The librarian then read the exchanges around the quotes. The answer stayed the same, but it became visible what each yes had answered and on what condition, and that the coordinator's option had put the component `System` in the wrong phase (07866163). The curator took the option with that change (92014af1).
+
+The curator's memory was not always right. Scouts found no lost decision on `CompilerSystem` (c0d95676), and `AnyIntegral` belonged to another discussion (fecac15e). They did confirm an earlier yes to P-58 (05de98c5). So a memory was a reason to search and not yet a finding.
+
+**What was agreed on synthesis and briefs.** The coordinator proposed that each worker first look for what the record already says on its question, name it and say where it differs, and that a second Opus worker check the summary (5c1d7c53). The curator accepted the first, doubted the second, and wanted no heavy process (cc6a0fca). The coordinator then proposed the first step alone, and the checker only if that misses (e6aac5d5). The answer was "Not in this form": don't pick the worker's reading list, don't quote the skill that it loads anyway, but do name parts of the coordinator's skill when the worker does part of the coordinator's work. No dry run (7027b983, d93bdd24).
+
+**It did not hold.** A compaction came in between, at midday on the 29th. That evening the librarian's brief had 625 words, nine files, four reading steps and six time windows. The curator called it micromanaged, against the practice from before the compaction (fef6b5f2). A scout collected 29 occasions of the curator's words on briefing for the skill's writer (a95523f1, `postmortem-2026-10-28/evidence/briefing-practice.md`).
+
+**A second loss, at the coordinator's end.** Twice on the 28th it passed on a worker's proposal about the rewriting tools without knowing the tools (2d648722, 9972473f). On the 29th the curator named it: no judgement was applied to the workers' results (4a6c8b40). The coordinator proposed to say, before acting on a report, what it found, what it recommends and what the goal needs (a589ee7a). The curator did not answer that.
+
+**What came of it.** Nothing entered the skill in these two days. The tier rule landed on 1 November (9311b09678) and the short brief on 2 November (41213e2d3e). That one was softened the same day (5114bfeceb), after the curator called "no reading list" an overcorrection (507429ba). The checker of summaries was never built in these days, and whether light briefs miss less was never measured.
+
+## The account held against the days
+
+I checked the account's claims at the briefs, the reports, the first versions of the files and the talk. The course is right almost throughout, and in places it is more exact than my page. The faults lie in the last third, on the librarian and its brief. Weightiest first.
+
+**1. It gives a wrong reason why the rule on briefs did not hold.** The outcome says that a compaction lay between and that the held list "had only 'Briefs light, no micromanagement'". A reader concludes that the agreement was lost because it had not been written down. It was not lost. The compaction summary of 29 October, 13:21:56 UTC (record f9b41da6 of the transcript), with which that context opened, says: "do not pick reading lists for workers, tell them to read the record first". `briefing-practice.md`, section 13, points to it. So the coordinator had the rule in its context that evening and still wrote nine files, an order of reading and six windows. Somebody with the like work would draw the wrong lesson, to write the rule down better. The sentence about the held list is true by itself, but it needs the other one beside it. My own page has the same fault in a weaker form: "A compaction came in between".
+
+**2. It praises the librarian's method and does not say that the brief had dictated it.** The four steps under `method` stand almost word for word in the brief of ab7438f61c8ac5b98: what was put to the curator, the exact answer and what stayed open; which words bear on the timing and whether one is a decision; whether either option contradicts them; the record against the curator's words; "Mark every inference of yours as yours". Two paragraphs later the account reports that this brief was called micromanaged. The reader is left with a good result from a condemned brief and cannot tell what to copy. The brief had two parts. One said what the answer must contain, and the four steps come from it. The other listed files, an order and time windows, and it is what the coordinator's held-list line of that evening names as the fault (7a1bed1801). One sentence on this would make the method usable.
+
+**3. It credits the librarian with things that the scout had already brought.** "New was what follows from the talk around it" is followed by five points, and two of them are not new. The coordinator's message of 21:53, written from the scout's list alone, already said that the yes of 26 October answered the view that these components block the later step and not the switch-over. It also said that P-33's text does not carry the "per part" sentence (19920289). New were these: the other option goes against two statements, `System` was placed too late, and P-33's history claims a decision that its text does not hold. The reader weighs from this passage whether a librarian is worth sending after a scout, so the difference should be exact. The gain was real but smaller than told.
+
+**4. "The fault lay with the scout" is half of it.** The account's next sentence shows the other half: the coordinator's brief asked only for messages that name a workflow, the rewriting or its scope, and "this sounds like a solid plan" names none. The coordinator said so itself (9d17b48f). The scout's own part was to write "no ask" as a judgement. The lesson for whoever writes the next brief is in the filter, and the opening words send the reader to the wrong place.
+
+**5. The curator's own diagnosis is missing.** Under `open`, the step between a report and the action appears as the coordinator's idea. It answered the curator, who had said on the 29th that no judgement was applied to the workers' results (4a6c8b40). Somebody who was there would look for that message, since it is the sharpest thing said on the topic that day. The first complaint about long briefs, on the 28th at 07:37 (9a2ff971), is missing too. Without it the quoted "Briefs light, no micromanagement" comes from nowhere.
+
+**6. Small.** `open` says that nothing on this stood in the skill. That was true on 29 October. The rule on short briefs landed on 2 November (41213e2d3e, softened in 5114bfeceb), and today's `delegating.md` says to take past words from the conversation. A reader months later may take the sentence for the present state, so a date in it would help. The curator's memories checked by scouts alone were four, not three: the clause in P-146 is left out (e4fdbca0, d5ea4696), and there the memory was wrong.
+
+**What it has better than my page.**
+
+- It shows that the report on row 816 did hold the first skeptic's finding and the unsent question, and that only its summary dropped them. I checked this in the version before b6901821b4, and it is so. This is the plainest proof of the topic, and I had missed it.
+- It shows that the coordinator's claim, that the first step would have caught both faults, does not agree with the briefs. The worker on row 816 had been told to start from the record.
+- It says what the `CompilerSystem` scout reported about the limits of its own search.
+- It explains its terms, so that a stranger can follow it.
+
+Nothing in it is foreign to these days' matter.
+
+## Verdict
+
+**Would somebody who was there find the days again?** Yes. The three disputes, the "Not in this form", the refusal to sign and the librarian are all there, in order and with their reasons. They would miss the curator's word that no judgement was applied to the workers' results.
+
+**What would somebody with the like work do differently?** They would have a scout read a span of time whole and not by keywords. They would ask what a summary left out of its report, take a memory that differs as a reason to search, and have the talk around the quotes read before a decision rests on them. On writing the brief itself they would be misled: they would think that the rule had been forgotten, and would not know which part of the librarian's brief to keep.
+
+**Grade: 4.** Points 1 to 3 need a few sentences each. The rest can stand.
+
+**What in its build brought this about.** The librarian's work stands under `method` and its brief under `outcome`, two paragraphs apart, and nothing joins them, so the contradiction between a good result and a condemned brief does not show. The `method` part also seems to be told from the librarian's report without the brief and without the coordinator's message half an hour before. And the reason for the relapse was looked for in the held list, a file of the repository, but not in the compaction summary, which stands only in the transcript.

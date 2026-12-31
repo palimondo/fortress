@@ -1,95 +1,142 @@
 episode: >-
-  Summaries by workers of what had happened left out findings that were on
-  file, twice in a morning; since then such a worker searches the record first,
-  and an Opus librarian stands between scout and coordinator
+  Summaries by workers of what was once said or done lost what mattered, twice
+  in a morning, and the curator's memory caught it: a scout quoted by keywords,
+  a summary left out what its report held; a librarian then read the talk whole
 when: 2026-10-28 to 2026-10-29
 matter: >-
-  After a failed run the coordinator had workers write the story of what had
-  happened, and read only their summaries, to keep its own context small. Twice
-  in one morning the curator remembered it otherwise than the summary said, and
-  each time something was right in what they remembered. They worried about
-  what gets lost on the way from the transcript over scout and writer to the
-  coordinator.
-wrong: >-
-  The first account weighed whether the curator had approved a wider scope for
-  the failed run. The evidence in it was right and the judgement missed the
-  point, since the coordinator had asked the question that way.
+  A rewriting of 13 entries of POSITIONS had failed on 26 October, and the
+  curator wanted to know why. To keep the coordinator's context free for
+  decisions, the curator set a chain: Sonnet scouts fetch the exact words from
+  the transcripts, an Opus worker makes a report of them, and the coordinator
+  reads the report. Twice that morning the curator remembered something
+  otherwise than the report said, and asked what gets lost on this way.
+course: >-
+  The first report said that the coordinator had widened the rewriting from two
+  entries to 13 "with no ask". The curator remembered an agreement. It had been
+  lost at the scout. The coordinator's brief had asked only for messages that
+  name a workflow, the rewriting or its scope. The curator's answer to the
+  wider plan began "Yeah, this sounds like a solid plan" and went on about a
+  coming compaction. So the scout left it out as a message on the compaction,
+  and wrote "no ask" beside the plan. The Opus worker did not read the
+  transcripts and could not see the gap.
 
-  The second was to say whether a fault went back to the days when Haiku, the
-  smallest model, had served as the coordinator by accident. A check of the
-  compiler had been weakened, the one that holds an api's declarations against
-  its component's. The account rightly said that this came later. But it left
-  out that two reviewers had raised the matter as a question to the curator,
-  and it named a cause that the record had since withdrawn. Its worker had read
-  one note on it, and not the review of the batch or the reviewers' reports,
-  where all of this stood.
+  A second scout got every message of that morning, whole and in order, and
+  found the agreement. The first one could have done it more cheaply, since it
+  still had the material. But the coordinator had asked again whether the step
+  was approved. The curator called that misplaced: the steps had been right,
+  and the question was what had bent the brief for the run.
 
-  A third fault cost only tokens: a fresh scout went over days that another
-  scout had just read. The first scout could have been resumed with the new
-  question.
-why: >-
-  The coordinator picked the files that a worker is to read, though it had
-  itself booted without INDEX, FACTS and POSITIONS, and could not know what
-  there was.
-done: >-
-  A new form was agreed for the brief of such an account. The worker is to
-  search INDEX, the list of the notes on file, and the reviews on file, such as
-  that of a batch, for what the record already holds on the question, to name
-  what it found and read, and to say where its account differs from that. The
-  coordinator gives the question and only its direct inputs, such as the file
-  to be checked, and no longer picks the reading. How to search the record it
-  does not explain either, since the worker's own skill does.
+  The second report was about the export check of the compiler, which holds an
+  interface against its component. A change had weakened it (row 816 of the gap
+  ledger). The curator asked whether this came from the days when Haiku, the
+  smallest model, had served as coordinator by accident. An Opus worker rightly
+  said no. But the curator remembered that somebody had raised the change as a
+  question for them, and the summary had nothing of it.
 
-  The two accounts were mended by workers who had these sources.
-not_taken: >-
-  A second Opus worker who compares each summary with the analyses on file
-  before the coordinator reads it, for some 0.2M tokens each. The coordinator
-  had recommended it. The curator asked what it would prove, and wanted no
-  phases added before they are needed. The coordinator then judged that a
-  worker who searches the record first would have caught both misses. The
-  second worker was to come only if that turns out not to be enough.
-worked: >-
-  The next day showed that a scout's quotes need a reader of their own. The
-  project's count of the checker's errors covers only a part of the library's
-  components, and the coordinator had asked the curator by when the others must
-  be free of errors too. The curator would not answer before they knew what
-  they had said on it earlier. A Sonnet scout gathered thirteen passages of the
-  talk word for word. The coordinator read these itself, although Opus workers
-  had written such accounts the day before, and concluded that nothing spoke
-  against its default. The curator refused to approve it and asked whether a
-  librarian had read them. That is an Opus worker who reads the talk around
-  each passage and writes what was asked, what was answered and what stayed
-  open. Its account showed three things. The question had never been decided.
-  The curator had once called the coordinator's view reasonable, but only if
-  the premise of the whole decision was correct, which was still to be checked.
-  And one of the components, `System`, could be needed earlier than the
-  coordinator had said.
+  A recheck against the record found two such warnings, by skeptics, the
+  workers who look for faults in a batch. The question had never been sent to
+  the curator. The report itself told of this and of what the first skeptic had
+  found. Only its summary, which the coordinator went by, left both out. The
+  report also gave a cause that the record had withdrawn. Its worker had read
+  the note that gives this cause in one section and withdraws it in a later
+  one, and had kept the first.
 
-  So the three steps belong together: Sonnet finds the exact words, Opus reads
-  them in their surroundings and judges, the coordinator reads that.
+  The coordinator proposed two steps. A worker first looks for what the record
+  already says on its question, names what it read, and says where it differs.
+  A second Opus worker then checks the report against that, for some 0.2M
+  tokens. The curator found the first sound, and asked what the second would
+  prove. The coordinator then proposed the first step alone, since it would
+  have caught both faults, and the second only if that misses. The briefs show
+  otherwise: the worker on row 816 had been told to start from the evidence on
+  file, and the first fault lay in what a scout took from the transcript.
+
+  The curator did not accept it in this form and spoke of the briefs, which
+  were too long: no reading list, no quoting of the skill that a worker loads
+  anyway. On the second worker nothing more was said.
+
+  On the evening of 29 October the coordinator asked whether 38 components of
+  the library must be free of the checker's errors before the switch-over. The
+  curator first wanted to know what they had said on it earlier. A scout
+  brought 13 passages. The coordinator read them itself and found that its
+  default contradicted none. The curator remembered a fuller discussion, and
+  asked whether a librarian had read them, an Opus worker who reads the
+  material whole. None had, so the coordinator sent one.
+method: >-
+  The librarian's brief asked for four things, which made its account useful:
+
+  1. For each talk around a passage: what the coordinator had put to the
+  curator, the answer in exact words, and what stayed open.
+
+  2. Which of these words bear on the question, and whether one is a decision,
+  with each inference marked as the librarian's own.
+
+  3. Whether one of the options contradicts these words.
+
+  4. What the record says, against what the curator believed it says.
+
+  The curator called the same brief micromanaged, since it also listed nine
+  files, an order of reading and six windows of time. The rule against reading
+  lists had not been forgotten: it stood in the summary with which the
+  coordinator's context had begun at midday.
+outcome: >-
+  From the scout's list alone the coordinator had already told the curator that
+  nothing was decided, and that a yes of 26 October had a condition. The
+  librarian added that the other option went against two of the curator's
+  statements, that the component `System` may be needed at the switch-over
+  itself, where the coordinator had placed it later, and that the history of
+  P-33 claimed a decision which its text does not hold. The curator then chose
+  the default, with `System` at the switch-over.
+
+  Scouts alone checked other memories of the curator's that day. That was
+  enough for whether something had been said. One choice had indeed been made.
+  One discussion had been about another entry. And the fate of the file
+  `CompilerSystem` had never been decided: a worker's question about it had
+  been dropped before it reached the curator. That scout also named the words
+  that it had searched for, since a talk in other words would not show. So a
+  memory that differs is a reason to search, and not yet a finding.
 open: >-
-  The new form stood only on the held list, where points wait to be written
-  into a skill. Whether a worker that searches the record first still misses
-  something was not tested.
+  At the end of 29 October nothing on this stood in the skill. The first step
+  had not been tried and judged, nor the need for the second worker.
+
+  A sound report can still mislead when it is taken as the plan. The curator
+  found that the coordinator had applied no judgement to what workers brought.
+  Its proposal, to say before acting on a report what it found, what it
+  recommends and what the goal needs, got no answer.
 from:
-  matter: 71c2c4e7-d431.3,4 93a00a58-4a66.2,3,4
-  wrong: 5c1d7c53-8fa2.1 2b786d67-cbda.2 9d17b48f-3265.1,3
-  why: cc6a0fca-a678.2
-  done: e6aac5d5-1984.1,2,3 cc6a0fca-a678.2,3,7 d93bdd24-1431.4
-  not_taken: 5c1d7c53-8fa2.2,3 cc6a0fca-a678.8,9,10 e6aac5d5-1984.4,6,7
-  worked: >-
-    953410de-d033.1,2,3 b6c2c632-3587.1,2,3 07866163-bf03.1,2,3
-    822f1227-f09b.10
-  open: 08f1565f-ff4b.13
+  matter: fd5cf032-6fd4.12,13,24 71c2c4e7-d431.2,3,4 93a00a58-4a66.4,7
+  course: >-
+    c1458ac0-d0f4.1,3 79200d08-b659.4 d8042367-4389.2,4 03776ef6-0f2f.1,2
+    9d17b48f-3265.1,2,3 215ca1a8-bc78.2,4 2b786d67-cbda.2,3,4 b165c2b1-fcbd.2,3
+    93a00a58-4a66.2,3 3327497e-22f4 5c1d7c53-8fa2.1,2,3 9a2ff971-c2a5.16
+    cc6a0fca-a678.1,2,7,9,10 e6aac5d5-1984.2,3,6,7 7027b983-8ffd.1,2,3,4,6
+    d93bdd24-1431.4,5,6 d99adfb7-1abc.4 d008c40a-b6a3.2,3 19920289-a139.2,3
+    953410de-d033.1,2,3 b6c2c632-3587.1,2,3
+  method: 07866163-bf03.2,3,4,5 fef6b5f2-8f09.1
+  outcome: >-
+    19920289-a139.2,3,4 07866163-bf03.2,3,4,5 92014af1-6f9b.1,2 0c85bb2a-47aa.1
+    c0d95676-109d.1,2 839443dc-1d21.1 fecac15e-afc4.1 69782cb6-6a83.1,2
+    05de98c5-b995.2 fef6b5f2-8f09.2 a95523f1-97d8.1,3
+  open: >-
+    e6aac5d5-1984.7 d93bdd24-1431.6 2d648722-5a15.1 4a6c8b40-932b.2
+    a589ee7a-2d55.3,7
+commits: >-
+  4f3a2e2d72 the first report, d9ca11c4ad the same written anew, 7eb28fe689 the
+  check on row 816, b6901821b4 the second report corrected, 16190b24f4 the
+  librarian's account
 workers: >-
-  a26669edf00639138 the scout for the curator's words, ab7438f61c8ac5b98 the
-  librarian
+  ab0ed5bb705b83592 the first scout, aa1d5b65ba3089c20 the first report,
+  aad9bae1888ab2c8e the scout with the whole window, a865373c3db79d378 the
+  report on row 816, aec41d8ebc2c5f976 the check of it, a26669edf00639138 the
+  13 passages, ab7438f61c8ac5b98 the librarian, a854920a6a07749f2
+  ab52cf6c27953ef56 aca8dd0de7c63a81e the other three memories
 docs: >-
+  coordinator/postmortem-2026-10-28/evidence/timeline-10-26-to-10-28.md,
+  coordinator/postmortem-2026-10-28/evidence/scope-recheck.md,
   coordinator/postmortem-2026-10-28/evidence/haiku-and-row-816.md,
   coordinator/postmortem-2026-10-28/evidence/row-816-recheck.md,
-  coordinator/postmortem-2026-10-28/evidence/scope-recheck.md,
   coordinator/postmortem-2026-10-28/evidence/other-components-words.md,
   coordinator/postmortem-2026-10-28/evidence/other-components-discussion.md,
+  coordinator/postmortem-2026-10-28/evidence/briefing-practice.md,
   coordinator/postmortem-2026-10-28/REPORT.md
-phases: 61
-kind: workers and briefs, the record, on file and not used
+phases: 60, 61
+kind: workers and briefs, on file and not used, brief that misleads

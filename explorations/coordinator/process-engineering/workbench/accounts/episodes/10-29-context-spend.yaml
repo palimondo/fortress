@@ -1,61 +1,117 @@
 episode: >-
-  Context of a session measured over 27 hours, from 107K to 693K tokens: nearly
-  half of the growth was the coordinator's own output, and not the comments on
-  a page that were blamed; what cost with the comments was four calls and a
-  commit for each
+  Context of a session that filled from 107K to 693K tokens in 27 hours,
+  measured by a scout: 45 percent was the coordinator's own output; page
+  comments, taken one by one, cost 5K a turn
 when: 2026-10-29
 matter: >-
-  The coordinator had started light, without FACTS, POSITIONS and INDEX, and
-  had left all reading to workers. The next morning the curator wrote sixteen
-  comments on a page, one after the other, and the context seemed to fill at
-  once. They asked for a scout to find where it had gone, before the session
-  was compacted.
+  On the morning of 28 October the coordinator had been compacted and had
+  booted light, without FACTS, POSITIONS and INDEX. For a day it left most of
+  the reading and writing to workers. On the 29th, from 05:22 UTC, the curator
+  read a page with corrections of POSITIONS and commented on it, entry by
+  entry. At 08:19 the curator saw the context at 661K. It seemed to have been
+  well kept until the comments began, and then to be suddenly full.
+
+  The curator asked for a scout to find out why, and named three possible
+  causes: the comment actions themselves, many tool calls in answer to them, or
+  the same documents read several times. A compaction was to come soon in any
+  case. The next step was probably a change of the coordinator skill, and the
+  curator did not want the coordinator to make it with 688K in its context.
+course: >-
+  The coordinator launched a Sonnet scout, and gave its own guess before the
+  numbers came: the comment tool, which brings a fixed frame and the whole
+  thread with each read, about five calls for each comment, and the last
+  messages of the workers.
+
+  The scout was back after 18 minutes. The context had grown by 586K, and 426K
+  of that had come before the first comment, when it already stood at 533K. The
+  coordinator's own output made 45 percent of the growth: 128K in the inputs of
+  its calls, mostly commands with commit messages and edits of notes, and
+  briefs for workers, then 86K thinking and 49K text to the curator. Results of
+  tools made 25 percent, the workers' last messages 13, the notices of the
+  system 8. Hardly any file had been read twice.
+
+  The reading of comment threads made only 6 percent. From this the coordinator
+  told the curator that the real cost was its own pattern. The talk of that
+  morning shows the pattern. For each of 18 comments the coordinator fetched
+  the notification, read the thread, answered on it, wrote the point on the
+  held list with a commit and a push, and then said the same again in the chat.
+  The scout counted 25 turns with the comment tool, with about four calls and
+  5K tokens each.
+
+  The tool was cleared too fully by this, since the 6 percent is its share of
+  27 hours. The 25 comment turns added 126K. Some 61K of it came in through the
+  comments, as threads, notifications and the notices that announce them, and
+  most of that was fixed text. The coordinator's own output in these turns was
+  41K. The scout's report has these figures, but the coordinator did not add
+  them up for the curator.
+
+  The coordinator also said that the comments had not changed the rate of
+  growth. By its own figures they had, a little: about 40K an hour, against
+  some 32K in the morning of the 28th, when it delegated.
+
+  At 12:35 the curator asked that the lesson go into the next update of the
+  coordinator skill, as guidance for comments on a page. The corrections landed
+  at 13:02, and the curator compacted the session at 730K.
+
+  Twice in the next context the coordinator told the curator a size that was
+  half of what the transcript records: about 75K after the light boot, where it
+  was 156K, and about 170K at 22:40, where it was 340K. The second stood in its
+  advice to compact before a climb batch landed in the night. Its other reasons
+  did not depend on the number. All that the night needed was on file. And the
+  curator was still awake to order a light boot, while a compaction during the
+  night would have brought the full one. The curator compacted.
 method: >-
-  A Sonnet scout read the session's transcript with a script. The transcript
-  records for each call how much context it saw, so the growth from one call to
-  the next is exact. Whose growth it was is an estimate: the script shared out
-  each step's growth among all that had come in since the call before, by its
-  number of characters. To know what a character weighs, it fitted all 333
-  steps: a character that comes in adds about 0.35 tokens to the context, and a
-  token that the coordinator puts out, its thinking included, adds about one.
-  The script prints the growth by hour and by source, the largest items, and
-  the files read twice. It lay in the scratch folder and was not committed,
-  only its report.
-worked: >-
-  Of 586K tokens of growth 264K, 45 percent, were the coordinator's own output:
-  128K in the inputs of its calls, that is briefs, commit messages and the
-  rewriting of notes, 86K thinking and 49K text to the curator. Results of
-  tools were 25 percent, the workers' last messages 13, notices of the system
-  8, and all else 9, the curator's messages among it.
+  The transcript records for each call how much context it saw. So the growth
+  from one call to the next is exact, and only its division among the sources
+  is an estimate. The scout's script shared out each step's growth among all
+  that had come in since the call before, by the number of characters. A fit
+  over 333 calls gave the weights: about 0.35 tokens for a character that comes
+  in, and about one for each token that the coordinator puts out, its thinking
+  included.
 
-  Reading the comments made up 6 of these 25 percent. A read costs 1.7K tokens,
-  and 70 percent of that is a fixed frame around the thread. The morning with
-  the comments grew by 40K tokens an hour, no faster than some hours of the day
-  before. What cost was the pattern: the sixteen comments, with what was said
-  on them afterwards, took 25 turns, and each of these took some four calls and
-  5K tokens, with an edit of the held list, where points wait for the skill,
-  and a commit each time, and the thinking around it.
+  The brief asked for the size by the hour, the growth by source, the ten
+  largest items, the files read more than once, and how much of a comment read
+  is fixed frame. What helped most was a table that it had not named: the same
+  division for three stretches of the session, and for the comment turns alone.
+  A share of the whole session hides what a short stretch cost. The script was
+  not committed.
+outcome: >-
+  The held list got this guidance for the skill writer: read a thread once,
+  collect the edits of the held list and their commit over several comments,
+  answer briefly on the thread, keep the thinking short, and bring the points
+  to the chat as one list when the reading is done. It was not tried on this
+  day.
 
-  Before the numbers came, the coordinator had guessed that the comment tool
-  and the workers' messages were the cause.
-done: >-
-  Guidance for comments on a page went to the held list for the skill: read a
-  thread once, collect the edits and commit them together when the reading is
-  done, answer briefly on the thread, and bring the points to the chat as one
-  list.
+  The figures bear out the collecting and the single list. They do not bear out
+  the first point. Three threads were read again, for 9K tokens, and each time
+  the curator had written a new comment there, which had to be read.
+
+  The numbers also show that delegating alone does not keep the context small.
+  In the seven hours in which the coordinator delegated almost everything, the
+  context still grew by 226K, and 106K of that was the coordinator's own
+  output.
 open: >-
-  Both skills stood in the context twice after the boot, as a copy that Claude
-  Code attaches after a compaction, cut at 20,000 characters, and as the whole
-  that the boot loads. The whole ones were hardly longer than the copies and
-  took 14K tokens, so about that much was there twice. No way to switch the
-  copies off was known. How to write shorter briefs and notes, the largest part
-  of the growth, was not taken up.
+  The guidance is for comments only. For the largest item, the commands with
+  their commit messages and the rewriting of notes, the measurement led to no
+  proposal. Which part of a comment's cost the coordinator can avoid, and which
+  the tool dictates, was not asked.
+
+  Both skills stood in the context twice after the boot, as the copies that
+  Claude Code attaches after a compaction and as the whole texts that the boot
+  loads. That took 14K tokens, and it was left at that.
 from:
-  matter: a58f67bc-60b3.1,2,4
-  method: b0df4a8c-9732.1
-  worked: b0df4a8c-9732.2,3,4 2562ad58-35a2.2
-  done: b0df4a8c-9732.5 3e5dc7a9-38b1.1 9305ced4-7ffd.1
+  matter: 5506e501-0a69.1 9c107092-285e.2 a58f67bc-60b3.1,2,3,4,5
+  course: >-
+    2562ad58-35a2.2,5 b0df4a8c-9732.1,2,3,4,5 23c93515-bc08.1 3e5dc7a9-38b1.1
+    6f1853fb-7c1a.1 3e0f2049-4f8d.1 087fd956-d7a7.1,2,3,4 48771d95-3ea4.1
+  method: 2562ad58-35a2.5
+  outcome: 3e5dc7a9-38b1.1 9305ced4-7ffd.1
+  open: b0df4a8c-9732.5
+commits: >-
+  5d07903a3f the scout's report, 8c23b0c942 the guidance on the held list,
+  844ea238be one of the 18 commits for a single comment
 workers: a79dbce80d383a7a3 the scout
 docs: coordinator/postmortem-2026-10-28/evidence/context-spend.md
 phases: 61
-kind: boot and context, measuring, claim without a look
+kind: >-
+  boot and context, measuring, waste of tokens or time, claim without a look

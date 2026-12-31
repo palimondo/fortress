@@ -1,113 +1,140 @@
 episode: >-
-  Old skill copy after a compaction, the root cause: Claude Code puts back a
-  skill as the Skill tool last loaded it, so a boot by the Read tool had an old
-  copy beside it; both skills are loaded with the Skill tool since
+  Boot after a compaction kept opening the deleted `references/boot.md`, named
+  by an old skill copy that Claude Code puts back; the boot now loads both
+  skills anew, since even the Skill tool may not renew the copy
 when: 2026-10-22 to 2026-10-23
 matter: >-
-  After a compaction, which replaces the session's talk by a summary, the
-  coordinator boots: a hook, a command that Claude Code runs by itself at that
-  moment, tells it to load its skills and read the record. The curator had seen
-  several boots fail to open a file `boot.md`, and asked for the root cause.
-  The same evening they wanted a light boot as a mode of its own. And they
-  wanted the worker skill `fortress-repo` read before the coordinator's skill,
-  since a model takes the terms of the second in the sense of the first.
-wrong: >-
-  Six boots between 13 and 19 October had tried to read `references/boot.md`, a
-  part of the coordinator's skill which had been deleted on 13 October. A
-  warning in the compaction hook had made this rarer since 14 October, and not
-  ended it.
+  After a compaction, which replaces the coordinator's long talk by a summary,
+  the coordinator boots: a hook, a command that Claude Code runs by itself,
+  orders it to load its skills and read the record. The full boot reads FACTS,
+  POSITIONS and INDEX whole. Since 20 October the curator had several times
+  asked for a light boot without these three, against the text of the hook.
 
-  The boot also read things twice. Its first step was to read `CLAUDE.md` and
-  the coordinator's skill, some 23K characters, though Claude Code gives
-  `CLAUDE.md` to every session at its start, and whoever reads the steps of the
-  boot has the coordinator's skill open already. The step had outlived two
-  rewritings of the skill. A second list of the boot's steps stood in the
-  coordinator's README and was out of date. And the check of the serving model
-  called `get_session`, which returns the whole session's record, 6K tokens,
-  for two fields.
-why: >-
-  Claude Code keeps a list of the skills that the Skill tool has loaded. After
-  each compaction it attaches a copy of each, cut at 20,000 characters, as the
-  skill was when the Skill tool last loaded it. Opening a skill with the Read
-  tool does not renew its copy. On 13 October the coordinator's skill was
-  rewritten and its boot part deleted, and from then on the hook had the
-  session open the skill with Read. So each compaction brought back the version
-  from before, which still named the deleted part.
+  Late on 22 October, before a compaction, the curator wanted the light boot as
+  a choice in the coordinator's skill. From there the talk went through the
+  whole boot.
+course: >-
+  The light boot was quickly settled. On request the coordinator leaves the
+  three files unread, and searches the record before it states a fact or a
+  decision. The full boot stays the default.
 
-  The rest nobody had looked at. The coordinator said that it should have seen
-  the useless step when it rewrote it.
-done: >-
-  The compaction hook tells the session to load `fortress-repo` and then
-  `coordinator`, both with the Skill tool, so the copies are renewed at each
-  boot.
+  The curator also wanted the worker skill `fortress-repo` loaded before the
+  coordinator's, which builds on its terms. No field in the head of a skill can
+  name another to load first. So the coordinator wrote the order into its own
+  skill. In a test that skill was still opened first, since its text can be
+  read only once it is loaded. The curator pointed out that the line comes too
+  late there, and that a model understands a glossary differently in the
+  reverse order. The order now stands where it is read before the load: in the
+  skill's description, which every session sees, in the hook and in
+  `CLAUDE.md`.
 
-  The order of the two skills was first written into the coordinator's skill: a
-  top line and the first step of the boot. In a test with a fresh headless
-  session, told "Boot up light.", the coordinator's skill was loaded first all
-  the same. The curator pointed out that the line comes too late there, since
-  the skill is then already read. No field in the head of a skill can name
-  another one to load first. So the order stands where it is read before: in
-  the skill's description, which every session sees in its list of skills, in
-  the hook, and in `CLAUDE.md`.
+  Then the curator asked why several boots had tried to read `boot.md` instead
+  of `BOOT.md`, the boot note. It was no wrong spelling. After a compaction
+  Claude Code puts back copies of the skills that the Skill tool has loaded.
+  The copy of the coordinator's skill was from 13 October, just before the
+  skill was written anew and its part `references/boot.md` deleted. Six boots
+  followed the copy to that part. At the first three the hook said to load the
+  skill, and the coordinator took the copy for the loaded skill. On 14 October
+  the hook was changed, to open the skill's file with the Read tool and not to
+  boot from the copy. But the copy still came back, and three more boots
+  followed it. Now the hook has both skills loaded with the Skill tool. This
+  was meant to renew the copies as well, which it does not do reliably, as the
+  part `copies` tells. The boot is right because it loads the present text.
 
-  A light boot is a mode in the skill, when the curator asks for it. It leaves
-  out FACTS, POSITIONS and INDEX, and the coordinator searches the record
-  before it states a fact or a decision. The full boot stays the default.
+  Next the curator objected to the boot's step of reading `CLAUDE.md` and the
+  skill itself, since both are in the context by then. The step went. So did a
+  second list of the steps in the coordinator's README, which was out of date.
+  And a script, `model-now.sh`, now reads from the transcript which model
+  serves the session. The boot had called `get_session` for that, which costs
+  6K tokens.
 
-  The step that read `CLAUDE.md` again went, and so did the second list. A
-  script reads the serving model from the transcript, for a few tokens, and
-  `get_session` is only used if it finds nothing.
-not_taken: >-
-  To use `/clear` in place of `/compact`, which the curator had thought of. It
-  would drop the attached copies and the summary, some 50K tokens. But it
-  needed a new hook, and three tools that know the session by its ID would have
-  had to change. The curator then did not want it. No way was found to take a
-  skill off the list.
-worked: >-
-  With the order in the description, and then in the hook, two further test
-  boots loaded the worker skill first and read what they should. The boots
-  after the next two compactions looked for no missing file.
+  After the compaction the context began with 110K tokens, against 93K the time
+  before. The summary had grown, and the copies from 46K to 82K characters. The
+  curator asked whether `/clear`, which starts with an empty context, would be
+  better, since the boot note carries the state. The coordinator recommended it
+  and put the saving at some 50K tokens. But it needs a hook of its own, which
+  the permission check refused, and changes to three tools that know the
+  session by its ID. The curator declined: the wish had been to win back room,
+  and not to change to `/clear`. A Sonnet scout was to find out whether the
+  copies were new behaviour.
+copies: >-
+  The scout went through 139 compactions. The copies have come since 19 August.
+  Each is cut at 20,000 characters, and a skill once put back comes again at
+  every later compaction of the session. So a large skill loaded once goes on
+  costing: two guides, for pages and for workflows, made up 37K of the 82K
+  characters. In the code of the installed version, `/clear` empties the list.
+  No way was found to empty it before a compaction.
 
-  After the next compaction the context began larger, at 110K tokens instead of
-  93K, and the curator asked whether the attaching was new. A scout went
-  through 139 compactions: it is old, since 19 August. The stale copy of the
-  coordinator's skill had been short, 4.8K characters. The current ones of both
-  skills are cut at 20,000 each. The rest of the difference was a longer
-  summary. So the larger start is mostly the price of copies that are true. The
-  boot loads both skills whole as well, since the copies are cut, so the
-  copies, some 8K tokens by the coordinator's estimate, stand in the context
-  beside the whole text.
+  That the copies had grown that night came from the repair: a stale one of
+  4.8K characters had given way to a current one, cut at 20,000, and
+  `fortress-repo` had joined with as much.
 
-  The test sessions had a flaw of their own. A headless `claude -p` started
-  without `--session-id` writes into the coordinator's transcript, where its
-  prompt looks like a message of the curator's. The skill has a rule against
-  that since.
+  By the documentation, the latest load of each skill is put back. In fact 31
+  of 41 loads were missing from the next compaction, and the scout could not
+  show why. The same happened after the repair. By the `invoked_skills` records
+  in the transcript, the copies put back on 23 October at 01:21, 08:29 and
+  18:42 were still those loaded on 22 October at 23:11, although the boots in
+  between had loaded both skills again. They still had the step on `CLAUDE.md`.
+  So a copy that Claude Code puts back can be old at any time.
+test: >-
+  A boot can be tested without a compaction. A headless session, `claude -p`,
+  was told that this is a test, that the curator says "Boot up light.", and to
+  stop after the boot. The tools that write, run commands or launch agents were
+  taken from it, and its calls were logged, which shows what was loaded in
+  which order. For a change of the hook, the hook's text went into the prompt.
+  A test cost some 50K to 60K tokens.
+
+  These tests wrote into the coordinator's own transcript, where their prompts
+  look like the curator's messages. Since then the skill says to start each
+  headless session with `--session-id` and a new ID.
+outcome: >-
+  The four boots after the repair loaded `fortress-repo`, then `coordinator`,
+  and none tried the deleted part. All four were full.
+
+  A full boot added 242K tokens, 89K of them for INDEX and 84K for FACTS, and
+  ended at 352K. After a light boot that afternoon the context stood at 155K.
+  Whoever prepares a batch boots in full, as curator and coordinator agreed on
+  23 October: the briefs cite FACTS and POSITIONS, and a search entry by entry
+  misses the conflicts that a whole reading shows.
+
+  The coordinator promised to change nothing in its skill without asking until
+  the curator had decided who may.
 open: >-
-  The full boot took 242K tokens, 89K of them for INDEX. By a count of 20
-  October one in ten of the notes that were used had come from this reading
-  alone. The curator had not yet decided whether the boot goes on reading it
-  whole.
+  Whether the boot goes on reading INDEX whole. To read its last 60 lines and
+  search the rest would save some 80K tokens a boot. The coordinator had
+  proposed it, and the curator had not answered.
+
+  Why most loads of a skill do not reach the next copy.
 from:
-  matter: 1915a740-1e1c.1,2 76055bf8-6942.1 baec8dc4-89a1.1 12be11b5-9eb3.7
-  wrong: fdcde563-76a8.3 de2705ba-20ab.1,3 4e43128f-fd87.3,6 0d7ffd79-cba7.1
-  why: fdcde563-76a8.3 4e43128f-fd87.1 c5f8871e-2777.6
-  done: >-
-    fdcde563-76a8.4,5 12be11b5-9eb3.2,3,6 4c7313ef-fb8c.1 37890d14-3613.1,2,4
-    d62ebf7b-eb4d.3,5 88de5dd6-ac8c.4 4e43128f-fd87.4,5,7,8 f859223f-0f72.1
-  not_taken: >-
-    b5ed7c1d-a555.2 6e7e0496-9997.3,6,7 86e55264-cb35.2 8c62486e-cc9f.1,2
-    91be042c-2857.4
-  worked: >-
-    91be042c-2857.3,4 c5f8871e-2777.5,7 fdcde563-76a8.6,7 37890d14-3613.4
-    86e55264-cb35.3
-  open: 8b1203e0-c714.1,3
+  matter: >-
+    1920fbf4-8b46.7 0dcc195a-3050.1,2 6639daaf-9963.1 4a8c00ab-6a54.1
+    c46c827b-7546.1 314734ff-b4e2.2 76055bf8-6942.1
+  course: >-
+    88de5dd6-ac8c.4 5467269a-8d93.1,2 baec8dc4-89a1.1 4c7313ef-fb8c.1,3,4
+    d62ebf7b-eb4d.1,3,5,6 12be11b5-9eb3.2,3,4,5,6,7 37890d14-3613.1,2,4
+    1915a740-1e1c.1,2 fdcde563-76a8.1,3,4,5 5108864c-f0d4.2,8 1e555569-6dfe.2
+    338c2f5e-efa6.1 de2705ba-20ab.1,3 4e43128f-fd87.2,3,4,5,6,7,8
+    01470a1c-c04e.1 08049831-4fcb.1,2 65146d6e-5183.2 0d7ffd79-cba7.1,2
+    69d961ab-8510.1 f859223f-0f72.1 91be042c-2857.1,3 b5ed7c1d-a555.2
+    6e7e0496-9997.1,2,3,6,7 86e55264-cb35.2,3 8c62486e-cc9f.1,2
+  copies: c5f8871e-2777.5,6,7 91be042c-2857.1,2,4 8c62486e-cc9f.1
+  test: d62ebf7b-eb4d.5,7 37890d14-3613.4 fdcde563-76a8.6,7
+  outcome: >-
+    8b1203e0-c714.1 9782d721-8d5c.1 afa7760d-e676.3 883c1fc6-aba2.3
+    67bacb8d-4bbd.5
+  open: 8b1203e0-c714.3 883c1fc6-aba2.5,6
 commits: >-
-  4f2257485 the hook, 617b0d94c the light boot and the first try at the order,
-  0cbb4f5c9 the order in the description, 3c8ee2acc a38d1cd9c the useless step,
-  91461011e the second list, db2b751b1 the script for the model
+  617b0d94c3 the light boot and the order inside the skill, 0cbb4f5c99 the
+  order in the description, d2d12a1ec0 the hook of 14 October, 4f22574857 the
+  hook with the Skill tool, 3c8ee2acc5 and a38d1cd9c2 the step on CLAUDE.md
+  taken out, 91461011ea CLAUDE.md and the README, db2b751b12 and 404599414d the
+  script for the model, c24fcf50ac the rule on session IDs, 3a7adac8f the
+  scout's report
+workers: >-
+  a89d0db691193b13b the search of the documentation, af55e9529c1164aae the
+  scout on the copies
 docs: >-
   coordinator/process-engineering/skill-reattach-archaeology.md,
-  coordinator/postmortem-2026-10-20-record/REPORT.md,
   coordinator/process-engineering/index-use-archaeology.md
 phases: 59
 kind: boot and context, container and platform, stale or false text

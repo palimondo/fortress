@@ -894,7 +894,7 @@
       Some 180 of 439 open rows no longer said what the tree lacks, since the
       limits refused notes to full rows and no command could rewrite one. The
       builder of the tool had asked for that command on 8 October. The episode
-      10-22-ledger-stale-rows has this.
+      evidence/before-the-rewrite/10-22-ledger-stale-rows has this.
   2026-11-06:
     what: >-
       Row 102, which a rewriter had found without its defect on 8 October, was
@@ -925,7 +925,8 @@
   2026-10-21:
     what: >-
       The part had grown from 8K to 74K characters in twelve days and no batch
-      worker read it whole. The episode 10-21-revival-part-rebuilt has this.
+      worker read it whole. The episode
+      evidence/before-the-rewrite/10-21-revival-part-rebuilt has this.
 10-08-workers-rediscover:
   2026-12-25:
     what: >-
@@ -961,8 +962,8 @@
       needed the talk that they came from to be understood. A rewrite for
       clarity took FACTS from 139K to 222K characters, with no bound for a
       group, and the curator accepted the growth as the price of clarity. The
-      test of decisions was not run on it. The episode 10-22-clarity-rewrite
-      has this.
+      test of decisions was not run on it. The episode
+      evidence/before-the-rewrite/10-22-clarity-rewrite has this.
     docs:
       "coordinator/process-engineering/record-consolidations-2026-12-23/\
       REPORT.md"
@@ -1028,7 +1029,8 @@
       The cause was found. After a compaction Claude Code puts back each skill
       as the Skill tool last loaded it, and reading the file with the Read tool
       does not renew that copy. The hook now has both skills loaded with the
-      Skill tool. The episode 10-22-stale-skill-copy has this.
+      Skill tool. The episode
+      evidence/before-the-rewrite/10-22-stale-skill-copy has this.
     from: 1915a740-1e1c.1,2 fdcde563-76a8.1,3,4
     commits: 4f22574857
 10-14-plan-consolidation:
@@ -1144,20 +1146,19 @@
       had added a quarter.
     commits: 403a0e60c
     docs: coordinator/process-engineering/orientation-growth-2026-11-30.md
-10-22-clarity-rewrite:
-  2026-11-24:
-    what: >-
-      FACTS stood at 427K characters, after 223K at the end of this rewriting.
-    docs:
-      "coordinator/process-engineering/record-consolidations-2026-12-23/\
-      REPORT.md"
-10-22-drafts-shown-unsorted:
+10-22-positions-and-facts-reworded:
   2026-11-02:
     what: >-
       The coordinator's skill got the rule that the coordinator sorts a
       review's findings itself before one of them reaches the curator or a
       brief.
     commits: 5114bfeceb
+  2026-11-24:
+    what: >-
+      FACTS stood at 427K characters, after 223K at the end of this rewriting.
+    docs:
+      "coordinator/process-engineering/record-consolidations-2026-12-23/\
+      REPORT.md"
 10-22-rule-for-own-habit:
   2026-11-05:
     what: >-
@@ -1193,7 +1194,7 @@
       boot yet. That is also the only time that the check is known to have
       fired, so nothing shows that it was the check that helped.
     from: 2e673d1a-7b27.1
-10-28-findings-by-home:
+10-26-corrections-of-positions:
   2026-11-02:
     what: >-
       The coordinator's skill got the rule that a finding which corrects the

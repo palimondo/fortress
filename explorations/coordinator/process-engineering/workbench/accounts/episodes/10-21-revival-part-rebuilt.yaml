@@ -1,114 +1,137 @@
 episode: >-
   Revival part of the worker skill (`revival-changes.md`, the orientation)
-  grown from 8K to 74K characters in twelve days, since an instruction asked
-  for an entry for each change; written anew by concepts, to 16K
+  grown from 8K to 74K characters in twelve days by an entry for each change;
+  written anew as a short text to be read whole
 when: 2026-10-21 to 2026-10-22
 matter: >-
-  The worker skill `fortress-repo` has a part, `references/revival-changes.md`,
-  that corrects what a model expects of Fortress from its training or from the
-  old specification. The curator saw how large it had become through the update
-  after each batch's landing, and asked how much the workers use it at all.
-wrong: >-
-  A scout counted all 386 agents since the part was written on 8 October. 105
-  had read some of it, mostly slices or the lines around a word, and in batches
-  14 to 20 no agent of a batch had read it whole. It held 54 entries, each with
-  what the team wrote, what the revival changed, and why. Much of it told how
-  repairs had gone. As a file in which one looks up a word it still served. But
-  it was there to correct wrong assumptions, and a worker looks up only what
-  they already doubt.
-why: >-
-  An instruction made it grow. After each landing the skill writer, a headless
-  Opus session that writes the skills, was to record "what the revival changed
-  in the language, each change with its contradiction and its reason". The
-  writer's brief had a rule that a rewritten text may not become longer, with
-  an exception for new content that a task asks for, and these updates were
-  just that. The updates after the landings of batches 14 to 20 added 38K
-  characters, and the fixes after cold reads another 8K. In batches 11 to 13
-  the agent that merges a batch had written its changes into the part itself,
-  15K. The finding is Astra's, an assistant of another vendor whom the curator
-  had asked for a review: a conflict in the instructions, and not a writer who
-  forgot to be brief.
+  The worker skill `fortress-repo` has a part on what the revival changed in
+  the language, `references/revival-changes.md`. On 8 October the curator had
+  asked for it as a list of the changes, loaded on demand and renewed after
+  each climb batch. On 21 October a false decision in the record made the
+  curator distrust what the work rests on. They saw this part growing, and
+  asked how much each landing adds and how many workers load it at all.
+course: >-
+  A scout counted in the transcripts. Of 386 agents since 8 October, 105 had
+  read some of the part, mostly slices, and in batches 14 to 20 no agent of a
+  batch had read it whole. It held 54 entries, each with what the team wrote,
+  what was changed, and why. The coordinator concluded that workers use it to
+  look things up, that its size therefore costs little, and that a decision
+  could wait. But the count could not show what the part was needed for. The
+  skill said to load it only when a source or one's training disagrees with the
+  skill, and a check of the batch script failed every brief that named it.
 
-  The skill also said to load the part when a source or one's training
-  disagrees with the skill. So nobody was told to read it whole.
+  The curator had meanwhile worked out a plan with Astra, an assistant of
+  another vendor, and judged that the part had grown wrongly. An entry belongs
+  there only if it corrects the picture of Fortress that a model brings from
+  its training.
+
+  Astra's review found the cause in the instructions. After each landing the
+  skill writer, a session with a standing brief, had to record "each change
+  with its contradiction and its reason". The brief forbade a rewritten text to
+  be longer than the old one, but excepted new content that a task asks for,
+  and these updates were that. The review proposed to ask after a landing not
+  what changed, but what a worker must now understand differently. The curator
+  then made clear what the part is to become: the coordinator reads the whole
+  record, and a worker reads a short orientation whole, before work.
+
+  The curator wanted POSITIONS, the record of their decisions, made readable
+  first, and saw a circle in that: its cold readers lacked the new orientation,
+  and the old part was too large to give them. The coordinator answered that a
+  decision is the source of a rule in the skill, and not the reverse. So
+  POSITIONS was corrected first, then FACTS, and the orientation was written
+  last, from the corrected record. The concepts that cold readers had lacked on
+  the way were listed for its planner.
+
+  The curator also asked for a workflow that can run again after each landing,
+  with a judge in it who ends the rounds in place of the coordinator. It was
+  built with two modes, one for the whole text and one for a landing.
 method: >-
-  1. First it is settled which reader gets which text. The coordinator loads
-  the whole record. A worker reads a short orientation whole, before work, and
-  looks up the rest. The budget is 8K to 12K characters.
+  1. A planner writes an outline by the concepts that a worker uses, such as
+  dispatch, traits and numbers. Shortening the old entries one by one would
+  keep the order of the repairs. For each rule the outline names the wrong
+  assumption that it corrects and the mistake that it prevents, as notes for
+  the writer only. The budget is 8K to 12K characters, "a target, not a reason
+  to drop a needed condition".
 
-  2. The outline follows the concepts that a worker uses: dispatch, traits,
-  static parameters, numbers, reductions, limits of the implementation. It does
-  not follow the repairs. The 54 entries were not to be shortened one by one,
-  since that keeps the wrong order.
+  2. A table gives each old entry a place before anything is written, and the
+  planner checks that the place holds the content. Of the 54, 36 went into
+  rules, 4 stood in another part of the skill already, 13 went to the history
+  and one to FACTS.
 
-  3. A rule gets in only if it corrects something that a worker would otherwise
-  assume, and prevents a mistake. The test for a sentence: name an agent that
-  acts differently without it.
+  3. An Opus writer gives each rule its scope, its exceptions, the difference
+  between the two paths, and at most one short example. Where the old entry on
+  integer powers told which declarations, tests and demos had been changed, the
+  new one says what a negative exponent gives, and how to write a fraction.
 
-  4. A table gives each old entry a place before anything is written: 23 became
-  a rule, 13 joined a rule that came from another entry, 4 were in another part
-  of the skill already, 13 went to the history, and one to FACTS.
+  4. Three look at the text. One compares it with the old entries and quotes
+  what was lost or now says more than its source. A cold reader says for each
+  section what they would do differently. A third answers 20 task questions,
+  made from errors about Fortress that are on record.
 
-  5. An Opus writer writes from the outline and the table. Then three look at
-  the text. One holds it against the old entries and lists what was lost or
-  overstated. A cold reader says what they would do differently after each
-  section. And a fresh reader answers 20 questions, which another worker has
-  written from the record, on assumptions about Fortress that a model gets
-  wrong. The writer mends once. The cold read and the questions come again, and
-  a judge decides section by section whether it is put in place.
+  5. The same writer, with its context kept, mends once. The cold read and the
+  questions are repeated, and the judge installs or holds each section. A held
+  section keeps its old text.
 
-  6. Together with the new text the skill's main file was changed: it tells
-  every worker to read the part whole, before work.
+  6. After a landing, the second mode takes the new and changed entries of the
+  record. Only one that corrects a wrong assumption with a consequence is
+  admitted. It changes the text where its subject stands, and competes for the
+  room.
+outcome: >-
+  The comparison found 22 faults in the first text, mostly lost conditions,
+  although all 20 answers to it had been right. Putting the conditions back
+  brought the text from 12.6K to 15.4K characters. The judge accepted that this
+  was over the budget, since each addition changes what a worker does.
 
-  7. For each later landing the same workflow has a second mode. A finding must
-  pass the test of step 3, and it changes the text in its place. New content
-  has to compete for the space that there is, and the exception in the writer's
-  brief no longer holds for a part with a budget.
+  The mending also brought in two faults of its own. One sentence said of all
+  powers what holds for integer powers, so a reader in the second round
+  concluded that a spelling which the text recommends does not compile. The
+  other made a rule that was already built look like an open gap. For these the
+  judge held two of the six sections, and wrote how the sentences should read.
+  The coordinator did not keep 21K characters of old entries for two sentences.
+  It took the judge's wording, had the whole text installed, and told the
+  curator.
 
-  The workflow, its briefs and the 20 questions lie in
+  The part went from 74K to 15.8K characters, in a run of 84 minutes and about
+  2M tokens. The skill now says to read it whole before work. The second mode
+  replaced the old instruction after a landing, and the exception for new
+  content ended for parts with a budget. A last cold read of POSITIONS, with
+  the new part at hand, found 53 entries clear, 28 partly clear and none
+  blocked. The workflow and its questions lie in
   `explorations/coordinator/tools/orientation/`.
-worked: >-
-  The search for losses found 22, such as a condition that had vanished, or a
-  rule for one path that now seemed to hold for both. After the mending the
-  text had 15.4K characters instead of 12.6K. That was over the budget, and the
-  judge accepted it, since each addition changes what a worker does.
-
-  The questions caught a fault that the mending itself had brought in. In the
-  first round all 20 answers were right. In the second one of them failed, by a
-  sentence that the writer had just added: "only" at certain types the
-  compiler's library has powers. That was true of powers of whole numbers, and
-  the reader took it for all powers. The judge held two of the six sections
-  back, for one sentence each, and wrote how each sentence should read. For a
-  section that is held back the old entries stay, here 21K characters, until
-  the coordinator has decided on it. The coordinator decided at once: it put
-  the judge's two sentences into the text, and had all six sections put in
-  place of the old part.
-
-  The run took 84 minutes and 2.1M tokens.
 open: >-
-  The second mode had not run yet, since no batch had landed after that.
-  Whether the budget holds, and whether workers now read the part whole, was
-  not known.
+  The second mode had not run yet, and whether workers now read the part whole
+  was not known. The check that fails a brief for naming it still stood. The
+  curator had approved the plan and the tool, but said nothing on the new text.
+  The message to them gave its size, and not that it was over the budget.
+
+  The questions had been put only to readers of the new text, though Astra had
+  advised to compare it with the old one. So the answers show that it misleads
+  on few of these points, and not that it helps more than the old part.
 from:
-  matter: 94851b1f-9fa9.13,14 b9400a62-8fe6.10,14
-  wrong: 9d01ab3e-10c3.2,3,4
-  why: 9d01ab3e-10c3.3 497656dc-8660.8
-  method: >-
-    e6fd71b5-c64a.1,7 4b9b7d7d-f8be.7,8,10 1526530d-0cd0.16 b9400a62-8fe6.14
-    5e87d3ee-9fd7.4 2ea8830b-6c0a.6
-  worked: dfdd2ebe-ebbb.1,3
+  matter: 8f20f72b-bf69.3,4,5 94851b1f-9fa9.12,13,14
+  course: >-
+    9d01ab3e-10c3.2,3,4,5 b9400a62-8fe6.10,14 497656dc-8660.8 5e87d3ee-9fd7.4,5
+    2ea8830b-6c0a.3,4,5,6 4585a704-1903.4,6 5a89c027-142a.12
+    e6fd71b5-c64a.1,3,7 4b9b7d7d-f8be.4,6,7,8,10 e7f26d22-016c.3
+  method: 1526530d-0cd0.16 a7dadc9b-e007.5,8
+  outcome: dfdd2ebe-ebbb.1,2,3,5
+  open: dfdd2ebe-ebbb.1
 commits: >-
-  b6f5268e1 the instruction after a landing and the writer's brief, 913ba1cbf
-  the workflow, d9af66e64 the judgement, b1c54a47b the new part, 6becc28f9 the
-  fixes after a cold read
+  24af7743b the part of 8 October, 05c254085d the check that no brief names it,
+  913ba1cbf the workflow and its briefs, b6f5268e1 the instruction after a
+  landing and the writer's brief, d9af66e64 the judgement and the questions,
+  b1c54a47b the new part installed, 6becc28f9 the repairs after its cold read
 workers: >-
   a0c7d6ae54ba08e2c the count of readers and growth, a049274c338852e26 the cold
-  read of the installed part
+  read of the installed part, a42b52ec7ea7046fe the last cold read of POSITIONS
 docs: >-
   reviews/revival-part-use-2026-10-21.md, reviews/revival-record-synthesis.md,
   coordinator/tools/orientation/README.md,
+  coordinator/consolidation-2026-10-22/evidence/orientation/outline.md,
   coordinator/consolidation-2026-10-22/evidence/orientation/disposition.md,
+  coordinator/consolidation-2026-10-22/evidence/orientation/preserve.md,
   coordinator/consolidation-2026-10-22/evidence/orientation/judgement.md,
+  coordinator/consolidation-2026-10-22/evidence/coldread-positions-final.md,
   coordinator/postmortem-2026-10-20-record/REPORT.md
 phases: 57, 58
-kind: skills and rules of work, store that only fills
+kind: skills and rules of work, store that only fills, new way of working

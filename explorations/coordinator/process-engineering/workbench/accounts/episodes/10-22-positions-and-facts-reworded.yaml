@@ -1,0 +1,153 @@
+episode: >-
+  POSITIONS and FACTS reworded so that an entry reads without the talk behind
+  it; plan, status and agents' choices then had to come out, since what belongs
+  in an entry was settled only afterwards
+when: 2026-10-22
+matter: >-
+  POSITIONS holds what the curator decided, FACTS what is established about the
+  tree, and every worker builds on both. An audit had just corrected POSITIONS
+  by the curator's words. The curator stopped at a title that ended in "(answer
+  9)": would an agent know what that means? Then they named the larger fault.
+  Only somebody who knew the conversation behind an entry could follow it, so
+  the curator could not approve again what the entries say.
+course: >-
+  The curator wanted the entries rewritten by the skill writer, a separate
+  session on Opus, and not by the coordinator. Ten came first, by the method
+  below. In three of them the checker found that the text said something else
+  than the curator had, though the writer had noted "Meaning: unchanged" under
+  each. So the writer's own word on that is no check.
+
+  The curator approved this way of working for all of POSITIONS and FACTS, and
+  accepted longer texts as the price of clarity. They doubted whether what is
+  built and still to be built is a decision at all, but let it stay for the
+  time being. So the writers polished these lines too, and four hours later
+  they were cut out.
+
+  The readers in the checks kept stumbling on words of the coordinator's
+  planning, such as PLAN and "batch". First the definitions were moved into the
+  worker skill. A script that keeps such words out of it objected, and the
+  curator asked whether they belong in the entries at all. From this came the
+  principle of the day. An entry says what is so now, or always. The past goes
+  to the history, and the future to PLAN. PLAN and the review queue, the list
+  of what waits for the curator, point to entries, and no entry points back.
+
+  The coordinator answered with a new order of all files and a second
+  rewriting, which the curator refused. It had not read the rules on the record
+  in the worker skill, and they already said most of it. The status came from
+  one line in its own skill, which asked for "what is still to build, with its
+  PLAN item". That line was changed, the status was cut out by deleting only,
+  and the definitions left the worker skill again.
+
+  After that a fresh reader could tell in all 81 decisions what was decided,
+  but in 28 only partly what a worker has to do. Eight had an unbuilt part and
+  named no row of the gap ledger for it. Six held a choice of an agent's, which
+  the coordinator had written there as status.
+
+  A worker drafted changes to 24 of these, and the coordinator showed them all,
+  in the order of their numbers. The curator read five and saw no difference.
+  Only then did the coordinator sort them by effect. Three mended a false
+  statement, five took out an agent's choice, and one needed the curator. The
+  other 15 changed little.
+
+  Meanwhile the coordinator had told the curator, as the rule in force, that a
+  decision never points to a fact. Its skill said so. But 24 decisions did, as
+  it had counted itself, and the curator saw it by an entry on the page. A line
+  of a skill has to be held against the record before it is called the rule.
+method: >-
+  The rewriting goes in groups of about nine entries. Script and briefs lie in
+  `explorations/coordinator/tools/record-clarity/`.
+
+  1. For FACTS an assessor first marks each entry on scope, present meaning,
+  evidence, comprehension, one subject, and agreement with related entries.
+  Only what fails is rewritten, 153 of 198.
+
+  2. The writer puts the decision or the fact into the title, no broader than
+  the text. Then come all conditions, then the reason, if the curator gave or
+  accepted it, or the evidence. A pointer that stays says in a few words what
+  it holds, so that a reader can decide whether to follow it. One that only
+  tells where something came from goes to the history.
+
+  3. A reader who has only the worker skill writes what each entry decides,
+  where it applies, what it requires, and which words stayed unclear.
+
+  4. A checker compares the entry and this answer with the sources. Unclear
+  wording is reworded. A concept that the reader lacks goes on a list for the
+  skill, and the entry does not grow for it. A doubt about the meaning goes
+  back to the source, or becomes a question.
+
+  5. The same writer mends once. After a second reading a judge decides, once,
+  whether the new text is applied or the old one stays, with a question in the
+  review queue.
+
+  For the deletion, the brief listed what goes, and a script,
+  `words-subset.py`, fails an entry that has a new word. It cannot see meaning:
+  P-45 lost "Still to build" before a list of faults, and no longer says that
+  they are faults. The worker also listed each deleted pointer whose target did
+  not name the entry. For some work the deleted clause had been the only
+  mention, so a second worker added the missing pointers, and six items to
+  PLAN.
+outcome: >-
+  POSITIONS went from 43K to 75K characters over the day, and FACTS from 140K
+  to 221K. The rewriting took 25.6M tokens.
+
+  By the coordinator's skill an entry now reads on its own and holds no plan
+  and no status. A part that the tree lacks is a row of the ledger, which the
+  entry may name. A decision may point to a fact that it rests on. A choice
+  that a worker landed without the curator's word is a fact that says so, and
+  its item in the review queue names that fact.
+
+  In the evening the curator had no strength left for a review and let the
+  drafts be applied, as better than what stood. 22 decisions and three facts
+  changed. The nine changes that matter also wait in the review queue, as
+  defaults of the coordinator's.
+open: >-
+  The curator had approved the way of working, but not what each entry says.
+  They worried about answering at all, since a passing remark becomes "gospel"
+  once it stands in POSITIONS. None of that day's answers to the drafts was to
+  count as a decision.
+
+  No size had been set for the files. The test that the skill asks for after
+  such a rewriting, in which a fresh worker decides cases from the new entries,
+  was not run. No script looks for plan or status in new entries.
+from:
+  matter: b0c6ee31-8255.1,2,3 541bfa56-e676.4,6
+  course: >-
+    6f32be0f-fa80.2 5e87d3ee-9fd7.2 cfffa889-c1b7.1
+    5a89c027-142a.1,2,4,6,7,8,18 aa6d552d-c765.3 a3305187-5b73.2
+    c8a9904c-6d8c.1,3,4,5 f40083b4-a393.2,7,8,10,11 ba428b42-547c.1,2,4,9
+    e89152d5-a6c2.1,5,7,8 4fb34480-b097.2,3,5,8,9,11,12 68d62247-5071.1
+    dfdd2ebe-ebbb.5 5296f5ad-c535.4,5,6 022f605c-da86.1 c8b10362-a8d7.1,2
+    92ce48eb-83b7.1,2,3 ad1f77a5-693a.1,2 c9bde7cd-d2f5.2,3,4 344661a4-4cc1.4
+    8a625fb1-7a31.1 e063a99b-0bbb.2 ef342cc7-ac92.1 8c750d0e-78aa.1,2,3
+  method: >-
+    78987e80-dd90.1 76bc90a7-63f8.1,2,3 2ea8830b-6c0a.4,5 e6fd71b5-c64a.6,7
+    4b9b7d7d-f8be.2 aa6d552d-c765.1 4fb34480-b097.9
+  outcome: >-
+    1f5a781a-7dc0.2,3 6551ce28-6e72.4,5 4d138864-632b.1,2,3,4,5 d182959d-df6a.2
+    1fb64811-a656.2 8ac43f89-6864.1,2 0e4dfed3-35ff.1
+  open: 8ac43f89-6864.1,2 68b4b67f-a6f7.5,8 c503768b-8b4a.1
+commits: >-
+  6b560762f the ten entries of the trial, d56844991 the workflow, 913ba1cbf the
+  judge and the lasting writer, 265a60711 f1b427c16 POSITIONS, 0ae072be7
+  e06bd068e FACTS, a898e1baf the definitions into the worker skill, ef6a0a026
+  back again and the rule on status, 382289832 the deletion, 7d6bdfdda the
+  pointers and items that it made necessary, 4d7df29c3 the 22 decisions and
+  three facts, caaf4f13f the two sentences in the skill
+workers: >-
+  acc84b8c3606ab4a6 the deletion, a42b52ec7ea7046fe the reading of all
+  decisions, a86016e90a1b1a8e5 the 24 drafts, a0c8e86e98e0b6cfe their check
+docs: >-
+  reviews/revival-record-synthesis.md,
+  coordinator/tools/record-clarity/README.md,
+  coordinator/tools/record-clarity/writer.md,
+  coordinator/tools/record-clarity/judge.md,
+  coordinator/tools/record-clarity/words-subset.py,
+  coordinator/positions-audit/clarity/evidence/pilot/check.md,
+  coordinator/consolidation-2026-10-22/evidence/coldread-positions-final.md,
+  coordinator/consolidation-2026-10-22/evidence/scrape/backlinks.md,
+  coordinator/consolidation-2026-10-22/evidence/positions-followup/check.md,
+  coordinator/postmortem-2026-10-20-record/REPORT.md
+phases: 57, 58
+kind: >-
+  the record, talk with the curator, text that its reader cannot use, stale or
+  false text
