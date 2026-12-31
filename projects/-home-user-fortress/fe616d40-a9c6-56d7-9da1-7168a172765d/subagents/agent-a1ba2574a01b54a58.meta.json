@@ -1,0 +1,1 @@
+{"agentType":"general-purpose","isBuiltIn":true,"launchedOnNamedModel":true,"description":"Finish the episodes: doubles, later finds, field names","toolUseId":"toolu_01MbF22YQjqjCG82nJAFcT8C","spawnDepth":1,"requestShape":"background","requestNonInteractive":true,"model":"opus","effort":"high","pickedEffortModel":"claude-opus-5-6"}
