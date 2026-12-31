@@ -59,12 +59,12 @@ The team at Sun Labs built the Fortress language from 2003 to 2012 and left it u
 : Task that builds a change to answer a question and does not land it.
 
 **building**
-: Normal mode of work where you carry out the mission of your brief. You take the facts and the curator's decisions in the record as given, and build a decision as far as its words reach, no further and no less. What it does not say is an open question, and no part of it.
+: Normal mode of work where you carry out the mission of your brief. You take the facts and the curator's decisions in the record as given, and build a decision as far as its words reach, no further and no less. What it does not say is not decided: leave it out, and name it in your report.
 
 **exploring**
 : Mode of work for a question that the record does not settle. You gather evidence, first in the record and then in the original tree. You add what you found to the record, and then go back to building.
 
-**No brief stands above this skill.** It can ask for less if it names the rule, the reason, and who does that work instead. A brief that goes against a rule here and gives no reason holds a mistake: do what the rule is for, and say so in your report. If the skill is wrong for one case, it will be wrong for the next one too, so the skill is mended.
+**No brief stands above this skill.** A brief can ask for less if it names the rule, the reason, and who does that work instead. One that goes against a rule here and gives no reason holds a mistake: do what the rule is for, and say so in your report. If the skill itself is wrong, say so there under "Rules for the skills", and it is mended for everybody.
 
 Building happens in one area at a time, so this skill has one part for each area.
 
@@ -93,7 +93,7 @@ Then the work meets something open:
 
 Now you are exploring, and your task changes for a while. This is easy to miss. One way is shorter, so you take it. Two sources differ, so you fit one to the other. Then nobody learns that there was a question.
 
-A small choice that can be undone you make yourself, so that the work goes on. In a conflict, weigh all the team's sources. If they leave one answer, take it and report its evidence. What they leave open, and an unsettled choice that binds others, goes to the curator, ready to be decided. `references/exploring.md` says where to look, and which choices are yours.
+A small choice that can be undone you make yourself, so that the work goes on. In a conflict, weigh all the team's sources. If they leave one answer, take it and report its evidence. If they leave two, the curator decides. If they say nothing, `references/exploring.md` says which choices are yours, and where to look.
 
 ## Rules for every task
 
@@ -107,11 +107,11 @@ Nobody could foresee the case that you will meet, so each rule says what it is f
 
 ### While you change the tree
 
-**Look for the smallest change that is right and does the whole job.** What goes beyond the job is covered by no test, and somebody has to read it and keep it. The open ledger rows whose fault lies in the files that you edit are part of the job (P-180). Write the change in the forms of the code around it. And let nothing in it be slow without need, such as nested loops where a map would do. A slowdown that correctness needs is no fault.
+**Look for the smallest change that is right and does the whole job.** What goes beyond the job somebody has to read and keep, and often no test covers it. The job includes each open ledger row whose fault lies in a file that you edit. Repair it, or say in your report why it stays (P-180). Write the change in the forms of the code around it. And let nothing in it be slow without need, such as nested loops where a map would do. A slowdown that correctness needs is no fault.
 
 **Build for the whole language, not for one program.** A shortcut that serves the model program alone has to be taken out again. So each gain comes from a rule that every program gets: the compiler knows no name of the model program, and neither the compiler nor the library gives one named function a speed or a trust that a user's own code cannot get (P-190). When you touch a structure on which later work rests, design it for every case that the team's sources specify for it (P-198), and build of it what your brief asks. Such structures are dispatch and the checker's rules, the array store (`references/compiler.md`, "The runtime"), and the table of representations that P-191 and P-192 design, not yet in the code.
 
-The model program's three versions also show what Fortress is meant to look like, so their text stays. If a check or a limit refuses a line of theirs, and is right to, the repair goes into the array operations that they are written in, or into the library (P-87; `references/interpreter.md`, "The model program").
+The model program's three versions also show what Fortress is meant to look like, so their text is the last thing to change. If a check or a limit refuses a line of theirs, and is right to, repair first the array operations that they are written in, or the library (P-87; `references/interpreter.md`, "The model program").
 
 **Take a change to every place that holds the same thing.** Some things stand twice in this tree, and nothing tells you so: a runtime class that `ProjectFortress/src-one` holds too, a diagnostic that a `.test` file pins, a section of the specification that a test cites, the passage of the specification that states the rule which you change (P-95; `references/specification.md` gives the form of such a change). Where only one of the two changes, they drift apart, often under green suites. So search before you edit. A method, class or declaration can have callers in the Java, the Scala, and every `.fss`, `.fsi` and test file. A `builtinPrimitive` string or an `import java` names a Java method by its text. `references/records.md`, "The places of a feature", has the queries that show where a feature of the language runs.
 
