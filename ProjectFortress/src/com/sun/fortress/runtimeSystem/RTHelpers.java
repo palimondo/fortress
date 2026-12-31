@@ -395,8 +395,8 @@ public class RTHelpers {
                 Class<?> elem = put.type().parameterType(2);
                 CompiledName.Kind kind = CompiledName.ofClass(elem.getName()).kind();
                 /* as InstantiatingClassloader.generalizedCastTo casts it */
-                Method cast = kind == CompiledName.Kind.TUPLE ? method(elem.getClassLoader().loadClass(InstantiatingClassloader.CONCRETE_ + elem.getName()), InstantiatingClassloader.CAST_TO, 1)
-                    : kind == CompiledName.Kind.ARROW ? elem.getClassLoader().loadClass(InstantiatingClassloader.ABSTRACT_ + elem.getName()).getMethod(InstantiatingClassloader.CAST_TO, Object.class)
+                Method cast = kind == CompiledName.Kind.TUPLE ? method(ofValues(InstantiatingClassloader.CONCRETE_, elem), InstantiatingClassloader.CAST_TO, 1)
+                    : kind == CompiledName.Kind.ARROW ? ofValues(InstantiatingClassloader.ABSTRACT_, elem).getMethod(InstantiatingClassloader.CAST_TO, Object.class)
                     : null;
                 if (cast != null) put = MethodHandles.filterArguments(put, 2, MethodHandles.publicLookup().unreflect(cast));
                 return put.asType(MethodType.methodType(void.class, Object.class, FZZ32.class, Object.class));
@@ -405,6 +405,12 @@ public class RTHelpers {
             }
         }
     };
+
+    /* The class of the values of the tuple or arrow type of the class type, whose name begins with prefix. */
+    private static Class<?> ofValues(String prefix, Class<?> type) throws ClassNotFoundException {
+        String name = prefix + CompiledName.ofClass(type.getName()).text();
+        return MainWrapper.icl.loadClass(Naming.sepToDot(Naming.mangleFortressIdentifier(name)));
+    }
 
     /* The method of the class c of that name and number of parameters whose last parameter's type is the narrowest. */
     private static Method method(Class<?> c, String name, int parameters) {

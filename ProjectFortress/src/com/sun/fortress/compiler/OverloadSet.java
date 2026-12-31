@@ -1793,11 +1793,11 @@ members.get(0) + "\n" +
                 String typeName = NamingCzar.jvmTypeDesc(t, this.ifNone, Flatten.Role.CLASS);
                 mv.visitFieldInsn(Opcodes.GETSTATIC, typeName + Naming.RTTI_CLASS_SUFFIX, Naming.RTTI_SINGLETON, Naming.RTTI_CONTAINER_DESC);
             }
-        } else if (open && t instanceof TupleType) {
+        } else if (t instanceof TupleType && !((TupleType) t).getElements().isEmpty()) {
             List<Type> es = ((TupleType) t).getElements();
             for (Type e : es) emitDescriptor(mv, e, arm);
             mv.visitMethodInsn(Opcodes.INVOKESTATIC, Naming.stemClassToRTTIclass(Naming.tupleRTTIclass(es.size())), Naming.RTTI_FACTORY, Naming.rttiFactorySig(es.size()));
-        } else if (open && t instanceof ArrowType) {
+        } else if (t instanceof ArrowType) {
             emitDescriptor(mv, ((ArrowType) t).getDomain(), arm);
             emitDescriptor(mv, ((ArrowType) t).getRange(), arm);
             mv.visitMethodInsn(Opcodes.INVOKESTATIC, Naming.stemClassToRTTIclass(Naming.arrowRTTIclass(2)), Naming.RTTI_FACTORY, Naming.rttiFactorySig(2));
