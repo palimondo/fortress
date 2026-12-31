@@ -4,7 +4,7 @@
 
 The consequential items that stay after the triages of 2026-11-23 and 2026-12-08, grouped by the work on PLAN's road that needs his word, in PLAN's order; each line gives the question and its default, and the item's own text in (b) gives the other way, the cost, the home and its "Needed by" line. A landing files only its consequential items here, each with its "Needed by" line, and brings this section and its counts in line; its other defaults go to FACTS or the gap ledger (`coordinator/tools/record-landing/routing.md`). PLAN's order (P-207; PLAN, "Where we stand", "Next."): the planning of the next batch, from the list of climb batch 46's review and the list "Climb batch 42's content"; the benchmark system's design with him, before any speed work; and the optimization work, which starts with the representation program, after the clean-up and the consolidation (P-33). Work that an item below places on that list belongs to no batch yet.
 
-**Counts**, 58 open items, all consequential:
+**Counts**, 59 open items, all consequential:
 - Before the next batch is planned: 1.
 - Before phase 6, the consolidation, can end: 1.
 - Before the benchmark suite's design: 1.
@@ -16,6 +16,7 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
 - Before the checker rung that takes R-1432: 1.
 - Before the repair of R-1700: 1.
 - Before the repair of R-1713: 1.
+- Before the rung that takes R-773, the methods probe: 1.
 - Before the rung that takes R-1469's repair or P-186's dynamic grain: 1.
 - Before the names rung: 3.
 - Before the prelude's deletion rung: 3.
@@ -65,6 +66,9 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
 
 **Before the repair of R-1700** (PLAN, phase 4, "Beside the steps", "The checker").
 - **717.** A call that passes an overloaded function beside a value of its result's type, `give(hh, true)`: refused, or run at the declaration whose result type takes the value. Default: refused.
+
+**Before the rung that takes R-773** (the branch `probe/members`, ready for a batch without it; its reader's patches `way-a.patch` and `way-d.patch`).
+- **728.** Which members a type has where the condition of its conditional `extends` fails: those without a `where` clause of their own, or those that redeclare nothing conditional. No default lands; the coordinator would take the first, the team's form.
 
 **Before the repair of R-1713** (PLAN, phase 4, "Beside the steps", "The checker").
 - **718.** Two names bound to an `if` whose branches are two unlike pairs: each name a value of either type, or each at the narrowest type that both convert into. Default: of either type.
@@ -183,6 +187,14 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
    - Home: R-1432 (`CONTESTED`); F-143; `compile-ladder/climb-batch-40/RECORD.md`, "The merged-diff review's corrections"; `reviews/batch-40-review.md`, section 3; PLAN, "Climb batch 40, listed for his review", review.1. The P1 judgement of 2026-10-08 (its INDEX line) recommends walk's open parameter and is no decision of his.
    - Needed by: the checker rung that takes R-1432 (set by the landing workflow).
 
+728. **Which of its own members does a type have where the condition of its conditional `extends` fails (R-773)?** `object Lst[\E\](a: E, b: E) extends { Ord[\Lst[\E\]\] where { E extends Ord[\E\] } }` is ordered only if its elements are. Its `lt` is checked as if the condition held (P-151), but it can be called on a list of functions too, and then the program dies.
+   - Landed: nothing. The call is accepted, and dies at run time.
+   - The one way, (d) in the probe's report: every member is always there and is checked without the condition, unless its own `where` clause states the condition: `lt(o: Lst[\E\]): Boolean where { E extends Ord[\E\] } = a.lt(o.a)`. The team has this form in its internal document of the specification 1.0, "`where` Clauses on Methods", and the specification has the rule for sizes already. The coordinator would take it, and so would the probe's worker and its session.
+   - The other way, (a): a member that redeclares only what comes in under the condition is there only under it, without a word in the program. No source of the team's is known for it, and it takes members away that need no condition, such as `size` and an `isEmpty` that calls it.
+   - Its cost: (d) needs 23 clauses in 8 programs of the tests, and none in the libraries; (a) needs 12 in 3 programs.
+   - Both change P-151's sentence that "its members are checked with the condition holding", so it is his to decide.
+   - Home: R-773; `explorations/perf-probes/members/REPORT.md` on `probe/members`, "R-773: what the curator has to decide", with both ways tried on the same tests; POSITIONS P-151
+   - Needed by: the rung that takes R-773. The rest of the methods probe lands without it. He knows from the probe session that the question is coming.
 717. **Does a call run that passes an overloaded function beside a value of the function's result type, as `give(hh, true)` (J.skeptic.1 of climb batch 44's rung J; R-1700)?** `give[\T, U\](f: T -> U, y: U): U` takes a function and a value of its result type. `hh` has two declarations, `hh(x: ZZ32): ZZ32` and `hh(x: ZZ64): Boolean`, and only the second one's result type takes `true`. The question has a second half. For a function `one(x: ZZ32): ZZ32` with that declaration alone, the checker accepts `give(one, true)`, at `U` the union of `ZZ32` and `Boolean`. An instance is never the union of the arguments' types (P-48), so that is a defect by either way (R-1746); the question is what the call gets in its place.
    - Landed: the order of `hh`'s two declarations decides whether the checker accepts `give(hh, true)`, which P-181 rules out; and `give(one, true)` compiles. Default: `give(hh, true)` is refused, as every call is whose function fits at more than one instance (F-562), since no rule ranks the two instances (P-181). The program then writes the static arguments. A refusal can be lifted later without breaking a program. No default on record for `give(one, true)`.
    - The other way: the argument at `f` fixes `U`, by the inference chapter: a type parameter that a parameter mentions other than as its whole type "is fixed by the argument at that position" (`Specification/basic/inference.tex`, "The Static Arguments of a Call"). Then `give(hh, true)` runs at the second `hh`, the only instance that takes `true`, and `give(one, true)` is refused. This is the chapter's text, and climb batch 44's review calls it the stronger ground, so the coordinator puts it to him as the way to take, once the count below shows what it refuses.
