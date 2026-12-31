@@ -123,3 +123,4 @@
 {"id": "d8840978-7d5a", "file": "explorations/coordinator/process-engineering/workbench/DESIGN.md", "version": "ab1eba2b54a1", "how": "searched", "part": "18-19 21-21 27-27 37-37 156-156", "words": "\"2ae466f7-[0-9a-f]*\\.[0-9]*\""}
 {"id": "d8840978-7d5a", "file": ".claude/skills/coordinator/references/analysis.md", "version": "5cc719c37054", "how": "searched", "part": "75-75", "words": "\"2ae466f7-[0-9a-f]*\\.[0-9]*\""}
 {"id": "d8840978-7d5a", "file": ".claude/skills/coordinator/scripts/annotate/README.md", "version": "d0e0cb98b572", "how": "searched", "part": "40-40 60-61 69-69 175-175, filtered", "words": "\"2ae466f7-[0-9a-f]*\\.[0-9]*\""}
+{"id": "fa036911-7481", "file": "explorations/coordinator/process-engineering/workbench/accounts/episodes.js", "how": "read", "part": "part"}
