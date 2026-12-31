@@ -3,9 +3,9 @@ episode: >-
   look that belongs to a worker or a clone
 when: 2026-09-19 to 2026-09-20
 matter: >-
-  The coordinator decides with the curator, who holds that the model works
-  worse as its context fills. What may it read itself, what goes to a worker,
-  and can it be compacted while a batch runs?
+  The coordinator decides with the curator, who held that the model works worse
+  as its context fills. What may it read itself, what goes to a worker, and can
+  it be compacted while a batch runs?
 wrong: >-
   On 19 September it prepared the first climb batch. In 20 minutes it read the
   plan, the gap ledger and FACTS and searched the tree for the transactional
@@ -17,10 +17,10 @@ why: >-
   in the protocol. That morning the README had got the rule that at a boot the
   coordinator reads nothing beyond the listed files. It named reports,
   transcripts and source, but no folders. The curator took the listings for the
-  reason why the coordinator could hardly be understood in the next hour. The
-  measurement of the next day does not bear that out: they were 6.5K tokens,
-  four percent of the context, while the whole boot had added 72K, 33K of it
-  FACTS. Whether they did harm was not shown.
+  reason why the coordinator could hardly be understood in the next hour. A
+  worker measured them the next day: 6.5K tokens, four percent of the context,
+  while the whole boot had added 72K, 33K of it FACTS. Whether they had
+  derailed the talk, it did not judge.
 done: >-
   The protocol got the rules that exploration of the repository goes to a
   worker that returns a summary, and that a boot reads FACTS whole, lists no

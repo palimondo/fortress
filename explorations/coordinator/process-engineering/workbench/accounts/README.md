@@ -2,7 +2,7 @@
 
 # Episodes
 
-**What it is.** The project's memory of its past has levels: phases (`../phases/`), episodes, messages with their annotated points. An episode is one matter, in `episodes/MM-DD-name.yaml`, about 2,000 characters: the substance in short fields, and below it the IDs, commits and reports as data. It is written for whoever was not there, names every actor by role and speaks to nobody. The curator approved the form on 31 December 2026, on `episodes/11-08-static-numerals.yaml`.
+**What it is.** The project's memory of its past has levels: phases (`../phases/`), episodes, messages with their annotated points. An episode is one matter, in `episodes/MM-DD-name.yaml`, about 2,000 characters: the substance in short fields, and below it the IDs, commits and reports as data. It is written for whoever was not there, names every actor by role, speaks to nobody and argues with nobody. The curator approved the form on 31 December 2026, on `episodes/11-08-static-numerals.yaml`.
 
 **How it is made.** `stretches.py` cuts the stretches from the phases and writes `rounds.json`. The workflow `episodes.js` has two workers for each: one writes by `write.md`, a second one checks at the sources by `check.md`. The script holds no instruction, only the names of these files. The workers type the fields, and `episode.py` writes the file: every line under 80 characters, indentation included, so that it can be read on a phone. It also finds a missing field, an ID that doesn't exist, a missing commit or report. `episode.py --list` prints the first line of every episode, by which one is found. A path that is longer than a line breaks after a slash, with a backslash at the line's end, which YAML joins again.
 

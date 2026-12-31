@@ -6,9 +6,8 @@ matter: >-
   The boot is what the coordinator reads after each compaction: the protocol,
   FACTS (what is true of the tree), POSITIONS (what the curator decided) and
   INDEX (a line for each note). With it the curator need not be the project's
-  memory, and accepted 125K tokens for that. But he also holds that the model
-  works worse as its context fills. A count of 25 December found no rise in
-  named mistakes from 250K to 785K.
+  memory, and accepted 125K tokens for that. But the curator also held that the
+  model works worse as its context fills.
 wrong: >-
   FACTS was cut on 19, 20 and 24 September and grew back within days: 53 KB on
   the 20th, 155 on the 26th, 333 on the 29th. The boot went from 124K tokens
@@ -51,7 +50,6 @@ commits: >-
   6a9661477e short entries, e020159857 limit lost, 8b16560989 INDEX out
 docs:
   "coordinator/process-engineering/record-growth/README.md,
-  coordinator/process-engineering/full-context-2026-12-25/REPORT.md,
   coordinator/process-engineering/kaizen-timeline-2026-12-31/evidence/\
   the-boot-since-summer.md"
 phases: 19, 24, 26, 34
