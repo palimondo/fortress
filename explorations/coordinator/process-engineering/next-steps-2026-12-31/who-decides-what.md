@@ -33,6 +33,8 @@
 
 ## Where our texts depart from his words
 
+All seven are corrected since 31 December: `who-decides-what-old-and-new.md` beside this file has the old and new words. What follows is how it stood before.
+
 Mostly they agree. They are the coordinator's skill, "The curator's role and decisions", in its part on batches, "The go", and in the decisions P-33, P-87, P-180, P-210 and P-213. In seven places they say more or less than he did.
 
 1. **A line of microGPT: more than he said.** P-87: a repair that changes one "is shown to the curator as a diff before it is built". The coordinator wrote this on 19 September. He had just refused a line in which a plus had become a function call. On 27 September he counted such lines among the "reversible things I can review later" (`148c2212-db8b`). On 10 December: "you can fix them and inform me how and why without asking for my permission first" (14:25, `594a796e-9a80`). We took that for the programs' loaders alone, which the question was about.
