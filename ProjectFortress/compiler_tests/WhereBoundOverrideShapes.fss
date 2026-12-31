@@ -1,0 +1,77 @@
+(* A member whose where clause states a condition stands in the place of the inherited member only at the instances where the condition holds, whatever else the type has of the name (trait-parameters.tex, section "Where Clauses"; overloading.tex, section "Applicability to Dotted Method Calls"). *)
+component WhereBoundOverrideShapes
+export Executable
+
+trait Shows
+  show(): String
+end
+object Word extends Shows
+  show(): String = "word"
+end
+object Plain end
+
+trait Sized[\T\]
+  size(): String = "sized"
+  size(x: ZZ32): String = "sized one"
+  how(self, x: Object): String = "sized"
+  wide(x: ZZ32): String = "sized"
+  own[\U\](u: U, v: U): String = "sized"
+end
+(* In a trait, among overloads, below a parameter type, and with static parameters of its own. *)
+trait Middle[\T\] extends Sized[\T\]
+  size(): String where { T extends Shows } = "middle"
+  how(self, x: Object): String where { T extends Shows } = "middle"
+  how(self, x: String): String = "middle's string"
+  override wide(x: Object): String where { T extends Shows } = "middle"
+  own[\U\](u: U, v: U): String where { T extends Shows } = "middle"
+end
+object Leaf[\T\](x: T) extends Middle[\T\] end
+object LeafOfPlain extends Middle[\Plain\] end
+object LeafOfWord extends Middle[\Word\] end
+(* An object that has such a member below another one, and one whose member has no condition. *)
+object Two[\T, U\](x: T, y: U) extends Middle[\T\]
+  size(): String where { U extends Shows } = "two"
+end
+object Always[\T\](x: T) extends Middle[\T\]
+  size(): String = "always"
+end
+(* Members of narrower return types, above one with a body and above one without. *)
+trait Counted
+  count(): Object
+end
+trait Counts[\T\] extends Counted
+  count(): Object = "counts"
+end
+object Narrow[\T\](x: T) extends Counts[\T\]
+  count(): String where { T extends Shows } = "narrow"
+end
+by[\T\](s: Sized[\T\], n: ZZ32): String =
+  s.size() || ", " || s.size(n) || ", " || how(s, n) || ", " || how(s, "x") || ", " || s.wide(n) || ", " || s.own(n, n)
+
+run(): () = do
+  n: ZZ32 = 3
+  assert(by[\Word\](Leaf[\Word\](Word), n), "middle, sized one, middle, middle's string, middle, middle", "the trait's members where the clause holds")
+  assert(by[\Plain\](Leaf[\Plain\](Plain), n), "sized, sized one, sized, middle's string, sized, sized", "the inherited ones where it does not")
+  assert(by[\Word\](LeafOfWord, n), "middle, sized one, middle, middle's string, middle, middle", "at a type that the object names, where the clause holds")
+  assert(by[\Plain\](LeafOfPlain, n), "sized, sized one, sized, middle's string, sized, sized", "and where it does not")
+  assert(LeafOfPlain.size() || LeafOfWord.size(), "sizedmiddle", "called by the object")
+  assert(Two[\Word, Word\](Word, Word).size(), "two", "two clauses, both hold")
+  assert(Two[\Plain, Word\](Plain, Word).size(), "two", "the lower one's holds")
+  assert(Two[\Word, Plain\](Word, Plain).size(), "middle", "the upper one's holds")
+  assert(Two[\Plain, Plain\](Plain, Plain).size(), "sized", "none holds")
+  s: Sized[\Word\] = Two[\Word, Plain\](Word, Plain)
+  assert(s.size(), "middle", "and by the trait")
+  t: Sized[\Plain\] = Always[\Plain\](Plain)
+  assert(t.size(), "always", "a member without a condition below them")
+  byTop: Counted = Narrow[\Plain\](Plain)
+  byMiddle: Counts[\Plain\] = Narrow[\Plain\](Plain)
+  assert(byTop.count(), "counts", "a narrower return type, where the clause does not hold, by the trait without a body")
+  assert(byMiddle.count(), "counts", "and by the trait with one")
+  assert(Narrow[\Plain\](Plain).count(), "counts", "and by the object")
+  top: Counted = Narrow[\Word\](Word)
+  assert(top.count(), "narrow", "where the clause holds, by the trait without a body")
+  assert(Narrow[\Word\](Word).count() || "", "narrow", "and by the object")
+  println("PASS")
+end
+
+end

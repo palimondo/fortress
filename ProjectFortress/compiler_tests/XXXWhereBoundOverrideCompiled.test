@@ -1,5 +1,0 @@
-# The class of the object holds its own methods for every instance, so they run where their where clause fails; the expected failure turns red when a dispatch method tests the clause there.
-tests=XXXWhereBoundOverrideCompiled
-run
-run_out_contains=REACHED
-run_err_contains=bag bag bag
