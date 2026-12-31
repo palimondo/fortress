@@ -15,8 +15,7 @@ export Executable
 (*) zeroes zero, LCM zero when either argument is zero -- plus the five rows
 (*) of chain0.fss:33-38, and the lattice property at :544 as a run-time
 (*) identity.  No prose chapter names LSHIFT or RSHIFT, so they are checked
-(*) against the << and >> the same traits already declare, and against
-(*) constants so that the check is not vacuous if both were wrong.
+(*) against constants.
 (*)
 (*) Every operand is a typed binding rather than a numeral in the expression,
 (*) which is how library_tests/Integer3.fss:36-50 does it: the
@@ -184,15 +183,11 @@ run(): () = do
   assert((mFour GCD six) DOT (mFour LCM six), |p3|, "GCD LCM = |a b| on -4, 6")
   assert((one GCD mFive) DOT (one LCM mFive), |p4|, "GCD LCM = |a b| on 1, -5")
 
-  (*) For a count in 0..31, LSHIFT and RSHIFT agree with the << and >> of the same trait.
+  (*) LSHIFT and RSHIFT, for a count in 0..31.
   assert(three LSHIFT four, 48, "3 LSHIFT 4")
-  assert(three LSHIFT four, 48, "3 LSHIFT 4 is 3 << 4")
   assert(fortyEight RSHIFT four, 3, "48 RSHIFT 4")
-  assert(fortyEight RSHIFT four, 3, "48 RSHIFT 4 is 48 >> 4")
   assert(mSixteen RSHIFT two, -4, "-16 RSHIFT 2 sign-extends")
-  assert(mSixteen RSHIFT two, -4, "-16 RSHIFT 2 is -16 >> 2")
   assert(mSixteen LSHIFT one, -32, "-16 LSHIFT 1")
-  assert(mSixteen LSHIFT one, -32, "-16 LSHIFT 1 is -16 << 1")
 
   (*) ZZ64, with values beyond the range of ZZ32.  There is no comparing
   (*) assert at (ZZ64, ZZ64), so these go through the String form, which still
@@ -225,10 +220,8 @@ run(): () = do
   assert((mTenBillionL GCD sevenAndAHalfBillionL).asString, "2500000000", "ZZ64 GCD, negative")
   assert((threeBillionL LCM twoL).asString, "3000000000", "ZZ64 LCM")
   assert((oneL LSHIFT fortyL).asString, "1099511627776", "ZZ64 1 LSHIFT 40")
-  assert((oneL LSHIFT fortyL).asString, "1099511627776", "ZZ64 LSHIFT is <<")
   assert((twoToFortyL RSHIFT fortyL).asString, "1", "ZZ64 2^40 RSHIFT 40")
   assert((mTwoToFortyL RSHIFT fortyL).asString, "-1", "ZZ64 -2^40 RSHIFT 40 sign-extends")
-  assert((twoToFortyL RSHIFT fortyL).asString, "1", "ZZ64 RSHIFT is >>")
 
   (*) The divisor -1 and the type minimum on ZZ64.
   assert((zeroL REM mOneL).asString, "0", "ZZ64 0 REM -1")
