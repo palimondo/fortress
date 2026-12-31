@@ -69,3 +69,5 @@
 {"id": "54d6d553-e9f5", "file": "explorations/coordinator/process-engineering/workbench/accounts/episodes/10-16-haiku-as-coordinator.yaml", "version": "a6000d956ac9", "how": "read"}
 {"id": "8d69cb7a-a9c4", "file": "explorations/coordinator/process-engineering/context-2026-12-31/REPORT.md", "version": "4b7ab2a4b2e5", "how": "searched", "part": "15-15 82-82", "words": "points of the week\\|per point\\|a point"}
 {"id": "231e9b8b-a665", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 1"}
+{"id": "bc29f1d8-8f5e", "file": "explorations/coordinator/process-engineering/workbench/accounts/write.md", "version": "968a1683335f", "at": "HEAD", "how": "read"}
+{"id": "bc29f1d8-8f5e", "file": "explorations/coordinator/process-engineering/workbench/accounts/episodes.js", "version": "9ab22ce646be", "how": "read", "part": "1-200, filtered"}
