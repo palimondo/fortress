@@ -1,4 +1,4 @@
 tests=XXXGenericBesideTwoObjectsWithin
-run
-run_out_contains=REACHED
-run_err_contains=two Circles within a generic function
+compile
+compile_err_contains=the return type of (Circle, Circle)->(Circle, Circle) @
+compile_err_WIcontains=File XXXGenericBesideTwoObjectsWithin.fss has 1 error.
