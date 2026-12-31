@@ -1,0 +1,27 @@
+(* A type assumption at a type that has the more specific declaration through an extends entry with a clause, and no member with one. *)
+component AsifEntry
+export Executable
+trait Shows end
+object Word extends Shows end
+object Plain end
+trait Sized
+  size(): String = "sized"
+end
+trait Extra extends Sized
+  size(): String = "extra"
+end
+trait Lst[\T\] extends { Sized, Extra where { T extends Shows } } end
+object L[\T\](x: T) extends Lst[\T\]
+  size(): String = "l " || (self asif Lst[\T\]).size()
+end
+object OfWord extends Lst[\Word\]
+  size(): String = "of " || (self asif Lst[\Word\]).size()
+end
+object OfPlain extends Lst[\Plain\]
+  size(): String = "of " || (self asif Lst[\Plain\]).size()
+end
+run(): () = do
+  println(OfWord.size() || ", " || OfPlain.size())
+  println(L[\Word\](Word).size() || ", " || L[\Plain\](Plain).size())
+end
+end
