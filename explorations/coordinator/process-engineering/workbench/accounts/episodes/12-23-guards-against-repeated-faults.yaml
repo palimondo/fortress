@@ -1,0 +1,129 @@
+episode: >-
+  Rules, reminders, hooks: which of them stops a repeated fault of the
+  coordinator's? Fourteen faults that the curator had named since September,
+  each held against what had been done about it. The five with a tool, a hook
+  or a script against them stopped, each for exactly what the tool names; the
+  nine with sentences in a skill or reminders came back
+when: 2026-12-23 to 2026-12-24
+matter: >-
+  Each post-mortem on a fault of the coordinator's had ended in a rule, and the
+  same faults came back. The study of INDEX, the list of the project's notes,
+  met one more case that day: the coordinator had broken a rule that it had
+  read in the same context. The curator asks each time whether the rule was
+  known, and until then that had been answered for single cases only. So the
+  closing report of that study also had to say for all of them which fault had
+  come back, what guard had been set against it, and whether the guard had
+  held.
+method: >-
+  A worker took the final reports of ten post-mortems, four further studies of
+  faults, the lines of the held list (the coordinator's list of points for
+  later) that are marked for analysis, and the curator's own messages, searched
+  by words. For each fault it wrote down the dates on which the curator had
+  named it, and each guard with its date. Its brief said: "Judge by the
+  evidence whether a guard held, not by its text." So "did not hold" is sure,
+  and "held" means that no return was found.
+found: >-
+  Five faults had a tool, a hook or a script against them, and all five
+  stopped:
+
+  1. An old copy of the skill in use after a compaction. A hook orders the
+  skill to be loaded. It was loaded after 1 of 18 compactions before the hook,
+  and after 103 of 105 since.
+
+  2. A wrong model serving unseen. A hook reads the model at the end of each
+  turn.
+
+  3. Scratch files committed with a batch. The batch script names what a batch
+  commits. In the second half of September each landing had brought about 525
+  files into the batches' evidence folder. In October it was 26 for each
+  landing, in December 99.
+
+  4. Compressed language in the text of the skills. A script marks such words
+  before each commit of a skill.
+
+  5. Notes without a line in INDEX. A check at each boot, the reading after a
+  compaction, lists them.
+
+  But such a guard is blind to everything beside what it names. The hook on the
+  model accepts every Opus, so it was silent when an older Opus than the chosen
+  one served for more than an hour. And the guard serves a wrong aim as firmly
+  as a right one. The check on INDEX had filled INDEX with needless lines.
+
+  Nine faults had only sentences against them, some with a reminder or a tool
+  on demand, and came back, a few of them less often: the coordinator's own
+  words or proposals taken for the curator's; a step without the curator's go;
+  a claim or a question before the record was searched; a brief that prescribes
+  the method; a test or measurement that could catch nothing; a worker's report
+  passed on without being weighed; the boot note kept as a log; compressed
+  language in the chat; and only the case repaired that the curator had named,
+  while others of its kind stayed.
+
+  By kind of guard:
+
+  A general sentence in a skill had no effect that could be counted.
+
+  A reminder at each write to the record had fired 116 times in six days. After
+  6 of them the coordinator was seen to read the curator's words again.
+
+  A tool that only prints a list and asks for judgement did no better. One had
+  named the overlong entries of FACTS, 228, then 252, then 285, and nobody
+  acted.
+
+  A numbered step at the boot that names a file or a command gets it read or
+  run, after 59 of 62 compactions. But what is read is not yet followed. Of the
+  63 needless lines that the coordinator had caused in INDEX since the middle
+  of November, 59 came after it had read the rule against them.
+
+  A sentence that forbids an exact phrase, in the text that is open at that
+  moment, about halved the phrase. "Commit nothing" stood in 31 percent of the
+  briefs before it and in 13 percent after.
+
+  A worker follows its brief, also where the brief is wrong and the skill says
+  otherwise. So a brief is the strongest lever on a worker and the worst place
+  for a mistake.
+
+  To take out the text that teaches the fault worked each time that it was
+  tried, at least for some days.
+
+  To have the decisions and the facts in the context helped. With them 2 of 202
+  messages of the curator were a correction that a search would have spared,
+  without them 19 of 398.
+
+  The model made no difference that could be shown, since each fault with more
+  than three dates came under at least two models.
+worked: >-
+  Two other observations of the same day agree. The study of the batch workflow
+  found that safeguards which were only a sentence in the instructions had
+  failed again, and that those which a tool enforces had held. And while climb
+  batch 43 ran, its reviewer put several waits into one message, though its
+  instructions forbade that in two places. It thereby lost its prompt cache and
+  1.4M tokens. The coordinator changed the small script with which the reviewer
+  waits, so that it refuses a second wait and says why. The reviewer sent its
+  waits singly from then on.
+
+  The report used its result at once. For INDEX it proposed a change of the
+  check itself and four sentences at the places where the fault is made, and
+  advised against more words on the rule and against a reminder at each launch.
+open: >-
+  Against the nine faults there was still nothing that does the step or refuses
+  it, and nothing was ordered for them that day. The hook on the model still
+  accepted every Opus. The coordinator told the curator that the report was
+  there, but not of this part. On the next morning, when it proposed a study of
+  its failures, it said that it had found no post-mortem which tested whether a
+  rule had helped. It did not name the report of the day before, which had done
+  that.
+from:
+  matter: f565c7a1-a692.4,6 a9b8a980-a84b.2,3
+  worked: 092bce6f-da9f.7 fb660cbd-dfa6.1,2,4 eefe156a-6d51.3 b38d6784-bb75.3,4
+  open: b7acb9b7-f68c.3 07c87ff2-7538.2
+commits: 10cd43d13e the report into the repository
+workers: >-
+  a3fa9a0629c85aeff the report, a094bc9bf5d63bf1f the tokens lost to waits
+docs:
+  "coordinator/process-engineering/index-consolidation-2026-12-23/REPORT.md,
+  coordinator/process-engineering/index-consolidation-2026-12-23/evidence/\
+  judgement.md,
+  reviews/workflow-redesign-2026-12-23/evidence/04-what-went-wrong.md,
+  reviews/workflow-redesign-2026-12-23/evidence/08-tokens-and-waits.md"
+phases: 100
+kind: a rule that was read and not followed, which remedies hold

@@ -1,0 +1,172 @@
+episode: >-
+  The gate's last step, step 7, which compiles and runs some 500 test programs,
+  had grown from 8 to 59 minutes without being named a problem. More programs
+  at a time would have saved a third by measurement; one Java for all compiles
+  brought it to 10 minutes. What one compile leaves behind for the next was
+  repaired sixteen times as a bug and never cleared away, four of these only in
+  the run of the batch
+when: 2026-12-23 to 2026-12-24
+matter: >-
+  The gate is the full check of a batch before it lands. Its last step, step 7
+  (`explorations/coordinator/tools/suite-compiled/`), takes those of the
+  interpreter's test programs that pass compiled, some 500. It compiles each
+  and runs the result. It is the one check that the interpreter and the
+  compiled path agree. In the last gates it had taken 48 to 59 minutes, about
+  half of the whole gate, and the curator saw a batch stand still while part of
+  the machine seemed idle.
+wrong: >-
+  The programs went one after another, and each compile and each run started a
+  new Java. The curator had asked on 11 December what takes so long in the
+  gate, and had got no answer. The reviews of the batches gave the time of the
+  step almost every time, and none called it a problem. One program,
+  `RationalTest`, needed 78 to 108 seconds to compile, where the limit is 120.
+  The gate stayed green, and nobody told the curator, for whom this limit is
+  the check on the compiler's speed.
+why: >-
+  Nobody had chosen it. By the study of the batch workflow a worker had built
+  the step in one night in November. Its brief asked for "the fewest changes to
+  the existing step", and an older script already ran one program at a time.
+  The step took 8 minutes then, for 197 programs in two queues side by side,
+  one for each of the two libraries. The curator had wanted it to grow with
+  each program that compiles. On 19 December a commit moved 107 programs from
+  one queue to the other. From then on 474 stood in one queue and 3 in the
+  other, and nobody noticed that this undid the split.
+
+  Measured, the time goes into starting. Of 47 minutes 39 were compiles and 8
+  were runs. A compile in a new Java takes some 4 seconds: to start, to read
+  the library, and to run code that Java has not yet translated into machine
+  code. In a Java that is warm the median compile takes 0.13 seconds.
+method: >-
+  1. Measure before anything is built. The coordinator had told the curator
+  that three programs at a time would bring the step to 20 to 25 minutes, and
+  later that this would be a little more than twice as fast. Both were guesses,
+  and both were wrong. A worker ran 46 programs, one in twelve of the list and
+  the four slowest, from the same clean copy each time. By this the whole step
+  would take 52 minutes with one program at a time, 38 with two and 36 with
+  three. One program already keeps 2.7 of the four processors busy, since Java
+  translates the compiler into machine code on threads beside it.
+
+  2. Take the starts away, since the time goes there. After the measurement the
+  coordinator had named one Java for many programs as one of two ideas for
+  later. It was tried when the curator asked whether one cannot compile first,
+  all programs together, and run them afterwards. The curator recognized in it
+  the resident compiler, a compiler that stays running, which had been weighed
+  in October and set aside. The count of October had left out what the test
+  suites and the gate compile, and the curator had not been told so. The same
+  worker tried one Java on the 46 programs and then on the whole list. The
+  compiles took 222 seconds, against 2,341 in the gate of that morning.
+
+  3. Prove that nothing changes. Each verdict and each message was the same as
+  in the gate. The class files were equal byte for byte in the list's order and
+  in the reverse one, since what one compile leaves behind would show there.
+  Later the same was shown against a fresh Java for each program.
+
+  4. Repair what one compile leaves for the next. The trial had shown two such
+  leaks. Two programs in different folders had each an interface (`.fsi`) of
+  the same name, and the second program got the interface of the first. And a
+  counter ran on from one program to the next, so that some generated names got
+  other numbers. The worker then had to list everything that stays in memory
+  after a compile, and ask of each thing kept under a key whether the key says
+  all that the value depends on. For each suspect it built a pair of programs.
+  It found ten more. Five of the twelve could change a verdict or a class file.
+  After one program with a refused variance annotation, for example, every
+  later one was refused, because a list of errors was never emptied. None of
+  the twelve had shown in the trial on the whole list. Each got a test that
+  failed before the repair. For the first two the repair stood already in the
+  patches for the compiler's disk caches, another piece of the same batch, so
+  only their tests were kept.
+
+  5. Put the finished pieces together before the launch. The patches of the
+  batch's first run went onto one tree and were built and tested there, a
+  rehearsal that the coordinator had proposed and the curator ordered. It found
+  one fault that no piece had by itself. A compile can check a component of the
+  library in the middle of its own work, and then did not give back a counter
+  that the repair of the leaks starts anew at each check.
+
+  6. Search on in the run itself. The batch's worker wrote a program that reads
+  all static fields of the compiler after one compile, and again after 1,484
+  others. This showed a thirteenth leak, a switch in the parser. The skeptic,
+  who attacks each change after its worker, saw what both searches could miss.
+  Some orders inside the compiler are drawn anew by Java at each compile, and
+  an order of two things comes out the same half of the time, so that two
+  compiles can agree by chance. So it compiled each program many times in one
+  Java. With some 1,500 programs of the test suites, five times each, this
+  showed nothing. Of 70 programs that it had written for the purpose 17 did not
+  come out the same each time. One valid program was accepted in 12 of 40
+  compiles and refused in 28, since the checker took the first of several
+  solutions and drew their order in this way. Two more leaks were found beside
+  it. So the equal files of step 3 had proved only what the 500 programs reach.
+not_taken: >-
+  Several programs at a time, each compile in a Java of its own. It gains a
+  third at most, and with three queues slow compiles take 1.6 to 1.9 times as
+  long. The limit of 120 seconds would then have measured the neighbours too.
+
+  Two safeguards that the coordinator had proposed for the one Java: to clear
+  the compiler's memory between two programs, and to compile a program that
+  fails once more in a fresh Java. The curator refused both. If one compile can
+  change the next, that is a bug in the compiler or in its caches, and to run
+  it again is no answer to a bug.
+done: >-
+  The step got a driver, `CompileSuite.java`. One Java compiles the whole list
+  without clearing, and a failure counts as a failure. A compile that takes
+  more than half of its 120 seconds is printed on a line of its own. After a
+  time-out or a crash a new Java goes on with the rest, and the step's table of
+  results says so. Then the programs run, each in its own Java, two at a time.
+
+  Everything was handed to the batch as patches with their tests, so that the
+  batch only had to apply them, as the curator had asked. The decision of
+  October against a resident compiler, P-150, got its exception. The
+  coordinator undertook to tell the curator from then on of each program that
+  comes near a limit of the gate.
+worked: >-
+  In the gate of climb batch 44's first run, in the night to 24 December, the
+  step took 10 minutes and 22 seconds, and the compiles in it under three
+  minutes. In the rehearsal, on a machine under load, it had been 16 minutes.
+  `RationalTest` compiled in 4 seconds, also because the type checker had
+  become faster in the same run. The skeptic's search took 105 minutes.
+open: >-
+  That no further leak exists was not proved. The gate as a whole now waited
+  for the jobs that run beside the test suites, above all the demos. The
+  compiler's speed was still watched only by a limit that speaks when a program
+  comes near it. A test suite for that speed stood in the plan without a date.
+from:
+  matter: 89d64c57-245d.1,2 f1dcfd43-a1c0.1
+  wrong: >-
+    092bce6f-da9f.5 daedcf57-dc9d.2,3 74138e1e-a518.1,2 5b78af01-f450.4
+    05729308-79b7.6
+  why: >-
+    53ec0f67-3321.1 92618e77-c3a8.6 daedcf57-dc9d.4 5fe526e7-8701.3,5
+    f5a746f8-a822.4
+  method: >-
+    277a6b65-1afa.6 53ec0f67-3321.3 c0488cd2-b838.3,4 0ec2bc7b-1190.1,2,3,4,6
+    5fec3b43-705d.1 cd193339-5e07.1 5fe526e7-8701.7 f5a746f8-a822.1,2,3
+    f1dcef13-f479.2,3,4 a07ed4a6-bab7.3,4,5,8,9 9275c04f-008c.2 ba04dcbc-00c7.6
+    de49d567-948d.1 8e463bed-fff7.3 9cc2bc03-a8bb.2,3,4
+  not_taken: >-
+    0ec2bc7b-1190.4 05729308-79b7.8 05432759-284c.3,4 fbee70bd-2f80.1,8,9
+    a07ed4a6-bab7.6,7
+  done: 037815e4-fb1a.1 ba04dcbc-00c7.1,3 05729308-79b7.7
+  worked: 2db0ebc9-a767.1 8e463bed-fff7.3
+  open: c61b7f1e-7584.5,6,7
+commits: >-
+  29a40812a8 the step in climb batch 44, 04d3f8648b the exception to P-150,
+  aff641eef5 the patches and the rehearsal
+workers: >-
+  a68fc94d21907bf9f measured, repaired and rehearsed, a01c5ce845869a1d6 looked
+  for earlier measurements, a26f6be5d6e533c23 the batch's worker,
+  a2fe500aa7460c746 its skeptic
+docs:
+  "reviews/workflow-redesign-2026-12-23/REPORT.md,
+  reviews/workflow-redesign-2026-12-23/evidence/01/\
+  step-7-one-program-at-a-time.md,
+  reviews/workflow-redesign-2026-12-23/evidence/09-queues/RESULT.md,
+  reviews/workflow-redesign-2026-12-23/evidence/09-queues/one-jvm/RESULT.md,
+  reviews/workflow-redesign-2026-12-23/evidence/09-queues/one-jvm/BUILT.md,
+  coordinator/evidence/climb-batch-44-rehearsal.md,
+  compile-ladder/rung-one-compile-after-another/REPORT.md,
+  compile-ladder/rung-one-compile-after-another/SKEPTIC.md,
+  reviews/batch-44-review.md"
+phases: 98, 99, 100
+kind: >-
+  gate that takes too long, a guess in place of a measurement, a bug worked
+  around

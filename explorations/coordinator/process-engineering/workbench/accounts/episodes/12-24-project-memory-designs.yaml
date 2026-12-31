@@ -1,0 +1,174 @@
+episode: >-
+  Project memory and a map of the outstanding work, designed afresh: three Opus
+  sessions that knew only a page on the problem came to nearly the same small
+  memory. A worker who knew the project attacked the designs with real cases,
+  and by that none can replace the record or the reading at the boot. The
+  designs were scrapped, six ideas of theirs were kept, and nothing was built
+when: 2026-12-24
+matter: >-
+  The curator still ended up as the project's memory. The coordinator read some
+  230K tokens at each boot, the reading after a compaction, and yet asked about
+  what was settled. The curator wanted two things: a page of memory as short
+  and dense as the one that the Claude app keeps about a person, and a way of
+  planning over the middle and long term that shows what depends on what.
+  Several approaches had failed before, so the curator wanted a fresh one. How
+  would Opus 5.6 organize this by itself, before it is biased towards the
+  existing system? But the problem had to be understood first.
+why: >-
+  A copy of the coordinator went through more than twenty earlier efforts since
+  September and collected 28 real questions, most of which the coordinator had
+  answered wrongly, late or only after a reminder. In 25 of them the answer had
+  stood in the files or the talk. By this history the trouble comes back for
+  six reasons. Text comes in by itself and leaves only when somebody cuts it. A
+  clean-up repairs the text and not the step that writes it. For each detail
+  there is a file, but for the picture of the whole there is none, so each
+  session builds its own from what it read last. What depends on what, and what
+  a piece of work is worth, is written nowhere, so each planning begins with a
+  new inventory, eleven so far. A search finds only the words that one guesses.
+  And a sentence in a skill does not change what a session does.
+method: >-
+  1. History before design. The copy had to say for each effort what it was for
+  and in whose words, its size then and now, what it did well and why it fell
+  short, and to recommend nothing. The 28 questions, each with its right answer
+  and the place where that stood, were to be the test of any new design. Both
+  are in `explorations/reviews/project-memory-2026-12-24/`, as HISTORY.md and
+  QUESTIONS.md.
+
+  2. A first trial was stopped by the curator after three minutes. It gave
+  three sessions the whole conversation and the list of commits, and asked each
+  to design the memory and the map and to build both. It had cost 6.8M tokens
+  by then, since the three had tools and started 24 workers of their own. The
+  coordinator then saw that it had made this too big. To learn how a fresh
+  session would organize it, the problem on one page is enough.
+
+  3. The small trial: three Opus sessions without any tools. Each got that page
+  and one request, to be answered in at most 5,000 characters. It asked what a
+  session has in front of it, who writes each part and when, what makes
+  something leave, what keeps it true, how a question finds its answer, where
+  the design will fail, and one filled example. All three together took a
+  minute and 22,500 tokens.
+
+  4. The attack, which the curator ordered. A fresh worker got the three
+  designs and was not told what the curator or the coordinator thought of them.
+  It had to know the project first: the real files with their sizes, some hours
+  of the talk, the history of step 1. For each part of a design it had to say
+  what happens "on the first day, after a week, after two months". It had to
+  take a real decision, a real fact, a real day and a real planning, "and show
+  the step at which it breaks". It also had to say what the project had already
+  tried and seen fail, what a design would destroy that works, and as plainly
+  what survives. It wrote some 300K tokens.
+result: >-
+  The three designs agreed almost entirely:
+
+  1. One page of fixed size that is always written anew. A new version replaces
+  the old one only if a fresh session that has it passes an exam of real
+  questions.
+
+  2. A cheap worker that adds the related decisions and facts to each message
+  of the curator.
+
+  3. One command to ask. A cheap worker behind it reads the titles of all
+  decisions and facts and picks by meaning.
+
+  4. A tool through which each question to the curator goes, and which refuses
+  it if the answer is on file.
+
+  5. A map of some 40 pieces of work as data, in which "can start now" is
+  computed.
+
+  The coordinator reported this agreement to the curator as a result. When the
+  curator ordered the attack, it took that back: none of the three knew the
+  project, so their agreement was no evidence. By the attack they were one
+  design in three wordings.
+
+  Where they broke, by the attack:
+
+  1. In two of the designs a cheap worker recognizes and files the curator's
+  decisions. It would fail on the first day. On 23 December even the
+  coordinator, with the whole talk in its context, had taken a remark for a go,
+  and a real approval of some thirteen pieces of work was the one word "Yes."
+
+  2. Two of them give a session one line for each decision. The line drops the
+  part that decides, such as an exception that stands in the text below the
+  title.
+
+  3. The third starts a session with no decisions at all. A start without the
+  facts and decisions read whole had been tried in autumn. It brought 19
+  avoidable corrections by the curator in 398 messages, against 2 in 202.
+
+  4. A map of 40 pieces is one week of this project: 51 had landed in six days,
+  and some 75 were open. It also lacks the relation that decides what goes into
+  one batch, namely which two pieces change the same code.
+
+  5. The designs keep small defects only as a number. That hides the one defect
+  which silently gives a wrong result.
+
+  6. The exam decides by chance. Of two equally good pages the new one would
+  score worse in four of ten cases.
+
+  7. To mark a fact as doubtful when its file changes would have missed two
+  thirds of the facts that were really edited.
+done: >-
+  The curator scrapped the designs. The test of the 28 questions was not run.
+  The attack was kept (`evidence/attack.md` in the same folder) for the six
+  ideas that survived it:
+
+  1. A search by meaning over all titles, which then opens the whole entry and
+  never answers from the title.
+
+  2. Related decisions shown when the coordinator is about to ask the curator
+  something, and not at each message of the curator's.
+
+  3. One page of a size that a tool enforces, for where the project stands,
+  read before the decisions and not in their place.
+
+  4. What waits for what as data, with "changes the same code" as a relation of
+  its own.
+
+  5. The closest older decisions shown when a new one is written.
+
+  6. After a miss, the repair of the step that lost something, and not of the
+  text.
+worked: >-
+  The page on the problem had named the sizes of the project, and still the
+  designs did not fit it. What the page had not told them was the pace of the
+  work, the way in which decisions are really spoken, and which of their parts
+  had already been tried and had failed. The outside view brought one idea that
+  the project had not had, the search over titles by meaning. The attack cost
+  one worker, and its real cases found what the agreement of the three had
+  hidden.
+open: >-
+  The matter itself: neither the page nor the map existed, and nothing was
+  started from the six ideas. How well a cheap model picks the right titles by
+  meaning was not known.
+
+  The curator had made this the main job of the session that morning. Within
+  hours the coordinator had let it drop from its list of open work. A Sonnet
+  reader that checked the morning's talk for lost points found this, and the
+  task went back on the list. There it waited for the workbench, the store of
+  the past conversation for studies that was being built that day. The
+  coordinator had put the page and the map last, after the workbench, the first
+  studies on it and summaries of the talk by subject. It told the curator that
+  this order was its own decision and not the curator's.
+from:
+  matter: >-
+    9b67a38f-1e86.17 90b3d47a-d0f0.1 1e602538-5cdf.1,2,4,5 0730d2e6-3da2.6
+  why: e9fc7b70-3bcf.1,3,4,7
+  method: >-
+    1e602538-5cdf.3 0730d2e6-3da2.9,10,11 e37ea55f-fb5a.5 8a2149c8-f0d0.3,4
+    def99601-8d52.1 072d2a2a-d2fc.1 22c4d0ce-ddee.3 57bd2d8f-e008.1
+    4b43198a-40a2.3
+  result: 072d2a2a-d2fc.2,3,4,5,6 57bd2d8f-e008.2 f3007a03-e083.1,2
+  done: 5598186d-3c8f.1 57bd2d8f-e008.3 f3007a03-e083.3,4,5
+  worked: 22c4d0ce-ddee.2 f1f0b902-ed1a.2
+  open: 1e602538-5cdf.7 b2ada917-9212.3,4 f9683570-78c3.2,3,4 ff73310b-9796.8,9
+commits: 185556e3dd the history and the questions, 449fefefbe the attack
+workers: a2da54ad87b64a39d the history, a002ebfdd21a018a6 the attack
+docs: >-
+  reviews/project-memory-2026-12-24/HISTORY.md,
+  reviews/project-memory-2026-12-24/QUESTIONS.md,
+  reviews/project-memory-2026-12-24/evidence/attack.md
+phases: 102
+kind: >-
+  memory of the project, planning, a design made without knowing the project,
+  an attack with real cases

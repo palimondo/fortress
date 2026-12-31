@@ -1,0 +1,128 @@
+episode: >-
+  Open points and promises that got lost in the talk: at the curator's wish
+  four days of conversation were taken apart into points by nine Sonnet readers
+  with one form, and one Opus worker held each open point against the
+  repository. Of 87 open points ten stood in no plan and on no list. It took 25
+  minutes and some 1.8M tokens
+when: 2026-12-23
+matter: >-
+  Since 19 December, when the second run of climb batch 42 had landed, more
+  topics had been opened than the curator or the coordinator could hold. Before
+  the next launch the curator wanted to be sure that nothing had got lost. They
+  asked for a worker who goes through the visible chat and sorts it by topic:
+  decisions open and closed, corrections, promises, each with links to the
+  probes and reports behind it. How to do it was left to the coordinator.
+wrong: >-
+  What the coordinator promises in the chat stands nowhere else until somebody
+  writes it down. That morning, at the curator's word, a copy of the
+  coordinator had looked through six hours of talk and found nine promises in
+  no file. One was that the next go has to name the launch, while the boot
+  note, which the coordinator reads after a compaction, still told it to launch
+  the next run by itself. Who does this check best had been tried on 19
+  December. A fresh Sonnet found 17 of 19 real gaps, a copy of the coordinator
+  8, and the two together 18. The coordinator had then told the curator that
+  the check waits with the other points for a later talk, and had never written
+  that down.
+method: >-
+  1. A script took the visible chat out of the transcript, 176 messages of the
+  curator, the coordinator's texts and the workers' reports, and cut it into
+  nine parts by time.
+
+  2. All readers got one form, a line of JSON for each point. Its fields: the
+  time; who; the kind; the topic, in the same words each time; what it was, in
+  one or two sentences that can be understood without the conversation; the
+  curator's words that carry it; what came of it within the part; open, closed
+  or replaced; on whom it waits; and the reports, commits and entries that it
+  names. The kinds: from the curator a question, an order, a decision, a
+  correction, an idea, a concern; from the coordinator an ask (it puts a
+  decision to the curator), a promise, a finding, a correction of its own; and
+  events, such as a landing.
+
+  3. Two rules made it complete without making it long. Each message of the
+  curator is in at least one point, a remark in passing too. Of the
+  coordinator's messages only what the curator would want to find again is
+  taken: asks, promises, results, corrections. The reader judges nothing that
+  the part does not show. The coordinator then compared by a script how many
+  messages of the curator each part held and how many points it had brought.
+
+  4. Nine Sonnet workers at medium effort read one part each and brought 661
+  points in under three minutes. Each reader had named its own topics, some 300
+  in all.
+
+  5. One Opus worker joined these into 45 topics under six themes, each with
+  its question, corrections, decision and result in order. It checked every
+  point that was still open "against the repository, not against the
+  conversation". So each became one of four: settled since; open, and written
+  where later work starts from; open and written nowhere; or overtaken. A
+  promise that nobody had kept counted as open, and so did an answer that the
+  curator had had no chance to read.
+
+  6. The report begins with the open points: first those that were written
+  nowhere, then those of which the curator had not heard, then the rest, sorted
+  by who has to act. The topics come below. It exists as a page for the phone,
+  as a report, and as data with a script that answers questions from it, all in
+  the folder `conversation-inventory-2026-12-23` below
+  `explorations/coordinator/process-engineering/`.
+
+  7. Another worker then took those of the ten points that needed no word of
+  the curator. It did what was owed or wrote it where the work on it starts,
+  with one commit for each.
+worked: >-
+  Of the 87 open points 30 waited for the curator, 22 for the talk on the batch
+  workflow, 20 for the coordinator, and 15 for other talks, running workers or
+  events. The ten that stood nowhere were real. The report on why
+  `RationalTest` compiles slowly lay only on a branch. The change that the
+  study of INDEX had put first was not built. Nobody knew why the backup of the
+  transcripts had dropped a month. The worker of step 7 found that cause, and
+  the month was brought back. When the curator read this last point in the
+  inventory, they pointed out that a skill already explains the start of it: in
+  a container that has been rebuilt, the session's transcript begins shortened.
+
+  The part on the batch workflow set the curator's words beside the study that
+  was to improve the workflow, and showed what the study lacked, such as that a
+  launch needs a go that names it, or that the curator sees before a launch
+  what the batch decides and deletes. The talk that evening took these up.
+failed: >-
+  Knowing the open points did not keep the coordinator from asking about them
+  wrongly. The same evening it put two questions to the curator as if both were
+  open. One, whether climb batch 43 is closed with its first run, was only
+  bookkeeping and had never been discussed. The other came from the inventory's
+  own list: what `=` answers between an integer and a decimal number for which
+  the library has no common type, such as a `ZZ64` 3 and an `RR64` 3.0. The
+  coordinator asked it at length, without saying that the curator's rule on `=`
+  had landed that morning and that only this corner was left. The curator
+  believed that all of it was decided, found the question stressful, and after
+  a few more messages told the coordinator to compact its context. So a list of
+  open points has to say of each what is settled around it, and whether the
+  coordinator can decide it by itself.
+open: >-
+  Each such check was made on the curator's word, and no step of the work
+  repeats it. The advice of 19 December, a copy of the coordinator every few
+  turns and a fresh Sonnet reader before a compaction or after a landing, now
+  stood on the held list for a talk on tools. "Written nowhere" rested on a
+  search by words, so by the worker's own report a point can be called lost
+  although a file holds it in other words. Nor does the inventory show what the
+  curator has read.
+from:
+  matter: feb8cc62-6c4e.1,2,3,4,5,7
+  wrong: df7170e3-c758.1,3 c695d03c-93d6.1,3,10,11,12,14
+  method: 90f9b9b7-a374.2,3,4,5,6,7,8 f8e59dbe-63c7.8
+  worked: f5a746f8-a822.8,9 b716e0c6-0bcd.1 9bb6f5c8-2bd7.1,3,4,5
+  failed: >-
+    b9cfa86c-e92c.1 121058b4-8aad.1 c72a8a32-5f93.5 71d9c36b-f550.2,3
+    28808103-e606.1,2,4 3f594e02-ef2a.1 5890d475-b25c.2
+  open: c695d03c-93d6.8,13
+commits: >-
+  02b89733a2 the inventory, 1abc4e0540 b27928a146 118cc610d1 d2bb4e010b
+  baa1f61594 the points of step 7, ab7dbd255f the held list
+workers: >-
+  a989975d5a3dd215f the copy in the morning, a4d8b2041907a39fc one of the nine
+  readers, a6e77e581f8bdd26c the joining and the check, a41c240e9a162a1a1 the
+  points of step 7, afdbb4e2b2b348238 the backup's lost month
+docs: >-
+  coordinator/process-engineering/conversation-inventory-2026-12-23/REPORT.md,
+  reviews/self-check-readers-2026-12-19.md
+phases: 98, 100
+kind: >-
+  promises lost in the talk, inventory of what is open, many readers with one
+  form

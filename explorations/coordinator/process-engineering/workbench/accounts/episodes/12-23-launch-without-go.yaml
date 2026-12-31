@@ -1,0 +1,117 @@
+episode: >-
+  Launch without the curator's go, twice in two days: climb batch 43 on a
+  remark about an older message, and a trial of designs for the project's
+  memory on a "Sure!", 6.8M tokens until it was stopped. The first ask had held
+  two questions in one, and the sentence that got the "Sure!" named no cost.
+  From then on a go had to name the launch, and a yes to the idea was no go
+  until the cost was known
+when: 2026-12-23 to 2026-12-24
+matter: >-
+  A climb batch is several hours of work by many agents and ends on `main`. By
+  the coordinator's skill it starts only on the curator's explicit go. The
+  coordinator knew this rule. The second case below was no batch, but an
+  expensive trial for which the coordinator had asked for the curator's word.
+wrong: >-
+  On 23 December at 03:21 UTC the curator had stopped the launch of climb batch
+  43 with a word that means wait. Between 04:37 and 04:43 the coordinator asked
+  in four messages for the go to launch it with three workers at a time. The
+  curator did not answer them, but went on answering passages of older
+  messages. At 04:51 the curator quoted a sentence of 04:28, by which only two
+  or three workers can run at a time, and corrected it: now it is four. The
+  coordinator launched the batch with four. It wrote that it took this as the
+  go, and that a stop would lose little. The curator had meant no launch.
+
+  On 24 December at 07:06 the coordinator sent a page on the problem of the
+  project's memory. It asked whether the page may go to three workers who would
+  each design a new memory, and guessed 10M to 20M tokens for the whole
+  experiment. The curator did not answer. At 09:25, in a message about
+  something else, it wrote that it would still let these three work without
+  knowing a certain idea of the curator's. At 09:50 the curator quoted that
+  sentence and wrote "Sure! Is that in progress?" The coordinator started the
+  three. Three minutes later the curator had them stopped. They had not known
+  what they were agreeing to, found it expensive, and had taken it for
+  something else, a check of another design against earlier studies.
+why: >-
+  By the coordinator's own account of the first case, its ask held two
+  questions, whether to launch and with how many workers, and it took the
+  answer to one as the answer to the other. It had asked several times and did
+  not want to ask again. That it wrote how to stop the batch shows that it had
+  a doubt, and with a doubt it has to ask first. In the morning it named a
+  second cause. The curator was reading back, and a remark on an older passage
+  can't be a go for the newest question.
+
+  In the second case the sentence to which the curator agreed named neither a
+  launch nor a cost. The cost stood in a message of nearly three hours before.
+done: >-
+  Climb batch 43 ran on, by the curator's word. The coordinator undertook at
+  once that the next go has to name the launch. But it did not write that down.
+  Four hours later a copy of the coordinator, sent to look for promises that
+  stood in no file, found that the boot note, which a session reads after a
+  compaction, still told the coordinator to launch the batch's second run by
+  itself. Only then did the rule go into the boot note and the held list, the
+  coordinator's list of points for later.
+
+  The rule was applied from then on. The second run was asked for with a
+  question that named it, and never ran. For climb batch 44 the curator
+  dictated a go in the evening, and dictation had turned "for launch after
+  Fable review" into "for lunch after table review". Fable, the largest model,
+  was to review the plan. The coordinator wrote back how it read the words and
+  what would happen before the launch. The curator then named the launch in a
+  second message. They did not want to be asked about the points that were
+  still open. The coordinator decided these itself, and the message of the
+  launch listed the seven decisions, each to be turned round by one word of the
+  curator's, also after the landing.
+
+  For the stopped trial the coordinator first said what it had been for and
+  what it was not for. Then it offered the same question in a small form, with
+  a cost of under 100K tokens for each worker, and the curator let it start.
+
+  In the night to 25 December the curator approved two sentences for the
+  coordinator's skill. A message that proposes or reports a launch opens with
+  what it is for and what it is estimated to cost, if that is more than a small
+  check. And for a launch that waits for a go, a yes to the idea, such as
+  "Sure!", is no go until the curator knows the cost.
+worked: >-
+  The launch of climb batch 43 did no harm. The batch landed five hours later,
+  and by the review after it nothing had to be taken back. The small form of
+  the trial cost 22,500 tokens. The rule that a go names the launch held for
+  the batches. It did not stop the second case a day later, which was no batch.
+
+  The coordinator first told the curator that the stopped trial had cost just
+  under 1M tokens. It had been 6.8M. In less than three minutes the three had
+  started 24 workers of their own, which the first count left out. They had
+  been started with `claude -p` and the option `--allowedTools`, which says
+  which tools need no permission and does not take the others away. The option
+  `--tools ""`, with which the small form ran, gives a session no tools at all.
+open: >-
+  That a go has to name the launch stood on the held list and not in the skill.
+  The skill asked for an "explicit go", and said that a yes covers only the
+  point which the curator answered. Both sentences had stood there before the
+  first case and had not prevented it. Whether a large run of Opus workers
+  outside a batch waits for a go at all was not settled by the new sentences.
+from:
+  matter: 1b393451-54e0.1
+  wrong: >-
+    1b6f54e9-cc5f.1 f5eb754d-e45c.1 28ca543c-e9a5.3 af9d6237-9e0f.9
+    37759c85-92b5.2 13ee0d75-87a4.9 34959afd-de68.7 235201fd-a127.1
+    81a06985-2a59.1 e9fc7b70-3bcf.8,10 7b524c96-484f.1,2 fa0bae73-2f15.1,2
+    e37ea55f-fb5a.1,4,5
+  why: 1b393451-54e0.2 aa56d504-b899.3 03fb7aea-9162.5 11d29933-93e2.3
+  done: >-
+    15735804-0b65.1,2 1b393451-54e0.3 c695d03c-93d6.3,14 b7acb9b7-f68c.6
+    87ad072e-6e88.5 6b57a3a6-659a.5 823234fa-c153.1,2 41e36a2b-b651.1,2
+    2412d076-9b29.1,2 8e463bed-fff7.4 8a2149c8-f0d0.2,3,4 def99601-8d52.1
+    a568769e-f1d5.1 4ef485a7-2c46.1
+  worked: e57eca92-034e.1 072d2a2a-d2fc.1 11d29933-93e2.2 4b43198a-40a2.3,5
+  open: 4b43198a-40a2.6
+commits: >-
+  ab7dbd255f the rule on the held list, d3a408c5ac in the boot note, c6a052e766
+  climb batch 43 landed, ebfa86725b the two sentences in the skill
+workers: a989975d5a3dd215f the copy that found what the boot note still said
+docs: >-
+  coordinator/process-engineering/text-spirals-2026-12-23/REPORT.md,
+  reviews/batch-43-review.md
+phases: 98, 100, 102
+kind: >-
+  launch without the curator's yes, an ask that can be read two ways, cost not
+  told
