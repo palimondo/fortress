@@ -7,7 +7,7 @@ Each event hangs on the last message or text of the talk before it, so it joins 
   events.py FROM TO               the events of a span, in order of time
 
 A line: {"id": the last record of the talk before it, "timestamp": when, "event": "launched" or "landed" or "changed", "of": what, "commit":
-the first ten digits, "subject": of the commit, "to": the run}. "landed" is the commit that brought the gate's summary of a batch, or its
+the first ten digits, "subject": of the commit, "runId": the run}. "landed" is the commit that brought the gate's summary of a batch, or its
 record where there was no such summary yet. "changed" is a commit on what steers: a skill, a hook, the batch's script, manual or roles, CLAUDE.md.
 Launches come from the lens "runs". Nothing here is judged.
 """
@@ -39,7 +39,7 @@ def found():
     for f in glob.glob(LENSES + 'runs/*.jsonl'):
         for r in map(json.loads, list(open(f))[1:]):
             t = next((t.ts for t in T if t.id == r['id']), None)
-            out.append({'id': r['id'], 'timestamp': t, 'event': 'launched', 'of': r['name'], 'to': r['runId']})
+            out.append({'id': r['id'], 'timestamp': t, 'event': 'launched', 'of': r['name'], 'runId': r['runId']})
     calls = {}
     if any(e['timestamp'] is None for e in out):                          # a launch is a call, and the conversation has its time
         want = {e['id'] for e in out if e['timestamp'] is None}
@@ -100,8 +100,11 @@ def days():
 if __name__ == '__main__':
     a = sys.argv[1:]
     if a == ['--lines']:
+        parts = B.W.everything()[0]                                       # --put takes no part that goes on
+        part = {t.id: parts[t.part] for t in B.texts()}
         for e in found():
-            print(json.dumps(e, ensure_ascii=False))
+            if not part[e['id']].open:
+                print(json.dumps(e, ensure_ascii=False))
     elif len(a) == 2:
         for e in stored():
             if a[0] <= e['timestamp'][:len(a[0])] and e['timestamp'][:len(a[1])] <= a[1]:
