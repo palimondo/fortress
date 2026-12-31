@@ -30,7 +30,7 @@ For the curator, through the coordinating session, as decisions not taken:
 Draft rows, the program run first:
 
 - `dispatch`: a generic function runs at a type that does not satisfy its own bound, on both paths, without an error (`trial/FBound.fss`). Walk's half stays open after the probe.
-- `dispatch`: walk is the wrong one at edge case V5, `DeVarargsBesideGenericOne`, unless a row has it.
+- `dispatch`: walk is the wrong one at edge case V5, `DeVarargsBesideGenericOne`: that is R-1505, no new row.
 - `takes`: walk dies at `cnt(xs: (String, ZZ32)...)` with one pair (`programs/RPairToVarargs.fss`), unless it is R-1723's half.
 - `takes`: R-1510's sentence on walk is stale.
 
