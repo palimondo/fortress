@@ -1,0 +1,4 @@
+{"lens": "files", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-b5a535e1-6f68", "on": {"conversation": "open"}, "by": "lenses.py@055814f943", "made": "2026-12-31T22:34Z"}
+{"id": "819cc824-2912", "timestamp": "2026-12-31T22:33:45.114Z", "file": ".claude/skills/coordinator/SKILL.md", "version": "2ab4cccaa637", "how": "given"}
+{"id": "819cc824-2912", "timestamp": "2026-12-31T22:33:45.114Z", "file": ".claude/skills/fortress-repo/SKILL.md", "version": "4a2782c3cc3e", "how": "given"}
+{"id": "819cc824-2912", "timestamp": "2026-12-31T22:33:45.114Z", "file": ".claude/skills/workflow-authoring/SKILL.md", "how": "given"}
