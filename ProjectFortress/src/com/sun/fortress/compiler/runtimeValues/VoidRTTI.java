@@ -11,8 +11,7 @@ abstract public class VoidRTTI extends RTTI {
 	}
 	
 	public boolean runtimeSupertypeOf(RTTI other) {
-        if (other instanceof VoidRTTI) return true;
-		return false;
+        return other instanceof VoidRTTI || super.runtimeSupertypeOf(other);
     }
 	
 	public String className() {

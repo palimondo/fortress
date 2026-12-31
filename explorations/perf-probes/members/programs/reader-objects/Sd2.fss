@@ -1,0 +1,17 @@
+(* the positional rule where it refuses: own parameters crossed below a type of other parameters *)
+component Sd2
+export Executable
+trait Two[\A extends Any\]
+    pick[\T extends Any, U extends Any\](self, t: T, u: U): T
+end
+object Crossed[\C extends Any, D extends Any\](c: C, d: D) extends Two[\D\]
+    pick[\V extends Any, W extends Any\](self, w: W, v: V): W = w
+end
+trait Res[\A extends Any\]
+    res[\T extends Any\](self, t: T): A
+end
+object WrongRes[\C extends Any, D extends Any\](c: C, d: D) extends Res[\D\]
+    res[\T extends Any\](self, t: T): C = c
+end
+run(): () = ()
+end

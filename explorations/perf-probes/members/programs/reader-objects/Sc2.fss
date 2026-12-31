@@ -1,0 +1,14 @@
+component Sc2
+export Executable
+trait S
+    str(): String
+end
+b1[\bool p\](n: ZZ32): S = object extends S
+      str(): String = (if p then "yes" else "no" end) || n
+    end
+b2[\bool p\](n: ZZ32): String = (if p then "yes" else "no" end) || n
+run(): () = do
+    println(b2[\true\](4))
+    println(b1[\true\](4).str())
+end
+end

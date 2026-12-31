@@ -117,6 +117,10 @@ public class MethodInstantiater extends MethodVisitor {
         case UNION:
             break;
         default:
+            if (stem.equals(Naming.INTERNAL_BOTTOM)) {
+                mv.visitFieldInsn(Opcodes.GETSTATIC, Naming.BOTTOM_RTTI_CONTAINER_TYPE, Naming.RTTI_SINGLETON, Naming.RTTI_CONTAINER_DESC);
+                return;
+            }
             if (!owner.hasBrackets()) {
                 singletonReference(stem);
                 return;

@@ -1,0 +1,30 @@
+(* one library: a generator, a reduction, an array captured, comparison *)
+component Rj1
+export Executable
+upTo[\T\](n: ZZ32, f: ZZ32 -> T): Generator[\T\] = object extends Generator[\T\]
+       generate[\R\](r: Reduction[\R\], body: T -> R): R = (0#n).generate[\R\](r, fn (i: ZZ32): R => body(f(i)))
+    end
+summed(a: Array[\ZZ32, ZZ32\]): ZZ32 = do
+    var b: Array[\ZZ32, ZZ32\] = a
+    o = object extends Generator[\ZZ32\]
+         generate[\R\](r: Reduction[\R\], body: ZZ32 -> R): R = do
+               b[0] := b[0] + 1
+               b[1] += 10
+               (0#3).generate[\R\](r, fn (i: ZZ32): R => body(b[i]))
+             end
+       end
+    SUM[x <- o] x
+end
+object Key(k: ZZ32) extends StandardTotalOrder[\Key\]
+    opr =(self, o: Key): Boolean = k = o.k
+    opr <(self, o: Key): Boolean = k < o.k
+end
+run(): () = do
+    println(SUM[x <- upTo[\ZZ32\](5, fn (i: ZZ32): ZZ32 => i i)] x)
+    a = array[\ZZ32\](3).fill(5)
+    println(summed(a))
+    println(a[0] + a[1])
+    println(BIG MAX[x <- upTo[\ZZ32\](5, fn (i: ZZ32): ZZ32 => 10 - i)] x)
+    println((Key(3) MAX Key(4)).k)
+end
+end

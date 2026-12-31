@@ -1,0 +1,56 @@
+(* operator and boolean parameters, a self-typed trait, conditions *)
+component Re2
+export Executable
+trait Cell[\X extends Any\]
+    got(): X
+end
+trait Joined[\T extends Joined[\T, OP\], opr OP\]
+    opr OP(self, other: T): T
+    folded(ts: T): Cell[\T\] = do
+         me = self
+         object extends Cell[\T\]
+           got(): T = me OP ts
+         end
+      end
+end
+object W(v: ZZ32) extends Joined[\W, OPLUS\]
+    opr OPLUS(self, other: W): W = W(v + other.v)
+end
+trait Cmp[\T extends Cmp[\T\]\]
+    less(o: T): Boolean
+    smaller(o: T): Cell[\T\] = do
+         me: T = self
+         object extends Cell[\T\]
+           got(): T = if me.less(o) then me else o end
+         end
+      end
+    smaller2(o: T): Cell[\T\] = object extends Cell[\T\]
+           got(): T = if less(o) then o else o end
+         end
+end
+object I(v: ZZ32) extends Cmp[\I\]
+    less(o: I): Boolean = v < o.v
+end
+trait Heavy
+    weighs(): ZZ32
+end
+object Stone(w: ZZ32) extends Heavy
+    weighs(): ZZ32 = w
+end
+object Box[\T extends Object\](t: T)
+    weigher(): Cell[\ZZ32\] where { T extends Heavy } = object extends Cell[\ZZ32\]
+           got(): ZZ32 = t.weighs()
+        end
+end
+wh[\T extends Object\](t: T): Cell[\ZZ32\] where { T extends Heavy } = object extends Cell[\ZZ32\]
+           got(): ZZ32 = t.weighs() + 1
+        end
+run(): () = do
+    println(W(3).folded(W(4)).got().v)
+    println(I(3).smaller(I(4)).got().v)
+    println(I(5).smaller(I(4)).got().v)
+    println(I(5).smaller2(I(4)).got().v)
+    println(Box[\Stone\](Stone(9)).weigher().got())
+    println(wh[\Stone\](Stone(9)).got())
+end
+end

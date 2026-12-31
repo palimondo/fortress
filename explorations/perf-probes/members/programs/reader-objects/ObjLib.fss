@@ -1,0 +1,39 @@
+component ObjLib
+export ObjLib
+trait Step
+    step(k: ZZ32): ZZ32
+end
+trait Cell[\X extends Any\]
+    got(): X
+    times(self, k: ZZ32): String
+end
+trait Source[\T extends Any\]
+    src(): T
+    cell(): Cell[\T\] = object extends Cell[\T\]
+           got(): T = src()
+           times(self, k: ZZ32): String = "cell" || k
+        end
+    changing(): Step = do
+           var n: ZZ32 = 0
+           object extends Step
+              step(k: ZZ32): ZZ32 = do n := n + k; n end
+           end
+        end
+    pair[\U extends Any\](u: U): Cell[\(T, U)\] = object extends Cell[\(T, U)\]
+           got(): (T, U) = (src(), u)
+           times(self, k: ZZ32): String = "pair" || k
+        end
+end
+object Keeper[\T extends Any, nat n\](t: T) extends Source[\T\]
+    src(): T = t
+end
+plain(k: ZZ32): Step = object extends Step
+       step(j: ZZ32): ZZ32 = helper(j) + k
+     end
+helper(j: ZZ32): ZZ32 = 10 j
+gen[\T extends Any\](t: T): Cell[\T\] = object extends Cell[\T\]
+           got(): T = t
+           times(self, k: ZZ32): String = "gen" || k
+        end
+kept: Step = plain(70)
+end

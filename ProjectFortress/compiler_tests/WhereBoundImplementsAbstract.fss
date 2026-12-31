@@ -1,4 +1,4 @@
-(* An object's generic method whose where clause bounds its static parameter implements the abstract method that has the same bound in its header, and a call through the trait runs it. *)
+(* An object's generic method whose where clause bounds its static parameter implements the abstract method that has the same bound in its header, and a call through the trait runs it. An object's method whose where clause bounds the object's static parameter implements an abstract method that the object has under the same condition or a narrower one. *)
 component WhereBoundImplementsAbstract
 export Executable
 
@@ -14,9 +14,35 @@ object O() extends T
   m[\U\](u: U): String where { U extends A } = "O"
 end
 
+trait Sized
+  size(): ZZ32
+  mag(self): ZZ32
+end
+trait Nearer extends A end
+object C extends Nearer end
+object Same[\E\](e: E) extends { Sized where { E extends A } }
+  size(): ZZ32 where { E extends A } = 1
+  mag(self): ZZ32 where { E extends A } = 10
+end
+object Wider[\E\](e: E) extends { Sized where { E extends Nearer } }
+  size(): ZZ32 where { E extends A } = 2
+  mag(self): ZZ32 where { E extends A } = 20
+end
+trait Between[\E\] extends { Sized where { E extends A } }
+  size(): ZZ32 where { E extends A } = 3
+  mag(self): ZZ32 where { E extends A } = 30
+end
+object Below[\E\](e: E) extends Between[\E\] end
+sizes(s: Sized): ZZ32 = s.size() + mag(s)
+ofSame[\E extends A\](e: E): ZZ32 = sizes(Same[\E\](e))
+
 run(): () = do
   t: T = O()
   assert(t.m(B()), "O", "traits.tex, section \"Method Declarations\": O's m implements T's abstract m")
+  assert(sizes(Same[\B\](B())), 11, "a method and a functional method under the entry's condition")
+  assert(sizes(Wider[\C\](C)), 22, "under a wider condition")
+  assert(sizes(Below[\B\](B())), 33, "in a trait, for an object below it")
+  assert(ofSame(B()), 11, "inside a generic function whose bound gives the condition")
   println("PASS")
 end
 

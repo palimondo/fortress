@@ -1,0 +1,45 @@
+(* a dotted generic method, a functional generic method; a method with varargs; a setter and subscript set *)
+component Rl3
+export Executable
+trait M
+    gen[\T extends Any\](t: T): String
+    va(xs: ZZ32...): ZZ32
+    fg[\T extends Any\](self, t: T): T
+end
+mk(n: ZZ32): M = do
+    var calls: ZZ32 = 0
+    object extends M
+       gen[\T extends Any\](t: T): String = do
+            calls := calls + 1
+            i = object extends M
+                 gen[\U extends Any\](u: U): String = "inner" || calls || n || u
+                 va(xs: ZZ32...): ZZ32 = 0
+                 fg[\U extends Any\](self, u: U): U = u
+               end
+            i.gen[\T\](t) || t
+          end
+       va(xs: ZZ32...): ZZ32 = do
+            var s: ZZ32 = 0
+            for x <- seq(xs) do s := s + x + n; calls := calls + 1 end
+            s + calls
+          end
+       fg[\T extends Any\](self, t: T): T = do calls := calls + 1; t end
+    end
+  end
+vaOuter(xs: ZZ32...): () -> ZZ32 = do
+    o = object extends M
+       gen[\T extends Any\](t: T): String = ""
+       va(ys: ZZ32...): ZZ32 = |xs| + |ys|
+       fg[\T extends Any\](self, t: T): T = t
+      end
+    fn (): ZZ32 => o.va(1, 2)
+  end
+run(): () = do
+    m = mk(5)
+    println(m.gen[\String\]("t")); println(m.gen(3))
+    println(m.va(1, 2, 3))
+    println(fg[\ZZ32\](m, 4))
+    println(m.va())
+    println(vaOuter(4, 5, 6)())
+end
+end

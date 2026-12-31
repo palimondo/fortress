@@ -1,4 +1,4 @@
-(* A call whose argument breaks the function's own where constraint is refused: a String does not extend Shows. *)
+(* A call whose argument breaks the function's own where constraint is refused: a String does not extend Shows. So is a call of a functional method or an operator whose where clause constrains its object's static parameter, also at a type variable without a bound. *)
 component XXXWhereBoundFunctionCall
 export Executable
 
@@ -7,7 +7,17 @@ trait Shows
 end
 
 g[\U\](u: U): String where { U extends Shows } = u.show()
+object Holder[\T\](x: T)
+  told(self): String where { T extends Shows } = self.x.show()
+  opr OPLUS(self, o: Holder[\T\]): String where { T extends Shows } = self.x.show() || o.x.show()
+end
+atVariable[\V\](h: Holder[\V\]): String = told(h)
 
-run(): () = println(g("s"))
+run(): () = do
+    println(g("s"))
+    h = Holder[\String\]("s")
+    println(told(h))
+    println(h OPLUS h)
+  end
 
 end

@@ -1,0 +1,35 @@
+component Re1
+import ObjLib.{...}
+export Executable
+trait Own
+    step(k: ZZ32): ZZ32
+end
+object Mine extends Source[\String\]
+    src(): String = "mine"
+end
+object MineG[\Q extends Any\](q: Q) extends Source[\Q\]
+    src(): Q = q
+end
+local[\T extends Any\](t: T): Cell[\Cell[\T\]\] = object extends Cell[\Cell[\T\]\]
+           got(): Cell[\T\] = object extends Cell[\T\]
+                 got(): T = t
+                 times(self, k: ZZ32): String = "in" || k
+               end
+           times(self, k: ZZ32): String = "out" || k
+        end
+run(): () = do
+    println(Mine.cell().got())
+    println(times(Mine.cell(), 1))
+    c = Mine.changing()
+    println(c.step(1)); println(c.step(1)); println(Mine.changing().step(1))
+    (a, b) = Mine.pair[\ZZ32\](5).got()
+    println(a || b)
+    println(times(Mine.pair[\ZZ32\](5), 2))
+    println(MineG[\ZZ32\](6).cell().got())
+    println(Keeper[\ZZ32, 3\](8).cell().got())
+    println(plain(3).step(2))
+    println(times(gen[\String\]("x"), 3) || gen[\String\]("x").got())
+    println(kept.step(1))
+    println(times(local[\String\]("l"), 4) || times(local[\String\]("l").got(), 5) || local[\String\]("l").got().got())
+end
+end

@@ -1,0 +1,16 @@
+component We1
+export Executable
+trait Two[\A extends Any, B extends Any\]
+    pick[\T extends Any\](self, t: T): String
+end
+object Turned[\C extends Any, D extends Any\](c: C, d: D) extends Two[\D, C\]
+    pick[\U extends Any\](self, u: U): String = "own"
+end
+object Same[\C extends Any, D extends Any\](c: C, d: D) extends Two[\C, D\]
+    pick[\U extends Any\](self, u: U): String = "own"
+end
+run(): () = do
+    println(pick[\ZZ32\](Same[\ZZ32, String\](1, "d"), 2))
+    println(pick[\ZZ32\](Turned[\ZZ32, String\](1, "d"), 2))
+end
+end

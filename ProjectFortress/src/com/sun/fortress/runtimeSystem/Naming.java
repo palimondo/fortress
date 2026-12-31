@@ -177,6 +177,7 @@ public class Naming {
     public final static String RTTI_CONTAINER_ARRAY_DESC = "[L" + RTTI_CONTAINER_TYPE + ";";
     public final static String STATIC_PARAMETER_GETTER_SIG = "()" + RTTI_CONTAINER_DESC;
     public final static String VOID_RTTI_CONTAINER_TYPE = RT_VALUES_PKG + "VoidRTTI";
+    public final static String BOTTOM_RTTI_CONTAINER_TYPE = RT_VALUES_PKG + "RTTIbottom";
     public final static String SIZE_RTTI_CONTAINER_TYPE = RT_VALUES_PKG + "RTTIsize";
     public final static String SIZE_RTTI_FACTORY = "of";
     public final static String RTTI_SUBTYPE_METHOD_SIG = "(" + RTTI_CONTAINER_DESC + ")Z";
@@ -207,6 +208,9 @@ public class Naming {
     public static final String UP_INDEX = "\u261d"; // Special static parameter for static type of self in generic method invocation
     
     public static final String BOTTOM = "\u2620"; // Bottom --  skull and crossbones
+
+    /** The class that stands for BottomType, which has no values; as a static argument it names that type alone. */
+    public static final String INTERNAL_BOTTOM = "java/lang/Object";
     
     /* Enter is used in calculated references for nat args appearing
      * within uninstantiated generics.  Calculations are converted to RPN,

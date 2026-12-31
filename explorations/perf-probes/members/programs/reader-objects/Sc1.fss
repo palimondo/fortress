@@ -1,0 +1,12 @@
+component Sc1
+export Executable
+trait S
+    str(): String
+end
+object D[\bool p\](n: ZZ32) extends S
+      str(): String = (if p then "yes" else "no" end) || n
+end
+run(): () = do
+    println(D[\true\](4).str())
+end
+end

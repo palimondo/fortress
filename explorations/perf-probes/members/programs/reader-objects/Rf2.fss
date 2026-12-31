@@ -1,0 +1,14 @@
+(* a top-level test and property *)
+component Rf2
+export Executable
+trait S
+    step(k: ZZ32): ZZ32
+end
+test tst(): () = do i: ZZ32 = 3
+     o = object extends S
+          step(k: ZZ32): ZZ32 = i + k
+        end
+     assert(o.step(1), i + 1, "test")
+   end
+run(): () = println("PASS")
+end

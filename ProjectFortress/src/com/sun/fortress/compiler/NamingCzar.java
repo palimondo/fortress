@@ -219,7 +219,7 @@ public class NamingCzar {
     public static final String internalFortressZZ32Vector   = makeFortressInternal("ZZ32Vector");
     public static final String internalFortressStringVector   = makeFortressInternal("StringVector");
     public static final String internalFortressVoid   = makeFortressInternal("Void");
-    public static final String internalFortressBottom   = "java/lang/Object"; // internalFortressVoid; // Naming.BOTTOM;
+    public static final String internalFortressBottom   = Naming.INTERNAL_BOTTOM; // internalFortressVoid; // Naming.BOTTOM;
 
     // fortress interpreter types: type descriptors
     public static final String descFortressZZ  = Naming.internalToDesc(internalFortressZZ);
@@ -1226,7 +1226,7 @@ public class NamingCzar {
             // than Object.  The tickling example is a FnExpr
             // with return type Bottom.
 
-            return "java/lang/Object";
+            return internalFortressBottom;
 
         } else
             throw new CompilerError(t, " How did we get here? type = " +

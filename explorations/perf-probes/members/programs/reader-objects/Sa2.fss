@@ -1,0 +1,62 @@
+(* getters' and setters' where clauses: right uses *)
+component Sa2
+export Executable
+trait Shows
+    show(): String
+end
+object Word(n: ZZ32) extends Shows
+    show(): String = "word" || n
+end
+trait Has[\T extends Object\]
+    getter x(): T
+    getter shown(): String where { T extends Shows } = self.x.show()
+    getter count(): ZZ32 where { T extends Shows }
+    setter count(k: ZZ32): () where { T extends Shows }
+end
+object H[\T extends Object\](y: T) extends Has[\T\]
+    var c: ZZ32 = 0
+    getter x(): T = y
+    getter count(): ZZ32 where { T extends Shows } = c + 0
+    setter count(k: ZZ32): () where { T extends Shows } = c := k + 100
+end
+trait Sub[\S extends Shows\] extends Has[\S\] 
+    twice(): String = self.shown || self.shown
+end
+object SubH[\S extends Shows\](y: S) extends Sub[\S\]
+    var c: ZZ32 = 1
+    getter x(): S = y
+    getter count(): ZZ32 = c + 0
+    setter count(k: ZZ32): () = c := k
+end
+inGeneric[\Q extends Shows\](q: Q): String = do
+    h = H[\Q\](q)
+    h.count := 3
+    h.count += 1
+    h.shown || h.count
+  end
+under[\Q extends Object\](h: Has[\Q\]): String where { Q extends Shows } = h.shown
+viaObj[\Q extends Shows\](q: Q): String = do
+    h = H[\Q\](q)
+    o = object extends Shows
+          show(): String = do h.count := h.count + 1; h.shown || h.count end
+        end
+    o1 = o.show()
+    o2 = o.show()
+    o1 || o2
+  end
+run(): () = do
+    h = H[\Word\](Word(1))
+    println(h.shown)
+    h.count := 5
+    println(h.count)
+    h.count += 5
+    println(h.count)
+    println(inGeneric(Word(2)))
+    println(under(H[\Word\](Word(3))))
+    println(viaObj(Word(4)))
+    s = SubH[\Word\](Word(5))
+    println(s.twice())
+    s.count := 8
+    println(s.count)
+end
+end

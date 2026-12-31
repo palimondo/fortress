@@ -1,5 +1,5 @@
 (* Two lists of pairs compare by List's =, element by element, compiled under the one library's selection. *)
-component XXXOneLibraryRunListOfPairsEquality
+component OneLibraryRunListOfPairsEquality
 import List.{...}
 export Executable
 

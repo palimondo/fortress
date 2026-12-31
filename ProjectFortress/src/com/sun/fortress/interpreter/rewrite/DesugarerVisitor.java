@@ -956,6 +956,50 @@ public class DesugarerVisitor extends NodeUpdateVisitor implements HasRewrites {
         return n;
     }
 
+    /**
+     * Notes as used the static parameters that an object expression names, and those that
+     * the bounds of the used ones name: the expression is made generic in them before the
+     * visit of its members notes them.
+     */
+    private void noteGenericParametersOf(ObjectExpr oe) {
+        final Set<String> noted = new HashSet<String>();
+        NodeDepthFirstVisitor_void names = new NodeDepthFirstVisitor_void() {
+            private void note(Id id) {
+                if (id.getApiName().isSome()) return;
+                String s = NodeUtil.nameString(id);
+                StaticParam tp = visibleGenericParameters.get(s);
+                if (tp == null || !noted.add(s)) return;
+                usedGenericParameters.put(s, tp);
+                tp.accept(this);
+            }
+
+            @Override
+            public void forVarType(VarType that) {
+                note(that.getName());
+            }
+
+            @Override
+            public void forIntRef(IntRef that) {
+                note(that.getName());
+            }
+
+            @Override
+            public void forBoolRef(BoolRef that) {
+                note(that.getName());
+            }
+
+            @Override
+            public void forVarRef(VarRef that) {
+                note(that.getVarId());
+                super.forVarRef(that);
+            }
+        };
+        oe.accept(names);
+        for (StaticParam tp : new ArrayList<StaticParam>(usedGenericParameters.values())) {
+            tp.accept(names);
+        }
+    }
+
     @Override
     public Node forObjectExpr(ObjectExpr oe) {
         // TODO wip
@@ -964,6 +1008,7 @@ public class DesugarerVisitor extends NodeUpdateVisitor implements HasRewrites {
         // Implicitly parameterized by either visibleGenericParameters,
         // or by usedGenericParameters.
         // Note the keys of a BATree are sorted.
+        noteGenericParametersOf(oe);
         _RewriteObjectExpr rwoe = (_RewriteObjectExpr) recur(ExprFactory.make_RewriteObjectExpr((ObjectExpr) oe,
                                                                                                 usedGenericParameters));
         objectExprs.add(rwoe);

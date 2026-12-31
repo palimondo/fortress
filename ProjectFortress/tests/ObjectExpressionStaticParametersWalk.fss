@@ -1,0 +1,60 @@
+(* An object expression names the static parameters around it, also those that nothing before it names: a type in its extends clause, a size of a function, of a method and of a trait, a size in arithmetic, a parameter whose bound names another, and one of an object expression within; expressions/object.tex, section "Object Expressions". *)
+component ObjectExpressionStaticParametersWalk
+export Executable
+
+trait Shape
+  name(): String
+end
+object Disk extends Shape
+  name(): String = "disk"
+end
+trait Cell[\X extends Any\]
+  got(): String
+end
+trait Vec[\nat n\]
+  size(): ZZ32
+  more[\nat m\](o: Vec[\m\]): Vec[\n + m\] = object extends Vec[\n + m\]
+      size(): ZZ32 = n + m
+    end
+  same(): Vec[\n\] = object extends Vec[\n\]
+      size(): ZZ32 = 10 n
+    end
+end
+trait Kept[\S extends Shape, T extends Cell[\S\]\]
+  tell(): String
+end
+
+typeOnly[\T extends Any\](): String = do
+    o = object extends Cell[\T\]
+        got(): String = "a cell"
+      end
+    typecase o of
+      Cell[\String\] => "of strings"
+      Cell[\ZZ32\] => "of integers"
+      else => "of others"
+    end
+  end
+sizeOf[\nat m\](): Vec[\m\] = object extends Vec[\m\]
+    size(): ZZ32 = m
+  end
+bounded[\S extends Shape, T extends Cell[\S\]\](s: S): String = (object extends Kept[\S, T\]
+    tell(): String = s.name()
+  end).tell()
+within[\T extends Any, nat k\](): String = (object extends Cell[\T\]
+    got(): String = "within " || (object extends Vec[\k\]
+        size(): ZZ32 = 2 k
+      end).size()
+  end).got()
+
+run(): () = do
+  assert(typeOnly[\String\](), "of strings", "a type that only the expression names")
+  assert(typeOnly[\ZZ32\](), "of integers", "the same at another type")
+  assert(sizeOf[\3\]().size(), 3, "a size of a function")
+  assert(sizeOf[\3\]().more[\4\](sizeOf[\4\]()).size(), 7, "a size of a method beside the trait's")
+  assert(sizeOf[\3\]().same().size(), 30, "a size of a trait")
+  assert(bounded[\Disk, Cell[\Disk\]\](Disk), "disk", "a parameter whose bound names another")
+  assert(within[\String, 5\](), "within 10", "an expression within an expression")
+  println("PASS")
+end
+
+end

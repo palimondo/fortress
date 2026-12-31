@@ -1,0 +1,55 @@
+(* a name of the object hides one around it *)
+component Rg3
+export Executable
+trait HasM
+    m(): ZZ32 = 200
+    askm(): ZZ32
+end
+trait Sz
+    size3(self): ZZ32
+    twice(): ZZ32
+    other(o: Sz): ZZ32
+end
+a7(): ZZ32 = do
+    m(): ZZ32 = 3
+    o = object extends HasM
+          askm(): ZZ32 = m()
+        end
+    o.askm() + m()
+end
+a8(): ZZ32 = do
+    m: () -> ZZ32 = fn (): ZZ32 => 3
+    o = object extends HasM
+          askm(): ZZ32 = m()
+        end
+    o.askm() + m()
+end
+object O
+    m(): ZZ32 = 3
+    mk(): HasM = object extends HasM
+          askm(): ZZ32 = m()
+        end
+end
+sz(n: ZZ32): Sz = object extends Sz
+        size3(self): ZZ32 = n
+        twice(): ZZ32 = 2 size3(self)
+        other(o: Sz): ZZ32 = size3(o) + 10 size3(self)
+     end
+object Osz(n: ZZ32) extends Sz
+        size3(self): ZZ32 = n
+        twice(): ZZ32 = 2 size3(self)
+        other(o: Sz): ZZ32 = size3(o) + 10 size3(self)
+        inner(): Sz = object extends Sz
+             size3(self): ZZ32 = n + 1
+             twice(): ZZ32 = 2 size3(self)
+             other(o: Sz): ZZ32 = size3(o) + 10 size3(self)
+          end
+end
+run(): () = do
+    println(a7())
+    println(a8())
+    println(O.mk().askm())
+    println(sz(4).twice()); println(size3(sz(4))); println(sz(4).other(sz(5))); println(sz(4).other(Osz(6)))
+    println(Osz(4).inner().other(Osz(6)))
+end
+end

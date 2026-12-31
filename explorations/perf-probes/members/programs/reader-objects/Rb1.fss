@@ -1,0 +1,77 @@
+(* captured variables: how they are written, and what may be named again *)
+component Rb1
+export Executable
+
+trait S
+    step(k: ZZ32): ZZ32
+end
+trait T2
+    go(): ()
+    show(): String
+end
+
+compound(): String = do
+    var x: ZZ32 = 1
+    o = object extends S
+          step(k: ZZ32): ZZ32 = do x += k; x end
+        end
+    println(o.step(2))
+    println(o.step(3))
+    x := x + 10
+    println(o.step(1))
+    "compound " x
+end
+
+pairs(): String = do
+    var x: ZZ32 = 1
+    var y: ZZ32 = 2
+    o = object extends T2
+          go(): () = (x, y) := (y, x + y)
+          show(): String = "" x "," y
+        end
+    o.go()
+    o.go()
+    "pairs " o.show() " " x " " y
+end
+
+pairs2(): String = do
+    var x: ZZ32 = 1
+    var y: ZZ32 = 2
+    o = object extends T2
+          go(): () = do (x, y) := (x + 10, y + 20); y += 1 end
+          show(): String = "" x "," y
+        end
+    o.go()
+    o.go()
+    "pairs2 " o.show() " " x " " y
+end
+
+tupleValued(): String = do
+    t: (ZZ32, String) = (3, "three")
+    o = object extends T2
+          go(): () = ()
+          show(): String = do (a, b) = t; "" a b end
+        end
+    "tuple " o.show()
+end
+
+tupleChanging(): String = do
+    var t: (ZZ32, String) = (3, "three")
+    o = object extends T2
+          go(): () = do (a, b) = t; t := (a + 1, b "!") end
+          show(): String = do (a, b) = t; "" a b end
+        end
+    o.go()
+    o.go()
+    (a, b) = t
+    "tuplech " o.show() " " a b
+end
+
+run(): () = do
+    println(compound())
+    println(pairs())
+    println(pairs2())
+    println(tupleValued())
+    println(tupleChanging())
+end
+end

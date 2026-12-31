@@ -1,0 +1,45 @@
+(* expressions that the compiler writes twice: chains, compound assignment, generators, typecase, contracts, getters *)
+component Re3
+export Executable
+trait S
+    step(k: ZZ32): ZZ32
+end
+var made: ZZ32 = 0
+use(s: S): ZZ32 = do made := made + 1; s.step(made) end
+object Arr
+    getter g(): S = object extends S
+          step(k: ZZ32): ZZ32 = k + 1
+       end
+    getter set(): ZZ32 = made
+    setter set(k: ZZ32): () = made := k + (use(object extends S
+          step(j: ZZ32): ZZ32 = j + 1
+       end))
+end
+run(): () = do
+    println(if 0 < use(object extends S
+          step(k: ZZ32): ZZ32 = k
+       end) < 100 then "chain" else "no" end)
+    println(made)
+    var x: ZZ32 = 1
+    x += use(object extends S
+          step(k: ZZ32): ZZ32 = k
+       end)
+    println(x)
+    println(made)
+    Arr.set := 100
+    println(Arr.set)
+    println(Arr.g.step(4))
+    var i: ZZ32 = 0
+    while i < use(object extends S
+          step(k: ZZ32): ZZ32 = 3
+       end) do i := i + 1 end
+    println(i)
+    y = case use(object extends S
+          step(k: ZZ32): ZZ32 = 3
+       end) of
+         3 => "three"
+         else => "other"
+      end
+    println(y)
+end
+end

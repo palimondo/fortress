@@ -1,0 +1,97 @@
+(* what the values are: types of captured variables *)
+component Rc5
+export Executable
+trait S
+    step(k: ZZ32): ZZ32
+end
+trait A
+    a(): ZZ32
+end
+trait B
+    b(): ZZ32
+end
+trait Str
+    str(): String
+end
+inter(): ZZ32 = do
+    ab = object extends { A, B }
+          a(): ZZ32 = 1
+          b(): ZZ32 = 20
+        end
+    o = object extends S
+          step(k: ZZ32): ZZ32 = ab.a() + ab.b() + k
+        end
+    o.step(300)
+end
+interVar(): ZZ32 = do
+    var ab: A = object extends { A, B }
+          a(): ZZ32 = 1
+          b(): ZZ32 = 20
+        end
+    o = object extends S
+          step(k: ZZ32): ZZ32 = do ab := object extends A
+                  a(): ZZ32 = k
+                end
+              ab.a() + k end
+        end
+    r = o.step(300)
+    r + ab.a()
+end
+unitValue(): String = do
+    u: () = ()
+    o = object extends Str
+          str(): String = do u; "unit" end
+        end
+    o.str()
+end
+unitAnd(z: ZZ32): String = do
+    u: () = ()
+    o = object extends Str
+          str(): String = do u; "unit" || z end
+        end
+    o.str()
+end
+fnValue(f: ZZ32 -> ZZ32, g: (ZZ32, ZZ32) -> ZZ32, h: () -> ZZ32): S = object extends S
+      step(k: ZZ32): ZZ32 = f(k) + g(k, 2) + h()
+    end
+oneFn(g: (ZZ32, ZZ32) -> ZZ32): S = object extends S
+      step(k: ZZ32): ZZ32 = g(k, 2)
+    end
+varFn(): ZZ32 = do
+    var g: (ZZ32, ZZ32) -> ZZ32 = fn (a: ZZ32, b: ZZ32): ZZ32 => a + b
+    o = object extends S
+          step(k: ZZ32): ZZ32 = do r = g(k, 2); g := fn (a: ZZ32, b: ZZ32): ZZ32 => a - b; r end
+        end
+    x = o.step(10)
+    100 x + o.step(10)
+end
+var count: ZZ32 = 0
+noted(x: ZZ32): ZZ32 = do count := count + 1; x end
+twoTuples(t: (ZZ32, ZZ32), u: (ZZ32, String)): Str = object extends Str
+       str(): String = do (a, b) = t; (c, d) = u; "" || a || b || c || d end
+    end
+typecased(x: Object): Str = typecase x of
+       s: String => object extends Str
+   str(): String = s || "s"
+    end
+       n: ZZ32 => object extends Str
+   str(): String = "" || (n + 1)
+    end
+       else => object extends Str
+   str(): String = "else"
+    end
+    end
+run(): () = do
+    println(inter())
+    println(interVar())
+    println(unitValue())
+    println(unitAnd(3))
+    println(fnValue(fn (x: ZZ32): ZZ32 => x + 1, fn (x: ZZ32, y: ZZ32): ZZ32 => 100 x + y, fn (): ZZ32 => 5000).step(3))
+    println(oneFn(fn (x: ZZ32, y: ZZ32): ZZ32 => 100 x + y).step(3))
+    println(varFn())
+    println(twoTuples((1, 2), (3, "z")).str())
+    println(typecased("a").str())
+    println(typecased(7).str())
+    println(typecased(true).str())
+end
+end

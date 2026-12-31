@@ -1,0 +1,20 @@
+(* Under walk a compound assignment to a tuple of left sides applies the operator to each pair of elements, not to the two tuples: (a, b) += (10, 20) gives (11, 22) where the program's + on pairs gives (21, 12). Compiled it gives (21, 12); expressions/bindings.tex, section "Assignments". *)
+component XXXCompoundAssignTupleOperatorWalk
+export Executable
+
+opr +(x: (ZZ32, ZZ32), y: (ZZ32, ZZ32)): (ZZ32, ZZ32) = do
+    (a, b) = x
+    (c, d) = y
+    (a + d, b + c)
+  end
+
+run(): () = do
+  var a: ZZ32 = 1
+  var b: ZZ32 = 2
+  (a, b) += (10, 20)
+  assert(a, 21, "the first of the pair")
+  assert(b, 12, "the second of the pair")
+  println("PASS")
+end
+
+end

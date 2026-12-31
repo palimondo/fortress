@@ -1,0 +1,23 @@
+component Bt1
+export Executable
+object Stop extends UncheckedException end
+f(g: ZZ32 -> ZZ32): String = "function"
+f(g: ZZ32): String = "number"
+f(g: String): String = "string"
+h(g: (ZZ32, ZZ32) -> String): String = "two"
+h(g: ZZ32): String = "number"
+which(x: Any): String = typecase x of
+      ZZ32 -> ZZ32 => "ZZ32 -> ZZ32"
+      else => "else"
+    end
+object Holder[\T extends Any\](t: T)
+   got(): String = "held"
+end
+hold[\T extends Any\](t: T): String = Holder[\T\](t).got()
+run(): () = do
+    println(f(fn (n: ZZ32) => throw Stop))
+    println(h(fn (n: ZZ32, m: ZZ32) => throw Stop))
+    println(which(fn (n: ZZ32) => throw Stop))
+    println(hold(fn (n: ZZ32) => throw Stop))
+end
+end

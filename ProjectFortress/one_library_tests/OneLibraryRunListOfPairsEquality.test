@@ -1,0 +1,5 @@
+# Two lists of pairs compared by List's =, compiled under the one library's selection.
+tests=OneLibraryRunListOfPairsEquality
+link
+run
+run_out_contains=PASS

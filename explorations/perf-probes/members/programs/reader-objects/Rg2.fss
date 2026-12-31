@@ -1,0 +1,68 @@
+(* accepted, and what the values are typed as *)
+component Rg2
+export Executable
+trait S
+    str(): String
+end
+trait G[\X extends Any\]
+    got(): X
+end
+trait Fld
+    getter x(): ZZ32
+    setter x(v: ZZ32): ()
+end
+trait Animal excludes { Plant }
+    leg(): ZZ32 = 4
+end
+trait Plant
+    leaf(): ZZ32 = 7
+end
+fld(p: ZZ32): Fld = object extends Fld
+       var x: ZZ32 = p
+     end
+fld2(p: ZZ32): Fld = object extends Fld
+       getter x(): ZZ32 = p + 1
+       setter x(v: ZZ32): () = println("set " || v || " " || p)
+     end
+fld3(p: ZZ32): Fld = do
+     var x: ZZ32 = p
+     object extends Fld
+       getter x(): ZZ32 = 100
+       setter x(v: ZZ32): () = println("set3 " || v)
+     end
+   end
+what(o: Object): String = typecase o of
+       a: Animal => "animal" || a.leg()
+       p: Plant => "plant" || p.leaf()
+       gg: G[\ZZ32\] => "gz" || gg.got()
+       gg: G[\String\] => "gs" || gg.got()
+       else => "?"
+     end
+ov(a: Animal): String = "A"
+ov(p: Plant): String = "P"
+ov(o: Object): String = "O"
+g[\T extends Any\](t: T): G[\T\] = object extends G[\T\]
+       got() = val()
+       val() = t
+     end
+recur(n: ZZ32): S = object extends S
+       str(): String = if n = 0 then "." else "" || n || recur(n - 1).str() end
+     end
+run(): () = do
+     f = fld(3)
+     f.x := f.x + 1
+     println(f.x)
+     f2 = fld2(3); f2.x := 9; println(f2.x)
+     f3 = fld3(3); f3.x := 9; println(f3.x)
+     println(what(object extends Animal end))
+     println(what(object extends Plant end))
+     println(what(object end))
+     println(what(g(3))); println(what(g("s")))
+     o: Object = object extends Plant
+           leaf(): ZZ32 = 8
+         end
+     println(ov(o)); println(ov(object end))
+     println(what(o))
+     println(recur(4).str())
+end
+end

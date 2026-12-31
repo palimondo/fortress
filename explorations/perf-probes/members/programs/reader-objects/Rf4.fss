@@ -1,0 +1,44 @@
+(* overloaded, functional, operators and coercions; generic zero capture *)
+component Rf4
+export Executable
+trait Cell[\X extends Any\]
+    got(): X
+    n(): ZZ32
+end
+trait Sh
+    kind(x: Object): String = "object"
+    kind(x: ZZ32): String = "zz"
+    opr CUP(self, o: Sh): String
+    area(self): ZZ32
+    opr[i: ZZ32]: ZZ32
+end
+e[\T extends Any\](t: T): Cell[\T\] = object extends Cell[\T\]
+          var calls: ZZ32 = 0
+          got(): T = t
+          n(): ZZ32 = do calls := calls + 1; calls end
+     end
+z[\T extends Any\](): Cell[\ZZ32\] = object extends Cell[\ZZ32\]
+          var calls: ZZ32 = 0
+          got(): ZZ32 = 3
+          n(): ZZ32 = do calls := calls + 1; calls end
+     end
+sh(a: ZZ32): Sh = object extends Sh
+          getter asString(): String = "sh" || a
+          kind(x: String): String = "string" || area(self)
+          opr CUP(self, o: Sh): String = "cup" || area(self) || area(o)
+          area(self): ZZ32 = a
+          opr[i: ZZ32]: ZZ32 = a + i
+     end
+run(): () = do
+    a = e[\ZZ32\](1); b = e[\ZZ32\](1)
+    println(a.n()); println(a.n()); println(b.n())
+    c = z[\ZZ32\](); d = z[\ZZ32\]()
+    println(c.n()); println(c.n()); println(d.n()); println(z[\String\]().n())
+    s = sh(4)
+    println(s.kind("x")); println(s.kind(3)); println(s.kind(true))
+    println(s CUP sh(5))
+    println(area(s))
+    println(s[7])
+    println(s.asString)
+end
+end

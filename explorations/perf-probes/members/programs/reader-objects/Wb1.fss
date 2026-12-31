@@ -1,0 +1,11 @@
+component Wb1
+export Executable
+object Cell(var v: ZZ32) end
+c: Cell = Cell(5)
+var n: ZZ32 = 0
+pick(): Cell = do n := n + 1; c end
+run(): () = do
+    (pick()).v += 7
+    println(c.v); println(n)
+end
+end

@@ -1,0 +1,54 @@
+(* the same expression checked at several types; methods without a type *)
+component Rf3
+export Executable
+trait Cell[\X extends Any\]
+    got(): X
+end
+trait S
+    str(): String
+end
+h(f: ZZ32 -> S, i: ZZ32): String = f(3).str()
+h(f: String -> S, i: String): String = f("s").str()
+wrap[\T extends Any\](t: T): Cell[\T\] = object extends Cell[\T\]
+        got() = val()
+        val() = t
+     end
+nest(x: ZZ32): S = object extends S
+     a1() = object extends S
+         a2() = object extends S
+            a3() = object extends S
+               a4() = object extends S
+                  a5() = object extends S
+                      a6() = object extends S
+                           a7() = object extends S
+                               a8() = x + 1
+                               str(): String = "deep" || a8()
+                             end
+                           str(): String = a7().str()
+                        end
+                      str(): String = a6().str()
+                    end
+                  str(): String = a5().str()
+                end
+               str(): String = a4().str()
+              end
+            str(): String = a3().str()
+           end
+         str(): String = a2().str()
+       end
+     str(): String = a1().str()
+   end
+run(): () = do
+    println(h(fn (x: ZZ32) => object extends S
+              v() = x
+              str(): String = "z" || v()
+            end, 1))
+    println(h(fn (x: String) => object extends S
+              v() = x
+              str(): String = "t" || v()
+            end, "i"))
+    println(wrap[\String\]("w").got())
+    println(wrap(3).got())
+    println(nest(3).str())
+end
+end

@@ -159,6 +159,14 @@ end
 
 second[\P extends Any, Q extends Any\](p: P, q: Q): Two[\P, Q\] = Made[\P\](p).make[\Q\](q, "second")
 
+trait Tag
+    tag[\T extends Any\](self, t: T): T
+end
+
+tagging[\P extends Any\](p: P): Tag = object extends Tag
+        tag[\U extends Any\](self, u: U): U = u
+    end
+
 (* A size and an operator as static parameters. *)
 
 trait Joins[\T extends Joins[\T, ODOT\], opr ODOT\]
@@ -209,7 +217,14 @@ out(x: ZZ32): ZZ32 = label outer
         y + 1000
     end outer
 
-(* It has a type that it extends under a condition where the condition holds (basic/trait-parameters.tex, section "Where Clauses"). *)
+outOf[\T extends Any\](t: T, u: T, first: Boolean): T = label outer
+        c: Cell[\String\] = object extends Cell[\String\]
+                got(): String = if first then exit outer with t else "second" end
+            end
+        if c.got() = "second" then u else t end
+    end outer
+
+(* It has a type that it extends under a condition where the condition holds, and so a member that states it (basic/trait-parameters.tex, section "Where Clauses"). *)
 
 trait Heavy
     weighs(): ZZ32
@@ -226,8 +241,8 @@ trait Load[\E extends Heavy\]
 end
 
 loaded[\T extends Object\](x: T): Shape = object extends { Shape, Load[\T\] where { T extends Heavy } }
-        load(): ZZ32 = x.weighs() + 1
-        onto(): Step = object extends Step
+        load(): ZZ32 where { T extends Heavy } = x.weighs() + 1
+        onto(): Step where { T extends Heavy } = object extends Step
                 step(k: ZZ32): ZZ32 = x.weighs() + load() + k
             end
     end
@@ -284,6 +299,7 @@ run(): () = do
     assert(s.left(), "p", "a value at the trait's static parameter")
     assert(s.right(), 3, "a value at the method's static parameter")
     assert(s.both(), "second!", "a value of neither")
+    assert(tag[\String\](tagging[\ZZ32\](1), "t"), "t", "its generic functional method, in a generic function")
 
     assert(folded[\Weight, OPLUS, 2\](Weight(3)).times(4).v, 21, "an operator and a size of the function")
 
@@ -293,6 +309,8 @@ run(): () = do
 
     assert(out(3), 1004, "an exit to the inner label")
     assert(out(7), 7, "an exit to the outer label")
+    assert(outOf[\ZZ32\](1, 2, true), 1, "an exit in a generic function")
+    assert(outOf[\String\]("a", "b", false), "b", "no exit in a generic function")
 
     assert(loaded[\Feather\](Feather).name, "shape", "a type beside one whose condition does not hold")
     assert(loadOf(loaded[\Stone\](Stone)), 115, "a type whose condition holds")

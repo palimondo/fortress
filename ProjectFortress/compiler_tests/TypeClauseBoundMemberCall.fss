@@ -1,4 +1,4 @@
-(* A member of a trait or an object calls a method of the bound that the type's where clause, or the condition of its conditional extends entry, gives a static parameter. *)
+(* A member of a trait or an object calls a method of the bound that the type's where clause, or the member's own under a conditional extends entry, gives a static parameter. *)
 component TypeClauseBoundMemberCall
 export Executable
 
@@ -39,20 +39,20 @@ end
 
 trait CondT[\T extends Object\] extends { Sized where { T extends Shape } }
   c(): T
-  size(): ZZ32 = c().area()
-  cdot[\U\](y: U): ZZ32 = c().area() + 1
-  cfun[\U\](self, y: U): ZZ32 = c().area() + 2
+  size(): ZZ32 where { T extends Shape } = c().area()
+  cdot[\U\](y: U): ZZ32 where { T extends Shape } = c().area() + 1
+  cfun[\U\](self, y: U): ZZ32 where { T extends Shape } = c().area() + 2
 end
 object CondTO[\T extends Object\](x: T) extends CondT[\T\]
   c(): T = x
 end
 object CondO[\T extends Object\](x: T) extends { Sized where { T extends Shape } }
-  kept: ZZ32 = x.side
-  size(): ZZ32 = x.area()
-  odot[\U\](y: U): ZZ32 = x.area() + 1
-  ogen(): ZZ32 = x.more[\String\]("a")
-  ofun[\U\](self, y: U): ZZ32 = x.area() + 2
-  clo(): ZZ32 = do g = fn (k: ZZ32): ZZ32 => x.area() + k; g(3) end
+  getter kept(): ZZ32 where { T extends Shape } = x.side
+  size(): ZZ32 where { T extends Shape } = x.area()
+  odot[\U\](y: U): ZZ32 where { T extends Shape } = x.area() + 1
+  ogen(): ZZ32 where { T extends Shape } = x.more[\String\]("a")
+  ofun[\U\](self, y: U): ZZ32 where { T extends Shape } = x.area() + 2
+  clo(): ZZ32 where { T extends Shape } = do g = fn (k: ZZ32): ZZ32 => x.area() + k; g(3) end
 end
 
 run(): () = do
@@ -67,13 +67,13 @@ run(): () = do
     c = CondTO[\Sq\](Sq(3))
     assert(c.size() = 9, "a trait's conditional parent, a method")
     assert(c.cdot[\String\]("a") = 10, "a trait's conditional parent, a generic method")
-    assert(cfun[\String\](c, "a") = 11, "a trait's conditional parent, a generic functional method")
+    assert(cfun(c, "a") = 11, "a trait's conditional parent, a generic functional method")
     o = CondO[\Sq\](Sq(3))
-    assert(o.kept = 3, "an object's conditional parent, a field")
+    assert(o.kept = 3, "an object's conditional parent, a getter")
     assert(o.size() = 9, "an object's conditional parent, a method")
     assert(o.odot[\String\]("a") = 10, "an object's conditional parent, a generic method")
     assert(o.ogen() = 4, "an object's conditional parent, a method that calls a generic one")
-    assert(ofun[\String\](o, "a") = 11, "an object's conditional parent, a generic functional method")
+    assert(ofun(o, "a") = 11, "an object's conditional parent, a generic functional method")
     assert(o.clo() = 12, "an object's conditional parent, a closure")
     println("PASS")
   end

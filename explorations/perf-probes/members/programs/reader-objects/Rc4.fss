@@ -1,0 +1,35 @@
+(* a field of the object around, declared again within *)
+component Rc4
+export Executable
+trait S
+    step(k: ZZ32): ZZ32
+end
+object O(n: ZZ32, var c: ZZ32)
+    q: ZZ32 = 7
+    p1(): S = object extends S
+         step(n: ZZ32): ZZ32 = n + 1
+      end
+    p2(): S = object extends S
+         step(c: ZZ32): ZZ32 = c + 1
+      end
+    p3(): S = object extends S
+         step(k: ZZ32): ZZ32 = do c: ZZ32 = 50; q: ZZ32 = 60; c + q + k end
+      end
+    p4(n: ZZ32): S = object extends S
+         step(k: ZZ32): ZZ32 = n + k
+      end
+end
+topv: ZZ32 = 9
+var topw: ZZ32 = 9
+t1(): S = object extends S
+      step(topv: ZZ32): ZZ32 = topv + 1
+    end
+run(): () = do
+    o = O(1000, 2000)
+    println(o.p1().step(1))
+    println(o.p2().step(1))
+    println(o.p3().step(1))
+    println(o.p4(1).step(1))
+    println(t1().step(1))
+end
+end

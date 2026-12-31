@@ -1,0 +1,86 @@
+(* captured variables in every binding form *)
+component Rk3
+export Executable
+trait S
+    str(): String
+end
+trait Th
+    go(): ()
+end
+object MyEx(n: ZZ32) extends UncheckedException end
+a1(): String = do
+    s = try throw MyEx(4)
+        catch e
+           MyEx => object extends S
+                 str(): String = "ex" || e.n
+               end
+        end
+    s.str()
+end
+a2(m: Maybe[\ZZ32\]): String = if x <- m then (object extends S
+                 str(): String = "just" || x
+               end).str() else "none" end
+a3(): String = do
+    var r: String = ""
+    for i <- seq(0#3), j <- seq(0#2) do
+        o = object extends S
+              str(): String = "" || i || j || ";"
+            end
+        r := r || o.str()
+    end
+    r
+end
+a4(): String = do
+    var i: ZZ32 = 0
+    var r: String = ""
+    var kept: S = object extends S
+              str(): String = "start"
+            end
+    while i < 3 do
+        var hh: ZZ32 = 10 i
+        c = i
+        prev = kept
+        kept := object extends S
+              str(): String = do hh := hh + 1; prev.str() || "|" || hh || "," || c || "," || i end
+            end
+        i += 1
+    end
+    kept.str() || " " || kept.str()
+end
+a5(t: (ZZ32, (String, ZZ32))): S = do
+     (a, bc) = t
+     (b, c) = bc
+     object extends S
+        str(): String = "" || a || b || c
+     end
+   end
+a6(): String = do
+     var n: ZZ32 = 0
+     x: S = object extends S
+        str(): String = do
+            y = object extends Th
+                 go(): () = do
+                    z = object extends Th
+                          go(): () = atomic do n := n + 1; n += 1 end
+                        end
+                    z.go()
+                    n := n + 10
+                  end
+               end
+            y.go()
+            "" || n
+         end
+       end
+     s = x.str()
+     n := 100
+     s || x.str() || n
+   end
+run(): () = do
+    println(a1())
+    println(a2(Just[\ZZ32\](5))); println(a2(Nothing[\ZZ32\]))
+    println(a3())
+    println(a4())
+    println(a5((1, ("b", 2))).str())
+    println(a6())
+end
+end

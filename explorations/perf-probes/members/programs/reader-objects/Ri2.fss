@@ -1,0 +1,20 @@
+(* the parameter of a trait's method has the name of the trait's field *)
+component Ri2
+export Executable
+trait S
+    step(k: ZZ32): ZZ32
+end
+trait T
+    x: ZZ32
+    plain(x: ZZ32): ZZ32 = x + 1
+    mk(x: ZZ32): S = object extends S
+          step(k: ZZ32): ZZ32 = x + k
+       end
+end
+object O(x: ZZ32) extends T
+end
+run(): () = do
+    println(O(5).plain(10))
+    println(O(5).mk(10).step(1))
+end
+end
