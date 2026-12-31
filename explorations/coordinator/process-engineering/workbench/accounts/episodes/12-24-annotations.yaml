@@ -12,8 +12,10 @@ matter: >-
   leaves building blocks for all of them, for a map of topics and for a memory
   as well.
 wrong: >-
-  As planned, the readers would have written "this is a correction, this is a
-  question", and the next study would have had to read everything again.
+  By the first plan, the reading would have left behind only what the two
+  studies need, marks such as "this is a correction, this is a question". A
+  study with another question could not have used these, and would have had to
+  read everything again.
 
   The first workflow for a better reading ran four workers one after another.
   The curator had wanted work that runs in parallel and uses up the week's
@@ -70,21 +72,24 @@ method: >-
 
   5. Nothing is closed by a model's guess or by the coordinator's word.
 
-  The marks are the lens `annotations` of the workbench, and
-  `annotate/marks.py` in the coordinator skill's `scripts/` asks them.
+  The marks are kept in the workbench, a filtered copy of the conversation with
+  files of findings beside it. Such a set of files is called a lens, and this
+  one is the lens `annotations`. The script `annotate/marks.py` in the
+  coordinator skill's `scripts/` answers questions from it.
 test: >-
   Against points that were known before, on the same stretches. Sonnet at
   medium effort found 95 of 100 of the curator's points, at three fifths of the
   price of Opus at low effort, which found 97. But Sonnet often put two points
   into one, so that only 84 had a line of their own. Then its instruction was
   changed to ask one question: could the one be settled while the other still
-  waits? With that it was 92 to 94. More effort brought Sonnet nothing. The
-  same reading done twice found no further point of the curator's. Pieces of
-  8,000 characters cost at least 1.7 times as much as the long stretches and
-  found no more. When one question asked for all marks at once, the reader
-  passed over the finer ones. Haiku was nearly as good at marking one short
-  turn. But when it had to say which of 150 open points a turn settles, it made
-  some 40 right ties and 40 to 187 wrong ones, where Sonnet made 2 wrong ones.
+  waits? With that, 92 to 94 of 100 had a line of their own. More effort
+  brought Sonnet nothing. The same reading done twice found no further point of
+  the curator's. Pieces of 8,000 characters cost at least 1.7 times as much as
+  the long stretches and found no more. When one question asked for all marks
+  at once, the reader passed over the finer ones. Haiku was nearly as good at
+  marking one short turn. But when it had to say which of 150 open points a
+  turn settles, it made some 40 right ties and 40 to 187 wrong ones, where
+  Sonnet made 2 wrong ones.
 
   The mended scripts were then tried on days that nobody of the makers had
   looked at. Somebody wrote down the right answers from the talk before a
@@ -106,14 +111,14 @@ worked: >-
   December. Joined into one line for each message, and without the readers'
   sentences, they take no more room than the talk. In the files that the
   reading had left behind they had taken nearly three times as much, which came
-  out only when the curator asked how large they were.
+  out only when the curator asked how large they were. A hook was switched on
+  the same night, which has the new talk read and marked in the same way.
 
   In a trial, studies got nothing but the passages that a script had cut out of
   the talk by the marks. The one on the coordinator's mistakes found 56 of 67
   known ones, the one on broken agreements 13 of 24. What they missed had
   nearly always been marked. The script had cut the passage down to a line, or
-  had not joined a fault to the agreement that it broke. A hook reads new talk
-  since then.
+  had not joined a fault to the agreement that it broke.
 open: >-
   The list of what is owed stays too long: on one day 20 of 29 lines were done,
   and no commit names the line that it settles. Points on one matter in
@@ -122,6 +127,7 @@ from:
   matter: 882b9a2e-7f1e.1,3 14e11dbe-456f.1,3
   wrong: >-
     5b2da8a0-eca6.5,9,11 0f211e1a-79b3.1 3336bec6-2a8e.2,4,5 e3f80ba2-9373.1,3
+    14e11dbe-456f.1
   why: 3336bec6-2a8e.3 d52eb977-398a.9 468829d7-df35.1 e3f80ba2-9373.3
   method: >-
     10646962-2024.2,3,4 1f009bb9-f887.1,2 5ae0c7d4-06e3.4,5 1b383514-4b4c.1

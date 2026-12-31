@@ -59,8 +59,9 @@ method: >-
 
   3. The reference is the record's own ID in the transcript. The time is no
   reference, since records share times. The length of the short form was
-  measured and not guessed: over 1.68 million records 11 digits never repeat,
-  so 12 were taken, the exact beginning of the full ID.
+  measured and not guessed. The full ID has 32 digits, and among 1.68 million
+  records no two begin with the same 11. So the short form is the first 12
+  digits, written exactly as they stand in the full ID.
 
   4. The files are cut where the context was lost, at a start, a clear or a
   compaction, and not by days. Each lens is a folder beside the conversation,
@@ -98,14 +99,15 @@ test: >-
   and had to tick it off line by line. By the afternoon all was done but what
   was not due yet.
 worked: >-
-  By the afternoon the curator said "This is the substrate". The first question
-  that it answered was one of the evening before. The coordinator had put a
-  question about the language to the curator as open, what `=` does between
-  numbers, although it was decided and built. One call showed that the decision
-  had stood in the coordinator's context for almost an hour, and that a file of
-  which it had read a single line seconds before said a few lines further that
-  the change had landed. So it had known and not looked. By the coordinator's
-  word no post-mortem before had been able to tell this from missing knowledge.
+  By the afternoon the curator said "This is the substrate". The first thing
+  that the workbench explained was a fault of the evening before: the
+  coordinator had put a question about the language to the curator as open,
+  what `=` does between numbers, although it was decided and built. One call
+  showed that the decision had stood in the coordinator's context for almost an
+  hour, and that a file of which it had read a single line seconds before said
+  a few lines further that the change had landed. So it had known and not
+  looked. By the coordinator's word no post-mortem before had been able to tell
+  this from missing knowledge.
 
   The pilots of the two studies ran on the base the same afternoon. It landed
   on `main` once the second run of climb batch 44 was through, and the step
@@ -119,8 +121,9 @@ open: >-
   talk divided into episodes, a map of its topics, and a short memory of the
   project made from both. None of it was built by the evening. The workers' own
   transcripts have no such files either. 37 earlier studies of workers showed
-  what those would need above all: the commands, since of 252 workers on Opus
-  5.6 144 had written no description of theirs.
+  what those would need above all: the text of each command, since 144 of the
+  252 workers on Opus 5.6 had never written a description of what a command was
+  for.
 from:
   matter: 3340b106-cd6e.1 8059c543-ff50.1 166cb8c1-c7e4.1,2 557e683b-e01a.1,3
   wrong: >-

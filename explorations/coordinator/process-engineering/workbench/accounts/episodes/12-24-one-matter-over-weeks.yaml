@@ -12,10 +12,10 @@ matter: >-
   at best. So no script could say what holds today on a matter, how often the
   curator had to repeat a thing, or what had been agreed and not kept.
 method: >-
-  1. Put the topics together that are one matter. The clones, copies of the
-  coordinator that do its searching, lay in several topics, and the three
-  widest held less than half of what was said on them. One Opus session made
-  261 matters out of 1,494 topics.
+  1. Put the topics together that are one matter. What had been said on the
+  clones, copies of the coordinator that do its searching, lay in several
+  topics, and the three largest of these topics together held 46 of 100 of all
+  points on clones. One Opus session made 261 matters out of 1,494 topics.
 
   2. A script gathers the points of a matter in the order in which they were
   said. It adds points of other topics that hold enough of the words that are
@@ -37,9 +37,11 @@ method: >-
   the run from 261 matters to the 80 that hold 91 of 100 of the curator's
   complaints and rules and of the coordinator's admissions.
 
-  The program is `annotate/across.py` in the coordinator skill's `scripts/`.
-  `marks.py --became ID` beside it prints for one point all that is tied to it,
-  before and after, with dates.
+  The program is `annotate/across.py` in the coordinator skill's `scripts/`,
+  and its ties are kept as `across`, one of the lenses, the files of findings
+  beside the filtered conversation in the workbench. `marks.py --became ID`
+  beside it prints for one point all that is tied to it, before and after, with
+  dates.
 test: >-
   For two matters somebody wrote down the answers from other sources before the
   program ran. On the first, the clones, it found 28 of 34 repetitions and 8 of

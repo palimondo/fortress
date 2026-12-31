@@ -19,13 +19,15 @@ method: >-
   worker itself, and told that worker to take nothing of this kind as evidence,
   the brief included.
 
-  2. A pilot on five stretches in which 80 cases were known, 48 mistakes and 32
-  decisions, and one stretch was calm. No reader was told that the cases were
-  known. Three readers were compared, Sonnet at two efforts and Opus at low.
-  Each found 45 or 46 of the 48. Those that were missed showed only in a polite
-  question. The marks beyond the known cases were read one by one: one in
-  sixteen was no mistake, the rest were mistakes that the list of known cases
-  lacked.
+  2. A pilot on five stretches of the talk. In them 80 cases were known, 48
+  mistakes and 32 decisions. The fifth stretch was one in which next to nothing
+  had gone wrong, to show whether a reader names mistakes where there are none.
+  No reader was told that the cases were known. Three readers were compared,
+  Sonnet at two efforts and Opus at low. Each found 45 or 46 of the 48. Those
+  that were missed showed only in a polite question. Each reader also named 35
+  to 41 cases that were not on the list of the known ones. These were read one
+  by one: about five of each reader's were no mistake, and the others were
+  mistakes that the list lacked.
 
   3. In the pilot the cases were then sorted into kinds by two sessions apart
   from each other. Neither saw a date or a model, and neither was given the
@@ -53,20 +55,22 @@ worked: >-
   Of 590 agreements that slipped, 246 were first lost in the coordinator's own
   work or at a cut of its context. 200 were lost before the work began: the
   reply missed them, nobody wrote them down, or the note had lost their point.
-  129 were lost on the way into a brief or a launch. Of the slipped agreements
-  that the coordinator had proposed and the curator had accepted, 34 of 100
-  were lost on the way into a brief or a launch. Of those that the curator had
-  put in their own words it was 14.
+  129 were lost on the way into a brief or a launch. For the other 15 the
+  readers could not tell the place. Of the slipped agreements that the
+  coordinator had proposed and the curator had accepted, 34 of 100 were lost on
+  the way into a brief or a launch. Of those that the curator had put in their
+  own words it was 14.
 
   The curator had complained that things go on the held list and never come
-  back. All 646 lines that ever stood on it were followed through git, and 227
-  things that had been put off were drawn from there and from the talk. 24 of
-  them looked forgotten, and 21 still stood on the list although they were
-  done. A worker then looked up in git and the files the 62 things that seemed
-  forgotten, half done or on the list by mistake: 42 were done, 6 overtaken by
-  later events, 12 open, and 2 for the curator to decide. Of the 24 that had
-  looked forgotten 6 were. Mostly the work had been done and the answer had not
-  reached the curator.
+  back. All 646 lines that ever stood on it were followed through git. From
+  them and from the talk the study drew a sample of 227 things that had been
+  put off, and readers said what had become of each. For 62 of the 227
+  something seemed amiss: 24 looked forgotten, 17 done only in part, and 21
+  still stood on the list although they were done. A worker then looked up each
+  of these 62 in git and the files: 42 were done, 6 overtaken by later events,
+  12 open, and 2 for the curator to decide. Of the 24 that had looked forgotten
+  6 were. Mostly the work had been done and the answer had not reached the
+  curator.
 why: >-
   For 731 mistakes a reader could name the earlier instruction. In 54 of 100 of
   these it stood in the same context, so showing it once more may not have

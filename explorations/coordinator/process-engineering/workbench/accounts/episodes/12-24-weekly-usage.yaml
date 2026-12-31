@@ -2,8 +2,9 @@ episode: >-
   How much of the subscription's week is used, the weekly limit: the
   coordinator's estimates were off by up to half until a script read every
   usage screen that the curator had pasted and fitted them against what all
-  sessions had spent; since then `workbench.py --week` gives the percent,
-  within half a point that night and two points too high the next morning
+  sessions had spent; since then `workbench.py --week` gives the percent; it
+  was right at the next screen that night and two points too high the next
+  morning
 when: 2026-12-24 to 2026-12-25
 matter: >-
   The week's tokens lapse at its reset, and the curator wanted them spent on
@@ -44,11 +45,12 @@ method: >-
   `workbench.py --week` prints the result. Its last two lines say how much is
   used now, the pace of the last hour, and when the week runs out.
 worked: >-
-  Without the last three screens the fit gave 64.8, 74.8 and 81.9, where the
-  curator had shown 64, 74 and 81. A cached read counts for far less than its
-  list price. "2x usage" really was twice. The estimate stood at 83 when the
-  next screen came with 83. The next morning it said 99 where the screen said
-  97.
+  In the test the fit was made without the three newest screens. It gave 64.8,
+  74.8 and 81.9 for them, and they showed 64, 74 and 81. Fitted to all eight
+  screens of the week, it met each of them within half a point. A cached read
+  counts for far less than its list price. "2x usage" really was twice. The
+  estimate stood at 83 when the next screen came with 83. The next morning it
+  said 99 where the screen said 97.
 
   With it the coordinator set an order for this one night: the batch lands
   first, nothing new starts above 95 percent, and whatever can be resumed later

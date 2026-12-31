@@ -48,16 +48,19 @@ test: >-
   least three statements more than the old, and the eight that were kept back
   had to point the same way.
 worked: >-
-  The first round took the 16 moments that had not been kept back. Where no
-  rule names the case, the old text met 51 of 64 statements, no skill 52, the
-  new text 57. Where a rule names it, 61, 56 and 61. So the first half of the
-  bar was met, by six. The gain came from three moments. Both texts made the
-  coordinator send somebody where the right act was to stop something or to
-  send nobody. One moment rested on a misreading, and all versions got full
-  marks there for stopping two workers that were at work. The curator had found
-  the test cases odd. The eight that had been kept back were not run in these
-  days: the week's tokens ran out, and the curator put the rewriting before the
-  test.
+  The first round took the 16 moments that had not been kept back. In eight of
+  them no rule names the case. Of the 64 statements to be met there, the
+  answers with the old text met 51, those without a skill 52, those with the
+  new text 57. In the eight that a rule names there were 64 statements too, and
+  it was 61 with the old text, 56 without a skill and 61 with the new text. So
+  the first half of the bar was met: where no rule names the case, the new text
+  met six statements more than the old one, and three had been asked for. The
+  gain came from three moments. Both texts made the coordinator send somebody
+  where the right act was to stop something or to send nobody. One moment
+  rested on a misreading, and all versions got full marks there for stopping
+  two workers that were at work. The curator had found the test cases odd. The
+  eight that had been kept back were not run in these days: the week's tokens
+  ran out, and the curator put the rewriting before the test.
 
   About 45 facts were lost in the coordinator's skill at first and came back by
   the checkers, and eight sentences that would have led to a wrong act were
@@ -84,15 +87,15 @@ why: >-
   model, had been asked for gaps, and each gap that it named became one more
   clause.
 done: >-
-  A fresh writer, and not a clone that thinks as the coordinator does, went
-  through all that had come in since the rewriting. True facts stayed. For
-  everything else it looked for the principle that should have led the reader
-  right, and sharpened that one or struck the addition, with no more text at
-  the end than before. Fable then compared the two texts and was not asked for
-  gaps. So the clauses about the original team's code became one sentence: what
-  is kept is the idea and not each line, so their code is repaired without a
-  question, and between a whole design of theirs and another idea the curator
-  chooses.
+  A fresh writer, and not a clone, which is a copy of the coordinator and
+  thinks as it does, went through all that had come in since the rewriting.
+  True facts stayed. For everything else it looked for the principle that
+  should have led the reader right, and sharpened that one or struck the
+  addition, with no more text at the end than before. Fable then compared the
+  two texts and was not asked for gaps. So the clauses about the original
+  team's code became one sentence: what is kept is the idea and not each line,
+  so their code is repaired without a question, and between a whole design of
+  theirs and another idea the curator chooses.
 open: >-
   Whether a principle comes to mind in a full context, where most mistakes
   happen. In the test the text had just been read. `fortress-repo` was never
@@ -100,8 +103,10 @@ open: >-
   The standing briefs of the skill writer and of its cold reader were changed
   on 25 December. The third is one of the seven principles in
   `reviews/skills-writing-principles.md`, "State a rule for exactly the cases
-  where it holds", which asks for exemptions. The curator had accepted it in
-  October, and it waited for their word.
+  where it holds", which asks for exemptions. The curator had accepted this
+  principle in October, so the coordinator did not change it by itself. On 25
+  December the question whether it stays was one of those that waited for the
+  curator, and it was not answered in these days.
 from:
   matter: e16cfa15-048f.1,4 b87c8dd4-7feb.2,3 94f5b940-27e9.1
   wrong: a8df5166-0206.4
@@ -112,7 +117,7 @@ from:
     f74e6609-ef74.2 5c26b273-57d3.1,2 d31a0a21-af37.2 ac596712-618f.2,3
   why: f9ab9616-7180.1 63156bf5-835f.1,2,3 9596f86a-8f06.7
   done: 9596f86a-8f06.3,4 8064954e-afc7.1,2 5f2009f3-785a.4,5
-  open: ded303f3-0d7f.11 ac596712-618f.7
+  open: ded303f3-0d7f.11 ac596712-618f.7 7a944587-ccee.11
 commits: >-
   099848f6ec the plan, fda0def18b the trial part, 91fccf8516 both skills,
   b53df74da4 the writer's brief, e3ddbf0aab the lost rules back as clauses,

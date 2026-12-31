@@ -37,19 +37,23 @@ method: >-
   Two of its objections changed a decision. One was the price: climb batch 46
   had written or reworded 94 facts and not 20, so to send them all through the
   full process would have cost far more than reckoned. A script now picks the
-  new facts and those with 40 changed words or more, 47 of the 94. The other
-  was the order in which the coordinator reads the record at its start. The
-  curator had set it, so the change was put to them and not made that night.
+  new facts and those with 40 changed words or more. At climb batch 46 these
+  would be 47 of the 94. The other was the order in which the coordinator reads
+  the record at its start. The curator had set it, so the change was put to
+  them and not made that night.
 worked: >-
-  Both lists put the same two losses first. The new facts went through two
-  processes, where the curator had ordered one: the landing, which brings the
-  record up to date after a batch, gave the batch's own facts a lighter pass of
-  its own, and the clarity workflow, which holds each sentence against its
-  source, never saw them. And whoever plans a batch had not read the record.
+  Both lists put the same two losses first. The first: the curator had ordered
+  one process for all new facts, and there were two. The clarity workflow,
+  which holds each sentence against its source, was set to take only the facts
+  that come in beside the climb batches. The facts that a batch writes itself,
+  more than half of what FACTS grows by, never came there. They got a lighter
+  pass in the record landing, the workflow that brings the record up to date
+  after a batch. The second: whoever plans a batch had not read the record.
   Both were mended that night. The clarity workflow now takes the batch's facts
-  too, and `batch-roles/planner.md` begins with loading the record. In its
-  first run on them 14 of the 26 new facts of climb batch 46 turned out to
-  mislead a reader.
+  too, and `batch-roles/planner.md` begins with loading the record. The first
+  run of the clarity workflow on a batch's own facts came before the script
+  that picks them. It took the 26 facts that climb batch 46 had written new or
+  whole, and 14 of these held a sentence that would have misled a reader.
 
   Smaller orders were put back as well, such as that the skeptic reads the
   change before the worker's report, and that tests of one kind go into one
@@ -68,15 +72,20 @@ why: >-
   the text that people work by, or is missing after a rewrite, since a rewrite
   is compared with the text before it and not with what was ordered.
 
-  All lenses of the workbench looked at the talk. They were tried on ten breaks
-  that were known. The best of them held the curator's words each time, and all
-  together they showed the break once.
+  The workbench, a filtered copy of the conversation, has files of findings
+  beside it, the lenses. All of them looked at the talk, and at no instruction
+  file. They were tried on ten known breaks, places where such a file goes
+  against an order. The best lens held the curator's words on all ten. But that
+  the order had been broken could be seen for only one of the ten, and in one
+  lens alone.
 test: >-
-  The missing lens holds a text against the orders. A script,
-  `22-lens/orders.py`, takes the curator's orders on a matter out of the marks
-  on the talk. Small readers get them in pieces beside the text and name what
-  somebody who works by it would leave out or do otherwise. A larger reader
-  (`judge.py`) then holds each find against all instruction files of that day.
+  The missing lens holds a text against the orders. A script, `orders.py`,
+  takes the curator's orders on a matter out of the marks on the talk. Small
+  readers get them in pieces beside the text and name what somebody who works
+  by it would leave out or do otherwise. A larger reader (`judge.py`) then
+  holds each find against all instruction files of that day. Both scripts lie
+  in `question-walkthrough-2026-12-25/evidence/22-lens/`, below
+  `explorations/coordinator/process-engineering/`.
 
   On texts whose breaks were known the first readers named 5 of 8. The second
   reader threw 3 of these out again: some other file said something near it,

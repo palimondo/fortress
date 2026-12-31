@@ -28,8 +28,9 @@ method: >-
   questions, by their occasions, and by what the curator refuses. Judges and a
   reviser made one text of eleven questions from these
   (`understudy/pilot/MODEL.md`). Then a worker saw a stretch that had been kept
-  back, up to a hidden message, and guessed three times what the curator would
-  say. It had the text, or what the coordinator has today, or nothing.
+  back, up to a hidden message of the curator's, and had three guesses at what
+  that message says. This was done for 20 hidden messages. It had the text, or
+  what the coordinator has today, or nothing.
 
   2. The look-over. A worker gets a text of the coordinator's that is about to
   go out and says what the curator will object to.
@@ -50,19 +51,22 @@ method: >-
   5. The same readers with the past at hand: a script laid older talk and
   entries of the record beside each text.
 worked: >-
-  Of 1: 4 of 20 guesses met the curator's message with the text, 4 with today's
-  skill, 5 with nothing. The text is true to the curator's words. But what they
-  ask next depends on the subject, and a list of questions does not hold that.
+  Of 1: one of the three guesses met the hidden message at 4 of the 20 messages
+  with the text, at 4 with today's skill, and at 5 with nothing. The text is
+  true to the curator's words. But what they ask next depends on the subject,
+  and a list of questions does not hold that.
 
   Of 2: 3 of 10 known mistakes were named, with any text or none. So the fresh
   look did it. How often it speaks for nothing was not counted.
 
-  Of 3: nine moves, and no fixed order. What is actually there? What is the
-  simplest way? What is it for? Where does each claim come from? What does the
-  original say, all of it? Which act let the fault through? What exists already
-  that does this? Is the idea understood? Where will it stay in force? On new
-  matters of design and troubleshooting 15 of 24 of the curator's moves fitted,
-  in ordinary talk 10 of 24.
+  Of 3: nine moves of the curator's, and no fixed order. They are not the nine
+  steps of `road.md`, which say how to make these moves when the matter is the
+  language. The nine moves: What is actually there? What is the simplest way?
+  What is it for? Where does each claim come from? What does the original say,
+  all of it? Which act let the fault through? What exists already that does
+  this? Is the idea understood? Where will it stay in force? On new matters of
+  design and troubleshooting 15 of 24 of the curator's moves fitted, in
+  ordinary talk 10 of 24.
 
   Of 4: the reader asked the curator's question at 10 of 110 texts, and found
   fault with 138 of the 150 that had passed. A program that reads only the
@@ -78,9 +82,11 @@ worked: >-
   What the study of 4,269 places did give is where the curator's questions
   point: outside the text that they read. Whose word is this, what did this job
   before, what was it for, did it achieve that? The most frequent was that the
-  curator could not judge the thing at all as it was put, 600 times. To ask the
-  coordinator why it lapsed brought mostly an admission. To ask which
-  instruction made it do so brought a line that could be changed.
+  curator could not judge the thing at all as it was put, 600 times. When the
+  curator had asked the coordinator why it did something wrong, that brought
+  only the admission that it had misjudged the case. When they asked which
+  instruction had made it do so, that brought a line that could be changed. The
+  study calls these single cases.
 why: >-
   By the last trial's report the older talk seldom holds what the curator asks.
   Mostly they bring a judgement of their own, such as that the aim is out of

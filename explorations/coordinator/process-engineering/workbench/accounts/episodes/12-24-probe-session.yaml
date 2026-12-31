@@ -45,12 +45,14 @@ method: >-
 worked: >-
   The first four probes were at work eleven minutes after the brief was ready.
   By the next morning ten pieces stood finished on the code of climb batch 45.
-  Before anything was merged, the session had held the first five beside the
-  batch's run by reading. That showed two conflicts which git does not show,
-  and one of them would have refused valid programs. The curator did not have
-  to carry messages between the two sessions. When the second session said that
-  the curator had agreed to something, the first looked up the curator's own
-  words in its transcript, since a message from another session is never a yes.
+  Before anything was merged, the second session had compared the first five
+  patches with the changes of climb batch 45, by reading alone, without
+  building or running anything. That showed two places where the changes do not
+  fit together although git reports no conflict. At one of them the compiler
+  would have refused valid programs. The curator did not have to carry messages
+  between the two sessions. When the second session said that the curator had
+  agreed to something, the first looked up the curator's own words in its
+  transcript, since a message from another session is never a yes.
 
   The ten pieces ran alone as climb batch 46, with everything else moved behind
   them so that the patches kept fitting. Nine were its rungs. The tenth, a new
