@@ -1,4 +1,4 @@
-<!-- Report of the probe members, 31 December 2026: its methods rung, and in a part of its own, at the end, its second rung, the object expressions. For each: what the branch brings and how a rung takes it, how each test fails before it, what was run and compared, and what is left open; also what the curator has to decide on R-773. Beside it: DESIGN.md, the design; record.md, what the record takes over; plan-versus-table.sh, the check of the class plan; way-a.patch, the trial for R-773; READER.md, what the reader of the methods rung found. trial-members.patch is the design's trial, and the code replaces it. By an Opus worker. -->
+<!-- Report of the probe members, 31 December 2026: its methods rung, and in a part of its own, at the end, its second rung, the object expressions. For each: what the branch brings and how a rung takes it, how each test fails before it, what was run and compared, and what is left open; also what the curator has to decide on R-773. Beside it: DESIGN.md, the design; record.md, what the record takes over; plan-versus-table.sh, the check of the class plan; way-a.patch and way-d.patch, the two trials for R-773; READER.md, what the reader of the methods rung found. trial-members.patch is the design's trial, and the code replaces it. By an Opus worker. -->
 
 # Members: which methods a type has
 
@@ -296,7 +296,7 @@ On `d944027a41`, or on the tree named:
 
 ## What was run
 
-**On the end, `45a49e01d3`:** both libraries compile. Of the prelude's class files none differs from those of `d1bbbfa4ca`, and of the one library's 5, the same as at the methods rung's end. 70 tests of `compiler_tests/`, 89 runs, pass: those whose program holds an object expression, and those on a `where` clause at a member. `ObjectExpressions` passes with both libraries at four threads and at one.
+**On the end, `45a49e01d3`:** both libraries compile. Of the prelude's class files none differs from those of `d1bbbfa4ca`, and of the one library's 5, the same as at the methods rung's end. 70 tests of `compiler_tests/`, 89 runs, pass: those whose program holds an object expression, and those on a `where` clause at a member. The eight unit test classes below pass. `ObjectExpressions` passes with both libraries at four threads and at one.
 
 On the merge, `dab0b900fa`: both libraries, and 44 tests around the two sides' mends.
 

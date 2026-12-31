@@ -75,7 +75,7 @@ R-1695, R-1809, R-1820: the component is in the line.
 
 ## Decisions not taken
 
-1. **Which members does a condition scope (R-773)?** P-151 says that the members are scoped, not which. `List` has `isEmpty` and a conditional `extends`, so it can't be all.
+1. **Which members does a condition scope (R-773)?** P-151 says that the members are scoped, not which. `List` has `isEmpty` and a conditional `extends`, so it can't be all. **Since then tried, with a fourth way, (d), which I would take now: `REPORT.md`, "R-773".**
    (a) A member that redeclares one which comes only through the conditional entry is there, and is checked, under the condition. Every other member is always there, and is checked without it. I would build this. `List`'s `=` redeclares one of the unconditional `Equality`, so it loses the condition, and lists of pairs should then compare (not tried). It departs from P-151's words "its members are checked with the condition holding", so it is the curator's.
    (b) Scope each member whose body needs the condition. Then a body decides about a signature.
 2. **R-77, R-78:** a use of coverage outside the overloading rules needs its own review, by P-60.
