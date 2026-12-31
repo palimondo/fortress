@@ -1,12 +1,12 @@
 # Rewriting entries, a few or all
 
-This part is for work on entries of FACTS or POSITIONS, or on rows of the gap ledger. It can be a handful of facts or a whole file. What a good entry is stands in `references/record.md`.
+This part is for work on entries of FACTS or POSITIONS, or on rows of the gap ledger.
 
-The clarity workflow rewrites the entries that you name by number, and the record landing those that a batch changed or made wrong. Both hold to the same rules of an entry. When they run after a batch: `references/batch.md`, "The landing".
+The clarity workflow rewrites the entries that you name by number, and the record landing those that a batch changed or made wrong.
 
 ## A consolidation
 
-**A large rewrite is tried small, seen by the curator, and tested by what its readers decide.** A whole record in a form that he then rejects is lost work, and only he can say whether the form is right. So three or four entries come first, their new texts beside the old ones on a page (`references/pages.md`). The rest follows on his go, and is checked without him.
+**A large rewrite in a form that is new to the curator is tried small, seen by him, and tested by what its readers decide.** A whole record in a form that he then rejects is lost work, and only he can say whether the form is right. So three or four entries come first, their new texts beside the old ones on a page (`references/pages.md`). The rest follows on his go, and is checked without him. A later run in the same form needs no trial or samples, and starts as any other launch (`SKILL.md`, "A launch waits").
 
 **The test is whether fresh workers decide as well by the new text as by the old.** For a piece of the work, a worker writes a quiz of the choices that its entries bear on, with a key. At least two fresh Opus workers answer it from the old entries and two from the new. If the new ones score lower, look where the point was lost. If all readers of the new text missed it and all of the old one had it, the rewrite dropped or changed what they needed. It is mended and passes before it goes in. Keep the test small and use what is at hand: it must not cost more than the rewrite.
 
@@ -20,7 +20,7 @@ The clarity workflow rewrites the entries that you name by number, and the recor
 
 ## The consolidation tools
 
-**A process that worked is run again as it is, and put right where it fails.** The ways were found over months and then put into workflows. Choose the one that fits, give it the arguments and files that its README names, and no rules of your own. If one does not do its job:
+**A process that worked is run again as it is, and put right where it fails.** Choose the one that fits, give it the arguments and files that its README names, and no rules of your own. If one does not do its job:
 
 1. A worker finds out why, from its runs and its post-mortems (`references/analysis.md`).
 2. The correction is shown to work in a pilot, and proposed to the curator with that result.
@@ -35,7 +35,7 @@ The workflows, under `explorations/coordinator/`, each with a `README.md`:
 - `tools/orientation/`: the part of `fortress-repo` on what the revival changed, `references/revival-changes.md`, short enough to be read whole. It is brought up to date after each landing. Its consolidate mode runs when a cold read or its quiz shows that the part no longer reads whole, or when an update goes past the README's budget.
 - `tools/record-landing/`: brings the record in line after a batch, without a pilot (`references/batch.md`, "The landing").
 
-Decide the open questions of the runs as any decision: only one that is the curator's goes in the review queue.
+Decide the open questions of the runs as any decision.
 
 Fable does not review entry by entry.
 

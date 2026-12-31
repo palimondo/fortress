@@ -9,7 +9,7 @@ The workbench is one ground for every study of how the revival works. A memory o
 : The transcripts run through a filter: the curator's words, yours, and what each tool call was for.
 
 **lens**
-: Folder of finds about the talk, tied to its records by their IDs, and the step that fills it. A script makes some lenses, readers make others.
+: Folder of finds, and the step that fills it. The finds are about the talk, tied to its records by their IDs, and in one lens, `batches`, about the building work. A script makes some lenses, readers make others.
 
 ## A study
 
@@ -24,8 +24,6 @@ The workbench is one ground for every study of how the revival works. A memory o
 **A new lens is on trial until he keeps it.** It exists on this machine alone. What a script found can be made again. What a model found cost tokens and never comes out the same twice, so ask him soon after its finds are checked.
 
 **A study ends in something that is done differently, and the next one can find it.** What it found goes into a skill or a tool, and the held points that it settles leave their list. A line in PLAN says when somebody looks whether it helped. Its finds lie on the workbench as a lens. `STUDIES.md` has a line on it under each question that it answers, and its report has a line in INDEX.
-
-What you owe him, or what he agreed to, is asked from the lenses that hold the readers' marks: `references/analysis.md`, "Asking what is owed".
 
 ## The lenses
 
@@ -45,6 +43,10 @@ Kept, by script:
 - `commits`: where does the talk name a commit? `workbench.py --commit HASH`
 - `runs`: which run was which batch? `workbench.py --take runs FROM TO`
 - `workers`: which workers ran, when, and what did each take? `workbench.py --workers`
+
+Kept, by readers and a script, in the repository and not beside the conversation, so that every worker has it in its own tree:
+
+- `batches`: what did we change in Fortress, where in the code and why, and what came back to it later? `batches.py`, explained in `explorations/coordinator/process-engineering/workbench/batches/README.md`. It is tied to commits and rungs, and not to the talk.
 
 On trial:
 

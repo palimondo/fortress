@@ -14,18 +14,17 @@
 - "We don't play this blame game. We wrote it, it has a bug in it, it's ours." No excuse, no special case that moves a fault of ours to somebody else.
 - "No, if this, then that." Process texts are motivation and process.
 
-## 1. What runs (written at 08:45 UTC on 31 December; the rest of this note is of the 29th, and `HELD.md`, 2026-12-29, has all that came since)
+## 1. What runs (written at 10:07 UTC on 31 December; the rest of this note is of the 29th, and `HELD.md`, 2026-12-29, has all that came since)
 
-- **The accounts of episodes are stopped** (run `wf_b12e984c-425`, not to be resumed as it was): the curator refused the form, and a sample of another one waits for his word (`workbench/accounts/README.md`).
-- **The lens on the flow of information** through the workers' sessions, a worker on `wip/flow-lens`.
-- **The lens on the batches,** a worker, `process-engineering/workbench/batches/`.
-- **The skill's way to the workbench,** a clone with the skill writer.
+- **The probe session,** `session_01DVPMEiwBWTwQy19cfnL7dd`, woken at 10:00 UTC on 31 December for the four probes of `probes-2026-12-31/README.md`. Its state: `git show origin/probe/session:explorations/coordinator/PROBE-STATUS.md`.
+- **Nothing else.** The skills are settled (`process-engineering/next-steps-2026-12-31/skills-settled.md`, for his later review), and the lens on the batches stands (`process-engineering/workbench/batches/README.md`).
+- **He is looking at the twenty trial episodes** (`process-engineering/workbench/accounts/episodes/`). The full run waits for his word.
 - **Waits for his yes:** the workflows of our process move beside the coordinator skill, their prompts into files, the shared ones once (his order of 31 December, reflected back at about 08:30 UTC).
 - **Held back by him:** `process-engineering/next-steps-2026-12-31/DRAFT.md`, what comes next. The meta goal in his account: `next-steps-2026-12-31/his-account.md`.
 
 ## 2. What waits for him
 
-- **The restoring of our process,** his order of 09:34 UTC on 29 December (`HELD.md`): I said it back to him at once (`4f6ba6ce-ccdd`), and he has not confirmed. Nothing is changed before his yes: "You can do the changes, but only after you reflect this back to me correctly." The study's report will say more on what to restore. Don't press; it may be named once, beside the study's result.
+- **His review of what was settled in the skills,** at his own time: `next-steps-2026-12-31/skills-settled.md`, with three questions that his words leave open.
 - **The go for the next batch.** It belongs to phase 6 now, and is planned after the study.
 - **Three choices of ours that he was told and can take back:** the roles say "rows whose fault lies in the files" where P-180 says "cite"; the status for "it works" is gone from the ledger; the landing's push is held for nothing any more.
 - Review-queue item 726. The older questions: `HELD.md`, 2026-12-26, "His to say, one at a time, not pressed".

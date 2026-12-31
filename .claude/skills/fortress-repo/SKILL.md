@@ -5,13 +5,13 @@ description: "Use this skill whenever you touch the code of the Fortress languag
 
 # Working in the Fortress revival repository
 
-The team at Sun Labs built the Fortress language from 2003 to 2012 and left it unfinished. This repository finishes their design from what they left: the code, the specification and the papers. The goal is the whole language, compiled to JVM bytecode and running fast. The run time of the model program, microGPT, measures that speed.
+The team at Sun Labs built the Fortress language from 2003 to 2012 and left it unfinished. This repository finishes their design from what they left: the code, the specification and the papers. The goal is the whole language, compiled to JVM bytecode and running fast.
 
 **curator**
 : Person in charge of this restoration.
 
 **brief**
-: Instructions that you were launched with. It gives your mission.
+: Instructions that you were launched with. It gives your mission: the goal and its reason, what is decided for it, and who hands what to whom. For the rest it points to this skill.
 
 **original tree**
 : What the team left in this repository: the code, the specification, the papers and their git history. On disk, it is everything outside `explorations/`, `research/`, `CLAUDE.md` and `.claude/`.
@@ -53,18 +53,20 @@ The team at Sun Labs built the Fortress language from 2003 to 2012 and left it u
 : Several changes, called rungs, that agents build at the same time and that are merged. One gate checks them all. If your work is part of one, your brief names it. The parts also say "batch".
 
 **harness**
-: Suites' own test runner. Each test is a whole Fortress program, not a JUnit test of a Java class. The harness runs the program and checks the result, as LLVM's lit does for Swift's test suite. `harness-one.sh` and `junit.sh` run it on the files that you name. A few Java classes have unit tests of their own, `*JUTest`.
+: Suites' own test runner. Each test is a whole Fortress program, not a JUnit test of a Java class. The harness runs the program and checks the result, as LLVM's lit does for Swift's test suite. A few Java classes have unit tests of their own, `*JUTest`.
 
 **probe**
 : Task that builds a change to answer a question and does not land it.
 
 **building**
-: Normal mode of work where you carry out the mission of your brief. You take the facts and the curator's decisions in the record as given.
+: Normal mode of work where you carry out the mission of your brief. You take the facts and the curator's decisions in the record as given, and build a decision as far as its words reach, no further and no less. What it does not say is not decided: leave it out, and name it in your report.
 
 **exploring**
 : Mode of work for a question that the record does not settle. You gather evidence, first in the record and then in the original tree. You add what you found to the record, and then go back to building.
 
-You work with three things: your brief, the record and the original tree. Building happens in one area at a time, so this skill has one part for each area.
+**No brief stands above this skill.** A brief can ask for less if it names the rule, the reason, and who does that work instead. One that goes against a rule here and gives no reason holds a mistake: do what the rule is for, and say so in your report. If the skill itself is wrong, say so there under "Rules for the skills", and it is mended for everybody.
+
+Building happens in one area at a time, so this skill has one part for each area.
 
 ## The record
 
@@ -77,11 +79,11 @@ The record's main files:
 
 **Before you use the record, read `references/records.md`.** It says what a decision, a fact and a ledger row are for, and how to find them. A reviewer who had not read it took the number of gaps for something to bring down, and proposed to file fewer.
 
-You read a slice of the record with `explorations/coordinator/tools/facts-extract.sh`. In the commands of all parts, `$T` stands for this script. Set it in each call that uses it: `T=explorations/coordinator/tools/facts-extract.sh`. Then `$T 'P-190'` prints the entry with this number.
+In the commands of all parts, `$T` stands for the script that prints a slice of the record. Set it in each call that uses it: `T=explorations/coordinator/tools/facts-extract.sh`. Then `$T 'P-190'` prints the entry with this number.
 
 ## When to explore
 
-Most of the time you are building. The facts and decisions under your work rest on evidence that you mostly have not seen. So you don't check them again, and you don't argue with one because it looks odd from where you stand.
+The facts and decisions under your work rest on evidence that you mostly have not seen. So you don't check them again, and you don't argue with one because it looks odd from where you stand.
 
 Then the work meets something open:
 
@@ -91,11 +93,11 @@ Then the work meets something open:
 
 Now you are exploring, and your task changes for a while. This is easy to miss. One way is shorter, so you take it. Two sources differ, so you fit one to the other. Then nobody learns that there was a question.
 
-A small choice that can be undone you make yourself, so that the work goes on. In a conflict, weigh all the team's sources. If they leave one answer, take it and report its evidence. What they leave open, and an unsettled choice that binds others, goes to the curator, ready to be decided. `references/exploring.md` says where to look, and which choices are yours.
+A small choice that can be undone you make yourself, so that the work goes on. In a conflict, weigh all the team's sources. If they leave one answer, take it and report its evidence. If they leave two, the curator decides. If they say nothing, `references/exploring.md` says which choices are yours, and where to look.
 
 ## Rules for every task
 
-The parts hold the facts. This is what you carry through every step. Nobody could foresee the case that you will meet, so each rule says what it is for, and you weigh your case against that. If you review somebody's change, hold it against the same rules, and look for what its maker could not see.
+Nobody could foresee the case that you will meet, so each rule says what it is for, and you weigh your case against that. If you review somebody's change, hold it against the same rules, and look for what its maker could not see.
 
 ### Before you search or edit
 
@@ -105,9 +107,11 @@ The parts hold the facts. This is what you carry through every step. Nobody coul
 
 ### While you change the tree
 
-**Build for the whole language, not for one program.** The model program measures how fast Fortress is. A shortcut that serves it alone has to be taken out again. So each gain comes from a rule that every program gets: the compiler knows no name of the model program, and neither the compiler nor the library gives one named function a speed or a trust that a user's own code cannot get (P-190). When you touch a structure on which later work rests, design it for every case that the team's sources specify for it (P-198), and build of it what your brief asks. Such structures are dispatch and the checker's rules, the array store (`references/compiler.md`, "The runtime"), and the table of representations that P-191 and P-192 design, not yet in the code.
+**Look for the smallest change that is right and does the whole job.** What goes beyond the job somebody has to read and keep, and often no test covers it. The job includes each open ledger row whose fault lies in a file that you edit. Repair it, or say in your report why it stays (P-180). Write the change in the forms of the code around it. And let nothing in it be slow without need, such as nested loops where a map would do. A slowdown that correctness needs is no fault.
 
-The model program's three versions also show what Fortress is meant to look like, so their text stays. If a check or a limit refuses a line of theirs, and is right to, the repair goes into the array operations that they are written in, or into the library (P-87; `references/interpreter.md`, "The model program").
+**Build for the whole language, not for one program.** A shortcut that serves the model program alone has to be taken out again. So each gain comes from a rule that every program gets: the compiler knows no name of the model program, and neither the compiler nor the library gives one named function a speed or a trust that a user's own code cannot get (P-190). When you touch a structure on which later work rests, design it for every case that the team's sources specify for it (P-198), and build of it what your brief asks. Such structures are dispatch and the checker's rules, the array store (`references/compiler.md`, "The runtime"), and the table of representations that P-191 and P-192 design, not yet in the code.
+
+The model program's three versions also show what Fortress is meant to look like, so their text is the last thing to change. If a check or a limit refuses a line of theirs, and is right to, repair first the array operations that they are written in, or the library (P-87; `references/interpreter.md`, "The model program").
 
 **Take a change to every place that holds the same thing.** Some things stand twice in this tree, and nothing tells you so: a runtime class that `ProjectFortress/src-one` holds too, a diagnostic that a `.test` file pins, a section of the specification that a test cites, the passage of the specification that states the rule which you change (P-95; `references/specification.md` gives the form of such a change). Where only one of the two changes, they drift apart, often under green suites. So search before you edit. A method, class or declaration can have callers in the Java, the Scala, and every `.fss`, `.fsi` and test file. A `builtinPrimitive` string or an `import java` names a Java method by its text. `references/records.md`, "The places of a feature", has the queries that show where a feature of the language runs.
 
@@ -143,7 +147,7 @@ An explanation that fits the code as you read it is a guess until a run shows it
 
 ## How a program runs
 
-Walk and the compiled path share the parser and the phases below. After those, they share almost no code, so a fix on one path does not reach the other. An edit of a phase that both paths run, or of a class under `nativeHelpers/` that a `builtinPrimitive` string of the interpreter's library names (`references/interpreter.md`, "Natives"), reaches both paths. `references/compiler.md`, "Natives", says how to test such a class on the compiled path. A ledger row says which paths show the defect.
+Walk and the compiled path share the parser and the phases below. After those, they share almost no code, so a fix on one path does not reach the other. An edit of a phase that both paths run, or of a class under `nativeHelpers/` that a `builtinPrimitive` string of the interpreter's library names (`references/interpreter.md`, "Natives"), reaches both paths. A ledger row says which paths show the defect.
 
 **Both paths have to give the same answer (P-209).** So an edit that reaches both is tried on both. When you find a defect on one path, run the same program on the other, where it can run there. On the compiled path, that is a run with `FORTRESS_LIBRARY=one` (`references/build-and-caches.md`, "The library order"), because the prelude lacks much of the language and goes at the switch-over. The run is enough: don't go through the other path's own code to look for more. But if the fault lies in what both share, repair it there, also if you were sent for one path alone.
 
@@ -180,8 +184,6 @@ Each path has its own library today. With the environment variable `FORTRESS_LIB
 
 A generic declaration is compiled once, as a template class. The first time that a program uses an instantiation, such as `Box[\RR64\]`, the class loader makes its class. It copies the template's bytecode, puts in the static arguments, and loads the result. A static argument is a type, or a size as a descriptor from `RTTIsize.of`. These classes are never on disk. C# specialises generics in this way. Java erases them.
 
-The class loader is code of this tree that the revival changes, so a failure while a class loads can be its defect (`references/compiler.md`).
-
 HotSpot, the JVM's compiler, then compiles the hot bytecode to machine code. A number is a boxed object, also inside a specialised class: under either library, an `RR64`'s class extends `FRR64`, which holds the `double`. An array is a library object, read and written through its `get` and `put` methods.
 
 ### The caches
@@ -197,8 +199,6 @@ A run keeps the results of its phases in the caches, so that a later run can reu
 
 `fortress link P` also makes the folder `bytecode_cache/P.parts`, with links to the jars of P's components, the library's too. `fortress run P` uses these: a linked program runs with the library of its link until you link or compile it again. A program made by `fortress compile` runs with the jars that the links of `bytecode_cache/` lead to at the run. `fortress run` first checks the jars of either program. It refuses the program if one is of another build, or was compiled against another text of an api, for example.
 
-`references/build-and-caches.md` says what to make again after an edit.
-
 ### Parallelism and mutable state
 
 Fortress evaluates in parallel by default, not in Java's left-to-right order. The iterations of a `for` loop, the elements of a tuple, and the arguments and operands of a call can run at once. A loop is sequential only if every generator is `seq(...)`. The parallel parts run as tasks on a work-stealing pool, the fork/join pool of Doug Lea (a `java.util.concurrent.ForkJoinPool`). `FORTRESS_THREADS` sets its number of threads. Tasks, transactions and the pool are built twice, independently: for walk in `interpreter/evaluator/tasks/`, and for the compiled path in `runtimeSystem/`.
@@ -212,7 +212,7 @@ Parallel code stays free of races in these ways:
 - A write to shared state goes inside an `atomic` block. This is software transactional memory, like Haskell's `atomically` (`Specification/basic/evaluation/parallelism.tex`). The programmer writes `atomic`; the compiler adds none.
 - Tasks can write different elements of one array in parallel (`Specification/basic/memory-model.tex`, "Programming Discipline").
 
-So `acc := acc + x` inside a parallel `for`, with no `atomic`, is a race. The suites run at four threads, once each, so a race can show in them. A passing run does not prove that there is none.
+So `acc := acc + x` inside a parallel `for`, with no `atomic`, is a race.
 
 ## Fortress as a language
 
@@ -225,11 +225,9 @@ Each point below corrects an assumption from a language that you know. `referenc
 - **Numbers are siblings, not a tower.** `ZZ8`, `ZZ16`, `ZZ32`, `ZZ64`, `NN8`, `NN16`, `NN32`, `NN64`, `ZZ`, `QQ`, `RR32` and `RR64` are siblings under `Number`. None is a subtype of another, unlike Haskell's classes or Java's widening. The record calls these types the tower. A wider type declares a `coerce` from narrower ones. A value is converted only where no declaration fits without it. A numeral has no type of its own, and takes one from where it stands. Overflow raises `IntegerOverflow`, but an expression of numerals alone folds exactly (`references/revival-changes.md`, "Numbers"). The algebra is self-typed traits, such as `AdditiveGroup[\T\]` with `+`, not monoids over an operator parameter. `references/library.md` gives the rest: which types convert, ranges, wrapping, `SUM`.
 - **Loops and reductions are library code.** `for`, comprehensions and `SUM` call the library's generators and reductions (`references/library.md`). A clause form is a reduction or comprehension with generators in brackets, as `SUM[j <- 0#n] f(j)`.
 - **Juxtaposition is an operator, and whitespace counts.** `f x` applies a function. Otherwise juxtaposition is an operator that the library overloads: `2 x` multiplies, and `"a" "b"` concatenates. How three juxtaposed items group depends on their types, unlike in Haskell. An infix operator has whitespace on both sides or on neither: `a -b` is a static error. Precedence is partial: `a + b ∪ c` needs parentheses.
-- **Specified, but not built:** dimensions and units, `property` declarations, regions and complex numbers. Some constructs run only under walk (`references/compiler.md`).
+- **Specified, but not built:** dimensions and units, `property` declarations, regions and complex numbers.
 
 ## The parts
-
-In the order that work meets them:
 
 - The record: what its files are for, how to query it and write to it, `ledger.py`; the places of a feature; what a report holds; timings; the repository's history: `references/records.md`
 - Setting up each call, building, the caches, what to rebuild after an edit: `references/build-and-caches.md`
@@ -240,7 +238,7 @@ In the order that work meets them:
 - The compiled area: compiled runs, the `fortress` commands, the two libraries, the checker, the code generator, the runtime, the count stage, the checker's time after a change: `references/compiler.md`
 - The library area (`Library/`, `ProjectFortress/LibraryBuiltin/`): `references/library.md`
 - The specification area (`Specification/`), Appendix I, citing it: `references/specification.md`
-- The rules of revived Fortress where they differ from the team's Fortress and from the languages that you know: dispatch, traits, `where` clauses, numbers and numerals, reductions; which source wins; a path that departs from a rule has a defect: `references/revival-changes.md`
+- The rules of revived Fortress where they differ from the team's Fortress and from the languages that you know: dispatch, traits, `where` clauses, numbers and numerals, reductions; which source wins: `references/revival-changes.md`
 - Exploring: where to search, what to record and report, which choices are yours: `references/exploring.md`
 - Writing a test: `.test` keys, `XXX` expected failures and their promotion, refusals at load, how a defect that you found is recorded, a test of the team's that turns red, what runs in parallel: `references/tests-writing.md`
 - Running one test, a few, or a whole suite, and when to run a whole suite; what runs outside the gate: `references/tests-running.md`
@@ -248,8 +246,8 @@ In the order that work meets them:
 - Committing and pushing: `references/committing.md`
 - This cloud platform (the machine, the disk, the network, the platform's stops, the transcript backup, a lost container): the `cloud-container` skill.
 
-A task usually needs several parts. Read `revival-changes.md` whole, after this file, before you read, change or judge anything of the original tree: its Java and Scala, the library, the tests or the specification. A task that only runs a build, a suite, a stage of the gate or a commit comes to this point when it has to read a failing test's source.
+Read `revival-changes.md` whole, after this file, before you read, change or judge anything of the original tree: its Java and Scala, the library, the tests or the specification. A task that only runs a build, a suite, a stage of the gate or a commit comes to this point when it has to read a failing test's source.
 
-The parts of your area come before work, and the others when their moment comes. A fix of walk, for example, begins with `revival-changes.md`, `records.md`, `interpreter.md` and `tests-writing.md`, then `worktrees.md` and `build-and-caches.md` for the tree. `session.md` is for the first command that builds or runs something, `tests-running.md` for the first run of a test, and `committing.md` for the first commit. An edit of the library needs `library.md` as well.
+The parts of your area come before work, and the others when their moment comes. A fix of walk, for example, begins with `revival-changes.md`, `records.md`, `interpreter.md` and `tests-writing.md`, then `worktrees.md` and `build-and-caches.md` for the tree. `session.md` is for the first command that builds or runs something, `tests-running.md` for the first run of a test, and `committing.md` for the first commit.
 
-`references/sources.md` gives the source of each fact in these parts. Use it only to maintain this skill. Do not load it for a task.
+`references/sources.md` gives the source of each fact in these parts. It is for maintaining this skill, and not for a task.

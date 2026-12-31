@@ -38,10 +38,10 @@ Then open the sources that the row names. Among them are the `\note{}` boxes and
 
 ## The choices that are yours
 
-**The work does not stop for a question, and no choice stays hidden.** What you choose can bind others: the specification, the library and the two paths have to agree, and you see one of them. Such local choices were a great fault of the early runs. So weigh a conflict by all the team's sources. If they leave one answer, take it, also where it binds others, and report its evidence for a second reader to check. If they leave two, or the one goes against a decision of the curator or cannot be undone, the curator decides. Where they say nothing, the choice is yours on all four conditions:
+**The work does not stop for a question, and no choice stays hidden.** What you choose can bind others: the specification, the library and the two paths have to agree, and you see one of them. Such local choices were a great fault of the early runs. So weigh a conflict by all the team's sources. If they leave one answer, take it, also where it binds others, and report its evidence for a second reader to check. If they leave two, the curator decides. The curator also decides if the only answer goes against a decision on record or cannot be undone. Where they say nothing, the choice is yours on all four conditions:
 
 - It changes only one area: nobody who works in another has to follow it.
-- As far as you can see, it makes the model program read no worse and run no slower.
+- You see no reason why the model program would read worse or run slower.
 - It changes no decision of the curator.
 - It can be undone.
 

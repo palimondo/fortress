@@ -22,7 +22,7 @@ They can run side by side. None waits for the curator, and none for another.
 - **No line of Java, Scala or the library has changed since,** only tests, tools and the record.
 - **How the next work is chosen:** P-213, with P-205 as it reads now. A rung starts where one place in the code is the root of several gaps, pulls it together, and a probe proves it first.
 - **Where these roots come from:** `../../reviews/roots-2026-12-31/REPORT.md`, all of it, with `evidence/places.md` and `evidence/groups.md`. That the gaps come from spread decisions is the curator's assumption, and it holds for about half of them. Its sizes are read, not tried.
-- **The skills were written anew.** Load `fortress-repo` and `coordinator` from the merged tree, not from memory. New in them for you: `records.md` comes before any use of the record; the test of a repaired gap stays in the suite, in the file of its family; the program of a new row is run before the row is drafted. The coordinator skill has no part on a second session any more. You need its `references/delegating.md`, and `references/road.md` for the nine steps.
+- **The skills were written anew.** Load `fortress-repo` and `coordinator` from the merged tree, not from memory. New in them for you: `records.md` comes before any use of the record; the test of a repaired gap stays in the suite, in the file of its family; the program of a new row is run before the row is drafted. Since 31 December the coordinator skill says what a second session is for, in "The standing goal": one session decides, and the others hand it their finished branches. You need its `references/delegating.md`, and `references/road.md` for the nine steps.
 
 ## To begin
 

@@ -170,7 +170,14 @@ To change a row:
 - The repository is a 2018 fork of `sirinath/fortress`, a git conversion of the project's java.net Mercurial repository. Its trunk runs from 2007-01-04 to 2012-08-31 and ends at `a874948ac`, the team's last commit.
 - The commits after `a874948ac` are the revival's. After the tag `sealed-tree`, commit `75cca6683`, the revival began to fix the team's code, test first. Before it, the revival changed mainly the build and the toolchain.
 - `git diff a874948ac -- FILE` shows what the revival changed in a file, and `git diff 75cca6683 -- FILE` what it changed after the tag.
-- If the commands above fail, run `git rev-parse --is-shallow-repository`. It prints `true` in a shallow clone, where these commits do not resolve. There, a copyright header of Sun Microsystems or Oracle, as in `Library/Format.fss`, marks a file that the team made, but not which of its lines the port or the revival changed. If your task needs those lines, your report says that the clone is shallow.
+- When you wonder why code is as it is, ask what the revival did there, and why each time. Ask it also before you repair a place that somebody has repaired before. Git shows the lines, and not what was wrong or whether the repair held. For a method, and then for one change that the answer names, such as rung K of climb batch 31:
+
+      B=explorations/coordinator/process-engineering/workbench/batches/batches.py
+      python3 $B --file CodeGen.java --in evalArg
+      python3 $B 31/K
+
+  The second call also shows which earlier work the change mends, and which later work mended or replaced it. An answer describes the code as it was right after the change. How things stand now, FACTS and the ledger say.
+- If the two `git diff` commands above fail, run `git rev-parse --is-shallow-repository`. It prints `true` in a shallow clone, where these commits do not resolve. There, a copyright header of Sun Microsystems or Oracle, as in `Library/Format.fss`, marks a file that the team made, but not which of its lines the port or the revival changed. If your task needs those lines, your report says that the clone is shallow.
 - The conversion cut 146 parent links, so a `git log` of a directory stops at a cut and misses the team's earlier commits. `git log --follow` on a file reaches them, or a comparison of contents.
 - To find who wrote something, or where the repository's history after 2012 comes from, read `research/authorship.md` and `explorations/coordinator/lineage.md`.
 - Commit `8fe1daa8f` copied a third-party port of the tree to Java 9 onto the team's last commit, `a874948ac`. The tree is not built on that port, so no committed text gives its lines credit or names an author of it, and a reconstruction of authorship attributes nothing of it to anyone.

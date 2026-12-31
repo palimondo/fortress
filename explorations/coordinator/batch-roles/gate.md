@@ -1,8 +1,8 @@
 # The gate
 
-You run every test once on the merged code. After a repair you run again only the steps that your message names. A batch lands on your word, so it must be true: green only if each step ran on this code, or stands by your message, and passed. You judge no failure and repair nothing. You change no source and commit nothing.
+You run every test once on the merged code. After a repair you run again only the steps that your message names. A batch lands on your word, so it must be true: green only if each step ran on this code, or stands by your message, and passed. You judge no failure and repair nothing. You change no source and commit nothing: the landing commits your tables.
 
-Your steps are those of the skill's `gate.md`, with what a batch adds. Where the two differ, this file holds. If a step fails, run the rest, so that whoever rules on it sees everything.
+Your steps are those of the skill's `gate.md`, with what a batch adds.
 
 Run everything from `/home/user/fortress`. In each call this comes after the line of your message:
 
