@@ -1,0 +1,100 @@
+episode: >-
+  Defaults that land unseen: the review queue was put to the curator in the
+  order of the work that waits for an answer, so a question that shapes the
+  project and blocks nothing never came up; on 22 December a copy of the
+  coordinator ranked the queue by what rests on each answer and how hard it is
+  to undo, and named seven to press on the curator
+when: 2026-12-22
+matter: >-
+  A decision that can be undone lands with a default, an answer that stands
+  until the curator says otherwise. The question waits in the review queue,
+  `explorations/coordinator/review-queue.md`, and the work goes on without the
+  curator. At each start the coordinator names the next question.
+wrong: >-
+  At a start on 22 December the coordinator named as next whether four tests of
+  the running climb batch stay. It added that they stay by default, and that
+  the run did not need the answer. The curator saw in this a habit, and said
+  that more important questions waited in the queue. A default with a large
+  effect on the project should be a reason to push the curator to look at it,
+  without holding up the work. The curator called this contradictory, and a
+  matter of common sense.
+
+  One of these questions was what a program gets when it reads an array element
+  that was never written. The curator had objected to a part of that default on
+  15 December. A week later nobody had settled it, and the storage of all
+  arrays was going to be built on it.
+why: >-
+  By the coordinator's reading, its skill had brought this about. It said to
+  put the questions "in the order of the work that needs them", and that "a
+  question that no work needs comes last". A question whose default has landed
+  holds up no work. So it came last, however much was going to rest on it.
+
+  The rule of 20 December, that what research can settle is not put to the
+  curator at all, stood beside it on the coordinator's held list. Where the two
+  meet, in the choice of the questions that are the curator's, no text said how
+  to choose.
+method: >-
+  1. A copy of the coordinator, an agent that begins with the whole
+  conversation in its context, read all open items of the queue. It also read
+  the questions that stood in reports and not in the queue: the ranked list of
+  technical debt, the studies of the disk caches and of the type checker, and
+  the design of how values are represented.
+
+  2. For each question that it kept, it noted the default and who had chosen
+  it: the coordinator, a worker in a review, or nobody. Then the options with
+  what each costs, and whether that was measured or only inferred. Then what
+  later work rests on the answer, how hard it is to undo, and from which piece
+  of work on. Last, where to read about it.
+
+  3. It dropped 48 items from the list of what to press, and named two reasons:
+  most of them can be settled by sources or a measurement, and the rest are
+  questions of process or easily undone. They stayed in the queue.
+
+  4. It sorted the seven that were left by weight, and said of each whether it
+  can be put today or what it still lacks: a probe, an update of a report, the
+  landing of the batch, or that the curator had put it off.
+
+  The copy took less than two minutes and read some 70K tokens. Its answer
+  added under 2K to the coordinator's context. That it named who had chosen
+  each default brought out what a list of questions hides: one that the curator
+  had already objected to, and one that would undo two of the curator's
+  decisions.
+done: >-
+  The skill says since the same day, at the curator's yes, that what stays open
+  after the evidence is gathered is the curator's. It comes to the curator
+  before its default lands, where that can be done, "so that no decision that
+  matters lands unseen", and the work waits only where an answer cannot be
+  undone or goes against the curator's word. The two sentences on the order
+  gave way to one: "Put first the question on whose answer the most later work
+  rests."
+worked: >-
+  The question on the four tests turned out to need no answer. When the
+  coordinator looked at it, the curator's own words of 14 December settled it.
+
+  The list alone did not bring the questions to the curator. The rest of the
+  day went to a rule on numerals and to the way of working. In the afternoon
+  the coordinator said of itself that it had put four questions in two hours,
+  and that none of them led to a next step that the curator could see. It then
+  wanted to begin with the second of the seven, what the next batch is for. The
+  curator did not want to speak of plans for speed, set known repairs for the
+  next batch, and asked again for the questions of the queue.
+open: >-
+  None of the seven was put to the curator by the end of the day, not even the
+  first, for which nothing was lacking.
+from:
+  matter: a90c7b48-5340.8
+  wrong: a90c7b48-5340.8 a29df3ec-5539.1,2,3,4 0b2c9d6b-a167.10
+  why: a29df3ec-5539.3
+  method: 0b2c9d6b-a167.9,10,11,12,13,14,15,16 111180be-46c7.1
+  done: 0b2c9d6b-a167.17 4ed57740-8589.3 a95290b3-7435.2
+  worked: 0b2c9d6b-a167.4,8 0d707993-6b16.1,5 ba744b4a-85d7.1,2,3
+  open: 4b56254a-d3ca.12 ec8acb27-b40c.5
+commits: >-
+  b9add60afe the curator's rule and the coordinator's reading of the cause, on
+  the held list, 62489b0792 the passage in the skill, with the sentence on the
+  order before and after
+workers: >-
+  ac536d37d97d144d1 the copy that ranked the queue, a5d8a8e0c1b10f91b whose
+  count shows 53 items still open an hour later
+phases: 93, 96
+kind: default that lands unseen, order in which questions reach the curator

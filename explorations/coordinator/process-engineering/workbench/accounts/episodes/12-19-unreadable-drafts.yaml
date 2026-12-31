@@ -1,0 +1,140 @@
+episode: >-
+  Drafts for the curator's yes that the curator could not read or decide: 31
+  passages with line numbers and no word on what for, a choice between two
+  places for one rule, 13 proposed changes of a skill in the project's jargon.
+  What got a yes was the purpose in plain words in chat, the exact words of the
+  few drafts left after a pruning, and for a decision its results shown by
+  examples
+when: 2026-12-19 to 2026-12-22
+matter: >-
+  Two kinds of change waited for the curator's yes to their exact words: a
+  decision of the curator's that is worded anew, and a change of the
+  coordinator's skill that touches its dealings with the curator, such as the
+  asks and the review queue. Every other change of a skill lands after a cold
+  read, in which an agent that knows only the skill reads the new text. The
+  curator reads on a phone and often listens to the text.
+wrong: >-
+  To bring the prompts of the batch script in line with a decision on tests,
+  the coordinator asked for a yes and linked a file of 27K characters. The file
+  began with the rule that the script no longer met, told what its writer had
+  read and left as it was, and then gave 31 passages with their line numbers,
+  old words and new. It did not say in plain words what the change was for, and
+  the options stood only in chat. The curator found it "not human readable" and
+  asked what was to be achieved, and what the options were.
+
+  From this the coordinator made a new rule for its skill: a file that is
+  linked in an ask begins with what the change achieves, then come the options,
+  then the exact words. It put two wordings of this rule before the curator,
+  which differed mostly in the section of the skill where the rule was to
+  stand. The curator could not choose between them.
+
+  On 22 December the page of proposed changes to the skill held 13 drafts. Two
+  were these wordings. Five held one rule of the curator's, that one go covers
+  all runs of a batch, and four held one principle, which questions are the
+  curator's to decide. The curator approved the newest draft, which stood
+  first, came next upon the two wordings, asked what they were even for, and
+  read no further.
+why: >-
+  The file was written for whoever applies the change. Its writer had been told
+  that the curator sees the exact words, and to give each passage with its
+  place, its words and the new words. Nobody had told the writer to give the
+  purpose or the options.
+
+  The new rule was one more rule for one case. The coordinator said on 22
+  December that the page had become a pile of small rules in its own jargon.
+  The curator had named the habit three days before: the coordinator writes a
+  practice down as a list of triggers and exemptions, where the skill should
+  state the principle.
+
+  The cold read did not stop such a rule. Its standing brief said not to judge
+  whether a rule is right, but whether one can follow it, and asked for each
+  trap that the text leaves out. The rule on linked files, with the file that
+  proposed it, got 19 remarks, such as a clash with another section and a
+  missing place for the argument, and none asked whether the rule is needed. By
+  the map of the processes of 19 December, the skills had also grown because
+  the writer mends such remarks by adding cases.
+method: >-
+  1. Say in chat, in plain words, what the change is for, what the text says
+  today, what a worker will do otherwise, and what happens if it is left as it
+  is. So the coordinator told the change of the prompts a second time on 19
+  December. It added that it had first made the need look greater than it was.
+  The curator answered within four minutes: apply it all. Four hours later the
+  curator said that such a change of the prompts needs no yes at all.
+
+  2. Before drafts go to the curator, have a worker prune them. The brief of 22
+  December: delete a rule for one case; one rule of the curator's makes one
+  draft, of at most two sentences at one place, with a reason of one sentence;
+  one principle makes one draft, the shortest text that says it, at half the
+  words or fewer; what elsewhere in the skill would contradict it changes by a
+  few words in the same draft; the first sentence says in plain words what the
+  coordinator will do otherwise, with no numbers of rows or entries and no
+  internal terms.
+
+  3. Put the exact words of the few that remain into chat, each under a heading
+  that says what it does. Do not ask the curator in which section a text goes.
+
+  4. For a decision of the curator's that is worded anew, say it first in a few
+  plain sentences, then the results that change, by examples with the value
+  before and after, then what stays as it is. Mark with letters each place
+  where the text goes beyond the curator's own words, so that the curator can
+  answer them by letter. Say what is not part of the yes. The exact text comes
+  last, as a link.
+worked: >-
+  Of the 13 drafts one had landed, three were struck, and nine became two. The
+  five became two sentences. The four, with 293 added words, became one passage
+  with 111. The curator approved these two in one sentence.
+
+  Step 4 was found on the evening of the same day. The matter was a rule on
+  numerals, by which the 7 in `n = 7` takes the type of `n`. A first ask gave
+  the history, the options, their weighing and the new words of four decisions,
+  and got no answer. A second, a third as long, left the history out, and the
+  curator did not understand how it had come to this. Then the coordinator had
+  the entries changed and showed the old and the new wording in pieces, "Gone"
+  and "Now". The curator would not sign without knowing what the whole would
+  say. The fourth message had the form of step 4. The curator answered that its
+  three letters are right and that they fully embrace the wording.
+
+  Too short fails as well. The report on a landing had one line saying that a
+  debug text now reads "an Apple", and one saying that 75 new names of the
+  library cannot be used for own variables any more. The curator sent back
+  three question marks. What was missing was what this means for a program. The
+  coordinator then had it tried. Only local variables and parameters are
+  refused, and a program's own function or top-level variable may have such a
+  name.
+open: >-
+  Nothing in the skill says how a document for the curator's yes begins. The
+  coordinator had put that question off on 19 December until the map of all
+  processes was there, and dropped it on 22 December together with the two
+  wordings. The brief of the cold read still did not ask whether a rule is
+  needed.
+from:
+  matter: 4b06ca98-3ec2.6,7 8ef41df2-f1f4.1
+  wrong: >-
+    9fc12937-7490.1,3 b9f35364-ccc9.1,2,3 fe2956d7-5ef0.1 4b06ca98-3ec2.5
+    8ef41df2-f1f4.1,4,5 9b6335e5-4d33.1 36b149f7-0384.2,3 256b49f7-85cb.7,8,9
+    4ff831ca-4d92.1 00ef2eda-e323.1,2,3,4,6
+  why: fe2956d7-5ef0.1 1e797d5f-f129.1,3 9b6335e5-4d33.11,12
+  method: >-
+    fe2956d7-5ef0.2,3,4,5,6 c877f5a1-99e7.1 ac255df2-8712.1,2
+    1e797d5f-f129.4,5,6,7 4ed57740-8589.1,2,3 2f2f1f8e-f3ac.3,4,6,7,8
+  worked: >-
+    4ed57740-8589.1 a95290b3-7435.2 45b7cbed-cefa.1,2 01e5eee0-cd0b.5
+    7595e95e-eeb3.4 646a5916-118b.1,2 9448ae20-d84b.1,3 2f2f1f8e-f3ac.1,9
+    6274f20f-3ea8.1,2 a264df70-7ee6.2 38679d81-38a1.1,2 ac0e761a-eedb.1
+    f3e1bf30-a7e8.1,2
+  open: 18d9ffa1-20e5.4 1e797d5f-f129.2 00ef2eda-e323.5
+commits: >-
+  481fe14d7a the file of 31 passages, b052d72a28 the change applied, 89f6d43dc5
+  the rule on linked files, 8ca3511c67 the page with the drafts, 3396b59a59 the
+  pruning, 62489b0792 the two that landed
+workers: >-
+  a980e42251b3b2983 the file of passages, ac4e993cdf22e6415 the cold read of
+  the rule on linked files, a5d8a8e0c1b10f91b the pruning
+docs: >-
+  coordinator/process-engineering/script-test-first-2026-12-18.md,
+  coordinator/process-engineering/skill-draft-readable-2026-12-19.md,
+  reviews/process-map-2026-12-19.md
+phases: 96
+kind: >-
+  text for the curator's yes that cannot be decided on, one more rule for one
+  case

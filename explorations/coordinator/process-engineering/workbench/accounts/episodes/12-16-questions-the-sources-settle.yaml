@@ -1,0 +1,162 @@
+episode: >-
+  Questions of the language put to the curator that the specification, the type
+  papers or an earlier decision already settles (asks, review queue): since 20
+  December research answers them, a worker weighs the sources in a fixed order,
+  a Fable reader opens them again, and the curator gets one line and can stop
+  it
+when: 2026-12-16 to 2026-12-22
+matter: >-
+  Reviews, probes and batches come upon questions of the Fortress language that
+  the record does not answer. The coordinator puts such a question to the
+  curator in chat, as an ask. Or an agent lands an answer as the default, which
+  stands until the curator says otherwise, and the question goes into the
+  review queue, the list of what the curator is still to look at.
+wrong: >-
+  In the night to 17 December a review left two defects of the type checker as
+  perhaps the curator's to decide, and the coordinator passed them on. One was
+  which type a generic call takes when a function with several declarations is
+  handed to it. The other was which getter runs on a value whose type is only
+  known by two bounds, when both bounds have a getter of that name. The curator
+  asked whether the Meet Rule, a rule on overloading in several of the team's
+  papers, did not prescribe the answers, and felt unqualified to give them from
+  so little context. A worker needed 18 minutes to settle both. Each such
+  program is a static error, the second by the specification, the first by an
+  earlier decision of the curator's.
+
+  A third question was the operator diamond, in which an object inherits one
+  and the same operator through two of its supertypes. The coordinator had
+  already named three ways to choose from, and all three took it that the
+  language refuses such a program. The check of the sources on 18 December
+  found it valid. So there was nothing to choose, and each of the three answers
+  would have rested on a wrong premise.
+
+  On 20 December six items of the review queue were again put to the curator,
+  two of them new from the last landing. The curator called it a pattern.
+why: >-
+  By the curator's finding, what should be research, a probe and a weighing of
+  the decisions on record was turned into questions for which the curator lacks
+  the context. The coordinator admitted that it had passed on the first two
+  without asking whether the team's rules answer them.
+
+  The coordinator's skill asked for a search of the record before an ask, and
+  not for work on the specification, the papers and the team's code. By the
+  skill a decision is consequential if it changes a decision of the curator's
+  or reads it anew, touches microGPT, chooses among ways that neither the
+  record nor the team's texts settle, or cannot be undone. Five sentences in
+  four files of the skill sent every consequential question to the curator,
+  also one that evidence would settle.
+
+  The curator's point of 17 December was written on the held list, where the
+  coordinator keeps points for later, and the update of the skill on the next
+  day did not take it up. The coordinator then had single questions checked
+  before it asked, such as the diamond. The questions that a landing puts into
+  the queue did not go that way.
+method: >-
+  1. One Opus worker takes the questions that belong together, two or three of
+  them. Its brief names the queue items, to be read whole with what they cite,
+  and the order in which the sources weigh: the specification and its Working
+  Draft, the team's new start of the specification in 2012, the papers on
+  types, the team's code with its git history (who wrote it, when, in which
+  role), and the curator's decisions with their histories. It says that "one
+  team test is not by itself the team's definitive word". Other languages count
+  only where the team is silent. A later worker got the report of 17 December
+  as the model for form and depth.
+
+  2. The worker lists every way, with what each does in the tree, which source
+  supports it and which decision of the curator's rules it out. Where reading
+  does not show what the interpreter and the compiled path do today, it runs a
+  small probe. It ends with one recommendation for each question, which becomes
+  the default, and says whether that changes something that has landed.
+
+  3. If the curator has a reading of the question, the worker gets it as a
+  claim to test against the record. If a worker has designed the thing before,
+  that worker is woken again and answers.
+
+  4. One fresh reader on Fable, the largest model, takes the reports together,
+  opens the cited sources again and gives a verdict for each question. Two
+  columns stand beside it: does this change a landed default, and does it
+  reverse a decision of the curator's or read it anew.
+
+  5. The curator gets one line for each question, which says what changes. It
+  stands unless the curator stops it. Since 22 December two kinds of answer do
+  not land this way and go to the curator first: one that goes against the
+  curator's word, and one that cannot be undone. Two days before, such an
+  answer had still landed like the others.
+done: >-
+  The rule was written on the held list on 20 December and held from that hour.
+  On 22 December it went into the coordinator's skill, at the curator's yes:
+  "Settle a consequential question by evidence where evidence decides it: have
+  the evidence gathered and the answer reviewed, then tell the curator the
+  result in one line, so that the curator can stop it. What stays open is the
+  curator's. So is an answer that goes against the curator's word or cannot be
+  undone." The worker who put it there also changed the five sentences that had
+  said otherwise.
+worked: >-
+  Three workers and one Fable read settled the first six questions in 54
+  minutes. By the evening of 20 December twenty had gone this way, in four
+  Fable reads. The readers agreed with every recommendation, and what they
+  corrected were its grounds. For one question the report rested on a reading
+  that the revised specification refutes, and the reader kept that out of the
+  record. Two of the twenty answers were not to take over something that the
+  compiler's old library has. By an earlier decision only the curator can
+  refuse such a thing, so these two were kept for the curator.
+
+  One answer took back a decision of the curator's, P-75, by which an `NN32`
+  value turns into an `RR64` by itself. The decision rested on the premise that
+  this brings no conflict, and three days after it a measurement had refuted
+  that. The curator was shown the old and the new words the same evening. No
+  answer to them was found up to 22 December.
+
+  The new passage did not prevent the next case, some hours after it had
+  landed. The coordinator asked twice for a yes to a rule on numerals, item 712
+  of the queue, since by the record it changes four of the curator's decisions.
+  But the words to be changed were not the curator's. The curator had given the
+  very rule in November, and agents had written another one into the decisions.
+  A worker had found that and reported it before the first ask. The second ask
+  did not mention it, and the curator asked how it had come to this. Only then
+  did the coordinator take the rule as decided and have the entries corrected.
+  The passage looks at whether an answer goes against a decision on record, and
+  not at whose words that decision holds.
+open: >-
+  Two more sentences of the skill still sent every consequential question to
+  the curator, and their change waited for the curator's yes. The passage says
+  that an answer is reviewed, and not by whom, and it does not say when
+  evidence has decided a question. A first draft had said it: if the worker and
+  the Fable reader agree, the answer stands, and if not, the question is open.
+  That was lost when the draft was shortened.
+from:
+  matter: 97414f4c-0468.3,5
+  wrong: >-
+    660b062f-cfa2.4 a5413235-5e53.3,13 c517d4d0-1fa7.1,2 08af1bd5-9b66.1,2,3
+    3d14444d-c366.4,5,6,7 926786aa-443e.4 bf3b922c-5751.6,8 1a598c8b-512e.1,7
+  why: 1a598c8b-512e.7 97414f4c-0468.2,6 08af1bd5-9b66.5
+  method: >-
+    1a598c8b-512e.1,5,6,8,9 55e9cb87-f315.1,2,3,4,8,9,10 0ea6c93b-490e.3
+    e2f9ee27-69b6.4,16 3ef7bb34-fe98.2,5
+  done: 55e9cb87-f315.6 4ed57740-8589.3 a95290b3-7435.2
+  worked: >-
+    e2f9ee27-69b6.4,10 3ef7bb34-fe98.2,3 62d8e19e-e0af.7,14,15 a2b63c5f-f15d.8
+    45b7cbed-cefa.2,6 01e5eee0-cd0b.5 7595e95e-eeb3.4,8,9 6b18bbdc-afa0.1,3,4,5
+  open: 36b149f7-0384.2 4ed57740-8589.3
+commits: >-
+  56d2fb01ad the point of 17 December on the held list, ee2e802658 the skill's
+  update without it, c035ec0c10 the first answers from the sources, 3f9126492d
+  the rule of 20 December, 62489b0792 the passage in the skill, bb72a64a18 the
+  five sentences, 7d770c1743 the report on the numerals
+workers: >-
+  a95b816f9a3ede613 the first two questions, a57fe45ea35685658 the diamond,
+  a631522e311a3352c and aba30036c382dc8b5 items 707, 708, 21 and 281,
+  a0e6d728beda64f17 the landing of the passage and the two sentences left,
+  a5d8a8e0c1b10f91b the shortening of the draft, a74be2e53a9fdb528 the history
+  of the numerals
+docs: >-
+  reviews/jvm-name-collisions-2026-12-17/SETTLED.md,
+  reviews/operator-diamond-local-function-2026-12-18.md,
+  reviews/items-707-708-2026-12-20.md, reviews/items-21-281-2026-12-20.md,
+  reviews/items-research-fable-read-2026-12-20.md,
+  reviews/run3-questions-fable-read-2026-12-20.md,
+  reviews/harvest-items-fable-read-2026-12-20.md,
+  reviews/items-685-689-690-fable-read-2026-12-20.md,
+  reviews/numerals-beside-typed-values-2026-12-22.md
+phases: 93, 96
+kind: question put to the curator that evidence settles

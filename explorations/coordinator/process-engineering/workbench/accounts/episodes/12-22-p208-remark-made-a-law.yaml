@@ -1,0 +1,114 @@
+episode: >-
+  P-208, an entry in POSITIONS made from a single remark of the curator's:
+  within four hours it was a law, then an aim, then a law again, and then it
+  was taken out, since each form had only been held against the decisions that
+  say the same and never against those that it would overrule
+when: 2026-12-22
+matter: >-
+  At 12:04 on 22 December the curator, reading a page on the type checker,
+  asked how much special code the checker has for the number types of the
+  library. They said what they expect of a small language: what the standard
+  library defines for its types is open to the types of a program too, such as
+  a user's own `ZZ128`. They asked for a review of the special cases.
+wrong: >-
+  The coordinator briefed a worker for the review half a minute later. The
+  brief already held the principle, in the coordinator's words and sharper than
+  the curator had said it, and it told the worker to write it into POSITIONS
+  first, before the review began. POSITIONS is the record of the curator's
+  decisions, by which every worker goes. At 12:06 the entry stood there. Three
+  forms followed one another.
+
+  1. A law: the compiler holds no special case for a type of the library,
+  except what the JVM needs, and every other such place is "a hack". The
+  curator said that the coordinator sounds dogmatic where they had meant to be
+  pragmatic.
+
+  2. At 12:14 an aim, "not a ban", with questions to ask before each special
+  case, among them what it costs to open it. The curator: this isn't what they
+  meant, and a copy of the coordinator should work it out from the context.
+
+  3. At 12:25 a law again. The copy found that the second form was weaker than
+  the curator's words, and that the curator had never spoken of costs. At 15:38
+  the curator called this form even more dogmatic and would not sign it.
+
+  In the meantime the review sorted 47 places in the compiler and the library
+  by the entry. From that it proposed to open `AnyIntegral`, the closed list of
+  the library's integer types, against an earlier decision of the curator's.
+why: >-
+  By the coordinator's own words, the curator gave a direction, and the
+  coordinator wrote a law. The curator had spoken from cases: something blocks
+  somebody, or something is needed.
+
+  Earlier decisions were read, but only those that say the same. The brief
+  asked for the curator's earlier words on the principle, and the copy read the
+  histories of three decisions that point the same way. Nobody asked which
+  decision the entry would overrule. The curator named at 15:38 what was
+  missing: `AnyIntegral` is closed for a reason that has to do with arrays, the
+  specification itself defines `ZZ128`, and a program's own type is already
+  tested by `CC64`, a complex number. Other decisions might cover the matter,
+  so perhaps no entry was needed.
+method: >-
+  The curator asked for the full context first, and for a reasoned view: the
+  coordinator was to argue its case and not simply take the entry back.
+
+  1. A Sonnet scout took the words of both from the transcripts of the whole
+  project, on six subjects, each quote with its time and speaker, and said what
+  it had not found. Its brief asked for no interpretation.
+
+  2. An Opus worker read the design record. It went through the entry sentence
+  by sentence: which other decision already covers the sentence, whether the
+  entry goes further than that decision, and whether it contradicts one. Then
+  it asked the reverse: is there something that the next plan needs and that no
+  other entry gives? It was to hold what speaks for the entry and what speaks
+  against it.
+
+  3. With both in hand, after eleven minutes, the coordinator took a view with
+  grounds: the entry goes, and one point under it stays.
+
+  The second step did the work. What is right in the entry stood in other
+  decisions already, each with its limits. One sentence, "Whatever the library
+  defines for its types, a program can define for its own", contradicted the
+  closed `AnyIntegral` and a part of the decisions on numerals, and named
+  neither. The worker also saw that the review of the special cases could not
+  speak for the entry, since it had judged by the entry.
+done: >-
+  P-208 was taken out at 16:00. What stayed was one fault that can be shown:
+  the checker keeps the library's integer types in a table by name, and for a
+  program's own integer type a comparison with `3 + 4` gives a wrong answer.
+  That went as a question into an item of the review queue, to be answered
+  before the design that would have made the table permanent. The proposal to
+  open `AnyIntegral` was turned round: it stays closed.
+worked: >-
+  The curator answered with a question, whether the coordinator now saw why
+  they had called it dogmatic and wanted it more pragmatic. The coordinator
+  took this as a yes. In its words, one concrete fault is to be mended, and
+  everything else can wait for its own case.
+not_taken: >-
+  The curator doubted that the Opus worker was needed, since the index already
+  led to reports that cover its question. The coordinator had not searched the
+  index before it wrote the brief.
+open: How the checker is to learn the range of a program's own integer type.
+from:
+  matter: 45411327-df03.1,3,4,5,6,7
+  wrong: >-
+    fbabefb0-6ca7.10 46e7c147-3d19.1 e368a826-fe3d.2,3,6 256b49f7-85cb.10,11
+    adef5921-7890.1,2 db155644-a253.1,3,4,6,8 2386f2fb-ea51.2,5 61360206-d1df.1
+    ff40d4cb-07f5.1,8
+  why: 6a65a906-4d9b.5 12079334-4bf4.1 ff40d4cb-07f5.4,5,9
+  method: ff40d4cb-07f5.2,10,11 21313b65-3daf.1,2,3 6a65a906-4d9b.1,2,5
+  done: 6a65a906-4d9b.6,7,8,9 12079334-4bf4.3,4 64a5cd35-b724.1,2
+  worked: 9aea6335-f79c.1,2 12079334-4bf4.1,2
+  not_taken: 5392b24c-9675.1 9601bfa4-2679.1
+  open: 6a65a906-4d9b.9 12079334-4bf4.4
+commits: >-
+  35f4f8fd41 the first form, 63d0ee481a the second, 65121e6890 the third,
+  57b52af253 the entry taken out and the two items corrected
+workers: >-
+  a17503bcce724c3df the review of the special cases, with the three forms,
+  afd1bbcb104931946 the copy that worked out the third form, a40188ff7753ac0cf
+  the scout, abd5750ce1956f3b9 the design record
+docs: reviews/library-special-cases-2026-12-22.md
+phases: 96
+kind: >-
+  a remark of the curator's written down as a decision, rule worded without its
+  context

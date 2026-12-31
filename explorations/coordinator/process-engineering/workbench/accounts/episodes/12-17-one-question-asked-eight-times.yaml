@@ -1,0 +1,162 @@
+episode: >-
+  An ask put eight times in 13 hours with four different recommendations
+  (`narrow` and `widen`, the low bits of an integer): it was written from the
+  record's account of an earlier decision, and the exchange in the transcript
+  and the team's own texts were read only after each try; a scout who replayed
+  the exchange ended it
+when: 2026-12-17 to 2026-12-18
+matter: >-
+  On 17 December the curator had decided that the 8- and 16-bit integer types
+  of the specification are built now. Open was how a program takes the low bits
+  of a wider integer into one of them, such as 44, the lowest 8 bits of 300.
+  From 64 to 32 bits the library has `narrow`, which keeps the low bits and
+  raises no error, and `widen` for the way back. The curator had settled the
+  conversions between the 32- and 64-bit types on 6 November, with the words
+  "OPtIoN 6!". So what was decided that day stands in the ask, and not in the
+  answer.
+wrong: >-
+  The first ask, at 23:13 on 17 December, recommended to add no name to the
+  library: `(x BITAND 255).asNN8` cuts the value down with a mask, and then
+  converts it with the method that raises an error when a value does not fit.
+  The curator wanted the history searched for an earlier decision, if need be
+  by a scout. Two minutes later the coordinator said that the decision of 6
+  November settles the question in just this way. It had this from the record's
+  entry alone, and wrote into PLAN that the question is closed. The curator did
+  not recognise the mask, and the coordinator took the claim back. The ask of 6
+  November, read later that night, held neither the small types nor a mask.
+
+  Seven more asks followed. The first three recommended a new method for each
+  small type, the fourth that `narrow` goes down step by step through all
+  widths, and the last three to strike `narrow` and `widen` from all types. One
+  change came from the curator, who said that the two names exist at every
+  width or at none. The others came from sources that had been there before the
+  first ask: what had been asked on 6 November, who had written the two
+  methods, the specification's chapter on binary words, which are strings of
+  bits and no numbers, and the library of the compiler, the last that the team
+  wrote, which has neither name.
+
+  In the middle of this, at 01:38, the curator was tired and gave the question
+  to Fable 5 as a judge. The curator would either take its answer or leave the
+  question until climb batch 42 had landed. The coordinator put the question
+  four times more, twice that night and twice at noon. The curator refused to
+  read the long ask of 11:52. They believed that they had taken a position
+  already, and wanted to be told if this was theirs to decide at all.
+
+  In the same night the coordinator misread the curator on a second question.
+  When the compiler writes a class file, it needs the common supertype of two
+  classes. It can load both classes for that or look the answer up in a table.
+  The coordinator searched the transcript for an answer of the curator's, found
+  none in so many words, and closed the question by its own inference: load the
+  classes for now, and use the table later. The curator had meant the reverse.
+  The table is needed in any case, so why load classes twice into memory? The
+  coordinator also put a remark of the curator's about this one question on its
+  held list, as a standing rule on all questions that the curator does not know
+  how to answer. The curator said that this was no rule.
+why: >-
+  The coordinator wrote each ask from what it had in hand, and looked further
+  only when the curator doubted it. The record gives a decision as an entry in
+  the words of an agent. What had been asked, what else had been offered and
+  what the curator had left out stand only in the transcript.
+
+  The curator had put the question off in the middle of a long message on
+  several things, and the review queue did not say so. The next morning a
+  review of the past week opened an item for the question, and the coordinator
+  asked from the item. The rule that a deferred ask is not put again had
+  entered the skill that same morning.
+method: >-
+  What ended both questions was the exchange itself, fetched by a scout. The
+  curator had told the coordinator to have a scout replay the words of both
+  around the decision: the transcript is the context, and not the record with
+  its history.
+
+  1. A Sonnet scout gets the question, the day and time, and the path of the
+  transcript, in a few lines. A first brief had explained how one searches a
+  transcript and had asked for every message in full. The curator called that
+  waste, and 15K tokens came back where 4K would have done.
+
+  2. For an old decision the scout brings the ask as the curator saw it, with
+  its options and its recommendation, says what the curator thereby turned
+  down, and says whether the present subject came up in it at all. That last
+  point showed that the decision of 6 November did not reach the small types.
+
+  3. The scout takes the words from the transcripts, and says so if it does not
+  find them. One scout fell back on the record. The words from before 7
+  November lie in the backup of the transcripts in other files, split into
+  parts, and one search found them there. So a brief names both places: the
+  live transcript, `/root/.claude/projects/-home-user-fortress/*.jsonl`, and
+  the folders `*.jsonl.parts/` under
+  `/home/user/fortress-transcripts-blinded/projects/`.
+
+  4. "Found nowhere" is checked before it goes into an ask. Another scout
+  reported that the small types stand nowhere in the specification. It had
+  searched for `ZZ8`, and the source of the specification writes
+  `{$\mathbb{Z}$8}`.
+
+  5. Each line carries its author, and the answer says also what the curator
+  never said. The curator remembered a reading by which the two names existed
+  only because there were no binary words. It was the coordinator's own.
+
+  6. A judge who only reads gets a package: the curator's words in order, the
+  old ask, the team's texts word for word, and the eleven decisions that bear
+  on the question. From the first package Fable 5 kept both names at 32 and 64
+  bits. The curator disputed that. The second time it had the exchanges of
+  October and November in full, the reason why the number types are flat, and
+  the curator's "at every width or at none". Then it answered: at none, since
+  low bits are the business of the binary words. Which of the three turned it
+  was not looked into.
+done: >-
+  The item in the review queue now opens with the words by which the curator
+  put it off. The skill says since 18 December that a scout takes the curator's
+  words from the transcripts and never from the record's account, and that the
+  coordinator reads for itself, before it puts an ask, what the options rest
+  on: the specification's text, the code, and the entries and reports that it
+  cites.
+worked: >-
+  At 12:36 the coordinator laid out what the curator had said that night, with
+  the times, and withdrew the ask. The small types go into batch 42 without
+  `narrow` and `widen`, and the binary words, which take their place, come
+  later. No further question was needed for that.
+
+  For the other question the replay showed that loading classes gave no usable
+  answer in 455 of 510 cases while compiling, and that the table is needed in
+  any case. The curator's view held, and the table went into batch 42.
+open: >-
+  Whether `narrow` and `widen` go at 32 and 64 bits too, which would amend the
+  decision of 6 November. It waits until batch 42 has landed.
+from:
+  matter: a248ee50-5587.2 047af89f-6ced.3 12398d74-6bfe.2,3
+  wrong: >-
+    047af89f-6ced.3,6 27c59411-afc2.2 293e6163-7231.1 c9419d43-3565.1,2
+    2078876b-5519.1,2,3 927a1ea4-6e72.4,5 12398d74-6bfe.1,6,7 74576ded-0f6f.6,8
+    f89f2a93-e059.2,3 677a8864-b579.4 2e2b4ae4-bab1.1,2,5 c0705510-e410.1,3
+    db4e8f24-e60a.1 fc5993e5-faf2.14,15,18 fb879413-d2df.1,6,7,8
+    9ed91449-2884.2,3 badf7585-9e8a.2,3,4,5 08807f09-05a2.1,2
+  why: fc5993e5-faf2.18 3058cee1-1cb3.5 efa81e41-234f.3 926786aa-443e.10
+  method: >-
+    41ab8830-9b9c.1 08807f09-05a2.5 84f5fcff-27dd.1,2 303c527a-373a.6
+    0514d8fc-f241.1 12398d74-6bfe.1,3 74576ded-0f6f.1 8be11850-c1c9.7,12
+    f89f2a93-e059.2,3 9d8af904-7598.1 d95536a5-05db.1,2 5ffed86a-d74e.1,3
+    b27a07a5-d1dd.1,2,3 7e741d34-eff3.1 b3cbbf7c-742a.1,3 0de37c7f-202e.1
+    2e2b4ae4-bab1.2
+  done: efa81e41-234f.4 d95536a5-05db.2
+  worked: >-
+    efa81e41-234f.1,2 56b35622-0de4.3,4 baaa723d-0532.1,2,3,4 087c545c-18aa.1
+  open: efa81e41-234f.4 b27a07a5-d1dd.4
+commits: >-
+  38f9dddd26 the question settled by the record's account, 88fbd30eb9 and
+  177e5569bf the rule that was none, noted and taken out, 7497c062ef the scout
+  and the transcripts, 4c5ae0ab38 the deferral in the queue item, ee2e802658
+  and 4d309329e0 the skill
+workers: >-
+  aecb3f4cabceab915 the scout with the long brief, ac5b0a3b8c243fe64 the ask of
+  6 November, a0f46b7dbcafeb69b the scout that fell back on the record,
+  ac83d8c9caa5713d2 the scout that missed the small types, a10087440e90c90bb
+  the exchanges word for word, a25f7a4c3e80724d0 who said what
+docs: >-
+  reviews/small-integer-conversions-2026-12-18.md,
+  reviews/small-integer-conversions-2026-12-18/evidence/package.md,
+  reviews/small-integer-conversions-2026-12-18/evidence/transcript-excerpts.md
+phases: 93
+kind: >-
+  question put to the curator before its sources were read, the curator's words
+  taken from the record
