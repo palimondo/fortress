@@ -9,10 +9,11 @@ when: 2026-12-19 to 2026-12-22
 matter: >-
   Two kinds of change waited for the curator's yes to their exact words: a
   decision of the curator's that is worded anew, and a change of the
-  coordinator's skill that touches its dealings with the curator, such as the
-  asks and the review queue. Every other change of a skill lands after a cold
-  read, in which an agent that knows only the skill reads the new text. The
-  curator reads on a phone and often listens to the text.
+  coordinator's skill that touches its dealings with the curator, such as how
+  it puts a question in chat (an ask) or keeps the review queue, the list of
+  the questions that wait for the curator. Every other change of a skill lands
+  after a cold read, in which an agent that knows only the skill reads the new
+  text. The curator reads on a phone and often listens to the text.
 wrong: >-
   To bring the prompts of the batch script in line with a decision on tests,
   the coordinator asked for a yes and linked a file of 27K characters. The file
@@ -29,11 +30,11 @@ wrong: >-
   stand. The curator could not choose between them.
 
   On 22 December the page of proposed changes to the skill held 13 drafts. Two
-  were these wordings. Five held one rule of the curator's, that one go covers
-  all runs of a batch, and four held one principle, which questions are the
-  curator's to decide. The curator approved the newest draft, which stood
-  first, came next upon the two wordings, asked what they were even for, and
-  read no further.
+  were these wordings. Five held one rule of the curator's, that the go for the
+  launch of a batch covers all runs of this batch, and four held one principle,
+  which questions are the curator's to decide. The curator approved the newest
+  draft, which stood first, came next upon the two wordings, asked what they
+  were even for, and read no further.
 why: >-
   The file was written for whoever applies the change. Its writer had been told
   that the curator sees the exact words, and to give each passage with its
@@ -49,17 +50,19 @@ why: >-
   The cold read did not stop such a rule. Its standing brief said not to judge
   whether a rule is right, but whether one can follow it, and asked for each
   trap that the text leaves out. The rule on linked files, with the file that
-  proposed it, got 19 remarks, such as a clash with another section and a
-  missing place for the argument, and none asked whether the rule is needed. By
-  the map of the processes of 19 December, the skills had also grown because
-  the writer mends such remarks by adding cases.
+  proposed it, got 19 remarks, such as that it clashes with another section, or
+  that its order of purpose, options and words has no place for the reasons,
+  and none asked whether the rule is needed. By the map of the processes of 19
+  December, the skills had also grown because the writer mends such remarks by
+  adding cases.
 method: >-
   1. Say in chat, in plain words, what the change is for, what the text says
-  today, what a worker will do otherwise, and what happens if it is left as it
-  is. So the coordinator told the change of the prompts a second time on 19
-  December. It added that it had first made the need look greater than it was.
-  The curator answered within four minutes: apply it all. Four hours later the
-  curator said that such a change of the prompts needs no yes at all.
+  today, what a worker will do differently after the change, and what happens
+  if the text stays as it is. So the coordinator told the change of the prompts
+  a second time on 19 December. It added that it had first made the need look
+  greater than it was. The curator answered within four minutes: apply it all.
+  Four hours later the curator said that such a change of the prompts needs no
+  yes at all.
 
   2. Before drafts go to the curator, have a worker prune them. The brief of 22
   December: delete a rule for one case; one rule of the curator's makes one
@@ -67,8 +70,8 @@ method: >-
   one principle makes one draft, the shortest text that says it, at half the
   words or fewer; what elsewhere in the skill would contradict it changes by a
   few words in the same draft; the first sentence says in plain words what the
-  coordinator will do otherwise, with no numbers of rows or entries and no
-  internal terms.
+  coordinator will do differently from now on, with no numbers of rows or
+  entries and no internal terms.
 
   3. Put the exact words of the few that remain into chat, each under a heading
   that says what it does. Do not ask the curator in which section a text goes.
@@ -80,27 +83,32 @@ method: >-
   answer them by letter. Say what is not part of the yes. The exact text comes
   last, as a link.
 worked: >-
-  Of the 13 drafts one had landed, three were struck, and nine became two. The
-  five became two sentences. The four, with 293 added words, became one passage
-  with 111. The curator approved these two in one sentence.
+  Of the 13 drafts the newest had landed with the curator's yes, three were
+  struck, and nine became two. The five became two sentences. The four, with
+  293 added words, became one passage with 111. The curator approved these two
+  in one sentence.
 
   Step 4 was found on the evening of the same day. The matter was a rule on
   numerals, by which the 7 in `n = 7` takes the type of `n`. A first ask gave
   the history, the options, their weighing and the new words of four decisions,
   and got no answer. A second, a third as long, left the history out, and the
-  curator did not understand how it had come to this. Then the coordinator had
-  the entries changed and showed the old and the new wording in pieces, "Gone"
-  and "Now". The curator would not sign without knowing what the whole would
-  say. The fourth message had the form of step 4. The curator answered that its
-  three letters are right and that they fully embrace the wording.
+  curator did not understand how it had come to this. Then the coordinator took
+  the rule as decided, since the curator had given it before, and had the
+  entries changed before the curator had seen the new words. It showed the old
+  and the new wording in pieces, "Gone" and "Now". The curator would not sign
+  without knowing what the whole would say. The fourth message had the form of
+  step 4. The curator answered that its three letters are right and that they
+  fully embrace the wording.
 
-  Too short fails as well. The report on a landing had one line saying that a
-  debug text now reads "an Apple", and one saying that 75 new names of the
-  library cannot be used for own variables any more. The curator sent back
-  three question marks. What was missing was what this means for a program. The
-  coordinator then had it tried. Only local variables and parameters are
-  refused, and a program's own function or top-level variable may have such a
-  name.
+  Too short fails as well. The report on a landing had one line saying that the
+  text by which an object prints for debugging now reads "an Apple: Apple" and
+  no longer "a Apple", and one saying that some 75 new names of the library
+  cannot be used for own variables any more. The curator sent back three
+  question marks. What was missing was what this means for a program. On the
+  debugging text the coordinator said that there was no more to it, and that it
+  had not deserved a line. The case of the names it then had tried: only local
+  variables and parameters are refused, and a program's own function or
+  top-level variable may have such a name.
 open: >-
   Nothing in the skill says how a document for the curator's yes begins. The
   coordinator had put that question off on 19 December until the map of all
@@ -119,9 +127,9 @@ from:
     1e797d5f-f129.4,5,6,7 4ed57740-8589.1,2,3 2f2f1f8e-f3ac.3,4,6,7,8
   worked: >-
     4ed57740-8589.1 a95290b3-7435.2 45b7cbed-cefa.1,2 01e5eee0-cd0b.5
-    7595e95e-eeb3.4 646a5916-118b.1,2 9448ae20-d84b.1,3 2f2f1f8e-f3ac.1,9
-    6274f20f-3ea8.1,2 a264df70-7ee6.2 38679d81-38a1.1,2 ac0e761a-eedb.1
-    f3e1bf30-a7e8.1,2
+    6b18bbdc-afa0.3,4,5 7595e95e-eeb3.4 646a5916-118b.1,2 9448ae20-d84b.1,3
+    2f2f1f8e-f3ac.1,9 6274f20f-3ea8.1,2 a264df70-7ee6.2 38679d81-38a1.1,2
+    ac0e761a-eedb.1 f3e1bf30-a7e8.1,2
   open: 18d9ffa1-20e5.4 1e797d5f-f129.2 00ef2eda-e323.5
 commits: >-
   481fe14d7a the file of 31 passages, b052d72a28 the change applied, 89f6d43dc5

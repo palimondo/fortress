@@ -30,8 +30,9 @@ wrong: >-
   found it valid. So there was nothing to choose, and each of the three answers
   would have rested on a wrong premise.
 
-  On 20 December six items of the review queue were again put to the curator,
-  two of them new from the last landing. The curator called it a pattern.
+  On 20 December it happened again, with six other questions from the review
+  queue. Two of them had come up at the last landing, and four were older. The
+  curator called it a pattern.
 why: >-
   By the curator's finding, what should be research, a probe and a weighing of
   the decisions on record was turned into questions for which the curator lacks
@@ -42,7 +43,7 @@ why: >-
   not for work on the specification, the papers and the team's code. By the
   skill a decision is consequential if it changes a decision of the curator's
   or reads it anew, touches microGPT, chooses among ways that neither the
-  record nor the team's texts settle, or cannot be undone. Five sentences in
+  record nor the team's texts settle, or cannot be undone. Seven sentences in
   four files of the skill sent every consequential question to the curator,
   also one that evidence would settle.
 
@@ -55,12 +56,13 @@ method: >-
   1. One Opus worker takes the questions that belong together, two or three of
   them. Its brief names the queue items, to be read whole with what they cite,
   and the order in which the sources weigh: the specification and its Working
-  Draft, the team's new start of the specification in 2012, the papers on
-  types, the team's code with its git history (who wrote it, when, in which
-  role), and the curator's decisions with their histories. It says that "one
-  team test is not by itself the team's definitive word". Other languages count
-  only where the team is silent. A later worker got the report of 17 December
-  as the model for form and depth.
+  Draft, the new specification that the team began in 2012
+  (`Documentation/Specification/`), the papers on types, the team's code with
+  its git history (who wrote it, when, in which role), and the curator's
+  decisions with their histories. It says that "one team test is not by itself
+  the team's definitive word". Other languages count only where the team is
+  silent. The worker on the diamond got the report on the first two questions,
+  `SETTLED.md`, as the model for form and depth.
 
   2. The worker lists every way, with what each does in the tree, which source
   supports it and which decision of the curator's rules it out. Where reading
@@ -79,9 +81,11 @@ method: >-
 
   5. The curator gets one line for each question, which says what changes. It
   stands unless the curator stops it. Since 22 December two kinds of answer do
-  not land this way and go to the curator first: one that goes against the
-  curator's word, and one that cannot be undone. Two days before, such an
-  answer had still landed like the others.
+  not land this way and go to the curator first: one that would reverse a
+  decision of the curator's, which the skill calls going against the curator's
+  word, and one that cannot be undone. On 20 December an answer of the first
+  kind had still landed like the others. It took back the decision P-75
+  (`worked`).
 done: >-
   The rule was written on the held list on 20 December and held from that hour.
   On 22 December it went into the coordinator's skill, at the curator's yes:
@@ -89,17 +93,19 @@ done: >-
   the evidence gathered and the answer reviewed, then tell the curator the
   result in one line, so that the curator can stop it. What stays open is the
   curator's. So is an answer that goes against the curator's word or cannot be
-  undone." The worker who put it there also changed the five sentences that had
-  said otherwise.
+  undone." The worker who put it there also changed five of the seven sentences
+  that had said otherwise.
 worked: >-
   Three workers and one Fable read settled the first six questions in 54
   minutes. By the evening of 20 December twenty had gone this way, in four
   Fable reads. The readers agreed with every recommendation, and what they
   corrected were its grounds. For one question the report rested on a reading
   that the revised specification refutes, and the reader kept that out of the
-  record. Two of the twenty answers were not to take over something that the
-  compiler's old library has. By an earlier decision only the curator can
-  refuse such a thing, so these two were kept for the curator.
+  record. Two of the twenty answers advised to give something up with the
+  compiler's old library, when that library is deleted: two shift operators,
+  and an error that nothing raises. By an earlier decision only the curator can
+  give up something that this library has, so these two were kept for the
+  curator.
 
   One answer took back a decision of the curator's, P-75, by which an `NN32`
   value turns into an `RR64` by itself. The decision rested on the premise that
@@ -118,12 +124,13 @@ worked: >-
   The passage looks at whether an answer goes against a decision on record, and
   not at whose words that decision holds.
 open: >-
-  Two more sentences of the skill still sent every consequential question to
-  the curator, and their change waited for the curator's yes. The passage says
-  that an answer is reviewed, and not by whom, and it does not say when
-  evidence has decided a question. A first draft had said it: if the worker and
-  the Fable reader agree, the answer stands, and if not, the question is open.
-  That was lost when the draft was shortened.
+  The other two of the seven sentences still sent every consequential question
+  to the curator. They stand in the skill's section on the curator's role,
+  where a change needs the curator's yes, so the worker had left them and only
+  proposed new words. The passage says that an answer is reviewed, and not by
+  whom, and it does not say when evidence has decided a question. A first draft
+  had said it: if the worker and the Fable reader agree, the answer stands, and
+  if not, the question is open. That was lost when the draft was shortened.
 from:
   matter: 97414f4c-0468.3,5
   wrong: >-

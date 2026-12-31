@@ -9,11 +9,12 @@ matter: >-
   On 17 December the curator had decided that the 8- and 16-bit integer types
   of the specification are built now. Open was how a program takes the low bits
   of a wider integer into one of them, such as 44, the lowest 8 bits of 300.
-  From 64 to 32 bits the library has `narrow`, which keeps the low bits and
-  raises no error, and `widen` for the way back. The curator had settled the
-  conversions between the 32- and 64-bit types on 6 November, with the words
-  "OPtIoN 6!". So what was decided that day stands in the ask, and not in the
-  answer.
+  The coordinator put this to the curator as an ask, a question in chat with
+  its options and a recommendation. From 64 to 32 bits the library has
+  `narrow`, which keeps the low bits and raises no error, and `widen` for the
+  way back. The curator had settled the conversions between the 32- and 64-bit
+  types on 6 November, with the words "OPtIoN 6!". So what was decided that day
+  stands in the ask, and not in the answer.
 wrong: >-
   The first ask, at 23:13 on 17 December, recommended to add no name to the
   library: `(x BITAND 255).asNN8` cuts the value down with a mask, and then
@@ -21,48 +22,55 @@ wrong: >-
   The curator wanted the history searched for an earlier decision, if need be
   by a scout. Two minutes later the coordinator said that the decision of 6
   November settles the question in just this way. It had this from the record's
-  entry alone, and wrote into PLAN that the question is closed. The curator did
-  not recognise the mask, and the coordinator took the claim back. The ask of 6
-  November, read later that night, held neither the small types nor a mask.
+  entry alone, and wrote into PLAN, the file with the plan of the work, that
+  the question is closed. The curator did not recognise the mask, and the
+  coordinator took the claim back. The ask of 6 November, read later that
+  night, held neither the small types nor a mask.
 
   Seven more asks followed. The first three recommended a new method for each
   small type, the fourth that `narrow` goes down step by step through all
   widths, and the last three to strike `narrow` and `widen` from all types. One
   change came from the curator, who said that the two names exist at every
   width or at none. The others came from sources that had been there before the
-  first ask: what had been asked on 6 November, who had written the two
-  methods, the specification's chapter on binary words, which are strings of
-  bits and no numbers, and the library of the compiler, the last that the team
-  wrote, which has neither name.
+  first ask: what had been asked on 6 November; the specification's chapter on
+  binary words, which are strings of bits and no numbers; who had written the
+  two methods, namely the team, in 2007 and 2008, for the interpreter's
+  library; and the library of the compiler, the last that the team wrote, which
+  has neither name. By these last two sources, the names were an early idea
+  that the team had dropped.
 
   In the middle of this, at 01:38, the curator was tired and gave the question
   to Fable 5 as a judge. The curator would either take its answer or leave the
-  question until climb batch 42 had landed. The coordinator put the question
-  four times more, twice that night and twice at noon. The curator refused to
-  read the long ask of 11:52. They believed that they had taken a position
-  already, and wanted to be told if this was theirs to decide at all.
+  question until climb batch 42 had landed. The judge's first answer came at
+  01:44, and the curator disputed it. After that the coordinator put the
+  question four times more: at 01:49, at 02:02 with the judge's second answer,
+  and twice at noon. The curator refused to read the long ask of 11:52. They
+  believed that they had taken a position already, and wanted to be told if
+  this was theirs to decide at all.
 
   In the same night the coordinator misread the curator on a second question.
   When the compiler writes a class file, it needs the common supertype of two
   classes. It can load both classes for that or look the answer up in a table.
   The coordinator searched the transcript for an answer of the curator's, found
   none in so many words, and closed the question by its own inference: load the
-  classes for now, and use the table later. The curator had meant the reverse.
-  The table is needed in any case, so why load classes twice into memory? The
-  coordinator also put a remark of the curator's about this one question on its
-  held list, as a standing rule on all questions that the curator does not know
-  how to answer. The curator said that this was no rule.
+  classes for now, and use the table later. The curator had meant that the
+  table is used from the start and that no classes are loaded: the table is
+  needed in any case, so why keep classes twice in memory? The coordinator also
+  put a remark of the curator's about this one question on its held list, where
+  it keeps points for later, as a standing rule on all questions that the
+  curator does not know how to answer. The curator said that this was no rule.
 why: >-
   The coordinator wrote each ask from what it had in hand, and looked further
   only when the curator doubted it. The record gives a decision as an entry in
   the words of an agent. What had been asked, what else had been offered and
   what the curator had left out stand only in the transcript.
 
-  The curator had put the question off in the middle of a long message on
-  several things, and the review queue did not say so. The next morning a
-  review of the past week opened an item for the question, and the coordinator
-  asked from the item. The rule that a deferred ask is not put again had
-  entered the skill that same morning.
+  The curator's words of 01:38, by which the question on `narrow` and `widen`
+  may wait until batch 42 has landed, stood in the middle of a long message on
+  several things. The review queue, the list of the questions for the curator,
+  did not have them. The next morning a review of the past week opened an item
+  for the question, and the coordinator asked from the item. The rule that a
+  deferred ask is not put again had entered the skill that same morning.
 method: >-
   What ended both questions was the exchange itself, fetched by a scout. The
   curator had told the coordinator to have a scout replay the words of both
@@ -117,9 +125,12 @@ worked: >-
   `narrow` and `widen`, and the binary words, which take their place, come
   later. No further question was needed for that.
 
-  For the other question the replay showed that loading classes gave no usable
-  answer in 455 of 510 cases while compiling, and that the table is needed in
-  any case. The curator's view held, and the table went into batch 42.
+  For the other question the coordinator laid out the exchange in order, as the
+  scout had fetched it, and held it against what a probe had measured on 14
+  December. While the tests of the one library were compiled, the compiler had
+  asked for a common supertype 510 times, and loading the classes had given no
+  usable answer to 455 of these. The table is needed in any case. So the
+  curator's view held, and the table went into batch 42.
 open: >-
   Whether `narrow` and `widen` go at 32 and 64 bits too, which would amend the
   decision of 6 November. It waits until batch 42 has landed.
@@ -128,9 +139,10 @@ from:
   wrong: >-
     047af89f-6ced.3,6 27c59411-afc2.2 293e6163-7231.1 c9419d43-3565.1,2
     2078876b-5519.1,2,3 927a1ea4-6e72.4,5 12398d74-6bfe.1,6,7 74576ded-0f6f.6,8
-    f89f2a93-e059.2,3 677a8864-b579.4 2e2b4ae4-bab1.1,2,5 c0705510-e410.1,3
-    db4e8f24-e60a.1 fc5993e5-faf2.14,15,18 fb879413-d2df.1,6,7,8
-    9ed91449-2884.2,3 badf7585-9e8a.2,3,4,5 08807f09-05a2.1,2
+    f89f2a93-e059.2,3 677a8864-b579.4 2e2b4ae4-bab1.1,2,5 8be11850-c1c9.1,7
+    c0705510-e410.1,3 db4e8f24-e60a.1 fc5993e5-faf2.14,15,18
+    fb879413-d2df.1,6,7,8 9ed91449-2884.2,3 badf7585-9e8a.2,3,4,5
+    08807f09-05a2.1,2
   why: fc5993e5-faf2.18 3058cee1-1cb3.5 efa81e41-234f.3 926786aa-443e.10
   method: >-
     41ab8830-9b9c.1 08807f09-05a2.5 84f5fcff-27dd.1,2 303c527a-373a.6
@@ -155,7 +167,8 @@ workers: >-
 docs: >-
   reviews/small-integer-conversions-2026-12-18.md,
   reviews/small-integer-conversions-2026-12-18/evidence/package.md,
-  reviews/small-integer-conversions-2026-12-18/evidence/transcript-excerpts.md
+  reviews/small-integer-conversions-2026-12-18/evidence/transcript-excerpts.md,
+  perf-probes/frames-probe/REPORT.md
 phases: 93
 kind: >-
   question put to the curator before its sources were read, the curator's words

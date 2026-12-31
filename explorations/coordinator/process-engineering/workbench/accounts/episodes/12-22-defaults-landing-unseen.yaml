@@ -9,15 +9,17 @@ matter: >-
   A decision that can be undone lands with a default, an answer that stands
   until the curator says otherwise. The question waits in the review queue,
   `explorations/coordinator/review-queue.md`, and the work goes on without the
-  curator. At each start the coordinator names the next question.
+  curator. Each time that the coordinator has started, or has started again
+  after a compaction of its context, it names the next question.
 wrong: >-
-  At a start on 22 December the coordinator named as next whether four tests of
-  the running climb batch stay. It added that they stay by default, and that
-  the run did not need the answer. The curator saw in this a habit, and said
-  that more important questions waited in the queue. A default with a large
-  effect on the project should be a reason to push the curator to look at it,
-  without holding up the work. The curator called this contradictory, and a
-  matter of common sense.
+  After such a compaction on 22 December the coordinator named as next whether
+  four tests of the running climb batch stay. It added that they stay by
+  default, and that the run did not need the answer. The curator saw in this a
+  habit, and said that more important questions waited in the queue. By the
+  curator's words, a default with a large effect on the project should be a
+  reason to push the curator to look at it, and still the work is not to be
+  held up. The curator granted that these two demands sound contradictory, and
+  said that to meet both is a matter of common sense and judgment.
 
   One of these questions was what a program gets when it reads an array element
   that was never written. The curator had objected to a part of that default on
@@ -29,10 +31,11 @@ why: >-
   question that no work needs comes last". A question whose default has landed
   holds up no work. So it came last, however much was going to rest on it.
 
-  The rule of 20 December, that what research can settle is not put to the
-  curator at all, stood beside it on the coordinator's held list. Where the two
-  meet, in the choice of the questions that are the curator's, no text said how
-  to choose.
+  The held list, where the coordinator keeps points for later, also had the
+  curator's rule of 20 December, that what research can settle is not put to
+  the curator at all. Now the curator wanted to be pressed on the questions of
+  weight. Both rules turn on which questions are the curator's, and no text
+  said how to choose these.
 method: >-
   1. A copy of the coordinator, an agent that begins with the whole
   conversation in its context, read all open items of the queue. It also read
@@ -75,12 +78,15 @@ worked: >-
   day went to a rule on numerals and to the way of working. In the afternoon
   the coordinator said of itself that it had put four questions in two hours,
   and that none of them led to a next step that the curator could see. It then
-  wanted to begin with the second of the seven, what the next batch is for. The
-  curator did not want to speak of plans for speed, set known repairs for the
-  next batch, and asked again for the questions of the queue.
+  announced that it would bring one subject next, the second of the seven, what
+  the next batch is for, and leave all others in the queue until the curator
+  had chosen. Before it had put that question, the curator refused to speak of
+  plans for speed, set known repairs for the next batch, and asked again for
+  the questions of the queue.
 open: >-
-  None of the seven was put to the curator by the end of the day, not even the
-  first, for which nothing was lacking.
+  None of the seven was put to the curator with its options by the end of the
+  day. That holds also for the first, on the array element that was never
+  written, though nothing was lacking for it.
 from:
   matter: a90c7b48-5340.8
   wrong: a90c7b48-5340.8 a29df3ec-5539.1,2,3,4 0b2c9d6b-a167.10

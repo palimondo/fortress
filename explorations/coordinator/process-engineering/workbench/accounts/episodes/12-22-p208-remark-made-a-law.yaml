@@ -33,7 +33,8 @@ wrong: >-
 
   In the meantime the review sorted 47 places in the compiler and the library
   by the entry. From that it proposed to open `AnyIntegral`, the closed list of
-  the library's integer types, against an earlier decision of the curator's.
+  the library's integer types, against P-44, an earlier decision of the
+  curator's.
 why: >-
   By the coordinator's own words, the curator gave a direction, and the
   coordinator wrote a law. The curator had spoken from cases: something blocks
@@ -44,9 +45,9 @@ why: >-
   histories of three decisions that point the same way. Nobody asked which
   decision the entry would overrule. The curator named at 15:38 what was
   missing: `AnyIntegral` is closed for a reason that has to do with arrays, the
-  specification itself defines `ZZ128`, and a program's own type is already
-  tested by `CC64`, a complex number. Other decisions might cover the matter,
-  so perhaps no entry was needed.
+  specification itself defines `ZZ128`, and for types that a program defines
+  itself the project already has its test case, `CC64`, a complex number. Other
+  decisions might cover the matter, so perhaps no entry was needed.
 method: >-
   The curator asked for the full context first, and for a reasoned view: the
   coordinator was to argue its case and not simply take the entry back.
@@ -55,15 +56,17 @@ method: >-
   project, on six subjects, each quote with its time and speaker, and said what
   it had not found. Its brief asked for no interpretation.
 
-  2. An Opus worker read the design record. It went through the entry sentence
-  by sentence: which other decision already covers the sentence, whether the
-  entry goes further than that decision, and whether it contradicts one. Then
-  it asked the reverse: is there something that the next plan needs and that no
+  2. An Opus worker read the decisions on the number types with their
+  histories, and the reports on them. It went through the entry sentence by
+  sentence: which other decision already covers the sentence, whether the entry
+  goes further than that decision, and whether it contradicts one. Then it
+  asked the reverse: is there something that the next plan needs and that no
   other entry gives? It was to hold what speaks for the entry and what speaks
   against it.
 
   3. With both in hand, after eleven minutes, the coordinator took a view with
-  grounds: the entry goes, and one point under it stays.
+  grounds: the entry goes, and of all that it was to cover, only one fault of
+  the checker is still to be settled (`done`).
 
   The second step did the work. What is right in the entry stood in other
   decisions already, each with its limits. One sentence, "Whatever the library
@@ -72,17 +75,22 @@ method: >-
   neither. The worker also saw that the review of the special cases could not
   speak for the entry, since it had judged by the entry.
 done: >-
-  P-208 was taken out at 16:00. What stayed was one fault that can be shown:
-  the checker keeps the library's integer types in a table by name, and for a
-  program's own integer type a comparison with `3 + 4` gives a wrong answer.
-  That went as a question into an item of the review queue, to be answered
-  before the design that would have made the table permanent. The proposal to
+  P-208 was taken out at 16:00. The one fault that was still to be settled can
+  be shown: the checker keeps the library's integer types in a table by name,
+  and for a program's own integer type a comparison with `3 + 4` gives a wrong
+  answer. That went as a question into an item of the review queue, the list of
+  the questions for the curator. It is to be answered before the planned table
+  is built that says how the values of each type are stored. Two design
+  documents disagree on this: by one the checker's table moves into the planned
+  table and so becomes permanent, and the other forbids that. The proposal to
   open `AnyIntegral` was turned round: it stays closed.
 worked: >-
-  The curator answered with a question, whether the coordinator now saw why
-  they had called it dogmatic and wanted it more pragmatic. The coordinator
-  took this as a yes. In its words, one concrete fault is to be mended, and
-  everything else can wait for its own case.
+  Asked whether the entry goes, the curator did not say yes or no, but asked
+  whether the coordinator now saw why they had called it dogmatic and wanted it
+  more pragmatic. The coordinator said that it did. It took the entry out for
+  another reason, that the curator had not signed it. In its words, one
+  concrete fault is to be mended, and everything else can wait for its own
+  case.
 not_taken: >-
   The curator doubted that the Opus worker was needed, since the index already
   led to reports that cover its question. The coordinator had not searched the
