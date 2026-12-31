@@ -11,6 +11,10 @@
 #
 ################################################################################
 
+# These tests read the one library.  runOpt finds its caches only where FORTRESS_CACHES names them.
+setenv FORTRESS_LIBRARY one
+setenv FORTRESS_CACHES $cwd/default_repository/caches-one
+
 bin/fortress link ProjectFortress/compiler_tests/Compiled0.fss
 bin/fortress link ProjectFortress/compiler_tests/Compiled1.fss
 bin/fortress link ProjectFortress/compiler_tests/Compiled2.fss
@@ -21,15 +25,15 @@ bin/fortress link ProjectFortress/compiler_tests/Compiled6.fss
 bin/fortress link ProjectFortress/compiler_tests/Compiled7.fss
 bin/fortress link ProjectFortress/compiler_tests/Compiled9.fss
 
-bin/BytecodeOptimize default_repository/caches/bytecode_cache/Compiled0.jar
-bin/BytecodeOptimize default_repository/caches/bytecode_cache/Compiled1.jar
-bin/BytecodeOptimize default_repository/caches/bytecode_cache/Compiled2.jar
-bin/BytecodeOptimize default_repository/caches/bytecode_cache/Compiled3.jar
-bin/BytecodeOptimize default_repository/caches/bytecode_cache/Compiled4.jar
-bin/BytecodeOptimize default_repository/caches/bytecode_cache/Compiled5.jar
-bin/BytecodeOptimize default_repository/caches/bytecode_cache/Compiled6.jar
-bin/BytecodeOptimize default_repository/caches/bytecode_cache/Compiled7.jar
-bin/BytecodeOptimize default_repository/caches/bytecode_cache/Compiled9.jar
+bin/BytecodeOptimize default_repository/caches-one/bytecode_cache/Compiled0.jar
+bin/BytecodeOptimize default_repository/caches-one/bytecode_cache/Compiled1.jar
+bin/BytecodeOptimize default_repository/caches-one/bytecode_cache/Compiled2.jar
+bin/BytecodeOptimize default_repository/caches-one/bytecode_cache/Compiled3.jar
+bin/BytecodeOptimize default_repository/caches-one/bytecode_cache/Compiled4.jar
+bin/BytecodeOptimize default_repository/caches-one/bytecode_cache/Compiled5.jar
+bin/BytecodeOptimize default_repository/caches-one/bytecode_cache/Compiled6.jar
+bin/BytecodeOptimize default_repository/caches-one/bytecode_cache/Compiled7.jar
+bin/BytecodeOptimize default_repository/caches-one/bytecode_cache/Compiled9.jar
 
 bin/run Compiled0
 bin/run Compiled1
