@@ -6399,3 +6399,7 @@ The live phase ("The phases", above). Timed once, compiled on climb batch 40b's 
 The items for him that climb batch 19's rungs, skeptics, gather and merged-diff review left (`compile-ladder/climb-batch-19/RECORD.md`, "Items for the curator"), one entry for each point, opening with the ids it holds. None blocks a batch or the switch-over; each is reversible, and each default is the one on record.
 
 - review-routed.1 of climb batch 19's merged-diff review, for the next batch that edits the checker's overloading code or its tests: R-789 (the compiled checker refuses an overlapping pair with 'V is not in the kind env' in place of 'Invalid overloading') is filed only as a row, with no reproducer, but a gated test can pass while it shows, so one is owed (`.claude/skills/fortress-repo/references/tests-writing.md`, "How a defect is recorded", the third way): a plain compiled test of the row's program, `compile` with `compile_err_contains=is not in the kind env`, seen passing through `junit.sh`, and named in the row once `ledger.py` has a route for a reproducer (review-queue item 165). Evidence: `explorations/fortress-gap-ledger.md:460`; `compile-ladder/rung-existential-reduction/SKEPTIC.md` section 5.
+
+## Moved on 2026-12-31, when P-213 said how the batches of phase 6 are chosen
+
+- From "Phase 6. The consolidation", its opening: The work goes from the open rows of the gap ledger, which are the bug reports, to their repair, each with its test, and to the places where the compiler still takes one decision in several places (P-204, P-180).
