@@ -17,8 +17,8 @@
 #     laid out as ../mg-compiled.sh lays them out, compiled on the one library and run;
 #   - the gate's atomic programs: the ones that the gate's atomic runs compile, read from
 #     ATOMIC_COMPILER (compiler_tests/) and ATOMIC_OTHER (other_compiler_tests/) of ../atomic-runs.sh, in
-#     the gate's order; copied into one folder, compiled there on the compiler's prelude, as the gate compiles them,
-#     one after another into one caches folder that starts as a copy of the side's prelude caches, then each run
+#     the gate's order; copied into one folder, compiled there on the one library, as the gate compiles them,
+#     one after another into one caches folder that starts as a copy of the side's one-library caches, then each run
 #     once. Each compile has 300 s and each run 120 s, the gate's limits. A program that is not in both trees is
 #     named and left out on both sides. These alone emit an access of a cell through the transaction route and a
 #     cell in a task's class (FACTS.md, F-570), which the libraries and the five programs above do not.
@@ -140,15 +140,15 @@ qc () {   # qc <program> <layout> [components to compile first...]: one quick ch
   rm -rf "$R/tmp"/fortress*rats 2>/dev/null
   grep -c -- '-- ALL PASS' "$Q/log-qc-$t-run.txt" | sed "s/^/$SIDE qc-$t ALL PASS lines: /"
 }
-atomic () {   # the gate's atomic programs: copied, compiled on the prelude into one caches folder in order, each run once
+atomic () {   # the gate's atomic programs: copied, compiled on the one library into one caches folder in order, each run once
   local A=$Q/atomic p n=0 ok=0
-  mkdir -p "$A/src"; cp -a "$Q/prelude" "$A/caches"
+  mkdir -p "$A/src"; cp -a "$Q/one" "$A/caches"
   for p in "${ATOMIC[@]}"; do cp "$H/ProjectFortress/$p.fss" "$A/src/"; done
   cd "$A/src"
-  for p in "${ATOMIC[@]##*/}"; do TO=300 step atomic-compile-$p fx "$A/caches" compile $p.fss; done
+  for p in "${ATOMIC[@]##*/}"; do TO=300 step atomic-compile-$p onefx "$A/caches" compile $p.fss; done
   for p in "${ATOMIC[@]##*/}"; do
     mkdir -p "$Q/exp/$p"
-    TO=120 XF="$BASEFLAGS -Dfortress.bytecodes.expanded.directory=$Q/exp/$p -Xlog:verification=info:file=$Q/verif/$p.verif" step atomic-run-$p xfx "$A/caches" run $p
+    TO=120 XF="$BASEFLAGS -Dfortress.bytecodes.expanded.directory=$Q/exp/$p -Xlog:verification=info:file=$Q/verif/$p.verif" step atomic-run-$p onefx "$A/caches" run $p
     n=$((n+1))
     grep -q PASS "$Q/log-atomic-run-$p.txt" && ! grep -q FAIL "$Q/log-atomic-run-$p.txt" && ok=$((ok+1))
   done

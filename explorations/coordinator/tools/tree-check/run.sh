@@ -4,10 +4,10 @@
 #
 # The programs, each compiled once in one JVM for each library, with caches that start empty, so that each library's own
 # components are checked too:
-#   prelude  the prelude's five components, and the programs that a .test file of compiler_tests, parser_tests,
-#            library_tests and other_compiler_tests names
+#   prelude  the prelude's five components, and the programs that a .test file of prelude_tests names
 #   one      the one library's fourteen components, the three model programs with their quick checks, laid out as
-#            mg-compiled.sh lays them out, and the programs that a .test file of one_library_tests names
+#            mg-compiled.sh lays them out, and the programs that a .test file of compiler_tests, parser_tests,
+#            library_tests, other_compiler_tests and one_library_tests names
 # To each come the programs of the interpreter's suite that the gate compiles against that library
 # (explorations/compile-ladder/gate/suite-compiled.tsv).
 # With files named, the library's components and those files alone, against the library named, or the prelude.
@@ -17,7 +17,8 @@
 # header gives the columns), and L.log, the end of each compile. table.py makes the report's tables from L.tsv.
 # The writer of a node is the place in the compiler that made it: shadow-uid.py adds it to a copy of UIDObject, which
 # comes before the tree's on the class path.
-# On a machine that three others share, about a quarter of an hour for the one library's programs, and less for the prelude's.
+# On a machine that three others share, about a quarter of an hour for the one library's programs, measured
+# while those of compiler_tests/ still counted to the prelude.
 set -u
 SELF=$(cd "$(dirname "$0")" && pwd); ROOT=$(cd "$SELF/../../../.." && pwd)
 [ $# -ge 2 ] || { echo "usage: run.sh <out-folder> <scratch> [prelude|one]... [P.fss]..." >&2; exit 2; }
@@ -66,11 +67,11 @@ for L in "${LIBRARIES[@]}"; do
     prelude) unset FORTRESS_LIBRARY
          { for c in LibraryBuiltin/AnyType LibraryBuiltin/CompilerBuiltin ../Library/CompilerLibrary ../Library/CompilerAlgebra ../Library/CompilerSystem; do realpath "$P/$c.fss"; done
            [ ${#FILES[@]} -gt 0 ] && printf '%s\n' "${FILES[@]}" ||
-             { programs "$P"/{compiler_tests,parser_tests,library_tests,other_compiler_tests}; suite "$L"; }; } > "$W/$L.list" ;;
+             { programs "$P/prelude_tests"; suite "$L"; }; } > "$W/$L.list" ;;
     one) export FORTRESS_LIBRARY=one
          { programs "$P/one_library_tests" | grep -xF -f <(sed -n 's/^tests=//p' "$P/one_library_tests/OneLibraryComponents.test" | tr ' ' '\n' | sed "s#^#$P/one_library_tests/#; s#\$#.fss#" | xargs realpath -m)
            [ ${#FILES[@]} -gt 0 ] && printf '%s\n' "${FILES[@]}" ||
-             { models; programs "$P/one_library_tests"; suite "$L"; }; } | awk '!seen[$0]++' > "$W/$L.list" ;;
+             { models; programs "$P"/{compiler,parser,library,other_compiler,one_library}_tests; suite "$L"; }; } | awk '!seen[$0]++' > "$W/$L.list" ;;
     *) echo "run.sh: no library $L" >&2; exit 2 ;;
   esac
   CP=$("$ROOT/bin/fortress_classpath" | tail -1)

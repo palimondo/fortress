@@ -2,8 +2,8 @@
 # atomic-runs.sh <out-file>: the gate's four-thread runs of the programs that use atomic blocks, each compiled once and
 # run three times, since a race can hide in one run. Appends a line "# atomic <program> run<i> threads=4 <PASS or what
 # else>" for each run; exit 1 if any is not PASS. A run that meets its time limit once is run once more. Run it from the
-# tree's root in a call that is set up as the fortress-repo skill's build-and-caches.md says; the programs need the
-# library's jars in the tree's caches.
+# tree's root in a call that is set up as the fortress-repo skill's build-and-caches.md says. The programs run against
+# the one library, as their tracks do, and need its jars in the tree's caches (default_repository/caches-one).
 ATOMIC_OTHER="atomic0 atomic1 atomic2 atomic3 atomic4 atomic5 atomic6 nestedTransactions0 nestedTransactions1 nestedTransactions2"        # other_compiler_tests/
 ATOMIC_COMPILER="AtomicTopLevelObjectVar AtomicTopLevelVar MutableTopLevelVarInLoop FirstLoadThreadsRungG AlsoArmThrowsJoinsCompiled CallArgumentsForkCompiled AtomicOwnWriteNestedCompiled AtomicNestedSameBodyCompiled NestedAtomicAbortCompiled AtomicNestedViewCompiled AtomicSharedReadsCompiled AtomicThrowRevertsCompiled AtomicExprCompiled AtomicFieldCompiled"  # compiler_tests/
 atomic_runs () {                  # atomic_runs <out-file>; appends "# atomic ..." lines, exit 1 if any is not PASS
@@ -31,4 +31,5 @@ atomic_runs () {                  # atomic_runs <out-file>; appends "# atomic ..
     done
     ! grep '^# atomic ' "$O" | grep -q 'FAIL\|TIMEOUT-TWICE\|NO-PASS\|COMPILE-FAILED\|ABSENT'   # only its own lines: the summary may hold a suite's BUILD FAILED
 }
+export FORTRESS_LIBRARY=one
 atomic_runs "${1:?usage: atomic-runs.sh <out-file>}"

@@ -19,9 +19,12 @@ export FORTRESS_THREADS=4
 mkdir -p "$FORTRESS_HOME/tmp"
 export JAVA_FLAGS="$(grep -v '^#' "$FORTRESS_HOME/bin/fortress_jvm_flags") -Xmx4g -Xss64m -Djava.io.tmpdir=$FORTRESS_HOME/tmp"
 FH=$FORTRESS_HOME; L=${1:?label}; D=$(cd "${2:?dir}" && pwd); shift 2
+# The library is that of the folder's track in build.xml: the compiler's prelude for prelude_tests, else the one library,
+# where the caller has not chosen one (FORTRESS_LIBRARY= for the prelude).
+case "$D" in */ProjectFortress/prelude_tests) export FORTRESS_LIBRARY= ;; *) export FORTRESS_LIBRARY=${FORTRESS_LIBRARY-one} ;; esac
 cd "$FH/ProjectFortress"
 CP=$(../bin/fortress_classpath | tail -1)
-echo "# junit.sh $L $(date -u +%FT%TZ); nproc $(nproc); $(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2 | sed 's/^ //'); $(grep -m1 'cpu MHz' /proc/cpuinfo | cut -d: -f2 | sed 's/^ //') MHz; load at start $(cut -d' ' -f1-3 /proc/loadavg); $(java -version 2>&1 | head -1); FORTRESS_THREADS=$FORTRESS_THREADS; tree $(git -C $FH rev-parse --short HEAD)$(git -C $FH diff --quiet HEAD -- ProjectFortress Library || echo ' with the next rung applied, not yet committed'); tests from $D"
+echo "# junit.sh $L $(date -u +%FT%TZ); nproc $(nproc); $(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2 | sed 's/^ //'); $(grep -m1 'cpu MHz' /proc/cpuinfo | cut -d: -f2 | sed 's/^ //') MHz; load at start $(cut -d' ' -f1-3 /proc/loadavg); $(java -version 2>&1 | head -1); FORTRESS_THREADS=$FORTRESS_THREADS; tree $(git -C $FH rev-parse --short HEAD)$(git -C $FH diff --quiet HEAD -- ProjectFortress Library || echo ' with the next rung applied, not yet committed'); library ${FORTRESS_LIBRARY:-prelude}; tests from $D"
 # The caches folder of the library that the tests compile against: with FORTRESS_LIBRARY=one it is another one.
 C=${FORTRESS_CACHES:-../default_repository/caches$([ "${FORTRESS_LIBRARY:-}" = one ] && echo -one)}
 clean () { for t in "$@"; do n=$(sed -n 's/^tests=//p' "$D/$t" | head -1); [ -n "$n" ] && find "$C" -name "*$n*" -exec rm -rf {} + 2>/dev/null; done; }

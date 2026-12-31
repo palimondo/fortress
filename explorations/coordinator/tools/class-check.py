@@ -5,7 +5,7 @@ link-check/ reads class files, and lists each call, field or method that the JVM
 suites run into such a fault only where a program does. This step reads what the gate has compiled, called or not:
 
   suites   both libraries as step 2 of the gate built them, LOGS/onelib-jars and LOGS/suite-compiled/prelude/root/pristine,
-           and the programs of the four compiled tracks of testFast. Their jars stand from the end of testFast to the start of
+           and the programs of the five compiled tracks of testFast. Their jars stand from the end of testFast to the start of
            testSystem, which deletes ProjectFortress/test-caches, so the step stands between the two. It copies them to
            LOGS/class-check/, where it finds them if it runs again, and whoever looks into a finding has the classes.
   models   the three quick programs of microGPT in LOGS/microgpt-compiled/, each run once more, for the classes that the class
@@ -36,7 +36,7 @@ from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 KNOWN = os.path.join(HERE, 'link-check', 'known.tsv')
-TRACKS = ['fast-onelibrary', 'fast-compiler', 'fast-othercompiler', 'fast-library']     # of build.xml's testFast; the fifth, misc, compiles no corpus
+TRACKS = ['fast-onelibrary', 'fast-compiler', 'fast-othercompiler', 'fast-library', 'fast-prelude']     # of build.xml's testFast; the last, misc, compiles no corpus
 MODELS = [('MicroGptFlatQuick', 'c4/w/src'), ('MicroGptAplQuick', 'apl/x/mg'), ('MicroGptQuick', 'c5/w/src')]     # as mg-compiled.sh lays them out
 LIMIT = 900         # seconds for one folder, against a hang
 SHOWN = 40          # lines NEW at most
@@ -113,7 +113,7 @@ def of_the_suites(logs, out):
     made = {t: os.path.join(ROOT, 'ProjectFortress', 'test-caches', t) for t in TRACKS}
     just_made = any(os.path.isdir(m) for m in made.values())        # else testSystem has run, and what this step copied before it counts
     for t in TRACKS:
-        kept, library = os.path.join(out, t), one if t == 'fast-onelibrary' else prelude
+        kept, library = os.path.join(out, t), prelude if t == 'fast-prelude' else one
         if just_made:                                               # what the testFast before left goes, also where this one left nothing
             shutil.rmtree(kept, ignore_errors=True)
             add(made[t], kept)

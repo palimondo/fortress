@@ -5,8 +5,8 @@
 # A red one says that the tree has repaired a defect or lost a refusal, and nobody has said so. The suites would say it too,
 # an hour later: the first gate of climb batch 45 was red on R-1084's test alone, which rung V had repaired unseen.
 #
-# Three JVMs at once, in about 3 minutes on 4 processors: the tests that compile against the prelude, those of
-# one_library_tests/, and walk's. Each works on a caches folder of its own under <work-dir>, so the tree's caches stay as they
+# Three JVMs at once, in about 3 minutes on 4 processors: the tests of prelude_tests/, which compile against the prelude,
+# those that compile against the one library, and walk's. Each works on a caches folder of its own under <work-dir>, so the tree's caches stay as they
 # are. The output of each is <work-dir>/<name>.txt. The last lines give each one's verdict, and a line "red" for each red test.
 # Exit 0 if there is none.
 set -u
@@ -32,8 +32,8 @@ compiled () {
     ../bin/fortress junit $(for d in "$@" ; do xxx "$d" ; done) > "$W/$n.txt" 2>&1
     rm -rf "$W/$n"
 }
-compiled prelude caches compiler_tests parser_tests library_tests other_compiler_tests &
-FORTRESS_LIBRARY=one compiled one-library caches-one one_library_tests &
+compiled prelude caches prelude_tests &
+FORTRESS_LIBRARY=one compiled one-library caches-one compiler_tests parser_tests library_tests other_compiler_tests one_library_tests &
 ../explorations/compile-ladder/rung-inference-walk/harness-one.sh "$W/walk" $(ls -d "$PWD"/tests/XXX*) > "$W/walk.txt" 2>&1 &
 wait
 bad=0
