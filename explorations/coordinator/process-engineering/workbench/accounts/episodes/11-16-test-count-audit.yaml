@@ -1,96 +1,128 @@
 episode: >-
-  Tests of climb batch 32, suspected of padding under Fable 5.2: an audit of
-  the 50 new tests by four questions found 48 needed and 2 repeats
+  Tests of climb batch 32, suspected of padding under Fable 5.2: an audit found
+  48 of the 50 needed and 2 repeats; seven bore a false Oracle notice, which no
+  sentence of the skill forbade
 when: 2026-11-16
 matter: >-
-  Workers and skeptics, the agents that check them, add tests with every climb
-  batch. A fault that they find and don't repair becomes an expected failure: a
-  test that asserts the right answer, fails today and has a row in the gap
-  ledger.
-wrong: >-
-  The gate, the full check after the merge, had counted 3,422 tests. The
-  curator found that suspiciously high. They asked whether the growth was in
-  line with the batches before the change of model, or whether the workers had
-  left the procedure and now wrote useless tests.
+  Climb batch 32 was seven tasks, called rungs, each done by a builder and
+  checked by a second agent, the skeptic. After the merge the gate, the full
+  check of the tree, counted 3,422 tests. The curator found that suspiciously
+  high. They asked whether the growth was in line with the batches before the
+  workers' change from Opus to Fable 5.2, and whether the workers had left the
+  testing procedure and now wrote useless tests.
+course: >-
+  The coordinator answered the first question from the summaries of the earlier
+  gates. Batch 32 had 12 new tests for each rung, and the six batches before it
+  between 4.6 and 18, so the growth was in line. But 38 of 70 new tests seemed
+  to be expected failures, far more than before. An expected failure asserts
+  the right answer, fails today, and has a row in the gap ledger. It pins a
+  defect that a worker met and did not repair. A count could not tell whether
+  the tests were of use, so the coordinator sent one worker to read them all.
 
-  The coordinator's first answer came from a quick count and was wrong. It said
-  that the batch had added 70 tests, which the gate counts as 84, and that 38
-  of the 70 were expected failures, far more than in the batches before. It had
-  counted from the last gate and not from the commit on which the batch was
-  built, so that tests from between two batches came in. And it had taken each
-  name that begins with `XXX` for an expected failure, though tests of a
-  correct refusal have such names too. By the audit the batch had added 50
-  tests, which the gate counts as 73, and 20 of the 50 were expected failures.
+  The worker found 50 new tests, 20 of them expected failures, and the
+  coordinator took its own numbers back. The quick count had three faults. It
+  began at the last gate and not at the commit on which the batch was built, so
+  11 tests from between two batches came in. It counted files, so a program and
+  its `.test` file, or two `.test` files over one program, counted twice. And
+  it took every name with `XXX` for an expected failure, though in the
+  compiler's test folders the test of a right refusal has such a name too. In
+  the gate's own unit the batch had 73 tests and not 84, which is 10.4 for each
+  rung.
+
+  The audit also found that seven new programs of one rung began with the
+  notice "Copyright 2012, Oracle", though the revival had written them that
+  week. The coordinator planned to correct them later. The curator, who
+  believed that the skill had instructions for this, had it done at once.
+
+  A worker cut the notice from the seven, ran them again with the same results,
+  and found no more in the other files that the revival had added to the
+  original tree.
 method: >-
-  1. One worker did the audit, on Fable 5.2, in eight minutes and with 47K
-  tokens. It only read. The brief said what a useless test would be: one that
-  repeats a case of another test, asserts nothing that matters, or was written
-  for the number.
+  1. One worker, on Fable 5.2, only read and ran no test. It took eight
+  minutes. The brief said what a useless test would be: one that repeats a case
+  of another test, asserts nothing that matters, or was written to raise a
+  count.
 
-  2. For each new test it looked into the reports of the rung that had added
-  it, the builder's and the skeptic's, and into the gap ledger. A rung is one
-  task of the batch. It asked four questions. Which change or which row of the
-  ledger does it hold? What does it assert, and does that matter for the
-  change? Does another test, of the batch or from before, assert the same case?
-  Is there a run on record in which it failed before the change?
+  2. For each new test it read the test, the reports of the builder and of the
+  skeptic, and the ledger, and asked four things. Which change or which row
+  does the test hold? What does it assert, and does that matter for the change?
+  Does another test, older or of this batch, assert the same case? And does a
+  report show that it failed before the change? For an expected failure the
+  last question was whether it fails for the reason in its row.
 
-  3. Each test got one of four verdicts: needed; repeats another, with its
-  name; asserts too little; wrong.
+  3. Each test got one verdict: needed; repeats another, with its name; asserts
+  too little; wrong.
 
-  4. The same questions went to 20 tests of climb batch 29, whose workers had
-  run on Opus, taking every third by name. So the practice could be compared,
-  and not only the number.
+  4. To compare the practice and not only the number, 20 tests of climb batch
+  29, whose workers had run on Opus, were judged in the same way, every third
+  by name.
 
-  5. The worker had to say what reading alone cannot settle. The main point was
-  whether each expected failure fails for the reason that its row gives. The
-  worker had only compared the messages.
-result: >-
-  48 were needed and 2 repeated another test. In the sample all 20 were needed.
-  The report of each of the seven rungs quotes the run in which its tests had
-  failed before the change. Of the tests that are to pass, only three had no
-  such run, since they assert what held before: two that the batch's plan had
-  asked for as guards, and one of the two repeats. The audit found no test that
-  had been written for the number. The number came from the procedure itself:
-  20 expected failures, each with its own row, 7 tests that ask compiled code
-  the same as a test of the interpreter, 5 for a correct refusal, and the
-  gate's way of counting, by which one compiled test is up to three: compile,
-  link and run.
+  5. The worker had to say what reading alone could not settle.
+outcome: >-
+  No test had been written for the number. 48 of the 50 were needed and 2
+  repeated another; in the sample of batch 29 all 20 were needed. The number
+  came from the procedure itself: 20 expected failures, 5 tests of a right
+  refusal, 7 tests that ask compiled code the same as a test of the
+  interpreter, and the gate's way of counting, by which one compiled test is up
+  to three, for compile, link and run. Every rung's report quotes the run in
+  which its tests had failed before the change, but for three that had passed
+  before too.
 
-  One repeat had a test of the original team's beside it, which the builder's
-  report does not mention. The other had arisen since two builders side by side
-  met the same defect and could not see each other's test. The agent that
-  merges the rungs saw that they were akin and kept both.
+  Between the models the audit found no difference in what the tests were for
+  or in who wrote them. Two faults of form were new: the Oracle notice, and
+  comments that skeptics had to cut to one line in six of seven rungs.
 
-  Two faults lay in the form. In six of the seven rungs the skeptic had to cut
-  the comments of tests down to one line, which is all that the worker skill
-  allows. And seven programs of one rung bore the notice "Copyright 2012,
-  Oracle", since the builder had taken a test of the team's as a pattern. Its
-  skeptic had not flagged that. The fault was an old one. On 21 September such
-  notices had been taken out of 55 files of the revival's, and the note on
-  that, `coordinator/oracle-headers.md`, has the command that finds new ones.
-  No stage of a batch ran it.
-done: >-
-  The curator had the notice taken out at once. A worker cut it from the seven,
-  and searched all 1,866 test files that the revival had added, and the 39
-  files that it had added to the library, the source code and the
-  specification. It found no more. It ran the seven again, since some expect a
-  message with a line number, and that changes when lines above it go.
+  Of the repeats, one asserts a refusal that a test of the original team
+  already held. The other arose because two builders, working side by side, met
+  what looks like one defect and could not see each other's test. The agent
+  that merged the rungs saw the likeness and kept both.
+
+  For the notice, the coordinator gave a cause that holds at most in part. It
+  said that the builder had copied a team test, and that two sentences of the
+  worker skill had not been followed. But one of these asks for a single
+  comment line in a test, and the other tells how to recognise a file of the
+  team's. No sentence of the skill forbade the notice. The builder had read
+  both. By its transcript it had looked at two team tests without their notice,
+  and then wrote the notice by itself. The skeptic shortened the comments in
+  the same seven programs, as the skill asks, and said nothing of the notice
+  above them.
+
+  The rule stood in a note, `coordinator/oracle-headers.md`, which was not
+  mentioned now. It was from 21 September, when 55 files had been cleaned at
+  the curator's order. A file that the revival wrote from scratch carries no
+  such notice. A file of the team's keeps it, and so does one copied or adapted
+  from theirs. The note has a command that finds offenders, whose hits must
+  still be sorted by this exception.
 open: >-
-  The coordinator proposed that the merge of a batch refuses a new file with
-  such a notice, and got no answer. The two repeats were still there. The
-  coordinator had said that it would have the first removed, and would keep the
-  second until its defect is repaired. No test was run to see whether each
-  expected failure fails for the reason in its row.
+  The coordinator proposed that the merge of a batch refuse a new file with
+  such a notice, and got no answer. Nobody said that the skill lacked the rule.
+
+  The coordinator meant to have the first repeat removed, and to keep the
+  second until its defect is repaired. It also meant to have a test written for
+  forms such as `B.f()[5]`, which the batch had made valid without a test. None
+  of this was done that day.
+
+  Whether each expected failure fails for the reason in its row was not
+  settled, since the audit only compared messages.
 from:
-  wrong: 5d677f81-585f.4,5 0d572c84-c4ad.2,3 217b3a9e-85ef.2,3 d509a59f-8225
-  method: 0d572c84-c4ad.4 d509a59f-8225
-  result: 217b3a9e-85ef.1,4,5,6,7 5dac1eaf-b986.4
-  done: b3ef1d52-3aaf.4 5dac1eaf-b986.1,2 fb54a8fa-ad0d.1,2
-  open: 5dac1eaf-b986.5 217b3a9e-85ef.8,9,11
-commits: ec60964581 the notice taken out, b7a00e5698 the audit
-workers: ad6f06810130b71f9 the audit, a00081aa91ecaef7d the notice
+  matter: 64f36fe8-10fa.2 5d677f81-585f.4,5
+  course: >-
+    0d572c84-c4ad.2,3,4 217b3a9e-85ef.2,3,7,10 b3ef1d52-3aaf.3,4
+    5dac1eaf-b986.1,2,3 fb54a8fa-ad0d.1,2
+  method: 0d572c84-c4ad.4
+  outcome: 217b3a9e-85ef.1,4,5,6,7 5dac1eaf-b986.4 e8e6b621-8dd3.2,3
+  open: 5dac1eaf-b986.5 217b3a9e-85ef.8,9,11 ff10d720-29e5.3
+commits: >-
+  ec60964581 the notice taken out of the seven, b7a00e5698 the audit's report,
+  8bc7a164e6 the 55 files of September and the note with the rule
+workers: >-
+  ad6f06810130b71f9 the audit, a00081aa91ecaef7d the notice taken out,
+  ad1f4c81d25e0d356 the builder of the seven programs, a62958b7ad8e75d44 its
+  skeptic
 docs: >-
   reviews/test-audit-batch-32-2026-11-16.md, coordinator/oracle-headers.md,
-  reviews/batch-32-review.md
+  compile-ladder/climb-batch-32/RECORD.md
 phases: 71, 72
-kind: tests and gate, models and effort, check that misses the fault
+kind: >-
+  tests and gate, models and effort, check that misses the fault, on file and
+  not used

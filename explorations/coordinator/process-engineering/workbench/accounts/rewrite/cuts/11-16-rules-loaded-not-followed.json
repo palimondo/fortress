@@ -1,0 +1,83 @@
+{
+ "pieces": {},
+ "groups": [
+  {
+   "name": "11-07-chat-message-in-every-brief",
+   "topic": "what the Workflow tool of Claude Code puts in front of the brief of each agent, and the turn from which the coordinator launches a climb batch or a record landing",
+   "from": "2026-11-07",
+   "to": "2026-11-17",
+   "phases": [
+    63,
+    71,
+    72
+   ],
+   "files": [
+    "11-07-chat-message-in-every-brief"
+   ],
+   "why": "It began with the review of climb batch 27, nine days before the night of 16 November, and is about the tool and not about the coordinator's reading; the analysis of that night only added a count and proposed a hook, which you refused with the others."
+  },
+  {
+   "name": "11-16-boot-and-skill-parts",
+   "topic": "what the coordinator reads at a boot and which parts of the skills it and its workers load: the curator's questions in the night to 16 November, the analysis of the transcripts that followed, and the form of the boot",
+   "from": "2026-11-16",
+   "to": "2026-11-17",
+   "phases": [
+    71,
+    72
+   ],
+   "files": [
+    "11-16-skill-parts-not-loaded",
+    "11-16-parts-named-in-briefs",
+    "11-16-boot-with-positions"
+   ],
+   "why": "Within some thirty minutes of one night you asked which skill parts were loaded, whether the briefs keep workers from loading theirs, and why the record was not searched; one analysis answered all three, and your order of the next evening settled the parts and the reading of POSITIONS in one sentence."
+  },
+  {
+   "name": "11-16-held-list-cut",
+   "topic": "the held list, on which the coordinator keeps the curator's points until they are worked through, its size, and the sorting of its lines",
+   "from": "2026-11-16",
+   "to": "2026-11-16",
+   "phases": [
+    72
+   ],
+   "files": [
+    "11-16-held-list-cut"
+   ],
+   "why": "Your complaint that everything grows stood in the same message as your refusal of new hooks, and the list was almost half the cost of that evening's boot; but the sorting was a piece of work of its own, and its method would be lost in the account of the boot."
+  },
+  {
+   "name": "11-16-second-names-of-numbers",
+   "topic": "the two names of the built-in number types (`Int` beside `ZZ32`), and the search for what the curator and the coordinator had said about them before",
+   "from": "2026-11-16",
+   "to": "2026-11-16",
+   "phases": [
+    71,
+    72
+   ],
+   "files": [
+    "11-16-agreement-lost-in-recap"
+   ],
+   "why": "It is the talk of the first hours of that night, from your question on the page of next steps to the decision P-178 and its exception; the talk on the skills and the boot came out of the same night, but has its own question and went on until the next day."
+  },
+  {
+   "name": "11-16-test-count-audit",
+   "topic": "the tests that climb batch 32 added, their number and their use, and the copyright notice in some of them",
+   "from": "2026-11-16",
+   "to": "2026-11-16",
+   "phases": [
+    71,
+    72
+   ],
+   "files": [
+    "11-16-test-count-audit"
+   ]
+  }
+ ],
+ "beside": [
+  "11-24-held-list tells of the next clean-up of the list that 11-16-held-list-cut cut, eight days later, and names its 143K characters of 16 November; 12-06-held-list-again tells of the one after that.",
+  "11-02-light-and-full-boots tells how the light and the full boot came about, which 11-16-boot-and-skill-parts weighs against each other two weeks later.",
+  "12-26-boot-order goes back to the curator's order of 17 November, that the facts are read before POSITIONS, with which 11-16-boot-and-skill-parts ends; 11-30-facts-by-openings changes the same step of the boot.",
+  "10-28-worker-briefs tells how the rule of 2 November came about, to leave the choice of skill parts to the worker, which the analysis in 11-16-boot-and-skill-parts tested.",
+  "12-30-prompt-above-the-skill names 16 November as one of the days on which the curator had asked whether a brief overrides the worker skill; that question is in 11-16-boot-and-skill-parts."
+ ]
+}

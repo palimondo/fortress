@@ -1,0 +1,90 @@
+episode: >-
+  Held list cut from 143K to 63K characters on 16 November, by looking for each
+  line whether its point had reached its home, a skill, POSITIONS or a commit
+when: 2026-11-16
+matter: >-
+  The held list takes the points that the curator raises while reading, until
+  they are worked through, and the rules that they state for the coordinator's
+  work, until a skill holds them. The coordinator reads it whole at every boot,
+  after each compaction of its context.
+wrong: >-
+  The list had 257 lines and 143K characters, some 45K tokens of the 104K that
+  a light boot took. The curator said that everything was growing, this list,
+  the skills and the gap ledger, and that nobody managed to cut any of it down.
+why: >-
+  On 10 November, with the list at 92K characters, the coordinator had offered
+  to move every line that was acted on into a history file, and had asked for a
+  yes. None came, and for six days the boot note carried the offer as not
+  answered while the list grew. The skill says of a rule that it leaves the
+  list when a skill holds it. Of the other points the list's own head said only
+  that they are worked through one at a time, and nothing said who then takes
+  the line off.
+method: >-
+  1. The brief gave the list's purpose first, and drew from it what may go: a
+  line whose point has reached its home has no more work to do there, and git
+  keeps the text. No history file was made this time.
+
+  2. It said for each sort of line what its home is, and that one looks there
+  and does not go by what the line says of itself. For a rule: does the skill's
+  text have it now? For a decision: does POSITIONS have it, or did the commit
+  that the line names do the work? A question that was answered, a comment on a
+  page that was answered and closed, a go for a batch that has landed: the
+  event is over. A point that was left for a writer or for an analysis: was the
+  work done? If that cannot be shown, it is still owed.
+
+  3. Every line became one of three: done, with the place of its home; still
+  owed, with who owes it; or cannot tell, with the reason. The two sections of
+  that day stayed whole and unchecked. A line that stays was not to be
+  reworded, merged or shortened, since it holds the curator's words.
+
+  4. The worker changed nothing in the repository. It handed over a proposed
+  list and a file with one verdict a line, and named five verdicts that it held
+  to be its weakest. The coordinator read every fourteenth of the lines called
+  done, looked up five of these at their homes, and found the five verdicts
+  right. It put four of the five weak ones back and made the cut.
+
+  5. The worker was also asked what on the list contradicts a skill as it
+  stands. It found four places where the skill still said what the curator had
+  corrected.
+done: >-
+  The coordinator took the curator's complaint as reason enough. It told them
+  how it would go about the cut, and made it without waiting for a yes. 170
+  lines went and 87 stayed, word for word, 34 of them from that day. The
+  worker, on Fable at medium effort, took eight minutes and wrote 42K tokens.
+
+  Of the four contradictions, three were put right in the skills that night.
+  That the output file of a stopped worker exists no longer counts as proof
+  that its work was done: the coordinator checks the worker's state, and
+  whether the file is complete. A probe's patch and report are committed, and
+  no longer count as scratch. The sentence that told the coordinator to read a
+  worker's final message itself was cut, since that message comes back to it in
+  any case. The fourth is about the default that each question to the curator
+  carries, the answer that is taken if they give none. The skill wanted it to
+  be one that they can take without reading the argument, and they had said
+  that they want to be informed on each decision. New words for that were
+  drafted for their yes.
+worked: >-
+  At the boot two hours later the list took some 20K tokens. At the boot before
+  the cut it had taken 45K.
+open: >-
+  Eleven older lines waited for the next change of the skills and three for the
+  next worker who writes the record. Of 22 lines the worker could not tell
+  whether they were done, and they stayed. The skill still did not say when a
+  line that is no rule leaves the list, and who takes it off. The growth of the
+  skills and of the gap ledger was not taken up.
+from:
+  matter: 0f3e30b1-15e1.2
+  wrong: 806253a9-ca86.1,2,3,4 a85cc7cc-8c2e.7 0f3e30b1-15e1.1,2
+  why: 67a8e266-1b1f.2
+  method: a85cc7cc-8c2e.8,9,10 148f86d0-c6b3.3,4,5
+  done: >-
+    806253a9-ca86.1,2 a85cc7cc-8c2e.8,9,10,11 148f86d0-c6b3.1,2
+    276f65ab-0b5e.6,7,12
+  worked: 0f3e30b1-15e1.2
+  open: 148f86d0-c6b3.7,8
+commits: >-
+  1732c36710 the cut, 8b16560989 and aa37099570 the skills put right,
+  6750ab873a the boot note with the cost of the next boot
+workers: a63562aeda760fda3 the sorting
+phases: 72
+kind: the record, boot and context, store that only fills

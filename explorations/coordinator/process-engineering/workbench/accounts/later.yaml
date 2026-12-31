@@ -948,7 +948,7 @@
   2026-11-16:
     what: >-
       A post-mortem took up why a loaded rule is not followed. The episode
-      11-16-skill-parts-not-loaded has this.
+      evidence/before-the-rewrite/11-16-skill-parts-not-loaded has this.
     docs: coordinator/postmortem-2026-11-16-light-boot/ANALYSIS.md
 10-12-record-consolidation:
   2026-10-22:
@@ -1281,7 +1281,7 @@
       Five runs of the workflow that writes these episodes were launched from a
       turn of the curator's, and their agents had that chat message in front of
       their task. Not checked a second time.
-11-16-agreement-lost-in-recap:
+11-16-second-names-of-numbers:
   2026-11-17:
     what: >-
       The merge of the names landed with run 2 of climb batch 31 in the
@@ -1289,35 +1289,7 @@
       had no design.
     from: 9d61a4e3-e485.1,2
     commits: 00dd16a891
-11-16-boot-with-positions:
-  2026-12-05:
-    what: >-
-      The boot's step on facts changed to the openings of all FACTS entries.
-      The episode evidence/before-the-rewrite/11-30-facts-by-openings has this.
-    from: cd3e4161-dd19.1
-  2026-12-18:
-    what: >-
-      A boot took about 290K tokens, and four smaller forms were put to the
-      curator. The episode 12-18-boot-at-290k has this.
-    from: 80592ffb-5337.1,2,3,4,5
-11-16-held-list-cut:
-  2026-11-17:
-    what: >-
-      The list stood at 73K characters again after one day, and at 84K on 24
-      November, from where the episode
-      evidence/before-the-rewrite/11-24-held-list goes on.
-
-      The draft on the default of an ask got the curator's yes and landed.
-    from: 55bc63be-4c19.4
-    commits: eabcd484dd 749a9ac758
-11-16-parts-named-in-briefs:
-  2026-11-17:
-    what: >-
-      Briefs for single workers went on naming parts, such as the one for the
-      base build at 06:41 with three parts and the reviewer's of the same
-      minute with `references/revival-changes.md` whole, while others of that
-      day named none.
-11-16-skill-parts-not-loaded:
+11-16-boot-and-skill-parts:
   2026-11-24:
     what: >-
       The coordinator skipped the boot's first step, the facts that POSITIONS
@@ -1342,6 +1314,16 @@
     docs: >-
       coordinator/process-engineering/index-consolidation-2026-12-23/REPORT.md,
       coordinator/process-engineering/kaizen-timeline-2026-12-31/TIMELINE.md
+11-16-held-list-cut:
+  2026-11-17:
+    what: >-
+      The list stood at 73K characters again after one day, and at 84K on 24
+      November, from where the episode
+      evidence/before-the-rewrite/11-24-held-list goes on.
+
+      The draft on the default of an ask got the curator's yes and landed.
+    from: 55bc63be-4c19.4
+    commits: eabcd484dd 749a9ac758
 11-16-test-count-audit:
   2026-11-17:
     what: >-

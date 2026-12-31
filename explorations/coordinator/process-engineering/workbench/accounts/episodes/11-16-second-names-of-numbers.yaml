@@ -1,0 +1,147 @@
+episode: >-
+  Second names of the number types (`Int` beside `ZZ32`), put to the curator as
+  an open question: the coordinator's own proposal of 6 November, lost in a
+  recap and told in full only after a third search, and P-178, one `value
+  object` per type
+when: 2026-11-16
+matter: >-
+  The interpreter's library gave five built-in number types two names each: a
+  trait such as `ZZ32`, which programs write, and below it an object such as
+  `Int`, which every value is. The compiler's own library had only the trait,
+  and a Java class for its values. Before the compiled path moves onto the
+  interpreter's library, one form has to stand for both.
+
+  After a light boot, which left POSITIONS, the curator's decisions, unread,
+  the coordinator listed among its next questions whether a built-in number is
+  one closed type in compiled code. A type is closed when no program can
+  declare a type of its own below it. The curator quoted a page of the
+  coordinator's which recommended to merge the second names away. They said
+  that this had been discussed before, and ordered a scout, a worker that
+  fetches exact words.
+course: >-
+  The scout searched the whole talk by words. It found that on 6 November the
+  curator had called the two names a problem that the project makes for itself,
+  and had said that programs should not see the second ones. The coordinator
+  took this and later words for an answer to the question. The curator
+  confirmed that the second names go, but was sure of having said it more
+  strongly before.
+
+  The scout's first report also held what the coordinator itself had proposed
+  that day: that the objects go altogether. Its file held the rest, a promise
+  that was not kept and a recap that said less. So what explained the loss was
+  in hand after ten minutes, and the coordinator did not tell the curator.
+
+  A second search read all messages of the curator's since 5 November, for
+  stronger words of theirs. None ordered the objects removed. Now the
+  coordinator named its proposal, but only as one that the curator had not
+  answered, and suggested that they were thinking of two other names. The
+  curator still remembered an agreement, from the discussions of the library's
+  functions that are written in Java. They asked whether the search had not
+  gone far enough.
+
+  The third brief therefore asked for an agreement, "which may be a short
+  assent", and had each message read together with the passage that it answers.
+  This explained the memory. Three times on 6 November the way of the
+  compiler's library had been chosen over the interpreter's, for other things
+  than the numbers. For the numbers the coordinator had put the last step.
+
+  It had been lost in this way. The coordinator had promised to write into the
+  item of the review queue, the list of questions for the curator, that the
+  objects should go altogether. The curator's next message was about something
+  else, and the item was never changed. 49 minutes later a recap, to be
+  confirmed or corrected, said that the builders would work out whether the
+  objects are hidden or go. The curator corrected no line. A review of 13
+  November then named the merge as a decision still to be taken, and the
+  coordinator's page followed it.
+
+  One difference was left. The trait of the compiler's library is open, so a
+  program may declare `object MyInt extends ZZ32`. A small program showed the
+  curator what follows: a function that takes a `ZZ32` could be given a
+  `MyInt`, so its compiled form cannot take a bare JVM `int`, and every integer
+  needs an object around it. An object cannot be extended. The curator chose
+  `value object ZZ32`. A program still declares its own number types below
+  `Number`, which stays open.
+
+  The coordinator wanted to leave the entry in POSITIONS to a writer after the
+  running batch had landed. The curator asked which parts of its skill were
+  loaded. The part on the record was not, and it asks for the entry with the
+  next commit. The coordinator wrote it at once, as P-178.
+
+  Around this entry, settled things came up as open again. The coordinator's
+  brief for the worker who brought the record in line had itself named
+  `Boolean`, `Char`, strings and the file streams as types to look at. The
+  worker wrote them down as open, and the coordinator passed that on, until the
+  curator asked. The file streams were decided, and `Boolean` and `Char` had
+  the chosen form already. For strings it planned a probe, without a search.
+  The curator objected, and the index of notes showed six reports on them.
+
+  P-178 also needed an exception to P-37, by which nothing is added to the
+  compiler's library. The coordinator entered it as its own idea, for the
+  curator to overturn. The curator's words of 8 and 9 November had settled it.
+
+  Asked for the reason, the coordinator said that the record had held nearly
+  all of this, and that it had searched only after each objection. The curator
+  ordered a post-mortem before the next batch.
+outcome: >-
+  By P-178 `ZZ32`, `ZZ64`, `ZZ`, `NN64` and `RR64` are each one `value object`
+  under their own name, and `Int`, `Long`, `BigNum`, `UnsignedLong` and `Float`
+  go, in both libraries before the move. No program can extend the five types,
+  so compiled code can hold a bare `int`, `long` or `double`.
+
+  Whether 6 November was an agreement, the sources do not settle. The
+  coordinator called it one. The scout wrote that the last step was put to the
+  curator and never answered. The first order that the names go is of 16
+  November.
+
+  In the evening the planner put the merge in the interpreter's library into
+  the second run of climb batch 31, and two repairs of the interpreter that it
+  needs into the first.
+open: >-
+  How the compiler's library takes the new form was not settled. The planner
+  saw two ways and asked for a probe.
+
+  The correction of the record had not reached every place. The two items of
+  the review queue on the other types no longer asked the curator anything, but
+  the paragraph above them and the first section of PLAN still called the
+  matter open. That evening the coordinator again told the curator that they
+  had to decide how compiled code represents the types other than the five
+  numbers.
+
+  Nothing catches a recap that says less than what was said before, or a
+  promised change that nobody makes.
+from:
+  matter: >-
+    960b44ec-2369.8 ed2794d1-ba6e.1 d50da9d8-0df8.1 1ec84702-c565.1,2,6
+    4479ed08-4bc6.1,2 f72d4783-c5ea.1
+  course: >-
+    f1900822-d943.2 cb8fd575-7ac0.2 4ea86242-0d04.1,2,3 c5821341-a6d9.1,2,3,5
+    958a7635-f7cc.1,2,4 e304b81f-d0c6.2,3 7c47452f-2071.2,3,4 59c51a8c-5bd9.1,2
+    5f440e07-78b8.1,3,4,5 3977d281-5042.2,4,5 50a986f3-d2b2.2,6 ce01b08e-fa7f.1
+    debccd6f-95fb.5,7 d52d265d-e305.1 ce0e9aba-b216.1 a1cbcf4d-5dcc.1,3,4
+    26074c15-6295.2,4 1cb8fcfb-54ed.3,7 3cb017cc-01ff.2 f63754b5-9325.1,3
+    bea4ee25-e19b.1 ecf526db-6aab.1,3 d0736b33-144b.2,3 be51bbf9-bce3.3
+    b6a12182-2dda.2,3,6 29a7a508-7ca6.1,4,5 04bf2911-6140.2,3,4
+    91f2fba2-cc2f.1,2 efd2d247-3050.1 0324a670-23dd.1,2 3be592a4-11ab.1,3
+    94e7d955-1a3b.1,2
+  outcome: >-
+    ecf526db-6aab.3 5f440e07-78b8.1 c5821341-a6d9.1 a1cbcf4d-5dcc.1
+    b3f22f2d-a3cb.3
+  open: b6a12182-2dda.5 91f2fba2-cc2f.5 af67c19e-fd90.6
+commits: >-
+  3b1ecb0b2d the entry P-178, d51088e9a4 the queue and PLAN, 9a69a5a256 the
+  ledger row, 5c3bb21fe2 the exception to P-37, 0301fa6059 its ground in the
+  curator's words, 8c88eb436d and d78ae07e1d the two queue items corrected,
+  ac995e1887 the queue item of 6 November, bd3ae6d477 the scout's file,
+  196d8313cb the record of climb batch 31 with the merge
+workers: >-
+  af3faebc6d6a9889c the scout, sent on twice with a new brief and once more for
+  strings, ab0e78911d72a41ed the record worker
+docs: >-
+  coordinator/postmortem-2026-11-16-light-boot/evidence/scout-words.md,
+  coordinator/postmortem-2026-11-16-light-boot/ANALYSIS.md,
+  reviews/carriers-ways-2026-11-13.md, coordinator/CLIMB-BATCH-31.md,
+  compile-ladder/plan-31/probes/number-object-merge.md
+phases: 71, 72
+kind: >-
+  questions and decisions of the curator, the record, the curator's word lost
+  or bent, claim without a look
