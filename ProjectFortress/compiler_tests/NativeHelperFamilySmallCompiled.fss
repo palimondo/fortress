@@ -2,12 +2,12 @@
 component NativeHelperFamilySmallCompiled
 export Executable
 
-smallLongToString(x:ZZ64):JavaString = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleLongArith.longToString")
-smallBigToString(x:ZZ):JavaString = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleArbitraryPrecisionArith.toString")
+smallLongToString(x:ZZ64):String = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleLongArith.longToString")
+smallBigToString(x:ZZ):String = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleArbitraryPrecisionArith.toString")
 smallSigned32(x:NN32):ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedIntArith.makeZZ32FromNN32WithSpecialCompilerHackForNN32ArgumentType")
 smallSigned64(x:NN64):ZZ64 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedLongArith.makeZZ64FromNN64WithSpecialCompilerHackForNN64ArgumentType")
-smallCodePoint(c:Character):ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleChar.charCodePointWithSpecialCompilerHackForCharacterArgumentType")
-smallChar(x:ZZ32):Character = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleChar.charMakeCharacterWithSpecialCompilerHackForCharacterResultType")
+smallCodePoint(c:Char):ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleChar.charCodePointWithSpecialCompilerHackForCharacterArgumentType")
+smallChar(x:ZZ32):Char = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleChar.charMakeCharacterWithSpecialCompilerHackForCharacterResultType")
 
 run():() = do
   lMax: ZZ64 = 9223372036854775807

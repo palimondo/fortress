@@ -18,7 +18,7 @@ opr BIG LAST[\T extends ZZ32\](): Red[\T\] = do
 
 idt[\T\](x: T): T = x
 __bigOperator[\T extends ZZ32\](o: Red[\T\], desugaredClauses: (Red[\T\], T->T)->T): T = desugaredClauses(o, idt[\T\])
-__generate[\T extends ZZ32\](g: GeneratorZZ32, r: Red[\T\], f: ZZ32->T): T = do
+__generate[\T extends ZZ32\](g: Generator[\ZZ32\], r: Red[\T\], f: ZZ32->T): T = do
     var acc: T = r.empty()
     for i <- seq(g) do acc := r.join(acc, f(i)) end
     acc

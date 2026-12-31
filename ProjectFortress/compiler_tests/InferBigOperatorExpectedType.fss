@@ -18,7 +18,7 @@ opr BIG LAST[\T extends Number\](): Red[\T\] = do
 
 idt[\T\](x: T): T = x
 __bigOperator[\T extends Number\](o: Red[\T\], desugaredClauses: (Red[\T\], T->T)->T): T = desugaredClauses(o, idt[\T\])
-__generate[\T extends Number\](g: GeneratorZZ32, r: Red[\T\], f: ZZ32->T): T = do
+__generate[\T extends Number\](g: Generator[\ZZ32\], r: Red[\T\], f: ZZ32->T): T = do
     var acc: T = r.empty()
     for i <- seq(g) do acc := r.join(acc, f(i)) end
     acc

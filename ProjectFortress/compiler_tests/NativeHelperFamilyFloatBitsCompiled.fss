@@ -2,7 +2,7 @@
 component NativeHelperFamilyFloatBitsCompiled
 export Executable
 
-dToString(a:RR64):JavaString = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleDoubleArith.doubleToString")
+dToString(a:RR64):String = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleDoubleArith.doubleToString")
 dNeg(a:RR64):RR64 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleDoubleArith.doubleNeg")
 dSub(a:RR64, b:RR64):RR64 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleDoubleArith.doubleSub")
 dMul(a:RR64, b:RR64):RR64 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleDoubleArith.doubleMul")

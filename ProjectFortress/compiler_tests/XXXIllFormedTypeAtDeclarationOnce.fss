@@ -8,7 +8,7 @@ object A extends K end
 object B extends K end
 trait V[\T extends K\] end
 
-bad(): V[\ZZ32\] = fail("bad")
+bad(): V[\ZZ32\] = bad()
 use(): Any = bad()
 
 run(): () = println("FAIL: bad's result type is ill-formed")

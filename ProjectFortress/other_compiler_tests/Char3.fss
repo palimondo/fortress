@@ -143,8 +143,8 @@ run():() = do
   deny(isWhitespace('1000A'))
   deny(isWhitespace('a'))
 
-  assert(javaDigit('6', 10) = 6)
-  assert(javaDigit('E', 16) = 14)
+  assert(digit('6', 10).get = 6)
+  assert(digit('E', 16).get = 14)
 
   assert(toLowerCase('a') = 'a')
   assert(toLowerCase('Z') = 'z')

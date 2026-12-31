@@ -1,11 +1,17 @@
 (* On the compiled path, stringOps.typeName and equality.sEquiv bound at Any name a value's type and tell two reference objects apart as walk's ilkName and SEQV do, an asString over typeName beside a toString member prints, and stringOps.match matches; stringOps.defaultAsString, imported by import java, takes the void value, a tuple and a function at its Any. *)
 component AnyNativesIntrinsicCompiled
+import FlatString.FlatString
 import java com.sun.fortress.nativeHelpers.{stringOps.defaultAsString => jDefaultAsString}
 export Executable
 
+flat(s: String): FlatString = typecase s.asFlatString of
+    f: FlatString => f
+    f: String => fail("no flat string")
+  end
+
 tName(a: Any): String = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.typeName")
 sEq(a: Any, b: Any): Boolean = builtinPrimitive("com.sun.fortress.nativeHelpers.equality.sEquiv")
-sMatch(regex: JavaString, some: JavaString): Boolean = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.match")
+sMatch(regex: FlatString, some: FlatString): Boolean = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.match")
 
 object Pt(x: ZZ32, y: ZZ32) end
 object Box[\T\](v: T) end
@@ -39,7 +45,7 @@ run(): () = do
   println(Named)
   s = "aaaaaaaaaa"
   forty = s || s || s || s
-  assert(sMatch("a+".asJavaString, forty.asJavaString), "match of forty characters")
+  assert(sMatch(flat("a+"), flat(forty)), "match of forty characters")
   assert(jDefaultAsString(i), "3", "a number at an imported helper")
   assert(jDefaultAsString(()), "()", "the void value at an imported helper")
   assert(jDefaultAsString((i, "a")), "(ZZ32,String)", "a tuple at an imported helper")

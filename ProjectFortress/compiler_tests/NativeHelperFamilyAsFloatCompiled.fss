@@ -8,7 +8,7 @@ nn32AsFloat(a:ZZ32):RR64 = builtinPrimitive("com.sun.fortress.nativeHelpers.simp
 zz64AsFloat(a:ZZ64):RR64 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleLongArith.longToDouble")
 zzAsFloat(a:ZZ):RR64 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleArbitraryPrecisionArith.toDouble")
 
-dToString(a:RR64):JavaString = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleDoubleArith.doubleToString")
+dToString(a:RR64):String = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleDoubleArith.doubleToString")
 sub64(a:ZZ64, b:ZZ64):ZZ64 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleLongArith.longOverflowingSub")
 mulZ(a:ZZ, b:ZZ):ZZ = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleArbitraryPrecisionArith.mul")
 negZ(a:ZZ):ZZ = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleArbitraryPrecisionArith.neg")

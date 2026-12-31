@@ -5,8 +5,8 @@ export Executable
 object Big[\nat b\](x: ZZ32) where { 2^b > 0 } end
 
 run(): () = do
-  big = Big[\5000\](0)
-  println(big.x)
+  large = Big[\5000\](0)
+  println(large.x)
 end
 
 end

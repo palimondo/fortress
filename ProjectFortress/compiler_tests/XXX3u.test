@@ -13,12 +13,26 @@ compile
 compile_err_equals=\
 ${STATIC_TESTS_DIR}/Compiled3.u.fss:15:46-52:\n\
 \ Could not check call to operator +\n\
+\ - (AdditiveGroup[\\T\\], T)->T is not applicable to an argument of type (String, String).\n\
+\ - (Integral[\\I\\], I)->I is not applicable to an argument of type (String, String).\n\
+\ - (Matrix[\\T,s0,s1\\], Matrix[\\T,s0,s1\\])->Matrix[\\T,s0,s1\\] is not applicable to an argument of type (String, String).\n\
+\ - (NN16, NN16)->NN16 is not applicable to an argument of type (String, String).\n\
 \ - (NN32, NN32)->NN32 is not applicable to an argument of type (String, String).\n\
 \ - (NN64, NN64)->NN64 is not applicable to an argument of type (String, String).\n\
+\ - (NN8, NN8)->NN8 is not applicable to an argument of type (String, String).\n\
+\ - (QQ, QQ)->QQ is not applicable to an argument of type (String, String).\n\
+\ - (RR32, RR32)->RR32 is not applicable to an argument of type (String, String).\n\
 \ - (RR64, RR64)->RR64 is not applicable to an argument of type (String, String).\n\
+\ - (Vector[\\T,s0\\], T)->Vector[\\T,s0\\] is not applicable to an argument of type (String, String).\n\
+\ - (Vector[\\T,s0\\], Vector[\\T,s0\\])->Vector[\\T,s0\\] is not applicable to an argument of type (String, String).\n\
 \ - (ZZ, ZZ)->ZZ is not applicable to an argument of type (String, String).\n\
+\ - (ZZ16, ZZ16)->ZZ16 is not applicable to an argument of type (String, String).\n\
 \ - (ZZ32, ZZ32)->ZZ32 is not applicable to an argument of type (String, String).\n\
-\ - (ZZ32Vector, ZZ32)->ZZ32Vector is not applicable to an argument of type (String, String).\n\
 \ - (ZZ64, ZZ64)->ZZ64 is not applicable to an argument of type (String, String).\n\
+\ - (ZZ8, ZZ8)->ZZ8 is not applicable to an argument of type (String, String).\n\
+\ - [\\T extends Number AdditiveGroup[\\T\\], I extends Index\\](Array[\\T,I\\], T)->Array[\\T,I\\] is not applicable to an argument of type (String, String).\n\
+\ - [\\T extends Number AdditiveGroup[\\T\\], I extends Index\\](T, Array[\\T,I\\])->Array[\\T,I\\] is not applicable to an argument of type (String, String).\n\
+\ - [\\T extends Number MultiplicativeRing[\\T\\], nat n, nat m\\](Matrix[\\T,n,m\\], T)->Matrix[\\T,n,m\\] is not applicable to an argument of type (String, String).\n\
+\ - [\\T extends Number MultiplicativeRing[\\T\\], nat n, nat m\\](T, Matrix[\\T,n,m\\])->Matrix[\\T,n,m\\] is not applicable to an argument of type (String, String).\n\
 File Compiled3.u.fss has 1 error.\n
 compile_out_equals=

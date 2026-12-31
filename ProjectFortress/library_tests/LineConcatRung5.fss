@@ -34,15 +34,15 @@ export Executable
 (*) at Object, which is the position the blocked programs put a ZZ32 in.
 
 run(): () = do
-    nl: String = makeCharacter(10).asString
+    nl: String = char(10).asString
     one: String = "one"
     two: String = "two"
     joined: String = one // two
 
     (*) exactly one character sits between the two halves
     assert(|joined|, |one| + |two| + 1, "one // two is not one character longer than its halves")
-    assert(joined.substring(0, 3), "one", "the left half of one // two is wrong")
-    assert(joined.substring(4, 7), "two", "the right half of one // two is wrong")
+    assert(joined[0#3], "one", "the left half of one // two is wrong")
+    assert(joined[4#3], "two", "the right half of one // two is wrong")
 
     (*) and that character is the newline, not a space and not nothing
     assert(joined, one || nl || two, "one // two is not one, newline, two")

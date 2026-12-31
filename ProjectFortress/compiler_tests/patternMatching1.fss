@@ -11,13 +11,13 @@
 
 export Executable
 
-object CastError extends CheckedException
+object OwnCastError extends CheckedException
     getter asString(): String = "Cast error"
 end
 cast[\T extends Any\](x:Any):T =
   typecase x of
     x':T => x'
-    else => throw CastError
+    else => throw OwnCastError
   end
 opr MAX(x: ZZ32, y: ZZ32) = if y < x then x else y end
 

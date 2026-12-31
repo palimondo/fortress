@@ -2,7 +2,7 @@
 component NativeHelperFamilyRR32Compiled
 export Executable
 
-fToString(a:RR32):JavaString = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleFloatArith.floatToString")
+fToString(a:RR32):String = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleFloatArith.floatToString")
 fIsNaN(a:RR32):Boolean = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleFloatArith.floatIsNaN")
 fIsInfinite(a:RR32):Boolean = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleFloatArith.floatIsInfinite")
 fRawBits(a:RR32):ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleFloatArith.floatRawBits")

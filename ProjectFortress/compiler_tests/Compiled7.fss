@@ -10,7 +10,7 @@
  ******************************************************************************)
 
 component Compiled7
-import CompilerSystem.{...}
+import System.{...}
 export Executable
 
 (* Bindings gratuitously out of order to test top-level binding dependency analysis *)
@@ -107,7 +107,7 @@ runTest(desc:String, theTest: ()->RR64): () = do
     if |a - expect| > a errorTolerance then
         println(desc " FAIL: Bad error tolerance!")
     end
-    println(elapsedSec(startTime,endTime).asString "\t" a.asString "\t" desc)
+    println(elapsedSec(startTime.asRR64,endTime.asRR64).asString "\t" a.asString "\t" desc)
   end
 
 run(): () = do

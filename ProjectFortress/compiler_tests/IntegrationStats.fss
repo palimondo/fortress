@@ -10,7 +10,7 @@
  ******************************************************************************)
 
 component IntegrationStats
-import CompilerSystem.{...}
+import System.{...}
 export Executable
 
 (** TODO: use StatDigest library when Eric fixes library imports. *)
@@ -117,7 +117,7 @@ runTest(theTest: ()->Result): () = do
     if |a.sum - expect| > a.sum errorTolerance then
         println("FAIL: Bad error tolerance!")
     end
-    println(elapsedSec(startTime,endTime).asString "\t"
+    println(elapsedSec(startTime.asRR64,endTime.asRR64).asString "\t"
             a.hist.stats.asString
             a.hist.asString)
   end

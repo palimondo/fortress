@@ -14,6 +14,7 @@ export Executable
 
 object Baz extends Equality[\Baz\]
   getter asString() = "Baz"
+  opr =(self, other: Baz): Boolean = self SEQV other
 end
 
 value trait TestMaybe[\T extends Equality[\T\]\] extends { Equality[\TestMaybe[\T\]\] }
@@ -24,6 +25,7 @@ value trait TestMaybe[\T extends Equality[\T\]\] extends { Equality[\TestMaybe[\
     getter holds(): Boolean
     opr |self| : ZZ32
     getDefault(_: T): T
+    opr =(self, other: TestMaybe[\T\]): Boolean = self SEQV other
     opr IN(y:T, self): Boolean
 (*)    opr SQCAP(self, other: TestMaybe[\T\]): TestMaybe[\T\] = other
 end

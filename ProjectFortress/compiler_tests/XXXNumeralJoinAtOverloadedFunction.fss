@@ -3,9 +3,9 @@ component XXXNumeralJoinAtOverloadedFunction
 export Executable
 
 one(x: ZZ32): String = "ZZ32"
-one(x: RR64): String = "RR64"
+one(x: NN32): String = "NN32"
 ofPair(p: (ZZ32, ZZ32)): String = "ZZ32, ZZ32"
-ofPair(p: (RR64, ZZ32)): String = "RR64, ZZ32"
+ofPair(p: (NN32, ZZ32)): String = "NN32, ZZ32"
 
 run(): () = do
     k: ZZ32 = 1

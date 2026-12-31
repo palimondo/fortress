@@ -1,10 +1,14 @@
 (* On the compiled path, a helper's raise of an exception that carries a message reaches a catch: opening a missing file raises FileNotFoundException. *)
 component HelperRaiseMessageCompiled
+import FlatString.FlatString
 export Executable
 
 opensMissing(name: String): Boolean =
   try
-    ignore makeJavaBufferedReader(name)
+    typecase name.asFlatString of
+      f: FlatString => ignore(makeJavaBufferedReader(f))
+      f: String => ()
+    end
     false
   catch e
     FileNotFoundException => true

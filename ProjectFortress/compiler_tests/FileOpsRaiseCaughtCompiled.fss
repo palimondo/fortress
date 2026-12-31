@@ -1,8 +1,14 @@
 (* On the compiled path, a fileOps helper's raise of IOFailure, a reader's after consume, is an exception that a catch sees. *)
 component FileOpsRaiseCaughtCompiled
+import FlatString.FlatString
 export Executable
 
-rOpen(name:JavaString):JavaBufferedReader = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbrOpen")
+flat(s: String): FlatString = typecase s.asFlatString of
+    f: FlatString => f
+    f: String => fail("no flat string")
+  end
+
+rOpen(name:FlatString):JavaBufferedReader = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbrOpen")
 rWhenUnconsumed(r:JavaBufferedReader):() = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbrWhenUnconsumed")
 rConsume(r:JavaBufferedReader):() = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbrConsume")
 rClose(r:JavaBufferedReader):() = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbrClose")
@@ -17,10 +23,10 @@ refused(r:JavaBufferedReader):Boolean =
 
 run():() = do
   name = "FileOpsRaiseCaughtCompiled.out"
-  w = makeJavaBufferedWriter(name)
+  w = makeJavaBufferedWriter(flat(name))
   w.write("alpha")
   w.close()
-  r = rOpen(name.asJavaString)
+  r = rOpen(flat(name))
   rConsume(r)
   assert(refused(r), "a reader after consume raises IOFailure, which a catch sees")
   rClose(r)

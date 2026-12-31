@@ -1,0 +1,7 @@
+(* The variable that XXXExportVarRungX imports. *)
+component XXXExportVarRungXApi
+export XXXExportVarRungXApi
+
+var shared: ZZ32 = 7
+
+end

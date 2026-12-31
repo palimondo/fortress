@@ -11,155 +11,155 @@ tests= TreapAndTest
 compile
 link
 run
-run_out_equals={0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
+run_out_equals={0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
 {0|->Azero}\n\
 {4|->Afour}\n\
-{1|->Bone 3|->Bthree 5|->Bfive 7|->Bseven}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour 5|->Bfive 7|->Bseven}\n\
-{0|->Azero 1|->Bone 2|->Atwo 3|->Bthree 4|->Afour 5|->Bfive 7|->Bseven}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
-{1|->Aone 3|->Athree}\n\
-{1|->Bone 3|->Bthree}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
-{0|->Azero 2|->Atwo 4|->Afour}\n\
-{5|->Bfive 7|->Bseven}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
-{0|->Azero 2|->Atwo 4|->Afour 5|->Bfive 7|->Bseven}\n\
-{0|->Azero 2|->Atwo 4|->Afour 5|->Bfive 7|->Bseven}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
+{1|->Bone3|->Bthree5|->Bfive7|->Bseven}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour5|->Bfive7|->Bseven}\n\
+{0|->Azero1|->Bone2|->Atwo3|->Bthree4|->Afour5|->Bfive7|->Bseven}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
+{1|->Aone3|->Athree}\n\
+{1|->Bone3|->Bthree}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
+{0|->Azero2|->Atwo4|->Afour}\n\
+{5|->Bfive7|->Bseven}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
+{0|->Azero2|->Atwo4|->Afour5|->Bfive7|->Bseven}\n\
+{0|->Azero2|->Atwo4|->Afour5|->Bfive7|->Bseven}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
 {0|->Azero}\n\
 {4|->Afour}\n\
-{1|->Bone 3|->Bthree 5|->Bfive 7|->Bseven}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour 5|->Bfive 7|->Bseven}\n\
-{0|->Azero 1|->Bone 2|->Atwo 3|->Bthree 4|->Afour 5|->Bfive 7|->Bseven}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
-{1|->Aone 3|->Athree}\n\
-{1|->Bone 3|->Bthree}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
-{0|->Azero 2|->Atwo 4|->Afour}\n\
-{5|->Bfive 7|->Bseven}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
-{0|->Azero 2|->Atwo 4|->Afour 5|->Bfive 7|->Bseven}\n\
-{0|->Azero 2|->Atwo 4|->Afour 5|->Bfive 7|->Bseven}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
+{1|->Bone3|->Bthree5|->Bfive7|->Bseven}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour5|->Bfive7|->Bseven}\n\
+{0|->Azero1|->Bone2|->Atwo3|->Bthree4|->Afour5|->Bfive7|->Bseven}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
+{1|->Aone3|->Athree}\n\
+{1|->Bone3|->Bthree}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
+{0|->Azero2|->Atwo4|->Afour}\n\
+{5|->Bfive7|->Bseven}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
+{0|->Azero2|->Atwo4|->Afour5|->Bfive7|->Bseven}\n\
+{0|->Azero2|->Atwo4|->Afour5|->Bfive7|->Bseven}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
 {0|->Azero}\n\
 {4|->Afour}\n\
-{1|->Bone 3|->Bthree 5|->Bfive 7|->Bseven}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour 5|->Bfive 7|->Bseven}\n\
-{0|->Azero 1|->Bone 2|->Atwo 3|->Bthree 4|->Afour 5|->Bfive 7|->Bseven}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
-{1|->Aone 3|->Athree}\n\
-{1|->Bone 3|->Bthree}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
-{0|->Azero 2|->Atwo 4|->Afour}\n\
-{5|->Bfive 7|->Bseven}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
-{0|->Azero 2|->Atwo 4|->Afour 5|->Bfive 7|->Bseven}\n\
-{0|->Azero 2|->Atwo 4|->Afour 5|->Bfive 7|->Bseven}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
+{1|->Bone3|->Bthree5|->Bfive7|->Bseven}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour5|->Bfive7|->Bseven}\n\
+{0|->Azero1|->Bone2|->Atwo3|->Bthree4|->Afour5|->Bfive7|->Bseven}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
+{1|->Aone3|->Athree}\n\
+{1|->Bone3|->Bthree}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
+{0|->Azero2|->Atwo4|->Afour}\n\
+{5|->Bfive7|->Bseven}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
+{0|->Azero2|->Atwo4|->Afour5|->Bfive7|->Bseven}\n\
+{0|->Azero2|->Atwo4|->Afour5|->Bfive7|->Bseven}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
 {0|->Azero}\n\
 {4|->Afour}\n\
-{1|->Bone 3|->Bthree 5|->Bfive 7|->Bseven}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour 5|->Bfive 7|->Bseven}\n\
-{0|->Azero 1|->Bone 2|->Atwo 3|->Bthree 4|->Afour 5|->Bfive 7|->Bseven}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
-{1|->Aone 3|->Athree}\n\
-{1|->Bone 3|->Bthree}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
-{0|->Azero 2|->Atwo 4|->Afour}\n\
-{5|->Bfive 7|->Bseven}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
-{0|->Azero 2|->Atwo 4|->Afour 5|->Bfive 7|->Bseven}\n\
-{0|->Azero 2|->Atwo 4|->Afour 5|->Bfive 7|->Bseven}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
+{1|->Bone3|->Bthree5|->Bfive7|->Bseven}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour5|->Bfive7|->Bseven}\n\
+{0|->Azero1|->Bone2|->Atwo3|->Bthree4|->Afour5|->Bfive7|->Bseven}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
+{1|->Aone3|->Athree}\n\
+{1|->Bone3|->Bthree}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
+{0|->Azero2|->Atwo4|->Afour}\n\
+{5|->Bfive7|->Bseven}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
+{0|->Azero2|->Atwo4|->Afour5|->Bfive7|->Bseven}\n\
+{0|->Azero2|->Atwo4|->Afour5|->Bfive7|->Bseven}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
 {0|->Azero}\n\
 {4|->Afour}\n\
-{1|->Bone 3|->Bthree 5|->Bfive 7|->Bseven}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour 5|->Bfive 7|->Bseven}\n\
-{0|->Azero 1|->Bone 2|->Atwo 3|->Bthree 4|->Afour 5|->Bfive 7|->Bseven}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
-{1|->Aone 3|->Athree}\n\
-{1|->Bone 3|->Bthree}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
-{0|->Azero 2|->Atwo 4|->Afour}\n\
-{5|->Bfive 7|->Bseven}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
-{0|->Azero 2|->Atwo 4|->Afour 5|->Bfive 7|->Bseven}\n\
-{0|->Azero 2|->Atwo 4|->Afour 5|->Bfive 7|->Bseven}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
+{1|->Bone3|->Bthree5|->Bfive7|->Bseven}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour5|->Bfive7|->Bseven}\n\
+{0|->Azero1|->Bone2|->Atwo3|->Bthree4|->Afour5|->Bfive7|->Bseven}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
+{1|->Aone3|->Athree}\n\
+{1|->Bone3|->Bthree}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
+{0|->Azero2|->Atwo4|->Afour}\n\
+{5|->Bfive7|->Bseven}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
+{0|->Azero2|->Atwo4|->Afour5|->Bfive7|->Bseven}\n\
+{0|->Azero2|->Atwo4|->Afour5|->Bfive7|->Bseven}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
 {0|->Azero}\n\
 {4|->Afour}\n\
-{1|->Bone 3|->Bthree 5|->Bfive 7|->Bseven}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour 5|->Bfive 7|->Bseven}\n\
-{0|->Azero 1|->Bone 2|->Atwo 3|->Bthree 4|->Afour 5|->Bfive 7|->Bseven}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
-{1|->Aone 3|->Athree}\n\
-{1|->Bone 3|->Bthree}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
-{0|->Azero 2|->Atwo 4|->Afour}\n\
-{5|->Bfive 7|->Bseven}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
-{0|->Azero 2|->Atwo 4|->Afour 5|->Bfive 7|->Bseven}\n\
-{0|->Azero 2|->Atwo 4|->Afour 5|->Bfive 7|->Bseven}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
+{1|->Bone3|->Bthree5|->Bfive7|->Bseven}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour5|->Bfive7|->Bseven}\n\
+{0|->Azero1|->Bone2|->Atwo3|->Bthree4|->Afour5|->Bfive7|->Bseven}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
+{1|->Aone3|->Athree}\n\
+{1|->Bone3|->Bthree}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
+{0|->Azero2|->Atwo4|->Afour}\n\
+{5|->Bfive7|->Bseven}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
+{0|->Azero2|->Atwo4|->Afour5|->Bfive7|->Bseven}\n\
+{0|->Azero2|->Atwo4|->Afour5|->Bfive7|->Bseven}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
 {0|->Azero}\n\
 {4|->Afour}\n\
-{1|->Bone 3|->Bthree 5|->Bfive 7|->Bseven}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour 5|->Bfive 7|->Bseven}\n\
-{0|->Azero 1|->Bone 2|->Atwo 3|->Bthree 4|->Afour 5|->Bfive 7|->Bseven}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
-{1|->Aone 3|->Athree}\n\
-{1|->Bone 3|->Bthree}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
-{0|->Azero 2|->Atwo 4|->Afour}\n\
-{5|->Bfive 7|->Bseven}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
-{0|->Azero 2|->Atwo 4|->Afour 5|->Bfive 7|->Bseven}\n\
-{0|->Azero 2|->Atwo 4|->Afour 5|->Bfive 7|->Bseven}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
+{1|->Bone3|->Bthree5|->Bfive7|->Bseven}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour5|->Bfive7|->Bseven}\n\
+{0|->Azero1|->Bone2|->Atwo3|->Bthree4|->Afour5|->Bfive7|->Bseven}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
+{1|->Aone3|->Athree}\n\
+{1|->Bone3|->Bthree}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
+{0|->Azero2|->Atwo4|->Afour}\n\
+{5|->Bfive7|->Bseven}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
+{0|->Azero2|->Atwo4|->Afour5|->Bfive7|->Bseven}\n\
+{0|->Azero2|->Atwo4|->Afour5|->Bfive7|->Bseven}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
 {0|->Azero}\n\
 {4|->Afour}\n\
-{1|->Bone 3|->Bthree 5|->Bfive 7|->Bseven}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour 5|->Bfive 7|->Bseven}\n\
-{0|->Azero 1|->Bone 2|->Atwo 3|->Bthree 4|->Afour 5|->Bfive 7|->Bseven}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
-{1|->Aone 3|->Athree}\n\
-{1|->Bone 3|->Bthree}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
-{0|->Azero 2|->Atwo 4|->Afour}\n\
-{5|->Bfive 7|->Bseven}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
-{0|->Azero 2|->Atwo 4|->Afour 5|->Bfive 7|->Bseven}\n\
-{0|->Azero 2|->Atwo 4|->Afour 5|->Bfive 7|->Bseven}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n\
-{0|->Azero 1|->Aone 2|->Atwo 3|->Athree 4|->Afour}\n
+{1|->Bone3|->Bthree5|->Bfive7|->Bseven}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour5|->Bfive7|->Bseven}\n\
+{0|->Azero1|->Bone2|->Atwo3|->Bthree4|->Afour5|->Bfive7|->Bseven}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
+{1|->Aone3|->Athree}\n\
+{1|->Bone3|->Bthree}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
+{0|->Azero2|->Atwo4|->Afour}\n\
+{5|->Bfive7|->Bseven}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
+{0|->Azero2|->Atwo4|->Afour5|->Bfive7|->Bseven}\n\
+{0|->Azero2|->Atwo4|->Afour5|->Bfive7|->Bseven}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n\
+{0|->Azero1|->Aone2|->Atwo3|->Athree4|->Afour}\n

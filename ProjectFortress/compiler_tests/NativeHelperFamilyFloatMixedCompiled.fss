@@ -1,6 +1,12 @@
-(* On the compiled path, the nativeHelpers for a float's mixed powers, its brackets, random, and FlatString's = and flatConcat at a Char compile and run when bound at the Java types the compile reads, a string as a JavaString and a Char in a ZZ32 code point. *)
+(* On the compiled path, the nativeHelpers for a float's mixed powers, its brackets, random, and FlatString's = and flatConcat at a Char compile and run when bound at the Java types the compile reads, a string as a FlatString and a Char in a ZZ32 code point. *)
 component NativeHelperFamilyFloatMixedCompiled
+import FlatString.FlatString
 export Executable
+
+flat(s: String): FlatString = typecase s.asFlatString of
+    f: FlatString => f
+    f: String => fail("no flat string")
+  end
 
 dPowFloat(a:RR64, b:RR32):RR64 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleDoubleArith.doublePowFloat")
 dPowInt(a:RR64, b:ZZ32):RR64 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleDoubleArith.doublePowInt")
@@ -8,13 +14,13 @@ dIFloor(a:RR64):ZZ64 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleDo
 dICeiling(a:RR64):ZZ64 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleDoubleArith.doubleICeiling")
 dDiv(a:RR64, b:RR64):RR64 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleDoubleArith.doubleDiv")
 dNeg(a:RR64):RR64 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleDoubleArith.doubleNeg")
-dToString(a:RR64):JavaString = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleDoubleArith.doubleToString")
+dToString(a:RR64):String = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleDoubleArith.doubleToString")
 fPowDouble(a:RR32, b:RR64):RR64 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleFloatArith.floatPowDouble")
 rScaled(a:RR64):RR64 = builtinPrimitive("com.sun.fortress.nativeHelpers.LocalRandom.scaledRandomDouble")
-sEquals(a:JavaString, b:JavaString):Boolean = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.stringEquals")
-sConcatChar(s:JavaString, c:ZZ32):JavaString = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleConcatenate.nativeConcatenateChar")
-sConcat(a:JavaString, b:JavaString):JavaString = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleConcatenate.nativeConcatenate")
-cToString(x:ZZ32):JavaString = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleChar.charToString")
+sEquals(a:FlatString, b:FlatString):Boolean = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.stringEquals")
+sConcatChar(s:FlatString, c:ZZ32):String = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleConcatenate.nativeConcatenateChar")
+sConcat(a:FlatString, b:FlatString):String = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleConcatenate.nativeConcatenate")
+cToString(x:ZZ32):String = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleChar.charToString")
 
 run():() = do
   two: RR64 = 2.0
@@ -60,20 +66,20 @@ run():() = do
   r1 = rScaled(dNeg(one))
   assert(dNeg(one) < r1 AND r1 <= z, "scaledRandomDouble at -1.0 is in (-1, 0]")
 
-  abc = "abc".asJavaString
-  assert(sEquals(abc, sConcat("ab".asJavaString, "c".asJavaString)), "stringEquals")
-  assert(NOT sEquals(abc, "abd".asJavaString), "stringEquals unequal")
-  assert(sEquals("".asJavaString, "".asJavaString), "stringEquals of the empty string")
+  abc = flat("abc")
+  assert(sEquals(abc, flat(sConcat(flat("ab"), flat("c")))), "stringEquals")
+  assert(NOT sEquals(abc, flat("abd")), "stringEquals unequal")
+  assert(sEquals(flat(""), flat("")), "stringEquals of the empty string")
 
   c: ZZ32 = 99
   sigma: ZZ32 = 931
   longI: ZZ32 = 66560
   low: ZZ32 = 1024
-  assert(sConcatChar("ab".asJavaString, c) = "abc", "nativeConcatenateChar")
-  assert(sConcatChar("".asJavaString, sigma) = "Σ", "nativeConcatenateChar past U+00FF")
-  assert(NOT sEquals(sConcatChar("a".asJavaString, longI), sConcatChar("a".asJavaString, low)),
+  assert(sConcatChar(flat("ab"), c) = "abc", "nativeConcatenateChar")
+  assert(sConcatChar(flat(""), sigma) = "Σ", "nativeConcatenateChar past U+00FF")
+  assert(NOT sEquals(flat(sConcatChar(flat("a"), longI)), flat(sConcatChar(flat("a"), low))),
          "nativeConcatenateChar past U+FFFF appends the whole character, not its low 16 bits")
-  assert(sEquals(sConcatChar("a".asJavaString, longI), sConcat("a".asJavaString, cToString(longI))),
+  assert(sEquals(flat(sConcatChar(flat("a"), longI)), flat(sConcat(flat("a"), flat(cToString(longI))))),
          "nativeConcatenateChar past U+FFFF appends what charToString gives")
   println("PASS")
 end
