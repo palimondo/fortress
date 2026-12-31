@@ -77,3 +77,6 @@
 {"id": "85293f7f-5bec", "file": "explorations/coordinator/process-engineering/workbench/accounts/write.md", "version": "a7763ca02ad3", "how": "searched", "part": "13-13", "words": "field of its own"}
 {"id": "85293f7f-5bec", "file": "explorations/coordinator/process-engineering/workbench/accounts/episode.py", "version": "fd3bbbeeca0a", "how": "searched", "part": "1-2 7-7 85-85", "words": "--list"}
 {"id": "85293f7f-5bec", "file": "explorations/coordinator/process-engineering/workbench/accounts/episode.py", "version": "fd3bbbeeca0a", "how": "searched", "part": "1-2 7-7 85-85", "words": "required\\|FIELDS\\|fields"}
+{"id": "489e2b65-115f", "file": "explorations/coordinator/process-engineering/workbench/accounts/check.md", "version": "e1c7cd155f5f", "how": "read"}
+{"id": "489e2b65-115f", "file": "explorations/coordinator/process-engineering/workbench/accounts/episodes/09-19-boot-size.yaml", "version": "b7f9cf2be545", "how": "read", "part": "part"}
+{"id": "489e2b65-115f", "file": "explorations/coordinator/process-engineering/workbench/accounts/episodes/09-19-boot-size.yaml", "version": "b7f9cf2be545", "how": "searched", "part": "56-60 75-77 79-82 84-85 88-90 92-96", "words": "The same day"}
