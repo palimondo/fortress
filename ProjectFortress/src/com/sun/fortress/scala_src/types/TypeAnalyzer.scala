@@ -566,7 +566,7 @@ class TypeAnalyzer(val traits: TraitTable, scope: KindEnv) extends BoundedLattic
       else {
         val nHistory = history + hEntry
         val sParam = staticParam(id)
-        val supers = pNorm(makeIntersectionType(toListFromImmutable(sParam.getExtendsClause)))
+        val supers = pNorm(makeIntersectionType(toListFromImmutable(sParam.getExtendsClause)))(nHistory)
         if (negate) pFalse()(!negate) else pExc(supers, t)(negate, nHistory)
       }
     case (s, t:VarType) => exc(t, s)
