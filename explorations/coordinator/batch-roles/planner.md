@@ -14,7 +14,7 @@ Read this before you plan anything. It costs about 200K tokens. A search cannot 
 
 ## What you do with it
 
-**The gaps.** Take into the batch those that fit its target, and those of the files that its rungs edit, and give each rung its rows. The batch record gives each gap that no plan names a rung, a place on PLAN's list, or the reason why it waits. Gaps go together if they come from the same place in the code, and such a group is one rung (P-213). Split a row that holds several defects before you give it out, since each rung has to know which gap it closes, and no rung edits the ledger. `fortress-repo`'s `records.md`, "Writing to the record", has the command.
+**The gaps.** Take into the batch those that fit its target, and those of the files that its rungs edit, and give each rung its rows. For each gap that no plan names, the batch record has a rung, a place on PLAN's list, or the reason why it waits. Gaps go together if they come from the same place in the code, and such a group is one rung (P-213). Split a row that holds several defects before you give it out, since each rung has to know which gap it closes, and no rung edits the ledger. `fortress-repo`'s `records.md`, "Writing to the record", has the steps.
 
 **The whole.** What makes a good batch and a good rung stands in `.claude/skills/coordinator/references/batch.md`, "Planning it". With the record read, you also see where a decision has settled a question already, and where a rung goes against something established.
 

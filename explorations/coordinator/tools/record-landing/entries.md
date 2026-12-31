@@ -8,7 +8,7 @@ The curator is the person in charge of the project. An entry is one line of `exp
 
 ## The problem
 
-A batch has landed. Its rungs handed their facts over as drafts. By the worker skill, somebody else judges whether the record needs them, and words the entries. The landing also made some sentences of the record false. No stage of the batch rewrites these. A sorter has listed what the record owes, one change per line, in `owed.md` in the run's folder. Each change has a number (C1, C2 ...), a home, a kind, a weight and its ground. Your homes are four: a FACTS entry, a POSITIONS entry, an entry's history alone, and a gap-ledger row. The routing writer takes the other homes at the same time, in the same worktree.
+A batch has landed. Its rungs handed their facts over as drafts. By the `fortress-repo` skill, somebody else judges whether the record needs them, and words the entries. The landing also made some sentences of the record false. No stage of the batch rewrites these. A sorter has listed what the record owes, one change per line, in `owed.md` in the run's folder. Each change has a number (C1, C2 ...), a home, a kind, a weight and its ground. Your homes are four: a FACTS entry, a POSITIONS entry, an entry's history alone, and a gap-ledger row. The routing writer takes the other homes at the same time, in the same worktree.
 
 ## The question
 
