@@ -1,4 +1,4 @@
-(* A generic call over mixed widths or numerals through a varargs parameter T..., a list display among them, instantiates T at the narrowest type that holds every argument (inference.tex, section "The Static Arguments of a Call"). *)
+(* A generic call over mixed widths or numerals through a varargs parameter T..., a list display among them, instantiates T at the narrowest type that holds every argument (inference.tex, section "The Static Arguments of a Call"); one argument of a type parameter's type is one value of it (basic/expressions/aggregate.tex, section "List Expressions"; basic/overloading.tex, section "Applicability for Functionals with Varargs and Keyword Parameters"). *)
 component InferVarargs
 export Executable
 import List.{...}
@@ -13,6 +13,21 @@ shownK(v: Any): String =
 
 varK[\T\](xs: T...): String = "[" shownK(xs[0]) ", " shownK(xs[1]) "]"
 vg[\T\](c: String, xs: T...): String = c || "[" shownK(xs[0]) ", " shownK(xs[1]) "]"
+
+count[\T\](xs: T...): ZZ32 = |xs|
+after[\T\](c: String, xs: T...): String = c || |xs|
+
+listed[\S\](x: S): List[\S\] = <|x|>
+countIn[\S\](x: S): ZZ32 = count(x)
+afterIn[\S\](x: S): String = after("c", x)
+trait Counts[\E\]
+  counted(xs: E...): ZZ32 = |xs|
+  countedAny[\T\](xs: T...): ZZ32 = |xs|
+  own(x: E): ZZ32 = self.counted(x)
+  listedOwn(x: E): List[\E\] = <|x|>
+end
+object Counter[\E\]() extends Counts[\E\] end
+countAt[\S\](c: Counter[\S\], x: S): String = c.counted(x) " " c.countedAny(x)
 
 run() = do
     println("REACHED")
@@ -33,6 +48,14 @@ run() = do
     assert(shownK(l10[1]), "1 : ZZ64", "a list display of a ZZ64 value and a numeral")
     s = SUM <|1, 2.5|>
     assert(shownK(s), "3.5 : RR64", "a reduction over a list display of mixed numerals")
+    lw = listed(w)
+    assert(shownK(lw[0]), "4 : ZZ64", "a list display of one value of a type parameter")
+    assert(countIn("s"), 1, "one value of a type parameter at a varargs parameter")
+    assert(afterIn("s"), "c1", "one value of a type parameter at a varargs parameter behind another")
+    assert(countAt(Counter[\String\](), "s"), "1 1", "one value of a type parameter at two varargs methods")
+    assert(Counter[\String\]().own("s"), 1, "one value of a trait's type parameter in the trait")
+    lo = Counter[\ZZ64\]().listedOwn(w)
+    assert(shownK(lo[0]), "4 : ZZ64", "a list display of it")
     println("PASS")
   end
 

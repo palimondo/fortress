@@ -1122,22 +1122,14 @@ object STypesUtil {
   }
 
   /**
-   * Zip the given iterator of elements with the type iterator for the given
-   * domain type.
+   * Each of the elements with the type that a declaration of that domain asks of it
+   * (Signature.readings): one element with the whole domain, and none where the declaration
+   * does not take so many. Where its one parameter takes them all as one tuple, that is the
+   * first element with the parameter's type.
    */
-  def zipWithDomain[T](elts: Iterator[T], dom: Type): Iterator[(T, Type)] = {
-    val first = elts.next
-    if (!elts.hasNext)
-      Iterator.single((first, dom))
-    else
-      (Iterator.single(first) ++ elts) zip typeIterator(dom)
-  }
-
-  /** Same as the other zipWithDomain but uses lists. */
-  def zipWithDomain[T](elts: List[T], dom: Type): List[(T, Type)] = elts match {
-    case List(elt) => List((elt, dom))
-    case _ => (elts.iterator zip typeIterator(dom)).toList
-  }
+  def zipWithDomain[T](elts: List[T], dom: Type): List[(T, Type)] =
+    if (elts.size == 1) List((elts.head, dom))
+    else Signature.readings(dom, elts.size).headOption.toList.flatMap(r => elts.zip(r.types))
 
   /**
    * Zip the given iterator of elements with the type iterator for the given

@@ -185,8 +185,8 @@ class AbstractMethodChecker(component: ComponentIndex,
     all(0, Nil)
   }
 
-  /* The domain of an inherited method, without self, as a type schema over the method's
-   * own static parameters, each whose name is a static parameter of the object being
+  /* The domain of an inherited method, a functional one's self in its place at one type for all
+   * (Signature.domainAtAnySelf), as a type schema over the method's own static parameters, each whose name is a static parameter of the object being
    * checked renamed apart, so that the arguments the replacer puts in place of the
    * declaring trait's parameters are not captured, as the overloading checker's
    * ownStaticParamsApart does; the declaring trait's parameters are left to the replacer.
@@ -194,7 +194,7 @@ class AbstractMethodChecker(component: ComponentIndex,
    * bound in its header does (P-151), as the overloading checker reads it. */
   private def domainApart(f: JavaFunctional): Type = {
     val s = Signature.of(f, whereClauseRead(f)).get.apart(typeAnalyzer.env.contains(_))
-    insertStaticParams(s.domainWithoutSelf, s.own)
+    insertStaticParams(s.domainAtAnySelf, s.own)
   }
 
   private def traceObjectExprMethods(o: ObjectExpr, ms: Relation[IdOrOpOrAnonymousName, (JavaFunctional, StaticTypeReplacer, TraitType)]) = {

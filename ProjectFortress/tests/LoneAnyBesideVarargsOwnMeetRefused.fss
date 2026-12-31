@@ -1,0 +1,19 @@
+component LoneAnyBesideVarargsOwnMeetRefused
+export Executable
+
+(* Object O inherits m(x: Any) and m(xs: ZZ32...) from two traits, and its own m(x: ZZ32) is no declaration of the varargs one's parameter types, so O provides all of them. Its own m() and m(x: ZZ32) lie below both at no argument and at one alone: the Meet Rule refuses the two at O.m(n, n) (basic/traits.tex, section "Method Declarations"; basic/overloading.tex, section "Applicability for Functionals with Varargs and Keyword Parameters"; advanced/overloading.tex, section "Meet Rule"). *)
+
+trait AtAny
+  m(x: Any): String = "AtAny"
+end
+trait AtEachCount[\E\]
+  m(xs: E...): String = "AtEachCount"
+end
+object O extends { AtAny, AtEachCount[\ZZ32\] }
+  m(): String = "O.m()"
+  m(x: ZZ32): String = "O.m(x)"
+end
+
+run(): () = println("refused at load")
+
+end

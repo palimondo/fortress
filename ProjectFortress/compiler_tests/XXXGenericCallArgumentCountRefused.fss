@@ -1,0 +1,25 @@
+(* A declaration with static parameters takes as many values as it has parameters, and one with a varargs parameter at least as many as its other parameters: each call here hands over too many or too few, half of them in a generic declaration at its own type parameter (basic/overloading.tex, sections "Applicability to Named Functional Calls", "Applicability to Dotted Method Calls" and "Applicability for Functionals with Varargs and Keyword Parameters"). *)
+component XXXGenericCallArgumentCountRefused
+export Executable
+
+trait Keeps[\T\]
+  first[\U\](x: T, y: U): T = x
+  second[\U\](self, x: T, y: U): U = y
+end
+object Keeper[\T\]() extends Keeps[\T\] end
+
+three[\T\](a: T, b: T, c: T): String = "three"
+fromTwo[\T\](a: T, b: T, cs: T...): String = "from two"
+
+fourAtThree(n: ZZ32): String = three(n, n, n, n)
+fourAtThreeInGeneric[\S\](s: S): String = three(s, s, s, s)
+threeAtFirst(k: Keeper[\ZZ32\], n: ZZ32): ZZ32 = k.first(n, n, n)
+threeAtFirstInGeneric[\S\](k: Keeper[\S\], s: S): S = k.first(s, s, s)
+threeAtSecond(k: Keeper[\ZZ32\], n: ZZ32): ZZ32 = second(k, n, n, n)
+threeAtSecondInGeneric[\S\](k: Keeper[\S\], s: S): S = second(k, s, s, s)
+oneAtFromTwo(n: ZZ32): String = fromTwo(n)
+oneAtFromTwoInGeneric[\S\](s: S): String = fromTwo(s)
+
+run(): () = println(fourAtThree(3))
+
+end

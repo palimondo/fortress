@@ -1,0 +1,59 @@
+(* A generic declaration that returns its type parameter beside a declaration on a tuple of object types, or on two parameters of them, that returns the tuple type, or on none, that returns (): the pair is valid, among functions and among the functional methods of a generic trait, and each call runs the most specific declaration that takes its argument, also in a generic function (overloading.tex, section "Declarations with Static Parameters"; types-vals-vars.tex, section "Tuple Types"). *)
+component OverloadReturnTupleDomain
+export Executable
+
+object Circle end
+
+object Runs
+  var last: String = ""
+end
+
+ident[\T\](x: T): T = do Runs.last := "generic"; x end
+ident(x: (Circle, Circle)): (Circle, Circle) = do Runs.last := "pair"; x end
+
+twice[\T\](x: T): T = do Runs.last := "generic"; x end
+twice(x: Circle, y: Circle): (Circle, Circle) = do Runs.last := "two"; (x, y) end
+
+none[\T\](x: T): T = do Runs.last := "generic"; x end
+none(): () = Runs.last := "none"
+
+trait Shapes[\S\]
+  same[\T\](self, x: T): T = do Runs.last := "generic"; x end
+  same(self, x: (Circle, Circle)): (Circle, Circle) = do Runs.last := "pair"; x end
+end
+object Drawn[\S\]() extends Shapes[\S\] end
+
+inGeneric[\S\](d: Drawn[\S\], s: S): String = do
+    a = ident(s)
+    first = Runs.last
+    b = same(d, s)
+    second = Runs.last
+    c = ident((s, s))
+    third = Runs.last
+    first || " " || second || " " || third
+  end
+
+run(): () = do
+  (a, b) = ident((Circle, Circle))
+  assert(Runs.last, "pair", "a pair at ident")
+  c: Circle = ident(Circle)
+  assert(Runs.last, "generic", "one object at ident")
+  (d, e) = twice(Circle, Circle)
+  assert(Runs.last, "two", "two arguments at twice")
+  f: Circle = twice(Circle)
+  assert(Runs.last, "generic", "one object at twice")
+  none()
+  assert(Runs.last, "none", "no argument at none")
+  k: Circle = none(Circle)
+  assert(Runs.last, "generic", "one object at none")
+  g = Drawn[\ZZ32\]()
+  (h, i) = same(g, (Circle, Circle))
+  assert(Runs.last, "pair", "a pair at same")
+  j: Circle = same(g, Circle)
+  assert(Runs.last, "generic", "one object at same")
+  assert(inGeneric(Drawn[\Circle\](), Circle), "generic generic pair", "in a generic function, at Circle")
+  assert(inGeneric(Drawn[\String\](), "s"), "generic generic generic", "in a generic function, at String")
+  println("PASS")
+end
+
+end

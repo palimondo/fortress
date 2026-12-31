@@ -125,7 +125,7 @@ class OverloadingOracle(implicit ta: TypeAnalyzer) extends PartialOrdering[Funct
 	    // type there is an object type, the two meet only at the instances where
 	    // the parameter holds the object: there the parameter is read as its union
 	    // with the object type, which ranges over just those instances.
-	    val meeting = meetingInstances(d1, d2, kept)
+	    val meeting = meetingInstances(d1, d2, kept, m1.isSome && m1.unwrap.getSelfPosition == -1)
 	    val newr2 = meeting(bindEscaped(str.replaceIn(r2)))
 	    val ra = ntsa.normalizeUA(SArrowType(STypeInfo(s1, p1, nsp1, None), nta.meet(d1,meeting(bindEscaped(str.replaceIn(d2)))), newr2, nta.mergeEffect(e1,e2), i1 && i2, None))
 	    // Now test against that special arrow
@@ -144,8 +144,11 @@ class OverloadingOracle(implicit ta: TypeAnalyzer) extends PartialOrdering[Funct
   // For the Return Type Rule: the reading of g's kept type parameters at the instances
   // whose domain can meet f's domain d1.  A kept type parameter that is a whole parameter
   // type of g's domain d2, where d1 has an object type at that position, is replaced by
-  // its union with that object type; every other type is left as it is.
-  private def meetingInstances(d1: Type, d2: Type, kept: List[StaticParam]): Type => Type = {
+  // its union with that object type; every other type is left as it is.  A tuple type of
+  // object types has one value too, and the one parameter of g takes all of f's as one tuple.
+  // Not so for dotted methods where f's domain has several types: the compiled dispatch of
+  // the two does not run yet, so the pair stays refused.
+  private def meetingInstances(d1: Type, d2: Type, kept: List[StaticParam], dotted: Boolean): Type => Type = {
     def positions(d: Type): Option[List[Type]] = d match {
       case STupleType(_, es, None, Nil) => Some(es)
       case _: TupleType => None
@@ -154,6 +157,7 @@ class OverloadingOracle(implicit ta: TypeAnalyzer) extends PartialOrdering[Funct
     def isObject(t: Type): Boolean = t match {
       case tt: TraitType => toOption(ta.traits.typeCons(tt.getName)).exists(_.isInstanceOf[ObjectTraitIndex])
       case STraitSelfType(_, named, _) => isObject(named)
+      case STupleType(_, es, None, Nil) => es.forall(isObject)
       case _ => false
     }
     val typeParams = kept.filter(_.getKind.isInstanceOf[KindType])
@@ -164,6 +168,8 @@ class OverloadingOracle(implicit ta: TypeAnalyzer) extends PartialOrdering[Funct
           val os = fs.zip(gs).collect { case (o, SVarType(_, id, _)) if id.getText == p.getName.asInstanceOf[Id].getText && isObject(o) => o }.distinct
           if (os.isEmpty) None else Some((p, os))
         }
+      case (Some(fs), Some(List(SVarType(_, id, _)))) if isObject(d1) && (fs.isEmpty || !dotted) =>
+        typeParams.filter(_.getName.asInstanceOf[Id].getText == id.getText).map((_, List(d1)))
       case _ => Nil
     }
     if (held.isEmpty) return (t: Type) => t

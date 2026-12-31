@@ -184,13 +184,14 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
       arrows.filter(p => !implemented(p._1, p._2)).map(_._1)
     }
 
-    /* A declaration's parameter types without self, as the trait or object being checked
-     * has them, over the method's own static parameters renamed apart (ownStaticParamsApart):
-     * what STypesUtil.providedMethods compares. */
+    /* A declaration's parameter types apart from self's, a functional method's self in its place
+     * at one type for all (Signature.domainAtAnySelf), as the trait or object being checked has
+     * them, over the method's own static parameters renamed apart (ownStaticParamsApart): what
+     * STypesUtil.providedMethods compares. */
     private def paramsWithoutSelf(d: (JavaFunctional, StaticTypeReplacer, TraitType)): Option[Type] = d match {
       case (f, replacer, _) =>
         Signature.of(f, STypesUtil.whereClauseRead(f)).map(_.apart(typeAnalyzer.env.contains(_))).map(s =>
-          replacer.replaceIn(insertStaticParams(s.atOneVararg, s.own)))
+          replacer.replaceIn(insertStaticParams(s.domainAtAnySelf, s.own)))
     }
 
     // for dotted methods
