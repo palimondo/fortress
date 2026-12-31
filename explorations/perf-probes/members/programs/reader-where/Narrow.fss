@@ -1,0 +1,39 @@
+(* Overriding an inherited member with a clause: under the same, a wider and a narrower one, and without. *)
+component Narrow
+export Executable
+trait A end
+trait Nearer extends A end
+object Aa extends A end
+object Cc extends Nearer end
+object No end
+trait Base[\T\]
+  same(): String where { T extends A } = "base"
+  wide(): String where { T extends Nearer } = "base"
+  narrow(): String where { T extends A } = "base"
+  free(): String where { T extends A } = "base"
+  back(): String = "base"
+end
+trait Mid[\U\] extends Base[\U\] end
+object Bag[\V\](v: V) extends Mid[\V\]
+  same(): String where { V extends A } = "bag"
+  wide(): String where { V extends A } = "bag"
+  narrow(): String where { V extends Nearer } = "bag"
+  free(): String = "bag"
+  back(): String where { V extends Nearer } = "bag"
+end
+inA[\W extends A\](b: Base[\W\]): String = b.same() || " " || b.narrow() || " " || b.free() || " " || b.back()
+inBagA[\W extends A\](b: Bag[\W\]): String = b.same() || " " || b.wide() || " " || b.narrow() || " " || b.free() || " " || b.back()
+inN[\W extends Nearer\](b: Base[\W\]): String = b.same() || " " || b.wide() || " " || b.narrow() || " " || b.free() || " " || b.back()
+run(): () = do
+  a = Bag[\Aa\](Aa)
+  c = Bag[\Cc\](Cc)
+  n = Bag[\No\](No)
+  println("c " || c.same() || " " || c.wide() || " " || c.narrow() || " " || c.free() || " " || c.back())
+  println("c inN " || inN(c))
+  println("c inA " || inA(c))
+  println("a " || a.same() || " " || a.wide() || " " || a.narrow() || " " || a.free() || " " || a.back())
+  println("a inA " || inA(a))
+  println("a inBagA " || inBagA(a))
+  println("n " || n.free() || " " || n.back())
+end
+end

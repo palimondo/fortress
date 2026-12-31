@@ -1,0 +1,17 @@
+(* The same where they are false. *)
+component BoolsR
+export Executable
+object O[\bool b, bool c\]()
+  no(): String where { NOT b } = "no"
+  both(): String where { b AND c } = "both"
+end
+trait Neg[\bool n\]
+  root(): String where { NOT n } = "root"
+end
+object Pos extends Neg[\true\] end
+run(): () = do
+  println(O[\true, true\]().no())
+  println(O[\true, false\]().both())
+  println(Pos.root())
+end
+end

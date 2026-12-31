@@ -1,0 +1,17 @@
+(* Members with clauses through an api. *)
+component UseBag
+import BagApi.{...}
+export Executable
+object Mine[\U\](u: U) extends Sized[\U\]
+  size(): String where { U extends Shows } = "mine " || told(u)
+end
+gen[\W extends Shows\](b: Bag[\W\], w: W): String = b.size() || " " || b.told(w) || " " || b.mark || " " || fun(b, w)
+run(): () = do
+  println(gen(mk(Word), Word))
+  println(Mine[\Word\](Word).size())
+  println(Bits[\3\]().low().width())
+  println("fails:")
+  println(mk(Plain).size() || " " || mk(Plain).low())
+  println(Mine[\Plain\](Plain).size())
+end
+end

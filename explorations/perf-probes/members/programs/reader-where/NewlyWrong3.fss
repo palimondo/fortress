@@ -1,0 +1,18 @@
+(* An override whose parameter type is the inherited one's, or wider, only under its clause. At Any the clause fails and the inherited method is the only one. *)
+component NewlyWrong3
+export Executable
+trait Shape end
+object Sq extends Shape end
+trait Sized[\T\]
+  kind(a: Shape): String = "sized"
+  fits(a: T): Shape where { T extends Shape } = Sq
+end
+object Bag[\V\](x: V) extends Sized[\V\]
+  kind(a: V): String where { V extends Shape } = "bag"
+end
+run(): () = do
+  println(Bag[\Sq\](Sq).kind(Sq))
+  println("fails:")
+  println(Bag[\Any\](1).kind(Sq))
+end
+end

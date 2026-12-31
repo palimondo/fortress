@@ -1,0 +1,24 @@
+(* A functional method with a clause, passed as a value. *)
+component Values
+export Executable
+trait Shows
+  show(): String
+end
+object Word extends Shows
+  show(): String = "word"
+end
+object Holder[\T\](x: T)
+  told(self): String where { T extends Shows } = self.x.show()
+end
+app[\U\](f: Holder[\U\] -> String, h: Holder[\U\]): String = f(h)
+inGen[\U extends Shows\](h: Holder[\U\]): String = app(told, h)
+run(): () = do
+  h = Holder[\Word\](Word)
+  f: Holder[\Word\] -> String = told
+  println(f(h))
+  println(app(told, h))
+  println(inGen(h))
+  g = fn (k: Holder[\Word\]): String => told(k)
+  println(g(h))
+end
+end

@@ -1,0 +1,19 @@
+(* DirectOvr's calls on a type condition alone. *)
+component DirectType
+export Executable
+trait Shows end
+object Word extends Shows end
+object Plain end
+trait Base
+  getter mark(): String = "base"
+  size(): String = "base"
+end
+object Bag[\T\](t: T) extends Base
+  getter mark(): String where { T extends Shows } = "own"
+  size(): String where { T extends Shows } = "own"
+end
+run(): () = do
+  p = Bag[\Plain\](Plain)
+  println(p.size() || " " || p.mark)
+end
+end

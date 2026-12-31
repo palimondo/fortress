@@ -1,0 +1,11 @@
+(* And refused through it. *)
+component UseBagR
+import BagApi.{...}
+export Executable
+run(): () = do
+  println(mk(Plain).told(Plain))
+  println(mk(Plain).mark)
+  println(fun(mk(Plain), Plain))
+  println(Bits[\0\]().low().width())
+end
+end

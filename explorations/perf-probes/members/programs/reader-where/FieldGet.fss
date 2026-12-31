@@ -1,0 +1,32 @@
+(* A field and an explicit getter or setter of its name with a clause: what a use of the name reads where the clause fails. *)
+component FieldGet
+export Executable
+trait Marked
+  name(): String
+end
+object Mm extends Marked
+  name(): String = "mm"
+end
+object Plain end
+object O[\T\](x: T, var s: String)
+  getter x(): T where { T extends Marked } = do println("(getter)"); x end
+  getter s(): String where { T extends Marked } = "got " || s
+  setter s(v: String): () where { T extends Marked } = s := "set " || v
+  inside(): String = s
+end
+gen[\U\](o: O[\U\]): String = o.s
+run(): () = do
+  o = O[\Mm\](Mm, "m")
+  println(o.s)
+  o.s := "n"
+  println(o.s || " " || o.inside() || " " || gen(o))
+  println(o.x.name())
+  println("fails:")
+  p = O[\Plain\](Plain, "p")
+  println(p.s)
+  p.s := "q"
+  println(p.s || " " || p.inside() || " " || gen(p))
+  y = p.x
+  println("PASS")
+end
+end

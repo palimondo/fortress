@@ -1,0 +1,15 @@
+(* Each such type needs the clause: a parameter's, a result's, a local's, and the clause of another member does not help. *)
+component FormedR
+export Executable
+trait Shows end
+object Box[\T extends Shows\](t: T) end
+object Bits[\nat b\]() where { b > 0 } end
+trait Tr[\T, nat n\]
+  mk(t: T): Box[\T\] = Box[\T\](t)
+  take(b: Box[\T\]): () = ()
+  mk2(t: T): Box[\T\] where { n > 0 } = Box[\T\](t)
+  bits(): () where { T extends Shows } = do Bits[\n\](); () end
+  ok(t: T): Box[\T\] where { T extends Shows } = Box[\T\](t)
+end
+run(): () = ()
+end

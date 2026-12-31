@@ -1,0 +1,16 @@
+(* An abstract member with a clause and no body where the clause holds. *)
+component AbstractHole
+export Executable
+trait Shows end
+object Word extends Shows end
+object Plain end
+trait Tr[\T\]
+  need(): String where { T extends Shows }
+end
+object Ob[\U\]() extends Tr[\U\] end
+object Fx extends Tr[\Word\] end
+run(): () = do
+  println("made")
+  println(Ob[\Word\]().need())
+end
+end

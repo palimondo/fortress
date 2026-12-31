@@ -1,0 +1,19 @@
+(* Two overloads that no rule orders but for the clause of one: valid only since the clause is read. At Sub the clause fails, and pick(a: Str) is the only one. *)
+component NewlyWrong
+export Executable
+trait Str end
+object Sub extends Str end
+trait Shows excludes { Str } end
+object Word extends Shows end
+object Holder[\T\](x: T)
+  pick(a: Str): String = "Str"
+  pick(a: T): String where { T extends Shows } = "its own"
+  how(self, a: Str): String = "Str"
+  how(self, a: T): String where { T extends Shows } = "its own"
+end
+run(): () = do
+  println(Holder[\Word\](Word).pick(Word) || ", " || how(Holder[\Word\](Word), Word))
+  println("fails:")
+  println(Holder[\Sub\](Sub).pick(Sub) || ", " || how(Holder[\Sub\](Sub), Sub))
+end
+end

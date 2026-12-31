@@ -1,0 +1,23 @@
+(* The same with a size condition: two parameter types that are ordered at each size where the clause holds. *)
+component NewlyWrong5
+export Executable
+trait Wide end
+trait Vec[\nat n\] extends Wide end
+object V0 extends Vec[\0\] end
+object V3 extends Vec[\3\] end
+trait Base
+  how(self, a: Wide): String = "base"
+  pick(a: Wide): String = "base"
+end
+object Hold[\nat n\]() extends Base
+  how(self, a: Vec[\n\]): String where { n > 0 } = "own"
+  pick(a: Vec[\n\]): String where { n > 0 } = "own"
+end
+gen[\nat k\](h: Hold[\k\], a: Wide): String = h.pick(a) || " " || how(h, a)
+run(): () = do
+  println(Hold[\3\]().pick(V3) || " " || how(Hold[\3\](), V3))
+  println(Hold[\0\]().pick(V0) || " " || how(Hold[\0\](), V0))
+  println(gen(Hold[\3\](), V3) || " " || gen(Hold[\3\](), V0))
+  println(gen(Hold[\0\](), V0) || " " || gen(Hold[\0\](), V3))
+end
+end

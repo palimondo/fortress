@@ -1,0 +1,42 @@
+(* The condition of an inherited member at a type built from the static parameter, over two steps and with other names. *)
+component Through
+export Executable
+trait Shown
+  show(): String
+end
+object Word extends Shown
+  show(): String = "word"
+end
+object Plain end
+object Box[\E\](e: E) extends { Shown where { E extends Shown } }
+  show(): String where { E extends Shown } = "[" || e.show() || "]"
+  peek(): String = "box"
+end
+trait Teller[\T\]
+  item(): T
+  told(): String where { T extends Shown } = item().show()
+  name(): String = "teller"
+end
+trait Boxes[\U\] extends Teller[\Box[\U\]\]
+  twice(): String where { U extends Shown } = told() || self.told()
+end
+object Ob[\V\](v: V) extends Boxes[\V\]
+  item(): Box[\V\] = Box[\V\](v)
+  name(): String where { V extends Shown } = "ob " || told()
+end
+object Fixed extends Boxes[\Word\]
+  item(): Box[\Word\] = Box[\Word\](Word)
+  own(): String = told() || twice()
+end
+gen[\W extends Shown\](o: Boxes[\W\]): String = o.told() || " " || o.twice()
+gen2[\W extends Shown\](o: Teller[\Box[\W\]\]): String = o.told()
+run(): () = do
+  o = Ob[\Word\](Word)
+  println(o.told() || " " || o.twice() || " " || o.name())
+  println(gen(o) || " " || gen2(o))
+  println(Fixed.own() || " " || gen(Fixed))
+  println(Ob[\Box[\Word\]\](Box[\Word\](Word)).told())
+  println("fails:")
+  println(Ob[\Plain\](Plain).name())
+end
+end

@@ -1,0 +1,35 @@
+(* A function inside a member with a clause, a closure, and a type case. *)
+component LocalFn
+export Executable
+trait Shows
+  show(): String
+end
+object Word extends Shows
+  show(): String = "word"
+end
+trait Tr[\T\]
+  tell(t: T): String where { T extends Shows } = t.show()
+end
+object O[\T\](x: T) extends Tr[\T\]
+  getter got(): String where { T extends Shows } = tell(x)
+  local(): String where { T extends Shows } = do
+      g(): String = tell(x)
+      h = fn (n: ZZ32): String => tell(x)
+      g() || h(1)
+    end
+  cased(a: Any): String where { T extends Shows } = typecase a of
+      b: O[\T\] => b.tell(x) || tell(x)
+      else => "else"
+    end
+  viaGot(): String where { T extends Shows } = self.got || self.tell(x)
+  fm(self, y: T): String where { T extends Shows } = tell(y)
+  opr PLUSUP(self, y: T): String where { T extends Shows } = tell(y) || fm(self, y)
+end
+run(): () = do
+  o = O[\Word\](Word)
+  println(o.local())
+  println(o.cased(o) || o.cased(1))
+  println(o.got || o.viaGot())
+  println(fm(o, Word) || (o PLUSUP Word))
+end
+end

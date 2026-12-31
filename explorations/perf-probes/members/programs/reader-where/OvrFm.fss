@@ -1,0 +1,14 @@
+(* The known one, by a functional method. *)
+component OvrFm
+export Executable
+trait Shows end
+object Word extends Shows end
+object Plain end
+trait Sized[\T\]
+  shown(self): String = "sized"
+end
+object Bag[\T\](x: T) extends Sized[\T\]
+  shown(self): String where { T extends Shows } = "bag"
+end
+run(): () = println(shown(Bag[\Plain\](Plain)))
+end

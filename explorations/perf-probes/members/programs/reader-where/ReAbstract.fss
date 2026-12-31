@@ -1,0 +1,25 @@
+(* An abstract declaration with a clause above a body, below a body, and beside one: where the clause fails, the body that the type inherits is there. *)
+component ReAbstract
+export Executable
+trait Shows end
+object Word extends Shows end
+object Plain end
+trait Base
+  need(): String = "base"
+end
+trait Mid[\T\] extends Base
+  need(): String where { T extends Shows }
+end
+object OfPlain extends Mid[\Plain\] end
+object OfWord extends Mid[\Word\]
+  need(): String = "word"
+end
+gen[\T\](m: Mid[\T\]): String = m.need()
+asBase(b: Base): String = b.need()
+run(): () = do
+  println(OfWord.need() || " " || gen(OfWord) || " " || asBase(OfWord))
+  println(OfPlain.need())
+  println(asBase(OfPlain))
+  println(gen(OfPlain))
+end
+end

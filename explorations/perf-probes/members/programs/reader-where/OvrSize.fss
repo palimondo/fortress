@@ -1,0 +1,11 @@
+(* The known one, by a size condition alone. *)
+component OvrSize
+export Executable
+trait Sized
+  size(): String = "sized"
+end
+object Bits[\nat b\]() extends Sized
+  size(): String where { b > 0 } = "bits"
+end
+run(): () = println(Bits[\0\]().size())
+end

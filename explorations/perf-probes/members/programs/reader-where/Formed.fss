@@ -1,0 +1,34 @@
+(* The declared types of a member with a clause are formed at no instance where it fails: a parameter, a result, a local declaration, for a type whose own bound or size condition the instance breaks. *)
+component Formed
+export Executable
+trait Shows end
+object Word extends Shows end
+object Plain end
+object Box[\T extends Shows\](t: T)
+  name(): String = "box"
+end
+object Bits[\nat b\]() where { b > 0 }
+  name(): String = "bits " || b
+end
+trait Tr[\T, nat n\]
+  mk(t: T): Box[\T\] where { T extends Shows } = Box[\T\](t)
+  take(b: Box[\T\]): String where { T extends Shows } = b.name()
+  fun(self, b: Box[\T\]): String where { T extends Shows } = b.name()
+  bits(): Bits[\n\] where { n > 0 } = Bits[\n\]()
+  inner(t: T): String where { T extends Shows, n > 0 } = do
+    b: Box[\T\] = Box[\T\](t)
+    c: Bits[\n\] = Bits[\n\]()
+    b.name() || c.name()
+  end
+  name(): String = "tr"
+end
+object O[\T, nat n\](t: T) extends Tr[\T, n\] end
+object Op0 extends Tr[\Plain, 0\] end
+gen[\T, nat n\](x: Tr[\T, n\]): String = x.name()
+run(): () = do
+  o = O[\Word, 2\](Word)
+  println(o.mk(Word).name() || " " || o.take(Box[\Word\](Word)) || " " || fun(o, Box[\Word\](Word)) || " " || o.bits().name() || " " || o.inner(Word))
+  p = O[\Plain, 0\](Plain)
+  println(p.name() || " " || Op0.name() || " " || gen(p) || " " || gen(Op0))
+end
+end

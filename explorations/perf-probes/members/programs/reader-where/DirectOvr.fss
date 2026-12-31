@@ -1,0 +1,32 @@
+(* A call at an instance where the clause fails, its static type known: the member that the type inherits is there, and runs. *)
+component DirectOvr
+export Executable
+trait Shows end
+object Word extends Shows end
+object Plain end
+trait Base
+  size(): String = "base"
+  how(self): String = "base"
+  gen[\U\](u: U): String = "base"
+end
+object Bag[\T\](t: T) extends Base
+  size(): String where { T extends Shows } = "own"
+  how(self): String where { T extends Shows } = "own"
+  gen[\U\](u: U): String where { T extends Shows } = "own"
+end
+object Bits[\nat b\]() extends Base
+  size(): String where { b > 0 } = "own"
+  how(self): String where { b > 0 } = "own"
+  gen[\U\](u: U): String where { b > 0 } = "own"
+end
+run(): () = do
+  w = Bag[\Word\](Word)
+  p = Bag[\Plain\](Plain)
+  println(w.size() || " " || how(w) || " " || w.gen(1))
+  println(p.size() || " " || how(p) || " " || p.gen(1))
+  b = Bits[\1\]()
+  c = Bits[\0\]()
+  println(b.size() || " " || how(b) || " " || b.gen(1))
+  println(c.size() || " " || how(c) || " " || c.gen(1))
+end
+end

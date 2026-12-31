@@ -1,0 +1,16 @@
+(* Two members of one signature under trait constraints of two types that exclude each other. *)
+component ComplementT
+export Executable
+trait A excludes { B } end
+trait B excludes { A } end
+object Aa extends A end
+object Bb extends B end
+object Bag[\T\](t: T)
+  size(): String where { T extends A } = "an A"
+  size(): String where { T extends B } = "a B"
+end
+run(): () = do
+  println(Bag[\Aa\](Aa).size())
+  println(Bag[\Bb\](Bb).size())
+end
+end

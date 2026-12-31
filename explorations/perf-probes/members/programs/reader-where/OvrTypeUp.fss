@@ -1,0 +1,15 @@
+(* The known one, called by the trait that declares the method. *)
+component OvrTypeUp
+export Executable
+trait Shows end
+object Word extends Shows end
+object Plain end
+trait Sized[\T\]
+  size(): String = "sized"
+end
+object Bag[\T\](x: T) extends Sized[\T\]
+  size(): String where { T extends Shows } = "bag"
+end
+by[\T\](s: Sized[\T\]): String = s.size()
+run(): () = println(by(Bag[\Plain\](Plain)))
+end

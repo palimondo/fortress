@@ -1,0 +1,22 @@
+(* What an entry alone brings is not there where its condition fails, nor is the type the parent there. *)
+component CondEntryR
+export Executable
+trait Shows
+  show(): String
+end
+object Plain end
+trait Sized
+  size(): ZZ32
+  full(): String = "full of " || self.size()
+end
+object Bag[\E\](e: E) extends { Sized where { E extends Shows } }
+  size(): ZZ32 = 1
+  calls(): String = full()
+end
+asSized(s: Sized): String = s.full()
+run(): () = do
+  p = Bag[\Plain\](Plain)
+  println(p.full())
+  println(asSized(p))
+end
+end

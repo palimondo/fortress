@@ -1,0 +1,29 @@
+(* One method along two ways under two conditions, and two abstract ones of one name under two conditions. *)
+component Dia
+export Executable
+trait A end
+trait B end
+object Aa extends A end
+object Ab extends { A, B } end
+object No end
+trait Base
+  kind(): String = "base"
+end
+trait L[\T\] extends { Base where { T extends A } }
+  kind(): String where { T extends B } = "left"
+  need(): String where { T extends A }
+end
+trait R[\T\]
+  need(): String where { T extends B }
+end
+object Ob[\T\](t: T) extends { L[\T\], R[\T\] }
+  need(): String = "need"
+end
+object Oc[\T\](t: T) extends { L[\T\], R[\T\] }
+  need(): String where { T extends A } = "a"
+end
+run(): () = do
+  println(Ob[\Ab\](Ab).kind() || " " || Ob[\Ab\](Ab).need())
+  println(Ob[\No\](No).need())
+end
+end

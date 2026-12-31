@@ -1,0 +1,23 @@
+(* A coercion with a clause of its own: where the clause fails another way is taken, or the use is refused. *)
+component Coerce
+export Executable
+trait Shape
+  area(): ZZ32
+end
+object Sq(s: ZZ32) extends Shape
+  area(): ZZ32 = s s
+end
+object Plain end
+object Holder[\T\](v: T) end
+object Box[\T\](a: ZZ32)
+  coerce(y: Holder[\T\]) where { T extends Shape } = Box[\T\](y.v.area())
+end
+f(b: Box[\Plain\]): String = "box"
+f(x: String): String = "string"
+run(): () = do
+  b: Box[\Sq\] = Holder[\Sq\](Sq(3))
+  println(b.a)
+  c: Box[\Plain\] = Holder[\Plain\](Plain)
+  println(c.a)
+end
+end

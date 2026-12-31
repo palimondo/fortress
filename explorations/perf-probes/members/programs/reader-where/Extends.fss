@@ -1,0 +1,34 @@
+(* A trait whose own bound or where clause gives the condition: its members and those below have the member always. *)
+component Extends
+export Executable
+trait Shows
+  show(): String
+end
+object Word extends Shows
+  show(): String = "word"
+end
+trait Tr[\T\]
+  item(): T
+  tell(): String where { T extends Shows } = item().show()
+  size(): String = "tr"
+end
+trait Bounded[\U extends Shows\] extends Tr[\U\]
+  says(): String = tell() || self.tell()
+  size(): String where { U extends Shows } = "bounded"
+end
+trait Claused[\U\] extends { Tr[\U\] } where { U extends Shows }
+  says(): String = tell() || self.tell()
+  size(): String where { U extends Shows } = "claused"
+end
+object O1[\V extends Shows\](v: V) extends Bounded[\V\]
+  item(): V = v
+end
+object O2[\V\](v: V) extends { Claused[\V\] } where { V extends Shows }
+  item(): V = v
+end
+gen[\W extends Shows\](a: Bounded[\W\], b: Claused[\W\]): String = a.tell() || a.size() || b.tell() || b.size()
+run(): () = do
+  println(O1[\Word\](Word).says() || O2[\Word\](Word).says())
+  println(gen(O1[\Word\](Word), O2[\Word\](Word)))
+end
+end

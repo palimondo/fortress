@@ -1,0 +1,21 @@
+(* override with a clause, over an inherited member that is there always, under the same condition, and never. *)
+component OverrideMod
+export Executable
+trait A end
+object Aa extends A end
+object No end
+trait Base[\T\]
+  kind(x: ZZ32): String = "base"
+  cond(x: ZZ32): String where { T extends A } = "base"
+end
+object Bag[\V\](v: V) extends Base[\V\]
+  override kind(x: Any): String where { V extends A } = "bag"
+  override cond(x: Any): String where { V extends A } = "bag"
+end
+gen[\W\](b: Base[\W\]): String = b.kind(1)
+run(): () = do
+  println(Bag[\Aa\](Aa).kind(1) || " " || Bag[\Aa\](Aa).kind("") || " " || Bag[\Aa\](Aa).cond(1) || " " || gen(Bag[\Aa\](Aa)))
+  println("fails:")
+  println(Bag[\No\](No).kind(1) || " " || gen(Bag[\No\](No)))
+end
+end

@@ -1,0 +1,20 @@
+(* Each condition of several is asked. *)
+component MixedR
+export Executable
+trait A end
+trait B end
+object Ab extends { A, B } end
+object Aa extends A end
+object V[\T, nat n\](t: T)
+  both(): String where { T extends { A, B } } = "both"
+  apart(): String where { T extends A, T extends B } = "apart"
+  sized(): String where { T extends A, n > 2, n < 9 } = "sized"
+end
+run(): () = do
+  println(V[\Aa, 3\](Aa).both())
+  println(V[\Aa, 3\](Aa).apart())
+  println(V[\Ab, 2\](Ab).sized())
+  println(V[\Ab, 9\](Ab).sized())
+  println(V[\B, 3\](Ab).sized())
+end
+end

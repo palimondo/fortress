@@ -1,0 +1,37 @@
+(* asString and = with a clause. *)
+component Prints
+export Executable
+trait Shows
+  show(): String
+end
+object Word extends Shows
+  show(): String = "word"
+end
+object Plain
+  getter asString(): String = "plain"
+end
+object Cell[\T\](x: T)
+  getter asString(): String where { T extends Shows } = "Cell of " || x.show()
+end
+value object Val[\T\](x: T, n: ZZ32)
+  opr =(self, o: Val[\T\]): Boolean where { T extends Shows } = true
+end
+same[\U\](a: Val[\U\], b: Val[\U\]): Boolean = a = b
+str[\U\](a: Cell[\U\]): String = a.asString
+run(): () = do
+  c = Cell[\Word\](Word)
+  println(c)
+  println("" || c || " " || c.asString || " " || str(c))
+  println(Val[\Word\](Word, 1) = Val[\Word\](Word, 2))
+  println(same(Val[\Word\](Word, 1), Val[\Word\](Word, 2)))
+  println("fails:")
+  d = Cell[\Plain\](Plain)
+  println(d)
+  println("" || d || " " || str(d))
+  println(d.asString)
+  println(Val[\Plain\](Plain, 1) = Val[\Plain\](Plain, 1))
+  println(Val[\Plain\](Plain, 1) = Val[\Plain\](Plain, 2))
+  println(same(Val[\Plain\](Plain, 1), Val[\Plain\](Plain, 2)))
+  println("PASS")
+end
+end

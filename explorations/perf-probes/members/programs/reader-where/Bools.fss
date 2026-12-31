@@ -1,0 +1,24 @@
+(* Conditions on bool parameters of the type, the form of the team's internal notes: opr SQRT(self) where { NOT negative }. *)
+component Bools
+export Executable
+object O[\bool b, bool c\]()
+  no(): String where { NOT b } = "no"
+  both(): String where { b AND c } = "both"
+  free(): String = "free"
+  viaSelf(): String where { NOT b } = self.no() || no()
+end
+trait Neg[\bool n, nat m\]
+  low(): String where { m > 0 } = "low"
+  root(): String where { NOT n } = "root"
+end
+object Pos extends Neg[\false, 3\] end
+gen[\bool k\](o: O[\k, true\]): String where { NOT k } = o.no()
+run(): () = do
+  println(O[\false, true\]().no())
+  println(O[\true, true\]().both())
+  println(O[\true, false\]().free())
+  println(O[\false, false\]().viaSelf())
+  println(Pos.root() || Pos.low())
+  println(gen(O[\false, true\]()))
+end
+end

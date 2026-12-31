@@ -1,0 +1,38 @@
+(* An abstract member with a clause: a body under the same clause renamed, one without a clause, two bodies at narrower parameters. *)
+component AbstractOk
+export Executable
+trait Shows
+  show(): String
+end
+object Word extends Shows
+  show(): String = "word"
+end
+object Plain end
+trait Cit comprises { Le, Li } end
+object Le extends Cit end
+object Li extends Cit end
+trait Tr[\T\]
+  getter mark(): String where { T extends Shows }
+  need(): String where { T extends Shows }
+  more(c: Cit): String where { T extends Shows }
+  fun(self, x: T): String where { T extends Shows }
+  opr OPLUS(self, o: Tr[\T\]): String where { T extends Shows }
+end
+object Ob[\U\](u: U) extends Tr[\U\]
+  getter mark(): String = "mark"
+  need(): String where { U extends Shows } = u.show()
+  more(c: Le): String where { U extends Shows } = "le"
+  more(c: Li): String = "li"
+  fun(self, x: U): String where { U extends Shows } = x.show()
+  opr OPLUS(self, o: Tr[\U\]): String where { U extends Shows } = "plus"
+end
+object Pl extends Tr[\Plain\] end
+all[\W extends Shows\](t: Tr[\W\], w: W, c: Cit): String = t.need() || t.more(c) || fun(t, w) || t.mark || (t OPLUS t)
+run(): () = do
+  println(all(Ob[\Word\](Word), Word, Le) || " " || all(Ob[\Word\](Word), Word, Li))
+  println("fails:")
+  println(Ob[\Plain\](Plain).mark || Ob[\Plain\](Plain).more(Li))
+  x: Any = Pl
+  println("PASS")
+end
+end

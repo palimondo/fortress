@@ -1,0 +1,30 @@
+(* A condition whose type is a number, a tuple, a function, () or Any. *)
+component Kinds
+export Executable
+trait Asks[\T\]
+  obj(): String = "no"
+  any(): String = "no"
+  num(): String = "no"
+end
+object O[\T\]() extends Asks[\T\]
+  isObj(): String where { T extends Object } = "object"
+  pickObj(x: Any): String = "no object"
+  pickObj(x: ZZ32): String where { T extends Object } = "object"
+  pickNum(x: Any): String = "no number"
+  pickNum(x: ZZ32): String where { T extends Number } = "number"
+  pickAny(x: Any): String = "no any"
+  pickAny(x: ZZ32): String where { T extends Any } = "any"
+  pickInt(x: Any): String = "no int"
+  pickInt(x: ZZ32): String where { T extends ZZ32 } = "int"
+end
+ask[\U\](o: O[\U\]): String = o.pickObj(1) || ", " || o.pickNum(1) || ", " || o.pickAny(1) || ", " || o.pickInt(1)
+run(): () = do
+  println("ZZ32 " || O[\ZZ32\]().pickObj(1) || ", " || O[\ZZ32\]().pickNum(1) || ", " || O[\ZZ32\]().pickAny(1) || ", " || O[\ZZ32\]().pickInt(1))
+  println("String " || O[\String\]().pickObj(1) || ", " || O[\String\]().pickNum(1) || ", " || O[\String\]().pickAny(1) || ", " || O[\String\]().pickInt(1))
+  println("pair " || O[\(ZZ32, ZZ32)\]().pickObj(1) || ", " || O[\(ZZ32, ZZ32)\]().pickNum(1) || ", " || O[\(ZZ32, ZZ32)\]().pickAny(1) || ", " || O[\(ZZ32, ZZ32)\]().pickInt(1))
+  println("arrow " || O[\ZZ32 -> ZZ32\]().pickObj(1) || ", " || O[\ZZ32 -> ZZ32\]().pickNum(1) || ", " || O[\ZZ32 -> ZZ32\]().pickAny(1) || ", " || O[\ZZ32 -> ZZ32\]().pickInt(1))
+  println("void " || O[\()\]().pickObj(1) || ", " || O[\()\]().pickNum(1) || ", " || O[\()\]().pickAny(1) || ", " || O[\()\]().pickInt(1))
+  println("Any " || O[\Any\]().pickObj(1) || ", " || O[\Any\]().pickNum(1) || ", " || O[\Any\]().pickAny(1) || ", " || O[\Any\]().pickInt(1))
+  println("gen " || ask(O[\ZZ32\]()) || "; " || ask(O[\String\]()))
+end
+end

@@ -1,0 +1,38 @@
+(* Members without a clause in a type with a conditional entry are there at each instance: a method, a getter, a field, a functional method, an operator, an override of what the entry brings. *)
+component CondEntry
+export Executable
+trait Shows
+  show(): String
+end
+object Word extends Shows
+  show(): String = "word"
+end
+object Plain end
+trait Sized
+  getter mark(): String
+  size(): ZZ32
+  fun(self): String
+  full(): String = "full of " || self.size()
+end
+object Bag[\E\](e: E) extends { Sized where { E extends Shows } }
+  kept: ZZ32 = 3
+  var moved: ZZ32 = 4
+  getter mark(): String = "mark"
+  setter mark(s: String): () = moved := 5
+  size(): ZZ32 = kept
+  fun(self): String = "fun"
+  opr OPLUS(self, o: Bag[\E\]): ZZ32 = size() + o.size()
+  full(): String = "bag"
+  onlyIf(): String where { E extends Shows } = full() || e.show() || asSized(self)
+end
+asSized(s: Sized): String = s.full() || " " || s.size() || " " || s.mark || " " || fun(s)
+gen[\F\](b: Bag[\F\]): String = b.full() || " " || b.size() || " " || b.mark || " " || fun(b) || " " || (b OPLUS b) || " " || b.moved
+run(): () = do
+  w = Bag[\Word\](Word)
+  p = Bag[\Plain\](Plain)
+  println(gen(w) || " " || asSized(w) || " " || w.onlyIf())
+  println("fails:")
+  p.mark := "x"
+  println(gen(p))
+end
+end
