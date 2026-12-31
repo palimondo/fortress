@@ -408,3 +408,13 @@
 {"id": "6ecba494-755e", "file": "explorations/coordinator/process-engineering/workbench/accounts/stretches.py", "version": "10040c4cd770", "how": "read", "part": "1-14, filtered"}
 {"id": "6ecba494-755e", "file": "explorations/coordinator/process-engineering/workbench/phases/PHASES.md", "version": "8c911e7a60ad", "how": "searched", "part": "1-1 64-64, filtered", "words": "how the phases\\|made by\\|cut"}
 {"id": "a766f157-51d3", "file": "explorations/coordinator/process-engineering/workbench/accounts/evidence/warm-worktrees-traced.md", "version": "28d425184c10", "how": "read", "part": "part, filtered"}
+{"id": "762d00a5-d018", "file": "explorations/coordinator/tools/record.py", "version": "9118f4b2d589", "how": "read", "part": "1-60, filtered"}
+{"id": "762d00a5-d018", "file": "explorations/coordinator/POSITIONS.md", "version": "c1db270b1267", "how": "read", "part": "history:P-151", "entries_cut": ["P-151"]}
+{"id": "8d57480c-ca3e", "file": "explorations/coordinator/review-queue-history.md", "version": "2e2109ca1e51", "how": "read", "part": "last 30, filtered"}
+{"id": "8d57480c-ca3e", "file": "explorations/coordinator/review-queue-history.md", "version": "2e2109ca1e51", "how": "searched", "part": "5-5 836-836 838-843 845-845 847-851 853-853 855-855 857-857 859-859 861-861 863-863 865-865, filtered", "words": "^## "}
+{"id": "9b3c2517-771a", "file": "explorations/coordinator/review-queue-history.md", "version": "2e2109ca1e51", "how": "read", "part": "5-14, filtered"}
+{"id": "9b3c2517-771a", "file": "Specification/basic/trait-parameters.tex", "version": "26946b3609cf", "how": "searched", "part": "456-456", "words": "condition holding\\|members are checked"}
+{"id": "9b3c2517-771a", "file": "explorations/coordinator/POSITIONS.md", "version": "c1db270b1267", "how": "read", "part": "P-151", "entries_cut": ["P-151"]}
+{"id": "9b3c2517-771a", "file": "explorations/coordinator/review-queue.md", "version": "75ea27ebe350", "how": "read", "part": "part", "entries": ["Q-674"]}
+{"id": "df562f85-e19f", "file": "explorations/coordinator/review-queue-history.md", "version": "bc752d2f37d1", "how": "read", "part": "5-20, filtered"}
+{"id": "df562f85-e19f", "file": "explorations/coordinator/review-queue.md", "version": "416a48a5e33f", "how": "read", "part": "part", "entries": ["Q-728"]}
