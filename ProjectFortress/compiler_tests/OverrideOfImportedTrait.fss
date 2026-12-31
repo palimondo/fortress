@@ -5,6 +5,7 @@ export Executable
 
 object Quill extends Pen
     override draw(x: Shape): String = "override"
+    override dip(self, x: Colour): String = "override"
 end
 object QuillOf[\S extends Shape\] extends PenOf[\S\]
     override draw(x: Shape): String = "override"
@@ -15,10 +16,13 @@ sketchOf[\S extends Shape\](x: S): String = QuillOf[\S\].draw(x)
 sketchBy[\P extends Pen\](p: P, x: Square): String = p.draw(x)
 sketchFrom[\S extends Shape\](x: S): String = sketchOf[\S\](x)
 
+dipped(shade: ZZ32): String = dip(Quill, shade)
+
 run(): () = do
     assert(sketch(Tile), "override", "an object's override")
     assert(sketchFrom[\Square\](Tile), "override", "a generic object's, from inside another generic function")
     assert(sketchBy[\Quill\](Quill, Tile), "override", "on a type variable")
+    assert(dipped(3), "override", "a functional method, at an argument that only a coercion makes fit")
     println("PASS")
 end
 
