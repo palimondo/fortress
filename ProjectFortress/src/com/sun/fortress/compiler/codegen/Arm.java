@@ -122,28 +122,27 @@ public final class Arm {
     /**
      * Where the dispatch method takes values whose number only a run tells, those of a varargs
      * parameter or of one value that can be a tuple: the number at which this arm reads the
-     * declaration, and the locals to which it takes them, one after the other from first.
+     * declaration.
      * Where it is open, the arm runs at each greater number too, and each value from the last
      * one that it reads is of that one's type.  Where it is together, the declaration's one
      * parameter takes the values as one, a tuple, whatever their number.
      */
     public static final class Listed {
-        public final int count, first;
+        public final int count;
         public final boolean open, together;
 
-        public Listed(int count, boolean open, int first) {
-            this(count, open, false, first);
+        public Listed(int count, boolean open) {
+            this(count, open, false);
         }
 
-        private Listed(int count, boolean open, boolean together, int first) {
+        private Listed(int count, boolean open, boolean together) {
             this.count = count;
             this.open = open;
             this.together = together;
-            this.first = first;
         }
 
-        public static Listed together(int first) {
-            return new Listed(1, false, true, first);
+        public static Listed together() {
+            return new Listed(1, false, true);
         }
     }
 
@@ -215,6 +214,12 @@ public final class Arm {
         public final List<Type> upper = new ArrayList<Type>();
         /** And those that name one, whose argument is chosen before. */
         public final List<Type> openUpper = new ArrayList<Type>();
+        /**
+         * Where the types of further values have a say in it (Listed.open): the local of the
+         * greatest type below all that lie above the argument, and that of the join of those
+         * below it, each null at first; else 0.
+         */
+        public int leastOfAll, joinOfAll;
 
         private boolean matched;
 
@@ -307,10 +312,11 @@ public final class Arm {
      * names, else null.  self is the place of self among f's parameters where the dispatch
      * method takes it as its receiver.  called gives a parameter the argument that the call has
      * at its place, or null, which leaves it to its bounds, and written says that the call
-     * writes it.  listed is null, or says for how many values this arm is.
+     * writes it.  listed is null, or says for how many values this arm is.  free is the first
+     * local that the arm can use; one that is listed takes its values to the first ones there.
      */
     public Arm(Call call, Functional f, Signature signature, List<StaticParam> statics, List<Type> taken, List<StaticArg> at,
-               int self, SelfTypes selfTypes, F<StaticParam, StaticArg> called, boolean written, Listed listed) {
+               int self, SelfTypes selfTypes, F<StaticParam, StaticArg> called, boolean written, Listed listed, int free) {
         this.in = call.in;
         this.scope = call.scope;
         this.selfTypes = selfTypes;
@@ -350,7 +356,7 @@ public final class Arm {
 
         MultiMap<String, TypeStructure> places = new MultiMap<String, TypeStructure>();
         tests = new TypeStructure[asked.size()];
-        int next = listed == null ? tests.length : listed.first + tests.length;
+        int next = listed == null ? free : free + tests.length;
         for (int j = 0; j < tests.length; j++) {
             if (j == self) continue;
             tests[j] = makeTypeStructure(asked.get(j), places, 1, next, statics, f);
@@ -467,6 +473,11 @@ public final class Arm {
             for (Type b : u.openBounds)
                 if (told.there(b, u.parameter, null) == null && !names(b, Collections.singleton(u.name()))) u.openUpper.add(b);
             if (u.upper.get(0) instanceof AnyType && !(u.openUpper.isEmpty() && u.above.isEmpty())) u.upper.clear();
+            if (listed != null && listed.open && u.given == null &&
+                (!u.above.isEmpty() || u.upper.size() + u.openUpper.size() > 1 && !u.lowers().isEmpty())) {
+                u.leastOfAll = local++;
+                u.joinOfAll = local++;
+            }
         }
     }
 

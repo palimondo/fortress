@@ -1,0 +1,4 @@
+tests=XXXIntersectionInstanceInDispatch
+run
+run_out_contains=both any\nREACHED
+run_err_contains=Unable to read serialized data for Intersection
