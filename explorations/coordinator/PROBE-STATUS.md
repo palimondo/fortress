@@ -31,6 +31,8 @@ Settled by the sources, no question any more:
 - `takes`, the pair of methods that the Return Type Rule refuses (R-1544): refused, since a functional has one parameter, which may be a tuple, and methods are no exception (`Specification-1.0-frozen/basic/overloading.tex:125`; P-45). A piece of its own, with the five gated programs changed.
 - `takes`, a varargs declaration takes a pair as two values before it takes it as one ("most specific").
 
+All five were held against both papers afterwards, at the curator's question; no answer changed. The paper of 2011 (`Papers/Types/rules.tick`, "Specificity of Generic Function Declarations") says that the types inferred for the statically chosen declaration are not those of the one that runs, and leaves open how to find these; the paper of 2019 fills that in. The paper of 2019 says of methods too that each has "a single parameter possibly a tuple" (`intro.tex`). The ground for R-538 is that the later paper solves each call anew, not that the compiler's instance would be unsound. Neither paper has sizes or a conditional `extends`, so the two open ones stay open.
+
 Open, for the curator, through the coordinating session:
 
 - `dispatch`, a size that nothing fixes (R-446): review-queue item 35, refuse the call or a run-time error. The probe leaves it loud.
