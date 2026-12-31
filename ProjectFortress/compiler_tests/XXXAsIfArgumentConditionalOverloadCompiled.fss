@@ -1,0 +1,19 @@
+(* A type assumption at the argument of a dotted call whose receiver has another overload only where that one's where clause holds, which the scope leaves open: the call runs the overload for the assumed type (type-annotation.tex, section "Type Assumption"; trait-parameters.tex, section "Where Clauses"). *)
+component XXXAsIfArgumentConditionalOverloadCompiled
+export Executable
+
+trait Shown end
+object Word extends Shown end
+trait Taker[\T\]
+  take(a: Any): String = "any"
+  take(a: Shown): String where { T extends Shown } = "shown"
+end
+object Tk[\T\]() extends Taker[\T\] end
+taken[\T\](t: Taker[\T\], a: Shown): String = t.take(a asif Any)
+
+run(): () = do
+  assert(taken(Tk[\Word\](), Word), "any", "the overload for the assumed type")
+  println("PASS")
+end
+
+end
