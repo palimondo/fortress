@@ -1,5 +1,5 @@
 (* A functional method whose where clause asks something of one of its trait's two type parameters runs where the clause holds, and another method of the name where it does not (trait-parameters.tex, section "Where Clauses"). *)
-component XXXFunctionalMethodTypeConditionCompiled
+component FunctionalMethodTypeConditionCompiled
 export Executable
 
 trait Shape end
