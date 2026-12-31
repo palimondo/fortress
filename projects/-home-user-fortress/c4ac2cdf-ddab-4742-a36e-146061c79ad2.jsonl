@@ -242,3 +242,4 @@
 {"type":"mode","mode":"normal","sessionId":"c4ac2cdf-ddab-4742-a36e-146061c79ad2"}
 {"type":"atis-latch","atis":"","sessionId":"c4ac2cdf-ddab-4742-a36e-146061c79ad2"}
 {"type":"api-request-route","provider":"anthropic","credential":"login","sessionId":"c4ac2cdf-ddab-4742-a36e-146061c79ad2"}
+{"type":"call-started","sessionId":"c4ac2cdf-ddab-4742-a36e-146061c79ad2","timestamp":"2026-12-31T23:49:54.700Z","toolUseId":"toolu_017uie5L3gUP4T1L6X3uaxMa","name":"Bash","input":{"command":"cd /home/user/fortress/explorations/coordinator/process-engineering/workbench/accounts; sed -n 1,60p episode.py | cut -c1-600; python3 episode.py --list | tail -8 | cut -c1-1500; grep -hoE '^[a-z_]+:' episodes/*.yaml | sort | uniq -c | sort -rn | head -40","description":"See the kinds and the names of fields in use"},"promptUuid":"f2d8a468-2420-4595-ba21-dca25734be76","lastRowUuid":"72f6a6c8-3821-4619-80d4-c2d05510a809"}
