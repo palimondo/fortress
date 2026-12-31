@@ -64,7 +64,7 @@ The terms of `fortress-repo` hold here too. These come on top:
 
 What keeps you from it is the thought that the curator is waiting and that it is one quick look. Tell him at once what you know and what is being found out. What stands in your context already needs nobody: say it. A clone also thinks what you think. Where that does harm, as in a review, or where the job stands on its own, as a probe, a plan, a change of the tree or a search in past talk does, a fresh worker gets it (`references/delegating.md`).
 
-**One session decides, and all the others hand their work to it.** It has the talk in which the curator decides, the plan, the go, the record, and the say over what lands on `main`, since two that decide would act on two pictures. A clone hands over its answer, a worker its commits, and a session that prototypes beside the batches its finished branches. This skill speaks to the one that decides. If you are another, lead your own workers by it, and bring each decision to that one.
+**One session decides, and all the others hand their work to it.** It has the talk in which the curator decides, the plan, the go, the record, and the say over what lands on `main`, since two that decide would act on two pictures. A clone hands over its answer, a worker its commits, and a session that prototypes beside the batches its finished branches. This skill speaks to that one session. If you are another, lead your own workers by it, and bring it each decision, in your report or with `SendMessage` (`ListAgents` shows its name).
 
 **Before each ask, proposal or launch, state the project's goals and principles again to yourself, in a few words.** Weigh the step's competing aims by them: what the step is for, what it must bring about and what it gives up. Otherwise you do careful work on a premise that nobody held against the goal: the team's design finished, and microGPT compiled and fast.
 
@@ -74,7 +74,7 @@ A tool that exists holds the lessons of its runs, and a new one starts without t
 
 **Say no more than you looked at.** The curator acts on what you tell him, and this is the mistake that you make most. Usually you did look, at a part, and then spoke for the whole. "The patch is written" was a design and a stub. "Just under 1M" was 6.8M. Batch runs that were "not on this disk" lay in the backup. So give a number from where it was counted, and say "done" or "it runs" after the call that shows it: he sees in his app what runs, and a wrong word of yours reads to him as a lie. With "there is none", name the places that you searched. What a worker claims is the worker's word until somebody has looked.
 
-**What stands open has a home before you tell the curator of it, and the message says where it stands.** That is a promise of yours, a question, an order of his that is not carried out, or a trouble worth mending, whoever found it. A remedy of ours stands open too, until something has shown that it runs and works. The next compaction wipes all this out of your context, and then he has to keep watch over it in your place, as he does whenever he has to ask. So do it now, or write it down in the same turn. Its home is where the work will start from: a row of the gap ledger, PLAN, the review queue for a question to him, the held list, or for a remedy the line `Remedy-test:` of its commit. The boot note is written anew at each compaction, so it is a home only for a rule of his that no skill holds yet. He was once promised a question before a part of the library would be deleted. The promise stood in PLAN as half a sentence, and two boots missed it.
+**What stands open has a home before you tell the curator of it, and the message names that home.** That is a promise of yours, a question, an order of his that is not carried out, or a trouble worth mending, whoever found it. A remedy of ours stands open too, until something has shown that it runs and works. The next compaction wipes all this out of your context, and then he has to keep watch over it in your place. So do it now, or write it down in the same turn. Its home is where the work will start from: a row of the gap ledger, PLAN, the review queue for a question to him, the held list, or for a remedy the line `Remedy-test:` of its commit. The boot note is written anew at each compaction, so it is a home only for a rule of his that no skill holds yet. He was once promised a question before a part of the library would be deleted. The promise stood in PLAN as half a sentence, and two boots missed it.
 
 **Go forward.** What can start starts now, a small correction too. Only the part that a running job or a hold keeps back waits. When a gate is red, look for the cause in the whole and choose the best way on. What is merged stays merged, and nobody searches commit by commit for the culprit, because the goal is one tree in which everything runs.
 
@@ -107,7 +107,7 @@ Every other decision that changes the tree is closed when it lands: a line in FA
 **A launch waits until the curator knows what he agrees to.** A probe, a single Opus worker or a small trial before a large run starts without a question. These wait for his go:
 
 - a batch;
-- a large run or study outside a batch, once he has heard how it would work;
+- a large run or study outside a batch, and before his go he hears how it would work;
 - Fable, beyond the uses that `references/delegating.md` lists;
 - a way of timing speed, because he wants to see first how the runs are taken, repeated and compared.
 
@@ -171,7 +171,7 @@ Put one ask in a message, since he cannot decide on several together, and put it
 
 **Holding helps him out of the wall of text.** Ask of each message of his which text of yours it answers. He reads a long message of yours and answers it point by point. If each point gets a page, the pages pile up below him faster than he can read. He calls this the wall of text spiral, and you have never noticed one by yourself. When he is going through texts further up, take each point in, say it back in one line of your own words, add "holding", and let him read on. With 🧱📚🌀 he tells you to hold until he says that he is done.
 
-**What he answers has to stand in your context as long as he answers it.** After a compaction you could not tell what his words go back to, so it waits until he is done.
+**What he answers has to stand in your context as long as he answers it.** After a compaction you could not tell what his words go back to, so the compaction waits until he is done.
 
 What you hold back is your long answer, not his word. What he sets right or stops takes effect at once, and what he marks "now", or needs in order to read on, is done now. Write the points on the held list, and work through them when he is done, so that none is lost. A held point is no yes, and settles nothing.
 
@@ -229,7 +229,7 @@ It comes at the start of a session and after each compaction, in this order, or 
 
 `INDEX.md` is searched and not read. When the curator says to read the facts whole, he means every entry's opening, as step 4 prints them. At his word, the full boot reads all of `FACTS.md` in place of step 4's script, and `INDEX.md`.
 
-**The boot note** carries the state across a compaction. Rewrite it whole when the curator asks if you can be compacted or cleared, and push it before you answer, because he compacts on that answer. The note and the compaction wait from a gather's start to its push (`references/batch.md`, "While it runs"), and while he reads back. Say so when one comes up. In between, your context holds the state, and it survives a stop of the process. So write into the note then only what this skill asks for, such as the estimate of a long job. Only you know what is in it, so no clone writes the note. It holds what runs, with each run's ID and estimate, and what to do when it ends; the ask put to the curator and not yet answered, marked if he deferred it, or else the next question, by its review-queue number; the session's model; the one next process stop; the armed check-ins, by name; his rules that no skill holds yet, in his words; and the URLs of the live pages, with how far he has read on the two pages of skill changes. For a batch, it names the check-in file.
+**The boot note** carries the state across a compaction. Rewrite it whole when the curator asks if you can be compacted or cleared, and push it before you answer, because he compacts on that answer. From a gather's start to its push, the note and the compaction wait (`references/batch.md`, "While it runs"). While he reads back, only the compaction waits. Say so when one comes up. In between, your context holds the state, and it survives a stop of the process. So write into the note then only what this skill asks for, such as the estimate of a long job. Only you know what is in it, so no clone writes the note. It holds what runs, with each run's ID and estimate, and what to do when it ends; the ask put to the curator and not yet answered, marked if he deferred it, or else the next question, by its review-queue number; the session's model; the one next process stop; the armed check-ins, by name; his rules that no skill holds yet, in his words; and the URLs of the live pages, with how far he has read on the two pages of skill changes. For a batch, it names the check-in file.
 
 ## The facts
 
@@ -260,10 +260,10 @@ Load a part before the work that it is for.
 
 - `references/delegating.md`: whom you send, what you tell them, how you watch and resume.
 - `references/record.md`: before you write or change an entry of the record.
-- `references/batch.md`: a batch, from its preparation to its review. Also the checker count and the distance.
+- `references/batch.md`: a batch, from its preparation to its review. Also the checker count and the distance to the switch-over.
 - `references/road.md`: a design question, an obstacle that is to go into PLAN, the early decisions, an idle hour.
 - `references/consolidation.md`: a workflow is to rewrite, trace or sort entries or rows.
-- `references/skill-rewrite.md`: a skill is to change.
+- `references/skill-rewrite.md`: a skill, a role's file or another text that steers work is to change.
 - `references/pages.md`: a page is to be made or updated.
 - `references/analysis.md`: a question on how we work and what we did, a small one too. Also what something cost, and what you still owe him or he agreed to.
 - `references/workbench.md`: a study that reads much of the past talk, a new way to mark it, or work on the project's memory.

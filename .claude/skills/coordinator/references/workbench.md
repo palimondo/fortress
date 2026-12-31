@@ -9,7 +9,7 @@ The workbench is one ground for every study of how the revival works. A memory o
 : The transcripts run through a filter: the curator's words, yours, and what each tool call was for.
 
 **lens**
-: Folder of finds about the talk, tied to its records by their IDs, and the step that fills it. A script makes some lenses, readers make others.
+: Folder of finds, and the step that fills it. The finds are about the talk, tied to its records by their IDs, and in one lens, `batches`, about the building work. A script makes some lenses, readers make others.
 
 ## A study
 

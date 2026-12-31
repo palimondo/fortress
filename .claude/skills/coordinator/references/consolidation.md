@@ -6,7 +6,7 @@ The clarity workflow rewrites the entries that you name by number, and the recor
 
 ## A consolidation
 
-**A large rewrite in a form that is new to the curator is tried small, seen by him, and tested by what its readers decide.** A whole record in a form that he then rejects is lost work, and only he can say whether the form is right. So three or four entries come first, their new texts beside the old ones on a page (`references/pages.md`). The rest follows on his go, and is checked without him. A later run in the same form needs neither the trial nor his look.
+**A large rewrite in a form that is new to the curator is tried small, seen by him, and tested by what its readers decide.** A whole record in a form that he then rejects is lost work, and only he can say whether the form is right. So three or four entries come first, their new texts beside the old ones on a page (`references/pages.md`). The rest follows on his go, and is checked without him. A later run in the same form needs no trial or samples, and starts as any other launch (`SKILL.md`, "A launch waits").
 
 **The test is whether fresh workers decide as well by the new text as by the old.** For a piece of the work, a worker writes a quiz of the choices that its entries bear on, with a key. At least two fresh Opus workers answer it from the old entries and two from the new. If the new ones score lower, look where the point was lost. If all readers of the new text missed it and all of the old one had it, the rewrite dropped or changed what they needed. It is mended and passes before it goes in. Keep the test small and use what is at hand: it must not cost more than the rewrite.
 
