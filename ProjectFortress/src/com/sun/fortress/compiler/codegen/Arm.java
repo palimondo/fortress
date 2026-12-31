@@ -214,6 +214,12 @@ public final class Arm {
         public final List<Type> upper = new ArrayList<Type>();
         /** And those that name one, whose argument is chosen before. */
         public final List<Type> openUpper = new ArrayList<Type>();
+        /**
+         * Where the types of further values have a say in it (Listed.open): the local of the
+         * greatest type below all that lie above the argument, and that of the join of those
+         * below it, each null at first; else 0.
+         */
+        public int leastOfAll, joinOfAll;
 
         private boolean matched;
 
@@ -467,6 +473,11 @@ public final class Arm {
             for (Type b : u.openBounds)
                 if (told.there(b, u.parameter, null) == null && !names(b, Collections.singleton(u.name()))) u.openUpper.add(b);
             if (u.upper.get(0) instanceof AnyType && !(u.openUpper.isEmpty() && u.above.isEmpty())) u.upper.clear();
+            if (listed != null && listed.open && u.given == null &&
+                (!u.above.isEmpty() || u.upper.size() + u.openUpper.size() > 1 && !u.lowers().isEmpty())) {
+                u.leastOfAll = local++;
+                u.joinOfAll = local++;
+            }
         }
     }
 

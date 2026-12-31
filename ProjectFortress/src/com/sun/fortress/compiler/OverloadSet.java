@@ -1374,6 +1374,13 @@ members.get(0) + "\n" +
                 mv.visitJumpInsn(listed.open ? Opcodes.IF_ICMPLT : Opcodes.IF_ICMPNE, lookahead);
                 for (int j = 0; j < listed.count - (listed.open ? 1 : 0); j++) loadFromList(j, free + j);
                 if (listed.open) {
+                    for (Arm.Unknown u : arm.chosen)
+                        if (u.leastOfAll != 0) {
+                            mv.visitInsn(Opcodes.ACONST_NULL);
+                            mv.visitVarInsn(Opcodes.ASTORE, u.leastOfAll);
+                            mv.visitInsn(Opcodes.ACONST_NULL);
+                            mv.visitVarInsn(Opcodes.ASTORE, u.joinOfAll);
+                        }
                     mv.visitLdcInsn(listed.count - 1);
                     mv.visitVarInsn(Opcodes.ISTORE, counter);
                     mv.visitLabel(again);
@@ -1391,7 +1398,6 @@ members.get(0) + "\n" +
                 }
 
             if (arm.isInferred()) emitStaticArguments(mv, arm, lookahead);
-            if (arm.isInferred() || !last_case) emitConditions(mv, arm, lookahead);
 
             if (listed != null && listed.open) {
                 mv.visitIincInsn(counter, 1);
@@ -1399,7 +1405,10 @@ members.get(0) + "\n" +
                 mv.visitVarInsn(Opcodes.ALOAD, list);
                 mv.visitInsn(Opcodes.ARRAYLENGTH);
                 mv.visitJumpInsn(Opcodes.IF_ICMPLT, again);
+                for (Arm.Unknown u : arm.chosen)
+                    if (u.leastOfAll != 0) emitNotEmpty(mv, u, lookahead);
             }
+            if (arm.isInferred() || !last_case) emitConditions(mv, arm, lookahead);
 
             if (arm.missing != null) {
                 mv.visitLdcInsn(NodeUtil.nameString(declaration.tagF.name()));
@@ -1692,8 +1701,10 @@ members.get(0) + "\n" +
         }
         if (arm.missing == null)
             for (Arm.Unknown u : arm.chosen) {
-                emitChosen(mv, u, arm, otherwise);
+                if (u.leastOfAll != 0) emitOfAll(mv, u, otherwise);
+                emitChosen(mv, u, arm);
                 mv.visitVarInsn(Opcodes.ASTORE, u.local);
+                if (u.leastOfAll == 0) emitNotEmpty(mv, u, otherwise);
             }
         for (Arm.Cap cap : arm.caps) {
             mv.visitVarInsn(Opcodes.ALOAD, cap.place);
@@ -1726,21 +1737,35 @@ members.get(0) + "\n" +
         }
     }
 
+    /* Has the types of one more value say what they say of the argument of u; goes to otherwise where one below it does not lie below each one above it. */
+    private static void emitOfAll(MethodVisitor mv, Arm.Unknown u, Label otherwise) {
+        emitFold(mv, u.leastOfAll, u.above, "least");
+        emitFold(mv, u.joinOfAll, u.lowers(), "join");
+        if (!u.above.isEmpty() && !u.lowers().isEmpty()) emitBelow(mv, u.joinOfAll, u.leastOfAll, otherwise);
+    }
+
+    private static void emitFold(MethodVisitor mv, int into, List<Integer> places, String helper) {
+        for (int place : places) {
+            mv.visitVarInsn(Opcodes.ALOAD, into);
+            mv.visitVarInsn(Opcodes.ALOAD, place);
+            emitOneOf(mv, helper);
+            mv.visitVarInsn(Opcodes.ASTORE, into);
+        }
+    }
+
     /*
-     * Pushes the argument of u, which no value fixes: the one that the call tells, or the least
-     * of the upper bounds.  Where no type is the least of them, the argument would be an
-     * intersection, which has no class: it is the join of the types below it, one of them, or
-     * the type of () where no value has a say in it.
+     * Pushes the argument of u, which no value fixes: the one that the call tells, or the
+     * greatest type below its upper bounds.  Where that is an intersection, the join of the
+     * types below it stands in for it, if it is one of them (RTHelpers.argument).
      */
-    private void emitChosen(MethodVisitor mv, Arm.Unknown u, Arm arm, Label otherwise) {
+    private void emitChosen(MethodVisitor mv, Arm.Unknown u, Arm arm) {
         if (u.given != null) {
             emitDescriptor(mv, u.given, null);
             return;
         }
-        Label have = new Label();
-        List<Integer> lowers = u.lowers();
+        boolean ofAll = u.leastOfAll != 0;
         int n = 0;
-        for (int place : u.above) {
+        for (int place : ofAll && !u.above.isEmpty() ? Useful.list(u.leastOfAll) : u.above) {
             mv.visitVarInsn(Opcodes.ALOAD, place);
             if (n++ > 0) emitOneOf(mv, "least");
         }
@@ -1752,30 +1777,26 @@ members.get(0) + "\n" +
             emitDescriptor(mv, t, null);
             if (n++ > 0) emitOneOf(mv, "least");
         }
-        if (n > 1) {
-            mv.visitInsn(Opcodes.DUP);
-            mv.visitJumpInsn(Opcodes.IFNONNULL, have);
-            mv.visitInsn(Opcodes.POP);
-            if (!lowers.isEmpty()) {
-                emitJoin(mv, lowers);
-                mv.visitInsn(Opcodes.DUP);
-                mv.visitJumpInsn(Opcodes.IFNONNULL, have);
-                mv.visitInsn(Opcodes.POP);
-            }
-            if (lowers.isEmpty() && u.above.isEmpty())
-                mv.visitFieldInsn(Opcodes.GETSTATIC, Naming.VOID_RTTI_CONTAINER_TYPE, Naming.RTTI_SINGLETON, Naming.RTTI_CONTAINER_DESC);
-            else
-                mv.visitJumpInsn(Opcodes.GOTO, otherwise);
+        List<Integer> lowers = u.lowers();
+        if (lowers.isEmpty() || n == 1 && !ofAll) return;
+        int k = 0;
+        for (int place : ofAll ? Useful.list(u.joinOfAll) : lowers) {
+            mv.visitVarInsn(Opcodes.ALOAD, place);
+            if (k++ > 0) emitOneOf(mv, "join");
         }
-        mv.visitLabel(have);
+        emitOneOf(mv, "argument");
     }
 
-    /* Pushes the one of the types in places that the others lie below, null where none is. */
-    private static void emitJoin(MethodVisitor mv, List<Integer> places) {
-        for (int i = 0; i < places.size(); i++) {
-            mv.visitVarInsn(Opcodes.ALOAD, places.get(i));
-            if (i > 0) emitOneOf(mv, "join");
-        }
+    /*
+     * Goes to otherwise where the argument of u is the intersection of types that values place
+     * above it, and no value shows a type below: they can exclude each other, and no static
+     * argument is BottomType (overloading.tex, section "Overloading Resolution").
+     */
+    private static void emitNotEmpty(MethodVisitor mv, Arm.Unknown u, Label otherwise) {
+        if (u.given != null || u.above.isEmpty() || !u.lowers().isEmpty()) return;
+        mv.visitVarInsn(Opcodes.ALOAD, u.local);
+        mv.visitMethodInsn(Opcodes.INVOKESTATIC, Naming.RT_HELPERS, "isIntersection", "(" + Naming.RTTI_CONTAINER_DESC + ")Z");
+        mv.visitJumpInsn(Opcodes.IFNE, otherwise);
     }
 
     private static void emitOneOf(MethodVisitor mv, String helper) {
