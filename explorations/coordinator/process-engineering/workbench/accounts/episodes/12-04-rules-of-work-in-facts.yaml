@@ -1,0 +1,117 @@
+episode: >-
+  FACTS held rules of work, such as how to cite or measure, beside facts of the
+  language and its tree: a sorting of all 332 entries removed two and cut a
+  sentence from eight, after a judge had protected two of them by a rule that
+  is made for facts; the skills say since then what a rule of work is
+when: 2026-12-04 to 2026-12-05
+matter: >-
+  FACTS holds what is true of the language, its library, its implementation and
+  its specification. How the workers and the coordinator work stands in the
+  skills. The question was whether an entry may stay in FACTS whose content is
+  such a rule of work.
+wrong: >-
+  In the consolidation of FACTS in the night to 4 December the writers had
+  taken out two entries, since the worker skill has the rule of each: F-112
+  (the tests cite the specification by section and never by line) and F-162 (a
+  listing of the library that the build generates is no evidence for the
+  library, so a worker cites the library's own file). The judge on Fable, the
+  largest model, refused the removal. In the evening the coordinator put the
+  case to the curator and recommended to keep them. The curator asked whether
+  these are facts about Fortress at all or the way in which the work is done,
+  and how they had come into FACTS.
+why: >-
+  Both were older than the numbering of the entries on 13 October. At that time
+  FACTS held rules of work beside facts. When the worker skill was written the
+  rules were copied into it, and nobody took the entries out.
+
+  The judge had refused the removal because of a rule of the curator's of 24
+  November: that a skill says something is no reason to cut it from FACTS. That
+  rule rests on the order of the texts, since the skill is written from the
+  facts. So it protects a fact. It says nothing for a rule of work, which has
+  its home in the skill. The coordinator had followed the judge, and saw this
+  only at the curator's question.
+method: >-
+  One Opus worker needed 8 minutes. It read the first sentence of all 332
+  entries, and then some 80 of them whole, those whose title sounds like a rule
+  and those in whose text a search had found commands or words such as must,
+  worker, skill, brief, commit and practice. Each got one of three classes. A
+  fact of the tree stays. A rule of work that a skill states leaves FACTS, and
+  an entry that holds both keeps the fact and loses the sentence with the rule.
+  A rule of work that no skill states stays until a skill has it, and is
+  reported.
+
+  Three kinds of sentence look like a rule and were left as facts, by the
+  worker's own reading, as its report says. One is a "must" that follows from
+  the mechanism, where the code would fail otherwise. One says how to read the
+  measurement that the entry reports, such as that its times compare only
+  within one session. One is a choice in the design of the tree that the entry
+  marks as made by a worker or the coordinator: somebody decided it, but it
+  says how the tree now is.
+
+  Before each removal the worker checked that the skill states the rule, and
+  searched the tree for whatever cites the entry, by its number and by the
+  words of its title. Only `sources.md` did, the file that gives the source of
+  each passage of the skill. In place of the two entries it now cites what they
+  had been taken from: a commit, and the files that build the specification.
+done: >-
+  F-112 and F-162 were removed, and eight entries lost a sentence. F-107, for
+  example, keeps that walk gets 256 MB of heap and the test harness 768. Its
+  order to measure a failure near the limit at 256 MB went, since the skill
+  gives it.
+
+  The curator then asked whether the skills or the landing workflow, which
+  updates the record after each climb batch, have to say this too. The
+  coordinator's skill, in the section "What an entry is" of its part
+  `record.md`, now says it like this. A rule of work is a rule of how to do a
+  task, which holds whatever the facts are. What a fact means for the work,
+  such as what it blocks or makes wrong, is no such rule and stays. The rule of
+  24 November protects facts of the tree only. The worker skill asks a worker
+  to report such a rule under a heading of its own, for the agent that writes
+  the skills. The brief of the workflow that consolidates FACTS (`resort.md`)
+  got the same words.
+
+  The briefs of the landing workflow change only with the curator's yes. A
+  worker had drafted changes in seven places of three of them, 560 words more,
+  which gave the definitions again in each brief. The curator found this far
+  too long. The agents of that workflow read the section "What an entry is"
+  anyway, so a pointer to it was enough. What went in on 5 December was some 90
+  words, for this rule and for a second one of the same evening, on defects
+  that are only read in the code. One old sentence had to change in any case.
+  It said that no claim is cut because the skill holds it, and would have kept
+  each rule of work in.
+worked: >-
+  The scripts that check the record (`record.py check`, `ledger.py
+  landing-check`) found no fault after the removals. Whether the landing
+  workflow now keeps rules of work out had not been seen, since no entry had
+  yet been written with the new briefs.
+open: >-
+  F-234 stayed. It measures how little of the workers' time goes into starting
+  the JVM, and on it rests the decision to build no compiler that stays loaded
+  between two commands. The worker counted it as a rule of work that no skill
+  states. The coordinator's skill got the decision the same evening, and nobody
+  then went back to the entry.
+
+  17 entries still named a skill for their detail, although pointers may only
+  run from the skill to FACTS. They were left for a later pass.
+from:
+  matter: 1d399106-b751.1 0466d550-9bcc.1
+  wrong: 0b662de9-f501.2,3,4 0466d550-9bcc.1,2,3,4
+  why: 2cd9b7df-480c.1,2,3,4,5 0b662de9-f501.2
+  done: >-
+    559b0977-e33d.1,2 cf39315a-aa79.4 5f804d7d-e039.1,2
+    1d399106-b751.1,2,3,4,5,7 9b06491f-9859.1,2 88fca0dc-0fa1.1,2,3,4
+    8a5a4053-03da.1 ae14f8c2-732c.1
+  open: 559b0977-e33d.3,4
+commits: >-
+  4d09ee58b3 the two entries, 5c2a79bbc7 the eight, f69dbb49e2 a7476a4f9f the
+  skills and the tool, f178729d73 the briefs of the landing workflow
+workers: a2b38e5c696e905a8 the sorting
+docs:
+  "coordinator/process-engineering/facts-rules-of-work-2026-12-04.md,
+  coordinator/tools/record-landing/evidence/\
+  landing-rules-of-work-draft-2026-12-04.md,
+  coordinator/overnight-2026-12-04/evidence/judge/FJ-harness.md"
+phases: 81
+kind: >-
+  one thing in two places, a rule applied to what it was not made for, a brief
+  that repeats what its reader has

@@ -1,0 +1,109 @@
+episode: >-
+  Gap ledger rows filed from reading the code, though their status claims a
+  run: 15 were run, 12 held, two describe code that no program reached, one was
+  partly wrong; since then a row needs a reproducer, a program that shows the
+  defect, and a defect that was only read is marked so in FACTS or in the
+  report
+when: 2026-12-04 to 2026-12-05
+matter: >-
+  A row of the gap ledger names a defect, and its status says how sure that is.
+  `NEGATIVE-VERIFIED` means that the specification settles the matter and that
+  a program, the reproducer, shows the defect. `CONTESTED` means that it is
+  unsettled, and the notes say why. A worker who trusts the first of these and
+  builds on it goes wrong if nothing was run.
+wrong: >-
+  The consolidation of FACTS in the night to 4 December had filed five new rows
+  whose defect no program had shown, and a split of one of them in the morning
+  made six. Most had the status `NEGATIVE-VERIFIED`. That they were known from
+  reading stood only in their notes, where a search by status does not find it.
+  The worker skill already said that a behaviour is shown by a command before
+  it is explained.
+why: >-
+  The brief of the consolidation told its writers to write a new row for each
+  defect in an entry that no row holds, and where a claim was in doubt to
+  settle it by reading and to "run nothing". The writers' sessions could not
+  have run a program either: they may only read, edit files, and call a few
+  search scripts and git. So the brief asked for rows that could rest on
+  nothing but reading, and gave no other place for such a defect. The ledger
+  has no status for a row that was read and not run.
+method: >-
+  One Opus worker had the ledger, a build of the tree of its own, and 18
+  minutes. It first looked for more rows of the kind: of all rows added or
+  rewritten since the evening before that name no reproducer, those whose notes
+  say that the row or a half of it was read and not run. That gave nine more.
+
+  For each it wrote the smallest program that shows the claim on the path that
+  the row names, under walk or compiled, and held the output against the claim.
+  Where a refusal could have had another cause, a second program differed in
+  one thing only, such as the name of a type parameter, and went through. Three
+  rows say that a sentence of the specification is wrong. For these it read the
+  sentence again and ran a program that shows what the library or the checker
+  does.
+
+  If the run confirms the row, the program goes into the tree as a test that is
+  expected to fail until the repair, and the row names it. Where such a test
+  would mislead, the program is kept under `explorations/`, outside the suites.
+  R-1247 is such a case: the program is rightly refused and only the message is
+  wrong, so a test that expects a failure would go on passing as before after
+  the repair. If no program reaches the code, the row becomes `CONTESTED`, and
+  its notes name the programs that were tried and what would settle it. If the
+  run says something else, the row is written anew, and the worker lists the
+  sentences of FACTS that rest on the old one.
+done: >-
+  Of three ways to treat such rows, the curator chose to run a program for
+  each, for those at hand and for all later ones. The worker skill and the
+  brief of the consolidation now say that a row is added only for a gap that a
+  run shows. Who cannot run a program reports the defect as read in the code,
+  with file and line and the words "no run shows it".
+
+  The briefs of the landing workflow, which updates the record after each climb
+  batch, were to say it too. The coordinator had worded it as "a defect known
+  only by reading the code gets no row". The curator read this as an order to
+  keep such a defect out of FACTS, and said what the rule is for: to get a
+  reproducer written. The sentence that then went into the brief says that the
+  defect stays in the FACTS entry that describes it, marked as read in the
+  code. It is also handed to the coordinator with the code that shows it, a
+  worker writes the test, and the row is filed with that test.
+not_taken: >-
+  To leave the status and trust the notes, which costs nothing and hides the
+  doubt where no search finds it. An eighth status, "read, not run", in which
+  rows can stay for good.
+worked: >-
+  Of the 15 rows 12 held. In two of these the run gave an error message that
+  the row did not have: one had named another, and one had said that none was
+  seen. Two could not be observed, since every program that was tried is
+  refused at an earlier step than the one that the row is about. One was partly
+  wrong: what it said of an example in the specification had been inferred, and
+  that example is a syntax error as it stands there. The runs came upon three
+  defects that no row had, each with a test of its own now, and four sentences
+  of FACTS were corrected by them. So reading had mostly found a true defect,
+  and only the run told whether a program can reach it and what it then prints.
+  The coordinator had estimated 1M tokens for the first six rows, and all 15
+  took 0.3M.
+open: >-
+  Two rows, R-368 and R-1250, name no run either, and their notes don't say
+  that they were only read. The worker listed them and did not run them. In a
+  climb batch the stage that merges the changes also files their rows, and
+  nobody had looked at its brief yet.
+from:
+  wrong: 63022caa-eeec.1,2
+  why: 63022caa-eeec.2
+  done: >-
+    f2eb1485-bce2.1 a640137c-43c5.1,2 013412cb-371f.1,2,3 8a5a4053-03da.1
+    ae14f8c2-732c.1
+  not_taken: 63022caa-eeec.3,5
+  worked: 72615e89-036e.1,2,3 63022caa-eeec.4
+commits: >-
+  3b4d8cfefb the runs, their tests and the rows, cc6425f4ce the sentences of
+  FACTS, f69dbb49e2 the skill and the brief of the consolidation, 588160287c
+  that brief before, f178729d73 the briefs of the landing workflow
+workers: ad65f8838a798ea08 the runs
+docs:
+  "coordinator/process-engineering/rows-by-reading-run-2026-12-04.md,
+  coordinator/tools/record-landing/evidence/\
+  landing-rules-of-work-draft-2026-12-04.md,
+  coordinator/tools/record-clarity/writer-stream.sh"
+phases: 81
+kind: >-
+  a status that claims more than was done, a brief that asks for what its
+  reader cannot do
