@@ -3,7 +3,7 @@ episode: >-
   coordinator's skill waits for the curator's yes was turned back, since drafts
   would lie unread and faults stay unmended; since then every change lands
   after a cold read and is shown with its old and new words, and only what
-  governs how the two work together waits
+  governs how the curator and the coordinator work together waits for a yes
 when: 2026-11-03 to 2026-11-06
 matter: >-
   The coordinator's skill is changed by the coordinator itself, through a skill
@@ -20,11 +20,11 @@ wrong: >-
   removed rule needs a yes to its exact words, and had a draft written that
   says so.
 
-  When the curator read it on 5 November, it looked like the reversal of a rule
-  of the curator's own, and nobody had said what had set it off. The curator
-  feared to become the place where all waits, with drafts unread and the
-  coordinator's faults unmended in the meantime, and still wanted no drift
-  without control.
+  When the curator read it on 5 November, it looked like the reversal of the
+  curator's own rule of 17 October, by which most changes land first and are
+  reported. Nobody had said what had set the draft off. The curator feared to
+  become the place where all waits, with drafts unread and the coordinator's
+  faults unmended in the meantime, and still wanted no drift without control.
 why: >-
   A worker put the history together. The draft made a rule for the whole skill
   out of a message that had been about eight rules on how the two work
@@ -39,8 +39,13 @@ method: >-
   first gone over the page on which the curator reads drafts. One version of
   that page had held 91K characters, an hour of reading, and had ended with the
   curator handing the review back. A yes for each change would have meant some
-  15K characters to read each day. Then came three ways, each with its risk,
-  and one recommended.
+  15K characters to read each day. Then came three ways, each with its risk. By
+  the first, the draft, each change waits for a yes. By the second, the rule of
+  17 October, a change waits if the coordinator judges that it is about how the
+  two work together. By the third, the middle way, each change lands and is
+  shown word for word, and a change waits only if it touches one of a few
+  subjects that the rule names, or if that is in doubt. The note recommended
+  the third.
 done: >-
   1. The curator chose the middle way. Every change lands after a cold read,
   which is the reading of the new text by an agent that knows nothing of its
@@ -55,22 +60,24 @@ done: >-
   a second yes. Now the words that are approved are the words that land.
 
   3. For the worker skill and the container skill nothing waits. The curator
-  only wants to see on a page what was changed.
+  only wants to see afterwards what was changed: in the worker skill on its
+  page, and in the container skill by a word in chat.
 
   4. When a batch's landing brings a new rule for the worker skill, the
   coordinator weighs whether it protects more than it costs. It does not take
   over each one that the writer lists.
 first_try: >-
-  The draft for points 2 to 4 needed four versions. The first told the worker
-  skill and the coordinator's skill apart, for no reason that the curator could
-  see: a leftover from a review of the whole worker skill in October, which had
-  never been finished. The next one was to remove the difference, and made
-  changes of the worker skill wait for the curator too. The curator had only
-  asked that the two pages which show changes be kept in one way, not that the
-  way of changing a skill be altered. Then the curator also dropped the last
-  wait, the one on the main file of the worker skill. Other passages had been
-  written only to route the work around that file, which nobody was to touch
-  without a yes. At the curator's question they were cut.
+  The draft for points 2 to 4 needed four versions. The first had other rules
+  for the worker skill than for the coordinator's, for no reason that the
+  curator could see: a leftover from a review of the whole worker skill in
+  October, which had never been finished. The next one was to remove the
+  difference, and made changes of the worker skill wait for the curator too.
+  The curator had only asked that the two pages which show changes be kept in
+  one way, not that the way of changing a skill be altered. Then the curator
+  also dropped the last wait, the one on the main file of the worker skill.
+  Other passages had been written only to route the work around that file,
+  which nobody was to touch without a yes. At the curator's question they were
+  cut.
 worked: >-
   The draft of the fourth version was approved as it stood and landed with the
   same words, with no further round.

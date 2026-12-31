@@ -9,8 +9,8 @@ matter: >-
   While the curator reads and talks, rules for the coordinator's work come up.
   The coordinator keeps each as one line on the held list, a file for points
   that wait, until a worker called the skill writer puts it into the
-  coordinator's skill. On 30 October 22 such rules were drafted on a branch,
-  and three proposals of the coordinator's. The curator read them on a
+  coordinator's skill. On 30 and 31 October 22 such rules were drafted on a
+  branch, and three proposals of the coordinator's. The curator read them on a
   published page with the drafts beside the old text.
 wrong: >-
   On 1 November the curator accepted ten of the rules and the three proposals
@@ -52,8 +52,12 @@ method: >-
   sentence, a change of a sentence that the skill has, or none at all.
 
   2. It asked of each rule whether the coordinator can act on it, and whether
-  it does so already. For the comments on a page it had counted, call by call,
-  what was the coordinator's own choice. The rule keeps only that.
+  it does so already. For the rule on comments on a page, it went through the
+  tool calls with which the coordinator had answered the curator's comments on
+  the morning of 29 October, and parted them in two. Some the comment tool
+  forces, such as reading a thread again after a new comment in it. Others the
+  coordinator had chosen, such as a commit of the held list for each single
+  comment. The new rule speaks only of the second kind.
 
   3. The rules became principles with their reason, which the reader applies,
   and no longer steps. A principle with its reason also reaches the case that
@@ -61,7 +65,8 @@ method: >-
 
   4. On the page each change is one block: the new text with the changed words
   marked, the old text folded away, and what the change alters and why. The
-  sources stand outside the block, since the curator has the blocks read aloud.
+  sources stand outside the block, since the curator selects a block to have
+  the device read it aloud, and all that stands in it is read.
 
   5. The cold reader's brief
   (`explorations/coordinator/skill-cold-read-brief.md`) got one addition. It
@@ -75,18 +80,22 @@ method: >-
   had proposed, and nobody had read them in the coordinator's role. The curator
   asked why they should be read for approval then.
 worked: >-
-  In the new role the cold reader went over the 13 texts that were still open,
-  those nine fixes and four rules drafted anew. It kept seven, changed six and
-  dropped none.
+  In the new role the cold reader went over 13 fixes of the first cold
+  reader's: those nine, and four that had been drafted anew after the curator's
+  comments on them. It kept seven, changed six and dropped none.
 
-  The rules went into the skill in three landings: 13 on 1 November, seven in
-  the morning of 2 November, and the rest that night, when the curator, to free
-  the next batch, handed over the end of the review and asked only to see what
-  had landed. The page's last version before that had held 33 items: rules,
-  proposals and corrections of single words. By the coordinator's count 13 of
-  these landed as drafted, 15 landed changed and four were left out. What
-  became of the last one it does not say. The price was the curator's reading:
-  35 comments on one version, and 91K characters in the one with the 33 items.
+  The rules went into the skill in three landings. The first, on 1 November,
+  had the ten rules and three proposals that the curator had accepted. The
+  second, in the morning of 2 November, had four of the nine rules that had
+  gone back, and three fixes. The third had the other five of the nine and all
+  else that was still open. It came that night, when the curator, to free the
+  next batch, handed over the end of the review and asked only to see what had
+  landed. The page's last version before that had held 33 items, the open rules
+  together with the fixes and with corrections of single words. By the
+  coordinator's count 13 of the 33 landed as drafted, 15 landed changed and
+  four were left out. That makes 32, and the count is silent on the last one.
+  The price was the curator's reading: 35 comments on one version, and 91K
+  characters in the one with the 33 items.
 open: >-
   The curator had asked why the review was cut into so many small changes, and
   got no answer. The skills as a whole were found too large for the minimal set
@@ -103,7 +112,7 @@ from:
     c18b8360-4826.8 a366e7ef-fb8a.1,2 4d1e1ef3-3e14.2,3
   worked: >-
     539cfbcd-93a2.1 8534448b-f263.1 5ca89bc2-cbac.2 fc70e66b-d9ba.1,2,3
-    47085267-dc0c.2 c18b8360-4826.3 4d1e1ef3-3e14.2
+    47085267-dc0c.2 c18b8360-4826.3 4d1e1ef3-3e14.2,4
   open: 840788fb-31b1.2 ad351137-c889.3,5,6
 commits: 9311b09678 41213e2d3e 5114bfeceb the three landings
 workers: >-

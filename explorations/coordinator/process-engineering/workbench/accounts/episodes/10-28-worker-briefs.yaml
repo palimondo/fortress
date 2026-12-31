@@ -5,13 +5,13 @@ episode: >-
   test showed that a worker finds an entry of the record by its number alone
 when: 2026-10-28 to 2026-11-02
 matter: >-
-  Each line of a brief is written out of the coordinator's own context and
-  stays in it. A worker loads the skill `fortress-repo` by itself, and that
-  skill sends it to the parts and to the entries of the record that the work
-  touches. So the curator wanted lighter briefs, to save context, and because a
-  worker that is held at each step gets no room for what it does well. That a
-  worker does as good a job with a lighter brief the curator assumed, and said
-  that it was an assumption.
+  The coordinator writes each brief itself, and every line that it writes stays
+  in its own context and fills it. A worker loads the skill `fortress-repo` by
+  itself, and that skill sends it to the parts and to the entries of the record
+  that the work touches. So the curator wanted lighter briefs, to save context,
+  and because a worker that is held at each step gets no room for what it does
+  well. That a worker does as good a job with a lighter brief the curator
+  assumed, and said that it was an assumption.
 wrong: >-
   On 28 October the curator read the briefs of that morning: long, with orders
   to do this and that, to look here and not there. Lighter briefs were agreed.
@@ -51,11 +51,11 @@ done: >-
 test: >-
   The curator asked whether a worker reads an entry that is only named by its
   number. Three Opus workers got the same question on the library's native
-  bindings, in briefs of about a hundred words. Each said that the worker loads
-  the skill, that it only reads, what the question is, and how long the answer
-  may be. One brief then named three entries by number ("The entries that bear
-  on it: P-58, F-180, F-299"), one named them with the command that prints
-  them, and one said only that the record holds the answer.
+  bindings, in briefs of about a hundred words. Each told the worker to load
+  `fortress-repo` and only to read, and gave the question and how long the
+  answer may be. One brief then named three entries by number ("The entries
+  that bear on it: P-58, F-180, F-299"), one named them with the command that
+  prints them, and one said only that the record holds the answer.
 
   All three gave the same answer and rested it on the same three entries. The
   first worker found them with grep, in five calls of its tools. The second
@@ -64,8 +64,11 @@ test: >-
   entry links to, or its history, are needed, since it prints them too. It was
   one run for each brief.
 worked: >-
-  The rule is in the coordinator's skill since the evening of 2 November, with
-  the wording that the test supports.
+  The rule is in the coordinator's skill since the evening of 2 November. On
+  readings, order and steps it has the sentence that step 3 quotes. On the
+  entries it has what the test supports: the brief names them by number, and it
+  names the command only if the task needs the entries linked to one, or its
+  history.
 open: >-
   The curator had also wanted to see the rule's wording tested on a
   coordinator, whether it then writes lighter briefs. That was not run, and the

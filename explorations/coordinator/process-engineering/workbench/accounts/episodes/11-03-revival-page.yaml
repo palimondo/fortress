@@ -7,12 +7,14 @@ episode: >-
 when: 2026-11-03 to 2026-11-07
 matter: >-
   The page began on 8 October so that the curator could follow what had
-  happened since the work on the old tree started. On 13 October its version
-  20, some 32K characters, went to Professor Ryu as an introduction to the
-  project. The README tells about the original language, and this page about
-  its revival. The curator wanted it to be the overview for readers from
-  outside, still useful to the curator too, and kept current on the same
-  address.
+  happened since the work on the old tree started. Its text lies in the
+  repository, and the page made from it is published on claude.ai, each new
+  version under the same link. The versions named here are counted there. On 13
+  October its version 20, some 32K characters, went to Professor Ryu as an
+  introduction to the project. The README tells about the original language,
+  and this page about its revival. The curator wanted it to be the overview for
+  readers from outside, still useful to the curator too, and kept current under
+  that link.
 wrong: >-
   Versions 22 to 24, up to 24 October, had grown to 41K characters. After each
   batch the coordinator had copied in results, lists of tokens spent, the state
@@ -21,8 +23,9 @@ wrong: >-
   When the page was to be rebuilt, the coordinator first asked only for a yes
   to start, "from version 20, with the language changes and the batches added".
   The curator had wanted another shape, and asked whether the coordinator knew
-  which. It did not: a scout found no wish about the structure in the curator's
-  messages, but two questions of 28 October that nobody had answered.
+  which. It did not: a scout, a worker who only searches the past talk and git,
+  found no wish about the structure in the curator's messages, but two
+  questions of 28 October that nobody had answered.
 
   Then three outlines and a hybrid of them were put to the curator, who leaned
   to the hybrid and rejected it when it lay there in the concrete, since it
@@ -46,9 +49,10 @@ method: >-
   lost the thread, which words it met before they were defined, and which parts
   only a member would need. It found that the page never said what Fortress is,
   nor who does the work. It used "curator" 22 times without explaining it. The
-  rule by which every change is judged came at line 282. Most changes were told
-  three times, and terms stood before their explanation. The proposed order was
-  better, and had part of the same faults.
+  rule by which every change is judged, that the revival is the custodian of
+  the team's work and not its author, came only at line 282. Most changes were
+  told three times, and terms stood before their explanation. The proposed
+  order was better, and had part of the same faults.
 
   2. Goals from what the reader missed. The coordinator turned the findings
   into goals: one question that the page answers; the people and the rule
@@ -73,8 +77,9 @@ done: >-
   The curator called version 25 an excellent rewrite and asked for two changes:
   the chart brought up to date, and the glossary at the beginning, folded up.
   The README links the page near its top. Its text is
-  `explorations/coordinator/process-engineering/revival-story.md`, and readers
-  see it from `docs/revival-story/`.
+  `explorations/coordinator/process-engineering/revival-story.md`, and since 5
+  November readers from outside see the page itself at a public address, which
+  GitHub Pages serves from `docs/revival-story/`.
 
   For keeping it current, the work was split by who can do it. A script,
   `explorations/coordinator/tools/revival-page/update.py`, writes at each
@@ -82,7 +87,7 @@ done: >-
   and the chart. It takes the values from PLAN, FACTS and the gate's summary,
   changes no other sentence, and stops without writing when a source has a form
   that it does not know. Text is added only when one of the project's phases
-  ends, by a writer, and the curator reads it before it is published.
+  ends, by a writer, and the curator reads it before it lands.
 test: >-
   The script was tried before it was used, as the curator had asked: its check
   mode built the block from the record, and that was compared with the block
@@ -116,8 +121,9 @@ from:
   worked: 7248dcb3-5a8c.1 bd5e6f24-324b.1 ddef3a0b-5397.1 3a933d73-6993.2
   open: f6a8b317-0a29.2,3
 commits: >-
-  713b16f3f0 the page's version 26, 3e4bc89f61 the script, b88d26f52e the stage
-  in the landing workflow, 2c3c669f8b the update at batch 27
+  713b16f3f0 the page's version 26, e7c27de39e the public address, 3e4bc89f61
+  the script, b88d26f52e the stage in the landing workflow, 2c3c669f8b the
+  update at batch 27
 workers: >-
   aacd65a3c46dbd058 the outlines, add19f835d862cbcf the proposal,
   af8925c36077ac035 the first fresh reader, a4aaf2e495fd33b91 the rebuild,

@@ -6,10 +6,10 @@ episode: >-
 when: 2026-11-07
 matter: >-
   At the end of a climb batch a reviewer, started by the batch's script, reads
-  the merged changes. If it finds that something goes against a decision of the
-  curator's, the script does not push, and only the curator can release the
-  push. A second review comes after the batch: the coordinator sends one worker
-  to go over all that landed.
+  the merged changes. As the script stood that day, it did not push if this
+  reviewer found something that goes against a decision of the curator's, and
+  then only the curator could release the push. A second review comes after the
+  batch: the coordinator sends one worker to go over all that landed.
 wrong: >-
   The new code of rung N made one of the original team's demo programs fail,
   against the decision that all of them keep running. A repair mended the
@@ -21,21 +21,24 @@ wrong: >-
 why: >-
   The script asked only whether the review had returned a point that holds the
   push. It never asked whether the repair had settled it. The coordinator's
-  skill said the right thing already: after the one round of repair, a review
-  that still objects does not hold a batch whose gate is green. The script had
-  not been built to it, and the coordinator followed the script. The curator
-  called this a lawyer's reading: what is repaired should land.
+  skill said the right thing already: what this review still objects to after
+  the one round of repair goes on the list for the next batch, and does not
+  hold a batch whose gate is green. The script had not been built to it, and
+  the coordinator followed the script. The curator called this a lawyer's
+  reading: what is repaired should land.
 done: >-
   1. In the script each finding that would hold the push now says whether what
   it is about could still be undone after the push. The repair gets these
   findings and returns for each whether it is settled, with the command and its
   output from the repaired tree. The script drops those that are settled with
-  evidence. A finding about a step that cannot be undone is never dropped.
+  evidence. A finding about a step that cannot be undone, one that no later
+  commit can take back, is never dropped.
 
-  2. For a hold that remains the curator chose a rule. The coordinator pushes
-  without asking again once the review after the batch, in its last line, names
-  no change that must not reach `main`. Only a step that cannot be undone, or a
-  change that still goes against the curator's word, waits for a go.
+  2. For a push that the script still holds the curator chose a rule. If it is
+  held for a step that cannot be undone, or for a change that goes against a
+  decision of the curator's also after the repair, it waits for the curator's
+  go. Any other held push the coordinator sends without asking, once the review
+  after the batch names in its last line no change that must not reach `main`.
 test: >-
   The script's own check was given four new cases for the hold, among them that
   of this batch, and reported no fault.

@@ -16,14 +16,16 @@ matter: >-
   starts, so that it does not have to read the record and gather the evidence
   itself.
 wrong: >-
-  The work was not done as the papers said, either. By the coordinator's skill
-  the last stage of a batch brought each new entry into the record's form. The
-  script of the batch wrote only the figures of its gate. All 17 entries that
-  climb batch 24 had added or changed were over the length at which an entry is
-  checked, 600 characters, and only six had been shortened. An earlier try with
-  an existing tool, the clarity workflow, had failed: given the 30 findings of
-  a review on 29 October, it wrote 21 of them into the text of entries, where
-  13 of the 21 belonged in an entry's history or in FACTS.
+  The work by hand was also not done in full. The coordinator's skill said that
+  the last stage of a batch brings each new entry into the record's form. But
+  the script of the batch had no such step: its last stage wrote only the
+  figures of the gate. So this was left to the coordinator's hand too. All 17
+  entries that climb batch 24 had added or changed were over the length at
+  which an entry is checked, 600 characters, and only six had been shortened.
+  An earlier try with an existing tool, the clarity workflow, had failed: given
+  the 30 findings of a review on 29 October, it wrote 21 of them into the text
+  of entries, though 13 of the 21 had their place in an entry's history or in
+  FACTS.
 method: >-
   1. A design before any building, since the curator asked to measure twice.
   The worker went through the commits of two earlier landings, and sorted each
@@ -41,7 +43,7 @@ method: >-
   3. The stages: a script gathers the evidence from git, one agent makes the
   list of what is owed, two writers write through the record's own tool,
   scripts and a checker and a cold reader check, one round of fixes follows,
-  and a judge applies or holds each change and gives one line for it.
+  and a judge applies each change or keeps it out, and gives one line for it.
 
   4. The design went to the curator with eight numbered choices, each with a
   default that would be taken. The curator said yes to all eight.
@@ -55,9 +57,10 @@ method: >-
   FACTS. It also closed a question as answered by the curator that the
   coordinator had answered. It wrote 2.06M tokens and took 65 minutes, against
   0.63M and 31. Eight fixes to its briefs and scripts came out of this, among
-  them: keep the commit that bounds a measurement, count an answer as the
-  curator's only with the curator's words on that question, and hold an entry
-  that is too long and still grows.
+  them: where an entry gives something that was measured once, the commit on
+  which it was measured stays in the entry; an answer counts as the curator's
+  only with the curator's words on that question; and a change that makes an
+  entry longer that is already too long is kept out.
 first_try: >-
   One of the eight defaults said that for the first two landings the workflow
   stops before `main`, and that the coordinator reads its changes and puts them
@@ -78,15 +81,17 @@ done: >-
   workflow for the worker skill as its child. A workflow can start another one,
   one level deep.
 
-  Two stages were missing still. On 5 November the update of the worker skill's
-  other parts joined, with its cold read and with the page on which the curator
-  sees the changes. On 6 November the public page about the revival joined,
-  after the curator had found it not updated.
+  Two stages were missing still. The child had brought only one part of the
+  worker skill up to date, `revival-changes.md`, which says how revived
+  Fortress differs from the original. On 5 November the update of the other
+  parts joined, with its cold read and with the page on which the curator sees
+  the changes. On 6 November the public page about the revival joined, after
+  the curator had found it not updated.
 worked: >-
   Climb batch 26 was the first whose landing ran through without a step of the
   coordinator's, in the night to 6 November: 24 agents, 2.51M tokens for the
-  record and the worker skill, in little more than an hour. The judge held 13
-  changes back, and a worker of the coordinator's had to make five entries true
+  record and the worker skill, in little more than an hour. The judge kept 13
+  changes out, and a worker of the coordinator's had to make five entries true
   afterwards. Three gaps in the tools were mended the next morning. New rows
   for the gap ledger, for example, were written by the workflow and entered by
   no step.

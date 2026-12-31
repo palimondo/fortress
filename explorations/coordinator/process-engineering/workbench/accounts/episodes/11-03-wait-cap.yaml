@@ -1,8 +1,9 @@
 episode: >-
   Prompt cache of an agent, lost by a wait of 270 seconds although it lives for
   five minutes: its clock starts with the request, so the model's thinking
-  before the wait counts too; the longest wait allowed (`wait_for`) went to 240
-  seconds, and an hour-long cache was not worth its price
+  before the wait counts too; the longest single wait that a worker may make,
+  by the shell function `wait_for`, went from 270 to 240 seconds, and an
+  hour-long cache was not worth its price
 when: 2026-11-03 to 2026-11-05
 matter: >-
   An agent's prompt cache lives for five minutes. If the next request comes
@@ -13,21 +14,22 @@ matter: >-
 wrong: >-
   Climb batch 25 lost the cache three times, 1.07M of the 6.03M tokens that it
   wrote. Batches 20 to 24 had lost none. One loss, 361K, was rung U's, after a
-  wait of 270 seconds as the skill allows. The other two, 708K together, were
-  those of the agent that merges the rungs. It had waited twice for ten minutes
-  in the foreground for the demos, against the skill's rule.
+  wait of 270 seconds, as the worker skill allowed. The other two, 708K
+  together, were those of the agent that merges the rungs. It had waited twice
+  for ten minutes in the foreground for the demos, against that skill's rule.
 why: >-
   The batch's review had measured 284 seconds between rung U's two calls, and
   could not say why this gap lost the cache while others of 282 to 319 seconds
   had kept it. The coordinator lowered the limit from the review alone, without
   the cause. When the curator asked whether the thinking had taken the missing
-  seconds, a scout read the times in the agent's transcript. The request that
-  led to the wait began at 23:39:28. The model thought for some 45 seconds, and
-  the call of the wait stands at 23:40:15. The wait took 271 seconds, and the
-  next request went out 11 seconds after it, at 23:44:57. So 329 seconds lay
-  between the two requests. The cache's clock starts when a request is served,
-  so all that the model writes before the call of the wait counts. The review's
-  number began at the end of the thinking and so hid the cause.
+  seconds, a scout, a worker who only searches the past talk and git, read the
+  times in the agent's transcript. The request that led to the wait began at
+  23:39:28. The model thought for some 45 seconds, and the call of the wait
+  stands at 23:40:15. The wait took 271 seconds, and the next request went out
+  11 seconds after it, at 23:44:57. So 329 seconds lay between the two
+  requests. The cache's clock starts when a request is served, so all that the
+  model writes before the call of the wait counts. The review's number began at
+  the end of the thinking and so hid the cause.
 done: >-
   The longest wait is 240 seconds, in the worker skill and in the
   coordinator's. The worker skill's own shell function for it, `wait_for`,
@@ -39,8 +41,9 @@ not_taken: >-
   some 299 seconds, a second under the cache's life. So the curator asked
   whether a lower number is the solution at all. Three other ways were weighed:
 
-  - A limit of 120 seconds. It stands about three minutes of thinking, and
-  doubles the calls of each long wait.
+  - A limit of 120 seconds. With it the model could think for about three
+  minutes before a wait and still keep the cache, but each long wait would take
+  twice the calls.
 
   - A wait function that notes the time of each call and shortens the next
   wait, so that the whole stays under 285 seconds. It would have cost some 150K
@@ -63,9 +66,9 @@ open: >-
   A thought of more than about 50 seconds before a full wait still loses the
   cache. The larger loss, the two waits of ten minutes, had nothing to do with
   the limit, since the agent that merges the rungs did not follow it. By the
-  review, it had read eleven parts of the skill and not the one on waiting, and
-  its brief named no way to wait for the demos, where the brief of the gate
-  does.
+  review, it had read eleven parts of the worker skill and not the one on
+  waiting, and its brief named no way to wait for the demos, where the brief of
+  the gate does.
 from:
   matter: c39b737a-7e0f.1 176de79f-dbbc.1
   wrong: 5e345e37-c01c.1 3b947bfc-cc2c.2

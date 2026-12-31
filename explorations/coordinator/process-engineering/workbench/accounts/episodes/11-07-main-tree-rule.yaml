@@ -7,9 +7,9 @@ episode: >-
 when: 2026-11-07
 matter: >-
   While a climb batch runs, its workers build in trees of their own, and the
-  coordinator goes on in the main one. The skill forbade any edit of a tracked
-  file there until the batch had landed. So a rule that the curator gave during
-  a run could not reach the skill for hours.
+  coordinator goes on in the main one. The coordinator's skill forbade any edit
+  of a tracked file there until the batch had landed. So a rule that the
+  curator gave during a run could not reach the skill for hours.
 wrong: >-
   The coordinator told the curator that a new rule has to wait for the end of
   batch 27, because the skill writer edits in the main tree. The curator
@@ -28,10 +28,11 @@ first_try: >-
   a real gap: if the skill writer is still editing when the gather starts, the
   gather finds uncommitted changes and stops, and after a resume it takes them
   for its own. To close it, the coordinator had the time for edits end when the
-  last rung's worker starts, well before the gather. With that came a clause
-  for the skill writer, a file in the scratch folder for points that come up
-  later, a sentence for commits that must not be pushed, and one on naming them
-  at the landing.
+  last rung's worker starts, well before the gather. With that came more text:
+  that the rule holds for the skill writer too, that points which come up later
+  wait in a file in the scratch folder, what may be done while the batch's push
+  is held, and that the coordinator names its own commits of the run at the
+  landing, so that nobody takes them for the batch's.
 
   The curator could not follow the reason for the earlier end, and said that
   this had never been a problem and that the rule should be as simple as
@@ -40,9 +41,9 @@ first_try: >-
 done: >-
   The rule is two sentences and their reason. Until the gather starts, commit
   in the main tree as usual, by named paths, and push at once. From the
-  gather's start until the batch's push, change nothing there. The four
-  additions were taken out, without another cold read, since this only went
-  back to the simple form at the curator's request.
+  gather's start until the batch's push, change nothing there. The earlier end
+  and all that had come with it were taken out, without another cold read,
+  since this only went back to the simple form at the curator's request.
 worked: >-
   The skill writer's three commits of that morning, the notes and the held list
   went into the main tree while the rungs ran.

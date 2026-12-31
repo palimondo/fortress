@@ -16,11 +16,14 @@ matter: >-
   workflow for rewriting rows was built that day and run on 58 rows, and the
   rest was put off.
 wrong: >-
-  Before the pass ran, two designs were paid for that nobody needed. The
-  curator had asked that an Opus and a Fable agent design it, each without
-  knowing the curator's ideas. The coordinator launched them before it had read
-  the README of the workflow that already existed. With the agent that merged
-  the designs, that cost 1.1M tokens. The curator noticed it.
+  Before the pass ran, 1.1M tokens went into designing a workflow that for the
+  most part existed. The curator had asked for two designs, by an Opus and a
+  Fable agent, each made without knowing the curator's ideas. The coordinator
+  launched both, and only then read the README of the workflow of October,
+  which could have gone over all open rows as it stood. The curator noticed the
+  double work. What the designs added was an estimate of the cost, the guard
+  and the landing of several runs in point 5 of the method, and the evidence by
+  script in point 3.
 
   The coordinator also guessed the cost at 2M to 4M tokens, from nothing. The
   Fable designer took the 44K tokens a row that the run of October had
@@ -28,8 +31,9 @@ wrong: >-
 
   And it held that no more than two agents can run at once. That is the limit
   of the Workflow tool for one run, and several runs can go side by side. The
-  curator remembered that this had been done in October. The skill had one
-  sentence on it, "Several such runs can go side by side", and not how.
+  curator remembered that this had been done in October. The coordinator's
+  skill had one sentence on it, "Several such runs can go side by side", and
+  not how.
 method: >-
   1. Grouping. A script links the rows that probably overlap: they cite the
   same place in the code, share a reproducer (a program that shows the gap) or
@@ -52,14 +56,14 @@ method: >-
   4. Judgement by Opus agents, one after the other for each chunk. A writer
   gives each row one of keep, rewrite, close, duplicate, or measure. A cold
   reader who knows Fortress but not the batches reads the new lines. A checker
-  holds them against the code. A judge takes or holds each row once, with no
-  second round. For rows that need a measurement one agent runs the programs at
-  the end.
+  holds them against the code. A judge then accepts the new line of a row or
+  keeps the old one, once, with no second round. For rows that need a
+  measurement one agent runs the programs at the end.
 
   5. Landing by script, one run at a time and one commit for each. A guard
-  holds every row that no longer reads as it did when the run read it, since a
-  batch can have changed it in between. The ledger's own checks run on a copy
-  first and then on `main`.
+  leaves out every row that no longer reads as it did when the run read it,
+  since a batch can have changed it in between. The ledger's own checks run on
+  a copy first and then on `main`.
 
   6. A last run for pairs of rows in different chunks that state one defect:
   seven pairs.
@@ -86,9 +90,10 @@ not_taken: >-
   curator refused to read any of them. The audit after the landing took the
   place of that reading.
 worked: >-
-  The pass changed 372 rows for some 15M tokens, about 30K a row, in two hours.
-  The limit of the week stopped the runs in the middle. They were resumed with
-  all finished chunks kept. The guard held no row.
+  The pass read all 498 open rows and changed 372 of them, for some 15M tokens,
+  about 30K for each row that it read, in two hours. The limit of the week
+  stopped the runs in the middle. They were resumed with all finished chunks
+  kept. The guard had no row to leave out.
 
   Of the 40 rows of the audit 34 passed all six checks, 85 percent. The audit
   says itself that the two samples were not drawn in the same way, and that the
@@ -108,12 +113,13 @@ open: >-
 
   Far more rows were changed than expected, 19 of the pilot's 24 where the
   design had expected a third. The curator asked whether this was worth it,
-  together with the full cost. That review was launched again on 7 November and
-  was not there at the end of these days.
+  together with the full cost. A worker began that review on 6 November, and it
+  never landed. On 7 November the coordinator had a new launch of it among its
+  next steps.
 from:
   matter: 965b58c8-9bf1.1 29d44953-73ad.1
   wrong: >-
-    b4032ad3-1a26.6,7 72bc3bea-e9f8.1 29d44953-73ad.2 b74c3464-b83e.2
+    b4032ad3-1a26.6,7 72bc3bea-e9f8.1 29d44953-73ad.1,2,3 b74c3464-b83e.2
     a8dfed15-befb.1,2 7766b138-ddbd.5 c3af1fb6-0bab.1,2,4 71548aa1-4710.1,2
   method: >-
     b4032ad3-1a26.4,5 7766b138-ddbd.2,7,8 71548aa1-4710.3,4 6772597b-f86e.2,3
@@ -122,7 +128,7 @@ from:
     b4032ad3-1a26.3 7766b138-ddbd.4 f23cabbb-b583.1,2 094f9cdd-6c28.1,2
     8a114d6e-6202.1,2 7c7120a3-9bd2.2 6772597b-f86e.1
   worked: 35d6d34e-e1e5.1,2 8a114d6e-6202.1 07f01e8c-6f00.1 965b58c8-9bf1.1,2
-  open: 75f7218b-73ce.4,5 886f63d1-e39c.1,2 a0a52f97-9242.9
+  open: 75f7218b-73ce.4,5 886f63d1-e39c.1,2 965b58c8-9bf1.4 a0a52f97-9242.9
 commits: >-
   d070554b56 cda4fcdff1 how to run several workflows side by side in the skill,
   a826817b78 the design and the tool, 36045ec726 4bc7ecb339 4af0c03c60
@@ -130,7 +136,8 @@ commits: >-
 workers: >-
   ab7252984f37eb4d6 a1518f24f2e159e87 the two designs, aba95c800148797bb the
   merged design and the tool, af876b16f2261077d how October's runs were done,
-  a01b479c38051e06c the audit
+  a01b479c38051e06c the audit, a3334e6ce6bdc7306 the review of worth and cost
+  that brought no result
 docs: >-
   coordinator/process-engineering/ledger-pass-design-2026-11-06.md,
   coordinator/tools/ledger-pass/README.md,

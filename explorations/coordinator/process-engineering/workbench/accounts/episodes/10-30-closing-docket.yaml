@@ -22,7 +22,8 @@ why: >-
   them, or only in fragments. The coordinator had started that evening with a
   light boot, which reads only a part of its files, and of the held list's 53K
   characters it had read the last 6K, to keep its context small. And five lines
-  of the boot note were wrong: four of them listed work as open that was done.
+  of the boot note were wrong. Four listed work as open that was done, and the
+  fifth took a rule for landed that stood in no skill.
 first_try: >-
   A worker drew up a closing docket, a list that says of each open point what
   its state is and how it could be closed. It took the points from five
@@ -52,10 +53,11 @@ done: >-
   3. The eight rules became exact wordings on the page of skill drafts that
   existed already. A default is no answer there either, since the curator
   reviews the words and their effect. The curator had thought that all rules
-  were in the skill by then. A scout and a writer put together a timeline from
-  17 October on, and it showed for each of the eight why it was open: they were
-  questions of the two post-mortems that had never been answered. The rules
-  drafted from the held list had not touched them.
+  were in the skill by then. A scout, a worker who only searches the past talk
+  and git, and a writer put together a timeline from 17 October on, and it
+  showed for each of the eight why it was open: they were questions of the two
+  post-mortems that had never been answered. The rules drafted from the held
+  list had not touched them.
 
   4. The six that waited for something else had names that said nothing to the
   curator, such as "the cleaner pass" or "the apply file". Each was explained
@@ -76,9 +78,10 @@ worked: >-
   before it were not begun, the pass over the skills and the repair of the gap
   ledger. The week's quota was about to lapse, and the curator wanted it used.
 open: >-
-  The pass over the skills towards a smaller set, and the repair of some 180
-  rows of the gap ledger. The boot's rule on the held list, that it is read,
-  was not touched, and nothing in it says that the whole list is meant.
+  The pass over the skills towards a smaller set, and the repair of the gap
+  ledger, in which the text of some 180 open rows needed a change, by an
+  estimate of October. The boot's rule on the held list, that it is read, was
+  not touched, and nothing in it says that the whole list is meant.
 from:
   matter: a6a00f3d-7a5d.2,3 b7832878-216f.1
   wrong: a6a00f3d-7a5d.3 9cd8f8de-e454.4 3a295779-3e30.1,2 b7832878-216f.1,2

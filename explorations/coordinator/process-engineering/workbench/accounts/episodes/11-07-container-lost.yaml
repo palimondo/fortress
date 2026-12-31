@@ -16,22 +16,23 @@ wrong: >-
   folder was gone too, with the sources of the published pages, the tasks for
   the skill writer and the evidence of a test.
 why: >-
-  The planner's brief said to commit its record and its notes, and not to push.
-  The planner had left the commit for the end. The curator asked whether its
-  work could be won back from the transcripts. It could not: the backup takes a
-  snapshot when a turn of the coordinator's ends, and between 16:55 and the
-  loss there had been none, since the coordinator was waiting for the planner.
-  So the last snapshot held only the planner's first minutes, in which it had
-  read. The longer a single worker runs undisturbed, the older the backup of
-  its work is.
+  The planner's brief said to commit the plan of the batch,
+  `CLIMB-BATCH-28.md`, and the notes on its probes, and not to push. It did not
+  say when, and the planner had left the commit for the end. The curator asked
+  whether its work could be won back from the transcripts. It could not: the
+  backup takes a snapshot when a turn of the coordinator's ends, and between
+  16:55 and the loss there had been none, since the coordinator was waiting for
+  the planner. So the last snapshot held only the planner's first minutes, in
+  which it had read. The longer a single worker runs undisturbed, the older the
+  backup of its work is.
 done: >-
   The container was rebuilt in twelve minutes: `main`, the Java version, the
   build, the backup. The planner was sent off again, now with the order to
   commit each finished piece on `main`, "so that a lost container loses
-  little". It was still told not to push, since the coordinator pushes. A
-  check-in every 45 minutes gives the coordinator a turn, and with that the
-  backup a snapshot. The sources of pages are rebuilt from the published pages,
-  before their next change.
+  little". The second brief, too, told it not to push, since the coordinator
+  pushes. A check-in every 45 minutes gives the coordinator a turn, and with
+  that the backup a snapshot. The sources of pages are rebuilt from the
+  published pages, before their next change.
 
   The backup's first snapshot in the new container wrote the short transcript
   of the new session over the long one of before. The coordinator saw it and

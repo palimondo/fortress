@@ -1,8 +1,8 @@
 episode: >-
   Commit footer (the co-author line) with a model's name in it: reported to the
   curator as a slip twice in one day, although such a footer does no harm and
-  had been waved off a week before; the skill now says that nobody checks for
-  it, reports it or rewords a commit for it
+  had been waved off a week before; the worker skill now says that nobody
+  checks for it, reports it or rewords a commit for it
 when: 2026-11-01 to 2026-11-07
 matter: >-
   Every commit ends with a line that names Claude as a co-author. The program
@@ -18,18 +18,20 @@ wrong: >-
   with the plan that the batch's script should stop such a commit from now on.
   The curator had to read and answer it each time, the last time in anger.
 why: >-
-  The skill had the rule and no word on what a breach is worth. So each agent
-  that noticed one treated it as a fault to be reported, and the coordinator
-  was about to build a check for it. The curator's answer of that morning had
-  been given in chat and had reached no skill: a model's name would even be
-  preferred, but where one model does the work and another commits it, the name
-  would often be false, and no name is better than a false one.
+  The worker skill had the rule and no word on what a breach is worth. So each
+  agent that noticed one treated it as a fault to be reported, and the
+  coordinator was about to build a check for it. The curator's answer of that
+  morning had been given in chat and had reached no skill: a model's name would
+  even be preferred, but where one model does the work and another commits it,
+  the name would often be false, and then it is better to name no model than a
+  wrong one.
 done: >-
-  The skill keeps the plain footer as what an agent writes. A commit that is
-  already made and names a model stays as it is, and no agent checks for it,
-  reports it or lists it. The check in the batch's script was left out, and
-  sentences that policed the footer were cut from the skills. A scout had first
-  fetched the curator's words of the morning, so that the rule rests on them.
+  The worker skill keeps the plain footer as what an agent writes. A commit
+  that is already made and names a model stays as it is, and no agent checks
+  for it, reports it or lists it. The check in the batch's script was left out,
+  and sentences that policed the footer were cut from the skills. A scout, a
+  worker who only searches the past talk and git, had first fetched the
+  curator's words of the morning, so that the rule rests on them.
 worked: >-
   The cold read of the new rule limited it to commits that are already made.
   Without that it would have read as if any footer may be written.

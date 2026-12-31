@@ -23,37 +23,38 @@ wrong: >-
   never begun.
 why: >-
   The last look at the disk had been on the evening before, with 5.3 GB free.
-  The record of the batch, the plan by which it is launched, reckoned with 206
-  MB for a worktree. They grew to between 300 MB and 1.1 GB, above all by the
-  caches of the test suites, 480 MB in each tree where the quick tests ran, and
-  by the rungs' own scratch files. On top lay what had piled up before: 3.5 GB
-  of download caches of `pip` and `uv`, a git store of 3.3 GB in 41 packs with
-  many loose objects from the transcript backup, two worktrees of an old test,
-  and 2 GB of scratch files of earlier gates.
+  The plan by which the batch was launched (`CLIMB-BATCH-27.md`) reckoned with
+  206 MB for a worktree. They grew to between 300 MB and 1.1 GB, above all by
+  the caches of the test suites, 480 MB in each tree where the quick tests ran,
+  and by the rungs' own scratch files. On top lay what had piled up before: 3.5
+  GB of download caches of `pip` and `uv`, a git store of 3.3 GB in 41 packs
+  with many loose objects from the transcript backup, two worktrees of an old
+  test, and 2 GB of scratch files of earlier gates.
 done: >-
   After the first gate had stopped, the coordinator removed the two old
   worktrees, 354 MB. That was too little for the curator, who remembered that
-  packing the git store had once freed much. What was freed then, without
-  touching anything that runs:
+  packing the git store had once freed much. What was freed before the gate ran
+  again, by 10:52, without touching anything that runs:
 
   - The download caches of `pip` and `uv` below `/root/.cache`, 3.5 GB.
 
-  - `git repack -a -d` at low priority beside the gate, 3.2 to 1.6 GB, in some
-  four minutes.
+  - `git repack -a -d` at low priority beside the run, 3.2 to 1.6 GB, in some
+  four minutes. That made 5.6 GB free.
+
+  What was freed after that gate, around 14:00:
 
   - The packages for turning speech into text, 5.3 GB, needed once in October,
   which the curator remembered.
 
-  - The worktrees of the rungs that had landed, some 5 GB.
-
-  Then 16 GB were free.
+  - The worktrees of the eight rungs that had landed, some 5 GB, once the batch
+  was pushed. That made 16 GB free.
 
   The batch's script now has the free space read before any rung starts. Under
   1.5 GB for each rung and 4 GB for the rest it stops, and says that the disk
   has to be cleared. The two rungs went into the next batch.
 worked: >-
-  The packing and the caches gave enough for the gate after the repair, which
-  began with 5.5 GB free and was green.
+  What was freed by 10:52 was enough for the gate after the repair. It began at
+  11:37 with 5.5 GB free and was green.
 open: >-
   With the new limit a batch of nine rungs needs 17.5 GB, more than was free.
   The coordinator meant to lower the limit to 1 GB a rung in that case. The

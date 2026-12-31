@@ -26,7 +26,7 @@ wrong: >-
   11. The answer changed nothing for the batch that was about to start, and
   that batch would make the sentence false in any case.
 
-  On 2 November a worker held 55 decisions against a rule that the curator had
+  On 2 November a worker compared 55 decisions with a rule that the curator had
   made that day, on which of two contradicting texts of the original team
   counts. In the reason that P-156 gives, it found one clause that a landing
   had made false. The coordinator put this to the curator as a choice between
@@ -46,12 +46,13 @@ why: >-
   in the shape of a decision. And the coordinator had read the entry and not
   its history.
 done: >-
-  1. For the questions that were still open from the reviews on 29 October, one
-  test took the place of their weight: does the next batch need the answer?
-  Three questions passed. The coordinator put them on a page first. The curator
-  wanted questions in the chat, so there they came, one in each message, with
-  options and a recommendation, and all three were answered within an hour or
-  so. The rest waited until the batch ran.
+  1. The questions that were still open from the reviews on 29 October were no
+  longer picked by how much each changes in an entry, as that morning, but by
+  one test: does the next batch need the answer? It needed three. The
+  coordinator put them on a page first. The curator wanted questions in the
+  chat, so there they came, one in each message, with options and a
+  recommendation, and all three were answered within an hour or so. The rest
+  waited until the batch ran.
 
   2. A rule in the coordinator's skill. The coordinator itself sorts the
   findings by what each needs, before one of them reaches the curator or goes
