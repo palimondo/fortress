@@ -1,0 +1,110 @@
+episode: >-
+  Fable's review of the plan for the gap ledger study proposed to file fewer
+  gaps, since it had not read `records.md`, the part of the workers' skill with
+  the ledger's rules: the brief did not name it, and the rewrite of the skill
+  had dropped the sentence that sent every worker there; the review was undone,
+  and repeated with the rules read first
+when: 2026-12-28
+matter: >-
+  The curator had ordered a study of why the gap ledger, the numbered list of
+  what is broken or missing in Fortress, takes in more rows than it closes.
+  Fable, the largest model, reviewed the plan of the study. From its review the
+  coordinator told the curator that the project's own rule, by which each find
+  becomes a row, keeps the ledger growing, and that the curator could change
+  this rule. The curator asked what kind of argument that was, and soon what
+  had gone wrong with Fable.
+wrong: >-
+  The argument took the count for the thing that is counted. A gap that nobody
+  writes down is still in the language. The review had read the curator's
+  decision on defects (P-180) as proof that every find is sent into a row. That
+  decision says that a row is no place to leave a defect.
+why: >-
+  The brief. It explained the ledger in one line and named nine files to read.
+  `records.md`, the part of the workers' skill that says what a row is for, was
+  not among them. The coordinator also blamed one of the brief's questions,
+  what the plan does not answer, since it tempts a reviewer to name more
+  causes. But the brief of the second review asked it too, and no such cause
+  came.
+
+  The coordinator. It knew the rules, since it had read them that morning. It
+  took over all findings without holding each against them, and made this one
+  stronger. The review had given it two sentences: the project's rules send
+  every find into a row, and to say so gives the curator a lever, a limit on
+  what gets filed. That this rule "alone keeps the ledger growing" was the
+  coordinator's addition, without evidence.
+
+  The skill. Only the main page of a skill loads by itself, and an agent opens
+  a part only if that page or its brief sends it there. Until 25 December the
+  main page said "Every task needs `records.md`, for its queries and its
+  report". The rewrite of that day dropped the sentence. The loss was noticed
+  the same day, noted as one to repair, and not repaired. The curator suspected
+  this, and a copy of the coordinator, a worker that starts with its whole
+  conversation, counted over the transcripts, for workers whose brief did not
+  name the part: 135 of 221 had opened it before the rewrite, and 25 of 55
+  since. Of those that used the ledger it was 129 of 173, and 22 of 42. Of
+  eleven parts that were counted only this one fell clearly. The old sentence
+  was no guarantee either: before the rewrite 39 percent had not opened the
+  part.
+method: >-
+  1. At the curator's word all that followed from the review was undone in git,
+  the right points too, and the plan stood at its first version again.
+
+  2. Fable reviewed that first version a second time. The new brief gave the
+  order of reading: first `records.md`, the part on how a defect is recorded,
+  three of the curator's decisions, a report on how the ledger came about,
+  which a worker had just written, and the curator's order for the study in the
+  curator's own words. "Settle for yourself what a gap is, what an open row
+  stands for, what he wants to know, and what he would do with the answer. Only
+  then read the plan". It asked to hold the explanations in the plan against
+  what was read first: each has to be a cause by which the language comes to
+  have more or fewer gaps, or by which they come to be known.
+
+  3. The coordinator weighed each point of the second review by the rules and
+  by the curator's messages. A copy of the coordinator counted each of its
+  numbers again before it went into the plan. Not all held. What was taken, and
+  on which ground, was written down beside the review.
+done: >-
+  The main page of the workers' skill now says that whoever asks the record,
+  writes to it or judges something by it reads `references/records.md` first.
+  It gives the reason with this case, a reviewer who had not read it and
+  proposed to file fewer gaps. The old sentence did not come back as it was,
+  because it had also sent workers there who only build or run tests. All
+  briefs of the study send its agents to the definition of a gap first.
+worked: >-
+  The second review, by the same model on the same plan, spoke of the gaps and
+  no longer of the number of rows, and the coordinator judged it the better
+  one. It found, for example, that the measure could count old gaps of the
+  original team as the revival's. What had changed was what it had read first.
+  If the new sentence in the skill sends more workers to the part, nobody had
+  seen yet.
+open: >-
+  To be counted after the next batch: at least 75 percent of the agents that
+  use the ledger should open `records.md`.
+from:
+  matter: b4654ac0-e4b9.1,5 ade25df8-4ef1.1 f0e4af63-787d.1 1961366d-f5e6.1
+  wrong: 25febdcd-ca4e.1 dd473f39-aa6f.1
+  why: >-
+    dd473f39-aa6f.2,3 194eb9fb-6208.1,2 739a885a-bce2.3,4 24b9e1c2-1db2.6
+    47c64684-033d.1,2,3,4
+  method: 739a885a-bce2.1,2 24b9e1c2-1db2.1,3,4,8,9,10 a7d85fe0-8f04.1,8
+  done: 47c64684-033d.5 194eb9fb-6208.3 1ba746ec-cdde.7
+  worked: a7d85fe0-8f04.1,3
+  open: 47c64684-033d.6
+commits: >-
+  a922e99681 the plan after the first review, 872060a0fc the undoing,
+  9e19d36735 the plan after the second, 29551f0ec3 b992e10d64 the way to
+  `records.md`
+workers: >-
+  ad022363cc0672a37 the first review, ad759c14fb5f61b5c the second,
+  ace88795c7668fe78 who opens `records.md`, a84009fcfcc2dbd80 the second review
+  worked in, a885e5dabc25e7dc0 the new sentence
+docs:
+  "coordinator/process-engineering/ledger-origins-2026-12-28/evidence/\
+  fable-second-reading.md,
+  coordinator/process-engineering/ledger-origins-2026-12-28/evidence/\
+  what-was-taken.md,
+  coordinator/process-engineering/skill-principles/evidence/router-2026-12-28"
+phases: 108
+kind: >-
+  a reviewer without the rules, a rule lost in a rewrite, an advice taken over
+  unchecked

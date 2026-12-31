@@ -1,0 +1,111 @@
+episode: >-
+  Who decides what, the decisions that the curator keeps and those that go on
+  without them: the coordinator had asked the curator, although the answer
+  stood on record; a worker gathered it kind by kind from the curator's own
+  words, found seven places where the skills and decisions said more or less
+  than that, and the seven were corrected
+when: 2026-12-31
+matter: >-
+  After a round of work on the process the coordinator put three questions to
+  the curator, the first of them which decisions must wait for the curator's
+  word before anybody builds on them. The curator answered that the coordinator
+  had dodged it: it is on record, in the curator's words, which decisions are
+  reserved and which go on without them by which process.
+wrong: >-
+  A first search the same morning, one of seven questions at once, had brought
+  only a general line: the curator directs, decides once a matter is explained,
+  and lets go on what can be undone. The worker that was then sent found that
+  the project's texts mostly agreed with the curator's words, and departed from
+  them in seven places. In both directions. Too much waited: every change of a
+  line of microGPT, every conflict between the original team's sources, and
+  every new page or report that the curator would have to read or somebody
+  would have to look after. Too little was asked or told: large runs outside a
+  batch started without a go, the curator did not hear how the rungs of a batch
+  are chosen, nor each time that something goes beyond what the original team
+  had specified, and no text said that the workflows' prompts are to be files
+  that the curator can review.
+why: >-
+  The places had come from different times. A line on microGPT's text was the
+  coordinator's own sentence of 19 September, and a word of the curator's of 10
+  December that loosened it had been read as meant for one case only. The
+  section on who decides had been written anew on 25 December, with the
+  curator's yes in advance, and no sign was found that the curator had read it
+  since.
+method: >-
+  1. The question was asked by kinds and not in general. The brief listed them:
+  the language where the sources conflict, the original team's own work,
+  microGPT's text and speed, the order of the work, a batch's contents and its
+  go, new things to read, choices that take effect unless the curator objects,
+  the skills and briefs, money and models, deletions, what is published.
+
+  2. For each kind the worker had to bring who decides, by which process, in
+  the curator's words with message and time. Where the words changed over the
+  months, the latest holds and the one that it replaced is named. Where the
+  curator has never said it, the answer says that.
+
+  3. Then the texts by which everybody acts, laid beside it: does the text say
+  more, less or something else?
+
+  4. It searched by the phases of the talk that deal with decisions, then by
+  the marked agreements, and by words last. A script checked each quotation
+  against its message.
+found: >-
+  Waits for the curator: the order of the work; the go for a batch, one for all
+  its runs; what the evidence leaves open in the language; what reverses a
+  decision of the curator's; what touches microGPT's speed or readability; when
+  a whole design of the original team gives way to another; how the curator and
+  the coordinator work together; large spending; how speed is measured.
+
+  Goes on without: what research can answer, if the evidence is gathered, the
+  choice weighed and a second reader has checked it; what can be taken back,
+  but a choice of weight has to be brought to the curator's attention; obvious
+  errors; orders of the curator's that got lost; the record; the workers'
+  skill; the review after each batch; commits and pushes. Deletions too, within
+  limits: code of the original team only if its idea lives on in what replaced
+  it, an entry of the record only if it would change nothing for anybody, and
+  no branches, which the curator deletes.
+
+  Never said: from which size a run needs a permission, whether a changed
+  prompt needs a yes, and how long a question waits before the coordinator's
+  own choice takes effect.
+done: >-
+  The curator had no capacity to review the corrections and told the
+  coordinator to land them at once and to be shown them afterwards. All seven
+  landed within the hour, after two fresh readers. A line of microGPT no longer
+  waits: the curator sees the old line, the new one and the reason, and only
+  what reads worse or runs slower comes first. A conflict between sources that
+  leaves one answer is settled and reported. A new page or report needs no go.
+  A large run outside a batch waits for one. When the rungs of a batch are
+  chosen, the curator hears what it is for and why it has these. What goes
+  beyond the original team's specification counts as a matter of weight. What a
+  workflow's agents are told goes into files beside its script. For the later
+  look the old and the new words stand side by side in
+  `who-decides-what-old-and-new.md`.
+worked: >-
+  Asked by kinds the record gave an answer to nearly everything, where the
+  general question had given a sentence. The coordinator had told the curator
+  the same morning, from its skill, which decisions are the curator's, and by
+  the worker's account two of the seven departures stood in that message too.
+open: >-
+  The three things that the curator has never said. The texts decide none of
+  them.
+from:
+  matter: 5fb96fd3-7963.12 03e68d48-e1e4.1,2
+  wrong: 5fb96fd3-7963.8 821d339e-8331.1,2,3
+  method: ab5a6139-5951.10,12
+  found: 821d339e-8331.1,4 ab5a6139-5951.11
+  done: ffec0ad4-8e19.5,6,7 952e91ba-95bd.5,6 dbeeaf0d-3a47.1,2,3,4,5,6,7
+  worked: ab5a6139-5951.11
+  open: 821d339e-8331.4
+commits: >-
+  4c30d165bb the answer, dd123a8ca2 the line on microGPT, c364843f11 d1bbbfa4ca
+  the seven corrections
+workers: a22126a5451ce90b0 the answer, a0b9a2d2d91559e3c the corrections
+docs:
+  "coordinator/process-engineering/next-steps-2026-12-31/who-decides-what.md,
+  coordinator/process-engineering/next-steps-2026-12-31/\
+  who-decides-what-old-and-new.md,
+  coordinator/process-engineering/next-steps-2026-12-31/seven-questions.md"
+phases: 110
+kind: >-
+  a question that the record answers, texts that drift from the curator's words

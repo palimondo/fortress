@@ -1,0 +1,155 @@
+episode: >-
+  P-180, fix known gaps as the work goes: the order that a change also mends
+  the open gap ledger rows of the files it edits did not steer the batches. It
+  had been written down with a way out, the plan of climb batch 37 made that a
+  ban, and the rest stood in one copied line that a shorter plan for climb
+  batch 43 lost without anybody seeing it
+when: 2026-12-28 to 2026-12-31
+matter: >-
+  On 24 November the curator had made it a standing rule that defects are fixed
+  by the files in hand: each rung, that is each change of a batch, also mends
+  the open rows of the gap ledger that cite the files it edits. It is part of
+  decision P-180. In the study of why the ledger keeps growing, a number struck
+  the curator. Of all the times that a rung worked beside a known gap and left
+  it, nobody in the rung had mentioned the gap's row in 37 percent of the cases
+  up to climb batch 36, in 11 percent up to batch 42, and in 50 percent since.
+  The curator asked what had changed after batch 42.
+wrong: >-
+  The order hardly brought repairs in any period. The batches closed 6 percent
+  of the open rows that cite the files they edited before the order, 8 percent
+  while each plan asked for a list of them, and 10 percent after that line was
+  gone. Some of these rows need a decision or only mention the file. The first
+  cause that was given for the jump was wrong too. On 28 and 29 December the
+  coordinator told the curator that its own rewrite of the batch's role files
+  on 23 December, the texts that tell each kind of agent in a batch its job,
+  had dropped the order, and the study's report took that over.
+why: >-
+  The order lost something at each text on its way to the workers.
+
+  The decision. A review of 23 November had offered it as one of three readings
+  of P-180: each rung fixes these rows "or says in its report why one stays",
+  and the planner lists them in the rung's section, the part of the plan that
+  its worker gets. The coordinator put it to the curator without the planner's
+  half. The curator chose it as the standing rule, and with it the way out came
+  into the decision, which does not say what reasons count. That the planner's
+  manual still has to give each rung its rows was noted that day, and was not
+  done.
+
+  The place. It stood among the decisions, and in no manual for the planning,
+  no batch script and no role file.
+
+  Climb batch 37. The coordinator's brief for its planner told a rung to report
+  a row that turns out not to be small instead of widening the fix. The planner
+  made a general rule of it: a rung "fixes no row beyond its section's". For
+  that batch there was a ground, since it took the small rows on purpose. The
+  plan of batch 38 dropped the ground and kept the sentence, and 39 to 42
+  copied it, three of them against the coordinator's own brief.
+
+  The rest of the order. From batch 37 to 42 nearly every section asked its
+  rung to report each open row that cites an edited file, beyond the section's
+  own, "and why it stays". This line went from plan to plan by copying and
+  stood nowhere else.
+
+  Climb batch 43. In the night to 23 December the curator asked for a smaller
+  batch of obvious fixes. The planner's first draft still asked for a line on
+  why a row stays. The shortened plan said that no rung "takes an open row
+  beyond its section's, whatever file it edits". The curator had not asked for
+  that and was not told, and no later plan brought the line back.
+
+  The checks. The review by Fable, the largest model, did hold the plan of
+  batch 37 against the curator's decisions, but as the coordinator had written
+  them down, and by the way out the ban passed as the order carried out. The
+  review after each landing asked whether the rungs had kept to the plan. For
+  batch 43 no Fable review was found.
+method: >-
+  How the right cause was found, in four minutes, by one copy of the
+  coordinator, that is a worker that starts with the coordinator's whole
+  conversation:
+
+  1. The share was split by batch, and by run where a batch had several. It
+  stood at 21, 10, 9 and 15 percent in the four runs of batch 42. Then it was
+  47 percent in batch 43, 69 and 65 in the two runs of 44, 50 in 45 and 32 in
+  46. So the jump lay between batches 42 and 43.
+
+  2. Beside each batch went what its planner, workers and skeptics had been
+  given: role files, plan and brief, each by commit and time against the
+  launch. The rewrite of the role files came some 14 hours after the plan of
+  batch 43 was finished, and after that batch had landed. And the order had
+  never stood in the texts that were rewritten.
+
+  3. The question was asked whether the number shows more overlooking or only
+  less writing. It was the second. In both periods a rung left just under four
+  known gaps beside it, 152 for 42 rungs and 155 for 41. What had changed was
+  that half of them were no longer mentioned.
+
+  Where the ban came from was searched by hand on 30 December, and that search
+  ended at the planner of batch 37. The next day a new command, `workbench.py
+  --origin 'WORDS'`, followed the sentence in seconds and went one step further
+  back, to the words in the coordinator's own brief from which the planner had
+  made it.
+done: >-
+  The order came into the role files on 28 December, before its way was
+  understood. A worker mends the open rows whose fault lies in the files that
+  it edits, and its report lists those that stay, sorted by the reason. The
+  planner reads all open defects and gives each rung its rows. The skeptic, who
+  attacks a rung's change after its worker, counts these repairs as part of the
+  job.
+
+  On 31 December the gaps in that were closed. The workers' skill itself now
+  says that the job includes these rows. Some rungs only bring in a finished
+  patch that a probe has made. The probe was meant to mend the rows of its
+  files, and the worker of such a rung was told that they are not its own, so a
+  row that the probe had left out was nobody's. Now that worker mends it or
+  says why it stays. The review after a batch goes through the open rows whose
+  fault lies in a method that the batch changed. It names each that somebody
+  kept on purpose, with the reason. One that nobody looked at goes on the list
+  for the next batch, with who should have brought it to the rung. The curator
+  had ordered this on 29 December. The sentence that a rung's section is the
+  whole of what is asked was struck.
+worked: >-
+  The line in the plans had an effect on what was written down, and hardly on
+  what was mended. While it was asked for, most rows that stayed got a reason,
+  and by a count of words the reason was in about half of the cases the rung's
+  own section. A gap that nobody names cannot be weighed by the skeptic, the
+  review or the curator, so losing the line was a loss all the same. Nobody
+  could see whether the new texts bring repairs, since no batch had run by
+  them.
+open: >-
+  Whether P-180 keeps the words "or says in its report why a row stays", and
+  which reasons count. A script that hands each rung its rows and stops it at
+  the merge had been proposed on 29 December, and nothing was decided on it.
+  The review of the next batch counts the rows that stay with neither a reason
+  nor a repair.
+from:
+  matter: c7bf1876-9895.2,3 9b08785a-28b7.1,2 c06af9a5-c412.2
+  wrong: 28f97b2f-cbb0.3 2a5d8ef7-bffb.4 0d5d0ad4-d472.1,3 f54e276b-81d9.2,3
+  why: >-
+    d78c1bc2-e6e5.9,10 2d4fe543-2360.7 113d02c0-0907.2,3 c60d7ad8-11e6.2
+    ee96fb5e-f278.3 f54e276b-81d9.1,5
+  method: c06af9a5-c412.4,5 f54e276b-81d9.4 c60d7ad8-11e6.1,2
+  done: 1ba746ec-cdde.5,6 6b3814f2-8a2c.3,4 3c57dfcc-c62d.1,3 36368c81-6b2b.1,3
+  worked: 0d5d0ad4-d472.3 f54e276b-81d9.4
+  open: 7e839703-7c95.8,9 3013028c-c336.3 36368c81-6b2b.4
+commits: >-
+  f0a9679df2 the decision with the way out, 0c1ee941ec the plan of climb batch
+  37, 64b86bac61 the first draft of the plan of batch 43, b81a4e33d7 the
+  shortened one, e26f6a9bd4 the role files of 23 December, af119126ac
+  ff545eb811 the order in the role files, d431442f39 what was closed on 31
+  December
+workers: >-
+  acaa0e1abc9943a1d what changed after batch 42, a850a79704ca88185 who wrote
+  the limit, a60f8d661e55fdf2d which check passed it, a1c8bb1ad966d86a7 the
+  planner of batch 37, a1a922aaa333f8942 the planner of batch 43
+docs:
+  "coordinator/process-engineering/ledger-origins-2026-12-28/evidence/\
+  after-batch-42.md,
+  coordinator/process-engineering/ledger-origins-2026-12-28/evidence/\
+  the-big-picture.md,
+  coordinator/process-engineering/ledger-origins-2026-12-28/evidence/chains/\
+  the-unused-inventory.md,
+  coordinator/process-engineering/next-steps-2026-12-31/skills-settled.md,
+  reviews/process-dead-ends-2026-11-23.md"
+phases: 108, 110
+kind: >-
+  an order lost on its way, a rule that lives in a copied line, a wrong cause
+  corrected

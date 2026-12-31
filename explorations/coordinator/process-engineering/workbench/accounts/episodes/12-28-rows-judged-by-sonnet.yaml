@@ -1,0 +1,131 @@
+episode: >-
+  Sonnet as the judge of 745 gap ledger rows: whose bug is it, the revival's or
+  the original team's? Seven letters gave way to one plain question; in a trial
+  beside Opus all of Sonnet's six errors came from one unclear line of the
+  brief, and with the line mended both models agreed on 40 of 40 new rows
+when: 2026-12-28 to 2026-12-29
+matter: >-
+  The gap ledger is the numbered list of what is broken or missing in Fortress.
+  For a study of why it grows, each open row had to be judged: is it a bug of
+  the revival's, a bug of the original team's, or something that was never
+  built? It also had to be said which later changes had worked beside the gap
+  and left it. That was more than 800 rows, too many for the coordinator, and
+  the plan had Opus as the judge and Fable, the largest model, to rule where
+  two judges differ. The curator wanted to try Sonnet 5.6 in a small trial
+  instead.
+wrong: >-
+  The first measure gave each row one of seven letters, by whether the team's
+  old code showed the gap and by who had last worked there, with special cases
+  beside them. The curator stated a plain rule: whoever wrote the code that has
+  the bug owns the bug. The coordinator held the seven letters against it and
+  found that three kinds of the revival's own bugs would have counted as the
+  team's: a bug of the team's that the revival had written in again when it
+  wrote the code anew, a case left out of a new feature, and a check that stops
+  a valid program. The next version put beside this rule a second question,
+  whether the old tree had the gap already, and the curator called that
+  lawyering.
+
+  In the first round of the trial Sonnet was wrong on 6 of 40 rows. The limit,
+  set before the trial, was 4.
+why: >-
+  All six errors were one. Sonnet called "missing" a check that is there and
+  passes over a case. The brief allowed that, since it called missing what
+  "isn't built yet". Four of the six were bugs of the revival's, so the whole
+  run would have counted a good part of these as nobody's. Whenever both models
+  said bug, they named the same owner.
+
+  Both models had also left many changes beside a gap without an answer, Sonnet
+  20 of the 35 that a script had listed, Opus 16. The brief had said that a
+  change which did not really work at the place needs no word. So one that was
+  forgotten looked like one that was left out on purpose.
+method: >-
+  1. Scripts gathered first what was on file for each row: the row as it was
+  filed, the lines of code, the reports, the program that shows the gap, how
+  that program ends on the team's last commit, and the transcript of whoever
+  found it. All of it was there for 74 percent of 1,457 rows. The judge prints
+  it with one command, `packet.py N` in the study's folder `tools/`, and runs a
+  program only where reading leaves a doubt. The idea was the curator's, so
+  that paid work is not paid for twice.
+
+  2. The measure became one question, by the curator's rule: the line with the
+  bug decides. If it still stands as the team wrote it, the bug is the team's,
+  also where the revival moved the line or rewrote what is around it. If the
+  revival wrote or changed that line, the bug is the revival's, whatever the
+  old code did. What nobody has built, or what the code itself refuses as not
+  yet built, is missing, is nobody's bug and is counted apart.
+
+  3. Two agents of Sonnet and two of Opus judged the same 40 rows, 30 open and
+  10 closed, drawn at random. Neither model saw the other's answers. The
+  coordinator read the 8 rows on which they differed against the code and noted
+  who was right.
+
+  4. The brief was mended by the errors and not by a longer list of cases. It
+  now says what the difference between a bug and a missing thing is for: a
+  missing thing waits for somebody to begin it, a bug is a hole in work that
+  somebody has done. So code that is there for a thing and passes over a case,
+  or dies at it, has a bug. For a change that did not work at the place there
+  is a word of its own, `elsewhere`, so that every listed change needs an
+  answer, and a script asks again for those that have none.
+
+  5. A second round of 40 new rows followed, with the same limit. The two
+  models gave the same verdict on all 40, and every listed change had its
+  answer. The coordinator took that for too good. It searched each transcript
+  for sentences of the other judge's file and found none, and read three of the
+  rows in the code. All three verdicts held.
+
+  6. Sonnet then judged the other 745 rows, 20 for each agent, four agents at a
+  time, in some two hours. The 80 rows of the trial counted in the study, so
+  that the trial cost little on top. At the end a fresh Opus reader judged 20
+  rows before it opened the answers.
+worked: >-
+  Yes, for the verdicts. The fresh reader differed on 1 of its 20 rows, and
+  never on whether a bug is the revival's. By the coordinator's judgement it
+  was the mended line of the brief that made the difference between the two
+  rounds. The model was the same, and the rows were others. By its estimate
+  Sonnet took some 3 percent of a week's tokens where Opus would have taken 5.
+
+  Less for the changes beside a gap. Sonnet found fewer than Opus of those that
+  the script had not listed, so the study counts too few gaps that were left
+  with a reason. And one side question brought nothing. For each bug of the
+  revival's a judge also named the check that would have shown it. Six of the
+  fresh reader's 20 rows were such bugs, and on four of them it named another
+  check than Sonnet.
+open: >-
+  Two judges can be wrong together, and only the 20 rows of the fresh reader
+  test that. The script had also taken line numbers of the specification for
+  lines of code in 113 of the 825 judged rows. This was found when all rows
+  were judged, and by the coordinator's account it moved some counts by a few
+  rows and no conclusion.
+from:
+  matter: da765d4a-a357.8 75a7fb4d-55bf.3,4 50d3a4ba-215b.1 6b3814f2-8a2c.3
+  wrong: >-
+    d51aa533-a6d7.2,3 6f1fe72f-f940.1,2 67df8c91-7d48.2 75a7fb4d-55bf.1,2
+    ff3fa833-4cb3.2,3
+  why: ff3fa833-4cb3.3,4,5
+  method: >-
+    04a73e51-c3c2.1 da765d4a-a357.7 6b3814f2-8a2c.1 3c6b187a-5d32.1
+    03750e6a-c182.4,5 ff3fa833-4cb3.6,7 94a5acf8-8e38.2 d51b7ab3-63de.1
+    2aea6fd0-6e3e.1,2,3 841438d2-a0d3.3,5
+  worked: 2aea6fd0-6e3e.4 0d5d0ad4-d472.5
+  open: 309cd3ec-5eb6.3,4
+commits: >-
+  bf15c180df b3a3355c1e the measure, 6e642f3734 the mended brief, 005c098a00
+  the second round, 5b4560f30e the judged rows and the fresh reader, 6329943954
+  the script's lines of the specification
+workers: >-
+  ae661319256fa6fa1 the scripts, addbbf02e420c932c the plain question,
+  a251a46e966343883 a7deff09dcefbe174 Sonnet and aa356998e7599c035
+  a9d3a893866929aac Opus in the first round, acfa18842d15b7e2e the mended
+  brief, a5d6d60734786eaf0 the fresh reader
+docs:
+  "coordinator/process-engineering/ledger-origins-2026-12-28/evidence/\
+  pilot-of-the-judges.md,
+  coordinator/process-engineering/ledger-origins-2026-12-28/tools/origin.md,
+  coordinator/process-engineering/ledger-origins-2026-12-28/tools/packet.py,
+  coordinator/process-engineering/ledger-origins-2026-12-28/PLAN.md,
+  coordinator/process-engineering/ledger-origins-2026-12-28/evidence/\
+  first-report.md"
+phases: 108
+kind: >-
+  a model tried for a job, a brief that allows the error, a measure with too
+  many cases

@@ -1,0 +1,144 @@
+episode: >-
+  Workflow prompts that change without the curator seeing it: the skills have a
+  page of changes, but the batch's role files, the reading list of a rung and
+  the briefs that the coordinator types have none; a report proposed layers of
+  prompts in files, and a script that lists before each launch what the workers
+  are newly told, whose trial was circular
+when: 2026-12-30 to 2026-12-31
+matter: >-
+  The curator reviews the workers' skill by its diffs. The prompts that drive
+  the workflows were to be open to the same review: in files outside the
+  scripts, as a hierarchy of layered prompts and not as opaque overrides of the
+  curator's process. That meant above all the climb batch, the record landing,
+  which brings the project's notes in line after a batch, and the clarity
+  workflow, which rewrites these notes so that a newcomer can follow them. The
+  curator ordered an analysis and a report first.
+wrong: >-
+  Several texts had changed, and no message was found that told the curator.
+  Two things left the plan of climb batch 43 in the night to 23 December. The
+  coordinator had asked its planner for a much shorter one, and the first draft
+  no longer had the reading list of each rung, that is the numbers of the
+  facts, decisions and gaps that its worker reads first. It had stood in the
+  plans of climb batches 27 to 42, with a reason for each entry. When the
+  curator then asked for a smaller batch, the line went by which each rung
+  reports the open gaps that it leaves. Two sentences that put a prompt above
+  the skill had been in use since October. One web page had shown the curator
+  the role files of the batch, as they stood on 23 December. 32 commits had
+  changed them since, and no page showed that. The briefs that the coordinator
+  types for a planner and for the reviews, 3K to 4K characters each, stood in
+  no file.
+
+  The coordinator did not know the state itself. It told the curator that an
+  old reading list can only be found in git. That was wrong: since the end of
+  September nearly every batch has a file of its own for the lists,
+  `compile-ladder/plan-N/manifest/listsN.py`.
+why: >-
+  Lying in files did not help by itself. The workflows in use had 285K
+  characters of standing text in files and only 27K in scripts. The batch's own
+  text had moved into files on 23 December, and both sentences that put a
+  prompt above the skill had moved with it. What was missing, by the report:
+  nobody had said what one text may do to another, and nobody compares what the
+  workers are told in one batch and in the next.
+
+  Whoever writes a text anew sees only that text. Five times since October a
+  rule was lost in this way. And the same thing stands in several texts, which
+  drift apart. That a worker runs no whole test suite stood in five places.
+  When the rule was put back into the skill on 22 December, the script of the
+  running batch still asked for whole suites, and four skeptics had started by
+  it. The programs that put the prompts together and check them are copied for
+  each plan, 43 copies of each so far, so a line lives on only as long as
+  somebody copies it.
+method: >-
+  1. For each workflow every text that tells an agent what to do was listed
+  with its place, its size, who may change it and who sees a change.
+
+  2. Each time that the same finding had been made before was looked up, with
+  what was done and what became of it.
+
+  3. From that came the layers: the curator's decisions, `CLAUDE.md`, the
+  skills, a role, a workflow, a batch, a rung. A lower text knows more about
+  the case, a higher one more about the project, and each says only what it
+  alone knows. A lower one adds and points up. It may ask for less than the
+  skill if it names the rule, the reason and who does the work instead. It does
+  not repeat, and it never ranks itself above another. If the skill is wrong
+  for one case, the skill is mended.
+
+  4. In a script stay the order of the steps, the values of the run, the names
+  of the files that an agent has to read, and the form of a result.
+test: >-
+  The report proposed a comparison before each launch. Its author had tried it
+  with a script, `told-diff.py`. The script puts together what each worker will
+  get from all layers, holds it against the batch before, and picks from the
+  difference the sentences that forbid, limit, rank one text above another or
+  name a decision. This short list goes into the message that asks for the
+  curator's go. It was tried on 58 past runs, climb batches 9 to 46. At three
+  moments in that time a text was known to have changed unseen, on 8 October,
+  with climb batch 43 and on 23 December. Each time the short list showed the
+  sentences in question, four in all.
+
+  A second reader found that the trial proves little. Whoever built the filter
+  had known the four sentences and put their own words into it. With general
+  words alone, such as "never", "only" and "must not", the short list shows one
+  of the four. The full comparison has all of them, among usually some 75
+  sentences. After the two great rewrites even the short list had 85 and 56. So
+  a reader has to go through the changes before a launch, and not only a
+  script.
+done: >-
+  Three things changed in the skills on 31 December. The workers' skill says
+  that no brief stands above it, which is the rule for the layers in short, and
+  the sentences that ranked a prompt higher are gone. The coordinator's skill
+  says that what a workflow's agents are told about the work goes into files
+  beside the script, since the curator does not see a prompt that sits in a
+  script. And it says that the curator hears what a batch is for, and why it
+  has these rungs and not others, before anybody works it out.
+open: >-
+  Not begun were the comparison before a launch, files for the typed briefs and
+  for each rung's section, the reading list beside the section with its
+  reasons, and one program for all batches in place of the copies.
+
+  On 31 December the curator ordered that the workflows which belong to the
+  process move beside the coordinator's skill, each with its long prompts as
+  files that can be read and shared between workflows, while small workflows
+  for one use stay as they are. The coordinator had said the order back, with
+  the limit that the texts first move word for word, and waited for the yes.
+
+  Whether a changed prompt needs the curator's yes or only has to be visible is
+  open: on 19 December the curator had called the change of these prompts fully
+  delegated and had warned of too much process, and on the 30th wanted files to
+  review.
+from:
+  matter: 7c689500-94b3.2,3,4,5
+  wrong: >-
+    3a9e178d-94d4.1,2,3 4f5fd1fc-3f2c.2,4 f54e276b-81d9.1 77805097-158f.1,5
+  why: f933eb72-e13d.1,2 f54e276b-81d9.5
+  method: 95324e2d-fa75.3
+  test: 1dd3c67f-11e1.5 9e4695bd-067e.2,3
+  done: 3c57dfcc-c62d.3 dbeeaf0d-3a47.1,2,6
+  open: >-
+    1dd3c67f-11e1.4 f933eb72-e13d.3 5d99a077-0a69.10,11,15,17
+    6c3ab1aa-e02e.2,3,12 ac255df2-8712.1,7 9e4695bd-067e.4 36368c81-6b2b.4
+commits: >-
+  b81a4e33d7 the plan of climb batch 43, 43105fe553 the report, 6b7f7f21f9 the
+  reading lists, 47215da2ed the report corrected, d431442f39 the rule in the
+  skill, d1bbbfa4ca prompts into files
+workers: >-
+  a9d2ea832b3825b0c the report, a16072a2c50eaa279 the reading lists,
+  ab852784765201f05 the second reader
+docs:
+  "coordinator/process-engineering/prompt-layers-2026-12-30/REPORT.md,
+  coordinator/process-engineering/prompt-layers-2026-12-30/evidence/\
+  where-each-prompt-stands.md,
+  coordinator/process-engineering/prompt-layers-2026-12-30/evidence/\
+  where-the-reading-list-stands.md,
+  coordinator/process-engineering/prompt-layers-2026-12-30/evidence/\
+  how-often-before.md,
+  coordinator/process-engineering/prompt-layers-2026-12-30/evidence/\
+  told-diff.txt,
+  coordinator/process-engineering/prompt-layers-2026-12-30/evidence/\
+  told-diff.py,
+  coordinator/process-engineering/next-steps-2026-12-31/\
+  who-decides-what-old-and-new.md"
+phases: 110
+kind: >-
+  a text changed without the curator's knowledge, copies that drift apart, a
+  trial that knew its answer

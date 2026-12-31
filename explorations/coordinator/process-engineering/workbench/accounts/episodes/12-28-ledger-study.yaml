@@ -1,0 +1,165 @@
+episode: >-
+  Gap ledger study, why the ledger grows and whether the way of working is too
+  loose: a first report gave one verdict over times with different aims, and
+  remedies read off the same rows that they were to prevent; a second one
+  traced the sentences of the first that clash with a purpose, and found two
+  habits and 364 of 617 open rows left over from the climb to microGPT
+when: 2026-12-28 to 2026-12-31
+matter: >-
+  The gap ledger is the numbered list of what is broken or missing in Fortress.
+  From 9 October to 28 December its open rows had gone from 306 to 618. The
+  curator wanted to know how many of these gaps the revival had caused and how
+  many stood in the original team's code, and whether the new code, the checks
+  or something else was to blame. On 29 December the curator added what the
+  study is for: to see whether the way of working is too loose and has to be
+  constrained, so that there are fewer bugs before the work on speed begins.
+first_try: >-
+  A plan, scripts, 825 rows judged by agents, and a report of 29 December by
+  one reader and one writer. Its counts held: of 625 open rows 182 were bugs of
+  the revival's, 330 the team's, 88 things never built, and 25 wrong tests,
+  tools or texts. Its answer was "Yes. It is too loose in three places": the
+  rungs, that is the single changes of a batch, land with holes that are known
+  at the landing, they leave known gaps beside their work, and they build only
+  for the forms of the language that somebody thought of. For each place it
+  proposed a constraint, with the number of open rows that the constraint would
+  have stopped, and the coordinator put these to the curator as three options
+  as soon as it had read the report.
+wrong: >-
+  The curator read the report in full and wanted a better one. It lacked fixed
+  terms and the big picture. It named neither microGPT, the program that had
+  driven the work until it compiled on 12 December, nor what the ledger had
+  been in that time: the store for gaps that were set aside on purpose, because
+  they were not on the way to microGPT. So one verdict covered times with
+  different aims, and the planners were blamed for a time in which nobody had
+  ordered these repairs. The constraints were read off the same rows that they
+  claim to prevent.
+
+  The report also showed a jump and named a wrong cause for it. Of all the
+  times that a rung worked beside a known gap and left it, nobody in the rung
+  had mentioned the gap in 11 percent of the cases up to climb batch 42, and in
+  50 percent since. And the report did not say in which part of Fortress the
+  bugs lie.
+method: >-
+  How the second report was made, on 30 December, with no row judged anew:
+
+  1. First the ground. One copy of the coordinator, a worker that starts with
+  the coordinator's whole conversation, looked up what the ledger had been for
+  in each period, in the curator's messages and in the plans of the batches,
+  and not in the report. From that came four fixed words: set aside (left with
+  a reason), overlooked (on file, and nobody in the change dealt with it), an
+  own hole (a bug that the revival wrote), and debt (a gap from before microGPT
+  compiled that waits for nothing any more). Another copy looked up how the
+  curator goes about questioning a matter, and found the way in three notes
+  that no skill named: know what the thing was for, find the sentence that
+  clashes with that, ask what one would have to know to judge it, then put one
+  question at a time, and propose nothing before the cause is clear.
+
+  2. Then the triggers: sentences of the first report that clash with what a
+  thing was for, and not its largest numbers. One was "It hardly grows any
+  more", of a ledger that had doubled. Another was "Fixes no row beyond its
+  section's", by which the plans of the batches had turned the curator's order
+  to mend known gaps into its opposite. The coordinator listed ten and laid
+  them before the curator, who added an eleventh, the jump to 50 percent.
+
+  3. Six copies of the coordinator each took one group of these and worked side
+  by side. The brief: one question, its answer from the source, and the answer
+  picks the next question; no remedy; stop at a cause that can be changed, or
+  where the sources are silent, "and say so if the trigger doesn't hold". Each
+  wrote down question, answer, source, and why the next question follows. All
+  six were done within some nine minutes.
+
+  4. The coordinator wrote the report from these six chains. A fresh reader,
+  who had not made it, was told to break its answer and its lines on causes:
+  does another cause fit as well or better, does the text claim more than was
+  looked at, is something put into the curator's mouth? The main conclusion
+  fell. The draft had led all the triggers back to one cause, that a worker
+  takes its section of the plan as the limit of its work. But of 56 times that
+  a change had landed with a hole that was known, the section was the reason in
+  15. Of 92 gaps that were found beside a repair and left, it was the reason in
+  31. More often no reason was given at all, 21 times and 38 times.
+why: >-
+  Why the gaps stayed, by the second report. During the climb, the months until
+  microGPT compiled, setting gaps aside was meant as the price of the path. On
+  12 December that reason ended, but nothing brought the old rows back. Climb
+  batch 42, the start of the clean-up, had a list of 65 old rows and mended one
+  of them: the list stood last, the finds of the batch's own runs took its
+  place, and the batch was closed before the list had its turn. Of the 511 rows
+  that were open on 12 December 439 still were on the 30th, and 364 of these
+  waited for nothing any more. Only the total was watched, and it mixes the old
+  rows with those of the week.
+
+  Two habits lie under the triggers. What a rung's section does not name
+  counted as somebody else's work. And a gap that had its row counted as done:
+  of 105 gaps that an earlier repair should have covered, 92 had been found at
+  the very landing of that repair and filed as rows, and one of these was
+  mended.
+
+  For the bugs that were seen too late the cause lay before the tests. A rung
+  is planned from the cases that are known, and nobody asks where in the
+  language its rule has to hold. And nobody can plan from the ledger without
+  sorting it first, since a row does not say how large its repair is, what it
+  waits for or what it matters for.
+worked: >-
+  The split by period changed the verdict. The causes came from following
+  sentences to their sources, in plans, briefs and messages, and not from the
+  825 judged rows. Some triggers did not hold. The sentence that told workers
+  to look for the same fault elsewhere had not failed: they had looked, found,
+  and filed. The gate, the full run of the tests before a landing, had not
+  failed either, since it runs only programs that somebody has written.
+
+  One part came in last and unchecked. While the fresh reader was at work, the
+  curator noticed that the report did not say in which part of Fortress the
+  bugs lie, and asked for it. The breakdown went in after that reader was done.
+  On 31 December another reader held it against the rows. It had counted some
+  160 of them as silent on how the other of the two paths, interpreter or
+  compiled, behaves, and some 40 of these do say it.
+open: >-
+  The four proposals of the second report, in the place of the three
+  constraints. A row says how large its repair is, what it waits for and which
+  coming work it lies under, and the 364 old rows are gone over once for that.
+  A defect that waits has somebody who let it wait, a ground and an end. The
+  plan for a rung names the rule and where in the language it has to hold. Each
+  plan is held against the curator's own messages. None was decided as it
+  stood. On 31 December the curator held back the next steps that the
+  coordinator had made from them, and saw an overcorrection in planning from
+  the ledger alone, since a map of the technical debt had driven the last
+  batches. The same day the curator decided that the two are used together
+  (P-213): a change starts at a place in the code that is the root of several
+  open rows. That the two habits are the root of the open rows is the
+  coordinator's reading.
+from:
+  matter: b4654ac0-e4b9.2,5,6,7,8 da765d4a-a357.4 50d3a4ba-215b.2,3
+  first_try: 7e839703-7c95.1,2,3,5,8
+  wrong: >-
+    217c5505-13c6.2,7,8,9,10 a40cd001-8985.4,5 c06af9a5-c412.2 f54e276b-81d9.2
+    112666ba-0b17.1
+  method: >-
+    41c942f9-5f68.2 a40cd001-8985.3,5,6 113d02c0-0907.4,5,6,7 9b08785a-28b7.1
+    e366a411-8ce1.1,2,3 952b2329-54cd.2,3,4,5,6,7,8,9,11 3a7fb177-7d40.5
+  why: 113d02c0-0907.1 3a7fb177-7d40.2
+  worked: 112666ba-0b17.1,2 3a7fb177-7d40.6 9e4695bd-067e.1
+  open: 1dd3c67f-11e1.7,8 27eff5cf-4f2c.1,2,3,4 03e68d48-e1e4.6 36368c81-6b2b.6
+commits: >-
+  ffd0a774ec the plan, 5b4560f30e the first report, 332cf2e74a the second,
+  93aff61a4a 70fb29d099 the breakdown by part and its correction, ede55345c2
+  P-213
+workers: >-
+  a91b8f02d2fc8d90c the reader and ae65283891b4829f7 the writer of the first
+  report, a850a79704ca88185 the ground, a229480dfa7e77fd2 the way of asking,
+  a76739debc8cd0156 a60f8d661e55fdf2d a8b44b2c175d44f21 aecc4a9bccfb5adae
+  a1fdd4a68b671248c a8896a40cca8c0ee9 the six chains, a72633146d5c78df5 the
+  fresh reader of the second report, ab852784765201f05 the breakdown checked
+docs:
+  "coordinator/process-engineering/ledger-origins-2026-12-28/SUMMARY.md,
+  coordinator/process-engineering/ledger-origins-2026-12-28/PLAN.md,
+  coordinator/process-engineering/ledger-origins-2026-12-28/evidence/\
+  first-report.md,
+  coordinator/process-engineering/ledger-origins-2026-12-28/evidence/\
+  the-big-picture.md,
+  coordinator/process-engineering/ledger-origins-2026-12-28/evidence/chains,
+  coordinator/process-engineering/ledger-origins-2026-12-28/evidence/\
+  by-part.md"
+phases: 108, 109, 110
+kind: >-
+  a study of the way of working, one verdict over several aims, remedies before
+  the cause
