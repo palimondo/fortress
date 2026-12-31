@@ -27,6 +27,7 @@ failed = []
 CLOUD, HEADLESS = '11111111-1111-5111-8111-111111111111', '33333333-3333-4333-8333-333333333333'
 WORKER, READER, CLONE, RUNG, LATER = 'a1111111111111111', 'a2222222222222222', 'a3333333333333333', 'a4444444444444444', 'a5555555555555555'
 RULE, NEWER = 'Where the brief and the skill differ, the brief holds.', 'Where they differ, the brief of the rung holds over the skill.'
+LISTED = 'List each open gap beside your section, and say why it stays.'
 FINDING = 'Of the nine lanterns that were counted in the cellar, seven had lost their wick.'
 
 
@@ -91,9 +92,9 @@ def commit(repo, when, message, **files):
 def world(repo):
     """The transcripts: the curator asks, a worker writes a rule and commits it, a second worker words it anew, a run's rung reads it,
     a clone reports, and the coordinator tells the curator."""
-    first = commit(repo, at(6, 30), 'The rule of the brief', explorations__rule='# Rules\n\n' + RULE + '\n')
-    second = commit(repo, at(26, 30), 'The rule in other words', explorations__rule='# Rules\n\n' + NEWER + '\n')
-    third = commit(repo, at(56, 30), 'The rule goes', explorations__rule='# Rules\n\nNothing.\n')
+    first = commit(repo, at(6, 30), 'The rule of the brief', explorations__rule='# Rules\n\n' + RULE + '\n', **{'explorations__batch-1': LISTED + '\n'})
+    second = commit(repo, at(26, 30), 'The rule in other words', explorations__rule='# Rules\n\n' + NEWER + '\n', **{'explorations__batch-2': 'Build it.\n' + LISTED + '\n'})
+    third = commit(repo, at(56, 30), 'The rule goes', explorations__rule='# Rules\n\nNothing.\n', **{'explorations__batch-3': 'Build it well.\n'})
     main = [
         said(1, at(0), 'Tell the workers which text wins.'),
         answer(2, at(1), use('c1', 'Agent', description='Write the rule', prompt='Write a rule for workers.\n\nSay which text wins.')),
@@ -121,11 +122,14 @@ def world(repo):
         result(103, at(2, 5), 'w1', '     1\tThe brief is the only authority, whatever the skill says.', dict(file=dict(startLine=1, numLines=1, totalLines=1)), by=102),
         answer(104, at(6), use('w2', 'Write', file_path='/home/user/fortress/explorations/rule.md', content='# Rules\n\n' + RULE + '\n')),
         result(105, at(6, 5), 'w2', 'File created', by=104),
+        answer(110, at(6, 10), use('w5', 'Write', file_path='/home/user/fortress/explorations/batch-1.md', content=LISTED + '\n')),
+        result(111, at(6, 12), 'w5', 'File created', by=110),
         answer(106, at(6, 20), use('w3', 'Bash', command="git add explorations/rule.md && git commit -q -m 'The rule of the brief' -- explorations/rule.md", description='Commit it')),
         result(107, at(6, 40), 'w3', '', by=106),
         answer(108, at(7), use('w4', 'SubagentHandback', message='The rule is in explorations/rule.md. It is short and plain now.')),
         result(109, at(7, 5), 'w4', 'Handed back', by=108)]),
         READER: (dict(agentType='general-purpose', description='Word the rule anew', toolUseId='c2', model='opus'), [
+            {'type': 'attachment', 'uuid': uid(200), 'timestamp': at(20), 'attachment': {'type': 'queued_command', 'prompt': 'Go.', 'origin': {'kind': 'unclassified'}, 'timestamp': at(20), 'forwardedIntent': {'lineage': uid(6)}}},
             {'type': 'user', 'uuid': uid(201), 'timestamp': at(21, 5), 'message': {'role': 'user', 'content': 'The rule in explorations/rule.md is unclear. Word it anew.'}},
             answer(202, at(22), use('r1', 'Bash', command='cat explorations/rule.md', description='Read the rule')),
             result(203, at(22, 5), 'r1', '# Rules\n\n**Where the brief** and the `skill` differ,\nthe brief holds.', by=202),
@@ -196,6 +200,7 @@ def main():
         check('a lens says what it is in its first line', {x: y for x, y in lenses.lines(glob.glob(root + '/a/workbench/flow/*.jsonl')[0])[0].items() if x in ('lens', 'of', 'part', 'on')},
               dict(lens='flow', of=CLOUD, part='start', on={}))
         check('a worker\'s task names the record that launched it', kinds(WORKER, 'told')[0]['about'], [rec(2)])
+        check('a message of the curator\'s that the harness copied to a worker is no task', ([r['about'] for r in kinds(READER, 'forwarded')], kinds(READER, 'told')[0]['about']), ([[rec(6)]], [rec(7)]))
         check('a file that a worker read stands with its place', (kinds(READER, 'read')[0]['file'], kinds(READER, 'read')[0]['id']), ('explorations/rule.md', rec(202)))
         check('a commit that git printed nothing about is found by its time and title', [(r['commit'], r.get('sure')) for r in kinds(WORKER, 'committed')], [(first, 'by time and title')])
         check('a commit whose hash came back is recorded', [(r['commit'], r.get('sure')) for r in kinds(READER, 'committed') + [r for r in found if r['how'] == 'committed' and 'agentId' not in r]], [(second, None), (third, None)])
@@ -214,6 +219,7 @@ def main():
         check('... with the brief of a run that took it over', 'told to ' + RUNG in said_of)
         check('... and that he was never told', 'to the curator: never' in said_of)
         check('from the later wording up to the older one', rec(104) in ask('origin', NEWER) and 'took those out' in ask('origin', NEWER))
+        check('a line that the next file of its kind did not take over', '. %s not taken over from batch-2.md into explorations/batch-3.md' % third[:10] in ask('origin', LISTED))
         check('words that nobody wrote', 'no transcript holds these words' in ask('origin', 'a purple giraffe sings about dispatch'))
         check('a line of a file on main', '§ "Nothing."' in ask('down', 'explorations/rule.md:3') or ask('down', 'explorations/rule.md:3'), True)
         told_of = ask('up', 'Seven of nine lanterns in the cellar had lost their wick, says the clone.')
@@ -267,8 +273,13 @@ def main():
 
 # The answers of the hand searches: the question, and what has to stand in the answer.
 KNOWN = [
-    ('origin', 'It is the whole of what is asked', ['ca2a297c-d6f6', 'a97ab1ee45703a9e3', '8dd2a483-174a', '256df07e50', 'ac7a3651bcab55185', 'e26f6a9bd4', 'af119126ac']),
-    ('origin', 'Where the brief and the skill differ, the brief holds', ['764af7ac-84b3', 'aaa2dacc2aafa7d42', 'e020159857']),
+    ('origin', 'It is the whole of what is asked', ['ca2a297c-d6f6', 'a97ab1ee45703a9e3', '8dd2a483-174a', '256df07e50', '9fabda24-00df', 'ac7a3651bcab55185', 'e26f6a9bd4', 'af119126ac']),
+    ('origin', 'Where they differ from the fortress-repo skill, they hold', ['764af7ac-84b3', 'aaa2dacc2aafa7d42', '0b12e824-bfa3', 'e020159857', 'c30fc9a2-fc46', 'e26f6a9bd4']),
+    ('origin', 'Each open row that cites a file you edited, beyond your section\'s, and why it stays', ['a1c8bb1ad966d86a7', '6bd65e9026', '64b86bac61 not taken over from CLIMB-BATCH-42.md', 'a1a922aaa333f8942']),
+    ('origin', 'none takes an open row beyond its section\'s, whatever file it edits', ['b81a4e33d7', '5991b438-7bbc', 'a1a922aaa333f8942', '1895a7a9-cc4e']),
+    ('touched', '3240bf5a4e', ['ae87bf1258bf6df64', 'd8e05df4-d86c']),
+    ('touched', 'b81a4e33d7', ['a1a922aaa333f8942', '1895a7a9-cc4e']),
+    ('up', 'In 35 the case had failed in the same way before, so the repair only stopped short.', ['38a4ed77-a949', '992f6963-b927', 'a76739debc8cd0156', 'c503d060-dbf7', '222a5dbd-cd74', 'e366a411-8ce1']),
 ]
 
 

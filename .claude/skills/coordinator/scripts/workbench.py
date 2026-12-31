@@ -51,16 +51,18 @@ post-mortem or one question. It joins the conversation and the lenses, and store
   workbench.py --file-at explorations/coordinator/PLAN.md 2026-12-22T08:01        a file as main held it then
   workbench.py --raw 16e74bff --next 2       the raw record of an ID, and the two after it, in --limit characters (20000)
 
-  Along the chain from the curator over the coordinator to the workers and back, by the lens "flow" (flow.py, trace_flow.py):
-  workbench.py --origin 'words of a sentence'   who first typed it, by whose order, out of which words, and each later place that
-                                             took it over, changed or dropped it; also --origin FILE:LINE, a line on main
-  workbench.py --agent a18717b01acbdde99     what a worker was told and by whom, had in hand, wrote, and where that went; of a
+  Along the chain from the curator over the coordinator to the workers and back, by the lens "flow" (flow.py, trace_flow.py).
+  "inferred" marks a link that rests on equal words or on the time; any other is recorded. --all leaves nothing out:
+  workbench.py --origin 'the brief holds, and it says so where it does'       who first typed a sentence, on whose order, out of
+                                             which words, and each later place that took it over, changed or dropped it.
+                                             FILE:LINE asks the same of a line on main
+  workbench.py --agent a1a922aaa333f8942     what a worker was told and by whom, had in hand, wrote, and where that went; of a
                                              run (wf_...), a line for each agent
-  workbench.py --touched FILE|COMMIT         the agents that wrote it, and those that read it afterwards
-  workbench.py --up X, --down X              from words, an ID, an agent, a run, a file or a commit: up to the curator's
-                                             message at the top of the chain, or on to those who received it
-                                             All five are short, and --all leaves nothing out. "inferred" marks a link that
-                                             rests on equal words or on the time; any other is recorded
+  workbench.py --touched explorations/coordinator/batch-roles/rung.md         who wrote a file, or a commit, and who read it
+                                             afterwards
+  workbench.py --up c503d060                 from words, an ID, an agent, a file or a commit, step by step up to the curator's
+                                             message at the top of the chain
+  workbench.py --down 45b9e9c7               from the same on to those who received it
 
   For a study, stage by stage:
   workbench.py --share 12bcb268              a context, or a stretch ID..ID, for a reader who is not to know its date,

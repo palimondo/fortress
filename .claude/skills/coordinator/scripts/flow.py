@@ -3,7 +3,8 @@
 index that answers from it. No model reads anything. trace_flow.py asks it; its commands are workbench.py's: --origin, --agent,
 --touched, --up and --down.
 
-  flow.py --build        everything anew, from every raw transcript: minutes, so run it in the background
+  flow.py --build        everything anew, from every raw transcript, as after a change of this file: 8 to 17 minutes, so run it in
+                         the background. The index that stands answers until it ends
   flow.py --grow [held]  what the transcripts and git got since: about a second. Each question does this first. held: the caller
                          holds the backup's lock
   flow.py --state        up to when it reaches, and how large it is
@@ -381,7 +382,7 @@ class Index:
 
     def open(self):
         if not os.path.exists(self.path):
-            raise SystemExit('workbench.py: there is no index yet. Make it, some ten minutes in the background: python3 %s/flow.py --build' % HERE)
+            raise SystemExit('workbench.py: there is no index yet. Make it, 8 to 17 minutes in the background: python3 %s/flow.py --build' % HERE)
         self.db = sqlite3.connect(self.path, timeout=30)
         self.db.execute('pragma mmap_size=2000000000')
         return self

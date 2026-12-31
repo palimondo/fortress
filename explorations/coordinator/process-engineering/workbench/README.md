@@ -12,7 +12,7 @@ It exists because each study so far took its material out of the raw transcripts
 
 - **The raw transcript,** `GUID.jsonl`. Nothing changes it.
 - **The conversation,** `workbench/conversation/`: a filter over the transcript, one file for each part between two compactions. `conversation.py` makes it.
-- **The lenses,** a folder each beside it: `files`, `commits`, `runs` and `workers` by a script, `annotations` and `glosses` by readers, and what each study adds. In every folder, the same part has the same file name, and the lines join by the records' own IDs. `lenses.py` keeps them.
+- **The lenses,** a folder each beside it: `files`, `commits`, `runs` and `workers` by a script, `annotations` and `glosses` by readers, and what each study adds. In every folder, the same part has the same file name, and the lines join by the records' own IDs. `lenses.py` keeps them. `flow`, on trial, reaches into the workers' transcripts, and has an index that finds a sentence in all of them (`DESIGN.md`, section 4).
 - **The outputs,** by `workbench.py`: a print, a number, a page for the phone, a share for a reader, lenses joined. They are not stored.
 
 After each backup, `grow.py` appends to the conversation and to the four lenses what came since.

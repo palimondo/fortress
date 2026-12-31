@@ -142,23 +142,18 @@ class Trace:
         kind = 'coordinator' if flow.origin(r) or flow.origin(r.get('attachment') or {}) else 'worker'
         return '\n\n'.join(t for h, t in flow.Reader(kind, history=lambda: None).read(r)[0] if how in (None, h) or how in ('told', 'sent', 'got', 'came', 'page', 'given')) if r else ''
 
-    def places(self, words, until=None):
+    def places(self, words):
         """Every record in which these words stand side by side, in order of time."""
-        if not words:
-            return []
-        return self.standing(tuple(words))
+        return self.standing(tuple(words)) if words else []
 
     @functools.lru_cache(500)
     def standing(self, words):
         return [dict(zip(('block', 'record', 'how', 'agent', 'rec', 'ts'), (b, r, HOW[h], a, rec, ts))) for b, r, h, a, rec, ts in self.x.rows(
             'select p.block, r.n, p.how, r.agent, r.rec, r.ts from words w join places p on p.block = w.rowid join records r on r.n = p.record where words match ? order by r.ts, r.n', '"%s"' % ' '.join(words))]
 
-    def weight(self, word):
-        """How much a word tells: rare words more."""
-        return self.weights(word)
-
     @functools.lru_cache(None)
-    def weights(self, word):
+    def weight(self, word):
+        """How much a word tells: a rare one more."""
         self.x.db.execute('create virtual table if not exists temp.vocabulary using fts5vocab(main, words, row)')
         n = self.x.one('select doc from temp.vocabulary where term = ?', word) or 0
         return math.log(1 + self.all / (1 + n))
@@ -302,7 +297,8 @@ class Trace:
             there = None
             if not after:
                 old_text = self.blob(old).decode('utf-8', 'replace')
-                text = '\n'.join(x for x in self.blob(new).decode('utf-8', 'replace').split('\n') if x not in set(old_text.split('\n')))
+                there_before = set(old_text.split('\n'))
+                text = '\n'.join(x for x in self.blob(new).decode('utf-8', 'replace').split('\n') if x not in there_before)
                 share, _, where = self.likeness(' '.join(before))(text)
                 if share < .6:      # perhaps the same commit put it into another file, in other words
                     text = self.lines_of(commit, '+')
@@ -313,7 +309,7 @@ class Trace:
                     there = there if len(there) < 3 * (where[1] - where[0]) else text[slice(*where)]
                     after = tuple(words_of(there))
                     known.append(after)
-            out.append((commit, ct, 'came in' if not before else 'changed' if after else 'dropped', ' '.join(before or ()), there or ' '.join(after or ())))
+            out.append((commit, ct, 'came in' if not before else 'changed' if after and after != before else 'dropped', ' '.join(before or ()), there or ' '.join(after or ())))
         return out
 
     @functools.cached_property
@@ -321,12 +317,23 @@ class Trace:
         return set(lenses.git('rev-list', '--since=' + flow.SINCE, 'main').stdout.decode().split())
 
     def committers(self, commit):
-        """The agents that made a commit, each with the record and how that is known."""
-        return [(self.agent(a), rec, json.loads(more or '{}').get('sure')) for a, rec, more in self.x.rows("select agent, rec, more from joints where hash = ? and how = 'committed' order by ts", commit)]
+        """The agents that made a commit, each with the record and how that is known. If no call of git shows it, a script made it:
+        then it is the one who typed its title shortly before, or whose tool first printed the title."""
+        those = [(self.agent(a), rec, json.loads(more or '{}').get('sure')) for a, rec, more in self.x.rows("select agent, rec, more from joints where hash = ? and how = 'committed' order by ts", commit)]
+        if those:
+            return those
+        at, title = self.x.db.execute('select at, subject from commits where hash = ?', (commit,)).fetchone()
+        near = [(p, seconds(p['ts']) - at) for p in self.places(words_of(title)[:12])] if len(words_of(title)) > 2 else []
+        for word, some in (('it typed the title', [p for p, late in near if p['how'] in TYPED and -900 < late < 60][-1:]), ('its tool printed the title first', [p for p, late in near if p['how'] == 'came' and -5 < late < 120][:1])):
+            if some:
+                return [(self.agent(p['agent']), p['rec'], 'by time: ' + word) for p in some]
+        return []
 
     def by(self, commit):
-        those = self.committers(commit)
-        return 'by ' + '; '.join(dict.fromkeys(self.called(a) + (' (inferred %s)' % sure if sure else '') for a, _, sure in those[:2])) if those else 'by an unknown hand: no transcript shows the commit'
+        those = {}
+        for a, _, sure in sorted(self.committers(commit), key=lambda x: bool(x[2])):
+            those.setdefault(self.called(a), sure)
+        return 'by ' + '; '.join(who + (' (inferred %s)' % sure if sure else '') for who, sure in list(those.items())[:2]) if those else 'by an unknown hand: no transcript shows the commit'
 
     # ---- one step up ----
 
@@ -358,7 +365,7 @@ class Trace:
     def told_by(self, a):
         """Who launched an agent, with the record: (agent, rec, ts, how sure)."""
         if a['launch']:
-            ts = self.x.one('select ts from joints where rec = ? and agent = ?', a['launch'], a['parent'])
+            ts = self.x.one('select ts from joints where rec = ? and agent = ?', a['launch'], a['parent']) or self.x.one('select ts from records where rec = ? and agent = ?', a['launch'], a['parent'])
             return self.agent(a['parent']), a['launch'], ts, None
         if a['kind'] == 'headless':     # no field names its launcher: the shell call that was running when it began
             for agent, rec, ts in self.x.rows('select r.agent, r.rec, r.ts from records r where r.ts between ? and ? and r.agent != ? order by r.ts desc limit 400', conversation.iso(seconds(a['start']) - 900), a['start'], a['n']):

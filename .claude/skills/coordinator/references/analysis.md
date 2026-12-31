@@ -48,7 +48,15 @@ A time below can be a day, a minute, or `now`. Two of them give a span.
     $W --file-at PATH TIME                    a file as main held it then
     $W --rows FROM TO                         the lines of a span in the transcript's own fields, for jq
 
-- The tests: `python3 .claude/skills/coordinator/scripts/test_workbench.py /home/user/fortress-transcripts-blinded/workbench`, about two minutes. With the folder named, they also make the numbers of earlier studies again.
+**Who first wrote a sentence, and what became of it, is asked here too,** also when a worker wrote it. Before, such a search took a strong model twelve minutes. An answer takes seconds, is short, and says "inferred" where a link rests on equal words or on the time alone. `--all` leaves nothing out.
+
+    $W --origin 'words of the sentence'       who first typed it, on whose order, from which words, and who took it over, changed or dropped it
+    $W --origin FILE:LINE                     the same of a line on main
+    $W --agent a18717b01acbdde99              what a worker was told, had in hand and wrote, and where that went; also a run (wf_...)
+    $W --touched FILE                         who wrote a file, or a commit, and who read it afterwards
+    $W --up X, --down X                       one end of the chain from words, an ID, an agent, a file or a commit
+
+- The tests: `python3 .claude/skills/coordinator/scripts/test_workbench.py /home/user/fortress-transcripts-blinded/workbench`, about two minutes. With the folder named, they also make the numbers of earlier studies again. Those of the last five commands: `test_flow.py` beside it.
 - `explorations/coordinator/tools/journal-text.py [--journal PATH] --out FILE FIELD LABEL...` copies a field of an agent's result out of a workflow run's journal.
 - A study that reads much of the talk: `references/workbench.md`.
 
