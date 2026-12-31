@@ -185,7 +185,7 @@ public final class ClassPlan {
         final boolean own;
         final int self;
         /** The name by which declarations overload each other: the declaration's, an operator parameter's at the instance. */
-        private String overloadName;
+        final String overloadName;
         /** Its static parameters, renamed by their places, with their bounds at the instance. */
         final List<StaticParam> places;
         /** The type of its parameters at the instance, its static parameters renamed by their places (Signature.besideSelf). */
@@ -256,8 +256,18 @@ public final class ClassPlan {
             return instance.replaceIn(functional.getReturnType().unwrap());
         }
 
+        /**
+         * Whether it sets what o reads.  The two are methods of one name by now
+         * (DesugaringVisitor), and an assignment of () runs the setter.  No overloads are so: the
+         * getter, which () reaches too, does not return the setter's ().
+         */
+        private boolean setterOf(Member o) {
+            return accessor(1) && o.accessor(0) && analyzer.equiv(result(), Types.VOID) && !analyzer.lteq(o.result(), Types.VOID);
+        }
+
         /** Whether some call hands over a number of values that both it and o take. */
         boolean meets(Member o) {
+            if (setterOf(o) || o.setterOf(this)) return false;
             int n = least(), its = o.least();
             return n == ANY || its == ANY || (n < its ? varargs != null : n == its || o.varargs != null);
         }
@@ -439,30 +449,10 @@ public final class ClassPlan {
             if (group == null) byName.put(m.overloadName, group = new ArrayList<Member>());
             group.add(m);
         }
-        for (List<Member> group : new ArrayList<List<Member>>(byName.values())) settersApart(group);
         reach(type, Collections.<WhereConstraint>emptyList());
         for (scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType> h :
                  CodeGen.hiddenByPlace(STypesUtil.overriddenNotProvided(type, inside)))
             if (!overriddenBy.containsKey(h._1())) overriddenBy.put(h._1(), h._4());
-    }
-
-    /**
-     * Takes the setters out of the declarations of one name.  They are methods with the name of
-     * their getter by now (DesugaringVisitor), and do not overload it: an assignment of () runs
-     * the setter.  What tells the two is that no overloads are so: the getter, which () reaches
-     * too, does not return the setter's ().
-     */
-    private void settersApart(List<Member> group) {
-        boolean read = false;
-        for (Member m : group) read |= m.accessor(0) && !analyzer.lteq(m.result(), Types.VOID);
-        if (!read) return;
-        List<Member> setters = new ArrayList<Member>();
-        for (Member m : group)
-            if (m.accessor(1) && analyzer.equiv(m.result(), Types.VOID)) setters.add(m);
-        if (setters.isEmpty()) return;
-        group.removeAll(setters);
-        for (Member m : setters) m.overloadName += " :=";
-        byName.put(setters.get(0).overloadName, setters);
     }
 
     /* The relations between two declarations of one name. */
