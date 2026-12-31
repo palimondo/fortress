@@ -59,11 +59,12 @@ method: >-
   script checked that none of the 203 was missing there.
 worked: >-
   The profile, `coordinator/curator-profile/PROFILE.md`, has 8.8K characters.
-  The coordinator reads it once after each boot, before it explains something
-  or puts a question, and the skill says so since the same evening. One fault
-  was found when the first version was made: it had taken over a false
-  statement of the coordinator's, that microGPT's matrices are not square, and
-  this was corrected.
+  The coordinator reads it once after each boot, the reading of its notes that
+  follows a compaction, before it explains something or puts a question. The
+  coordinator's skill says so since the same evening. One fault was found when
+  the first version was made: it had taken over a false statement of the
+  coordinator's, that microGPT's matrices are not square, and this was
+  corrected.
 open: Whether explanations got better by it had not been seen.
 from:
   matter: d8df11a0-5203.2 ed32d19b-dc80.2 8cdc8c2a-cbc4.2 81a3f683-240f.1

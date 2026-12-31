@@ -10,10 +10,12 @@ matter: >-
   and asked how anybody works with it. Unlike FACTS and POSITIONS, it had never
   been consolidated.
 wrong: >-
-  PLAN had 510K characters. The coordinator read its first section of 1K at
-  each boot, and a brief named the sections that a worker needed. Nobody read
-  it whole. The lists of what each of ten batches had left for the curator's
-  review took 197K alone.
+  PLAN had 510K characters when the curator asked, and 519K when it was
+  consolidated in the night after, since batch 15 had landed in between. The
+  coordinator read its first section of 1K at each boot, the reading of its
+  notes at the start of a session and after a compaction, and a brief named the
+  sections that a worker needed. Nobody read it whole. The lists of what each
+  of ten batches had left for the curator's review took 197K alone.
 why: >-
   A Sonnet worker mapped the file line by line. It gave each item a status,
   with the decision, the commit or the row of the gap ledger that shows it, and
@@ -38,24 +40,26 @@ method: >-
   text also stands in another place, PLAN keeps one line with what is asked,
   its default and a pointer, and anything that only PLAN had moves to that
   place. A closed item goes word for word into a new file, PLAN-history, under
-  its old heading, and a script extracts it so that nothing is typed anew. A
-  built phase or batch becomes at most one line with its commit. An item that
-  cannot be classified stays as one line, with the reason, in a group "Not
-  classified, to check". The estimate is no cap, since an open item keeps what
-  a reader needs to act on it.
+  its old heading, and so does the longer text of an open item that is cut to
+  one line. A script extracts both, so that nothing is typed anew. A built
+  phase or batch becomes at most one line with its commit. An item that cannot
+  be classified stays as one line, with the reason, in a group "Not classified,
+  to check". The estimate is no cap, since an open item keeps what a reader
+  needs to act on it.
 
-  3. What others hold on to stays: the numbers of the questions, gaps and all,
-  and the headings that the batch script looks up. The review queue's 229
-  references were changed from line numbers to a heading and an item. The 313
-  in other files were left, and the head of PLAN names the commit in which they
-  can be read.
+  3. What others hold on to stays. Each question for the curator keeps its
+  number, although the numbering then has holes, since other files cite the
+  numbers. The headings that the batch script looks up keep their wording. The
+  review queue's 229 references were changed from line numbers to a heading and
+  an item. The 313 in other files were left, and the head of PLAN names the
+  commit in which they can be read.
 
   4. The missing step goes into the rules of a landing: what the batch built or
   answered, and what is found stale, moves to PLAN-history, and an open item
   whose text stands elsewhere shrinks to one line. The same worker wrote it
   into the batch manual (`coordinator/climb-batch-workflow.md`), and the skill
-  writer took it, shortened, into the landing's steps in the coordinator's
-  skill on the same day.
+  writer, the worker that edits the skills, took it, shortened, into the
+  landing's steps in the coordinator's skill on the same day.
 
   5. A script checks that every line of the old PLAN stands in PLAN or in its
   history. The coordinator then looks whether an open item went to the history

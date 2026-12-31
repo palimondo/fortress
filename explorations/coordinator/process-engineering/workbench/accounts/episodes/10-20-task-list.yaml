@@ -34,8 +34,9 @@ method: >-
 
   - No text of the project mentions the list. The agents begin by themselves,
   and the more to-dos the first reminder shows, the more of them do: 2 of 6
-  with an empty list, 24 of 25 with more than 120 entries. Dates and versions
-  changed along with this, so the study called it no proof.
+  with an empty list, 24 of 25 with more than 120 entries. The longer lists
+  were also those of the later batches, so the study did not take this as
+  proof.
 
   - 97 percent of the entries that an agent saw were those of other agents.
 
@@ -58,7 +59,7 @@ done: >-
   compaction makes the coordinator forget it, as after the first clearing. It
   is a step for the coordinator and no rule for the agents.
 
-  The coordinator asked for a yes to this line in the skill. The answer was
+  The coordinator asked for a yes to this line in its skill. The answer was
   "Sure. Go ahead.", under the quote of another question, one that the curator
   had already answered. The coordinator took it as the yes to the line, said so
   in its reply, and the curator did not object.

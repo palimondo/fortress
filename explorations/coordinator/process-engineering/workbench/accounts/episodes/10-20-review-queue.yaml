@@ -1,8 +1,9 @@
 episode: >-
-  Review queue, the review list with what batches decided by themselves and the
-  curator judges later: it grew to 189 items and faster than it was worked off,
-  since no item said by when it is needed; a worker gave each one the point of
-  the work that needs it, and only seven were due
+  Review queue, the one file into which the review lists of all batches go,
+  with what the batches decided by themselves and the curator judges later: it
+  grew to 189 items and faster than it was worked off, since no item said by
+  when it is needed; a worker gave each one the point of the work that needs
+  it, and only seven were due
 when: 2026-10-20
 matter: >-
   A choice that a batch makes where the record says nothing lands with a
@@ -38,7 +39,7 @@ done: >-
   work comes before that piece. The ones that nothing needs go on one page for
   each phase, which the curator skims, marking what should be opened again. And
   at each landing only what changes one of the curator's decisions or microGPT
-  is put to the curator, so that the list grows less.
+  is put to the curator, so that the queue grows less.
 
   The curator took this way for the items of the running batch, and wanted to
   decide about the rest after that.
@@ -46,19 +47,21 @@ worked: >-
   Ten items were stale, since later decisions or repairs had answered them. Of
   the other 179, 7 were needed by the batch that was running, 22 by a named
   later piece of work, 12 before the switch-over, 9 before microGPT compiles
-  and 1 before it is fast. 128 were needed by nothing. So the list had looked
+  and 1 before it is fast. 128 were needed by nothing. So the queue had looked
   long and overdue, and seven items were due.
 
   The look at the sources also found two choices that went against a decision
-  of the curator, one on the team's demo programs and one on operations of
-  lists. By the skill such a thing goes to the curator at once and not on a
-  list. The coordinator had just proposed to put the one on lists with those
-  that are never needed.
+  of the curator, one on the team's demo programs and one on the library's
+  operations for lists. By the coordinator's skill such a thing goes to the
+  curator at once and not into the queue. The coordinator had just proposed to
+  put the second of the two with those that are never needed.
 open: >-
   One of the seven was settled by another answer of that day. Of the other six
   only the first was put to the curator that day, and three attempts did not
   make it clear what there was to decide. How the other 172 reach the curator
-  was not decided.
+  was not decided. The ten items that the landing of batch 20 added on that day
+  carry the line on when they are needed too, but no step in the instructions
+  for a landing asked for it.
 from:
   matter: 08e339b2-bde5.1,2,10 5991ebcf-a021.3
   wrong: dd68f4ea-b926.1,2 08e339b2-bde5.3,4,5
@@ -69,7 +72,8 @@ from:
     a9e2b8d7-c8d3.1,2
   worked: 6ce5ba62-0b06.8,13,14 dd68f4ea-b926.9
   open: 1aa8494d-6884.1,2 85818fdb-9d63.4 a9e2b8d7-c8d3.2
-commits: 4968ba966a the sorted queue
+commits: >-
+  4968ba966a the sorted queue, bd33a2f8bd the items of batch 20's landing
 workers: aa49abd5c9e00bfe9 the sorting
 docs: coordinator/review-queue.md
 phases: 53

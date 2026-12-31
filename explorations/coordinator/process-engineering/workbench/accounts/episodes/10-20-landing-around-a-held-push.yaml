@@ -47,8 +47,9 @@ worked: >-
   The gate had passed on the same code, so nothing had to be undone. The review
   found that both rungs followed the curator's decisions.
 open: >-
-  A restart of the machine can lose the scratch file with the IDs. They can
-  then be found on the server.
+  A restart of the machine can lose the scratch file. The IDs of the check-ins
+  can then be had again from the platform that delivers these scheduled
+  messages, by its tool `list_triggers`.
 from:
   matter: d561c919-fb12.4 edae0677-2587.3,4,5,8
   wrong: d561c919-fb12.1,2,3,4 205cf687-b552.12,15 a915ef3c-73d5.3,5,7,8

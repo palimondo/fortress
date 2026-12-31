@@ -33,17 +33,19 @@ method: >-
 worked: >-
   The single commands took 7 h 51 min, 17.5 percent of the time in commands and
   6.4 percent of the workers' time. Running a one-line program with the
-  interpreter takes 3.0 s, starting a bare JVM 0.04 s. So a resident compiler
-  would save at most 2 h 13 min, 1.8 percent of the workers' time. Suites,
-  builds and the checker's runs over the library took 47.8 percent of the time
-  in commands, and there only a faster checker helps, which a batch was already
-  working on.
+  interpreter takes 3.0 s, starting a bare JVM 0.04 s. The study took the 3.0 s
+  as the start-up of each of the 2,682 single commands, with each round of a
+  loop counted where the command shows how many there are. So a resident
+  compiler would save at most 2 h 13 min, 1.8 percent of the workers' time.
+  Suites, builds and the checker's runs over the library took 47.8 percent of
+  the time in commands, and there only a faster checker helps, which a batch
+  was already working on.
 
   The curator wanted the result recorded so that nobody tries it again unless
   something changes. The number became a fact (F-234) and the refusal a
-  decision with its condition (P-150): it is weighed again if that share grows
-  much, for example when programs are compiled often after the switch-over. No
-  limit was set for "much".
+  decision with its condition (P-150): it is weighed again if the share that it
+  would save, the 1.8 percent, grows much, for example when programs are
+  compiled often after the switch-over. No limit was set for "much".
 from:
   matter: 7c773a1b-6527.1,2,3,4
   wrong: 1dd549e0-232e.1,4,6,7 ce3e3c57-72fb.1

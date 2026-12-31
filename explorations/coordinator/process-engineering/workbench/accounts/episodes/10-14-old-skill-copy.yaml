@@ -7,9 +7,10 @@ episode: >-
 when: 2026-10-14
 matter: >-
   After a compaction, when a summary has replaced the long conversation, a hook
-  tells the coordinator to boot by its skill. On the evening before, the skill
-  had been written anew from scratch, and its part `references/boot.md` had
-  become a section of the skill's main file.
+  tells the coordinator to boot by its skill, which means to read its notes
+  anew. On the evening before, the skill had been written anew from scratch,
+  and its part `references/boot.md` had become a section of the skill's main
+  file.
 wrong: >-
   The boot began with an attempt to read `references/boot.md`, and the file
   does not exist. The curator saw this for the second time and wanted the cause

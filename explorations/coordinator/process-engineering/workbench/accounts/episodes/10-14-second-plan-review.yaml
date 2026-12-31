@@ -20,25 +20,26 @@ why: >-
   had been dissatisfied with Fable, which wanted to keep everything as it was,
   and had allowed Opus checks in its place. The coordinator took this for all
   reviews. As a general line, "An Opus worker is enough for a check", it also
-  stood in the new skill. For batch 15 the coordinator then repeated what it
-  had done for batch 14.
+  stood in the coordinator's new skill. For batch 15 the coordinator then
+  repeated what it had done for batch 14.
 done: >-
   Fable reviewed batch 14's plan before the launch. It was told to read the
   Opus review first, to build on it and to change only what was wrong. In the
-  skill, the line on Opus moved to the part on consolidations, and one Fable
-  review of each batch's plan was written in.
+  coordinator's skill, the line on Opus moved to the part on consolidations,
+  and one Fable review of each batch's plan was written in.
 
-  The curator then thought that two steps might be worth keeping, if the path
-  that Opus scouts makes Fable's review cheaper. A Sonnet worker took from the
-  transcripts, for each plan review since batch 6, the model, the tokens
-  written, the minutes, the number of changes and the size of the plan.
+  The curator then thought that both reviews might be worth keeping, if Fable's
+  gets cheaper because Opus has gone over the plan before it. A Sonnet worker
+  took from the transcripts, for each plan review since batch 6, the model, the
+  tokens written, the minutes, the number of changes and the size of the plan.
 worked: >-
   Ten Fable reviews with no other before them wrote 486K tokens in the median
   and made 11.5 changes. The Opus review of batch 14 wrote 495K and made 12
   changes, the one of batch 15 wrote 473K and made 10. Fable after Opus wrote
-  385K with 6 changes for batch 14, and 722K for batch 15. So the scouting
-  saved nothing that shows. Against the limits, an Opus review costs about a
-  third of Fable's.
+  385K with 6 changes for batch 14, which is below that median, and 722K with 5
+  changes for batch 15, which is far above it. So the two together show no
+  saving by the Opus review before them, and its own tokens came on top.
+  Against the limits, an Opus review costs about a third of Fable's.
 
   The second look of the Opus worker at batch 14 wrote another 608K tokens for
   6 changes. 496K of these went into reading its whole context again, since the
@@ -74,6 +75,7 @@ workers: >-
   a9e576dc85906ec59 batch 14's plan by Opus, a6f722cae8dfce0e2 by Fable,
   a570fdb6168d041b0 batch 15's by Opus, a0f5ddf83b0698508 by Fable,
   a10e141cbe0276c4b batch 16's by Fable, aa24fc31680badccd the measurement
-docs: coordinator/climb-batch-14-review.md
+docs: >-
+  coordinator/climb-batch-14-review.md, coordinator/climb-batch-15-review.md
 phases: 50
 kind: cost of a batch, a checking role twice, a remark taken for a rule

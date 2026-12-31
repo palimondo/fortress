@@ -36,9 +36,10 @@ why: >-
   another rule said to offer no option that does nothing. And the list of the
   decisions that belong to the curator held one that "answers a cross-area
   question" and one that "chooses among ways that the record does not settle".
-  Besides, by a rule of the record, a change that goes against the wording of
-  the specification was the curator's to decide. The second question came by
-  that rule, although all evidence pointed one way.
+  For the second question the coordinator gave this ground: its answer rewrites
+  a sentence of the specification against its wording, and it touches the
+  specification, the library and the interpreter at once. By the record's rule
+  that made it the curator's to decide, although all evidence pointed one way.
 
   The third ask came from a gap in what the first one had said. The first
   rested on a ruling by a Fable worker, by which every library type that
@@ -61,22 +62,26 @@ done: >-
   and one that the principles do not settle. Such an ask starts with a short
   primer in plain words with a Fortress example. The three principles were
   nothing new to the curator, since they are among the nine steps by which
-  forks were already investigated (the skill lists them in
-  `references/road.md`).
+  forks were already investigated (the coordinator's skill lists them in its
+  part `references/road.md`).
 
-  On the same day the skill writer put this into the coordinator's skill, for
-  forks of every kind and not only for type systems. The fourth part of an ask
-  became "How the options weigh against each other: what each gains, and what
-  it gives up, next to the others". "Answers a cross-area question" left the
-  list. A cold read of the changed lines gave 31 remarks, and 29 were followed.
+  On the same day the skill writer, the worker that edits the skills, put this
+  into the coordinator's skill, for forks of every kind and not only for type
+  systems. The fourth part of an ask became "How the options weigh against each
+  other: what each gains, and what it gives up, next to the others". "Answers a
+  cross-area question" left the list. A cold read of the changed lines, by a
+  fresh worker, gave 31 remarks, and 29 were followed.
 not_taken: >-
   A stricter line for the skill: never to give the wording of an entry or a
   ruling as the curator's words, even where it records the curator's choice.
   The skill writer had put it in place of an older line. The curator feared
   that it would lead to dictated ramblings being recorded word for word, and
-  asked whether the skill had not had such a rule already. It had two. So the
-  coordinator called its slip in the third ask a breach of a rule and no gap in
-  the skill, and had the old line put back.
+  asked whether the skill had not had such a rule already. It had two. One was
+  the older line, never to quote an entry's bold title as the curator's words.
+  The other was to keep a proposal of the coordinator's marked as its own until
+  the curator says yes. So the coordinator called its slip in the third ask a
+  breach of a rule that stood there already, and no gap in the skill, and had
+  the older line put back word for word.
 worked: >-
   The coordinator settled the third question itself, in favour of the library
   as the team had written it, and the reviews of the batch's plan caught two
@@ -86,13 +91,18 @@ worked: >-
   to read.
 
   When batch 14 had landed, the coordinator put 2 of its 20 open items to the
-  curator and settled 18 itself, each with its ground on the report's page. One
-  of the two should not have come either. How to type a parameter of a local
-  function in the library followed from an earlier decision of the curator. The
-  curator did not recall it, and suspected that it was one of the coordinator's
-  defaults that they had once accepted. What was left was engineering, to make
-  the interpreter follow that decision without breaking six tests, and a probe
-  was sent to measure it.
+  curator and settled 18 itself, each with its ground, on the page that it
+  published as the batch's final report. One of the two should not have come
+  either. How to type a parameter of a local function in the library followed
+  from an earlier decision of the curator. The curator did not recall it, and
+  suspected that it was one of the coordinator's defaults that they had once
+  accepted. What was left was engineering, to make the interpreter follow that
+  decision without breaking six tests, and a probe was sent to measure it.
+open: >-
+  Whether a change against the wording of the specification comes to the
+  curator. The skill's new list does not name one, so by the list it comes only
+  if another point of it holds. PLAN still had "any change of semantics against
+  the spec" among the design forks at which work without the curator stops.
 from:
   matter: 96d7978e-9745.1,4 7176cccb-1f64.2 7ee153fb-5edf.3
   wrong: >-
@@ -107,7 +117,10 @@ from:
   worked: >-
     767eb128-17f9.4 58863075-735e.2 a9f440fa-03db.5 b1bedd46-80fc.2,3,4
     67a25362-71bf.10,11 e366033c-d8c7.4,5,6
-commits: cb9213556b the skill's new rules, c74f01d5a1 the cold read's remarks
+  open: d2fd2a99-3fba.3 6d122083-c895.2
+commits: >-
+  cb9213556b the skill's new rules and PLAN as it stood then, c74f01d5a1 the
+  cold read's remarks
 workers: >-
   a9e576dc85906ec59 the plan's review by Opus, a6f722cae8dfce0e2 the one by
   Fable, a65fdb4f85b8275df the cold read

@@ -6,11 +6,12 @@ episode: >-
 when: 2026-10-20
 matter: >-
   INDEX has a line for each note in the repository. By its skill the
-  coordinator reads it whole at each boot. The curator holds to that as the
-  guard against a repository into which one only writes: what no boot reads,
-  nobody will know to exist. The coordinator had proposed several times since
-  16 October to read only the last 60 lines, where new notes go, and to search
-  the rest. The curator had not answered, for want of data.
+  coordinator reads it whole at each boot, the reading of its notes at the
+  start of a session and after each compaction. The curator holds to that as
+  the guard against a repository into which one only writes: what no boot
+  reads, nobody will know to exist. The coordinator had proposed several times
+  since 16 October to read only the last 60 lines, where new notes go, and to
+  search the rest. The curator had not answered, for want of data.
 wrong: >-
   INDEX was the largest file that the boot read, and grew. The coordinator put
   it at 57K tokens.
@@ -49,14 +50,16 @@ worked: >-
   coordinator had not used it once. It drew from this that a search has to be
   tied to the moments that count, before each brief and each ask. The curator
   had also asked whether old notes should be retired from time to time. By the
-  coordinator's answer this was not needed, since a note that the boot does not
-  read costs nothing.
+  coordinator's answer this was not needed, since old notes cost nothing once
+  the boot no longer reads their lines in INDEX, which was what it was about to
+  propose.
 open: >-
   The coordinator meant to propose to the curator that the boot reads only the
   last 60 lines, and that INDEX is searched before each brief and each ask. It
-  did not put this on that day. The count sees only a note whose path is named.
-  A line that keeps the coordinator from starting the same work twice leaves no
-  trace.
+  wanted to ask this after the question on the review queue was answered, and
+  did not come to it on that day. The count sees only a note whose path is
+  named. A line that keeps the coordinator from starting the same work twice
+  leaves no trace.
 from:
   matter: 75038fd4-2d69.3 319f6bdf-5446.4 5e9ef4d4-8bc4.4 205cf687-b552.5,6,7
   wrong: c3e34b72-4b86.2

@@ -23,9 +23,10 @@ wrong: >-
 why: >-
   The length had been cut and the context with it. The coordinator took as
   known what the errors are errors of, that the ten asks came from a review of
-  three days in which the coordinator had run on Haiku, the smallest model, and
-  that none of them held up the next batch. The curator had asked where the
-  asks come from in the night before and had not kept the answer.
+  what the coordinator had done in the three days when it ran on Haiku, the
+  smallest model, and that none of them held up the next batch. The curator had
+  asked where the asks come from in the night before and had not kept the
+  answer.
 done: >-
   The coordinator wrote one message in four parts: the goal in two sentences,
   with what the count of errors counts; the remaining errors by cause, each in
@@ -35,11 +36,12 @@ done: >-
 
   The curator then doubted one line of it, by which a negative power raises an
   error. They remembered a decision that splits by case. It did: a whole number
-  to a negative power raises an error unless the result is whole, and a float
-  or rational number gives the fraction. The line had given one case for the
-  whole decision. The coordinator wrote the decision out again with an example
-  for each case. It also sorted the asks by kind, and said what the answers to
-  the first three had changed.
+  to a negative power raises an error unless the result is whole, so `2^(-1)`
+  does, and a float or rational number to a negative power gives the fraction,
+  so `2.0^(-1)` is `0.5`. The line had given one case for the whole decision.
+  The coordinator wrote the decision out again with an example for each case.
+  It also sorted the asks by kind, and said what the answers to the first three
+  had changed.
 worked: >-
   After these two messages the curator wanted to go through the asks, and
   answered the next one at the first reading. But they asked once more how it

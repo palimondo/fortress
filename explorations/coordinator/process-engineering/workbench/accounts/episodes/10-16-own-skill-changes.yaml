@@ -22,8 +22,9 @@ wrong: >-
   that this did not look like what had been agreed, and wanted to know what had
   been done.
 why: >-
-  The skill said that the skill writer puts each rule of the curator into the
-  skill. It said nothing about changes that the coordinator thinks of itself.
+  The coordinator's skill said that the skill writer puts each rule of the
+  curator into the skill. It said nothing about changes that the coordinator
+  thinks of itself.
 done: >-
   The coordinator listed the changes of the day in order, each with a link and
   with whose decision it was, and recommended to take its own ones back. The
@@ -38,17 +39,19 @@ done: >-
 
   So the rule has two halves. A change of how the coordinator and the curator
   work together is proposed in words first and made after the curator's yes.
-  This means what is said to the curator, the asks, the held list with the
-  points that the curator raised while reading, and the review list with what
-  batches decided by themselves. Any other change of a skill the coordinator
-  makes, and tells the curator when it lands: what changed, why, what it fixes,
-  and any risk to watch for.
+  That is a change of the rules for one of four things: what the coordinator
+  says to the curator, the asks, the held list with the points that the curator
+  raised while reading, and the review list with what batches decided by
+  themselves. Any other change of a skill the coordinator makes, and tells the
+  curator when it lands: what changed, why, what it fixes, and any risk to
+  watch for.
 not_taken: >-
   To say in the skill's description, or in its list of parts, which changes the
   coordinator may make by itself, as the curator had suggested. The coordinator
   advised against it: the description only decides when the skill is loaded,
   and the list only says where things stand. The rule went into the section on
-  the roles of the two, which is read each time.
+  the roles of the two, in the main file of the coordinator's skill, which is
+  read at each start.
 open: >-
   By its letter the rule leaves a change of how batches run, such as the rule
   on timing to which the curator had also objected, to the second half: made,
