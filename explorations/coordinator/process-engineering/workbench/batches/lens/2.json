@@ -1,0 +1,153 @@
+{
+ "batch": "2",
+ "theme": {
+  "theme": "Three small gaps in the compiled path: exported variables, fixed-size integer conversions, the exception TryAtomicFailure",
+  "aim": "It was to do what could be done without waiting for the array design, which was being written beside it and is the real path to microGPT. The exported variable was chosen because both microGPT programs export one and would hit the crash as soon as arrays exist; the other two were cheap gaps in the prelude.",
+  "came": "Compiled programs can read and assign a variable exported through an api, but only where the implementing component has the api's name; with a different name it still fails. The prelude has widen, narrow, unsigned and signed, with narrow throwing IntegerOverflow when the value does not fit, and a wrong NN32 to NN64 coercion of large values was corrected. TryAtomicFailure can be thrown and caught, but compiled tryatomic itself still fails; microGPT was not expected to move, since it stops on missing arrays.",
+  "left": "Open were variables exported by a component whose name differs from the api's, compiled tryatomic and abort, a catch body that uses the caught TryAtomicFailure, and the arrays microGPT needs.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {"plan": "explorations/coordinator/CLIMB-BATCH-2.md"},
+ "units": [
+  {
+   "unit": "2/X",
+   "title": "A variable exported through an api links",
+   "kind": "wall",
+   "landed": "landed",
+   "date": "2026-09-20",
+   "commits": ["4e4b802535"],
+   "subject": "A mutable variable imported through an api assigns and reads back when compiled",
+   "slug": "rung-export-var",
+   "sources": {"plan": "explorations/coordinator/CLIMB-BATCH-2.md:31", "report": "explorations/compile-ladder/rung-export-var/REPORT.md"},
+   "rows": [319, 320, 322, 324],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java": [25, 3, {"forVarRef": 12, "importedVarIsMutable": 9}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/STypeChecker.scala": [11, 0, {"isMutableName": 7, "STypeChecker": 4}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Operators.scala": [1, 1, {"checkExprOperators": 2}]
+   },
+   "tests": ["ExportVarRungX", "ExportVarRungXApi", "ExportVarRungXLib", "ExportVarRungXLibApi", "XXXExportVarRungXFrozen", "XXXExportVarRungXLinked"],
+   "mended": {},
+   "changes": [
+    {
+     "short": "Compiled programs can read and assign a mutable variable imported through an api",
+     "since": "With `var shared: ZZ32` in an api, an importing component can now run `shared := 23` and read it back; before, the checker refused the assignment as to an immutable variable, and reading it died with NoSuchFieldError. This works where the implementing component has the api's name; with a different name, compiled imports of variables still fail.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["apis and linking", "variables"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "CodeGen.java", "in": ["forVarRef", "importedVarIsMutable"]},
+      {"file": "STypeChecker.scala", "in": ["isMutableName"]},
+      {"file": "Operators.scala", "in": ["checkExprOperators"]}
+     ]
+    }
+   ]
+  },
+  {
+   "unit": "2/W",
+   "title": "widen, narrow, unsigned, signed in the prelude",
+   "kind": "hole",
+   "landed": "landed",
+   "date": "2026-09-20",
+   "commits": ["d980244258"],
+   "subject": "widen, narrow, unsigned and signed on the compiler prelude's four fixed-size integers",
+   "slug": "rung-int-conversions",
+   "sources": {"plan": "explorations/coordinator/CLIMB-BATCH-2.md:47", "report": "explorations/compile-ladder/rung-int-conversions/REPORT.md"},
+   "rows": [333],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss": [10, 1, {"coerce": 2, "narrow": 2, "unsigned": 2, "widen": 2, "signed": 2}],
+    "ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi": [8, 0, {"narrow": 2, "unsigned": 2, "widen": 2, "signed": 2}]
+   },
+   "tests": ["BoxDotSpellingsRungWLink", "IntConversionsRungW", "XXXBoxDotSpellingsRungW"],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "Compiled programs can call widen, narrow, unsigned and signed on fixed-size integers",
+     "since": "The prelude now has widen and unsigned on ZZ32, narrow and unsigned on ZZ64, widen and signed on NN32, and narrow and signed on NN64. With x: ZZ32 = -1, unsigned(x) is 4294967295; before, compiled programs had none of the four names, while walk had them. Compiled narrow throws IntegerOverflow when the value does not fit, whereas walk silently truncates an NN64 and stops with an error that a program cannot catch for a ZZ64.",
+     "effect": "new",
+     "seen": "compiled",
+     "where": [
+      {"file": "CompilerBuiltin.fss", "in": ["narrow", "unsigned", "widen", "signed"]},
+      {"file": "CompilerBuiltin.fsi", "in": ["narrow", "unsigned", "widen", "signed"]},
+      {"file": "IntConversionsRungW", "in": []}
+     ],
+     "topics": ["number types", "exceptions and exits"],
+     "rows": [],
+     "earlier": []
+    },
+    {
+     "short": "Compiled coercion from NN32 to NN64 keeps large values instead of sign-extending them",
+     "since": "On the compiled path, an NN32 holding 4294967295 that is coerced to NN64 now stays 4294967295. Before, it became 18446744073709551615.",
+     "effect": "answer",
+     "seen": "compiled",
+     "topics": ["number types", "coercion"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "CompilerBuiltin.fss", "in": ["coerce"]}]
+    }
+   ]
+  },
+  {
+   "unit": "2/B",
+   "title": "The exception TryAtomicFailure in the prelude",
+   "kind": "hole",
+   "landed": "landed",
+   "date": "2026-09-20",
+   "commits": ["4ed46558d4"],
+   "subject": "TryAtomicFailure lives in the compiler prelude",
+   "slug": "rung-tryatomic",
+   "sources": {"plan": "explorations/coordinator/CLIMB-BATCH-2.md:61", "report": "explorations/compile-ladder/rung-tryatomic/REPORT.md"},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {"Library/CompilerLibrary.fss": [4, 4, {"asString": 6, "TryAtomicFailure": 2}], "Library/CompilerLibrary.fsi": [2, 0, {"CastException": 1, "TryAtomicFailure": 1}]},
+   "tests": ["ClauseBindingRungBLink", "TryAtomicRungB", "XXXClauseBindingRungB"],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "Compiled programs can now name, throw and catch TryAtomicFailure",
+     "since": "The compiler's prelude now declares the checked exception `object TryAtomicFailure`, so `throw TryAtomicFailure` with `catch e TryAtomicFailure => ...` works compiled; before, the name was undefined. Compiled `tryatomic` still fails with \"Can't compile TryAtomicExpr\", `abort` and `printThreadInfo` are still missing, and a catch body that uses `e` compiles but dies at class load.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["exceptions and exits", "atomic and tasks"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "CompilerLibrary.fss", "in": ["TryAtomicFailure", "asString"]}, {"file": "CompilerLibrary.fsi", "in": ["TryAtomicFailure"]}]
+    },
+    {
+     "short": "A compiled program's own declaration named TryAtomicFailure is no longer usable",
+     "since": "The compiler's prelude now declares `object TryAtomicFailure`, so a component on the compiled path can no longer use a declaration of its own with that name. Before, the prelude left the name free. walk has always behaved this way, because the interpreter's library declares the same name.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["names", "exceptions and exits"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "CompilerLibrary.fsi", "in": ["TryAtomicFailure"]}, {"file": "CompilerLibrary.fss", "in": ["TryAtomicFailure"]}]
+    }
+   ]
+  },
+  {
+   "unit": "+a27e27ef0f",
+   "title": "Repair after the review's judge: one citation, row 353's gated home, abortTest's phase",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-09-20",
+   "commits": ["a27e27ef0f"],
+   "subject": "Repair after the review's judge: one citation, row 353's gated home, abortTest's phase",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {},
+   "tests": ["TryAtomicRungB", "XXXTryAtomicCodegenRungB"],
+   "changes": null
+  }
+ ]
+}

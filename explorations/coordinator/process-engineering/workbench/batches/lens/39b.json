@@ -1,0 +1,711 @@
+{
+ "batch": "39b",
+ "theme": {
+  "theme": "Matrix reads and run-time array sizes run compiled; numerals take their place's type everywhere",
+  "aim": "It was to take down the last known walls between the compiled path and microGPT on the one library: reading a matrix element, assigning a whole vector, and making an array whose size is known only at run time. Beside that, the head of the project had asked that egregious errors be fixed as they are found, so the faults of a fresh audit of numerals were repaired in the checker, in walk and in the phases both share.",
+  "came": "All four rungs landed, and 29 of the 75 small microGPT-shaped test programs that had stopped at these walls now run compiled to their end, one forward step of the model among them. Numerals now convert to the expected type in many more places on both paths, and compiled code no longer loses the sign of `q: QQ = -0.5`; but array literals such as `[1 2 3]` only pass the checker and still do not compile. Open known defects fell from 636 to 616.",
+  "left": "The code generator still picks between two inherited methods in an order that changes from compile to compile, so one array-slice program had to come off the list of programs that must pass compiled, and walk now silently ignores a written element type, as in `[[\\RR64\\] 1 2 3]`.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {
+  "plan": "explorations/coordinator/CLIMB-BATCH-39.md",
+  "record": "explorations/compile-ladder/climb-batch-39b/RECORD.md",
+  "review": "explorations/reviews/batch-39b-review.md"
+ },
+ "units": [
+  {
+   "unit": "39b/S",
+   "title": "w[i,j], a whole-array assignment, a size made at run time",
+   "kind": "wall",
+   "landed": "landed",
+   "date": "2026-12-09",
+   "commits": ["c27be39363"],
+   "subject": "Compiled path: run the matrices' pair read, a whole-vector assignment, a closure's sized capture, a generic cover, an arm's cast and a size made at run time",
+   "slug": "rung-compiled-pair-read-run-size",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-39.md:1014",
+    "report": "explorations/compile-ladder/rung-compiled-pair-read-run-size/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-39b/RECORD.md:140", "explorations/compile-ladder/climb-batch-39b/RECORD.md:332"]
+   },
+   "rows": [307, 983, 1054, 1171, 1173, 1234, 1332, 1333, 1335, 1349, 1353, 1354, 1357, 1363, 1364, 1366, 1371],
+   "decisions": [41, 103, 180, 182],
+   "over": {"85e55f6722": 1, "6798813cd3": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java": [
+     461,
+     7,
+     {
+      "openedSizeCall": 124,
+      "tupleElementsMethods": 61,
+      "CodeGen": 40,
+      "rttiOfStaticArg": 38,
+      "coveredApiGenericCallTarget": 34,
+      "supertypeNamingNoOpenedSize": 33,
+      "callStaticSingleOrOverloaded": 23,
+      "narrowsReturnType": 12,
+      "namesStaticParameterOfContext": 10,
+      "GenericCover": 9,
+      "below": 8,
+      "makeTupleOfSpecifiedType": 6,
+      "sizesAndTypesOnly": 6,
+      "namesOpenedSize": 6,
+      "emitFnApp": 4,
+      "forTraitDecl": 4,
+      "forIntRef": 4,
+      "laterSupertraitBridges": 3,
+      "dumpMethodChaining": 1
+     }
+    ],
+    "Specification/appendices/changes.tex": [18, 6, {"The traits that extend a closed trait": 12, "A wider declaration that satisfies an exported function": 12}],
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/FreeVariables.java": [23, 0, {"FreeVariables": 7, "forStaticParam": 4, "forVarType": 4, "forIntRef": 4, "forBoolRef": 4}],
+    "ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java": [12, 2, {"armStaticParameters": 6, "armResultIsCastToRange": 2}],
+    "ProjectFortress/src/com/sun/fortress/runtimeSystem/MethodInstantiater.java": [9, 0, {"MethodInstantiater": 5, "visitMethodInsn": 4}]
+   },
+   "tests": [
+    "GenericCoverCall",
+    "GenericCoverCallApi",
+    "GenericCoverCallLink",
+    "NatOpenRun",
+    "NatOpenRunLink",
+    "OneLibraryRunArrayRunTimeSize",
+    "OneLibraryRunClosureSizedCapture",
+    "OneLibraryRunListGrow",
+    "OneLibraryRunMatrixRead",
+    "OneLibraryRunOpenedSizeResultLink",
+    "OneLibraryRunOpenedSizeTupleElementLink",
+    "OneLibraryRunSeqOverStrings",
+    "OneLibraryRunTupleElementsThroughGenericTraitLink",
+    "OneLibraryRunViewBelowMatrix",
+    "OneLibraryRunWholeVectorAssign",
+    "XXXGenericArmBoolOprWalk",
+    "XXXNatOpenRun",
+    "XXXOneLibraryOpenedSizeAsOperand",
+    "XXXOneLibraryRunOpenedSizeResult",
+    "XXXOneLibraryRunOpenedSizeTupleElement",
+    "XXXOneLibraryRunTupleElementsThroughGenericTrait",
+    "XXXOprArmDispatch"
+   ],
+   "mended": {"mended": 5},
+   "changes": [
+    {
+     "short": "Compiled code reads m[i,j] from library matrices and from objects that extend Matrix",
+     "since": "With the one library, a compiled read `m[i,j]` of a `Matrix[\\RR64,3,4\\]`, or of a program's own object that extends `Matrix`, now runs; before, it died with NoSuchMethodError, while the assignment `m[i,j] := x` ran already. The code generator now writes a method that takes the two indices separately, where an extends clause fixes the type of a method's single parameter at a tuple. A test marks one case as still failing: such a method reached through a generic trait.",
+     "effect": "runs",
+     "seen": "compiled",
+     "where": [{"file": "CodeGen.java", "in": ["tupleElementsMethods", "forTraitDecl", "dumpMethodChaining"]}],
+     "topics": ["arrays", "traits and objects", "tuples"],
+     "rows": [1171],
+     "earlier": []
+    },
+    {
+     "short": "Compiled generic calls take a size that is known only when the program runs",
+     "since": "With `f[\\nat n\\](x: N[\\n\\]): ZZ32 = n` and a computed `k`, the compiled call `f(reflect(k))` now runs, and so do `array[\\RR64\\](k)`, also in ranks 2 and 3, and a list that grows by `addRight`; before, they failed at load. Three things still fail: a later method call on a result whose type names that size, `array` with such a size at a tuple element type, and a call like `f(reflect(k))` as an operand of juxtaposition, which the checker refuses. Calls that also have a bool or operator static argument, or a varargs parameter, are not reached.",
+     "effect": "runs",
+     "seen": "compiled",
+     "where": [
+      {"file": "CodeGen.java", "in": ["openedSizeCall", "rttiOfStaticArg", "supertypeNamingNoOpenedSize", "namesOpenedSize", "emitFnApp"]},
+      {"file": "MethodInstantiater.java", "in": ["visitMethodInsn"]}
+     ],
+     "topics": ["static parameters", "arrays", "JVM classes"],
+     "rows": [1173],
+     "earlier": []
+    },
+    {
+     "short": "Compiled closures no longer capture a local that merely shares a static parameter's name",
+     "since": "In a generic body, a compiled function expression could die with NoSuchMethodError when a local such as `v: Vector[\\RR64,n\\]` had the name of a static parameter in some type inside the expression, even if the expression never read `v`. A call with a numeral could be enough, because the library's coercions of numerals have static parameters named `n`, `r` and `v`. Closures and tasks no longer capture such a local; for a sized local that the closure does read, the capture itself needed no change.",
+     "effect": "runs",
+     "seen": "compiled",
+     "where": [{"file": "FreeVariables.java", "in": ["forStaticParam", "forVarType", "forIntRef", "forBoolRef"]}],
+     "topics": ["functions and closures", "static parameters", "atomic and tasks"],
+     "rows": [1335, 983],
+     "earlier": []
+    },
+    {
+     "short": "Compiled code runs the whole-vector assignment v[:] := w",
+     "since": "With two `Vector[\\RR64,3\\]`, `v[:] := w` now runs compiled; before, it died with AbstractMethodError. The class lacked a method with the return type that a supertrait declares, where a lower declaration narrows that type and the class does not inherit it through its first supertrait. The code generator now writes a forwarding method there, for methods without static parameters of their own.",
+     "effect": "runs",
+     "seen": "compiled",
+     "where": [{"file": "CodeGen.java", "in": ["laterSupertraitBridges", "narrowsReturnType"]}],
+     "topics": ["arrays", "traits and objects", "JVM classes"],
+     "rows": [1363],
+     "earlier": []
+    },
+    {
+     "short": "Compiled seq over an array of strings no longer dies on a cast",
+     "since": "A compiled overloaded call that picks a functional method, whose declared return type names its trait's static parameters, now casts the result to a type that exists at run time. Before, `seq` over an array of strings died with ClassCastException.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "generators and reductions", "static parameters"],
+     "rows": [1364],
+     "earlier": [],
+     "where": [{"file": "OverloadSet.java", "in": ["armResultIsCastToRange", "armStaticParameters"]}]
+    },
+    {
+     "short": "Compiled calls reach an api function that only a generic declaration implements",
+     "since": "If an api declares `f(x: ZZ32): ZZ32` and `f[\\T\\](x: T): T`, and the component defines only the generic one, a direct compiled call of the plain one now runs; before, it died with NoSuchMethodError. The case where a wider plain declaration implements the plain one was handled already. Still not handled: a call that chooses among overloads at run time, a generic declaration implemented by a wider one, varargs or tuple parameters, and functional methods.",
+     "effect": "runs",
+     "seen": "compiled",
+     "where": [{"file": "CodeGen.java", "in": ["coveredApiGenericCallTarget", "callStaticSingleOrOverloaded"]}],
+     "topics": ["apis and linking", "overloading and dispatch", "static parameters"],
+     "rows": [1333],
+     "earlier": []
+    }
+   ]
+  },
+  {
+   "unit": "39b/N",
+   "title": "The checker's numerals at their places",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-12-09",
+   "commits": ["ea661910b2"],
+   "subject": "Compiled checker: convert a numeral at the expected type where it stands, and meet a join's numerals and typed values by one rule",
+   "slug": "rung-checker-numeral-places",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-39.md:1042",
+    "report": "explorations/compile-ladder/rung-checker-numeral-places/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-39b/RECORD.md:146", "explorations/compile-ladder/climb-batch-39b/RECORD.md:336"]
+   },
+   "rows": [340, 963, 978, 980, 1151, 1295, 1316, 1324, 1325, 1326, 1327, 1328, 1330, 1334, 1350, 1372, 1374],
+   "decisions": [46, 148, 172, 173, 174, 180],
+   "over": {"53a6074ed7": 17, "a26e74f5c8": 10, "bdee2a4c65": 5, "bb5ae1091e": 4, "2a969fed6e": 1, "d3095ca77f": 1, "8979406af2": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala": [
+     106,
+     40,
+     {
+      "Functionals": 20,
+      "resultLeaves": 16,
+      "numeralResult": 14,
+      "joinNumerals": 14,
+      "numeralMeeting": 13,
+      "walk": 13,
+      "joinInto": 12,
+      "defaultNumeral": 10,
+      "preDefault": 10,
+      "reductionApplication": 6,
+      "all": 4,
+      "elementTypes": 4,
+      "exitValues": 4,
+      "mayDefault": 3,
+      "exits": 2,
+      "converts": 1
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Misc.scala": [52, 22, {"checkExprMisc": 35, "Misc": 14, "arrayElementType": 9, "numeralAt": 6, "forAtomic": 4, "numeralsAtDefault": 4, "findWinningClause": 2}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala": [
+     65,
+     1,
+     {
+      "NumeralConversion": 15,
+      "exactFloat": 13,
+      "outOfRangeAt": 8,
+      "buildNonTuple": 6,
+      "signedConstant": 6,
+      "infiniteDefaults": 6,
+      "walk": 5,
+      "forFloatLiteralExprOnly": 5,
+      "finder": 1,
+      "forTraitCoercionInvocation": 1
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/STypeChecker.scala": [24, 1, {"foldedQuotientAt": 14, "STypeChecker": 8, "checkExpr": 3}],
+    "Specification/appendices/changes.tex": [1, 3, {"The numeral types, their conversion and their default": 4}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Decls.scala": [2, 0, {"checkDecls": 2}]
+   },
+   "tests": [
+    "LabelNumeralValueCompiled",
+    "NestedLabelExitNonLastRefused",
+    "NumeralArrayLiteralMixedElement",
+    "NumeralArrayLiteralWiderElement",
+    "NumeralJoinBeyondRange",
+    "NumeralTypecaseSelector",
+    "OneLibraryDivisionByZeroAtFloatRefused",
+    "OneLibraryFoldedQuotientAtRR64",
+    "OneLibraryFoldedQuotientBeyondBinding",
+    "OneLibraryNegatedNumeralAtQQ",
+    "OneLibraryNumeralArrayInTuple",
+    "OneLibraryNumeralComprehension",
+    "OneLibraryNumeralMeetingRule",
+    "OneLibraryNumeralTypecaseLabel",
+    "PatternMatchingc",
+    "RadixNumeralInfinityRefused",
+    "TryCompareCoerceRungE",
+    "TypecaseBodyCoerceRungG",
+    "TypecaseSelectorNumeralBesideValue",
+    "XXX5r",
+    "XXXLabelNumeralValueCompiled",
+    "XXXNestedLabelExitNonLastRefused",
+    "XXXNumeralArrayLiteralMixedElement",
+    "XXXNumeralArrayLiteralWiderElement",
+    "XXXNumeralJoinBeyondRange",
+    "XXXNumeralTypecaseSelector",
+    "XXXOneLibraryDivisionByZeroAtFloatRefused",
+    "XXXOneLibraryFoldedQuotientBeyondBinding",
+    "XXXPatternMatchingc",
+    "XXXRadixNumeralInfinityRefused",
+    "XXXTryCompareCoerceRungE",
+    "XXXTypecaseBodyCoerceRungG",
+    "XXXTypecaseSelectorNumeralBesideValue"
+   ],
+   "mended": {"mended": 3, "added": 1},
+   "changes": [
+    {
+     "short": "Compiled checker: numerals beside typed values take the values' type",
+     "since": "With `pickb[\\T\\](x: T, y: T): T = y` and `z: ZZ64`, the call `pickb(z, 1)` where no type is expected now takes `T` as `ZZ64`; before, `T` became a union of `ZZ64` and the numeral's own type. The same rule now serves the results of `if`, `case`, `typecase`, `try` and `label` where no type is expected, and array literals without a declared type such as `[z 1]`, which are only checked, as the code generator does not compile array literals. Where the numeral does not convert to the values' type, its default type is taken if that holds the values; otherwise nothing is converted.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["numerals", "inference"],
+     "rows": [1295, 1327, 978, 1325],
+     "earlier": [{"unit": "", "how": "finishes", "words": "which the checker had built for a list of shapes"}],
+     "where": [{"file": "Functionals.scala", "in": ["numeralMeeting", "resultLeaves", "preDefault", "joinInto"]}, {"file": "Misc.scala", "in": ["numeralsAtDefault"]}]
+    },
+    {
+     "short": "Compiled checker accepts numerals in array literals and comprehensions at RR64",
+     "since": "With the one library, `a: RR64[3] = [1 2 3]` now passes the checker, also inside a tuple, and so does a comprehension of numerals expected as `List[\\RR64\\]`. Before, the array literal was typed by the numerals' default, `ZZ32`, and refused at any other element type. None of this runs compiled yet: the code generator does not compile array literals, and compiled list comprehensions still die when run.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["numerals", "arrays", "generators and reductions"],
+     "rows": [1151, 1334, 1326],
+     "earlier": [],
+     "where": [{"file": "Misc.scala", "in": ["checkExprMisc", "arrayElementType", "numeralAt"]}, {"file": "Functionals.scala", "in": ["reductionApplication", "elementTypes"]}]
+    },
+    {
+     "short": "Compiled path runs numeral results of typecase, label and try",
+     "since": "A numeral that is the result of a `typecase` clause, a `label` exit or a `try` block now converts to the expected type there, or takes its default type where none is expected. Some such programs passed the checker and then stopped the code generator with \"Error trying to close method scope\".",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["numerals", "typecase", "control"],
+     "rows": [1324],
+     "earlier": [],
+     "where": [
+      {"file": "Misc.scala", "in": ["checkExprMisc", "numeralAt", "forAtomic"]},
+      {"file": "Functionals.scala", "in": ["resultLeaves", "joinInto", "mayDefault"]},
+      {"file": "CoercionOracle.scala", "in": ["outOfRangeAt"]}
+     ]
+    },
+    {
+     "short": "Compiled path gives a numeral under typecase its default type",
+     "since": "In `typecase 1 of ZZ32 => ...` the selector is now a `ZZ32`. It kept the numeral's own type before, so the checker refused the `ZZ32` clause as unreachable.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["typecase", "numerals"],
+     "rows": [963],
+     "earlier": [],
+     "where": [{"file": "Misc.scala", "in": ["checkExprMisc"]}]
+    },
+    {
+     "short": "Compiled path keeps the minus sign of a negated numeral at QQ",
+     "since": "With the one library, `q: QQ = -3` or `q: QQ = -0.5` now gives the negative value. Before, compiled code lost the sign without any error.",
+     "effect": "answer",
+     "seen": "compiled",
+     "topics": ["numerals", "number types"],
+     "rows": [1328],
+     "earlier": [],
+     "where": [{"file": "CoercionOracle.scala", "in": ["buildNonTuple", "signedConstant"]}]
+    },
+    {
+     "short": "Compiled checker accepts a numeral quotient such as 7/2 at RR64",
+     "since": "With the one library, `a: RR64 = 7/2` now gives 3.5 where the checker refused it, and `RR32` works the same way; with the prelude it already gave 3.5. Both numerals must be whole numbers that the float type holds exactly, so `0.5/2` is not covered, and a division by a zero numeral stays refused. It is shown for a quotient that is itself the value of a declared variable; an expected failure in the tests records that it does not yet reach beyond such a binding.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["numerals", "number types"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "STypeChecker.scala", "in": ["foldedQuotientAt", "checkExpr"]}, {"file": "CoercionOracle.scala", "in": ["exactFloat"]}]
+    },
+    {
+     "short": "Compiled checker refuses an untyped decimal numeral too large for RR64",
+     "since": "A numeral with a radix point that rounds to infinity, such as one of 309 digits, is now refused where nothing fixes its type, as it already was at a typed place.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["numerals"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "CoercionOracle.scala", "in": ["infiniteDefaults"]}, {"file": "Decls.scala", "in": ["checkDecls"]}]
+    },
+    {
+     "short": "Compiled checker: one function finds the common type of numerals and typed values",
+     "since": "`numeralMeeting` now decides this type for branching expressions, untyped array literals and arguments that share a type parameter, and `resultLeaves` collects the expressions that can give a branching expression its value. Before, `joinNumerals` and `numeralResult` each kept its own list of expression forms, and only sets made up wholly of numerals got a common type there. `joinInto`, which rewrites the expression, and `outOfRangeAt`, which checks ranges, still keep lists of their own, so a new expression form must be added there too.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["numerals", "inference"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "Functionals.scala", "in": ["numeralMeeting", "resultLeaves", "numeralResult", "joinNumerals", "defaultNumeral"]},
+      {"file": "Misc.scala", "in": ["numeralsAtDefault"]}
+     ]
+    }
+   ]
+  },
+  {
+   "unit": "39b/W",
+   "title": "Walk's numerals at their places",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-12-09",
+   "commits": ["0bd4e6a5ba"],
+   "subject": "Walk: pass a place's declared type down to its call and its array literal, and meet a type parameter's values and an untyped literal's elements by one rule",
+   "slug": "rung-walk-numeral-places",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-39.md:1070",
+    "report": "explorations/compile-ladder/rung-walk-numeral-places/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-39b/RECORD.md:159", "explorations/compile-ladder/climb-batch-39b/RECORD.md:355"]
+   },
+   "rows": [49, 395, 510, 511, 977, 980, 1025, 1211, 1249, 1296, 1316, 1317, 1319, 1320, 1321, 1322, 1323, 1359, 1376],
+   "decisions": [12, 59, 74, 76, 173, 180],
+   "over": {"3de571bac7": 30, "0416821881": 7, "20474c1449": 4, "b628871a26": 1, "669b77d03d": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Numerals.java": [
+     348,
+     35,
+     {
+      "Numerals": 95,
+      "forInference": 72,
+      "meet": 47,
+      "positions": 23,
+      "atDefaultOf": 20,
+      "pasteDefault": 18,
+      "quotientAt": 17,
+      "Site": 16,
+      "atJoin": 12,
+      "pasteElements": 11,
+      "pastesAtDefault": 10,
+      "atDefault": 9,
+      "defaultRank": 8,
+      "wholeTypeParam": 7,
+      "metAt": 6,
+      "at": 5,
+      "hasNumeral": 2,
+      "plain": 1
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/Evaluator.java": [
+     203,
+     6,
+     {
+      "numeralResults": 70,
+      "Evaluator": 33,
+      "finishFunctionInvocation": 12,
+      "numeralJoin": 10,
+      "quotientAt": 10,
+      "applyRewriteFnApp": 9,
+      "evalAt": 9,
+      "invokeMethodAt": 9,
+      "forOpExpr": 8,
+      "expectedCall": 6,
+      "forAssignment": 4,
+      "expecting": 4,
+      "forCaseExpr": 3,
+      "forIf": 3,
+      "forLabel": 3,
+      "forTry": 3,
+      "forTypecase": 3,
+      "forMethodInvocation": 2,
+      "juxtMemberSelection": 2,
+      "caseExprValue": 1,
+      "ifValue": 1,
+      "labelValue": 1,
+      "tryValue": 1,
+      "typecaseValue": 1
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/EvaluatorBase.java": [
+     151,
+     13,
+     {
+      "inferWithCoercionOrFail": 68,
+      "inferAtExpected": 29,
+      "EvaluatorBase": 28,
+      "addLone": 13,
+      "expectResult": 7,
+      "takeExpectedResult": 6,
+      "inferWithCoercion": 5,
+      "inferAndInstantiateGenericFunction": 4,
+      "wholeTuple": 4
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Coercions.java": [
+     77,
+     1,
+     {
+      "TupleCoercion": 16,
+      "Coercions": 11,
+      "coerce": 7,
+      "toString": 5,
+      "apply": 4,
+      "applyInnerPossiblyGeneric": 4,
+      "at": 4,
+      "stringName": 4,
+      "getDomain": 4,
+      "getRange": 4,
+      "getFnName": 4,
+      "type": 4,
+      "seqv": 4,
+      "coercionFor": 2
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/LHSEvaluator.java": [49, 6, {"forLValue": 21, "assignedType": 19, "LHSEvaluator": 10, "libraryArray": 3, "libraryArrayAt": 2}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/BuildLetEnvironments.java": [15, 5, {"forLocalVarDecl": 20}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/env/LazilyEvaluatedCell.java": [14, 2, {"getValueNull": 14}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/NonPrimitive.java": [12, 2, {"buildEnvFromParams": 13}],
+    "Specification/basic/inference.tex": [10, 3, {"A Numeral Whose Conversions Tie": 13}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/GenericFunctionOrConstructor.java": [6, 0, {"applyInnerPossiblyGeneric": 6}],
+    "Specification/appendices/changes.tex": [3, 3, {"The numeral types, their conversion and their default": 6}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/DottedMethodApplication.java": [5, 0, {"instanceFor": 5}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/FunctionClosure.java": [3, 2, {"applyInnerPossiblyGeneric": 5}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/MethodClosure.java": [3, 2, {"applyMethod": 5}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java": [5, 0, {"applyInnerPossiblyGeneric": 3, "bestMatchWithCoercion": 2}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/BuildEnvironments.java": [3, 1, {"forVarDecl4": 4}]
+   },
+   "tests": [
+    "AnyListElementTypeWalk",
+    "ArrayLiteralArgument",
+    "ArrayLiteralAssigned",
+    "ArrayLiteralReturnDeclaredWalk",
+    "ArrayLiteralUntypedWalk",
+    "CoercionTupleOverload",
+    "ExpectedTypeFixMethodField",
+    "FoldedQuotientAtRR64Walk",
+    "InferExpectedTypeCall",
+    "InferTupleMixedWidthsWalk",
+    "InferVarargs",
+    "NumeralJoinNarrowestWalk",
+    "NumeralListDisplayDeclaredWalk",
+    "NumeralMeetingRuleWalk",
+    "NumeralVarargsConvertsWalk",
+    "RadixNumeralInfinityRefusedWalk",
+    "TupleOrderMixedRefused",
+    "TupleOrderMixedWalk",
+    "TypedTupleArrayLiteralWalk",
+    "XXXArrayLiteralArgRungC",
+    "XXXArrayLiteralAssigned",
+    "XXXCoercionTupleOverloadRungC",
+    "XXXExpectedTypeArrayElementWalk",
+    "XXXExpectedTypeFieldSetterWalk",
+    "XXXExpectedTypeFixRungT",
+    "XXXExpectedTypeSupertypeWalk",
+    "XXXExpectedTypeThroughIfWalk",
+    "XXXExpectedTypeTupleElementWalk",
+    "XXXFoldedQuotientAtParameterWalk",
+    "XXXInferExpectedTypeRungK",
+    "XXXInferVarargsRungK",
+    "XXXNumeralJoinQuotientWalk"
+   ],
+   "mended": {"mended": 5},
+   "changes": [
+    {
+     "short": "walk infers a generic call's static arguments from the declared type expecting it",
+     "since": "With `object Box[\\T\\](x: T) end` and `box[\\T\\](x: T): Box[\\T\\] = Box[\\T\\](x)`, `b: Box[\\ZZ64\\] = box(1)` runs; before, walk built a `Box[\\ZZ32\\]` and refused it. This holds for functions, methods, constructors and list displays, where the call is the whole value of a typed variable, of an assignment to a variable or to a field inside its object, or of a declared return type. It does not reach a branch of an `if`, an element of a tuple or array literal, an argument, a field set from outside its object, an overloaded call, or a declared type that is only a supertype of the call's own type, such as a trait above `Box`.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["inference", "static parameters", "collections"],
+     "rows": [510, 1321],
+     "earlier": [],
+     "where": [
+      {"file": "Evaluator.java", "in": ["evalAt", "expectedCall", "forAssignment", "finishFunctionInvocation", "invokeMethodAt"]},
+      {"file": "EvaluatorBase.java", "in": ["inferAtExpected", "expectResult", "takeExpectedResult", "inferWithCoercionOrFail"]},
+      {"file": "GenericFunctionOrConstructor.java", "in": ["applyInnerPossiblyGeneric"]},
+      {"file": "LHSEvaluator.java", "in": ["assignedType"]}
+     ]
+    },
+    {
+     "short": "walk builds array literals where untyped, passed as arguments, assigned or returned",
+     "since": "`a = [1 2.5]` now makes an `RR64` array, and `t := [7 8]` for a variable `t: ZZ32[2]`, or a literal returned at a declared array type, takes the declared type; before, walk refused these, and a call given a literal found no matching declaration. With no declared type, and always in an overloaded call, the element type is the narrowest that holds all elements, or else their closest common supertype. An untyped literal whose elements are themselves arrays is still refused.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["arrays", "numerals", "inference"],
+     "rows": [49, 1025, 1322],
+     "earlier": [],
+     "where": [
+      {"file": "Numerals.java", "in": ["pasteDefault", "plain", "meet", "pastesAtDefault", "hasNumeral"]},
+      {"file": "Coercions.java", "in": ["coerce"]},
+      {"file": "LHSEvaluator.java", "in": ["forLValue", "libraryArrayAt"]},
+      {"file": "OverloadedFunction.java", "in": ["applyInnerPossiblyGeneric"]}
+     ]
+    },
+    {
+     "short": "walk converts values of one type parameter to one type in varargs and tuples",
+     "since": "With `varK[\\T\\](x: T...)`, `varK(z, w)` for `z: ZZ32` and `w: ZZ64` now receives two `ZZ64` values; before, each kept its own type, though typed values at separate parameters of type `T` already met at one. A tuple parameter such as `(T, T)` follows the same rule, and `(1,2) < (1,2.5)` is true instead of refused. A numeral beside a typed value now converts from its exact value, so `0.5` beside a `QQ` becomes a `QQ` and not an `RR64`; varargs or tuple elements that have no narrowest common type still get their closest common supertype.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["inference", "numerals", "tuples"],
+     "rows": [511, 977, 1319, 1249, 1211],
+     "earlier": [],
+     "where": [
+      {"file": "Numerals.java", "in": ["meet", "forInference", "positions", "metAt", "wholeTypeParam"]},
+      {"file": "EvaluatorBase.java", "in": ["inferWithCoercionOrFail", "addLone", "wholeTuple"]}
+     ]
+    },
+    {
+     "short": "walk gives an if or case of numerals alone one type, whichever branch runs",
+     "since": "`y = if c then 1 else 2.5 end` is now an `RR64` for either value of `c`; before, its type followed the branch that ran. The same holds for `case`, `typecase`, `label` and `try`, only when every result is a numeral. A typed value beside a numeral is still decided by the branch that runs.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["numerals", "control", "inference"],
+     "rows": [1296],
+     "earlier": [],
+     "where": [
+      {"file": "Evaluator.java", "in": ["numeralJoin", "numeralResults", "forIf", "forCaseExpr", "forTry"]},
+      {"file": "Numerals.java", "in": ["atJoin", "atDefaultOf", "defaultRank", "Site"]}
+     ]
+    },
+    {
+     "short": "walk converts a tuple element by element to match an overloaded tuple parameter",
+     "since": "A call to an overloaded function whose parameter is a tuple type now runs when the argument tuple fits only after converting its elements, numerals included. Before, walk's overload resolution did not find such a conversion.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["coercion", "tuples", "overloading and dispatch"],
+     "rows": [395],
+     "earlier": [],
+     "where": [{"file": "Coercions.java", "in": ["coercionFor", "TupleCoercion", "apply"]}, {"file": "OverloadedFunction.java", "in": ["bestMatchWithCoercion"]}]
+    },
+    {
+     "short": "walk converts a numeral passed to varargs from its exact value",
+     "since": "With `vq(v: QQ...)`, the call `vq(0.5, 1)` now runs and passes `0.5` as an exact `QQ`. Before, walk had already made it an `RR64` and refused the argument.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["numerals", "functions and closures"],
+     "rows": [1320],
+     "earlier": [],
+     "where": [{"file": "NonPrimitive.java", "in": ["buildEnvFromParams"]}]
+    },
+    {
+     "short": "walk rounds a quotient such as 7/2 once at a declared RR64 or RR32",
+     "since": "`a: RR64 = 7/2` now holds 3.5, rounded once from the exact quotient; before, walk evaluated `7/2` there as a `QQ`. This needs two integer numerals written directly around `/`, and does not reach a quotient passed to a parameter. The checker of the compiled path is not changed here.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["numerals", "number types"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "Evaluator.java", "in": ["quotientAt", "evalAt"]}, {"file": "Numerals.java", "in": ["quotientAt"]}]
+    },
+    {
+     "short": "walk refuses a radix-point numeral too large for RR64 where no type is declared",
+     "since": "A numeral with a radix point that rounds to infinity is now refused when it is bound to an untyped variable or passed as an argument that takes its default `RR64`; before, walk took the infinity there, and only a declared `RR64` refused it. Walk still accepts a constant expression, computed before the program runs, whose value rounds to infinity.",
+     "effect": "refused",
+     "seen": "walk",
+     "topics": ["numerals", "number types"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "Numerals.java", "in": ["atDefault"]},
+      {"file": "LHSEvaluator.java", "in": ["forLValue"]},
+      {"file": "LazilyEvaluatedCell.java", "in": ["getValueNull"]},
+      {"file": "NonPrimitive.java", "in": ["buildEnvFromParams"]}
+     ]
+    },
+    {
+     "short": "specification text describes walk's new tuple, varargs and expected-type behaviour",
+     "since": "The changes appendix now says that a numeral passed through a tuple or varargs parameter converts element by element. The inference chapter's note on a static parameter that only the expected type would fix is rewritten, including that in a tuple or array literal's element it takes its bound.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["inference", "numerals"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "inference.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "39b/B",
+   "title": "The numerals' shared phases, and three of the library",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-12-09",
+   "commits": ["c156002034"],
+   "subject": "Fold numerals before fortress typecheck, convert a compiled tuple assignment's numerals at its variables, keep addLeft and addRight in List, make CastError unchecked and bound char's code point",
+   "slug": "rung-shared-numerals-library",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-39.md:1098",
+    "report": "explorations/compile-ladder/rung-shared-numerals-library/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-39b/RECORD.md:153", "explorations/compile-ladder/climb-batch-39b/RECORD.md:340"]
+   },
+   "rows": [729, 799, 857, 1318, 1330, 1342, 1356, 1375],
+   "decisions": [151, 161, 173, 180],
+   "over": {"24db899faa": 2},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/compiler/desugarer/AssignmentAndSubscriptDesugarer.scala": [32, 2, {"desugarAssignment": 25, "readsNoVariable": 6, "AssignmentAndSubscriptDesugarer": 3}],
+    "Library/FortressLibrary.fsi": [5, 5, {"CastError": 6}],
+    "Library/FortressLibrary.fss": [4, 4, {"asString": 6, "CastError": 2}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleChar.java": [7, 1, {"charMakeCharacterWithSpecialCompilerHackForCharacterResultType": 4, "simpleChar": 2}],
+    "ProjectFortress/src/com/sun/fortress/compiler/desugarer/IntegerLiteralFoldingVisitor.java": [5, 0, {"isConstant": 4, "IntegerLiteralFoldingVisitor": 1}],
+    "Library/List.fsi": [0, 2, {"addLeft": 1, "addRight": 1}],
+    "Library/List.fss": [0, 2, {"addLeft": 1, "addRight": 1}],
+    "ProjectFortress/src/com/sun/fortress/compiler/phases/PhaseOrder.java": [2, 0, {"PhaseOrder": 2}]
+   },
+   "tests": [
+    "AnyListElementTypeWalk",
+    "ArrayListQuick",
+    "CastErrorUncheckedWalk",
+    "CharCodePointOutOfRangeCompiled",
+    "CharCodePointOutOfRangeWalk",
+    "ListAddLeftForeignElementRefusedWalk",
+    "TupleAssignNumeralsCompiled",
+    "TupleAssignRightSideFirstCompiled",
+    "TypecheckFoldsNumerals",
+    "XXX6at",
+    "XXXFoldedNegativeConstantAtRR32",
+    "XXXTupleAssignNumeralsWalk"
+   ],
+   "mended": {"mended": 3},
+   "changes": [
+    {
+     "short": "Compiled code converts numerals in a tuple assignment to each variable's type",
+     "since": "With `var c: ZZ32` and `var d: QQ`, `(c, d) := (1, 0.5)` now compiles under the one library; before, each numeral took its default type, so `0.5` was refused for `d`. This holds for plain `:=` with a written tuple on the right, and there for literals and for arithmetic on literals that the compiler reduces to one constant (`2 + 3`, but not `1 DIV 0` or a program's own operator). walk still refuses it.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["numerals", "tuples", "variables"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "AssignmentAndSubscriptDesugarer.scala", "in": ["desugarAssignment", "readsNoVariable"]},
+      {"file": "IntegerLiteralFoldingVisitor.java", "in": ["isConstant"]}
+     ]
+    },
+    {
+     "short": "The one library's char raises IntegerOverflow for a code point outside 0 to 1114111",
+     "since": "With the one library, `char(-1)` and `char(1114112)` now raise `IntegerOverflow`, in walk and in compiled code. Before, its `char` returned a `Char` for any `ZZ32`. The compiler's prelude already had this check, in its `makeCharacter`.",
+     "effect": "answer",
+     "seen": "both",
+     "topics": ["strings and characters", "exceptions and exits", "natives"],
+     "rows": [857],
+     "earlier": [],
+     "where": [{"file": "simpleChar.java", "in": ["charMakeCharacterWithSpecialCompilerHackForCharacterResultType"]}]
+    },
+    {
+     "short": "AnyList loses addLeft and addRight; List's own take only its element type",
+     "since": "The trait `AnyList` now declares only `||`; `addLeft(e:E)` and `addRight(e:E)` stay in `List[\\E\\]`. So walk now refuses `addLeft` of a `String` on a `List[\\ZZ32\\]`; before, `AnyList`'s `addLeft(e:Any)` took it and gave a list with a wider element type. `||` on `AnyList` is unchanged and still takes a list of another element type.",
+     "effect": "gone",
+     "seen": "walk",
+     "topics": ["collections"],
+     "rows": [799],
+     "earlier": [],
+     "where": [{"file": "List.fsi", "in": ["addLeft", "addRight"]}, {"file": "List.fss", "in": ["addLeft", "addRight"]}]
+    },
+    {
+     "short": "The one library's CastError is now an unchecked exception",
+     "since": "`CastError` now extends `UncheckedException`, so a `catch` of `UncheckedException` takes it. Before, it extended `CheckedException`. This is the one library's `CastError`; the compiler's prelude is not changed.",
+     "effect": "answer",
+     "seen": "both",
+     "topics": ["exceptions and exits"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": ["CastError"]}, {"file": "FortressLibrary.fsi", "in": ["CastError"]}]
+    },
+    {
+     "short": "fortress typecheck and desugar now fold numerals, as compile does",
+     "since": "`fortress typecheck`, `desugar` and the `typecheck` key of a `.test` file now fold numerals before checking. Before, they refused programs that `fortress compile` accepts, such as `q: QQ = -0.5` or `a: ZZ32[3] = [-1 2 3]` with the one library.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["numerals", "caches and build"],
+     "rows": [1330],
+     "earlier": [],
+     "where": [{"file": "PhaseOrder.java", "in": ["PhaseOrder"]}]
+    }
+   ]
+  }
+ ]
+}

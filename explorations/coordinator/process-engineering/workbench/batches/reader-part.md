@@ -6,7 +6,7 @@ Put together what belongs to one matter, over all batches of the month: a rule t
 
 For each line:
 
-- **"what"**: one or two sentences, at most 45 words. What is different at the end of the month, in this part, said as the thing itself: "Walk refuses at load what the overloading rules refuse: two declarations that tie, a getter beside a method of its name, an override that overrides nothing." Name the things. Not "many load checks were added", and not the names of batches. Where a rule came and was taken back in the same month, say so.
+- **"what"**: one or two sentences, at most 45 words. What is different at the end of the month, in this part, said as the thing itself: "Walk refuses at load what the overloading rules refuse: two declarations that tie, a getter beside a method of its name, an override that overrides nothing." Name the things. Not "many load checks were added", and not the names of batches. The changes stand in the order of their landing. Where one takes back, narrows or widens what an earlier one did, say how it stands at the end of the month. A second list, if there is one, has changes of the shared front end that show in this part too. Weigh them with the others, and use them above all to see how a matter ended.
 - **"units"**: the rungs and commits that it rests on, as they stand in brackets below, all of them, the most important first.
 
 Give at most eight lines, fewer if the month was small. A single change that fits nowhere and that nobody would ask for stays out; a script lists it by its name. Take nothing from outside the list. A line must be true of every unit that it names.

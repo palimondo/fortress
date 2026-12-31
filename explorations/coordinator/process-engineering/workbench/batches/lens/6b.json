@@ -1,0 +1,91 @@
+{
+ "batch": "6b",
+ "theme": {
+  "theme": "Integer arithmetic under walk raises IntegerOverflow instead of silently wrapping",
+  "aim": "Walk's built-in integer operations, signed and unsigned, were to raise `IntegerOverflow`. The change ran alone after batch 6 because its measure was that no interpreter test changes its output, and that could only be checked once batch 6 had repaired the comparison of rationals.",
+  "came": "Under walk, `+`, `-`, unary `-` and multiplication on `ZZ32`, `ZZ64`, `NN32` and `NN64`, and `DIV` on the two signed types, now raise an `IntegerOverflow` that a program can catch, as the compiled path already did. `^`, `CHOOSE` and the unsigned `LCM` were not brought along: they still wrap or fail in a way a program cannot catch. The review of the merged change also led to a fix in the prelude, whose range operator `#` is now guarded at the integer bounds.",
+  "left": "The one library's range code still relies on wrapping, so `.size` of a descending unsigned range, such as from 1 to 0, and some signed ranges at the integer bounds, such as `MIN # 0`, now raise `IntegerOverflow` where they should be empty.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {"plan": "explorations/coordinator/CLIMB-BATCH-6.md", "record": "explorations/compile-ladder/climb-batch-6b/RECORD.md"},
+ "units": [
+  {
+   "unit": "6b/O",
+   "title": "Walk's integer arithmetic raises IntegerOverflow",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-09-27",
+   "commits": ["917bb7b32e"],
+   "subject": "The interpreter's fixed-width arithmetic natives raise IntegerOverflow",
+   "slug": "rung-overflow-natives",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-6.md:181",
+    "report": "explorations/compile-ladder/rung-overflow-natives/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-6b/RECORD.md:17"]
+   },
+   "rows": [379, 403, 427, 428, 430],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/Int.java": [5, 3, {"f": 8}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/Long.java": [5, 3, {"f": 8}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/NN32.java": [4, 0, {"f": 4}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/UnsignedLong.java": [4, 0, {"f": 4}]
+   },
+   "tests": [
+    "FixedWidthOverflowRungB",
+    "HeapShakedown",
+    "SeqMidpointRungOLink",
+    "XXXFixedWidthOverflowRungB",
+    "XXXRangeBoundsRungO",
+    "XXXRangeEmptyHashRungO",
+    "XXXRangeSizeZZ64RungO",
+    "XXXSeqMidpointRungO",
+    "XXXSeqRangeTopRungO",
+    "intPrim",
+    "longPrim"
+   ],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "walk raises IntegerOverflow where fixed-width integer arithmetic does not fit",
+     "since": "Under walk, unary `-`, `+`, `-` and multiplication on `ZZ32`, `ZZ64`, `NN32` and `NN64`, and `DIV` on the two signed types, raise a catchable `IntegerOverflow`, as the compiled path already did; before, the `ZZ32` maximum plus 1 gave -2147483648. `^` and `CHOOSE`, and `LCM` on the unsigned types, still wrap or fail uncatchably, and division by zero is unchanged.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["number types", "exceptions and exits", "natives"],
+     "rows": [379, 427],
+     "earlier": [{"unit": "4/O", "how": "finishes", "words": "Batch 4's rung O stopped on eleven tests that relied on wrapping"}],
+     "where": [{"file": "Int.java", "in": []}, {"file": "Long.java", "in": []}, {"file": "NN32.java", "in": []}, {"file": "UnsignedLong.java", "in": []}]
+    },
+    {
+     "short": "walk raises IntegerOverflow for the size of a descending NN32 or NN64 range",
+     "since": "Under walk, asking `.size` of a range whose `NN32` or `NN64` bounds descend, such as from 1 to 0, raises `IntegerOverflow`; before, it answered 0. The cause is that the library's range code relies on arithmetic that wraps, and `+` and `-` now raise instead. Some ranges at the bounds of the signed types are hit too: `MIN # 0`, with `MIN` the smallest integer, should be empty, was the whole range before, and now raises. This change leaves these faults in the library unrepaired.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["ranges", "number types", "exceptions and exits"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "NN32.java", "in": ["f"]}, {"file": "UnsignedLong.java", "in": ["f"]}, {"file": "Int.java", "in": ["f"]}, {"file": "XXXRangeEmptyHashRungO", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "+519cb8ce35",
+   "title": "Climb batch 6b: the compiled prelude's # gated at the integer bounds, on the merged-diff review's ruling",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-09-27",
+   "commits": ["519cb8ce35"],
+   "subject": "Climb batch 6b: the compiled prelude's # gated at the integer bounds, on the merged-diff review's ruling",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {},
+   "tests": ["SeqHashBoundsRungOLink", "XXXSeqHashBoundsRungO"],
+   "changes": null
+  }
+ ]
+}

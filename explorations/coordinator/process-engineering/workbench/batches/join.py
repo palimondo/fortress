@@ -6,6 +6,7 @@ the sections of the record on it, and every other change of the original tree be
 
 A unit is a rung, "46/M", or a commit that belongs to no rung, "+b7b5b0c02b": the gather, a repair after a review, work beside a batch. Every
 commit since 18 August 2026 that changes the original tree is in exactly one unit; `join.py --check` says so, or names what is missing.
+`join.py --faults` writes, once, which of our commits wrote the faulty lines of the gap ledger's rows.
 How a rung finds its commit, in this order: early.json (batches 1 to 13b, whose records hold no table), the table of the batch's RECORD.md, the
 message of the commit ("Climb batch 46, rung M"). git show is asked for the rest.
 """
@@ -107,6 +108,25 @@ def touched(commit):
     return out
 
 
+def ours(commit):
+    """{an earlier commit of the revival: how many of its lines this commit deleted or rewrote}, in the code and the library, by git blame."""
+    got, old, path = collections.Counter(), collections.defaultdict(list), None
+    for l in git('show', '--format=', '-U0', '--no-renames', '--no-color', commit, '--', *TREE).split('\n'):
+        if l.startswith('--- '):
+            path = l[6:] if l.startswith('--- a/') and not MADE.search(l) and part(l[6:]) not in ('tests', 'specification') else None
+        elif path and l.startswith('@@ '):
+            a, n = re.match(r'@@ -(\d+)(?:,(\d+))?', l).groups()
+            if n != '0':
+                old[path].append((int(a), int(a) + int(n or 1) - 1))
+    for p, L in old.items():
+        for k in range(0, len(L), 200):
+            for l in git('blame', '-s', '--abbrev=12', '--since=' + START, *(x for a, b in L[k:k + 200] for x in ('-L', '%d,%d' % (a, b))), commit + '^', '--', p).split('\n'):
+                m = re.match(r'([0-9a-f]{12})\S* (?:\S+ +)?\d+\) (.*)', l)      # a line that the team wrote begins with ^
+                if m and re.search(r'\w', m[2]) and not re.match(r'\s*(//|\*|/\*|\(\*|import )', m[2]):
+                    got[m[1][:10]] += 1
+    return got
+
+
 # ---- which rung a commit is
 @functools.lru_cache(None)
 def commits():
@@ -206,12 +226,14 @@ def batches():
         b = f.split('climb-batch-')[1].split('/')[0]
         for k, (slug, c, what) in table(b).items():
             out.setdefault(b, collections.OrderedDict()).setdefault(k, dict(title=what or slug[5:].replace('-', ' '), kind=None, landed='landed'))
+    hand = {(full(h) or h): k for k, L in early['commits'].items() for h in L}
     for b, R in out.items():
         T = table(b)
         for k, r in R.items():
             r['commits'] = [full(h) or h for h in early['commits'].get('%s/%s' % (b, k), [])] or T.get(k, (0, []))[1] or said().get((b, k), []) if r['landed'].startswith('landed') else []
             if k in T:                                                   # a commit that says it is the rung's, beside the one of the table
-                r['commits'] = sorted(set(r['commits']) | {h for h in said().get((b, k), []) if len(said()[b, k]) > 1}, key=lambda h: known(h)['date'])
+                more = {h for h in said().get((b, k), []) if len(said()[b, k]) > 1 and hand.get(h, '%s/%s' % (b, k)) == '%s/%s' % (b, k)}
+                r['commits'] = sorted(set(r['commits']) | more, key=lambda h: known(h)['date'])
     return out
 
 
@@ -240,6 +262,14 @@ def cite(text, letter):
     return sorted({int(n) for m in re.finditer(r'\b%s-(\d+)\b' % letter, text) for n in [m[1]]})
 
 
+def own_folder(hashes, plan):
+    """The rung's folder under compile-ladder/, where its record has no table: the one with most new files in its commits, of those that the plan
+    names if it names any. A commit can also touch another rung's folder, to correct a line there."""
+    n = collections.Counter(m[1] for h in hashes for f in git('show', '--format=', '--name-only', '--diff-filter=A', h, '--', 'explorations/compile-ladder/').split('\n') for m in [re.match(r'explorations/compile-ladder/(rung[\w-]*)/', f)] if m)
+    named = [k for k in n if k in plan]
+    return max(named or n, key=lambda k: n[k], default=None)
+
+
 def unit(name, title, kind, landed, hashes, batch, rung):
     files = collections.OrderedDict()
     for h in hashes:
@@ -248,13 +278,17 @@ def unit(name, title, kind, landed, hashes, batch, rung):
             o[0] += a
             o[1] += d
             o[2].update(M)
-    slug = next((m[1] for h in hashes for f in known(h)['files'] for m in [re.match(r'explorations/compile-ladder/(rung[\w-]*)/', f)] if m), None) or (table(batch).get(rung) or [None])[0]
-    s, folder = section(batch, rung) if rung else None, X + 'compile-ladder/%s/' % slug
+    over = collections.Counter()
+    for h in hashes:
+        over.update({k: n for k, n in ours(h).items() if k not in hashes})
+    s = section(batch, rung) if rung else None
+    slug = ((table(batch).get(rung) or [None])[0] or own_folder(hashes, s[2] if s else '')) if rung else None
+    folder = X + 'compile-ladder/%s/' % slug
     text = (s[2] if s else '') + ' '.join(known(h)['body'] for h in hashes)
     src = dict(plan='%s:%d' % (rel(s[0]), s[1]) if s else None, report=rel(folder + 'REPORT.md') if slug and os.path.exists(folder + 'REPORT.md') else None,
                record=['explorations/compile-ladder/climb-batch-%s/RECORD.md:%d' % (batch, n) for n, _ in told(batch, rung, slug)] if rung else [])
     return dict(unit=name, title=title, kind=kind, landed=landed, date=known(hashes[-1])['date'][:10] if hashes else None, commits=hashes, subject=known(hashes[0])['subject'] if hashes else None, slug=slug,
-                sources={k: v for k, v in src.items() if v}, rows=cite(text, 'R'), decisions=cite(text, 'P'),
+                sources={k: v for k, v in src.items() if v}, rows=cite(text, 'R'), decisions=cite(text + (open(folder + 'REPORT.md').read() if 'report' in src and src['report'] else ''), 'P'), over=dict(over.most_common(12)),
                 files={p: [a, d, dict(M.most_common(40))] for p, (a, d, M) in sorted(files.items(), key=lambda x: -x[1][0] - x[1][1]) if part(p) != 'tests'},
                 tests=sorted({os.path.basename(p).rsplit('.', 1)[0] for p in files if part(p) == 'tests'}))
 
@@ -274,24 +308,55 @@ def write(batch, u):
     with concurrent.futures.ThreadPoolExecutor(4) as pool:
         got = list(pool.map(lambda t: unit(*t), todo))
     for x in got:
-        x['changes'] = read.get(x['unit'], {}).get('changes')
+        x.update({k: v for k, v in read.get(x['unit'], {}).items() if k == 'mended'}, changes=read.get(x['unit'], {}).get('changes'))
     f = X + 'reviews/batch-%s-review.md' % batch
     record = X + 'compile-ladder/climb-batch-%s/RECORD.md' % batch
     d = dict(batch=batch, theme=old.get('theme'), by=old.get('by'), sources={k: p for k, p in (('plan', plan_of(batch)), ('record', rel(record)), ('review', rel(f))) if p and os.path.exists(REPO + p)}, units=got)
     os.makedirs(LENS, exist_ok=True)
-    dump(batch, d)
+    dump(path(batch), d)
     return d
 
 
-def dump(batch, d):
-    """One line for each unit's files and one for the rest, so that git shows a change of the lens as a change of few lines."""
-    t = json.dumps(d, ensure_ascii=False, indent=1)
-    t = re.sub(r'\[\s+(\d+),\s+(\d+),\s+\{([^{}]*)\}\s+\]', lambda m: '[%s, %s, {%s}]' % (m[1], m[2], ' '.join(m[3].split())), t)
-    t = re.sub(r'\[((?:\s+(?:\d+|"[^"\n]{0,60}"),?)*)\s+\]', lambda m: '[%s]' % ' '.join(m[1].split()), t)
+def shown(x, pad=0):
+    """JSON with what fits on a line on one line, so that git shows a change of the lens as a change of few lines."""
+    t = json.dumps(x, ensure_ascii=False)
+    if not isinstance(x, (dict, list)) or len(t) + pad <= 170:
+        return t
+    a, b = '{}' if isinstance(x, dict) else '[]'
+    rows = [json.dumps(k, ensure_ascii=False) + ': ' + shown(v, pad + 1) for k, v in x.items()] if a == '{' else [shown(v, pad + 1) for v in x]
+    return a + '\n' + ',\n'.join(' ' * (pad + 1) + r for r in rows) + '\n' + ' ' * pad + b
+
+
+def dump(name, d):
+    t = shown(d)
     assert json.loads(t) == d
-    with open(path(batch) + '.tmp', 'w') as f:
+    with open(name + '.tmp', 'w') as f:
         f.write(t + '\n')
-    os.replace(path(batch) + '.tmp', path(batch))
+    os.replace(name + '.tmp', name)
+
+
+def faults():
+    """lens/faults.json: {row of the gap ledger: {commit: lines}}, whose of our commits wrote the faulty lines. The study of the ledger's gaps
+    (ledger-origins-2026-12-28) found the lines of each row that was on file until 29 December; git blame tells who wrote them."""
+    import gzip
+    D = X + 'coordinator/process-engineering/ledger-origins-2026-12-28/evidence/'
+    ours_ = {r['row'] for r in csv.DictReader(open(D + 'rows.tsv'), delimiter='\t') if r['blame'] in ('revival', 'both')}
+    todo = [d for d in map(json.loads, gzip.open(D + 'rows-evidence.jsonl.gz', 'rt')) if str(d['row']) in ours_]
+
+    def one(d):
+        got = collections.Counter()
+        for x in d['source']:
+            f, _, l = x['cite'].partition(':')
+            if (x.get('by') or {}).get('revival') and re.fullmatch(r'\d+(-\d+)?', l):
+                a, _, b = l.partition('-')
+                for y in git('blame', '-s', '--abbrev=12', '--since=' + START, '-L', '%s,%s' % (a, b or a), x['at'], '--', f).split('\n'):
+                    m = re.match(r'([0-9a-f]{12})\S* (?:\S+ +)?\d+\) .*\w', y)
+                    got.update([m[1][:10]] if m else [])
+        return d['row'], dict(got.most_common(4))
+    with concurrent.futures.ThreadPoolExecutor(4) as pool:
+        out = {str(n): c for n, c in pool.map(one, todo) if c}
+    dump(LENS + 'faults.json', out)
+    print('%d rows, %d with the commits that wrote their faulty lines' % (len(todo), len(out)))
 
 
 def check():
@@ -309,6 +374,8 @@ if __name__ == '__main__':
     a = sys.argv[1:]
     if a == ['--check']:
         sys.exit(bool(check()))
+    if a == ['--faults']:
+        sys.exit(faults())
     if a and a[0].startswith('-'):
         sys.exit(__doc__)
     U = units()

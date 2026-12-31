@@ -1,0 +1,110 @@
+{
+ "batch": "09-19",
+ "theme": {
+  "theme": "The one library's operators between arrays and numbers made general, the number tower closed",
+  "aim": "The plan's text to the head of the project is missing, so the aim is only inferred from the changes: to let arrays and numbers combine beyond the 32-bit integer case, and to let programs add their own array operators beside the library's.",
+  "came": "Under walk, `+`, `-`, `MIN` and `MAX` now work element by element between an array and a number, on either side, if the number fits the element type. Programs can also declare their own sets of overloads on arrays, such as two `MINMAX` or `+` between a `Matrix` and an `Array3`, which walk used to refuse. For this the library now declares that `AnyIntegral` comprises `ZZ`, and that `Array3` excludes additive groups and multiplicative rings.",
+  "left": "The array and number operators are shown only under walk, not on the compiled path.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {},
+ "units": [
+  {
+   "unit": "09-19/-",
+   "title": "The library's operators between arrays and numbers made general, the number tower closed",
+   "kind": "wall",
+   "landed": "landed",
+   "date": "2026-09-19",
+   "commits": ["02d09a39f5"],
+   "subject": "The library's scalar extension generalised and its exclusion tower closed",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "Library/FortressLibrary.fss": [
+     15,
+     26,
+     {
+      "opr +(x": 6,
+      "opr -(x": 6,
+      "opr MIN(x": 6,
+      "opr MAX(x": 5,
+      "AdditiveGroup": 2,
+      "AnyIntegral": 2,
+      "Array3": 2,
+      "AnyAdditiveGroup": 2,
+      "opr +[\\T extends Number, I\\](x": 1,
+      "opr +[\\T extends Number, I\\](y": 1,
+      "opr -[\\T extends Number, I\\](x": 1,
+      "opr -[\\T extends Number, I\\](y": 1,
+      "opr MIN[\\T extends Number, I\\](x": 1,
+      "opr MIN[\\T extends Number, I\\](y": 1,
+      "opr MAX[\\T extends Number, I\\](x": 1,
+      "opr MAX[\\T extends Number, I\\](y": 1
+     }
+    ],
+    "Library/FortressLibrary.fsi": [
+     14,
+     7,
+     {
+      "AdditiveGroup": 2,
+      "AnyIntegral": 2,
+      "Array3": 2,
+      "AnyAdditiveGroup": 2,
+      "opr +(x": 1,
+      "opr -(x": 1,
+      "opr MIN(x": 1,
+      "opr MAX(x": 1,
+      "opr +[\\T extends Number, I\\](x": 1,
+      "opr +[\\T extends Number, I\\](y": 1,
+      "opr -[\\T extends Number, I\\](x": 1,
+      "opr -[\\T extends Number, I\\](y": 1,
+      "opr MIN[\\T extends Number, I\\](x": 1,
+      "opr MIN[\\T extends Number, I\\](y": 1,
+      "opr MAX[\\T extends Number, I\\](x": 1,
+      "opr MAX[\\T extends Number, I\\](y": 1
+     }
+    ]
+   },
+   "tests": ["ArrayOperatorVocabulary", "ArrayOperatorsBesideLibrary", "ArrayScalarExtension"],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "walk applies + - MIN MAX between a numeric array and one number",
+     "since": "With `a: Array[\\RR64,ZZ32\\]`, `a + 1.0`, `1.0 + a` and the same with `-`, `MIN` and `MAX` now give an array, element by element. Before, only an `Array[\\ZZ32,ZZ32\\]` on the left with a `ZZ32` on the right worked. This is for these four operators, with the number fitting the array's element type, and is shown only under walk.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["arrays", "operators", "number types"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {
+       "file": "FortressLibrary.fss",
+       "in": ["opr +[\\T extends Number, I\\](x", "opr -[\\T extends Number, I\\](x", "opr MIN[\\T extends Number, I\\](x", "opr MAX[\\T extends Number, I\\](x"]
+      },
+      {"file": "FortressLibrary.fsi", "in": []},
+      {"file": "ArrayScalarExtension", "in": []}
+     ]
+    },
+    {
+     "short": "walk loads certain pairs of user array operators beside the library's same-named operators",
+     "since": "A program can now declare two `MINMAX` over `Array[\\RR64,ZZ32\\]`, `+` between a `Matrix` and an `Array3` in both orders, or two `juxtaposition`s on rank-3 arrays, and walk loads them beside the library's operators of the same name. Before, walk refused such a set because no pair of parameters had types that exclude each other; a single user declaration of an operator name was not checked against the library's at all. The library now declares that `AnyIntegral` comprises `ZZ`, and that `Array3` excludes additive groups (through a new marker trait `AnyAdditiveGroup`) and multiplicative rings.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["exclusion and comprises", "overloading and dispatch", "arrays"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "FortressLibrary.fss", "in": ["AnyIntegral", "Array3", "AnyAdditiveGroup", "AdditiveGroup"]},
+      {"file": "FortressLibrary.fsi", "in": ["AnyIntegral", "Array3", "AnyAdditiveGroup", "AdditiveGroup"]},
+      {"file": "ArrayOperatorsBesideLibrary", "in": []},
+      {"file": "ArrayOperatorVocabulary", "in": []}
+     ]
+    }
+   ]
+  }
+ ]
+}

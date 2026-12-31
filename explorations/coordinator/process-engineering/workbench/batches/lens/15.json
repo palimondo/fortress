@@ -1,0 +1,468 @@
+{
+ "batch": "15",
+ "theme": {
+  "theme": "Known defects in the checker, walk's reductions, the array factories and duplicate-declaration checks are repaired",
+  "aim": "It was to lower the number of errors the checker finds in the one library from 54 to about 49, and to remove the two places where the checker stops on that library before it has read it whole. Beside that, walk was to give a reduction or comprehension with no written type argument a type from its declared type or its elements, and both paths were to apply the same rules on duplicate and missing methods.",
+  "came": "The errors in the one library fell from 54 to 49, as planned, and list, set and map comprehensions without written type arguments now run in walk where they stopped before. One of the two stops is gone; the repair of the other, a crash on the local functions of `Array3`, was held back because checking the whole library with it took 809 s against a limit of 690 s. Arrays made at an abstract number type such as `Number` are now plain arrays, not vectors or matrices, and joining two `IntMap`s that share a key now always throws.",
+  "left": "The repair of the `Array3` crash still had to land, and the checker had become about 22 % slower over the one library's main component, with the cause not found.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {
+  "plan": "explorations/coordinator/CLIMB-BATCH-15.md",
+  "record": "explorations/compile-ladder/climb-batch-15/RECORD.md",
+  "review": "explorations/reviews/batch-15-review.md"
+ },
+ "units": [
+  {
+   "unit": "15/B",
+   "title": "Walk's big operator by its elements",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-10-14",
+   "commits": ["20474c1449"],
+   "subject": "Walk instantiates the big operator of a reduction or comprehension that writes no static argument by the declared type of its value, else by its elements' join, else at its bound, and __bigOperator's body(i) is typed",
+   "slug": "rung-walk-elements",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-15.md:101",
+    "report": "explorations/compile-ladder/rung-walk-elements/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-15/RECORD.md:102", "explorations/compile-ladder/climb-batch-15/RECORD.md:283"]
+   },
+   "rows": [20, 424, 425, 510, 577, 645, 646, 662, 680, 703],
+   "decisions": [27, 48, 59, 95, 96, 124],
+   "over": {"669b77d03d": 3, "0416821881": 3, "833420ce48": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/EvaluatorBase.java": [
+     201,
+     14,
+     {
+      "EvaluatorBase": 64,
+      "inferWithCoercionOrFail": 36,
+      "instantiateBigOperator": 29,
+      "resultArgOf": 16,
+      "BigOperatorHint": 14,
+      "inferAndInstantiateGenericFunction": 13,
+      "instantiable": 9,
+      "covers": 8,
+      "instanceOf": 7,
+      "elementsType": 6,
+      "inferWithCoercion": 4,
+      "byExpected": 4
+     }
+    ],
+    "Specification/appendices/changes.tex": [127, 15, {"The inference of a call's static arguments": 76, "Reductions whose element type nothing fixes": 66}],
+    "Library/FortressLibrary.fss": [
+     122,
+     1,
+     {
+      "__replayLeft": 27,
+      "__replayRight": 27,
+      "__replay": 19,
+      "__elemsJoin": 10,
+      "__ElemsTwo": 3,
+      "join": 3,
+      "body": 2,
+      "v": 2,
+      "b": 2,
+      "__elemsOne": 2,
+      "desugaredClauses": 2,
+      "__bigOperator": 2,
+      "__ElemsAny": 1,
+      "__ElemsNone": 1,
+      "__AnyElemsOne": 1,
+      "__AnyElemsTwo": 1,
+      "a": 1,
+      "__Elems": 1,
+      "__ElemsOne": 1,
+      "__ElemsReduction": 1,
+      "asString": 1,
+      "empty": 1,
+      "__elemsOf": 1,
+      "__bigOperatorElements": 1
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/Evaluator.java": [
+     116,
+     0,
+     {"Evaluator": 34, "evalAt": 29, "unwrittenAtTail": 18, "bigOperatorByElements": 18, "unwrittenBigOperator": 12, "for_RewriteFnApp": 4, "applyRewriteFnApp": 1}
+    ],
+    "Specification/basic/inference.tex": [37, 15, {"A Numeral Whose Conversions Tie": 45, "The Static Arguments of a Call": 7}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/BuildLetEnvironments.java": [22, 3, {"BuildLetEnvironments": 12, "forLocalVarDecl": 11, "forLetFn": 2}],
+    "Specification/basic/expressions/reductions.tex": [14, 8, {"Summations and Other Reduction Expressions": 22}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/FunctionClosure.java": [7, 1, {"applyInnerPossiblyGeneric": 8}],
+    "Library/IntMap.fsi": [2, 1, {"opr BIG {|->[\\Val\\]  }": 2}],
+    "Library/IntMap.fss": [1, 1, {"opr BIG {|->[\\Val\\] }": 2}]
+   },
+   "tests": [
+    "ComprehensionTypedBindingWalk",
+    "IntMapComprehensionTypedWalk",
+    "NestedListComprehensionWalk",
+    "UnwrittenComprehensionDeclaredTypeWalk",
+    "UnwrittenComprehensionElementsWalk",
+    "UnwrittenEmptyFloatSumWalk",
+    "UnwrittenListMapComprehensionWalk",
+    "UnwrittenSequentialReductionWalk",
+    "UnwrittenSetBigOperatorsWalk",
+    "XXXComprehensionTypedBindingWalk",
+    "XXXNestedComprehensionDeclaredTypeWalk",
+    "XXXUnwrittenEmptyFloatSumUntypedWalk",
+    "XXXUnwrittenEmptyFloatSumWalk",
+    "XXXUnwrittenSetBigOperatorsWalk",
+    "XXXUserBigOperatorResultTraitWalk"
+   ],
+   "mended": {"mended": 5},
+   "changes": [
+    {
+     "short": "walk builds a comprehension without static arguments at its variable's or function's declared type",
+     "since": "With `List` imported, a local `xs: List[\\ZZ32\\] = <| 2 k | k <- 0#3 |>` now runs; before, walk built the list at the elements' run-time type and refused it as the value of `xs`. This reaches local variables with a declared type and top-level or local functions with a declared return type, also where the comprehension is a block's last expression. It does not reach top-level variables, fields, methods, function expressions, assignments, call arguments or the body of another reduction.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["inference", "generators and reductions", "collections"],
+     "rows": [646],
+     "earlier": [],
+     "where": [
+      {"file": "Evaluator.java", "in": ["evalAt", "bigOperatorByElements", "unwrittenAtTail"]},
+      {"file": "EvaluatorBase.java", "in": ["inferWithCoercionOrFail", "instantiateBigOperator", "resultArgOf"]},
+      {"file": "BuildLetEnvironments.java", "in": ["forLocalVarDecl", "forLetFn"]},
+      {"file": "FunctionClosure.java", "in": ["applyInnerPossiblyGeneric"]}
+     ]
+    },
+    {
+     "short": "walk instantiates a big operator without static arguments by its elements' run-time types",
+     "since": "Where no declared type fixes it, a big operator's type parameter is now the common type of the elements' run-time types, or its bound if there is no element: with `List` imported, `BIG CONCAT[k <- 0#3] <|[\\ZZ32\\] k|>` runs, and `<| 2 k | k <- 0#0 |>` is a `List[\\Any\\]`. Before, the parameter was BottomType and `BIG CONCAT` stopped; `SUM`, whose parameter's bound mentions the parameter itself, and list comprehensions already ran on their elements' types. A program's own big operator whose declared result is a trait other than BigReduction, Comprehension or BigOperator gets the bound and not the elements' type, and stops at an element that the bound does not admit.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["inference", "generators and reductions", "static parameters"],
+     "rows": [],
+     "earlier": [
+      {
+       "unit": "9/W",
+       "how": "replaces",
+       "words": "Walk departs from it by decision D2 of climb batch 9's rung W: a big operator's plain-bounded parameter keeps BottomType"
+      }
+     ],
+     "where": [
+      {"file": "EvaluatorBase.java", "in": ["instanceOf", "inferWithCoercionOrFail", "instantiateBigOperator", "elementsType"]},
+      {"file": "Evaluator.java", "in": ["bigOperatorByElements", "for_RewriteFnApp"]},
+      {"file": "FortressLibrary.fss", "in": ["__elemsOf", "__bigOperatorElements", "__elemsJoin"]}
+     ]
+    },
+    {
+     "short": "walk runs the library's big set union and intersection without static arguments",
+     "since": "A `BIG UNION` or `BIG INTERSECTION` over sets that writes no element type now runs under walk; before, it stopped at its first element.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["generators and reductions", "collections", "inference"],
+     "rows": [662],
+     "earlier": [{"unit": "", "how": "finishes", "words": "F-143 (its open R-645, R-646 and R-662)"}],
+     "where": [
+      {"file": "Evaluator.java", "in": ["bigOperatorByElements"]},
+      {"file": "EvaluatorBase.java", "in": ["inferWithCoercionOrFail", "instantiateBigOperator"]},
+      {"file": "UnwrittenSetBigOperatorsWalk", "in": []}
+     ]
+    },
+    {
+     "short": "walk gives an empty sum declared RR64 the RR64 zero",
+     "since": "An empty `SUM` without static arguments that is the value of a top-level or local function declared to return `RR64` now gives the RR64 zero; before, it gave the ZZ32 zero. The declared type of a local variable directs its sum in the same way, but that of a method, a field or a top-level variable does not. An empty sum that no declared type reaches still gives the ZZ32 zero.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["generators and reductions", "number types", "inference"],
+     "rows": [645],
+     "earlier": [],
+     "where": [
+      {"file": "Evaluator.java", "in": ["evalAt", "bigOperatorByElements"]},
+      {"file": "EvaluatorBase.java", "in": ["inferWithCoercionOrFail"]},
+      {"file": "FunctionClosure.java", "in": ["applyInnerPossiblyGeneric"]},
+      {"file": "BuildLetEnvironments.java", "in": ["forLocalVarDecl"]}
+     ]
+    },
+    {
+     "short": "IntMap's big comprehension operator declares a Comprehension result, not IntMap",
+     "since": "`m: IntMap[\\ZZ32\\] = { widen(k) |-> 10 k | k <- 0#3 }` runs under walk. `opr BIG {|->[\\Val\\] }` was declared to return `IntMap[\\Val\\]` although its body is a Comprehension; the api now also imports `AnyCovColl`.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["collections", "generators and reductions"],
+     "rows": [715],
+     "earlier": [],
+     "where": [{"file": "IntMap.fss", "in": ["opr BIG {|->[\\Val\\] }"]}, {"file": "IntMap.fsi", "in": ["opr BIG {|->[\\Val\\]  }"]}]
+    },
+    {
+     "short": "walk first collects all elements of a reduction whose type nothing declares",
+     "since": "For a `SUM`, a comprehension or another generic big operator without static arguments, whose type no declaration fixes, walk now runs every body first, keeps all the results in memory, and then reduces them; before, it reduced them without collecting them first. Reductions that write their static argument are not collected, nor is a reduction directly over another one that runs through the outer one's variable, as in `BIG CONCAT[ys <- yss] <| 2 y | y <- ys |>`.",
+     "effect": "faster",
+     "seen": "walk",
+     "topics": ["generators and reductions", "speed"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "Evaluator.java", "in": ["bigOperatorByElements"]},
+      {"file": "FortressLibrary.fss", "in": ["__elemsOf", "__bigOperatorElements", "__replay", "__replayLeft", "__replayRight"]}
+     ]
+    },
+    {
+     "short": "the library's __bigOperator declares the type of body's parameter: body(i: I)",
+     "since": "The untyped `body(i)` in `__bigOperator` was the one error location in the checker's count over the one library, and it is now typed. The checker still stops on that library with a crash at another place.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["generators and reductions", "inference"],
+     "rows": [703],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": ["__bigOperator", "body"]}]
+    },
+    {
+     "short": "the specification describes how walk types reductions and comprehensions without static arguments",
+     "since": "The inference and reductions chapters and the changes appendix now say that walk instantiates such a big operator by the declared type of its value, then by its elements' run-time types, then at the bound of its type parameter, and they list the cases that still differ from the specification. Before, they said that walk left the big operator's type parameter open or at BottomType.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["inference", "generators and reductions"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "inference.tex", "in": []}, {"file": "reductions.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "15/C",
+   "title": "The checker's normal form and local functions",
+   "kind": "one-library",
+   "landed": "landed; one line held, came in 15b",
+   "date": "2026-10-14",
+   "commits": ["f237148ac1"],
+   "subject": "The compiled checker expands a closed trait only against a conjunct that names no type variable, and reads a variable below a union whole or through its bound",
+   "slug": "rung-checker-bounds",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-15.md:143",
+    "report": "explorations/compile-ladder/rung-checker-bounds/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-15/RECORD.md:92", "explorations/compile-ladder/climb-batch-15/RECORD.md:266"]
+   },
+   "rows": [518, 577, 620, 621, 622, 680, 685, 686, 687, 688, 689, 690, 695, 709],
+   "decisions": [26, 48],
+   "over": {},
+   "files": {"ProjectFortress/src/com/sun/fortress/scala_src/types/TypeAnalyzer.scala": [24, 2, {"pSubInner": 16, "normConjunct": 8, "excludedListed": 2}]},
+   "tests": [
+    "CallerParamTwoBoundsClosedTrait",
+    "CallerParamTwoGroundBoundsClosedTrait",
+    "CoerceTwoBoundsClosedTrait",
+    "CoerceTwoGroundBoundsClosedTrait",
+    "InferCallerTwoBoundsClosedTrait",
+    "InferCallerTwoGroundBoundsToClosedTrait",
+    "ReturnRuleTwoBoundsClosedTrait",
+    "ReturnRuleTwoGroundBoundsClosedTrait",
+    "SelfTypeReturnSelfAtTraitRun",
+    "XXXCallOutsideTwoBoundsClosedTrait",
+    "XXXCallerParamTwoBoundsClosedTrait",
+    "XXXCoerceTwoBoundsClosedTrait",
+    "XXXInferCallerTwoBoundsClosedTrait",
+    "XXXInferCallerTwoGroundBoundsClosedTrait",
+    "XXXInferUnfixedSelfBoundedParam",
+    "XXXLocalFunctionRecursiveUntypedReturn",
+    "XXXLocalFunctionSiblingCall",
+    "XXXLocalFunctionSiblingInLoop",
+    "XXXOverloadTwoBoundsClosedTraitExclusion",
+    "XXXReturnRuleTwoBoundsClosedTrait"
+   ],
+   "mended": {"mended": 3},
+   "changes": [
+    {
+     "short": "The compiled checker accepts calls whose T extends a closed trait and R[\\T\\]",
+     "since": "Take `T extends { K, R[\\T\\] }`, where `trait K comprises { A, B, C }` and `R[\\T\\]` excludes `C`. A function with such a `T` can now pass its `x: T` or a `Box[\\T\\]` to another generic function, and a coercion from `T` compiles too; before, the `Box[\\T\\]` call was refused as not applicable and the other two crashed the checker. A valid overloading with such a `T`, refused before under the Return Type Rule, is accepted. With a second bound that names no type variable, as in `T extends { K, Q }`, the call with `Box[\\T\\]` is still refused.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["static parameters", "exclusion and comprises", "inference"],
+     "rows": [686, 687, 689, 690],
+     "earlier": [],
+     "where": [{"file": "TypeAnalyzer.scala", "in": ["normConjunct", "excludedListed"]}]
+    },
+    {
+     "short": "The compiled checker no longer crashes where one bound excludes part of a closed trait",
+     "since": "With `trait K comprises { A, B, C }`, `trait Q excludes { C }` and another generic function `h`, the function `g[\\T extends { K, Q }\\](x: T): T = h(x)` crashed the checker with 'Applied a substitution to an And and got an Or'. It now compiles and runs, and so do a coercion and a valid overloading with such bounds. A call that passes a `Box[\\T\\]` instead of an `x: T` is still refused under these bounds.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["static parameters", "inference", "exclusion and comprises"],
+     "rows": [711],
+     "earlier": [],
+     "where": [{"file": "TypeAnalyzer.scala", "in": ["pSubInner"]}]
+    },
+    {
+     "short": "Compiled checker now refuses some overloadings that relied on closed-trait exclusion",
+     "since": "Where an intersection of a closed trait and another type names a type variable, the checker no longer uses the closed trait's listed subtypes to show that it excludes a third type. An overloading that was accepted only on that ground is now refused; whether the specification allows it is recorded as not settled.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["exclusion and comprises", "overloading and dispatch", "static parameters"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "TypeAnalyzer.scala", "in": ["normConjunct", "excludedListed"]}]
+    },
+    {
+     "short": "The checker accepts the one library's call squaredNorm(me)",
+     "since": "The compiled checker used to report 'Could not check call to function squaredNorm' in the one library, and no longer does. This removes one error only; the library still has other type errors, and the crash on `Array3`'s local functions remains.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["static parameters", "exclusion and comprises", "arrays"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "TypeAnalyzer.scala", "in": ["normConjunct", "excludedListed"]}]
+    },
+    {
+     "short": "A call leaving a self-bounded static parameter undetermined is refused, without a checker crash",
+     "since": "In one tested case, a call does not determine a static parameter whose bound names the parameter itself, as in `T extends R[\\T\\]`. The compiled checker crashed on it and now reports an ordinary refusal. The program still doesn't compile: the defect in inferring such a parameter remains open.",
+     "effect": "message",
+     "seen": "compiled",
+     "topics": ["inference", "static parameters", "error messages"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "TypeAnalyzer.scala", "in": ["pSubInner"]}, {"file": "XXXInferUnfixedSelfBoundedParam", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "15/L",
+   "title": "The array factories and IntMap",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-10-14",
+   "commits": ["a0f839ad7e"],
+   "subject": "array1 and array2 build a vector or a matrix per number type by a typecase over a witness of their result type, and IntMap's UPLUS throws KeyOverlap on a shared key in either order",
+   "slug": "rung-library-factories",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-15.md:177",
+    "report": "explorations/compile-ladder/rung-library-factories/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-15/RECORD.md:112", "explorations/compile-ladder/climb-batch-15/RECORD.md:319"]
+   },
+   "rows": [364, 577, 671, 678, 685, 704],
+   "decisions": [27, 96],
+   "over": {"d846e3644c": 2},
+   "files": {
+    "Library/FortressLibrary.fss": [24, 8, {"array1": 11, "array2": 11}],
+    "Specification/appendices/changes.tex": [11, 1, {"Overloading with static parameters": 12}],
+    "Specification/appendices/future.tex": [5, 1, {"Functions and Overloading": 6}],
+    "Library/IntMap.fss": [1, 1, {"opr UPLUS(self, other": 2}]
+   },
+   "tests": [
+    "ArrayFactoryAbstractNumber",
+    "ArrayFactoryNumberTypes",
+    "IntMapComprehensionRepeatedKey",
+    "IntMapUplusManyEntry",
+    "IntMapUplusSingleton",
+    "XXXArrayInferredElementVectorWalk",
+    "XXXOpenRangeInferredIndexWalk"
+   ],
+   "mended": {"mended": 2},
+   "changes": [
+    {
+     "short": "array1 and array2 give vectors and matrices only at eight number types",
+     "since": "Only the element types ZZ32, ZZ64, NN32, NN64, ZZ, QQ, RR32 and RR64 give a vector or a matrix. `array1[\\Number,2\\]()`, `array1[\\AnyIntegral,2\\]()` and `array[\\Number\\](3)` now give plain arrays, and so does walk where a generic function builds an array at a T inferred from a ZZ32 value. Before, every subtype of Number gave a vector or a matrix, as the specification's section on aggregate expressions still says.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["arrays", "number types", "inference"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": ["array1", "array2"]}]
+    },
+    {
+     "short": "IntMap UPLUS, comprehensions and map expressions always throw KeyOverlap on a repeated key",
+     "since": "For IntMaps, `{0 |-> 0, 1 |-> 1, 2 |-> 2} UPLUS {1 |-> 9}` now throws KeyOverlap; before, it kept the left map's value, while the same two maps in the other order already threw. Two larger maps that share a key now throw in both orders too. IntMap comprehensions and map expressions are built by UPLUS, so with a repeated key they threw or kept one value according to the order of the entries: `{k MOD 2 |-> k | k <- 0#4}` threw, `{k MOD 3 |-> k | k <- 0#4}` did not, and now both throw.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["collections", "generators and reductions", "exceptions and exits"],
+     "rows": [704],
+     "earlier": [],
+     "where": [{"file": "IntMap.fss", "in": []}]
+    },
+    {
+     "short": "The checker accepts the one library's array1 and array2 factories",
+     "since": "Run over the interpreter's library, the compiled checker no longer reports `Vector[\\T,s0\\]` or `Matrix[\\T,s0,s1\\]` as ill-formed in these two factories; before, it reported four such errors. The factories now build at each of eight concrete number types instead of at their unbounded T. Other checker errors in that library remain.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["arrays", "static parameters", "typecase"],
+     "rows": [685],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": ["array1", "array2"]}]
+    }
+   ]
+  },
+  {
+   "unit": "15/O",
+   "title": "No duplicate declarations, on both paths",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-10-14",
+   "commits": ["59b1d0a4d2"],
+   "subject": "The compiled checker refuses duplicate functional methods wherever their self parameters stand and covers an abstract method through comprises clauses within walk's bounds, and walk refuses where its search for a cover does not settle",
+   "slug": "rung-duplicates-coverage",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-15.md:209",
+    "report": "explorations/compile-ladder/rung-duplicates-coverage/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-15/RECORD.md:122", "explorations/compile-ladder/climb-batch-15/RECORD.md:341"]
+   },
+   "rows": [574, 577, 584, 585, 617, 665, 696, 707, 708, 709],
+   "decisions": [26, 60, 95, 96, 147],
+   "over": {"aa07efb310": 3, "f9fe5c8742": 2, "fdd377ead9": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/AbstractMethodChecker.scala": [60, 1, {"coveredByParts": 21, "parts": 17, "AbstractMethodChecker": 13, "elements": 5, "all": 3, "inside": 2}],
+    "Specification/appendices/changes.tex": [25, 12, {"Traits with comprises clauses read at the level of values": 26, "Overloading with static parameters": 11}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Constructor.java": [14, 13, {"Constructor": 21, "definedBelow": 6}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala": [16, 4, {"checkOverloading": 11, "writtenBefore": 8, "mergeSpan": 1}]
+   },
+   "tests": [
+    "AbstractMethodCoverUnsettledWalk",
+    "AbstractMethodCoveredPairs",
+    "XXXAbstractMethodCoverUnsettled",
+    "XXXAbstractMethodCoverUnsettledWalk",
+    "XXXAbstractMethodCoveredPairs",
+    "XXXAbstractMethodCoveredPairsGeneric",
+    "XXXAbstractMethodGenericBodyWalk",
+    "XXXAbstractMethodNotCoveredPairs",
+    "XXXGenericFunctionalMethodBesidePlain",
+    "XXXGenericFunctionalMethodBesidePlainWalk",
+    "XXXNoDuplicatesRuleAbstract",
+    "XXXNoDuplicatesRuleSelfPositions",
+    "XXXNoDuplicatesRuleSelfPositionsOperator",
+    "XXXNoDuplicatesRuleSelfPositionsPlain"
+   ],
+   "mended": {"mended": 3},
+   "changes": [
+    {
+     "short": "Compiled checker refuses duplicate functional methods even with self at different positions",
+     "since": "In a trait `S`, `f(self, y: S): ZZ32 = 1` beside `f(x: S, self): ZZ32 = 2` now gets \"There are multiple declarations of f with the same parameter type\". Before, the checker passed the pair and the code generator stopped with \"Likely bug in static analysis\". The checker still passes such pairs of operators whose names are not words of capitals, such as `||`, and pairs with an abstract functional method of a trait declared in the component being checked.",
+     "effect": "refused",
+     "seen": "compiled",
+     "where": [{"file": "OverloadingChecker.scala", "in": ["checkOverloading"]}],
+     "topics": ["overloading and dispatch", "traits and objects"],
+     "rows": [707],
+     "earlier": []
+    },
+    {
+     "short": "Compiled checker accepts an abstract method implemented piecewise over combinations of comprised parameter types",
+     "since": "With `trait Side comprises { Ping, Pong }`, an object may now implement an inherited abstract `g(self, x: Side, y: Side)` by three methods whose `x` and `y` have the types `(Ping, Ping)`, `(Ping, Pong)` and `(Pong, Side)`, as under walk. Before, the checker refused the object; only for a method with one such parameter did it already put the cases of a comprises clause together. It still refuses the object if the abstract method or one of the implementing methods has static parameters of its own and only such combinations complete the implementation, or if its search meets a cycle or passes 10,000 steps or 4,096 combinations.",
+     "effect": "runs",
+     "seen": "compiled",
+     "where": [{"file": "AbstractMethodChecker.scala", "in": ["coveredByParts", "AbstractMethodChecker"]}],
+     "topics": ["traits and objects", "exclusion and comprises"],
+     "rows": [709],
+     "earlier": []
+    },
+    {
+     "short": "walk refuses an object when its search for an abstract method's implementations gives up",
+     "since": "When an object's methods have narrower parameter types than an inherited abstract method, walk searches the comprises clauses at load to see whether together they handle every case. If that search meets a cycle or a type it cannot handle, or passes 10,000 steps or 4,096 combinations, walk now refuses the object, as the compiled checker does; before, it loaded it. A method whose parameter types walk cannot read is now left out of the search, where before it was enough to end the search and accept the abstract method as implemented; generic objects and object expressions in generic functions are still not checked.",
+     "effect": "refused",
+     "seen": "walk",
+     "where": [{"file": "Constructor.java", "in": ["definedBelow"]}],
+     "topics": ["traits and objects", "exclusion and comprises"],
+     "rows": [708],
+     "earlier": [{"unit": "", "how": "mends", "words": "The revival's first coverage check accepted an object wherever its search did not settle."}]
+    },
+    {
+     "short": "Checker's duplicate-declaration error shows the parameter types of the declaration written first",
+     "since": "The compiled checker's \"There are multiple declarations of ... with the same parameter type\" now takes the printed types from whichever of the two declarations comes first by file, line and column. Before, it took them from whichever it happened to meet second, which could differ between runs.",
+     "effect": "message",
+     "seen": "compiled",
+     "topics": ["error messages", "overloading and dispatch"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "OverloadingChecker.scala", "in": ["checkOverloading", "writtenBefore"]}]
+    }
+   ]
+  }
+ ]
+}

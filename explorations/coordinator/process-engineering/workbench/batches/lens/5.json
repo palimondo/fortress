@@ -1,0 +1,380 @@
+{
+ "batch": "5",
+ "theme": {
+  "theme": "Wrapping operators for the library, one-instance rule in the specification, sizes at run time",
+  "aim": "Three separate decisions of the project's head were carried out. Code that means to wrap around was to say so with its own operators before batch 6 makes plain `+` raise an overflow error; the specification was to state the rule that a type may not be two instantiations of one generic; and compiled programs with a number as static argument, such as `Vec[\\3\\]`, were to stop dying at load.",
+  "came": "Compiled programs with `nat` or `int` sizes now load, choose overloads by size and use the size as a number, and the checker treats two different written sizes of one generic as excluding each other. The specification states the rule and marks or rewrites the examples that broke it. The wrapping operators `DOTPLUS`, `DOTMINUS` and `DOTTIMES` missed the main landing, because one test's error message named its two overloads in the other order, and landed the same day once the project's head allowed it.",
+  "left": "Plain `+`, `-` and multiplication on fixed-width integers still wrap under walk, the specification's number chapters still describe number types that break the new rule, and the checker does not yet compare `bool` arguments or a size parameter against another size.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {"plan": "explorations/coordinator/CLIMB-BATCH-5.md", "record": "explorations/compile-ladder/climb-batch-5/RECORD.md"},
+ "units": [
+  {
+   "unit": "5/D",
+   "title": "The specification's wrapping operators in the library",
+   "kind": "agreement",
+   "landed": "landed as a follow-up the same day",
+   "date": "2026-09-26",
+   "commits": ["ab914b6e07"],
+   "subject": "The specification's wrapping operators are declared in the interpreter's library, and the library and team tests that meant to wrap use them",
+   "slug": null,
+   "sources": {"plan": "explorations/coordinator/CLIMB-BATCH-5.md:57", "record": ["explorations/compile-ladder/climb-batch-5/RECORD.md:85"]},
+   "rows": [146, 348, 379, 403],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "Library/FortressLibrary.fss": [
+     36,
+     0,
+     {
+      "builtinPrimitive": 16,
+      "opr DOTMINUS(self)": 5,
+      "opr DOTPLUS(self,b": 4,
+      "opr DOTMINUS(self,b": 4,
+      "opr DOTTIMES(self,b": 4,
+      "opr DOTPLUS(self, b": 1,
+      "opr DOTMINUS(self, b": 1,
+      "opr DOTTIMES(self, b": 1
+     }
+    ],
+    "Library/RangeInternals.fss": [12, 12, {"lop": 20, "generate": 4}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/Int.java": [24, 0, {"f": 20, "WrappingNegate": 1, "WrappingAdd": 1, "WrappingSub": 1, "WrappingMul": 1}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/Long.java": [24, 0, {"f": 20, "WrappingNegate": 1, "WrappingAdd": 1, "WrappingSub": 1, "WrappingMul": 1}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/NN32.java": [24, 0, {"f": 20, "WrappingNegate": 1, "WrappingAdd": 1, "WrappingSub": 1, "WrappingMul": 1}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/UnsignedLong.java": [24, 0, {"f": 20, "WrappingNegate": 1, "WrappingAdd": 1, "WrappingSub": 1, "WrappingMul": 1}],
+    "Library/FortressLibrary.fsi": [16, 0, {"opr DOTMINUS(self)": 4, "opr DOTPLUS(self,b": 4, "opr DOTMINUS(self,b": 4, "opr DOTTIMES(self,b": 4}],
+    "ProjectFortress/LibraryBuiltin/FortressBuiltin.fss": [8, 0, {"builtinPrimitive": 4, "opr DOTMINUS(self)": 1, "opr DOTPLUS(self,b": 1, "opr DOTMINUS(self,b": 1, "opr DOTTIMES(self,b": 1}],
+    "Library/IntMap.fss": [2, 2, {"keySplit": 4}],
+    "Library/Random.fss": [2, 2, {"random": 2, "perturbed": 2}],
+    "ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi": [4, 0, {"opr DOTMINUS(self)": 1, "opr DOTPLUS(self,b": 1, "opr DOTMINUS(self,b": 1, "opr DOTTIMES(self,b": 1}],
+    "Library/ChunkedSparseArray.fss": [1, 1, {"secondaryIndex": 2}]
+   },
+   "tests": ["HeapTest", "QuickCheckTest", "ReflectiveQuickCheckTest", "UnsignedTest", "WrapOperatorsRungD", "intPrim", "longPrim"],
+   "mended": {},
+   "changes": [
+    {
+     "short": "walk's library declares the wrapping operators DOTPLUS, DOTMINUS and DOTTIMES",
+     "since": "Under walk, with `x: ZZ32 = 2147483647`, `x DOTPLUS 1` now wraps to the minimum of ZZ32; before, the run ended with \"Operator ? is not defined\". Binary and unary DOTMINUS and binary DOTPLUS and DOTTIMES are on Integral, ZZ32, ZZ64, NN32, NN64 and ZZ (same as plain arithmetic on ZZ); plain `+`, `-` and multiplication on fixed-width integers still wrap rather than throw, and no saturating operators were added.",
+     "effect": "new",
+     "seen": "walk",
+     "topics": ["number types", "operators", "natives"],
+     "rows": [348],
+     "earlier": [],
+     "where": [
+      {"file": "FortressLibrary.fss", "in": ["opr DOTPLUS(self,b", "opr DOTMINUS(self,b", "opr DOTMINUS(self)", "opr DOTTIMES(self,b"]},
+      {"file": "FortressBuiltin.fss", "in": ["opr DOTPLUS(self,b", "opr DOTMINUS(self,b", "opr DOTMINUS(self)", "opr DOTTIMES(self,b"]},
+      {"file": "Int.java", "in": ["WrappingAdd", "WrappingSub", "WrappingMul", "WrappingNegate"]},
+      {"file": "NN32.java", "in": ["WrappingAdd", "WrappingSub", "WrappingMul", "WrappingNegate"]}
+     ]
+    },
+    {
+     "short": "Library code that relies on integer overflow now says so with wrapping operators",
+     "since": "Range splitting, the random number generator LinearCongruential, IntMap's key splitting and ChunkedSparseArray's index computation use DOTPLUS, DOTMINUS or DOTTIMES where they used `+`, `-` or multiplication, and the strided range splits subtract in another order. Results are meant to be the same as before, since the plain operators still wrap under walk.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["number types", "ranges", "collections"],
+     "rows": [403],
+     "earlier": [],
+     "where": [
+      {"file": "RangeInternals.fss", "in": ["lop", "generate"]},
+      {"file": "Random.fss", "in": ["random", "perturbed"]},
+      {"file": "IntMap.fss", "in": ["keySplit"]},
+      {"file": "ChunkedSparseArray.fss", "in": ["secondaryIndex"]}
+     ]
+    }
+   ]
+  },
+  {
+   "unit": "5/S",
+   "title": "The specification under the one-instance rule",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-09-26",
+   "commits": ["3924e7ec3a"],
+   "subject": "The specification states instantiation exclusion, and its refused examples take the library's shapes",
+   "slug": "rung-spec-route-a",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-5.md:108",
+    "report": "explorations/compile-ladder/rung-spec-route-a/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-5/RECORD.md:55"]
+   },
+   "rows": [331, 389, 402, 404],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "Specification/appendices/changes.tex": [
+     401,
+     1,
+     {
+      "The empty optional value": 62,
+      "Instantiation exclusion": 58,
+      "The root's algebra": 47,
+      "Changes Made by the 2026 Revival to the Working Draft": 37,
+      "The covariance example": 35,
+      "A subtrait of every instantiation": 31,
+      "Where-clause variables in extends clauses": 29,
+      "Route C, the alternative not taken": 29,
+      "The empty list": 27,
+      "Passages not yet revised": 26,
+      "The internal document": 18,
+      "Changes Since Fortress 1.0 Specifications": 3
+     }
+    ],
+    "Specification/basic/trait-parameters.tex": [99, 13, {"Where Clauses": 112}],
+    "Specification/basic-lib/objects.tex": [43, 7, {"Fortress.Core.Object": 33, "Fortress.Core.Tuple": 11, "\\EXP{\\KWD{opr": 6}],
+    "Specification/basic-lib/convenience.tex": [32, 6, {"Convenience Types": 38}],
+    "Specification/basic/types-vals-vars.tex": [34, 0, {"Trait Types": 34}],
+    "Specification/basic/traits.tex": [32, 0, {"Trait Declarations": 32}],
+    "Specification/fortress/fortress.tex": [20, 0, {}],
+    "Specification/basic/exceptions.tex": [13, 6, {"Information of Exceptions": 19}],
+    "Specification/appendices/internal-document.tex": [18, 0, {"Disjunctive Constraints": 6, "Weirdness with Multiple Inheritance and Polymorphism": 6, "Conditional Subtyping": 6}],
+    "Specification/fortress/preamble.tex": [14, 1, {}],
+    "Specification/basic-lib/exception.tex": [7, 2, {"Fortress.Standard.Exception": 9}]
+   },
+   "tests": [],
+   "mended": {"mended": 4},
+   "changes": [
+    {
+     "short": "The specification forbids extending two different instantiations of one generic trait",
+     "since": "With `trait Parent[\\T\\] end`, the specification now says that `object Child extends { Parent[\\ZZ32\\], Parent[\\String\\] } end` is not allowed, directly or through supertraits, because two instantiations of one generic trait exclude each other unless all their static arguments except operator arguments are the same (\"instantiation exclusion\"); before, the draft stated no such rule, and its section on where clauses let a trait extend other instantiations of itself. Only the text changes: the checker of the compiled path already refused this for type arguments, it does not compare bool arguments, for size arguments the text refers to row R-402, and walk does not check the rule. The number chapters still describe number types that break the rule, and the calculi of Appendix A still admit such declarations; both are named as not yet revised.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["exclusion and comprises", "traits and objects", "static parameters"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "types-vals-vars.tex", "in": []}, {"file": "traits.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    },
+    {
+     "short": "The specification forbids where-clause variables as static arguments in extends clauses",
+     "since": "`trait C[\\S\\] extends C[\\T\\] where {S extends T, T extends Object}` and `trait C extends D[\\T\\] where {T extends Object}` were offered as legal and are now marked \"Not allowed\". Static parameters are stated to be invariant, and a `widen[\\T, S extends T\\]` function is given as the way to convert between instantiations. No program changes: both paths already stopped on such declarations at name binding.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["where clauses", "static parameters", "traits and objects"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "trait-parameters.tex", "in": []}, {"file": "traits.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    },
+    {
+     "short": "The specification declares Nothing and the empty list once per element type",
+     "since": "The specification now declares `value object Nothing[\\T\\] extends Maybe[\\T\\]` and, as its example of an empty list, `object Empty[\\T\\] extends List[\\T\\]`, so each use writes the type, as in the exception defaults `Nothing[\\String\\]` and `Nothing[\\Exception\\]`; before, `Nothing` and `Empty` were each a single object that belonged to every instantiation of `Maybe` or `List`. Only the text changes: the one library already declared `Nothing[\\T\\]` this way. The compiler's own prelude still has a single `Nothing`, and the compiled path refuses `Nothing[\\String\\]`.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["collections", "where clauses", "static parameters"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "convenience.tex", "in": []}, {"file": "trait-parameters.tex", "in": []}, {"file": "exceptions.tex", "in": []}, {"file": "exception.tex", "in": []}]
+    },
+    {
+     "short": "In the specification, Object and Tuple extend only Any, without algebraic traits",
+     "since": "The specification had `Object` extend `EquivalenceRelation[\\Object,===\\]` and `IdentityOperator[\\Object\\]` beside `Any`, and `Tuple` likewise at its own type; now both extend `Any` alone and still exclude each other. The old declaration of `Object` is marked \"Not allowed\", because a type with an `EquivalenceRelation` of its own would then extend two different instantiations of that trait; the old one of `Tuple` breaks no rule and only follows `Object`. This brings the text to what the one library already declares; no library code changes.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["traits and objects", "exclusion and comprises", "tuples"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "objects.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    },
+    {
+     "short": "The specification marks each 2026 revision and lists them in Appendix I",
+     "since": "Each changed passage now carries a box \"Revised by the 2026 revival\", three programs of the internal appendix get such a box while their text stays, and the front matter and the title page announce the revisions; before, Appendix I held only a note with a link. Appendix I now gives for each change the reason, the original text and what the alternative not taken would mean for it. That alternative, called route C, is a looser rule from the Sun team's 2012 patent applications: a type may be a subtype of several instantiations of one self-typed generic trait if these form a chain.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["exclusion and comprises"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "changes.tex", "in": []}, {"file": "fortress.tex", "in": []}, {"file": "preamble.tex", "in": []}, {"file": "internal-document.tex", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "5/Z",
+   "title": "Sizes carried at run time",
+   "kind": "wall",
+   "landed": "landed",
+   "date": "2026-09-26",
+   "commits": ["e893a3e008"],
+   "subject": "Sizes are carried at run time as descriptors, and sized programs load, dispatch and run compiled",
+   "slug": "rung-size-runtime",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-5.md:155",
+    "report": "explorations/compile-ladder/rung-size-runtime/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-5/RECORD.md:21"]
+   },
+   "rows": [214, 307, 340, 364, 366, 400, 402],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/FreeVarTypes.java": [
+     66,
+     0,
+     {
+      "forVarRef": 13,
+      "pushSizeParams": 11,
+      "forFnDecl": 9,
+      "forObjectDecl": 9,
+      "forTraitDecl": 8,
+      "FreeVarTypes": 5,
+      "popSizeParams": 5,
+      "forIntRef": 4,
+      "forVarType": 1
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/RTTIsize.java": [50, 0, {"RTTIsize": 14, "of": 11, "runtimeSupertypeOf": 4, "hashCode": 4, "className": 4, "toString": 4}],
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java": [39, 1, {"generateTypeReference": 11, "forVarRef": 10, "isSizeInValuePosition": 7, "apply": 3}],
+    "ProjectFortress/src/com/sun/fortress/runtimeSystem/MethodInstantiater.java": [38, 0, {"visitMethodInsn": 17, "MethodInstantiater": 7, "sizeReference": 6, "isSizeLiteral": 5, "rttiReference": 2}],
+    "ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java": [36, 1, {"makeTypeStructure": 12, "emitInstanceOf": 9, "SizeLiteralStructure": 4, "generateCall": 2}],
+    "ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/RTTI.java": [5, 3, {"RTTI": 6}],
+    "ProjectFortress/src/com/sun/fortress/runtimeSystem/Naming.java": [4, 0, {"Naming": 4}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/types/TypeAnalyzer.scala": [2, 1, {"cP": 3}]
+   },
+   "tests": [
+    "NatArgRungS",
+    "NatArgRungSLink",
+    "NatDispArmChecker",
+    "NatExcludeOverload",
+    "NatExtendsTwiceLink",
+    "NatOverrideChecker",
+    "NatRtBigSize",
+    "NatRtCase",
+    "NatRtCaseGen",
+    "NatRtClosure",
+    "NatRtDisp",
+    "NatRtDispLit",
+    "NatRtDispSize",
+    "NatRtDispTrait",
+    "NatRtDot",
+    "NatRtExtLit",
+    "NatRtExtends1",
+    "NatRtExtends2",
+    "NatRtGetter",
+    "NatRtMethBothLink",
+    "NatRtMethSym",
+    "NatRtOver",
+    "NatRtTaskLink",
+    "NatRtUnbox",
+    "NatRtVec",
+    "RTTIsizeJUTest",
+    "TypeBoundDispLink",
+    "XXXNatAmbigChecker",
+    "XXXNatArgRungS",
+    "XXXNatBoundDisp",
+    "XXXNatDispArmChecker",
+    "XXXNatExcludeChecker",
+    "XXXNatExtendsTwice",
+    "XXXNatOverrideChecker",
+    "XXXNatRtMethBoth",
+    "XXXNatRtTask",
+    "XXXTypeBoundDisp"
+   ],
+   "mended": {"mended": 2, "added": 1},
+   "changes": [
+    {
+     "short": "Compiled programs with sized generic types now load and run",
+     "since": "In compiled code, a type with a number as static argument, such as `Vec[\\3\\]`, now loads, also with a size in an `extends` clause. Before, the checker accepted it, but it died at load with `NoClassDefFoundError: 3$RTTIc`, or code generation refused the `extends` clause. This covers `nat` and `int` sizes, not `bool`, `dim` or `unit` arguments, and adds no arithmetic on sizes.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["static parameters", "JVM classes", "traits and objects"],
+     "rows": [],
+     "earlier": [{"unit": "4/N", "how": "finishes", "words": "The three expected failures rung N left for this rung"}],
+     "where": [
+      {"file": "RTTIsize.java", "in": ["of", "runtimeSupertypeOf"]},
+      {"file": "MethodInstantiater.java", "in": ["rttiReference", "sizeReference", "isSizeLiteral"]},
+      {"file": "CodeGen.java", "in": ["generateTypeReference"]}
+     ]
+    },
+    {
+     "short": "Compiled code dispatches overloads whose parameter types carry sizes",
+     "since": "With `trait Vec[\\nat n\\]`, an overloaded function may now have a parameter of type `Vec[\\n\\]`, where `n` is its own `nat` or `int` parameter, or `Vec[\\3\\]`, and it compiles. At run time the call takes `n` from the value, or compares the value's size with the written number. Before, code generation stopped with \"Only handling some static args of generic types\", as it still does for `bool` arguments.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "static parameters"],
+     "rows": [],
+     "earlier": [{"unit": "4/N", "how": "finishes", "words": "The three expected failures rung N left for this rung"}],
+     "where": [{"file": "OverloadSet.java", "in": ["makeTypeStructure", "emitInstanceOf", "generateCall"]}]
+    },
+    {
+     "short": "Compiled code reads a size as a value, also inside closures",
+     "since": "In the body of a declaration with `[\\nat n\\]`, compiled code can now use `n` as a number of any magnitude, capture it in a closure, and pass it on to a generic method. Before, such programs failed at load. The value is an integer literal, not the ℕ32 that the specification names; two cases still fail, as they do for type parameters, and walk still reads sizes as 32-bit integers.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["static parameters", "functions and closures", "numerals"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "CodeGen.java", "in": ["forVarRef", "isSizeInValuePosition", "apply"]},
+      {"file": "MethodInstantiater.java", "in": ["visitMethodInsn"]},
+      {"file": "FreeVarTypes.java", "in": ["forIntRef", "forVarRef", "forFnDecl", "forObjectDecl", "forTraitDecl"]}
+     ]
+    },
+    {
+     "short": "Checker treats one generic type at two different literal sizes as exclusive",
+     "since": "`object V extends { Vec[\\3\\], Vec[\\4\\] }` is now refused, and overloads `g(b: Tg[\\3\\])` and `g(b: Tg[\\4\\])` on a generic trait are accepted and run compiled. Before, the checker compared only type arguments for exclusion. The new rule applies only where both sizes are written numbers, not size parameters or `bool` arguments.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["exclusion and comprises", "static parameters", "overloading and dispatch"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "TypeAnalyzer.scala", "in": ["cP"]}]
+    },
+    {
+     "short": "Compiled path's run-time objects for types take serial numbers from an atomic counter",
+     "since": "Compiled code represents each type or size at run time by an object of a subclass of `RTTI`, and each such object gets a serial number. The counter is now an `AtomicLong`. Before, it was a plain `long`, on which threads could race.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["atomic and tasks", "JVM classes"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "RTTI.java", "in": ["RTTI"]}]
+    },
+    {
+     "short": "Compiled path's run time keeps one object per size number, made by `RTTIsize.of`",
+     "since": "A number used as a static argument, such as the `3` of `Vec[\\3\\]`, is now represented at run time by an `RTTIsize` object, taken from a table with one entry per number. The class loader, the code for `extends` clauses and the dispatch of overloads all get it from `RTTIsize.of`. Before, the loader looked for a class named after the number, `3$RTTIc`, which did not exist.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["JVM classes", "static parameters"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "RTTIsize.java", "in": ["of", "runtimeSupertypeOf", "hashCode", "className"]},
+      {"file": "MethodInstantiater.java", "in": ["sizeReference", "isSizeLiteral", "rttiReference"]}
+     ]
+    }
+   ]
+  },
+  {
+   "unit": "+396ee649ff",
+   "title": "The review's repair: the specification states the checker's numeral case, rows 406 and 408 get their expected failures",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-09-26",
+   "commits": ["396ee649ff"],
+   "subject": "The review's repair: the specification states the checker's numeral case, rows 406 and 408 get their expected failures",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "Specification/appendices/changes.tex": [5, 5, {"Instantiation exclusion": 10}],
+    "Specification/basic/traits.tex": [2, 2, {"Trait Declarations": 4}],
+    "Specification/basic/types-vals-vars.tex": [1, 1, {"Trait Types": 2}],
+    "Specification/fortress/preamble.tex": [1, 1, {}]
+   },
+   "tests": ["VecCtorLoadLink", "XXXBoolExtendsTwice", "XXXVecCtorLoad"],
+   "changes": [
+    {
+     "short": "The specification says when the compiled checker refuses two instantiations of one trait",
+     "since": "The specification now says that the compiled checker refuses a type below two instantiations of one trait if they differ in types or in numerals given as `nat` or `int` arguments: with `trait A[\\nat n\\] end`, it refuses `trait T extends {A[\\1\\], A[\\2\\]} end`. Before, three passages named type arguments only, and the chapter on traits claimed the refusal without a limit; that differing `bool` arguments are not yet refused was already stated, and new is the second gap, a static parameter of the extending trait or object against another argument. Only the text changed, not the checker.",
+     "effect": "text",
+     "seen": "none",
+     "where": [{"file": "changes.tex", "in": []}, {"file": "traits.tex", "in": []}, {"file": "types-vals-vars.tex", "in": []}, {"file": "preamble.tex", "in": []}],
+     "topics": ["exclusion and comprises", "static parameters"],
+     "rows": [],
+     "earlier": []
+    }
+   ],
+   "mended": {"mended": 1}
+  }
+ ]
+}

@@ -1,0 +1,214 @@
+{
+ "batch": "13b",
+ "theme": {
+  "theme": "The checker shares its subtype answers, and the arrays' elements get a two-trait bound",
+  "aim": "Batch 13 was to bound the element type of `Vector`, `Matrix` and their family by both `Number` and `MultiplicativeRing`, because `Number` alone does not give the arithmetic their bodies use. That library change was held out of batch 13, and 13b landed it on its own together with a fix for the checker's speed, since two-trait bounds of this kind made the checker very slow.",
+  "came": "The checker now keeps plain yes-or-no answers about subtypes and exclusion across declarations; on a trial copy of the one library with such bounds, a measuring run fell from 1,432 to 371 seconds with the same answers. The arrays carry the new bound, adding a scalar to an array or taking `MIN` or `MAX` asks for the matching trait, and `matrix(v)` now works for `RR32`, `NN32` and `NN64`. The checker finds fewer errors in the one library, but not all of the arrays' errors went.",
+  "left": "Errors remain in the trait `Vector`, at the vector norm, and at the factories `vector()` and `matrix()` called without an argument.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {"plan": "explorations/coordinator/CLIMB-BATCH-13.md", "record": "explorations/compile-ladder/climb-batch-13b/RECORD.md"},
+ "units": [
+  {
+   "unit": "13b/speed",
+   "title": "The checker shares its answers",
+   "kind": "speed",
+   "landed": "landed",
+   "date": "2026-10-10",
+   "commits": ["3c67d5204b"],
+   "subject": "The compiled checker shares context-free subtype and exclusion answers per trait table, so a bound list naming Number's closed family is checked in minutes, not past the count stage's limit (row 688)",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {"70d5486f99": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/scala_src/types/TypeAnalyzer.scala": [
+     51,
+     20,
+     {
+      "TypeAnalyzer": 20,
+      "pExc": 17,
+      "walkTupleType": 5,
+      "staticParam": 5,
+      "walkVarType": 4,
+      "walkTraitType": 4,
+      "walkArrowType": 4,
+      "walkOtherType": 4,
+      "pSubInner": 3,
+      "withClauseParams": 2,
+      "pExcInner": 1,
+      "noteNorm": 1,
+      "markNorm": 1
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TraitTable.scala": [16, 0, {"memo": 4, "ground": 4, "TraitTable": 3, "groundAnswer": 3, "readContext": 2}]
+   },
+   "tests": ["BoundCheckSameNameTwoScopes", "OverloadTwoBoundsClosedFamily", "XXXBoundCheckSameNameTwoScopes"],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "The checker answers many subtype and exclusion questions once, not anew per declaration",
+     "since": "The checker now remembers whether one type is a subtype of another, or excludes it, for all declarations it checks against the same set of traits; before, it remembered such answers only within the check of one generic declaration or one comparison of overloads, and computed them again in the next. This holds only for a plain yes or no that was found without looking up a static parameter such as T and without depending on the questions the checker was in the middle of answering. In a trial copy of the one library, whose array types had static parameters bounded by two traits, one of them Number with its closed list of subtypes, a measuring run of the checker fell from 1,432 to 371 seconds with the same answers; the property fortress.analyzer.ground.cache, on by default, switches the sharing off.",
+     "effect": "faster",
+     "seen": "compiled",
+     "where": [
+      {"file": "TraitTable.scala", "in": ["groundAnswer", "ground", "readContext"]},
+      {"file": "TypeAnalyzer.scala", "in": ["pExc", "pSubInner", "staticParam", "markNorm"]}
+     ],
+     "topics": ["speed", "exclusion and comprises", "static parameters"],
+     "rows": [688],
+     "earlier": []
+    }
+   ]
+  },
+  {
+   "unit": "13b/bound",
+   "title": "The arrays' bound, held in 13",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-10-10",
+   "commits": ["749ec523e0"],
+   "subject": "The one library's array family takes T extends { Number, MultiplicativeRing[\\T\\] }, the scalar block a bound per operator, and matrix(v) the element type's own zero off the diagonal (fork 2's library half, row 437)",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {"02d09a39f5": 16, "f3b62bc83a": 3, "74b28e9d4a": 3, "d846e3644c": 1},
+   "files": {
+    "Library/FortressLibrary.fsi": [
+     40,
+     40,
+     {
+      "opr DOT[\\ T extends Number, nat n, nat m, nat p \\]": 7,
+      "opr juxtaposition[\\ T extends Number, nat n, nat m, nat p \\]": 7,
+      "opr DOT[\\ T extends { Number, MultiplicativeRing[\\T\\] }, nat n, nat m, nat p \\]": 7,
+      "opr juxtaposition[\\ T extends { Number, MultiplicativeRing[\\T\\] }, nat n, nat m, nat p \\]": 7,
+      "vector": 4,
+      "opr -[\\ T extends Number, nat n, nat m \\]": 4,
+      "matrix": 4,
+      "opr -[\\ T extends { Number, MultiplicativeRing[\\T\\] }, nat n, nat m \\]": 4,
+      "Vector": 2,
+      "tabulatedVector": 2,
+      "opr +[\\ T extends Number, nat n, nat m \\]": 2,
+      "squaredNorm": 2,
+      "Matrix": 2,
+      "opr +[\\ T extends { Number, MultiplicativeRing[\\T\\] }, nat n, nat m \\]": 2,
+      "opr ||[\\ T extends Number, nat k \\]me": 1,
+      "opr DOT[\\ T extends Number, nat n, nat m, nat p\\]": 1,
+      "opr juxtaposition[\\ T extends Number, nat n, nat m, nat p\\]": 1,
+      "opr +[\\T extends Number, I\\](x": 1,
+      "opr +[\\T extends Number, I\\](y": 1,
+      "opr -[\\T extends Number, I\\](x": 1,
+      "opr -[\\T extends Number, I\\](y": 1,
+      "opr MIN[\\T extends Number, I\\](x": 1,
+      "opr MIN[\\T extends Number, I\\](y": 1,
+      "opr MAX[\\T extends Number, I\\](x": 1,
+      "opr MAX[\\T extends Number, I\\](y": 1,
+      "opr ||[\\ T extends { Number, MultiplicativeRing[\\T\\] }, nat k \\]me": 1,
+      "opr DOT[\\ T extends { Number, MultiplicativeRing[\\T\\] }, nat n, nat m, nat p\\]": 1,
+      "opr juxtaposition[\\ T extends { Number, MultiplicativeRing[\\T\\] }, nat n, nat m, nat p\\]": 1,
+      "opr +[\\T extends { Number, AdditiveGroup[\\T\\] }, I\\](x": 1,
+      "opr +[\\T extends { Number, AdditiveGroup[\\T\\] }, I\\](y": 1,
+      "opr -[\\T extends { Number, AdditiveGroup[\\T\\] }, I\\](x": 1,
+      "opr -[\\T extends { Number, AdditiveGroup[\\T\\] }, I\\](y": 1,
+      "opr MIN[\\T extends { Number, StandardMin[\\T\\] }, I\\](x": 1,
+      "opr MIN[\\T extends { Number, StandardMin[\\T\\] }, I\\](y": 1,
+      "opr MAX[\\T extends { Number, StandardMax[\\T\\] }, I\\](x": 1,
+      "opr MAX[\\T extends { Number, StandardMax[\\T\\] }, I\\](y": 1
+     }
+    ],
+    "Library/FortressLibrary.fss": [
+     38,
+     38,
+     {
+      "vector": 4,
+      "matrix": 4,
+      "opr DOT[\\ T extends Number, nat n, nat m \\]": 4,
+      "opr juxtaposition[\\ T extends Number, nat n, nat m \\]": 4,
+      "opr DOT[\\ T extends { Number, MultiplicativeRing[\\T\\] }, nat n, nat m \\]": 4,
+      "opr juxtaposition[\\ T extends { Number, MultiplicativeRing[\\T\\] }, nat n, nat m \\]": 4,
+      "opr DOT[\\ T extends Number, nat n \\]": 3,
+      "opr juxtaposition[\\ T extends Number, nat n \\]": 3,
+      "opr DOT[\\ T extends { Number, MultiplicativeRing[\\T\\] }, nat n \\]": 3,
+      "opr juxtaposition[\\ T extends { Number, MultiplicativeRing[\\T\\] }, nat n \\]": 3,
+      "Vector": 2,
+      "__DefaultVector": 2,
+      "tabulatedVector": 2,
+      "squaredNorm": 2,
+      "Matrix": 2,
+      "__DefaultMatrix": 2,
+      "TransposedMatrix": 2,
+      "array2": 2,
+      "opr ||[\\ T extends Number, nat k \\]me": 1,
+      "opr DOT[\\ T extends Number, nat n, nat m, nat p\\]": 1,
+      "opr juxtaposition[\\ T extends Number, nat n, nat m, nat p\\]": 1,
+      "opr +[\\T extends Number, I\\](x": 1,
+      "opr +[\\T extends Number, I\\](y": 1,
+      "opr -[\\T extends Number, I\\](x": 1,
+      "opr -[\\T extends Number, I\\](y": 1,
+      "opr MIN[\\T extends Number, I\\](x": 1,
+      "opr MIN[\\T extends Number, I\\](y": 1,
+      "opr MAX[\\T extends Number, I\\](x": 1,
+      "opr MAX[\\T extends Number, I\\](y": 1,
+      "opr ||[\\ T extends { Number, MultiplicativeRing[\\T\\] }, nat k \\]me": 1,
+      "opr DOT[\\ T extends { Number, MultiplicativeRing[\\T\\] }, nat n, nat m, nat p\\]": 1,
+      "opr juxtaposition[\\ T extends { Number, MultiplicativeRing[\\T\\] }, nat n, nat m, nat p\\]": 1,
+      "opr +[\\T extends { Number, AdditiveGroup[\\T\\] }, I\\](x": 1,
+      "opr +[\\T extends { Number, AdditiveGroup[\\T\\] }, I\\](y": 1,
+      "opr -[\\T extends { Number, AdditiveGroup[\\T\\] }, I\\](x": 1,
+      "opr -[\\T extends { Number, AdditiveGroup[\\T\\] }, I\\](y": 1,
+      "opr MIN[\\T extends { Number, StandardMin[\\T\\] }, I\\](x": 1,
+      "opr MIN[\\T extends { Number, StandardMin[\\T\\] }, I\\](y": 1,
+      "opr MAX[\\T extends { Number, StandardMax[\\T\\] }, I\\](x": 1,
+      "opr MAX[\\T extends { Number, StandardMax[\\T\\] }, I\\](y": 1
+     }
+    ]
+   },
+   "tests": ["ArrayElementAlgebra"],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "walk runs matrix(v) for RR32, NN32 and NN64 elements",
+     "since": "matrix[\\RR32,2,2\\](v), with v an RR32, gives a matrix with v on the diagonal and v.zero elsewhere; NN32 and NN64 work the same way. Before, the library wrote the numeral 0 off the diagonal, which these three types could not take, and the call failed.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["arrays", "number types", "numerals"],
+     "rows": [437],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": ["matrix"]}, {"file": "ArrayElementAlgebra", "in": []}]
+    },
+    {
+     "short": "The one library's Vector and Matrix require a ring as element type",
+     "since": "Vector, Matrix, their factories, operators and products, and the vector norm now declare T extends { Number, MultiplicativeRing[\\T\\] }; before, they asked only for T extends Number, which does not give the arithmetic that their bodies use. The library's own number types, such as ZZ32 and RR64, meet the new bound; a type that is only a Number does not. The checker reports fewer errors in the library, but some remain, among them in the trait Vector, at the vector norm and at the factories vector() and matrix() without an argument.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["arrays", "static parameters", "number types"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": ["Vector", "Matrix", "vector", "matrix"]}, {"file": "FortressLibrary.fsi", "in": ["Vector", "Matrix", "vector", "matrix"]}]
+    },
+    {
+     "short": "Array-with-scalar +, -, MIN and MAX declare what their element type needs",
+     "since": "In the one library, x + y with an array and a scalar, in either order, now requires an element type that is a Number and an AdditiveGroup, as does -. MIN requires StandardMin and MAX requires StandardMax; before, all four required only Number, which does not give these operations.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["arrays", "static parameters", "operators"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {
+       "file": "FortressLibrary.fss",
+       "in": ["opr +[\\T extends Number, I\\](x", "opr -[\\T extends Number, I\\](x", "opr MIN[\\T extends Number, I\\](x", "opr MAX[\\T extends Number, I\\](x"]
+      },
+      {
+       "file": "FortressLibrary.fsi",
+       "in": ["opr +[\\T extends Number, I\\](x", "opr -[\\T extends Number, I\\](x", "opr MIN[\\T extends Number, I\\](x", "opr MAX[\\T extends Number, I\\](x"]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

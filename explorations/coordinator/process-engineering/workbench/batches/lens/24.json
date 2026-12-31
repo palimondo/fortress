@@ -1,0 +1,412 @@
+{
+ "batch": "24",
+ "theme": {
+  "theme": "152 of the one library's Java-bodied functions, mostly numbers and characters, move onto shared helpers",
+  "aim": "The compiled path is to move onto the one library, but most of that library's functions with Java bodies named classes that only walk can call. This second batch of such moves took the numeric and character functions whose helpers already existed, and also made the code generator accept where clauses in a declaration's own header, because five declarations in the core library would stop it after the move.",
+  "came": "173 of the library's 449 Java-bodied functions now name helpers that both paths can call, up from 21, and the checker's count stayed at 0; compiled programs still use the prelude. Under walk, DIV by zero on ZZ64, ZZ, NN32 and NN64 now throws DivisionByZero, and compiled CHOOSE throws IntegerOverflow where it crashed and is safe in parallel loops. All seven rungs landed, but REM and MOD by zero still end the run, and some calls through a where clause compile and then fail when they run.",
+  "left": "276 functions still name walk's own classes, and for NN32, NN64 and Char the checker now accepts a helper meant for signed numbers, so only tests catch a wrong one.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {
+  "plan": "explorations/coordinator/CLIMB-BATCH-24.md",
+  "record": "explorations/compile-ladder/climb-batch-24/RECORD.md",
+  "review": "explorations/reviews/batch-24-review.md"
+ },
+ "units": [
+  {
+   "unit": "24/F",
+   "title": "Natives: Float's 30",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-10-31",
+   "commits": ["5ecb7a841b"],
+   "subject": "Float's 30 native bindings name their static helpers, and walk carries a declared Float in a double",
+   "slug": "rung-natives-float",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-24.md:136",
+    "report": "explorations/compile-ladder/rung-natives-float/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-24/RECORD.md:91", "explorations/compile-ladder/climb-batch-24/RECORD.md:308"]
+   },
+   "rows": [330, 672],
+   "decisions": [29, 39, 58, 68],
+   "over": {"557cabb040": 1, "640acb4a17": 1},
+   "files": {
+    "ProjectFortress/LibraryBuiltin/FortressBuiltin.fss": [30, 30, {"builtinPrimitive": 60}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/glue/StaticNativeApp.java": [1, 1, {"javaFor": 2}]
+   },
+   "tests": ["FloatNumeralOneRoundingLink", "NativeHelperFamilyFloatCompiled", "NativeHelperFamilyFloatWalk", "NativeHelperFloatCarriedWalk", "XXXFloatNumeralOneRounding"],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "Thirty of Float's library operations now name shared Java helpers, not interpreter classes",
+     "since": "In the one library, Float's asString, asExprString, absolute value, =, ordering comparisons, negation, + - DOT TIMES / and juxtaposition, SQRT, ^ with a Float or RR64 exponent, trigonometric functions, log, exp, floor, ceiling, truncate and round name `nativeHelpers.simpleDoubleArith` methods. Values under walk are unchanged. Float's other natives, such as MIN, MAX, atan2, the directed roundings and |\\x/|, still name interpreter classes.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["natives", "number types"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressBuiltin.fss", "in": ["builtinPrimitive"]}]
+    },
+    {
+     "short": "walk loads a Java helper binding whose parameter or result is declared Float",
+     "since": "A declaration whose body is `builtinPrimitive` with the name of a static Java helper may now declare a parameter or its result as Float: walk passes it as a Java double, as it does RR64. Before, walk refused such a declaration at load, for example one with `a: Float` that names the helper `doubleAdd`: \"no Java type carries the declared type of parameter a\". The one library had no such binding until this change, so ordinary programs with Float ran before too.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["natives", "number types"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "StaticNativeApp.java", "in": ["javaFor"]}, {"file": "NativeHelperFloatCarriedWalk", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "24/Z",
+   "title": "Natives: ZZ64's 20 and ZZ's 16",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-10-31",
+   "commits": ["3308aad550"],
+   "subject": "ZZ64's 20 and ZZ's 16 native bindings name their static helpers, so their DIV by zero raises DivisionByZero under walk",
+   "slug": "rung-natives-integers",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-24.md:167",
+    "report": "explorations/compile-ladder/rung-natives-integers/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-24/RECORD.md:114", "explorations/compile-ladder/climb-batch-24/RECORD.md:335"]
+   },
+   "rows": [336, 502, 848],
+   "decisions": [58, 72],
+   "over": {"ab914b6e07": 4},
+   "files": {"Library/FortressLibrary.fss": [36, 36, {"builtinPrimitive": 72}]},
+   "tests": ["NativeHelperFamilyIntegersCompiled", "NativeHelperFamilyIntegersWalk", "XXXZZ64RemainderByZeroWalk", "ZZ64DivisionByZeroWalk", "ZZDivisionByZeroWalk"],
+   "mended": {"mended": 2},
+   "changes": [
+    {
+     "short": "walk's ZZ64 and ZZ DIV by zero throws a catchable DivisionByZero",
+     "since": "Under walk, a DIV by zero on ZZ64, as in `widen(8) DIV widen(0)`, or on ZZ throws DivisionByZero, which a `catch` sees; before, a Java ArithmeticException ended the run. REM and MOD by zero still end the run on ZZ32, ZZ64 and ZZ.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["number types", "exceptions and exits", "natives"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": []}, {"file": "ZZ64DivisionByZeroWalk", "in": []}, {"file": "ZZDivisionByZeroWalk", "in": []}]
+    },
+    {
+     "short": "36 native ZZ64 and ZZ bindings call Java methods that both paths can use",
+     "since": "In FortressLibrary, 20 operators and methods of ZZ64 and 16 operators of ZZ name static Java methods in `nativeHelpers`, which compiled code can call too; before, they named classes that only walk can call. Among them are =, +, -, multiplication, DIV, BITAND, BITOR, BITXOR and BITNOT, and ZZ64's `narrow`, `unsigned` and `big`. Apart from DIV by zero, walk gives the same values; REM, MOD, GCD, LCM, powers and shifts still name the classes for walk alone.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["natives", "number types"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "24/S",
+   "title": "Natives: eight small ones",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-10-31",
+   "commits": ["ca14986282"],
+   "subject": "The small rest's eight native bindings name their static helpers: Long's and BigNum's string getters, NN32's and NN64's signed, Char's codePoint and char",
+   "slug": "rung-natives-small",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-24.md:201",
+    "report": "explorations/compile-ladder/rung-natives-small/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-24/RECORD.md:123", "explorations/compile-ladder/climb-batch-24/RECORD.md:347"]
+   },
+   "rows": [846, 856, 857],
+   "decisions": [58],
+   "over": {},
+   "files": {"ProjectFortress/LibraryBuiltin/FortressBuiltin.fss": [6, 6, {"builtinPrimitive": 12}], "Library/FortressLibrary.fss": [2, 2, {"builtinPrimitive": 2, "char": 2}]},
+   "tests": ["CharCodePointOutOfRangeWalk", "NativeHelperFamilySmallCompiled", "NativeHelperFamilySmallWalk", "SignedAboveSignedRangeWalk"],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "Eight natives of Long, BigNum, NN32, NN64 and Char name static Java methods",
+     "since": "In the one library, `asString` and `asExprString` of Long and BigNum, `signed` of NN32 and NN64, Char's `codePoint` and the top-level `char` now name a static Java method as their body; before, each named a Java class written for the interpreter alone. The checker can therefore compare these eight declarations with the signatures of the Java methods. walk gives the same values as before, also out of range (`char(-1).codePoint` is still -1, and `signed` of a value above the signed range still wraps to a negative number), and other natives of these types, such as BigNum's `asFloat`, still name the interpreter's classes.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["natives", "number types", "strings and characters"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressBuiltin.fss", "in": ["builtinPrimitive"]}, {"file": "FortressLibrary.fss", "in": ["char", "builtinPrimitive"]}]
+    }
+   ]
+  },
+  {
+   "unit": "24/K",
+   "title": "Natives: CHOOSE, both helpers mended",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-10-31",
+   "commits": ["71249bf556"],
+   "subject": "CHOOSE on ZZ32 and ZZ64: the helpers raise IntegerOverflow past their tables and give each call its own scratch array, and both bindings name them",
+   "slug": "rung-natives-choose",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-24.md:234",
+    "report": "explorations/compile-ladder/rung-natives-choose/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-24/RECORD.md:103", "explorations/compile-ladder/climb-batch-24/RECORD.md:312"]
+   },
+   "rows": [521, 855],
+   "decisions": [58, 73],
+   "over": {},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleIntArith.java": [5, 2, {"simpleIntArith": 7}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleLongArith.java": [5, 2, {"simpleLongArith": 7}],
+    "Library/FortressLibrary.fss": [2, 2, {"builtinPrimitive": 4}]
+   },
+   "tests": [
+    "ChooseHelperCompiled",
+    "ChooseHelperWalk",
+    "ChooseHelperZZ64Compiled",
+    "ChooseHelperZZ64Walk",
+    "ChooseTableCompiledRungE",
+    "ChooseTableCompiledRungELink",
+    "ChooseZZ32Walk",
+    "ChooseZZ64Walk",
+    "XXXChooseTableCompiledRungE"
+   ],
+   "mended": {"mended": 2},
+   "changes": [
+    {
+     "short": "Compiled `34 CHOOSE 17` throws IntegerOverflow instead of dying with a Java exception",
+     "since": "In compiled programs, `34 CHOOSE 17` on ZZ32 and `68 CHOOSE 34` on ZZ64 or NN32 now throw IntegerOverflow; before, they died with a Java ArrayIndexOutOfBoundsException that no `catch` saw. This hit only calls where the smaller of k and n-k was 17 to 33 on ZZ32, or 34 to 66 on ZZ64 and NN32; other results that don't fit already threw IntegerOverflow. Walk already threw it on ZZ32 and ZZ64.",
+     "effect": "answer",
+     "seen": "compiled",
+     "topics": ["number types", "exceptions and exits", "natives"],
+     "rows": [521],
+     "earlier": [],
+     "where": [
+      {"file": "simpleIntArith.java", "in": ["simpleIntArith"]},
+      {"file": "simpleLongArith.java", "in": ["simpleLongArith"]},
+      {"file": "ChooseTableCompiledRungE", "in": []}
+     ]
+    },
+    {
+     "short": "Compiled CHOOSE calls running in parallel no longer corrupt each other's results",
+     "since": "In compiled programs, parallel loop iterations can now safely call CHOOSE on ZZ32, ZZ64 or NN32 with operands near the limit of the type, for example `n CHOOSE 2` on ZZ32 for n from 46342 to 65536. Before, such calls shared one Java scratch array and could give wrong values, a false IntegerOverflow or a Java error. Calls with smaller operands never used that array.",
+     "effect": "answer",
+     "seen": "compiled",
+     "topics": ["atomic and tasks", "number types", "natives"],
+     "rows": [855],
+     "earlier": [],
+     "where": [
+      {"file": "simpleIntArith.java", "in": ["simpleIntArith"]},
+      {"file": "simpleLongArith.java", "in": ["simpleLongArith"]},
+      {"file": "ChooseHelperCompiled", "in": []},
+      {"file": "ChooseHelperZZ64Compiled", "in": []}
+     ]
+    },
+    {
+     "short": "The one library's ZZ32 and ZZ64 CHOOSE call the compiled path's Java helpers",
+     "since": "In `FortressLibrary.fss`, CHOOSE in traits ZZ32 and ZZ64 now names the same Java helpers that the compiled path's prelude uses, instead of walk's own Java classes. Walk gives the same values as before. NN32's CHOOSE in the one library still uses walk's own class.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["natives", "number types"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": ["builtinPrimitive"]}, {"file": "ChooseZZ32Walk", "in": []}, {"file": "ChooseZZ64Walk", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "24/W",
+   "title": "Walk refuses a helper bound to a wrong self",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-10-31",
+   "commits": ["9f65d60e2a"],
+   "subject": "Walk's native loader is told the type that declares a method, and refuses at load a helper bound in a method of a type that no Java type carries",
+   "slug": "rung-natives-self",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-24.md:268",
+    "report": "explorations/compile-ladder/rung-natives-self/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-24/RECORD.md:132", "explorations/compile-ladder/climb-batch-24/RECORD.md:351"]
+   },
+   "rows": [847],
+   "decisions": [58],
+   "over": {"640acb4a17": 2},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/interpreter/glue/StaticNativeApp.java": [33, 1, {"find": 13, "StaticNativeApp": 11, "javaForSelf": 10}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/FunctionClosure.java": [12, 0, {"FunctionClosure": 12}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/glue/NativeApp.java": [7, 1, {"checkAndLoadNative": 7, "NativeApp": 1}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/FunctionalMethod.java": [2, 2, {"FunctionalMethod": 4}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/MethodClosure.java": [2, 2, {"MethodClosure": 4}]
+   },
+   "tests": [
+    "NativeHelperUncarriedSelfFlatStringWalk",
+    "NativeHelperUncarriedSelfFunctionalWalk",
+    "NativeHelperUncarriedSelfGenericObjectWalk",
+    "NativeHelperUncarriedSelfGenericWalk",
+    "NativeHelperUncarriedSelfJavaStringWalk",
+    "NativeHelperUncarriedSelfTraitWalk",
+    "NativeHelperUncarriedSelfWalk",
+    "XXXNativeHelperUncarriedSelfWalk"
+   ],
+   "mended": {"mended": 1, "added": 1},
+   "changes": [
+    {
+     "short": "walk refuses `builtinPrimitive` naming a Java method inside a program's own trait or object",
+     "since": "A body `builtinPrimitive(\"com.sun.fortress.nativeHelpers.simpleConcatenate.nativeStrlen\")` names a Java method to run; walk now refuses such a body at load in a method that a program's own trait or object declares, saying 'no Java type carries Holder, the type of self'. Before, `len(): ZZ32` with this body in `object Holder` loaded, and `Holder.len()` answered 6, the length of the type's name. A dotted method of a generic trait or object is refused only where an instance is made; such bodies in functions, and methods inherited from a library trait such as `ZZ32`, load as before.",
+     "effect": "refused",
+     "seen": "walk",
+     "where": [
+      {"file": "StaticNativeApp.java", "in": ["find", "javaForSelf"]},
+      {"file": "NativeApp.java", "in": ["checkAndLoadNative"]},
+      {"file": "MethodClosure.java", "in": ["MethodClosure"]},
+      {"file": "FunctionalMethod.java", "in": ["FunctionalMethod"]}
+     ],
+     "topics": ["natives", "traits and objects"],
+     "rows": [847],
+     "earlier": []
+    },
+    {
+     "short": "walk chooses a library method's Java helper by the type of self too",
+     "since": "Where a method of a library type has a body `builtinPrimitive(\"...\")` that names a Java method, walk now takes only an overload whose first Java parameter is the Java type for self: `int` in trait `ZZ32`, `long` in `ZZ64`, `BigInteger` in `ZZ`. Before, that first parameter only had to be some Java type that the loader knows, and a dotted method could also load a Java method that takes no self. The type is found by name in a fixed list in `StaticNativeApp.javaForSelf`, so a library type outside that list cannot have such a method.",
+     "effect": "inside",
+     "seen": "none",
+     "where": [{"file": "StaticNativeApp.java", "in": ["find", "javaForSelf"]}],
+     "topics": ["natives"],
+     "rows": [],
+     "earlier": []
+    }
+   ]
+  },
+  {
+   "unit": "24/G",
+   "title": "Where clauses in the code generator",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-10-31",
+   "commits": ["c324b841c9"],
+   "subject": "The code generator compiles a function, method, object or trait whose own header carries a where clause, and keeps its refusal of a contract",
+   "slug": "rung-codegen-where",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-24.md:302",
+    "report": "explorations/compile-ladder/rung-codegen-where/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-24/RECORD.md:144", "explorations/compile-ladder/climb-batch-24/RECORD.md:360"]
+   },
+   "rows": [307, 701, 812, 823],
+   "decisions": [151, 156],
+   "over": {},
+   "files": {
+    "Specification/appendices/changes.tex": [11, 8, {"The index type of a subscript": 8, "Conditional extension": 6, "The traits that extend a closed trait": 5}],
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java": [0, 3, {"forFnDecl": 1, "forObjectDeclPrePass": 1, "forTraitDecl": 1}]
+   },
+   "tests": [
+    "ComprisesWhereFunctionalMethodCompiled",
+    "NatOpenRunLink",
+    "WhereBoundFunctionCompiled",
+    "WhereBoundMethodCompiled",
+    "WhereBoundObjectCompiled",
+    "WhereBoundTraitMethodCompiled",
+    "WhereVariableCallCompiledLink",
+    "XXXFunctionContractCodeGeneration",
+    "XXXGenericMethodTraitWhereWalk",
+    "XXXNatOpenRun",
+    "XXXWhereBoundChecker",
+    "XXXWhereVariableCallCompiled",
+    "XXXWhereVariableMethodWalk",
+    "XXXWhereVariableObjectWalk"
+   ],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "The code generator compiles functions, methods, objects and traits that have where clauses",
+     "since": "With a trait T that declares a method f(): String, `g[\\U\\](u: U): String where { U extends T } = u.f()` now compiles and runs; before, the code generator refused every function, method, object or trait with a where clause of its own, and only a where clause inside an extends clause passed. Two forms now compile but die when they run: a call of a function or method whose own where clause introduces a new variable (NoClassDefFoundError), and a call that must read a size, named in a trait's where clause, from a value of that trait (VerifyError). Contracts are still refused, and the one library's own declarations with where clauses are not reached yet, because compiled programs still use the prelude.",
+     "effect": "runs",
+     "seen": "compiled",
+     "where": [{"file": "CodeGen.java", "in": ["forFnDecl", "forObjectDeclPrePass", "forTraitDecl"]}],
+     "topics": ["where clauses", "traits and objects", "static parameters"],
+     "rows": [],
+     "earlier": []
+    }
+   ]
+  },
+  {
+   "unit": "24/H",
+   "title": "Natives: 76 over Char, NN32 and NN64",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-10-31",
+   "commits": ["b71495ca44"],
+   "subject": "The compiled path's rewrite composes a native binding over NN32, NN64 or Char with the six transfer helpers, and 76 such bindings name their helpers",
+   "slug": "rung-natives-hard",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-24.md:333",
+    "report": "explorations/compile-ladder/rung-natives-hard/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-24/RECORD.md:159", "explorations/compile-ladder/climb-batch-24/RECORD.md:366"]
+   },
+   "rows": [326, 521, 848, 855, 856, 857, 860, 861],
+   "decisions": [58],
+   "over": {"ab914b6e07": 7, "98b04d371e": 6},
+   "files": {
+    "ProjectFortress/LibraryBuiltin/FortressBuiltin.fss": [59, 59, {"builtinPrimitive": 118}],
+    "ProjectFortress/src/com/sun/fortress/compiler/BuiltinPrimitiveRewriter.java": [95, 12, {"fn": 40, "transfer": 19, "soleMethod": 12, "alias": 8, "simpleName": 6, "decl": 4, "header": 3, "BuiltinPrimitiveRewriter": 3, "rewrite": 2}],
+    "Specification/appendices/changes.tex": [42, 26, {"A native binding that names a static helper": 68}],
+    "Library/FortressLibrary.fss": [17, 17, {"builtinPrimitive": 34}]
+   },
+   "tests": [
+    "CharAsStringSupplementaryWalk",
+    "NN32DivisionByZeroWalk",
+    "NN64DivisionByZeroWalk",
+    "NN64WrappingNegationHelperCompiledLink",
+    "NativeHelperFamilyCharCompiled",
+    "NativeHelperFamilyCharWalk",
+    "NativeHelperFamilyNN32Compiled",
+    "NativeHelperFamilyNN32Walk",
+    "NativeHelperFamilyNN64Compiled",
+    "NativeHelperFamilyNN64Walk",
+    "NativeHelperTransferCompiled",
+    "XXXNN32RemainderByZeroWalk",
+    "XXXNN64WrappingNegationHelperCompiled"
+   ],
+   "mended": {"mended": 3},
+   "changes": [
+    {
+     "short": "walk throws DivisionByZero for NN32 and NN64 DIV by zero",
+     "since": "Under walk, `unsigned(7) DIV unsigned(0)` and its NN64 form now throw DivisionByZero, which a `try` can catch; before, the run ended with a Java ArithmeticException. REM and MOD by zero on NN32, NN64 and ZZ still end the run.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["number types", "exceptions and exits", "natives"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressBuiltin.fss", "in": ["builtinPrimitive"]}, {"file": "FortressLibrary.fss", "in": ["builtinPrimitive"]}]
+    },
+    {
+     "short": "The compiled path accepts functions over NN32, NN64 or Char bound to Java helpers",
+     "since": "A top-level `add(a:NN32, b:NN32):NN32 = builtinPrimitive(\"com.sun.fortress.nativeHelpers.simpleUnsignedIntArith.unsignedIntOverflowingAdd\")`, whose Java method takes and returns int, now compiles and runs: the compiler puts type conversions around the arguments and the result, for NN32, NN64 and Char (Character in the prelude). Before, the checker read int as ZZ32 and long as ZZ64 and refused it. Local functions, methods of object expressions, declarations with a varargs parameter and the `self` of a generic trait or object get no conversion, and a helper meant for signed numbers is accepted over NN32 too.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["natives", "number types", "strings and characters"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "BuiltinPrimitiveRewriter.java", "in": ["fn", "transfer", "soleMethod", "decl", "header"]}]
+    },
+    {
+     "short": "76 library bindings over NN32, NN64 and Char name static Java helpers",
+     "since": "In the one library, 20 bindings of NN32, 17 of NN64 and 39 of Char now name static Java methods, against which the checker checks them; before, they named classes of the interpreter, which compiled code cannot call. Under walk only DIV by zero on NN32 and NN64 behaves differently, and compiled programs still use the prelude and do not run these bindings. Others stay as before, among them REM, MOD, CHOOSE, shifts, powers, NN32's asFloat, NN64's prefix DOTMINUS and Char's asExprString.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["natives", "number types", "strings and characters"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressBuiltin.fss", "in": ["builtinPrimitive"]}, {"file": "FortressLibrary.fss", "in": ["builtinPrimitive"]}]
+    },
+    {
+     "short": "The specification's appendix restates which native bindings name Java helpers",
+     "since": "The Appendix I entry on native bindings that name a static Java helper now counts 173 of the one library's 449 bindings, where it said 21. The new count covers six changes of batch 24 together; this change moved 76 of them. The entry now also describes the conversions for NN32, NN64 and Char, and brings up to date which divisions by zero throw DivisionByZero and where such a binding is still not checked or refused.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["natives"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "changes.tex", "in": ["A native binding that names a static helper"]}]
+    }
+   ]
+  }
+ ]
+}

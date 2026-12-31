@@ -1,0 +1,182 @@
+{
+ "batch": "23",
+ "theme": {
+  "theme": "The one library's functions written in Java can name helpers that both paths call",
+  "aim": "The compiled path is to move onto the one library, but that library's Java-written functions named classes that only walk can run. This batch, the first of that move, built the way for both paths to call the same static Java method, and moved a first group of functions to test it.",
+  "came": "Walk and the compiled path both accept a function body that names such a Java method, and the checker compares the declared types with the method's Java types. Of the library's 449 Java-written functions, 21 now name one: 19 operators of the 32-bit integer `ZZ32` and two conversions to a string; the checker still finds 0 errors. Under walk, `DIV` by zero on `ZZ32` now raises `DivisionByZero`, which a program can catch, but `REM`, `MOD` and the other integer types still end the run.",
+  "left": "The other 428 functions still name classes only walk can run, and before those that take a string can move, it must be decided how walk passes a string made by joining two long ones, since the Java method now gets the name of its type instead of its characters.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {
+  "plan": "explorations/coordinator/CLIMB-BATCH-23.md",
+  "record": "explorations/compile-ladder/climb-batch-23/RECORD.md",
+  "review": "explorations/reviews/batch-23-review.md"
+ },
+ "units": [
+  {
+   "unit": "23/C",
+   "title": "A native names a Java helper, the compiled half",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-10-30",
+   "commits": ["98b04d371e"],
+   "subject": "The compiled path reads a builtinPrimitive body naming a helper of nativeHelpers as a call of that helper, and refuses a helper string that names nothing",
+   "slug": "rung-natives-compiled",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-23.md:133",
+    "report": "explorations/compile-ladder/rung-natives-compiled/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-23/RECORD.md:78", "explorations/compile-ladder/climb-batch-23/RECORD.md:177"]
+   },
+   "rows": [309, 560],
+   "decisions": [58],
+   "over": {},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/compiler/BuiltinPrimitiveRewriter.java": [139, 0, {"fn": 38, "rewrite": 20, "decl": 14, "BuiltinPrimitiveRewriter": 11, "namesStaticMethod": 8, "header": 7, "namesHelpers": 6, "Aliases": 2}],
+    "ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java": [46, 0, {"NamingCzar": 30, "oneLibraryTypeForForeignJavaType": 13, "o": 3}],
+    "ProjectFortress/src/com/sun/fortress/compiler/Parser.java": [5, 2, {"parseFileConvertExn": 4, "importCollector": 3}],
+    "ProjectFortress/src/com/sun/fortress/Shell.java": [2, 0, {"specificRepository": 2}]
+   },
+   "tests": ["NamingCzarJUTest", "NativeHelperBindingCompiled", "XXXNativeHelperMisfitCompiled", "XXXNativeHelperMisspeltCompiled", "XXXNativeHelperOutsidePackageCompiled"],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "The compiled path runs `builtinPrimitive` bodies that name a `nativeHelpers` Java method",
+     "since": "A declaration such as `f(a: ZZ32, b: ZZ32): Boolean = builtinPrimitive(\"com.sun.fortress.nativeHelpers.simpleIntArith.intLT\")` now compiles and runs as a call of that Java method, and is checked against the method's Java signature; before, the compile said `Variable builtinPrimitive is not defined.` This covers only public static methods of classes in the Java package `com.sun.fortress.nativeHelpers`, and no declaration with a varargs parameter. Strings that name walk's own Java classes are still refused when compiled, walk reads `builtinPrimitive` strings as before, and no declaration of the one library names such a method yet with this change.",
+     "effect": "runs",
+     "seen": "compiled",
+     "where": [
+      {"file": "BuiltinPrimitiveRewriter.java", "in": ["fn", "rewrite", "namesStaticMethod"]},
+      {"file": "Parser.java", "in": ["parseFileConvertExn", "importCollector"]},
+      {"file": "Shell.java", "in": ["specificRepository"]},
+      {"file": "NativeHelperBindingCompiled", "in": []}
+     ],
+     "topics": ["natives", "apis and linking"],
+     "rows": [309],
+     "earlier": []
+    },
+    {
+     "short": "The compiled path's error for a misspelt native helper now names the string",
+     "since": "A `builtinPrimitive` string under `com.sun.fortress.nativeHelpers.` that names no public static method gives `builtinPrimitive names no static helper: <the string>` at the string. Before, the compile said only `Variable builtinPrimitive is not defined.`, which strings outside that package still get.",
+     "effect": "message",
+     "seen": "compiled",
+     "topics": ["error messages", "natives"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "BuiltinPrimitiveRewriter.java", "in": ["fn", "namesStaticMethod"]}, {"file": "XXXNativeHelperMisspeltCompiled", "in": []}]
+    },
+    {
+     "short": "With the one library, imported Java methods are typed with its types",
+     "since": "Where the one library is in use, a Java `int`, `long`, `double` or `String` in an imported method's signature is now read as that library's `ZZ32`, `ZZ64`, `RR64` or `String`; a type it lacks keeps the prelude's reading. A written `import java` still does not run under walk: instead of `FortressBuiltin.ZZ32 is undefined.` it now stops later, with `Non-top-level reference to imported ...`.",
+     "effect": "message",
+     "seen": "walk",
+     "topics": ["apis and linking", "natives", "number types"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "NamingCzar.java", "in": ["oneLibraryTypeForForeignJavaType", "NamingCzar", "o"]}, {"file": "NamingCzarJUTest", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "23/W",
+   "title": "Walk's half and the first family of natives",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-10-30",
+   "commits": ["640acb4a17"],
+   "subject": "Walk loads a builtinPrimitive string that names a static helper of nativeHelpers, and ZZ32's first family of bindings moves onto helpers",
+   "slug": "rung-natives-walk",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-23.md:169",
+    "report": "explorations/compile-ladder/rung-natives-walk/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-23/RECORD.md:92", "explorations/compile-ladder/climb-batch-23/RECORD.md:185"]
+   },
+   "rows": [336, 521, 560, 796],
+   "decisions": [29, 58, 124],
+   "over": {"ab914b6e07": 4},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/interpreter/glue/StaticNativeApp.java": [
+     225,
+     0,
+     {
+      "find": 43,
+      "StaticNativeApp": 36,
+      "box": 21,
+      "call": 20,
+      "javaFor": 13,
+      "unbox": 11,
+      "applyToArgs": 7,
+      "applyMethod": 7,
+      "raised": 7,
+      "typeName": 6,
+      "hasResultType": 5,
+      "carried": 5,
+      "init": 5,
+      "isHelperString": 4,
+      "declaredResult": 4
+     }
+    ],
+    "Specification/appendices/changes.tex": [108, 0, {"A native binding that names a static helper": 108}],
+    "Library/FortressLibrary.fss": [19, 19, {"builtinPrimitive": 38}],
+    "ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi": [6, 6, {}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/glue/NativeApp.java": [8, 0, {"checkAndLoadNative": 8}],
+    "ProjectFortress/LibraryBuiltin/FortressBuiltin.fss": [2, 2, {"builtinPrimitive": 4}]
+   },
+   "tests": [
+    "NativeHelperBindingWalk",
+    "NativeHelperFamilyZZ32Walk",
+    "NativeHelperMisfitWalk",
+    "NativeHelperMisspeltWalk",
+    "NativeHelperNonFlatStringWalk",
+    "NativeHelperRaiseWalk",
+    "NativeHelperUncarriedWalk",
+    "XXXNativeHelperUncarriedSelfWalk",
+    "XXXNativeHelperVarargsCompiled",
+    "ZZ32DivisionByZeroWalk"
+   ],
+   "mended": {"mended": 2, "added": 1},
+   "changes": [
+    {
+     "short": "walk runs a `builtinPrimitive` that names a static Java method of package `nativeHelpers`",
+     "since": "Walk now runs `lt(a: ZZ32, b: ZZ32): Boolean = builtinPrimitive(\"com.sun.fortress.nativeHelpers.simpleIntArith.intLT\")` by calling that Java method; before, the string could name only a subclass of the interpreter's `NativeApp`, and this one was refused as a class not found. A method that does not exist, or whose Java types do not fit the declared ones, is refused at load, but the type of `self` is not checked, so such a native in a method of a program's own object loads. An `IntegerOverflow` or `DivisionByZero` that the Java method raises can be caught as the library's own; a `String` made by concatenating two long strings still arrives as the name of its type, as in the older natives.",
+     "effect": "new",
+     "seen": "walk",
+     "topics": ["natives"],
+     "rows": [796],
+     "earlier": [],
+     "where": [{"file": "StaticNativeApp.java", "in": ["find", "call", "box", "javaFor", "raised"]}, {"file": "NativeApp.java", "in": ["checkAndLoadNative"]}]
+    },
+    {
+     "short": "walk raises a catchable DivisionByZero when ZZ32's DIV divides by zero",
+     "since": "Under walk, `7 DIV 0` on `ZZ32` now raises the library's `DivisionByZero`, which `catch` can handle; before, a Java `ArithmeticException` ended the run. Only `ZZ32`'s `DIV` changes: `REM` and `MOD` on `ZZ32`, and division by zero on `ZZ64`, `ZZ`, `NN32` and `NN64`, still end the run.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["number types", "exceptions and exits", "natives"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": []}, {"file": "StaticNativeApp.java", "in": ["raised"]}]
+    },
+    {
+     "short": "21 natives of the one library name Java helpers that compiled code can call",
+     "since": "In the one library, `ZZ32`'s `=`, `<`, addition, subtraction, negation, multiplication, `DIV`, `BITAND`, `BITOR`, `BITXOR`, `BITNOT`, `widen` and `unsigned`, and `Int`'s getters `asString` and `asExprString`, now name static Java methods of `com.sun.fortress.nativeHelpers`; before, they named classes that only walk can run. The other 428 natives of the library still name such classes, among them `ZZ32`'s `REM`, `MOD`, `CHOOSE`, shifts and `^`. No compiled program runs the 21 yet, since compiled programs still link the prelude.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["natives", "number types"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": []}, {"file": "FortressBuiltin.fss", "in": []}]
+    },
+    {
+     "short": "The specification says a `builtinPrimitive` string may name a static Java helper method",
+     "since": "The comment of `builtinPrimitive` in the api `FortressBuiltin`, which the specification prints, now says that the string names either a subclass of `NativeApp`, which only the interpreter runs, or a public static method of a class in `com.sun.fortress.nativeHelpers`, which both paths call. Before, it named only the first form. An entry in the specification's appendix of changes gives the reason, the original text and the natives that have moved.",
+     "effect": "text",
+     "seen": "none",
+     "where": [{"file": "FortressBuiltin.fsi", "in": []}, {"file": "changes.tex", "in": []}],
+     "topics": ["natives"],
+     "rows": [],
+     "earlier": []
+    }
+   ]
+  }
+ ]
+}

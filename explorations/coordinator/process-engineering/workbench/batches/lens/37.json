@@ -1,0 +1,527 @@
+{
+ "batch": "37",
+ "theme": {
+  "theme": "Small known defects fixed in the checker, code generator, library arrays and strings, and parser",
+  "aim": "The head of the project asked for the low-hanging fruit and small chores to be cleared before the compiled path moves onto the one library. This first of two runs took the small defects that the project's notes most often had to work around.",
+  "came": "All four rungs landed and closed 26 known defects. Programs that were wrongly refused, crashed or gave wrong answers now work, such as slices of shifted two-dimensional arrays under walk, and a few faulty programs that used to pass are now refused. The checker's count stayed at 0, and one defect was only half fixed: a Java helper class with a public method of a type Fortress cannot name still cannot be imported.",
+  "left": "Six newly found defects were recorded, among them that walk stops on an object whose operator parameter names its own operator method, and the small defects of walk, the library's numbers and characters past U+FFFF were left to batch 37b.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {
+  "plan": "explorations/coordinator/CLIMB-BATCH-37.md",
+  "record": "explorations/compile-ladder/climb-batch-37/RECORD.md",
+  "review": "explorations/reviews/batch-37-review.md"
+ },
+ "units": [
+  {
+   "unit": "37/K",
+   "title": "Small defects of the checker, 7 rows",
+   "kind": "hole",
+   "landed": "landed",
+   "date": "2026-11-30",
+   "commits": ["bdee2a4c65"],
+   "subject": "Meet an api's field by a getter, compare bool and opr static arguments and object parameter names in the export check, and join numerals through try, case and atomic",
+   "slug": "rung-checker-small-defects",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-37.md:512",
+    "report": "explorations/compile-ladder/rung-checker-small-defects/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-37/RECORD.md:138", "explorations/compile-ladder/climb-batch-37/RECORD.md:267"]
+   },
+   "rows": [322, 768, 839, 842, 1043, 1074, 1075, 1129],
+   "decisions": [148, 173, 180],
+   "over": {"031c38bbcf": 1, "cc47b637d8": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala": [
+     87,
+     7,
+     {
+      "ExportChecker": 22,
+      "isSetterFor": 17,
+      "isGetterFor": 11,
+      "fieldByAccessors": 9,
+      "equalStaticArgs": 8,
+      "standsForField": 8,
+      "equalOptListParams": 4,
+      "equalBoolExprs": 4,
+      "handleOne": 3,
+      "needsSetter": 3,
+      "allAbstractsMadePublic": 2
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala": [31, 0, {"tupleJoin": 19, "joinNumerals": 4, "joinInto": 4, "all": 2, "numeralResult": 2}],
+    "Specification/appendices/changes.tex": [2, 17, {"An abstract method of an exported trait": 12, "The numeral types, their conversion and their default": 7}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Misc.scala": [2, 0, {"checkExprMisc": 2}]
+   },
+   "tests": [
+    "ArrayLiteralElementFailsCompiled",
+    "AtomicExprNumeralArms",
+    "AtomicExprNumeralBody",
+    "AtomicExprNumeralBodyLink",
+    "ExportBoolStaticArg",
+    "ExportBoolStaticArgDiffers",
+    "ExportFieldByGetter",
+    "ExportFieldByGetterRead",
+    "ExportOprStaticArg",
+    "ExportSettableFieldByAccessors",
+    "ExportSettableFieldGetterOnly",
+    "ExportValueParameterNames",
+    "ExportValueParameterNamesSwapped",
+    "NumeralEndsUntypedTryCompiled",
+    "NumeralTryAfterDeclarationCompiled",
+    "NumeralTupleBranchesUntypedCompiled",
+    "TryAtomicExprNumeralArms",
+    "XXXArrayLiteralElementFailsCompiled",
+    "XXXAtomicExprNumeralArms",
+    "XXXAtomicExprNumeralBody",
+    "XXXExportBoolStaticArg",
+    "XXXExportBoolStaticArgDiffers",
+    "XXXExportFieldByGetter",
+    "XXXExportSettableFieldGetterOnly",
+    "XXXExportValueParameterNames",
+    "XXXExportValueParameterNamesSwapped",
+    "XXXNumeralEndsUntypedTryCompiled",
+    "XXXNumeralTupleBranchesUntypedCompiled",
+    "XXXTryFinallyValueCompiled"
+   ],
+   "mended": {"mended": 3},
+   "changes": [
+    {
+     "short": "Compiled export check refuses object value parameters renamed or reordered from the api's",
+     "since": "An api's `object Np(a: ZZ32)` implemented as `object Np(z: ZZ32)` is now a compile error, and so are two parameters with swapped names. Before, both compiled, and a client reading field `a` of the renamed one died with NoSuchMethodError; functions' parameter names still need not match.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["apis and linking", "getters and fields", "traits and objects"],
+     "rows": [839],
+     "earlier": [],
+     "where": [{"file": "ExportChecker.scala", "in": ["equalOptListParams"]}]
+    },
+    {
+     "short": "Compiled export check lets a component's getter satisfy an api's field",
+     "since": "A component may implement an api's field `x` with a getter of that name and type, plus a setter if the field is `settable` or `var`; before, it was refused with 'different field x'. A `hidden` api field must still be met by a component field.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["apis and linking", "getters and fields"],
+     "rows": [842],
+     "earlier": [],
+     "where": [{"file": "ExportChecker.scala", "in": ["fieldByAccessors", "handleOne", "isGetterFor", "isSetterFor", "allAbstractsMadePublic"]}]
+    },
+    {
+     "short": "Compiled export check matches declarations that have bool or opr static arguments",
+     "since": "With `trait Flag[\\bool b\\] end`, an api's `f(x: Flag[\\true\\]): ZZ32` is now met by the same declaration in the component; before, any bool or opr static argument made the check report a missing declaration. Two bool arguments match if they are the same value or the same name, but not if they are expressions such as `b AND c`, and two opr arguments if they are the same operator. Dimension and unit arguments still never match.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["apis and linking", "static parameters"],
+     "rows": [768],
+     "earlier": [],
+     "where": [{"file": "ExportChecker.scala", "in": ["equalStaticArgs", "equalBoolExprs"]}]
+    },
+    {
+     "short": "Compiled path accepts an untyped binding of a try that ends in numerals",
+     "since": "A binding without a declared type, whose `try` body and `catch` clauses end in numerals, now compiles and runs, also after a local declaration. Before, it was refused with 'NaturalNumeral cannot be written' or stopped the code generator; a `try` with `finally` is not covered.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["numerals", "exceptions and exits", "inference"],
+     "rows": [1074],
+     "earlier": [{"unit": "", "how": "finishes", "words": "the numeral joins (R-1074, R-1075, R-1043) extend the revival's own joins of P-173"}],
+     "where": [{"file": "Functionals.scala", "in": ["joinNumerals"]}]
+    },
+    {
+     "short": "Compiled path runs bindings to an atomic expression that yields numerals",
+     "since": "A binding without a declared type to an `atomic` expression whose body is an `if` with numerals in its branches now compiles and runs; before, it was refused with 'NaturalNumeral cannot be written'. `atomic 1` at a declared ZZ32 runs too, where the JVM's verification failed before. With `tryatomic` such bindings only pass the type checker, since the code generator still cannot compile `tryatomic`.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["numerals", "atomic and tasks", "inference"],
+     "rows": [1043],
+     "earlier": [{"unit": "", "how": "finishes", "words": "the numeral joins (R-1074, R-1075, R-1043) extend the revival's own joins of P-173"}],
+     "where": [{"file": "Functionals.scala", "in": ["numeralResult", "joinNumerals", "joinInto"]}]
+    },
+    {
+     "short": "Compiled path binds untyped tuples from case, try or atomic of numeral tuples",
+     "since": "A binding like `(a, b) = e` without declared types now compiles where `e` is a `case`, a `try` or an `atomic` expression that yields tuples of numerals, if all branches give the same types. Before, a `case` or `try` was refused with 'left-hand side is a tuple of 2 variables', and `atomic` was refused too, except as `atomic do ... end`. A `try` with `finally` is not covered, and `tryatomic` only passes the type checker, since the code generator cannot compile it.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["numerals", "tuples", "inference"],
+     "rows": [1075],
+     "earlier": [{"unit": "", "how": "finishes", "words": "the numeral joins (R-1074, R-1075, R-1043) extend the revival's own joins of P-173"}],
+     "where": [{"file": "Functionals.scala", "in": ["tupleJoin"]}]
+    },
+    {
+     "short": "Checker reports element errors instead of crashing when all array elements fail",
+     "since": "An array literal in which every element fails to type check now gets each element's own error; before, the checker threw 'head of empty list'. With the compiler's own small library a second error, that the Array type is not available, still follows.",
+     "effect": "message",
+     "seen": "compiled",
+     "topics": ["arrays", "error messages"],
+     "rows": [1129],
+     "earlier": [],
+     "where": [{"file": "Misc.scala", "in": ["checkExprMisc"]}]
+    }
+   ]
+  },
+  {
+   "unit": "37/G",
+   "title": "Small defects of the code generator and run time, 6 rows",
+   "kind": "hole",
+   "landed": "landed",
+   "date": "2026-11-30",
+   "commits": ["e0b8983dbc"],
+   "subject": "Load an object that lists one trait twice, a tuple-typed local var, a bound dispatch arm, Any inside an extends tuple and an all-opr object on the compiled path, and skip private methods in native wrappers",
+   "slug": "rung-codegen-runtime-small-defects",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-37.md:543",
+    "report": "explorations/compile-ladder/rung-codegen-runtime-small-defects/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-37/RECORD.md:145", "explorations/compile-ladder/climb-batch-37/RECORD.md:273"]
+   },
+   "rows": [307, 366, 368, 396, 413, 790, 889],
+   "decisions": [180],
+   "over": {"8833d89c5f": 3},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java": [13, 4, {"generateTypeReference": 9, "generateAnyTypeReference": 7, "voidEpilogue": 1}],
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/VarCodeGen.java": [12, 2, {"castCellValue": 7, "pushValue": 4, "VarCodeGen": 2}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/privateHelperOps.java": [13, 0, {"twice": 4, "isNamed": 4, "privateHelperOps": 2}],
+    "ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java": [6, 2, {"generateRTTIfromStaticType": 6, "isGeneric": 2}],
+    "ProjectFortress/src/com/sun/fortress/runtimeSystem/MethodInstantiater.java": [6, 0, {"rttiReference": 6}],
+    "ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java": [4, 1, {"NamingCzar": 4}],
+    "Specification/appendices/changes.tex": [3, 2, {"The features not yet supported, in the preface and the introduction": 5}],
+    "Specification/fortress/preamble.tex": [3, 2, {}],
+    "ProjectFortress/src/com/sun/fortress/compiler/nativeInterface/FortressMethodAdapter.java": [3, 0, {"visitMethod": 3}]
+   },
+   "tests": [
+    "DuplicateExtendsEntry",
+    "DuplicateExtendsEntryLink",
+    "ExtendsGenericAtTupleOfAny",
+    "NatBoundDisp",
+    "NativeHelperPrivateUnmappedCompiled",
+    "OprParamOnlyObjectCompiled",
+    "OprParamOnlyObjectCompiledLink",
+    "OprParamRungSLink",
+    "TupleLocalVarCompiled",
+    "TupleLocalVarCompiledLink",
+    "TupleVarCompiledRungCLink",
+    "TypeBoundDisp",
+    "TypeBoundDispLink",
+    "XXXDuplicateExtendsEntry",
+    "XXXExtendsGenericAtNestedTuple",
+    "XXXExtendsGenericAtTupleOfAny",
+    "XXXNatBoundDisp",
+    "XXXOprParamMethodWalk",
+    "XXXOprParamRungS",
+    "XXXTupleLocalVarCompiledRungC",
+    "XXXTypeBoundDisp"
+   ],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "Compiled code loads a mutable local variable that has a tuple type",
+     "since": "On the compiled path, reading a mutable local variable of tuple type, such as `v: (ZZ32, ZZ32) := (1, 2)`, now works, also in code that runs as a parallel task. Before, the class failed to load with a `ClassFormatError`.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["tuples", "variables", "JVM classes"],
+     "rows": [396],
+     "earlier": [],
+     "where": [{"file": "VarCodeGen.java", "in": ["castCellValue", "pushValue"]}]
+    },
+    {
+     "short": "Compiled overloaded functions may bound a static parameter by a generic trait's instance",
+     "since": "The compiled path now runs an overloaded function where one declaration's static parameter is bounded by an instance of a generic trait, with a written size or a type as its argument (like `Box[\\3\\]` or `Box[\\ZZ32\\]`). Before, the size form stopped the compile and the type form died when the class loaded. An overloaded function with two declarations that differ in their bounds still fails.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "static parameters"],
+     "rows": [413],
+     "earlier": [],
+     "where": [{"file": "OverloadSet.java", "in": ["generateRTTIfromStaticType", "isGeneric"]}]
+    },
+    {
+     "short": "Compiled code runs a generic object whose static parameters are all `opr`",
+     "since": "On the compiled path, `Op[\\+\\]()`, for an object `Op` whose only static parameter is an `opr`, now runs and prints `Op[\\+\\]`; before, it compiled and failed when run. Walk still stops on an object whose `opr` parameter names an operator method of that same object, and the specification's lists of missing features now say so.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["static parameters", "operators", "JVM classes"],
+     "rows": [366],
+     "earlier": [],
+     "where": [{"file": "MethodInstantiater.java", "in": ["rttiReference"]}, {"file": "preamble.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    },
+    {
+     "short": "Compiled code loads an object that lists one trait twice in `extends`",
+     "since": "An object such as `object O extends {T, T}` now runs on the compiled path, as it does under walk. Before, it compiled and then failed at class load with 'Duplicate interface name'.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["traits and objects", "JVM classes"],
+     "rows": [790],
+     "earlier": [],
+     "where": [{"file": "NamingCzar.java", "in": ["NamingCzar"]}]
+    },
+    {
+     "short": "Code generator accepts `Any` inside a tuple or arrow argument in `extends`",
+     "since": "A clause such as `extends Holder[\\(Any, ZZ32)\\]` or `extends Holder[\\Any -> ZZ32\\]` now compiles; before, the code generator crashed on the `Any`. A tuple or arrow nested inside such a tuple or arrow still crashes it.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["type forms", "tuples", "traits and objects"],
+     "rows": [889],
+     "earlier": [],
+     "where": [{"file": "CodeGen.java", "in": ["generateTypeReference", "generateAnyTypeReference"]}]
+    },
+    {
+     "short": "Compiled imports of Java helper classes skip their private methods",
+     "since": "A compiled program can now import from a Java helper class that has a private method with a type that has no Fortress counterpart, such as `Class<?>`; before, the import was refused. A public method with such a type is still refused, and the message does not name the method.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["natives", "apis and linking"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressMethodAdapter.java", "in": ["visitMethod"]}]
+    }
+   ]
+  },
+  {
+   "unit": "37/A",
+   "title": "Small defects of the library's arrays and strings, 8 rows",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-11-30",
+   "commits": ["b465ba04ab"],
+   "subject": "Fix the interpreter library's shifted Array2 slice, string rangeContains, mapped sequential reverse, Matrix pmul, PureList's strided subscript and api header, and bound-check native array subscripts",
+   "slug": "rung-library-arrays-strings",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-37.md:572",
+    "report": "explorations/compile-ladder/rung-library-arrays-strings/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-37/RECORD.md:152", "explorations/compile-ladder/climb-batch-37/RECORD.md:288"]
+   },
+   "rows": [109, 355, 603, 607, 674, 808, 824, 932],
+   "decisions": [27, 37, 180],
+   "over": {},
+   "files": {
+    "ProjectFortress/LibraryBuiltin/NativeArray.fss": [4, 4, {"opr [i": 8}],
+    "Library/FortressLibrary.fss": [5, 2, {"Indexed": 2, "SubArray2": 2, "pmul": 1, "cast": 1, "reverse": 1}],
+    "Library/FortressLibrary.fsi": [3, 1, {"Indexed": 2, "pmul": 1, "reverse": 1}],
+    "Library/PureList.fsi": [2, 2, {"List": 3, "zip": 1}],
+    "Library/FlatString.fss": [1, 1, {"rangeContains": 2}],
+    "Library/PureList.fss": [1, 1, {"opr [n": 2}]
+   },
+   "tests": [
+    "Array2ShiftedSlice",
+    "NativeArraySubscriptBoundsWalk",
+    "OneLibraryPureListImport",
+    "PureListStridedSubscriptObjectsWalk",
+    "RangeDeclarations",
+    "StringPieces",
+    "VectorMatrixCastsWalk",
+    "XXXArray2ShiftedSlice",
+    "XXXOneLibraryPureListRangeSubscript",
+    "XXXPureListStridedSubscriptObjectsWalk"
+   ],
+   "mended": {"mended": 2},
+   "changes": [
+    {
+     "short": "walk reads the right elements when a shifted two-dimensional array is sliced",
+     "since": "Under walk, a slice of a two-dimensional array whose indices were shifted to another lower bound now holds the right elements, and shifting a slice, a column or a row of such an array works. Before, the lower bounds of the new slice were subtracted from the index instead of the array's own; where the two differed, walk read wrong elements or ended with Java's ArrayIndexOutOfBoundsException. Three-dimensional arrays were not changed or checked.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["arrays", "ranges"],
+     "rows": [808],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": ["SubArray2"]}, {"file": "Array2ShiftedSlice", "in": []}]
+    },
+    {
+     "short": "A string's rangeContains finds a character at any index of the range",
+     "since": "Under walk, \"abca\".rangeContains(3#1, 'a') now answers true. Before, only the character's first occurrence in the string was tested against the range, so this answered false; strings built by concatenation answered through the same code.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["strings and characters", "ranges"],
+     "rows": [607],
+     "earlier": [],
+     "where": [{"file": "FlatString.fss", "in": ["rangeContains"]}, {"file": "StringPieces", "in": []}]
+    },
+    {
+     "short": "An out-of-bounds subscript of a native array raises a catchable FailCalled",
+     "since": "Under walk, reading or writing index 5 of array[\\String\\](2) now raises the library's FailCalled, which a catch can handle; before, walk ended with Java's ArrayIndexOutOfBoundsException. This covers subscripts of PrimitiveArray, PrimImmutableArray and PrimImmutableRR64Array, such as those behind array and immutableArray of strings; their get and put methods are unchanged.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["arrays", "exceptions and exits", "natives"],
+     "rows": [932],
+     "earlier": [],
+     "where": [{"file": "NativeArray.fss", "in": ["opr [i"]}, {"file": "NativeArraySubscriptBoundsWalk", "in": []}]
+    },
+    {
+     "short": "A PureList subscripted by a strided range keeps the list's element type",
+     "since": "Under walk, l[r] with a stride other than 1 now builds a PureList of l's declared element type. Before, the type came from the elements at run time, so a slice of a list of Shape holding only Circles could not be assigned to a List[\\Shape\\].",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["collections", "inference", "ranges"],
+     "rows": [824],
+     "earlier": [],
+     "where": [{"file": "PureList.fss", "in": ["opr [n"]}, {"file": "PureListStridedSubscriptObjectsWalk", "in": []}]
+    },
+    {
+     "short": "Matrix has pmul, the elementwise product that Vector already had",
+     "since": "Under walk, u.pmul(v) on two matrices of the same size now gives their elementwise product. Before, walk stopped with 'Cannot find definition for method pmul'. It is a method, not an operator.",
+     "effect": "new",
+     "seen": "walk",
+     "topics": ["arrays"],
+     "rows": [109],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": ["pmul"]}, {"file": "FortressLibrary.fsi", "in": ["pmul"]}, {"file": "VectorMatrixCastsWalk", "in": []}]
+    },
+    {
+     "short": "Reversing a mapped sequential range gives a mapped value in reverse order",
+     "since": "Under walk, seq(0:6:2).map(fn x => x + 1).reverse now prints as mapped(7,5,3,1). Before, this kind of value used the general reverse and showed as a SimpleReversedIndexed wrapper around the unreversed mapping, unlike its parallel counterpart.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["ranges", "generators and reductions"],
+     "rows": [603],
+     "earlier": [
+      {
+       "unit": "631fb867e3",
+       "how": "mends",
+       "words": "The revival's `SimpleMappedSeqIndexed` (`Library/FortressLibrary.fss`, added in `631fb867e3`; `a874948ac` has no such object) took `Indexed`'s `reverse`."
+      }
+     ],
+     "where": [{"file": "FortressLibrary.fss", "in": ["reverse"]}, {"file": "FortressLibrary.fsi", "in": ["reverse"]}, {"file": "RangeDeclarations", "in": []}]
+    },
+    {
+     "short": "The checker accepts a program that imports PureList from the one library",
+     "since": "A program that imports PureList and uses a list now compiles against the one library; before, the checker refused it with 'The static argument E does not satisfy the corresponding bound Equality[\\E\\]'. For this, PureList's api now declares the same supertypes for List as its component, and drops a zip method that no component declared. Subscripting a PureList by a range still fails there, and compiling the PureList component itself still stops at an error.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["apis and linking", "collections", "where clauses"],
+     "rows": [355],
+     "earlier": [],
+     "where": [{"file": "PureList.fsi", "in": ["List", "zip"]}, {"file": "OneLibraryPureListImport", "in": []}, {"file": "XXXOneLibraryPureListRangeSubscript", "in": []}]
+    },
+    {
+     "short": "The library's comment on range subscripts advises self.bounds.narrowToRange(r)",
+     "since": "The comment on Indexed's subscript by a range, which guides whoever implements it, now says to narrow with self.bounds.narrowToRange(r). The old advice, (bounds())[r], read r as positions rather than indices. No code changed for this.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["ranges", "arrays"],
+     "rows": [674],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fsi", "in": ["Indexed"]}, {"file": "FortressLibrary.fss", "in": ["Indexed"]}]
+    }
+   ]
+  },
+  {
+   "unit": "37/P",
+   "title": "Small defects of the parser and the build, 6 rows",
+   "kind": "hole",
+   "landed": "landed",
+   "date": "2026-11-30",
+   "commits": ["e3623bfec0"],
+   "subject": "Parse a dim without its default, check and name an object expression's members as its own, refuse an undeclared chain operator at load under walk, delete a grammar run's parser folder, and select the one library's suite out of two build sweeps",
+   "slug": "rung-front-end-build",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-37.md:604",
+    "report": "explorations/compile-ladder/rung-front-end-build/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-37/RECORD.md:157", "explorations/compile-ladder/climb-batch-37/RECORD.md:303"]
+   },
+   "rows": [27, 122, 125, 127, 128, 375, 702, 1116, 1118],
+   "decisions": [148, 180],
+   "over": {},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/scala_src/disambiguator/ExprDisambiguator.scala": [13, 1, {}],
+    "ProjectFortress/src/com/sun/fortress/parser/OtherDecl.rats": [7, 5, {}],
+    "ProjectFortress/src/com/sun/fortress/parser_util/SyntaxChecker.java": [10, 2, {"forObjectExpr": 9, "forBlock": 3}],
+    "ProjectFortress/src/com/sun/fortress/syntax_abstractions/rats/RatsUtil.java": [5, 1, {"getTempDir": 6}],
+    "build.xml": [2, 0, {}]
+   },
+   "tests": [
+    "DimWithoutDefaultWalk",
+    "ObjectExprFieldNamesWalk",
+    "ObjectExprGetterInBlockWalk",
+    "ObjectExprVarFieldInTraitWalk",
+    "RatsTempDirJUTest",
+    "UndeclaredChainOperatorWalk",
+    "XXXLocalFnModifierAfterNestedBlock",
+    "XXXObjectMethodAfterObjectExpr",
+    "XXXUndeclaredChainOperatorWalk"
+   ],
+   "mended": {"mended": 3},
+   "changes": [
+    {
+     "short": "walk refuses at load an undeclared operator used as a chain link",
+     "since": "A program that uses an undeclared operator such as APPROX as a link of a chain is refused at load with 'Operator APPROX is not defined.' Before, walk loaded it and stopped at the call with an internal error. The compiled path already refused it.",
+     "effect": "refused",
+     "seen": "walk",
+     "topics": ["operators", "names"],
+     "rows": [1118],
+     "earlier": [],
+     "where": [{"file": "ExprDisambiguator.scala", "in": []}, {"file": "UndeclaredChainOperatorWalk", "in": []}]
+    },
+    {
+     "short": "walk accepts same-named fields in separate object expressions",
+     "since": "Two object expressions may each declare a field `data`, and one may do so beside a top-level variable `data`. Before, walk refused this with 'Top-level variable data is already declared.', because it took an object expression's fields for top-level variables. The compiled path still cannot compile object expressions.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["names", "getters and fields"],
+     "rows": [127],
+     "earlier": [],
+     "where": [{"file": "ExprDisambiguator.scala", "in": []}, {"file": "ObjectExprFieldNamesWalk", "in": []}]
+    },
+    {
+     "short": "walk accepts a getter in an object expression that ends a do block",
+     "since": "With `trait Nd getter data(): ZZ32 end`, a `do` block may bind `c = k` and then end in `object extends Nd getter data(): ZZ32 = c end`, written over several lines. Before, the syntax check took the getter for a local function and refused it with 'getter cannot modify a local function, data'. An object expression on the right-hand side of the block's first binding ran already. The compiled path still cannot compile object expressions.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["getters and fields", "syntax"],
+     "rows": [128],
+     "earlier": [],
+     "where": [{"file": "SyntaxChecker.java", "in": ["forObjectExpr", "forBlock"]}, {"file": "ObjectExprGetterInBlockWalk", "in": []}]
+    },
+    {
+     "short": "walk accepts a var field in an object expression inside a trait's method",
+     "since": "An object expression written in a method of a trait may declare a `var` field. Before, the syntax check refused the field as if it were a field of the enclosing trait. The compiled path still cannot compile object expressions.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["getters and fields", "traits and objects"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "SyntaxChecker.java", "in": ["forObjectExpr"]}, {"file": "ObjectExprVarFieldInTraitWalk", "in": []}]
+    },
+    {
+     "short": "An object's method without a body is refused also after an object expression",
+     "since": "In an object declaration, a method without a body is now refused also when it follows a method whose body is an object expression; before, walk loaded such an object. Likewise a local function that follows a nested block is now held to the modifiers that a local function may have. Before, the syntax check forgot at the end of the nested block that it was still inside a block, and judged the function by the rules for a method or a top-level function.",
+     "effect": "refused",
+     "seen": "both",
+     "topics": ["syntax", "traits and objects", "functions and closures"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "SyntaxChecker.java", "in": ["forObjectExpr", "forBlock"]},
+      {"file": "XXXObjectMethodAfterObjectExpr", "in": []},
+      {"file": "XXXLocalFnModifierAfterNestedBlock", "in": []}
+     ]
+    },
+    {
+     "short": "The parser accepts a dim declaration without a default clause",
+     "since": "`dim Length` alone now parses and declares a dimension with no default unit, as the specification's grammar allows. Before, it was refused with 'null is not a valid unit name.' The change is to parsing this declaration only and adds no other support for dimensions.",
+     "effect": "runs",
+     "seen": "both",
+     "topics": ["syntax", "number types"],
+     "rows": [27],
+     "earlier": [],
+     "where": [{"file": "OtherDecl.rats", "in": []}, {"file": "DimWithoutDefaultWalk", "in": []}]
+    },
+    {
+     "short": "The temporary parser of a program that uses its own grammar is deleted at exit",
+     "since": "For a program that uses a grammar of its own, Fortress builds a parser in a temporary folder of about 5.8 MB. This folder is now deleted with its files when the JVM exits normally. Before, every such run left the folder behind, and these folders once filled the disk allowance.",
+     "effect": "faster",
+     "seen": "both",
+     "topics": ["syntax", "files and system", "caches and build"],
+     "rows": [702],
+     "earlier": [],
+     "where": [{"file": "RatsUtil.java", "in": ["getTempDir"]}, {"file": "RatsTempDirJUTest", "in": []}]
+    },
+    {
+     "short": "The testUntil and testCruiseControl build targets leave out the one library's suite",
+     "since": "`ant testUntil` and `ant testCruiseControl` now exclude OneLibraryJUTest, as the miscellaneous part of testFast already did. Before, these two sweeps selected it.",
+     "effect": "work",
+     "seen": "none",
+     "topics": ["caches and build", "demos and tests"],
+     "rows": [1116],
+     "earlier": [],
+     "where": [{"file": "build.xml", "in": []}]
+    }
+   ]
+  }
+ ]
+}

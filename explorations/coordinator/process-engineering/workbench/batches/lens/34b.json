@@ -1,0 +1,167 @@
+{
+ "batch": "34b",
+ "theme": {
+  "theme": "The first compiled program runs on the one library, whose fourteen parts become class files",
+  "aim": "It was to get a first program, one that prints a line, compiled and run against the one library in the full check before landing, with the JVM's bytecode verifier on. Batch 34 had just removed five obstacles in the compiler and the library; what was still missing was the Java classes that hold the values of the library's built-in types, such as `Boolean` and `ZZ32`, in a running program.",
+  "came": "All fourteen parts of the one library now compile in every full check, and `Hello, one library` prints there with the verifier on; before, such a program compiled and then died as it started. A compiled program can also catch an exception that the library's Java code raises, such as `IntegerOverflow`. Still failing there are `println` of a number or a boolean, `=` and `<` on strings, calls of functions with a varargs parameter, and reductions over a range.",
+  "left": "The next batches had to take up those failures, the lost message of an uncaught exception, and the first array programs, which stop at the first `for` loop and at a method written twice into `Vector`'s class; microGPT does not compile there yet.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {
+  "plan": "explorations/coordinator/CLIMB-BATCH-34.md",
+  "record": "explorations/compile-ladder/climb-batch-34b/RECORD.md",
+  "review": "explorations/reviews/batch-34b-review.md"
+ },
+ "units": [
+  {
+   "unit": "34b/C",
+   "title": "The first program runs on the one library",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-11-21",
+   "commits": ["f6469d96ec"],
+   "subject": "Compile the one library to jars over a second set of run-time classes, so a program compiled against it runs",
+   "slug": "rung-first-run-one-library",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-34.md:540",
+    "report": "explorations/compile-ladder/rung-first-run-one-library/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-34b/RECORD.md:93", "explorations/compile-ladder/climb-batch-34b/RECORD.md:170"]
+   },
+   "rows": [818, 874, 993, 994, 1062, 1076, 1078, 1090],
+   "decisions": [33, 37, 164, 169, 178],
+   "over": {"75f9f2fbf4": 20, "0122a399ad": 14, "d85bac271c": 6, "ce0c7f4537": 3, "70c26e3fd5": 2, "c9faa7df4b": 2, "45868b1137": 2, "c7ba100d14": 2, "e0f550094e": 1},
+   "files": {
+    "ProjectFortress/src-one/com/sun/fortress/compiler/runtimeValues/LibraryNames.java": [61, 0, {"LibraryNames": 22, "numberObjectClass": 9, "exceptionClass": 4, "stringClass": 4, "factory": 4, "rtti": 4}],
+    "ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/LibraryNames.java": [25, 33, {"LibraryNames": 12, "objectClass": 10, "factory": 7, "rtti": 6, "exceptionClass": 4, "stringClass": 2}],
+    "ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java": [47, 8, {"NamingCzar": 50, "inSelectedLibrary": 3, "payloadObjectRow": 2}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleIntArith.java": [24, 24, {"simpleIntArith": 34, "intPower": 6, "intRem": 2, "intMod": 2, "intGcd": 2, "intLcm": 2}],
+    "ProjectFortress/src-one/com/sun/fortress/compiler/runtimeValues/MutableFValue.java": [46, 0, {"make": 6, "toString": 5, "MutableFValue": 4, "getValue": 4, "setValue": 4, "asString": 4}],
+    "ProjectFortress/src-one/com/sun/fortress/compiler/runtimeValues/FCharacter.java": [45, 0, {"FCharacter": 12, "make": 10, "toString": 4, "Make": 4, "RTTIc": 4}],
+    "ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/LibraryObjects.java": [45, 0, {"objectClass": 11, "factory": 9, "rtti": 8, "LibraryObjects": 6}],
+    "ProjectFortress/src-one/com/sun/fortress/compiler/runtimeValues/FException.java": [44, 0, {"FException": 17, "toString": 8}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleLongArith.java": [22, 22, {"simpleLongArith": 28, "longPower": 6, "longLcm": 4, "longRem": 2, "longMod": 2, "longGcd": 2}],
+    "ProjectFortress/src-one/fortress/FortressLibrary.java": [
+     43,
+     0,
+     {"RTTIc": 16, "DefaultTraitMethods": 12, "FortressLibrary": 1, "JavaBufferedReader": 1, "JavaBufferedWriter": 1, "JavaArrayStore": 1, "JavaRR64ArrayStore": 1}
+    ],
+    "ProjectFortress/src-one/com/sun/fortress/compiler/runtimeValues/FBoolean.java": [42, 0, {"FBoolean": 13, "make": 10, "Make": 4, "RTTIc": 4}],
+    "ProjectFortress/src-one/com/sun/fortress/compiler/runtimeValues/FJavaString.java": [42, 0, {"FJavaString": 13, "make": 10, "Make": 4, "RTTIc": 4}],
+    "ProjectFortress/src/com/sun/fortress/compiler/nativeInterface/FortressMethodAdapter.java": [42, 0, {"convertResult": 11, "convertArg": 8, "initializeTables": 8, "stringTraitConverter": 5, "anyConverter": 4}],
+    "ProjectFortress/src-one/com/sun/fortress/compiler/runtimeValues/FJavaBufferedReader.java": [41, 0, {"FJavaBufferedReader": 14, "RTTIjbr": 6, "toString": 1}],
+    "ProjectFortress/src-one/com/sun/fortress/compiler/runtimeValues/FJavaBufferedWriter.java": [41, 0, {"FJavaBufferedWriter": 14, "RTTIjbw": 6, "toString": 1}],
+    "build.xml": [37, 4, {}],
+    "ProjectFortress/src-one/com/sun/fortress/compiler/runtimeValues/FValue.java": [35, 0, {"toString": 5, "getRTTI": 4, "asString": 4, "FValue": 3}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleUnsignedIntArith.java": [
+     14,
+     14,
+     {"simpleUnsignedIntArith": 16, "parseUnsignedInt": 2, "unsignedIntRem": 2, "unsignedIntMod": 2, "unsignedIntExp": 2, "unsignedIntLcm": 2, "unsignedIntPower": 2}
+    ],
+    "ProjectFortress/src-one/com/sun/fortress/compiler/runtimeValues/FJavaArrayStore.java": [26, 0, {"FJavaArrayStore": 11, "RTTIc": 5, "toString": 4}],
+    "ProjectFortress/src-one/com/sun/fortress/compiler/runtimeValues/FJavaRR64ArrayStore.java": [26, 0, {"FJavaRR64ArrayStore": 11, "RTTIc": 5, "toString": 4}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleUnsignedLongArith.java": [
+     13,
+     13,
+     {
+      "simpleUnsignedLongArith": 4,
+      "unsignedLongPower": 4,
+      "unsignedLongOverflowingAdd": 2,
+      "unsignedLongOverflowingSub": 2,
+      "unsignedLongOverflowingMul": 2,
+      "unsignedLongOverflowingDiv": 2,
+      "unsignedLongRem": 2,
+      "unsignedLongMod": 2,
+      "unsignedLongOverflowingNeg": 2,
+      "unsignedLongWrappingDiv": 2,
+      "unsignedLongSaturatingDiv": 2
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/Utility.java": [23, 2, {"Utility": 21, "exceptionClass": 4}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleArbitraryPrecisionArith.java": [12, 12, {"bigPower": 8, "shiftLeft": 4, "simpleArbitraryPrecisionArith": 4, "div": 2, "rem": 2, "mod": 2, "bigBitRightShift": 2}],
+    "ProjectFortress/src/com/sun/fortress/runtimeSystem/Naming.java": [16, 0, {"Naming": 16}],
+    "Specification/appendices/changes.tex": [9, 4, {"The type of a varargs parameter": 9, "The features not yet supported, in the preface and the introduction": 4}],
+    "ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FortressBufferedReader.java": [6, 6, {"FortressBufferedReader": 12}],
+    "ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FortressBufferedWriter.java": [5, 5, {"FortressBufferedWriter": 10}],
+    "bin/fortress_classpath": [5, 1, {}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/fileOps.java": [2, 2, {"fileOps": 4}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/runtime.java": [1, 1, {"runtime": 2}]
+   },
+   "tests": [
+    "FileTests",
+    "OneLibraryCatchHelperRaises",
+    "OneLibraryComponents",
+    "OneLibraryGenericAsString",
+    "OneLibraryHelperRaiseSingleton",
+    "OneLibraryJUTest",
+    "OneLibraryRunHello",
+    "OneLibraryStringEquality",
+    "OneLibraryUncaughtRaise",
+    "XXXOneLibraryRunConditionalReduction",
+    "XXXOneLibraryRunGenericAsString",
+    "XXXOneLibraryRunHalf",
+    "XXXOneLibraryRunHelperRaiseSingleton",
+    "XXXOneLibraryRunStringEquality",
+    "XXXOneLibraryRunVarargs"
+   ],
+   "mended": {"mended": 3, "added": 1},
+   "changes": [
+    {
+     "short": "A compiled program that prints a line of text runs against the one library",
+     "since": "With `FORTRESS_LIBRARY=one`, all fourteen components of the one library compile to jars, and a program such as `run() = println(\"Hello\")` runs with the JVM verifier on. Before, the code generator refused three of them, `FortressLibrary`, `FortressBuiltin` and `FlatString`, so such a program compiled and then died with `NoClassDefFoundError`. Much still fails there: `println` of a number, `=` on strings, and any call of a declaration with a varargs parameter.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["JVM classes", "natives", "apis and linking"],
+     "rows": [874, 1062],
+     "earlier": [],
+     "where": [
+      {"file": "FortressMethodAdapter.java", "in": ["initializeTables", "convertArg", "convertResult"]},
+      {"file": "NamingCzar.java", "in": ["payloadObjectRow", "inSelectedLibrary"]},
+      {"file": "LibraryNames.java", "in": ["factory", "rtti"]},
+      {"file": "Naming.java", "in": []}
+     ]
+    },
+    {
+     "short": "Compiled programs on the one library can catch exceptions that the library's Java code raises",
+     "since": "A program compiled with `FORTRESS_LIBRARY=one` can catch, for example, the `IntegerOverflow` that a Java function of the library raises. That Java code now names an exception by its simple name, which is looked up in the selected library; before, it named the classes of the prelude outright. Two limits hold with the one library: a caught exception object without value parameters, such as `IOFailure`, is a second instance and not identical (`SEQV`) to the library's object, and the report of an uncaught exception shows a placeholder in place of its text.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["exceptions and exits", "natives"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "Utility.java", "in": ["exceptionClass"]}, {"file": "LibraryNames.java", "in": ["exceptionClass", "stringClass"]}]
+    },
+    {
+     "short": "The build makes a second set of hand-written run-time classes for the one library",
+     "since": "`ProjectFortress/src-one` holds the Java classes that carry the one library's `Boolean`, `Char`, `FlatString`, file reader, file writer and two array stores in compiled programs, and the build compiles them into `ProjectFortress/build-one`. Most have the name of a class written for the prelude, and `FORTRESS_LIBRARY=one` puts `build-one` first on the class path, so one build serves both libraries. Before, there was only the set for the prelude. The reflection code by which both sets reach generated classes moved from `LibraryNames` to `LibraryObjects`.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["caches and build", "JVM classes"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "build.xml", "in": []},
+      {"file": "fortress_classpath", "in": []},
+      {"file": "LibraryNames.java", "in": ["exceptionClass", "stringClass"]},
+      {"file": "LibraryObjects.java", "in": ["objectClass", "factory", "rtti"]}
+     ]
+    },
+    {
+     "short": "The one library's number types, Boolean, Char and FlatString compile over classes holding Java values",
+     "since": "With `FORTRESS_LIBRARY=one`, the code generator writes the classes of `ZZ32`, `ZZ64`, `ZZ`, `NN32`, `NN64`, `RR32`, `RR64`, `Boolean`, `Char` and `FlatString` as subclasses of hand-written Java classes that hold the JVM value, such as `FZZ32` or `FBoolean`. Before, only the prelude's seven number types were compiled so. The prelude's own `Boolean`, `Char` and strings are not changed.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["JVM classes", "number types", "strings and characters"],
+     "rows": [],
+     "earlier": [{"unit": "", "how": "finishes", "words": "are not written over their payload classes.  The one library's are not yet:"}],
+     "where": [
+      {"file": "NamingCzar.java", "in": ["payloadObjectRow", "inSelectedLibrary"]},
+      {"file": "FBoolean.java", "in": ["make"]},
+      {"file": "FCharacter.java", "in": ["make"]},
+      {"file": "FJavaString.java", "in": ["make"]}
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,368 @@
+{
+ "batch": "22c",
+ "theme": {
+  "theme": "The compiled path's check of the one library loses its known gaps, closing phase 3",
+  "aim": "The checker already found no errors in the core of the one library, but that zero was measured under a setting no command uses, skipped operators and abstract methods in the comparison of an api with its component, and left out two components that List imports. The batch was to make the zero hold without these limits, so that phase 3 could end.",
+  "came": "The error list is 0 over fourteen components instead of twelve, under the setting `fortress compile` itself uses, and all four rungs landed. A component must now declare every method its api marks abstract, operators are compared like other functions, and a type parameter without a bound may stand for any value, as in walk. In return, a generic that prints a value of its type parameter must write `T extends Object` for as long as the compiled path uses the prelude.",
+  "left": "Still open were whether a component may return a narrower type than its api says, which the specification allows and the check refuses, whether an object's `var` parameter may match a plain one in the api, and two kinds of call with `()` or a tuple that compile but die at run time.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {
+  "plan": "explorations/coordinator/CLIMB-BATCH-22c.md",
+  "record": "explorations/compile-ladder/climb-batch-22c/RECORD.md",
+  "review": "explorations/reviews/batch-22c-review.md"
+ },
+ "units": [
+  {
+   "unit": "22c/A",
+   "title": "The export check counts every member again",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-10-30",
+   "commits": ["cc47b637d8"],
+   "subject": "The export check counts every api member again, and the library's components declare the 12 members their apis write abstract",
+   "slug": "rung-abstract-declared",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-22c.md:143",
+    "report": "explorations/compile-ladder/rung-abstract-declared/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-22c/RECORD.md:141", "explorations/compile-ladder/climb-batch-22c/RECORD.md:328"]
+   },
+   "rows": [815, 816],
+   "decisions": [12, 26, 95, 124, 148, 158],
+   "over": {"031c38bbcf": 2},
+   "files": {
+    "Specification/appendices/changes.tex": [83, 0, {"An abstract method of an exported trait": 83}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala": [30, 3, {"ExportChecker": 14, "equalAbstractMember": 14, "handleOne": 3, "equalListMembers": 2}],
+    "Specification/basic/components/source-code.tex": [15, 1, {"Export Statements": 16}],
+    "Library/FortressLibrary.fss": [
+     14,
+     0,
+     {
+      "verify": 2,
+      "balanced": 2,
+      "holds": 1,
+      "opr[_": 1,
+      "empty": 1,
+      "join": 1,
+      "isEmpty": 1,
+      "depth": 1,
+      "isBalanced": 1,
+      "rangeContains": 1,
+      "splitWithOffsets": 1,
+      "split": 1
+     }
+    ]
+   },
+   "tests": [
+    "ExportAbstractGetterField",
+    "ExportAbstractGetterFieldApi",
+    "ExportAbstractMemberAbsent",
+    "ExportAbstractMemberBodyless",
+    "ExportAbstractMemberBodylessApi",
+    "XXXExportAbstractMemberAbsent",
+    "XXXExportAbstractMemberOtherHeader",
+    "XXXExportFieldByGetter",
+    "XXXListMapPairFunctionWalk"
+   ],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "Compiled path refuses a component that omits a method its api writes abstract",
+     "since": "With api `trait T abstract f(): ZZ32 end`, a component whose `T` leaves out `f` or gives it another header, such as `f(): String`, is now refused; before, it compiled, and a compiled call through `T` could die with NoSuchMethodError. The component may declare `f` with or without a body, and an abstract getter also by a field of its name and type that is neither hidden nor private. Only the compiled path checks this: walk still loads and runs such a component.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["apis and linking", "traits and objects", "getters and fields"],
+     "rows": [816],
+     "earlier": [{"unit": "21b/E", "how": "mends", "words": "until 031c38bbc, climb batch 21b's rung E, made it skip the members written abstract"}],
+     "where": [{"file": "ExportChecker.scala", "in": ["equalListMembers", "equalAbstractMember", "handleOne"]}]
+    },
+    {
+     "short": "The one library's component now declares 12 methods its api writes abstract",
+     "since": "In `FortressLibrary.fss` five traits now declare, without bodies, methods that they left out before, though the api writes them abstract in the same traits: `String`'s `depth`, `isBalanced`, `verify`, `rangeContains`, `splitWithOffsets`, `split` and `balanced`, `Range`'s `isEmpty`, `ReadableArray`'s `opr[_:TrivialOpenRange]`, `ActualReduction`'s `empty` and `join`, and `AnyMaybe`'s `holds`. The compiled path's check of a component against its api now requires them there. They add no new operations, and walk never needed them, since it finds a method on the object by name.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["apis and linking", "strings and characters", "ranges"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": ["verify", "split", "isEmpty", "join", "holds"]}]
+    },
+    {
+     "short": "The specification requires a component to declare its api's abstract methods",
+     "since": "The export rule now says that a component's trait or object declares each method the api's declaration writes abstract, with the same header apart from `abstract`, with a body or without one. Before, it asked a satisfying declaration only for fields and non-abstract methods. An appendix entry records the change and the original text.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["apis and linking", "traits and objects"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "source-code.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "22c/O",
+   "title": "The export check reads operators",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-10-30",
+   "commits": ["bb39251566"],
+   "subject": "The export check reads every top-level operator under its declared name, and the library's 9 operator headers match",
+   "slug": "rung-export-operators",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-22c.md:183",
+    "report": "explorations/compile-ladder/rung-export-operators/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-22c/RECORD.md:96", "explorations/compile-ladder/climb-batch-22c/RECORD.md:282"]
+   },
+   "rows": [782, 813, 814, 827],
+   "decisions": [124, 148, 155],
+   "over": {"3be1fecd7f": 6, "a1b5c253d1": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala": [29, 3, {"ExportChecker": 9, "uncoveredDeclarations": 8, "isDeclarationName": 7, "checkExports": 6, "coveredBy": 2}],
+    "Library/FortressLibrary.fss": [6, 6, {"opr #(lo": 6}],
+    "Library/FortressLibrary.fsi": [2, 2, {"opr BIG ||(g": 1, "opr BIG |||(g": 1, "opr BIG ||[\\T\\](g": 1, "opr BIG |||[\\T\\](g": 1}],
+    "Library/List.fsi": [3, 1, {"opr BIG <|[\\T\\]|>": 2}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala": [1, 1, {"isDeclaredName": 2}]
+   },
+   "tests": ["ExportOperatorMatch", "XXXExportOperatorFunctionalMethod", "XXXExportOperatorHeader", "XXXExportOperatorStaticParamName"],
+   "mended": {},
+   "changes": [
+    {
+     "short": "Compiled path refuses a component whose top-level symbolic operator differs from its api's",
+     "since": "If an api declares `opr #(a: String, b: String): A` and the component answers `B`, a subtype of `A`, compiling now fails with 'does not define all declarations'; before, it linked and the call died with NoSuchMethodError. The specification allows the narrower return type, but the check does not, as already for named functions. Also refused: meeting the api's operator only with a functional method, or with static parameters under other names.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["apis and linking", "operators"],
+     "rows": [782],
+     "earlier": [],
+     "where": [{"file": "ExportChecker.scala", "in": ["checkExports", "isDeclarationName", "uncoveredDeclarations", "coveredBy"]}]
+    },
+    {
+     "short": "Nine operator headers of the one library now agree between api and component",
+     "since": "The component's `#` and `:` range operators now declare the api's `CompactFullRange` return types, the api's `BIG ||` and `BIG |||` over a generator are generic, and List's api gives its list comprehension the component's type. Before, these differed; the export check, which now reads symbolic operators, would refuse them.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["apis and linking", "ranges", "generators and reductions"],
+     "rows": [827],
+     "earlier": [],
+     "where": [
+      {"file": "FortressLibrary.fss", "in": ["opr #(lo"]},
+      {"file": "FortressLibrary.fsi", "in": ["opr BIG ||(g", "opr BIG |||(g"]},
+      {"file": "List.fsi", "in": ["opr BIG <|[\\T\\]|>"]}
+     ]
+    }
+   ]
+  },
+  {
+   "unit": "22c/L",
+   "title": "List's two imports into the check",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-10-30",
+   "commits": ["96fcd051f0"],
+   "subject": "List's two imports enter the distance stage and pass the checker: CovariantCollection by its own api and arms, OneShotFlag by the export check reading an object's parameter less var",
+   "slug": "rung-list-imports",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-22c.md:218",
+    "report": "explorations/compile-ladder/rung-list-imports/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-22c/RECORD.md:110", "explorations/compile-ladder/climb-batch-22c/RECORD.md:302"]
+   },
+   "rows": [828, 829],
+   "decisions": [27, 124, 148],
+   "over": {},
+   "files": {
+    "Library/CovariantCollection.fss": [21, 11, {"fail": 4, "dirtyIAF": 2, "Append": 2, "cast": 1, "opr |self|": 1}],
+    "Library/CovariantCollection.fsi": [10, 2, {"x": 3, "Empty": 2, "Singleton": 2, "AnyEmpty": 2, "dirtyIAF": 1, "opr | self |": 1, "AnySingleton": 1}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala": [8, 2, {"ExportChecker": 8, "equalParams": 2}]
+   },
+   "tests": ["CovariantCollectionArmsWalk", "ExportVarObjectParameter", "XXXObjectFieldWithoutType"],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "The compiled path accepts `var` on an object's parameter that the api omits",
+     "since": "A component's `object O(var x: ZZ32)` now matches its api's `object O(x: ZZ32)`; before, the export check refused it with \"different parameters for object constructors\", which also stopped the library's OneShotFlag, imported by List. This holds only for an object's value parameters, and an api still cannot write `var` there.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["apis and linking", "traits and objects", "getters and fields"],
+     "rows": [829],
+     "earlier": [],
+     "where": [{"file": "ExportChecker.scala", "in": ["equalParams"]}]
+    },
+    {
+     "short": "The checker accepts the library's CovariantCollection, used by every list comprehension",
+     "since": "CovariantCollection, which List imports, had 12 checker errors and 2 crashes and now has none; its api now also declares `AnyEmpty`, `AnySingleton`, `|self|` on CovariantCollection and `dirtyIAF` on AnyCovColl. Under walk, a comprehension at an element type that is still an open type parameter can still end in CastError, now raised inside CovariantCollection; the checker also still refuses an object field declared without a type, so the library now writes that type.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["collections", "apis and linking", "generators and reductions"],
+     "rows": [828],
+     "earlier": [],
+     "where": [
+      {"file": "CovariantCollection.fss", "in": ["cast", "fail", "Append", "dirtyIAF", "opr |self|"]},
+      {"file": "CovariantCollection.fsi", "in": ["AnyEmpty", "AnySingleton", "dirtyIAF", "opr | self |"]}
+     ]
+    },
+    {
+     "short": "The count of checker errors in the library covers CovariantCollection and OneShotFlag",
+     "since": "The developers' tool that counts what the compiled checker still refuses in the one library now runs on fourteen of its components; before, it ran on twelve, without these two, which List imports. If an api has errors that the tool did not count, it now gives no total and names that api, and a crash while checking an api is now listed among the crashes.",
+     "effect": "work",
+     "seen": "none",
+     "topics": ["caches and build", "demos and tests", "apis and linking"],
+     "rows": [],
+     "earlier": [],
+     "where": []
+    }
+   ]
+  },
+  {
+   "unit": "22c/B",
+   "title": "The bound Any for fortress compile",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-10-30",
+   "commits": ["1bc0a9083f"],
+   "subject": "fortress compile bounds a type parameter declared without a bound by Any, as walk does, and the distance stage runs under the compile command's own setting",
+   "slug": "rung-bound-any",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-22c.md:255",
+    "report": "explorations/compile-ladder/rung-bound-any/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-22c/RECORD.md:127", "explorations/compile-ladder/climb-batch-22c/RECORD.md:310"]
+   },
+   "rows": [339, 412, 653, 691, 832],
+   "decisions": [42, 45],
+   "over": {},
+   "files": {
+    "Specification/appendices/changes.tex": [30, 11, {"The implicit bound of a type parameter": 21, "Overloading with static parameters": 13, "The inference of a call's static arguments": 7}],
+    "Specification/basic/inference.tex": [5, 8, {"A Numeral Whose Conversions Tie": 9, "Type Inference": 4}],
+    "Specification/basic/trait-parameters.tex": [3, 4, {"Type Parameters": 7}],
+    "ProjectFortress/src/com/sun/fortress/Shell.java": [1, 1, {"Shell": 2}],
+    "ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java": [1, 1, {"generateCall": 2}]
+   },
+   "tests": [
+    "CoercionGenericFnCompiledRungC",
+    "ComprisesWhereFunctionalMethodChecker",
+    "ComprisesWhereOverrideChecker",
+    "ImplicitBoundAny",
+    "NoDuplicatesRuleUnboundedBesideAny",
+    "OpenTypeChecker",
+    "TupleNamedComponentGenericParam",
+    "TupleNamedComponentGenericParamLink",
+    "XXX6bu",
+    "XXX6bv",
+    "XXXComprisesWhereFunctionalMethodBounds",
+    "XXXImplicitBoundAny",
+    "XXXInferCallArgumentControls",
+    "XXXNoDuplicatesRuleUnboundedBesideAny",
+    "XXXOverrideGenericReturnTypeNotSubtype",
+    "XXXTupleNamedComponentGenericParam",
+    "doubledOverloading"
+   ],
+   "mended": {"mended": 5, "added": 1},
+   "changes": [
+    {
+     "short": "compile bounds a type parameter without extends by Any, not Object",
+     "since": "In a program's own declarations, `fortress compile`, `link`, `build` and `typecheck` now let such a type parameter stand for `Any`, `()`, a tuple type or an arrow type, as walk does. With `object Seal[\\X\\] end`, a program using `Seal[\\Any\\]` links and runs; before, it was refused because `Any` does not satisfy the bound `Object`. Two kinds of call compile and still die at run time: one with `T` as `()` where a value parameter has type `T`, and one of a generic dotted method whose only parameter gets a tuple type.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["static parameters", "type forms", "tuples"],
+     "rows": [412],
+     "earlier": [{"unit": "", "how": "finishes", "words": "The compiled path still gives such a type parameter of a program's own declarations the bound Object"}],
+     "where": [{"file": "Shell.java", "in": []}, {"file": "ImplicitBoundAny", "in": []}]
+    },
+    {
+     "short": "compile refuses id((3, 4)) used as a number, which it ran as id(3)",
+     "since": "With `id[\\T\\](x: T): T`, `q = id((3, 4))` followed by `q + 1` is now a type error on the compiled path, because `q` is a pair. Before, it compiled and passed only the 3. Where the declaration says `T extends Object`, the call still compiles and still runs as `id(3)`.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["tuples", "static parameters", "inference"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "Shell.java", "in": []}]
+    },
+    {
+     "short": "compile refuses printing or String concatenation of an unbounded type parameter's value",
+     "since": "Inside a generic with a plain `T`, printing a value of type `T` with `print` or `println`, or appending it to a String with `||`, is now a static error on the compiled path. Before, `T` had the bound `Object` there, and the prelude declares these operations for `Object`, not for `Any`. Such a generic must write `T extends Object` for as long as the compiled path uses the prelude.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["static parameters", "strings and characters"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "Shell.java", "in": []}, {"file": "CoercionGenericFnCompiledRungC", "in": []}, {"file": "changes.tex", "in": []}]
+    },
+    {
+     "short": "compile refuses g[\\T\\](a: T) beside g(a: Any) as a duplicate declaration",
+     "since": "The compiled path now says there are multiple declarations of `g` with the same parameter type, as walk does. Before, it accepted the pair and ran the generic one.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "static parameters"],
+     "rows": [759],
+     "earlier": [],
+     "where": [{"file": "Shell.java", "in": []}, {"file": "NoDuplicatesRuleUnboundedBesideAny", "in": []}, {"file": "changes.tex", "in": []}]
+    },
+    {
+     "short": "compile refuses a(): () beside a[\\E\\](v: E): A[\\E\\] for its return type",
+     "since": "Here `A[\\E\\]` is a generic type of the program. `E` may now be `()` on the compiled path, so the checker demands that the return type `()` of `a()` be a subtype of `A[\\E\\]`, and refuses the pair. Before, `E` had the bound `Object`, which excludes `()`, and the pair was accepted. Writing `E extends Object` keeps it valid, as the team's test `doubledOverloading.fss` now does.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "static parameters", "type forms"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "Shell.java", "in": []}, {"file": "doubledOverloading", "in": []}]
+    },
+    {
+     "short": "The count of checker errors in the one library defaults to fortress compile's settings",
+     "since": "The developers' script that counts the errors the compiled path's checker finds in components of the one library (`run.sh` with `DistanceMulti.java`, called the distance stage) now runs with the setting `compile` unless told otherwise. That setting reads from `Shell.java` at each run whether a type parameter without a bound gets `Object`, and stops if it cannot find the line. Before, the default was another setting, and `compile` did not read this choice from `Shell.java`.",
+     "effect": "work",
+     "seen": "none",
+     "topics": ["demos and tests", "caches and build"],
+     "rows": [],
+     "earlier": [],
+     "where": []
+    },
+    {
+     "short": "compile lets the expected type alone fix an unbounded type parameter at ()",
+     "since": "If no argument fixes a type parameter declared without a bound, the expected type may now fix it at a type that `Object` excludes. With a generic function `nothingAt()` that returns a `Maybe` of its type parameter, `m: Maybe[\\()\\] = nothingAt()` compiles and runs. Before, such a call was a static error on the compiled path, because the parameter had the bound `Object`.",
+     "effect": "runs",
+     "seen": "compiled",
+     "where": [{"file": "Shell.java", "in": []}, {"file": "inference.tex", "in": []}],
+     "topics": ["inference", "static parameters", "type forms"],
+     "rows": [],
+     "earlier": []
+    }
+   ]
+  },
+  {
+   "unit": "+39f28f2f42",
+   "title": "Climb batch 22c, the judge's repair: Appendix I's export entry names rows 839, 842 and 834's method half in its Effect",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-10-30",
+   "commits": ["39f28f2f42"],
+   "subject": "Climb batch 22c, the judge's repair: Appendix I's export entry names rows 839, 842 and 834's method half in its Effect",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {"Specification/appendices/changes.tex": [20, 0, {"An abstract method of an exported trait": 20}]},
+   "tests": [],
+   "changes": [
+    {
+     "short": "The specification names three more mismatches between the compiled checker and the export rules",
+     "since": "Appendix I's entry on abstract methods of exported traits now names three more places where the compiled checker departs from the rules for matching a component with its api. It accepts an object whose value parameter is named z where the api's is named a, it refuses a getter x for an exported trait's field x, and it refuses a component's method that returns a subtype of the return type in the api, if the api's method is not abstract. Before, the entry named none of these three; only the text changes, the checker behaves as it did, and for the return type the text leaves open whether the rule or the check is to change.",
+     "effect": "text",
+     "seen": "none",
+     "where": [{"file": "changes.tex", "in": []}],
+     "topics": ["apis and linking", "traits and objects", "getters and fields"],
+     "rows": [],
+     "earlier": [
+      {
+       "unit": "22c/A",
+       "how": "mends",
+       "words": "Rung A's decision-record.md:68, \"The compiled path: none once the check lands.\", is corrected to name the four departures."
+      }
+     ]
+    }
+   ],
+   "mended": {"mended": 1}
+  }
+ ]
+}

@@ -1,0 +1,475 @@
+{
+ "batch": "N",
+ "theme": {
+  "theme": "Walk and the compiled checker both infer a generic call's type arguments using coercion",
+  "aim": "A generic call was refused, or given a union type, where an argument only needed converting, as when `3` is passed for an `RR64` or a `ZZ32` stands beside a `ZZ64`. Both paths were to infer with coercion first, so that a numeral could then safely get a type of its own that converts into each number type.",
+  "came": "Both paths now convert arguments when they infer, so a `ZZ32` beside a `ZZ64` gives `ZZ64`; the specification's type-inference chapter is written, and in the one library `ZZ32`, `ZZ64`, `NN32`, `NN64` and `ZZ` each have their own `MIN`, `MAX` and `MINMAX`. The numeral's own type did not come: that second run was not made, and its library half came in batch 8. The checker and walk still depart from the new chapter in places, for instance where the compiled path lets the expected type change which declaration runs.",
+  "left": "The numeral's own type was still to be done, and the chapter still had to list where the checker departs from it.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {
+  "plan": "explorations/coordinator/CLIMB-BATCH-N.md",
+  "record": "explorations/compile-ladder/climb-batch-N/RECORD.md",
+  "review": "explorations/reviews/batch-N-review.md"
+ },
+ "units": [
+  {
+   "unit": "N/I",
+   "title": "The checker infers type arguments with coercion",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-09-29",
+   "commits": ["8dc1a74d97"],
+   "subject": "The compiled checker infers a generic's static arguments with coercion and answer 8's promotion, keeps the expected type at f(x), and refuses a tie among declarations reached only by coercion unless it is a numeral's",
+   "slug": "rung-inference-checker",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-N.md:97",
+    "report": "explorations/compile-ladder/rung-inference-checker/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-N/RECORD.md:24"]
+   },
+   "rows": [76, 388, 390, 391, 401, 425, 447, 455, 484, 485, 488],
+   "decisions": [],
+   "over": {"d65892d34f": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala": [
+     311,
+     16,
+     {
+      "checkApplication": 55,
+      "checkApplicableWithCoercion": 50,
+      "Functionals": 37,
+      "numeralTie": 20,
+      "attempt": 17,
+      "signalAmbiguity": 17,
+      "applicable": 13,
+      "targets": 12,
+      "walk": 11,
+      "numeralReading": 10,
+      "checkApplicable": 9,
+      "sameTypes": 9,
+      "named": 8,
+      "noWider": 6,
+      "own": 5,
+      "isNumeral": 5,
+      "generic": 5,
+      "checkExprFunctionals": 4,
+      "mentioned": 4,
+      "bare": 4,
+      "isUnion": 4,
+      "constraint": 3,
+      "counted": 3,
+      "valueOf": 2,
+      "candidatesOf": 2,
+      "holds": 2,
+      "kept": 2,
+      "fitsBy": 2,
+      "notApplicable": 1,
+      "finder": 1,
+      "narrowest": 1,
+      "moreSpecific": 1,
+      "paramTypes": 1,
+      "subst": 1
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala": [21, 4, {"moreSpecificCandidate": 18, "STypesUtil": 7}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala": [24, 0, {"CoercionOracle": 10, "getCoercionTargetsFrom": 8, "moreSpecificDeclared": 5}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Operators.scala": [4, 4, {"checkExprOperators": 8}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TraitTable.scala": [5, 0, {"TraitTable": 4}]
+   },
+   "tests": [
+    "CoercionGenericFnCompiledRungC",
+    "InferBetweenTie",
+    "InferCoercionShapes",
+    "InferContextKeepsFitLink",
+    "InferNumeralTie",
+    "InferO2Meet",
+    "InferO2Num",
+    "InferO2Pos",
+    "InferO2Z64",
+    "InferOpAnyZW",
+    "InferPromoteNN32Link",
+    "InferSigmaWhole",
+    "NatLitArgChecker",
+    "XXXCoercionGenericFnCompiledRungC",
+    "XXXInferAmbiguousCoercion",
+    "XXXInferComboCap",
+    "XXXInferContextDrops",
+    "XXXInferContextKeepsFit",
+    "XXXInferFallbackMessage",
+    "XXXInferLambdaArg",
+    "XXXInferNarrowing",
+    "XXXInferPromoteNN32",
+    "XXXInferSigmaTie",
+    "XXXNatLitArgChecker"
+   ],
+   "mended": {"mended": 5},
+   "changes": [
+    {
+     "short": "Compiled checker converts arguments by coercion when calling a generic declaration",
+     "since": "With `scale[\\nat k\\](b: Box[\\k\\], m: ZZ32)`, the call `scale(Box[\\3\\](2), 3)` now checks on the compiled path with the compiler's own library, where a numeral is not a `ZZ32` but converts to one. Before, a generic was refused as soon as an argument needed a conversion to a declared parameter type such as `ZZ32`; plain declarations already converted. Such a call is still refused if another argument is a function expression without parameter types, or if more than 64 combinations of types would have to be tried for the type parameters.",
+     "effect": "runs",
+     "seen": "compiled",
+     "where": [{"file": "Functionals.scala", "in": ["checkApplicableWithCoercion", "checkApplicable", "checkApplication"]}],
+     "topics": ["inference", "coercion", "static parameters"],
+     "rows": [401, 388],
+     "earlier": []
+    },
+    {
+     "short": "Compiled checker infers one named type, not a union, for mixed number arguments",
+     "since": "For `pick[\\T\\](a: T, b: T)`, a call `pick(l, 3)` with `l: ZZ64` now takes `T` as `ZZ64`, the narrowest type both arguments convert into; before, the checker inferred the union of `ZZ64` and `IntLiteral`. This holds only where `T` by itself is the type of its parameters, as here, and not where it also stands inside another parameter's type, as in `Box[\\T\\]`. If no single narrowest type is found, the union stays.",
+     "effect": "answer",
+     "seen": "compiled",
+     "where": [
+      {"file": "Functionals.scala", "in": ["checkApplicableWithCoercion", "checkApplication"]},
+      {"file": "CoercionOracle.scala", "in": ["getCoercionTargetsFrom"]},
+      {"file": "TraitTable.scala", "in": []}
+     ],
+     "topics": ["inference", "number types", "coercion"],
+     "rows": [],
+     "earlier": []
+    },
+    {
+     "short": "Compiled call with mixed integer widths no longer dies between generic and plain declarations",
+     "since": "With a plain `op(a: ZZ64, b: ZZ64)` beside a generic `op[\\T\\](a: T, b: T)`, a compiled call with two integers of different widths could die at run time with \"Overloading instanceof match failure\", because `T` was inferred as a union. Now `T` is inferred as `ZZ64` and both arguments are converted, so the call runs, and at run time it reaches the plain declaration. The conversions that this choice of `T` brings in do not count against the generic when the checker ranks the declarations.",
+     "effect": "runs",
+     "seen": "compiled",
+     "where": [
+      {"file": "Functionals.scala", "in": ["checkApplication", "checkApplicableWithCoercion"]},
+      {"file": "STypesUtil.scala", "in": ["moreSpecificCandidate"]},
+      {"file": "CoercionOracle.scala", "in": ["moreSpecificDeclared"]}
+     ],
+     "topics": ["overloading and dispatch", "inference", "coercion"],
+     "rows": [],
+     "earlier": []
+    },
+    {
+     "short": "Compiled checker uses the expected type to infer calls written f(x)",
+     "since": "In `x: T = f(a)` the declared type `T` now takes part in inferring `f`'s static arguments, as it already did for method calls and operators; before, it was dropped at `f(x)`. If no result fits, the call is tried again without it, so converting the result still works; the loose form `f x` still drops it.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["inference", "functions and closures", "static parameters"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "Operators.scala", "in": ["checkExprOperators"]}, {"file": "Functionals.scala", "in": ["checkApplication"]}]
+    },
+    {
+     "short": "Compiled checker refuses calls where no declaration reached by coercion is most specific",
+     "since": "If `f(x: A)` and `f(x: B)` are declared, and `A` and `B` are unrelated types that each declare a coercion from `C`, a call of `f` with a `C` is now refused with \"Ambiguous coercion in call to function f\". Before, the checker took one of the plain declarations without a check, and did not consider generic ones that needed a coercion; now both kinds are ranked together. A tie among declarations that fit without coercion is still not refused, and a tie that differs only at a numeral is first tried with the numeral read as `ZZ32`, or as `ZZ64` or `ZZ` if it is too large.",
+     "effect": "refused",
+     "seen": "compiled",
+     "where": [{"file": "Functionals.scala", "in": ["checkApplication", "signalAmbiguity"]}, {"file": "STypesUtil.scala", "in": ["moreSpecificCandidate"]}],
+     "topics": ["overloading and dispatch", "coercion", "error messages"],
+     "rows": [],
+     "earlier": []
+    },
+    {
+     "short": "Compiled checker reads a numeral as ZZ32 when declarations tie on it",
+     "since": "A call such as `widen(0)`, where the compiler's library has declarations for both `ZZ32` and `NN32`, could pick either, varying between compiles. It now reads the numeral as `ZZ32`, or `ZZ64` or `ZZ` if the value is too large, and chooses among all candidates with that type.",
+     "effect": "answer",
+     "seen": "compiled",
+     "topics": ["numerals", "overloading and dispatch", "coercion"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "Functionals.scala", "in": ["numeralTie", "numeralReading", "checkApplication", "isNumeral"]}]
+    },
+    {
+     "short": "Compiled f(x) can run a declaration needing conversion although a generic fits unconverted",
+     "since": "Take `k[\\T extends N\\](x: T): T` beside `k(x: V): V`, where `V` declares a coercion from `N`, and an object `NOf` that extends `N`. On the compiled path `a: V = k(NOf(1))` now runs `k(V)`, because the generic's result does not fit the expected type `V`; before, it ran the generic and converted the result, and walk still runs the generic. Method calls already behaved this way; the fault is known and left open as R-508.",
+     "effect": "answer",
+     "seen": "compiled",
+     "where": [{"file": "Functionals.scala", "in": ["checkApplication"]}, {"file": "Operators.scala", "in": ["checkExprOperators"]}],
+     "topics": ["overloading and dispatch", "inference", "coercion"],
+     "rows": [],
+     "earlier": []
+    }
+   ]
+  },
+  {
+   "unit": "N/K",
+   "title": "Walk infers type arguments with coercion",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-09-29",
+   "commits": ["0416821881"],
+   "subject": "Walk infers a generic's static arguments with coercion at dispatch, re-instantiates the generic an overloaded call chooses, and applies a generic trait's coercion",
+   "slug": "rung-inference-walk",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-N.md:172",
+    "report": "explorations/compile-ladder/rung-inference-walk/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-N/RECORD.md:78"]
+   },
+   "rows": [21, 364, 387, 388, 389, 390, 430, 432, 486],
+   "decisions": [],
+   "over": {"b628871a26": 4},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/EvaluatorBase.java": [
+     263,
+     1,
+     {
+      "inferWithCoercionOrFail": 131,
+      "narrowest": 52,
+      "EvaluatorBase": 31,
+      "inferWithCoercion": 14,
+      "mentions": 9,
+      "forVarTypeOnly": 5,
+      "forIntRefOnly": 5,
+      "forBoolRefOnly": 5,
+      "inferAndInstantiateGenericFunction": 4,
+      "inferByUnification": 3
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Coercions.java": [150, 2, {"genericCoercionFor": 40, "Coercions": 28, "coercionTargets": 22, "coercionTypes": 20, "admits": 16, "convertsInto": 7, "coercionFor": 6, "reset": 4}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java": [42, 9, {"bestMatchWithCoercion": 20, "bestMatchInternal": 14, "OverloadedFunction": 13, "bestMatch": 2, "bestMatchWithoutCoercion": 2}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/Init.java": [2, 0, {"initializeEverything": 1}]
+   },
+   "tests": [
+    "CoercionGenericFnRungC",
+    "CoercionGenericTraitRungC",
+    "InferCoercionRungK",
+    "UnionOfThreeRungKLink",
+    "XXXCoercionGenericFnRungC",
+    "XXXCoercionGenericTraitRungC",
+    "XXXCoercionOwnStaticRungK",
+    "XXXInferExpectedTypeRungK",
+    "XXXInferVarargsRungK",
+    "XXXNatValueNN32RungK",
+    "XXXUnionOfThreeRungK"
+   ],
+   "mended": {"mended": 2},
+   "changes": [
+    {
+     "short": "walk runs a generic function's call whose argument must convert to the parameter's type",
+     "since": "With `gf[\\T\\](w: Wide, t: T)` and a coercion from `NarrowOf` to `Wide`, `gf(NarrowOf(2), \"two\")` now runs; so does `scale[\\T\\](b: Box[\\T\\], k: T)` with a `Box[\\RR64\\]` and a `ZZ32`, where `b` decides `T` and `k` is converted. Before, walk inferred `T` from all arguments before any conversion, and both calls were refused. An argument inside a tuple or for a varargs parameter can still be refused.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["inference", "coercion", "static parameters"],
+     "rows": [388],
+     "earlier": [],
+     "where": [
+      {"file": "EvaluatorBase.java", "in": ["inferWithCoercionOrFail", "inferAndInstantiateGenericFunction", "inferWithCoercion", "mentions"]},
+      {"file": "Coercions.java", "in": ["admits"]},
+      {"file": "CoercionGenericFnRungC", "in": []},
+      {"file": "InferCoercionRungK", "in": []}
+     ]
+    },
+    {
+     "short": "walk converts arguments that share a type parameter to their narrowest common type",
+     "since": "For `same[\\T\\](a: T, b: T)`, a `ZZ32` and an `NN32` now give `T = ZZ64`, and both values are converted; before, `T` was a common supertype and nothing was converted. A coercion that a program declares counts too, but where no single type is the narrowest, the common supertype stays. An overloaded call first picks its declaration as before; generic methods called with a dot, and arguments in a tuple or for a varargs parameter, are not reached.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["inference", "coercion", "number types"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "EvaluatorBase.java", "in": ["narrowest", "inferWithCoercionOrFail"]},
+      {"file": "OverloadedFunction.java", "in": ["bestMatchInternal"]},
+      {"file": "Coercions.java", "in": ["coercionTargets", "coercionTypes", "convertsInto"]}
+     ]
+    },
+    {
+     "short": "walk's overloaded calls can choose a generic declaration through coercion",
+     "since": "When no declaration takes the arguments unconverted, walk now also considers generic declarations, converting arguments as needed. With an `RR64` matrix `m`, `RR64` array `a` and `ZZ32` `i`, calls such as `m i`, `a + i` and `a MIN i` now run; they found no matching overload before.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["overloading and dispatch", "coercion", "arrays"],
+     "rows": [],
+     "earlier": [{"unit": "4/C", "how": "finishes", "words": "Rung C's coercion pass for an overloaded call skips every generic declaration"}],
+     "where": [
+      {"file": "OverloadedFunction.java", "in": ["bestMatchWithCoercion"]},
+      {"file": "EvaluatorBase.java", "in": ["inferAndInstantiateGenericFunction"]},
+      {"file": "InferCoercionRungK", "in": []}
+     ]
+    },
+    {
+     "short": "walk applies a coercion declared by a generic trait",
+     "since": "A call that passes a value where an instance of a generic trait is expected, and the trait declares a coercion from that value, now runs under walk; before it was refused. A coercion that has static parameters of its own, besides the trait's, is still refused.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["coercion", "static parameters", "traits and objects"],
+     "rows": [389],
+     "earlier": [],
+     "where": [{"file": "Coercions.java", "in": ["genericCoercionFor", "coercionFor"]}, {"file": "CoercionGenericTraitRungC", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "N/T",
+   "title": "The specification's chapter on type inference",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-09-29",
+   "commits": ["f54ffac909"],
+   "subject": "The specification's type-inference chapter states the rule the compiled checker builds, and a size used as a range's component converts as a numeral does",
+   "slug": "rung-spec-inference",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-N.md:227",
+    "report": "explorations/compile-ladder/rung-spec-inference/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-N/RECORD.md:130"]
+   },
+   "rows": [388, 401, 424, 425, 447, 455, 485, 486],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "Specification/basic/inference.tex": [210, 1, {"The Static Arguments of a Call": 109, "A Numeral Whose Conversions Tie": 63, "Type Inference": 39}],
+    "Specification/appendices/changes.tex": [177, 6, {"The inference of a call's static arguments": 155, "Passages not yet revised": 24, "The integer type of a range": 4}],
+    "Specification/basic/expressions/ranges.tex": [13, 3, {"Ranges": 16}],
+    "Specification/basic-lib/basic-integers.tex": [5, 5, {"Integers": 10}]
+   },
+   "tests": [
+    "ExpectedTypeChoiceRungTLink",
+    "ExpectedTypeChoiceWrittenRungT",
+    "ExpectedTypeFnChoiceRungTLink",
+    "RangeSizeRungO",
+    "RangeZZ32RungJ",
+    "XXXExpectedTypeChoiceRungT",
+    "XXXExpectedTypeFixRungT",
+    "XXXExpectedTypeFnChoiceRungT",
+    "XXXInferUnionCoercedArg",
+    "XXXInferredIntBindingRungT",
+    "XXXMethodStaticArgRungT",
+    "XXXRangeBoundsRungO",
+    "XXXRangeEmptyHashRungO",
+    "XXXRangeEqRungJ",
+    "XXXRangeInRungJ",
+    "XXXSeqHashBoundsRungO",
+    "XXXSeqMidpointRungO",
+    "XXXSeqRangeTopRungO",
+    "XXXStridedRangeRungT"
+   ],
+   "mended": {"mended": 2},
+   "changes": [
+    {
+     "short": "The specification's type-inference chapter now states how a call's static arguments are inferred",
+     "since": "The chapter, formerly a heading and draft notes, says that a declaration is chosen on its declared parameter types and only then instantiated, using coercion and in some contexts the expected type: with `f[\\T\\](x: T, y: T)`, a call `f(a, b)` on a `ZZ32` and a `ZZ64` infers `ZZ64`. It covers only type, `nat` and `int` parameters. Walk does not yet follow all of it, and the compiled checker also departs in places, for instance where an expected type changes which declaration runs.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["inference", "coercion", "overloading and dispatch"],
+     "rows": [],
+     "earlier": [{"unit": "7R/U", "how": "finishes", "words": "as batch 7R's rung U left it"}],
+     "where": [{"file": "inference.tex", "in": []}, {"file": "changes.tex", "in": []}, {"file": "basic-integers.tex", "in": []}]
+    },
+    {
+     "short": "The specification reads a numeral as `ZZ32` where several number types fit equally well",
+     "since": "With `g(x: NN32)` and `g(x: ZZ32)`, the text now says that `g(0)` calls the `ZZ32` one, and that a value too large for `ZZ32` is read as `ZZ64` or `ZZ`; before, the specification had no such rule. The same holds for a type parameter that only numerals determine, but only if its bounds do not admit the numeral's own type. If an argument that is not a numeral leaves several declarations equally good, all applicable only by coercion, the call is a static error.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["numerals", "overloading and dispatch", "inference"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "inference.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    },
+    {
+     "short": "The specification allows a `nat` or `int` parameter as a range component, converted to `ZZ32`",
+     "since": "In a declaration with `nat n`, a range such as `0#n` is now valid by the text, `n` converting to `ZZ32` as a numeral does; other components of another integer type remain a static error. Whether a `nat` parameter was allowed there had been left open, although both paths already ran it.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["ranges", "static parameters", "number types"],
+     "rows": [],
+     "earlier": [{"unit": "", "how": "finishes", "words": "be a component of a range, which this change left open, is settled by"}],
+     "where": [{"file": "ranges.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "N/M",
+   "title": "MIN, MAX and MINMAX of each integer type",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-09-29",
+   "commits": ["2770550c3d"],
+   "subject": "Each integer type declares its own MIN, MAX and MINMAX, so walk answers the family at answer 8's type",
+   "slug": "rung-integer-minmax",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-N.md:269",
+    "report": "explorations/compile-ladder/rung-integer-minmax/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-N/RECORD.md:193"]
+   },
+   "rows": [391, 421, 430, 484],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "Library/FortressLibrary.fss": [16, 0, {"opr MINMAX(self, other": 8, "opr MIN(self, other": 4, "opr MAX(self, other": 4}],
+    "Library/FortressLibrary.fsi": [12, 0, {"opr MIN(self, other": 4, "opr MAX(self, other": 4, "opr MINMAX(self, other": 4}],
+    "ProjectFortress/LibraryBuiltin/FortressBuiltin.fss": [4, 0, {"opr MINMAX(self, other": 2, "opr MIN(self, other": 1, "opr MAX(self, other": 1}],
+    "ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi": [3, 0, {"opr MIN(self, other": 1, "opr MAX(self, other": 1, "opr MINMAX(self, other": 1}]
+   },
+   "tests": ["IntegerMinMaxRungM", "MaxNN32IntoZZ64RungMLink", "XXXIntegerMaxNumRungM", "XXXMaxNN32IntoZZ64RungM"],
+   "mended": {"mended": 2},
+   "changes": [
+    {
+     "short": "walk runs integer MAX, MIN and MINMAX calls it stopped as ambiguous",
+     "since": "With `b: ZZ64 = 3`, walk now answers `b MAX 1`, `b MIN 1` and `b MINMAX 1`, which stopped with \"Ambiguous coercion\"; so did such calls on a ZZ with a numeral, and `w MAX z` for a ZZ64 `w` and a ZZ32 `z`. In the one library ZZ32, ZZ64, NN32, NN64 and ZZ now each declare the three operators at their own type, where they only inherited them from the generic order traits. Only calls that convert an operand were stopped, and `MAXNUM` and `MINNUM` still stop in such calls, as in `b MAXNUM 1`.",
+     "effect": "runs",
+     "seen": "walk",
+     "where": [
+      {"file": "FortressLibrary.fss", "in": []},
+      {"file": "FortressBuiltin.fss", "in": []},
+      {"file": "FortressLibrary.fsi", "in": []},
+      {"file": "FortressBuiltin.fsi", "in": []}
+     ],
+     "topics": ["number types", "coercion", "overloading and dispatch"],
+     "rows": [484],
+     "earlier": []
+    },
+    {
+     "short": "walk answers MAX, MIN, MINMAX of mixed integer types in integers, not QQ",
+     "since": "Calls such as `z MAX w` (ZZ32 `z`, ZZ64 `w`), `1 MAX b` (ZZ64 `b`), or an NN32 or NN64 value with the numeral `1` gave a QQ; now they give an integer type. That is the narrowest type both operands convert into, with a small numeral such as `1` counting as ZZ32: ZZ64 for `z MAX w` and for NN32 with `1`, ZZ for NN64 with `1`. `MAXNUM` and `MINNUM` are not changed.",
+     "effect": "answer",
+     "seen": "walk",
+     "where": [
+      {"file": "FortressLibrary.fss", "in": []},
+      {"file": "FortressBuiltin.fss", "in": []},
+      {"file": "FortressLibrary.fsi", "in": []},
+      {"file": "FortressBuiltin.fsi", "in": []}
+     ],
+     "topics": ["number types", "coercion", "overloading and dispatch"],
+     "rows": [484],
+     "earlier": []
+    }
+   ]
+  },
+  {
+   "unit": "N/Q",
+   "title": "The numeral's own type",
+   "kind": "agreement",
+   "landed": "not run; its library half came in 8",
+   "date": null,
+   "commits": [],
+   "subject": null,
+   "slug": null,
+   "sources": {"plan": "explorations/coordinator/CLIMB-BATCH-N.md:318"},
+   "rows": [79, 318, 325, 387, 401, 426, 432, 437, 442, 443, 454, 484, 485, 486],
+   "decisions": [],
+   "over": {},
+   "files": {},
+   "tests": [],
+   "changes": null
+  },
+  {
+   "unit": "+47320a712e",
+   "title": "Climb batch N: the judge's repair, rows 516 and 325 gated",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-09-29",
+   "commits": ["47320a712e"],
+   "subject": "Climb batch N: the judge's repair, rows 516 and 325 gated",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {},
+   "tests": [
+    "NumeralBeyondWidthMaxLink",
+    "NumeralBeyondZZ32RangeLink",
+    "XXXInferLoneBoundUnion",
+    "XXXInferLoneUnionWalk",
+    "XXXInferUnionInstanceArg",
+    "XXXNumeralBeyondWidthMax",
+    "XXXNumeralBeyondZZ32Range"
+   ],
+   "changes": null
+  }
+ ]
+}

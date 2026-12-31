@@ -1,0 +1,305 @@
+{
+ "batch": "26",
+ "theme": {
+  "theme": "The library's string functions move onto shared Java helpers; the compiled path gains local functions",
+  "aim": "The string functions were the only family of the library's Java-backed functions that could still move to helpers both paths can call without waiting on an open decision or later work. Beside them went three separate steps: walk accepting a program's own operators between an array and a number, the specification's text on comparing with NaN, and functions declared inside a block on the compiled path.",
+  "came": "All four rungs landed: 306 of the library's 449 Java-backed functions now name shared helpers, up from 288, and the checker's count stayed at 0. The compiled path now compiles functions declared inside a block, which nine library declarations needed, the sum operator among them; walk loads the array-and-number operators it used to refuse; and the specification now says that ordering comparisons with NaN or 0/0 answer false. Two of the string family's twenty functions stayed on the interpreter's own classes, as planned.",
+  "left": "The library's `Number` type still had to be opened to new subtypes, the step that walk's change prepared, and the other 143 Java-backed functions still ran only under walk, most of them waiting on open decisions or on the renaming work for the compiled path's move to the one library.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {
+  "plan": "explorations/coordinator/CLIMB-BATCH-26.md",
+  "record": "explorations/compile-ladder/climb-batch-26/RECORD.md",
+  "review": "explorations/reviews/batch-26-review.md"
+ },
+ "units": [
+  {
+   "unit": "26/W",
+   "title": "A program's operators between an array and a number",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-11-05",
+   "commits": ["c41c3d2b06"],
+   "subject": "Walk's load check reads a program's generic operators between an array and a number beside a self-typed group's own on their declared domains (row 804)",
+   "slug": "rung-walk-vector-scalar",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-26.md:125",
+    "report": "explorations/compile-ladder/rung-walk-vector-scalar/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-26/RECORD.md:121"]
+   },
+   "rows": [342, 713, 779, 780, 786, 787, 788, 804],
+   "decisions": [146, 152, 157, 160],
+   "over": {"9879d43860": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java": [
+     86,
+     5,
+     {"OverloadedFunction": 37, "selfTypeParameter": 23, "domainsExcludeTogether": 10, "traitMethodPairValid": 9, "traitMethod": 5, "of": 3, "validOnDeclaredDomains": 2}
+    ],
+    "Specification/appendices/changes.tex": [12, 6, {"Overloading with static parameters": 16, "The type of \\KWD{self": 2}]
+   },
+   "tests": [
+    "ExclusionArrayScalarLibraryShapeWalk",
+    "ExclusionVectorScalarOverlapWalk",
+    "ExclusionVectorScalarWalk",
+    "GenericBesideTraitMethodInsideWalk",
+    "GenericInsideTraitMethodReturnRuleWalk",
+    "GenericInsideTraitMethodWalk",
+    "XXXExclusionVectorScalarWalk",
+    "XXXSelfTypeExtenderOtherTypeWalk"
+   ],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "walk loads a program's generic array–number operators beside those of an AdditiveGroup-like trait",
+     "since": "A program may declare `opr PLUS[\\T extends { Numb, AddG[\\T\\] }\\](x: Arry[\\T\\], y: T)`, or the same with the arguments swapped, beside the `opr PLUS(self, other: T)` of its own `trait AddG[\\T extends AddG[\\T\\]\\]`, where the array type `Arry` excludes the number trait `Numb`. Before, walk refused this pair at load where `Numb` had no `comprises` clause, while the compiled path ran it; the one library's own `+` and `-` between an array and a number loaded already, because its `Number` has such a clause. Walk still refuses the pair where the trait's operator has static parameters of its own, where one of the two declarations has a `where` clause, or where the parameter of `AddG` is bounded only by another such trait that `AddG` extends.",
+     "effect": "runs",
+     "seen": "walk",
+     "where": [
+      {"file": "OverloadedFunction.java", "in": ["validOnDeclaredDomains", "traitMethodPairValid", "domainsExcludeTogether", "selfTypeParameter", "of"]},
+      {"file": "ExclusionArrayScalarLibraryShapeWalk", "in": []},
+      {"file": "ExclusionVectorScalarWalk", "in": []},
+      {"file": "changes.tex", "in": []}
+     ],
+     "topics": ["overloading and dispatch", "static parameters", "arrays"],
+     "rows": [804],
+     "earlier": []
+    },
+    {
+     "short": "walk loads a generic function more specific than a generic trait's functional method",
+     "since": "A top-level generic function and a functional method of a generic trait, where one is more specific than the other, are now judged by the overloading rules; before, walk refused them at load unless some pair of parameter types excluded each other. This holds only for methods without static parameters of their own. The compiled checker still refuses a function that is more specific than the method, and whether it should is undecided.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["overloading and dispatch", "traits and objects", "static parameters"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "OverloadedFunction.java", "in": ["validOnDeclaredDomains", "traitMethodPairValid", "traitMethod", "of"]},
+      {"file": "GenericInsideTraitMethodWalk", "in": []},
+      {"file": "GenericBesideTraitMethodInsideWalk", "in": []}
+     ]
+    },
+    {
+     "short": "walk names the broken rule when refusing a generic function beside a trait's method",
+     "since": "For a generic function beside a functional method of a generic trait, walk's load error can now say that the pair fails the Meet Rule or the Return Type Rule. Before, it said only that 'at least one pair of parameters must have excluding types'. An example is an array type that does not exclude the number trait, so one value could match both declarations; methods with static parameters of their own are not read this way.",
+     "effect": "message",
+     "seen": "walk",
+     "topics": ["error messages", "overloading and dispatch"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "OverloadedFunction.java", "in": ["validOnDeclaredDomains", "traitMethodPairValid"]},
+      {"file": "ExclusionVectorScalarOverlapWalk", "in": []},
+      {"file": "GenericInsideTraitMethodReturnRuleWalk", "in": []}
+     ]
+    }
+   ]
+  },
+  {
+   "unit": "26/S",
+   "title": "The specification on comparing fractions and floats",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-11-05",
+   "commits": ["3eabf84352"],
+   "subject": "The operators overview says a comparison at a NaN or at 0/0 answers false and the rational infinities are ordered (P-159, row 672)",
+   "slug": "rung-spec-nan-comparison",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-26.md:157",
+    "report": "explorations/compile-ladder/rung-spec-nan-comparison/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-26/RECORD.md:127"]
+   },
+   "rows": [440, 672],
+   "decisions": [95, 96, 102, 159],
+   "over": {},
+   "files": {
+    "Specification/appendices/changes.tex": [74, 0, {"A comparison at a NaN or at the rational indefinite": 74}],
+    "Specification/basic/operators/opr-overview.tex": [17, 5, {"Comparisons Operators": 22}]
+   },
+   "tests": ["ComparisonAtNaNWalk", "NativeHelperFamilyFloatCompiled", "NativeHelperFamilyRR32Compiled", "TupleOrderBounds"],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "The specification says comparisons at NaN or 0/0 answer false, not throw",
+     "since": "The operators overview now says that `<`, `<=`, `>` and `>=` answer false if an argument is a floating-point NaN (where `CMP` gives `Unordered`) or the rational 0/0, and that -1/0 lies below and 1/0 above every finite rational. Before, it said that they throw `FloatingComparisonError` at a NaN and `RationalComparisonError` at 1/0 or 0/0, though the chapter on rational numbers already said otherwise and nothing ever threw either error. No program changes: walk already answered as the new text says, and so did the compiled path for floats (its prelude has no rational type); only walk's 0/0 compared with itself still departs, with true for `<=`, `>=` and `=`.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["number types", "operators", "exceptions and exits"],
+     "rows": [672],
+     "earlier": [],
+     "where": [{"file": "opr-overview.tex", "in": []}, {"file": "changes.tex", "in": []}, {"file": "ComparisonAtNaNWalk", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "26/L",
+   "title": "Local functions in the code generator",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-11-05",
+   "commits": ["d96242f0af"],
+   "subject": "The code generator compiles a local function as a closure, recursive and mutually recursive within its block (row 304)",
+   "slug": "rung-codegen-local-functions",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-26.md:195",
+    "report": "explorations/compile-ladder/rung-codegen-local-functions/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-26/RECORD.md:133"]
+   },
+   "rows": [81, 304, 497, 624, 733, 818, 865, 874],
+   "decisions": [33],
+   "over": {},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java": [
+     228,
+     0,
+     {
+      "localFunctionClosure": 65,
+      "forLetFn": 64,
+      "localFunctionArrowType": 12,
+      "LocalFunctionSiblingVar": 11,
+      "pushValue": 9,
+      "localFunctionOrNull": 9,
+      "assignValue": 8,
+      "outOfScope": 8,
+      "forFnRef": 6,
+      "LocalFunctionSelfVar": 5,
+      "CodeGen": 2,
+      "for_RewriteFnApp": 1
+     }
+    ]
+   },
+   "tests": [
+    "LocalFunctionCallCompiled",
+    "LocalFunctionCallWalk",
+    "LocalFunctionCaptureCompiled",
+    "LocalFunctionCaptureWalk",
+    "LocalFunctionGenericContextCompiled",
+    "LocalFunctionGenericContextWalk",
+    "LocalFunctionRecursiveCompiled",
+    "LocalFunctionRecursiveWalk",
+    "LocalFunctionValueCompiled",
+    "LocalFunctionValueWalk",
+    "XXXLocalFunctionAtomicCompiled",
+    "XXXLocalFunctionGenericCompiled",
+    "XXXLocalFunctionOverloadedCompiled"
+   ],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "The compiled path now runs local functions, including recursive and mutually recursive ones",
+     "since": "A function declared in a block, such as `do k: ZZ32 = 2; add(n: ZZ32): ZZ32 = n + k; add(3) end`, can be compiled, called and passed as a value; before, the code generator stopped with 'Can't compile LetFn', while walk ran it. Still refused when compiled: a local function with static parameters of its own, two of one name in a block, a modifier other than `io` (such as `atomic`), a contract, or varargs. A local function that calls itself still needs its return type written.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["functions and closures"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "CodeGen.java", "in": ["forLetFn", "localFunctionClosure", "forFnRef", "for_RewriteFnApp", "localFunctionOrNull"]}]
+    }
+   ]
+  },
+  {
+   "unit": "26/T",
+   "title": "Natives: the strings",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-11-05",
+   "commits": ["93884be8d3"],
+   "subject": "The string family's 18 bindings call nativeHelpers helpers; walk carries the library's FlatString as self by its declaring component (items 310 and 340, row 846)",
+   "slug": "rung-string-natives",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-26.md:240",
+    "report": "explorations/compile-ladder/rung-string-natives/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-26/RECORD.md:139"]
+   },
+   "rows": [846, 877, 878],
+   "decisions": [58],
+   "over": {"9f65d60e2a": 3, "640acb4a17": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/interpreter/glue/StaticNativeApp.java": [57, 6, {"StaticNativeApp": 30, "declaringComponent": 12, "javaForSelf": 7, "find": 6, "javaForParameter": 4}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/stringOps.java": [33, 0, {"stringOps": 5, "javaRegExpSplit": 5, "asExprString": 4, "compareToIgnoreCase": 4, "javaSubstr": 4, "javaRegExpMatches": 4, "match": 4, "lineSeparator": 3}],
+    "Specification/appendices/changes.tex": [17, 10, {"A native binding that names a static helper": 27}],
+    "Library/FlatString.fss": [12, 12, {"builtinPrimitive": 22, "natLineSeparator": 2}],
+    "Library/FortressLibrary.fss": [16, 4, {"printThreadInfo": 6, "printWithThread": 6, "printlnWithThread": 6, "match": 2}],
+    "Library/System.fss": [13, 2, {"getEnvironment": 7, "getProperty": 7}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/simplePrintln.java": [12, 0, {"printThreadInfo": 4, "printWithThread": 4, "printlnWithThread": 4}],
+    "ProjectFortress/src/com/sun/fortress/nativeHelpers/systemOps.java": [5, 0, {"getEnvironment": 4, "getProperty": 1}],
+    "Library/System.fsi": [4, 0, {"getEnvironment": 1, "getProperty": 1}],
+    "Library/FortressLibrary.fsi": [3, 0, {"printThreadInfo": 1, "printWithThread": 1, "printlnWithThread": 1}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/glue/NativeApp.java": [1, 1, {"checkAndLoadNative": 2}]
+   },
+   "tests": [
+    "NativeGlueNonFlatStringWalk",
+    "NativeHelperBindingWalk",
+    "NativeHelperCarriedSelfFlatStringWalk",
+    "NativeHelperFamilyStringCompiled",
+    "NativeHelperNonFlatStringWalk",
+    "NativeHelperStringRopeWalk",
+    "NativeHelperUncarriedSelfFlatStringWalk"
+   ],
+   "mended": {"mended": 3},
+   "changes": [
+    {
+     "short": "walk's thread prints and environment lookups read a concatenated string's characters",
+     "since": "`printThreadInfo`, `printWithThread`, `printlnWithThread`, `getEnvironment` and `getProperty` now use the text of a `String` made by concatenating two long strings; before, they printed or looked up the type name `CatString`. Each now has a `FlatString` overload beside the `String` one, which flattens its argument; `printThreadInfo(a:Number)` is unchanged.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["strings and characters", "natives", "files and system"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "FortressLibrary.fss", "in": ["printThreadInfo", "printWithThread", "printlnWithThread"]},
+      {"file": "System.fss", "in": ["getEnvironment", "getProperty"]},
+      {"file": "simplePrintln.java", "in": ["printThreadInfo", "printWithThread", "printlnWithThread"]},
+      {"file": "systemOps.java", "in": ["getEnvironment"]}
+     ]
+    },
+    {
+     "short": "walk refuses at load a Java helper binding with a `String` parameter",
+     "since": "A function whose body is `builtinPrimitive(\"...\")` naming a static Java method of `nativeHelpers` is now refused at load if it declares a parameter `String`, as in `cmp(a:String, b:String):ZZ32 = builtinPrimitive(\"com.sun.fortress.nativeHelpers.stringOps.compareTo\")`. Before, it loaded, and a string made by concatenating two long strings reached the Java method as the type name `CatString`. Parameters declared `FlatString` and results declared `String` still load; a binding over `String` that names one of the interpreter's own native classes (`interpreter/glue`) is not refused and still gets the type name.",
+     "effect": "refused",
+     "seen": "walk",
+     "topics": ["natives", "strings and characters"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "StaticNativeApp.java", "in": ["javaForParameter", "find"]}]
+    },
+    {
+     "short": "walk's `javaIndexOf` on strings searches for characters above U+FFFF by their full code",
+     "since": "`FlatString`'s `javaIndexOf(c)`, which its `indexOf(c)` calls, now searches for the whole code point of `c`; before, it searched for only the low 16 bits. So a search for the character U+10061 in \"ba\" took the `a` (U+0061) for it and gave 1, and now gives -1. Characters up to U+FFFF are found as before.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["strings and characters", "natives"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FlatString.fss", "in": []}]
+    },
+    {
+     "short": "18 string natives of the one library call static Java helpers, not interpreter-only classes",
+     "since": "Eleven of the 13 native methods of `FlatString`, its line separator, `match`, `printThreadInfo`, `printWithThread`, `printlnWithThread`, `getEnvironment` and `getProperty` now name static Java methods in `nativeHelpers`. Before, they named classes under `interpreter/glue`, which only walk can run. This prepares the compiled path's move onto the one library; no compiled program runs these bindings yet. `FlatString`'s `=` and `flatConcat(self, b:Char)`, and `printThreadInfo(a:Number)`, still name the interpreter's classes, as do 143 of the library's 449 native bindings in all.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["natives", "strings and characters"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "FlatString.fss", "in": ["builtinPrimitive", "natLineSeparator"]},
+      {"file": "stringOps.java", "in": ["asExprString", "compareToIgnoreCase", "javaSubstr", "javaRegExpSplit", "lineSeparator"]},
+      {"file": "FortressLibrary.fss", "in": ["match", "printThreadInfo", "printWithThread", "printlnWithThread"]},
+      {"file": "System.fss", "in": ["getEnvironment", "getProperty"]}
+     ]
+    },
+    {
+     "short": "walk's loader passes `self` to Java helpers from the library's `FlatString` methods",
+     "since": "A method of the library's `FlatString` can now name a Java helper, which receives `self` as a Java `String`; before, walk refused it at load. The loader recognises that type by the component that declares it, so a program's own type named `FlatString`, or `JavaString`, still cannot.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["natives", "strings and characters"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "StaticNativeApp.java", "in": ["javaForSelf", "declaringComponent", "find"]}, {"file": "NativeApp.java", "in": ["checkAndLoadNative"]}]
+    }
+   ]
+  }
+ ]
+}

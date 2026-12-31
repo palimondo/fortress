@@ -1,0 +1,346 @@
+{
+ "batch": "21b",
+ "theme": {
+  "theme": "The checker's overloading check reads symbolic operators; the library's api matches its component; team demos run",
+  "aim": "The checker applied its overloading rules only to operators named by capital words, such as `MAX`; this batch was to make it read `+`, `=`, `||`, subscripts and the rest without adding errors in the one library. It came as a second run because batch 21 first had to repair the library for that check, and the api's alignment and the team's demos had to build on the same repaired library.",
+  "came": "The compiled path's checker now checks every operator, and the errors it finds stay at 5 across the one library, 3 of them in its main component. The comparison of the library's api with its component now goes by member names, and the traits and objects that differ fell from 43 to 15, so that one error remains. All 52 team demos run to their end under walk, where 22 stopped before, mostly by respelling the demos; all three rungs landed.",
+  "left": "The 5 errors remain, 15 traits and objects still differ between api and component, and a member marked `abstract` in an api may now be missing from the component, so a call to it dies at run time.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {
+  "plan": "explorations/coordinator/CLIMB-BATCH-21.md",
+  "record": "explorations/compile-ladder/climb-batch-21b/RECORD.md",
+  "review": "explorations/reviews/batch-21b-review.md"
+ },
+ "units": [
+  {
+   "unit": "21b/C",
+   "title": "The check of all symbolic operators",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-10-23",
+   "commits": ["108ab82d63"],
+   "subject": "The compiled checker checks the overloading of every symbolic operator, with the AnyList crash, an api's operator set read once and the import's except clause repaired",
+   "slug": "rung-symbolic-check",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-21.md:356",
+    "report": "explorations/compile-ladder/rung-symbolic-check/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-21b/RECORD.md:80", "explorations/compile-ladder/climb-batch-21b/RECORD.md:225"]
+   },
+   "rows": [481, 584, 611, 726, 775, 782, 789],
+   "decisions": [60, 148, 151, 155],
+   "over": {"64fa505c4e": 2, "2d22d3a35d": 1, "70d5486f99": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala": [30, 32, {"checkOverloading": 39, "validOverloadingInner": 5, "importsOnDemand": 5, "isCheckedName": 5, "OverloadingChecker": 4, "isDeclaredName": 4}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/types/TypeAnalyzer.scala": [19, 1, {"selfComprised": 12, "TypeAnalyzer": 5, "walk": 2, "removeSelfAsSubtype": 1}],
+    "Specification/appendices/changes.tex": [6, 4, {"Overloading with static parameters": 10}],
+    "Library/CompilerLibrary.fsi": [1, 3, {"GeneratorZZ32": 2}],
+    "Library/CompilerLibrary.fss": [1, 3, {"GeneratorZZ32": 2}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/types/TypeSchemaAnalyzer.scala": [2, 2, {"top": 4}]
+   },
+   "tests": [
+    "ComprisesWhereFunctionalMethodChecker",
+    "ComprisesWhereOverrideChecker",
+    "ImportExceptByName",
+    "ImportExceptByNameApi",
+    "ImportExceptOperatorApi",
+    "ImportExceptOverload",
+    "ImportExceptOverloadApi",
+    "OperatorPrefixInfixApi",
+    "OperatorPrefixInfixImport",
+    "XXXComprisesWhereFunctionalMethodBounds",
+    "XXXFunctionalMethodMeetOperatorChecker",
+    "XXXImportExceptOperator",
+    "XXXImportExplicitHidesOnDemand",
+    "XXXNoDuplicatesRuleSelfPositionsOperator",
+    "XXXSymbolicOperatorOverloadUnrelated"
+   ],
+   "mended": {"mended": 3},
+   "changes": [
+    {
+     "short": "The compiled checker checks overloading of symbolic operators such as + and ||",
+     "since": "The checker applies the overloading rules to symbolic operators too, subscripts included: `opr +(x:A, y:A)` beside `opr +(x:B, y:B)`, with A and B unrelated traits, is refused and compiled before, and two `||` declarations with the same parameter types were stopped only by the code generator. It also checks the return type of a symbolic operator that overrides an inherited one. walk's check at load that two overlapping declarations have a third one for their overlap, and the check of a component against its api, still skip symbolic operators.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "operators"],
+     "rows": [584, 726, 810],
+     "earlier": [],
+     "where": [{"file": "OverloadingChecker.scala", "in": ["isCheckedName", "checkOverloading", "importsOnDemand"]}, {"file": "changes.tex", "in": []}]
+    },
+    {
+     "short": "The compiled overload check skips a function that an import's except clause names",
+     "since": "A component that imports an api on demand except `pick`, and declares its own `pick` with the same parameter type as the api's, was refused for multiple declarations of `pick`; now it compiles and runs. Two cases remain: an infix operator in an except clause is still imported, and a name imported by name from one api is still also read on demand from another.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["apis and linking", "overloading and dispatch", "names"],
+     "rows": [811],
+     "earlier": [],
+     "where": [{"file": "OverloadingChecker.scala", "in": ["importsOnDemand", "checkOverloading"]}]
+    },
+    {
+     "short": "The checker no longer crashes on self where comprises lists a where-clause variable",
+     "since": "With `trait AnyC comprises { C[\\E\\] } where [\\E extends Object\\]`, a functional method taking `self` in AnyC, overridden in C, crashed the checker with 'E is not in the kind env'. The one library's `||` on AnyList met the same crash as soon as the checker read symbolic operators. Such a program now gets through the checker, but the code generator can still stop on it with the same message.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["exclusion and comprises", "where clauses", "traits and objects"],
+     "rows": [809, 775],
+     "earlier": [],
+     "where": [{"file": "TypeAnalyzer.scala", "in": ["selfComprised", "walk"]}, {"file": "TypeSchemaAnalyzer.scala", "in": ["top"]}]
+    },
+    {
+     "short": "In compiled programs, = on two ZZ32 ranges is identity, not always false",
+     "since": "The prelude's `opr =` on two GeneratorZZ32, whose body answered false, is gone. GeneratorZZ32 now extends Equality, so `=` on ranges compares identity, and it also excludes Number, Character and String. This is the compiler's prelude only.",
+     "effect": "answer",
+     "seen": "compiled",
+     "topics": ["ranges", "exclusion and comprises", "operators"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "CompilerLibrary.fss", "in": []}, {"file": "CompilerLibrary.fsi", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "21b/E",
+   "title": "The api aligned with its component",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-10-23",
+   "commits": ["031c38bbcf"],
+   "subject": "The export check matches an api's members by name and header and reads abstract, and FortressLibrary's api states its component's members",
+   "slug": "rung-export-align",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-21.md:394",
+    "report": "explorations/compile-ladder/rung-export-align/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-21b/RECORD.md:100", "explorations/compile-ladder/climb-batch-21b/RECORD.md:250"]
+   },
+   "rows": [768, 769, 782, 800, 801, 802],
+   "decisions": [27, 90, 124, 148, 155],
+   "over": {"d6faad28ff": 2, "1538873603": 1},
+   "files": {
+    "Library/FortressLibrary.fsi": [
+     87,
+     64,
+     {
+      "opr ^(self, b": 5,
+      "numerator": 4,
+      "extent": 4,
+      "zero": 3,
+      "one": 3,
+      "opr BITNOT(self)": 3,
+      "shiftLeft": 3,
+      "shiftRight": 3,
+      "opr <(self, other": 2,
+      "opr MIN(self, other": 2,
+      "opr MAX(self, other": 2,
+      "asFloat": 2,
+      "isNaN": 2,
+      "isInfinite": 2,
+      "denominator": 2,
+      "opr -(self)": 2,
+      "opr DOTMINUS(self)": 2,
+      "Integral": 2,
+      "opr +(self,b": 2,
+      "opr DOTPLUS(self,b": 2,
+      "opr -(self,b": 2,
+      "opr DOTMINUS(self,b": 2,
+      "opr DOT(self,b": 2,
+      "opr TIMES(self,b": 2,
+      "opr juxtaposition(self,b": 2,
+      "opr DOTTIMES(self,b": 2,
+      "opr DIV(self,b": 2,
+      "opr REM(self,b": 2,
+      "opr MOD(self,b": 2,
+      "opr GCD(self,b": 2,
+      "opr LCM(self,b": 2,
+      "opr CHOOSE(self,b": 2,
+      "opr BITAND(self,b": 2,
+      "opr BITOR(self,b": 2,
+      "opr BITXOR(self,b": 2,
+      "opr LSHIFT(self,b": 2,
+      "opr RSHIFT(self,b": 2,
+      "opr /(self, other": 2,
+      "holds": 2,
+      "Indexed1": 2
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala": [
+     42,
+     12,
+     {
+      "ExportChecker": 9,
+      "handleOne": 8,
+      "equalFnHeaders": 7,
+      "equalLValue": 7,
+      "equalNames": 7,
+      "isAbstractMember": 6,
+      "allAbstractsMadePublic": 2,
+      "equalListMembers": 2
+     }
+    ],
+    "ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss": [1, 1, {"consume": 2}]
+   },
+   "tests": [
+    "ExportAbstractMemberAbsent",
+    "ExportAbstractMemberDefined",
+    "ExportComprisesEllipsisAbstract",
+    "ExportVarFieldMatchesField",
+    "FunctionalMethodComprisedObjectLink",
+    "XXXExportFieldName",
+    "XXXExportMemberName",
+    "XXXFunctionalMethodComprisedObject"
+   ],
+   "mended": {"mended": 2},
+   "changes": [
+    {
+     "short": "The export check refuses a trait or object member defined only under another name",
+     "since": "In the compiled path, an api's `trait T f(): ZZ32 end` is no longer satisfied by a component's `trait T g(): ZZ32 = 1 end`; the error names `different method f`. Before, any member with the same header counted, whatever its name.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["apis and linking", "traits and objects", "names"],
+     "rows": [800],
+     "earlier": [],
+     "where": [{"file": "ExportChecker.scala", "in": ["equalFnHeaders", "equalNames"]}]
+    },
+    {
+     "short": "An api member written abstract no longer needs a matching member in the component",
+     "since": "In the compiled path, an api trait may declare `abstract f(): ZZ32` while its component trait defines `f` with a body or leaves it out. Before, the export check refused both. This applies to methods and fields of traits and objects, a field only when all the names it declares are abstract.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["apis and linking", "traits and objects"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "ExportChecker.scala", "in": ["isAbstractMember", "equalListMembers"]}]
+    },
+    {
+     "short": "The export check compares a field's name and modifiers, not only its type",
+     "since": "In the compiled path, an api's `object O x: ZZ32 end` is now refused against a component's `object O var y: ZZ32 := 1 end`, which was accepted. Differing modifiers are refused too, except `var`: `var x: ZZ32 := 1` still satisfies `x: ZZ32`. The error now names the field.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["apis and linking", "getters and fields"],
+     "rows": [801],
+     "earlier": [],
+     "where": [{"file": "ExportChecker.scala", "in": ["equalLValue", "equalListMembers"]}]
+    },
+    {
+     "short": "The export check accepts abstract methods of a trait whose api hides its subtypes",
+     "since": "An api may write `trait Q comprises { ... } abstract num(self): ZZ32 end` where the component has `trait Q comprises { R } abstract num(self): ZZ32 end` and an `object R extends Q` that defines `num`. Before, the compiled path refused this and said that `num` is not declared in the API, because it compared the two declarations the wrong way round. A call through a value of type `Q` runs; `num(R)` on the object itself still dies at run time with `NoSuchMethodError`, with or without an api.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["apis and linking", "traits and objects", "exclusion and comprises"],
+     "rows": [802],
+     "earlier": [],
+     "where": [{"file": "ExportChecker.scala", "in": ["allAbstractsMadePublic"]}]
+    },
+    {
+     "short": "FortressLibrary's api marks bodyless members abstract and declares more of its component's members",
+     "since": "Many members of `Integral`, the range traits, `Array2`, `Reduction` and others, which have no body in the component, are now written `abstract` in the api. The api adds `^` over any integer on `ZZ32` and `ZZ64`, further `ZZ` operators and `Array2`'s row and column subscripts. When the compiled path compares this api with its component, 15 traits and objects still differ, before 43, so it still refuses the library; a part of the fall comes from repairs to that comparison itself.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["apis and linking", "traits and objects", "arrays"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fsi", "in": []}]
+    },
+    {
+     "short": "FortressLibrary's api corrects declarations that disagreed with its component",
+     "since": "`EqualTo`'s `<` now takes `GreaterThan`, `ReductionPair[\\R,L\\]` extends `SomeReductionPair[\\L\\]`, `Indexed1` to `Indexed3` extend `HasRank`, and `ZeroIndexed` declares `bounds` as a getter and a range subscript. The misspelt `asDebugStriing`, which nothing defined, is gone. Only the api changed, not the component.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["apis and linking", "ranges", "generators and reductions"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fsi", "in": []}]
+    },
+    {
+     "short": "The prelude's JavaBufferedReader.consume declares throws IOException, as its api does",
+     "since": "The component's method lacked the `throws` clause that `CompilerBuiltin.fsi` declares. The export check, now comparing names, refused the prelude until the clause was added. Nothing in the compiled path's libraries or tests calls `consume`.",
+     "effect": "inside",
+     "seen": "none",
+     "topics": ["apis and linking", "files and system"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "CompilerBuiltin.fss", "in": ["consume"]}]
+    }
+   ]
+  },
+  {
+   "unit": "21b/D",
+   "title": "The team's 52 demos run under walk",
+   "kind": "hole",
+   "landed": "landed",
+   "date": "2026-10-23",
+   "commits": ["5e60e356a4"],
+   "subject": "The team demos run to their end under walk, Generator22D's rects halving with DIV and trips' generator ordered as itself",
+   "slug": "rung-team-demos",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-21.md:424",
+    "report": "explorations/compile-ladder/rung-team-demos/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-21b/RECORD.md:113", "explorations/compile-ladder/climb-batch-21b/RECORD.md:260"]
+   },
+   "rows": [449, 464, 468, 670, 710, 731, 774, 791],
+   "decisions": [74, 79],
+   "over": {},
+   "files": {"Library/Generator22D.fss": [3, 3, {"ss": 2}]},
+   "tests": [
+    "ArrayListLong",
+    "BiCGSTAB",
+    "BiCGSTAB2",
+    "BirdCount1m",
+    "BirdCount1n",
+    "BirdCount1o",
+    "DemoGenerator22D",
+    "Generator22DRects",
+    "GenomeUtil1z",
+    "GenomeUtil2a",
+    "GenomeUtil2d",
+    "HeapShakedown",
+    "Integrate2",
+    "IntegrationStats",
+    "PureListLong",
+    "SatEx",
+    "Satisfiability",
+    "aStar",
+    "buffons",
+    "mg",
+    "npbft",
+    "trips",
+    "wordcount",
+    "wordcount2"
+   ],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "Generator22D's rects runs under walk, counting its ranges with DIV",
+     "since": "Under walk, `rects` of the library `Generator22D` gives every contiguous rectangle of an `Array2` once. Before, it stopped with \"Failed to find any matching overload, args = (Ratio,Ratio)\", because `/` on two `ZZ32`s gives a rational, which was then used as an array size.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["generators and reductions", "arrays", "number types"],
+     "rows": [468],
+     "earlier": [],
+     "where": [{"file": "Generator22D.fss", "in": ["ss"]}, {"file": "Generator22DRects", "in": []}]
+    },
+    {
+     "short": "All 52 team demos that DemoTests runs reach their end under walk",
+     "since": "Before, 22 of the 52 stopped: many divided a `ZZ64` time by a float without `asFloat`, five were refused at load, and `BirdCount2d` lacked the api `GenomeUtil2d`. A few lines in the demos and their helper files were respelled, the api file was added, and `DemoGenerator22D` also needed a repair of the library's `Generator22D`. walk itself did not change, so it still stops at the old spellings; the compiled path was not tried on all the demos.",
+     "effect": "work",
+     "seen": "none",
+     "where": [{"file": "mg", "in": []}, {"file": "aStar", "in": []}, {"file": "npbft", "in": []}, {"file": "GenomeUtil2d", "in": []}],
+     "topics": ["demos and tests"],
+     "rows": [791, 670, 449, 464],
+     "earlier": []
+    },
+    {
+     "short": "The demo trips.fss orders its generator object as itself, not as trip",
+     "since": "`object generator` in `trips.fss` now extends `StandardTotalOrder[\\generator\\]`. Before, it extended `StandardTotalOrder[\\trip\\]` without being a `trip`, which the compiled path's checker refuses; only the demo changed, not the checker's rule.",
+     "effect": "work",
+     "seen": "none",
+     "topics": ["demos and tests", "static parameters", "traits and objects"],
+     "rows": [710],
+     "earlier": [],
+     "where": [{"file": "trips", "in": []}]
+    }
+   ]
+  }
+ ]
+}

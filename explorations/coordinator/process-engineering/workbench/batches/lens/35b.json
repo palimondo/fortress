@@ -1,0 +1,227 @@
+{
+ "batch": "35b",
+ "theme": {
+  "theme": "Small defects where walk and the compiled path disagreed, or both would after the switch-over",
+  "aim": "The head of the project had asked to clear known defects and the workarounds taught to workers for them, cheap ones first. This was the second of two runs, split off because the disk holds five rungs at most; it took cases where one path ran a valid program and the other stopped or crashed, or where walk ran an invalid one.",
+  "came": "All three rungs landed: walk and the one library have `≡` and `≢` on booleans; walk runs overloaded generic methods and a valid generic pair with tuple results that it used to refuse, and refuses a numeral type in a `comprises` clause; three kinds of compiled call no longer die with NoSuchMethodError. Seven known defects were closed and ten opened, and the checker's count stayed at 0. In one shape walk got worse: of two generic methods that differ only in the bounds of their type parameters it drops one, and can now print a wrong value where it used to stop with an error.",
+  "left": "That quiet wrong value under walk (R-1125) goes first into the next list, and walk still accepts a numeral type as a variable's, a field's or a return type.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {
+  "plan": "explorations/coordinator/CLIMB-BATCH-35.md",
+  "record": "explorations/compile-ladder/climb-batch-35b/RECORD.md",
+  "review": "explorations/reviews/batch-35b-review.md"
+ },
+ "units": [
+  {
+   "unit": "35b/E",
+   "title": "Equivalence of two booleans in the library",
+   "kind": "hole",
+   "landed": "landed",
+   "date": "2026-11-23",
+   "commits": ["e5cf04d474"],
+   "subject": "The one library declares EQV and NEQV over two booleans, beside <->",
+   "slug": "rung-boolean-equivalence",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-35.md:596",
+    "report": "explorations/compile-ladder/rung-boolean-equivalence/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-35b/RECORD.md:103", "explorations/compile-ladder/climb-batch-35b/RECORD.md:233"]
+   },
+   "rows": [184, 994, 1098],
+   "decisions": [37],
+   "over": {},
+   "files": {"Library/FortressLibrary.fsi": [2, 0, {"opr EQV(a": 1, "opr NEQV(a": 1}], "Library/FortressLibrary.fss": [2, 0, {"opr EQV(a": 1, "opr NEQV(a": 1}]},
+   "tests": ["BooleanEquivalenceWalk", "NotEquivShorthandWalk", "OneLibraryBooleanEquivalence", "XXXBooleanOplusNandNorMajorityWalk", "XXXUndeclaredChainOperatorWalk"],
+   "mended": {"mended": 1},
+   "changes": [
+    {
+     "short": "The one library declares EQV (≡) and NEQV (≢) for two booleans",
+     "since": "Under walk, `a EQV b` tells whether two booleans are equal and `a NEQV b` whether they differ; before, walk stopped on EQV with an internal error and refused NEQV as not defined. The checker accepts both with the one library too, where it refused them as not defined; the test there only compiles, and the prelude already had both. Two objects of a program's own type are still an error with either operator, and an equivalence operator that nobody declares, such as APPROX, still stops walk with the internal error.",
+     "effect": "new",
+     "seen": "both",
+     "where": [{"file": "FortressLibrary.fss", "in": []}, {"file": "FortressLibrary.fsi", "in": []}],
+     "topics": ["operators"],
+     "rows": [184],
+     "earlier": []
+    }
+   ]
+  },
+  {
+   "unit": "35b/L",
+   "title": "Three departures of walk's load check",
+   "kind": "hole",
+   "landed": "landed",
+   "date": "2026-11-23",
+   "commits": ["5c31f2b68a"],
+   "subject": "Walk runs overloaded generic dotted methods, reads a tuple result by element, and refuses a numeral type in a comprises clause",
+   "slug": "rung-walk-load-check-generic-numeral",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-35.md:619",
+    "report": "explorations/compile-ladder/rung-walk-load-check-generic-numeral/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-35b/RECORD.md:114", "explorations/compile-ladder/climb-batch-35b/RECORD.md:239"]
+   },
+   "rows": [960, 981, 1057, 1058],
+   "decisions": [12, 174],
+   "over": {"b6fb208e23": 6},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java": [47, 6, {"OverloadedFunction": 17, "belowAtObjectArguments": 16, "returnRuleAtObjectArguments": 11, "getOverloadsAndPending": 7, "compatible": 2}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Constructor.java": [34, 10, {"accumulateGenericMethods": 14, "finishInitializing": 10, "accumulateEnvMethods": 8, "Constructor": 6, "genericKey": 6}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/DottedMethodApplication.java": [36, 1, {"genericOverloadsAt": 22, "DottedMethodApplication": 8, "typeApply": 4}],
+    "Specification/appendices/changes.tex": [13, 4, {"The inference of a call's static arguments": 9, "Overloading with static parameters": 5, "The numeral types, their conversion and their default": 3}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/BuildEnvironments.java": [12, 3, {"checkNumeralTypesWritten": 8, "BuildEnvironments": 7}],
+    "Specification/basic/inference.tex": [6, 0, {"The Static Arguments of a Call": 6}]
+   },
+   "tests": [
+    "GenericBesidePlainTupleReturnWalk",
+    "GenericMethodOverloadArity",
+    "GenericMethodOverloadSetWalk",
+    "GenericOverloadStaticArgKindsWalk",
+    "NumeralTypeComprisedWalk",
+    "XXXAsIfGenericMethodOverloadsWalk",
+    "XXXGenericBesidePlainTupleReturnWalk",
+    "XXXGenericFunctionalMethodsExcludingWalk",
+    "XXXGenericMethodBoundsDifferWalk",
+    "XXXGenericMethodOverloadArity",
+    "XXXGenericPairTupleReturnWalk",
+    "XXXNumeralTypeComprisedWalk",
+    "XXXNumeralTypeReturnTypeWalk"
+   ],
+   "mended": {"mended": 4},
+   "changes": [
+    {
+     "short": "walk runs same-named generic dotted methods that one trait or object declares together",
+     "since": "`tk[\\U\\](y: U, z: U)` beside `tk[\\U\\](y: U, z: U, w: U)` in one object now runs. Before, every call of `tk` stopped with 'Cannot find definition for method tk', also when the two differed only in parameter types. Of two that differ only in the bounds of their static parameters, walk still drops one, and a call through `asif`, as `(o asif T).tk(1, 2)` where trait `T` declares both, still stops.",
+     "effect": "runs",
+     "seen": "walk",
+     "where": [
+      {"file": "Constructor.java", "in": ["accumulateGenericMethods", "accumulateEnvMethods", "genericKey"]},
+      {"file": "OverloadedFunction.java", "in": ["getOverloadsAndPending"]}
+     ],
+     "topics": ["overloading and dispatch", "static parameters", "traits and objects"],
+     "rows": [1057],
+     "earlier": []
+    },
+    {
+     "short": "walk runs dotted calls with written static arguments to overloaded generic methods",
+     "since": "Where an object `o` declares `tk[\\U\\](y: U, z: U)` and `tk[\\U\\](y: U, z: U, w: U)`, the call `o.tk[\\ZZ32\\](1, 2)` now runs the one that fits; before, a dotted call that wrote static arguments to an overloaded method always stopped. It still stops where a plain method shares the name with a generic one. A written type now passes over a declaration whose static parameter is a `nat` or `int`, for overloaded generic functions too.",
+     "effect": "runs",
+     "seen": "walk",
+     "where": [{"file": "DottedMethodApplication.java", "in": ["typeApply", "genericOverloadsAt"]}, {"file": "OverloadedFunction.java", "in": ["compatible"]}],
+     "topics": ["overloading and dispatch", "static parameters"],
+     "rows": [],
+     "earlier": []
+    },
+    {
+     "short": "walk loads a generic function returning `(T, ZZ32)` beside a plain overload",
+     "since": "`pt[\\T extends Number\\](a: T): (T, ZZ32)` beside `pt(a: Dot): (Dot, ZZ32)`, with `object Dot extends Number`, now loads; walk refused it as failing the Return Type Rule, because the type parameter stood inside a tuple result and was not the whole result. The plain declaration's parameter must have an object type, and a tuple result with a varargs element is still refused there. Two declarations that both have static parameters and return such tuples are still refused.",
+     "effect": "runs",
+     "seen": "walk",
+     "where": [{"file": "OverloadedFunction.java", "in": ["returnRuleAtObjectArguments", "belowAtObjectArguments"]}],
+     "topics": ["overloading and dispatch", "tuples", "static parameters"],
+     "rows": [1058],
+     "earlier": [
+      {"unit": "", "how": "mends", "words": "change the revival's own load check (`returnRuleAtObjectArguments`, `checkNumeralTypesWritten`), not a source of the team's"}
+     ]
+    },
+    {
+     "short": "walk refuses at load a numeral type listed in a comprises clause",
+     "since": "`trait T comprises { NaturalNumeral[\\1, 10, 3\\] } end` is now refused with 'NaturalNumeral cannot be written in a program except as a parameter's type', as in an `extends` clause; walk ran it before. Walk still does not refuse a numeral type written as a variable's type, a field's type or a return type.",
+     "effect": "refused",
+     "seen": "walk",
+     "topics": ["numerals", "exclusion and comprises"],
+     "rows": [981],
+     "earlier": [
+      {
+       "unit": "",
+       "how": "finishes",
+       "words": "change the revival's own load check (`returnRuleAtObjectArguments`, `checkNumeralTypesWritten`), not a source of the team's"
+      }
+     ],
+     "where": [{"file": "BuildEnvironments.java", "in": ["checkNumeralTypesWritten"]}]
+    },
+    {
+     "short": "The specification lists more of walk's gaps with generic methods and tuple results",
+     "since": "The inference chapter and Appendix I now say that walk drops one of two generic dotted methods that differ only in the bounds of their static parameters. They also say that walk stops on a call through `asif` to a trait that declares two generic dotted methods of the called name. Appendix I also says that walk refuses a valid pair of generic declarations with tuple results, and no longer says that it runs a numeral type in a `comprises` clause.",
+     "effect": "text",
+     "seen": "none",
+     "where": [{"file": "changes.tex", "in": []}, {"file": "inference.tex", "in": []}],
+     "topics": ["overloading and dispatch", "inference"],
+     "rows": [],
+     "earlier": []
+    }
+   ]
+  },
+  {
+   "unit": "35b/M",
+   "title": "Two compiled calls that die at run time",
+   "kind": "hole",
+   "landed": "landed",
+   "date": "2026-11-23",
+   "commits": ["08860c527f"],
+   "subject": "Compiled calls name methods that the class holds: a setter at the field's type, and an overload method of a call's declarations",
+   "slug": "rung-compiled-missing-methods",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-35.md:645",
+    "report": "explorations/compile-ladder/rung-compiled-missing-methods/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-35b/RECORD.md:124", "explorations/compile-ladder/climb-batch-35b/RECORD.md:248"]
+   },
+   "rows": [815, 1053, 1100, 1112],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java": [109, 3, {"setterParamType": 40, "forwardToPrincipal": 24, "for_RewriteFnOverloadDecl": 18, "forMethodInvocation": 6}]
+   },
+   "tests": [
+    "CoercionAnyOverloadRungC",
+    "CoercionAnyOverloadRungCLink",
+    "ComprisesSelfAbstractFunctionalMethodCall",
+    "FunctionalMethodComprisedObject",
+    "FunctionalMethodComprisedObjectLink",
+    "VarFieldAssignedSubtypeRun",
+    "VarFieldAssignedSubtypeRunLink",
+    "XXXCoercionAnyOverloadRungC",
+    "XXXComprisesFunctionalMethodNarrowedReturn",
+    "XXXFunctionalMethodComprisedObject",
+    "XXXVarFieldAssignedSubtypeRun"
+   ],
+   "mended": {"mended": 3},
+   "changes": [
+    {
+     "short": "Compiled functional-method call runs where a closed trait and its object both declare it",
+     "since": "Take `trait Q comprises { R }` with `abstract num(self): ZZ32`, and `object R extends Q` with `num(self): ZZ32 = 1`. The compiled path now runs `num(r)` for `r` of type `R`, and `num(self)` inside `Q`. Both died with NoSuchMethodError, the call on `self` since an earlier repair of ours; a call through a value typed `Q` already ran. Where the object's method returns a narrower type than the trait's, a failure is still on record.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "traits and objects", "JVM classes"],
+     "rows": [815],
+     "earlier": [{"unit": "b7b5b0c02b", "how": "mends", "words": "Since run 1's gate repair (`b7b5b0c02b`), a call on `self` inside such a trait dies the same way"}],
+     "where": [
+      {"file": "CodeGen.java", "in": ["for_RewriteFnOverloadDecl", "forwardToPrincipal"]},
+      {"file": "FunctionalMethodComprisedObject", "in": []},
+      {"file": "ComprisesSelfAbstractFunctionalMethodCall", "in": []}
+     ]
+    },
+    {
+     "short": "Compiled field assignment runs when the value's type is below the field's",
+     "since": "With `trait T end`, `object High extends T end` and `object Cell(var t: T) end`, the compiled `c.t := High` for `c: Cell` now runs; it died with NoSuchMethodError, while walk ran it. The same holds for `c.r := self` in `trait Q comprises { R }` where the field `r` has type `R`, and for `x.h := High` where `x` has a static parameter's type and that parameter's bound has the field `h`. It does not reach a type with several one-argument methods of the field's name that return `()` and take different types.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["getters and fields", "traits and objects", "JVM classes"],
+     "rows": [1053],
+     "earlier": [],
+     "where": [{"file": "CodeGen.java", "in": ["forMethodInvocation", "setterParamType"]}, {"file": "VarFieldAssignedSubtypeRun", "in": []}]
+    },
+    {
+     "short": "Compiled call runs beside an `Any` overload and one reachable only by coercion",
+     "since": "Take `p(x: Wide)` and `p(x: Any)`, and an object `NarrowOf(1)` that is no `Wide` but that `Wide` declares a coercion from. The compiled call `p(NarrowOf(1))` now runs, as it did under walk. It died with NoSuchMethodError, because the code generator did not write the method that chooses between the two declarations at run time.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "coercion"],
+     "rows": [390],
+     "earlier": [],
+     "where": [{"file": "CodeGen.java", "in": ["for_RewriteFnOverloadDecl"]}, {"file": "CoercionAnyOverloadRungC", "in": []}]
+    }
+   ]
+  }
+ ]
+}

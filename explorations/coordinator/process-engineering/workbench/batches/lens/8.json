@@ -1,0 +1,738 @@
+{
+ "batch": "8",
+ "theme": {
+  "theme": "The checker's inference and overloading rules follow the specification; the one library is repaired to match",
+  "aim": "The batch was to stop the checker binding a type parameter that nothing at a call fixes to the empty type `Bottom`, and to have it judge functional methods (methods called like functions, with `self` among their parameters) by the specification's own rule. The one library was to get its own type for integer numerals and lose its remaining overloading clashes and wrong declared types, as a further step toward a checker that finds no errors in it.",
+  "came": "Such a parameter now takes its declared bound, functional methods are judged by the text's rule, and the checker gives numerals in the one library the type `IntLiteral`, which converts to every number type except `RR32`. Overloading errors fell only from 103 to 99: the old ones nearly all went, but the corrected check found 95 it had never looked at; errors in function bodies rose from 386 to 404. The conversion from `NN32` to `RR64` did not land, because it makes `ZZ32` plus `NN32` ambiguous.",
+  "left": "The range types still need common declarations for `CAP` (64 errors) and `IN` (30), 29 new body errors come from the bound rule, and compiled programs die when a type argument is an intersection of two types.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {
+  "plan": "explorations/coordinator/CLIMB-BATCH-8.md",
+  "record": "explorations/compile-ladder/climb-batch-8/RECORD.md",
+  "review": "explorations/reviews/batch-8-review.md"
+ },
+ "units": [
+  {
+   "unit": "8/I",
+   "title": "A type parameter that nothing fixes takes its bound",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-10-02",
+   "commits": ["f3032eed83"],
+   "subject": "The compiled checker binds a type parameter nothing at a call fixes to its bounds under the expected type, never BottomType, and tries a call by subtyping without the expected type first",
+   "slug": "rung-instance-bound",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-8.md:129",
+    "report": "explorations/compile-ladder/rung-instance-bound/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-8/RECORD.md:35"]
+   },
+   "rows": [424, 425, 447, 505, 508, 515, 516, 518, 535, 538, 541],
+   "decisions": [],
+   "over": {"8dc1a74d97": 10, "3f297441c3": 4},
+   "files": {
+    "Specification/appendices/changes.tex": [67, 22, {"The inference of a call's static arguments": 80, "Passages not yet revised": 9}],
+    "Specification/basic/inference.tex": [44, 13, {"A Numeral Whose Conversions Tie": 37, "The Static Arguments of a Call": 20}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala": [24, 16, {"typedApplication": 17, "Functionals": 15, "own": 2, "checkApplicableWithCoercion": 2, "attempt": 2, "kept": 2}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/Formula.scala": [21, 6, {"slv": 15, "nImplies": 7, "solve": 3, "solveToBounds": 2}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala": [16, 4, {"inferStaticParamsHelper": 6, "STypesUtil": 5, "isDefinedAt": 3, "inferStaticParams": 2, "inferLiftedStaticParams": 2, "topIvars": 1, "apply": 1}],
+    "ProjectFortress/src/com/sun/fortress/scala_src/types/TypeAnalyzer.scala": [2, 0, {"pSubInner": 2}]
+   },
+   "tests": [
+    "CoverageReturnInferred",
+    "ExpectedTypeChoice",
+    "ExpectedTypeChoiceLink",
+    "ExpectedTypeChoiceRungTLink",
+    "ExpectedTypeFnChoice",
+    "ExpectedTypeFnChoiceLink",
+    "ExpectedTypeFnChoiceRungTLink",
+    "InferBigOperatorUnwritten",
+    "InferBoundMeetsExpectedTrait",
+    "InferBoundMeetsExpectedTraitLink",
+    "InferCoercionShapes",
+    "InferContextKeepsFit",
+    "InferContextKeepsFitLink",
+    "InferLoneBoundThree",
+    "InferLoneBoundThreeLink",
+    "InferLoneUnbounded",
+    "InferLoneUnionClosedTraitLink",
+    "InferResultOnlyAny",
+    "InferResultOnlyAnyLink",
+    "InferResultOnlyCoerced",
+    "InferResultOnlyCoercedLink",
+    "InferResultOnlyOverloaded",
+    "InferUnionCoercedArg",
+    "InferUnionInstanceArg",
+    "UnionOfThreeRungKLink",
+    "XXXCoverageReturnInferred",
+    "XXXExpectedTypeChoiceRungT",
+    "XXXExpectedTypeFnChoiceRungT",
+    "XXXInferBoundMeetsExpectedTrait",
+    "XXXInferContextKeepsFit",
+    "XXXInferLoneUnbounded",
+    "XXXInferLoneUnionClosedTrait",
+    "XXXInferResultOnlyAny",
+    "XXXInferResultOnlyCoerced",
+    "XXXInferResultOnlyNoContext",
+    "XXXInferUnionCoercedArg",
+    "XXXInferUnionInstanceArg",
+    "XXXUnionOfThreeRungK"
+   ],
+   "mended": {"mended": 6},
+   "changes": [
+    {
+     "short": "Compiled: a type parameter that nothing fixes takes its bound, never BottomType",
+     "since": "With `f[\\T extends Any\\](): T`, the call `f()` with no expected type now compiles, with T as Any; where a type is expected, T takes what the bound and that type have in common. Before, that call was refused, and with an expected type or another written bound T became BottomType, which could crash the checker, fail JVM verification or die loading a class. walk still uses BottomType for functions, and `nat` and `int` parameters are not covered.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["inference", "static parameters"],
+     "rows": [447, 505],
+     "earlier": [],
+     "where": [
+      {"file": "Formula.scala", "in": ["solveToBounds", "slv"]},
+      {"file": "STypesUtil.scala", "in": ["inferStaticParamsHelper", "topIvars", "inferStaticParams", "inferLiftedStaticParams"]},
+      {"file": "Functionals.scala", "in": ["checkApplicableWithCoercion"]}
+     ]
+    },
+    {
+     "short": "Compiled: arguments without a narrowest common type give T its bound, not their union",
+     "since": "For `pick0[\\T\\](a: T, b: T): BoxT[\\T\\]`, a ZZ64 and an RR64 now make T its bound; before, T became the union of ZZ64 and RR64. Calls that were refused or died through such a union now run, for instance where a further argument must be converted or the result is passed on. This holds where T by itself is the type of the parameters and none of the types that the arguments have or convert to is narrowest; for these two numbers under a written `T extends Number` it was so before.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["inference", "static parameters", "type forms"],
+     "rows": [512, 515, 518],
+     "earlier": [
+      {
+       "unit": "7b/C",
+       "how": "finishes",
+       "words": "Batch 7b's rung C made the lone-parameter test a plain test of the written bound (`compiler_tests/InferLoneBound`) and left the unbounded case its expected failure."
+      }
+     ],
+     "where": [{"file": "Functionals.scala", "in": ["checkApplicableWithCoercion"]}, {"file": "Formula.scala", "in": ["slv", "solveToBounds"]}]
+    },
+    {
+     "short": "Compiled: a declaration that fits without coercion runs, if its result converts as expected",
+     "since": "Take `k[\\T extends N\\](x: T): T` beside `k(x: V): V`, where V has a coercion from N and `NOf(1)` is an N: `a: V = k(NOf(1))` now runs the generic `k` and converts its result; before, it converted the argument and ran `k(V)`. The checker first tries a call without coercion and without the expected type, and keeps that choice only if the result converts to the expected type. Operator and method calls follow the same order; a call with no expected type is tried as before.",
+     "effect": "answer",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "inference", "coercion"],
+     "rows": [508],
+     "earlier": [],
+     "where": [{"file": "Functionals.scala", "in": ["typedApplication", "attempt", "kept"]}]
+    },
+    {
+     "short": "Compiled: some programs that ran now die loading a class at an intersection type",
+     "since": "A type argument can now be an intersection, either from an argument typed as one or from a bound and an expected type that are two traits meeting there. The compiled run time cannot load such an instance. Programs that ran before, with one of the two traits or with BottomType chosen, now die; this stays open.",
+     "effect": "answer",
+     "seen": "compiled",
+     "topics": ["inference", "type forms", "JVM classes"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "TypeAnalyzer.scala", "in": ["pSubInner"]}, {"file": "Formula.scala", "in": ["slv"]}]
+    },
+    {
+     "short": "Compiled checker infers the whole intersection from an argument of intersection type",
+     "since": "For `pass[\\T\\](x: T): T` and an argument whose static type is the intersection of two traits, the checker now takes that intersection for T. Before, it took one of the two traits by the iteration order of a set, so a valid declaration with the other trait as its type could be refused with \"Right-hand side has type RightResult, but declared type is LeftResult\". Only the checker accepts it: the compiled run time cannot load an instance at an intersection, so the program dies when it runs.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["inference", "type forms"],
+     "rows": [541],
+     "earlier": [],
+     "where": [{"file": "TypeAnalyzer.scala", "in": ["pSubInner"]}]
+    },
+    {
+     "short": "Compiled: a generic result over two subtypes of a closed trait can be refused",
+     "since": "Take `pk0[\\T\\](a: T, b: T): BoxT[\\T\\]` and two types, Tri and Sq, that a closed trait lists in its `comprises` clause. A call of `pk0` with a Tri and a Sq is now a `BoxT[\\Any\\]`, so passing it to a function that takes another instance of `BoxT` is a static error. Before, the checker chose the union of Tri and Sq, and the program compiled and failed JVM verification.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["inference", "exclusion and comprises", "type forms"],
+     "rows": [535],
+     "earlier": [],
+     "where": [{"file": "Functionals.scala", "in": ["checkApplicableWithCoercion"]}]
+    },
+    {
+     "short": "Compiled: a call whose bound and expected type cannot meet is refused",
+     "since": "A program's own `f[\\T\\](): T` has the bound Object on the compiled path, so using `f()` where `()` is expected is now a static error; before, it was accepted. The call is still accepted if the result at the bound converts to the expected type.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["inference", "static parameters", "tuples"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "Formula.scala", "in": ["slv", "solveToBounds"]}]
+    },
+    {
+     "short": "Compiled: in reductions, a generic big operator's unwritten static argument becomes its bound",
+     "since": "A reduction over a generic big operator whose static argument is not written was refused: `SUM[j <- lo#i] (3 j)`, tried with a copy of the one library, gave \"BottomType->BottomType is not applicable to an argument of type ZZ32\". The checker now gives the operator's static parameter its bound, and such a reduction can compile. The type of the elements is still not inferred, and no expected type reaches the operator.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["generators and reductions", "inference", "static parameters"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "Formula.scala", "in": ["solveToBounds", "slv"]},
+      {"file": "STypesUtil.scala", "in": ["inferStaticParams", "inferStaticParamsHelper"]},
+      {"file": "InferBigOperatorUnwritten", "in": []}
+     ]
+    },
+    {
+     "short": "Specification says inference never chooses BottomType and gives the bound instead",
+     "since": "The inference chapter now states that a type parameter fixed by neither arguments nor expected type takes the intersection of its upper bounds. This was an open question before. `nat` and `int` parameters and a reduction's element type are still not described.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["inference", "static parameters"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "inference.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "8/O",
+   "title": "The checker judges functional methods by the text's own rule",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-10-02",
+   "commits": ["70d5486f99"],
+   "subject": "The compiled checker judges two functional methods by the Meet Rule for Functional Methods in each type that provides both, renames an inherited method's static parameters apart, and keys its overloading memo on its inputs",
+   "slug": "rung-overloading-checker",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-8.md:170",
+    "report": "explorations/compile-ladder/rung-overloading-checker/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-8/RECORD.md:90"]
+   },
+   "rows": [477, 543, 545, 546, 547, 556, 557],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala": [
+     97,
+     17,
+     {
+      "OverloadingChecker": 29,
+      "toFunctionalMethodArrows": 19,
+      "ownStaticParamsApart": 19,
+      "withoutSelf": 9,
+      "declaredInUnit": 7,
+      "functionalMethodsAtOnePosition": 6,
+      "toFunctionArrows": 5,
+      "toMethodArrows": 5,
+      "implemented": 5,
+      "checkOverloading": 4,
+      "validOverloading": 3,
+      "apart": 1,
+      "validOverloadingInner": 1
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/scala_src/types/TypeAnalyzer.scala": [17, 1, {"withClauseParams": 12, "TypeAnalyzer": 4, "cEC": 2}],
+    "ProjectFortress/src/com/sun/fortress/compiler/Types.java": [5, 2, {"Types": 5, "useCompilerLibraries": 1, "useFortressLibraries": 1}]
+   },
+   "tests": [
+    "ComprisesMeetGenericTraitLink",
+    "FunctionalMethodMeetInheritedFromApi",
+    "FunctionalMethodMeetNarrowedSelfNotFirstLink",
+    "FunctionalMethodMeetPerProvider",
+    "FunctionalMethodMeetSelfSecond",
+    "FunctionalMethodOverloadSelfLastLink",
+    "FunctionalMethodPairApi",
+    "GenericTraitExcludesKindEnv",
+    "GenericTraitGenericFunctionalMethodLink",
+    "InheritedFunctionalMethodStaticParamSameName",
+    "InheritedMethodStaticParamSameName",
+    "XXXComprisesMeetGenericFunctions",
+    "XXXComprisesMeetGenericTrait",
+    "XXXFunctionalMethodMeetBetweenTraits",
+    "XXXFunctionalMethodMeetInheritedFromApi",
+    "XXXFunctionalMethodMeetJoinOfClosedTraits",
+    "XXXFunctionalMethodMeetNarrowedSelfNotFirst",
+    "XXXFunctionalMethodMeetObjectExpression",
+    "XXXFunctionalMethodMeetPerProvider",
+    "XXXFunctionalMethodMeetSelfSecondNoMeet",
+    "XXXFunctionalMethodOverloadSelfLast",
+    "XXXGenericTraitExcludesKindEnv",
+    "XXXGenericTraitFunctionalMethodOverride",
+    "XXXGenericTraitGenericFunctionalMethod",
+    "XXXGenericTraitGenericFunctionalMethodWalk",
+    "XXXInheritedAbstractMethodStaticParamSameName"
+   ],
+   "mended": {"mended": 2},
+   "changes": [
+    {
+     "short": "Compiled checker asks a functional-method meet only of types providing both",
+     "since": "Traits A and B may now both declare `f(self, x: ZZ32)` with no further declaration for values that are both; before, the compiled checker refused the pair, as it refuses two such top-level functions. A declared trait or object that provides both must still provide the meet, the declaration for their overlap, and it is compared without `self`, wherever `self` stands. This holds only where `self` has the same position in both; a top-level function beside a functional method is judged as before, object expressions and a component's own abstract methods are not checked for the meet, and a valid program whose meet has `self` not first can still die at class load.",
+     "effect": "runs",
+     "seen": "compiled",
+     "where": [{"file": "OverloadingChecker.scala", "in": ["functionalMethodsAtOnePosition", "validOverloadingInner", "toFunctionalMethodArrows", "withoutSelf"]}],
+     "topics": ["overloading and dispatch", "traits and objects"],
+     "rows": [556, 568, 569],
+     "earlier": []
+    },
+    {
+     "short": "Compiled checker no longer confuses an inherited method's static parameter with the trait's",
+     "since": "Let `trait A[\\T\\]` declare `m[\\R\\](x: T, y: R): ()`, and let `trait B[\\R\\] extends A[\\R\\]` inherit it. When checking the overloadings in B, the compiled checker now keeps B's `R` and the method's own `R` apart. Before, it read B's `R` in the inherited signature as the method's, as if both parameters had one type, and could refuse a valid set of overloaded methods.",
+     "effect": "runs",
+     "seen": "compiled",
+     "where": [{"file": "OverloadingChecker.scala", "in": ["ownStaticParamsApart", "toFunctionalMethodArrows", "toMethodArrows"]}],
+     "topics": ["static parameters", "overloading and dispatch", "traits and objects"],
+     "rows": [561],
+     "earlier": []
+    },
+    {
+     "short": "Compiled checker no longer reuses one trait's overloading verdict in another",
+     "since": "A pair of declarations found valid while checking one trait was taken as valid in every other, so some invalid overloadings passed, depending on the order of checking. A cached verdict is now reused only when the signatures, the other declarations and the static parameters in scope are the same.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "caches and build"],
+     "rows": [562],
+     "earlier": [],
+     "where": [{"file": "OverloadingChecker.scala", "in": ["validOverloading", "checkOverloading"]}]
+    },
+    {
+     "short": "Compiled checker no longer crashes on some generic traits with `excludes` clauses",
+     "since": "A generic trait with an `excludes` clause, a type below it providing one of its functional methods, and a top-level function of the same name stopped the checker with \"T is not in the kind env\". The checker now finishes and gives its ordinary verdict on that mix of function and method.",
+     "effect": "message",
+     "seen": "compiled",
+     "topics": ["exclusion and comprises", "static parameters", "overloading and dispatch"],
+     "rows": [557],
+     "earlier": [],
+     "where": [{"file": "TypeAnalyzer.scala", "in": ["withClauseParams", "cEC"]}]
+    },
+    {
+     "short": "Checker types a character literal as `Char` when using the one library",
+     "since": "With the one library, a character literal was typed as the compiler library's `Character`, and checking five library declarations crashed with \"Not in the trait table\". It is now `Char` there and still `Character` with the prelude; errors inside those five declarations can now show.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["strings and characters", "apis and linking"],
+     "rows": [477],
+     "earlier": [],
+     "where": [{"file": "Types.java", "in": ["useFortressLibraries", "useCompilerLibraries", "Types"]}]
+    }
+   ]
+  },
+  {
+   "unit": "8/Q",
+   "title": "The numeral's own type in the library",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-10-02",
+   "commits": ["9d2e4c8563"],
+   "subject": "The one library's numeral type is IntLiteral, a sibling under Number that each integer type, QQ and RR64 coerce from, with each integer type's own comparisons, CMP, MAXNUM and MINNUM",
+   "slug": "rung-numeral-library",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-8.md:209",
+    "report": "explorations/compile-ladder/rung-numeral-library/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-8/RECORD.md:57"]
+   },
+   "rows": [442, 454, 484, 517],
+   "decisions": [],
+   "over": {"d846e3644c": 4, "e455ccd98f": 2},
+   "files": {
+    "Specification/appendices/changes.tex": [85, 0, {"The type of an integer numeral": 85}],
+    "Library/FortressLibrary.fsi": [
+     51,
+     4,
+     {
+      "coerce": 8,
+      "opr MINNUM(self, other": 4,
+      "opr MAXNUM(self, other": 4,
+      "opr ^(self, b": 4,
+      "opr >": 3,
+      "opr <": 3,
+      "opr /(self, other": 3,
+      "Number": 2,
+      "AnyIntegral": 2,
+      "unsigned": 2,
+      "ZZ32": 2,
+      "opr >(self, b": 2,
+      "opr CMP(self, b": 2,
+      "opr TIMES(self,b": 1,
+      "opr <(self, other": 1,
+      "opr >(self, other": 1,
+      "opr CMP(self, other": 1,
+      "opr -(self)": 1,
+      "opr DOTMINUS(self)": 1,
+      "opr +(self, b": 1,
+      "opr DOTPLUS(self, b": 1,
+      "opr -(self, b": 1,
+      "opr DOTMINUS(self, b": 1,
+      "opr DOT(self, b": 1,
+      "opr juxtaposition(self, b": 1,
+      "opr TIMES(self, b": 1,
+      "opr DOTTIMES(self, b": 1
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/IntLiteral.java": [48, 0, {"f": 29, "applyMethod": 5, "doesNotFit": 4, "K2V": 3, "ToZZ32": 1, "ToZZ64": 1, "ToNN32": 1, "ToNN64": 1, "ToZZ": 1}],
+    "Library/FortressLibrary.fss": [
+     41,
+     3,
+     {
+      "coerce": 11,
+      "opr CMP(self, b": 8,
+      "opr MINNUM(self, other": 4,
+      "opr MAXNUM(self, other": 4,
+      "opr ^(self, b": 4,
+      "Number": 2,
+      "AnyIntegral": 2,
+      "ZZ32": 2,
+      "opr >(self, b": 2,
+      "opr >": 2,
+      "opr <": 2,
+      "exactValue": 1
+     }
+    ],
+    "ProjectFortress/LibraryBuiltin/FortressBuiltin.fss": [
+     32,
+     9,
+     {
+      "builtinPrimitive": 6,
+      "opr CMP(self, b": 4,
+      "IntLiteral": 2,
+      "zero": 2,
+      "one": 2,
+      "opr |self|": 2,
+      "opr ^(self, b": 2,
+      "coerce": 1,
+      "opr >(self, b": 1,
+      "opr >": 1,
+      "opr <": 1,
+      "opr MINNUM(self, other": 1,
+      "opr MAXNUM(self, other": 1,
+      "asZZ32": 1,
+      "asZZ64": 1,
+      "asNN32": 1,
+      "asNN64": 1,
+      "asZZ": 1,
+      "opr DIVIDES(self, b": 1,
+      "floor": 1,
+      "ceiling": 1,
+      "truncate": 1,
+      "even": 1,
+      "odd": 1
+     }
+    ],
+    "ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi": [
+     26,
+     5,
+     {
+      "opr ^(self, b": 3,
+      "IntLiteral": 2,
+      "coerce": 1,
+      "opr >(self, b": 1,
+      "opr >": 1,
+      "opr <": 1,
+      "opr CMP(self, b": 1,
+      "opr MINNUM(self, other": 1,
+      "opr MAXNUM(self, other": 1,
+      "opr /(self, other": 1,
+      "zero": 1,
+      "one": 1,
+      "asZZ32": 1,
+      "asZZ64": 1,
+      "asNN32": 1,
+      "asNN64": 1,
+      "asZZ": 1,
+      "opr |self|": 1,
+      "opr TIMES(self, b": 1,
+      "opr DIVIDES(self, b": 1,
+      "floor": 1,
+      "ceiling": 1,
+      "truncate": 1,
+      "even": 1,
+      "odd": 1
+     }
+    ],
+    "Specification/basic/expressions/literals.tex": [17, 0, {"Literals": 17}],
+    "Specification/basic/conversions-coercions.tex": [5, 2, {"Principles of Coercion": 7}],
+    "Library/ReflectiveQuickCheck.fss": [1, 0, {"theType": 1}]
+   },
+   "tests": ["IntLiteralValue", "IntegerMaxNumMinNum", "IntegerOrderNumerals", "ReflectiveNumberTypes", "XXXIntegerMaxNumRungM", "XXXNumeralWithNN32"],
+   "mended": {"mended": 4},
+   "changes": [
+    {
+     "short": "The one library's IntLiteral is no longer a ZZ32; number types coerce from it",
+     "since": "`IntLiteral`, the type that the checker gives an integer numeral, was an object under `ZZ32`; it now sits directly under `Number`, and `ZZ32`, `ZZ64`, `NN32`, `NN64`, `ZZ`, `QQ` and `RR64` each declare a coercion from it, but `RR32` does not. So the checker over the one library accepts `a: NN32 = 3` and `a: NN64 = 3`, which it refused before. Walk is unchanged here: it still gives a numeral the type `ZZ32`, `ZZ64` or `ZZ` by its value.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["numerals", "coercion", "number types"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "FortressBuiltin.fsi", "in": ["IntLiteral", "coerce"]},
+      {"file": "FortressBuiltin.fss", "in": ["coerce", "IntLiteral"]},
+      {"file": "FortressLibrary.fss", "in": ["coerce", "Number", "AnyIntegral", "exactValue"]},
+      {"file": "FortressLibrary.fsi", "in": ["coerce", "Number", "ZZ32"]}
+     ]
+    },
+    {
+     "short": "walk answers integer MAXNUM and MINNUM calls that need a conversion",
+     "since": "With `w: ZZ64 = 5`, walk now evaluates `w MAXNUM 1` at `ZZ64`; such mixed calls stopped with \"Ambiguous coercion\" or answered at `QQ`. Each of `ZZ32`, `ZZ64`, `NN32`, `NN64` and `ZZ` now declares its own `MAXNUM` and `MINNUM`.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["number types", "coercion", "overloading and dispatch"],
+     "rows": [517],
+     "earlier": [],
+     "where": [
+      {"file": "FortressLibrary.fss", "in": ["opr MAXNUM(self, other", "opr MINNUM(self, other"]},
+      {"file": "FortressLibrary.fsi", "in": ["opr MAXNUM(self, other", "opr MINNUM(self, other"]},
+      {"file": "FortressBuiltin.fss", "in": ["opr MAXNUM(self, other", "opr MINNUM(self, other"]},
+      {"file": "IntegerMaxNumMinNum", "in": []}
+     ]
+    },
+    {
+     "short": "The one library's IntLiteral has its own arithmetic and conversion getters",
+     "since": "The object `IntLiteral` now has the getters `asZZ32`, `asZZ64`, `asNN32`, `asNN64` and `asZZ`, of which all but `asZZ` stop with an error if the value does not fit, and its own arithmetic, which was commented out before. It also declares `even`, `odd`, `DIVIDES`, `floor`, `ceiling`, `truncate` and `^` with a numeral as exponent, which it had before only through `ZZ32`. An ordinary numeral under walk is not an `IntLiteral`, so there only a program that names the object `IntLiteral` reaches these, and its arithmetic still answers a `ZZ32`.",
+     "effect": "new",
+     "seen": "walk",
+     "topics": ["numerals", "natives", "number types"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "FortressBuiltin.fss", "in": ["asZZ32", "asZZ", "even", "odd", "opr DIVIDES(self, b"]},
+      {"file": "FortressBuiltin.fsi", "in": ["IntLiteral", "opr TIMES(self, b", "floor"]},
+      {"file": "IntLiteral.java", "in": ["ToZZ32", "ToZZ64", "ToNN32", "ToNN64", "ToZZ"]},
+      {"file": "IntLiteralValue", "in": []}
+     ]
+    },
+    {
+     "short": "ZZ32, NN32 and NN64 declare their own `>`, `>=`, `<=` and CMP",
+     "since": "They inherited these before; now that a numeral is no longer a `ZZ32` for the checker, a call such as `z CMP 0` with `z: ZZ32` would be ambiguous over the one library without them. `ZZ64` had its own already, and `ZZ` had them in its body and now lists them in its api, together with its additive and multiplicative operators. All five integer types also gain a `^` that takes a numeral as exponent; under walk the comparisons answer as before.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["overloading and dispatch", "coercion", "number types"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "FortressLibrary.fsi", "in": ["opr CMP(self, b", "opr >(self, b", "opr ^(self, b", "opr +(self, b"]},
+      {"file": "FortressLibrary.fss", "in": ["opr CMP(self, b", "opr >(self, b", "opr ^(self, b"]},
+      {"file": "FortressBuiltin.fss", "in": ["opr CMP(self, b", "opr >(self, b"]},
+      {"file": "IntegerOrderNumerals", "in": []}
+     ]
+    },
+    {
+     "short": "Checker over the one library refuses numeral IN a range, and (3).minimum",
+     "since": "A numeral tested with `IN` against a range built with `#` or `:`, and `(3).minimum` or `(3).maximum`, were accepted while `IntLiteral` was a `ZZ32` and are now refused. This is only the checker over the one library; the gaps are recorded and not repaired.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["numerals", "ranges", "coercion"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressBuiltin.fsi", "in": ["IntLiteral"]}, {"file": "FortressLibrary.fsi", "in": ["ZZ32"]}]
+    },
+    {
+     "short": "The one library's Integral api no longer declares unsigned; ZZ64 declares it",
+     "since": "`Integral`'s `unsigned(self): NN64` conflicted with `ZZ32`'s `unsigned(self): NN32` under the Return Type Rule. The api line is removed from `Integral` and stated on `ZZ64`; `ZZ32` keeps its own.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["number types", "overloading and dispatch"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fsi", "in": ["unsigned"]}]
+    },
+    {
+     "short": "The specification gives numerals without a radix point the one library's type IntLiteral",
+     "since": "The literals section now says that such a numeral has the type `IntLiteral`, and that the five integer types, `QQ` and `RR64` coerce from it; before, it described only numeral types that no library declares, and that older text still stands. The coercion chapter says the same for `RR64` alone, and the appendix of changes has a new entry. All three say that walk does not yet give a numeral this type.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["numerals", "coercion"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "literals.tex", "in": []}, {"file": "changes.tex", "in": []}, {"file": "conversions-coercions.tex", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "8/M",
+   "title": "The library's pairs without a common declaration, and slips",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-10-02",
+   "commits": ["0ae526b31a"],
+   "subject": "The one library's Meet Rule pairs inside one type are repaired by declarations on the meet, String's juxtaposition becomes three top-level operators, and its declared-type slips take the types their bodies answer",
+   "slug": "rung-library-meets",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-8.md:247",
+    "report": "explorations/compile-ladder/rung-library-meets/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-8/RECORD.md:116"]
+   },
+   "rows": [421, 483, 531],
+   "decisions": [],
+   "over": {"3be1fecd7f": 10, "d846e3644c": 1},
+   "files": {
+    "Library/FortressLibrary.fss": [
+     27,
+     16,
+     {
+      "map": 5,
+      "opr juxtaposition(a": 5,
+      "subarray": 4,
+      "seq": 4,
+      "opr juxtaposition(self, b": 3,
+      "shift": 2,
+      "opr BIG MAX[\\T extends StandardMax[\\T\\]\\](g": 2,
+      "opr BIG MINMAX[\\T extends StandardMinMax[\\T\\]\\]()": 2,
+      "Comprehension": 2,
+      "filter": 2,
+      "ConcreteRelationalPredicateCondition": 2,
+      "cond": 2,
+      "nest": 2,
+      "String": 1,
+      "ivmap": 1,
+      "copy": 1,
+      "SimpleMappedSeqGenerator": 1,
+      "SimpleNestedSeqGenerator": 1
+     }
+    ],
+    "Library/FortressLibrary.fsi": [
+     13,
+     10,
+     {
+      "opr juxtaposition(a": 5,
+      "opr CMP(self, other": 4,
+      "opr juxtaposition(self, b": 3,
+      "shift": 2,
+      "lift": 2,
+      "opr BIG MINMAX[\\T extends StandardMinMax[\\T\\]\\]()": 2,
+      "String": 1,
+      "map": 1,
+      "ivmap": 1,
+      "copy": 1
+     }
+    ],
+    "Library/RangeInternals.fsi": [4, 4, {"every": 4, "atMost": 4}],
+    "Library/RangeInternals.fss": [4, 4, {"every": 4, "atMost": 4}],
+    "Library/String.fss": [3, 3, {"splitWithOffsets": 2, "split": 2, "avFlat": 2}],
+    "Library/FlatString.fss": [2, 2, {"splitWithOffsets": 2, "split": 2}],
+    "Library/Random.fsi": [1, 1, {"UniformDistribution": 2}],
+    "Library/Random.fss": [1, 1, {"UniformDistribution": 2}]
+   },
+   "tests": [
+    "BigMinMax",
+    "ComprisesMeetCompiled",
+    "ComprisesMeetWalk",
+    "FlatStringSplit",
+    "LibraryMeetDeclarations",
+    "SequentialGeneratorMap",
+    "StringAvFlat",
+    "XXXComprisesMeetUncovered",
+    "XXXComprisesMeetUncoveredWalk",
+    "XXXFlatStringSplitRungL",
+    "XXXStringAvFlatRungV",
+    "XXXUniformDistributionRangeType",
+    "XXXUniformDistributionStridedRange"
+   ],
+   "mended": {"mended": 5},
+   "changes": [
+    {
+     "short": "Maybe, mutable arrays and two sequential generators declare methods they inherited from two parents",
+     "since": "The checker refuses a type that inherits two overlapping declarations of a method and has none of its own for the arguments they share (the Meet Rule). In the one library `Maybe` now declares `map` and `ivmap`, `StandardMutableArrayType` declares `copy`, `SimpleMappedSeqGenerator` declares `map`, and `SimpleNestedSeqGenerator` declares `map` and `nest`. Other such clashes are still refused, among them `cross`, `map` of the full sequential scalar ranges, and `isLeftZero` of `LexicographicReduction`.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["overloading and dispatch", "generators and reductions", "arrays"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": ["map", "ivmap", "copy", "nest"]}, {"file": "FortressLibrary.fsi", "in": ["map", "ivmap", "copy"]}]
+    },
+    {
+     "short": "One-library declarations take types that fit their bodies, parents and overrides",
+     "since": "The checker reported declarations of the one library whose types disagreed with their bodies, their parent traits or the methods that override them. `Array3.shift`, for example, was declared to return an array with two indices and is now declared with three. Also retyped are `every` and `atMost` of the one-sided ranges, `CMP` of `LessThan` and `GreaterThan` in the api, `filter`, `map` and `seq` of some generators, `subarray` of `Col` and `Row`, and the parameter of `lift` in the api, which the component still declares as `Any`.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["traits and objects", "ranges", "generators and reductions"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "FortressLibrary.fss", "in": ["filter", "seq", "shift", "subarray", "ConcreteRelationalPredicateCondition"]},
+      {"file": "FortressLibrary.fsi", "in": ["opr CMP(self, other", "lift", "shift"]},
+      {"file": "RangeInternals.fss", "in": ["every", "atMost"]},
+      {"file": "RangeInternals.fsi", "in": ["every", "atMost"]}
+     ]
+    },
+    {
+     "short": "String juxtaposition is three top-level operators, no longer methods of String",
+     "since": "In the one library, `a b` with a `String` on either side is now declared by top-level `opr juxtaposition` for `(Any, String)`, `(String, String)` and `(String, Any)`, with the same bodies. The earlier methods had `self` in different positions, a set the specification refuses and the checker reported.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["operators", "overloading and dispatch", "strings and characters"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "FortressLibrary.fss", "in": ["opr juxtaposition(a", "opr juxtaposition(self, b", "String"]},
+      {"file": "FortressLibrary.fsi", "in": ["opr juxtaposition(a", "opr juxtaposition(self, b", "String"]}
+     ]
+    },
+    {
+     "short": "walk refuses a UniformDistribution whose element type differs from its range's",
+     "since": "`UniformDistribution[\\T\\]` now takes a `FullRange[\\T\\]`, so `UniformDistribution[\\ZZ64\\](1:3)`, over a `ZZ32` range, is refused at construction. Before, it was accepted and handed out `ZZ32` values as `ZZ64`; over a strided range such as `2:8:3`, asking for the minimum or maximum still fails.",
+     "effect": "refused",
+     "seen": "walk",
+     "topics": ["static parameters", "ranges", "number types"],
+     "rows": [483],
+     "earlier": [],
+     "where": [{"file": "Random.fss", "in": ["UniformDistribution"]}, {"file": "Random.fsi", "in": ["UniformDistribution"]}]
+    },
+    {
+     "short": "walk runs split() and splitWithOffsets() on EmptyString and FlatString, always giving an empty generator",
+     "since": "On `EmptyString` and `FlatString`, `split()` now returns an empty `Generator[\\String\\]` and `splitWithOffsets()` an empty `Generator[\\(ZZ32,String)\\]`. Before, both were declared to return a `Maybe` of a generator of pairs, which is not what the trait `String` promises, and the call failed. A flat string is still not split: the result is empty whatever the string holds.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["strings and characters", "generators and reductions"],
+     "rows": [356],
+     "earlier": [],
+     "where": [{"file": "FlatString.fss", "in": ["split", "splitWithOffsets"]}, {"file": "String.fss", "in": ["split", "splitWithOffsets"]}]
+    },
+    {
+     "short": "BIG MAX of a generator is declared to return one element, not a pair",
+     "since": "In the one library, `BIG MAX` with a generator as its argument is now declared to return `T`; it was declared to return `(T,T)`, which its body never gave. The declaration of `BIG MAX` without an argument is unchanged. `BIG MINMAX` without an argument is also retyped, so that its reduction works on pairs `(T,T)`; this repairs only a part of what is known to be wrong there.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["generators and reductions", "operators"],
+     "rows": [472],
+     "earlier": [],
+     "where": [
+      {"file": "FortressLibrary.fss", "in": ["opr BIG MAX[\\T extends StandardMax[\\T\\]\\](g", "opr BIG MINMAX[\\T extends StandardMinMax[\\T\\]\\]()"]},
+      {"file": "FortressLibrary.fsi", "in": ["opr BIG MINMAX[\\T extends StandardMinMax[\\T\\]\\]()"]}
+     ]
+    },
+    {
+     "short": "walk runs the string statistics getter avFlat, which failed on its RR32 type",
+     "since": "The getter `avFlat` in `String.fss` divides a string's size by the number of its flat pieces. It is declared `RR32`, but its body computed an `RR64`, so reading it failed; the body now narrows the quotient to `RR32`.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["strings and characters", "number types"],
+     "rows": [531],
+     "earlier": [],
+     "where": [{"file": "String.fss", "in": ["avFlat"]}]
+    }
+   ]
+  },
+  {
+   "unit": "+2c697fe52e",
+   "title": "Appendix I's numeral entry names equality as the case where a numeral is not converted",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-10-02",
+   "commits": ["2c697fe52e"],
+   "subject": "Appendix I's numeral entry names equality as the case where a numeral is not converted",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {"Specification/appendices/changes.tex": [14, 6, {"The type of an integer numeral": 20}]},
+   "tests": [],
+   "mended": {},
+   "changes": [
+    {
+     "short": "Specification: a numeral beside an integer value is not converted under = and =/=",
+     "since": "The appendix entry on the type of an integer numeral said that a numeral beside an integer value is always converted to that type. It now says this happens only where no declaration applies without coercion; for = and =/= one does, so the compiled checker converts neither operand, and = compares them as rationals. The text also names the converted comparisons as <, ≤, > and ≥. No code or library changes.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["numerals", "coercion", "operators"],
+     "rows": [],
+     "earlier": [{"unit": "8", "how": "mends", "words": "The review's repair of climb batch 8, on its judge's ruling"}],
+     "where": [{"file": "changes.tex", "in": []}]
+    }
+   ]
+  }
+ ]
+}

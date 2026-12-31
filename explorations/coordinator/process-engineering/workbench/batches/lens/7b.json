@@ -1,0 +1,592 @@
+{
+ "batch": "7b",
+ "theme": {
+  "theme": "Overloads that differ in their type parameters: one rule for specification, checker, walk and library",
+  "aim": "The specification forbade overloads of one name to differ in their static parameters (type and size parameters), which neither walk nor the checker enforced. After Pavol's decision to drop that sentence, the batch was to write down the type group's 2011 model, make the checker and walk follow it, and repair the library's overloads that the checker refused.",
+  "came": "The specification states the new rules, the checker refuses two shapes that used to compile and then fail when run, and walk's choice between a generic and a plain function no longer depends on the order they are written in. All four rungs landed, and the checker's count fell from 75 to 59. Some library overloads are still refused, among them other pairs of `seq` and `String`'s own two juxtaposition declarations, and for walk's generic methods the order can still decide.",
+  "left": "The compiled path still cannot run some generic declarations beside plain ones that the specification allows, neither path yet picks the type argument the new text asks for when the value does not fix it, and walk now trusts `comprises` clauses that it never checks.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {
+  "plan": "explorations/coordinator/CLIMB-BATCH-7.md",
+  "record": "explorations/compile-ladder/climb-batch-7b/RECORD.md",
+  "review": "explorations/reviews/batch-7b-review.md"
+ },
+ "units": [
+  {
+   "unit": "7b/S",
+   "title": "The overloading chapters",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-09-30",
+   "commits": ["576b4c287c"],
+   "subject": "The specification's overloading chapters state the 2011 model the checker runs: overloads may differ in static parameters, and a declaration with static parameters is read over its instances",
+   "slug": "rung-spec-overloading",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-7.md:176",
+    "report": "explorations/compile-ladder/rung-spec-overloading/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-7b/RECORD.md:82"]
+   },
+   "rows": [19, 398, 412, 446, 478, 487, 489, 490, 491, 492, 496, 499, 508, 515, 516, 518],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "Specification/appendices/changes.tex": [
+     745,
+     21,
+     {
+      "Overloading with static parameters": 163,
+      "The proof of overloading resolution": 106,
+      "The Meet Rule for traits with comprises clauses": 103,
+      "Traits with comprises clauses read at the level of values": 95,
+      "The instance at which a dispatched declaration runs": 80,
+      "The implicit bound of a type parameter": 63,
+      "The inference of a call's static arguments": 59,
+      "Passages not yet revised": 39,
+      "The interpreter's choice of a coercion": 38,
+      "Changes Made by the 2026 Revival to the Working Draft": 9,
+      "The traits that extend a closed trait": 6,
+      "Instantiation exclusion": 5
+     }
+    ],
+    "Specification/advanced/overloading.tex": [248, 16, {"Declarations with Static Parameters": 122, "Meet Rule": 53, "Principles of Overloading": 51, "Coercion and Overloading Resolution": 38}],
+    "Specification/basic/overloading.tex": [131, 21, {"Overloading Resolution": 83, "Principles of Overloading": 30, "Applicability to Named Functional Calls": 28, "Applicability to Dotted Method Calls": 11}],
+    "Specification/appendices/overloading-function.tex": [102, 36, {"Proof of Overloading Resolution for Functions": 138}],
+    "Specification/basic/inference.tex": [28, 21, {"Type Inference": 32, "The Static Arguments of a Call": 17}],
+    "Specification/basic/conversions-coercions.tex": [40, 0, {"Coercion Resolution": 40}],
+    "Specification/basic/types-vals-vars.tex": [25, 2, {"Intersection and Union Types": 27}],
+    "Specification/basic/functions.tex": [19, 3, {"Abstract Function Declarations": 22}],
+    "Specification/appendices/future.tex": [20, 0, {"Functions and Overloading": 20}],
+    "Specification/basic/trait-parameters.tex": [13, 1, {"Type Parameters": 14}],
+    "Specification/basic/components/source-code.tex": [1, 1, {"Export Statements": 2}]
+   },
+   "tests": [
+    "CoercionBindRungC",
+    "CoercionMostSpecificRungC",
+    "CoercionRedispatchRungC",
+    "ComprisesMeetCompiled",
+    "DispatchRenamedArmRungG",
+    "DispatchSwappedArmRungG",
+    "DispatchZZ32ArmRungG",
+    "ExpectedTypeChoiceWrittenRungT",
+    "FirstLoadThreadsRungG",
+    "InferCoercionRungK",
+    "InferLoneUnionClosedTraitLink",
+    "InferSigmaWhole",
+    "IntegerMinMaxRungM",
+    "NatArgRungS",
+    "NatBigSizeWalk",
+    "NatKnownSizeArm",
+    "NatRtBigSize",
+    "NatRtClosure",
+    "NatRtMethBoth",
+    "NatRtTask",
+    "RR32MixedRungF",
+    "RR32SiblingRungV",
+    "ResultBoundsRungB",
+    "XXXCoercionAnyOverloadRungC",
+    "XXXCoercionStaticNarrowRungC",
+    "XXXCoercionStaticRungC",
+    "XXXCoercionTupleOverloadRungC",
+    "XXXComprisesMeetGenericTrait",
+    "XXXDispatchMethodArmRungG",
+    "XXXDispatchRenamedArmWalkRungG",
+    "XXXDispatchSwappedArmWalkRungG",
+    "XXXExpectedTypeChoiceRungT",
+    "XXXExpectedTypeFixRungT",
+    "XXXExpectedTypeFnChoiceRungT",
+    "XXXImplicitBoundAny",
+    "XXXInferContextKeepsFit",
+    "XXXInferLoneUnionClosedTrait",
+    "XXXInferResultOnlyAny",
+    "XXXInferResultOnlyCoerced",
+    "XXXInferUnionCoercedArg",
+    "XXXInferUnionInstanceArg",
+    "XXXInferredIntBindingRungT",
+    "XXXIntegerMaxNumRungM",
+    "XXXMaxNN32IntoZZ64RungM",
+    "XXXMethodStaticArgRungT",
+    "XXXNatBoundDisp",
+    "XXXNatValueNN32RungK",
+    "XXXNumeralBeyondWidthMax",
+    "XXXOprParamRungS",
+    "XXXRR32EqualityRungV",
+    "XXXTypeBoundDisp",
+    "XXXUnionMethodRungS",
+    "XXXUnionOfThreeRungK"
+   ],
+   "mended": {"mended": 5},
+   "changes": [
+    {
+     "short": "Specification allows overloads whose static parameters differ, generic beside plain ones",
+     "since": "The specification now says `f[\\T\\](x: T)` and `f(x: ZZ32)` may be declared together: a generic declaration applies when some instance fits, is compared over all its instances, and gets its type arguments only after being chosen. It used to demand identical static parameters, which neither walk nor the checker enforced. This changes text only.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["overloading and dispatch", "static parameters"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "overloading.tex", "in": []}, {"file": "changes.tex", "in": []}, {"file": "conversions-coercions.tex", "in": []}, {"file": "future.tex", "in": []}]
+    },
+    {
+     "short": "Specification states the validity rules for generic overloads, checking returns on every instance",
+     "since": "A new section gives the No Duplicates, Meet and Return Type Rules and exclusion for generic declarations, which the chapter's rules ignored before: with `trait Round extends Shape` and `object Circle extends Round`, `ident[\\T extends Shape\\](x: T): T` beside `ident(x: Round): Round` is not allowed, because for a `Circle` the second returns only a `Round`. The pair is allowed when the second is `ident[\\T extends Round\\](x: T): T`, but neither walk nor the compiled path runs that pair yet. A note names a restriction of the compiled path alone: where one of two declarations with equally many static parameters is more specific, their kinds must agree by position, and its return type must be a subtype of the other's when the parameters are matched by position.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["overloading and dispatch", "static parameters", "exclusion and comprises"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "overloading.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    },
+    {
+     "short": "Specification says at which type arguments a generic declaration runs after dispatch",
+     "since": "When dispatch reaches a generic declaration that the static call did not choose, each type parameter is now the intersection of its bounds, including those from argument values and the call's static type; before, nothing said. Neither path follows this where the value does not fix the parameter: both take the value's type. The compiled path also does not yet run the specification's `grab[\\X\\](t: Tag[\\X\\])` beside `grab(a: Any)` example.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["overloading and dispatch", "inference", "static parameters"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "overloading.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    },
+    {
+     "short": "Specification's Meet Rule accepts several declarations that together cover two parameter types' overlap",
+     "since": "Beside overlapping `f(S)` and `f(T)` the rule used to demand a declaration on exactly their intersection; now declarations whose parameter types are subtypes of both, and together hold every value of both, also satisfy it, for functions and functional methods, but not for dotted methods nor for choosing between coercions. A call whose argument's static type lies between a trait with a `comprises` clause and its listed types may then have several most specific declarations and is no error; its type is the intersection of their return types, stated only where these, and any more specific ones it may run, have no static parameters. The text allows such sets for generic declarations too, which the compiled checker still refuses.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["overloading and dispatch", "exclusion and comprises"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "overloading.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    },
+    {
+     "short": "Specification no longer equates the intersection of two `comprises` traits with a listed type",
+     "since": "With `S comprises {U, V}`, `T comprises {V, W}` and `U` excluding `W`, the text now says that every value of both `S` and `T` is a value of `V` (`V` \"covers\" the intersection); before, it said that `V` equals the intersection, which fails where a generic trait stands unlisted between them. In the same way the concrete declarations of an abstract function must together hold every value of its argument type, where the union of their argument types had to equal it; top-level abstract functions run on neither path. Covering makes no type a subtype of another.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["exclusion and comprises", "type forms", "functions and closures"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "types-vals-vars.tex", "in": []}, {"file": "functions.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    },
+    {
+     "short": "Specification's overloading proof now claims one most specific declaration only at run time",
+     "since": "The proof appendix admits several most specific declarations for a static call, and proves that the run-time choice is unique and that its return type fits theirs. It covers only functions without static parameters and calls without coercion. It assumes `comprises` clauses hold across components, which the compiled checker does not yet enforce.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["overloading and dispatch", "exclusion and comprises"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "overloading-function.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    },
+    {
+     "short": "Specification gives a type parameter without extends the bound Any, not Object",
+     "since": "In `f[\\T\\]`, `T` is now bounded by `Any`, as the library and walk take it; the compiled path still takes `Object` for a program's own declarations. The ban on overloading a function whose one parameter is a bare type parameter now applies only where `extends Any` is written.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["static parameters", "overloading and dispatch"],
+     "rows": [],
+     "earlier": [{"unit": "N/T", "how": "finishes", "words": "Batch N's rung T names `Any` as the bound its chapter assumes, in its callout, and leaves the sentence to this rung"}],
+     "where": [{"file": "trait-parameters.tex", "in": []}, {"file": "overloading.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    },
+    {
+     "short": "Specification infers the bound, not a union, when arguments share no narrowest type",
+     "since": "Where a type parameter is the whole type of several parameters and there is no narrowest type that all their arguments fit or convert to, the specification now gives it its bound, narrowed by any expected type, instead of the union of the argument types: `f[\\T extends Number\\](x: T, y: T)` called with a `ZZ64` and an `RR64` takes `Number`. Both paths already do so for such a written bound. Without an `extends` clause the text gives `Any`, but the compiled path still takes the union, and walk the narrowest named common supertype of the values' types.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["inference", "static parameters"],
+     "rows": [],
+     "earlier": [{"unit": "N/T", "how": "replaces", "words": "the inference chapter batch N's rung T wrote gives a lone type parameter with no narrowest candidate"}],
+     "where": [{"file": "inference.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    },
+    {
+     "short": "Specification notes that walk chooses coercions from run-time values",
+     "since": "A note in the coercion chapter says that walk, which has no static types, departs from the rule that coercions are chosen statically: in the chapter's example, `f(c)` with `c: C = D` runs `f(A)` by a coercion from the static type `C` and gives 3, but walk finds that the value `D` fits `f(B)` and answers 4. The rule, walk and the compiled path, which follows the rule, are unchanged. The note says that walk is to follow the rule once the compiled checker checks the programs it runs and walk takes over the coercions the checker inserts.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["coercion", "overloading and dispatch"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "conversions-coercions.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "7b/C",
+   "title": "The checker's return-type rule over every instance",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-09-30",
+   "commits": ["e2f1aa7e8b"],
+   "subject": "The compiled checker checks the Return Type Rule over every instance and answer 9's positional rule, and accepts the Meet Rule's comprises example by a coverage check",
+   "slug": "rung-return-type-rule",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-7.md:229",
+    "report": "explorations/compile-ladder/rung-return-type-rule/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-7b/RECORD.md:25"]
+   },
+   "rows": [398, 487, 491, 492, 494, 495, 496, 499, 516],
+   "decisions": [],
+   "over": {"3f297441c3": 2, "8dc1a74d97": 1},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/scala_src/overloading/OverloadingOracle.scala": [
+     126,
+     5,
+     {
+      "forcedArgs": 28,
+      "coversOverlap": 27,
+      "satisfiesPositionalRule": 24,
+      "OverloadingOracle": 23,
+      "listed": 10,
+      "positions": 5,
+      "asType": 4,
+      "covered": 3,
+      "own": 1,
+      "ground": 1,
+      "canon": 1,
+      "conj": 1,
+      "empty": 1
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala": [
+     63,
+     21,
+     {
+      "checkExprFunctionals": 22,
+      "typedApplication": 13,
+      "checkApplication": 12,
+      "Functionals": 11,
+      "typedApplicationOfArg": 8,
+      "tieType": 6,
+      "sameTypes": 5,
+      "kept": 2,
+      "paramTypes": 2,
+      "callType": 2,
+      "minimal": 1
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala": [22, 1, {"coverageRule": 13, "returnTypeCheck": 4, "validOverloadingInner": 3, "OverloadingChecker": 3}]
+   },
+   "tests": [
+    "ComprisesBetweenTwoClosed",
+    "ComprisesMeetCompiled",
+    "ComprisesMeetFunctionalMethod",
+    "CoverageReturnBad",
+    "CoverageReturnExpected",
+    "CoverageReturnGood",
+    "CoverageReturnGoodReversed",
+    "GenericBesidePlainStaticLink",
+    "GenericBesidePlainZZ32Link",
+    "GenericInstanceUnfixedLink",
+    "GenericPositionalBoxLink",
+    "GenericPositionalFixedLink",
+    "InferLoneBound",
+    "OverloadBoundNamesForced",
+    "OverloadExistentialMeetLink",
+    "OverloadGenericAgreeByPosition",
+    "OverloadGenericBesidePlain",
+    "OverloadTwoGenericBareLink",
+    "XXXComprisesMeetCompiled",
+    "XXXComprisesMeetFunctionalMethodUncovered",
+    "XXXComprisesMeetNoCover",
+    "XXXComprisesMeetUncovered",
+    "XXXComprisesMeetUnexcluded",
+    "XXXCoverageReturnBad",
+    "XXXCoverageReturnGenericFamily",
+    "XXXCoverageReturnInferred",
+    "XXXCoverageReturnMethodCall",
+    "XXXGenericBesidePlainStatic",
+    "XXXGenericBesidePlainZZ32",
+    "XXXGenericInstanceUnfixed",
+    "XXXGenericPositionalBox",
+    "XXXGenericPositionalFixed",
+    "XXXInferLoneBoundUnion",
+    "XXXInferLoneUnbounded",
+    "XXXOverloadExistentialMeet",
+    "XXXOverloadPermutedStaticParams",
+    "XXXOverloadReturnEveryInstance",
+    "XXXOverloadReturnObjectDomain",
+    "XXXOverloadTwoGenericBare"
+   ],
+   "mended": {"mended": 4},
+   "changes": [
+    {
+     "short": "Checker refuses a generic overload whose return type fails for some type argument",
+     "since": "With `trait S end`, the compiled checker refuses `f[\\T\\](x: T): T` beside `f(x: S): S`, because for a `T` below `S` the second returns too wide a type. Before, it tried only one choice of `T` and accepted the pair, and the JVM then rejected the class (\"Bad return type\"); walk already refused it. It is stricter than the published rule in one case: the pair is also refused where `S` is an object, which has no subtypes that could go wrong.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "static parameters"],
+     "rows": [536],
+     "earlier": [{"unit": "N", "how": "finishes", "words": "This rung generalises it to every static parameter the domains do not force."}],
+     "where": [{"file": "OverloadingOracle.scala", "in": ["forcedArgs", "OverloadingOracle"]}]
+    },
+    {
+     "short": "Checker refuses overloads and overrides whose return types disagree on static parameter order",
+     "since": "If a trait's method `sub[\\U, V\\](m: ZZ32)` returns a type with the arguments `[\\U, V\\]`, an override that returns `Dn[\\V, U\\]` is now a static error. Before, it compiled, and the run died with `ClassCastException`; walk already refused it. The rule compares any two overloads of which one is more specific, functions too, and also wants static parameters of the same kinds in the same positions, but only where both declare equally many static parameters of their own.",
+     "effect": "refused",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "static parameters", "traits and objects"],
+     "rows": [398],
+     "earlier": [],
+     "where": [{"file": "OverloadingOracle.scala", "in": ["satisfiesPositionalRule"]}, {"file": "OverloadingChecker.scala", "in": ["returnTypeCheck"]}]
+    },
+    {
+     "short": "Checker accepts overlapping overloads if comprises clauses show that others take every shared value",
+     "since": "With `S comprises {U, V}`, `T comprises {V, W}`, and `U` and `W` excluding each other, the compiled checker accepts `f(x: S)`, `f(x: T)` and `f(x: V)` together: every value that is both an `S` and a `T` is a `V`. Before, it refused them as an invalid overloading. This holds for functions and functional methods without static parameters, not for dotted methods or generic declarations; for functional methods, the trait or object that provides the two must also provide the third. Walk is not changed here.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "exclusion and comprises", "traits and objects"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "OverloadingOracle.scala", "in": ["coversOverlap", "listed", "covered", "empty"]},
+      {"file": "OverloadingChecker.scala", "in": ["coverageRule", "validOverloadingInner"]}
+     ]
+    },
+    {
+     "short": "Checker gives a call that fits two overloads equally well both return types",
+     "since": "Take `f(x: S)`, `f(x: T)` and `f(x: V)`, where the comprises clauses of `S` and `T` show that every value of both is a `V`. A call whose argument is known to be an `S` and a `T`, but not a `V`, now has the intersection of the return types of `f(x: S)` and `f(x: T)`. Until this change the checker refused such a set of overloads, and its rule for typing a call would have taken only one of the two types. It applies only where no overload of the name has static parameters and the two need no coercion; a method call on such a result still fails in code generation, and passing it to a generic function can still be refused.",
+     "effect": "runs",
+     "seen": "compiled",
+     "topics": ["overloading and dispatch", "type forms", "exclusion and comprises"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "Functionals.scala", "in": ["typedApplication", "tieType", "callType", "minimal", "checkExprFunctionals"]}]
+    }
+   ]
+  },
+  {
+   "unit": "7b/W",
+   "title": "Walk's choice of a declaration",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-09-30",
+   "commits": ["8f7e183d49"],
+   "subject": "Walk chooses between a generic declaration and a plain one on their declared domains, dispatches a converted call again, and loads the overload sets the checker accepts through comprises clauses",
+   "slug": "rung-walk-dispatch",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-7.md:285",
+    "report": "explorations/compile-ladder/rung-walk-dispatch/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-7b/RECORD.md:141"]
+   },
+   "rows": [157, 159, 395, 424, 478, 487, 491, 492, 509, 516],
+   "decisions": [],
+   "over": {},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java": [
+     436,
+     4,
+     {
+      "OverloadedFunction": 112,
+      "overlapCoveredBy": 56,
+      "overlapPieces": 46,
+      "validOnDeclaredDomains": 31,
+      "genericOverlapCovered": 29,
+      "convertedCall": 19,
+      "instanceHolding": 17,
+      "someBelow": 12,
+      "overlapCovered": 11,
+      "declaredBelow": 11,
+      "memoDeclaredBelow": 11,
+      "staticParamsNamed": 9,
+      "moreSpecificDeclaration": 9,
+      "TypeOnly": 7,
+      "bestMatchInternal": 6,
+      "forVarTypeOnly": 5,
+      "forIntRefOnly": 5,
+      "forBoolRefOnly": 5,
+      "declaredDomain": 5,
+      "getString": 5,
+      "hasRest": 4,
+      "ownGeneric": 4,
+      "type": 4,
+      "seqv": 4,
+      "stableDomain": 4
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/GenericFunctionOrMethod.java": [12, 1, {"compare": 13}],
+    "Specification/basic/inference.tex": [4, 3, {"The Static Arguments of a Call": 7}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/MakeInferenceSpecific.java": [5, 0, {"forAnyType": 4, "MakeInferenceSpecific": 1}]
+   },
+   "tests": [
+    "ComprisesCoverReturn",
+    "ComprisesMeetViaExclusion",
+    "ComprisesMeetWalk",
+    "DispatchConvertedAgain",
+    "DispatchDeclaredDomain",
+    "DispatchMeetBesideGeneric",
+    "DispatchWrittenStaticArgWalk",
+    "GenericOverloadBoundsApart",
+    "GenericReturningAny",
+    "InferLoneBoundWalk",
+    "XXXComprisesCoverReturnWrong",
+    "XXXComprisesMeetUncovered",
+    "XXXComprisesMeetWalk",
+    "XXXDispatchGenericMethodBesidePlain",
+    "XXXGenericBesidePlainReturnParam",
+    "XXXGenericBesidePlainReturnRule",
+    "XXXGenericBesidePlainTwoBounds",
+    "XXXInferLoneUnboundedWalk",
+    "XXXInferLoneUnionWalk",
+    "XXXInferResultOnlyAny",
+    "XXXInferResultOnlyCoerced",
+    "XXXOverloadExistentialMeetWalk"
+   ],
+   "mended": {"mended": 6},
+   "changes": [
+    {
+     "short": "walk chooses between a generic and a plain function by declared parameter types",
+     "since": "With `describe[\\T extends Shape\\](x: T)` beside `describe(x: Circle)`, where `Circle` extends `Shape`, a `Circle` now runs the `Circle` declaration under walk, in whichever order the two are written; before, the generic one ran if it was written first. Two generic functions that load together are now compared by their declared types too. Generic dotted methods and generic functional methods are still compared by the types they take on in the call, so there the order can still decide.",
+     "effect": "answer",
+     "seen": "walk",
+     "where": [{"file": "OverloadedFunction.java", "in": ["bestMatchInternal", "moreSpecificDeclaration", "declaredBelow", "instanceHolding"]}],
+     "topics": ["overloading and dispatch", "static parameters"],
+     "rows": [],
+     "earlier": []
+    },
+    {
+     "short": "walk loads more pairs of a generic and a plain function of one name",
+     "since": "`op[\\T extends Number\\](a: T, b: T)` beside `op(a: ZZ64, b: ZZ64)` was refused at load and now loads, because the parameter types of one lie inside those of the other and its return type is a subtype of the other's. A pair that only overlaps can load if a further plain declaration handles the overlap, as `op(a: ZZ32, b: Number)` does for that generic beside `op(a: ZZ32, b: Any)`. Two generic functions still need a pair of parameter types that exclude each other, and some valid pairs of a generic and a plain one are still refused, for example some whose return type mentions the type parameter.",
+     "effect": "runs",
+     "seen": "walk",
+     "where": [{"file": "OverloadedFunction.java", "in": ["validOnDeclaredDomains", "genericOverlapCovered", "overlapCoveredBy"]}],
+     "topics": ["overloading and dispatch", "static parameters"],
+     "rows": [],
+     "earlier": []
+    },
+    {
+     "short": "walk dispatches again after a chosen generic function converts an argument",
+     "since": "With `op[\\T extends Number\\](a: T, b: T)` beside `op(a: ZZ64, b: ZZ64)`, a call with a `ZZ32` and a `ZZ64` converts the `ZZ32` and then chooses again, so the plain `ZZ64` declaration runs. Before, walk refused this pair at load, and in a set that did load the generic function itself ran with the converted argument. Calls of overloaded methods are still not dispatched again.",
+     "effect": "answer",
+     "seen": "walk",
+     "where": [{"file": "OverloadedFunction.java", "in": ["convertedCall", "bestMatchInternal"]}],
+     "topics": ["overloading and dispatch", "coercion"],
+     "rows": [],
+     "earlier": []
+    },
+    {
+     "short": "walk loads two overlapping functions when others handle each shared case that `comprises` allows",
+     "since": "With `trait S comprises {U, V}`, `trait T comprises {V, W}` and objects `U`, `V`, `W` of which only `V` extends both, `f(s: S)`, `f(t: T)` and `f(v: V)` now load together; before, walk refused `S` beside `T` as unrelated types, although `f(v: V)` handles all they share. This holds for functions without static parameters, not for functional or dotted methods. Walk does not check that no unlisted type extends such a trait.",
+     "effect": "runs",
+     "seen": "walk",
+     "where": [{"file": "OverloadedFunction.java", "in": ["overlapCovered", "overlapCoveredBy", "overlapPieces"]}],
+     "topics": ["overloading and dispatch", "exclusion and comprises"],
+     "rows": [492],
+     "earlier": [{"unit": "7b/C", "how": "finishes", "words": "row 492 closing with rung C's half"}]
+    },
+    {
+     "short": "walk runs generic functions declared to return Any",
+     "since": "A generic such as `peek[\\X\\](t: Tag[\\X\\]): Any` used to die under walk with \"Missing visitor\", or, beside a plain declaration, was silently passed over so the plain one ran. The same generic declared to return `Object` already ran. Of the return types that a program can write, only those with dimensions or units are still not handled there, and walk has no dimensions.",
+     "effect": "runs",
+     "seen": "walk",
+     "where": [{"file": "MakeInferenceSpecific.java", "in": ["forAnyType"]}],
+     "topics": ["static parameters", "type forms", "overloading and dispatch"],
+     "rows": [157],
+     "earlier": []
+    },
+    {
+     "short": "walk keeps same-named static parameters of different overloads apart by bound",
+     "since": "Two overloads that each call a static parameter `T`, with different `extends` bounds, no longer read each other's bound under walk. Before, whether such a set loaded could depend on the parameter's name and the order of the declarations.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["static parameters", "overloading and dispatch"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "GenericFunctionOrMethod.java", "in": ["compare"]}]
+    },
+    {
+     "short": "the specification's interpreter note says walk compares declared types and redispatches",
+     "since": "The note in the chapter on inferring static arguments used to say that walk does neither. It now says that walk compares generic declarations by their declared parameter types, except generic dotted methods, and chooses again after converting an argument, except in a call of an overloaded method. It still says that walk does not fix a type parameter from the expected type.",
+     "effect": "text",
+     "seen": "none",
+     "where": [{"file": "inference.tex", "in": []}],
+     "topics": ["inference", "overloading and dispatch"],
+     "rows": [],
+     "earlier": [{"unit": "7b/S", "how": "replaces", "words": "corrected rung S's interpreter callout to what walk now does"}]
+    }
+   ]
+  },
+  {
+   "unit": "7b/L",
+   "title": "The library's refused overload families",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-09-30",
+   "commits": ["070ef39e54"],
+   "subject": "The one library's refused overload families are repaired by its own exclusions, two api headers say what their components say, and TotalComparison gains the StandardMinMax parent",
+   "slug": "rung-overload-families",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-7.md:324",
+    "report": "explorations/compile-ladder/rung-overload-families/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-7b/RECORD.md:191"]
+   },
+   "rows": [421, 461, 478, 484],
+   "decisions": [],
+   "over": {"3be1fecd7f": 8},
+   "files": {
+    "Library/FortressLibrary.fss": [11, 2, {"openRange": 7, "TotalComparison": 2, "StandardMin": 1, "StandardMax": 1, "SequentialGenerator": 1, "FilterGenerator": 1}],
+    "Library/FortressLibrary.fsi": [
+     8,
+     2,
+     {"TotalComparison": 2, "PossibleReductionPair": 2, "StandardMin": 1, "StandardMax": 1, "SequentialGenerator": 1, "FilterGenerator": 1, "Range": 1, "String": 1}
+    ],
+    "Library/RangeInternals.fsi": [0, 6, {"openRangeHelper": 6}],
+    "Library/RangeInternals.fss": [0, 6, {"openRangeHelper": 6}]
+   },
+   "tests": ["LibraryOverloadFamilies", "XXXFunctionalMethodMeetPerProvider", "XXXGenericTraitExcludesKindEnv", "XXXInferTwoCommonParentsWalk", "XXXTypecaseNoMatchWalk"],
+   "mended": {"mended": 2},
+   "changes": [
+    {
+     "short": "BIG MIN and BIG MAX over TotalComparison values run again under walk",
+     "since": "`TotalComparison` (`LessThan`, `EqualTo`, `GreaterThan`) now extends `StandardMinMax[\\TotalComparison\\]` as well as `Comparison`, so `BIG MAX` over such values answers where walk refused it. Generic code bounded by `StandardMin` or `StandardMax` now also takes these values.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["generators and reductions", "traits and objects", "operators"],
+     "rows": [461],
+     "earlier": [{"unit": "7/H", "how": "finishes", "words": "`TotalComparison` stays as batch 7's rung H landed it"}],
+     "where": [
+      {"file": "FortressLibrary.fss", "in": ["TotalComparison"]},
+      {"file": "FortressLibrary.fsi", "in": ["TotalComparison"]},
+      {"file": "LibraryOverloadFamilies", "in": []}
+     ]
+    },
+    {
+     "short": "The checker accepts the library's array MIN, MAX and seq beside other traits' declarations",
+     "since": "`StandardMin`, `StandardMax`, `SequentialGenerator` and `FilterGenerator` now exclude `HasRank`, the arrays' parent trait, so no type may extend both. The checker had refused the library's `MIN` and `MAX` of an array and a number beside those of `StandardMin` and `StandardMax`, and `seq` of `ReadableArray` beside `seq` of the two generator traits, because a type could have been both. Other pairs of `seq` declarations are still refused.",
+     "effect": "accepted",
+     "seen": "none",
+     "where": [
+      {"file": "FortressLibrary.fsi", "in": ["StandardMin", "StandardMax", "SequentialGenerator", "FilterGenerator"]},
+      {"file": "FortressLibrary.fss", "in": ["StandardMin", "StandardMax", "SequentialGenerator", "FilterGenerator"]}
+     ],
+     "topics": ["exclusion and comprises", "overloading and dispatch", "arrays"],
+     "rows": [],
+     "earlier": []
+    },
+    {
+     "short": "Library api headers of Range and PossibleReductionPair match their component's, String's only partly",
+     "since": "In the api, `Range` now excludes `Number` and `String`, `PossibleReductionPair[\\R\\]` extends `Condition[\\PossibleReductionPair[\\R\\]\\]` instead of `Condition[\\SomeReductionPair[\\R\\]\\]`, and `String` excludes `AnyMultiplicativeRing`; the component said so already. With `String`'s clause the checker no longer refuses its juxtaposition beside that of `MultiplicativeRing`, but it still refuses `String`'s own two juxtaposition declarations beside each other. `String`'s api header still leaves out part of the component's `excludes` clause and differs in `extends`, and some other headers, such as `Condition` and `Maybe`, still differ.",
+     "effect": "accepted",
+     "seen": "none",
+     "where": [{"file": "FortressLibrary.fsi", "in": ["String", "Range", "PossibleReductionPair"]}],
+     "topics": ["apis and linking", "exclusion and comprises", "overloading and dispatch"],
+     "rows": [],
+     "earlier": []
+    },
+    {
+     "short": "openRange picks its range by typecase; the openRangeHelper overloads are removed",
+     "since": "The library's `openRange[\\I\\]()` now uses a `typecase` for `ZZ32` and its pairs and triples, instead of three `openRangeHelper` overloads that the checker refused. For another index type such as `ZZ64`, walk still fails, now with a \"typecase match failure\" `ProgramError` that `catch e MatchFailure` does not catch.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["ranges", "overloading and dispatch", "typecase"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "FortressLibrary.fss", "in": ["openRange"]},
+      {"file": "RangeInternals.fss", "in": ["openRangeHelper"]},
+      {"file": "RangeInternals.fsi", "in": ["openRangeHelper"]}
+     ]
+    }
+   ]
+  }
+ ]
+}

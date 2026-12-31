@@ -1,0 +1,680 @@
+{
+ "batch": "9",
+ "theme": {
+  "theme": "Walk follows the decided typing rules; the one library's range and string errors are repaired",
+  "aim": "Walk was to follow rules already decided: a type parameter that nothing at a call fixes takes its declared bound, and a closed trait's extenders are checked when a program loads. Beside it, the one library's range and string code was to lose the errors that stand between it and the compiled path.",
+  "came": "Walk now does both, with some cases left out, and a `typecase` that matches nothing throws an exception the program can catch. The checker's errors in the one library's declarations fell from 56 to 1 and those in its whole code from 565 to 340; many range and string operations that used to die now run, among them string slices with a stride. `SUM` with no type written still fails under walk, so the smoke test `claude_demo.fss` and the team's demos that use it were not brought back.",
+  "left": "Open were the type an unwritten `SUM` should take, the three `extends Object` bounds waiting for the head's word (18 errors), and the remaining 340 errors, 71 of them in the arrays.",
+  "by": "Opus at low, reader-batch.md@f5736b7d53"
+ },
+ "by": "Sonnet at medium, reader-rung.md@f5736b7d53, reader-batch.md@f5736b7d53; mended by Opus at high, mender.md@0c1d2f30ac",
+ "sources": {
+  "plan": "explorations/coordinator/CLIMB-BATCH-9.md",
+  "record": "explorations/compile-ladder/climb-batch-9/RECORD.md",
+  "review": "explorations/reviews/batch-9-review.md"
+ },
+ "units": [
+  {
+   "unit": "9/W",
+   "title": "Walk gives an open type parameter its bound",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-10-03",
+   "commits": ["669b77d03d"],
+   "subject": "Walk instantiates a type parameter that nothing at a call fixes at its declared bound, throws MatchFailure from a typecase that matches nothing, and runs generic functional methods",
+   "slug": "rung-walk-instance",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-9.md:93",
+    "report": "explorations/compile-ladder/rung-walk-instance/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-9/RECORD.md:33"]
+   },
+   "rows": [21, 157, 424, 516, 553, 555, 558, 567],
+   "decisions": [],
+   "over": {"0416821881": 15},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/EvaluatorBase.java": [
+     257,
+     36,
+     {
+      "EvaluatorBase": 70,
+      "inferWithCoercionOrFail": 36,
+      "instanceOf": 34,
+      "inferByUnification": 33,
+      "boundAtInstances": 23,
+      "fixedThroughBounds": 17,
+      "joinPut": 15,
+      "traceInstance": 14,
+      "BoundingIntervals": 9,
+      "narrowest": 7,
+      "typesOf": 6,
+      "bigOperator": 6,
+      "boundOf": 5,
+      "selfBounded": 5,
+      "allSubtypes": 5,
+      "inferAndInstantiateGenericFunction": 4
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/GenericFunctionalMethod.java": [
+     107,
+     3,
+     {
+      "newClosure": 22,
+      "OwnClosure": 15,
+      "GenericFunctionalMethod": 13,
+      "Own": 11,
+      "equals": 10,
+      "getApplicableClosure": 9,
+      "getStaticParams": 7,
+      "applyInnerPossiblyGeneric": 5,
+      "toString": 5,
+      "getSelfParameterIndex": 4,
+      "getSelfParameterType": 4,
+      "hashCode": 4
+     }
+    ],
+    "Specification/appendices/changes.tex": [70, 0, {"The inference of a call's static arguments": 70}],
+    "Specification/basic/inference.tex": [42, 11, {"The Static Arguments of a Call": 32, "A Numeral Whose Conversions Tie": 21}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/Evaluator.java": [2, 2, {"forTypecase": 4}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/types/FTraitOrObjectOrGeneric.java": [3, 1, {"initializeFunctionalMethods": 4}]
+   },
+   "tests": [
+    "GenericFunctionalMethodSelfSecondLink",
+    "GenericFunctionalMethodWalk",
+    "GenericTraitGenericFunctionalMethodWalk",
+    "InferDependentBoundLink",
+    "InferLoneUnboundedWalk",
+    "InferTwoCommonParentsWalk",
+    "InferUnfixedBoundWalk",
+    "TypecaseNoMatchWalk",
+    "XXXDispatchTwoCommonParentsWalk",
+    "XXXGenericFunctionalMethodSelfSecond",
+    "XXXGenericTraitGenericFunctionalMethodWalk",
+    "XXXInferContravariantWalk",
+    "XXXInferDependentBound",
+    "XXXInferLoneUnboundedWalk",
+    "XXXInferSeveralBoundsWalk",
+    "XXXInferThroughBoundWalk",
+    "XXXInferTwoCommonParentsWalk",
+    "XXXInferUntypedLambdaResultWalk",
+    "XXXTypecaseNoMatchUncheckedWalk",
+    "XXXTypecaseNoMatchWalk"
+   ],
+   "mended": {"mended": 4},
+   "changes": [
+    {
+     "short": "walk gives a function's type parameter that nothing fixes its bound, not BottomType",
+     "since": "A call `mkN()` of a function declared `mkN[\\T extends Number\\]()` now runs with `T` as `Number`, and `mkU()` of `mkU[\\T\\]()` with `T` as `Any`; both were `BottomType`. Still `BottomType` are a parameter whose bound mentions itself, a big operator's parameters (so `SUM[j <- 0#4] j` with no static argument written still fails), and one with several bounds of which none is a subtype of the others. So are a parameter that only the result of a function expression without a declared return type would fix, and one that an argument bounds only from above; generic methods called with a dot are unchanged.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["inference", "static parameters"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "EvaluatorBase.java", "in": ["instanceOf", "boundAtInstances", "fixedThroughBounds", "boundOf", "bigOperator"]}]
+    },
+    {
+     "short": "walk runs generic calls whose arguments share several minimal common supertypes",
+     "since": "With `same[\\T\\](a: T, b: T)` and two objects that both extend `Red` and `Round`, walk now runs the call with `T` at its declared bound (`Any` if none); before, it stopped with \"Join(...) not a singleton\". This does not hold where the bound mentions the parameter itself or several bounds cannot be intersected, and when choosing among overloaded declarations walk still passes over such a generic one if another applies without coercion.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["inference", "overloading and dispatch"],
+     "rows": [555],
+     "earlier": [],
+     "where": [{"file": "EvaluatorBase.java", "in": ["BoundingIntervals", "joinPut", "inferWithCoercionOrFail", "inferByUnification"]}]
+    },
+    {
+     "short": "walk binds a type parameter to its bound, not the arguments' nearest common supertype",
+     "since": "For `pick[\\T\\](a: T, b: T)` called with a `ZZ64` and an `RR64`, where `T` is the whole type of both parameters, walk now takes `T` as `Any`; before, it took the arguments' narrowest named common supertype, `Number`. With `T extends Number` it took `Number` already. A type that the arguments have or convert to still wins if it is narrowest, and a parameter whose bound mentions a static parameter, or whose several bounds walk cannot intersect, is bound as before.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["inference", "static parameters"],
+     "rows": [516],
+     "earlier": [],
+     "where": [{"file": "EvaluatorBase.java", "in": ["inferWithCoercionOrFail", "narrowest", "selfBounded", "allSubtypes"]}]
+    },
+    {
+     "short": "walk runs functional methods that declare static parameters of their own",
+     "since": "With `trait Gen[\\E\\]` declaring `gen[\\R\\](self, x: E, f: E -> R): R`, the call `gen[\\String\\](p, 3, f)` now runs for an object `p` that extends `Gen[\\ZZ32\\]` and a function `f` from `ZZ32` to `String`, also where the object overrides the method. Before, walk stopped with \"Missing type R\" (or \"Missing type G\" for the override). Such a method of a trait without static parameters failed under walk too, and now runs.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["traits and objects", "static parameters", "overloading and dispatch"],
+     "rows": [567],
+     "earlier": [],
+     "where": [
+      {"file": "GenericFunctionalMethod.java", "in": ["newClosure", "OwnClosure", "Own", "getStaticParams", "getApplicableClosure"]},
+      {"file": "FTraitOrObjectOrGeneric.java", "in": ["initializeFunctionalMethods"]}
+     ]
+    },
+    {
+     "short": "walk throws a catchable MatchFailure when no typecase clause matches",
+     "since": "A `typecase` with no matching clause and no `else` now throws `MatchFailure`, so `catch e MatchFailure` handles it. Before, walk ended the run with the error \"typecase match failure\", which the program could not catch.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["typecase", "exceptions and exits"],
+     "rows": [558],
+     "earlier": [],
+     "where": [{"file": "Evaluator.java", "in": ["forTypecase"]}]
+    },
+    {
+     "short": "The specification lists where walk's type inference departs from its rule",
+     "since": "The inference chapter's two notes on the interpreter and their Appendix I entry now describe walk's new rule. They name each case where walk still differs, some kept by decision and others recorded as defects.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["inference"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "inference.tex", "in": []}, {"file": "changes.tex", "in": []}]
+    },
+    {
+     "short": "A Java property makes walk log type parameters that now take their declared bound",
+     "since": "A developer can set the system property `fortress.inference.trace` to a file name. Walk then appends a line for each type parameter that a generic call now binds to its declared bound and that walk bound otherwise before this change, to `BottomType` or to a common supertype of the arguments. The line gives the type before and after.",
+     "effect": "work",
+     "seen": "none",
+     "topics": ["inference"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "EvaluatorBase.java", "in": ["traceInstance", "typesOf"]}]
+    }
+   ]
+  },
+  {
+   "unit": "9/K",
+   "title": "Walk checks a closed trait at load, and a test key for refusals",
+   "kind": "agreement",
+   "landed": "landed",
+   "date": "2026-10-03",
+   "commits": ["7ed2a83878"],
+   "subject": "Walk checks at load the comprises clauses of the program's main component and reads a generic beside a plain declaration for every shape of static parameter; its harness names an expected refusal at load",
+   "slug": "rung-walk-load-check",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-9.md:136",
+    "report": "explorations/compile-ladder/rung-walk-load-check/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-9/RECORD.md:63"]
+   },
+   "rows": [22, 487, 534, 544, 549, 551, 552],
+   "decisions": [],
+   "over": {"8f7e183d49": 17},
+   "files": {
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/BuildEnvironments.java": [
+     306,
+     0,
+     {
+      "ComprisesCheck": 58,
+      "termOf": 57,
+      "ineligible": 20,
+      "check": 18,
+      "Term": 16,
+      "Declared": 15,
+      "closedAndCovered": 13,
+      "BuildEnvironments": 12,
+      "subtype": 11,
+      "Extension": 10,
+      "listedBy": 10,
+      "supertypesOf": 10,
+      "with": 8,
+      "equals": 7,
+      "below": 7,
+      "named": 7,
+      "hashCode": 6,
+      "self": 6,
+      "checkComprisesClauses": 5,
+      "name": 5
+     }
+    ],
+    "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java": [113, 28, {"intersectionPieces": 52, "genericOverlapCovered": 45, "OverloadedFunction": 27, "overlapCoveredBy": 12, "overlapCovered": 4}],
+    "ProjectFortress/src/com/sun/fortress/interpreter/Driver.java": [2, 0, {"evalComponent": 1}]
+   },
+   "tests": [
+    "ComprisesEligibleExtenders",
+    "ComprisesGenericChildUnlistedExtender",
+    "ComprisesUnlistedExtender",
+    "FileTests",
+    "GenericBesidePlainOverlapShapes",
+    "GenericBesidePlainTwoBounds",
+    "XXXComprisesGenericChildAcrossComponents",
+    "XXXComprisesLibraryTraitUnlistedExtender",
+    "XXXComprisesListedTypeExtendsEachInstance",
+    "XXXComprisesObjectExpressionUnlisted",
+    "XXXFunctionalMethodMeetInherited",
+    "XXXGenericBesidePlainSameDomain",
+    "XXXGenericBesidePlainTwoBounds",
+    "XXXOverloadSingleParamBoundAny"
+   ],
+   "mended": {"mended": 3},
+   "changes": [
+    {
+     "short": "walk refuses at load an unlisted extender of the main component's closed traits",
+     "since": "With `trait S comprises { U } end` and `object U extends S end`, walk now refuses `object Z extends S end` at load (\"Invalid comprises clause\"), as the compiled checker does. Before, walk loaded such a program, and for an object that extends two closed traits without being listed it could run the first-written of two incomparable overloads. Walk checks only the `comprises` clauses written in the main component, not those of the library or of other components, and an object expression can still break a clause.",
+     "effect": "refused",
+     "seen": "walk",
+     "topics": ["exclusion and comprises", "traits and objects", "overloading and dispatch"],
+     "rows": [],
+     "earlier": [{"unit": "7b/W", "how": "mends", "words": "Before rung W, walk refused the set at load."}],
+     "where": [{"file": "BuildEnvironments.java", "in": ["checkComprisesClauses", "check", "ineligible", "closedAndCovered"]}, {"file": "Driver.java", "in": ["evalComponent"]}]
+    },
+    {
+     "short": "walk accepts generic overloads with several bounds, sizes or `Box[\\T\\]` parameters beside plain ones",
+     "since": "With `trait Aa end`, `trait Bb end` and `trait Both extends { Aa, Bb } end`, walk now loads `w[\\T extends { Aa, Bb }\\](x: T, y: ZZ32)` beside `w(x: Both, y: Any)` and `w(x: Both, y: ZZ32)`. Before, it accepted such an overlap only if each static parameter of the generic was a type with at most one bound, which named no static parameter, and stood alone as a parameter's type; now several bounds, sizes and types like `Box[\\T\\]` can pass too. Declarations without static parameters must still cover the overlap, a varargs parameter in the generic still leads to refusal, and walk reads `Box[\\T\\]` as `Any` here, so it still refuses some valid sets.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["overloading and dispatch", "static parameters"],
+     "rows": [552],
+     "earlier": [{"unit": "7b/W", "how": "finishes", "words": "rung W's overlap reading (`overlapCovered`, `overlapPieces`) and its declared-domain lift"}],
+     "where": [{"file": "OverloadedFunction.java", "in": ["genericOverlapCovered", "intersectionPieces", "overlapCoveredBy"]}]
+    },
+    {
+     "short": "interpreter tests can name the load-time refusal they expect",
+     "since": "A `.test` file beside a program in `ProjectFortress/tests/` can say `load_exception_contains=<text>`: the test then passes only if walk refuses the program at load with that text, and a failure while top-level variables are initialized counts as such a refusal. If the program's name starts with `XXX`, the refusal is still missing in walk, and the test passes only while the program loads and runs cleanly. Before, a test could not name the error it expected, and an `XXX` test passed on any exception.",
+     "effect": "work",
+     "seen": "none",
+     "topics": ["demos and tests"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FileTests", "in": []}]
+    }
+   ]
+  },
+  {
+   "unit": "9/R",
+   "title": "The range types' errors",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-10-03",
+   "commits": ["631fb867e3"],
+   "subject": "The range types declare each Meet Rule pair's meet, and their declared types take what their bodies answer",
+   "slug": "rung-range-meets",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-9.md:173",
+    "report": "explorations/compile-ladder/rung-range-meets/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-9/RECORD.md:86"]
+   },
+   "rows": [560, 569, 577, 580, 582, 583, 586],
+   "decisions": [],
+   "over": {"3be1fecd7f": 29},
+   "files": {
+    "Library/RangeInternals.fss": [
+     132,
+     47,
+     {
+      "opr INTERSECTION(self, other": 17,
+      "cast": 15,
+      "fullRange3D": 13,
+      "fullRange2D": 12,
+      "opr IN(n": 12,
+      "fullScalarRange": 10,
+      "indexValuePairs": 8,
+      "StridedFullRange2D": 8,
+      "extentScalarRange": 7,
+      "fail": 7,
+      "leftScalarRange": 6,
+      "rightScalarRange": 6,
+      "indices": 6,
+      "flip": 5,
+      "LeftRange3D": 4,
+      "RightRange3D": 4,
+      "CompactFullRange3D": 4,
+      "recombine": 4,
+      "StridedFullRange3D": 4,
+      "opr SCMP(a": 2,
+      "opr PCMP(a": 2,
+      "forwardIntersection": 2,
+      "shiftLeft": 2,
+      "shiftRight": 2,
+      "seq": 2,
+      "CompactFullRange2D": 2,
+      "every": 2,
+      "atMost": 2,
+      "forward": 2,
+      "map": 2,
+      "SimpleMappedSeqIndexed": 2,
+      "RightScalarRange": 1,
+      "indexOf": 1,
+      "opr |self|": 1
+     }
+    ],
+    "Library/RangeInternals.fsi": [
+     52,
+     22,
+     {
+      "opr CAP(self, other": 17,
+      "range1": 8,
+      "range2": 8,
+      "recombine": 8,
+      "every": 6,
+      "opr IN(n": 6,
+      "range3": 4,
+      "intersectWithExtent": 2,
+      "nonemptyUpwardIntersectionWithPoint": 2,
+      "forwardIntersection": 2,
+      "indices": 2,
+      "atMost": 2,
+      "forward": 2,
+      "map": 2,
+      "indexOf": 1,
+      "flip": 1,
+      "opr | self |": 1
+     }
+    ],
+    "Library/FortressLibrary.fss": [
+     31,
+     5,
+     {
+      "opr :": 8,
+      "SimpleMappedSeqIndexed": 5,
+      "narrowToRange": 2,
+      "leftOrRight": 2,
+      "combine2D": 2,
+      "combine3D": 2,
+      "indexValuePairs": 2,
+      "opr SQCAP(self, o": 1,
+      "opr IN(n": 1,
+      "size": 1,
+      "bounds": 1,
+      "indices": 1,
+      "asString": 1,
+      "opr |self|": 1,
+      "opr[i": 1,
+      "opr[r": 1,
+      "generate": 1,
+      "seq": 1,
+      "ivmap": 1,
+      "map": 1
+     }
+    ],
+    "Library/FortressLibrary.fsi": [
+     19,
+     2,
+     {
+      "map": 3,
+      "narrowToRange": 2,
+      "leftOrRight": 2,
+      "SimpleMappedSeqIndexed": 2,
+      "opr SQCAP(self, o": 1,
+      "opr IN(n": 1,
+      "size": 1,
+      "bounds": 1,
+      "indexValuePairs": 1,
+      "indices": 1,
+      "opr |self|": 1,
+      "opr[i": 1,
+      "opr[r": 1,
+      "generate": 1,
+      "seq": 1,
+      "ivmap": 1
+     }
+    ],
+    "Library/Random.fss": [2, 2, {"min": 2, "max": 2}]
+   },
+   "tests": [
+    "RangeBodiesWalk",
+    "RangeDeclarations",
+    "RangeTupleShiftWalk",
+    "UniformDistributionStridedRange",
+    "XXXRangeTupleShiftWalk",
+    "XXXStridedRange3DShiftWalk",
+    "XXXUniformDistributionStridedRange"
+   ],
+   "mended": {"mended": 5, "added": 1},
+   "changes": [
+    {
+     "short": "walk shifts rank-3 left and right ranges and strided 2D ranges by tuples",
+     "since": "`shiftLeft` and `shiftRight` with a tuple now answer a shifted range on the left-only and right-only ranges of rank 3 and on the strided full ranges of rank 2. Before, their bodies added or subtracted the whole tuple where one component belongs, and the call failed. Strided full ranges of rank 3 still lack their own tuple shifts.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["ranges", "tuples"],
+     "rows": [503],
+     "earlier": [],
+     "where": [{"file": "RangeInternals.fss", "in": ["shiftLeft", "shiftRight"]}]
+    },
+    {
+     "short": "walk runs `flip` and range subscripts on full ranges of rank 2 and 3",
+     "since": "On a 2D or 3D range with both ends, `flip()` and a subscript by another range now answer a range. Before, both calls died: `flip()` called `.get` on the stride, which is a plain tuple, and the subscript built its result without passing the right ends.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["ranges"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "RangeInternals.fss", "in": ["flip", "fullRange2D", "fullRange3D"]}]
+    },
+    {
+     "short": "`min` and `max` of a `UniformDistribution` over a strided range run under walk",
+     "since": "Calling `min` or `max` on `UniformDistribution[\\ZZ32\\](2:8:3)` now answers an end of the range. Before, the call died, because the two methods read `lower` and `upper`, which only ranges without a stride declare. They now read the left and right ends of the range taken in ascending order. Nothing else in the distribution changed.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["files and system", "ranges"],
+     "rows": [586],
+     "earlier": [],
+     "where": [{"file": "Random.fss", "in": ["min", "max"]}]
+    },
+    {
+     "short": "`map` on a sequential full range answers an indexed generator; its `reverse` prints differently",
+     "since": "`map` on a one-dimensional sequential range with both ends, with or without a stride, now answers the new object `SimpleMappedSeqIndexed`, which is sequential and can be subscripted. With `f(i: ZZ32): ZZ32 = i + 1`, `seq(0:6:2).map(f).reverse.asString` was `mapped(7,5,3,1)` and is now `SimpleReversedIndexed(mapped(seq(1,3,5,7)))`; the elements and their order are the same. The new object does not have the old result's own `reduce`, `g` and `f`.",
+     "effect": "answer",
+     "seen": "walk",
+     "topics": ["ranges", "generators and reductions", "strings and characters"],
+     "rows": [583],
+     "earlier": [],
+     "where": [
+      {"file": "FortressLibrary.fss", "in": ["SimpleMappedSeqIndexed"]},
+      {"file": "RangeInternals.fss", "in": ["map"]},
+      {"file": "FortressLibrary.fsi", "in": ["SimpleMappedSeqIndexed"]},
+      {"file": "RangeInternals.fsi", "in": ["map"]}
+     ]
+    },
+    {
+     "short": "Ranges and `Just` declare the `CAP`, `IN`, `SQCAP` methods that the checker demands",
+     "since": "Where a type has two methods of one name that can both take the same arguments, the checker demands a third one for exactly those arguments. The one library now declares it for `CAP` and `IN` on the range types and for `SQCAP` on `Just`, so the checker over that library no longer refuses them, nor `3 IN (0#5)`. The same clash of two `map` methods on the sequential ranges with both ends is settled by a `map` of their own. The compiled path does not yet run programs on this library.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["overloading and dispatch", "ranges"],
+     "rows": [580],
+     "earlier": [{"unit": "8/Q", "how": "mends", "words": "refused by the checker over the one library since rung Q made the numeral a sibling under `Number`"}],
+     "where": [
+      {"file": "RangeInternals.fss", "in": ["opr INTERSECTION(self, other", "opr IN(n"]},
+      {"file": "FortressLibrary.fsi", "in": ["opr IN(n", "opr SQCAP(self, o"]},
+      {"file": "FortressLibrary.fss", "in": ["opr IN(n", "opr SQCAP(self, o"]},
+      {"file": "RangeInternals.fsi", "in": ["opr CAP(self, other", "opr IN(n"]}
+     ]
+    },
+    {
+     "short": "Many range declarations of the one library state types that their bodies satisfy",
+     "since": "The checker refused many range declarations of the one library because the declared type did not fit what the body answers. 55 such errors are repaired, among them wrong result types, missing `abstract` modifiers in the api and calls with wrong arguments. For example, `indices` of a 3D range declares triples and no longer pairs, and `leftOrRight` of a range with only a right end declares the index type and no longer a `Just`. 36 errors in the range code remain.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["ranges", "traits and objects"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "RangeInternals.fss", "in": ["every", "atMost", "forwardIntersection", "indices"]},
+      {"file": "RangeInternals.fsi", "in": ["every", "atMost", "forward", "recombine"]},
+      {"file": "FortressLibrary.fss", "in": ["narrowToRange", "leftOrRight", "opr :"]},
+      {"file": "FortressLibrary.fsi", "in": ["narrowToRange", "leftOrRight"]}
+     ]
+    },
+    {
+     "short": "walk runs `bounds` of unstrided 3D ranges and `seq` of sequential strided ranges",
+     "since": "The getter `bounds` of a 3D range with both ends and no stride now answers a 3D range that starts at `(0,0,0)`. `seq` of a strided range that is already sequential, as in `seq(seq(0:6:2))`, now answers an equal sequential range. Before, both died, because they called the constructor of their result with too few arguments.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["ranges"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "RangeInternals.fss", "in": ["CompactFullRange3D", "seq"]}]
+    }
+   ]
+  },
+  {
+   "unit": "9/S",
+   "title": "The string code's errors",
+   "kind": "one-library",
+   "landed": "landed",
+   "date": "2026-10-03",
+   "commits": ["1e176516cf"],
+   "subject": "The string components' slips are repaired in the library's own spelling, and String's indexing reads a strided range element by element as List's does",
+   "slug": "rung-string-slips",
+   "sources": {
+    "plan": "explorations/coordinator/CLIMB-BATCH-9.md:209",
+    "report": "explorations/compile-ladder/rung-string-slips/REPORT.md",
+    "record": ["explorations/compile-ladder/climb-batch-9/RECORD.md:108"]
+   },
+   "rows": [560, 577, 584, 585],
+   "decisions": [],
+   "over": {"0ae526b31a": 3, "a7ced6764e": 1},
+   "files": {
+    "Library/String.fss": [
+     93,
+     82,
+     {
+      "collectStatsFor": 26,
+      "CatString": 24,
+      "SubString": 16,
+      "StringStats": 11,
+      "uncheckedSubstring": 10,
+      "writeOn": 8,
+      "add": 8,
+      "concatAndBalanceIfNecessary": 6,
+      "asFlatString": 6,
+      "get": 6,
+      "assert": 6,
+      "splitWithOffsets": 6,
+      "asString": 6,
+      "bounds": 4,
+      "opr ∈ (c": 4,
+      "asDebugStringIndented": 4,
+      "deny": 4,
+      "size": 3,
+      "generator": 2,
+      "asExprString": 2,
+      "showSequence": 2,
+      "balanced": 2,
+      "rangeContains": 2,
+      "avFlat": 2,
+      "minFlat": 1,
+      "maxFlat": 1,
+      "numFlat": 1,
+      "ssize": 1,
+      "sdepth": 1
+     }
+    ],
+    "Library/Stream.fsi": [8, 8, {"close": 4, "write": 4, "fileName": 2, "consume": 2, "whenUnconsumed": 2, "flush": 2}],
+    "Library/FortressLibrary.fss": [11, 4, {"opr[r0": 8, "opr CASE_INSENSITIVE_CMP(self, other": 2, "reverse": 2, "asDebugStringIndented": 2, "get": 1}],
+    "Library/FlatString.fss": [8, 5, {"opr ||(self, b": 4, "FlatString": 2, "javaSubstr": 2, "splitWithOffsets": 2, "LineSeparator": 1, "flatConcat": 1, "ignore": 1}],
+    "Library/String.fsi": [9, 3, {"CatString": 4, "EmptyString": 4, "SubString": 2, "Concatenable": 1, "Balanceable": 1}],
+    "Library/FortressLibrary.fsi": [5, 1, {"splitWithOffsets": 2, "get": 2, "generator": 1, "asDebugStringIndented": 1}],
+    "Library/Stream.fss": [2, 0, {"close": 2}]
+   },
+   "tests": ["StringPieces", "XXXFieldBesideInheritedGetter", "XXXSubscriptImplicitStridedRange", "XXXVarargsNoTrailingArgument"],
+   "mended": {"mended": 3, "added": 1},
+   "changes": [
+    {
+     "short": "walk slices a string by a range with a stride: `\"abcdef\"[0:4:2]` is `ace`",
+     "since": "A slice with a stride now picks the characters one by one, on flat strings, concatenated strings and substrings. Before, the slicing code had no case for a stride: a flat string read the range's `lower` and `upper`, which the general range type does not declare. A range without its left end still differs from the specification: `\"abcdef\"[:3:2]` gives `bd`, because the range library completes it from the right end, as for lists and arrays.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["strings and characters", "ranges"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": ["opr[r0"]}, {"file": "StringPieces", "in": []}, {"file": "XXXSubscriptImplicitStridedRange", "in": []}]
+    },
+    {
+     "short": "walk runs case-insensitive string comparisons that died in String's default method",
+     "since": "String's default `CASE_INSENSITIVE_CMP` now compares the two strings' flat forms. Before, it compared character by character and died, for example in some comparisons involving substrings. The default `CMP` is unchanged.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["strings and characters", "operators"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "FortressLibrary.fss", "in": []}, {"file": "StringPieces", "in": []}]
+    },
+    {
+     "short": "A concatenated string's halves are `first` and `second`, not `left` and `right`",
+     "since": "`CatString`'s fields are renamed, so `left` and `right` on it are now `String`'s getters for the first and last character, not the two halves. Its `size`, and the statistics of `StringStats`, are now getters over renamed fields, so those statistics have only getters under their old names.",
+     "effect": "gone",
+     "seen": "walk",
+     "topics": ["strings and characters", "getters and fields"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "String.fss", "in": ["CatString", "StringStats"]}, {"file": "String.fsi", "in": ["CatString"]}]
+    },
+    {
+     "short": "71 checker errors in the one library's string and stream code are gone",
+     "since": "This work counted 84 checker errors in `String`, `FlatString`, `Stream` and the string part of `FortressLibrary`, and 71 are gone, repaired in library code with no checker change. Errors remain, among them `print` and `println` passing their varargs on, and `String`'s own `left` and `right`; those of `String`'s operators `||`, `|||`, `//` and `///` were left out of the count. These files do not yet pass the checker.",
+     "effect": "accepted",
+     "seen": "none",
+     "topics": ["strings and characters", "getters and fields", "apis and linking"],
+     "rows": [],
+     "earlier": [],
+     "where": [
+      {"file": "String.fss", "in": ["CatString", "SubString", "StringStats", "add"]},
+      {"file": "FortressLibrary.fsi", "in": ["splitWithOffsets", "get", "generator", "asDebugStringIndented"]},
+      {"file": "FlatString.fss", "in": ["LineSeparator", "splitWithOffsets"]},
+      {"file": "Stream.fsi", "in": ["close", "write", "consume", "flush"]}
+     ]
+    },
+    {
+     "short": "The String api names Concatenable, Balanceable and the string objects' full headers",
+     "since": "A program importing `String` can now see the traits `Concatenable` and `Balanceable`, and the api shows what `CatString`, `EmptyString` and `SubString` extend. `SubString` is now declared there with its parameters, a base string and a range.",
+     "effect": "new",
+     "seen": "walk",
+     "topics": ["apis and linking", "strings and characters"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "String.fsi", "in": ["Concatenable", "Balanceable", "SubString", "CatString", "EmptyString"]}]
+    },
+    {
+     "short": "`EmptyString.get` throws `IndexOutOfBounds` under walk instead of dying with a unification error",
+     "since": "Asking the library object `EmptyString` for a character with `get` now throws `IndexOutOfBounds[\\ZZ32\\]` with the string's bounds and the index. Before, the library gave that exception a message string where it takes a range, so walk stopped with a unification error and the exception was never thrown.",
+     "effect": "runs",
+     "seen": "walk",
+     "topics": ["strings and characters", "exceptions and exits"],
+     "rows": [],
+     "earlier": [],
+     "where": [{"file": "String.fss", "in": ["get"]}, {"file": "StringPieces", "in": []}]
+    },
+    {
+     "short": "Trait `String` declares abstract `get` and `asDebugStringIndented`; its api's `splitWithOffsets` returns a `ZeroIndexed`",
+     "since": "The library's string code already called `get` and `asDebugStringIndented` on any `String`, but the trait did not declare them, so the checker refused those calls. The api of `String` now also lists the getter `generator`, and gives `splitWithOffsets` the result type `ZeroIndexed[\\(ZZ32, String)\\]` where it had `Generator[\\(ZZ32, String)\\]`, because the library asks that result for `nonEmpty`.",
+     "effect": "accepted",
+     "seen": "none",
+     "where": [
+      {"file": "FortressLibrary.fsi", "in": ["get", "asDebugStringIndented", "generator", "splitWithOffsets"]},
+      {"file": "FortressLibrary.fss", "in": ["get", "asDebugStringIndented"]},
+      {"file": "String.fss", "in": ["splitWithOffsets"]},
+      {"file": "FlatString.fss", "in": ["splitWithOffsets"]}
+     ],
+     "topics": ["strings and characters", "traits and objects", "apis and linking"],
+     "rows": [],
+     "earlier": []
+    }
+   ]
+  },
+  {
+   "unit": "+ba3651b949",
+   "title": "Climb batch 9: the review's repair, Appendix I's comprises entry says what walk's load check reads",
+   "kind": null,
+   "landed": "landed",
+   "date": "2026-10-03",
+   "commits": ["ba3651b949"],
+   "subject": "Climb batch 9: the review's repair, Appendix I's comprises entry says what walk's load check reads",
+   "slug": null,
+   "sources": {},
+   "rows": [],
+   "decisions": [],
+   "over": {},
+   "files": {"Specification/appendices/changes.tex": [8, 1, {"The traits that extend a closed trait": 9}]},
+   "tests": [],
+   "mended": {},
+   "changes": [
+    {
+     "short": "Specification's Appendix I states which comprises clauses the interpreter checks at load",
+     "since": "Appendix I, under the traits that extend a closed trait, said walk does not check comprises clauses. It now says walk refuses at load an explicit extender that is not allowed, only for closed traits declared in the executed component. It lists as unchecked: clauses of other components and the library, object expressions, and whether each listed type extends the trait.",
+     "effect": "text",
+     "seen": "none",
+     "topics": ["exclusion and comprises", "traits and objects"],
+     "rows": [],
+     "earlier": [{"unit": "9/K", "how": "finishes", "words": "since rung K, walk calls the closure check at load"}],
+     "where": [{"file": "changes.tex", "in": []}]
+    }
+   ]
+  }
+ ]
+}
