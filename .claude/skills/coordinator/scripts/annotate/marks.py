@@ -1216,6 +1216,11 @@ def main(*what):
             o[name].append(x)
         else:
             tag = x
+    if 'help' in o:
+        return print(__doc__)
+    for x in ('topic', 'about', 'kind', 'who', 'matter', 'back', 'length'):       # a time behind another option was passed over without a word
+        if len(o.get(x, ())) > 1:
+            sys.exit('--%s takes one value, and "%s" is a second; a stretch of time is --in FROM TO' % (x, o[x][1]))
     inside = lambda t: True
     if o.get('in'):
         _, inside = B.parts_of(o['in'])

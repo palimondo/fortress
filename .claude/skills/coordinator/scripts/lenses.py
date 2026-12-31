@@ -390,7 +390,8 @@ def check(base, found):
         if part.name not in contexts:
             contexts[part.name] = rows_of(lines(part.path), part.of, part.part)
         order = {x['id']: x['ts'] for x in contexts[part.name]}
-        text = next((x['text'] for x in contexts[part.name] if x['id'] == r['id'] and x['kind'] in ('curator', 'coordinator')), None)
+        said = [x['text'] for x in contexts[part.name] if x['kind'] in ('curator', 'coordinator') and r['id'] in (x['id'], bare(x['id']))]
+        text = '\n'.join(said) if said else None                             # one message that was sent in pieces stands in several rows
         if '.' in r['id'] and r['id'] not in order:
             faults.append('no record has the ID ' + r['id'])
         if 'to' in r and (r['to'] not in order or r['id'] not in order or order[r['to']] < order[r['id']]):

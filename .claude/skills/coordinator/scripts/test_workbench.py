@@ -268,6 +268,7 @@ def main():
         bad = [dict(id=uid(1)[:13], words='evening'), dict(id=uid(99)[:13]), dict(id=uid(5)[:13] + '.3'), dict(id=uid(9)[:13], to=uid(4)[:13]), dict(id=uid(1)[:13], to=uid(22)[:13]), dict(id=uid(1)[:13], about=['99999999-0000']), dict(kind='x')]
         faults = lenses.check(base, good + bad)[0]
         check('the check finds each fault', (len(faults), [any(x in f for f in faults) for x in ('do not stand', 'no record has the ID ' + uid(99)[:13], '.3', 'is no stretch', 'about names', 'no line with an ID')]), (7, [True] * 6))
+        check('words of a message that was sent in two pieces stand in it under its one ID', [len(lenses.check(base, [dict(id=uid(5)[:13], words=x)])[0]) for x in ('One more', 'And another', 'evening')], [0, 0, 1])
         check('one fault, and nothing is written', (len(lenses.put(base, 'failures', good + bad[:1], by)[0]), tree(base) == before), (1, True))
         check('a script\'s lens, an odd name, an open part and an unknown ground are refused', [len(lenses.put(base, *x)[0]) for x in (
             ('files', good, by), ('annotations', good, by), ('My lens', good, by), ('failures', [dict(id=uid(31)[:13])], by), ('failures', good, by, ('kinds',)))], [1, 1, 1, 1, 1])
