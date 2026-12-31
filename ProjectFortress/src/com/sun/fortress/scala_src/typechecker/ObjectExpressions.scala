@@ -96,7 +96,7 @@ object ObjectExpressions {
         case SObjectExpr(info, STraitTypeHeader(_, mods, _, _, throwsC, contract, extendsC, _, decls), _) =>
           val name = fresh(info.getSpan)
           val self = NF.makeSelfType(NF.makeTraitType(name, STypesUtil.staticParamsToArgs(toJavaList(sparams))))
-          super.walk(new SelfParamDisambiguator().replaceSelfParamsWithType(
+          within(Nil, KindEnv.withExtendsConditions(None, extendsC), new SelfParamDisambiguator().replaceSelfParamsWithType(
             SObjectExpr(info, STraitTypeHeader(sparams, mods, name, where, throwsC, contract, extendsC, Some(Nil), decls),
                         Some(self)), self))
         case _ => super.walk(node)

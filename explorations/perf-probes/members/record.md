@@ -25,7 +25,7 @@
 ## Rows that change
 
 - **R-1513** stays open for walk, by P-209. Compiled, `O.x` is refused, 'O has no getter called x' (`XXXMemberNotProvided`, with a generic object, a type variable, and a member that only one arm of a union has). Walk runs all four and prints 2.
-- **R-773** stays, for the curator's choice. The report has the evidence for way (a).
+- **R-773** stays, for the curator's choice. The report has the evidence for the ways (a) and (d).
 - **R-1852** stays. It is no question of membership: `self` has the listed type's functional method in the table, and the choice of the declaration refuses the call. It belongs to `takes`.
 - **R-77, R-78** stay, by P-60.
 - **R-1303, R-1846, R-375, R-597, R-1312**: the object expressions, the second rung.
@@ -38,6 +38,9 @@
 - under walk, a type whose two static parameters bound each other, as `object Scale[\T extends Fruit, S extends T\](t: T, s: S) where { T extends S }`, overflows the stack at load where the bound has to tell two overloads apart: `FType.computeTransitiveExcludes` and `getExcludes` call each other without end | implementation gap (walk) | `basic/trait-parameters.tex`, "Where Clauses" | `ProjectFortress/tests/XXXMutualConstraintsOverloadWalk.fss` | siblings: R-1825. Compiled it runs.
 
 - a type that extends a conditional trait at itself overflows the stack in the checker: `trait Celled[\E extends Object\] extends { Shown where { E extends Shown } }`, `object InCell extends { Shown, Celled[\InCell\] }`. Whether `InCell` extends `Shown` asks the condition, and that asks the same again | implementation gap (checker) | `basic/trait-parameters.tex`, "Where Clauses" | `ProjectFortress/compiler_tests/XXXCondExtendAtItselfCompiled.fss` | siblings: R-1825, which ended only the loops through type variables. On `d1bbbfa4ca` too; walk runs it. The repair would be in `TypeAnalyzer.condition`, where a condition that is asked already answers no; its cost has to be measured, since the open questions are part of the memo's key (`READER.md`).
+
+- a method whose own `where` clause does not hold at an instance counts there as the body of an inherited abstract method: `object Bag[\T extends Object\](t: T) extends Sized size(): ZZ32 where { T extends Shown } = 1 end` is accepted, and `Bag[\Plain\](Plain)`, given as a `Sized`, runs `size` | implementation gap (checker) | `basic/traits.tex`, "Method Declarations"; `basic/trait-parameters.tex`, "Where Clauses" | `ProjectFortress/compiler_tests/WhereClauseMemberImplementsAbstract.test` | siblings: R-773, R-777. On `d1bbbfa4ca` too; walk runs it. Way (d) of R-773 ends it (`way-d.patch`).
+- the compiled checker reads a constraint of a functional method's `where` clause, on its type's static parameter, as a bound of the method's own, where the call writes the method's static argument: `beside[\Plain\](Bag[\Word\](Word), Plain)` for `beside[\U extends Object\](self, u: U): String where { T extends Shown }` is refused, 'The static argument Plain does not satisfy the corresponding bound Shown.' | implementation gap (checker) | `basic/trait-parameters.tex`, "Where Clauses" | `ProjectFortress/compiler_tests/XXXFunctionalMethodWhereStaticArgument.fss` | siblings: R-1465; `XXXFunctionalMethodTypeConditionCompiled` on `probe/dispatch`. On `d1bbbfa4ca` too. Without the written argument it runs. Walk stops at the call of such a method, 'FTypeObject cannot be cast to class … SymbolicInstantiatedType' (R-870).
 
 ## Facts whose text changes
 

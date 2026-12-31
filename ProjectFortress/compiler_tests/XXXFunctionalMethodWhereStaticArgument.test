@@ -1,0 +1,4 @@
+tests=XXXFunctionalMethodWhereStaticArgument
+compile
+compile_err_contains=The static argument Plain does not satisfy the corresponding bound Shown.
+compile_err_WIcontains=File XXXFunctionalMethodWhereStaticArgument.fss has 1 error.

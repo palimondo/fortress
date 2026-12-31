@@ -209,6 +209,42 @@ out(x: ZZ32): ZZ32 = label outer
         y + 1000
     end outer
 
+(* It has a type that it extends under a condition where the condition holds (basic/trait-parameters.tex, section "Where Clauses"). *)
+
+trait Heavy
+    weighs(): ZZ32
+end
+object Stone extends Heavy
+    weighs(): ZZ32 = 3
+end
+object Feather end
+
+trait Load[\E extends Heavy\]
+    load(): ZZ32
+    twice(): ZZ32 = 2 load()
+    onto(): Step
+end
+
+loaded[\T extends Object\](x: T): Shape = object extends { Shape, Load[\T\] where { T extends Heavy } }
+        load(): ZZ32 = x.weighs() + 1
+        onto(): Step = object extends Step
+                step(k: ZZ32): ZZ32 = x.weighs() + load() + k
+            end
+    end
+
+loadedTwice[\T extends Heavy\](x: T): ZZ32 = do
+    o = object extends { Load[\T\] where { T extends Heavy } }
+            load(): ZZ32 = x.weighs()
+            onto(): Step = ownMembers()
+        end
+    o.twice()
+end
+
+loadOf(s: Shape): ZZ32 = typecase s of
+        l: Load[\Stone\] => l.twice() + l.onto().step(100)
+        else => 0
+    end
+
 yes(b: Boolean): String = if b then "yes" else "no" end
 
 run(): () = do
@@ -257,6 +293,10 @@ run(): () = do
 
     assert(out(3), 1004, "an exit to the inner label")
     assert(out(7), 7, "an exit to the outer label")
+
+    assert(loaded[\Feather\](Feather).name, "shape", "a type beside one whose condition does not hold")
+    assert(loadOf(loaded[\Stone\](Stone)), 115, "a type whose condition holds")
+    assert(loadedTwice[\Stone\](Stone), 6, "a type whose condition the function gives")
     println("PASS")
 end
 

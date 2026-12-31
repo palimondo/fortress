@@ -30,7 +30,7 @@ import com.sun.fortress.nodes_util.{NodeFactory => NF}
 import com.sun.fortress.nodes_util.{NodeUtil => NU}
 import com.sun.fortress.nodes_util.Modifiers
 import com.sun.fortress.scala_src.typechecker._
-import com.sun.fortress.scala_src.typechecker.staticenv.STypeEnv
+import com.sun.fortress.scala_src.typechecker.staticenv.{KindEnv, STypeEnv}
 import com.sun.fortress.scala_src.types.TypeAnalyzer
 import com.sun.fortress.scala_src.nodes._
 import com.sun.fortress.scala_src.useful.ASTGenHelper._
@@ -421,7 +421,8 @@ trait Misc { self: STypeChecker with Common with Functionals =>
 
     // Its members are checked as the declared object's that it becomes (ObjectExpressions), with
     // the names around it in scope. Its type is that of the traits that it extends
-    // (basic/expressions/object.tex).
+    // (basic/expressions/object.tex), one under a condition where the condition holds
+    // (basic/trait-parameters.tex, "Where Clauses").
     case o@SObjectExpr(SExprInfo(span,parenthesized,_),
                        STraitTypeHeader(sparams, mods, name: Id, where,
                                         throwsC, _, extendsC, _, _),
@@ -436,8 +437,10 @@ trait Misc { self: STypeChecker with Common with Functionals =>
       Thunker.primeObjectExpression(around, decl)
       around.checkDecl(decl) match {
         case d@SObjectDecl(_, STraitTypeHeader(_, _, _, _, _, newContract, _, _, newDecls), _) =>
-          val extended = if (extendsC.isEmpty) List(Types.OBJECT) else extendsC.map(_.getBaseType)
-          SObjectExpr(SExprInfo(span,parenthesized,Some(normalize(NF.makeMaybeIntersectionType(toJavaList(extended))))),
+          val extended = extendsC.filter(tw => analyzer.holds(
+            for (SWhereExtends(_, x, bs) <- KindEnv.extendsConditions(tw) ; b <- bs) yield (NF.makeVarType(NU.getSpan(x), x), b)))
+          val extendedTypes = if (extended.isEmpty) List(Types.OBJECT) else extended.map(_.getBaseType)
+          SObjectExpr(SExprInfo(span,parenthesized,Some(normalize(NF.makeMaybeIntersectionType(toJavaList(extendedTypes))))),
                       STraitTypeHeader(sparams, mods, name, where, throwsC, newContract, extendsC,
                                        Some(ObjectExpressions.captured(d, around.env)), newDecls),
                       selfType)

@@ -1,0 +1,18 @@
+(* A call of a generic functional method writes the method's static argument, beside a where clause of the method that constrains its object's static parameter: the constraint is no bound of the method's own parameter (basic/trait-parameters.tex, section "Where Clauses"). *)
+component XXXFunctionalMethodWhereStaticArgument
+export Executable
+
+trait Shown end
+object Word extends Shown end
+object Plain end
+object Bag[\T extends Object\](t: T)
+    beside[\U extends Object\](self, u: U): String where { T extends Shown } = "beside"
+end
+
+run(): () = do
+    println(beside(Bag[\Word\](Word), Plain))
+    println(beside[\Plain\](Bag[\Word\](Word), Plain))
+    println("PASS")
+end
+
+end
