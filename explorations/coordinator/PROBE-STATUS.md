@@ -12,9 +12,9 @@ States: design, design stands, building, with the reader, ready.
 
 | branch | state | brings | leaves open |
 |---|---|---|---|
-| `probe/takes` | design, since 10:15 UTC on 31 December |  |  |
-| `probe/dispatch` | design, since 10:15 UTC on 31 December |  |  |
-| `probe/members` | design, since 10:15 UTC on 31 December |  |  |
-| `probe/test-tracks` | building, since 10:15 UTC on 31 December |  |  |
+| `probe/takes` | design, since 10:06 UTC on 31 December |  |  |
+| `probe/dispatch` | design, since 10:06 UTC on 31 December |  |  |
+| `probe/members` | design, since 10:06 UTC on 31 December |  |  |
+| `probe/test-tracks` | building, since 10:06 UTC on 31 December |  |  |
 
 **Safety copies.** Uncommitted trees go to `wip/second-session-snap-<name>`, for a lost container only. Never merge one.
