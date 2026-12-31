@@ -205,13 +205,13 @@ class AbstractMethodChecker(component: ComponentIndex,
    * (Signature.domainAtOneSelf). */
   private def domainApart(f: JavaFunctional): Type = {
     val s = signatureApart(f)
-    insertStaticParams(s.domainAtOneSelf, s.own)
+    insertStaticParams(s.domainAtOneSelf, s.ownAndVariables)
   }
 
   /* Its domain beside self, by which several methods that take as many values are held together
    * against one: a union of them covers a single parameter's type through its comprises clause,
    * also over the method's own static parameters. */
-  private def domainBesideSelf(s: Signature): Type = insertStaticParams(s.domainWithoutSelf, s.own)
+  private def domainBesideSelf(s: Signature): Type = insertStaticParams(s.domainWithoutSelf, s.ownAndVariables)
 
   private def traceObjectExprMethods(o: ObjectExpr, ms: Relation[IdOrOpOrAnonymousName, (JavaFunctional, StaticTypeReplacer, TraitType)]) = {
     println(ms.size + " method" + (if (ms.size == 1) "" else "s") + " for object expression " + o)

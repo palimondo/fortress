@@ -21,6 +21,7 @@ import com.sun.fortress.compiler.codegen.ParallelismAnalyzer;
 import com.sun.fortress.compiler.codegen.FreeVariables;
 import com.sun.fortress.runtimeSystem.ManglingClassWriter;
 import com.sun.fortress.compiler.codegen.TypeClasses;
+import com.sun.fortress.compiler.codegen.WhereVariables;
 import com.sun.fortress.compiler.index.ApiIndex;
 import com.sun.fortress.compiler.index.ComponentIndex;
 import com.sun.fortress.compiler.index.Function;
@@ -85,7 +86,7 @@ public class CodeGenerationPhase extends Phase {
                     1,
                     "CodeGenerationPhase: components " + previous.components() + " apis = " + previous.apis().keySet());
 
-        GlobalEnvironment apiEnv = new GlobalEnvironment.FromMap(CollectUtil.union(env.apis(), previous.apis()));
+        GlobalEnvironment apiEnv = new GlobalEnvironment.FromMap(WhereVariables.in(CollectUtil.union(env.apis(), previous.apis())));
 
 
         // The apis of Java packages: those that the units import from, and that of the helpers that the components'
@@ -148,9 +149,10 @@ public class CodeGenerationPhase extends Phase {
              */
         }
 
-        for (Component component : previous.componentIterator()) {
-            Debug.debug(Debug.Type.CODEGEN, 1, "CodeGenerationPhase: Compile(" + component.getName() + ")");
-            ComponentIndex ci = previous.components().get(component.getName());
+        for (Component checked : previous.componentIterator()) {
+            Debug.debug(Debug.Type.CODEGEN, 1, "CodeGenerationPhase: Compile(" + checked.getName() + ")");
+            ComponentIndex ci = WhereVariables.in(previous.components().get(checked.getName()));
+            Component component = (Component) ci.ast();
             /*
             // John Experiment
             

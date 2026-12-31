@@ -263,11 +263,14 @@ object KindEnv extends StaticEnvCompanion[StaticParam] {
 
   /* The conditions under which a declaration extends the type of its extends entry
    * tw: the trait constraints of tw's where clause, if the clause binds no variable
-   * and holds trait constraints only; none for any other entry, which is extended
-   * unconditionally, as before (TypeAnalyzer.isConditional). */
+   * and holds trait constraints only, beside type aliases, which are expanded where
+   * they are used; none for any other entry, which is extended unconditionally, as
+   * before (TypeAnalyzer.isConditional). */
   def extendsConditions(tw: TraitTypeWhere): List[WhereExtends] = toOption(tw.getWhereClause) match {
-    case Some(SWhereClause(_, Nil, cs)) if !cs.isEmpty && cs.forall(_.isInstanceOf[WhereExtends]) =>
-      cs.map(_.asInstanceOf[WhereExtends])
+    case Some(SWhereClause(_, Nil, cs)) => cs.filterNot(_.isInstanceOf[WhereTypeAlias]) match {
+      case ks if ks.forall(_.isInstanceOf[WhereExtends]) => ks.map(_.asInstanceOf[WhereExtends])
+      case _ => Nil
+    }
     case _ => Nil
   }
 

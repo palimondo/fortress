@@ -140,6 +140,9 @@ final class Signature private (val staticParams: List[StaticParam],
   /** The declaration's own static parameters. */
   def own: List[StaticParam] = staticParams.filter(p => !p.isLifted && !isWhereVariable(p))
 
+  /** The declaration's own static parameters and the variables of its where clause. */
+  def ownAndVariables: List[StaticParam] = staticParams.filter(!_.isLifted)
+
   /** Whether the static parameter is a variable of the where clause. */
   def isWhereVariable(p: StaticParam): Boolean = !p.isLifted && whereNames(p.getName.getText)
 
@@ -147,6 +150,12 @@ final class Signature private (val staticParams: List[StaticParam],
   def asked(p: StaticParam): List[Type] = condition.collect {
     case c: ExtendsCondition if (c.tested match { case SVarType(_, n, _) => n.getText == p.getName.getText; case _ => false }) =>
       c.bound
+  }
+
+  /** The static parameter with the bounds that the condition asks of it beside its own. */
+  def withAsked(p: StaticParam): StaticParam = asked(p) match {
+    case Nil => p
+    case bs => Signature.param(p, p.getName, toListFromImmutable(p.getExtendsClause) ++ bs.map(_.asInstanceOf[BaseType]))
   }
 
   /**
@@ -379,6 +388,29 @@ object Signature {
     case _ => false
   }
 
+  /**
+   * The variables of a function's or a method's where clause for which a call has static
+   * arguments, after those of the declaration's own static parameters: they are inferred at the
+   * call, so that a constraint whose bound names one is met where some value of it meets every
+   * constraint. There are none where nothing can fix one: the clause has no constraint
+   * `T extends U`, and the type of no parameter names one.
+   */
+  def variablesAtCall(where: Option[WhereClause], params: JList[Param]): List[StaticParam] = where match {
+    case Some(SWhereClause(_, bs, cs)) =>
+      val variables = bs.filter(isRead).map(variable)
+      lazy val named = toListFromImmutable(params).flatMap(typeOf).map(mentioned).foldLeft(Set[String]())(_ ++ _)
+      if (cs.exists(_.isInstanceOf[WhereExtends]) || variables.exists(v => named(v.getName.getText))) variables else Nil
+    case None => Nil
+  }
+
+  /** The same, for Java. */
+  def variablesAtCall(header: FnHeader): JList[StaticParam] =
+    toJavaList(variablesAtCall(toOption(header.getWhereClause), header.getParams))
+
+  /** Whether the static parameter stands for a variable of the declaration's where clause. */
+  def isVariableOf(f: Functional, p: StaticParam): Boolean =
+    whereClauseOf(f).exists(w => toListFromImmutable(w.getBindings).exists(_.getName.getText == p.getName.getText))
+
   /** The where clause's variable as a static parameter. */
   def variable(b: WhereBinding): StaticParam = variable(b, NU.getSpan(b))
   def variable(b: WhereBinding, span: Span): StaticParam =
@@ -438,7 +470,12 @@ object Signature {
   }
 
   /** The names of the static parameters that the arguments mention. */
-  def mentioned(args: List[StaticArg]): Set[String] = {
+  def mentioned(args: List[StaticArg]): Set[String] = mentionedIn(args)
+
+  /** The names of the static parameters that the type mentions. */
+  def mentioned(t: Type): Set[String] = mentionedIn(List(t))
+
+  private def mentionedIn(nodes: List[Node]): Set[String] = {
     val names = scala.collection.mutable.Set[String]()
     object collect extends Walker {
       override def walk(x: Any): Any = x match {
@@ -451,7 +488,7 @@ object Signature {
         case _ => super.walk(x)
       }
     }
-    args.foreach(collect(_))
+    nodes.foreach(collect(_))
     names.toSet
   }
 

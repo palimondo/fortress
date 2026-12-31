@@ -1,0 +1,30 @@
+(* A trait whose comprises clause lists a type at a variable of its where clause declares a coercion, whose result is a value of the trait (trait-parameters.tex, section "Where Clauses"; conversions-coercions.tex, section "Coercion Declarations"). *)
+component CoercionToOpenTypeTrait
+export Executable
+
+object Count(n: ZZ32) end
+trait T comprises G[\X\] where [\X\]
+  coerce(x: Count) = Counted(x.n)
+  size(): ZZ32
+end
+trait G[\X\] extends T end
+object Counted(n: ZZ32) extends G[\ZZ32\]
+  size(): ZZ32 = n
+end
+object Raw[\A\](a: A) end
+trait S[\A\] comprises H[\X, A\] where [\X\]
+  coerce(x: Raw[\A\]) = Held[\A\](x.a)
+end
+trait H[\X, A\] extends S[\A\] end
+object Held[\A\](a: A) extends H[\ZZ32, A\] end
+sizeOf(t: T): ZZ32 = t.size()
+converted[\A\](a: A): S[\A\] = do s: S[\A\] = Raw[\A\](a); s end
+
+run(): () = do
+  t: T = Count(3)
+  assert(t.size(), 3, "the value of a variable declared with the trait's type")
+  assert(sizeOf(Count(4)), 4, "an argument at a parameter of the trait's type")
+  assert(instanceOf[\Held[\String\]\](converted[\String\]("s")), true, "in a generic trait")
+end
+
+end

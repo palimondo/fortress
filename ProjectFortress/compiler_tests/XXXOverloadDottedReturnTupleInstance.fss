@@ -1,0 +1,36 @@
+(* A generic dotted method whose one parameter has a type parameter's type is less specific than one of its name with another number of parameters, since a dotted call passes its arguments as one tuple. Its instance at the tuple of the other's parameter types returns that tuple, or a type that holds it, so each of these pairs fails the Return Type Rule: beside another generic method, in a generic object, below a trait that declares the generic one, beside a method without parameters and beside a varargs method (advanced/overloading.tex, section "Declarations with Static Parameters"; basic/overloading.tex, section "Applicability to Dotted Method Calls"). *)
+component XXXOverloadDottedReturnTupleInstance
+export Executable
+
+object Box[\T\]() end
+
+object Two
+  two[\T\](t: T): T = t
+  two[\T, V\](a: T, b: V): V = b
+end
+
+object Generic[\S\]
+  boxed[\U\](x: U): Box[\U\] = Box[\U\]()
+  boxed(x: S, y: S): Box[\S\] = Box[\S\]()
+end
+
+trait Up
+  below[\U\](x: U): U = x
+end
+object Down extends Up
+  below(a: ZZ32, b: ZZ32): ZZ32 = a + b
+end
+
+object Empty
+  empty[\U\](x: U): U = x
+  empty(): ZZ32 = 3
+end
+
+object Many
+  many[\U\](x: U): U = x
+  many(a: ZZ32, b: ZZ32, xs: ZZ32...): ZZ32 = a + b
+end
+
+run(): () = println("accepted")
+
+end

@@ -59,8 +59,8 @@ public final class Coercions {
 
     /**
      * The coercion to target that applies to v without a coercion (coercions
-     * do not chain), or null.  A generic target's coercions are instantiated
-     * with the target's own static arguments first.
+     * do not chain), or null.  A generic target's coercions are taken at the
+     * target's own static arguments alone.
      */
     static SingleFcn coercionFor(FType target, FValue v) {
         // a tuple converts element by element (P-76)
@@ -69,10 +69,7 @@ public final class Coercions {
         // numeral types: a folded static expression reaches it as its default.
         if (Numerals.isStaticExpression(v) && !Numerals.isLibraryNumber(target)) v = Numerals.plain(v);
         if (Numerals.isNumeral(v)) return numeralCoercionFor(target, v);
-        if (target instanceof GenericTypeInstance) {
-            SingleFcn g = genericCoercionFor((GenericTypeInstance) target, v);
-            if (g != null) return g;
-        }
+        if (target instanceof GenericTypeInstance) return genericCoercionFor((GenericTypeInstance) target, v);
         Fcn lifted = liftedCoercions(target);
         if (lifted == null) return null;
         List<FValue> args = Collections.singletonList(v);
@@ -149,9 +146,10 @@ public final class Coercions {
 
     /**
      * The generic target's lifted coercions, each instantiated with the
-     * target's static arguments.
+     * target's static arguments and, where the coercion has static parameters
+     * of its own, with those that args fix for them.
      */
-    private static List<SingleFcn> instantiatedCoercions(GenericTypeInstance target) {
+    private static List<SingleFcn> instantiatedCoercions(GenericTypeInstance target, List<FValue> args) {
         List<SingleFcn> res = new ArrayList<SingleFcn>();
         FTypeGeneric generic = target.getGeneric();
         String name = NamingCzar.LIFTED_COERCION_PREFIX + generic.getName();
@@ -175,9 +173,10 @@ public final class Coercions {
         }
         List<FType> targs = target.getTypeParams();
         for (GenericFunctionOrMethod g : generics) {
-            if (g.getStaticParams().size() != targs.size()) continue;
             try {
-                res.add(g.typeApply(targs));
+                SingleFcn f = g.getStaticParams().size() == targs.size() ? g.typeApply(targs)
+                              : EvaluatorBase.inferAtExpected(args, g, g.getWithin(), (FType) target);
+                if (f != null) res.add(f);
             }
             catch (FortressException ex) {
                 // not an instance at these static arguments
@@ -188,13 +187,13 @@ public final class Coercions {
 
     /**
      * The most specific of the generic target's lifted coercions, each
-     * instantiated with the target's static arguments, that applies to v
-     * without a coercion; or null.
+     * instantiated (instantiatedCoercions), that applies to v without a
+     * coercion; or null.
      */
     private static SingleFcn genericCoercionFor(GenericTypeInstance target, FValue v) {
         List<FValue> args = Collections.singletonList(v);
         SingleFcn best = null;
-        for (SingleFcn f : instantiatedCoercions(target)) {
+        for (SingleFcn f : instantiatedCoercions(target, args)) {
             List<FValue> fargs = f.fixupArgCount(args);
             if (fargs == null || !OverloadedFunction.argsMatchTypes(fargs, f.getDomain())) continue;
             if (best == null || FTypeTuple.moreSpecificThan(f.getDomain(), best.getDomain())) best = f;

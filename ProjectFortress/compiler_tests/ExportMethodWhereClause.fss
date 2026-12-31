@@ -1,4 +1,4 @@
-(* A method or a function whose where clause is not the api's does not satisfy the api's: Kept has the api's own and equal the same conditions in another order, and each of the others leaves the clause out, adds one, or changes its condition. A field stands for no getter with a where clause, nor such a getter or setter for a field (components/source-code.tex, subsection "Export Statements"). *)
+(* A method or a function whose where clause is not the api's does not satisfy the api's: Kept has the api's own and equal the same conditions in another order, and each of the others leaves the clause out, adds one, or changes its condition. A field stands for no getter with a where clause, nor such a getter or setter for a field. A type alias that the clause of an abstract method or of an extends clause's entry declares is part of the header; a function or a concrete method is satisfied by its types, in which it is expanded (components/source-code.tex, subsection "Export Statements"). *)
 component ExportMethodWhereClause
 export ExportMethodWhereClause
 
@@ -30,6 +30,21 @@ trait BySetter[\E\]
     setter span(v: ZZ32): () where { E extends Mw } = ()
 end
 
+trait Aliased
+    abstract pick[\U\](x: U): U
+end
+
+trait AliasedAlike
+    abstract pick[\U\](x: L): U where { type L = U }
+    grip[\U\](x: U): ZZ32 = 1
+    hold[\U\](x: L): ZZ32 where { type L = U } = 1
+end
+
+trait Entry[\T\] extends Holds[\T\] end
+trait EntryAlike[\T\] extends Holds[\T\] where { type L = T } end
+trait Holds[\T\] end
+
+aliased[\U\](x: U): ZZ32 = 1
 loose[\U\](x: U): ZZ32 = 1
 wider[\nat n\](): ZZ32 where { n > 2 } = n
 equal[\U, nat n\](x: U): ZZ32 where { n > 1, U extends Mw } = n

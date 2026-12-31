@@ -1,0 +1,3 @@
+tests=XXXSizeUnmetThroughBound
+compile
+compile_err_matches=(?s).*Could not check call to function sizeOf.*is not applicable to an argument of type Tag\\[\\\\Q\\\\\\]\\..*Could not check call to function two.*is not applicable to an argument of type \\(Tag\\[\\\\O\\\\\\], Tag\\[\\\\P\\\\\\]\\)\\..*has 2 errors.*

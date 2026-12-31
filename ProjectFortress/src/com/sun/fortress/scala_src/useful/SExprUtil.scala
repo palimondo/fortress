@@ -197,6 +197,20 @@ object SExprUtil {
     }
   }
 
+  /** The reference with these overloadings in place of its own. */
+  def withOverloadings(fnRef: FunctionalRef, overs: List[Overloading]): FunctionalRef = fnRef match {
+    case SFnRef(a, b, c, d, e, f, _, g, h) => SFnRef(a, b, c, d, e, f, overs, g, h)
+    case SOpRef(a, b, c, d, e, f, _, g, h) => SOpRef(a, b, c, d, e, f, overs, g, h)
+    case _ => NI.nyi()
+  }
+
+  /** The reference with these static args in place of its own. */
+  def withStaticArgs(fnRef: FunctionalRef, sargs: List[StaticArg]): FunctionalRef = fnRef match {
+    case SFnRef(a, _, c, d, e, f, g, h, i) => SFnRef(a, sargs, c, d, e, f, g, h, i)
+    case SOpRef(a, _, c, d, e, f, g, h, i) => SOpRef(a, sargs, c, d, e, f, g, h, i)
+    case _ => NI.nyi()
+  }
+
   /**
    * Replaces the static args in a FunctionalRef with the given ones, but only
    * if the FunctionalRef didn't already have any.

@@ -1,0 +1,52 @@
+(* A coercion applies only where the constraints of its where clause hold: Tag[\Octet\] converts to Name alone, since Octet is no Shape. A constraint bounds a static parameter of the coercion's own or one of its type's, and holds in a generic function where the bound of its static parameter meets it (trait-parameters.tex, section "Where Clauses"). *)
+component CoercionWhereBoundCondition
+export Executable
+
+trait Shape end
+object Sq extends Shape end
+object Octet end
+object Tag[\T\](n: ZZ32) end
+
+value object Word(bits: ZZ32)
+  coerce[\U\](x: Tag[\U\]) where { U extends Shape } = Word(x.n)
+end
+value object Name(text: ZZ32)
+  coerce[\U\](x: Tag[\U\]) = Name(x.n + 1)
+end
+take(w: Word): ZZ32 = w.bits
+take(v: Name): ZZ32 = v.text
+
+value object Held[\T\](bits: ZZ32)
+  coerce(x: Tag[\T\]) where { T extends Shape } = Held[\T\](x.n)
+end
+value object Kept[\T\](bits: ZZ32)
+  coerce(x: Tag[\T\]) = Kept[\T\](x.n + 1)
+end
+hold(h: Held[\Sq\]): ZZ32 = h.bits
+hold(k: Kept[\Octet\]): ZZ32 = k.bits
+either(h: Held[\Octet\]): ZZ32 = h.bits
+either(k: Kept[\Octet\]): ZZ32 = k.bits
+either(k: Held[\Sq\]): ZZ32 = 10 k.bits
+
+inGeneric[\S extends Shape\](t: Tag[\S\]): ZZ32 = do
+    w: Word = t
+    h: Held[\S\] = t
+    w.bits + h.bits
+  end
+beyondShape[\S\](t: Tag[\S\]): ZZ32 = take(t)
+
+run(): () = do
+  w: Word = Tag[\Sq\](4)
+  assert(w.bits, 4, "Sq is a Shape, so the coercion to Word applies")
+  assert(take(Tag[\Octet\](5)), 6, "Octet is no Shape, so the coercion to Word does not apply")
+  h: Held[\Sq\] = Tag[\Sq\](4)
+  assert(h.bits, 4, "the type's static argument Sq is a Shape")
+  assert(hold(Tag[\Sq\](4)), 4, "beside a coercion from another type")
+  assert(either(Tag[\Octet\](5)), 6, "the type's static argument Octet is no Shape")
+  assert(either(Tag[\Sq\](5)), 50, "the same name at another type")
+  assert(inGeneric[\Sq\](Tag[\Sq\](4)), 8, "in a generic function whose static parameter is bounded by Shape")
+  assert(beyondShape[\Sq\](Tag[\Sq\](4)), 5, "in one whose static parameter is not")
+  println("PASS")
+end
+
+end

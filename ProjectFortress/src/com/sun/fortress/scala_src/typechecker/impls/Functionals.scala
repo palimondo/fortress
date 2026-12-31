@@ -1940,8 +1940,13 @@ trait Functionals { self: STypeChecker with Common =>
     // Instantiate the arrows if you were given static args
     if (!sargs.isEmpty) {
       arrowsAndSchemataAndMethods = arrowsAndSchemataAndMethods.
-        flatMap(a => staticInstantiationForApp(sargs, a._1).
-            map(x => (x.asInstanceOf[ArrowType],a._2, a._3)))
+        flatMap(a => {
+          val variables = whereVariables(a._3)
+          withWhereArgs(sargs, a._1, variables, None).toOption.flatMap(all => {
+            val apart = if (variables == 0) a._1 else renameStaticParamsApart(a._1, all)
+            staticInstantiationForApp(all, apart, left = leftToCall(all, apart, variables))
+          }).map(x => (x.asInstanceOf[ArrowType],a._2, a._3))
+        })
     }
 
     // No reference holds the overloadings of a dotted name: they are made here, each under
@@ -2098,6 +2103,75 @@ trait Functionals { self: STypeChecker with Common =>
     // The api that the constructor takes is of no use to normalizedSchema.
     new FnNameInfo(method, null).normalizedSchema(schema)
 
+  /**
+   * Whether the reference, which this checker has typed, is to a function at a size that the
+   * checker opened from the value of an argument (TypeAnalyzer.opensSizes), and the function
+   * one that the code generator can call at such a size (CodeGen.openedSizeCall).
+   */
+  private def isAtOpenedSize(fn: FunctionalRef): Boolean = {
+    def namesNone(a: StaticArg) = !Signature.mentioned(List(a)).exists(Formula.isOpenedName(_))
+    val (opened, others) = toListFromImmutable(fn.getStaticArgs).partition {
+      case SIntArg(_, _, size) => Formula.isOpenedSize(size)
+      case _ => false
+    }
+    def isCalled(domain: Type): Boolean = domain match {
+      case t: TupleType => t.getVarargs.isNone && toListFromImmutable(t.getElements).forall(isCalled(_))
+      case t: TraitType => toListFromImmutable(t.getArgs).forall(a => a.isInstanceOf[TypeArg] || a.isInstanceOf[IntArg])
+      case _ => true
+    }
+    fn.isInstanceOf[FnRef] && !opened.isEmpty && others.forall(namesNone(_)) &&
+      toListFromImmutable(fn.getNewOverloadings).forall(o => toOption(o.getType) match {
+        case Some(a: ArrowType) => isCalled(a.getDomain)
+        case _ => false
+      })
+  }
+
+  /** How many variables of its where clause a call of the declaration has static arguments for. */
+  private def whereVariables(f: Functional): Int = Signature.variablesAtCall(whereClauseRead(f), f.parameters).size
+
+  /**
+   * The unlifted static arguments of a checked call of a method: those that the checker
+   * inferred, or those that the call writes, with the ones of its where clause's variables.
+   */
+  private def ownStaticArgs(written: List[StaticArg], chosen: AppCandidate): List[StaticArg] = {
+    val called = chosen.sargs.filter(!_.isLifted)
+    if (written.isEmpty) called
+    else (for (m <- chosen.fnl; arrow <- makeArrowFromFunctional(m);
+               all <- withWhereArgs(written, arrow, whereVariables(m), Some(called)).toOption) yield all).getOrElse(written)
+  }
+
+  private def whereVariables(o: Overloading): Int =
+    getFunctionalsFromName(o.getUnambiguousName).headOption.map(whereVariables(_)).getOrElse(0)
+
+  /** The applicand of a checked call, at the chosen declaration (withWhereArgsAt). */
+  private def withWhereArgsAt(fn: Expr, chosen: AppCandidate): Expr = (fn, chosen.overloading) match {
+    case (f: FunctionalRef, Some(o)) =>
+      val (lifted, called) = chosen.sargs.partition(_.isLifted)
+      withWhereArgsAt(f, o, lifted, Some(called))
+    case _ => fn
+  }
+
+  /**
+   * A reference that writes static arguments, with the ones of the variables of the
+   * declaration's where clause after them; any other as it is.
+   */
+  private def withWhereArgsAt(fn: FunctionalRef, o: Overloading, lifted: List[StaticArg], called: Option[List[StaticArg]]): FunctionalRef = {
+    val variables = if (fn.getStaticArgs.isEmpty) 0 else whereVariables(o)
+    if (variables == 0) return fn
+    val schema = o.getSchema.unwrap
+    val arrow = if (lifted.isEmpty) schema
+                else staticInstantiation(lifted, renameStaticParamsApart(schema, lifted, !_.isLifted), true, false).
+                  getOrElse(schema).asInstanceOf[ArrowType]
+    withWhereArgs(toListFromImmutable(fn.getStaticArgs), arrow, variables, called) match {
+      case Right(all) => withStaticArgs(fn, all)
+      case Left(refusal) => signalIllFormedCall(fn, refusal); fn
+    }
+  }
+
+  /** A written static argument that breaks its parameter's bound is named with the bound, as in an ill-formed type. */
+  private def signalIllFormedCall(fn: FunctionalRef, refusal: String) =
+    signal(fn, "Ill-formed call of " + fn.getOriginalName + ":\n    " + refusal)
+
   /** Check a method invocation with its argument as written. */
   def checkMethodInvocation(expr: Expr, expected: Option[Type]): Expr = {
     val SMethodInvocation(SExprInfo(span, paren, _), obj, method, sargs, arg, _) = expr
@@ -2106,8 +2180,8 @@ trait Functionals { self: STypeChecker with Common =>
 
     // We know the args pattern match succeeds because all app candidates
     // generated for method invocations include only a single arg.
-    val AppCandidate(bestArrow, bestSargs, List(bestArg), Some(bestOver), bestFnl) = best
-    val newSargs = if (sargs.isEmpty) bestSargs.filter(!_.isLifted) else sargs
+    val AppCandidate(bestArrow, _, List(bestArg), Some(bestOver), bestFnl) = best
+    val newSargs = ownStaticArgs(sargs, best)
 
     val chosen = bestFnl.get.asInstanceOf[DeclaredMethod].originalMethod
 
@@ -2161,8 +2235,8 @@ trait Functionals { self: STypeChecker with Common =>
         typedApplication(preCandidates, subs, expected, None, false).getOrElse(return expr)
 
       // We only care about the most specific one.
-      val AppCandidate(bestArrow, bestSargs, bestSubs, _, _), _ = candidates.head
-      val newSargs = if (sargs.isEmpty) bestSargs.filter(!_.isLifted) else sargs
+      val AppCandidate(bestArrow, _, bestSubs, _, _), _ = candidates.head
+      val newSargs = ownStaticArgs(sargs, candidates.head)
 
       // Rewrite the new expression with its type and checked args.
       SSubscriptExpr(SExprInfo(span, paren, Some(callType)),
@@ -2178,8 +2252,13 @@ trait Functionals { self: STypeChecker with Common =>
     // A reference that this checker has typed, with the static arguments that it
     // inferred or that the call wrote, stands as it is when it is checked again, as
     // the operands of a loose juxtaposition are: its overloadings are those that its
-    // first check gave it, and inferred static arguments are not read as written.
-    case fn@SFunctionalRef(_, sargs, _, _, _, _, _, _, _) if !sargs.isEmpty && getType(fn).isDefined => fn
+    // first check gave it, and inferred static arguments are not read as written.  A
+    // static argument opened from an argument's value (TypeAnalyzer.opensSizes) is of
+    // that one check, so there the reference is checked as it stood before its call.
+    case fn@SFunctionalRef(_, sargs, _, _, _, _, overloadings, _, _) if !sargs.isEmpty && getType(fn).isDefined =>
+      if (!isAtOpenedSize(fn)) fn
+      else checkExpr(withOverloadings(withStaticArgs(fn, Nil), overloadings.map {
+        case SOverloading(info, name, origName, _, schema) => SOverloading(info, name, origName, schema, schema) }))
 
     case fn@SFunctionalRef(_, sargs, _, name, _, _, overloadings, _, _) => {
       // Error if this is a getter
@@ -2203,6 +2282,7 @@ trait Functionals { self: STypeChecker with Common =>
       // Check all the overloadings and filter out any that have the wrong
       // number or kind of static parameters.
       var hadNoType = false
+      var refusal: Option[String] = None
       def rewriteOverloading(o: Overloading): Option[Overloading] = {
         o match {
         case ov@SOverloading(_, _, _, Some(ty), _) if sargs.isEmpty => Some(ov)
@@ -2213,10 +2293,20 @@ trait Functionals { self: STypeChecker with Common =>
           // stays the caller's. A function's or a method's arrow keeps its
           // size conditions, which each call decides; a constructor's are
           // decided where its object's type is used (TypeWellFormedChecker).
-          staticInstantiation(sargs, renameStaticParamsApart(ty, sargs, _.isLifted),
-                              checkBounds = true, keepConditions = !isConstructor(o)).map { t =>
-            SOverloading(info, name, origName, Some(t.asInstanceOf[ArrowType]), schema)
-          }
+          // The variables of a where clause take the arguments that the written ones
+          // fix, but at a functional method of a generic type the call fixes them, since
+          // a bound can name the type's parameters too (withWhereArgsAt).
+          val variables = whereVariables(o)
+          val written = if (getStaticParams(ty).exists(_.isLifted)) Right(sargs)
+                        else withWhereArgs(sargs, ty, variables, None)
+          refusal = refusal.orElse(written.left.toOption)
+          written.toOption.flatMap(all => {
+            val apart = renameStaticParamsApart(ty, all, variables > 0 || _.isLifted)
+            staticInstantiation(all, apart, checkBounds = true, keepConditions = !isConstructor(o),
+                                left = leftToCall(all, apart, variables)).map { t =>
+              SOverloading(info, name, origName, Some(t.asInstanceOf[ArrowType]), schema)
+            }
+          })
 
         case _ => hadNoType = true; None
       }}
@@ -2230,15 +2320,11 @@ trait Functionals { self: STypeChecker with Common =>
       // of the overloadings failed to get a type
       if (fittingOverloadings.isEmpty) {
         if (!hadNoType) {
-          // A written static argument that breaks its parameter's bound is
-          // named with the bound, as in an ill-formed type.
           justcheckedOverloadings.iterator.flatMap {
             case SOverloading(_, _, _, Some(ty), _) => unmetWrittenStaticArgBound(sargs, ty)
             case _ => None
-          }.nextOption() match {
-            case Some((arg, bound)) =>
-              signal(expr, "Ill-formed call of " + name + ":\n    The static argument " + arg +
-                           " does not satisfy the corresponding bound " + bound + ".")
+          }.nextOption().map { case (arg, bound) => unmetBound(arg, bound) }.orElse(refusal) match {
+            case Some(broken) => signalIllFormedCall(fn, broken)
             case None =>
               signal(expr, errorMsg("Wrong number or kind of static arguments for function: ",
                                     name))
@@ -2278,7 +2364,11 @@ trait Functionals { self: STypeChecker with Common =>
           addType(addOverloadings(fn, byPlace, false),
                   NF.makeMaybeIntersectionType(toJavaList(byPlace.map(_.getType.unwrap)))).asInstanceOf[FunctionalRef]
         }
-        addType(withOverloadingsOf(fn, typed), getType(typed).get)
+        val reference = checkedOverloadings match {
+          case List(o) if !applied => withWhereArgsAt(fn, o, Nil, None)
+          case _ => fn
+        }
+        addType(withOverloadingsOf(reference, typed), getType(typed).get)
       }
     }
 
@@ -2311,7 +2401,7 @@ trait Functionals { self: STypeChecker with Common =>
 
       // Rewrite the applicand to include the arrow and unlifted static args
       // and update the application.
-      val newFn = rewriteApplicand(checkedFn, candidates, false)
+      val newFn = withWhereArgsAt(rewriteApplicand(checkedFn, candidates, false), candidates.head)
       val info = SExprInfo(span, paren, Some(callType))
 
       newFn match {
@@ -2377,7 +2467,7 @@ trait Functionals { self: STypeChecker with Common =>
 
       // Rewrite the applicand to include the arrow and static args
       // and update the application.
-      val newOp = rewriteApplicand(checkedOp, candidates, false).asInstanceOf[FunctionalRef]
+      val newOp = withWhereArgsAt(rewriteApplicand(checkedOp, candidates, false), candidates.head).asInstanceOf[FunctionalRef]
       SOpExpr(SExprInfo(span, paren, Some(callType)), newOp, bestArgs)
     }
 

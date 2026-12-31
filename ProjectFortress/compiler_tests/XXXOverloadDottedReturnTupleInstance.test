@@ -1,0 +1,3 @@
+tests=XXXOverloadDottedReturnTupleInstance
+compile
+compile_err_matches=(?s).*For two,\\s.*For boxed,\\s.*For below,\\s.*For empty,\\s.*For many,\\s.*

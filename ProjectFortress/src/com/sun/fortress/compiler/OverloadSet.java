@@ -92,6 +92,7 @@ import com.sun.fortress.runtimeSystem.MethodInstantiater;
 import com.sun.fortress.runtimeSystem.Naming;
 import com.sun.fortress.scala_src.overloading.MemberOracle;
 import com.sun.fortress.scala_src.overloading.OverloadingOracle;
+import com.sun.fortress.scala_src.overloading.Signature;
 import com.sun.fortress.scala_src.types.TypeAnalyzer;
 import com.sun.fortress.scala_src.types.TypeSchemaAnalyzer;
 import com.sun.fortress.scala_src.useful.STypesUtil;
@@ -1520,8 +1521,7 @@ members.get(0) + "\n" +
                 
                 
                 //infer and load RTTIs
-                for (int j = 0; j < staticParams.size(); j++) {  
-                    StaticParam sp = staticParams.get(staticParams.size() - 1 - j);  //reverse order due to left to right scoping
+                for (StaticParam sp : inferenceOrder(f.getF(), staticParams)) {
                     Set<TypeStructure> instances = staticTss.get(sp.getName().getText());                    
                     
 
@@ -2012,6 +2012,18 @@ members.get(0) + "\n" +
         if (fu instanceof FunctionalMethod)
             return Useful.concat(((FunctionalMethod) fu).traitStaticParameters(), fu.staticParameters());
         return fu.staticParameters();
+    }
+
+    /*
+     * The static parameters sps of the arm f in the order in which the values tell them: from
+     * the last on, as a bound names those before it, and the variables of f's where clause, which
+     * the bounds of the others name, after them.
+     */
+    private static List<StaticParam> inferenceOrder(Functional f, List<StaticParam> sps) {
+        List<StaticParam> own = new ArrayList<StaticParam>(), variables = new ArrayList<StaticParam>();
+        for (StaticParam sp : sps) (Signature.isVariableOf(f, sp) ? variables : own).add(0, sp);
+        own.addAll(variables);
+        return own;
     }
 
     /** Whether the type t names one of the static parameters sps, as a type or as a size. */

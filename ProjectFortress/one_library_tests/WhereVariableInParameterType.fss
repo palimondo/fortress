@@ -1,0 +1,38 @@
+(* A where-clause variable that a parameter's type names is fixed by the argument, as a static parameter is: in a function, a dotted method and a functional method, also of a generic trait, in a varargs declaration, beside static parameters that are inferred or written, and where a generic function calls it at its own static parameter (trait-parameters.tex, section "Where Clauses"). *)
+component WhereVariableInParameterType
+export Executable
+
+object Tag[\nat n\](v: ZZ32) end
+sizeOfTag[\nat k\](t: Tag[\k\]): ZZ32 = k
+
+valueOf(x: Tag[\n\]): ZZ32 where [\nat n\] { n >= 1 } = x.v
+sizeOf(x: Tag[\n\]): ZZ32 where [\nat n\] = sizeOfTag(x)
+withItem[\T\](x: Tag[\n\], t: T, f: T -> ZZ32): ZZ32 where [\nat n\] = f(t) + sizeOfTag(x)
+all(xs: Tag[\n\]...): ZZ32 where [\nat n\] = |xs| + sizeOfTag(xs[0])
+
+trait In[\A\]
+  dotted(x: Tag[\n\], a: A): ZZ32 where [\nat n\] = sizeOfTag(x)
+  functional(self, x: Tag[\n\]): ZZ32 where [\nat n\] = sizeOfTag(x)
+  generic[\T\](x: Tag[\n\], t: T, a: A): ZZ32 where [\nat n\] = 10 sizeOfTag(x)
+end
+object Within[\A\] extends In[\A\] end
+
+inGeneric[\nat m, A\](t: Tag[\m\], a: A, w: Within[\A\]): ZZ32 =
+  sizeOf(t) + w.dotted(t, a) + functional(w, t) + w.generic(t, "s", a) + all(t, t)
+
+run(): () = do
+  assert(valueOf(Tag[\1\](5)), 5, "n = 1 meets n >= 1")
+  assert(sizeOf(Tag[\7\](5)), 7, "the variable in the body's types")
+  assert(withItem(Tag[\7\](5), 3, fn (i: ZZ32): ZZ32 => i), 10, "beside a static parameter")
+  assert(withItem[\ZZ32\](Tag[\7\](5), 3, fn (i: ZZ32): ZZ32 => i), 10, "its static argument written")
+  assert(all(Tag[\7\](1), Tag[\7\](2)), 9, "a varargs declaration")
+  w = Within[\String\]
+  assert(w.dotted(Tag[\2\](1), "a"), 2, "a dotted method")
+  assert(functional(w, Tag[\2\](1)), 2, "a functional method")
+  assert(w.generic(Tag[\2\](1), 3, "a"), 20, "a generic method")
+  assert(w.generic[\ZZ32\](Tag[\2\](1), 3, "a"), 20, "a generic method, its static argument written")
+  assert(inGeneric(Tag[\2\](1), "a", w), 30, "from a generic function")
+  println("PASS")
+end
+
+end
