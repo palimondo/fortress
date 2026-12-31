@@ -409,7 +409,14 @@ class DeclarationChoice(rules: CallRules, traits: TraitTable, ties: ErrorLog)
     private def isGeneric(pc: PreAppCandidate) = getStaticParams(pc.arrow).exists(!_.isLifted)
 
     private def candidatesOf(es: Attempt): List[Ranked] =
-      es.collect { case Tried(Left(c), d, p) => new Ranked(c, d, p) }.sortWith(_ before _)
+      es.collect { case Tried(Left(c), d, p) => new Ranked(c, d, p) }.filter(isThere).sortWith(_ before _)
+
+    // TRIAL: whether the value at self has the functional method, by its members
+    private def isThere(c: Ranked): Boolean = c.isDotted || (selfDeclaration(c) match {
+      case Some((f, owner, i)) if i >= 0 && c.candidate.args.isDefinedAt(i) =>
+        getType(c.candidate.args(i)).forall(t => hasFunctional(t, f, owner, f.asInstanceOf[Functional].name.asInstanceOf[IdOrOp], analyzer))
+      case _ => true
+    })
 
     // A coercion the call needs, not one the promotion introduced, nor the
     // one that gave an arg of the call its type, a numeral beside a value.
@@ -509,9 +516,11 @@ class DeclarationChoice(rules: CallRules, traits: TraitTable, ties: ErrorLog)
     // A tie that the rules leave, which an override decides: of the tied
     // declarations without the ones that another of them overrides, the one
     // that the rules order above every other.
-    private def decideByOverride(distinct: List[Ranked]): Option[Ranked] = {
+    private def decideByOverride(distinct: List[Ranked]): Option[Ranked] =
+      if (!java.lang.Boolean.getBoolean("trial.override")) None else {
       val unhidden = distinct.filterNot(d => distinct.exists(c => !(c eq d) && overrides(c, d)))
-      if (unhidden.size < distinct.size) decide(unhidden) else None
+      if (unhidden.size < distinct.size) { val r = decide(unhidden)
+        if (r.isDefined) System.err.println("TRIAL decideByOverride still decides at " + distinct.flatMap(_.span)); r } else None
     }
 
     // Whether a's declaration, with the modifier override, overrides b's: a

@@ -7303,6 +7303,13 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         }
 
         Type receiverType = exprType(obj);
+        if (System.getenv("TRIAL_RECEIVER") != null) System.err.println("TRIAL receiver of " + method + ": " + receiverType.getClass().getSimpleName() + " " + receiverType);
+        // TRIAL: a union's or a comprised self's owner among the types whose members it has
+        if (receiverType instanceof UnionType ||
+            receiverType instanceof TraitSelfType && !((TraitSelfType) receiverType).getComprised().isEmpty()) {
+            TraitType o = methodOwner(STypesUtil.memberTypesJ(receiverType, typeAnalyzer), method, chosen);
+            if (o != null) receiverType = o;
+        }
         receiverType = sanitizePossibleStupidIntersectionType(receiverType);
         /* An intersection that none of its conjuncts lies below: the call goes to the
            method's owner among the conjuncts. */
@@ -7568,9 +7575,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      */
     private TraitType intersectionMethodOwner(ASTNode x, IntersectionType it, IdOrOp method,
                                               Option<Overloading> chosen) {
-        List<TraitType> conjuncts = new ArrayList<TraitType>();
-        traitConjuncts(it, conjuncts);
-        TraitType owner = methodOwner(conjuncts, method, chosen);
+        TraitType owner = methodOwner(STypesUtil.memberTypesJ(it, typeAnalyzer), method, chosen); // TRIAL
         if (owner == null)
             throw sayWhat(x, "Can't find the owner of " + method.getText() + " among the conjuncts of " + it);
         return owner;
@@ -7618,10 +7623,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      */
     private TraitType typeVariableMethodOwner(ASTNode x, VarType v, IdOrOp method,
                                               Option<Overloading> chosen) {
-        scala.Option<StaticParam> sp = typeAnalyzer.env().staticParam(v.getName());
-        List<TraitType> bounds = new ArrayList<TraitType>();
-        if (sp.isDefined())
-            for (BaseType b : sp.get().getExtendsClause()) traitConjuncts(b, bounds);
+        List<TraitType> bounds = STypesUtil.memberTypesJ(v, typeAnalyzer); // TRIAL
         if (bounds.isEmpty())
             throw sayWhat(x, "Can't find a trait among the bounds of " + v + " that has " + method.getText());
         List<TraitType> named = new ArrayList<TraitType>();

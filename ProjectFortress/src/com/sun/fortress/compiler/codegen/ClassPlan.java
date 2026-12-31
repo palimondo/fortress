@@ -418,6 +418,21 @@ public final class ClassPlan {
         for (scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType> h :
                  CodeGen.hiddenByPlace(STypesUtil.overriddenNotProvided(type, inside)))
             if (!overriddenBy.containsKey(h._1())) overriddenBy.put(h._1(), h._4());
+        // TRIAL: what the plan says is provided beside what the checker's table says
+        String into = System.getenv("TRIAL_PLAN");
+        if (into != null) {
+            StringBuilder b = new StringBuilder();
+            int n = 0;
+            for (Member m : members) {
+                n++;
+                boolean plan = provided(m), table = STypesUtil.providesDeclaration(type.getName(), m.functional, inside);
+                if (plan != table) b.append("DIFFER ").append(type).append(' ').append(m.functional.name()).append(" of ").append(m.owner).append(" plan ").append(plan).append(" table ").append(table)
+                    .append(" for ").append(plan ? "" : String.valueOf(providedFor(m, at(m)).owner)).append('\n');
+            }
+            b.append("TYPE ").append(type).append(" members ").append(n).append('\n');
+            try (java.io.FileOutputStream f = new java.io.FileOutputStream(into, true)) { f.write(b.toString().getBytes()); }
+            catch (java.io.IOException e) { throw new RuntimeException(e); }
+        }
     }
 
     /* The relations between two declarations of one name. */
