@@ -342,6 +342,8 @@ P-33 puts the unboxing work after the clean-up. So my reading is that this batch
 
 ## 9. The dead code, as one item
 
+**Studied and decided since.** What goes and what stays: `coordinator/PLAN.md`, "The team's unused code", by the study of 25 December (`perf-probes/dead-code/REPORT.md`; what it corrects here, its section 7). So the list below is no list of what may be deleted. Both pieces of work done for nothing that it names are repaired (`c36891282d`, `572d18036b`); others are in PLAN, "Work that the compiler does for nothing". `argsMatchParams` stands in a comment and is no code. Walk's 202 glue classes that nothing binds are missing from the list.
+
 **About 4,800 lines**: 30 whole files, 3,610 lines, and parts of others. The reviews' four lists add up to more, because two files are on two of them. Not counted: 724 lines of `CodeGen.java` that start with `//`, and about 150 lines of the checker that seem never to run.
 
 I searched about 70 of the names again, every whole file's among them, with `git grep -nw` over `ProjectFortress`, `Library`, `bin` and `build.xml`. **Each held**: it has no use but in its own file, in a comment, in another file of the list, or at the places named under the table.

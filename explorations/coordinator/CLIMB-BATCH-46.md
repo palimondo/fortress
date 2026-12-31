@@ -495,7 +495,7 @@ By the curator's word all of this moves behind the ten. The order is mine: first
 9. The eight rows on `fortress api` (R-1783 to R-1790), together, or the tool says what it does not write.
 10. A write that a numeral's conversion makes is lost under walk where an `atomic` block throws (`FillFirst`, with R-1751). A row first.
 11. When a numeral's conversion runs, after the curator's answer.
-12. The dead code: eight pieces may go, six are worth finishing (`origin/probe/dead-code`), with a dozen methods that the ten leave without a caller.
+12. The dead code: eight pieces may go, six are worth finishing (`perf-probes/dead-code/REPORT.md`), with a dozen methods that the ten leave without a caller. Decided on 25 December: `coordinator/PLAN.md`, "The team's unused code".
 13. R-1683, R-1685, R-1689, R-1693, R-1694 and R-1698.
 14. What the whole gate and the readers found and did not mend. `opr[_:TrivialOpenRange]` in the api of `ZeroIndexed`, one line of `Library/FortressLibrary.fsi`, which repairs the library's case of R-1695; a user's own such trait waits for R-1264. An arm with a `try` that doubles its code at each nesting. A function beside an imported constructor of its name, which stops the compiler. The elements of a returned tuple, which walk leaves as they are. A `case` in a clause of a `case`, refused, whose cause is that of C's mended typecase, in `CaseExprDesugarer`. The four new rows of M's expected failures, each with its mend in the reader's words in the test. For the first, `BAlongTree.Instance` keeps the template's name too, on the hot path of each generic dispatch. For the unexported method beside a supertrait it is the third case of decision 8, so it goes with number 3 above. Each without a row gets one at the batch's record.
 

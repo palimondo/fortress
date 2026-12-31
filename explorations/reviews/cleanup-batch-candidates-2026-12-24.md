@@ -93,7 +93,7 @@ The class check is called by no step, so a mistake in a class that no program re
 - *Files.* `Parser.java`, `BuiltinPrimitiveRewriter.java`, `Fortress.ast`, `impls/Decls.scala`, `NamingCzar`'s foreign tables, `FactsPublisher.java`, `ForeignJava.java`, `CodeGen.functionalRefToPackageClassAndMethod`.
 - *Held by.* The four rows' tests, first; a refused helper of a wrong type; oracle for the rest.
 
-**8. Dead code, read by P-210.** (RANKED 22)
+**8. Dead code, read by P-210.** (RANKED 22) *Decided since, otherwise than below:* `coordinator/PLAN.md`, "The team's unused code", by the study `perf-probes/dead-code/REPORT.md`. Eight pieces go; `LocalGetterSetterEnv` stays, and the others named here wait for a rung in their file.
 - *Today.* RANKED §9 lists it. By P-210 a piece of the team's goes only where its idea lives on.
 - *After.* These go, since what replaced them is in the tree: `overloading/OverloadingChecker.scala`, `FValueHandle`, `TransactionRecord`, `ReturnTypeChecker`, `LocalGetterSetterEnv`, `FortressForeignAdapter`, `HasSomeExtraState`, `ArrowTypeTail`, `SParallelismAnalyzer`, `simplePrintArgs`, `simplePrintResult`, `NodeSpanEquals`, `SpanGetterVisitor`. These stay: `DottedMethodRewriteVisitor`, `KindEnvWalker`, `AssignmentDesugarer`, `codegen/Common`, `HygienicRenamer`, `JavaDBRepository`, `linker/`, `bin/comp`. `Unbox.java` waits for C1, the bytecode optimizer for the unboxing.
 - *Gives.* Nobody directly. Fewer files to move and to read.
