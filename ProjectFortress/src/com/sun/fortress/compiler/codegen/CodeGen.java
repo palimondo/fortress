@@ -7854,15 +7854,21 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         Type elem = vt.getVarargs().unwrap();
         int p = vt.getElements().size();
         /* One argument is read by its type, as the checker reads it against a varargs domain
-         * and walk passes it: one of type () gives no value, and a tuple its elements. */
+         * and walk passes it: one of type () gives no value, and a tuple its elements.  Where
+         * only the run tells whether its value is one of these, it is asked there. */
         int elements = 0;
         if (args.size() == 1 && beside == x) {
             Expr arg = args.get(0);
             if (p == 0 && (arg instanceof VoidLiteralExpr || NodeUtil.isVoidType(exprType(arg)))) {
                 evalArguments(x, args, Taken.at(NodeFactory.makeVoidType(NodeUtil.getSpan(vt))));
                 args = Collections.<Expr>emptyList();
-            } else
+            } else {
                 elements = tupleSize(exprType(arg));
+                if (elements == 0 && Signature.canHoldTuple(exprType(arg))) {
+                    evalOneOrItsElements(x, args, p == 0 ? null : vt.getElements().get(0), elem);
+                    return Taken.at(NamingCzar.varargsDomainAsArray(vt));
+                }
+            }
         }
         int n = elements == 0 ? args.size() : elements;
         List<Type> ts = new ArrayList<Type>(vt.getElements());
@@ -7881,6 +7887,84 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         for (int j = 0; j < slots.length; j++)
             mv.disposeCompilerLocal(slots[j]);
         return Taken.at(NamingCzar.varargsDomainAsArray(vt));
+    }
+
+    /*
+     * The same of the one argument of the call x, whose value can be a tuple or (), for a
+     * varargs parameter of the type elem after the one plain parameter of the type plain, or
+     * after none where that is null.  Where the parameters take such a value's elements, it
+     * hands these over: the declaration's expansion to that many parameters takes the call
+     * then, and is more specific than the one with a parameter for the whole value
+     * (overloading.tex, sections "Applicability to Named Functional Calls" and
+     * "Applicability for Functionals with Varargs and Keyword Parameters").
+     */
+    private void evalOneOrItsElements(ASTNode x, List<Expr> args, Type plain, Type elem) {
+        Type first = plain == null ? elem : plain;
+        int p = plain == null ? 0 : 1;
+        evalBeside(args, Collections.singletonList(first), false, STAYS);
+        int whole = mv.createCompilerLocal("varargs$whole", NamingCzar.jvmTypeDesc(first, thisApi(), Flatten.Role.ELEMENT));
+        int each = mv.createCompilerLocal("varargs$each", OverloadSet.LIST_DESC);
+        org.objectweb.asm.Label one = new org.objectweb.asm.Label(), done = new org.objectweb.asm.Label();
+        mv.visitVarInsn(ASTORE, whole);
+        mv.visitVarInsn(ALOAD, whole);
+        mv.visitLdcInsn(p);
+        mv.visitMethodInsn(INVOKESTATIC, Naming.RT_HELPERS, "elements", "(" + Naming.internalToDesc(NamingCzar.internalObject) + "I)" + OverloadSet.LIST_DESC);
+        mv.visitVarInsn(ASTORE, each);
+        mv.visitVarInsn(ALOAD, each);
+        mv.visitJumpInsn(IFNULL, one);
+        if (plain != null) unlessOf(each, 0, 1, plain, one);
+        unlessOf(each, p, -1, elem, one);
+        if (plain != null) {
+            mv.visitVarInsn(ALOAD, each);
+            mv.visitInsn(ICONST_0);
+            mv.visitInsn(AALOAD);
+            InstantiatingClassloader.generalizedCastTo(mv, NamingCzar.jvmTypeDesc(plain, thisApi(), Flatten.Role.CAST_TARGET));
+        }
+        mv.visitLdcInsn(varargsFactory(thisApi(), elem));
+        pushDescriptor(elem);
+        mv.visitVarInsn(ALOAD, each);
+        mv.visitLdcInsn(p);
+        emitArrayOfList(mv);
+        InstantiatingClassloader.generalizedCastTo(mv, NamingCzar.jvmTypeDesc(NamingCzar.varargsParamType(elem), thisApi(), Flatten.Role.CAST_TARGET));
+        mv.visitJumpInsn(GOTO, done);
+        mv.visitLabel(one);
+        if (plain != null) mv.visitVarInsn(ALOAD, whole);
+        emitVarargsArray(mv, elem, plain == null ? new int[] { whole } : new int[0], thisApi());
+        mv.visitLabel(done);
+        mv.disposeCompilerLocal(each);
+        mv.disposeCompilerLocal(whole);
+    }
+
+    /* Goes to otherwise where a value of the list in the local each, from the place from up to the place to, or to its end where that is -1, is not of the type t. */
+    private void unlessOf(int each, int from, int to, Type t, org.objectweb.asm.Label otherwise) {
+        if (t instanceof AnyType) return;
+        mv.visitVarInsn(ALOAD, each);
+        mv.visitLdcInsn(from);
+        if (to < 0) {
+            mv.visitVarInsn(ALOAD, each);
+            mv.visitInsn(ARRAYLENGTH);
+        } else
+            mv.visitLdcInsn(to);
+        pushDescriptor(t);
+        mv.visitMethodInsn(INVOKESTATIC, Naming.RT_HELPERS, "areOf", "(" + OverloadSet.LIST_DESC + "II" + Naming.RTTI_CONTAINER_DESC + ")Z");
+        mv.visitJumpInsn(IFEQ, otherwise);
+    }
+
+    /* Pushes the descriptor of the type t, which a call's code names. */
+    private void pushDescriptor(Type t) {
+        final Set<String> operators = new HashSet<String>();
+        t.accept(new com.sun.fortress.nodes.NodeDepthFirstVisitor_void() {
+            @Override public void forOpArg(OpArg a) {
+                if (typeAnalyzer.env().staticParam(a.getId()).isDefined()) operators.add(a.getId().getText());
+            }
+        });
+        OverloadSet.emitDescriptor(mv, t, null, thisApi(), operators);
+    }
+
+    /** Makes a varargs parameter's array of the values on the stack: the factory's name, the descriptor of the elements' type, a list and the place in it of the first one (RTHelpers.varargsArray). */
+    public static void emitArrayOfList(MethodVisitor mv) {
+        mv.visitMethodInsn(INVOKESTATIC, Naming.RT_HELPERS, "varargsArray",
+                           "(" + NamingCzar.descString + Naming.RTTI_CONTAINER_DESC + OverloadSet.LIST_DESC + "I)" + Naming.internalToDesc(NamingCzar.internalObject));
     }
 
     /* The number of elements of each value of the type t, a tuple type or a union of tuple types
