@@ -1,57 +1,70 @@
-<!-- The boot note: what is in flight, for the coordinating session after a compaction, a clear, a stop or a lost container; what waits on the curator; and what the session is to do next. Written whole by the coordinator at 20:10 UTC on 2026-12-31, for the compaction that the curator asked for at 20:03. The note before it: `git show d3b8d6e0d2:explorations/coordinator/BOOT.md`. -->
+<!-- The boot note: what is in flight, for the coordinating session after a compaction, a clear, a stop or a lost container; what waits on the curator; and what the session is to do next. Written whole by the coordinator at 22:35 UTC on 2026-12-31, for the compaction that the curator asked for at 22:29. The note before it: `git show f6e9281d21:explorations/coordinator/BOOT.md`. -->
 
 # Boot note
 
-**Added at 22:20 UTC on 31 December, and it goes before sections 1 and 2 below:** the episodes' prompt is found and accepted, and `accounts/rewrite/run.py go --wide 14` writes the old ones anew (`status` shows how far; it goes on where it stood; stop it some 4 points before the week's limit, and go on after 10:00 UTC on 1 January). Next is the layer above them, planned with him, one file for each subject that kept coming back (`workbench/above-the-episodes/README.md`). All of it stands in `HELD.md`, section "Held in chat (2026-12-29)", under "his spot check of the episodes, findings".
+**State at 22:35 UTC on 31 December 2026** (one hour later his time).
 
-**State at 20:10 UTC on 31 December 2026** (one hour later his time). `HELD.md`, section "Held in chat (2026-12-29)", has all points of 29 to 31 December.
+## 0. The boot: the light one, and lighter than last time
 
-## 0. The boot, in the form that he named
+"I will start fresh after compaction and do the same light boot. And please do the diligent cloning, because I feel like you've wasted a lot of work without delegation here, and we had very little turns in the conversation." (`85dba6e7-f629`, 22:29 UTC)
 
-"we should compact and boot in the same way as this session" (20:03 UTC). So: both skills with the Skill tool (they were loaded once more just before this compaction, so the tool should answer with a sentence); the model; the backup's last line; `references/record.md`, `fortress-repo`'s `references/records.md` and `references/delegating.md`; **FACTS by its openings** (`explorations/coordinator/tools/positions-facts.sh --openings`, then `--part 2` and `--part 3`), without `--grounds`; **POSITIONS by its titles**, with
+Both skills with the Skill tool (loaded once more just before this compaction). Then, in one go:
 
+    cd /home/user/fortress; T=explorations/coordinator/tools
+    $T/model-now.sh; tail -1 /home/user/fortress-transcripts-blinded/.backup.log; uptime -s; date -u; git log --oneline -8
+    $T/positions-facts.sh --openings        # then --part 2 and --part 3, each in a call of its own; no --grounds
     python3 -c "import re
     for l in open('explorations/coordinator/POSITIONS.md'):
         m=re.match(r'^- (P-\d+) (\*\*.+?\*\*)',l)
         if m: print(m.group(1),m.group(2).strip('*'))"
+    sed -n '/^- \*\*States/,/^### /p' explorations/coordinator/PLAN.md | cut -c1-600
+    awk '/^## /{p=0} /^## Held in chat \(2026-12-29\)/{p=1} p' explorations/coordinator/HELD.md | cut -c1-230
 
-PLAN's first section and "States"; this note; `HELD.md`, the section above. Each decision and fact is read whole before you act on it. Whether this form becomes the normal one, he has not said.
+And `references/delegating.md`. The held list stands there by the first words of each point: print a point whole when its matter comes up. `references/record.md` and `records.md` are read before the record is written or searched, not at the boot. PLAN's "Where we stand" is read when a batch is planned. Each fact and decision is read whole before you act on it.
 
-## 1. Where the talk stands: the episodes are to be made better, and you have not understood yet what is wrong with them
+**Where the last context went:** 126K stood there before the first step, 211K after the boot, 460K at the end, in some 30 messages of his. 114K were the episodes, his messages and the six readers' reports, which you read yourself; 140K were 96 steps after that, most of them small looks, commits and edits of the held list, each of which carried the whole context along (41M tokens read from the cache). So a clone takes also the notes on the held list, the commits, the looks at a run and the preparation of a page, and you keep the talk.
 
-**What he wants, about 19:55 UTC:** "I think these need to be improved and reworked somehow. Could you devise a system specific one-time check? Like if we get the prompt right, can you reawaken those workers and make them fix it better? So what would need to change in the prompt that writes the account so that it lands better? Like, let's go back, do another trial and fix pass on the episodes first before we build on that."
+## 1. Where the talk stands: the layer on top of the episodes
 
-**What you did wrong with it:** you made "a question holds the episode together, in the words of him who asked it" the form of all 281, from one case, his walkthrough. He stopped it: "No, you now anchored on the how the curator asks questions framing. That's not the point. Episodes should not be written by quoting my sentences. What are you doing now? Get a grip." The trial is stopped, and its briefs are taken back (what it had written: `process-engineering/workbench/accounts/evidence/stopped-trial-2026-12-31/`, for a look back and not for use).
+**What he said, in his words and in order.** Read it before you say anything on this layer. You lost it three times this evening by making something new out of it.
+- "Where's the layer above the episodes? Did you already create that one? Because that's what should feed the rewrite of the skills." (16:47, `03c24e58-d13b`)
+- "This is now like the brief for the layer on top of episodes, because you are trying to create connections through larger stretches of time." (20:07, `65217fa7-bbff`, on what an episode is not)
+- "Can we start planning the next lens on top of those accounts that we've been discussing previously?" (22:07, `f9d18394-8561`, dictation mended)
+- You had described it so: it follows one subject through all the months, what we tried, what held, what came back and why, with FACTS as the example: cut six times in September, the cause found on 2 October, the big cut on 13 October, 955K on 25 December and the same kind of cause again. His answer: "Yes, about the facts, that's the correct picture. In between you are missing things like when we started to load them by openings, etc. But that was my point. So that the new lens is how we get the latest input for the final skill rewrite before next climb batch." (22:11, `fa828525-8142`)
+- You offered six subjects: the record; briefs; the climb batch; how his words become rules and get lost; how you and he talk; your own context. His answer: "That's roughly right. My point is that you hold on to the organizing principle of what I told you in the last session. [...] we were talking about the cost of running and doing handovers between work stretches." (22:14, `190754e5-2006`)
+- That principle, from his account of 07:30 (`a676d9ad-9fd6`, `next-steps-2026-12-31/his-account.md`): "the driving idea is to amortize the cost of searching in a huge project over the long run by leaving behind accumulated understanding from each working session." You said it back: each lesson is paid for once, and whoever comes next starts from it. "Yes, exactly, that is it. This is what we need to do." (22:17, `fc0ab488-24f0`)
+- "Why are you using episodes when you are talking about the new lens? Those are not episodes. This is something built on top of them. You already had some proposed words in previous session." (22:18, `b965d4e8-8642`) Those words of yours, of 16:47 (`ff307d25-5c52`): one file for each matter that kept coming back; "what was tried, how long it held, why the trouble came back, and what was different the time that it held"; at its end "what we know now: what works, what doesn't, and what nobody has tried"; each sentence names the episodes on which it rests.
+- "You summarized it well. That is the form that I want to use." (22:19, `afaebcbb-bb5f`)
+- You had meanwhile cut the layer by "six handovers", a name and a number of your own. "6?!?" (22:20) and "The handover name. That's not what it is. I also still don't understand what do you mean by 6 [handovers]." (22:27, `be2dcff0-c2c9`)
 
-**What you put to him then was wrong too.** You had proposed two changes of the prompt: gather all on a matter by its subject, over all days, and hold the account against what the work produced. His answer, about 20:15 UTC: "Will have been wrong. This is now like the brief for the layer on top of episodes, because you are trying to create connections through larger stretches of time. Episode is episode. But when we were discussing a specific topic, it is not about what the next layer will connect through. I don't know what to tell you. I think you are in a dumb zone." So an episode stays within its time: the days when one topic was talked through. To gather by subject over months is the layer above, and no part of the episodes' prompt. He did not take up the second half, to hold it against what the work produced. No proposal of yours stands. He has told you what he can, so don't ask him for the point again: work it out from his remarks and the accounts, and come with something that he can look at.
+**So it stands:** files by subject, FACTS first, in the form of 16:47, and his principle as the measure at each step: did the next stretch of work start from what the last one had learned, or was it paid for again? It is on file in `process-engineering/workbench/above-the-episodes/README.md`. No name, and none is to be invented. Your last message told him this at about 22:28, and he has not answered it. **Not settled, and nothing has a go:** how a file is made and checked, and when. A proposal of yours, not taken up: first the file on FACTS, he sees it, then the others; some 2M tokens for it. It needs the new episodes on facts and the record, which are the first ones to be done (section 2).
 
-**Before you propose or start anything, read what he said of the episodes today, one after another,** since each remark was on one case and the point lies in all of them together: `HELD.md`, "his spot check of the episodes, findings", and his messages of 31 December from about 11:30 UTC on (`workbench.py`). What he accepted: the two samples `10-12-record-consolidation` and `09-19-boot-size` ("have what I wanted"), and `08-21-wall-of-text` ("mostly LGTM"). What he found weak: `09-24-diagonal-third-way`, `10-02-shared-base-build` (a method of September is missing), `12-25-question-walkthrough`. Not yet looked at: `12-23-launch-without-go`. The measure that he gave at the first sample: without the method an account is "just a vacuous filler retelling that states moves but no substance, which would allow you to learn from the episode and apply its lesson".
+## 2. What runs: the old episodes are written anew
 
-**What stands:** 281 episodes in `process-engineering/workbench/accounts/episodes/`, with `README.md`, `write.md`, `check.md`, `settle.md`, `episode.py`, `episodes.js`, `later.yaml`; the whole run cost 47M tokens written, 13 points. Phase 70, the static numerals, has no episode in the new form. For a fix pass: the 32 writers have some 500K tokens of context each, so waking all costs about 16M, over four points, before any work; whether `SendMessage` reaches an agent of an ended workflow was never tried. Their IDs: the journals of `wf_6a85672b-b41`, `wf_b0da3bb3-227`, `wf_93ebb3e2-541`, `wf_82a56d4f-f1e`, `wf_017f5389-796`.
-
-## 2. His plan for what comes after, no step of it has a go
-
-`587f9612-8335`, 16:43 UTC, and the talk after it: (1) the episodes made better; (2) the layer above them, by subject, first on FACTS and the record ("that's what should feed the rewrite of the skills"); (3) from it the skills mended "in principled way to reflect what we need from the record"; (4) the batch workflow and its prompts brought in line with what the episodes teach; (5) the next batch, "after the probes are done, and the prompts for the batch workflow are improved, and the process is the correct one". The meta goal in his account: `process-engineering/next-steps-2026-12-31/his-account.md`; the older plan, held back by him: `DRAFT.md` beside it.
+- **By his word** (21:44 to 22:03, on the held list): the new prompt and way of working, trialled on three accounts to which he said LGTM; joins and splits decided first by a worker per stretch, which he does not want to see; `claude -p` and not a workflow; no round of mending after it. On the price: "if that's the price for quality, c'est la vie."
+- **The run:** `python3 explorations/coordinator/process-engineering/workbench/accounts/rewrite/run.py go --wide 14`, a background call since 22:05 that ends at its two-hour limit at about 00:04 UTC; the same command goes on where it stood. `run.py status` says all in two lines. At 22:29 UTC: 25 of some 218 accounts, 12.6M tokens; some 82M more, 23 points, until about 01:40 UTC. The week stood at 75 % at 22:30, so it reaches about 98 %. **Stop it (`run.py stop`) at some 96 %,** so that he and the probe session can work, and go on after the reset at 10:00 UTC on 1 January. He knows that you stop it shortly before the limit.
+- **Check-ins:** 22:39 UTC, to count the cost (the first count is told him: some 25 points in all), and 00:02 UTC, to start it again.
+- **Afterwards:** `run.py cites` for old names that the tree still cites; the writers' finds about later days, in each stretch's `answers.md`, into `later.yaml`; `write.md`, `check.md` and `episodes.js` brought to the new prompt. **For new stretches of the talk** the process still has to be made good enough, by trying it and mending: your proposal, not answered, is the whole first run (writer, cold reader, checker, second cold reader) with the new prompt, plus the reader who reads the days first, tried first on 25 December without any account of it.
+- **His plan after the layer:** the skills rewritten from it "in principled way", the batch workflow's prompts brought in line, then the next batch from the probes.
 
 ## 3. What binds you from today, in his words, until a skill holds it
 
-- "No, I was talking about what to plan next after this. You rush to action like a crazy person." You had launched 29 stretches without his go. A plan that he lays out is said back to him, and he says when it starts.
-- "The guiding principle of the rewrite is sharpening the principle, not adding if-else rules". It holds for the briefs of the episodes too.
-- "You need to update the estimate on the token cost once the first batch is finished. The goal was to know whether it fits into the budget that is left." So a first part runs first, its cost is counted, and then the rest is decided.
-- One case is no form for all: today's two worst turns came from that.
-- The clones go on in the diligent form of 25 December: each ask that needs a look goes to a clone before your first look. A clone thinks what you think, so where your reading may be the fault, a fresh worker looks. An agent that you launch gets his last chat messages along; for a disputed memory start it as a headless session, or in a later turn.
+- "Thought we would first talk about this before we jump to action." (20:40) A guess of yours about a cause is talked through before anything is started on it. A plan that he lays out is said back to him, and he says when it starts.
+- No new boxes and no new names. This evening you made his remark on questions the form of all episodes, then his principle a set of six. Take what he confirmed and use it as it stands.
+- When he answers, look which of your messages he answers: he reads behind, and you took his answer to one message for a go on the next one.
+- "The guiding principle of the rewrite is sharpening the principle, not adding if-else rules".
+- Diligent cloning, as in section 0. A clone thinks what you think, so where your reading may be the fault, a fresh worker looks. An agent of the Agent tool gets his last chat messages along; a headless one does not.
 - What you send him to read, read first.
 
 For the skill writer's next task, all on the held list: loading both skills before a compaction that he asks for; an answer that stands before a Stop hook is not repeated; the agents that get his messages; four rules from the study of the unused code.
 
-## 4. What runs beside
+## 4. The probe session
 
-- **The probe session,** `session_01DVPMEiwBWTwQy19cfnL7dd`, for the probes of `probes-2026-12-31/README.md`. It writes to you by itself (ReadNotifications), and you answer by a commit in that folder, or by `create_trigger` with its ID. State: `git fetch origin probe/session`, `git show origin/probe/session:explorations/coordinator/PROBE-STATUS.md`. At 19:06 UTC: `test-tracks` ready (`b359e15ccb`), `members` ready with two rungs (`a52f6e2279`) and a third being built by his decision on R-773 (P-151, `e265aeab5a`), `takes` ready (`705681368d`), `dispatch` built and with its reader, all together on `probe/together-2`. What a batch has to know of them: `HELD.md`.
-- Nothing else runs in this session, and no check-in is armed.
+`session_01DVPMEiwBWTwQy19cfnL7dd` writes by itself (ReadNotifications). Its word of 22:03 UTC: ready for a batch are `probe/takes` (`705681368d`), `probe/members` with two rungs (`12e7179e89`) and `probe/test-tracks` (`b359e15ccb`); `takes` and `members` conflict, solved on `probe/together-2` at `7776c298e5`. Not ready: `dispatch`, and the third rung of `members` (R-773). More: `HELD.md`, and `git show origin/probe/session:explorations/coordinator/PROBE-STATUS.md`.
 
 ## 5. What waits for him, not pressed
 
-- After section 1, one at a time: whether the workflows of our process move beside the coordinator skill (his order of 31 December, reflected back at about 08:30 UTC, not confirmed); `next-steps-2026-12-31/skills-settled.md`, nine places in the skills old beside new, with three questions that his words leave open; review-queue items 663 and 667 (drop `<<`, `>>` and `IntegerDomainError`?), 692, 696, 711 (what a numeral becomes, to be prepared first), 726, 727.
+- After sections 1 and 2, one at a time: whether the workflows of our process move beside the coordinator skill (his order of 31 December, reflected back at about 08:30 UTC, not confirmed); `next-steps-2026-12-31/skills-settled.md`, nine places in the skills old beside new, with three questions that his words leave open; review-queue items 663 and 667 (drop `<<`, `>>` and `IntegerDomainError`?), 692, 696, 711 (what a numeral becomes, to be prepared first), 726, 727.
 - The go for climb batch 47, planned from the probes, the debt map (`reviews/roots-2026-12-31/REPORT.md`) and the ledger.
 - To tell him with a fitting message: the corrected numbers of the breakdown by part, and of the ledger study (`HELD.md`, 04:28 and 02:55 on 12-30).
 - He posted the comment on issue 83306 of Claude Code himself.
@@ -65,7 +78,7 @@ For the skill writer's next task, all on the held list: loading both skills befo
 
 ## Session
 
-- Model Opus 5.6. The machine started at 19:54 UTC on 31 December, the third time that day; the process stops at about 08:50 UTC on 1 January, if nothing comes before. The week: 65 % used by his page at 17:50 UTC; it resets on 1 January at 10:00 UTC.
+- Model Opus 5.6. The machine started at 19:54 UTC on 31 December; the process stops at about 08:50 UTC on 1 January, if nothing comes before. The week: 75 % at 22:30 UTC by our own count; it resets on 1 January at 10:00 UTC.
 - Push, in a Bash call of its own: `git push --atomic origin main main:claude/worker-brief-fable-vnnuv8 main:blinded-fable`. Footer: `Co-Authored-By: Claude <noreply@anthropic.com>` and the session line, no model name. GitHub: `gh api` REST only, no pull request unless he asks.
 - Pages: both skills old against new, https://claude.ai/artifact/RxLsTaXcB4PEvBTHFfbWrR and https://claude.ai/artifact/1aRCwcFuXZhycC4cB2F4GL (what landed long ago counts as settled); how he asks, https://claude.ai/artifact/ESHYAEYp3Zp9yQmmtHbL4m ; where agreements slip, https://claude.ai/artifact/RvjyKCciX3sGyuEKVt1s7W ; mistakes that come back, https://claude.ai/artifact/Rs555e6VKVQ5cxtWiW9inN ; skill drafts, https://claude.ai/artifact/9tX3rwtAgYHgbu8XZQtNhr ; `fortress-repo` changes, https://claude.ai/artifact/Jo2YVmkhWec3rTqnqZhB9P ; revival, https://claude.ai/artifact/8Gg1f2ZRXg462qmhcwx1T5 ; the checker, https://claude.ai/artifact/SrDZcecKRy7KbCaQiQCRUm .
 - **Everything in this project is public.** It is agentic coding research done fully in public, with all session transcripts.
