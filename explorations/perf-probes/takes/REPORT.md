@@ -164,18 +164,22 @@ The base's own two runs differ by as much, so this shows no gain. After the firs
 
 ## What is open
 
-### A decision not taken
+### R-1716 goes with R-773
 
-**R-1716, a coercion of a type that extends another under a condition.** `coerce(y: Holder[\T\]) = Box[\T\](y.v.area())` in `object Box[\T\] extends { Sized[\T\] where { T extends Shape } }` is refused, since `T` need not be a `Shape`. P-151 gives a member the conditions of the `extends` entries around it. There are two ways to give them to a coercion.
+`coerce(y: Holder[\T\]) = Box[\T\](y.v.area())` in `object Box[\T\] extends { Sized[\T\] where { T extends Shape } }` is refused, since `T` need not be a `Shape`. It is no decision of its own: it is R-773's question, asked of a coercion. That row's way (d), in the report of `members`, "R-773: what the curator has to decide", answers it. A member that needs the condition states it in its own `where` clause, and a coercion can do the same:
 
-- (a) The conditions become the coercion's own, so it converts only where they hold. Then a coercion that needs none of them, as `coerce(y: ZZ32)` in the same object, stops converting for the other instances, and a valid program is refused.
-- (b) Its body is checked under them, and the coercion converts everywhere. Then a program is accepted that dies.
+```
+coerce(y: Holder[\T\]) where { T extends Shape } = Box[\T\](y.v.area())
+coerce(y: Tag[\T\]) = Box[\T\](y.n)
+```
 
-I took neither, and the program stays refused. A third way asks more: the checker finds the conditions that the body needs. It goes with R-773, whose evidence is in the report of `members`.
+**This works on this branch, on both paths.** `programs/CoercionStatesCondition.fss`: the first coercion is checked under its clause, so it can call `area`, and it converts where the clause holds, also in a generic function whose bound gives it. The second converts for `Box[\Plain\]` too, where the condition fails. `programs/CoercionStatesConditionRefused.fss` asks the first one of a `Holder[\Plain\]`, and is refused: 'Right-hand side has type Holder[\Plain\], but declared type is Box[\Plain\].' On `d1bbbfa4ca` it compiled and died, `IncompatibleClassChangeError`. The third rung mends that (R-1752).
+
+So under (d) the program of R-1716 stays refused, and rightly: its coercion lacks the clause. Under (a) the row stays open, since a coercion redeclares nothing.
 
 ### Rows of the 32 that stay
 
-R-1510, R-1581 and the halves of R-1331 and R-1723: the last commit. R-1716: above. R-1849: what a written number becomes, item 711. R-1852: the checker could take the call, but R-1851 dies at the same place when it runs. The others are in `rows.md` with their reasons: R-682, R-751, R-756, R-1238, R-1369, R-1430, R-1689, R-1742, R-1743, R-1851. For R-756 and R-682 the curator's word is needed.
+R-1510, R-1581 and the halves of R-1331 and R-1723: the last commit. R-1716: it goes with R-773, above. R-1849: what a written number becomes, item 711. R-1852: the checker could take the call, but R-1851 dies at the same place when it runs. The others are in `rows.md` with their reasons: R-682, R-751, R-756, R-1238, R-1369, R-1430, R-1689, R-1742, R-1743, R-1851. For R-756 and R-682 the curator's word is needed.
 
 ### Rows that cite these files, whose fault lies in code that changed
 

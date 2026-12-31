@@ -1,0 +1,36 @@
+(* A coercion of a type that extends another under a condition states the condition in a where clause of its own. *)
+component CoercionStatesCondition
+export Executable
+
+trait Shape
+  area(): ZZ32
+end
+object Sq extends Shape
+  area(): ZZ32 = 4
+end
+object Plain end
+trait Sized[\T\]
+  size(): ZZ32 = 1
+end
+object Holder[\T\](v: T) end
+object Tag[\T\](n: ZZ32) end
+
+object Box[\T extends Object\](a: ZZ32) extends { Sized[\T\] where { T extends Shape } }
+  coerce(y: Holder[\T\]) where { T extends Shape } = Box[\T\](y.v.area())
+  coerce(y: Tag[\T\]) = Box[\T\](y.n)
+end
+
+inGeneric[\S extends Shape\](h: Holder[\S\]): ZZ32 = do b: Box[\S\] = h; b.a end
+beside[\S extends Object\](t: Tag[\S\]): ZZ32 = do b: Box[\S\] = t; b.a end
+
+run(): () = do
+  held: Box[\Sq\] = Holder[\Sq\](Sq)
+  assert(held.a, 4, "converts where the condition holds, and reads area")
+  tagged: Box[\Plain\] = Tag[\Plain\](7)
+  assert(tagged.a, 7, "the coercion without a clause converts where the condition fails")
+  assert(inGeneric[\Sq\](Holder[\Sq\](Sq)), 4, "in a generic function whose bound gives the condition")
+  assert(beside[\Plain\](Tag[\Plain\](7)), 7, "in one without the bound")
+  println("PASS")
+end
+
+end
