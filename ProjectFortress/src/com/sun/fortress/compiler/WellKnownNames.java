@@ -17,6 +17,7 @@ import java.util.LinkedList;
 import com.sun.fortress.nodes.Id;
 import com.sun.fortress.nodes.ObjectExpr;
 import com.sun.fortress.nodes.VarDecl;
+import com.sun.fortress.runtimeSystem.Naming;
 import com.sun.fortress.useful.HasAt;
 
 public class WellKnownNames {
@@ -53,7 +54,7 @@ public class WellKnownNames {
     public final static String varargsFactoryName = "__immutableFactory1";
     public final static String arrayElementTypeName = "T";
     public final static String arrayGetter = "get";
-    public final static String arrayPutter = "init";
+    public final static String arrayPutter = Naming.ARRAY_PUTTER;
 
     public final static String matrix = "Matrix";
 
