@@ -999,6 +999,7 @@ public final class Shell {
         APIName name = null;
         try {
             bcr = specificRepository(path);
+            if (out.isSome()) bcr.writesTree();
             name = cuName(file);
 
             if (isApi(file)) {
