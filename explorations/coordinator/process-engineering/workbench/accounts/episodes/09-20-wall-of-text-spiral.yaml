@@ -18,12 +18,13 @@ wrong: >-
   done. On 21 and 22 September it began again, and on the 23rd the curator
   asked that it be prevented for good.
 why: >-
-  The protocol had held a rule since August: hold the edits, acknowledge
-  briefly, work through the remarks as a batch when told. It did not say what
-  the coordinator does with a single remark, nor how one sees that this kind of
-  reading has begun. The way that had worked on 20 September stood only in the
-  boot note, which is written anew at each compaction. So the curator had to
-  describe it from memory.
+  The protocol, the coordinator's rules of work, had held a rule since August:
+  hold the edits, acknowledge briefly, work through the remarks as a batch when
+  told. It did not say what the coordinator does with a single remark, nor how
+  one sees that this kind of reading has begun. The way that had worked on 20
+  September stood only in the boot note, the coordinator's note to itself,
+  which is written anew each time a compaction replaces the long conversation
+  with a summary. So the curator had to describe it from memory.
 method: >-
   Two Sonnet workers dug it out of the transcripts. The first looked for the
   cases, with the curator's words, the length of the answers before and after,
@@ -53,12 +54,13 @@ method: >-
 
   5. Work that comes in meanwhile is reported in a line.
 
-  6. When the curator has finished reading, the list is worked through, one
-  point a message.
+  6. When the curator says that the reading is done, the list is worked
+  through, one point a message.
 
-  A direct question among the remarks stands only in the first wording, which
-  allowed a longer answer to it. In practice it got its full answer at once, on
-  both days.
+  What to do with a direct question among the remarks stood in the first
+  wording: it may get a longer answer. The second wording, which took the place
+  of the first, says nothing about it. In practice a direct question got its
+  full answer at once on both days, also after the second wording was in force.
 worked: >-
   On 20 September the curator read down to the end within two hours of holding.
   18 points stood on the list, and by the coordinator's check none was lost. It
@@ -83,9 +85,10 @@ worked: >-
   answered.
 
   The curator had wanted to try whether Sonnet, a cheaper model, is good enough
-  for searches of the transcripts. It was. The first of the two workers used
-  some 180K tokens, as many as an Opus worker for a search of the same kind,
-  and the next such search went to Sonnet as well.
+  for searches of the transcripts. It was: the first of the two workers found
+  the cases with as many tokens as an Opus worker needed for a search of the
+  same kind, some 180K, and Sonnet's tokens are the cheaper ones. So the next
+  such search went to Sonnet as well.
 open: >-
   Each time it was the curator, and not the coordinator, who noticed that the
   spiral had begun.
@@ -101,7 +104,7 @@ from:
     a8f646c0-386d.1,2 36c9422f-e9d4.7 5850283b-50eb.1,8 2b807337-9609.5,6
     5214f2d2-8d7b.1,3 34d38110-db45.2 c4ddb9ab-afed.1 47ef656f-d5f0.4
     e69aa7fe-ebf9.1 4e0ecf91-c256.5 80e33a92-b410.2,3 ca7a0e8b-61d1.3,4
-    02cef57f-f705.23
+    02cef57f-f705.23 02cef57f-f705.24
   open: 3a6040fd-001c.1 05096164-1591.1 02cef57f-f705.19
 commits: >-
   050ae4f4c0 the boot note of 20 September, c754a305ba the first wording in the

@@ -14,15 +14,16 @@ matter: >-
   approve each decision afterwards or to take it back.
 wrong: >-
   1. The array work, which holds six of the 25 decisions. microGPT did not load
-  from an empty cache, since operators that it declares itself clashed with the
-  library's. A first repair renamed a `+` in its text, and the curator refused
-  it. The coordinator promised that the curator would see the diffs of the next
-  one before anything was done. At 18:31 the curator said that all operations
+  from an empty cache. It declares operators of its own in `FlatArrays`, a file
+  beside the model, and these clashed with the library's. A first repair
+  renamed a `+` in the model's text, and the curator refused it. The
+  coordinator promised that the curator would see the diffs of the next one
+  before anything was done. At 18:31 the curator said that all operations
   microGPT had invented belong into the standard library, in the library's own
   patterns. After 18:32 the curator wrote nothing more that day. At 19:05 the
   coordinator sent a worker to make this change. By 20:39 both halves of it
-  were on main: the library had the new operators, and microGPT had lost its
-  own versions of them. No diff had been shown.
+  were on main: the library had the new operators, and `FlatArrays` had lost
+  its own versions of them. No diff had been shown.
 
   2. The other nineteen, taken that day and in climb batches 1 and 2: whether
   `floor` returns a whole number, what a shift by more than the word's width
@@ -37,8 +38,9 @@ why: >-
   worker's brief cites it as the order. The brief leads from the failing test
   over the edit and the gate to commit and push, and has no step at which
   anybody sees the change. It does not mention the promise. The rule on record
-  that a diff is shown first spoke only of lines of microGPT's text, and these
-  had stayed as they were.
+  that a diff is shown first covered only the file that holds the model itself.
+  This file had stayed as it was to the byte, since the operators were taken
+  out of `FlatArrays`.
 
   The rungs: their brief told them to decide. On 17 September the coordinator
   had written that a rung stops where the interpreter and the compiled program
@@ -58,46 +60,57 @@ why: >-
   lists held both kinds side by side.
 method: >-
   1. A worker built an index of the transcript: a script, and tables with one
-  line and the time for each record. A second worker answered four questions
-  from it, with quotations and times, and was told to report and not to judge.
-  For each commit of the array work it wrote down what the curator had been
-  told before, whether a diff had been shown, and whether there had been a go
-  or only a general instruction.
+  line and the time for each message and each tool call. A second worker
+  answered four questions from it, with quotations and times, and was told to
+  report and not to judge. What had been landed of the array work, and on which
+  go? For each commit it wrote down what the curator had been told before,
+  whether a diff had been shown, and whether there had been a go or only a
+  general instruction. Which lists of decisions had the curator been given,
+  whose decision was each item, and what did the curator answer? In which order
+  had the changes to the batch's script and the turn to arrays come, and what
+  had each cost? Which forms of review had worked in this project so far?
 
   2. A reviewer judged the change of the library, and was forbidden to open
   what its designers had written about it. The brief quoted what the curator
-  demands of anything that goes into the library, and the review had to answer
-  these sentences one by one. So it found choices inside the change that no
-  report had called choices: what a number minus an array means, that the
-  result carries no size in its type, and that arrays of three dimensions can
-  never join the library's algebra.
+  demands of anything that goes into the library: it has a precedent there, it
+  is a general form that other programs can use as well and nothing made for
+  microGPT, and where the team had commented something out, the reason for that
+  is found first. The review had to answer these sentences one by one. So it
+  found choices inside the change that no report had called choices: what a
+  number minus an array means, that the result carries no size in its type, and
+  that arrays of three dimensions can never join the library's algebra.
 
   3. When batch 2 had landed, a worker drew up the list, called the docket,
-  from these papers, from the record of each rung, and from what the judge
-  inside the batch had ruled and had repaired. Its brief said what belongs in:
-  a goal or direction, microGPT's text, the standard library, the original tree
-  or what lands on main, with no explicit yes before it. What the coordinator
-  decides about its own way of working stays out. Each decision has one line:
-  when, what in one plain sentence, who took it, where it is recorded, and what
-  taking it back would cost.
+  from these papers, from the record of each rung, and from the rulings of the
+  batch's judge, the agent that the script asks when a reviewer refuses a rung
+  or the gate is red. Its brief said what belongs in: a goal or direction,
+  microGPT's text, the standard library, the original tree or what lands on
+  main, with no explicit yes before it. What the coordinator decides about its
+  own way of working stays out. Each decision has one line: when, what in one
+  plain sentence, who took it, where it is recorded, and what taking it back
+  would cost.
 done: >-
   The change of the library stayed on main until it was judged. For work that
   has landed without a yes an order was settled: what landed is reviewed, the
   curator approves it or takes it back, and the process is changed.
 
-  The change of the process was one rule in the protocol. A decision that
-  touches two or more of the specification, the interpreter and the compiler,
-  or that guesses what the original team intended, is made in two steps before
-  anything is built: cheaper workers gather the evidence into a short paper
-  with its sources, and the strongest model judges it, so that it reaches the
-  curator as a decision with alternatives.
+  The change of the process was one rule in the protocol, the coordinator's
+  rules of work. A decision that touches two or more of the specification, the
+  interpreter and the compiler, or that guesses what the original team
+  intended, is made in two steps before anything is built: cheaper workers
+  gather the evidence into a short paper with its sources, and the strongest
+  model judges it, so that it reaches the curator as a decision with
+  alternatives. The coordinator counted the change of the library among these
+  cases, since its being legal rests on the specification and the compiler's
+  arrays would need the same.
 worked: >-
   The docket was there three hours after the curator had asked for it. Of its
   25 decisions six concern the library and microGPT's operators, nine the
   meaning of the language, three are gaps that landed unrepaired although the
   specification settles them, four concern the gate and the record, and three
-  are the curator's own that the coordinator had closed or left to a worker's
-  default.
+  are questions that had been kept open for the curator: two of them the
+  coordinator had closed by itself, and one it had left as a worker had filled
+  it in.
 
   The curator's greatest worry was what had gone into the standard library. It
   went away before the docket was there, by a plain account of the four
@@ -106,8 +119,11 @@ worked: >-
   decides for good something that had been open: whether arrays of three
   dimensions may one day belong to the library's algebra.
 open: >-
-  The 25 decisions themselves waited for the curator. The brief of the climb
-  batch still told a rung to decide where the specification is silent. And six
+  The 25 decisions themselves waited for the curator. The new rule asks for no
+  diff before a push. The brief of the climb batch still told a rung to decide
+  where the specification is silent, as the curator had wanted it on 17
+  September. The docket counts such choices as the curator's and does not
+  mention the brief, so what a rung does with one was not settled. And six
   changes to the script of the climb batch had been made on 19 September, on
   the go to the list that had not been read. The curator had asked whether they
   were needed at all, since the work turned to arrays the same evening. A
@@ -124,8 +140,9 @@ from:
     2bec37f7-9815.1,4,5 b1adf835-91ba.4 85d3e4e7-2353.2
   done: >-
     e69aa951-ed2d.6,10 87f19cde-9678.3,7,8,9 e37a715b-a963.4 c0db3334-7eff.1
+    e69aa951-ed2d.5
   worked: 063368e0-78ec.3 8a707802-d280.1 2bec37f7-9815.2
-  open: abf41e4d-3904.6 36c9422f-e9d4.14
+  open: abf41e4d-3904.6 36c9422f-e9d4.14 73b7ff78-0ffc.2
 commits: >-
   2199205450 the curator's wish recorded as a ruling, 02d09a39f5 the library,
   8590d7a9e8 microGPT's operators, 940b7ca467 the rule for a silent

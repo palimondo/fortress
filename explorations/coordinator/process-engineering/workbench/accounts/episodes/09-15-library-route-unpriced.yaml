@@ -38,9 +38,10 @@ why: >-
   the way. On 17 September the coordinator proposed to build up the small
   library, and gave the same numbers as the reason: the interpreter's library
   was the right goal and the wrong first step. It named no price for its own
-  way. An estimate stood on file, about 4,000 lines. The curator answered with
-  the order to begin with the first step of the plan, and this was put on
-  record as consent to its order.
+  way, though an estimate stood on file: about 4,000 lines for all that the
+  small library lacks. The curator answered that the coordinator should begin
+  with the first step of the plan, and this was put on record as a yes to all
+  its steps in their sequence.
 
   2. A choice that was reserved and not decided. The coordinator told the
   curator twice that the choice was the curator's and not needed yet. It then
@@ -48,7 +49,8 @@ why: >-
   added a name already went one of the two ways. On the evening of 17 September
   a survey of the next rungs gave the price of leaving it open: 104 of the 303
   test programs that did not pass were waiting for this choice or for the one
-  on arrays, and the fourteen rungs that need neither would move 38 files. The
+  on arrays, and the fourteen rungs that need neither would bring 38 of them
+  further, most by a single phase of the compiler and not to a pass. The
   question, it said, is no longer which name to add. The coordinator passed
   this on. The curator first wanted what the climb had broken to be repaired,
   and after the repairs nobody put the choice to the curator again.
@@ -81,22 +83,26 @@ done: >-
   One library was decided, the interpreter's, and from then on no name was to
   be added to the small one.
 worked: >-
-  What made the choice possible was the two ways side by side. One library
-  costs four to five batches and four workers' sessions until the checker
-  accepts it. A second copy costs about 1,200 lines and the algebra, at least
-  three batches, the same work on sizes in types, and the checker never works
-  for the interpreter's programs. Nothing on record spoke for keeping two.
+  What made the choice possible was the price of one library beside that of a
+  second copy. The third way, one text with two sets of bindings to Java, the
+  judge took as a form of one library, since only the bindings differ and a
+  trial can settle them. One library costs four to five batches and four
+  workers' sessions until the checker accepts it. A second copy costs about
+  1,200 lines for the arrays alone, the algebra besides, at least three
+  batches, the same work on sizes in types, and the checker never works for the
+  interpreter's programs. Nothing on record spoke for keeping two libraries.
 detour: >-
   The yes was then asked for again and again. On the afternoon of 20 September,
   before the judge had begun, the curator had said that the question was hardly
   worth deliberating. The coordinator noted this as a leaning, and asked for
   the decision in five messages until midnight. In the night the curator asked
   what there was still to decide. Now the coordinator took the sentence of the
-  afternoon for the decision and recorded it. A short message came, "That
-  wasn't already made". It only corrected a misspelt word of the question
-  before it, and had crossed the answer. The coordinator read it as a no and
-  took the decision back. When the curator had cleared this up three minutes
-  later, it was recorded again.
+  afternoon for the decision and recorded it. A second later a short message of
+  the curator's came, "That wasn't already made". It only corrected words that
+  the phone had garbled in the curator's own question of half a minute before,
+  and had been typed before the coordinator's answer could be read. The
+  coordinator took it for a no to that answer and took the decision back. When
+  the curator had cleared this up three minutes later, it was recorded again.
 open: >-
   How much work the checker is. The count of its errors does not say, as the
   curator had remarked, and in which order that work is done was not settled.
@@ -109,12 +115,12 @@ from:
     3d439130-1603.5,6,7 ab4bfd4f-e80e.2,3 04163d00-9e18.2,3,4,5,6
     98ad2bf3-19cb.1,3,4 d6bf9b83-01b1.2,3 c288765d-e4cb.8,12 7fb1d364-49f6.6,10
     f53550b6-c56d.1 196da0f0-cf2d.6,7 5bd366c9-0095.4 2b0b906b-e380.2,7,8
-    cf4a3e5f-8f79.1
+    cf4a3e5f-8f79.1 c288765d-e4cb.8
   method: >-
     7d1517c4-c49a.4,5,6,7 6b7a61d1-3d3d.1,2 bad4d41d-5760.1,2
     42e9cea1-01c0.2,3,7 a97589dc-3c8d.5,6 7a132146-d288.1,2
   done: 447d92ba-0258.2,3 4a25574f-762d.1
-  worked: 42e9cea1-01c0.2,7 b1a153c4-1dbf.2
+  worked: 42e9cea1-01c0.2,7 b1a153c4-1dbf.2 42e9cea1-01c0.5
   detour: >-
     6b7a61d1-3d3d.2,3 7d1517c4-c49a.10 42e9cea1-01c0.3 68e5ad08-55f4.2,5
     b1a153c4-1dbf.4 8cb4ca03-843e.8 1b0f2bc2-f33a.1 447d92ba-0258.1,2

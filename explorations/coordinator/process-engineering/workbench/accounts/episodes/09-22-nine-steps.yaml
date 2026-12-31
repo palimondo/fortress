@@ -24,8 +24,9 @@ wrong: >-
   number types, where does the library use them, what did those who wrote them
   say, why are Scala, Julia and X10 missing from the comparison?
 method: >-
-  When an answer stood, the curator asked the coordinator to say back which
-  moves had led to it. They are, each with what it gave for the shifts:
+  When the first answer stood, which was replaced later that day (see
+  `first_answer`), the curator asked the coordinator to say back which moves
+  had led to it. They are, each with what it gave for the shifts:
 
   1. A refresher: what the operation means in mathematics, before any code.
 
@@ -44,7 +45,9 @@ method: >-
   had left Java's way on purpose, as they had in rounding.
 
   6. What other languages do, chosen by family: those on the JVM, those close
-  to the machine, the scientific ones, those with unlimited numbers.
+  to the machine, the scientific ones, those with unlimited numbers. The step
+  as written down does not ask why they do it, and this was what the first
+  answer lacked.
 
   7. The history: when each piece was written, in which order, and what the
   commit messages say. A worker found that the interpreter's 0 for large counts
@@ -58,7 +61,10 @@ method: >-
   9. The record: the decision in the curator's words, the row of the gap
   ledger, and the exact rule for the brief of the rung that builds it.
 
-  Steps 3 to 7 come before the choice.
+  Steps 3 to 7 have to be done together and before the choice, since they were
+  what the rung had left out. By the coordinator's word it had only the
+  measurements, and a search of the specification that ended at the operators'
+  names.
 first_answer: >-
   The first choice broke this order, and it was replaced on the same day. It
   was made while the worker on the history, step 7, was still out, and step 6
@@ -73,34 +79,38 @@ first_answer: >-
   bits, and there losing the upper ones is the purpose. Two operations had been
   taken for one. In the new decision the specification's `shift` is arithmetic,
   on the unlimited whole numbers, and loses nothing. `LSHIFT` and `RSHIFT` move
-  bits, give 0 or minus one for a large count, and turn round for a negative
-  one. In the record the new decision took the place of the old one, so that
-  the wrong one does not stand beside it.
+  bits. For a count as large as the word or larger they give 0, or minus one
+  where a negative number is shifted right, and a negative count shifts the
+  other way. In the record the new decision took the place of the old one, so
+  that the wrong one does not stand beside it.
 worked: >-
   Three more decisions of the docket went through the steps the same evening,
   each in one message, and each was approved as recommended: the sign of the
-  greatest common divisor; that `|0|`, `-0` and `0 DIV -1` give 0, where the
-  compiled program throws an overflow error; and what the conversion `narrow`
-  does with a number that does not fit. For `narrow` the history decided,
-  against the rung: Guy Steele had written two test lines on the day on which
-  he made the unsigned types, and they ask for the lower bits to be kept.
+  greatest common divisor; that on `ZZ32` and `ZZ64` `|0|`, `-0` and `0 DIV -1`
+  give 0, where the compiled program threw an overflow error; and what the
+  conversion `narrow` does with a number that does not fit. For `narrow` the
+  history decided, against the rung: Guy Steele had written two test lines on
+  the day on which he made the unsigned types, and they ask for the lower bits
+  to be kept.
 
   The steps were also put to a larger question, whether a type may be two
-  instances of one generic trait. Two earlier studies of it had missed the
-  original team's own papers, so a worker first gathered the ground, for an
-  hour. Here the steps did not end in a choice. They showed which fact had to
-  be measured first: whether a compiled program that picks among generic
-  functions at run time takes the type argument from the place of the call or
-  from the value. The advice was to measure this and to choose afterwards.
+  instances of one generic trait. The specification allowed it, and so did the
+  interpreter, and the compiler's type checker refused it. Two earlier studies
+  of it had missed the original team's own papers, so a worker first gathered
+  the ground, for an hour. Here the steps did not end in a choice. They showed
+  which fact had to be measured first: whether a compiled program that picks
+  among generic functions at run time takes the type argument from the place of
+  the call or from the value. The advice was to measure this and to choose
+  afterwards.
 open: >-
-  The larger question stayed undecided. And how a compiled program computes a
-  shift fast was left to the rung that builds it. The curator did not want each
-  shift to go through the unlimited whole numbers, so its brief was to ask for
-  a shift of the machine word.
+  The larger question was undecided at the end of the day. And how a compiled
+  program computes a shift fast was left to the rung that builds it. The
+  curator did not want each shift to go through the unlimited whole numbers, so
+  its brief was to ask for a shift of the machine word.
 
-  The protocol has the nine steps for any question of meaning before it is
-  decided. It does not say whether a rung goes through them itself when it
-  meets one.
+  The protocol, the coordinator's rules of work, has the nine steps for any
+  question of meaning before it is decided. It does not say whether a rung goes
+  through them itself when it meets one.
 from:
   matter: ac427622-406c.9 3b6e5bbd-0962.6 b0eaea4e-aa05.11
   wrong: >-

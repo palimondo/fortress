@@ -25,10 +25,10 @@ first_try: >-
   purpose: the curator bears the responsibility for the work and has to know
   what was done.
 
-  3. Then came four decisions on integers in one message, a paragraph each. The
-  curator could not decide in a group, and wanted a refresher on each, with
-  what other languages do and what makes sense in a language for fast
-  computing.
+  3. Then came four decisions on integers in one message, a paragraph each.
+  This time the curator could not decide in a group, since the matter itself
+  had to be explained first: a refresher on each, with what other languages do
+  and what makes sense in a language for fast computing.
 method: >-
   One decision a message, in this order:
 
@@ -50,14 +50,16 @@ method: >-
   A question of the curator's is answered before the next decision comes, or a
   worker is sent for it: one dug up when and why the interpreter's `round` was
   written, and a fresh worker on Fable, the strongest model, weighed what an
-  object without a text of its own should print. The answer goes into
-  POSITIONS, the docket and the gap ledger at once, in the curator's words.
+  object should print whose declaration does not say how it is written as text
+  (it defines no `asString`). The answer goes into POSITIONS, the docket and
+  the gap ledger at once, in the curator's words.
 worked: >-
   By 26 September 19 of the 25 were closed. Most stood as they had landed.
   `floor` on floating-point numbers, the conversion `narrow`, the shift
-  operators and one operator of microGPT were changed. For `round`, for the
-  greatest common divisor and for a negative shift count the interpreter was to
-  be mended as well.
+  operators and one operator of microGPT were changed. For `round` and the
+  greatest common divisor the answer of the compiled program stood, and the
+  interpreter was to be mended to give the same. For a negative shift count
+  both were to be mended.
 
   Eight of the 14 decisions of the table were later taken one by one. Six ended
   as its line of advice had said. Two did not. For the shift operators the
@@ -67,7 +69,9 @@ worked: >-
   of the library. The five parts gave the same advice once more. Only when the
   curator still did not understand and asked to be taught from the beginning
   did the coordinator say that the same commit had also reversed a choice that
-  had been made by measurement.
+  had been made by measurement: the product with a diagonal matrix had been
+  fast and was now many times slower. In the end the other operators stayed
+  with the library, as landed, and the diagonal got a fast product again.
 
   It was the curator's questions that changed answers. What do other languages
   do? This moved the advice on `floor` from the whole number that the
@@ -86,20 +90,24 @@ open: >-
   Six decisions of the docket: a link error of the compiler that was repaired
   by half, a test added outside any brief, a name taken into the compiler's
   library, two entries of the gap ledger that were reclassified, two gaps left
-  unrepaired, and what the gate compares its results with. To them came four
-  choices that a worker had made alone when it finished climb batch 3 on 23
-  September, which kind of test each of four known faults gets. The curator had
-  put these on the same list.
+  unrepaired, and which earlier results the gate compares its own with. To them
+  came four choices that a worker had made alone when it finished climb batch 3
+  on 23 September, which kind of test each of four known faults gets. The
+  curator had put these on the same list.
 
   Do the open ones hold up the work? On the morning of 22 September the
   coordinator had promised that batch 3 waits until the list is through. In the
   evening it said that nothing open holds the batch, the curator said go, and
   batches 3 and 3.5 ran with decisions open. On 25 September the coordinator
   found no word of the curator's that had lifted the promise, and proposed a
-  test: an open decision holds a batch only if it concerns something that the
-  batch builds on, edits or is judged by. By this test two of them came before
-  batch 4. The curator asked for these two, and the batch ran with the others
-  open.
+  criterion: an open decision holds a batch only if it concerns something that
+  the batch builds on, edits or is judged by. By this criterion two came before
+  batch 4, both on how the gate compares its results with those of the batch
+  before: that it counts the tests of the interpreter's suite in one sum, and
+  which earlier results it takes. The curator asked for both. The coordinator
+  put only the first, the curator approved it and let the batch run, and the
+  second stayed open with the others. The criterion was not written down as a
+  rule.
 from:
   matter: 3a6040fd-001c.11 36c9422f-e9d4.14
   first_try: >-
@@ -113,13 +121,15 @@ from:
     49b6bfa3-4881.3,7 1157d593-f13e.6 09643e55-74d8.4,9 40222faf-cd95.6
     e5619497-068c.3 4c520901-ba92.7,8 0b5eba8f-15f8.2,4 7493cddc-86c3.2,5
     57d4a767-d14e.2,3 c0078117-ebeb.2 b0eaea4e-aa05.7 60ed2d4c-d15d.3
+    f1227d90-6d0e.1
   open: >-
     711f7a61-3c52.13 61e14581-a6d4.4 1466dc59-a1e0.5 118b11b3-34c1.1
     bceb5101-edc6.1 c1d091f4-f5fa.2,3,5 12fa9c3c-d878.6,7,8 69aed84b-7ba3.1
+    58abc88b-2e94.8
 commits: >-
   d31b2b9848 the first approvals, 136a05e5b2 the tenth, e9b325ac9c the rule for
-  planning, 26b6813133 no decision taken on the array design, 54aee5ca04 the
-  last of these days
+  planning, 26b6813133 no decision taken on the array design, 405a31b0ed the
+  fast product of the diagonal, 54aee5ca04 the last of these days
 workers: >-
   a0ac3bd81dde4f43e the history of `round`, a2f1a29ce7ff81f37 the judge on the
   printed text, a50efdf3f5a5b5e1b finished batch 3

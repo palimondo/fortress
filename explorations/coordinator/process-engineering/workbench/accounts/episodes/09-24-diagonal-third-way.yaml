@@ -52,18 +52,21 @@ why: >-
   decides nothing, and proposed the slow matrix as part of the smallest repair.
   But this slowness was not the interpreter's: the same needless
   multiplications would have been done in a compiled program. After the change
-  one of the two programs ran twice as long. The coordinator reported this on
-  the same evening as a number that the curator should see and not judge.
+  the APL version of microGPT ran about twice as long on one thread. The
+  coordinator reported this on the same evening as a number that the curator
+  should see and not judge.
 done: >-
-  A worker tried the third way in both programs that were being kept up, C4 and
-  the APL version. Its brief named the override first and the old operator as
-  the way back if the interpreter refused.
+  A worker tried the third way in both versions of microGPT that were being
+  kept up, C4 and the APL one. Its brief named the override first and the old
+  operator as the way back if the interpreter refused.
 
-  Three rules in the protocol:
+  Three rules in the protocol, the coordinator's rules of work:
 
   1. A brief describes the problem and not the solution expected. "The product
   of the diagonal is too slow, restore a fast one" is good. "Drop what the
-  library serves" is not, since it tells the worker where to stop looking.
+  library serves", the task of 19 September, to remove from microGPT whatever
+  the library now provides, is not, since it tells the worker where to stop
+  looking.
 
   2. Before a choice of design comes to the curator, a worker who has not read
   the revival's earlier notes gets only the problem and the sources, and lists
@@ -81,15 +84,16 @@ not_taken: >-
   that refuses a brief which names a solution, since telling the two apart
   needs judgement.
 worked: >-
-  The override ran at the first attempt. In each of the two programs all 40
-  checks passed. On the line in question it takes 14 milliseconds, the old
-  operator 13, and the plain matrix some 210.
+  The override ran at the first attempt and landed on 25 September, as the
+  curator had agreed for this case. In each of the two programs all 40 checks
+  passed. On the line in question it takes 14 milliseconds, the old operator
+  13, and the plain matrix some 210.
 
   The second rule was first used in the night to 26 September, on two questions
-  that held up a rung of climb batch 4, which was to revise the specification.
-  For each the plan of the batch had offered four ways. Two workers, one for
-  each question, were forbidden to read the plan and told to list the ways from
-  the sources first.
+  that held up one rung of climb batch 4, the rung that was to revise the
+  specification. For each the plan of the batch had offered four ways. Two
+  workers, one for each question, were forbidden to read the plan and told to
+  list the ways from the sources first.
 
   The first question was how the revised specification marks a passage that the
   revival has changed. The plan had set a chapter of changes, a note at the
@@ -98,8 +102,9 @@ worked: >-
   specification's own command for notes would be read as one of the team's.
 
   The second was what becomes of the examples in the specification that the
-  type checker will refuse. The plan had named three. The worker found more, in
-  the chapters on the language, on the library and in an appendix.
+  type checker will refuse. The plan had known of three such examples. The
+  worker found more, in the chapters on the language, on the library and in an
+  appendix.
 open: >-
   Nobody but the coordinator, while it writes, sees whether a brief names a
   solution. How large a choice has to be for the second rule was not said.
@@ -118,7 +123,7 @@ from:
   not_taken: 0db9e7b5-32d1.2 2584127e-2f8f.2,10,11,12 c741bb1e-d10b.1
   worked: >-
     f1227d90-6d0e.1 191441f3-8afe.1 e5cc7c57-cbf9.3,4,5,6,7,8 20907372-e80c.1
-    530fedb9-1e92.2 5c85a39c-6909.1,5 46818c0b-13a2.6,7
+    530fedb9-1e92.2 5c85a39c-6909.1,5 46818c0b-13a2.6,7 6c2d6300-c228.1
   open: 2584127e-2f8f.3
 commits: >-
   8590d7a9e8 the change of 19 September, 0b4568a3d5 the first rule, 38829a6368
