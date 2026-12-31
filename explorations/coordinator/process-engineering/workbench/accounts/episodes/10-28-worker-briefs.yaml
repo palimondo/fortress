@@ -1,8 +1,7 @@
 episode: >-
   Worker briefs, how to write one: the coordinator micromanaged its workers
-  with reading lists, steps and names of skill parts; a rule limited the brief
-  to what only the coordinator knows, its first wording forbade too much, and a
-  test showed that a worker finds an entry of the record by its number alone
+  with reading lists and steps; a rule limits the brief to what only the
+  coordinator knows, and its first wording forbade too much
 when: 2026-10-28 to 2026-11-02
 matter: >-
   The coordinator writes each brief itself, and every line that it writes stays
@@ -91,4 +90,6 @@ docs: >-
   coordinator/postmortem-2026-10-28/evidence/briefing-practice.md,
   coordinator/process-engineering/skill-rules-regrounded-2026-11-01.md
 phases: 61, 62
-kind: briefs for workers, a rule that overcorrects, a test of a wording
+kind: >-
+  workers and briefs, skills and rules of work, brief that misleads, rule from
+  one case

@@ -1,9 +1,7 @@
 episode: >-
   Drafted changes shown to the curator unsorted: 24 edits of POSITIONS after a
-  cold read were put on a page in the order of their numbers, and most changed
-  nothing that matters; sorted by what each does, nine were left to look at.
-  The same day a settled rule on pointers was put to the curator as open, at
-  579K tokens of context
+  cold read, most of which changed nothing that matters; sorted by what each
+  does, nine were left to look at
 when: 2026-10-22
 matter: >-
   All entries of POSITIONS, the curator's decisions, had been rewritten that
@@ -101,5 +99,5 @@ docs: >-
   coordinator/postmortem-2026-10-20-record/REPORT.md
 phases: 58
 kind: >-
-  drafts shown to the curator unsorted, a settled question asked again, a full
-  context
+  talk with the curator, the record, text that its reader cannot use, on file
+  and not used

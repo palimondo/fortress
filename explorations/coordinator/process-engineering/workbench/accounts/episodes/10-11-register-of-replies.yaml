@@ -1,9 +1,7 @@
 episode: >-
-  Register of the coordinator's replies under Fable: verbose, with too many
-  sentences and with noun phrases strung together; the standard for the skill
-  texts, ASD-STE100 with one instruction a sentence, had made them longer; what
-  helped was to compare their form with replies of Opus that the curator had
-  liked, and it lasted for some hours
+  Register of the coordinator's replies under Fable, verbose and with noun
+  phrases strung together; ASD-STE100 made them longer, and a comparison with
+  replies that the curator had liked helped for some hours
 when: 2026-10-11 to 2026-10-12
 matter: >-
   On 11 October the curator moved the coordinator from Opus 5.5 to Fable 5.1.
@@ -78,5 +76,4 @@ commits: >-
   93c24b8b2e the remark after a semicolon, f6bc1aa753 the new skill
 workers: a461696f9c27c6cde the brief that names what the curator dislikes
 phases: 47, 48
-kind: >-
-  how the coordinator talks to the curator, a standard used outside its place
+kind: talk with the curator, models and effort, text that its reader cannot use

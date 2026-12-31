@@ -1,10 +1,7 @@
 episode: >-
-  Revival changes in the worker skill, `revival-changes.md`: the section
-  "Fortress as a language" gave choices of the revival, such as flat number
-  types, as if they were the language, and so corrected a model where it
-  remembered the original team's Fortress rightly; the changes were traced
-  commit by commit and got a part of their own, each as contradiction,
-  resolution and reason
+  Revival changes in the worker skill, `revival-changes.md`: "Fortress as a
+  language" had given choices of the revival, such as flat number types, as the
+  language; the changes got a part of their own
 when: 2026-10-08
 matter: >-
   The worker skill is to correct what a model wrongly expects of Fortress from
@@ -145,6 +142,4 @@ docs: >-
   coordinator/process-engineering/revival-story.md,
   reviews/fortress-repo-outline.md
 phases: 40
-kind: >-
-  what a model brings from its training, a distinction lost between a finding
-  and its text, a part of the skill that changes with each batch
+kind: skills and rules of work, Fortress itself, stale or false text

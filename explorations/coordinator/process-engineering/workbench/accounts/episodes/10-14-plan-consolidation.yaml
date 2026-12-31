@@ -88,6 +88,4 @@ commits: >-
 workers: a438e94fca106d105 the map, af7ca90cb0740688f the consolidation
 docs: coordinator/evidence/plan-map.md
 phases: 50
-kind: >-
-  record that has to shrink, a file that is only added to, one thing in several
-  places
+kind: the record, store that only fills, one thing in several places

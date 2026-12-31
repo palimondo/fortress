@@ -1,9 +1,7 @@
 episode: >-
-  Coordinator skill rewrite of October, the protocol retired: 73 rules of work
-  that stood in 249 places got one home each, by an outline made first, a
-  writer who did not see the old skill, and a check of the draft against the
-  full old texts; a first try had dropped the rules that a model says it
-  follows by itself
+  Coordinator skill rewrite of October, the protocol retired: 73 rules in 249
+  places got one home each, by an outline first, a writer who did not see the
+  old skill, and a check against the full old texts
 when: 2026-10-10 to 2026-10-13
 matter: >-
   How the coordinator works stood in the protocol (`explorations/protocol.md`,
@@ -184,6 +182,4 @@ docs: >-
   coordinator/process-engineering/coordinator-skill-outline-review.md,
   coordinator/process-engineering/coordinator-writer-task.md
 phases: 47, 48
-kind: >-
-  many rules with many copies, a text written anew without loss, a judgement by
-  short names
+kind: skills and rules of work, one thing in several places, new way of working

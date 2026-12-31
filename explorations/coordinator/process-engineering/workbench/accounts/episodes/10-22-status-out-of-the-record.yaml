@@ -1,9 +1,7 @@
 episode: >-
-  Plan and status in FACTS and POSITIONS: a rule had made "Built", "Still to
-  build" and pointers to PLAN part of each decision, and such lines go false
-  when work lands; they were cut out by deleting only, and a script checks that
-  no text gains a word, after the coordinator's first model of what belongs
-  where had ignored the rules that stood
+  Plan and status in FACTS and POSITIONS, lines such as "Built" and "Still to
+  build", which go false when work lands; cut out by deleting only, checked by
+  a script
 when: 2026-10-22
 matter: >-
   FACTS holds what is true of the tree, POSITIONS what the curator decided, and
@@ -113,6 +111,4 @@ docs: >-
   coordinator/consolidation-2026-10-22/evidence/coldread-positions-final.md,
   coordinator/postmortem-2026-10-20-record/REPORT.md
 phases: 58
-kind: >-
-  what belongs in which file of the record, a rule that causes the fault, a
-  change that must only delete
+kind: the record, stale or false text, one thing in several places

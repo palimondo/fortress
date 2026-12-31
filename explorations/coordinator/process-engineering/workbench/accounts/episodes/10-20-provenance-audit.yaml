@@ -1,8 +1,7 @@
 episode: >-
-  Provenance audit of POSITIONS: P-86, an entry that the curator had never
-  decided, had steered the work for three weeks, so all 85 entries were traced
-  to the curator's words by the mining workflow: a script gathers, a scout only
-  quotes, a reader classes, and a writer changes as little as possible
+  Provenance audit of POSITIONS: P-86, which the curator had never decided, had
+  steered the work for three weeks, so all 85 entries were traced to the
+  curator's words by the mining workflow
 when: 2026-10-20 to 2026-10-22
 matter: >-
   POSITIONS holds what the curator decided, and the coordinator and every
@@ -96,7 +95,7 @@ method: >-
   The scripts, the briefs and the workflow lie in
   `explorations/coordinator/positions-audit/`, and its README says how to run
   them on other entries.
-trial: >-
+test: >-
   Ten entries came first: P-86, some that surely were the curator's, and
   suspects. The curator asked to try the correcting too, and not only the
   search, before more was gathered. It turned out that the scouts' reports were
@@ -154,7 +153,7 @@ from:
     d987450d-3d01.3,4,5,6,8,9,10 3da710c6-ef7d.2 d9817389-b01c.5,6
     061a51b0-d098.5 b207b289-a84e.3 054c8010-10ca.1 b9400a62-8fe6.1,2
     94851b1f-9fa9.1
-  trial: >-
+  test: >-
     792a7013-9031.1,2,3 054c8010-10ca.3,4 a99eaa82-10d3.2,4,5 061a51b0-d098.5
     ecaa21a8-b17a.2 5e770d66-13f4.1,2 2d57393b-eaf6.2,3 b81f7bb4-a6f7.7,8
   worked: >-
@@ -177,5 +176,5 @@ docs: >-
   coordinator/postmortem-2026-10-20-record/REPORT.md, reviews/item31-drafts.md
 phases: 57
 kind: >-
-  record that says who decided what, a rewriting that loses the source, a trial
-  of the correction and not only of the search
+  the record, questions and decisions of the curator, the curator's word lost
+  or bent

@@ -1,9 +1,7 @@
 episode: >-
-  Boot after a compaction followed an old copy of the coordinator's skill:
-  Claude Code shows again the skill text that was loaded earlier in the
-  session, and that copy named a file, `references/boot.md`, that the rewritten
-  skill no longer had; the hook that orders the boot now says which file to
-  read
+  Boot after a compaction by an old copy of the coordinator's skill, which
+  Claude Code shows again and which named a deleted file, `references/boot.md`;
+  the hook now says which file to read
 when: 2026-10-14
 matter: >-
   After a compaction, when a summary has replaced the long conversation, a hook
@@ -42,4 +40,4 @@ from:
   open: 1e555569-6dfe.2
 commits: 860e3c666a the old part removed, d2d12a1ec0 the hook's text
 phases: 50
-kind: boot, a hook of the platform, an outdated copy
+kind: boot and context, container and platform, stale or false text

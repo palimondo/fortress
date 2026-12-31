@@ -1,8 +1,7 @@
 episode: >-
   `where` clauses: 13 of the 49 errors before the switch-over were filed under
-  a language feature that the team never finished, because a planner had noted
-  that fix for some of them, and the label was passed on as if the feature had
-  to be built; one probe tried every error both without and with the feature
+  a feature that the team never finished, a label passed on as if it had to be
+  built; one probe tried every error with and without it
 when: 2026-10-16
 matter: >-
   The compiled checker had to report no error on the interpreter's library
@@ -113,6 +112,4 @@ docs: >-
   perf-probes/generic-distribute/REPORT.md, coordinator/CLIMB-BATCH-10.md,
   coordinator/evidence/open-asks-2026-10-16.md
 phases: 50
-kind: >-
-  a label taken for a finding, a probe that tries both ways, how far to extend
-  the language
+kind: Fortress itself, claim without a look

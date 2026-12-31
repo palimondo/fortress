@@ -1,8 +1,7 @@
 episode: >-
   `ant compileAll` deleted all Fortress caches at each build, and test runs
-  began with an empty one, since the build could not tell whether the compiler
-  had changed; the mended build kept them unless a hash over the compiler's own
-  files differed, and the test targets built first
+  began with an empty one; the mended build keeps them unless a hash over the
+  compiler's own files differs
 when: 2026-10-08 to 2026-10-10
 matter: >-
   The curator read the part of the worker's skill on testing and asked in
@@ -104,4 +103,4 @@ docs: >-
   coordinator/process-engineering/harness-cache-cost.md,
   coordinator/process-engineering/measures-judgement.md
 phases: 43
-kind: builds, a tool mended in place of its description
+kind: tests and gate, waste of tokens or time

@@ -1,9 +1,7 @@
 episode: >-
   Task list shared by the coordinator and all batch agents: 217 old to-dos of
-  finished batches were pasted into their contexts again and again, up to 15
-  percent of the input of a batch's agents; the coordinator wanted to forbid
-  the tool, a study showed that an empty list is hardly used, and each landing
-  now sweeps it
+  finished batches were up to 15 percent of the input of a batch's agents; each
+  landing now sweeps it
 when: 2026-10-20
 matter: >-
   Claude Code has a tool in which an agent keeps a list of its steps. The
@@ -83,5 +81,4 @@ docs: >-
   coordinator/process-engineering/task-list-archaeology.md,
   coordinator/tools/sweep-tasks.py
 phases: 53
-kind: >-
-  what fills the context, a ban that needs evidence, leftovers of finished runs
+kind: climb batch, boot and context, waste of tokens or time

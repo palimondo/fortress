@@ -22,7 +22,7 @@ method: >-
   findings. The writer of the skill checks each against the code or the record
   before anything is changed, and a finding that would change what a rule means
   is reported and not decided.
-reads: >-
+result: >-
   1. On 5 October, the whole skill, in seven minutes. Some 30 passages and 25
   undefined terms. The first was the costliest: the text told a worker to run a
   set-up script at each command, and that script deletes folders that other
@@ -95,7 +95,7 @@ open: >-
 from:
   matter: 6afcef58-1c28.8 f9f4e6ef-a180.1
   method: 46924aee-1d2f.3,5 816e5837-6f89.2,6 072fcf31-f42b.3,4
-  reads: >-
+  result: >-
     bf27feb1-127b.5,6 a3011980-72c5.2 072fcf31-f42b.1 816e5837-6f89.4
     5c4d8a86-2612.1 cc343ca4-5bb5.1 93d690b3-7c05.2,6 2a5ad36c-f279.1
     4872bdc9-ce14.1
@@ -124,4 +124,4 @@ docs: >-
   reviews/skills-cold-read-build-layers.md,
   reviews/skills-cold-read-architecture.md
 phases: 38, 42
-kind: test of a text, text for workers
+kind: skills and rules of work, text that its reader cannot use

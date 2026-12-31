@@ -1,8 +1,7 @@
 episode: >-
-  Timing a change of the checker on a busy machine: five probes were held back
-  for the sake of clean times, and a lock with three pairs of runs was
-  prescribed; all of it was withdrawn, the timing became a smoke test of one
-  run each, and probes run beside a batch at the lowest priority
+  Timing a change of the checker on a busy machine: five probes held back for
+  clean times, and a lock with three pairs of runs prescribed; all withdrawn
+  for a smoke test of one run each
 when: 2026-10-16 to 2026-10-17
 matter: >-
   A rung that changes the compiled checker has to show that the checker did not
@@ -86,5 +85,5 @@ workers: >-
 docs: reviews/batch-16-review.md
 phases: 50, 51
 kind: >-
-  measuring on a shared machine, a rule stricter than its purpose, work held
-  back without need
+  measuring, climb batch, rule followed by its letter, work held up without
+  need

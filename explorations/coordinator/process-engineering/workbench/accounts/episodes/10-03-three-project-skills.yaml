@@ -1,9 +1,7 @@
 episode: >-
-  Project skills fortress-repo, coordinator and cloud-container: the know-how
-  that was spread over CLAUDE.md, the protocol, FACTS and the batch prompts
-  went into skills that are split by who has to load them, and CLAUDE.md shrank
-  from 101 lines to 31; a fourth skill, split off by subject, was undone within
-  two hours
+  Project skills fortress-repo, coordinator and cloud-container: know-how that
+  was spread over CLAUDE.md, the protocol, FACTS and the batch prompts, split
+  by who has to load it
 when: 2026-10-03 to 2026-10-05
 matter: >-
   How to build, test, wait and recover in this repository was to stand in one
@@ -67,7 +65,7 @@ method: >-
   round. After that a fresh Fable worker read the same records, checked every
   file of the skills against them and against the tree, and mended what was
   wrong.
-wrong_split: >-
+first_try: >-
   On 5 October the container's skill was to be split, since somebody who runs
   the repository on a local machine needs nothing about the cloud. The
   coordinator had two skills made of it: `cloud-container`, on the cloud
@@ -118,7 +116,7 @@ from:
     0d73e574-9f0f.1,2 62bb2367-184c.1,2,3 1180e9e9-32f3.1,2 3ed9eb42-d545.2,8
     c54e32d2-db03.6 9967e253-87f0.1,2 ce1b1e51-d5be.1 0c0fa81b-c1c9.1,3
     6ba637b6-d810.1,2
-  wrong_split: >-
+  first_try: >-
     7ab5969a-c5a1.2 bf27feb1-127b.1 4724358e-6e77.1 2d6fa8ca-a844.1,3
     fac98a6c-0b03.1,2 717d519b-26bc.1,3 22c40980-77cd.1,2 11ed6a7b-6310.2
     669e57dd-d8f2.1,2
@@ -136,4 +134,4 @@ workers: >-
   review, a8735e27b747dfc4b the wrong split, a3bf84fbba28a4347 undid it
 docs: reviews/skills-review-fable.md
 phases: 37, 38
-kind: where a rule belongs, text for workers
+kind: skills and rules of work, new way of working

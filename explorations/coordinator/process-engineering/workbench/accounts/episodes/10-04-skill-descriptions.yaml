@@ -1,9 +1,7 @@
 episode: >-
-  Skill descriptions and their trigger test: whether an agent loads the right
-  project skill was measured with the skill-creator's loop; a first round
-  mended fortress-repo from 17 to 20 of 20 requests, and a second, after the
-  skills had been cut anew, cost some 4.3M tokens and gained a single request,
-  for the coordinator's skill
+  Skill descriptions and their trigger test, whether an agent loads the right
+  skill: a first round brought fortress-repo from 17 to 20 of 20 requests, a
+  second cost 4.3M tokens and gained a single one
 when: 2026-10-04 to 2026-10-05
 matter: >-
   A skill is loaded only if its description, a short text that every agent sees
@@ -95,4 +93,4 @@ docs: >-
   reviews/skills-description-optimization.md,
   reviews/skills-description-optimization-2.md
 phases: 37, 38
-kind: test of a text, text for workers, cost of a test
+kind: skills and rules of work, measuring, comparison or trial

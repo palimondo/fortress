@@ -1,9 +1,7 @@
 episode: >-
-  Review queue, the one file into which the review lists of all batches go,
-  with what the batches decided by themselves and the curator judges later: it
-  grew to 189 items and faster than it was worked off, since no item said by
-  when it is needed; a worker gave each one the point of the work that needs
-  it, and only seven were due
+  Review queue, the one file for what batches decided by themselves, had grown
+  to 189 items, since none said by when it is needed; with the point of the
+  work beside each, only seven were due
 when: 2026-10-20
 matter: >-
   A choice that a batch makes where the record says nothing lands with a
@@ -77,4 +75,4 @@ commits: >-
 workers: aa49abd5c9e00bfe9 the sorting
 docs: coordinator/review-queue.md
 phases: 53
-kind: a list that only grows, what reaches the curator and when
+kind: questions and decisions of the curator, store that only fills

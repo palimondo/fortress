@@ -58,6 +58,4 @@ from:
 workers: a79dbce80d383a7a3 the scout
 docs: coordinator/postmortem-2026-10-28/evidence/context-spend.md
 phases: 61
-kind: >-
-  what fills the coordinator's context, a guess that the numbers correct,
-  comments on a page
+kind: boot and context, measuring, claim without a look

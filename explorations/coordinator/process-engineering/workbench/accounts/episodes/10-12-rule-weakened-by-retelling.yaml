@@ -1,9 +1,7 @@
 episode: >-
-  Curator's rule lost by paraphrase on its way into a worker's brief: the
-  measure for cutting FACTS was retold four times in nine hours and lost the
-  words that made it cut, so seven workers hardly cut; since then a decision
-  goes on record at once, and a brief quotes such a rule whole, with its limit
-  and its example
+  Curator's rule lost by paraphrase on its way into a worker's brief: retold
+  four times in nine hours, it lost the words that made it cut, so seven
+  workers hardly cut FACTS; a brief now quotes such a rule whole
 when: 2026-10-12 to 2026-10-13
 matter: >-
   What the curator wants from a piece of work passes through many hands: from
@@ -133,4 +131,4 @@ docs: >-
   coordinator/process-engineering/record-rule-draft.md, coordinator/HELD.md,
   coordinator/process-engineering/coordinator-writer-task.md
 phases: 47, 48
-kind: the curator's word that gets lost, a brief that retells
+kind: workers and briefs, the record, the curator's word lost or bent

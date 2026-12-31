@@ -1,9 +1,7 @@
 episode: >-
-  Container lost, 8 October: a rebuilt container came up empty, since the
-  platform rebuilds it from the branch from which the session was created, and
-  that branch had been deleted six days before in a clean-up; a second
-  coordinator session then worked at the same time, and its backup of the
-  transcripts blocked the first one's
+  Container lost, 8 October: rebuilt empty, since the platform clones the
+  branch from which the session was created and that had been deleted; then two
+  coordinator sessions worked at once
 when: 2026-10-08
 matter: >-
   The coordinator works in a cloud container that the platform can stop,
@@ -105,6 +103,4 @@ commits: >-
   9a5c09e5d4 the skill
 docs: coordinator/remote-container.md
 phases: 35, 43
-kind: >-
-  container, backup of the transcripts, two coordinators at once, a rule that
-  named the wrong thing
+kind: container and platform, work lost

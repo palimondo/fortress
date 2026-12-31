@@ -1,8 +1,7 @@
 episode: >-
-  Climb batch workflow, one fixed script or a new design for each batch: fresh
-  Opus and Fable workers made six designs for batch 10, priced against the
-  batch as it ran, from 4.5M tokens to 37M where cost was no limit; the number
-  of agents decides the cost, and the question itself stayed open
+  Climb batch workflow, one fixed script or a new design for each batch: six
+  designs by fresh workers, priced against batch 10; the number of agents
+  decides the cost, and the question stayed open
 when: 2026-10-03
 matter: >-
   Batches 8 and 9 had cost 7.7M and 6.9M tokens, and 31 percent of the week's
@@ -112,4 +111,4 @@ docs:
   coordinator/process-engineering/evidence/batch-10-designs/blind-brief/\
   requirements.md, reviews/batch-10-review.md"
 phases: 36
-kind: cost of a batch, comparing designs, an experiment that was not blind
+kind: climb batch, measuring, comparison or trial

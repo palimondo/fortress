@@ -1,8 +1,7 @@
 episode: >-
-  Haiku post-mortem, a review of the coordinator's own work: after three days
-  on the smallest model, three Opus reviewers judged its 86 acts and Fable the
-  doubtful ones; no code was redone, each wrong text of the record got its
-  exact replacement, and ten questions went to the curator anew, one at a time
+  Haiku post-mortem, a review of the coordinator's 86 acts in three days on the
+  smallest model: no code was redone, wrong texts of the record were replaced,
+  and ten questions went to the curator anew
 when: 2026-10-19 to 2026-10-20
 matter: >-
   From 16 to 19 October the coordinating session had run on Haiku, the smallest
@@ -187,4 +186,4 @@ docs:
   coordinator/postmortem-2026-10-19-haiku/evidence/timeline.py,
   coordinator/postmortem-2026-10-19-haiku/evidence/show.py"
 phases: 52, 53
-kind: review of a stretch of work, a post-mortem, questions to the curator
+kind: models and effort, studies of the past work, stale or false text

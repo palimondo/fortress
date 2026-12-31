@@ -1,8 +1,7 @@
 episode: >-
   POSITIONS rewrite of 26 October, 13 entries, rejected whole: the clarity
-  workflow, proven four days before, was given a run brief that overrode its
-  own rules and made a judge's list the target; no pilot, no look at length or
-  dates, and a test of decisions that passed 12 of 12
+  workflow was given a run brief that overrode its own rules, no pilot, and a
+  test of decisions that passed 12 of 12
 when: 2026-10-26 to 2026-10-28
 matter: >-
   Before the switch-over, the step at which the compiled path takes over the
@@ -58,7 +57,7 @@ why: >-
   not in it. The rule to change as little as possible stood only in the brief
   of an older tool. That the curator reads a first small part before the rest
   is written stood nowhere.
-missed_by: >-
+failed: >-
   The test put four situations, for three points each, to a reader who had only
   the entries and the skills. The new texts got 12 of 12 points and the old
   ones 10. It measures decisions, and says nothing of length, register or
@@ -66,7 +65,7 @@ missed_by: >-
   the 13 texts against the rules for an entry before it sent the page. The
   workflow's own last step, a judge for each half of the entries, had let all
   13 through. The curator saw all texts at once, at the end.
-after_the_rejection: >-
+first_try: >-
   Four proposals of the coordinator's in two days were refused as well. The
   first was to add the missing reason to each of the two entries of the start
   and to drop all else. The curator took it for a way round the question of
@@ -106,8 +105,8 @@ from:
   why: >-
     2b786d67-cbda.3,4 ea1753e7-2505.5,6 678d2547-f7ea.1,2 71c2c4e7-d431.7
     cee366b7-c916.3,4 7c5fbcfc-8181.3
-  missed_by: 6807324b-0b52.1,2 ea1753e7-2505.7
-  after_the_rejection: >-
+  failed: 6807324b-0b52.1,2 ea1753e7-2505.7
+  first_try: >-
     743c6e65-9079.1 947e18a7-ed61.1 23161b8d-b0ab.1,2 472fef2d-c812.1,2
     9a2ff971-c2a5.3,9,10 8d581161-0a54.2,3,4 71c2c4e7-d431.2,9
     2b786d67-cbda.2,4 d8042367-4389.4 547b57ab-f1dc.7
@@ -124,5 +123,5 @@ docs: >-
   reviews/foundations/evidence/rewrite/run-brief.md
 phases: 61
 kind: >-
-  a brief that overrides a proven tool, a list taken as the target, a test that
-  measures something else, a plan carried over a compaction
+  the record, workers and briefs, brief that misleads, check that misses the
+  fault

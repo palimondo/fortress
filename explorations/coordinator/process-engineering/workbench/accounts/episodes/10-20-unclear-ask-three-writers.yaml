@@ -1,8 +1,7 @@
 episode: >-
   Unclear ask on the element rule of `Vector` and `Matrix` (P-86), put three
-  times, and a blind test whether the coordinator's long context was to blame:
-  a fresh writer with the same reasoning repeated the mistake, while two that
-  had to check the premise at its source found it false
+  times, and a blind test whether the long context was to blame: a fresh writer
+  repeated the mistake, and two who had to check the premise found it false
 when: 2026-10-20 to 2026-10-21
 matter: >-
   The coordinator put the first item of the review queue to the curator. Since
@@ -129,5 +128,5 @@ workers: >-
 docs: reviews/item31-drafts.md
 phases: 55
 kind: >-
-  explaining to the curator, a false premise in the record, a blind test of
-  writers
+  questions and decisions of the curator, Fortress itself, text that its reader
+  cannot use, claim without a look

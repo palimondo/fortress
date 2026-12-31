@@ -1,8 +1,7 @@
 episode: >-
-  Coordinator skill growing by rules after each slip: for a habit of its own,
-  committing the brief of each worker as a file, the coordinator had a rule
-  written, and the curator had it taken out again; a habit is dropped and not
-  ruled, and a rule belongs in the skill if it is about this repository
+  Coordinator skill growing by a rule after each slip: a rule against its own
+  habit of committing each worker's brief was taken out again; a habit is
+  dropped and not ruled
 when: 2026-10-22 to 2026-10-23
 matter: >-
   In one night the coordinator's skill gained several rules after slips of the
@@ -72,6 +71,4 @@ commits: >-
   on brief files, 5427e7208 its removal, 0c7e7be18 the check's list and the
   files
 phases: 59
-kind: >-
-  skill that grows by rules, a habit taken for a missing rule, a rule that
-  stands only in a boot note
+kind: skills and rules of work, rule from one case

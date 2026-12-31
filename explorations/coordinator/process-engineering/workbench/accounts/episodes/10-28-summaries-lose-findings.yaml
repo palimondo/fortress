@@ -1,9 +1,7 @@
 episode: >-
   Summaries by workers of what had happened left out findings that were on
-  file, twice in a morning, and the curator's memory caught it: the coordinator
-  had picked the reading without knowing the record; such a worker now searches
-  the record first and names what it read, and an Opus librarian stands between
-  a Sonnet scout and the coordinator
+  file, twice in a morning; since then such a worker searches the record first,
+  and an Opus librarian stands between scout and coordinator
 when: 2026-10-28 to 2026-10-29
 matter: >-
   After a failed run the coordinator had workers write the story of what had
@@ -94,6 +92,4 @@ docs: >-
   coordinator/postmortem-2026-10-28/evidence/other-components-discussion.md,
   coordinator/postmortem-2026-10-28/REPORT.md
 phases: 61
-kind: >-
-  a summary that loses what is on file, who reads what for the coordinator, a
-  question that frames the answer
+kind: workers and briefs, the record, on file and not used

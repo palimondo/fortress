@@ -1,8 +1,7 @@
 episode: >-
-  Rules loaded and still broken: with the rules on searching the record and on
-  reading the clock in its context, the coordinator measured anew what a report
-  held and wrote "an hour" for three minutes; more copies had not helped, so
-  each rule was put once and tied to the act before which it is needed
+  Rules loaded and still broken, search the record first and read the clock:
+  more copies had not helped, so each was put once and tied to the act before
+  which it is needed
 when: 2026-10-12 to 2026-10-13
 matter: >-
   Two rules of the coordinator's stood in several files each that are read at
@@ -84,4 +83,5 @@ docs: >-
   coordinator/process-engineering/coordinator-rewrite-plan.md,
   coordinator/baseline-interview/README.md
 phases: 47, 48
-kind: a rule that is loaded and not followed
+kind: >-
+  skills and rules of work, rule known and not followed, on file and not used

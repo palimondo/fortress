@@ -1,9 +1,7 @@
 episode: >-
   Old skill copy after a compaction, the root cause: Claude Code puts back a
-  skill as the Skill tool last loaded it, so a boot that opened the skill with
-  the Read tool had an old copy beside it for nine days and looked for a
-  deleted file, `boot.md`; both skills are loaded with the Skill tool since,
-  the worker skill first, and a light boot became a mode
+  skill as the Skill tool last loaded it, so a boot by the Read tool had an old
+  copy beside it; both skills are loaded with the Skill tool since
 when: 2026-10-22 to 2026-10-23
 matter: >-
   After a compaction, which replaces the session's talk by a summary, the
@@ -86,8 +84,9 @@ worked: >-
   that since.
 open: >-
   The full boot took 242K tokens, 89K of them for INDEX. By a count of 20
-  October about a tenth of the notes in it were ever used. The curator had not
-  yet decided whether the boot goes on reading it whole.
+  October one in ten of the notes that were used had come from this reading
+  alone. The curator had not yet decided whether the boot goes on reading it
+  whole.
 from:
   matter: 1915a740-1e1c.1,2 76055bf8-6942.1 baec8dc4-89a1.1 12be11b5-9eb3.7
   wrong: fdcde563-76a8.3 de2705ba-20ab.1,3 4e43128f-fd87.3,6 0d7ffd79-cba7.1
@@ -111,6 +110,4 @@ docs: >-
   coordinator/postmortem-2026-10-20-record/REPORT.md,
   coordinator/process-engineering/index-use-archaeology.md
 phases: 59
-kind: >-
-  boot after a compaction, a copy that goes stale unseen, a rule that stands
-  where it is read too late
+kind: boot and context, container and platform, stale or false text

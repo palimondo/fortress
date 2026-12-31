@@ -1,8 +1,7 @@
 episode: >-
   Probe P1, a worker outside a batch, wrote 7.0M tokens against an estimate of
-  0.5M: after each wait of ten minutes its prompt cache was gone and it wrote
-  its whole context again, and nobody looked at its spending; its successor,
-  told to wait in steps under four minutes, needed 0.22M
+  0.5M: after each wait of ten minutes its prompt cache was gone, and nobody
+  looked at its spending
 when: 2026-10-02 to 2026-10-03
 matter: >-
   In the evening of 2 October the curator approved the plan for the night and
@@ -55,7 +54,7 @@ method: >-
   numbers of the worker before. It also listed what was finished and what had
   been cut off, so that nothing was done twice. Shortly before the end the
   curator had the worker told to start no further run of the whole suite.
-rule: >-
+done: >-
   The coordinator first proposed four measures for every worker outside a
   batch: to ask the curator before it, a cap for each wait, a ceiling for its
   spending, and a look at its spending at every check-in. The curator refused
@@ -82,7 +81,7 @@ from:
   why: >-
     75c1be78-e212.1,2 9cf1b854-6f2e.8,9 5df04c80-dc76.5,7 8fc0eb90-bd3f.4,5,6
   method: 75c1be78-e212.3 7e1ea50d-0bba.1 329c9103-c8f5.1 b1d28c9f-4e3b.1
-  rule: >-
+  done: >-
     5df04c80-dc76.9,10,11,12 a4feba64-496e.2,3,4 29772876-0ac7.1,2
     a2303b1a-5c08.2
   worked: 92435c4f-38f1.1,2,3
@@ -98,4 +97,4 @@ docs: >-
   coordinator/build-cache-exploration.md, reviews/batch-8-review.md,
   reviews/batch-9-review.md
 phases: 36
-kind: prompt cache, a worker that runs away, a cost that is not reported
+kind: workers and briefs, waste of tokens or time, failure without a sign

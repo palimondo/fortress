@@ -53,4 +53,4 @@ from:
   open: 56fb0d3e-53d3.4
 commits: 05a4fdb115 the check
 phases: 60
-kind: a step skipped after a compaction, a check in place of an order
+kind: boot and context, rule known and not followed

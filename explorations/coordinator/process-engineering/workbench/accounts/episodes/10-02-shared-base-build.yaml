@@ -1,9 +1,7 @@
 episode: >-
-  Build and caches of a worktree: for two weeks each worktree rebuilt the
-  compiler and the library, since the measured fact that a plain copy of the
-  caches does not work had been written down as "cannot be warmed"; a script,
-  seed-worktree.sh, that renames the copied files made a built worktree in 3
-  seconds
+  Build and caches of a worktree, rebuilt by each worker for two weeks, since
+  "a plain copy does not work" had been written down as "cannot be warmed";
+  seed-worktree.sh renames the copied files and takes 3 seconds
 when: 2026-10-02 to 2026-10-03
 matter: >-
   Each worker of a batch has a git worktree of its own. Before it could run a
@@ -133,5 +131,4 @@ docs: >-
   coordinator/batched-climb-review.md, reviews/batch-9-review.md
 phases: 35, 36
 kind: >-
-  a measured fact taken for an impossibility, builds, a blinded test of the
-  models
+  tests and gate, climb batch, claim without a look, waste of tokens or time

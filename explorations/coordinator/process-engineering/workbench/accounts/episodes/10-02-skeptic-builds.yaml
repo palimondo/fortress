@@ -1,9 +1,7 @@
 episode: >-
   Skeptic, what it builds and what it checks again: in climb batch 8 skeptics
-  rebuilt code that the worker had built, and the second skeptic did the whole
-  check anew for one repair; in batch 9 they built nothing, read in the
-  worker's transcript whether the test came first, and the second skeptic
-  checked only the repair
+  rebuilt what the worker had built; from batch 9 on they read in the worker's
+  transcript whether the test came first
 when: 2026-10-02 to 2026-10-03
 matter: >-
   In a climb batch a worker makes one change to Fortress, called a rung. A
@@ -128,4 +126,4 @@ docs: >-
   coordinator/skeptic-scope-judgement.md, reviews/batch-8-review.md,
   reviews/batch-9-review.md, coordinator/build-cache-exploration.md
 phases: 35
-kind: checking role, work done twice, a decision turned round in a synthesis
+kind: climb batch, waste of tokens or time, the curator's word lost or bent

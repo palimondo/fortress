@@ -1,9 +1,7 @@
 episode: >-
-  Gap ledger consolidation: 638 rows, written for a month without a rule for
-  what a row holds, cut from 1.25M to 0.54M characters in one day by a row
-  template, a tool as the only writer (`ledger.py`), and forty rewriters with
-  10 to 25 rows of one topic each; most of what the rewriters asked and found
-  stayed unread
+  Gap ledger consolidation: 638 rows cut from 1.25M to 0.54M characters in one
+  day by a row template, a tool as the only writer (`ledger.py`) and forty
+  rewriters; their questions stayed unread
 when: 2026-10-08
 matter: >-
   The gap ledger, `explorations/fortress-gap-ledger.md`, has one row for each
@@ -216,6 +214,4 @@ docs: >-
   coordinator/process-engineering/gap-ledger-archaeology.md,
   coordinator/process-engineering/ledger-check.md
 phases: 40
-kind: >-
-  record that has to shrink, a form that nobody had defined, work split by
-  topic among many workers, questions of workers that reach nobody
+kind: gap ledger, store that only fills

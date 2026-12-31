@@ -1,8 +1,7 @@
 episode: >-
-  Boot note and held list, where "persist" writes to: what the session was
-  doing stood in five overlapping places, the boot note on line 7 of an old
-  post-mortem's file; the two got files of their own, BOOT.md and HELD.md, and
-  the log that had grown in a handover note was closed
+  Boot note and held list, where "persist" writes to: the state of the session
+  stood in five overlapping places; the two got files of their own, BOOT.md and
+  HELD.md
 when: 2026-10-10 to 2026-10-13
 matter: >-
   When the curator says "persist", the coordinator writes down what is in
@@ -120,6 +119,4 @@ docs: >-
   coordinator/process-engineering/record-origins-evidence.md,
   coordinator/baseline-interview/README.md
 phases: 47, 48
-kind: >-
-  homes for the state of a session, one thing in many places, a yes on an idea
-  without its files
+kind: the record, boot and context, one thing in several places

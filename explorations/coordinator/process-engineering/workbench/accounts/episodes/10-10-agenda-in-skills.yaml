@@ -1,10 +1,8 @@
 episode: >-
-  Skills for workers with the coordinator's agenda in them: question numbers
-  such as Q49 and the status of decisions stood in 19 places, since the climb
-  batch pasted its workers' notes into the fortress-repo skill, and the reader
-  who checked the text made the numbers findable instead of deleting them;
-  since then only the skill writer writes there, and skills-lint.py looks for
-  such words
+  Skills for workers with the coordinator's agenda in them, question numbers
+  such as Q49 in 19 places, since the climb batch pasted its notes into
+  fortress-repo; now only the skill writer writes there, and skills-lint.py
+  checks
 when: 2026-10-10
 matter: >-
   The skill `fortress-repo` tells every worker how the language and the tree
@@ -116,6 +114,4 @@ docs: >-
   coordinator/skill-cold-read-brief.md, coordinator/skill-writer-brief.md,
   coordinator/tools/skills-lint.py
 phases: 47
-kind: >-
-  process matter in a text for workers, a check that mends the form of a wrong
-  sentence, generated skill text
+kind: skills and rules of work, check that misses the fault

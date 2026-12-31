@@ -1,8 +1,8 @@
 episode: >-
   Landing of climb batch 20: a plain `git commit` of the coordinator took along
-  what the batch had staged in the main tree and pushed it before the gate;
-  then the review and the skill update waited 2 hours 40 minutes for a push
-  that only the curator could release
+  what the batch had staged and pushed it before the gate; then review and
+  skill update waited 2 hours 40 minutes for a push that only the curator could
+  release
 when: 2026-10-20
 matter: >-
   A batch merges its rungs in the main checkout, stages them there, runs the
@@ -65,4 +65,4 @@ commits: >-
 workers: a7451f35dae5baf23 the review of batch 20
 docs: reviews/batch-20-review.md
 phases: 53, 54
-kind: git in a shared checkout, landing of a batch, waiting without need
+kind: climb batch, container and platform, work held up without need

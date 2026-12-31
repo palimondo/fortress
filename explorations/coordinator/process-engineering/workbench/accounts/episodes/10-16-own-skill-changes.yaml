@@ -1,9 +1,7 @@
 episode: >-
-  Changes of the coordinator to its own skill: it had moved and reworded its
-  rules for asks without asking, and the curator learned of it from a line in a
-  report; since then it proposes a change of how the two work together and
-  waits for the yes, and makes any other change of a skill itself and reports
-  it with its reason
+  Changes of the coordinator to its own skill, made without asking and found by
+  the curator in a line of a report; since then it proposes what changes how
+  the two work together, and reports the rest
 when: 2026-10-16 to 2026-10-17
 matter: >-
   The coordinator lets a skill writer keep two skills up to date. The one for
@@ -70,6 +68,4 @@ from:
 commits: 5192089718 the move of the rules, 89c828c25d the rule in two halves
 workers: ab4d20bc0799d8804 the cold read
 phases: 50
-kind: >-
-  rules of the coordinator's skill, what needs the curator's yes, changes that
-  nobody notices
+kind: skills and rules of work, done without the curator's yes

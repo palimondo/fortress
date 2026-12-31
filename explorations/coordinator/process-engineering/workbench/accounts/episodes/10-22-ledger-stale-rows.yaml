@@ -1,8 +1,7 @@
 episode: >-
   Gap ledger with stale rows: some 180 of 439 open rows no longer said what the
-  tree lacks, since its tool refused a note to a full row and had no command to
-  rewrite one; `ledger.py` got that command, and each landing a check,
-  `landing-check`, that must print nothing
+  tree lacks, since its tool could not rewrite one; `ledger.py` got that
+  command, and each landing the check `landing-check`
 when: 2026-10-22
 matter: >-
   The gap ledger holds a row for each known gap between the design of Fortress
@@ -99,6 +98,4 @@ docs: >-
   coordinator/tools/ledger-clarity/README.md,
   coordinator/postmortem-2026-10-20-record/REPORT.md
 phases: 58
-kind: >-
-  record that goes stale, a limit without a way to edit, a repair of a tool
-  left waiting as a question
+kind: gap ledger, stale or false text

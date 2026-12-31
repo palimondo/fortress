@@ -1,9 +1,7 @@
 episode: >-
   Asks to the curator without the deciding fact: for a question of climb batch
-  16 nobody had looked whether the library uses the pattern, and the ask did
-  not say which way the specification points, so the curator took Scala's way
-  and turned round ten minutes later; the next day a review item was put as if
-  the next batch waited for it
+  16 nobody had looked whether the library uses the pattern, so the curator
+  decided and turned round ten minutes later
 when: 2026-10-15 to 2026-10-16
 matter: >-
   The plan of climb batch 16 left one question to the curator: may the checker
@@ -130,5 +128,4 @@ docs: >-
   coordinator/evidence/open-asks-2026-10-16.md
 phases: 50
 kind: >-
-  questions to the curator, a measurement that was missing, rules of the
-  coordinator's skill
+  questions and decisions of the curator, Fortress itself, claim without a look

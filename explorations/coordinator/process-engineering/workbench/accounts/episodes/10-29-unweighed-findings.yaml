@@ -1,9 +1,7 @@
 episode: >-
-  Review findings that nobody weighed: a worker who is asked for faults returns
-  the trivial beside the grave, and the coordinator had them written into
-  POSITIONS or put them to the curator as decisions; by the rule that followed,
-  the coordinator sorts them itself, by what each needs, before anything is
-  done with them
+  Review findings that nobody weighed, trivial beside grave, were written into
+  POSITIONS or put to the curator as decisions; by a rule the coordinator now
+  sorts them itself first
 when: 2026-10-29 to 2026-11-02
 matter: >-
   The coordinator has workers review texts of the record, above all POSITIONS,
@@ -118,5 +116,5 @@ docs: >-
   reviews/walk-leaning-decisions.md
 phases: 61, 62
 kind: >-
-  review findings, judgement between a report and the next step, questions to
-  the curator
+  questions and decisions of the curator, the record, text that its reader
+  cannot use

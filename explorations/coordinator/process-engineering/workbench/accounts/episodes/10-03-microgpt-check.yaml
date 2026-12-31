@@ -1,8 +1,7 @@
 episode: >-
-  microGPT check under the interpreter after each batch: after climb batch 10
-  it did not run for five days, since the permission check refuses a script
-  with `rm -rf`, and then it took eleven minutes; a script that deletes nothing
-  and a small pair of programs brought it to 56 seconds
+  microGPT check under the interpreter after each batch did not run for five
+  days, since the permission check refuses a script with `rm -rf`; a script
+  that deletes nothing, with a small pair of programs, takes 56 seconds
 when: 2026-10-03 to 2026-10-08
 matter: >-
   After a batch has landed, two programs run pieces of microGPT, the project's
@@ -77,4 +76,4 @@ workers: >-
 docs: >-
   reviews/batch-10-review.md, coordinator/process-engineering/batch-redesign.md
 phases: 36, 43
-kind: a check that did not run, permissions, a bound for time
+kind: tests and gate, container and platform, failure without a sign

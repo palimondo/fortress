@@ -1,8 +1,7 @@
 episode: >-
   Plan review before a batch: an Opus review was put ahead of Fable's for climb
-  batches 14 and 15, by a remark of the curator that was meant for something
-  else; measured, the first review spares the second nothing, and two write
-  about twice as many tokens as one
+  batches 14 and 15, by a misread remark of the curator's; the first review
+  spares the second nothing
 when: 2026-10-14 to 2026-10-15
 matter: >-
   Before a climb batch starts, a reviewer checks its plan against the code and
@@ -78,4 +77,4 @@ workers: >-
 docs: >-
   coordinator/climb-batch-14-review.md, coordinator/climb-batch-15-review.md
 phases: 50
-kind: cost of a batch, a checking role twice, a remark taken for a rule
+kind: climb batch, rule from one case, waste of tokens or time

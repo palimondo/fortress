@@ -1,8 +1,7 @@
 episode: >-
-  Stopped workers: the stop button killed six workers at once, and a worker
-  that was stopped so cannot be resumed; each was started anew from what its
-  predecessor had left on the disk, and a hint to read the predecessor's
-  transcript set off a safety filter
+  Stopped workers: the stop button killed six at once, and such a worker cannot
+  be resumed; each was started anew from what its predecessor had left on the
+  disk
 when: 2026-10-03
 matter: >-
   At 04:49 UTC the curator hit by accident the button that stops the
@@ -76,4 +75,4 @@ workers: >-
   review, a05404baca0acecfc P1, a050c1062f45dc28a and a8170b0f1444839ac the
   transcripts, a5447174b5cee7965 and a84f7617418c51268 the engineers
 phases: 36
-kind: workers that die, resuming, briefs for a second start
+kind: container and platform, workers and briefs, work lost

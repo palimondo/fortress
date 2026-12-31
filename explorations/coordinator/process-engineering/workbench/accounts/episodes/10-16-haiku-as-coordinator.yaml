@@ -1,9 +1,7 @@
 episode: >-
   Wrong model for the coordinator: for three days it ran on Haiku, the
-  smallest, and nobody noticed; the platform had told the session, which told
-  nobody, and the boot note went on saying Opus; since then the model check, a
-  Stop hook, reads from the transcript which model wrote the last reply and
-  raises an alarm
+  smallest, and nobody noticed; since then the model check, a Stop hook, reads
+  from the transcript which model wrote the last reply
 when: 2026-10-16 to 2026-10-19
 matter: >-
   The curator picks the model of the coordinating session, Opus or Fable. On 16
@@ -111,6 +109,4 @@ docs:
   coordinator/postmortem-2026-10-19-haiku/evidence/\
   part-1-evening-and-morning.md"
 phases: 52
-kind: >-
-  a change of model unnoticed, a state written down and not measured, a check
-  that raises an alarm
+kind: models and effort, container and platform, failure without a sign

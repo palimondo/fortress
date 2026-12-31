@@ -1,8 +1,7 @@
 episode: >-
   Baseline of the models' habits, the interview of Fable 5.1 and Opus 5.5: a
-  trial that replayed the coordinator's job in a sandbox was stopped after
-  0.66M tokens, since the files in it still named the record that it was to do
-  without; eighteen questions to a fresh session, one a turn, took its place
+  sandbox trial was stopped after 0.66M tokens, since its files still named the
+  record; eighteen questions to a fresh session took its place
 when: 2026-10-11 to 2026-10-12
 matter: >-
   The coordinator's skill was to be written around what a model does by itself.
@@ -129,5 +128,5 @@ docs: >-
   coordinator/process-engineering/coordinator-shape.md
 phases: 47, 48
 kind: >-
-  a test that does not measure its question, a design launched unseen, what a
-  model does by itself
+  models and effort, measuring, comparison or trial, done without the curator's
+  yes

@@ -1,10 +1,7 @@
 episode: >-
-  Effect of the fortress-repo skill: climb batches 8 to 10, which had run
-  before there was a skill, were compared with 11 to 13 by the recovered
-  scripts of the earlier studies; workers made 70 percent fewer calls to find
-  out how to run what the skill covers, the skill costs two to three times the
-  0.2M tokens a batch that had been planned for it, and the rest cannot be told
-  apart from the new workflow
+  Effect of the fortress-repo skill, climb batches 8 to 10 against 11 to 13: 70
+  percent fewer calls to find out how to run something, at two to three times
+  the planned cost
 when: 2026-10-09 to 2026-10-10
 matter: >-
   The skill that every worker loads had been rewritten, and the workflow of the
@@ -145,6 +142,4 @@ docs: >-
   coordinator/process-engineering/measures-judgement.md,
   coordinator/tools/transcript-study/README.md, reviews/batch-11-review.md
 phases: 45
-kind: >-
-  whether a remedy helped, a method recovered from transcripts, cost of a text
-  that all read
+kind: skills and rules of work, measuring, comparison or trial

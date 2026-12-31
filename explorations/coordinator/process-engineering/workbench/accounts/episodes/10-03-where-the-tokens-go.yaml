@@ -1,8 +1,7 @@
 episode: >-
   Tokens of a climb batch, where they go: a count over the 43 agents of batches
-  8 and 9 by role and by what each call was for; a fifth went into the start of
-  the agents, a quarter into their own thinking, 43 percent into the checking
-  roles, and little into searching; eight levers were priced
+  8 and 9 by role and by what each call was for; a fifth went into starts, a
+  quarter into thinking, 43 percent into the checking roles
 when: 2026-10-03
 matter: >-
   Batches 8 and 9 had written 7.7M and 6.9M tokens. The curator had seen only
@@ -87,4 +86,4 @@ docs: >-
   coordinator/process-engineering/labor.md, reviews/batch-8-review.md,
   reviews/batch-9-review.md
 phases: 36
-kind: cost of a batch, a measurement of the workers
+kind: climb batch, measuring, waste of tokens or time

@@ -1,8 +1,7 @@
 episode: >-
-  Refused rungs, the chain of judge, repair and second skeptic: it took 20 to
-  28 percent of a climb batch, since each is a new agent that reads everything
-  anew; from batch 11 on the skeptic mended what it found, a judge ruled only
-  on a contested mend, and 3 to 6 percent were left
+  Refused rungs, the chain of judge, repair and second skeptic, took 20 to 28
+  percent of a climb batch; from batch 11 on the skeptic mended what it found,
+  and 3 to 6 percent were left
 when: 2026-10-07 to 2026-10-10
 matter: >-
   In a climb batch a worker makes a change to Fortress, a rung, and a skeptic
@@ -152,4 +151,4 @@ docs: >-
   coordinator/CLIMB-BATCH-11.md, reviews/batch-11-review.md,
   reviews/batch-13-review.md
 phases: 39
-kind: checking role, cost of a batch, a chain of agents for a small repair
+kind: climb batch, waste of tokens or time

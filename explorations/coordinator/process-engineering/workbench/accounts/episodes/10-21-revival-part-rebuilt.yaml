@@ -1,9 +1,7 @@
 episode: >-
-  Revival part of the worker skill (`revival-changes.md`, the orientation), on
-  how revived Fortress differs from the original: it grew from 8K to 74K
-  characters in twelve days, since an instruction asked for an entry for each
-  change, until no batch worker read it whole; it was written anew by concepts
-  and with a budget, to 16K
+  Revival part of the worker skill (`revival-changes.md`, the orientation)
+  grown from 8K to 74K characters in twelve days, since an instruction asked
+  for an entry for each change; written anew by concepts, to 16K
 when: 2026-10-21 to 2026-10-22
 matter: >-
   The worker skill `fortress-repo` has a part, `references/revival-changes.md`,
@@ -113,6 +111,4 @@ docs: >-
   coordinator/consolidation-2026-10-22/evidence/orientation/judgement.md,
   coordinator/postmortem-2026-10-20-record/REPORT.md
 phases: 57, 58
-kind: >-
-  text that grows with each landing, an instruction that asks for growth, a
-  quiz on wrong assumptions, a budget
+kind: skills and rules of work, store that only fills

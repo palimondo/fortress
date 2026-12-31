@@ -1,8 +1,7 @@
 episode: >-
-  What a worker may decide alone: a remark of the curator on how the team's
-  sources are weighed became an order to workers to settle conflicts by the
-  later source, against all practice; two modes, building and exploring, and
-  four conditions took its place
+  What a worker may decide alone: a remark of the curator's on weighing the
+  team's sources became an order to settle conflicts by the later source; two
+  modes, building and exploring, took its place
 when: 2026-10-06 to 2026-10-07
 matter: >-
   The sources of the original team disagree: the specification, the papers, the
@@ -114,4 +113,6 @@ workers: >-
   with the whole frame in its brief
 docs: coordinator/process-engineering/worker-decisions-archaeology.md
 phases: 38
-kind: who may decide, a remark that became a rule, text for workers
+kind: >-
+  skills and rules of work, questions and decisions of the curator, rule from
+  one case

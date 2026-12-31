@@ -1,7 +1,6 @@
 episode: >-
-  Clarity rewrite of POSITIONS and FACTS, by the clarity workflow: entries that
-  only somebody from the talk could follow were rewritten to read on their own,
-  with a cold reader, a check of the meaning and a judge that ends the rounds,
+  Clarity rewrite of POSITIONS and FACTS, by the clarity workflow, so that
+  entries read on their own: a cold reader, a check of the meaning and a judge,
   at the price of 80 and 60 percent more text
 when: 2026-10-22
 matter: >-
@@ -131,6 +130,4 @@ docs: >-
   coordinator/postmortem-2026-10-20-record/REPORT.md,
   coordinator/postmortem-2026-10-28/evidence/last-consolidation.md
 phases: 57
-kind: >-
-  text that only those who were there can follow, a cold reader and a check of
-  the meaning, a record that grows by being made clear
+kind: the record, text that its reader cannot use

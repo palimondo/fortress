@@ -54,5 +54,4 @@ from:
 workers: a5fd3ee07bd3cf0a3 the measurement
 docs: coordinator/process-engineering/fresh-jvm-commands.md
 phases: 50
-kind: >-
-  speed of tests and commands, measured and not built, a study of transcripts
+kind: tests and gate, measuring, waste of tokens or time

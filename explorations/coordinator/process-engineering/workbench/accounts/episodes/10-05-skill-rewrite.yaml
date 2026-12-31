@@ -1,8 +1,7 @@
 episode: >-
-  Skill rewrite: how the parts of fortress-repo were rewritten so that the
-  curator did not have to comment on them line by line; a catalogue of the
-  curator's earlier comments was refused as a brief for the writers, and seven
-  principles with their reasons, tried on one part first, were accepted
+  Skill rewrite of fortress-repo, so that the curator need not comment line by
+  line: a catalogue of earlier comments was refused as a brief for the writers,
+  and seven principles with their reasons accepted
 when: 2026-10-05 to 2026-10-08
 matter: >-
   `fortress-repo`, the skill that every worker loads, was to be clear to a
@@ -146,5 +145,4 @@ docs: >-
   reviews/skills-writing-principles.md, reviews/fortress-repo-outline.md
 phases: 38, 42
 kind: >-
-  a brief that catalogues cases, text for workers, reading that takes the
-  curator too long
+  skills and rules of work, text that its reader cannot use, new way of working

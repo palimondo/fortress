@@ -1,9 +1,7 @@
 episode: >-
   Prompt cache between the agents of a batch: the text that opens every brief
-  was written anew by each agent, since a message is read from the cache only
-  if all of it is identical; shared text in the file of an agent type,
-  `.claude/agents/`, was read from the cache in a test, and not yet used in a
-  batch
+  was written anew by each; as the file of an agent type, `.claude/agents/`, it
+  was read from the cache in a test, and not yet used in a batch
 when: 2026-10-03
 matter: >-
   All 21 agents or so of a climb batch got a brief that opened with the same
@@ -85,4 +83,4 @@ docs: >-
   coordinator/process-engineering/labor.md, coordinator/batched-climb-plan.md,
   reviews/batch-10-review.md
 phases: 36
-kind: prompt cache, cost of a batch, a limit that was tried again
+kind: climb batch, container and platform, waste of tokens or time

@@ -1,8 +1,7 @@
 episode: >-
-  Review queue cleaned up: 312 open items, most of them defaults that had
-  landed, read as a backlog of decisions to check and overturn; sorted by what
-  each still needs, 65 stayed as questions and 117 became a page to learn from,
-  on which the curator found two that should have been asked
+  Review queue cleaned up: 312 open items, most of them landed defaults, read
+  as a backlog to overturn; 65 stayed as questions, and 117 became a page to
+  learn from
 when: 2026-10-29 to 2026-11-05
 matter: >-
   The review queue is the file in which each decision that a batch or the
@@ -107,6 +106,4 @@ docs: >-
   coordinator/coordinator-work-2026-11-05.md,
   reviews/number-closure-2026-11-05.md, reviews/nan-comparison-2026-11-05.md
 phases: 62, 65, 68
-kind: >-
-  a list that only grows, what is sent to the curator, defaults that nobody has
-  read
+kind: questions and decisions of the curator, store that only fills

@@ -1,8 +1,7 @@
 episode: >-
-  Asks, the questions put to the curator, and who decides a fork: options that
-  were no real choice, and type-system questions that the curator could only
-  answer by a coin flip; since then the coordinator settles by itself what
-  three principles settle, and an ask weighs its options against each other
+  Asks, the questions put to the curator, with options that were no real choice
+  or could only be answered by a coin flip; since then the coordinator settles
+  by itself what three principles settle
 when: 2026-10-13 to 2026-10-14
 matter: >-
   Climb batch 14 waited for design decisions about Fortress's type system. The
@@ -126,5 +125,4 @@ workers: >-
   Fable, a65fdb4f85b8275df the cold read
 docs: coordinator/climb-batch-14-review.md
 phases: 50
-kind: >-
-  questions to the curator, who decides what, rules of the coordinator's skill
+kind: questions and decisions of the curator, text that its reader cannot use

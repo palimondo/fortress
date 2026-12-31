@@ -1,9 +1,7 @@
 episode: >-
-  Profile of what the curator knows, so that the coordinator pitches its
-  explanations and asks at the right level: the curator's 1,946 messages were
-  indexed and turned into 46 topics, each graded 0 to 4 with how to explain it;
-  a first version of 25K characters with narrative and sources had been too
-  much
+  Profile of what the curator knows, so that the coordinator explains and asks
+  at the right level: 46 topics from 1,946 messages, each graded 0 to 4 with
+  how to explain it
 when: 2026-10-16
 matter: >-
   The coordinator explains type theory, algebra and compilers to a curator who
@@ -85,4 +83,4 @@ docs: >-
   coordinator/curator-profile/evidence.md,
   coordinator/curator-profile/public-work.md
 phases: 50
-kind: explaining to the curator, a file made for one use, a study of the talk
+kind: talk with the curator, studies of the past work, new way of working

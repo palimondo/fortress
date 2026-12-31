@@ -1,8 +1,7 @@
 episode: >-
-  INDEX read whole at each boot: the coordinator wanted to read only its last
-  60 lines and search the rest, and the curator would not decide without data;
-  a count over 27 boots found that one in ten of the notes used had come from
-  that reading alone, mostly young ones
+  INDEX read whole at each boot, is it used? By a count over 27 boots one in
+  ten of the notes used had come from that reading alone, mostly young ones;
+  the coordinator wanted only the last 60 lines
 when: 2026-10-20
 matter: >-
   INDEX has a line for each note in the repository. By its skill the
@@ -69,4 +68,4 @@ from:
 workers: af9a5a8cbec6e4742 the count
 docs: coordinator/process-engineering/index-use-archaeology.md
 phases: 53
-kind: boot, what of the reading is used, a guard that nobody uses
+kind: boot and context, the record, waste of tokens or time

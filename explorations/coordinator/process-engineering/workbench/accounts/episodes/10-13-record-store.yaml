@@ -1,8 +1,7 @@
 episode: >-
-  Record store: the entries of FACTS and POSITIONS were cited by their titles,
-  so each new title cut an entry off from its history; they got permanent
-  numbers, such as F-87 and P-48, and one tool, record.py, that writes an entry
-  and its history in one call, as the gap ledger already did
+  Record store: entries of FACTS and POSITIONS were cited by title, so each new
+  title cut an entry off from its history; they got permanent numbers, such as
+  F-87 and P-48, and one tool, record.py
 when: 2026-10-13
 matter: >-
   FACTS (what is true of the tree) and POSITIONS (what the curator decided) are
@@ -122,5 +121,4 @@ docs: >-
   coordinator/process-engineering/record-store-review.md,
   coordinator/tools/record.py
 phases: 47, 48
-kind: >-
-  a store without keys, provenance and history, a tool on a model that is there
+kind: the record, new way of working

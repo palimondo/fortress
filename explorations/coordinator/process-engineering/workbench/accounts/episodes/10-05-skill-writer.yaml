@@ -1,9 +1,7 @@
 episode: >-
-  Skill writer: the coordinator, its context at 600K tokens and full of the
-  record's shorthand, took four to six versions for one sentence of the skills
-  that a newcomer can follow; a separate writer, which reads of the record only
-  the entries that its task names, took over, as a headless session (`claude
-  -p`), whose prompt cache lives an hour
+  Skill writer, a separate session (`claude -p`) that writes the skills, since
+  the coordinator, full of the record's shorthand, took four to six versions
+  for one sentence that a newcomer can follow
 when: 2026-10-05 to 2026-10-08
 matter: >-
   The curator read the skill `fortress-repo` on a web page and commented on
@@ -116,5 +114,5 @@ workers: ace4a8e9d58c97b64 the first writer, with the brief
 docs: coordinator/skill-writer-brief.md, coordinator/tools/skill-writer.sh
 phases: 38, 42
 kind: >-
-  context of the coordinator, who does what, text for workers, cost of waking a
-  worker
+  skills and rules of work, workers and briefs, text that its reader cannot
+  use, new way of working

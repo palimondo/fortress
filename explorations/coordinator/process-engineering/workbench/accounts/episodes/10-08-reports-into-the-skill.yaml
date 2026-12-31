@@ -1,10 +1,7 @@
 episode: >-
   Knowledge in reports that workers do not open: `repo-internals.md` and the
-  six notes of the territory map, 370K characters on the Fortress tree, were
-  compared with the skill fortress-repo, and 14 pieces from them went into its
-  parts, with a section "Fortress as a language" against the false ideas that a
-  model brings along; only the curator saw that the picture as a whole was
-  missing
+  territory map were held against the skill fortress-repo, 14 pieces went in,
+  and a section "Fortress as a language" against a model's false ideas
 when: 2026-10-08
 matter: >-
   How the Fortress tree works had been written down in large notes:
@@ -82,7 +79,7 @@ result: >-
   with `fortress run Foo.fss`. They are wrong only for the library and the
   tools of this tree, which had differed from the specification already when
   the team left.
-missed: >-
+failed: >-
   The same evening the curator could not follow the part on building: what
   "compile" builds, what a cache entry is, what is made while a program runs.
   The notes had all of it. The reader had looked for single pieces, and the
@@ -118,7 +115,7 @@ from:
   result: >-
     bb3b3950-f213.1,3,4 9cd997e3-f714.1 29ea375b-49b5.1 662023cf-04bc.2
     ce069272-5105.3,4
-  missed: >-
+  failed: >-
     93d690b3-7c05.2,4,5,6 ca5938bc-39b2.2,3,4 56a4da69-9eda.5,7
     2e49c7ae-c38d.5,6,7 7feec5dc-79f9.2 57332bd5-b615.1 07ab7ecc-ab42.1
     6b23ae33-d84b.1,2,6
@@ -137,4 +134,4 @@ docs: >-
   coordinator/process-engineering/worker-decisions-archaeology.md,
   coordinator/process-engineering/fortress-changes-chronology.md
 phases: 38, 42
-kind: knowledge in reports that nobody opens, text for workers
+kind: skills and rules of work, the record, on file and not used
