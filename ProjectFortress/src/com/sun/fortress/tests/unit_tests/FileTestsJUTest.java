@@ -55,8 +55,15 @@ public class FileTestsJUTest extends TestCase {
     }
 
     public void testKeysThatAreRead() throws IOException {
-        TestSuite suite = compiled("DIR=there", "tests=P", "fss", "arg1=a", "run_exits_nonzero=true", "run_err_WImatches=${DIR}");
-        assertEquals(0, suite.testCount());
+        TestSuite suite = compiled("DIR=there", "tests=P", "run", "arg1=a", "run_exits_nonzero=true", "run_err_WImatches=${DIR}");
+        assertTrue(suite.testCount() > 0);
+        for (int i = 0; i < suite.testCount(); i++) assertFalse(((TestCase) suite.testAt(i)).getName().endsWith("P.test"));
+    }
+
+    /** What a file says of a step that it does not ask for is never looked at.  An empty value says nothing. */
+    public void testCheckOfAStepThatTheFileDoesNotAskFor() throws IOException {
+        TestSuite suite = compiled("tests=P", "fss", "fss_out_contains=a", "arg1=a", "run_exits_nonzero=true", "run_out_contains=goodbye", "run_err_contains=");
+        assertFails("P.test: nothing reads arg1, fss_out_contains, run_exits_nonzero, run_out_contains", suite);
     }
 
     public void testKeyThatWalkDoesNotRead() throws IOException {
