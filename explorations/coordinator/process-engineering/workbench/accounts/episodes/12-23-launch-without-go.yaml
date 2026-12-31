@@ -3,8 +3,9 @@ episode: >-
   remark about an older message, and a trial of designs for the project's
   memory on a "Sure!", 6.8M tokens until it was stopped. The first ask had held
   two questions in one, and the sentence that got the "Sure!" named no cost.
-  From then on a go had to name the launch, and a yes to the idea was no go
-  until the cost was known
+  After the first case the coordinator undertook to wait for a go that names
+  the launch; after the second its skill got the rule that a yes to the idea is
+  no go until the cost is known
 when: 2026-12-23 to 2026-12-24
 matter: >-
   A climb batch is several hours of work by many agents and ends on `main`. By
@@ -28,9 +29,10 @@ wrong: >-
   something else, it wrote that it would still let these three work without
   knowing a certain idea of the curator's. At 09:50 the curator quoted that
   sentence and wrote "Sure! Is that in progress?" The coordinator started the
-  three. Three minutes later the curator had them stopped. They had not known
-  what they were agreeing to, found it expensive, and had taken it for
-  something else, a check of another design against earlier studies.
+  three. Three minutes later the curator had them stopped. By their own words
+  the curator had not known what the "Sure!" agreed to, found the trial
+  expensive, and had taken the sentence for something else, a check of another
+  design against earlier studies.
 why: >-
   By the coordinator's own account of the first case, its ask held two
   questions, whether to launch and with how many workers, and it took the
@@ -44,38 +46,43 @@ why: >-
   launch nor a cost. The cost stood in a message of nearly three hours before.
 done: >-
   Climb batch 43 ran on, by the curator's word. The coordinator undertook at
-  once that the next go has to name the launch. But it did not write that down.
-  Four hours later a copy of the coordinator, sent to look for promises that
-  stood in no file, found that the boot note, which a session reads after a
-  compaction, still told the coordinator to launch the batch's second run by
-  itself. Only then did the rule go into the boot note and the held list, the
-  coordinator's list of points for later.
+  once that the curator's next go has to name the launch. But it did not write
+  that down. The batch was to be launched in two parts, called runs, and the
+  second, which was to bring the disk caches alone, was still to come. Four
+  hours later a copy of the coordinator, sent to look for promises that stood
+  in no file, found that the boot note, which a session reads after a
+  compaction, still told the coordinator to launch this second run by itself.
+  Only then did the rule go into the boot note and the held list, the
+  coordinator's list of points for later: a batch or a run starts only on the
+  curator's explicit go that names the launch.
 
-  The rule was applied from then on. The second run was asked for with a
-  question that named it, and never ran. For climb batch 44 the curator
-  dictated a go in the evening, and dictation had turned "for launch after
-  Fable review" into "for lunch after table review". Fable, the largest model,
-  was to review the plan. The coordinator wrote back how it read the words and
-  what would happen before the launch. The curator then named the launch in a
-  second message. They did not want to be asked about the points that were
-  still open. The coordinator decided these itself, and the message of the
-  launch listed the seven decisions, each to be turned round by one word of the
-  curator's, also after the landing.
+  For the batches the rule was applied from then on. The coordinator asked for
+  the second run with a question that named it, and waited. No go came, and the
+  run was never launched. For climb batch 44 the curator dictated a go in the
+  evening, and dictation had turned "for launch after Fable review" into "for
+  lunch after table review". Fable, the largest model, was to review the plan.
+  The coordinator wrote back how it read the words and what would happen before
+  the launch. The curator then named the launch in a second message, which gave
+  the go "for launch of that batch". The curator did not want to be asked about
+  the points that were still open. The coordinator decided these itself, and
+  the message of the launch listed the seven decisions, each to be turned round
+  by one word of the curator's, also after the landing.
 
   For the stopped trial the coordinator first said what it had been for and
   what it was not for. Then it offered the same question in a small form, with
   a cost of under 100K tokens for each worker, and the curator let it start.
 
   In the night to 25 December the curator approved two sentences for the
-  coordinator's skill. A message that proposes or reports a launch opens with
-  what it is for and what it is estimated to cost, if that is more than a small
-  check. And for a launch that waits for a go, a yes to the idea, such as
-  "Sure!", is no go until the curator knows the cost.
+  coordinator's skill. If a launch costs more than a small check, the message
+  that proposes or reports it opens with what it is for and what it is
+  estimated to cost. And for a launch that waits for a go, a yes to the idea,
+  such as "Sure!", is no go until the curator knows the cost.
 worked: >-
   The launch of climb batch 43 did no harm. The batch landed five hours later,
   and by the review after it nothing had to be taken back. The small form of
-  the trial cost 22,500 tokens. The rule that a go names the launch held for
-  the batches. It did not stop the second case a day later, which was no batch.
+  the trial cost 22,500 tokens. The rule that a go names the launch had been
+  written for batches, and there it held. The trial of the next day was no
+  batch, and the coordinator did not apply the rule to it.
 
   The coordinator first told the curator that the stopped trial had cost just
   under 1M tokens. It had been 6.8M. In less than three minutes the three had
@@ -89,6 +96,8 @@ open: >-
   point which the curator answered. Both sentences had stood there before the
   first case and had not prevented it. Whether a large run of Opus workers
   outside a batch waits for a go at all was not settled by the new sentences.
+  Nor was it said what still counts as a small check, or whether a plain yes to
+  a question that names the launch is enough.
 from:
   matter: 1b393451-54e0.1
   wrong: >-
@@ -101,7 +110,7 @@ from:
     15735804-0b65.1,2 1b393451-54e0.3 c695d03c-93d6.3,14 b7acb9b7-f68c.6
     87ad072e-6e88.5 6b57a3a6-659a.5 823234fa-c153.1,2 41e36a2b-b651.1,2
     2412d076-9b29.1,2 8e463bed-fff7.4 8a2149c8-f0d0.2,3,4 def99601-8d52.1
-    a568769e-f1d5.1 4ef485a7-2c46.1
+    a568769e-f1d5.1 4ef485a7-2c46.1 b9cfa86c-e92c.3
   worked: e57eca92-034e.1 072d2a2a-d2fc.1 11d29933-93e2.2 4b43198a-40a2.3,5
   open: 4b43198a-40a2.6
 commits: >-

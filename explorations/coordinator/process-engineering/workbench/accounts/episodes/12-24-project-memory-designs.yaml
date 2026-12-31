@@ -51,12 +51,13 @@ method: >-
   4. The attack, which the curator ordered. A fresh worker got the three
   designs and was not told what the curator or the coordinator thought of them.
   It had to know the project first: the real files with their sizes, some hours
-  of the talk, the history of step 1. For each part of a design it had to say
-  what happens "on the first day, after a week, after two months". It had to
-  take a real decision, a real fact, a real day and a real planning, "and show
-  the step at which it breaks". It also had to say what the project had already
+  of the talk, and the history of the earlier efforts that step 1 had brought.
+  For each part of a design it had to say what happens "on the first day, after
+  a week, after two months". It had to take a decision, a fact, a day and a
+  piece of planning that had really occurred in this project, "and show the
+  step at which it breaks". It also had to say what the project had already
   tried and seen fail, what a design would destroy that works, and as plainly
-  what survives. It wrote some 300K tokens.
+  what survives. It read some 260K tokens into its context and wrote some 40K.
 result: >-
   The three designs agreed almost entirely:
 
@@ -83,10 +84,11 @@ result: >-
 
   Where they broke, by the attack:
 
-  1. In two of the designs a cheap worker recognizes and files the curator's
-  decisions. It would fail on the first day. On 23 December even the
-  coordinator, with the whole talk in its context, had taken a remark for a go,
-  and a real approval of some thirteen pieces of work was the one word "Yes."
+  1. In two of the designs, beside the five features above, a cheap worker
+  reads each message of the curator's, recognizes a decision in it and files
+  it. It would fail on the first day. On 23 December even the coordinator, with
+  the whole talk in its context, had taken a remark for a go, and a real
+  approval of some thirteen pieces of work was the one word "Yes."
 
   2. Two of them give a session one line for each decision. The line drops the
   part that decides, such as an exception that stands in the text below the
@@ -100,14 +102,19 @@ result: >-
   and some 75 were open. It also lacks the relation that decides what goes into
   one batch, namely which two pieces change the same code.
 
-  5. The designs keep small defects only as a number. That hides the one defect
-  which silently gives a wrong result.
+  5. The designs keep small defects only as a number. Of twelve gaps that had
+  been found the day before and had no place in the plan, one made a program
+  run the wrong method without a word. In a number it would have been only one
+  more.
 
   6. The exam decides by chance. Of two equally good pages the new one would
   score worse in four of ten cases.
 
-  7. To mark a fact as doubtful when its file changes would have missed two
-  thirds of the facts that were really edited.
+  7. All three designs mark a fact as doubtful when the file that it names
+  changes. The attack ran this rule over the last six landings. It would have
+  missed two thirds of the entries that were then really edited, since a fact
+  here turns false when the program behaves otherwise, whether or not the file
+  that it names has changed.
 done: >-
   The curator scrapped the designs. The test of the 28 questions was not run.
   The attack was kept (`evidence/attack.md` in the same folder) for the six
@@ -142,14 +149,14 @@ open: >-
   started from the six ideas. How well a cheap model picks the right titles by
   meaning was not known.
 
-  The curator had made this the main job of the session that morning. Within
-  hours the coordinator had let it drop from its list of open work. A Sonnet
-  reader that checked the morning's talk for lost points found this, and the
-  task went back on the list. There it waited for the workbench, the store of
-  the past conversation for studies that was being built that day. The
-  coordinator had put the page and the map last, after the workbench, the first
-  studies on it and summaries of the talk by subject. It told the curator that
-  this order was its own decision and not the curator's.
+  On the morning of 24 December the curator had made this the main job of the
+  session. Within hours the coordinator had let it drop from its list of open
+  work. A Sonnet reader that checked the morning's talk for lost points found
+  this, and the task went back on the list. There it waited for the workbench,
+  the store of the past conversation for studies that was being built that day.
+  The coordinator had put the page and the map last, after the workbench, the
+  first studies on it and summaries of the talk by subject. It told the curator
+  that this order was its own decision and not the curator's.
 from:
   matter: >-
     9b67a38f-1e86.17 90b3d47a-d0f0.1 1e602538-5cdf.1,2,4,5 0730d2e6-3da2.6

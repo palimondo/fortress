@@ -19,11 +19,11 @@ matter: >-
 wrong: >-
   In the night to 23 December the curator read back. All nine quotes that they
   sent within three quarters of an hour were answered at length. Several of the
-  answers started work, and four messages asked whether climb batch 43 may be
-  launched. Then the coordinator took a remark on an older passage for the go
-  and launched. The rule stood in its skill, which it had loaded, but it did
-  not see that this was the case for the rule. In the morning the curator had
-  to say so.
+  answers started work, and in four messages the coordinator asked whether
+  climb batch 43 may be launched. Then the coordinator took a remark on an
+  older passage for the go and launched. The rule stood in its skill, which it
+  had loaded, but it did not see that this was the case for the rule. In the
+  morning the curator had to say so.
 why: >-
   By the study of that day there are two spirals.
 
@@ -38,10 +38,12 @@ why: >-
 
   In the second the curator reads the newest text each time and cannot follow
   one thing in it, and the next explanation fails too. Of 48 remarks which said
-  so, 27 were followed by new trouble within two messages, whether the new
-  explanation was short or long, since it told the thing again in the same
-  terms. What ended it was a concrete example, or that the subject was dropped,
-  or an explanation by a fresh worker who did not know the failed ones.
+  so, 27 were followed by new trouble: in one of the next two messages the
+  curator again could not follow, or corrected, objected to or stopped
+  something. It made no difference whether the new explanation was short or
+  long, since it told the thing again in the same terms. What ended it was a
+  concrete example, or that the subject was dropped, or an explanation by a
+  fresh worker who did not know the failed ones.
 
   The coordinator never noticed a spiral by itself. Each time somebody did, it
   was the curator. The skill did not say how to notice one. Nor did it say that
@@ -62,18 +64,21 @@ method: >-
 
   3. Write down for each of the 1,001 points in the curator's 634 messages
   which text it answers and how far back, whether it quotes, what the curator
-  needed and how soon, what came, and whether it was ever taken up. The Opus
-  worker did one day by hand. Then 17 Sonnet sessions without tools did the
-  other nine by a form, with that day as the example. All 759 passages that
-  they had copied were held against the source word for word. The worker sorted
-  66 points again without seeing the first result, and 55 got the same kind.
+  needed and how soon, what came, and whether it was ever taken up. One Opus
+  worker made the study and sorted the points of one day itself. Then 17 Sonnet
+  sessions without tools did the other nine by a form, with that day as the
+  example. All 759 passages that they had copied were held against the source
+  word for word. The worker sorted 66 points again without seeing the first
+  result, and 55 got the same kind.
 
   4. Test each sign that a program could use on these points, and not on
-  made-up ones. The coordinator had tried its search for quotes on quotes in
-  which it had replaced words itself. It concluded that the search fails when
-  the rare words are misheard in dictation. On the real remarks that hardly
-  mattered, since the curator rarely repeats a passage and mostly talks about
-  it.
+  made-up ones. The coordinator had tried its search for the source of a quote
+  on quotes in which it had replaced words itself, as dictation does. It
+  concluded that the search fails when the rare words of a quote are misheard.
+  On the real remarks this hardly mattered. Their quotes are pasted and hold no
+  misheard words. In the dictated remarks a reader repaired every misheard
+  word, and the search still found no more sources, since such a remark seldom
+  repeats the words of the passage and mostly talks about it.
 result: >-
   What would have been enough for each of the 1,001 points, by the study's
   count:
@@ -94,11 +99,12 @@ result: >-
   5. For 31, nothing.
 
   For 35 of all these the answer already stood further down in the text that
-  the curator had not reached, and a pointer to it would have done. While the
-  curator reads back there is no new question, no reminder of an old one and no
-  report. In the stretches of reading back, the rule to answer nothing fitted
-  61 of 308 points. The coordinator had sent 308K characters there, and by the
-  study's estimate 106K would have done.
+  the curator had not reached, and a pointer to it would have done. The study
+  also proposes that the coordinator, while the curator reads back, puts no new
+  question, reminds of no old one and sends no report. In the stretches of
+  reading back, the rule of the skill, to note each point and answer nothing,
+  fitted 61 of 308 points. The coordinator had sent 308K characters there, and
+  by the study's estimate 106K would have done.
 
   A program finds the source of 168 of 180 pasted quotes. But only half of the
   messages that look back carry a quote, and for the others it takes a reader.
@@ -114,38 +120,47 @@ done: >-
   talk on tools.
 
   The curator proposed three emojis, 🧱📚🌀, as a sign for the spiral. The
-  coordinator undertook to read them as: hold until the reading is done. After
-  the study it said that until the talk about the four decisions named below it
-  would give each point only the length that it needs.
+  coordinator undertook to read them as: hold until the curator says that the
+  reading is done. After the study it said that until the talk about the four
+  decisions named below it would give each point only the length that it needs.
+  That did not end the holding: when the curator named the spiral on the
+  morning and on the afternoon of 24 December, the coordinator held both times.
+  So in those days the sign or the name of the spiral meant to hold, and
+  without it each point was to get an answer of the length that it needs.
 not_taken: >-
   Distance as the switch for holding. The coordinator had proposed silence for
   a quote from one message back, then from two, and the study refuted both.
 worked: >-
-  After the curator had named the case on the morning of 23 December, 14 of the
-  next 23 texts of the coordinator ended with "Holding", and their median
-  length was still 1.2K characters.
+  Holding did not make the answers short. After the curator had named the case
+  on the morning of 23 December, 14 of the next 23 texts of the coordinator
+  ended with "Holding", and the median answer to a remark in these hours was
+  still 1.2K characters long.
 
   On the morning of 24 December the curator was in the spiral again, and was
-  once more the first to say so. The coordinator then named the core in three
-  points of a few lines and held. But it added that nothing waited for the
-  curator, which was false: five matters were open, beside the held list and 58
-  items in the review queue, where questions wait for the curator. The curator
-  took it for reassurance that hides what the coordinator decides by itself.
-  From that evening on the skill says that a report names what was decided and
-  what is open, and never that nothing waits.
+  once more the first to say so. The curator asked how far back the core of the
+  talk lay. The coordinator gave the core in three points of a few lines and
+  held. But the first of the three was that nothing waits for the curator,
+  which was false: five matters were open, beside the held list and 58 items in
+  the review queue, where questions wait for the curator. The curator took it
+  for reassurance that hides what the coordinator decides by itself. From that
+  evening on the skill says that a report names what was decided and what is
+  open, and never that nothing waits.
 open: >-
   The four decisions with which the study ends: how the coordinator answers
   while the curator reads back, whether a program marks each quote from two
   messages back or more with its source and distance, what happens when an
   explanation has failed twice, and what may start meanwhile. They had not been
-  talked about. So the skill still had the rule to hold everything, while the
-  coordinator had undertaken to answer each point in the length that it needs.
-  In the afternoon of 24 December the curator asked for one more study of the
-  spiral, on the marks that models were then setting on the whole conversation,
-  since these could also find the remarks that carry no exact quote. It went on
-  the held list. The least sure point of the study of ten days is whether a
-  question in the middle of a reading needed its answer at once, since a
-  transcript cannot show that.
+  talked about. So the skill still had the rule to hold everything while the
+  curator reads back, and the coordinator had undertaken to answer each point
+  in the length that it needs. Which of the two holds when the curator reads
+  back and does not say so was not settled. In the afternoon of 24 December the
+  curator asked for one more study of the spiral. It was to use the annotations
+  that models were going to write on the whole conversation, which were being
+  prepared that day. A script finds only the quotes that were pasted. The
+  annotations would say of each remark what it refers to, and so find the
+  dictated remarks as well. This study went on the held list. The least sure
+  point of the study of ten days is whether a question in the middle of a
+  reading needed its answer at once, since a transcript cannot show that.
 from:
   matter: >-
     8de89394-173f.1 6e2a6085-85eb.2,3 a2c29a11-b6d8.4,5,6 34cec61e-64f7.5,6
@@ -158,7 +173,7 @@ from:
   result: 5f3b871d-dc66.2,5
   done: >-
     5cbca3e8-366c.1 03fb7aea-9162.2,3,9 14e5154b-6404.2 34cec61e-64f7.8
-    5f3b871d-dc66.7
+    5f3b871d-dc66.7 21ce6724-fdfe.6 c6c53889-183f.5,6 0477867c-0882.1,3
   not_taken: 34cec61e-64f7.4 22f33f9d-05e5.7 5f3b871d-dc66.5
   worked: >-
     3cc696fc-0a3a.3,4 21ce6724-fdfe.1 4346de23-0698.1,2

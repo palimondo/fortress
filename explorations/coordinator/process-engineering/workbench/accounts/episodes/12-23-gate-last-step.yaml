@@ -2,9 +2,9 @@ episode: >-
   The gate's last step, step 7, which compiles and runs some 500 test programs,
   had grown from 8 to 59 minutes without being named a problem. More programs
   at a time would have saved a third by measurement; one Java for all compiles
-  brought it to 10 minutes. What one compile leaves behind for the next was
-  repaired sixteen times as a bug and never cleared away, four of these only in
-  the run of the batch
+  brought it to 10 minutes. What one compile leaves behind for the next was not
+  cleared away between two programs but repaired as a bug of the compiler, in
+  sixteen places, four of them found only while climb batch 44 ran
 when: 2026-12-23 to 2026-12-24
 matter: >-
   The gate is the full check of a batch before it lands. Its last step, step 7
@@ -51,51 +51,65 @@ method: >-
   later. It was tried when the curator asked whether one cannot compile first,
   all programs together, and run them afterwards. The curator recognized in it
   the resident compiler, a compiler that stays running, which had been weighed
-  in October and set aside. The count of October had left out what the test
-  suites and the gate compile, and the curator had not been told so. The same
-  worker tried one Java on the 46 programs and then on the whole list. The
-  compiles took 222 seconds, against 2,341 in the gate of that morning.
+  in October and set aside, since by a count it would have saved at most 1.8
+  percent of the time of the commands that workers type themselves. That count
+  had left out what the test suites and the gate compile, and the curator had
+  not been told so. The same worker tried one Java on the 46 programs and then
+  on the whole list. The compiles took 222 seconds, against 2,341 in the gate
+  of that morning.
 
   3. Prove that nothing changes. Each verdict and each message was the same as
-  in the gate. The class files were equal byte for byte in the list's order and
-  in the reverse one, since what one compile leaves behind would show there.
-  Later the same was shown against a fresh Java for each program.
+  in the gate. The gate had kept no class files to compare with. So the worker
+  compiled the whole list once in its order and once in the reverse one. If one
+  compile left something behind that changes the next, the two would differ.
+  The class files of the two were equal byte for byte. Later, with the repairs
+  of step 4, both were also equal to those of a third pass, with a fresh Java
+  for each program.
 
-  4. Repair what one compile leaves for the next. The trial had shown two such
-  leaks. Two programs in different folders had each an interface (`.fsi`) of
-  the same name, and the second program got the interface of the first. And a
-  counter ran on from one program to the next, so that some generated names got
-  other numbers. The worker then had to list everything that stays in memory
-  after a compile, and ask of each thing kept under a key whether the key says
-  all that the value depends on. For each suspect it built a pair of programs.
-  It found ten more. Five of the twelve could change a verdict or a class file.
-  After one program with a refused variance annotation, for example, every
-  later one was refused, because a list of errors was never emptied. None of
-  the twelve had shown in the trial on the whole list. Each got a test that
-  failed before the repair. For the first two the repair stood already in the
-  patches for the compiler's disk caches, another piece of the same batch, so
-  only their tests were kept.
+  4. Repair what one compile leaves for the next. The trial had found two such
+  leaks. One showed with two programs that the worker had built for it. They
+  lay in different folders, each with an interface (`.fsi`) of the same name,
+  and the second program got the interface of the first. The other was a
+  counter that ran on from one program to the next, so that some generated
+  names got other numbers. On the list of 500 programs this changed only a
+  syntax tree that no run reads. The worker then had to list everything that
+  stays in memory after a compile, and ask of each thing kept under a key
+  whether the key says all that the value depends on. For each suspect it built
+  a pair of programs. It found ten more. Five of the twelve could change a
+  verdict or a class file. After one program with a refused variance
+  annotation, for example, every later one was refused, because a list of
+  errors was never emptied. None of the twelve had changed a verdict, a message
+  or a class file in the trial on the whole list. All twelve were repaired,
+  each with a test that failed before the repair. For the first two the repair
+  stood already in the patches for the compiler's disk caches, another piece of
+  climb batch 44, which was to bring all this, so only their tests were kept.
 
-  5. Put the finished pieces together before the launch. The patches of the
-  batch's first run went onto one tree and were built and tested there, a
-  rehearsal that the coordinator had proposed and the curator ordered. It found
-  one fault that no piece had by itself. A compile can check a component of the
-  library in the middle of its own work, and then did not give back a counter
-  that the repair of the leaks starts anew at each check.
+  5. Put the finished pieces together before the launch. Climb batch 44 was
+  launched in two parts, called runs. The patches of the first went onto one
+  tree and were built and tested there, a rehearsal that the coordinator had
+  proposed and the curator ordered. It found one fault that no piece had by
+  itself, and that is not counted among the leaks here. By the repair of the
+  leaks a counter for generated names starts from the beginning at each check.
+  By the patches for the disk caches a compile can check a component of the
+  library in the middle of its own work. After that the compile outside went on
+  counting from the low number of the check inside, and not from its own. This
+  was repaired in the patches.
 
   6. Search on in the run itself. The batch's worker wrote a program that reads
   all static fields of the compiler after one compile, and again after 1,484
-  others. This showed a thirteenth leak, a switch in the parser. The skeptic,
-  who attacks each change after its worker, saw what both searches could miss.
-  Some orders inside the compiler are drawn anew by Java at each compile, and
-  an order of two things comes out the same half of the time, so that two
-  compiles can agree by chance. So it compiled each program many times in one
-  Java. With some 1,500 programs of the test suites, five times each, this
-  showed nothing. Of 70 programs that it had written for the purpose 17 did not
-  come out the same each time. One valid program was accepted in 12 of 40
-  compiles and refused in 28, since the checker took the first of several
-  solutions and drew their order in this way. Two more leaks were found beside
-  it. So the equal files of step 3 had proved only what the 500 programs reach.
+  others. This showed a thirteenth leak, a switch in the parser, which this
+  worker repaired. The skeptic, who attacks each change after its worker, saw
+  what both searches could miss. Some orders inside the compiler are drawn anew
+  by Java at each compile, and an order of two things comes out the same half
+  of the time, so that two compiles can agree by chance. So it compiled each
+  program many times in one Java. With some 1,500 programs of the test suites,
+  five times each, this showed nothing. Of 70 programs that it had written for
+  the purpose 17 did not come out the same each time. One valid program was
+  accepted in 12 of 40 compiles and refused in 28, since the checker took the
+  first of several solutions and drew their order in this way. The skeptic
+  found two more leaks beside this one and repaired all three before the batch
+  landed, which makes sixteen. So the equal files of step 3 had proved only
+  what the 500 programs reach.
 not_taken: >-
   Several programs at a time, each compile in a Java of its own. It gains a
   third at most, and with three queues slow compiles take 1.6 to 1.9 times as
@@ -113,11 +127,13 @@ done: >-
   time-out or a crash a new Java goes on with the rest, and the step's table of
   results says so. Then the programs run, each in its own Java, two at a time.
 
-  Everything was handed to the batch as patches with their tests, so that the
-  batch only had to apply them, as the curator had asked. The decision of
-  October against a resident compiler, P-150, got its exception. The
-  coordinator undertook to tell the curator from then on of each program that
-  comes near a limit of the gate.
+  Everything was handed to climb batch 44 as patches with their tests, so that
+  the batch only had to apply them, as the curator had asked. The decision of
+  October against a resident compiler, P-150, got an exception for this one
+  step of the gate, which may keep one Java running for all its compiles. A
+  compiler that waits in the background stayed ruled out. The coordinator
+  undertook to tell the curator from then on of each program that comes near a
+  limit of the gate.
 worked: >-
   In the gate of climb batch 44's first run, in the night to 24 December, the
   step took 10 minutes and 22 seconds, and the compiles in it under three
@@ -125,10 +141,12 @@ worked: >-
   `RationalTest` compiled in 4 seconds, also because the type checker had
   become faster in the same run. The skeptic's search took 105 minutes.
 open: >-
-  That no further leak exists was not proved. The gate as a whole now waited
-  for the jobs that run beside the test suites, above all the demos. The
-  compiler's speed was still watched only by a limit that speaks when a program
-  comes near it. A test suite for that speed stood in the plan without a date.
+  That no further leak exists was not proved. The length of the gate as a whole
+  was now set by the jobs that run beside the test suites and step 7, above all
+  the demos. One after another they needed 63 minutes, where the suites and
+  step 7 needed 46. The compiler's speed was still watched only by a limit that
+  speaks when a program comes near it. A test suite for that speed stood in the
+  plan without a date.
 from:
   matter: 89d64c57-245d.1,2 f1dcfd43-a1c0.1
   wrong: >-
