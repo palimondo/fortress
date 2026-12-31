@@ -177,8 +177,8 @@
   2026-10-02:
     what: >-
       The curator found that skeptics rebuilt everything again and again and
-      wanted them to review the code instead. The episode 10-02-skeptic-builds
-      has this.
+      wanted them to review the code instead. The episode
+      evidence/before-the-rewrite/10-02-skeptic-builds has this.
     from: 003fae5d-b50f.1,2 fbc4de1e-9197.1,5
   2026-10-03:
     what: >-
@@ -494,7 +494,7 @@
       The new practice had each skeptic build the old and the new code to see
       the test fail, although the curator had said on 29 September that the
       skeptic reads this in the worker's transcript. The episode
-      10-02-skeptic-builds has this.
+      evidence/before-the-rewrite/10-02-skeptic-builds has this.
     from: >-
       ce56a148-5bd6.1,2 72eac291-b52d.1 0090f771-3097.2,4,5 d0267110-533d.1
       076eb294-68cb.1,2 8ce7c488-4731.2,3 244a72e8-fe8e.1,4
@@ -549,7 +549,7 @@
     what: >-
       That redesign had left FACTS out of the list by which a planner writes a
       briefing, and it was found after eleven weeks. The episode
-      12-25-facts-missing-from-briefings has this.
+      evidence/before-the-rewrite/12-25-facts-missing-from-briefings has this.
 09-27-remarks-into-the-record:
   2026-10-11:
     what: >-
@@ -631,7 +631,8 @@
       The new practice had each skeptic build the old and the new code to see
       the test fail, although the curator had said on 29 September that the
       skeptic reads this in the worker's transcript. The coordinator traced it
-      to a line of the synthesis. The episode 10-02-skeptic-builds has this.
+      to a line of the synthesis. The episode
+      evidence/before-the-rewrite/10-02-skeptic-builds has this.
     from: >-
       0090f771-3097.2,4 d0267110-533d.1 076eb294-68cb.1,2 8ce7c488-4731.2,3
       244a72e8-fe8e.1,4
@@ -709,7 +710,14 @@
     what: >-
       Old code runs from the one base build with a private caches folder, by
       old-fortress.sh, in the batch script from the redesign on.
-    docs: coordinator/process-engineering/batch-redesign.md
+
+      The skeptic builds and tests its own mend, and the second skeptic is
+      gone.
+    docs: >-
+      coordinator/process-engineering/batch-redesign.md,
+      coordinator/process-engineering/batch-redesign.md
+    from: f033fa0a-e960.8
+    commits: e020159857 fc21b93c0f
   2026-11-05:
     what: >-
       The proposed rule, that somebody tries to engineer around an obstacle
@@ -721,14 +729,6 @@
       is no longer judged by dates, and a copy needs no new names.
     commits: 7ab68ae34c
     docs: coordinator/process-engineering/cache-sharing.md
-10-02-skeptic-builds:
-  2026-10-08:
-    what: >-
-      The skeptic builds and tests its own mend, and the second skeptic is
-      gone.
-    from: f033fa0a-e960.8
-    commits: e020159857 fc21b93c0f
-    docs: coordinator/process-engineering/batch-redesign.md
   2026-12-30:
     what: >-
       A remedy of 2 October against skeptics who read the whole plan had become
@@ -935,7 +935,7 @@
       Only then was it found that the redesign of 8 October had taken the facts
       out of the briefings, 8.5 a rung before and mostly 0 to 4 since. The
       curator had refused the same argument on 27 September. The episode
-      12-25-facts-missing-from-briefings has this.
+      evidence/before-the-rewrite/12-25-facts-missing-from-briefings has this.
     docs:
       "coordinator/process-engineering/question-walkthrough-2026-12-25/\
       evidence/10-where-the-briefings-lost-the-facts.md"
@@ -1510,7 +1510,8 @@
       needed, and a batch's own facts pass through the clarity workflow before
       the record landing. It ran so once: of 26 new facts 14 would have misled
       a reader, and the mended ones are a fifth longer. The episodes
-      12-25-fact-for-each-repair and 12-25-landing-leaves-false-sentences have
+      evidence/before-the-rewrite/12-25-fact-for-each-repair and
+      evidence/before-the-rewrite/12-25-landing-leaves-false-sentences have
       this.
     from: 97044892-6ca5.5 93341bbe-4f38.3,4,6
     commits: 2c91720c6b a74b8bbc1f
@@ -2366,19 +2367,33 @@
       passed from hand to hand between the curator, the coordinator and the
       workers became an index by script. The lens `phases` with its map came.
     commits: 665afb809b 50730da551 6b34be8d36 055814f943 fdf27302bd
-12-25-fact-for-each-repair:
-  2026-12-31:
-    what: >-
-      No batch had run since climb batch 46, so the remedy had not had its test
-      at a next batch.
-12-25-facts-missing-from-briefings:
+12-25-question-walkthrough:
   2026-12-28:
     what: >-
       The planner's file now has the planner read the open rows of the gap
       ledger too, and gives the reading at the start as about 200K tokens.
     commits: af119126ac
+  2026-12-30:
+    what: >-
+      A clone found that the questioning had left a method, but in three
+      unconnected notes that no skill names, so that nothing led the
+      coordinator to it. It wrote the method down in eight steps and named what
+      is missing: one text, more than one trigger, the big picture as a step,
+      fixed terms. The method was then used on a whole report, with collecting
+      and ranking of the triggers as a new step. The episode 12-28-ledger-study
+      has this.
+    commits: 404cf4c0a3
+    docs:
+      "coordinator/process-engineering/question-walkthrough-2026-12-25/\
+      evidence/24-the-method.md"
   2026-12-31:
     what: >-
+      No batch had run since climb batch 46, so the remedy had not had its test
+      at a next batch.
+
+      No batch had run since climb batch 46, so the remedy had not had its test
+      at a next batch.
+
       No batch had run since climb batch 46, so the remedy had not had its test
       at a next batch.
 12-25-finished-patches-searched:
@@ -2388,11 +2403,6 @@
       ledger rows of the patch's files are not theirs, and three days later
       gave a row that the probe's report leaves out back to the worker.
     commits: af119126ac effca517b8
-  2026-12-31:
-    what: >-
-      No batch had run since climb batch 46, so the remedy had not had its test
-      at a next batch.
-12-25-landing-leaves-false-sentences:
   2026-12-31:
     what: >-
       No batch had run since climb batch 46, so the remedy had not had its test
@@ -2421,26 +2431,14 @@
     docs:
       "coordinator/process-engineering/kaizen-timeline-2026-12-31/evidence/\
       lost-orders.md"
-12-25-question-walkthrough:
-  2026-12-30:
-    what: >-
-      A clone found that the questioning had left a method, but in three
-      unconnected notes that no skill names, so that nothing led the
-      coordinator to it. It wrote the method down in eight steps and named what
-      is missing: one text, more than one trigger, the big picture as a step,
-      fixed terms. The method was then used on a whole report, with collecting
-      and ranking of the triggers as a new step. The episode 12-28-ledger-study
-      has this.
-    commits: 404cf4c0a3
-    docs:
-      "coordinator/process-engineering/question-walkthrough-2026-12-25/\
-      evidence/24-the-method.md"
 12-25-record-landing-cost:
   2026-12-26:
     what: >-
       The landing stayed as it was, but a batch's own new facts pass through
       the clarity workflow before it, since the landing leaves false sentences
-      in facts. The episode 12-25-landing-leaves-false-sentences has this.
+      in facts. The episode
+      evidence/before-the-rewrite/12-25-landing-leaves-false-sentences has
+      this.
     commits: 2c91720c6b a74b8bbc1f
 12-25-why-the-boot-is-large:
   2026-12-26:

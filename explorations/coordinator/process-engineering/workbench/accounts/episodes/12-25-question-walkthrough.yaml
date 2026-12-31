@@ -1,184 +1,190 @@
 episode: >-
-  Questioning a matter the curator's way (question walkthrough, Socratic
-  method), worked through on why FACTS keeps growing: one question at a time,
-  from the words that clash with what a thing is for
+  FACTS grows back after every clean-up: the question walkthrough found that
+  each rung had to hand in a fact, that nobody asked later whether it was still
+  needed, and that planners saw few of them
 when: 2026-12-25 to 2026-12-26
 matter: >-
-  The record landing is the workflow that brings the project's record in line
-  after each climb batch. On 25 December the coordinator reported on it: the
-  record should be true and stay small, and "the second half never worked: the
-  facts file grew from 277K characters in early November to 955K today". The
-  curator answered: "is another record consolidation due?!" The coordinator
-  replied with three remedies. The curator saw many false premises in that
-  reply and would not have signed most of what it recommended. They wanted the
-  coordinator to put to it the questions that they themselves would put, and
-  only then to propose something anew. How the curator questions was described
-  in a study finished the night before, drawn from some 4,500 places in the
-  talk: eight situations, each with the sign by which one knows it and the
-  questions that the curator then asks, and no fixed order among them.
-wrong: >-
-  1. The first reply, with the three remedies and their costs, came after one
-  minute. A clone had prepared it in 32 seconds, with four commands, from one
-  study. (A clone is a copy of the coordinating session that works in a context
-  of its own and brings back only its answer.)
+  FACTS is the file of numbered entries that say what is true of the tree. The
+  record landing, the workflow that brings the record in line after each climb
+  batch, was also meant to keep it small. On 25 December the coordinator
+  reported that this had never worked: since early November FACTS had grown
+  from 277K characters to 955K. The curator asked whether another consolidation
+  was due, and wanted the coordinator to question the matter as the curator
+  would.
+course: >-
+  The coordinator made three proposals before the question was clear, and none
+  was what the curator was after. Then the curator asked what had set them off.
+  It was not the size. The file had been cleaned up before and had grown back,
+  though the landing ran after every batch to prevent it. From there each
+  answer gave the next question, and clones, copies of the coordinating
+  session, looked the answers up.
 
-  2. A fresh Opus worker was told to take that reply sentence by sentence, and
-  to ask of each the questions that the curator would ask, by the study. It
-  found many false premises. From these the coordinator made a new proposal:
-  one writer reads all facts, the decisions and the specification, and from
-  them writes anew the chapter of the worker skill on how the revived Fortress
-  differs from the team's. The curator asked how the worker had gone through
-  the old talk, and called that very weak: it had searched by words, and not by
-  the annotations, in which models have noted for each passage of the whole
-  conversation what it says, what it answers and what it is about. The worker
-  had also read a list of the coordinator's own doubts before it looked at the
-  talk. The coordinator had left that list in the folder to which it sent the
-  worker. So the findings were not independent.
+  An earlier remedy had failed unnoticed. Since 4 December the landing was to
+  take out each fact that changes nothing for anybody. It took out four in
+  three weeks. The likely reason, which nobody tested, is that whoever hands in
+  a fact must already say what a later worker would get wrong without it, so an
+  answer always stands ready. The coordinator had named the landing that would
+  show whether the rule works. The file grew there, and the curator was not
+  told.
 
-  3. A second worker started from the annotations. It had to write down what
-  the curator wants of the project's memory, and save that, before it was shown
-  the proposal. So it saw that the proposal answered another question than the
-  curator's. But then the coordinator passed on the last section of the
-  worker's report as if it were a new proposal of its own. The curator asked
-  which questions had been put and what was open. The coordinator listed twelve
-  that the worker had asked and seven that were open. The curator found that
-  nobody had filtered them by whether they bear on this case.
+  The coordinator wanted to ask whether the rule had let too much through. The
+  curator replied that nobody can judge that without knowing what brings facts
+  in and what they are for. So this was counted. Only 7 percent of the growth
+  came from the landing, and nearly all the rest from the batches, the probes
+  and the reviews. Hundreds of gaps had been repaired, and hardly any fact had
+  left. Another consolidation would therefore grow back.
 
-  4. The curator emptied the coordinator's context with `/clear`. The
-  coordinator read the talk again and asked what harm had come from the state
-  of the facts file. It found that the size did little harm, and wanted to go
-  on with the question how one would notice if the size did hurt. The curator
-  answered by asking what had set them off in the first place. With that the
-  walkthrough began.
-why: >-
-  By the coordinator's own finding, its brief had turned a way of thinking into
-  a checklist: each question got an answer, whether or not anything hung on it.
-  And the coordinator had taken the number in its own report for what set the
-  curator off, and kept talking about size.
+  Facts came in because each rung was told to hand in "the FACTS entry that the
+  change earns". The curator read that as a condition, but all 288 rungs that
+  were checked had handed something in. So a repair brought a fact even when it
+  only made Fortress do what everybody expects. And when a gap was closed,
+  nobody was told to ask whether its fact was still needed.
 
-  The same fault came back within the walkthrough. The curator asked what one
-  would need to know to judge an answer, and gave examples of such questions.
-  The coordinator took the examples for a list and answered them one by one,
-  and then sent a clone after a question of its own. From 15:47 to 16:35 UTC it
-  needed eight replies to reach the question that had been put. A clone made a
-  case study of that session in the night that followed. By its count 14 of the
-  curator's 80 messages correct the coordinator for putting its own question in
-  the place of theirs.
+  The curator asked which facts never pass through the landing. Many from
+  probes and reviews do not, and 46 had never been cleaned. A tool for that
+  existed since October: the clarity workflow, `record-clarity`, which takes
+  facts by number and holds each against its sources. The coordinator had
+  forgotten it, because its skill named the duty in one place and the tool in
+  another. That evening 45 of them went through it. Similar facts were merged,
+  and dates, processors and line numbers were left to the reports. 35 facts
+  remained, almost as long together as before, since missing conditions had
+  been added. So the workflow makes facts true and lasting, but not few.
+
+  Next the curator had it run on 16 facts that only the landing had rewritten.
+  In 11 of them a sentence would have misled a reader, since nobody in the
+  landing holds an old sentence against its source. An instruction to do so was
+  tried on two old landings, missed all four faults that it was meant to catch,
+  and was left out.
+
+  The curator also put right what facts are for. Their bold first sentences,
+  the openings, tell whoever plans what there is, and the planner gives each
+  worker the numbers of those that it needs. But briefings had held some eight
+  facts until early October, and one or two since. A redesign of the batch
+  workflow, made to save tokens, had left facts off the list of what a briefing
+  holds. The curator had refused that saving before, because a worker sees only
+  its own piece and lacks the whole picture. And none of the last ten planners
+  had been given the openings.
+
+  Had this done harm? Of 40 faults of workers, drawn at random, a fact would
+  have prevented one or two. But the count says nothing about plans and
+  decisions, and it is for these that the curator wants facts.
+
+  The curator now saw that the process of their design had not been running,
+  ended the questions, and ordered it restored overnight. Fable, the largest
+  model, and a clone each compared the curator's words with the texts, and both
+  put the same two losses first: a batch's own facts never went through the
+  clarity workflow, and planners did not read the record. Fable also caught a
+  remedy of that evening, by which workers were to judge whether a fact is
+  needed. The curator had said that workers write what comes to them and others
+  sort it, so it was taken back.
 method: >-
-  As far as the curator's words and the course of that day show it:
+  1. Find what set the matter off. It is what clashes with the purpose of a
+  thing, not the number beside it.
 
-  1. Find what set the matter off. It is the words that clash with what the
-  thing was made for, and not the number beside them. Here it was "never
-  worked" in the report, and the curator's own "another": the file is cleaned
-  again and again and grows back, while the step that should prevent this runs
-  after every batch.
+  2. Before asking for a verdict, ask what one must know to judge the answer.
 
-  2. Before a question that asks for a verdict, ask what one would need to know
-  to judge its answer. Since 4 December each record landing is to take out a
-  fact that changes nothing for anybody. The coordinator wanted to ask whether
-  this rule had left facts in the file that should have gone. That question
-  fell by this test. Nobody can judge a yes without knowing what a fact is for,
-  what brings facts in, at what rate and size, what was tried before, what was
-  expected of it and whether it worked.
+  3. Put one question at a time, and let its answer pick the next.
 
-  3. What stands in one's own context already is no question. What FACTS is for
-  stood in both skills, which the coordinator had loaded.
+  4. Questions that led on: What goes past the process that was made for it?
+  Which change lies between two numbers that do not fit? Who worded an
+  instruction, and what for?
 
-  4. Put one question. Look up only what it needs. A clone does that: it has
-  the talk in its context, so its brief is that one question, and it brings
-  back the answer, the ground and how sure it is. The answer picks the next
-  question.
+  5. Hold a remedy against what was ordered, name the test that will show
+  whether it works, and look at the result.
+outcome: >-
+  A worker now hands in what it found out, or "none". The batch's record writer
+  decides what goes in, and asks when a gap closes whether its fact is still
+  needed. The planner has a file of its own, `batch-roles/planner.md`, which
+  begins with reading the record. The clarity workflow takes a batch's new and
+  much changed facts before the landing, and those from probes and reviews
+  after it.
 
-  5. Questions that led on here: What comes in without passing through the
-  process that was made for it? (The landing was made to bring what workers
-  write into form, so which facts never reach it?) Is the number that was
-  counted the one that matters (the whole file, or what a start loads of it)?
-  What is wrong with the things themselves, seen on a few that are followed
-  from their birth? Two numbers do not fit each other, so which change lies
-  between them? Where does the instruction stand, how does it work, what was it
-  for, and whose words are they? What does a like thing have that this one
-  lacks (a gap of the ledger has an end, a fact had none)? Has the project met
-  this before, and what did it do or build for it then?
-
-  6. Before a remedy, ask whether it is a problem at all, and what else would
-  explain what was seen. A remedy is due when the questions have led to a place
-  that can be changed. Here that was one sentence in the instructions for a
-  batch's workers, which asked each of them for "the FACTS entry that the
-  change earns". In the message in which the curator asked for the origin and
-  the purpose of that sentence, they also asked what should be done about it
-  now, and it was changed the same evening.
-worked: >-
-  In seven hours the questions led to an instruction that had every rung hand
-  in a fact; to facts that no clean-up ever reached, and to the forgotten tool
-  for them; to the redesign that had taken the facts out of the workers'
-  briefings; to planners who had never seen the record; and to false sentences
-  that the record landing leaves. Several of these had stood in earlier
-  studies, where nobody acted on them.
-
-  By a clone's reading two messages of the curator's turned the matter most.
-  One said that the coordinator misunderstood what a fact is for. The
-  coordinator had counted how seldom a worker goes from the bold first sentence
-  of a fact to its body, and nobody had ever meant workers to take that step.
-  The other sent the coordinator for the history: the project had consolidated
-  its record before, so what did it have for that?
-
-  The digging stayed out of the coordinator's context. 31 clones read and wrote
-  some 1.9M tokens, and about 30K of that came back. The context grew by 4.2K
-  tokens for each message of the curator's, against 11.1K in the 19 contexts
-  before, and it lasted 65 messages without a compaction. These counts do not
-  show whether the answers were better.
-
-  It ended badly. The answers had shown the curator that what they had designed
-  for the coordinator's work had not been running, and that nobody had told
-  them. The workers' briefings, for one, had held hardly any facts for eleven
-  weeks. Late in the evening the curator was reading back through the talk, and
-  in the quarter of an hour before the end the coordinator sent four reports,
-  two of them with the next question at the end. Asked whether that was the
-  question to put next, the curator answered that they were asking no more
-  questions, and that their steering was connected to nothing.
+  At batch 46 the clarity workflow found a misleading sentence in 14 of 26
+  facts. Six facts left the file. But the writer refused only one of 15 drafts.
+  Most drafts were older than the new instruction, and nearly all new facts
+  carried the same ready answer as before. The facts had become truer, and the
+  growth had not stopped.
 open: >-
-  Whether the coordinator can question like this by itself. On 26 December a
-  clone wrote down what the walkthrough adds to the study of how the curator
-  questions. By this, some of the questions need nothing but the files and
-  one's own last message: what set the matter off, what is known already, which
-  change lies between two numbers, whose words an instruction has. To ask what
-  one must know, and whether it is a problem at all, one has to stop before the
-  verdict. To ask what a process was made for, and what does not pass through
-  it, one needs its purpose in the curator's own words. The coordinator lacked
-  that here: it had the skill's sentence on what a fact is, and a picture of
-  its own of who reads facts.
+  Whether the writer refuses more once workers start from the new text. The
+  reviewer of batch 46 proposed to refuse each fact that a test's message or a
+  comment in the code would tell a worker anyway. The curator had not said who
+  judges that a fact has done its work.
 from:
-  matter: >-
-    661caa70-2381.4 767c4f86-a7a9.1 7e81fced-b705.3,4,5 7818b29a-b977.1
-    100f5bf3-34b1.1 5d015f86-6d6e.1
-  wrong: >-
-    3c8f66c9-fbc6.1,5,6,8 5721c9cd-2f1b.1,10,13 69e1e244-98ac.2,3
-    5fccf9f0-910b.1,2 61ec941f-cf54.2,3 0acb26f8-ab41.2,5 ff82b013-8851.4,5,7,8
-    33936c89-05c3.1,2,3 c71ce45d-18ca.1 7fa85d55-7cd6.6,11 6bdf4440-c674.2,4
-    9864938f-2592.1 38d57792-f2db.1 ddcda620-b3d8.1
-  why: >-
-    2164ff1e-9522.2,3 100f5bf3-34b1.2 226f8321-8eaa.2 61c71b26-4201.1,2
-    807a8c24-3a58.1,2 ab10f9f4-e2db.1,3
+  matter: 661caa70-2381.4 767c4f86-a7a9.1 7e81fced-b705.3,5 226f8321-8eaa.3
+  course: >-
+    3c8f66c9-fbc6.1,5,6,8 7e81fced-b705.3,4,5 5721c9cd-2f1b.1,10
+    0acb26f8-ab41.2,5 ff82b013-8851.4,8 ddcda620-b3d8.1 100f5bf3-34b1.1,2,3
+    7d1f8a29-f016.3,4,5 0495b7c4-4d4b.1 7f487e70-071a.1,7
+    1e7cf5ba-faea.1,2,3,4,5,6,7,8 f2748de8-a532.2,3,5,6 9c6bf1ad-bb50.1,2,3
+    e13c73c5-571e.1,2 66575f8d-8a66.2,3,4 c60274bf-42c7.1,2,4 fa7b5a91-ed12.1
+    97044892-6ca5.1,2,3 a33c4f22-7f5d.1,2,3 da25b3bb-219c.1,4,8
+    46d938b4-fd28.1,2,3,5,6 90237d07-cdb7.1,2,4 340b8265-0550.2 48e6c034-2f21.1
+    1320538f-71e4.1,2,3,4 34a2c9ec-fda9.1,2 327e2158-2471.1 428cf20d-5785.2,4
+    48d5aad5-6b0f.2,3 38411436-db6c.2,3 844a4361-8262.1,2 87e82438-c889.3
+    579ce972-fb2c.2,3,4 8debdaa8-109a.1,3 075240c7-4ad9.1,3 431f5a05-a92d.1,2,4
+    e1033bea-73d3.7,8 16ea08a2-6551.2,3 5e463ac8-e6fb.1,4 c60b3000-4424.3,4
+    ea2d3357-48f3.2,3 73c020f1-ea49.5 cabfc859-0949.1,2,3 0da5bc28-1b43.3,4,5,6
+    8f3555db-8fa2.3,4,8 93341bbe-4f38.2,3,5,6,7
   method: >-
-    ddcda620-b3d8.1 100f5bf3-34b1.1,3 97439ce5-a291.1 7f487e70-071a.1,2,7
-    1e7cf5ba-faea.1,2,3,4,7,8 aabaf3c7-a9f1.1 a33c4f22-7f5d.2,3
-    10b4674a-d510.1,3 9bc79a86-bfd5.1 66575f8d-8a66.1,2 f8040664-4f1f.1,2
-    5cc2ac9a-a203.7 03908f40-5177.1,3,4,5 46d938b4-fd28.6,7 e2de225a-fd5d.2
-    5e463ac8-e6fb.1
-  worked: >-
-    a45d2cae-0ad0.3,6,7,8 844a4361-8262.2 87e82438-c889.3 46d938b4-fd28.7
-    a84a483b-6e56.2 dd18473b-f20b.8 cabfc859-0949.1,2,3 73c020f1-ea49.2
+    100f5bf3-34b1.1,3 7f487e70-071a.1,7 1e7cf5ba-faea.1 aabaf3c7-a9f1.1
+    97439ce5-a291.1 a33c4f22-7f5d.3 f8040664-4f1f.1,2 03908f40-5177.1,3,4,5
+    66575f8d-8a66.2,4 93341bbe-4f38.7,10 7d1f8a29-f016.6 a45d2cae-0ad0.5
+  outcome: 97044892-6ca5.5,6 93341bbe-4f38.3,4,5,6,10 94781862-6aa5.5,6,9,12
+  open: 94781862-6aa5.12 c60274bf-42c7.5,8 a45d2cae-0ad0.15
+commits: >-
+  e020159857 ff4068cd4d the redesign of 8 October, 4cf165b7bc facts back on the
+  planner's list, badc47b350 the planner's file, a5a2c8e23f the question for
+  each draft, a74b8bbc1f it leaves the worker's file, d046d134bb the clarity
+  workflow named in the skill, 2c91720c6b 0718d9c3b0 it takes a batch's facts
+  and the rule which, 0bbfb4d5ef each remedy names its test, 617b7d1891
+  686e65dc2a 0d397cfe10 the 46 facts, 680e900510 the 16 facts and what the old
+  landings had left, 661ef5f6a3 ead13210a2 the facts of batch 46, 5ee16e1d0f
+  its record landing
 workers: >-
-  a6fe2ab964e8d11e6 the look of 32 seconds, a7a1385ce0a5a43c0 the reply
-  sentence by sentence, ac3d69339cb0acff8 from the annotations,
-  ae976999bb387f7e3 the counts of the run, a61e0bb230606bbe4 the case study and
-  the update of the study
+  a7a1385ce0a5a43c0 ac3d69339cb0acff8 the two that questioned the first
+  proposals, a464f6f975a84b697 what makes the facts grow, aa467f5d348913f43
+  which facts changed work, a717c5f19d3dce918 what passes by the landing,
+  ac93f70399b6cd7f5 the 46 read, aac85287d94550963 their plans,
+  aaa208febeb265e99 what a fact is for, a851945c5c7f426fc where the briefings
+  lost them, a05f9f17b5c3cde5f where the sentence came from, ad1f1fce1dff0c54b
+  facts without an end, a597430f9148c8c8f how the workflow was forgotten,
+  ad59748d995fc456e what the landing leaves, a3abce870af46ded9
+  a264d7c3d569baa46 the readers of the trial, a006e18d65c8e5495 the forty
+  faults, acbfd905a1febb7e7 the orders against the texts, a09c185146e69a8da the
+  mends of the night, a9c4cec5d536b3440 the review of batch 46,
+  a61e0bb230606bbe4 the case study of where orders get lost
 docs:
   "coordinator/process-engineering/question-walkthrough-2026-12-25/\
   WALKTHROUGH.md,
   coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/\
+  01-never-worked.md,
+  coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/\
+  02-what-makes-facts-grow.md,
+  coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/\
+  10-where-the-briefings-lost-the-facts.md,
+  coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/\
+  11-no-end-state-for-a-fact.md,
+  coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/\
+  13-why-the-clarity-workflow-was-forgotten.md,
+  coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/\
+  14-the-entry-that-the-change-earns.md,
+  coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/\
+  17-would-the-facts-have-helped.md,
+  coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/\
+  18-what-the-landing-leaves.md,
+  coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/\
+  19-the-batchs-own-facts.md,
+  coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/\
+  20-what-he-ordered.md,
+  coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/\
+  21-fables-reading.md,
+  coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/\
   22-where-his-word-gets-lost.md,
   coordinator/process-engineering/question-walkthrough-2026-12-25/evidence/\
-  23-how-he-asks-update.md"
+  23-how-he-asks-update.md,
+  coordinator/process-engineering/side-loaded-facts-2026-12-25/README.md,
+  coordinator/tools/record-clarity/README.md, reviews/batch-46-review.md"
 phases: 105, 106, 107
-kind: studies of the past work, talk with the curator, new way of working
+kind: >-
+  the record, studies of the past work, store that only fills, new way of
+  working
