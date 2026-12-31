@@ -21,23 +21,27 @@ wrong: >-
   landed: the raw exception was never an error.
 why: >-
   By the post-mortem each of the later stages had the signs in front of it. The
-  four lines were the team's own. They replaced an inherited subscript that
-  checks by an explicit call of the one that doesn't, and the team's interface
-  calls that one "0-based non-bounds-checked indexing", in the very line that
-  the row cites. But the worker who sorted the rows by size, the planner, the
-  Fable check before the launch, the worker who built the repair, the skeptic
-  and the post-batch review had briefs that asked whether the repair is small,
-  whether it is as the row says, and whether it needs a decision. None asked
-  whose behaviour this was and whether it was meant.
+  repair changed four lines, those by which a native array reads or writes the
+  element at an index, and all four were the team's own. An array inherits a
+  subscript that checks the index first. In these four lines the team had put
+  another in its place, which calls the array's `get` or `put` without a check.
+  And the team's interface describes `get` as "0-based non-bounds-checked
+  indexing", in the very line that the row cites. But the worker who sorted the
+  rows by size, the planner, the Fable check before the launch, the worker who
+  built the repair, the skeptic and the post-batch review had briefs that asked
+  whether the repair is small, whether it is as the row says, and whether it
+  needs a decision. None asked whose behaviour this was and whether it was
+  meant.
 
   The row looked settled. It named its own repair, and each brief passed that
   on as the task. It had the status of a confirmed defect, though the ledger's
   own rule allows that only where the specification settles the matter, and
-  here it is silent. 76 open rows were in the same state. And on 23 November a
-  clean-up of the review queue had closed the question on this row by the
-  curator's decision that a defect is repaired as the work goes (P-180), with
-  the row's own repair as the answer. That decision says neither how to repair
-  nor what is a defect.
+  here it is silent. 76 open rows also had this status although the
+  specification is silent on what they tell. And on 23 November a clean-up of
+  the review queue had closed the question on this row by the curator's
+  decision that a defect is repaired as the work goes (P-180), with the row's
+  own repair as the answer. That decision says neither how to repair nor what
+  is a defect.
 
   The coordinator first read the row after it had defended the repair twice. In
   each of its four answers in 40 minutes it took the raw exception for a fault,
@@ -56,17 +60,19 @@ done: >-
   team's against a sign of what the team meant? Of the first run's 27 repairs
   24 were sound: 20 repaired a defect of the team's and 4 one of the revival's.
   One, R-824, stayed unsettled. R-932 and a harmless one were put down as
-  defects that the revival had made and covered up in the team's lines. So even
-  this audit took R-932 for a defect: its brief had said so, which was the
-  coordinator's view at that hour. The review of the second run then got the
-  question first on its list, for each row: does the repair change the team's
-  lines, and is there a sign that the team meant the behaviour?
+  defects that the revival had made in its own code, and had then hidden by a
+  change in a file of the team's. So even this audit took R-932 for a defect:
+  its brief had said so, which was the coordinator's view at that hour. The
+  review of the second run then got the question first on its list, for each
+  row: does the repair change the team's lines, and is there a sign that the
+  team meant the behaviour?
 
   One repair of the second run, R-1006, went against such a sign: it deleted a
   refusal that the team had written in 2008, with a comment that states the
   rule. The dates decided it: the specification of 2009, the team's checker of
-  2011 and its restart of 2012 all have a narrower rule, which allows what was
-  refused. So the later word of the team stands and the repair stayed.
+  2011 and the new specification that it began in 2012 all have a narrower
+  rule, which allows what was refused. So the later word of the team stands and
+  the repair stayed.
 
   The same question went into the rules for sorting FACTS, drafted on 1
   December and built into the tool for it on the 3rd: before a sentence is
@@ -80,7 +86,10 @@ open: >-
   The curator's ruling stood in the ledger's row and not among the decisions,
   since its wording was not settled. It says that a wrong index can't come this
   far if the checks above are right. But in three cases the library hands such
-  an array to a program itself, and then nothing checks before.
+  an array to a program itself, and then nothing checks before: an array that
+  it makes for elements other than numbers, the program's arguments, and the
+  arguments of a function that takes any number of them. The coordinator had
+  asked whether the ruling covers these too.
 
   The two proposals of the post-mortem had not been acted on: a line in the
   briefs for the sorting of rows and for the check before a launch, by which

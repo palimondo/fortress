@@ -10,13 +10,13 @@ matter: >-
   whether it can come, and that is the moment to write down what is only in the
   context.
 wrong: >-
-  Between 07:40 and 09:30 the coordinator committed the note 16 times, three
-  times only to correct a time. Each rewrite runs through the coordinator's
-  context, where a turn costs three to four times as much as a worker's. After
-  the compaction of 15:02, with the new rule in its context, it wrote and
-  pushed the note four times in half an hour, and it did so before it answered
-  the curator. It also put two things into it that belong elsewhere, a rule on
-  how questions are asked and its own reading of a decision.
+  Between 07:40 and 09:30 UTC the coordinator committed the note 16 times,
+  three times only to correct a time. Each rewrite runs through the
+  coordinator's context, where a turn costs three to four times as much as a
+  worker's. After the compaction of 15:02, with the new rule in its context, it
+  wrote and pushed the note four times in half an hour, and it did so before it
+  answered the curator. It also put two things into it that belong elsewhere, a
+  rule on how questions are asked and its own reading of a decision.
 why: >-
   The skill said "Rewrite the boot note whole at every change. Never append to
   it." That was meant for the form: a new whole, and no list that grows. The
@@ -46,15 +46,15 @@ done: >-
 
   In the afternoon the curator had the texts that contradicted this corrected
   at once, by the coordinator's own hand and without the skill writer, since
-  each was a stroke of a few words: the header of the note, and two sentences
-  of the skill on other matters. The rule on questions left the note.
+  each changed only a few words: the header of the note, and two sentences of
+  the skill on other matters. The rule on questions left the note.
 worked: >-
   In part. From the correction of the header at 15:40 the note was not written
   until 22:13. Then work was to run through the night while the curator slept,
   and the coordinator meant to write it once. By 00:26 it had been written six
   times more: once as the approved rule wants it, when the curator was about to
-  compact, and otherwise at new orders, at the launch of a run and at its
-  results, the last time only to correct a time.
+  compact, and otherwise when the curator gave a new order, when a run was
+  launched and when its results came, the last time only to correct a time.
 open: >-
   The approved sentences say nothing about a night in which work runs and
   nobody asks. And another sentence of the skill still had the coordinator

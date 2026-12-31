@@ -6,30 +6,31 @@ episode: >-
   day, and October's method recovered from what had been launched
 when: 2026-11-24
 matter: >-
-  FACTS was to be consolidated again, and the curator wanted the method of 13
-  October run as it had been and then built into the record-landing workflow,
-  which brings the record in line after each landing. No skill, tool or file
-  held that method whole. Its briefs had lain in a scratch folder and stood
-  only in the transcript.
+  FACTS was to be consolidated again, that is rewritten so that it is shorter
+  and tells each thing once, and the curator wanted the method of 13 October
+  run as it had been and then built into the record-landing workflow, which
+  brings the record in line after each landing. No skill, tool or file held
+  that method whole. Its briefs had lain in a scratch folder and stood only in
+  the transcript.
 wrong: >-
   The coordinator's briefs told a writer that an entry leaves FACTS where the
   worker skill holds its rule. 20 entries on the tree's own tools went that
   way. But the skill is written from FACTS after each landing, so the copy
   would have stayed and its source gone. The briefs also asked for 600
   characters times the number of entries, the size of 13 October, although the
-  curator had since accepted the longer texts of the rewrite for clarity of 22
-  October. And they told each writer to match the trial, which nobody had
-  judged yet.
+  curator had since accepted the longer texts of 22 October, when all of FACTS
+  had been rewritten to be easier to follow. And they told each writer to match
+  the trial of the same day, four entries of FACTS rewritten by hand, which
+  nobody had judged yet.
 
   The coordinator started ten of twelve writers while the curator was still
-  reading that trial, four entries rewritten by hand, and applied five groups
-  to FACTS on main, from 427K to 331K characters. Four of the five went in
-  between three and seven minutes after the curator had written a comment on
-  the trial's page: a fact can never leave on the ground that the skill says
-  it, the briefs must be wrong, this is a red flag, and no launch would be
-  approved. The session did not watch that page. It had said so and asked for
-  remarks in the chat, and it read the comments when the curator pointed to
-  them.
+  reading that trial, and applied five groups to FACTS on main, from 427K to
+  331K characters. Four of the five went in between three and seven minutes
+  after the curator had written a comment on the trial's page: a fact can never
+  leave on the ground that the skill says it, the briefs must be wrong, this is
+  a red flag, and no launch would be approved. The session did not watch that
+  page. It had said so and asked for remarks in the chat, and it read the
+  comments when the curator pointed to them.
 why: >-
   The briefs were written from a summary that a worker had made that morning.
   Set beside October's briefs word for word, they showed what had been lost.
@@ -38,10 +39,11 @@ why: >-
   since whole entries left only in a later step of its own. And the line for
   that step, by which an entry on the tree and its tools stays in FACTS and one
   on how the work is done goes to a skill. The summary also gave the default to
-  cut as the brief of all writers, and it had stood only in the brief of the
-  first trial. Besides, the coordinator's skill asked of each sentence "Does
-  another entry or a skill say it?" and so named a skill as a home. In October
-  that had been meant for rules of work.
+  cut as the brief of all writers, and in October it had stood only in the
+  briefs of the trials, before the writers began, and never in the writers'
+  own. Besides, the coordinator's skill asked of each sentence "Does another
+  entry or a skill say it?" and so named a skill as a home. In October that had
+  been meant for rules of work.
 
   The go was a misreading. The curator had said that they would skim the trial,
   wanted the old method run, and that the work on the record did not need their
@@ -70,16 +72,17 @@ method: >-
   had been said about it.
 
   One scout copied October's briefs out of the transcript word for word and
-  checked the copies byte by byte. They stand in `october-briefs/` in the
-  evidence of the post-mortem, the writers' brief and the scouts' among them.
-  Another went through every launch, run and edit on the record from 19
-  September to 24 October in order of time, and noted for each its brief in one
-  sentence, what came of it, what ran beside it, and the curator's yes or no.
-  Of the 324 pieces of work that it found, 269 stood in none of the files that
-  the study of this failure had gathered until then. A third listed 25 later
-  changes of the clarity and the record-landing workflow, with their reasons
-  and whether the curator had known. Then a worker set each step of October
-  beside today's workflows, as the same, different or missing.
+  checked the copies byte by byte. They stand in
+  `coordinator/postmortem-2026-11-24-record-regrowth/evidence/october-briefs/`,
+  the writers' brief and the scouts' among them. Another went through every
+  launch, run and edit on the record from 19 September to 24 October in order
+  of time, and noted for each its brief in one sentence, what came of it, what
+  ran beside it, and the curator's yes or no. Of the 324 pieces of work that it
+  found, 269 stood in none of the files that the study of this failure had
+  gathered until then. A third listed 25 later changes of the clarity and the
+  record-landing workflow, with their reasons and whether the curator had
+  known. Then a worker set each step of October beside today's workflows, as
+  the same, different or missing.
 
   The next trial, begun that night, could not touch main: a workflow ran in a
   clone of the repository without a remote, and two writers in work trees of
@@ -93,7 +96,7 @@ open: >-
   The steps of October around the rewriting itself, the scouts, the merging,
   the test of decisions and the step in which entries leave, stood in no
   workflow that had run. A draft of one was written that evening
-  (`adjustments/record-batch/` in the same evidence).
+  (`adjustments/record-batch/` in the same `evidence/`).
 from:
   matter: d152b069-4293.2,3 0fa0bba0-0701.17
   wrong: >-

@@ -33,10 +33,11 @@ done: >-
   curator said in passing that workers commit and the coordinator pushes. The
   coordinator took this as a new rule and put it into its briefs. But the
   curator had only said what they remembered, and wanted no rule before the
-  cause of the refusals was known. The coordinator found that the list of
-  allowed commands still had an older form of the push, and added the new one.
-  That did not end the refusals on that day, but the rule stayed that a worker
-  pushes for itself.
+  cause of the refusals was known. The coordinator found that
+  `.claude/settings.json`, which lists the commands that pass without that
+  check, still had an older form of the push, and added the new one. That did
+  not end the refusals on that day, but the rule stayed that a worker pushes
+  for itself.
 worked: >-
   From the evening of 24 November the workers pushed their reports themselves.
 from:

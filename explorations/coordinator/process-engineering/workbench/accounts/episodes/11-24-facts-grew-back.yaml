@@ -6,20 +6,24 @@ episode: >-
 when: 2026-11-24 to 2026-11-30
 matter: >-
   FACTS holds what is established about the tree, and the coordinator plans and
-  decides by it. On 13 October it was cut from 258K to 90K characters. Four
-  times from 20 October to 1 November the curator then ordered a workflow that
-  does this again whenever a climb batch has landed. On 24 November FACTS held
-  427K characters in 339 entries, and a boot that read FACTS, the decisions and
-  INDEX whole took 590K tokens. The record-landing workflow
-  (`coordinator/tools/record-landing/`), a chain of agents that brings the
-  record in line with what a batch has changed, had run 16 times.
+  decides by it. On 13 October a consolidation cut it from 258K to 90K
+  characters: the entries were rewritten to what a decision needs, and the
+  detail stayed in the reports. Four times from 20 October to 1 November the
+  curator then ordered a workflow that does this again whenever a climb batch
+  has landed. On 24 November FACTS held 427K characters in 339 entries, and a
+  boot that read FACTS, the decisions and INDEX whole took 590K tokens. The
+  record-landing workflow (`coordinator/tools/record-landing/`), a chain of
+  agents that brings the record in line with what a batch has changed, had run
+  16 times.
 wrong: >-
   The median entry had gone from 576 characters to 1,198. By a count over all
   commits, 58 percent of the growth came with the commits of the rungs, whose
-  workers write the first text of an entry, 25 percent from the rewrite for
-  clarity of 22 October, whose growth the curator had accepted, and 15 percent
-  from entries of the coordinator's own. The record-landing workflow had
-  rewritten entries 342 times in its 16 runs, and FACTS was 5K larger by it.
+  workers write the first text of an entry, 25 percent from the one run of 22
+  October that rewrote all of FACTS to be easier to follow, whose growth the
+  curator had accepted, and 15 percent from entries of the coordinator's own.
+  The last 2 percent came from smaller changes. The record-landing workflow was
+  one of these: it had rewritten entries 342 times in its 16 runs, and FACTS
+  was 5K larger by it.
 method: >-
   How the cause was found. The coordinator first proposed, as if the trouble
   were new, to split INDEX and to trim FACTS. The curator refused that, and
@@ -60,11 +64,14 @@ why: >-
   skill said that one did.
 
   It had worked once before. After climb batch 14, on 14 October, one worker
-  rewrote the twelve entries of that batch by October's rules, from 13.2K to
-  7.2K characters, and merged one into the entry that owned its subject. Three
-  days later the coordinator's brief for the next batch said of an entry over
-  600 characters "do not trim it". No reason is on file, and the curator was
-  not asked. The workflow was built from that later form.
+  rewrote the twelve entries of that batch by the rules of the day before, from
+  13.2K to 7.2K characters. By these, detail leaves an entry once a search has
+  shown that the report cited there holds it, two entries that tell one thing
+  are merged, and for each entry over 600 characters the worker says what keeps
+  it so long. One of the twelve was merged into the entry that owned its
+  subject. Three days later the coordinator's brief for the next batch said of
+  an entry over 600 characters "do not trim it". No reason is on file, and the
+  curator was not asked. The workflow was built from that later form.
 
   A further cause lies where an entry is born. The batch's brief asked each
   rung for "the FACTS.md entry the rung earns". So an entry began as the report
@@ -79,7 +86,8 @@ done: >-
   the writer names where the text now stands, in the history, a report, a
   ledger row or another entry, and the checker passes the cut if it is there.
   The worker skill does not count as such a place, since it is written from
-  FACTS. A rule of the judge's is gone: it had refused the whole new text of an
+  FACTS. And the judge, the stage that takes each new text into the record or
+  refuses it, lost a rule. By that rule it had refused the whole new text of an
   entry over 600 characters if the entry grew, and with it any cut in that
   text.
 worked: >-

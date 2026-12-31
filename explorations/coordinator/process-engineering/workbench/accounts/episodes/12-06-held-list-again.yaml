@@ -20,29 +20,33 @@ why: >-
   checked. But the work that addressed the points did not touch the list. Many
   of them were rules that had gone into both skills in the night to 2 December
   and on the 4th, or landings that had been caught up on the 5th. Their lines
-  stayed. Some were older. The clean-up of 24 November had already judged one
-  ready to leave, since PLAN held all that it says, and it was still there.
+  stayed. Some were older. The clean-up of 24 November had found one point that
+  was open work and could leave the list all the same, since PLAN held all of
+  it. But only settled points and questions were taken off then, and so it was
+  still there.
 method: >-
   One worker judged every point as settled, partly settled or open, and each
   part of a point by itself where a line bundled several. It named the evidence
   with file and line or commit: for a rule the passage of the skill, with the
   question whether that holds the meaning of the rule and not only its topic;
-  for a question the item, decision or row that has it now; for a task the
-  commit that did it. For a point that is settled in part it named the words
-  that should stay. It changed nothing itself.
+  for a question the item of the review queue, the decision or the ledger row
+  that has it now; for a task the commit that did it. For a point that is
+  settled in part it named the words that should stay. It changed nothing
+  itself.
 
-  The coordinator then removed the 37 lines, and the commit names the audit as
-  the evidence.
+  The coordinator then removed the lines of the 37 settled points, and the
+  commit names the audit as the evidence.
 not_taken: >-
-  To shorten the 22 lines to their open words, which would have saved a few
-  thousand characters more. They record words of the curator's, and the
-  coordinator left them whole.
+  To shorten the lines of the 22 points that were settled in part to their open
+  words, which would have saved a few thousand characters more. They record
+  words of the curator's, and the coordinator left them whole.
 worked: >-
   The list went from 38K to 18K characters, some 5K tokens less at each boot.
   The audit also showed what was still owed. Among it were two tasks that the
-  curator had given on 1 December, to close the 130 rows of the gap ledger on
-  things that work, and to cut the 210 places of the specification that name a
-  row, and the curator's questions on how long a landing takes.
+  curator had given on 1 December, to close the rows of the gap ledger on
+  things that work, 130 on the day of the audit, and to take out the mentions
+  of rows in the specification, on 210 lines that day, and the curator's
+  questions on how long a landing takes.
 open: >-
   Nothing took a line off when its point was carried out, and no step looked at
   the list from time to time.

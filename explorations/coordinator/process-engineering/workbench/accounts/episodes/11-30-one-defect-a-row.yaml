@@ -45,39 +45,42 @@ method: >-
 
   Finding the rows. 26 Sonnet workers each read 25 rows, and nothing beside
   them. In a first run they marked 25 of 650 as holding several defects. Of the
-  seven rows with several in the sample, they called five one defect. An Opus
-  worker settled the seven and agreed with the sample on five of them. It found
-  the fault mainly in the brief, by which several cases of one cause are one
-  defect. The test that replaced it: could a change repair the one, and a test
-  of it pass, while the other still fails its own test? The second run marked
-  178. Too many was meant: a row marked in error costs a look, and a row that
-  is missed stays as it is.
+  seven rows in which the sample of 50 had found several, they called five one
+  defect. An Opus worker settled the seven and agreed with the sample on five
+  of them. It found the fault mainly in the brief, by which several cases of
+  one cause are one defect. The test that replaced it: could a change repair
+  the one, and a test of it pass, while the other still fails its own test? The
+  second run marked 178. Too many was meant: a row marked in error costs a
+  look, and a row that is missed stays as it is.
 
   Splitting. Opus workers wrote the new lines, or rejected the split. They add
   no claim and drop none, and the old number stays with the defect that the
   row's test shows. The first seven were checked before the rest ran: one had
   made a defect of a remark that the row itself called a mere reading, and the
-  brief got a sentence on that. A second look rejected 20 more. A command does
-  the split in one step, and refuses until a file says for every citation of
-  the row which of the new rows it means. Sonnet workers filled that file.
+  brief got a sentence on that. A second look rejected 20 more. A command,
+  `ledger.py split`, does the split in one step, and refuses until a file says
+  for every citation of the row which of the new rows it means. Sonnet workers
+  filled that file.
 done: >-
-  51 rows were split, 128 candidates rejected, and one split was undone. The
+  With R-30, which came from the sample of 50, there were 179 candidates. 51
+  were split and 128 kept as one defect. The split of R-30 was then undone. The
   rule of one defect a row stands in the worker skill. The night took 14.5M
   tokens against an estimate of 6M, since the numbers of citations and of
   candidates had been guessed too low.
 worked: >-
   Yes. Two days later the curator asked whether the splits had been forgotten,
-  and a worker read 200 of the 723 open rows. 7 still held several defects,
-  about 2 percent for the whole. One of them was younger than the rule: it came
-  from the tool that sorts FACTS, whose instructions lacked the sentence. Four
-  entries of FACTS and the decisions pointed to such rows without saying which
-  defect they mean. Four of the seven rows were split, the pointers corrected,
-  and the tool got the rule.
+  and a worker read 200 of the 723 open rows. Seven of these still held several
+  defects, about 2 percent for the whole. One of them was younger than the
+  rule: it came from the tool that sorts FACTS, whose instructions lacked the
+  sentence. Four entries of FACTS and the decisions pointed to such rows
+  without saying which defect they mean. Four of these seven rows were split,
+  the pointers corrected, and the tool got the rule.
 open: >-
   The 117 rows on things that work stayed. A study had sorted them, 114 could
-  close, but the ledger had no status for them. The other three of the seven
-  rows waited for the curator's answer whether defects that will go together at
-  the switch-over count as one.
+  close, but the ledger had no status for them. Of the seven rows that the
+  reading of 4 December had found, three were not split. They waited for the
+  curator's answer whether defects that will go together at the switch-over
+  count as one.
 from:
   matter: da2fc9f3-6b51.5 bf13257e-5606.4
   wrong: >-

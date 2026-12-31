@@ -6,9 +6,10 @@ episode: >-
 when: 2026-11-24 to 2026-11-30
 matter: >-
   FACTS had grown back to 427K characters, and the curator wanted it
-  consolidated by October's method. One thing was different now: an entry held
-  what one task had found, whatever the subject, so that several entries told
-  the same thing and one entry several things.
+  consolidated by October's method, that is rewritten so that it is shorter and
+  tells each thing once. One thing was different now: an entry held what one
+  task had found, whatever the subject, so that several entries told the same
+  thing and one entry several things.
 method: >-
   1. The claims. Six workers listed for each of the 339 entries what it claims.
   A claim is one thing that can be true or false on its own and can change
@@ -24,15 +25,16 @@ method: >-
 
   3. The rule for a writer: no entry is cut to reach a size. A claim leaves an
   entry only if it stands whole somewhere else, in an entry to which this one
-  points, in the history, in the report that the entry cites, or in the ledger
-  row of the defect. If none of these holds it, the claim stays.
+  points, in the history file, which keeps the earlier texts of each entry, in
+  the report that the entry cites, or in the ledger row of the defect. If none
+  of these holds it, the claim stays.
 
-  4. The trial in two rounds: a mix of 17 to 19 entries with one case of each
-  kind, and one whole group of 30. Each round was written twice: by a worker by
-  hand, whose brief had the rule above and the order to follow the map, and by
-  the clarity workflow (`coordinator/tools/record-clarity/`), the chain of
-  agents that rewrites entries since October. The workflow kept its own briefs
-  and got the map only as data.
+  4. The trial in two rounds: a mix of 19 entries with one case of each kind,
+  and one whole group of 30. Each round was written twice: by a worker by hand,
+  whose brief had the rule above and the order to follow the map, and by the
+  clarity workflow (`coordinator/tools/record-clarity/`), the chain of agents
+  that rewrites entries since October. The workflow got only 17 of the 19
+  entries. It kept its own briefs, and had the map only as data.
 
   5. The checks: a cold read, a check against the sources, and the test of
   decisions, in which one reader answers twelve questions of the work from the
@@ -72,21 +74,24 @@ why: >-
   In the texts by hand the cold reader's questions brought 2K characters back
   in, mostly definitions.
 worked: >-
-  Merges gave most of the gain in the second round. In the test of decisions
-  the texts by hand got 33 points, where the old entries got 36, and the
-  workflow's texts 32, where the old entries got 35. By a trace of each lost
-  point none came from a sentence that had been cut, but with one reader for
-  each text chance could not be ruled out. The workflow had lost three claims
-  that then stood nowhere, each where the map sent a claim to an entry that
-  this run was not allowed to write. No question of the test touched them. Only
-  a comparison of both texts, claim by claim, found them.
+  Merges gave most of the gain in the second round. The test of decisions ran
+  once for each way of writing, each time with two readers. With the old
+  entries one reader got 36 points and with the texts by hand the other got 33.
+  In the run for the workflow it was 35 with the old entries and 32 with the
+  new. By a trace of each lost point none came from a sentence that had been
+  cut, but with one reader for each text chance could not be ruled out. The
+  workflow had lost three claims that then stood nowhere, each where the map
+  sent a claim to an entry that this run was not allowed to write. No question
+  of the test touched them. Only a comparison of both texts, claim by claim,
+  found them.
 not_taken: >-
   The run over all entries. The curator paused it on 29 November and had small
   defects repaired instead, since many entries only described one.
 
   Entries as index lines, a title and a list of the places that hold the
-  content. For the 49 entries that brought 58K characters down to 27K, with 33
-  points of 36 against 35. More than half of the new text was the list of
+  content. For the 49 entries that brought 58K characters down to 27K. In the
+  test of decisions the reader of these lines got 33 of the 36 points, and the
+  reader of the old entries 35. More than half of the new text was the list of
   places.
 
   That a fact leaves FACTS wherever another file holds it. Four reviewers
@@ -105,9 +110,9 @@ not_taken: >-
   them. It was not built.
 open: >-
   The map, the list of claims and the twelve questions of the test were kept
-  for a later try (`sorting-map/` and `pilot-hand/test/` in the evidence of the
-  post-mortem). FACTS had 341 entries, and those with several subjects stood as
-  before.
+  for a later try (`sorting-map/` and `pilot-hand/test/`, both in
+  `coordinator/postmortem-2026-11-24-record-regrowth/evidence/`). FACTS had 341
+  entries, and those with several subjects stood as before.
 from:
   matter: d152b069-4293.2 fd6b7035-b12d.7,13 41d5414f-5012.8
   method: >-

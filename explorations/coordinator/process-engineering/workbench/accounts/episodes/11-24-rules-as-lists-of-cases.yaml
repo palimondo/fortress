@@ -21,15 +21,20 @@ wrong: >-
 
   Then five remarks of the curator's of that morning lay in the boot note as
   rules that no skill held yet. Three stood in the skill already. For the other
-  two the coordinator proposed new sentences.
+  two the coordinator proposed new sentences: a change to a passage waits if a
+  draft on that passage still waits for the curator, and no worker is sent for
+  what the coordinator can settle from its own context.
 why: >-
   By the coordinator's own account it had filed corrections as if they were new
-  rules. One of the two came from a change that it had landed although a draft
-  on the same passage still waited for the curator. The skill said already that
-  a change waits if the coordinator is unsure, and the curator had called it a
-  misjudged case and wanted no rule. The other came from a scout that had been
-  sent to prove the obvious. That is plain judgement. A sentence more would
-  only have added a case to a principle that was there.
+  rules. Behind the first of the two sentences lay a change that the
+  coordinator had landed although a draft on the same passage still waited for
+  the curator. The skill said already that a change waits if the coordinator is
+  unsure, and the curator had called it a misjudged case and wanted no rule. A
+  sentence more would only have added a case to a principle that was there.
+  Behind the second lay a scout that the coordinator had sent for evidence that
+  a point on the held list was settled, an order to boot that had long been
+  carried out. To see such a thing without a scout is plain judgement and needs
+  no rule.
 method: >-
   The curator's questions, one sentence at a time: What would the coordinator
   do otherwise if this went? Does the model do it by itself? Does another
@@ -37,22 +42,24 @@ method: >-
   nothing would change, the sentence goes and is not reworded.
 
   A rule that stands in several places: count the places, keep the one that is
-  the rule, and cut the others. Then a cold read asks whether a reader of each
-  part still does what the rule wants. Here it found one loss. The rule that
-  stayed began with "Every other decision", and so left out a decision that
-  lands with a question still open. The repair was one sentence that covers
-  every case, "When a decision lands, write it in FACTS and tell the curator in
-  one line", in the place of four.
+  the rule and the step at which it is carried out, and cut the others. Then a
+  cold read asks whether a reader of each part still does what the rule wants.
+  Here it found one loss. The rule that stayed began with "Every other
+  decision", and so left out a decision that lands with a question still open.
+  The repair was one sentence that covers every case, "When a decision lands,
+  write it in FACTS and tell the curator in one line". It took the place of the
+  four sentences in which that rule had been written.
 
   Where a wording was refused, the way out was the shortest form for an
   engineer, in plain controlled English (ASD-STE100), and not a more exact one.
 worked: >-
-  The five places became one, the bullet and the sentence on waiting branches
-  went, and the rule for the boot note became two sentences. Both proposed
-  rules were withdrawn, and the section with the remarks was deleted from the
-  boot note. The way was long: the curator wrote eight comments on the page
-  until the one sentence on landed decisions stood, since each new wording of
-  the coordinator's explained more in place of saying less.
+  Of the five places three were cut. The rule stayed, and so did the step of a
+  batch's landing at which it is carried out. The bullet and the sentence on
+  waiting branches went, and the rule for the boot note became two sentences.
+  Both proposed rules were withdrawn, and the section with the remarks was
+  deleted from the boot note. The way was long: the curator wrote eight
+  comments on the page until the one sentence on landed decisions stood, since
+  each new wording of the coordinator's explained more in place of saying less.
 open: >-
   The curator wanted the skills as a whole turned from such rules into a set of
   principles. That was not begun.
@@ -66,13 +73,13 @@ from:
     a7851b68-e9dd.1,2 7117da46-d15f.2,4 523f3d88-4366.1,2 724d45a1-5106.2,3
     5ab9c6b6-7c9a.2 505a6213-81bf.1 a80d1caa-f39b.1,3
   worked: >-
-    8bd8d744-eaac.2 764f211a-55fd.1 c33725ba-b031.1 f751506c-a869.1
-    e021d993-6a91.1 341d9f1f-e5f3.1 79b0cd37-8ea2.1 e47f2892-2570.1
-    9e18e6ee-4732.1 85fb7480-0319.1
+    9dd6a2d6-a191.2 8bd8d744-eaac.2 764f211a-55fd.1 c33725ba-b031.1
+    f751506c-a869.1 e021d993-6a91.1 341d9f1f-e5f3.1 79b0cd37-8ea2.1
+    e47f2892-2570.1 9e18e6ee-4732.1 85fb7480-0319.1
   open: 70d26edc-742e.2
 commits: >-
-  bc90e68e32 the five places, 16772155a9 the one sentence, b9f1cb04dc the
-  bullet, e24fb504ba the sentence on branches
+  bc90e68e32 three of the five places cut, 16772155a9 the one sentence,
+  b9f1cb04dc the bullet, e24fb504ba the sentence on branches
 workers: a6d7aea7c6c11dd6b the cold read of the cut
 phases: 77
 kind: >-

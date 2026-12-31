@@ -32,13 +32,14 @@ why: >-
   When a repair made such a sentence false, a review found it, and the answer
   was a new duty, a section in each report on sentences of the specification
   that the work makes false. Nobody asked whether the sentence belonged there.
-  No rule said which file may point to which. And what the mentions were for,
-  that no departure stays hidden, the ledger did already, since each row cites
-  the passage that it departs from.
+  No rule said which file may point to which. The mentions were there so that
+  each place is known where the tree departs from the text. But the ledger
+  shows that without them, since each of its rows cites the passage from which
+  the tree departs.
 done: >-
   The curator forbade it on 1 December, and asked for an analysis, for a rule
-  on which part of the record may point to which, for a guard, and for a
-  clean-up.
+  on which of the project's texts may point to which, such as the ledger, the
+  specification, FACTS and the skills, for a guard, and for a clean-up.
 
   The analysis came the next night, with a question: does the clean-up cut the
   numbers only, or every sentence that tells of a departure? In four messages
@@ -62,14 +63,21 @@ done: >-
   and now says what the change means for programs.
 
   The rule in the skill and in the roles of a batch was turned round in the
-  same landing, and a check at each landing refuses a specification that names
-  the ledger.
+  same landing, and a check at each landing, `ledger.py landing-check`, refuses
+  a specification that names the ledger. The section in each report on
+  sentences that the work makes false stayed, since some passages still say
+  what an implementation does.
 worked: >-
   Yes. The check found 305 lines in the text before and none after. When a
   second run of climb batch 44 landed before the clean-up did, nine of its
   entries had brought new mentions, since its workers still had the old rule,
   and the check showed these too.
 open: >-
+  The study of 2 December had drafted the wider rule as a table, with a line
+  for each kind of text and what it may point to. The skills did not have that
+  table. They had single sentences, such as that a row points to the
+  specification and never the other way, and that a fact points to no skill.
+
   About 70 lines said that an implementation follows the text. They were kept,
   since they report no defect, and the curator was offered to have them cut.
 from:

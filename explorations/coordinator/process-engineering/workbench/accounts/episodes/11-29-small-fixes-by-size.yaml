@@ -6,17 +6,19 @@ when: 2026-11-29 to 2026-11-30
 matter: >-
   The curator had paused the consolidation of FACTS and wanted a batch that
   clears small defects instead, so that they stop filling FACTS, the gap ledger
-  and the worker skill. The example was R-808: a slice of a shifted 2-D array
-  starts in the wrong place. The repair is four characters on one line, and it
-  had passed its test on the day on which the defect was found, 23 October.
+  and the worker skill. The example was R-808: a slice of a 2-D array that
+  `shift` has moved to another origin starts in the wrong place. The repair is
+  four characters on one line, and it had passed its test on the day on which
+  the defect was found, 23 October.
 wrong: >-
   The batch ran in two runs. The first took 27 rows, the second 27 more. Each
   closed 26 and repaired one row in part, and FACTS grew by about 5K characters
   in each. Of the 26 rows that the first run closed 12 were named neither in
   FACTS nor in the skill, and of the 27 that the second took 19. So for more
-  than half the only gain was a closed row. One row, on the unit of a
-  dimension, repaired something that no program and no text needed. Another,
-  R-932, undid a design of the original team's.
+  than half the only gain was a closed row. One repair made walk accept the
+  declaration of a dimension that names no default unit, and the coordinator
+  said itself that this had bought nothing. Another, R-932, undid a design of
+  the original team's.
 why: >-
   By the coordinator's own account it had the rows sorted by the size of the
   repair and by whether they need a decision, took every small one, and never
@@ -38,12 +40,13 @@ why_left: >-
   Why R-808 had stayed for five weeks, by the same study. The brief of the rung
   that found it named its files and put "every other array body" outside, so
   the worker filed the row and wrote down the repair that it had tried. The
-  review of that batch asked which batch should take it, and gave no answer
-  that would hold if nobody replied. In a clean-up of PLAN, the file with the
-  work to come, that question was dropped as a repeat of a line in its list of
-  parked things, which says that nothing waits for it. No planner reads that
-  list: a batch was planned from the last review. 32 later commits edited the
-  same file and left the line. The curator's rule that a defect is repaired as
+  review of that batch asked which batch should take the repair, and named no
+  default, an answer that is carried out if the curator gives none. In a
+  clean-up of PLAN, the file with the work to come, that question was dropped
+  as a repeat of a line in its list of parked things, which says that nothing
+  waits for it. No planner reads that list: a batch was planned from the last
+  review. 32 later commits edited the library file that holds the faulty line,
+  and none of them repaired it. The curator's rule that a defect is repaired as
   the work goes was in no manual.
 method: >-
   Six workers sorted all 569 open rows into small, medium, large, waits for a

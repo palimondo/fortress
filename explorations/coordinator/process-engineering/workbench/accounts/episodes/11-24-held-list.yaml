@@ -1,8 +1,8 @@
 episode: >-
   Held list of the curator's points grown to 84K characters, with 88 of 119
   points settled and 12 questions waiting unseen, since no rule said when a
-  line leaves it; cleared to 13K by a verdict with opened evidence for each
-  line, and the questions moved to the review queue
+  point leaves it; cleared to 13K by a verdict with opened evidence for each
+  point, and the questions moved to the review queue
 when: 2026-11-24
 matter: >-
   The held list keeps points of the curator's that have to wait, so that they
@@ -12,43 +12,45 @@ matter: >-
   were to be worked through together afterwards. The coordinator reads the list
   at each boot.
 wrong: >-
-  It had 241 lines and 84K characters. Of its 119 points 88 were settled. But
-  12 were questions that waited for the curator's word and had never been put,
-  12 were work that the curator had ordered and nobody had done, and 4 were
-  rules of the curator's that no skill held. The other 3 were faults of the
-  coordinator's that were to be looked into later, and nobody had. The curator
-  had feared that important remarks lay under the list unread, and that was so.
+  It held 119 points on 241 lines, 84K characters. 88 of the points were
+  settled. But 12 were questions that waited for the curator's word and had
+  never been put, 12 were work that the curator had ordered and nobody had
+  done, and 4 were rules of the curator's that no skill held. The other 3 were
+  faults of the coordinator's that were to be looked into later, and nobody
+  had. The curator had feared that important remarks lay under the list unread,
+  and that was so.
 why: >-
-  A scout went through the list's history. No rule had ever said when a line
-  leaves. Lines had left only at three large clean-ups, and between them the
+  A scout went through the list's history. No rule had ever said when a point
+  leaves. Points had left only at three large clean-ups, and between them the
   list went from 14K characters on 12 October to 143K on 16 November. In the
   skill it was a place for each point and each new rule, and nothing named a
   moment at which the points are taken up.
 method: >-
-  1. Three workers, each with a third of the lines, gave every line one of five
+  1. Three workers, each with a third of the list, gave every point one of five
   verdicts: settled; needs the curator's word; needs work; waits for the skill
   writer; kept for an analysis. For "settled" the brief asked for evidence that
   the worker had opened, a line of a skill, a decision, a commit or a later
-  word of the curator's. What the line says of itself does not count.
+  word of the curator's. What the list itself says of the point does not count.
 
   2. The coordinator put the open points before the curator, the most pressing
   first.
 
-  3. A fourth worker made the change. Before a line went, it looked whether the
-  verdict named its evidence. For four of the 88 there was none, only words
-  such as "answered in chat", and it kept them. A question went into the review
-  queue, the one place for questions, with the time of the curator's message,
-  and with no default of the worker's own.
+  3. A fourth worker made the change. Before it took a point off, it looked
+  whether the verdict named its evidence. For four of the 88 there was none,
+  only words such as "answered in chat", and it kept them. A question went into
+  the review queue, the one place for questions, with the time of the curator's
+  message, and with no default of the worker's own.
 
-  4. The coordinator had passed on the number 88 without looking. The four
-  lines went to a scout and proved to be settled. The curator found that a
+  4. The coordinator had told the curator that 88 points were settled, and had
+  not looked whether each verdict named its evidence. A scout looked the four
+  up in the transcript, and they were settled too. The curator found that a
   waste for two of them, an order to boot and a question that had been answered
   on the spot: those the coordinator could judge itself.
 done: >-
-  84K characters became 13K, with 19 open lines. The twelve questions stand in
-  the review queue. The skill got one sentence: a line goes only when its point
-  is addressed, with the evidence checked, and a question may move to the
-  queue.
+  84K characters became 13K, with 19 open points. The twelve questions stand in
+  the review queue. The skill got one sentence: a point's line goes only when
+  the point is addressed, with the evidence checked, and a question may move to
+  the queue.
 not_taken: >-
   That each line names the event that ends it. The curator refused it: the
   point of the list is that the words outlast a compaction, and the time of the

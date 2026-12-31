@@ -1,9 +1,9 @@
 episode: >-
   Record consolidation of 4 December: all of FACTS sorted to one subject an
   entry, with one sentence as its opening, in twelve groups that each had to
-  pass gates and a test of decisions before they landed; readers of the new
-  entries decided as well as before, once a rule had been found on words that
-  must not be cut
+  meet seven conditions, a test of decisions among them, before they landed;
+  readers of the new entries decided as well as before, once a rule had been
+  found on words that must not be cut
 when: 2026-12-03 to 2026-12-04
 matter: >-
   The coordinator was to read FACTS by the openings of its entries. That needs
@@ -13,8 +13,9 @@ matter: >-
   curator had meant to read the trial on a page. Long reports did not serve
   them, so the score of a test took the place of that reading.
 goal: >-
-  The aim was no longer a small file. A planner wrote it as gates, and a group
-  landed only if all held:
+  The aim was no longer a small file. A planner wrote it as seven conditions,
+  which the project called gates. A group of entries landed only if it met them
+  all:
 
   1. Readers of the new entries decide at least as well as readers of the old
   ones, and each lost point is traced to its cause.
@@ -35,8 +36,10 @@ goal: >-
 method: >-
   1. The map of November, claim by claim with a place for each, was brought up
   to date and turned into a numbered plan for each of twelve groups. A test of
-  the rules on 41 entries had shown before that it was wrong for 12 of them,
-  and that half of the ledger rows had no room for the text they were to take.
+  the rules on 41 entries had shown before that the map would have lost or
+  misplaced a part of 12 of them. It had also shown that 25 rows of the ledger
+  were to take text from these entries, and that 13 of them had hardly any room
+  left, since the length of a row's notes is limited.
 
   2. One test decides on each sentence, a rule that the curator gave that
   evening: which decision of a worker or of the coordinator would go otherwise
@@ -57,15 +60,21 @@ method: >-
   ones, so that one reader's slip can be told from a loss: what both readers of
   the new text miss and both of the old have lies in the text.
 
-  5. An entry that fails keeps its old line, and the group lands without it.
-  One worker brings the groups in one after another, and stops if main has
-  changed under them.
+  5. An entry whose new text fails keeps its old text, and the group lands
+  without it. One worker brings the groups in one after another, and stops if
+  main has changed under them.
 
   6. One group ran first as a trial. Two Fable judges ruled on it and drew up
   the form of an entry, one as a reader of entries, one with an eye on their
-  upkeep. The group ran a second time by that form, and the judge then ruled
-  the form proven. To use the night the other groups ran by it at the same
-  time, and two of them landed some minutes before that ruling.
+  upkeep. By this form the opening is one sentence with the main claim, in the
+  words that a search would use, without a limit, a defect, an example or a
+  number. After it comes, as far as the entry has it and in this order: further
+  claims, the limits, the mechanism by files and methods without line numbers,
+  what it means for the work, open defects by row with a few words, the
+  evidence and its kind, and the section of the report that holds the detail.
+  The group ran a second time by that form, and the judge then ruled the form
+  proven. To use the night the other groups ran by it at the same time, and two
+  of them landed some minutes before that ruling.
 caught: >-
   In the first run of the trial both readers of the new text missed what work
   was open to them. The judges called it a slip, since one old reader had
@@ -102,14 +111,14 @@ cost: >-
   groups landed after the reset. Nothing was half applied, since only finished
   groups went to main.
 open: >-
-  That each landing asks the same question of each sentence was decided on 4
-  December too. No real landing had run by it yet.
+  On 4 December it was also decided that each landing puts the question of step
+  2 to each sentence that it writes. No real landing had run in that way yet.
 
   Rules of how the work is done still stood among the facts. The writers had
   removed two such entries, and a Fable judge had put them back. The curator
   saw this on the evening of the 4th, and they left then. 17 entries still
-  pointed to a skill, though a fact may not: the skill is written from the
-  facts.
+  pointed to a skill. By the curator's rule no fact points to one, since the
+  skill is written from the facts.
 from:
   matter: bc4dfa5c-8516.6 34c0ea93-d565.1,3,4 db1993b9-c261.30 3253e3f6-15a6.10
   goal: 1606a858-df79.2,3,4,5,6,7,8

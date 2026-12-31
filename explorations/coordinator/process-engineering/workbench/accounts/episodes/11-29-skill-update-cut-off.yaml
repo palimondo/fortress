@@ -10,11 +10,12 @@ matter: >-
   worker loads and which is written from the record. Without the second part
   the skill goes on teaching what is no longer so.
 wrong: >-
-  Three landings updated the record only. The coordinator named the skill's
-  update as left out, and gave the curator's word as the reason. By 30 November
-  the first two landings had made 18 sentences of the skill false, and the
-  skill still taught ways around defects that climb batch 37 had repaired. To
-  free FACTS and the skill of such defects was what that batch was for.
+  Three landings updated the record only, that of climb batch 36b and those of
+  the two runs of climb batch 37, called 37 and 37b. The coordinator named the
+  skill's update as left out, and gave the curator's word as the reason. By 30
+  November the first two landings had made 18 sentences of the skill false, and
+  the skill still taught ways around defects that climb batch 37 had repaired.
+  To free FACTS and the skill of such defects was what that batch was for.
 why: >-
   On 24 November the curator had said, about runs that would consolidate the
   whole of FACTS, that the skill's update could probably be skipped for now.
@@ -44,14 +45,15 @@ done: >-
   coordinator's about it, and the approval item by item. Set in order of time,
   the quotes showed the place where the sentence had become wider.
 
-  The cut was taken back with the other changes of the workflow on 4 December:
-  one run again, whose late stages can also run alone. On the 5th, before the
-  next batch, the curator asked to make sure that no landing was missed. A
-  scout went landing by landing through the steps and found that three landings
-  owed theirs. The late stages ran for them one after another from the oldest
-  on, since each builds on the skill that the one before left, for 7M tokens.
-  Then the plan of the next batch was read again against the new record and
-  skill.
+  On 4 December a corrected version of the workflow landed, and with it the cut
+  was undone: one run does everything again. The stages after the record, the
+  late stages, can also run alone, for a landing whose record is in line
+  already. On the 5th, before the next batch, the curator asked to make sure
+  that no landing was missed. A scout went landing by landing through the steps
+  and found that three landings owed theirs. The late stages ran for them one
+  after another from the oldest on, since each builds on the skill that the one
+  before left, for 7M tokens. Then the plan of the next batch was read again
+  against the new record and skill.
 worked: >-
   Yes. The curator had asked before the three runs whether the taught
   workarounds would go, and so the measure was fixed then: the passages of the
