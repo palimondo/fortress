@@ -25,13 +25,14 @@
 - Every earlier try at a memory of the project: `re/project-memory-2026-12-24/HISTORY.md`.
 
 **The curator's word and the coordinator's conduct**
-- Where do his orders and decisions get lost or bent? `co/postmortem-2026-09-19`, `co/positions-audit`, `co/postmortem-2026-11-09-numerals`, `co/postmortem-2026-11-30-row-932`, `pe/week-review-2026-12-18`, `pe/question-walkthrough-2026-12-25/evidence/20-what-he-ordered.md` and `22-where-his-word-gets-lost.md`.
+- Where do his orders and decisions get lost or bent? `co/postmortem-2026-09-19`, `co/positions-audit`, `co/postmortem-2026-11-09-numerals`, `co/postmortem-2026-11-30-row-932`, `pe/week-review-2026-12-18`, `pe/question-walkthrough-2026-12-25/evidence/20-what-he-ordered.md` and `22-where-his-word-gets-lost.md`; the whole course since August: `pe/kaizen-timeline-2026-12-31/evidence/lost-orders.md`.
 - Which mistakes come back, and does a new rule help? `pe/held-list-loop-2026-12-16.md`, `co/postmortem-2026-11-16-light-boot`; the lens `mistakes`. Are remedies looked at again? `pe/ledger-origins-2026-12-28/evidence/chains/remedies-unchecked.md`, `re/project-memory-2026-12-24/HISTORY.md`, section 3, point 8.
 - How does he ask, and what sets him off? `pe/workbench/evidence/index-2026-12-24/WAY.md`, `pe/question-walkthrough-2026-12-25/evidence/23-how-he-asks-update.md` and `24-the-method.md`; the lens `way`.
 - What was said and ruled on committing and pushing? `pe/commit-and-push-2026-12-26/REPORT.md`.
 - What did he say about the cycle of learning, the facts, his own place, and what made him say go on? `pe/next-steps-2026-12-31/seven-questions.md`.
 
 **Context, clones and boots**
+- What was tried against a boot that fills the context, and what helped? `pe/kaizen-timeline-2026-12-31/evidence/the-boot-since-summer.md`.
 - What fills the context, and do clones save it? `re/coordinator-context-2026-09-27.md`, `pe/context-study.md`, `re/copy-practice-2026-12-24.md`, `re/clone-hook-2026-12-25.md`. Does a full context bring more mistakes? Not shown: `pe/full-context-2026-12-25/REPORT.md`.
 - Why is a loaded rule not followed? `co/postmortem-2026-11-16-light-boot`.
 
