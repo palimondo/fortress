@@ -1,0 +1,100 @@
+episode: >-
+  Gap ledger with stale rows: some 180 of 439 open rows no longer said what the
+  tree lacks, since its tool refused a note to a full row and had no command to
+  rewrite one; `ledger.py` got that command, and each landing a check,
+  `landing-check`, that must print nothing
+when: 2026-10-22
+matter: >-
+  The gap ledger holds a row for each known gap between the design of Fortress
+  and the tree, and repairs start from it. POSITIONS and FACTS were being
+  cleaned up, and the curator asked whether the ledger is in good shape and
+  whether any script checks it.
+wrong: >-
+  The common fault: a batch repairs part of a gap, and the row's claim keeps
+  the old text. In 40 open rows the note that would have said so stood in a
+  batch's record and had never gone in. Of 43 open rows, a sample from all 15
+  sections, 20 were sound, 17 had to be rewritten, 4 needed a new look at their
+  evidence, and 2 had been repaired and never closed. Projected, that is about
+  180 of 439, between 120 and 250. 10 of all 793 rows failed the tool's own
+  check, and a row that fails it takes no note at all. For 280 open rows no
+  test that runs at a landing would notice a repair.
+why: >-
+  The rework of the ledger on 8 October had set limits, 1,200 characters a row
+  and 700 for its notes, and `ledger.py`, the only tool that writes the ledger,
+  refused what goes past them. A full row was to be cut back "when next
+  edited", but no command could edit one. So once a row was full, nothing new
+  went in: in batches 11 to 20 the tool refused 117 notes.
+
+  The coordinator had seen it. On 10 October it filed the missing commands as
+  an item for the curator's review, and carried the item from batch to batch.
+  But it was a repair of a tool, which needed nobody's word. And while each
+  landing had a step that rewrites the facts it touches, it had none for the
+  rows. Nothing ran the tool's check over the whole ledger, and batch 12 saw it
+  fail and landed.
+method: >-
+  1. A health check by one Opus worker, reading only, without a build. Scripts
+  look for signs that a row is stale, and a sample is graded by six checks:
+  scope, present meaning, evidence, whether it can be understood, whether it
+  keeps to one subject, and agreement with the record. The strongest signs were
+  a note that the tool had refused, and a row that names an expected-failure
+  test which has since been renamed because its gap was repaired. Of the 16
+  rows of the sample with a sign 14 needed work, of the 27 without one 9 did.
+  So scripts find a part, and only a reader finds the rest.
+
+  2. The coordinator's first report to the curator gave these numbers and three
+  questions, on a status, a cap and the cost of a clean-up. The curator found
+  nothing in it to act on and asked for the root cause. The coordinator then
+  found it in its own record within two minutes. It had passed on a worker's
+  numbers without asking for their cause.
+
+  3. The tool gets what was missing, test first: `rewrite` puts a whole new
+  line through the row's template and keeps the old one in the history. `close`
+  can now also close a row marked `CONTESTED`, once the question behind that
+  mark is settled, and a row whose test stands outside the test folders.
+
+  4. `ledger.py landing-check BASE` looks at what a script can see. It reports
+  any row that fails the template, an open row whose test the landing has
+  deleted or renamed, and an open row that a commit of the landing says it
+  repaired. It also compares words: an entry of FACTS or POSITIONS that calls a
+  row fixed while the row is open, or the other way round. The batch script
+  runs it when the changes of a batch are merged and again at the review, and
+  any finding stops the landing. A worker whose change alters what a row says
+  hands over the whole new line.
+
+  5. The 58 rows with the clearest signs were rewritten the same day, in five
+  chunks: a writer, a checker who looks into the tree, and a judge who applies
+  or holds each once. The workflow lies in
+  `explorations/coordinator/tools/ledger-clarity/`.
+worked: >-
+  All ten failing rows were mended, and the check passed over the whole ledger.
+  Tried on the landing of batch 12, the new check found in four ways the row
+  that had been landed as open there though it was repaired. Of the 58 rows 53
+  were rewritten, one was closed, one stayed as it was, and three waited for a
+  question. The check of the ledger's health cost 0.33M tokens, the tool 0.32M,
+  the 58 rows 2.6M.
+open: >-
+  The rest of the stale rows, more than a hundred by the projection, was put
+  off until the weekly limit was reset. No batch had landed since, so nothing
+  showed yet whether the new check keeps the rows true. That most open rows
+  have no test stayed as it was.
+from:
+  matter: 68d62247-5071.5,6,7
+  wrong: 6628ac96-78c8.3,4 9a8ca06a-716d.5
+  why: 96d21c88-2083.2,3,4
+  method: >-
+    9a8ca06a-716d.4,6 6628ac96-78c8.7,8,9 a6c50aec-c235.2,4,6,7
+    96d21c88-2083.1,5,7 4d4731af-7f37.1,2,5
+  worked: 5296f5ad-c535.11
+  open: 80050611-8afc.3,4,8 3ba2050b-6bbb.7
+commits: >-
+  1ac7028b4 the commands and the landing check, 30872d93c the ten rows,
+  c9b5beb36 the check in the batch script, e553d8949 the 58 rows
+workers: a4c8c0e461fb44f31 the health check, af82f067055a567b1 the tool
+docs: >-
+  coordinator/ledger-health-2026-10-22/REPORT.md,
+  coordinator/tools/ledger-clarity/README.md,
+  coordinator/postmortem-2026-10-20-record/REPORT.md
+phases: 58
+kind: >-
+  record that goes stale, a limit without a way to edit, a repair of a tool
+  left waiting as a question

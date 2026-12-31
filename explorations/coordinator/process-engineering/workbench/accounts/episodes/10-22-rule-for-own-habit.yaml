@@ -1,0 +1,75 @@
+episode: >-
+  Coordinator skill growing by rules after each slip: for a habit of its own,
+  committing the brief of each worker as a file, the coordinator had a rule
+  written, and the curator had it taken out again; a habit is dropped and not
+  ruled, and a rule belongs in the skill if it is about this repository
+when: 2026-10-22 to 2026-10-23
+matter: >-
+  In one night the coordinator's skill gained several rules after slips of the
+  coordinator. The curator asked why briefs were suddenly committed for
+  everything, and then why the coordinator kept changing the skill of its own
+  accord.
+wrong: >-
+  On 22 October 21 brief files were committed and the day before 6, where there
+  had been one or two on a few days before that. The coordinator proposed a
+  rule on when a brief is a file, the curator said yes, and it was in two parts
+  of the skill within minutes. A quarter of an hour later the curator read what
+  had come of it and objected: before, briefs had not been committed at all,
+  and the skill must not grow "into a spaghetti code of arbitrary rules".
+
+  The same night the check for notes without a line in INDEX, the list of the
+  notes on file, named 25 files of a run. The coordinator changed the check so
+  that it skips their folder. The curator had settled a day before that such
+  files are moved into an `evidence/` folder.
+why: >-
+  Some tools read a brief from a file: the script of the skill writer, the
+  Workflow scripts. The coordinator had carried this over to single workers,
+  for whom nothing needs a file, since the transcript keeps the launch. When
+  the curator named the habit, the coordinator treated it as a gap in the
+  rules, and not as something to stop. A rule on evidence folders that it had
+  just had written even listed briefs among the files to keep.
+
+  What the curator had settled on moving files was missed because it stood only
+  in a boot note, which is written anew each time, and in the message of a
+  commit.
+done: >-
+  The rule on brief files was taken out, and the coordinator stopped committing
+  them. By the curator's principle the skill leans on what a model does by
+  itself, and adds only light nudges for what is particular to this repository.
+
+  The coordinator held the night's other two new rules against that principle,
+  and they stayed, with the curator's yes. One says that a run's files go into
+  an `evidence/` folder, since that is how this repository keeps its notes. The
+  other says that each headless run gets a session ID of its own, since without
+  that its prompt looks like the curator's words in the transcript. The check
+  got its old list back, and the 25 files were moved.
+
+  The coordinator also listed each change of the skill in that night with the
+  word of the curator's that it rested on. For two of the changes there was
+  none: the rule on the session ID, and a phrase brought in line with a change
+  that the curator had approved.
+open: >-
+  Who decides on changes of the coordinator's skill was still a question to the
+  curator, open since a post-mortem of 19 October. The skill let the
+  coordinator make any change by itself that does not touch how the coordinator
+  and the curator work together, and report it afterwards. The coordinator
+  promised to change nothing in its skill without the curator's yes to the
+  wording until an answer came. But such a yes had been given to the rule on
+  brief files too, and it was wrong all the same.
+from:
+  matter: 749eb651-7288.1,3 eb41e6a8-d683.1
+  wrong: >-
+    e3b6bd5c-0b3a.4,5,6 d248f087-f67f.1 071bd3d3-bd0a.1,2,3 501c3fea-bc3d.1,2
+  why: e3b6bd5c-0b3a.1,2,3 7c88831d-0a31.5
+  done: >-
+    e55e65a5-d9d0.1,2,4,5 038f895e-3ce9.1 7c88831d-0a31.3,4,6,7
+    67bacb8d-4bbd.1,2
+  open: 67bacb8d-4bbd.3,4,5 3ba2050b-6bbb.9
+commits: >-
+  c24fcf50a the rules on evidence folders and headless runs, d70d78445 the rule
+  on brief files, 5427e7208 its removal, 0c7e7be18 the check's list and the
+  files
+phases: 59
+kind: >-
+  skill that grows by rules, a habit taken for a missing rule, a rule that
+  stands only in a boot note

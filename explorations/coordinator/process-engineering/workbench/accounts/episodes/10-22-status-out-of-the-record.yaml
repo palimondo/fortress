@@ -1,0 +1,112 @@
+episode: >-
+  Plan and status in FACTS and POSITIONS: a rule had made "Built", "Still to
+  build" and pointers to PLAN part of each decision, and such lines go false
+  when work lands; they were cut out by deletion only, which a script proves,
+  after the coordinator's first model of what belongs where had ignored the
+  rules that stood
+when: 2026-10-22
+matter: >-
+  FACTS holds what is true of the tree, POSITIONS what the curator decided, and
+  the gap ledger a numbered row for each thing that the tree lacks. PLAN holds
+  the work to come, and the review queue what waits for the curator. The
+  curator noticed that much of the text of the decisions told what was built
+  and what was not, and asked whether that is a decision at all, and where it
+  belongs.
+wrong: >-
+  52 of the 81 entries of POSITIONS named plan or status, and 39 ended in
+  "Built." or "Still to build:". Such a line is false as soon as the work
+  lands, and a worker can do nothing with an item of PLAN. When a batch had
+  built something beside a decision, the coordinator had written that into the
+  entry too, marked as "a choice taken without the curator's word". So choices
+  of agents stood where the curator's word is looked for.
+why: >-
+  The coordinator's skill asked for it. By its part on the record an entry of
+  POSITIONS holds "what is still to build, with its PLAN item", and the line on
+  what is built "stays in the entry".
+
+  The first remedy went the wrong way. Cold readers of the entries had stumbled
+  on words such as PLAN, rung and batch. So the definitions of these words were
+  moved from the coordinator's skill into the worker skill, as the curator had
+  suggested. A script that checks the skills flagged five lines at once, since
+  it keeps the coordinator's planning out of the worker skill. The skill writer
+  let the flags stand, because the move had been asked for. They were right:
+  what did not belong was the use of these words in the entries.
+method: >-
+  1. The rule: an entry states the present, or what always holds. Something
+  that the tree lacks is a row of the ledger, and the entry may name that row.
+  PLAN and the review queue point to entries, and no entry points back to them.
+  A landing then has no decision to edit.
+
+  2. The curator wanted no second rewriting of all entries, only a scraping.
+  The worker's brief listed what goes: the state words, each clause that names
+  PLAN or the queue, each word that something waits for a review. All else
+  stays word for word, and grammar is mended only by deleting. If a deleted
+  sentence named a row, the pointer to the row stays, in the words of that
+  sentence. The brief gave a search that finds the entries. The worker found
+  nine more, where the state word stood in another form, such as "Built in".
+
+  3. A script, `words-subset.py`, compares each new text with the old one and
+  fails an entry that has a word more. That makes a rewriting impossible. Of
+  106 changed entries one had a new word, "commit", since its source was gone
+  and a commit took its place.
+
+  4. For each deleted pointer the worker looked whether the item in PLAN or the
+  queue names the entry, and listed those that do not, so that the link could
+  be added there and nothing was lost.
+
+  5. The skill's line was changed the same hour. The step that brings new facts
+  into the record cuts plan and status since then, and the definitions went
+  back to the coordinator's skill.
+
+  The script lies in `explorations/coordinator/tools/record-clarity/`.
+not_taken: >-
+  The coordinator first drew a model of its own: six homes in a fixed order,
+  pointers in one direction only, and a pass that rewrites 52 entries, for
+  about 4M tokens. By that model a decision could name neither a fact nor a row
+  of the ledger, and 30 entries would have lost their pointers to facts. The
+  curator said that a decision is about facts and gaps, called the model built
+  from wrong assumptions, and asked whether the coordinator had read the rules
+  on keeping the record. It had not read those in the worker skill
+  (`references/records.md`). They settled most of what the model had invented.
+  Once it had read them, the plan came down to one changed line in its own
+  skill and a deletion, for 0.5M tokens.
+worked: >-
+  POSITIONS lost 5.9K of 79.8K characters and FACTS 2.2K of 222.7K. The
+  coordinator had announced 17K for POSITIONS. It had counted each sentence
+  that describes the tree as it is, and these stay by the rule. Of the entries
+  of POSITIONS that the brief's search had found, it found only one again, on
+  the order of the project's phases, where the order is the decision itself.
+
+  Two things a deletion could not settle. Six decisions still held a choice of
+  an agent's, marked as such. And eight had a part that is not built, and now
+  named neither the plan nor a row for it.
+open: >-
+  Nothing but the skill's text kept plan and status out of new entries, since
+  no script looks for them. PLAN itself, 162K characters, was left for a later
+  clean-up.
+from:
+  matter: 5a89c027-142a.6 c8a9904c-6d8c.1,2
+  wrong: a50a9ff8-932a.2 c8b10362-a8d7.2
+  why: >-
+    4fb34480-b097.5 a7dadc9b-e007.6 a50a9ff8-932a.4 2a878222-9e9f.3
+    c8a9904c-6d8c.3,4 a3305187-5b73.2
+  method: >-
+    f40083b4-a393.8,10,11 e89152d5-a6c2.5 4fb34480-b097.8,9,11,12
+    68d62247-5071.1
+  not_taken: ba428b42-547c.1,2,9 e89152d5-a6c2.7,8,9 4fb34480-b097.2,3,9
+  worked: 6551ce28-6e72.3 5296f5ad-c535.4,5,9
+  open: 0b0799b7-739c.1,2
+commits: >-
+  a898e1baf the definitions into the worker skill, 382289832 the scraping,
+  ef6a0a026 the rule and the definitions back
+workers: acc84b8c3606ab4a6 the scraping
+docs: >-
+  coordinator/tools/record-clarity/words-subset.py,
+  coordinator/consolidation-2026-10-22/evidence/scrape/sizes.txt,
+  coordinator/consolidation-2026-10-22/evidence/scrape/backlinks.md,
+  coordinator/consolidation-2026-10-22/evidence/coldread-positions-final.md,
+  coordinator/postmortem-2026-10-20-record/REPORT.md
+phases: 58
+kind: >-
+  what belongs in which file of the record, a rule that causes the fault, a
+  change that must only delete

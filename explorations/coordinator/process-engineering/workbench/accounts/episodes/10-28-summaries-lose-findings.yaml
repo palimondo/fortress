@@ -1,0 +1,95 @@
+episode: >-
+  Summaries by workers of what had happened left out findings that were on
+  file, twice in a morning, and the curator's memory caught it: the coordinator
+  had picked the reading without knowing the record; such a worker now searches
+  the record first and names what it read, and an Opus librarian stands between
+  a Sonnet scout and the coordinator
+when: 2026-10-28 to 2026-10-29
+matter: >-
+  After a failed run the coordinator had workers write the story of what had
+  happened, and read only their summaries, to keep its own context small. Twice
+  in one morning the curator remembered it otherwise than the summary said, and
+  each time something was right in what they remembered. They worried about
+  what gets lost on the way from the transcript over scout and writer to the
+  coordinator.
+wrong: >-
+  The first account weighed whether the curator had approved a wider scope for
+  the failed run. The evidence in it was right and the judgement missed the
+  point, since the coordinator had asked the question that way.
+
+  The second was to say whether a fault went back to the days when Haiku, the
+  smallest model, had served as the coordinator by accident. A check of the
+  compiler had been weakened, the one that holds an api's declarations against
+  its component's. The account rightly said that this came later. But it left
+  out that two reviewers had raised the matter as a question to the curator,
+  and it named a cause that the record had since withdrawn. Its worker had read
+  one note on it, and not the review of the batch or the reviewers' reports,
+  where all of this stood.
+
+  A third fault cost only tokens: a fresh scout went over days that another
+  scout had just read. The first scout could have been resumed with the new
+  question.
+why: >-
+  The coordinator picked the files that a worker is to read, though it had
+  itself booted without INDEX, FACTS and POSITIONS, and could not know what
+  there was.
+done: >-
+  A new form was agreed for the brief of such an account. The worker is to
+  search INDEX, the list of the notes on file, and the reviews for what the
+  record already holds on the question, to name what it found and read, and to
+  say where its account differs from that. The coordinator gives the question
+  and only its direct inputs, such as the file to be checked, and no longer
+  picks the reading. How to search the record it does not explain either, since
+  the worker's own skill does.
+
+  The two accounts were mended by workers who had these sources.
+not_taken: >-
+  A second Opus worker who compares each summary with the analyses on file
+  before the coordinator reads it, for some 0.2M tokens each. The coordinator
+  had recommended it. The curator asked what it would prove, and wanted no
+  phases added before they are needed. The coordinator then judged that a
+  worker who searches the record first would have caught both misses. The
+  second worker was to come only if that turns out not to be enough.
+worked: >-
+  The next day showed that a scout's quotes need a reader of their own. The
+  curator would not answer a question before they knew what they had said on it
+  earlier. A Sonnet scout gathered thirteen places word for word. The
+  coordinator read these itself, although Opus workers had written such
+  accounts the day before, and concluded that nothing spoke against its
+  default. The curator refused to sign and asked whether a librarian had read
+  them. That is an Opus worker who reads the talk around each place and writes
+  what was asked, what was answered and what stayed open. Its account showed
+  that the matter had never been decided, that the curator's yes had hung on a
+  condition, and that one of the library's components, `System`, was needed
+  earlier than the coordinator had said.
+
+  So the three steps belong together: Sonnet finds the exact words, Opus reads
+  them in their surroundings and judges, the coordinator reads that.
+open: >-
+  The new form stood only on the held list, where points wait to be written
+  into a skill. Whether a worker that searches the record first still misses
+  something was not tested.
+from:
+  matter: 71c2c4e7-d431.3,4 93a00a58-4a66.2,3,4
+  wrong: 5c1d7c53-8fa2.1 2b786d67-cbda.2 9d17b48f-3265.1,3
+  why: cc6a0fca-a678.2
+  done: e6aac5d5-1984.1,2,3 cc6a0fca-a678.2,3,7 d93bdd24-1431.4
+  not_taken: 5c1d7c53-8fa2.2,3 cc6a0fca-a678.8,9,10 e6aac5d5-1984.4,6,7
+  worked: >-
+    953410de-d033.1,2,3 b6c2c632-3587.1,2,3 07866163-bf03.1,2,3
+    822f1227-f09b.10
+  open: 08f1565f-ff4b.13
+workers: >-
+  a26669edf00639138 the scout for the curator's words, ab7438f61c8ac5b98 the
+  librarian
+docs: >-
+  coordinator/postmortem-2026-10-28/evidence/haiku-and-row-816.md,
+  coordinator/postmortem-2026-10-28/evidence/row-816-recheck.md,
+  coordinator/postmortem-2026-10-28/evidence/scope-recheck.md,
+  coordinator/postmortem-2026-10-28/evidence/other-components-words.md,
+  coordinator/postmortem-2026-10-28/evidence/other-components-discussion.md,
+  coordinator/postmortem-2026-10-28/REPORT.md
+phases: 61
+kind: >-
+  a summary that loses what is on file, who reads what for the coordinator, a
+  question that frames the answer

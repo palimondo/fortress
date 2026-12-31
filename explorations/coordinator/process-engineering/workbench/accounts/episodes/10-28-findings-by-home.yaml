@@ -1,0 +1,143 @@
+episode: >-
+  Corrections of POSITIONS after a review: a workflow that can only write into
+  an entry's text put 21 of 30 findings there, and 8 belonged there; what
+  worked was to sort each finding by its home, the text, its history, FACTS or
+  nowhere, and by weight, and then one writer with the curator's comments
+when: 2026-10-28 to 2026-10-29
+matter: >-
+  A review of the project's basic decisions had brought 30 findings against 18
+  entries of POSITIONS. A first rewriting had been rejected whole. The curator
+  wanted the findings used all the same, by a tried process, as small
+  corrections, and written by a specialist and not by the coordinator.
+choice_of_tool: >-
+  The coordinator put three ways to the curator, taken from a worker's report,
+  each with a change to one of the two workflows that rewrite the record. The
+  curator asked whether it knew what these are for. It did not. A worker read
+  their documents and found that neither does this job. The clarity workflow
+  (`explorations/coordinator/tools/record-clarity/`) makes a text
+  understandable and refuses a change of meaning. The mining workflow
+  (`explorations/coordinator/positions-audit/`) corrects, but only from what
+  its own scouts find in the curator's words.
+
+  The coordinator then wanted the findings weighed against what the curator had
+  said. The curator stopped it: whether an entry is right follows from the
+  sources that the original team left, and not from the curator's words. A
+  worker who read the review itself settled it. The findings are readings of
+  the specification, the papers, the library and the code. So the steps of the
+  clarity workflow fit, if each finding's ground counts as a source.
+
+  Three short additions went into the workflow's own briefs, their wording
+  shown to the curator first. A run gets a file `findings.md` for each group of
+  entries, cut from the review's list by a script, word for word. The writer
+  corrects only what a finding names. The checker takes a finding's ground as a
+  source, and counts as a fault any change that no finding asks for and any
+  growth beyond need.
+first_try: >-
+  A pilot of four entries came first, since the curator wanted three or four
+  and not nine. Its texts held the grounds themselves, with dates and file
+  names, and one text more than doubled. Two more sentences went into the
+  briefs: an entry states the corrected reading and points to the fact or
+  report that holds its ground, and dates, counts and commits go to the
+  history. The pilot ran again and passed. The other 14 entries ran in the
+  night, under limits set beforehand: nothing enters the record, no entry grows
+  to twice its length, and the new texts do not score lower than the old ones
+  in the test of decisions. Together the 18 grew by 21 percent.
+
+  The curator read them entry by entry in the morning. By the second text they
+  saw a pattern: the findings were real, but a correction of what an entry
+  rests on does not change what a reader does, and belongs in the history.
+  Later they missed any judgement of weight: the review had been told to find
+  faults, and each one it found was written in.
+why: >-
+  The workflow has one output, the text of an entry. So a finding became text,
+  whatever it was. The curator sent a picture of a child's toy with a square
+  block at the round hole. A better brief for the writer cannot mend that. And
+  nobody had judged between the report of the review and the run: the
+  coordinator said that it had followed a worker's report to the letter.
+method: >-
+  1. Sort each finding by its home. Does it change what a reader of the entry
+  decides or requires? Then it goes into the text. Does it correct what the
+  entry rests on? Into the history. Is it a fact about the tree or the sources?
+  Into FACTS, with a pointer. Does the record hold it already, or does it need
+  the curator's word? No change. The 30 came out as 8, 7, 6 and 9. The night's
+  run had left the last 9 alone, and had written the 13 for the history and
+  FACTS into the texts with the 8.
+
+  2. Sort them again by weight, with one question: does a reader of the entry
+  decide or do something else because of it? 11 did, 16 were true and changed
+  nothing, 3 were quibbles. Of the 11, five waited for the curator and two went
+  to FACTS. Four needed new words in an entry.
+
+  3. Look up what decides a single entry. Three small searches did: what the
+  curator had said since September on what belongs in the library; whether the
+  fate of the compiler's file `CompilerSystem` at the switch-over had ever been
+  decided (it had not); and where a sentence came from that the run had cut.
+
+  4. One Opus writer gets the two sorts, the curator's sixteen comments, which
+  rule, and the three searches. Its brief names each entry with the least
+  change it needs, and says that no other changes. No date, count, commit or
+  path goes into an entry. It writes the lines for `record.py`, the notes for
+  the history, the two new facts, and old beside new for the page.
+
+  5. The workflow's own checker and cold reader go over it. The checker passed
+  14 of 16 and had two mended.
+worked: >-
+  The curator: "seems good to me, looks good to me". 16 entries changed and
+  grew by 2 percent together. Six of them only lost a pointer to P-26, the rule
+  that the original team's later word wins: it holds for every decision, so the
+  curator wanted it out as a reason in single ones. 7 corrections went into the
+  history, and 2 facts were new. Asked what had made it good, the coordinator
+  said that the sixteen comments were the content and the sorting the
+  container, and that the night's run had had the container wrong. The curator
+  found that it had been much labour to go through all points.
+
+  The test of decisions had passed the night's texts in 8 of 9 situations, by
+  the better of two readings. The ninth fell because of two sentences that the
+  run had added. As with the rejected rewriting, no check had found the wrong
+  form, only the curator's reading.
+
+  The two pilots, the runs of the night and their checks cost 5.9M tokens.
+open: >-
+  Two of the questions that needed the curator's word were answered and
+  recorded in the evening, and the others waited. The workflow still has one
+  output, and neither the sorting by home nor a judgement of weight stood in
+  the skill.
+from:
+  matter: 9a2ff971-c2a5.3,6,10 7d577551-3c32.4 547b57ab-f1dc.7
+  choice_of_tool: >-
+    71816b4c-a72a.1,2,3 2d648722-5a15.1,2 7c5fbcfc-8181.2,3,4 e222544f-0246.2,3
+    c975d55e-b31e.6,7,8 9972473f-9081.1 99e57c3e-815b.2 6e7d8446-761e.1,2
+    bc42d2ad-69e0.1
+  first_try: >-
+    1d8e3b65-8762.1 70578b41-27c7.2 4d5f7b57-0ac6.1 86afd921-34eb.2,3
+    011baa36-88fe.1,2,6 55eb9044-d517.2 78a61ddc-d7b1.1,2,3 b72e9694-0f70.3,4
+    a6e727d9-1780.2,3
+  why: 84a6c325-8c5d.2 a74cc150-d8fc.1,2 a589ee7a-2d55.1,3
+  method: >-
+    2b9bfafe-dab4.2,3 9222252f-bb81.1,2,3 5c83887a-7a82.1 c3a1fe74-e4df.1
+    9657e246-bbdf.6 6420b798-2518.1 14ba5877-4d30.1
+  worked: >-
+    8c822302-73d7.2,10 aa13d2c4-8356.2 822f1227-f09b.9 689d4109-6674.8,9,10
+    12cf38b8-88cb.1 55eb9044-d517.3
+  open: 7f50d3a4-74a1.1,2 5c83887a-7a82.4
+commits: >-
+  9a37e8401 the three additions, 9a2721125 the two sentences, 8c99e258e the
+  corrections in the record
+workers: >-
+  a0dd262a3f4348a8c the two sorts, aae62eaa1c448b84c a854920a6a07749f2
+  ab52cf6c27953ef56 the three searches, a2f00f10c940fe7d5 the writer,
+  aa4c945adb70bb20a the check, a9d24aff27e45e129 the cold read
+docs: >-
+  coordinator/postmortem-2026-10-28/evidence/findings-homes.md,
+  coordinator/postmortem-2026-10-28/evidence/findings-nature.md,
+  coordinator/postmortem-2026-10-28/evidence/tool-fit.md,
+  coordinator/postmortem-2026-10-28/evidence/brief-additions.md,
+  coordinator/postmortem-2026-10-28/evidence/brief-additions-2.md,
+  coordinator/postmortem-2026-10-28/evidence/run.md,
+  reviews/foundations/evidence/corrections/summary.md,
+  reviews/foundations/evidence/corrections/final/changes.md,
+  coordinator/postmortem-2026-10-28/REPORT.md
+phases: 61
+kind: >-
+  findings of a review brought into the record, a tool with one output, a
+  report followed without judgement

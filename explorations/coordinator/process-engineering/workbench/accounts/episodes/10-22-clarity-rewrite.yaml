@@ -1,0 +1,132 @@
+episode: >-
+  Clarity rewrite of POSITIONS and FACTS, by the clarity workflow: entries that
+  only somebody from the talk could follow were rewritten to read on their own,
+  with a cold reader, a check of the meaning and a judge that ends the rounds,
+  at the price of 80 and 60 percent more text
+when: 2026-10-22
+matter: >-
+  An audit had just proposed corrected texts for POSITIONS, the curator's
+  decisions, and the curator was to approve again what the entries say. They
+  could not. Read cold, the texts were "overly compressed", and to understand
+  them one had to know the conversation that had produced them. The same
+  rewriting was then asked for FACTS, what is established about the tree.
+wrong: >-
+  Entries pointed to an "answer 9" or an "item 44" of some past talk, and one
+  of these numbers meanwhile named another item. They gave rows of the gap
+  ledger as bare numbers. They said "the checker" or "the call" where two were
+  meant. What the curator requires stood in the same words as what the tree
+  already does.
+why: >-
+  By a review of Astra's, an assistant of another vendor whom the curator had
+  asked, taking the history out of an entry makes it shorter but not yet
+  understandable. Whether a text is true to its source is one check, and
+  whether it can be understood is another. The audit had made only the first,
+  and had to change as little as possible. For that reason even 19 sentences
+  that its own reader without the context had misread were left as they were.
+method: >-
+  1. The writer's brief: the title states the decision or the fact in plain
+  words, no broader than the body. Then come the conditions and limits, all of
+  them. Then the reason, only if the curator gave or accepted it, and for a
+  fact its evidence. What is built stands apart from what is decided. Each
+  call, checker and library is named. No handle of a past conversation stays.
+  For each pointer the writer decides first whether it belongs there. If it
+  does, it gets a few words on what it holds, so that a reader can decide
+  whether to follow it. If it only says where something came from, it goes to
+  the history. Under each entry the writer notes for the checkers "Meaning:
+  unchanged", or what has changed, and the source of each sentence.
+
+  An example from P-51. Before: "When the checker's attempts at a call keep
+  none, an argument that is a call with inferred static arguments is checked
+  again". After: "Take an outer call `f(g(x))`, whose argument is an inner call
+  `g(x)`. If none of the compiled checker's attempts at the call accepts
+  `f(g(x))` [...], the checker checks `g(x)` again".
+
+  2. A cold reader gets the new entries alone, and may read the core of the
+  worker skill. It writes for each entry what is decided, where it applies,
+  what it requires, what is unfinished, and which words it could not resolve.
+
+  3. A checker holds the entry and the cold reader's answers against the
+  sources, and sorts each failure before anybody mends it. A concept that the
+  reader lacks goes on a list of what the skill must define, and the entry does
+  not grow for it. Unclear wording is reworded. A doubt about the meaning goes
+  back to the source, or becomes a question for the curator.
+
+  4. The writer mends once. It is a session of its own that is resumed for
+  this, so it still knows what it had read: 61K tokens in the pilot, where a
+  fresh writer was estimated at 200K. It starts afresh when its context passes
+  400K tokens or its cache has gone cold.
+
+  5. After a second cold read a judge decides, once, whether an entry is
+  applied or held. A held entry keeps its old text, and its question goes to
+  the review queue, the list of what waits for the curator's word. In the pilot
+  the coordinator had been this judge. The curator asked for one in the
+  workflow, so that nothing loops and the coordinator is not needed.
+
+  6. For FACTS an assessor comes first, with six checks: scope, present
+  meaning, evidence, comprehension, one subject, and agreement with related
+  entries. Only what fails goes to the writer. Of 198 facts the assessors kept
+  42 as they were and sent 153 on. For 3 the evidence itself was unsettled, and
+  these were not reworded.
+
+  A pilot of ten entries came before the rest. The other POSITIONS entries went
+  in chunks of about nine, in four Workflow runs side by side, and then FACTS.
+  The script and the briefs lie in
+  `explorations/coordinator/tools/record-clarity/`.
+worked: >-
+  In the pilot the checker found three texts that said something else than the
+  curator had, and under all three the writer had noted that the meaning was
+  unchanged. So the writer's own word on that is no check. The ten entries grew
+  from 5.9K to 8.3K characters by the rewriting, and to 10.7K by the mending,
+  mostly through the words on each pointer and the conditions that the checker
+  had restored.
+
+  The curator found the tone good and accepted the growth as the price of
+  clarity. The judges applied 65 of the other 71 decisions and held 6, and held
+  13 facts. POSITIONS went from 44.5K to 79.8K characters, FACTS from 140K to
+  223K. In the afternoon, after some more changes, a fresh reader of all 81
+  decisions could tell in each what was decided. What a worker has to do was
+  clear in 53 and only partly in 28. It stumbled on "batch" and "rung", words
+  of the coordinator's planning that the worker skill did not define then, on
+  choices of agents that stood in a decision, and on parts that are not built
+  and name no row of the ledger.
+
+  The cost was 9.5M tokens written for POSITIONS. For FACTS it was 16.1M, where
+  9M had been estimated.
+open: >-
+  The length of an entry, near 600 characters, was "a check, not a cap", and
+  nothing bounded a group or a file. After the next full boot FACTS alone stood
+  for 84K tokens of context and POSITIONS for 26K. The test of decisions, by
+  which the coordinator's skill wants a consolidation to end, was not run, so
+  nobody knew whether a reader decides as well with the new texts as with the
+  old ones. The curator had listened to the pilot at double speed and answered
+  none of its questions, so these went to the review queue.
+from:
+  matter: 541bfa56-e676.4,5,6 5a89c027-142a.11
+  wrong: 541bfa56-e676.4 78987e80-dd90.1
+  method: >-
+    2b101094-fb9e.3,4,5 78987e80-dd90.1 76bc90a7-63f8.1,2,3 2ea8830b-6c0a.4,5
+    e6fd71b5-c64a.6,7,10 4b9b7d7d-f8be.2,3,4,5 a7dadc9b-e007.4 5e87d3ee-9fd7.2
+  worked: >-
+    cfffa889-c1b7.1 bdd6b891-c3f2.3 86924108-fc0b.2 5a89c027-142a.3,4,8
+    1f5a781a-7dc0.2,3 6551ce28-6e72.4,5 dfdd2ebe-ebbb.5
+  open: 8b1203e0-c714.1 5a89c027-142a.1,2
+commits: >-
+  6b560762f the pilot's ten entries, d56844991 the workflow, 913ba1cbf the
+  judge and the lasting writer, 265a60711 f1b427c16 POSITIONS, 0ae072be7
+  e06bd068e FACTS
+workers: a42b52ec7ea7046fe the cold read of all decisions at the end
+docs: >-
+  reviews/revival-record-synthesis.md,
+  coordinator/tools/record-clarity/README.md,
+  coordinator/tools/record-clarity/writer.md,
+  coordinator/tools/record-clarity/judge.md,
+  coordinator/positions-audit/clarity/evidence/pilot/check.md,
+  coordinator/positions-audit/clarity/evidence/pilot/entries.md,
+  coordinator/positions-audit/clarity/evidence/pilot/clean.txt,
+  coordinator/consolidation-2026-10-22/evidence/coldread-positions-final.md,
+  coordinator/postmortem-2026-10-20-record/REPORT.md,
+  coordinator/postmortem-2026-10-28/evidence/last-consolidation.md
+phases: 57
+kind: >-
+  text that only those who were there can follow, a cold reader and a check of
+  the meaning, a record that grows by being made clear

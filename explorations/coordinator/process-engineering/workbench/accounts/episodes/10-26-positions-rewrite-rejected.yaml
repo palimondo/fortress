@@ -1,0 +1,121 @@
+episode: >-
+  POSITIONS rewrite of 26 October, 13 entries, rejected whole: the clarity
+  workflow, proven four days before, was given a run brief that overrode its
+  own rules and made a judge's list the target; no pilot, no look at length or
+  dates, and a test of decisions that passed 12 of 12
+when: 2026-10-26 to 2026-10-28
+matter: >-
+  Before the switch-over, the step at which the compiled path takes over the
+  interpreter's library, the curator had ordered a review of the decisions that
+  the project stands on. Two entries of POSITIONS lacked a reason that the
+  coordinator needs. The curator agreed to reword them, asked for the clarity
+  workflow with its cold reader, and for a test whether a reader now decides
+  right. Further entries that a judgement by Fable, the largest model, would
+  flag were to follow. In the evening they opened the page with 13 new texts,
+  stopped after two, and asked how it had come to this.
+wrong: >-
+  The texts told history instead of stating what holds, with dates, counts and
+  numbers of batches that go out of date with the next change. They had grown
+  from 11.2K to 21.2K characters, one from 1.2K to 3.2K, where an entry is to
+  be near 600. Their register was not the plain one that the project writes in.
+  Nothing of them had entered the record. The run cost 2.7M tokens, against
+  1.5M estimated.
+why: >-
+  By the account of an Opus worker, corrected twice by the curator, the steps
+  up to the launch were all right. What went wrong stood in one text, the
+  coordinator's brief for the run.
+
+  The clarity workflow (`explorations/coordinator/tools/record-clarity/`)
+  rewrites an entry so that it can be understood, and its writer must "keep the
+  meaning". This job was to change the meaning. The coordinator had seen the
+  difference, since its brief begins with it, and did not tell the curator that
+  the tool does not fit. It built a hook into the workflow's script instead, by
+  which its own brief reached the writer, the round of mending, the checker and
+  the judge, with the sentence "Where they differ, this brief wins."
+
+  That brief made a list binding. The coordinator had asked Fable to list, for
+  each entry, what the new text must make the coordinator do. The list had up
+  to six points an entry, with dates and counts. The brief said that each text
+  must produce every point, that a missing point is a failure, and that the
+  year of each ground is to be given. So the checks, which should have held the
+  texts back, pushed them on. Of length it said "as short as the behaviours
+  allow".
+
+  A session just booted wrote this in minutes, eight after a compaction and
+  already at 466K tokens of context. Its plan came from before the compaction,
+  from the boot note, which the coordinator leaves for its next start and had
+  written at some 690K tokens, and from the summary, which marked the rewriting
+  as approved. It did not hold the plan against the record's own rules for an
+  entry, which say the opposite: near 600 characters, and a date goes to the
+  history.
+
+  The skill had not helped. It said of each tool that rewrites the record what
+  the tool does, and not for which job it is, and named none for correcting
+  entries after a review. What had made the last run good was not in it. The
+  rule to change as little as possible stood only in the brief of an older
+  tool. That the curator reads a first small part before the rest is written
+  stood nowhere.
+missed_by: >-
+  The test put four situations to a reader who had only the entries and the
+  skills. The new texts got 12 of 12 points and the old ones 10. It measures
+  decisions, and says nothing of length, register or history in a text. The
+  coordinator took it as an approval, and had not held the 13 texts against the
+  rules for an entry before it sent the page. The workflow's own last step, a
+  judge for each half of the entries, had let all 13 through. The curator saw
+  all texts at once, at the end.
+after_the_rejection: >-
+  Four proposals in two days were refused as well. First to keep two sentences
+  and drop the rest: the review had found a dozen real issues, and that work
+  was not to be thrown away. Then three new rules for the skill, which did not
+  touch the cause. Then a new process of five steps, although tried ones
+  existed. Then a list of corrections in the coordinator's own numbering, which
+  the curator could not read.
+
+  What helped was to ask first how the last good consolidation had worked,
+  which tools it had made, and what of it had reached the skills. Four workers
+  gathered the evidence. One mapped the documents on file, one took the days of
+  the failure, one the good run of 21 and 22 October, and one each change of
+  the tools and skills between the two. From their files an Opus worker wrote
+  the account. The curator corrected it: it had put its weight on whether the
+  widening from 2 to 13 entries was approved, and the question was what had
+  bent the brief. So a scout traced each instruction of that brief to its
+  origin. For the override, the hook and the order to give years it found no
+  other origin than the coordinator itself.
+done: >-
+  The hook was taken out, so that a run can give the workflow its data and no
+  rules. The 13 texts were dropped. By the curator's word Fable writes nothing
+  that goes into the record as it stands. That alone would not have helped
+  here, since Opus had written the texts, from Fable's list.
+open: >-
+  The corrections of the review were still to be made. Three changes to the
+  skill waited: each tool named by the job it is for, a run gets data and never
+  rules over the tool's briefs, and a pilot that the curator reads. So did a
+  proposal that the curator had found better than the first three rules: after
+  a compaction, check an inherited plan against the skill before acting on it,
+  and start nothing new just before one.
+from:
+  matter: f4f16b4c-ae56.1,2,3 79200d08-b659.4 c1458ac0-d0f4.1 1d6b399a-8f8c.1,2
+  wrong: 1d6b399a-8f8c.4,5,6 9dac55ce-be8e.1 ea1753e7-2505.9
+  why: >-
+    2b786d67-cbda.3,4 ea1753e7-2505.5,6 678d2547-f7ea.1,2 71c2c4e7-d431.7
+    cee366b7-c916.3,4 7c5fbcfc-8181.3
+  missed_by: 6807324b-0b52.1,2 ea1753e7-2505.7
+  after_the_rejection: >-
+    743c6e65-9079.1 947e18a7-ed61.1 23161b8d-b0ab.1,2 472fef2d-c812.1,2
+    9a2ff971-c2a5.3,9,10 8d581161-0a54.2,3,4 71c2c4e7-d431.2,9
+    2b786d67-cbda.2,4 d8042367-4389.4
+  done: b4db2b3e-f6b4.2 547b57ab-f1dc.9 0d6bace4-6230.2,3
+  open: 9a2ff971-c2a5.10 678d2547-f7ea.4,5 a9e87dc9-9b45.1
+commits: >-
+  bedc80b01 the hook, 18788035c the hook taken out, d9ca11c4a the corrected
+  account
+docs: >-
+  coordinator/postmortem-2026-10-28/evidence/account.md,
+  coordinator/postmortem-2026-10-28/evidence/brief-genesis.md,
+  coordinator/postmortem-2026-10-28/evidence/last-consolidation.md,
+  coordinator/postmortem-2026-10-28/REPORT.md,
+  reviews/foundations/evidence/rewrite/run-brief.md
+phases: 61
+kind: >-
+  a brief that overrides a proven tool, a list taken as the target, a test that
+  measures something else, a plan carried over a compaction

@@ -1,0 +1,102 @@
+episode: >-
+  Drafted changes shown to the curator unsorted: 24 edits of POSITIONS after a
+  cold read were put on a page in the order of their numbers, and most changed
+  nothing that matters; sorted by what each does, nine were left to look at.
+  Beside it a settled rule on pointers was asked again, at 579K tokens of
+  context
+when: 2026-10-22
+matter: >-
+  All entries of POSITIONS, the curator's decisions, had been rewritten that
+  day so that each reads on its own. A fresh reader found 28 of the 81 only
+  partly clear: they used words of the coordinator's planning, held choices
+  that an agent had made, named a part that is not built and no row of the gap
+  ledger for it, or were simply hard to follow. The coordinator had a worker
+  draft mendings for 24 of them. The other four waited for an answer of the
+  curator's anyway.
+wrong: >-
+  The curator read the first five drafts, before and after, and saw no change,
+  "one shade of gray to a different shade of gray". They asked what factual
+  difference these edits make. Two of the five only named a new row, two
+  explained a word, and one corrected a wrong pointer.
+
+  Before that, the talk about the page had gone astray. The curator asked which
+  way a fact and a decision point to each other. The coordinator put this to
+  them as an open question with two options, although it had been settled five
+  hours earlier. It then named as a rule in force that a decision never points
+  to a fact, while 24 of the 81 did. Asked for the rules of the record, it
+  wrote two long messages with terms and rules of its own among those that
+  stood. The curator approved nothing of all this.
+why: >-
+  The brief for the drafts told the worker to mend what the reader had named,
+  and to draft a row for each missing part. It did not ask what a change is
+  worth, and neither did the coordinator. It put the drafts on the page as they
+  came, and said later that to judge them first had been its job. A second
+  worker had checked them, but only for whether they are true to the curator's
+  words. That check found faults in 7, which were mended.
+
+  For the rest the curator blamed the full context. The coordinator said that
+  it had asked again by mistake. The claim about the rule came from a line of
+  the skill, which it had not held against the entries.
+done: >-
+  1. The coordinator sorted the drafts by what each one does. 3 mended a
+  statement that was false, 5 took an agent's choice out of a decision, and one
+  needed the curator's word. The rest only named a missing row or changed the
+  wording. So 24 changes to look at became 9.
+
+  2. The curator asked what a new row would help. The coordinator then held the
+  eight drafted rows against what was on file. 3 repeated what the skill, the
+  ledger or PLAN already said, and were dropped. The other 5 told of something
+  that a worker can test and repair, and were filed.
+
+  3. To find what had been settled on the pointers, the coordinator searched
+  the transcript for the curator's words, at the curator's demand, and had the
+  answer in a minute.
+
+  4. After a compaction it wrote the rules of the record anew, as six short
+  ones, each with its purpose. One of them was still false, the one on
+  pointers, and the curator saw it by an entry on the page. In the end two
+  sentences went into the skill, shown word for word first: a decision may
+  point to a fact that it rests on; and a choice that a worker landed without
+  the curator's word is a fact, which says that a worker chose it, and the item
+  in the review queue names that fact.
+worked: >-
+  In the evening the curator had no capacity left to review anything, and let
+  all drafts be applied, as better than what stood. 22 decisions changed, and
+  three facts took over the choices of agents. Two decisions stayed as they
+  were, since their draft had only named a row that was dropped. The page then
+  showed each change as it had landed, for a later look.
+open: >-
+  The nine that did more than change the wording waited in the review queue as
+  items 268 to 276, each with the coordinator's choice as the default. The
+  curator had seen how remarks of theirs become "words of gospel" in POSITIONS,
+  and said that none of that day's answers is a decision. That drafts are
+  sorted by their effect before they are shown stood in no rule.
+from:
+  matter: dfdd2ebe-ebbb.5 5296f5ad-c535.4,9,10
+  wrong: >-
+    ad1f77a5-693a.1 c9bde7cd-d2f5.2 0ca9860d-81f8.1 344661a4-4cc1.6
+    015ee3c3-eee3.3 294891a5-27e7.3 8c750d0e-78aa.2,3 c53b3adb-ed1c.1,2
+    1d03c2c8-f706.2
+  why: >-
+    c9bde7cd-d2f5.1,3 92ce48eb-83b7.2 015ee3c3-eee3.1 294891a5-27e7.4
+    8c750d0e-78aa.3
+  done: >-
+    c9bde7cd-d2f5.4,6 3c5d349f-bb6b.1,3 8ad5e56f-5505.4 c503768b-8b4a.2
+    0e4dfed3-35ff.2 294891a5-27e7.3 e063a99b-0bbb.2 8c750d0e-78aa.2
+    4d138864-632b.4,5 d182959d-df6a.2
+  worked: 8ac43f89-6864.1,2 4d138864-632b.1,2
+  open: 0e4dfed3-35ff.1 4d138864-632b.3 68b4b67f-a6f7.5,8
+commits: >-
+  4d7df29c3 the 22 decisions and three facts, caaf4f13f the two sentences in
+  the skill
+workers: >-
+  a42b52ec7ea7046fe the cold read, a86016e90a1b1a8e5 the 24 drafts,
+  a0c8e86e98e0b6cfe their check
+docs: >-
+  coordinator/consolidation-2026-10-22/evidence/coldread-positions-final.md,
+  coordinator/consolidation-2026-10-22/evidence/positions-followup/check.md,
+  coordinator/postmortem-2026-10-20-record/REPORT.md
+phases: 58
+kind: >-
+  drafts shown to the curator unsorted, a settled question asked again, a full
+  context
