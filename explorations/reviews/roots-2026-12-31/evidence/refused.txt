@@ -1,0 +1,5 @@
+# Rows, by their claims, in which the compiled checker refuses or stops at a program that is valid, or that walk runs and nobody has called wrong,
+# with walk running it. Once walk runs the checker, these are gaps of both paths. The checker's, then the shared phase that it calls, then the library's.
+77 78 307 405 482 546 682 683 694 712 714 769 805 813 817 835 1007 1032 1048 1071 1072 1081 1093 1243 1277 1282 1294 1297 1301 1331 1362 1370 1407 1432 1454 1553 1569 1581 1624 1634 1655 1670 1674 1713 1716 1737 1755 1760 1768 1769 1791 1805 1817 1825 1829 1830 1841 1846 1847 1849 1852
+1480
+661 1000 1159 1233 1273 1283 1448 1660

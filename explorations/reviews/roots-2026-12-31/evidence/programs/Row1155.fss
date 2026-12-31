@@ -1,0 +1,5 @@
+component Row1155
+export Executable
+f(x: Any): String = "any"
+run(): () = println(f((×)))
+end

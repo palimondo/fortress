@@ -1,0 +1,5 @@
+component Row112
+export Executable
+value object V(var x: ZZ32) end
+run(): () = do a = V(1); b = a; a.x := 2; println(a.x " " b.x) end
+end

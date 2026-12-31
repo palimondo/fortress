@@ -1,0 +1,9 @@
+component Row164
+export Executable
+apply(f: String -> ZZ32, v: String): String = "to ZZ32"
+apply(f: String -> String, v: String): String = "to String"
+run(): () = do
+  println("typed " apply(fn (x: String): String => x, "a"))
+  println("untyped " apply(fn x => x, "a"))
+end
+end

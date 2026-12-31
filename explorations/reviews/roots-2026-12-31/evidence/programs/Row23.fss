@@ -1,0 +1,5 @@
+component Row23
+export Executable
+f[\nat n\](a: RR64[n]): ZZ32 = n
+run(): () = println("n is " f(array[\RR64\](3).fill(1.5)))
+end

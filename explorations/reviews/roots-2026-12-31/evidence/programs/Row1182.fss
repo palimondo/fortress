@@ -1,0 +1,7 @@
+component Row1182
+export Executable
+object A(n: ZZ32) end
+opr juxtaposition(a: A, b: A): A = A(100 a.n + b.n)
+opr juxtaposition(a: A, b: A, c: A): A = A(1000 + a.n + b.n + c.n)
+run(): () = do a = A(1); b = A(2); c = A(3); println("got " (a b c).n) end
+end

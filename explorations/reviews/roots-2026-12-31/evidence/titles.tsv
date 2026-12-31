@@ -1,0 +1,50 @@
+arity	how many values a call hands over: a pair as one value or two, (), a parameter of any number of values
+where	whether a condition of a where clause holds, and what its variable stands for
+numeral	what a numeral, or a constant computed from numerals, becomes where it stands
+kind	what a static argument is that is no type: an operator or a boolean, at each place that reads static arguments
+arm	at which static arguments the run time's dispatch runs a generic declaration, if at all
+members	what a type gives its values: which methods it has, and which are overridden
+scope	which declarations a name means after the imports, and which of them are compared with one another
+branch	what type an expression has that chooses among values: if, typecase, label, a binding of several names
+objexpr	an object expression, checked and compiled apart from a declared object
+hidden	a method that its trait's api does not declare
+runname	what a type or an instance is called at run time, and what stands under the name
+native	which Java helper a binding may name, and how a value crosses to it
+numbertype	which types count as numbers in the library's own functions, by a list of names
+ordered	whether the elements of a collection have to be ordered
+text16	what one character of a string or a file is
+arraytype	what the written type T[n] or T^n is under walk
+tree	what a rewriting of the program leaves out or decides again: case, ascription, contracts
+walkload	walk's own check of a program at load, beside the compiled checker's
+walkinfer	walk's own reading of static arguments from the values, beside the checker's from the types
+walkchoice	walk's choice among generic methods
+walkresult	a declared result type, which walk does not apply
+oldlib	the compiler's old library
+toplevel	when a variable at the top level gets its value
+store	what an atomic block and the array's store keep
+infer	what the checker's inference finds for a type parameter
+overrule	the checker's rules of overloading, at single forms
+hierarchy	the checker's rules of extends, comprises and excludes, at single forms
+reference	a generic or overloaded function given as a value
+assume	an assumption or an ascription of a type, asif and typed
+export	whether a component gives what its api declares
+constructor	a function of an object's name beside its constructor
+untyped	a parameter whose type is not written
+variance	covariant and contravariant
+rule	a rule of the language that nothing asks for
+pattern	a typecase clause's tuple of names
+walkscope	in which surroundings walk reads a generic method or a local function
+paste	an array literal put together from arrays, under walk
+message	the text of an error
+place	the place that an error names
+parser	a form that the parser reads wrongly
+dsl	grammars and their templates
+library	single faults of the library
+libraryapi	what a library's api leaves out or its text gets wrong
+clash	two files of the library declare one name
+unbuilt	never built
+apitool	the text that fortress api writes
+fortify	the typesetter
+tool	the harness and the commands
+text	a wrong text, test or setting, or sources that disagree
+single	no group

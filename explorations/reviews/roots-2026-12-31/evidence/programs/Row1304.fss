@@ -1,0 +1,8 @@
+component Row1304
+export Executable
+object Ob
+  getter g(): ZZ32 = 1
+  setter g(v: String): () = ()
+end
+run(): () = println(Ob.g)
+end

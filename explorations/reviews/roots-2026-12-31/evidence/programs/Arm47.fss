@@ -1,0 +1,9 @@
+component Arm47
+export Executable
+both[\T extends Object\](a: T, b: T): String = "the generic one"
+both(a: Any, b: Any): String = "anything"
+run(): () = do n: Any = 3; s: Any = "s"; m: Any = 4
+  println("both(n, m) " both(n, m))
+  println("both(n, s) " both(n, s))
+end
+end

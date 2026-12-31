@@ -1,0 +1,6 @@
+component Row1588
+export Executable
+pk[\nat n\](x: ZZ32): ZZ32 where { n > 5 } = 1
+pk[\nat n\](x: Number): ZZ32 = 2
+run(): () = println("got " pk[\3\](0))
+end

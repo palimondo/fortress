@@ -1,0 +1,139 @@
+row	program	compile	run	first words of the refusal or the output
+23	programs/Row23.fss	refused	-	Row23.fss:4:29-54: Could not check call to function f - [\nat n\]Array1[\RR64,0,n\]->ZZ32 is not applicable to an argument of type Array[\RR64,ZZ32\]. File Row23.fss has 1 error.
+24	programs/Row24.fss	refused	-	Desugaring MatrixType at Row24.fss:3.6 to TraitType is not yet supported. File Row24.fss has 1 error.
+91	programs/Row91.fss	refused	-	Row91.fss:4:67-71: No such method B.f. File Row91.fss has 1 error.
+104	programs/Row104.fss	refused	-	Exception in thread "main" com.sun.fortress.exceptions.CompilerError: Row104.fss:3:41-50: Can't compile ArrayElements at Row104.fss:3.41 at com.sun.fortress.compiler.codegen.CodeGen.sayWhat(CodeGen.ja
+112	programs/Row112.fss	compiled	ran	2 2
+164	programs/Row164.fss	refused	-	Row164.fss:3:1-55: Row164.fss:4:1-59: Invalid overloading of apply in component Row164: (String->String, String)->String @ Row164.fss:4:1-59 and (String->ZZ32, String)->String @ Row164.fss:3:1-55 File
+258	programs/Row258.fss	refused	-	Row258.fss:3:15-19: Function body has type (NaturalNumeral[\1,10,1\], NaturalNumeral[\1,10,2\]), but declared return type is Object. Row258.fss:4:16-27: Right-hand side has type Object, but left-hand 
+371	programs/Row371.fss	refused	-	Row371.fss:5:23: Type Both excludes A but it extends A. Row371.fss:5:23: Types A and B exclude each other. Both must not extend them. Row371.fss:5:26: Type Both excludes B but it extends B. Row371.fss
+387	ProjectFortress/tests/XXXCoercionReturnRungC.fss	compiled	ran	REACHED PASS
+407	programs/Row407.fss	compiled	ran	loaded
+416	ProjectFortress/tests/XXXNatSizeExclusionWalk.fss	compiled	ran	PASS
+430	ProjectFortress/tests/XXXInheritedOverload.fss	refused	-	XXXInheritedOverload.fss:25:3-28: XXXInheritedOverload.fss:29:3-28: Invalid overloading of a in object O: (T1, Sub1, Base)->ZZ32 @ XXXInheritedOverload.fss:25:3-28 and (T2, Base, Sub2)->ZZ32 @ XXXInhe
+513	ProjectFortress/tests/XXXCoercionOwnStaticRungK.fss	compiled	ran	REACHED PASS
+539	ProjectFortress/tests/XXXOverloadExistentialMeetWalk.fss	compiled	ran	PASS
+551	ProjectFortress/tests/XXXComprisesLibraryTraitUnlistedExtender.fss	refused	-	XXXComprisesLibraryTraitUnlistedExtender.fss:6:1-8:2: Invalid comprises clause: FortressLibrary.AnyIntegral has a comprises clause but its immediate subtype Value is not eligible to extend it. XXXComp
+555	programs/Row555.fss	refused	-	Row555.fss:10:21-38: Could not check call to function same - [\T extends Cmp[\T\]\](T, T)->String is not applicable to an argument of type (Apple, Cherry). File Row555.fss has 1 error.
+587	ProjectFortress/tests/XXXInferUntypedLambdaResultWalk.fss	compiled	ran	PASS
+589	ProjectFortress/tests/XXXDispatchTwoCommonParentsWalk.fss	compiled	ran	PASS
+591	ProjectFortress/tests/XXXInferSeveralBoundsWalk.fss	compiled	stopped	java.lang.Error: java.lang.Error: Unable to read serialized data for Intersection??, recommend you delete the Fortress bytecode cache and relink at java.base/jdk.internal.reflect.DirectConstructorHand
+597	ProjectFortress/tests/XXXComprisesObjectExpressionUnlisted.fss	refused	-	XXXComprisesObjectExpressionUnlisted.fss:17:9-34: Invalid comprises clause: S has a comprises clause but an object expression that extends it is not a subtype of a type it lists. XXXComprisesObjectExp
+598	ProjectFortress/tests/XXXComprisesListedTypeExtendsEachInstance.fss	refused	-	XXXComprisesListedTypeExtendsEachInstance.fss:7:1-35: Invalid comprises clause: IntE is included in the comprises clause of Expr but IntE does not extend Expr[\T\]. XXXComprisesListedTypeExtendsEachIn
+611	ProjectFortress/tests/XXXFunctionalMethodMeetOperator.fss	refused	-	XXXFunctionalMethodMeetOperator.fss:10:3-33: XXXFunctionalMethodMeetOperator.fss:7:3-33: Invalid overloading of || in object Vo: (S, ZZ32)->ZZ32 @ XXXFunctionalMethodMeetOperator.fss:7:3-33 and (T, ZZ
+612	ProjectFortress/tests/XXXInferAboveBoundMentionsParamWalk.fss	compiled	ran	PASS
+613	ProjectFortress/tests/InferLoneBoundMentionsParamWalk.fss	compiled	stopped	FAIL: J9/0:BoxU[Any] =/= J11/0:BoxU[Fruit]; over an Apple, a Pear and a Pear walk gives S the arguments' narrowest named common supertype Fruit FortressException: class fortress.FortressLibrary$FailCa
+615	ProjectFortress/tests/FunctionalMethodOverrideOtherPathWalk.fss	refused	-	FunctionalMethodOverrideOtherPathWalk.fss:10:3-41: FunctionalMethodOverrideOtherPathWalk.fss:7:3-30: Invalid overloading of tag in object Dio: (S, ZZ32)->ZZ32 @ FunctionalMethodOverrideOtherPathWalk.f
+616	ProjectFortress/tests/XXXInferAboveTwoBoundsWalk.fss	compiled	stopped	java.lang.Error: java.lang.Error: Unable to read serialized data for Intersection??, recommend you delete the Fortress bytecode cache and relink at java.base/jdk.internal.reflect.DirectConstructorHand
+663	ProjectFortress/tests/OpenTupleDispatchWalk.fss	refused	-	OpenTupleDispatchWalk.fss:13:9-15: Could not check call to function Holder - [\T extends StandardTotalOrder[\T\]\]()->Holder[\T\] is not applicable to an argument of type (). File OpenTupleDispatchWal
+665	ProjectFortress/tests/XXXAbstractMethodUndefinedGenericWalk.fss	refused	-	This domain: ZZ32 Concrete methods and domains: List() More specific concrete methods and domains: List() Domain union of List() is BottomType Domain ZZ32 is not a subtype of BottomType XXXAbstractMet
+697	ProjectFortress/tests/XXXReturnRuleObjectParamWalk.fss	refused	-	XXXReturnRuleObjectParamWalk.fss:10:1-21: XXXReturnRuleObjectParamWalk.fss:11:1-22: For m1, the return type of (C, C)->B @ XXXReturnRuleObjectParamWalk.fss:11:1-22 should be a subtype of the return ty
+705	ProjectFortress/tests/XXXInferCallArgumentWalk.fss	compiled	ran	REACHED PASS
+716	ProjectFortress/tests/XXXUnwrittenEmptyFloatSumUntypedWalk.fss	compiled	ran	PASS
+717	ProjectFortress/tests/XXXNestedComprehensionObjectElementsWalk.fss	compiled	ran	PASS
+728	ProjectFortress/tests/XXXAbstractMethodGenericBodyWalk.fss	compiled	ran	
+735	ProjectFortress/tests/XXXDottedMethodMeetInheritedWalk.fss	refused	-	XXXDottedMethodMeetInheritedWalk.fss:10:3-15: XXXDottedMethodMeetInheritedWalk.fss:7:3-8:1: Invalid overloading of g in object O: T1->ZZ32 @ XXXDottedMethodMeetInheritedWalk.fss:7:3-8:1 and T2->ZZ32 @
+754	ProjectFortress/tests/XXXComprisesWhereBoundExtender.fss	refused	-	XXXComprisesWhereBoundExtender.fss:7:1-46: Invalid comprises clause: AnyNumBox has a comprises clause but its immediate subtype NBox is not eligible to extend it. File XXXComprisesWhereBoundExtender.f
+755	ProjectFortress/tests/XXXWhereVariableMemberWalk.fss	compiled	ran	
+762	ProjectFortress/tests/XXXTraitBoundGenericMethod.fss	compiled	ran	REACHED PASS
+774	ProjectFortress/tests/XXXConditionalExtensionTypeTestWalk.fss	compiled	stopped	FAIL: Boolean: true =/= Boolean: false; a box of integers does not show, since ZZ32 does not extend Shows FortressException: class fortress.FortressLibrary$FailCalled with string FAIL: Boolean: true =
+777	ProjectFortress/tests/XXXWhereBoundDottedCallWalk.fss	refused	-	XXXWhereBoundDottedCallWalk.fss:12:21-49: Method Holder[\String\].showIt is not applicable: its where clause requires String to extend Shows. File XXXWhereBoundDottedCallWalk.fss has 1 error.
+778	ProjectFortress/tests/XXXWhereVariableScopeWalk.fss	compiled	ran	
+779	ProjectFortress/tests/XXXGenericFunctionalMethodsNestedWalk.fss	compiled	ran	PASS
+785	programs/Row785.fss	compiled	ran	got 1
+787	ProjectFortress/tests/XXXGenericPairWhereExcludesTogetherWalk.fss	compiled	ran	PASS
+788	ProjectFortress/tests/XXXGenericObjectInstanceBesidePlainWalk.fss	refused	-	XXXGenericObjectInstanceBesidePlainWalk.fss:8:1-48: XXXGenericObjectInstanceBesidePlainWalk.fss:9:1-44: Invalid overloading of g in component XXXGenericObjectInstanceBesidePlainWalk: (Box[\ZZ32\], Any
+806	ProjectFortress/tests/XXXIndexBesideTupleOverloadWalk.fss	refused	-	XXXIndexBesideTupleOverloadWalk.fss:10:1-34: XXXIndexBesideTupleOverloadWalk.fss:9:1-29: Invalid overloading of h in component XXXIndexBesideTupleOverloadWalk: (Foo, Foo)->String @ XXXIndexBesideTuple
+833	ProjectFortress/tests/XXXCoercionStaticRungC.fss	compiled	ran	REACHED PASS
+843	ProjectFortress/tests/XXXListMapPairFunctionWalk.fss	compiled	ran	PASS
+846	ProjectFortress/tests/NativeGlueNonFlatStringWalk.fss	compiled	stopped	FAIL: Implementation should not invoke builtinPrimitive com.sun.fortress.interpreter.glue.prim.StringPrim$GetEnvironment FortressException: class fortress.FortressLibrary$FailCalled with string FAIL: 
+864	ProjectFortress/tests/NativeHelperUncarriedSelfGenericObjectWalk.fss	refused	-	NativeHelperUncarriedSelfGenericObjectWalk.fss:6:17-96: Native helper com.sun.fortress.nativeHelpers.simpleConcatenate.nativeStrlen: no Java type carries Box[\T\], the type of self. File NativeHelperU
+868	ProjectFortress/tests/XXXWhereVariableMethodWalk.fss	compiled	stopped	java.lang.NoClassDefFoundError at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62) at java.base/java.lang.reflect.Constructor.newInst
+869	ProjectFortress/tests/XXXWhereVariableObjectWalk.fss	compiled	ran	
+870	ProjectFortress/tests/XXXGenericMethodTraitWhereWalk.fss	compiled	ran	
+893	ProjectFortress/tests/XXXSelfTypeExtenderOtherTypeWalk.fss	refused	-	XXXSelfTypeExtenderOtherTypeWalk.fss:13:34-42: Bad extends AddG[\Rr\], whose self parameter is Rr, but Bad is not a subtype of Rr. XXXSelfTypeExtenderOtherTypeWalk.fss:18:13-14: Ambiguous call to oper
+919	ProjectFortress/tests/XXXAsIfBoundWalk.fss	compiled	ran	
+922	ProjectFortress/tests/XXXAsIfGenericMethodWalk.fss	refused	-	Exception in thread "main" com.sun.fortress.exceptions.CompilerError: XXXAsIfGenericMethodWalk.fss:14:17-43: Can't compile a type assumption at the receiver of a generic method yet node = MethodInvoca
+936	ProjectFortress/tests/XXXComprisesCoverNestedWalk.fss	compiled	ran	PASS
+1008	ProjectFortress/tests/XXXReductionDeclaredTypeMethodWalk.fss	compiled	ran	PASS
+1018	ProjectFortress/tests/XXXGenericFunctionAtTypeParameterWalk.fss	refused	-	XXXGenericFunctionAtTypeParameterWalk.fss:11:28-37: Right-hand side has type Array1[\RR64,0,3\], but declared type is Vector[\RR64,3\]. File XXXGenericFunctionAtTypeParameterWalk.fss has 1 error.
+1020	ProjectFortress/tests/XXXLocalGenericFunctionWalk.fss	refused	-	Exception in thread "main" com.sun.fortress.exceptions.CompilerError: XXXLocalGenericFunctionWalk.fss:8:5-25: Can't compile a local function with static parameters of its own yet node = loc[\T\](x:T):
+1023	ProjectFortress/tests/XXXTopLevelVarForwardRead.fss	compiled	ran	
+1027	ProjectFortress/tests/XXXInitializerCallReadsLaterMutableWalk.fss	compiled	ran	
+1036	ProjectFortress/tests/XXXGenericFunctionArrowReturnWalk.fss	refused	-	XXXGenericFunctionArrowReturnWalk.fss:12:24-32: Could not check function application - Vector[\RR64,3\]->Vector[\RR64,3\] is not applicable to an argument of type Vector[\RR64,2\]. File XXXGenericFunc
+1044	ProjectFortress/tests/XXXGenericBesidePlainObjectNoReturnTypeWalk.fss	refused	-	XXXGenericBesidePlainObjectNoReturnTypeWalk.fss:6:1-40: XXXGenericBesidePlainObjectNoReturnTypeWalk.fss:7:1-22: For pick, the return type of NN32->String @ XXXGenericBesidePlainObjectNoReturnTypeWalk.
+1049	programs/Row1049.fss	refused	-	Row1049.fss:4:1-23: Row1049.fss:5:1-50: For ident, the return type of Circle->Circle->Circle->Circle @ Row1049.fss:5:1-50 should be a subtype of the return type of [\T\]T->T @ Row1049.fss:4:1-23 File 
+1083	ProjectFortress/tests/XXXArrowCoercionFnArgument.fss	compiled	ran	
+1085	ProjectFortress/tests/XXXVarargsSpreadArgument.fss	compiled	stopped	FAIL: ZZ32: 1 =/= ZZ32: 3; count(1, ys...) with two elements in ys FortressException: class fortress.FortressLibrary$FailCalled with string FAIL: ZZ32: 1 =/= ZZ32: 3; count(1, ys...) with two elements
+1146	ProjectFortress/tests/XXXImportedCoverExportedWalk.fss	compiled	stopped	The parts of XXXImportedCoverExportedWalk do not fit together, so it is not run. XXXImportedCoverExportedWalk needs ImportedCoverExportedChoose, which is not compiled. XXXImportedCoverExportedWalk nee
+1147	ProjectFortress/tests/XXXImportsDuplicateSignatureWalk.fss	refused	-	ImportsDuplicateSignatureA.fsi:3:1-4:1: ImportsDuplicateSignatureZ.fsi:3:1-4:1: There are multiple declarations of pick with the same parameter type: ZZ32 File XXXImportsDuplicateSignatureWalk.fss has
+1155	programs/Row1155.fss	refused	-	Row1155.fss:4:24: Wrong number or kind of static arguments for function: BY File Row1155.fss has 1 error.
+1157	ProjectFortress/tests/XXXOprParamMethodWalk.fss	compiled	ran	
+1164	programs/Row1164.fss	compiled	ran	two
+1182	programs/Row1182.fss	compiled	ran	got 10203
+1214	ProjectFortress/tests/XXXOverrideNothingConditionalExtensionWalk.fss	refused	-	XXXOverrideNothingConditionalExtensionWalk.fss:10:3-37: Invalid override of f in object H: (H[\T\], String)->String @ XXXOverrideNothingConditionalExtensionWalk.fss:10:3-37 has the modifier override a
+1220	programs/Row1220.fss	compiled	stopped	java.lang.NoClassDefFoundError at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62) at java.base/java.lang.reflect.Constructor.newInst
+1221	programs/Row1221.fss	compiled	ran	method
+1236	programs/Row1236.fss	refused	-	Exception in thread "main" com.sun.fortress.exceptions.CompilerError: Row1236.fss:4:3-71: Can't compile a local function with static parameters of its own yet node = kind[\T\](v:Any):String at com.sun
+1267	ProjectFortress/tests/XXXOnDemandImportsMeetWalk.fss	refused	-	OnDemandImportsMeetWalkA.fsi:6:1-7:1: OnDemandImportsMeetWalkZ.fsi:4:1-5:1: Invalid overloading of pick in component XXXOnDemandImportsMeetWalk: OnDemandImportsMeetWalkA.S->String @ OnDemandImportsMee
+1268	ProjectFortress/tests/XXXGenericMethodSameBoundsDuplicateWalk.fss	refused	-	XXXGenericMethodSameBoundsDuplicateWalk.fss:6:5-41: XXXGenericMethodSameBoundsDuplicateWalk.fss:7:5-41: There are multiple declarations of m with the same parameter type: (A) File XXXGenericMethodSame
+1269	ProjectFortress/tests/XXXGenericTraitMethodsReturnRuleAtLoadWalk.fss	refused	-	XXXGenericTraitMethodsReturnRuleAtLoadWalk.fss:10:5-51: XXXGenericTraitMethodsReturnRuleAtLoadWalk.fss:9:5-47: For which, the return type of [\S, U extends Round\](Holds[\S\], U)->Round @ XXXGenericTr
+1270	ProjectFortress/tests/XXXGenericMethodSharedKeyMeetWalk.fss	compiled	ran	
+1271	ProjectFortress/tests/XXXGenericMethodReceiverEqualDomainWalk.fss	compiled	ran	
+1272	ProjectFortress/tests/XXXGenericMethodBoundUnimportedApiWalk.fss	compiled	stopped	The parts of XXXGenericMethodBoundUnimportedApiWalk do not fit together, so it is not run. XXXGenericMethodBoundUnimportedApiWalk needs BoundUnimportedApiOuter, which is not compiled. To compile what 
+1289	ProjectFortress/tests/XXXGenericMethodBesidePlainAtTraitWalk.fss	compiled	ran	
+1290	ProjectFortress/tests/FunctionalMethodStaticArgsWalk.fss	compiled	ran	
+1291	ProjectFortress/tests/XXXTraitGenericOverrideWalk.fss	compiled	ran	
+1304	programs/Row1304.fss	refused	-	Row1304.fss:4:3-22: The parameter type of a setter must be the same as the return type of a getter with the same name, if any. File Row1304.fss has 1 error.
+1305	programs/Row1305.fss	refused	-	Row1305.fss:4:3-22: Row1305.fss:7:3-24: For m, the return type of (Ob, ZZ32)->Number @ Row1305.fss:7:3-24 should be a subtype of the return type of (T, ZZ32)->ZZ32 @ Row1305.fss:4:3-22 File Row1305.fs
+1311	ProjectFortress/tests/XXXImportsReturnRuleWalk.fss	refused	-	ImportsReturnRuleA.fsi:6:1-7:1: ImportsReturnRuleB.fsi:4:1-5:1: For choose, the return type of ImportsReturnRuleA.V->String @ ImportsReturnRuleB.fsi:4:1-5:1 should be a subtype of the return type of I
+1313	ProjectFortress/tests/XXXWhereBoundOwnParamMethodCallWalk.fss	refused	-	XXXWhereBoundOwnParamMethodCallWalk.fss:11:11-20: Could not check method invocation Holder.m - [\T extends A\]T->ZZ32 is not applicable to an argument of type Ob. File XXXWhereBoundOwnParamMethodCallW
+1317	explorations/reviews/numeral-places-audit/walk/NpIf.fss	compiled	ran	if.1 y: RR64 = if 1 else 2: RR64 1.0 if.2 y: QQ = if 0.5 else 1: QQ 1/2 if.3 y = if 4 else 5.5: RR64 4.0 if.4 y = if 1 else 3000000000: ZZ64 1 if.5 fi(true): RR64 = if 1 else 2: RR64 1.0 if.6 takeR(if
+1318	ProjectFortress/tests/XXXTupleAssignNumeralsWalk.fss	compiled	ran	
+1338	explorations/compile-ladder/plan-39/probes/static-hyperparameters/ShpPlainArity.fss	refused	-	ShpPlainArity.fss:8:13-21: Could not check call to function pick - (Vector[\ZZ32,3\], ZZ32, ZZ32, ZZ32)->ZZ32 is not applicable to an argument of type (Vector[\ZZ32,3\], NaturalNumeral[\1,10,1\]). Fil
+1367	ProjectFortress/tests/XXXGenericArmOprWalk.fss	compiled	stopped	FAIL: ZZ32: 1 =/= ZZ32: 3; overloading.tex, section "Overloading Resolution": the opr arm takes an OpBox FortressException: class fortress.FortressLibrary$FailCalled with string FAIL: ZZ32: 1 =/= ZZ32
+1393	ProjectFortress/tests/XXXGenericFunctionalMethodWhereAtCallWalk.fss	compiled	stopped	java.lang.ClassFormatError: Duplicate field name "\=hf?0??Arrow?fortress\|FortressBuiltin\%Object,fortress\|FortressLibrary\%String??table" with signature "Lcom.sun.fortress.runtimeSystem.BAlongTree;"
+1394	ProjectFortress/tests/XXXWhereDroppedRedeclarationRefusedWalk.fss	refused	-	XXXWhereDroppedRedeclarationRefusedWalk.fss:10:5-52: XXXWhereDroppedRedeclarationRefusedWalk.fss:13:5-30: Invalid overloading of m in object O: [\U extends A\](T, U)->String @ XXXWhereDroppedRedeclara
+1395	ProjectFortress/tests/XXXWhereBoundImplementsAbstractMethodWalk.fss	compiled	ran	
+1406	ProjectFortress/tests/XXXNumeralTypeParameterWalk.fss	refused	-	XXXNumeralTypeParameterWalk.fss:5:24-47: NaturalNumeral can be written as a parameter's type only of a coercion or an operator. File XXXNumeralTypeParameterWalk.fss has 1 error.
+1409	ProjectFortress/tests/XXXBooleanTypeAsValueWalk.fss	refused	-	XXXBooleanTypeAsValueWalk.fss:5:13-18: Boolean is a type of many values, not a value. File XXXBooleanTypeAsValueWalk.fss has 1 error.
+1425	ProjectFortress/tests/XXXProgramVectorPlusBesideLibraryMethodWalk.fss	compiled	ran	4.0
+1427	ProjectFortress/tests/XXXTopLevelArrayPlusBesideAdditiveGroupWalk.fss	compiled	ran	
+1445	ProjectFortress/tests/XXXGenericObjectFunctionalMethodStaticArgOverloadedWalk.fss	compiled	ran	
+1446	ProjectFortress/tests/XXXTopLevelBesideSelfTypedMethodOverlapRefusedWalk.fss	refused	-	XXXTopLevelBesideSelfTypedMethodOverlapRefusedWalk.fss:11:1-38: XXXTopLevelBesideSelfTypedMethodOverlapRefusedWalk.fss:7:5-42: Invalid overloading of glom in component XXXTopLevelBesideSelfTypedMethod
+1450	ProjectFortress/tests/XXXArrayPasteVectorRowsWalk.fss	refused	-	Exception in thread "main" com.sun.fortress.exceptions.CompilerError: XXXArrayPasteVectorRowsWalk.fss:6:8-10: Can't compile ArrayElements at XXXArrayPasteVectorRowsWalk.fss:6.8 at com.sun.fortress.com
+1451	ProjectFortress/tests/XXXFoldedQuotientWideDenominatorWalk.fss	refused	-	XXXFoldedQuotientWideDenominatorWalk.fss:9:15-16: Ambiguous coercion in call to operator /: of the declarations applicable to an argument of type (RadixPointNumeral[\2,1,10,10\], NaturalNumeral[\10,10
+1453	ProjectFortress/tests/XXXNumeralInfinityAtDefaultPlacesWalk.fss	refused	-	XXXNumeralInfinityAtDefaultPlacesWalk.fss:6:14-15: The numeral (1500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+1467	ProjectFortress/tests/XXXStaticArgBoundTopLevelWalk.fss	refused	-	XXXStaticArgBoundTopLevelWalk.fss:7:19-28: Ill-formed call of g: The static argument Boolean does not satisfy the corresponding bound String. File XXXStaticArgBoundTopLevelWalk.fss has 1 error.
+1469	ProjectFortress/tests/DrandomScheduleFreeWalk.fss	compiled	stopped	FAIL: ZZ32: 4114035 =/= ZZ32: 4093851; the sum of the tree's draws FortressException: class fortress.FortressLibrary$FailCalled with string FAIL: ZZ32: 4114035 =/= ZZ32: 4093851; the sum of the tree's
+1503	ProjectFortress/compiler_tests/XXXVarargsExpansionMeet.fss	refused	-	XXXVarargsExpansionMeet.fss:5:1-31: XXXVarargsExpansionMeet.fss:6:1-38: Invalid overloading of f in component XXXVarargsExpansionMeet: (Any, ZZ32, ZZ32)->ZZ32 @ XXXVarargsExpansionMeet.fss:6:1-38 and 
+1505	explorations/reviews/dispatch-edge-suite-2026-12-17/probes/DeVarargsBesideGenericOne.fss	compiled	ran	f(a): f(xs: ZZ32...) f(a, a): f(xs: ZZ32...) f(): f(xs: ZZ32...) f(s): f[T](x: T) f(a, s): f[T](x: T) END
+1519	explorations/reviews/operator-diamond-local-function-2026-12-18/probes/OdExclSingle.fss	compiled	ran	1
+1532	explorations/coordinator/process-engineering/week-review-2026-12-18/probes/AtomicNewArrayRetained.fss	compiled	stopped	java.lang.IllegalStateException: java.lang.IllegalStateException: Access to uninitialized element 1 of an array at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectCons
+1558	explorations/compile-ladder/rung-walk-choice-varargs-numerals/probes/NumeralPairBesideAnyParam.fss	compiled	ran	g(1, 2): g(p: Any) g(z, z): g(p: Any) h(1, 2): h(p: Any) h(z, z): h(p: Any)
+1573	programs/Row1573.fss	refused	-	Row1573.fss:5:1-25: Row1573.fss:6:1-55: For pick, the return type of [\opr ODOT\]OpBox[\ODOT\]->String @ Row1573.fss:6:1-55 should be a subtype of the return type of Shape->Shape @ Row1573.fss:5:1-25 
+1579	explorations/compile-ladder/rung-walk-load-check-second/probes/TraitTwoInheritedDottedNoObject.fss	refused	-	TraitTwoInheritedDottedNoObject.fss:10:3-28: TraitTwoInheritedDottedNoObject.fss:7:3-29: Invalid overloading of m in trait U: (T1, ZZ32)->String @ TraitTwoInheritedDottedNoObject.fss:7:3-29 and (T2, A
+1580	explorations/compile-ladder/rung-walk-load-check-second/probes/GenericWhereCoverBesidePlainPair.fss	compiled	ran	generic a
+1588	programs/Row1588.fss	compiled	ran	got 1
+1626	explorations/perf-probes/user-zz128/TraitArg.fss	compiled	ran	a Cell of QQ q().ilkName QQ, m().ilkName Dot a Cell of Mark
+1639	ProjectFortress/tests/XXXFieldGetterTypeRefusedWalk.fss	refused	-	XXXFieldGetterTypeRefusedWalk.fss:8:3-26: The type of the field x, ZZ32, must be a subtype of the return type of a getter with the same name, String. File XXXFieldGetterTypeRefusedWalk.fss has 1 error
+1642	programs/Row1642.fss	refused	-	Row1642.fss:4:3-33: Row1642.fss:7:1-41: For OTIMES, the return type of (Baz[\OTIMES\], ZZ32)->ZZ32 @ Row1642.fss:4:3-33 should be a subtype of the return type of (Any, ZZ32)->String @ Row1642.fss:7:1-
+1647	ProjectFortress/tests/XXXReturnRuleDottedAnyBesideNullaryRefusedWalk.fss	refused	-	XXXReturnRuleDottedAnyBesideNullaryRefusedWalk.fss:7:3-27: XXXReturnRuleDottedAnyBesideNullaryRefusedWalk.fss:8:3-15: For k, the return type of (O, ())->ZZ32 @ XXXReturnRuleDottedAnyBesideNullaryRefus
+1666	explorations/perf-probes/dispatch-functional-methods/DfmWfOne.fss	compiled	ran	wf wf Gm|wf own|wf Gm
+1672	explorations/perf-probes/generic-equals/programs/VarargsBeside.fss	compiled	ran	two flag
+1704	ProjectFortress/tests/XXXFieldAssignedVoidWalk.fss	compiled	ran	
+1722	ProjectFortress/tests/XXXVarargsMeetBesideGenericWalk.fss	refused	-	XXXVarargsMeetBesideGenericWalk.fss:14:12-19: Ambiguous call to function f: of the declarations applicable to an argument of type (Ci, Ci), none is more specific than every other: (T, Any)->String; (A
+1723	ProjectFortress/tests/XXXVarargsExpansionTakesPair.fss	refused	-	XXXVarargsExpansionTakesPair.fss:11:12-21: Could not check call to function f - (Any, ZZ32...)->String is not applicable to an argument of type (String, String). File XXXVarargsExpansionTakesPair.fss 
+1727	ProjectFortress/tests/XXXOverrideAnyOverUntypedNullaryWalk.fss	compiled	ran	
+1736	ProjectFortress/tests/XXXNumeralAtFunctionValueWalk.fss	compiled	ran	PASS
+1757	ProjectFortress/tests/XXXSizeConditionWhereVariableWalk.fss	refused	-	XXXSizeConditionWhereVariableWalk.fss:10:11-13: Could not check call to function g - [\O, 1\]U->ZZ32 is not applicable: its where clause requires 1 > 1. File XXXSizeConditionWhereVariableWalk.fss has 
+1767	ProjectFortress/tests/XXXReturnRuleArrowOfParameterWalk.fss	compiled	ran	
+1770	ProjectFortress/tests/XXXGenericNestedPairConvertsWalk.fss	compiled	ran	REACHED
+1771	ProjectFortress/tests/XXXNumeralPairsAtTypeParameterWalk.fss	compiled	ran	REACHED
+1780	ProjectFortress/tests/XXXPairParameterOverlapCoveredWalk.fss	compiled	ran	
+1781	ProjectFortress/tests/XXXAbstractPairCoveredByPartsWalk.fss	compiled	ran	
+1806	ProjectFortress/tests/XXXNativeHelperContractWalk.fss	refused	-	Exception in thread "main" com.sun.fortress.exceptions.CompilerError: XXXNativeHelperContractWalk.fss:5:1-113: Don't know how to compile this kind of FnDecl. node = neg(x:ZZ32):ZZ32 at com.sun.fortres
+1807	ProjectFortress/tests/XXXNativeHelperWiderResultWalk.fss	compiled	ran	
+1811	ProjectFortress/compiler_tests/MethodsMeetAtInstance.fss	compiled	ran	PASS
+1840	ProjectFortress/tests/XXXNumeralInPairArgumentWalk.fss	compiled	ran	
+1854	explorations/perf-probes/native-node/programs/CharOutOfRange.fss	compiled	ran	-5 overflow

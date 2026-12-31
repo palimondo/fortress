@@ -1,0 +1,7 @@
+component Row1164
+export Executable
+run(): () = do
+  p: Any = (1, 2)
+  println(typecase p of (_: ZZ32, _: ZZ32) => "two"; else => "other" end)
+end
+end

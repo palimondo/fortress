@@ -1,0 +1,9 @@
+component Row785
+export Executable
+trait B end
+trait C extends B end
+object O extends C end
+f(x: C) = 1
+f(x: B): ZZ32 = 2
+run(): () = println("got " f(O))
+end

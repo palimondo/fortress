@@ -1,0 +1,7 @@
+component Row1049
+export Executable
+object Circle end
+ident[\T\](x: T): T = x
+ident(x: Circle -> Circle): (Circle -> Circle) = x
+run(): () = do g = ident(fn (c: Circle): Circle => c); println("ran") end
+end

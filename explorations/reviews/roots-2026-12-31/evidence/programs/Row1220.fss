@@ -1,0 +1,7 @@
+component Row1220
+export Executable
+trait X[\nat n\] end
+object O extends { X[\1\] } end
+g[\U\](u: U): String where [\nat n\]{U extends {X[\n\]}} = do y: X[\n\] = u; "bound" end
+run(): () = println(g(O))
+end

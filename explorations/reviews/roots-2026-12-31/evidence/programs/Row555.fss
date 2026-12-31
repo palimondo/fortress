@@ -1,0 +1,11 @@
+component Row555
+export Executable
+trait Cmp[\T extends Cmp[\T\]\] end
+trait Fruit extends Cmp[\Fruit\] end
+trait Red extends Fruit end
+trait Round extends Fruit end
+object Apple extends { Red, Round } end
+object Cherry extends { Red, Round } end
+same[\T extends Cmp[\T\]\](a: T, b: T): String = "one type"
+run(): () = println(same(Apple, Cherry))
+end

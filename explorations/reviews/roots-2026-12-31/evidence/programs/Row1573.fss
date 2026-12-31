@@ -1,0 +1,8 @@
+component Row1573
+export Executable
+trait Shape end
+object OpBox[\opr ODOT\]() extends Shape end
+pick(x: Shape): Shape = x
+pick[\opr ODOT\](x: OpBox[\ODOT\]): String = "a string"
+run(): () = println("loaded")
+end
