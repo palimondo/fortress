@@ -34,11 +34,12 @@ method: >-
   One Opus worker needed 8 minutes. It read the first sentence of all 332
   entries, and then some 80 of them whole, those whose title sounds like a rule
   and those in whose text a search had found commands or words such as must,
-  worker, skill, brief, commit and practice. Each got one of three classes. A
-  fact of the tree stays. A rule of work that a skill states leaves FACTS, and
-  an entry that holds both keeps the fact and loses the sentence with the rule.
-  A rule of work that no skill states stays until a skill has it, and is
-  reported.
+  worker, skill, brief, commit and practice. Each of the 332 got one of three
+  classes, and those that were not read whole count as facts by their first
+  sentence. A fact of the tree stays. A rule of work that a skill states leaves
+  FACTS, and an entry that holds both keeps the fact and loses the sentence
+  with the rule. A rule of work that no skill states stays until a skill has
+  it, and is reported.
 
   Three kinds of sentence look like a rule and were left as facts, by the
   worker's own reading, as its report says. One is a "must" that follows from
@@ -66,8 +67,8 @@ done: >-
   task, which holds whatever the facts are. What a fact means for the work,
   such as what it blocks or makes wrong, is no such rule and stays. The rule of
   24 November protects facts of the tree only. The worker skill asks a worker
-  to report such a rule under a heading of its own, for the agent that writes
-  the skills. The brief of the workflow that consolidates FACTS (`resort.md`)
+  to list such a rule in the report under "Rules for the skills", apart from
+  the facts. The brief of the workflow that consolidates FACTS (`resort.md`)
   got the same words.
 
   The briefs of the landing workflow change only with the curator's yes. A
@@ -86,10 +87,13 @@ worked: >-
   yet been written with the new briefs.
 open: >-
   F-234 stayed. It measures how little of the workers' time goes into starting
-  the JVM, and on it rests the decision to build no compiler that stays loaded
-  between two commands. The worker counted it as a rule of work that no skill
-  states. The coordinator's skill got the decision the same evening, and nobody
-  then went back to the entry.
+  the JVM, and is the ground of the decision to build no compiler that stays
+  loaded between two commands (P-150). Both are about the work and not about
+  the tree. So the worker counted the entry as a rule of work, and kept it
+  since no skill stated the decision. The coordinator's skill got the decision
+  the same evening, with F-234 as its ground. Whether the entry then leaves
+  FACTS was not decided. The coordinator had told the curator only that it
+  could be moved out later.
 
   17 entries still named a skill for their detail, although pointers may only
   run from the skill to FACTS. They were left for a later pass.

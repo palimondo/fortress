@@ -27,10 +27,10 @@ why: >-
   nothing but reading, and gave no other place for such a defect. The ledger
   has no status for a row that was read and not run.
 method: >-
-  One Opus worker had the ledger, a build of the tree of its own, and 18
-  minutes. It first looked for more rows of the kind: of all rows added or
-  rewritten since the evening before that name no reproducer, those whose notes
-  say that the row or a half of it was read and not run. That gave nine more.
+  One Opus worker did this in 18 minutes, with a build of the tree of its own.
+  It first looked for more rows of the kind: of all rows added or rewritten
+  since the evening before that name no reproducer, those whose notes say that
+  the row or a half of it was read and not run. That gave nine more.
 
   For each it wrote the smallest program that shows the claim on the path that
   the row names, under walk or compiled, and held the output against the claim.
@@ -45,25 +45,27 @@ method: >-
   would mislead, the program is kept under `explorations/`, outside the suites.
   R-1247 is such a case: the program is rightly refused and only the message is
   wrong, so a test that expects a failure would go on passing as before after
-  the repair. If no program reaches the code, the row becomes `CONTESTED`, and
-  its notes name the programs that were tried and what would settle it. If the
-  run says something else, the row is written anew, and the worker lists the
-  sentences of FACTS that rest on the old one.
+  the repair. If no program reaches the code, the row stays in the ledger as
+  `CONTESTED`, and its notes name the programs that were tried and what would
+  settle it. If the run says something else, the row is written anew, and the
+  worker lists the sentences of FACTS that rest on the old one.
 done: >-
   Of three ways to treat such rows, the curator chose to run a program for
   each, for those at hand and for all later ones. The worker skill and the
-  brief of the consolidation now say that a row is added only for a gap that a
-  run shows. Who cannot run a program reports the defect as read in the code,
-  with file and line and the words "no run shows it".
+  brief of the consolidation now say that a new row is added only for a gap
+  that a run shows. By the worker skill, a defect that a worker has read in the
+  code and could not reproduce gets no row, not even a `CONTESTED` one. It goes
+  into the worker's report, with file and line and the words "no run shows it".
 
   The briefs of the landing workflow, which updates the record after each climb
   batch, were to say it too. The coordinator had worded it as "a defect known
   only by reading the code gets no row". The curator read this as an order to
   keep such a defect out of FACTS, and said what the rule is for: to get a
-  reproducer written. The sentence that then went into the brief says that the
-  defect stays in the FACTS entry that describes it, marked as read in the
-  code. It is also handed to the coordinator with the code that shows it, a
-  worker writes the test, and the row is filed with that test.
+  reproducer written. The sentence that then went into the brief of the
+  workflow's first stage, the sort, says that the defect stays in the FACTS
+  entry that describes it, marked as read in the code. It is also handed to the
+  coordinator with the code that shows it, a worker writes the test, and the
+  row is filed with that test.
 not_taken: >-
   To leave the status and trust the notes, which costs nothing and hides the
   doubt where no search finds it. An eighth status, "read, not run", in which
@@ -75,11 +77,12 @@ worked: >-
   refused at an earlier step than the one that the row is about. One was partly
   wrong: what it said of an example in the specification had been inferred, and
   that example is a syntax error as it stands there. The runs came upon three
-  defects that no row had, each with a test of its own now, and four sentences
-  of FACTS were corrected by them. So reading had mostly found a true defect,
-  and only the run told whether a program can reach it and what it then prints.
-  The coordinator had estimated 1M tokens for the first six rows, and all 15
-  took 0.3M.
+  defects that no row had. Each got a row and a test that is expected to fail
+  until the repair. Four sentences of FACTS that the runs had shown to be wrong
+  or out of date were corrected. So reading had mostly found a true defect, and
+  only the run told whether a program can reach it and what it then prints. The
+  coordinator had estimated 1M tokens for the first six rows, and all 15 took
+  0.3M.
 open: >-
   Two rows, R-368 and R-1250, name no run either, and their notes don't say
   that they were only read. The worker listed them and did not run them. In a
