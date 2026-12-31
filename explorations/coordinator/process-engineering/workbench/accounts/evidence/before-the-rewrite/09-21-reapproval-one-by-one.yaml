@@ -1,0 +1,141 @@
+episode: >-
+  Re-approval of the 25 decisions taken without the curator (the docket of 19
+  September): a table to be answered "all as recommended" was refused; one
+  decision a message, explained in five parts, closed 19 in six days
+when: 2026-09-21 to 2026-09-26
+matter: >-
+  After the post-mortem of 19 September a docket named 25 decisions that had
+  been the curator's and had been taken without a yes. The curator was to
+  approve each or take it back. How must a decision be put so that the curator
+  can stand behind it, and is this worth the time?
+first_try: >-
+  1. In the night to 21 September the coordinator asked for approval of one
+  part of the change of the library and wrote of "the other three changes" as
+  if they were approved already. The curator did not know which these were. A
+  paragraph on each, with the reviewer's verdict, was enough: the curator
+  approved all three in two words.
+
+  2. On 22 September, after 11 decisions, the curator asked whether this review
+  pays. The coordinator answered "partly", since most decisions were only
+  confirmed, and proposed to put the 14 left in one table, a line of advice
+  each, for an answer in one go. The curator refused. On a phone each row of a
+  table is one long line. And how many decisions are taken back is not the
+  purpose: the curator bears the responsibility for the work and has to know
+  what was done.
+
+  3. Then came four decisions on integers in one message, a paragraph each.
+  This time the curator could not decide in a group, since the matter itself
+  had to be explained first: a refresher on each, with what other languages do
+  and what makes sense in a language for fast computing.
+method: >-
+  One decision a message, in this order:
+
+  1. The question in plain words with an example, such as whether `round(2.5)`
+  is 2 or 3, and each term explained where it first stands.
+
+  2. What was decided without the curator, by which rung or by the coordinator,
+  and why.
+
+  3. What the specification says, what the interpreter and the compiled program
+  do today, measured, and what has changed since. An edit of the compiler's own
+  library, for example, no longer mattered, since that library was to go.
+
+  4. The ways, each with what it changes and what it costs.
+
+  5. The recommendation, last and in one line, with what gets recorded on a
+  yes.
+
+  A question of the curator's is answered before the next decision comes, or a
+  worker is sent for it: one dug up when and why the interpreter's `round` was
+  written, and a fresh worker on Fable, the strongest model, weighed what an
+  object should print whose declaration does not say how it is written as text
+  (it defines no `asString`). The answer goes into POSITIONS, the docket and
+  the gap ledger at once, in the curator's words.
+worked: >-
+  By 26 September 19 of the 25 were closed. Most stood as they had landed.
+  `floor` on floating-point numbers, the conversion `narrow`, the shift
+  operators and one operator of microGPT were changed. For `round` and the
+  greatest common divisor the answer of the compiled program stood, and the
+  interpreter was to be mended to give the same. For a negative shift count
+  both were to be mended.
+
+  Eight of the 14 decisions of the table were later taken one by one. Six ended
+  as its line of advice had said. Two did not. For the shift operators the
+  table had advised the interpreter's behaviour, and the curator's questions
+  led to another rule for a negative count. For the operators that microGPT had
+  lost it had advised to approve, since this followed from the approved change
+  of the library. The five parts gave the same advice once more. Only when the
+  curator still did not understand and asked to be taught from the beginning
+  did the coordinator say that the same commit had also reversed a choice that
+  had been made by measurement: the product with a diagonal matrix had been
+  fast and was now many times slower. In the end the other operators stayed
+  with the library, as landed, and the diagonal got a fast product again.
+
+  It was the curator's questions that changed answers. What do other languages
+  do? This moved the advice on `floor` from the whole number that the
+  specification asks for to a floating-point result, as in the team's library
+  and in Java. Then the curator pointed out that an unlimited whole number
+  cannot overflow, and that the library turns it into a floating-point number
+  again wherever one is needed. This moved the advice back to the whole number,
+  and so it was decided. For the text that an object prints, the same question
+  moved the curator from Java's internal name of the class to the plain name of
+  the type.
+
+  A rule for planning came out of it: a choice that a trial can settle is tried
+  and decided before a batch is briefed, so that no worker has to take it and
+  nobody has to approve it afterwards.
+open: >-
+  Six decisions of the docket: a link error of the compiler that was repaired
+  by half, a test added outside any brief, a name taken into the compiler's
+  library, two entries of the gap ledger that were reclassified, two gaps left
+  unrepaired, and which earlier results the gate compares its own with. To them
+  came four choices that a worker had made alone when it finished climb batch 3
+  on 23 September, which kind of test each of four known faults gets. The
+  curator had put these on the same list.
+
+  Do the open ones hold up the work? On the morning of 22 September the
+  coordinator had promised that batch 3 waits until the list is through. In the
+  evening it said that nothing open holds the batch, the curator said go, and
+  batches 3 and 3.5 ran with decisions open. On 25 September the coordinator
+  found no word of the curator's that had lifted the promise, and proposed a
+  criterion: an open decision holds a batch only if it concerns something that
+  the batch builds on, edits or is judged by. By this criterion two came before
+  batch 4, both on how the gate compares its results with those of the batch
+  before: that it counts the tests of the interpreter's suite in one sum, and
+  which earlier results it takes. The curator asked for both. The coordinator
+  put only the first, the curator approved it and let the batch run, and the
+  second stayed open with the others. The criterion was not written down as a
+  rule.
+from:
+  matter: 3a6040fd-001c.11 36c9422f-e9d4.14
+  first_try: >-
+    ead8040b-80c1.1 d4be1b62-5d87.1,2 9d835390-cf94.1 f0d03e7d-a6eb.2,3
+    e72a285b-bf1c.3,6 49b6bfa3-4881.2 c95d99f3-2ca1.1,2,14 1466dc59-a1e0.13
+    c942ba8d-a0e8.1 b0eaea4e-aa05.1,2,3
+  method: >-
+    ecd4ee26-0207.1,4,5 f71fe93c-a68d.1,2,3,5 599e3f7b-75a4.2 470387e4-1530.2,3
+    1e1391d4-1e9d.1 60ed2d4c-d15d.2 e2e99fb7-0e3d.1
+  worked: >-
+    49b6bfa3-4881.3,7 1157d593-f13e.6 09643e55-74d8.4,9 40222faf-cd95.6
+    e5619497-068c.3 4c520901-ba92.7,8 0b5eba8f-15f8.2,4 7493cddc-86c3.2,5
+    57d4a767-d14e.2,3 c0078117-ebeb.2 b0eaea4e-aa05.7 60ed2d4c-d15d.3
+    f1227d90-6d0e.1
+  open: >-
+    711f7a61-3c52.13 61e14581-a6d4.4 1466dc59-a1e0.5 118b11b3-34c1.1
+    bceb5101-edc6.1 c1d091f4-f5fa.2,3,5 12fa9c3c-d878.6,7,8 69aed84b-7ba3.1
+    58abc88b-2e94.8
+commits: >-
+  d31b2b9848 the first approvals, 136a05e5b2 the tenth, e9b325ac9c the rule for
+  planning, 26b6813133 no decision taken on the array design, 405a31b0ed the
+  fast product of the diagonal, 54aee5ca04 the last of these days
+workers: >-
+  a0ac3bd81dde4f43e the history of `round`, a2f1a29ce7ff81f37 the judge on the
+  printed text, a50efdf3f5a5b5e1b finished batch 3
+docs: >-
+  coordinator/postmortem-2026-09-19/evidence/decisions-for-reapproval.md,
+  reviews/default-rendering-judgement.md,
+  compile-ladder/rung-rr64-functions/round-history.md
+phases: 20, 21
+kind: >-
+  questions and decisions of the curator, done without the curator's yes, text
+  that its reader cannot use

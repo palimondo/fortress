@@ -1,0 +1,175 @@
+episode: >-
+  Two instances of one generic trait (multiple instantiation exclusion): the
+  checker forbids them, the library's chain of number types needs them; route A
+  chosen, the rule stays and the numbers become flat
+when: 2026-09-22 to 2026-09-24
+matter: >-
+  May a type be two instances of one generic trait, such as `Equality[ZZ32]`
+  and `Equality[ZZ64]`? The compiler's type checker forbids it. The
+  interpreter's library, which was to become the only library, needs it: its
+  number types stand in a chain, `ZZ32` below `ZZ64` and so on up to `Number`,
+  and each is an `Equality` of itself. 61 of the checker's errors on this
+  library came from that rule.
+
+  Rung P of climb batch 3 was to loosen the rule, since the specification
+  allows what it forbids. The rung stopped without a change. The rule was the
+  original team's own, from a paper of 2011 that two earlier studies had
+  missed. With the rule loosened alone, a program of six lines passed the
+  checker and died at run time.
+course: >-
+  The curator wanted the question put in the nine steps for questions of
+  meaning, and a worker gathered the ground. The rule protects special
+  versions: beside a generic `tail` for any list there may be a faster one for
+  lists of integers, and the compiled program picks by the value at run time.
+  If one value were a list of strings and a list of integers at once, a caller
+  who was promised strings could get integers. So the rule, the special
+  versions or the chain of the numbers has to give way.
+
+  The coordinator ruled out one route at once, to keep the rule and make the
+  number types flat, side by side. It went against the specification and, as
+  the coordinator and the rung's judge read it, against the decision for one
+  library. The coordinator leaned to dropping the rule, and proposed to measure
+  one fact first. The probe showed that compiled code takes the type argument
+  from the value and not from the call, so that dropping the rule also needs a
+  change in the dispatch.
+
+  This result cost a night, since it never showed on the curator's phone, and
+  the coordinator took the question for unanswered until the curator sent a
+  picture of the screen. The rule made of it, that only the last text of a turn
+  is delivered, rests on a cause that the transcript does not bear out: the
+  last text of that turn is missing in the picture too.
+
+  The curator doubted that the people at Sun had overlooked the problem, and
+  asked for help with the context. The coordinator now told it from the bottom,
+  with the example of `tail` and with what the team had weighed. From this the
+  curator drew a principle: the specification was an early wish, those who
+  later built the compiler knew what is feasible, and special code is a must
+  for speed. So the team's late work weighs more, and the route to follow is
+  the one with flat numbers, as in the compiler's own small library. The
+  coordinator confirmed that this was the route it had ruled out. Workers found
+  that the specification's sentences are of 2008 and 2009, older than the rule
+  in the checker, and put a price on the route.
+
+  The curator also asked whether later literature had an answer. The search
+  found two patents that the team had filed on the project's last day. They
+  allow several instances if these form a chain, as the numbers do. This became
+  route C.
+
+  On the curator's idea, a worker on Fable made one brief of all the notes. It
+  had to test the principle against the dates, give the strongest case for each
+  route, and ask only what would change the route. It recommended route A, the
+  flat numbers. The curator's answers left two routes standing. Dropping the
+  rule was out, since it forbids the special versions. "One library" had
+  settled only which files survive, so A was allowed. But the patents were the
+  team's last word, which spoke for C.
+
+  What moved the choice was the curator's own measure: what changes for a user,
+  in the project's microGPT, in the tests and in a type for complex numbers?
+  Behaviour that a type gets for free comes from the algebra traits, which
+  stay. The chain only lets an integer stand where a float is wanted. Coercion,
+  a conversion declared on the wider type, does this too, once the interpreter
+  learns it.
+
+  The curator leaned to A, and asked for an experiment on C before deciding. A
+  worker built C whole on copies. The bad programs were now refused, but only
+  with a second rule that the patents do not state. The full route also needs a
+  clause that overflows the checker, and uncounted work in the code generator
+  and the interpreter. The way back from A to C also proved far dearer than the
+  coordinator had said. The curator could not follow the first, dense report.
+  After a second telling from the problem on, and the question in a message of
+  its own, they chose A.
+prices: >-
+  Of 103 errors on the library, A leaves 22. It rewrites 14 headers, and 367
+  places rely on coercion in the interpreter, 150 to 200 lines.
+
+  B, dropping the rule, leaves 24. It takes 43 lines, but forbids special
+  versions and refuses 179 pairs of declarations in the library.
+
+  C leaves 37. It took 188 lines and seven new declarations, without the
+  uncounted work.
+method: >-
+  What the nine steps had not given, and what made the choice possible:
+
+  1. Every route stays on the list with its price. If one falls only by a
+  reading of an earlier decision of the curator's, that reading is asked about
+  first.
+
+  2. The specification's sentences are dated and set beside what the team built
+  and wrote later, patents included.
+
+  3. Each route is shown on a user's programs.
+
+  4. The rival route is built on a copy before a choice that is costly to undo.
+outcome: >-
+  Route A was decided on 24 September. The number types become siblings under
+  `Number`, each with its own algebra. Coercion in the interpreter comes first,
+  in climb batch 4, together with a change of the specification that keeps the
+  old text, the reasons and route C on record. The flat numbers follow in the
+  next batch.
+open: >-
+  Nothing of route A was built. That the programs can keep their text was read,
+  not run. What replaces the library's `SUM`, which rests on operators that
+  `Number` loses, was to come to the curator first.
+
+  One ground was not checked. The curator was told that Steele had made the
+  small library flat in July 2011, as an answer to this conflict. The note
+  behind it says that the history before that commit had not been looked
+  through.
+from:
+  matter: >-
+    59e3fba2-7d7a.3,4,5,10,11 622854f9-b022.1 dde5ab26-40f1.2 bd39a410-84d4.3
+  course: >-
+    3e392ee8-5fb5.2 bd39a410-84d4.1,2,4,5,6,7,8 287f4965-2683.2 05c24347-ffd8.1
+    ebff84da-1ce9.1,2,5,6,7 ec16d771-5d10.1 fbc828d2-3d46.3,4
+    c7bdb789-f52c.1,2,4 3a0855e5-25c3.1,2,3,9 e64824f7-891d e468cec7-c1b7.1,3
+    d6340dfe-b5de.1,2,5,6,8 f6595c29-c531.2,3 19c7f333-1a65.3
+    edbb2616-aa90.5,8,10,11 232e471e-416e.1,2,3,4,5,6,8
+    3a141701-1432.1,3,4,5,6,7 4a551ef9-ffba.1,3 9c27f522-d3f3.1,2,3,4
+    ba805460-be61.2,3,4,6 ad7fbe7e-ae9c.2,3,4 907e14ca-e313.1
+    469a8367-9ad6.3,4,9 9070ee08-328a.4 8c9c9f6a-1bf7.1,2
+    012703a2-4c58.1,4,5,6,8 07d28bee-c83e.5,7 41ad8325-6dfc.1,2,3,5,6,7
+    909b154a-34ff.3,5,6,7 a7cb81cd-412f.1 8c976a64-15b7.1 259802e5-3263.6,7
+    0fa92aa1-a60b.3,4,5 70552750-3139.4,5,6 d7da91ba-6590.2
+    bcb68c51-d667.3,4,5,6 10576e38-e073.3 0c0517b4-fd3c.2,3 f8bbd9c7-276f.1,14
+    8c72e31a-cbfe.1
+  prices: >-
+    618c1f01-a7f2.2 30828efb-eae6.2 ad7fbe7e-ae9c.2 07d28bee-c83e.7
+    bcb68c51-d667.3 f8bbd9c7-276f.6
+  method: >-
+    9070ee08-328a.4 012703a2-4c58.6 9c27f522-d3f3.3 41ad8325-6dfc.2
+    a7cb81cd-412f.1 bcb68c51-d667.6 10576e38-e073.3
+  outcome: >-
+    8c72e31a-cbfe.1 f8bbd9c7-276f.3,4,5 18ddcc33-4542.19,20
+    259802e5-3263.8,9,10
+  open: f8bbd9c7-276f.7 909b154a-34ff.1,4 3a141701-1432.2
+commits: >-
+  a071fe409c the record of rung P, b0789fc434 the ground, 5c1defe400 the
+  measurement of the dispatch, 20ceefd5eb the note on the unseen result
+  corrected and the rule in the protocol, 8457f91d34 the curator's principle,
+  06a5b461a6 the dates of the specification's sentences, 745070c877 the
+  literature, a2e0458c1c the size of the dispatch change, 2f9f04bebf the price
+  of route A, e4d8a865ad the patents' rule, 24f9d3b0a1 the brief, 2e75daee49
+  the flat numbers for users, c8e5e6f76b route C built, a00710be93 the decision
+workers: >-
+  ad5786c50a3bc6cf4 the ground, a338fd7cf2dd10375 the dispatch,
+  a0f178da7d0aa5821 the search for open questions, a7bfd240d68d63be3 the size
+  of the dispatch change, a5b2425e555e2c43e the dates, a2b2d11b5b64e56dd the
+  price of route A, a0689478938fee59e the literature, a3006e759f983a1a3 the
+  patents, a8a2e92c69252849b the brief (Fable), a003e0fd085e8a713 the flat
+  numbers for users, abd8a79815eb59a0d route C built
+docs: >-
+  compile-ladder/rung-exclusion-relax/JUDGE.md,
+  reviews/multiple-instantiation-exclusion.md,
+  reviews/exclusion-design-brief.md,
+  reviews/mie-probes/dispatch-and-route-c.md,
+  reviews/mie-probes/spec-sentences-dated.md,
+  reviews/mie-probes/price-keep-the-rule.md,
+  reviews/mie-probes/scope-call-site-dispatch.md,
+  reviews/mie-probes/literature.md, reviews/mie-probes/patents-forest-rule.md,
+  reviews/mie-probes/flat-world-for-users.md,
+  reviews/mie-probes/route-c-experiment.md,
+  coordinator/postmortem-2026-09-19/evidence/open-at-compaction-2026-09-23.md
+phases: 20, 22
+kind: >-
+  Fortress itself, questions and decisions of the curator, claim without a
+  look, comparison or trial

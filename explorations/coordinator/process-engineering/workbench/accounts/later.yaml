@@ -268,6 +268,10 @@
       A decision without the curator again. The coordinator had put an
       automatic review behind every batch, and the curator said that nobody had
       asked for it. The episode 09-27-review-after-each-batch has this.
+
+      By the way of restate and hold each reply had become the whole list, so
+      each point of the curator's brought all of them back. The episode
+      evidence/before-the-rewrite/09-27-held-list-form has this.
     from: 1de9fcd9-bb02.1,2,6
   2026-10-07:
     what: >-
@@ -279,6 +283,17 @@
       The sentence that a silent specification is no reason to stop is no
       longer in the batch script since its redesign. Not checked a second time.
     commits: e020159857
+  2026-10-12:
+    what: >-
+      The held list moved out of the post-mortem's folder to HELD.md. In
+      November it had grown to 84K characters, which the episode
+      evidence/before-the-rewrite/11-24-held-list has.
+    commits: cc3e59618
+  2026-12-23:
+    what: >-
+      A study of what feeds a wall of text was made, so the spiral had come
+      back. The episode 12-23-wall-of-text-spiral has this.
+    docs: coordinator/process-engineering/text-spirals-2026-12-23
 09-19-defects-without-a-test:
   2026-09-20:
     what: >-
@@ -307,6 +322,17 @@
       Rung C of climb batch 3 put the comment on the closure, and three others,
       into the library.
     commits: c2b4e2c959
+  2026-09-25:
+    what: >-
+      An ask in the full form, for two trials on sizes, got a yes within five
+      minutes. Not checked a second time.
+    from: 3122bf4b-22bf.4 4713ac1d-9837.1 4dbcb129-c3ad.1
+  2026-09-27:
+    what: >-
+      The form of an ask was searched out of the transcripts and written into
+      the protocol. Not checked a second time.
+    commits: 33abdb5964
+    docs: coordinator/answer-form-archaeology.md
   2026-12-31:
     what: >-
       The line no longer stands in this form. In the library of this day
@@ -338,23 +364,6 @@
       line.
     from: 2d4fe543-2360.3
     commits: 97d913a94e
-09-20-wall-of-text-spiral:
-  2026-09-27:
-    what: >-
-      By the way of restate and hold each reply had become the whole list, so
-      each point of the curator's brought all of them back. The episode
-      evidence/before-the-rewrite/09-27-held-list-form has this.
-  2026-10-12:
-    what: >-
-      The held list moved out of the post-mortem's folder to HELD.md. In
-      November it had grown to 84K characters, which the episode
-      evidence/before-the-rewrite/11-24-held-list has.
-    commits: cc3e59618
-  2026-12-23:
-    what: >-
-      A study of what feeds a wall of text was made, so the spiral had come
-      back. The episode 12-23-wall-of-text-spiral has this.
-    docs: coordinator/process-engineering/text-spirals-2026-12-23
 09-20-workers-on-fable:
   2026-09-24:
     what: >-
@@ -368,18 +377,6 @@
       A judgement on the design of the language may run on Fable without
       asking, sparingly.
     commits: e9b6b32e0d
-09-20-yes-on-a-label:
-  2026-09-25:
-    what: >-
-      An ask in the full form, for two trials on sizes, got a yes within five
-      minutes. Not checked a second time.
-    from: 3122bf4b-22bf.4 4713ac1d-9837.1 4dbcb129-c3ad.1
-  2026-09-27:
-    what: >-
-      The form of an ask was searched out of the transcripts and written into
-      the protocol. Not checked a second time.
-    commits: 33abdb5964
-    docs: coordinator/answer-form-archaeology.md
 09-21-reapproval-one-by-one:
   2026-09-29:
     what: >-
@@ -393,6 +390,10 @@
       the four of climb batch 3 (R-374 to R-377) were settled, one still
       waiting for the switch-over (R-320). Not checked a second time.
     docs: coordinator/postmortem-2026-09-19/REPORT.md
+  2026-12-31:
+    what: >-
+      The nine steps stand in the coordinator's skill, in `references/road.md`,
+      with the team's own word first.
 09-22-checker-count-gate:
   2026-09-26:
     what: >-
@@ -408,16 +409,7 @@
       curator's first objection in numbers. The full count was to become a
       number that each batch reports and that is never red.
     from: ec9bd90d-3e45.1,2,5 a1afc599-540a.4
-09-22-nine-steps:
-  2026-09-26:
-    what: >-
-      Workers took five more questions through the nine steps, after a list
-      made from the sources alone. Not checked a second time.
-  2026-12-31:
-    what: >-
-      The nine steps stand in the coordinator's skill, in `references/road.md`,
-      with the team's own word first.
-09-22-result-never-shown:
+09-22-two-instances-of-one-trait:
   2026-12-31:
     what: >-
       The coordinator's skill still says that the text between tool calls is

@@ -1,0 +1,67 @@
+# Whether a type may be two instances of one generic trait, 22 to 24 September
+
+## What these days were (written before the account was opened)
+
+**What it was about.** The compiled checker forbids a type to be two instances of one generic trait, such as `Equality[ZZ32]` and `Equality[ZZ64]`. The interpreter's library, which was to become the only library, needs exactly that: `ZZ32` stands below `ZZ64`, and each is an `Equality` of itself. 61 of the checker's errors on the library came from this rule. Rung P of climb batch 3 was to loosen the rule.
+
+**22 September.**
+- Rung P stops and changes no source. The rule is the designers' own (their 2011 paper, Naden's text of 2012). Loosened alone, it lets a six-line program pass the checker and die at run time. The coordinator reports this only because the curator asks for a health check on the batch (622854f9-b022, 59e3fba2-7d7a).
+- The curator asks to have it explained in the nine moves (dde5ab26-40f1). The coordinator first sends a worker to the papers, which the earlier studies had missed (3e392ee8-5fb5), then gives the nine moves with three routes: keep the rule and flatten the number types; drop the rule; exempt some traits. It calls the first "Out", because it goes against the specification and against the decision for one library, and leans to dropping the rule (bd39a410-84d4). The judge of the rung had struck that first route in the same way (`rung-exclusion-relax/JUDGE.md`, section 3).
+- A probe runs. Its result at 22:28: compiled code takes a generic's type argument from the run-time value, not from the call, so dropping the rule is not enough (ebff84da-1ce9, `5c1defe40`). The curator never sees this message.
+
+**23 September.**
+- After a compaction the coordinator lists the matter as the curator's open decision. A worker's note says the result was put to them and they "never replied" (fbc828d2-3d46). The curator pastes the last text they have and says they saw no result, and that this looks like a brutal gap in the design (c7bdb789-f52c). The coordinator insists that it went to them (3a0855e5-25c3). A screenshot settles it (e64824f7-891d, e468cec7-c1b7).
+- The curator retells it in their own words, doubts that the people at Sun overlooked it, and objects to "it does not block everything": nothing numeric compiles without it. The coordinator grants that (d6340dfe-b5de, f6595c29-c531). Asked again for help, it tells the whole from the bottom with one example, `tail` on lists (19c7f333-1a65, edbb2616-aa90). This is the telling that works.
+- **The turn.** The curator answers with a principle: the specification was an early wish, the type group learned by building, specialised code is a must, so their late work weighs more (232e471e-416e). This brings back the route that had been "Out". The coordinator says so, has the specification's sentences dated in git (2008 and 2009, never revised) and has that route priced (3a141701-1432, 4a551ef9-ffba).
+- On a hunch the curator asks whether later literature has an answer (9c27f522-d3f3). The search finds two patents filed on the project's last day, with a rule that would admit the number types as they stand (ba805460-be61). This becomes the third route, C.
+- Prices by 09:09: A (keep and flatten) 14 headers, 367 places that need a conversion, coercion in the interpreter, errors 103 to 22; B (drop) 43 lines, but 179 pairs of the library refused; C, errors 103 to 37, and a rule still to be derived (618c1f01-a7f2, 30828efb-eae6, ad7fbe7e-ae9c). The curator allows one Fable worker to write a brief from all of it (907e14ca-e313).
+
+**24 September.**
+- The brief recommends A and asks five questions (469a8367-9ad6, `24f9d3b0a`). One decides whether A is allowed at all: did "one library" mean the files, or the nested numbers too? The curator has it explained and answers: only which files survive (8c9c9f6a-1bf7, 012703a2-4c58). They do not decide yet.
+- They ask what it means for a user: microGPT C4, the tests, a complex number type (41ad8325-6dfc). A worker reads the lines: C4 needs no change if the interpreter learns coercion; behaviour for free comes from the algebra traits, which stay (909b154a-34ff). They ask whether A can be undone (a7cb81cd-412f), and why Steele nested the numbers (19e4b092-c17a; he had not, 5c11a881-9d8d).
+- They lean to A, want the specification changed along with a record of the reasons, and C kept open (259802e5-3263). They ask for an experiment that would give them more to decide on (0fa92aa1-a60b). C is built whole beside the tree: it works, but it is blocked by an overflow in the checker and needs work in the code generator and the interpreter. The earlier answer, that going back to C costs "one library rung in reverse", was too cheap and is taken back (bcb68c51-d667).
+- The curator did not understand that report and asks for plain words (10576e38-e073). They get it from the beginning (0c0517b4-fd3c), then the ask with what a yes and a no commit to (f8bbd9c7-276f). "Agreed. Route A it is." (8c72e31a-cbfe, `a00710be9`).
+
+**What came of it.** The interpreter's coercion landed on 26 September (`b628871a26`), the flat numbers on 27 September (`d846e3644c`). The rule stands today as P-43.
+
+**What I would tell a successor.**
+- The route that won was struck twice before the curator saw a price for it, by the judge and by the coordinator, on a reading of the curator's own decision that nobody had asked them about. One question would have settled it. It was asked on the third day.
+- The best evidence came from the curator's questions (the literature, the user's programs, the way back, the experiment), not from the plan.
+- One explanation in the record does not fit the transcript. The coordinator said that the lost result stood in a turn that ended with the stop hook's ".". That turn ended with "Recorded, `7f9ad71e6`. Waiting on your "scope"" (ec16d771-5d10), and the screenshot shows neither text. The dots belong to later check-ins. So being a turn's last text did not make a message visible either, when no message of the curator's had started the turn.
+- "Steele flattened the prelude in 2011", said throughout, is wrong. Chase, Ryu, Maessen and Allen did it in 2009 and 2010; the record was corrected on 12 October (`e2c9551e2c`).
+
+## The account against the days (written after it was opened)
+
+Two files touch these days. In `09-22-nine-steps.yaml` ("the steps account" here) it is one paragraph of `worked`, the first sentence of `open`, and a few entries under `from`, `workers` and `docs`. `09-22-result-never-shown.yaml` ("the phone account") tells how the probe's result got lost. I judge the steps account by its part on this topic only.
+
+### What stood between the two and is told in neither, the weightiest first
+
+1. **The decision and its way.** The steps account stops at "undecided at the end of the day", the phone account at the go for the next worker on the 23rd. Neither says that the question was decided two days later, nor how: route A, the rule stays and the number types become flat (8c72e31a-cbfe, `a00710be9`; P-43 today). It was the largest question of meaning in these weeks. A reader of the two files does not learn its answer or where to look for it.
+2. **The chosen route had been thrown out first.** The judge of rung P struck "keep the rule" from what the curator was to see, and the nine moves called it "Out", both because it went against the specification and against the curator's decision for one library (`rung-exclusion-relax/JUDGE.md`, section 3; bd39a410-84d4; again ebff84da-1ce9). What brought it back was the curator's own principle, that the late work of the people who built the compiler weighs more than the early text (232e471e-416e), and their answer that "one library" had meant the files only (012703a2-4c58). This is the strongest lesson of the days: a route must not be struck on a reading of the curator's decision that they were not asked about.
+3. **What the nine steps lacked for a question of this size.** The curator said that the nine steps sounded like a non-trivial thing and that they still did not understand (d6340dfe-b5de). What then made it possible to decide: one example told from the bottom (edbb2616-aa90), the dates of the specification's sentences in git, a price for each route, a search of the later literature, one brief made of all the notes, the effect on the user's own programs (909b154a-34ff), the cost of the way back, and the rival route built for trial. Most of this the curator asked for. The steps account tells the first evening only, so its reader takes the steps plus one measurement for the whole method.
+4. **Two reports that did not get through because they were too dense.** On the 24th the curator did not understand what route C had measured and asked for it again in plain words (10576e38-e073, 0c0517b4-fd3c). The yes came after that. The phone account tells only of the result that was not seen, not of the one that was seen and not understood.
+5. **Two statements of the coordinator's that were taken back.** "It does not block everything" (3a0855e5-25c3), against which the curator objected that nothing numeric compiles without it (d6340dfe-b5de, f6595c29-c531). And the way back from A to C, first priced at one library rung in reverse (8c976a64-15b7, 18ddcc33-4542), then corrected upward by the experiment (bcb68c51-d667).
+
+### What is wrong
+
+1. **The steps account: "a worker first gathered the ground, for an hour".** An hour was the estimate (3e392ee8-5fb5). The worker ran from 21:33 to 21:47, a quarter of an hour. It matters a little, since a reader takes from it what such a gathering costs.
+2. **The steps account: "The advice was to measure this and to choose afterwards."** That is true but only half. The same message struck one route and leaned to another, dropping the rule (bd39a410-84d4). The measurement that the paragraph speaks of was also done within the hour, on the same evening (`5c1defe40`), and it showed that this lean did not hold as it stood. The account leaves the measurement as a plan.
+3. **The phone account: "What got through was the result once it stood in the answer to a message of the curator's."** The core of the result had stood in such an answer an hour before, in five lines among other points (711f7a61-3c52). The curator was reading that answer (61e14581-a6d4) and still said later that they had seen no result (c7bdb789-f52c). What got through was the full result in plain words, named as the probe's result (3a0855e5-25c3). So the place was not enough.
+
+### What they have better than my page
+
+- The phone account goes further than I did on the false cause. I had found that the turn of 22:28 did not end with a dot, and I guessed that turns begun by a notice are hidden. The account refutes this guess: on the morning of the 22nd the curator quoted a text from the middle of a turn that a notice had begun (7e0b3719-8c86, a71b1035-dc39). I checked both messages and the picture, and the account is right. It rightly says that the cause is not known.
+- It says openly that a search of the transcript cannot show what a screen showed. That is worth keeping for anyone who sends a worker to find out what the curator has seen.
+- The steps account puts in one sentence what the steps gave here: not a choice, but the fact that had to be measured. My page does not say that.
+
+Nothing in the phone account is foreign to these days. The paragraph in the steps account is not foreign either, but it is a guest there: the file is about shifts, and its title does not lead anybody to this question.
+
+### The three answers
+
+**Would somebody who was there find the days again?** The evening of the 22nd and the morning of the lost result, yes, and the second very well. The rest, no. The curator's turn on the 23rd, the literature, the brief, the questions about C4 and complex numbers, the trial of route C and "Route A it is" are in neither file. That is most of the talk and all of its outcome.
+
+**What would somebody with the like work do differently?** From the phone account they would not trust that a result was seen, and would put it again in the answer to the curator's next message. From the paragraph in the steps account they would send a worker to the team's papers before advising, and would look for the one fact to measure. They would not learn to leave every route standing with its price until the curator has ruled on it, nor to show what a route does to the user's programs, nor to build the rival route for trial before a choice that is costly to undo.
+
+**Grade.** The phone account by itself: 4. It needs the correction on what got through. The topic as a whole, in the two files together: 2, since the decision, the turn that led to it and its lesson are missing. It needs an account of its own, from rung P's stop to the yes. The steps account can then keep one sentence on it and name that file.
+
+**What in the build brought this about.** The talk was cut by the lessons that a first reader saw on one day, and each file was closed where its lesson ended. The steps account carries the date of one day, so its `open` was never followed up, although the answer came two days later. Neither file names the other, though the second begins with the very measurement that the first announces. And the only part that was told in full is the one with a fault in the talk that had a rule as its result. The long way to a good decision left no rule, so it got no file.

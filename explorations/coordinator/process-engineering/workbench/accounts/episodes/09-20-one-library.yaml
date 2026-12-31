@@ -1,0 +1,163 @@
+episode: >-
+  One library for interpreter and compiler: the compiler's own small one had
+  been built up without a price; the curator's wish to drop it was not recorded
+  as promised, and the yes was asked for again and again
+when: 2026-09-20 to 2026-09-21
+matter: >-
+  Two standard libraries stand in the tree. The interpreter's has some 4,500
+  lines, and microGPT is written on its arrays. The compiler's own, the
+  compiler prelude, was begun in 2008 and has no arrays. Since 17 September the
+  rungs of the climbs had added missing names to it.
+
+  On 20 September a review found that the design for compiled arrays puts them
+  into the compiler prelude, and so writes that part of the library a second
+  time. The curator answered that there should be one library, and wanted to
+  know why there were two.
+course: >-
+  A worker gathered the history and the costs, and the curator allowed the
+  costly model Fable to judge on its report. The curator fully believed that
+  the prelude was only meant to get started and has to go, but wanted to hear
+  whether the judge saw something else. The coordinator promised to record this
+  in POSITIONS with the next commit. It got there only after midnight, when a
+  worker had dug the words out of the transcript.
+
+  The judge found nothing on record that speaks for two libraries. The
+  coordinator put one library to the curator for decision, together with the
+  judge's first step: the gate should count the errors that the type checker
+  finds in the interpreter's library.
+
+  The curator doubted the step, since such a count does not tell how much work
+  lies behind it. Had the work been priced at all? The coordinator granted that
+  nobody had measured what happens to the interpreter's library after the
+  checker. The judge had put this measurement behind several batches. The
+  curator had it done at once, and it took less than two hours. The later
+  phases refused only five of the declarations that the checker passes, so the
+  checker is what stands in the way. It crashes on sizes in types, and it
+  refuses generic types over tuples, which nobody had counted before.
+
+  Meanwhile the curator asked whether the climbs had gone up the nearest hill
+  instead of the one that leads to the goal, and wanted the root cause. Two
+  workers traced it, one in the documents, one in the transcripts.
+
+  In the evening the curator asked why no trial had been proposed for the
+  judge's third way, one text with two sets of bindings to Java. The
+  coordinator had no good reason. The trial took twenty minutes and showed that
+  each path needs a small file of bindings of its own.
+
+  From the judgement until after midnight the coordinator kept asking for the
+  yes, at last in one message with the new stage of the gate and the launch of
+  a batch. The curator did not speak against one library, but gave no yes to
+  anything before understanding what it would set going (told in
+  `09-20-yes-on-a-label`).
+
+  At 02:34 the coordinator listed the library once more as a decision to
+  prepare. The curator asked, in words that the phone had garbled, what there
+  was still to decide. The coordinator understood, and recorded the decision on
+  the words of the afternoon. One second after its answer the curator had sent
+  "That wasn't already made", which only mended the garbled question. The
+  coordinator read it as a no and reverted the commit, though by its time it
+  could not be an answer. The curator cleared this up, and the decision was
+  recorded again.
+cause: >-
+  Why had the work built up the compiler prelude? From the two histories the
+  coordinator named three causes, the heaviest first:
+
+  1. A recommendation that turned its own evidence round. On 15 September the
+  curator had asked whether the compiler could not simply use the interpreter's
+  library. A trial answered in favour: 95 percent of it is plain Fortress, the
+  checker reports 92 errors and crashes on sizes in types, and the bindings to
+  Java are the small part. Two days later the coordinator gave the same numbers
+  as the reason to build up the prelude first. For that way it named no price,
+  though the report of the trial held one, about a thousand lines for the
+  arrays.
+
+  2. A choice that was reserved and not decided. The curator was told twice
+  that it was theirs and not needed yet, while every rung that added a name
+  already went one of the two ways.
+
+  3. The number at hand. The count of test programs that pass was easy to
+  measure and rose, so the climbs went on by it.
+
+  A fourth shows in the talk of 19 September, and nobody remarked on it: the
+  choice had dropped out. On 17 September the two reserved choices were how
+  arrays are stored and which library. Now the coordinator named them, to the
+  curator and in the brief for the array design, as how arrays are stored and
+  how the checker learns sizes. The design then settled the library in one
+  sentence, as no question at all.
+method: >-
+  The judgement came in half an hour from two workers:
+
+  1. An Opus worker gathered the evidence and was told to recommend nothing. It
+  priced each way in the same units, which are rungs, batches and workers'
+  sessions.
+
+  2. The judge began from the curator's belief and had to say whether anything
+  on record speaks against it. For each reason it was asked: "does it argue for
+  two libraries, or only for work before one library can serve both?"
+
+  The judge's price for one library was four to five batches and four workers'
+  sessions until the checker accepts it. It is older than the measurement of
+  the later phases, which showed more work in the checker.
+outcome: >-
+  The interpreter's library becomes the one that the compiler uses. Nothing
+  more is added to the compiler prelude, while work on the code generator goes
+  on. When the compiler has moved over, the prelude's three files are deleted,
+  and their tests stay. So most of what the library rungs had declared will go,
+  while their Java helpers and their findings about the specification stay of
+  use.
+
+  The same night a trace found that 61 of the checker's 64 errors about
+  exclusion come from one rule, that no type may be two instances of one
+  generic trait. The coordinator called the rule too strict, but nobody knew
+  yet whether the checker is sound without it.
+open: >-
+  In which order the checker is brought to accept the library: the curator
+  leaned to the sizes first, the judge had put a small batch before them.
+
+  The decision says which files stay. It does not say whether all of their
+  design stays, such as the number types that are nested in one another.
+from:
+  matter: >-
+    74bee5d8-dc0c.2 838b2149-f05b.8,9 d128bcaa-3948.3,5,7 7d1517c4-c49a.2,3
+  course: >-
+    7d1517c4-c49a.4,7,8 6b7a61d1-3d3d.1,2,3 2a23b1e9-2391.2 42e9cea1-01c0.2,3,6
+    1e9c357c-9a08.1 8cf60847-1a39.1,2,3 a97589dc-3c8d.2,5,6 10b30d79-145a.2
+    7a132146-d288.1,2 a8f646c0-386d.8 36c9422f-e9d4.9 3d439130-1603.5,6,7
+    5c7a0e91-5f92.1 bd71e280-9a06.1 e6cce00b-ad6e.1 bc2f8fde-9ed9.1,2
+    68e5ad08-55f4.2,5 b1a153c4-1dbf.4 8cb4ca03-843e.8,10,11 cbe8cdf4-8cac.1,5
+    f59e4e2c-15db.11 05096164-1591.5 f9bb04da-961b.3 1b0f2bc2-f33a.1
+    447d92ba-0258.1,2 a3cc649b-023a.1 b6504c91-a180.1,2 95835966-687f.1,6
+    5066758c-cfc1.1,4 4a25574f-762d.1
+  cause: >-
+    04163d00-9e18.2,3,4,5,6 98ad2bf3-19cb.3,4 d6bf9b83-01b1.2,3
+    c288765d-e4cb.8,12 7fb1d364-49f6.6,10 f53550b6-c56d.1 196da0f0-cf2d.6,7
+    5bd366c9-0095.4 2b0b906b-e380.2 e06f79cd-ab36.1,2 a9ed8f2a-9398.5
+  method: 7d1517c4-c49a.4,5,6,7 bad4d41d-5760.1,2 42e9cea1-01c0.2,7
+  outcome: >-
+    447d92ba-0258.3,4 4a25574f-762d.1 36c9422f-e9d4.10 04163d00-9e18.7
+    c7140d34-1899.2,5
+  open: 447d92ba-0258.5 173ac179-f9c3.8 42e9cea1-01c0.6
+commits: >-
+  82dfe5db6a the evidence, 6af77573ac the judgement, e5d8cdbd2d the later
+  phases measured, 2035db8334 92d97379c0 the two histories, b1cdb77c88 the
+  trial of the Java import, 2821d720b4 the curator's words of the afternoon in
+  POSITIONS, 581a295105 the decision recorded, 8fcca6703b reverted, 3e85b709c3
+  recorded again, 8597802426 the trace of the errors
+workers: >-
+  abaaf12bb21eb1323 the evidence, ad6c5dd0079c2ee8b the judgement,
+  aa21837842666aec5 the later phases, aa56104f1153decde a271eef8b2c433f2e the
+  two histories, a13ba7baf760b1f92 the Java import, aec2ca7e1aa8c39f2 the array
+  design of 19 September, a6a662430c764a0fb the trace of the errors
+docs: >-
+  coordinator/two-libraries.md, coordinator/library-route-judgement.md,
+  reviews/array-design-review.md, coordinator/array-design.md,
+  coordinator/postmortem-2026-09-19/evidence/direction-history-documents.md,
+  coordinator/postmortem-2026-09-19/evidence/direction-history-transcripts.md,
+  coordinator/next-climb/candidates.md, perf-probes/prelude/REPORT.md,
+  perf-probes/prelude/desugar-codegen.md,
+  perf-probes/prelude/import-java-interpreter.md,
+  perf-probes/prelude/exclusion-trace.md
+phases: 20, 22
+kind: >-
+  Fortress itself, questions and decisions of the curator, wrong measure for
+  the goal, the curator's word lost or bent

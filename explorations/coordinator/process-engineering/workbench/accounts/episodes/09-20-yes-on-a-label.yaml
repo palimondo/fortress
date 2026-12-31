@@ -1,111 +1,157 @@
 episode: >-
-  Asking the curator for a go by a label such as "decision F", without what the
-  work does, touches and commits to; since then a request for a yes holds all
-  this itself, one request a message
+  Requests for the curator's yes: "decision F", a bare label, was refused, and
+  ordered once the matter, sizes in types (`nat`), had been explained; the rule
+  for a request, and what the trials found
 when: 2026-09-20 to 2026-09-22
 matter: >-
-  Workers and batches that need the curator's go stand still until it comes. On
-  the evening of 20 September the curator asked which decisions have to be
-  taken so that a batch can run through the night. What must a request for a
-  yes contain so that the curator can decide from it?
-wrong: >-
-  The coordinator, just booted after a compaction, in which a summary had
-  replaced the long conversation, asked for three things at once: a yes to one
-  library for interpreter and compiler, the acceptance of a new stage of the
-  gate in the place of a failing test, and the go for a batch. Beside them
-  stood the question whether one line in the library's tower of number types is
-  kept or not. Some twenty minutes later came the request for a yes to
-  "decision F". The curator asked what decision F is, could not see what the
-  work would do nor what follows from a yes, and gave no yes at all. The
-  curator wanted to say yes, and called this a pressure to approve without
-  understanding, another failure than the decisions that had been taken without
-  a yes the day before.
+  Late on 20 September, after a compaction, the curator asked which decisions
+  had to be taken so that workers could move the project forward through the
+  night. The compiler was to accept the interpreter's library. Its type checker
+  reported 93 errors there and crashed on 112 of 446 declarations, because it
+  could not deal with a size in a type, such as the 16 in `Vector[\RR64, 16\]`.
+  Fortress calls such a parameter `nat`.
+course: >-
+  The coordinator asked for three things in one message: a yes to one library,
+  a yes to a count of the checker's errors as a new stage of the gate, and the
+  go for a batch. Twenty minutes later it asked for a yes to "decision F", a
+  trial on sizes. The letter came from the list of questions in a review. What
+  the trial would do and touch was not said.
 
-  The answers were wrong besides. The coordinator said that nobody had yet
-  looked into the type checker to see how much work the sizes in types are,
-  while a plan of 677 lines on exactly this lay on file. It also described
-  decision F wrongly.
-why: >-
-  By the coordinator's own account the length of the messages was not the
-  trouble. It had booted from summaries and had not opened the design documents
-  behind them. The note that it had written for itself before the compaction
-  said that the next turn is the curator's yes, and so it worked at getting the
-  yes, where understanding was missing. The names came from its own shorthand
-  and from a review that had lettered its six questions A to F, a list that the
-  curator did not have at hand.
+  The curator refused to agree to what they did not understand. The coordinator
+  wrote a rule for requests into POSITIONS (see `method`).
 
-  A rule on file did not prevent it. The same note said that decisions are put
-  one at a time, each with what it changes, and that no point is named by its
-  number alone. The first message after the boot put three.
+  Wording was only half of the fault. The coordinator had also said that nobody
+  had yet looked into the checker for the size of this work, while a plan of
+  677 lines on it lay on file. It had booted from summaries and not opened the
+  documents behind them. Its own note from before the compaction already said
+  to put one decision at a time and never to name a point by its number alone,
+  and that had not helped.
 
-  Nor did the coordinator know what the curator had already said on the matter.
-  Asked for the curator's own earlier doubts about the new stage of the gate,
-  it gave them from the summary of the compaction, since no file held them, and
-  a worker had to dig them out of the transcript.
-done: >-
-  1. A rule in POSITIONS. A request for a yes says in the message itself what
-  the worker would do, what comes out, what it touches in the tree, what it
-  costs, what a yes commits the curator to and what a no costs. One request a
-  message. No name stands in the place of an explanation, and a new name is
-  explained in the sentence that uses it. The recommendation comes last, in one
-  line, after an explanation that stands without it.
+  It now withdrew all requests, also a question on the library that it had put
+  badly. The curator called that wrong too: it should read the review behind it
+  and help to decide. One request had not been needed at all. The curator had
+  said that afternoon that the compiler's own library had to go. The
+  coordinator had promised to record this, had not done it, and had gone on
+  asking.
 
-  2. No batch ran that night. One worker ran, on the curator's word, which
-  gathered evidence and changed nothing in the tree.
+  On sizes it read the plan and gave short lessons, one a message: what a size
+  in a type is, then what the plan would change, with two choices laid out and
+  neither asked for. The curator then took one of them, that a size which stays
+  unknown is an error only where something uses it, and ordered the trial. This
+  was decision F, sixteen hours after its refusal.
 
-  3. For the sizes in types the coordinator read the plan whole and gave three
-  lessons, a message each: what a size in a type is and why the checker crashes
-  on it; what the plan would change, with the two choices that it leaves open;
-  what a trial built beside the tree would answer, and what not. Each lesson
-  ended with the subject of the next, and the curator said when to go on. The
-  second named both choices with their options and said that neither was asked
-  yet.
+  The trial took an hour and a quarter. The design held: small programs with
+  sizes passed the checker, and wrong sizes were refused. But a Java file had
+  to change too, which the plan had excluded, and a compiled program with a
+  size could not be loaded, since the run time knew nothing of sizes. One batch
+  became three. The errors rose to 117, because the checker now reached what it
+  had crashed on before.
 
-  4. The library's tower of number types the curator had once understood from
-  the coordinator and now did not. A worker was sent to find the earlier
-  explanation in the transcript, with its direction, and the words that the
-  curator had used back. It had begun with the smallest type and gone up. The
-  new one had gone from the top down and used a new word for the matter. The
-  coordinator went back to the old order and the old words.
-worked: >-
-  After the second lesson the curator took one of the two choices without
-  having been asked, what the checker does with a size parameter that a
-  declaration names and never uses. The curator said that the other choice was
-  not clear, and ordered the trial. This trial was what "decision F" had stood
-  for. The third lesson explained the other choice again. It turned out to be
-  one inside the checker's code. The coordinator said that it would make this
-  one itself after the trial, unless the curator cared to.
+  Two of the new errors looked like the new rule's own fault, and concerned the
+  slices of arrays, which microGPT needs. The coordinator offered a worker for
+  them at the end of two long messages, until the curator asked, hours later,
+  whether points were being dropped in silence. The rule was at fault, and two
+  lines mended it.
 
-  The rule did not hold everywhere. On 22 September three of the letters, A, B
-  and D, stood in two messages again. The curator said that they tell nothing,
-  and only then did the coordinator write out in words what each of the six
-  letters stands for.
+  The next morning the curator had lost the thread again and felt steered. This
+  time the whole was missing: what is decided, what is only tried, and what
+  depends on what. A survey of the work in the order of its dependencies
+  answered that. Yet it named three questions by their letters again.
+
+  Meanwhile climb batch 3 was planned, small repairs of checker and library,
+  after which the errors were to fall from 93 to 2. The curator asked why not
+  to zero, and had a worker try. No declaration crashed any more, but 173
+  errors came up. The checker does not run its last two rules on a file in
+  which it has found earlier errors, so these rules had never run on this
+  library. The 2 was the coordinator's own subtraction. Measured together, the
+  repairs left 23.
+
+  Last came the question how a size is to exist at run time. The coordinator
+  wanted to leave it for later. The curator objected: a choice that a trial can
+  settle is tried and decided during planning, or a worker takes it and the
+  curator has to review it afterwards. So a worker built both ways. In A a size
+  stands only in the name of the class. In B each number gets a small object of
+  its own. Both ran the same few test programs. The worker advised A, the
+  smaller change, and noted that with it a size can no longer be read back from
+  a value.
+method: >-
+  The rule for a request, in POSITIONS:
+
+  1. The message itself says what the worker would do, what comes out, what it
+  touches, what it costs, what a yes commits the curator to and what a no
+  costs.
+
+  2. One request a message.
+
+  3. No label stands in place of an explanation.
+
+  4. The recommendation comes last, in one line.
+
+  It does not say that the documents behind a request are to be opened first,
+  though their neglect had been the cause.
+trial: >-
+  A trial beside the tree, called a shadow: the source files concerned are
+  copied, changed, compiled and put first on the classpath, with a cache of
+  their own. The brief named the points at which to stop and report, and left
+  another known repair out, so that the counts before and after could be
+  compared. Each declaration was also run by itself and sorted into clean, with
+  errors, or crashed, since the total alone would have shown progress as harm.
+  No test suite ran on the copies.
+outcome: >-
+  No batch ran in the first night. By the evening of the 22nd the checker's
+  part of the work on sizes was measured on copies, and was to be a batch of
+  its own.
+
+  Climb batch 3 started that evening on the curator's go, after a message that
+  said what it leaves out, what it costs and what could go wrong. Within 75
+  minutes the worker on the checker's repair, on which the 23 rested, had
+  stopped: the repair broke a rule that the team had made on purpose, and a
+  program accepted without that rule died when it ran.
+
+  The count became a stage of the gate as one of two preparations to which the
+  curator agreed in one word. The request did not take up their earlier doubt,
+  that a count does not say how much work is left.
 open: >-
-  Nothing but the coordinator's own attention keeps a name of its shorthand out
-  of a request. And the rule says how a request is written, but not that the
-  coordinator first opens the documents behind it, though it had named this as
-  the cause.
+  The yes to A. The curator had not answered, though several messages named it
+  as waiting. The request did not explain what the run time does with such
+  objects.
 from:
-  matter: de5b201f-f56e.4 8cb4ca03-843e.4,7
-  wrong: >-
-    8cb4ca03-843e.8,10,11,16 7bb245db-21d3.7 f59e4e2c-15db.2,3,9,10,11
-    05096164-1591.3,4,5,6,10 20aae468-daf1.2,5 fed1cf37-f8a8.1,2
-    47ef656f-d5f0.1,2,10
-  why: >-
-    a35a8058-222b.1,2 47ef656f-d5f0.4,5 173ac179-f9c3.7 039c3761-98c3.1
-    cbe8cdf4-8cac.1 1466dc59-a1e0.9 8cb4ca03-843e.7
-  done: >-
-    a35a8058-222b.4,5,6,7,9 58995c15-4abc.1 47ef656f-d5f0.6,7,8,9
-    9d34c0a8-10cc.1 3f30b9da-c1a3.2 f40549c2-72f9.1,5,6,7,10 c22650b0-bb35.7,8
-    130c4b91-5493.1,2
-  worked: >-
-    66d11883-ded2.2,3,4 d716ec8f-5c5c.1,4,5,6 5a1c12d0-e736.3 c95d99f3-2ca1.6
-    1466dc59-a1e0.9
-  open: 5a1c12d0-e736.3 c95d99f3-2ca1.6 47ef656f-d5f0.4
+  matter: de5b201f-f56e.4 7bb245db-21d3.6 3f30b9da-c1a3.2
+  course: >-
+    8cb4ca03-843e.7,8,10,11 7bb245db-21d3.7 f59e4e2c-15db.3,10,11
+    05096164-1591.1,5,10 a35a8058-222b.2,3 fed1cf37-f8a8.1,2,4
+    47ef656f-d5f0.1,2,3,4,5,6,7,8,9 e69aa7fe-ebf9.1,2,3 6b7a61d1-3d3d.2,3
+    2a23b1e9-2391.2 447d92ba-0258.1,2 3f30b9da-c1a3.2
+    f40549c2-72f9.1,2,5,6,7,8,9,10 66d11883-ded2.2,3,4 d716ec8f-5c5c.1,3,5,6
+    cadf444b-3319.2,3,4,5,8,9 e2e99fb7-0e3d.5 4e0ecf91-c256.2,5
+    80e33a92-b410.2,3,4 433856da-4e05.2 fe146b29-9716.1,13,15,17
+    5a1c12d0-e736.3,5,9,12 c95d99f3-2ca1.6 1466dc59-a1e0.9 49b6bfa3-4881.20
+    1aa2dd2e-8ba0.1 a71b1035-dc39.3,5 9970255b-8e2d.2,3 f8ea029e-5832.1,2
+    c942ba8d-a0e8.12 b0eaea4e-aa05.6,7 60ed2d4c-d15d.3,5 46204536-78c9.1,2
+  method: a35a8058-222b.4,5,6,7,9 47ef656f-d5f0.5
+  trial: d716ec8f-5c5c.1,3 6269b2c5-ad93.2 433856da-4e05.6
+  outcome: >-
+    7e0b3719-8c86.2,7 60ed2d4c-d15d.4,10 118b11b3-34c1.1,3 999fad79-1732.4,5
+    bceb5101-edc6.1 cd3ce295-6ae8.1 59e3fba2-7d7a.3,4 80e33a92-b410.11,12
+    9c350319-9b75.2 07af5c28-c140.2 8cf60847-1a39.1 cbe8cdf4-8cac.3,5
+  open: 016d8497-b7eb.1 ed8fcc6c-21e5.11 cd3ce295-6ae8.5 46204536-78c9.1
 commits: >-
-  050ae4f4c0 the note of the evening of 20 September, 43d4607a76 the rule,
-  7519fe376c what came of the lessons
-workers: a798ad88c4084e234 the earlier explanation of the number types
-docs: reviews/nat-checking-plan.md
-phases: 20, 21
-kind: questions and decisions of the curator, text that its reader cannot use
+  43d4607a76 the rule for requests, 7519fe376c the curator's choice and the
+  trial, bc2f4e5c27 the trial, ff2f3b1c46 the slices, cb80d86716 the Java file,
+  ce36212ed9 the way to zero, ccdf54fdd8 the errors sorted, 7b93130a97 the
+  count in the gate, e9b325ac9c the rule on trials before a batch, 852859a0da
+  sizes at run time
+workers: >-
+  a8ab364d7db2670d5 the trial, ade59f4b4aaf989a1 the slices, a168406a23fc4be79
+  the Java file, a18c1b0c23442a175 the way to zero, abd9d7789a0a49117 the
+  errors sorted, a7bcc2ff238141379 sizes at run time, a0a5a478930badf48 the
+  curator's words on the count
+docs: >-
+  reviews/nat-checking-plan.md, reviews/array-design-review.md,
+  perf-probes/nat/REPORT.md, perf-probes/nat/followup.md,
+  perf-probes/nat/java.md, perf-probes/nat/zero.md, perf-probes/nat/triage.md,
+  perf-probes/nat/runtime.md, coordinator/CLIMB-BATCH-3.md
+phases: 20, 21, 22
+kind: >-
+  questions and decisions of the curator, Fortress itself, text that its reader
+  cannot use, comparison or trial

@@ -1,0 +1,152 @@
+{
+ "pieces": {
+  "09-15-library-route-unpriced": {
+   "a": "20 September: the two ways to a library for compiled programs, how one had been chosen in the days before, what each costs, and the judgement",
+   "b": "from the afternoon of 20 September to the night: the curator is asked for the yes to one library again and again, and the decision is recorded, taken back and recorded once more"
+  },
+  "09-20-wall-of-text-spiral": {
+   "a": "20 September: the curator reads the first results of the post-mortem and remarks on each, and the coordinator keeps a list and holds",
+   "b": "23 September: the same way of reading again, the search for the earlier cases, and the rule in the protocol"
+  },
+  "09-20-yes-on-a-label": {
+   "a": "the night to 21 September and after: three requests at once, decision F, the rule for a request, and the three lessons on sizes in types",
+   "b": "the same night: the earlier explanation of the number types is looked up, and the new one follows its order and its words"
+  },
+  "09-22-nine-steps": {
+   "a": "22 September: the shift operators, the nine steps that came out of them, and the three decisions of the docket that went through them the same evening",
+   "b": "22 September: whether a type may be two instances of one generic trait, the question that a rung of climb batch 3 had met"
+  }
+ },
+ "groups": [
+  {
+   "name": "09-19-decisions-without-a-yes",
+   "topic": "the post-mortem of the work of 19 September: the change of the standard library made that day, the other decisions of that day and of climb batches 1 and 2, and the curator's reading of the results on 20 September",
+   "from": "2026-09-19",
+   "to": "2026-09-20",
+   "phases": [
+    13,
+    20,
+    21
+   ],
+   "files": [
+    "09-19-decisions-without-a-yes",
+    "09-20-wall-of-text-spiral/a"
+   ],
+   "why": "The curator stopped the flood of answers while reading the results of this post-mortem, and in the same message said what it was for, a list of the decisions taken without a yes; both the list of points and the list of decisions came out of that message."
+  },
+  {
+   "name": "09-20-anyintegral-closure",
+   "topic": "the line `AnyIntegral comprises { ZZ }` in the interpreter's library, which had come in with the change of 19 September",
+   "from": "2026-09-20",
+   "to": "2026-09-22",
+   "phases": [
+    20,
+    21,
+    22
+   ],
+   "files": [
+    "09-20-anyintegral-closure",
+    "09-20-yes-on-a-label/b"
+   ],
+   "why": "The number types were explained anew only because the curator had to decide on this line and could not follow the explanation; the line has its own course, from the review on the morning of 20 September to the decision on the afternoon of the 21st, so it stays apart from the talk about requests in the same night."
+  },
+  {
+   "name": "09-20-one-library",
+   "topic": "which library compiled programs are to use, the interpreter's or the compiler's own: the talk of 20 September and the night after it, with its look back at how the matter had been handled from 15 to 19 September",
+   "from": "2026-09-20",
+   "to": "2026-09-21",
+   "phases": [
+    20,
+    22
+   ],
+   "files": [
+    "09-15-library-route-unpriced/a",
+    "09-15-library-route-unpriced/b"
+   ],
+   "why": "It is one talk, from the curator's question about the two libraries on the afternoon of 20 September to the record of the decision in the night; the days from 15 September on come in only as what two workers dug out for it, so the name now has the day on which this talk began."
+  },
+  {
+   "name": "09-20-yes-on-a-label",
+   "topic": "what the coordinator asked of the curator from the evening of 20 September on, so that work could run through the night, and the talk about sizes in types that followed",
+   "from": "2026-09-20",
+   "to": "2026-09-22",
+   "phases": [
+    20,
+    21,
+    22
+   ],
+   "files": [
+    "09-20-yes-on-a-label/a",
+    "09-15-library-route-unpriced/b"
+   ],
+   "why": "The yes to one library was the first of the three things asked for that evening, and the muddle about it in the night belongs to the same trouble with requests; so this part of the old file on the library stands here as well as there."
+  },
+  {
+   "name": "09-21-reapproval-one-by-one",
+   "topic": "the curator goes through the 25 decisions on the list from the post-mortem of 19 September, among them the one on the shift operators `LSHIFT` and `RSHIFT`",
+   "from": "2026-09-21",
+   "to": "2026-09-26",
+   "phases": [
+    20,
+    22
+   ],
+   "files": [
+    "09-21-reapproval-one-by-one",
+    "09-22-nine-steps/a"
+   ],
+   "why": "The shift operators were a decision on this list, the first to be taken alone after the curator had refused to decide four at once, and the nine steps found on it were then used for the next ones on the list; the post-mortem that made the list was over the day before and would not fit into the same five minutes."
+  },
+  {
+   "name": "09-22-two-instances-of-one-trait",
+   "topic": "whether a type may be two instances of one generic trait, the question that rung P of climb batch 3 met on 22 September: the evidence gathered for it, how it was put to the curator, and the talk up to the curator's choice",
+   "from": "2026-09-22",
+   "to": "2026-09-24",
+   "phases": [
+    20,
+    22
+   ],
+   "files": [
+    "09-22-nine-steps/b",
+    "09-22-result-never-shown"
+   ],
+   "why": "The result that never showed up on the curator's phone was the answer to the very measurement that the nine steps had asked for on this question; the old files stop on 22 and 23 September, but the talk went on until the curator chose a way on the 24th."
+  },
+  {
+   "name": "09-23-time-from-feel",
+   "topic": "how the coordinator speaks and writes of time, from the morning of 23 September on",
+   "from": "2026-09-23",
+   "to": "2026-09-26",
+   "phases": [
+    20,
+    21
+   ],
+   "files": [
+    "09-23-time-from-feel"
+   ]
+  },
+  {
+   "name": "09-23-wall-of-text-spiral",
+   "topic": "what the coordinator does while the curator reads back through older answers and remarks on them, on the morning of 23 September, with the search for earlier cases",
+   "from": "2026-09-23",
+   "to": "2026-09-23",
+   "phases": [
+    21
+   ],
+   "files": [
+    "09-20-wall-of-text-spiral/b"
+   ],
+   "why": "Three days and other work lie between this and the reading of 20 September, and here the talk was about the way of reading itself; what had been done on the 20th comes in through the search of the transcripts."
+  }
+ ],
+ "beside": [
+  "09-24-diagonal-third-way seems to belong beside the group 09-21-reapproval-one-by-one: the commit that had taken away the fast product with `Diag` was one of the 25 decisions, and that talk began when the coordinator put it to the curator.",
+  "09-20-workers-on-fable seems to touch the group 09-19-decisions-without-a-yes: its two workers were the first ones of this post-mortem, and the curator's criticism of the rule made of it opened the message that began the spiral (09-20-wall-of-text-spiral).",
+  "09-19-model-names seems to touch the group 09-19-decisions-without-a-yes: it tells what of the index of this post-mortem was committed, on the same morning.",
+  "09-20-notes-missing-from-index seems to touch two groups: the search for what is on file began on 20 September while the curator was reading the post-mortem (09-19-decisions-without-a-yes), and the missing lines were added after the curator's message of the night about the number types (09-20-anyintegral-closure), when the plan on sizes in types had been overlooked (09-20-yes-on-a-label).",
+  "09-17-climb-targets-by-count seems to touch the group 09-20-one-library: it tells of the survey of 17 September that the look back at the choice of the library quotes.",
+  "09-22-checker-count-gate seems to touch the groups 09-20-yes-on-a-label and 09-22-two-instances-of-one-trait: the stage of the gate that it tells of was one of the three things asked for on the evening of 20 September, and rung P was in the batch that this stage held up.",
+  "09-29-popl-paper-at-second-hand seems to go on from the group 09-22-two-instances-of-one-trait: the paper came up on 23 September in the search of the literature for this question.",
+  "09-29-decisions-audit seems to go on from the group 09-21-reapproval-one-by-one: it looks again at the decision on `floor`, which was taken there.",
+  "09-27-held-list-form seems to go on from the group 09-23-wall-of-text-spiral: it tells of the form of the replies under the rule that was written there."
+ ]
+}

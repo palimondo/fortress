@@ -1,0 +1,117 @@
+episode: >-
+  The tower closure, `AnyIntegral comprises { ZZ }`, false by the letter of the
+  specification: kept since eight operators load only with it, after the
+  coordinator had advised before it read the sources
+when: 2026-09-20 to 2026-09-22
+matter: >-
+  In the interpreter's library of those days the number types stood in a chain,
+  from the top down `Number`, `RR64`, `QQ`, the helper trait `AnyIntegral`,
+  `ZZ`, `ZZ64` and `ZZ32`. Each level lists in a `comprises` clause what may
+  stand directly below it, and only `AnyIntegral` had no such list. The change
+  of the library of 19 September, made without the curator's yes, closed this
+  gap with the list `ZZ`. From it the interpreter can work out that a number is
+  never an array, and only so do eight new operators between an array and a
+  number load. But the specification wants such a list to name exactly the
+  traits that stand directly below. Directly below `AnyIntegral` stands the
+  generic trait `Integral`, and `ZZ` only below that. The true list, `Integral`
+  for every type, cannot be written in the language. So the line is false by
+  the letter. Is it kept, or taken out and the operators with it?
+wrong: >-
+  1. On the morning of 20 September a review found the line false. It proposed
+  to put a second list beside it, on `Integral`, where the team had had one
+  until July 2008, and expected that the compiler's type checker would then
+  accept the line. The one-page explanation for the curator made this repair
+  the default. In the afternoon a worker counted the errors that the checker
+  reports for the library: 92 without the line, 93 with it, and 93 with the
+  line and the repair. The repair only moves the error to another place.
+
+  2. In the evening the coordinator put the line to the curator as something to
+  settle before a batch or else after it. Half an hour later it said that it
+  should not have raised the matter, and then that this was a small choice and
+  not for now. When the curator doubted that the coordinator understood it, the
+  coordinator wanted to drop it until asked. It knew the line from two entries
+  of FACTS and had not read the review. The curator refused to have it dropped:
+  read the review, then help to judge.
+
+  3. After reading, the coordinator advised to approve the line. The curator
+  asked whether the tower has other places that teach how such a case looks.
+  The library has three where only a generic trait stands below another. At all
+  three the team did something else again: it left the level without a list,
+  wrote the list that it would have liked into a comment beginning NOT YET, and
+  wrote by hand, on the types that need it, what they exclude. The coordinator
+  took its advice back until the team's way had been tried here.
+
+  4. A worker tried it on a copy of the library. The eight operators did not
+  load, since what the interpreter has to know here cannot be said truthfully
+  in an `excludes` clause. So the advice was once more to keep the line, now
+  with a comment beside it that begins NOT YET, as the team's do.
+
+  5. The coordinator put this to the curator three times during the 21st, the
+  last time with the whole story from the start. The curator was sure of having
+  approved it already, and had in fact called the line the right way out the
+  night before. At that time the trial had not yet been done, and the
+  coordinator had put only the approval of the other three changes on record.
+why: >-
+  By the coordinator's word its first advice to approve was premature: it had
+  been given before the team's treatment of the very same case was looked up.
+  And it had brought the line up again and again in the evening only because it
+  stood on its list of open points.
+done: >-
+  On the afternoon of 21 September the curator decided to do what the trial had
+  recommended: the line stays as it landed, a comment goes beside it that says
+  why the list is short, and about five lines go into the checker so that it
+  accepts the line.
+worked: >-
+  Three questions of the curator's settled the matter, and each can be asked of
+  any edit of the library before advice is given:
+
+  1. Is the rule that the edit seems to break written by hand in the
+  specification? The chapters that are generated from the library itself prove
+  nothing about the library. Here the rule was in prose written by hand, so it
+  counted, though it stood in a note of the editors and not in the main text.
+
+  2. How has the team treated the same case elsewhere in the library?
+
+  3. Does the other way run, on a copy? Here the first two answers spoke
+  against the line, and this one decided for it.
+
+  The trial of the 21st also showed that the line need not wait for a larger
+  question, for which the coordinator had wanted to put it off: whether the
+  checker should conclude from such lists, as the interpreter does, which types
+  exclude each other. In 62 of its 93 errors on the library the checker says
+  that two types exclude each other. In 61 the cause was another rule, that no
+  type may be two instances of one generic trait, in one it was an `excludes`
+  clause, and in none was it the lists. The question itself was left
+  unanswered.
+open: >-
+  The comment and the lines in the checker were not yet written. Both were to
+  come with the first batch on the library. The lines in the checker had not
+  been tried, and on the 22nd the plan for that batch left them out for this
+  reason.
+from:
+  matter: >-
+    eb52ede7-7357.2 9d813fe8-8b97.2 f2226718-7be3.1 f98b9a07-7276.1
+    130c4b91-5493.1
+  wrong: >-
+    2bec37f7-9815.3 5e972848-106b.2 8cb4ca03-843e.16 b3ac37a5-9cc3.2
+    20aae468-daf1.3 fed1cf37-f8a8.3 47ef656f-d5f0.4 e69aa7fe-ebf9.1,2,3
+    e52a3df0-7a80.12 75c65787-49b5.1 eee077d1-c520.2,3,4 c7140d34-1899.6,7
+    e5e5fd25-33b4.2 58842997-a6fa.1 902175bc-10c0.1 9d835390-cf94.1
+    d717898f-5d37.1,2
+  why: eee077d1-c520.3 47ef656f-d5f0.4
+  done: d717898f-5d37.2 08ae05a9-2c66.1,2,3
+  worked: 75c65787-49b5.2 eee077d1-c520.1,2 9d813fe8-8b97.6 c7140d34-1899.2,4,6
+  open: 08ae05a9-2c66.2,3 49b6bfa3-4881.21
+commits: >-
+  02d09a39f5 the line, 5fdfa71154 the three counts, 8597802426 the trial on a
+  copy, ee343d7793 the approval
+workers: >-
+  a5a22dca793255b92 the three counts, a6a662430c764a0fb the trial on a copy
+docs: >-
+  reviews/library-scalar-extension-review.md,
+  reviews/library-scalar-extension-review-probes.md,
+  coordinator/postmortem-2026-09-19/evidence/library-findings-explained.md,
+  perf-probes/prelude/exclusion-trace.md
+phases: 20, 21
+kind: >-
+  Fortress itself, questions and decisions of the curator, claim without a look
