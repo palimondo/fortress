@@ -1,4 +1,0 @@
-tests=XXXOverloadReturnTupleDomain
-compile
-compile_err_WIcontains=the return type of (Circle, Circle)->(Circle, Circle)
-compile_err_matches=(?s).*File XXXOverloadReturnTupleDomain.fss has 5 errors\\.\\s*

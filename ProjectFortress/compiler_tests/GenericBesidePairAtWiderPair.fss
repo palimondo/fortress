@@ -1,5 +1,5 @@
 (* A generic declaration that returns its type parameter, beside a declaration of a pair of an object type that returns such a pair: a call at a wider pair type runs the one of the pair where its value is one, and has the wider type (overloading.tex, section "Overloading Resolution"; types-vals-vars.tex, section "Tuple Types"). *)
-component XXXGenericBesidePairAtWiderPair
+component GenericBesidePairAtWiderPair
 export Executable
 
 object Circle end

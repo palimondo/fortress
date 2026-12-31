@@ -1,5 +1,5 @@
-(* A value of one type parameter stands where another that bounds it is wanted, also where both are instantiated at arrow types (trait-parameters.tex, section "Type Parameters"). *)
-component XXXVariableBelowVariableAtArrow
+(* A value of one type parameter stands where another that bounds it is wanted, also where both are instantiated at arrow types or at tuple types (trait-parameters.tex, section "Type Parameters"). *)
+component VariableBelowVariableAtArrow
 export Executable
 
 first[\T\](a: T, b: T): T = a
@@ -15,6 +15,8 @@ run(): () = do
     f = fn (n: ZZ32): ZZ32 => n + 1
     g = fn (n: ZZ32): Any => "g"
     assert(isThree((hold[\ZZ32 -> Any, ZZ32 -> ZZ32\](f, g))(2)), "the function of the narrower result")
+    (a, b) = hold[\(Any, Any), (ZZ32, String)\]((3, "s"), ("t", 4))
+    assert(isThree(a), "the first element of the narrower pair")
     println("PASS")
   end
 

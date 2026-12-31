@@ -1,0 +1,34 @@
+(* An expected failure: a declaration with a varargs parameter stands for each of its expansions, and the one of a single parameter takes all the values of a call as one tuple. So the rules for overloaded declarations hold for that expansion beside another declaration of two parameters (basic/overloading.tex, section "Applicability for Functionals with Varargs and Keyword Parameters"; advanced/overloading.tex, sections "Subtype Rule", "Meet Rule" and "Return Type Rule"). *)
+component XXXOneLibraryVarargsOneTupleRules
+export Executable
+
+(* The more specific one has another return type. *)
+returned(x: Any, ys: ZZ32...): ZZ32 = |ys|
+returned(a: String, b: String): String = a
+
+(* Neither is the more specific, and no declaration takes (String, String) alone. *)
+crossed(x: (String, Any), ys: ZZ32...): ZZ32 = |ys|
+crossed(a: Any, b: String): ZZ32 = 0
+
+(* The two take the same pair. *)
+same(x: (String, ZZ32), ys: ZZ32...): ZZ32 = |ys|
+same(a: String, b: ZZ32): ZZ32 = 0
+
+(* And a method. *)
+object O
+  method(x: Any, ys: ZZ32...): ZZ32 = |ys|
+  method(a: String, b: String): String = a
+end
+
+(* These three are valid: the more specific one returns a subtype, a third one takes the meet, and no pair is a ZZ32. *)
+ordered(x: Any, ys: ZZ32...): Any = x
+ordered(a: String, b: String): String = a
+met(x: (String, Any), ys: ZZ32...): ZZ32 = |ys|
+met(a: Any, b: String): ZZ32 = 0
+met(a: String, b: String): ZZ32 = 1
+apart(x: ZZ32, ys: ZZ32...): ZZ32 = |ys|
+apart(a: String, b: String): String = a
+
+run(): () = println("RAN")
+
+end

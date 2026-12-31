@@ -1,5 +1,5 @@
 (* A generic declaration of one parameter that returns its type parameter, beside a declaration of two parameters of an object type: a call that the generic one takes at compile time runs the one of two parameters where its values are two of these objects, within a generic function, at Any and as one pair (overloading.tex, section "Overloading Resolution"). *)
-component XXXGenericBesideTwoObjectsWithin
+component GenericBesideTwoObjectsWithin
 export Executable
 
 object Circle end

@@ -1,5 +1,5 @@
 (* A generic declaration that returns its type parameter beside a declaration on a tuple of object types, or on two parameters of them, that returns the tuple type, or on none, that returns (): the pair is valid, among functions and among the functional methods of a generic trait, and each call runs the most specific declaration that takes its argument, also in a generic function (overloading.tex, section "Declarations with Static Parameters"; types-vals-vars.tex, section "Tuple Types"). *)
-component XXXOverloadReturnTupleDomain
+component OverloadReturnTupleDomain
 export Executable
 
 object Circle end
