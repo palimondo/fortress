@@ -1046,3 +1046,10 @@ The curator, `5d99a077-0a69`, 2026-12-31, 08:24 UTC, as the coordinator's task q
 - `references/workbench.md`, "A study": the earlier studies come first, and what is there at a study's end. The reason, three studies of 25 December that lay in a scratch folder for six days: the coordinator's task, and `workbench/README.md`.
 - `references/delegating.md`, "What a worker has" and "What exists already": pointers to the section. The coordinator.
 - The cold read of the same day, all twelve flags upheld by the coordinator. From it: you look into the earlier studies yourself, and somebody else goes down through the talk; the skill writer adds the line of a finished lens; how far the lenses reach is said once, without dates (`PHASES.md` has them); "phase" is the word of `map.py` alone. That long answers are cut: two fresh sessions that answered a question from the text. "Somebody else" for "a clone or a scout": the skill writer, since `SKILL.md`, "You are one mind that can split", gives a search in past talk to a fresh worker.
+
+## The way of a sentence from hand to hand, 2026-12-31
+
+The curator's order of 2026-12-31 on lenses for agentic work sessions, as the coordinator's brief to the worker that built the lens `flow` quotes it, and the coordinator's brief for this change. The facts: that brief, `workbench/DESIGN.md`, sections 4 to 6, and `trace_flow.py`.
+
+- `references/workbench.md`, "The lenses": the line of `flow`, on trial. The coordinator. That launches and commits are "stored in no lens" is cut, since `flow` stores them: the skill writer.
+- `references/analysis.md`, "Finding out what happened": `--agent` at the level of a worker; a level for a sentence, a report, a file or a commit, with what its answer cannot tell; `--raw` for a worker's record. The coordinator. That the level stands under the worker's, that the coordinating session asks for one sentence itself, and that the last level searches the talk of the two alone: the skill writer.

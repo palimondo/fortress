@@ -28,7 +28,7 @@ This is for a question on how we work and what we did. What was found out about 
 - `explorations/coordinator/process-engineering/workbench/STUDIES.md`, "By what one asks": what the studies found, and the timeline of our attempts to work better.
 - `explorations/coordinator/INDEX.md`, by several words for the same thing. A report's line there seldom names each of its findings.
 
-**The coordinating session gives the way down through the talk to somebody else,** so that the wrong turns stay out of its context. The brief names this section, and the studies that were found, by their paths. A single message, or one question to the marks, it asks itself.
+**The coordinating session gives the way down through the talk to somebody else,** so that the wrong turns stay out of its context. The brief names this section, and the studies that were found, by their paths. A single message, one question to the marks, or where one sentence comes from, it asks itself.
 
 **Begin at the level of the question, and go down.** The commands below stand by level. Each answer gives the numbers or the IDs that the next level takes, and at the bottom stand the messages. Go by the message: the readers who marked the talk were right in most places and not in all. A search in the messages themselves comes last. Readers wrote the lines of the marks in plain words, and a message has only the words of that minute.
 
@@ -83,7 +83,7 @@ One message, or one moment:
 
     $W ID -C 3                                a message, with its neighbours
     $W 2026-12-22T08:01 2026-12-22T09:30      who said what, and the work in between
-    $W --raw ID --next 2                      raw records, also what a tool printed
+    $W --raw ID --next 2                      raw records, a worker's too, and what a tool printed
     $W --at ID                                the state then: size of the context, tokens written, turns, model, effort
     $W --hand ID --grep POSITIONS             what you had read, loaded and searched in that context by then
     $W --file-at PATH TIME                    a file as main held it then
@@ -91,8 +91,24 @@ One message, or one moment:
 One worker, or a batch's run:
 
     $W --workers 2026-12-22                   a line for each worker
-    $W --inside a18717b01acbdde99 --short     what a worker, or a run (wf_...), did
-    $W --brief ID, --report ID                what a worker was told, and what it gave back
+    $W --agent a18717b01acbdde99              what it was told and by whom, had in hand, wrote and reported, and what of its words went on; of a run (wf_...), a line for each worker
+    $W --inside a18717b01acbdde99 --short     what a worker, or a run, did, step by step
+    $W --brief ID, --report ID                the whole text of what a worker was told, and of what it gave back
+
+One sentence, report, file or commit, on its way from hand to hand. A sentence in a brief or a skill steers many workers. The curator wants to know whose it is, and whether he was told. You once called such a sentence your own, and a worker had typed it. Ask here too where a number in a report comes from, and what became of a report. The answer is short and takes 1 to 8 seconds:
+
+    $W --origin 'WORDS OF A SENTENCE'         who first typed it, by whose launch, up to the curator's message; then each wording: its commits and briefs, who took it over, and whether you wrote it to him in the chat
+    $W --origin FILE:LINE                     the same for a line on main
+    $W --up X                                 step by step to where X came from, up to the curator's message where there is one
+    $W --down X                               who received X
+    $W --touched FILE                         who wrote a file, or a commit, and who read it afterwards
+
+`X` is words, the ID of a message or a record, a worker, a file or a commit. For a number, give the sentence that holds it. `--all` leaves nothing out, also with `--agent`. "inferred" marks a link that rests on equal words or on the time alone, and everything else is recorded in a transcript or in git. The answer cannot tell:
+
+- whether the curator was told in other words, or read a linked file: "never, in the chat" means these words only;
+- why somebody wrote something: it names the nearest text that the writer had in hand, and below some 60 % of the words that is mostly chance;
+- which message of the curator's stood behind a launch: it names the last one before it, by the time alone;
+- that an older wording belongs to the sentence, if the two share too few words: the later one shows as a new sentence.
 
 Sums, and lines for a script:
 
@@ -100,7 +116,7 @@ Sums, and lines for a script:
     $W --sum 2026-12-22 --by worker           the workers' tokens, by kind, model and effort
     $W --rows FROM TO                         the lines of a span in the transcript's own fields, for jq
 
-Last, the words of the messages, for a sentence that you know, or to show that something was not said:
+Last, the words of the messages between the two of you, for a sentence that you know, or to show that something was not said:
 
     $W --grep 'nine questions' --short        the messages that hold the words
     $W --who curator ...                      only his, with a time, a span or --grep
