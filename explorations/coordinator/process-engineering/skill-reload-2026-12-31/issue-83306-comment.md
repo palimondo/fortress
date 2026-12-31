@@ -1,4 +1,4 @@
-<!-- Draft of a comment for https://github.com/anthropics/claude-code/issues/83306, which the curator posts himself. Written without having read the issue: this session's proxy refuses that page. The numbers: REPORT.md beside it. -->
+<!-- Draft of a comment for https://github.com/anthropics/claude-code/issues/83306, which the curator posts himself. Held against the issue and its comments as they stood on 31 December. The numbers: REPORT.md beside it. -->
 
 Still the case in 2.1.358. I can add numbers from a long-running project: its working rules are in two project skills that change often, so every copy that was re-attached after a compaction can be compared with the versions of `SKILL.md` in git.
 
