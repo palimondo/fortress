@@ -191,7 +191,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
     private def paramsWithoutSelf(d: (JavaFunctional, StaticTypeReplacer, TraitType)): Option[Type] = d match {
       case (f, replacer, _) =>
         Signature.of(f, STypesUtil.whereClauseRead(f)).map(_.apart(typeAnalyzer.env.contains(_))).map(s =>
-          replacer.replaceIn(insertStaticParams(s.domainAtAnySelf, s.own)))
+          replacer.replaceIn(insertStaticParams(s.domainAtAnySelf, s.ofDomain)))
     }
 
     // for dotted methods

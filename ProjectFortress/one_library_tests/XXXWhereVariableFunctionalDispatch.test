@@ -1,0 +1,5 @@
+# The dispatch from the trait's method to the object's gives the class of the object's method no static argument for the variable.
+tests=XXXWhereVariableFunctionalDispatch
+run
+run_out_contains=REACHED
+run_err_contains=IncompatibleClassChangeError

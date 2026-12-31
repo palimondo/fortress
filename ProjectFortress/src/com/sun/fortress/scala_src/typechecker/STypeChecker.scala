@@ -361,6 +361,14 @@ abstract class STypeChecker(val current: CompilationUnitIndex,
       case _ => None
     }
 
+  /** The declarations that the name stands for, found as its type is (getTypeFromName). */
+  protected def getFunctionalsFromName(name: Name): List[Functional] =
+    (getRealName(name, toListFromImmutable(current.ast.getImports)) match {
+      case id@SIdOrOp(_, Some(api), _) => getEnvFromApi(api).getFnIndices(id)
+      case id: IdOrOp => env.getFnIndices(id)
+      case _ => None
+    }).getOrElse(Nil)
+
   /**
    * Is there a binding for the given name?
    */

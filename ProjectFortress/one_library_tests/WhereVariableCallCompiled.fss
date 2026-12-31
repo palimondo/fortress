@@ -1,0 +1,97 @@
+(* A function, a dotted method, a functional method and an operator whose where clause introduces a variable run compiled, the variable fixed by the static arguments, inferred or written, as the constraints of the clause have it: read in the body, called from a generic function, beside another declaration of the name, out of an api, and where a type defines or overrides the method (trait-parameters.tex, section "Where Clauses"). *)
+component WhereVariableCallCompiled
+import WhereVariableCallLib.{...}
+export Executable
+
+trait T
+  f(): String
+end
+trait X[\nat n\] extends {T} end
+trait Y[\nat m\] extends {T} end
+object O extends {X[\1\]}
+  f() = "O"
+end
+object P extends {Y[\1\]}
+  f() = "P"
+end
+object R extends {Y[\2\]}
+  f() = "R"
+end
+
+sizeOfX[\nat k\](x: X[\k\]): ZZ32 = k
+sizeOfY[\nat k\](y: Y[\k\]): ZZ32 = k
+g[\U, V\](u: U, v: V): String
+    where [\nat n\]{U extends {X[\n\]}, V extends {Y[\n\]}} = u.f() || v.f()
+both[\U, V\](u: U, v: V): String
+    where [\nat n, nat m\]{U extends {X[\n\]}, V extends {Y[\m\]}} = u.f() || v.f()
+size[\U\](u: U): ZZ32 where [\nat n\]{U extends {X[\n\]}} = do x: X[\n\] = u; sizeOfX(x) end
+size[\V\](v: V, k: ZZ32): ZZ32 where [\nat m\]{V extends {Y[\m\]}} = do y: Y[\m\] = v; sizeOfY(y) + k end
+counted[\U\](us: U...): ZZ32 where [\nat n\]{U extends {X[\n\]}} = do x: X[\n\] = us[0]; |us| + sizeOfX(x) end
+
+trait Methods
+  dotted[\U\](u: U): String where [\nat n\]{U extends {X[\n\]}} = "d" || u.f()
+  functional[\U\](self, u: U): ZZ32 where [\nat n\]{U extends {Y[\n\]}} = do y: Y[\n\] = u; sizeOfY(y) end
+end
+object Q extends Methods
+  m[\U\](u: U): String where [\nat n\]{U extends {X[\n\]}} = "m" || u.f()
+end
+trait InTrait[\A\]
+  size[\U\](u: U, a: A): ZZ32 where [\nat n\]{U extends {Y[\n\]}} = do y: Y[\n\] = u; sizeOfY(y) end
+  functional[\U\](self, u: U, a: A): ZZ32 where [\nat n\]{U extends {Y[\n\]}} = do y: Y[\n\] = u; sizeOfY(y) end
+end
+object Within[\A\] extends InTrait[\A\] end
+
+object Sized3 extends Sized[\3\] end
+
+inGeneric[\S extends X[\1\], A\](s: S, a: A, w: Within[\A\]): String =
+  Q.dotted(s) || Q.m(s) || g(s, P)
+
+lone[\U\](u: U): ZZ32 where [\nat n\]{U extends {X[\n\]}} = do x: X[\n\] = u; sizeOfX(x) end
+applied(h: O -> ZZ32): ZZ32 = h(O)
+opr ODOT[\U\](u: U, k: ZZ32): ZZ32 where [\nat n\]{U extends {X[\n\]}} = do x: X[\n\] = u; sizeOfX(x) + k end
+
+trait Declares[\A\]
+  abstractly[\U\](u: U, a: A): String where [\nat n\]{U extends {X[\n\]}}
+  overridden[\U\](u: U, a: A): String where [\nat n\]{U extends {X[\n\]}} = "inherited"
+end
+object Defines[\A\] extends Declares[\A\]
+  abstractly[\V\](v: V, a: A): String where [\nat k\]{V extends {X[\k\]}} = "defined " || v.f()
+  overridden[\V\](v: V, a: A): String where [\nat k\]{V extends {X[\k\]}} = "own " || v.f()
+end
+
+(* its type parameter has the name of the variable of the methods' where clauses *)
+namedAlike[\n, S extends X[\1\]\](d: Declares[\n\], w: Within[\n\], s: S, a: n): String =
+  d.abstractly(s, a) || " " || d.overridden[\S\](s, a) || " " || w.size[\R\](R, a)
+sizeInGeneric[\A\](a: A, w: Within[\A\]): ZZ32 = w.size(R, a) + functional(w, R, a)
+
+run(): () = do
+    println("REACHED")
+    assert(g(O, P), "OP", "one variable in two constraints of a function")
+    assert(both(O, R), "OR", "two variables of a function")
+    assert(size(O), 1, "the variable in a type of the body")
+    assert(size(R, 3), 5, "beside another declaration of the name")
+    assert(counted(O, O), 3, "a varargs function")
+    assert(Q.m(O), "mO", "an object's method")
+    assert(Q.dotted(O), "dO", "an inherited method")
+    assert(functional(Q, R), 2, "a functional method")
+    w = Within[\ZZ32\]
+    assert(w.size(R, 4), 2, "a generic trait's method")
+    assert(inGeneric(O, 4, w), "dOmOOP", "from a generic function, at its static parameter")
+    assert(sizeInGeneric(4, w), 4, "from a generic function")
+    assert(sizeOf(Sized3), 3, "a function of an api")
+    assert(Reader.read(Sized3), 4, "a method of an api's trait")
+    assert(g[\O, P\](O, P), "OP", "static arguments written")
+    assert(size[\O\](O) + size[\R\](R, 3), 6, "static arguments written beside another declaration of the name")
+    assert(w.size[\R\](R, 4), 2, "static arguments written at a dotted method")
+    assert(functional[\R\](w, R, 4), 2, "static arguments written at a functional method")
+    assert(applied(lone), 1, "the function as a value")
+    assert(applied(lone[\O\]), 1, "the function as a value, its static arguments written")
+    assert(O ODOT 4, 5, "an operator")
+    d: Declares[\ZZ32\] = Defines[\ZZ32\]
+    assert(d.abstractly(O, 1), "defined O", "an abstract method that names the variable otherwise")
+    assert(d.overridden(O, 1), "own O", "an inherited method")
+    assert(namedAlike(Defines[\String\], Within[\String\], O, "s"), "defined O own O 2", "from a generic function whose type parameter has the variable's name")
+    println("PASS")
+  end
+
+end

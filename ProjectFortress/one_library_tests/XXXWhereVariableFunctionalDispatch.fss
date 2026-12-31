@@ -1,0 +1,23 @@
+(* A functional method that an object of a generic type defines, whose where clause introduces a variable, runs compiled where the call is of the type's abstract one, the variable fixed by the argument's type (trait-parameters.tex, section "Where Clauses"; basic/overloading.tex, section "Overloading Resolution"). *)
+component XXXWhereVariableFunctionalDispatch
+export Executable
+
+trait X[\nat n\] end
+object O extends {X[\3\]} end
+sizeOfX[\nat k\](x: X[\k\]): ZZ32 = k
+
+trait Declares[\A\]
+  held[\U\](self, u: U): ZZ32 where [\nat n\]{U extends {X[\n\]}}
+end
+object Defines[\A\] extends Declares[\A\]
+  held[\U\](self, u: U): ZZ32 where [\nat n\]{U extends {X[\n\]}} = do x: X[\n\] = u; sizeOfX(x) end
+end
+
+run(): () = do
+  println("REACHED")
+  d: Declares[\ZZ32\] = Defines[\ZZ32\]
+  assert(held(d, O), 3, "the variable of the method that runs")
+  println("PASS")
+end
+
+end

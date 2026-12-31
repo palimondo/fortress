@@ -194,7 +194,7 @@ class AbstractMethodChecker(component: ComponentIndex,
    * bound in its header does (P-151), as the overloading checker reads it. */
   private def domainApart(f: JavaFunctional): Type = {
     val s = Signature.of(f, whereClauseRead(f)).get.apart(typeAnalyzer.env.contains(_))
-    insertStaticParams(s.domainAtAnySelf, s.own)
+    insertStaticParams(s.domainAtAnySelf, s.ofDomain)
   }
 
   private def traceObjectExprMethods(o: ObjectExpr, ms: Relation[IdOrOpOrAnonymousName, (JavaFunctional, StaticTypeReplacer, TraitType)]) = {

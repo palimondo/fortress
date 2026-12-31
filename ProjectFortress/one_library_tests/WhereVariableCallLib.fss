@@ -1,0 +1,10 @@
+component WhereVariableCallLib
+export WhereVariableCallLib
+trait Sized[\nat n\] end
+sizeOfSized[\nat k\](x: Sized[\k\]): ZZ32 = k
+sizeOf[\U\](u: U): ZZ32 where [\nat n\]{U extends {Sized[\n\]}} = do x: Sized[\n\] = u; sizeOfSized(x) end
+trait Reads
+  read[\U\](u: U): ZZ32 where [\nat n\]{U extends {Sized[\n\]}} = do x: Sized[\n\] = u; sizeOfSized(x) + 1 end
+end
+object Reader extends Reads end
+end
