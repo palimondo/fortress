@@ -209,8 +209,6 @@ public final class Arm {
         public final List<Type> upper = new ArrayList<Type>();
         /** And those that name one, whose argument is chosen before. */
         public final List<Type> openUpper = new ArrayList<Type>();
-        /** Whether the argument is the join of those of the parameters bounded, where they have one. */
-        public boolean joins;
 
         private boolean matched;
 
@@ -458,7 +456,6 @@ public final class Arm {
             for (Type b : u.openBounds)
                 if (told.there(b, u.parameter, null) == null && !names(b, Collections.singleton(u.name()))) u.openUpper.add(b);
             if (u.upper.get(0) instanceof AnyType && !(u.openUpper.isEmpty() && u.above.isEmpty())) u.upper.clear();
-            u.joins = u.given == null && !u.bounded.isEmpty() && u.below.isEmpty() && u.above.isEmpty();
         }
     }
 
@@ -595,8 +592,8 @@ public final class Arm {
            the call's fixes, and the upper bounds that the call's places on it. */
         private final Map<String, StaticArg> byValues = new HashMap<String, StaticArg>(), byResult = new HashMap<String, StaticArg>();
         private final Map<String, List<Type>> aboveByResult = new HashMap<String, List<Type>>();
-        /* The static parameters that a value's type fixes or places below a type, and those that are a parameter's whole type. */
-        private final Set<String> inValues = new HashSet<String>(), lowered = new HashSet<String>();
+        /* The static parameters that a value's type fixes or places below a type. */
+        private final Set<String> inValues = new HashSet<String>();
         private final Set<Type> capped = new HashSet<Type>();
         private final Map<String, StaticArg> arguments = new HashMap<String, StaticArg>();
         boolean lacksArgument;
@@ -638,7 +635,7 @@ public final class Arm {
         private void see(Type t, int variance, Set<String> names, List<Type> below) {
             if (t instanceof VarType) {
                 String name = ((VarType) t).getName().getText();
-                if (names.contains(name)) (variance == TypeStructure.COVARIANT ? lowered : inValues).add(name);
+                if (names.contains(name) && variance != TypeStructure.COVARIANT) inValues.add(name);
             } else if (t instanceof TupleType) {
                 for (Type e : ((TupleType) t).getElements()) see(e, variance, names, below);
             } else if (t instanceof ArrowType) {
@@ -796,17 +793,12 @@ public final class Arm {
         /**
          * The upper bounds of sp, without those that lie above another, Any where there is none.
          * Those that name a static parameter whose argument is not known are left out; where every is
-         * true, null in their place, and also where sp bounds a parameter that a value fixes and nothing
-         * else tells of sp.
+         * true, null in their place.
          */
         List<Type> upper(StaticParam sp, boolean every) {
             List<Type> all = new ArrayList<Type>();
             String name = sp.getName().getText();
             if (aboveByResult.containsKey(name)) all.addAll(aboveByResult.get(name));
-            else if (every && !lowered.contains(name))
-                for (StaticParam p : statics)
-                    for (BaseType b : p.getExtendsClause())
-                        if (parameter(b) == sp && inValues.contains(p.getName().getText()) && argument(p) == null) return null;
             for (BaseType b : sp.getExtendsClause()) {
                 Type bound = there(b, sp, null);
                 if (bound != null) all.add(bound);
