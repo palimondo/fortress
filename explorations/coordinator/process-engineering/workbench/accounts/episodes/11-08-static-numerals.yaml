@@ -26,8 +26,8 @@ done: >-
 worked: >-
   By the review after the landing the tree builds the design on both paths in
   all its main points. Code of the numerals of batch 29 still stood in the
-  interpreter in eight places, unused, and the library's own types took
-  numerals in three ways of their own, two of them planned.
+  interpreter in eight places, dead or without effect, and the library's own
+  types took numerals in three ways of their own, two of them planned.
 from:
   matter: b6dbefa8-3eae.2 449d8d7d-2135.2 8e46c2a7-c3c2.2
   wrong: ec623862-137e.4 aaa47141-171e.1 2ae466f7-2b19.2

@@ -29,10 +29,12 @@ done: >-
   split entries, and the task to take out sentences that change no decision.
 worked: >-
   The sorted text served its readers, 34 points of 36 against 35 for the old
-  one. FACTS became clearer and hardly smaller: 429K characters after 441K.
+  one. FACTS became hardly smaller, 429K characters after 441K, but the first
+  sentences of its entries by a quarter, 47K after 62K.
 open: >-
-  New entries brought 43K characters a week, by a count of 29 November. No
-  landing had yet shown whether the changed workflow holds that.
+  FACTS had grown by 43K characters a week since 22 October, mostly by new
+  entries, by a count of 29 November. No landing had yet shown whether the
+  changed workflow holds that.
 from:
   matter: d2e2de92-d81a.1 3fffa212-25c9.1 0bed6a8d-4185.1
   wrong: 20669c34-1651.3 dd4efa73-b675.4

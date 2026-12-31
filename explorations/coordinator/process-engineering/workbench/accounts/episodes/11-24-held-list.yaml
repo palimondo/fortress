@@ -37,7 +37,7 @@ from:
   why: 6add8570-19f7.3
   done: >-
     b624d798-d8b8.2 720a4b36-cc4f.3 b734ea38-9e79.2,4 53241b1c-ee3f.2,3
-    3d8a85ee-2c77.3,6 d16dda40-2c69.1
+    3d8a85ee-2c77.3,6 d16dda40-2c69.1 abddb888-cfbd.1
   worked: abddb888-cfbd.1
 commits: 9a6d8e5807 second clean-up
 docs: >-

@@ -29,8 +29,8 @@ done: >-
   check at each landing that finds any mention.
 worked: >-
   Yes. The check found 300 lines in the old text and none in the cleaned one.
-  Nearly every fact that was cut stands in its row, and two gaps that had no
-  row got one.
+  Nearly every fact that was cut stands in the ledger or another note, and two
+  gaps that had no row got one.
 open: >-
   About 70 lines said that an implementation follows the text. They were kept
   because they report no defect, and the curator was offered to have them cut.
