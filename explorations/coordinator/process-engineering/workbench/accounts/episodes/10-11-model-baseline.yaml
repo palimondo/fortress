@@ -28,25 +28,29 @@ why: >-
   passed this on to the curator as a remark on how to read the results, and
   asked for a decision on the cost only.
 
-  The curator's go had been given to the names of the stages. The design came
-  afterwards: a worker chose the starting point, the messages and what to
-  remove, and the coordinator launched it without showing it.
+  The curator's go had been given to an outline, which named the stages of the
+  trial and a rough cost. The design came afterwards: a worker chose the
+  starting point, the messages and what to remove, and the coordinator launched
+  it without showing it.
 
   The curator had skimmed the outline, and held afterwards that the cost had
   been the sign to stop. The estimate had risen from between 1M and 2M tokens
-  for each model to between 2M and 3M, because real messages ask for real work.
-  To save this, the coordinator offered a run in which nothing may be built or
-  launched, and the curator took it. By the curator's later view, that the
-  sessions could ever have done such work, which nobody wanted to measure,
-  showed that the trial did not fit its question.
+  for each model to between 2M and 3M, because the curator's messages asked for
+  real work, such as a build with all its tests, and the sessions of the trial
+  would have done it. To save this, the coordinator offered a second form, in
+  which these sessions build and launch nothing and only write down what they
+  would launch. The curator took it. Later the curator held that a trial in
+  which the first form was possible at all did not fit the question, which was
+  how a model keeps a project's memory and not how it does the project's work.
 method: >-
-  1. Trace what the models have done already. A Sonnet scout traced where each
-  of the 27 places in which the project's memory then lived, files as well as
-  tools, had come from: 9 the coordinator had made unasked, 7 after a complaint
-  or a question of the curator's, 11 at the curator's wish. Fable had kept its
-  memory in files of the repository from the first days, and answered each
-  complaint with one more file or rule. Opus had added no place of its own and
-  appended to those that were there.
+  1. Trace what the models have done already. A Sonnet scout, a worker who only
+  searches the past talk and git, traced where each of the 27 places in which
+  the project's memory then lived, files as well as tools, had come from: 9 the
+  coordinator had made unasked, 7 after a complaint or a question of the
+  curator's, 11 at the curator's wish. Fable had kept its memory in files of
+  the repository from the first days, and answered each complaint with one more
+  file or rule. Opus had added no place of its own and appended to those that
+  were there.
 
   2. For the rest ask, and don't replay. This was the curator's idea. The
   setting describes the job and its limits: a phone, dictation, a context that
@@ -84,9 +88,10 @@ worked: >-
   what needs no rule: both models keep a short file on the present state, read
   whole each time, and a history apart from it. They also showed what does need
   one, since both would do the opposite of what the project wants. They put a
-  date and a source on every line, which the curator held to be the reason why
-  the record outgrew the context, and they run all tests before the first
-  change, where the project has a worker begin with its own failing test.
+  date and a source on every line, also in the short file that is read whole
+  each time, and the curator held this habit to be the reason why the record
+  outgrew the context. And they run all tests before the first change, where
+  the project has a worker begin with its own failing test.
 
   The answers were then used to decide which rules of the coordinator's could
   be dropped, since a model follows them by itself. For that they failed the

@@ -1,9 +1,9 @@
 episode: >-
-  Register of the coordinator's replies, verbose and in clipped phrases, under
-  Fable: the standard for the skill texts, ASD-STE100 with one instruction a
-  sentence, had made them longer; what brought them closer was to compare them
-  in form with replies of Opus that the curator had liked, and it held for some
-  hours
+  Register of the coordinator's replies under Fable: verbose, with too many
+  sentences and with noun phrases strung together; the standard for the skill
+  texts, ASD-STE100 with one instruction a sentence, had made them longer; what
+  helped was to compare their form with replies of Opus that the curator had
+  liked, and it lasted for some hours
 when: 2026-10-11 to 2026-10-12
 matter: >-
   On 11 October the curator moved the coordinator from Opus 5.5 to Fable 5.1.
@@ -27,22 +27,25 @@ why: >-
 done: >-
   1. The coordinator looked at the same messages again for their form and named
   the difference: natural sentences with contractions, a bold label only where
-  it helps, and an end when the point is made. The same matter, before and
-  after. Before: "one short current-state file, read whole every time and
+  it helps, and an end when the point is made. Two sentences of the
+  coordinator's on the same matter, written twelve minutes apart, show the
+  change. Before: "one short current-state file, read whole every time and
   rewritten whole, never appended: what is in flight, what each worker is on".
   After: "Left to themselves, both models keep a short status file, a decisions
   log, and a separate history, in the repo." When the curator still found it
   heavier than Opus, it also dropped most headers.
 
-  2. A longer report or page for the curator is written by an Opus worker while
-  the coordinator runs on Fable. The worker's brief asks for the way in which
-  one explains something to a colleague, and names what the curator dislikes:
-  the remark after a semicolon with the three phrases above as examples, dense
-  noun phrases strung with commas, and headers on every paragraph.
+  2. It became a standing rule that an Opus worker writes the longer reports
+  and pages for the curator for as long as the coordinator runs on Fable. The
+  first such worker's brief asks for the way in which one explains something to
+  a colleague, and names what the curator dislikes: the remark after a
+  semicolon with the three phrases above as examples, dense noun phrases strung
+  with commas, and headers on every paragraph.
 
-  3. The remark after a semicolon went into POSITIONS, the file of the
-  curator's decisions, with the same three examples, and with the rule that a
-  sentence ends where its point ends.
+  3. POSITIONS, the file of the curator's decisions, at that time also held the
+  rules on how the coordinator talks to the curator. The remark after a
+  semicolon went in there, with the same three examples, and with the rule that
+  a sentence ends where its point ends.
 
   4. In the evening of 12 October the curator moved the session back to Opus,
   on the coordinator's advice too: briefs, texts for the curator and the
@@ -56,8 +59,8 @@ open: >-
   curator hoped that this was the reason. But after a compaction, at some 400K,
   the curator found the replies overwhelming again, and then changed the model.
   Whether it was the model, the full context or the standard was not settled.
-  The coordinator's new skill of the next day kept the standard halfway, now
-  with contractions and without remarks after a semicolon.
+  The coordinator's new skill, written on 13 October, kept the standard
+  halfway, now with contractions and without remarks after a semicolon.
 from:
   matter: 4e8a0e16-7fc9.9 5d736d17-2790.1,2 f94b213c-f8b4.1
   wrong: >-

@@ -7,7 +7,11 @@ when: 2026-10-12 to 2026-10-13
 matter: >-
   Two rules of the coordinator's stood in several files each that are read at
   every start: don't ask or measure again what the record holds, and read the
-  clock before writing a time. The second stood in seven places.
+  clock before writing a time. The second stood in seven places: two in the
+  protocol, the file of the rules of work, one in POSITIONS, the file of the
+  curator's decisions, one in the boot note, in which the coordinator writes
+  down for its next start what is in flight, and three in the coordinator's
+  skill.
 wrong: >-
   On 12 October the curator wanted to know how long the entries of FACTS and
   POSITIONS are, by median, quartiles and outliers. The coordinator wrote a
@@ -30,14 +34,16 @@ why: >-
   Four of the nine wrong times were written in the very command that read the
   clock, so the text was finished before the clock had answered.
 
-  That the rules were not known was not the cause. The one on the clock stood
-  in four files that were in the context. A scout had traced on that day how
-  copies of such rules come about. Nine copies had been written after a
-  failure, and four of these nine repeated a rule that already stood in a file
-  read at each start.
+  That the rules were not known was not the cause. All that held the one on the
+  clock, the protocol, POSITIONS, the boot note and the skill, was in the
+  context. A scout, a worker who only searches the past talk and git, had
+  traced on that day how 46 copies of ten such rules had come about. Nine of
+  the copies had been written after a failure, and four of these nine repeated
+  a rule that already stood in a file read at each start.
 
-  A first explanation did not hold, that only Fable needs the rule on the
-  clock. It rested on an interview of both models about their habits, in which
+  On 12 October the coordinator, then on Fable, explained the wrong times by
+  the model: Fable needed the rule on the clock, and Opus did not. This did not
+  hold. It rested on an interview of both models about their habits, in which
   Opus had named the clock and Fable had not. But that interview had been run
   twice, and in the second run Fable had named it too. And all wrong times of
   13 October were written by Opus.
@@ -47,9 +53,9 @@ done: >-
   curator anything, or measuring anything, search the record; so a wish for
   numbers goes to the record first. Before writing any time, read the clock,
   "in a call of its own". Take the time of a past event from the commit, the
-  transcript or the log. Place no event from feel, such as "yesterday". The
-  cases with their times went to the writer of the skill as the reason for the
-  rules.
+  transcript or the log. Never say from feel when something happened, such as
+  "yesterday". The cases with their times went to the writer of the skill as
+  the reason for the rules.
 open: >-
   Whether the new wording works. A fresh reader who started by the new skill
   described the right steps, but the skill had not been in use. For the clock

@@ -9,9 +9,10 @@ matter: >-
   What the curator wants from a piece of work passes through many hands: from
   the talk into the boot note, in which the coordinator writes down for its
   next start what is in flight, through a compaction, into a question to the
-  curator and into the brief of a worker. The curator dictates, and does not
-  want these words kept as they were spoken. So they are always put in other
-  words, and the curator asked how one can tell when that has lost something.
+  curator and into the brief of a worker. The curator dictates, and wants the
+  record to hold a shorter and more exact form and not the words as they were
+  spoken. So they are always put in other words, and the curator asked how one
+  can tell when that has lost something.
 wrong: >-
   In the night to 13 October seven workers were to cut FACTS, the file of what
   is true of the tree, and it hardly got smaller. In the morning the
@@ -58,18 +59,19 @@ done: >-
   The coordinator drew these rules from it on the same morning.
 
   1. A decision about the project goes into POSITIONS with the next commit
-  after it was said, and not into a note first. Rules on how the coordinator
-  works wait on the held list, the file of the curator's open remarks, until
-  the skill has them.
+  after it was said, and not into a note first. A rule on how the coordinator
+  works, of which POSITIONS held many until then, no longer goes there. It
+  waits on the held list, the file of the curator's open remarks, until the
+  coordinator's skill has it.
 
   2. It is condensed, but four things stay: the decision; its measure or an
   example; the words that set its scope, such as only, one, never, every; and
   the reason in a phrase. The short text is compared with the spoken words
-  before it is written, and the spoken words go to the history file with their
-  time.
+  before it is written, and the spoken words go into `POSITIONS-history.md`
+  with their time.
 
-  3. A brief quotes the rule whole, with its limit and its example, and never
-  tells it in its own words.
+  3. A brief quotes the recorded entry of the rule whole, with its limit and
+  its example, and never tells it in other words.
 
   4. A proposal of the coordinator's stays marked as one until the curator says
   yes.
@@ -80,11 +82,14 @@ done: >-
   The test for a recorded rule: somebody who was not in the talk and has only
   the entry decides a real case as the curator would.
 
-  Rules 1, 3 and 4 went into the coordinator's new skill the same night, and of
-  rule 2 that the part of the rule that cuts must stay and that the text is
-  checked against the words. The list of the four things and rule 5 did not get
-  in. But that day was already worked by rule 5: ten entries first, with a size
-  and a test, then two groups of entries, and the test again.
+  Rules 1, 3 and 4 went into the coordinator's new skill the same night, and
+  two points of rule 2: the shorter text keeps the words that give the rule its
+  force, and it is compared with the spoken words. The list of the four things
+  and rule 5 did not get in. But the second cut of FACTS and POSITIONS, on 13
+  October, was done as rule 5 asks. It began with ten entries, for which a size
+  was set, and with a test of whether a reader decides as well by the short
+  entries as by the old ones. Two groups of entries followed, and the same
+  test.
 not_taken: >-
   To have the curator approve each brief: it costs more than it finds, and the
   first brief of a new kind of work would have been enough here. To read each
@@ -93,13 +98,15 @@ not_taken: >-
   the curator refused, since that file is about the project, and how the two
   work together belongs in the skill.
 worked: >-
-  The brief of the same morning quoted the curator's own words with their
-  times, and the coordinator's sentences of 16:43 with the example, marked as a
-  proposal that the curator had never answered. It also set a size, about 600
-  characters an entry, and said that the default is to cut. The ten largest
-  entries went from 36K to 6K characters. How much of this the quoting did and
-  how much the size cannot be told apart. In the evening each brief quoted the
-  curator's goal for the whole.
+  The brief of the same morning, when no entry held the rule yet, quoted the
+  curator's own words with their times, and the coordinator's sentences of
+  16:43 with the example, marked as a proposal that the curator had never
+  answered. It also set a size, about 600 characters an entry, and said that
+  the default is to cut. The ten largest entries went from 36K to 6K
+  characters. How much of this the quoting did and how much the size cannot be
+  told apart. In the evening each brief quoted the curator's words on the goal
+  of this second cut, a record that is much smaller and by which one reasons as
+  well as before.
 
   Condensing stayed a risk. When the rules of work were written into the new
   skill that night, a check against the full texts found ten that had changed
@@ -114,7 +121,7 @@ from:
     7cdb30de-3b22.8,9 de8dddac-d401.3,5,6,7 ee0e38a2-c0a4.13 8049506e-a484.7
     cc435238-0e88.10
   not_taken: 7cdb30de-3b22.7 de8dddac-d401.4 04810d95-7af0.1,2 ee0e38a2-c0a4.8
-  worked: 8049506e-a484.9 752eb5fe-00f9.2 9380cce9-c699.1
+  worked: 8049506e-a484.9 752eb5fe-00f9.2 14654070-22c8.1,2 9380cce9-c699.1
 commits: >-
   e8be8fa592 the boot note of 21:22, 7bb5114b26 the trial with the curator's
   words, 66bc307fd2 the points on the held list, 7b434aae52 f6bc1aa753 the new
