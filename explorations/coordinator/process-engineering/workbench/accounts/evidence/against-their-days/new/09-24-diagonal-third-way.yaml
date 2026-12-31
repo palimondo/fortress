@@ -6,174 +6,134 @@ when: 2026-09-24 to 2026-09-26
 matter: >-
   microGPT multiplies each row of a matrix by a number of its own. It writes
   this as the product with a diagonal matrix, `diag(v) m`, as mathematics does.
-  The library has no diagonal matrix, so `Diag` stands in microGPT's own files
-  of array operations, one for each of its two programs, C4 and the APL one.
+  The library has no diagonal matrix, so microGPT declares one, `Diag`, in its
+  own files of array operations.
 
-  On 24 September the curator went on with approving, one by one, the decisions
-  of 19 September that had been taken without a yes. The next was the commit
-  that had taken seven operators out of these files, because the library now
-  had them. Six were `+`, `-` and `MAX` between an array and a number. The
-  seventh was the product with `Diag`.
+  On 24 September the curator was approving, one by one, decisions that had
+  been taken without a yes on 19 September. The next was a commit that had
+  removed seven of microGPT's operators, because the library now had them. One
+  of the seven was the product with `Diag`.
 course: >-
-  The coordinator advised to approve the commit as it had landed, and named the
-  slower product as its one trade. The curator did not understand what `Diag`
-  was, nor why it was now slower, and asked to be taught from the
-  multiplication of matrices on. While preparing this the coordinator read the
-  older notes and changed its advice, since the seventh operator was a case of
-  its own.
+  The coordinator advised to approve the commit, and mentioned that the product
+  with `Diag` had become slower. The curator did not understand what `Diag`
+  was, nor why it was slower, and asked to be taught from the multiplication of
+  matrices on.
 
-  Two forms of `Diag` had been measured on 15 September. In the first it was a
-  small object that holds the vector, with an operator that multiplies each
-  row: one multiplication for each element. In the second it was a kind of
-  `Matrix` that computes its entries when they are read, zero everywhere but on
-  the diagonal. The library's general product then works on it as it is, with
-  the same results, but it multiplies all the zeros too. It took 13 times as
-  long with 16 rows and over 50 times with 64. The first form was kept for that
-  reason, and the reason was written into a comment in the source of the APL
-  program.
+  While preparing the lesson the coordinator saw that this product was a case
+  of its own. A review of 15 September had measured two forms of `Diag`. One
+  was a small object with an operator that multiplies each row by its number.
+  The other was a kind of `Matrix` that answers zero everywhere but on the
+  diagonal. The library's general product works on that one as it is, but it
+  multiplies all the zeros too, and with 64 rows it took more than 50 times as
+  long. So the first form was kept.
 
-  On 19 September another review looked for the smallest repair of microGPT,
-  which no longer loaded from an empty cache, and proposed the second form as a
-  part of it. It set the cost aside, because the curator had just ruled that
-  the speed of the interpreter decides nothing. But these multiplications lie
-  in the arithmetic, and a compiled program would do them as well. What landed
-  that evening was another repair, made in the library, but the brief of its
-  worker kept the second form.
+  On 19 September another review proposed the second form as part of a repair,
+  and the brief of the worker who made the change ordered it. The review had
+  set the cost aside, because the curator had just ruled that the speed of the
+  interpreter decides nothing. But a compiled program would do the needless
+  multiplications as well.
 
-  So the coordinator now advised to approve the six and to bring back the first
-  form. An explanation from the ground up was not yet enough for the curator.
-  The code of both forms side by side, and a matrix of two rows worked through
-  in numbers, brought the question that counted: should a diagonal not be a
-  kind of matrix? The coordinator answered that it cannot be one and have a
-  fast operator of its own: the interpreter allows two generic declarations of
-  one operator only if some pair of their parameters can have no value in
-  common, and a `Diag` that is a `Matrix` fails this beside the library's
-  product.
+  The coordinator now advised to approve the other six removals and to go back
+  to the first form of `Diag`. The curator asked whether a diagonal should not
+  be a kind of matrix. The coordinator answered that it could not be one and
+  also have a fast operator of its own. The interpreter accepts two generic
+  declarations of one operator only if some pair of their parameters can share
+  no value, and a `Diag` that is a `Matrix` fails this.
 
-  The curator held against this what the type system promises, that a special
-  matrix is a matrix and still has its own fast operation. With this question
-  the coordinator read how the library's product is written. The operator is
-  one line that calls the method `mul` of its left operand. So `Diag` can be a
-  `Matrix` and replace that method by its own. This is overriding, where the
-  left operand alone decides which code runs. The rule of the interpreter is
-  about overloading, several declarations of one operator among which all
-  operands decide, and it does not come into play.
+  The curator did not leave it there. The type system promises that a special
+  matrix can have its own fast operation. Was this its limit, and the same
+  problem as with the numeric types? Now the coordinator read how the library
+  writes its product. The operator is one line, which calls the method `mul` of
+  its left operand. A `Diag` that is a `Matrix` can therefore override `mul`,
+  and no second operator is needed.
 
-  The coordinator believed that nobody had tried this, and the notes up to that
-  day show no trial. The pattern was in the library itself: its transposed
-  matrix, `TransposedMatrix`, overrides the products with a vector and with a
-  number, and a survey of 14 September had listed that.
+  So there are two mechanisms. Overriding, where the left operand alone decides
+  which code runs, works. Overloading, where all operands decide among several
+  declarations, was left unfinished by the original team for generic
+  declarations. The trouble with the numeric types comes from there, and the
+  diagonal does not need it.
 
-  The curator agreed to a trial, with the first form as the way back if the
-  interpreter refused. It waited a day, since only 1 to 2 percent of the week's
-  tokens were left. The worker first ran both programs unchanged from an empty
-  cache, and then with the override. For the times it let all three forms run
-  in one program. To show that the library's operator really reaches the new
-  method, it multiplied by a matrix that counts how often it is asked for an
-  empty copy of itself, which only the new method does.
+  The curator agreed to a trial, with the first form as the way back. It passed
+  at the first attempt.
 
-  With the agreement the curator asked why the solution had not been plain to
-  the coordinator or the workers, and on the next day how to prevent such a
-  narrow view. The coordinator found three causes. The first review had
-  compared two forms, and everybody after it took these for all there are. The
-  worker of 19 September had been told what to remove, and equal results were
-  its proof, so nothing gave it a reason to look further. And the coordinator
-  had reasoned from the rule that forbids, and had left out a step of its own
-  method for such questions, to look at what the library already does in the
-  same family.
+  The curator also asked why neither the coordinator nor the workers had seen
+  this way, and how to keep the view open for every solution. The coordinator
+  found three causes. The first review had compared two forms, and everybody
+  after it took these for all there are. The worker of 19 September had been
+  told what to remove, and had to show only that the results stayed equal. The
+  coordinator itself had reasoned from the rule that forbids, and had skipped a
+  step of its own method: to look at how the library does the same kind of
+  thing.
 method: >-
-  The first remedy, of 24 September, binds the coordinator: a choice put to the
-  curator names the library's own way first. On 25 September three rules
-  followed, on the curator's yes:
+  The first remedy, on 24 September, was for the coordinator itself: before a
+  choice goes to the curator, it looks at the library's own way and names it
+  first. On 25 September the curator approved three rules for the protocol, the
+  coordinator's rules of work:
 
   1. A brief describes the problem and not the expected solution. "The
-  diagonal's product is too slow, restore a fast one" does so. "Drop what the
+  diagonal's product is too slow, restore a fast one" is good. "Drop what the
   library serves" tells the worker where to stop looking.
 
   2. Before a choice of design reaches the curator, a worker who has not read
-  the project's earlier notes gets the problem and the sources of the library,
-  and lists every way that the language and the library offer. The choice is
-  built from this list.
+  the project's earlier notes gets the problem and the library's sources, and
+  lists every way that the language and the library offer.
 
   3. When a rule blocks a way, the brief or the answer also says how the
   library itself gets along under that rule.
-
-  The coordinator had first written them as maxims, such as "A refusing rule is
-  a question, not an answer", with claims that it had not checked. The curator
-  had them written again in plain words. Later the coordinator proposed to give
-  each rule its trigger, the output that it requires and somebody who checks
-  it. The curator left them as they were.
-result: >-
-  The interpreter took the override at the first attempt. It is one method of
-  two lines in each of the two files. The library, the model's text and the
-  declarations that other files see stayed as they were. Both programs passed
-  their 40 checks with the same numbers as before.
-
-  Milliseconds for one product, in two runs under the interpreter:
-
-  With 16 rows: general product 203 and 215, old operator 13 and 13, override
-  14 and 14.
-
-  With 64 rows: general product 3126 and 3001, old operator 53 and 52, override
-  55 and 52.
 outcome: >-
-  The override landed on 25 September in both programs, and the six other
-  operators stayed with the library. All times of that day were about twice
-  those of 15 September, also where no diagonal is involved, and the cause was
-  not found. So only times from one run were compared, and since then a
-  recorded time names its machine: processors, model and clock rate, load, Java
-  version and threads.
+  The override landed on 25 September in both versions of microGPT, as one
+  method of two lines in each. All checks passed with the same numbers as
+  before. With 64 rows the product takes about 55 milliseconds, as the old
+  operator did, and the general product takes 3,000.
 
-  On 26 September the second rule was in use for several questions. For one,
-  two forms of the library's `fill` that the type checker refuses side by side,
-  the coordinator held back a rename that a worker had proposed, and had all
-  ways listed first. The remedy of 24 September failed on the same day: the
-  coordinator advised on what the maximum of an empty collection should be
-  without having looked at the library's own `BIG MAX`. The curator asked which
-  step had been skipped, and it was the same one.
+  All times were twice those of 15 September, and nobody found out why. So the
+  curator suggested that each recorded time names its machine, and this became
+  a rule.
+
+  On 26 September the second rule was tried on two forms of the library's
+  `fill` that the type checker refuses side by side. A rename had been
+  proposed, and the coordinator had all ways listed first. The list added a
+  repair in the library's own manner, which removes 18 of the 95 refusals and
+  changes no program. For the others the curator chose a rename after all, now
+  knowing what spoke against the other ways.
+
+  The first remedy failed on the same day. The coordinator advised on the
+  maximum of an empty collection without a look at the library's own `BIG MAX`,
+  and so skipped the same step again.
 open: >-
-  The override was measured under the interpreter only, not in a compiled
-  program.
+  The override was measured under the interpreter only.
 
-  The curator had asked for a read-only kind of matrix, since nobody may write
-  into a diagonal. The library has read-only arrays of one dimension and none
-  of two. `Diag` therefore ends the program with a message when it is written
-  to. A read-only matrix was left for a later change of the library.
+  Nobody may write into a diagonal, but the library has no read-only matrix.
+  That was left for a later change.
 
-  The check of the APL program had taken twice as long since 19 September. The
-  diagonal explains little of it: the override brought it from 968 seconds to
-  884. The rest was not looked into.
-
-  Whether a brief names a solution is seen by nobody but the coordinator that
-  writes it.
+  Nobody but the coordinator, while it writes a brief, sees whether the brief
+  names a solution.
 from:
   matter: 127f58b8-ad4f.1 1157d593-f13e.1,2 40222faf-cd95.1,2,5
   course: >-
-    1157d593-f13e.3,6 09643e55-74d8.2,4 40222faf-cd95.6,7,8,9,10
-    6f9a7808-7a46.6 006b0bd0-2597.4,7 6620d095-7f3f.3 0603abd0-351a.1,2
-    4d428216-8381.1,2 cf1f05a1-adb4.3 d4c3815c-4a83.4 228236e2-ddf9.1,3,4
-    2da0360a-6fa8.1,2,3,5,6 a048d17a-8885.4,7,9 e2a8793d-dcb1.7,9,11
-    6c2d6300-c228.1,2 677a39ec-29ba.4,5,6,7 56c84274-2880.1,3,4 5ce69c9d-b17c.2
-  method: >-
-    677a39ec-29ba.8,9 b69bf9c0-7181.1 cd29c0dc-bce7.1 e6a1f7b5-6396.4,5,6
-    4dbcb129-c3ad.1,2 5ce69c9d-b17c.4,5,6 5eccd10c-9325.1 0db9e7b5-32d1.2
-    2584127e-2f8f.2,4,11 c741bb1e-d10b.1
-  result: f1227d90-6d0e.1 191441f3-8afe.1
+    1157d593-f13e.3,6 09643e55-74d8.2,4 40222faf-cd95.6,8,10 6f9a7808-7a46.6
+    006b0bd0-2597.7 6620d095-7f3f.3 cf1f05a1-adb4.3 d4c3815c-4a83.4
+    228236e2-ddf9.1,2,3,4,5 2da0360a-6fa8.1,2,3,5,6 a048d17a-8885.4,7
+    e2a8793d-dcb1.7,9,11 6c2d6300-c228.1,2 677a39ec-29ba.4,5,6,7
+    56c84274-2880.1,3,4 f1227d90-6d0e.1
+  method: 677a39ec-29ba.8,9 cd29c0dc-bce7.1 5ce69c9d-b17c.4,5,6 5eccd10c-9325.1
   outcome: >-
-    f1227d90-6d0e.1,2 191441f3-8afe.2 5d926416-f25e.1 e247c134-164d.1
-    1afa2d04-11dc.3,5 3c51901d-d4cb.4 70b2a7b2-119e.1,5
-  open: a048d17a-8885.1 e2a8793d-dcb1.4,5,6 9f7b988c-2fdb.3 2584127e-2f8f.3
+    f1227d90-6d0e.1,2 191441f3-8afe.1,2 5d926416-f25e.1 e247c134-164d.1
+    1afa2d04-11dc.3,5 acb478fc-e259.1,2,3 fc06a45d-fe52.1,5 40169e63-2fb1.2,3
+    6bafefa8-c16a.1 592279bf-c56e.1 3c51901d-d4cb.4 70b2a7b2-119e.1,5
+  open: a048d17a-8885.1 e2a8793d-dcb1.4,5 2584127e-2f8f.3
 commits: >-
-  8590d7a9e8 the change of 19 September, bf093ecc7f the decision, 0b4568a3d5
-  the remedy of 24 September, 38829a6368 the three rules, 405a31b0ed the
-  override, b177a9418e times with their machine
+  8590d7a9e8 the change of 19 September, 0b4568a3d5 the first remedy,
+  38829a6368 the three rules, 405a31b0ed the override, b177a9418e times with
+  their machine
 workers: >-
-  a5b0605ab27dc556b the review of 19 September, a49e1ecbcab1606ad landed the
-  repair, a19bab3367a0d0ee6 the override, a24cff069179de494 the ways for `fill`
+  a5b0605ab27dc556b the review of 19 September, a49e1ecbcab1606ad made the
+  change, a19bab3367a0d0ee6 the override, a24cff069179de494 the ways for `fill`
 docs: >-
   run-c4/probes/vocabulary/diag-override.md,
   run-c4/probes/vocabulary/REPORT.md, run-c3/survey.md,
-  reviews/c4-flatarrays-review.md, reviews/fill-overloads-ways.md
+  reviews/c4-flatarrays-review.md, reviews/fill-overloads-ways.md,
+  reviews/overloading-judgement.md
 phases: 20, 22
 kind: >-
   Fortress itself, workers and briefs, brief that misleads, new way of working

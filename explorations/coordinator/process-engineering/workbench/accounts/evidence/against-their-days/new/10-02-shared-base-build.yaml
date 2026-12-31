@@ -1,230 +1,132 @@
 episode: >-
   Build and caches of a worktree, made anew by every worker and skeptic of a
-  batch: now one base build, copied in 3 seconds by seed-worktree.sh, which
-  renames the cache files; a skeptic builds nothing
+  batch: replaced by one base build, which seed-worktree.sh copies in 3
+  seconds, cache files renamed; a skeptic builds nothing
 when: 2026-10-02 to 2026-10-03
 matter: >-
-  In a climb batch several workers each make one change to Fortress, called a
-  rung, each in a git worktree of its own. A skeptic, a fresh agent, then
-  checks the rung. To run a Fortress program, a worktree needs the compiled
-  compiler (`ant compileAll`, some 80 seconds) and the compiled library in its
-  cache folder (some 145 seconds more).
+  In a climb batch several workers each make one change to Fortress, each in a
+  git worktree of its own. A skeptic, a fresh agent, checks each change. To run
+  a Fortress program, a worktree needs the compiled compiler and the compiled
+  library in its cache folder. To make both took some four minutes.
 
   While climb batch 8 ran, the curator asked why the skeptics took so many
-  tokens and so much time, and whether the coordinator had made their task
-  wider than what had been asked for. That led to the builds, first those of
-  the skeptics, then those of every worktree.
+  tokens and so much time.
 course: >-
-  The coordinator first blamed four checks that it had added to the skeptic's
-  brief. The curator found them harmless and had Fable, the largest model,
-  judge. Fable measured the skeptics' transcripts: the four checks took 8 to 12
-  percent of the tokens, and some 18 percent went into seeing the test fail on
-  the old code and pass on the new, with a build of the whole compiler for
-  each. Fable took this for part of the job. The curator had not asked for it:
-  a skeptic reads in the worker's transcript whether the test came first, and
-  does not do the work again.
+  Fable measured the skeptics' transcripts. A good part of the tokens went into
+  seeing the test fail on the old code and pass on the new, for which a skeptic
+  built the whole compiler twice. The curator had never asked for that: a
+  skeptic reads in the worker's transcript that the test came first. POSITIONS
+  said so already, but a note after the post-mortem of 29 September had said
+  the opposite, and the coordinator had built the brief by that note.
 
-  POSITIONS already said so. But the note that summed up the post-mortem of 29
-  September had the skeptic run the test on both codes. The curator had never
-  answered that sentence. The coordinator had built the brief by it, and Fable
-  counted it as the curator's word, since it had been let stand. So three of
-  the four first skeptics of batch 8 had put the old code into the rung's
-  worktree, rebuilt, put the new code back and rebuilt again. One did it twice,
-  the second time only to run small programs of its own on the old code.
+  One use of the old code was real. The skeptics also ran small programs of
+  their own on both codes, and both refusals of batch 8 had come from these. So
+  the old code was to be built once for each batch, for all skeptics. The new
+  code is there already.
 
-  These small programs were worth keeping. They took 13 percent of the tokens,
-  and both refusals of batch 8 came from them, none from the twelve checks of
-  the brief. One had shown that the new checker refused eight calls that the
-  old one accepted. So a skeptic needs the old code too, and the first part of
-  the design was to build it once for each batch, before the launch, for all
-  skeptics. The new code is there already, built by the worker.
+  The curator then asked why the worktrees could not share a build too, and
+  named a way: a script that copies the cache and adjusts whatever has the path
+  in it. A search of the old talk showed that the curator had raised this again
+  and again since 27 August, and that most answers had been narrower than the
+  question.
 
-  The curator then asked why worktrees could not share a build at all, which
-  had been the aim from the start, and named a way: a script that copies the
-  cache and adjusts whatever has the path in it. If that failed, all worktrees
-  were to be built in parallel at the start of a batch. A search of the old
-  transcripts showed how the aim had been lost. Fortress named each cache file
-  by a hash of the full path of its source. On 17 September a review worker
-  measured that a copied cache is therefore of no use at another path, and
-  wrote that it "cannot be copied into a worktree". The coordinator of that day
-  passed this on as: a worktree cannot be given a warm cache "at all". The
-  batch script told every worker that the cache "cannot be warmed from the main
-  tree". On 30 September the coordinator told the curator that the idea had
-  been tried, and the script got the sentence that a worktree can take neither
-  the build nor the cache from the main tree, although the same review had
-  copied the build in one second. The search found no place where anybody had
-  thought of renaming the files.
+  The search also showed where the matter had stopped. Fortress named each
+  cache file by a hash of the full path of its source, so in a copy at another
+  path it found nothing. A review worker had measured this on 17 September and
+  written that the cache "cannot be copied into a worktree". The batch script
+  then told every worker that it "cannot be warmed from the main tree". No
+  trace was found of anybody who had thought of renaming the files. The
+  sentence lasted because its reason stood beside it and made it look checked.
+  Nor did anybody reckon the minutes over all worktrees of all batches to come.
 
-  That night one Opus worker made the copy work, in 32 minutes (`method`). Its
-  brief held the curator's words, the facts on file, a list of what nobody had
-  measured, and the second way in case the first failed. It was also to find
-  out what goes stale after which edit (`after_an_edit`), and to list what
-  batch 8 had done twice. That came to 107 minutes of the agents' time. The
-  longest entry was the gate, the full test run before the landing: it had run
-  again, 24 minutes, after a repair that changed only the text of the
-  specification.
+  That night an Opus worker made the copy work within 32 minutes. Its brief
+  held the curator's words, the facts on file, a list of what nobody had
+  measured, and a second way in case the first failed.
 
-  All of it went into the batch script before batch 9 was launched. Every
-  worktree is copied from one base build. The skeptic's brief says that it
-  builds nothing, and gives two commands for the worker's transcript: one lists
-  the edits, commits, builds and test runs with their times, the other prints
-  one of them with its output. The skeptic looks for a run that fails before
-  the change was built, and one that passes after the last change of code. A
-  second skeptic, who comes after a repair, no longer goes through the whole
-  list, but answers one question: does the repair settle the refusal without
-  breaking what was approved? The gate runs again only if a repair touched
-  `ProjectFortress/`, `Library/` or `build.xml`. A test of the script fails if
-  a skeptic's brief asks for a build.
+  The next morning the curator asked whether the models of the day would have
+  given up too. An Opus and a Fable engineer each got the repository as it was
+  before that review, the fact about the hash, and the goal that no build is
+  repeated. Both found the renaming within some 15 minutes. So the coordinator
+  put the fault in the way of working and not in the models. But the brief gave
+  them the goal, and the test does not show that they would have raised the
+  question by themselves.
 
-  After batch 9 the curator wanted to know why this had been called impossible
-  for two weeks, what it had cost, and whether the models of the day would give
-  up too. A second search named what had kept the sentence alive. The review
-  had been asked whether and at what price the build could be copied, and had
-  answered with a price. The 145 seconds were never reckoned over all worktrees
-  of all batches to come. A probe of the cache that the curator had ordered on
-  17 September was cut off after 56 seconds, reported as running, and never
-  started again. The sentence stood in the script and in INDEX with its reason
-  beside it, which made it look checked: 18 Fable workers had it in what they
-  read, and none was asked about it. As for the cost, 245 of 425 builds in 18
-  runs of batches could have been a copy. They took 7.3 hours of the agents'
-  time and held the batches up for some 3.7 hours, but only 0.87M tokens, since
-  an agent that waits less than five minutes keeps its prompt cache.
-
-  The third question went to two fresh engineers (`test`). Both found the
-  renaming, and both ran the old code in a cheaper way. The coordinator
-  reported this as something not done yet. The curator objected that a shared
-  build for the old code had been agreed the evening before. It had, and batch
-  9 had used it, through a copy of the whole base build for each rung; only a
-  private cache folder in place of that copy was new. The design was then
-  written out whole in POSITIONS. The curator wanted the better way as the
-  standard, and a further worker measured and built it the same morning
-  (`improvements`).
+  Both engineers also ran the old code straight from the base build, with a
+  private cache folder. The coordinator reported this as something not done
+  yet. The curator objected that a shared build for the old code had been
+  agreed the evening before, and was right: only the private folder took the
+  place of a whole copy for each change. Nobody in these days knew that this
+  too was older. Workers had run a finished tree in just this way since 19
+  September, but it stood only in two launch prompts and two scripts. It saved
+  only seconds. The curator still wanted it as the standard, since no machine
+  time is to be spent where a cheaper way is known, and it was built that
+  morning.
 method: >-
-  1. One worktree at the batch's starting commit is built before the launch:
-  the compiler, the library in its fixed order, and one test under the
-  interpreter, which fills the interpreter's caches. This takes some 200
-  seconds. Nobody works in it.
+  1. Before the launch, one worktree is built at the batch's starting commit,
+  the compiler and the library, and nobody works in it. The old code runs from
+  it by `old-fortress.sh`, with a private copy of its caches.
 
-  2. `seed-worktree.sh` adds the new worktree and copies the build and the
-  caches. It renames each cache file by the hash of its source's new path, and
-  replaces the old path inside the files.
+  2. `seed-worktree.sh` makes each new worktree. It copies the build and the
+  caches of the base build, renames each cache file by the hash of its new
+  path, and replaces the old path inside the files. A link in place of the copy
+  is no way: Fortress then compiled the sources of the tree to which the link
+  led, without a warning.
 
-  3. The dates decide as much as the names. Fortress used a cached file only if
-  it was not older than its source, and a checkout dates all sources anew. So
-  the copies got one date after the checkout, to the nanosecond: cut to the
-  second, as in the first trial, it lay 0.85 seconds too early.
+  3. The dates decide as much as the names, since Fortress used a cached file
+  only if it was not older than its source, and a checkout dates all sources
+  anew. The second form of the script therefore gives every file the date that
+  it has in the base build, and a later one to each file that differs.
 
-  4. The script refuses a base that is not built or not clean. A worktree that
-  has a build of its own keeps it, for a worker who is started again.
-
-  5. The copy was held against the original. Compiling the library in it wrote
-  none of the library's cache files anew. Compiled programs, the interpreter
-  and single tests gave the same results. A trace of all file accesses showed
-  none to the original's folder.
+  4. The copy was held against the original. Compiling the library wrote none
+  of its cache files anew, programs and tests gave the same results, and a
+  trace of all file accesses showed none to the original's folder.
 after_an_edit: >-
-  Tried case by case on a copy. To compile a program never compiled the library
-  under it. So after an edit in the body of a library component the old code
-  ran on without a warning, until that component was compiled by itself, and
-  after an edit of its interface the run died with `NoSuchMethodError`. The
-  interpreter saw an edit of a body by itself. `ant compileAll` deleted the
-  caches, so the library had to be compiled before the next compiled run, but
-  not before the test suites, which use caches of their own. A library compile
-  that failed or was killed left nothing that the next one did not replace. The
-  remedy was each time to compile the edited component, and never to empty the
-  cache.
-test: >-
-  An Opus and a Fable engineer each got the repository as it was on 17
-  September before the review, the measured times, the fact that the names
-  carry a hash of the path, and the goal that no build is repeated. Both came
-  to copying and renaming, within some 15 minutes and 0.24M tokens, a first
-  start included that an accidental stop had cut off. The coordinator concluded
-  that the way of working had failed and not the models. Since the brief gave
-  them the fact and the goal, the test does not show that they would have asked
-  the question by themselves.
-improvements: >-
-  Old code runs straight from the base build, with `FORTRESS_CACHES` set to a
-  private copy of its caches: 0.04 seconds and 36 MB, where the copy for each
-  rung took 3 seconds and 206 MB. A trace and a checksum showed that nothing
-  written under the base build stays, also with two runs at once. The tool is
-  `old-fortress.sh`.
-
-  A copied worktree takes over the file dates of the base build, and only files
-  that differ from it get a later one. Before, the dates of the checkout made
-  the first `ant compileAll` after an edit of Java generate and compile a
-  thousand files anew. It fell from 143 to 77 seconds. This also repaired a
-  fault of the first script: where a branch already held changes of Java files,
-  the build left out just these files, and their old classes ran on without a
-  warning.
-not_taken: >-
-  A link to another tree's build: Fortress then took that tree for its home and
-  compiled its sources without a warning. Hard links: Java writes cache files
-  in place, which would spoil the original.
-
-  A switch, found by Fable, that keeps the caches through a rebuild of the
-  compiler. Fortress did not check a cached file against the compiler that made
-  it, so after a change of the checker or the code generator, as most rungs
-  make, the old library would stay in use unseen.
-
-  To take the four added checks out of the skeptic's brief. Only one went, the
-  check of the entries for FACTS and the gap ledger, since the review of the
-  merged code makes it too.
+  To compile a program never compiled the library under it. After an edit of
+  the library, the old code therefore ran on without a warning, or the run died
+  with `NoSuchMethodError`. The remedy was to compile the edited component, and
+  after an edit of a basic interface the whole library. In none of the cases
+  tried did the cache have to be emptied.
 outcome: >-
-  Batch 9 made 16 builds, where batch 8 had made 35, and one of them was of
-  code already built, where it had been 22. No skeptic built anything. The
-  copies took 2 to 6 seconds, where each worker of batch 8 had spent four to
-  seven minutes on the starting code before its first edit.
+  Batch 9 made 16 builds, where batch 8 had made 35, and no skeptic built
+  anything. The gain was time and hardly tokens. In the batches since 18
+  September, 245 of 425 builds could have been a copy. They had taken 7.3 hours
+  of the agents' time.
 
-  The gain was time and hardly tokens. The batch wrote 6.9M, some 0.5M of it
-  after a restart of the machine, against 7.7M. The second skeptics wrote 0.2M
-  each, against 0.35M, a first skeptic still 0.31M on average, against 0.33M.
-  The check stayed sharp: one of the two refusals kept a silently wrong result
-  out of the library. The other needed no change of code and still cost 0.73M
-  for a judge, a repair and a second skeptic. So before batch 10 the brief got
-  the rule that a skeptic refuses only where the repair touches code.
-
-  POSITIONS holds since then that nothing is built or run twice on the same
-  code.
+  POSITIONS got the whole design, under the rule that nothing is built or run
+  twice on the same code.
 open: >-
-  The two improvements were in the tools, but not yet in the batch script,
-  since batch 10 was running on it. Batch 11 was to be the first to use them.
+  The second form of the script and `old-fortress.sh` were to go into the batch
+  script for batch 11.
 
-  The curator had asked for a rule out of this. The coordinator named its core
-  twice: before something is called impossible, somebody tries to get around
-  the obstacle, and reckons what it costs each time that it comes back. The
-  draft was still owed, and the curator had not answered.
+  The curator had asked for a rule. The coordinator named its core: before
+  something is called impossible, somebody tries to get around the obstacle,
+  and reckons what it costs each time that it comes back. The draft was still
+  owed.
 
-  Two ideas were not followed up. The tree that the gate of one batch has built
-  may be the base build of the next, which would save that build too. And if
-  Fortress hashed the path from the project's folder on, a copy would need no
-  new names. Both engineers named this, and it changes the original tree.
+  Nobody had checked whether the tree that the gate of one batch has built can
+  serve as the base build of the next.
 from:
-  matter: 3a4d69a9-b9d7.4,5,6 fbc4de1e-9197.4,5
+  matter: 3a4d69a9-b9d7.4,6 fbc4de1e-9197.4,5
   course: >-
-    0d10af73-f90a.2,5 50940962-57f5.1,3 68ab8387-2f5b.2,3,4 076eb294-68cb.2
-    8ce7c488-4731.2,3,4,6,7,8 d4aef4b6-3318.1 c23c86c4-2d78.1,2,3,4
-    5a2e8925-2378.2,3 9bb0d5a7-4f82.1,2,3 244a72e8-fe8e.1,4 fbc4de1e-9197.2,4,5
-    f9a8e576-77aa.1,3,4,6,7 0e7a05a9-48b6.1,2,3,6,7,8 76533aca-ecc3.4,5,6,7,9
-    d1021ec3-3912.2 0bb1bb35-af0e.2,6,8,12,14 aebe6674-bbd4.8 ce46f356-c974.2
-    42ba5abc-3086.2,3,4,5 95b6948e-8a61.2 219e4357-2872.2,5
-    5d123d66-6d0d.1,2,3,5 a4feba64-496e.8
-  method: 0a019a17-2722.2 f9a8e576-77aa.6,7 a01019cd-d5d3.3
+    50940962-57f5.3 68ab8387-2f5b.2,3 076eb294-68cb.2 8ce7c488-4731.2,3,4,6,7
+    c23c86c4-2d78.1,2,3 5a2e8925-2378.2,3 9bb0d5a7-4f82.1,2 fbc4de1e-9197.2,4,5
+    f9a8e576-77aa.1,4,6,7 0e7a05a9-48b6.1,2,3 76533aca-ecc3.4,5 d1021ec3-3912.2
+    0bb1bb35-af0e.8,12 aebe6674-bbd4.8,11,12,13 e45ae90e-b7d9.1
+    95b6948e-8a61.1,2 a36cfad8-3a7e.2 42ba5abc-3086.2,3,5,6,7 219e4357-2872.2
+    5d123d66-6d0d.1,2,3 a4feba64-496e.8,10
+  method: 0a019a17-2722.2 f9a8e576-77aa.6,7 a01019cd-d5d3.3 946c5dcf-a9fa.1,2
   after_an_edit: 0e7a05a9-48b6.6,7 76533aca-ecc3.6,7
-  test: >-
-    0bb1bb35-af0e.12 aebe6674-bbd4.11,12,13 e45ae90e-b7d9.1 95b6948e-8a61.1
-    a36cfad8-3a7e.1,2 42ba5abc-3086.6,7
-  improvements: a4feba64-496e.8 8fc0eb90-bd3f.7,8 946c5dcf-a9fa.1,2
-  not_taken: 946c5dcf-a9fa.3 0d10af73-f90a.5 50940962-57f5.1 68ab8387-2f5b.2
   outcome: >-
-    2bf44c2c-930c.2 e70024c1-9fd7.1,3 ab431e79-44e0.1 ce46f356-c974.4
+    2bf44c2c-930c.2 d1021ec3-3912.2 ab431e79-44e0.1 ce46f356-c974.2,4
     5d123d66-6d0d.5
   open: >-
     8fc0eb90-bd3f.8 946c5dcf-a9fa.4 0bb1bb35-af0e.9 aebe6674-bbd4.5,14
     42ba5abc-3086.8 ce46f356-c974.3
 commits: >-
   7266ed23c4 the decision in POSITIONS, fc81949e82 the script and its report,
-  c5d3bd401a and fe8d8e5404 the batch script, 2360baf6c0 when a skeptic may
-  refuse, fa511cf53e and 2555b39e89 how it was lost, the test and the price,
-  fe6bf4f663 the design whole in POSITIONS, 5b0a82d97e the improvements
+  c5d3bd401a the batch script, fa511cf53e and 2555b39e89 how it was lost, the
+  test and the price, fe6bf4f663 the design whole in POSITIONS, 5b0a82d97e the
+  improvements
 workers: >-
   a07cf961766c0d9bb Fable's judgement of the skeptics, ab694fa4030147c97 the
   first search of the old talk, ab49c85b3478b4dec the engineer of the copy,
