@@ -9,7 +9,7 @@ An episode is one matter in the way the revival of Fortress is worked on: someth
 **The form is YAML,** as in `episodes/11-08-static-numerals.yaml`, which the curator approved:
 - `episode` names the matter so that a search finds it, `when` its days.
 - `matter`, `wrong`, `why`, `done`, `worked` and `open` hold the substance, in plain, literal sentences. They are there for what the episode has. A field for which it has nothing is left out. If a cause was looked for and not found, or named by one and doubted by another, `why` says that. If something needs a field of its own, it gets one.
-- `from` gives for each field the points of the conversation on which it rests, by their full ID: twelve digits, a dot and the number of the point, such as `449d8d7d-2135.2`. They stand in one line, with a space between them. A claim that rests on a report and not on the talk has the report under `docs`.
+- `from` gives for each field the points of the conversation on which it rests, by their full ID: twelve digits, a dot and the number of the point, such as `449d8d7d-2135.2`. Several points of one message share its ID, as in `40232056-ea12.1,2`. The IDs stand in one line, with a space between them. A claim that rests on a report and not on the talk has the report under `docs`.
 - `commits`, `docs` (paths below `explorations/`), `phases` (the numbers of `map.py`), and `kind`: what sort of matter it was, in a few plain words, so that a script can bring together the episodes of one sort. More than one is allowed, with commas.
 
 About 2,000 characters are enough for most, and 3,000 are the most. Say what one can say with certainty, and what a report concluded as its conclusion.
