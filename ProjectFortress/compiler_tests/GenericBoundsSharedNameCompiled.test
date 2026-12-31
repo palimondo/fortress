@@ -1,0 +1,4 @@
+tests=GenericBoundsSharedNameCompiled
+link
+run
+run_out_contains=PASS

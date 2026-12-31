@@ -1,0 +1,61 @@
+(* A static parameter that a call fixes by one argument's type is matched against another argument's arrow type with the parameter type contravariant, compiled: a Shape -> ZZ32 is a Circle -> ZZ32 (types-vals-vars.tex, section "Arrow Types"). *)
+component ArrowDomainInferenceCompiled
+export Executable
+
+trait Shape end
+object Circle extends Shape end
+object Square extends Shape end
+object Box[\T extends Object\](item: T) end
+
+ofShape(s: Shape): ZZ32 = 1
+ofCircle(c: Circle): ZZ32 = 2
+ofBox(b: Box[\Circle\]): ZZ32 = 3
+ofObject(o: Object): ZZ32 = 4
+
+which[\T extends Shape\](f: T -> ZZ32, b: Box[\T\]): ZZ32 = 1
+which(f: Any, b: Any): ZZ32 = 2
+
+(* Beside a generic declaration. *)
+each[\T extends Shape, R\](f: T -> R, b: Box[\T\]): String = "shape"
+each[\T extends Object, R\](f: Any, b: Box[\T\]): String = "object"
+
+(* Where only the arrow's parameter type names the static parameter, that type is an upper bound. *)
+lone[\T extends Shape\](f: T -> ZZ32, x: T): String = "generic"
+lone(f: Any, x: Any): String = "any"
+
+(* The static parameter inside the arrow's parameter type. *)
+inBox[\T extends Object\](f: Box[\T\] -> ZZ32, b: Box[\T\]): String = "generic"
+inBox(f: Any, b: Any): String = "any"
+
+whichGeneric[\S extends Shape\](f: Any, b: Box[\S\]): ZZ32 = which(f, b)
+
+run(): () = do
+    fromCircle: Circle -> ZZ32 = ofCircle
+    fromShape: Shape -> ZZ32 = ofShape
+    fromBox: Box[\Circle\] -> ZZ32 = ofBox
+    fromObject: Object -> ZZ32 = ofObject
+    f: Any = fromCircle
+    g: Any = fromShape
+    h: Any = fromBox
+    j: Any = fromObject
+    b: Any = Box[\Circle\](Circle)
+    s: Any = Box[\Square\](Square)
+    c: Any = Circle
+    q: Any = Square
+    assert(which(f, b), 1, "a Circle -> ZZ32 beside a Box[\\Circle\\]")
+    println("REACHED")
+    assert(which(g, b), 1, "a Shape -> ZZ32 beside a Box[\\Circle\\]")
+    assert(which(f, s), 2, "a Circle -> ZZ32 beside a Box[\\Square\\]")
+    assert(whichGeneric[\Circle\](g, Box[\Circle\](Circle)), 1, "a Shape -> ZZ32 from a generic function")
+    assert(each(g, Box[\Circle\](Circle)), "shape", "a Shape -> ZZ32, beside a generic declaration")
+    assert(each(f, Box[\Square\](Square)), "object", "a Circle -> ZZ32 and a Box[\\Square\\], beside a generic declaration")
+    assert(lone(g, c), "generic", "a Shape -> ZZ32 beside a Circle")
+    assert(lone(f, c), "generic", "a Circle -> ZZ32 beside a Circle")
+    assert(lone(f, q), "any", "a Circle -> ZZ32 beside a Square")
+    assert(inBox(h, b), "generic", "a Box[\\Circle\\] -> ZZ32 beside a Box[\\Circle\\]")
+    assert(inBox(j, b), "generic", "an Object -> ZZ32 beside a Box[\\Circle\\]")
+    assert(inBox(h, s), "any", "a Box[\\Circle\\] -> ZZ32 beside a Box[\\Square\\]")
+    println("PASS")
+  end
+
+end

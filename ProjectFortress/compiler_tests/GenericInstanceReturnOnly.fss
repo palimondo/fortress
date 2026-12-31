@@ -1,0 +1,57 @@
+(* A generic declaration that a call reaches only by dispatch, whose type parameter only its return type mentions, runs at the instance that the static type of the call gives, Sorted[A], so that merge of its result with a Sorted[A] runs (overloading.tex, section "Overloading Resolution"). *)
+component GenericInstanceReturnOnly
+export Executable
+
+trait Lst end
+object Lone extends Lst end
+object Ltwo extends Lst end
+trait A end
+trait Ordered[\P\] end
+object Sorted[\P\] extends Ordered[\P\] end
+
+sort(x: Lst): Sorted[\A\] = Sorted[\A\]
+sort[\P\](x: Ltwo): Sorted[\P\] = Sorted[\P\]
+merge[\P\](x: Sorted[\P\], y: Sorted[\P\]): String = "merged"
+
+(* The call's static type is an instance of a supertype. *)
+order(x: Lst): Ordered[\A\] = Sorted[\A\]
+order[\P\](x: Ltwo): Sorted[\P\] = Sorted[\P\]
+
+(* Beside a generic declaration with another number of static parameters. *)
+rank[\P, Q\](x: Lst, y: Sorted[\P\], z: Sorted[\Q\]): Ordered[\P\] = Sorted[\P\]
+rank[\P, Q\](x: Ltwo, y: Sorted[\P\], z: Sorted[\Q\]): Sorted[\P\] = Sorted[\P\]
+
+(* Two generic declarations whose static parameter only the return type mentions. *)
+fill[\P extends Lst\](x: Lst): Ordered[\P\] = Sorted[\P\]
+fill[\P extends Lst\](x: Ltwo): Sorted[\P\] = Sorted[\P\]
+
+(* The bound where neither a value nor the call tells. *)
+any(x: Lst): Any = "plain"
+any[\P\](x: Ltwo): Sorted[\P\] = Sorted[\P\]
+
+sortGeneric[\X extends Lst\](x: X): String = merge(sort(Lone), sort(x))
+
+fillGeneric[\X extends Lst\](x: Lst): Ordered[\X\] = fill[\X\](x)
+
+text(x: Any): String = typecase x of
+    Sorted[\A\] => "Sorted[A]"
+    Sorted[\Any\] => "Sorted[Any]"
+    Sorted[\Lone\] => "Sorted[Lone]"
+    else => "other"
+  end
+
+run(): () = do
+  l1: Lst = Lone
+  l2: Lst = Ltwo
+  println("REACHED")
+  assert(merge(sort(l1), sort(l2)), "merged", "sort(l2) runs the generic declaration at Sorted[A]")
+  assert(sortGeneric[\Lst\](l2), "merged", "the same from a generic function")
+  assert(text(order(l2)), "Sorted[A]", "an instance of the supertype")
+  assert(text(rank(l2, Sorted[\A\], Sorted[\ZZ32\])), "Sorted[A]", "beside a generic declaration")
+  assert(text(fill[\Lone\](l2)), "Sorted[Lone]", "the static argument that the call writes")
+  assert(text(fillGeneric[\Lone\](l2)), "Sorted[Lone]", "the same from a generic function")
+  assert(text(any(l2)), "Sorted[Any]", "the bound of a type parameter that nothing fixes")
+  println("PASS")
+end
+
+end

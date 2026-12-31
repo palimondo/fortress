@@ -1,0 +1,28 @@
+(* A declaration whose type parameter is bounded by a type at an operator overloads one of its name, and runs where the argument is of its bound (trait-parameters.tex, section "Operator Parameters"; overloading.tex, section "Overloading Resolution"). *)
+component OprBoundInSet
+export Executable
+
+object Op[\opr ODOT\]() end
+object Box[\T extends Object\](v: T) end
+
+pick[\T extends Op[\+\]\](b: Box[\T\]): String = "plus"
+pick(b: Object): String = "other"
+held[\T extends Op[\+\]\](b: Box[\T\], k: ZZ32): String = "plus"
+held[\T extends Object\](b: Box[\T\], k: Object): String = "other"
+
+pickGeneric[\S extends Object\](b: S): String = pick(b)
+heldGeneric[\S extends Object\](b: Box[\S\], k: Object): String = held(b, k)
+
+run(): () = do
+  a: Object = Box[\Op[\+\]\](Op[\+\]())
+  b: Object = Box[\Op[\-\]\](Op[\-\]())
+  one: Object = 1
+  assert(pick(a), "plus", "a box at Op[\\+\\]")
+  assert(pick(b), "other", "a box at Op[\\-\\]")
+  assert(pickGeneric[\Object\](a), "plus", "a box at Op[\\+\\] from a generic function")
+  assert(held(Box[\Op[\+\]\](Op[\+\]()), one), "plus", "a box at Op[\\+\\], beside a generic declaration")
+  assert(held(Box[\Op[\-\]\](Op[\-\]()), one), "other", "a box at Op[\\-\\], beside a generic declaration")
+  assert(heldGeneric[\Op[\+\]\](Box[\Op[\+\]\](Op[\+\]()), one), "plus", "beside a generic declaration, from a generic function")
+  println("PASS")
+end
+end

@@ -1,0 +1,4 @@
+tests=ArrowDomainInferenceCompiled
+link
+run
+run_out_contains=PASS

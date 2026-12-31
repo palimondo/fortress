@@ -1,0 +1,28 @@
+(* An object that takes the operator of a trait's operator parameter through a trait below it answers it, compiled (Specification/basic/trait-parameters.tex, section "Operator Parameters"). *)
+component OprParamThroughSubtrait
+export Executable
+trait Baz[\opr OP\]
+  opr OP(self, y: ZZ32): ZZ32 = y
+end
+trait Mid extends Baz[\OCIRC\] end
+object One extends Mid end
+
+(* Beside a type parameter. *)
+trait Holds[\T extends Object, opr OP\]
+  opr OP(self, y: T): T = y
+end
+trait Middle[\T extends Object\] extends Holds[\T, OPLUS\] end
+object Two[\T extends Object\]() extends Middle[\T\] end
+
+two[\S extends Object\](x: S): S = Two[\S\]() OPLUS x
+
+run(): () = do
+  println("REACHED")
+  assert(One OCIRC 5, 5, "One OCIRC 5")
+  m: Mid = One
+  assert(m OCIRC 6, 6, "through the trait between")
+  assert(Two[\String\]() OPLUS "s", "s", "a generic object")
+  assert(two[\String\]("t"), "t", "a generic object, from a generic function")
+  println("PASS")
+end
+end

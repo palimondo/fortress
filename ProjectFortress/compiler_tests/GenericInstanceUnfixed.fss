@@ -1,0 +1,48 @@
+(* A generic declaration that a call reaches only at run time, whose type parameter the value does not fix, runs at the parameter's bound under the static type of the call, not at the value's type (overloading.tex, section "Overloading Resolution"). *)
+component GenericInstanceUnfixed
+export Executable
+
+object Box[\T\](v: Any) end
+trait Key end
+object K extends Key end
+
+wrap[\T extends Number\](x: T, k: Key): Box[\T\] = Box[\T\](x)
+wrap(x: Any, k: Any): Any = "plain"
+
+(* Beside a generic declaration, which the call selects at the argument's type. *)
+pack[\T extends Number\](x: T, k: Key): Box[\T\] = Box[\T\](x)
+pack[\U\](x: U, k: Any): Any = "plain"
+
+(* The value fixes the instance at another place. *)
+hold[\S\](x: Any, k: Any, like: Box[\S\]): Any = "plain"
+hold[\T\](x: Any, k: Key, like: Box[\T\]): Box[\T\] = Box[\T\](x)
+
+object Shop
+  wrap[\T extends Number\](x: T, k: Key): Box[\T\] = Box[\T\](x)
+  wrap[\T extends Number\](x: T, k: Any): Any = "plain"
+end
+
+wrapGeneric[\S extends Number\](z: S, k: Any): Any = wrap(z, k)
+packGeneric[\S extends Number\](z: S, k: Any): Any = pack(z, k)
+
+kind(r: Any): String = typecase r of
+    Box[\Number\] => "Box[Number]"
+    Box[\ZZ32\] => "Box[ZZ32]"
+    String => "plain"
+    else => "other"
+  end
+
+run(): () = do
+  z: ZZ32 = 3
+  k: Any = K
+  println("REACHED")
+  assert(kind(wrap(z, k)), "Box[Number]", "beside a plain declaration, at the bound")
+  assert(kind(wrapGeneric[\ZZ32\](z, k)), "Box[Number]", "beside a plain declaration, from a generic function")
+  assert(kind(pack(z, k)), "Box[Number]", "beside a generic declaration, at the bound")
+  assert(kind(packGeneric[\ZZ32\](z, k)), "Box[Number]", "beside a generic declaration, from a generic function")
+  assert(kind(hold(z, k, Box[\ZZ32\](z))), "Box[ZZ32]", "at the static argument that a value fixes")
+  assert(kind(Shop.wrap[\ZZ32\](z, k)), "Box[ZZ32]", "a method, at the call's static argument")
+  println("PASS")
+end
+
+end
