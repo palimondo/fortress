@@ -1,0 +1,54 @@
+(* Of two varargs functions that take a call's arguments, the more specific one runs, each read at its expansion at the call's number of arguments, also where no declaration of the name has that number of parameters (basic/overloading.tex, sections "Applicability for Functionals with Varargs and Keyword Parameters" and "Overloading Resolution"). *)
+component OneLibraryVarargsPairChoice
+export Executable
+
+k(a: ZZ32, b: Any, xs: Any...): String = "ZZ32, Any, Any..."
+k(xs: ZZ32...): String = "ZZ32..."
+
+h(a: ZZ32, xs: Any...): String = "ZZ32, Any..."
+h(a: ZZ32, b: ZZ32, xs: ZZ32...): String = "ZZ32, ZZ32, ZZ32..."
+
+m(a: ZZ32, xs: ZZ32...): String = "ZZ32s " || |xs|
+m(a: String, xs: String...): String = "Strings " || |xs|
+
+object Box[\T extends Object\](v: T) end
+
+boxes(xs: Any...): String = "Any..."
+boxes[\T extends Object\](x: Box[\T\], xs: Box[\T\]...): String = "boxes " || |xs|
+
+hWithin[\T extends Object\](a: ZZ32, x: T, y: T): String = h(a, x, y)
+boxesWithin[\T extends Object\](x: Object, y: T, z: T): String = boxes(x, y, z)
+
+run(): () = do
+    n: ZZ32 = 3
+    s: String = "s"
+    o: Object = n
+    assert(k(n, n), "ZZ32...", "two arguments")
+    println("REACHED")
+    assert(k(n, n, n), "ZZ32...", "three arguments")
+    assert(k(n, n, n, n, n), "ZZ32...", "five arguments")
+    assert(k(n, s, n), "ZZ32, Any, Any...", "a string among three")
+    assert(k(n, o, o), "ZZ32...", "three ZZ32, two of them held as Objects")
+    assert(k(), "ZZ32...", "no argument")
+    assert(h(n), "ZZ32, Any...", "h at one argument")
+    assert(h(n, n), "ZZ32, ZZ32, ZZ32...", "h at two")
+    assert(h(n, o, o, o), "ZZ32, ZZ32, ZZ32...", "h at four, held as Objects")
+    assert(h(n, n, n, s), "ZZ32, Any...", "h at four, one a string")
+    assert(hWithin[\Object\](n, o, o), "ZZ32, ZZ32, ZZ32...", "h within a generic function")
+    assert(m(n), "ZZ32s 0", "m at one ZZ32")
+    assert(m(s), "Strings 0", "m at one String")
+    assert(m(n, n), "ZZ32s 1", "m at two ZZ32")
+    assert(m(s, s, s), "Strings 2", "m at three Strings")
+    i: Object = Box[\Object\](n)
+    j: Object = Box[\String\](s)
+    assert(boxes(i, i, i), "boxes 2", "a generic varargs declaration at boxes of one type")
+    assert(boxes(i, i, i, i, i), "boxes 4", "at five of them")
+    assert(boxes(i, i, i, j), "Any...", "at one box of another type, the last")
+    assert(boxes(i, j, i), "Any...", "and in the middle")
+    assert(boxes(i), "boxes 0", "at one box")
+    assert(boxes(), "Any...", "at none")
+    assert(boxesWithin[\Object\](i, i, i), "boxes 2", "within a generic function")
+    println("PASS")
+  end
+
+end

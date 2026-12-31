@@ -1,0 +1,28 @@
+(* A compiled call runs another component's more specific declaration of one tuple parameter: g(a, b) at a: Object = 3, b: Object = 4 runs g(p: (ZZ32, ZZ32)), as walk does (source-code.tex, section "Cross-Component Overloading"). *)
+component CrossComponentDispatchTupleParam
+import CrossDispTupC.{ g }
+import CrossDispTupD.{ g }
+export Executable
+
+object Box[\T extends Object\](v: T) end
+
+both(x: Object, y: Object): String = "two Objects"
+both[\T extends Object\](p: (T, Box[\T\])): String = "a value and its box"
+
+within[\T extends Object, U extends Object\](x: T, y: U): String = g(x, y)
+bothWithin[\T extends Object\](x: Object, y: Box[\T\]): String = both(x, y)
+
+run(): () = do
+  println("REACHED")
+  a: Object = 3
+  b: Object = 4
+  assert(g(a, b), "tuple of ZZ32", "g(a: Object = 3, b: Object = 4)")
+  assert(g(a, "s"), "two Objects", "a string among them")
+  assert(within[\Object, Object\](a, b), "tuple of ZZ32", "within a generic function")
+  c: Object = Box[\Object\](a)
+  assert(both(a, c), "a value and its box", "a generic declaration of one tuple parameter")
+  assert(both(a, b), "two Objects", "no box")
+  assert(bothWithin[\Object\](b, Box[\Object\](a)), "a value and its box", "and within a generic function")
+  println("PASS")
+end
+end

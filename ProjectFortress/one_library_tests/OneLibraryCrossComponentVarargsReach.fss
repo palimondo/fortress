@@ -1,0 +1,28 @@
+(* A compiled call of a varargs declaration runs another component's more specific one with other numbers of parameters, and the other way round: a varargs declaration is read as it is expanded at the call's number of arguments (overloading.tex, section "Applicability for Functionals with Varargs and Keyword Parameters"; source-code.tex, section "Cross-Component Overloading"). *)
+component OneLibraryCrossComponentVarargsReach
+import OneLibraryCrossVarargsA.{ f, g, e }
+import OneLibraryCrossVarargsB.{ f, g, e }
+export Executable
+
+fWithin[\T extends Object\](x: T): String = f(x)
+gWithin[\T extends Object\](x: T, y: T): String = g(x, y)
+eWithin[\T extends Object\](x: T, y: T): String = e(x, y)
+
+run(): () = do
+  println("REACHED")
+  o: Object = 3
+  s: Object = "s"
+  assert(f(o), "ZZ32", "f(o: Object = 3)")
+  assert(f(o, o), "varargs", "f at two values")
+  assert(f(s), "varargs", "f at a string")
+  assert(fWithin[\Object\](o), "ZZ32", "f within a generic function")
+  assert(g(o, o), "varargs 2", "a varargs declaration below a plain one of two parameters")
+  assert(g(o, s), "two Objects", "and where it does not apply")
+  assert(gWithin[\Object\](o, o), "varargs 2", "and within a generic function")
+  assert(e(o, o), "two ZZ32", "a generic varargs declaration above a plain one of two parameters")
+  assert(e(o, s), "generic varargs 2", "and where the plain one does not apply")
+  assert(e(o, o, o), "generic varargs 3", "and at three values")
+  assert(eWithin[\Object\](o, o), "two ZZ32", "and within a generic function")
+  println("PASS")
+end
+end

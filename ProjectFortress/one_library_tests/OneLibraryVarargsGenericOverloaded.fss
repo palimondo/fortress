@@ -1,0 +1,40 @@
+(* Under the one library's selection, a generic function with a varargs parameter beside others of its name runs where it is the most specific one that applies, with its varargs parameter's elements in the call's order (overloading.tex, sections "Applicability for Functionals with Varargs and Keyword Parameters" and "Overloading Resolution"). *)
+component OneLibraryVarargsGenericOverloaded
+export Executable
+
+pick[\T\](xs: T...): ZZ32 = |xs|
+pick(a: String): ZZ32 = 7
+
+joined[\T extends Object\](head: String, xs: T...): String = do
+    s: String := head
+    for x <- seq(xs) do s := s || " " || x end
+    s
+  end
+joined(a: Any, b: Any): String = "two"
+joined(a: Any, b: Any, c: Any): String = "three"
+
+pickWithin[\T\](x: T): ZZ32 = pick(x)
+pickTwoWithin[\T\](x: T, y: T): ZZ32 = pick(x, y)
+joinedWithin[\T extends Object\](x: Object, y: T, z: T): String = joined(x, y, z)
+
+run(): () = do
+  z: ZZ32 = 7
+  s: Object = "s"
+  assert(pick("s"), 7, "a string")
+  assert(pick(z), 1, "a number")
+  assert(pick(z, z), 2, "two numbers")
+  assert(pick(s), 7, "a string, held as an Object")
+  assert(pick[\String\]("s"), 1, "a string, the static argument written")
+  assert(pickWithin[\Object\](s), 7, "within a generic function")
+  assert(pickTwoWithin[\Object\](s, s), 2, "and two values there")
+  a: Any = s
+  b: Any = z
+  assert(joined(a, b, a), "s 7 s", "two values for the varargs parameter, held at Any")
+  assert(joined(a, b), "s 7", "one value for it")
+  assert(joined(b, a, a), "three", "a number first")
+  assert(joined("s", z, z, "t"), "s 7 7 t", "a direct call, of three values")
+  assert(joinedWithin[\Object\](s, 1, 2), "s 1 2", "within a generic function")
+  println("PASS")
+end
+
+end

@@ -1,0 +1,35 @@
+(* A generic method beside a varargs method of its name runs at an argument that the varargs one does not take, and the varargs one where it is the more specific (overloading.tex, section "Applicability for Functionals with Varargs and Keyword Parameters"). *)
+component OneLibraryVarargsMethodBesideGeneric
+export Executable
+
+object O
+  m[\T\](x: T): String = "generic"
+  m(xs: ZZ32...): String = "varargs " || |xs|
+end
+
+trait Q
+  m[\T\](x: T): String = "generic"
+  m(xs: ZZ32...): String = "varargs " || |xs|
+end
+object R extends Q end
+
+within[\T\](q: Q, x: T): String = q.m(x)
+
+run(): () = do
+    println("REACHED")
+    n: ZZ32 = 3
+    o: Object = n
+    s: Object = "s"
+    assert(O.m("s"), "generic", "a string")
+    assert(O.m(n), "varargs 1", "a number")
+    assert(O.m(n, n), "varargs 2", "two numbers")
+    assert(O.m(o), "varargs 1", "a number, held as an Object")
+    q: Q = R
+    assert(q.m(o), "varargs 1", "through a trait")
+    assert(q.m(s), "generic", "a string, held as an Object, through a trait")
+    assert(within[\Object\](q, o), "varargs 1", "within a generic function")
+    assert(within[\Object\](q, s), "generic", "and a string there")
+    println("PASS")
+  end
+
+end
