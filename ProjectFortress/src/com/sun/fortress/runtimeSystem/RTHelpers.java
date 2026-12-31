@@ -4,6 +4,9 @@
  */
 package com.sun.fortress.runtimeSystem;
 
+import java.lang.invoke.MethodHandle;
+import java.lang.invoke.MethodHandles;
+import java.lang.invoke.MethodType;
 import java.lang.reflect.Method;
 import java.math.BigInteger;
 import java.util.ArrayList;
@@ -15,8 +18,12 @@ import java.util.concurrent.ConcurrentHashMap;
 import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.Opcodes;
 
+import com.sun.fortress.compiler.WellKnownNames;
+import com.sun.fortress.compiler.runtimeValues.FVoid;
+import com.sun.fortress.compiler.runtimeValues.FZZ32;
 import com.sun.fortress.compiler.runtimeValues.RTTI;
 import com.sun.fortress.compiler.runtimeValues.RTTIsize;
+import com.sun.fortress.compiler.runtimeValues.TupleValue;
 import com.sun.fortress.useful.MagicNumbers;
 
 public class RTHelpers {   
@@ -320,6 +327,94 @@ public class RTHelpers {
                         }
             }
         return arguments;
+    }
+
+    /** The values that a call hands over as the one value v: the elements of a tuple, none for (), else v alone. */
+    public static Object[] values(Object v) {
+        if (v instanceof FVoid) return new Object[0];
+        if (!(v instanceof TupleValue)) return new Object[] { v };
+        TupleValue t = (TupleValue) v;
+        Object[] values = new Object[t.size()];
+        for (int i = 0; i < values.length; i++) values[i] = t.get(i);
+        return values;
+    }
+
+    /** The one value that values are together, a tuple of the types that they have now, () of none, or one value itself. */
+    public static Object tuple(Object[] values) {
+        if (values.length == 0) return FVoid.make();
+        if (values.length == 1) return values[0];
+        List<CompiledName> types = new ArrayList<CompiledName>();
+        for (Object v : values) types.add(CompiledName.read(((fortress.AnyType.Any) v).getRTTI().className()));
+        String tuple = atArguments(CompiledName.read(InstantiatingClassloader.CONCRETE_TUPLE + CompiledName.TEMPLATE_ARGUMENTS), types);
+        try {
+            return method(MainWrapper.icl.loadClass(Naming.sepToDot(tuple)), "make", values.length).invoke(null, values);
+        } catch (ReflectiveOperationException e) {
+            throw new Error(e);
+        }
+    }
+
+    /**
+     * The array of a varargs parameter whose elements have the type elem, of the values from the
+     * place from on, in order.  factory names the template of the library's function that makes
+     * one (CodeGen.varargsFactory).
+     */
+    public static Object varargsArray(String factory, RTTI elem, Object[] values, int from) {
+        try {
+            Object make = loadClosureClass(factories, factory, elem, RTTIsize.of("0"), RTTIsize.of(String.valueOf(values.length - from)));
+            Object array = (Object) MADE.get(make.getClass()).invokeExact(make);
+            MethodHandle put = PUT.get(array.getClass());
+            for (int i = from; i < values.length; i++) put.invokeExact(array, FZZ32.make(i - from), values[i]);
+            return array;
+        } catch (RuntimeException | Error e) {
+            throw e;
+        } catch (Throwable e) {
+            throw new Error(e);
+        }
+    }
+
+    private static final BAlongTree factories = new BAlongTree();
+
+    /** By the class of the closure of a function without parameters: its call. */
+    private static final ClassValue<MethodHandle> MADE = new ClassValue<MethodHandle>() {
+        @Override
+        protected MethodHandle computeValue(Class<?> c) {
+            try {
+                return MethodHandles.publicLookup().unreflect(method(c, Naming.APPLY_METHOD, 0)).asType(MethodType.genericMethodType(1));
+            } catch (IllegalAccessException e) {
+                throw new Error(e);
+            }
+        }
+    };
+
+    /** By the class of a varargs parameter's array: what puts an element, cast to the elements' type, at its index. */
+    private static final ClassValue<MethodHandle> PUT = new ClassValue<MethodHandle>() {
+        @Override
+        protected MethodHandle computeValue(Class<?> c) {
+            try {
+                MethodHandle put = MethodHandles.publicLookup().unreflect(method(c, WellKnownNames.arrayPutter, 2));
+                Class<?> elem = put.type().parameterType(2);
+                CompiledName.Kind kind = CompiledName.ofClass(elem.getName()).kind();
+                /* as InstantiatingClassloader.generalizedCastTo casts it */
+                Method cast = kind == CompiledName.Kind.TUPLE ? method(elem.getClassLoader().loadClass(InstantiatingClassloader.CONCRETE_ + elem.getName()), InstantiatingClassloader.CAST_TO, 1)
+                    : kind == CompiledName.Kind.ARROW ? elem.getClassLoader().loadClass(InstantiatingClassloader.ABSTRACT_ + elem.getName()).getMethod(InstantiatingClassloader.CAST_TO, Object.class)
+                    : null;
+                if (cast != null) put = MethodHandles.filterArguments(put, 2, MethodHandles.publicLookup().unreflect(cast));
+                return put.asType(MethodType.methodType(void.class, Object.class, FZZ32.class, Object.class));
+            } catch (ReflectiveOperationException e) {
+                throw new Error(e);
+            }
+        }
+    };
+
+    /* The method of the class c of that name and number of parameters whose last parameter's type is the narrowest. */
+    private static Method method(Class<?> c, String name, int parameters) {
+        Method found = null;
+        for (Method m : c.getMethods())
+            if (m.getName().equals(name) && m.getParameterCount() == parameters &&
+                (found == null || parameters > 0 && found.getParameterTypes()[parameters - 1].isAssignableFrom(m.getParameterTypes()[parameters - 1])))
+                found = m;
+        if (found == null) throw new Error("No method " + name + " in " + c.getName());
+        return found;
     }
 
     /**

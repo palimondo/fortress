@@ -1,0 +1,43 @@
+(** A trait that extends a generic trait at an instance of itself provides its
+    own functional methods in place of the inherited ones of the same parameter
+    types at that instance (Specification/basic/traits.tex, "Method
+    Declarations"). *)
+component FunctionalMethodAtInstanceOfItself
+export Executable
+
+trait Scalar end
+object Three extends Scalar end
+
+trait Group[\T extends Group[\T\]\]
+    minus(self, other: T): String = "Group, two"
+    minus(self): String = "Group, one"
+    twice(self): String = minus(self, self.own()) || " " || minus(self)
+    own(): T
+end
+
+trait Vec[\T extends Scalar, nat s0\] extends { Group[\Vec[\T,s0\]\] } excludes { Scalar }
+    minus(self, v: Vec[\T,s0\]): String = "Vec, two"
+    minus(self): String = "Vec, one"
+    minus(self, other: T): String = "Vec, scalar"
+    own(): Vec[\T,s0\] = self
+end
+
+object Of[\T extends Scalar, nat s0\] extends Vec[\T,s0\] end
+
+within[\G extends Group[\G\]\](x: G): String = minus(x, x) || " " || minus(x)
+
+check(is: String, should: String, what: String): () =
+    if is =/= should then fail("" || is || " =/= " || should || "; " || what) end
+
+run(): () = do
+    v = Of[\Three,3\]
+    w: Vec[\Three,3\] = v
+    check(minus(v), "Vec, one", "one operand")
+    check(minus(v, v), "Vec, two", "two")
+    check(minus(v, Three), "Vec, scalar", "a scalar")
+    check(twice(v), "Vec, two Vec, one", "called by the generic trait")
+    check(within[\Vec[\Three,3\]\](w), "Vec, two Vec, one", "called by a generic function")
+    println("PASS")
+end
+
+end

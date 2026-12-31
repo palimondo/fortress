@@ -69,6 +69,7 @@ import com.sun.fortress.runtimeSystem.Naming;
 import com.sun.fortress.scala_src.overloading.Condition;
 import com.sun.fortress.scala_src.overloading.ExtendsCondition;
 import com.sun.fortress.scala_src.overloading.OverloadingOracle;
+import com.sun.fortress.scala_src.overloading.Reading;
 import com.sun.fortress.scala_src.overloading.Signature;
 import com.sun.fortress.scala_src.overloading.SizeCondition;
 import com.sun.fortress.scala_src.overloading.UnreadCondition;
@@ -108,26 +109,60 @@ public final class Arm {
         final TypeAnalyzer scope;
         /* The static type of a call. */
         final Type result;
-        /* The number of values that the method takes: a tuple is one, or one for each element. */
-        final int values;
 
-        public Call(APIName in, OverloadingOracle types, TypeAnalyzer scope, Type result, int values) {
+        public Call(APIName in, OverloadingOracle types, TypeAnalyzer scope, Type result) {
             this.in = in;
             this.types = types;
             this.scope = scope;
             this.result = result;
-            this.values = values;
         }
     }
 
-    /** What is tested of each value that the dispatch method takes, in the declaration's order; null at self, which needs no test. */
+    /**
+     * Where the dispatch method takes values whose number only a run tells, those of a varargs
+     * parameter or of one value that can be a tuple: the number at which this arm reads the
+     * declaration, and the locals to which it takes them, one after the other from first.
+     * Where it is open, the arm runs at each greater number too, and each value from the last
+     * one that it reads is of that one's type.  Where it is together, the declaration's one
+     * parameter takes the values as one, a tuple, whatever their number.
+     */
+    public static final class Listed {
+        public final int count, first;
+        public final boolean open, together;
+
+        public Listed(int count, boolean open, int first) {
+            this(count, open, false, first);
+        }
+
+        private Listed(int count, boolean open, boolean together, int first) {
+            this.count = count;
+            this.open = open;
+            this.together = together;
+            this.first = first;
+        }
+
+        public static Listed together(int first) {
+            return new Listed(1, false, true, first);
+        }
+    }
+
+    /** Null where the dispatch method has each value in a local of its own from the start. */
+    public final Listed listed;
+
+    /** What is tested of each value that the declaration takes, in its order; null at self, which needs no test. */
     public final TypeStructure[] tests;
 
-    /** The type of the declaration's one parameter, a tuple type or (), where the dispatch method takes a value of it as one value; else null. */
+    /** The type of the declaration's domain, a tuple type or (), where the dispatch method takes a value of it as one value; else null. */
     public final TupleType whole;
 
     /** Whether the dispatch method takes the elements of the declaration's one parameter, of a tuple type. */
     public final boolean elements;
+
+    /** The number of values before those that go into the declaration's varargs array; of all of them where it has none. */
+    public final int plain;
+
+    /** The type of the elements of the declaration's varargs array, null where it has none. */
+    public final Type varargs;
 
     /** The static arguments, in the declaration's order, where the static types of the call tell them all; else null. */
     public final List<StaticArg> instance;
@@ -263,74 +298,61 @@ public final class Arm {
 
     /**
      * What the declaration f, which takes what signature says, asks of a call.  statics are f's
-     * static parameters with their bounds, null where it has none.  taken are the static types of the values, one for each
-     * parameter of f, null where none is known.  at are the static arguments where f is the
-     * declaration that the call names, else null.  self is the place of self among f's
-     * parameters where the dispatch method takes it as its receiver.  called gives a parameter
-     * the argument that the call has at its place, and written says that the call writes it.
+     * static parameters with their bounds, null where it has none.  taken are the static types
+     * of the values that the dispatch method takes, in the order in which f does, null where
+     * none is known.  at are the static arguments where f is the declaration that the call
+     * names, else null.  self is the place of self among f's parameters where the dispatch
+     * method takes it as its receiver.  called gives a parameter the argument that the call has
+     * at its place, and written says that the call writes it.  listed is null, or says for how
+     * many values this arm is.
      */
     public Arm(Call call, Functional f, Signature signature, List<StaticParam> statics, List<Type> taken, List<StaticArg> at,
-               int self, SelfTypes selfTypes, F<StaticParam, StaticArg> called, boolean written) {
+               int self, SelfTypes selfTypes, F<StaticParam, StaticArg> called, boolean written, Listed listed) {
         this.in = call.in;
         this.scope = call.scope;
         this.selfTypes = selfTypes;
+        this.listed = listed;
+        List<Reading> readings = signature.readingsOf(taken.size());
+        Reading reading = readings.isEmpty() || readings.get(0).whole() ? null : readings.get(0);
+        List<Type> own = signature.parameterTypes();
+        /* A closure takes self beside the parameter of a tuple type. */
+        boolean besideSelf = reading == null && taken.size() != 1 && own.size() == 2 && own.get(1) instanceof TupleType
+            && ((TupleType) own.get(1)).getElements().size() == taken.size() - 1;
+        List<Type> asked = besideSelf ? Useful.concat(own.subList(0, 1), ((TupleType) own.get(1)).getElements())
+            : reading == null ? Useful.list(signature.domain()) : reading.typeList();
+        if (reading == null && !besideSelf && taken.size() != 1)
+            throw new CompilerError(f.getSpan(), "An arm for " + taken.size() + " values of a declaration that takes other numbers of values");
+        elements = besideSelf || reading != null && reading.elements();
+        plain = reading == null ? taken.size() : reading.varargsFrom();
+
         int declared = statics == null ? 0 : statics.size();
         List<StaticParam> variables = new ArrayList<StaticParam>();
         if (at == null)
             for (StaticParam sp : signature.staticParameters())
                 if (signature.isWhereVariable(sp)) variables.add(sp);
         if (!variables.isEmpty()) statics = statics == null ? variables : Useful.concat(statics, variables);
-        told = statics == null || at != null ? null : new Told(call, f, statics, taken, called, written);
+        told = statics == null || at != null ? null : new Told(call, f, statics, asked, taken, called, written);
         List<StaticArg> args = told == null ? at : told.all();
         instance = args == null || declared == 0 ? null : args.subList(0, declared);
         untold = told != null && told.lacksArgument;
-        StaticTypeReplacer there = args == null || statics == null ? null : new StaticTypeReplacer(statics, args);
-        if (there != null) {
+        if (args != null && statics != null) {
+            StaticTypeReplacer there = new StaticTypeReplacer(statics, args);
+            List<Type> instances = new ArrayList<Type>();
+            for (Type t : asked) instances.add(there.replaceIn(t));
+            asked = instances;
             signature = signature.at(statics, args);
             statics = null;
         }
+        whole = reading == null && !besideSelf ? (TupleType) asked.get(0) : null;
+        varargs = signature.varargsType().unwrap(null);
 
-        int parameters = f.parameters().size();
         MultiMap<String, TypeStructure> places = new MultiMap<String, TypeStructure>();
-        Type domain = call.types.getDomainType(f);
-        boolean lone = parameters == 1;
-        int next = 1;
-        if (lone && call.values == 1 && (NamingCzar.spreadsTuple(domain, Flatten.Role.PARAMETERS) || NodeUtil.isVoidType(domain))) {
-            /* The member's one parameter is a tuple, or ().  Its own method takes
-             * the tuple's elements, one JVM parameter each, and none for (), but
-             * the dispatch method takes one value: the arm tests that value as
-             * the tuple, or as (), and its call passes the elements
-             * (CodeGen.pushTupleElements), or nothing. */
-            whole = (TupleType) (there == null ? domain : there.replaceIn(domain));
-            elements = false;
-            tests = new TypeStructure[] { makeTypeStructure(whole, places, 1, parameters, statics, f) };
-            next = tests[0].successorIndex;
-        } else if (lone && domain instanceof TupleType) {
-            /* The dispatch method takes the tuple's elements: the arm tests
-             * each at its argument's local, as its call loads it.  A lone
-             * varargs parameter, which no role spreads, comes here too, and a lone
-             * () where the dispatch method takes no argument. */
-            whole = null;
-            elements = true;
-            List<Type> tl = ((TupleType) domain).getElements();
-            tests = new TypeStructure[tl.size()];
-            next = tl.size();
-            for (int j = 0; j < tl.size(); j++) {
-                Type t = STypesUtil.insertStaticParams(tl.get(j), domain.getInfo().getStaticParams());
-                tests[j] = makeTypeStructure(there == null ? t : there.replaceIn(t), places, 1, next, statics, f);
-                next = tests[j].successorIndex;
-            }
-        } else {
-            whole = null;
-            elements = false;
-            tests = new TypeStructure[parameters];
-            next = parameters;
-            for (int j = 0; j < parameters; j++) {
-                if (j == self) continue;
-                Type t = call.types.getParamType(f, j);
-                tests[j] = makeTypeStructure(there == null ? t : there.replaceIn(t), places, 1, next, statics, f);
-                next = tests[j].successorIndex;
-            }
+        tests = new TypeStructure[asked.size()];
+        int next = listed == null ? tests.length : listed.first + tests.length;
+        for (int j = 0; j < tests.length; j++) {
+            if (j == self) continue;
+            tests[j] = makeTypeStructure(asked.get(j), places, 1, next, statics, f);
+            next = tests[j].successorIndex;
         }
         if (statics != null && !untold) infer(statics, places, next);
         boolean broken = false;
@@ -581,7 +603,7 @@ public final class Arm {
         private final Map<String, StaticArg> arguments = new HashMap<String, StaticArg>();
         boolean lacksArgument;
 
-        Told(Call call, Functional f, List<StaticParam> statics, List<Type> taken, F<StaticParam, StaticArg> called, boolean written) {
+        Told(Call call, Functional f, List<StaticParam> statics, List<Type> asked, List<Type> taken, F<StaticParam, StaticArg> called, boolean written) {
             this.call = call;
             this.statics = statics;
             this.called = called;
@@ -590,7 +612,7 @@ public final class Arm {
             Set<String> names = names(statics);
             List<Type> below = new ArrayList<Type>();
             for (int i = 0; i < taken.size(); i++) {
-                Type t = declared(call.types.getParamType(f, i));
+                Type t = declared(asked.get(i));
                 parameters.add(t);
                 see(t, TypeStructure.COVARIANT, names, below);
                 if (taken.get(i) != null) match(t, declared(taken.get(i)), byValues, null);
