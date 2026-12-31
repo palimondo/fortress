@@ -436,6 +436,17 @@ object Members {
   }
 
   /**
+   * Whether a call at the type t can run more than one declaration of the name with self at the
+   * place selfIndex, for all that analyzer knows or if such conditions hold (undecided).
+   */
+  def overloaded(t: TraitType, name: IdOrOp, selfIndex: Int, analyzer: TypeAnalyzer): Boolean = {
+    def several(ds: List[Declaration]) = ds.count(d => selfAt(d._1) == selfIndex) > 1
+    several(at(t, name, analyzer, _.running)) || of(t.getName, analyzer.traits).exists { m =>
+      val args = argsOf(t, m)
+      namesOf(t, m, args, name).exists(n => m.beside(args, analyzer, n).exists { case (r, _) => several(r.named(n).running) }) }
+  }
+
+  /**
    * The dotted methods, getters and setters of the name that a value of type t has, each at the
    * static arguments at which t has it.
    */

@@ -7123,9 +7123,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         return true;
     }
 
-    /* Whether trait t has more than one method named name at self position selfIndex. */
+    /* Whether trait t can have more than one method named name at self position selfIndex (Members.overloaded). */
     private boolean methodIsOverloaded(TraitType t, IdOrOp name, int selfIndex) {
-        return methodsNamed(t, name, selfIndex).size() > 1;
+        return Members.overloaded(t, name, selfIndex, typeAnalyzer);
     }
 
     /*
