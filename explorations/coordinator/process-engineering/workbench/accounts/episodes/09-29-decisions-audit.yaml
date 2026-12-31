@@ -16,25 +16,31 @@ matter: >-
   done or by something left out?
 wrong: >-
   The large decisions held. Each followed what the group that designed the
-  types had built or written last. For one of them, that the number types are
-  no subtypes of each other, the specification has a sentence that says just
-  this. The note from which the curator had decided cited the passages that say
-  the opposite, and not this one.
+  types had built or written last. One of them is that the number types are no
+  subtypes of each other. On this the specification contradicts itself: by its
+  chapters on the library the integers are a subtype of the rationals and these
+  of the reals, and by its chapter on types no value has more than one of these
+  types. The design brief of 24 September, from which the curator had decided,
+  cited only what the chapters on the library say, although the chapter on
+  types supports the decision.
 
   Two decisions did not hold. `floor` on a float was to return an unbounded
   integer, where the designers' library returns a float. And batch 7 had
-  written a bound on the type parameter of `fail`, the library's function that
-  raises an error. A call of `fail` never returns, so nothing settles this
-  parameter. Before, the checker of the compiled path had refused such a call.
-  With the bound it let the call pass, took the empty type `Bottom` for the
-  parameter, and the program crashed when the JVM loaded it.
+  written the bound `Object` on the type parameter of the library's function
+  that raises an error, `fail[\T\](s: String): T`. `T` stands only in the
+  result type, so the argument of a call does not settle it. Before, the
+  checker of the compiled path had refused each call of `fail` that stands
+  where a value is needed and does not name `T` itself. With the bound it let
+  such a call pass, took the empty type `Bottom` for `T`, and the program
+  crashed when the JVM loaded it.
 
   A change of the specification was about to be made without the curator's
-  word. There a type parameter with no written bound is bounded by `Object`.
-  Batch 7 had taken `Any` instead, which holds tuples and functions too. This
-  was a default that came along with the curator's yes to something else and
-  was only listed for a later review, and batch 7b was to write it into the
-  text. An earlier judgement had called it the curator's to decide.
+  word. By the specification, a type parameter with no written bound is bounded
+  by `Object`. For this case batch 7 had taken `Any` instead, which holds
+  tuples and functions too. This was a default that came along with the
+  curator's yes to something else and was only listed for a later review, and
+  batch 7b was to write it into the text. An earlier judgement had called it
+  the curator's to decide.
 
   The judge saw the larger risk in what was missing. Three parts on which the
   goal depends had no design: the switch-over, after which both paths read one
@@ -70,11 +76,12 @@ method: >-
   anew. At the end it named the five points at which the judge should look
   hardest. It covered 61 decisions in 25 minutes.
 
-  2. The standard was the curator's own, as POSITIONS has it: the goal, one
-  library, the designers' later word before the earlier one, and where they
-  left none, a practical call towards the compiled microGPT that stays true to
-  the spirit of Fortress. The worker looked up each part and did not find the
-  last one in the record. The coordinator recorded it before the judge began.
+  2. The standard was the curator's own: the goal, one library, the designers'
+  later word before the earlier one, and where they left none, a practical call
+  towards the compiled microGPT that stays true to the spirit of Fortress. The
+  curator had said the part on the practical call that day, when asking for the
+  audit. The worker who made the map searched POSITIONS for it, and reported
+  that it was not there. The coordinator recorded it before the judge began.
 
   3. A Fable judge got the map and the five points, with the order to check
   each claim on which a verdict rests in the source itself. For each decision
@@ -98,9 +105,11 @@ method: >-
   more than it helped. The curator went back to the question as the judge had
   written it, and decided from that.
 not_taken: >-
-  To accept all eleven recommendations at once, which the coordinator had
-  offered as the other way. The first of them sounded right to the curator as
-  well, who still wanted to read them before deciding, and not to flip a coin.
+  To accept all eleven recommendations at once. The coordinator had offered
+  this, or to go through them one at a time. From the coordinator's short list
+  the first four sounded right to the curator, who still wanted to read what
+  the judge had written on them before answering, and to make "an informed
+  decision and not just blindly flipping a coin".
 worked: >-
   What was wrong stood already in the map, because its brief had asked how the
   decisions act on each other. `floor`, `fail` and the bound `Any` are all in
@@ -125,21 +134,23 @@ worked: >-
   had proposed nine rungs for it. The other had listed every way that the
   language offers for each of six questions about the arrays.
 
-  The limit lay in the list of sources. The type group's last paper, of 2019,
-  was known to the record only from another worker's note, and the judge's
-  brief did not name it. That afternoon, at the curator's wish, the judge read
-  it whole. It took back its "faithful" for the decision on which instance of a
+  What the audit missed lay in a source that neither of its briefs named. The
+  type group's last paper, of 2019, was known to the record only from another
+  worker's note. That afternoon, at the curator's wish, the judge read it
+  whole. It took back its "faithful" for the decision on which instance of a
   generic function runs, and also its own remedy for `fail`, which the curator
   had accepted an hour and a half before.
 
   The map, the judgement and this second reading cost some 2M tokens of new
   input and output.
 open: >-
-  The bound `Any` was one default that the curator had never been asked about.
-  In the talk about the audit three more came up, which stood in the plan for
-  the next batch. One of them, on the parents of the library's type
-  `TotalComparison`, the curator accepted on the recommendation alone, and was
-  still owed the explanation.
+  `Any` was a default that had come in without a question to the curator, who
+  confirmed it that afternoon as one of the eleven. In the talk about them it
+  came out that batch 7b would take three more defaults, which the curator had
+  never been asked about either. One was left to the later questions on the
+  arrays, and one the curator accepted. The third, on the parents of the
+  library's type `TotalComparison`, the curator accepted on the recommendation
+  alone, and was still owed the explanation.
 
   The audit found the lost reason of `floor` by going through all decisions at
   once. What was changed in the rules of work that evening was on other
@@ -158,7 +169,9 @@ from:
     57cc5a9e-cca4.1 b38c35e6-019d.1 73a037c8-fa65.4,7 8b13b5bb-98f4.1,10
     72013346-2f2a.7 2c19e353-c9a7.2,3 53078510-0a5c.11 6025f1f7-ae4a.1
     5bb1507b-984d.2,3
-  open: 245ee9ae-83ba.1 2c19e353-c9a7.5,6 23c47f58-ec87.5,9 e394ad69-cd9a.3
+  open: >-
+    245ee9ae-83ba.1 b38c35e6-019d.1 9d9cb74a-7b10.3,4,5 2c19e353-c9a7.5,6,7
+    23c47f58-ec87.5,8,9 e394ad69-cd9a.3
 commits: >-
   8b35d782bb the map, dd55a31ad2 the standard recorded, 9172ab41f8 the
   judgement, 94585e11c2 the eleven questions in the plan, 55a75a9bf8 the native

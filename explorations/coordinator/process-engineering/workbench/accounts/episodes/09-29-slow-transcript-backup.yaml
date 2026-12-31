@@ -1,8 +1,8 @@
 episode: >-
   Transcript backup too slow: the Stop hook held back the end of every answer,
   and the button to hear it, for a median of 26 seconds, until it ran in the
-  background and copied only what was new; the first two explanations of the
-  slowness were wrong, and a profile found the cause
+  background; the first two explanations of why its copying was slow were
+  wrong, and a profile found the cause
 when: 2026-09-29
 matter: >-
   The curator has answers read aloud, with a button that the app shows only
@@ -49,14 +49,16 @@ done: >-
   The hook now only leaves a request and starts a runner in the background. The
   runner holds the lock, makes one pass for each request, and looks for a
   further request after it has let go of the lock. Git's clean-up no longer
-  gets the lock. The copying script works on bytes and never builds a whole
+  gets the lock, since the runner starts it with the lock's file descriptor
+  closed (`9>&-`). The copying script works on bytes and never builds a whole
   transcript as one text. It keeps the size and the time of change of each
   source, and skips those that are as they were. The files that had set off the
   git check, Python's cache folders, were excluded from git.
 
   The two scripts, `backup.sh` and `backup_transcripts.py`, run from the
-  backup's own branch, `transcripts-blinded`. Copies of them are on main, in
-  `explorations/coordinator/transcript-backup/`.
+  backup's own branch, `transcripts-blinded`. The copies on main, in
+  `explorations/coordinator/transcript-backup/`, are for reading and do not
+  run.
 test: >-
   The curator's condition was thorough testing. The brief named five tests that
   all had to pass before the live scripts were touched, and said to leave the
@@ -68,8 +70,9 @@ test: >-
   2. A second run of the new one writes nothing.
 
   3. Records are appended to a scratch transcript for each special case, such
-  as contents that must be blacked out, a last line cut short, and growth past
-  the size at which a file is split. After each step old and new are the same.
+  as contents that the backup must take out (the file HANDOVER and pages of
+  copyrighted PDFs), a last line cut short, and growth past the size at which a
+  file is split. After each step old and new are the same.
 
   4. The hook runs in a scratch clone with a scratch remote: it returns at
   once, two quick calls give two passes that do not overlap, and what a run
@@ -87,20 +90,21 @@ permission: >-
   even a listing of files. The check pointed to something earlier in the
   worker's conversation. The coordinator guessed that it was the rewriting of a
   hook. What it was is not known. The curator switched the session to manual
-  approval. The coordinator told the same worker to go on, and that worker did
-  nothing more. A fresh one, which got the measurements and the drafts of the
-  first, did the work in 37 minutes. Its brief said that each command goes to
-  the curator for approval, and that it should write a script for each step and
-  run it once.
+  approval. The coordinator told the same worker to go on. The message reached
+  it, but it made no further call. The coordinator took it that the refusals in
+  its conversation kept it stuck, and stopped it after three minutes. A fresh
+  one, which got the measurements and the drafts of the first, did the work in
+  37 minutes. Its brief said that each command goes to the curator for
+  approval, and that it should write a script for each step and run it once.
 
   Manual approval applied to every agent of the session, and not only to this
   one. The judge of the running batch 6.5b waited some 30 minutes for a yes to
   a command that only read, until the curator came back and saw the question.
 worked: >-
-  By the session's records a turn now waits 0.01 seconds for the backup. In the
-  98 runs of that afternoon before the change it had been a median of 26. The
-  curator saw the button come quickly. For this wait, running in the background
-  was enough.
+  By the session's records a turn now waits 0.01 seconds for the backup. From
+  noon to the change, over 98 runs, it had been a median of 26. The 31 seconds
+  above were counted from ten to shortly before four. The curator saw the
+  button come quickly. For this wait, running in the background was enough.
 
   The work on bytes and the skipping spare the machine. With one new record in
   the coordinator's transcript the copying takes 1 second in place of 22, and a
@@ -115,9 +119,13 @@ open: >-
   in `explorations/coordinator/remote-container.md`.
 
   The git check still forced a further turn whenever commits were not pushed.
-  While the session was on manual approval that evening, the coordinator put an
-  empty script in its place. The platform writes the old one anew at each
-  restart of the session's process.
+  That evening the curator asked for it to be switched off, and changed the
+  session to manual approval for this, expecting auto mode to refuse it. The
+  coordinator then put an empty script in its place. The platform writes the
+  old one anew at each restart of the session's process. The coordinator wanted
+  to schedule the same change for after the next restart, and auto mode refused
+  that. So after a restart it takes the curator to switch the check off again,
+  by manual approval or by adding a permission rule.
 from:
   matter: e2782edf-8ef0.1,2,3,4
   wrong: 7deb92e5-a527.1,3
@@ -128,7 +136,9 @@ from:
     fc399ae0-eb69.1,5 70e85ce9-f64a.1 44c862fd-f7cc.1 fcbf5dff-a267.1
     90d2420d-dcfb.1,2,3 8eb5ddf2-8ebc.1 462601cd-7e48.1,3 2bcce168-c37a.5,11
   worked: 27471c05-e42c.1 b66d61f5-7181.1 eefa1a04-fa16.1
-  open: 784fa3dc-7338.2 27471c05-e42c.2 9bff78aa-f0a4.1,2
+  open: >-
+    784fa3dc-7338.2 27471c05-e42c.2 010d4a42-4544.1,2 9bff78aa-f0a4.1,2
+    e71333e6-6dfc.1,2,3
 commits: >-
   974d9be791 the new scripts, on the branch transcripts-blinded, 74ecbba76e
   their copies and the description on main

@@ -9,9 +9,11 @@ matter: >-
   "Polymorphic Symmetric Multiple Dispatch with Variance" by Park, Hong, Steele
   and Ryu is the last paper from the group that designed Fortress's types. By a
   rule of the curator's of 23 September the later word of that group outranks
-  the earlier. The transcript backup blanks out pages of PDFs that were read in
-  earlier weeks. When the coordinator mentioned this, the curator asked whether
-  those PDFs were on the machine, above all the paper on the types.
+  the earlier. The backup of the session's transcripts takes out the pages of
+  copyrighted PDFs that a session has read. When the coordinator mentioned
+  this, the curator asked whether the PDFs themselves were on the present
+  machine, which had replaced the one where they were read, and above all the
+  paper on the types.
 wrong: >-
   It was not there. The coordinator answered at first that nothing needed to be
   uploaded, since the group's papers on the types lie in the repository. Only
@@ -30,10 +32,11 @@ wrong: >-
 why: >-
   On 23 September a worker had fetched the paper with one question: what had
   been done since 2012 about types that belong to two instances of one generic
-  trait? It searched the text for the words of this question and printed some
-  30K characters of about 2,000 lines. Its note answers the question and does
-  not say how much was left unread. It has nothing on the rule that could not
-  be proved. And it took the paper's check of the return type at run time for a
+  trait? The text of the paper has some 2,000 lines. The worker searched them
+  for the words of this question and printed only the passages that it needed,
+  some 30K characters in all. Its note answers the question and does not say
+  how much was left unread. It has nothing on the rule that could not be
+  proved. And it took the paper's check of the return type at run time for a
   way to choose between functions, where the paper uses it to choose the type
   at which one runs, which is what item 30 asks. FACTS, POSITIONS and the index
   of the notes named the paper under that one question only.
@@ -78,17 +81,25 @@ not_taken: >-
   proposed: only the printed passages are in it.
 worked: >-
   The large decisions stood. Three smaller answers gave way to one rule of the
-  paper, for a type parameter that the arguments of a call do not settle: it
-  takes its declared bound, narrowed by the type that is expected of the call,
-  and never the empty type. The first was the answer on item 30. The second was
-  the remedy for calls of the library's `fail`, which compiled and then crashed
-  when the program was loaded. The same judge had recommended it at 13:07, and
+  paper. It is for a type parameter that the arguments of a call do not settle,
+  and there are three such cases: the parameter stands only in the result type,
+  two arguments of unrelated types meet at it, or the generic function is
+  chosen only at run time. By the rule it takes its declared bound, narrowed by
+  the type that is expected of the call, and never the empty type.
+
+  For the choice at run time, the rule replaced the answer on item 30. For a
+  parameter that stands only in the result type, it replaced the remedy for
+  calls of the library's `fail`, which compiled and then crashed when the
+  program was loaded. The same judge had recommended this remedy at 13:07, and
   the curator had accepted it at 15:18. That morning a study and a judgement of
   this crash had been approved, and at 15:19 the coordinator had dropped them,
-  since the curator had already decided. The third was a sentence that batch N
-  had written into the specification, by which two arguments of unrelated types
-  give the union of these types. Only this sentence was in the tree yet, with
-  two tests. So the change was put at some wording, a few tests and one small
+  since the curator had already decided. For two arguments of unrelated types,
+  it replaced a sentence that climb batch N had just written into the
+  specification's chapter on type inference. By this sentence the parameter
+  takes the union of the two types, a type that holds the values of both.
+
+  Of all three, only this sentence was in the tree yet, with two tests. So the
+  judge estimated that the change costs some wording, a few tests and one small
   rung on the checker.
 
   The worker who wrote the summary and the judge found the contradiction on
@@ -96,17 +107,21 @@ worked: >-
   against the list of decisions, and not only to summarise it.
 
   The curator could not follow the options, and decided by the rule that the
-  later work of the group replaces the earlier. To the question whether Fable
-  agrees, the coordinator answered that the recommendation was Fable's.
+  later work of the group replaces the earlier. The curator also asked whether
+  Fable agrees, or should be asked once more. The coordinator answered that
+  Fable agrees, since the recommendation came from the judge's own reading of
+  the paper.
 
   One point was wrong in the question to the curator. It said that by the paper
   such a parameter never takes the union of two types. The worker who then
-  wrote the rule into the record of batch 7b had been given the paper beside
-  the judge's report, and read the pages again. The paper says this only of the
-  choice at run time, and its one example of a choice at compile time does take
-  a union. The judge had read too much into it. The coordinator told the
-  curator, kept the one rule for both as the default, and listed it for the
-  curator's review.
+  wrote the rule into the decision record of batch 7b had been given the paper
+  beside the judge's report, and read the pages again. The paper says this only
+  of the choice at run time, and its one example of a choice at compile time
+  does take a union. The judge had read too much into it. The coordinator told
+  the curator. As the default, batch 7b was still to put the bound in place of
+  the union at compile time too, so that one rule holds for both. This was
+  listed for the curator's review, as an extension of the decision and not the
+  paper's word.
 open: >-
   The PDF and its text lay only in this container, as the first copy had lain
   only in the one before. The license permits others to pass them on for
@@ -125,18 +140,19 @@ from:
   not_taken: df1df59a-1a59.1 99643284-566f.1
   worked: >-
     d9fb8d56-3b84.2 5bb1507b-984d.2,3,5 73a037c8-fa65.7 53078510-0a5c.9
-    7d3b18bb-a8b6.1,2,3,4 573d59c0-9382.1,2,3 8c0a33ba-fafa.3,4,5
+    7d3b18bb-a8b6.1,2,3,4,5 573d59c0-9382.1,2,3 8c0a33ba-fafa.3,4,5
   open: 106e2a50-cec4.1 e365f00b-9692.2
 commits: >-
   745070c877 the note of 23 September, 49e9b68bd2 the summary from the full
   text and the note corrected, c39a411adf the second judgement, 0868759004 the
-  rule in the record of batch 7b, dd81491fd2 the decision recorded, 9acc5ce338
-  94dbd7b087 the changes in the rules of work that evening, both on other
-  matters
+  rule in the decision record of batch 7b, dd81491fd2 the decision recorded,
+  9acc5ce338 94dbd7b087 the changes in the rules of work that evening, both on
+  other matters
 workers: >-
   a0689478938fee59e the reader of 23 September, a137021ec17200341 the judge on
   item 30, a935e1d2c00265221 the fetch and the summary, a059d4ffd647eb42d the
-  judge of all decisions, a9dc3d3b175b2eafb the rule in the record of batch 7b
+  judge of all decisions, a9dc3d3b175b2eafb the rule in the decision record of
+  batch 7b
 docs: >-
   reviews/decisions-review/popl-recheck.md,
   reviews/plain-beside-generic-judgement.md, reviews/mie-probes/literature.md,
