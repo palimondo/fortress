@@ -7362,10 +7362,12 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             
             boolean anySymbolic = Useful.orReduction(prepended_method_sargs, isSymbolic);
             
-            boolean one_parameter = genericMethodTakesOneParameter(receiverType, method,
+            /* The closure of a varargs method takes the array that the call makes (evalVarargs). */
+            boolean varargs = domain_type instanceof TupleType && ((TupleType) domain_type).getVarargs().isSome();
+            boolean one_parameter = !varargs && genericMethodTakesOneParameter(receiverType, method,
                     method_sargs.size(), domain_type);
-            Type prepended_domain = receiverPrependedDomainType(
-                    receiverType, domain_type, one_parameter);
+            Type prepended_domain = receiverPrependedDomainType(receiverType,
+                    varargs ? NamingCzar.varargsDomainAsArray((TupleType) domain_type) : domain_type, one_parameter);
             
             // DRC-WIP
             

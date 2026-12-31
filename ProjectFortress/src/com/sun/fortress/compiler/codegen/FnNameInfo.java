@@ -28,6 +28,7 @@ import com.sun.fortress.nodes.BaseType;
 import com.sun.fortress.nodes.FnDecl;
 import com.sun.fortress.nodes.Id;
 import com.sun.fortress.nodes.IdOrOp;
+import com.sun.fortress.nodes.KeywordType;
 import com.sun.fortress.nodes.KindType;
 import com.sun.fortress.nodes.ObjectDecl;
 import com.sun.fortress.nodes.Param;
@@ -191,15 +192,19 @@ public class FnNameInfo {
      * parameter, at the type that the call gives it, its first static parameter.
      */
     FnNameInfo convertGenericMethodToClosureDecl() {
-        List<Type> param_types = parameterCount == 1 ? Useful.list(paramType)
+        boolean varargs = paramType instanceof TupleType && ((TupleType) paramType).getVarargs().isSome();
+        List<Type> param_types = parameterCount == 1 && !varargs ? Useful.list(paramType)
             : NodeUtil.isVoidType(paramType) ? Collections.<Type>emptyList() : ((TupleType) paramType).getElements();
         if (self != Naming.NO_SELF)
             param_types = new DeletedList<Type>(param_types, self);
         param_types = new InsertedList<Type>(param_types, 0,
                 NodeFactory.makeVarType(span, NodeFactory.makeId(span, Naming.UP_INDEX)));
-        Type new_param_type = param_types.size() == 1 ? param_types.get(0) : NodeFactory.makeTupleType(span, param_types);
+        Type new_param_type = param_types.size() == 1 && !varargs ? param_types.get(0)
+            : NodeFactory.makeTupleType(span, false, param_types,
+                                        varargs ? ((TupleType) paramType).getVarargs() : Option.<Type>none(),
+                                        Collections.<KeywordType>emptyList());
         return new FnNameInfo(closureStaticParams(), Collections.<StaticParam>emptyList(), returnType, new_param_type,
-                              param_types.size(), Naming.NO_SELF, null, false, ifNone, name, span);
+                              param_types.size() + (varargs ? 1 : 0), Naming.NO_SELF, null, false, ifNone, name, span);
     }
 
     /**
