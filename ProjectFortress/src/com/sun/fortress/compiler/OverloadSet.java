@@ -1192,7 +1192,9 @@ members.get(0) + "\n" +
             callsPrincipal = array >= 0 && lessSpecificThanSoFar.contains(principalMember);
             list = parameters + 1;
             counter = list + 1;
-            free = counter + 1;
+            boolean lists = array >= 0;
+            for (TaggedFunctionName f : specificDispatchOrder) lists |= !takesAsGiven(getFunctionToCall(f), f);
+            free = lists ? counter + 1 : first + count;
         }
 
         /* The place of self in what run takes, which is f or the closure that a call of f reaches; NO_SELF where it takes none. */
@@ -1205,17 +1207,13 @@ members.get(0) + "\n" +
          * that f takes; run is f, or the closure that they call for a generic method.
          */
         List<Arm> arms(TaggedFunctionName run, TaggedFunctionName f, Arm.Call dispatched) {
-            boolean closure = run != f;
             Signature signature = signature(run, f);
+            if (array < 0 && takesAsGiven(run, f))
+                return Useful.list(arm(run, f, signature, dispatched, null));
             Type varargs = signature.varargsType().unwrap(null);
-            List<Type> asked = new ArrayList<Type>(signature.parameterTypes());
-            if (receiver(closure) != Naming.NO_SELF) asked.remove(receiver(closure));
+            List<Type> asked = ownTypes(run, f, signature);
             int least = asked.size();
             Type only = varargs == null && least == 1 ? asked.get(0) : null;
-            /* A closure takes self beside the others, so it takes no value as the tuple of them. */
-            boolean fits = varargs != null ? !oneCanBeMore() : !closure || least == count || only instanceof TupleType;
-            if (array < 0 && fits)
-                return Useful.list(arm(run, f, signature, dispatched, null));
             /* The values stand in a list: those of a varargs array, or of one value that can be a tuple. */
             List<Arm> arms = new ArrayList<Arm>();
             if (varargs == null) {
@@ -1223,18 +1221,35 @@ members.get(0) + "\n" +
                 /* One that answers a declaration which it overrides takes each call of it. */
                 boolean overrides = !lessSpecificThanSoFar.contains(principalMember) && (array >= 0 || count != 1);
                 if (overrides && only != null && !(only instanceof TupleType) && Signature.canHoldTuple(only))
-                    arms.add(arm(run, f, signature, dispatched, Arm.Listed.together(free)));
+                    arms.add(arm(run, f, signature, dispatched, Arm.Listed.together()));
                 else if (n >= array)
-                    arms.add(arm(run, f, signature, dispatched, new Arm.Listed(n, false, free)));
+                    arms.add(arm(run, f, signature, dispatched, new Arm.Listed(n, false)));
                 return arms;
             }
             /* Of the further values each finds the static arguments that the first one has found. */
             int n = Math.max(array, least);
             boolean generic = staticParametersOf(run.tagF) != null;
             for (int more = 0; more < (generic ? 2 : 1); more++)
-                arms.add(arm(run, f, signature, dispatched, new Arm.Listed(n + more, false, free)));
-            arms.add(arm(run, f, signature, dispatched, new Arm.Listed(n + (generic ? 2 : 1), true, free)));
+                arms.add(arm(run, f, signature, dispatched, new Arm.Listed(n + more, false)));
+            arms.add(arm(run, f, signature, dispatched, new Arm.Listed(n + (generic ? 2 : 1), true)));
             return arms;
+        }
+
+        /* The types of the parameters of run beside its receiver. */
+        private List<Type> ownTypes(TaggedFunctionName run, TaggedFunctionName f, Signature signature) {
+            List<Type> types = new ArrayList<Type>(signature.parameterTypes());
+            int receiver = receiver(run != f);
+            if (receiver != Naming.NO_SELF) types.remove(receiver);
+            return types;
+        }
+
+        /* Whether run takes the values as this method has them, where none of them is a varargs array. */
+        private boolean takesAsGiven(TaggedFunctionName run, TaggedFunctionName f) {
+            Signature signature = signature(run, f);
+            if (signature.varargsType().isSome()) return !oneCanBeMore();
+            List<Type> own = ownTypes(run, f, signature);
+            /* A closure takes self beside the others, so it takes no value as the tuple of them. */
+            return run == f || own.size() == count || own.size() == 1 && own.get(0) instanceof TupleType;
         }
 
         /* Whether this method takes one value that can be a tuple, or (). */
@@ -1271,7 +1286,7 @@ members.get(0) + "\n" +
                                    boolean leftOpen = !argumentsWritten && !f.equals(principalMember) && sp.getKind() instanceof KindType;
                                    return leftOpen ? null : calledWith(run, sp);
                                }
-                           }, argumentsWritten, listed);
+                           }, argumentsWritten, listed, free);
         }
 
         /* Makes the array of the values from the varargs array and the values before it, from the one value, or from each. */
@@ -1297,7 +1312,7 @@ members.get(0) + "\n" +
         /* The local of the value that the arm's test j is of. */
         private int local(Arm arm, int j, boolean closure) {
             int self = receiver(closure);
-            return j == self ? 0 : (arm.listed != null ? arm.listed.first : first) + (self != Naming.NO_SELF && j > self ? j - 1 : j);
+            return j == self ? 0 : (arm.listed != null ? free : first) + (self != Naming.NO_SELF && j > self ? j - 1 : j);
         }
 
         private void loadFromList(int index, int local) {
@@ -1330,18 +1345,18 @@ members.get(0) + "\n" +
                 mv.visitVarInsn(Opcodes.ALOAD, list);
                 emitTuple();
                 mv.visitTypeInsn(Opcodes.CHECKCAST, Naming.ANY_TYPE_CLASS);
-                mv.visitVarInsn(Opcodes.ASTORE, listed.first);
+                mv.visitVarInsn(Opcodes.ASTORE, free);
             } else if (listed != null) {
                 mv.visitVarInsn(Opcodes.ALOAD, list);
                 mv.visitInsn(Opcodes.ARRAYLENGTH);
                 mv.visitLdcInsn(listed.count);
                 mv.visitJumpInsn(listed.open ? Opcodes.IF_ICMPLT : Opcodes.IF_ICMPNE, lookahead);
-                for (int j = 0; j < listed.count - (listed.open ? 1 : 0); j++) loadFromList(j, listed.first + j);
+                for (int j = 0; j < listed.count - (listed.open ? 1 : 0); j++) loadFromList(j, free + j);
                 if (listed.open) {
                     mv.visitLdcInsn(listed.count - 1);
                     mv.visitVarInsn(Opcodes.ISTORE, counter);
                     mv.visitLabel(again);
-                    loadFromList(-1, listed.first + listed.count - 1);
+                    loadFromList(-1, free + listed.count - 1);
                 }
             }
 
