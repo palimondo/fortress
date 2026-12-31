@@ -85,3 +85,4 @@
 {"id": "60276ae2-ba98", "file": "explorations/coordinator/process-engineering/ledger-origins-2026-12-28/evidence/by-part.md", "version": "1d4aee9517eb", "how": "read", "part": "from $_"}
 {"id": "69f32b37-244d", "file": "prompt-layers-2026-12-30/REPORT.md", "how": "read"}
 {"id": "20390734-6c46", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 1"}
+{"id": "2ad52e8a-07ce", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 1"}
