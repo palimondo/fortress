@@ -91,6 +91,23 @@ final class Signature private (val staticParams: List[StaticParam],
   def readings(n: Int): List[Reading] = Signature.readings(domain, onlyParameter, n)
 
   /**
+   * Whether it has a varargs parameter and takes, at its expansion to one parameter, values as
+   * one tuple that it does not take one by one: (x: Any, ys: ZZ32...) two strings, and
+   * (xs: (String, ZZ32)...) a string and a number, but (xs: Any...) none.
+   */
+  def takesTogether: Boolean = {
+    def bounds(t: Type) = t match {
+      case v: VarType => staticParams.find(_.getName.getText == v.getName.getText) match {
+        case Some(p) => toListFromImmutable(p.getExtendsClause)
+        case None => List(v)
+      }
+      case _ => List(t)
+    }
+    varargs.exists(v => Signature.expansionToOne(domain).exists(t =>
+      bounds(t).forall(Signature.canHoldTuple(_)) && !(bounds(t) ++ bounds(v)).forall(_.isInstanceOf[AnyType])))
+  }
+
+  /**
    * The same declaration at static arguments, for some or all of its static parameters. Those
    * that are left are renamed apart from the names that the arguments mention. A bound of a
    * parameter that gets its argument is not kept; a condition is, with the arguments in it.
@@ -288,12 +305,17 @@ object Signature {
     }
     val one = domain match {
       case _ if n == 1 => None
-      case STupleType(_, Nil, Some(v), Nil) => Some(v)
-      case STupleType(_, List(t), Some(_), Nil) => Some(t)
-      case _: TupleType => None
+      case _: TupleType => expansionToOne(domain)
       case t => Some(t)
     }
     oneByOne ++ one.filter(canHoldTuple(_, n)).map(new Reading(n, _, true, false, n))
+  }
+
+  /** The one type that a varargs declaration takes at its expansion to one parameter; none where it has none. */
+  def expansionToOne(domain: Type): Option[Type] = domain match {
+    case STupleType(_, Nil, Some(v), Nil) => Some(v)
+    case STupleType(_, List(t), Some(_), Nil) => Some(t)
+    case _ => None
   }
 
   /** What the declaration takes; none where a parameter has no type, of which the checker tells. */

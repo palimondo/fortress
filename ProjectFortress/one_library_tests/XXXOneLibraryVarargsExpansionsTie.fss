@@ -1,0 +1,12 @@
+(* Of the expansions of f(x: (Any, String), ys: Any...) the one to one parameter, (Any, String), and the one to two, ((Any, String), Any), both take the call of a pair and a string, and neither is more specific than the other, so no most specific declaration is applicable and the call is a static error (basic/overloading.tex, sections "Applicability for Functionals with Varargs and Keyword Parameters" and "Overloading Resolution"). *)
+component XXXOneLibraryVarargsExpansionsTie
+export Executable
+
+f(x: (Any, String), ys: Any...): ZZ32 = |ys|
+
+run(): () = do
+    p: (String, String) = ("a", "b")
+    println(f(p, "c"))
+  end
+
+end

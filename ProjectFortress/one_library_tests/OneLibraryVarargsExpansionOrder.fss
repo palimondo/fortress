@@ -1,0 +1,39 @@
+(* A varargs function stands among the declarations of its name as its expansion at the call's number of values does, also where only conversions reach it (basic/overloading.tex, section "Applicability for Functionals with Varargs and Keyword Parameters"; basic/conversions-coercions.tex, sections "Applicability with Coercion" and "Coercion Resolution"). *)
+component OneLibraryVarargsExpansionOrder
+export Executable
+
+numeral(xs: NN32...): String = "NN32..."
+numeral(a: Any, b: Any): String = "Any, Any"
+
+converted(xs: ZZ64...): String = "ZZ64..."
+converted(a: ZZ64, b: Any): String = "ZZ64, Any"
+
+plain(xs: ZZ32...): String = "ZZ32..."
+plain(a: Any, b: Any): String = "Any, Any"
+
+trait Functional
+  shown(self, xs: NN32...): String = "NN32..."
+  shown(self, a: Any, b: Any): String = "Any, Any"
+end
+object F extends Functional end
+
+run(): () = do
+    n: ZZ32 = 3
+    s: String = "s"
+    assert(numeral(1, 2), "NN32...", "two numerals")
+    println("REACHED")
+    assert(numeral(n, n), "Any, Any", "two ZZ32")
+    assert(numeral(1), "NN32...", "one numeral")
+    assert(converted(n, n), "ZZ64...", "two ZZ32 where both declarations convert")
+    assert(converted(n, s), "ZZ64, Any", "a ZZ32 and a string")
+    assert(plain(n, n), "ZZ32...", "two ZZ32 that need no conversion")
+    assert(plain(n, s), "Any, Any", "one of them a string")
+    assert(plain(n), "ZZ32...", "one")
+    assert(plain(), "ZZ32...", "none")
+    assert(plain(n, n, n), "ZZ32...", "three")
+    assert(shown(F, 1, 2), "NN32...", "a functional method, two numerals")
+    assert(shown(F, n, n), "Any, Any", "and two ZZ32")
+    println("PASS")
+  end
+
+end

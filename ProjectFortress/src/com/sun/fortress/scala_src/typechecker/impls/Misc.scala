@@ -524,6 +524,10 @@ trait Misc { self: STypeChecker with Common with Functionals =>
     case SBooleanLiteralExpr(SExprInfo(span,parenthesized,_), text, b) =>
       SBooleanLiteralExpr(SExprInfo(span,parenthesized,Some(Types.BOOLEAN)), text, b)      
       
+    // The one tuple that a varargs declaration takes (asOneArgument), checked again: whether
+    // the call hands it over so is for its choice.
+    case STupleExpr(_, List(e), None, Nil, _) => checkExpr(e, expected)
+
     // Type checking of varargs and keyword arguments are not yet implemented.
     case STupleExpr(SExprInfo(span,parenthesized,_), es, vs, ks, inApp) => {
       if ( vs.isDefined || ks.size > 0 ) { // ArgExpr
