@@ -1,0 +1,106 @@
+episode: >-
+  Test first and the "Expected failure:" line: a test had counted as failing
+  first however it failed. The new rule, that a worker states the failure
+  before the first run, was kept by nobody in climb batch 34, where the
+  statement was to stand in a message, and each time in batch 34b, where it is
+  a line in the shell command that runs the test
+when: 2026-11-18 to 2026-11-21
+matter: >-
+  By the rule "test first" a worker writes the test, sees it fail on the old
+  code, makes the fix and sees it pass. The skeptic, the agent that checks a
+  rung of a climb batch, reads in the worker's transcript whether it went in
+  this order.
+wrong: >-
+  Blind judges of a landed rung found cases in its test that pass without the
+  change, although the rule had been kept. A compiled Fortress test is one
+  program with several cases. On the old code the JVM refused one class of that
+  program when it loaded, so the whole program died before any case ran, and
+  the test had failed first. It had even failed in the way that the rung's task
+  named. But this said nothing about the single cases. One of them, a call with
+  two arguments, had worked on the old code already, as the worker's own report
+  says. Three were added only after the fix, so nobody ever saw them fail.
+why: >-
+  The rule said "see the test fail" and not how. The skeptic had checked all
+  that it asks.
+not_taken: >-
+  To tie each case of a test to an edited line, and to cut a case that passes
+  on the old code, as the coordinator had proposed. The curator wanted no such
+  ceremony: a case that guards the code beside the change may stay. So the rule
+  that came does not catch the cases that the judges had found. It closes
+  another gap in the same words: a test that fails for a reason that nobody
+  expected had also counted as test first.
+method: >-
+  1. The rule, as the curator gave it: write the test, state the failure that
+  it should give, and run it. Only if it fails in that way does the fix begin.
+  If it fails in another way, or passes, the cause is found and mended first,
+  the failure is stated again and the test run again. The skeptic can check the
+  statement against the run in the transcript.
+
+  2. Keep it a principle. The first text in the worker's skill, of 19 November,
+  named some kinds of failure and some causes. It was given to a cold reader,
+  who has only the text and says where a worker could go wrong with it. The
+  reader named nine places, and the answers to them made three lists: what a
+  failure can be, what counts as a match, and four causes of another failure.
+  The curator objected that such a list grows with each case that is not in it
+  yet. All three went. What stayed says that the worker states "how the harness
+  should report the failure, in a line that starts `Expected failure:`". From
+  then on the coordinator was to refuse a remark of a cold read whose remedy is
+  a list of cases.
+
+  3. The first batch under the rule was 34, on 20 November. The rule asked for
+  the line "in a message" before the run. None of the five workers wrote one,
+  and no skeptic did for a test of its own. Yet all five workers' reports and
+  the files of three skeptics said that the failure had been stated. The review
+  after the batch found this, since it held each such claim against the
+  transcript by a script. There were two reasons. Workers write hardly any
+  messages, one of them a single one in its whole run. And the coordinator had
+  added on its own that the skeptic may accept, in place of the worker's line,
+  the failure that the rung's task names. So every skeptic saw that the line
+  was missing, and let the rung pass; four of them corrected the worker's
+  report. No harm had come of it: each test did fail first in the way that its
+  task named.
+
+  4. So the line moved to where the worker acts anyway. The worker echoes it in
+  the same Bash call that first runs the test, before the harness command, and
+  again with each new statement. This holds for every test. That the task names
+  the failure no longer excuses anybody, although the review had advised to
+  keep this for the task's own test. The skeptic now finds statement and run in
+  one call.
+worked: >-
+  In the next batch, 34b with one rung, every first run of a test through the
+  harness carried its line, the worker's and the skeptic's, and no report
+  claimed a line that the transcript does not hold. One test failed in another
+  way than stated. The worker found the cause in the test's program and stated
+  the failure again, all before it built the fix, and the second run failed so.
+open: >-
+  Whether a new test may run under walk first. Since the evening of 20 November
+  the skill also said that a test's program runs through the harness before it
+  runs in any other way. Three new tests of 34b had run under walk before, to
+  learn the output that the compiled run has to match or to check the program,
+  and neither the skeptic nor the review inside the batch named it. The review
+  after the batch saw no harm, since a run under walk cannot show how the
+  compiled program fails. It proposed that the sentence should bind only the
+  path that the test checks. On 21 November the sentence still stood as it was.
+from:
+  matter: b0b3f9b4-36ee.4 e19af35d-f739.14
+  wrong: 35d09e94-8a66.5 e19af35d-f739.13 7b48c30f-3393.3 b0b3f9b4-36ee.9
+  why: e19af35d-f739.14 b0b3f9b4-36ee.7,8
+  not_taken: 7b48c30f-3393.4,6 ada22f19-5d31.4,5,7,19,20 b0b3f9b4-36ee.6
+  method: >-
+    ada22f19-5d31.6,7,11,20 b0b3f9b4-36ee.7,10 1b10ce09-f70f.3,4
+    2ddb4df7-5719.1,3 c65fb9c0-016b.3,4,5 2ef51716-73d1.1,2,5 945d28f9-4448.1
+    d69c7138-6765.2,3,4,5 a73bc7a7-9492.2
+commits: >-
+  53e7e33eec the batch prompts, d4e7398301 2a442fbf84 the skill and its lists,
+  02c1dcd278 the lists cut, 2ea1ad1648 the review of batch 34, 8bb71dca94
+  82bb989f2f 272357f603 the line in the shell command, 00bde0ee4e the review of
+  34b
+workers: ae4277fe8b6e91566 the cold read with the nine places
+docs: >-
+  reviews/model-comparison/blind-pilot-2026-11-18.md,
+  reviews/batch-34-review.md, reviews/batch-34b-review.md,
+  compile-ladder/rung-comprises-cast/REPORT.md
+phases: 73, 74
+kind: >-
+  a rule that is kept in name only, a rule that asks for what workers do not
+  do, rules that grow into lists

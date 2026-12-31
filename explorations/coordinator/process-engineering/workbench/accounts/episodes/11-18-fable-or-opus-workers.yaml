@@ -1,0 +1,145 @@
+episode: >-
+  Fable or Opus as the worker of a climb batch, which of them writes better
+  code: the rungs of eight batches compared by counts, and one pair of rungs
+  graded by four blind judges. Model and effort had changed together, so
+  neither could settle it, and Opus stayed the worker; what came of it is the
+  skeptic's trim, the question whether a change could be smaller
+when: 2026-11-18 to 2026-11-19
+matter: >-
+  Three climb batches (30, 31 and 32) had run with Fable 5.2 as the worker of
+  each rung and as its skeptic, the second agent, which checks the worker's
+  change and mends it. Five others (29, 29b, 31b, 33, 33b) had run with Opus
+  5.5 in both roles. The curator had found Fable weak as the coordinator and
+  wanted to know whether it writes better code: less of it, more exact, with
+  better tests. More code was to count against a worker, since each line is a
+  place for a bug.
+why: >-
+  The batches that had run could not answer it. Every Opus worker had run at
+  extra high effort and every Fable worker at medium, a setting that the
+  curator had chosen by a chart of benchmark results and prices. So a
+  difference can come from the model or from the effort. The skeptic had the
+  model of its worker, the later rungs built on the earlier ones, and no two
+  rungs had the same task.
+method: >-
+  1. Count by script, for each of the 37 rungs: lines of code and of tests that
+  landed, ledger rows closed, what the skeptic mended, what the review of the
+  merged batch found, ledger rows opened later against the rung's code, tokens
+  written. Only the 27 rungs that repair a defect or build a feature were
+  compared, 12 of Opus and 15 of Fable. Of the other ten, eight carry out a
+  decision about the design of the language or the library, seven of them with
+  Opus, and two change only the text of the specification.
+
+  2. Choose a pair by these counts: the same part of the system, the same kind
+  of task, near in size, and each landed as one commit with nothing else in it.
+  Rung K of batch 31 (Fable) had built a cast in the code generator, and rung Q
+  of batch 33 (Opus) used it in two more places.
+
+  3. A script builds one folder for each change. It holds the task with every
+  hint of batch, model and date cut, the two decisions of the curator that the
+  task carries out, an introduction from the worker skill on how a program runs
+  and how tests are written, the diff without its commit message, and each
+  changed file whole, before and after. A judge is a headless session in that
+  folder (`claude -p`) that has only the tools Read, Grep and Glob. It grades
+  one change and is not told of the other, since whoever sees both can tell
+  which came later. It judges what landed, so the worker's code with the
+  skeptic's repairs in it. Opus at extra high effort and Fable 5.2 at high
+  graded both changes, in four sessions.
+
+  4. The judge's brief names what is valued, in this order: correct; small and
+  fitting, with each removable line counted; tests that would fail without the
+  change; readable. A finding has one of three weights (must fix, should fix,
+  nit), its file, its line and a quotation, and if it is about correctness it
+  says whether it was traced through the code or inferred. Each of the four
+  values gets a grade from 1 to 5, with the findings on which the grade rests.
+  The brief and the two scripts lie in the folder
+  `evidence/blind-pilot-2026-11-18/` beside the report.
+
+  5. What the judges only inferred about correctness is tried by a worker with
+  small programs, before anybody repairs it.
+worked: >-
+  The counts leaned towards Opus and settled nothing. Opus had added 41 lines
+  of code to a rung and Fable 106, in the median, for tasks of the same
+  expected size. The skeptic had to mend code in 4 of the 12 Opus rungs and in
+  6 of the 15 Fable rungs, too close to tell them apart. Defects found later
+  could not be compared, since the Opus rungs had landed half a day before and
+  the Fable rungs two days. In the pair, the change of the Opus worker got the
+  better grades for size, and from one of the two models for its tests, but it
+  could be small because it used what the Fable rung had built.
+
+  As judges the two models were alike: the same grades for one change, one
+  point apart for the other, and no finding that must be repaired. The four
+  sessions wrote 325K tokens.
+
+  The judges were strong on the shape of the code. Both models saw a return
+  type that reached a method through a field, set on the line before each of
+  three calls, and both saw test cases that pass without the change. They were
+  weak on correctness, since they could run nothing and saw neither the type
+  checker nor the skeptic's notes. The skeptic had already settled one of their
+  worries. Two others did not reproduce when a worker ran programs for them,
+  for 180K tokens. And the Fable judge counted ten lines as removable that were
+  the skeptic's repair of a real failure. So a judge that only reads can add to
+  a skeptic and cannot take its place.
+done: >-
+  The field became a parameter, 7 lines added and 11 removed. A change that
+  alters no behaviour has no test that can fail first. In its place the whole
+  suite of compiled tests was run once on the change, and it landed when all
+  passed.
+
+  The skeptics had not seen such things because of their brief, as the
+  coordinator found. It asked whether a change is as small as its test needs,
+  so a test with needless cases makes the code look in proportion. One skeptic
+  had looked at that very field, and only at whether a value in it could
+  outlive the call for which it was set. Since 19 November the skeptic's prompt
+  also asks: "Could it be smaller in the forms the code around it uses, such as
+  a value passed as a parameter in place of a field set before each call?" If
+  so, the skeptic makes the change smaller itself, with the behaviour
+  unchanged, after it has checked it, in a commit of its own that is called the
+  skeptic's trim.
+
+  The curator ended the comparison: Fable at medium effort is no better than
+  Opus, no code has to be done again, and models and efforts stay as they were
+  set for the last batches, with Opus at extra high as the worker.
+not_taken: >-
+  Fable 5.2 and 5.1 at extra high as further judges of the same pair, and more
+  pairs. A grading of all 37 rungs, for some 3M tokens. Fable as a worker at
+  high effort, where the chart has it near the best of Opus: a Fable token
+  takes three to four times as much of the week's limit, and to the curator
+  that made no economic sense. The one clean test, as the coordinator saw it,
+  is a landed task done again from the same base by another model or effort,
+  for 0.4M to 1M tokens. The curator could not say beforehand when that would
+  be worth its price.
+open: >-
+  How much of the difference in lines comes from the model and how much from
+  the effort.
+from:
+  matter: ffbd022c-c869.2,5,7,9,10 b5869422-0912.3
+  why: 6e00e733-0d1a.1 2c0105ac-2865.1,2,3 4cfff951-03cd.3 b5869422-0912.6
+  method: >-
+    b5869422-0912.5 66b76770-89d5.4,12,14 04b147b5-0a91.7,9,11
+    6e00e733-0d1a.3,8,9 2c0105ac-2865.5 4cfff951-03cd.9,10 e19af35d-f739.16
+  worked: >-
+    6e00e733-0d1a.4,7 35d09e94-8a66.2,3,4,5,8,9,10,12 e19af35d-f739.1,2,3,8
+    f1bb5c35-ba7b.1 fac6ea66-5e3f.1,2 3c0464cc-70c2.3
+  done: >-
+    a0a18cef-d879.1,3 e19af35d-f739.9 7b48c30f-3393.1,2,7 ada22f19-5d31.1,3
+    b0b3f9b4-36ee.2,5 c8dd3318-91f2.1,2 1b10ce09-f70f.4
+    c65fb9c0-016b.6,7,11,13,14
+  not_taken: >-
+    4cfff951-03cd.2 35d09e94-8a66.13,14 e19af35d-f739.20 3c0464cc-70c2.7,8
+    c65fb9c0-016b.8,10
+  open: 3c0464cc-70c2.6 35d09e94-8a66.10
+commits: >-
+  dc3fdd969c the counts and the pairs, f421722098 the four judges, d0f94cc60a
+  the probe, 95611a87c5 the field made a parameter, 53e7e33eec the skeptic's
+  question
+workers: >-
+  a58023b71b6296835 the counts, ae31b6e9769021074 the probe, a6b9e8c59df30fbe3
+  the parameter
+docs: >-
+  reviews/model-comparison/metrics-2026-11-18.md,
+  reviews/model-comparison/blind-pilot-2026-11-18.md,
+  reviews/model-comparison/evidence/blind-pilot-2026-11-18/judge-brief.md,
+  reviews/model-comparison/probe-2026-11-18.md,
+  compile-ladder/rung-comprises-cast/SKEPTIC.md
+phases: 74
+kind: comparing models, a blind grading of code, a brief that does not ask

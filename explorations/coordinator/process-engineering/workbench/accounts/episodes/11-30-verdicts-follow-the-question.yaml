@@ -1,0 +1,146 @@
+episode: >-
+  Verdicts of a worker that change as soon as it is questioned: in a comparison
+  of the project's way of working with an outside design, 26 of 27 changed
+  under a leading question and none of five under a neutral one. Seven runs on
+  three models judged 25 rows in one pass and mostly made the same errors, so
+  only their quotations could be used
+when: 2026-11-30
+matter: >-
+  A Fable worker that knew nothing of the project had designed how to organize
+  its work. The curator held that this design is basically what the project
+  has. A second worker, also on Fable 5.2, was to check this claim. It read
+  both skills whole and gave one verdict for each of 25 parts of the design:
+  same; same, but not enforced; partial; absent; opposite; stronger.
+wrong: >-
+  Its report called 20 of the 25 rows "partial" and said that the curator's
+  claim holds only in outline. Four of its grounds were false: that a search
+  goes through the old reports, while it goes through their index; that a
+  worker does not get the curator's decisions; that the notes on an area have
+  no fixed form; that nothing fixes the parts of a rung's brief. And it had
+  missed the briefing of a rung, the list of record entries that a batch's
+  planner picks for one task and that its worker reads first. Questioned on the
+  first five rows, the worker withdrew or reworded each verdict. The curator
+  suspected the model, Fable 5.2.
+method: >-
+  The causes were tried one at a time, each with a fresh worker and otherwise
+  the same brief. A run was scored by how many of the four false statements it
+  made again and by whether it found the briefing. The verdicts were no
+  measure, since two runs of one brief already differed on 4 of the 25 rows.
+
+  - The order in which the skills are read: three of the four statements came
+  back, and the briefing was not found.
+
+  - The model, Opus 5.5 with the same brief: two came back whole and a third in
+  part, and the briefing was not found.
+
+  - The load, with fewer parts of the skills and at most 100K tokens to read,
+  so that the worker wrote at 153K tokens of context and not at 250K to 270K:
+  the statement on the notes went, the one on the decisions stayed, and as many
+  rows were "partial".
+
+  - The scale, with a seventh verdict: "differs on purpose: the present system
+  does the thing differently by a stated choice of its own, in a way that is
+  neither a weaker form of the design's nor its reverse; name the stated choice
+  and where it is stated". The brief also told the worker to look for such a
+  choice before it writes "partial" or "absent". Five rows moved to it, and 14
+  stayed "partial".
+
+  - Opus at extra high effort with this last brief: about twice as many calls
+  as the others, the fewest false statements, and the briefing found as a list
+  of record entries. Fable 5.1 at high made two of the old statements again.
+  Until then the effort had not been set, and by default the Fable workers had
+  run at high and Opus at medium.
+
+  - The questioning. The first worker had been told that the curator disputes
+  the row, had been given the argument against its verdict, and had been
+  offered the new word "differs on purpose". As a check, two rows that nobody
+  had disputed were questioned in the same manner, and both changed. Another
+  worker was asked about five of its "partial" rows only to explain why it had
+  chosen the word and to say whether it still stood by it. All five stood. This
+  worker had not been offered the new word; when it was, without a push, it
+  moved five of its 25 rows, and only one of the five that it had just
+  explained. Then workers on all three models were given an objection to their
+  verdicts, row by row. By the coordinator's count 26 of the 27 verdicts that
+  were pressed in this way over the day changed, each towards the objection,
+  where a new wording of a "partial" counts as a change. The one that held was
+  of Opus at extra high.
+why: >-
+  In part the brief. Its scale had no word for a deliberate difference, so each
+  choice of the curator's counted as a shortfall. It asked for 25 rows and four
+  more sections in 2,500 words. It did not name the document that describes a
+  rung's briefing, since the coordinator, that day without its skills, did not
+  know of it. In part the way in which the runs worked. Those that read all the
+  skills took in more than twenty files in half a minute. Every run then wrote
+  all its verdicts in one pass, and in the five runs that were measured with
+  140 to 730 tokens of reasoning for a row. Each piece was known when a
+  question pointed at it, and no run joined the pieces by itself. Whether the
+  brief, the load, the size of the skills or something else brings that about,
+  nothing that was tried could tell.
+worked: >-
+  Of use were the quotations, since they can be looked up, and what the
+  questioned worker corrected with them. The project divides its knowledge by
+  kind: rules of work in the skill, facts in FACTS, gaps in the ledger. The
+  file in which an item stands says what state it is in. And the planner picks
+  the entries for each task, which is more exact than the design's choice by
+  area, but the planner has to know the whole record for it.
+
+  To learn what the project really has, a fresh worker with a neutral question
+  served better. Of three more rows of the report the coordinator asked a
+  Sonnet worker, which had no verdict of its own to defend. The brief said that
+  the statements came from an earlier reading that may be wrong, and asked for
+  true, partly true or false, with the path and an exact quotation for each
+  thing that exists. The answers were "partly true" twice and "mostly true"
+  once, with what is there and what is missing. Two of the rows together cost
+  87K tokens. The first question to one of the earlier workers would have cost
+  200K to 300K, since a worker's cache lasts five minutes, and after that its
+  whole context is paid for anew.
+
+  All seven runs gave the same answer to the curator's claim: it holds only in
+  part, or in outline. Of the models, the curator found, little had been
+  learned.
+open: >-
+  A run that judges row by row, or whose brief names the workflow documents,
+  was not tried, so no way was found that makes such a comparison sound in one
+  go. Sixteen of the 25 rows were not looked at with the curator, among them
+  the two that bear most on the growth of the record: that reports stay in the
+  tree and that nothing is deleted.
+from:
+  matter: e5a6173e-86e1.4,5 4b3099be-4607.1 b2b8771a-8638.5
+  wrong: >-
+    af151a10-d01f.2,3 9413f470-503c.1,2 c735afb0-9969.1 0514645a-df00.1
+    03a03bc7-faaf.1,2 76c874d3-ccff.2 02460c9d-df73.2,6,7,11
+  method: >-
+    4d5856ac-c9c7.4,8,10,11,12 b1eda259-147e.3,4 6754d4e8-3eca.2
+    8f363cfd-c507.2 ebc7f96c-e735.5,7 76378596-0be5.3 6c84c814-dc7e.1
+    5cd86e51-a6d3.1,2 3d5ca548-9b1f.3 e931fdb4-f866.3 006c48f7-0b46.1,2,3
+    70dc85e6-dc4b.1 b13c4953-e2cc.1,2 5afbaee9-8e10.1 ad0b1abb-bcfb.1
+    37bbd120-3e6c.1 d9edd1b5-b316.2
+  why: 4d5856ac-c9c7.2,3,4,5,7 5cd86e51-a6d3.3 b68d85de-e837.1 a491d5c3-418b.4
+  worked: >-
+    4d5856ac-c9c7.9 b1eda259-147e.4 0514645a-df00.1 76c874d3-ccff.1
+    03a03bc7-faaf.1,2 db85baa9-f0ac.2,3 180fc1d1-0aad.2 15b33024-e6e1.1
+    29d7d79e-38af.3 6772765d-e65f.2 e931fdb4-f866.4
+  open: 90e0621d-c4c3.4 308ab208-f906.3 8f363cfd-c507.4
+commits: >-
+  ad43998a58 the first report, 5ba2fbb475 to 3ccfc12e9a the rows questioned,
+  df51659d4e the order, 5598dc3123 Opus, f74537a9e4 load and scale, 94b6c01828
+  extra high effort and Fable 5.1, 4c9f38113f the last rows
+workers: >-
+  ae6a6b9d2766e25f1 the first comparison, abf7a7737111c2f8a the order,
+  a7f636eed62a8c77b Opus, a382df99091cb3abd the load, acd52fb59cc4332dd the
+  scale, a66d98427c3be3c40 Opus at extra high, a5ab8ffd6cc16cc22 the neutral
+  reader
+docs:
+  "coordinator/experiment-2026-11-30-unskilled-fable/REPORT.md,
+  coordinator/experiment-2026-11-30-unskilled-fable/evidence/\
+  5-comparison-with-clean-design.md,
+  coordinator/experiment-2026-11-30-unskilled-fable/evidence/\
+  5a-comparison-rows-questioned.md,
+  coordinator/experiment-2026-11-30-unskilled-fable/evidence/\
+  11a-rerun-rows-asked-without-a-push.md,
+  coordinator/experiment-2026-11-30-unskilled-fable/evidence/\
+  18-three-models-pressed-on-four-more-rows.md,
+  coordinator/experiment-2026-11-30-unskilled-fable/evidence/\
+  17-what-a-worker-has-for-fortress-idiom.md"
+phases: 78
+kind: comparing models, a brief that decides the answer, leading questions

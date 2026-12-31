@@ -1,0 +1,135 @@
+episode: >-
+  Do the skills make the coordinator worse? The experiment with an unskilled
+  Fable 5.2, the coordinator without its skills: after a /clear it worked for a
+  day with no skill loaded and made the mistakes that the skills guard against,
+  so the skills were not their cause; the curator gave the coordinator's role
+  back to Opus
+when: 2026-11-30
+matter: >-
+  The curator was tired of the coordinator on Fable 5.2, which went over
+  settled things again and wrote summaries of summaries. The experiment was to
+  show whether the skills that are loaded at each start make the model worse,
+  and how it would organize the work in this repository if it did not know the
+  present way.
+method: >-
+  1. A /clear in the same cloud session, and no compaction, since after a
+  compaction the app puts cut copies of the loaded skills back into the
+  context. The container, the transcript backup and the push rules stay. The
+  hook that orders the boot fires only after a compaction. What the old
+  conversation held is gone from the context for good. The way back is an
+  ordinary boot, so the boot note was kept an ordinary one.
+
+  2. CLAUDE.md is read after a /clear too and asks for the skills. So in the
+  first message the curator, as the author of CLAUDE.md, took back its section
+  "How to work here" for this conversation: load no skill, do not boot, do not
+  read the boot note, commit, push and start agents only when asked, read a
+  file only when a question needs it. The names and descriptions of the skills
+  cannot be switched off.
+
+  3. For a design by somebody who does not know the present way, a brief for a
+  fresh Fable worker gave only sizes and constraints: 8,000 files of the
+  original tree, 120 MB of written material, a context in which the model works
+  badly beyond several hundred thousand tokens, one person who decides. It
+  named two failures to solve, and not how the project had tried to solve them:
+  the knowledge that a session should have before it works has grown past 500K
+  tokens, and an agent without it searches for itself, never sees the whole,
+  and finds known things again. It asked for a concrete design with numbers,
+  for the strongest argument against it, and at the end for a list of what the
+  worker could see of the project beside the brief.
+
+  4. The first worker ran in the repository, and by its own list it had seen
+  CLAUDE.md and the descriptions of the skills. So the brief was run again as
+  `claude -p` in an empty folder, without tools and skills, and there the model
+  saw nothing of the project. A second question to that same session asked what
+  goes into each file of its design and how to decide where one finding
+  belongs.
+worked: >-
+  The session's log shows that no skill was loaded; of their files the session
+  read only the part on committing. It made mistakes that, as the curator
+  remarked, the skills guard against and the coordinator with skills made as
+  well. The session passed on a report that nobody had read. It gave advice
+  from a worker's one-sentence summary, although it had seen that the summary
+  contradicted its own table. It recommended to build an index that the project
+  had already. It stated a time without looking at the clock, took a joke of
+  the curator's for a hypothesis and listed evidence for it, and reported that
+  a decision lacks one of the curator's reasons, since it had searched for the
+  words and not for what they mean. The curator found it as frustrating to work
+  with as the coordinator. The session took this manner for the model's own,
+  which nothing proved.
+
+  The worker's design and that of the empty folder were nearly the same: a few
+  files with hard limits, rewritten in place, old material deleted or moved to
+  an archive branch. In shape it was what the project had. The session warned
+  that this proves little, since one model had answered one brief, whose
+  questions nearly dictate layers and limits. One idea of use came out, after
+  the curator had objected that a hard limit on an entry does not fit real
+  findings: the design's writer then proposed to load only a first line of each
+  entry. The curator decided that the coordinator reads of each entry in FACTS
+  only its opening, the first sentence in bold, and the whole entry when it
+  needs it.
+wrong: >-
+  The curator had asked that no more of the present system reach the session.
+  So the session at first let the workers' reports go to the curator without
+  reading them, and took for itself only a short verdict from each worker. This
+  failed twice.
+
+  One worker compared the present system with the design from the empty folder.
+  Its report gave 25 verdicts by number. What each number stood for was only in
+  the worker's brief, so the curator could not read the report. The session had
+  not told the worker that its reader would not know the list. And since nobody
+  had read the report before the curator, nobody had noticed.
+
+  Another worker, on Opus, checked an example of Fortress in that design, a sum
+  in a parallel loop that loses updates. The session had told it to name no
+  file of the record in its short verdict and to add no other finding. So the
+  verdict confirmed the defect and left out that it had stood in the gap ledger
+  since September, as R-59, and was verified there. That was what the curator
+  needed to know, and it took two more rounds of questions to learn it.
+done: >-
+  That evening the coordinator's role went back to Opus 5.5 at extra high
+  effort. Work for Fable was to run on Fable 5.1, and on 5.2 only if the
+  curator asks for it, until a newer version is out. The scripts of the
+  workflows have named the version since. The experiment's report keeps two
+  lessons for briefs, and no skill had them that day: a worker's short answer
+  says of each finding whether it is recorded already, and where; and a report
+  must be readable for somebody who has not seen the brief.
+open: >-
+  Whether reading the skills whole makes a worker's writing worse was not
+  tested. It was one day with one session, whose context grew to some 600K
+  tokens, and no coordinator with skills was given the same tasks.
+from:
+  matter: >-
+    8909969f-00fc.3,4,6,7 3ba37106-64ee.1 2c7830a5-d6e0.1 ce906a28-c4bb.18
+  method: >-
+    6960f1c7-ab36.1 890d5d98-506d.1,2,3 3ba37106-64ee.2 b28e5dbd-849b.1,2
+    08f3e545-8ade.2,3,4,5,6,7,8 9256ef69-560c.4,6,8 53d7e10b-3a68.1,2
+    92b4e52a-60a0.7 b2b8771a-8638.1 a9713364-6039.1,2
+  worked: >-
+    8f72ce22-941f.1,2 d1d00476-3cd1.2 6b2ad8fc-548a.1 4e3231f0-3cf3.5,8
+    ebad8084-e1d7.1 d3cc83d9-9bcf.2 f3f9a291-6e22.1,2 781f8430-5c57.3
+    300d482c-5d77.1,2 b2b8771a-8638.3 90e0621d-c4c3.2 8e64d697-606f.1
+    bc4dfa5c-8516.3,5
+  wrong: >-
+    e5a6173e-86e1.6 47b1851e-9066.5 d9ca6c07-7541.1,2 4e3231f0-3cf3.2,8,9
+    3254c5a5-dcbb.2 7e5a0b69-c232.1 5a2ba8f1-993a.3 e690157f-e436.1,2
+    eb0a5c54-0849.1 c24a3728-d98e.1,2 13a53083-e44b.8
+  done: 8762940a-c298.1 d53ae88f-ad3e.1,4 b9eb4bcd-68a3.2 41e4ece1-5c3b.2
+  open: e95fded3-5e02.9 0498ccce-f31d.6
+commits: >-
+  084f3d7b1c the designs and their briefs, f0a780e46f the summary of the
+  experiment, a4bca9f38b the scripts name Fable 5.1
+workers: >-
+  a0bf410d4c0efa6d3 the design by a worker in the repository, aa0b922076a557b74
+  the check of the parallel loop, ae6a6b9d2766e25f1 the 25 verdicts
+docs:
+  "coordinator/experiment-2026-11-30-unskilled-fable/REPORT.md,
+  coordinator/experiment-2026-11-30-unskilled-fable/evidence/\
+  2-clean-run-brief.md,
+  coordinator/experiment-2026-11-30-unskilled-fable/evidence/\
+  2-clean-run-answer.md,
+  coordinator/experiment-2026-11-30-unskilled-fable/evidence/\
+  3-clean-run-followup-answer.md"
+phases: 78
+kind: >-
+  comparing models, whether skills help, an outside design of the way of
+  working
