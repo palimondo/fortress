@@ -1,0 +1,146 @@
+episode: >-
+  POPL 2019 paper, the last word of Fortress's designers on the type system: a
+  worker had searched it for one question and the record knew it only by that
+  note, so a rule that the paper gives up as unproven was decided from older
+  texts and judged faithful; read whole, it replaced three answers of the
+  curator's
+when: 2026-09-29
+matter: >-
+  "Polymorphic Symmetric Multiple Dispatch with Variance" by Park, Hong, Steele
+  and Ryu is the last paper from the group that designed Fortress's types. By a
+  rule of the curator's of 23 September the later word of that group outranks
+  the earlier. The transcript backup blanks out pages of PDFs that were read in
+  earlier weeks. When the coordinator mentioned this, the curator asked whether
+  those PDFs were on the machine, above all the paper on the types.
+wrong: >-
+  It was not there. The coordinator answered at first that nothing needed to be
+  uploaded, since the group's papers on the types lie in the repository. Only
+  this one does not, and the record cited it by its DOI.
+
+  At noon of that day the curator had decided item 30 of the plan: at which
+  type a generic function runs when the choice falls on it only at run time.
+  The answer was the type that the value has then, and the smallest possible
+  one where the value leaves it open. It followed texts of the group from 2011
+  and 2012. The paper says, on page 25 (its number there is 11:25), that the
+  group could not prove such a rule correct, and uses another. The Fable
+  judgement of 28 September that had recommended the answer does not mention
+  the paper. An hour after the decision another Fable judge, who reviewed all
+  decisions of the curator's, called it faithful to the designers, and cited
+  the paper only for a different rule.
+why: >-
+  On 23 September a worker had fetched the paper with one question: what had
+  been done since 2012 about types that belong to two instances of one generic
+  trait? It searched the text for the words of this question and printed some
+  30K characters of about 2,000 lines. Its note answers the question and does
+  not say how much was left unread. It has nothing on the rule that could not
+  be proved. And it took the paper's check of the return type at run time for a
+  way to choose between functions, where the paper uses it to choose the type
+  at which one runs, which is what item 30 asks. FACTS, POSITIONS and the index
+  of the notes named the paper under that one question only.
+
+  The text itself lay in the scratch folder of a container that was replaced
+  later. The note named the source as "the Wayback copy of the ACM PDF",
+  without the address, and the index of outside sources, `research/README.md`,
+  had no entry for the paper.
+
+  Neither judge was pointed to it. The brief on item 30 named a worker's list
+  of possible answers and the record that this list cites. The brief for the
+  review of all decisions named the folders of the repository that hold the
+  group's texts.
+method: >-
+  1. Get the text. The publisher's site refuses scripts. The internet archive,
+  where the copy of 23 September had come from, broke off each transfer, and a
+  worker tried it again for some twenty minutes. The coordinator had sent the
+  worker off without looking up how the paper was fetched before, and reported
+  the failure only when the curator asked. The curator then downloaded the
+  paper in a browser and uploaded it, which took ten minutes.
+
+  2. Keep it. The PDF and its plain text went to `research/decks/`, which git
+  ignores; the address, the license and a checksum into `research/README.md`;
+  and a summary with page numbers, written from the whole text, to
+  `research/extracts/ParkPOPL2019-extract.md`. The brief for the summary listed
+  the curator's decisions on which the paper bears, and its last part holds the
+  paper against each of them.
+
+  3. Judge again. At the curator's wish it was the judge who had reviewed all
+  decisions, and who still had that review in its context. Its question was the
+  curator's: is there anything in the paper for which something should be done
+  differently? It had to read the paper whole and got the list of the decisions
+  on which it bears. For each it had to say, by page, whether the paper
+  confirms it, contradicts it or adds something; and what should be done
+  differently, in which batch and at what cost. The decisions that the paper
+  leaves untouched it named in one line. This took nine minutes.
+
+  4. Batch 7b was to write the answer on item 30 into the specification. The
+  coordinator held it back until the curator had answered.
+not_taken: >-
+  To put the paper together from the transcript of 23 September, as the curator
+  proposed: only the printed passages are in it.
+worked: >-
+  The large decisions stood. Three smaller answers gave way to one rule of the
+  paper, for a type parameter that the arguments of a call do not settle: it
+  takes its declared bound, narrowed by the type that is expected of the call,
+  and never the empty type. The first was the answer on item 30. The second was
+  the remedy for calls of the library's `fail`, which compiled and then crashed
+  when the program was loaded. The same judge had recommended it at 13:07, and
+  the curator had accepted it at 15:18. That morning a study and a judgement of
+  this crash had been approved, and at 15:19 the coordinator had dropped them,
+  since the curator had already decided. The third was a sentence that batch N
+  had written into the specification, by which two arguments of unrelated types
+  give the union of these types. Only this sentence was in the tree yet, with
+  two tests. So the change was put at some wording, a few tests and one small
+  rung on the checker.
+
+  The worker who wrote the summary and the judge found the contradiction on
+  item 30 independently of each other. Both had been told to hold the paper
+  against the list of decisions, and not only to summarise it.
+
+  The curator could not follow the options, and decided by the rule that the
+  later work of the group replaces the earlier. To the question whether Fable
+  agrees, the coordinator answered that the recommendation was Fable's.
+
+  One point was wrong in the question to the curator. It said that by the paper
+  such a parameter never takes the union of two types. The worker who then
+  wrote the rule into the record of batch 7b had been given the paper beside
+  the judge's report, and read the pages again. The paper says this only of the
+  choice at run time, and its one example of a choice at compile time does take
+  a union. The judge had read too much into it. The coordinator told the
+  curator, kept the one rule for both as the default, and listed it for the
+  curator's review.
+open: >-
+  The PDF and its text lay only in this container, as the first copy had lain
+  only in the one before. The license permits others to pass them on for
+  non-commercial use, and whether to commit them was left to the curator.
+
+  No rule of work was changed so that a judge's brief names the latest papers
+  of the group, or a note says which parts of its source were read.
+from:
+  matter: 232e471e-416e.5,6 7fdf1374-b54f.3 3502e146-3e55.1,3 480e7623-738a.1
+  wrong: f0b11f94-b558.1,2,3 125c2e0f-fd0d.1 d9fb8d56-3b84.2 6025f1f7-ae4a.1
+  why: 99643284-566f.1 36ebeaf9-9c93.1
+  method: >-
+    36ebeaf9-9c93.2 66fc8606-5c59.1,2 431dd74c-73ab.2 2c66e58c-29cb.1
+    68e85e8b-d149.3 e365f00b-9692.4 106e2a50-cec4.1,2,3,4 87d02152-a40f.1
+    6025f1f7-ae4a.2 d9fb8d56-3b84.3
+  not_taken: df1df59a-1a59.1 99643284-566f.1
+  worked: >-
+    d9fb8d56-3b84.2 5bb1507b-984d.2,3,5 73a037c8-fa65.7 53078510-0a5c.9
+    7d3b18bb-a8b6.1,2,3,4 573d59c0-9382.1,2,3 8c0a33ba-fafa.3,4,5
+  open: 106e2a50-cec4.1 e365f00b-9692.2
+commits: >-
+  745070c877 the note of 23 September, 49e9b68bd2 the summary from the full
+  text and the note corrected, c39a411adf the second judgement, 0868759004 the
+  rule in the record of batch 7b, dd81491fd2 the decision recorded, 9acc5ce338
+  94dbd7b087 the changes in the rules of work that evening, both on other
+  matters
+workers: >-
+  a0689478938fee59e the reader of 23 September, a137021ec17200341 the judge on
+  item 30, a935e1d2c00265221 the fetch and the summary, a059d4ffd647eb42d the
+  judge of all decisions, a9dc3d3b175b2eafb the rule in the record of batch 7b
+docs: >-
+  reviews/decisions-review/popl-recheck.md,
+  reviews/plain-beside-generic-judgement.md, reviews/mie-probes/literature.md,
+  reviews/popl2019-provenance.md
+phases: 32
+kind: >-
+  a source known only at second hand, decisions checked against their sources

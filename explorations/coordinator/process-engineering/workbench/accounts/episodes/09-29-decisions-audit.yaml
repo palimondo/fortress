@@ -1,0 +1,179 @@
+episode: >-
+  Decisions audit: a Fable review of whether the curator's decisions on the
+  language since 16 September stay true to the spirit of Fortress and to what
+  its designers intended; none was gravely wrong, but the one on `floor` rested
+  on a reason that a later decision had removed, and three parts of the goal
+  had no design
+when: 2026-09-29
+matter: >-
+  The curator decides questions of Fortress's type system without having read
+  the specification, the papers on the types or the library, and relies on the
+  record for them. The decision of 26 September to drop the specification's ban
+  on overloads that differ only in their type parameters had just led to two
+  more questions. So the curator asked for a thorough review by Fable, the
+  largest model: do the decisions finish what the designers of Fortress
+  intended, and stay true to its spirit, or have they gone astray, by something
+  done or by something left out?
+wrong: >-
+  The large decisions held. Each followed what the group that designed the
+  types had built or written last. For one of them, that the number types are
+  no subtypes of each other, the specification has a sentence that says just
+  this. The note from which the curator had decided cited the passages that say
+  the opposite, and not this one.
+
+  Two decisions did not hold. `floor` on a float was to return an unbounded
+  integer, where the designers' library returns a float. And batch 7 had
+  written a bound on the type parameter of `fail`, the library's function that
+  raises an error. A call of `fail` never returns, so nothing settles this
+  parameter. Before, the checker of the compiled path had refused such a call.
+  With the bound it let the call pass, took the empty type `Bottom` for the
+  parameter, and the program crashed when the JVM loaded it.
+
+  A change of the specification was about to be made without the curator's
+  word. There a type parameter with no written bound is bounded by `Object`.
+  Batch 7 had taken `Any` instead, which holds tuples and functions too. This
+  was a default that came along with the curator's yes to something else and
+  was only listed for a later review, and batch 7b was to write it into the
+  text. An earlier judgement had called it the curator's to decide.
+
+  The judge saw the larger risk in what was missing. Three parts on which the
+  goal depends had no design: the switch-over, after which both paths read one
+  library; array sizes in the types of the model program; and arrays that hold
+  plain machine numbers. Every batch since 26 September had been spent on what
+  comes before them.
+why: >-
+  `floor`: the reason given on 21 September was that an integer goes back into
+  float arithmetic by itself, since the integer types were subtypes of the
+  float type. On 24 September the curator decided that they no longer are, and
+  on the 26th that an integer of unbounded size becomes a float only where the
+  program says so. The note for the decision of the 24th had even listed among
+  its consequences that the reason for `floor` has to be given anew. Nobody
+  went back to `floor`, and POSITIONS still held the old reason.
+
+  `fail`: the same bound had been written on the declaration through which the
+  library calls native code. Together the two took some 360 errors off the
+  count by which the project measures the checker. It was held harmless because
+  the bodies of the native functions are replaced at the switch-over anyway.
+  `fail` is not native and keeps its body.
+
+  The missing designs: the plan had put them after the batches on the checker.
+  An earlier judgement had asked for a probe of the native functions, the
+  unmeasured half of the switch-over, and nobody had run it.
+method: >-
+  1. An Opus worker made a map and gave no verdict. For each decision it wrote
+  down the curator's words and what had landed; the designers' latest word on
+  it, by file and line, or that there is none and the call was the curator's;
+  the alternatives, and why they were not taken; what the decision had set in
+  motion since; and the doubts on record. Two lists went across all decisions:
+  what the designers intended and no plan carries, and where two decisions pull
+  against each other or a later one narrows an earlier one. It measured nothing
+  anew. At the end it named the five points at which the judge should look
+  hardest. It covered 61 decisions in 25 minutes.
+
+  2. The standard was the curator's own, as POSITIONS has it: the goal, one
+  library, the designers' later word before the earlier one, and where they
+  left none, a practical call towards the compiled microGPT that stays true to
+  the spirit of Fortress. The worker looked up each part and did not find the
+  last one in the record. The coordinator recorded it before the judge began.
+
+  3. A Fable judge got the map and the five points, with the order to check
+  each claim on which a verdict rests in the source itself. For each decision
+  it had to say whether it is faithful to the designers' latest word, a call
+  where they left no word, or a departure, justified or not. For what it held
+  wrong it named what this had cost so far, and what a reversal would cost now.
+  It ranked the errors by whether the compiled path of microGPT meets them, and
+  it answered the curator's question directly. At the beginning stood a primer
+  on what the designers had aimed for, for somebody who has read none of the
+  sources, and at the end eleven questions in the order in which they were
+  needed, each with its options, their costs and a recommendation. This took 25
+  minutes too.
+
+  4. The curator got the judgement as a page for the phone, asked which of the
+  eleven touch the next batches, and took those first, one at a time. Before
+  several answers the curator said the question back in own words, and the
+  coordinator corrected what had been misunderstood. The curator had taken the
+  recommendation for `fail` to be an error at compile time. It was that the
+  compiled code treats such a call like a `throw`. On `floor` the coordinator's
+  correction went into related functions as well, such as `round`, and confused
+  more than it helped. The curator went back to the question as the judge had
+  written it, and decided from that.
+not_taken: >-
+  To accept all eleven recommendations at once, which the coordinator had
+  offered as the other way. The first of them sounded right to the curator as
+  well, who still wanted to read them before deciding, and not to flip a coin.
+worked: >-
+  What was wrong stood already in the map, because its brief had asked how the
+  decisions act on each other. `floor`, `fail` and the bound `Any` are all in
+  its list of decisions that pull against each other, and among its five
+  points.
+
+  That the judge read the sources too made the difference on `floor`. The map
+  had noted that the reason was gone and the decision still in force. For the
+  designers' word it had only the specification's chapter on rational numbers
+  and a comment in the compiler's small library. The judge opened the release
+  of 2008 and the interpreter's library, found that `floor` of a float gives a
+  float in both, and called the decision a departure, to be reversed while it
+  costs nothing.
+
+  Within three hours of the verdict all eleven were answered, each as the judge
+  had recommended. `floor` was reversed at the price of one entry in the
+  record, since nothing had been built yet.
+
+  Two workers began on the missing designs the same afternoon, beside the
+  batches. By the evening one had counted the native functions of the library,
+  some 425, had shown by a probe that one text can bind them on both paths, and
+  had proposed nine rungs for it. The other had listed every way that the
+  language offers for each of six questions about the arrays.
+
+  The limit lay in the list of sources. The type group's last paper, of 2019,
+  was known to the record only from another worker's note, and the judge's
+  brief did not name it. That afternoon, at the curator's wish, the judge read
+  it whole. It took back its "faithful" for the decision on which instance of a
+  generic function runs, and also its own remedy for `fail`, which the curator
+  had accepted an hour and a half before.
+
+  The map, the judgement and this second reading cost some 2M tokens of new
+  input and output.
+open: >-
+  The bound `Any` was one default that the curator had never been asked about.
+  In the talk about the audit three more came up, which stood in the plan for
+  the next batch. One of them, on the parents of the library's type
+  `TotalComparison`, the curator accepted on the recommendation alone, and was
+  still owed the explanation.
+
+  The audit found the lost reason of `floor` by going through all decisions at
+  once. What was changed in the rules of work that evening was on other
+  matters, and no rule leads from a new decision back to the earlier ones whose
+  reasons it removes.
+from:
+  matter: b093c6c6-0377.2,3,9,12,13,16 a4cf8c97-943e.1,2
+  wrong: 650e9d6c-299a.2,3,4,5,6 d53cc7f3-4885.2 d8a75b92-08f7.3
+  why: 53078510-0a5c.7 5ddcf847-6c24.1
+  method: >-
+    a4cf8c97-943e.2,3,9 8cac32f0-8b2b.1,3 7ef9480f-c6a5.2 c98fafc8-17d7.1,2
+    2240f68f-16cc.1 f1bc8d71-d5cf.1 cbc44783-e55b.2 d53cc7f3-4885.1,2
+    73a037c8-fa65.3,4,10
+  not_taken: 650e9d6c-299a.17,18 7ef9480f-c6a5.3 2240f68f-16cc.1
+  worked: >-
+    57cc5a9e-cca4.1 b38c35e6-019d.1 73a037c8-fa65.4,7 8b13b5bb-98f4.1,10
+    72013346-2f2a.7 2c19e353-c9a7.2,3 53078510-0a5c.11 6025f1f7-ae4a.1
+    5bb1507b-984d.2,3
+  open: 245ee9ae-83ba.1 2c19e353-c9a7.5,6 23c47f58-ec87.5,9 e394ad69-cd9a.3
+commits: >-
+  8b35d782bb the map, dd55a31ad2 the standard recorded, 9172ab41f8 the
+  judgement, 94585e11c2 the eleven questions in the plan, 55a75a9bf8 the native
+  functions counted, 0960fd4124 the array questions, dd81491fd2 the answers
+  recorded, 9acc5ce338 94dbd7b087 the changes in the rules of work that
+  evening, both on other matters
+workers: >-
+  a05f665a865c00ebd the evidence map, 0.6M tokens of new input and output,
+  a059d4ffd647eb42d the judge, 1.4M with the second reading
+docs: >-
+  reviews/decisions-review/evidence.md, reviews/decisions-review/judgement.md,
+  reviews/decisions-review/popl-recheck.md, reviews/exclusion-design-brief.md,
+  reviews/numerics-plan-synthesis.md, perf-probes/prelude/natives-shape.md,
+  reviews/array-design-ways.md
+phases: 32
+kind: >-
+  decisions checked against their sources, a decision that outlived its reason,
+  questions put to the curator
